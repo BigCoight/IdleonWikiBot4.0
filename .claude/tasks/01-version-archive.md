@@ -37,7 +37,7 @@ history preserves nothing — those files survive because nobody has deleted the
 `git init` is part of this task and has been done: one commit, `main`, no
 remote, nothing pushed.
 
-**The archive itself is not in it.** Decision 46 supersedes 25, 34 and 35: AJ
+**The archive itself is not in it.** Decision 50 supersedes 25, 34 and 35: AJ
 chose a local archive after it had been built and committed, so `archive/` is
 gitignored and the repository holds only the code. The measurements below still
 stand and are why the archive is raw JSON rather than gzipped, but the git cost
@@ -51,11 +51,11 @@ installed game with two commands. A capture rebuilds from nothing.
 ## Storage — raw JSON, committed
 
 The archive is stored **uncompressed**. The original brief proposed per-file
-gzip; measured, that is the worse option even before decision 46 took it out of
+gzip; measured, that is the worse option even before decision 50 took it out of
 git -- two versions cost 364 KB marginal as raw JSON against 572 KB gzipped,
 because consecutive builds are near-identical and git deltas them while a gzip
 stream defeats delta compression. Raw is readable, and now that the archive is
-local (decision 46) the only remaining cost is working-tree size, which is
+local (decision 50) the only remaining cost is working-tree size, which is
 accepted.
 
 The Python package that manages it is `store/`, not `archive/` -- the two cannot
@@ -207,7 +207,7 @@ shape — leave it discoverable, do not pre-build the protocol here.
 
 | Question | Answer | Decision |
 | --- | --- | --- |
-| Commit to git, or local? | `git init`; archive raw JSON, but local | 25, 46 |
+| Commit to git, or local? | `git init`; archive raw JSON, but local | 25, 50 |
 | Full export or digest? | Full keyed export | 26 |
 | Labelling | Manual `--label`, buildid recorded | 27 |
 | Markdown changelog? | Yes, `docs/changelog/<label>.md` | 28 |
@@ -216,8 +216,8 @@ shape — leave it discoverable, do not pre-build the protocol here.
 | Package name vs data directory | Code `store/`, data `archive/` | 32 |
 | `data.json` encoding and keys | `compact()`, keyed by category-relative path | 33 |
 | Blobs sharded and verified on write? | Yes | 34 |
-| Archive in git? | **No -- `archive/` is local** | 46 |
-| First commit | One: the source alone | 46 |
+| Archive in git? | **No -- `archive/` is local** | 50 |
+| First commit | One: the source alone | 50 |
 | mypy scope | Widened to `store`, `logic`, `export` | 36 |
 | Back-fill scope | The five on disk; the 93 codefiles are a separate task | 37 |
 

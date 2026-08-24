@@ -77,7 +77,7 @@ the review was right about all three.
    `exported/` deleted.
 2. **Git repository: created.** One commit on `main`, no remote, nothing pushed.
    Not the two of decision 35 — AJ decided mid-task that the archive is local
-   (decision 46), which supersedes the storage half of 25, 34's first clause and
+   (decision 50), which supersedes the storage half of 25, 34's first clause and
    35 entirely. The archive commit was made, then dropped and its objects pruned;
    the repository is 300.79 KiB.
 3. **The board was not updated.** This is that.
@@ -115,13 +115,13 @@ makes it a separate task rather than a clause in this one.
 **None blocking.** The nine questions that blocked Tasks 01 and 05 were put to AJ
 on 2026-08-24 and all nine were answered, along with a tenth that surfaced while
 checking them, and six more during Task 01's implementation. They are recorded
-with their reasoning as decisions 25–37 and 46 in `context/decisions_log.md` and
+with their reasoning as decisions 25–37 and 50 in `context/decisions_log.md` and
 the briefs have been rewritten to match. Do not reopen them; a worker that wants
 to is misreading the brief.
 
 Still open, and none of them blocking.
 
-- **Why is the archive local?** Decision 46 records what AJ chose on 2026-08-24
+- **Why is the archive local?** Decision 50 records what AJ chose on 2026-08-24
   and what it costs, but not the reason, and the reasoning is the half of a
   decision that stops it being reopened. One line from AJ completes it.
 - **Where does `archive/` get backed up?** It is now the only thing in the
@@ -142,7 +142,7 @@ Still open, and none of them blocking.
 
 | # | Question | Answer |
 | --- | --- | --- |
-| 1 | Archive in git, or local? | ~~`git init`, commit raw JSON~~ → **local**. `git init` stands; the archive is gitignored (decision 46, superseding 25/34/35) |
+| 1 | Archive in git, or local? | ~~`git init`, commit raw JSON~~ → **local**. `git init` stands; the archive is gitignored (decision 50, superseding 25/34/35) |
 | 2 | Full export or digest? | Full keyed export |
 | 3 | Labelling | Manual `--label`, `sha256` is identity, buildid recorded |
 | 4 | Retention | All versions |
