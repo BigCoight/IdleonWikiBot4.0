@@ -70,7 +70,7 @@ repository and running `git gc --aggressive`:
 
 ### It is a git repository now, and the archive is not in it
 
-One commit on `main`, no remote, nothing pushed. Decision 46 then made the
+One commit on `main`, no remote, nothing pushed. Decision 50 then made the
 archive local, so the repository is **300.79 KiB** and holds the code alone --
 it was 41.13 MiB with the archive in it.
 

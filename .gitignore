@@ -15,7 +15,7 @@ codefiles/
 sections/
 exported/
 
-# The version archive is local (decision 38). It is NOT regenerable in the way
+# The version archive is local (decision 50). It is NOT regenerable in the way
 # the two above are -- Steam overwrites the bundle in place and an old build
 # cannot be fetched again, so a capture is the only copy of that version there
 # will ever be, and `archive/blobs/` is the only copy of art a patch has since

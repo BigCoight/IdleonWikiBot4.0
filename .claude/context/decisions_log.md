@@ -64,7 +64,7 @@ Decisions AJ made, with the reasoning, so they are not relitigated. Newest last.
 Settled 2026-08-24, after the measurements recorded in `current_state.md`. These
 close every question that was open above; the section that listed them is gone.
 
-25. **Superseded in part by 46 -- the archive is no longer committed.** The
+25. **Superseded in part by 50 -- the archive is no longer committed.** The
     half that stands is that the project is a git repository; the half that
     does not is that `archive/` is in it. Kept in full because the measurements
     are still the ones a future proposal to gzip would have to beat.
@@ -160,7 +160,7 @@ is called, how it is written, and what was found while writing it.
     dropped `Misc`. Nothing reads `RepoDiff.category` yet, so this was latent
     rather than live, but the archive would have baked it in. The relative path
     carries the whole category and splits back into the two fields exactly.
-34. **Superseded in part by 46 -- the blobs are not committed.** The sharding
+34. **Superseded in part by 50 -- the blobs are not committed.** The sharding
     and the verification stand and are what the code does.
 
     **Image blobs are committed, sharded two hex characters deep, and verified on
@@ -177,7 +177,7 @@ is called, how it is written, and what was found while writing it.
     value the first principle forbids. Re-reading a present blob to confirm its
     bytes costs about 38 MB of reads per capture, which is nothing next to
     extraction.
-35. **Superseded by 46.** The archive commit was made and then dropped; the
+35. **Superseded by 50.** The archive commit was made and then dropped; the
     repository holds one commit, the source.
 
     **Two commits: the source, then the archive.** The blob seed is 39 MB and the
@@ -322,7 +322,11 @@ code lives and *how* it stores what it finds.
     behind 01 on the board), so there is no new home to write into yet, and the
     two must not run at once because both touch that file.
 
-46. **The archive is local: `archive/` is gitignored.** AJ's decision, taken on
+*Numbered 50, not 46. Two workers appended to this file at the same time and
+both reached for 46; the logic-simplification decisions kept the number because
+they were written first and are cited from Task 06.*
+
+50. **The archive is local: `archive/` is gitignored.** AJ's decision, taken on
     2026-08-24 after the archive had been built, seeded and committed, and it
     reverses the storage half of 25, all of 34's first clause, and 35. The
     repository holds the code that captures a version and reads one back; the
