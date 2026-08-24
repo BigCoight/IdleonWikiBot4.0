@@ -1,0 +1,33 @@
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Game bundles are inputs, not sources: large, and read from the Steam install.
+*.js
+codefiles/
+
+# Generated, and regenerable from the installed game with two commands:
+#   python -m cli extract --version <n>
+#   python -m cli export  --version <n>
+sections/
+exported/
+
+# The version archive is local (decision 38). It is NOT regenerable in the way
+# the two above are -- Steam overwrites the bundle in place and an old build
+# cannot be fetched again, so a capture is the only copy of that version there
+# will ever be, and `archive/blobs/` is the only copy of art a patch has since
+# redrawn. Everything else in this repository can be rebuilt from the game;
+# `archive/` cannot be rebuilt from anything. Back it up somewhere off this
+# machine, because git is no longer doing it.
+archive/
+
+# Written by `update`, and kept: the comparison can be run again from the
+# archive, but a report that only ever reaches the scrollback accumulates
+# nothing. These are small and they are the human-readable record.
+!docs/changelog/
+
+# Machine-local permissions, not a project setting.
+.claude/settings.local.json

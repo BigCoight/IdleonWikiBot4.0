@@ -1,0 +1,140 @@
+"""Field types for game data.
+
+3.0 carried custom ``Integer`` and ``Boolean`` classes whose main job was stopping
+large values printing in scientific notation, and which silently returned ``-1``
+for anything they could not parse. Both are gone: pydantic v2 plus our own encoder
+handle the formatting, and bad values are now reported rather than swallowed.
+
+What remains is the one transformation that genuinely belongs to this game's data:
+its text is underscore-separated.
+"""
+
+from __future__ import annotations
+
+import string
+from typing import Annotated, Any
+
+from pydantic import BeforeValidator, PlainSerializer
+
+
+def _despace(value: Any) -> Any:
+    """Turn ``Quick_Ref_Access`` into ``Quick Ref Access``.
+
+    3.0 did this with ``formatStr(..., replaceUnderscores=True)`` at parse time, on
+    nearly every value, including ones where it was wrong. Making it a type means
+    it applies exactly where it is declared.
+
+    A leading pipe is preserved: some description fields use ``|`` as a line break
+    and 3.0's helper deliberately kept it when it started the string.
+    """
+    if not isinstance(value, str):
+        return value
+    text = value.replace("_", " ")
+    if text[:1] != "|":
+        text = text.replace("|", " ")
+    return text.strip()
+
+
+def _numeric(value: Any) -> Any:
+    """Accept the numbers the game writes as strings, e.g. ``"0.008"`` or ``"1e3"``.
+
+    Values that are not numeric are passed through untouched so that pydantic
+    raises a proper validation error naming the field, rather than this validator
+    guessing.
+    """
+    if isinstance(value, str):
+        try:
+            number = float(value)
+        except ValueError:
+            return value
+        return int(number) if number.is_integer() else number
+    return value
+
+
+def _flag(value: Any) -> Any:
+    """The game writes booleans as ``"0"``/``"1"``.
+
+    3.0 treated *anything* other than ``"1"`` as false, so a malformed value became
+    a silent ``False``. Here anything unrecognised falls through to pydantic and
+    fails.
+    """
+    if isinstance(value, str) and value in {"0", "1"}:
+        return value == "1"
+    if isinstance(value, int) and value in {0, 1}:
+        return bool(value)
+    return value
+
+
+#: Words the game writes into a numeric cell to mean "nothing here". Distinct from
+#: the placeholder *row* names in overrides/placeholders.toml: this is about a
+#: single empty cell, that is about a whole row being padding.
+BLANK_WORDS = frozenset({"", "-", "_", "filler", "blank", "none", "null", "n/a", "na"})
+
+
+def _maybe_numeric(value: Any) -> Any:
+    """Like :func:`_numeric`, but known blanks become ``None``.
+
+    Some columns are numeric for real rows and a word like ``filler`` for the
+    game's unfinished template rows. Refusing the row outright would drop it from
+    the ordered export and shift every later index; coercing it to 0 would invent
+    data. ``None`` says what is true: no value.
+    """
+    if isinstance(value, str) and value.strip().lower() in BLANK_WORDS:
+        return None
+    return _numeric(value)
+
+
+def _plain_number(value: float) -> float | int:
+    """Serialise 1000.0 as 1000 so versions do not diff over formatting."""
+    if isinstance(value, float) and value.is_integer():
+        return int(value)
+    return value
+
+
+def _titlecase(value: Any) -> Any:
+    """Title-case a short category name: ``ORE`` becomes ``Ore``.
+
+    Deliberately a separate type from :data:`DisplayText` rather than part of it.
+    Title-casing belongs on short category labels only -- applied to a description
+    it would produce "Adds The Sneaking Skill To Your QuickRef Menu". 3.0 called
+    ``string.capwords`` in exactly one place, on an item's ``Type``.
+    """
+    despaced = _despace(value)
+    if not isinstance(despaced, str):
+        return despaced
+    return string.capwords(despaced)
+
+
+#: Underscore-separated game text, rendered readable.
+DisplayText = Annotated[str, BeforeValidator(_despace)]
+
+#: A short category label, title-cased. For labels, never for prose.
+TitleText = Annotated[str, BeforeValidator(_titlecase)]
+
+#: A number the game may have written as a string.
+Numeric = Annotated[
+    float, BeforeValidator(_numeric), PlainSerializer(_plain_number, return_type=float)
+]
+
+#: An integer the game may have written as a string.
+Count = Annotated[int, BeforeValidator(_numeric)]
+
+#: A boolean the game wrote as "0" or "1".
+Flag = Annotated[bool, BeforeValidator(_flag)]
+
+#: A numeric column that is a word like "filler" on the game's template rows.
+MaybeNumeric = Annotated[
+    float | None,
+    BeforeValidator(_maybe_numeric),
+    PlainSerializer(_plain_number, return_type=float, when_used="unless-none"),
+]
+
+__all__ = [
+    "BLANK_WORDS",
+    "Count",
+    "DisplayText",
+    "Flag",
+    "MaybeNumeric",
+    "Numeric",
+    "TitleText",
+]

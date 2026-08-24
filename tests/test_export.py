@@ -1,0 +1,133 @@
+"""Tests for the JSON exporter."""
+
+from __future__ import annotations
+
+import json
+from pathlib import Path
+
+import pytest
+
+from export.json_export import compact, export_repository
+from models.base import Model, column
+from models.types import Count, DisplayText
+from repos.base import Repository
+from repos.version import Version
+
+
+class Widget(Model):
+    name: DisplayText = column(0)
+    cost: Count = column(1)
+
+    class Meta:
+        width = 2
+
+
+class WidgetRepo(Repository[Widget]):
+    sections = ("Widgets",)
+    category = "Worlds/6"
+
+    def build(self) -> None:
+        for row in self.section():
+            widget = Widget.from_row(row)
+            self.add(widget.name, widget)
+
+
+@pytest.fixture
+def version(tmp_path: Path) -> Version:
+    directory = tmp_path / "1.19"
+    directory.mkdir(parents=True)
+    (directory / "Widgets.json").write_text(
+        json.dumps([["Real_One", "500"], ["FILLER", "0"], ["Other", "700"]]),
+        encoding="utf-8",
+    )
+    return Version("1.19", tmp_path)
+
+
+class TestCompactEncoder:
+    def test_short_scalar_containers_go_on_one_line(self) -> None:
+        assert compact({"a": 1, "b": 2}) == '{"a": 1, "b": 2}'
+        assert compact([1, 2, 3]) == "[1, 2, 3]"
+
+    def test_nested_containers_break(self) -> None:
+        assert "\n" in compact({"a": {"b": 1}, "c": {"d": 2}})
+
+    def test_long_containers_break(self) -> None:
+        assert "\n" in compact(list(range(40)))
+
+    def test_integral_floats_stay_integers(self) -> None:
+        # Otherwise every version would diff over 1000.0 versus 1000.
+        assert compact({"n": 1000.0}) == '{"n": 1000}'
+
+    def test_non_ascii_survives(self) -> None:
+        assert compact({"n": "₣"}) == '{"n": "₣"}'
+
+    def test_empty_containers(self) -> None:
+        assert compact({}) == "{}"
+        assert compact([]) == "[]"
+
+
+class TestExport:
+    def test_writes_both_views(self, version: Version, tmp_path: Path) -> None:
+        root = tmp_path / "out"
+        written = export_repository(WidgetRepo.load(version), root)
+        assert len(written) == 2
+        assert (root / "repo/Worlds/6/WidgetRepo.json").is_file()
+        assert (root / "list/Worlds/6/WidgetRepo.json").is_file()
+
+    def test_keyed_view_omits_placeholders(
+        self, version: Version, tmp_path: Path
+    ) -> None:
+        root = tmp_path / "out"
+        export_repository(WidgetRepo.load(version), root)
+        keyed = json.loads(
+            (root / "repo/Worlds/6/WidgetRepo.json").read_text(encoding="utf-8")
+        )
+        assert list(keyed) == ["Real One", "Other"]
+
+    def test_ordered_view_keeps_them(self, version: Version, tmp_path: Path) -> None:
+        root = tmp_path / "out"
+        export_repository(WidgetRepo.load(version), root)
+        ordered = json.loads(
+            (root / "list/Worlds/6/WidgetRepo.json").read_text(encoding="utf-8")
+        )
+        assert len(ordered) == 3
+        assert ordered[1]["name"] == "FILLER"
+
+    def test_exported_keys_are_camel_case(
+        self, version: Version, tmp_path: Path
+    ) -> None:
+        root = tmp_path / "out"
+        export_repository(WidgetRepo.load(version), root)
+        keyed = json.loads(
+            (root / "repo/Worlds/6/WidgetRepo.json").read_text(encoding="utf-8")
+        )
+        assert set(keyed["Real One"]) == {"name", "cost"}
+
+    def test_category_becomes_the_directory(
+        self, version: Version, tmp_path: Path
+    ) -> None:
+        root = tmp_path / "out"
+        written = export_repository(WidgetRepo.load(version), root)
+        assert all("Worlds" in str(p) and "6" in str(p) for p in written)
+
+
+class TestRegistry:
+    def test_every_registered_repository_builds(self) -> None:
+        """A repository in the registry that cannot build is a broken export."""
+        from repos.registry import all_repositories
+
+        version = Version("1.19")
+        for repo_class in all_repositories():
+            repo = repo_class.load(version)
+            assert len(repo) > 0, f"{repo_class.__name__} built empty"
+
+    def test_lookup_by_name_is_case_insensitive(self) -> None:
+        from repos.registry import by_name
+
+        assert by_name("seedinforepo").__name__ == "SeedInfoRepo"
+
+    def test_unknown_name_lists_what_exists(self) -> None:
+        from repos.registry import by_name
+
+        with pytest.raises(KeyError, match="SeedInfoRepo"):
+            by_name("NotARepo")

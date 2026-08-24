@@ -1,0 +1,76 @@
+# Dispatch prompt — Task 01
+
+| | |
+| --- | --- |
+| **Task** | 01 — Version archive, and the `update` / `changelog` commands |
+| **Brief** | [`.claude/tasks/01-version-archive.md`](../tasks/01-version-archive.md) |
+| **Model** | **Opus** |
+| **Effort** | **L** (S under an hour, M a session, L more than one session) |
+| **Status** | **Ready.** All five blocking questions were answered on 2026-08-24, along with a sixth that surfaced while checking them. Decisions 25–31. |
+
+**Why this model.** A new subsystem rather than a rearrangement of an existing one, and most of the work is judgement rather than typing: how the merged `data.json` keeps the category `RepoDiff` needs, how a loader accepts both an archived file and a live `exported/<v>/repo/` directory, how a capture missing an artefact stays readable, and how the content-addressed blob store is seeded and grown. It reaches across `extract/`, `export/` and `cli.py`, it creates the git repository, and it defines the storage Tasks 02, 03 and 05 build on. Getting the shape wrong here is expensive downstream in a way none of the other four are.
+
+**Why this effort.** More than one session. The capture path, the `update` flow, the combined `changelog`, the 38.6 MB blob-store seed, and tests for capture, no-op re-capture, `--force`, capture-order ordering with labels that do not sort, and missing artefacts are each substantial on their own.
+
+Everything above is dispatch metadata and is not part of the prompt. Paste the
+block below verbatim -- it is the Standardised Sub-Agent Prompt Template from
+`MASTER_STATE.md` with its fields filled and no step removed.
+
+---
+
+```
+You are a worker agent on IdleonWikiBot 4.0 at
+C:\Users\AJZul\Desktop\IdleonWork\IdleonWikiBot4.0
+
+TASK: 01 — Version archive, and the `update` / `changelog` commands
+BRIEF: .claude/tasks/01-version-archive.md
+
+Follow these steps in order.
+
+1. READ FIRST, in this order:
+   - .claude/standards/coding_style.md
+   - .claude/standards/architecture_patterns.md
+   - .claude/context/current_state.md
+   - .claude/context/decisions_log.md
+   - your task brief above
+   Then read the actual source files it names. Measure before you believe
+   anything: this project has repeatedly found that plausible assumptions about
+   the game's data are wrong.
+
+2. ASK CLARIFYING QUESTIONS BEFORE WRITING CODE.
+   AJ guides architecture personally and expects a question round and sign-off
+   before implementation. Your task brief lists open questions; ask those, plus
+   anything you find that the brief did not anticipate. Do not pick a default and
+   proceed on a decision that is genuinely AJ's.
+   If the brief has no open questions and nothing new arises, say so and continue.
+
+3. UPDATE THE DOCS WITH THE ANSWERS.
+   Record decisions in .claude/context/decisions_log.md with the reasoning, and
+   amend your task brief so it reflects what was actually agreed. The reasoning
+   matters more than the decision -- it is what stops the question being reopened.
+
+4. EXECUTE, to the standards you read in step 1. In particular:
+   - Fail loudly and fast. Never emit a plausible-looking value in place of a
+     real one.
+   - Comments explain why this and not the obvious alternative.
+   - Match the surrounding code's voice. This codebase reads as one author.
+   - Behaviour-preserving moves stay behaviour-preserving. If a test needs
+     changing, change it deliberately and say what the new expectation is.
+   - No new dependencies without asking.
+
+5. VERIFY. All three must pass, and you must paste the output:
+   .venv/Scripts/python.exe -m pytest -q
+   .venv/Scripts/python.exe -m ruff check .
+   .venv/Scripts/python.exe -m mypy
+   For anything touching extraction or export, also confirm the real pipeline
+   still runs and report the row and problem counts.
+
+6. UPDATE .claude/MASTER_STATE.md:
+   - mark your task done, or record precisely where you stopped and why
+   - move any new questions into "Questions outstanding for AJ"
+   - add anything you discovered to .claude/context/current_state.md, with
+     measurements rather than impressions
+
+REPORT: what you changed, what you measured, what you deliberately did not do,
+and anything you found that AJ should know about.
+```

@@ -1,0 +1,34 @@
+"""Refinery cycle costs."""
+
+from __future__ import annotations
+
+from models.common.component import component_for
+from models.world3.refinery_cost import RefineryCost
+from repos.base import Repository
+
+#: Columns 0-5 are item names; the quantity for column N is at N + OFFSET.
+SLOTS = 6
+OFFSET = 6
+NAME_COLUMN = 12
+EMPTY = "Blank"
+
+
+class RefineryCostRepo(Repository[RefineryCost]):
+    sections = ("RefineryInfo",)
+    category = "Worlds/3"
+
+    def build(self) -> None:
+        for index, row in enumerate(self.section()):
+            if len(row) <= NAME_COLUMN:
+                self.version.problem(
+                    f"RefineryInfo row {index}: {len(row)} columns, expected at "
+                    f"least {NAME_COLUMN + 1}"
+                )
+                continue
+            cost = [
+                component_for(row[slot], row[slot + OFFSET])
+                for slot in range(SLOTS)
+                if row[slot] != EMPTY
+            ]
+            entry = RefineryCost(name=row[NAME_COLUMN], cost=cost)
+            self.add(entry.name, entry)

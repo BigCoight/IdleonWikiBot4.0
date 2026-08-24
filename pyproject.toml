@@ -1,0 +1,34 @@
+# Tool configuration only. This project is a codebase, not an installable package.
+
+[tool.ruff]
+line-length = 90
+target-version = "py313"
+
+[tool.ruff.lint]
+select = [
+    "E",    # pycodestyle
+    "F",    # pyflakes
+    "I",    # import sorting
+    "UP",   # pyupgrade
+    "B",    # bugbear
+    "SIM",  # simplify
+    "RET",  # return consistency
+    "C4",   # comprehensions
+]
+ignore = [
+    "E501",  # line length is handled by the formatter
+]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/*" = ["B011"]
+
+[tool.mypy]
+python_version = "3.13"
+strict = true
+warn_unreachable = true
+files = ["extract", "models", "repos", "logic", "export", "store", "cli.py", "tests"]
+
+# tree-sitter's generated language bindings ship no stubs.
+[[tool.mypy.overrides]]
+module = ["tree_sitter_javascript.*"]
+ignore_missing_imports = true

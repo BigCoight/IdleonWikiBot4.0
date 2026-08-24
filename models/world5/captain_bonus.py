@@ -1,0 +1,18 @@
+"""CaptainBonus."""
+
+from __future__ import annotations
+
+from models.base import Model, column
+from models.types import Count, DisplayText
+
+
+class CaptainBonus(Model):
+    """One CaptainBonus row."""
+
+    min: Count = column(0)
+    max: Count = column(1)
+    filler: Count = column(2)
+    bonus: DisplayText = column(3)
+
+    class Meta:
+        width = 4

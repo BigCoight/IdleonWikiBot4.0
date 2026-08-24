@@ -1,0 +1,179 @@
+# Which table an asset family's trailing number counts through.
+#
+# Asset filenames are prefix + index: `SumUpgIc7.png` is a picture of something
+# that is seventh in some table. A binding says which table, so the catalogue can
+# put a real name on the file.
+#
+# `evidence` records why the binding is believed, and is not decoration:
+#
+#   code   the bundle builds the filename by concatenation somewhere that says
+#          what is being drawn -- `addImgInst("SumUpgIc" + r + ".png")` inside
+#          the summoning UI. This is the only evidence that demonstrates anything.
+#   count  the table has exactly as many rows as the family has files, and
+#          nothing contradicts it. Weak on its own: 127 families match some
+#          repository by size, most of them by coincidence.
+#   wiki   someone who knows the game said so. Better than either of the above.
+#
+# `offset` is the number on the first file: `Statue1.png` is the first statue.
+#
+# Proposals for the families still unbound are in `docs/asset-families.md`.
+# Regenerate that with:
+#
+#   python -m tools.asset_families
+
+# ----------------------------------------------------------------------
+# Confirmed from the game's own code: the bundle reads the repository's own
+# section in the same expression that builds the filename, and the family is
+# the right size to be a picture of every row. Either test alone produces
+# false positives -- the summoning UI reads `SummonUPG` while drawing eight
+# button sprites, which are not the 82 upgrades -- so both are required.
+# ----------------------------------------------------------------------
+
+[[family]]
+prefix = "ConTower"
+repo = "BuildingRepo"
+offset = 0
+evidence = "code"
+note = "built next to a read of TowerInfo; 27 files for 27 towers"
+
+[[family]]
+prefix = "ConTowerB"
+repo = "BuildingRepo"
+offset = 0
+evidence = "code"
+note = "built next to a read of TowerInfo; 30 files, three of them spare"
+
+[[family]]
+prefix = "NjJupg"
+repo = "JadeUpgradeRepo"
+offset = 0
+evidence = "code"
+note = "built next to a read of JadeUpg; 51 files, the last one spare"
+
+[[family]]
+prefix = "Refinery"
+repo = "RefineryCostRepo"
+offset = 1
+evidence = "code"
+note = "built next to a read of RefineryInfo; Refinery1 is the first salt"
+
+[[family]]
+prefix = "UISkillIcon"
+repo = "TalentRepo"
+offset = 0
+evidence = "code"
+note = "built as `UISkillIcon` + AttackLoadout[...], which holds talent ids; 690 icons for 680 talents"
+
+# The card sets. Proven outright: the game builds the filename as
+# `addImgInst("2Cards" + CardStuff[set][card][1] + ".png")`, and column 1 is the
+# card id -- so the file is named after the id, not a position. Each set's letter
+# is the first character of its ids, so the families bind by key.
+
+[[family]]
+prefix = "2CardsA"
+repo = "CardRepo"
+key = "A{index}"
+evidence = "code"
+
+[[family]]
+prefix = "2CardsB"
+repo = "CardRepo"
+key = "B{index}"
+evidence = "code"
+
+[[family]]
+prefix = "2CardsC"
+repo = "CardRepo"
+key = "C{index}"
+evidence = "code"
+
+[[family]]
+prefix = "2CardsD"
+repo = "CardRepo"
+key = "D{index}"
+evidence = "code"
+
+[[family]]
+prefix = "2CardsE"
+repo = "CardRepo"
+key = "E{index}"
+evidence = "code"
+
+[[family]]
+prefix = "2CardsF"
+repo = "CardRepo"
+key = "F{index}"
+evidence = "code"
+
+[[family]]
+prefix = "2CardsG"
+repo = "CardRepo"
+key = "G{index}"
+evidence = "code"
+
+[[family]]
+prefix = "2CardsH"
+repo = "CardRepo"
+key = "H{index}"
+evidence = "code"
+
+[[family]]
+prefix = "2CardsI"
+repo = "CardRepo"
+key = "I{index}"
+evidence = "code"
+
+[[family]]
+prefix = "2CardsJ"
+repo = "CardRepo"
+key = "J{index}"
+evidence = "code"
+
+[[family]]
+prefix = "2CardsX"
+repo = "CardRepo"
+key = "X{index}"
+evidence = "code"
+
+[[family]]
+prefix = "2CardsY"
+repo = "CardRepo"
+key = "Y{index}"
+evidence = "code"
+
+[[family]]
+prefix = "2CardsZ"
+repo = "CardRepo"
+key = "Z{index}"
+evidence = "code"
+
+# Guild emblems. GuildIcons gives each shape the range of icon numbers it covers
+# and one colour name per number, so the repository is keyed by that number.
+[[family]]
+prefix = "Gicon"
+repo = "GuildIconRepo"
+key = "{index}"
+evidence = "count"
+note = "GuildIcons covers icons 0..123; the family is 124 files, 0..123"
+
+[[family]]
+prefix = "G2icon"
+repo = "GuildIconRepo"
+key = "{index}"
+evidence = "count"
+note = "the second style of the same 124 emblems"
+
+# Dungeon RNG items: 48 items, and the game ships one spare icon.
+[[family]]
+prefix = "DungItems"
+repo = "DungeonItemRepo"
+offset = 0
+evidence = "code"
+note = "built next to a read of DungItems; 49 files for 48 items"
+
+[[family]]
+prefix = "DungItemsB"
+repo = "DungeonItemRepo"
+offset = 0
+evidence = "code"
+note = "the second style of the same 48 items"
