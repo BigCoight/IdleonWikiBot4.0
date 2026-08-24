@@ -34,19 +34,29 @@ There is no `.git`. The `.gitignore` at the root describes rules nothing is
 enforcing, and the `!sections/*/_manifest.json` exception it claims preserves
 history preserves nothing — those files survive because nobody has deleted them.
 
-Per decision 25 the archive is committed, so `git init` is part of this task.
-Per decision 35 it lands as **two commits** -- the source first, then the archive
-including the blob seed, so the first entry in `git log` is not one
-undifferentiated 39 MB import. No remote is configured and nothing is pushed.
+`git init` is part of this task and has been done: one commit, `main`, no
+remote, nothing pushed.
+
+**The archive itself is not in it.** Decision 46 supersedes 25, 34 and 35: AJ
+chose a local archive after it had been built and committed, so `archive/` is
+gitignored and the repository holds only the code. The measurements below still
+stand and are why the archive is raw JSON rather than gzipped, but the git cost
+they were weighing is no longer being paid at all -- the repository is 300.79 KiB
+instead of 41.13 MiB.
+
+The consequence to keep in view: `archive/` is now the only thing here with no
+second copy. `sections/` and `exported/` are gitignored too, and rebuild from the
+installed game with two commands. A capture rebuilds from nothing.
 
 ## Storage — raw JSON, committed
 
-Per decision 25 the archive is stored **uncompressed** and committed to git. The
-original brief proposed per-file gzip; measured, that is the worse option. Two
-versions committed cost 364 KB marginal as raw JSON against 572 KB gzipped,
+The archive is stored **uncompressed**. The original brief proposed per-file
+gzip; measured, that is the worse option even before decision 46 took it out of
+git -- two versions cost 364 KB marginal as raw JSON against 572 KB gzipped,
 because consecutive builds are near-identical and git deltas them while a gzip
-stream defeats delta compression. Raw is smaller in history and readable in a
-diff. The price is working-tree size, and it is accepted.
+stream defeats delta compression. Raw is readable, and now that the archive is
+local (decision 46) the only remaining cost is working-tree size, which is
+accepted.
 
 The Python package that manages it is `store/`, not `archive/` -- the two cannot
 share a directory name, and the data keeps the name a human types (decision 32).
@@ -197,7 +207,7 @@ shape — leave it discoverable, do not pre-build the protocol here.
 
 | Question | Answer | Decision |
 | --- | --- | --- |
-| Commit to git, or local? | `git init`, commit raw JSON | 25 |
+| Commit to git, or local? | `git init`; archive raw JSON, but local | 25, 46 |
 | Full export or digest? | Full keyed export | 26 |
 | Labelling | Manual `--label`, buildid recorded | 27 |
 | Markdown changelog? | Yes, `docs/changelog/<label>.md` | 28 |
@@ -205,8 +215,9 @@ shape — leave it discoverable, do not pre-build the protocol here.
 | Redrawn art | Content-addressed blob store, all images | 30 |
 | Package name vs data directory | Code `store/`, data `archive/` | 32 |
 | `data.json` encoding and keys | `compact()`, keyed by category-relative path | 33 |
-| Blobs in git? | Yes, sharded, verified on write | 34 |
-| First commit | Two: source, then archive | 35 |
+| Blobs sharded and verified on write? | Yes | 34 |
+| Archive in git? | **No -- `archive/` is local** | 46 |
+| First commit | One: the source alone | 46 |
 | mypy scope | Widened to `store`, `logic`, `export` | 36 |
 | Back-fill scope | The five on disk; the 93 codefiles are a separate task | 37 |
 

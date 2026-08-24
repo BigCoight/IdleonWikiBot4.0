@@ -10,9 +10,10 @@ JavaScript bundle and publishes it to idleon.info and a wiki. It is a complete
 rewrite of 3.0 — same data, new architecture, AST-based rather than regex-based.
 
 **Build state: working and clean.** 61 repositories, 4,683 rows, 307 sections,
-17,936 catalogued assets, 997 deciphered logic rules, 321 tests, `ruff` and
-`mypy --strict` clean. 12 recorded problems, all genuine duplicate names in the
-game's own data.
+17,936 catalogued assets, 997 deciphered logic rules, 341 tests, `ruff` and
+`mypy --strict` clean over 228 files. 12 recorded problems, all genuine
+duplicate names in the game's own data. Five versions are captured in the
+archive, with 16,232 image blobs.
 
 **This job is three things AJ asked for in one message:**
 
@@ -21,11 +22,13 @@ game's own data.
    build and compares it to the last.
 3. Possibly a small GUI.
 
-**The finding that reorders those priorities:** the four comparison commands work,
-but three of their four inputs are gitignored, and Steam overwrites the game bundle
-in place. Old builds cannot be re-fetched. So every patch that lands before the
-archive exists permanently destroys the ability to compare against it. **Task 01
-comes first**, ahead of the refactor.
+**The finding that reordered those priorities:** the four comparison commands
+worked, but three of their four inputs were gitignored, and Steam overwrites the
+game bundle in place. Old builds cannot be re-fetched, so every patch that landed
+before the archive existed permanently destroyed the ability to compare against
+it. Task 01 went first, ahead of the refactor, and is **done**: `python -m cli
+update --label <n>` now reads the installed build, runs the pipeline, files the
+capture, and prints what changed since the last one.
 
 **The finding that shrinks the refactor:** only 20 of 530 functions exceed 40
 lines. This codebase does not need a sweeping restructure. Four specific places do.
@@ -34,7 +37,7 @@ lines. This codebase does not need a sweeping restructure. Four specific places 
 
 | # | Task | Prompt | Model | Effort | Blocked | Files |
 | --- | --- | --- | --- | --- | --- | --- |
-| 01 | [Version archive + `update`/`changelog`](tasks/01-version-archive.md) | [dispatch](prompts/01-version-archive.md) | **Opus** | L | — **in progress, not done** | `store/`, `archive/`, `cli.py` |
+| 01 | [Version archive + `update`/`changelog`](tasks/01-version-archive.md) | [dispatch](prompts/01-version-archive.md) | **Opus** | L | ✅ **done** | `store/`, `archive/`, `cli.py`, `export/diff.py`, `export/run.py` |
 | 02 | [Split `cli.py` into a package](tasks/02-cli-package.md) | [dispatch](prompts/02-cli-package.md) | Sonnet | M | after 01 | `cli.py` → `cli/`, `pyproject.toml` |
 | 03 | [Gather the four diffs into `diff/`](tasks/03-diff-package.md) | [dispatch](prompts/03-diff-package.md) | Sonnet | M | after 01; **order vs 06** | `extract/diff.py`, `extract/asset_diff.py`, `logic/diff.py`, `export/diff.py` |
 | 04 | [Split `extract/runner.py`](tasks/04-runner-split.md) | [dispatch](prompts/04-runner-split.md) | Sonnet | M | — **ready** | `extract/runner.py`, `logic/rewrite.py` |
@@ -59,28 +62,42 @@ the renderer 07 serves. 07 is the app AJ asked for on 2026-08-24.
 
 06 can start now and does not touch anything 01 is still finishing.
 
-### Task 01 is not finished
+### Task 01 is done
 
-Reviewed 2026-08-24 against its own acceptance criteria. The implementation is
-substantially there — `store/` is seven modules, `archive/` holds five back-filled
-versions plus `blobs/` and `index.json`, and `cli.py` has gained `update`,
-`archive` and `changelog`. Decisions 32–37 were recorded properly.
+The three things the 2026-08-24 review found outstanding have been closed, and
+the review was right about all three.
 
-Three things are outstanding and the task must not be marked done until they are:
+1. **Tests: 321 → 341.** `tests/test_archive.py` is 18, and `tests/test_diffs.py`
+   gained 2 for the key change in `export/diff.py`. They cover capture, an
+   uncaptured artefact recorded as `null` rather than `0`, a version with no
+   bundle hash, a label held by a different bundle, re-capture replacing in place,
+   the no-op re-capture, `--force`, capture-order ordering with labels that sort
+   backwards, a missing artefact naming the command that writes it, the blob store
+   refusing two pictures under one hash, and the round trip with `sections/` and
+   `exported/` deleted.
+2. **Git repository: created.** One commit on `main`, no remote, nothing pushed.
+   Not the two of decision 35 — AJ decided mid-task that the archive is local
+   (decision 46), which supersedes the storage half of 25, 34's first clause and
+   35 entirely. The archive commit was made, then dropped and its objects pruned;
+   the repository is 300.79 KiB.
+3. **The board was not updated.** This is that.
 
-1. **No tests.** The suite is still 321, exactly what it was before the task
-   started, and there is no `tests/test_store.py` or equivalent. The brief requires
-   tests for capture, no-op re-capture, `--force`, capture-order ordering with
-   labels that do not sort, and a version whose artefacts are missing. None exist.
-   Step 5 of the prompt template was not met.
-2. **No git repository.** `git rev-parse` still fails. Decisions 25 and 35 both
-   depend on the archive being committed, and decision 35 specifies two commits —
-   source first, then the archive with its blob seed. Until this happens the
-   archive has no backup, which was the entire argument for building it.
-3. **The board was not updated**, which is step 6.
+`ruff` and `mypy --strict` are clean, mypy now over 228 files rather than 207 —
+`store`, `logic` and `export` were added to the `files` list (decision 36), which
+closed a gap where `coding_style.md` claimed a coverage `pyproject.toml` did not
+have.
 
-None of this contradicts the work that was done; the archive itself looks right.
-It is unfinished, not wrong.
+Verified against the real pipeline, not only fixtures: 2.32 re-extracted, all five
+versions captured, the blob store seeded with 16,232 images, and `changelog`
+producing the 1.18 → 1.19 report — 5 of 61 repositories changed, 13 rules changed,
+3 rules added, and the asset comparison correctly refusing to run because 1.18 has
+no asset list.
+
+**One thing was found and deliberately not done.** 93 historical bundles are still
+on disk in `codefiles/`, back to May 2021. Back-filling them is possible and will
+never be cheaper, but it is hours of pipeline, ~650 MB of working tree, no assets
+for any of them, and many will fail to build against today's models. Decision 37
+makes it a separate task rather than a clause in this one.
 
 ### Deliberately not in scope
 
@@ -97,24 +114,35 @@ It is unfinished, not wrong.
 
 **None blocking.** The nine questions that blocked Tasks 01 and 05 were put to AJ
 on 2026-08-24 and all nine were answered, along with a tenth that surfaced while
-checking them. They are recorded with their reasoning as decisions 25–31 in
-`context/decisions_log.md` and the two briefs have been rewritten to match. Do not
-reopen them; a worker that wants to is misreading the brief.
+checking them, and six more during Task 01's implementation. They are recorded
+with their reasoning as decisions 25–37 and 46 in `context/decisions_log.md` and
+the briefs have been rewritten to match. Do not reopen them; a worker that wants
+to is misreading the brief.
 
-Two things a worker must still ask before acting, because they are not decisions
-so much as moments:
+Still open, and none of them blocking.
 
-- **Task 01 runs `git init`.** The project is not a git repository today.
-  Confirm with AJ what the first commit contains before making it, and push
-  nowhere without asking.
+- **Why is the archive local?** Decision 46 records what AJ chose on 2026-08-24
+  and what it costs, but not the reason, and the reasoning is the half of a
+  decision that stops it being reopened. One line from AJ completes it.
+- **Where does `archive/` get backed up?** It is now the only thing in the
+  project with no second copy anywhere. `sections/` and `exported/` are
+  gitignored too but rebuild from the installed game with two commands; a
+  capture rebuilds from nothing, and 38.6 MiB of it is art a later patch can
+  redraw out of existence.
+- **Pushing anywhere** is still a question, and a sharper one than it was: with
+  the archive local, a remote protects the code, which can be rebuilt, and not
+  the captures, which cannot. `git init` is done — one commit on `main`, no
+  remote, nothing pushed.
+- **Back-filling the 93 historical bundles** in `codefiles/`, back to May 2021.
+  Possible, never cheaper than now, and its own task (decision 37).
 - **Task 05: anything beyond the changelog** — browsing assets, searching rules?
-  Choosing a report over an app made this moot for now. Ask before adding.
+  Ask before adding.
 
 ### What was decided
 
 | # | Question | Answer |
 | --- | --- | --- |
-| 1 | Archive in git, or local? | `git init`, commit **raw JSON** — measured smaller in history than gzip, and readable |
+| 1 | Archive in git, or local? | ~~`git init`, commit raw JSON~~ → **local**. `git init` stands; the archive is gitignored (decision 46, superseding 25/34/35) |
 | 2 | Full export or digest? | Full keyed export |
 | 3 | Labelling | Manual `--label`, `sha256` is identity, buildid recorded |
 | 4 | Retention | All versions |

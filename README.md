@@ -16,6 +16,7 @@ string-slicing helpers that stood in for a parser.
 | 2. Model and repository base layer | **done** |
 | 3. Vertical slice (`JadeUpgrade`, `ItemDetail`) | **done** — both verified against 3.0 at 2.28 |
 | 4. Section diff report | **done** |
+| 4b. Version archive, `update` and `changelog` | **done** — 5 versions captured |
 | 5. Port the remaining data types | **batch 01 started** — world 6 |
 | 6. Recipes, items, enemies | not started |
 | 7. Upload package and docs | not started |
@@ -179,10 +180,88 @@ python -m cli logic --version 1.19 --markdown
 
 ## Patch day
 
-Extract the new version, then ask what changed:
+One command. It reads the installed build, runs the whole pipeline over it, files
+the result in the archive, and prints what changed since the last capture:
 
 ```bash
-python -m cli sections-diff 2.35 1.19
+python -m cli update --label 1.20
+```
+
+The bundle is identified by its `sha256`, so running this again on an install
+that has not been patched costs a read and a sentence:
+
+```
+already captured as 1.19 (1251d9b28be3, captured 2026-08-24 21:51:14)
+Nothing was rebuilt. Pass --force to do it anyway.
+```
+
+The report is four comparisons, inventory first -- a section that appeared means
+the bot is not reading something the game now ships, and that outranks a number
+moving. It is also written to `docs/changelog/<label>.md`, because a report that
+only reaches the scrollback accumulates nothing.
+
+### The archive
+
+The game carries no version number and Steam overwrites the bundle in place, so
+three of the four comparisons read files that exist only until the next patch.
+`archive/` keeps them:
+
+```
+archive/
+  index.json          the register, in capture order
+  <label>/
+    manifest.json     section inventory
+    assets.json       asset list, with content hashes
+    rules.json        deciphered logic
+    data.json         every keyed repository, merged
+  blobs/
+    <aa>/<hash>.png   one copy of every distinct image ever seen
+```
+
+A build is identified by its bundle hash; the label is supplied by hand and is an
+annotation, not an ordering. `archive/index.json` is in **capture** order, which
+is not label order -- the game was renumbered, so `1.19` is newer than `2.35`.
+
+`archive/blobs/` is what makes the before-and-after of a redrawn icon possible at
+all. Those bytes come out of the pak, and the pak for the *previous* build is
+gone, so every distinct image is stored once under the content hash the asset
+manifest already records. 16,232 blobs and 38.6 MiB on 1.19; later captures store
+only what they have not seen.
+
+```bash
+python -m cli archive list                                  # what is captured
+python -m cli archive capture --version 1.19 --images       # import what is on disk
+python -m cli changelog                                     # the last two
+python -m cli changelog 2.35 1.19                           # or a named pair
+```
+
+`archive/` is gitignored and local. Note what that means: `sections/` and
+`exported/` are gitignored too, but they rebuild from the installed game with two
+commands, and **a capture rebuilds from nothing**. Back it up somewhere that is
+not this machine.
+
+A capture that lacks an artefact records that it lacks it, and a comparison that
+needs a missing one says which command writes it rather than reporting no
+changes:
+
+```
+4. ASSETS -- what art was added, removed or redrawn
+
+1.18 has no assets.json, so what art was added, removed or redrawn cannot be
+compared.
+It is written by:
+    python -m cli extract --version 1.18 --pak <that build's default.pak>
+```
+
+### The comparisons on their own
+
+Each is also a command, against the live `sections/` and `exported/` trees:
+
+```bash
+python -m cli sections-diff 2.35 1.19    # what the bundle gained or lost
+python -m cli data-diff 1.18 1.19        # which rows and fields moved
+python -m cli logic-diff 1.18 1.19       # which rules changed
+python -m cli assets-diff 1.18 1.19      # what art changed
 ```
 
 ```
@@ -199,10 +278,10 @@ NEW sections (44)
 ```
 
 Because sections are *discovered* rather than registered by hand, a section that
-appears, disappears or stops evaluating shows up here immediately. In 3.0 a renamed
-section produced an empty string and the missing data went unnoticed.
+appears, disappears or stops evaluating shows up here immediately. In 3.0 a
+renamed section produced an empty string and the missing data went unnoticed.
 
-Add `--strict` to exit non-zero when anything appeared, vanished or broke.
+Add `--strict` to any of them to exit non-zero when anything changed.
 
 ## Development
 
