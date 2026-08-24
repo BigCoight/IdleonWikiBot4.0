@@ -1,0 +1,9 @@
+# Extraction
+tree-sitter>=0.25
+tree-sitter-javascript>=0.25
+
+# Models
+pydantic>=2.9
+
+# Wiki output
+Jinja2>=3.1

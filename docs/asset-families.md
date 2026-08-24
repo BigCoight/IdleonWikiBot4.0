@@ -1,0 +1,358 @@
+# Asset families still to identify
+
+Each row is a set of asset files named `<prefix><number>`, which is the
+game rendering some table as pictures. Naming the pictures means saying
+which table -- and that is a judgement I should not make on a size
+coincidence, so these are proposals, not findings.
+
+To confirm one, add it to `overrides/asset_families.toml`:
+
+```toml
+[[family]]
+prefix = "SumUpgIc"
+repo = "SummonUpgradeRepo"
+offset = 0            # index of the first member
+evidence = "code"     # code | count | wiki
+```
+
+`offset` is the number on the *first* file: `Statue1.png` is the first
+statue, so offset 1.
+
+**22 families confirmed**, covering 1435 assets. **325 left**, covering 8505.
+
+**Reads its section** is a repository whose own section is read right where
+the filename is built -- the game's own answer, and the only column that
+settles anything on its own.
+
+Columns: **Reads** is the table the game looks at in the same expression that
+builds the filename, and **Where used** the function around it. Those two are
+the game's own account of itself. **Same size** and **Similar name** are
+hints and nothing more.
+
+| Family | Files | Range | Reads its section | Reads | Where used | Same size | Similar name |
+| --- | ---: | --- | --- | --- | --- | --- | --- |
+| `Titan` | 35 | 0..34 | **Titan** | `CurrentMap`, `Titans` | — | Titan | Titan |
+| `EquipmentStatues` | 32 | 1..32 | — | `InventoryOrder`, `CurrentMap` | `RandomEvent.BossKilledNice`, `WeeklySHOP` | Statue | Statue |
+| `CardsZ` | 27 | 0..26 | — | `Cards`, `ItemDefinitionsGET` | `performETCaction` | Building | Card |
+| `CardsJ` (as `Cards`) | 25 | 1..99 (gaps) | — | `Cards`, `ItemDefinitionsGET` | `OnPlayStart3`, `initialize2` | KeychainBonus, WeeklyTask, Prayer | Card |
+| `NjItem` | 15 | 0..14 | — | `Ninja` | `performETCaction`, `Ninja.GenerateItem` | AtomCollider | DungeonItem, ItemDetail |
+| `Fish` | 14 | 1..14 | — | `MonsterDefinitionsGET`, `MonsterAlive` | `CreateMonster`, `ResourceGather` | DungeonEnhancement, DreamUpgrade | BigFishBonus |
+| `FishingRod` (as `Fishing`) | 13 | 1..13 | — | `MonsterDefinitionsGET`, `AFKtarget` | `AFKgains`, `AFKfoodsTimeRedux` | PetUpgrade | BigFishBonus |
+| `WorshipSkull` (as `Worship`) | 12 | 1..12 | — | `Platforms`, `ItemToDisplayStats` | `SkillStats`, `skillstats2` | LampWish | SkullShop |
+| `CritterCard` (as `Critter`) | 11 | 1..11 | — | `CurrentMap` | `TrappingStuffs` | SaltLick | Card |
+| `PetEgg` | 11 | 1..11 | — | `Breeding`, `ItemQuantity` | `SkullShopDesc`, `MonsterDrops` | SaltLick | PetGene, PetUpgrade |
+| `Dung` | 8 | 1..8 | — | `EquipmentOrder`, `InventoryOrder` | `TotalStats` | DivinityStyle, SummonUnit | DungeonItem, DungeonEnhancement, FlurboShop |
+| `SoulCard` (as `Soul`) | 8 | 1..8 | — | `CurrentMap`, `PrayerInfo` | `CastAttack2` | DivinityStyle, SummonUnit | Card |
+| `NPCtoken` | 41 | 1..41 | — | `Cards` | `OnPlayStart3` | Bribe, Artifact | — |
+| `EquipmentNametag` | 37 | 1..41 (gaps) | — | `InventoryOrder`, `ChestOrder` | `Gallery.InitializeNametagBonuses` | GamingPalette | — |
+| `StatueG` | 33 | 1..33 | — | `StatueG`, `ItemDefinitionsGET` | `QuestComplete`, `initialize2` | — | Statue |
+| `EquipmentKeychain` | 30 | 0..29 | — | `ItemMap` | `GiveItem` | — | KeychainBonus |
+| `StampC` | 29 | 1..121 (gaps) | — | `DummyNumbersStatManager`, `StampLevel` | `RunCodeOfType.StampNames`, `StampDetails` | Feather, TerritoryFight, NinjaUpgrade | — |
+| `Ribbon` | 28 | 0..27 | — | `Ribbon`, `Meals` | `initialize3`, `ActionBlock` | BubbaUpgrade | — |
+| `Trophy` | 25 | 1..25 | — | `Spelunk`, `ItemDefinitionsGET` | `Gallery.InitializeTrophyBonuses` | KeychainBonus, WeeklyTask, Prayer | — |
+| `CardsX` | 23 | 0..22 | — | `PixelHelperActor` | `dungeonKill` | — | Card |
+| `GemQ` (as `Gem`) | 19 | 1..19 | — | `CalcTalentDL1` | `TalentCalc`, `Labb.Dist` | FlurboShop | — |
+| `StatusSkull` | 17 | 0..16 | — | `PixelHelperActor`, `Holes` | `MonsterKill`, `dungeonKill` | — | SkullShop |
+| `Bug` | 15 | 1..15 | — | `MonsterDefinitionsGET`, `MapMonstersList` | `PlayerReach`, `NonDMGLinemonsterTypes` | AtomCollider | — |
+| `FoodG` | 15 | 1..15 | — | `OptionsListAccount`, `ItemQuantity` | `QuestComplete`, `1second` | AtomCollider | — |
+| `Line` | 15 | 1..15 | — | `DummyListDMGpixel`, `FamilyValuesMap` | `CreateDmgPixel` | AtomCollider | — |
+| `CatchingNet` (as `Catching`) | 13 | 1..13 | — | `MonsterDefinitionsGET`, `AFKtarget` | `AFKgains`, `CastAttack2` | PetUpgrade | — |
+| `MaxCapBagB` (as `Max`) | 13 | 0..12 | — | `MonsterDefinitionsGET`, `AFKtarget` | `DamageDealed`, `RunCodeOfTypeXforThingY.OverkillStuffs` | PetUpgrade | — |
+| `MaxCapBagF` (as `Max`) | 13 | 0..12 | — | `MonsterDefinitionsGET`, `AFKtarget` | `DamageDealed`, `RunCodeOfTypeXforThingY.OverkillStuffs` | PetUpgrade | — |
+| `MaxCapBagFi` (as `Max`) | 13 | 0..12 | — | `MonsterDefinitionsGET`, `AFKtarget` | `DamageDealed`, `RunCodeOfTypeXforThingY.OverkillStuffs` | PetUpgrade | — |
+| `MaxCapBagM` (as `Max`) | 13 | 1..13 | — | `MonsterDefinitionsGET`, `AFKtarget` | `DamageDealed`, `RunCodeOfTypeXforThingY.OverkillStuffs` | PetUpgrade | — |
+| `MaxCapBagT` (as `Max`) | 13 | 0..12 | — | `MonsterDefinitionsGET`, `AFKtarget` | `DamageDealed`, `RunCodeOfTypeXforThingY.OverkillStuffs` | PetUpgrade | — |
+| `MaxCapBagS` (as `Max`) | 12 | 0..11 | — | `MonsterDefinitionsGET`, `AFKtarget` | `DamageDealed`, `RunCodeOfTypeXforThingY.OverkillStuffs` | LampWish | — |
+| `MaxCapBagTr` (as `Max`) | 12 | 0..11 | — | `MonsterDefinitionsGET`, `AFKtarget` | `DamageDealed`, `RunCodeOfTypeXforThingY.OverkillStuffs` | LampWish | — |
+| `Critter` | 11 | 1..11 | — | `CurrentMap` | `TrappingStuffs` | SaltLick | — |
+| `CogSma` (as `CogSm`) | 10 | 0..9 | — | `CogOrder`, `Number2Letter` | `ResearchStuff.SmallCogBonusTOTAL` | GamingBox, ZenithMarket | — |
+| `CogSmb` (as `CogSm`) | 10 | 0..9 | — | `CogOrder`, `Number2Letter` | `ResearchStuff.SmallCogBonusTOTAL` | GamingBox, ZenithMarket | — |
+| `MaxCapBag` (as `Max`) | 10 | 1..10 | — | `MonsterDefinitionsGET`, `AFKtarget` | `DamageDealed`, `RunCodeOfTypeXforThingY.OverkillStuffs` | GamingBox, ZenithMarket | — |
+| `Timecandy` | 10 | 1..10 | — | `DummyNumbersStatManager`, `SteamAchieves` | `GenerateMonsterDrops` | GamingBox, ZenithMarket | — |
+| `ChatPopup` (as `Chat`) | 9 | 1..9 | — | `Chat`, `DummyList2` | `initialize1`, `FriendsListREALz` | RefineryCost, Shrine, OrionUpgrade | — |
+| `NjGem` | 8 | 0..7 | — | `OptionsListAccount`, `Ninja` | `Ninja.GemstoneBonus` | DivinityStyle, SummonUnit | — |
+| `Soul` | 8 | 1..8 | — | `CurrentMap`, `PrayerInfo` | `CastAttack2` | DivinityStyle, SummonUnit | — |
+| `Tree` | 8 | 7..14 | — | `MonsterDefinitionsGET`, `MonsterAlive` | `PlayerReach`, `CreateMonster` | DivinityStyle, SummonUnit | — |
+| `FarmCrop` | 330 | 0..329 | — | `FarmCrop`, `FarmUpg` | `removeitems`, `FarmingStuffs.CropSCbonus` | — | — |
+| `Plat` | 202 | 0..201 | — | `Tasks`, `ChestQuantity` | `ItemToCraftCostTYPE`, `5sec` | — | — |
+| `TaskAchA` (as `TaskAch`) | 70 | 1..70 | — | `Number2Letter` | — | ArcadeBonus | WeeklyTask |
+| `TaskAchB` (as `TaskAch`) | 70 | 1..70 | — | `Number2Letter` | — | ArcadeBonus | WeeklyTask |
+| `TaskAchC` (as `TaskAch`) | 70 | 1..70 | — | `Number2Letter` | — | ArcadeBonus | WeeklyTask |
+| `TaskAchD` (as `TaskAch`) | 70 | 1..70 | — | `Number2Letter` | — | ArcadeBonus | WeeklyTask |
+| `Sushi` | 59 | 0..58 | — | `Sushi`, `Research` | `initialize3`, `SushiStuff.FuelGen` | — | — |
+| `StampB` | 58 | 1..58 | — | `DummyNumbersStatManager` | `RunCodeOfType.StampNames`, `StampDetails` | — | — |
+| `GemP` (as `Gem`) | 55 | 1..57 (gaps) | — | `CalcTalentDL1` | `TalentCalc`, `Labb.Dist` | — | — |
+| `PachiUpgBar` | 50 | 0..49 | — | `ArcadeShopInfo` | — | InfiniteTerritory, JadeUpgrade, LegendTalent | JadeUpgrade, Upgrade, DreamUpgrade |
+| `BGselectIcon` | 48 | 0..47 | — | `BGselected` | — | DungeonItem | GuildIcon, Talent |
+| `StampA` | 46 | 1..129 (gaps) | — | `DummyNumbersStatManager` | `RunCodeOfType.StampNames`, `StampDetails` | — | — |
+| `InvStorage` | 43 | 1..99 (gaps) | — | `InvStorageUsed`, `ItemDefinitionsGET` | `performETCaction` | — | — |
+| `Arti` | 41 | 0..40 | — | `Sailing` | — | Bribe, Artifact | Artifact |
+| `SailT` | 35 | 0..34 | — | `SailChests`, `CurrentMap` | — | Titan | SaltLick |
+| `TaskAchF` (as `TaskAch`) | 35 | 1..35 | — | `Number2Letter` | — | Titan | WeeklyTask |
+| `aUpgradesG` | 35 | 0..34 | — | `DummyNumber5` | — | Titan | Upgrade, JadeUpgrade, DreamUpgrade |
+| `aUpgradesO` | 35 | 0..34 | — | `DummyNumber5` | — | Titan | Upgrade, JadeUpgrade, DreamUpgrade |
+| `aUpgradesP` | 35 | 0..34 | — | `DummyNumber5` | — | Titan | Upgrade, JadeUpgrade, DreamUpgrade |
+| `aUpgradesY` | 35 | 0..34 | — | `DummyNumber5` | — | Titan | Upgrade, JadeUpgrade, DreamUpgrade |
+| `PrayerSmol` | 25 | 0..24 | — | `PrayersActive` | — | KeychainBonus, WeeklyTask, Prayer | Prayer |
+| `NjTrP` | 23 | 0..22 | — | `Ninja`, `DummyList2` | `Ninja.PristineBon`, `Ninja.GenerateItem` | — | — |
+| `BubbaDice` | 20 | 1..20 | — | `Bubba` | — | SkullShop, PoppyUpgrade | BubbaUpgrade |
+| `FishTKweight` | 18 | 0..17 | — | `FishingToolkit`, `PersonalValuesMap` | — | GuildBonus | BigFishBonus |
+| `GamingItem3_` | 16 | 0..15 | — | `GamingSprout` | — | MarketInfo | GamingPalette, GamingSuperbits, GamingBox |
+| `CaveBoss` | 15 | 0..14 | — | `QuestComplete` | — | AtomCollider | ArcadeBonus |
+| `FishTKline` | 15 | 0..14 | — | `FishingToolkit`, `PersonalValuesMap` | — | AtomCollider | Shrine, BigFishBonus |
+| `Start` | 13 | 0..12 | — | `StartupImgInst` | — | PetUpgrade | Statue |
+| `DivGod` | 11 | 0..10 | — | `Divinity`, `OptionsListAccount` | — | SaltLick | DivinityStyle |
+| `TaskRank` | 11 | 0..10 | — | `Tasks` | — | SaltLick | WeeklyTask |
+| `CaveRockd` (as `CaveRock`) | 10 | 0..9 | — | `Number2Letter` | — | GamingBox, ZenithMarket | Card |
+| `GamingPlanta` (as `GamingPlant`) | 10 | 0..9 | — | `Number2Letter`, `GamingSprout` | — | GamingBox, ZenithMarket | GamingPalette, GamingUpgrade, GamingSuperbits |
+| `GamingPlantb` (as `GamingPlant`) | 10 | 0..9 | — | `Number2Letter`, `GamingSprout` | — | GamingBox, ZenithMarket | GamingPalette, GamingBox, GamingUpgrade |
+| `GamingPlantc` (as `GamingPlant`) | 10 | 0..9 | — | `Number2Letter`, `GamingSprout` | — | GamingBox, ZenithMarket | GamingPalette, GamingUpgrade, GamingSuperbits |
+| `GamingPlantd` (as `GamingPlant`) | 10 | 0..9 | — | `Number2Letter`, `GamingSprout` | — | GamingBox, ZenithMarket | GamingPalette, GamingUpgrade, GamingSuperbits |
+| `GamingPlante` (as `GamingPlant`) | 10 | 0..9 | — | `Number2Letter`, `GamingSprout` | — | GamingBox, ZenithMarket | GamingPalette, GamingUpgrade, GamingSuperbits |
+| `GamingPlantf` (as `GamingPlant`) | 10 | 0..9 | — | `Number2Letter`, `GamingSprout` | — | GamingBox, ZenithMarket | GamingPalette, GamingUpgrade, GamingSuperbits |
+| `GamingPlantg` (as `GamingPlant`) | 10 | 0..9 | — | `Number2Letter`, `GamingSprout` | — | GamingBox, ZenithMarket | GamingPalette, GamingUpgrade, GamingSuperbits |
+| `GamingPlanth` (as `GamingPlant`) | 10 | 0..9 | — | `Number2Letter`, `GamingSprout` | — | GamingBox, ZenithMarket | GamingPalette, GamingUpgrade, GamingSuperbits |
+| `GamingPlanti` (as `GamingPlant`) | 10 | 0..9 | — | `Number2Letter`, `GamingSprout` | — | GamingBox, ZenithMarket | GamingPalette, GamingUpgrade, GamingSuperbits |
+| `GamingPlantj` (as `GamingPlant`) | 10 | 0..9 | — | `Number2Letter`, `GamingSprout` | — | GamingBox, ZenithMarket | GamingPalette, GamingUpgrade, GamingSuperbits |
+| `ResShape` | 10 | 0..9 | — | `Research` | — | GamingBox, ZenithMarket | ResearchGridBonus |
+| `Coral` | 9 | 0..8 | — | `Spelunk`, `PixelHelperActor` | — | RefineryCost, Shrine, OrionUpgrade | CoralReefUpgrade |
+| `DungeonA` | 8 | 1..8 | — | `PixelHelperActor`, `CurrentMap` | — | DivinityStyle, SummonUnit | DungeonItem, DungeonEnhancement, KeychainBonus |
+| `SumUpgBr` | 8 | 0..7 | — | `SummonUPG` | — | DivinityStyle, SummonUnit | SummonUpgrade, Upgrade, DreamUpgrade |
+| `SumUpgBt` | 8 | 0..7 | — | `SummonUPG` | — | DivinityStyle, SummonUnit | SummonUpgrade, GamingSuperbits, DreamUpgrade |
+| `UIbuttons` | 8 | 1..8 | — | `Number2Letter`, `PlayerAutoMoveTOGGLE` | — | DivinityStyle, SummonUnit | GuildBonus |
+| `CompassUpg` | 120 | 0..119 | — | `CustomMaps` | — | — | JadeUpgrade, DreamUpgrade, NinjaUpgrade |
+| `HoleUIbuildUpg` | 107 | 0..106 | — | `HolesInfo` | — | — | BubbaUpgrade, JadeUpgrade, DreamUpgrade |
+| `VaultUpg` | 90 | 0..89 | — | `Research` | — | — | JadeUpgrade, DreamUpgrade, NinjaUpgrade |
+| `ResObj` | 80 | 0..79 | — | `Research` | — | — | ResearchGridBonus |
+| `CookingM` | 74 | 0..73 | — | `OriginPixelActor` | — | Meal | — |
+| `CookingMB` | 74 | 0..73 | — | `Cooking`, `DummyNumber4` | — | Meal | — |
+| `ClassIcons` | 66 | 0..65 | — | `CharacterClass`, `Lv0` | — | — | GuildIcon, Talent |
+| `EventShopBuy` | 54 | 0..53 | — | `Number2Letter` | — | — | SkullShop, FlurboShop, ArcadeBonus |
+| `CardsF` | 51 | 1..51 | — | `CurrentMap` | — | — | Card |
+| `SushiUpg` | 45 | 0..44 | — | `Research` | — | — | SummonUpgrade, NinjaUpgrade, BubbaUpgrade |
+| `Dung2Map` | 43 | 0..42 | — | `Number2Letter` | — | — | DungeonItem, DungeonEnhancement, FlurboShop |
+| `StatueZ` | 40 | 1..40 | — | `StatueG` | — | — | Statue |
+| `GeneFill` | 34 | 0..33 | — | `PetsStored` | — | — | PetGene |
+| `GeneOver` | 34 | 0..33 | — | `PetsStored` | — | — | PetGene |
+| `GeneReady` | 34 | 0..33 | — | `PetsStored` | — | — | PetGene |
+| `TaskAchE` (as `TaskAch`) | 33 | 1..33 | — | `Number2Letter` | — | — | WeeklyTask |
+| `DungEqs` | 31 | 0..30 | — | `DungUpg` | — | — | DungeonItem, DungeonEnhancement, FlurboShop |
+| `MineUpg` | 30 | 0..29 | — | `Lv0` | — | — | NinjaUpgrade, SummonUpgrade, GamingSuperbits |
+| `PaRew` | 29 | 0..28 | — | `ArcadeRewardPossibilities`, `RANDOlist` | — | Feather, TerritoryFight, NinjaUpgrade | — |
+| `PetTerritoryBar` | 26 | 0..25 | — | `HolesInfo`, `Holes` | — | — | InfiniteTerritory, TerritoryFight, PetGene |
+| `Coins` | 25 | 1..25 | — | `DummyNumber4` | — | KeychainBonus, WeeklyTask, Prayer | — |
+| `Grass` | 24 | 0..25 (gaps) | — | `CurrentMap` | — | PostOfficeUpgrades, Sigil | — |
+| `aSiga` | 24 | 0..23 | — | `CauldronP2W` | — | PostOfficeUpgrades, Sigil | — |
+| `CardsD` | 21 | 1..21 | — | `CurrentMap` | — | — | Card |
+| `LevelReq` | 20 | 5..24 | — | `MiscText`, `NPCdialogue` | — | SkullShop, PoppyUpgrade | — |
+| `FoodHealth` | 19 | 1..19 | — | `OtherPlayers` | — | FlurboShop | — |
+| `NjHat` | 15 | 0..14 | — | `CustomMaps` | — | AtomCollider | — |
+| `Weight` | 15 | 1..15 | — | `FamilyValuesMap`, `FishingToolkitOwned` | — | AtomCollider | — |
+| `CaveRockh` (as `CaveRock`) | 14 | 0..13 | — | `Number2Letter` | — | DungeonEnhancement, DreamUpgrade | — |
+| `aVials` | 14 | 0..13 | — | `CauldronInfo` | — | DungeonEnhancement, DreamUpgrade | — |
+| `aVialsOverlay` | 14 | 0..13 | — | `CauldronInfo` | — | DungeonEnhancement, DreamUpgrade | — |
+| `CaveRockg` (as `CaveRock`) | 13 | 0..12 | — | `Number2Letter` | — | PetUpgrade | — |
+| `CaveElix` | 12 | 0..11 | — | `Spelunk` | — | LampWish | — |
+| `CaveRockf` (as `CaveRock`) | 12 | 0..11 | — | `Number2Letter` | — | LampWish | — |
+| `HoleGshape` | 12 | 0..11 | — | `OptionsListAccount` | — | LampWish | — |
+| `NjR` | 12 | 0..11 | — | `Ninja` | — | LampWish | — |
+| `CaveRocke` (as `CaveRock`) | 11 | 0..10 | — | `Number2Letter` | — | SaltLick | — |
+| `HoleWellFill` | 11 | 0..10 | — | `Holes` | — | SaltLick | — |
+| `ChestB` | 10 | 1..11 (gaps) | — | `OptionsListAccount`, `ColosseumInfo` | — | GamingBox, ZenithMarket | — |
+| `HoleFountainCoin` | 10 | 0..9 | — | `Holes` | — | GamingBox, ZenithMarket | — |
+| `HoleJar` | 10 | 0..9 | — | `Jars` | — | GamingBox, ZenithMarket | — |
+| `UIinventoryTabs` | 10 | 1..10 | — | `InventorySlotsOwned` | — | GamingBox, ZenithMarket | — |
+| `CaveRockc` (as `CaveRock`) | 9 | 0..8 | — | `Number2Letter` | — | RefineryCost, Shrine, OrionUpgrade | — |
+| `EquipmentRingsTempest` | 9 | 0..8 | — | `CustomMaps` | — | RefineryCost, Shrine, OrionUpgrade | — |
+| `NjBorderS` | 9 | 1..9 | — | `Spelunk` | — | RefineryCost, Shrine, OrionUpgrade | — |
+| `NjWep` | 9 | 0..8 | — | `CustomMaps` | — | RefineryCost, Shrine, OrionUpgrade | — |
+| `CaveRockb` (as `CaveRock`) | 8 | 0..7 | — | `Number2Letter` | — | DivinityStyle, SummonUnit | — |
+| `FarmLeaf` | 8 | 0..7 | — | `FarmPlot` | — | DivinityStyle, SummonUnit | — |
+| `FarmStickerM` | 8 | 0..7 | — | `FarmPlot` | — | DivinityStyle, SummonUnit | — |
+| `SumFam` | 8 | 0..7 | — | `Number2Letter` | — | DivinityStyle, SummonUnit | — |
+| `UIbuttonsb` (as `UIbuttons`) | 8 | 1..8 | — | `Number2Letter`, `PlayerAutoMoveTOGGLE` | — | DivinityStyle, SummonUnit | — |
+| `UIbuttonsc` (as `UIbuttons`) | 8 | 1..8 | — | `Number2Letter`, `PlayerAutoMoveTOGGLE` | — | DivinityStyle, SummonUnit | — |
+| `UIbuttonsd` (as `UIbuttons`) | 8 | 1..8 | — | `Number2Letter`, `PlayerAutoMoveTOGGLE` | — | DivinityStyle, SummonUnit | — |
+| `UIquickref14_` | 8 | 0..7 | — | `OptionsListAccount` | — | DivinityStyle, SummonUnit | — |
+| `CookingPlate` | 215 | 0..214 | — | `Meals`, `DummyNumber4` | — | — | — |
+| `EquipmentHats` | 139 | 1..139 | — | — | `performETCaction` | — | — |
+| `SumUpgIc` | 82 | 0..81 | — | — | — | SummonUpgrade | SummonUpgrade, DreamUpgrade, BubbaUpgrade |
+| `CaveShopUpg` | 53 | 0..52 | — | — | — | Upgrade | JadeUpgrade, SummonUpgrade, SkullShop |
+| `LegendTalentIcon` | 50 | 0..49 | — | — | — | InfiniteTerritory, JadeUpgrade, LegendTalent | LegendTalent, Talent, GuildIcon |
+| `EquipmentNametagReplica` | 42 | 0..41 | — | `InventoryOrder`, `Spelunk` | — | — | — |
+| `HoleJarC` | 40 | 0..39 | — | `Holes` | — | — | — |
+| `Statue` | 32 | 1..32 | — | — | — | Statue | Statue |
+| `StatueO` | 32 | 1..32 | — | — | — | Statue | Statue |
+| `InvBag` | 31 | 1..115 (gaps) | — | `Cards`, `ItemDefinitionsGET` | — | — | — |
+| `CookingSpice` | 30 | 0..29 | — | `Territory`, `Meals` | — | — | — |
+| `NjUpgI` | 29 | 0..28 | — | — | — | Feather, TerritoryFight, NinjaUpgrade | NinjaUpgrade, JadeUpgrade, Upgrade |
+| `DungTraitA` | 28 | 0..27 | — | — | — | BubbaUpgrade | DungeonItem, DungeonEnhancement, FlurboShop |
+| `DungTraitB` | 28 | 0..27 | — | — | — | BubbaUpgrade | DungeonItem, DungeonEnhancement, FlurboShop |
+| `PetTerritory` | 28 | 0..27 | — | — | — | BubbaUpgrade | InfiniteTerritory, TerritoryFight, PetGene |
+| `PetFightFloor` | 27 | 0..26 | — | — | — | Building | TerritoryFight, PetUpgrade, PetGene |
+| `TrophyReplica` | 26 | 0..25 | — | `InventoryOrder`, `EquipmentOrder` | — | — | — |
+| `CardsY` | 25 | 0..24 | — | — | — | KeychainBonus, WeeklyTask, Prayer | Card |
+| `Prayer` | 25 | 0..24 | — | — | — | KeychainBonus, WeeklyTask, Prayer | Prayer, Upgrade |
+| `Dung3Job` | 24 | 0..23 | — | — | — | PostOfficeUpgrades, Sigil | DungeonItem, DungeonEnhancement, FlurboShop |
+| `UIboxUpg` | 24 | 0..23 | — | — | — | PostOfficeUpgrades, Sigil | BubbaUpgrade, SummonUpgrade, NinjaUpgrade |
+| `PetBullet` | 22 | 0..21 | — | — | — | WeeklyAction, Chip | PetUpgrade, PetGene |
+| `HoleFountainUpg0_` | 20 | 0..19 | — | — | — | SkullShop, PoppyUpgrade | NinjaUpgrade, DreamUpgrade, BubbaUpgrade |
+| `HoleFountainUpg1_` | 20 | 0..19 | — | — | — | SkullShop, PoppyUpgrade | NinjaUpgrade, DreamUpgrade, BubbaUpgrade |
+| `HoleFountainUpg2_` | 20 | 0..19 | — | — | — | SkullShop, PoppyUpgrade | NinjaUpgrade, DreamUpgrade, BubbaUpgrade |
+| `RankUpg` | 20 | 0..19 | — | — | — | SkullShop, PoppyUpgrade | DreamUpgrade, JadeUpgrade, Upgrade |
+| `CardBanner` | 18 | 1..18 | — | — | — | GuildBonus | Card |
+| `Gbonus` | 18 | 0..17 | — | — | — | GuildBonus | GuildBonus, BigFishBonus, ArcadeBonus |
+| `LabBonus` | 18 | 0..17 | — | — | — | GuildBonus | GuildBonus, ArcadeBonus, CaptainBonus |
+| `aShopItems` | 18 | 0..17 | — | — | — | GuildBonus | DungeonItem, SkullShop, FlurboShop |
+| `HoleJusticePpl` | 17 | 0..16 | — | `HolesInfo` | — | — | — |
+| `SailProg` | 17 | 0..16 | — | `Boats` | — | — | — |
+| `CardsC` | 16 | 1..16 | — | — | — | MarketInfo | Card |
+| `CardsE` | 16 | 0..15 | — | — | — | MarketInfo | Card |
+| `Atom` | 15 | 0..14 | — | — | — | AtomCollider | AtomCollider |
+| `CardsI` | 15 | 1..15 | — | — | — | AtomCollider | Card |
+| `Cardsetbg` | 15 | 0..14 | — | — | — | AtomCollider | Card |
+| `FishTKlineIcon` | 15 | 0..14 | — | — | — | AtomCollider | GuildIcon, BigFishBonus, Talent |
+| `CardsB` | 14 | 1..14 | — | — | — | DungeonEnhancement, DreamUpgrade | Card |
+| `CardsG` | 14 | 1..14 | — | — | — | DungeonEnhancement, DreamUpgrade | Card |
+| `ResPosty` | 14 | 0..13 | — | — | — | DungeonEnhancement, DreamUpgrade | ResearchGridBonus, PostOfficeUpgrades |
+| `TaskUpgArrow` | 14 | 1..14 | — | — | — | DungeonEnhancement, DreamUpgrade | JadeUpgrade, DreamUpgrade, NinjaUpgrade |
+| `CardSet` | 13 | 0..26 (gaps) | — | — | — | PetUpgrade | Card, Asset |
+| `UIAnvilItemTabs` | 13 | 1..13 | — | — | — | PetUpgrade | ItemDetail, DungeonItem |
+| `UIAnvilTitleCards` | 13 | 1..13 | — | — | — | PetUpgrade | Card |
+| `BubbaMF` | 12 | 0..11 | — | — | — | LampWish | BubbaUpgrade |
+| `ChatBoxBOT` | 12 | 1..12 | — | — | — | LampWish | GamingBox |
+| `ChatBoxMID` | 12 | 1..12 | — | — | — | LampWish | GamingBox |
+| `ChatBoxTop` | 12 | 1..12 | — | — | — | LampWish | GamingBox |
+| `HoleLampUpg` | 12 | 0..11 | — | — | — | LampWish | DreamUpgrade, LampWish, JadeUpgrade |
+| `PetUpg` | 12 | 0..11 | — | — | — | LampWish | PetUpgrade, PetGene, JadeUpgrade |
+| `TaskTab` | 12 | 1..12 | — | — | — | LampWish | WeeklyTask |
+| `PetUpgLv` | 11 | 1..11 | — | — | — | SaltLick | PetUpgrade, PetGene, JadeUpgrade |
+| `TrapBoxSet` | 11 | 1..11 | — | — | — | SaltLick | GamingBox |
+| `PetBrd` | 10 | 0..9 | — | — | — | GamingBox, ZenithMarket | PetUpgrade, PetGene |
+| `PrizeCardWin` | 10 | 0..9 | — | — | — | GamingBox, ZenithMarket | Card |
+| `ResSqH` | 10 | 0..9 | — | — | — | GamingBox, ZenithMarket | ResearchGridBonus |
+| `CoralPlant` | 9 | 0..8 | — | — | — | RefineryCost, Shrine, OrionUpgrade | CoralReefUpgrade |
+| `DungStatTr` | 9 | 0..8 | — | — | — | RefineryCost, Shrine, OrionUpgrade | Statue, DungeonItem, DungeonEnhancement |
+| `TowerType` | 9 | 0..8 | — | — | — | RefineryCost, Shrine, OrionUpgrade | Building |
+| `FishTKrod` | 8 | 0..7 | — | — | — | DivinityStyle, SummonUnit | BigFishBonus |
+| `GamingItem` | 8 | 0..8 (gaps) | — | — | — | DivinityStyle, SummonUnit | GamingPalette, GamingSuperbits, GamingBox |
+| `HoleFightAmp` | 8 | 0..7 | — | — | — | DivinityStyle, SummonUnit | TerritoryFight |
+| `ShopEZ` | 8 | 0..7 | — | — | — | DivinityStyle, SummonUnit | SkullShop, FlurboShop, ArcadeBonus |
+| `SumCard` | 8 | 0..7 | — | — | — | DivinityStyle, SummonUnit | Card |
+| `SummC` | 8 | 1..8 | — | — | — | DivinityStyle, SummonUnit | SummonUnit, SummonUpgrade |
+| `SummMob` | 8 | 0..7 | — | — | — | DivinityStyle, SummonUnit | SummonUnit, SummonUpgrade |
+| `Dung_Rank` | 80 | 0..79 | — | — | — | — | DungeonItem, DungeonEnhancement, FlurboShop |
+| `PachiShopICON` | 75 | 0..74 | — | — | — | — | GuildIcon, SkullShop, FlurboShop |
+| `ArcaneUpg` | 63 | 0..62 | — | — | — | — | JadeUpgrade, DreamUpgrade, NinjaUpgrade |
+| `GrimoireUpg` | 56 | 0..55 | — | — | — | — | DreamUpgrade, SummonUpgrade, JadeUpgrade |
+| `Ccards` | 42 | 1..42 | — | — | — | — | Card |
+| `EquipmentShirts` (as `Equip`) | 41 | 1..41 | — | — | — | Bribe, Artifact | — |
+| `EquipmentShoes` (as `Equip`) | 41 | 1..41 | — | — | — | Bribe, Artifact | — |
+| `MineTile` | 41 | 0..49 (gaps) | — | — | — | Bribe, Artifact | — |
+| `EquipmentPendant` (as `Equip`) | 36 | 1..36 | — | — | — | PetGene | — |
+| `VoteBon` | 35 | 0..34 | — | — | — | Titan | — |
+| `MineH` | 32 | 0..31 | — | — | — | Statue | — |
+| `MeritBon` | 27 | 1..27 | — | — | — | Building | — |
+| `UIChestTabs` | 27 | 1..27 | — | — | — | Building | — |
+| `ConsoleChip` | 26 | 0..25 | — | — | — | — | Chip |
+| `NjTr` | 25 | 0..24 | — | — | — | KeychainBonus, WeeklyTask, Prayer | — |
+| `ConsoleJwl` | 24 | 0..23 | — | — | — | PostOfficeUpgrades, Sigil | — |
+| `Popup` | 24 | 11..34 | — | — | — | PostOfficeUpgrades, Sigil | — |
+| `menuserver` | 24 | 1..24 | — | — | — | PostOfficeUpgrades, Sigil | — |
+| `menuservertab` | 24 | 1..24 | — | — | — | PostOfficeUpgrades, Sigil | — |
+| `B2P` | 22 | 1..27 (gaps) | — | — | — | WeeklyAction, Chip | — |
+| `PopupNum` | 22 | 1..23 (gaps) | — | — | — | WeeklyAction, Chip | — |
+| `uiPatchTop` | 20 | 0..19 | — | — | — | SkullShop, PoppyUpgrade | — |
+| `B3P` | 19 | 1..19 | — | — | — | FlurboShop | — |
+| `HolePOI` | 19 | 0..19 (gaps) | — | — | — | FlurboShop | — |
+| `CardsA` | 17 | 0..16 | — | — | — | — | Card |
+| `CardsH` | 17 | 1..17 | — | — | — | — | Card |
+| `B1P` | 16 | 1..16 | — | — | — | MarketInfo | — |
+| `EQtrans_` | 16 | 0..15 | — | — | — | MarketInfo | — |
+| `EquipmentTools` (as `Equip`) | 16 | 1..16 | — | — | — | MarketInfo | — |
+| `TestObj` | 16 | 1..16 | — | — | — | MarketInfo | — |
+| `CaveDoor` | 15 | 0..14 | — | — | — | AtomCollider | — |
+| `EquipmentBows` (as `Equip`) | 15 | 1..15 | — | — | — | AtomCollider | — |
+| `FarmStFood` | 15 | 0..14 | — | — | — | AtomCollider | — |
+| `playerselect` | 15 | 0..14 | — | — | — | AtomCollider | — |
+| `DropTblbg` | 14 | 0..13 | — | — | — | DungeonEnhancement, DreamUpgrade | — |
+| `EquipmentToolsHatchet` (as `Equip`) | 14 | 0..13 | — | — | — | DungeonEnhancement, DreamUpgrade | — |
+| `EquipmentWands` (as `Equip`) | 14 | 1..14 | — | — | — | DungeonEnhancement, DreamUpgrade | — |
+| `UIAnvilScrollCircle` | 13 | 1..13 | — | — | — | PetUpgrade | — |
+| `UIquickref` | 13 | 1..13 | — | — | — | PetUpgrade | — |
+| `Afkz` | 12 | 1..12 | — | — | — | LampWish | — |
+| `CookingF` | 12 | 0..11 | — | — | — | LampWish | — |
+| `EquipmentPunching` (as `Equip`) | 12 | 1..12 | — | — | — | LampWish | — |
+| `EquipmentRingsChat` | 12 | 1..12 | — | — | — | LampWish | — |
+| `HoleJarR` | 12 | 0..11 | — | — | — | LampWish | — |
+| `NjD` | 12 | 0..11 | — | — | — | LampWish | — |
+| `RooMG` | 12 | 0..11 | — | — | — | LampWish | — |
+| `TomeTop` | 12 | 0..11 | — | — | — | LampWish | — |
+| `w7A` | 12 | 1..12 | — | — | — | LampWish | — |
+| `w7B` | 12 | 1..12 | — | — | — | LampWish | — |
+| `HoleWellSedi` | 11 | 0..10 | — | — | — | SaltLick | — |
+| `TournyBracketSubTitle0_` | 11 | 0..10 | — | — | — | SaltLick | — |
+| `TournyBracketSubTitle1_` | 11 | 0..10 | — | — | — | SaltLick | — |
+| `TournyBracketSubTitle2_` | 11 | 0..10 | — | — | — | SaltLick | — |
+| `TournyBracketSubTitle3_` | 11 | 0..10 | — | — | — | SaltLick | — |
+| `TournyBracketSubTitle4_` | 11 | 0..10 | — | — | — | SaltLick | — |
+| `UIclipHeader` | 11 | 0..101 (gaps) | — | — | — | SaltLick | — |
+| `CogSm_` | 10 | 0..9 | — | — | — | GamingBox, ZenithMarket | — |
+| `EquipmentSword` (as `Equip`) | 10 | 1..10 | — | — | — | GamingBox, ZenithMarket | — |
+| `Feaz` | 10 | 0..9 | — | — | — | GamingBox, ZenithMarket | — |
+| `HoleHarpNote` | 10 | 0..9 | — | — | — | GamingBox, ZenithMarket | — |
+| `RefSlot` | 10 | 0..9 | — | — | — | GamingBox, ZenithMarket | — |
+| `SushiButton` | 10 | 0..9 | — | — | — | GamingBox, ZenithMarket | — |
+| `aBuyBtn` | 10 | 0..9 | — | — | — | GamingBox, ZenithMarket | — |
+| `z_` | 10 | 0..9 | — | — | — | GamingBox, ZenithMarket | — |
+| `CaveMainBG` | 9 | 0..8 | — | — | — | RefineryCost, Shrine, OrionUpgrade | — |
+| `CaveRockExit` | 9 | 0..8 | — | — | — | RefineryCost, Shrine, OrionUpgrade | — |
+| `CaveTile` | 9 | 0..8 | — | — | — | RefineryCost, Shrine, OrionUpgrade | — |
+| `Gbutton` | 9 | 1..9 | — | — | — | RefineryCost, Shrine, OrionUpgrade | — |
+| `Gpopup` | 9 | 0..8 | — | — | — | RefineryCost, Shrine, OrionUpgrade | — |
+| `HoleUItab` | 9 | 0..8 | — | — | — | RefineryCost, Shrine, OrionUpgrade | — |
+| `RefRankOverlay` | 9 | 1..9 | — | — | — | RefineryCost, Shrine, OrionUpgrade | — |
+| `RefSlotBG` | 9 | 1..9 | — | — | — | RefineryCost, Shrine, OrionUpgrade | — |
+| `StoneW` | 9 | 1..9 | — | — | — | RefineryCost, Shrine, OrionUpgrade | — |
+| `aBrewBoostSel` | 9 | 0..8 | — | — | — | RefineryCost, Shrine, OrionUpgrade | — |
+| `EquipmentGown` (as `Equip`) | 8 | 0..7 | — | — | — | DivinityStyle, SummonUnit | — |
+| `FarmStickerB` | 8 | 0..7 | — | — | — | DivinityStyle, SummonUnit | — |
+| `FarmStickerS` | 8 | 0..7 | — | — | — | DivinityStyle, SummonUnit | — |
+| `FoodEvent` | 8 | 1..8 | — | — | — | DivinityStyle, SummonUnit | — |
+| `HoleMineP` | 8 | 0..7 | — | — | — | DivinityStyle, SummonUnit | — |
+| `HolePOI10_` | 8 | 0..7 | — | — | — | DivinityStyle, SummonUnit | — |
+| `HoleUIvillager` | 8 | 0..7 | — | — | — | DivinityStyle, SummonUnit | — |
+| `RefTabs` | 8 | 1..8 | — | — | — | DivinityStyle, SummonUnit | — |
+| `StoneA` | 8 | 1..8 | — | — | — | DivinityStyle, SummonUnit | — |
+| `StoneT` | 8 | 1..8 | — | — | — | DivinityStyle, SummonUnit | — |
+| `TournyCDf` | 8 | 0..7 | — | — | — | DivinityStyle, SummonUnit | — |
+| `TournyReward` | 8 | 0..7 | — | — | — | DivinityStyle, SummonUnit | — |
+| `UIbuttons_` | 8 | 1..8 | — | — | — | DivinityStyle, SummonUnit | — |
+| `UIclipSign` | 8 | 0..7 | — | — | — | DivinityStyle, SummonUnit | — |
+| `WorshipTop` | 8 | 0..7 | — | — | — | DivinityStyle, SummonUnit | — |
+| `aBrewBar` | 8 | 0..7 | — | — | — | DivinityStyle, SummonUnit | — |
+| `aBrewBoostBar` | 8 | 0..7 | — | — | — | DivinityStyle, SummonUnit | — |
+| `aBrewButton` | 8 | 0..7 | — | — | — | DivinityStyle, SummonUnit | — |
+| `MfaceT` | 185 | 0..184 | — | — | — | — | — |
+| `scene-` | 159 | 0..159 (gaps) | — | — | — | — | — |
+| `Quest` | 120 | 1..120 | — | — | — | — | — |
+| `Mface` | 116 | 1..116 | — | — | — | — | — |
+| `aSteam` | 64 | 0..317 (gaps) | — | — | — | — | — |
+| `aBubbles` | 46 | 0..311 (gaps) | — | — | — | — | — |
+| `Gflag` | 45 | 1..45 | — | — | — | — | — |
+| `UISkillTabs` | 44 | 0..43 | — | — | — | — | — |
+| `FarmPlant` | 43 | 0..42 | — | — | — | — | — |
+| `aStirStick` | 43 | 0..310 (gaps) | — | — | — | — | — |
+| `CharFam` | 42 | 0..41 | — | — | — | — | — |
+| `NametagLeft_` | 42 | 0..41 | — | — | — | — | — |
+| `NametagMiddle_` | 42 | 0..41 | — | — | — | — | — |
+| `NametagRight_` | 42 | 0..41 | — | — | — | — | — |
+| `SLq` | 39 | 0..38 | — | — | — | — | — |
+| `SLqB` | 39 | 0..38 | — | — | — | — | — |
+| `EquipmentRings` (as `Equip`) | 38 | 1..38 | — | — | — | — | — |
+| `EquipmentTransparent` | 33 | 1..208 (gaps) | — | — | — | — | — |
+| `EquipmentPants` (as `Equip`) | 31 | 1..32 (gaps) | — | — | — | — | — |
+| `CookingSpiceB` | 30 | 0..29 | — | — | — | — | — |
+| `EquipmentCape` (as `Equip`) | 21 | 0..20 | — | — | — | — | — |
+| `PopupNumRealz` | 21 | 10..30 | — | — | — | — | — |
+| `CraftMat` | 17 | 1..17 | — | — | — | — | — |

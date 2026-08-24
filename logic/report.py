@@ -1,0 +1,133 @@
+"""Turn the game's compiled logic into something readable, end to end."""
+
+from __future__ import annotations
+
+from dataclasses import dataclass
+
+from extract.locate import parse
+from extract.source import load_bundle
+from logic.annotate import Annotator
+from logic.dispatch import Branch, logic_functions
+from logic.rewrite import Rewriter
+from repos.overrides import load
+from repos.version import Version
+
+
+def readable_names() -> dict[str, str]:
+    """Identifier renames from ``overrides/logic_names.toml``."""
+    try:
+        table = load("logic_names").get("names", {})
+    except FileNotFoundError:
+        return {}
+    return {str(k): str(v) for k, v in table.items()}
+
+#: Names that read better shortened. The game's own name is kept in the id
+#: lookup table, so renaming here does not break annotation.
+RENAME = {
+    "GetTalentNumber": "Talent",
+    "GetTalentNumberNoTalentTome": "TalentNoTome",
+    "StampBonusOfTypeX": "StampBonus",
+    "CardBonusREAL": "CardBonus",
+    "EtcBonuses": "EtcBonus",
+}
+
+
+@dataclass
+class Deciphered:
+    """One piece of game logic, rewritten."""
+
+    function: str
+    key: str
+    formula: str
+    calls: list[str]
+    state: list[str]
+    size: int
+
+    def render(self, width: int = 96) -> str:
+        lines = [f"{self.function}.{self.key}", "=" * (len(self.function) + len(self.key) + 1), ""]
+        lines.append(_wrap(self.formula, width))
+        if self.calls:
+            lines += ["", "calls: " + ", ".join(self.calls)]
+        if self.state:
+            lines.append("reads: " + ", ".join(self.state))
+        return "\n".join(lines)
+
+
+def _wrap(text: str, width: int) -> str:
+    """Break long formula lines at top-level operators.
+
+    Lines the rewriter already broke -- the bodies of `if` and `for` -- keep their
+    own structure and indentation; only an over-long single line is folded.
+    """
+    return "\n".join(_wrap_line(line, width) for line in text.split("\n"))
+
+
+def _wrap_line(line: str, width: int) -> str:
+    if len(line) <= width:
+        return line
+    indent = " " * (len(line) - len(line.lstrip()))
+    out: list[str] = []
+    current, depth = "", 0
+    for token in line.split(" "):
+        depth += token.count("(") - token.count(")")
+        breakable = depth == 0 and token in {"+", "*", "-", "/"}
+        if current and breakable and len(current) > width // 2:
+            out.append(current)
+            current = f"{indent}    {token}"
+        else:
+            current = f"{current} {token}" if current else token
+    out.append(current)
+    return "\n".join(out)
+
+
+class Decipherer:
+    """Reads the bundle once, then answers questions about its logic."""
+
+    def __init__(self, version: str, bundle: bytes | None = None) -> None:
+        self.source = bundle if bundle is not None else load_bundle().data
+        self.tree = parse(self.source)
+        self.functions = logic_functions(self.tree, self.source)
+        self.rewriter = Rewriter(
+            self.source, rename=RENAME, names=readable_names()
+        )
+        self.annotator = Annotator(Version(version), rename=RENAME)
+
+    def names(self) -> list[tuple[str, int]]:
+        """Every logic function and how many named branches it has."""
+        return sorted(
+            ((name, len(found)) for name, found in self.functions.items()),
+            key=lambda pair: -pair[1],
+        )
+
+    def keys(self, function: str) -> list[Branch]:
+        for name, found in self.functions.items():
+            if name.lower() == function.lower():
+                return found
+        raise KeyError(
+            f"No logic function named {function!r}. Try: "
+            + ", ".join(name for name, _ in self.names()[:8])
+        )
+
+    def decipher(self, function: str, key: str) -> Deciphered:
+        """Rewrite one named branch.
+
+        Raises:
+            KeyError: If the function or branch does not exist.
+        """
+        for branch in self.keys(function):
+            if branch.key.lower() != key.lower():
+                continue
+            rewritten = self.rewriter.rewrite(branch.body)
+            return Deciphered(
+                function=branch.function,
+                key=branch.key,
+                formula=self.annotator.annotate(rewritten.text),
+                calls=sorted(rewritten.calls),
+                state=sorted(rewritten.state),
+                size=branch.size,
+            )
+        available = ", ".join(b.key for b in self.keys(function)[:10])
+        raise KeyError(f"{function} has no branch {key!r}. Some it does have: {available}")
+
+    def decipher_all(self, function: str) -> list[Deciphered]:
+        return [self.decipher(function, branch.key) for branch in self.keys(function)]

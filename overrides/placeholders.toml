@@ -1,0 +1,44 @@
+# Names the game ships for rows that are not real content: unfinished upgrades,
+# padding to keep an array a fixed length, error sentinels.
+#
+# A row with one of these names is kept in the ordered list export, because its
+# position carries meaning -- the game indexes into these arrays and an entry
+# removed from the middle would shift everything after it. It is left out of the
+# keyed export, where it is only noise, and where several rows sharing the name
+# "FILLER" would collide with each other.
+#
+# Matching is case-insensitive and ignores surrounding whitespace.
+
+names = [
+  "filler",
+  "fillerz",
+  "blank",
+  "error",
+  "null",
+  "none",
+  "nothing",
+  "nothingerror",
+  "unknown",
+  "unused",
+  "empty",
+  "under construction",
+  "idk yet",
+  "nyi",
+  "tbd",
+  "placeholder",
+  "test",
+  "xxx",
+
+  # Padding out the achievement table to 70 per world.
+  "fillerzzz ach",
+
+  # An unnamed pet arena battle.
+  "filler filler",
+
+  # The game's unnamed template rows.
+  "genename",
+  "name",
+
+  # Unfinished prayers, all five sharing one template name.
+  "some prayer name0",
+]

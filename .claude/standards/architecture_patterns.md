@@ -1,0 +1,150 @@
+# Architecture patterns
+
+## The pipeline
+
+Four stages, each of which writes files the next stage reads. Nothing downstream
+ever sees JavaScript.
+
+```
+ Steam install
+   app.asar ──> N.js  ──[extract]──> sections/<version>/*.json
+            └─> default.pak                    │
+                                               ├──[repos]──> exported/<version>/{repo,list,ts}/
+                                               └──[logic]──> exported/<version>/logic/
+```
+
+**Stage boundaries are the important thing.** A repository must never reach for the
+bundle; it reads JSON. A model must never reach for a repository; it validates a
+row. Breaking these is how 3.0 became untestable.
+
+## Stage 1 — extract (`extract/`)
+
+Parses the minified bundle with tree-sitter and evaluates the subset of JavaScript
+the game's data functions use. Discovers sections rather than being told about
+them, which is why a new section shows up in the patch report instead of being
+silently missed.
+
+Three things come out, all written as `sections/<version>/`:
+
+| File | Source | What it is |
+| --- | --- | --- |
+| `<Section>.json` | zero-arg data functions in `N.js` | the game's data tables |
+| `_manifest.json` | the extraction run itself | inventory of every candidate, including failures |
+| `_assets.json` | OpenFL manifest embedded in `N.js` | 17,936 packaged files, with content hashes |
+| `_resources.json` | `resources.mbs` inside `default.pak` | Stencyl's id→name table |
+
+The leading underscore marks a file that is not one of the game's own section
+names. Repositories read them through the ordinary `sections = ("_assets",)`
+mechanism, so nothing special is needed downstream.
+
+## Stage 2 — models and repositories (`models/`, `repos/`)
+
+- **Model** = one row, a pydantic v2 class. Validation and coercion live here.
+- **Repository** = one table, `Repository[Model]`. Knows which sections it needs,
+  how to turn rows into models, and what its key is.
+- Repositories are **discovered** by walking the package. Adding a data type is one
+  new model file and one new repo file; nothing is registered by hand.
+- Dependencies are declared as annotated attributes and resolved topologically by
+  `Loader`. `AssetRepo` needs `ItemDetailRepo`, so it writes
+  `item_details: ItemDetailRepo` and the loader fills it in.
+  - Beware: an attribute name that shadows a `Repository` method breaks at export
+    time, not build time. `items` was one such bug.
+- Dynamic dependencies (a repo named in an override) go through
+  `Loader.for_version(self.version).get(cls)` inside `build()`, which reuses the
+  same loader and keeps cycle detection.
+
+### Placeholders
+
+The game pads its arrays with `FILLER`, `Blank`, `Some_Prayer_Name0`. These rows
+are **kept in the ordered (`list/`) export and left out of the keyed (`repo/`)
+one**. The position carries meaning — the game indexes into these arrays — so
+removing one from the middle would shift everything after it. Override
+`is_placeholder(key, value)` when the padding is recognisable from a field rather
+than the key, as `CardRepo` does.
+
+## Stage 3 — export (`export/`)
+
+- `repo/` — keyed JSON, one file per repository.
+- `list/` — ordered JSON, placeholders included.
+- `ts/` — TypeScript interfaces, enums and data. Raises `UnsupportedType` rather
+  than emitting `any`.
+
+## Stage 3b — logic (`logic/`)
+
+Rewrites the game's compiled formulas into readable text.
+
+```
+locate ──> dispatch ──> rewrite ──> annotate ──> markdown
+           (branches)   (readable)  (names)      (pages + _rules.json)
+```
+
+Two conventions carry a lot of weight here:
+
+- **`save.` prefix** marks a read of the player's save file. `CustomLists` and
+  `CustomMaps` are the only shipped-data containers; everything else read through
+  `getGameAttribute` gets the prefix. This is not cosmetic: `Research` and
+  `TowerInfo` are *both* save attributes and shipped tables, and the index
+  annotator would otherwise label a player's research levels with a table's
+  meaning.
+- **Annotation resolvers** (`overrides/logic_ids.toml`) turn `Companions(31)` into
+  `Companions(31 = Wild Boar)`. Every resolver is verified two ways before being
+  added: the call name matches the section, and every index the logic actually uses
+  falls inside it. `MainframeBonus` passes the first and fails the second, so it is
+  deliberately absent.
+
+## Stage 4 — comparison
+
+Four diffs, currently in three packages. **This is the main structural debt** — see
+`../tasks/03-diff-package.md`.
+
+| What | Module | Reads |
+| --- | --- | --- |
+| sections | `extract/diff.py` | `_manifest.json` |
+| assets | `extract/asset_diff.py` | `_assets.json` |
+| logic | `logic/diff.py` | `exported/<v>/logic/_rules.json` |
+| data | `export/diff.py` | `exported/<v>/repo/**.json` |
+
+All four already share a shape — `render()` and `needs_attention` — but nothing
+states it, and they are found in three different places.
+
+### Comparison is normalisation
+
+Every diff exists to separate *the game changed* from *the build differs*. The
+lessons are hard-won and must not be regressed:
+
+- **Rows match by key, not position.** The game inserts mid-array.
+- **Assets need content hashes.** A redrawn icon keeps its name and often its size.
+- **Compiler-invented names must be masked.** `A` in one build is `R` in the next;
+  comparing raw reported 510 of 994 rules changed.
+- **Numeric formatting is normalised in the rewriter, not the diff** — `.37` and
+  `0.37` are the same number, and `0.37` is the better rendering anyway.
+- **Bracketing gets its own bucket.** Ignoring brackets took 421 false changes to
+  13 real ones, but `(a+b)*c` and `a+b*c` are different sums, so bracket-only
+  differences are reported separately rather than dropped.
+- **Term-level, not line-level.** A formula is one long line; a line diff can only
+  say it moved. Token matching says what moved.
+
+## Overrides (`overrides/`)
+
+Hand-maintained TOML. The pattern is *cyclical*: a tool proposes, a human confirms,
+and the confirmed answer feeds back in to make the next proposal better.
+
+- `tools/index_atlas.py` → `section_indexes.toml` → better logic annotations →
+  better atlas evidence.
+- `tools/asset_families.py` → `asset_families.toml` → named assets → better diffs.
+
+A generated report never writes a binding. It writes a **ranked proposal with its
+evidence** to `docs/*.md` for a human. Size coincidences are explicitly not
+evidence: 127 asset families match some repository's row count exactly and most of
+those matches are meaningless.
+
+## Provenance and identity
+
+The game **does not carry a version number** — it reads it from the server. So a
+build is identified by its bundle `sha256` and Steam `buildid`, and the friendly
+label (`1.19`) is supplied by hand. Any storage scheme must key on the hash and
+treat the label as an annotation, not an identity.
+
+Old bundles cannot be re-fetched. Anything needed to compare against a past version
+must be captured **at the time**, or it is gone. This is the single most important
+constraint on the archive design.

@@ -1,0 +1,434 @@
+# Names for the entries of the RANDOlist section.
+#
+# RANDOlist is a bare array of arrays: the game indexes into it by position and
+# nothing in the bundle says what any entry means. The names below are knowledge
+# that lives outside the game, which is why they belong here rather than in code.
+#
+# `sample` is the first few elements as they stood when the name was assigned. On
+# load, each named entry is checked against its sample; if the game inserts a list
+# and shifts everything down, the check fails and reports where the entry moved to,
+# instead of silently mislabelling every later list. Contents change between
+# patches, so matching is on overlap rather than equality -- see repos/misc/
+# rando_list_repo.py.
+#
+# Set `volatile = true` on an entry whose contents are replaced wholesale each
+# patch. Its name is still applied, but it is not verified, because there is
+# nothing stable to verify against.
+#
+# Assigned against game 1.19, which has 115 entries.
+
+[[entry]]
+index = 0
+name = "monsters_in_grasslands"
+sample = ["mushG", "frogG", "beanG"]
+
+[[entry]]
+index = 1
+name = "monsters_in_desert"
+sample = ["jarSand", "mimicA", "crabcake"]
+
+[[entry]]
+index = 2
+name = "no_items_remove_from_anv_tab1"
+sample = ["20", "24", "21"]
+
+[[entry]]
+index = 3
+name = "no_items_remove_from_anv_tab2"
+sample = ["5", "6", "7"]
+
+[[entry]]
+index = 4
+name = "types_of_helmet_stats"
+sample = ["STR", "AGI", "WIS"]
+
+[[entry]]
+index = 5
+name = "random_mobs_that_can_spawn"
+sample = ["bloque", "flake", "speaker"]
+
+[[entry]]
+index = 6
+name = "start_frame_box_trap"
+sample = ["0", "7", "14"]
+
+[[entry]]
+index = 7
+name = "box_trap_category"
+sample = ["Cardboard_Boxes", "Silkskin_Boxes", "Wooden_Crates"]
+
+[[entry]]
+index = 8
+name = "x_y_of_orbs"
+sample = ["310", "17", "394"]
+
+[[entry]]
+index = 9
+name = "wizard_lv_prayer_slot"
+sample = ["1", "60", "85"]
+
+[[entry]]
+index = 10
+name = "td_areas"
+sample = ["Goblin_Gorefest", "Wakawaka_War", "Acorn_Assault"]
+
+[[entry]]
+index = 11
+name = "cog_lv_req"
+sample = ["0", "14", "39"]
+
+[[entry]]
+index = 12
+name = "cog_building_req"
+sample = ["30", "200", "1500"]
+
+[[entry]]
+index = 13
+name = "tower_building_part"
+sample = ["3", "200", "2250"]
+
+[[entry]]
+index = 14
+name = "unbuilt_tower_desc"
+sample = ["Build_this_space_to_unlock_the_3D_Printer.", "Build_this_space_to_unlock_the_Library._Wow!_What_a_game_changer!", "Build_this_space_to_get_your_very_own_Death_Note_thingy._Anime_doesn't_actually_exist_around_here,_so_wipe_that_smirk_off_your_face!"]
+
+[[entry]]
+index = 15
+name = "monsters_in_snow"
+sample = ["sheep", "flake", "stache"]
+
+[[entry]]
+index = 16
+name = "talent_ids_not_in_lib"
+sample = ["10", "11", "12"]
+
+[[entry]]
+index = 17
+name = "looty_ignore"
+sample = ["InvStorage31", "InvStorage32", "InvStorage33"]
+
+[[entry]]
+index = 18
+name = "ref_power_qty_lvl_up"
+sample = ["50", "50", "200"]
+
+[[entry]]
+index = 19
+name = "npcs_in_blunder"
+sample = ["Stiltzcho", "Builder_Bird", "Bushlyte"]
+
+[[entry]]
+index = 20
+name = "npcs_in_yumyum"
+sample = ["Bandit_Bob", "Walupiggy", "Cactolyte"]
+
+[[entry]]
+index = 21
+name = "npcs_in_frostbite"
+sample = ["Bellows", "Bill_Brr", "Carpenter_Cardinal"]
+
+[[entry]]
+index = 22
+name = "obol_stack1"
+sample = ["ObolSilver0", "7", "ObolSilver1"]
+
+[[entry]]
+index = 23
+name = "obol_stack2"
+sample = ["ObolGold0", "7", "ObolGold1"]
+
+[[entry]]
+index = 24
+name = "numbers"
+sample = ["0", "1", "2"]
+
+[[entry]]
+index = 25
+name = "types_of_items_in_account1"
+sample = ["Key1_x1.png", "Key2_x1.png", "Key3_x1.png"]
+
+[[entry]]
+index = 26
+name = "types_of_items_in_account2"
+sample = ["NPCtoken5", "NPCtoken6", "NPCtoken4"]
+
+[[entry]]
+index = 27
+name = "x_value_for_dungeons"
+sample = ["365", "232", "113"]
+
+[[entry]]
+index = 28
+name = "items_hold_to_use_all"
+sample = ["DungCredits1", "DungCredits2"]
+
+[[entry]]
+index = 29
+name = "dcredits_to_rank"
+sample = ["0", "4", "10"]
+
+[[entry]]
+index = 30
+name = "x_y_of_dung_locks"
+sample = ["51", "189", "5"]
+
+[[entry]]
+index = 31
+name = "letters_recalibrate"
+sample = ["a", "b", "c"]
+
+[[entry]]
+index = 32
+name = "node_travel_info_for_mafioso_boss"
+sample = ["0", "1", "3"]
+
+[[entry]]
+index = 33
+name = "random_order_of_gaps_fire_dungeon"
+sample = ["0", "1", "3"]
+
+[[entry]]
+index = 34
+name = "x_y_of_arcade_lights"
+sample = ["897", "9", "918"]
+
+[[entry]]
+index = 35
+name = "x_y_of_arcade_spinners"
+sample = ["915", "59", "915"]
+
+[[entry]]
+index = 36
+name = "security_for_frog_dungeon"
+sample = ["1", "2", "3"]
+
+[[entry]]
+index = 37
+name = "prefix_dung_items"
+sample = ["DungWeaponPunch", "DungWeaponSword", "DungWeaponBow"]
+
+[[entry]]
+index = 38
+name = "id_attacks_others_can_see"
+sample = ["10", "11", "12"]
+
+[[entry]]
+index = 39
+name = "items_hold_to_use_one"
+sample = ["DungCredits1", "DungCredits2"]
+
+[[entry]]
+index = 40
+name = "resource_bag1"
+sample = ["Iron", "75", "CopperBar"]
+
+[[entry]]
+index = 41
+name = "resource_bag2"
+sample = ["Dementia", "80", "PalmTree"]
+
+[[entry]]
+index = 42
+name = "max_lv_forge_upgrades"
+sample = ["16", "50", "90"]
+
+[[entry]]
+index = 43
+name = "id_attacks_party_dungeons"
+sample = ["15", "30", "46"]
+
+[[entry]]
+index = 44
+name = "id_talent_books_from_flurbo"
+sample = ["636", "638", "633"]
+
+[[entry]]
+index = 45
+name = "id_t1_keychains"
+sample = ["0", "1", "2"]
+
+[[entry]]
+index = 46
+name = "id_t2_keychains"
+sample = ["8", "9", "10"]
+
+[[entry]]
+index = 47
+name = "id_t3_keychains"
+sample = ["17", "18", "19"]
+
+[[entry]]
+index = 48
+name = "id_arcade_rewards"
+sample = ["2", "7", "9"]
+
+[[entry]]
+index = 49
+name = "id_unique_recipe_spices"
+sample = ["0", "3", "5"]
+
+[[entry]]
+index = 50
+name = "specific_recipe_odds"
+sample = ["1", ".20", ".10"]
+
+[[entry]]
+index = 51
+name = "bar_exp_bar_change"
+sample = ["_", "_", "_"]
+
+[[entry]]
+index = 52
+name = "pet_territory_current_map"
+sample = ["1", "16", "28"]
+
+[[entry]]
+index = 53
+name = "round_for_pet_unlock_bonus"
+sample = ["2", "5", "8"]
+
+[[entry]]
+index = 54
+name = "base_chance_breeding_id"
+sample = ["2", "3", "4"]
+
+[[entry]]
+index = 55
+name = "pet_genetics_discoverability_order"
+sample = ["0", "2", "7"]
+
+[[entry]]
+index = 56
+name = "rng_order_chips"
+sample = ["0", "2", "7"]
+
+[[entry]]
+index = 57
+name = "vip_membership_star_talent"
+sample = ["1", "10", "30"]
+
+[[entry]]
+index = 58
+name = "npcs_in_nebulon"
+sample = ["Gobo", "Oinkin", "Capital_P"]
+
+[[entry]]
+index = 59
+name = "qty_of_trapping_minigame_bonus"
+sample = ["5", "5", "15"]
+
+[[entry]]
+index = 60
+name = "animations_for_popup"
+sample = ["105", "110", "111"]
+
+[[entry]]
+index = 61
+name = "patch_notes"
+sample = ["Summer_Event_v1.19", "*The_Summer_Event_is_HERE!_Collect_50_coolers_from_mobs_every_day_for_event_items_and_a_free_play_at_the_Buried_Treasure_event_game!_@_*FOR_THIS_EVENT_ONLY,_if_you_kill_a_single_monster_you_get_a_unique_PET_BONUS_TOKEN!_Use_it_to_get_the_bonus_of_ANY_pet_you_want!!_If_you_ever_get_the_pet_later_by_buying_it_or_from_trading,_your_token_is_REFUNDED_and_you_can_use_it_on_a_different_bonus!_@_*New_Friend_Bonus,_exclusive_to_this_event,_the_EXTRA_KILLS_bonus!_Go_give_it_to_a_friend_in_need!_@_*New_Map,_with_a_new_monster!_The_GLOWFISH_is_the_toughest_mob_in_the_game_with_5,000T_crystal_HP,_but_their_passive_Research_EXP_makes_them_more_than_worth_farming!_@_*Added_touchable_grass_to_World_1_maps,_watch_out!_@_*Friend_Bonus_max_is_increased_beyond_Lv._12000!_@_*Buffed_many_upgrades_in_Cavern_18,_including_Killionaire,_Slop_Drop,_Droplier,_and_Droplier+_@_*Fixed_the_Cardiovascular_and_Pulsation_star_talent_book_drops_from_W1_Minibosses.", "*Le Monde 6 est arrivé, avec tout ce que vous pourriez souhaiter ! De nouveaux monstres, de nouvelles compétences, de nouvelles cartes, de nouveaux tampons, de nouvelles bulles, de nouvelles fioles, de nouvelles statues, de nouveaux équipements, tellement de nouveautés ! @ *Vous pouvez découvrir le Monde 6 vous-même, à la place, ces notes de mise à jour concernent tous les changements de cette mise à jour non liés au Monde 6. @ *Nouvel affichage des pièces ajouté ! Collectez 100 pièces Godshard pour voir ce que je veux dire ! @ *Le succès Trial by Time peut désormais être complété à n'importe quelle vitesse de déplacement. @ *Mise à l'échelle du bonus ajustée sur la 6ème bulle de chaque couleur. C'est un buff pour toute personne en dessous du niveau de bulle 300, sinon c'est un nerf. @ * Correction du problème où les archers glissaient lorsqu'ils essayaient de combattre des foules protégées. @ *Les attaques au canon de Siege Breaker apparaissent désormais derrière lui."]
+volatile = true
+
+[[entry]]
+index = 62
+name = "pets_for_task_w4_i_d2"
+sample = ["Pet0", "Pet1", "Pet3"]
+
+[[entry]]
+index = 63
+name = "meals_for_task_w4_i_d0"
+sample = ["0", "2", "7"]
+
+[[entry]]
+index = 64
+name = "test_list_obj"
+sample = ["TestObj16", "TestObj5", "TestObj8"]
+
+[[entry]]
+index = 65
+name = "monsters_boss_hp_bar"
+sample = ["babayaga", "babaHour", "poopBig"]
+
+[[entry]]
+index = 66
+name = "class_not_out"
+sample = ["BLOOD_BERSERKER", "DEATH_BRINGER", "DIVINE_KNIGHT"]
+
+[[entry]]
+index = 67
+name = "class_not_out2"
+sample = ["_", "DEATH_BRINGER", "_"]
+
+[[entry]]
+index = 68
+name = "killroy_rooms_w1"
+sample = ["GrasslandsA", "GrasslandsB", "SewerA"]
+
+[[entry]]
+index = 69
+name = "killroy_rooms_w2"
+sample = ["zDesertCalmA", "zDesertCalmB", "zDesertCalmC"]
+
+[[entry]]
+index = 70
+name = "killroy_rooms_w3"
+sample = ["ySnowA1", "ySnowA2", "ySnowA3"]
+
+[[entry]]
+index = 71
+name = "killroy_rooms_w4"
+sample = ["xSpaceA1", "xSpaceA2", "xSpaceA3"]
+
+[[entry]]
+index = 72
+name = "killroy_rooms_w5"
+sample = ["wLavaA1", "wLavaA2", "wLavaA3"]
+
+[[entry]]
+index = 73
+name = "troll_boss_openers"
+sample = ["Oh_hi_again_cutie..._how_you_doing?", "Heyyyyy..._so_uhm,_yea..._about_that...", "Oh,_it's_you..._huh...."]
+
+[[entry]]
+index = 74
+name = "troll_minigames"
+sample = ["Kill_all_monsters_in_under_25_seconds!_Tick_tock,_times_running_out!!", "Defeat_10_monsters_without_hurting_a_green_mushroom!", "Yahtzee!!!!_You_need_a_6,_or_it's_gonna_be_all_over_baby!"]
+
+[[entry]]
+index = 75
+name = "troll_dying"
+sample = ["Aaaaarrrggghhh...._aauuguauauauauauau..._I'm_ded...._hehehehe", "OOF_OUCHIE!_I'm_gonna_need_an_ice_pack_for_this_one..._pfft_hahahaha!!", "Awww_ya_got_me_^_hahaha_\\"]
+
+[[entry]]
+index = 76
+name = "converter_genetic_attacks"
+sample = ["0", "1", "6"]
+
+[[entry]]
+index = 77
+name = "boss_obols"
+sample = ["ObolAmarokA", "ObolEfauntA", "ObolChizoarA"]
+
+[[entry]]
+index = 78
+name = "x_y_of_mutation_display"
+sample = ["96", "137", "168"]
+
+[[entry]]
+index = 79
+name = "npcs_in_smolderin"
+sample = ["Slargon", "Pirate_Porkchop", "Muhmuguh"]
+
+[[entry]]
+index = 90
+name = "shiny_bonus_index"
+sample = ["0", "16", "3"]
+
+[[entry]]
+index = 91
+name = "shiny_bonus"
+sample = ["+{%_Drop_Rate", "+{%_Class_EXP", "+{%_Skill_EXP"]
+
+[[entry]]
+index = 92
+name = "shiny_bonus_per_lvl"
+sample = ["1", "1", "2"]
