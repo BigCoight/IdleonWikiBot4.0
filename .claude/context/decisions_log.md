@@ -64,7 +64,12 @@ Decisions AJ made, with the reasoning, so they are not relitigated. Newest last.
 Settled 2026-08-24, after the measurements recorded in `current_state.md`. These
 close every question that was open above; the section that listed them is gone.
 
-25. **The archive is committed to git as raw JSON, not gzipped.** This is two
+25. **Superseded in part by 46 -- the archive is no longer committed.** The
+    half that stands is that the project is a git repository; the half that
+    does not is that `archive/` is in it. Kept in full because the measurements
+    are still the ones a future proposal to gzip would have to beat.
+
+    **The archive is committed to git as raw JSON, not gzipped.** This is two
     decisions. First, the project becomes a git repository — it was not one, so
     the `.gitignore` was describing rules nothing enforced and the manifests it
     claims to preserve survived only because nobody deleted them. Second, the
@@ -155,7 +160,10 @@ is called, how it is written, and what was found while writing it.
     dropped `Misc`. Nothing reads `RepoDiff.category` yet, so this was latent
     rather than live, but the archive would have baked it in. The relative path
     carries the whole category and splits back into the two fields exactly.
-34. **Image blobs are committed, sharded two hex characters deep, and verified on
+34. **Superseded in part by 46 -- the blobs are not committed.** The sharding
+    and the verification stand and are what the code does.
+
+    **Image blobs are committed, sharded two hex characters deep, and verified on
     every write.** 38.6 MiB of already-deflated PNGs that git cannot shrink and
     never releases. Keeping them out of git and gitignored was the alternative;
     it was rejected because the blobs are the one part of the archive that cannot
@@ -169,7 +177,10 @@ is called, how it is written, and what was found while writing it.
     value the first principle forbids. Re-reading a present blob to confirm its
     bytes costs about 38 MB of reads per capture, which is nothing next to
     extraction.
-35. **Two commits: the source, then the archive.** The blob seed is 39 MB and the
+35. **Superseded by 46.** The archive commit was made and then dropped; the
+    repository holds one commit, the source.
+
+    **Two commits: the source, then the archive.** The blob seed is 39 MB and the
     codebase is 15,000 lines; landing them together makes the first entry in
     `git log` a single undifferentiated import. No remote, and nothing pushed.
 36. **mypy now covers `store`, `logic` and `export` as well.** `coding_style.md`
@@ -259,3 +270,83 @@ original right now."*
     background execution and progress reporting are most of the work and none of
     the value; that reasoning is unchanged. Reporting an uncaptured build removes
     most of the reason to want the button.
+
+## Logic simplification, the mechanism
+
+Settled 2026-08-24 while dispatching Task 06, after the survey in
+`current_state.md`. Decisions 38-41 said *what* to build; these say *where* the
+code lives and *how* it stores what it finds.
+
+46. **Notation transforms live in the rewriter (AST); statement-level transforms
+    live in a new `logic/simplify.py` that runs a positional peephole over the
+    rewriter's rendered output.** The two families answer to different scopes. A
+    comparison flip -- `9 > i` to `i < 9`, and the `<=`/`>=` boundary the brief
+    warns about -- is safest decided at the AST node, where the operator and which
+    side is the literal are both in hand; doing it over rendered text would mean
+    re-parsing the very ambiguity the AST already resolved. The statement-level
+    transforms need the opposite: a statement and its neighbours, and in the
+    container-alias case (`e = save.DNSM` … `e.AtomBonCalc1 = s`) two statements
+    that are not adjacent. That is a *positional* pass -- the same name `e` aliases
+    different things at different points, so a name→value map (what
+    `_collect_inlinable` is) cannot express it, which is exactly why that inliner
+    leaves the intermediates behind. Regex over our own generated output is
+    explicitly sanctioned by the brief and the standards, so the peephole reads the
+    rendered lines rather than the tree. Rejected: folding everything into
+    `rewrite.py` (mixes faithful-print with simplify and grows the 480-line file
+    the state doc says to otherwise leave) and returning a structured statement
+    list from the rewriter (cleanest model, largest blast radius on every caller of
+    a stable contract).
+47. **The comma-expression-as-condition corruption is fixed as part of this task,
+    not left as residue.** AJ's quoted rule renders `if e = save.DNSM` then a
+    newline then `!hasOwnProperty(…)`: a sequence (comma) expression used as an
+    `if`/`for` condition, which `_n_sequence_expression` splits with newlines and
+    so breaks the head. It is a pre-existing rewriter bug rather than one of the
+    five named transforms, but the acceptance rule cannot read as pseudocode while
+    it stands, and the fix -- hoist the leading assignments out as their own
+    statements before the `if`, keep the last element as the condition -- overlaps
+    the container-alias and short-circuit work anyway. Leaving it in the residue
+    count was rejected: it would fail the one acceptance criterion AJ named by
+    hand.
+48. **Residue is stored in a sidecar `_residue.json`, and `_rules.json` keeps its
+    flat `{name: body}` shape.** The rule browser (Task 07) needs the residue
+    flags machine-readable, but the archive already holds five versions of
+    `_rules.json` in the flat shape and `logic-diff` loads those old files. A
+    sidecar `{name: [pattern, …]}` beside the existing file leaves every archived
+    version and the diff loader untouched and needs no dual-schema shim. Nesting
+    `_rules.json` into `{name: {body, residue}}` was rejected: one file, but it
+    changes the schema the archive and the diff already depend on and pushes a
+    back-compat branch into both Task 03 and the archive.
+49. **Task 06 lands before Task 03.** The diff normalisation of decision 40 is
+    written into `logic/diff.py` in its current home; Task 03 later moves the
+    finished module to `diff/logic.py`. Task 03 has not started (still blocked
+    behind 01 on the board), so there is no new home to write into yet, and the
+    two must not run at once because both touch that file.
+
+46. **The archive is local: `archive/` is gitignored.** AJ's decision, taken on
+    2026-08-24 after the archive had been built, seeded and committed, and it
+    reverses the storage half of 25, all of 34's first clause, and 35. The
+    repository holds the code that captures a version and reads one back; the
+    captures live on disk and nowhere else.
+
+    **The reason is AJ's and is not recorded here.** It should be -- a decision
+    with no argument behind it is the kind that gets reopened at the next
+    inconvenience, which is what this file exists to stop. One line from AJ
+    completes it. What can be recorded is what the choice costs, measured rather
+    than guessed:
+
+    - The repository drops from 41.13 MiB packed to 300.79 KiB. All of that
+      difference is the archive, and 38.6 MiB of it is the blob seed.
+    - Each further version would have cost about 381 KB of history, because
+      consecutive builds are near-identical and git deltas them.
+    - `archive/` is now the only thing in the project with no second copy.
+      `sections/` and `exported/` are gitignored too, but those rebuild from the
+      installed game with two commands. A capture does not rebuild from
+      anything: Steam overwrites the bundle in place, and `archive/blobs/` holds
+      the only surviving copy of any art a later patch redraws. Losing the
+      working tree loses the one thing the whole task exists to preserve, so the
+      directory wants a backup that is not this machine.
+
+    Two things fell out with it. `.gitattributes` is gone -- it existed only to
+    stop `core.autocrlf` rewriting the archive's line endings on checkout, and
+    nothing checks the archive out any more. `docs/changelog/` stays committed:
+    it is small, it is the human-readable record, and decision 28 is untouched.

@@ -24,10 +24,11 @@ exported/
 # machine, because git is no longer doing it.
 archive/
 
-# Written by `update`, and kept: the comparison can be run again from the
-# archive, but a report that only ever reaches the scrollback accumulates
-# nothing. These are small and they are the human-readable record.
-!docs/changelog/
+# `docs/changelog/` is deliberately absent from this file. It is written by
+# `update` and it is committed: the comparison can always be run again from
+# the archive, but a report that only ever reaches the scrollback accumulates
+# nothing, and with the archive local these pages are the only part of a
+# patch's record that git holds.
 
 # Machine-local permissions, not a project setting.
 .claude/settings.local.json
