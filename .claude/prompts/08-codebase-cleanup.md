@@ -2,13 +2,25 @@
 
 | | |
 | --- | --- |
-| **Task** | 08 — Split `cli.py`, then clean the codebase |
+| **Task** | 08 — Split `cli.py`, collapse the root, clean the codebase |
 | **Brief** | [`.claude/tasks/08-codebase-cleanup.md`](../tasks/08-codebase-cleanup.md) |
-| **Model** | **Sonnet** |
+| **Model** | **Opus** |
 | **Effort** | **L** (S under an hour, M a session, L more than one session) |
-| **Status** | Blocked on Tasks 02, 03, 04 and 06. This is the sweep that happens after the structural tasks, not instead of them — running it now would redo their work and collide in their files. |
+| **Status** | **Ready, and it must run alone.** Absorbs Task 02. Three phases: cli split, then the root collapse (decision 102), then the sweep. |
 
-**Why this model.** The measurement decides this. 97.2% of functions are already under 40 lines, and the named hot spots mostly belong to other tasks, so what is left is a consistency sweep and three functions in `store/`. That is breadth, not difficulty. The one thing that genuinely matters — that a refactor changes no behaviour — is enforced by a byte-identical pipeline diff rather than by judgement, which is exactly the kind of constraint Sonnet holds well. The risk here is a worker who arrives wanting a grand restructure, and the brief spends its first section preventing that.
+**Why this model.** Two of the three phases are mechanical and one is not. The
+root collapse rewrites 722 imports -- zero-risk, because a missed one is an
+`ImportError` the tools catch -- but it also re-derives every path root computed
+by walking up from `__file__`, and `store/archive.py` is one of them. A root that
+resolves one directory off does not raise; it writes a capture somewhere quiet,
+into the one part of this project with no second copy. Recognising which parts of
+a mechanical change are not mechanical is the judgement being paid for. The
+sweep's own rule -- change nothing you cannot say is wrong -- needs the same.
+
+
+**It must run alone.** Check `git branch` first. The collapse moves every
+package and rewrites every import, so a branch open at the same time conflicts
+with all of it. Nothing else on the board may be in flight.
 
 **Why this effort.** More than one session, entirely on breadth. A consistency pass over 234 files, three `store/` functions over 60 lines, `tools/port.py` if the maintainer says it has a future, and a full pipeline run diffed both sides.
 
@@ -22,9 +34,12 @@ block below verbatim -- it is the Standardised Sub-Agent Prompt Template from
 You are a worker agent on IdleonWikiBot 4.0 at
 C:\Users\AJZul\Desktop\IdleonWork\IdleonWikiBot4.0
 
-TASK: 08 — Split `cli.py`, then clean the codebase
+TASK: 08 — Split `cli.py`, collapse the root, clean the codebase
 BRIEF: .claude/tasks/08-codebase-cleanup.md
        .claude/tasks/02-cli-package.md   (absorbed, do this first)
+
+PHASES: 1 the cli split, 2 the root collapse, 3 the sweep. Land each green
+        before starting the next. Steps 2-7 below apply to the task as a whole.
 
 1. READ, then the source files your brief names.
    - .claude/standards/coding_style.md

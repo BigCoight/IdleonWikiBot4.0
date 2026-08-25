@@ -204,3 +204,45 @@ in this directory, so they never collide and never need renumbering.
     **`RELEASES.md`, never "changelog".** `docs/changelog/` is the *game's*
     patch notes and the app serves them. Two things called changelog in one
     repository is a trap every future worker walks into once.
+
+102. **The whole codebase moves into one package, `idleonwikibot/`.** The
+     maintainer, 2026-08-26: *"the main directory is overwhelming"*, then chose
+     this route over an editable install after weighing both.
+
+     Measured: the root holds **26** entries, 19 of them directories -- and it
+     grew from 25 the same day when Task 16 added `cache/`. The first instinct
+     was to group the data directories, but that saves **3 of 26**. The overwhelm
+     is the **nine Python packages**, so nothing meaningful changes unless the
+     code moves.
+
+     Three routes, and the chosen one is the counter-intuitive pick:
+
+     1. `src/` plus `pip install -e .` -- needs a `[project]` table, contradicting
+        `pyproject.toml`'s own first line, and adds a build backend, an editable
+        install that can go stale, and a setup step every clone must remember.
+     2. `src/` plus a root shim patching `sys.path` -- a file that exists only to
+        work around the layout.
+     3. **One package at the root.** Chosen.
+
+     **Route 3 needs no install step at all**, because `python -m idleonwikibot`
+     puts the working directory on `sys.path` by itself. The option with the most
+     churn has the *fewest moving parts*, which inverts the usual trade-off and is
+     the whole reason it wins. It also stops claiming nine generic top-level
+     names -- `export`, `store`, `models`, `tools` -- in a shared namespace;
+     measured, nothing collides today, so that is a tiebreaker and not a reason.
+
+     **722 import lines change, and the churn is zero-risk**: a missed import is
+     an `ImportError`, caught by `mypy --strict` and 553 tests. The risk is
+     entirely in the **96 references to `python -m cli` across 39 files**, 17 of
+     them in dispatch prompts -- nothing tests a document, and a stale prompt
+     hands a future worker a command that no longer exists.
+
+     **`archive/` stays at the root.** The regenerable directories group under
+     `generated/`; the archive does not join them. Every comment in `.gitignore`
+     turns on that distinction and decision 50 rests on it -- `generated/` can be
+     deleted at any moment and rebuilt from the game, `archive/` cannot be rebuilt
+     from anything. A layout that blurs the two invites the mistake it should be
+     preventing.
+
+     Root: 26 entries -> 12. Folded into Task 08, which runs it **before** its
+     sweep and **only when nothing else is in flight**.
