@@ -3,9 +3,11 @@
 **Priority: highest.** Every patch that lands before this exists destroys history
 that cannot be recovered.
 
-**Status: DONE 2026-08-25.** Left `store/`, `archive/` with five captures, and the `update` / `archive` / `changelog` commands.
+**Status: DONE 2026-08-25.** Left `store/`, `archive/` with five captures, and
+the `update` / `archive` / `changelog` commands.
 
-**Originally:** unblocked. AJ answered all five open questions on 2026-08-24, plus a
+**Originally:** unblocked. All five open questions were answered on 2026-08-24,
+plus a
 sixth that arose from checking the Task 05 image proposal, and a further six that
 surfaced while implementing. The answers are recorded as decisions 25–37 in
 `.claude/context/decisions_log.md` with the reasoning; this brief has been
@@ -13,7 +15,7 @@ rewritten to match them. Do not reopen them.
 
 ## Problem
 
-AJ: *"We also have to figure out a way to store the split jsons per version as I
+The maintainer: *"We also have to figure out a way to store the split jsons per version as I
 want to just run a command of get the N from the latest, compare to the last."*
 
 Three of the four diffs read files that `.gitignore` throws away, and Steam
@@ -39,7 +41,7 @@ history preserves nothing — those files survive because nobody has deleted the
 `git init` is part of this task and has been done: one commit, `main`, no
 remote, nothing pushed.
 
-**The archive itself is not in it.** Decision 50 supersedes 25, 34 and 35: AJ
+**The archive itself is not in it.** Decision 50 supersedes 25, 34 and 35: the maintainer
 chose a local archive after it had been built and committed, so `archive/` is
 gitignored and the repository holds only the code. The measurements below still
 stand and are why the archive is raw JSON rather than gzipped, but the git cost
@@ -163,7 +165,7 @@ only; if a non-image is ever wanted, that is a separate decision.
 python -m cli update --label 1.20 [--force]
 ```
 
-The one-command flow AJ asked for:
+The one-command flow the maintainer asked for:
 
 1. Locate the install, hash the bundle. `extract/source.py` already supplies both
    `sha256` and the Steam `build_id`; do not reimplement either.

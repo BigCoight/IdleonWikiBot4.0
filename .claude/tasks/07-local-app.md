@@ -1,12 +1,13 @@
 # Task 07 — The local app
 
-**Status: blocked on Task 05 only.** Task 01 landed 2026-08-25. AJ answered the four open questions on
+**Status: blocked on Task 05 only.** Task 01 landed 2026-08-25. The four open
+questions were answered on
 2026-08-24; they are decisions 42–45 in `.claude/context/decisions_log.md`. Do not
 reopen them.
 
 ## What it is
 
-AJ: *"I think some form of GUI would go a long way with this project, and tie
+The maintainer: *"I think some form of GUI would go a long way with this project, and tie
 nicely into the changelog HTML page."*
 
 A local web app, served by stdlib `http.server`, opened in a browser with one
@@ -31,7 +32,7 @@ python -m cli app [--port 8000] [--no-browser]
 same functions the CLI calls and reads the same `archive/`. If it needs data the
 CLI cannot produce, the CLI gains a command first.
 
-And, per decision 44 and AJ directly — *"we will need to write it to the wiki at
+And, per decision 44 and the maintainer directly — *"we will need to write it to the wiki at
 some point so keep that point open"* — **the changelog must stay renderable as a
 standalone document**. The renderer is a function that returns a document; the app
 view and the file on disk both call it. Nothing in the changelog path may assume a
@@ -65,7 +66,7 @@ The 61 repositories and 24,261 exported rows -- 17,936 of them `AssetRepo` --
 keyed and searchable. Reads the archived
 `data.json` for whichever version is selected.
 
-**No asset browser.** AJ considered and did not pick it. Do not add one; the 325
+**No asset browser.** the maintainer considered and did not pick it. Do not add one; the 325
 unidentified asset families are tracked in `docs/` and are not part of this job.
 
 ## Build status (decision 45)
@@ -89,7 +90,7 @@ removes most of the reason to want the button.
 - Images come from `archive/blobs/`, which is sharded two hex characters deep.
 - Templates with `jinja2`, matching the export templates' voice.
 
-## Open questions — ask AJ before building
+## Open questions — ask before building
 
 1. **Does the rule browser need the original minified source alongside the
    rewritten form?** It would make the rewrite checkable at a glance, and Task 06

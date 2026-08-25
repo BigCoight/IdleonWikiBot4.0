@@ -1,11 +1,13 @@
 # Task 08 — Codebase-wide cleanup and refactor
 
-**Status: blocked on Tasks 02, 03 and 04.** Task 06 landed 2026-08-25. This is the sweep that happens
+**Status: blocked on Tasks 02, 03 and 04.** Task 06 landed 2026-08-25.
+
+This is the sweep that happens
 *after* the structural tasks land, not instead of them. Running it first would
 re-do work those tasks are already scoped to do, and running it during them
 guarantees conflicts in the same files.
 
-AJ asked for a full codebase-wide cleanup and refactor on 2026-08-25.
+The maintainer asked for a full codebase-wide cleanup and refactor on 2026-08-25.
 
 ## Measured first — the codebase is in better shape than "refactor" implies
 
@@ -56,7 +58,7 @@ Everything the other tasks do not already own.
    the grounds that it is a one-off generator with 39 repositories left to go and
    then it is done. **That reasoning has expired**: Task 09 shows the real gap is
    far larger than 39, so this generator is going to be used heavily, not
-   retired. Fix it, or confirm with AJ that it is still throwaway.
+   retired. Fix it, or confirm with the maintainer that it is still throwaway.
 3. **`tools/asset_families.py`** — evidence-gathering and reporting are mixed in
    one module. Task 10 will lean on this.
 4. **Consistency sweep across all 234 files.** This is the part that actually
@@ -109,12 +111,12 @@ problem counts.
 Where a change genuinely should alter output, it is not part of this task. Raise
 it, and it becomes its own task.
 
-## Open questions — ask AJ before building
+## Open questions — ask before building
 
 1. **Is `tools/port.py` still throwaway?** It was excluded from the refactor
    because it had 39 repositories left and would then be retired. Task 09 puts the
    real figure far higher. If the generator has a future, `survey` at 37 branches
-   should be fixed; if AJ still intends to retire it, leave it and say so.
+   should be fixed; if the maintainer still intends to retire it, leave it and say so.
 2. **How far should the consistency sweep go?** A full pass over 234 files is a
    large diff that touches nearly everything and makes `git log` harder to read
    for a while. The alternative is sweeping only files another task has already

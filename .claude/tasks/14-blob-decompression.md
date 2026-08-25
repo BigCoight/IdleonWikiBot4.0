@@ -1,7 +1,7 @@
 # Task 14 — The archived images are gzip streams, not PNGs
 
 **Status: ready. This is a bug, and it disables the feature the blob store exists
-for.** Found 2026-08-25 after AJ reported that no PNG would open. Decision 66.
+for.** Found 2026-08-25 after the maintainer reported that no PNG would open. Decision 66.
 
 ## The bug
 
@@ -81,7 +81,7 @@ after Task 13 back-fills 93 more versions costs a much larger one.
 
 **Sequence this before Task 13.**
 
-## Open questions — ask AJ before building
+## Open questions — ask before building
 
 1. **Which of the three hash options?** Recommend the third — it separates "the
    packed file changed" from "the picture changed", and the asset diff has wanted

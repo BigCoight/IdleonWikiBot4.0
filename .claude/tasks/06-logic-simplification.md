@@ -1,8 +1,10 @@
 # Task 06 — Simplify the logic output
 
-**Status: DONE 2026-08-25.** Left `logic/simplify.py`, `logic/residue.py` and a residue inventory of 264 rules, which Task 11 works from.
+**Status: DONE 2026-08-25.** Left `logic/simplify.py`, `logic/residue.py` and a
+residue inventory of 264 rules, which Task 11 works from.
 
-**Originally:** unblocked. AJ answered the four open questions on 2026-08-24; they are
+**Originally:** unblocked. The four open questions were answered on 2026-08-24;
+they are
 decisions 38–41 in `.claude/context/decisions_log.md`. Do not reopen them.
 
 **Mechanism settled 2026-08-24** (decisions 46–49), after a second question round
@@ -25,7 +27,7 @@ raised while dispatching:
 
 ## Problem
 
-AJ: *"some lines are still engine garbage like this"*
+The maintainer: *"some lines are still engine garbage like this"*
 
 ```
 for (i = save.DNSM.AtomBonCalc1 = 0; 9 > i):
@@ -49,8 +51,8 @@ Surveyed across all of `exported/1.19/logic/_rules.json` on 2026-08-24.
 | Multi-statement — the problem | 271 | 27.2% |
 
 The single-line rules are fine and mostly want nothing but decision 39's operator
-changes. Everything AJ is complaining about is in the 271. The longest rule is 234
-lines. **27 of 56 files open with a multi-statement rule**, which is why AJ said
+changes. Everything the maintainer is complaining about is in the 271. The longest rule is 234
+lines. **27 of 56 files open with a multi-statement rule**, which is why the maintainer said
 "the first math in some of the files" — the ugliest rule is disproportionately the
 first thing on the page.
 
@@ -84,7 +86,7 @@ if len(values) != 1 or len(variable) > 2:
 
 The temporary must be assigned **exactly once in the whole rule**. In a procedural
 rule `s` and `e` are reassigned constantly, so nothing qualifies and every
-intermediate survives. That single condition is the whole reason AJ's second
+intermediate survives. That single condition is the whole reason the maintainer's second
 complaint exists.
 
 The fix is to ask a *local* question instead of a global one. Measured: **829
@@ -147,13 +149,13 @@ This reformat touches 467 rules. Without protection the next `logic-diff` report
 almost everything as changed — which is the exact failure this project has already
 been bitten by, when 510 of 994 rules "changed" and 13 really had.
 
-AJ chose the durable fix over staging the reformat behind a capture: **the logic
+The maintainer chose the durable fix over staging the reformat behind a capture: **the logic
 diff normalises both sides before comparing**, so formatting can never again
 masquerade as a game change.
 
 **Sequencing.** This lands in `logic/diff.py`, which Task 03 moves to `diff/logic.py`.
 Either do Task 06 first and let Task 03 move the finished module, or do Task 03
-first and write into its new home. Confirm with AJ which, and do not do both at
+first and write into its new home. Confirm with the maintainer which, and do not do both at
 once.
 
 ## Verification
@@ -185,7 +187,7 @@ Report the before and after counts for every pattern in the table above.
 
 ## Acceptance
 
-- The `AtomCollider.AtomBonuses` rule AJ quoted reads as pseudocode, with the loop
+- The `AtomCollider.AtomBonuses` rule the maintainer quoted reads as pseudocode, with the loop
   idiom, the alias and the chained assignment all gone.
 - The 726 single-line rules change only where decision 39 applies.
 - `logic-diff` between the old and new output reports no game changes.

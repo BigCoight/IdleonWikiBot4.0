@@ -1,10 +1,10 @@
 # Task 10 — The identification backlog
 
 **Status: `scenes.mbs` is done. The rest is open and stays open** — it is not a
-task that finishes, and it needs AJ's wiki knowledge rather than more code.
+task that finishes, and it needs the maintainer's wiki knowledge rather than more code.
 
 This gathers the unchecked identification work that has been tracked in `docs/`
-and listed under "outstanding, not in this job" since the start. AJ asked on
+and listed under "outstanding, not in this job" since the start. The maintainer asked on
 2026-08-25 for the unchecked items to be put on the board. This is them.
 
 ## What is outstanding
@@ -21,7 +21,7 @@ Re-measured 2026-08-25, after the first round of work.
 | ~~Assets nameable from `scenes.mbs`~~ | ~~318~~ | **done** |
 
 The three off-by-ones are `Spelunky[34] = SmokeMeat_Multi`,
-`Spelunky[37] = CharismaBonus` and `HolesInfo[52] = MeasurementBonusTOTAL`. AJ's
+`Spelunky[37] = CharismaBonus` and `HolesInfo[52] = MeasurementBonusTOTAL`. The maintainer's
 answer on 2026-08-25 was **"leave them for now, lets come back to it"** — so the
 bindings stand, `evidence` stays `"rule"`, and this stays open. It was deferred
 deliberately; do not re-derive it as a new finding.
@@ -69,7 +69,7 @@ can never have scene names. And the names are the game's own, typos included:
 
 ## Save-state slots — closed as a dead end, 2026-08-25
 
-AJ's decision. Written up in `docs/architecture.md` as a settled limit rather than
+The maintainer's decision. Written up in `docs/architecture.md` as a settled limit rather than
 left as a backlog item that might one day close.
 
 Today's measurement over the 997 rules: **1,885 reads of a numbered save slot
@@ -121,7 +121,7 @@ verified indices from a false 465 to a real 145 and must not be regressed.
 evidence in the logic rules, which Task 06 has now made far more readable;
 propose bindings with their evidence.
 
-**Cannot:** confirm a binding. That is AJ's, and it is the whole point of the
+**Cannot:** confirm a binding. That is the maintainer's, and it is the whole point of the
 override files being hand-maintained. A worker that writes into `overrides/` on its
 own judgement has broken the pattern this project is built on.
 
@@ -131,7 +131,7 @@ whether that is worth waiting for.
 
 ## How a round works
 
-Settled with AJ on 2026-08-25: **twenty proposals per round.**
+Settled with the maintainer on 2026-08-25: **twenty proposals per round.**
 
 `python -m tools.asset_families` regenerates `docs/asset-families.md`, which now
 opens with a **"This round"** section: the twenty best-evidenced candidates, each
@@ -163,7 +163,7 @@ The question round is closed. Recorded in `context/decisions_log.md` under
 There is no "done" here. Per round:
 
 - Every proposal carries its evidence, and no proposal is a size coincidence.
-- Nothing is written into `overrides/` that AJ has not confirmed.
+- Nothing is written into `overrides/` that the maintainer has not confirmed.
 - The naming percentage is re-measured and reported.
 - Tests, ruff, mypy clean.
 

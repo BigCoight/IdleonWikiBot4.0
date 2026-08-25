@@ -97,7 +97,7 @@ its reformat of 467 rules cannot masquerade as a game change (decision 40). This
 task moves that same module to `diff/logic.py`.
 
 The two must not run at once. Either finish Task 06 and move the finished module
-here, or finish this move and let Task 06 write into `diff/logic.py`. **Ask AJ
+here, or finish this move and let Task 06 write into `diff/logic.py`. **Ask the maintainer
 which order before starting**, and check the board — whichever runs second inherits
 a module the first one changed.
 

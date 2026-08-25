@@ -3,7 +3,7 @@
 **Status: triage and tracker done 2026-08-25; porting not started.** Independent
 of every other task on the board.
 
-AJ, 2026-08-25: *"I think we don't have the full items repo/specific items repo
+The maintainer, 2026-08-25: *"I think we don't have the full items repo/specific items repo
 from 3.0 yet, among others."*
 
 Correct, and the gap is roughly twice what the tracker said and half again what
@@ -18,7 +18,7 @@ the one `docs/still-to-port.md` was generated from is the other one.
 
 | Tree | Repos | Era |
 | --- | ---: | --- |
-| `Desktop/IdleonWork/IdleonWikiBot3.0` — AJ's own | 120 | 2.28, no World 6/7 |
+| `Desktop/IdleonWork/IdleonWikiBot3.0` — the maintainer's own | 120 | 2.28, no World 6/7 |
 | `Downloads/IdleonWikiBot3.0-master/IdleonWikiBot3.0-master` — the fork | 165 | current |
 
 The fork is a **strict superset**: `set(own) - set(fork)` is empty. Decision 53
@@ -108,7 +108,7 @@ Decisions 56, 57 and 58 settle the shape before any of it is written.
   `FishingToolkitRepo`, `RecipeRepo`, `StampDescriptionRepo`, `StorageOrderRepo`,
   `TrapBoxRepo`. `ItemRepo` has 10, **all 10 unported**, two of which
   (`ItemNoteRepo`, `WikiSetRepo`) are decision 3 drops it must build without. So
-  the batch AJ asked for is really 16 repositories plus 20 item models, and the
+  the batch the maintainer asked for is really 16 repositories plus 20 item models, and the
   six leaves come first.
 - **Order**: the item repositories, then the enemy group —
   `DropTableRepo`, `EnemyTableRepo`, `SubTableRepo`, `BossDetailRepo`,

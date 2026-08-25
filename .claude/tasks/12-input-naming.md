@@ -1,9 +1,9 @@
 # Task 12 — Name the logic inputs
 
 **Status: ready**, but it is a proposal loop, not a transformation. It ends when
-AJ stops confirming, not when the code runs.
+The maintainer stops confirming, not when the code runs.
 
-AJ, 2026-08-25: *"It should also try and name input variables better, but that may
+The maintainer, 2026-08-25: *"It should also try and name input variables better, but that may
 need another job."* It does, and decision 63 records why.
 
 ## The measurement
@@ -63,7 +63,7 @@ The established override pattern, unchanged:
 
 ```
 tools/<something>.py  ->  docs/logic-inputs.md    (ranked proposals + evidence)
-                      ->  overrides/logic_inputs.toml   (AJ confirms)
+                      ->  overrides/logic_inputs.toml   (the maintainer confirms)
                       ->  better annotations -> better evidence next round
 ```
 
@@ -77,7 +77,7 @@ tools/<something>.py  ->  docs/logic-inputs.md    (ranked proposals + evidence)
 - An input with no evidence keeps its minified name. That is not a failure, it is
   the honest state, and the count of unnamed inputs is a reported number.
 
-## Open questions — ask AJ before building
+## Open questions — ask before building
 
 1. **Where does the name appear?** Options: replace the identifier throughout the
    rule body, so it reads `save.Atoms[floor(atomIndex)]`; or annotate the
@@ -98,7 +98,7 @@ tools/<something>.py  ->  docs/logic-inputs.md    (ranked proposals + evidence)
 - No proposal rests on a coincidence. The standing rule from decision 24 applies
   here too: matching sizes, or a name that merely looks plausible, is not
   evidence.
-- Nothing is written into `overrides/` that AJ has not confirmed.
+- Nothing is written into `overrides/` that the maintainer has not confirmed.
 - The count of named and unnamed inputs is re-measured and reported each round.
 - If bodies are rewritten (question 1), the golden-corpus method from Task 06
   applies and `logic-diff` must report no game changes.

@@ -1,6 +1,6 @@
 """One command: read the installed build, and say what changed since the last.
 
-This is the flow AJ asked for -- "get the N from the latest, compare to the last"
+This is the flow the maintainer asked for -- "get the N from the latest, compare to the last"
 -- with the archive underneath it so that "the last" still exists after Steam has
 overwritten it.
 

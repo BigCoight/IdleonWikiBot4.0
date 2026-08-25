@@ -1,6 +1,6 @@
 # Task 11 — Simplify the expressions
 
-**Status: ready.** AJ answered the four open questions on 2026-08-25; they are
+**Status: ready.** the maintainer answered the four open questions on 2026-08-25; they are
 decisions 60–64 in `.claude/context/decisions_log.md`. Do not reopen them.
 
 Follows Task 06, which cleaned up the *statements*. This one cleans up what is
@@ -8,7 +8,7 @@ left inside them.
 
 ## Problem
 
-AJ, 2026-08-25, on the post-Task-06 output:
+The maintainer, 2026-08-25, on the post-Task-06 output:
 
 > Things like `!Object.prototype.hasOwnProperty.call(save.DNSM, "AtomBonCalc1")`
 > can be simplified right, since its just a property accessor, and
@@ -86,7 +86,7 @@ The key is not always a literal: `hasOwnProperty.call(save.OtherPlayers, ("" + s
 occurs, and after transform 6 that inner argument is `str(save.DummyList[1])`.
 Handle a computed key, do not assume a string constant.
 
-**But `"K" in X` is the wrong rendering for most of them.** AJ, 2026-08-25:
+**But `"K" in X` is the wrong rendering for most of them.** the maintainer, 2026-08-25:
 `DNSM` is not save data, it is where the developer caches calculated values so
 they are not recomputed every game loop (decision 65). Measured: **55 of the 65
 guards target `save.DNSM` specifically**. So
