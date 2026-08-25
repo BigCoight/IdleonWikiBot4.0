@@ -87,7 +87,20 @@ removes most of the reason to want the button.
 - Serve the archive JSON as JSON and let the page search client-side. `data.json`
   is 4.7 MB and `_rules.json` is 495 KB — both fine to hand to a browser, neither
   fine to pre-render into HTML.
-- Images come from `archive/blobs/`, which is sharded two hex characters deep.
+- **Images come through `Archive.blobs.read(digest, suffix)`, never by reaching
+  into `archive/blobs/` yourself.** The store is sharded two hex characters deep,
+  and that is the least of it.
+
+  **What is in those files today is not what their name says.** All 16,232 are
+  gzip streams saved as `.png` -- `default.pak` stores its assets compressed and
+  the capture wrote what it read. Task 14 is fixing it, and going through
+  `BlobStore.read` is what keeps that fix behind an interface instead of in your
+  code. If you write the art view against the raw files you will either produce
+  broken images or reimplement Task 14 badly, and the two of you will then
+  disagree about the format.
+
+  If an image will not decode while Task 14 is still in flight, that is expected.
+  Say so on the page rather than hiding it.
 - Templates with `jinja2`, matching the export templates' voice.
 
 ## Open questions — ask before building
