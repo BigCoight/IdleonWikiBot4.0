@@ -13,6 +13,7 @@ from pathlib import Path
 
 from logic.diff import rules_of, write_rules
 from logic.report import Deciphered, Decipherer
+from logic.residue import residue, residue_of, write_residue
 
 #: Formulas longer than this get folded onto several lines in the code block.
 WRAP = 88
@@ -43,6 +44,12 @@ def rule_section(
     """One rule, as a markdown section."""
     lines = [f"### {item.key}", ""]
 
+    # The formula reads parameters (`t`, `i`) the rewriter's stripped-away function
+    # wrapper declared; naming them here is what stops a reader hunting for where
+    # `t` was set inside the body, where it never was.
+    if item.params:
+        lines += ["**Inputs:** " + ", ".join(f"`{p}`" for p in item.params), ""]
+
     formula = item.formula.removeprefix("return ").strip()
     lines += ["```", *_fold(formula, wrap), "```", ""]
 
@@ -57,6 +64,12 @@ def rule_section(
     cross = _cross_links(item.formula, known, item.function)
     if cross:
         lines += ["**Follows on to:** " + ", ".join(cross), ""]
+
+    # Say plainly when a rule still carries engine plumbing the pass could not
+    # rewrite, rather than let a reader assume the whole page is finished.
+    flags = residue(item.formula)
+    if flags:
+        lines += ["**Engine residue:** " + ", ".join(f"`{f}`" for f in flags), ""]
     return "\n".join(lines)
 
 
@@ -159,7 +172,10 @@ def function_page(
     return "\n".join(lines)
 
 
-def index_page(counts: list[tuple[str, int]], version: str) -> str:
+def index_page(
+    counts: list[tuple[str, int]], version: str, residue_count: int = 0
+) -> str:
+    total = sum(c for _, c in counts)
     lines = [
         "# Game logic",
         "",
@@ -173,12 +189,20 @@ def index_page(counts: list[tuple[str, int]], version: str) -> str:
         "Numeric ids are resolved to names where `overrides/logic_ids.toml` knows",
         "how — so `Talent(1, 26)` reads `Talent(1, 26 = CMON OUT CRYSTALS)`.",
         "",
-        "| Function | Rules |",
-        "| --- | ---: |",
     ]
+    if residue_count:
+        # The residue total is the honest headline: it says how much of the corpus
+        # still carries engine plumbing the pass could not rewrite, and a jump in
+        # it after a patch is the sign a new shape has appeared.
+        lines += [
+            f"**{residue_count} of {total} rules still carry engine residue**, "
+            "flagged in place and listed in `_residue.json`.",
+            "",
+        ]
+    lines += ["| Function | Rules |", "| --- | ---: |"]
     for name, count in counts:
         lines.append(f"| [{name}]({name}.md) | {count} |")
-    lines += ["", f"**{sum(c for _, c in counts)} rules across {len(counts)} functions.**", ""]
+    lines += ["", f"**{total} rules across {len(counts)} functions.**", ""]
     return "\n".join(lines)
 
 
@@ -205,11 +229,16 @@ def write_all(version: str, destination: Path, decipherer: Decipherer | None = N
         written.append(page)
         counts.append((name, len(rules)))
 
+    # Deciphered once, then written three ways: the pages above, the machine
+    # `_rules.json` the diff compares (an old build cannot be fetched again, so
+    # this is the only lasting record of its logic), and the `_residue.json` the
+    # rule browser filters on.
+    bodies = rules_of(decipherer)
+    residue_flags = residue_of(bodies)
     written[0].write_text(
-        index_page(sorted(counts, key=lambda c: -c[1]), version), encoding="utf-8"
+        index_page(sorted(counts, key=lambda c: -c[1]), version, len(residue_flags)),
+        encoding="utf-8",
     )
-    # Saved in machine-readable form as well, so this version can still be
-    # compared once its bundle is no longer to hand -- which is the normal case,
-    # since an old build cannot be fetched again.
-    written.append(write_rules(rules_of(decipherer), destination))
+    written.append(write_rules(bodies, destination))
+    written.append(write_residue(bodies, destination))
     return written

@@ -121,6 +121,46 @@ def test_normalise_leaves_real_names_alone() -> None:
     assert unbracketed("a * (b + c)") == "~ * ~ + ~"
 
 
+class TestNotationCanonicalisation:
+    """Decision 40: a rule only reworded between builds must compare equal.
+
+    The rewriter's notation changes -- flipping `9 > i` to `i < 9`, `&&` to `and`,
+    `indexOf` to `in` -- would otherwise report a version captured before the
+    reformat as wholly changed against one captured after. The diff canonicalises
+    both sides so the wording cannot masquerade as a game change.
+    """
+
+    def unchanged(self, old: str, new: str) -> bool:
+        result = diff_rules({"F.R": old}, {"F.R": new})
+        return not result.changed and not result.rebracketed
+
+    def test_yoda_and_natural_comparisons_are_equal(self) -> None:
+        assert self.unchanged("return 9 > i", "return i < 9")
+
+    def test_the_inclusive_operators_canonicalise(self) -> None:
+        assert self.unchanged("return 5 <= x", "return x >= 5")
+        assert self.unchanged("return 5 >= x", "return x <= 5")
+
+    def test_operator_words_and_symbols_are_equal(self) -> None:
+        assert self.unchanged("return a && b", "return a and b")
+        assert self.unchanged("return a || b", "return a or b")
+
+    def test_an_index_search_equals_its_membership(self) -> None:
+        assert self.unchanged('return -1 != Str.indexOf("T")', 'return "T" in Str')
+        assert self.unchanged('return -1 == Str.indexOf("T")', 'return "T" not in Str')
+
+    def test_a_literal_inside_arithmetic_is_not_reordered(self) -> None:
+        # `x % 2 == 1` and `x % 1 == 2` are different claims. Canonicalisation must
+        # not collapse them by mistaking the `2` for the whole left operand.
+        result = diff_rules({"F.R": "return x % 2 == 1"}, {"F.R": "return x % 1 == 2"})
+        assert [c.name for c in result.changed] == ["F.R"]
+
+    def test_a_real_retune_still_shows_through_the_flip(self) -> None:
+        # The flip reorders operands; it must not hide a changed bound.
+        result = diff_rules({"F.R": "return 9 > i"}, {"F.R": "return 8 > i"})
+        assert [c.name for c in result.changed] == ["F.R"]
+
+
 def test_saved_rules_round_trip(tmp_path: Path) -> None:
     write_rules({"Fn.Rule": "body"}, tmp_path)
     root = tmp_path.parent / "root"

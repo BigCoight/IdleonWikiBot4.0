@@ -20,6 +20,7 @@ def rule(key: str, formula: str, **kwargs: object) -> Deciphered:
         calls=kwargs.get("calls", []),  # type: ignore[arg-type]
         state=kwargs.get("state", []),  # type: ignore[arg-type]
         size=len(formula),
+        params=kwargs.get("params", []),  # type: ignore[arg-type]
     )
 
 
@@ -78,6 +79,13 @@ class TestRuleSection:
 
     def test_the_formula_is_fenced(self) -> None:
         assert rule_section(rule("X", "return 1"), KNOWN).count("```") == 2
+
+    def test_inputs_are_listed_when_the_rule_has_them(self) -> None:
+        out = rule_section(rule("X", "return t + i", params=["t", "i"]), KNOWN)
+        assert "**Inputs:** `t`, `i`" in out
+
+    def test_a_rule_with_no_inputs_shows_no_inputs_line(self) -> None:
+        assert "**Inputs:**" not in rule_section(rule("X", "return 1"), KNOWN)
 
 
 class TestPages:

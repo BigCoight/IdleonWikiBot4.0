@@ -2,13 +2,14 @@
 
 from __future__ import annotations
 
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 
 from extract.locate import parse
 from extract.source import load_bundle
 from logic.annotate import Annotator
 from logic.dispatch import Branch, logic_functions
 from logic.rewrite import Rewriter
+from logic.simplify import simplify
 from repos.overrides import load
 from repos.version import Version
 
@@ -42,9 +43,14 @@ class Deciphered:
     calls: list[str]
     state: list[str]
     size: int
+    #: The formula's inputs, in order -- the caller's arguments to this rule. See
+    #: `logic.dispatch.Branch.params` for why the dispatch key is not among them.
+    params: list[str] = field(default_factory=list)
 
     def render(self, width: int = 96) -> str:
         lines = [f"{self.function}.{self.key}", "=" * (len(self.function) + len(self.key) + 1), ""]
+        if self.params:
+            lines += [f"inputs: {', '.join(self.params)}", ""]
         lines.append(_wrap(self.formula, width))
         if self.calls:
             lines += ["", "calls: " + ", ".join(self.calls)]
@@ -118,13 +124,15 @@ class Decipherer:
             if branch.key.lower() != key.lower():
                 continue
             rewritten = self.rewriter.rewrite(branch.body)
+            simplified = simplify(rewritten.text)
             return Deciphered(
                 function=branch.function,
                 key=branch.key,
-                formula=self.annotator.annotate(rewritten.text),
+                formula=self.annotator.annotate(simplified),
                 calls=sorted(rewritten.calls),
                 state=sorted(rewritten.state),
                 size=branch.size,
+                params=list(branch.params),
             )
         available = ", ".join(b.key for b in self.keys(function)[:10])
         raise KeyError(f"{function} has no branch {key!r}. Some it does have: {available}")

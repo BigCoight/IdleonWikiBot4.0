@@ -32,6 +32,10 @@ class Branch:
     function: str
     body: Node
     size: int
+    #: The inputs the branch reads, in order. These are the enclosing function's
+    #: parameters with the first dropped -- that one is the dispatch key (`e`),
+    #: already spent selecting this branch, so it is not an input to the formula.
+    params: tuple[str, ...] = ()
 
     def __repr__(self) -> str:
         return f"Branch({self.function}.{self.key}, {self.size} chars)"
@@ -66,6 +70,7 @@ def branches_of(definition: Definition, source: bytes) -> list[Branch]:
                     function=definition.name.removeprefix("_customBlock_"),
                     body=consequence,
                     size=consequence.end_byte - consequence.start_byte,
+                    params=tuple(definition.parameters[1:]),
                 )
             )
     return found
