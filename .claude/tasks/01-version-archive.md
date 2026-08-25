@@ -3,7 +3,9 @@
 **Priority: highest.** Every patch that lands before this exists destroys history
 that cannot be recovered.
 
-**Status: unblocked.** AJ answered all five open questions on 2026-08-24, plus a
+**Status: DONE 2026-08-25.** Left `store/`, `archive/` with five captures, and the `update` / `archive` / `changelog` commands.
+
+**Originally:** unblocked. AJ answered all five open questions on 2026-08-24, plus a
 sixth that arose from checking the Task 05 image proposal, and a further six that
 surfaced while implementing. The answers are recorded as decisions 25–37 in
 `.claude/context/decisions_log.md` with the reasoning; this brief has been

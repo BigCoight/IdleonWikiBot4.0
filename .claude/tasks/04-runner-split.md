@@ -44,6 +44,23 @@ def extract_bundle(...) -> ExtractionReport:
   and the hashes would look perfectly plausible.
 - `load_section` and `_safe_filename` are used by `repos/version.py`.
 
+## Deferred -- was "also in scope"
+
+`logic/rewrite.py:_collect_inlinable` was originally part of this task. **It is
+deferred as of 2026-08-25 so that Task 04 can run in parallel with Task 06.**
+
+Task 06 is rewriting that area of `logic/rewrite.py` right now, and
+`_collect_inlinable`'s "assigned exactly once in the whole rule" condition is the
+specific root cause it exists to fix. Extracting a helper out of it concurrently
+would conflict on the same function, and the helper would then be extracted from
+code that is about to be replaced.
+
+**Do not touch `logic/` in this task.** Whoever finishes Task 06 should decide
+whether the named helper still makes sense afterwards; if it does and they have not
+done it, it belongs to Task 08.
+
+## Original wording, for the record
+
 ## Also in scope
 
 `logic/rewrite.py:_collect_inlinable` — 44 lines, 17 branch nodes, the densest

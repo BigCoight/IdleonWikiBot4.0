@@ -354,3 +354,262 @@ they were written first and are cited from Task 06.*
     stop `core.autocrlf` rewriting the archive's line endings on checkout, and
     nothing checks the archive out any more. `docs/changelog/` stays committed:
     it is small, it is the human-readable record, and decision 28 is untouched.
+
+## Logic simplification, as built
+
+Settled 2026-08-25 while implementing Task 06, after the measurements recorded
+beside each one.
+
+51. **Statement-position `&&` and `?:` become control flow; a refinement of 46,
+    not a departure.** Decision 46 split the work as "notation in the rewriter,
+    statement passes in `simplify.py`". Two transforms sit on the seam and went to
+    the rewriter, because they need the parse tree the simplify pass does not have:
+    a `&&` used as a statement and a `?:` used as a statement are the compiler
+    writing control flow as an expression, and only the tree says whether a given
+    `&&`/`?:` is a value (inside a condition, left alone) or a statement (turned
+    into `if`/`if…elif…else`). The rewriter also gained the sequence hoists 47
+    named -- comma-operator side effects lifted out of a condition and out of a
+    `return`. What is left for `simplify.py` is exactly the positional work 46
+    described: de-alias, loop idiom, chained split, adjacent collapse. A fifth
+    pass, dropping `X = X`, was added there too: the rewriter's own single-use
+    inliner turns `e = save.DNSM` into `save.DNSM = save.DNSM`, a dead no-op the
+    peephole removes.
+52. **The diff canonicaliser reaches every notation rule but no structural one,
+    and that is a property of the archive, not a bug.** Decision 40 has the diff
+    normalise both sides so a reformat cannot read as a game change. Measured on
+    1.19: of 514 rules the pass rewrote, the canonicaliser converges 254 -- every
+    single-line rule, whose reformat is notation the canonicaliser reproduces on
+    text (flip the literal to the right, `&&`→`and`, `indexOf`→`in`). The other
+    260 are multi-statement, and their reformat is *structural* -- a loop rewritten
+    as a range, an alias folded away -- which needs the parse tree the rewriter
+    had and an archived text no longer carries. So a version captured before this
+    task and one captured after will still report those 260 as changed when
+    compared across that one-time boundary; they cannot be reconciled without the
+    old bundle, which is gone.
+
+    This is not a hole in decision 40. Every capture from this task onward is
+    produced by the same pipeline (`store/update.py` calls `write_all`), so two of
+    them compare with no spurious change -- the identical-rule case reduces to
+    identical text. The boundary bites once, between the pre-existing captures and
+    the first new one, and only for the structural rules. The alternative --
+    reproducing the structural transforms on archived text -- was rejected: it
+    would mean re-deriving a parse tree from text the rewriter flattened, which is
+    the plausible-looking reconstruction the first principle forbids.
+
+    **One follow-up is left for the `store` owner.** The changelog reads
+    `_rules.json` from the *archive* (`store/report.py`, `Artefact.RULES`), not
+    from `exported/`. This task regenerated `exported/1.19/logic/` in the new form
+    -- which is what `logic-diff --version` reads -- but the archive still holds
+    the old-format 1.19 captured during Task 01. The next `update` compares the new
+    build against the last capture, which is 1.19, so to spare that one comparison
+    its 260 structural false-changes, re-capture 1.19 from the regenerated
+    `exported/1.19` (its bundle is the only one still installed; the others cannot
+    be regenerated). Left to the store owner rather than done here because the
+    archive is local and mid-change under decision 50, and re-capture is its
+    concern, not the logic pass's.
+
+## The port gap
+
+Settled 2026-08-25 while triaging Task 09, after the measurements recorded in
+`current_state.md`. Written by the Task 09 worker under a marked heading rather
+than claimed against the running numbers, per MASTER_STATE's rule about
+concurrent appends; 52 was the highest in the file at the time.
+
+53. **The port source is the fork at
+    `C:/Users/AJZul/Downloads/IdleonWikiBot3.0-master/IdleonWikiBot3.0-master`,
+    165 repositories, and it is the denominator coverage is measured against.**
+    There are two 3.0 trees on disk and the brief measured the wrong one.
+    `Desktop/IdleonWork/IdleonWikiBot3.0` is AJ's own, 120 repositories, stopped
+    at the 2.28 era; the fork is a **strict superset** -- `set(own) - set(fork)`
+    is empty -- and carries the World 6 and 7 tables the game has since added.
+
+    The choice was already made in practice and only needed stating: eight 4.0
+    repositories exist *only* in the fork (`BubbaUpgradeRepo`,
+    `ZenithMarketRepo`, `LegendTalentRepo`, `CoralReefUpgradeRepo`,
+    `OrionUpgradeRepo`, `ResearchGridBonusRepo`, `BigFishBonusRepo` and the
+    spelunking `UpgradeRepo`), so they were ported from it. Measuring against the
+    120 would report those eight as having no source at all and would hide 45
+    real targets. The cost accepted is that the fork is someone else's work and
+    its newer repositories have not been checked by AJ; the triage answers that
+    by evidencing each row rather than trusting the fork's shape.
+
+    This corrects the brief's headline: the gap is **111 fork repositories with
+    no same-named 4.0 class**, not 78, and 4.0 has 61 repository classes, not 59
+    -- two files hold two repositories each, which is also how three already-ported
+    repositories went on being reported as outstanding.
+
+54. **The tracker measures coverage over every fork repository; the triage that
+    lets it do so is hand-maintained in `overrides/port_map.toml` and is
+    machine-verified on every run.** `docs/still-to-port.md` answered "what did
+    the generator choke on", which is a different question from "what is
+    missing" and a much smaller one. Measured: of 165 fork repositories the
+    generator recorded 38 and dropped **127 before any record** -- 51 as already
+    ported and 76 through six unrecorded `continue`s. It also listed three
+    repositories that had since been ported, because its already-ported test
+    matched model-module stems rather than repository classes.
+
+    Renames and deliberate drops are a human's judgement, so they go in TOML with
+    `overrides/`'s usual `evidence` field, not into Python. What is *not* left to
+    prose is the check: a claimed rename must name a 4.0 repository that exists
+    and that reads at least one section the fork repository read, or the report
+    raises. Name similarity is not evidence, and this is the failure the brief
+    called the worst outcome available -- `EnemyRepo` -> `MonsterRepo` and
+    `PostOfficeRepo` -> `PostOfficeUpgradeRepo` were both plausible and both
+    wrong. Verified renames: `DungItemRepo` -> `DungeonItemRepo`,
+    `DungEnhanceRepo` -> `DungeonEnhancementRepo`, `EnemyDetailsRepo` ->
+    `MonsterRepo`, `TalentNameRepo` -> `TalentRepo`.
+
+55. **`tools/port.py` is no longer throwaway, which answers Task 08's first open
+    question.** It was excluded from the refactor on the grounds that it was a
+    one-off with 39 repositories left in it. There are 111, the generator can now
+    emit none of them without help, and it is the only thing that knows what the
+    fork contains -- so it is the instrument the coverage number is measured
+    with, and it has to be readable. Its silent `continue`s are the defect, not
+    its length.
+
+56. **The three aggregators are ported as real 4.0 repositories.** `ItemRepo`,
+    `EnemyRepo` and `SourceRepo` join other repositories into one nested model.
+    4.0 already has the mechanism -- annotated dependency attributes resolved
+    topologically -- so an aggregator is an ordinary repository whose sections
+    tuple is empty. Leaving the join to whoever consumes the export was rejected:
+    it would move a decision about what an item *is* out of the place that can
+    fail loudly about it. They are late work regardless: `SourceRepo` alone has
+    **16** dependencies, not the eight the brief says, and 347 lines. `ItemRepo`
+    will be built without `notes` and without the wiki `itemSet`, because both
+    come from repositories decision 3 drops; the absence is recorded on the row
+    rather than filled with an empty value.
+
+57. **`SpecificItemRepo` keeps its 20 subtypes.** The fork dispatches on
+    `typeGen` into `ArmourItem`, `WeaponItem`, `ObolItem`, `StampItem` and 16
+    others. One model with every field optional would be a much smaller port and
+    is exactly the widening `coding_style.md` forbids -- and it would flatten the
+    TypeScript interfaces decision 2 keeps deliberately. One model per file, a
+    discriminated union on `typeGen`.
+
+58. **The next batch after the item repositories is the enemy group**, and the
+    NPC group waits. Eight repositories -- `DropTableRepo`, `EnemyTableRepo`,
+    `SubTableRepo`, `BossDetailRepo`, `EnemyNavRepo`, `MapDataRepo`,
+    `DungEnemyRepo`, `DetDropsRepo` -- plus `MapNameRepo` and `MapPortalsRepo`,
+    which `MapDataRepo` needs. It has a foundation the NPC group does not:
+    `MonsterRepo` is already ported and is what all eight key off.
+
+## Task 10 — the identification backlog (numbers not yet assigned)
+
+Settled with AJ on 2026-08-25, during Task 10's question round. Written under a
+heading rather than as numbered entries because Task 09 was appending to this
+file at the same time and both would have reached for the next number, which is
+the collision that already happened once at 46. **The architect should number
+these A–D as 59–62 or wherever they land.**
+
+**A. The scene table is read into `_scenes.json`, and `AssetRepo` gains a fourth
+naming route.** `extract/scenes.py` mirrors `extract/resources.py`: a pass in the
+runner writes `sections/<v>/_scenes.json`, and the repository reads it through the
+ordinary section mechanism. Rejected: a `SceneRepo` exporting the map list as data
+in its own right, and binding the `scene-` family through
+`overrides/asset_families.toml`. Both were offered and both are more than the
+brief asked for -- the second in particular would put a hand-written binding in
+front of a table the game itself ships, which inverts the evidence order the
+override file exists to record. The route sits *ahead* of the family route in
+`AssetRepo.build` for that reason: `scene-15` also splits into the family
+`scene-` at index 15, and the game's own answer must win.
+
+**B. Twenty proposals per review round, and a short round beats a padded one.**
+`tools/asset_families.py` now opens `docs/asset-families.md` with a "This round"
+section of the twenty best-evidenced candidates, each with its evidence and a
+ready-to-paste TOML stub, above the full ranked table. A candidate only enters a
+round if the bundle builds its filename by name somewhere; padding the twenty out
+with the next-best size matches would fill the round with exactly the coincidences
+decision 24 exists to keep out. 53 of the 325 qualify today, so the rounds run out
+of evidence before they run out of families -- which is the honest shape and is
+why the tool says so rather than always printing twenty.
+
+**C. The 372 numbered save-state slots are recorded as a dead end.** Written up in
+`docs/architecture.md` as a settled limit rather than left as a backlog item that
+might one day close. The measurement that decides it: three of the 55 attributes
+share a name with a shipped section, and in those three the slots the logic
+actually uses fall *inside* the shipped table's row count 13 times out of 14. So
+the obvious method -- match the attribute to the same-named table and take its row
+names -- produces confident wrong labels on well-behaved-looking data and trips a
+bounds check only once. Naming these needs the game's *writes*, which is a
+different analysis over a different part of the bundle, and that is where any
+future attempt starts.
+
+**D. The three suspected off-by-ones stay as they are, and stay open.** AJ:
+"leave them for now, lets come back to it". `Spelunky[34] = SmokeMeat_Multi`,
+`Spelunky[37] = CharismaBonus` and `HolesInfo[52] = MeasurementBonusTOTAL` keep
+their bindings and their `evidence = "rule"`, and the note stays on the board.
+Recorded so the next worker knows this was deferred deliberately and does not
+re-derive it as a fresh finding.
+
+## Logic rule inputs
+
+59. **Each rule shows its inputs (`t`, `i`) as a presentation-layer header, not in
+    the compared body.** AJ, seeing `t` used but never set in `AtomBonuses`, asked
+    for the parameters to be shown: they are the enclosing dispatch function's
+    arguments -- `_customBlock_AtomCollider(e, t, i)` -- and the rewriter strips
+    that wrapper to show each branch alone, so they read as free variables. The
+    first parameter is dropped: it is the dispatch key, already spent selecting the
+    branch. The signature is carried on `Deciphered.params` and rendered as an
+    `**Inputs:**` line on the page and an `inputs:` line in the CLI, but **not**
+    written into `_rules.json`. Putting it in the body -- wrapping each rule as
+    `def Rule(t, i):` -- was rejected: it would re-indent all 997 rule bodies, so
+    the logic diff would report every rule changed across the pre/post boundary
+    rather than the 260 structural ones (decision 52), for a signature that is the
+    same for every rule in a function anyway. Presentation-layer keeps the diff
+    stable and the page readable.
+
+## Expression simplification and input naming
+
+Settled 2026-08-25, after Task 06 landed and the remaining noise was surveyed.
+AJ: *"I want a new one to try and simplify the actual expressions"* and *"It
+should also try and name input variables better, but that may need another job."*
+
+60. **Bracket removal is limited to brackets that wrap the entire right-hand
+    side.** 264 such sites across 116 rules, where the outer bracket provably
+    spans the whole expression — `x = (a * b)`. Those need no precedence
+    reasoning at all, which is the point. General precedence-aware stripping was
+    rejected: `(a+b)*c` and `a+b*c` are different sums, and this project already
+    learned what happens when brackets are treated as noise — 421 false diffs
+    that hid 13 real ones. If the general stripper is ever wanted it gets its own
+    task and its own golden-corpus review, rather than riding along with the safe
+    change.
+61. **Task 11 closes `has-own-property` and `index-search`, and nothing else.**
+    Those are 65 and 29 rules and both are mechanical.
+    `Object.prototype.hasOwnProperty.call(X, "K")` is `"K" in X`; an `.indexOf`
+    compared against `-1` or `0` is a membership or a prefix test.
+    **`engine-cast` is deliberately left despite being the largest category at
+    134** — `__cast(expr, Type)` collapses to `expr` only if the cast never
+    changes the value, and that is a thing to prove rather than assume. Leaving
+    134 rules flagged is the honest answer until someone proves it.
+    `engine-behavior` and the two loop categories stay as residue: Task 06 took
+    the tractable loops already, and what is left is genuine engine internals.
+62. **Inline `if X then Y else Z` stays as it is.** 789 sites across 350 rules,
+    and a deliberate exception to decision 39's Python-like target. The current
+    form reads left to right in the order a person thinks it; `Y if X else Z`
+    puts the condition in the middle, which is the thing people find hard about
+    that syntax. The audience is wiki readers, not Python programmers.
+63. **Input naming is its own task, and it proposes rather than applies.**
+    Measured: 902 rules declare inputs and **all 1,802 input names are one or two
+    characters** — `t` in 902 rules, `i` in 826, `s` in 71, `n` twice, `r` once.
+    Nothing is named, so there is no partial credit to build on.
+
+    It is split from Task 11 because it is a different kind of work. Every
+    transform in Task 11 is provable — `x = (x + 1)` is `x += 1` and a test says
+    so. Naming `t` is inference: it is the atom index in `AtomBonuses` and
+    something else in the next function, and the only evidence is how it is used.
+    That is the index-atlas problem again, so it takes the same shape — ranked
+    proposals with evidence to `docs/`, confirmed by AJ into an override.
+
+    Decision 22 is why it may not simply apply its own guesses. A minified name
+    is not a name; a confidently wrong *good-looking* name is worse still,
+    because unlike `t` it does not admit what it is.
+64. **The mechanical JS-isms go in Task 11 too.** `.length` becomes `len(x)`
+    (284 sites), `("" + x)` becomes `str(x)` (335), `Object.keys(x)` is
+    normalised (31), and arithmetic identities like `* 1` and `+ 0` are dropped
+    (~74, and the detection must be exact — the survey's probe also caught
+    `* 1.5`). These were not put to AJ individually: they are unambiguously
+    mechanical and unambiguously in the direction decision 39 already set, so
+    the architect included them. Any of them can be struck.
+
+    **`pow(x, n)` is left alone** at 422 sites. It is already readable, and `**`
+    would be worse for the audience decision 62 is written for.

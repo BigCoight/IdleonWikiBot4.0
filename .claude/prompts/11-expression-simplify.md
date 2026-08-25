@@ -1,0 +1,79 @@
+# Dispatch prompt — Task 11
+
+| | |
+| --- | --- |
+| **Task** | 11 — Simplify the expressions |
+| **Brief** | [`.claude/tasks/11-expression-simplify.md`](../tasks/11-expression-simplify.md) |
+| **Model** | **Sonnet** |
+| **Effort** | **M** (S under an hour, M a session, L more than one session) |
+| **Status** | **Ready.** Decisions 60–64 settle all four forks. Follows Task 06, which built `logic/simplify.py` and the golden-corpus method this task reuses unchanged. |
+
+**Why this model.** Every transform here is provable and the risky ones were removed by AJ's answers: general bracket stripping is out (decision 60), `engine-cast` is out (61), inline conditionals are out (62). What remains is nine mechanical rewrites onto a pass that already exists, with a verification method Task 06 has already proved out. The three genuine traps — prefix-matching an augmented assignment, non-commuting `-` and `/`, and `.indexOf(y) == 0` meaning different things for strings and arrays — are each named in the brief with the negative test that catches them. That is a task Sonnet holds well; Opus would be paying for judgement the answers already removed.
+
+**Why this effort.** A session. Nine transform families over roughly 1,200 sites, but they are small and independent, and `logic/simplify.py` is already the right home. The golden-corpus review is the slow part, and Task 06 left the baseline in place.
+
+Everything above is dispatch metadata and is not part of the prompt. Paste the
+block below verbatim -- it is the Standardised Sub-Agent Prompt Template from
+`MASTER_STATE.md` with its fields filled and no step removed.
+
+---
+
+```
+You are a worker agent on IdleonWikiBot 4.0 at
+C:\Users\AJZul\Desktop\IdleonWork\IdleonWikiBot4.0
+
+TASK: 11 — Simplify the expressions
+BRIEF: .claude/tasks/11-expression-simplify.md
+
+Follow these steps in order.
+
+1. READ FIRST, in this order:
+   - .claude/standards/coding_style.md
+   - .claude/standards/architecture_patterns.md
+   - .claude/context/current_state.md
+   - .claude/context/decisions_log.md
+   - your task brief above
+   Then read the actual source files it names. Measure before you believe
+   anything: this project has repeatedly found that plausible assumptions about
+   the game's data are wrong.
+
+2. ASK CLARIFYING QUESTIONS BEFORE WRITING CODE.
+   AJ guides architecture personally and expects a question round and sign-off
+   before implementation. Your task brief lists open questions; ask those, plus
+   anything you find that the brief did not anticipate. Do not pick a default and
+   proceed on a decision that is genuinely AJ's.
+   If the brief has no open questions and nothing new arises, say so and continue.
+
+3. UPDATE THE DOCS WITH THE ANSWERS.
+   Record decisions in .claude/context/decisions_log.md with the reasoning, and
+   amend your task brief so it reflects what was actually agreed. The reasoning
+   matters more than the decision -- it is what stops the question being reopened.
+   If another worker is running at the same time, report your decisions rather
+   than numbering them yourself: two workers both claimed number 46 on
+   2026-08-24 and it took an audit to catch.
+
+4. EXECUTE, to the standards you read in step 1. In particular:
+   - Fail loudly and fast. Never emit a plausible-looking value in place of a
+     real one.
+   - Comments explain why this and not the obvious alternative.
+   - Match the surrounding code's voice. This codebase reads as one author.
+   - Behaviour-preserving moves stay behaviour-preserving. If a test needs
+     changing, change it deliberately and say what the new expectation is.
+   - No new dependencies without asking.
+
+5. VERIFY. All three must pass, and you must paste the output:
+   .venv/Scripts/python.exe -m pytest -q
+   .venv/Scripts/python.exe -m ruff check .
+   .venv/Scripts/python.exe -m mypy
+   For anything touching extraction or export, also confirm the real pipeline
+   still runs and report the row and problem counts.
+
+6. UPDATE .claude/MASTER_STATE.md:
+   - mark your task done, or record precisely where you stopped and why
+   - move any new questions into "Questions outstanding for AJ"
+   - add anything you discovered to .claude/context/current_state.md, with
+     measurements rather than impressions
+
+REPORT: what you changed, what you measured, what you deliberately did not do,
+and anything you found that AJ should know about.
+```
