@@ -372,109 +372,54 @@ the same genuine duplicate names. `AssetRepo` is 17,936 of the rows; the other 6
 repositories are 6,325 between them, which is where the long-quoted "4,683 rows"
 has drifted from.
 
-## Structural debt, re-measured 2026-08-25
+## Structural debt, re-measured 2026-08-25 (after Task 03)
 
-These supersede the table below, which predates `store/` and Task 06.
+The pre-Task-01 table that used to sit here has been deleted rather than
+annotated: three of its seven rows named modules that no longer exist, and a
+table of solved problems reads as a list of open ones.
 
 | | 2026-08-23 | 2026-08-25 |
 | --- | ---: | ---: |
-| Python files | 225 | **234** |
-| Lines | 14,801 | **16,957** |
-| Functions over 40 lines | 20 of 530 | **27 of 964** (2.8%) |
+| Python files | 225 | **251** |
+| Lines | 14,801 | **19,686** |
+| Functions over 40 lines | 20 of 530 | **36 of 1,117** (3.2%) |
 
-97.2% of functions are under 40 lines. The codebase does not need tearing up.
+The share over 40 lines has gone 3.8% -> 2.8% -> 3.2% while the codebase grew by
+a third. Tasks 04 and 09 removed the two worst functions; Tasks 09, 10 and 03
+added new ones. Nothing here needs tearing up.
 
-```
-228    0 br  cli.py:476                   build_parser           -> Task 02
-115    0 br  cli.py:716                   _add_archive_commands  -> Task 02
-104   37 br  tools/port.py:138            survey                 -> SPLIT, now 52/7
-101   10 br  extract/runner.py:156        extract_bundle         -> SPLIT, now 52 lines
- 81   19 br  tools/port.py:270            emit
- 70    6 br  store/capture.py:128         capture                -> Task 08
- 68   12 br  store/capture.py:249         _store_images          -> Task 08
- 67    3 br  store/update.py:60           run_update             -> Task 08
- 63   15 br  tools/asset_families.py:283  write_report
-```
-
-`cli.py` has grown from 538 lines to **841** as Task 01 added three commands,
-which makes Task 02 more urgent than it was.
-
-**`tools/port.py:survey` is no longer on that list.** Task 09 split it into
-`candidates` / `_only_section` / `_model_of` / `_spec` / `_mapping` / `_key`; the
-survey proper is **52 lines and 7 branches**, down from 104 and 37, and `cli.py`
-now holds the two worst functions in the tree unopposed. Two long functions in
-`tools/` are deliberate and flat rather than branchy: `port.py:emit` (81 lines, 16
-branches, behaviour unchanged) and the new `port_coverage.render` (76 lines, 7
-branches). Both are template writers, the same shape as `build_parser`.
-
-`tools/` is also now inside mypy's `files` list -- 241 files, clean -- which was
-the one gap decision 36 left open, and it was left open because the four errors
-were all in `survey`.
-
-**`extract/runner.py` split, Task 04, 2026-08-25.** 403 lines and four bolted-on
-jobs (sections, assets, resources, and -- landed mid-task by Task 10 -- scenes)
-became five modules: `runner.py` (115, orchestration only), `sections.py` (168,
-the `Extractor` and the section pass), `report.py` (49, the two dataclasses),
-`assets_pass.py` (89), `resource_pass.py` (81), `scene_pass.py` (68, new).
-`extract_bundle` itself is 52 lines, down from 100. mypy's file count moves to
-**246**. Verified byte-identical: a real `extract --version 1.19` against the
-installed build, diffed `-rq` against both the checked-in `sections/1.19` and a
-second extraction run from the pre-split code in a scratch `git worktree` --
-zero differences in all 309 files either way. `export --version 1.19` still
-reports 61 repositories, 12 problems, matching the documented baseline. Detail
-and the one deliberate behaviour change (resource/scene failures are now
-recorded rather than silently dropped when the manifest cannot be parsed, which
-no captured version has ever triggered) are in `decisions_log.md`.
-
-**The four diffs gathered into `diff/`, Task 03, 2026-08-25.** `logic/diff.py`
-had grown to 600 lines by the time this task ran (Task 06's canonicaliser,
-decision 40), not the 374 the brief quoted, so the package needed six modules
-rather than the brief's five: `diff/sections.py` (128), `diff/assets.py` (213),
-`diff/logic.py` (242), `diff/data.py` (237), `diff/tokens.py` (79, the formula
-tokeniser), `diff/canonical.py` (249, the notation canonicaliser -- new,
-not in the original design). `write_rules`/`rules_of`/`load_rules`/
-`RULES_FILE` moved to a new `logic/rules.py` instead, since only
-`logic/markdown.py` calls the writer. mypy's file count moves to **251**,
-`diff` added to `pyproject.toml`. `tests/test_diffs.py` passes with only
-import-line changes (420 tests total); a new `tests/test_diff_package.py`
-builds a real `list[diff.Comparison]` out of all four diffs so mypy checks the
-protocol structurally. Verified against the real pipeline: `sections-diff`,
-`data-diff` reproduce the documented baseline (5 of 61 repositories changed);
-`changelog 1.18 1.19` runs end to end through the archive; `export --version
-1.19` still 61 repositories, 253 files, 12 problems. One pre-existing artefact
-surfaced, not caused by this move: `logic-diff 1.18 1.19` now reports 278
-changed rules rather than 13, decision 52's named boundary showing up because
-1.19's `exported/` tree is post-Task-06 format and 1.18's is not. Detail in
-`decisions_log.md`, "Task 03 — the diff package, worker's findings".
-
-## Structural debt, measured
-
-225 files, 14,801 lines. **20 of 530 functions exceed 40 lines** — the codebase is
-mostly in good order and does not need a sweeping rewrite. The problems are
-concentrated:
-
-| Module | Lines | Problem |
-| --- | ---: | --- |
-| `cli.py` | 538 | 10 commands in one file; `build_parser` is 226 lines |
-| `extract/evaluate.py` | 512 | large but cohesive — a JS evaluator, one method per node type. **Leave it.** |
-| `logic/rewrite.py` | 480 | same shape as evaluate. `_collect_inlinable` (44 lines, 17 branches) is the only hot spot |
-| `extract/runner.py` | 403 | does three jobs: sections, assets, resources. `extract_bundle` is 100 lines |
-| `tools/asset_families.py` | 396 | evidence-gathering and reporting mixed |
-| `logic/diff.py` | 374 | tokenising, edit detection and rendering in one module |
-| `tools/port.py` | 354 | `survey` 103 lines / 23 branches; `emit` 80. A one-off generator, nearly done |
-
-Longest functions:
+Longest functions now:
 
 ```
-226   cli.py:301                build_parser        (flat declarations, 0 branches)
-103   tools/port.py:138         survey              (23 branches -- the worst)
-100   extract/runner.py:156     extract_bundle
- 80   tools/port.py:270         emit
- 62   tools/asset_families.py   write_report
+228    0 br  cli.py:483                   build_parser            -> Task 02
+115    0 br  cli.py:723                   _add_archive_commands   -> Task 02
+ 81   19 br  tools/port.py:452            emit                    -> Task 08
+ 76   15 br  tools/port_coverage.py:342   render
+ 70    6 br  store/capture.py:128         capture                 -> Task 08
+ 68   12 br  store/capture.py:249         _store_images           -> Task 08
+ 67    3 br  store/update.py:60           run_update              -> Task 08
+ 66   15 br  tools/asset_families.py:372  write_report            -> Task 08
+ 63    9 br  repos/misc/asset_repo.py:61  build
+ 60   17 br  tools/port_coverage.py:226   classify
 ```
 
-The four diff modules live in three packages (`extract/`, `logic/`, `export/`) and
-share an unstated shape (`render()`, `needs_attention`).
+Resolved since the last measurement:
+
+- **`tools/port.py:survey`, 104 lines and 37 branches** -- the worst function in
+  the tree at every previous measurement -- is gone. Task 09 restructured it to
+  52 lines and 7 branches. `emit` at 81/19 inherits the title.
+- **`extract/runner.py:extract_bundle`, 101 lines** -- gone. Task 04 split the
+  module 403 -> 115 lines across five passes.
+- **`logic/diff.py`, 374 lines doing three jobs** -- gone. Task 03 moved it to
+  `diff/logic.py` (242) with the tokeniser in `diff/tokens.py` (79) and the
+  canonicaliser in `diff/canonical.py` (249).
+
+Still open, and named here so it is not lost: **`logic/rewrite.py:_collect_inlinable`,
+45 lines and 17 branches.** It was Task 04's deferred rider, held back so 04 could
+run beside Task 06. Neither picked it up afterwards. It belongs to Task 08.
+
+`cli.py` is now **848 lines**, up from 538, and is the last untouched hot spot.
+Task 02 is the most overdue thing on the board.
 
 ## Outstanding work not in this job
 

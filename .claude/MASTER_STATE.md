@@ -54,7 +54,7 @@ lines. This codebase does not need a sweeping restructure. Four specific places 
 | 05 | [The changelog document](tasks/05-gui.md) | [dispatch](prompts/05-changelog-page.md) | Sonnet | M | — **ready** | `docs/changelog/`, a jinja2 template |
 | 06 | [Simplify the logic output](tasks/06-logic-simplification.md) | [dispatch](prompts/06-logic-simplification.md) | **Opus** | L | ✅ **done** | `logic/rewrite.py`, `logic/simplify.py` (new), `logic/residue.py` (new), `logic/diff.py`, `logic/report.py`, `logic/markdown.py`, `cli.py` |
 | 07 | [The local app](tasks/07-local-app.md) | [dispatch](prompts/07-local-app.md) | Sonnet | L | after 05 | new package, `cli.py` |
-| 08 | [Codebase-wide cleanup and refactor](tasks/08-codebase-cleanup.md) | [dispatch](prompts/08-codebase-cleanup.md) | Sonnet | L | after 02, 03, 04 | everything not owned by another task |
+| 08 | [Codebase-wide cleanup and refactor](tasks/08-codebase-cleanup.md) | [dispatch](prompts/08-codebase-cleanup.md) | Sonnet | L | after 02 | everything not owned by another task |
 | 09 | [Close the port gap from 3.0](tasks/09-port-gap.md) | [dispatch](prompts/09-port-gap.md) | **Opus** | L | triage ✅ **done**; porting **ready** | `tools/port.py`, `tools/port_coverage.py`, `overrides/port_map.toml`, `docs/still-to-port.md`; then `repos/`, `models/` |
 | 10 | [The identification backlog](tasks/10-identification-backlog.md) | [dispatch](prompts/10-identification-backlog.md) | **Opus** | L | **round 1 done, loop open** | `extract/scenes.py` (new), `extract/pak.py`, `extract/runner.py`, `repos/misc/asset_repo.py`, `tools/asset_families.py`, `docs/` |
 | 11 | [Simplify the expressions](tasks/11-expression-simplify.md) | [dispatch](prompts/11-expression-simplify.md) | Sonnet | M | — **ready** | `logic/simplify.py`, `logic/rewrite.py`, `logic/residue.py` |
@@ -214,11 +214,17 @@ flight it owns all of `logic/` — `diff.py`, `rewrite.py`,
 consumers that matter:
 
 ```
-cli.py           -> logic.diff, logic.markdown, logic.report
-store/report.py  -> logic.diff.diff_rules        <- 06 is rewriting this
-store/capture.py -> logic.diff.RULES_FILE        <- 06 is rewriting this
-tools/*.py       -> logic.dispatch.branches_of   <- 06 has not touched this
+cli.py           -> diff.sections/.assets/.logic/.data, logic.markdown, logic.report
+store/report.py  -> diff.logic.diff_rules, diff.sections, diff.assets, diff.data
+store/capture.py -> logic.rules.RULES_FILE
+logic/markdown.py-> logic.rules.rules_of, .write_rules
+tools/*.py       -> logic.dispatch.branches_of
 ```
+
+**Rewritten after Task 03.** All four comparisons now live in `diff/`, and the
+`_rules.json` reader and writer moved to `logic/rules.py` rather than to
+`store/` -- measured, `store/` only ever wanted the filename and the comparison,
+while `logic/markdown.py` writes the file as part of the pipeline's own output.
 
 | Alongside 06 | Verdict |
 | --- | --- |
