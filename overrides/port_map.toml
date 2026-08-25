@@ -1,0 +1,125 @@
+# Which 3.0 repositories 4.0 already has under another name, and which it will
+# never have.
+#
+# `tools/port_coverage` puts every repository in the source tree into exactly one
+# bucket: **ported** (a 4.0 repository of the same name exists), **renamed**,
+# **dropped**, or **outstanding**. Only the middle two are judgements, so only
+# those two are here; the other two are measured.
+#
+# The source tree is the fork at
+# `C:/Users/AJZul/Downloads/IdleonWikiBot3.0-master/IdleonWikiBot3.0-master`
+# (decision 53), not `Desktop/IdleonWork/IdleonWikiBot3.0`. The fork is a strict
+# superset by repository name -- but *not* by field: see the note on
+# `NpcHeadRepo` below.
+#
+# ## Adding a rename
+#
+# A rename says "this is already done, under a different name", which is the most
+# dangerous thing this file can say -- a wrong one records a missing repository as
+# finished. Two of the plausible ones were wrong: `EnemyRepo` is a nine-dependency
+# aggregator rather than an earlier `MonsterRepo`, and `PostOfficeUpgradesRepo`
+# already exists in the fork under that exact name, so `PostOfficeRepo` is not it.
+#
+# So a rename needs three things, and the report **raises** without them:
+#
+#   to        an existing 4.0 repository class.
+#   section   a section both repositories read. Checked against the 4.0 class's
+#             own `sections` / `section_prefix` on every run. Name similarity is
+#             not evidence and is never accepted on its own.
+#   evidence  prose saying what was compared -- fields, keying, what was dropped.
+#
+# ## Adding a drop
+#
+# `reason` must name the decision that drops it. Nothing is dropped because it
+# looked awkward.
+
+# ----------------------------------------------------------------------
+# Renamed: present in 4.0 under another name.
+
+[renamed.DungItemRepo]
+to = "DungeonItemRepo"
+section = "DungItems"
+evidence = """Same section, same eight columns, same keying by item name. 4.0 \
+drops the fork's second section `UnlockinRNGitems`, which the fork read to work \
+out which achievement unlocks each item; `UnlockRNG` is not in 1.19, and \
+`DungeonItemRepo`'s docstring records the absence rather than inventing the two \
+fields."""
+
+[renamed.DungEnhanceRepo]
+to = "DungeonEnhancementRepo"
+section = "DungEnhanceINFO"
+evidence = """Same section and same tiered shape. 4.0 flattens the tiers and \
+keeps the tier on the row, keying `<tier>:<effect>` because one effect appears in \
+more than one tier with different ranges."""
+
+[renamed.EnemyDetailsRepo]
+to = "MonsterRepo"
+section = "scripts.MonsterDefinitions"
+evidence = """The fork calls the section `Enemies`; its own CodeReader maps that \
+alias straight to `scripts.MonsterDefinitions`, which is what 4.0 reads. All 18 \
+of `EnemyDetails`'s fields appear on `Monster`, snake-cased one for one, and both \
+key on the `addNewMonster` registration name. 4.0 does not carry `DefFor0`, which \
+the fork computes by Newton iteration over `Damages[0]` rather than reading."""
+
+[renamed.TalentNameRepo]
+to = "TalentRepo"
+section = "TalentIconNames"
+evidence = """The fork calls the section `TalentNames`; its CodeReader maps that \
+alias to `TalentIconNames`. `TalentName` is `name` and `id`, both of which \
+`Talent` carries with the same meaning and the same index-as-id keying. 4.0 also \
+reads `TalentDescriptions` for two further fields, so it is a superset. \
+`TalentTreeRepo` and `ActiveTalentRepo` are *not* covered by this and remain \
+outstanding -- `TalentOrder` and `atkMoveMap` are different tables."""
+
+# ----------------------------------------------------------------------
+# Dropped: deliberately never ported.
+
+[dropped.WikiSetRepo]
+reason = "decision 3 -- wiki-scraping repos (sets and notes)"
+evidence = """A `FileRepository` whose `generateRepo` raises: its data is a \
+cached JSON scraped from the wiki, not anything in the bundle. Not to be confused \
+with `ItemSetRepo`, which derives sets from `ItemDetailRepo` and is game data."""
+
+[dropped.WikiSourceRepo]
+reason = "decision 3 -- wiki-scraping repos (sets and notes)"
+evidence = "A `FileRepository` over cached wiki JSON; `generateRepo` raises."
+
+[dropped.ItemNoteRepo]
+reason = "decision 3 -- wiki-scraping repos (sets and notes)"
+evidence = "A `FileRepository` over cached wiki JSON; `generateRepo` raises."
+
+[dropped.EnemyNoteRepo]
+reason = "decision 3 -- wiki-scraping repos (sets and notes)"
+evidence = "A `FileRepository` over cached wiki JSON; `generateRepo` raises."
+
+[dropped.NPCNoteRepo]
+reason = "decision 3 -- wiki-scraping repos (sets and notes)"
+evidence = """A `FileRepository` over cached wiki JSON; `generateRepo` raises. \
+The file is `NPCNoteRepo.py` and the class inside it is `NpcNoteRepo`; the file \
+name is what the survey reads."""
+
+# ----------------------------------------------------------------------
+# Notes: what the survey cannot work out for itself, appended to the row's
+# reason in the tracker. These do not change which bucket a repository is in.
+
+[note]
+NpcHeadRepo = """**Port from AJ's own 3.0, not the fork.** The fork removed \
+`birthWeight`, `starSign` and `mothersMaidenName` from `NpcHead`, and decision 4 \
+keeps them. Measured: of 145 models both trees share, this is the only one where \
+the fork carries fewer fields. The fork also turned it into a `FileRepository` \
+over cached wiki JSON, so its `generateRepo` raises."""
+CustomSourceRepo = """Not a parsed section: hand-written lists binding items to \
+event boxes. Belongs in `overrides/` rather than being ported as a repository."""
+OrionMegafeatherRepo = """Names and descriptions transcribed by hand from the \
+bundle's actor setup, which is not a data function. Either `overrides/`, or teach \
+the extractor to reach it."""
+PoppyMegafishRepo = """Names and descriptions transcribed by hand from the \
+bundle's actor setup, which is not a data function. Either `overrides/`, or teach \
+the extractor to reach it."""
+ItemRepo = """Decision 56 ports it as a real repository. It will build without \
+`notes` and without the wiki `itemSet`: both come from repositories decision 3 \
+drops. The absence is recorded on the row, not filled with a blank."""
+SourceRepo = """The largest port on the list: 347 lines and 16 dependencies, not \
+the eight the brief first claimed. Late work whatever else is done first."""
+SpecificItemRepo = """Decision 57 keeps all 20 `typeGen` subtypes, one model per \
+file, as a discriminated union."""
