@@ -233,10 +233,11 @@ def diff_rules(
 def diff_logic_versions(
     old_version: str, new_version: str, exported_root: Path
 ) -> LogicDiff:
-    """Load both versions' saved rules and compare them."""
-    return diff_rules(
-        load_rules(old_version, exported_root),
-        load_rules(new_version, exported_root),
-        old_version=old_version,
-        new_version=new_version,
-    )
+    """Load both versions' saved rules and compare them.
+
+    Only the formula is compared -- Uses/Reads/Inputs are Task 07's rule
+    browser's concern, not this notation/structural diff's.
+    """
+    old = {name: r.formula for name, r in load_rules(old_version, exported_root).items()}
+    new = {name: r.formula for name, r in load_rules(new_version, exported_root).items()}
+    return diff_rules(old, new, old_version=old_version, new_version=new_version)

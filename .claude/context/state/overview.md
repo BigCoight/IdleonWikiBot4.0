@@ -22,6 +22,9 @@ Measured, not estimated. Re-measure before trusting it.
   2026-08-25 with Task 09's triage landed. The 241 includes `tools/` for the
   first time (decision 55); it was 232 without it.
 - The version archive holds five captures and 16,232 image blobs.
+- `python -m cli app` serves the changelog, a rule browser and a data browser
+  over the archive, stdlib `http.server` + `jinja2`. Task 07, done 2026-08-26 --
+  see `state/findings.md` for what it measured.
 
 ## Outstanding work not in this job
 

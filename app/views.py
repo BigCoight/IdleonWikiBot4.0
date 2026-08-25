@@ -1,0 +1,355 @@
+"""Build the data each page needs, without the ``http.server`` glue around it.
+
+Kept apart from :mod:`app.server` so the meat of the app is plain functions
+over an :class:`~store.archive.Archive` -- callable from a test with a temporary
+archive, no server started and no HTTP involved. Every function here calls
+straight into the same modules the CLI does; nothing recomputes game data.
+"""
+
+from __future__ import annotations
+
+import re
+from collections import defaultdict
+from dataclasses import dataclass, field
+from pathlib import Path
+from typing import Any
+
+from app.crossref import rules_reading, section_index
+from diff.assets import AssetChange, AssetDiff, diff_assets
+from logic.residue import residue
+from logic.rules import RuleRecord
+from repos.base import Repository
+from repos.registry import by_name
+from store.archive import Archive, ArchivedVersion, MissingArtefact
+from store.entry import Artefact, VersionEntry
+from store.report import Changelog, build_changelog
+
+#: The real magic number a decoded PNG starts with. Every stored blob claims to
+#: be one; until Task 14 lands, all 16,232 are actually gzip streams (decision
+#: 66) and this is how a page tells the two apart without decompressing anything
+#: itself -- see `app.server`'s blob route docstring for why it must not.
+PNG_MAGIC = b"\x89PNG\r\n\x1a\n"
+
+
+def _default_version(archive: Archive, artefact: Artefact) -> ArchivedVersion:
+    """The most recently captured version that actually holds this artefact.
+
+    Raises:
+        MissingArtefact: If nothing in the archive holds it.
+    """
+    for entry in reversed(archive.entries()):
+        version = archive.by_label(entry.label)
+        if version.holds(artefact):
+            return version
+    raise MissingArtefact(
+        f"No capture in the archive holds {artefact.filename}. "
+        f"It is written by:\n    {artefact.produced_by('<a version>')}"
+    )
+
+
+def resolve_label(archive: Archive, label: str | None, artefact: Artefact) -> str:
+    """Which capture a rule- or data-browser request means, without loading it.
+
+    Used by the app's page shells (which only need a label and the version
+    list for the picker) and by the context builders below (which go on to load
+    the artefact itself) alike, so a version is picked exactly once per request.
+
+    Raises:
+        MissingArtefact: If ``label`` is omitted and no capture holds this
+            artefact at all.
+        KeyError: If ``label`` names a capture that is not in the archive.
+    """
+    if label:
+        archive.by_label(label)  # validates early; raises KeyError if unknown
+        return label
+    return _default_version(archive, artefact).label
+
+
+def _all_sections(version: ArchivedVersion) -> frozenset[str]:
+    manifest = version.read(Artefact.MANIFEST)
+    return frozenset(
+        row["name"]
+        for row in manifest.get("sections", [])
+        if row.get("status") == "extracted"
+    )
+
+
+def _load_records(version: ArchivedVersion) -> tuple[dict[str, RuleRecord], bool]:
+    """A capture's rules, and whether it carries Uses/Reads/Inputs.
+
+    ``detailed`` is False for a capture made before Task 07 -- the archive's own
+    1.18 and 1.19 both predate it -- so the page can say why those fields are
+    empty instead of leaving a reader to wonder if the rule truly calls nothing.
+    """
+    raw: dict[str, Any] = version.read(Artefact.RULES)
+    detailed = any(isinstance(value, dict) for value in raw.values())
+    records = {name: RuleRecord.from_json(value) for name, value in raw.items()}
+    return records, detailed
+
+
+# ----------------------------------------------------------------------
+# changelog
+# ----------------------------------------------------------------------
+
+
+@dataclass(frozen=True, slots=True)
+class AssetPreview:
+    """One redrawn asset, with what the blob store can show for it."""
+
+    change: AssetChange
+    old_src: str | None
+    new_src: str | None
+    #: False when the stored blob is not yet a real, decodable PNG (decision 66).
+    old_viewable: bool
+    new_viewable: bool
+
+
+@dataclass(frozen=True, slots=True)
+class ChangelogContext:
+    changelog: Changelog
+    #: None when the capture pair has no comparable asset list.
+    asset_diff: AssetDiff | None
+    asset_previews: list[AssetPreview]
+    versions: list[VersionEntry]
+
+
+def _blob_url(digest: str | None, suffix: str) -> str | None:
+    return None if digest is None else f"/blob/{digest}{suffix}"
+
+
+def _viewable(archive: Archive, digest: str | None, suffix: str) -> bool:
+    if digest is None:
+        return False
+    try:
+        data = archive.blobs.read(digest, suffix)
+    except FileNotFoundError:
+        return False
+    return data.startswith(PNG_MAGIC)
+
+
+def _asset_previews(archive: Archive, redrawn: list[AssetChange]) -> list[AssetPreview]:
+    previews = []
+    for change in redrawn:
+        suffix = Path(change.id).suffix
+        previews.append(
+            AssetPreview(
+                change=change,
+                old_src=_blob_url(change.old_hash, suffix),
+                new_src=_blob_url(change.new_hash, suffix),
+                old_viewable=_viewable(archive, change.old_hash, suffix),
+                new_viewable=_viewable(archive, change.new_hash, suffix),
+            )
+        )
+    return previews
+
+
+def changelog_context(
+    archive: Archive, old_label: str | None, new_label: str | None
+) -> ChangelogContext:
+    """Everything the changelog page shows for one pair of captures.
+
+    Raises:
+        KeyError, ValueError: See `store.archive.Archive.resolve_pair`.
+    """
+    old, new = archive.resolve_pair(old_label, new_label)
+    changelog = build_changelog(old, new)
+
+    # `build_changelog` already ran this same comparison as one of its four --
+    # decision 9 wants the actual bytes for a side-by-side, which its flattened
+    # text body cannot carry, so this reruns `diff_assets` itself for the
+    # structured result rather than inventing an image view from parsed text.
+    asset_diff: AssetDiff | None = None
+    previews: list[AssetPreview] = []
+    try:
+        asset_diff = diff_assets(
+            old.read(Artefact.ASSETS),
+            new.read(Artefact.ASSETS),
+            names=new.asset_names(),
+            old_names=old.asset_names(),
+            old_version=old.label,
+            new_version=new.label,
+        )
+        previews = _asset_previews(archive, asset_diff.redrawn)
+    except MissingArtefact:
+        pass
+
+    return ChangelogContext(
+        changelog=changelog,
+        asset_diff=asset_diff,
+        asset_previews=previews,
+        versions=archive.entries(),
+    )
+
+
+# ----------------------------------------------------------------------
+# rule browser
+# ----------------------------------------------------------------------
+
+
+@dataclass(frozen=True, slots=True)
+class RuleView:
+    """One rule, with everything the rule browser can show about it."""
+
+    name: str
+    function: str
+    key: str
+    formula: str
+    calls: list[str]
+    state: list[str]
+    params: list[str]
+    residue: list[str] = field(default_factory=list)
+    follows_on_to: list[str] = field(default_factory=list)
+
+
+@dataclass(frozen=True, slots=True)
+class RuleBrowserContext:
+    label: str
+    versions: list[VersionEntry]
+    rules: list[RuleView]
+    #: False when this capture predates Task 07 -- see `_load_records`.
+    detailed: bool
+
+
+#: `ArbitraryCode("CrystalSpawn")` -- the same shape `logic.markdown._cross_links`
+#: matches, kept in step with it: both exist to say "this rule leads to that one".
+_CALL = re.compile(r'\b(\w+)\("([^"]+)"\)')
+
+
+def _known_rules(records: dict[str, RuleRecord]) -> dict[str, set[str]]:
+    known: dict[str, set[str]] = defaultdict(set)
+    for name in records:
+        function, _, key = name.partition(".")
+        known[function].add(key)
+    return known
+
+
+def _follows_on_to(formula: str, known: dict[str, set[str]]) -> list[str]:
+    found = {
+        f"{function}.{key}"
+        for function, key in _CALL.findall(formula)
+        if key in known.get(function, ())
+    }
+    return sorted(found)
+
+
+def rule_browser_context(archive: Archive, label: str | None) -> RuleBrowserContext:
+    """Every rule of one capture, ready for client-side search and filtering.
+
+    Raises:
+        MissingArtefact: If no capture holds a rule set (``label`` given) or
+            none in the whole archive does (``label`` omitted).
+        KeyError: If ``label`` names a capture that is not in the archive.
+    """
+    version = archive.by_label(resolve_label(archive, label, Artefact.RULES))
+    records, detailed = _load_records(version)
+    known = _known_rules(records)
+    rules = [
+        RuleView(
+            name=name,
+            function=name.partition(".")[0],
+            key=name.partition(".")[2],
+            formula=record.formula,
+            calls=record.calls,
+            state=record.state,
+            params=record.params,
+            residue=residue(record.formula),
+            follows_on_to=_follows_on_to(record.formula, known),
+        )
+        for name, record in sorted(records.items())
+    ]
+    return RuleBrowserContext(
+        label=version.label, versions=archive.entries(), rules=rules, detailed=detailed
+    )
+
+
+# ----------------------------------------------------------------------
+# data browser
+# ----------------------------------------------------------------------
+
+
+@dataclass(frozen=True, slots=True)
+class DataBrowserContext:
+    label: str
+    versions: list[VersionEntry]
+    #: Every repository this capture holds, as its "Category/RepoName" key.
+    repos: list[str]
+    selected: str | None
+    rows: dict[str, Any] | None
+    #: Rules reading a section the selected repository is built from, sorted.
+    #: Empty when nothing links, or when this capture has no rule set to check.
+    linked_rules: list[str]
+
+
+def _repo_class(key: str) -> type[Repository[Any]] | None:
+    try:
+        return by_name(key.rsplit("/", 1)[-1])
+    except KeyError:
+        return None
+
+
+def _crossref(version: ArchivedVersion) -> tuple[dict[str, set[str]], frozenset[str]] | None:
+    """The section->rules index for one capture, or None if it cannot be built.
+
+    Built once and shared by every repository that wants it: the section index
+    is the expensive part (a pass over every rule), and it does not change
+    depending on which repository is asking.
+    """
+    if not (version.holds(Artefact.RULES) and version.holds(Artefact.MANIFEST)):
+        return None
+    records, _ = _load_records(version)
+    all_sections = _all_sections(version)
+    return section_index(records, all_sections), all_sections
+
+
+def linked_rules(version: ArchivedVersion, repo_key: str) -> list[str]:
+    """Rules reading a section this repository ("Category/RepoName") is built from."""
+    repo_class = _repo_class(repo_key)
+    crossref = _crossref(version)
+    if repo_class is None or crossref is None:
+        return []
+    by_section, all_sections = crossref
+    return sorted(rules_reading(repo_class, by_section, all_sections))
+
+
+def linked_rules_by_repo(archive: Archive, label: str) -> dict[str, list[str]]:
+    """`linked_rules`, for every repository in one capture at once.
+
+    Used for the data browser's `/api/data/<label>/links` endpoint: a browser
+    is choosing between 61 repositories client-side, and computing the section
+    index once here beats recomputing it on 61 separate requests.
+    """
+    version = archive.by_label(label)
+    data: dict[str, Any] = version.read(Artefact.DATA)
+    repo_classes = {key: _repo_class(key) for key in data}
+    crossref = _crossref(version)
+    if crossref is None:
+        return {key: [] for key in data}
+    by_section, all_sections = crossref
+    return {
+        key: sorted(rules_reading(cls, by_section, all_sections)) if cls else []
+        for key, cls in repo_classes.items()
+    }
+
+
+def data_browser_context(
+    archive: Archive, label: str | None, repo: str | None
+) -> DataBrowserContext:
+    """One capture's exported data, and which repository (if any) is open.
+
+    Raises:
+        MissingArtefact: If no capture holds exported data (``label`` given) or
+            none in the whole archive does (``label`` omitted).
+        KeyError: If ``label`` names a capture that is not in the archive.
+    """
+    version = archive.by_label(resolve_label(archive, label, Artefact.DATA))
+    data: dict[str, Any] = version.read(Artefact.DATA)
+    repos = sorted(data)
+    selected = repo if repo in data else None
+    return DataBrowserContext(
+        label=version.label,
+        versions=archive.entries(),
+        repos=repos,
+        selected=selected,
+        rows=data.get(selected) if selected else None,
+        linked_rules=linked_rules(version, selected) if selected else [],
+    )

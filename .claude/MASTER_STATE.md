@@ -53,7 +53,7 @@ lines. This codebase does not need a sweeping restructure. Four specific places 
 | 04 | [Split `extract/runner.py`](tasks/04-runner-split.md) | [dispatch](prompts/04-runner-split.md) | Sonnet | M | ✅ **done** | `extract/runner.py`, `extract/sections.py`, `extract/report.py`, `extract/assets_pass.py`, `extract/resource_pass.py`, `extract/scene_pass.py` (all new except `runner.py`) |
 | 05 | [The changelog document](tasks/05-gui.md) | [dispatch](prompts/05-changelog-page.md) | Sonnet | M | ✅ **done** (absorbed by 01) | `docs/changelog/`, a jinja2 template |
 | 06 | [Simplify the logic output](tasks/06-logic-simplification.md) | [dispatch](prompts/06-logic-simplification.md) | **Opus** | L | ✅ **done** | `logic/rewrite.py`, `logic/simplify.py` (new), `logic/residue.py` (new), `logic/diff.py`, `logic/report.py`, `logic/markdown.py`, `cli.py` |
-| 07 | [The local app](tasks/07-local-app.md) | [dispatch](prompts/07-local-app.md) | Sonnet | L | — **ready** (05 done) | new package, `cli.py` |
+| 07 | [The local app](tasks/07-local-app.md) | [dispatch](prompts/07-local-app.md) | Sonnet | L | ✅ **done** | `app/` (new), `templates/app/` (new), `cli.py`, `store/archive.py`, `diff/assets.py`, `logic/rules.py`, `logic/markdown.py`, `diff/logic.py`, `store/report.py`, `pyproject.toml` |
 | 08 | [Codebase-wide cleanup and refactor](tasks/08-codebase-cleanup.md) | [dispatch](prompts/08-codebase-cleanup.md) | Sonnet | L | after 02 | everything not owned by another task |
 | 09 | [Close the port gap from 3.0](tasks/09-port-gap.md) | [dispatch](prompts/09-port-gap.md) | **Opus** | L | triage ✅ **done**; porting **ready** | `tools/port.py`, `tools/port_coverage.py`, `overrides/port_map.toml`, `docs/still-to-port.md`; then `repos/`, `models/` |
 | 10 | [The identification backlog](tasks/10-identification-backlog.md) | [dispatch](prompts/10-identification-backlog.md) | **Opus** | L | **round 1 done, loop open** | `extract/scenes.py` (new), `extract/pak.py`, `extract/runner.py`, `repos/misc/asset_repo.py`, `tools/asset_families.py`, `docs/` |
@@ -68,7 +68,43 @@ Effort: S under an hour, M a session, L more than one session.
 
 **Order matters.** 01 defines the storage the others build on; 02 and 03 would be
 redone if attempted first. 04 is independent and can run in parallel. 05 produces
-the renderer 07 serves. 07 is the app the maintainer asked for on 2026-08-24.
+the renderer 07 serves. 07 is the app the maintainer asked for on 2026-08-24, and
+is now done.
+
+### Task 07 is done
+
+Built `app/` (a stdlib `http.server` app: `build_status.py`, `crossref.py`,
+`views.py`, `server.py`) and `templates/app/` (jinja2), wired in as
+`python -m cli app`. Verified live against the real archive and the installed
+1.19 build in a browser -- changelog (1.18→1.19 matches the CLI's own 278
+changed rules, 5/61 repositories), rule browser (997 rules, residue filter
+narrows correctly), data browser (61 repositories, 24,261 rows, the new
+data↔logic cross-reference links 34 of 61 repositories to at least one rule).
+475 tests (32 new), clean over the 34 files this task touched or added.
+
+Both of the brief's own open questions were answered by the maintainer on
+2026-08-26 (no minified source in the rule browser; yes, build the data↔logic
+link) -- and two more surfaced while building that the brief had not
+anticipated, both approved the same day: `logic.rules.RuleRecord` replaces
+`_rules.json`'s bare-string rule with `{formula, calls, state, params}`,
+because Uses/Reads/Inputs were never actually persisted (only ever rendered to
+markdown prose); and `jinja2`, declared in `requirements.txt` but imported
+nowhere until now, is used as originally planned rather than swapped for
+something else. Full reasoning for all four in `tasks/07-local-app.md`'s
+"Open questions" section.
+
+**Not yet numbered.** Another worker (Task 09, porting) was live in the tree at
+the same time these were decided; `decisions_log.md`'s own instruction for that
+case is to report rather than claim a number, so they are not yet in
+`decisions/app.md`.
+
+**One outstanding item this surfaces, not this task's to close:** 1.19's
+archived `rules.json` still predates `RuleRecord` (it was captured before this
+task ran), so the rule browser currently shows "This capture predates
+Uses/Reads/Inputs" for it -- handled gracefully, not a bug, but re-running
+`logic --markdown` and re-capturing 1.19 would show the new fields. Folds into
+the existing "re-capture 1.19" item below, which was already waiting on Task 09
+landing its first porting batch.
 
 **Ordering hazard, resolved.** 03 and 06 both touched `logic/diff.py`; 06
 landed first (decision 49) and taught it to normalise both sides so its
@@ -336,6 +372,11 @@ to is misreading the brief.
 
 Still open, and none of them blocking.
 
+- **Four of Task 07's decisions have no number yet.** Answered 2026-08-26 with
+  full reasoning in "Task 07 is done" above and in `tasks/07-local-app.md`;
+  not filed in `decisions/app.md` because another worker (Task 09) was live in
+  the tree at the same time, and `decisions_log.md`'s own instruction for that
+  case is to report rather than claim a number.
 - ~~**Tasks 06, 09 and 10 are uncommitted.**~~ **Resolved.** `git log` now shows
   one commit per task (06, 09, 10, plus documentation-only commits), HEAD is
   `8dffdcc`, and `git status` is clean apart from a task actively in flight.
@@ -354,8 +395,9 @@ Still open, and none of them blocking.
   remote, nothing pushed.
 - **Back-filling the 93 historical bundles** in `codefiles/`, back to May 2021.
   Possible, never cheaper than now, and its own task (decision 37).
-- **Task 05: anything beyond the changelog** — browsing assets, searching rules?
-  Ask before adding.
+- ~~**Task 05: anything beyond the changelog** — browsing assets, searching
+  rules? Ask before adding.~~ **Resolved by Task 07.** Rule and data browsers,
+  both searchable; no asset browser (decision 43).
 - **The three off-by-ones are deferred, not answered.** the maintainer on 2026-08-25: "leave
   them for now, lets come back to it". `Spelunky[34] = SmokeMeat_Multi`,
   `Spelunky[37] = CharismaBonus`, `HolesInfo[52] = MeasurementBonusTOTAL` keep

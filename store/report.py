@@ -22,11 +22,13 @@ from __future__ import annotations
 from dataclasses import dataclass, field
 from datetime import datetime
 from pathlib import Path
+from typing import Any
 
 from diff.assets import diff_assets
 from diff.data import diff_keyed
 from diff.logic import diff_rules
 from diff.sections import diff_manifests
+from logic.rules import RuleRecord
 from store.archive import ArchivedVersion, MissingArtefact
 from store.entry import Artefact
 
@@ -164,12 +166,22 @@ def _data(old: ArchivedVersion, new: ArchivedVersion, limit: int) -> Comparison:
     )
 
 
+def _formulas(raw: dict[str, Any]) -> dict[str, str]:
+    """An archived RULES payload, reduced to plain bodies for the notation diff.
+
+    ``RuleRecord.from_json`` also accepts the bare-string form the archive wrote
+    before Task 07, so 1.18 and 1.19's existing captures compare exactly as they
+    did before -- they just cannot supply Uses/Reads/Inputs until re-captured.
+    """
+    return {name: RuleRecord.from_json(value).formula for name, value in raw.items()}
+
+
 def _logic(old: ArchivedVersion, new: ArchivedVersion, limit: int) -> Comparison:
     title = "3. LOGIC -- which of the game's rules changed"
     try:
         result = diff_rules(
-            old.read(Artefact.RULES),
-            new.read(Artefact.RULES),
+            _formulas(old.read(Artefact.RULES)),
+            _formulas(new.read(Artefact.RULES)),
             old_version=old.label,
             new_version=new.label,
         )

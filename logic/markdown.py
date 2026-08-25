@@ -13,7 +13,7 @@ from pathlib import Path
 
 from logic.report import Deciphered, Decipherer
 from logic.residue import residue, residue_of, write_residue
-from logic.rules import rules_of, write_rules
+from logic.rules import records_of, write_rules
 
 #: Formulas longer than this get folded onto several lines in the code block.
 WRAP = 88
@@ -233,12 +233,13 @@ def write_all(version: str, destination: Path, decipherer: Decipherer | None = N
     # `_rules.json` the diff compares (an old build cannot be fetched again, so
     # this is the only lasting record of its logic), and the `_residue.json` the
     # rule browser filters on.
-    bodies = rules_of(decipherer)
+    records = records_of(decipherer)
+    bodies = {name: record.formula for name, record in records.items()}
     residue_flags = residue_of(bodies)
     written[0].write_text(
         index_page(sorted(counts, key=lambda c: -c[1]), version, len(residue_flags)),
         encoding="utf-8",
     )
-    written.append(write_rules(bodies, destination))
+    written.append(write_rules(records, destination))
     written.append(write_residue(bodies, destination))
     return written
