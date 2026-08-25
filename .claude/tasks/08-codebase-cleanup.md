@@ -53,15 +53,27 @@ Everything the other tasks do not already own.
 1. **`store/`** — three functions over 60 lines (`capture`, `_store_images`,
    `run_update`). Written under time pressure at the end of Task 01 and never
    swept. The first candidate.
-2. **`tools/port.py`** — `survey` is 104 lines and **37 branches**, by a wide
-   margin the worst function in the tree. It was deliberately excluded before, on
-   the grounds that it is a one-off generator with 39 repositories left to go and
-   then it is done. **That reasoning has expired**: Task 09 shows the real gap is
-   far larger than 39, so this generator is going to be used heavily, not
-   retired. Fix it, or confirm with the maintainer that it is still throwaway.
-3. **`tools/asset_families.py`** — evidence-gathering and reporting are mixed in
+2. **`tools/port.py:emit`** — 81 lines, 19 branches, now the worst function in
+   the tree. `survey` used to hold that title at 104 lines and 37 branches;
+   **Task 09 already fixed it to 52 and 7** while rebuilding the coverage
+   tracker, which also settled the question of whether this generator was
+   throwaway — it is not, the port gap is roughly three times what the old
+   tracker claimed. `emit` was left untouched.
+3. **`logic/rewrite.py:_collect_inlinable`** — 45 lines, 17 branches, the
+   densest function outside `tools/`. It decides which minifier temporaries can
+   be substituted away, and the rule it encodes is already pinned by a test
+   (`i++` counts as a write).
+
+   **It arrived here by deferral and nearly fell through the floor.** It was
+   Task 04's "also in scope" rider, held back on 2026-08-25 so 04 could run
+   beside Task 06, which was rewriting that area. Task 04's brief says it
+   "belongs to Task 08" if 06 does not take it. 06 did not, and this brief did
+   not name it until the Task 03 residue sweep caught it unowned. Extract the
+   "is this written more than once?" question into a named helper.
+
+4. **`tools/asset_families.py`** — evidence-gathering and reporting are mixed in
    one module. Task 10 will lean on this.
-4. **Consistency sweep across all 234 files.** This is the part that actually
+5. **Consistency sweep across all 251 files.** This is the part that actually
    makes it read as one author:
    - `#:` attribute docs present where the standard says they should be
    - `--` for em dashes in Python comments; real em dashes in the markdown docs
@@ -70,7 +82,7 @@ Everything the other tasks do not already own.
    - no `except Exception: pass`, no bare literals indexing a row
    - `X | None` rather than `Optional[X]`
    - test names that are statements about behaviour
-5. **One repository per file, one model per file** — broken in five places,
+6. **One repository per file, one model per file** — broken in five places,
    found by Task 09 while building the coverage tracker and measured again during
    the 2026-08-25 sweep:
 
@@ -87,7 +99,7 @@ Everything the other tasks do not already own.
    repositories as still outstanding. Splitting them makes the coverage number
    more accurate, so **coordinate with Task 09** — it owns that tracker.
 
-6. **Dead code and stale references.** Names that survived a rename, imports
+7. **Dead code and stale references.** Names that survived a rename, imports
    nothing uses, docs pointing at files that moved.
 
 ## What is out of scope
@@ -113,11 +125,10 @@ it, and it becomes its own task.
 
 ## Open questions — ask before building
 
-1. **Is `tools/port.py` still throwaway?** It was excluded from the refactor
-   because it had 39 repositories left and would then be retired. Task 09 puts the
-   real figure far higher. If the generator has a future, `survey` at 37 branches
-   should be fixed; if the maintainer still intends to retire it, leave it and say so.
-2. **How far should the consistency sweep go?** A full pass over 234 files is a
+1. ~~**Is `tools/port.py` still throwaway?**~~ **Answered by events.** Task 09
+   rebuilt it rather than retiring it, so it has a future and `emit` should be
+   fixed like anything else.
+2. **How far should the consistency sweep go?** A full pass over 251 files is a
    large diff that touches nearly everything and makes `git log` harder to read
    for a while. The alternative is sweeping only files another task has already
    opened. Recommend the full pass, once, now that git exists to make it
