@@ -59,6 +59,7 @@ lines. This codebase does not need a sweeping restructure. Four specific places 
 | 12 | [Name the logic inputs](tasks/12-input-naming.md) | [dispatch](prompts/12-input-naming.md) | **Opus** | L | — **ready** | new tool, `overrides/logic_inputs.toml`, `docs/logic-inputs.md` |
 | 13 | [Back-fill the 93 historical bundles](tasks/13-historical-backfill.md) | [dispatch](prompts/13-historical-backfill.md) | **Opus** | L | — **ready** | `store/`, `archive/`; reads `codefiles/` |
 | 14 | [Archived images are gzip, not PNG](tasks/14-blob-decompression.md) | [dispatch](prompts/14-blob-decompression.md) | **Opus** | M | — **ready**, **before 13** | `store/blobs.py`, `store/capture.py`, `extract/pak.py`, `archive/blobs/` |
+| 15 | [Generate the developer question list](tasks/15-developer-questions.md) | [dispatch](prompts/15-developer-questions.md) | Sonnet | M | — **ready** | `tools/questions.py` (new), `docs/questions-for-the-developer.md` |
 
 Effort: S under an hour, M a session, L more than one session.
 
