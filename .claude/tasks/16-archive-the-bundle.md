@@ -1,109 +1,137 @@
-# Task 16 — Archive the bundle, not what it generates
+# Task 16 — Archive the game's inputs, not its outputs
 
-**Status: ready.** Decision 70 settles the shape; decision 71 settles the scope.
-Do not reopen either.
+**Status: ready. Absorbs Task 14.** Decisions 70, 85, 86 and 87 settle the shape;
+decision 71 settles the scope. Do not reopen them.
 
 ## Why
 
 Decision 50 kept the archive out of git because *"the package generates all the
-data"*. Decision 70 follows that to its conclusion: if the outputs are generated,
-the thing worth keeping is the **input**.
+data"*. Decision 70 followed that to its conclusion — keep the **input**. Decision
+85 finished the thought: keep **both** inputs, the bundle and the pak, *"so we can
+reference back to them"*.
 
-Measured on 1.19:
+With both archived, everything the game ships is reproducible from what is kept.
+
+Measured on build 24933264:
 
 | | Size |
 | --- | ---: |
-| `N.js` raw | 23.5 MB |
-| `N.js` gzipped | **4.2 MB** (5.5:1) |
-| The manifest, rules and data it generates | 7.8 MB raw |
+| `N.js` raw / gzipped | 23.5 MB / **4.2 MB** (5.5:1) |
+| `default.pak` | **41.4 MB**, gzip returns 1.03:1 — store it raw |
+| Per capture | **~45.6 MB** |
 
-The bundle is **smaller than the artefacts it produces, and it produces them.**
-The reverse is impossible — no set of derived JSON reconstructs the bundle. Every
-argument the archive was built on gets stronger by storing the input instead.
+Roughly 550 MB a year at a dozen patches. That is the cost, and it is accepted.
 
-## What a capture holds from now on
+## What a capture holds
 
 ```
 archive/
   index.json
-  bundles/<label>.js.gz     4.2 MB   the input
-  blobs/<aa>/<hash>.png              images, deduped by content hash
-  <label>/                           legacy only -- see below
+  bundles/<label>.js.gz     4.2 MB
+  paks/<label>.pak         41.4 MB, uncompressed on purpose
+  <label>/                 legacy only -- see below
 ```
 
-**Images stay.** A bundle cannot regenerate them: they need `default.pak`, which
-is 41 MB, does not compress because its contents are already compressed, and is
-only ever available for the currently installed build. That asymmetry is the whole
-reason `blobs/` exists and decision 70 does not touch it.
+`default.pak` is **not** a loose file. It lives inside `app.asar` at
+`distBuild/static/game/lib/default.pak`, and `extract/pak.py:load_pak` already
+reads it from there — do not reimplement that.
 
-**The derived JSON goes** for new captures. `changelog` extracts from the archived
-bundle when it needs an artefact that is not on disk.
+No derived JSON for new captures. `changelog` extracts from the archived bundle
+when it needs an artefact that is not on disk.
+
+## `blobs/` becomes a cache — this is the Task 14 half
+
+Decision 86. `blobs/` held images because they were otherwise unrecoverable. With
+paks kept they are recoverable, so it is no longer the only copy of anything.
+
+- It **moves out of `archive/`**, alongside the other derived data, and becomes
+  freely deletable.
+- It is **rebuilt, not migrated.** Task 14 was going to migrate 16,232 files that
+  are gzip streams saved as `.png`; a cache is rebuilt instead, which is correct
+  by construction and cannot half-fail.
+- **Fix the decompression while rebuilding.** `default.pak` stores assets
+  compressed and `Pak.read()` returns what is stored, so a cached image must be
+  decompressed to be what its extension claims. Check the magic and pass through
+  anything that is not gzipped, rather than assuming.
+- Verify by decoding: a test that reads a cached image's width and height out of
+  its IHDR, not one that checks the first eight bytes.
+
+### The question Task 14 raised, which survives
+
+`extract/assets_pass.py` hashes what `Pak.read()` returns, so **the content hash
+covers the compressed bytes, not the image.** A future build that recompresses an
+unchanged image at a different setting would report a redraw that never happened.
+
+Three options, and this one is genuinely open:
+
+1. Keep hashing packed bytes. Smallest change; the cache key stops meaning "this
+   image".
+2. Hash the decompressed image. Correct, and every archived `_assets.json` hash
+   changes — the one-time boundary decision 52 describes.
+3. Keep the packed hash as identity and add an image hash beside it. The asset
+   diff can then say whether the *file* changed or the *picture* changed, which is
+   the more useful report.
+
+Recommend the third. Ask before building.
 
 ## The archive is mixed, deliberately
 
-`2.28`, `2.32`, `2.35` and `1.18` came from codefiles and have **no bundle**. They
-keep their derived JSON, because it is all they have and decision 71 says nothing
-is deleted.
+`2.28`, `2.32`, `2.35` and `1.18` came from codefiles and have **no bundle and no
+pak**. They keep their derived JSON, because it is all they have and decision 71
+says nothing is deleted.
 
-So the archive holds two shapes at once, and that is correct rather than
-transitional. `index.json` must say which shape each entry is, and every reader
-must handle both. Task 01 already built "a capture records what it lacks"
-(decision 36) — this is the case that requirement was written for. Verify it
-rather than assuming it.
+So the archive holds two shapes at once, by design. `index.json` must say which
+shape each entry is, and every reader must handle both — the case decision 36's
+"a capture records what it lacks" was written for. Verify that rather than
+assuming it.
 
-**1.19 is the interesting one.** Its bundle is still installed, so it can have
-both. Capture its bundle; leave its derived JSON alone rather than deleting the
-only copy of something during a change to how copies are kept.
+**1.19 and the current build can have everything**, since both are still
+installed. Capture their bundle and pak; leave their derived JSON alone rather
+than deleting the only copy of something during a change to how copies are kept.
 
 ## Extraction on demand
 
-`changelog` between two versions currently reads four artefacts per side. With
-bundles-only captures it must be able to produce them:
+`changelog` reads four artefacts per side. With inputs-only captures it must
+produce them:
 
 1. If the derived artefact is on disk, use it.
 2. Else if a bundle is archived, extract and export from it, then use that.
-3. Else say precisely what is missing and which command would produce it — the
-   existing `MissingArtefact` path.
+3. Else say what is missing and which command produces it — the existing
+   `MissingArtefact` path.
 
-**Cache what step 2 produces.** Re-extracting 23.5 MB of JavaScript for every
-comparison is minutes of work to answer the same question twice. Where the cache
-lives — `sections/<label>/` beside the live extraction, or somewhere under
-`archive/` — is yours to decide; say why.
-
-**Do not let step 2 write into `archive/`.** The archive holds inputs and images;
-a cache is neither, and mixing them puts regenerable data back in the one
-directory that has no second copy.
+**Cache what step 2 produces, and not inside `archive/`.** Re-extracting 23.5 MB
+of JavaScript to answer the same question twice is waste; putting the answer in
+`archive/` puts regenerable data back into the one directory that has no second
+copy, which is the whole thing decision 50 avoided.
 
 ## Scope
 
-- `store/capture.py` stores the bundle, gzipped, named by label.
-- `store/entry.py` / `index.json` record which artefacts an entry actually holds.
-- `store/report.py` gains the extract-on-demand path above.
-- `archive list` shows what each capture holds, so the mixed shapes are visible
-  rather than surprising.
-- **Do not delete any existing capture's data.** Decision 71 keeps all four.
+- `store/capture.py` stores the gzipped bundle and the raw pak.
+- `store/entry.py` and `index.json` record which artefacts an entry holds.
+- `store/blobs.py` moves out of `archive/`, rebuilds rather than migrates, and
+  decompresses.
+- `store/report.py` gains the extract-on-demand path.
+- `archive list` shows what each capture holds, so the mixed shapes are visible.
+- **Delete nothing that exists.** Decision 71 keeps all four legacy captures.
 
 ## Open questions — ask before building
 
-1. **Where does the on-demand extraction cache live**, and is it gitignored? It
-   is regenerable, so it should not be anywhere precious.
-2. **Does `update` still write the derived JSON to `exported/` as it does now?**
-   The live export is what the wiki and the TypeScript build read, so it is
-   presumably unchanged — this task is about what the *archive* keeps, not what
-   the pipeline emits. Confirm that reading is right.
+1. **Which of the three hash options?** Recommend the third.
+2. **Where does the rebuilt blob cache live**, and is it gitignored? It is
+   regenerable, so it must not be anywhere precious.
+3. **Does `update` still write `exported/` as it does now?** The live export feeds
+   the wiki and the TypeScript build, so presumably unchanged — this task is about
+   what the *archive* keeps, not what the pipeline emits. Confirm.
 
 ## Acceptance
 
-- A new capture stores `bundles/<label>.js.gz` and no derived JSON.
-- `changelog` between 1.18 and 1.19 still works, across the mixed shapes.
-- `changelog` against a bundles-only capture extracts on demand, caches, and is
-  fast the second time.
-- `archive list` shows what each of the five entries holds.
-- Nothing existing is deleted, and `archive/` gains no regenerable data.
+- A new capture stores `bundles/<label>.js.gz` and `paks/<label>.pak`, and no
+  derived JSON.
+- Every cached image opens as the format its extension claims, proved by decoding
+  its dimensions.
+- `changelog` between 1.18 and the newest capture works across the mixed shapes.
+- Against an inputs-only capture, `changelog` extracts on demand, caches outside
+  `archive/`, and is fast the second time.
+- `archive list` shows what each entry holds.
+- Nothing existing is deleted; `archive/` gains no regenerable data.
 - Tests, ruff, mypy clean.
-
-## Depends on
-
-**Task 14 first.** It is already migrating every blob in `archive/`, and two
-tasks rewriting that directory at once is how the one thing with no backup gets
-lost.

@@ -61,9 +61,10 @@ lines. This codebase does not need a sweeping restructure. Four specific places 
 | 11 | [Simplify the expressions](tasks/11-expression-simplify.md) | [dispatch](prompts/11-expression-simplify.md) | Sonnet | M | — **ready** | `logic/simplify.py`, `logic/rewrite.py`, `logic/residue.py` |
 | 12 | [Name the logic inputs](tasks/12-input-naming.md) | [dispatch](prompts/12-input-naming.md) | **Opus** | L | — **ready** | new tool, `overrides/logic_inputs.toml`, `docs/logic-inputs.md` |
 | 13 | [Back-fill the 93 historical bundles](tasks/13-historical-backfill.md) | [dispatch](prompts/13-historical-backfill.md) | ~~Opus~~ | ~~L~~ | ❌ **cancelled** (decision 71) | `store/`, `archive/`; reads `codefiles/` |
-| 14 | [Archived images are gzip, not PNG](tasks/14-blob-decompression.md) | [dispatch](prompts/14-blob-decompression.md) | **Opus** | M | — **ready**, **before 13** | `store/blobs.py`, `store/capture.py`, `extract/pak.py`, `archive/blobs/` |
+| 14 | [Archived images are gzip, not PNG](tasks/14-blob-decompression.md) | [dispatch](prompts/14-blob-decompression.md) | ~~Opus~~ | ~~M~~ | ➡️ **absorbed by 16** (decision 86) | `store/blobs.py`, `store/capture.py`, `extract/pak.py`, `archive/blobs/` |
 | 15 | [Generate the developer question list](tasks/15-developer-questions.md) | [dispatch](prompts/15-developer-questions.md) | Sonnet | M | ✅ **done** | `tools/questions.py` (new), `docs/questions-for-the-developer.md`, `docs/questions-internal.md` (new), `overrides/save_containers.toml` (new), `repos/overrides.py` |
-| 16 | [Archive the bundle, not its output](tasks/16-archive-the-bundle.md) | [dispatch](prompts/16-archive-the-bundle.md) | **Opus** | M | after 14 | `store/capture.py`, `store/entry.py`, `store/report.py`, `archive/` |
+| 16 | [Archive the game's inputs](tasks/16-archive-the-bundle.md) | [dispatch](prompts/16-archive-the-bundle.md) | **Opus** | L | — **ready** (absorbs 14) | `store/capture.py`, `store/entry.py`, `store/report.py`, `archive/` |
+| 17 | [Logic diff under-reports new rules](tasks/17-logic-diff-undercount.md) | [dispatch](prompts/17-logic-diff-undercount.md) | Sonnet | S | — **ready** | `diff/logic.py` |
 
 Effort: S under an hour, M a session, L more than one session.
 

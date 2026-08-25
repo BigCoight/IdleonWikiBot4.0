@@ -241,3 +241,50 @@ in this directory, so they never collide and never need renumbering.
     deliberately declined rather than deferred. The bundles remain on disk in the
     3.0 tree if that is ever revisited, and decision 70 makes revisiting cheap --
     it would be a copy-and-compress rather than 93 pipeline runs.
+
+85. **The archive keeps the game's raw inputs: every `N.js` and every
+    `default.pak`.** The maintainer, 2026-08-26: *"we need to save all n.js files
+    and all pak files to disk somewhere so we can reference back to them."*
+
+    This completes decision 70, which kept the bundle and reasoned that images
+    had to stay as blobs because *"a bundle cannot regenerate them -- they need
+    `default.pak`"*. Keeping the pak removes that exception: with both inputs
+    archived, everything the game ships is reproducible.
+
+    Measured on build 24933264:
+
+    | | Size |
+    | --- | ---: |
+    | `N.js` gzipped | 4.2 MB (5.5:1) |
+    | `default.pak` | **41.4 MB**, and gzip returns 1.03:1 -- its contents are already compressed, so it is stored raw |
+    | Per capture | **~45.6 MB** |
+
+    Roughly 550 MB a year at a dozen patches. Both live under `archive/`, as
+    `bundles/` and `paks/`, so one directory holds everything irreplaceable.
+    `default.pak` is not a loose file -- it is inside `app.asar` at
+    `distBuild/static/game/lib/default.pak`, and `extract/pak.py` already reads
+    it from there.
+
+86. **`blobs/` is demoted from archive to cache.** It held images because they
+    were otherwise unrecoverable. With the paks kept they are recoverable, so the
+    38.6 MB store is no longer the only copy of anything and storing the art
+    twice buys nothing.
+
+    It stays as a *cache* rather than being deleted: a changelog showing tens of
+    redrawn images should not open a 41 MB pak and seek for each one. But it is
+    now regenerable, may be deleted freely, and belongs outside `archive/` with
+    the other derived data.
+
+    **This retires most of Task 14.** That task existed to migrate 16,232 blobs
+    that were gzip streams saved as `.png`. A cache is not migrated, it is
+    rebuilt -- and a rebuild is correct by construction. What survives is the
+    decompression itself, and the open question of whether the content hash
+    should cover the packed bytes or the image, which the asset diff still
+    depends on. Both fold into Task 16.
+
+87. **Every pak is kept.** Not a rolling window. The point is being able to refer
+    back, and a pruned pak cannot be re-fetched any more than a pruned bundle
+    can. Pruning was also measured to save little in practice: this patch redrew
+    153 files and added 375, so consecutive paks differ every time and none would
+    be skipped as identical.
+

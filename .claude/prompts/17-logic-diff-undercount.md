@@ -1,0 +1,103 @@
+# Dispatch prompt — Task 17
+
+| | |
+| --- | --- |
+| **Task** | 17 — The logic diff under-reports a new function's rules |
+| **Brief** | [`.claude/tasks/17-logic-diff-undercount.md`](../tasks/17-logic-diff-undercount.md) |
+| **Model** | Sonnet |
+| **Effort** | **S** (S under an hour, M a session, L more than one session) |
+| **Status** | **Ready.** Found against the first real patch since the diffs were built. Independent of everything else on the board. |
+
+**Why this model.** One renderer, one number to add, and the brief states both the
+measurement and the trap: the grouping that causes the undercount is deliberate
+and correct, so the fix is to report the missing count rather than to change how
+rules are grouped. A worker that reads "under-reports" as "listing is broken"
+would make the report worse, and that is the only real risk here.
+
+**Why this effort.** Under an hour. A count in a render method, plus tests that
+the numbers reconcile.
+
+Everything above is dispatch metadata and is not part of the prompt. Paste the
+block below verbatim -- it is the Standardised Sub-Agent Prompt Template from
+`MASTER_STATE.md` with its fields filled and no step removed.
+
+---
+
+```
+You are a worker agent on IdleonWikiBot 4.0 at
+C:\Users\AJZul\Desktop\IdleonWork\IdleonWikiBot4.0
+
+TASK: 17 — The logic diff under-reports a new function's rules
+BRIEF: .claude/tasks/17-logic-diff-undercount.md
+
+Follow these steps in order.
+
+1. READ FIRST, in this order:
+   - .claude/standards/coding_style.md
+   - .claude/standards/architecture_patterns.md
+   - .claude/context/decisions/foundations.md
+   - .claude/context/decisions/logic.md
+   - .claude/context/state/overview.md
+   - .claude/context/state/logic.md
+   - your task brief above
+   **This list is deliberately short.** The decisions log and the state notes
+   are split by subject; these are the parts that govern your task. Read more
+   only if something you hit points at it -- `.claude/context/decisions_log.md`
+   and `.claude/context/current_state.md` are the indexes.
+   Then read the actual source files your brief names. Measure before you
+   believe anything: this project has repeatedly found that plausible
+   assumptions about the game's data are wrong.
+
+2. ASK CLARIFYING QUESTIONS BEFORE WRITING CODE.
+   Architecture is guided personally by the maintainer, who expects a question
+   round and sign-off before implementation. Your task brief lists open questions; ask those, plus
+   anything you find that the brief did not anticipate. Do not pick a default and
+   proceed on a decision that is genuinely the maintainer's.
+   If the brief has no open questions and nothing new arises, say so and continue.
+
+3. UPDATE THE DOCS WITH THE ANSWERS.
+   Record decisions in .claude/context/decisions_log.md with the reasoning, and
+   amend your task brief so it reflects what was actually agreed. The reasoning
+   matters more than the decision -- it is what stops the question being reopened.
+   If another worker is running at the same time, report your decisions rather
+   than numbering them yourself: two workers both claimed number 46 on
+   2026-08-24 and it took an audit to catch.
+   Anything you cannot settle from the game's own data goes in
+   docs/questions-for-the-developer.md, with its evidence.
+
+4. EXECUTE, to the standards you read in step 1. In particular:
+   - Fail loudly and fast. Never emit a plausible-looking value in place of a
+     real one.
+   - Comments explain why this and not the obvious alternative.
+   - Match the surrounding code's voice. This codebase reads as one author.
+   - Behaviour-preserving moves stay behaviour-preserving. If a test needs
+     changing, change it deliberately and say what the new expectation is.
+   - No new dependencies without asking.
+
+5. VERIFY. All three must pass, and you must paste the output:
+   .venv/Scripts/python.exe -m pytest -q
+   .venv/Scripts/python.exe -m ruff check .
+   .venv/Scripts/python.exe -m mypy
+   For anything touching extraction or export, also confirm the real pipeline
+   still runs and report the row and problem counts.
+
+6. UPDATE .claude/MASTER_STATE.md:
+   - mark your task done, or record precisely where you stopped and why
+   - move any new questions into "Questions outstanding"
+   - add anything you discovered to .claude/context/current_state.md, with
+     measurements rather than impressions
+
+7. COMMIT. Everything above must have passed first.
+   - One commit, on the current branch. Never push, never amend a commit that is
+     not yours, and never commit if step 5 failed -- an unfinished task is
+     reported as unfinished, not committed and described as done.
+   - Check `git status` first and account for every file. Anything you did not
+     mean to create does not go in.
+   - Write the message the way this repository's `git log` already reads: a
+     subject line naming the task, then what changed, what you measured, and any
+     decision a reader would otherwise have to reverse-engineer. Not a file list.
+   - End the message with a `Co-Authored-By:` trailer naming the model you are.
+
+REPORT: what you changed, what you measured, what you deliberately did not do,
+and anything you found that the maintainer should know about.
+```
