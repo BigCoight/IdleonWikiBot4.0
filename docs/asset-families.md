@@ -20,6 +20,330 @@ statue, so offset 1.
 
 **22 families confirmed**, covering 1435 assets. **325 left**, covering 8505.
 
+## This round
+
+The 20 best-evidenced of the 325 -- a sitting's review. Confirm
+what you can, then regenerate: each binding that lands gives the next
+round better evidence than this one had.
+
+Every family here is built by name somewhere in the bundle. One that
+matches a repository on size alone is not here and should not be -- 127
+families match something by size, and most of those mean nothing.
+
+### `Titan` -- 35 files, 0..34
+
+The game reads **Titan**'s own section where it builds this filename, and the family is the right size for it. This is the game's own answer and wants only a sanity check.
+
+- Reads: `CurrentMap`, `Titans`
+- Same size as: Titan -- a hint only
+- Name resembles: Titan -- a hint only
+
+```toml
+[[family]]
+prefix = "Titan"
+repo = "TitanRepo"
+offset = 0
+evidence = "code"
+```
+
+### `EquipmentStatues` -- 32 files, 1..32
+
+Built where the game reads `InventoryOrder`, `CurrentMap`, but no repository owning one of those is the right size. Which table does the number count through?
+
+- Built in: `RandomEvent.BossKilledNice`, `WeeklySHOP`
+- Same size as: Statue -- a hint only
+- Name resembles: Statue -- a hint only
+
+```toml
+[[family]]
+prefix = "EquipmentStatues"
+repo = "?"
+offset = 1
+evidence = "?"
+```
+
+### `CardsZ` -- 27 files, 0..26
+
+Built where the game reads `ItemDefinitionsGET`, `Cards`, but no repository owning one of those is the right size. Which table does the number count through?
+
+- Built in: `performETCaction`
+- Same size as: Building -- a hint only
+- Name resembles: Card -- a hint only
+
+```toml
+[[family]]
+prefix = "CardsZ"
+repo = "?"
+offset = 0
+evidence = "?"
+```
+
+### `CardsJ` -- 25 files, 1..99
+
+Built where the game reads `Cards`, `ItemDefinitionsGET`, but no repository owning one of those is the right size. Which table does the number count through?
+
+- Built in: `OnPlayStart3`, `initialize2`
+- Same size as: KeychainBonus, WeeklyTask, Prayer -- a hint only
+- Name resembles: Card -- a hint only
+
+```toml
+[[family]]
+prefix = "CardsJ"
+repo = "?"
+offset = 1
+evidence = "?"
+```
+
+### `NjItem` -- 15 files, 0..14
+
+Built where the game reads `Ninja`, but no repository owning one of those is the right size. Which table does the number count through?
+
+- Built in: `performETCaction`, `Ninja.GenerateItem`
+- Same size as: AtomCollider -- a hint only
+- Name resembles: DungeonItem, ItemDetail -- a hint only
+
+```toml
+[[family]]
+prefix = "NjItem"
+repo = "?"
+offset = 0
+evidence = "?"
+```
+
+### `Fish` -- 14 files, 1..14
+
+Built where the game reads `MonsterDefinitionsGET`, `MonsterAlive`, but no repository owning one of those is the right size. Which table does the number count through?
+
+- Built in: `CreateMonster`, `ResourceGather`
+- Same size as: DungeonEnhancement, DreamUpgrade -- a hint only
+- Name resembles: BigFishBonus -- a hint only
+
+```toml
+[[family]]
+prefix = "Fish"
+repo = "?"
+offset = 1
+evidence = "?"
+```
+
+### `FishingRod` -- 13 files, 1..13
+
+Built where the game reads `MonsterDefinitionsGET`, `AFKtarget`, but no repository owning one of those is the right size. Which table does the number count through?
+
+- Built in: `AFKgains`, `AFKfoodsTimeRedux`
+- Same size as: PetUpgrade -- a hint only
+- Name resembles: BigFishBonus -- a hint only
+
+```toml
+[[family]]
+prefix = "FishingRod"
+repo = "?"
+offset = 1
+evidence = "?"
+```
+
+### `WorshipSkull` -- 12 files, 1..12
+
+Built where the game reads `Platforms`, `ItemToDisplayStats`, but no repository owning one of those is the right size. Which table does the number count through?
+
+- Built in: `SkillStats`, `skillstats2`
+- Same size as: LampWish -- a hint only
+- Name resembles: SkullShop -- a hint only
+
+```toml
+[[family]]
+prefix = "WorshipSkull"
+repo = "?"
+offset = 1
+evidence = "?"
+```
+
+### `CritterCard` -- 11 files, 1..11
+
+Built where the game reads `CurrentMap`, but no repository owning one of those is the right size. Which table does the number count through?
+
+- Built in: `TrappingStuffs`
+- Same size as: SaltLick -- a hint only
+- Name resembles: Card -- a hint only
+
+```toml
+[[family]]
+prefix = "CritterCard"
+repo = "?"
+offset = 1
+evidence = "?"
+```
+
+### `PetEgg` -- 11 files, 1..11
+
+Built where the game reads `Breeding`, `ItemQuantity`, but no repository owning one of those is the right size. Which table does the number count through?
+
+- Built in: `SkullShopDesc`, `MonsterDrops`
+- Same size as: SaltLick -- a hint only
+- Name resembles: PetGene, PetUpgrade -- a hint only
+
+```toml
+[[family]]
+prefix = "PetEgg"
+repo = "?"
+offset = 1
+evidence = "?"
+```
+
+### `Dung` -- 8 files, 1..8
+
+Built where the game reads `EquipmentOrder`, `InventoryOrder`, but no repository owning one of those is the right size. Which table does the number count through?
+
+- Built in: `TotalStats`
+- Same size as: DivinityStyle, SummonUnit -- a hint only
+- Name resembles: DungeonItem, DungeonEnhancement, FlurboShop -- a hint only
+
+```toml
+[[family]]
+prefix = "Dung"
+repo = "?"
+offset = 1
+evidence = "?"
+```
+
+### `SoulCard` -- 8 files, 1..8
+
+Built where the game reads `CurrentMap`, `PrayerInfo`, but no repository owning one of those is the right size. Which table does the number count through?
+
+- Built in: `CastAttack2`
+- Same size as: DivinityStyle, SummonUnit -- a hint only
+- Name resembles: Card -- a hint only
+
+```toml
+[[family]]
+prefix = "SoulCard"
+repo = "?"
+offset = 1
+evidence = "?"
+```
+
+### `NPCtoken` -- 41 files, 1..41
+
+Built where the game reads `Cards`, but no repository owning one of those is the right size. Which table does the number count through?
+
+- Built in: `OnPlayStart3`
+- Same size as: Bribe, Artifact -- a hint only
+
+```toml
+[[family]]
+prefix = "NPCtoken"
+repo = "?"
+offset = 1
+evidence = "?"
+```
+
+### `EquipmentNametag` -- 37 files, 1..41
+
+Built where the game reads `InventoryOrder`, `ChestOrder`, but no repository owning one of those is the right size. Which table does the number count through?
+
+- Built in: `Gallery.InitializeNametagBonuses`
+- Same size as: GamingPalette -- a hint only
+
+```toml
+[[family]]
+prefix = "EquipmentNametag"
+repo = "?"
+offset = 1
+evidence = "?"
+```
+
+### `StatueG` -- 33 files, 1..33
+
+Built where the game reads `StatueG`, `ItemDefinitionsGET`, but no repository owning one of those is the right size. Which table does the number count through?
+
+- Built in: `QuestComplete`, `initialize2`
+- Name resembles: Statue -- a hint only
+
+```toml
+[[family]]
+prefix = "StatueG"
+repo = "?"
+offset = 1
+evidence = "?"
+```
+
+### `EquipmentKeychain` -- 30 files, 0..29
+
+Built where the game reads `ItemMap`, but no repository owning one of those is the right size. Which table does the number count through?
+
+- Built in: `GiveItem`
+- Name resembles: KeychainBonus -- a hint only
+
+```toml
+[[family]]
+prefix = "EquipmentKeychain"
+repo = "?"
+offset = 0
+evidence = "?"
+```
+
+### `StampC` -- 29 files, 1..121
+
+Built where the game reads `DummyNumbersStatManager`, `StampLevel`, but no repository owning one of those is the right size. Which table does the number count through?
+
+- Built in: `RunCodeOfType.StampNames`, `StampDetails`
+- Same size as: Feather, TerritoryFight, NinjaUpgrade -- a hint only
+
+```toml
+[[family]]
+prefix = "StampC"
+repo = "?"
+offset = 1
+evidence = "?"
+```
+
+### `Ribbon` -- 28 files, 0..27
+
+Built where the game reads `Ribbon`, `Meals`, but no repository owning one of those is the right size. Which table does the number count through?
+
+- Built in: `initialize3`, `ActionBlock`
+- Same size as: BubbaUpgrade -- a hint only
+
+```toml
+[[family]]
+prefix = "Ribbon"
+repo = "?"
+offset = 0
+evidence = "?"
+```
+
+### `Trophy` -- 25 files, 1..25
+
+Built where the game reads `Spelunk`, `ItemDefinitionsGET`, but no repository owning one of those is the right size. Which table does the number count through?
+
+- Built in: `Gallery.InitializeTrophyBonuses`
+- Same size as: KeychainBonus, WeeklyTask, Prayer -- a hint only
+
+```toml
+[[family]]
+prefix = "Trophy"
+repo = "?"
+offset = 1
+evidence = "?"
+```
+
+### `CardsX` -- 23 files, 0..22
+
+Built where the game reads `PixelHelperActor`, but no repository owning one of those is the right size. Which table does the number count through?
+
+- Built in: `dungeonKill`
+- Name resembles: Card -- a hint only
+
+```toml
+[[family]]
+prefix = "CardsX"
+repo = "?"
+offset = 0
+evidence = "?"
+```
+
+## Everything still open
+
 **Reads its section** is a repository whose own section is read right where
 the filename is built -- the game's own answer, and the only column that
 settles anything on its own.
@@ -33,7 +357,7 @@ hints and nothing more.
 | --- | ---: | --- | --- | --- | --- | --- | --- |
 | `Titan` | 35 | 0..34 | **Titan** | `CurrentMap`, `Titans` | — | Titan | Titan |
 | `EquipmentStatues` | 32 | 1..32 | — | `InventoryOrder`, `CurrentMap` | `RandomEvent.BossKilledNice`, `WeeklySHOP` | Statue | Statue |
-| `CardsZ` | 27 | 0..26 | — | `Cards`, `ItemDefinitionsGET` | `performETCaction` | Building | Card |
+| `CardsZ` | 27 | 0..26 | — | `ItemDefinitionsGET`, `Cards` | `performETCaction` | Building | Card |
 | `CardsJ` (as `Cards`) | 25 | 1..99 (gaps) | — | `Cards`, `ItemDefinitionsGET` | `OnPlayStart3`, `initialize2` | KeychainBonus, WeeklyTask, Prayer | Card |
 | `NjItem` | 15 | 0..14 | — | `Ninja` | `performETCaction`, `Ninja.GenerateItem` | AtomCollider | DungeonItem, ItemDetail |
 | `Fish` | 14 | 1..14 | — | `MonsterDefinitionsGET`, `MonsterAlive` | `CreateMonster`, `ResourceGather` | DungeonEnhancement, DreamUpgrade | BigFishBonus |
@@ -57,17 +381,17 @@ hints and nothing more.
 | `FoodG` | 15 | 1..15 | — | `OptionsListAccount`, `ItemQuantity` | `QuestComplete`, `1second` | AtomCollider | — |
 | `Line` | 15 | 1..15 | — | `DummyListDMGpixel`, `FamilyValuesMap` | `CreateDmgPixel` | AtomCollider | — |
 | `CatchingNet` (as `Catching`) | 13 | 1..13 | — | `MonsterDefinitionsGET`, `AFKtarget` | `AFKgains`, `CastAttack2` | PetUpgrade | — |
-| `MaxCapBagB` (as `Max`) | 13 | 0..12 | — | `MonsterDefinitionsGET`, `AFKtarget` | `DamageDealed`, `RunCodeOfTypeXforThingY.OverkillStuffs` | PetUpgrade | — |
-| `MaxCapBagF` (as `Max`) | 13 | 0..12 | — | `MonsterDefinitionsGET`, `AFKtarget` | `DamageDealed`, `RunCodeOfTypeXforThingY.OverkillStuffs` | PetUpgrade | — |
-| `MaxCapBagFi` (as `Max`) | 13 | 0..12 | — | `MonsterDefinitionsGET`, `AFKtarget` | `DamageDealed`, `RunCodeOfTypeXforThingY.OverkillStuffs` | PetUpgrade | — |
-| `MaxCapBagM` (as `Max`) | 13 | 1..13 | — | `MonsterDefinitionsGET`, `AFKtarget` | `DamageDealed`, `RunCodeOfTypeXforThingY.OverkillStuffs` | PetUpgrade | — |
-| `MaxCapBagT` (as `Max`) | 13 | 0..12 | — | `MonsterDefinitionsGET`, `AFKtarget` | `DamageDealed`, `RunCodeOfTypeXforThingY.OverkillStuffs` | PetUpgrade | — |
-| `MaxCapBagS` (as `Max`) | 12 | 0..11 | — | `MonsterDefinitionsGET`, `AFKtarget` | `DamageDealed`, `RunCodeOfTypeXforThingY.OverkillStuffs` | LampWish | — |
-| `MaxCapBagTr` (as `Max`) | 12 | 0..11 | — | `MonsterDefinitionsGET`, `AFKtarget` | `DamageDealed`, `RunCodeOfTypeXforThingY.OverkillStuffs` | LampWish | — |
+| `MaxCapBagB` (as `Max`) | 13 | 0..12 | — | `AFKtarget`, `MonsterDefinitionsGET` | `DamageDealed`, `RunCodeOfTypeXforThingY.OverkillStuffs` | PetUpgrade | — |
+| `MaxCapBagF` (as `Max`) | 13 | 0..12 | — | `AFKtarget`, `MonsterDefinitionsGET` | `DamageDealed`, `RunCodeOfTypeXforThingY.OverkillStuffs` | PetUpgrade | — |
+| `MaxCapBagFi` (as `Max`) | 13 | 0..12 | — | `AFKtarget`, `MonsterDefinitionsGET` | `DamageDealed`, `RunCodeOfTypeXforThingY.OverkillStuffs` | PetUpgrade | — |
+| `MaxCapBagM` (as `Max`) | 13 | 1..13 | — | `AFKtarget`, `MonsterDefinitionsGET` | `DamageDealed`, `RunCodeOfTypeXforThingY.OverkillStuffs` | PetUpgrade | — |
+| `MaxCapBagT` (as `Max`) | 13 | 0..12 | — | `AFKtarget`, `MonsterDefinitionsGET` | `DamageDealed`, `RunCodeOfTypeXforThingY.OverkillStuffs` | PetUpgrade | — |
+| `MaxCapBagS` (as `Max`) | 12 | 0..11 | — | `AFKtarget`, `MonsterDefinitionsGET` | `DamageDealed`, `RunCodeOfTypeXforThingY.OverkillStuffs` | LampWish | — |
+| `MaxCapBagTr` (as `Max`) | 12 | 0..11 | — | `AFKtarget`, `MonsterDefinitionsGET` | `DamageDealed`, `RunCodeOfTypeXforThingY.OverkillStuffs` | LampWish | — |
 | `Critter` | 11 | 1..11 | — | `CurrentMap` | `TrappingStuffs` | SaltLick | — |
 | `CogSma` (as `CogSm`) | 10 | 0..9 | — | `CogOrder`, `Number2Letter` | `ResearchStuff.SmallCogBonusTOTAL` | GamingBox, ZenithMarket | — |
 | `CogSmb` (as `CogSm`) | 10 | 0..9 | — | `CogOrder`, `Number2Letter` | `ResearchStuff.SmallCogBonusTOTAL` | GamingBox, ZenithMarket | — |
-| `MaxCapBag` (as `Max`) | 10 | 1..10 | — | `MonsterDefinitionsGET`, `AFKtarget` | `DamageDealed`, `RunCodeOfTypeXforThingY.OverkillStuffs` | GamingBox, ZenithMarket | — |
+| `MaxCapBag` (as `Max`) | 10 | 1..10 | — | `AFKtarget`, `MonsterDefinitionsGET` | `DamageDealed`, `RunCodeOfTypeXforThingY.OverkillStuffs` | GamingBox, ZenithMarket | — |
 | `Timecandy` | 10 | 1..10 | — | `DummyNumbersStatManager`, `SteamAchieves` | `GenerateMonsterDrops` | GamingBox, ZenithMarket | — |
 | `ChatPopup` (as `Chat`) | 9 | 1..9 | — | `Chat`, `DummyList2` | `initialize1`, `FriendsListREALz` | RefineryCost, Shrine, OrionUpgrade | — |
 | `NjGem` | 8 | 0..7 | — | `OptionsListAccount`, `Ninja` | `Ninja.GemstoneBonus` | DivinityStyle, SummonUnit | — |

@@ -332,8 +332,9 @@ Two categories are still unnamed, and they are unnamed for different reasons:
   it cannot name is escalated to `docs/unknown-indexes.md`.
 * **Game-attribute slots** -- `save.Spelunk[46]`, `save.OptionsListAccount[607]`.
   These are *player save state*. Nothing in the shipped data says what slot 46
-  holds; only the code that writes it does. 2,093 uses across 76 tables, and the
-  atlas does not cover them at all.
+  holds; only the code that writes it does, and the atlas does not cover them at
+  all. Measured over the 997 rules on 2026-08-25: **1,885 reads of a numbered
+  slot, across 55 attributes, needing 372 distinct names.**
 
 The second kind carries a `save.` prefix, because without it the two are
 indistinguishable -- `Spelunk[46]` looks exactly like a table lookup, and a reader
@@ -358,6 +359,33 @@ soon as an entry 12 was identified. It now skips anything behind `save.`.
 
 `CustomLists` and `CustomMaps` are the only two attributes holding shipped data;
 everything else read through `getGameAttribute` gets the prefix.
+
+#### The 372 slots are a dead end, and that is the finding
+
+Recorded on 2026-08-25 as a settled limit rather than outstanding work, so it
+stops being re-raised as a backlog item that might one day close.
+
+Naming a save slot has exactly one possible route -- find a rule that writes it in
+a context that says what it means -- and that route is not merely expensive, it is
+actively dangerous. Three of the 55 attributes share a name with a shipped
+section, and in those three the slots the logic uses fall *inside* the shipped
+table's row count almost every time:
+
+| Attribute | Shipped rows | Slots used | Land inside the shipped table |
+| --- | ---: | --- | ---: |
+| `Research` | 40 | 0..12 | 10 of 10 |
+| `TowerInfo` | 27 | 2..62 | 2 of 3 |
+| `DungItems` | 48 | 46 | 1 of 1 |
+
+So 13 of those 14 would take a shipped table's row name silently, and only
+`TowerInfo[62]` overruns far enough to trip a bounds check. That is the
+plausible-looking answer the first principle exists to forbid, produced by the
+obvious method, on data that looks well-behaved. The `save.` prefix is the
+protection, and it works by saying the search is futile rather than unfinished.
+
+Anything better needs the game's *writes*, not its reads, and that is a different
+analysis over a different part of the bundle. If it is ever attempted it starts
+here, not from the assumption that the tables can be matched up by name.
 
 ## Conventions
 

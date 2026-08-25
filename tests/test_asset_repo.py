@@ -50,6 +50,26 @@ def test_family_members_take_the_row_name(assets: AssetRepo) -> None:
     assert asset.display_name == "3D Printer"
 
 
+def test_both_files_of_a_scene_take_the_map_name(assets: AssetRepo) -> None:
+    # A map ships as a .mbs and a .scn under one number, and the scene table
+    # names the number rather than the file, so both must land on it.
+    for path in ("assets/data/scene-15.mbs", "assets/data/scene-15.scn"):
+        asset = assets.get(path)
+        assert asset is not None
+        assert asset.named_by is NamedBy.Scene
+        assert asset.display_name == "SewerB"
+
+
+def test_the_scene_table_is_preferred_to_a_family_binding(assets: AssetRepo) -> None:
+    # `scene-15` also splits into the family `scene-` at index 15. The game's own
+    # table settles it; a hand-written binding on that prefix must not shadow it.
+    asset = assets.get("assets/data/scene-15.mbs")
+    assert asset is not None
+    assert asset.family == "scene-"
+    assert asset.index == 15
+    assert asset.named_by is NamedBy.Scene
+
+
 def test_unnamed_assets_say_so_rather_than_inventing_a_name(
     assets: AssetRepo,
 ) -> None:
