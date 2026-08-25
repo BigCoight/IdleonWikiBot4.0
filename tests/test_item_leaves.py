@@ -1,0 +1,195 @@
+"""Tests for the six item repositories `SpecificItemRepo` is built on.
+
+Each one is small. What they have in common is that 3.0 read them in a way that
+depended on the order it happened to read things in, or that turned a value it
+could not parse into a number, and the tests here pin the readings that replace
+that.
+"""
+
+from __future__ import annotations
+
+import json
+from collections.abc import Callable
+from pathlib import Path
+
+import pytest
+
+from models.item.trap_box import TrapBox
+from repos.card.card_repo import CardRepo
+from repos.item.card_drop_chance_repo import CardDropChanceRepo
+from repos.item.fishing_toolkit_repo import FishingToolkitRepo
+from repos.item.recipe_repo import RecipeRepo
+from repos.item.stamp_description_repo import StampDescriptionRepo
+from repos.item.storage_order_repo import StorageOrderRepo
+from repos.item.trap_box_repo import TrapBoxRepo
+from repos.version import Version
+
+
+def write(directory: Path, **sections: object) -> None:
+    for name, payload in sections.items():
+        directory.joinpath(f"{name.replace('__', '.')}.json").write_text(
+            json.dumps(payload), encoding="utf-8"
+        )
+
+
+#: Builds a Version out of whatever sections a test needs. Double underscores
+#: in a name become dots, so `scripts__ItemDefinitions` writes the real one.
+BuildVersion = Callable[..., Version]
+
+
+@pytest.fixture
+def build(tmp_path: Path) -> BuildVersion:
+    def make(**sections: object) -> Version:
+        directory = tmp_path / "1.00"
+        directory.mkdir(parents=True, exist_ok=True)
+        write(directory, **sections)
+        return Version("1.00", tmp_path)
+
+    return make
+
+
+class TestStorageOrder:
+    def test_only_the_two_ordering_groups_are_read(self, build: BuildVersion) -> None:
+        # The section's third group is the material-bag capacity ladder: rows of
+        # sixteen numbers with no bag name in them. 3.0 read groups 0 and 1 by
+        # index and never said why.
+        version = build(
+            PlayerCapacities=[
+                [["0", "1", "InvBag1"]],
+                [["0", "1", "InvStorage1"]],
+                [["10", "25", "50"], ["Souls", "Blank", "MaxCapBagS0"]],
+            ]
+        )
+        repo = StorageOrderRepo.load(version)
+        assert sorted(repo.by_key) == ["InvBag1", "InvStorage1"]
+
+    def test_an_unobtainable_bag_is_kept(self, build: BuildVersion) -> None:
+        version = build(PlayerCapacities=[[["8", "0", "InvBag9"]], []])
+        assert StorageOrderRepo.load(version).require("InvBag9").obtainable is False
+
+
+class TestStampDescriptions:
+    def test_books_are_named_by_position(self, build: BuildVersion) -> None:
+        version = build(StampDescriptions=[["+{_Base_Damage"], ["+{_Mining"], ["+{_Quest"]])
+        repo = StampDescriptionRepo.load(version)
+        assert list(repo.by_key) == ["Combat Stamp", "Skills Stamp", "Misc Stamp"]
+        assert repo.require("Combat Stamp").descriptions == ["+{ Base Damage"]
+
+    def test_an_unnamed_book_is_reported_not_numbered(self, build: BuildVersion) -> None:
+        # A fourth list is stamps nobody has named. Inventing a name would file
+        # them under something no lookup could ever match.
+        version = build(StampDescriptions=[["a"], ["b"], ["c"], ["d"]])
+        repo = StampDescriptionRepo.load(version)
+        assert len(repo) == 3
+        assert any("4 book" in warning for warning in version.warnings)
+
+
+class TestFishingToolkit:
+    def test_tackle_is_keyed_the_way_its_item_is_named(self, build: BuildVersion) -> None:
+        version = build(
+            FishToolkitInfo=[
+                [["Fly", "2", "1", "0", "0", "0", "0", "0"]],
+                [["Fishing_Twine", "0", "3", "0", "0", "0", "0", "0"]],
+            ]
+        )
+        repo = FishingToolkitRepo.load(version)
+        assert sorted(repo.by_key) == ["Line0", "Weight0"]
+        assert repo.require("Weight0").name == "Fly"
+
+
+class TestTrapBox:
+    def test_the_flag_column_chooses_which_multiplier(self, build: BuildVersion) -> None:
+        version = build(TrapBoxInfo=[[[1200, 1, 4, 0], [3600, 2, 5, 1]]])
+        ladder: TrapBox = TrapBoxRepo.load(version).require("TrapBoxSet1")
+        assert (ladder.times[0].exp_x, ladder.times[0].shiny_x) == (4, 0)
+        assert (ladder.times[1].exp_x, ladder.times[1].shiny_x) == (0, 5)
+
+    def test_a_third_kind_of_multiplier_is_reported(self, build: BuildVersion) -> None:
+        # Without this the row would silently become two zeroes, which reads as
+        # a setting that multiplies nothing.
+        version = build(TrapBoxInfo=[[[1200, 1, 4, 2]]])
+        assert TrapBoxRepo.load(version).require("TrapBoxSet1").times == []
+        assert any("neither experience nor shiny" in w for w in version.warnings)
+
+
+class TestRecipes:
+    def test_a_recipe_expands_through_its_sub_recipes(self, build: BuildVersion) -> None:
+        version = build(
+            ItemToCraftNAME=[["CopperBar", "Helmet"]],
+            ItemToCraftCostTYPE=[[[["Copper", "4"]], [["CopperBar", "2"]]]],
+            ItemToCraftEXP=[[["1", "3"], ["2", "5"]]],
+            **{"scripts__ItemDefinitions": {}},
+        )
+        repo = RecipeRepo.load(version)
+        helmet = repo.require("Helmet")
+        assert helmet.detailed_recipe is not None
+        # One line for the bar, one indented line for the ore it is made of.
+        assert [(s.indent, s.item, s.quantity) for s in helmet.detailed_recipe.steps] == [
+            (0, "CopperBar", 2),
+            (1, "Copper", 8),
+        ]
+        # Totals collapse to raw materials only.
+        assert [(c.item, c.quantity) for c in helmet.detailed_recipe.totals] == [
+            ("Copper", 8)
+        ]
+
+    def test_a_recipe_loop_is_reported_not_followed(self, build: BuildVersion) -> None:
+        # 3.0 had no guard and stopped only on a recipe literally named
+        # "FillerMaterial", which 1.19 no longer ships. A genuine loop would
+        # have recursed until the interpreter gave up.
+        version = build(
+            ItemToCraftNAME=[["A", "B"]],
+            ItemToCraftCostTYPE=[[[["B", "1"]], [["A", "1"]]]],
+            ItemToCraftEXP=[[["1", "1"], ["1", "1"]]],
+            **{"scripts__ItemDefinitions": {}},
+        )
+        repo = RecipeRepo.load(version)
+        assert repo.contains("A")
+        assert any("Recipe loop" in warning for warning in version.warnings)
+
+
+class TestCardDropChance:
+    def make(self, build: BuildVersion, **extra: object) -> Version:
+        base = {
+            "CardStuff": [[["frogG", "A2", "5", "+{_Base_HP", "12"]]],
+            "scripts__MonsterDefinitions": {},
+            "MonsterDrops": {},
+            "FishPools": {},
+            "DungMobs": {},
+        }
+        version: Version = build(**{**base, **extra})
+        return version
+
+    def test_the_highest_chance_across_sources_wins(self, build: BuildVersion) -> None:
+        # 3.0 kept whichever it read last, which was the dungeon pass. 20 cards
+        # were published at 0 that way, because a dungeon entry of 0 overwrote
+        # the overworld monster that really does drop them.
+        version = self.make(
+            build,
+            MonsterDrops={"frogG": [["CardsA2", "0.01", "1", "N/A"]]},
+            DungMobs={"frogG": [6, 0, 0.01, 0.0015, -1, 3, 0.1, 0]},
+        )
+        assert CardDropChanceRepo.load(version).require("CardsA2").drop_chance == 0.01
+
+    def test_a_card_pack_is_not_a_card(self, build: BuildVersion) -> None:
+        # 3.0 tested the first four characters, so `CardPack6` -- a pack, not a
+        # card -- got a drop-chance row nothing ever looked up.
+        version = self.make(
+            build, MonsterDrops={"springEvent1": [["CardPack6", "1", "1", "N/A"]]}
+        )
+        assert not CardDropChanceRepo.load(version).contains("CardPack6")
+
+
+class TestCards:
+    def test_a_card_knows_its_set_and_place_in_it(self, build: BuildVersion) -> None:
+        version = build(
+            CardStuff=[
+                [["mushG", "A0", "5", "+{_Base_HP", "12"]],
+                [["jarSand", "B0", "5", "+{_Base_HP", "12"]],
+            ],
+            **{"scripts__MonsterDefinitions": {}},
+        )
+        repo = CardRepo.load(version)
+        assert repo.require("A0").category == "Blunder Hills"
+        assert repo.require("B0").category == "Yum Yum Desert"
+        assert repo.require("B0").order == 1

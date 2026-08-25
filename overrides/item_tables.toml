@@ -1,0 +1,117 @@
+# Names the game does not write down, but which its item data indexes into.
+#
+# Every table here is a *positional* lookup: the game stores a number or a short
+# code, and the reader is expected to already know what the number counts
+# through. `StampDescriptions` is three lists and the game never says which is
+# which; a carry bag's `Class` is `Mining` and the game never says which items
+# that bag actually holds. None of it can be derived from the bundle, so it is
+# hand-maintained here rather than guessed at in Python. All five came out of
+# 3.0's `helpers/Constants.py`, which is exactly the arrangement `repos/
+# overrides.py` exists to end (decision 83).
+#
+# What a new entry needs before it goes in:
+#
+#   * for `skills` and `tool_skills`, the game's own naming -- an item whose
+#     internal name ends in the skill, or a tool type the bundle drives with that
+#     skill's efficiency stat;
+#   * for `pouches`, `stamps` and `card_sets`, the wiki. These are the labels a
+#     player sees, and the only authority on them is someone who plays the game.
+#
+# Order is significant in `stamps` and `card_sets`: both are indexed by
+# position, so an entry appended in the wrong place renames every later one.
+# Adding to the *end* is safe; inserting in the middle is not.
+#
+# The bare arrays come first and the [tables] after, because TOML gives every
+# key after a table header to that table -- a `stamps` list written below
+# [pouches] would silently become a pouch.
+
+# The skills an item can carry power for. An equipment item whose internal name
+# ends in one of these -- `EquipmentHatsMining3` -- has its `Weapon_Power`
+# column read as skill power rather than weapon power.
+skills = [
+  "Catching",
+  "Fishing",
+  "Choppin",
+  "Mining",
+  "Trapping",
+  "Worship",
+  "Laboratory",
+]
+
+# The three stamp books, in the order `StampDescriptions` lists them. A stamp's
+# id encodes which book it is in: the leading digit of a three-digit id, or 0
+# when the id is shorter.
+stamps = [
+  "Combat Stamp",
+  "Skills Stamp",
+  "Misc Stamp",
+]
+
+# The thirteen card sets, in the order `CardStuff` lists them. The set is not
+# written on the card -- only its position in the outer array says which one it
+# belongs to.
+card_sets = [
+  "Blunder Hills",
+  "Yum Yum Desert",
+  "Easy Resources",
+  "Medium Resources",
+  "Frostbite Tundra",
+  "Hard Resources",
+  "Hyperion Nebula",
+  "Smolderin' Plateau",
+  "Spirited Valley",
+  "Shimmerfin Deep",
+  "Dungeons",
+  "Bosses",
+  "Event",
+]
+
+# Which skill each tool type belongs to. The game gives every tool the same
+# `Weapon_Power` column and distinguishes them only by `typeGen`.
+[tool_skills]
+aHatchet = "Choppin"
+aFishingRod = "Fishing"
+aBugNet = "Catching"
+aPick = "Mining"
+aTrap = "Trapping"
+aSkull = "Worship"
+aDNAgun = "Laboratory"
+
+# What each carry bag actually increases the capacity of. The bag's `Class`
+# column holds the key; the game never lists the item categories it covers, so
+# the description a player reads is assembled from this.
+[pouches]
+Mining = ["Ores", "Bars", "Barrels"]
+Chopping = ["Logs", "Leaves"]
+Foods = ["Health Food", "Boost Food", "Golden Food"]
+bCraft = ["Monster Parts", "Smithing Production Items"]
+Fishing = ["Fish"]
+Bugs = ["Bugs"]
+Critters = ["Critters"]
+Souls = ["Souls"]
+
+# What an obol's trailing name-part means. An obol's family is the stat or
+# activity it rolls bonuses for, and the game writes it as a suffix on the
+# internal name: `ObolBronzeCons` is a Construction obol, `ObolSilver0` a STR
+# one. The bare numbers and the abbreviations both need translating; anything
+# not listed is already the family's name and is used as it stands.
+[obol_families]
+0 = "STR"
+1 = "AGI"
+2 = "WIS"
+3 = "LUK"
+Def = "Defence"
+Luck = "Sixes"
+Cons = "Construction"
+A = "Bosses"
+Kill = "Multikill"
+EXP = "Experience"
+
+# Display names that two different things share, and what to call the one that
+# has to give way. The game gives both a W3 monster and the Christmas event
+# monster the name "Ghost", and both an item and an NPC the name "Dog Bone";
+# a wiki page can only have one of each. The parenthesised form is the name the
+# wiki already uses, which is the evidence for both entries.
+[name_conflicts]
+Ghost = "Ghost (Event)"
+"Dog Bone" = "Dog Bone (NPC)"

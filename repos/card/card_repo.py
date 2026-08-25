@@ -5,7 +5,7 @@ from __future__ import annotations
 from models.card.card import Card
 from repos.base import Repository
 from repos.enemy.monster_repo import MonsterRepo
-from repos.overrides import is_placeholder
+from repos.overrides import card_sets, is_placeholder
 
 
 class CardRepo(Repository[Card]):
@@ -32,7 +32,18 @@ class CardRepo(Repository[Card]):
         return is_placeholder(value.monster) or is_placeholder(key)
 
     def build(self) -> None:
-        for group, cards in enumerate(self.section()):
+        sets = card_sets()
+        groups = self.section()
+        if len(groups) != len(sets):
+            self.version.problem(
+                f"CardStuff holds {len(groups)} set(s) but "
+                f"overrides/item_tables.toml names {len(sets)}"
+            )
+        for group, cards in enumerate(groups):
+            # A set with no name still yields its cards -- the rows are real and
+            # the ids are unaffected. Only the label is missing, and inventing
+            # one would be worse than leaving it blank.
+            category = sets[group] if group < len(sets) else ""
             for index, row in enumerate(cards):
                 try:
                     card = Card.from_row(row)
@@ -42,4 +53,6 @@ class CardRepo(Repository[Card]):
                 monster = self.monsters.get(card.monster)
                 if monster is not None:
                     card.display_name = monster.name
+                card.category = category
+                card.order = index + 1
                 self.add(card.id, card)

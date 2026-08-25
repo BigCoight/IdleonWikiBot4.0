@@ -213,3 +213,101 @@ Decisions 31 and 42's "no new dependency" reasoning assumed an existing usage
 to match voice against; there was not one, so `templates/app/*.html` is the
 first jinja2 usage in the codebase, not a continuation of an existing pattern.
 
+
+## Task 09's second batch: the item repositories, 2026-08-26
+
+**Seven repositories ported.** Coverage 58/160 (36%) -> **65/160 (41%)**.
+`CardDropChanceRepo`, `FishingToolkitRepo`, `RecipeRepo`, `StampDescriptionRepo`,
+`StorageOrderRepo`, `TrapBoxRepo`, then `SpecificItemRepo` on top of them, with
+20 item models under `models/item/specific/`.
+
+Export, before and after: **61 repositories, 24,261 rows, 23,998 keyed, 253
+files, 12 problems** -> **68 repositories, 27,471 rows, 27,204 keyed, 307 files,
+19 problems**. Tests 475 -> **510**. `ruff` and `mypy --strict` clean over
+**303** files.
+
+The 7 new problems are all deliberate and none is a bad value: 2 genuine
+duplicate recipe names in the game's own data (`EquipmentRings36`,
+`EquipmentPendant35`), and 5 lines counting the 41 items whose `typeGen` no
+model claims (decision 79).
+
+### Verified against 3.0 row by row
+
+Three of the six leaves come out **byte-identical** to 3.0's published export:
+`StampDescriptionRepo` (3 books), `FishingToolkitRepo` (30 keys),
+`TrapBoxRepo` (7 sets). `StorageOrderRepo` matches at 90 keys.
+`RecipeRepo` matches 3.0's 410 keys with 4 differences, every one explained.
+`SpecificItemRepo` covers all 2,400 of 3.0's keys and adds 39.
+
+Every remaining difference is intended, and each is a 3.0 defect or a
+deliberate decision:
+
+| Field | Rows | Why |
+| --- | ---: | --- |
+| `miscUp2` | 744 | 3.0's guard had its `not` on the wrong operand (decision 82) |
+| `lvReqToCraft` | 140 | 110 obols 3.0 zeroed; 30 dungeon items where 3.0's `Integer` returned -1 and 4.0 records `null` |
+| `lvReqToEquip` | 110 | the same obols |
+| `dropChance` | 80 | decision 84 |
+| `miscUp1` | 26 | 1 is the same `not` bug, 25 are keychain rendering |
+| `stampData.i10` | 1 | `StampB10` carries `"\t1"`; 3.0's `Integer` could not read it and recorded **-1** |
+| `cardData.effect` | 1 | `CardsG14` keeps its `{` placeholder, which 3.0 dropped |
+| `sellPrice` | 1 | `MaxCapBagF12` is 6e34; 3.0 printed scientific notation, which decision 20 removes |
+
+### Four bugs found in already-ported 4.0 code
+
+Found by republishing values these repositories produce, and all four fixed:
+
+1. **`Monster.name` was `TitleText`**, which damaged **34 of the 398 names**:
+   `TV` -> `Tv`, `IdleOn 4th Anniversary` -> `Idleon`, `RIP Tide` -> `Rip
+   Tide`, and every chest's `Chest(W1)` -> `Chest(w1)`. `TitleText`'s own
+   docstring says it is for short category labels and never for prose. Now
+   `DisplayText`. Changes `MonsterRepo.json` and `CardRepo.json`.
+2. **Statue effects lost their capital to their marker.** `capwords`
+   capitalises the first *character*, so `@base_damage` came out `@base Damage`
+   on all 32 statues. Fixing `TitleText` globally was measured and rejected: it
+   would turn `4th Anniversary` into `4Th Anniversary` in **324** other
+   exported strings. Handled in `models/item/statue.py` instead.
+3. **`repos/overrides.py` is not repository code** and models now have to
+   import it. `models/item/specific/tables.py` is the single seam holding that
+   import, so the day `overrides.py` moves out of `repos/` is a one-line
+   change. Nothing else under `models/` imports from `repos/`.
+4. **A subclass of a positional model inherits no columns.**
+   `Model.__pydantic_init_subclass__` pops each `column()` marker off the
+   shared `FieldInfo`, so the parent consumes them and the subclass gets
+   `columns == {}`. Nothing in the tree relies on it -- the item models are all
+   built from named values -- so it is recorded rather than fixed.
+
+### Measurements the port rested on
+
+- The item definitions hold **2,441 items** in three block shapes: 1,180 with
+  `common`+`equip`, 1,225 with `common`+`consumable`, 36 with `common` alone.
+  No item carries both.
+- **53 distinct `typeGen`s**; 3.0's chain dispatched **44**. The 9 it missed are
+  41 items: `aError` 23, `aRecipe` 7, `aTalentBook` 5, `NothingERROR` 5,
+  `dExpOrb` 1 -- exactly the gap between 2,441 and 3.0's 2,400 published rows.
+- The `consumable` block is really two shapes. Only the **222** items the engine
+  registered through `Consumable` carry `Effect`/`Trigger`/`Amount`/`Cooldown`;
+  the other 1,003 are quest items with the eight description lines and nothing
+  else. Modelled as `DescriptionBlock` and `ConsumableBlock`, chosen by the keys
+  present rather than by `registeredBy`, because `bCraft` items are registered
+  both ways.
+- **996 of 1,180** equipment items have `UQ2val == 0` and `UQ2txt == "0"`, which
+  is what made 3.0's `miscUp2` bug visible on 744 published rows.
+- All 110 obols carry `lvReqToCraft` 1, `lvReqToEquip` 1, `Upgrade_Slots_Left`
+  0. 3.0 published 0 for the first two, so two of those three zeroes were
+  invented.
+- `MonsterRepo` has an entry named **`Copper`** -- a mining node -- as well as
+  the item `Copper`. Card naming has to ask the item table first or `CardsC1`
+  becomes "Copper Card" instead of "Copper Ore Card". 3.0 got this right and it
+  is easy to get wrong.
+- `PlayerCapacities` has **three** groups, not two: inventory bags, storage
+  chests, and a material-bag capacity ladder of 16- and 17-column rows that has
+  nothing to do with ordering. 3.0 read the first two by index and never said
+  why.
+
+### `ItemRepo` is further off than the brief said
+
+The brief put it at ten dependencies. Through the closure it is about **30
+repositories**: `SourceRepo` brings 16 of its own, and `DetDropsRepo` brings
+`DropTableRepo`, `EnemyTableRepo` and `SubTableRepo`, which pull in the whole
+enemy group. Decision 78 defers it on that measurement.

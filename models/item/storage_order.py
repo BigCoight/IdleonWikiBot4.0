@@ -1,0 +1,35 @@
+"""The order inventory bags and storage chests are listed in."""
+
+from __future__ import annotations
+
+from models.base import Model, column
+from models.types import Count, Flag
+
+
+class StorageOrder(Model):
+    """Where one bag or chest sits in the game's own ordering.
+
+    Source row, three columns::
+
+        8  0  InvBag9
+
+    The order is not the same as the item's id and not the same as its position
+    in the array -- `InvStorage14` sits at order 14 while `InvStorage15` sits at
+    13 -- so it has to be read rather than counted.
+    """
+
+    order: Count = column(0)
+
+    #: Whether the bag can be got at all. The game ships several it has not
+    #: released; they are real rows with a real order, so they are kept and
+    #: flagged rather than dropped.
+    obtainable: Flag = column(1)
+
+    bag: str = column(2)
+
+    class Meta:
+        width = 3
+        match_on = "bag"
+
+    def render(self) -> str:
+        return f"{self.bag} ({self.order})"

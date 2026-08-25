@@ -3,7 +3,7 @@
 from __future__ import annotations
 
 from models.base import Model, column
-from models.types import DisplayText, Numeric
+from models.types import Count, DisplayText, Numeric
 
 
 class Card(Model):
@@ -31,6 +31,15 @@ class Card(Model):
     #: The monster's name as a player sees it. A card is known by the thing it
     #: is a card *of*, so this is what the card should be called.
     display_name: str = ""
+
+    #: Which of the thirteen sets this card belongs to. Nothing in the row says
+    #: so -- only the position of the list the row came out of, which is why the
+    #: set names are hand-maintained in `overrides/item_tables.toml`.
+    category: str = ""
+
+    #: Position within the set, from 1. The wiki lays each set out in this order
+    #: and the game's own card pages are numbered by it.
+    order: Count = 0
 
     class Meta:
         width = 5
