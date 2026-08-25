@@ -1,6 +1,24 @@
 # Task 05 — The changelog document
 
-**Status: ready.** Task 01 landed 2026-08-25, so this is unblocked.
+**Status: DONE -- absorbed by Task 01, found during the Task 03 residue sweep
+on 2026-08-25.** Nobody dispatched this; Task 01 built it while implementing
+`update`, and the board carried it as "ready" for a day afterwards.
+
+Every acceptance criterion is met by what is already there:
+
+| Criterion | Where |
+| --- | --- |
+| `update` writes `docs/changelog/<label>.md` | `store/update.py:CHANGELOG_ROOT`, `store/report.py:write_markdown` |
+| Renderer returns text, no server or browser | `Changelog.markdown()` and `Changelog.render()` |
+| Task 07 can call it unchanged | same, and 07 is now unblocked |
+| First capture says it has no predecessor | `store/update.py:no_changelog` |
+
+`docs/changelog/1.19.md` exists, 4,457 bytes, written 2026-08-24.
+
+**The wiki seam of decision 44 survived intact** -- `markdown()` returns a string
+and `write_markdown()` writes it, so a future wiki publisher is a third caller
+rather than a rewrite. That was the whole architectural content of this task and
+it was satisfied without the task being run.
 
 Re-scoped on 2026-08-24. This was "a GUI", then
 "an HTML page instead of a GUI", and is now the **renderer and the standalone
