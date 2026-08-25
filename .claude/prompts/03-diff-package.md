@@ -56,7 +56,17 @@ Follow these steps in order.
    amend your task brief so it reflects what was actually agreed. The reasoning
    matters more than the decision -- it is what stops the question being reopened.
 
-4. EXECUTE, to the standards you read in step 1. In particular:
+4. BRANCH, THEN EXECUTE.
+   Before you change a single file:
+       git switch main
+       git pull --ff-only 2>/dev/null || true
+       git switch -c task-03-<short-slug>
+   Work only on that branch. `main` must stay releasable at every moment,
+   because a capture taken from it goes into an archive that cannot be
+   regenerated -- an in-flight model change once made a comparison report 272
+   of 273 cards as changed by the game, when it was our own working tree.
+
+   Execute to the standards you read in step 1. In particular:
    - Fail loudly and fast. Never emit a plausible-looking value in place of a
      real one.
    - Comments explain why this and not the obvious alternative.
@@ -78,16 +88,25 @@ Follow these steps in order.
    - add anything you discovered to .claude/context/current_state.md, with
      measurements rather than impressions
 
-7. COMMIT. Everything above must have passed first.
-   - One commit, on the current branch. Never push, never amend a commit that is
-     not yours, and never commit if step 5 failed -- an unfinished task is
-     reported as unfinished, not committed and described as done.
-   - Check `git status` first and account for every file. Anything you did not
-     mean to create does not go in.
-   - Write the message the way this repository's `git log` already reads: a
-     subject line naming the task, then what changed, what you measured, and any
-     decision a reader would otherwise have to reverse-engineer. Not a file list.
-   - End the message with a `Co-Authored-By:` trailer naming the model you are.
+7. COMMIT ON YOUR BRANCH, THEN MERGE TO MAIN.
+   Everything above must have passed first.
+   - Check `git status` and account for every file. Anything you did not mean to
+     create does not go in.
+   - One commit on your branch. Write the message the way this repository's
+     `git log` already reads: a subject line naming the task, then what changed,
+     what you measured, and any decision a reader would otherwise have to
+     reverse-engineer. Not a file list. End with a `Co-Authored-By:` trailer
+     naming the model you are.
+   - Then merge, keeping the branch visible in the history:
+         git switch main
+         git merge --no-ff task-03-<short-slug>
+     If `main` moved while you worked, merge it into your branch first, re-run
+     step 5, and only then merge back. A merge that needs conflict resolution is
+     a merge that needs the tests run again.
+   - **Never push.** There is no remote, and whether to have one is still open.
+   - **Never merge a red branch.** If step 5 failed, leave the work on the branch,
+     say so, and stop. An unfinished task is reported as unfinished, not merged
+     and described as done. The branch is exactly what makes stopping safe.
 
 REPORT: what you changed, what you measured, what you deliberately did not do,
 and anything you found that the maintainer should know about.

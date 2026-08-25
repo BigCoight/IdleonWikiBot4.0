@@ -119,3 +119,22 @@ in this directory, so they never collide and never need renumbering.
     Worker findings moved to `state/findings.md`. They are measurements, not
     decisions, and they were making the decisions log a third longer than it
     needed to be.
+
+89. **Every task works on its own branch and merges to `main` when green.** The
+    maintainer, 2026-08-26. Added to the template as part of steps 4 and 7.
+
+    `main` has to stay releasable at every moment, because a capture taken from
+    it goes into an archive that cannot be regenerated. Before branching, three
+    finished tasks sat uncommitted at once, and a capture taken during Task 09's
+    port baked a half-ported export into the archive -- which then had to be
+    hand-removed from `index.json`, inside the one directory with no second copy.
+
+    The branch is also what makes *stopping* safe. Until now a worker that failed
+    its verification had nowhere to leave the work except the shared tree, so
+    "leave it and report" and "contaminate main" were the same action. Now they
+    are not, which is why the step says never to merge a red branch.
+
+    `--no-ff`, so a task stays visible as a unit in the history rather than
+    dissolving into a line of unrelated commits. No pushing: there is still no
+    remote.
+

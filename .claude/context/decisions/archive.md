@@ -288,3 +288,34 @@ in this directory, so they never collide and never need renumbering.
     153 files and added 375, so consecutive paks differ every time and none would
     be skipped as identical.
 
+88. **The label is data, not a filename. Store by hash; keep a hash-to-version
+    table.** The maintainer, 2026-08-26: *"we should have a table of its hash to
+    version number since that may change, the developer is inconsistent."*
+
+    Decision 27 already said `sha256` is the identity and the label is an
+    annotation. **The implementation did not honour it.** A capture goes to
+    `archive/<label>/`, so the label became a directory name -- which makes it
+    identity in practice. The consequences showed up the first time a label
+    needed changing:
+
+    - There is **no way to relabel a capture**. `--force` replaces *by label*
+      (`store/capture.py:146`), so re-running under a new name leaves two entries
+      for one bundle rather than renaming one.
+    - There is **no way to remove a capture** either. Undoing a mislabelled
+      capture on 2026-08-26 meant editing `index.json` by hand and deleting a
+      directory inside the one place with no second copy.
+
+    So: name stored files by short hash -- `bundles/25daf0ee63c5.js.gz`,
+    `paks/25daf0ee63c5.pak` -- and keep the label in a hand-maintained
+    `overrides/versions.toml` keyed by `sha256`, beside the Steam build id.
+    Relabelling then edits one line and touches no archived bytes, which is what
+    decision 27 always implied.
+
+    The table is also the record of the game's own inconsistency, which is why
+    the maintainer asked for it: `1.19` and `1.20` sit beside `2.28`, `2.32` and
+    `2.35` in the same archive, and the numbering ran forwards then restarted.
+    A hash never has that problem.
+
+    `archive` also needs `relabel` and `forget` commands, so neither operation is
+    a hand-edit again. Both fold into Task 16.
+
