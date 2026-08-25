@@ -1,11 +1,19 @@
 # Task 13 — Back-fill the 93 historical bundles
 
-**Status: ready, and time-sensitive in one direction only** — it will never be
-cheaper than now, and the bundles are on disk in `Downloads/`, which is not a
-place things are kept.
+**Status: CANCELLED 2026-08-25, decision 71.** The maintainer: *"All old bundles
+that before the current should not be archived. We should only archive from now
+on."*
 
-Spawned by Task 01. Decision 37 records the finding and says explicitly that this
-is its own task rather than a clause in that one.
+The four historical captures already in the archive -- 2.28, 2.32, 2.35 and 1.18
+-- **stay**. Nothing is deleted. Nothing more is added.
+
+This is declined rather than deferred, but it is not expensive to revisit:
+decision 70 makes the archive store bundles rather than pipeline output, so
+back-filling would become a copy-and-compress at 4.2 MB per version instead of 93
+full pipeline runs. The bundles remain on disk in the 3.0 tree.
+
+The rest of this brief is kept as the record of what was measured, and as the
+starting point if it is ever reopened.
 
 ## The finding
 

@@ -72,7 +72,7 @@ Both `sections/` and `exported/` are gitignored, with one exception:
 ## Reference data on disk
 
 - `C:/Users/AJZul/Desktop/IdleonWork/IdleonWikiBot3.0/` — the original bot
-- `C:/Users/AJZul/Downloads/IdleonWikiBot3.0-master/IdleonWikiBot3.0-master/` — a
+- `C:/Users/AJZul/Desktop/IdleonWork/IdleonWikiBot3.0-master/` — a
   fork someone maintained; also holds `codefiles/idleon*.txt`, prettified bundles
   going back to 1.04. These are the **only** source of historical versions, and
   they contain no asset manifest, so asset history cannot be reconstructed.

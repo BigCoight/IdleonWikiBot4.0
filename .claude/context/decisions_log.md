@@ -332,10 +332,15 @@ they were written first and are cited from Task 06.*
     repository holds the code that captures a version and reads one back; the
     captures live on disk and nowhere else.
 
-    **The reason is the maintainer's and is not recorded here.** It should be -- a decision
-    with no argument behind it is the kind that gets reopened at the next
-    inconvenience, which is what this file exists to stop. One line from the maintainer
-    completes it. What can be recorded is what the choice costs, measured rather
+    **The reason, given 2026-08-25:** *"I dont think it belongs to be committed
+    since the package generates all the data."* That is the argument the entry
+    was missing, and it holds -- the repository is the thing that makes captures,
+    so committing its output is committing a derived artefact.
+
+    It also has a consequence the decision did not anticipate. If the reason to
+    keep captures out of git is that they are generated, then what genuinely
+    deserves keeping is the *input* they are generated from -- the bundle. See
+    decision 71. What can be recorded is what the choice costs, measured rather
     than guessed:
 
     - The repository drops from 41.13 MiB packed to 300.79 KiB. All of that
@@ -842,4 +847,70 @@ it survives as `idleon1.18.txt` in the 3.0 fork's `codefiles/` (decision 53) --
 so re-capturing it is possible, just not done by this task. Recorded here so
 whoever next runs `logic-diff` on these two versions does not re-diagnose it
 as a bug in the move.
+
+69. **The 3.0 fork moves to `Desktop/IdleonWork/`, beside this project.** Settled
+    2026-08-25, closing the question Task 09 raised. It had been in `Downloads/`,
+    which is not a place things are kept, while being both the port source and
+    the denominator of the coverage number -- clear it and
+    `tools/port_coverage` cannot run at all.
+
+    No Python hardcodes the path: `survey` and the coverage report take it as an
+    argument. So this is a move plus the paths quoted in `tech_stack.md`,
+    `current_state.md` and the Task 09 brief, not a code change.
+
+70. **The archive stores the bundle, not what the bundle generates.** Settled
+    2026-08-25, following straight from decision 50's reasoning -- if captures
+    are kept out of git because the package generates them, then the thing worth
+    keeping is the *input*.
+
+    Measured, the input is also cheaper than its outputs. `N.js` is 23.5 MB and
+    gzips **5.5:1 to 4.2 MB**; the manifest, rules and data it generates are
+    7.8 MB raw per version. So a bundle is smaller than the artefacts it
+    produces, and it produces them -- the reverse is impossible.
+
+    What a capture holds from now on:
+
+    - `bundles/<label>.js.gz` -- 4.2 MB, regenerates the manifest, the rules and
+      the data whenever they are wanted
+    - `blobs/` -- images, kept because a bundle **cannot** regenerate them. They
+      need `default.pak`, which is 41 MB, does not compress, and is only ever
+      available for the currently installed build.
+
+    The derived JSON is dropped for new captures. `changelog` extracts from the
+    archived bundle when it needs artefacts that are not on disk.
+
+    **The four existing historical captures are grandfathered.** 2.28, 2.32, 2.35
+    and 1.18 came from codefiles and have no bundle archived, so they keep their
+    derived JSON -- it is all they have. The archive is therefore mixed by
+    design, which is exactly the case decision 36's "a capture records what it
+    lacks" was written for.
+
+71. **Only archive from here forward. The 93 historical bundles are not
+    back-filled, and Task 13 is cancelled.** The maintainer, 2026-08-25: *"All
+    old bundles that before the current should not be archived. We should only
+    archive from now on."*
+
+    The four captures already in the archive stay -- they cost about 30 MB, they
+    are already there, and 1.18 is the only thing 1.19 can currently be compared
+    against. Nothing is deleted; nothing more is added.
+
+    This closes decision 37's "possible and never cheaper than now" as
+    deliberately declined rather than deferred. The bundles remain on disk in the
+    3.0 tree if that is ever revisited, and decision 70 makes revisiting cheap --
+    it would be a copy-and-compress rather than 93 pipeline runs.
+
+72. **`NpcHeadRepo` keeps 3.0's rolled values as overrides; only NPCs added later
+    are rolled fresh.** The maintainer, 2026-08-25: *"make overwrites for the
+    ones that exist already, but all new ones should be randomly generated."*
+
+    This closes the question decision 4 left open. 3.0's `doMMM` and `doStarsign`
+    called `random.choice` on an unseeded global, once, only for NPCs with no
+    wiki page -- so the values were rolled once and are not reproducible from the
+    code. They survive in the 3.0 tree's exported `NpcHeadRepo.json`: **95 NPCs,
+    94 with a maiden name and star sign, 95 with a birth weight.**
+
+    Lifting that table into `overrides/` keeps every value the wiki already
+    shows, which reseeding would have changed. A new NPC has nothing to preserve,
+    so it gets a fresh assignment seeded from its name, stable thereafter, as
+    decision 4 describes.
 

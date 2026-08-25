@@ -294,7 +294,7 @@ measured the wrong one.**
 | Tree | Repositories | Era |
 | --- | ---: | --- |
 | `Desktop/IdleonWork/IdleonWikiBot3.0` -- the maintainer's own | 120 | 2.28, no World 6/7 |
-| `Downloads/IdleonWikiBot3.0-master/IdleonWikiBot3.0-master` -- the fork | 165 | current |
+| `IdleonWork/IdleonWikiBot3.0-master` -- the fork | 165 | current |
 
 The fork is a **strict superset by repository name** -- `set(own) - set(fork)` is
 empty -- and it is what `docs/still-to-port.md` was always generated from. Eight
