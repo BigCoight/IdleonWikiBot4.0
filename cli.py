@@ -51,6 +51,7 @@ from diff.logic import diff_logic_versions
 from diff.sections import diff_versions
 from export.run import export_all
 from export.validate import compare_repo, render
+from extract.manifest import read_manifest
 from extract.pak import PakError, load_pak
 from extract.runner import extract_bundle
 from extract.source import BUNDLE_PATH, GameNotFound, find_game, load_bundle
@@ -59,9 +60,14 @@ from logic.report import Decipherer
 from logic.residue import RESIDUE_FILE
 from repos.registry import all_repositories
 from repos.version import Version
-from store.archive import ARCHIVE_ROOT, Archive, LabelConflict
-from store.capture import CaptureError, ImageSource, capture, identify
-from store.report import build_changelog, write_markdown
+from store.archive import ARCHIVE_ROOT, Archive, LabelConflict, MissingArtefact
+from store.blobs import ImageCache
+from store.capture import CaptureError, GameInputs, capture, identify
+from store.entry import Artefact
+from store.images import NoPictures, export_version_images
+from store.rederive import CannotRederive, rederive_pair
+from store.release import ReleaseError, release
+from store.report import AT_THE_TIME, REDERIVED, build_changelog, write_markdown
 from store.update import CHANGELOG_ROOT, run_update
 
 SECTIONS_ROOT = Path(__file__).parent / "sections"
@@ -340,17 +346,99 @@ def command_update(args: argparse.Namespace) -> int:
 
 
 def command_archive_list(args: argparse.Namespace) -> int:
-    entries = Archive(args.archive_root).entries()
+    archive = Archive(args.archive_root)
+    entries = archive.entries()
     if not entries:
         print(f"Nothing captured yet in {args.archive_root}.")
         print("Capture what is already extracted:")
         print("    python -m cli archive capture --version 1.19")
         return 0
-    print(f"{'label':<8} {'bundle':<12}  {'steam':<10} {'captured':<19}  held")
+    print(
+        f"{'label':<8} {'bundle':<12}  {'steam':<10} {'captured':<19}  "
+        f"{'format':<6} {'inputs':<11} held"
+    )
     for entry in entries:
-        print(entry.summary())
+        print(entry.summary(archive.open(entry).inputs()))
     print()
     print(f"{len(entries)} capture(s), oldest first. Order is capture order.")
+    # The mixed shapes are the point of the column: a capture with no bundle
+    # cannot be re-derived, ever, and that is invisible from the counts alone.
+    without = [e.label for e in entries if not archive.has_bundle(e.sha256)]
+    if without:
+        print(
+            f"{len(without)} of them archived no bundle and can never be "
+            f"re-derived: {', '.join(without)}"
+        )
+    return 0
+
+
+def command_archive_relabel(args: argparse.Namespace) -> int:
+    archive = Archive(args.archive_root)
+    try:
+        short = archive.relabel(args.old, args.new)
+    except (KeyError, LabelConflict) as error:
+        print(f"error: {error}", file=sys.stderr)
+        return 2
+    print(f"{args.old} -> {args.new}  ({short})")
+    print(f"One line changed in {archive.versions.path}. No archived byte moved.")
+    return 0
+
+
+def command_archive_forget(args: argparse.Namespace) -> int:
+    archive = Archive(args.archive_root)
+    try:
+        result = archive.forget(args.label, inputs=args.inputs)
+    except KeyError as error:
+        print(f"error: {error}", file=sys.stderr)
+        return 2
+    print(result.render())
+    return 0
+
+
+def command_images(args: argparse.Namespace) -> int:
+    """Write one version's art out under names a person can read."""
+    archive = Archive(args.archive_root)
+    try:
+        version = archive.by_label(args.version)
+    except KeyError as error:
+        print(f"error: {error}", file=sys.stderr)
+        return 2
+
+    pak = manifest = None
+    if args.pak is not None or args.bundle is not None:
+        try:
+            source = load_bundle(args.bundle, None)
+            pak = load_pak(path=args.pak)
+        except (GameNotFound, PakError) as error:
+            print(f"error: {error}", file=sys.stderr)
+            return 2
+        manifest = read_manifest(source.data)
+
+    try:
+        result = export_version_images(
+            archive,
+            version.entry,
+            version.read(Artefact.ASSETS),
+            version.asset_names(),
+            args.exported_root / args.version,
+            ImageCache(),
+            pak=pak,
+            manifest=manifest,
+        )
+    except (MissingArtefact, NoPictures, ValueError) as error:
+        print(f"error: {error}", file=sys.stderr)
+        return 2
+    print(result.render())
+    return 0
+
+
+def command_release(args: argparse.Namespace) -> int:
+    try:
+        result = release(commit=not args.no_commit)
+    except ReleaseError as error:
+        print(f"error: {error}", file=sys.stderr)
+        return 2
+    print(result.render())
     return 0
 
 
@@ -379,8 +467,7 @@ def command_archive_capture(args: argparse.Namespace) -> int:
             version=args.version,
             sections_root=args.sections_root,
             exported_root=args.exported_root,
-            images=_image_source(args),
-            force=args.force,
+            inputs=_game_inputs(args),
         )
     except (CaptureError, LabelConflict, GameNotFound, PakError) as error:
         print(f"error: {error}", file=sys.stderr)
@@ -389,24 +476,25 @@ def command_archive_capture(args: argparse.Namespace) -> int:
     return 0
 
 
-def _image_source(args: argparse.Namespace) -> ImageSource | None:
-    """The bundle and pak a back-filled capture stores its images from.
+def _game_inputs(args: argparse.Namespace) -> GameInputs | None:
+    """The game's own files, for a capture to archive alongside its artefacts.
 
-    Opt-in, and off by default. Reaching into the Steam install while archiving
-    an old version would be reading one build's art into another's capture, and
-    although the hash cross-check catches that, it catches it by aborting a
-    capture that had every right to succeed without images.
+    Opt-in when back-filling an old version, because reaching into the Steam
+    install to archive a 2021 build would file the installed bundle under that
+    build's identity. `capture` checks the hash and refuses, but refusing is a
+    worse outcome than not offering: a capture of an old version has every right
+    to succeed without inputs, and 2.28's never existed to archive.
 
-    Both files are needed: the asset manifest lives in the bundle and is what
-    says where in the pak each image starts, so the pak alone says nothing.
+    `update` is the other way round and takes no flag at all. It is reading the
+    installed build, so the inputs it has in hand are by definition that build's.
 
     Raises:
-        GameNotFound, PakError: If either cannot be read.
+        GameNotFound, PakError: If either file was asked for and cannot be read.
     """
-    if not args.images:
+    if not args.inputs:
         return None
     bundle = load_bundle(args.bundle, None)
-    return ImageSource(bundle.data, load_pak(path=args.pak))
+    return GameInputs(bundle=bundle.data, pak=load_pak(path=args.pak))
 
 
 def command_changelog(args: argparse.Namespace) -> int:
@@ -417,7 +505,18 @@ def command_changelog(args: argparse.Namespace) -> int:
         print(f"error: {error}", file=sys.stderr)
         return 2
 
-    changelog = build_changelog(old, new, limit=args.limit)
+    mode = AT_THE_TIME
+    if args.rederive:
+        try:
+            old, new = rederive_pair(
+                archive, (old, new), progress=lambda step: print(f"  {step} ...")
+            )
+        except CannotRederive as error:
+            print(f"error: {error}", file=sys.stderr)
+            return 2
+        mode = REDERIVED
+
+    changelog = build_changelog(old, new, limit=args.limit, mode=mode)
     print(changelog.render())
     if args.markdown is not None:
         print(f"written to {write_markdown(changelog, args.markdown)}")
@@ -765,22 +864,24 @@ def _add_archive_commands(subcommands: argparse._SubParsersAction[Any]) -> None:
         help="What to call it in the archive. Defaults to the version.",
     )
     grab.add_argument(
-        "--images",
+        "--inputs",
         action="store_true",
-        help="Also store this version's images in the blob store. Reads the "
-        "Steam install unless --bundle and --pak say otherwise, and refuses if "
-        "they turn out to belong to a different build.",
+        help="Also archive this version's N.js and default.pak. Reads the Steam "
+        "install unless --bundle and --pak say otherwise, and refuses if they "
+        "turn out to belong to a different build. `update` does this without "
+        "asking; here it is opt-in, because the installed files usually belong "
+        "to a different build from the one being back-filled.",
     )
     grab.add_argument(
         "--bundle",
         type=Path,
-        help="That version's N.js, for --images. The bundle holds the offsets "
+        help="That version's N.js, for --inputs. The bundle holds the offsets "
         "into the pak, so the pak alone is not enough.",
     )
     grab.add_argument(
         "--pak",
         type=Path,
-        help="That version's default.pak, for --images.",
+        help="That version's default.pak, for --inputs.",
     )
     grab.add_argument(
         "--force",
@@ -791,6 +892,30 @@ def _add_archive_commands(subcommands: argparse._SubParsersAction[Any]) -> None:
     _add_archive_root(grab)
     _add_common(grab)
     grab.set_defaults(handler=command_archive_capture)
+
+    rename = inner.add_parser(
+        "relabel",
+        help="Rename a capture. Touches no archived byte -- the label is data.",
+    )
+    rename.add_argument("old", help="What it is called now.")
+    rename.add_argument("new", help="What it should be called.")
+    _add_archive_root(rename)
+    rename.set_defaults(handler=command_archive_relabel)
+
+    drop = inner.add_parser(
+        "forget",
+        help="Remove a capture from the register, without a hand-edit.",
+    )
+    drop.add_argument("label", help="Which capture.")
+    drop.add_argument(
+        "--inputs",
+        action="store_true",
+        help="Also delete the archived N.js and default.pak. Irreversible: "
+        "Steam overwrites the bundle in place, so nothing can fetch them again. "
+        "Without this they are left in place and their paths printed.",
+    )
+    _add_archive_root(drop)
+    drop.set_defaults(handler=command_archive_forget)
 
     changelog = subcommands.add_parser(
         "changelog",
@@ -814,10 +939,49 @@ def _add_archive_commands(subcommands: argparse._SubParsersAction[Any]) -> None:
         "`update` always writes one.",
     )
     changelog.add_argument(
+        "--rederive",
+        action="store_true",
+        help="Rebuild both captures' artefacts from their archived bundles with "
+        "today's code, so the report answers 'what changed in the game' rather "
+        "than 'what changed between these builds as we saw them'. Needs a bundle "
+        "on both sides. Never automatic: a report that silently changes what it "
+        "means is how a patch came to look like it changed 272 cards.",
+    )
+    changelog.add_argument(
         "--strict", action="store_true", help="Exit non-zero when anything changed."
     )
     _add_archive_root(changelog)
     changelog.set_defaults(handler=command_changelog)
+
+    images = subcommands.add_parser(
+        "images",
+        help="Write a captured version's art out under readable names.",
+    )
+    images.add_argument("--version", required=True, help="A captured label.")
+    images.add_argument(
+        "--bundle",
+        type=Path,
+        help="An explicit N.js, when exporting from a pak that is not archived.",
+    )
+    images.add_argument(
+        "--pak",
+        type=Path,
+        help="An explicit default.pak, taking priority over the archived one.",
+    )
+    images.add_argument("--exported-root", type=Path, default=EXPORTED_ROOT)
+    _add_archive_root(images)
+    images.set_defaults(handler=command_images)
+
+    versions = subcommands.add_parser(
+        "release",
+        help="Assign the next version number from the fragments in changes/.",
+    )
+    versions.add_argument(
+        "--no-commit",
+        action="store_true",
+        help="Write the files but do not commit, and do not require a clean tree.",
+    )
+    versions.set_defaults(handler=command_release)
 
 
 def main(argv: list[str] | None = None) -> int:

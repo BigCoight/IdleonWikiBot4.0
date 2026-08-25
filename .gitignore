@@ -15,13 +15,20 @@ codefiles/
 sections/
 exported/
 
+# Derived, and freely deletable. `cache/blobs/` holds unpacked pictures and
+# `cache/rederived/` holds an old capture rebuilt from its archived bundle.
+# Deliberately outside `archive/`: putting regenerable bytes into the one
+# directory with no second copy is what decision 50 avoided.
+cache/
+
 # The version archive is local (decision 50). It is NOT regenerable in the way
 # the two above are -- Steam overwrites the bundle in place and an old build
-# cannot be fetched again, so a capture is the only copy of that version there
-# will ever be, and `archive/blobs/` is the only copy of art a patch has since
-# redrawn. Everything else in this repository can be rebuilt from the game;
-# `archive/` cannot be rebuilt from anything. Back it up somewhere off this
-# machine, because git is no longer doing it.
+# cannot be fetched again, so `archive/bundles/` and `archive/paks/` are the only
+# copies of the game's own files there will ever be. `archive/blobs/` is frozen
+# and is still the only copy of 76 of 1.19's pictures, whose pak was overwritten
+# before Task 16 landed. Everything else in this repository can be rebuilt from
+# the game; `archive/` cannot be rebuilt from anything. Back it up somewhere off
+# this machine, because git is no longer doing it.
 archive/
 
 # `docs/changelog/` is deliberately absent from this file. It is written by

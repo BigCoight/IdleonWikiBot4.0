@@ -28,12 +28,14 @@ DATA = {"Cat/Repo": {"k": {"field": 1}}}
 @pytest.fixture
 def running_server(tmp_path: Path) -> Iterator[str]:
     archive = Archive(tmp_path / "archive")
-    directory = archive.directory("1.19")
+    directory = archive.root / "1.19"
     directory.mkdir(parents=True)
     (directory / Artefact.MANIFEST.filename).write_text(json.dumps(MANIFEST), encoding="utf-8")
     (directory / Artefact.RULES.filename).write_text(json.dumps(RULES), encoding="utf-8")
     (directory / Artefact.DATA.filename).write_text(json.dumps(DATA), encoding="utf-8")
-    archive.record(VersionEntry(label="1.19", sha256="aa", captured="2026-08-25 00:00:00"))
+    archive.record(VersionEntry(
+        sha256="aa", captured="2026-08-25 00:00:00", directory="1.19", label="1.19"
+    ))
 
     server = ArchiveServer(("127.0.0.1", 0), Handler, archive)
     thread = threading.Thread(target=server.serve_forever, daemon=True)

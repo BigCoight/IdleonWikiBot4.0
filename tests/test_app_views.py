@@ -11,6 +11,7 @@ import pytest
 
 from app import views
 from store.archive import Archive, MissingArtefact
+from store.blobs import ImageCache
 from store.entry import Artefact, VersionEntry
 
 # ----------------------------------------------------------------------
@@ -27,7 +28,7 @@ def seed(
     data: dict[str, Any] | None = None,
 ) -> Archive:
     archive = Archive(tmp_path / "archive")
-    directory = archive.directory(label)
+    directory = archive.root / label
     directory.mkdir(parents=True, exist_ok=True)
     written = {
         Artefact.MANIFEST: manifest,
@@ -40,6 +41,7 @@ def seed(
             (directory / artefact.filename).write_text(json.dumps(payload), encoding="utf-8")
     archive.record(
         VersionEntry(
+            directory=label,
             label=label,
             sha256=f"{label}-hash",
             captured="2026-08-25 00:00:00",
@@ -205,7 +207,15 @@ def test_changelog_context_reports_no_asset_diff_when_one_side_lacks_it(
     assert context.asset_previews == []
 
 
-PNG_BYTES = b"\x89PNG\r\n\x1a\n" + b"\x00" * 8
+#: A real 1x1 PNG, header and IHDR both. A signature followed by padding used
+#: to be enough here, which is exactly the check that let 16,232 unopenable
+#: files pass -- so the fixture is a file that actually decodes.
+PNG_BYTES = (
+    b"\x89PNG\r\n\x1a\n"
+    b"\x00\x00\x00\rIHDR"
+    b"\x00\x00\x00\x01\x00\x00\x00\x01\x08\x06\x00\x00\x00"
+    b"\x1f\x15\xc4\x89"
+)
 
 
 def test_a_real_png_blob_is_reported_viewable(tmp_path: Path) -> None:
@@ -214,11 +224,28 @@ def test_a_real_png_blob_is_reported_viewable(tmp_path: Path) -> None:
     assert views._viewable(archive, "aa11", ".png") is True
 
 
-def test_a_gzip_stream_under_a_png_name_is_not_viewable(tmp_path: Path) -> None:
-    # decision 66: every stored blob today is exactly this, until Task 14 lands.
+def test_a_gzipped_png_is_viewable_because_it_is_unpacked_first(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    # Every blob in the frozen store is this shape -- the pak keeps its contents
+    # compressed and `Pak.read` returned what was stored, so all 16,232 are gzip
+    # streams under a `.png` name (decision 66). Before the unpack every one of
+    # them was reported unviewable, which is why no preview ever rendered.
+    monkeypatch.setattr(views, "image_cache", lambda: ImageCache(tmp_path / "cache"))
     archive = Archive(tmp_path / "archive")
-    archive.blobs.add("bb22", ".png", gzip.compress(b"not actually decoded here"))
-    assert views._viewable(archive, "bb22", ".png") is False
+    archive.blobs.add("bb22", ".png", gzip.compress(PNG_BYTES))
+    assert views._viewable(archive, "bb22", ".png") is True
+
+
+def test_a_blob_that_is_not_an_image_at_all_is_not_viewable(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    # Unpacking is not the same as trusting: a stream that decompresses to
+    # something that is not a PNG is still refused rather than served.
+    monkeypatch.setattr(views, "image_cache", lambda: ImageCache(tmp_path / "cache"))
+    archive = Archive(tmp_path / "archive")
+    archive.blobs.add("cc44", ".png", gzip.compress(b"not a picture"))
+    assert views._viewable(archive, "cc44", ".png") is False
 
 
 def test_a_missing_blob_is_not_viewable_and_does_not_raise(tmp_path: Path) -> None:

@@ -3,6 +3,20 @@
 Not a data function, so it is not one of the section pass's candidates -- but it
 is a table the game ships, and treating it as a section means it appears in the
 manifest and in the patch-day diff like everything else.
+
+**Each image carries two hashes** (decision 91). ``hash`` is the hash of the bytes
+as the pak stores them, which is the identity and is what every archived manifest
+and every blob filename already keys on. ``imageHash`` is the hash of the picture
+those bytes decompress to. Neither answers on its own the question a reader
+actually has: the packed hash moves when the file is merely recompressed at a
+different setting, and the image hash cannot tell a repack from an untouched
+file. Together they say whether the *file* changed or the *picture* changed.
+
+Measured on the one patch that can be checked either way, 1.19 to 1.20: 101
+packed hashes moved and **all 101 were genuine redraws** -- no recompression
+happened. So the distinction has cost nothing and caught nothing yet; it exists
+because the day it does catch something, a report without it says the game
+redrew art it did not touch.
 """
 
 from __future__ import annotations
@@ -12,6 +26,7 @@ import json
 from pathlib import Path
 
 from extract.errors import ExtractionError
+from extract.images import NotAnImage, unpack
 from extract.manifest import Asset, read_manifest
 from extract.pak import Pak
 from extract.report import SectionResult
@@ -63,7 +78,7 @@ def asset_pass(
             # a size can stay identical across a redraw, and usually does for the
             # small UI icons. Truncated because it only ever gets compared with
             # another one of these, never used as a security claim.
-            **({"hash": _digest(asset, pak)} if pak is not None else {}),
+            **(_digests(asset, pak) if pak is not None else {}),
             **({"pathGroup": list(asset.path_group)} if asset.path_group else {}),
         }
         for asset in assets
@@ -75,15 +90,34 @@ def asset_pass(
     return [result]
 
 
-def _digest(asset: Asset, pak: Pak) -> str | None:
-    """A content hash for one asset, or ``None`` if it is not in the blob.
+def _digests(asset: Asset, pak: Pak) -> dict[str, str | None]:
+    """The packed hash, and the picture's hash where there is a picture.
 
     Loose files -- the audio, which ships beside the blob rather than inside it
     -- have nothing to hash here, so they compare on size alone.
+
+    ``imageHash`` is written only for assets that are actually stored compressed.
+    Writing it equal to ``hash`` for the rest would look like a checked fact and
+    be a restatement of the same one, which decision 22 is precisely about.
     """
     if asset.position is None:
-        return None
+        return {"hash": None}
     try:
-        return hashlib.sha256(pak.read(asset)).hexdigest()[:DIGEST_LENGTH]
+        packed = pak.read(asset)
     except ExtractionError:
-        return None
+        return {"hash": None}
+    digests: dict[str, str | None] = {"hash": _sha(packed)}
+    try:
+        picture = unpack(packed)
+    except NotAnImage:
+        # A stream that will not decompress is a fact about the pak worth
+        # surviving: the packed hash still identifies the file, and the asset
+        # diff falls back to it, so one bad member does not lose the other 17,439.
+        return digests
+    if picture is not packed:
+        digests["imageHash"] = _sha(picture)
+    return digests
+
+
+def _sha(data: bytes) -> str:
+    return hashlib.sha256(data).hexdigest()[:DIGEST_LENGTH]
