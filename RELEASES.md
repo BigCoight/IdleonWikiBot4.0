@@ -33,6 +33,18 @@ the new, and compare the keys.
 
 ---
 
+## 4.1.0 — 2026-08-26
+
+- **The archive keeps the game's own inputs.** Every capture now stores
+- **The label is data.** It moved out of `archive/` into `overrides/versions.toml`,
+- **Archived images open.** Every one of the 16,646 stored blobs was a gzip
+- **`python -m cli images --version <n>` writes the art under readable names** --
+- **Assets carry two hashes.** `hash` covers the bytes the pak stores, `imageHash`
+- **`changelog --rederive` rebuilds both captures from their archived bundles**
+- **`python -m cli release` assigns version numbers** from the fragments in
+- Per-patch blob churn measured for the first time (decision 30 asked for it at
+- 552 tests, up from 510; `ruff` and `mypy --strict` clean over 310 files.
+
 ## 4.0.0 — 2026-08-26
 
 The rewrite, as it stands at the point versioning begins. Everything below
