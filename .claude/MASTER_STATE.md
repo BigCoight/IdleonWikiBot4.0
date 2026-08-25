@@ -23,7 +23,7 @@ the 61 repositories**, 17,936 of which are `AssetRepo`. The old figure predates
 several repositories and its definition is not recorded, so it is dropped rather
 than adjusted -- guessing which subset it meant would be inventing a number.
 
-**This job is three things AJ asked for in one message:**
+**This job is three things the maintainer asked for in one message:**
 
 1. Restructure and refactor for readability — split long functions and modules.
 2. A way to store the split JSONs per version, so one command fetches the latest
@@ -65,7 +65,7 @@ Effort: S under an hour, M a session, L more than one session.
 
 **Order matters.** 01 defines the storage the others build on; 02 and 03 would be
 redone if attempted first. 04 is independent and can run in parallel. 05 produces
-the renderer 07 serves. 07 is the app AJ asked for on 2026-08-24.
+the renderer 07 serves. 07 is the app the maintainer asked for on 2026-08-24.
 
 **Ordering hazard (resolved for 06).**
 
@@ -94,7 +94,7 @@ the review was right about all three.
    refusing two pictures under one hash, and the round trip with `sections/` and
    `exported/` deleted.
 2. **Git repository: created.** One commit on `main`, no remote, nothing pushed.
-   Not the two of decision 35 — AJ decided mid-task that the archive is local
+   Not the two of decision 35 — the maintainer decided mid-task that the archive is local
    (decision 50), which supersedes the storage half of 25, 34's first clause and
    35 entirely. The archive commit was made, then dropped and its objects pruned;
    the repository is 300.79 KiB.
@@ -122,11 +122,11 @@ makes it a separate task rather than a clause in this one.
 Task 09's triage is **done**; porting has not started. The numbers this section
 carried until 2026-08-25 were measured against the wrong tree and are replaced.
 
-**There are two 3.0 trees on disk.** `Desktop/IdleonWork/IdleonWikiBot3.0` is AJ's
+**There are two 3.0 trees on disk.** `Desktop/IdleonWork/IdleonWikiBot3.0` is the maintainer's
 own, 120 repositories, stopped at the 2.28 era. `Downloads/IdleonWikiBot3.0-master/
 IdleonWikiBot3.0-master` is the fork, 165 repositories, current, and a **strict
 superset** -- `set(own) - set(fork)` is empty. `docs/still-to-port.md` was always
-generated from the fork; the earlier gap analysis used AJ's tree. Decision 53 makes
+generated from the fork; the earlier gap analysis used the maintainer's tree. Decision 53 makes
 the fork the source and the denominator.
 
 | | Count |
@@ -167,7 +167,7 @@ exists and that reads a section the source repository read, or
 **The fork is a superset by repository, not by field.** Measured across the 145
 models both trees share, exactly one is poorer in the fork: `NpcHead`, which lost
 `birthWeight`, `starSign` and `mothersMaidenName` -- the three fields decision 4
-keeps by name. `NpcHeadRepo` must be ported from AJ's own tree, and the tracker
+keeps by name. `NpcHeadRepo` must be ported from the local 3.0 tree, and the tracker
 says so on the row.
 
 ### Residue sweep, 2026-08-25
@@ -277,17 +277,17 @@ clearly marked heading rather than claiming a number.
   `port_coverage.render` (76 lines, 7 branches). Task 08 may disagree; the
   measurement is here so it does not have to re-take it.
 
-**The following are no longer out of scope.** AJ put them on the board on
+**The following are no longer out of scope.** the maintainer put them on the board on
 2026-08-25:
 
 - The unported repositories — **Task 09**, and there are far more than 39.
 - 325 unidentified asset families, 24 unknown ragged indices, ~~`scenes.mbs`~~
   (done, 318 files named) and the three suspected fork off-by-ones (deferred by
-  AJ, still open) — **Task 10**.
+  the maintainer, still open) — **Task 10**.
 
-## Questions outstanding for AJ
+## Questions outstanding
 
-**None blocking.** The nine questions that blocked Tasks 01 and 05 were put to AJ
+**None blocking.** The nine questions that blocked Tasks 01 and 05 were put to the maintainer
 on 2026-08-24 and all nine were answered, along with a tenth that surfaced while
 checking them, and six more during Task 01's implementation. They are recorded
 with their reasoning as decisions 25–37 and 50 in `context/decisions_log.md` and
@@ -300,13 +300,13 @@ Still open, and none of them blocking **except the first, which is**.
   working tree against three commits in `git log`, and one of those three is a
   documentation fix. `archive/` is gitignored by decision 50 and has no second
   copy, so right now the working tree is the only copy of three tasks' work and a
-  bad `git checkout` would take all of it. Nothing has been committed on AJ's
+  bad `git checkout` would take all of it. Nothing has been committed on the maintainer's
   behalf. One commit per task, in landing order, would fix it.
 
 
-- **Why is the archive local?** Decision 50 records what AJ chose on 2026-08-24
+- **Why is the archive local?** Decision 50 records what the maintainer chose on 2026-08-24
   and what it costs, but not the reason, and the reasoning is the half of a
-  decision that stops it being reopened. One line from AJ completes it.
+  decision that stops it being reopened. One line from the maintainer completes it.
 - **Where does `archive/` get backed up?** It is now the only thing in the
   project with no second copy anywhere. `sections/` and `exported/` are
   gitignored too but rebuild from the installed game with two commands; a
@@ -320,7 +320,7 @@ Still open, and none of them blocking **except the first, which is**.
   Possible, never cheaper than now, and its own task (decision 37).
 - **Task 05: anything beyond the changelog** — browsing assets, searching rules?
   Ask before adding.
-- **The three off-by-ones are deferred, not answered.** AJ on 2026-08-25: "leave
+- **The three off-by-ones are deferred, not answered.** the maintainer on 2026-08-25: "leave
   them for now, lets come back to it". `Spelunky[34] = SmokeMeat_Multi`,
   `Spelunky[37] = CharismaBonus`, `HolesInfo[52] = MeasurementBonusTOTAL` keep
   their bindings meanwhile. One conversation, not a task.
@@ -333,7 +333,7 @@ Still open, and none of them blocking **except the first, which is**.
   the denominator of the coverage number, and `Downloads/` is not a place things
   are kept. If it is cleared, `tools/port_coverage` cannot run and the only record
   of what is left to port is the last rendered `docs/still-to-port.md`. Moving it
-  beside `IdleonWikiBot3.0` would settle it. Related: AJ's own tree is 45
+  beside `IdleonWikiBot3.0` would settle it. Related: the local 3.0 tree is 45
   repositories behind the fork — is it still wanted for anything besides
   `NpcHead`'s three fields?
 - **`NpcHeadRepo`'s random MMM / starsign assignment** (Task 09, not blocking
@@ -433,10 +433,10 @@ Follow these steps in order.
    the game's data are wrong.
 
 2. ASK CLARIFYING QUESTIONS BEFORE WRITING CODE.
-   AJ guides architecture personally and expects a question round and sign-off
-   before implementation. Your task brief lists open questions; ask those, plus
+   Architecture is guided personally by the maintainer, who expects a question
+   round and sign-off before implementation. Your task brief lists open questions; ask those, plus
    anything you find that the brief did not anticipate. Do not pick a default and
-   proceed on a decision that is genuinely AJ's.
+   proceed on a decision that is genuinely the maintainer's.
    If the brief has no open questions and nothing new arises, say so and continue.
 
 3. UPDATE THE DOCS WITH THE ANSWERS.
@@ -462,12 +462,12 @@ Follow these steps in order.
 
 6. UPDATE .claude/MASTER_STATE.md:
    - mark your task done, or record precisely where you stopped and why
-   - move any new questions into "Questions outstanding for AJ"
+   - move any new questions into "Questions outstanding"
    - add anything you discovered to .claude/context/current_state.md, with
      measurements rather than impressions
 
 REPORT: what you changed, what you measured, what you deliberately did not do,
-and anything you found that AJ should know about.
+and anything you found that the maintainer should know about.
 ```
 
 ## Working agreements

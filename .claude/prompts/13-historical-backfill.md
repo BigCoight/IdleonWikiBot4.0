@@ -48,10 +48,10 @@ Follow these steps in order.
    the game's data are wrong.
 
 2. ASK CLARIFYING QUESTIONS BEFORE WRITING CODE.
-   AJ guides architecture personally and expects a question round and sign-off
-   before implementation. Your task brief lists open questions; ask those, plus
+   Architecture is guided personally by the maintainer, who expects a question
+   round and sign-off before implementation. Your task brief lists open questions; ask those, plus
    anything you find that the brief did not anticipate. Do not pick a default and
-   proceed on a decision that is genuinely AJ's.
+   proceed on a decision that is genuinely the maintainer's.
    If the brief has no open questions and nothing new arises, say so and continue.
 
 3. UPDATE THE DOCS WITH THE ANSWERS.
@@ -80,10 +80,10 @@ Follow these steps in order.
 
 6. UPDATE .claude/MASTER_STATE.md:
    - mark your task done, or record precisely where you stopped and why
-   - move any new questions into "Questions outstanding for AJ"
+   - move any new questions into "Questions outstanding"
    - add anything you discovered to .claude/context/current_state.md, with
      measurements rather than impressions
 
 REPORT: what you changed, what you measured, what you deliberately did not do,
-and anything you found that AJ should know about.
+and anything you found that the maintainer should know about.
 ```

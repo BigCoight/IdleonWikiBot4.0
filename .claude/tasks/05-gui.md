@@ -1,6 +1,8 @@
 # Task 05 — The changelog document
 
-**Status: ready.** Task 01 landed 2026-08-25, so this is unblocked. Re-scoped on 2026-08-24. This was "a GUI", then
+**Status: ready.** Task 01 landed 2026-08-25, so this is unblocked.
+
+Re-scoped on 2026-08-24. This was "a GUI", then
 "an HTML page instead of a GUI", and is now the **renderer and the standalone
 document**. The browser-facing part moved to [Task 07](07-local-app.md), which
 serves what this produces. See decisions 28, 31, 42 and 44.
@@ -13,7 +15,7 @@ changelog view also calls.
 
 ## The seam that matters
 
-AJ, on the app absorbing this page: *"we will need to write it to the wiki at some
+The maintainer, on the app absorbing this page: *"we will need to write it to the wiki at some
 point so keep that point open."*
 
 That is decision 44 and it is the whole architectural content of this task. **The

@@ -8,7 +8,7 @@
 | **Effort** | **M** (S under an hour, M a session, L more than one session) |
 | **Status** | **Ready.** Decisions 60–64 settle all four forks. Follows Task 06, which built `logic/simplify.py` and the golden-corpus method this task reuses unchanged. |
 
-**Why this model.** Every transform here is provable and the risky ones were removed by AJ's answers: general bracket stripping is out (decision 60), `engine-cast` is out (61), inline conditionals are out (62). What remains is nine mechanical rewrites onto a pass that already exists, with a verification method Task 06 has already proved out. The three genuine traps — prefix-matching an augmented assignment, non-commuting `-` and `/`, and `.indexOf(y) == 0` meaning different things for strings and arrays — are each named in the brief with the negative test that catches them. That is a task Sonnet holds well; Opus would be paying for judgement the answers already removed.
+**Why this model.** Every transform here is provable and the risky ones were removed by the maintainer's answers: general bracket stripping is out (decision 60), `engine-cast` is out (61), inline conditionals are out (62). What remains is nine mechanical rewrites onto a pass that already exists, with a verification method Task 06 has already proved out. The three genuine traps — prefix-matching an augmented assignment, non-commuting `-` and `/`, and `.indexOf(y) == 0` meaning different things for strings and arrays — are each named in the brief with the negative test that catches them. That is a task Sonnet holds well; Opus would be paying for judgement the answers already removed.
 
 **Why this effort.** A session. Nine transform families over roughly 1,200 sites, but they are small and independent, and `logic/simplify.py` is already the right home. The golden-corpus review is the slow part, and Task 06 left the baseline in place.
 
@@ -38,10 +38,10 @@ Follow these steps in order.
    the game's data are wrong.
 
 2. ASK CLARIFYING QUESTIONS BEFORE WRITING CODE.
-   AJ guides architecture personally and expects a question round and sign-off
-   before implementation. Your task brief lists open questions; ask those, plus
+   Architecture is guided personally by the maintainer, who expects a question
+   round and sign-off before implementation. Your task brief lists open questions; ask those, plus
    anything you find that the brief did not anticipate. Do not pick a default and
-   proceed on a decision that is genuinely AJ's.
+   proceed on a decision that is genuinely the maintainer's.
    If the brief has no open questions and nothing new arises, say so and continue.
 
 3. UPDATE THE DOCS WITH THE ANSWERS.
@@ -70,10 +70,10 @@ Follow these steps in order.
 
 6. UPDATE .claude/MASTER_STATE.md:
    - mark your task done, or record precisely where you stopped and why
-   - move any new questions into "Questions outstanding for AJ"
+   - move any new questions into "Questions outstanding"
    - add anything you discovered to .claude/context/current_state.md, with
      measurements rather than impressions
 
 REPORT: what you changed, what you measured, what you deliberately did not do,
-and anything you found that AJ should know about.
+and anything you found that the maintainer should know about.
 ```

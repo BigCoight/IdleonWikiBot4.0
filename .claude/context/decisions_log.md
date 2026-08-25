@@ -1,6 +1,6 @@
 # Decisions log
 
-Decisions AJ made, with the reasoning, so they are not relitigated. Newest last.
+Decisions the maintainer made, with the reasoning, so they are not relitigated. Newest last.
 
 ## Project shape
 
@@ -18,7 +18,7 @@ Decisions AJ made, with the reasoning, so they are not relitigated. Newest last.
    ourselves is fine.
 8. **One module per concept, snake_case filenames.**
 9. **Placeholders**: ignored in dict JSONs, kept in list JSONs.
-10. **Detailed docs**, and maintainability by others after AJ stops: "Hopefully
+10. **Detailed docs**, and maintainability by others after the current maintainer stops: "Hopefully
     others can maintain it after I am no longer maintaining it."
 
 ## Technical
@@ -52,7 +52,7 @@ Decisions AJ made, with the reasoning, so they are not relitigated. Newest last.
 22. **Minified names are not names.** Calling entry 35 of Spelunky "N" is worse
     than admitting it is unidentified, because it looks like an answer. Filtering
     took verified indices from a false 465 to a real 145.
-23. **`save.` prefix on player-state reads** (AJ: "a prefix like save or
+23. **`save.` prefix on player-state reads** (the maintainer: "a prefix like save or
     something"). Also fixes a latent bug where `Research` — both a save attribute
     and a shipped table — could be labelled with the wrong meaning.
 24. **Size coincidence is not evidence.** 127 asset families match some
@@ -214,7 +214,7 @@ is called, how it is written, and what was found while writing it.
 
 ## Logic simplification and the app
 
-Settled 2026-08-24, after the survey recorded in `current_state.md`. AJ: *"some
+Settled 2026-08-24, after the survey recorded in `current_state.md`. The maintainer: *"some
 lines are still engine garbage"* and *"the first math in some of the files is a
 bunch of intermediate maths to get a final value. It's not much easier than the
 original right now."*
@@ -239,7 +239,7 @@ original right now."*
 40. **The logic diff normalises both sides rather than the reformat being staged
     behind a capture.** Reformatting 467 rules would otherwise report almost
     everything as changed, which is the failure this project has already been
-    bitten by — 510 of 994 rules once "changed" and 13 really had. AJ chose the
+    bitten by — 510 of 994 rules once "changed" and 13 really had. The maintainer chose the
     durable fix over the one-off: the diff compares canonicalised forms, so
     formatting can never again masquerade as a game change. This lands in
     `logic/diff.py`, which Task 03 moves, so the two must be sequenced.
@@ -260,7 +260,7 @@ original right now."*
     asset browser. The rule browser is the one that pays for itself twice, because
     it is how the residue from decision 41 gets looked at.
 44. **The app absorbs the changelog page, but the changelog stays renderable as a
-    standalone document.** AJ: *"we will need to write it to the wiki at some
+    standalone document.** the maintainer: *"we will need to write it to the wiki at some
     point so keep that point open."* So the renderer is a function that produces a
     document, and both the app view and the file on disk call it. Nothing about
     the changelog may assume a server is running, or the wiki export will have to
@@ -297,7 +297,7 @@ code lives and *how* it stores what it finds.
     list from the rewriter (cleanest model, largest blast radius on every caller of
     a stable contract).
 47. **The comma-expression-as-condition corruption is fixed as part of this task,
-    not left as residue.** AJ's quoted rule renders `if e = save.DNSM` then a
+    not left as residue.** the maintainer's quoted rule renders `if e = save.DNSM` then a
     newline then `!hasOwnProperty(…)`: a sequence (comma) expression used as an
     `if`/`for` condition, which `_n_sequence_expression` splits with newlines and
     so breaks the head. It is a pre-existing rewriter bug rather than one of the
@@ -305,7 +305,7 @@ code lives and *how* it stores what it finds.
     it stands, and the fix -- hoist the leading assignments out as their own
     statements before the `if`, keep the last element as the condition -- overlaps
     the container-alias and short-circuit work anyway. Leaving it in the residue
-    count was rejected: it would fail the one acceptance criterion AJ named by
+    count was rejected: it would fail the one acceptance criterion the maintainer named by
     hand.
 48. **Residue is stored in a sidecar `_residue.json`, and `_rules.json` keeps its
     flat `{name: body}` shape.** The rule browser (Task 07) needs the residue
@@ -326,15 +326,15 @@ code lives and *how* it stores what it finds.
 both reached for 46; the logic-simplification decisions kept the number because
 they were written first and are cited from Task 06.*
 
-50. **The archive is local: `archive/` is gitignored.** AJ's decision, taken on
+50. **The archive is local: `archive/` is gitignored.** the maintainer's decision, taken on
     2026-08-24 after the archive had been built, seeded and committed, and it
     reverses the storage half of 25, all of 34's first clause, and 35. The
     repository holds the code that captures a version and reads one back; the
     captures live on disk and nowhere else.
 
-    **The reason is AJ's and is not recorded here.** It should be -- a decision
+    **The reason is the maintainer's and is not recorded here.** It should be -- a decision
     with no argument behind it is the kind that gets reopened at the next
-    inconvenience, which is what this file exists to stop. One line from AJ
+    inconvenience, which is what this file exists to stop. One line from the maintainer
     completes it. What can be recorded is what the choice costs, measured rather
     than guessed:
 
@@ -419,7 +419,7 @@ concurrent appends; 52 was the highest in the file at the time.
     `C:/Users/AJZul/Downloads/IdleonWikiBot3.0-master/IdleonWikiBot3.0-master`,
     165 repositories, and it is the denominator coverage is measured against.**
     There are two 3.0 trees on disk and the brief measured the wrong one.
-    `Desktop/IdleonWork/IdleonWikiBot3.0` is AJ's own, 120 repositories, stopped
+    `Desktop/IdleonWork/IdleonWikiBot3.0` is the maintainer's own, 120 repositories, stopped
     at the 2.28 era; the fork is a **strict superset** -- `set(own) - set(fork)`
     is empty -- and carries the World 6 and 7 tables the game has since added.
 
@@ -430,7 +430,7 @@ concurrent appends; 52 was the highest in the file at the time.
     spelunking `UpgradeRepo`), so they were ported from it. Measuring against the
     120 would report those eight as having no source at all and would hide 45
     real targets. The cost accepted is that the fork is someone else's work and
-    its newer repositories have not been checked by AJ; the triage answers that
+    its newer repositories have not been checked by the maintainer; the triage answers that
     by evidencing each row rather than trusting the fork's shape.
 
     This corrects the brief's headline: the gap is **111 fork repositories with
@@ -495,7 +495,7 @@ concurrent appends; 52 was the highest in the file at the time.
 
 ## Task 10 — the identification backlog (numbers not yet assigned)
 
-Settled with AJ on 2026-08-25, during Task 10's question round. Written under a
+Settled with the maintainer on 2026-08-25, during Task 10's question round. Written under a
 heading rather than as numbered entries because Task 09 was appending to this
 file at the same time and both would have reached for the next number, which is
 the collision that already happened once at 46. **The architect should number
@@ -534,7 +534,7 @@ bounds check only once. Naming these needs the game's *writes*, which is a
 different analysis over a different part of the bundle, and that is where any
 future attempt starts.
 
-**D. The three suspected off-by-ones stay as they are, and stay open.** AJ:
+**D. The three suspected off-by-ones stay as they are, and stay open.** the maintainer:
 "leave them for now, lets come back to it". `Spelunky[34] = SmokeMeat_Multi`,
 `Spelunky[37] = CharismaBonus` and `HolesInfo[52] = MeasurementBonusTOTAL` keep
 their bindings and their `evidence = "rule"`, and the note stays on the board.
@@ -544,7 +544,7 @@ re-derive it as a fresh finding.
 ## Logic rule inputs
 
 59. **Each rule shows its inputs (`t`, `i`) as a presentation-layer header, not in
-    the compared body.** AJ, seeing `t` used but never set in `AtomBonuses`, asked
+    the compared body.** the maintainer, seeing `t` used but never set in `AtomBonuses`, asked
     for the parameters to be shown: they are the enclosing dispatch function's
     arguments -- `_customBlock_AtomCollider(e, t, i)` -- and the rewriter strips
     that wrapper to show each branch alone, so they read as free variables. The
@@ -561,7 +561,7 @@ re-derive it as a fresh finding.
 ## Expression simplification and input naming
 
 Settled 2026-08-25, after Task 06 landed and the remaining noise was surveyed.
-AJ: *"I want a new one to try and simplify the actual expressions"* and *"It
+The maintainer: *"I want a new one to try and simplify the actual expressions"* and *"It
 should also try and name input variables better, but that may need another job."*
 
 60. **Bracket removal is limited to brackets that wrap the entire right-hand
@@ -598,7 +598,7 @@ should also try and name input variables better, but that may need another job."
     so. Naming `t` is inference: it is the atom index in `AtomBonuses` and
     something else in the next function, and the only evidence is how it is used.
     That is the index-atlas problem again, so it takes the same shape — ranked
-    proposals with evidence to `docs/`, confirmed by AJ into an override.
+    proposals with evidence to `docs/`, confirmed by the maintainer into an override.
 
     Decision 22 is why it may not simply apply its own guesses. A minified name
     is not a name; a confidently wrong *good-looking* name is worse still,
@@ -607,7 +607,7 @@ should also try and name input variables better, but that may need another job."
     (284 sites), `("" + x)` becomes `str(x)` (335), `Object.keys(x)` is
     normalised (31), and arithmetic identities like `* 1` and `+ 0` are dropped
     (~74, and the detection must be exact — the survey's probe also caught
-    `* 1.5`). These were not put to AJ individually: they are unambiguously
+    `* 1.5`). These were not put to the maintainer individually: they are unambiguously
     mechanical and unambiguously in the direction decision 39 already set, so
     the architect included them. Any of them can be struck.
 
@@ -617,7 +617,7 @@ should also try and name input variables better, but that may need another job."
 ## Corrections and new findings, 2026-08-25
 
 65. **`DNSM` is not save data. It is the developer's cache of calculated
-    values.** AJ, 2026-08-25: *"DNSM doesn't exist on the save .. that's usually
+    values.** the maintainer, 2026-08-25: *"DNSM doesn't exist on the save .. that's usually
     where the developer caches calculated values so he doesn't recalculate them
     on every game loop."*
 
@@ -633,7 +633,7 @@ should also try and name input variables better, but that may need another job."
     `getGameAttribute` keys, 6,329 call sites for `DNSM` and 994 for the long
     form -- and "Dummy" is this codebase's word for scratch state, as in
     `DummyList` and `dummyMonsterNODE`. **1,040 of DNSM's keys end in `DN` or
-    `zDN`**, which reads as a "do not save" convention and corroborates AJ
+    `zDN`**, which reads as a "do not save" convention and corroborates the maintainer
     directly.
 
     Two consequences beyond the label:
@@ -655,7 +655,7 @@ should also try and name input variables better, but that may need another job."
     and is now the first entry on the developer question list.
 
 66. **Every image blob in the archive is a gzip stream saved under a `.png`
-    name.** Found 2026-08-25 after AJ reported that no PNG would open.
+    name.** Found 2026-08-25 after the maintainer reported that no PNG would open.
 
     Measured: **all 16,232 blobs** begin `1f 8b 08`, which is gzip, not
     `89 50 4e 47`. Decompressing one yields a valid 525x152 PNG, so nothing is
@@ -673,7 +673,7 @@ should also try and name input variables better, but that may need another job."
     would then report it as redrawn. Task 14 owns both.
 
 67. **Findings that cannot be settled from the bundle go to
-    `docs/questions-for-the-developer.md`.** AJ, 2026-08-25: the developer holds
+    `docs/questions-for-the-developer.md`.** the maintainer, 2026-08-25: the developer holds
     the master documentation, so a cohesive list can be asked in one go rather
     than a question at a time.
 

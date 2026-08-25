@@ -5,7 +5,7 @@ compiled logic, but the compiler's scaffolding survives it. A container is parke
 in a one-or-two-letter alias (``e = save.DNSM`` … ``e.AtomBonCalc1 = s``); a value
 is parked in a temporary and read on the very next line; a counted loop is spelled
 ``for (i = 0; i < 9)`` with ``s = i++`` as its first act. None of that is game
-logic -- all of it is the shape minified JavaScript takes -- and it is what AJ
+logic -- all of it is the shape minified JavaScript takes -- and it is what the maintainer
 meant by "a bunch of intermediate maths to get a final value".
 
 This module is a *positional peephole*, per decision 46. It reads the rewriter's

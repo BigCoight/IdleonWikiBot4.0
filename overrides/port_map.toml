@@ -103,7 +103,7 @@ name is what the survey reads."""
 # reason in the tracker. These do not change which bucket a repository is in.
 
 [note]
-NpcHeadRepo = """**Port from AJ's own 3.0, not the fork.** The fork removed \
+NpcHeadRepo = """**Port from the local 3.0 tree, not the fork.** The fork removed \
 `birthWeight`, `starSign` and `mothersMaidenName` from `NpcHead`, and decision 4 \
 keeps them. Measured: of 145 models both trees share, this is the only one where \
 the fork carries fewer fields. The fork also turned it into a `FileRepository` \

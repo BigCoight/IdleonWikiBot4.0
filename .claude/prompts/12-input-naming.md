@@ -6,11 +6,11 @@
 | **Brief** | [`.claude/tasks/12-input-naming.md`](../tasks/12-input-naming.md) |
 | **Model** | **Opus** |
 | **Effort** | **L** (S under an hour, M a session, L more than one session) |
-| **Status** | **Ready**, but it is a proposal loop like Task 10 — it ends when AJ stops confirming, not when the code runs. Three open questions in the brief, including where the name appears at all. |
+| **Status** | **Ready**, but it is a proposal loop like Task 10 — it ends when the maintainer stops confirming, not when the code runs. Three open questions in the brief, including where the name appears at all. |
 
 **Why this model.** This is inference, and the failure mode is silent. All 1,802 input names are minified, so there is no existing convention to match and nothing to check a guess against; `t` means the atom index in one rule and something else in the next. Decision 22 is the whole problem in one line — a confidently wrong good-looking name is worse than `t`, because `t` admits it is unidentified and `atomIndex` on the wrong parameter does not. Weighing four kinds of evidence and declining to propose when none of them holds is exactly where a weaker model produces 1,802 plausible answers.
 
-**Why this effort.** More than one session, and it does not finish. Building the evidence gatherer across four sources is a session on its own; after that it is rounds of twenty proposals, each needing AJ's confirmation, with the evidence improving as Task 10 confirms more section indices.
+**Why this effort.** More than one session, and it does not finish. Building the evidence gatherer across four sources is a session on its own; after that it is rounds of twenty proposals, each needing the maintainer's confirmation, with the evidence improving as Task 10 confirms more section indices.
 
 Everything above is dispatch metadata and is not part of the prompt. Paste the
 block below verbatim -- it is the Standardised Sub-Agent Prompt Template from
@@ -38,10 +38,10 @@ Follow these steps in order.
    the game's data are wrong.
 
 2. ASK CLARIFYING QUESTIONS BEFORE WRITING CODE.
-   AJ guides architecture personally and expects a question round and sign-off
-   before implementation. Your task brief lists open questions; ask those, plus
+   Architecture is guided personally by the maintainer, who expects a question
+   round and sign-off before implementation. Your task brief lists open questions; ask those, plus
    anything you find that the brief did not anticipate. Do not pick a default and
-   proceed on a decision that is genuinely AJ's.
+   proceed on a decision that is genuinely the maintainer's.
    If the brief has no open questions and nothing new arises, say so and continue.
 
 3. UPDATE THE DOCS WITH THE ANSWERS.
@@ -70,10 +70,10 @@ Follow these steps in order.
 
 6. UPDATE .claude/MASTER_STATE.md:
    - mark your task done, or record precisely where you stopped and why
-   - move any new questions into "Questions outstanding for AJ"
+   - move any new questions into "Questions outstanding"
    - add anything you discovered to .claude/context/current_state.md, with
      measurements rather than impressions
 
 REPORT: what you changed, what you measured, what you deliberately did not do,
-and anything you found that AJ should know about.
+and anything you found that the maintainer should know about.
 ```

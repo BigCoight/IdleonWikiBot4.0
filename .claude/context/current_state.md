@@ -284,7 +284,7 @@ measured the wrong one.**
 
 | Tree | Repositories | Era |
 | --- | ---: | --- |
-| `Desktop/IdleonWork/IdleonWikiBot3.0` -- AJ's own | 120 | 2.28, no World 6/7 |
+| `Desktop/IdleonWork/IdleonWikiBot3.0` -- the maintainer's own | 120 | 2.28, no World 6/7 |
 | `Downloads/IdleonWikiBot3.0-master/IdleonWikiBot3.0-master` -- the fork | 165 | current |
 
 The fork is a **strict superset by repository name** -- `set(own) - set(fork)` is
@@ -444,8 +444,8 @@ share an unstated shape (`render()`, `needs_attention`).
   **53 of those are ones the bundle builds by name**; the other 272 have nothing
   but a size behind them. Reviewed twenty at a time — see Task 10.
 - 24 ragged-section indices unidentified, in `docs/unknown-indexes.md`.
-- Three suspected fork off-by-ones awaiting AJ's wiki knowledge:
-  `Spelunky[34]`, `Spelunky[37]`, `HolesInfo[52]`. AJ deferred these on
+- Three suspected fork off-by-ones awaiting the maintainer's wiki knowledge:
+  `Spelunky[34]`, `Spelunky[37]`, `HolesInfo[52]`. The maintainer deferred these on
   2026-08-25 — "leave them for now" — so the bindings stand and the item is open
   on purpose.
 

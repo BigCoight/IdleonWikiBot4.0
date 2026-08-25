@@ -12,7 +12,7 @@
 
 **What the first pass found, and why the model earned its keep.** The brief's own headline numbers were measured against the wrong 3.0 tree — there are two on disk and they differ by 45 repositories. Taking the brief at its word would have produced a tracker that was wrong in the same way as the one it replaced.
 
-**Why this effort.** More than one session before the first repository is even ported, and that is how it went: the whole first session was 165 repositories triaged with evidence per row and the tracker rebuilt to measure coverage rather than generator failures. Porting starts at `ItemRepo` and `SpecificItemRepo`, and neither is small: `SpecificItemRepo` is 20 item subtypes over 11 dependency repositories, 6 of them still unported, and `ItemRepo` sits on 10 dependencies of which **all 10** are unported (two are the wiki repositories decision 3 drops, so it builds without them). Its own L. The batches after it should be sized by AJ.
+**Why this effort.** More than one session before the first repository is even ported, and that is how it went: the whole first session was 165 repositories triaged with evidence per row and the tracker rebuilt to measure coverage rather than generator failures. Porting starts at `ItemRepo` and `SpecificItemRepo`, and neither is small: `SpecificItemRepo` is 20 item subtypes over 11 dependency repositories, 6 of them still unported, and `ItemRepo` sits on 10 dependencies of which **all 10** are unported (two are the wiki repositories decision 3 drops, so it builds without them). Its own L. The batches after it should be sized by the maintainer.
 
 Everything above is dispatch metadata and is not part of the prompt. Paste the
 block below verbatim -- it is the Standardised Sub-Agent Prompt Template from
@@ -40,10 +40,10 @@ Follow these steps in order.
    the game's data are wrong.
 
 2. ASK CLARIFYING QUESTIONS BEFORE WRITING CODE.
-   AJ guides architecture personally and expects a question round and sign-off
-   before implementation. Your task brief lists open questions; ask those, plus
+   Architecture is guided personally by the maintainer, who expects a question
+   round and sign-off before implementation. Your task brief lists open questions; ask those, plus
    anything you find that the brief did not anticipate. Do not pick a default and
-   proceed on a decision that is genuinely AJ's.
+   proceed on a decision that is genuinely the maintainer's.
    If the brief has no open questions and nothing new arises, say so and continue.
 
 3. UPDATE THE DOCS WITH THE ANSWERS.
@@ -69,10 +69,10 @@ Follow these steps in order.
 
 6. UPDATE .claude/MASTER_STATE.md:
    - mark your task done, or record precisely where you stopped and why
-   - move any new questions into "Questions outstanding for AJ"
+   - move any new questions into "Questions outstanding"
    - add anything you discovered to .claude/context/current_state.md, with
      measurements rather than impressions
 
 REPORT: what you changed, what you measured, what you deliberately did not do,
-and anything you found that AJ should know about.
+and anything you found that the maintainer should know about.
 ```

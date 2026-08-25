@@ -75,7 +75,7 @@ Joins tables the loader must build first. Port the dependencies, then these fall
 | `ConstellationsRepo` | misc | `StarQuests` | depends on 1 repository: MapNameRepo |
 | `EquipmentSetsRepo` | misc | `EquipmentSets` | depends on 1 repository: RandoListRepo |
 | `GemShopRepo` | misc | `MTXinfo` | depends on 1 repository: ItemDetailRepo |
-| `NpcHeadRepo` | npc | `Quests` | depends on 1 repository: RandoListRepo. **Port from AJ's own 3.0, not the fork.** The fork removed `birthWeight`, `starSign` and `mothersMaidenName` from `NpcHead`, and decision 4 keeps them. Measured: of 145 models both trees share, this is the only one where the fork carries fewer fields. The fork also turned it into a `FileRepository` over cached wiki JSON, so its `generateRepo` raises. |
+| `NpcHeadRepo` | npc | `Quests` | depends on 1 repository: RandoListRepo. **Port from the local 3.0 tree, not the fork.** The fork removed `birthWeight`, `starSign` and `mothersMaidenName` from `NpcHead`, and decision 4 keeps them. Measured: of 145 models both trees share, this is the only one where the fork carries fewer fields. The fork also turned it into a `FileRepository` over cached wiki JSON, so its `generateRepo` raises. |
 | `NpcRepo` | npc | `Quests` | depends on 6 repositories: ItemDetailRepo, NpcHeadRepo, NpcNoteRepo, QuestNameRepo, RecipeRepo, TalentNameRepo |
 | `TalentTreeRepo` | talents | `TalentOrder` | depends on 1 repository: ActiveTalentRepo |
 | `WeeklyBossRepo` | weeklyboss | `WeeklyBOSS` | depends on 1 repository: WeeklyTaskRepo |

@@ -63,7 +63,7 @@ Whichever is chosen, **do not relax a model to make an old row fit.** That is th
 standing rule and it matters more here than anywhere, because nobody will
 re-examine a 2021 row.
 
-## Open questions — ask AJ before building
+## Open questions — ask before building
 
 1. **How is a version that will not build recorded?** The three options above.
    Recommend the first, with the failure count in `index.json`.
@@ -75,7 +75,7 @@ re-examine a 2021 row.
    is the same question Task 09 raises about the fork and probably has the same
    answer.
 4. **Does 650 MB of unbacked-up archive change the answer to decision 50?** The
-   archive being local was AJ's call at 38.6 MB of blobs and five captures. This
+   archive being local was the maintainer's call at 38.6 MB of blobs and five captures. This
    task makes that directory roughly twenty times larger and no better protected.
 
 ## Acceptance

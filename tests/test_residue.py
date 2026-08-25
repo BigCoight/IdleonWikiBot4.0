@@ -69,7 +69,7 @@ class TestTheRealCorpus:
         assert not [name for name, body in rules.items() if "&&" in body or "||" in body]
 
     def test_the_atom_bonuses_rule_reads_as_pseudocode(self, rules: dict[str, str]) -> None:
-        # The rule AJ quoted, and the acceptance criterion for this task: the loop
+        # The rule the maintainer quoted, and the acceptance criterion for this task: the loop
         # idiom, the container alias and the chained assignment are all gone.
         body = rules["AtomCollider.AtomBonuses"]
         assert "for s in range(9):" in body

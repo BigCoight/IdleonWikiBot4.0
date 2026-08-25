@@ -44,7 +44,7 @@ ROOT = Path(__file__).resolve().parent.parent
 #: Families smaller than this are sprite variants of a single actor, not tables.
 MIN_MEMBERS = 8
 
-#: How many proposals one review round carries. AJ's, on 2026-08-25: a document
+#: How many proposals one review round carries. The maintainer's, on 2026-08-25: a document
 #: of 300-odd candidates is not reviewable, and reviewing them all at once would
 #: mean none of them benefited from the ones confirmed earlier. Each confirmed
 #: binding sharpens the next round's evidence, so the count falls faster later.
