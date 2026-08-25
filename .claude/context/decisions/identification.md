@@ -27,7 +27,7 @@ file at the same time and both would have reached for the next number, which is
 the collision that already happened once at 46. **The architect should number
 these A–D as 59–62 or wherever they land.**
 
-**A. The scene table is read into `_scenes.json`, and `AssetRepo` gains a fourth
+74. **The scene table is read into `_scenes.json`, and `AssetRepo` gains a fourth
 naming route.** `extract/scenes.py` mirrors `extract/resources.py`: a pass in the
 runner writes `sections/<v>/_scenes.json`, and the repository reads it through the
 ordinary section mechanism. Rejected: a `SceneRepo` exporting the map list as data
@@ -39,7 +39,7 @@ override file exists to record. The route sits *ahead* of the family route in
 `AssetRepo.build` for that reason: `scene-15` also splits into the family
 `scene-` at index 15, and the game's own answer must win.
 
-**B. Twenty proposals per review round, and a short round beats a padded one.**
+75. **Twenty proposals per review round, and a short round beats a padded one.**
 `tools/asset_families.py` now opens `docs/asset-families.md` with a "This round"
 section of the twenty best-evidenced candidates, each with its evidence and a
 ready-to-paste TOML stub, above the full ranked table. A candidate only enters a
@@ -49,7 +49,7 @@ decision 24 exists to keep out. 53 of the 325 qualify today, so the rounds run o
 of evidence before they run out of families -- which is the honest shape and is
 why the tool says so rather than always printing twenty.
 
-**C. The 372 numbered save-state slots are recorded as a dead end.** Written up in
+76. **The 372 numbered save-state slots are recorded as a dead end.** Written up in
 `docs/architecture.md` as a settled limit rather than left as a backlog item that
 might one day close. The measurement that decides it: three of the 55 attributes
 share a name with a shipped section, and in those three the slots the logic
@@ -60,7 +60,7 @@ bounds check only once. Naming these needs the game's *writes*, which is a
 different analysis over a different part of the bundle, and that is where any
 future attempt starts.
 
-**D. The three suspected off-by-ones stay as they are, and stay open.** the maintainer:
+77. **The three suspected off-by-ones stay as they are, and stay open.** the maintainer:
 "leave them for now, lets come back to it". `Spelunky[34] = SmokeMeat_Multi`,
 `Spelunky[37] = CharismaBonus` and `HolesInfo[52] = MeasurementBonusTOTAL` keep
 their bindings and their `evidence = "rule"`, and the note stays on the board.
