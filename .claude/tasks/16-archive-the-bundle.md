@@ -27,10 +27,26 @@ Roughly 550 MB a year at a dozen patches. That is the cost, and it is accepted.
 ```
 archive/
   index.json
-  bundles/<label>.js.gz     4.2 MB
-  paks/<label>.pak         41.4 MB, uncompressed on purpose
-  <label>/                 legacy only -- see below
+  bundles/<short-hash>.js.gz     4.2 MB
+  paks/<short-hash>.pak         41.4 MB, uncompressed on purpose
+  <label>/                      legacy only -- see below
 ```
+
+**Named by hash, not by label** (decision 88). Decision 27 always said the
+`sha256` is the identity and the label is an annotation, but the existing
+implementation put the label in the directory name, which quietly made it
+identity. That bit the first time a label had to change: `--force` replaces *by
+label*, so re-capturing under a new name leaves two entries for one bundle, and
+undoing a mislabelled capture meant hand-editing `index.json` and deleting a
+directory inside the one place with no second copy.
+
+So the label moves to a hand-maintained `overrides/versions.toml`, keyed by
+`sha256`, with the Steam build id beside it -- the hash-to-version table the
+maintainer asked for. Relabelling then edits one line and touches no archived
+bytes.
+
+**Add `archive relabel` and `archive forget`** so neither operation is ever a
+hand-edit again.
 
 `default.pak` is **not** a loose file. It lives inside `app.asar` at
 `distBuild/static/game/lib/default.pak`, and `extract/pak.py:load_pak` already
@@ -125,8 +141,10 @@ copy, which is the whole thing decision 50 avoided.
 
 ## Acceptance
 
-- A new capture stores `bundles/<label>.js.gz` and `paks/<label>.pak`, and no
-  derived JSON.
+- A new capture stores `bundles/<short-hash>.js.gz` and `paks/<short-hash>.pak`,
+  and no derived JSON. The label appears only in `overrides/versions.toml`.
+- `archive relabel` changes a label without touching an archived byte, and
+  `archive forget` removes a capture without a hand-edit.
 - Every cached image opens as the format its extension claims, proved by decoding
   its dimensions.
 - `changelog` between 1.18 and the newest capture works across the mixed shapes.
