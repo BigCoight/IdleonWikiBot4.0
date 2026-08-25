@@ -30,12 +30,19 @@ Follow these steps in order.
 1. READ FIRST, in this order:
    - .claude/standards/coding_style.md
    - .claude/standards/architecture_patterns.md
-   - .claude/context/current_state.md
-   - .claude/context/decisions_log.md
+   - .claude/context/decisions/foundations.md
+   - .claude/context/decisions/archive.md
+   - .claude/context/decisions/app.md
+   - .claude/context/state/overview.md
+   - .claude/context/state/archive.md
    - your task brief above
-   Then read the actual source files it names. Measure before you believe
-   anything: this project has repeatedly found that plausible assumptions about
-   the game's data are wrong.
+   **This list is deliberately short.** The decisions log and the state notes
+   are split by subject; these are the parts that govern your task. Read more
+   only if something you hit points at it -- `.claude/context/decisions_log.md`
+   and `.claude/context/current_state.md` are the indexes.
+   Then read the actual source files your brief names. Measure before you
+   believe anything: this project has repeatedly found that plausible
+   assumptions about the game's data are wrong.
 
 2. ASK CLARIFYING QUESTIONS BEFORE WRITING CODE.
    Architecture is guided personally by the maintainer, who expects a question

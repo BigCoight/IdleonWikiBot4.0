@@ -1,0 +1,243 @@
+# The archive, the store and the blobs
+
+What a capture holds, where it lives, and why. Read for anything touching `store/`, `archive/` or the pak.
+
+Decision numbers are global across every file
+in this directory, so they never collide and never need renumbering.
+
+
+25. **Superseded in part by 50 -- the archive is no longer committed.** The
+    half that stands is that the project is a git repository; the half that
+    does not is that `archive/` is in it. Kept in full because the measurements
+    are still the ones a future proposal to gzip would have to beat.
+
+    **The archive is committed to git as raw JSON, not gzipped.** This is two
+    decisions. First, the project becomes a git repository — it was not one, so
+    the `.gitignore` was describing rules nothing enforced and the manifests it
+    claims to preserve survived only because nobody deleted them. Second, the
+    archive is stored uncompressed. The brief proposed gzip and argued it "keeps
+    `git diff --stat` legible"; measured, that reasoning points the other way.
+    Committing 1.18 then 1.19 cost 364 KB marginal as raw JSON against 572 KB
+    gzipped, because consecutive builds are near-identical and git deltas them,
+    while a gzip stream defeats delta compression and costs its full size
+    forever. Raw is smaller in history *and* readable in a diff. The price is
+    working-tree size — 7.8 MB per version rather than 869 KB — and that is
+    accepted.
+
+26. **The full keyed export is archived, not a per-row digest.** A digest halves
+    the data artefact and can only say *which* rows changed. The values are the
+    point of a changelog, and once Steam has overwritten the bundle they cannot
+    be recovered, so the cheaper option is cheap in a way that cannot be undone.
+
+27. **Labels stay manual (`--label 1.20`); `sha256` is the identity and the Steam
+    buildid is recorded alongside.** The labels are for humans and match the
+    wiki. They are explicitly not an ordering: `sections/` already holds `1.18`
+    and `1.19` beside `2.28`, `2.32` and `2.35`, two numbering schemes in one
+    directory. Capture order is the only usable ordering, which is what "compare
+    to the last" means.
+
+28. **`update` prints the report and writes `docs/changelog/<label>.md`.** The
+    comparison can always be re-run from the archive, but a report that only
+    reaches the scrollback accumulates nothing.
+
+29. **Every version is retained.** At 364 KB apiece, pruning would discard the one
+    thing that cannot be regenerated to save an amount that does not matter.
+
+30. **Asset images are kept in a content-addressed blob store, seeded with every
+    image at the first capture.** The brief proposed archiving "the images that
+    changed in this capture", and that does not work. Those bytes come from the
+    *current* pak, so they are the *after* image; the *before* belongs to the
+    previous version, whose pak Steam has overwritten. It would be present only
+    if the previous capture happened to store the same asset, which requires the
+    asset to have been redrawn in the patch before as well. The scheme would have
+    produced after-only images while appearing to produce a comparison — the
+    plausible-looking value the first principle forbids.
+
+    What works instead: store every distinct image once under its content hash,
+    which `_assets.json` already records for all 17,936 assets. Any version's
+    bytes are then reachable from the hash in that version's manifest, so
+    before/after works from the second capture onward. Measured on 1.19: 16,232
+    distinct image blobs, 38.6 MB. That is a one-off seed; later captures store
+    only blobs not seen before. PNGs are already deflated, so git cannot shrink
+    it and the 38.6 MB is permanent. Per-patch churn is **not** measured — only
+    one asset manifest has ever been captured — so the "a few hundred KB per
+    patch" in the brief is an assumption. Measure it at the second capture and
+    record the real figure here.
+
+32. **The code is `store/`; the data is `archive/`.** The brief draws the archive
+    at `archive/index.json`, `archive/<label>/` and `archive/blobs/`, and a Python
+    package of the same name cannot share the directory. Renaming the data was the
+    obvious alternative and was rejected: `archive/` is the path in the acceptance
+    criteria and the one a human opens, while the package name is only ever typed
+    in imports. `store/archive.py`, `store/blobs.py`, `store/capture.py` reads as
+    "the store manages the archive", which is what it does.
+
+33. **`data.json` is written with the project's own `compact()` encoder, and keyed
+    by the category-relative path.** Two parts.
+
+    On the encoder: measured by committing 1.18 then 1.19 into a throwaway
+    repository and running `git gc --aggressive`, the marginal cost was 369,365
+    bytes minified, 377,119 at `indent=1`, and 380,807 with `compact()`. So the
+    readable form costs 11 KB per version over the unreadable one, against a
+    working tree of 7.07 MB rather than 4.86 MB. `export/json_export.py` already
+    argues the case for `compact()` -- "it keeps a version-to-version diff
+    readable, which is the whole point of committing this output" -- and decision
+    25 committed the archive for exactly that reason. Using a different encoder
+    for the archive than for the export it mirrors would mean the two diff
+    differently, which is the cost that actually matters.
+
+    On the key: `Worlds/6/JadeUpgradeRepo`, not `JadeUpgradeRepo`. The stem alone
+    loses the category, and `RepoDiff.category` wants it. Note that the existing
+    `diff_exports` derived the category as `path.parent.name`, which is wrong for
+    a nested one: `Misc/Equinox/DreamChallengeRepo.json` gave `Equinox` and
+    dropped `Misc`. Nothing reads `RepoDiff.category` yet, so this was latent
+    rather than live, but the archive would have baked it in. The relative path
+    carries the whole category and splits back into the two fields exactly.
+
+34. **Superseded in part by 50 -- the blobs are not committed.** The sharding
+    and the verification stand and are what the code does.
+
+    **Image blobs are committed, sharded two hex characters deep, and verified on
+    every write.** 38.6 MiB of already-deflated PNGs that git cannot shrink and
+    never releases. Keeping them out of git and gitignored was the alternative;
+    it was rejected because the blobs are the one part of the archive that cannot
+    be regenerated from anything, and a store that only exists in one working tree
+    is one disk away from the loss decision 30 exists to prevent.
+
+    Sharded because 16,232 files in one directory is unpleasant to list and
+    nothing is gained by flatness. Verified because the manifest's hash is
+    `sha256` truncated to 16 hex characters, and a store keyed on 64 bits that
+    silently served the wrong image would be precisely the plausible-looking
+    value the first principle forbids. Re-reading a present blob to confirm its
+    bytes costs about 38 MB of reads per capture, which is nothing next to
+    extraction.
+
+35. **Superseded by 50.** The archive commit was made and then dropped; the
+    repository holds one commit, the source.
+
+    **Two commits: the source, then the archive.** The blob seed is 39 MB and the
+    codebase is 15,000 lines; landing them together makes the first entry in
+    `git log` a single undifferentiated import. No remote, and nothing pushed.
+
+36. **mypy now covers `store`, `logic` and `export` as well.** `coding_style.md`
+    claimed mypy ran over `logic`, `export` and `tools`; `pyproject.toml` listed
+    only `extract`, `models`, `repos`, `cli.py` and `tests`, so three packages
+    were escaping it. Measured: `logic` and `export` already pass, and `tools`
+    fails on four errors, all in `tools/port.py`. The first two were added
+    because they cost nothing and the standards document was already asserting
+    it. `tools/` was left out because `port.py` is a one-off 3.0 port generator
+    that MASTER_STATE puts out of scope, and fixing it here would be scope
+    bought with someone else's budget.
+
+37. **The five already-extracted versions are back-filled; the 93 historical
+    bundles are not.** `archive capture` imports a version that is already in
+    `sections/` and `exported/`, which is what puts 2.28, 2.32, 2.35, 1.18 and
+    1.19 into the archive and gives `changelog` two entries to compare on the
+    day it is written.
+
+    What turned up while checking this: the "old bundles cannot be re-fetched"
+    constraint is about *future* patches. `IdleonWikiBot3.0/codefiles/` and the
+    `-master` copy hold **93 historical bundles** between them, from
+    `idleon120.txt` dated May 2021 through `idleon2.52.txt` and on to
+    `idleon1.04` .. `idleon1.19`. Bundle size is monotonic across them
+    (2.52 at 44.6 MB, 1.04 at 45.0 MB, 1.19 at 47.75 MB), which both dates the
+    renumber -- it happened after 2.52 -- and confirms that capture order for the
+    five is 2.28, 2.32, 2.35, 1.18, 1.19, running backwards from label order.
+    Back-filling all 93 is possible and will never be cheaper than now, but it is
+    hours of pipeline, roughly 650 MB of working tree, and many old bundles will
+    fail to build repositories against today's models. That is its own task, not
+    a clause in this one. None of the 93 has a `default.pak`, so none of them can
+    ever carry assets or hashes.
+
+50. **The archive is local: `archive/` is gitignored.** the maintainer's decision, taken on
+    2026-08-24 after the archive had been built, seeded and committed, and it
+    reverses the storage half of 25, all of 34's first clause, and 35. The
+    repository holds the code that captures a version and reads one back; the
+    captures live on disk and nowhere else.
+
+    **The reason, given 2026-08-25:** *"I dont think it belongs to be committed
+    since the package generates all the data."* That is the argument the entry
+    was missing, and it holds -- the repository is the thing that makes captures,
+    so committing its output is committing a derived artefact.
+
+    It also has a consequence the decision did not anticipate. If the reason to
+    keep captures out of git is that they are generated, then what genuinely
+    deserves keeping is the *input* they are generated from -- the bundle. See
+    decision 71. What can be recorded is what the choice costs, measured rather
+    than guessed:
+
+    - The repository drops from 41.13 MiB packed to 300.79 KiB. All of that
+      difference is the archive, and 38.6 MiB of it is the blob seed.
+    - Each further version would have cost about 381 KB of history, because
+      consecutive builds are near-identical and git deltas them.
+    - `archive/` is now the only thing in the project with no second copy.
+      `sections/` and `exported/` are gitignored too, but those rebuild from the
+      installed game with two commands. A capture does not rebuild from
+      anything: Steam overwrites the bundle in place, and `archive/blobs/` holds
+      the only surviving copy of any art a later patch redraws. Losing the
+      working tree loses the one thing the whole task exists to preserve, so the
+      directory wants a backup that is not this machine.
+
+    Two things fell out with it. `.gitattributes` is gone -- it existed only to
+    stop `core.autocrlf` rewriting the archive's line endings on checkout, and
+    nothing checks the archive out any more. `docs/changelog/` stays committed:
+    it is small, it is the human-readable record, and decision 28 is untouched.
+
+66. **Every image blob in the archive is a gzip stream saved under a `.png`
+    name.** Found 2026-08-25 after the maintainer reported that no PNG would open.
+
+    Measured: **all 16,232 blobs** begin `1f 8b 08`, which is gzip, not
+    `89 50 4e 47`. Decompressing one yields a valid 525x152 PNG, so nothing is
+    lost -- but no image viewer can open any of them, and side-by-side art was
+    the entire justification for the 38.6 MB store (decision 30).
+
+    The cause is that `default.pak` stores its assets compressed and
+    `Pak.read()` returns what is stored. The module already knew this for two
+    files -- its docstrings say `resources.mbs` and `scenes.mbs` come back
+    "still gzipped" -- and the knowledge was never applied to images.
+
+    A second question falls out and is genuinely open: `extract/runner.py`
+    hashes `pak.read(asset)`, so the content hash covers the *compressed* bytes.
+    A future build that recompresses an unchanged image at a different setting
+    would then report it as redrawn. Task 14 owns both.
+
+70. **The archive stores the bundle, not what the bundle generates.** Settled
+    2026-08-25, following straight from decision 50's reasoning -- if captures
+    are kept out of git because the package generates them, then the thing worth
+    keeping is the *input*.
+
+    Measured, the input is also cheaper than its outputs. `N.js` is 23.5 MB and
+    gzips **5.5:1 to 4.2 MB**; the manifest, rules and data it generates are
+    7.8 MB raw per version. So a bundle is smaller than the artefacts it
+    produces, and it produces them -- the reverse is impossible.
+
+    What a capture holds from now on:
+
+    - `bundles/<label>.js.gz` -- 4.2 MB, regenerates the manifest, the rules and
+      the data whenever they are wanted
+    - `blobs/` -- images, kept because a bundle **cannot** regenerate them. They
+      need `default.pak`, which is 41 MB, does not compress, and is only ever
+      available for the currently installed build.
+
+    The derived JSON is dropped for new captures. `changelog` extracts from the
+    archived bundle when it needs artefacts that are not on disk.
+
+    **The four existing historical captures are grandfathered.** 2.28, 2.32, 2.35
+    and 1.18 came from codefiles and have no bundle archived, so they keep their
+    derived JSON -- it is all they have. The archive is therefore mixed by
+    design, which is exactly the case decision 36's "a capture records what it
+    lacks" was written for.
+
+71. **Only archive from here forward. The 93 historical bundles are not
+    back-filled, and Task 13 is cancelled.** The maintainer, 2026-08-25: *"All
+    old bundles that before the current should not be archived. We should only
+    archive from now on."*
+
+    The four captures already in the archive stay -- they cost about 30 MB, they
+    are already there, and 1.18 is the only thing 1.19 can currently be compared
+    against. Nothing is deleted; nothing more is added.
+
+    This closes decision 37's "possible and never cheaper than now" as
+    deliberately declined rather than deferred. The bundles remain on disk in the
+    3.0 tree if that is ever revisited, and decision 70 makes revisiting cheap --
+    it would be a copy-and-compress rather than 93 pipeline runs.
