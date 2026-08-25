@@ -59,9 +59,10 @@ lines. This codebase does not need a sweeping restructure. Four specific places 
 | 10 | [The identification backlog](tasks/10-identification-backlog.md) | [dispatch](prompts/10-identification-backlog.md) | **Opus** | L | **round 1 done, loop open** | `extract/scenes.py` (new), `extract/pak.py`, `extract/runner.py`, `repos/misc/asset_repo.py`, `tools/asset_families.py`, `docs/` |
 | 11 | [Simplify the expressions](tasks/11-expression-simplify.md) | [dispatch](prompts/11-expression-simplify.md) | Sonnet | M | — **ready** | `logic/simplify.py`, `logic/rewrite.py`, `logic/residue.py` |
 | 12 | [Name the logic inputs](tasks/12-input-naming.md) | [dispatch](prompts/12-input-naming.md) | **Opus** | L | — **ready** | new tool, `overrides/logic_inputs.toml`, `docs/logic-inputs.md` |
-| 13 | [Back-fill the 93 historical bundles](tasks/13-historical-backfill.md) | [dispatch](prompts/13-historical-backfill.md) | **Opus** | L | — **ready** | `store/`, `archive/`; reads `codefiles/` |
+| 13 | [Back-fill the 93 historical bundles](tasks/13-historical-backfill.md) | [dispatch](prompts/13-historical-backfill.md) | ~~Opus~~ | ~~L~~ | ❌ **cancelled** (decision 71) | `store/`, `archive/`; reads `codefiles/` |
 | 14 | [Archived images are gzip, not PNG](tasks/14-blob-decompression.md) | [dispatch](prompts/14-blob-decompression.md) | **Opus** | M | — **ready**, **before 13** | `store/blobs.py`, `store/capture.py`, `extract/pak.py`, `archive/blobs/` |
 | 15 | [Generate the developer question list](tasks/15-developer-questions.md) | [dispatch](prompts/15-developer-questions.md) | Sonnet | M | — **ready** | `tools/questions.py` (new), `docs/questions-for-the-developer.md` |
+| 16 | [Archive the bundle, not its output](tasks/16-archive-the-bundle.md) | [dispatch](prompts/16-archive-the-bundle.md) | **Opus** | M | after 14 | `store/capture.py`, `store/entry.py`, `store/report.py`, `archive/` |
 
 Effort: S under an hour, M a session, L more than one session.
 
@@ -364,7 +365,7 @@ Still open, and none of them blocking.
   beyond their size, so this loop runs out of proposals after about three rounds
   and the remaining 272 need a different kind of evidence entirely.
 - **Where should the 3.0 fork live?** Decision 53 makes
-  `Downloads/IdleonWikiBot3.0-master/IdleonWikiBot3.0-master` the port source and
+  `IdleonWork/IdleonWikiBot3.0-master` the port source and
   the denominator of the coverage number, and `Downloads/` is not a place things
   are kept. If it is cleared, `tools/port_coverage` cannot run and the only record
   of what is left to port is the last rendered `docs/still-to-port.md`. Moving it

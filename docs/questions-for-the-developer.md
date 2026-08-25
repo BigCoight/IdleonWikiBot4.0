@@ -96,13 +96,53 @@ number of rows in that entry.
 - `EmperorBon[0]` w12 — `}x_Ninja_Stealth, }x_Deathbringer_Extra_Bones, $%_cheaper_Farming_Upgrades`. *Emperor bonus text?*
 - `CosmoUpgrades[0]` w9 — `[["25","0","Monumental_Vibes","All_of_your_Monument_Bonuses_are_}x_higher!…"]]`. *The upgrade table itself?*
 
-## 4. Asset file names
+## 4. Asset file names — what does each family count through?
 
-- 17,936 files are catalogued from the OpenFL manifest; **325 filename families
-  cannot be matched to what they depict.** Is there a mapping from filename prefix
-  to content?
-- Only 53 of the 325 are built by name anywhere in the code. The rest appear only
-  as a count, and a count alone is not enough to identify them.
+17,936 files are catalogued from the OpenFL manifest; **325 filename prefixes
+cannot be matched to what they depict.** Each of these is built by name somewhere
+in the code, so the number in the filename indexes *something* — the question is
+which table.
+
+Format: `prefix` — how many files, the numbering, and where the game builds the
+name.
+
+- `Titan` — 35 files, 0–34. Built where the game reads `Titans`. **The Titan
+  table?** This one looks answered by the code itself and wants only a yes.
+- `NPCtoken` — 41 files, 1–41. Built in `OnPlayStart3`.
+- `EquipmentNametag` — 37 files, numbered 1–41 (so four gaps). Built in
+  `Gallery.InitializeNametagBonuses`.
+- `EquipmentStatues` — 32 files, 1–32. Built in `RandomEvent.BossKilledNice` and
+  `WeeklySHOP`, reading `InventoryOrder` and `CurrentMap`.
+- `StatueG` — 33 files, 1–33. Built in `QuestComplete`, `initialize2`.
+- `EquipmentKeychain` — 30 files, 0–29. Built in `GiveItem`.
+- `StampC` — 29 files, numbered 1–121. Built in `RunCodeOfType.StampNames` and
+  `StampDetails`. **Why 29 files across a range of 121?**
+- `Ribbon` — 28 files, 0–27. Built in `initialize3`, `ActionBlock`.
+- `CardsZ` — 27 files, 0–26. Built in `performETCaction`, reading
+  `ItemDefinitionsGET` and `Cards`.
+- `CardsJ` — 25 files, numbered 1–99. Built in `OnPlayStart3`, `initialize2`.
+- `CardsX` — 23 files, 0–22. Built in `dungeonKill`.
+- `Trophy` — 25 files, 1–25. Built in `Gallery.InitializeTrophyBonuses`.
+- `NjItem` — 15 files, 0–14. Built in `performETCaction` and `Ninja.GenerateItem`.
+- `Fish` — 14 files, 1–14. Built in `CreateMonster`, `ResourceGather`.
+- `FishingRod` — 13 files, 1–13. Built in `AFKgains`, `AFKfoodsTimeRedux`.
+- `WorshipSkull` — 12 files, 1–12. Built in `SkillStats`, `skillstats2`.
+- `CritterCard` — 11 files, 1–11. Built in `TrappingStuffs`.
+- `PetEgg` — 11 files, 1–11. Built in `SkullShopDesc`, `MonsterDrops`.
+- `Dung` — 8 files, 1–8. Built in `TotalStats`.
+- `SoulCard` — 8 files, 1–8. Built in `CastAttack2`.
+
+**Three sub-questions the numbering raises:**
+
+- **`CardsZ`, `CardsJ`, `CardsX`** — three separate card families at 27, 25 and
+  23 files. What distinguishes them?
+- **`StampC` and `CardsJ`** are numbered far beyond their file count — 29 files
+  across 1–121, 25 across 1–99. Are the gaps deliberate, or unused slots?
+- **`EquipmentNametag`** is 37 files across 1–41. Which four are missing, and why?
+
+The remaining **305 prefixes have nothing but a file count**, which is not enough
+to identify them. A prefix-to-content mapping for those would be the single
+largest naming win — 4,898 of 17,936 files are named today, 27.3%.
 
 ## 5. Small confirmations
 

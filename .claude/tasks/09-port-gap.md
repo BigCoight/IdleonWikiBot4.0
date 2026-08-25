@@ -19,7 +19,7 @@ the one `docs/still-to-port.md` was generated from is the other one.
 | Tree | Repos | Era |
 | --- | ---: | --- |
 | `Desktop/IdleonWork/IdleonWikiBot3.0` — the maintainer's own | 120 | 2.28, no World 6/7 |
-| `Downloads/IdleonWikiBot3.0-master/IdleonWikiBot3.0-master` — the fork | 165 | current |
+| `IdleonWork/IdleonWikiBot3.0-master` — the fork | 165 | current |
 
 The fork is a **strict superset**: `set(own) - set(fork)` is empty. Decision 53
 makes it the port source and the denominator. Measured against it:
@@ -128,7 +128,13 @@ the aggregators, the item model shape and the next batch.
 
 Still open, and not blocking until the NPC group is reached:
 
-1. **`NpcHeadRepo`'s random MMM / starsign assignment.** Decision 4 says "seeded
+1. ~~**`NpcHeadRepo`'s random MMM / starsign assignment.**~~ **Answered
+   2026-08-25, decision 72: lift the 95 rolled values from the 3.0 tree's
+   exported `NpcHeadRepo.json` into `overrides/`, and roll fresh, name-seeded
+   values only for NPCs added later.** Keeps every value the wiki already shows.
+   The original question, for context:
+
+   **`NpcHeadRepo`'s random MMM / starsign assignment.** Decision 4 says "seeded
    from the NPC's name so it is stable". 3.0 does not do that: `doMMM` and
    `doStarsign` call `random.choice` on an unseeded global, once, and only for
    NPCs with no wiki page — every other NPC's values come off the wiki template.
