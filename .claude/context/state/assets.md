@@ -1,0 +1,48 @@
+# Assets, catalogued and named
+
+Measured, not estimated. Re-measure before trusting it.
+
+## Assets, measured
+
+`_assets.json` on 1.19, by kind:
+
+| Kind | Count | Size |
+| --- | ---: | ---: |
+| IMAGE | 17,069 | 39.0 MB |
+| SOUND | 408 | 12.3 MB |
+| MUSIC | 44 | 38.8 MB |
+| BINARY | 323 | 0.3 MB |
+| TEXT | 92 | 0.2 MB |
+| **Total** | **17,936** | **90.6 MB** |
+
+Images deduplicated by content hash: **16,232 distinct blobs, 38.6 MB** — 837 of
+the 17,069 are byte-identical to another. Of the image bulk, `assets/data` is
+16,122 files and 28.9 MB, `assets/graphics/1x` is 946 files and 10.1 MB.
+
+That 38.6 MB is the one-off seed for the content-addressed blob store in decision
+30. **Per-patch image churn is not measured** — only one asset manifest has ever
+been captured. Measure it at the second capture.
+
+### Naming, re-measured 2026-08-25 after the scene table landed
+
+| Route | Assets named |
+| --- | ---: |
+| Item — the filename *is* an item's internal name | 2,393 |
+| Family — a hand-confirmed binding in `asset_families.toml` | 1,113 |
+| Resource — Stencyl's `resources.mbs` | 1,074 |
+| **Scene — Stencyl's `scenes.mbs`, new** | **318** |
+| **Named** | **4,898 of 17,936 — 27.3%** |
+| Unnamed | 13,038 |
+
+Up from 4,580 and 25.5%. The 318 are `scene-<id>.mbs` and `scene-<id>.scn`, two
+files per map across 159 maps — the whole `scene-` family, which is why the
+estimate of "~318" turned out exact.
+
+**`scenes.mbs` only reads where the installed `default.pak` matches the bundle**,
+the same constraint `_resources.json` has. So 1.19 has scene names and the other
+four captures never can: their paks are gone.
+
+The largest unnamed families now are `FarmCrop` (330), `UISkillIcon` (295),
+`sprite-2-` (233), `CookingPlate` (215) and `Plat` (203). 1,699 unnamed files have
+no trailing number at all, so they have no family to bind.
+

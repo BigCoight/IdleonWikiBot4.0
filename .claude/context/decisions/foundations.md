@@ -1,0 +1,121 @@
+# Foundations
+
+The decisions that shaped the project and still govern every task. **Read these whatever you are working on.**
+
+Decision numbers are global across every file
+in this directory, so they never collide and never need renumbering.
+
+
+1. **Complete rewrite of 3.0, but port the models.** Same data, not byte-identical.
+
+2. **Keep**: both JSON exports (keyed and ordered), the TypeScript export, the
+   wikitext output ("for now — I hope to migrate away at some point"), and all the
+   enums ("that was nice on the typescript side and for data validity").
+
+3. **Drop**: `builds/`, `codesplitting.py`, `_parserTests`, and the wiki-scraping
+   repos (sets and notes).
+
+4. **Keep `NpcHeadRepo`**, including the random MMM / starsign assignment — "it was
+   a running joke". Seeded from the NPC's name so it is stable.
+
+5. **Not a package.** A codebase, pip for deps.
+
+6. **Fail loudly and fast is a pillar**, stated twice.
+
+7. **Prefer no regex** — meaning against JavaScript. Regex over text we generated
+   ourselves is fine.
+
+8. **One module per concept, snake_case filenames.**
+
+9. **Placeholders**: ignored in dict JSONs, kept in list JSONs.
+
+10. **Detailed docs**, and maintainability by others after the current maintainer stops: "Hopefully
+    others can maintain it after I am no longer maintaining it."
+
+11. **tree-sitter over esprima** — esprima is pure Python, last released 2020, too
+    slow for 24 MB.
+
+12. **pydantic v2 from the start** — "I tried to update to latest but it broke
+    everything so lets rewrite with v2 in mind."
+
+13. **Instances over class methods** for repositories.
+
+14. **Automatic repository discovery** — "Yes automatic is a great idea!"
+
+15. **Automatic camelCase aliasing**, not hand-written aliases.
+
+16. **Ordering preserved everywhere** — "sometimes ordering matters due to the
+    nature of the code."
+
+17. **`Meta` is not declared on the base `Model`.** Doing so triggers Pylance
+    `reportIncompatibleVariableOverride` on every subclass. Keys are validated
+    against `META_KEYS` at class creation instead, which also catches typos like
+    `mach_on` that Pylance never would.
+
+18. **Compare at model level**, with per-model opt-outs — "there are special cases
+    where I don't want to compare the model's items and the model as a whole, see
+    the recipedata."
+
+19. **Section discovery by prefix**, not a hardcoded list. 3.0's hardcoded five
+    item modules silently missed 481 items when `ItemDefinitions6` appeared.
+
+20. **Decipher the game's if/else logic into readable form**, write it to
+    `exported/`, not `docs/`. Remove scientific notation. Human-readable variable
+    names where possible.
+
+21. **The index atlas is cyclical**: names learned from the logic feed back so
+    `HolesInfo[42]` reads `HolesInfo[42 = BellCosts]`.
+
+22. **Minified names are not names.** Calling entry 35 of Spelunky "N" is worse
+    than admitting it is unidentified, because it looks like an answer. Filtering
+    took verified indices from a false 465 to a real 145.
+
+23. **`save.` prefix on player-state reads** (the maintainer: "a prefix like save or
+    something"). Also fixes a latent bug where `Research` — both a save attribute
+    and a shipped table — could be labelled with the wrong meaning.
+
+24. **Size coincidence is not evidence.** 127 asset families match some
+    repository's row count exactly; `MineH` matching `StatueRepo` at 32 apiece is
+    meaningless. A binding needs the game's own code plus a size that fits.
+
+68. **A worker commits its own task before reporting.** Added to the template as
+    step 7 on 2026-08-25. Until now nobody did, and it showed: three finished
+    tasks sat uncommitted at once on 2026-08-25 -- 49 files against three commits
+    in `git log` -- and Task 04's five new modules were still loose in the working
+    tree after it had marked itself done on the board.
+
+    That is a real exposure rather than untidiness. `archive/` is gitignored by
+    decision 50 and has no second copy, so an uncommitted working tree is the only
+    copy of the work, and a stray `git checkout` takes all of it.
+
+    The step is deliberately placed **after** the documentation updates, so the
+    commit carries the brief, the decision log and the board entry alongside the
+    code. A commit that changes behaviour without the reasoning beside it is the
+    thing this project's whole documentation habit exists to prevent.
+
+    Pushing stays out. There is no remote, and whether to have one is still open.
+
+
+73. **A worker reads only the context its task needs.** Split on 2026-08-25,
+    after measuring that every worker read **~20,900 tokens** before opening a
+    source file -- 12,000 of it the decisions log, most of which governed
+    somebody else's task.
+
+    `decisions_log.md` and `current_state.md` are now indexes; the content lives
+    in `context/decisions/*.md` and `context/state/*.md`, split by subject. Each
+    dispatch prompt names the files its task needs. Mean read-in is now **9,460
+    tokens, a 55% cut**, and the mechanical tasks are far below that -- Task 02
+    reads 5,075.
+
+    Two properties were kept deliberately. **Decision numbers stay global across
+    every file**, so nothing renumbers when a decision moves and two files
+    growing at once cannot collide -- which has happened. And the split is by
+    *subject*, not by task, so a decision has one obvious home rather than being
+    filed wherever it was convenient. The drift this replaced was real: decision
+    50, about the archive, was sitting under a heading about logic simplification
+    because it had been renumbered, and 69-72 were under "Task 03's findings"
+    because that section happened to be last when they were appended.
+
+    Worker findings moved to `state/findings.md`. They are measurements, not
+    decisions, and they were making the decisions log a third longer than it
+    needed to be.
