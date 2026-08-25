@@ -58,6 +58,7 @@ lines. This codebase does not need a sweeping restructure. Four specific places 
 | 11 | [Simplify the expressions](tasks/11-expression-simplify.md) | [dispatch](prompts/11-expression-simplify.md) | Sonnet | M | — **ready** | `logic/simplify.py`, `logic/rewrite.py`, `logic/residue.py` |
 | 12 | [Name the logic inputs](tasks/12-input-naming.md) | [dispatch](prompts/12-input-naming.md) | **Opus** | L | — **ready** | new tool, `overrides/logic_inputs.toml`, `docs/logic-inputs.md` |
 | 13 | [Back-fill the 93 historical bundles](tasks/13-historical-backfill.md) | [dispatch](prompts/13-historical-backfill.md) | **Opus** | L | — **ready** | `store/`, `archive/`; reads `codefiles/` |
+| 14 | [Archived images are gzip, not PNG](tasks/14-blob-decompression.md) | [dispatch](prompts/14-blob-decompression.md) | **Opus** | M | — **ready**, **before 13** | `store/blobs.py`, `store/capture.py`, `extract/pak.py`, `archive/blobs/` |
 
 Effort: S under an hour, M a session, L more than one session.
 
@@ -470,6 +471,10 @@ and anything you found that AJ should know about.
 
 ## Working agreements
 
+- **Anything the bundle cannot settle goes to
+  `docs/questions-for-the-developer.md`**, with its evidence, rather than being
+  guessed or dropped (decision 67). The developer holds the master
+  documentation; the list is asked in one go, not a question at a time.
 - Measure, do not assume. Every number in these documents came from running
   something. Re-measure before trusting them.
 - A generated report proposes; a human confirms. Tools write ranked evidence to

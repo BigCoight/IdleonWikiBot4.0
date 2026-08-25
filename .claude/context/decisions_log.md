@@ -613,3 +613,73 @@ should also try and name input variables better, but that may need another job."
 
     **`pow(x, n)` is left alone** at 422 sites. It is already readable, and `**`
     would be worse for the audience decision 62 is written for.
+
+## Corrections and new findings, 2026-08-25
+
+65. **`DNSM` is not save data. It is the developer's cache of calculated
+    values.** AJ, 2026-08-25: *"DNSM doesn't exist on the save .. that's usually
+    where the developer caches calculated values so he doesn't recalculate them
+    on every game loop."*
+
+    This corrects decision 23, which gives the `save.` prefix to everything read
+    through `getGameAttribute` except `CustomLists` and `CustomMaps`. The rule
+    was right about where the data comes from and wrong about what it means: the
+    prefix says "this is the player's saved state", and for DNSM that is false.
+
+    The scale, measured: **302 of 997 rules touch it**, across **2,242
+    `save.DNSM.<key>` sites and 262 distinct keys**. That is more mislabelled
+    sites than any single transform in Task 11 corrects. `DNSM` expands to
+    **`DummyNumbersStatManager`** -- the bundle uses both spellings as
+    `getGameAttribute` keys, 6,329 call sites for `DNSM` and 994 for the long
+    form -- and "Dummy" is this codebase's word for scratch state, as in
+    `DummyList` and `dummyMonsterNODE`. **1,040 of DNSM's keys end in `DN` or
+    `zDN`**, which reads as a "do not save" convention and corroborates AJ
+    directly.
+
+    Two consequences beyond the label:
+
+    - **The `hasOwnProperty` guard is a memoisation check.** 55 of the 65 guards
+      in the corpus target `save.DNSM` specifically. `if !hasOwnProperty(DNSM,
+      "AtomBonCalc1")` is not a property test, it is *"if this has not been
+      computed yet, compute it"*. Task 11 should render it as the cache-miss it
+      is rather than as a membership test, which would be technically correct and
+      still tell the reader the wrong thing.
+    - **Task 10's save-slot analysis needs re-reading against this.** It counted
+      1,885 numbered-slot reads across 55 attributes. DNSM's keys are named
+      rather than numbered so it is probably not in that count, but "55
+      attributes" and "55 DNSM guards" agreeing exactly is close enough to want
+      checking rather than assuming.
+
+    **What is not settled:** which of the other 120 `save.<container>` names are
+    genuine save state and which are caches. That cannot be read off the bundle
+    and is now the first entry on the developer question list.
+
+66. **Every image blob in the archive is a gzip stream saved under a `.png`
+    name.** Found 2026-08-25 after AJ reported that no PNG would open.
+
+    Measured: **all 16,232 blobs** begin `1f 8b 08`, which is gzip, not
+    `89 50 4e 47`. Decompressing one yields a valid 525x152 PNG, so nothing is
+    lost -- but no image viewer can open any of them, and side-by-side art was
+    the entire justification for the 38.6 MB store (decision 30).
+
+    The cause is that `default.pak` stores its assets compressed and
+    `Pak.read()` returns what is stored. The module already knew this for two
+    files -- its docstrings say `resources.mbs` and `scenes.mbs` come back
+    "still gzipped" -- and the knowledge was never applied to images.
+
+    A second question falls out and is genuinely open: `extract/runner.py`
+    hashes `pak.read(asset)`, so the content hash covers the *compressed* bytes.
+    A future build that recompresses an unchanged image at a different setting
+    would then report it as redrawn. Task 14 owns both.
+
+67. **Findings that cannot be settled from the bundle go to
+    `docs/questions-for-the-developer.md`.** AJ, 2026-08-25: the developer holds
+    the master documentation, so a cohesive list can be asked in one go rather
+    than a question at a time.
+
+    This is a working agreement, not a task. Anything a worker cannot resolve
+    from the game's own data -- a slot with no name, a family with no evidence,
+    a container whose nature is undecidable -- is written there with what is
+    already known and what specifically is being asked. The bar is the same as
+    `overrides/`: a question carries its evidence, so the developer is asked to
+    confirm or correct something rather than to explain from scratch.
