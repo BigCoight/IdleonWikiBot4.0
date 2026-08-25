@@ -148,7 +148,9 @@ def test_a_label_held_by_a_different_bundle_is_refused(tmp_path: Path) -> None:
     extract(tmp_path / "sections", "1.19", sha256="11" * 32)
     archive = take(tmp_path, "1.19")
     extract(tmp_path / "sections", "rebuilt", sha256="22" * 32)
-    with pytest.raises(LabelConflict, match="already captured"):
+    # The clash is now caught by the version table rather than by the register:
+    # a label names a hash there, and one name cannot name two.
+    with pytest.raises(LabelConflict, match="already names"):
         capture(
             archive,
             label="1.19",
@@ -172,7 +174,6 @@ def test_recapturing_replaces_in_place_rather_than_appending(tmp_path: Path) -> 
         version="1.18",
         sections_root=tmp_path / "sections",
         exported_root=tmp_path / "exported",
-        force=True,
     )
     assert [entry.label for entry in archive.entries()] == ["1.18", "1.19"]
 
@@ -323,14 +324,18 @@ def run(tmp_path: Path, *args: str) -> int:
 def test_capturing_the_same_bundle_twice_writes_nothing(
     tmp_path: Path, capsys: pytest.CaptureFixture[str]
 ) -> None:
+    # A new capture's directory is its short hash, not its label (decision 88).
+    # The label is data now, so nothing on disk is named after it and relabelling
+    # cannot leave a directory behind under the old name.
     extract(tmp_path / "sections", "1.19")
     assert run(tmp_path, "archive", "capture", "--version", "1.19") == 0
-    before = (tmp_path / "archive" / "1.19" / "manifest.json").stat().st_mtime_ns
+    manifest = tmp_path / "archive" / ("aa" * 32)[:12] / "manifest.json"
+    before = manifest.stat().st_mtime_ns
     capsys.readouterr()
 
     assert run(tmp_path, "archive", "capture", "--version", "1.19") == 0
     assert "already captured as 1.19" in capsys.readouterr().out
-    assert (tmp_path / "archive" / "1.19" / "manifest.json").stat().st_mtime_ns == before
+    assert manifest.stat().st_mtime_ns == before
 
 
 def test_force_captures_an_already_captured_bundle_again(
@@ -353,9 +358,10 @@ def test_update_on_an_unchanged_bundle_rebuilds_nothing(
     archive = Archive(tmp_path / "archive")
     archive.record(
         VersionEntry(
-            label="1.19",
             sha256=hashlib.sha256(bundle.read_bytes()).hexdigest(),
             captured="2026-08-24 12:00:00",
+            directory="1.19",
+            label="1.19",
         )
     )
 

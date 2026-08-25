@@ -459,3 +459,100 @@ in this directory, so they never collide and never need renumbering.
     The first capture stamped `1` is the next one taken. That comparison is both
     the first the tool will flag and the first that can actually be fixed,
     because 1.20's bundle and pak are archived.
+
+97. **A capture holds both the inputs and the derived artefacts.** The
+    maintainer, 2026-08-26, answering the contradiction Task 16 found between
+    decision 70's *"the derived JSON is dropped for new captures"* and decision
+    90's *"a capture is what our code produced at the time"*.
+
+    Those two cannot both hold. An inputs-only capture has **no** at-the-time
+    artefact, so every comparison touching it is re-derived by today's code --
+    which is precisely the *normalised* mode decision 90 rejected -- and
+    decision 96's `formatVersion`, stamped at capture, would describe nothing
+    that was ever written.
+
+    Measured, the honest option is also the cheap one: 1.20's four derived JSONs
+    are **12,343,765 bytes** against **47,938,144** of inputs, so keeping them
+    costs **+25.7%** on a capture that was already accepted at 45.6 MB. Decision
+    70's arithmetic -- *"a bundle is smaller than the artefacts it produces"* --
+    was right and is not the question; the question is whether the artefacts are
+    worth their 26%, and the answer is that they are the only record of what we
+    saw at the time.
+
+    So decision 70's storage clause is superseded: a capture stores
+    `bundles/<hash>.js.gz`, `paks/<hash>.pak`, **and** the four derived JSONs.
+    The inputs are what make re-derivation possible; the artefacts are what make
+    "at-the-time" mean anything.
+
+98. **`archive/blobs/` is frozen, not migrated and not deleted. The cache is a
+    separate store holding decompressed images.** The maintainer, 2026-08-26.
+
+    Decision 86 demoted the blob store to a cache on the grounds that *"with the
+    paks kept they are recoverable"*. Measured while implementing Task 16, that
+    is not yet true. Only 1.20's pak is archived -- Steam overwrote 1.19's before
+    the task ran -- and **76 blobs totalling 2,531,807 bytes are referenced by
+    1.19 and by nothing else.** They are the *before* half of redrawn art, which
+    is the exact thing decision 30 built the store for. Deleting the directory
+    would destroy them permanently.
+
+    So `archive/blobs/` keeps the treatment decision 71 gives 2.28's derived
+    JSON: grandfathered. Nothing writes to it again, nothing is removed from it,
+    and it is the image store for every capture up to and including 1.20.
+
+    The new cache lives at `cache/blobs/`, holds **decompressed** bytes, and is
+    seeded once by decompressing what `archive/blobs/` already has. That seeding
+    is lossless and fully verifiable: the archived filename is the packed hash,
+    so the packed bytes are checked *before* decompression and the picture is
+    checked by decoding its IHDR after. Rebuilding rather than migrating (the
+    brief's instruction) still holds for everything from 1.21 on, where a pak
+    exists; the seed is what covers the captures where one does not.
+
+99. **The image export is keyed on the display name, disambiguated by the
+    internal name.** The maintainer, 2026-08-26, closing the question decision 92
+    left to the worker.
+
+    Measured on 1.20, which is what settled it: a display name is **not** a
+    unique key. **352 display names are shared by 1,566 images**; `DONTFILL`
+    alone covers 278 and `NPCs` 121. The bare internal filename *is* unique --
+    **0 collisions across all 17,440 images** -- and every image is a `.png`.
+
+    So the export writes `<displayName>.png`, and on collision
+    `<displayName> (<internalName>).png`, which is unique by construction because
+    the internal name is. The **76.1% with no display name fall back to the
+    internal name alone** -- it is unique, it is what the game's own code calls
+    the file, and it is the honest answer where decision 22 forbids inventing a
+    better-looking one.
+
+    Mirroring the pak path was the obvious alternative and was rejected for
+    being no more readable than today: **16,477 of 17,440 images live in
+    `assets/data`**, so the mirror is one flat directory either way, just with
+    longer paths.
+
+100. **`capture` writes the version table's row; the table is hand-maintained
+     from then on.** The maintainer, 2026-08-26.
+
+     Decision 88 called `overrides/versions.toml` hand-maintained, which sits
+     awkwardly with `capture --label 1.21` already being handed the label. If
+     capture recorded nothing, patch day would stop being one command: `update`
+     would produce a changelog headed by a bare hash until somebody added a row.
+
+     So capture appends the row when the hash has none, `archive relabel`
+     rewrites it, and a human edits it freely thereafter. This is the only file
+     in `overrides/` that anything writes, so its header comment says so --
+     otherwise the next worker reads the directory's convention and assumes the
+     file is safe to regenerate.
+
+101. **`archive forget` never deletes an archived input unless asked.** Taken
+     while implementing Task 16, and recorded because the asymmetry is the whole
+     point of the command.
+
+     `forget` exists so that undoing a mislabelled capture is not a hand-edit
+     inside the one directory with no second copy. But a register entry and a
+     derived directory are both regenerable -- from the archived bundle, which
+     is what decision 97 keeps them for -- while `bundles/<hash>.js.gz` and
+     `paks/<hash>.pak` are regenerable from nothing at all once Steam has moved
+     on.
+
+     So `forget` removes the entry and the derived directory, prints where the
+     inputs are, and leaves them. `--inputs` deletes those too, and is a
+     separate word someone has to type on purpose.

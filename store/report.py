@@ -31,6 +31,15 @@ from diff.sections import diff_manifests
 from logic.rules import RuleRecord
 from store.archive import ArchivedVersion, MissingArtefact
 from store.entry import Artefact
+from store.rederive import read_or_rederive
+
+#: What produced the artefacts a report compared. Printed in every header,
+#: because the two answer different questions: at-the-time is "what changed
+#: between these builds as we saw them", re-derived is "what changed in the
+#: game". A reader who cannot tell which they hold reads our own model changes as
+#: the game's, which is the mistake decision 90 came from.
+AT_THE_TIME = "at-the-time artefacts, as each capture recorded them"
+REDERIVED = "re-derived from the archived bundles with today's code"
 
 #: Per-comparison list limits, matching the individual commands' defaults. They
 #: differ on purpose: 994 rules and 17,936 assets do not want the same cut-off.
@@ -59,6 +68,8 @@ class Changelog:
     old: ArchivedVersion
     new: ArchivedVersion
     comparisons: list[Comparison] = field(default_factory=list)
+    #: Which of the two questions this report answers. See :data:`AT_THE_TIME`.
+    mode: str = AT_THE_TIME
 
     @property
     def needs_attention(self) -> bool:
@@ -68,21 +79,56 @@ class Changelog:
     def incomplete(self) -> list[Comparison]:
         return [one for one in self.comparisons if not one.made]
 
+    @property
+    def rederived(self) -> bool:
+        return self.mode == REDERIVED
+
     def heading(self) -> str:
         return f"{self.old.label} -> {self.new.label}"
 
+    def format_warning(self) -> str | None:
+        """Whether the two captures were written by code of different shapes.
+
+        This is decision 96's entire payoff. Task 09 added two fields to the card
+        model after 1.19 was archived, and the next report said ``CardRepo: +1
+        ~272`` when the game had changed one card. A format version says the
+        shape moved; nothing else here can.
+        """
+        old, new = self.old.entry.format_version, self.new.entry.format_version
+        if old == new or self.rederived:
+            return None
+        return (
+            f"These two captures were written by different shapes of exported "
+            f"data -- format version {old} against {new}. Fields our own models "
+            f"gained or lost between them will be reported below as though the "
+            f"game changed them. Re-derive both sides to compare the game alone:"
+            f"\n    python -m cli changelog {self.old.label} {self.new.label} "
+            f"--rederive"
+        )
+
     def provenance(self) -> list[str]:
-        return [
-            f"{version.label:<8} {version.entry.short_hash}  "
-            f"steam {version.entry.steam_build or '-':<10} "
-            f"captured {version.entry.captured}"
-            for version in (self.old, self.new)
-        ]
+        rows = []
+        for version in (self.old, self.new):
+            entry = version.entry
+            note = ""
+            if entry.rederived:
+                which = ", ".join(one.value for one in entry.rederived)
+                note = f"  [{which} re-derived]"
+            rows.append(
+                f"{version.label:<8} {entry.short_hash}  "
+                f"steam {entry.steam_build or '-':<10} "
+                f"captured {entry.captured}  fmt {entry.format_version}{note}"
+            )
+        return rows
 
     def render(self) -> str:
         lines = [f"Changelog: {self.heading()}", ""]
+        lines.append(f"  compared using {self.mode}")
         lines.extend(f"  {row}" for row in self.provenance())
         lines.append("")
+        if (warning := self.format_warning()) is not None:
+            lines.append("!! " + warning)
+            lines.append("")
         for one in self.comparisons:
             lines.append("=" * 72)
             lines.append(one.title)
@@ -107,15 +153,30 @@ class Changelog:
         lines = [f"# {self.heading()}", ""]
         lines.append(f"Written {datetime.now().isoformat(' ', 'seconds')}.")
         lines.append("")
-        lines.append("| Version | Bundle | Steam build | Captured |")
-        lines.append("| --- | --- | --- | --- |")
+        lines.append(f"Compared using **{self.mode}**.")
+        lines.append("")
+        lines.append("| Version | Bundle | Steam build | Captured | Format | Provenance |")
+        lines.append("| --- | --- | --- | --- | --- | --- |")
         for version in (self.old, self.new):
             entry = version.entry
+            derived = (
+                ", ".join(f"{one.value} re-derived" for one in entry.rederived)
+                or "at capture"
+            )
             lines.append(
                 f"| {entry.label} | `{entry.short_hash}` | "
-                f"{entry.steam_build or '--'} | {entry.captured} |"
+                f"{entry.steam_build or '--'} | {entry.captured} | "
+                f"{entry.format_version} | {derived} |"
             )
         lines.append("")
+        if (warning := self.format_warning()) is not None:
+            lines.append(f"> **{warning.splitlines()[0]}**")
+            lines.append(">")
+            lines.append("> ```")
+            for line in warning.splitlines()[1:]:
+                lines.append(f"> {line.strip()}")
+            lines.append("> ```")
+            lines.append("")
         for one in self.comparisons:
             lines.append(f"## {one.title}")
             lines.append("")
@@ -133,10 +194,25 @@ def _absent(artefact: Artefact, title: str, error: MissingArtefact) -> Compariso
     return Comparison(artefact=artefact, title=title, body=str(error), made=False)
 
 
+def _read(version: ArchivedVersion, artefact: Artefact) -> Any:
+    """One artefact, produced from the archived bundle if the capture lacks it.
+
+    The extract-on-demand path, in the one place every comparison already went
+    through. A capture that kept its inputs can answer for an artefact it never
+    stored; one that kept neither raises :class:`MissingArtefact` naming the
+    command that writes it, exactly as before.
+    """
+    if version.holds(artefact) or version.archive is None:
+        return version.read(artefact)
+    return read_or_rederive(version.archive, version, artefact)
+
+
 def _sections(old: ArchivedVersion, new: ArchivedVersion) -> Comparison:
     title = "1. SECTIONS -- what the bundle gained or lost"
     try:
-        result = diff_manifests(old.read(Artefact.MANIFEST), new.read(Artefact.MANIFEST))
+        result = diff_manifests(
+            _read(old, Artefact.MANIFEST), _read(new, Artefact.MANIFEST)
+        )
     except MissingArtefact as error:
         return _absent(Artefact.MANIFEST, title, error)
     return Comparison(
@@ -151,8 +227,8 @@ def _data(old: ArchivedVersion, new: ArchivedVersion, limit: int) -> Comparison:
     title = "2. DATA -- which rows and fields moved"
     try:
         result = diff_keyed(
-            old.read(Artefact.DATA),
-            new.read(Artefact.DATA),
+            _read(old, Artefact.DATA),
+            _read(new, Artefact.DATA),
             old_version=old.label,
             new_version=new.label,
         )
@@ -180,8 +256,8 @@ def _logic(old: ArchivedVersion, new: ArchivedVersion, limit: int) -> Comparison
     title = "3. LOGIC -- which of the game's rules changed"
     try:
         result = diff_rules(
-            _formulas(old.read(Artefact.RULES)),
-            _formulas(new.read(Artefact.RULES)),
+            _formulas(_read(old, Artefact.RULES)),
+            _formulas(_read(new, Artefact.RULES)),
             old_version=old.label,
             new_version=new.label,
         )
@@ -199,8 +275,8 @@ def _assets(old: ArchivedVersion, new: ArchivedVersion, limit: int) -> Compariso
     title = "4. ASSETS -- what art was added, removed or redrawn"
     try:
         result = diff_assets(
-            old.read(Artefact.ASSETS),
-            new.read(Artefact.ASSETS),
+            _read(old, Artefact.ASSETS),
+            _read(new, Artefact.ASSETS),
             names=new.asset_names(),
             old_names=old.asset_names(),
             old_version=old.label,
@@ -220,6 +296,7 @@ def build_changelog(
     old: ArchivedVersion,
     new: ArchivedVersion,
     limit: int | None = None,
+    mode: str = AT_THE_TIME,
 ) -> Changelog:
     """Run all four comparisons over two captures.
 
@@ -229,10 +306,14 @@ def build_changelog(
         limit: One cut-off for every list, overriding the per-comparison
             defaults. Left alone by default, since the four are tuned to very
             different row counts.
+        mode: What produced the artefacts being compared. The caller re-derives
+            -- this only records which question the answer belongs to, because
+            re-deriving here would make it happen as a side effect of asking.
     """
     return Changelog(
         old=old,
         new=new,
+        mode=mode,
         comparisons=[
             _sections(old, new),
             _data(old, new, limit or DATA_LIMIT),

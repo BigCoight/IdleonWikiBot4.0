@@ -17,8 +17,13 @@ pass, flagged and counted), **510 tests**, `ruff` and `mypy --strict` clean over
 **303 files**. **19 recorded problems** -- 14 genuine duplicate names in the
 game's own data, and 5 lines counting the 41 items whose `typeGen` no model
 claims (decision 79). **Six** versions are captured in the archive -- 1.20 was taken
-2026-08-26 (`25daf0ee63c5`, Steam 24933264) -- with 16,646 image blobs, none of
-which open, and **no bundle or pak archived for any of them yet** (Task 16).
+2026-08-26 (`25daf0ee63c5`, Steam 24933264). Task 16 landed the same day:
+**1.20's `N.js` and `default.pak` are archived**, every capture from here keeps
+its inputs with no flag, and the 16,646 image blobs now open -- they are gzip
+streams in the frozen `archive/blobs/` and real PNGs in `cache/blobs/`.
+`python -m cli images --version 1.20` writes 17,440 named PNGs in 26 seconds, and
+`python -m cli release` assigns version numbers from `changes/`. The other five
+captures have no bundle and can never be re-derived.
 
 The "4,683 rows" this line used to carry does not reconcile with anything the
 export prints: `python -m cli export --version 1.19` now reports **27,471 rows
@@ -64,7 +69,7 @@ lines. This codebase does not need a sweeping restructure. Four specific places 
 | 13 | [Back-fill the 93 historical bundles](tasks/13-historical-backfill.md) | [dispatch](prompts/13-historical-backfill.md) | ~~Opus~~ | ~~L~~ | ❌ **cancelled** (decision 71) | `store/`, `archive/`; reads `codefiles/` |
 | 14 | [Archived images are gzip, not PNG](tasks/14-blob-decompression.md) | [dispatch](prompts/14-blob-decompression.md) | ~~Opus~~ | ~~M~~ | ➡️ **absorbed by 16** (decision 86) | `store/blobs.py`, `store/capture.py`, `extract/pak.py`, `archive/blobs/` |
 | 15 | [Generate the developer question list](tasks/15-developer-questions.md) | [dispatch](prompts/15-developer-questions.md) | Sonnet | M | ✅ **done** | `tools/questions.py` (new), `docs/questions-for-the-developer.md`, `docs/questions-internal.md` (new), `overrides/save_containers.toml` (new), `repos/overrides.py` |
-| 16 | [Archive the game's inputs; build `release`](tasks/16-archive-the-bundle.md) | [dispatch](prompts/16-archive-the-bundle.md) | **Opus** | L | — **RUN NEXT** (absorbs 14; unblocks step 7 for everyone) | `store/`, `archive/`, `cli.py`, `pyproject.toml`, `RELEASES.md`, `changes/` |
+| 16 | [Archive the game's inputs; build `release`](tasks/16-archive-the-bundle.md) | [dispatch](prompts/16-archive-the-bundle.md) | **Opus** | L | ✅ **done** 2026-08-26 (absorbed 14; `release` now exists, so step 7 works) | `store/` (new: `versions.py`, `release.py`, `rederive.py`, `images.py`), `extract/images.py` (new), `export/images.py` (new), `cli.py`, `app/`, `diff/assets.py`, `overrides/versions.toml` (new), `changes/` |
 | 17 | [Logic diff under-reports new rules](tasks/17-logic-diff-undercount.md) | [dispatch](prompts/17-logic-diff-undercount.md) | ~~Sonnet~~ | ~~S~~ | ➡️ **absorbed by 11** (decision 94) | `diff/logic.py` |
 
 Effort: S under an hour, M a session, L more than one session.
@@ -412,7 +417,9 @@ Still open, and none of them blocking.
   **Resolved 2026-08-26**, and better than proposed. Not a commit hash, which says
   the code differed without saying whether it differed in a way that matters — a
   **format version** (decision 96), bumped only when the shape of the exported
-  data changes. Task 16 builds it.
+  data changes. **Built and shipped 2026-08-26 by Task 16.** Every capture is
+  stamped, and a comparison across two different stamps warns in its header and
+  points at `--rederive`.
 
 - **Four of Task 07's decisions have no number yet.** Answered 2026-08-26 with
   full reasoning in "Task 07 is done" above and in `tasks/07-local-app.md`;
@@ -450,14 +457,27 @@ Still open, and none of them blocking.
   something it should not -- and which it is, is a question for whoever owns
   the rewriter, because the comment on that test says the number is meant to be
   looked at rather than silently moved.
-- **The exported JSON has moved under Task 09's item batch, and nothing has
-  re-captured 1.19 since.** `MonsterRepo.json` and `CardRepo.json` changed
-  (34 monster names un-title-cased, cards gained `category` and `order`),
-  `StatueRepo.json` changed (32 effects), and seven repositories are new. The
-  next `data-diff` against an archived 1.19 will report all of it as game
-  change, because the archive predates the fix. Re-capturing 1.19 clears it;
-  this task did not, because the capture is shared with Tasks 07, 14 and 16 and
-  they were live in the tree at the same time.
+- ~~**The exported JSON has moved under Task 09's item batch.**~~ **Closed
+  2026-08-26.** 1.19's `data.json` was re-derived by hand the same day
+  (61 repositories/23,998 rows → 68/27,204) and Task 16 folded that record from
+  `archive/1.19/PROVENANCE.md` into `index.json`, where every reader looks. The
+  general case now has machinery: `changelog --rederive`.
+
+- **The format version does not catch an overrides edit, and one is already
+  pending.** Found by Task 16 while re-deriving 1.20 from its archived inputs and
+  comparing against its own at-capture artefacts, with the game held constant:
+  `rules.json` was byte-identical, `manifest.json` differed only in provenance
+  strings, `assets.json` only by the new `imageHash` key — and `data.json`
+  differed in **`Misc/AssetRepo` alone, 35 rows, no field added or removed.**
+  Those 35 are every `Titan*` asset gaining a `displayName`, because Task 10
+  confirmed the `Titan` family binding *after* 1.20 was captured.
+
+  So the next 1.20 → 1.21 report will show 35 assets gaining names as though the
+  game named them, and **the format-version warning will not fire**, because no
+  model's shape changed. `--rederive` fixes it. Whether an overrides edit should
+  also bump a counter is the maintainer's call: it would fire far more often and
+  most of those firings would be about nothing, which is the argument that killed
+  the commit-hash proposal in the first place.
 - **`repos/overrides.py` is not repository code** and now has to be imported
   from `models/`. `models/item/specific/tables.py` is the single seam holding
   that import so the move is one line when Task 08 gets to it; nothing else
