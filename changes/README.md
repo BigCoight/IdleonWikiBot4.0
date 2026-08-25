@@ -21,5 +21,10 @@ format: false      # true if the shape of the exported data changed
 Write the bullets for someone reading the release notes in six months, not for
 whoever reviews the branch this week. Say what changed and what it measured.
 
+A bullet may run over several lines and keeps them. **A paragraph after a blank
+line is not a bullet and does not reach `RELEASES.md`** -- that is where the
+workings go, such as how the `format` flag was measured, which belong to whoever
+reviews the branch.
+
 `format` is measured, not judged: export the same capture with the old code and
 the new, and compare the keys. If they differ, it is `true`.

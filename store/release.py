@@ -170,11 +170,7 @@ def read_fragment(path: Path) -> Fragment:
             f"{path.name} declares bump {bump!r}. It must be one of: "
             f"{', '.join(LEVELS)}."
         )
-    bullets = [
-        line.rstrip()
-        for line in "---".join(parts[2:]).splitlines()
-        if line.strip().startswith(("-", "*"))
-    ]
+    bullets = _bullets("---".join(parts[2:]))
     if not bullets:
         raise ReleaseError(
             f"{path.name} lists no changes. A release entry with no body says "
@@ -187,6 +183,34 @@ def read_fragment(path: Path) -> Fragment:
         format_changed=meta.get("format", "false").lower() == "true",
         bullets=bullets,
     )
+
+
+def _bullets(body: str) -> list[str]:
+    """The fragment's list items, each with the lines that continue it.
+
+    A bullet keeps its continuation lines. Taking only lines that *start* with a
+    dash truncated every bullet to its first line, which turned a release entry
+    into a column of half-sentences -- and the whole point of a fragment is that
+    somebody reads it in six months.
+
+    A paragraph after a blank line is not a bullet and does not reach
+    ``RELEASES.md``. That is where a fragment puts its workings -- how a `format`
+    flag was measured, say -- which belong to whoever reviews the branch rather
+    than to the release notes.
+    """
+    bullets: list[str] = []
+    listing = False
+    for line in body.splitlines():
+        if line.strip().startswith(("-", "*")):
+            bullets.append(line.rstrip())
+            listing = True
+        elif not line.strip():
+            # A blank line ends the list. Prose appended to the last bullet would
+            # read as part of it.
+            listing = False
+        elif listing and bullets:
+            bullets[-1] += f"\n{line.rstrip()}"
+    return bullets
 
 
 def fragments(changes: Path = CHANGES) -> list[Fragment]:
