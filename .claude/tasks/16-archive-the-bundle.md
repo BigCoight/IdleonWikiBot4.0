@@ -101,12 +101,29 @@ shape each entry is, and every reader must handle both — the case decision 36'
 "a capture records what it lacks" was written for. Verify that rather than
 assuming it.
 
+**Two pieces of this task were done by hand on 2026-08-26**, before the task ran,
+because both were time-critical. Neither is yours to redo; both are yours to
+subsume:
+
+- **1.20's bundle and pak are already archived**, at exactly the layout below:
+  `archive/bundles/25daf0ee63c5.js.gz` (4.5 MB, 5.6:1) and
+  `archive/paks/25daf0ee63c5.pak` (43.4 MB). The round trip was verified. Your
+  `capture` must produce the same files for the next build and must not
+  duplicate these.
+- **1.19's `data.json` was re-derived** and `index.json`'s `repositories` for
+  1.19 corrected from 61 to 68. `archive/1.19/PROVENANCE.md` records what was
+  re-derived and what could not be; **fold it into `index.json` and delete the
+  file.** The at-capture originals are in `.rederive-backup/1.19-at-capture/`
+  (gitignored) — leave them until the maintainer has an off-machine backup.
+
 **Only the currently installed build can be back-filled.** Measured
 2026-08-26: no bundle or pak is archived for any capture, and Steam has already
 overwritten 1.19 with 1.20. So 1.19 can never be re-derived — only re-exported
 from the surviving `sections/1.19/`, which is old-code output for the extraction
-half of the pipeline. **1.20's bundle and pak are still installed: back-fill them
-as part of this task**, before the next patch takes them too. Leave every
+half of the pipeline. 1.20's inputs were back-filled by hand on the day, so
+the standing rule is what you build: **every capture archives its inputs,
+automatically, with no flag.** Re-deriving an old capture is the maintainer's
+call, made when a comparison needs it (decision 90). Leave every
 capture's derived JSON alone rather than deleting the only copy of something
 during a change to how copies are kept.
 
@@ -161,14 +178,33 @@ copy, which is the whole thing decision 50 avoided.
 - `archive list` shows what each capture holds, so the mixed shapes are visible.
 - **Delete nothing that exists.** Decision 71 keeps all four legacy captures.
 
-## Open questions — ask before building
+## Open questions — all three answered 2026-08-26
 
-1. **Which of the three hash options?** Recommend the third.
-2. **Where does the rebuilt blob cache live**, and is it gitignored? It is
-   regenerable, so it must not be anywhere precious.
-3. **Does `update` still write `exported/` as it does now?** The live export feeds
-   the wiki and the TypeScript build, so presumably unchanged — this task is about
-   what the *archive* keeps, not what the pipeline emits. Confirm.
+| Question | Answer |
+| --- | --- |
+| Which of the three hash options? | **Both** (decision 91). Packed hash stays the identity, so no archived `_assets.json` changes; the image hash goes beside it and lets the diff say whether the *file* or the *picture* changed. |
+| Where does the rebuilt blob cache live, and is it gitignored? | **Anywhere** (decision 92) — it is a cache. But a per-version export of the images under human-readable names is now required; see below. Both gitignored. |
+| Does `update` still write `exported/` as it does now? | **Yes**, unchanged. This task is about what the archive keeps, not what the pipeline emits. |
+
+One question is still open and belongs to the worker, answered with evidence:
+**only 27.3% of assets are named** — what do the other 72.7% get called in the
+image export? Their pak path is the obvious fallback and is at least unique.
+
+## Export the images under human-readable names
+
+Decision 92. The store and the export are different things and both are needed:
+
+| | Keyed by | Deduplicated | Gitignored | For |
+| --- | --- | --- | --- | --- |
+| the store | content hash | across every version | yes | keeping art a patch has since redrawn |
+| the export | the asset's name | no, one per version | yes | looking at, and the wiki |
+
+A hash-named file is unusable by a person; a name-keyed directory cannot
+deduplicate or survive a rename. Neither replaces the other.
+
+`exported/` is already gitignored, so the export belongs under it and inherits
+that. Write real PNGs — this is where decision 86's decompression has to be
+right, and where it will be obvious if it is not.
 
 ## Acceptance
 
@@ -181,11 +217,15 @@ copy, which is the whole thing decision 50 avoided.
 - `changelog` between 1.18 and the newest capture works across the mixed shapes.
 - Against an inputs-only capture, `changelog` extracts on demand, caches outside
   `archive/`, and is fast the second time.
-- 1.20's bundle and pak are back-filled from the installed build.
+- `capture` archives the inputs every time, with no flag to remember.
 - Re-deriving both sides of 1.19 → 1.20 is **not** possible (1.19 has no bundle),
   and the tool says so plainly instead of half-doing it. Prove the re-derive path
   on a pair that does have both, capturing the next build if that is what it
   takes.
+- Every named asset appears in the image export as a real PNG under its own name,
+  proved by decoding. The unnamed 72.7% appear under a stated, unique fallback.
+- An asset whose packed bytes change but whose picture does not is reported as
+  unchanged art, which the packed hash alone cannot do.
 - Every report states whether it compared at-the-time or re-derived artefacts.
 - `archive list` shows what each entry holds.
 - Nothing existing is deleted; `archive/` gains no regenerable data.

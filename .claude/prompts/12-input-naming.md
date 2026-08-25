@@ -1,5 +1,13 @@
 # Dispatch prompt — Task 12
 
+> **ABSORBED INTO TASK 11, 2026-08-26 (decision 94). Do not dispatch this.**
+> The work is unchanged and still has to happen; it runs inside Task 11 so that
+> one worker pays the read-in once. Dispatch [`11`](./11-*.md) instead, and read this
+> file's brief as part of it.
+
+---
+
+
 | | |
 | --- | --- |
 | **Task** | 12 — Name the logic inputs |

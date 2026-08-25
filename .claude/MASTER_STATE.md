@@ -50,22 +50,22 @@ lines. This codebase does not need a sweeping restructure. Four specific places 
 | # | Task | Prompt | Model | Effort | Blocked | Files |
 | --- | --- | --- | --- | --- | --- | --- |
 | 01 | [Version archive + `update`/`changelog`](tasks/01-version-archive.md) | [dispatch](prompts/01-version-archive.md) | **Opus** | L | ✅ **done** | `store/`, `archive/`, `cli.py`, `export/diff.py`, `export/run.py` |
-| 02 | [Split `cli.py` into a package](tasks/02-cli-package.md) | [dispatch](prompts/02-cli-package.md) | Sonnet | M | — **ready** | `cli.py` → `cli/`, `pyproject.toml` |
+| 02 | [Split `cli.py` into a package](tasks/02-cli-package.md) | [dispatch](prompts/02-cli-package.md) | ~~Sonnet~~ | ~~M~~ | ➡️ **absorbed by 08** (decision 94) | `cli.py` → `cli/`, `pyproject.toml` |
 | 03 | [Gather the four diffs into `diff/`](tasks/03-diff-package.md) | [dispatch](prompts/03-diff-package.md) | Sonnet | M | ✅ **done** | `diff/` (new: `__init__.py`, `sections.py`, `assets.py`, `logic.py`, `data.py`, `tokens.py`, `canonical.py`), `logic/rules.py` (new), plus import updates in `cli.py`, `store/report.py`, `store/capture.py`, `logic/markdown.py` |
 | 04 | [Split `extract/runner.py`](tasks/04-runner-split.md) | [dispatch](prompts/04-runner-split.md) | Sonnet | M | ✅ **done** | `extract/runner.py`, `extract/sections.py`, `extract/report.py`, `extract/assets_pass.py`, `extract/resource_pass.py`, `extract/scene_pass.py` (all new except `runner.py`) |
 | 05 | [The changelog document](tasks/05-gui.md) | [dispatch](prompts/05-changelog-page.md) | Sonnet | M | ✅ **done** (absorbed by 01) | `docs/changelog/`, a jinja2 template |
 | 06 | [Simplify the logic output](tasks/06-logic-simplification.md) | [dispatch](prompts/06-logic-simplification.md) | **Opus** | L | ✅ **done** | `logic/rewrite.py`, `logic/simplify.py` (new), `logic/residue.py` (new), `logic/diff.py`, `logic/report.py`, `logic/markdown.py`, `cli.py` |
 | 07 | [The local app](tasks/07-local-app.md) | [dispatch](prompts/07-local-app.md) | Sonnet | L | ✅ **done** | `app/` (new), `templates/app/` (new), `cli.py`, `store/archive.py`, `diff/assets.py`, `logic/rules.py`, `logic/markdown.py`, `diff/logic.py`, `store/report.py`, `pyproject.toml` |
-| 08 | [Codebase-wide cleanup and refactor](tasks/08-codebase-cleanup.md) | [dispatch](prompts/08-codebase-cleanup.md) | Sonnet | L | after 02 | everything not owned by another task |
+| 08 | [Split `cli.py`, then clean the codebase](tasks/08-codebase-cleanup.md) | [dispatch](prompts/08-codebase-cleanup.md) | Sonnet | L | — **ready** (absorbs 02) | everything not owned by another task |
 | 09 | [Close the port gap from 3.0](tasks/09-port-gap.md) | [dispatch](prompts/09-port-gap.md) | **Opus** | L | triage ✅ **done**; item batch ✅ **done** (65/160, 41%); enemy group **ready** | `tools/port.py`, `tools/port_coverage.py`, `overrides/port_map.toml`, `overrides/item_tables.toml`, `docs/still-to-port.md`, `repos/item/`, `models/item/`, `export/ts_export.py` |
 | 10 | [The identification backlog](tasks/10-identification-backlog.md) | [dispatch](prompts/10-identification-backlog.md) | **Opus** | L | **round 1 done, loop open** | `extract/scenes.py` (new), `extract/pak.py`, `extract/runner.py`, `repos/misc/asset_repo.py`, `tools/asset_families.py`, `docs/` |
-| 11 | [Simplify the expressions](tasks/11-expression-simplify.md) | [dispatch](prompts/11-expression-simplify.md) | Sonnet | M | — **ready** | `logic/simplify.py`, `logic/rewrite.py`, `logic/residue.py` |
-| 12 | [Name the logic inputs](tasks/12-input-naming.md) | [dispatch](prompts/12-input-naming.md) | **Opus** | L | — **ready** | new tool, `overrides/logic_inputs.toml`, `docs/logic-inputs.md` |
+| 11 | [Logic quality: expressions, names, honest diffs](tasks/11-expression-simplify.md) | [dispatch](prompts/11-expression-simplify.md) | **Opus** | L | — **ready** (absorbs 12, 17) | `logic/simplify.py`, `logic/rewrite.py`, `logic/residue.py` |
+| 12 | [Name the logic inputs](tasks/12-input-naming.md) | [dispatch](prompts/12-input-naming.md) | ~~Opus~~ | ~~L~~ | ➡️ **absorbed by 11** (decision 94) | new tool, `overrides/logic_inputs.toml`, `docs/logic-inputs.md` |
 | 13 | [Back-fill the 93 historical bundles](tasks/13-historical-backfill.md) | [dispatch](prompts/13-historical-backfill.md) | ~~Opus~~ | ~~L~~ | ❌ **cancelled** (decision 71) | `store/`, `archive/`; reads `codefiles/` |
 | 14 | [Archived images are gzip, not PNG](tasks/14-blob-decompression.md) | [dispatch](prompts/14-blob-decompression.md) | ~~Opus~~ | ~~M~~ | ➡️ **absorbed by 16** (decision 86) | `store/blobs.py`, `store/capture.py`, `extract/pak.py`, `archive/blobs/` |
 | 15 | [Generate the developer question list](tasks/15-developer-questions.md) | [dispatch](prompts/15-developer-questions.md) | Sonnet | M | ✅ **done** | `tools/questions.py` (new), `docs/questions-for-the-developer.md`, `docs/questions-internal.md` (new), `overrides/save_containers.toml` (new), `repos/overrides.py` |
 | 16 | [Archive the game's inputs](tasks/16-archive-the-bundle.md) | [dispatch](prompts/16-archive-the-bundle.md) | **Opus** | L | — **RUN NEXT** (absorbs 14) | `store/capture.py`, `store/entry.py`, `store/report.py`, `archive/` |
-| 17 | [Logic diff under-reports new rules](tasks/17-logic-diff-undercount.md) | [dispatch](prompts/17-logic-diff-undercount.md) | Sonnet | S | — **ready** | `diff/logic.py` |
+| 17 | [Logic diff under-reports new rules](tasks/17-logic-diff-undercount.md) | [dispatch](prompts/17-logic-diff-undercount.md) | ~~Sonnet~~ | ~~S~~ | ➡️ **absorbed by 11** (decision 94) | `diff/logic.py` |
 
 Effort: S under an hour, M a session, L more than one session.
 
@@ -379,7 +379,38 @@ with their reasoning as decisions 25–37 and 50 in `context/decisions_log.md` a
 the briefs have been rewritten to match. Do not reopen them; a worker that wants
 to is misreading the brief.
 
+### Answered 2026-08-26
+
+Eleven questions closed in one sitting; decisions 90–94 carry the reasoning.
+
+| Question | Answer |
+| --- | --- |
+| Capture semantics: at-the-time or normalised? | **At-the-time**, re-derived on request (90) |
+| Re-derive automatically on a mismatch? | **Explicit**, never automatic (90) |
+| Re-derive 1.19? | **Done by hand** the same day; only `data.json` could be brought forward (90) |
+| Archive 1.20's inputs? | **Done**, and every capture archives its inputs from now on (90) |
+| Asset content hash: packed, image, or both? | **Both** (91) |
+| Where does the blob cache live? | **Anywhere** — it is a cache. Plus a human-readable image export, gitignored (92) |
+| Does `update` still write `exported/`? | **Yes**, unchanged |
+| Hashless legacy captures in the version table? | **Omitted** (93) |
+| The 20 asset-family proposals | **Use them.** Only one was actually a proposal — see below |
+| The three off-by-ones | **Deferred**, deliberately |
+| Where does `archive/` get backed up? | The maintainer is handling it off-machine |
+| Should `index.json` record which code version produced a capture? | **Still open** — the one question left |
+
+**The round-1 asset-family report oversold itself.** It offered *"the 20
+best-evidenced"* families; measured, **19 of the 20 carry `repo = "?"` and
+`evidence = "?"`** — they are questions, not proposals. Exactly one, `Titan`,
+proposed a binding, and it is now confirmed (23 families, up from 22). Task 10's
+next round must be judged on **answers produced, not rows printed**, and the
+generator should say how many of each it found rather than counting both as
+proposals.
+
 Still open, and none of them blocking.
+
+- **Should `index.json` record which code version produced a capture?** Put to
+  the maintainer 2026-08-26 and not yet answered — it is a new field in the one
+  file with no second copy, so it is not being assumed.
 
 - **Four of Task 07's decisions have no number yet.** Answered 2026-08-26 with
   full reasoning in "Task 07 is done" above and in `tasks/07-local-app.md`;
@@ -635,3 +666,22 @@ and anything you found that the maintainer should know about.
 - Size coincidence is not evidence. This has produced wrong answers twice.
 - When a comparison reports implausibly much changing, the comparison is wrong
   before the game is. 510 of 994 rules "changed" turned out to be 13.
+- **Tokens are the budget. Spend them on work, not on re-reading.** Decision 94.
+  A worker pays its read-in -- currently ~9,500 tokens of standards, decisions and
+  state -- before it does anything at all, and pays it again on the next spawn.
+  That cost is fixed per task, so it is a **tax on splitting work up**.
+  - **Prefer one task that does three related things** over three tasks that each
+    re-read the same context. An S task that needs the full logic context is
+    mostly overhead; fold it into the L task standing beside it.
+  - Split only when the split buys something real: genuine parallelism, a
+    different specialism, a context that would not otherwise fit, or a merge
+    conflict avoided.
+  - **A dispatch prompt names only the files the task needs.** The reading lists
+    are tailored per task on purpose -- splitting `decisions_log.md` and
+    `current_state.md` into subject files cut read-in 55%, and that saving is
+    lost the moment someone reinstates "read everything".
+  - The same applies to the architect. Read the slice, not the file: `sed -n`
+    over `cat`, `grep -n` over reading to find, one measurement over three that
+    prove the same thing.
+  - It applies to output too. Say the number and what it means. A table beats a
+    paragraph; a paragraph restating the table is waste.

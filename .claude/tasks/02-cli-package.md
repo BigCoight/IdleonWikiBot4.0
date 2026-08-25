@@ -1,5 +1,17 @@
 # Task 02 — Split `cli.py` into a package
 
+**Status: ABSORBED INTO TASK 08, 2026-08-26 (decision 94).** Not cancelled --
+the work is real and still has to happen. What changed is that it stopped needing
+its own spawn.
+
+Task 08 was already blocked on this one and already owns 'everything not owned
+by another task'. Two spawns over the same codebase, the second waiting on the
+first, is the split decision 94 exists to prevent. Task 08 does the cli split
+first, then sweeps.
+
+The rest of this brief is the specification, and Task 08 executes it verbatim.
+
+
 ## Problem
 
 `cli.py` is 538 lines. `build_parser` alone is 226 of them: ten commands' worth of

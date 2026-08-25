@@ -362,3 +362,65 @@ in this directory, so they never collide and never need renumbering.
     installed and can be back-filled the moment Task 16 lands. Every patch until
     then is another capture that can never be re-derived, which is the argument
     for running Task 16 next.
+
+    **Settled 2026-08-26, with the maintainer:**
+
+    - **Re-derivation is explicit**, never automatic on a detected mismatch. A
+      report that silently changes what it means is how this defect was missed.
+    - **Inputs are archived on every capture**, without asking. Re-deriving an
+      old capture is the maintainer's call, made when a comparison needs it.
+    - **1.19's `data.json` was re-derived by hand**, before the machinery to do
+      it properly exists, because the maintainer asked and the comparison it
+      poisons is the current one. Recorded in `archive/1.19/PROVENANCE.md`.
+
+      Measured: **61 repositories → 68**, **23,998 rows → 27,204**, and
+      `CardRepo: +1 ~272` became `CardRepo: +1`. The whole data report went from
+      an unreadable wall to *"15 of 68 repositories changed"*, which is what a
+      patch actually looks like.
+
+      **Only `data.json` could be brought forward.** Export runs from
+      `sections/`, so it needs no bundle. Deciphering and extraction both read
+      the bundle, which Steam has overwritten -- so 1.19's `rules.json`,
+      `assets.json` and `manifest.json` are frozen as old-code output forever.
+      1.19 is the last capture that will have that problem.
+
+91. **Hash the packed bytes *and* the image.** The maintainer, 2026-08-26:
+    *"hash both"*. Task 16's third option.
+
+    `extract/assets_pass.py` hashes what `Pak.read()` returns, which is the
+    stored, compressed bytes -- so the content hash covers the file, not the
+    picture. A build that recompresses an unchanged image at a different setting
+    would report a redraw that never happened.
+
+    The packed hash stays the identity, so no archived `_assets.json` changes and
+    decision 52's one-time boundary is not triggered. The image hash goes beside
+    it, and the asset diff gains the distinction that matters to a reader: did
+    the **file** change, or did the **picture** change. Neither hash alone can
+    answer that.
+
+92. **The blob store is a cache and may live anywhere; images are also exported
+    under their human-readable names.** The maintainer, 2026-08-26: *"blobs can
+    live anywhere, but should be exported. We also need to export them in their
+    human readable names, it should be git ignored."*
+
+    Two separate things, and the distinction is the point:
+
+    - The **store** is content-addressed by hash, deduplicated across versions,
+      and exists so that art a patch has since redrawn is still readable. It is a
+      cache once the paks are archived (decision 86), so its location is free.
+    - The **export** is a per-version directory of ordinary `.png` files named
+      the way a person would name them, for looking at and for the wiki. It is
+      derived, so it is gitignored like the rest of `exported/`.
+
+    A hash-named file is unusable by a human and a name-keyed directory cannot
+    deduplicate or survive a rename, so neither replaces the other.
+
+    Open, and for the worker to answer with evidence: **only 27.3% of assets are
+    named.** What the other 72.7% are called in the export is a real question --
+    their pak path is the obvious fallback and it is at least unique.
+
+93. **The hash-to-version table lists only captures that have a hash.** The
+    maintainer, 2026-08-26: *"ignore the ones without a hash"*. `2.28`, `2.32`
+    and `2.35` came from 3.0's codefiles; they keep their directories and their
+    derived JSON under decision 71, but they get no row in
+    `overrides/versions.toml`. A table keyed by hash does not get a null key.

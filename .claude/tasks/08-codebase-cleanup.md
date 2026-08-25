@@ -1,6 +1,23 @@
-# Task 08 — Codebase-wide cleanup and refactor
+# Task 08 — Split `cli.py`, then clean the codebase
 
-**Status: blocked on Tasks 02, 03 and 04.** Task 06 landed 2026-08-25.
+**Absorbs Task 02 (decision 94). Unblocked** — Tasks 03, 04 and 06 all landed,
+and Task 02 was the only thing left in front of this one. Rather than spawn a
+worker to do 02 and a second worker to read the same codebase again and sweep it,
+this task does both, in that order.
+
+**Step one: `.claude/tasks/02-cli-package.md`, verbatim.** `cli.py` is 848 lines
+and `build_parser` is most of it. Land the package split, green, as its own
+commit on your branch.
+
+**Step two: the sweep below.** Do not start it until step one is green — the
+sweep's whole premise is that the structural tasks have landed, and the split is
+the last one.
+
+**One thing to check before you begin:** Task 16 adds `archive relabel` and
+`archive forget` subcommands. If it has landed, your split must carry them; if it
+is in flight, say so and expect to merge `main` into your branch before you
+finish. This is the one place on the board where two tasks touch the same
+surface.
 
 This is the sweep that happens
 *after* the structural tasks land, not instead of them. Running it first would

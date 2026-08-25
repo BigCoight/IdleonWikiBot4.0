@@ -1,4 +1,32 @@
-# Task 11 — Simplify the expressions
+# Task 11 — Logic quality: expressions, input names, honest diffs
+
+**Absorbs Task 12 and Task 17 (decision 94).** All three read the same logic
+context -- the same standards, the same decisions, the same state files -- and a
+worker pays that ~9,500-token read-in once per spawn. Task 17 was an S: an hour
+of work behind a full read-in, which is mostly overhead. So they run as one task,
+in this order:
+
+| | Was | What it is | Applies or proposes |
+| --- | --- | --- | --- |
+| 1 | Task 11 | Simplify the expressions | **applies** — every rewrite is provable |
+| 2 | Task 17 | The logic diff under-reports a new function's rules | **applies** — a count in a renderer |
+| 3 | Task 12 | Name the logic inputs | **proposes only** — nothing reaches `overrides/` unconfirmed |
+
+**The firewall between 1 and 3 is not negotiable.** Task 12's own brief argued it
+should be separate precisely because it is inference where Task 11 is proof:
+*"`x = (x + 1)` is `x += 1`, and a test says so... `t` is the atom index in
+`AtomCollider.AtomBonuses` and something else entirely in the next function."*
+Decision 22 still governs. Merging them saves a read-in; it does not merge their
+standards, and a worker that starts applying inferred names has failed the task.
+
+**Do 2 before 3.** The diff fix is an hour and touches one renderer; the naming
+loop is open-ended and may not finish in one session. Landing the cheap certain
+thing first means a session that runs out still delivers two of three.
+
+Read all three briefs. Steps 1 and 2 are unchanged from what those briefs say;
+this file is the one that governs order and scope.
+
+## The original Task 11 brief follows
 
 **Status: ready.** the maintainer answered the four open questions on 2026-08-25; they are
 decisions 60–64 in `.claude/context/decisions_log.md`. Do not reopen them.

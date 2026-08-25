@@ -2,7 +2,7 @@
 
 | | |
 | --- | --- |
-| **Task** | 08 — Codebase-wide cleanup and refactor |
+| **Task** | 08 — Split `cli.py`, then clean the codebase |
 | **Brief** | [`.claude/tasks/08-codebase-cleanup.md`](../tasks/08-codebase-cleanup.md) |
 | **Model** | **Sonnet** |
 | **Effort** | **L** (S under an hour, M a session, L more than one session) |
@@ -22,8 +22,9 @@ block below verbatim -- it is the Standardised Sub-Agent Prompt Template from
 You are a worker agent on IdleonWikiBot 4.0 at
 C:\Users\AJZul\Desktop\IdleonWork\IdleonWikiBot4.0
 
-TASK: 08 — Codebase-wide cleanup and refactor
+TASK: 08 — Split `cli.py`, then clean the codebase
 BRIEF: .claude/tasks/08-codebase-cleanup.md
+       .claude/tasks/02-cli-package.md   (absorbed, do this first)
 
 Follow these steps in order.
 
@@ -34,6 +35,7 @@ Follow these steps in order.
    - .claude/context/state/overview.md
    - .claude/context/state/structural.md
    - .claude/context/state/findings.md
+   - .claude/context/decisions/app.md
    - your task brief above
    **This list is deliberately short.** The decisions log and the state notes
    are split by subject; these are the parts that govern your task. Read more

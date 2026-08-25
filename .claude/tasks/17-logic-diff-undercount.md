@@ -1,5 +1,16 @@
 # Task 17 — The logic diff under-reports a new function's rules
 
+**Status: ABSORBED INTO TASK 11, 2026-08-26 (decision 94).** Not cancelled --
+the work is real and still has to happen. What changed is that it stopped needing
+its own spawn.
+
+An S task behind a full logic read-in is mostly overhead. The work is unchanged
+and it runs second in Task 11, before the open-ended naming loop, so a session
+that runs short still lands it.
+
+The rest of this brief is the specification, and Task 11 executes it verbatim.
+
+
 **Status: ready. Small.** Found on 2026-08-26 while checking the four diffs
 against the first real patch since they were built.
 
