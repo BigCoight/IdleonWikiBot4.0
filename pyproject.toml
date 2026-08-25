@@ -1,4 +1,13 @@
 # Tool configuration only. This project is a codebase, not an installable package.
+# The version therefore lives under [tool], not in a [project] table: a [project]
+# table would declare this installable, which it is not. See RELEASES.md.
+
+[tool.idleonwikibot]
+version = "4.0.0"
+# Bumped only when the shape of the exported data changes. Stamped into every
+# capture's index.json entry so a comparison across a change of shape can say so
+# rather than reporting our own models as the game's. Decision 96.
+format_version = 0
 
 [tool.ruff]
 line-length = 90

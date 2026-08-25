@@ -158,3 +158,49 @@ in this directory, so they never collide and never need renumbering.
 
     This does not license doing less. It licenses doing the same work in fewer,
     larger units, and reading less to do it.
+
+95. **A task declares a bump level; the number is assigned at merge.** The
+    maintainer, 2026-08-26: *"each task should add a subversion or version
+    depending on what it does, and a master change log can show what changed. I
+    leave it up to the subtasks to decide."*
+
+    **Workers never pick a number.** A worker writes `changes/<NN>-<slug>.md`
+    declaring `bump: minor | patch` and a `format` flag; `release` assigns the
+    number on `main` after the merge.
+
+    **Why that is safe under parallelism, which was the maintainer's question.**
+    Branches run in parallel, but merging into `main` is a queue of one -- two
+    branches cannot merge at the same instant. So version assignment sits at the
+    only point in the workflow that is already serialised, and collisions are
+    impossible by construction rather than prevented by locking. Reserving a
+    number up front fails instead: merge order is not work order, and an
+    abandoned branch burns a number forever.
+
+    **One file per task, so git never merges anything.** Distinct filenames merge
+    cleanly every time. A worker that edits `RELEASES.md` directly reintroduces
+    exactly the conflict this avoids -- so it does not, ever.
+
+    This is the same shape as decision numbering, and for the same reason: two
+    concurrent workers once both claimed decision 46, and the answer there was
+    also "report it, let the merge point assign it".
+
+    **Scheme.** `4.MINOR.PATCH`. Major stays at 4 -- it is the rewrite
+    generation, not a semver slot, and burning it on the first format change
+    would throw away the identity the project is named for.
+
+    | Level | Means |
+    | --- | --- |
+    | `minor` | a new capability -- a repository ported, a command added, a diff that did not exist |
+    | `patch` | a fix or a refactor; exported output byte-identical |
+
+    **Release on every merge**, the maintainer's choice. Merges are already
+    serialised, so it costs nothing, and it keeps a release traceable to exactly
+    one task.
+
+    The version lives in `pyproject.toml` under `[tool.idleonwikibot]`, not in a
+    `[project]` table -- that table would declare this installable, which the
+    file's own first line says it is not.
+
+    **`RELEASES.md`, never "changelog".** `docs/changelog/` is the *game's*
+    patch notes and the app serves them. Two things called changelog in one
+    repository is a trap every future worker walks into once.

@@ -10,8 +10,8 @@ global numbering prevents.
 
 | File | Decisions | Read it for |
 | --- | --- | --- |
-| [`decisions/foundations.md`](decisions/foundations.md) | 1–94 (28) | Foundations |
-| [`decisions/archive.md`](decisions/archive.md) | 25–93 (24) | The archive, the store and the blobs |
+| [`decisions/foundations.md`](decisions/foundations.md) | 1–95 (29) | Foundations |
+| [`decisions/archive.md`](decisions/archive.md) | 25–96 (25) | The archive, the store and the blobs |
 | [`decisions/app.md`](decisions/app.md) | 31–45 (5) | The changelog and the local app |
 | [`decisions/logic.md`](decisions/logic.md) | 38–65 (17) | Deciphering and simplifying the logic |
 | [`decisions/port.md`](decisions/port.md) | 53–84 (15) | The 3.0 port gap |

@@ -168,6 +168,36 @@ of JavaScript to answer the same question twice is waste; putting the answer in
 `archive/` puts regenerable data back into the one directory that has no second
 copy, which is the whole thing decision 50 avoided.
 
+## Build `release`, and the format version — decisions 95 and 96
+
+This is here rather than in its own task because it touches `index.json` and the
+re-derive path, both of which you are already rewriting. **It also unblocks every
+other task**: step 7 of the dispatch template now ends `python -m cli release`,
+and until that command exists every worker has to stop and say so. You are the
+bootstrap.
+
+**`python -m cli release`**, run on `main` after a merge:
+
+1. Read every fragment in `changes/` (format in `changes/README.md`).
+2. Take the highest `bump` across them — `minor` beats `patch`.
+3. Bump `[tool.idleonwikibot] version` in `pyproject.toml`; bump `format_version`
+   too if any fragment says `format: true`.
+4. Prepend an entry to `RELEASES.md` with the date, the version, and the
+   fragments' bullets. Do not rewrite what is already there.
+5. Delete the consumed fragments, and commit that as its own commit on `main`.
+6. **Refuse to run on a dirty tree, or with no fragments.** Both mean something
+   went wrong upstream, and inventing a release is worse than stopping.
+
+**The format version** (decision 96) is stamped into each capture's `index.json`
+entry at capture time, from `pyproject.toml`. Every existing capture is stamped
+**0** — provenance unknown. Then: **a comparison between two captures with
+different format versions says so in its header and points at re-derivation.**
+That is the whole payoff. Without it, the next model change produces another
+`CardRepo: +1 ~272` and someone has to notice by eye.
+
+Your own fragment is the first one `release` ever consumes, so run it on
+yourself. If it cannot handle its own release, it will not handle anyone else's.
+
 ## Scope
 
 - `store/capture.py` stores the gzipped bundle and the raw pak.
@@ -176,6 +206,8 @@ copy, which is the whole thing decision 50 avoided.
   decompresses.
 - `store/report.py` gains the extract-on-demand path.
 - `archive list` shows what each capture holds, so the mixed shapes are visible.
+- `cli release`, `pyproject.toml`'s two version fields, `RELEASES.md`, `changes/`.
+- `index.json` gains `formatVersion`; every existing entry is stamped `0`.
 - **Delete nothing that exists.** Decision 71 keeps all four legacy captures.
 
 ## Open questions — all three answered 2026-08-26
@@ -227,6 +259,11 @@ right, and where it will be obvious if it is not.
 - An asset whose packed bytes change but whose picture does not is reported as
   unchanged art, which the packed hash alone cannot do.
 - Every report states whether it compared at-the-time or re-derived artefacts.
+- `python -m cli release` consumes its own fragment and produces 4.1.0, or
+  whatever the levels come to — assigned by the tool, not typed by hand.
+- `release` refuses a dirty tree and refuses an empty `changes/`.
+- A comparison across differing format versions warns in its header; one within
+  the same format version does not.
 - `archive list` shows what each entry holds.
 - Nothing existing is deleted; `archive/` gains no regenerable data.
 - Tests, ruff, mypy clean.
