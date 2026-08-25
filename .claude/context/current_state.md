@@ -379,7 +379,7 @@ These supersede the table below, which predates `store/` and Task 06.
 228    0 br  cli.py:476                   build_parser           -> Task 02
 115    0 br  cli.py:716                   _add_archive_commands  -> Task 02
 104   37 br  tools/port.py:138            survey                 -> SPLIT, now 52/7
-101   10 br  extract/runner.py:156        extract_bundle         -> Task 04
+101   10 br  extract/runner.py:156        extract_bundle         -> SPLIT, now 52 lines
  81   19 br  tools/port.py:270            emit
  70    6 br  store/capture.py:128         capture                -> Task 08
  68   12 br  store/capture.py:249         _store_images          -> Task 08
@@ -401,6 +401,21 @@ branches). Both are template writers, the same shape as `build_parser`.
 `tools/` is also now inside mypy's `files` list -- 241 files, clean -- which was
 the one gap decision 36 left open, and it was left open because the four errors
 were all in `survey`.
+
+**`extract/runner.py` split, Task 04, 2026-08-25.** 403 lines and four bolted-on
+jobs (sections, assets, resources, and -- landed mid-task by Task 10 -- scenes)
+became five modules: `runner.py` (115, orchestration only), `sections.py` (168,
+the `Extractor` and the section pass), `report.py` (49, the two dataclasses),
+`assets_pass.py` (89), `resource_pass.py` (81), `scene_pass.py` (68, new).
+`extract_bundle` itself is 52 lines, down from 100. mypy's file count moves to
+**246**. Verified byte-identical: a real `extract --version 1.19` against the
+installed build, diffed `-rq` against both the checked-in `sections/1.19` and a
+second extraction run from the pre-split code in a scratch `git worktree` --
+zero differences in all 309 files either way. `export --version 1.19` still
+reports 61 repositories, 12 problems, matching the documented baseline. Detail
+and the one deliberate behaviour change (resource/scene failures are now
+recorded rather than silently dropped when the manifest cannot be parsed, which
+no captured version has ever triggered) are in `decisions_log.md`.
 
 ## Structural debt, measured
 

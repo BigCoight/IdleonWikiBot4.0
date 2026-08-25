@@ -13,9 +13,10 @@ rewrite of 3.0 — same data, new architecture, AST-based rather than regex-base
 61 repositories, **308 sections** (`_scenes` joined `_assets` and `_resources`),
 17,936 catalogued assets of which **4,898 are named (27.3%)**, 997 deciphered
 logic rules (264 still carry engine residue after Task 06's simplify pass,
-flagged and counted), **418 tests**, `ruff` and `mypy --strict` clean over **241
-files**. 12 recorded problems, all genuine duplicate names in the game's own
-data. Five versions are captured in the archive, with 16,232 image blobs.
+flagged and counted), **418 tests**, `ruff` and `mypy --strict` clean over **246
+files** (Task 04 split `extract/runner.py` into six modules, +5 files). 12
+recorded problems, all genuine duplicate names in the game's own data. Five
+versions are captured in the archive, with 16,232 image blobs.
 
 The "4,683 rows" this line used to carry does not reconcile with anything the
 export prints: `python -m cli export --version 1.19` reports **24,261 rows across
@@ -48,7 +49,7 @@ lines. This codebase does not need a sweeping restructure. Four specific places 
 | 01 | [Version archive + `update`/`changelog`](tasks/01-version-archive.md) | [dispatch](prompts/01-version-archive.md) | **Opus** | L | ✅ **done** | `store/`, `archive/`, `cli.py`, `export/diff.py`, `export/run.py` |
 | 02 | [Split `cli.py` into a package](tasks/02-cli-package.md) | [dispatch](prompts/02-cli-package.md) | Sonnet | M | — **ready** | `cli.py` → `cli/`, `pyproject.toml` |
 | 03 | [Gather the four diffs into `diff/`](tasks/03-diff-package.md) | [dispatch](prompts/03-diff-package.md) | Sonnet | M | — **ready** (06 landed) | `extract/diff.py`, `extract/asset_diff.py`, `logic/diff.py`, `export/diff.py` |
-| 04 | [Split `extract/runner.py`](tasks/04-runner-split.md) | [dispatch](prompts/04-runner-split.md) | Sonnet | M | — **ready** | `extract/runner.py`, `logic/rewrite.py` |
+| 04 | [Split `extract/runner.py`](tasks/04-runner-split.md) | [dispatch](prompts/04-runner-split.md) | Sonnet | M | ✅ **done** | `extract/runner.py`, `extract/sections.py`, `extract/report.py`, `extract/assets_pass.py`, `extract/resource_pass.py`, `extract/scene_pass.py` (all new except `runner.py`) |
 | 05 | [The changelog document](tasks/05-gui.md) | [dispatch](prompts/05-changelog-page.md) | Sonnet | M | — **ready** | `docs/changelog/`, a jinja2 template |
 | 06 | [Simplify the logic output](tasks/06-logic-simplification.md) | [dispatch](prompts/06-logic-simplification.md) | **Opus** | L | ✅ **done** | `logic/rewrite.py`, `logic/simplify.py` (new), `logic/residue.py` (new), `logic/diff.py`, `logic/report.py`, `logic/markdown.py`, `cli.py` |
 | 07 | [The local app](tasks/07-local-app.md) | [dispatch](prompts/07-local-app.md) | Sonnet | L | after 05 | new package, `cli.py` |
@@ -225,22 +226,28 @@ tools/*.py       -> logic.dispatch.branches_of   <- 06 has not touched this
 | --- | --- |
 | **09** port gap | **Safe.** Nothing in `repos/`, `models/`, `tools/port.py` imports `logic/`. |
 | **10** identification | **`scenes.mbs` is done and 06 has landed**, so the hold on the evidence-mining rounds is lifted. What 10 touched in `extract/` is `pak.py` and a new `scenes.py`, which is the seam with 04 — see below. |
-| **04** runner split | **Safe since 2026-08-25**, when its `logic/rewrite.py` rider was deferred for exactly this reason. |
+| **04** runner split | ✅ **done**. |
 | **02** cli package | **Now safe** — 06 landed and added its CLI surface. |
 | **03** diff package | **Now safe** — 06 landed, so `logic/diff.py` is free to move. Conflicts with **11** instead. |
 | **05** changelog | **Now safe** — `store/report.py`'s dependency on `logic.diff` has settled. |
-| **07** | Waits on 05. **08** waits on 02, 03, 04. |
+| **07** | Waits on 05. **08** waits on 02, 03. |
 
 Among 04, 09 and 10 themselves: 09 and 10 touch different files inside `tools/`
 and `docs/`, which is fine.
 
-**The 04/10 seam is now concrete, and 10 got there first.** 04 plans to wrap the
-resources pass in a new `resource_pass.py`. As of 2026-08-25 there are *two*
-passes to wrap, not one: `_extract_assets` in `extract/runner.py` returns
-`[assets, resources, scenes]`, and `extract/scenes.py` sits beside
-`extract/resources.py` reading `scene_table()` from `extract/pak.py`. Both passes
-are the same shape by construction, so 04's move is mechanical — but it must
-carry both, and `resource_pass.py` is now the wrong name for what it wraps.
+**The 04/10 seam hit exactly as predicted, and was caught in time.** Task 10
+committed a fourth pass (`_extract_scenes`, using its new `extract/scenes.py` and
+`extract/pak.py`'s `scene_table()`) to `extract/runner.py` on `main` while Task 04
+was already mid-flight, working from a read of the pre-Task-10 file. Task 04's
+worker caught the drift via `git status`/`git log` before writing anything to
+disk that would have overwritten it, and redid the split against the
+post-Task-10 file: four passes now, `extract/scene_pass.py` alongside
+`resource_pass.py`, `assets_pass.py` and `sections.py`, all the same shape.
+Verified byte-identical against a real `extract --version 1.19` both ways —
+against the checked-in `sections/1.19` and against a second extraction run from
+the pre-split code in a scratch worktree. The near-miss is worth naming for
+whoever runs the next parallel pair: the warning in this file said the seam was
+coming and it still needed a live `git status` to actually catch it.
 
 **Tasks 11 and 12 (added 2026-08-25).** 11 owns `logic/simplify.py`,
 `logic/rewrite.py` and `logic/residue.py`, so it conflicts with anything else in
@@ -294,16 +301,12 @@ with their reasoning as decisions 25–37 and 50 in `context/decisions_log.md` a
 the briefs have been rewritten to match. Do not reopen them; a worker that wants
 to is misreading the brief.
 
-Still open, and none of them blocking **except the first, which is**.
+Still open, and none of them blocking.
 
-- **Tasks 06, 09 and 10 are uncommitted.** 49 changed or new files sit in the
-  working tree against three commits in `git log`, and one of those three is a
-  documentation fix. `archive/` is gitignored by decision 50 and has no second
-  copy, so right now the working tree is the only copy of three tasks' work and a
-  bad `git checkout` would take all of it. Nothing has been committed on the maintainer's
-  behalf. One commit per task, in landing order, would fix it.
-
-
+- ~~**Tasks 06, 09 and 10 are uncommitted.**~~ **Resolved.** `git log` now shows
+  one commit per task (06, 09, 10, plus documentation-only commits), HEAD is
+  `8dffdcc`, and `git status` is clean apart from a task actively in flight.
+  Verified 2026-08-25 while closing out Task 04.
 - **Why is the archive local?** Decision 50 records what the maintainer chose on 2026-08-24
   and what it costs, but not the reason, and the reasoning is the half of a
   decision that stops it being reopened. One line from the maintainer completes it.
@@ -465,6 +468,17 @@ Follow these steps in order.
    - move any new questions into "Questions outstanding"
    - add anything you discovered to .claude/context/current_state.md, with
      measurements rather than impressions
+
+7. COMMIT. Everything above must have passed first.
+   - One commit, on the current branch. Never push, never amend a commit that is
+     not yours, and never commit if step 5 failed -- an unfinished task is
+     reported as unfinished, not committed and described as done.
+   - Check `git status` first and account for every file. Anything you did not
+     mean to create does not go in.
+   - Write the message the way this repository's `git log` already reads: a
+     subject line naming the task, then what changed, what you measured, and any
+     decision a reader would otherwise have to reverse-engineer. Not a file list.
+   - End the message with a `Co-Authored-By:` trailer naming the model you are.
 
 REPORT: what you changed, what you measured, what you deliberately did not do,
 and anything you found that the maintainer should know about.

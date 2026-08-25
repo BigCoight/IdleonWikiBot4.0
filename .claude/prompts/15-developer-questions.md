@@ -85,6 +85,17 @@ Follow these steps in order.
    - add anything you discovered to .claude/context/current_state.md, with
      measurements rather than impressions
 
+7. COMMIT. Everything above must have passed first.
+   - One commit, on the current branch. Never push, never amend a commit that is
+     not yours, and never commit if step 5 failed -- an unfinished task is
+     reported as unfinished, not committed and described as done.
+   - Check `git status` first and account for every file. Anything you did not
+     mean to create does not go in.
+   - Write the message the way this repository's `git log` already reads: a
+     subject line naming the task, then what changed, what you measured, and any
+     decision a reader would otherwise have to reverse-engineer. Not a file list.
+   - End the message with a `Co-Authored-By:` trailer naming the model you are.
+
 REPORT: what you changed, what you measured, what you deliberately did not do,
 and anything you found that the maintainer should know about.
 ```

@@ -683,3 +683,78 @@ should also try and name input variables better, but that may need another job."
     already known and what specifically is being asked. The bar is the same as
     `overrides/`: a question carries its evidence, so the developer is asked to
     confirm or correct something rather than to explain from scratch.
+
+## Task 04 — runner split, worker's findings
+
+Not numbered: per the hazard note in `MASTER_STATE.md`, numbering in this file
+is the architect's to assign. Recorded here so the reasoning is not lost.
+
+**The resource and scene passes independently re-read the asset manifest,
+rather than being handed the asset pass's already-parsed list.** The brief's
+pseudocode showed `resource_pass(bundle.data, ...)` taking the raw bytes, and
+that reading turned out to matter: the pre-split `_extract_assets` returned
+early with only its own `SectionResult` when the manifest failed to parse,
+never calling `_extract_resources` at all -- so a manifest failure produced one
+failed section in `_manifest.json`, not two, silently omitting the resources
+entry rather than recording it as failed. That contradicts the project's own
+"recorded as failed, not skipped" pillar (`coding_style.md`), and the brief
+independently names this exact coupling as "the smell" the split exists to
+remove. `resource_pass` and (once Task 10's scene table landed mid-task, see
+below) `scene_pass` now each call `read_manifest` themselves and report their
+own failure. This changes `_manifest.json`'s contents only in the case where
+the manifest cannot be parsed at all, which no captured version has ever hit --
+verified byte-identical against 1.19, where the manifest parses -- and costs a
+few thousand extra dict lookups against an extraction that also parses a 36 MB
+bundle.
+
+**Landed while Task 10 was in flight, and had to be redone once.** `MASTER_STATE.md`
+flagged this exact seam in advance -- "04 and 10 meet at a seam" -- and it was
+real: Task 10 committed a fourth pass (`_extract_scenes`, using
+`extract/scenes.py` and `extract/pak.py`'s `scene_table`) to `extract/runner.py`
+on `main` partway through this task, after this worker had already read the
+pre-Task-10 file and wired up a first split with only three passes. Overwriting
+`runner.py` with that first split would have silently deleted Task 10's work.
+Caught by `git status`/`git log` before anything was committed; the split was
+redone against the post-Task-10 `runner.py`, adding a fourth module,
+`extract/scene_pass.py`, matching `resource_pass.py`'s shape exactly (including
+the independent-manifest-read decision above, which Task 10's bolted-on
+`_extract_scenes` had inherited from `_extract_resources`).
+
+**Two of the brief's stated constraints do not hold, measured by grep.**
+`ASSETS_SECTION` and `RESOURCES_SECTION` are not imported from
+`extract/runner.py` by `repos/misc/asset_repo.py` -- that file defines its own
+copy of `RESOURCES_SECTION` (and, since Task 10, `SCENES_SECTION`) as a bare
+string literal, importing nothing from `extract`. Likewise `repos/version.py`
+does not import `load_section` or `_safe_filename` -- it reads
+`<version>/<section>.json` directly with its own `section()` method. The actual
+constraint is narrower than stated: `store/capture.py` imports
+`ASSETS_SECTION`, `RESOURCES_SECTION` and `DIGEST_LENGTH` from
+`extract.runner`, and `cli.py`, `store/update.py` and the tests import
+`extract_bundle`, `ExtractionReport` and `load_section` from there. All of
+those keep working -- `extract/runner.py` re-exports the constants via
+`__all__` -- so nothing broke, but the brief's named reason for keeping them at
+that import path was not the real one.
+
+`_safe_filename` was renamed to `safe_filename` (module `extract/sections.py`,
+no leading underscore) because it is now used across a module boundary --
+`extract/sections.py`'s own section pass and `extract/runner.py`'s
+`load_section` -- and a leading underscore signals module-private, which it no
+longer is.
+
+68. **A worker commits its own task before reporting.** Added to the template as
+    step 7 on 2026-08-25. Until now nobody did, and it showed: three finished
+    tasks sat uncommitted at once on 2026-08-25 -- 49 files against three commits
+    in `git log` -- and Task 04's five new modules were still loose in the working
+    tree after it had marked itself done on the board.
+
+    That is a real exposure rather than untidiness. `archive/` is gitignored by
+    decision 50 and has no second copy, so an uncommitted working tree is the only
+    copy of the work, and a stray `git checkout` takes all of it.
+
+    The step is deliberately placed **after** the documentation updates, so the
+    commit carries the brief, the decision log and the board entry alongside the
+    code. A commit that changes behaviour without the reasoning beside it is the
+    thing this project's whole documentation habit exists to prevent.
+
+    Pushing stays out. There is no remote, and whether to have one is still open.
+
