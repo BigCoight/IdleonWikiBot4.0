@@ -138,3 +138,23 @@ in this directory, so they never collide and never need renumbering.
     dissolving into a line of unrelated commits. No pushing: there is still no
     remote.
 
+
+
+94. **Token usage is a first-class constraint, and tasks are collapsed to
+    respect it.** The maintainer, 2026-08-26: *"if we are reading data from disk
+    and using tokens, we need to get the most out of those tokens... usage
+    minimization and token minimization are very important."*
+
+    The mechanism that matters: a worker's read-in is a **fixed cost per spawn**,
+    ~9,500 tokens after the context split. Ten small tasks pay it ten times for
+    the same context. So the board is kept **few and broad** rather than many and
+    narrow, and a task is split only when the split buys genuine parallelism, a
+    different specialism, or an avoided merge conflict -- never merely because
+    two pieces of work are conceptually distinct.
+
+    Applied the same day: Task 12 and Task 17 folded into Task 11, and Task 02
+    into Task 08. Seven open tasks became five, and three of the five are loops
+    that were already broad.
+
+    This does not license doing less. It licenses doing the same work in fewer,
+    larger units, and reading less to do it.

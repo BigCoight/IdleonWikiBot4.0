@@ -1,5 +1,17 @@
 # Task 12 — Name the logic inputs
 
+**Status: ABSORBED INTO TASK 11, 2026-08-26 (decision 94).** Not cancelled --
+the work is real and still has to happen. What changed is that it stopped needing
+its own spawn.
+
+It is a proposal loop and stays one -- the firewall between provable rewrites
+and inferred names is preserved in Task 11's brief, and decision 22 still
+governs. What changed is only who runs it: the same worker, after the two
+provable halves, on one read-in instead of a second spawn.
+
+The rest of this brief is the specification, and Task 11 executes it verbatim.
+
+
 **Status: ready**, but it is a proposal loop, not a transformation. It ends when
 The maintainer stops confirming, not when the code runs.
 

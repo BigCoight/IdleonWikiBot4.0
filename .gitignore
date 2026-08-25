@@ -32,3 +32,7 @@ archive/
 
 # Machine-local permissions, not a project setting.
 .claude/settings.local.json
+
+# One-off backup of an artefact re-derived by hand (decision 90). Delete once
+# the archive has a real off-machine backup.
+.rederive-backup/

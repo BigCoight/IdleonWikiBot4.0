@@ -1,5 +1,13 @@
 # Dispatch prompt — Task 02
 
+> **ABSORBED INTO TASK 08, 2026-08-26 (decision 94). Do not dispatch this.**
+> The work is unchanged and still has to happen; it runs inside Task 08 so that
+> one worker pays the read-in once. Dispatch [`08`](./08-*.md) instead, and read this
+> file's brief as part of it.
+
+---
+
+
 | | |
 | --- | --- |
 | **Task** | 02 — Split `cli.py` into a package |

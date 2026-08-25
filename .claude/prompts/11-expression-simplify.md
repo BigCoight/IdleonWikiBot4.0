@@ -2,13 +2,25 @@
 
 | | |
 | --- | --- |
-| **Task** | 11 — Simplify the expressions |
+| **Task** | 11 — Logic quality: expressions, input names, honest diffs |
 | **Brief** | [`.claude/tasks/11-expression-simplify.md`](../tasks/11-expression-simplify.md) |
-| **Model** | **Sonnet** |
-| **Effort** | **M** (S under an hour, M a session, L more than one session) |
-| **Status** | **Ready.** Decisions 60–64 settle all four forks. Follows Task 06, which built `logic/simplify.py` and the golden-corpus method this task reuses unchanged. |
+| **Model** | **Opus** |
+| **Effort** | **L** (S under an hour, M a session, L more than one session) |
+| **Status** | **Ready. Absorbs Tasks 12 and 17** (decision 94). Decisions 60–64 settle the simplification forks; decision 22 governs the naming half. |
 
-**Why this model.** Every transform here is provable and the risky ones were removed by the maintainer's answers: general bracket stripping is out (decision 60), `engine-cast` is out (61), inline conditionals are out (62). What remains is nine mechanical rewrites onto a pass that already exists, with a verification method Task 06 has already proved out. The three genuine traps — prefix-matching an augmented assignment, non-commuting `-` and `/`, and `.indexOf(y) == 0` meaning different things for strings and arrays — are each named in the brief with the negative test that catches them. That is a task Sonnet holds well; Opus would be paying for judgement the answers already removed.
+**Why this model.** Sonnet was right for the simplification half alone. The task
+now carries Task 12 as well, which is inference rather than proof, and the whole
+risk of the merge is a worker that lets the second half's standards leak into the
+first -- applying a *good-looking* inferred name the way it applied a provable
+rewrite an hour earlier. Holding two different standards of evidence inside one
+task, and knowing which one is in force, is the judgement being paid for.
+
+**Why this effort.** More than a session: nine mechanical rewrites, then a
+renderer fix, then an open-ended proposal loop that ends when the maintainer stops
+confirming rather than when the code runs. **Land them in that order** -- the
+cheap certain work first, so a session that runs short still delivers.
+
+**On the simplification half specifically.** Every transform here is provable and the risky ones were removed by the maintainer's answers: general bracket stripping is out (decision 60), `engine-cast` is out (61), inline conditionals are out (62). What remains is nine mechanical rewrites onto a pass that already exists, with a verification method Task 06 has already proved out. The three genuine traps — prefix-matching an augmented assignment, non-commuting `-` and `/`, and `.indexOf(y) == 0` meaning different things for strings and arrays — are each named in the brief with the negative test that catches them. That is a task Sonnet holds well; Opus would be paying for judgement the answers already removed.
 
 **Why this effort.** A session. Nine transform families over roughly 1,200 sites, but they are small and independent, and `logic/simplify.py` is already the right home. The golden-corpus review is the slow part, and Task 06 left the baseline in place.
 
@@ -22,8 +34,10 @@ block below verbatim -- it is the Standardised Sub-Agent Prompt Template from
 You are a worker agent on IdleonWikiBot 4.0 at
 C:\Users\AJZul\Desktop\IdleonWork\IdleonWikiBot4.0
 
-TASK: 11 — Simplify the expressions
+TASK: 11 — Logic quality: expressions, input names, honest diffs
 BRIEF: .claude/tasks/11-expression-simplify.md
+       .claude/tasks/17-logic-diff-undercount.md   (absorbed, run second)
+       .claude/tasks/12-input-naming.md            (absorbed, run third)
 
 Follow these steps in order.
 

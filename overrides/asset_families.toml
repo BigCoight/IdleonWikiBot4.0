@@ -177,3 +177,12 @@ repo = "DungeonItemRepo"
 offset = 0
 evidence = "code"
 note = "the second style of the same 48 items"
+
+# Confirmed by the maintainer 2026-08-26 from the round-1 report. The game reads
+# Titan's own section where it builds this filename, and 35 files match 35 rows.
+[[family]]
+prefix = "Titan"
+repo = "TitanRepo"
+offset = 0
+evidence = "code"
+note = "built beside a read of Titans in CurrentMap; the game's own answer"
