@@ -10,12 +10,12 @@ global numbering prevents.
 
 | File | Decisions | Read it for |
 | --- | --- | --- |
-| [`decisions/foundations.md`](decisions/foundations.md) | 1–68 (25) | Foundations |
-| [`decisions/archive.md`](decisions/archive.md) | 25–71 (16) | The archive, the store and the blobs |
+| [`decisions/foundations.md`](decisions/foundations.md) | 1–89 (27) | Foundations |
+| [`decisions/archive.md`](decisions/archive.md) | 25–90 (21) | The archive, the store and the blobs |
 | [`decisions/app.md`](decisions/app.md) | 31–45 (5) | The changelog and the local app |
 | [`decisions/logic.md`](decisions/logic.md) | 38–65 (17) | Deciphering and simplifying the logic |
-| [`decisions/port.md`](decisions/port.md) | 53–72 (8) | The 3.0 port gap |
-| [`decisions/identification.md`](decisions/identification.md) | 67 (1) | Naming things the game does not name |
+| [`decisions/port.md`](decisions/port.md) | 53–84 (15) | The 3.0 port gap |
+| [`decisions/identification.md`](decisions/identification.md) | 67–77 (5) | Naming things the game does not name |
 
 **Always read `decisions/foundations.md`.** Your dispatch prompt names the others
 your task needs.

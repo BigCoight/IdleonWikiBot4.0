@@ -2,11 +2,11 @@
 
 | | |
 | --- | --- |
-| **Task** | 16 — Archive the bundle, not what it generates |
+| **Task** | 16 — Archive the game's inputs, not its outputs |
 | **Brief** | [`.claude/tasks/16-archive-the-bundle.md`](../tasks/16-archive-the-bundle.md) |
 | **Model** | **Opus** |
-| **Effort** | **M** (S under an hour, M a session, L more than one session) |
-| **Status** | **Ready, but run Task 14 first** — both rewrite `archive/`, which has no second copy. Two open questions in the brief. |
+| **Effort** | **L** (S under an hour, M a session, L more than one session) |
+| **Status** | **Ready, and the one to run next.** Absorbs Task 14. Decisions 85–88 and 90 settle the shape; three open questions in the brief, ask before building. |
 
 **Why this model.** The code is small; the reasoning around it is not. This
 changes what the archive means -- from "the outputs, kept" to "the input, kept" --
@@ -17,10 +17,17 @@ from, which would put derivable data back into the one directory with no backup
 and quietly undo decision 50. A worker that has not internalised why the archive
 is local will walk into that.
 
-**Why this effort.** A session. Gzip on capture, an `index.json` that records
-which shape an entry is, the extract-on-demand path with its cache, and enough
-testing of the mixed archive to be sure the four grandfathered captures still
-compare.
+**Why this effort.** More than a session, and it grew. Gzip on capture, storage
+keyed by hash with the label moved to an override table, `relabel` and `forget`,
+an `index.json` that records which shape an entry is, the blob cache rebuilt and
+decompressed, the extract-on-demand path with its cache, the re-derive mode
+decision 90 asks for, and enough testing of the mixed archive to be sure the four
+grandfathered captures still compare.
+
+**Time-critical.** 1.20's bundle and pak are on disk now because the maintainer
+has that build installed. The next Steam patch takes them, and a capture without
+its inputs can never be re-derived. Every patch this task waits through costs one
+permanently.
 
 Everything above is dispatch metadata and is not part of the prompt. Paste the
 block below verbatim -- it is the Standardised Sub-Agent Prompt Template from
@@ -32,7 +39,7 @@ block below verbatim -- it is the Standardised Sub-Agent Prompt Template from
 You are a worker agent on IdleonWikiBot 4.0 at
 C:\Users\AJZul\Desktop\IdleonWork\IdleonWikiBot4.0
 
-TASK: 16 — Archive the bundle, not what it generates
+TASK: 16 — Archive the game's inputs, not its outputs
 BRIEF: .claude/tasks/16-archive-the-bundle.md
 
 Follow these steps in order.

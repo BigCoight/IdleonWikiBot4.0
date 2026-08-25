@@ -319,3 +319,46 @@ in this directory, so they never collide and never need renumbering.
     `archive` also needs `relabel` and `forget` commands, so neither operation is
     a hand-edit again. Both fold into Task 16.
 
+
+90. **A capture is what our code produced at the time. Old ones are re-derived
+    from the archived inputs when a comparison needs it.** The maintainer,
+    2026-08-26: *"should be at the time, we can regenerate old ones via the
+    stored Ns and paks."*
+
+    The question came from a real defect. Comparing 1.19 to 1.20 reported
+    `CardRepo: +1 ~272` with `category: null -> Blunder Hills`. The game did not
+    change 272 cards; Task 09 added `category` and `order` to the card model
+    *after* 1.19 was archived, so the diff compared an artefact built by old
+    models against one built by new ones. Every model change we make will do this
+    to the next changelog. Decision 52 named this shape once for the logic
+    output, as a one-time boundary; for data it recurs on every model change.
+
+    Two answers were possible and the maintainer chose the first:
+
+    - **At-the-time** — an archived artefact is a historical record and is never
+      rewritten. Honest about what we knew when. Poisons cross-code-change diffs
+      until the older side is re-derived.
+    - **Normalised** — rewrite old artefacts whenever the models change. Clean
+      diffs, but the archive stops recording anything about our own history and
+      every rewrite touches the one directory with no second copy.
+
+    So the archived artefact is immutable, and **the fix for a poisoned diff is
+    re-derivation, not rewriting**: extract the older capture's archived bundle
+    and pak with today's code, into the cache outside `archive/`, and compare
+    that. This is the same extract-on-demand path Task 16 already builds for
+    inputs-only captures -- it gains a second reason to run and an explicit
+    trigger, rather than only firing when an artefact is absent.
+
+    **A report must say which it did.** A diff of two at-the-time artefacts and a
+    diff of two re-derived ones answer different questions -- "what changed
+    between these two builds as we saw them" versus "what changed in the game" --
+    and a reader who cannot tell which they are holding will read our own model
+    changes as the game's. That is exactly the mistake this decision came from.
+
+    **This only works forwards.** Measured 2026-08-26: no bundle or pak is
+    archived for any capture. Steam has overwritten 1.19, so 1.19 can never be
+    re-derived -- only re-exported from the surviving `sections/1.19/`, which is
+    itself old-code output for the extraction half. 1.20's bundle is still
+    installed and can be back-filled the moment Task 16 lands. Every patch until
+    then is another capture that can never be re-derived, which is the argument
+    for running Task 16 next.
