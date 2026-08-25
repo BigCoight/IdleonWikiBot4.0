@@ -43,15 +43,15 @@ from datetime import datetime
 from pathlib import Path
 from typing import Any
 
-from export.diff import diff_exports
+from diff.assets import diff_asset_versions
+from diff.data import diff_exports
+from diff.logic import diff_logic_versions
+from diff.sections import diff_versions
 from export.run import export_all
 from export.validate import compare_repo, render
-from extract.asset_diff import diff_asset_versions
-from extract.diff import diff_versions
 from extract.pak import PakError, load_pak
 from extract.runner import extract_bundle
 from extract.source import BUNDLE_PATH, GameNotFound, find_game, load_bundle
-from logic.diff import diff_logic_versions
 from logic.markdown import write_all
 from logic.report import Decipherer
 from logic.residue import RESIDUE_FILE

@@ -9,12 +9,13 @@ IdleonWikiBot 4.0 extracts Legends of Idleon's game data from the shipped
 JavaScript bundle and publishes it to idleon.info and a wiki. It is a complete
 rewrite of 3.0 — same data, new architecture, AST-based rather than regex-based.
 
-**Build state: working and clean.** Re-measured 2026-08-25 after Task 10:
+**Build state: working and clean.** Re-measured 2026-08-25 after Task 03:
 61 repositories, **308 sections** (`_scenes` joined `_assets` and `_resources`),
 17,936 catalogued assets of which **4,898 are named (27.3%)**, 997 deciphered
 logic rules (264 still carry engine residue after Task 06's simplify pass,
-flagged and counted), **418 tests**, `ruff` and `mypy --strict` clean over **246
-files** (Task 04 split `extract/runner.py` into six modules, +5 files). 12
+flagged and counted), **420 tests**, `ruff` and `mypy --strict` clean over **251
+files** (Task 04 split `extract/runner.py` into six modules; Task 03 gathered
+the four diffs into `diff/`, seven modules, plus `logic/rules.py`). 12
 recorded problems, all genuine duplicate names in the game's own data. Five
 versions are captured in the archive, with 16,232 image blobs.
 
@@ -48,7 +49,7 @@ lines. This codebase does not need a sweeping restructure. Four specific places 
 | --- | --- | --- | --- | --- | --- | --- |
 | 01 | [Version archive + `update`/`changelog`](tasks/01-version-archive.md) | [dispatch](prompts/01-version-archive.md) | **Opus** | L | ✅ **done** | `store/`, `archive/`, `cli.py`, `export/diff.py`, `export/run.py` |
 | 02 | [Split `cli.py` into a package](tasks/02-cli-package.md) | [dispatch](prompts/02-cli-package.md) | Sonnet | M | — **ready** | `cli.py` → `cli/`, `pyproject.toml` |
-| 03 | [Gather the four diffs into `diff/`](tasks/03-diff-package.md) | [dispatch](prompts/03-diff-package.md) | Sonnet | M | — **ready** (06 landed) | `extract/diff.py`, `extract/asset_diff.py`, `logic/diff.py`, `export/diff.py` |
+| 03 | [Gather the four diffs into `diff/`](tasks/03-diff-package.md) | [dispatch](prompts/03-diff-package.md) | Sonnet | M | ✅ **done** | `diff/` (new: `__init__.py`, `sections.py`, `assets.py`, `logic.py`, `data.py`, `tokens.py`, `canonical.py`), `logic/rules.py` (new), plus import updates in `cli.py`, `store/report.py`, `store/capture.py`, `logic/markdown.py` |
 | 04 | [Split `extract/runner.py`](tasks/04-runner-split.md) | [dispatch](prompts/04-runner-split.md) | Sonnet | M | ✅ **done** | `extract/runner.py`, `extract/sections.py`, `extract/report.py`, `extract/assets_pass.py`, `extract/resource_pass.py`, `extract/scene_pass.py` (all new except `runner.py`) |
 | 05 | [The changelog document](tasks/05-gui.md) | [dispatch](prompts/05-changelog-page.md) | Sonnet | M | — **ready** | `docs/changelog/`, a jinja2 template |
 | 06 | [Simplify the logic output](tasks/06-logic-simplification.md) | [dispatch](prompts/06-logic-simplification.md) | **Opus** | L | ✅ **done** | `logic/rewrite.py`, `logic/simplify.py` (new), `logic/residue.py` (new), `logic/diff.py`, `logic/report.py`, `logic/markdown.py`, `cli.py` |
@@ -68,18 +69,15 @@ Effort: S under an hour, M a session, L more than one session.
 redone if attempted first. 04 is independent and can run in parallel. 05 produces
 the renderer 07 serves. 07 is the app the maintainer asked for on 2026-08-24.
 
-**Ordering hazard (resolved for 06).**
+**Ordering hazard, resolved.** 03 and 06 both touched `logic/diff.py`; 06
+landed first (decision 49) and taught it to normalise both sides so its
+reformat cannot masquerade as a game change (decision 40), then 03 moved the
+*finished* module -- canonicaliser and all -- into `diff/logic.py` and
+`diff/canonical.py`. The `_residue.json` sidecar Task 07's rule browser reads
+is untouched by either.
 
-- **03 and 06 both change `logic/diff.py`.** 06 landed first (decision 49) and
-  taught `logic/diff.py` to normalise both sides so its reformat cannot masquerade
-  as a game change (decision 40). Task 03 now **moves the finished module** to
-  `diff/logic.py` -- it must carry across the new `normalise`/`unbracketed` and the
-  `_canonical` notation canonicaliser they call, not the pre-06 versions. The new
-  `_residue.json` sidecar is read by Task 07's rule browser, not the diff.
-- **07 is not blocked on 06, but is much less useful before it.** The rule
-  browser's residue filter has nothing to filter on until 06 lands.
-
-06 can start now and does not touch anything 01 is still finishing.
+**07 is not blocked on 06, but is much less useful before it.** The rule
+browser's residue filter has nothing to filter on until 06 lands (06 is done).
 
 ### Task 01 is done
 
@@ -228,9 +226,9 @@ tools/*.py       -> logic.dispatch.branches_of   <- 06 has not touched this
 | **10** identification | **`scenes.mbs` is done and 06 has landed**, so the hold on the evidence-mining rounds is lifted. What 10 touched in `extract/` is `pak.py` and a new `scenes.py`, which is the seam with 04 — see below. |
 | **04** runner split | ✅ **done**. |
 | **02** cli package | **Now safe** — 06 landed and added its CLI surface. |
-| **03** diff package | **Now safe** — 06 landed, so `logic/diff.py` is free to move. Conflicts with **11** instead. |
-| **05** changelog | **Now safe** — `store/report.py`'s dependency on `logic.diff` has settled. |
-| **07** | Waits on 05. **08** waits on 02, 03. |
+| **03** diff package | ✅ **done**. |
+| **05** changelog | **Now safe** — `store/report.py`'s dependency on `diff.logic` (was `logic.diff`) has settled. |
+| **07** | Waits on 05. **08** waits on 02. |
 
 Among 04, 09 and 10 themselves: 09 and 10 touch different files inside `tools/`
 and `docs/`, which is fine.
@@ -249,12 +247,40 @@ the pre-split code in a scratch worktree. The near-miss is worth naming for
 whoever runs the next parallel pair: the warning in this file said the seam was
 coming and it still needed a live `git status` to actually catch it.
 
-**Tasks 11 and 12 (added 2026-08-25).** 11 owns `logic/simplify.py`,
-`logic/rewrite.py` and `logic/residue.py`, so it conflicts with anything else in
-`logic/` — including **03**, which moves `logic/diff.py`, because 11's output
-change has to keep passing 06's diff normalisation. 12 is disjoint *unless* its
-open question 1 is answered "rewrite the bodies", which would put it in
-`logic/` too. **Run 11 before 12.** Both are safe alongside 09.
+**Tasks 11 and 12.** 11 owns `logic/simplify.py`, `logic/rewrite.py` and
+`logic/residue.py`, so it conflicts with anything else in `logic/` -- which
+`diff/canonical.py`'s `normalise`/`unbracketed` now sit outside of, since 03
+moved them out of `logic/diff.py`. 11's output change still has to keep
+passing that canonicalisation, wherever it lives; the file just moved. 12 is
+disjoint *unless* its open question 1 is answered "rewrite the bodies", which
+would put it in `logic/` too. **Run 11 before 12.** Both are safe alongside 09.
+
+### Task 03's diff-package split
+
+Done 2026-08-25, and it hit the same seam-detection story Task 04 did, in the
+other direction: `logic/diff.py` had grown from the 374 lines the brief quoted
+to 600 by the time this task ran, because Task 06 (which had to land first,
+decision 49) added a ~250-line notation canonicaliser. The brief's own
+`tokens.py` rationale -- self-contained, fiddly, reusable -- was extended to a
+second new module, `diff/canonical.py`, to keep every file in the package
+under 250 lines. `write_rules`/`rules_of`/`load_rules`/`RULES_FILE` went to a
+new `logic/rules.py` rather than `diff/` or `store/`, the brief's two guesses:
+measured by grep, only `logic/markdown.py` calls the writer, and `store/`
+wants only a filename constant and the actual comparison. Full reasoning for
+all three findings, plus the render-signature question the brief explicitly
+asked the worker to decide, is in `decisions_log.md`, "Task 03 — the diff
+package, worker's findings".
+
+**One thing this task found and did not fix.** `logic-diff 1.18 1.19` now
+reports 278 changed rules rather than the long-quoted 13 -- not a regression
+(the canonicaliser moved verbatim), but decision 52's named boundary finally
+showing up in a live command: the archive's 1.19 capture is in the
+post-Task-06 rule format, 1.18's is not, so the 260 structurally-reformatted
+rules read as changed until both sides are re-run through the current
+pipeline. 1.18's bundle is not gone -- `idleon1.18.txt` is in the 3.0 fork's
+`codefiles/` -- so re-capturing it is possible; it just was not this task's
+job. Sharpens the existing "Re-capture 1.19 after Task 06" item below: it is
+now visibly wrong in a command output, not only in the archive's stored form.
 
 #### The hazard that has already bitten us
 

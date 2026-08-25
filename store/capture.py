@@ -18,13 +18,13 @@ from datetime import datetime
 from pathlib import Path
 from typing import Any
 
-from export.diff import load_keyed
+from diff.data import load_keyed
 from export.json_export import compact
 from extract.errors import ExtractionError
 from extract.manifest import read_manifest
 from extract.pak import Pak
 from extract.runner import ASSETS_SECTION, DIGEST_LENGTH, RESOURCES_SECTION
-from logic.diff import RULES_FILE
+from logic.rules import RULES_FILE
 from store.archive import Archive
 from store.blobs import digest_of
 from store.entry import Artefact, VersionEntry

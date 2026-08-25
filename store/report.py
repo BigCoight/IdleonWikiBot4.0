@@ -23,10 +23,10 @@ from dataclasses import dataclass, field
 from datetime import datetime
 from pathlib import Path
 
-from export.diff import diff_keyed
-from extract.asset_diff import diff_assets
-from extract.diff import diff_manifests
-from logic.diff import diff_rules
+from diff.assets import diff_assets
+from diff.data import diff_keyed
+from diff.logic import diff_rules
+from diff.sections import diff_manifests
 from store.archive import ArchivedVersion, MissingArtefact
 from store.entry import Artefact
 

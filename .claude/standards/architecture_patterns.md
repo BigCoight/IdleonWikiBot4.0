@@ -95,18 +95,30 @@ Two conventions carry a lot of weight here:
 
 ## Stage 4 — comparison
 
-Four diffs, currently in three packages. **This is the main structural debt** — see
-`../tasks/03-diff-package.md`.
+Four diffs, gathered into one package (Task 03, done 2026-08-25).
 
 | What | Module | Reads |
 | --- | --- | --- |
-| sections | `extract/diff.py` | `_manifest.json` |
-| assets | `extract/asset_diff.py` | `_assets.json` |
-| logic | `logic/diff.py` | `exported/<v>/logic/_rules.json` |
-| data | `export/diff.py` | `exported/<v>/repo/**.json` |
+| sections | `diff/sections.py` | `_manifest.json` |
+| assets | `diff/assets.py` | `_assets.json` |
+| logic | `diff/logic.py` | `exported/<v>/logic/_rules.json`, via `logic/rules.py` |
+| data | `diff/data.py` | `exported/<v>/repo/**.json` |
 
-All four already share a shape — `render()` and `needs_attention` — but nothing
-states it, and they are found in three different places.
+All four share a shape, now stated as `diff.Comparison`: `old_version`,
+`new_version`, a `needs_attention` property, and a `render(self) -> str`. Each
+keeps its own extra, defaulted `render()` parameters (a limit, a context width)
+for its own callers -- the protocol only asks for what every caller already
+gets for free. `diff.CombinedReport` runs a list of comparisons through one
+render loop; `store/report.py`'s archive-aware `Changelog` is the richer,
+separate thing that actually backs the `changelog` command.
+
+`diff/logic.py` leans on two further modules: `diff/tokens.py` (the formula
+tokeniser, self-contained enough to want reuse on its own) and
+`diff/canonical.py` (the notation canonicaliser decision 40 added, which is
+what lets two builds that only reworded a rule compare equal). The saved-rules
+artefact itself -- `_rules.json`, written by `logic --markdown` -- lives in
+`logic/rules.py`, not `diff/`: it is the logic pipeline's own output, and
+`diff/logic.py` reads it rather than owns it.
 
 ### Comparison is normalisation
 

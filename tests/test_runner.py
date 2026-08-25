@@ -7,7 +7,7 @@ from pathlib import Path
 
 import pytest
 
-from extract.diff import diff_versions
+from diff.sections import diff_versions
 from extract.errors import SectionNotFound
 from extract.runner import ExtractionReport, extract_bundle, load_section
 
