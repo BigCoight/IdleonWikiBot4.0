@@ -6,8 +6,10 @@ to end into ``distBuild/static/game/lib/default.pak``, and the asset manifest's
 ``position``/``length`` fields are offsets into exactly that file -- its size
 matches the end of the last packed asset to the byte, which is what identifies it.
 
-Only one file is read out of it in practice: ``assets/data/resources.mbs``, the
-table that gives the numbered sprites, backgrounds and sounds their names.
+Two files are read out of it in practice, and both are name tables:
+``assets/data/resources.mbs``, which gives the numbered sprites, backgrounds and
+sounds their names, and ``assets/data/scenes.mbs``, which does the same for the
+numbered maps.
 """
 
 from __future__ import annotations
@@ -24,6 +26,9 @@ PAK_PATH = ("distBuild", "static", "game", "lib", "default.pak")
 
 #: The resource table, which is what any of this is for.
 RESOURCES = "assets/data/resources.mbs"
+
+#: The scene table, which names the 318 files called after a number alone.
+SCENES = "assets/data/scenes.mbs"
 
 
 class PakError(ExtractionError):
@@ -104,10 +109,33 @@ def resource_table(assets: list[Asset], pak: Pak) -> bytes:
     Raises:
         PakError: If the manifest does not list the resource table.
     """
-    for asset in assets:
-        if asset.id == RESOURCES:
-            return pak.read(asset)
-    raise PakError(
-        f"The asset manifest does not list {RESOURCES}, so the numbered sprites, "
-        "backgrounds and sounds cannot be named."
+    return _packed(
+        assets,
+        pak,
+        RESOURCES,
+        "the numbered sprites, backgrounds and sounds cannot be named",
     )
+
+
+def scene_table(assets: list[Asset], pak: Pak) -> bytes:
+    """The raw ``scenes.mbs`` bytes, still gzipped.
+
+    Raises:
+        PakError: If the manifest does not list the scene table.
+    """
+    return _packed(assets, pak, SCENES, "the numbered maps cannot be named")
+
+
+def _packed(assets: list[Asset], pak: Pak, path: str, cost: str) -> bytes:
+    """One named file's bytes out of the blob.
+
+    Raises:
+        PakError: If the manifest does not list it. Named files are looked up
+            rather than indexed because the manifest's order is the game's, and a
+            table that has moved should read as absent rather than as whatever
+            now sits where it used to be.
+    """
+    for asset in assets:
+        if asset.id == path:
+            return pak.read(asset)
+    raise PakError(f"The asset manifest does not list {path}, so {cost}.")

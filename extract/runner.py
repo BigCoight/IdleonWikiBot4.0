@@ -31,7 +31,7 @@ from extract.locate import (
     find_module_constants,
     parse,
 )
-from extract.pak import RESOURCES, Pak, resource_table
+from extract.pak import RESOURCES, SCENES, Pak, resource_table, scene_table
 from extract.shims import registry_collectors
 from extract.source import BundleSource
 from extract.values import to_json
@@ -266,6 +266,10 @@ ASSETS_SECTION = "_assets"
 RESOURCES_SECTION = "_resources"
 
 
+#: Stencyl's own table of what the numbered maps are called.
+SCENES_SECTION = "_scenes"
+
+
 def _extract_assets(
     source: bytes, destination: Path, indent: int, pak: Pak | None
 ) -> list[SectionResult]:
@@ -319,7 +323,11 @@ def _extract_assets(
         json.dumps(payload, indent=indent, ensure_ascii=False), encoding="utf-8"
     )
     result.entries = len(payload)
-    return [result, _extract_resources(assets, destination, indent, pak)]
+    return [
+        result,
+        _extract_resources(assets, destination, indent, pak),
+        _extract_scenes(assets, destination, indent, pak),
+    ]
 
 
 #: Enough hash to tell two versions of one file apart, and short enough that
@@ -383,6 +391,46 @@ def _extract_resources(
         for resource in resources
     ]
     (destination / f"{RESOURCES_SECTION}.json").write_text(
+        json.dumps(payload, indent=indent, ensure_ascii=False), encoding="utf-8"
+    )
+    result.entries = len(payload)
+    return result
+
+
+def _extract_scenes(
+    assets: list[Any], destination: Path, indent: int, pak: Pak | None
+) -> SectionResult:
+    """Write Stencyl's scene table, which names the numbered maps.
+
+    Failed rather than raised for the same reason as the resource table: a bundle
+    handed over without its ``default.pak`` should cost the map names and not the
+    whole extraction.
+    """
+    from extract.scenes import read_scenes
+
+    result = SectionResult(
+        name=SCENES_SECTION,
+        owner="StencylScenes",
+        module=None,
+        offset=0,
+        status="extracted",
+    )
+    if pak is None or not pak.matches(assets):
+        result.status = "failed"
+        result.error = (
+            f"No packed asset blob matching this bundle, so {SCENES} could not "
+            "be read."
+        )
+        return result
+    try:
+        scenes = read_scenes(scene_table(assets, pak))
+    except (ExtractionError, ValueError, KeyError, struct.error) as error:
+        result.status = "failed"
+        result.error = f"{type(error).__name__}: {str(error).splitlines()[0]}"
+        return result
+
+    payload = [{"id": scene.id, "name": scene.name} for scene in scenes]
+    (destination / f"{SCENES_SECTION}.json").write_text(
         json.dumps(payload, indent=indent, ensure_ascii=False), encoding="utf-8"
     )
     result.entries = len(payload)

@@ -20,8 +20,10 @@ class AssetKind(StrEnum):
 class NamedBy(StrEnum):
     """How an asset came by its display name.
 
-    Recorded on every row so a reader can tell a fact from an inference. Only
-    :attr:`Item` is proven by the data alone; :attr:`Family` is as good as the
+    Recorded on every row so a reader can tell a fact from an inference.
+    :attr:`Item`, :attr:`Resource` and :attr:`Scene` are settled by the shipped
+    data alone -- the filename either is an internal name or carries an id that
+    one of the game's own tables spells out. :attr:`Family` is as good as the
     binding it came from, which is written down by hand and carries its own
     evidence note.
     """
@@ -35,5 +37,8 @@ class NamedBy(StrEnum):
     #: The filename carries a Stencyl resource id, and the game's own resource
     #: table gives that id a name.
     Resource = "Resource"
+    #: The filename carries a scene id, and the game's own scene table gives that
+    #: id a map name.
+    Scene = "Scene"
     #: Nothing names it yet.
     Unnamed = "Unnamed"
