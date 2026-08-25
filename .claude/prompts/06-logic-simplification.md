@@ -25,104 +25,68 @@ C:\Users\AJZul\Desktop\IdleonWork\IdleonWikiBot4.0
 TASK: 06 — Simplify the logic output
 BRIEF: .claude/tasks/06-logic-simplification.md
 
-Follow these steps in order.
-
-1. READ FIRST, in this order:
+1. READ, then the source files your brief names.
    - .claude/standards/coding_style.md
    - .claude/standards/architecture_patterns.md
    - .claude/context/decisions/foundations.md
    - .claude/context/decisions/logic.md
    - .claude/context/state/overview.md
    - .claude/context/state/logic.md
-   - your task brief above
-   **This list is deliberately short.** The decisions log and the state notes
-   are split by subject; these are the parts that govern your task. Read more
-   only if something you hit points at it -- `.claude/context/decisions_log.md`
-   and `.claude/context/current_state.md` are the indexes.
-   Then read the actual source files your brief names. Measure before you
-   believe anything: this project has repeatedly found that plausible
-   assumptions about the game's data are wrong.
+   This list is complete for your task -- the decisions and state notes are split
+   by subject and these are the parts that govern you. Read more only if
+   something you hit points at it; decisions_log.md and current_state.md are the
+   indexes.
+   Measure before you believe anything. Plausible assumptions about this game's
+   data have been wrong repeatedly, and confidently.
 
-2. ASK CLARIFYING QUESTIONS BEFORE WRITING CODE.
-   Architecture is guided personally by the maintainer, who expects a question
-   round and sign-off before implementation. Your task brief lists open questions; ask those, plus
-   anything you find that the brief did not anticipate. Do not pick a default and
-   proceed on a decision that is genuinely the maintainer's.
-   If the brief has no open questions and nothing new arises, say so and continue.
+2. ASK BEFORE WRITING CODE. The maintainer guides architecture personally and
+   expects a question round and sign-off. Ask your brief's open questions, plus
+   anything it did not anticipate. Do not default your way past a decision that
+   is genuinely theirs. Nothing open? Say so and continue.
 
-3. UPDATE THE DOCS WITH THE ANSWERS.
-   Record decisions in .claude/context/decisions_log.md with the reasoning, and
-   amend your task brief so it reflects what was actually agreed. The reasoning
-   matters more than the decision -- it is what stops the question being reopened.
+3. RECORD THE ANSWERS. Decisions go in .claude/context/decisions/<subject>.md
+   with their reasoning -- the reasoning is what stops a question being reopened.
+   Amend your brief to match. If another worker is live, report your decisions
+   instead of numbering them; number 46 was claimed twice.
+   What the game's own data cannot settle goes to
+   docs/questions-for-the-developer.md, with its evidence.
 
-4. BRANCH, THEN EXECUTE.
-   Before you change a single file:
-       git switch main
-       git pull --ff-only 2>/dev/null || true
+4. BRANCH, THEN EXECUTE to the standards you read in step 1.
+       git switch main && git pull --ff-only 2>/dev/null || true
        git switch -c task-06-<short-slug>
-   Work only on that branch. `main` must stay releasable at every moment,
-   because a capture taken from it goes into an archive that cannot be
-   regenerated -- an in-flight model change once made a comparison report 272
-   of 273 cards as changed by the game, when it was our own working tree.
+   `main` must stay releasable at every moment: a capture taken from it is
+   archived and cannot be regenerated (decision 89).
+   A behaviour-preserving move stays behaviour-preserving. If a test must change,
+   change it deliberately and say what the new expectation is.
 
-   Execute to the standards you read in step 1. In particular:
-   - Fail loudly and fast. Never emit a plausible-looking value in place of a
-     real one.
-   - Comments explain why this and not the obvious alternative.
-   - Match the surrounding code's voice. This codebase reads as one author.
-   - Behaviour-preserving moves stay behaviour-preserving. If a test needs
-     changing, change it deliberately and say what the new expectation is.
-   - No new dependencies without asking.
+5. VERIFY. All three pass, and you paste the output:
+       .venv/Scripts/python.exe -m pytest -q
+       .venv/Scripts/python.exe -m ruff check .
+       .venv/Scripts/python.exe -m mypy
+   Touching extraction or export? Also run the real pipeline and report its row
+   and problem counts.
 
-5. VERIFY. All three must pass, and you must paste the output:
-   .venv/Scripts/python.exe -m pytest -q
-   .venv/Scripts/python.exe -m ruff check .
-   .venv/Scripts/python.exe -m mypy
-   For anything touching extraction or export, also confirm the real pipeline
-   still runs and report the row and problem counts.
+6. UPDATE .claude/MASTER_STATE.md -- your task's row, and any new questions.
+   Anything you measured goes in .claude/context/state/<subject>.md.
 
-6. UPDATE .claude/MASTER_STATE.md:
-   - mark your task done, or record precisely where you stopped and why
-   - move any new questions into "Questions outstanding"
-   - add anything you discovered to .claude/context/current_state.md, with
-     measurements rather than impressions
+7. COMMIT, MERGE, RELEASE. Only if step 5 passed.
+   - `git status`: account for every file.
+   - Write changes/06-<short-slug>.md, in the same commit; format in
+     changes/README.md. `bump: minor` for a new capability, `patch` for a fix or
+     refactor. `format: true` only if the SHAPE of the exported data changed --
+     measure that by exporting one capture with old code and new and comparing
+     the keys, do not judge it (decision 96). Never edit RELEASES.md yourself.
+   - One commit. Subject names the task; body says what changed and what you
+     measured, not which files. `Co-Authored-By:` trailer naming your model.
+   - git switch main && git merge --no-ff task-06-<short-slug>
+     If main moved while you worked, merge it into your branch first and re-run
+     step 5 before merging back.
+   - python -m cli release
+     Not there yet? Task 16 has not landed. Say so, leave the fragment, stop --
+     never assign a number by hand.
+   - Never push. Never merge a red branch: leave the work on the branch, say so,
+     and stop. Unfinished is reported as unfinished, not merged and called done.
 
-7. COMMIT ON YOUR BRANCH, THEN MERGE AND RELEASE.
-   Everything above must have passed first.
-   - Check `git status` and account for every file. Anything you did not mean to
-     create does not go in.
-   - Write your release fragment, `changes/06-<short-slug>.md`. It is part of
-     the same commit. See `changes/README.md` for the format; in short:
-         bump: minor   a new capability
-         bump: patch   a fix or refactor, exported output byte-identical
-         format: true  only if the SHAPE of the exported data changed
-     **Measure `format`, do not judge it.** Export the same capture with the old
-     code and with yours and compare the keys present. Getting this wrong is what
-     made a report claim the game changed 272 cards when it changed one.
-     **Never edit `RELEASES.md` yourself** -- it is written on `main`, after the
-     merge, and editing it from a branch reintroduces the conflict the fragment
-     exists to prevent. You declare a level; the merge assigns the number.
-   - One commit on your branch. Write the message the way this repository's
-     `git log` already reads: a subject line naming the task, then what changed,
-     what you measured, and any decision a reader would otherwise have to
-     reverse-engineer. Not a file list. End with a `Co-Authored-By:` trailer
-     naming the model you are.
-   - Then merge, keeping the branch visible in the history:
-         git switch main
-         git merge --no-ff task-06-<short-slug>
-     If `main` moved while you worked, merge it into your branch first, re-run
-     step 5, and only then merge back. A merge that needs conflict resolution is
-     a merge that needs the tests run again.
-   - Then release:
-         python -m cli release
-     It consumes your fragment, assigns the number, and appends to `RELEASES.md`.
-     If that command does not exist yet, Task 16 has not landed -- say so, leave
-     the fragment in place, and stop. Do not assign a number by hand.
-   - **Never push.** There is no remote, and whether to have one is still open.
-   - **Never merge a red branch.** If step 5 failed, leave the work on the branch,
-     say so, and stop. An unfinished task is reported as unfinished, not merged
-     and described as done. The branch is exactly what makes stopping safe.
-
-REPORT: what you changed, what you measured, what you deliberately did not do,
-and anything you found that the maintainer should know about.
+REPORT: what changed, what you measured, what you deliberately did not do, and
+anything the maintainer should know.
 ```
