@@ -170,3 +170,46 @@ with every list empty), so `.state` is currently always empty. Once a rebuilt
 `_rules.json` carries it, `.state` is the more direct source for the same
 analysis and worth switching to.
 
+### Task 07 — the local app
+
+Not numbered: another worker (Task 09, porting) was live in the tree the whole
+time this ran -- see `MASTER_STATE.md`'s "Task 07 is done" for the four
+decisions this produced and their reasoning; this section is measurements only.
+
+**`RuleRecord` is the same class Task 15 found itself depending on mid-flight**
+(see the entry directly above this one) -- the two tasks' concurrent edits to
+`logic/rules.py` and `tools/questions.py` landed compatible with each other by
+the time both were done, verified by the full suite passing (475 tests) against
+the merged working tree, not by coordination between the two sessions.
+
+**Verified against the real 1.19 bundle, not only fixtures.** Re-ran
+`logic --version 1.19 --markdown` after the schema change: 997 rules written,
+264 still residue-flagged (matching the count already on record), 740 of them
+with at least one call recorded and 691 with at least one state read -- the
+first time either number has existed anywhere, since `_rules.json` previously
+kept only the rendered text. `logic-diff 1.18 1.19` re-run afterward still
+reports the same 278 changed / 3 added / 540 unchanged split as before the
+change, confirming `diff.logic.diff_rules` (untouched) does not see the schema
+change at all -- only the two call sites that read `.formula` out of it do.
+
+**The data↔logic cross-reference (question 2) hits 34 of 61 repositories on
+the real archive**, checked both ways it can fire: a resolver call
+(`overrides/logic_ids.toml`) and a direct `Section[42]` read. Sample: `Cards/
+CardRepo` links to `Stuff2.CardsCollected` and `Stuff2.UniqueCardsInGame`.
+
+**The archive's own 1.18 and 1.19 both predate `RuleRecord`** -- captured
+before this task ran, so `rules.json` on disk for both is still the flat
+`function.rule -> str` shape. `RuleRecord.from_json` reads it back as a
+body-only record rather than raising, and `rule_browser_context.detailed`
+reports `False` so the page can say so, rather than showing empty Uses/Reads
+fields with no explanation. Re-capturing either would show the new fields; this
+task did not do that capture, deliberately -- the existing "re-capture 1.19"
+item was already waiting on Task 09's first porting batch landing, and this
+task ran while it was still in flight.
+
+**`jinja2` was declared in `requirements.txt` ("Wiki output") but imported
+nowhere in the tree before this task** -- grepped to confirm before asking.
+Decisions 31 and 42's "no new dependency" reasoning assumed an existing usage
+to match voice against; there was not one, so `templates/app/*.html` is the
+first jinja2 usage in the codebase, not a continuation of an existing pattern.
+

@@ -28,6 +28,12 @@ class AssetChange:
     name: str | None = None
     old_bytes: int = 0
     new_bytes: int = 0
+    #: Content hash either side, where the source recorded one. Neither
+    #: `describe()` nor `render()` ever needed these, so they were not kept
+    #: before -- Task 07's changelog view does, to pull the actual bytes through
+    #: `store.blobs.BlobStore.read` for a side-by-side redrawn-art comparison.
+    old_hash: str | None = None
+    new_hash: str | None = None
 
     @property
     def size_change(self) -> int:
@@ -169,20 +175,29 @@ def diff_assets(
         hashed=any("hash" in a for a in old) and any("hash" in a for a in new),
     )
     result.added = [
-        AssetChange(i, named(i), 0, after[i].get("bytes", 0))
+        AssetChange(
+            i, named(i), 0, after[i].get("bytes", 0), new_hash=after[i].get("hash")
+        )
         for i in sorted(set(after) - set(before))
     ]
     result.removed = [
-        AssetChange(i, named(i), before[i].get("bytes", 0), 0)
+        AssetChange(
+            i, named(i), before[i].get("bytes", 0), 0, old_hash=before[i].get("hash")
+        )
         for i in sorted(set(before) - set(after))
     ]
 
     for identifier in sorted(set(before) & set(after)):
         was, now = before[identifier], after[identifier]
-        change = AssetChange(
-            identifier, named(identifier), was.get("bytes", 0), now.get("bytes", 0)
-        )
         old_hash, new_hash = was.get("hash"), now.get("hash")
+        change = AssetChange(
+            identifier,
+            named(identifier),
+            was.get("bytes", 0),
+            now.get("bytes", 0),
+            old_hash=old_hash,
+            new_hash=new_hash,
+        )
         if old_hash and new_hash:
             if old_hash == new_hash:
                 result.unchanged += 1

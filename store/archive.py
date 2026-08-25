@@ -169,6 +169,42 @@ class Archive:
             for entry in self.entries()[-count:]
         ]
 
+    def resolve_pair(
+        self, old: str | None, new: str | None
+    ) -> tuple[ArchivedVersion, ArchivedVersion]:
+        """Which two captures a changelog means, for the CLI and the app alike.
+
+        No arguments is the last two in capture order -- not label order, because
+        the labels are hand-supplied and two numbering schemes are already in the
+        archive. One argument names the later of the pair and the one captured
+        before it is the earlier, which is the question actually being asked when
+        a single version is named.
+
+        Raises:
+            ValueError: If the archive does not hold enough captures.
+            KeyError: If a named label is not in it.
+        """
+        if old is not None and new is not None:
+            return self.by_label(old), self.by_label(new)
+
+        entries = self.entries()
+        if len(entries) < 2:
+            raise ValueError(
+                f"The archive holds {len(entries)} capture(s) and a changelog "
+                f"needs two. Capture a version that is already extracted with:\n"
+                f"    python -m cli archive capture --version <n>"
+            )
+        if old is None:
+            return self.by_label(entries[-2].label), self.by_label(entries[-1].label)
+
+        labels = [entry.label for entry in entries]
+        if old not in labels:
+            raise KeyError(f"No capture labelled {old!r}. The archive holds: {labels}")
+        position = labels.index(old)
+        if position == 0:
+            raise ValueError(f"{old} is the first capture; nothing precedes it.")
+        return self.by_label(labels[position - 1]), self.by_label(old)
+
     def record(self, entry: VersionEntry, force: bool = False) -> None:
         """Put a capture in the register, replacing an earlier one in place.
 

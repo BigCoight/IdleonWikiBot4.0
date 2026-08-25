@@ -1,9 +1,11 @@
 # Task 07 — The local app
 
-**Status: blocked on Task 05 only.** Task 01 landed 2026-08-25. The four open
-questions were answered on
-2026-08-24; they are decisions 42–45 in `.claude/context/decisions_log.md`. Do not
-reopen them.
+**Status: done, 2026-08-26.** Task 01 and Task 05 both landed first. The four
+questions from 2026-08-24 are decisions 42–45 in `.claude/context/decisions_log.md`.
+This task's own open questions (below) were put to the maintainer on 2026-08-26
+and answered; see "Answered 2026-08-26" under each. Number pending -- another
+worker was active in the tree at the same time, so these are reported rather than
+claimed, per `decisions_log.md`'s own instruction for that case.
 
 ## What it is
 
@@ -103,32 +105,103 @@ removes most of the reason to want the button.
   Say so on the page rather than hiding it.
 - Templates with `jinja2`, matching the export templates' voice.
 
-## Open questions — ask before building
+## Open questions — asked before building
 
 1. **Does the rule browser need the original minified source alongside the
    rewritten form?** It would make the rewrite checkable at a glance, and Task 06
    is about to change every rule's rendering. It also means archiving something
    the archive does not currently keep.
+
+   **Answered 2026-08-26: no.** Rewritten form only. Nothing new archived for this.
+
 2. **Should the data browser link a row to the logic rules that read its
    section?** The annotation resolvers already know which sections a rule reads,
    so the cross-reference exists. It is the single most useful thing the app could
    do that neither the CLI nor the wiki can, and it is also the most work.
 
+   **Answered 2026-08-26: yes, build it.** `app/crossref.py` -- a rule reads a
+   section either through a resolver call (`RuleRecord.calls` intersected with
+   `overrides/logic_ids.toml`'s call→section map) or directly as `Section[42]`
+   (the same shape `Annotator.annotate_indexes` matches, including its `save.`
+   exclusion). Verified against the real 1.19 archive: 34 of 61 repositories
+   link to at least one rule.
+
+3. **Found while building, not anticipated by the brief: the archived rule set
+   never carried `Uses`/`Reads`/`Inputs`.** `_rules.json` stored only the
+   rendered formula (`function.rule -> str`) -- `Deciphered.calls`/`.state`/
+   `.params` existed only during the decipher pass and were never saved.
+   Reconstructing them from the rendered text alone would have been an
+   approximation (`calls` in particular is close to every call in the formula,
+   not only cross-references, and nothing marks which are which once rendered
+   to text) -- exactly the "plausible-looking value" the first principle rules
+   out.
+
+   **Answered 2026-08-26: extend the schema.** `logic.rules.RuleRecord`
+   replaces the bare string: `{formula, calls, state, params}`, saved and read
+   back whole. `diff.logic.diff_rules` is untouched -- every caller that only
+   wants the text extracts `.formula` at the boundary (`diff_logic_versions`,
+   `store.report._logic`). Old captures (1.18, 1.19, both predate this) still
+   read back as a body-only record rather than failing, so nothing has to be
+   re-captured for the app to work today -- `rule_browser_context.detailed`
+   says so and the page shows a note rather than silently empty fields.
+   Verified against the real 1.19 bundle: `logic --markdown` now writes 740 of
+   997 rules with at least one call and 691 with at least one state read.
+
+4. **Found while building: redrawn-art side-by-side needed the asset content
+   hashes, which `diff.assets.AssetChange` discarded after classifying an asset
+   as redrawn.** Added `old_hash`/`new_hash` (default `None`, so every existing
+   caller and test is unaffected) so the app can fetch the actual bytes through
+   `BlobStore.read` rather than re-deriving the hash comparison itself.
+
+5. **Found while building: `jinja2` is declared in `requirements.txt` ("Wiki
+   output") but was imported nowhere in the tree.** Decisions 31/42's "no new
+   dependency" reasoning assumed an existing usage to match voice against; there
+   wasn't one. **Answered 2026-08-26: use it anyway** -- it satisfies "no new
+   dependency" literally, and the app is simply its first real user.
+
 ## Acceptance
 
-- `python -m cli app` serves all three views against the existing archive.
-- The changelog renderer is called by both the app and the standalone file, and
-  the standalone file renders with no server running.
-- The rule browser can filter to rules flagged as containing residue.
-- Selecting a different archived version changes what every view shows.
-- An uncaptured installed build is reported as such, naming the command to run.
-- No new dependency.
-- Tests, ruff, mypy clean. `pyproject.toml`'s mypy `files` list gains the package.
+- [x] `python -m cli app` serves all three views against the existing archive.
+      Verified live against the real archive (5 captures, 1.19 installed):
+      index, changelog (1.18→1.19: 278 changed rules, 5/61 repos changed,
+      matching the CLI's own numbers), rule browser (997 rules), data browser
+      (61 repositories, 24,261 rows) all served and exercised in a browser.
+- [x] The changelog renderer is called by both the app and the standalone file,
+      and the standalone file renders with no server running. Both call
+      `store.report.build_changelog`; `app.views.changelog_context` additionally
+      calls `diff.assets.diff_assets` directly (the same function
+      `store.report._assets` calls) because the flattened `Comparison.body` text
+      cannot carry the actual bytes a side-by-side image needs.
+- [x] The rule browser can filter to rules flagged as containing residue.
+      Verified client-side: "AtomBonuses" + residue-only narrows 997 rules to 5.
+- [x] Selecting a different archived version changes what every view shows.
+- [x] An uncaptured installed build is reported as such, naming the command to
+      run. (Currently reports "captured as 1.19" against the real install,
+      which is the other branch of the same check, also verified.)
+- [x] No new dependency. `jinja2` (already declared, previously unused --
+      question 5 above), `http.server`/`webbrowser`/`mimetypes` (stdlib).
+- [x] Tests, ruff, mypy clean. `pyproject.toml`'s mypy `files` list gains `app`.
+      475 tests (32 new), clean over 34 files touched or added by this task.
+
+## What was built
+
+`app/` -- `build_status.py` (decision 45's check), `crossref.py` (question 2),
+`views.py` (pure context-builders per page, unit-testable without a server),
+`server.py` (stdlib `http.server` + jinja2 wiring). `templates/app/` -- one
+jinja2 template per page; the rule and data browsers ship the full JSON to the
+browser once and search/filter client-side, per the brief's own sizing
+argument. `cli.py` gained the `app` subcommand.
+
+`store.archive.Archive.resolve_pair` -- `cli.py`'s private `_two_captures`,
+promoted to a method both the CLI's `changelog` command and the app's changelog
+view call, rather than importing across the `cli.py` ↔ `app` boundary (which
+would have been circular: `cli.py` imports `app.server` for the new
+subcommand) or duplicating the label-resolution logic a second time.
 
 ## Depends on
 
 - **Task 01**, for the archive and the blob store. Needs at least two captures
-  before the changelog view can be checked.
-- **Task 05**, for the changelog renderer it calls.
+  before the changelog view can be checked. (Satisfied: five captures on disk.)
+- **Task 05**, for the changelog renderer it calls. (Absorbed into Task 01.)
 - **Task 06** is not a hard dependency, but the rule browser is much less useful
-  before it, and the residue filter has nothing to filter on.
+  before it, and the residue filter has nothing to filter on. (Landed.)

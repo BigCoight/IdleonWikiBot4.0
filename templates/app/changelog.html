@@ -1,0 +1,59 @@
+{% extends "base.html" %}
+{% block title %}Changelog {{ context.changelog.heading() }}{% endblock %}
+{% block content %}
+<h1>{{ context.changelog.heading() }}</h1>
+
+<form method="get" action="/changelog">
+  <label>old <select name="old">
+    {% for v in context.versions %}<option value="{{ v.label }}" {% if v.label == context.changelog.old.label %}selected{% endif %}>{{ v.label }}</option>{% endfor %}
+  </select></label>
+  <label>new <select name="new">
+    {% for v in context.versions %}<option value="{{ v.label }}" {% if v.label == context.changelog.new.label %}selected{% endif %}>{{ v.label }}</option>{% endfor %}
+  </select></label>
+  <button type="submit">Compare</button>
+</form>
+
+<p class="dim mono">
+{% for row in context.changelog.provenance() %}{{ row }}<br>{% endfor %}
+</p>
+
+{% if context.changelog.incomplete %}
+<p class="warn">{{ context.changelog.incomplete|length }} of {{ context.changelog.comparisons|length }}
+comparisons could not be made -- see below for what each needs.</p>
+{% endif %}
+
+{% for comparison in context.changelog.comparisons %}
+<h2>{{ comparison.title }}</h2>
+{% if not comparison.made %}
+<p class="warn">{{ comparison.body }}</p>
+{% else %}
+<pre>{{ comparison.body }}</pre>
+{% endif %}
+{% endfor %}
+
+<h2>Redrawn art</h2>
+{% if context.asset_diff is none %}
+<p class="dim">Not comparable -- see the asset section above.</p>
+{% elif not context.asset_previews %}
+<p class="dim">Nothing redrawn between these two captures.</p>
+{% else %}
+<p>{{ context.asset_previews|length }} redrawn image(s).</p>
+{% for preview in context.asset_previews %}
+<div class="side-by-side">
+  <figure>
+    {% if preview.old_viewable %}<img src="{{ preview.old_src }}" alt="{{ preview.change.id }} ({{ context.changelog.old.label }})">
+    {% else %}<p class="warn mono">not decodable yet (archived as gzip -- Task 14)</p>{% endif %}
+    <figcaption>{{ context.changelog.old.label }}</figcaption>
+  </figure>
+  <figure>
+    {% if preview.new_viewable %}<img src="{{ preview.new_src }}" alt="{{ preview.change.id }} ({{ context.changelog.new.label }})">
+    {% else %}<p class="warn mono">not decodable yet (archived as gzip -- Task 14)</p>{% endif %}
+    <figcaption>{{ context.changelog.new.label }}</figcaption>
+  </figure>
+  <figure>
+    <p class="mono">{{ preview.change.describe() }}</p>
+  </figure>
+</div>
+{% endfor %}
+{% endif %}
+{% endblock %}

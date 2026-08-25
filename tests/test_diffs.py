@@ -11,7 +11,7 @@ from diff.assets import diff_assets
 from diff.canonical import normalise, unbracketed
 from diff.data import diff_exports, diff_keyed, diff_repo, load_keyed
 from diff.logic import diff_rules
-from logic.rules import load_rules, write_rules
+from logic.rules import RuleRecord, load_rules, write_rules
 
 # ----------------------------------------------------------------------
 # assets
@@ -59,6 +59,16 @@ def test_names_are_used_where_the_catalogue_has_one() -> None:
         names={"assets/data/2CardsA0.png": "Green Mushroom"},
     )
     assert "Green Mushroom" in result.redrawn[0].describe()
+
+
+def test_redrawn_art_keeps_both_hashes_for_the_app_to_fetch_by() -> None:
+    # Task 07's changelog view pulls the actual bytes through BlobStore.read, by
+    # digest -- render()/describe() never needed the hash, but the app does.
+    result = diff_assets(
+        [asset("a.png", "aaaa")], [asset("a.png", "bbbb")]
+    )
+    assert result.redrawn[0].old_hash == "aaaa"
+    assert result.redrawn[0].new_hash == "bbbb"
 
 
 def test_without_hashes_only_a_size_change_can_be_seen() -> None:
@@ -164,13 +174,23 @@ class TestNotationCanonicalisation:
 
 
 def test_saved_rules_round_trip(tmp_path: Path) -> None:
-    write_rules({"Fn.Rule": "body"}, tmp_path)
+    record = RuleRecord(formula="body", calls=["Ceil"], state=["DNSM"], params=["t"])
+    write_rules({"Fn.Rule": record}, tmp_path)
     root = tmp_path.parent / "root"
     (root / "9.9" / "logic").mkdir(parents=True)
     (root / "9.9" / "logic" / "_rules.json").write_text(
         (tmp_path / "_rules.json").read_text(encoding="utf-8"), encoding="utf-8"
     )
-    assert load_rules("9.9", root) == {"Fn.Rule": "body"}
+    assert load_rules("9.9", root) == {"Fn.Rule": record}
+
+
+def test_a_bare_string_rule_reads_back_as_a_body_only_record(tmp_path: Path) -> None:
+    # The archive's own 1.18 and 1.19 were captured before RuleRecord existed --
+    # a capture keyed on this flat, older shape must not fail to load.
+    logic = tmp_path / "9.9" / "logic"
+    logic.mkdir(parents=True)
+    (logic / "_rules.json").write_text('{"Fn.Rule": "body"}', encoding="utf-8")
+    assert load_rules("9.9", tmp_path) == {"Fn.Rule": RuleRecord(formula="body")}
 
 
 def test_missing_saved_rules_says_how_to_produce_them(tmp_path: Path) -> None:

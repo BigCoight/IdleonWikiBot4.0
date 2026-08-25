@@ -1,0 +1,40 @@
+{% extends "base.html" %}
+{% block title %}IdleonWikiBot{% endblock %}
+{% block content %}
+<h1>IdleonWikiBot</h1>
+
+{% if not status.found %}
+<p class="warn">No Steam install found: {{ status.error }}</p>
+{% elif status.up_to_date %}
+<p>Installed build <code>{{ status.sha256[:12] }}</code> is captured as
+   <strong>{{ status.captured.label }}</strong>.</p>
+{% else %}
+<p class="warn">Installed build <code>{{ status.sha256[:12] }}</code> is not yet
+   captured. Run:</p>
+<pre>python -m cli update --label &lt;n&gt;</pre>
+{% endif %}
+
+<h2>Captures</h2>
+{% if not versions %}
+<p class="dim">Nothing captured yet. See <code>python -m cli archive capture --help</code>.</p>
+{% else %}
+<table>
+<tr><th>Label</th><th>Bundle</th><th>Steam build</th><th>Captured</th><th>Holds</th></tr>
+{% for entry in versions %}
+<tr>
+  <td>{{ entry.label }}</td>
+  <td class="mono">{{ entry.short_hash }}</td>
+  <td>{{ entry.steam_build or "--" }}</td>
+  <td>{{ entry.captured }}</td>
+  <td class="dim mono">{{ entry.sections }} sections, {{ entry.repositories or "--" }} repos, {{ entry.rules or "--" }} rules, {{ entry.assets or "--" }} assets</td>
+</tr>
+{% endfor %}
+</table>
+{% endif %}
+
+<p>
+<a href="/changelog">Open the changelog</a> &middot;
+<a href="/rules">Browse rules</a> &middot;
+<a href="/data">Browse data</a>
+</p>
+{% endblock %}

@@ -31,6 +31,7 @@ Examples::
     python -m cli logic --version 1.19 ArbitraryCode             # its branches
     python -m cli logic --version 1.19 ArbitraryCode CrystalSpawn
     python -m cli logic --version 1.19 --markdown   # -> exported/1.19/logic/
+    python -m cli app                               # the changelog, rules and data, in a browser
 """
 
 from __future__ import annotations
@@ -43,6 +44,7 @@ from datetime import datetime
 from pathlib import Path
 from typing import Any
 
+from app.server import serve
 from diff.assets import diff_asset_versions
 from diff.data import diff_exports
 from diff.logic import diff_logic_versions
@@ -57,7 +59,7 @@ from logic.report import Decipherer
 from logic.residue import RESIDUE_FILE
 from repos.registry import all_repositories
 from repos.version import Version
-from store.archive import ARCHIVE_ROOT, Archive, ArchivedVersion, LabelConflict
+from store.archive import ARCHIVE_ROOT, Archive, LabelConflict
 from store.capture import CaptureError, ImageSource, capture, identify
 from store.report import build_changelog, write_markdown
 from store.update import CHANGELOG_ROOT, run_update
@@ -410,7 +412,7 @@ def _image_source(args: argparse.Namespace) -> ImageSource | None:
 def command_changelog(args: argparse.Namespace) -> int:
     archive = Archive(args.archive_root)
     try:
-        old, new = _two_captures(archive, args.old, args.new)
+        old, new = archive.resolve_pair(args.old, args.new)
     except (KeyError, ValueError) as error:
         print(f"error: {error}", file=sys.stderr)
         return 2
@@ -422,41 +424,9 @@ def command_changelog(args: argparse.Namespace) -> int:
     return 1 if args.strict and changelog.needs_attention else 0
 
 
-def _two_captures(
-    archive: Archive, old: str | None, new: str | None
-) -> tuple[ArchivedVersion, ArchivedVersion]:
-    """Which two captures a `changelog` invocation means.
-
-    No arguments is the last two in capture order -- not label order, because the
-    labels are hand-supplied and two numbering schemes are already in the
-    archive. One argument names the later of the pair and the one captured before
-    it is the earlier, which is the question actually being asked when a single
-    version is named.
-
-    Raises:
-        ValueError: If the archive does not hold enough captures.
-        KeyError: If a named label is not in it.
-    """
-    if old is not None and new is not None:
-        return archive.by_label(old), archive.by_label(new)
-
-    entries = archive.entries()
-    if len(entries) < 2:
-        raise ValueError(
-            f"The archive holds {len(entries)} capture(s) and a changelog needs "
-            f"two. Capture a version that is already extracted with:\n"
-            f"    python -m cli archive capture --version <n>"
-        )
-    if old is None:
-        return archive.by_label(entries[-2].label), archive.by_label(entries[-1].label)
-
-    labels = [entry.label for entry in entries]
-    if old not in labels:
-        raise KeyError(f"No capture labelled {old!r}. The archive holds: {labels}")
-    position = labels.index(old)
-    if position == 0:
-        raise ValueError(f"{old} is the first capture; nothing precedes it.")
-    return archive.by_label(labels[position - 1]), archive.by_label(old)
+def command_app(args: argparse.Namespace) -> int:
+    serve(port=args.port, archive_root=args.archive_root, open_browser=not args.no_browser)
+    return 0
 
 
 def command_game(args: argparse.Namespace) -> int:
@@ -705,6 +675,19 @@ def build_parser() -> argparse.ArgumentParser:
         "game", help="Show the located Steam install and the bundle inside it."
     )
     game.set_defaults(handler=command_game)
+
+    app = subcommands.add_parser(
+        "app",
+        help="Serve the changelog, rule browser and data browser in a browser.",
+    )
+    app.add_argument("--port", type=int, default=8000, help="Where to listen.")
+    app.add_argument(
+        "--no-browser",
+        action="store_true",
+        help="Do not open a browser tab automatically.",
+    )
+    _add_archive_root(app)
+    app.set_defaults(handler=command_app)
 
     _add_archive_commands(subcommands)
     return parser
