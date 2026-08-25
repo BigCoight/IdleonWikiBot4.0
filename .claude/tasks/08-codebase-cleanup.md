@@ -9,15 +9,17 @@ this task does both, in that order.
 and `build_parser` is most of it. Land the package split, green, as its own
 commit on your branch.
 
-**Step two: the sweep below.** Do not start it until step one is green — the
-sweep's whole premise is that the structural tasks have landed, and the split is
-the last one.
+**Step two: the directory collapse**, the section immediately below. It moves
+every package and rewrites every import, so it goes before the sweep rather than
+after — a sweep landed first would simply be re-diffed by the move.
 
-**One thing to check before you begin:** Task 16 adds `archive relabel` and
-`archive forget` subcommands. If it has landed, your split must carry them; if it
-is in flight, say so and expect to merge `main` into your branch before you
-finish. This is the one place on the board where two tasks touch the same
-surface.
+**Step three: the sweep**, the rest of this brief. Do not start it until steps
+one and two are green. Its whole premise is that the structural work has landed.
+
+**Task 16 landed on 2026-08-26** and added `archive relabel`, `archive forget`,
+`release`, the image export and the re-derive path -- so `cli.py` is larger than
+this brief's original measurement and your split must carry all of it. Re-measure
+before you plan the split.
 
 This is the sweep that happens
 *after* the structural tasks land, not instead of them. Running it first would
@@ -25,6 +27,116 @@ re-do work those tasks are already scoped to do, and running it during them
 guarantees conflicts in the same files.
 
 The maintainer asked for a full codebase-wide cleanup and refactor on 2026-08-25.
+
+## Collapse the root directory into one package — decision 102
+
+**Run this when nothing else is in flight**, and do it first, before the sweep.
+It renames 722 import lines and moves every package, so any branch open at the
+same moment conflicts with all of them. Check `git branch` before you start; if
+anything but `main` carries unmerged commits, stop and say so.
+
+### The measurement that shaped it
+
+The root holds **26** entries, 19 of them directories -- it was 25 before Task 16
+added `cache/`, so it is growing. The maintainer's first instinct was to group
+the data directories, but measured, that saves **3 of 26**:
+
+| Group | Entries |
+| --- | ---: |
+| Python packages -- `app diff export extract logic models repos store tools`, `cli.py`, `tests` | **11** |
+| Generated -- `exported sections cache __pycache__` | 4 |
+| Config -- `pyproject.toml pytest.ini requirements.txt requirements-dev.txt` | 4 |
+| Committed data -- `overrides templates changes` | 3 |
+| Docs -- `docs README.md RELEASES.md` | 3 |
+| The archive | 1 |
+
+The overwhelm is the nine packages. Nothing meaningful changes unless the code
+moves, so the code moves.
+
+### Target
+
+```
+idleonwikibot/   app diff export extract logic models repos store tools
+                 cli.py templates/ __main__.py
+tests/  docs/  overrides/  changes/
+archive/         the one thing that cannot be rebuilt from anything
+generated/       exported/ sections/ cache/
+README.md  RELEASES.md  pyproject.toml  pytest.ini  requirements*.txt
+```
+
+26 entries -> **12**.
+
+**`archive/` stays at the root, and is not folded in beside the regenerable
+directories.** Every comment in `.gitignore` turns on that distinction, and
+decision 50 rests on it: `generated/` can be deleted at any time and rebuilt from
+the game, `archive/` cannot be rebuilt from anything and is the only copy there
+will ever be. Putting them under one parent invites exactly the mistake the
+layout should be preventing. The structure should teach that difference, not
+blur it.
+
+### Why one package and not `src/`
+
+Three routes were considered; the maintainer chose this one, 2026-08-26.
+
+| | Route | Rejected because |
+| --- | --- | --- |
+| 1 | `src/` + `pip install -e .` | Needs a `[project]` table, contradicting `pyproject.toml`'s own first line. Adds a build backend, an editable install that can go stale, and a setup step every fresh clone must remember. Its failure mode is intermittent and shows up far from its cause. |
+| 2 | `src/` + a root shim patching `sys.path` | Zero setup, but a file that exists only to work around the layout. |
+| 3 | **One package at the root** | **Chosen.** |
+
+The counter-intuitive part, and the actual reason: **route 3 needs no install step
+at all.** `python -m idleonwikibot` works from the repo root because `-m` puts the
+working directory on `sys.path`. The option with the most churn has the *fewest
+moving parts*.
+
+It also stops claiming nine generic top-level names -- `export`, `store`,
+`models`, `tools` -- in a shared namespace. Measured: nothing in site-packages
+collides today, so treat that as a tiebreaker and not as a reason.
+
+`src/idleonwikibot/` was not chosen: it is a wrapper around a wrapper.
+
+### The churn is high-volume and zero-risk
+
+722 import lines change, and every one is verified for free -- a missed import is
+an `ImportError`, caught by `mypy --strict` over 310 files and 553 tests. There is
+no class of subtle survivable mistake here, which is precisely why the volume is
+acceptable. Do not hand-edit them; write the rewrite, run it, and let the tools
+find what it missed.
+
+**The unverified half is where the care goes.** There are **96** references to
+`python -m cli` across 39 files, 17 of them in `.claude/prompts/`. Nothing tests a
+document. A stale prompt hands a future worker a command that no longer exists,
+and it will be believed. Grep for `m cli ` and account for every hit -- that count
+is an acceptance criterion, not a hint.
+
+**Add `idleonwikibot/__main__.py`** so the command is `python -m idleonwikibot
+update`, not `python -m idleonwikibot.cli update`. It is typed daily, forever.
+
+### The mechanical work, enumerated
+
+- `pyproject.toml`: mypy's `files` collapses from eleven entries to
+  `["idleonwikibot", "tests"]`. Check `[tool.ruff]` for path assumptions.
+- `.gitignore`: `sections/`, `exported/` and `cache/` become `generated/`.
+  **Keep every explanatory comment.** They carry the reasoning behind decisions
+  50, 86 and 98, and the rules are worth little without it.
+- Roots computed by walking up from `__file__` gain a level -- at least
+  `store/archive.py`, `repos/overrides.py`, `repos/version.py`, `app/server.py`,
+  and whatever Task 16 added. **Re-derive each one; do not add `.parent` by
+  feel.** A root that silently resolves to the wrong directory is exactly the
+  quiet failure this project refuses.
+- `pytest.ini`'s `pythonpath = .` still holds.
+- The CLI's data-root flags keep their names; only their defaults move.
+
+### Acceptance
+
+- `ls` at the root returns 12 entries.
+- `python -m idleonwikibot update` and every other subcommand run unchanged.
+- `grep -rn "m cli " --include=*.md --include=*.py .` returns nothing outside a
+  deliberate historical note.
+- **The archive is untouched**: no capture moved, renamed or rewritten, and
+  `archive/blobs/` stays frozen -- decision 98 measured 76 blobs that exist
+  nowhere else.
+- 553+ tests, `ruff`, `mypy --strict` clean.
 
 ## Measured first — the codebase is in better shape than "refactor" implies
 
