@@ -31,7 +31,12 @@ def test_an_already_captured_build_is_reported_up_to_date(
 ) -> None:
     archive = Archive(tmp_path / "archive")
     archive.record(
-        VersionEntry(label="1.19", sha256="known-hash", captured="2026-08-25 00:00:00")
+        VersionEntry(
+            sha256="known-hash",
+            captured="2026-08-25 00:00:00",
+            directory="1.19",
+            label="1.19",
+        )
     )
     monkeypatch.setattr(
         build_status,

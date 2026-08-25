@@ -8,6 +8,20 @@ moved.
 
 Names come from the catalogue where there is one, because "``2CardsF12`` changed"
 is a worse report than "the Owlio card changed".
+
+**Two hashes, two different questions** (decision 91). ``hash`` covers the bytes
+as ``default.pak`` stores them, which is the file; ``imageHash`` covers the
+picture they decompress to. A build that recompresses an untouched image at a
+different setting moves the first and not the second, and reporting that as a
+redraw would put art in a patch report that nobody drew. So a file whose packed
+hash moved but whose picture did not is **repacked**, and gets its own bucket
+rather than being dropped -- a repack is a real thing the game did, it is just
+not a thing an artist did.
+
+Measured on 1.19 to 1.20, the one patch where both sides have hashes: 101 packed
+hashes moved and all 101 were genuine redraws. The distinction has caught nothing
+yet. It is here for the patch where it does, because without it that report is
+wrong in a way no reader could detect.
 """
 
 from __future__ import annotations
@@ -34,6 +48,11 @@ class AssetChange:
     #: `store.blobs.BlobStore.read` for a side-by-side redrawn-art comparison.
     old_hash: str | None = None
     new_hash: str | None = None
+    #: The picture's own hash either side, where the extraction recorded one. An
+    #: archived manifest written before decision 91 has none, so both stay
+    #: ``None`` and the comparison falls back to the packed hash alone.
+    old_image: str | None = None
+    new_image: str | None = None
 
     @property
     def size_change(self) -> int:
@@ -55,12 +74,20 @@ class AssetDiff:
     added: list[AssetChange] = field(default_factory=list)
     removed: list[AssetChange] = field(default_factory=list)
     redrawn: list[AssetChange] = field(default_factory=list)
+    #: Packed bytes changed, picture did not. The game recompressed a file it did
+    #: not redraw; the packed hash alone cannot tell this from a redraw.
+    repacked: list[AssetChange] = field(default_factory=list)
     #: Same name, different size, but no hash on one side to confirm with.
     resized: list[AssetChange] = field(default_factory=list)
     #: Assets whose bytes are unchanged. Counted, not listed.
     unchanged: int = 0
     #: True when neither version recorded content hashes.
     hashed: bool = True
+    #: True when both sides recorded picture hashes as well as packed ones. False
+    #: for any comparison touching a capture taken before decision 91, where a
+    #: repack is indistinguishable from a redraw and is reported as a redraw --
+    #: which is the honest answer, since nothing available can separate them.
+    image_hashed: bool = False
 
     @property
     def needs_attention(self) -> bool:
@@ -73,6 +100,8 @@ class AssetDiff:
         card, and the per-file list cannot show that at a glance.
         """
         counts: Counter[str] = Counter()
+        # Repacks deliberately excluded: the point of the grouping is to show
+        # where an artist has been working, and a recompression is not that.
         for change in (*self.added, *self.removed, *self.redrawn):
             counts[_family(change.id)] += 1
         return counts.most_common()
@@ -84,6 +113,15 @@ class AssetDiff:
                 "  Note: no content hashes on one side, so redrawn art cannot be"
             )
             lines.append("  detected -- only files that appeared, vanished or resized.")
+            lines.append("")
+        elif not self.image_hashed:
+            lines.append(
+                "  Note: no picture hashes on one side, so a file the game merely"
+            )
+            lines.append(
+                "  recompressed cannot be told from one an artist redrew. Both are"
+            )
+            lines.append("  reported below as REDRAWN.")
             lines.append("")
 
         def block(title: str, rows: list[AssetChange], suffix: str = "") -> None:
@@ -102,6 +140,8 @@ class AssetDiff:
         block("NEW art", self.added)
         block("REMOVED art", self.removed)
         block("REDRAWN", self.redrawn, "size")
+        if self.image_hashed:
+            block("REPACKED (same picture, different bytes)", self.repacked, "size")
         block("RESIZED (no hash to confirm)", self.resized, "size")
 
         families = [row for row in self.by_family() if row[1] > 1]
@@ -173,6 +213,9 @@ def diff_assets(
         old_version=old_version,
         new_version=new_version,
         hashed=any("hash" in a for a in old) and any("hash" in a for a in new),
+        image_hashed=(
+            any("imageHash" in a for a in old) and any("imageHash" in a for a in new)
+        ),
     )
     result.added = [
         AssetChange(
@@ -190,6 +233,7 @@ def diff_assets(
     for identifier in sorted(set(before) & set(after)):
         was, now = before[identifier], after[identifier]
         old_hash, new_hash = was.get("hash"), now.get("hash")
+        old_image, new_image = was.get("imageHash"), now.get("imageHash")
         change = AssetChange(
             identifier,
             named(identifier),
@@ -197,10 +241,14 @@ def diff_assets(
             now.get("bytes", 0),
             old_hash=old_hash,
             new_hash=new_hash,
+            old_image=old_image,
+            new_image=new_image,
         )
         if old_hash and new_hash:
             if old_hash == new_hash:
                 result.unchanged += 1
+            elif old_image and new_image and old_image == new_image:
+                result.repacked.append(change)
             else:
                 result.redrawn.append(change)
         elif was.get("bytes") != now.get("bytes"):

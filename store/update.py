@@ -24,7 +24,7 @@ from logic.markdown import write_all
 from logic.report import Decipherer
 from repos.version import Version
 from store.archive import Archive
-from store.capture import CaptureResult, ImageSource, capture
+from store.capture import CaptureResult, GameInputs, capture
 from store.entry import VersionEntry
 from store.report import Changelog, build_changelog, write_markdown
 
@@ -112,14 +112,16 @@ def run_update(
     result.rules = len(written)
 
     progress("archiving")
+    # The inputs go in on every run, with no flag to remember. An N.js not kept
+    # on the day is gone -- Steam overwrites it in place -- and the cost of
+    # keeping one that turns out not to be needed is disk.
     result.captured = capture(
         archive,
         label=label,
         version=label,
         sections_root=sections_root,
         exported_root=exported_root,
-        images=None if pak is None else ImageSource(source.data, pak),
-        force=True,
+        inputs=GameInputs(bundle=source.data, pak=pak),
     )
 
     _compare(archive, label, changelog_root, result, progress)

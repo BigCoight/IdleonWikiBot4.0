@@ -1,0 +1,47 @@
+# What each archived bundle is called, keyed by the hash that identifies it.
+#
+# The game reads its version number from the server, so nothing in the bundle
+# says what build it is. The `sha256` is the identity (decision 27); the label is
+# an annotation, and this file is where it lives so that renaming one touches no
+# archived byte (decision 88).
+#
+# Unlike every other file in this directory, this one is written as well as read:
+# `python -m cli archive capture` appends a row for a hash it has not seen, and
+# `python -m cli archive relabel <old> <new>` rewrites one. Everything else here
+# is hand-written only. Editing it by hand is still fine and is the intended way
+# to correct a label -- the writers only ever touch a single line.
+#
+# The labels do not sort and are not an ordering: 1.19 is newer than 2.35,
+# because the game was renumbered after 2.52. Capture order lives in
+# `archive/index.json` and is the only usable one.
+
+
+[[version]]
+sha256 = "cf2cc5b44c78215ab406120882e1e5c6bf0f06d7efe11b48e9b97c57e2c27c55"
+label = "2.28"
+steam_build = false
+
+[[version]]
+sha256 = "daa8ac92be7d2f3c19cdc345f669a981bf7343d9cf8a5950a5cffd74c536e6ca"
+label = "2.32"
+steam_build = false
+
+[[version]]
+sha256 = "489aa2330cbd608645f5722a728a41c5fc63dbfa948d01b82b82ff11f48f91dd"
+label = "2.35"
+steam_build = false
+
+[[version]]
+sha256 = "44e982ebabc30f0388c1a3579f186116513e6fb5748ffdd55b21499bccd8eb7d"
+label = "1.18"
+steam_build = false
+
+[[version]]
+sha256 = "1251d9b28be3955e95e818e92bfb3d903651d27fa1b57ea48f7fb617ae4d51cc"
+label = "1.19"
+steam_build = "23860451"
+
+[[version]]
+sha256 = "25daf0ee63c5671616098975381af8a453f7eb664a3e78d2f676bdf7602d0932"
+label = "1.20"
+steam_build = "24933264"

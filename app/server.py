@@ -27,8 +27,10 @@ from urllib.parse import parse_qs, urlsplit
 from jinja2 import Environment, FileSystemLoader, select_autoescape
 
 from app import build_status, views
+from extract.images import NotAnImage
 from store.archive import ARCHIVE_ROOT, Archive, MissingArtefact
 from store.entry import Artefact
+from store.images import picture_bytes
 
 TEMPLATES_ROOT = Path(__file__).resolve().parent.parent / "templates" / "app"
 
@@ -151,17 +153,20 @@ class Handler(BaseHTTPRequestHandler):
     # ------------------------------------------------------------------
 
     def _blob(self, archive: Archive, filename: str) -> None:
-        """One stored image, exactly as `store.blobs.BlobStore` holds it.
+        """One stored image, as a picture rather than as the pak stored it.
 
-        Never decompressed here: all 16,232 are gzip streams under a `.png` name
-        until Task 14 lands (decision 66), and guessing at the fix would risk
-        disagreeing with it. `app.views.PNG_MAGIC` is what keeps a broken stream
-        from being offered as an `<img src>` in the first place.
+        The pak keeps its contents compressed, so a blob read straight off disk
+        is a gzip stream under a `.png` name -- all 16,232 of them (decision 66),
+        which is why no preview in this app has ever rendered. `picture_bytes`
+        unpacks and caches, so the second request for the same image is a file
+        read.
         """
         digest, _, suffix = filename.partition(".")
         try:
-            data = archive.blobs.read(digest, f".{suffix}" if suffix else "")
-        except (FileNotFoundError, ValueError):
+            data = picture_bytes(
+                archive, views.image_cache(), digest, f".{suffix}" if suffix else ""
+            )
+        except (FileNotFoundError, ValueError, NotAnImage):
             self._send(HTTPStatus.NOT_FOUND, "text/plain; charset=utf-8", b"No such blob.")
             return
         content_type = mimetypes.guess_type(filename)[0] or "application/octet-stream"

@@ -203,42 +203,72 @@ only reaches the scrollback accumulates nothing.
 ### The archive
 
 The game carries no version number and Steam overwrites the bundle in place, so
-three of the four comparisons read files that exist only until the next patch.
-`archive/` keeps them:
+everything a comparison reads exists only until the next patch. `archive/` keeps
+both the game's own inputs and what our code made of them:
 
 ```
 archive/
-  index.json          the register, in capture order
-  <label>/
-    manifest.json     section inventory
-    assets.json       asset list, with content hashes
-    rules.json        deciphered logic
-    data.json         every keyed repository, merged
-  blobs/
-    <aa>/<hash>.png   one copy of every distinct image ever seen
+  index.json              the register, in capture order
+  bundles/<hash>.js.gz    the game's N.js, 23.5 MB -> 4.2 MB
+  paks/<hash>.pak         default.pak, 41 MB, stored raw -- it does not compress
+  <hash>/
+    manifest.json         section inventory
+    assets.json           asset list, with content hashes
+    rules.json            deciphered logic
+    data.json             every keyed repository, merged
+  blobs/<aa>/<hash>.png   frozen; the image store as it stood before Task 16
 ```
 
-A build is identified by its bundle hash; the label is supplied by hand and is an
-annotation, not an ordering. `archive/index.json` is in **capture** order, which
-is not label order -- the game was renumbered, so `1.19` is newer than `2.35`.
+**The inputs are the half that cannot be replaced**, and they are archived on
+every capture with no flag to remember. The derived directory beside them is what
+our code produced *at the time*, kept because that is the only record of what we
+saw -- 25.7% on top of a 45.6 MB capture.
 
-`archive/blobs/` is what makes the before-and-after of a redrawn icon possible at
-all. Those bytes come out of the pak, and the pak for the *previous* build is
-gone, so every distinct image is stored once under the content hash the asset
-manifest already records. 16,232 blobs and 38.6 MiB on 1.19; later captures store
-only what they have not seen.
+A build is identified by its bundle hash. **The label is data**: it lives in
+`overrides/versions.toml`, keyed by hash, so renaming a capture edits one line and
+touches no archived byte. `archive/index.json` is in **capture** order, which is
+not label order -- the game was renumbered, so `1.19` is newer than `2.35`.
 
 ```bash
-python -m cli archive list                                  # what is captured
-python -m cli archive capture --version 1.19 --images       # import what is on disk
-python -m cli changelog                                     # the last two
-python -m cli changelog 2.35 1.19                           # or a named pair
+python -m cli archive list                       # what is captured, and what it holds
+python -m cli archive capture --version 1.19     # import what is on disk
+python -m cli archive relabel 1.20 1.20a         # rename, touching no archived byte
+python -m cli archive forget 1.20                # remove; keeps the inputs
+python -m cli changelog                          # the last two
+python -m cli changelog 1.19 1.20 --rederive     # ... rebuilt from the bundles
+python -m cli images --version 1.20              # the art, under readable names
 ```
 
-`archive/` is gitignored and local. Note what that means: `sections/` and
-`exported/` are gitignored too, but they rebuild from the installed game with two
-commands, and **a capture rebuilds from nothing**. Back it up somewhere that is
+`archive/` is gitignored and local. Note what that means: `sections/`, `exported/`
+and `cache/` are gitignored too, but they rebuild from the installed game or from
+the archive, and **an input rebuilds from nothing**. Back it up somewhere that is
 not this machine.
+
+#### At-the-time, and re-deriving
+
+An archived artefact is never rewritten, so a comparison reads what each build
+looked like *to us on the day*. When our own models change, that makes an old
+capture stale against a new one and the diff reports our change as the game's --
+1.19 to 1.20 once said `CardRepo: +1 ~272` when the game had changed one card.
+
+The fix is `--rederive`: rebuild both captures from their archived bundles with
+today's code, into `cache/` rather than into `archive/`. Every report says which
+of the two it did, and a comparison across differing **format versions** warns
+and points at the switch. A capture with no archived bundle cannot be re-derived
+at all, and the tool says so rather than doing half the job.
+
+#### The art
+
+Two stores, because neither replaces the other. `cache/blobs/` is keyed by
+content hash and deduplicated across every version, so art a patch has since
+redrawn is still readable; `exported/<v>/images/` is one directory of ordinary
+PNGs named the way a person would name them. Both are gitignored and both rebuild
+from an archived pak.
+
+Names are not unique, so they are made unique rather than assumed to be: measured
+on 1.20, 352 display names cover 1,566 images and `DONTFILL` alone covers 278, so
+a shared name becomes `DONTFILL (Ccards27).png`. The 76.1% with no display name
+keep the game's own internal name, which is unique across all 17,440.
 
 A capture that lacks an artefact records that it lacks it, and a comparison that
 needs a missing one says which command writes it rather than reporting no

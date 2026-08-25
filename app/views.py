@@ -16,19 +16,16 @@ from typing import Any
 
 from app.crossref import rules_reading, section_index
 from diff.assets import AssetChange, AssetDiff, diff_assets
+from extract.images import NotAnImage, png_dimensions
 from logic.residue import residue
 from logic.rules import RuleRecord
 from repos.base import Repository
 from repos.registry import by_name
 from store.archive import Archive, ArchivedVersion, MissingArtefact
+from store.blobs import ImageCache
 from store.entry import Artefact, VersionEntry
+from store.images import picture_bytes
 from store.report import Changelog, build_changelog
-
-#: The real magic number a decoded PNG starts with. Every stored blob claims to
-#: be one; until Task 14 lands, all 16,232 are actually gzip streams (decision
-#: 66) and this is how a page tells the two apart without decompressing anything
-#: itself -- see `app.server`'s blob route docstring for why it must not.
-PNG_MAGIC = b"\x89PNG\r\n\x1a\n"
 
 
 def _default_version(archive: Archive, artefact: Artefact) -> ArchivedVersion:
@@ -99,7 +96,7 @@ class AssetPreview:
     change: AssetChange
     old_src: str | None
     new_src: str | None
-    #: False when the stored blob is not yet a real, decodable PNG (decision 66).
+    #: False when nothing on this machine holds a decodable picture for it.
     old_viewable: bool
     new_viewable: bool
 
@@ -113,18 +110,37 @@ class ChangelogContext:
     versions: list[VersionEntry]
 
 
+def image_cache() -> ImageCache:
+    """The unpacked-image cache the app reads and fills.
+
+    One accessor rather than an ``ImageCache()`` at each call site, so a test has
+    a single thing to point somewhere harmless. It is not hypothetical: before
+    this existed, a test that added a blob to a temporary archive seeded the
+    project's real cache with it, because the cache defaults to the project root
+    while the archive did not.
+    """
+    return ImageCache()
+
+
 def _blob_url(digest: str | None, suffix: str) -> str | None:
     return None if digest is None else f"/blob/{digest}{suffix}"
 
 
 def _viewable(archive: Archive, digest: str | None, suffix: str) -> bool:
+    """Whether this blob can actually be shown, established by decoding it.
+
+    Decoding rather than checking the signature. Every blob in the frozen store
+    is a gzip stream saved under a `.png` name (decision 66), so a signature test
+    on the stored bytes answers "no" for all 16,232 of them and a signature test
+    on the unpacked bytes proves only that the first eight are right.
+    """
     if digest is None:
         return False
     try:
-        data = archive.blobs.read(digest, suffix)
-    except FileNotFoundError:
+        png_dimensions(picture_bytes(archive, image_cache(), digest, suffix))
+    except (FileNotFoundError, ValueError, NotAnImage):
         return False
-    return data.startswith(PNG_MAGIC)
+    return True
 
 
 def _asset_previews(archive: Archive, redrawn: list[AssetChange]) -> list[AssetPreview]:

@@ -1,4 +1,20 @@
-"""Put one extracted version into the archive.
+"""Put one extracted version into the archive, inputs and all.
+
+A capture holds two different kinds of thing, and the difference between them is
+the point.
+
+The **inputs** -- the game's own ``N.js`` and ``default.pak`` -- are what cannot
+be replaced. Steam overwrites the bundle in place, and a pak exists only for the
+build currently installed, so an input not archived on the day is gone for good.
+They are stored under the bundle's short hash, never under a label, so renaming a
+capture touches no archived byte.
+
+The **derived artefacts** are what our code made of that bundle at the time.
+They are archived too (decision 97), which reverses decision 70's storage clause:
+an inputs-only capture has no at-the-time record at all, so every comparison
+touching it would silently be re-derived by whatever code happened to be current
+-- the normalised mode decision 90 rejected. Measured, keeping them costs 25.7%
+on top of a capture already accepted at 45.6 MB.
 
 Capture reads what the pipeline has already written -- ``sections/<v>/`` and
 ``exported/<v>/`` -- rather than re-deriving any of it. That is deliberate: the
@@ -20,14 +36,14 @@ from typing import Any
 
 from diff.data import load_keyed
 from export.json_export import compact
-from extract.errors import ExtractionError
 from extract.manifest import read_manifest
 from extract.pak import Pak
-from extract.runner import ASSETS_SECTION, DIGEST_LENGTH, RESOURCES_SECTION
+from extract.runner import ASSETS_SECTION, RESOURCES_SECTION
 from logic.rules import RULES_FILE
 from store.archive import Archive
 from store.blobs import digest_of
 from store.entry import Artefact, VersionEntry
+from store.release import format_version
 
 #: Where each artefact comes from in the live tree. ``sections`` and ``exported``
 #: name which root it is relative to.
@@ -41,9 +57,12 @@ SOURCES: dict[Artefact, tuple[str, str]] = {
 #: and those names reach the archive inside ``AssetRepo`` in ``data.json``.
 UNCAPTURED = (RESOURCES_SECTION,)
 
-#: The one kind of asset whose bytes are stored. Sounds and music are 51 MB
-#: between them on 1.19 and no changelog has ever shown one.
+#: The one kind of asset whose distinct pictures are counted. Sounds and music are
+#: 51 MB between them on 1.19 and no changelog has ever shown one.
 STORED_KIND = "IMAGE"
+
+#: How much of the bundle hash names a stored input.
+SHORT = 12
 
 
 class CaptureError(Exception):
@@ -51,16 +70,16 @@ class CaptureError(Exception):
 
 
 @dataclass(frozen=True)
-class ImageSource:
-    """The bundle and blob a version's image bytes can be read out of.
+class GameInputs:
+    """The two files the game ships, as read from the install.
 
-    Both are needed and neither is in the archive: ``_assets.json`` records each
-    image's content hash but not where in the pak it starts, so the manifest has
-    to be read again from the bundle to get the offsets.
+    Both are wanted and only the bundle is required. A bundle handed over on its
+    own -- a prettified copy out of 3.0's ``codefiles/``, say -- has no pak beside
+    it, and that costs the art and nothing else.
     """
 
     bundle: bytes
-    pak: Pak
+    pak: Pak | None = None
 
 
 @dataclass
@@ -70,27 +89,35 @@ class CaptureResult:
     entry: VersionEntry
     written: list[Artefact] = field(default_factory=list)
     missing: list[Artefact] = field(default_factory=list)
-    #: Blobs this capture added to the store.
-    blobs_added: int = 0
-    #: Blobs it found already there.
-    blobs_present: int = 0
-    #: Why no images were stored, when none were.
-    blobs_skipped: str | None = None
+    #: The inputs this capture archived, by filename.
+    inputs_stored: list[str] = field(default_factory=list)
+    #: Inputs that were already there, so nothing was rewritten.
+    inputs_present: list[str] = field(default_factory=list)
+    #: Why no inputs were archived, when none were.
+    inputs_skipped: str | None = None
+    #: True if this capture put a new row in the version table.
+    labelled: bool = False
+    #: Which table that was. Named rather than assumed, because a scratch archive
+    #: keeps its own beside it rather than sharing the project's.
+    table: Path | None = None
 
     def render(self) -> str:
         lines = [f"captured {self.entry.label}  {self.entry.short_hash}"]
         lines.append(f"  -> {' '.join(a.value for a in self.written) or 'nothing'}")
         if self.missing:
-            lines.append(
-                f"  not captured: {', '.join(a.value for a in self.missing)}"
-            )
-        if self.blobs_skipped:
-            lines.append(f"  images: {self.blobs_skipped}")
+            lines.append(f"  not captured: {', '.join(a.value for a in self.missing)}")
+        lines.append(f"  format version: {self.entry.format_version}")
+        if self.inputs_skipped:
+            lines.append(f"  inputs: {self.inputs_skipped}")
         else:
-            lines.append(
-                f"  images: {self.blobs_added} new, "
-                f"{self.blobs_present} already stored"
-            )
+            stored = ", ".join(self.inputs_stored) or "none"
+            lines.append(f"  inputs: archived {stored}")
+            if self.inputs_present:
+                lines.append(
+                    f"          already held {', '.join(self.inputs_present)}"
+                )
+        if self.labelled:
+            lines.append(f"  labelled {self.entry.label} in {self.table}")
         return "\n".join(lines)
 
 
@@ -131,30 +158,142 @@ def capture(
     version: str,
     sections_root: Path,
     exported_root: Path,
-    images: ImageSource | None = None,
-    force: bool = False,
+    inputs: GameInputs | None = None,
 ) -> CaptureResult:
     """Archive one already-extracted version.
 
     Args:
         archive: Where to write it.
-        label: The name this capture goes under, and its directory.
+        label: The name this capture goes under in the version table.
         version: The directory name under ``sections_root``/``exported_root``.
         sections_root: The live ``sections/`` tree.
         exported_root: The live ``exported/`` tree.
-        images: The bundle and pak, when the image blobs are to be stored.
-        force: Replace a capture already holding this label.
+        inputs: The game's own files, archived whenever they are supplied. There
+            is deliberately no flag to remember: an input not kept on the day is
+            gone, and the cost of keeping one that was not needed is disk.
 
     Raises:
-        CaptureError: If there is nothing to capture, or the manifest records no
-            bundle hash.
+        CaptureError: If there is nothing to capture, if the manifest records no
+            bundle hash, or if the inputs given belong to a different build.
         LabelConflict: If a different bundle already holds this label.
     """
     sha256, build_id = identify(version, sections_root, label)
     roots = {"sections": sections_root / version, "exported": exported_root / version}
-    destination = archive.directory(label)
+
+    # A re-capture keeps whatever directory it already had. Six captures predate
+    # decision 88 and sit under their label; moving them would be renaming inside
+    # the one place with no second copy, for cosmetics.
+    existing = archive.find(sha256)
+    directory_name = existing.directory if existing is not None else sha256[:SHORT]
+    destination = archive.root / directory_name
     destination.mkdir(parents=True, exist_ok=True)
 
+    written, missing, data = collect(version, roots, exported_root, destination)
+
+    manifest = json.loads(
+        (destination / Artefact.MANIFEST.filename).read_text(encoding="utf-8")
+    )
+
+    assets = _archived_assets(destination, written)
+    result = CaptureResult(
+        entry=VersionEntry(
+            sha256=sha256,
+            captured=datetime.now().isoformat(" ", "seconds"),
+            directory=directory_name,
+            label=label,
+            steam_build=build_id,
+            format_version=format_version(),
+            sections=manifest.get("extracted"),
+            repositories=None if data is None else len(data),
+            assets=None if assets is None else len(assets),
+            rules=_rule_count(destination, written),
+            # Distinct pictures, not images: 837 of 1.19's 17,069 images are
+            # byte-identical to another one.
+            blobs=None if assets is None else len(set(_image_hashes(assets).values())),
+            provenance=dict(existing.provenance) if existing is not None else {},
+        ),
+        written=written,
+        missing=missing,
+    )
+    _store_inputs(archive, sha256, inputs, result)
+    result.labelled = archive.record(result.entry)
+    result.table = archive.versions.path
+    return result
+
+
+def _store_inputs(
+    archive: Archive,
+    sha256: str,
+    inputs: GameInputs | None,
+    result: CaptureResult,
+) -> None:
+    """Archive the bundle and the pak, having checked they are this build's.
+
+    Two checks, and neither is ceremony. The bundle must hash to the value the
+    manifest recorded, or the archive would hold one build's code under another's
+    identity and every later re-derivation would answer the wrong question. The
+    pak must be exactly as long as the manifest's last asset reaches, which is
+    what identifies it -- a pak from the wrong build reads every image at the
+    wrong offset and produces bytes that look perfectly plausible.
+
+    An input already archived is left alone rather than rewritten. It is the one
+    thing here that cannot be made again, so a re-capture has no business
+    touching it.
+    """
+    if inputs is None:
+        result.inputs_skipped = (
+            "no bundle given, so nothing of the game's own was archived. Steam "
+            "overwrites N.js in place, so this build may not be archivable later."
+        )
+        return
+
+    actual = digest_of(inputs.bundle, len(sha256))
+    if actual != sha256:
+        raise CaptureError(
+            f"The bundle given hashes to {actual[:SHORT]}, but "
+            f"{result.entry.label} was extracted from {sha256[:SHORT]}. Archiving "
+            f"it would file one "
+            f"build's code under another's identity; nothing was stored."
+        )
+
+    if archive.store_bundle(sha256, inputs.bundle):
+        result.inputs_stored.append(archive.bundle_path(sha256).name)
+    else:
+        result.inputs_present.append(archive.bundle_path(sha256).name)
+
+    if inputs.pak is None:
+        result.inputs_skipped = "no pak given, so the art cannot be recovered later"
+        return
+    if not inputs.pak.matches(read_manifest(inputs.bundle)):
+        raise CaptureError(
+            "The packed asset blob does not match the bundle it was given with, "
+            "so it belongs to a different build. The bundle was archived; the "
+            "pak was not."
+        )
+    if archive.store_pak(sha256, inputs.pak.data):
+        result.inputs_stored.append(archive.pak_path(sha256).name)
+    else:
+        result.inputs_present.append(archive.pak_path(sha256).name)
+
+
+def collect(
+    version: str,
+    roots: dict[str, Path],
+    exported_root: Path,
+    destination: Path,
+) -> tuple[list[Artefact], list[Artefact], dict[str, Any] | None]:
+    """Gather the four artefacts out of a built tree into one directory.
+
+    Shared with :mod:`store.rederive`, which produces exactly the same four files
+    from an archived bundle and has to lay them out identically -- a re-derived
+    capture is read by the same code that reads an archived one, so any
+    difference in shape would show up as a comparison that mysteriously works one
+    way round and not the other.
+
+    Returns:
+        The artefacts written, the ones the tree did not have, and the merged
+        keyed export if there was one.
+    """
     written: list[Artefact] = []
     missing: list[Artefact] = []
     for artefact, (root, relative) in SOURCES.items():
@@ -166,35 +305,9 @@ def capture(
             written.append(artefact)
         else:
             missing.append(artefact)
-
     data = _write_data(version, exported_root, destination)
     (written if data is not None else missing).append(Artefact.DATA)
-
-    manifest = json.loads(
-        (destination / Artefact.MANIFEST.filename).read_text(encoding="utf-8")
-    )
-
-    assets = _archived_assets(destination, written)
-    result = CaptureResult(
-        entry=VersionEntry(
-            label=label,
-            sha256=sha256,
-            captured=datetime.now().isoformat(" ", "seconds"),
-            steam_build=build_id,
-            sections=manifest.get("extracted"),
-            repositories=None if data is None else len(data),
-            assets=None if assets is None else len(assets),
-            rules=_rule_count(destination, written),
-            # Distinct blobs, not images: 837 of 1.19's 17,069 images are
-            # byte-identical to another one, and the store holds one copy.
-            blobs=None if assets is None else len(set(_image_hashes(assets).values())),
-        ),
-        written=written,
-        missing=missing,
-    )
-    _store_images(archive, assets, images, result)
-    archive.record(result.entry, force=force)
-    return result
+    return written, missing, data
 
 
 def _write_data(
@@ -202,10 +315,9 @@ def _write_data(
 ) -> dict[str, Any] | None:
     """Merge the keyed export into one file, or report that there is none.
 
-    Written with the export's own encoder rather than minified: the archive is
-    committed so that a patch can be read as a diff, and 4.8 MB on one line is
-    not a diff. Measured, the readable form costs 11 KB more per version in git
-    history -- see decision 33.
+    Written with the export's own encoder rather than minified: a capture is read
+    as a diff, and 4.8 MB on one line is not a diff. Measured, the readable form
+    costs 11 KB more per version than minified -- see decision 33.
     """
     try:
         merged = load_keyed(version, exported_root)
@@ -244,73 +356,3 @@ def _image_hashes(assets: list[dict[str, Any]]) -> dict[str, str]:
         for asset in assets
         if asset.get("kind") == STORED_KIND and asset.get("hash")
     }
-
-
-def _store_images(
-    archive: Archive,
-    assets: list[dict[str, Any]] | None,
-    images: ImageSource | None,
-    result: CaptureResult,
-) -> None:
-    """Add this version's images to the blob store, checking they are its own.
-
-    The bytes are read out of a pak that the caller supplied, and a pak from the
-    wrong build would hash plausible-looking rubbish at every offset. Two guards:
-    the blob must be exactly as long as the manifest's last asset reaches, and
-    every hash computed from it must equal the one this version's own
-    ``assets.json`` recorded. The second is the one that matters -- it compares
-    against the version being captured rather than against the pak's own idea of
-    itself.
-    """
-    if assets is None:
-        result.blobs_skipped = "no asset list captured, so no images to store"
-        return
-
-    # Asked before whether a bundle was supplied, because "this version has no
-    # hashes" is a fact about the version and stays true however it is invoked,
-    # whereas "no bundle given" only describes this run. Reporting the second
-    # invites someone to go and find the bundle for a version that could not use
-    # it -- 2.32 has an asset list written without hashes, and no pak will fix it.
-    wanted = _image_hashes(assets)
-    if not wanted:
-        result.blobs_skipped = (
-            "the asset list was written without content hashes, so its images "
-            "cannot be identified"
-        )
-        return
-    if images is None:
-        result.blobs_skipped = (
-            "no bundle and pak given, so the image bytes were not available"
-        )
-        return
-
-    packed = read_manifest(images.bundle)
-    if not images.pak.matches(packed):
-        raise CaptureError(
-            "The packed asset blob does not match the bundle it was given with, "
-            "so every image would be read at the wrong offset. Nothing stored."
-        )
-
-    store = archive.blobs
-    for asset in packed:
-        if asset.kind != STORED_KIND or asset.position is None:
-            continue
-        expected = wanted.get(asset.id)
-        if expected is None:
-            continue
-        try:
-            data = images.pak.read(asset)
-        except ExtractionError as error:
-            raise CaptureError(f"{asset.id} could not be read: {error}") from error
-        digest = digest_of(data, DIGEST_LENGTH)
-        if digest != expected:
-            raise CaptureError(
-                f"{asset.id} hashes to {digest} in the pak given, but "
-                f"{result.entry.label} recorded {expected}. That pak belongs to a "
-                f"different build; nothing further was stored."
-            )
-        suffix = Path(asset.id).suffix
-        if store.add(digest, suffix, data):
-            result.blobs_added += 1
-        else:
-            result.blobs_present += 1
