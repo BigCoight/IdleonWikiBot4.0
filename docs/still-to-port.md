@@ -1,84 +1,301 @@
-# Repositories still to port
+# Port coverage from 3.0
 
 Measured against game **1.19**, comparing with `IdleonWikiBot3.0-master`.
 
-Auto-generation only accepts a mapping it can prove — `Model.fromList`, or
-explicit keywords where every field reads a plain column of the same row.
-Anything else is listed here rather than guessed at, because a wrong column
-mapping produces data that looks right and is not.
+**58 of 160 ported — 36%.** 102 outstanding.
 
-**39 remaining.**
+The source tree holds 165 repositories. 5 are deliberately
+dropped and so are left out of the denominator; every one of the
+165 appears in exactly one row below.
+
+This report used to answer a different and much smaller question — what the
+auto-generator tried and could not prove. That listed 39 repositories while
+111 were outstanding, because the generator dropped 127 of 165 candidates
+without recording them. It now starts from the source tree, so a repository
+nobody has ever attempted is as visible as one that was attempted and failed.
+
+Renames are not taken on trust: each names a section the 4.0 repository is
+checked to read, and the report raises rather than renders if it does not.
+
+Regenerate with:
+
+```bash
+python -m tools.port_coverage --source C:/Users/AJZul/Downloads/IdleonWikiBot3.0-master/IdleonWikiBot3.0-master --version 1.19
+```
+
+| Bucket | Count |
+| --- | ---: |
+| [Ported](#ported) | 54 |
+| [Renamed](#renamed) | 4 |
+| [Dropped](#dropped) | 5 |
+| [Outstanding](#outstanding) | 102 |
+| **Total** | **165** |
+
+## Outstanding
+
+What is left, hardest last.
 
 | Group | Count |
 | --- | ---: |
+| [Depends on other repositories](#depends-on-other-repositories) | 34 |
 | [Indexed into a ragged section](#indexed-into-a-ragged-section) | 28 |
+| [Reads more than one section](#reads-more-than-one-section) | 11 |
+| [Section is not a flat table](#section-is-not-a-flat-table) | 17 |
+| [Section is not available](#section-is-not-available) | 2 |
+| [Field mapping cannot be trusted](#field-mapping-cannot-be-trusted) | 6 |
 | [Custom parsing](#custom-parsing) | 1 |
-| [Types the generator does not handle](#types-the-generator-does-not-handle) | 2 |
-| [Field mapping cannot be trusted](#field-mapping-cannot-be-trusted) | 8 |
+| [Not a parsed section](#not-a-parsed-section) | 3 |
 
-## Indexed into a ragged section
+### Depends on other repositories
+
+Joins tables the loader must build first. Port the dependencies, then these fall out. The three aggregators live here (decision 56).
+
+| Repository | Area | Section | Reason |
+| --- | --- | --- | --- |
+| `EnemyRepo` | collections | `--` | depends on 9 repositories: BossDetailRepo, DropTableRepo, EnemyDetailsRepo, EnemyNavRepo, EnemyNoteRepo, EnemyTableRepo, MapDataRepo, RecipeRepo, SpecificItemRepo |
+| `ItemRepo` | collections | `--` | depends on 10 repositories: AnvilRepo, DetDropsRepo, ItemNoteRepo, ItemSetRepo, RecipeRepo, SlabItemSortRepo, SourceRepo, SpecificItemRepo, VendorRepo, WikiSetRepo. Decision 56 ports it as a real repository. It will build without `notes` and without the wiki `itemSet`: both come from repositories decision 3 drops. The absence is recorded on the row, not filled with a blank. |
+| `DungEnemyRepo` | dungeons | `DungMobs` | depends on 1 repository: EnemyDetailsRepo |
+| `BossDetailRepo` | enemies | `BossDetails` | depends on 1 repository: EnemyDetailsRepo |
+| `DropTableRepo` | enemies | `DropTables` | depends on 3 repositories: RecipeRepo, SpecificItemRepo, TalentNameRepo |
+| `EnemyNavRepo` | enemies | `--` | depends on 1 repository: CardRepo |
+| `EnemyTableRepo` | enemies | `MonsterDrops` | depends on 3 repositories: RecipeRepo, SpecificItemRepo, TalentNameRepo |
+| `MapDataRepo` | enemies | `MapAFKtarget` | depends on 2 repositories: MapNameRepo, MapPortalsRepo |
+| `AnvilRepo` | item | `AnvilProductionInfo` | depends on 1 repository: ItemDetailRepo |
+| `CardDropChanceRepo` | item | `MonsterDrops` | depends on 1 repository: CardRepo |
+| `DetDropsRepo` | item | `--` | depends on 4 repositories: DropTableRepo, EnemyDetailsRepo, EnemyTableRepo, SubTableRepo |
+| `RecipeRepo` | item | `ItemToCraftNAME` | depends on 1 repository: ItemDetailRepo |
+| `SpecificItemRepo` | item | `--` | depends on 11 repositories: CardDropChanceRepo, CardRepo, EnemyDetailsRepo, FishingToolkitRepo, ItemDetailRepo, KeychainBonusRepo, RecipeRepo, StampDescriptionRepo, StatueRepo, StorageOrderRepo, TrapBoxRepo. Decision 57 keeps all 20 `typeGen` subtypes, one model per file, as a discriminated union. |
+| `TrapBoxRepo` | item | `TrapBoxInfo` | depends on 1 repository: ItemDetailRepo |
+| `UsesRepo` | item | `--` | depends on 8 repositories: BubbleRepo, BuildingRepo, NpcRepo, PostOfficeRepo, PrayerRepo, RecipeRepo, SaltLickRepo, SpecificItemRepo |
+| `VendorRepo` | item | `ShopNames` | depends on 2 repositories: ItemDetailRepo, MapNameRepo |
+| `ItemSetRepo` | item/sources | `--` | depends on 1 repository: ItemDetailRepo |
+| `SourceRepo` | item/sources | `--` | depends on 16 repositories: AnvilRepo, CustomSourceRepo, DropTableRepo, EnemyDetailsRepo, EnemyTableRepo, FlurboShopRepo, GemShopRepo, ItemDetailRepo, KeychainBonusRepo, NpcRepo, PostOfficeRepo, RecipeRepo, RefineryCostRepo, SkullShopRepo, TaskUnlocksRepo, VendorRepo. The largest port on the list: 347 lines and 16 dependencies, not the eight the brief first claimed. Late work whatever else is done first. |
+| `ColosseumRepo` | misc | `ColosseumInfo` | depends on 1 repository: EnemyDetailsRepo |
+| `CompassUpgradeRepo` | misc | `CompassUpg` | depends on 1 repository: RandoListRepo |
+| `ConstellationsRepo` | misc | `StarQuests` | depends on 1 repository: MapNameRepo |
+| `EquipmentSetsRepo` | misc | `EquipmentSets` | depends on 1 repository: RandoListRepo |
+| `GemShopRepo` | misc | `MTXinfo` | depends on 1 repository: ItemDetailRepo |
+| `NpcHeadRepo` | npc | `Quests` | depends on 1 repository: RandoListRepo. **Port from AJ's own 3.0, not the fork.** The fork removed `birthWeight`, `starSign` and `mothersMaidenName` from `NpcHead`, and decision 4 keeps them. Measured: of 145 models both trees share, this is the only one where the fork carries fewer fields. The fork also turned it into a `FileRepository` over cached wiki JSON, so its `generateRepo` raises. |
+| `NpcRepo` | npc | `Quests` | depends on 6 repositories: ItemDetailRepo, NpcHeadRepo, NpcNoteRepo, QuestNameRepo, RecipeRepo, TalentNameRepo |
+| `TalentTreeRepo` | talents | `TalentOrder` | depends on 1 repository: ActiveTalentRepo |
+| `WeeklyBossRepo` | weeklyboss | `WeeklyBOSS` | depends on 1 repository: WeeklyTaskRepo |
+| `BubbleRepo` | world2 | `AlchemyDescription` | depends on 1 repository: ItemDetailRepo |
+| `FishPoolRepo` | world2 | `FishPools` | depends on 1 repository: ItemDetailRepo |
+| `JewelRepo` | world4 | `JewelDesc` | depends on 1 repository: MealRepo |
+| `PetRepo` | world4 | `--` | depends on 3 repositories: PetGeneRepo, PetStatRepo, RandoListRepo |
+| `NinjaItemRepo` | world6 | `NjEQ` | depends on 1 repository: SummonEnemyBonusRepo |
+| `SummonEnemyRepo` | world6 | `SummonEnemies` | depends on 1 repository: SummonEnemyBonusRepo |
+| `TunnelRepo` | world7/spelunking | `Spelunky` | depends on 1 repository: SpelunkingDiscoveryRepo |
+
+### Indexed into a ragged section
 
 The section holds rows of differing width and the repository picks particular ones. Needs the row indices stating explicitly.
 
-| Repository | Area | Section | Notes |
+| Repository | Area | Section | Reason |
 | --- | --- | --- | --- |
 | `StampDescriptionRepo` | item | `StampDescriptions` | ragged widths [27, 44, 57] |
-| `EmperorBonusRepo` | misc | `EmperorBon` | ragged widths [12, 48] |
-| `AmplifierStoneRepo` | misc/world5/hole | `HolesInfo` | ragged widths [1, 2, 4, 5, 6, 7] |
-| `BellActionRepo` | misc/world5/hole | `HolesInfo` | ragged widths [1, 2, 4, 5, 6, 7] |
-| `BellBonusRepo` | misc/world5/hole | `HolesInfo` | ragged widths [1, 2, 4, 5, 6, 7] |
-| `BellImprovementRepo` | misc/world5/hole | `HolesInfo` | ragged widths [1, 2, 4, 5, 6, 7] |
-| `CourtCaseRepo` | misc/world5/hole | `HolesInfo` | ragged widths [1, 2, 4, 5, 6, 7] |
-| `GambitBonusRepo` | misc/world5/hole | `HolesInfo` | ragged widths [1, 2, 4, 5, 6, 7] |
-| `HarpNotesRepo` | misc/world5/hole | `HolesInfo` | ragged widths [1, 2, 4, 5, 6, 7] |
-| `HarpStringsRepo` | misc/world5/hole | `HolesInfo` | ragged widths [1, 2, 4, 5, 6, 7] |
-| `HoleJarBonusRepo` | misc/world5/hole | `HolesInfo` | ragged widths [1, 2, 4, 5, 6, 7] |
-| `HoleJarRepo` | misc/world5/hole | `HolesInfo` | ragged widths [1, 2, 4, 5, 6, 7] |
-| `MeasurementRepo` | misc/world5/hole | `HolesInfo` | ragged widths [1, 2, 4, 5, 6, 7] |
-| `MonumentRepo` | misc/world5/hole | `HolesInfo` | ragged widths [1, 2, 4, 5, 6, 7] |
-| `SedimentRepo` | misc/world5/hole | `HolesInfo` | ragged widths [1, 2, 4, 5, 6, 7] |
-| `StudyRepo` | misc/world5/hole | `HolesInfo` | ragged widths [1, 2, 4, 5, 6, 7] |
-| `SummonEnemyBonusRepo` | misc/world6 | `SummonEnemies` | ragged widths [9, 11, 32, 40, 133, 134] |
-| `BubbaCharismaBonusRepo` | misc/world7 | `Spelunky` | ragged widths [5, 6, 7, 8, 9, 10] |
-| `BubbaGiftRepo` | misc/world7 | `Spelunky` | ragged widths [5, 6, 7, 8, 9, 10] |
-| `BubbaMegafleshRepo` | misc/world7 | `Spelunky` | ragged widths [5, 6, 7, 8, 9, 10] |
-| `ClamworksBonusRepo` | misc/world7 | `Spelunky` | ragged widths [5, 6, 7, 8, 9, 10] |
-| `DancingCoralBonusRepo` | misc/world7 | `Spelunky` | ragged widths [5, 6, 7, 8, 9, 10] |
-| `EventShopBonusRepo` | misc/world7 | `NinjaInfo` | ragged widths [4, 6, 8, 9, 10, 12] |
-| `MeritocratyBonusRepo` | misc/world7 | `NinjaInfo` | ragged widths [4, 6, 8, 9, 10, 12] |
-| `SushiRepo` | misc/world7 | `Research` | ragged widths [1, 3, 4, 5, 10, 11] |
-| `TomeEpilogueBonusRepo` | misc/world7 | `Spelunky` | ragged widths [5, 6, 7, 8, 9, 10] |
-| `VoteBonusRepo` | misc/world7 | `NinjaInfo` | ragged widths [4, 6, 8, 9, 10, 12] |
-| `ElixirRepo` | misc/world7/spelunking | `Spelunky` | ragged widths [5, 6, 7, 8, 9, 10] |
+| `EmperorBonusRepo` | misc | `EmperorBon` | ragged widths [12, 48]; `[0]` **unverified**; `[1]` = EmperorBon; `[2]` = EmperorBon |
+| `AmplifierStoneRepo` | world5/hole | `HolesInfo` | ragged widths [1, 2, 4, 5, 6, 7]; `[0]` **unverified**; `[1]` **unverified** |
+| `BellActionRepo` | world5/hole | `HolesInfo` | ragged widths [1, 2, 4, 5, 6, 7] |
+| `BellBonusRepo` | world5/hole | `HolesInfo` | ragged widths [1, 2, 4, 5, 6, 7] |
+| `BellImprovementRepo` | world5/hole | `HolesInfo` | ragged widths [1, 2, 4, 5, 6, 7] |
+| `CourtCaseRepo` | world5/hole | `HolesInfo` | ragged widths [1, 2, 4, 5, 6, 7]; `[0]` **unverified**; `[1]` **unverified**; `[2]` **unverified**; `[3]` **unverified**; `[4]` **unverified**; `[5]` **unverified** |
+| `GambitBonusRepo` | world5/hole | `HolesInfo` | ragged widths [1, 2, 4, 5, 6, 7]; `[0]` **unverified**; `[1]` **unverified**; `[2]` **unverified**; `[3]` **unverified** |
+| `HarpNotesRepo` | world5/hole | `HolesInfo` | ragged widths [1, 2, 4, 5, 6, 7] |
+| `HarpStringsRepo` | world5/hole | `HolesInfo` | ragged widths [1, 2, 4, 5, 6, 7] |
+| `HoleJarBonusRepo` | world5/hole | `HolesInfo` | ragged widths [1, 2, 4, 5, 6, 7]; `[54]` **unverified** |
+| `HoleJarRepo` | world5/hole | `HolesInfo` | ragged widths [1, 2, 4, 5, 6, 7]; `[52]` **unverified** |
+| `MeasurementRepo` | world5/hole | `HolesInfo` | ragged widths [1, 2, 4, 5, 6, 7] |
+| `MonumentRepo` | world5/hole | `HolesInfo` | ragged widths [1, 2, 4, 5, 6, 7] |
+| `SedimentRepo` | world5/hole | `HolesInfo` | ragged widths [1, 2, 4, 5, 6, 7]; `[21]` **unverified** |
+| `StudyRepo` | world5/hole | `HolesInfo` | ragged widths [1, 2, 4, 5, 6, 7] |
+| `SummonEnemyBonusRepo` | world6 | `SummonEnemies` | ragged widths [9, 11, 32, 40, 133, 134]; `[6]` **unverified** |
+| `BubbaCharismaBonusRepo` | world7 | `Spelunky` | ragged widths [5, 6, 7, 8, 9, 10]; `[34]` **unverified**; `[35]` **unverified**; `[36]` **unverified** |
+| `BubbaGiftRepo` | world7 | `Spelunky` | ragged widths [5, 6, 7, 8, 9, 10]; `[38]` **unverified**; `[39]` **unverified**; `[40]` **unverified** |
+| `BubbaMegafleshRepo` | world7 | `Spelunky` | ragged widths [5, 6, 7, 8, 9, 10]; `[37]` **unverified**; `[41]` **unverified** |
+| `ClamworksBonusRepo` | world7 | `Spelunky` | ragged widths [5, 6, 7, 8, 9, 10]; `[27]` **unverified**; `[28]` **unverified**; `[29]` **unverified** |
+| `DancingCoralBonusRepo` | world7 | `Spelunky` | ragged widths [5, 6, 7, 8, 9, 10]; `[22]` **unverified**; `[23]` **unverified**; `[24]` **unverified** |
+| `EventShopBonusRepo` | world7 | `NinjaInfo` | ragged widths [4, 6, 8, 9, 10, 12]; `[0]` **unverified**; `[1]` **unverified**; `[37]` **unverified** |
+| `MeritocratyBonusRepo` | world7 | `NinjaInfo` | ragged widths [4, 6, 8, 9, 10, 12]; `[39]` **unverified** |
+| `SushiRepo` | world7 | `Research` | ragged widths [1, 3, 4, 5, 10, 11] |
+| `TomeEpilogueBonusRepo` | world7 | `Spelunky` | ragged widths [5, 6, 7, 8, 9, 10]; `[0]` **unverified**; `[1]` **unverified**; `[20]` **unverified**; `[21]` **unverified** |
+| `VoteBonusRepo` | world7 | `NinjaInfo` | ragged widths [4, 6, 8, 9, 10, 12]; `[36]` **unverified** |
+| `ElixirRepo` | world7/spelunking | `Spelunky` | ragged widths [5, 6, 7, 8, 9, 10]; `[16]` **unverified** |
 
-## Custom parsing
+### Reads more than one section
 
-Reads a section but reshapes it in ways the generator cannot infer.
+Two or more tables read side by side. Straightforward by hand; the generator only ever handled one.
 
-| Repository | Area | Section | Notes |
+| Repository | Area | Section | Reason |
 | --- | --- | --- | --- |
-| `CardSetRepo` | misc | `CardSets` | key expression not recognised |
+| `DungPassivesRepo` | dungeons | `DungPassiveStats` | reads 2 sections: DungPassiveStats, DungPassiveStats2 |
+| `SubTableRepo` | enemies | `DropTables` | reads 2 sections: DropTables, MonsterDrops |
+| `MapNameRepo` | misc | `MapDispName` | reads 2 sections: MapDispName, MapName |
+| `StarSignsRepo` | misc | `StarSigns` | reads 2 sections: StarSigns, SSignInfoUI |
+| `TomeRepo` | misc | `Tome` | reads 2 sections: Tome, NinjaInfo |
+| `LabBonusRepo` | world4 | `LabMainBonus` | reads 2 sections: LabMainBonus, NinjaInfo |
+| `IslandInfoRepo` | world5 | `IslandInfo` | reads 2 sections: IslandInfo, IslandInfobox |
+| `CosmoUpgradeRepo` | world5/hole | `CosmoUpgrades` | reads 2 sections: CosmoUpgrades, HolesInfo |
+| `HoleBuildingRepo` | world5/hole | `HolesBuildings` | reads 2 sections: HolesBuildings, HolesInfo |
+| `ButtonTaskRepo` | world7 | `ButtonTasks` | reads 2 sections: ButtonTasks, Research |
+| `SushiStationUpgradeRepo` | world7 | `SushiUPG` | reads 2 sections: SushiUPG, Research |
 
-## Types the generator does not handle
+### Section is not a flat table
 
-Nested models, enums or optionals. Port the inner model first.
+The section is a map, or its rows hold lists. Needs the shape stating.
 
-| Repository | Area | Section | Notes |
+| Repository | Area | Section | Reason |
 | --- | --- | --- | --- |
-| `PostOfficeUpgradesRepo` | misc/world2 | `PostOffUpgradeInfo` | types ['List[PostOfficeUpgrade]'] |
-| `InfiniteTerritoryRepo` | misc/world4 | `TerritoryINF` | types ['List[TerritoryEnemy]'] |
+| `CardBonusRepo` | bonusmap | `IDforCardBonus` | section IDforCardBonus is not a list of rows |
+| `CardSetBonusRepo` | bonusmap | `IDforCardSETbonus` | section IDforCardSETbonus is not a list of rows |
+| `EctBonusRepo` | bonusmap | `IDforETCbonus` | section IDforETCbonus is not a list of rows |
+| `DungTraitRepo` | dungeons | `TraitDescriptions` | section TraitDescriptions is not a list of rows |
+| `FishingToolkitRepo` | item | `FishToolkitInfo` | section FishToolkitInfo holds nested values |
+| `MapPortalsRepo` | misc | `MapDetails` | section MapDetails holds nested values |
+| `StorageOrderRepo` | misc | `PlayerCapacities` | section PlayerCapacities holds nested values |
+| `TaskDescriptionsRepo` | misc | `TaskDescriptions` | section TaskDescriptions holds nested values |
+| `TaskShopDescRepo` | misc | `TaskShopDesc` | section TaskShopDesc holds nested values |
+| `TaskUnlocksRepo` | misc | `TaskUnlocks` | section TaskUnlocks holds nested values |
+| `WeeklyShopRepo` | weeklyboss | `WeeklySHOP` | section WeeklySHOP holds nested values |
+| `PostOfficeRepo` | world2 | `PostOfficePossibleOrders` | section PostOfficePossibleOrders holds nested values |
+| `ArenaBonusRepo` | world4 | `LabMainBonusDESC` | section LabMainBonusDESC is not a list of rows |
+| `PetStatRepo` | world4 | `PetStats` | section PetStats holds nested values |
+| `SlabItemSortRepo` | world5 | `SlabItemSort` | section SlabItemSort is not a list of rows |
+| `ChapterRepo` | world7/spelunking | `SpelunkChapters` | section SpelunkChapters holds nested values |
+| `DiscoveryRepo` | world7/spelunking | `SpelunkRocks` | section SpelunkRocks holds nested values |
 
-## Field mapping cannot be trusted
+### Section is not available
+
+The extractor has no such section for this version. Either the game dropped the table, or the extractor cannot reach it yet.
+
+| Repository | Area | Section | Reason |
+| --- | --- | --- | --- |
+| `ActiveTalentRepo` | talents | `atkMoveMap` | section atkMoveMap not extracted in 1.19 |
+| `ButtonBonusRepo` | world7 | `ButtonBonuses` | section alias 'ButtonBonuses' is not in the source's CodeReader |
+
+### Field mapping cannot be trusted
 
 A field is computed rather than read straight from a column, so auto-mapping would silently produce wrong data.
 
-| Repository | Area | Section | Notes |
+| Repository | Area | Section | Reason |
 | --- | --- | --- | --- |
 | `CritterRepo` | item | `TrappingInfo` | a field is computed, not read from a column |
 | `GrimoireUpgradeRepo` | misc | `GrimoireUpg` | a field is computed, not read from a column |
 | `TesseractUpgradeRepo` | misc | `ArcaneUpg` | a field is computed, not read from a column |
 | `UpgradeVaultRepo` | misc | `UpgradeVault` | a field is computed, not read from a column |
-| `PrayerRepo` | misc/world3 | `PrayerInfo` | a field is computed, not read from a column |
-| `GodInfoRepo` | misc/world5 | `GodsInfo` | a field is computed, not read from a column |
-| `PoppyUpgradeRepo` | misc/world7 | `Owlz` | a field is computed, not read from a column |
 | `QuestNameRepo` | npc | `SceneNPCquestInfo` | a field is computed, not read from a column |
+| `GodInfoRepo` | world5 | `GodsInfo` | a field is computed, not read from a column |
+
+### Custom parsing
+
+Reads a section but reshapes it in ways the generator cannot infer.
+
+| Repository | Area | Section | Reason |
+| --- | --- | --- | --- |
+| `CardSetRepo` | misc | `CardSets` | key expression not recognised |
+
+### Not a parsed section
+
+Hand-authored constants dressed as a repository. These belong in `overrides/` rather than being ported.
+
+| Repository | Area | Section | Reason |
+| --- | --- | --- | --- |
+| `CustomSourceRepo` | item/sources | `--` | declares no section. Not a parsed section: hand-written lists binding items to event boxes. Belongs in `overrides/` rather than being ported as a repository. |
+| `OrionMegafeatherRepo` | world7 | `--` | declares no section. Names and descriptions transcribed by hand from the bundle's actor setup, which is not a data function. Either `overrides/`, or teach the extractor to reach it. |
+| `PoppyMegafishRepo` | world7 | `--` | declares no section. Names and descriptions transcribed by hand from the bundle's actor setup, which is not a data function. Either `overrides/`, or teach the extractor to reach it. |
+
+## Renamed
+
+Present in 4.0 under another name. The evidence is a shared section and
+a field comparison, checked on every run — see `overrides/port_map.toml`.
+
+| Repository | Area | Section | 4.0 name and evidence |
+| --- | --- | --- | --- |
+| `DungEnhanceRepo` | dungeons | `DungEnhanceINFO` | `DungeonEnhancementRepo` -- Same section and same tiered shape. 4.0 flattens the tiers and keeps the tier on the row, keying `<tier>:<effect>` because one effect appears in more than one tier with different ranges. |
+| `DungItemRepo` | dungeons | `DungItems` | `DungeonItemRepo` -- Same section, same eight columns, same keying by item name. 4.0 drops the fork's second section `UnlockinRNGitems`, which the fork read to work out which achievement unlocks each item; `UnlockRNG` is not in 1.19, and `DungeonItemRepo`'s docstring records the absence rather than inventing the two fields. |
+| `EnemyDetailsRepo` | enemies | `scripts.MonsterDefinitions` | `MonsterRepo` -- The fork calls the section `Enemies`; its own CodeReader maps that alias straight to `scripts.MonsterDefinitions`, which is what 4.0 reads. All 18 of `EnemyDetails`'s fields appear on `Monster`, snake-cased one for one, and both key on the `addNewMonster` registration name. 4.0 does not carry `DefFor0`, which the fork computes by Newton iteration over `Damages[0]` rather than reading. |
+| `TalentNameRepo` | talents | `TalentIconNames` | `TalentRepo` -- The fork calls the section `TalentNames`; its CodeReader maps that alias to `TalentIconNames`. `TalentName` is `name` and `id`, both of which `Talent` carries with the same meaning and the same index-as-id keying. 4.0 also reads `TalentDescriptions` for two further fields, so it is a superset. `TalentTreeRepo` and `ActiveTalentRepo` are *not* covered by this and remain outstanding -- `TalentOrder` and `atkMoveMap` are different tables. |
+
+## Dropped
+
+Deliberately never ported.
+
+| Repository | Area | Section | Reason |
+| --- | --- | --- | --- |
+| `EnemyNoteRepo` | enemies | `--` | decision 3 -- wiki-scraping repos (sets and notes) -- A `FileRepository` over cached wiki JSON; `generateRepo` raises. |
+| `ItemNoteRepo` | item/sources | `--` | decision 3 -- wiki-scraping repos (sets and notes) -- A `FileRepository` over cached wiki JSON; `generateRepo` raises. |
+| `WikiSetRepo` | item/sources | `--` | decision 3 -- wiki-scraping repos (sets and notes) -- A `FileRepository` whose `generateRepo` raises: its data is a cached JSON scraped from the wiki, not anything in the bundle. Not to be confused with `ItemSetRepo`, which derives sets from `ItemDetailRepo` and is game data. |
+| `WikiSourceRepo` | item/sources | `--` | decision 3 -- wiki-scraping repos (sets and notes) -- A `FileRepository` over cached wiki JSON; `generateRepo` raises. |
+| `NPCNoteRepo` | npc | `Quests` | decision 3 -- wiki-scraping repos (sets and notes) -- A `FileRepository` over cached wiki JSON; `generateRepo` raises. The file is `NPCNoteRepo.py` and the class inside it is `NpcNoteRepo`; the file name is what the survey reads. |
+
+## Ported
+
+Already in 4.0 under the same name.
+
+| Repository | Area | Section |
+| --- | --- | --- |
+| `ArcadeBonusRepo` | arcade | `ArcadeShopInfo` |
+| `FlurboShopRepo` | dungeons | `DungFlurboShop` |
+| `KeychainBonusRepo` | dungeons | `DungKEYCHAINS` |
+| `DreamChallengeRepo` | equinox | `DreamChallenge` |
+| `DreamUpgradeRepo` | equinox | `DreamUpg` |
+| `CardRepo` | item | `CardStuff` |
+| `ItemDetailRepo` | item | `Items{i}` |
+| `RefineryCostRepo` | item | `RefineryInfo` |
+| `StatueRepo` | item | `StatueInfo` |
+| `AchievementRepo` | misc | `RegAchieves` |
+| `CompanionRepo` | misc | `CompanionDB` |
+| `GuildBonusRepo` | misc | `GuildBonuses` |
+| `RandoListRepo` | misc | `RANDOlist` |
+| `SkullShopRepo` | misc | `SkullShopDesc` |
+| `WeeklyActionRepo` | weeklyboss | `WeeklyACTION` |
+| `WeeklyTaskRepo` | weeklyboss | `WeeklyTASK` |
+| `BribeRepo` | world1 | `BribeDescriptions` |
+| `FeatherRepo` | world1 | `Owlz` |
+| `PostOfficeUpgradesRepo` | world2 | `PostOffUpgradeInfo` |
+| `SigilRepo` | world2 | `SigilDesc` |
+| `AtomColliderRepo` | world3 | `AtomInfo` |
+| `BuildingRepo` | world3 | `TowerInfo` |
+| `PrayerRepo` | world3 | `PrayerInfo` |
+| `SaltLickRepo` | world3 | `SaltLicks` |
+| `ShrineRepo` | world3 | `ShrineInfo` |
+| `ChipRepo` | world4 | `ChipDesc` |
+| `InfiniteTerritoryRepo` | world4 | `TerritoryINF` |
+| `MealRepo` | world4 | `MealINFO` |
+| `PetGeneRepo` | world4 | `PetGenes` |
+| `PetUpgradeRepo` | world4 | `PetUpgradeINFO` |
+| `TerritoryFightRepo` | world4 | `TerritoryInfo` |
+| `ArtifactRepo` | world5 | `ArtifactInfo` |
+| `CaptainBonusRepo` | world5 | `CaptainBonuses` |
+| `DivinityStyleRepo` | world5 | `DivStyle` |
+| `GamingBoxRepo` | world5 | `GamingBoxes` |
+| `GamingPaletteRepo` | world5 | `GamingPalette` |
+| `GamingSuperbitsRepo` | world5 | `GamingUpg` |
+| `GamingUpgradeRepo` | world5 | `GamingUpgrades` |
+| `LampWishRepo` | world5/hole | `LampWishes` |
+| `JadeUpgradeRepo` | world6 | `JadeUpg` |
+| `MarketInfoRepo` | world6 | `MarketInfo` |
+| `NinjaUpgradeRepo` | world6 | `NinjaUpg` |
+| `SeedInfoRepo` | world6 | `SeedInfo` |
+| `SummonUnitRepo` | world6 | `SummonUnits` |
+| `SummonUpgradeRepo` | world6 | `SummonUPG` |
+| `BigFishBonusRepo` | world7 | `Spelunky` |
+| `BubbaUpgradeRepo` | world7 | `BubbaUpg` |
+| `CoralReefUpgradeRepo` | world7 | `CoralReef` |
+| `LegendTalentRepo` | world7 | `LegendTalents` |
+| `OrionUpgradeRepo` | world7 | `Owlz` |
+| `PoppyUpgradeRepo` | world7 | `Owlz` |
+| `ResearchGridBonusRepo` | world7 | `ResGridSquares` |
+| `ZenithMarketRepo` | world7 | `ZenithMarket` |
+| `UpgradeRepo` | world7/spelunking | `SpelunkUpg` |
+
+## New in 4.0
+
+Repositories with no counterpart in the source tree at all. These are not a
+port and are not counted above.
+
+| Repository |
+| --- |
+| `AssetRepo` |
+| `GuildIconRepo` |
+| `TitanRepo` |

@@ -26,7 +26,7 @@ ignore = [
 python_version = "3.13"
 strict = true
 warn_unreachable = true
-files = ["extract", "models", "repos", "logic", "export", "store", "cli.py", "tests"]
+files = ["extract", "models", "repos", "logic", "export", "store", "tools", "cli.py", "tests"]
 
 # tree-sitter's generated language bindings ship no stubs.
 [[tool.mypy.overrides]]

@@ -10,11 +10,22 @@ A field computed from anything other than a plain column means the mapping canno
 be trusted, so the repository is skipped and listed for hand-porting. That check is
 what stopped `GodInfoRepo` being auto-generated wrongly: its bonuses come from a
 different row, indexed by one of its own columns.
+
+**Every candidate the survey cannot generate is recorded with a reason.** It used
+to drop most of them through unrecorded ``continue``s -- a repository with a
+dependency, or two sections, or a nested section, simply vanished. Measured on the
+165-repository fork: 38 were reported and 127 were not, which is how
+`docs/still-to-port.md` came to describe a third-ported project as nearly
+finished. The survey knows nothing about what 4.0 already has; that is
+`tools/port_coverage`'s question, and mixing the two is what hid the gap.
 """
+
+from __future__ import annotations
 
 import argparse
 import json
 import re
+from dataclasses import dataclass, field
 from pathlib import Path
 
 NEW = Path(__file__).resolve().parent.parent
@@ -48,6 +59,48 @@ OPTIONAL = {
 }
 
 
+@dataclass(frozen=True)
+class Candidate:
+    """One repository in the source tree, as read off its file.
+
+    Parsed rather than imported: a 3.0 repository imports `pywikibot` and reaches
+    for a `CodeReader` at class level, so importing the tree to inspect it would
+    need the tree's own dependencies and a parsed bundle.
+    """
+
+    repo: str
+    area: str
+    category: str
+    model: str | None
+    #: The names the repository asks its `CodeReader` for.
+    aliases: tuple[str, ...]
+    #: Those names resolved to the function the extractor writes a section for.
+    #: A `None` entry is an alias the fork's own `CodeReader` does not define.
+    sections: tuple[str | None, ...]
+    depends_on: tuple[str, ...]
+    body: str
+    text: str
+
+
+@dataclass
+class Spec:
+    """A repository the generator can emit, and everything `emit` needs."""
+
+    concept: str
+    model: str
+    repo: str
+    area: str
+    category: str
+    section: str
+    fields: list[tuple[str, str]]
+    columns: dict[str, int]
+    width: int
+    key_col: int | None
+    key_template: str | None
+    entries: int
+    titled: set[str] = field(default_factory=set)
+
+
 def clean_type(declared: str) -> str:
     """Strip the trailing comment the fork writes after some field types.
 
@@ -62,17 +115,78 @@ def snake(name: str) -> str:
 
 
 def section_map() -> dict[str, str]:
+    """The source's own alias-to-section table, read off its `CodeReader`.
+
+    ``addSection`` is given the text to search the bundle for and the alias the
+    repositories then use. Usually the text is ``Name = function ()``, so the
+    section name is its first word. Twice it is the section name outright --
+    ``addSection("scripts.MonsterDefinitions", "Enemies")`` -- and missing that
+    form left `EnemyDetailsRepo` looking sectionless, which is enough to hide the
+    fact that 4.0's `MonsterRepo` is the same table.
+    """
     out: dict[str, str] = {}
     for line in (FORK / "helpers/CodeReader.py").read_text(encoding="utf-8").splitlines():
         m = re.search(r"addSection\((.*)\)\s*$", line.strip())
         if not m:
             continue
         strs = STRING.findall(m.group(1))
-        if len(strs) >= 2:
-            fm = re.match(r"^(\w+)\s*=\s*(?:function|new)", strs[0].replace('\\"', '"'))
-            if fm:
-                out[strs[1]] = fm.group(1)
+        if len(strs) < 2:
+            continue
+        marker = strs[0].replace('\\"', '"')
+        fm = re.match(r"^(\w+)\s*=\s*(?:function|new)", marker)
+        if fm:
+            out[strs[1]] = fm.group(1)
+        elif re.fullmatch(r"\w+(?:\.\w+)+", marker):
+            out[strs[1]] = marker
     return out
+
+
+def candidates(source: Path) -> list[Candidate]:
+    """Every repository in a 3.0 tree, with what it reads and what it needs.
+
+    Raises:
+        FileNotFoundError: If the tree has no ``repositories/`` directory. A path
+            that is not a 3.0 tree returning an empty survey would read as full
+            coverage, which is the plausible-looking answer the first principle
+            forbids.
+    """
+    global FORK
+    FORK = source
+    root = source / "repositories"
+    if not root.is_dir():
+        raise FileNotFoundError(f"{source} has no repositories/ directory")
+
+    sections = section_map()
+    found: list[Candidate] = []
+    for path in sorted(root.rglob("*Repo.py")):
+        text = path.read_text(encoding="utf-8")
+        gm = re.search(r"def getSections\(cls\)[^:]*:\s*return \[(.*?)\]", text, re.S)
+        aliases = tuple(re.findall(r'"([^"]+)"', gm.group(1))) if gm else ()
+        cat = re.search(r'def getCategory\(cls\)[^:]*:\s*return "([^"]+)"', text)
+        model = re.search(r"class \w+\(\w*Repository\[(\w+)\]", text)
+        area = path.parent.relative_to(root).as_posix()
+        found.append(
+            Candidate(
+                repo=path.stem,
+                area=area.removeprefix("misc/") if area.startswith("misc/") else area,
+                category=cat.group(1) if cat else "Misc",
+                model=model.group(1) if model else None,
+                aliases=aliases,
+                sections=tuple(sections.get(a) for a in aliases),
+                depends_on=tuple(
+                    sorted(
+                        {
+                            d
+                            for d in re.findall(r"(\w+Repo)\.initialise", text)
+                            if d != path.stem
+                        }
+                    )
+                ),
+                body=text.split("def generateRepo", 1)[-1],
+                text=text,
+            )
+        )
+    return found
 
 
 def model_fields(model: str) -> list[tuple[str, str]] | None:
@@ -101,7 +215,9 @@ def model_fields(model: str) -> list[tuple[str, str]] | None:
     return None
 
 
-def column_map(body: str, model: str, fields: list[tuple[str, str]]) -> dict[str, int] | None:
+def column_map(
+    body: str, fields: list[tuple[str, str]], titled: set[str]
+) -> dict[str, int] | None:
     """Column per field from explicit keywords, or None if it cannot be trusted.
 
     Every field must be read from the *same* array. `GodInfoRepo` is the reason:
@@ -112,7 +228,7 @@ def column_map(body: str, model: str, fields: list[tuple[str, str]]) -> dict[str
     pairs = re.findall(r"(\w+)\s*=\s*([^,\n]+)", body)
     mapping: dict[str, int] = {}
     sources: set[str] = set()
-    for field, expr in pairs:
+    for name, expr in pairs:
         # Accepts `row[0]`, `replaceUnderscores(row[0])` and
         # `replaceUnderscores(row[0]).title()` -- wrappers that reshape the text
         # but still read one plain column. Anything else, such as
@@ -123,122 +239,186 @@ def column_map(body: str, model: str, fields: list[tuple[str, str]]) -> dict[str
         )
         if hit:
             sources.add(hit.group(1))
-            mapping[field] = int(hit.group(2))
+            mapping[name] = int(hit.group(2))
             if ".title()" in expr:
-                TITLED.add(field)
+                titled.add(name)
     if len(sources) > 1:
         return None
     return mapping if {f for f, _ in fields} <= set(mapping) else None
 
 
-#: Fields the source applied `.title()` to, so the port can use TitleText.
-TITLED: set[str] = set()
+def rows_of(section: str, version: str) -> list[list[str]] | str:
+    """The section as a flat table of strings, or why it is not one."""
+    path = NEW / f"sections/{version}/{section}.json"
+    if not path.is_file():
+        return f"section {section} not extracted in {version}"
+    data = json.loads(path.read_text(encoding="utf-8"))
+    if not (isinstance(data, list) and data and all(isinstance(r, list) for r in data)):
+        return f"section {section} is not a list of rows"
+    if not all(isinstance(x, str) for r in data for x in r):
+        return f"section {section} holds nested values"
+    rows: list[list[str]] = data
+    return rows
 
 
-def survey(source: Path, version: str) -> tuple[list[dict], list[tuple[str, str]]]:
-    """Everything that can be ported automatically, and everything that cannot.
+def _mapping(
+    cand: Candidate, model: str, fields: list[tuple[str, str]], titled: set[str]
+) -> dict[str, int] | str:
+    """Which column each field reads, or why that cannot be established."""
+    # Explicit construction is checked first and wins. Several repositories call
+    # `fromList` for the ordered view but build the keyed entry by hand --
+    # `GodInfoRepo` does exactly that -- so seeing `fromList` anywhere is not
+    # evidence that the keyed mapping is positional.
+    if re.search(model + r"\(\s*(?:\n|\w+\s*=)", cand.body):
+        columns = column_map(cand.body, fields, titled)
+        if columns is None:
+            return "a field is computed, not read from a column"
+        return columns
+    if f"{model}.fromList(" in cand.body:
+        return {f: i for i, (f, _) in enumerate(fields)}
+    return "model is not built from the row"
 
-    The reason strings are what ``tools/hand_port_report`` groups by, so the
-    checklist always reflects what this generator actually accepts rather than a
+
+def _key(cand: Candidate, columns: dict[str, int]) -> tuple[int | None, str | None] | str:
+    """The column or template the repository keys on, or why it is unreadable."""
+    km = re.search(r"cls\.add\(\s*(?:\w+\()?\s*(?:\w+\[(\d+)\]|\w+\.(\w+))", cand.text)
+    if km and km.group(1) is not None:
+        return int(km.group(1)), None
+    if km and km.group(2) is not None and km.group(2) in columns:
+        return columns[km.group(2)], None
+    tm = re.search(r'cls\.add\(\s*f?"([^"]*\{n\}[^"]*)"', cand.text)
+    if tm:
+        return None, tm.group(1)
+    return "key expression not recognised"
+
+
+def _only_section(cand: Candidate) -> tuple[str, None] | tuple[None, str]:
+    """The one section this repository reads, or why there is not exactly one.
+
+    Returned as ``(section, None)`` or ``(None, reason)`` rather than a bare
+    ``str | None``: both halves are strings, and a caller that got them the wrong
+    way round would treat a complaint as a section name.
+    """
+    if cand.depends_on:
+        count = len(cand.depends_on)
+        plural = "repository" if count == 1 else "repositories"
+        return None, f"depends on {count} {plural}: {', '.join(cand.depends_on)}"
+    if not cand.aliases:
+        return None, "declares no section"
+    if len(cand.aliases) > 1:
+        # Named by the section the extractor writes, not by the source's alias for
+        # it. The two differ often enough -- `TalentNames` is `TalentIconNames` --
+        # that reporting the alias sends a reader looking for a file that is not
+        # there, and it disagrees with the section column beside it.
+        named = ", ".join(
+            resolved or f"{alias} (unresolved)"
+            for resolved, alias in zip(cand.sections, cand.aliases, strict=True)
+        )
+        return None, f"reads {len(cand.aliases)} sections: {named}"
+    if cand.sections[0] is None:
+        return None, f"section alias {cand.aliases[0]!r} is not in the source's CodeReader"
+    return cand.sections[0], None
+
+
+def _model_of(cand: Candidate) -> tuple[str, list[tuple[str, str]]] | str:
+    """The source model's name and its fields, or the reason there are none."""
+    if cand.model is None:
+        return "no model on the class declaration"
+    fields = model_fields(cand.model)
+    if not fields:
+        return f"model {cand.model} not readable"
+    unknown = sorted({t for _, t in fields if t not in TYPES and t not in OPTIONAL})
+    if unknown:
+        return f"types {unknown}"
+    return cand.model, fields
+
+
+def _spec(cand: Candidate, version: str) -> Spec | str:
+    """The generator's verdict on one candidate: a spec, or the reason there is none.
+
+    The checks are ordered cheapest-first and each returns its own sentence. The
+    order matters for the tracker: a repository with three problems is reported
+    under the first, so the reason a reader sees is the one they would hit first
+    if they sat down to port it by hand.
+    """
+    found = _only_section(cand)
+    if found[0] is None:
+        return found[1]
+    section = found[0]
+
+    rows = rows_of(section, version)
+    if isinstance(rows, str):
+        return rows
+    widths = sorted({len(r) for r in rows})
+    if len(widths) != 1:
+        return f"ragged widths {widths[:6]}"
+
+    declared = _model_of(cand)
+    if isinstance(declared, str):
+        return declared
+    model, fields = declared
+
+    titled: set[str] = set()
+    columns = _mapping(cand, model, fields, titled)
+    if isinstance(columns, str):
+        return columns
+    if max(columns.values()) >= widths[0]:
+        return f"column {max(columns.values())} beyond width {widths[0]}"
+
+    key = _key(cand, columns)
+    if isinstance(key, str):
+        return key
+    key_col, key_template = key
+
+    return Spec(
+        concept=cand.repo.removesuffix("Repo"),
+        model=model,
+        repo=cand.repo,
+        area=cand.area,
+        category=cand.category,
+        section=section,
+        fields=fields,
+        columns=columns,
+        width=widths[0],
+        key_col=key_col,
+        key_template=key_template,
+        entries=len(rows),
+        titled=titled,
+    )
+
+
+def survey(source: Path, version: str) -> tuple[list[Spec], dict[str, str]]:
+    """Everything that can be ported automatically, and why the rest cannot.
+
+    Returns a spec per generatable repository and a reason for **every** other
+    candidate. The reasons are what `tools/port_coverage` groups by, so the
+    tracker always reflects what this generator actually accepts rather than a
     second implementation of the same rules that can drift out of step.
     """
-    global FORK, VERSION
-    FORK, VERSION = source, version
-    sections = section_map()
-    live = {p.stem for p in (NEW / f"sections/{VERSION}").glob("*.json")}
-    already = {p.stem for p in (NEW / "models").rglob("*.py")}
-    made, skipped = [], []
-
-    for path in sorted((FORK / "repositories").rglob("*Repo.py")):
-        text = path.read_text(encoding="utf-8")
-        name = path.stem
-        concept = name.removesuffix("Repo")
-
-        if {d for d in re.findall(r"(\w+Repo)\.initialise", text) if d != name}:
-            continue
-        gm = re.search(r"def getSections\(cls\)[^:]*:\s*return \[(.*?)\]", text, re.S)
-        aliases = re.findall(r'"([^"]+)"', gm.group(1)) if gm else []
-        if len(aliases) != 1:
-            continue
-        fn = sections.get(aliases[0])
-        if not fn or fn not in live:
-            continue
-        if snake(concept) in already:
-            continue
-
-        data = json.loads((NEW / f"sections/{VERSION}/{fn}.json").read_text(encoding="utf-8"))
-        if not (isinstance(data, list) and data and all(isinstance(r, list) for r in data)):
-            continue
-        if not all(isinstance(x, str) for r in data for x in r):
-            continue
-        widths = sorted({len(r) for r in data})
-        if len(widths) != 1:
-            skipped.append((name, f"ragged widths {widths[:6]}"))
-            continue
-
-        cm = re.search(r"class \w+\(Repository\[(\w+)\]", text)
-        model = cm.group(1) if cm else None
-        fields = model_fields(model) if model else None
-        if not fields:
-            skipped.append((name, f"model {model} not readable"))
-            continue
-        unknown = sorted({t for _, t in fields if t not in TYPES and t not in OPTIONAL})
-        if unknown:
-            skipped.append((name, f"types {unknown}"))
-            continue
-
-        body = text.split("def generateRepo", 1)[-1]
-        columns: dict[str, int] | None = None
-        # Explicit construction is checked first and wins. Several repositories
-        # call `fromList` for the ordered view but build the keyed entry by hand
-        # -- `GodInfoRepo` does exactly that -- so seeing `fromList` anywhere is
-        # not evidence that the keyed mapping is positional.
-        if re.search(model + r"\(\s*(?:\n|\w+\s*=)", body):
-            TITLED.clear()
-            columns = column_map(body, model, fields)
-            if columns is None:
-                skipped.append((name, "a field is computed, not read from a column"))
-                continue
-        elif f"{model}.fromList(" in body:
-            columns = {f: i for i, (f, _) in enumerate(fields)}
+    global VERSION
+    VERSION = version
+    made: list[Spec] = []
+    blocked: dict[str, str] = {}
+    for cand in candidates(source):
+        verdict = _spec(cand, version)
+        if isinstance(verdict, Spec):
+            made.append(verdict)
         else:
-            skipped.append((name, "model is not built from the row"))
-            continue
+            blocked[cand.repo] = verdict
+    return made, blocked
 
-        if max(columns.values()) >= widths[0]:
-            skipped.append((name, f"column {max(columns.values())} beyond width {widths[0]}"))
-            continue
 
-        key_col, key_template = None, None
-        km = re.search(r"cls\.add\(\s*(?:\w+\()?\s*(?:\w+\[(\d+)\]|\w+\.(\w+))", text)
-        if km and km.group(1) is not None:
-            key_col = int(km.group(1))
-        elif km and km.group(2) is not None:
-            key_field = km.group(2)
-            key_col = columns.get(key_field)
-        if key_col is None:
-            tm = re.search(r'cls\.add\(\s*f?"([^"]*\{n\}[^"]*)"', text)
-            if tm:
-                key_template = tm.group(1)
-            else:
-                skipped.append((name, "key expression not recognised"))
-                continue
+def ported() -> set[str]:
+    """The repository classes 4.0 already has.
 
-        cat = re.search(r'def getCategory\(cls\)[^:]*:\s*return "([^"]+)"', text)
-        area = path.parent.relative_to(FORK / "repositories").as_posix()
-        area = area.removeprefix("misc/") if area.startswith("misc/") else area
+    Matched on the class name rather than the model's module stem, which is what
+    the old check used. Two 4.0 files hold two repositories each, so the stem test
+    reported `PostOfficeUpgradesRepo`, `InfiniteTerritoryRepo` and
+    `PoppyUpgradeRepo` as outstanding long after they were done.
+    """
+    from repos.registry import all_repositories
 
-        made.append(
-            {
-                "concept": concept, "model": model, "repo": name, "area": area,
-                "category": cat.group(1) if cat else "Misc", "section": fn,
-                "fields": fields, "columns": columns, "width": widths[0],
-                "key_col": key_col, "key_template": key_template, "entries": len(data),
-                "titled": set(TITLED),
-            }
-        )
-
-    return made, skipped
+    return {repo.__name__ for repo in all_repositories()}
 
 
 def main() -> None:
@@ -252,35 +432,36 @@ def main() -> None:
     args = parser.parse_args()
     DRY_RUN = not args.write
 
-    made, skipped = survey(args.source, args.version)
-    for spec in made:
+    made, blocked = survey(args.source, args.version)
+    have = ported()
+    fresh = [spec for spec in made if spec.repo not in have]
+    for spec in fresh:
         emit(spec)
 
     verb = "generated" if args.write else "would generate"
-    print(f"{verb} {len(made)} repositories")
-    for spec in sorted(made, key=lambda s: (s["area"], s["repo"])):
-        key = f"col{spec['key_col']}" if spec["key_col"] is not None else "index"
-        print(f"  {spec['repo']:28} {spec['area']:18} {spec['section']:18} "
-              f"n={spec['entries']:5} w={spec['width']:3} key={key}")
-    print(f"\nskipped {len(skipped)} (need hand-porting)")
-    for name, why in sorted(skipped):
+    print(f"{verb} {len(fresh)} repositories ({len(made) - len(fresh)} already ported)")
+    for spec in sorted(fresh, key=lambda s: (s.area, s.repo)):
+        key = f"col{spec.key_col}" if spec.key_col is not None else "index"
+        print(f"  {spec.repo:28} {spec.area:18} {spec.section:18} "
+              f"n={spec.entries:5} w={spec.width:3} key={key}")
+    print(f"\nblocked {len(blocked)} (need hand-porting or are already done)")
+    for name, why in sorted(blocked.items()):
         print(f"  {name:28} {why}")
 
 
-def emit(spec: dict) -> None:
-    area, concept = spec["area"], spec["concept"]
-    module, fields, columns = snake(concept), spec["fields"], spec["columns"]
-    titled = spec.get("titled") or set()
+def emit(spec: Spec) -> None:
+    area, concept = spec.area, spec.concept
+    module, fields, columns = snake(concept), spec.fields, spec.columns
 
     def kind(field_name: str, declared: str) -> str:
         base = TYPES.get(declared) or OPTIONAL[declared]
-        return "TitleText" if field_name in titled and base == "DisplayText" else base
+        return "TitleText" if field_name in spec.titled and base == "DisplayText" else base
 
     used = sorted({kind(f, t) for f, t in fields})
     key_field = None
-    if spec["key_col"] is not None:
+    if spec.key_col is not None:
         key_field = next(
-            (snake(f) for f, _ in fields if columns[f] == spec["key_col"]), None
+            (snake(f) for f, _ in fields if columns[f] == spec.key_col), None
         )
 
     # A field can be named `column` (SpelunkingUpgrade has one), which would
@@ -296,8 +477,8 @@ def emit(spec: dict) -> None:
         f'"""{concept}."""', "", "from __future__ import annotations", "",
         import_line,
         f"from models.types import {', '.join(used)}", "", "",
-        f"class {spec['model']}(Model):",
-        f'    """One row of the game\'s {spec["section"]} data."""', "",
+        f"class {spec.model}(Model):",
+        f'    """One row of the game\'s {spec.section} data."""', "",
     ]
     for fname, ftype in fields:
         at = columns[fname]
@@ -308,7 +489,7 @@ def emit(spec: dict) -> None:
             )
         else:
             model_lines.append(f"    {snake(fname)}: {kind(fname, ftype)} = {helper}({at})")
-    model_lines += ["", "    class Meta:", f"        width = {spec['width']}"]
+    model_lines += ["", "    class Meta:", f"        width = {spec.width}"]
     if key_field:
         model_lines.append(f'        match_on = "{key_field}"')
         model_lines += ["", "    def render(self) -> str:", f"        return str(self.{key_field})"]
@@ -317,21 +498,22 @@ def emit(spec: dict) -> None:
     if key_field:
         add = f"            self.add(str(row.{key_field}), row)"
     else:
-        add = f'            self.add(f"{spec["key_template"].replace("{n}", "{index}")}", row)'
+        template = (spec.key_template or "").replace("{n}", "{index}")
+        add = f'            self.add(f"{template}", row)'
 
     repo_lines = [
         f'"""{concept}."""', "", "from __future__ import annotations", "",
-        f"from models.{area.replace('/', '.')}.{module} import {spec['model']}",
+        f"from models.{area.replace('/', '.')}.{module} import {spec.model}",
         "from repos.base import Repository", "", "",
-        f"class {spec['repo']}(Repository[{spec['model']}]):",
-        f'    sections = ("{spec["section"]}",)',
-        f'    category = "{spec["category"]}"', "",
+        f"class {spec.repo}(Repository[{spec.model}]):",
+        f'    sections = ("{spec.section}",)',
+        f'    category = "{spec.category}"', "",
         "    def build(self) -> None:",
         "        for index, raw in enumerate(self.section()):",
         "            try:",
-        f"                row = {spec['model']}.from_row(raw)",
+        f"                row = {spec.model}.from_row(raw)",
         "            except ValueError as error:",
-        f'                self.version.problem(f"{spec["section"]} row {{index}}: {{error}}")',
+        f'                self.version.problem(f"{spec.section} row {{index}}: {{error}}")',
         "                continue",
         add, "",
     ]
