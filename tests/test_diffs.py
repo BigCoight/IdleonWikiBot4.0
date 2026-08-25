@@ -7,9 +7,11 @@ from pathlib import Path
 
 import pytest
 
-from export.diff import diff_exports, diff_keyed, diff_repo, load_keyed
-from extract.asset_diff import diff_assets
-from logic.diff import diff_rules, load_rules, normalise, unbracketed, write_rules
+from diff.assets import diff_assets
+from diff.canonical import normalise, unbracketed
+from diff.data import diff_exports, diff_keyed, diff_repo, load_keyed
+from diff.logic import diff_rules
+from logic.rules import load_rules, write_rules
 
 # ----------------------------------------------------------------------
 # assets
@@ -315,7 +317,7 @@ def test_the_same_edit_in_two_branches_is_reported_once() -> None:
 
 
 def test_two_character_operators_are_one_token() -> None:
-    from logic.diff import _tokens
+    from diff.tokens import _tokens
 
     assert _tokens("6 == t && x >= 2") == ["6", "==", "t", "&&", "x", ">=", "2"]
 

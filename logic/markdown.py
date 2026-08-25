@@ -11,9 +11,9 @@ from __future__ import annotations
 import re
 from pathlib import Path
 
-from logic.diff import rules_of, write_rules
 from logic.report import Deciphered, Decipherer
 from logic.residue import residue, residue_of, write_residue
+from logic.rules import rules_of, write_rules
 
 #: Formulas longer than this get folded onto several lines in the code block.
 WRAP = 88

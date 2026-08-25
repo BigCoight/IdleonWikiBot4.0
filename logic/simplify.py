@@ -40,7 +40,7 @@ INDENT = "    "
 
 #: A compiler-invented temporary: one or two letters or underscores and an
 #: optional digit. The same alphabet the logic diff masks with
-#: (``logic.diff.MINIFIED``), so the two passes agree on what counts as
+#: (``diff.canonical.MINIFIED``), so the two passes agree on what counts as
 #: scaffolding -- the game reuses `_` as a counter and an alias, and dropping it
 #: here left those un-folded.
 _TEMP = re.compile(r"[A-Za-z_]{1,2}\d*")

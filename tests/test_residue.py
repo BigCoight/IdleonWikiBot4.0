@@ -41,8 +41,8 @@ class TestResidueFlags:
 @pytest.fixture(scope="module")
 def rules() -> dict[str, str]:
     """Every 1.19 rule as rewritten today; the corpus these regressions watch."""
-    from logic.diff import rules_of
     from logic.report import Decipherer
+    from logic.rules import rules_of
 
     try:
         return rules_of(Decipherer("1.19"))
