@@ -101,11 +101,19 @@ shape each entry is, and every reader must handle both — the case decision 36'
 "a capture records what it lacks" was written for. Verify that rather than
 assuming it.
 
-**1.19 and the current build can have everything**, since both are still
-installed. Capture their bundle and pak; leave their derived JSON alone rather
-than deleting the only copy of something during a change to how copies are kept.
+**Only the currently installed build can be back-filled.** Measured
+2026-08-26: no bundle or pak is archived for any capture, and Steam has already
+overwritten 1.19 with 1.20. So 1.19 can never be re-derived — only re-exported
+from the surviving `sections/1.19/`, which is old-code output for the extraction
+half of the pipeline. **1.20's bundle and pak are still installed: back-fill them
+as part of this task**, before the next patch takes them too. Leave every
+capture's derived JSON alone rather than deleting the only copy of something
+during a change to how copies are kept.
 
-## Extraction on demand
+Every patch that lands before this task does is another capture that can never be
+re-derived. That is the whole reason it is next.
+
+## Extraction on demand, and re-derivation
 
 `changelog` reads four artefacts per side. With inputs-only captures it must
 produce them:
@@ -114,6 +122,29 @@ produce them:
 2. Else if a bundle is archived, extract and export from it, then use that.
 3. Else say what is missing and which command produces it — the existing
    `MissingArtefact` path.
+
+**Decision 90 gives that same machinery a second reason to run.** An archived
+artefact is what our code produced at the time and is never rewritten. So when
+our own models change, an old capture's artefact goes stale relative to a new
+one, and the diff reports our change as the game's. Measured: 1.19 → 1.20
+reported `CardRepo: +1 ~272`, `category: null -> Blunder Hills`, because Task 09
+added that field after 1.19 was archived. The game changed one card.
+
+The fix is **re-derivation, not rewriting**: run step 2 deliberately on both
+sides, from their archived bundles, with today's code, into the cache outside
+`archive/`. Add the switch that asks for it — `changelog --rederive` or
+equivalent, name it as you see fit.
+
+**The report must say which mode produced it.** Two at-the-time artefacts answer
+"what changed between these builds as we saw them"; two re-derived ones answer
+"what changed in the game". A reader who cannot tell which they are holding makes
+exactly the mistake this came from. Print it in the header, both in the CLI
+report and the app's changelog view.
+
+Better still if it can tell the reader *when* re-deriving would help — the two
+captures were produced by different code — but only if that is cheap to know.
+Do not invent a code-version stamp for it without asking; recording one in the
+index is a reasonable thing to propose, not to assume.
 
 **Cache what step 2 produces, and not inside `archive/`.** Re-extracting 23.5 MB
 of JavaScript to answer the same question twice is waste; putting the answer in
@@ -150,6 +181,12 @@ copy, which is the whole thing decision 50 avoided.
 - `changelog` between 1.18 and the newest capture works across the mixed shapes.
 - Against an inputs-only capture, `changelog` extracts on demand, caches outside
   `archive/`, and is fast the second time.
+- 1.20's bundle and pak are back-filled from the installed build.
+- Re-deriving both sides of 1.19 → 1.20 is **not** possible (1.19 has no bundle),
+  and the tool says so plainly instead of half-doing it. Prove the re-derive path
+  on a pair that does have both, capturing the next build if that is what it
+  takes.
+- Every report states whether it compared at-the-time or re-derived artefacts.
 - `archive list` shows what each entry holds.
 - Nothing existing is deleted; `archive/` gains no regenerable data.
 - Tests, ruff, mypy clean.

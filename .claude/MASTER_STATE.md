@@ -16,8 +16,9 @@ deciphered logic rules (264 still carry engine residue after Task 06's simplify
 pass, flagged and counted), **510 tests**, `ruff` and `mypy --strict` clean over
 **303 files**. **19 recorded problems** -- 14 genuine duplicate names in the
 game's own data, and 5 lines counting the 41 items whose `typeGen` no model
-claims (decision 79). Five versions are captured in the archive, with 16,232
-image blobs.
+claims (decision 79). **Six** versions are captured in the archive -- 1.20 was taken
+2026-08-26 (`25daf0ee63c5`, Steam 24933264) -- with 16,646 image blobs, none of
+which open, and **no bundle or pak archived for any of them yet** (Task 16).
 
 The "4,683 rows" this line used to carry does not reconcile with anything the
 export prints: `python -m cli export --version 1.19` now reports **27,471 rows
@@ -63,7 +64,7 @@ lines. This codebase does not need a sweeping restructure. Four specific places 
 | 13 | [Back-fill the 93 historical bundles](tasks/13-historical-backfill.md) | [dispatch](prompts/13-historical-backfill.md) | ~~Opus~~ | ~~L~~ | ❌ **cancelled** (decision 71) | `store/`, `archive/`; reads `codefiles/` |
 | 14 | [Archived images are gzip, not PNG](tasks/14-blob-decompression.md) | [dispatch](prompts/14-blob-decompression.md) | ~~Opus~~ | ~~M~~ | ➡️ **absorbed by 16** (decision 86) | `store/blobs.py`, `store/capture.py`, `extract/pak.py`, `archive/blobs/` |
 | 15 | [Generate the developer question list](tasks/15-developer-questions.md) | [dispatch](prompts/15-developer-questions.md) | Sonnet | M | ✅ **done** | `tools/questions.py` (new), `docs/questions-for-the-developer.md`, `docs/questions-internal.md` (new), `overrides/save_containers.toml` (new), `repos/overrides.py` |
-| 16 | [Archive the game's inputs](tasks/16-archive-the-bundle.md) | [dispatch](prompts/16-archive-the-bundle.md) | **Opus** | L | — **ready** (absorbs 14) | `store/capture.py`, `store/entry.py`, `store/report.py`, `archive/` |
+| 16 | [Archive the game's inputs](tasks/16-archive-the-bundle.md) | [dispatch](prompts/16-archive-the-bundle.md) | **Opus** | L | — **RUN NEXT** (absorbs 14) | `store/capture.py`, `store/entry.py`, `store/report.py`, `archive/` |
 | 17 | [Logic diff under-reports new rules](tasks/17-logic-diff-undercount.md) | [dispatch](prompts/17-logic-diff-undercount.md) | Sonnet | S | — **ready** | `diff/logic.py` |
 
 Effort: S under an hour, M a session, L more than one session.
