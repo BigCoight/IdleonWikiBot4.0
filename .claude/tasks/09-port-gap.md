@@ -1,7 +1,7 @@
 # Task 09 — Close the port gap from 3.0
 
-**Status: triage and tracker done 2026-08-25; porting not started.** Independent
-of every other task on the board.
+**Status: triage and tracker done 2026-08-25; the item batch done 2026-08-26.
+Coverage 65 of 160 — 41%.** Independent of every other task on the board.
 
 The maintainer, 2026-08-25: *"I think we don't have the full items repo/specific items repo
 from 3.0 yet, among others."*
@@ -19,7 +19,7 @@ the one `docs/still-to-port.md` was generated from is the other one.
 | Tree | Repos | Era |
 | --- | ---: | --- |
 | `Desktop/IdleonWork/IdleonWikiBot3.0` — the maintainer's own | 120 | 2.28, no World 6/7 |
-| `IdleonWork/IdleonWikiBot3.0-master` — the fork | 165 | current |
+| `Desktop/IdleonWork/IdleonWikiBot3.0-master` — the fork | 165 | current |
 
 The fork is a **strict superset**: `set(own) - set(fork)` is empty. Decision 53
 makes it the port source and the denominator. Measured against it:
@@ -91,75 +91,76 @@ and must read at least one section the fork repository read. Verified:
 | `EnemyDetailsRepo` | `MonsterRepo` | `scripts.MonsterDefinitions` |
 | `TalentNameRepo` | `TalentRepo` | `TalentIconNames` |
 
-## Porting — not started
+## Porting — the item batch, done 2026-08-26
 
-Decisions 56, 57 and 58 settle the shape before any of it is written.
+Decisions 56, 57, 58 and 78–84 settle the shape; the batch that landed is the
+six leaves plus `SpecificItemRepo`.
 
-- **The aggregators are real repositories.** `ItemRepo`, `EnemyRepo` and
-  `SourceRepo` become repositories with an empty `sections` tuple and annotated
-  dependency attributes. `SourceRepo` has **16** dependencies and 347 lines, so
-  all three are late work. `ItemRepo` builds without `notes` and without the wiki
-  `itemSet`; both come from repositories decision 3 drops, and the absence is
-  recorded rather than filled.
-- **`SpecificItemRepo` keeps its 20 subtypes**, one model per file, a
-  discriminated union on `typeGen`.
-- **Neither item repository is small.** Measured: `SpecificItemRepo` has 11
-  dependencies, **6 of them unported** — `CardDropChanceRepo`,
-  `FishingToolkitRepo`, `RecipeRepo`, `StampDescriptionRepo`, `StorageOrderRepo`,
-  `TrapBoxRepo`. `ItemRepo` has 10, **all 10 unported**, two of which
-  (`ItemNoteRepo`, `WikiSetRepo`) are decision 3 drops it must build without. So
-  the batch the maintainer asked for is really 16 repositories plus 20 item models, and the
-  six leaves come first.
-- **Order**: the item repositories, then the enemy group —
-  `DropTableRepo`, `EnemyTableRepo`, `SubTableRepo`, `BossDetailRepo`,
-  `EnemyNavRepo`, `MapDataRepo`, `DungEnemyRepo`, `DetDropsRepo`, plus
-  `MapNameRepo` and `MapPortalsRepo`. The NPC group waits.
+**Ported.** `CardDropChanceRepo`, `FishingToolkitRepo`, `RecipeRepo`,
+`StampDescriptionRepo`, `StorageOrderRepo`, `TrapBoxRepo`, then
+`SpecificItemRepo` with 20 item models under `models/item/specific/` — a
+discriminated union on `typeGen`, as decision 57 asked, with the TypeScript
+emitter taught to express one (decision 80).
+
+Verified against 3.0 row by row. Three leaves are byte-identical;
+`SpecificItemRepo` covers all 2,400 of 3.0's keys and adds 39. Every remaining
+difference is a 3.0 defect or a recorded decision — the table is in
+`state/findings.md`, and the largest is 744 rows where 3.0 published
+`miscUp2: "00"` for items with no second bonus.
+
+**`ItemRepo` is deferred, and the brief's "ten dependencies" was wrong.**
+Through the closure it is about **30 repositories**: `SourceRepo` brings 16 of
+its own, and `DetDropsRepo` brings `DropTableRepo`, `EnemyTableRepo` and
+`SubTableRepo`, which pull in the whole enemy group. Decision 78 states it.
+So the next batch is decision 58's enemy group, which is what unblocks it.
+
+Four bugs in already-ported 4.0 code were found by republishing values these
+repositories produce, and fixed: `Monster.name` was title-cased and damaged 34
+of 398 names; statue effects lost their capital to their `@` marker on all 32;
+`repos/overrides.py` is not repository code and now has a single import seam;
+and a subclass of a positional model inherits no `column()` bindings (recorded,
+not fixed — nothing relies on it).
 
 Follow `docs/adding-a-data-type.md` and the existing repositories.
 
 **Do not widen a model's fields to make a row fit.** Do not guess a column
-mapping. A repository that cannot be built honestly stays on the tracker with what
-is missing, which is the whole reason the tracker exists.
+mapping. A repository that cannot be built honestly stays on the tracker with
+what is missing, which is the whole reason the tracker exists.
 
 ## Open questions
 
-Answered on 2026-08-25 and recorded as decisions 53 and 56–58: the port source,
-the aggregators, the item model shape and the next batch.
-
-Still open, and not blocking until the NPC group is reached:
+All answered. Decisions 53 and 56–58 settled the port source, the aggregators,
+the item model shape and the next batch. Decisions 78–84, on 2026-08-26, settled
+this run's scope, what to do with an unclaimed `typeGen`, the TypeScript union,
+`Card` gaining `category` and `order`, 3.0's `miscUp2` bug, where the
+hand-authored item tables live, and the two card-drop-chance questions.
 
 1. ~~**`NpcHeadRepo`'s random MMM / starsign assignment.**~~ **Answered
    2026-08-25, decision 72: lift the 95 rolled values from the 3.0 tree's
    exported `NpcHeadRepo.json` into `overrides/`, and roll fresh, name-seeded
    values only for NPCs added later.** Keeps every value the wiki already shows.
-   The original question, for context:
 
-   **`NpcHeadRepo`'s random MMM / starsign assignment.** Decision 4 says "seeded
-   from the NPC's name so it is stable". 3.0 does not do that: `doMMM` and
-   `doStarsign` call `random.choice` on an unseeded global, once, and only for
-   NPCs with no wiki page — every other NPC's values come off the wiki template.
-   They were rolled once and are not reproducible from the code.
+2. ~~**Where should the fork live?**~~ **Answered by decision 69 and done
+   2026-08-26: it is at `Desktop/IdleonWork/IdleonWikiBot3.0-master`.** The zip
+   it came from is still in `Downloads/`.
 
-   They are not lost, though: `IdleonWikiBot3.0/exported/repo/Npc/NpcHeadRepo.json`
-   still holds them — 95 NPCs, 94 with a maiden name and star sign, 95 with a
-   birth weight. So the choice is (a) lift that table into `overrides/` and keep
-   the exact joke the wiki already shows, or (b) seed a fresh stable assignment
-   from the NPC's name, which changes every published value.
-
-2. **Where should the fork live?** It is in `Downloads/`, and it is now the port
-   source and the denominator of the coverage number. If it is cleared,
-   `tools/port_coverage` cannot run.
+Nothing is outstanding. The next run is decision 58's enemy group.
 
 ## Acceptance
 
-Triage and tracker, **met**:
+Triage and tracker, **met** 2026-08-25:
 
 - Every one of the 165 fork repositories is in exactly one bucket with a reason,
   and renames are evidenced by a shared section, checked on every run.
 - `docs/still-to-port.md` reports coverage and its headline number is defensible.
 - Tests, ruff, mypy clean.
 
-Porting, **outstanding**:
+The item batch, **met** 2026-08-26:
 
-- `ItemRepo` and `SpecificItemRepo` build, with rows and no validation failures.
-- The full pipeline still runs; row and problem counts reported before and after.
+- `SpecificItemRepo` builds: 2,441 rows, 2,439 keyed, no validation failures.
+  `ItemRepo` is deferred on a measurement, not skipped.
+- 510 tests, `ruff` and `mypy --strict` clean over 303 files.
+- The full pipeline runs. Before: 61 repositories, 24,261 rows, 23,998 keyed,
+  253 files, 12 problems. After: 68 repositories, 27,471 rows, 27,204 keyed,
+  307 files, 19 problems — the 7 new ones being 2 genuine duplicate recipe names
+  and 5 lines counting the 41 unclaimed items.

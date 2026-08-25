@@ -16,6 +16,9 @@ from export.ts_export import (
     export_typescript,
     interface,
     lower_camel,
+    model_source,
+    row_models,
+    union_name,
 )
 from models.base import Model, column
 from models.types import Count, DisplayText, MaybeNumeric
@@ -52,6 +55,36 @@ class GadgetRepo(Repository[Gadget]):
     def build(self) -> None:
         for row in self.section():
             gadget = Gadget.from_row(row)
+            self.add(gadget.name, gadget)
+
+
+class FancyGadget(Gadget):
+    """A gadget with a field the base does not have."""
+
+    sparkle: Count = 0
+
+
+class MixedGadgetRepo(Repository[Gadget]):
+    """A repository whose rows are of two different models.
+
+    `SpecificItemRepo` is the real one, with twenty (decision 57).
+    """
+
+    sections = ("Gadgets",)
+    category = "Test"
+    ts_keyed = True
+
+    def build(self) -> None:
+        for index, row in enumerate(self.section()):
+            gadget: Gadget = Gadget.from_row(row)
+            if index:
+                # Built through validation rather than from_row: a subclass does
+                # not inherit its parent's column() bindings, because the parent
+                # consumed them at class creation. Nothing in the tree needs it
+                # to, and the item models are all built from named values.
+                gadget = FancyGadget.model_validate(
+                    {**gadget.model_dump(), "sparkle": 3}
+                )
             self.add(gadget.name, gadget)
 
 
@@ -176,3 +209,45 @@ class TestAgainstRealData:
         source = data_source(ItemDetailRepo.load(Version("1.19")))
         assert "TypeGenEnum.bOre" in source
         assert "import { TypeGenEnum } from '../enum/typeGenEnum';" in source
+
+
+class TestMixedRows:
+    """A repository that builds more than one kind of row (decision 80)."""
+
+    def test_a_single_model_repository_gets_no_union(self, version: Version) -> None:
+        assert row_models(GadgetRepo.load(version)) == [Gadget]
+        assert "export type" not in model_source(Gadget)
+
+    def test_the_union_names_every_model_present(self, version: Version) -> None:
+        members = row_models(MixedGadgetRepo.load(version))
+        source = model_source(Gadget, members)
+        assert f"export type {union_name(Gadget)} = " in source
+        assert "GadgetModel | FancyGadgetModel;" in source
+
+    def test_the_unions_imports_sit_with_the_interfaces(
+        self, version: Version
+    ) -> None:
+        # TypeScript hoists imports, so a block after the interface still
+        # compiles -- but nobody reads a file that way.
+        source = model_source(Gadget, row_models(MixedGadgetRepo.load(version)))
+        assert source.index("import { FancyGadgetModel }") < source.index(
+            "export interface"
+        )
+
+    def test_each_row_is_asserted_as_its_own_model(self, version: Version) -> None:
+        # Asserting a FancyGadget as GadgetModel would make `sparkle` an excess
+        # property and tsc would reject the file, which is the whole reason the
+        # union exists.
+        source = data_source(MixedGadgetRepo.load(version))
+        assert "<GadgetModel>" in source
+        assert "<FancyGadgetModel>" in source
+        assert f"public data: {union_name(Gadget)}" in source
+
+    def test_every_member_interface_is_written(
+        self, version: Version, tmp_path: Path
+    ) -> None:
+        root = tmp_path / "out"
+        export_typescript([MixedGadgetRepo.load(version)], root)
+        assert (root / "ts/model/fancyGadgetModel.ts").is_file()
+        base = (root / "ts/model/gadgetModel.ts").read_text(encoding="utf-8")
+        assert union_name(Gadget) in base

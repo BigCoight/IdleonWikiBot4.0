@@ -22,28 +22,31 @@ share, exactly one is poorer in the fork: `NpcHead`, missing `birthWeight`,
 `starSign` and `mothersMaidenName` -- the three fields decision 4 keeps by name.
 Every other shared model is identical or richer.
 
-### Coverage
+### Coverage, re-measured 2026-08-26 after the item batch
 
 | Bucket | Count |
 | --- | ---: |
-| Ported under the same name | 54 |
+| Ported under the same name | 61 |
 | Renamed, evidenced by a shared section | 4 |
 | Dropped (decision 3) | 5 |
-| Outstanding | 102 |
+| Outstanding | 95 |
 | **Total in the fork** | **165** |
 | New in 4.0, no source counterpart | 3 |
 
-**58 of 160 -- 36%.** The three with no counterpart are `AssetRepo`,
-`GuildIconRepo` and `TitanRepo`; no fork repository reads `Titans` or
-`GuildIcons`.
+**65 of 160 -- 41%**, up from 58 of 160 (36%). The seven are the six item
+leaves -- `CardDropChanceRepo`, `FishingToolkitRepo`, `RecipeRepo`,
+`StampDescriptionRepo`, `StorageOrderRepo`, `TrapBoxRepo` -- and
+`SpecificItemRepo` on top of them, with 20 item models. The three with no
+counterpart are still `AssetRepo`, `GuildIconRepo` and `TitanRepo`; no fork
+repository reads `Titans` or `GuildIcons`.
 
 Outstanding, by what makes it hard:
 
 | Group | Count |
 | --- | ---: |
-| Depends on other repositories | 34 |
-| Indexed into a ragged section | 28 |
-| Section is not a flat table | 17 |
+| Depends on other repositories | 30 |
+| Indexed into a ragged section | 27 |
+| Section is not a flat table | 15 |
 | Reads more than one section | 11 |
 | Field mapping cannot be trusted | 6 |
 | Not a parsed section (hand-authored constants) | 3 |
@@ -52,6 +55,11 @@ Outstanding, by what makes it hard:
 
 The generator can emit **none** of them: `tools/port --write` produces 0. Every
 remaining repository needs a hand port.
+
+**`ItemRepo` is about 30 repositories away, not ten.** `SourceRepo` brings 16
+dependencies of its own and `DetDropsRepo` brings the whole enemy group.
+Decision 78 defers it on that measurement; decision 58's enemy group is what
+unblocks it.
 
 ### Why the old tracker said 39
 
@@ -82,9 +90,15 @@ that name, and `PostOfficeRepo` reads a different section).
 
 ### Export counts, re-measured
 
-The export is unchanged by this task and the figures elsewhere are stale:
-**61 repositories, 253 files, 24,261 rows, 23,998 keyed, 12 problems.** The 12 are
-the same genuine duplicate names. `AssetRepo` is 17,936 of the rows; the other 60
-repositories are 6,325 between them, which is where the long-quoted "4,683 rows"
-has drifted from.
+Re-measured 2026-08-26, after the item batch: **68 repositories, 307 files,
+27,471 rows, 27,204 keyed, 19 problems.** Before it: 61 repositories, 253 files,
+24,261 rows, 23,998 keyed, 12 problems.
+
+`AssetRepo` is 17,936 of the rows and `SpecificItemRepo` a further 2,441; the
+other 66 repositories are 7,094 between them, which is where the long-quoted
+"4,683 rows" has drifted from.
+
+Of the 19 problems, 12 are the same genuine duplicate names as before. The 7 new
+ones are 2 more duplicates in the game's recipe names and 5 lines counting the 41
+items whose `typeGen` no model claims (decision 79). None is a bad value.
 

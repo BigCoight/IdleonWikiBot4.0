@@ -46,6 +46,30 @@ def lower_camel(name: str) -> str:
     return name[0].lower() + name[1:]
 
 
+def union_name(model: type[Model]) -> str:
+    """What the union of a model and its subclasses is called.
+
+    ``AnyBaseItemModel``. It lives beside ``BaseItemModel`` rather than
+    replacing it, because some rows really are plain base items and the base
+    still needs an interface of its own.
+    """
+    return f"Any{model.__name__}Model"
+
+
+def row_models(repo: Repository[Any]) -> list[type[Model]]:
+    """The distinct model classes a repository actually produced, base first.
+
+    Usually one. `SpecificItemRepo` builds twenty, chosen per row by ``typeGen``
+    (decision 57), and every one of them has fields the base does not -- so the
+    export has to describe all twenty rather than assert them all as the base
+    and hand `tsc` excess properties.
+    """
+    declared = repo.model_class()
+    seen = {type(item) for item in repo.as_list}
+    seen.add(declared)
+    return [declared, *sorted(seen - {declared}, key=lambda m: m.__name__)]
+
+
 def _strip_annotated(annotation: Any) -> Any:
     while typing.get_origin(annotation) is typing.Annotated:
         annotation = typing.get_args(annotation)[0]
@@ -111,9 +135,8 @@ def _render_imports(imports: set[str], from_dir: str) -> str:
     return "\n".join(lines) + "\n\n"
 
 
-def interface(model: type[Model]) -> tuple[str, set[str]]:
-    """The TypeScript interface for a model."""
-    imports: set[str] = set()
+def _interface_body(model: type[Model], imports: set[str]) -> str:
+    """The interface declaration, recording the imports it needs as it goes."""
     lines = []
     for name, field in model.model_fields.items():
         alias = field.alias or name
@@ -121,13 +144,47 @@ def interface(model: type[Model]) -> tuple[str, set[str]]:
         rendered = ts_type(field.annotation, imports, model.__name__, name)
         marker = "?" if optional or not field.is_required() else ""
         lines.append(f"    {alias}{marker}: {rendered}")
-    body = (
+    return (
         f"export interface {model.__name__}Model "
         + "{\n"
         + ",\n".join(lines)
         + "\n}\n"
     )
+
+
+def interface(model: type[Model]) -> tuple[str, set[str]]:
+    """The TypeScript interface for a model, and the imports it needs."""
+    imports: set[str] = set()
+    body = _interface_body(model, imports)
     return _render_imports(imports, "model") + body, imports
+
+
+def model_source(
+    model: type[Model], union_members: list[type[Model]] | None = None
+) -> str:
+    """One model file: the interface, plus a union if its repository needs one.
+
+    A repository that builds more than one kind of row gets
+    ``export type AnyBaseItemModel = ArmourItemModel | ...`` beside the base
+    interface, so a consumer importing the base gets the union with it. The
+    members are standalone interfaces rather than an ``extends`` chain:
+    pydantic already flattened the inheritance when it resolved the fields, and
+    repeating it in TypeScript would only add a way for the two to disagree.
+
+    Both halves' imports are gathered into one block at the top, which is where
+    a reader expects them.
+    """
+    imports: set[str] = set()
+    body = _interface_body(model, imports)
+    if union_members:
+        imports |= {
+            f"model/{member.__name__}Model"
+            for member in union_members
+            if member is not model
+        }
+        arms = " | ".join(f"{member.__name__}Model" for member in union_members)
+        body += f"\nexport type {union_name(model)} = {arms};\n"
+    return _render_imports(imports, "model") + body
 
 
 def enum_source(enum: type[Enum]) -> str:
@@ -183,7 +240,10 @@ def data_source(repo: Repository[Any]) -> str:
     model = repo.model_class()
     name = model.__name__
     repo_name = type(repo).__name__
-    imports = {f"model/{name}Model"}
+    members = row_models(repo)
+    mixed = len(members) > 1
+    declared = union_name(model) if mixed else f"{name}Model"
+    imports = {f"model/{member.__name__}Model" for member in members}
 
     entries: list[tuple[str, Any]] = (
         [(f'"{key}"', item) for key, item in repo.items()]
@@ -196,19 +256,23 @@ def data_source(repo: Repository[Any]) -> str:
     def payload(item: Any) -> Any:
         return item.model_dump(by_alias=True)
 
-    # Any enum or nested model reachable from the interface must be imported here
+    # Any enum or nested model reachable from an interface must be imported here
     # too, because the literals reference them.
-    _, nested = interface(model)
-    imports |= nested
+    for member in members:
+        _, nested = interface(member)
+        imports |= nested
 
     key_type = "string" if repo.ts_keyed else "number"
     key_field = "id" if repo.ts_keyed else "index"
 
     # Rows are rendered first: writing an enum value adds an import, so the import
     # block cannot be emitted until every row has been seen.
+    # Each row is asserted as the model it actually is. Asserting a weapon as
+    # the base would make `reach` an excess property and `tsc` would reject the
+    # file -- which is the whole reason the union exists.
     rows = [
         f"        new {name}Base({key}, "
-        f"<{name}Model>{_literal(payload(item), 8, imports)})"
+        f"<{type(item).__name__}Model>{_literal(payload(item), 8, imports)})"
         for key, item in entries
     ]
 
@@ -216,7 +280,7 @@ def data_source(repo: Repository[Any]) -> str:
     body += (
         f"export class {name}Base "
         + "{ "
-        + f"constructor(public {key_field}: {key_type}, public data: {name}Model) "
+        + f"constructor(public {key_field}: {key_type}, public data: {declared}) "
         + "{ } }\n\n\n\n"
     )
     body += f"export const init{repo_name} = () => " + "{\n    return [    \n"
@@ -246,13 +310,22 @@ def export_typescript(repos: list[Repository[Any]], root: Path) -> list[Path]:
                 elif issubclass(referenced, Enum):
                     enums[referenced.__name__] = referenced
 
+    # Which base models need a union declaration alongside their interface,
+    # because their repository builds more than one kind of row.
+    unions: dict[str, list[type[Model]]] = {}
     for repo in repos:
-        collect(repo.model_class())
+        members = row_models(repo)
+        for member in members:
+            collect(member)
+        if len(members) > 1:
+            unions[repo.model_class().__name__] = members
 
     for name, model in sorted(models.items()):
-        source, _ = interface(model)
         written.append(
-            _write(root / "ts/model" / f"{lower_camel(name)}Model.ts", source)
+            _write(
+                root / "ts/model" / f"{lower_camel(name)}Model.ts",
+                model_source(model, unions.get(name)),
+            )
         )
     for name, enum in sorted(enums.items()):
         written.append(

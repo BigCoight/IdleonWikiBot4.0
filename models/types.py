@@ -17,7 +17,7 @@ from typing import Annotated, Any
 from pydantic import BeforeValidator, PlainSerializer
 
 
-def _despace(value: Any) -> Any:
+def despace(text: str) -> str:
     """Turn ``Quick_Ref_Access`` into ``Quick Ref Access``.
 
     3.0 did this with ``formatStr(..., replaceUnderscores=True)`` at parse time, on
@@ -26,13 +26,26 @@ def _despace(value: Any) -> Any:
 
     A leading pipe is preserved: some description fields use ``|`` as a line break
     and 3.0's helper deliberately kept it when it started the string.
+
+    Public because the item types assemble descriptions in Python -- joining
+    eight game-wrapped lines into one paragraph -- rather than validating a
+    single field.
+    """
+    result = text.replace("_", " ")
+    if result[:1] != "|":
+        result = result.replace("|", " ")
+    return result.strip()
+
+
+def _despace(value: Any) -> Any:
+    """Validator form of :func:`despace`, tolerant of non-strings.
+
+    Anything that is not a string is passed through so that pydantic raises a
+    proper error naming the field rather than this guessing.
     """
     if not isinstance(value, str):
         return value
-    text = value.replace("_", " ")
-    if text[:1] != "|":
-        text = text.replace("|", " ")
-    return text.strip()
+    return despace(value)
 
 
 def _numeric(value: Any) -> Any:
@@ -91,18 +104,27 @@ def _plain_number(value: float) -> float | int:
     return value
 
 
-def _titlecase(value: Any) -> Any:
+def titlecase(text: str) -> str:
     """Title-case a short category name: ``ORE`` becomes ``Ore``.
 
     Deliberately a separate type from :data:`DisplayText` rather than part of it.
     Title-casing belongs on short category labels only -- applied to a description
     it would produce "Adds The Sneaking Skill To Your QuickRef Menu". 3.0 called
     ``string.capwords`` in exactly one place, on an item's ``Type``.
+
+    ``capwords`` capitalises the first *character* of each word, which is right
+    here: changing it to the first letter would turn ``4th Anniversary`` into
+    ``4Th Anniversary`` in 324 exported strings. Callers whose text starts with
+    punctuation strip it first -- see `models/item/statue.py`.
     """
-    despaced = _despace(value)
-    if not isinstance(despaced, str):
-        return despaced
-    return string.capwords(despaced)
+    return string.capwords(despace(text))
+
+
+def _titlecase(value: Any) -> Any:
+    """Validator form of :func:`titlecase`, tolerant of non-strings."""
+    if not isinstance(value, str):
+        return value
+    return titlecase(value)
 
 
 #: Underscore-separated game text, rendered readable.
@@ -137,4 +159,6 @@ __all__ = [
     "MaybeNumeric",
     "Numeric",
     "TitleText",
+    "despace",
+    "titlecase",
 ]

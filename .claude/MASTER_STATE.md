@@ -9,21 +9,22 @@ IdleonWikiBot 4.0 extracts Legends of Idleon's game data from the shipped
 JavaScript bundle and publishes it to idleon.info and a wiki. It is a complete
 rewrite of 3.0 — same data, new architecture, AST-based rather than regex-based.
 
-**Build state: working and clean.** Re-measured 2026-08-25 after Task 03:
-61 repositories, **308 sections** (`_scenes` joined `_assets` and `_resources`),
-17,936 catalogued assets of which **4,898 are named (27.3%)**, 997 deciphered
-logic rules (264 still carry engine residue after Task 06's simplify pass,
-flagged and counted), **420 tests**, `ruff` and `mypy --strict` clean over **251
-files** (Task 04 split `extract/runner.py` into six modules; Task 03 gathered
-the four diffs into `diff/`, seven modules, plus `logic/rules.py`). 12
-recorded problems, all genuine duplicate names in the game's own data. Five
-versions are captured in the archive, with 16,232 image blobs.
+**Build state: working and clean.** Re-measured 2026-08-26 after Task 09's item
+batch: **68 repositories**, **308 sections** (`_scenes` joined `_assets` and
+`_resources`), 17,936 catalogued assets of which **4,898 are named (27.3%)**, 997
+deciphered logic rules (264 still carry engine residue after Task 06's simplify
+pass, flagged and counted), **510 tests**, `ruff` and `mypy --strict` clean over
+**303 files**. **19 recorded problems** -- 14 genuine duplicate names in the
+game's own data, and 5 lines counting the 41 items whose `typeGen` no model
+claims (decision 79). Five versions are captured in the archive, with 16,232
+image blobs.
 
 The "4,683 rows" this line used to carry does not reconcile with anything the
-export prints: `python -m cli export --version 1.19` reports **24,261 rows across
-the 61 repositories**, 17,936 of which are `AssetRepo`. The old figure predates
-several repositories and its definition is not recorded, so it is dropped rather
-than adjusted -- guessing which subset it meant would be inventing a number.
+export prints: `python -m cli export --version 1.19` now reports **27,471 rows
+across the 68 repositories**, 17,936 of which are `AssetRepo` and 2,441
+`SpecificItemRepo`. The old figure predates several repositories and its
+definition is not recorded, so it is dropped rather than adjusted -- guessing
+which subset it meant would be inventing a number.
 
 **This job is three things the maintainer asked for in one message:**
 
@@ -55,7 +56,7 @@ lines. This codebase does not need a sweeping restructure. Four specific places 
 | 06 | [Simplify the logic output](tasks/06-logic-simplification.md) | [dispatch](prompts/06-logic-simplification.md) | **Opus** | L | ✅ **done** | `logic/rewrite.py`, `logic/simplify.py` (new), `logic/residue.py` (new), `logic/diff.py`, `logic/report.py`, `logic/markdown.py`, `cli.py` |
 | 07 | [The local app](tasks/07-local-app.md) | [dispatch](prompts/07-local-app.md) | Sonnet | L | ✅ **done** | `app/` (new), `templates/app/` (new), `cli.py`, `store/archive.py`, `diff/assets.py`, `logic/rules.py`, `logic/markdown.py`, `diff/logic.py`, `store/report.py`, `pyproject.toml` |
 | 08 | [Codebase-wide cleanup and refactor](tasks/08-codebase-cleanup.md) | [dispatch](prompts/08-codebase-cleanup.md) | Sonnet | L | after 02 | everything not owned by another task |
-| 09 | [Close the port gap from 3.0](tasks/09-port-gap.md) | [dispatch](prompts/09-port-gap.md) | **Opus** | L | triage ✅ **done**; porting **ready** | `tools/port.py`, `tools/port_coverage.py`, `overrides/port_map.toml`, `docs/still-to-port.md`; then `repos/`, `models/` |
+| 09 | [Close the port gap from 3.0](tasks/09-port-gap.md) | [dispatch](prompts/09-port-gap.md) | **Opus** | L | triage ✅ **done**; item batch ✅ **done** (65/160, 41%); enemy group **ready** | `tools/port.py`, `tools/port_coverage.py`, `overrides/port_map.toml`, `overrides/item_tables.toml`, `docs/still-to-port.md`, `repos/item/`, `models/item/`, `export/ts_export.py` |
 | 10 | [The identification backlog](tasks/10-identification-backlog.md) | [dispatch](prompts/10-identification-backlog.md) | **Opus** | L | **round 1 done, loop open** | `extract/scenes.py` (new), `extract/pak.py`, `extract/runner.py`, `repos/misc/asset_repo.py`, `tools/asset_families.py`, `docs/` |
 | 11 | [Simplify the expressions](tasks/11-expression-simplify.md) | [dispatch](prompts/11-expression-simplify.md) | Sonnet | M | — **ready** | `logic/simplify.py`, `logic/rewrite.py`, `logic/residue.py` |
 | 12 | [Name the logic inputs](tasks/12-input-naming.md) | [dispatch](prompts/12-input-naming.md) | **Opus** | L | — **ready** | new tool, `overrides/logic_inputs.toml`, `docs/logic-inputs.md` |
@@ -153,28 +154,34 @@ never be cheaper, but it is hours of pipeline, ~650 MB of working tree, no asset
 for any of them, and many will fail to build against today's models. Decision 37
 makes it a separate task rather than a clause in this one.
 
-### The port gap is measured now: 36% ported
+### The port gap is measured now: 41% ported
 
-Task 09's triage is **done**; porting has not started. The numbers this section
+Task 09's triage is **done**, and so is its first porting batch -- the six item
+leaves plus `SpecificItemRepo`, landed 2026-08-26. The numbers this section
 carried until 2026-08-25 were measured against the wrong tree and are replaced.
 
 **There are two 3.0 trees on disk.** `Desktop/IdleonWork/IdleonWikiBot3.0` is the maintainer's
-own, 120 repositories, stopped at the 2.28 era. `Downloads/IdleonWikiBot3.0-master/
-IdleonWikiBot3.0-master` is the fork, 165 repositories, current, and a **strict
+own, 120 repositories, stopped at the 2.28 era.
+`Desktop/IdleonWork/IdleonWikiBot3.0-master` is the fork, 165 repositories, current, and a **strict
 superset** -- `set(own) - set(fork)` is empty. `docs/still-to-port.md` was always
 generated from the fork; the earlier gap analysis used the maintainer's tree. Decision 53 makes
 the fork the source and the denominator.
 
-| | Count |
-| --- | ---: |
-| Fork repositories | 165 |
-| 4.0 repository classes | 61, in 59 files |
-| Ported under the same name | 54 |
-| Renamed, evidenced by a shared section | 4 |
-| Dropped under decision 3 | 5 |
-| **Outstanding** | **102** |
-| **Coverage** | **58 of 160 -- 36%** |
-| New in 4.0, no source counterpart | 3 |
+| | 2026-08-25 | 2026-08-26 |
+| --- | ---: | ---: |
+| Fork repositories | 165 | 165 |
+| 4.0 repository classes | 61 | **68** |
+| Ported under the same name | 54 | **61** |
+| Renamed, evidenced by a shared section | 4 | 4 |
+| Dropped under decision 3 | 5 | 5 |
+| **Outstanding** | 102 | **95** |
+| **Coverage** | 58 of 160 -- 36% | **65 of 160 -- 41%** |
+| New in 4.0, no source counterpart | 3 | 3 |
+
+**`ItemRepo` is about 30 repositories away, not the ten the brief claimed.**
+`SourceRepo` brings 16 dependencies of its own and `DetDropsRepo` brings the
+whole enemy group, so decision 78 defers it and decision 58's enemy group is the
+next batch.
 
 **Why the tracker missed them.** `docs/still-to-port.md` recorded what the
 auto-generator *tried and could not prove*, not what is missing. Measured by
@@ -395,6 +402,35 @@ Still open, and none of them blocking.
   remote, nothing pushed.
 - **Back-filling the 93 historical bundles** in `codefiles/`, back to May 2021.
   Possible, never cheaper than now, and its own task (decision 37).
+- **`tests/test_residue.py`'s two corpus regressions are red at HEAD**, and they
+  belong to the logic pipeline, not to Task 09. Found 2026-08-26 while verifying
+  the item batch. The fixture computes the corpus live through
+  `logic.rules.rules_of(Decipherer("1.19"))`, and that now returns **1,070
+  rules where the test asserts 997**, with residue at **276** against a band of
+  255-275. `sections/1.19/` is untouched and `exported/1.19/logic/_rules.json`
+  on disk still holds 997, so the change is in the code: `logic/rules.py` and
+  `logic/markdown.py` are Task 07's, committed in `40a6e1f`, and Task 09
+  modified nothing under `logic/`. Either 1,070 is right and the two numbers
+  need re-baselining with the reason recorded, or `rules_of` is now returning
+  something it should not -- and which it is, is a question for whoever owns
+  the rewriter, because the comment on that test says the number is meant to be
+  looked at rather than silently moved.
+- **The exported JSON has moved under Task 09's item batch, and nothing has
+  re-captured 1.19 since.** `MonsterRepo.json` and `CardRepo.json` changed
+  (34 monster names un-title-cased, cards gained `category` and `order`),
+  `StatueRepo.json` changed (32 effects), and seven repositories are new. The
+  next `data-diff` against an archived 1.19 will report all of it as game
+  change, because the archive predates the fix. Re-capturing 1.19 clears it;
+  this task did not, because the capture is shared with Tasks 07, 14 and 16 and
+  they were live in the tree at the same time.
+- **`repos/overrides.py` is not repository code** and now has to be imported
+  from `models/`. `models/item/specific/tables.py` is the single seam holding
+  that import so the move is one line when Task 08 gets to it; nothing else
+  under `models/` imports from `repos/`.
+- **A subclass of a positional model inherits no `column()` bindings.**
+  `Model.__pydantic_init_subclass__` pops each marker off the shared
+  `FieldInfo`, so the parent consumes them. Nothing in the tree relies on it, so
+  it is recorded rather than fixed.
 - ~~**Task 05: anything beyond the changelog** — browsing assets, searching
   rules? Ask before adding.~~ **Resolved by Task 07.** Rule and data browsers,
   both searchable; no asset browser (decision 43).

@@ -2,7 +2,7 @@
 
 Measured against game **1.19**, comparing with `IdleonWikiBot3.0-master`.
 
-**58 of 160 ported — 36%.** 102 outstanding.
+**65 of 160 ported — 41%.** 95 outstanding.
 
 The source tree holds 165 repositories. 5 are deliberately
 dropped and so are left out of the denominator; every one of the
@@ -20,15 +20,15 @@ checked to read, and the report raises rather than renders if it does not.
 Regenerate with:
 
 ```bash
-python -m tools.port_coverage --source C:/Users/AJZul/Downloads/IdleonWikiBot3.0-master/IdleonWikiBot3.0-master --version 1.19
+python -m tools.port_coverage --source C:/Users/AJZul/Desktop/IdleonWork/IdleonWikiBot3.0-master --version 1.19
 ```
 
 | Bucket | Count |
 | --- | ---: |
-| [Ported](#ported) | 54 |
+| [Ported](#ported) | 61 |
 | [Renamed](#renamed) | 4 |
 | [Dropped](#dropped) | 5 |
-| [Outstanding](#outstanding) | 102 |
+| [Outstanding](#outstanding) | 95 |
 | **Total** | **165** |
 
 ## Outstanding
@@ -37,10 +37,10 @@ What is left, hardest last.
 
 | Group | Count |
 | --- | ---: |
-| [Depends on other repositories](#depends-on-other-repositories) | 34 |
-| [Indexed into a ragged section](#indexed-into-a-ragged-section) | 28 |
+| [Depends on other repositories](#depends-on-other-repositories) | 30 |
+| [Indexed into a ragged section](#indexed-into-a-ragged-section) | 27 |
 | [Reads more than one section](#reads-more-than-one-section) | 11 |
-| [Section is not a flat table](#section-is-not-a-flat-table) | 17 |
+| [Section is not a flat table](#section-is-not-a-flat-table) | 15 |
 | [Section is not available](#section-is-not-available) | 2 |
 | [Field mapping cannot be trusted](#field-mapping-cannot-be-trusted) | 6 |
 | [Custom parsing](#custom-parsing) | 1 |
@@ -61,11 +61,7 @@ Joins tables the loader must build first. Port the dependencies, then these fall
 | `EnemyTableRepo` | enemies | `MonsterDrops` | depends on 3 repositories: RecipeRepo, SpecificItemRepo, TalentNameRepo |
 | `MapDataRepo` | enemies | `MapAFKtarget` | depends on 2 repositories: MapNameRepo, MapPortalsRepo |
 | `AnvilRepo` | item | `AnvilProductionInfo` | depends on 1 repository: ItemDetailRepo |
-| `CardDropChanceRepo` | item | `MonsterDrops` | depends on 1 repository: CardRepo |
 | `DetDropsRepo` | item | `--` | depends on 4 repositories: DropTableRepo, EnemyDetailsRepo, EnemyTableRepo, SubTableRepo |
-| `RecipeRepo` | item | `ItemToCraftNAME` | depends on 1 repository: ItemDetailRepo |
-| `SpecificItemRepo` | item | `--` | depends on 11 repositories: CardDropChanceRepo, CardRepo, EnemyDetailsRepo, FishingToolkitRepo, ItemDetailRepo, KeychainBonusRepo, RecipeRepo, StampDescriptionRepo, StatueRepo, StorageOrderRepo, TrapBoxRepo. Decision 57 keeps all 20 `typeGen` subtypes, one model per file, as a discriminated union. |
-| `TrapBoxRepo` | item | `TrapBoxInfo` | depends on 1 repository: ItemDetailRepo |
 | `UsesRepo` | item | `--` | depends on 8 repositories: BubbleRepo, BuildingRepo, NpcRepo, PostOfficeRepo, PrayerRepo, RecipeRepo, SaltLickRepo, SpecificItemRepo |
 | `VendorRepo` | item | `ShopNames` | depends on 2 repositories: ItemDetailRepo, MapNameRepo |
 | `ItemSetRepo` | item/sources | `--` | depends on 1 repository: ItemDetailRepo |
@@ -93,7 +89,6 @@ The section holds rows of differing width and the repository picks particular on
 
 | Repository | Area | Section | Reason |
 | --- | --- | --- | --- |
-| `StampDescriptionRepo` | item | `StampDescriptions` | ragged widths [27, 44, 57] |
 | `EmperorBonusRepo` | misc | `EmperorBon` | ragged widths [12, 48]; `[0]` **unverified**; `[1]` = EmperorBon; `[2]` = EmperorBon |
 | `AmplifierStoneRepo` | world5/hole | `HolesInfo` | ragged widths [1, 2, 4, 5, 6, 7]; `[0]` **unverified**; `[1]` **unverified** |
 | `BellActionRepo` | world5/hole | `HolesInfo` | ragged widths [1, 2, 4, 5, 6, 7] |
@@ -150,9 +145,7 @@ The section is a map, or its rows hold lists. Needs the shape stating.
 | `CardSetBonusRepo` | bonusmap | `IDforCardSETbonus` | section IDforCardSETbonus is not a list of rows |
 | `EctBonusRepo` | bonusmap | `IDforETCbonus` | section IDforETCbonus is not a list of rows |
 | `DungTraitRepo` | dungeons | `TraitDescriptions` | section TraitDescriptions is not a list of rows |
-| `FishingToolkitRepo` | item | `FishToolkitInfo` | section FishToolkitInfo holds nested values |
 | `MapPortalsRepo` | misc | `MapDetails` | section MapDetails holds nested values |
-| `StorageOrderRepo` | misc | `PlayerCapacities` | section PlayerCapacities holds nested values |
 | `TaskDescriptionsRepo` | misc | `TaskDescriptions` | section TaskDescriptions holds nested values |
 | `TaskShopDescRepo` | misc | `TaskShopDesc` | section TaskShopDesc holds nested values |
 | `TaskUnlocksRepo` | misc | `TaskUnlocks` | section TaskUnlocks holds nested values |
@@ -239,15 +232,22 @@ Already in 4.0 under the same name.
 | `KeychainBonusRepo` | dungeons | `DungKEYCHAINS` |
 | `DreamChallengeRepo` | equinox | `DreamChallenge` |
 | `DreamUpgradeRepo` | equinox | `DreamUpg` |
+| `CardDropChanceRepo` | item | `MonsterDrops` |
 | `CardRepo` | item | `CardStuff` |
+| `FishingToolkitRepo` | item | `FishToolkitInfo` |
 | `ItemDetailRepo` | item | `Items{i}` |
+| `RecipeRepo` | item | `ItemToCraftNAME` |
 | `RefineryCostRepo` | item | `RefineryInfo` |
+| `SpecificItemRepo` | item | `--` |
+| `StampDescriptionRepo` | item | `StampDescriptions` |
 | `StatueRepo` | item | `StatueInfo` |
+| `TrapBoxRepo` | item | `TrapBoxInfo` |
 | `AchievementRepo` | misc | `RegAchieves` |
 | `CompanionRepo` | misc | `CompanionDB` |
 | `GuildBonusRepo` | misc | `GuildBonuses` |
 | `RandoListRepo` | misc | `RANDOlist` |
 | `SkullShopRepo` | misc | `SkullShopDesc` |
+| `StorageOrderRepo` | misc | `PlayerCapacities` |
 | `WeeklyActionRepo` | weeklyboss | `WeeklyACTION` |
 | `WeeklyTaskRepo` | weeklyboss | `WeeklyTASK` |
 | `BribeRepo` | world1 | `BribeDescriptions` |

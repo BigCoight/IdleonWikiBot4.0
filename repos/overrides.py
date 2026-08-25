@@ -5,10 +5,11 @@ with real logic, so correcting a name meant editing code. Here it lives in TOML
 under ``overrides/``, editable by anyone maintaining the wiki without touching
 Python.
 
-Three files so far: the placeholder list, the asset-family bindings, and the
-confirmed verdicts on which ``save.`` attributes are real save state.
-``Constants``'s other tables -- ignored enemies, name conflicts, island and
-post-office names -- move here as the repositories that need them are ported.
+Four files so far: the placeholder list, the asset-family bindings, the item
+tables the item definitions index into without ever naming, and the confirmed
+verdicts on which ``save.`` attributes are real save state. ``Constants``'s
+remaining tables -- ignored enemies, name conflicts, island and post-office names
+-- move here as the repositories that need them are ported.
 """
 
 from __future__ import annotations
@@ -155,3 +156,52 @@ def is_placeholder(key: str) -> bool:
     noise and where several rows named "FILLER" would collide.
     """
     return key.strip().lower() in placeholder_names()
+
+
+@lru_cache(maxsize=1)
+def skill_names() -> frozenset[str]:
+    """Skills an item's power column can belong to.
+
+    A set rather than a list: the only question ever asked of it is whether the
+    last word of an item's internal name is one of these.
+    """
+    return frozenset(str(name) for name in load("item_tables")["skills"])
+
+
+@lru_cache(maxsize=1)
+def tool_skills() -> dict[str, str]:
+    """Item type -> the skill that type's power belongs to."""
+    return {str(k): str(v) for k, v in load("item_tables")["tool_skills"].items()}
+
+
+@lru_cache(maxsize=1)
+def pouches() -> dict[str, tuple[str, ...]]:
+    """Carry-bag class -> the item categories that bag holds."""
+    return {
+        str(k): tuple(str(v) for v in values)
+        for k, values in load("item_tables")["pouches"].items()
+    }
+
+
+@lru_cache(maxsize=1)
+def stamp_books() -> tuple[str, ...]:
+    """The three stamp books, in the order ``StampDescriptions`` lists them."""
+    return tuple(str(name) for name in load("item_tables")["stamps"])
+
+
+@lru_cache(maxsize=1)
+def card_sets() -> tuple[str, ...]:
+    """The card sets, in the order ``CardStuff`` lists them."""
+    return tuple(str(name) for name in load("item_tables")["card_sets"])
+
+
+@lru_cache(maxsize=1)
+def obol_families() -> dict[str, str]:
+    """Obol name suffix -> the family it stands for."""
+    return {str(k): str(v) for k, v in load("item_tables")["obol_families"].items()}
+
+
+@lru_cache(maxsize=1)
+def name_conflicts() -> dict[str, str]:
+    """Display name -> the disambiguated name the wiki uses instead."""
+    return {str(k): str(v) for k, v in load("item_tables")["name_conflicts"].items()}

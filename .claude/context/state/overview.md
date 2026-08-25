@@ -7,8 +7,9 @@ Measured, not estimated. Re-measure before trusting it.
 - Extraction is fully AST-based and handles the minified Steam bundle and the
   prettified historical codefiles identically. 308 sections from 685 candidates --
   308 rather than 307 since `_scenes` joined `_assets` and `_resources`.
-- 61 repositories build. 12 problems, all genuine duplicate names in the game's
-  own data. Zero validation failures.
+- 68 repositories build. 19 problems -- 14 genuine duplicate names in the game's
+  own data and 5 counting the 41 items whose `typeGen` no model claims
+  (decision 79). Zero validation failures. 27,471 rows, 27,204 keyed.
 - Verified against a 3.0 export at 2.28: 13/32 byte-identical, every difference
   explained — intended renames, 3.0 silently dropping substitution slots, a real
   3.0 bug in `SaltLickRepo`, and `-1` vs `null` from 3.0's `Integer` coercion.
@@ -18,9 +19,8 @@ Measured, not estimated. Re-measure before trusting it.
 - 17,936 assets catalogued, **4,898 named (27.3%)** -- 318 of them by the scene
   table, read for the first time on 2026-08-25.
 - Four diffs: `sections-diff`, `data-diff`, `logic-diff`, `assets-diff`.
-- 418 tests, `ruff` and `mypy --strict` clean over 241 files, confirmed
-  2026-08-25 with Task 09's triage landed. The 241 includes `tools/` for the
-  first time (decision 55); it was 232 without it.
+- 510 tests, `ruff` and `mypy --strict` clean over 303 files, confirmed
+  2026-08-26 with Task 09's item batch landed.
 - The version archive holds five captures and 16,232 image blobs.
 - `python -m cli app` serves the changelog, a rule browser and a data browser
   over the archive, stdlib `http.server` + `jinja2`. Task 07, done 2026-08-26 --
@@ -28,13 +28,15 @@ Measured, not estimated. Re-measure before trusting it.
 
 ## Outstanding work not in this job
 
-- **102 repositories still to port from 3.0**, not 39. Coverage is 58 of 160 --
-  36%. Measured 2026-08-25 against the fork, which is the source (decision 53):
-  34 blocked behind other repositories, 28 indexed into a ragged section, 17 whose
+- **95 repositories still to port from 3.0.** Coverage is 65 of 160 -- 41%,
+  re-measured 2026-08-26 against the fork, which is the source (decision 53):
+  30 blocked behind other repositories, 27 indexed into a ragged section, 15 whose
   section is not a flat table, 11 reading two sections, 6 whose mapping or types
   the generator cannot prove, 3 hand-authored constants, 2 whose section is not
   available, 1 custom key. Tracked in `docs/still-to-port.md`; regenerate with
   `python -m tools.port_coverage --source <fork> --version 1.19`.
+  `ItemRepo` is about 30 repositories away, not the ten the brief said; the
+  enemy group (decision 58) is what unblocks it.
 - 325 asset families unidentified, ranked with evidence in `docs/asset-families.md`.
   **53 of those are ones the bundle builds by name**; the other 272 have nothing
   but a size behind them. Reviewed twenty at a time — see Task 10.

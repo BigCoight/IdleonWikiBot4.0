@@ -1,0 +1,83 @@
+"""An item with equipment statistics."""
+
+from __future__ import annotations
+
+from typing import Any, Self
+
+from models.enums.bag_type import BagType
+from models.enums.class_type import ClassType
+from models.item.definition import ItemDefinition
+from models.item.specific.base_item import BaseItem
+from models.types import Count
+
+
+class StatItem(BaseItem):
+    """Everything a wearable, weapon or tool has in common.
+
+    Never exported on its own -- every item that reaches here is an armour
+    piece, a weapon, a tool, an obol, a skull or a keychain, each of which adds
+    something. It exists so those six do not repeat fifteen fields.
+
+    The stat names are 4.0's rather than the game's shouted ``STR``/``AGI``:
+    the game's spelling is kept where the field is *parsed* (`EquipBlock`) and
+    dropped where it is *published*, which is decision 15's rule.
+    """
+
+    level_req_to_craft: Count | None = None
+    level_req_to_equip: Count
+    item_class: BagType | ClassType
+    weapon_power: Count
+    strength: Count
+    agility: Count
+    wisdom: Count
+    luck: Count
+    defence: Count
+
+    #: The two free-text bonus slots, rendered. Empty where the item has none.
+    misc_1: str
+    misc_2: str
+
+    upgrade_slots_left: Count
+
+    @classmethod
+    def from_definition(cls, definition: ItemDefinition) -> Self:
+        return cls(**cls.stats(definition))
+
+    @classmethod
+    def stats(cls, definition: ItemDefinition) -> dict[str, Any]:
+        """The common statistics, as keyword arguments for a subclass.
+
+        Subclasses override single entries afterwards rather than restating all
+        twenty: an armour piece moves its power from ``weapon_power`` to
+        ``skill_power``, and a skull reads its charge out of the craft level.
+
+        Raises:
+            MissingBlock: If the item has no ``equip`` block.
+        """
+        equip = definition.require_equip()
+        return {
+            **BaseItem.from_definition(definition).model_dump(),
+            "level_req_to_craft": definition.detail.level_req_to_craft,
+            "level_req_to_equip": equip.lv_req_to_equip,
+            "item_class": equip.item_class,
+            "weapon_power": equip.weapon_power,
+            "strength": equip.strength,
+            "agility": equip.agility,
+            "wisdom": equip.wisdom,
+            "luck": equip.luck,
+            "defence": equip.defence,
+            "misc_1": equip.misc_1,
+            "misc_2": equip.misc_2,
+            "upgrade_slots_left": equip.upgrade_slots_left,
+        }
+
+
+def skill_split(power: Count, skill: str) -> tuple[Count, Count]:
+    """Split a power value between weapon power and skill power.
+
+    The game has one ``Weapon_Power`` column and uses it for both. Which it
+    means is decided by whether the item names a skill, so the two are separated
+    here rather than published as one ambiguous number.
+    """
+    return (0, power) if skill else (power, 0)
+
