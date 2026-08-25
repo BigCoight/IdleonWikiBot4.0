@@ -1,6 +1,6 @@
 # Task 07 — The local app
 
-**Status: blocked on Tasks 01 and 05.** AJ answered the four open questions on
+**Status: blocked on Task 05 only.** Task 01 landed 2026-08-25. AJ answered the four open questions on
 2026-08-24; they are decisions 42–45 in `.claude/context/decisions_log.md`. Do not
 reopen them.
 
@@ -15,7 +15,7 @@ Read-only.
 
 This revises decision 31, which chose a single HTML file and no app. What changed
 is scope, not taste. A page opened from `file://` cannot fetch its own JSON, so
-browsing 997 rules and 4,683 rows from a static file means pre-rendering
+browsing 997 rules and 24,261 rows from a static file means pre-rendering
 everything into enormous HTML. A local server removes that limit for the cost of
 one command. Decision 31's actual reasoning — no toolkit, no event loop, no window
 code, **no new dependency** — all still holds. `jinja2` is already in the tree and
@@ -61,7 +61,8 @@ round of simplification.
 
 ### 3. Data browser
 
-The 61 repositories and 4,683 rows, keyed and searchable. Reads the archived
+The 61 repositories and 24,261 exported rows -- 17,936 of them `AssetRepo` --
+keyed and searchable. Reads the archived
 `data.json` for whichever version is selected.
 
 **No asset browser.** AJ considered and did not pick it. Do not add one; the 325

@@ -9,11 +9,19 @@ IdleonWikiBot 4.0 extracts Legends of Idleon's game data from the shipped
 JavaScript bundle and publishes it to idleon.info and a wiki. It is a complete
 rewrite of 3.0 — same data, new architecture, AST-based rather than regex-based.
 
-**Build state: working and clean.** 61 repositories, 4,683 rows, 307 sections,
-17,936 catalogued assets, 997 deciphered logic rules, 341 tests, `ruff` and
-`mypy --strict` clean over 228 files. 12 recorded problems, all genuine
-duplicate names in the game's own data. Five versions are captured in the
-archive, with 16,232 image blobs.
+**Build state: working and clean.** Re-measured 2026-08-25 after Task 10:
+61 repositories, **308 sections** (`_scenes` joined `_assets` and `_resources`),
+17,936 catalogued assets of which **4,898 are named (27.3%)**, 997 deciphered
+logic rules (264 still carry engine residue after Task 06's simplify pass,
+flagged and counted), **418 tests**, `ruff` and `mypy --strict` clean over **241
+files**. 12 recorded problems, all genuine duplicate names in the game's own
+data. Five versions are captured in the archive, with 16,232 image blobs.
+
+The "4,683 rows" this line used to carry does not reconcile with anything the
+export prints: `python -m cli export --version 1.19` reports **24,261 rows across
+the 61 repositories**, 17,936 of which are `AssetRepo`. The old figure predates
+several repositories and its definition is not recorded, so it is dropped rather
+than adjusted -- guessing which subset it meant would be inventing a number.
 
 **This job is three things AJ asked for in one message:**
 
@@ -38,12 +46,18 @@ lines. This codebase does not need a sweeping restructure. Four specific places 
 | # | Task | Prompt | Model | Effort | Blocked | Files |
 | --- | --- | --- | --- | --- | --- | --- |
 | 01 | [Version archive + `update`/`changelog`](tasks/01-version-archive.md) | [dispatch](prompts/01-version-archive.md) | **Opus** | L | ✅ **done** | `store/`, `archive/`, `cli.py`, `export/diff.py`, `export/run.py` |
-| 02 | [Split `cli.py` into a package](tasks/02-cli-package.md) | [dispatch](prompts/02-cli-package.md) | Sonnet | M | after 01 | `cli.py` → `cli/`, `pyproject.toml` |
-| 03 | [Gather the four diffs into `diff/`](tasks/03-diff-package.md) | [dispatch](prompts/03-diff-package.md) | Sonnet | M | after 01; **order vs 06** | `extract/diff.py`, `extract/asset_diff.py`, `logic/diff.py`, `export/diff.py` |
+| 02 | [Split `cli.py` into a package](tasks/02-cli-package.md) | [dispatch](prompts/02-cli-package.md) | Sonnet | M | — **ready** | `cli.py` → `cli/`, `pyproject.toml` |
+| 03 | [Gather the four diffs into `diff/`](tasks/03-diff-package.md) | [dispatch](prompts/03-diff-package.md) | Sonnet | M | — **ready** (06 landed) | `extract/diff.py`, `extract/asset_diff.py`, `logic/diff.py`, `export/diff.py` |
 | 04 | [Split `extract/runner.py`](tasks/04-runner-split.md) | [dispatch](prompts/04-runner-split.md) | Sonnet | M | — **ready** | `extract/runner.py`, `logic/rewrite.py` |
-| 05 | [The changelog document](tasks/05-gui.md) | [dispatch](prompts/05-changelog-page.md) | Sonnet | M | after 01 | `docs/changelog/`, a jinja2 template |
-| 06 | [Simplify the logic output](tasks/06-logic-simplification.md) | [dispatch](prompts/06-logic-simplification.md) | **Opus** | L | — **ready**; **order vs 03** | `logic/rewrite.py`, `logic/diff.py`, `logic/markdown.py` |
-| 07 | [The local app](tasks/07-local-app.md) | [dispatch](prompts/07-local-app.md) | Sonnet | L | after 01, 05 | new package, `cli.py` |
+| 05 | [The changelog document](tasks/05-gui.md) | [dispatch](prompts/05-changelog-page.md) | Sonnet | M | — **ready** | `docs/changelog/`, a jinja2 template |
+| 06 | [Simplify the logic output](tasks/06-logic-simplification.md) | [dispatch](prompts/06-logic-simplification.md) | **Opus** | L | ✅ **done** | `logic/rewrite.py`, `logic/simplify.py` (new), `logic/residue.py` (new), `logic/diff.py`, `logic/report.py`, `logic/markdown.py`, `cli.py` |
+| 07 | [The local app](tasks/07-local-app.md) | [dispatch](prompts/07-local-app.md) | Sonnet | L | after 05 | new package, `cli.py` |
+| 08 | [Codebase-wide cleanup and refactor](tasks/08-codebase-cleanup.md) | [dispatch](prompts/08-codebase-cleanup.md) | Sonnet | L | after 02, 03, 04 | everything not owned by another task |
+| 09 | [Close the port gap from 3.0](tasks/09-port-gap.md) | [dispatch](prompts/09-port-gap.md) | **Opus** | L | triage ✅ **done**; porting **ready** | `tools/port.py`, `tools/port_coverage.py`, `overrides/port_map.toml`, `docs/still-to-port.md`; then `repos/`, `models/` |
+| 10 | [The identification backlog](tasks/10-identification-backlog.md) | [dispatch](prompts/10-identification-backlog.md) | **Opus** | L | **round 1 done, loop open** | `extract/scenes.py` (new), `extract/pak.py`, `extract/runner.py`, `repos/misc/asset_repo.py`, `tools/asset_families.py`, `docs/` |
+| 11 | [Simplify the expressions](tasks/11-expression-simplify.md) | [dispatch](prompts/11-expression-simplify.md) | Sonnet | M | — **ready** | `logic/simplify.py`, `logic/rewrite.py`, `logic/residue.py` |
+| 12 | [Name the logic inputs](tasks/12-input-naming.md) | [dispatch](prompts/12-input-naming.md) | **Opus** | L | — **ready** | new tool, `overrides/logic_inputs.toml`, `docs/logic-inputs.md` |
+| 13 | [Back-fill the 93 historical bundles](tasks/13-historical-backfill.md) | [dispatch](prompts/13-historical-backfill.md) | **Opus** | L | — **ready** | `store/`, `archive/`; reads `codefiles/` |
 
 Effort: S under an hour, M a session, L more than one session.
 
@@ -51,12 +65,14 @@ Effort: S under an hour, M a session, L more than one session.
 redone if attempted first. 04 is independent and can run in parallel. 05 produces
 the renderer 07 serves. 07 is the app AJ asked for on 2026-08-24.
 
-**Two ordering hazards.**
+**Ordering hazard (resolved for 06).**
 
-- **03 and 06 both change `logic/diff.py`.** 06 teaches it to normalise both sides
-  so its own reformat of 467 rules cannot masquerade as a game change (decision
-  40); 03 moves it to `diff/logic.py`. Pick an order and tell both workers. They
-  must not run at once.
+- **03 and 06 both change `logic/diff.py`.** 06 landed first (decision 49) and
+  taught `logic/diff.py` to normalise both sides so its reformat cannot masquerade
+  as a game change (decision 40). Task 03 now **moves the finished module** to
+  `diff/logic.py` -- it must carry across the new `normalise`/`unbracketed` and the
+  `_canonical` notation canonicaliser they call, not the pre-06 versions. The new
+  `_residue.json` sidecar is read by Task 07's rule browser, not the diff.
 - **07 is not blocked on 06, but is much less useful before it.** The rule
   browser's residue filter has nothing to filter on until 06 lands.
 
@@ -99,16 +115,173 @@ never be cheaper, but it is hours of pipeline, ~650 MB of working tree, no asset
 for any of them, and many will fail to build against today's models. Decision 37
 makes it a separate task rather than a clause in this one.
 
+### The port gap is measured now: 36% ported
+
+Task 09's triage is **done**; porting has not started. The numbers this section
+carried until 2026-08-25 were measured against the wrong tree and are replaced.
+
+**There are two 3.0 trees on disk.** `Desktop/IdleonWork/IdleonWikiBot3.0` is AJ's
+own, 120 repositories, stopped at the 2.28 era. `Downloads/IdleonWikiBot3.0-master/
+IdleonWikiBot3.0-master` is the fork, 165 repositories, current, and a **strict
+superset** -- `set(own) - set(fork)` is empty. `docs/still-to-port.md` was always
+generated from the fork; the earlier gap analysis used AJ's tree. Decision 53 makes
+the fork the source and the denominator.
+
+| | Count |
+| --- | ---: |
+| Fork repositories | 165 |
+| 4.0 repository classes | 61, in 59 files |
+| Ported under the same name | 54 |
+| Renamed, evidenced by a shared section | 4 |
+| Dropped under decision 3 | 5 |
+| **Outstanding** | **102** |
+| **Coverage** | **58 of 160 -- 36%** |
+| New in 4.0, no source counterpart | 3 |
+
+**Why the tracker missed them.** `docs/still-to-port.md` recorded what the
+auto-generator *tried and could not prove*, not what is missing. Measured by
+instrumenting `survey`: of 165 candidates it recorded 38 and dropped **127 before
+any record** -- 51 already ported, 34 with dependencies, 12 reading two sections,
+17 with non-flat sections, 6 with no section, 4 with an unresolvable alias. It was
+stale in the other direction too: three of its 38 entries had already been ported,
+because its already-ported test matched *model module stems* and two 4.0 files hold
+two repository classes each.
+
+**Three claims in the earlier analysis were wrong**, and all three are the same
+mistake -- a plausible reading asserted without checking:
+
+- "26 entries name repositories that exist in neither tree." All 39 exist in the
+  fork. The generator cannot emit a name that is not a file in its source.
+- "`EnemyRepo` -> `MonsterRepo`?" No: `EnemyRepo` is a nine-dependency aggregator.
+  `MonsterRepo` is `EnemyDetailsRepo`, verified by 18 matching fields.
+- "`PostOfficeRepo` -> `PostOfficeUpgradeRepo`?" No: `PostOfficeUpgradesRepo`
+  already exists in the fork under that exact name, and `PostOfficeRepo` reads a
+  different section entirely.
+
+The tracker now refuses to be guessed at: a rename must name a 4.0 repository that
+exists and that reads a section the source repository read, or
+`tools/port_coverage` raises instead of rendering.
+
+**The fork is a superset by repository, not by field.** Measured across the 145
+models both trees share, exactly one is poorer in the fork: `NpcHead`, which lost
+`birthWeight`, `starSign` and `mothersMaidenName` -- the three fields decision 4
+keeps by name. `NpcHeadRepo` must be ported from AJ's own tree, and the tracker
+says so on the row.
+
+### Residue sweep, 2026-08-25
+
+Audited every task against its actual state rather than its board row. What the
+runners left behind:
+
+**Done, and the board now says so.** Tasks 01 and 06 both still carried
+"Status: unblocked" in their briefs. Fixed, with what each left behind.
+
+**Blockers that had already cleared.** 02, 03 and 05 were still marked "after 01";
+07 was "after 01, 05"; 08 was "after 02, 03, 04, 06". 01 and 06 are done, so 02,
+03 and 05 are **ready now**, 07 waits only on 05, and 08 waits on 02, 03 and 04.
+
+**One new task spawned: 13**, back-filling the 93 historical bundles. Decision 37
+identified it and said explicitly it was its own task rather than a clause in 01.
+
+**One finding folded into 08 rather than spawned.** Five files break
+one-repository-per-file and one-model-per-file. It is five files, so it does not
+deserve a board row, but it is not only style: `tools/port.py` matched on model
+module stems and those doubled-up files made it report three ported repositories
+as outstanding.
+
+**One stale number killed.** Task 07's brief still described "4,683 rows". The
+executive summary already recorded that figure as irreconcilable with anything the
+export prints and dropped it; the brief had not caught up.
+
+**Nothing left in the code.** No `TODO`, `FIXME`, `XXX` or `HACK` anywhere in the
+tree. Tests, ruff and mypy all clean.
+
+**The one thing a worker cannot fix.** Tasks 06, 09 and 10 are **entirely
+uncommitted** — 49 changed or new files in the working tree, against three commits
+in `git log`. `archive/` is gitignored and has no second copy, so the working tree
+is currently the only copy of three tasks' work. See the questions below.
+
+### Running tasks in parallel
+
+Work out overlap from the **import graph**, not the Files column. Two tasks that
+name different files still collide if one is rewriting an API the other builds on.
+
+**Task 06 landed on 2026-08-25**, so the restriction below has lifted; it is
+kept because **Task 11** inherits it almost exactly. While a `logic/` task is in
+flight it owns all of `logic/` — `diff.py`, `rewrite.py`,
+`report.py`, the new `simplify.py` and `residue.py`, and `tests/test_logic.py`. The
+consumers that matter:
+
+```
+cli.py           -> logic.diff, logic.markdown, logic.report
+store/report.py  -> logic.diff.diff_rules        <- 06 is rewriting this
+store/capture.py -> logic.diff.RULES_FILE        <- 06 is rewriting this
+tools/*.py       -> logic.dispatch.branches_of   <- 06 has not touched this
+```
+
+| Alongside 06 | Verdict |
+| --- | --- |
+| **09** port gap | **Safe.** Nothing in `repos/`, `models/`, `tools/port.py` imports `logic/`. |
+| **10** identification | **`scenes.mbs` is done and 06 has landed**, so the hold on the evidence-mining rounds is lifted. What 10 touched in `extract/` is `pak.py` and a new `scenes.py`, which is the seam with 04 — see below. |
+| **04** runner split | **Safe since 2026-08-25**, when its `logic/rewrite.py` rider was deferred for exactly this reason. |
+| **02** cli package | **Now safe** — 06 landed and added its CLI surface. |
+| **03** diff package | **Now safe** — 06 landed, so `logic/diff.py` is free to move. Conflicts with **11** instead. |
+| **05** changelog | **Now safe** — `store/report.py`'s dependency on `logic.diff` has settled. |
+| **07** | Waits on 05. **08** waits on 02, 03, 04. |
+
+Among 04, 09 and 10 themselves: 09 and 10 touch different files inside `tools/`
+and `docs/`, which is fine.
+
+**The 04/10 seam is now concrete, and 10 got there first.** 04 plans to wrap the
+resources pass in a new `resource_pass.py`. As of 2026-08-25 there are *two*
+passes to wrap, not one: `_extract_assets` in `extract/runner.py` returns
+`[assets, resources, scenes]`, and `extract/scenes.py` sits beside
+`extract/resources.py` reading `scene_table()` from `extract/pak.py`. Both passes
+are the same shape by construction, so 04's move is mechanical — but it must
+carry both, and `resource_pass.py` is now the wrong name for what it wraps.
+
+**Tasks 11 and 12 (added 2026-08-25).** 11 owns `logic/simplify.py`,
+`logic/rewrite.py` and `logic/residue.py`, so it conflicts with anything else in
+`logic/` — including **03**, which moves `logic/diff.py`, because 11's output
+change has to keep passing 06's diff normalisation. 12 is disjoint *unless* its
+open question 1 is answered "rewrite the bodies", which would put it in
+`logic/` too. **Run 11 before 12.** Both are safe alongside 09.
+
+#### The hazard that has already bitten us
+
+Every worker's steps 3 and 6 write to `context/decisions_log.md` and this file.
+Two concurrent workers both appended a decision numbered **46** on 2026-08-24, and
+it took a later audit to catch it. Four workers will do worse.
+
+With more than one worker running, **the decisions log is the architect's to
+write.** Workers report their decisions and reasoning; the numbering is assigned
+once, in one place. A worker that must write it directly should append under a
+clearly marked heading rather than claiming a number.
+
 ### Deliberately not in scope
 
 - `extract/evaluate.py` (512 lines) and most of `logic/rewrite.py` (480). One
   method per syntax node — long because the grammar is, cohesive, readable top to
   bottom. Splitting them spreads one subject across files for no gain.
-- `tools/port.py` (`survey` 103 lines, 23 branches). Genuinely the worst function
-  in the tree, but it is a one-off 3.0 port generator with 39 repositories left to
-  go and then it is done. Revisit only if it outlives that.
-- The 39 unported repositories, 325 unidentified asset families, 24 unknown ragged
-  indices. Tracked in `docs/`; not part of this job.
+- ~~`tools/port.py`~~ — **no longer out of scope, and `survey` is no longer the
+  worst function in the tree.** Task 09 split it into `candidates` / `_spec` /
+  `_only_section` / `_model_of` / `_mapping` / `_key`: **104 lines and 37 branches
+  became 52 and 7**, and decision 55 answers Task 08's first open question — it is
+  not throwaway. `tools` is now in mypy's `files` list, closing the gap decision 36
+  left open (241 files, clean).
+
+  Two long functions remain there and are **deliberately** left, both flat
+  template-writers rather than logic: `emit` (81 lines, 16 branches, unchanged) and
+  `port_coverage.render` (76 lines, 7 branches). Task 08 may disagree; the
+  measurement is here so it does not have to re-take it.
+
+**The following are no longer out of scope.** AJ put them on the board on
+2026-08-25:
+
+- The unported repositories — **Task 09**, and there are far more than 39.
+- 325 unidentified asset families, 24 unknown ragged indices, ~~`scenes.mbs`~~
+  (done, 318 files named) and the three suspected fork off-by-ones (deferred by
+  AJ, still open) — **Task 10**.
 
 ## Questions outstanding for AJ
 
@@ -119,7 +292,15 @@ with their reasoning as decisions 25–37 and 50 in `context/decisions_log.md` a
 the briefs have been rewritten to match. Do not reopen them; a worker that wants
 to is misreading the brief.
 
-Still open, and none of them blocking.
+Still open, and none of them blocking **except the first, which is**.
+
+- **Tasks 06, 09 and 10 are uncommitted.** 49 changed or new files sit in the
+  working tree against three commits in `git log`, and one of those three is a
+  documentation fix. `archive/` is gitignored by decision 50 and has no second
+  copy, so right now the working tree is the only copy of three tasks' work and a
+  bad `git checkout` would take all of it. Nothing has been committed on AJ's
+  behalf. One commit per task, in landing order, would fix it.
+
 
 - **Why is the archive local?** Decision 50 records what AJ chose on 2026-08-24
   and what it costs, but not the reason, and the reasoning is the half of a
@@ -137,6 +318,57 @@ Still open, and none of them blocking.
   Possible, never cheaper than now, and its own task (decision 37).
 - **Task 05: anything beyond the changelog** — browsing assets, searching rules?
   Ask before adding.
+- **The three off-by-ones are deferred, not answered.** AJ on 2026-08-25: "leave
+  them for now, lets come back to it". `Spelunky[34] = SmokeMeat_Multi`,
+  `Spelunky[37] = CharismaBonus`, `HolesInfo[52] = MeasurementBonusTOTAL` keep
+  their bindings meanwhile. One conversation, not a task.
+- **The first round of twenty asset-family proposals is waiting for review** in
+  `docs/asset-families.md`, under "This round". Only 53 of the 325 have evidence
+  beyond their size, so this loop runs out of proposals after about three rounds
+  and the remaining 272 need a different kind of evidence entirely.
+- **Where should the 3.0 fork live?** Decision 53 makes
+  `Downloads/IdleonWikiBot3.0-master/IdleonWikiBot3.0-master` the port source and
+  the denominator of the coverage number, and `Downloads/` is not a place things
+  are kept. If it is cleared, `tools/port_coverage` cannot run and the only record
+  of what is left to port is the last rendered `docs/still-to-port.md`. Moving it
+  beside `IdleonWikiBot3.0` would settle it. Related: AJ's own tree is 45
+  repositories behind the fork — is it still wanted for anything besides
+  `NpcHead`'s three fields?
+- **`NpcHeadRepo`'s random MMM / starsign assignment** (Task 09, not blocking
+  until the NPC batch). Decision 4 says "seeded from the NPC's name so it is
+  stable". Measured, 3.0 does **not** do that: `doMMM` and `doStarsign` call
+  `random.choice` on an unseeded global, once, for NPCs that have no wiki page —
+  everyone else's values are read back off the wiki template. So they were rolled
+  once and never reproducibly.
+
+  What makes this answerable rather than lost: the rolled values **survive** in
+  `IdleonWikiBot3.0/exported/repo/Npc/NpcHeadRepo.json` — 95 NPCs, 94 with a
+  maiden name and star sign, 95 with a birth weight. So the choice is (a) lift
+  that table into `overrides/` and keep the exact joke, or (b) seed a fresh stable
+  assignment from the NPC's name as decision 4 describes, which changes every
+  value the wiki currently shows. Not a question about a PRNG.
+- **Re-capture 1.19 after Task 06** (a `store` action, not a question). Task 06
+  regenerated `exported/1.19/logic/` in the simplified form, but the archive's
+  copy of 1.19 -- which the changelog reads -- is still the old-format one from
+  Task 01. The next `update` compares the new build against that last capture, so
+  re-capturing 1.19 from the regenerated export spares that one comparison its
+  260 structural false-changes. Only 1.19 can be re-captured; the other bundles
+  are gone. Detail in decision 52.
+
+  **Task 10 adds a second reason and a reason to wait.** The archived 1.19
+  manifest has 307 sections and no `_scenes`, and its `data.json` has the old
+  4,580-named `AssetRepo` rather than 4,898 — so the next `changelog` would
+  report `_scenes` as a new section and 318 assets as newly named, both of which
+  are this repository changing rather than the game. Task 10 deliberately did
+  **not** re-capture: Task 09 is adding repositories to the export right now, and
+  a capture taken mid-port would bake a half-ported `data.json` into the one
+  artefact that cannot be regenerated. Re-capture once 09 has landed, not before.
+
+  **That wait is over, for now.** Task 09's first pass added no repositories — it
+  delivered the triage and the tracker and stopped for sign-off, and the export is
+  still 61 repositories with the same 12 problems. So the re-capture is unblocked
+  *until the first porting batch starts*, and is best done before it rather than
+  during it.
 
 ### What was decided
 

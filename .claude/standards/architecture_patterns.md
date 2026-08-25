@@ -24,7 +24,7 @@ the game's data functions use. Discovers sections rather than being told about
 them, which is why a new section shows up in the patch report instead of being
 silently missed.
 
-Three things come out, all written as `sections/<version>/`:
+What comes out, all written as `sections/<version>/`:
 
 | File | Source | What it is |
 | --- | --- | --- |
@@ -32,6 +32,7 @@ Three things come out, all written as `sections/<version>/`:
 | `_manifest.json` | the extraction run itself | inventory of every candidate, including failures |
 | `_assets.json` | OpenFL manifest embedded in `N.js` | 17,936 packaged files, with content hashes |
 | `_resources.json` | `resources.mbs` inside `default.pak` | Stencyl's id→name table |
+| `_scenes.json` | `scenes.mbs` inside `default.pak` | Stencyl's scene id→map name table |
 
 The leading underscore marks a file that is not one of the game's own section
 names. Repositories read them through the ordinary `sections = ("_assets",)`

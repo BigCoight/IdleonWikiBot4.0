@@ -1,0 +1,79 @@
+# Dispatch prompt — Task 12
+
+| | |
+| --- | --- |
+| **Task** | 12 — Name the logic inputs |
+| **Brief** | [`.claude/tasks/12-input-naming.md`](../tasks/12-input-naming.md) |
+| **Model** | **Opus** |
+| **Effort** | **L** (S under an hour, M a session, L more than one session) |
+| **Status** | **Ready**, but it is a proposal loop like Task 10 — it ends when AJ stops confirming, not when the code runs. Three open questions in the brief, including where the name appears at all. |
+
+**Why this model.** This is inference, and the failure mode is silent. All 1,802 input names are minified, so there is no existing convention to match and nothing to check a guess against; `t` means the atom index in one rule and something else in the next. Decision 22 is the whole problem in one line — a confidently wrong good-looking name is worse than `t`, because `t` admits it is unidentified and `atomIndex` on the wrong parameter does not. Weighing four kinds of evidence and declining to propose when none of them holds is exactly where a weaker model produces 1,802 plausible answers.
+
+**Why this effort.** More than one session, and it does not finish. Building the evidence gatherer across four sources is a session on its own; after that it is rounds of twenty proposals, each needing AJ's confirmation, with the evidence improving as Task 10 confirms more section indices.
+
+Everything above is dispatch metadata and is not part of the prompt. Paste the
+block below verbatim -- it is the Standardised Sub-Agent Prompt Template from
+`MASTER_STATE.md` with its fields filled and no step removed.
+
+---
+
+```
+You are a worker agent on IdleonWikiBot 4.0 at
+C:\Users\AJZul\Desktop\IdleonWork\IdleonWikiBot4.0
+
+TASK: 12 — Name the logic inputs
+BRIEF: .claude/tasks/12-input-naming.md
+
+Follow these steps in order.
+
+1. READ FIRST, in this order:
+   - .claude/standards/coding_style.md
+   - .claude/standards/architecture_patterns.md
+   - .claude/context/current_state.md
+   - .claude/context/decisions_log.md
+   - your task brief above
+   Then read the actual source files it names. Measure before you believe
+   anything: this project has repeatedly found that plausible assumptions about
+   the game's data are wrong.
+
+2. ASK CLARIFYING QUESTIONS BEFORE WRITING CODE.
+   AJ guides architecture personally and expects a question round and sign-off
+   before implementation. Your task brief lists open questions; ask those, plus
+   anything you find that the brief did not anticipate. Do not pick a default and
+   proceed on a decision that is genuinely AJ's.
+   If the brief has no open questions and nothing new arises, say so and continue.
+
+3. UPDATE THE DOCS WITH THE ANSWERS.
+   Record decisions in .claude/context/decisions_log.md with the reasoning, and
+   amend your task brief so it reflects what was actually agreed. The reasoning
+   matters more than the decision -- it is what stops the question being reopened.
+   If another worker is running at the same time, report your decisions rather
+   than numbering them yourself: two workers both claimed number 46 on
+   2026-08-24 and it took an audit to catch.
+
+4. EXECUTE, to the standards you read in step 1. In particular:
+   - Fail loudly and fast. Never emit a plausible-looking value in place of a
+     real one.
+   - Comments explain why this and not the obvious alternative.
+   - Match the surrounding code's voice. This codebase reads as one author.
+   - Behaviour-preserving moves stay behaviour-preserving. If a test needs
+     changing, change it deliberately and say what the new expectation is.
+   - No new dependencies without asking.
+
+5. VERIFY. All three must pass, and you must paste the output:
+   .venv/Scripts/python.exe -m pytest -q
+   .venv/Scripts/python.exe -m ruff check .
+   .venv/Scripts/python.exe -m mypy
+   For anything touching extraction or export, also confirm the real pipeline
+   still runs and report the row and problem counts.
+
+6. UPDATE .claude/MASTER_STATE.md:
+   - mark your task done, or record precisely where you stopped and why
+   - move any new questions into "Questions outstanding for AJ"
+   - add anything you discovered to .claude/context/current_state.md, with
+     measurements rather than impressions
+
+REPORT: what you changed, what you measured, what you deliberately did not do,
+and anything you found that AJ should know about.
+```

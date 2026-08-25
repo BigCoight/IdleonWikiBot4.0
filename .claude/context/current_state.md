@@ -5,17 +5,22 @@ Everything below is measured, not estimated. Re-measure before trusting it.
 ## Working
 
 - Extraction is fully AST-based and handles the minified Steam bundle and the
-  prettified historical codefiles identically. 307 sections from 685 candidates.
+  prettified historical codefiles identically. 308 sections from 685 candidates --
+  308 rather than 307 since `_scenes` joined `_assets` and `_resources`.
 - 61 repositories build. 12 problems, all genuine duplicate names in the game's
   own data. Zero validation failures.
 - Verified against a 3.0 export at 2.28: 13/32 byte-identical, every difference
   explained — intended renames, 3.0 silently dropping substitution slots, a real
   3.0 bug in `SaltLickRepo`, and `-1` vs `null` from 3.0's `Integer` coercion.
-- 997 logic rules rewritten with nothing unhandled, published as 58 markdown
-  pages. 271 of them still read as engine garbage -- see below, and Task 06.
-- 17,936 assets catalogued, 4,580 named.
+- 997 logic rules rewritten with nothing unhandled, published as markdown pages.
+  Task 06 simplified them: 264 still carry engine residue (down from 271
+  multi-statement), flagged in place and in `_residue.json`. See below.
+- 17,936 assets catalogued, **4,898 named (27.3%)** -- 318 of them by the scene
+  table, read for the first time on 2026-08-25.
 - Four diffs: `sections-diff`, `data-diff`, `logic-diff`, `assets-diff`.
-- 341 tests, `ruff` and `mypy --strict` clean over 228 files.
+- 418 tests, `ruff` and `mypy --strict` clean over 241 files, confirmed
+  2026-08-25 with Task 09's triage landed. The 241 includes `tools/` for the
+  first time (decision 55); it was 232 without it.
 - The version archive holds five captures and 16,232 image blobs.
 
 ## The archive, built 2026-08-24
@@ -109,6 +114,29 @@ That 38.6 MB is the one-off seed for the content-addressed blob store in decisio
 30. **Per-patch image churn is not measured** — only one asset manifest has ever
 been captured. Measure it at the second capture.
 
+### Naming, re-measured 2026-08-25 after the scene table landed
+
+| Route | Assets named |
+| --- | ---: |
+| Item — the filename *is* an item's internal name | 2,393 |
+| Family — a hand-confirmed binding in `asset_families.toml` | 1,113 |
+| Resource — Stencyl's `resources.mbs` | 1,074 |
+| **Scene — Stencyl's `scenes.mbs`, new** | **318** |
+| **Named** | **4,898 of 17,936 — 27.3%** |
+| Unnamed | 13,038 |
+
+Up from 4,580 and 25.5%. The 318 are `scene-<id>.mbs` and `scene-<id>.scn`, two
+files per map across 159 maps — the whole `scene-` family, which is why the
+estimate of "~318" turned out exact.
+
+**`scenes.mbs` only reads where the installed `default.pak` matches the bundle**,
+the same constraint `_resources.json` has. So 1.19 has scene names and the other
+four captures never can: their paks are gone.
+
+The largest unnamed families now are `FarmCrop` (330), `UISkillIcon` (295),
+`sprite-2-` (233), `CookingPlate` (215) and `Plat` (203). 1,699 unnamed files have
+no trailing number at all, so they have no family to bind.
+
 ## Which versions hold which artefacts
 
 Superseded by the capture table above, with two corrections to what this section
@@ -123,6 +151,42 @@ used to say:
   it had none. It carries no content hashes -- the extractor found the installed
   pak did not match that bundle and skipped hashing rather than reading 14,196
   assets at the wrong offsets and producing 14,196 plausible-looking ones.
+
+## Logic output after Task 06, measured 2026-08-25
+
+Task 06 landed. The loop idioms, container aliases, chained assignments and yoda
+comparisons are gone, and `_residue.json` now records what survived: **264 of 997
+rules** across six categories.
+
+| Residue category | Rules |
+| --- | ---: |
+| `engine-cast` — `__cast(...)` | 134 |
+| `engine-behavior` — `.getBehavior(`, `PixelHelperActor` | 132 |
+| `uncounted-loop` | 128 |
+| `post-increment` | 122 |
+| `has-own-property` | 65 |
+| `index-search` — `.indexOf(` | 29 |
+
+Expression noise the residue detector does not track:
+
+| Pattern | Rules | Sites |
+| --- | ---: | ---: |
+| Inline `if X then Y else Z` | 350 | 789 |
+| `pow(x, n)` | 189 | 422 |
+| `("" + x)` | 85 | 335 |
+| `.length` | 125 | 284 |
+| Brackets wrapping the whole RHS | 116 | 264 |
+| `x = (x + 1)` → `x += 1` | 95 | 195 |
+| Arithmetic identities `* 1`, `+ 0` | 50 | ~74 |
+| `Object.keys(x)` | 9 | 31 |
+| `else:` + lone `if` → `elif` | 19 | 22 |
+
+The identity count is approximate — the probe also matches `* 1.5`. The rest are
+exact. Tasks 11 and 12 are scoped from this table.
+
+**Input names are entirely unnamed.** 902 of 997 rules declare inputs, 1,802
+names in total, and **every one is one or two characters**: `t` in 902 rules, `i`
+in 826, `s` in 71, `n` twice, `r` once. Task 12.
 
 ## Logic output quality, measured 2026-08-24
 
@@ -165,6 +229,179 @@ A first attempt at this measurement counted temporaries used exactly once across
 whole rule and found zero, which was the wrong question asked confidently. Recorded
 because it is the shape of mistake this project keeps making.
 
+## Logic simplification, done -- measured 2026-08-25
+
+Task 06 landed. The survey above is the before; this is the after, over the same
+`exported/1.19/logic/_rules.json` re-generated through the new pipeline.
+
+- **Notation** (rewriter, on the AST): the literal moves to the right of a
+  comparison (`9 > i` → `i < 9`, both `<=`/`>=` directions pinned by tests),
+  `&&`/`||` become `and`/`or`, `-1 != x.indexOf(y)` becomes `y in x`. This alone
+  changed 492 rules, including single-line ones nobody thought were broken.
+- **Statement structure** (rewriter): a `&&` or `?:` in statement position becomes
+  `if` / `if…elif…else`; a comma-operator sequence used as a condition or a
+  `return` has its side effects hoisted out ahead. No `&&`/`||` survives anywhere.
+- **Peephole** (`logic/simplify.py`, on the rendered text): de-alias
+  (`e = save.DNSM` … `e.Field = s` → `save.DNSM.Field = s`), loop idiom
+  (`for (i = 0; i < 9): / s = i++` → `for s in range(9):`), chained-assignment
+  split, adjacent-intermediate collapse, and a drop of the `X = X` no-ops the old
+  inliner leaves.
+
+Residue, by pattern, over 997 rules (`logic/residue.py`):
+
+| | Rules |
+| --- | ---: |
+| Clean of all recognised engine garbage | **733** |
+| Still carrying residue | **264** |
+
+| Residue pattern | Rules |
+| --- | ---: |
+| engine-cast (`__cast`) | 134 |
+| engine-behavior (`getBehavior`, `_GenINFO`, `PixelHelperActor`) | 132 |
+| uncounted-loop (a `for (…)` the range idiom did not reach) | ~131 |
+| post-increment (`i++` in an unconverted loop) | ~125 |
+| has-own-property | 65 |
+| index-search (`.indexOf(` not turned into `in`) | 29 |
+
+The acceptance rule `AtomCollider.AtomBonuses` now reads as pseudocode -- loop
+idiom, alias and chained assignment all gone. Pinned in `tests/test_residue.py`.
+
+**The diff normalisation (decision 40) reaches notation but not structure.** Of
+the 514 rules the reformat rewrote, the canonicaliser in `logic/diff.py` converges
+254 -- every single-line rule -- so a build captured before the reformat and one
+after compare equal on those. The other 260 are multi-statement and their reformat
+is structural, which cannot be reproduced from an archived text without the old
+bundle. Those show as changed only across the one-time pre/post boundary; every
+future capture is new-format and compares cleanly (new-vs-new identical → 0
+changed, verified). `exported/1.19/logic/` was regenerated in the new form, but
+the *archive's* copy of 1.19 (what the changelog reads) is still old-format from
+Task 01 -- re-capturing it is a `store` follow-up noted in decision 52.
+
+## The port gap from 3.0, measured 2026-08-25
+
+**There are two 3.0 trees on disk, and every earlier number in these documents
+measured the wrong one.**
+
+| Tree | Repositories | Era |
+| --- | ---: | --- |
+| `Desktop/IdleonWork/IdleonWikiBot3.0` -- AJ's own | 120 | 2.28, no World 6/7 |
+| `Downloads/IdleonWikiBot3.0-master/IdleonWikiBot3.0-master` -- the fork | 165 | current |
+
+The fork is a **strict superset by repository name** -- `set(own) - set(fork)` is
+empty -- and it is what `docs/still-to-port.md` was always generated from. Eight
+4.0 repositories exist only in the fork, so it was already the port source in
+practice. Decision 53 states it.
+
+It is **not** a superset by field. Measured across the 145 models both trees
+share, exactly one is poorer in the fork: `NpcHead`, missing `birthWeight`,
+`starSign` and `mothersMaidenName` -- the three fields decision 4 keeps by name.
+Every other shared model is identical or richer.
+
+### Coverage
+
+| Bucket | Count |
+| --- | ---: |
+| Ported under the same name | 54 |
+| Renamed, evidenced by a shared section | 4 |
+| Dropped (decision 3) | 5 |
+| Outstanding | 102 |
+| **Total in the fork** | **165** |
+| New in 4.0, no source counterpart | 3 |
+
+**58 of 160 -- 36%.** The three with no counterpart are `AssetRepo`,
+`GuildIconRepo` and `TitanRepo`; no fork repository reads `Titans` or
+`GuildIcons`.
+
+Outstanding, by what makes it hard:
+
+| Group | Count |
+| --- | ---: |
+| Depends on other repositories | 34 |
+| Indexed into a ragged section | 28 |
+| Section is not a flat table | 17 |
+| Reads more than one section | 11 |
+| Field mapping cannot be trusted | 6 |
+| Not a parsed section (hand-authored constants) | 3 |
+| Section is not available in 1.19 | 2 |
+| Custom parsing | 1 |
+
+The generator can emit **none** of them: `tools/port --write` produces 0. Every
+remaining repository needs a hand port.
+
+### Why the old tracker said 39
+
+`survey` recorded 38 of 165 candidates and dropped **127 before any record**,
+through six unrecorded `continue`s:
+
+| Dropped silently because | Count |
+| --- | ---: |
+| Already ported | 51 |
+| Depends on other repositories | 34 |
+| Section is not a flat list of string rows | 17 |
+| Reads two or more sections | 12 |
+| Declares no section | 6 |
+| Section alias unresolvable, or not extracted | 4 |
+
+It was stale the other way too: three of its 38 entries were already ported. Its
+already-ported test matched *model module stems*, and `repos/world4/
+territory_fight_repo.py` and `repos/world7/orion_upgrade_repo.py` each hold two
+repository classes -- which is also a breach of the one-repository-per-file rule
+in `coding_style.md`, and is worth fixing on its own.
+
+Three assertions in the earlier gap analysis were wrong, all the same mistake --
+a plausible reading asserted without checking. "26 entries exist in neither tree"
+(all 39 exist in the fork); "`EnemyRepo` -> `MonsterRepo`?" (no -- `MonsterRepo`
+is `EnemyDetailsRepo`, 18 fields matching one for one); "`PostOfficeRepo` ->
+`PostOfficeUpgradeRepo`?" (no -- `PostOfficeUpgradesRepo` exists in the fork under
+that name, and `PostOfficeRepo` reads a different section).
+
+### Export counts, re-measured
+
+The export is unchanged by this task and the figures elsewhere are stale:
+**61 repositories, 253 files, 24,261 rows, 23,998 keyed, 12 problems.** The 12 are
+the same genuine duplicate names. `AssetRepo` is 17,936 of the rows; the other 60
+repositories are 6,325 between them, which is where the long-quoted "4,683 rows"
+has drifted from.
+
+## Structural debt, re-measured 2026-08-25
+
+These supersede the table below, which predates `store/` and Task 06.
+
+| | 2026-08-23 | 2026-08-25 |
+| --- | ---: | ---: |
+| Python files | 225 | **234** |
+| Lines | 14,801 | **16,957** |
+| Functions over 40 lines | 20 of 530 | **27 of 964** (2.8%) |
+
+97.2% of functions are under 40 lines. The codebase does not need tearing up.
+
+```
+228    0 br  cli.py:476                   build_parser           -> Task 02
+115    0 br  cli.py:716                   _add_archive_commands  -> Task 02
+104   37 br  tools/port.py:138            survey                 -> SPLIT, now 52/7
+101   10 br  extract/runner.py:156        extract_bundle         -> Task 04
+ 81   19 br  tools/port.py:270            emit
+ 70    6 br  store/capture.py:128         capture                -> Task 08
+ 68   12 br  store/capture.py:249         _store_images          -> Task 08
+ 67    3 br  store/update.py:60           run_update             -> Task 08
+ 63   15 br  tools/asset_families.py:283  write_report
+```
+
+`cli.py` has grown from 538 lines to **841** as Task 01 added three commands,
+which makes Task 02 more urgent than it was.
+
+**`tools/port.py:survey` is no longer on that list.** Task 09 split it into
+`candidates` / `_only_section` / `_model_of` / `_spec` / `_mapping` / `_key`; the
+survey proper is **52 lines and 7 branches**, down from 104 and 37, and `cli.py`
+now holds the two worst functions in the tree unopposed. Two long functions in
+`tools/` are deliberate and flat rather than branchy: `port.py:emit` (81 lines, 16
+branches, behaviour unchanged) and the new `port_coverage.render` (76 lines, 7
+branches). Both are template writers, the same shape as `build_parser`.
+
+`tools/` is also now inside mypy's `files` list -- 241 files, clean -- which was
+the one gap decision 36 left open, and it was left open because the four errors
+were all in `survey`.
+
 ## Structural debt, measured
 
 225 files, 14,801 lines. **20 of 530 functions exceed 40 lines** — the codebase is
@@ -196,13 +433,25 @@ share an unstated shape (`render()`, `needs_attention`).
 
 ## Outstanding work not in this job
 
-- 39 repositories still to hand-port from 3.0 (28 ragged-section, 8 field-mapping,
-  2 type-blocked, 1 custom parsing). Tracked in `docs/still-to-port.md`.
+- **102 repositories still to port from 3.0**, not 39. Coverage is 58 of 160 --
+  36%. Measured 2026-08-25 against the fork, which is the source (decision 53):
+  34 blocked behind other repositories, 28 indexed into a ragged section, 17 whose
+  section is not a flat table, 11 reading two sections, 6 whose mapping or types
+  the generator cannot prove, 3 hand-authored constants, 2 whose section is not
+  available, 1 custom key. Tracked in `docs/still-to-port.md`; regenerate with
+  `python -m tools.port_coverage --source <fork> --version 1.19`.
 - 325 asset families unidentified, ranked with evidence in `docs/asset-families.md`.
+  **53 of those are ones the bundle builds by name**; the other 272 have nothing
+  but a size behind them. Reviewed twenty at a time — see Task 10.
 - 24 ragged-section indices unidentified, in `docs/unknown-indexes.md`.
-- 2,093 uses of save-state slots across 76 tables that no table can name.
 - Three suspected fork off-by-ones awaiting AJ's wiki knowledge:
-  `Spelunky[34]`, `Spelunky[37]`, `HolesInfo[52]`.
-- `assets/data/scenes.mbs` decodes to 159 map names but uses a 12-byte directory
-  entry rather than the resource table's 8-byte one; reader raises rather than
-  guessing. Would name a further ~318 files.
+  `Spelunky[34]`, `Spelunky[37]`, `HolesInfo[52]`. AJ deferred these on
+  2026-08-25 — "leave them for now" — so the bindings stand and the item is open
+  on purpose.
+
+Two items left this list on 2026-08-25 and are not coming back:
+
+- **`scenes.mbs` reads.** `extract/scenes.py`, `_scenes.json`, and a fourth
+  `AssetRepo` naming route. 318 files named. See below.
+- **Save-state slots are a dead end**, recorded as a settled limit in
+  `docs/architecture.md` rather than as work that might one day close.

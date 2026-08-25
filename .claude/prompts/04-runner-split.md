@@ -6,9 +6,9 @@
 | **Brief** | [`.claude/tasks/04-runner-split.md`](../tasks/04-runner-split.md) |
 | **Model** | **Sonnet** |
 | **Effort** | **M** (S under an hour, M a session, L more than one session) |
-| **Status** | **Ready now.** Independent of Tasks 01–03 and can run in parallel with them — it touches nothing Task 01 touches. |
+| **Status** | **Ready now, and safe to run alongside Task 06** — its `logic/rewrite.py` rider was deferred on 2026-08-25 precisely so it could. Do not touch `logic/` in this task. |
 
-**Why this model.** A behaviour-preserving split with an unusually strong acceptance test: a full `extract` must produce byte-identical output, so a wrong answer is caught rather than shipped. The target layout, the constants that must stay importable, and the pak-mismatch guard that must survive are all spelled out. The one piece needing care is `_collect_inlinable`, and the rule it encodes is already pinned by a test.
+**Why this model.** A behaviour-preserving split with an unusually strong acceptance test: a full `extract` must produce byte-identical output, so a wrong answer is caught rather than shipped. The target layout, the constants that must stay importable, and the pak-mismatch guard that must survive are all spelled out. The `_collect_inlinable` rider that used to need care here has been deferred to keep this task clear of Task 06, which leaves a split with no judgement calls left in it.
 
 **Why this effort.** A session. Five modules out of one, the named helper in `logic/rewrite.py`, and confirming extraction output is byte-identical either side of the split.
 

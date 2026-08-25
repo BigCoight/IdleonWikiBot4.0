@@ -1,6 +1,6 @@
 # Task 05 — The changelog document
 
-**Status: blocked on Task 01.** Re-scoped on 2026-08-24. This was "a GUI", then
+**Status: ready.** Task 01 landed 2026-08-25, so this is unblocked. Re-scoped on 2026-08-24. This was "a GUI", then
 "an HTML page instead of a GUI", and is now the **renderer and the standalone
 document**. The browser-facing part moved to [Task 07](07-local-app.md), which
 serves what this produces. See decisions 28, 31, 42 and 44.
