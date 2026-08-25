@@ -54,6 +54,7 @@ from extract.source import BUNDLE_PATH, GameNotFound, find_game, load_bundle
 from logic.diff import diff_logic_versions
 from logic.markdown import write_all
 from logic.report import Decipherer
+from logic.residue import RESIDUE_FILE
 from repos.registry import all_repositories
 from repos.version import Version
 from store.archive import ARCHIVE_ROOT, Archive, ArchivedVersion, LabelConflict
@@ -179,6 +180,12 @@ def command_logic(args: argparse.Namespace) -> int:
         written = write_all(args.version, destination, decipherer)
         print(f"wrote {len(written)} pages to {destination}")
         print(f"  index: {written[0]}")
+        flagged = json.loads(
+            (destination / RESIDUE_FILE).read_text(encoding="utf-8")
+        )
+        # Reported like the extraction run reports its problems: a bad row does not
+        # sink the build, but the count is never left silent (decision 41).
+        print(f"  engine residue    : {len(flagged)} rules still carry it")
         return 0
 
     if args.function is None:

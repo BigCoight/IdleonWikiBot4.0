@@ -39,6 +39,88 @@ def demo(key: str) -> str:
     return Rewriter(BUNDLE).rewrite(branch.body).text
 
 
+def rewrite_expr(js: bytes) -> str:
+    """Rewrite one returned expression, e.g. ``9 > i`` -> ``return i < 9``."""
+    source = b'r._customBlock_D = function (e) { if ("T" == e) return ' + js + b"; };"
+    branch = find_branch(parse(source), source, "D", "T")
+    assert branch is not None
+    return Rewriter(source).rewrite(branch.body).text.strip()
+
+
+def rewrite_body(js: bytes) -> str:
+    """Rewrite one branch body (statements), stripped of surrounding blank lines."""
+    source = b'r._customBlock_D = function (e) { if ("T" == e) {' + js + b"} };"
+    branch = find_branch(parse(source), source, "D", "T")
+    assert branch is not None
+    return Rewriter(source).rewrite(branch.body).text.strip()
+
+
+class TestNotation:
+    """Decision 39: comparisons read the way a person says them, `and`/`or`, `in`."""
+
+    def test_a_literal_on_the_left_of_a_comparison_moves_right(self) -> None:
+        assert rewrite_expr(b"9 > i") == "return i < 9"
+
+    def test_the_inclusive_operators_flip_to_their_mirror(self) -> None:
+        # `a <= b` and `b >= a` are the same claim, and the one easy to get wrong
+        # under a hurried edit -- so both directions are pinned.
+        assert rewrite_expr(b"9 >= i") == "return i <= 9"
+        assert rewrite_expr(b"9 <= i") == "return i >= 9"
+
+    def test_equality_is_de_yoda_d(self) -> None:
+        assert rewrite_expr(b"0 == t") == "return t == 0"
+
+    def test_a_comparison_already_natural_is_left_alone(self) -> None:
+        assert rewrite_expr(b"i < 9") == "return i < 9"
+
+    def test_two_literals_are_not_flipped(self) -> None:
+        assert rewrite_expr(b"5 < 9") == "return 5 < 9"
+
+    def test_a_literal_inside_arithmetic_is_not_treated_as_the_operand(self) -> None:
+        # The whole left operand is `Foo % 2`, not the `2`; it must not flip.
+        assert rewrite_expr(b"Foo % 2 == 1") == "return Foo % 2 == 1"
+
+    def test_logical_operators_become_words(self) -> None:
+        assert rewrite_expr(b"Foo > 1 && Bar < 2") == "return Foo > 1 and Bar < 2"
+        assert rewrite_expr(b"Foo || Bar") == "return Foo or Bar"
+
+    def test_an_index_search_becomes_membership(self) -> None:
+        assert rewrite_expr(b'-1 != Str.indexOf("T")') == 'return "T" in Str'
+        assert rewrite_expr(b'-1 == Str.indexOf("T")') == 'return "T" not in Str'
+
+
+class TestStatementStructure:
+    """A compiler expression used for control flow is turned back into it."""
+
+    def test_a_short_circuit_statement_becomes_an_if(self) -> None:
+        assert rewrite_body(b"50 < save.X && (save.Y = 1);") == (
+            "if save.X > 50:\n    save.Y = 1"
+        )
+
+    def test_a_ternary_statement_becomes_if_else(self) -> None:
+        assert rewrite_body(b"0 == save.T ? (save.X = 1) : (save.X = 2);") == (
+            "if save.T == 0:\n    save.X = 1\nelse:\n    save.X = 2"
+        )
+
+    def test_a_ternary_chain_flattens_to_elif(self) -> None:
+        out = rewrite_body(b"0 == save.T ? (save.X = 1) : 5 == save.T ? (save.X = 2) : (save.X = 3);")
+        assert "elif save.T == 5:" in out
+
+    def test_a_ternary_in_value_position_stays_an_expression(self) -> None:
+        # Only statement position becomes control flow; a returned `?:` is a value.
+        assert rewrite_expr(b"0 == save.T ? 1 : 2") == "return if save.T == 0 then 1 else 2"
+
+    def test_a_sequence_condition_is_hoisted_before_the_if(self) -> None:
+        assert rewrite_body(b"if ((save.E = save.X, save.Y > 5)) { save.Z = 1; }") == (
+            "save.E = save.X\nif save.Y > 5:\n    save.Z = 1"
+        )
+
+    def test_a_return_sequence_is_hoisted_before_the_return(self) -> None:
+        assert rewrite_body(b"return save.X = 1, save.X + 2;") == (
+            "save.X = 1\nreturn save.X + 2"
+        )
+
+
 class TestDispatch:
     def test_finds_every_named_branch(self) -> None:
         tree = parse(BUNDLE)
@@ -62,6 +144,14 @@ class TestDispatch:
     def test_an_unknown_branch_is_none(self) -> None:
         assert find_branch(parse(BUNDLE), BUNDLE, "Demo", "Nope") is None
 
+    def test_a_branch_carries_its_inputs_without_the_selector(self) -> None:
+        # The first parameter is the dispatch key, spent selecting the branch, so
+        # it is not an input to the formula; the rest are.
+        source = b'r._customBlock_F = function (e, t, i) { if ("A" == e) return t + i; };'
+        branch = find_branch(parse(source), source, "F", "A")
+        assert branch is not None
+        assert branch.params == ("t", "i")
+
 
 class TestRewrite:
     def test_custom_block_calls_lose_their_prefix_and_module(self) -> None:
@@ -77,7 +167,9 @@ class TestRewrite:
         assert demo("Cast") == "return floor(save.Lv0[1]) + 1"
 
     def test_ternaries_read_as_words(self) -> None:
-        assert demo("Choice") == "return if -1 == Dungon() then 5 else 9"
+        # The comparison is de-yoda'd too: `-1 == Dungon()` reads backwards, so the
+        # literal moves to the right and the branch reads `Dungon() == -1`.
+        assert demo("Choice") == "return if Dungon() == -1 then 5 else 9"
 
     def test_math_is_unqualified(self) -> None:
         assert demo("Maths") == "return max(1, floor(3.5))"
@@ -176,6 +268,17 @@ class TestAgainstTheRealBundle:
             pytest.skip("game bundle not available")
         result = decipherer.decipher("ArbitraryCode", "QuestEXP")
         assert result.formula == 'return 1 + StampBonus("QuestExp") / 100'
+
+    def test_a_rule_reports_the_inputs_it_reads(self) -> None:
+        from logic.report import Decipherer
+
+        try:
+            decipherer = Decipherer("1.19")
+        except Exception:  # pragma: no cover - game not installed
+            pytest.skip("game bundle not available")
+        # `AtomCollider(e, t, i)`: `t` selects the bonus and indexes the tables.
+        result = decipherer.decipher("AtomCollider", "AtomBonuses")
+        assert result.params == ["t", "i"]
 
 
 class TestInlining:

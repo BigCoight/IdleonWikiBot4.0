@@ -1,7 +1,27 @@
 # Task 06 — Simplify the logic output
 
-**Status: unblocked.** AJ answered the four open questions on 2026-08-24; they are
+**Status: DONE 2026-08-25.** Left `logic/simplify.py`, `logic/residue.py` and a residue inventory of 264 rules, which Task 11 works from.
+
+**Originally:** unblocked. AJ answered the four open questions on 2026-08-24; they are
 decisions 38–41 in `.claude/context/decisions_log.md`. Do not reopen them.
+
+**Mechanism settled 2026-08-24** (decisions 46–49), after a second question round
+raised while dispatching:
+
+- **Notation transforms live in the rewriter (AST); statement-level transforms
+  live in a new `logic/simplify.py`** that runs a *positional* peephole over the
+  rewriter's rendered output. Comparison flips are safest at the AST node, where
+  the operator and the literal side are both in hand; the statement passes need a
+  statement and its neighbours, and the container alias needs positional state a
+  name→value map cannot carry (decision 46).
+- **The comma-expression-as-condition corruption is fixed here** — hoist the
+  leading assignments out before the `if`, keep the last element as the condition
+  (decision 47).
+- **Residue goes in a sidecar `_residue.json`; `_rules.json` keeps its flat
+  `{name: body}` shape** so the archive and `logic-diff` loaders stay untouched
+  (decision 48).
+- **This task lands before Task 03**, which later moves the finished
+  `logic/diff.py` (decision 49).
 
 ## Problem
 

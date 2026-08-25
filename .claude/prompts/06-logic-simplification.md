@@ -6,7 +6,7 @@
 | **Brief** | [`.claude/tasks/06-logic-simplification.md`](../tasks/06-logic-simplification.md) |
 | **Model** | **Opus** |
 | **Effort** | **L** (S under an hour, M a session, L more than one session) |
-| **Status** | **Ready**, with one sequencing question. Decisions 38–41 settle the four design forks. Confirm with AJ whether this runs before or after Task 03, which moves `logic/diff.py`. |
+| **Status** | ✅ **Done** (2026-08-25). Ran before Task 03 (decision 49). Mechanism settled as decisions 46–49; measured outcome as 51–52. New modules `logic/simplify.py` and `logic/residue.py`; `logic/diff.py` gained the notation canonicaliser. 264 rules still carry residue. |
 
 **Why this model.** The hardest thing on the board. It is AST transformation over a hand-written JS rewriter, changing how 997 rules render, with **no reference output to check against** — nothing but tests stands between a transform and a silent change of meaning. Several transforms are individually subtle: flipping `50 < x` is trivial until it is `<=`, and collapsing a container alias is trivial until the alias is reassigned between the two statements. It also has to leave the 726 already-clean rules byte-identical except where decision 39 applies, which is a constraint that punishes an over-eager pass. Sonnet would probably produce something that looks right.
 
