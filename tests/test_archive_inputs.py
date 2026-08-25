@@ -659,6 +659,23 @@ def test_the_readme_is_not_a_fragment(tmp_path: Path) -> None:
     assert (changes / "README.md").is_file()
 
 
+def test_a_bullet_keeps_the_lines_that_continue_it(tmp_path: Path) -> None:
+    # Taking only lines that *start* with a dash truncated every bullet to its
+    # first line, and 4.1.0 went into RELEASES.md as a column of half-sentences.
+    changes = tmp_path / "changes"
+    changes.mkdir()
+    (changes / "16-a.md").write_text(
+        "---\ntask: 16\nbump: patch\nformat: false\n---\n"
+        "- first line\n  and its continuation.\n"
+        "- second bullet.\n"
+        "\n"
+        "Trailing prose, which is the worker's workings and not release notes.\n",
+        encoding="utf-8",
+    )
+    bullets = read_fragment(changes / "16-a.md").bullets
+    assert bullets == ["- first line\n  and its continuation.", "- second bullet."]
+
+
 def test_major_never_moves() -> None:
     # 4 is the rewrite generation, not a semver slot. Burning it on the first
     # format change would throw away the identity the project is named for.
