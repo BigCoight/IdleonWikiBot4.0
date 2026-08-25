@@ -311,3 +311,38 @@ The brief put it at ten dependencies. Through the closure it is about **30
 repositories**: `SourceRepo` brings 16 of its own, and `DetDropsRepo` brings
 `DropTableRepo`, `EnemyTableRepo` and `SubTableRepo`, which pull in the whole
 enemy group. Decision 78 defers it on that measurement.
+
+### Patch day, 2026-08-26 — the first real test of the four diffs
+
+Build `1251d9b28be3` (23860451) → `25daf0ee63c5` (24933264). The diffs had never
+seen a live patch before; they were built and tuned against archived versions.
+
+**They work.** 25 new sections, 0 removed, **0 newly failing**, 23 changed size,
+all small and coherent — a raid system (`fetchPlayerRaid`, `getRaidLineupList`,
+`getRaidRewards`), plus `ArmoryUpg`, `BuffChanger`, `OrbletMarket`,
+`RoyalResources`. Assets: 375 new, 0 removed, **153 redrawn**. Blobs 16,232 →
+16,646.
+
+Three things the patch exposed:
+
+1. **The data diff was contaminated by in-flight work.** It reported
+   `CardRepo: +1 ~272` — 272 cards with `category: null -> Blunder Hills`. That
+   was Task 09's uncommitted model change, not the game. The standing rule caught
+   it: *when a comparison reports implausibly much changing, suspect the
+   comparison.* 272 of 273 cards changing in one patch is not plausible.
+   **Never capture while a port is in flight.**
+
+2. **The logic diff under-reports.** 73 rules were added; the report said 10.
+   Measured: 63 belong to the new `RoyalG` function and are folded into
+   `NEW functions (1)`, which is right, but the function's rule count is never
+   printed so the numbers cannot be reconciled. Task 17.
+
+3. **`tests/test_residue.py`'s corpus was never pinned.** It said "measured
+   against the 1.19 bundle" and asserted `len(rules) == 997`. But
+   `Decipherer(version)` uses its argument only to select annotation overrides —
+   the source is `load_bundle()`, the *installed* game. So it always measured
+   whatever Steam had, and the patch failed the build for no fault of the code,
+   blocking every worker's step 5. The assertions are now a floor and a
+   proportion; pinning it properly needs an archived bundle to decipher, which is
+   Task 16.
+

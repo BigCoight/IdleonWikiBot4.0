@@ -1,7 +1,23 @@
 # Task 14 — The archived images are gzip streams, not PNGs
 
-**Status: ready. This is a bug, and it disables the feature the blob store exists
-for.** Found 2026-08-25 after the maintainer reported that no PNG would open. Decision 66.
+**Status: ABSORBED INTO TASK 16, 2026-08-26 (decision 86).** Not cancelled --
+the bug is real and still needs fixing. What changed is that it stopped needing
+its own task.
+
+Decision 85 keeps every `default.pak`, which makes every image recoverable, so
+`blobs/` is demoted from archive to **cache**. A cache is not migrated, it is
+rebuilt -- and a rebuild is correct by construction, which removes the risky half
+of this task: a 16,232-file migration inside the one directory with no backup.
+
+What survives, and now lives in Task 16:
+
+- decompress the bytes so a cached image is what its extension says
+- pass through anything that is not gzipped, rather than assuming
+- the open question of whether the content hash should cover the packed bytes or
+  the image, which the asset diff depends on either way
+
+The rest of this brief is kept as the record of how the bug was found and what
+was measured.
 
 ## The bug
 

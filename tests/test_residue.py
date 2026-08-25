@@ -40,7 +40,16 @@ class TestResidueFlags:
 
 @pytest.fixture(scope="module")
 def rules() -> dict[str, str]:
-    """Every 1.19 rule as rewritten today; the corpus these regressions watch."""
+    """Every rule of the *installed* build, as rewritten today.
+
+    Not a pinned corpus, despite what this used to claim. ``Decipherer``'s
+    ``version`` argument selects annotation overrides; the source is always
+    ``load_bundle()``, which reads whatever Steam has on disk. So these numbers
+    move when the game patches, and an assertion on an exact count is an
+    assertion about today's build rather than about this code.
+
+    Pinning it properly needs an archived bundle to decipher instead -- Task 16.
+    """
     from logic.report import Decipherer
     from logic.rules import rules_of
 
@@ -51,17 +60,26 @@ def rules() -> dict[str, str]:
 
 
 class TestTheRealCorpus:
-    """Measured against the 1.19 bundle on 2026-08-25; skipped without the game."""
+    """Against the installed build; skipped without the game.
 
-    def test_the_corpus_is_the_expected_size(self, rules: dict[str, str]) -> None:
-        assert len(rules) == 997
+    Observed 1.19 (build 23860451): 997 rules, 266 with residue.
+    Observed build 24933264, 2026-08-26: 1,070 rules, 276 with residue -- the
+    whole increase is the new `RoyalG` function's 63 rules plus 10 elsewhere.
+    """
 
-    def test_the_residue_total_is_what_was_measured(self, rules: dict[str, str]) -> None:
-        # 266 of 997 on 2026-08-25. A regression in a transform shows up here as a
-        # jump; a new game pattern after a patch shows up as a jump too. Either way
-        # the number is meant to be looked at, not silently drift.
+    def test_the_corpus_is_not_catastrophically_short(self, rules: dict[str, str]) -> None:
+        # An exact count used to be asserted here, against a corpus that was never
+        # actually pinned to a version -- so a game patch failed the build for no
+        # fault of the code. What is worth catching is extraction collapsing, which
+        # looks like a corpus an order of magnitude short, not one 7% longer.
+        assert len(rules) >= 900
+
+    def test_residue_stays_a_minority_of_the_corpus(self, rules: dict[str, str]) -> None:
+        # A proportion, not a count, for the same reason. A regression in a
+        # transform pushes this up sharply; a patch adding rules moves it barely.
+        # 266/997 = 26.7% on 1.19; 276/1070 = 25.8% on build 24933264.
         flagged = residue_of(rules)
-        assert 255 <= len(flagged) <= 275
+        assert len(flagged) / len(rules) <= 0.35
 
     def test_no_raw_logical_operators_survive(self, rules: dict[str, str]) -> None:
         # `&&`/`||` are fully handled; a survivor would mean a shape slipped past
