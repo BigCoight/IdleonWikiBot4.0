@@ -21,7 +21,14 @@ Measured, not estimated. Re-measure before trusting it.
 - Four diffs: `sections-diff`, `data-diff`, `logic-diff`, `assets-diff`.
 - 510 tests, `ruff` and `mypy --strict` clean over 303 files, confirmed
   2026-08-26 with Task 09's item batch landed.
-- The version archive holds five captures and 16,232 image blobs.
+- The version archive holds six captures. **1.20's `N.js` and `default.pak` are
+  archived**, so it is the first build that can be re-derived; the other five
+  never can be. Every capture from here archives its inputs with no flag.
+  `archive/blobs/` is frozen -- it is still the only copy of 76 of 1.19's
+  pictures -- and `cache/blobs/` holds 16,646 unpacked ones that actually open.
+- `python -m cli images --version 1.20` writes **17,440 PNGs in 26 seconds**
+  under readable names. `python -m cli release` assigns version numbers from
+  `changes/`. Task 16, done 2026-08-26.
 - `python -m cli app` serves the changelog, a rule browser and a data browser
   over the archive, stdlib `http.server` + `jinja2`. Task 07, done 2026-08-26 --
   see `state/findings.md` for what it measured.

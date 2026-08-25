@@ -2,14 +2,31 @@
 
 The game carries no version number -- it reads one from the server -- so a build
 is identified by the ``sha256`` of its bundle. The label (``1.19``) is supplied by
-hand and is an annotation, not an identity, and explicitly not an ordering: the
-archive already holds ``2.28`` and ``1.19`` from two different numbering schemes,
-and the newer of those two is ``1.19``. Capture order is the only usable order.
+hand, lives in :mod:`store.versions` rather than here, and is an annotation, not
+an identity: the archive already holds ``2.28`` and ``1.19`` from two different
+numbering schemes, and the newer of those two is ``1.19``. Capture order is the
+only usable order.
+
+Two things a register row carries that a reader cannot work out for itself:
+
+* the **format version** (decision 96) -- which shape of exported data the code
+  that produced this capture was writing. A comparison across two different ones
+  is comparing our own model changes as if they were the game's, and saying so is
+  the whole payoff;
+* the **provenance** of each artefact -- whether it is what our code produced at
+  the time, or was re-derived later from the archived bundle. Two at-the-time
+  artefacts answer "what changed between these builds as we saw them"; two
+  re-derived ones answer "what changed in the game", and a reader who cannot tell
+  which they hold makes exactly the mistake decision 90 came from.
+
+Whether a capture holds its **inputs** is deliberately *not* recorded here. It is
+answerable by looking at ``archive/bundles/`` and ``archive/paks/``, and a
+recorded copy of a fact that is already on disk is a fact that can drift from it.
 """
 
 from __future__ import annotations
 
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 from enum import StrEnum
 from typing import Any
 
@@ -60,19 +77,33 @@ COUNTS = {
     Artefact.DATA: "repositories",
 }
 
+#: What a capture's ``formatVersion`` reads when nothing stamped it. Every capture
+#: taken before decision 96 is this: *provenance unknown, re-derive before
+#: comparing across the boundary*.
+UNSTAMPED = 0
+
 
 @dataclass(frozen=True, slots=True)
 class VersionEntry:
     """One row of ``archive/index.json``."""
 
-    #: The hand-supplied label, e.g. ``1.19``. Also the directory name.
-    label: str
     #: The bundle's `sha256`, in full. This is the identity.
     sha256: str
     #: When the capture happened, ISO-8601 to the second.
     captured: str
+    #: The directory under ``archive/`` holding this capture's derived JSON. The
+    #: short hash for anything captured since decision 88; the label for the six
+    #: taken before it, whose directories are not renamed because decision 71
+    #: moves nothing that already exists.
+    directory: str
+    #: What this build is called. Resolved from ``overrides/versions.toml`` when
+    #: the register is read, and falls back to the short hash -- an unlabelled
+    #: capture shows its hash rather than borrowing a name.
+    label: str
     #: Steam's build id, where the bundle came from a Steam install.
     steam_build: str | None = None
+    #: Which shape of exported data the code that captured this was writing.
+    format_version: int = UNSTAMPED
     #: Sections in the manifest, or ``None`` if no manifest was captured.
     sections: int | None = None
     #: Repositories in `data.json`, or ``None`` if no export was captured.
@@ -83,6 +114,10 @@ class VersionEntry:
     rules: int | None = None
     #: Distinct image blobs this version refers to, or ``None`` if no asset list.
     blobs: int | None = None
+    #: ``artefact -> what produced it``, for anything that is *not* at-capture.
+    #: Absent means at-capture, which is the ordinary case and the one worth not
+    #: annotating 300 times.
+    provenance: dict[str, str] = field(default_factory=dict)
 
     @property
     def short_hash(self) -> str:
@@ -96,47 +131,80 @@ class VersionEntry:
     def has(self, artefact: Artefact) -> bool:
         return self.count(artefact) is not None
 
+    def derived_from(self, artefact: Artefact) -> str | None:
+        """How this artefact came to be, or ``None`` if it is at-capture."""
+        return self.provenance.get(artefact.value)
+
+    @property
+    def rederived(self) -> list[Artefact]:
+        """The artefacts here that are not what our code produced at the time."""
+        return [one for one in Artefact if one.value in self.provenance]
+
     def to_json(self) -> dict[str, Any]:
-        return {
-            "label": self.label,
+        payload: dict[str, Any] = {
             "sha256": self.sha256,
+            "directory": self.directory,
             "steamBuild": self.steam_build,
             "captured": self.captured,
+            "formatVersion": self.format_version,
             "sections": self.sections,
             "repositories": self.repositories,
             "assets": self.assets,
             "rules": self.rules,
             "blobs": self.blobs,
         }
+        if self.provenance:
+            payload["provenance"] = dict(self.provenance)
+        return payload
 
     @classmethod
-    def from_json(cls, payload: dict[str, Any]) -> VersionEntry:
+    def from_json(cls, payload: dict[str, Any], label: str | None = None) -> VersionEntry:
         """Read one row back.
 
+        Args:
+            payload: The row as ``index.json`` holds it.
+            label: What the version table calls this hash. Falls back to the row's
+                own ``label`` -- which is what a register written before decision
+                88 carries -- and then to the short hash.
+
         Raises:
-            KeyError: If the row has no label or no hash. Both are required and
-                neither can be invented -- a row without a hash cannot be matched
-                against an install, and one without a label names no directory.
+            KeyError: If the row has no hash. It cannot be invented, and a row
+                without one cannot be matched against an install.
         """
-        for required in ("label", "sha256"):
-            if not payload.get(required):
-                raise KeyError(
-                    f"An entry in the archive index has no {required!r}: {payload}"
-                )
+        if not payload.get("sha256"):
+            raise KeyError(f"An entry in the archive index has no 'sha256': {payload}")
+        sha256 = str(payload["sha256"])
+        # A register written before decision 88 names its directory by label and
+        # carries no `directory` key. Reading that shape rather than migrating it
+        # is what lets an older archive still answer -- the same tolerance the
+        # mixed-shape captures need everywhere else.
+        stored_label = payload.get("label")
+        directory = str(payload.get("directory") or stored_label or sha256[:12])
+        provenance = payload.get("provenance") or {}
+        if not isinstance(provenance, dict):
+            raise ValueError(f"{sha256[:12]}'s provenance is not a table: {provenance}")
         return cls(
-            label=str(payload["label"]),
-            sha256=str(payload["sha256"]),
+            sha256=sha256,
             captured=str(payload.get("captured", "")),
+            directory=directory,
+            label=str(label or stored_label or sha256[:12]),
             steam_build=payload.get("steamBuild"),
+            format_version=int(payload.get("formatVersion", UNSTAMPED)),
             sections=payload.get("sections"),
             repositories=payload.get("repositories"),
             assets=payload.get("assets"),
             rules=payload.get("rules"),
             blobs=payload.get("blobs"),
+            provenance={str(k): str(v) for k, v in provenance.items()},
         )
 
-    def summary(self) -> str:
-        """One line for `archive list`."""
+    def summary(self, inputs: str = "") -> str:
+        """One line for `archive list`.
+
+        Args:
+            inputs: What the capture holds beside its derived JSON, which the
+                register does not record because the answer is on disk.
+        """
         held = " ".join(
             f"{artefact.value}:{self.count(artefact)}"
             if self.has(artefact)
@@ -144,4 +212,7 @@ class VersionEntry:
             for artefact in Artefact
         )
         build = self.steam_build or "-"
-        return f"{self.label:<8} {self.short_hash}  {build:<10} {self.captured}  {held}"
+        return (
+            f"{self.label:<8} {self.short_hash}  {build:<10} {self.captured}  "
+            f"{self.format_version:<6} {inputs:<11} {held}"
+        )

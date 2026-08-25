@@ -52,19 +52,33 @@ hand-edit again.
 `distBuild/static/game/lib/default.pak`, and `extract/pak.py:load_pak` already
 reads it from there — do not reimplement that.
 
-No derived JSON for new captures. `changelog` extracts from the archived bundle
-when it needs an artefact that is not on disk.
+**A capture holds the derived JSON as well** (decision 97, answered 2026-08-26).
+This reverses what this brief originally said. Decision 70's "no derived JSON"
+and decision 90's "a capture is what our code produced at the time" cannot both
+hold: an inputs-only capture has no at-the-time artefact, so every comparison
+touching it is silently re-derived by today's code -- the normalised mode
+decision 90 rejected -- and `formatVersion` would stamp nothing. Measured, the
+artefacts cost **+25.7%** on a capture already accepted at 45.6 MB (12,343,765
+bytes against 47,938,144). `changelog` still extracts from the archived bundle
+when an artefact is genuinely absent, and on request for re-derivation.
 
 ## `blobs/` becomes a cache — this is the Task 14 half
 
 Decision 86. `blobs/` held images because they were otherwise unrecoverable. With
 paks kept they are recoverable, so it is no longer the only copy of anything.
 
-- It **moves out of `archive/`**, alongside the other derived data, and becomes
-  freely deletable.
-- It is **rebuilt, not migrated.** Task 14 was going to migrate 16,232 files that
-  are gzip streams saved as `.png`; a cache is rebuilt instead, which is correct
-  by construction and cannot half-fail.
+- A **new** cache at `cache/blobs/` holds the decompressed bytes and is freely
+  deletable. `archive/blobs/` itself is **frozen, not moved and not deleted**
+  (decision 98, answered 2026-08-26). Decision 86 demoted it on the grounds that
+  the paks make its contents recoverable; measured, only 1.20's pak is archived,
+  and **76 blobs totalling 2,531,807 bytes belong to 1.19 and nothing else** --
+  the *before* half of redrawn art, which is what the store was built for. It is
+  grandfathered exactly as 2.28's derived JSON is.
+- It is **rebuilt from the pak wherever a pak exists**, which from 1.21 on is
+  every capture. For the captures that have no pak the cache is **seeded** by
+  decompressing `archive/blobs/`, which is lossless and fully checkable: the
+  archived filename is the packed hash, so the packed bytes verify before
+  decompression and the picture verifies by decoding its IHDR after.
 - **Fix the decompression while rebuilding.** `default.pak` stores assets
   compressed and `Pak.read()` returns what is stored, so a cached image must be
   decompressed to be what its extension claims. Check the magic and pass through
@@ -218,9 +232,24 @@ yourself. If it cannot handle its own release, it will not handle anyone else's.
 | Where does the rebuilt blob cache live, and is it gitignored? | **Anywhere** (decision 92) — it is a cache. But a per-version export of the images under human-readable names is now required; see below. Both gitignored. |
 | Does `update` still write `exported/` as it does now? | **Yes**, unchanged. This task is about what the archive keeps, not what the pipeline emits. |
 
-One question is still open and belongs to the worker, answered with evidence:
-**only 27.3% of assets are named** — what do the other 72.7% get called in the
-image export? Their pak path is the obvious fallback and is at least unique.
+**Answered 2026-08-26, with evidence** (decision 99). A display name is not a
+usable key: measured on 1.20, **352 display names are shared by 1,566 images** --
+`DONTFILL` alone covers 278. The bare internal filename *is* unique, **0
+collisions across all 17,440 images**, and every image is a `.png`.
+
+So the export writes `<displayName>.png`, disambiguated on collision as
+`<displayName> (<internalName>).png`, and the **76.1% with no display name fall
+back to the internal name alone**. Mirroring the pak path was rejected: **16,477
+of 17,440 images live in `assets/data`**, so it is one flat directory either way,
+merely with longer names.
+
+Two further answers taken the same day:
+
+- **`overrides/versions.toml` is written by `capture` and hand-maintained
+  thereafter** (decision 100). Otherwise patch day stops being one command.
+- **`archive forget` never deletes an archived input unless `--inputs` is
+  given** (decision 101). An entry and a derived directory regenerate from the
+  bundle; the bundle regenerates from nothing.
 
 ## Export the images under human-readable names
 
@@ -240,8 +269,9 @@ right, and where it will be obvious if it is not.
 
 ## Acceptance
 
-- A new capture stores `bundles/<short-hash>.js.gz` and `paks/<short-hash>.pak`,
-  and no derived JSON. The label appears only in `overrides/versions.toml`.
+- A new capture stores `bundles/<short-hash>.js.gz`, `paks/<short-hash>.pak`
+  **and** its derived JSON (decision 97). The label appears in
+  `overrides/versions.toml`, written by `capture` and editable by hand.
 - `archive relabel` changes a label without touching an archived byte, and
   `archive forget` removes a capture without a hand-edit.
 - Every cached image opens as the format its extension claims, proved by decoding

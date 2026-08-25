@@ -272,6 +272,17 @@ name and its size. Hashes come from `lib/default.pak` at extraction time, so a
 version extracted without the blob beside it compares on size alone and says so
 rather than reporting "no changes".
 
+**Two hashes, because one cannot answer the question.** `hash` covers the bytes
+the pak stores; `imageHash` covers the picture they decompress to. A build that
+recompresses an untouched image moves the first and not the second, so a file
+whose packed hash changed but whose picture did not is reported as **repacked**
+rather than redrawn -- a real thing the game did, but not a thing an artist did.
+Measured on 1.19 to 1.20, the one patch where both sides have hashes: 101 packed
+hashes moved and all 101 were genuine redraws, so the distinction has caught
+nothing yet. It is there for the patch where it does, because without it that
+report is wrong in a way no reader could detect. A capture from before this has
+packed hashes only, and the report says so instead of guessing.
+
 `logic-diff` has the subtlest problem. Deciphering needs the bundle and old
 bundles cannot be re-fetched, so `logic --markdown` writes `_rules.json` beside
 the pages and the diff compares that. Two things then have to be normalised away

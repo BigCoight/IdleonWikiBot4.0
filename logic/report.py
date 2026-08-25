@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 from dataclasses import dataclass, field
+from pathlib import Path
 
 from extract.locate import parse
 from extract.source import load_bundle
@@ -89,14 +90,29 @@ def _wrap_line(line: str, width: int) -> str:
 class Decipherer:
     """Reads the bundle once, then answers questions about its logic."""
 
-    def __init__(self, version: str, bundle: bytes | None = None) -> None:
+    def __init__(
+        self,
+        version: str,
+        bundle: bytes | None = None,
+        sections_root: Path | None = None,
+    ) -> None:
+        """
+        Args:
+            version: Which extracted version supplies the annotator's names.
+            bundle: The ``N.js`` to read. Falls back to the installed game.
+            sections_root: Where that version's sections are. Given by
+                re-derivation, which rebuilds an archived bundle into a cache
+                rather than into the live tree -- writing regenerable data back
+                into ``sections/`` would leave a version there that no capture
+                ever asked for.
+        """
         self.source = bundle if bundle is not None else load_bundle().data
         self.tree = parse(self.source)
         self.functions = logic_functions(self.tree, self.source)
         self.rewriter = Rewriter(
             self.source, rename=RENAME, names=readable_names()
         )
-        self.annotator = Annotator(Version(version), rename=RENAME)
+        self.annotator = Annotator(Version(version, sections_root), rename=RENAME)
 
     def names(self) -> list[tuple[str, int]]:
         """Every logic function and how many named branches it has."""
