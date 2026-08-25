@@ -86,6 +86,33 @@ The key is not always a literal: `hasOwnProperty.call(save.OtherPlayers, ("" + s
 occurs, and after transform 6 that inner argument is `str(save.DummyList[1])`.
 Handle a computed key, do not assume a string constant.
 
+**But `"K" in X` is the wrong rendering for most of them.** AJ, 2026-08-25:
+`DNSM` is not save data, it is where the developer caches calculated values so
+they are not recomputed every game loop (decision 65). Measured: **55 of the 65
+guards target `save.DNSM` specifically**. So
+
+```
+if !hasOwnProperty(save.DNSM, "AtomBonCalc1"):
+    save.DNSM.AtomBonCalc1 = 0
+    ...
+```
+
+is not a property test. It is *"if this has not been computed yet, compute it"* --
+the lazy-initialise half of a memoisation. Rendering it as `"AtomBonCalc1" not in
+save.DNSM` is technically correct and tells the reader the wrong thing, which is
+the failure this project cares about most.
+
+Render the cache-miss as what it is. The exact wording is yours to propose --
+`if AtomBonCalc1 has not been computed:` reads well and `if AtomBonCalc1 not
+cached:` is shorter -- but say what you chose and why. The 10 guards that are
+**not** DNSM are genuine membership tests and take the plain `in` form, so the
+transform has to tell the two apart rather than applying one blindly.
+
+Related and not yours to fix here: the `save.` prefix on DNSM is itself wrong,
+across 2,242 sites. That is a larger correction and it is on the developer
+question list under "which containers are save state" -- do not widen this task
+to cover it, but do not entrench it either.
+
 ### 4. `index-search` — 29 rules
 
 ```
