@@ -1,0 +1,21 @@
+# What a `save.<Container>` attribute actually is: the player's own saved
+# state, or a runtime cache the developer never persists (as `DNSM` turned out
+# to be -- decision 65).
+#
+# A container recorded here is settled and drops out of the generated question
+# list entirely: a cache has nothing wiki-relevant to name, and a confirmed
+# save attribute has already had its one open question -- what kind of data it
+# holds -- answered.
+#
+#   [[container]]
+#   name = "DNSM"
+#   verdict = "cache"     # save | cache
+#   evidence = "developer, 2026-08-25: a scratch cache of calculated values"
+#
+# Regenerate the question list with:
+#
+#   python -m tools.questions
+#
+# Edit freely -- the generator only reads this file, it never writes to it.
+
+container = []

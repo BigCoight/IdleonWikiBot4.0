@@ -150,3 +150,23 @@ so re-capturing it is possible, just not done by this task. Recorded here so
 whoever next runs `logic-diff` on these two versions does not re-diagnose it
 as a bug in the move.
 
+**Task 15's measurements, against build 1.19, matched the brief's own table
+exactly:** 55 `save.<container>[<literal>]` containers, 52 of them not the
+name of a shipped section, 1,794 call sites across those 52, and 24 ragged
+indices still unidentified after filtering live against
+`overrides/section_indexes.toml`. All four came out of a mechanical pass over
+`exported/1.19/logic/_rules.json` and `docs/unknown-indexes.md` -- no figure
+was hand-checked against the earlier hand-written document, and all four
+agreeing with it independently is the actual verification that the earlier
+counting was sound.
+
+`logic/rules.py` changed shape mid-task, from another worker's concurrent
+edit: `load_rules` now returns `RuleRecord` (with `.formula`, `.calls`,
+`.state`, `.params`) rather than a bare string. `tools/questions.py` reads
+`.formula`; `.state` -- the rewriter's own list of `save.` reads per rule --
+was not used, because the version of `_rules.json` on disk at the time
+predates the field (`RuleRecord.from_json` reads an old bare-string capture
+with every list empty), so `.state` is currently always empty. Once a rebuilt
+`_rules.json` carries it, `.state` is the more direct source for the same
+analysis and worth switching to.
+

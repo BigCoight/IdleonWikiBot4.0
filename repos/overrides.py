@@ -5,9 +5,10 @@ with real logic, so correcting a name meant editing code. Here it lives in TOML
 under ``overrides/``, editable by anyone maintaining the wiki without touching
 Python.
 
-Currently just the placeholder list. ``Constants``'s other tables -- ignored
-enemies, name conflicts, island and post-office names -- move here as the
-repositories that need them are ported.
+Three files so far: the placeholder list, the asset-family bindings, and the
+confirmed verdicts on which ``save.`` attributes are real save state.
+``Constants``'s other tables -- ignored enemies, name conflicts, island and
+post-office names -- move here as the repositories that need them are ported.
 """
 
 from __future__ import annotations
@@ -99,6 +100,51 @@ def asset_families() -> dict[str, FamilyBinding]:
             raise ValueError(f"Two bindings for the asset family {binding.prefix!r}.")
         bindings[binding.prefix] = binding
     return bindings
+
+
+@dataclass(frozen=True, slots=True)
+class SaveVerdict:
+    """Whether a `save.<container>` attribute is real save state or a cache.
+
+    Recorded by hand once the developer has said so (`docs/questions-for-the-
+    developer.md`), so the generated question list never asks about the same
+    container twice.
+    """
+
+    name: str
+    #: `save` -- the player's own persisted state. `cache` -- a scratch value
+    #: the developer recomputes rather than saves, as `DNSM` turned out to be.
+    verdict: str
+    evidence: str
+
+
+@lru_cache(maxsize=1)
+def save_verdicts() -> dict[str, SaveVerdict]:
+    """Confirmed `save.<container>` verdicts, keyed by container name.
+
+    Raises:
+        ValueError: If an entry is missing a field. A half-recorded verdict
+            would silently drop a container from the question list without
+            anyone having actually answered for it.
+    """
+    verdicts: dict[str, SaveVerdict] = {}
+    for entry in load("save_containers").get("container", []):
+        try:
+            verdict = SaveVerdict(
+                name=str(entry["name"]),
+                verdict=str(entry["verdict"]),
+                evidence=str(entry["evidence"]),
+            )
+        except KeyError as missing:
+            raise ValueError(
+                f"A save-container verdict has no {missing} field: {entry}"
+            ) from None
+        if verdict.verdict not in ("save", "cache"):
+            raise ValueError(
+                f"{verdict.name!r} has verdict {verdict.verdict!r}, not save/cache."
+            )
+        verdicts[verdict.name] = verdict
+    return verdicts
 
 
 def is_placeholder(key: str) -> bool:
