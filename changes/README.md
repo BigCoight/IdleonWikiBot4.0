@@ -1,0 +1,25 @@
+# Unreleased change fragments
+
+One file per task, named `<NN>-<short-slug>.md`. Distinct filenames are the whole
+point: two branches adding fragments merge cleanly every time, because git never
+has to reconcile edits to the same file.
+
+**Never edit `RELEASES.md` from a task branch.** That file is written on `main`
+by the release step, after the merge. A worker that edits it directly reintroduces
+the merge conflict this directory exists to prevent.
+
+```markdown
+---
+task: 11
+bump: minor        # minor = new capability, patch = fix or refactor
+format: false      # true if the shape of the exported data changed
+---
+- Nine expression patterns simplified; residue 264 -> 88 rules.
+- New functions now report their rule count, so 63 + 10 = 73 is visible.
+```
+
+Write the bullets for someone reading the release notes in six months, not for
+whoever reviews the branch this week. Say what changed and what it measured.
+
+`format` is measured, not judged: export the same capture with the old code and
+the new, and compare the keys. If they differ, it is `true`.

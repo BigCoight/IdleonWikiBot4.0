@@ -88,10 +88,21 @@ Follow these steps in order.
    - add anything you discovered to .claude/context/current_state.md, with
      measurements rather than impressions
 
-7. COMMIT ON YOUR BRANCH, THEN MERGE TO MAIN.
+7. COMMIT ON YOUR BRANCH, THEN MERGE AND RELEASE.
    Everything above must have passed first.
    - Check `git status` and account for every file. Anything you did not mean to
      create does not go in.
+   - Write your release fragment, `changes/05-<short-slug>.md`. It is part of
+     the same commit. See `changes/README.md` for the format; in short:
+         bump: minor   a new capability
+         bump: patch   a fix or refactor, exported output byte-identical
+         format: true  only if the SHAPE of the exported data changed
+     **Measure `format`, do not judge it.** Export the same capture with the old
+     code and with yours and compare the keys present. Getting this wrong is what
+     made a report claim the game changed 272 cards when it changed one.
+     **Never edit `RELEASES.md` yourself** -- it is written on `main`, after the
+     merge, and editing it from a branch reintroduces the conflict the fragment
+     exists to prevent. You declare a level; the merge assigns the number.
    - One commit on your branch. Write the message the way this repository's
      `git log` already reads: a subject line naming the task, then what changed,
      what you measured, and any decision a reader would otherwise have to
@@ -103,6 +114,11 @@ Follow these steps in order.
      If `main` moved while you worked, merge it into your branch first, re-run
      step 5, and only then merge back. A merge that needs conflict resolution is
      a merge that needs the tests run again.
+   - Then release:
+         python -m cli release
+     It consumes your fragment, assigns the number, and appends to `RELEASES.md`.
+     If that command does not exist yet, Task 16 has not landed -- say so, leave
+     the fragment in place, and stop. Do not assign a number by hand.
    - **Never push.** There is no remote, and whether to have one is still open.
    - **Never merge a red branch.** If step 5 failed, leave the work on the branch,
      say so, and stop. An unfinished task is reported as unfinished, not merged

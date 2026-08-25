@@ -424,3 +424,38 @@ in this directory, so they never collide and never need renumbering.
     and `2.35` came from 3.0's codefiles; they keep their directories and their
     derived JSON under decision 71, but they get no row in
     `overrides/versions.toml`. A table keyed by hash does not get a null key.
+
+96. **The format version is a separate counter, stamped into every capture.**
+    This replaces the commit-hash proposal the maintainer was unsure about on
+    2026-08-26, and closes that question.
+
+    A commit hash says the code differed. It cannot say whether it differed *in a
+    way that matters*, and most commits do not touch models -- so it produces
+    mostly false alarms. A format version says exactly the thing worth knowing:
+    **did the shape of the exported data change.**
+
+    - It is an integer in `pyproject.toml`, bumped by any task whose export
+      changes shape, independently of the release version (decision 95). A patch
+      release can bump it; most minor releases will not.
+    - It is written into each capture's `index.json` entry at capture time.
+    - **A comparison between two captures with different format versions says so**
+      and points at re-derivation (decision 90), instead of reporting our own
+      models as the game's.
+
+    Task 09 would have bumped it, and that is the case this exists for: adding
+    `category` and `order` to the card model turned the 1.19 -> 1.20 report into
+    `CardRepo: +1 ~272` when the game had changed one card.
+
+    **Measured, not judged.** A worker asked to assess its own blast radius will
+    under-call it. The check is mechanical: export the same capture with the old
+    code and the new, compare the keys present. Different keys, bump.
+
+    **Every existing capture is stamped 0**, meaning *provenance unknown,
+    re-derive before comparing across the boundary*. That includes 1.19, whose
+    `data.json` was re-derived by hand but whose other three artefacts never can
+    be -- stamping it `1` would claim a wholeness it does not have, and
+    `archive/1.19/PROVENANCE.md` remains the precise record.
+
+    The first capture stamped `1` is the next one taken. That comparison is both
+    the first the tool will flag and the first that can actually be fixed,
+    because 1.20's bundle and pak are archived.

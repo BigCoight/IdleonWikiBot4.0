@@ -64,7 +64,7 @@ lines. This codebase does not need a sweeping restructure. Four specific places 
 | 13 | [Back-fill the 93 historical bundles](tasks/13-historical-backfill.md) | [dispatch](prompts/13-historical-backfill.md) | ~~Opus~~ | ~~L~~ | ❌ **cancelled** (decision 71) | `store/`, `archive/`; reads `codefiles/` |
 | 14 | [Archived images are gzip, not PNG](tasks/14-blob-decompression.md) | [dispatch](prompts/14-blob-decompression.md) | ~~Opus~~ | ~~M~~ | ➡️ **absorbed by 16** (decision 86) | `store/blobs.py`, `store/capture.py`, `extract/pak.py`, `archive/blobs/` |
 | 15 | [Generate the developer question list](tasks/15-developer-questions.md) | [dispatch](prompts/15-developer-questions.md) | Sonnet | M | ✅ **done** | `tools/questions.py` (new), `docs/questions-for-the-developer.md`, `docs/questions-internal.md` (new), `overrides/save_containers.toml` (new), `repos/overrides.py` |
-| 16 | [Archive the game's inputs](tasks/16-archive-the-bundle.md) | [dispatch](prompts/16-archive-the-bundle.md) | **Opus** | L | — **RUN NEXT** (absorbs 14) | `store/capture.py`, `store/entry.py`, `store/report.py`, `archive/` |
+| 16 | [Archive the game's inputs; build `release`](tasks/16-archive-the-bundle.md) | [dispatch](prompts/16-archive-the-bundle.md) | **Opus** | L | — **RUN NEXT** (absorbs 14; unblocks step 7 for everyone) | `store/`, `archive/`, `cli.py`, `pyproject.toml`, `RELEASES.md`, `changes/` |
 | 17 | [Logic diff under-reports new rules](tasks/17-logic-diff-undercount.md) | [dispatch](prompts/17-logic-diff-undercount.md) | ~~Sonnet~~ | ~~S~~ | ➡️ **absorbed by 11** (decision 94) | `diff/logic.py` |
 
 Effort: S under an hour, M a session, L more than one session.
@@ -396,7 +396,7 @@ Eleven questions closed in one sitting; decisions 90–94 carry the reasoning.
 | The 20 asset-family proposals | **Use them.** Only one was actually a proposal — see below |
 | The three off-by-ones | **Deferred**, deliberately |
 | Where does `archive/` get backed up? | The maintainer is handling it off-machine |
-| Should `index.json` record which code version produced a capture? | **Still open** — the one question left |
+| Should `index.json` record which code version produced a capture? | **Yes, as a format version** — not a commit hash (96) |
 
 **The round-1 asset-family report oversold itself.** It offered *"the 20
 best-evidenced"* families; measured, **19 of the 20 carry `repo = "?"` and
@@ -408,9 +408,11 @@ proposals.
 
 Still open, and none of them blocking.
 
-- **Should `index.json` record which code version produced a capture?** Put to
-  the maintainer 2026-08-26 and not yet answered — it is a new field in the one
-  file with no second copy, so it is not being assumed.
+- ~~**Should `index.json` record which code version produced a capture?**~~
+  **Resolved 2026-08-26**, and better than proposed. Not a commit hash, which says
+  the code differed without saying whether it differed in a way that matters — a
+  **format version** (decision 96), bumped only when the shape of the exported
+  data changes. Task 16 builds it.
 
 - **Four of Task 07's decisions have no number yet.** Answered 2026-08-26 with
   full reasoning in "Task 07 is done" above and in `tasks/07-local-app.md`;
@@ -629,10 +631,21 @@ Follow these steps in order.
    - add anything you discovered to .claude/context/current_state.md, with
      measurements rather than impressions
 
-7. COMMIT ON YOUR BRANCH, THEN MERGE TO MAIN.
+7. COMMIT ON YOUR BRANCH, THEN MERGE AND RELEASE.
    Everything above must have passed first.
    - Check `git status` and account for every file. Anything you did not mean to
      create does not go in.
+   - Write your release fragment, `changes/<NN>-<short-slug>.md`. It is part of
+     the same commit. See `changes/README.md` for the format; in short:
+         bump: minor   a new capability
+         bump: patch   a fix or refactor, exported output byte-identical
+         format: true  only if the SHAPE of the exported data changed
+     **Measure `format`, do not judge it.** Export the same capture with the old
+     code and with yours and compare the keys present. Getting this wrong is what
+     made a report claim the game changed 272 cards when it changed one.
+     **Never edit `RELEASES.md` yourself** -- it is written on `main`, after the
+     merge, and editing it from a branch reintroduces the conflict the fragment
+     exists to prevent. You declare a level; the merge assigns the number.
    - One commit on your branch. Write the message the way this repository's
      `git log` already reads: a subject line naming the task, then what changed,
      what you measured, and any decision a reader would otherwise have to
@@ -644,6 +657,11 @@ Follow these steps in order.
      If `main` moved while you worked, merge it into your branch first, re-run
      step 5, and only then merge back. A merge that needs conflict resolution is
      a merge that needs the tests run again.
+   - Then release:
+         python -m cli release
+     It consumes your fragment, assigns the number, and appends to `RELEASES.md`.
+     If that command does not exist yet, Task 16 has not landed -- say so, leave
+     the fragment in place, and stop. Do not assign a number by hand.
    - **Never push.** There is no remote, and whether to have one is still open.
    - **Never merge a red branch.** If step 5 failed, leave the work on the branch,
      say so, and stop. An unfinished task is reported as unfinished, not merged
@@ -666,6 +684,10 @@ and anything you found that the maintainer should know about.
 - Size coincidence is not evidence. This has produced wrong answers twice.
 - When a comparison reports implausibly much changing, the comparison is wrong
   before the game is. 510 of 994 rules "changed" turned out to be 13.
+- **Every task declares a bump level; the number is assigned at merge.** Decision
+  95. Write `changes/<NN>-<slug>.md`, never `RELEASES.md`. This is collision-proof
+  because merging into `main` is a queue of one — the same reasoning that governs
+  decision numbering, after two workers both claimed decision 46.
 - **Tokens are the budget. Spend them on work, not on re-reading.** Decision 94.
   A worker pays its read-in -- currently ~9,500 tokens of standards, decisions and
   state -- before it does anything at all, and pays it again on the next spawn.
