@@ -43,6 +43,27 @@ release that made the move says so in its own entry.
 
 ---
 
+## 4.8.0 — 2026-08-26
+
+- **`python -m idleonwikibot.tools.grid_check --version <v>` shows each sprite
+  sheet with the grid drawn on it and lets you type the answer.** The cells past
+  the last frame are drawn in a second colour -- those are the ones that have to
+  be empty for the grid to be right -- the overlay redraws as you type, a grid
+  that does not divide the picture is refused with the reason, and the entry is
+  written into `overrides/sprite_grids.toml` for you.
+- **A grid somebody wrote down is now a vouching as well as a number.** It used
+  to set the grid and then be measured against the twenty-sample envelope and
+  withheld anyway, so the file could not rescue the very cuts it exists for. A
+  hand-written grid is no longer re-judged -- still audited, still listed, so a
+  stale entry stays visible.
+- A grid of `0 x 0` means nobody has looked yet. Every sheet the audit is unsure
+  about ships as a blank entry, skipped when the file is read, and the report
+  counts what is left. 76 on 1.20a, worst first.
+- One monster may have a grid for each of its sheets. `ghost` ships two, and
+  keying on the monster alone made the second entry read as a duplicate.
+- `docs/sprite-grids.md` links every sheet, gives its pixel size and the other
+  grids that would divide it, and ends with a gallery of all of them.
+
 ## 4.7.1 — 2026-08-26
 
 - Board: Task 18 done at 4.7.0; executive summary re-measured.
