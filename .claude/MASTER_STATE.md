@@ -9,7 +9,7 @@ IdleonWikiBot 4.0 extracts Legends of Idleon's game data from the shipped
 JavaScript bundle and publishes it to idleon.info and a wiki. It is a complete
 rewrite of 3.0 — same data, new architecture, AST-based rather than regex-based.
 
-**Build state: working and clean.** Re-measured 2026-08-26 at **4.7.0**: **78 repositories**, **29,751 rows** on capture `1.20a`, **1,163 tests**, `ruff` and `mypy --strict` clean over **388 files**. Seven captures archived, the last two carrying their own bundle and pak. Port coverage **75 of 160 (47%)**. 219 sprite sheets named and **407 animations cut**; the 76 cuts the audit is unsure about ship as blank entries in `overrides/sprite_grids.toml` for `python -m idleonwikibot.tools.grid_check` to fill in.
+**Build state: working and clean.** Re-measured 2026-08-26 at **4.7.0**: **78 repositories**, **29,751 rows** on capture `1.20a`, **1,168 tests**, `ruff` and `mypy --strict` clean over **388 files**. Seven captures archived, the last two carrying their own bundle and pak. Port coverage **75 of 160 (47%)**. 219 sprite sheets named and **610 animations cut** -- every sheet on 1.20a, nothing withheld and nothing unresolved, the 76 the audit was unsure about counted by hand through `python -m idleonwikibot.tools.grid_check`.
 
 The "4,683 rows" this line used to carry does not reconcile with anything the
 export prints: `python -m idleonwikibot export --version 1.19` now reports **27,471 rows

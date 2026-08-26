@@ -558,3 +558,54 @@ class TestTheSheetsBoundByHand:
         for sheet in overrides.sprite_sheets().values():
             assert sheet.startswith("sprite-")
             assert sheet.rsplit("-", 1)[-1].isdigit()
+
+
+class TestWhenEveryCutHasBeenVouchedFor:
+    """The suspect list stops being a worklist once the entries are written.
+
+    The same sheets stay listed either way -- the audit goes on measuring a
+    hand-written grid even though it no longer overrules one, which is how a
+    stale entry stays visible -- so only the words can say which it is.
+    """
+
+    def _result(self, withheld: int) -> SpriteExport:
+        result = SpriteExport(root=Path("images"))
+        path = "assets/graphics/1x/sprite-2-26.png"
+        result.named = {path: "Rat"}
+        result.keys = {path: "ratB"}
+        result.frames = {path: 25}
+        result.sizes = {path: (350, 66)}
+        result.grids = {path: (5, 5, "overridden")}
+        result.audits = {path: audit(sheet(5, 5, 25), Grid(5, 5), 25)}
+        result.withheld = withheld
+        return result
+
+    def test_a_page_of_written_animations_does_not_say_they_are_withheld(
+        self, tmp_path: Path
+    ) -> None:
+        page = write_report(
+            "1.20a", self._result(withheld=0), tmp_path / "grids.md"
+        ).read_text(encoding="utf-8")
+        assert "**All of these are written.**" in page
+        assert "are not written" not in page
+
+    def test_it_says_why_they_are_still_listed(self, tmp_path: Path) -> None:
+        # Otherwise a vouched-for sheet on a list headed "does not look right"
+        # reads as an unfixed problem.
+        page = write_report(
+            "1.20a", self._result(withheld=0), tmp_path / "grids.md"
+        ).read_text(encoding="utf-8")
+        assert "An entry that has gone stale" in page
+
+    def test_the_worklist_wording_comes_back_when_something_is_withheld(
+        self, tmp_path: Path
+    ) -> None:
+        page = write_report(
+            "1.20a", self._result(withheld=3), tmp_path / "grids.md"
+        ).read_text(encoding="utf-8")
+        assert "**3 of these are not written.**" in page
+        assert "grid_check" in page
+
+    def test_the_printed_summary_stops_warning_about_it_too(self) -> None:
+        assert "not written" not in self._result(withheld=0).render()
+        assert "not written" in self._result(withheld=3).render()
