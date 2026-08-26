@@ -133,6 +133,20 @@ DisplayText = Annotated[str, BeforeValidator(_despace)]
 #: A short category label, title-cased. For labels, never for prose.
 TitleText = Annotated[str, BeforeValidator(_titlecase)]
 
+#: The name the game itself shows for a row whose key is an internal id, filled
+#: in by the repository from ``scripts.MonsterDefinitions`` or
+#: ``scripts.ItemDefinitions*`` (decision 109). Spaced, like every other name the
+#: wiki publishes -- the two repositories that already resolved theirs store it
+#: that way, and a second convention would make the same name compare unequal
+#: depending on which repository it came from.
+#:
+#: ``None``, never the id, where the game ships no name for it: those rows are
+#: the interesting ones, and repeating the id back would hide a visible gap
+#: behind something that reads like an answer. Which namespace a repository asks
+#: is stated on the repository -- see :mod:`repos.names` for why guessing is not
+#: an option.
+ShippedName = DisplayText | None
+
 #: A number the game may have written as a string.
 Numeric = Annotated[
     float, BeforeValidator(_numeric), PlainSerializer(_plain_number, return_type=float)

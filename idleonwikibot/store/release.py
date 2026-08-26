@@ -36,7 +36,7 @@ from idleonwikibot import paths
 ROOT = paths.REPO_ROOT
 
 #: Where the unreleased fragments wait.
-CHANGES = ROOT / "changes"
+CHANGES = paths.CHANGES_ROOT
 
 #: The release history. Written here and nowhere else.
 RELEASES = ROOT / "RELEASES.md"

@@ -33,6 +33,7 @@ from typing import Any, get_type_hints
 
 from idleonwikibot.extract.errors import SectionNotFound
 from idleonwikibot.models.base import Model
+from idleonwikibot.repos.names import NameSource, ShippedNames
 from idleonwikibot.repos.overrides import is_placeholder
 from idleonwikibot.repos.version import Version
 
@@ -69,6 +70,17 @@ class Repository[T: Model](ABC):
     #: 3.0 decided this by whether a repository happened to have filled its list as
     #: well as its dictionary; here it is stated per repository.
     ts_keyed: typing.ClassVar[bool] = False
+
+    #: Which of the game's two id namespaces this repository's keys live in, for
+    #: repositories whose key is an internal id the game elsewhere gives a display
+    #: name to (decision 109). Setting it fills in the model's ``display_name``
+    #: field as each row is recorded.
+    #:
+    #: Stated rather than guessed, because 52 ids are in *both* namespaces and
+    #: mean different things in each -- see :mod:`repos.names`. Leave it unset for
+    #: a repository whose key is not an internal id, and for the two that already
+    #: resolve their own names.
+    names_from: typing.ClassVar[NameSource | None] = None
 
     def __init__(self, version: Version) -> None:
         self.version = version
@@ -146,6 +158,7 @@ class Repository[T: Model](ABC):
         them serves nothing, and several rows sharing the name ``FILLER`` would
         collide with each other.
         """
+        self._resolve_name(key, value)
         # Both of the skip cases below still append: the ordered view has to hold
         # every row the game shipped, or indexes into it stop lining up.
         if self.is_placeholder(key, value):
@@ -164,6 +177,42 @@ class Repository[T: Model](ABC):
     def append(self, value: T) -> None:
         """Record a model that has no meaningful key."""
         self._items.append(value)
+
+    def append_named(self, key: str, value: T) -> None:
+        """Record an ordered-only model that still has an id worth naming.
+
+        `MapDataRepo` is the case: an enemy appearing on a second map is a real
+        row with a real monster id, but it must not take the key the first one
+        holds. Without this it would be the same monster, named in the keyed
+        export and unnamed in the ordered one.
+        """
+        self._resolve_name(key, value)
+        self._items.append(value)
+
+    def _resolve_name(self, key: str, value: T) -> None:
+        """Fill in ``display_name`` from the game's own tables, if opted in.
+
+        Done here rather than at each construction site so that one resolver
+        serves every repository and no row can be missed by an edit that forgets
+        it -- and done *before* the placeholder and duplicate branches in
+        :meth:`add`, because those rows still reach the ordered export.
+
+        Raises:
+            TypeError: If a repository names a source but its model has nowhere
+                to put the answer. Silently resolving into nothing would leave
+                the export exactly as it was and report success.
+        """
+        if self.names_from is None:
+            return
+        if "display_name" not in type(value).model_fields:
+            raise TypeError(
+                f"{type(self).__name__} sets names_from={self.names_from.value!r}, "
+                f"but {type(value).__name__} has no `display_name` field to hold "
+                f"the resolved name."
+            )
+        value.display_name = ShippedNames.for_version(self.version).get(  # type: ignore[attr-defined]
+            self.names_from, key
+        )
 
     def is_placeholder(self, key: str, value: T) -> bool:
         """Whether this entry is padding rather than content.
@@ -281,7 +330,14 @@ class Repository[T: Model](ABC):
 
 
 # Class-level annotations that are configuration, not dependencies.
-_NOT_DEPENDENCIES = {"sections", "section_prefix", "category", "ts_keyed", "version"}
+_NOT_DEPENDENCIES = {
+    "sections",
+    "section_prefix",
+    "category",
+    "ts_keyed",
+    "names_from",
+    "version",
+}
 
 
 def _natural_key(name: str) -> tuple[object, ...]:

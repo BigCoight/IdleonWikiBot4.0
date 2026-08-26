@@ -18,7 +18,7 @@ from idleonwikibot.cli.common import add_archive_root, add_common, add_exported_
 from idleonwikibot.extract.source import GameNotFound
 from idleonwikibot.store.archive import Archive, LabelConflict
 from idleonwikibot.store.capture import CaptureError
-from idleonwikibot.store.update import CHANGELOG_ROOT, run_update
+from idleonwikibot.store.update import run_update
 
 
 def add_parser(subcommands: argparse._SubParsersAction[argparse.ArgumentParser]) -> None:
@@ -59,8 +59,9 @@ def add_parser(subcommands: argparse._SubParsersAction[argparse.ArgumentParser])
         action="store_true",
         help="Exit non-zero when the patch changed something worth looking at.",
     )
+    # No --changelog-root: the page is written beside that build's other
+    # exported output, so --exported-root already says where it goes.
     add_exported_root(update)
-    update.add_argument("--changelog-root", type=Path, default=CHANGELOG_ROOT)
     add_archive_root(update)
     add_common(update)
     update.set_defaults(handler=run)
@@ -77,7 +78,6 @@ def run(args: argparse.Namespace) -> int:
             bundle=args.bundle,
             game_dir=args.game_dir,
             pak_path=args.pak,
-            changelog_root=args.changelog_root,
             force=args.force,
             progress=lambda step: print(f"  {step} ...", flush=True),
         )

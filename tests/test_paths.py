@@ -10,7 +10,14 @@ why it is asserted rather than looked at.
 
 from __future__ import annotations
 
+from pathlib import Path
+from types import SimpleNamespace
+from typing import cast
+
+import pytest
+
 from idleonwikibot import paths
+from idleonwikibot.cli import build_parser
 
 
 def test_the_package_root_is_the_package() -> None:
@@ -29,9 +36,61 @@ def test_the_repository_root_is_one_level_above_the_package() -> None:
 def test_the_committed_directories_are_where_they_are_said_to_be() -> None:
     assert (paths.OVERRIDES_DIR / "versions.toml").is_file()
     assert paths.DOCS_ROOT.is_dir()
-    assert paths.CHANGELOG_ROOT.is_dir()
     assert paths.CHANGES_ROOT.is_dir()
     assert (paths.TEMPLATES_ROOT / "app" / "base.html").is_file()
+
+
+def test_the_overrides_are_inside_the_package() -> None:
+    # Decision 115. Being hand-edited was the argument for the root, and it loses
+    # to these being data the package needs in order to run -- like `templates/`,
+    # which the test below pins for the same reason. Asserting existence alone
+    # would not have caught the move: the files exist either way.
+    assert paths.OVERRIDES_DIR.parent == paths.PACKAGE_ROOT
+
+
+def test_the_release_fragments_live_with_the_task_material() -> None:
+    # It moved out of the root with the changelog, and to the opposite place,
+    # because they are opposite things: `update` writes a changelog page, so that
+    # is output; a task worker writes a release fragment, so that is task
+    # material. Asserting existence alone would not have caught either move.
+    assert paths.CHANGES_ROOT.parent == paths.REPO_ROOT / ".claude"
+
+
+def test_the_changelog_page_is_written_beside_that_builds_other_output(
+    tmp_path: Path,
+) -> None:
+    """The maintainer's call, amending decision 115.
+
+    The patch notes are output like everything else ``update`` writes, so they
+    are neither committed nor given a directory of their own; each page sits with
+    the ``repo/``, ``list/``, ``ts/`` and ``logic/`` of the same build.
+
+    Taking the export root rather than a changelog root is what makes that true
+    by construction -- with two roots the page can be written somewhere the
+    export is not, and a report nobody finds is decision 28 undone quietly.
+    """
+    from idleonwikibot.store.report import Changelog, write_markdown
+
+    # A stand-in rather than a real Changelog: `write_markdown` reads the new
+    # label and calls `markdown()`, and building a real one needs two archive
+    # entries, which would make this a test of the archive instead.
+    class _Page:
+        new = SimpleNamespace(label="1.21")
+
+        def markdown(self) -> str:
+            return "# 1.21\n"
+
+    page = write_markdown(cast(Changelog, _Page()), tmp_path)
+    assert page == tmp_path / "1.21" / "changelog.md"
+    assert page.read_text(encoding="utf-8")
+
+
+def test_update_has_no_changelog_root_of_its_own() -> None:
+    # The second half of the same point: one root, so the two cannot disagree.
+    with pytest.raises(SystemExit):
+        build_parser().parse_args(
+            ["update", "--label", "1.21", "--changelog-root", "somewhere"]
+        )
 
 
 def test_templates_are_inside_the_package_and_not_beside_it() -> None:
@@ -57,8 +116,7 @@ def test_the_archive_is_not_under_generated() -> None:
 
 
 def test_the_defaults_the_cli_hands_out_are_these_roots() -> None:
-    from idleonwikibot.cli import build_parser
-
     args = build_parser().parse_args(["export", "--version", "1.19"])
     assert args.sections_root == paths.SECTIONS_ROOT
     assert args.exported_root == paths.EXPORTED_ROOT
+

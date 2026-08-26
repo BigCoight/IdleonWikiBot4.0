@@ -6,6 +6,7 @@ from idleonwikibot.models.enemy.map_data import MapData
 from idleonwikibot.repos.base import Repository
 from idleonwikibot.repos.misc.map_name_repo import MapNameRepo
 from idleonwikibot.repos.misc.map_portals_repo import MapPortalsRepo
+from idleonwikibot.repos.names import NameSource
 from idleonwikibot.repos.overrides import maps_per_world, worlds
 
 
@@ -25,6 +26,7 @@ class MapDataRepo(Repository[MapData]):
 
     sections = ("MapAFKtarget",)
     category = "Enemies"
+    names_from = NameSource.MONSTER
 
     maps: MapNameRepo
     portals: MapPortalsRepo
@@ -49,7 +51,11 @@ class MapDataRepo(Repository[MapData]):
                 portal_requirements=portals.portal_requirements if portals else [],
             )
             if enemy in seen:
-                self.append(entry)
+                # A monster on a second map. Ordered-only, so it does not take
+                # the key the first one holds, but it is the same monster and
+                # gets the same name -- otherwise the ordered export would show
+                # it unnamed while the keyed one shows it named.
+                self.append_named(enemy, entry)
                 continue
             seen.add(enemy)
             self.add(enemy, entry)

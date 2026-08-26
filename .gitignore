@@ -21,6 +21,12 @@ codefiles/
 # `cache/` is deliberately here rather than inside `archive/`: putting
 # regenerable bytes into the one directory with no second copy is what decision
 # 50 avoided.
+#
+# The game's patch notes are in here too, as `exported/<version>/changelog.md`,
+# beside the rest of what `update` wrote for that build. They were committed and
+# at the root until decision 115; the maintainer's call is that they are output
+# like everything else here, and the comparison can be run again from the
+# archive whenever a page is wanted back.
 generated/
 
 # The version archive is local (decision 50), and it stays a sibling of
@@ -34,12 +40,6 @@ generated/
 # anything. Back it up somewhere off this machine, because git is no longer
 # doing it.
 archive/
-
-# `docs/changelog/` is deliberately absent from this file. It is written by
-# `update` and it is committed: the comparison can always be run again from
-# the archive, but a report that only ever reaches the scrollback accumulates
-# nothing, and with the archive local these pages are the only part of a
-# patch's record that git holds.
 
 # Machine-local permissions, not a project setting.
 .claude/settings.local.json

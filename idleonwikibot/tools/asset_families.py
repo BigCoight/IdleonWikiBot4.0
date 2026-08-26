@@ -37,6 +37,7 @@ from idleonwikibot.extract.locate import Definition, find_definitions, parse
 from idleonwikibot.extract.manifest import read_manifest
 from idleonwikibot.extract.source import load_bundle
 from idleonwikibot.logic.dispatch import branches_of
+from idleonwikibot.models.misc.asset import split_family
 from idleonwikibot.repos.base import Loader, Repository
 from idleonwikibot.repos.overrides import asset_families
 from idleonwikibot.repos.registry import all_repositories
@@ -46,9 +47,6 @@ ROOT = paths.REPO_ROOT
 
 #: Families smaller than this are sprite variants of a single actor, not tables.
 MIN_MEMBERS = 8
-
-#: ``Ccards27`` -> ``Ccards`` + 27.
-NUMBERED = re.compile(r"^(.*?)(\d+)$")
 
 #: What the compiler renamed a function to. Not a name worth reporting -- the
 #: same rule the index atlas uses, for the same reason.
@@ -115,17 +113,51 @@ class Family:
         return low if low in (0, 1) else None
 
 
+def already_named(version: Version) -> dict[str, int]:
+    """Family prefixes every one of whose files another route already names.
+
+    A binding says which table a family's trailing number counts through. Where
+    the filename *is* an item's internal name, `AssetRepo` has already answered
+    that from the game's own data, and a family binding could only restate it or
+    override it with something worse.
+
+    Measured on 1.20a before this existed: **ten of the round's twenty slots**
+    were families at 100% named -- `EquipmentKeychain`, `InvStorage`, `CardsZ`,
+    `NPCtoken` and six more -- so half a sitting's review was work already done.
+    That is the same waste decision 24 guards against from the other side: not a
+    wrong answer, but a slot spent where there was no question.
+
+    Asked of `AssetRepo` rather than recomputed from the item table. The rule for
+    what counts as named lives there, with the resource and scene routes beside
+    it, and a second implementation of it here could disagree with the first.
+
+    Returns:
+        Prefix to member count, for families that are fully named. A partly named
+        family is deliberately absent: `StampB` at 57 of 58 still has a question.
+    """
+    from idleonwikibot.repos.misc.asset_repo import AssetRepo
+
+    total: Counter[str] = Counter()
+    named: Counter[str] = Counter()
+    for _key, asset in Loader.for_version(version).get(AssetRepo).items():
+        if not asset.family:
+            continue
+        total[asset.family] += 1
+        if asset.display_name:
+            named[asset.family] += 1
+    return {p: n for p, n in total.items() if named[p] == n}
+
+
 def families(assets: list[Any], folder: str) -> dict[str, Family]:
     """Group one folder's asset names into prefix families."""
     found: dict[str, Family] = {}
     for asset in assets:
         if asset.folder != folder:
             continue
-        match = NUMBERED.match(asset.name)
-        if match is None or not match.group(1):
+        prefix, index = split_family(asset.name)
+        if prefix is None or index is None:
             continue
-        prefix = match.group(1)
-        found.setdefault(prefix, Family(prefix)).indexes.add(int(match.group(2)))
+        found.setdefault(prefix, Family(prefix)).indexes.add(index)
     return {p: f for p, f in found.items() if f.members >= MIN_MEMBERS}
 
 
@@ -309,15 +341,28 @@ def main() -> None:
     print(f"families of {MIN_MEMBERS}+: {len(found)}")
 
     find_sites(data, found)
-    match_repositories(found, Version(args.version, strict=False))
 
+    version = Version(args.version, strict=False)
+    match_repositories(found, version)
+
+    # A family every file of which is already named needs no binding, and a
+    # proposal for one spends a review slot on a question nobody has. Narrowed
+    # to the families this run actually gathered: `AssetRepo` groups every
+    # folder and every size, so counting its 258 against a document that only
+    # covers 353 would report an exclusion most of which was never in scope.
+    settled = {p: n for p, n in already_named(version).items() if p in found}
     confirmed = set(asset_families())
-    left = write_report(found, confirmed, ROOT / "docs/asset-families.md")
+    left = write_report(
+        found, confirmed, paths.DOCS_ROOT / "asset-families.md", settled
+    )
 
     ready = [
         f
         for f in found.values()
-        if f.prefix not in confirmed and f.by_section and f.offset is not None
+        if f.prefix not in confirmed
+        and f.prefix not in settled
+        and f.by_section
+        and f.offset is not None
     ]
     if ready:
         print()
@@ -339,6 +384,7 @@ def main() -> None:
     with_code = sum(1 for f in found.values() if f.sites)
     print(f"  built by name in the bundle : {with_code}")
     print(f"  already confirmed           : {len(confirmed)}")
+    print(f"  already named another way   : {len(settled)}")
     print(f"  left to identify            : {left}  -> docs/asset-families.md")
 
 

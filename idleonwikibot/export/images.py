@@ -27,6 +27,31 @@ deduplicate and does not survive a rename. This module is the second one.
 Mirroring the pak path was the obvious alternative and buys nothing: 16,477 of
 17,440 images live in ``assets/data``, so it is one flat directory either way.
 
+**Where a file goes** (the maintainer, 2026-08-26): into a directory named for
+its family, so ``UISkillIcon0.png`` through ``UISkillIcon689.png`` are one
+folder rather than 690 files loose among 17,000 others -- and inside a group
+above that where one applies, so ``aBrewBar`` and ``aBrewBox`` sit together
+under ``aBrew/``. :mod:`export.image_groups` works out which; a family with no
+group keeps its directory at the top level.
+
+A family of *one* is not a family, and 2,377 of the 3,284 are exactly that, so
+the threshold is two -- 907 directories holding 13,118 images. That is
+deliberately not :data:`tools.asset_families.MIN_MEMBERS`, which is 8: that
+number answers "is this family a rendered table worth binding?", and this one
+answers "is this a useful folder?". Reusing it would be a false economy, and it
+would leave 6,441 images -- 37% -- still in one flat directory.
+
+Everything else goes to :data:`LOOSE`. The leading underscore is this project's
+existing mark for a name that is not one of the game's own, and it keeps
+``images/`` to directories rather than mixing 4,322 loose files among 907
+folders.
+
+**Filenames are unchanged**, and uniqueness stays global rather than becoming
+per-directory. Scoping it per directory would drop most of the 1,566
+disambiguating suffixes and read better -- but the same picture would then be
+named differently depending on where the threshold happened to put it, and a
+file's name should not depend on how many siblings it has.
+
 This module imports :mod:`extract.pak`, which crosses a stage boundary the other
 way round from usual. It is deliberate and it is narrow: the pictures exist only
 inside ``default.pak``, no intermediate JSON carries them, and the alternative --
@@ -43,18 +68,41 @@ from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Any
 
+from idleonwikibot.export.image_groups import group_families
 from idleonwikibot.extract.errors import ExtractionError
 from idleonwikibot.extract.images import NotAnImage, png_dimensions, unpack
 from idleonwikibot.extract.manifest import Asset
 from idleonwikibot.extract.pak import Pak
+from idleonwikibot.models.misc.asset import split_family
 
 #: Where the exported images go, under ``exported/<version>/``. Gitignored with
 #: the rest of that tree.
 IMAGES_DIR = "images"
 
+#: Images with no family, and families too small to be worth a directory.
+#: Underscored like ``_assets.json``: not one of the game's own names.
+LOOSE = "_loose"
+
+#: How many members a family needs before it gets its own directory. Two: a
+#: family of one is not a family. See the module docstring for why this is not
+#: the family tool's 8.
+MIN_FOR_DIRECTORY = 2
+
 #: The one kind exported. Sounds and music are 51 MB between them and nothing
 #: looks at a ``.mp3`` to see what changed.
 IMAGE_KIND = "IMAGE"
+
+#: The suffix on the game's second, 1x-scale copy of a picture it already ships.
+#: 2,244 images carry it. The maintainer, 2026-08-26: *"we can ignore the 1x, we
+#: only care about the standard"* -- so they are left out of the export, which is
+#: for looking at.
+#:
+#: They stay in the **catalogue**, and that difference is the point. `_assets.json`
+#: and `AssetRepo` are the complete inventory of what the game ships, and the
+#: asset diff reads them to say what a patch redrew; dropping a file there would
+#: make a redrawn 1x copy invisible. Dropping it *here* only means nobody has to
+#: scroll past a second copy of every picture.
+SCALE_SUFFIX = "_x1"
 
 #: Characters Windows will not put in a filename, plus the control range.
 #: Measured on 1.20: exactly one display name contains any of these, and it is
@@ -82,6 +130,16 @@ class ImageExport:
     written: int = 0
     #: Assets whose name had to carry the internal name to stay unique.
     disambiguated: int = 0
+    #: Family directories written, not counting :data:`LOOSE`.
+    directories: int = 0
+    #: Images that went to :data:`LOOSE` -- no family, or a family of one.
+    loose: int = 0
+    #: Group directories -- the folder above a family, where one applies.
+    groups: int = 0
+    #: 1x-scale copies left out on purpose. Counted, not silent: an image absent
+    #: from the export with no number beside it reads as one the game does not
+    #: ship.
+    scale_copies: int = 0
     #: ``id -> why``, for anything that could not be written. Never silent: an
     #: image missing from the export with no reason given is indistinguishable
     #: from one the game does not ship.
@@ -91,6 +149,10 @@ class ImageExport:
         lines = [f"images -> {self.root}"]
         lines.append(f"  written        : {self.written:,}")
         lines.append(f"  disambiguated  : {self.disambiguated:,}")
+        lines.append(f"  directories    : {self.directories:,}")
+        lines.append(f"  groups         : {self.groups:,}")
+        lines.append(f"  loose          : {self.loose:,} -> {LOOSE}/")
+        lines.append(f"  1x copies left : {self.scale_copies:,}")
         lines.append(f"  skipped        : {len(self.skipped):,}")
         for identifier, reason in list(self.skipped.items())[:10]:
             lines.append(f"    {identifier}: {reason}")
@@ -138,6 +200,7 @@ def export_images(
     names: dict[str, str],
     source: Source,
     destination: Path,
+    categories: dict[str, str] | None = None,
 ) -> ImageExport:
     """Write every image out under the name a person would call it.
 
@@ -146,6 +209,11 @@ def export_images(
         names: ``asset path -> display name``, from ``AssetRepo``.
         source: Where the picture bytes come from.
         destination: The version's ``exported/<v>/`` root; images go beneath it.
+        categories: ``asset path -> repository category``, from
+            ``VersionEntry.asset_categories``. Where a repository accounts for a
+            picture, that is the folder it goes in; the rest fall back to the
+            family clustering. Optional so a test can exercise the naming
+            without building an archive.
 
     Every file written is checked by **decoding its dimensions**, not by looking
     at its first eight bytes. The bug this replaces produced 16,232 files whose
@@ -156,8 +224,12 @@ def export_images(
     root.mkdir(parents=True, exist_ok=True)
     result = ImageExport(root=root)
 
-    images = [row for row in assets if row.get("kind") == IMAGE_KIND]
+    every_image = [row for row in assets if row.get("kind") == IMAGE_KIND]
+    images = [row for row in every_image if not _is_scale_copy(str(row["id"]))]
+    result.scale_copies = len(every_image) - len(images)
     filenames = _filenames(images, names)
+    folders = _folders(images, categories or {})
+    made: set[Path] = set()
     for row in images:
         identifier = str(row["id"])
         filename = filenames[identifier]
@@ -173,9 +245,77 @@ def export_images(
         except NotAnImage as error:
             result.skipped[identifier] = str(error)
             continue
-        (root / f"{filename}{Path(identifier).suffix}").write_bytes(picture)
+        folder = folders[identifier]
+        if folder == Path(LOOSE):
+            result.loose += 1
+        # Created here rather than up front, so a family whose every picture is
+        # unreadable leaves no empty directory claiming it was exported.
+        if folder not in made:
+            (root / folder).mkdir(parents=True, exist_ok=True)
+            made.add(folder)
+        target = root / folder / f"{filename}{Path(identifier).suffix}"
+        target.write_bytes(picture)
         result.written += 1
+    result.directories = len(made - {Path(LOOSE)})
+    result.groups = len({f.parent for f in made if f.parent != Path()})
     return result
+
+
+def _folders(
+    images: list[dict[str, Any]], categories: dict[str, str]
+) -> dict[str, Path]:
+    """Which directory each image belongs in.
+
+    Raises:
+        ValueError: If two families want the same directory after sanitising.
+            The families come from filenames the filesystem already holds, so
+            this cannot happen from the data -- and putting one family's
+            pictures in another's folder is not something to discover from a
+            wrong picture on a wiki.
+    """
+    family_of = {
+        str(row["id"]): split_family(_stem(str(row["id"])))[0] for row in images
+    }
+    sizes = Counter(f for f in family_of.values() if f is not None)
+    directoried = {
+        family
+        for family in sizes
+        if sizes[family] >= MIN_FOR_DIRECTORY and _clean(family)
+    }
+    groups = group_families(directoried)
+
+    def folder_for(identifier: str, family: str | None) -> Path:
+        # The repository that accounts for the picture wins: `Copper.png` is an
+        # item's icon whatever its filename happens to cluster with. Only where
+        # nothing accounts for it -- 76% of them -- does the family's own
+        # clustered group decide.
+        above = _path(categories.get(identifier)) or _path(groups.get(family or ""))
+        # A family whose whole name sanitises away has no directory to be in.
+        if family is None or family not in directoried:
+            # An item with no family still belongs with the items, not adrift.
+            return above or Path(LOOSE)
+        here = Path(_clean(family))
+        return above / here if above else here
+
+    folders = {
+        identifier: folder_for(identifier, family)
+        for identifier, family in family_of.items()
+    }
+    # Only families that got a leaf directory of their own are checked. Two
+    # families sharing a *category* folder is ordinary and expected -- `Item/`
+    # holds hundreds of them -- so the guard is about two leaves sanitising onto
+    # one path, which would put one family's pictures among another's.
+    claimed: dict[str, str] = {}
+    for identifier, folder in folders.items():
+        family = family_of[identifier]
+        if family is None or family not in directoried:
+            continue
+        if claimed.setdefault(_key(str(folder)), family) != family:
+            raise ValueError(
+                f"Families {claimed[_key(str(folder))]!r} and {family!r} both "
+                f"want the directory {folder.as_posix()!r}."
+            )
+    return folders
 
 
 def _filenames(
@@ -226,6 +366,24 @@ def _filenames(
             f"to be unique and evidently is not."
         )
     return resolved
+
+
+def _path(name: str | None) -> Path | None:
+    """A category or group as a directory, or ``None`` if there is none.
+
+    A category may be nested -- ``Worlds/3`` is two levels -- so each part is
+    sanitised on its own rather than the slash being scrubbed into an
+    underscore, which would make one directory called ``Worlds_3``.
+    """
+    if not name:
+        return None
+    parts = [cleaned for part in name.split("/") if (cleaned := _clean(part))]
+    return Path(*parts) if parts else None
+
+
+def _is_scale_copy(identifier: str) -> bool:
+    """Whether this is the game's 1x copy of a picture it also ships full size."""
+    return _stem(identifier).endswith(SCALE_SUFFIX)
 
 
 def _key(name: str) -> str:
