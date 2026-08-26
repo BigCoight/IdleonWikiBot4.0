@@ -1,123 +1,62 @@
 # Task 19 — Output a human can read
 
-**Status: ready.** Three phases, one idea: everything this project emits is
-currently shaped for the machine that wrote it. Phase 1 is small and independent;
-phases 2 and 3 share a renderer and should land together.
+**Status: done, 2026-08-26.** Three phases, one idea: everything this project
+emits was shaped for the machine that wrote it. Decisions 143-150.
 
 ## Phase 1 — the 80 unnamed columns go to the developer
 
-Measured on 1.20a at 4.6.3, unchanged by Task 18's naming work: **23
-repositories carry 80 placeholder field names** — `x0`, `x1`, … `x12`. Nobody
-here knows what those columns hold; the developer does.
+**Done.** Measured on 1.20a: **80 placeholder fields across 23 repositories, on
+74 distinct columns of 21 sections** — `Owlz` is read by `Feather` and by
+`OwlUpgrade` twice over, on the same three columns, so asked per field it is the
+same question three times.
 
-| | Fields |
-| --- | ---: |
-| `TitanRepo`, `CoralReefUpgradeRepo` | 12 each |
-| `SigilRepo` | 6 |
-| `CompanionRepo` | 5 |
-| `FeatherRepo`, `GamingUpgradeRepo`, `ResearchGridBonusRepo` | 4 each |
-| 16 more | 1–3 each |
+Asked per column of a section, with sample values, in
+`docs/questions-for-the-developer.md`; the repository and field behind each in
+`docs/questions-internal.md`. `check_vocabulary` passes on the rendered text and
+is pinned by a test (decision 143).
 
-Sweep the models rather than trusting that table — it is one probe on one build.
-
-### Name the table the way the developer would, not the way we do
-
-The maintainer asked for the repository name. **It cannot go in that document,
-and this is not a style preference:** `tools/questions.py` carries `[A-Z]\w*Repo`
-in its forbidden list, and `check_vocabulary` **raises rather than writes** a
-document containing one. Decision 67 settled that the file must be answerable by
-someone who has never heard of this project.
-
-**The game's own word is better anyway.** Every repository declares its sections
-— `CardRepo` reads `CardStuff`, `ArcadeBonusRepo` reads `ArcadeShopInfo` — so the
-question becomes *"in CardStuff, what are columns 4 and 5?"*, which the developer
-answers with no translation step. Use the section name and the column position.
-
-The repository name goes in `docs/questions-internal.md`, which exists for
-exactly this and already shares the analysis pass.
-
-**Show the values.** A column holding `5, 12, 3` and one holding `"+{% Damage"`
-are different questions. Include a sample from a few rows, the way the
-ragged-index section already does.
+Every placeholder field now declares its column, and the sweep raises rather
+than skipping one that does not. `BigFishBonusRepo` declares
+`row_path = (18, ",")` instead, because its rows are inside `Spelunky[18]` and
+"`Spelunky` column 2" would name a column that section has not got (144).
 
 ## Phase 2 — the changelog reads like the wiki's
 
-The maintainer's reference is `idleon.wiki/wiki/Changelog/1.19/Items`: **tables,
-indents, and a row per thing changed** rather than a wall of field diffs.
+**Done.** A page per repository and per logic function, including the ones that
+arrived or vanished whole. `changelog.md` is the index;
+`changelog/data/<Repo>.md` and `changelog/logic/<Function>.md` are the pages;
+the app serves the same at `/changelog/<kind>/<slug>` (145, 146).
 
-3.0 did this with a per-model declaration, and it is worth reading before
-designing: `IdleonWikiBot3.0-master/definitions/master/IdleonModel.py` gives every
-model `intToWiki()` (which fields render, and under what wiki name), `writeWiki()`,
-`sortKey()` (how a changelog orders them) and `compareKey()` (what identifies a
-row across builds). The changelog was readable because each model said how to
-render *itself*.
+`intToWiki`'s naming and ordering came across as *derived by default, declared
+by exception* — `Meta.labels` and `Meta.hide`, both empty on every model today.
+Its **filtering** did not: `hide` leaves a field out of the table and the row
+still says how many. `writeWiki` did not either; a page is structure and three
+renderers read it.
 
-4.0 has none of that: `diff/data.py` compares generically and prints field paths.
-So the shape of the work is a rendering declaration on the models, and a renderer
-that groups by repository, sorts by the model's own key, and indents changed
-fields under the row they belong to.
+Found on the way: a row could report itself changed with nothing under it, 18,311
+times in one pair. Fixed and counted (147).
 
-**Do not put wiki markup in the model.** 3.0's `writeWiki` returned `|key=value`
-strings, which welds the model to one output format. Declare *what* renders and
-let a renderer decide *how* — the app's HTML changelog and the markdown page
-both need this, and only one of them wants pipes.
+## Phase 3 — the logic diff says what changed
 
-Ask before inventing a second declaration if `intToWiki`'s job is already covered
-by something 4.0 has.
+**Done.** A fragment is parsed whole and read as a sentence with its maths
+underneath; one unaccounted token means no reading and the raw form stays.
+**32 of 67 term changes read as prose** on 1.19 → 1.20, and both counts are
+printed (148). Calls keep the bundle's own name; only provable arithmetic shapes
+are named (149).
 
-## Phase 3 — the logic diff says what changed, not how the text differs
+The compiler-temporary edits are gone at the source rather than presented
+differently: the term matcher now masks minified names the way the rule-level
+comparison already did — 75 term edits become 67, and the eight that go are
+exactly the renames (150).
 
-Today:
+## What this task did not do
 
-```
-CHANGED rules (37)
-    ArbitraryCode.CrystalSpawn
-        added    + (Companions(171 = Armadillo) + CardBonus(14 = + { % Crystal Mob Spawn Chance))
-        removed  * (1 + CardBonus(14 = + { % Crystal Mob Spawn Chance) / 100)
-```
-
-Wanted:
-
-```
-    ArbitraryCode.CrystalSpawn
-        Added    Companion 171 (Armadillo) as an additive bonus
-        Removed  Card bonus 14 (Crystal Mob Spawn Chance), which was multiplicative
-```
-
-Three things have to be read out of the fragment, and each is already present in
-it: the **leading operator** (`+` additive, `*` multiplicative), the **reference**
-(`Companions(171 = …)`, `CardBonus(14 = …)`), and the **annotation** the
-annotator already resolved. The renderer is turning structure it already has into
-a sentence — it is not re-parsing the game.
-
-**Where it cannot, it must say so rather than guess.** A fragment that is not a
-single recognisable term keeps today's raw form, and the count of those is
-reported. A prose line that quietly drops half an expression is worse than the
-expression.
-
-Effects with `{` in them (`+ { % Crystal Mob Spawn Chance`) are the game's own
-placeholder syntax. Tidy the presentation; do not reword the game's text.
-
-## Verification
-
-- Phase 1: every placeholder column appears as a question naming its **section**
-  and column with sample values, and `check_vocabulary` passes on the rendered
-  public text — that check is the acceptance criterion, not a formality.
-- Phase 2: a real 1.19 → 1.20a changelog, read end to end, is followable without
-  knowing the field names. Both the markdown page and the app's view use the one
-  declaration.
-- Phase 3: the `CrystalSpawn` example above renders as prose; fragments that
-  cannot be read are counted and shown raw.
-- Tests, ruff, mypy clean.
-
-## Do not
-
-- Put wiki markup, or any output format, inside a model.
-- Reword the game's own effect text.
-- Let a prose line assert more than the fragment supports.
-
-## If you need more
-
-`context/state/logic.md` for what the annotator resolves; decisions 28 and 40 for
-what a report is for; `IdleonWikiBot3.0-master/definitions/master/IdleonModel.py`
-for the mechanism that made 3.0's changelogs readable.
+- **`format_version` is 0 on both the 1.20 and 1.20a captures** although one
+  holds 68 repositories and the other 78, so `format_warning()` never fires on
+  that pair. Decision 96's mechanism is right; the number is stale. A `store`
+  follow-up, not a changelog one.
+- **`PostOffUpgradeInfo`'s six unnamed columns are not asked about.** They are
+  one slot of a group repeating three times along a row, which the single
+  `row_path` mechanism cannot address. Counted in the internal notes.
+- The 35 unread fragments are broken slices of restructured rules. Reading them
+  needs the rewriter's parse tree, not a better renderer.

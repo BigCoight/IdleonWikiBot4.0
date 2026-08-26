@@ -105,3 +105,28 @@ Two items left this list on 2026-08-25 and are not coming back:
 - **Save-state slots are a dead end**, recorded as a settled limit in
   `docs/architecture.md` rather than as work that might one day close.
 
+
+## Task 19, measured 2026-08-26
+
+- **80 placeholder field names across 23 repositories**, unchanged from the
+  brief's probe, and they collapse to **74 distinct columns of 21 sections**
+  because `Owlz` is read three times over the same three columns. All 74 are in
+  `docs/questions-for-the-developer.md` with sample values;
+  `docs/questions-internal.md` carries the repository and field behind each.
+  Six more sit on models no repository declares (`StampData` 4,
+  `PostOfficeUpgrade` 2) and are counted rather than asked about.
+- **A patch is now a page per repository and per logic function.** 1.19 -> 1.20
+  writes an index plus **33 pages** -- 15 data, 18 logic -- under
+  `generated/exported/1.20/changelog/`, and the app serves the same at
+  `/changelog/<kind>/<slug>`.
+- **`AssetRepo` reported 18,311 rows changed with nothing under them** comparing
+  1.20 against 1.20a. The asset model gained `frames` in Task 18 and an absent
+  field compared equal to a `None` one. Now stated: *"18311 changed (17405 of
+  them only in fields these two captures did not both have)"*.
+- **Both captures say `format 0`, so `format_warning()` never fires on that
+  pair** even though one holds 68 repositories and the other 78. The format
+  version was not bumped when the enemy group and `frames` landed. Not this
+  task's to fix -- decision 96's mechanism is right and the number is stale.
+- Export unchanged: **78 repositories, 30,389 rows, 29,751 keyed, 20 problems**
+  on 1.20a, and `repo/` is byte-identical to the same capture exported with the
+  pre-task code.

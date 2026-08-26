@@ -69,16 +69,20 @@ def test_the_changelog_page_is_written_beside_that_builds_other_output(
     by construction -- with two roots the page can be written somewhere the
     export is not, and a report nobody finds is decision 28 undone quietly.
     """
+    from idleonwikibot.diff.changelog import PatchPages
     from idleonwikibot.store.report import Changelog, write_markdown
 
     # A stand-in rather than a real Changelog: `write_markdown` reads the new
-    # label and calls `markdown()`, and building a real one needs two archive
-    # entries, which would make this a test of the archive instead.
+    # label, calls `markdown()` and asks for its pages, and building a real one
+    # needs two archive entries, which would make this a test of the archive.
     class _Page:
         new = SimpleNamespace(label="1.21")
 
         def markdown(self) -> str:
-            return "# 1.21\n"
+            return "# 1.21" + chr(10)
+
+        def pages(self) -> PatchPages:
+            return PatchPages(old_version="1.20", new_version="1.21")
 
     page = write_markdown(cast(Changelog, _Page()), tmp_path)
     assert page == tmp_path / "1.21" / "changelog.md"

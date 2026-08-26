@@ -17,6 +17,15 @@ than what is done with it:
     by position, so inserting an entry at the front does not report every later
     slot as changed.
 
+``Meta.labels`` and ``Meta.hide``
+    What a reader should call my fields, and which of them a changelog leaves
+    out. Both are exceptions rather than declarations: a label is only written
+    where the field's own name reads badly, and nothing is hidden unless
+    somebody says so. 3.0's ``intToWiki`` listed every field a model rendered,
+    which meant a field nobody had listed changing was invisible; here the
+    declaration decides naming and order, never whether a change is shown, and
+    what ``hide`` leaves out is counted in the report rather than vanishing.
+
 Together they replace 3.0's ``shouldCompare``, ``compareKey``,
 ``useCompareKeyName`` and the dead ``_overrideDict``. ``shouldCompare`` was
 misnamed: returning ``False`` meant "do not decompose me", not "do not compare me".
@@ -36,7 +45,9 @@ COLUMN_KEY = "column"
 #: ``leaf``      never decompose me; render as one value in diffs and JSON
 #: ``match_on``  in a list, match entries by this field rather than by position
 #: ``width``     required row width for positional data; inferred if omitted
-META_KEYS = frozenset({"leaf", "match_on", "width"})
+#: ``labels``    ``{field: "Name a reader knows it by"}``, for the changelog
+#: ``hide``      fields a changelog leaves out, and says it has left out
+META_KEYS = frozenset({"leaf", "match_on", "width", "labels", "hide"})
 
 
 def column(index: int, **kwargs: Any) -> Any:

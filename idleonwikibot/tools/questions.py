@@ -1,6 +1,6 @@
 """Generate the list of questions about Legends of Idleon's own data.
 
-Two kinds of question, both about things nothing in the shipped data can name:
+Three kinds of question, all about things nothing in the shipped data can name:
 
 * **Numbered save slots** -- the deciphered logic reads ``save.<Container>[<N>]``
   for 55 containers, and 52 of those are not any table the game ships, so nothing
@@ -10,6 +10,11 @@ Two kinds of question, both about things nothing in the shipped data can name:
   ``overrides/section_indexes.toml`` and ``docs/unknown-indexes.md`` already do
   the finding; this shows the actual row at each one, with its width and its
   already-named neighbours, so the question is answerable at a glance.
+* **Unnamed columns** -- a column of a section that is read but that nothing
+  names, so the field reading it is called ``x1`` rather than something invented.
+  Swept out of the models by :mod:`tools.unnamed_columns`, and asked per column
+  of a section rather than per field of ours: the section name and the column
+  number are the game's own words, and the field name is not.
 
 The output, ``docs/questions-for-the-developer.md``, is for the person who wrote
 the game and has never heard of this project. So it may use the game's own
@@ -52,6 +57,11 @@ from typing import Any
 from idleonwikibot import paths
 from idleonwikibot.logic.rules import RuleRecord, load_rules
 from idleonwikibot.repos.overrides import load, save_verdicts
+from idleonwikibot.tools.unnamed_columns import (
+    SectionColumns,
+    nested_placeholders,
+    unnamed_columns,
+)
 
 #: The checkout, for the documents this tool reads and the two it writes.
 ROOT = paths.REPO_ROOT
@@ -270,12 +280,15 @@ def _row_preview(row: list[Any]) -> str:
 
 
 def render_public(
-    containers: dict[str, SaveContainer], ragged: list[RaggedIndex], version: str
+    containers: dict[str, SaveContainer],
+    ragged: list[RaggedIndex],
+    columns: list[SectionColumns],
+    version: str,
 ) -> str:
     """The document sent to the game's developer.
 
-    Two questions, and one rule that outranks both: it must be readable by
-    someone who has never seen this project. `check_vocabulary` refuses the
+    Three questions, and one rule that outranks all of them: it must be readable
+    by someone who has never seen this project. `check_vocabulary` refuses the
     document rather than shipping one full of words only we use, which is why
     this raises rather than warns.
 
@@ -290,6 +303,7 @@ def render_public(
         *_public_preamble(version),
         *_save_slot_question(open_containers),
         *_ragged_index_question(ragged),
+        *_unnamed_column_question(columns),
     ]
     text = "\n".join(lines)
     bad = check_vocabulary(text)
@@ -398,6 +412,66 @@ def _ragged_bullet(entry: RaggedIndex) -> str:
         )
     return bullet
 
+def _unnamed_column_question(columns: list[SectionColumns]) -> list[str]:
+    """Question 3: columns that are read but that nothing names.
+
+    Grouped by section and, within a section, in column order, so the developer
+    reads one of their own tables at a time rather than a flat list ordered by
+    something of ours. The first row is printed with its positions written out
+    because counting commas in a thirteen-value row is exactly the kind of
+    small friction that turns an answerable question into an unanswered one.
+    """
+    fields = sum(len(one.sites) for section in columns for one in section.columns)
+    total = sum(len(section.columns) for section in columns)
+    lines = [
+        "",
+        "## 3. What do these columns hold?",
+        "",
+        f"**{total}** columns across **{len(columns)}** tables are read without "
+        f"anything naming them, so whatever reads them has to call them by their "
+        f"position. Every other column of these tables is understood; these are "
+        f"the leftovers. Sampled values are the first few rows, exactly as the "
+        f"table holds them.",
+        "",
+    ]
+    if fields != total:
+        lines += [
+            f"({fields} readers, {total} distinct columns -- some of these tables "
+            f"are read in more than one place, and the same column is not a "
+            f"different question for each.)",
+            "",
+        ]
+    for section in columns:
+        lines.extend(_section_block(section))
+    return lines
+
+
+def _section_block(section: SectionColumns) -> list[str]:
+    """One table: its shape, its first row numbered, then a bullet per column."""
+    shape = []
+    if section.rows is not None:
+        shape.append(f"{section.rows} rows")
+    if section.width is not None:
+        shape.append(f"{section.width} values each")
+    heading = f"### {section.table.rstrip(',')}"
+    if shape:
+        heading += f" -- {', '.join(shape)}"
+    lines = [heading, ""]
+    if section.first_row is not None:
+        numbered = "  ".join(
+            f"{index}=`{value}`" for index, value in enumerate(section.first_row)
+        )
+        lines += [f"First row: {numbered}", ""]
+    else:
+        lines += ["The table could not be read to sample it.", ""]
+    for column in section.columns:
+        sample = ", ".join(f"`{value}`" for value in column.sample)
+        where = f"{column.label} {column.column}"
+        lines.append(f"- {where} -- {sample}" if sample else f"- {where}")
+    lines.append("")
+    return lines
+
+
 def port_sections(path: Path) -> dict[str, list[str]]:
     """Section -> the outstanding repository names that read it, from the port tracker."""
     found: dict[str, list[str]] = defaultdict(list)
@@ -409,7 +483,10 @@ def port_sections(path: Path) -> dict[str, list[str]]:
 
 
 def render_internal(
-    containers: dict[str, SaveContainer], ragged: list[RaggedIndex], version: str
+    containers: dict[str, SaveContainer],
+    ragged: list[RaggedIndex],
+    columns: list[SectionColumns],
+    version: str,
 ) -> str:
     """The same two questions, for us rather than for the game's developer.
 
@@ -446,8 +523,55 @@ def render_internal(
         repos = list(by_section.get(entry.section, []))
         note = f" -- unblocks {', '.join(sorted(repos))}" if repos else ""
         lines.append(f"- `{entry.section}[{entry.index}]`{note}")
-    lines.append("")
+    lines.extend(_internal_columns(columns))
     return "\n".join(lines)
+
+
+def _internal_columns(columns: list[SectionColumns]) -> list[str]:
+    """Which repository and field each unnamed column is read by.
+
+    The half the public document cannot carry. A repository name is this
+    project's word and `check_vocabulary` refuses a document that uses one, so
+    the mapping from `x7` back to a column lives here -- computed in the same
+    pass, so the two documents cannot come to describe different columns.
+    """
+    readers = [site for one in columns for column in one.columns for site in column.sites]
+    total = sum(len(one.columns) for one in columns)
+    lines = [
+        "",
+        "## Unnamed columns still open",
+        "",
+        f"**{len(readers)}** placeholder fields across "
+        f"**{len({site.repo for site in readers})}** repositories, on "
+        f"**{total}** distinct columns of **{len(columns)}** sections. Asked per "
+        f"column, because a column two models both read is one question and not "
+        f"two.",
+        "",
+    ]
+    for one in columns:
+        lines += [f"### `{one.section}`", ""]
+        for column in one.columns:
+            who = ", ".join(f"{site.qualified} ({site.repo})" for site in column.sites)
+            lines.append(f"- {column.address} -- {who}")
+        lines.append("")
+    nested = nested_placeholders()
+    if nested:
+        count = sum(len(names) for names in nested.values())
+        lines += [
+            "### Not asked about",
+            "",
+            f"**{count}** more placeholder fields sit on **{len(nested)}** model(s) "
+            f"no repository declares as its own, and none of them is one column of "
+            f"a section's rows -- `StampData` unpacks a comma-packed description "
+            f"line, and `PostOfficeUpgrade` is one slot of a group that repeats "
+            f"three times along its row. Counted here rather than made into a "
+            f"question that would have to invent an address:",
+            "",
+        ]
+        for model, names in sorted(nested.items()):
+            lines.append(f"- `{model}`: {', '.join(names)}")
+        lines.append("")
+    return lines
 
 
 def main() -> None:
@@ -458,9 +582,10 @@ def main() -> None:
     rules = load_rules(args.version, EXPORTED)
     containers = save_containers(rules, args.version)
     ragged = ragged_indexes(args.version)
+    columns = unnamed_columns(args.version, SECTIONS)
 
-    public = render_public(containers, ragged, args.version)
-    internal = render_internal(containers, ragged, args.version)
+    public = render_public(containers, ragged, columns, args.version)
+    internal = render_internal(containers, ragged, columns, args.version)
 
     (ROOT / "docs/questions-for-the-developer.md").write_text(public, encoding="utf-8")
     (ROOT / "docs/questions-internal.md").write_text(internal, encoding="utf-8")
@@ -471,6 +596,12 @@ def main() -> None:
     print(f"  not a shipped section, still open   : {unshipped}")
     print(f"  answered                            : {len(verdicts)}")
     print(f"ragged indices still unidentified     : {len(ragged)}")
+    fields = sum(len(c.sites) for s in columns for c in s.columns)
+    print(
+        f"unnamed columns                       : "
+        f"{sum(len(s.columns) for s in columns)} in {len(columns)} sections"
+    )
+    print(f"  read by placeholder fields          : {fields}")
     print("-> docs/questions-for-the-developer.md")
     print("-> docs/questions-internal.md")
 

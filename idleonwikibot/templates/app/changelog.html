@@ -22,12 +22,42 @@
 comparisons could not be made -- see below for what each needs.</p>
 {% endif %}
 
+{% set pair = "old=" ~ context.changelog.old.label ~ "&new=" ~ context.changelog.new.label %}
+
 {% for comparison in context.changelog.comparisons %}
-<h2>{{ comparison.title }}</h2>
-{% if not comparison.made %}
-<p class="warn">{{ comparison.body }}</p>
+{% if comparison.made and comparison.artefact.value == "data" %}
+  <h2>Data</h2>
+  <p><strong>{{ context.pages.data|length }}</strong> of {{ context.pages.repositories }} repositories changed.</p>
+  <table>
+    <tr><th>Repository</th><th>Where</th><th>What changed</th></tr>
+    {% for page in context.pages.data %}
+    <tr>
+      <td><a href="/changelog/{{ page.kind }}/{{ page.slug }}?{{ pair }}">{{ page.title }}</a></td>
+      <td class="dim">{{ page.category }}</td>
+      <td>{{ page.summary }}</td>
+    </tr>
+    {% endfor %}
+  </table>
+{% elif comparison.made and comparison.artefact.value == "rules" %}
+  <h2>Logic</h2>
+  <p><strong>{{ context.pages.logic|length }}</strong> functions changed, {{ context.pages.unchanged_rules }} rules unchanged.
+  {{ context.pages.read }} of {{ context.pages.read + context.pages.raw }} changes read as prose.</p>
+  <table>
+    <tr><th>Function</th><th>What changed</th></tr>
+    {% for page in context.pages.logic %}
+    <tr>
+      <td><a href="/changelog/{{ page.kind }}/{{ page.slug }}?{{ pair }}">{{ page.title }}</a></td>
+      <td>{{ page.summary }}</td>
+    </tr>
+    {% endfor %}
+  </table>
 {% else %}
-<pre>{{ comparison.body }}</pre>
+  <h2>{{ comparison.title }}</h2>
+  {% if not comparison.made %}
+  <p class="warn">{{ comparison.body }}</p>
+  {% else %}
+  <pre>{{ comparison.body }}</pre>
+  {% endif %}
 {% endif %}
 {% endfor %}
 

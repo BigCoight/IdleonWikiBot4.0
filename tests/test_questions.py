@@ -13,6 +13,11 @@ import pytest
 from idleonwikibot.logic.rules import RuleRecord
 from idleonwikibot.repos.overrides import OVERRIDES_DIR, load, save_verdicts
 from idleonwikibot.tools import questions
+from idleonwikibot.tools.unnamed_columns import (
+    field_sites,
+    nested_placeholders,
+    unnamed_columns,
+)
 
 
 @pytest.fixture
@@ -114,7 +119,7 @@ def test_an_answered_container_is_dropped_from_the_public_document(
 
     container = questions.SaveContainer("DNSM")
     container.slots = Counter({1: 5})
-    text = questions.render_public({"DNSM": container}, [], "1.19")
+    text = questions.render_public({"DNSM": container}, [], [], "1.19")
     assert "DNSM" not in text
 
 
@@ -232,7 +237,8 @@ def test_render_public_never_contains_project_vocabulary(project: Path) -> None:
         {"Fn.A": RuleRecord(formula="save.Foo[3]")}, "1.19"
     )
     ragged = questions.ragged_indexes("1.19")
-    text = questions.render_public(containers, ragged, "1.19")
+    columns = unnamed_columns("1.19", project / "sections")
+    text = questions.render_public(containers, ragged, columns, "1.19")
     assert questions.check_vocabulary(text) == []
 
 
@@ -251,3 +257,74 @@ def test_port_sections_reads_repository_names_by_section(project: Path) -> None:
     )
     found = questions.port_sections(project / "docs/still-to-port.md")
     assert found == {"HolesInfo": ["HoleJarRepo"]}
+
+
+# ----------------------------------------------------------------------
+# unnamed columns
+
+
+def test_every_placeholder_field_says_which_column_it_reads() -> None:
+    # The sweep raises rather than skipping a field whose column nothing
+    # states. Without that, a model built by keyword instead of from its row
+    # would drop out of the document silently -- a question the developer
+    # never gets asked, with nothing to say it went missing.
+    assert field_sites()
+
+
+def test_one_column_read_twice_is_one_question(tmp_path: Path) -> None:
+    # `Owlz` is read by Feather and by OwlUpgrade, and their placeholder fields
+    # sit on the same columns. Asked per field that is the same question three
+    # times over; the developer should see it once.
+    columns = unnamed_columns("nonexistent", tmp_path)
+    owlz = next(one for one in columns if one.section == "Owlz")
+    shared = next(one for one in owlz.columns if one.column == 1)
+    assert len(shared.sites) > 1
+    assert len({site.section for site in shared.sites}) == 1
+
+
+def test_a_column_reached_through_a_row_path_is_not_called_a_column() -> None:
+    # BigFishBonusRepo's rows are the comma-separated pieces of `Spelunky[18]`,
+    # so `Spelunky` column 2 names a column that section has not got.
+    columns = unnamed_columns("nonexistent", Path("no-such-tree"))
+    spelunky = next(one for one in columns if one.section == "Spelunky")
+    assert spelunky.columns[0].address.startswith("`Spelunky[18]`, comma-separated,")
+    assert "value" in spelunky.columns[0].address
+
+
+def test_a_grouping_level_is_unwrapped_before_a_column_is_sampled(
+    project: Path,
+) -> None:
+    # `CardStuff` is a list of card *sets*, each a list of cards. Sampling the
+    # outer level would show a whole set where a value belongs.
+    write_section(project, "CardStuff", [[["mushG", "A0", "5", "hp", "12"]]])
+    columns = unnamed_columns("1.19", project / "sections")
+    cards = next(one for one in columns if one.section == "CardStuff")
+    assert cards.width == 5
+    assert cards.columns[0].sample == ["5"]
+
+
+def test_a_section_that_cannot_be_read_says_so_rather_than_sampling_nothing(
+    tmp_path: Path,
+) -> None:
+    columns = unnamed_columns("1.19", tmp_path)
+    assert all(one.rows is None and one.first_row is None for one in columns)
+
+
+def test_the_column_question_uses_no_vocabulary_of_this_project(
+    project: Path,
+) -> None:
+    # The acceptance rule for the whole document, applied to the section it
+    # gained: section names and column numbers are the game's own words, and
+    # `CardRepo` and `Card.x1` are not.
+    columns = unnamed_columns("1.19", project / "sections")
+    text = "\n".join(questions._unnamed_column_question(columns))
+    assert questions.check_vocabulary(text) == []
+
+
+def test_models_no_repository_declares_are_counted_not_asked_about() -> None:
+    # A stamp's curve and a post office slot are real questions, but neither is
+    # one column of a section's rows. Counting them keeps them visible without
+    # inventing an address for them.
+    nested = nested_placeholders()
+    assert "StampData" in nested
+    assert all(name not in {site.model for site in field_sites()} for name in nested)

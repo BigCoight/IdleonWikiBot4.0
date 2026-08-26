@@ -329,3 +329,69 @@ which is the shape the maintainer chose over "state the container only". The
 container prefix is **required** for a match: without it `e[t]` reads as
 evidence that `t` indexes a container called `e`. That cost 11 of 141
 candidates, and all 11 were decision 22's failure mode exactly.
+
+---
+
+## Task 19: the logic diff says what changed
+
+148. **A changed fragment is read as a sentence with its maths under it, and a
+     fragment with no settled reading keeps its raw form.** The maintainer,
+     2026-08-26, choosing this layout over a one-line form and over appending
+     the prose to the fragment.
+
+     Everything a reading needs is already in the fragment: the leading operator
+     says how the term joins, the call says which bonus it is, and the annotator
+     has already resolved the index. `+ (Companions(171 = Armadillo) +
+     CardBonus(14 = +{% Crystal Mob Spawn Chance))` becomes *"Companions 171
+     (Armadillo) and CardBonus 14 (+{% Crystal Mob Spawn Chance), additive"*,
+     with the fragment printed underneath.
+
+     **The maths stays.** The maintainer: *"if there is any math involved ...
+     include that."* A reading is a way into the expression, not a replacement
+     for it -- a reader checking the page against the bundle needs the
+     expression.
+
+     **The fragment is parsed whole, and one unaccounted token means no
+     reading.** That is why it is a parser and not a set of patterns: a sentence
+     covering half an expression reads as complete, which is worse than the
+     expression. Measured on 1.19 -> 1.20: **32 of 67 term changes read as prose**
+     and the count of both is printed, so a pass the next patch outgrows is
+     visible rather than silent (decision 41's reasoning, applied to the diff).
+
+149. **A call keeps the name the bundle gives it; only shapes with a settled
+     meaning are named.** The maintainer, 2026-08-26. `Companions`, not
+     "Companion"; `CardBonus`, not "Card bonus". An English word per call would
+     be a hand-maintained file saying what the bundle already says, and the
+     bundle's spelling is what a reader can find in the rule pages.
+
+     The *arithmetic* is named, and only where it is provable on the parse tree:
+     `* (1 + X / 100)` is a percentage bonus, `* max(1, X)` a multiplier floored
+     at 1, `+ N * X` additive at N per unit, `1 / (1 + X / 100)` a percentage
+     reduction. A fragment that parses but is not one of those gets no reading --
+     "some arithmetic happened to a bonus" is not worth a sentence, and guessing
+     which kind is decision 22 in a new place.
+
+     Spacing the tokeniser opened inside the game's own placeholder syntax is
+     closed again (`+ { %` back to `+{%`). That is the presentation; the game's
+     text is not reworded.
+
+150. **A compiler temporary renamed between builds is not an edit, and the fix
+     is at the source.** The maintainer, 2026-08-26: *"they should not be there
+     from the start, try and source where they come from."*
+
+     Sourced: `pb` and `qb` are the minified *type* argument of
+     `__cast(expr, Type)`, reshuffled every build. The rule-level comparison
+     already masks such names (`diff/canonical.MINIFIED`); the term-level one did
+     not, so a rule that changed for a real reason also reported every temporary
+     the compiler renumbered. Eight such edits between 1.19 and 1.20, none of
+     them anything the game did. Masking the token before matching means they are
+     never called edits: **75 term edits become 67, and the eight that go are
+     exactly the renames.**
+
+     `canonical.invented()` is deliberately narrower than `MINIFIED`. That
+     pattern is a substring match and swallows `Lv0` (103 sites of real game
+     data), `C2` and `W6`. A token is judged whole, and only when it carries no
+     digits -- which covers every temporary in the corpus and spares the three
+     that mean something. Fragments still *show* whatever the build wrote,
+     because a reader checking the page against the bundle needs the name that
+     is in it.
