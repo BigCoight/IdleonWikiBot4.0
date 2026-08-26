@@ -3,7 +3,7 @@
 | | |
 | --- | --- |
 | **Task** | 03 — Gather the four diffs into one package |
-| **Brief** | [`.claude/tasks/03-diff-package.md`](../tasks/03-diff-package.md) |
+| **Brief** | [`.claude/tasks/done/03-diff-package.md`](../../tasks/done/03-diff-package.md) |
 | **Model** | **Sonnet** |
 | **Effort** | **M** (S under an hour, M a session, L more than one session) |
 | **Status** | Blocked until Task 01 lands — `write_rules` / `load_rules` are archive concerns and may move there instead. |
@@ -23,7 +23,7 @@ You are a worker agent on IdleonWikiBot 4.0 at
 C:\Users\AJZul\Desktop\IdleonWork\IdleonWikiBot4.0
 
 TASK: 03 — Gather the four diffs into one package
-BRIEF: .claude/tasks/03-diff-package.md
+BRIEF: .claude/tasks/done/03-diff-package.md
 
 1. READ, then the source files your brief names.
    - .claude/standards/coding_style.md

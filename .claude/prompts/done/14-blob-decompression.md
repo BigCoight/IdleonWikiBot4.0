@@ -1,28 +1,25 @@
-# Dispatch prompt — Task 08
+# Dispatch prompt — Task 14
 
 | | |
 | --- | --- |
-| **Task** | 08 — Split `cli.py`, collapse the root, clean the codebase |
-| **Brief** | [`.claude/tasks/08-codebase-cleanup.md`](../tasks/08-codebase-cleanup.md) |
+| **Task** | 14 — The archived images are gzip streams, not PNGs |
+| **Brief** | [`.claude/tasks/done/14-blob-decompression.md`](../../tasks/done/14-blob-decompression.md) |
 | **Model** | **Opus** |
-| **Effort** | **L** (S under an hour, M a session, L more than one session) |
-| **Status** | **Ready, and it must run alone.** Absorbs Task 02. Three phases: cli split, then the root collapse (decision 102), then the sweep. |
+| **Effort** | **M** (S under an hour, M a session, L more than one session) |
+| **Status** | **Ready, and should run before Task 13.** A bug: all 16,232 blobs are gzip streams named `.png`. Two open questions, one of them a migration decision. |
 
-**Why this model.** Two of the three phases are mechanical and one is not. The
-root collapse rewrites 722 imports -- zero-risk, because a missed one is an
-`ImportError` the tools catch -- but it also re-derives every path root computed
-by walking up from `__file__`, and `store/archive.py` is one of them. A root that
-resolves one directory off does not raise; it writes a capture somewhere quiet,
-into the one part of this project with no second copy. Recognising which parts of
-a mechanical change are not mechanical is the judgement being paid for. The
-sweep's own rule -- change nothing you cannot say is wrong -- needs the same.
+**Why this model.** The fix is four lines; the decision around it is not. The
+content hash currently covers the *compressed* bytes, so a future build that
+recompresses an unchanged image reports a redraw that never happened — and
+choosing between keeping that, changing it, or carrying both hashes has
+consequences for every archived version's asset diff. On top of that the
+migration rewrites 16,232 files in `archive/`, which decision 50 left gitignored
+with no second copy anywhere, so a careless in-place rewrite is unrecoverable.
+Small task, expensive mistakes.
 
-
-**It must run alone.** Check `git branch` first. The collapse moves every
-package and rewrites every import, so a branch open at the same time conflicts
-with all of it. Nothing else on the board may be in flight.
-
-**Why this effort.** More than one session, entirely on breadth. A consistency pass over 234 files, three `store/` functions over 60 lines, `tools/port.py` if the maintainer says it has a future, and a full pipeline run diffed both sides.
+**Why this effort.** A session. The decompression and the pass-through for
+uncompressed assets are quick; the migration with a verified copy, and checking
+whether the other 867 non-image assets share the problem, is the rest of it.
 
 Everything above is dispatch metadata and is not part of the prompt. Paste the
 block below verbatim -- it is the Standardised Sub-Agent Prompt Template from
@@ -34,21 +31,17 @@ block below verbatim -- it is the Standardised Sub-Agent Prompt Template from
 You are a worker agent on IdleonWikiBot 4.0 at
 C:\Users\AJZul\Desktop\IdleonWork\IdleonWikiBot4.0
 
-TASK: 08 — Split `cli.py`, collapse the root, clean the codebase
-BRIEF: .claude/tasks/08-codebase-cleanup.md
-       .claude/tasks/02-cli-package.md   (absorbed, do this first)
-
-PHASES: 1 the cli split, 2 the root collapse, 3 the sweep. Land each green
-        before starting the next. Steps 2-7 below apply to the task as a whole.
+TASK: 14 — The archived images are gzip streams, not PNGs
+BRIEF: .claude/tasks/done/14-blob-decompression.md
 
 1. READ, then the source files your brief names.
    - .claude/standards/coding_style.md
    - .claude/standards/architecture_patterns.md
    - .claude/context/decisions/foundations.md
+   - .claude/context/decisions/archive.md
    - .claude/context/state/overview.md
-   - .claude/context/state/structural.md
-   - .claude/context/state/findings.md
-   - .claude/context/decisions/app.md
+   - .claude/context/state/archive.md
+   - .claude/context/state/assets.md
    This list is complete for your task -- the decisions and state notes are split
    by subject and these are the parts that govern you. Read more only if
    something you hit points at it; decisions_log.md and current_state.md are the
@@ -70,7 +63,7 @@ PHASES: 1 the cli split, 2 the root collapse, 3 the sweep. Land each green
 
 4. BRANCH, THEN EXECUTE to the standards you read in step 1.
        git switch main && git pull --ff-only 2>/dev/null || true
-       git switch -c task-08-<short-slug>
+       git switch -c task-14-<short-slug>
    `main` must stay releasable at every moment: a capture taken from it is
    archived and cannot be regenerated (decision 89).
    A behaviour-preserving move stays behaviour-preserving. If a test must change,
@@ -88,14 +81,14 @@ PHASES: 1 the cli split, 2 the root collapse, 3 the sweep. Land each green
 
 7. COMMIT, MERGE, RELEASE. Only if step 5 passed.
    - `git status`: account for every file.
-   - Write changes/08-<short-slug>.md, in the same commit; format in
+   - Write changes/14-<short-slug>.md, in the same commit; format in
      changes/README.md. `bump: minor` for a new capability, `patch` for a fix or
      refactor. `format: true` only if the SHAPE of the exported data changed --
      measure that by exporting one capture with old code and new and comparing
      the keys, do not judge it (decision 96). Never edit RELEASES.md yourself.
    - One commit. Subject names the task; body says what changed and what you
      measured, not which files. `Co-Authored-By:` trailer naming your model.
-   - git switch main && git merge --no-ff task-08-<short-slug>
+   - git switch main && git merge --no-ff task-14-<short-slug>
      If main moved while you worked, merge it into your branch first and re-run
      step 5 before merging back.
    - python -m idleonwikibot release

@@ -9,7 +9,7 @@ and Task 02 was the only thing left in front of this one. Rather than spawn a
 worker to do 02 and a second worker to read the same codebase again and sweep it,
 this task does both, in that order.
 
-**Step one: `.claude/tasks/02-cli-package.md`, verbatim.** `cli.py` is 848 lines
+**Step one: `.claude/tasks/done/02-cli-package.md`, verbatim.** `cli.py` is 848 lines
 and `build_parser` is most of it. Land the package split, green, as its own
 commit on your branch.
 

@@ -1,4 +1,12 @@
-# Dispatch prompt — Task 12
+# Dispatch prompt — Task 17
+
+> **FOLDED INTO TASK 11, 2026-08-26 (decisions 94 and 107). Do not dispatch.**
+> The spec was merged into Task 11's brief and this task's own brief was
+> retired -- two files a worker read to learn one thing. Dispatch
+> [`11`](./../11-expression-simplify.md) instead.
+
+---
+
 
 > **ABSORBED INTO TASK 11, 2026-08-26 (decision 94). Do not dispatch this.**
 > The work is unchanged and still has to happen; it runs inside Task 11 so that
@@ -10,15 +18,20 @@
 
 | | |
 | --- | --- |
-| **Task** | 12 — Name the logic inputs |
-| **Brief** | [`.claude/tasks/12-input-naming.md`](../tasks/12-input-naming.md) |
-| **Model** | **Opus** |
-| **Effort** | **L** (S under an hour, M a session, L more than one session) |
-| **Status** | **Ready**, but it is a proposal loop like Task 10 — it ends when the maintainer stops confirming, not when the code runs. Three open questions in the brief, including where the name appears at all. |
+| **Task** | 17 — The logic diff under-reports a new function's rules |
+| **Brief** | [`.claude/tasks/17-logic-diff-undercount.md`](../../tasks/11-expression-simplify.md) |
+| **Model** | Sonnet |
+| **Effort** | **S** (S under an hour, M a session, L more than one session) |
+| **Status** | **Ready.** Found against the first real patch since the diffs were built. Independent of everything else on the board. |
 
-**Why this model.** This is inference, and the failure mode is silent. All 1,802 input names are minified, so there is no existing convention to match and nothing to check a guess against; `t` means the atom index in one rule and something else in the next. Decision 22 is the whole problem in one line — a confidently wrong good-looking name is worse than `t`, because `t` admits it is unidentified and `atomIndex` on the wrong parameter does not. Weighing four kinds of evidence and declining to propose when none of them holds is exactly where a weaker model produces 1,802 plausible answers.
+**Why this model.** One renderer, one number to add, and the brief states both the
+measurement and the trap: the grouping that causes the undercount is deliberate
+and correct, so the fix is to report the missing count rather than to change how
+rules are grouped. A worker that reads "under-reports" as "listing is broken"
+would make the report worse, and that is the only real risk here.
 
-**Why this effort.** More than one session, and it does not finish. Building the evidence gatherer across four sources is a session on its own; after that it is rounds of twenty proposals, each needing the maintainer's confirmation, with the evidence improving as Task 10 confirms more section indices.
+**Why this effort.** Under an hour. A count in a render method, plus tests that
+the numbers reconcile.
 
 Everything above is dispatch metadata and is not part of the prompt. Paste the
 block below verbatim -- it is the Standardised Sub-Agent Prompt Template from
@@ -30,15 +43,14 @@ block below verbatim -- it is the Standardised Sub-Agent Prompt Template from
 You are a worker agent on IdleonWikiBot 4.0 at
 C:\Users\AJZul\Desktop\IdleonWork\IdleonWikiBot4.0
 
-TASK: 12 — Name the logic inputs
-BRIEF: .claude/tasks/12-input-naming.md
+TASK: 17 — The logic diff under-reports a new function's rules
+BRIEF: .claude/tasks/11-expression-simplify.md
 
 1. READ, then the source files your brief names.
    - .claude/standards/coding_style.md
    - .claude/standards/architecture_patterns.md
    - .claude/context/decisions/foundations.md
    - .claude/context/decisions/logic.md
-   - .claude/context/decisions/identification.md
    - .claude/context/state/overview.md
    - .claude/context/state/logic.md
    This list is complete for your task -- the decisions and state notes are split
@@ -62,7 +74,7 @@ BRIEF: .claude/tasks/12-input-naming.md
 
 4. BRANCH, THEN EXECUTE to the standards you read in step 1.
        git switch main && git pull --ff-only 2>/dev/null || true
-       git switch -c task-12-<short-slug>
+       git switch -c task-17-<short-slug>
    `main` must stay releasable at every moment: a capture taken from it is
    archived and cannot be regenerated (decision 89).
    A behaviour-preserving move stays behaviour-preserving. If a test must change,
@@ -80,14 +92,14 @@ BRIEF: .claude/tasks/12-input-naming.md
 
 7. COMMIT, MERGE, RELEASE. Only if step 5 passed.
    - `git status`: account for every file.
-   - Write changes/12-<short-slug>.md, in the same commit; format in
+   - Write changes/17-<short-slug>.md, in the same commit; format in
      changes/README.md. `bump: minor` for a new capability, `patch` for a fix or
      refactor. `format: true` only if the SHAPE of the exported data changed --
      measure that by exporting one capture with old code and new and comparing
      the keys, do not judge it (decision 96). Never edit RELEASES.md yourself.
    - One commit. Subject names the task; body says what changed and what you
      measured, not which files. `Co-Authored-By:` trailer naming your model.
-   - git switch main && git merge --no-ff task-12-<short-slug>
+   - git switch main && git merge --no-ff task-17-<short-slug>
      If main moved while you worked, merge it into your branch first and re-run
      step 5 before merging back.
    - python -m idleonwikibot release

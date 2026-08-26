@@ -36,8 +36,6 @@ C:\Users\AJZul\Desktop\IdleonWork\IdleonWikiBot4.0
 
 TASK: 11 — Logic quality: expressions, input names, honest diffs
 BRIEF: .claude/tasks/11-expression-simplify.md
-       .claude/tasks/17-logic-diff-undercount.md   (absorbed, run second)
-       .claude/tasks/12-input-naming.md            (absorbed, run third)
 
 1. READ, then the source files your brief names.
    - .claude/standards/coding_style.md
