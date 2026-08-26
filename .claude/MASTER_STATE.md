@@ -48,13 +48,14 @@ lines. This codebase does not need a sweeping restructure. Four specific places 
 | 06 | [Simplify the logic output](tasks/done/06-logic-simplification.md) | [dispatch](prompts/done/06-logic-simplification.md) | **Opus** | L | ✅ **done** | `logic/rewrite.py`, `logic/simplify.py` (new), `logic/residue.py` (new), `logic/diff.py`, `logic/report.py`, `logic/markdown.py`, `cli.py` |
 | 07 | [The local app](tasks/done/07-local-app.md) | [dispatch](prompts/done/07-local-app.md) | Sonnet | L | ✅ **done** | `app/` (new), `templates/app/` (new), `cli.py`, `store/archive.py`, `diff/assets.py`, `logic/rules.py`, `logic/markdown.py`, `diff/logic.py`, `store/report.py`, `pyproject.toml` |
 | 08 | [Split `cli.py`, collapse the root, clean the codebase](tasks/done/08-codebase-cleanup.md) | [dispatch](prompts/done/08-codebase-cleanup.md) | **Opus** | L | ✅ **done** 2026-08-26 (absorbed 02) | `idleonwikibot/` (everything moved), `cli/` (new, 12 modules), `paths.py` (new), `tools/asset_family_report.py` (new), five doubled-up model/repo files split, `tests/test_cli.py` `test_paths.py` `test_imports.py` `test_asset_families.py` (new) |
-| 09 | [Close the port gap from 3.0](tasks/09-port-gap.md) | [dispatch](prompts/09-port-gap.md) | **Opus** | L | triage ✅; items ✅; enemy group ✅ **done** — **75/160, 47%**, 85 left | `tools/port.py`, `repos/`, `models/`, `overrides/port_map.toml` |
+| 09 | [Close the port gap from 3.0](tasks/09-port-gap.md) | [dispatch](prompts/09-port-gap.md) | **Opus** | L | triage ✅; items ✅; enemy group ✅; structured sections ✅ — **81/160, 51%**, 79 left. Scope widened 2026-08-26: port **all 65 unblocked**, batch by batch | `tools/port.py`, `repos/`, `models/`, `overrides/port_map.toml` |
 | 10 | [The identification backlog](tasks/10-identification-backlog.md) | [dispatch](prompts/10-identification-backlog.md) | **Opus** | L | ✅ **done** — phase 0 moves, image export, naming round | `paths.py`, `repos/`, `export/images.py`, `tools/asset_families.py` |
 | 11 | [Logic quality: expressions, names, honest diffs](tasks/11-expression-simplify.md) | [dispatch](prompts/11-expression-simplify.md) | **Opus** | L | ✅ **done** — 4.2.0, all four phases | `logic/`, `diff/logic.py`, `cli/logic.py` |
 | 18 | [Link every name; file images by repository](tasks/done/18-name-everything.md) | [dispatch](prompts/done/18-name-everything.md) | **Opus** | L | ✅ **done** — 4.7.0, six branches, phases 1–5 | `export/images.py`, `repos/names.py`, `extract/resources.py`, `tools/` |
 | 19 | [Output a human can read](tasks/19-readable-output.md) | [dispatch](prompts/19-readable-output.md) | **Opus** | L | ✅ **done** 2026-08-26 — all three phases, decisions 143-150 | `tools/questions.py` + `tools/unnamed_columns.py` (new), `diff/changelog.py` `diff/changelog_render.py` `diff/presentation.py` `diff/reading.py` (new), `diff/data.py`, `diff/logic.py`, `diff/canonical.py`, `store/report.py`, `app/`, `templates/app/`, `models/base.py`, three models and their repositories |
 | 20 | [Run every command from the app](tasks/20-command-gui.md) | [dispatch](prompts/20-command-gui.md) | **Opus** | L | ✅ **done** 2026-08-26 — decisions 151-153; 17 of 20 leaves offered, forms generated from the parser | `app/commands.py` `app/runner.py` (new), `app/server.py`, `templates/app/command.html` `commands.html` (new), `templates/app/base.html`, `paths.py`, `tests/test_app_commands.py` `tests/test_app_runner.py` (new), `tests/test_app_server.py` `test_cli.py` `test_paths.py` |
 | 21 | [One edit per line, and no broken slices](tasks/21-changelog-honesty.md) | [dispatch](prompts/21-changelog-honesty.md) | **Opus** | M | - **ready, queueable** | `diff/logic.py`, the changelog renderer |
+| 22 | [The idle animations carry a frame that is not theirs](tasks/22-idle-off-by-one.md) | [dispatch](prompts/22-idle-off-by-one.md) | Sonnet | S | - **ready, queueable** | `sprites/animate.py` |
 
 | 13 | [Back-fill the 93 historical bundles](tasks/done/13-historical-backfill.md) | [dispatch](prompts/done/13-historical-backfill.md) | ~~Opus~~ | ~~L~~ | ❌ **cancelled** (decision 71) | `store/`, `archive/`; reads `codefiles/` |
 | 14 | [Archived images are gzip, not PNG](tasks/done/14-blob-decompression.md) | [dispatch](prompts/done/14-blob-decompression.md) | ~~Opus~~ | ~~M~~ | ➡️ **absorbed by 16** (decision 86) | `store/blobs.py`, `store/capture.py`, `extract/pak.py`, `archive/blobs/` |
@@ -150,11 +151,22 @@ never be cheaper, but it is hours of pipeline, ~650 MB of working tree, no asset
 for any of them, and many will fail to build against today's models. Decision 37
 makes it a separate task rather than a clause in this one.
 
-### The port gap is measured now: 47% ported
+### The port gap is measured now: 51% ported
 
-Task 09's triage is **done**, and so are its first two porting batches -- the six
-item leaves plus `SpecificItemRepo` on 2026-08-26, then decision 58's enemy group
-the same day.
+Task 09's triage is **done**, and so are its first three porting batches -- the
+six item leaves plus `SpecificItemRepo` on 2026-08-26, then decision 58's enemy
+group the same day, then the six structured-section repositories.
+
+**The scope widened on 2026-08-26.** The maintainer: port everything that is not
+blocked; the blocked ones wait on the developer question list. Measured across
+the 85 then outstanding, **only 20 were blocked on anything** -- 18 ragged-section
+repositories whose indices nobody has named, and 2 more behind them. The other 65
+needed no answer anybody was waiting for. "Hand-work" in this tracker has only
+ever meant `tools/port --write` cannot emit it, which is a statement about the
+generator's one supported shape, not about the difficulty of the port.
+
+Batches are branched, verified, merged and released one at a time (decision 135:
+there is one working tree, so a long-held branch blocks every other task).
 
 **There are two 3.0 trees on disk.** `Desktop/IdleonWork/IdleonWikiBot3.0` is the maintainer's
 own, 120 repositories, stopped at the 2.28 era.

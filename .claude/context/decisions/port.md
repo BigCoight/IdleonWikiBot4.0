@@ -279,3 +279,48 @@ in this directory, so they never collide and never need renumbering.
      `is_placeholder` is for, overridden as `CardRepo` does -- kept in the
      ordered export, where position is an index the other map tables use, and
      out of the keyed one.
+
+154. **Three repositories that differ only by section name share one base, and
+     one model.** Task 09, 2026-08-26. `CardBonusRepo`, `CardSetBonusRepo` and
+     `EtcBonusRepo` read `IDforCardBonus`, `IDforCardSETbonus` and
+     `IDforETCbonus`; in the fork their three `generateRepo` bodies are
+     byte-identical apart from the section, each running the same regular
+     expression over section text.
+
+     4.0's extractor hands all three over as a mapping of id to text, so nothing
+     is left to differ. `repos/bonusmap/base.py` holds the loop and each
+     subclass declares only its section; the module is called `base.py` because
+     the registry skips that name, which is how an abstract repository stays out
+     of discovery.
+
+     One model, not three, for decision 111's reason: identical fields do not
+     earn separate classes, and three would emit three identical TypeScript
+     interfaces. Which table an entry came from is the repository, not the row.
+
+     **The id is read, never counted.** `IDforCardBonus` and `IDforETCbonus`
+     start at 1 and `IDforCardSETbonus` at 0, and every card in the game points
+     at these by number, so numbering by position would shift two tables of the
+     three. The sort is numeric for the same reason -- the section arrives as a
+     JSON object, and `"10"` sorts before `"2"` as text.
+
+155. **A transformation 3.0 applied for the wiki's benefit is not ported.** Task
+     09, 2026-08-26, settling the same question in three places at once.
+
+     `ArenaBonusRepo` called `.title()` on every description. That capitalises
+     the first *character* of a word, so `UNLOCKS_3RD_MOB|BATTLE_SLOT` was
+     published as `Unlocks 3Rd Mob Battle Slot` -- the exact failure
+     `types.titlecase` already documents. The game writes these in capitals and
+     4.0 keeps them, because casing is presentation and belongs to whatever
+     renders it.
+
+     The same answer removes two wrapper models. 3.0's `DungTrait` held one
+     `name` field and `QtylessComponent` held one `item` field, so a trait list
+     exported as `[{"name": "+5 Max HP"}]` and a slab row as
+     `{"item": {"item": "Copper"}}` -- a tree to carry a string. A trait has no
+     second property in the game's data, so it is a string; if one ever gains a
+     field it becomes a model again.
+
+     Keeping 3.0's output byte-identical was rejected: it would mean publishing
+     `3Rd` forever to avoid a diff explained in one line, and decision 82 already
+     settled that a 3.0 defect is corrected and listed as intended rather than
+     reproduced.
