@@ -48,11 +48,23 @@ class TestWhatIsStillWaiting:
         # A mapping would lose that, which is why this reads the text.
         assert grid_check.blank_stubs(STUBS)[0] == "sprite-2-26"
 
-    def test_the_shipped_file_names_a_sheet_on_every_stub(self) -> None:
+    def test_the_shipped_file_names_a_sheet_on_every_entry(self) -> None:
         # Without a stem the tool cannot find the entry again, and a monster
-        # with two sheets cannot have one for each.
+        # with two sheets cannot have one for each. Asserted over every entry
+        # rather than over the blank ones: once they are all filled in there
+        # are no blanks left, and a test that then checks nothing is worse
+        # than no test.
         text = grid_check.GRIDS.read_text(encoding="utf-8")
-        assert grid_check.blank_stubs(text)
+        blocks = text.split("[[grid]]")[1:]
+        assert blocks
+        assert all('sheet = "sprite-' in block for block in blocks)
+
+    def test_a_file_with_nothing_left_to_do_offers_nothing(self) -> None:
+        filled = (
+            '[[grid]]\nmonster = "ratB"\nsheet = "sprite-2-26"\n'
+            "columns = 5\nrows = 5\n"
+        )
+        assert grid_check.blank_stubs(filled) == []
 
 
 class TestWritingTheAnswerDown:
