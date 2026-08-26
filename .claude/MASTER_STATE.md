@@ -52,7 +52,7 @@ lines. This codebase does not need a sweeping restructure. Four specific places 
 | 10 | [The identification backlog](tasks/10-identification-backlog.md) | [dispatch](prompts/10-identification-backlog.md) | **Opus** | L | ✅ **done** — phase 0 moves, image export, naming round | `paths.py`, `repos/`, `export/images.py`, `tools/asset_families.py` |
 | 11 | [Logic quality: expressions, names, honest diffs](tasks/11-expression-simplify.md) | [dispatch](prompts/11-expression-simplify.md) | **Opus** | L | ✅ **done** — 4.2.0, all four phases | `logic/`, `diff/logic.py`, `cli/logic.py` |
 | 18 | [Link every name; file images by repository](tasks/done/18-name-everything.md) | [dispatch](prompts/done/18-name-everything.md) | **Opus** | L | ✅ **done** — 4.7.0, six branches, phases 1–5 | `export/images.py`, `repos/names.py`, `extract/resources.py`, `tools/` |
-| 19 | [Output a human can read](tasks/19-readable-output.md) | [dispatch](prompts/19-readable-output.md) | **Opus** | L | - **ready** | `tools/questions.py`, `diff/data.py`, `diff/logic.py`, `models/`, `store/report.py` |
+| 19 | [Output a human can read](tasks/19-readable-output.md) | [dispatch](prompts/19-readable-output.md) | **Opus** | L | ✅ **done** 2026-08-26 — all three phases, decisions 143-150 | `tools/questions.py` + `tools/unnamed_columns.py` (new), `diff/changelog.py` `diff/changelog_render.py` `diff/presentation.py` `diff/reading.py` (new), `diff/data.py`, `diff/logic.py`, `diff/canonical.py`, `store/report.py`, `app/`, `templates/app/`, `models/base.py`, three models and their repositories |
 | 20 | [Run every command from the app](tasks/20-command-gui.md) | [dispatch](prompts/20-command-gui.md) | **Opus** | L | - **ready** | `app/`, `cli/`, `templates/app/` |
 
 | 13 | [Back-fill the 93 historical bundles](tasks/done/13-historical-backfill.md) | [dispatch](prompts/done/13-historical-backfill.md) | ~~Opus~~ | ~~L~~ | ❌ **cancelled** (decision 71) | `store/`, `archive/`; reads `codefiles/` |
@@ -539,6 +539,15 @@ Still open, and none of them blocking.
   that table into `overrides/` and keep the exact joke, or (b) seed a fresh stable
   assignment from the NPC's name as decision 4 describes, which changes every
   value the wiki currently shows. Not a question about a PRNG.
+- **The `format_version` on a capture is stale, so decision 96's warning never
+  fires** (a `store` question, found by Task 19). The archived 1.20 capture holds
+  68 repositories and 1.20a holds 78, and the asset model gained a `frames`
+  field between them -- yet both record `format 0`, so `Changelog.format_warning`
+  says nothing and 17,405 asset rows report themselves changed. The mechanism is
+  right and the number was not bumped when the enemy group and Task 18 landed.
+  The changelog now *counts and names* those rows (decision 147), which makes the
+  report honest but does not fix the version.
+
 - **Re-capture 1.19 after Task 06** (a `store` action, not a question). Task 06
   regenerated `exported/1.19/logic/` in the simplified form, but the archive's
   copy of 1.19 -- which the changelog reads -- is still the old-format one from
@@ -789,7 +798,25 @@ BRIEF: .claude/tasks/<NN>-<slug>.md
    What the game's own data cannot settle goes to
    docs/questions-for-the-developer.md, with its evidence.
 
-4. BRANCH. Once, before you change a file. This command is safe to run again:
+4. WAIT YOUR TURN, THEN BRANCH.
+
+   **There is one working tree.** Another live task's files are in the checkout
+   you are about to edit, and switching branches carries uncommitted work with
+   it -- which is how five tasks have already had their branch pulled out from
+   under them. So a second worker does not run beside you; it waits.
+
+   Before anything, check the tree is clear:
+       git status --porcelain                          # empty
+       git branch --list 'task-*' --no-merged main     # empty
+
+   If either prints anything, **you are queued, not blocked**. Wait for it in
+   the background rather than giving up or proceeding anyway:
+       while [ -n "$(git status --porcelain)$(git branch --list 'task-*' --no-merged main)" ]; do sleep 60; done
+   Say that you are waiting and what you are waiting for. When it returns, run
+   the two checks again before you trust it -- the maintainer can queue several
+   of you at once, and only one wins the race.
+
+   Then branch. This command is safe to run again:
        git switch -c task-<NN>-<short-slug> 2>/dev/null || git switch task-<NN>-<short-slug>
    **Never `git switch main` while you have uncommitted work.** Git carries
    your changes across, so you end up on `main` holding a task's worth of

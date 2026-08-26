@@ -18,9 +18,9 @@ evidence = "code"     # code | count | wiki
 `offset` is the number on the *first* file: `Statue1.png` is the first
 statue, so offset 1.
 
-**36 families confirmed**, covering 1753 assets. **269 left**, covering 7502.
+**36 families confirmed**, covering 1753 assets. **268 left**, covering 7494.
 
-A further **70 families**, covering 1579 assets, are
+A further **71 families**, covering 1594 assets, are
 left out because every one of their files is already named some other way --
 usually because the filename *is* an item's internal name, so the game has
 already said what the picture is. A binding there could only restate the
@@ -29,7 +29,7 @@ slot on a question nobody has.
 
 ## This round
 
-The 20 best-evidenced of the 269 -- a sitting's review. Confirm
+The 20 best-evidenced of the 268 -- a sitting's review. Confirm
 what you can, then regenerate: each binding that lands gives the next
 round better evidence than this one had.
 
@@ -74,7 +74,7 @@ evidence = "?"
 Built where the game reads `Breeding`, `ItemQuantity`, but no repository owning one of those is the right size. Which table does the number count through?
 
 - Built in: `SkullShopDesc`, `MonsterDrops`
-- Same size as: SaltLick -- a hint only
+- Same size as: SaltLick, ZenithMarket -- a hint only
 - Name resembles: PetGene, PetUpgrade -- a hint only
 
 ```toml
@@ -256,7 +256,7 @@ evidence = "?"
 Built where the game reads `CogOrder`, `Number2Letter`, but no repository owning one of those is the right size. Which table does the number count through?
 
 - Built in: `ResearchStuff.SmallCogBonusTOTAL`
-- Same size as: GamingBox, ZenithMarket -- a hint only
+- Same size as: GamingBox -- a hint only
 
 ```toml
 [[family]]
@@ -271,7 +271,7 @@ evidence = "?"
 Built where the game reads `CogOrder`, `Number2Letter`, but no repository owning one of those is the right size. Which table does the number count through?
 
 - Built in: `ResearchStuff.SmallCogBonusTOTAL`
-- Same size as: GamingBox, ZenithMarket -- a hint only
+- Same size as: GamingBox -- a hint only
 
 ```toml
 [[family]]
@@ -311,21 +311,6 @@ offset = 0
 evidence = "?"
 ```
 
-### `RGshard` -- 8 files, 0..7
-
-Built where the game reads `StatueInfo`, `CurrentMap`, but no repository owning one of those is the right size. Which table does the number count through?
-
-- Built in: `MonsterKill`, `RoyalG.Statue_CanAfford`
-- Same size as: DivinityStyle, SummonUnit -- a hint only
-
-```toml
-[[family]]
-prefix = "RGshard"
-repo = "?"
-offset = 0
-evidence = "?"
-```
-
 ### `FarmCrop` -- 330 files, 0..329
 
 Built where the game reads `FarmCrop`, `FarmUpg`, but no repository owning one of those is the right size. Which table does the number count through?
@@ -335,6 +320,20 @@ Built where the game reads `FarmCrop`, `FarmUpg`, but no repository owning one o
 ```toml
 [[family]]
 prefix = "FarmCrop"
+repo = "?"
+offset = 0
+evidence = "?"
+```
+
+### `Plat` -- 203 files, 0..202
+
+Built where the game reads `Tasks`, `Platforms`, but no repository owning one of those is the right size. Which table does the number count through?
+
+- Built in: `ItemToCraftCostTYPE`, `5sec`
+
+```toml
+[[family]]
+prefix = "Plat"
 repo = "?"
 offset = 0
 evidence = "?"
@@ -355,7 +354,7 @@ hints and nothing more.
 | --- | ---: | --- | --- | --- | --- | --- | --- |
 | `StampC` | 29 | 1..121 (gaps) | — | `DummyNumbersStatManager`, `StampLevel` | `RunCodeOfType.StampNames`, `StampDetails` | Feather, TerritoryFight, NinjaUpgrade | StampDescription |
 | `NjItem` | 15 | 0..14 | — | `Ninja` | `performETCaction`, `Ninja.GenerateItem` | AtomCollider | DungeonItem, ItemDetail, SpecificItem |
-| `PetEgg` | 11 | 1..11 | — | `Breeding`, `ItemQuantity` | `SkullShopDesc`, `MonsterDrops` | SaltLick | PetGene, PetUpgrade |
+| `PetEgg` | 11 | 1..11 | — | `Breeding`, `ItemQuantity` | `SkullShopDesc`, `MonsterDrops` | SaltLick, ZenithMarket | PetGene, PetUpgrade |
 | `Dung` | 8 | 1..8 | — | `EquipmentOrder`, `InventoryOrder` | `TotalStats` | DivinityStyle, SummonUnit | DungeonItem, DungeonEnemy, DungeonEnhancement |
 | `StampB` | 58 | 1..58 | — | `DummyNumbersStatManager` | `RunCodeOfType.StampNames`, `StampDetails` | — | TrapBox, StampDescription |
 | `StampA` | 46 | 1..129 (gaps) | — | `DummyNumbersStatManager` | `RunCodeOfType.StampNames`, `StampDetails` | — | StampDescription |
@@ -367,18 +366,13 @@ hints and nothing more.
 | `Line` | 15 | 1..15 | — | `DummyListDMGpixel`, `FamilyValuesMap` | `CreateDmgPixel` | AtomCollider | — |
 | `MaxCapBagF` (as `Max`) | 13 | 0..12 | — | `AFKtarget`, `MonsterDefinitionsGET` | `DamageDealed`, `RunCodeOfTypeXforThingY.OverkillStuffs` | PetUpgrade | — |
 | `MaxCapBagT` (as `Max`) | 13 | 0..12 | — | `AFKtarget`, `MonsterDefinitionsGET` | `DamageDealed`, `RunCodeOfTypeXforThingY.OverkillStuffs` | PetUpgrade | — |
-| `CogSma` (as `CogSm`) | 10 | 0..9 | — | `CogOrder`, `Number2Letter` | `ResearchStuff.SmallCogBonusTOTAL` | GamingBox, ZenithMarket | — |
-| `CogSmb` (as `CogSm`) | 10 | 0..9 | — | `CogOrder`, `Number2Letter` | `ResearchStuff.SmallCogBonusTOTAL` | GamingBox, ZenithMarket | — |
+| `CogSma` (as `CogSm`) | 10 | 0..9 | — | `CogOrder`, `Number2Letter` | `ResearchStuff.SmallCogBonusTOTAL` | GamingBox | — |
+| `CogSmb` (as `CogSm`) | 10 | 0..9 | — | `CogOrder`, `Number2Letter` | `ResearchStuff.SmallCogBonusTOTAL` | GamingBox | — |
 | `ChatPopup` (as `Chat`) | 9 | 1..9 | — | `Chat`, `DummyList2` | `initialize1`, `FriendsListREALz` | RefineryCost, Shrine, OrionUpgrade | — |
 | `NjGem` | 8 | 0..7 | — | `OptionsListAccount`, `Ninja` | `Ninja.GemstoneBonus` | DivinityStyle, SummonUnit | — |
-| `RGshard` | 8 | 0..7 | — | `StatueInfo`, `CurrentMap` | `MonsterKill`, `RoyalG.Statue_CanAfford` | DivinityStyle, SummonUnit | — |
 | `FarmCrop` | 330 | 0..329 | — | `FarmCrop`, `FarmUpg` | `removeitems`, `FarmingStuffs.CropSCbonus` | — | — |
 | `Plat` | 203 | 0..202 | — | `Tasks`, `Platforms` | `ItemToCraftCostTYPE`, `5sec` | — | — |
 | `VaultUpg` | 90 | 0..89 | — | `Research` | — | StorageOrder | JadeUpgrade, DreamUpgrade, NinjaUpgrade |
-| `TaskAchA` (as `TaskAch`) | 70 | 1..70 | — | `Number2Letter` | — | ArcadeBonus | WeeklyTask |
-| `TaskAchB` (as `TaskAch`) | 70 | 1..70 | — | `Number2Letter` | — | ArcadeBonus | WeeklyTask |
-| `TaskAchC` (as `TaskAch`) | 70 | 1..70 | — | `Number2Letter` | — | ArcadeBonus | WeeklyTask |
-| `TaskAchD` (as `TaskAch`) | 70 | 1..70 | — | `Number2Letter` | — | ArcadeBonus | WeeklyTask |
 | `Sushi` | 63 | 0..62 | — | `Sushi`, `Research` | `initialize3`, `SushiStuff.FuelGen` | — | — |
 | `GemP` (as `Gem`) | 55 | 1..57 (gaps) | — | `CalcTalentDL1` | `TalentCalc`, `Labb.Dist` | — | — |
 | `PachiUpgBar` | 50 | 0..49 | — | `ArcadeShopInfo` | — | InfiniteTerritory, JadeUpgrade, LegendTalent | JadeUpgrade, Upgrade, DreamUpgrade |
@@ -399,20 +393,20 @@ hints and nothing more.
 | `CaveBoss` | 15 | 0..14 | — | `QuestComplete` | — | AtomCollider | ArcadeBonus, BossDetail |
 | `FishTKline` | 15 | 0..14 | — | `FishingToolkit`, `PersonalValuesMap` | — | AtomCollider | Shrine, FishingToolkit, BigFishBonus |
 | `Start` | 13 | 0..12 | — | `StartupImgInst` | — | PetUpgrade | Statue |
-| `DivGod` | 11 | 0..10 | — | `Divinity`, `OptionsListAccount` | — | SaltLick | DivinityStyle |
-| `TaskRank` | 11 | 0..10 | — | `Tasks` | — | SaltLick | WeeklyTask |
-| `CaveRockd` (as `CaveRock`) | 10 | 0..9 | — | `Number2Letter` | — | GamingBox, ZenithMarket | Card |
-| `GamingPlanta` (as `GamingPlant`) | 10 | 0..9 | — | `Number2Letter`, `GamingSprout` | — | GamingBox, ZenithMarket | GamingPalette, GamingUpgrade, GamingSuperbits |
-| `GamingPlantb` (as `GamingPlant`) | 10 | 0..9 | — | `Number2Letter`, `GamingSprout` | — | GamingBox, ZenithMarket | GamingPalette, GamingBox, GamingUpgrade |
-| `GamingPlantc` (as `GamingPlant`) | 10 | 0..9 | — | `Number2Letter`, `GamingSprout` | — | GamingBox, ZenithMarket | GamingPalette, GamingUpgrade, GamingSuperbits |
-| `GamingPlantd` (as `GamingPlant`) | 10 | 0..9 | — | `Number2Letter`, `GamingSprout` | — | GamingBox, ZenithMarket | GamingPalette, GamingUpgrade, GamingSuperbits |
-| `GamingPlante` (as `GamingPlant`) | 10 | 0..9 | — | `Number2Letter`, `GamingSprout` | — | GamingBox, ZenithMarket | GamingPalette, GamingUpgrade, GamingSuperbits |
-| `GamingPlantf` (as `GamingPlant`) | 10 | 0..9 | — | `Number2Letter`, `GamingSprout` | — | GamingBox, ZenithMarket | GamingPalette, GamingUpgrade, GamingSuperbits |
-| `GamingPlantg` (as `GamingPlant`) | 10 | 0..9 | — | `Number2Letter`, `GamingSprout` | — | GamingBox, ZenithMarket | GamingPalette, GamingUpgrade, GamingSuperbits |
-| `GamingPlanth` (as `GamingPlant`) | 10 | 0..9 | — | `Number2Letter`, `GamingSprout` | — | GamingBox, ZenithMarket | GamingPalette, GamingUpgrade, GamingSuperbits |
-| `GamingPlanti` (as `GamingPlant`) | 10 | 0..9 | — | `Number2Letter`, `GamingSprout` | — | GamingBox, ZenithMarket | GamingPalette, GamingUpgrade, GamingSuperbits |
-| `GamingPlantj` (as `GamingPlant`) | 10 | 0..9 | — | `Number2Letter`, `GamingSprout` | — | GamingBox, ZenithMarket | GamingPalette, GamingUpgrade, GamingSuperbits |
-| `ResShape` | 10 | 0..9 | — | `Research` | — | GamingBox, ZenithMarket | ResearchGridBonus |
+| `DivGod` | 11 | 0..10 | — | `Divinity`, `OptionsListAccount` | — | SaltLick, ZenithMarket | DivinityStyle |
+| `TaskRank` | 11 | 0..10 | — | `Tasks` | — | SaltLick, ZenithMarket | WeeklyTask |
+| `CaveRockd` (as `CaveRock`) | 10 | 0..9 | — | `Number2Letter` | — | GamingBox | Card |
+| `GamingPlanta` (as `GamingPlant`) | 10 | 0..9 | — | `Number2Letter`, `GamingSprout` | — | GamingBox | GamingPalette, GamingUpgrade, GamingSuperbits |
+| `GamingPlantb` (as `GamingPlant`) | 10 | 0..9 | — | `Number2Letter`, `GamingSprout` | — | GamingBox | GamingPalette, GamingBox, GamingUpgrade |
+| `GamingPlantc` (as `GamingPlant`) | 10 | 0..9 | — | `Number2Letter`, `GamingSprout` | — | GamingBox | GamingPalette, GamingUpgrade, GamingSuperbits |
+| `GamingPlantd` (as `GamingPlant`) | 10 | 0..9 | — | `Number2Letter`, `GamingSprout` | — | GamingBox | GamingPalette, GamingUpgrade, GamingSuperbits |
+| `GamingPlante` (as `GamingPlant`) | 10 | 0..9 | — | `Number2Letter`, `GamingSprout` | — | GamingBox | GamingPalette, GamingUpgrade, GamingSuperbits |
+| `GamingPlantf` (as `GamingPlant`) | 10 | 0..9 | — | `Number2Letter`, `GamingSprout` | — | GamingBox | GamingPalette, GamingUpgrade, GamingSuperbits |
+| `GamingPlantg` (as `GamingPlant`) | 10 | 0..9 | — | `Number2Letter`, `GamingSprout` | — | GamingBox | GamingPalette, GamingUpgrade, GamingSuperbits |
+| `GamingPlanth` (as `GamingPlant`) | 10 | 0..9 | — | `Number2Letter`, `GamingSprout` | — | GamingBox | GamingPalette, GamingUpgrade, GamingSuperbits |
+| `GamingPlanti` (as `GamingPlant`) | 10 | 0..9 | — | `Number2Letter`, `GamingSprout` | — | GamingBox | GamingPalette, GamingUpgrade, GamingSuperbits |
+| `GamingPlantj` (as `GamingPlant`) | 10 | 0..9 | — | `Number2Letter`, `GamingSprout` | — | GamingBox | GamingPalette, GamingUpgrade, GamingSuperbits |
+| `ResShape` | 10 | 0..9 | — | `Research` | — | GamingBox | ResearchGridBonus |
 | `Coral` | 9 | 0..8 | — | `Spelunk`, `PixelHelperActor` | — | RefineryCost, Shrine, OrionUpgrade | CoralReefUpgrade |
 | `NjBorderS` | 9 | 1..9 | — | `Spelunk` | — | RefineryCost, Shrine, OrionUpgrade | StorageOrder |
 | `SumUpgBr` | 8 | 0..7 | — | `SummonUPG` | — | DivinityStyle, SummonUnit | SummonUpgrade, Upgrade, DreamUpgrade |
@@ -423,6 +417,10 @@ hints and nothing more.
 | `ResObj` | 80 | 0..79 | — | `Research` | — | — | ResearchGridBonus |
 | `CookingM` | 74 | 0..73 | — | `OriginPixelActor` | — | Meal | — |
 | `CookingMB` | 74 | 0..73 | — | `Cooking`, `DummyNumber4` | — | Meal | — |
+| `TaskAchA` (as `TaskAch`) | 70 | 1..70 | — | `Number2Letter` | — | — | WeeklyTask |
+| `TaskAchB` (as `TaskAch`) | 70 | 1..70 | — | `Number2Letter` | — | — | WeeklyTask |
+| `TaskAchC` (as `TaskAch`) | 70 | 1..70 | — | `Number2Letter` | — | — | WeeklyTask |
+| `TaskAchD` (as `TaskAch`) | 70 | 1..70 | — | `Number2Letter` | — | — | WeeklyTask |
 | `ClassIcons` | 66 | 0..65 | — | `CharacterClass`, `Lv0` | — | — | GuildIcon, Talent |
 | `EventShopBuy` | 54 | 0..53 | — | `Number2Letter` | — | — | SkullShop, FlurboShop, ArcadeBonus |
 | `RGresB` | 50 | 0..49 | — | `RoyalG` | — | InfiniteTerritory, JadeUpgrade, LegendTalent | — |
@@ -451,12 +449,12 @@ hints and nothing more.
 | `CaveElix` | 12 | 0..11 | — | `Spelunk` | — | LampWish | — |
 | `CaveRockf` (as `CaveRock`) | 12 | 0..11 | — | `Number2Letter` | — | LampWish | — |
 | `NjR` | 12 | 0..11 | — | `Ninja` | — | LampWish | — |
-| `CaveRocke` (as `CaveRock`) | 11 | 0..10 | — | `Number2Letter` | — | SaltLick | — |
-| `HoleWellFill` | 11 | 0..10 | — | `Holes` | — | SaltLick | — |
-| `ChestB` | 10 | 1..11 (gaps) | — | `OptionsListAccount`, `ColosseumInfo` | — | GamingBox, ZenithMarket | — |
-| `HoleFountainCoin` | 10 | 0..9 | — | `Holes` | — | GamingBox, ZenithMarket | — |
-| `HoleJar` | 10 | 0..9 | — | `Jars` | — | GamingBox, ZenithMarket | — |
-| `UIinventoryTabs` | 10 | 1..10 | — | `InventorySlotsOwned` | — | GamingBox, ZenithMarket | — |
+| `CaveRocke` (as `CaveRock`) | 11 | 0..10 | — | `Number2Letter` | — | SaltLick, ZenithMarket | — |
+| `HoleWellFill` | 11 | 0..10 | — | `Holes` | — | SaltLick, ZenithMarket | — |
+| `ChestB` | 10 | 1..11 (gaps) | — | `OptionsListAccount`, `ColosseumInfo` | — | GamingBox | — |
+| `HoleFountainCoin` | 10 | 0..9 | — | `Holes` | — | GamingBox | — |
+| `HoleJar` | 10 | 0..9 | — | `Jars` | — | GamingBox | — |
+| `UIinventoryTabs` | 10 | 1..10 | — | `InventorySlotsOwned` | — | GamingBox | — |
 | `CaveRockc` (as `CaveRock`) | 9 | 0..8 | — | `Number2Letter` | — | RefineryCost, Shrine, OrionUpgrade | — |
 | `NjWep` | 9 | 0..8 | — | `CustomMaps` | — | RefineryCost, Shrine, OrionUpgrade | — |
 | `CaveRockb` (as `CaveRock`) | 8 | 0..7 | — | `Number2Letter` | — | DivinityStyle, SummonUnit | — |
@@ -473,6 +471,7 @@ hints and nothing more.
 | `RAupg` | 84 | 0..83 | — | `Research` | — | — | — |
 | `SumUpgIc` | 82 | 0..81 | — | — | — | SummonUpgrade | SummonUpgrade, DreamUpgrade, BubbaUpgrade |
 | `RGres` | 80 | 0..79 | — | `RoyalResources`, `ArmoryUpg` | — | — | — |
+| `CaveShopUpg` | 68 | 0..67 | — | — | — | Upgrade | JadeUpgrade, SummonUpgrade, SkullShop |
 | `LegendTalentIcon` | 50 | 0..49 | — | — | — | InfiniteTerritory, JadeUpgrade, LegendTalent | LegendTalent, Talent, GuildIcon |
 | `HoleJarC` | 40 | 0..39 | — | `Holes` | — | — | — |
 | `Statue` | 32 | 1..32 | — | — | — | Statue | Statue |
@@ -513,15 +512,15 @@ hints and nothing more.
 | `HoleLampUpg` | 12 | 0..11 | — | — | — | LampWish | DreamUpgrade, LampWish, JadeUpgrade |
 | `PetUpg` | 12 | 0..11 | — | — | — | LampWish | PetUpgrade, PetGene, JadeUpgrade |
 | `TaskTab` | 12 | 1..12 | — | — | — | LampWish | WeeklyTask |
-| `PetUpgLv` | 11 | 1..11 | — | — | — | SaltLick | PetUpgrade, PetGene, JadeUpgrade |
-| `TournyBracketSubTitle0_` | 11 | 0..10 | — | — | — | SaltLick | SubTable |
-| `TournyBracketSubTitle1_` | 11 | 0..10 | — | — | — | SaltLick | SubTable |
-| `TournyBracketSubTitle2_` | 11 | 0..10 | — | — | — | SaltLick | SubTable |
-| `TournyBracketSubTitle3_` | 11 | 0..10 | — | — | — | SaltLick | SubTable |
-| `TournyBracketSubTitle4_` | 11 | 0..10 | — | — | — | SaltLick | SubTable |
-| `PetBrd` | 10 | 0..9 | — | — | — | GamingBox, ZenithMarket | PetUpgrade, PetGene |
-| `PrizeCardWin` | 10 | 0..9 | — | — | — | GamingBox, ZenithMarket | Card, CardDropChance |
-| `ResSqH` | 10 | 0..9 | — | — | — | GamingBox, ZenithMarket | ResearchGridBonus |
+| `PetUpgLv` | 11 | 1..11 | — | — | — | SaltLick, ZenithMarket | PetUpgrade, PetGene, JadeUpgrade |
+| `TournyBracketSubTitle0_` | 11 | 0..10 | — | — | — | SaltLick, ZenithMarket | SubTable |
+| `TournyBracketSubTitle1_` | 11 | 0..10 | — | — | — | SaltLick, ZenithMarket | SubTable |
+| `TournyBracketSubTitle2_` | 11 | 0..10 | — | — | — | SaltLick, ZenithMarket | SubTable |
+| `TournyBracketSubTitle3_` | 11 | 0..10 | — | — | — | SaltLick, ZenithMarket | SubTable |
+| `TournyBracketSubTitle4_` | 11 | 0..10 | — | — | — | SaltLick, ZenithMarket | SubTable |
+| `PetBrd` | 10 | 0..9 | — | — | — | GamingBox | PetUpgrade, PetGene |
+| `PrizeCardWin` | 10 | 0..9 | — | — | — | GamingBox | Card, CardDropChance |
+| `ResSqH` | 10 | 0..9 | — | — | — | GamingBox | ResearchGridBonus |
 | `CoralPlant` | 9 | 0..8 | — | — | — | RefineryCost, Shrine, OrionUpgrade | CoralReefUpgrade |
 | `DungStatTr` | 9 | 0..8 | — | — | — | RefineryCost, Shrine, OrionUpgrade | Statue, DungeonItem, DungeonEnemy |
 | `TowerType` | 9 | 0..8 | — | — | — | RefineryCost, Shrine, OrionUpgrade | Recipe, Building |
@@ -534,7 +533,6 @@ hints and nothing more.
 | `SummMob` | 8 | 0..7 | — | — | — | DivinityStyle, SummonUnit | SummonUnit, SummonUpgrade |
 | `Dung_Rank` | 91 | 0..90 | — | — | — | — | DungeonItem, DungeonEnemy, DungeonEnhancement |
 | `PachiShopICON` | 75 | 0..74 | — | — | — | — | GuildIcon, SkullShop, FlurboShop |
-| `CaveShopUpg` | 68 | 0..67 | — | — | — | — | JadeUpgrade, SummonUpgrade, SkullShop |
 | `ArcaneUpg` | 63 | 0..62 | — | — | — | — | JadeUpgrade, DreamUpgrade, NinjaUpgrade |
 | `GrimoireUpg` | 56 | 0..55 | — | — | — | — | DreamUpgrade, SummonUpgrade, JadeUpgrade |
 | `aBubbles` | 46 | 0..311 (gaps) | — | — | — | — | SubTable |
@@ -577,18 +575,18 @@ hints and nothing more.
 | `NjD` | 12 | 0..11 | — | — | — | LampWish | — |
 | `RooMG` | 12 | 0..11 | — | — | — | LampWish | — |
 | `TomeTop` | 12 | 0..11 | — | — | — | LampWish | — |
-| `HoleWellSedi` | 11 | 0..10 | — | — | — | SaltLick | — |
-| `UIclipHeader` | 11 | 0..101 (gaps) | — | — | — | SaltLick | — |
-| `CaveMainBG` | 10 | 0..9 | — | — | — | GamingBox, ZenithMarket | — |
-| `CaveRockExit` | 10 | 0..9 | — | — | — | GamingBox, ZenithMarket | — |
-| `CaveTile` | 10 | 0..9 | — | — | — | GamingBox, ZenithMarket | — |
-| `CogSm_` | 10 | 0..9 | — | — | — | GamingBox, ZenithMarket | — |
-| `Feaz` | 10 | 0..9 | — | — | — | GamingBox, ZenithMarket | — |
-| `HoleHarpNote` | 10 | 0..9 | — | — | — | GamingBox, ZenithMarket | — |
-| `RefSlot` | 10 | 0..9 | — | — | — | GamingBox, ZenithMarket | — |
-| `SushiButton` | 10 | 0..9 | — | — | — | GamingBox, ZenithMarket | — |
-| `aBuyBtn` | 10 | 0..9 | — | — | — | GamingBox, ZenithMarket | — |
-| `z_` | 10 | 0..9 | — | — | — | GamingBox, ZenithMarket | — |
+| `HoleWellSedi` | 11 | 0..10 | — | — | — | SaltLick, ZenithMarket | — |
+| `UIclipHeader` | 11 | 0..101 (gaps) | — | — | — | SaltLick, ZenithMarket | — |
+| `CaveMainBG` | 10 | 0..9 | — | — | — | GamingBox | — |
+| `CaveRockExit` | 10 | 0..9 | — | — | — | GamingBox | — |
+| `CaveTile` | 10 | 0..9 | — | — | — | GamingBox | — |
+| `CogSm_` | 10 | 0..9 | — | — | — | GamingBox | — |
+| `Feaz` | 10 | 0..9 | — | — | — | GamingBox | — |
+| `HoleHarpNote` | 10 | 0..9 | — | — | — | GamingBox | — |
+| `RefSlot` | 10 | 0..9 | — | — | — | GamingBox | — |
+| `SushiButton` | 10 | 0..9 | — | — | — | GamingBox | — |
+| `aBuyBtn` | 10 | 0..9 | — | — | — | GamingBox | — |
+| `z_` | 10 | 0..9 | — | — | — | GamingBox | — |
 | `Gbutton` | 9 | 1..9 | — | — | — | RefineryCost, Shrine, OrionUpgrade | — |
 | `Gpopup` | 9 | 0..8 | — | — | — | RefineryCost, Shrine, OrionUpgrade | — |
 | `HoleUItab` | 9 | 0..8 | — | — | — | RefineryCost, Shrine, OrionUpgrade | — |
