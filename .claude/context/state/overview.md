@@ -34,9 +34,12 @@ Measured, not estimated. Re-measure before trusting it.
   never can be. Every capture from here archives its inputs with no flag.
   `archive/blobs/` is frozen -- it is still the only copy of 76 of 1.19's
   pictures -- and `cache/blobs/` holds 16,646 unpacked ones that actually open.
-- `python -m idleonwikibot images --version 1.20` writes **17,440 PNGs in 26 seconds**
-  under readable names, in **907 directories, one per asset family**, with the
-  1,945 that have no family and every family of one in `_loose/` (decision 123). `python -m idleonwikibot release` assigns version numbers from
+- `python -m idleonwikibot images --version 1.20` writes **15,196 PNGs** under
+  readable names, in `<category>/<family>/`: the repository that accounts for a
+  picture decides the top folder where one does -- `Item/`, `Enemies/` -- and the
+  family names are clustered for the 76% where none does (decisions 123-126).
+  309 top-level folders, none loose among them. The 2,244 `_x1` copies are
+  catalogued but not exported. `python -m idleonwikibot release` assigns version numbers from
   `.claude/changes/`. Task 16, done 2026-08-26.
 - `python -m idleonwikibot app` serves the changelog, a rule browser and a data browser
   over the archive, stdlib `http.server` + `jinja2`. Task 07, done 2026-08-26 --

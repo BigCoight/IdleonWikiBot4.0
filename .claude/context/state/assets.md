@@ -31,8 +31,15 @@ been captured. Measure it at the second capture.
 | Family | 1,163 |
 | Resource | 1,083 |
 | Scene | 320 |
-| **Named** | **4,978 of 18,311 — 27.2%** |
-| Unnamed | 13,333 |
+| **Monster — new, decision 126** | **77** |
+| **Named** | **5,055 of 18,311 — 27.6%** |
+| Unnamed | 13,256 |
+
+`AssetRepo` had four routes and none of them was the other half of the game's two
+id namespaces, so `Boss2A.png` sat unnamed while `MonsterRepo` held its name --
+Efaunt. Measured exhaustively: **78 of the 13,234 unnamed image stems are an
+exact key in any repository at all**, and 77 of those are monsters. There is no
+larger seam of this kind left.
 
 **72 of the 353 gathered families need no binding at all**: every one of their
 files is already named, almost always because the filename *is* an item's

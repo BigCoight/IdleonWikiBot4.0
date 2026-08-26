@@ -305,12 +305,23 @@ a shared name becomes `DONTFILL (Ccards27).png`. The 76.1% with no display name
 keep the game's own internal name, which is unique across all 17,440.
 
 The files sit in a directory per family -- `UISkillIcon/` holds all 690 of them
-(decision 123). A family needs two members to earn one, because 2,377 of the
-3,284 families have exactly one and a folder each would be a worse flat directory
-rather than a better one; those and the 1,945 images with no trailing number go
-to `_loose/`. On 1.20a that is 907 directories and no files at the top level.
-Names do not change with the layout: uniqueness stays global, so a picture is
-not renamed by gaining or losing a sibling.
+(decision 123) -- inside a folder for whatever accounts for them. **The
+repository decides that** where one does (decision 125): the 2,412 pictures whose
+filename is an item's internal name go to `Item/`, the 112 that are a monster's
+go to `Enemies/`, and a family with a confirmed binding goes to that repository's
+category. The other 76% have no repository behind them, so their folder is
+clustered from the family names instead -- `aBrewBar` and `aBrewBox` under
+`aBrew/` -- and `overrides/asset_groups.toml` overrides that wherever the names
+do not say enough, as with the cards (decision 124).
+
+A family needs two members to earn a directory, because 2,377 of the 3,284 have
+exactly one; those and the images with no trailing number go to `_loose/`. The
+game's 2,244 `_x1` copies are left out entirely -- they stay in the catalogue,
+which is what the asset diff reads, but nobody wants to scroll past a second copy
+of every picture (decision 126). On 1.20a that is 15,196 files under 309
+top-level folders, with none loose among them. Names do not change with the
+layout: uniqueness stays global, so a picture is not renamed by gaining or losing
+a sibling.
 
 A capture that lacks an artefact records that it lacks it, and a comparison that
 needs a missing one says which command writes it rather than reporting no

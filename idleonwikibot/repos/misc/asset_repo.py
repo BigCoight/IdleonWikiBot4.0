@@ -29,6 +29,7 @@ from idleonwikibot.models.enums.asset_kind import AssetKind, NamedBy
 from idleonwikibot.models.item.item_detail import ItemDetail
 from idleonwikibot.models.misc.asset import Asset, split_family
 from idleonwikibot.repos.base import Loader, Repository
+from idleonwikibot.repos.enemy.monster_repo import MonsterRepo
 from idleonwikibot.repos.item.item_detail_repo import ItemDetailRepo
 from idleonwikibot.repos.overrides import FamilyBinding, asset_families
 from idleonwikibot.repos.registry import by_name
@@ -52,7 +53,7 @@ SCENES_SECTION = "_scenes"
 
 @dataclass
 class _Naming:
-    """The four routes to an asset's display name, and the order they are tried.
+    """The five routes to an asset's display name, and the order they are tried.
 
     The order is not arbitrary and each step of it was earned. An item's own
     internal name and Stencyl's resource table are the game saying what a file
@@ -68,6 +69,7 @@ class _Naming:
     """
 
     by_internal: dict[str, ItemDetail]
+    monsters: dict[str, str]
     resources: dict[str, str]
     scenes: dict[int, str]
     bindings: dict[str, Any]
@@ -88,6 +90,9 @@ class _Naming:
         item = self.by_internal.get(name)
         if item is not None:
             return item.render(), NamedBy.Item
+        monster = self.monsters.get(name)
+        if monster is not None:
+            return monster, NamedBy.Monster
         resource = self.resources.get(_resource_key(name))
         if resource:
             return resource, NamedBy.Resource
@@ -121,6 +126,10 @@ class AssetRepo(Repository[Asset]):
     category = "Misc"
 
     item_details: ItemDetailRepo
+    #: The other of the game's two id namespaces. 77 image filenames are a
+    #: monster's registration key -- `Boss2A`, `Bug10`, `Bandit_Bob` -- and had
+    #: no route to a name at all until Task 10.
+    monsters: MonsterRepo
 
     def build(self) -> None:
         sources = _Naming(
@@ -128,6 +137,11 @@ class AssetRepo(Repository[Asset]):
                 model.internal_name: model
                 for _key, model in self.item_details.items()
                 if model.internal_name
+            },
+            monsters={
+                key: model.render()
+                for key, model in self.monsters.items()
+                if model.render()
             },
             resources=self._resource_names(),
             scenes=self._scene_names(),

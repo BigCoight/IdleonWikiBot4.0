@@ -339,8 +339,11 @@ def test_a_shared_display_name_is_disambiguated_by_the_internal_name(
     # Measured on 1.20: 352 display names are shared by 1,566 images, and
     # `DONTFILL` alone covers 278. Writing them all to one filename would leave
     # 277 pictures silently overwritten.
+    # A family with no group of its own, so this stays a test about naming.
+    # `Ccards` would do as well but sits under `Cards/` in the shipped override
+    # file, and an edit there should not break a test about disambiguation.
     assets = [
-        {"id": f"assets/data/Ccards{n}.png", "kind": "IMAGE", "hash": "aa"}
+        {"id": f"assets/data/Zonk{n}.png", "kind": "IMAGE", "hash": "aa"}
         for n in (27, 28)
     ]
     names = {row["id"]: "DONTFILL" for row in assets}
@@ -355,8 +358,8 @@ def test_a_shared_display_name_is_disambiguated_by_the_internal_name(
     # Two members, so `Ccards` earns a directory -- and the disambiguation is
     # unchanged by that. Uniqueness stays global rather than per directory, so a
     # picture's name does not depend on how many siblings it happens to have.
-    assert (result.root / "Ccards" / "DONTFILL (Ccards27).png").is_file()
-    assert (result.root / "Ccards" / "DONTFILL (Ccards28).png").is_file()
+    assert (result.root / "Zonk" / "DONTFILL (Zonk27).png").is_file()
+    assert (result.root / "Zonk" / "DONTFILL (Zonk28).png").is_file()
 
 
 def test_an_unnamed_image_falls_back_to_its_internal_name(tmp_path: Path) -> None:
@@ -826,4 +829,4 @@ def test_two_families_may_not_land_in_one_directory(tmp_path: Path) -> None:
     # Both sanitise to `A_b`: the illegal characters map to the same "_".
     assets = _png_assets("A:b0", "A:b1", "A?b0", "A?b1")
     with pytest.raises(ValueError, match="both want the directory"):
-        module._folders(assets)
+        module._folders(assets, {})

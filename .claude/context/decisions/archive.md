@@ -592,3 +592,104 @@ in this directory, so they never collide and never need renumbering.
      The rule splitting `Ccards27` into a family and an index was written out
      three times -- repository, family tool, and nearly a third time here. It is
      now `models/misc/asset.py:split_family`, beside the two fields it fills in.
+
+124. **A family sits inside a group, clustered automatically and overridable by
+     hand.** The maintainer, 2026-08-26, immediately after decision 123: the 907
+     family directories should themselves be grouped, "all the cards in one
+     subfolder, the aBrew as well".
+
+     ``images/<group>/<family>/<file>.png``. Top level goes **907 -> 362**, and
+     no files sit among the folders.
+
+     **Clustering** gives the default: families sharing a leading camel-case word
+     are one group. 88 groups over 626 families, with no input from anybody --
+     which is what makes ``aBrew`` work on the day it lands. Three splitting
+     rules were each measured wrong first: a run of capitals is one word
+     (``UIAnvil`` is not ``U``+``I``+``Anvil``), a lone lowercase letter joins the
+     word after it (or the game's whole ``aBrew``/``bBar``/``cFood``/``dCard``
+     vocabulary collapses into four single-letter folders), and a one-word family
+     has no group.
+
+     **A group whose name comes out under three characters is discarded**, and
+     its families stay at the top level. Twelve of a hundred clusters go this way
+     -- ``2``, ``U``, ``M``, ``B``, ``S``, ``R``. A folder called ``2`` is
+     decision 22 in a new place: worse than no folder, because it looks like an
+     answer.
+
+     **An override wins wherever one is written**, not merely where clustering
+     had no opinion -- the entries worth writing are the ones the automatic
+     answer gets wrong. `overrides/asset_groups.toml` is what reaches the cards:
+     ``CardsA``-``CardsZ``, ``2CardsA``-``2CardsZ`` and ``Ccards`` are one thing
+     to a reader and *nothing in those names says so*, so no rule that grouped
+     them would avoid grouping everything else beginning with a digit.
+
+     That file is the one override here that **needs no evidence**, and the
+     reason is worth keeping: a family binding claims the game's data says
+     something and can be wrong about the game; a group claims only that you
+     would rather look for these pictures in one place, and can only be wrong
+     about what is useful.
+
+     Eight directories are a group *and* a family -- ``Dung/`` holds ``Dung0.png``
+     beside ``Dung/DungCredits/``. That is the reading a person wants and it
+     cannot collide, since a family is a directory and a picture keeps its
+     extension, but it arises from two rules meeting and neither mentions it, so
+     it is pinned by a test.
+
+     Verified on 1.20a: 17,440 written, 0 skipped, 17,440 distinct basenames, max
+     depth 3. Filenames are untouched -- the layout moves files, it never
+     renames one.
+
+125. **The repository that accounts for a picture decides its folder.** The
+     maintainer, 2026-08-26: *"I want all items in one folder... same with
+     enemies. Use the repo to determine the folders."* Sits above decision 124's
+     clustering, which now only decides for pictures no repository accounts for.
+
+     `VersionEntry.asset_categories()`, three routes, all read from the archived
+     export so it answers for a capture whose sections are long gone:
+
+     | Route | Images | Folder |
+     | --- | ---: | --- |
+     | the filename **is** an item's internal name | 2,412 | `Item/` |
+     | the filename is a **monster's** registration key | 112 | `Enemies/` |
+     | the family has a confirmed binding | 1,427 | that repo's category |
+
+     **3,951 of 17,440**, and that ceiling is the thing to know: 76% of the
+     game's pictures have no repository behind them at all. It ships far more art
+     than it ships data about, and a category invented for the rest would be a
+     guess.
+
+     Item beats monster where both apply -- 73 filenames are both, which is
+     decision 117's 52 ids again -- and it is a priority rather than a tiebreak:
+     it is the order `AssetRepo` already names in, and the picture the item route
+     named is the item's icon.
+
+     A categorised picture with no family is no longer loose: `Copper.png` goes to
+     `Item/`, not `_loose/`. Top level 907 -> 362 -> **309**.
+
+126. **Two naming routes added to `AssetRepo`, and the 1x copies are dropped from
+     the export.** The maintainer, 2026-08-26: *"there are a bunch of unnamed
+     files that are 100% in repos"*, then *"we can ignore the 1x, we only care
+     about the standard"*.
+
+     **Monster is the missing route.** `AssetRepo` had four, and none of them was
+     the other half of the game's two id namespaces -- so `Boss2A.png`,
+     `Bandit_Bob.png` and 75 more sat unnamed while `MonsterRepo` held their
+     names all along. `Boss2A` is Efaunt. Measured exhaustively first: **78** of
+     the 13,234 unnamed image stems are an exact key in any repository, and 77 of
+     them are monsters. Naming: 4,978 -> **5,055**.
+
+     **The 1x copies are 2,244 images and stay unnamed**, because they are not
+     wanted. A `Scale` route naming `Copper_x1` after `Copper` was built and
+     removed on the maintainer's word; the export skips them instead, which is
+     the larger win -- 17,440 files exported becomes **15,196**.
+
+     They stay in the **catalogue**, and that split is the point. `_assets.json`
+     and `AssetRepo` are the complete inventory the asset diff reads to say what
+     a patch redrew, so dropping a 1x copy there would make a redrawn one
+     invisible; dropping it from the export only means nobody scrolls past a
+     second copy of every picture. The count is printed, never silent.
+
+     **A name added here reaches the images at the next capture, not now.**
+     `images` reads the archived capture's own names, which is right -- it is
+     exporting that capture's art -- but it means the 77 monster names show as
+     internal names until 1.20a is captured again.
