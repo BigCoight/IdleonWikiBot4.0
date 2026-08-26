@@ -22,7 +22,7 @@ failure rather than silently missing data.
 from __future__ import annotations
 
 import re
-from collections.abc import Callable, Iterable
+from collections.abc import Callable
 from typing import Any
 
 from tree_sitter import Node
@@ -157,6 +157,16 @@ class Evaluator:
     # ------------------------------------------------------------------
 
     def evaluate(self, node: Node) -> Any:
+        """One parse node, evaluated by the handler named after its type.
+
+        Dispatch is by attribute lookup rather than a table, so adding support
+        for a construct is adding one ``_eval_<type>`` method and nothing else.
+
+        Raises:
+            UnsupportedConstruct: If there is no handler, carrying the node type,
+                a snippet and the offset. Never returns a partial value: a
+                section that half-evaluated would be recorded as data.
+        """
         handler = getattr(self, f"_eval_{node.type}", None)
         if handler is None:
             raise UnsupportedConstruct(
@@ -506,7 +516,3 @@ def _js_str(value: Any) -> str:
     return str(value)
 
 
-def evaluate_all(nodes: Iterable[Node], **kwargs: Any) -> list[Any]:
-    """Convenience helper: evaluate several nodes with one evaluator."""
-    evaluator = Evaluator(**kwargs)
-    return [evaluator.evaluate(node) for node in nodes]

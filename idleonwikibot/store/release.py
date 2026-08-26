@@ -81,11 +81,17 @@ class Fragment:
 class ReleaseResult:
     """What `release` assigned and wrote."""
 
+    #: The number just assigned.
     version: str
     previous: str
+    #: The shape counter, bumped only when the exported data's keys change. Two
+    #: captures with different values cannot be honestly compared until the older
+    #: one is re-derived (decision 96).
     format_version: int
     previous_format: int
+    #: The fragments folded into this release, in the order they are written out.
     fragments: list[Fragment] = field(default_factory=list)
+    #: The commit this made, or ``None`` when ``--no-commit`` was passed.
     committed: str | None = None
 
     @property

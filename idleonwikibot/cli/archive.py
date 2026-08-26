@@ -32,6 +32,12 @@ def add_parser(subcommands: argparse._SubParsersAction[argparse.ArgumentParser])
     add_archive_root(listing)
     listing.set_defaults(handler=run_list)
 
+    _add_capture(inner)
+    _add_relabel(inner)
+    _add_forget(inner)
+
+
+def _add_capture(inner: argparse._SubParsersAction[argparse.ArgumentParser]) -> None:
     grab = inner.add_parser(
         "capture",
         help="Archive a version that has already been extracted and exported.",
@@ -68,6 +74,8 @@ def add_parser(subcommands: argparse._SubParsersAction[argparse.ArgumentParser])
     add_common(grab)
     grab.set_defaults(handler=run_capture)
 
+
+def _add_relabel(inner: argparse._SubParsersAction[argparse.ArgumentParser]) -> None:
     rename = inner.add_parser(
         "relabel",
         help="Rename a capture. Touches no archived byte -- the label is data.",
@@ -77,6 +85,8 @@ def add_parser(subcommands: argparse._SubParsersAction[argparse.ArgumentParser])
     add_archive_root(rename)
     rename.set_defaults(handler=run_relabel)
 
+
+def _add_forget(inner: argparse._SubParsersAction[argparse.ArgumentParser]) -> None:
     drop = inner.add_parser(
         "forget",
         help="Remove a capture from the register, without a hand-edit.",

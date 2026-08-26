@@ -19,8 +19,10 @@ Measured, not estimated. Re-measure before trusting it.
 - 17,936 assets catalogued, **4,898 named (27.3%)** -- 318 of them by the scene
   table, read for the first time on 2026-08-25.
 - Four diffs: `sections-diff`, `data-diff`, `logic-diff`, `assets-diff`.
-- 510 tests, `ruff` and `mypy --strict` clean over 303 files, confirmed
-  2026-08-26 with Task 09's item batch landed.
+- **872 tests**, `ruff` and `mypy --strict` clean over **336 files**, confirmed
+  2026-08-26 with Task 08 landed. 298 of those tests are one parametrised case
+  per module, checking every module in the package imports -- `mypy` does not
+  execute anything and so cannot see a circular import.
 - The version archive holds six captures. **1.20's `N.js` and `default.pak` are
   archived**, so it is the first build that can be re-derived; the other five
   never can be. Every capture from here archives its inputs with no flag.
@@ -32,6 +34,11 @@ Measured, not estimated. Re-measure before trusting it.
 - `python -m idleonwikibot app` serves the changelog, a rule browser and a data browser
   over the archive, stdlib `http.server` + `jinja2`. Task 07, done 2026-08-26 --
   see `state/findings.md` for what it measured.
+- **The whole codebase is one package, `idleonwikibot/`, and the command is
+  `python -m idleonwikibot`** -- no install step, because `-m` puts the working
+  directory on `sys.path`. `generated/` holds the three regenerable trees;
+  `archive/` stays a sibling of it. The root is 13 entries, from 26. Task 08,
+  done 2026-08-26; the structural numbers are in `state/structural.md`.
 
 ## Outstanding work not in this job
 

@@ -180,6 +180,9 @@ class Repository[T: Model](ABC):
 
         3.0's equivalent printed ``"{name} not found in ItemRepo!!!"`` and returned
         an empty string, so a missing item became empty text on the wiki.
+
+        Raises:
+            KeyError: If the key is absent, naming the repository and the version.
         """
         try:
             return self._by_key[key]
@@ -230,7 +233,14 @@ class Repository[T: Model](ABC):
 
     @classmethod
     def dependencies(cls) -> dict[str, type[Repository[Any]]]:
-        """Annotated attributes whose type is another repository."""
+        """Annotated attributes whose type is another repository.
+
+        Raises:
+            TypeError: If the class's annotations cannot be resolved, which
+                happens when it is defined inside a function. Swallowing this
+                would drop a dependency and leave the attribute unset, surfacing
+                much later as an ``AttributeError`` far from its cause.
+        """
         found: dict[str, type[Repository[Any]]] = {}
         try:
             hints = get_type_hints(cls)
@@ -302,7 +312,12 @@ class Loader:
         return loader
 
     def get(self, repo_cls: type[Repository[Any]]) -> Any:
-        """Return the built instance of ``repo_cls``, building it if needed."""
+        """Return the built instance of ``repo_cls``, building it if needed.
+
+        Raises:
+            DependencyCycle: If the repository is already being built further up
+                this call, with the whole chain in the message.
+        """
         if repo_cls in self._built:
             return self._built[repo_cls]
 

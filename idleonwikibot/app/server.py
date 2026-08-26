@@ -78,6 +78,13 @@ class Handler(BaseHTTPRequestHandler):
         pass  # noqa: A002 - stdlib's signature; a developer tool needs no access log
 
     def do_GET(self) -> None:
+        """Serve one request, turning a missing thing into a 404 with its reason.
+
+        The three caught exceptions are all "you asked for something that is not
+        there" -- an unknown label, a bad query value, a capture that never held
+        the artefact. Anything else propagates and reaches the terminal, because
+        a local read-only app hiding its own bugs behind a 404 helps nobody.
+        """
         split = urlsplit(self.path)
         query = {k: v[0] for k, v in parse_qs(split.query).items()}
         try:

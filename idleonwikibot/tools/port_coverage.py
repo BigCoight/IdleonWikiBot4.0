@@ -231,60 +231,94 @@ def classify(source: Path, version: str) -> tuple[list[Row], list[str]]:
     from idleonwikibot.tools.port import candidates, survey
 
     triage = load_map()
-    notes = {k: _text(v) for k, v in triage.get("note", {}).items()}
-    renamed = triage.get("renamed", {})
-    dropped = triage.get("dropped", {})
-
     found = candidates(source)
     by_name = {c.repo: c for c in found}
     ported = {r.__name__: r for r in all_repositories()}
     verify(triage, set(by_name), ported)
 
     made, blocked = survey(source, version)
-    ready = {spec.repo for spec in made}
+    context = _Triage(
+        notes={k: _text(v) for k, v in triage.get("note", {}).items()},
+        renamed=triage.get("renamed", {}),
+        dropped=triage.get("dropped", {}),
+        ported=set(ported),
+        ready={spec.repo for spec in made},
+        blocked=blocked,
+    )
 
-    rows: list[Row] = []
-    for cand in sorted(found, key=lambda c: (c.area, c.repo)):
+    rows = [
+        context.row(cand, source, version)
+        for cand in sorted(found, key=lambda c: (c.area, c.repo))
+    ]
+    claimed = {entry["to"] for entry in context.renamed.values()}
+    fresh = sorted(set(ported) - set(by_name) - claimed)
+    return rows, fresh
+
+
+@dataclass
+class _Triage:
+    """Everything a repository is judged against, gathered once.
+
+    The buckets are mutually exclusive and the order they are tested in is the
+    answer to "who says so": 4.0 having the class is the strongest evidence
+    there is, then a hand-confirmed rename, then a hand-confirmed drop, then
+    what the generator can prove, and only then the generator's own account of
+    why it could not.
+    """
+
+    #: Hand-written caveats, by source repository name. Dropped from a row once
+    #: the work is done -- a caveat about a decision already taken misleads.
+    notes: dict[str, str]
+    #: Hand-confirmed renames, each carrying the evidence `verify` re-checks.
+    renamed: dict[str, Any]
+    #: Hand-confirmed decisions never to port, with the reason.
+    dropped: dict[str, Any]
+    #: 4.0 class names that exist. The strongest evidence there is.
+    ported: set[str]
+    #: Source repositories the generator can prove a mapping for.
+    ready: set[str]
+    #: The generator's own account of why it could not, by repository.
+    blocked: dict[str, str]
+
+    def row(self, cand: Any, source: Path, version: str) -> Row:
         section = next((s for s in cand.sections if s), None) or (
             cand.aliases[0] if cand.aliases else "--"
         )
-        note = notes.get(cand.repo, "")
-        if cand.repo in ported:
-            bucket, group, detail = PORTED, PORTED, ""
-        elif cand.repo in renamed:
-            entry = renamed[cand.repo]
-            bucket, group = RENAMED, RENAMED
-            detail = f"`{entry['to']}` -- {_text(entry['evidence'])}"
-        elif cand.repo in dropped:
-            entry = dropped[cand.repo]
-            bucket, group = DROPPED, DROPPED
-            detail = f"{_text(entry['reason'])} -- {_text(entry['evidence'])}"
-        elif cand.repo in ready:
-            bucket, group, detail = OUTSTANDING, "Ready to port", "the mapping is provable"
-        else:
-            reason = blocked[cand.repo]
-            bucket, group = OUTSTANDING, group_for(reason)
-            detail = reason
-            hint = (
-                _index_hint(source, cand.repo, section, version)
-                if group == "Indexed into a ragged section"
-                else None
-            )
-            # The widths and the index names answer different halves of the same
-            # question -- how the section is shaped, and which of its rows this
-            # repository wants -- so the hint is added to the reason rather than
-            # standing in for it.
-            detail = f"{reason}; {hint}" if hint else reason
+        bucket, group, detail = self._bucket(cand.repo, section, source, version)
+        note = self.notes.get(cand.repo, "")
         # A note qualifies work still to do, so it is dropped once the work is
         # done. Keeping it on a ported row would leave a caveat standing about a
         # decision that has already been taken one way or the other.
         if note and bucket != PORTED:
             detail = f"{detail}. {note}"
-        rows.append(Row(cand.repo, cand.area, section, bucket, group, detail))
+        return Row(cand.repo, cand.area, section, bucket, group, detail)
 
-    claimed = {entry["to"] for entry in renamed.values()}
-    fresh = sorted(set(ported) - set(by_name) - claimed)
-    return rows, fresh
+    def _bucket(
+        self, repo: str, section: str, source: Path, version: str
+    ) -> tuple[str, str, str]:
+        if repo in self.ported:
+            return PORTED, PORTED, ""
+        if repo in self.renamed:
+            entry = self.renamed[repo]
+            return RENAMED, RENAMED, f"`{entry['to']}` -- {_text(entry['evidence'])}"
+        if repo in self.dropped:
+            entry = self.dropped[repo]
+            reason = f"{_text(entry['reason'])} -- {_text(entry['evidence'])}"
+            return DROPPED, DROPPED, reason
+        if repo in self.ready:
+            return OUTSTANDING, "Ready to port", "the mapping is provable"
+        reason = self.blocked[repo]
+        group = group_for(reason)
+        hint = (
+            _index_hint(source, repo, section, version)
+            if group == "Indexed into a ragged section"
+            else None
+        )
+        # The widths and the index names answer different halves of the same
+        # question -- how the section is shaped, and which of its rows this
+        # repository wants -- so the hint is added to the reason rather than
+        # standing in for it.
+        return OUTSTANDING, group, f"{reason}; {hint}" if hint else reason
 
 
 def _index_hint(source: Path, repo: str, section: str, version: str) -> str | None:
@@ -342,12 +376,52 @@ def _table(rows: list[Row], detail_header: str | None = None) -> list[str]:
 
 
 def render(rows: list[Row], fresh: list[str], version: str, source: Path) -> str:
-    counts = {b: sum(1 for r in rows if r.bucket == b) for b in
-              (PORTED, RENAMED, DROPPED, OUTSTANDING)}
-    total = len(rows)
+    """The whole coverage report: a summary, then one section per bucket."""
+    counts = {
+        bucket: sum(1 for r in rows if r.bucket == bucket)
+        for bucket in (PORTED, RENAMED, DROPPED, OUTSTANDING)
+    }
+    return "\n".join(
+        [
+            *_summary(counts, len(rows), version, source),
+            *_outstanding(rows, counts),
+            "## Renamed",
+            "",
+            "Present in 4.0 under another name. The evidence is a shared section and",
+            "a field comparison, checked on every run — see `overrides/port_map.toml`.",
+            "",
+            *_table([r for r in rows if r.bucket == RENAMED], "4.0 name and evidence"),
+            "## Dropped",
+            "",
+            "Deliberately never ported.",
+            "",
+            *_table([r for r in rows if r.bucket == DROPPED], "Reason"),
+            "## Ported",
+            "",
+            "Already in 4.0 under the same name.",
+            "",
+            *_table([r for r in rows if r.bucket == PORTED]),
+            *_new_in_40(fresh),
+        ]
+    )
+
+
+def _summary(
+    counts: dict[str, int], total: int, version: str, source: Path
+) -> list[str]:
+    """The headline number, and what it is a fraction of.
+
+    The denominator is stated in prose because it is the part that has been got
+    wrong: dropped repositories are left out of it, and every repository in the
+    source tree appears in exactly one row further down, so the buckets can be
+    added up and checked against it.
+    """
     wanted = total - counts[DROPPED]
     done = counts[PORTED] + counts[RENAMED]
-
+    regenerate = (
+        f"python -m idleonwikibot.tools.port_coverage "
+        f"--source {source.as_posix()} --version {version}"
+    )
     lines = [
         "# Port coverage from 3.0",
         "",
@@ -372,7 +446,7 @@ def render(rows: list[Row], fresh: list[str], version: str, source: Path) -> str
         "Regenerate with:",
         "",
         "```bash",
-        f"python -m idleonwikibot.tools.port_coverage --source {source.as_posix()} --version {version}",
+        regenerate,
         "```",
         "",
         "| Bucket | Count |",
@@ -380,10 +454,16 @@ def render(rows: list[Row], fresh: list[str], version: str, source: Path) -> str
     ]
     for bucket in (PORTED, RENAMED, DROPPED, OUTSTANDING):
         lines.append(f"| [{bucket}](#{_anchor(bucket)}) | {counts[bucket]} |")
-    lines += ["| **Total** | **" + str(total) + "** |", ""]
+    lines += [f"| **Total** | **{total}** |", ""]
+    return lines
 
-    lines += ["## Outstanding", "", "What is left, hardest last.", "",
-              "| Group | Count |", "| --- | ---: |"]
+
+def _outstanding(rows: list[Row], counts: dict[str, int]) -> list[str]:
+    """What is left, grouped by what is blocking it, hardest last."""
+    lines = [
+        "## Outstanding", "", "What is left, hardest last.", "",
+        "| Group | Count |", "| --- | ---: |",
+    ]
     for group, _, _ in GROUPS:
         n = sum(1 for r in rows if r.bucket == OUTSTANDING and r.group == group)
         if n:
@@ -393,19 +473,12 @@ def render(rows: list[Row], fresh: list[str], version: str, source: Path) -> str
         chosen = [r for r in rows if r.bucket == OUTSTANDING and r.group == group]
         if chosen:
             lines += [f"### {group}", "", blurb, "", *_table(chosen, "Reason")]
+    return lines
 
-    lines += ["## Renamed", "",
-              "Present in 4.0 under another name. The evidence is a shared section and",
-              "a field comparison, checked on every run — see `overrides/port_map.toml`.",
-              "", *_table([r for r in rows if r.bucket == RENAMED], "4.0 name and evidence")]
 
-    lines += ["## Dropped", "", "Deliberately never ported.", "",
-              *_table([r for r in rows if r.bucket == DROPPED], "Reason")]
-
-    lines += ["## Ported", "", "Already in 4.0 under the same name.", "",
-              *_table([r for r in rows if r.bucket == PORTED])]
-
-    lines += [
+def _new_in_40(fresh: list[str]) -> list[str]:
+    """Repositories 3.0 never had. Not a port, and not in the denominator."""
+    return [
         "## New in 4.0",
         "",
         "Repositories with no counterpart in the source tree at all. These are not a",
@@ -416,7 +489,6 @@ def render(rows: list[Row], fresh: list[str], version: str, source: Path) -> str
         *[f"| `{name}` |" for name in fresh],
         "",
     ]
-    return "\n".join(lines)
 
 
 def main() -> None:

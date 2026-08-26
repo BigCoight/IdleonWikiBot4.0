@@ -22,9 +22,11 @@ writes the shortlist of families still to identify.
 from __future__ import annotations
 
 import re
+from dataclasses import dataclass, field
 from typing import Any
 
 from idleonwikibot.models.enums.asset_kind import AssetKind, NamedBy
+from idleonwikibot.models.item.item_detail import ItemDetail
 from idleonwikibot.models.misc.asset import Asset
 from idleonwikibot.repos.base import Loader, Repository
 from idleonwikibot.repos.item.item_detail_repo import ItemDetailRepo
@@ -52,6 +54,72 @@ RESOURCES_SECTION = "_resources"
 SCENES_SECTION = "_scenes"
 
 
+@dataclass
+class _Naming:
+    """The four routes to an asset's display name, and the order they are tried.
+
+    The order is not arbitrary and each step of it was earned. An item's own
+    internal name and Stencyl's resource table are the game saying what a file
+    is, so they come first. The scene table comes before the family bindings
+    deliberately: `scene-15` also splits into the family `scene-` at index 15, so
+    a binding on that prefix would otherwise shadow the game's own answer. The
+    family route is last because it is the only one that rests on a human's
+    confirmed judgement rather than on something the game itself says.
+
+    Anything none of the four names is left `Unnamed`, never guessed at. A
+    minified name is worse than admitting the file is unidentified, because it
+    looks like an answer (decision 22).
+    """
+
+    by_internal: dict[str, ItemDetail]
+    resources: dict[str, str]
+    scenes: dict[int, str]
+    bindings: dict[str, Any]
+    loader: Loader
+    #: Repositories fetched for a family binding, kept so a binding used by 690
+    #: files resolves its repository once.
+    targets: dict[str, Repository[Any]] = field(default_factory=dict)
+
+    def name_for(
+        self, name: str, family: str | None, index: int | None
+    ) -> tuple[str | None, NamedBy]:
+        """The best name for one file, and which route produced it.
+
+        The route is returned alongside the name because it is what makes the
+        27.3% named figure meaningful: a name from the game's own tables and a
+        name from a human's confirmed binding are not the same claim.
+        """
+        item = self.by_internal.get(name)
+        if item is not None:
+            return item.render(), NamedBy.Item
+        resource = self.resources.get(_resource_key(name))
+        if resource:
+            return resource, NamedBy.Resource
+        scene = self.scenes.get(_scene_id(name))
+        if scene:
+            return scene, NamedBy.Scene
+        return self._by_family(family, index)
+
+    def _by_family(
+        self, family: str | None, index: int | None
+    ) -> tuple[str | None, NamedBy]:
+        """The row a confirmed family binding says this file is a picture of.
+
+        A binding that resolves to no row still yields no name and no route: the
+        family is right about which table, and simply has more pictures in it
+        than the table has rows.
+        """
+        if family is None or family not in self.bindings:
+            return None, NamedBy.Unnamed
+        binding = self.bindings[family]
+        repo = self.targets.get(binding.repo)
+        if repo is None:
+            repo = self.loader.get(by_name(binding.repo))
+            self.targets[binding.repo] = repo
+        display = _row_name(repo, index, binding)
+        return display, NamedBy.Family if display is not None else NamedBy.Unnamed
+
+
 class AssetRepo(Repository[Asset]):
     sections = ("_assets",)
     category = "Misc"
@@ -59,54 +127,27 @@ class AssetRepo(Repository[Asset]):
     item_details: ItemDetailRepo
 
     def build(self) -> None:
-        by_internal = {
-            model.internal_name: model
-            for _key, model in self.item_details.items()
-            if model.internal_name
-        }
-        resources = self._resource_names()
-        scenes = self._scene_names()
-        bindings = asset_families()
-        # Family bindings name repositories at runtime rather than through an
-        # annotation, so they are fetched from the shared loader. It is the same
-        # loader that built this repository, so ordering and cycle detection
-        # still apply.
-        loader = Loader.for_version(self.version)
-        targets: dict[str, Repository[Any]] = {}
+        sources = _Naming(
+            by_internal={
+                model.internal_name: model
+                for _key, model in self.item_details.items()
+                if model.internal_name
+            },
+            resources=self._resource_names(),
+            scenes=self._scene_names(),
+            bindings=asset_families(),
+            # Family bindings name repositories at runtime rather than through an
+            # annotation, so they are fetched from the shared loader. It is the
+            # same loader that built this repository, so ordering and cycle
+            # detection still apply.
+            loader=Loader.for_version(self.version),
+        )
 
         for record in self.section():
             path = str(record["id"])
             name = path.rsplit("/", 1)[-1].rsplit(".", 1)[0]
             family, index = _split(name)
-
-            display: str | None = None
-            named_by = NamedBy.Unnamed
-
-            item = by_internal.get(name)
-            resource = resources.get(_resource_key(name))
-            scene = scenes.get(_scene_id(name))
-            if item is not None:
-                display = item.render()
-                named_by = NamedBy.Item
-            elif resource:
-                display = resource
-                named_by = NamedBy.Resource
-            elif scene:
-                # Ahead of the family route deliberately. `scene-15` also splits
-                # into the family `scene-` at index 15, so a binding on that
-                # prefix would otherwise shadow the game's own answer.
-                display = scene
-                named_by = NamedBy.Scene
-            elif family is not None and family in bindings:
-                binding = bindings[family]
-                repo = targets.get(binding.repo)
-                if repo is None:
-                    repo = loader.get(by_name(binding.repo))
-                    targets[binding.repo] = repo
-                display = _row_name(repo, index, binding)
-                if display is not None:
-                    named_by = NamedBy.Family
-
+            display, named_by = sources.name_for(name, family, index)
             self.add(
                 path,
                 Asset(
@@ -121,7 +162,6 @@ class AssetRepo(Repository[Asset]):
                     index=index,
                 ),
             )
-
 
     def _resource_names(self) -> dict[str, str]:
         """Stencyl's names for the numbered assets, keyed by filename prefix.
@@ -215,8 +255,11 @@ def _row_name(
     # field it keys itself on is the fallback -- a card's key is `A7`, which is
     # an identifier rather than a name.
     keyed = getattr(getattr(row, "Meta", None), "match_on", None)
-    for field in ("display_name", "name", keyed):
-        if field and isinstance(value := getattr(row, field, None), str) and value.strip():
+    for attribute in ("display_name", "name", keyed):
+        if not attribute:
+            continue
+        value = getattr(row, attribute, None)
+        if isinstance(value, str) and value.strip():
             return value.strip()
     rendered = row.render().strip()
     return rendered or None

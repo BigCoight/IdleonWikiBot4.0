@@ -91,7 +91,14 @@ class VersionTable:
     path: Path = VERSIONS_FILE
 
     def rows(self) -> list[VersionLabel]:
-        """Every row, in file order."""
+        """Every row, in file order.
+
+        An absent file is no labels yet, not an error.
+
+        Raises:
+            ValueError: If the file exists but holds no rows table, which means it
+                has been hand-edited into a shape this cannot read.
+        """
         if not self.path.is_file():
             return []
         with self.path.open("rb") as handle:

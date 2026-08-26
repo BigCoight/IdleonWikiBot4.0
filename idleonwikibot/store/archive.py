@@ -249,7 +249,15 @@ class Archive:
     # ------------------------------------------------------------------
 
     def entries(self) -> list[VersionEntry]:
-        """Every capture, in capture order, labelled from the version table."""
+        """Every capture, in capture order, labelled from the version table.
+
+        An absent index is an empty archive, not an error -- that is a fresh
+        checkout.
+
+        Raises:
+            ValueError: If the index exists but holds no list of versions. The
+                one directory with no second copy does not get to be guessed at.
+        """
         if not self.index_path.is_file():
             return []
         payload = json.loads(self.index_path.read_text(encoding="utf-8"))
@@ -263,6 +271,13 @@ class Archive:
         ]
 
     def write(self, entries: list[VersionEntry]) -> None:
+        """Replace the register with these entries, in this order.
+
+        Order is capture order and is meaningful, so this writes the list it is
+        given rather than sorting. The whole file is rewritten each time: it is a
+        few hundred lines, and a partial update to the index of the one
+        directory with no second copy is not worth the speed.
+        """
         self.root.mkdir(parents=True, exist_ok=True)
         self.index_path.write_text(
             json.dumps(

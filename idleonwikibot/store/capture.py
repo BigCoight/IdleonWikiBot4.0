@@ -38,7 +38,7 @@ from idleonwikibot.diff.data import load_keyed
 from idleonwikibot.export.json_export import compact
 from idleonwikibot.extract.manifest import read_manifest
 from idleonwikibot.extract.pak import Pak
-from idleonwikibot.extract.runner import ASSETS_SECTION, RESOURCES_SECTION
+from idleonwikibot.extract.runner import ASSETS_SECTION
 from idleonwikibot.logic.rules import RULES_FILE
 from idleonwikibot.store.archive import Archive
 from idleonwikibot.store.blobs import digest_of
@@ -47,15 +47,14 @@ from idleonwikibot.store.release import format_version
 
 #: Where each artefact comes from in the live tree. ``sections`` and ``exported``
 #: name which root it is relative to.
+#: Every artefact a capture stores, and where it is read from. The resource table
+#: is deliberately absent: it only exists to name assets during extraction, and
+#: those names reach the archive inside ``AssetRepo`` in ``data.json``.
 SOURCES: dict[Artefact, tuple[str, str]] = {
     Artefact.MANIFEST: ("sections", "_manifest.json"),
     Artefact.ASSETS: ("sections", f"{ASSETS_SECTION}.json"),
     Artefact.RULES: ("exported", f"logic/{RULES_FILE}"),
 }
-
-#: Not captured. The resource table only exists to name assets during extraction,
-#: and those names reach the archive inside ``AssetRepo`` in ``data.json``.
-UNCAPTURED = (RESOURCES_SECTION,)
 
 #: The one kind of asset whose distinct pictures are counted. Sounds and music are
 #: 51 MB between them on 1.19 and no changelog has ever shown one.
@@ -189,28 +188,16 @@ def capture(
     destination.mkdir(parents=True, exist_ok=True)
 
     written, missing, data = collect(version, roots, exported_root, destination)
-
-    manifest = json.loads(
-        (destination / Artefact.MANIFEST.filename).read_text(encoding="utf-8")
-    )
-
-    assets = _archived_assets(destination, written)
     result = CaptureResult(
-        entry=VersionEntry(
+        entry=_entry(
+            destination,
+            written,
+            data,
             sha256=sha256,
-            captured=datetime.now().isoformat(" ", "seconds"),
-            directory=directory_name,
+            directory_name=directory_name,
             label=label,
-            steam_build=build_id,
-            format_version=format_version(),
-            sections=manifest.get("extracted"),
-            repositories=None if data is None else len(data),
-            assets=None if assets is None else len(assets),
-            rules=_rule_count(destination, written),
-            # Distinct pictures, not images: 837 of 1.19's 17,069 images are
-            # byte-identical to another one.
-            blobs=None if assets is None else len(set(_image_hashes(assets).values())),
-            provenance=dict(existing.provenance) if existing is not None else {},
+            build_id=build_id,
+            existing=existing,
         ),
         written=written,
         missing=missing,
@@ -219,6 +206,46 @@ def capture(
     result.labelled = archive.record(result.entry)
     result.table = archive.versions.path
     return result
+
+
+def _entry(
+    destination: Path,
+    written: list[Artefact],
+    data: dict[str, Any] | None,
+    *,
+    sha256: str,
+    directory_name: str,
+    label: str,
+    build_id: str | None,
+    existing: VersionEntry | None,
+) -> VersionEntry:
+    """The register line for one capture: what it holds, counted from what landed.
+
+    Every count is read back off the archived copy rather than carried over from
+    the run that produced it. A capture that recorded what it *meant* to write
+    would be the one artefact in the tree whose own account of itself could not
+    be checked against it.
+    """
+    manifest = json.loads(
+        (destination / Artefact.MANIFEST.filename).read_text(encoding="utf-8")
+    )
+    assets = _archived_assets(destination, written)
+    return VersionEntry(
+        sha256=sha256,
+        captured=datetime.now().isoformat(" ", "seconds"),
+        directory=directory_name,
+        label=label,
+        steam_build=build_id,
+        format_version=format_version(),
+        sections=manifest.get("extracted"),
+        repositories=None if data is None else len(data),
+        assets=None if assets is None else len(assets),
+        rules=_rule_count(destination, written),
+        # Distinct pictures, not images: 837 of 1.19's 17,069 images are
+        # byte-identical to another one.
+        blobs=None if assets is None else len(set(_image_hashes(assets).values())),
+        provenance=dict(existing.provenance) if existing is not None else {},
+    )
 
 
 def _store_inputs(

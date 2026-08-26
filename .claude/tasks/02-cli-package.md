@@ -1,7 +1,7 @@
 # Task 02 — Split `cli.py` into a package
 
-**Status: ABSORBED INTO TASK 08, 2026-08-26 (decision 94).** Not cancelled --
-the work is real and still has to happen. What changed is that it stopped needing
+**Status: DONE inside Task 08, 2026-08-26.** Absorbed by decision 94, executed
+as Task 08's first phase. What changed is that it stopped needing
 its own spawn.
 
 Task 08 was already blocked on this one and already owns 'everything not owned
@@ -67,3 +67,35 @@ are ten commands and they are code.
 - `python -m idleonwikibot --help` lists the same commands in the same order.
 - No module in `cli/` exceeds 120 lines.
 - Tests, ruff, mypy clean.
+
+
+## What it came out as, 2026-08-26
+
+Twelve modules, not the brief's nine, because Tasks 01, 07 and 16 added six more
+commands after this was written: `cli/` now holds `common.py` and one module each
+for `extract`, `export` (+`validate`), `logic`, `sections`, `diff` (all four),
+`game`, `app`, `update`, `archive` (all four subcommands), `changelog`, `images`
+and `release`.
+
+**The two-function contract became one.** Five modules carry more than one
+command, so a single `run` could never have been their entry point; every parser
+already declares its own handler through `set_defaults`, so `add_parser` is all
+`cli/__init__.py` ever calls. Decision 104.
+
+**Two modules exceed the 120-line cap**: `cli/archive.py` at 191 and `cli/diff.py`
+at 155. Each holds one argparse subcommand group, and splitting one across two
+modules would mean two files cooperating to build a single `add_subparsers`.
+Decision 105. Every other module is under 120.
+
+**`--exported-root` is the only visible change**, which is what this brief asked
+for: it carried one wording on `export` and was missing entirely from `validate`,
+`update`, `archive capture` and `images`, all of which read the directory. Every
+other command's `--help` is byte-identical to the old file's, argument order
+included, and ten real invocations across five commands and two error paths --
+845 lines of output -- compare identical.
+
+**One bug fixed.** `logic --markdown` was detected by looking for the string in
+`sys.argv`, because a bare flag and an absent one both leave the value `None`.
+That argv belongs to the process, so `main(["logic", ..., "--markdown"])` wrote
+nothing and returned success. `argparse.SUPPRESS` carries the distinction
+instead. Command-line behaviour is unchanged, and `tests/test_cli.py` pins it.

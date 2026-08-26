@@ -15,12 +15,20 @@ from typing import Any
 class SectionResult:
     """What happened to one candidate section."""
 
+    #: The section's own name, as the game calls it.
     name: str
+    #: The object the data function hangs off in the bundle.
     owner: str
+    #: The bundle module it was found in, where that is known.
     module: str | None
+    #: Byte offset of the definition, for finding it again in a 24 MB file.
     offset: int
-    status: str  # "extracted" | "empty" | "failed"
+    #: ``"extracted"``, ``"empty"`` or ``"failed"``. A candidate that could not be
+    #: evaluated is recorded with its reason and never dropped -- an absent
+    #: section and a broken one look identical from the file listing alone.
+    status: str
     entries: int = 0
+    #: Why it failed, when it did. Always set for ``"failed"``.
     error: str | None = None
 
 

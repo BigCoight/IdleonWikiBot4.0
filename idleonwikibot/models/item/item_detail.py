@@ -10,23 +10,6 @@ from idleonwikibot.models.base import Model
 from idleonwikibot.models.enums.type_gen import TypeGen
 from idleonwikibot.models.types import Count, DisplayText, TitleText
 
-#: What the game puts in ``lvReqToCraft`` when the item is not craftable. These are
-#: category labels, not levels: see :class:`ItemDetail`.
-CRAFT_CATEGORIES = frozenset(
-    {
-        "DUNGEON",
-        "NPC",
-        "TalentPoints",
-        "KeysAll",
-        "ObolFragments",
-        "AFKdoubles",
-        "ColosseumTickets",
-        "DeliveryBoxMisc",
-        "SilverPens",
-        "Gems",
-    }
-)
-
 
 class ItemDetail(Model):
     """The common block every item definition carries.
@@ -65,7 +48,12 @@ class ItemDetail(Model):
     level_req_to_craft: Count | None = None
 
     #: Where a non-craftable item comes from instead. The game overloads a single
-    #: field for both: a number for craftables, a category label such as
+    #: field for both: a number for craftables, and one of ten category labels
+    #: otherwise -- DUNGEON, NPC, TalentPoints, KeysAll, ObolFragments,
+    #: AFKdoubles, ColosseumTickets, DeliveryBoxMisc, SilverPens, Gems. The
+    #: labels are not validated against that list: a new one is a new source of
+    #: items, not a bad row, and the coercion below tells them apart by whether
+    #: the value is a number. A category label such as
     #: ``"DUNGEON"`` or ``"TalentPoints"`` otherwise. 3.0 forced the whole field
     #: through an integer type that returned -1 on failure, so all 82 items with a
     #: label silently recorded a crafting level of -1.

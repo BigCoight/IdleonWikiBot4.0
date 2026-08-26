@@ -82,7 +82,13 @@ class Version:
         )
 
     def manifest(self) -> dict[str, Any]:
-        """The extraction manifest, listing every candidate and its outcome."""
+        """The extraction manifest, listing every candidate and its outcome.
+
+        Raises:
+            FileNotFoundError: If the version was extracted by something that did
+                not write one. Every extraction run writes it, so its absence
+                means the directory is not an extraction.
+        """
         path = self.directory / "_manifest.json"
         if not path.is_file():
             raise FileNotFoundError(f"No manifest at {path}")
@@ -96,10 +102,14 @@ class Version:
     def problem(self, message: str) -> None:
         """Report a bad value.
 
-        Raises in strict mode; records a warning otherwise. Structural failures --
-        a missing section, an unparseable construct -- do not come through here.
-        They always raise, because they mean the code is broken rather than the
-        data being messy.
+        Structural failures -- a missing section, an unparseable construct -- do
+        not come through here. They always raise, because they mean the code is
+        broken rather than the data being messy.
+
+        Raises:
+            ValueError: In strict mode only. Otherwise the message is recorded as
+                a warning and the run continues, so one bad row does not lose the
+                other four hundred.
         """
         if self.strict:
             raise ValueError(f"[{self.version}] {message}")

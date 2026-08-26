@@ -29,6 +29,16 @@ def _add_pair(parser: argparse.ArgumentParser) -> None:
 
 
 def add_parser(subcommands: argparse._SubParsersAction[argparse.ArgumentParser]) -> None:
+    """Register all four, in the order `--help` should list them."""
+    _add_sections_diff(subcommands)
+    _add_assets_diff(subcommands)
+    _add_logic_diff(subcommands)
+    _add_data_diff(subcommands)
+
+
+def _add_sections_diff(
+    subcommands: argparse._SubParsersAction[argparse.ArgumentParser],
+) -> None:
     sections_diff = subcommands.add_parser(
         "sections-diff",
         help="Show which sections appeared, vanished or broke between two versions.",
@@ -48,6 +58,10 @@ def add_parser(subcommands: argparse._SubParsersAction[argparse.ArgumentParser])
     add_common(sections_diff)
     sections_diff.set_defaults(handler=run_sections)
 
+
+def _add_assets_diff(
+    subcommands: argparse._SubParsersAction[argparse.ArgumentParser],
+) -> None:
     assets_diff = subcommands.add_parser(
         "assets-diff",
         help="Show which art a patch added, removed or redrew.",
@@ -65,6 +79,10 @@ def add_parser(subcommands: argparse._SubParsersAction[argparse.ArgumentParser])
     add_common(assets_diff)
     assets_diff.set_defaults(handler=run_assets)
 
+
+def _add_logic_diff(
+    subcommands: argparse._SubParsersAction[argparse.ArgumentParser],
+) -> None:
     logic_diff = subcommands.add_parser(
         "logic-diff",
         help="Show which of the game's rules changed between two versions.",
@@ -91,6 +109,10 @@ def add_parser(subcommands: argparse._SubParsersAction[argparse.ArgumentParser])
     add_common(logic_diff)
     logic_diff.set_defaults(handler=run_logic)
 
+
+def _add_data_diff(
+    subcommands: argparse._SubParsersAction[argparse.ArgumentParser],
+) -> None:
     data_diff = subcommands.add_parser(
         "data-diff",
         help="Show which rows and fields changed between two versions' exports.",

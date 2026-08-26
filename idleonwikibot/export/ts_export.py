@@ -90,7 +90,13 @@ def _split_optional(annotation: Any) -> tuple[Any, bool]:
 
 
 def ts_type(annotation: Any, imports: set[str], model: str, field: str) -> str:
-    """Render one annotation as a TypeScript type, recording any imports needed."""
+    """Render one annotation as a TypeScript type, recording any imports needed.
+
+    Raises:
+        UnsupportedType: If nothing here maps the annotation. Deliberately not
+            ``any``: a generated ``any`` compiles, looks like an answer, and is
+            not one -- so an unmapped field stops the export instead.
+    """
     annotation = _strip_annotated(annotation)
     inner, _ = _split_optional(annotation)
     annotation = inner

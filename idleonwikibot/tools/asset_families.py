@@ -15,9 +15,11 @@ Three kinds of evidence, and the difference between them matters:
   meaningless.
 * **name** -- the prefix reads like the repository's name.
 
-So nothing here writes a binding. It writes ``docs/asset-families.md``, ranked
-by how much evidence there is, for a human to confirm into
-``overrides/asset_families.toml``. Confirmed bindings are never re-proposed.
+So nothing here writes a binding. This module gathers the evidence;
+:mod:`asset_family_report` turns it into ``docs/asset-families.md``, ranked by
+how much evidence there is, for a human to confirm into
+``overrides/asset_families.toml``. Confirmed bindings are never re-proposed, and
+the two halves are separate modules so that boundary stays visible.
 """
 
 from __future__ import annotations
@@ -44,12 +46,6 @@ ROOT = paths.REPO_ROOT
 
 #: Families smaller than this are sprite variants of a single actor, not tables.
 MIN_MEMBERS = 8
-
-#: How many proposals one review round carries. The maintainer's, on 2026-08-25: a document
-#: of 300-odd candidates is not reviewable, and reviewing them all at once would
-#: mean none of them benefited from the ones confirmed earlier. Each confirmed
-#: binding sharpens the next round's evidence, so the count falls faster later.
-ROUND = 20
 
 #: ``Ccards27`` -> ``Ccards`` + 27.
 NUMBERED = re.compile(r"^(.*?)(\d+)$")
@@ -223,15 +219,22 @@ def _literal_prefix(source: bytes, prefix: str) -> str:
     return ""
 
 
-def _tables_near(source: bytes, offset: int) -> set[str]:
-    """Tables named in the expression that builds a filename."""
+def _tables_near(source: bytes, offset: int) -> list[str]:
+    """Tables named in the expression that builds a filename, in a fixed order.
+
+    Sorted, and a list rather than a set, because these go into a `Counter` whose
+    `most_common` breaks ties on insertion order. Feeding it a set made the
+    report's Reads column depend on string hash randomisation: two runs of
+    identical code over the same bundle produced different documents, which is
+    indistinguishable from the game having changed.
+    """
     window = source[offset : offset + NEARBY]
     found = set()
     for match in ATTRIBUTE.finditer(window):
         name = (match.group(1) or match.group(2)).decode()
         if name not in UNINFORMATIVE:
             found.add(name)
-    return found
+    return sorted(found)
 
 
 def _covers(files: int, rows: int) -> bool:
@@ -287,158 +290,12 @@ def match_repositories(found: dict[str, Family], version: Version) -> None:
         family.similar.sort(key=lambda pair: -pair[1])
 
 
-def _round(pending: list[Family]) -> list[str]:
-    """The next :data:`ROUND` proposals, as a section to review in one sitting.
-
-    Only families the bundle actually builds by name get in. Padding the round
-    out to twenty with the next-best size matches would fill it with exactly the
-    coincidences that have twice produced wrong answers here -- a short round is
-    the honest outcome when the evidence has run out.
-    """
-    ready = [f for f in pending if f.sites or f.reads][:ROUND]
-    if not ready:
-        return [
-            "## This round",
-            "",
-            "Nothing left that the bundle builds by name. What remains is families",
-            "with no evidence beyond their size, and a size is not evidence.",
-            "",
-        ]
-    lines = [
-        "## This round",
-        "",
-        f"The {len(ready)} best-evidenced of the {len(pending)} -- a sitting's "
-        "review. Confirm",
-        "what you can, then regenerate: each binding that lands gives the next",
-        "round better evidence than this one had.",
-        "",
-        "Every family here is built by name somewhere in the bundle. One that",
-        "matches a repository on size alone is not here and should not be -- 127",
-        "families match something by size, and most of those mean nothing.",
-        "",
-    ]
-    for family in ready:
-        lines += [f"### `{family.prefix}` -- {family.members} files, {family.span}", ""]
-        lines += _claim(family)
-        lines += ["", *_hints(family), "", "```toml", "[[family]]"]
-        lines.append(f'prefix = "{family.prefix}"')
-        lines.append(
-            f'repo = "{family.by_section[0]}Repo"' if family.by_section else 'repo = "?"'
-        )
-        lines.append(
-            f"offset = {family.offset}" if family.offset is not None else "offset = ?"
-        )
-        lines += ['evidence = "code"' if family.by_section else 'evidence = "?"', "```", ""]
-    return lines
-
-
-def _claim(family: Family) -> list[str]:
-    """The one sentence that says how strong this proposal actually is."""
-    if family.by_section:
-        return [
-            f"The game reads **{family.by_section[0]}**'s own section where it builds "
-            "this filename, and the family is the right size for it. This is the "
-            "game's own answer and wants only a sanity check."
-        ]
-    if family.reads:
-        reads = ", ".join(f"`{r}`" for r, _ in family.reads.most_common(2))
-        return [
-            f"Built where the game reads {reads}, but no repository owning one of "
-            "those is the right size. Which table does the number count through?"
-        ]
-    where = ", ".join(f"`{s}`" for s, _ in family.sites.most_common(2))
-    return [
-        f"Built in {where}, which does not say what is being drawn. The function "
-        "name is the only lead."
-    ]
-
-
-def _hints(family: Family) -> list[str]:
-    """Everything that is suggestive and settles nothing, labelled as such."""
-    hints = []
-    if family.sites:
-        sites = ", ".join(f"`{s}`" for s, _ in family.sites.most_common(2))
-        hints.append(f"- Built in: {sites}")
-    if family.reads and family.by_section:
-        reads = ", ".join(f"`{r}`" for r, _ in family.reads.most_common(2))
-        hints.append(f"- Reads: {reads}")
-    if family.same_size:
-        hints.append(f"- Same size as: {', '.join(family.same_size[:3])} -- a hint only")
-    if family.similar:
-        names = ", ".join(n for n, _ in family.similar[:3])
-        hints.append(f"- Name resembles: {names} -- a hint only")
-    return hints or ["- No further evidence."]
-
-
-def write_report(found: dict[str, Family], confirmed: set[str], path: Path) -> int:
-    """List the families still to identify, best-evidenced first."""
-    pending = sorted(
-        (f for p, f in found.items() if p not in confirmed),
-        key=lambda f: (-f.strength, -f.members, f.prefix),
-    )
-    covered = sum(f.members for p, f in found.items() if p in confirmed)
-
-    lines = [
-        "# Asset families still to identify",
-        "",
-        "Each row is a set of asset files named `<prefix><number>`, which is the",
-        "game rendering some table as pictures. Naming the pictures means saying",
-        "which table -- and that is a judgement I should not make on a size",
-        "coincidence, so these are proposals, not findings.",
-        "",
-        "To confirm one, add it to `overrides/asset_families.toml`:",
-        "",
-        "```toml",
-        "[[family]]",
-        'prefix = "SumUpgIc"',
-        'repo = "SummonUpgradeRepo"',
-        "offset = 0            # index of the first member",
-        'evidence = "code"     # code | count | wiki',
-        "```",
-        "",
-        "`offset` is the number on the *first* file: `Statue1.png` is the first",
-        "statue, so offset 1.",
-        "",
-        f"**{len(confirmed)} families confirmed**, covering {covered} assets. "
-        f"**{len(pending)} left**, covering {sum(f.members for f in pending)}.",
-        "",
-        *_round(pending),
-        "## Everything still open",
-        "",
-        "**Reads its section** is a repository whose own section is read right where",
-        "the filename is built -- the game's own answer, and the only column that",
-        "settles anything on its own.",
-        "",
-        "Columns: **Reads** is the table the game looks at in the same expression that",
-        "builds the filename, and **Where used** the function around it. Those two are",
-        "the game's own account of itself. **Same size** and **Similar name** are",
-        "hints and nothing more.",
-        "",
-        "| Family | Files | Range | Reads its section | Reads | Where used | Same size | Similar name |",
-        "| --- | ---: | --- | --- | --- | --- | --- | --- |",
-    ]
-    for family in pending:
-        sites = ", ".join(f"`{s}`" for s, _ in family.sites.most_common(2)) or "—"
-        sizes = ", ".join(family.same_size[:3]) or "—"
-        similar = ", ".join(n for n, _ in family.similar[:3]) or "—"
-        span = family.span + ("" if family.contiguous else " (gaps)")
-        reads = ", ".join(f"`{r}`" for r, _ in family.reads.most_common(2)) or "—"
-        proven = ", ".join(f"**{n}**" for n in family.by_section[:3]) or "—"
-        shown = (
-            f"`{family.prefix}`"
-            if family.searched_as in ("", family.prefix)
-            else f"`{family.prefix}` (as `{family.searched_as}`)"
-        )
-        lines.append(
-            f"| {shown} | {family.members} | {span} | {proven} | {reads} "
-            f"| {sites} | {sizes} | {similar} |"
-        )
-    lines.append("")
-    path.write_text("\n".join(lines), encoding="utf-8")
-    return len(pending)
-
-
 def main() -> None:
+    # Imported here, not at module level: the report reads `Family` from this
+    # module, so a module-level import back the other way is a cycle. The
+    # dependency runs reporter -> gatherer, and only the entry point needs both.
+    from idleonwikibot.tools.asset_family_report import write_report
+
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--version", default="1.19")
     parser.add_argument("--bundle", type=Path)

@@ -140,6 +140,12 @@ class LogicDiff:
 
     @property
     def needs_attention(self) -> bool:
+        """True when any rule or function appeared, vanished or changed.
+
+        Bracket-only differences are deliberately not here: they are reported in
+        their own bucket, because ``(a+b)*c`` and ``a+b*c`` are different sums
+        but a rewrapped line is not a changed rule.
+        """
         return bool(
             self.added
             or self.removed
