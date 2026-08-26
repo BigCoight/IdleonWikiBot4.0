@@ -43,6 +43,34 @@ release that made the move says so in its own entry.
 
 ---
 
+## 4.5.0 — 2026-08-26
+
+- The 631 "missing" sprite atlases were never missing: they are exported under
+  the names the game's own resource table gives them, so `background-228-0.png`
+  is `Beach.png`. `images/_index.json` now records where every one of the 17,440
+  catalogued images went, or why it did not, and the export refuses to finish
+  unless those reconcile **by file**. A count that reconciled by arithmetic
+  while 631 files were unfindable was measuring the wrong thing.
+- The repository decides the folder, and everything else goes to `_other/`.
+  `images/` is **8 top-level entries, from 309**: `Item/Helmet/`,
+  `Cards/Blunder Hills/`, `Enemies/`, and `_other/` for the 11,256 -- 75% -- no
+  repository accounts for. Items are filed by their own `Type`, which turns
+  2,119 files in one folder into 111 readable ones.
+- `CardsA0.png` is the Green Mushroom card. A display name that is the id
+  spelled back, or the game's own `DONTFILL`, no longer counts as a name, which
+  is what let the thirteen new card bindings be reached; 273 pictures gained a
+  real name and 20 became honestly unnamed.
+- Three cards were published under a gemstone's name -- `Magma Geode Card`,
+  `Spirit Diamond Card`, `Gem to W7 Card` -- because a hand-written table of
+  three crystal ids went stale when the game added three more. A card's
+  namespace now comes from `MonsterDefinitions.Type`, so the copper vein's card
+  is still `Copper Ore Card` and `Crystal6` is `Crystal Cuttlefish Card`.
+- The `Cards*` families are the 1x copies of `2Cards*` under a different
+  spelling, so 282 second copies leave the export and stay in the catalogue.
+- `docs/unnamed-images.md` ranks the 10,933 pictures with no name and says what
+  each group would need. **3,409 have no family to count through at all**, and
+  that is the ceiling no binding moves.
+
 ## 4.4.0 — 2026-08-26
 
 **Format version 0 → 1.** The shape of the exported data changed, so a comparison spanning this release reports our own models as the game's until the older capture is re-derived.
