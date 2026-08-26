@@ -21,18 +21,20 @@ Measured, not estimated. Re-measure before trusting it.
 - 997 logic rules rewritten with nothing unhandled, published as markdown pages.
   Task 06 simplified them: 264 still carry engine residue (down from 271
   multi-statement), flagged in place and in `_residue.json`. See below.
-- On 1.20a: **18,311 assets catalogued, 5,192 named (28.4%)** -- 2,119 by item,
+- On 1.20a: **18,311 assets catalogued, 5,252 named (28.7%)** -- 2,119 by item,
   1,432 by family binding, 1,083 by the Stencyl resource table, 320 by the scene
-  table, **161 by the sprite sheet's own animation name** (decision 135), 77 by
-  monster. That last route read 219 until decision 139: it matches the kth
-  animation to the kth sheet, and a record the scan could not read used to be
-  skipped rather than stopped on, which put 58 monsters' names on other
-  monsters' sheets. A display name that is the id spelled back, or the
+  table, **221 by the sprite sheet's own animation name** (decision 135), 77 by
+  monster. That last route matches the kth animation to the kth sheet, and a
+  record the scan could not read used to be skipped rather than stopped on,
+  which put 58 monsters' names on other monsters' sheets (decision 139). It now
+  names 161 by position and the other 60 from
+  `overrides/sprite_sheets.toml`, where the pairings worked out by hand live
+  (decision 140). A display name that is the id spelled back, or the
   game's own `DONTFILL`, no longer counts as a name (decision 129), which is
   what let the card families reach `CardRepo`: `CardsA0.png` is the Green
   Mushroom card. (1.19 was 17,936 and 4,898.)
 - Four diffs: `sections-diff`, `data-diff`, `logic-diff`, `assets-diff`.
-- **1,121 tests**, `ruff` and `mypy --strict` clean over **385 files**,
+- **1,132 tests**, `ruff` and `mypy --strict` clean over **386 files**,
   confirmed 2026-08-26 with Task 18 landed. 298 of those tests are one parametrised case
   per module, checking every module in the package imports -- `mypy` does not
   execute anything and so cannot see a circular import.

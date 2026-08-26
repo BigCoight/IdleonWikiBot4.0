@@ -2,17 +2,17 @@
 
 Generated from `1.20a` by `python -m idleonwikibot.tools.unnamed_images`. Nothing here is a binding: it is what the data says is missing, ranked by size.
 
-**10,776 pictures have no name**, in 777 groups. The 1x copies are left out -- they are unnamed on purpose.
+**10,716 pictures have no name**, in 777 groups. The 1x copies are left out -- they are unnamed on purpose.
 
 | Verdict | Pictures | What it means |
 | --- | ---: | --- |
 | `bound` | 312 | a binding covers the family, and the table it counts through has fewer rows than the family has pictures |
 | `keyed` | 14 | the filename is an exact key in a repository, and no naming route asks it |
-| `resource` | 77 | the game's own resource table holds this entry, and its name is blank |
+| `resource` | 17 | the game's own resource table holds this entry, and its name is blank |
 | `family` | 6,964 | a family of 8+ with no binding -- ranked in `asset-families.md` |
 | `none` | 3,409 | no family to count through, or one too small to be one |
 
-**3,409 pictures have nothing to count through** -- no family, or a family too small to be one -- so no binding can reach them and no route ever will. That is the honest ceiling. The other 7,367 are work: mostly the 6,964 in 8+ families that nobody has bound, which usually means the table they count through is one of the repositories still to port.
+**3,409 pictures have nothing to count through** -- no family, or a family too small to be one -- so no binding can reach them and no route ever will. That is the honest ceiling. The other 7,307 are work: mostly the 6,964 in 8+ families that nobody has bound, which usually means the table they count through is one of the repositories still to port.
 
 ## The 40 largest groups
 
@@ -34,7 +34,6 @@ Generated from `1.20a` by `python -m idleonwikibot.tools.unnamed_images`. Nothin
 | `SumUpgIc` | 82 | 0 | `family` | 82 files, nothing binds the family | `SumUpgIc0`, `SumUpgIc1`, `SumUpgIc10` |
 | `RGres` | 80 | 0 | `family` | 80 files, nothing binds the family | `RGres0`, `RGres1`, `RGres10` |
 | `ResObj` | 80 | 0 | `family` | 80 files, nothing binds the family | `ResObj0`, `ResObj1`, `ResObj10` |
-| `sprite-2-` | 77 | 161 | `resource` | sprite-2 is in the resource table with no name | `sprite-2-17`, `sprite-2-180`, `sprite-2-181` |
 | `PachiShopICON` | 75 | 0 | `family` | 75 files, nothing binds the family | `PachiShopICON0`, `PachiShopICON1`, `PachiShopICON10` |
 | `CookingM` | 74 | 0 | `family` | 74 files, nothing binds the family | `CookingM0`, `CookingM1`, `CookingM10` |
 | `CookingMB` | 74 | 0 | `family` | 74 files, nothing binds the family | `CookingMB0`, `CookingMB1`, `CookingMB10` |
@@ -58,4 +57,5 @@ Generated from `1.20a` by `python -m idleonwikibot.tools.unnamed_images`. Nothin
 | `SushiUpg` | 45 | 0 | `family` | 45 files, nothing binds the family | `SushiUpg0`, `SushiUpg1`, `SushiUpg10` |
 | `UISkillTabs` | 44 | 0 | `family` | 44 files, nothing binds the family | `UISkillTabs0`, `UISkillTabs1`, `UISkillTabs10` |
 | `aStirStick` | 44 | 0 | `family` | 44 files, nothing binds the family | `aStirStick00`, `aStirStick01`, `aStirStick010` |
+| `Dung2Map` | 43 | 0 | `family` | 43 files, nothing binds the family | `Dung2Map0`, `Dung2Map1`, `Dung2Map10` |
 

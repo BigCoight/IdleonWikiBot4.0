@@ -80,13 +80,15 @@ no trailing number at all, so they have no family to bind.
 | Family | 1,432 |
 | Resource | 1,083 |
 | Scene | 320 |
-| **Sprite -- new, decision 135** | **161** |
+| **Sprite -- new, decision 135** | **221** |
 | Monster | 77 |
-| **Named** | **5,192 of 18,311 -- 28.4%** |
-| Unnamed | 13,119 |
+| **Named** | **5,252 of 18,311 -- 28.7%** |
+| Unnamed | 13,059 |
 
-The `Sprite` row read 219 until the alignment was fixed, and 58 of those were
-another monster's name.  
+The `Sprite` row read 219 before the alignment was fixed and 58 of those were
+another monster's name; 161 after, once the naming stopped where the reader
+loses count; **221** now that the 60 are bound by hand in
+`overrides/sprite_sheets.toml` (decision 140).  
 
 Phase 4 also found that decision 129's guard was only on the item route, so
 `MonsterRepo`'s seven placeholder names and three `UNDER CONSTRUCTION` rows were
@@ -152,13 +154,13 @@ the first such record now, so the numbers this table first carried (219 sheets,
 
 `python -m idleonwikibot sprites --version 1.20a --report`:
 
-| | first run | after the names were fixed |
-| --- | ---: | ---: |
-| sheets cut | 198 | **161** |
-| cuts inside the known-good envelope, written | 101 | **99** |
-| GIFs written | 284 | **278** |
-| cuts outside it, withheld and listed | 97 | **62** |
-| sheets with no possible grid, cut into nothing | 21 | **0** |
+| | first run | names fixed | sheets bound by hand |
+| --- | ---: | ---: | ---: |
+| sheets cut | 198 | 161 | **219** |
+| cuts inside the known-good envelope, written | 101 | 99 | **143** |
+| GIFs written | 284 | 278 | **407** |
+| cuts outside it, withheld and listed | 97 | 62 | **76** |
+| sheets with no possible grid, cut into nothing | 21 | 0 | **0** |
 
 The last row is the check that matters. Every sheet that could not be cut was a
 sheet whose name had slipped, so the frame count belonged to a different
@@ -261,3 +263,38 @@ one carrying what looks like collision data (`0.1`, `0.2`, `-1000` and a shape
 id), and a ten-word pre-name block. Sprite 2 holds **233 names for 238 files**,
 so recovering the two dropped names still leaves five sheets to explain. One of
 those five, `sprite-2-240`, is byte-identical to `sprite-2-176`.
+
+
+### The 60 sheets bound by hand -- 2026-08-26
+
+Decision 140. `overrides/sprite_sheets.toml`, after the maintainer produced
+`IdleonSprite`'s hand-written `monster_map`: "we have to somehow incorporate it
+and add to it with the missing names."
+
+The map itself is not in the override, because the derived route already gets
+every one of its 135 pairings right. It is in `tests/data/monster_sheets.toml`
+as the fixture the route is held to. The override carries only the 60 the route
+cannot reach.
+
+| evidence for the 60 | |
+| --- | ---: |
+| the picture confirms it -- declared frames == cells drawn, on a grid measured off the pixel bands | **35** |
+| held between confirmed neighbours; no grid measurable off the sheet | 25 |
+| **contradicted by the picture** | **0** |
+
+Moving any single pairing elsewhere and re-optimising the rest costs at least
+four points of that evidence. Spot-checked by eye at the row that started it:
+`sprite-2-246` is an armadillo, `sprite-2-245` is a grub in a wizard's hat.
+
+**All 238 of sprite 2's files are accounted for**: 233 animation names and 5
+copies. `sprite-2-188` and `sprite-2-221` are two more of the Balloonfish sheet
+`w7a5` takes, `sprite-2-208` copies Mantaray's, `sprite-2-228` copies Glimbo's,
+and `sprite-2-240` is the same 95-byte blank as `sprite-2-176`. Found by
+thumbnail difference, every one under 1% of full scale. They stay unnamed, as
+decision 131's 1x card copies do.
+
+**What pins it, and what does not.** The 135-pairing fixture stops at
+`sprite-2-172` and the slide began at 180, so *it would not have caught decision
+139*. The check that would have is beside it: every named sheet's frame count
+has to divide its own picture into a grid. Arithmetic only, 219 sheets in half a
+second, 21 failures the day the names were wrong and none now.
