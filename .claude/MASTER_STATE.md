@@ -9,21 +9,7 @@ IdleonWikiBot 4.0 extracts Legends of Idleon's game data from the shipped
 JavaScript bundle and publishes it to idleon.info and a wiki. It is a complete
 rewrite of 3.0 — same data, new architecture, AST-based rather than regex-based.
 
-**Build state: working and clean.** Re-measured 2026-08-26 after Task 09's enemy
-group: **78 repositories**, **308 sections** (`_scenes` joined `_assets` and
-`_resources`), 17,936 catalogued assets of which **4,898 are named (27.3%)**, 997
-deciphered logic rules (264 still carry engine residue after Task 06's simplify
-pass, flagged and counted), **928 tests**, `ruff` and `mypy --strict` clean over
-**359 files**. **20 recorded problems** -- 15 genuine duplicate names in the
-game's own data, and 5 lines counting the 41 items whose `typeGen` no model
-claims (decision 79). **Six** versions are captured in the archive -- 1.20 was taken
-2026-08-26 (`25daf0ee63c5`, Steam 24933264). Task 16 landed the same day:
-**1.20's `N.js` and `default.pak` are archived**, every capture from here keeps
-its inputs with no flag, and the 16,646 image blobs now open -- they are gzip
-streams in the frozen `archive/blobs/` and real PNGs in `cache/blobs/`.
-`python -m idleonwikibot images --version 1.20` writes 17,440 named PNGs in 26 seconds, and
-`python -m idleonwikibot release` assigns version numbers from `changes/`. The other five
-captures have no bundle and can never be re-derived.
+**Build state: working and clean.** Re-measured 2026-08-26 at **4.3.0**: **78 repositories**, **29,751 rows** on capture `1.20a`, **1,012 tests**, `ruff` and `mypy --strict` clean over **369 files**. Seven captures archived, the last two carrying their own bundle and pak. Port coverage **75 of 160 (47%)**.
 
 The "4,683 rows" this line used to carry does not reconcile with anything the
 export prints: `python -m idleonwikibot export --version 1.19` now reports **27,471 rows
@@ -62,9 +48,9 @@ lines. This codebase does not need a sweeping restructure. Four specific places 
 | 06 | [Simplify the logic output](tasks/done/06-logic-simplification.md) | [dispatch](prompts/done/06-logic-simplification.md) | **Opus** | L | ✅ **done** | `logic/rewrite.py`, `logic/simplify.py` (new), `logic/residue.py` (new), `logic/diff.py`, `logic/report.py`, `logic/markdown.py`, `cli.py` |
 | 07 | [The local app](tasks/done/07-local-app.md) | [dispatch](prompts/done/07-local-app.md) | Sonnet | L | ✅ **done** | `app/` (new), `templates/app/` (new), `cli.py`, `store/archive.py`, `diff/assets.py`, `logic/rules.py`, `logic/markdown.py`, `diff/logic.py`, `store/report.py`, `pyproject.toml` |
 | 08 | [Split `cli.py`, collapse the root, clean the codebase](tasks/done/08-codebase-cleanup.md) | [dispatch](prompts/done/08-codebase-cleanup.md) | **Opus** | L | ✅ **done** 2026-08-26 (absorbed 02) | `idleonwikibot/` (everything moved), `cli/` (new, 12 modules), `paths.py` (new), `tools/asset_family_report.py` (new), five doubled-up model/repo files split, `tests/test_cli.py` `test_paths.py` `test_imports.py` `test_asset_families.py` (new) |
-| 09 | [Close the port gap from 3.0](tasks/09-port-gap.md) | [dispatch](prompts/09-port-gap.md) | **Opus** | L | triage ✅ **done**; item batch ✅ **done**; enemy group ✅ **done** (75/160, 47%); NPC group **ready** | `tools/port.py`, `tools/port_coverage.py`, `overrides/port_map.toml`, `overrides/item_tables.toml`, `overrides/enemy_tables.toml`, `overrides/drop_inserts.toml`, `docs/still-to-port.md`, `repos/enemy/`, `repos/misc/`, `models/enemy/`, `models/misc/` |
-| 10 | [The identification backlog](tasks/10-identification-backlog.md) | [dispatch](prompts/10-identification-backlog.md) | **Opus** | L | **round 1 done, loop open** | `extract/scenes.py` (new), `extract/pak.py`, `extract/runner.py`, `repos/misc/asset_repo.py`, `tools/asset_families.py`, `docs/` |
-| 11 | [Logic quality: expressions, names, honest diffs](tasks/11-expression-simplify.md) | [dispatch](prompts/11-expression-simplify.md) | **Opus** | L | ✅ **done** 2026-08-26 (12 and 17 folded in; phase 0 split added mid-task) | `logic/rewrite*.py` (5 modules), `logic/blocks.py`, `logic/shorthand.py` (new), `logic/simplify.py`, `logic/residue.py`, `diff/logic.py`, `cli/logic.py`, `logic/markdown.py`, `tools/logic_inputs.py` (new), `overrides/logic_inputs.toml` (new), `overrides/save_containers.toml`, `docs/logic-inputs.md` (new) |
+| 09 | [Close the port gap from 3.0](tasks/09-port-gap.md) | [dispatch](prompts/09-port-gap.md) | **Opus** | L | triage ✅; items ✅; enemy group ✅ **done** — **75/160, 47%**, 85 left | `tools/port.py`, `repos/`, `models/`, `overrides/port_map.toml` |
+| 10 | [The identification backlog](tasks/10-identification-backlog.md) | [dispatch](prompts/10-identification-backlog.md) | **Opus** | L | 🔄 **running** — phase 0 moves three directories (115), then names | `paths.py`, `repos/`, `tools/asset_families.py`, `overrides/` |
+| 11 | [Logic quality: expressions, names, honest diffs](tasks/11-expression-simplify.md) | [dispatch](prompts/11-expression-simplify.md) | **Opus** | L | ✅ **done** — 4.2.0, all four phases | `logic/`, `diff/logic.py`, `cli/logic.py` |
 | 13 | [Back-fill the 93 historical bundles](tasks/done/13-historical-backfill.md) | [dispatch](prompts/done/13-historical-backfill.md) | ~~Opus~~ | ~~L~~ | ❌ **cancelled** (decision 71) | `store/`, `archive/`; reads `codefiles/` |
 | 14 | [Archived images are gzip, not PNG](tasks/done/14-blob-decompression.md) | [dispatch](prompts/done/14-blob-decompression.md) | ~~Opus~~ | ~~M~~ | ➡️ **absorbed by 16** (decision 86) | `store/blobs.py`, `store/capture.py`, `extract/pak.py`, `archive/blobs/` |
 | 15 | [Generate the developer question list](tasks/done/15-developer-questions.md) | [dispatch](prompts/done/15-developer-questions.md) | Sonnet | M | ✅ **done** | `tools/questions.py` (new), `docs/questions-for-the-developer.md`, `docs/questions-internal.md` (new), `overrides/save_containers.toml` (new), `repos/overrides.py` |
@@ -585,7 +571,7 @@ Still open, and none of them blocking.
 | 7 | Toolkit | None. `jinja2`, already a dependency |
 | 8 | Read-only or trigger? | Read-only |
 | 9 | Redrawn art side by side? | Yes |
-| 10 | *How* redrawn art is stored | Content-addressed blob store, all images, 38.6 MB seed |
+| 10 | [The identification backlog](tasks/10-identification-backlog.md) | [dispatch](prompts/10-identification-backlog.md) | **Opus** | L | 🔄 **running** — phase 0 moves three directories (115), then names | `paths.py`, `repos/`, `tools/asset_families.py`, `overrides/` |
 
 Question 10 is the one the briefs did not anticipate. The proposed scheme —
 archive the images that changed in this capture — yields the *after* image only,
