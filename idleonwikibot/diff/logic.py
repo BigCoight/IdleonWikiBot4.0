@@ -18,6 +18,7 @@ their own module. See either for what they do and why.
 
 from __future__ import annotations
 
+from collections import Counter
 from dataclasses import dataclass, field
 from difflib import SequenceMatcher, unified_diff
 from pathlib import Path
@@ -40,6 +41,24 @@ def _dedupe(edits: list[TermEdit]) -> list[TermEdit]:
         edit if counts[edit] == 1 else TermEdit(edit.kind, edit.before, edit.after)
         for edit in seen
     ]
+
+
+@dataclass(frozen=True, slots=True)
+class FunctionChange:
+    """A logic function that appeared or vanished wholesale, and how big it is.
+
+    The size is the point. A patch that added `RoyalG` added 73 rules, and the
+    report said `NEW functions (1)` and `NEW rules (10)` -- true, and it reads as
+    "this patch added ten rules". Grouping the 63 under their function is right,
+    because listing them would bury the ten that appeared in code that already
+    existed; not saying how many there are is what stops the arithmetic closing.
+    """
+
+    name: str
+    rules: int
+
+    def describe(self) -> str:
+        return f"{self.name}  ({self.rules} rules)"
 
 
 @dataclass(frozen=True, slots=True)
@@ -134,9 +153,10 @@ class LogicDiff:
     rebracketed: list[RuleChange] = field(default_factory=list)
     unchanged: int = 0
     #: Functions that appeared or vanished wholesale, which is a bigger event
-    #: than any one of their rules moving.
-    added_functions: list[str] = field(default_factory=list)
-    removed_functions: list[str] = field(default_factory=list)
+    #: than any one of their rules moving. Each carries its rule count, so the
+    #: total a patch moved can be added up from what is printed.
+    added_functions: list[FunctionChange] = field(default_factory=list)
+    removed_functions: list[FunctionChange] = field(default_factory=list)
 
     @property
     def needs_attention(self) -> bool:
@@ -163,8 +183,8 @@ class LogicDiff:
     ) -> str:
         lines = [f"Logic: {self.old_version} -> {self.new_version}", ""]
 
-        def block(title: str, rows: list[str]) -> None:
-            lines.append(f"{title} ({len(rows)})")
+        def block(title: str, rows: list[str], note: str = "") -> None:
+            lines.append(f"{title} ({len(rows)}){note}")
             if not rows:
                 lines.append("    none")
             for row in rows[:limit]:
@@ -173,10 +193,15 @@ class LogicDiff:
                 lines.append(f"    ... and {len(rows) - limit} more")
             lines.append("")
 
-        block("NEW functions", self.added_functions)
-        block("REMOVED functions", self.removed_functions)
-        block("NEW rules", self.added)
-        block("REMOVED rules", self.removed)
+        # The qualifier is only worth its line when a new function is on the
+        # page to be confused with; without one there is no arithmetic to close.
+        in_old = "  -- in functions that already existed" if self.added_functions else ""
+        in_new = "  -- in functions that still exist" if self.removed_functions else ""
+
+        block("NEW functions", [f.describe() for f in self.added_functions])
+        block("REMOVED functions", [f.describe() for f in self.removed_functions])
+        block("NEW rules", self.added, in_old)
+        block("REMOVED rules", self.removed, in_new)
 
         lines.append(f"CHANGED rules ({len(self.changed)})")
         if not self.changed:
@@ -211,11 +236,16 @@ def diff_rules(
     def functions(rules: dict[str, str]) -> set[str]:
         return {name.split(".", 1)[0] for name in rules}
 
-    result.added_functions = sorted(functions(new) - functions(old))
-    result.removed_functions = sorted(functions(old) - functions(new))
+    def sized(names: set[str], rules: dict[str, str]) -> list[FunctionChange]:
+        counts = Counter(name.split(".", 1)[0] for name in rules)
+        return [FunctionChange(name, counts[name]) for name in sorted(names)]
+
+    fresh = functions(new) - functions(old)
+    gone = functions(old) - functions(new)
+    result.added_functions = sized(fresh, new)
+    result.removed_functions = sized(gone, old)
 
     # A rule inside a wholly new function is not news twice over.
-    fresh, gone = set(result.added_functions), set(result.removed_functions)
     result.added = sorted(
         name for name in set(new) - set(old) if name.split(".", 1)[0] not in fresh
     )

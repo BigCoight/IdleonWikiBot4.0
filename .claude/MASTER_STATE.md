@@ -64,7 +64,7 @@ lines. This codebase does not need a sweeping restructure. Four specific places 
 | 08 | [Split `cli.py`, collapse the root, clean the codebase](tasks/done/08-codebase-cleanup.md) | [dispatch](prompts/done/08-codebase-cleanup.md) | **Opus** | L | ✅ **done** 2026-08-26 (absorbed 02) | `idleonwikibot/` (everything moved), `cli/` (new, 12 modules), `paths.py` (new), `tools/asset_family_report.py` (new), five doubled-up model/repo files split, `tests/test_cli.py` `test_paths.py` `test_imports.py` `test_asset_families.py` (new) |
 | 09 | [Close the port gap from 3.0](tasks/09-port-gap.md) | [dispatch](prompts/09-port-gap.md) | **Opus** | L | triage ✅ **done**; item batch ✅ **done** (65/160, 41%); enemy group **ready** | `tools/port.py`, `tools/port_coverage.py`, `overrides/port_map.toml`, `overrides/item_tables.toml`, `docs/still-to-port.md`, `repos/item/`, `models/item/`, `export/ts_export.py` |
 | 10 | [The identification backlog](tasks/10-identification-backlog.md) | [dispatch](prompts/10-identification-backlog.md) | **Opus** | L | **round 1 done, loop open** | `extract/scenes.py` (new), `extract/pak.py`, `extract/runner.py`, `repos/misc/asset_repo.py`, `tools/asset_families.py`, `docs/` |
-| 11 | [Logic quality: expressions, names, honest diffs](tasks/11-expression-simplify.md) | [dispatch](prompts/11-expression-simplify.md) | **Opus** | L | — **ready** (12 and 17 folded in) | `logic/simplify.py`, `logic/rewrite.py`, `logic/residue.py` |
+| 11 | [Logic quality: expressions, names, honest diffs](tasks/11-expression-simplify.md) | [dispatch](prompts/11-expression-simplify.md) | **Opus** | L | ✅ **done** 2026-08-26 (12 and 17 folded in; phase 0 split added mid-task) | `logic/rewrite*.py` (5 modules), `logic/blocks.py`, `logic/shorthand.py` (new), `logic/simplify.py`, `logic/residue.py`, `diff/logic.py`, `cli/logic.py`, `logic/markdown.py`, `tools/logic_inputs.py` (new), `overrides/logic_inputs.toml` (new), `overrides/save_containers.toml`, `docs/logic-inputs.md` (new) |
 | 13 | [Back-fill the 93 historical bundles](tasks/done/13-historical-backfill.md) | [dispatch](prompts/done/13-historical-backfill.md) | ~~Opus~~ | ~~L~~ | ❌ **cancelled** (decision 71) | `store/`, `archive/`; reads `codefiles/` |
 | 14 | [Archived images are gzip, not PNG](tasks/done/14-blob-decompression.md) | [dispatch](prompts/done/14-blob-decompression.md) | ~~Opus~~ | ~~M~~ | ➡️ **absorbed by 16** (decision 86) | `store/blobs.py`, `store/capture.py`, `extract/pak.py`, `archive/blobs/` |
 | 15 | [Generate the developer question list](tasks/done/15-developer-questions.md) | [dispatch](prompts/done/15-developer-questions.md) | Sonnet | M | ✅ **done** | `tools/questions.py` (new), `docs/questions-for-the-developer.md`, `docs/questions-internal.md` (new), `overrides/save_containers.toml` (new), `repos/overrides.py` |
@@ -382,6 +382,25 @@ with their reasoning as decisions 25–37 and 50 in `context/decisions_log.md` a
 the briefs have been rewritten to match. Do not reopen them; a worker that wants
 to is misreading the brief.
 
+### Answered 2026-08-26, during Task 11
+
+Five put to the maintainer, all answered; the reasoning is in
+`context/decisions/logic.md` under "Task 11's decisions, awaiting numbers".
+
+| Question | Answer |
+| --- | --- |
+| How should the DNSM memoisation guard read? | `cache.DNSM.X is not set` / `is set` |
+| Which prefix should DNSM carry? | **`cache.`** — unprefixed it reads like a shipped table, `save.` claims it is the player's progress |
+| Widen `!= 0`, bare `"" + x`, `elif` with a trailing `else`? | **All three** — each is the same proof as the form already asked for |
+| What shape is a proposed input name? | **Suggest a name, state the container**, maintainer edits |
+| Does phase 3 build the applier too? | **Proposal side only** — renaming inputs moves the diff baseline and wants its own measured change |
+
+**Still open, and not this task's to close.** Which of the other 120
+`save.<container>` names are caches rather than save state. DNSM and
+`DummyNumbersStatManager` are now recorded as settled in
+`overrides/save_containers.toml`, which is what dropped them off the generated
+question list; the remaining 52 are still there.
+
 ### Answered 2026-08-26
 
 Eleven questions closed in one sitting; decisions 90–94 carry the reasoning.
@@ -665,6 +684,31 @@ characters.** Open ones stay long for as long as they are open.
 Projected: ~60,000 characters of decisions -> ~25,000, and a Task 11-shaped
 read-in from ~18,500 tokens to roughly 9,000.
 
+### Where a worker's context actually goes
+
+Measured 2026-08-26, after tasks were reported reaching 100k:
+
+| | ~Tokens |
+| --- | ---: |
+| Documentation read-in (standards, decisions, state, brief) | 16,300 |
+| Task 11's source and tests, if opened whole | **32,600** |
+| The whole codebase | 293,000 |
+| `tests/` alone | 64,000 (22%) |
+| `logic/rewrite.py`, one Read | 10,468 |
+
+**Docs were 16% of the problem and had been getting all of the attention.** The
+lever is how workers read source, not how short the briefs are -- hence decision
+110 and the "read narrowly" paragraph in step 1, which costs ~110 tokens of
+prompt against tens of thousands of reading.
+
+Second lever: **the briefs name spans, not files.** A filename is an invitation
+to open 10,000 tokens; `simplify.py:120-260` is an instruction.
+
+Third: **oversized modules are a context cost, not just a style one.** Task 08
+capped `cli/` (decision 105) but `logic/rewrite.py` is 947 lines in one class of
+54 methods, and Task 11 has to work inside it -- so splitting it is that task's
+phase 0.
+
 ## Standardised sub-agent prompt template
 
 **Prompts are written to files, not composed at dispatch time.** Every task has
@@ -723,6 +767,13 @@ BRIEF: .claude/tasks/<NN>-<slug>.md
    Measure before you believe anything. Plausible assumptions about this game's
    data have been wrong repeatedly, and confidently.
 
+   **Read narrowly.** The source is ~293,000 tokens and `logic/rewrite.py` alone
+   is 10,500; opening files whole is how a task runs out of context before it
+   runs out of work. Locate with `grep -n`, read the span with `sed -n`, and read
+   a whole file only when you intend to rewrite a whole file. To learn what a
+   module guarantees, `grep "def test_"` over its tests -- the names are the
+   specification and the bodies are not.
+
 2. ASK BEFORE WRITING CODE. The maintainer guides architecture personally and
    expects a question round and sign-off. Ask your brief's open questions, plus
    anything it did not anticipate. Do not default your way past a decision that
@@ -735,25 +786,33 @@ BRIEF: .claude/tasks/<NN>-<slug>.md
    What the game's own data cannot settle goes to
    docs/questions-for-the-developer.md, with its evidence.
 
-4. BRANCH, THEN EXECUTE to the standards you read in step 1.
-       git switch main && git pull --ff-only 2>/dev/null || true
-       git switch -c task-<NN>-<short-slug>
+4. BRANCH. Once, before you change a file. This command is safe to run again:
+       git switch -c task-<NN>-<short-slug> 2>/dev/null || git switch task-<NN>-<short-slug>
+   **Never `git switch main` while you have uncommitted work.** Git carries
+   your changes across, so you end up on `main` holding a task's worth of
+   edits -- which is how two earlier tasks lost their branch. If you find
+   yourself on `main` mid-task, the command above puts you back and brings
+   your changes with it.
    `main` must stay releasable at every moment: a capture taken from it is
    archived and cannot be regenerated (decision 89).
+
+5. EXECUTE, to the standards you read in step 1.
    A behaviour-preserving move stays behaviour-preserving. If a test must change,
    change it deliberately and say what the new expectation is.
 
-5. VERIFY. All three pass, and you paste the output:
+6. VERIFY. All three pass, and you paste the output:
        .venv/Scripts/python.exe -m pytest -q
        .venv/Scripts/python.exe -m ruff check .
        .venv/Scripts/python.exe -m mypy
    Touching extraction or export? Also run the real pipeline and report its row
    and problem counts.
 
-6. UPDATE .claude/MASTER_STATE.md -- your task's row, and any new questions.
+7. UPDATE .claude/MASTER_STATE.md -- your task's row, and any new questions.
    Anything you measured goes in .claude/context/state/<subject>.md.
 
-7. COMMIT, MERGE, RELEASE. Only if step 5 passed.
+8. COMMIT, MERGE, RELEASE. Only if step 6 passed.
+   - **Check `git branch --show-current` first.** If it says `main`, stop and
+     run step 4's command -- you are about to commit a task to `main`.
    - `git status`: account for every file.
    - Write changes/<NN>-<short-slug>.md, in the same commit; format in
      changes/README.md. `bump: minor` for a new capability, `patch` for a fix or
@@ -764,7 +823,7 @@ BRIEF: .claude/tasks/<NN>-<slug>.md
      measured, not which files. `Co-Authored-By:` trailer naming your model.
    - git switch main && git merge --no-ff task-<NN>-<short-slug>
      If main moved while you worked, merge it into your branch first and re-run
-     step 5 before merging back.
+     step 6 before merging back.
    - python -m idleonwikibot release
      Not there yet? Task 16 has not landed. Say so, leave the fragment, stop --
      never assign a number by hand.

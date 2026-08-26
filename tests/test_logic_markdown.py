@@ -115,12 +115,20 @@ class TestPages:
 
 class TestAgainstTheRealBundle:
     def test_writing_every_page(self, tmp_path: Path) -> None:
+        from idleonwikibot.extract.source import GameNotFound
         from idleonwikibot.logic.markdown import write_all
+        from idleonwikibot.logic.report import Decipherer
 
+        # The decipherer is passed rather than defaulted, because defaulting it
+        # read whatever Steam had installed under whatever name the caller gave.
+        # The `except` is narrow for the same reason this test caught nothing for
+        # a while: a bare `except Exception` turned a signature error into
+        # "game not installed" and the run stayed green.
         try:
-            written = write_all("1.19", tmp_path)
-        except Exception:  # pragma: no cover - game not installed
+            decipherer = Decipherer("1.19")
+        except (GameNotFound, FileNotFoundError, OSError):  # pragma: no cover
             pytest.skip("game bundle not available")
+        written = write_all("1.19", tmp_path, decipherer)
         assert len(written) > 50
         index = (tmp_path / "README.md").read_text(encoding="utf-8")
         assert "| Function | Rules |" in index

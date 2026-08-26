@@ -10,7 +10,7 @@ from __future__ import annotations
 
 import pytest
 
-from idleonwikibot.logic.residue import residue, residue_of
+from idleonwikibot.logic.residue import PATTERNS, counts, residue, residue_of
 
 
 class TestResidueFlags:
@@ -24,6 +24,11 @@ class TestResidueFlags:
         assert residue('if !Object.prototype.hasOwnProperty.call(save.DNSM, "A"):') == [
             "has-own-property"
         ]
+
+    def test_counts_include_a_pattern_nothing_matched(self) -> None:
+        found = counts(residue_of({"A.clean": "return 1"}))
+        assert found["engine-cast"] == 0
+        assert sorted(found) == sorted(PATTERNS)
 
     def test_a_surviving_loop_and_counter_are_flagged(self) -> None:
         flags = residue("for (Cond):\n    s = i++")
@@ -91,8 +96,25 @@ class TestTheRealCorpus:
         # idiom, the container alias and the chained assignment are all gone.
         body = rules["AtomCollider.AtomBonuses"]
         assert "for s in range(9):" in body
-        assert "for s in range(save.Meals[0].length):" in body
-        assert "save.DNSM.AtomBonCalc1 = 0" in body
-        assert " = save.DNSM\n" not in body  # the `e = save.DNSM` alias is gone
+        assert "for s in range(len(save.Meals[0])):" in body
+        assert "cache.DNSM.AtomBonCalc1 = 0" in body
+        assert " = cache.DNSM\n" not in body  # the `e = cache.DNSM` alias is gone
         assert "i++" not in body  # the loop counters are gone
         assert "&&" not in body
+
+    def test_the_atom_bonuses_rule_carries_task_11s_shorthands(self, rules: dict[str, str]) -> None:
+        # The three the maintainer named as this task's acceptance: the guard says
+        # what it is asking, the accumulator is augmented, and the bracket that
+        # wrapped a whole right-hand side is gone.
+        body = rules["AtomCollider.AtomBonuses"]
+        assert "if cache.DNSM.AtomBonCalc1 is not set:" in body
+        assert "cache.DNSM.AtomBonCalc2 += 1" in body
+        assert "cache.DNSM.AtomBonDN = save.Atoms[floor(t)] * CustomLists" in body
+        assert "elif t == 8:" in body  # `else:` holding a lone `if`
+
+    def test_the_closed_categories_are_reported_as_zero(self, rules: dict[str, str]) -> None:
+        # Not merely absent. "No rule writes `hasOwnProperty` any more" and "the
+        # detector stopped looking" have to be told apart after a game patch.
+        found = counts(residue_of(rules))
+        assert found["has-own-property"] == 0
+        assert set(found) == set(PATTERNS)

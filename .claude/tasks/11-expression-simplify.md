@@ -4,11 +4,12 @@
 and this is the whole spec. Decisions 60–65 settle the simplification forks;
 decision 22 governs the naming half. Do not reopen them.
 
-Three phases, **in this order**, because the first two are certain and the third
+Four phases, **in this order**, because the first two are certain and the third
 is open-ended: a session that runs short still lands two.
 
 | | Applies or proposes |
 | --- | --- |
+| 0. Split `logic/rewrite.py` | **applies** — behaviour-preserving, and it makes the rest affordable |
 | 1. Simplify the expressions | **applies** — every rewrite is provable |
 | 2. The logic diff under-reports new rules | **applies** — a count in a renderer |
 | 3. Name the logic inputs | **proposes only** — nothing reaches `overrides/` unconfirmed |
@@ -19,10 +20,56 @@ function and something else in the next. A confidently wrong *good-looking* name
 is worse than `t`, because `t` at least admits it is unidentified. A worker that
 starts applying inferred names has failed the task.
 
+## Phase 0 — split `logic/rewrite.py` first
+
+**947 lines, one `Rewriter` class, 54 methods, 41,873 characters — 10,468 tokens
+to open once.** It is the largest file in the codebase and you have to work
+inside it, so splitting it first is not tidying, it is what makes the rest of
+this task affordable (decision 110).
+
+Task 08's sweep never reached it: decision 105 capped `cli/` only, and `logic/`
+belongs to this task.
+
+The seam is already there. 54 methods, of which the `_n_<node_type>` handlers are
+a dispatch table over tree-sitter node types — literals, statements,
+declarations, expressions. Split by node category, keep `Rewriter` as the entry
+point, and do not change a single rendering. Land it green, as its own commit,
+**before** any transform in phase 1.
+
+**This is a behaviour-preserving move.** Verify it the way phase 1 is verified:
+the golden corpus over all 997 rules must come out **byte-identical**. If one
+character moves, the split is wrong, and no transform below should be attempted
+until it is not.
+
+Related and pre-existing: `_collect_inlinable` (around line 171) is why
+intermediates survive. It requires a temporary be assigned exactly once in the
+whole rule, so in procedural rules where `s` and `e` are reassigned constantly,
+nothing qualifies. **Do not fix it during the split** — a behaviour-preserving
+move stays behaviour-preserving. Note it, and say whether it belongs in phase 1.
+
+**It does not belong in phase 1.** Phase 1's transforms are provable rewrites;
+widening the inliner is a dataflow change, and a name written twice genuinely
+holds two different things at two different points — substituting either
+value at both would be wrong. `simplify.py`'s de-alias pass already covers the
+container case *positionally*, which is the shape decision 46 says a name-to-value
+map cannot express. What is left needs real liveness analysis, and its own task
+and golden-corpus review.
+
 ## Phase 1 — the six transforms
 
 Counts are sites over the 997-rule corpus, measured 2026-08-25, and they are the
 verification target. Re-measure; say so if they have moved.
+
+**Re-measured 2026-08-26 on the installed 1.20a build, 1,070 rules.** Every
+figure below held except one: the arithmetic identities are **10 sites, not
+~74** — the survey's probe also matched `* 1.5` and the `1` ending
+`AFKgetDN1` — and `+ 0`, `- 0` and `0 +` are all **zero**. Three
+transforms also run wider than the counts here, each on the same proof and each
+taken by the maintainer: `!= 0` on a provable string (4 sites), bare `"" + x` as
+well as the bracketed form (135 beyond 335), and `else:` holding an `if` that has
+its own `else` (15 beyond 22 — in the *source* that else body is one
+statement, which is what this brief's rule already says). Full before/after in
+`context/state/logic.md`.
 
 **1. Augmented assignment — 195.** `X = (X + expr)` becomes `X += expr`, likewise
 `-`, `*`, `/`. Bracketed (131) and bare (64).
@@ -163,19 +210,25 @@ Task 06's method, unchanged:
 - Remove a bracket whose removal needs precedence reasoning.
 - Widen a transform to catch one awkward rule — leave it in the residue count and
   say so.
-- Entrench the `save.` prefix on DNSM (wrong across 2,242 sites) or widen this
-  task to fix it. It is on the developer question list.
+- ~~Entrench the `save.` prefix on DNSM or widen this task to fix it.~~
+  **Superseded 2026-08-26**: the maintainer answered the question this rested on,
+  in chat, mid-task. DNSM now renders `cache.DNSM` at all 2,549 sites and its
+  guard reads `is not set`. `overrides/save_containers.toml` records the verdict,
+  so it has left the developer question list.
 
 ## Acceptance
 
-- `AtomCollider.AtomBonuses` reads with `save.DNSM.AtomBonCalc2 += 1`, the
+- `AtomCollider.AtomBonuses` reads with `cache.DNSM.AtomBonCalc2 += 1`, the
   redundant brackets gone, and the `AtomBonCalc1` guard rendered as a cache-miss
-  rather than as a membership test.
-- `has-own-property` and `index-search` at zero, or the remainder explained per
-  rule.
+  rather than as a membership test. Pinned in `tests/test_residue.py`.
+- `has-own-property` at zero. `index-search` at 27 rules, explained per rule in
+  `context/state/logic.md`: 23 use the position as a value, 4 compare it against
+  something that is not a sentinel, 1 has a receiver whose type is not provable.
 - The logic diff's numbers add up without the reader doing arithmetic.
 - Phase 3 produces proposals only; `overrides/logic_inputs.toml` gains nothing
   unconfirmed.
+- No module in `logic/` exceeds 400 lines, and the golden corpus is
+  byte-identical across phase 0.
 - Tests, ruff, mypy clean.
 
 ## If you need more

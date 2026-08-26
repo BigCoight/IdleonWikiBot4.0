@@ -221,3 +221,111 @@ they were written first and are cited from Task 06.*
     state and which are caches. Not readable off the bundle; first entry on the
     developer question list.
 
+
+---
+
+## Task 11's decisions, awaiting numbers
+
+**Unnumbered on purpose.** Another worker was appending to `decisions/port.md`
+while this ran and had already reached 113 -- and 110 is claimed twice across
+the two files as it is. Numbering these from here would have been the third
+collision. The architect assigns them.
+
+**A. The transform goes wherever the question can be answered, which is not
+always where the shape is.** Decision 46 split notation to the rewriter and
+statement passes to the peephole, and five of Task 11's six transforms follow it
+straight: `.length`, `Object.keys`, `("" + x)`, the arithmetic identities and
+the `.indexOf` sentinel tests all need the operator, which operand is the
+literal, or what type a receiver is -- questions only the tree answers.
+
+`hasOwnProperty` went the other way, to `simplify.py`, and the reason is
+measured rather than aesthetic: the compiler parks the container in a temporary,
+so at the parse tree the guard reads `hasOwnProperty(e, "K")` and there is no
+way to tell a cache from a save attribute. By the time the peephole has
+de-aliased, it reads `cache.DNSM` and the question answers itself. Rendering it
+at the tree and re-classifying afterwards was rejected: two places would decide
+one thing, and a membership test produced by `.indexOf` would be indistinguishable
+from one produced by a guard, so the second pass could rewrite the wrong one.
+
+**B. `DNSM` is rendered `cache.DNSM`, and its guard reads `is not set`.** The
+maintainer, 2026-08-26, answering the question decision 65 left open and
+overriding the brief's instruction to leave the prefix alone -- that instruction
+existed only because the question was open.
+
+Three routes were put up. Dropping the prefix entirely was rejected: unprefixed,
+`DNSM` reads like `CustomLists` -- a shipped table -- and sends a reader hunting
+for data that does not exist, which is the confusion decision 23's prefix was
+introduced to stop. `cache.` keeps DNSM visibly a third category beside the
+player's `save.` and the shipped tables' bare names. The guard says `is not set`
+rather than `is not cached` so that `cache.X is not cached` never appears.
+
+Measured: 2,409 `save.DNSM` sites plus 140 `save.DummyNumbersStatManager` --
+the same container under its full name, prefixed the same way. The two spellings
+are **not** unified, because nothing available proves they are one attribute
+rather than two; that is a naming override's job, not this task's.
+
+**C. Three transforms are wider than the brief's counts, and none of them is a
+widening.** Each is the same proof as the form the brief names, and the
+maintainer took all three.
+
+- `.indexOf(y) != 0` on a provable string, 4 sites: the exact negation of the
+  `== 0` prefix test, with the same type proof. Without it those four sit in the
+  residue count beside their rewritten twins.
+- Bare `"" + x` as well as `("" + x)`, 135 sites beyond 335: the same coercion
+  with no brackets round it, almost all of them subscripts.
+- `else:` holding an `if` that has its own `else`, 15 sites beyond 22. In the
+  source that else body holds exactly **one** statement -- the `if`, whose
+  `else` is part of it. The survey counted 22 because rendered by indentation
+  the inner `else:` reads as a second statement. Reading the brief's rule
+  correctly gives 37.
+
+Later, and for the same reason: `INDEX_TESTS` had to include `<=` and `>`,
+because the compiler writes `0 <= x.indexOf(y)` as readily as
+`x.indexOf(y) >= 0` and the de-yoda flip that makes them look alike runs on
+text, after the tree has stopped asking. One real membership test was sitting in
+the residue count until this was fixed.
+
+**D. `index-search` does not reach zero, and the remainder is a real question
+rather than an unfinished transform.** 27 rules and 38 sites survive. 33 sites
+across 23 rules use the position as a *value* -- `y[x.indexOf(t)]`, "which
+player am I" -- which is asking where something is, not whether it is there. 4
+sites compare against something that is not a sentinel. 1 site,
+`Breeding.crystalmob_DropMulti`, is `t.indexOf("Crystal") == 0` where `t`'s type
+cannot be established, and `== 0` means "starts with" for a string and "is the
+first element" for an array.
+
+The residue pattern is left matching every `.indexOf(` rather than narrowed to
+the comparison-shaped ones. Narrowing would make the count smaller and less
+true: these are still a JavaScript idiom in a page that claims to be pseudocode.
+
+**E. `Object.keys(x).length` is `len(x)`; a bare `Object.keys(x)` is `keys(x)`.**
+The stated call decision 64 asked for. Counting an object's keys is asking how
+many it has, and the intermediate list is JavaScript's way of counting rather
+than part of the question. 27 of the 31 sites are the `.length` form.
+
+A consequence worth naming: `call` and `keys` were being recorded in `calls` and
+printed in the **Uses** line of 74 rules, as though `f.call(this, x)` were a
+piece of Idleon. They are now excluded by name.
+
+**F. `write_all`'s decipherer is required, not defaulted.** The `--version`
+contamination the brief describes had two doors. `cli/logic.py` gets a check --
+refuse when `--version` names anything but the installed build, and print which
+bundle was read either way. `logic/markdown.py` gets no check at all: the
+argument that made it possible was removed, so the bundle is always a caller's
+decision. A structural fix cannot be forgotten and a check can.
+
+This also surfaced a test that had been passing for the wrong reason:
+`test_writing_every_page` wrapped the call in `except Exception: pytest.skip`,
+so a signature error read as "game not installed" and the suite stayed green.
+
+**G. Phase 3 ships the proposal side only.** `tools/logic_inputs.py`,
+`docs/logic-inputs.md` and an empty `overrides/logic_inputs.toml`. The applier
+waits for a round with confirmed entries in it: renaming inputs rewrites rule
+bodies, which moves the diff baseline the way decision 52 describes, and that
+deserves its own measured change rather than a dormant code path.
+
+The proposed name is derived from the container and shown beside the evidence,
+which is the shape the maintainer chose over "state the container only". The
+container prefix is **required** for a match: without it `e[t]` reads as
+evidence that `t` indexes a container called `e`. That cost 11 of 141
+candidates, and all 11 were decision 22's failure mode exactly.

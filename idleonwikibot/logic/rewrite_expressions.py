@@ -15,8 +15,12 @@ from __future__ import annotations
 from tree_sitter import Node
 
 from idleonwikibot.logic.rewrite_base import (
+    CACHE_CONTAINERS,
+    CACHE_PREFIX,
     DATA_CONTAINERS,
+    ENGINE_CALLS,
     FLIPPED,
+    INDEX_TESTS,
     MATH_FUNCTIONS,
     STATE_ACCESSORS,
     STATE_PREFIX,
@@ -101,12 +105,24 @@ class Expressions(Idioms):
                 if b.type == "number" and self.text(b) == "0":
                     return f"floor({self._node(a)})"
 
+        # `"" + x` is the compiler coercing a value to a string, which is what
+        # `str(x)` says.
+        if operator == "+":
+            coerced = self._string_coercion(left, right)
+            if coerced is not None:
+                return coerced
+
+        # `x * 1` and `x + 0` say nothing, so they go.
+        identity = self._identity(left, right, operator)
+        if identity is not None:
+            return identity
+
         # `-1 != x.indexOf(y)` is a membership test the compiler spelled with an
         # index. `y in x` is what it means, and reads as what a person would ask.
-        if operator in ("==", "!="):
-            membership = self._membership(left, right, operator)
-            if membership is not None:
-                return membership
+        if operator in INDEX_TESTS:
+            index_test = self._index_test(left, right, operator)
+            if index_test is not None:
+                return index_test
 
         # De-yoda: a literal on the left of a comparison reads backwards -- `9 > i`
         # is the game asking `i < 9`. The operator flips with the operands so the
@@ -169,6 +185,12 @@ class Expressions(Idioms):
         # `.h.` is the Haxe map's backing object; it carries no meaning.
         if name == "h":
             return self._node(obj)
+        if name == "length":
+            # `Object.keys(x).length` asks how many keys `x` has, which is
+            # `len(x)`. The intermediate list of keys is JavaScript's way of
+            # counting them, not part of the question.
+            keys = self._object_keys(obj)
+            return f"len({self._node(obj) if keys is None else keys})"
         rendered = self._node(obj)
         if not rendered:
             return name
@@ -194,6 +216,8 @@ class Expressions(Idioms):
             shown = self.names.get(attribute, attribute)
             if attribute in DATA_CONTAINERS:
                 return shown
+            if attribute in CACHE_CONTAINERS:
+                return f"{CACHE_PREFIX}{shown}"
             return f"{STATE_PREFIX}{shown}"
 
         if name.startswith("_customBlock_"):
@@ -207,7 +231,15 @@ class Expressions(Idioms):
             if owner is not None and self.text(owner) == "Math" and name in MATH_FUNCTIONS:
                 return f"{name}({', '.join(args)})"
 
-        self.calls.add(name)
+        keys = self._object_keys(node)
+        if keys is not None:
+            return f"keys({keys})"
+
+        # Anything still here is named by the game, so it is worth recording as
+        # something this rule uses -- unless it is JavaScript's own machinery,
+        # which was being listed as game logic in the Uses line of 74 rules.
+        if name not in ENGINE_CALLS:
+            self.calls.add(name)
         return f"{self._node(callee)}({', '.join(args)})"
 
     def _callee_name(self, callee: Node) -> str:
