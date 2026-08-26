@@ -7,15 +7,20 @@ does not ship, so it is the one thing that can be wrong.
 from __future__ import annotations
 
 import io
+import json
 from pathlib import Path
 
 import pytest
 from PIL import Image
 
+from idleonwikibot.export.images import Category
 from idleonwikibot.repos import overrides
 from idleonwikibot.sprites import animate
 from idleonwikibot.sprites.audit import Verdict, audit, choose
 from idleonwikibot.sprites.grid import Grid, candidates
+from idleonwikibot.sprites.grouping import sprite_folder
+from idleonwikibot.store.archive import ArchivedVersion
+from idleonwikibot.store.entry import Artefact, VersionEntry
 
 
 def sheet(columns: int, rows: int, frames: int, cell: tuple[int, int] = (10, 12)) -> Image.Image:
@@ -247,3 +252,79 @@ class TestTheAudit:
         assert chosen is not None
         best = min(candidates(image, 22), key=lambda g: audit(image, g, 22).distance)
         assert chosen == best
+
+
+class TestWhereASheetGoes:
+    """One rule, because the image export files the sheet and the sprite export
+    files the GIFs cut out of it, and they must not disagree."""
+
+    def test_a_named_group_beats_the_world_and_the_companion_table(self) -> None:
+        # Every Rift monster is in `CompanionRepo`, which is true and unhelpful:
+        # the Rift is where you meet them.
+        assert sprite_folder("rift1", "", companion=True) == "Rift"
+        assert sprite_folder("mini3a", "") == "Miniboss"
+
+    def test_the_world_beats_the_companion_table(self) -> None:
+        # 94 of 219 sheets are both. The maintainer's call, 2026-08-26: a
+        # Blunder Hills monster belongs under Blunder Hills even though you can
+        # also own one.
+        assert sprite_folder("mushG", "Blunder Hills", companion=True) == "Blunder Hills"
+
+    def test_a_companion_with_no_world_is_a_companion(self) -> None:
+        # The 68 that are only companions -- Squirrel, Mr Pig, Glunko Supreme.
+        assert sprite_folder("Pet0", "", companion=True) == "Companion"
+
+    def test_everything_else_says_so_rather_than_being_grouped(self) -> None:
+        # 30 sheets: healing runes, ore nodes, event drops. Naming a folder for
+        # them out of the shape of their ids would be decision 22 in a new place.
+        assert sprite_folder("rockG", "") == "_other"
+
+    def test_a_key_that_merely_starts_the_same_is_not_swept_up(self) -> None:
+        # The override file uses exact keys for this reason: `Pet*` reads as
+        # "the pets" and would take a monster called `Petal` the day one is
+        # added. A monster missing its folder is visible; one wrongly filed is
+        # not.
+        assert sprite_folder("miniature", "") == "_other"
+        assert sprite_folder("rift1extra", "") == "_other"
+
+
+def test_a_sprite_sheets_category_is_keyed_by_its_path(tmp_path: Path) -> None:
+    """The bug this pins failed silently and cost 219 sheets their folder.
+
+    `key` is the loop variable holding the asset's path, and the sprite branch
+    reassigned it to the monster's registration key -- so every category was
+    filed under `mushG` rather than under a picture, and the sheets quietly
+    stopped being categorised while everything still ran.
+    """
+    directory = tmp_path / "capture"
+    directory.mkdir(parents=True)
+    (directory / Artefact.DATA.filename).write_text(
+        json.dumps(
+            {
+                "Misc/AssetRepo": {
+                    "assets/graphics/1x/sprite-2-0.png": {
+                        "name": "sprite-2-0",
+                        "displayName": "Green Mushroom",
+                        "namedBy": "Sprite",
+                    }
+                },
+                "Enemies/MonsterRepo": {"mushG": {"name": "Green Mushroom"}},
+                "Enemies/MapDataRepo": {
+                    "mushG": {"displayName": "Green Mushroom", "world": "Blunder Hills"}
+                },
+                "Misc/CompanionRepo": {"mushG": {}},
+            }
+        ),
+        encoding="utf-8",
+    )
+    entry = VersionEntry(
+        sha256="b" * 64,
+        captured="2026-08-26 00:00:00",
+        directory="c",
+        label="1.20a",
+    )
+    categories = ArchivedVersion(entry=entry, directory=directory).asset_categories()
+    assert list(categories) == ["assets/graphics/1x/sprite-2-0.png"]
+    assert categories["assets/graphics/1x/sprite-2-0.png"] == Category(
+        "Enemies", "Sprites/Blunder Hills"
+    )

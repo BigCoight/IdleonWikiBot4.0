@@ -72,6 +72,10 @@ class Sheet:
     #: rest, so it sits below the pixel evidence (`sprites.grid`).
     height_of_monster: int
     world: str
+    #: Whether `CompanionRepo` holds this monster. 167 of 219 sheets, 94 of them
+    #: world monsters as well -- which is why it decides a folder only after the
+    #: world has had its turn.
+    companion: bool = False
 
 
 @dataclass
@@ -160,6 +164,7 @@ def sheets(version: ArchivedVersion) -> list[Sheet]:
     assets = data.get("Misc/AssetRepo", {})
     monsters = data.get("Enemies/MonsterRepo", {})
     worlds = _worlds(data)
+    companions = set(data.get("Misc/CompanionRepo", {}))
     found: list[Sheet] = []
     for path, row in assets.items():
         if not isinstance(row, dict) or row.get("namedBy") != "Sprite":
@@ -178,6 +183,7 @@ def sheets(version: ArchivedVersion) -> list[Sheet]:
                 death_frame=int(monsters[monster].get("deathFrame") or 0),
                 height_of_monster=int(monsters[monster].get("heightOfMonster") or 0),
                 world=worlds.get(display, ""),
+                companion=monster in companions,
             )
         )
     return found
@@ -333,10 +339,12 @@ def _folder(root: Path, sheet: Sheet) -> Path:
 
     The same ``Enemies/Sprites/<group>/`` the image export files the sheet
     itself under, so the strip and what was cut out of it are in one place.
+    Both go through :func:`sprites.grouping.sprite_folder`, which is the only
+    copy of the rule.
     """
     from idleonwikibot.store.archive import ENEMY_CATEGORY, SPRITES
 
-    folder = sprite_folder(sheet.monster, sheet.world)
+    folder = sprite_folder(sheet.monster, sheet.world, sheet.companion)
     return root / ENEMY_CATEGORY / SPRITES / folder
 
 
