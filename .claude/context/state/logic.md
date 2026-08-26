@@ -114,12 +114,15 @@ modules, and `simplify.py` gave its statement tree to `logic/blocks.py`:
 | `rewrite_statements.py` | 210 |
 | `rewrite_idioms.py` -- the JavaScript idiom recognisers | 67 |
 | `blocks.py` -- the peephole's statement tree | 191 |
-| `simplify.py` | 331 |
+| `guards.py` -- `hasOwnProperty` read as membership or cache probe | 114 |
+| `shorthand.py` -- `+=`, redundant brackets, `elif` | 187 |
+| `simplify.py` | 337 |
 
 Every rule of the installed bundle deciphered before and after -- formula,
-calls, state and params -- came out **byte-identical**, twice: once for the
-rewriter split and once for the peephole split. Nothing in `logic/` now exceeds
-400 lines; before, two modules did.
+calls, state and params -- came out **byte-identical**, three times: for the
+rewriter split, for the peephole split, and for `guards.py`, which came out of
+`simplify.py` after phase 1 had pushed it back over 400 lines. Nothing in
+`logic/` exceeds 400 now; the largest is `simplify.py` at 337, from 729 and 478.
 
 ### Phase 1 -- what the transforms moved
 

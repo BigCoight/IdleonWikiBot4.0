@@ -29,7 +29,9 @@ format: false
   container, 1,134 have nothing behind them and keep their minified names.
   Nothing is applied -- `overrides/logic_inputs.toml` is confirmed by hand.
 - `logic/rewrite.py` was 729 lines and one class; it is five modules now, and
-  nothing in `logic/` exceeds 400 lines. The split changed no output.
+  `logic/simplify.py` gave up its statement tree, its property guards and its
+  statement shorthands. Nothing in `logic/` exceeds 400 lines; the largest is
+  337, from 729. None of the splits changed a character of the output.
 
 `format: false` measured, not judged: the same bundle exported with the old code
 and the new gives `_rules.json` the same rule keys and the same record keys
