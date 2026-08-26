@@ -79,3 +79,79 @@ Decision numbers are global across this directory.
      Build one resolver repositories opt into, not six copies, and **report the
      rows it cannot name** -- six companions and nine `StorageOrderRepo` rows have
      no shipped name, and hiding them turns a visible gap into an invisible one.
+
+117. **The shipped-name resolver is scoped to a namespace, and never falls
+     back.** Task 10, 2026-08-26, from the re-measurement decision 109 asked for.
+
+     **52 internal ids exist in both definition tables and mean different
+     things** -- `Copper` is a mining node and `Copper_Ore`; `Crystal1` is
+     `Crystal_Crabal` and `Desert_Topaz`; `OakTree` is `Oak_Tree` and
+     `Oak_Logs`. All 52 are monster-vs-item; none are item-vs-item. **Six are
+     live in `CompanionRepo`**, so the obvious flat `id -> name` map, built
+     items-first, names six companions after gemstones -- confidently, on data
+     that looks perfectly well behaved.
+
+     So a repository states which namespace its keys live in
+     (`names_from = NameSource.MONSTER`), and there is no "try one, then the
+     other" mode: a fallback is exactly how the wrong answer gets in. It is
+     decision 24's failure in a new place, with the same fix.
+
+     The resolver reads `ItemDetailRepo` and `MonsterRepo` rather than the raw
+     sections. That costs two of 2,460 item names -- padding those repositories
+     drop -- and buys the guarantee that a resolved name is one the data layer
+     agrees exists. Two parses of the same table can disagree.
+
+118. **Fifteen repositories, not six, and the wider scope was the maintainer's
+     call.** Re-measured on 1.20a: nine more have a nameable key and no display
+     name -- `DetDrops` 780, `EnemyTable` 353, `EnemyNav` 146, `MapData` 115,
+     `DungeonEnemy` 48, `FishingToolkit` 28, `KeychainBonus` 25, `BossDetail`
+     18, `RefineryCost` 9. **2,455 of 2,715 rows named.**
+
+     `EnemyNav`'s docstring refuses name resolution, and that stands: it refuses
+     the *model* reaching into a repository. The resolver sits at repository
+     level and hands the model a plain value, so the stage boundary holds.
+
+119. **Names are stored spaced, in a field called `display_name`.** Settled by
+     precedent rather than asked: `ItemDetail.display_name` and `Monster.name`
+     already store `DisplayText`, which despaces. A second convention would make
+     the same name compare unequal depending on which repository it came from.
+
+     A row the game names nothing is `None`, never the id repeated back --
+     decision 22 again. 260 rows are `None` and
+     `tools/shipped_names.py` lists every one, because a resolver that hides
+     them turns a visible gap into an invisible one.
+
+120. **`Companion.id` is an internal id, not display text.** It was typed
+     `DisplayText`, which despaces, so `fm_frog` was stored and keyed as
+     `fm frog` and joined nothing. Decision 109's "six companions with no
+     shipped name" was **four**; `Abacus_Frog` and `Bin_Goosey` were lost to the
+     type, not to the game.
+
+     Retyped to `str`, on the maintainer's approval, knowing it changes two
+     exported keys. Verified: across 156 JSON exports of 1.20a, that and the new
+     `displayName` field are the *only* differences.
+
+121. **`slimeB`'s duplicate is reported, not fixed.** Both rows resolve to
+     `Glunko_The_Massive`, so naming does not explain it. Row 96 is the game's
+     own unreleased entry (`Not_officially_in_the_game_and_may_never_be`) and
+     row 160 is the real companion; because `add()` keeps the first, the keyed
+     export publishes the placeholder and drops Glunko.
+
+     The maintainer's call was to say so and change nothing: it is a
+     placeholder-detection question, and folding it into a provable lookup would
+     put an inferred judgement behind decision 109's firewall.
+
+122. **A family every file of which another route already names is not
+     proposed.** Task 10, 2026-08-26. Measured on 1.20a: **ten of the round's
+     twenty slots** were families at 100% named -- `EquipmentKeychain`,
+     `InvStorage`, `CardsZ`, `NPCtoken` and six more -- because the filename
+     *is* an item's internal name and `AssetRepo` had already answered.
+
+     The round is capped at twenty (decision 75), so a settled family in it
+     displaces a real one. 72 of 353 gathered families are excluded this way,
+     and the count is reported **apart from** the 23 confirmed by hand: the two
+     are settled by different things, and one number would hide which.
+
+     Asked of `AssetRepo`, not recomputed from the item table, for decision
+     117's reason. A partly-named family stays in -- `StampB` at 57 of 58 still
+     has a question.

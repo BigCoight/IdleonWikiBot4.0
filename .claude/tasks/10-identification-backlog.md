@@ -9,16 +9,19 @@ and listed under "outstanding, not in this job" since the start. The maintainer 
 
 ## What is outstanding
 
-Re-measured 2026-08-25, after the first round of work.
+Re-measured 2026-08-26 on 1.20a. The 2026-08-25 figures were 1.19's.
 
 | Item | Count | Tracked in |
 | --- | ---: | --- |
-| Unidentified asset families | 325 | `docs/asset-families.md` |
-| — of those, ones the bundle builds by name | 53 | the "This round" section |
+| Unidentified asset families | 270 | `docs/asset-families.md` |
+| — of those, ones the bundle builds by name | 54 | the "This round" section |
+| — excluded: already named another way | 72 | decision 122 |
 | Unidentified ragged-section indices | 24 | `docs/unknown-indexes.md` |
 | Suspected fork off-by-ones | 3 | below |
+| Repository rows with no shipped name | 260 | `docs/shipped-names.md` |
 | ~~Save-state slots no table can name~~ | ~~2,093~~ | **closed as a dead end** |
 | ~~Assets nameable from `scenes.mbs`~~ | ~~318~~ | **done** |
+| ~~Rows nameable from the definition tables~~ | ~~2,455~~ | **done** |
 
 The three off-by-ones are `Spelunky[34] = SmokeMeat_Multi`,
 `Spelunky[37] = CharismaBonus` and `HolesInfo[52] = MeasurementBonusTOTAL`. The maintainer's
@@ -26,9 +29,10 @@ answer on 2026-08-25 was **"leave them for now, lets come back to it"** — so t
 bindings stand, `evidence` stays `"rule"`, and this stays open. It was deferred
 deliberately; do not re-derive it as a new finding.
 
-Assets today: 17,936 catalogued, **4,898 named** — 2,393 by item, 1,113 by family
-binding, 1,074 by the Stencyl resource table, **318 by the scene table**. Naming
-is at **27.3%**, up from 25.5%.
+Assets on 1.20a: 18,311 catalogued, **4,978 named** — 2,412 by item, 1,163 by
+family binding, 1,083 by the Stencyl resource table, 320 by the scene table.
+Naming is at **27.2%**. (1.19 was 17,936 and 4,898 at 27.3%; the percentage moves
+down because 1.20a ships 375 more files, not because anything was lost.)
 
 ## `scenes.mbs` — done, 2026-08-25
 
@@ -140,8 +144,12 @@ with its evidence and a ready-to-paste TOML stub, above the full ranked table.
 A family only enters a round if the bundle builds its filename by name somewhere.
 Padding the twenty out with the next-best size matches would fill the round with
 exactly the coincidences decision 24 exists to keep out, so a short round is the
-correct outcome when the evidence runs out — and it will. **53 of the 325 qualify
+correct outcome when the evidence runs out — and it will. **54 of the 270 qualify
 today**, so the rounds run out of evidence long before they run out of families.
+
+Since decision 122 a family is also left out when another naming route already
+covers every one of its files. Ten of the round's twenty slots were such
+families, so the cap was costing real candidates.
 
 Confirm what you can into `overrides/asset_families.toml`, then regenerate: each
 binding that lands gives the next round better evidence than this one had.
@@ -168,103 +176,71 @@ There is no "done" here. Per round:
 - Tests, ruff, mypy clean.
 
 `scenes.mbs` is the one criterion that has closed: it reads, and it named 318.
-## Phase 0 - move three directories (decision 115)
+## Phase 0 - move three directories - DONE 2026-08-26
 
-**Do this first, land it green as its own commit, before any naming work.** You
-write to `overrides/asset_families.toml`, so the move has to happen before you
-start or it lands twice.
+Decision 115, amended mid-task by decision 116.
 
-| Now | Moves to |
+| Now | Moved to |
 | --- | --- |
-| `docs/changelog/` | `generated/exported/changelog/` |
+| `docs/changelog/` | `generated/exported/<version>/changelog.md` |
 | `overrides/` | `idleonwikibot/overrides/` |
 | `changes/` | `.claude/changes/` |
 
-Root goes 13 entries -> 10. Use `git mv` so the history follows.
+**The trap is gone, not solved.** The brief called for a `.gitignore` negation
+rule so the pages would move under `generated/` and stay committed. The
+maintainer's call mid-task was that they are output like everything else there
+and **do not need to be tracked**, and that each page belongs in its own build's
+export directory rather than in a directory of its own. So `.gitignore` is back
+to plain `generated/`, carrying one sentence saying the pages are in there on
+purpose.
 
-**The trap, and it is the whole reason this is spelled out.** `generated/` is
-gitignored; `docs/changelog/` is **committed on purpose** and its pages are the
-only part of a patch's record git holds, because the archive is local. Moving it
-under `generated/` would silently stop that. **Add a negation rule** so the
-directory moves and the pages stay tracked, and keep the explanatory comment that
-sits in `.gitignore` today - it carries the reasoning, and the rule is worth
-little without it.
+`CHANGELOG_ROOT` is gone rather than repointed -- a per-build file is not a
+root, and `update` already takes `--exported-root`. `--changelog-root` is
+dropped and a test pins that it is: with two roots the page can be written
+somewhere the export is not.
 
-Everything routes through `idleonwikibot/paths.py` (decision 103): 24 references
-across 10 files, and `CHANGELOG_ROOT`, `OVERRIDES_DIR` and `CHANGES_ROOT` are all
-already named there. `OVERRIDES_DIR` moves from `REPO_ROOT` to `PACKAGE_ROOT` -
-which is the exact distinction decision 103 exists for, so re-derive it rather
-than editing by feel. `tests/test_paths.py` pins these; update it deliberately.
+Root went 13 -> **11**, not the 10 the brief predicted: only two of the three
+moves take a root entry away, since `docs/` still holds the rest of the prose.
 
-Check `store/release.py` finds `changes/` in its new home, and that `update`
-still writes a changelog page where the app and `docs` links expect it.
+## Resolve internal names to shipped display names - DONE 2026-08-26
 
-**Verify:** `git ls-files generated/exported/changelog/` lists the pages, tests
-green, and `python -m idleonwikibot release` still consumes a fragment.
+Decision 109, and decisions 117-121 for what the re-measurement changed.
 
-## Resolve internal names to shipped display names — decision 109
+**Re-measured on 1.20a with a deep probe** (every nesting level, not two).
+Two name shapes only, exactly as the brief said: `displayName @ common` (2,460)
+and `Name @ <root>` (410), **2,796 distinct ids**. No third shape at any depth.
 
-**This half is a lookup, not a guess.** The rest of Task 10 proposes and waits for
-confirmation because it is inference. This does not: the game ships the display
-name, the repository just never reads it. Apply it directly, and keep the two
-halves apart -- the firewall is the same one Task 11 carries between provable
-rewrites and inferred names.
+Three things the brief did not anticipate:
 
-### The join
+1. **52 ids exist in both tables and mean different things** -- `Copper` is a
+   mining node *and* `Copper_Ore`. All 52 are monster-vs-item. Six are live in
+   `CompanionRepo`, so a flat map names six companions after gemstones. The
+   resolver is namespace-scoped with no fallback (decision 117).
+2. **Fifteen repositories qualify, not six** -- 1,522 further rows in nine more.
+   The maintainer chose the wider scope (decision 118).
+3. **Two of the "six unnameable companions" were an artefact** of
+   `Companion.id` being typed `DisplayText`, which despaces (decision 120).
 
-`scripts.MonsterDefinitions` and six `scripts.ItemDefinitions*` tables are dicts
-keyed by internal id. Two shapes only:
+Built: `repos/names.py` (`NameSource`, `ShippedNames`), `Repository.names_from`,
+resolution in `add()` before the placeholder and duplicate branches, and
+`append_named()` for `MapDataRepo`'s repeats. `tools/shipped_names.py` writes
+the census of the 260 rows that could not be named.
 
-| Shape | Tables | Entries |
-| --- | --- | ---: |
-| `.Name` | `scripts.MonsterDefinitions` | 410 |
-| `.common.displayName` | `scripts.ItemDefinitions`, `2`-`6` | 2,460 |
+**Result: 2,455 of 2,715 rows named.** Verified against a full 1.20a export
+built from the previous commit -- 156 JSON exports identical once `displayName`
+is stripped, apart from the two Companion keys. `ItemDetailRepo` and
+`MonsterRepo` byte-identical. 78 repositories, 30,389 rows, 20 problems, all
+unchanged.
 
-2,796 distinct ids carry a shipped name. Worked: `babaMummy` -> `King_Doot`,
-`slimeB` -> `Glunko_The_Massive`, `ram` -> `Dedotated_Ram`.
+`slimeB` is reported, not fixed (decision 121): both rows resolve to the same
+name, so naming does not explain the duplicate.
 
-### The gap, measured on 1.20
+## The round, 2026-08-26
 
-6,300 repository rows have a key with a shipped name, but **`ItemDetailRepo` and
-`MonsterRepo` already resolve theirs.** The real gap is **899 rows across six
-repositories**:
+`docs/asset-families.md` regenerated on 1.20a. **270 open, from 330**, because
+72 families need no binding at all -- every one of their files is already named,
+usually because the filename *is* an item's internal name. **Ten of the round's
+twenty slots were such families** (decision 122), so half a sitting's review was
+work already done. The twenty are now twenty real questions.
 
-| Repository | Nameable | Rows |
-| --- | ---: | ---: |
-| `RecipeRepo` | 410 | 410 |
-| `CardDropChanceRepo` | 228 | 228 |
-| `CompanionRepo` | 167 | 173 |
-| `StorageOrderRepo` | 81 | 90 |
-| `TrapBoxRepo` | 7 | 7 |
-| `SaltLickRepo` | 6 | 6 |
-
-Re-measure before building. This was taken with a two-level probe; a deeper or
-differently-shaped table would not have been seen, and the first version of this
-probe undercounted by 3.9x for exactly that reason.
-
-### Build a mechanism, not six patches
-
-The maintainer asked for *"a way to name it"*. So: one resolver any repository
-opts into, not a lookup pasted into six of them. `RecipeRepo` and `MonsterRepo`
-already carry an `internalName` field -- follow whatever they do rather than
-inventing a second convention.
-
-**Report what it cannot name.** Six companions and nine `StorageOrderRepo` rows
-have no shipped name; those are the interesting rows, and a resolver that hides
-them turns a visible gap into an invisible one.
-
-### Watch for
-
-- **`slimeB` is a duplicate key in `CompanionRepo`** and one of the 19 recorded
-  problems. Naming may explain it -- two rows, one id -- or may not. Say which.
-- A name is `Underscore_Separated`. Decide once whether the repositories store it
-  raw or spaced, and say why.
-- Localised names live in parallel `*LANG` arrays, one row per language, English
-  first. **Out of scope** unless asked -- English is what the wiki publishes.
-
-### Acceptance
-
-- One resolver, used by all six repositories, not six copies.
-- 899 rows gain a display name; the rows that cannot are listed, not dropped.
-- The two already-resolved repositories are unchanged.
-- Tests, ruff, mypy clean.
+Nothing was written into `overrides/`. Naming: **4,978 of 18,311, 27.2%**.

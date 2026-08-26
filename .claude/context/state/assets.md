@@ -23,7 +23,23 @@ That 38.6 MB is the one-off seed for the content-addressed blob store in decisio
 30. **Per-patch image churn is not measured** — only one asset manifest has ever
 been captured. Measure it at the second capture.
 
-### Naming, re-measured 2026-08-25 after the scene table landed
+### Naming, re-measured 2026-08-26 on 1.20a
+
+| Route | Assets named |
+| --- | ---: |
+| Item | 2,412 |
+| Family | 1,163 |
+| Resource | 1,083 |
+| Scene | 320 |
+| **Named** | **4,978 of 18,311 — 27.2%** |
+| Unnamed | 13,333 |
+
+**72 of the 353 gathered families need no binding at all**: every one of their
+files is already named, almost always because the filename *is* an item's
+internal name. Ten of them were sitting in the review round until decision 122
+took them out. 270 are genuinely open.
+
+### Naming on 1.19, measured 2026-08-25 after the scene table landed
 
 | Route | Assets named |
 | --- | ---: |
