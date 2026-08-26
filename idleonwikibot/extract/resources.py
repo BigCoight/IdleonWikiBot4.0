@@ -34,12 +34,10 @@ and its sprite sheet; the tool that cut these before this landed hardcoded 135
 of them by hand, and all 135 come back out of this parse.
 
 The animations are found by **scanning for that signature** rather than by
-decoding the record's layout, which is not understood. The scan is deliberately
-conservative: it recovers 231 of sprite 2's animations and skips any whose shape
-it does not recognise, so the list is short rather than wrong. What that costs is
-stated where it is used -- a filename is matched by *ordinal position among the
-sheets that exist*, so a skipped animation shifts everything after it. See
-:mod:`repos.misc.asset_repo` and ``context/state/assets.md``.
+decoding the record's layout, which is not understood. That is safe only while
+the scan keeps count, because a filename is matched by *ordinal position among
+the sheets that exist* -- so an animation the scan walks past does not cost one
+name, it costs every name after it. See :func:`_animations`.
 """
 
 from __future__ import annotations
@@ -119,9 +117,10 @@ class Resource:
     name: str
     #: For an actor type, the sprite it draws itself with.
     sprite_id: int | None = None
-    #: For a sprite, its animations in the order the record lists them. That
-    #: order is what ties an animation to a filename, so it is a tuple rather
-    #: than a mapping by name.
+    #: For a sprite, its animations in the order the record lists them, up to
+    #: the point the scan could still say it had not lost count. That order is
+    #: what ties an animation to a filename, so it is a tuple rather than a
+    #: mapping by name -- and short rather than shifted (:func:`_animations`).
     animations: tuple[Animation, ...] = ()
 
 
@@ -186,7 +185,8 @@ def read_resources(blob: bytes) -> list[Resource]:
 
 
 def _animations(record: bytes) -> tuple[Animation, ...]:
-    """A sprite's animations, in the order the record lists them.
+    """A sprite's animations, in the order the record lists them, while the scan
+    can still say it has not lost its place.
 
     Found by signature rather than by offset, because the sprite record's layout
     is not decoded: three zero bytes, a length, a name, a frame count, a literal
@@ -195,37 +195,84 @@ def _animations(record: bytes) -> tuple[Animation, ...]:
     plausible name and a plausible count is rare, and requiring it took a scan
     that found junk down to one that does not.
 
-    **This under-reads on purpose.** An animation whose shape does not match is
-    skipped rather than guessed at, so the list is short rather than wrong;
-    sprite 2 yields 231. A caller must therefore not treat a position in this
-    tuple as an animation id.
+    **The order is the whole value of this list**, because the caller matches
+    the *k*th animation to the *k*th sheet that ships. So an animation walked
+    past is not one name missing. It is every name after it moved along by one,
+    and each of those is a real monster's name on another monster's picture --
+    decision 22's failure with a plausible answer in front of it.
+
+    That is not a worry, it is what happened. Some records carry **two names in
+    a row** and the signature cannot hold them::
+
+        00 00 00 04 "w7b2"  00 00 00 05 "w7b12"  00 00 00 1d  00 00 00 01 ...
+
+    The scan read past ``w7b2`` -- Boomy Mine -- and past ``MotherlodeFISH``,
+    Trench Fish, and from there sprite 2's list ran seven short of its 238
+    sheets. On 1.20a that put **58 monsters' names on other monsters' sheets**,
+    from ``sprite-2-180`` to the end: ``sprite-2-239`` is the Gold Champion
+    Troll and was filed, animated and shipped as Armadillo. Nothing failed. The
+    names simply stopped being true, and only the pictures said so.
+
+    So the scan **stops where it loses count**: a plausible name whose record it
+    cannot read, with another name hard against it, is exactly that -- an entry
+    of a shape this does not know, and no way to tell how many sheets it
+    accounts for. Everything after stays unnamed, which is recoverable, rather
+    than named from a list that has slipped, which is not.
+
+    Stopping is deliberately narrow. Binary that happens to read as a name turns
+    up often; binary that reads as a name *followed by another name* did not
+    once on 1.20a. The five sprites this stops on all stop on a real name --
+    ``MotherlodeFISH``, ``Laefi``, ``w6d``, ``Shop2``, ``WeeklyDead`` -- and it
+    costs 130 of 663 animations across the catalogue, 58 of them sprite 2's.
+
+    Reading those records properly is the way to get them back, and it is worth
+    doing: the layout has a per-animation trailer in two shapes, an eight-byte
+    one and an eighty-five-byte one carrying what looks like collision data.
+    Until then this is short rather than wrong.
     """
     found: list[Animation] = []
     position, end = 0, len(record)
     while position < end - 8:
-        if record[position : position + 3] != ZEROS:
+        text = _string(record, position)
+        if text is None:
             position += 1
             continue
-        length = record[position + 3]
-        start = position + 4
-        name = record[start : start + length]
-        after = start + length
-        if not (0 < length <= MAX_NAME and after + 8 <= end and _plain(name)):
-            position += 1
-            continue
+        name, after = text
+        if after + 8 > end:
+            # The name runs up against the end of the record, so there is no
+            # count to read. Not a lost place -- just the last few bytes.
+            break
         frames, literal = struct.unpack_from(">II", record, after)
         stop = after + 8 + frames * 4
-        if literal != 1 or not 0 < frames <= MAX_FRAMES or stop > end:
-            position += 1
-            continue
-        found.append(
-            Animation(
-                name=name.decode(),
-                durations=tuple(struct.unpack_from(f">{frames}I", record, after + 8)),
+        if literal == 1 and 0 < frames <= MAX_FRAMES and stop <= end:
+            found.append(
+                Animation(
+                    name=name.decode(),
+                    durations=tuple(struct.unpack_from(f">{frames}I", record, after + 8)),
+                )
             )
-        )
-        position = stop
+            position = stop
+            continue
+        if _string(record, after) is not None:
+            break
+        position += 1
     return tuple(found)
+
+
+def _string(record: bytes, position: int) -> tuple[bytes, int] | None:
+    """The length-prefixed name at ``position``, and where it ends.
+
+    ``None`` where there is not one, which is most positions -- this is used to
+    walk a record whose layout is not decoded, so it is asked at every byte.
+    """
+    if position + 8 > len(record) or record[position : position + 3] != ZEROS:
+        return None
+    length = record[position + 3]
+    start = position + 4
+    name = record[start : start + length]
+    if not (0 < length <= MAX_NAME and len(name) == length and _plain(name)):
+        return None
+    return name, start + length
 
 
 def _plain(name: bytes) -> bool:

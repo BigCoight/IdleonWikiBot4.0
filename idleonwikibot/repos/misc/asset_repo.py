@@ -253,12 +253,19 @@ class AssetRepo(Repository[Asset]):
 
         Verified before it was built, against a tool that had hardcoded 135 of
         these by hand: 135 of 135, no mismatches (`context/state/assets.md`).
+        That check covered the head of the list, which is where all 135 of them
+        were, and it is where this is right.
 
-        The parse under-reads -- it recovers 231 of sprite 2's animations, not
-        all of them -- so the tail of each sprite's sheets goes unnamed rather
-        than being named by a shifted list. Short is recoverable; shifted is a
-        wrong name on every file after the gap, which is decision 22's failure
-        with a plausible answer in front of it.
+        **The tail is where an ordinal goes wrong, and it did.** The parse used
+        to walk past an animation whose record it could not read and carry on
+        counting, which moved every sheet after it along by one: 58 of 1.20a's
+        219 named sheets carried another monster's name, and `sprite-2-239` --
+        the Gold Champion Troll -- was filed and animated as Armadillo.
+        `extract.resources._animations` now stops where it loses count, so the
+        list is short rather than shifted, and a sheet past the stop keeps its
+        internal name. Short is recoverable by reading the record properly.
+        Shifted is a real name on the wrong picture, which is decision 22's
+        failure with a plausible answer in front of it.
         """
         if not self.version.has_section(RESOURCES_SECTION):
             return {}, {}
