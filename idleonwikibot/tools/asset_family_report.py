@@ -27,18 +27,39 @@ from idleonwikibot.tools.asset_families import Family
 ROUND = 20
 
 
-def write_report(found: dict[str, Family], confirmed: set[str], path: Path) -> int:
+def write_report(
+    found: dict[str, Family],
+    confirmed: set[str],
+    path: Path,
+    settled: dict[str, int] | None = None,
+) -> int:
     """List the families still to identify, best-evidenced first.
 
-    Returns how many are left, which is the number the caller reports.
+    Args:
+        found: Every family, with its gathered evidence.
+        confirmed: Prefixes a human has already bound in the override file.
+        path: Where the document goes.
+        settled: Prefixes another naming route already covers in full, with
+            their sizes. Excluded for the same reason ``confirmed`` is -- there
+            is no question left -- but reported separately, because the two are
+            settled by different things and conflating them would hide that a
+            route other than the override file is doing the work.
+
+    Returns:
+        How many are left, which is the number the caller reports.
     """
+    settled = settled or {}
     pending = sorted(
-        (f for p, f in found.items() if p not in confirmed),
+        (
+            f
+            for p, f in found.items()
+            if p not in confirmed and p not in settled
+        ),
         key=lambda f: (-f.strength, -f.members, f.prefix),
     )
     covered = sum(f.members for p, f in found.items() if p in confirmed)
     lines = [
-        *_preamble(confirmed, pending, covered),
+        *_preamble(confirmed, pending, covered, settled),
         *_round(pending),
         *_open_table(pending),
     ]
@@ -46,8 +67,31 @@ def write_report(found: dict[str, Family], confirmed: set[str], path: Path) -> i
     return len(pending)
 
 
-def _preamble(confirmed: set[str], pending: list[Family], covered: int) -> list[str]:
+def _preamble(
+    confirmed: set[str],
+    pending: list[Family],
+    covered: int,
+    settled: dict[str, int],
+) -> list[str]:
     """What the document is, and how to act on it."""
+    settled_note = (
+        [
+            f"A further **{len(settled)} families**, covering "
+            f"{sum(settled.values())} assets, are",
+            "left out because every one of their files is already named some "
+            "other way --",
+            "usually because the filename *is* an item's internal name, so the "
+            "game has",
+            "already said what the picture is. A binding there could only "
+            "restate the",
+            "answer or override it with a worse one, and proposing one spends a "
+            "review",
+            "slot on a question nobody has.",
+            "",
+        ]
+        if settled
+        else []
+    )
     return [
         "# Asset families still to identify",
         "",
@@ -72,6 +116,7 @@ def _preamble(confirmed: set[str], pending: list[Family], covered: int) -> list[
         f"**{len(confirmed)} families confirmed**, covering {covered} assets. "
         f"**{len(pending)} left**, covering {sum(f.members for f in pending)}.",
         "",
+        *settled_note,
     ]
 
 

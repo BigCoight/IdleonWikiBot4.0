@@ -2,7 +2,10 @@
 
 from __future__ import annotations
 
+from pathlib import Path
+
 from idleonwikibot.tools import asset_families
+from idleonwikibot.tools.asset_family_report import _preamble, write_report
 
 
 def test_tables_near_reads_both_shapes_of_attribute_access() -> None:
@@ -34,3 +37,55 @@ def test_a_family_must_be_big_enough_to_cover_the_table() -> None:
     assert asset_families._covers(files=82, rows=82)
     assert asset_families._covers(files=86, rows=82), "a little spare art is normal"
     assert not asset_families._covers(files=200, rows=82)
+
+
+def test_a_family_named_another_way_is_not_proposed(tmp_path: Path) -> None:
+    """Ten of the round's twenty slots went on families already 100% named.
+
+    Where the filename *is* an item's internal name, `AssetRepo` has already
+    said what the picture is, so a family binding could only restate it or
+    override it with something worse. Excluding them is not cosmetic: the round
+    is capped at twenty, so every settled family in it displaces a real one.
+    """
+    found = {
+        "Settled": asset_families.Family("Settled", indexes=set(range(8))),
+        "Open": asset_families.Family("Open", indexes=set(range(8))),
+    }
+    found["Settled"].sites["Somewhere"] = 1
+    found["Open"].sites["Elsewhere"] = 1
+
+    report = tmp_path / "families.md"
+    left = write_report(found, confirmed=set(), path=report, settled={"Settled": 8})
+
+    assert left == 1
+    text = report.read_text(encoding="utf-8")
+    assert "### `Open`" in text
+    assert "### `Settled`" not in text
+
+
+def test_the_two_kinds_of_settled_family_are_counted_apart() -> None:
+    """A count that falls with no explanation reads as evidence disappearing.
+
+    The two exclusions are settled by different things -- one by a human editing
+    the override file, one by another naming route already covering every file
+    -- so they are reported apart. Folding them into one number would hide which
+    of the two is doing the work, and hide it in the direction that flatters us.
+    """
+    text = "\n".join(
+        _preamble(
+            confirmed={"Bound"},
+            pending=[],
+            covered=12,
+            settled={"Settled": 8, "AlsoSettled": 5},
+        )
+    )
+    assert "**1 families confirmed**, covering 12 assets" in text
+    assert "**2 families**, covering 13 assets" in text
+    assert "already named some other way" in text
+
+
+def test_no_exclusion_is_claimed_when_there_is_none() -> None:
+    # The report is read on every round; a standing sentence about nothing is
+    # noise that trains the reader to skip the paragraph that matters.
+    text = "\n".join(_preamble(confirmed=set(), pending=[], covered=0, settled={}))
+    assert "already named some other way" not in text
