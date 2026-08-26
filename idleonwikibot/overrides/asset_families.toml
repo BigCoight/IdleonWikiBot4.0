@@ -147,6 +147,92 @@ repo = "CardRepo"
 key = "Z{index}"
 evidence = "code"
 
+
+# The other half of the same thing, added by Task 18. The game builds the card
+# face the same way -- `addImgInst("Cards" + GenINFO[36][n][1] + ".png")`, where
+# column 1 is again the card id -- so `CardsA0.png` is the Green Mushroom card.
+# It went unnamed for a different reason than the rest: the item table *does*
+# hold a row called `CardsA0`, and its display name is the string `CardsA0`, so
+# the item route answered first with the id spelled back (decision 129).
+
+[[family]]
+prefix = "CardsA"
+repo = "CardRepo"
+key = "A{index}"
+evidence = "code"
+
+[[family]]
+prefix = "CardsB"
+repo = "CardRepo"
+key = "B{index}"
+evidence = "code"
+
+[[family]]
+prefix = "CardsC"
+repo = "CardRepo"
+key = "C{index}"
+evidence = "code"
+
+[[family]]
+prefix = "CardsD"
+repo = "CardRepo"
+key = "D{index}"
+evidence = "code"
+
+[[family]]
+prefix = "CardsE"
+repo = "CardRepo"
+key = "E{index}"
+evidence = "code"
+
+[[family]]
+prefix = "CardsF"
+repo = "CardRepo"
+key = "F{index}"
+evidence = "code"
+
+[[family]]
+prefix = "CardsG"
+repo = "CardRepo"
+key = "G{index}"
+evidence = "code"
+
+[[family]]
+prefix = "CardsH"
+repo = "CardRepo"
+key = "H{index}"
+evidence = "code"
+
+[[family]]
+prefix = "CardsI"
+repo = "CardRepo"
+key = "I{index}"
+evidence = "code"
+
+[[family]]
+prefix = "CardsJ"
+repo = "CardRepo"
+key = "J{index}"
+evidence = "code"
+
+[[family]]
+prefix = "CardsX"
+repo = "CardRepo"
+key = "X{index}"
+evidence = "code"
+
+[[family]]
+prefix = "CardsY"
+repo = "CardRepo"
+key = "Y{index}"
+evidence = "code"
+
+[[family]]
+prefix = "CardsZ"
+repo = "CardRepo"
+key = "Z{index}"
+evidence = "code"
+
 # Guild emblems. GuildIcons gives each shape the range of icon numbers it covers
 # and one colour name per number, so the repository is keyed by that number.
 [[family]]

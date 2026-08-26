@@ -4,10 +4,8 @@ from __future__ import annotations
 
 from collections.abc import Callable
 
-from idleonwikibot.models.card.card import Card
 from idleonwikibot.models.enums.type_gen import TypeGen
 from idleonwikibot.models.item.definition import ItemDefinition
-from idleonwikibot.models.item.item_detail import ItemDetail
 from idleonwikibot.models.item.specific.armour_item import ArmourItem
 from idleonwikibot.models.item.specific.base_item import BaseItem
 from idleonwikibot.models.item.specific.card_item import CardItem
@@ -25,12 +23,11 @@ from idleonwikibot.models.item.specific.skull_item import SkullItem
 from idleonwikibot.models.item.specific.stamp_item import StampItem
 from idleonwikibot.models.item.specific.statue_item import StatueItem
 from idleonwikibot.models.item.specific.stone_item import StoneItem
-from idleonwikibot.models.item.specific.tables import name_conflicts
 from idleonwikibot.models.item.specific.tool_item import ToolItem
 from idleonwikibot.models.item.specific.trap_box_item import TrapBoxItem
 from idleonwikibot.models.item.specific.weapon_item import WeaponItem
 from idleonwikibot.repos.base import Repository
-from idleonwikibot.repos.card.card_repo import CardRepo
+from idleonwikibot.repos.card.card_repo import UNNAMED_CARD, CardRepo
 from idleonwikibot.repos.dungeons.keychain_bonus_repo import KeychainBonusRepo
 from idleonwikibot.repos.item.card_drop_chance_repo import CardDropChanceRepo
 from idleonwikibot.repos.item.fishing_toolkit_repo import FishingToolkitRepo
@@ -43,19 +40,6 @@ from idleonwikibot.repos.item.trap_box_repo import TrapBoxRepo
 #: What the game calls a food that is golden. The two are the same ``typeGen``
 #: and differ only by this label.
 GOLDEN_FOOD = "Golden Food"
-
-#: What a card is called when its id is in no card set. 3.0's name for the same
-#: case, kept so the placeholder rules recognise it.
-UNNAMED_CARD = "FILLER"
-
-#: Card ids for the three crystal monsters. `MonsterRepo` has no entry for
-#: them -- they are spawned rather than placed -- so the only source for their
-#: names is the wiki, which is why they are written down rather than derived.
-CRYSTAL_CARDS = {
-    "Crystal1": "Crystal Crabal",
-    "Crystal2": "Crystal Cattle",
-    "Crystal3": "Crystal Custard",
-}
 
 #: Types that are a name, a price and something written on them. The largest
 #: group by far, and the reason `DescItem` exists.
@@ -261,37 +245,18 @@ class SpecificItemRepo(Repository[BaseItem]):
         return FishingToolkitItem.from_definition(definition, toolkit=toolkit)
 
     def _card(self, definition: ItemDefinition) -> BaseItem:
+        """A card, named by the repository that owns the naming rule.
+
+        The rule -- crystals, the ore collision, the two Ghosts -- lives in
+        `CardRepo` since decision 130, because `AssetRepo` reaches a card
+        through its artwork and needed the same answer.
+        """
         internal_name = definition.detail.internal_name
         card = self.cards.get(internal_name.removeprefix("Cards"))
         chance = self.drop_chances.get(internal_name)
         return CardItem.from_definition(
             definition,
-            display_name=self._card_name(card),
+            display_name=UNNAMED_CARD if card is None else card.display_name,
             card=card,
             drop_chance=None if chance is None else chance.drop_chance,
         )
-
-    def _card_name(self, card: Card | None) -> str:
-        """What a card is called: the thing it is a card of, plus " Card".
-
-        The card's own display name is a placeholder in the item table, so the
-        name comes from whatever the card depicts. The item table is asked
-        first and the monster table second, which is not arbitrary: resource
-        nodes appear in both under one name, and `Copper` is a monster called
-        "Copper" as well as an item called "Copper Ore". The card is of the ore.
-        """
-        if card is None:
-            return UNNAMED_CARD
-        subject = (
-            CRYSTAL_CARDS.get(card.monster, "")
-            or self._item_name(card.monster)
-            or card.display_name
-        )
-        # Two monsters are called "Ghost" and the wiki can only have one page
-        # under that name, so the card takes the disambiguated form.
-        subject = name_conflicts().get(subject, subject)
-        return f"{subject} Card" if subject else UNNAMED_CARD
-
-    def _item_name(self, name: str) -> str:
-        detail: ItemDetail | None = self.details.get(name)
-        return "" if detail is None else detail.display_name

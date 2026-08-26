@@ -24,6 +24,7 @@ from pathlib import Path
 from typing import Any
 
 from idleonwikibot.export.images import (
+    Category,
     ImageExport,
     Source,
     export_images,
@@ -124,7 +125,7 @@ def export_version_images(
     cache: ImageCache,
     pak: Pak | None = None,
     manifest: list[Asset] | None = None,
-    entry_categories: dict[str, str] | None = None,
+    entry_categories: dict[str, Category] | None = None,
 ) -> ImageExport:
     """Write one version's art out under readable names.
 
@@ -133,7 +134,7 @@ def export_version_images(
     """
     source = picture_source(archive, entry, assets, cache, pak, manifest)
     return export_images(
-        assets, names, source.read, destination, entry_categories
+        assets, names, source.read, destination, entry_categories, entry.label
     )
 
 
