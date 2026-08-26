@@ -273,3 +273,52 @@ in this directory, so they never collide and never need renumbering.
      Measured 2026-08-26: decisions 1-24 average 188 characters, 85-102 average
      1,301, and they are 58% of a worker's context. Aim at the older norm.
 
+
+110. **The source is the read-in that matters, and workers read narrowly.**
+     Measured: docs are ~16,300 tokens a spawn, but the codebase is **293,000**
+     -- `logic/rewrite.py` is 10,468 in one read and `tests/` is 64,000. The
+     how-to-read rule is in the dispatch prompt, where it is acted on. **A brief
+     names spans, not files**: `simplify.py:120-260`, never `simplify.py`.
+
+
+111. **The branch step is idempotent and never touches `main`.** Two of three
+     tasks lost their branch the same way, so the template was at fault, not the
+     workers.
+
+     Step 4 was titled *"BRANCH, THEN EXECUTE"* and opened with `git switch
+     main`. It welded a once-only setup command onto the execution rules -- and
+     those rules were stated nowhere else, so step 4 is the step a worker returns
+     to. Re-reading it re-ran `git switch main`, and git carries uncommitted work
+     across a checkout. `git switch -c` then failed because the branch already
+     existed, leaving the worker on `main` holding a task's edits.
+
+     Fixed three ways: branching is its own step, the command is
+     `git switch -c <b> 2>/dev/null || git switch <b>` so re-running is
+     harmless, and the commit step now checks `git branch --show-current` before
+     anything else.
+
+     **The lesson is about instructions, not git.** A step that mixes a
+     do-once action with do-always guidance will have its do-once half repeated.
+
+115. **Three directories move to where they belong.** The maintainer, 2026-08-26.
+     Root goes from 13 entries to 10.
+
+     | Now | Moves to | Because |
+     | --- | --- | --- |
+     | `docs/changelog/` | `generated/exported/changelog/` | it is generated output, written by `update` |
+     | `overrides/` | `idleonwikibot/overrides/` | it is data the package needs to run, like `templates/` |
+     | `changes/` | `.claude/changes/` | release fragments are written by task workers |
+
+     **`generated/` is gitignored and `docs/changelog/` is committed**, so the
+     first move would silently stop the patch record reaching git -- and with the
+     archive local, those pages are the only part of a patch git holds. Resolved
+     with a negation rule rather than by dropping either half: the directory moves
+     and the pages stay committed.
+
+     `overrides/` being hand-edited was the argument for keeping it at the root,
+     and it loses to the argument that a package's own data belongs in the
+     package. Note that `versions.toml` is now written by `capture` as well as
+     read, so it was never purely hand-maintained.
+
+     `OVERRIDES_DIR` moves from `REPO_ROOT` to `PACKAGE_ROOT` -- exactly the
+     distinction decision 103 named, and `tests/test_paths.py` already pins it.

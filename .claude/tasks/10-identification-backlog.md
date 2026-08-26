@@ -168,6 +168,40 @@ There is no "done" here. Per round:
 - Tests, ruff, mypy clean.
 
 `scenes.mbs` is the one criterion that has closed: it reads, and it named 318.
+## Phase 0 - move three directories (decision 115)
+
+**Do this first, land it green as its own commit, before any naming work.** You
+write to `overrides/asset_families.toml`, so the move has to happen before you
+start or it lands twice.
+
+| Now | Moves to |
+| --- | --- |
+| `docs/changelog/` | `generated/exported/changelog/` |
+| `overrides/` | `idleonwikibot/overrides/` |
+| `changes/` | `.claude/changes/` |
+
+Root goes 13 entries -> 10. Use `git mv` so the history follows.
+
+**The trap, and it is the whole reason this is spelled out.** `generated/` is
+gitignored; `docs/changelog/` is **committed on purpose** and its pages are the
+only part of a patch's record git holds, because the archive is local. Moving it
+under `generated/` would silently stop that. **Add a negation rule** so the
+directory moves and the pages stay tracked, and keep the explanatory comment that
+sits in `.gitignore` today - it carries the reasoning, and the rule is worth
+little without it.
+
+Everything routes through `idleonwikibot/paths.py` (decision 103): 24 references
+across 10 files, and `CHANGELOG_ROOT`, `OVERRIDES_DIR` and `CHANGES_ROOT` are all
+already named there. `OVERRIDES_DIR` moves from `REPO_ROOT` to `PACKAGE_ROOT` -
+which is the exact distinction decision 103 exists for, so re-derive it rather
+than editing by feel. `tests/test_paths.py` pins these; update it deliberately.
+
+Check `store/release.py` finds `changes/` in its new home, and that `update`
+still writes a changelog page where the app and `docs` links expect it.
+
+**Verify:** `git ls-files generated/exported/changelog/` lists the pages, tests
+green, and `python -m idleonwikibot release` still consumes a fragment.
+
 ## Resolve internal names to shipped display names — decision 109
 
 **This half is a lookup, not a guess.** The rest of Task 10 proposes and waits for
