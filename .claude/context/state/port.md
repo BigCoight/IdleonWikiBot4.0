@@ -22,7 +22,57 @@ share, exactly one is poorer in the fork: `NpcHead`, missing `birthWeight`,
 `starSign` and `mothersMaidenName` -- the three fields decision 4 keeps by name.
 Every other shared model is identical or richer.
 
-### Coverage, re-measured 2026-08-27 after the task tables
+### Coverage, re-measured 2026-08-27 after the two-section batch
+
+**93 of 160 -- 58%**, from 89 (56%), 81 (51%) and 75 (47%). 67 outstanding.
+`DungeonPassiveRepo`, `IslandInfoRepo`, `StarSignRepo`, `TomeRepo` -- the
+repositories that read two sections side by side, where the second is a
+different table describing the same things from another angle and the join is
+the whole of the port.
+
+**Export: 96 repositories, 428 files, 32,536 keyed rows, 24 problems** -- the
+same 24, so these four added none.
+
+| | |
+| --- | --- |
+| `StarSignsRepo` looked its interface rows up with `next(filter(...))` | which raises `StopIteration` and ends the build. A sign with no interface row now keeps its bonuses and reports the gap |
+| `IslandInfo`'s first column | is the literal `Sahara` on **all 17 rows**, so it is not read -- it identifies nothing, and repeating it would look like data |
+| `IslandInfo` column 6 | reads `4.6.3` and `9.11` on two rows. 3.0 typed it numeric and called it `cloudsUnlocked`; its own numeric type swallowed both as -1 |
+| a tome line's scaling number | outside the five shapes 3.0 named is refused, because the shape decides how the score is computed |
+
+### The ragged-section repositories were not as portable as first reported
+
+**Correcting an earlier measurement in this file.** Nine ragged-section
+repositories were reported as having every index verified. They have **no index
+detected at all**: `tools/port_coverage`'s `_index_hint` finds indices with
+`\w+\[(\d+)\]`, which matches literal integers only, and these nine index in
+through a `HoleOrder` enum. No detection was read as nothing to verify.
+
+Measured properly against `overrides/section_indexes.toml`, **5 of the 9 are
+blocked** on 8 `HolesInfo` indices nobody has named:
+
+| Repository | Indices it reads that nothing names |
+| --- | --- |
+| `MonumentRepo` | 30, 31, 32 |
+| `StudyRepo` | 68, 69 |
+| `BellImprovementRepo` | 60 |
+| `HarpStringsRepo` | 45 |
+| `MeasurementRepo` | 54 |
+| `CosmoUpgradeRepo` (two-section group) | 56 |
+
+**The logic cannot name them.** `_rules.json` reads exactly 16 `HolesInfo`
+indices -- 21, 33, 37, 40, 42, 47, 50, 52, 55, 59, 61, 62, 63, 67, 70, 71 -- and
+every one is already in the override. None of the 8 appears at all, so these are
+developer questions rather than work.
+
+A second defect found alongside: `tools/where_used` reports "no rule reads
+`HolesInfo[...]`" for every index that *is* named, because the rules render an
+annotated index as `HolesInfo[59 = BellBonuss]` and its pattern requires the
+bracket to close after the digits. Not fixed here.
+
+**Truly portable now: 60**, not the 65 first reported.
+
+### Coverage, measured 2026-08-27 after the task tables (superseded)
 
 | Bucket | Count |
 | --- | ---: |

@@ -211,20 +211,31 @@ def field_sites() -> list[FieldSite]:
 
 
 def _section_of(repo: type[Repository[Any]]) -> str:
-    """The one section a repository with placeholder fields reads.
+    """The section a repository's unnamed columns belong to.
 
-    Every such repository declares exactly one. If that ever stops being true
-    the sweep says so rather than picking the first, because which section a
-    column belongs to is the whole of the question.
+    Most repositories with placeholder fields read exactly one section, and then
+    there is nothing to choose. A repository that reads several must name the one
+    its rows come from with :attr:`Repository.columns_from` -- picking the first
+    would address a column of whichever section happened to be declared first,
+    which is a plausible-looking wrong answer rather than an admitted gap.
 
     Raises:
-        ValueError: If the repository does not read exactly one section.
+        ValueError: If the repository reads several sections without saying which
+            its columns are in, or names one it does not read.
     """
+    if repo.columns_from is not None:
+        if repo.columns_from not in repo.sections:
+            raise ValueError(
+                f"{repo.__name__} says its columns are in "
+                f"{repo.columns_from!r}, which is not one of the sections it "
+                f"reads ({', '.join(repo.sections)})."
+            )
+        return repo.columns_from
     if len(repo.sections) != 1:
         raise ValueError(
             f"{repo.__name__} reads {len(repo.sections)} sections, so which one "
-            f"its unnamed columns belong to is not stated. Say so before asking "
-            f"about them."
+            f"its unnamed columns belong to is not stated. Set `columns_from` "
+            f"before asking about them."
         )
     return repo.sections[0]
 
