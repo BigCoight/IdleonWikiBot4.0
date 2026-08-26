@@ -43,6 +43,41 @@ release that made the move says so in its own entry.
 
 ---
 
+## 4.9.0 — 2026-08-26
+
+- **Every sprite sheet on 1.20a is now cut.** The maintainer worked through all
+  76 grids the audit was unsure about, and with them written down the export
+  goes from 143 sheets and 407 animations to **219 sheets and 610 animations**,
+  with nothing withheld and nothing unresolved.
+- The detector was right about **75 of the 76**. The one it had wrong is
+  `Dreadnaught Captain`, cut 5 x 6 where the sheet is 7 x 6.
+- The grid report stops calling a vouched-for cut withheld. The same sheets stay
+  listed -- the audit goes on measuring a hand-written grid even though it no
+  longer overrules one, which is how a stale entry stays visible -- but a page of
+  written animations no longer says they are not written.
+**One thing the corrected grid exposed, and it is not fixed here.**
+`Dreadnaught Captain`'s sheet holds **40 frames** on its 7 x 6 grid, and the
+resource record claims 29, so its death animation is cut eleven frames short.
+The 29 is not its own: its record is one of the two that carry a second name
+where the count belongs, and 29 is the count of the sheet next to it -- `Boomy
+Mine`, whose picture has exactly 29 cells drawn in. So the pair's single count
+belongs to the *first* name, and the second name has no readable count at all.
+Nothing else on 1.20a is affected: the only other such pair is
+`MotherlodeFISH`/`slimeB`, and that sheet is blank.
+- **The walking animation was starting one frame early, on every sheet.**
+  `movingFrame` is the *last* frame of the idle and `deathFrame` is the *first*
+  frame of the death; the split read both as starts, so the walk took a frame
+  belonging to the idle.
+- **89 monsters had no walking animation at all** because of it. `movingFrame`
+  is 0 for them, which left the idle empty, and the code covered that by writing
+  the walk out under the idle's name. 1.20a now writes **629** animations rather
+  than 610, and a monster like `Chromatium Frog` has all three.
+- **The death fade did not fade.** A GIF has one bit of transparency and the
+  writer keeps any pixel whose alpha is not exactly zero, so lowering the alpha
+  did nothing: five of the six fade frames were identical to the frame before
+  them and the sixth was a hard cut. It dissolves now -- an ordered dither takes
+  pixels away instead, spread evenly over the sprite and the same every run.
+
 ## 4.8.0 — 2026-08-26
 
 - **`python -m idleonwikibot.tools.grid_check --version <v>` shows each sprite
