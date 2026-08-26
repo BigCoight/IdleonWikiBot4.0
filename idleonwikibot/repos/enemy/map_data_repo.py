@@ -1,0 +1,55 @@
+"""Which monster lives on which map."""
+
+from __future__ import annotations
+
+from idleonwikibot.models.enemy.map_data import MapData
+from idleonwikibot.repos.base import Repository
+from idleonwikibot.repos.misc.map_name_repo import MapNameRepo
+from idleonwikibot.repos.misc.map_portals_repo import MapPortalsRepo
+from idleonwikibot.repos.overrides import maps_per_world, worlds
+
+
+class MapDataRepo(Repository[MapData]):
+    """Every map, keyed by the monster that lives on it.
+
+    Two views that deliberately differ. The **ordered** one holds all 327 maps in
+    the game's order, because that order is what the other map tables index into.
+    The **keyed** one holds 119 entries, one per monster, pointing at the first
+    map that monster appears on -- which is what the wiki looks an enemy up by.
+
+    A monster on several maps goes through ``append`` rather than ``add`` for the
+    repeats, so the base class does not report ~200 duplicate keys. An enemy with
+    two maps is ordinary; drowning the problem list would hide the ones that are
+    not. Decision 114.
+    """
+
+    sections = ("MapAFKtarget",)
+    category = "Enemies"
+
+    maps: MapNameRepo
+    portals: MapPortalsRepo
+
+    def build(self) -> None:
+        names = worlds()
+        per_world = maps_per_world()
+        seen: set[str] = set()
+        for index, enemy in enumerate(self.section()):
+            world = index // per_world
+            if world >= len(names):
+                self.version.problem(
+                    f"MapAFKtarget[{index}] falls in world {world + 1}, past the "
+                    f"{len(names)} named in overrides/enemy_tables.toml"
+                )
+                continue
+            portals = self.portals.get(str(index))
+            entry = MapData(
+                enemy=enemy,
+                world=names[world],
+                map=self.maps.at(index),
+                portal_requirements=portals.portal_requirements if portals else [],
+            )
+            if enemy in seen:
+                self.append(entry)
+                continue
+            seen.add(enemy)
+            self.add(enemy, entry)

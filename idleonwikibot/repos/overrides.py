@@ -5,11 +5,12 @@ with real logic, so correcting a name meant editing code. Here it lives in TOML
 under ``overrides/``, editable by anyone maintaining the wiki without touching
 Python.
 
-Four files so far: the placeholder list, the asset-family bindings, the item
-tables the item definitions index into without ever naming, and the confirmed
-verdicts on which ``save.`` attributes are real save state. ``Constants``'s
-remaining tables -- ignored enemies, name conflicts, island and post-office names
--- move here as the repositories that need them are ported.
+Six files so far: the placeholder list, the asset-family bindings, the item
+tables the item definitions index into without ever naming, the confirmed
+verdicts on which ``save.`` attributes are real save state, the enemy-side
+lookups the map and boss tables need, and the drops the engine splices in after
+load. ``Constants``'s remaining tables -- island and post-office names -- move
+here as the repositories that need them are ported.
 """
 
 from __future__ import annotations
@@ -206,3 +207,124 @@ def obol_families() -> dict[str, str]:
 def name_conflicts() -> dict[str, str]:
     """Display name -> the disambiguated name the wiki uses instead."""
     return {str(k): str(v) for k, v in load("item_tables")["name_conflicts"].items()}
+
+
+@lru_cache(maxsize=1)
+def worlds() -> tuple[str, ...]:
+    """The worlds, in the order the map tables lay them out."""
+    return tuple(str(name) for name in load("enemy_tables")["worlds"])
+
+
+@lru_cache(maxsize=1)
+def maps_per_world() -> int:
+    """How many map slots the game reserves per world.
+
+    A map's world is its index divided by this. The unused slots are padded
+    with the placeholder name ``Z``, so the divisor is fixed rather than being
+    the count of real maps in each world.
+    """
+    return int(load("enemy_tables")["maps_per_world"])
+
+
+@lru_cache(maxsize=1)
+def nav_categories() -> frozenset[str]:
+    """Card sets that stand for a place an enemy can be navigated through.
+
+    A set rather than a list: the only question asked of it is whether a card's
+    category is one of these.
+    """
+    return frozenset(str(name) for name in load("enemy_tables")["nav_categories"])
+
+
+@lru_cache(maxsize=1)
+def crystals() -> dict[str, str]:
+    """Card set -> the crystal monster of the world that set stands for."""
+    return {str(k): str(v) for k, v in load("enemy_tables")["crystals"].items()}
+
+
+@lru_cache(maxsize=1)
+def ignored_enemies() -> frozenset[str]:
+    """Names in a drop table that are never recorded as the source of an item."""
+    return frozenset(str(name) for name in load("enemy_tables")["ignored_enemies"])
+
+
+@lru_cache(maxsize=1)
+def bosses() -> tuple[str, ...]:
+    """Boss internal-name prefixes, in the order ``BossDetails`` lists them."""
+    return tuple(str(name) for name in load("enemy_tables")["bosses"])
+
+
+@lru_cache(maxsize=1)
+def difficulties() -> tuple[str, ...]:
+    """The difficulty letters a boss is fought at, in ``BossDetails`` order."""
+    return tuple(str(name) for name in load("enemy_tables")["difficulties"])
+
+
+@lru_cache(maxsize=1)
+def boss_attacks() -> dict[str, tuple[str, ...]]:
+    """Boss prefix -> the identified attack names, by position.
+
+    Short lists are normal and are not padded. The game ships damage numbers
+    with no names, so an attack nobody has identified simply has no entry --
+    decision 113 keeps its damage and leaves the name off.
+    """
+    table = load("enemy_tables")["boss_attacks"]
+    return {str(k): tuple(str(v) for v in names) for k, names in table.items()}
+
+
+@dataclass(frozen=True, slots=True)
+class DropInsert:
+    """One drop the engine splices in after the data tables have loaded.
+
+    Exactly one of :attr:`table` and :attr:`monster` names the destination --
+    a drop table for the obols, a monster for the crystals and the DNA guns.
+    """
+
+    item: str
+    chance: float
+    quantity: int
+    evidence: str
+    #: Drop table to splice into, e.g. ``"SuperDropTable1"``. Empty for a
+    #: monster insert.
+    table: str = ""
+    #: Monster to splice onto, e.g. ``"pincermin"``. Empty for a table insert.
+    monster: str = ""
+    #: What gates the splice, where the engine wraps it in a condition. Goes on
+    #: the drop's ``quest_link``, which is the column the game itself uses for
+    #: anything a drop depends on.
+    condition: str = ""
+
+
+@lru_cache(maxsize=1)
+def drop_inserts() -> tuple[DropInsert, ...]:
+    """Drops the game adds at run time, in the order the file lists them.
+
+    Raises:
+        ValueError: If an entry is missing a field, names neither a table nor a
+            monster, or names both. A half-written insert would put a real drop
+            on the wrong table, which is indistinguishable in the export from
+            the game having moved it.
+    """
+    inserts: list[DropInsert] = []
+    for entry in load("drop_inserts").get("insert", []):
+        try:
+            insert = DropInsert(
+                item=str(entry["item"]),
+                chance=float(entry["chance"]),
+                quantity=int(entry["quantity"]),
+                evidence=str(entry["evidence"]),
+                table=str(entry.get("table", "")),
+                monster=str(entry.get("monster", "")),
+                condition=str(entry.get("condition", "")),
+            )
+        except KeyError as missing:
+            raise ValueError(
+                f"A drop insert has no {missing} field: {entry}"
+            ) from None
+        if bool(insert.table) == bool(insert.monster):
+            raise ValueError(
+                f"The drop insert for {insert.item!r} must name exactly one of "
+                f"`table` and `monster`, not neither and not both."
+            )
+        inserts.append(insert)
+    return tuple(inserts)
