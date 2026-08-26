@@ -1,0 +1,55 @@
+"""A boss's statistics at one difficulty."""
+
+from __future__ import annotations
+
+from idleonwikibot.models.base import Model
+from idleonwikibot.models.types import Count
+
+
+class BossAttack(Model):
+    """One of a boss's attacks.
+
+    ``index`` is the attack's position in the game's damage list and is the only
+    identity it has: the game ships the numbers with no names attached. ``name``
+    is filled in from `overrides/enemy_tables.toml` where somebody has worked
+    out what the attack is called, and is left off where nobody has.
+
+    3.0 keyed attacks by name and padded the unknowns with the word ``filler``,
+    so the duplicates collided and **19 of the game's 122 damage values were
+    discarded** -- `Boss4A` published two attacks where the game ships seven.
+    Decision 113.
+    """
+
+    index: Count
+    damage: Count
+    name: str | None = None
+
+    class Meta:
+        leaf = True
+        match_on = "index"
+
+    def render(self) -> str:
+        return f"{self.name or f'Attack {self.index + 1}'}: {self.damage}"
+
+
+class BossDetails(Model):
+    """One boss at one difficulty, keyed by the monster's internal name.
+
+    ``BossDetails`` is six bosses, each holding four three-wide ladders --
+    health, defence, experience, keys -- and then one damage list per
+    difficulty. So a row of the section is a boss and an entry here is a boss
+    *and* a difficulty: `wolfA`, `wolfB`, `wolfC`.
+    """
+
+    internal_name: str
+    health: Count
+    defence: Count
+    exp: Count
+    keys: Count
+    attacks: list[BossAttack] = []
+
+    class Meta:
+        match_on = "internal_name"
+
+    def render(self) -> str:
+        return f"{self.internal_name}: {self.health} HP"

@@ -1,7 +1,8 @@
 # Task 09 — Close the port gap from 3.0
 
-**Status: triage and tracker done 2026-08-25; the item batch done 2026-08-26.
-Coverage 65 of 160 — 41%.** Independent of every other task on the board.
+**Status: triage and tracker done 2026-08-25; the item batch and the enemy group
+done 2026-08-26. Coverage 75 of 160 — 47%.** Independent of every other task on
+the board.
 
 The maintainer, 2026-08-25: *"I think we don't have the full items repo/specific items repo
 from 3.0 yet, among others."*
@@ -127,6 +128,35 @@ Follow `docs/adding-a-data-type.md` and the existing repositories.
 mapping. A repository that cannot be built honestly stays on the tracker with
 what is missing, which is the whole reason the tracker exists.
 
+## Porting — the enemy group, done 2026-08-26
+
+Decision 58's ten: `DropTableRepo`, `EnemyTableRepo`, `SubTableRepo`,
+`BossDetailRepo`, `EnemyNavRepo`, `MapDataRepo`, `DungEnemyRepo` (ported as
+`DungeonEnemyRepo`, a fifth evidenced rename), `DetDropsRepo`, `MapNameRepo`,
+`MapPortalsRepo`. Decisions 111–114 settle the drop model, the engine's runtime
+inserts, the boss attack names and the map keying.
+
+Verified against 3.0's own 1.19-era export, row by row. **Four are identical**
+— `DropTableRepo` (49 keys), `SubTableRepo` (44), `DungeonEnemyRepo` (49),
+`MapPortalsRepo` (327). Every difference in the other six is a placeholder key,
+a recorded decision, or a 3.0 defect; the table is in `state/port.md`.
+
+Three defects found and fixed, each measured before being believed:
+
+- **The engine splices 26 drops in after load**, none of them in any section.
+  3.0 carried 22 and put four on the wrong monster. They are now in
+  `overrides/drop_inserts.toml`, each citing the byte offset in the bundle
+  where the engine does it. Reproducing 3.0's obol chances exactly is what
+  confirms the table.
+- **19 of 122 boss attack damage values were being discarded** by 3.0's
+  name-keyed attacks colliding on the word `filler`.
+- **Six monsters linked to `Blank`**, a monster that does not exist, because
+  3.0 asked for the card after the last one in a set.
+
+**`ItemRepo` is 14 repositories away, from 19** — measured through its whole
+38-repository closure. The NPC group is what stands in the way now, which is
+what decision 58 said it would be. That is the next batch.
+
 ## Open questions
 
 All answered. Decisions 53 and 56–58 settled the port source, the aggregators,
@@ -144,7 +174,10 @@ hand-authored item tables live, and the two card-drop-chance questions.
    2026-08-26: it is at `Desktop/IdleonWork/IdleonWikiBot3.0-master`.** The zip
    it came from is still in `Downloads/`.
 
-Nothing is outstanding. The next run is decision 58's enemy group.
+Nothing is outstanding. Decisions 111–114, on 2026-08-26, settled the enemy
+group's drop model, its runtime inserts, its boss attack names and its map
+keying. The next run is the NPC group, plus `SourceRepo` and the seven other
+repositories `ItemRepo` still waits on.
 
 ## Acceptance
 
@@ -164,3 +197,13 @@ The item batch, **met** 2026-08-26:
   253 files, 12 problems. After: 68 repositories, 27,471 rows, 27,204 keyed,
   307 files, 19 problems — the 7 new ones being 2 genuine duplicate recipe names
   and 5 lines counting the 41 unclaimed items.
+
+The enemy group, **met** 2026-08-26:
+
+- All ten build. 4 of the 10 are byte-identical to 3.0's export; every
+  difference in the other 6 is explained on the row.
+- 928 tests, `ruff` and `mypy --strict` clean over 359 files.
+- The full pipeline runs. Before: 68 repositories, 27,471 rows, 27,204 keyed,
+  307 files, 19 problems. After: 78 repositories, 29,944 rows, 29,304 keyed,
+  352 files, 20 problems — the one new problem being a genuine duplicate map
+  name in the game's own data.
