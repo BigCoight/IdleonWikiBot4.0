@@ -78,7 +78,12 @@ def resource_pass(
                     "animations": [
                         {"name": animation.name, "durations": list(animation.durations)}
                         for animation in resource.animations
-                    ]
+                    ],
+                    # How many of them can be matched to a file by position.
+                    # Written beside the list rather than inferred from it:
+                    # the list carries no mark of where the scan lost count,
+                    # and naming a sheet past this is decision 139.
+                    "aligned": resource.aligned,
                 }
                 if resource.animations
                 else {}

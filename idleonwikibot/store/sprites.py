@@ -460,17 +460,22 @@ def write_report(version: str, result: SpriteExport, path: Path | None = None) -
             "## Sheets that are not here",
             "",
             f"**{missing:,} of {result.shipped:,}.** Those sprites ship the "
-            "picture and this cannot say whose it is, so they are not cut and "
-            "not listed. They are not a worklist: no override will name them, "
-            "because the grid is not what is missing.",
+            "picture and nothing can say whose it is, so they are not cut and "
+            "not listed below. **They are a different worklist**: what is "
+            "missing is the monster, not the grid, so no entry in "
+            "`overrides/sprite_grids.toml` will help.",
             "",
             "A monster is tied to its sheet by *position* -- the kth animation "
-            "in the game's resource table belongs to the kth sheet that ships "
-            "-- and `extract.resources` stops reading a sprite's animations at "
-            "the first record whose shape it cannot hold, because from there it "
-            "can no longer say which sheet it is looking at. Everything past "
-            "that point keeps its internal name. Getting them back means "
-            "reading those records, not counting grids.",
+            "in the game's resource table belongs to the kth sheet that ships. "
+            "`extract.resources` reads every animation but stops vouching for "
+            "the positions at the first record whose shape it cannot hold, "
+            "because from there it cannot say which sheet it is against "
+            "(decision 139). Past that point a sheet is named only where "
+            "somebody has written the pairing into "
+            "`overrides/sprite_sheets.toml`, and these are the ones nobody "
+            "has. Some never will be: a few are plain copies of the sheet "
+            "next door, and that file's header names the ones already "
+            "identified.",
             "",
         ]
     lines += [

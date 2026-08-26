@@ -37,6 +37,7 @@ from idleonwikibot.repos.overrides import (
     FamilyBinding,
     asset_families,
     is_placeholder,
+    sprite_sheets,
 )
 from idleonwikibot.repos.registry import by_name
 
@@ -277,19 +278,27 @@ class AssetRepo(Repository[Asset]):
 
         sheets: dict[str, str] = {}
         counts: dict[str, int] = {}
+        frames: dict[str, int] = {}
         for record in self.version.section(RESOURCES_SECTION):
             animations = record.get("animations")
             if not isinstance(animations, list):
                 continue
+            aligned = int(record.get("aligned", len(animations)))
             indexes = sorted(existing.get(int(record["id"]), []))
-            for animation, index in zip(animations, indexes, strict=False):
-                stem = f"sprite-{record['id']}-{index}"
+            for position, animation in enumerate(animations):
                 name = str(animation.get("name") or "")
+                durations = animation.get("durations")
+                count = len(durations) if isinstance(durations, list) else 0
+                if name and count:
+                    frames[name] = count
+                if position >= aligned or position >= len(indexes):
+                    continue
+                stem = f"sprite-{record['id']}-{indexes[position]}"
                 if name:
                     sheets[stem] = name
-                durations = animation.get("durations")
-                if isinstance(durations, list) and durations:
-                    counts[stem] = len(durations)
+                if count:
+                    counts[stem] = count
+        _bind_by_hand(sheets, counts, frames)
         return sheets, counts
 
     def _scene_names(self) -> dict[int, str]:
@@ -328,6 +337,39 @@ def _is_a_name(display: str, internal: str) -> bool:
     to be the filename spelled back.
     """
     return bool(display) and display != internal and not is_placeholder(display)
+
+
+def _bind_by_hand(
+    sheets: dict[str, str], counts: dict[str, int], frames: dict[str, int]
+) -> None:
+    """Apply ``overrides/sprite_sheets.toml``, in place.
+
+    **An entry always wins**, the rule `sprite_grids.toml` already uses: the
+    bindings worth writing down are the ones the derived answer gets wrong, and
+    a file that could only fill gaps could never have corrected the 58 sheets of
+    decision 139. So a monster named here gives up whichever sheet the ordinal
+    handed it, and a sheet claimed here gives up whichever monster it had.
+
+    The frame count comes from the animation's **own record entry**, looked up
+    by name rather than by position. That is the part that was never in doubt --
+    what the scan lost was which file an entry belongs to, not what the entry
+    says -- and sprite 2 has no two animations sharing a name, so the lookup is
+    unambiguous.
+    """
+    bindings = sprite_sheets()
+    if not bindings:
+        return
+    for stem, monster in list(sheets.items()):
+        if monster in bindings and bindings[monster] != stem:
+            del sheets[stem]
+            counts.pop(stem, None)
+    for monster, stem in bindings.items():
+        sheets[stem] = monster
+        count = frames.get(monster)
+        if count:
+            counts[stem] = count
+        else:
+            counts.pop(stem, None)
 
 
 def _stem(identifier: str) -> str:

@@ -237,6 +237,51 @@ def sprite_grids() -> dict[str, tuple[int, int]]:
     return grids
 
 
+@lru_cache(maxsize=1)
+def sprite_sheets() -> dict[str, str]:
+    """Monster registration key -> the sheet it is drawn on, ``sprite-2-246``.
+
+    The game does not say this anywhere. It ships a list of animations and a
+    pile of numbered pictures, and the only thing joining them is **position**
+    -- so the derived answer is only as good as the reader's ability to walk the
+    animation list without missing an entry. It could not: decision 139 is the
+    58 sheets that carried another monster's name because of it, and
+    `extract.resources` now stops rather than guessing on. This file is how the
+    ones past that stop get their names back.
+
+    **An entry always wins**, the same rule as `sprite_grids` beside it. The
+    entries worth writing are the ones the derived answer gets wrong, and a file
+    that could only fill gaps could never correct anything -- which is precisely
+    the failure that happened.
+
+    Raises:
+        ValueError: If an entry is missing a field, names a monster twice, or
+            claims a sheet another entry has already claimed. Two monsters on
+            one sheet is the shape of the bug this file exists to undo, so it is
+            refused here rather than found later in a wrong picture.
+    """
+    sheets: dict[str, str] = {}
+    claimed: dict[str, str] = {}
+    for entry in load("sprite_sheets").get("sheet", []):
+        try:
+            monster, sheet = str(entry["monster"]), str(entry["sheet"])
+        except KeyError as missing:
+            raise ValueError(
+                f"A sprite sheet binding has no {missing} field: {entry}"
+            ) from None
+        if monster in sheets:
+            raise ValueError(f"Two sheets for {monster!r}.")
+        if sheet in claimed:
+            raise ValueError(
+                f"{claimed[sheet]!r} and {monster!r} both claim {sheet!r}. One "
+                f"monster would be drawn as the other, which is the mistake "
+                f"this file was written to undo."
+            )
+        sheets[monster] = sheet
+        claimed[sheet] = monster
+    return sheets
+
+
 @dataclass(frozen=True, slots=True)
 class SaveVerdict:
     """Whether a `save.<container>` attribute is real save state or a cache.
