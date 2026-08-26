@@ -18,9 +18,9 @@ evidence = "code"     # code | count | wiki
 `offset` is the number on the *first* file: `Statue1.png` is the first
 statue, so offset 1.
 
-**23 families confirmed**, covering 1471 assets. **270 left**, covering 7493.
+**36 families confirmed**, covering 1753 assets. **268 left**, covering 7494.
 
-A further **72 families**, covering 1683 assets, are
+A further **71 families**, covering 1594 assets, are
 left out because every one of their files is already named some other way --
 usually because the filename *is* an item's internal name, so the game has
 already said what the picture is. A binding there could only restate the
@@ -29,7 +29,7 @@ slot on a question nobody has.
 
 ## This round
 
-The 20 best-evidenced of the 270 -- a sitting's review. Confirm
+The 20 best-evidenced of the 268 -- a sitting's review. Confirm
 what you can, then regenerate: each binding that lands gives the next
 round better evidence than this one had.
 
@@ -69,22 +69,6 @@ offset = 0
 evidence = "?"
 ```
 
-### `CritterCard` -- 11 files, 1..11
-
-Built where the game reads `CurrentMap`, but no repository owning one of those is the right size. Which table does the number count through?
-
-- Built in: `TrappingStuffs`
-- Same size as: SaltLick, ZenithMarket -- a hint only
-- Name resembles: Card, CardDropChance -- a hint only
-
-```toml
-[[family]]
-prefix = "CritterCard"
-repo = "?"
-offset = 1
-evidence = "?"
-```
-
 ### `PetEgg` -- 11 files, 1..11
 
 Built where the game reads `Breeding`, `ItemQuantity`, but no repository owning one of those is the right size. Which table does the number count through?
@@ -117,22 +101,6 @@ offset = 1
 evidence = "?"
 ```
 
-### `SoulCard` -- 8 files, 1..8
-
-Built where the game reads `CurrentMap`, `PrayerInfo`, but no repository owning one of those is the right size. Which table does the number count through?
-
-- Built in: `CastAttack2`
-- Same size as: DivinityStyle, SummonUnit -- a hint only
-- Name resembles: Card, CardDropChance -- a hint only
-
-```toml
-[[family]]
-prefix = "SoulCard"
-repo = "?"
-offset = 1
-evidence = "?"
-```
-
 ### `StampB` -- 58 files, 1..58
 
 Built where the game reads `DummyNumbersStatManager`, but no repository owning one of those is the right size. Which table does the number count through?
@@ -158,6 +126,21 @@ Built where the game reads `DummyNumbersStatManager`, but no repository owning o
 ```toml
 [[family]]
 prefix = "StampA"
+repo = "?"
+offset = 1
+evidence = "?"
+```
+
+### `NPCtoken` -- 41 files, 1..41
+
+Built where the game reads `Cards`, but no repository owning one of those is the right size. Which table does the number count through?
+
+- Built in: `OnPlayStart3`
+- Same size as: Bribe, Artifact -- a hint only
+
+```toml
+[[family]]
+prefix = "NPCtoken"
 repo = "?"
 offset = 1
 evidence = "?"
@@ -342,6 +325,20 @@ offset = 0
 evidence = "?"
 ```
 
+### `Plat` -- 203 files, 0..202
+
+Built where the game reads `Tasks`, `Platforms`, but no repository owning one of those is the right size. Which table does the number count through?
+
+- Built in: `ItemToCraftCostTYPE`, `5sec`
+
+```toml
+[[family]]
+prefix = "Plat"
+repo = "?"
+offset = 0
+evidence = "?"
+```
+
 ## Everything still open
 
 **Reads its section** is a repository whose own section is read right where
@@ -357,12 +354,11 @@ hints and nothing more.
 | --- | ---: | --- | --- | --- | --- | --- | --- |
 | `StampC` | 29 | 1..121 (gaps) | — | `DummyNumbersStatManager`, `StampLevel` | `RunCodeOfType.StampNames`, `StampDetails` | Feather, TerritoryFight, NinjaUpgrade | StampDescription |
 | `NjItem` | 15 | 0..14 | — | `Ninja` | `performETCaction`, `Ninja.GenerateItem` | AtomCollider | DungeonItem, ItemDetail, SpecificItem |
-| `CritterCard` (as `Critter`) | 11 | 1..11 | — | `CurrentMap` | `TrappingStuffs` | SaltLick, ZenithMarket | Card, CardDropChance |
 | `PetEgg` | 11 | 1..11 | — | `Breeding`, `ItemQuantity` | `SkullShopDesc`, `MonsterDrops` | SaltLick, ZenithMarket | PetGene, PetUpgrade |
 | `Dung` | 8 | 1..8 | — | `EquipmentOrder`, `InventoryOrder` | `TotalStats` | DivinityStyle, SummonUnit | DungeonItem, DungeonEnemy, DungeonEnhancement |
-| `SoulCard` (as `Soul`) | 8 | 1..8 | — | `CurrentMap`, `PrayerInfo` | `CastAttack2` | DivinityStyle, SummonUnit | Card, CardDropChance |
 | `StampB` | 58 | 1..58 | — | `DummyNumbersStatManager` | `RunCodeOfType.StampNames`, `StampDetails` | — | TrapBox, StampDescription |
 | `StampA` | 46 | 1..129 (gaps) | — | `DummyNumbersStatManager` | `RunCodeOfType.StampNames`, `StampDetails` | — | StampDescription |
+| `NPCtoken` | 41 | 1..41 | — | `Cards` | `OnPlayStart3` | Bribe, Artifact | — |
 | `StatueG` | 33 | 1..33 | — | `StatueG`, `ItemDefinitionsGET` | `QuestComplete`, `initialize2` | — | Statue |
 | `Ribbon` | 28 | 0..27 | — | `Ribbon`, `Meals` | `initialize3`, `ActionBlock` | BubbaUpgrade | — |
 | `GemQ` (as `Gem`) | 19 | 1..19 | — | `CalcTalentDL1` | `TalentCalc`, `Labb.Dist` | FlurboShop | — |
@@ -442,7 +438,6 @@ hints and nothing more.
 | `Coins` | 25 | 1..25 | — | `DummyNumber4` | — | KeychainBonus, WeeklyTask, Prayer | — |
 | `Grass` | 24 | 0..25 (gaps) | — | `CurrentMap` | — | PostOfficeUpgrades, Sigil | — |
 | `aSiga` | 24 | 0..23 | — | `CauldronP2W` | — | PostOfficeUpgrades, Sigil | — |
-| `CardsD` | 21 | 1..21 | — | `CurrentMap` | — | — | Card, CardDropChance |
 | `LevelReq` | 20 | 5..24 | — | `MiscText`, `NPCdialogue` | — | SkullShop, PoppyUpgrade | — |
 | `CaveRocki` (as `CaveRock`) | 15 | 0..14 | — | `Number2Letter` | — | AtomCollider | — |
 | `NjHat` | 15 | 0..14 | — | `CustomMaps` | — | AtomCollider | — |

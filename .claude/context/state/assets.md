@@ -69,3 +69,89 @@ The largest unnamed families now are `FarmCrop` (330), `UISkillIcon` (295),
 `sprite-2-` (233), `CookingPlate` (215) and `Plat` (203). 1,699 unnamed files have
 no trailing number at all, so they have no family to bind.
 
+
+## Task 18, measured 2026-08-26 on 1.20a
+
+### Naming, after the placeholder guard and the card bindings
+
+| Route | Assets named |
+| --- | ---: |
+| Item | 2,119 |
+| Family | 1,436 |
+| Resource | 1,083 |
+| Scene | 320 |
+| Monster | 77 |
+| **Named** | **5,035 of 18,311 -- 27.5%** |
+| Unnamed | 13,276 |
+
+Reconciles against decision 126's 5,055 exactly: the item route lost **293** to
+decision 129's guard, and the family route gained **273** of them back through
+the new card bindings. The other **20** are now honestly `Unnamed`: 8 whose
+table entry was their own id spelled back (`BallJoePickle`, `Bullet`, `Cash`,
+`Peanut`...), 7 `DONTFILL`, and 5 other words from the game's own placeholder
+vocabulary -- `Filler`, `FILLER`, `ERROR`.
+
+### The export
+
+`python -m idleonwikibot images --version 1.20a`:
+
+| | |
+| --- | ---: |
+| catalogued | 17,440 |
+| written | 14,914 |
+| left out as a 1x copy | 2,526 (2,244 `_x1` + 282 `Cards*`) |
+| skipped | 0 |
+| top-level entries | **8**, from 309 |
+| in a repository folder | 3,658 |
+| under `_other/` | 11,256 -- 75% |
+
+`images/_index.json` names every one of the 17,440 against the path it was
+written to or the reason it was not, and the export refuses to finish unless
+those cover the catalogue exactly once (decision 127).
+
+### Where the 631 "missing" sprite atlases were
+
+Exported all along, under the names Stencyl's resource table gives them:
+`assets/graphics/1x/background-228-0.png` is `_other/_loose/Beach.png`. All 962
+of `assets/graphics/1x` are written. The export renames, and **no total can see
+a rename** -- 15,196 written against 17,440 - 2,244 reconciled perfectly while
+the files were unfindable.
+
+### `resources.mbs` carries the monster-to-sprite-sheet map -- proven
+
+The finding that phase 4 was asked to measure before porting anything.
+
+`sprite-2-<n>.png` is animation *n* of Stencyl actor 1 -- the actor every
+monster is drawn as, and the **one** actor of 63 whose name did not decode,
+which is why the largest unnamed family in the game (238 files) has no name.
+
+Inside `resources.mbs`, the **sprite record for resource 2 holds its animation
+names in order, and they are monster registration keys**: `mushG`, `mushR`,
+`pincermin`, `slimeG`, `Copper`, `Iron`... Each is a length-prefixed name
+followed by a frame count and that many frame durations.
+
+**Validated against `D:\Projects\GIT\IdleonSprite`'s hand-written
+`monster_map`: 135 of 135, no mismatches.** The alignment is *ordinal*, not
+positional -- the *k*th animation record corresponds to the *k*th `sprite-2-*`
+file that exists, and 11 of the 249 slots ship no sheet. Lining the parsed names
+up against the sorted list of existing file indexes reproduces every one of that
+tool's 135 hand-written entries.
+
+So `monster_map` is **derivable, not hardcoded**, and `MonsterDefinitions`
+already carries `MovingFrame` (4), `DeathFrame` (12), `Name`, `HeightOfMonster`
+and the offsets. What is **not** in the data, as far as this measured:
+`hardcode_map` (13 frame sizes) and `hardcode_map_rc` (20 row/column grids).
+
+Two caveats for whoever picks this up. The parser is a byte scan that recovers
+**231** animation records, not a decoder of the record format -- it drops some,
+which is why the validation is by ordinal position and covers indices 0-172
+rather than all 249. And the animation names would name the 238 sprite atlases
+whatever happens to phase 4, which is a naming win independent of the GIFs.
+
+### The unnamed sweep
+
+`docs/unnamed-images.md`, from `tools/unnamed_images.py`. 10,933 pictures with
+no name, in 777 groups: `bound` 308, `keyed` 14, `resource` 238, `family`
+6,964, `none` **3,409**. The ceiling is 3,409 -- pictures with no family to
+count through at all. The 14 `keyed` are the ids decision 129 stopped naming
+after themselves; the 238 `resource` are the sprite atlases above.

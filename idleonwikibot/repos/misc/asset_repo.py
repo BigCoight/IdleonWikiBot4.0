@@ -31,7 +31,11 @@ from idleonwikibot.models.misc.asset import Asset, split_family
 from idleonwikibot.repos.base import Loader, Repository
 from idleonwikibot.repos.enemy.monster_repo import MonsterRepo
 from idleonwikibot.repos.item.item_detail_repo import ItemDetailRepo
-from idleonwikibot.repos.overrides import FamilyBinding, asset_families
+from idleonwikibot.repos.overrides import (
+    FamilyBinding,
+    asset_families,
+    is_placeholder,
+)
 from idleonwikibot.repos.registry import by_name
 
 #: ``sprite-204-7``, ``background-228-0``, ``sound-717``. The trailing number is
@@ -66,6 +70,11 @@ class _Naming:
     Anything none of the four names is left `Unnamed`, never guessed at. A
     minified name is worse than admitting the file is unidentified, because it
     looks like an answer (decision 22).
+
+    The item route is the one that can answer with something that is not a name:
+    the item table's display name for a card is the card's own id, and for 278
+    unused slots it is `DONTFILL`. Both are refused, and the next route gets its
+    turn -- which is what lets `CardsA0.png` reach `CardRepo` (decision 129).
     """
 
     by_internal: dict[str, ItemDetail]
@@ -88,7 +97,7 @@ class _Naming:
         name from a human's confirmed binding are not the same claim.
         """
         item = self.by_internal.get(name)
-        if item is not None:
+        if item is not None and _is_a_name(item.render(), name):
             return item.render(), NamedBy.Item
         monster = self.monsters.get(name)
         if monster is not None:
@@ -213,6 +222,21 @@ class AssetRepo(Repository[Asset]):
             for record in self.version.section(SCENES_SECTION)
             if record.get("name")
         }
+
+
+def _is_a_name(display: str, internal: str) -> bool:
+    """Whether a display name says anything the filename did not.
+
+    Two ways it does not, both measured on 1.20a. **The id spelled back**: ten
+    items, `CardsA0` among them, whose table entry is their own internal name --
+    decision 22's rule, in the one place it had not reached. And **the game's own
+    placeholder vocabulary**: 278 item slots are named `DONTFILL`, which says the
+    slot is unused rather than that the picture is of a thing called DONTFILL.
+
+    Refusing both is what makes the family route reachable: the card families
+    resolve through `CardRepo` and would otherwise never be asked.
+    """
+    return bool(display) and display != internal and not is_placeholder(display)
 
 
 def _resource_key(name: str) -> str:

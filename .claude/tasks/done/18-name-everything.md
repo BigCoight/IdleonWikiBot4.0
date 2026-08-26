@@ -1,6 +1,9 @@
 # Task 18 — Link every name; file every image by its repository
 
-**Status: ready.** One task because it is one idea: *the game already knows what
+**Status: done, 2026-08-26.** Phases 1-3 built; phase 4 measured and
+deliberately not built. What follows is the brief as written, amended below.
+
+**Status when written: ready.** One task because it is one idea: *the game already knows what
 these things are called, and we keep not asking it.* Decision 109 proved the
 one-hop version. This is the rest.
 
@@ -104,3 +107,34 @@ helper (`PillowButBetter.save_transparent_gif`), not a framework.
 
 Decisions 99, 109, 117, 124–126 for how images are named and grouped today;
 `context/state/assets.md` for what the last round measured.
+
+
+---
+
+## What happened (amended 2026-08-26)
+
+**Phase 1 was not a bug in the export, and the brief's premise was wrong in a
+useful way.** All 962 `assets/graphics/1x` images reach the export; 631 of them
+arrive under the names Stencyl's resource table gives them, so
+`background-228-0.png` is `Beach.png`. The defect was that no total can see a
+rename. Fixed by `images/_index.json` and a by-file reconciliation that refuses
+to finish unless the catalogue and the export agree (decision 127).
+
+**Phase 3's multi-hop mechanism already existed and was not built again.**
+`2CardsA0.png` resolved to Green Mushroom before this task, through the family
+binding into `CardRepo` and the display name `CardRepo` had already taken from
+`MonsterRepo`. What was missing was thirteen bindings and a guard: the item
+table's display name for `CardsA0` is the string `CardsA0`, so the item route
+answered first with the id spelled back (decisions 129-130).
+
+**Three things the maintainer added mid-task, all built:** `Cards*` is the 1x
+copy of `2Cards*` and leaves the export (131); a card's namespace comes from
+`MonsterDefinitions.Type`, which found three cards published under a gemstone's
+name (132); items are filed by their own `Type`, which turns `Item/` into 111
+readable folders (128).
+
+**Phase 4 was measured, not built, on the maintainer's call.** `resources.mbs`
+carries the monster-to-sprite-sheet map and it reproduces all 135 of
+`IdleonSprite`'s hand-written entries with no mismatches. The evidence, the
+caveats and what is still hardcoded are in `context/state/assets.md`. No new
+dependency was taken.
