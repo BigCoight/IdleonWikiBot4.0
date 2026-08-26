@@ -9,7 +9,7 @@ IdleonWikiBot 4.0 extracts Legends of Idleon's game data from the shipped
 JavaScript bundle and publishes it to idleon.info and a wiki. It is a complete
 rewrite of 3.0 — same data, new architecture, AST-based rather than regex-based.
 
-**Build state: working and clean.** Re-measured 2026-08-26 after Task 18: **78 repositories**, **29,751 rows** on capture `1.20a`, **1,132 tests**, `ruff` and `mypy --strict` clean over **386 files**. Seven captures archived, the last two carrying their own bundle and pak. Port coverage **75 of 160 (47%)**. The image export is **14,914 files in 8 top-level folders**, from 309, and reconciles by file against the 17,440-image catalogue. **407 monster animations** are cut from the sprite sheets -- the 143 of 219 cuts that sit inside the envelope of the cuts known to be right; the other 76 are withheld and listed for a human. A sheet is tied to its monster by position, the scan that reads those positions stops where it loses count rather than naming 58 sheets after the wrong monster (decision 139), and the 60 past the stop are bound by hand in `overrides/sprite_sheets.toml` (decision 140).
+**Build state: working and clean.** Re-measured 2026-08-26 at **4.7.0**: **78 repositories**, **29,751 rows** on capture `1.20a`, **1,132 tests**, `ruff` and `mypy --strict` clean over **386 files**. Seven captures archived, the last two carrying their own bundle and pak. Port coverage **75 of 160 (47%)**.
 
 The "4,683 rows" this line used to carry does not reconcile with anything the
 export prints: `python -m idleonwikibot export --version 1.19` now reports **27,471 rows
@@ -51,7 +51,7 @@ lines. This codebase does not need a sweeping restructure. Four specific places 
 | 09 | [Close the port gap from 3.0](tasks/09-port-gap.md) | [dispatch](prompts/09-port-gap.md) | **Opus** | L | triage ✅; items ✅; enemy group ✅ **done** — **75/160, 47%**, 85 left | `tools/port.py`, `repos/`, `models/`, `overrides/port_map.toml` |
 | 10 | [The identification backlog](tasks/10-identification-backlog.md) | [dispatch](prompts/10-identification-backlog.md) | **Opus** | L | ✅ **done** — phase 0 moves, image export, naming round | `paths.py`, `repos/`, `export/images.py`, `tools/asset_families.py` |
 | 11 | [Logic quality: expressions, names, honest diffs](tasks/11-expression-simplify.md) | [dispatch](prompts/11-expression-simplify.md) | **Opus** | L | ✅ **done** — 4.2.0, all four phases | `logic/`, `diff/logic.py`, `cli/logic.py` |
-| 18 | [Link every name; file images by repository](tasks/done/18-name-everything.md) | [dispatch](prompts/done/18-name-everything.md) | **Opus** | L | done - 4.6.3, five branches | `export/images.py`, `repos/names.py`, `tools/` |
+| 18 | [Link every name; file images by repository](tasks/done/18-name-everything.md) | [dispatch](prompts/done/18-name-everything.md) | **Opus** | L | ✅ **done** — 4.7.0, six branches, phases 1–5 | `export/images.py`, `repos/names.py`, `extract/resources.py`, `tools/` |
 | 19 | [Output a human can read](tasks/19-readable-output.md) | [dispatch](prompts/19-readable-output.md) | **Opus** | L | - **ready** | `tools/questions.py`, `diff/data.py`, `diff/logic.py`, `models/`, `store/report.py` |
 
 | 13 | [Back-fill the 93 historical bundles](tasks/done/13-historical-backfill.md) | [dispatch](prompts/done/13-historical-backfill.md) | ~~Opus~~ | ~~L~~ | ❌ **cancelled** (decision 71) | `store/`, `archive/`; reads `codefiles/` |
