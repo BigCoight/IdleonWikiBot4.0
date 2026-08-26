@@ -49,8 +49,10 @@ lines. This codebase does not need a sweeping restructure. Four specific places 
 | 07 | [The local app](tasks/done/07-local-app.md) | [dispatch](prompts/done/07-local-app.md) | Sonnet | L | ✅ **done** | `app/` (new), `templates/app/` (new), `cli.py`, `store/archive.py`, `diff/assets.py`, `logic/rules.py`, `logic/markdown.py`, `diff/logic.py`, `store/report.py`, `pyproject.toml` |
 | 08 | [Split `cli.py`, collapse the root, clean the codebase](tasks/done/08-codebase-cleanup.md) | [dispatch](prompts/done/08-codebase-cleanup.md) | **Opus** | L | ✅ **done** 2026-08-26 (absorbed 02) | `idleonwikibot/` (everything moved), `cli/` (new, 12 modules), `paths.py` (new), `tools/asset_family_report.py` (new), five doubled-up model/repo files split, `tests/test_cli.py` `test_paths.py` `test_imports.py` `test_asset_families.py` (new) |
 | 09 | [Close the port gap from 3.0](tasks/09-port-gap.md) | [dispatch](prompts/09-port-gap.md) | **Opus** | L | triage ✅; items ✅; enemy group ✅ **done** — **75/160, 47%**, 85 left | `tools/port.py`, `repos/`, `models/`, `overrides/port_map.toml` |
-| 10 | [The identification backlog](tasks/10-identification-backlog.md) | [dispatch](prompts/10-identification-backlog.md) | **Opus** | L | ✅ **round done** 2026-08-26 — dirs moved (115/116), 2,455 rows named (109, 117–121), round freed of settled families (122). The backlog itself stays open by design | `paths.py`, `repos/names.py` (new), 15 repos + models, `tools/shipped_names.py` (new), `tools/asset_families.py` |
+| 10 | [The identification backlog](tasks/10-identification-backlog.md) | [dispatch](prompts/10-identification-backlog.md) | **Opus** | L | ✅ **done** — phase 0 moves, image export, naming round | `paths.py`, `repos/`, `export/images.py`, `tools/asset_families.py` |
 | 11 | [Logic quality: expressions, names, honest diffs](tasks/11-expression-simplify.md) | [dispatch](prompts/11-expression-simplify.md) | **Opus** | L | ✅ **done** — 4.2.0, all four phases | `logic/`, `diff/logic.py`, `cli/logic.py` |
+| 18 | [Link every name; file images by repository](tasks/18-name-everything.md) | [dispatch](prompts/18-name-everything.md) | **Opus** | L | — **ready, run alone** | `export/images.py`, `repos/`, `tools/`, `overrides/` |
+
 | 13 | [Back-fill the 93 historical bundles](tasks/done/13-historical-backfill.md) | [dispatch](prompts/done/13-historical-backfill.md) | ~~Opus~~ | ~~L~~ | ❌ **cancelled** (decision 71) | `store/`, `archive/`; reads `codefiles/` |
 | 14 | [Archived images are gzip, not PNG](tasks/done/14-blob-decompression.md) | [dispatch](prompts/done/14-blob-decompression.md) | ~~Opus~~ | ~~M~~ | ➡️ **absorbed by 16** (decision 86) | `store/blobs.py`, `store/capture.py`, `extract/pak.py`, `archive/blobs/` |
 | 15 | [Generate the developer question list](tasks/done/15-developer-questions.md) | [dispatch](prompts/done/15-developer-questions.md) | Sonnet | M | ✅ **done** | `tools/questions.py` (new), `docs/questions-for-the-developer.md`, `docs/questions-internal.md` (new), `overrides/save_containers.toml` (new), `repos/overrides.py` |
@@ -571,7 +573,6 @@ Still open, and none of them blocking.
 | 7 | Toolkit | None. `jinja2`, already a dependency |
 | 8 | Read-only or trigger? | Read-only |
 | 9 | Redrawn art side by side? | Yes |
-| 10 | [The identification backlog](tasks/10-identification-backlog.md) | [dispatch](prompts/10-identification-backlog.md) | **Opus** | L | ✅ **round done** 2026-08-26 — dirs moved (115/116), 2,455 rows named (109, 117–121), round freed of settled families (122). The backlog itself stays open by design | `paths.py`, `repos/names.py` (new), 15 repos + models, `tools/shipped_names.py` (new), `tools/asset_families.py` |
 
 Question 10 is the one the briefs did not anticipate. The proposed scheme —
 archive the images that changed in this capture — yields the *after* image only,
@@ -833,7 +834,6 @@ BRIEF: .claude/tasks/<NN>-<slug>.md
 REPORT: what changed, what you measured, what you deliberately did not do, and
 anything the maintainer should know.
 ```
-
 
 ## Working agreements
 
