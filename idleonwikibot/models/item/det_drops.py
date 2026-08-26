@@ -1,0 +1,46 @@
+"""Everything that drops one item, gathered from the other side of the tables."""
+
+from __future__ import annotations
+
+from idleonwikibot.models.base import Model
+from idleonwikibot.models.types import Numeric
+
+
+class DetDrop(Model):
+    """One monster that drops an item, and how often.
+
+    A monster reaching an item through a shared drop table has both numbers
+    multiplied through the chain, so the chance reads as the odds of that
+    monster dropping that item -- not the odds of the table dropping it once the
+    monster has already rolled onto the table.
+    """
+
+    source: str
+    chance: Numeric
+    quantity: Numeric
+
+    class Meta:
+        leaf = True
+        match_on = "source"
+
+    def render(self) -> str:
+        return f"{self.source} ({self.chance:g})"
+
+
+class DetDrops(Model):
+    """Every monster that drops one item.
+
+    The drop tables answer "what does this monster drop"; this is the same data
+    read the other way, which is what an item's wiki page shows. The name is the
+    fork's and is kept because renaming a repository with no section of its own
+    cannot be evidenced the way `overrides/port_map.toml` requires.
+    """
+
+    item: str
+    sources: list[DetDrop] = []
+
+    class Meta:
+        match_on = "item"
+
+    def render(self) -> str:
+        return f"{self.item}: {len(self.sources)} sources"

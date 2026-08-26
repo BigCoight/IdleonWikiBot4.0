@@ -213,3 +213,69 @@ in this directory, so they never collide and never need renumbering.
     against the first *four* characters, so `CardPack6` -- a card pack, not a
     card -- got a drop-chance row that nothing ever looked up. The prefix is
     `Cards`.
+
+111. **A drop is one model with a `kind` enum, not six classes.** Every row in
+     `DropTables` and `MonsterDrops` is exactly four columns -- measured, 2,087
+     of 2,087 -- and 3.0's six subclasses (`ItemDrop`, `RecipeDrop`,
+     `TalentDrop`, `CoinDrop`, `CardDrop`, `SubTableDrop`) declare the same four
+     fields between them. Only the wikitext they render differs, and rendering
+     is not the model's job in 4.0.
+
+     This is deliberately the opposite answer to decision 57, and for the same
+     reason: there the 20 item subtypes carry genuinely different fields, so one
+     flat model would have been the widening `coding_style.md` forbids. Here six
+     identical classes would be ceremony, and would emit six identical
+     TypeScript interfaces. `DropKind` is a `StrEnum` derived from the item
+     name, so the classification is still stated rather than left to the
+     consumer.
+
+112. **The 26 drops the game splices in at runtime are carried, in
+     `overrides/drop_inserts.toml`.** They are in no extracted section, because
+     the game adds them to `CustomMaps.DropTables` and `CustomMaps.MonsterDrops`
+     after load. Each entry cites the byte offset in the 1.20 bundle where the
+     engine does it, which is the evidence an override needs.
+
+     Eighteen obols go into `DropTable1`-`8`, `14`-`16` and `SuperDropTable1`-`3`;
+     `Crystal1` and `Crystal2` are guaranteed drops from the World 1 and 2
+     bosses; two `SmithingRecipes4` rows are spliced onto `pincermin` and
+     `thermostat`. Leaving them out would publish drop tables that disagree with
+     the game by 26 rows.
+
+     **The obol chances scale by `(1 + Tasks[2][1][0]/20)`, a save value**, and
+     the whole block is gated on it exceeding 0. So there is no unscaled truth
+     to publish: at T=0 the obols do not drop at all. T=1 is the lowest value at
+     which they do, is what 3.0 baked in, and is what the wiki shows; the
+     assumption is stated on the file rather than hidden in a constant.
+
+     **Two 3.0 defects are corrected.** It attached `Crystal1` to `wolfA` and
+     `Crystal2` to `Boss2A` only; the bundle splices them for all three
+     difficulties, so `wolfB`/`wolfC` and `Boss2B`/`Boss2C` get them too.
+
+113. **A boss attack keeps its damage whether or not anyone knows its name.**
+     `BossDetails` ships 122 damage values across 18 boss/difficulty rows. 3.0
+     named them from a hand table and keyed the attacks *by name*, so its 20
+     `filler` entries collided and **19 of the 122 values were silently
+     discarded** -- `Boss4A` publishes 2 attacks where the game ships 7. Another
+     21 are published under invented names, `Attack1` to `Attack7`.
+
+     So attacks are an ordered list carrying `index` and `damage` always, and
+     `name` only where a real one is known -- 25 names in
+     `overrides/enemy_tables.toml` covering 75 of the 122. This is decision 22 applied to a second table: a name the wiki
+     invented is worse than an admitted blank, because it looks like an answer.
+     Keeping 3.0's shape was rejected -- it trades 19 real numbers for 20 labels
+     that say nothing.
+
+114. **`MapDataRepo` keeps 3.0's keying, and says nothing about the repeats.**
+     327 maps, 119 distinct enemies. The ordered view holds every map in the
+     game's order; the keyed view holds the first map each enemy appears on,
+     which is what the wiki looks up. Repeats go through `append` rather than
+     `add`, so the base class's duplicate-key reporting stays quiet -- an enemy
+     living on two maps is ordinary, not a fault in the game's data, and ~200
+     problems on a clean build would drown the ones that matter. Same shape as
+     `CardDropChanceRepo`'s gather-first pass.
+
+     `MapNameRepo` has the same collision from the other end: 161 of its 327
+     internal names are the game's padding `Z`. That is what
+     `is_placeholder` is for, overridden as `CardRepo` does -- kept in the
+     ordered export, where position is an index the other map tables use, and
+     out of the keyed one.
