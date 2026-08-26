@@ -22,23 +22,26 @@ the grid                nowhere -- detected, or overridden by hand
 from __future__ import annotations
 
 import io
+import json
+import os
 import re
 from collections import Counter
 from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Any
+from urllib.parse import quote
 
 from PIL import Image
 
 from idleonwikibot import paths
-from idleonwikibot.export.images import IMAGES_DIR
+from idleonwikibot.export.images import IMAGES_DIR, INDEX
 from idleonwikibot.extract.images import NotAnImage
 from idleonwikibot.extract.manifest import Asset
 from idleonwikibot.extract.pak import Pak
-from idleonwikibot.repos.overrides import sprite_grids
+from idleonwikibot.repos.overrides import sprite_grids, unfilled_grids
 from idleonwikibot.sprites import animate
 from idleonwikibot.sprites.audit import Audit, Verdict, audit, choose
-from idleonwikibot.sprites.grid import Grid
+from idleonwikibot.sprites.grid import Grid, candidates
 from idleonwikibot.sprites.grouping import sprite_folder
 from idleonwikibot.store.archive import Archive, ArchivedVersion
 from idleonwikibot.store.blobs import ImageCache
@@ -125,6 +128,17 @@ class SpriteExport:
     #: on, and it belongs in the report: a worklist that quietly omitted them
     #: would read as if every sheet were accounted for.
     shipped: int = 0
+    #: ``asset path -> (width, height)``. In the report so a grid can be worked
+    #: out without opening anything: the columns have to divide the width.
+    sizes: dict[str, tuple[int, int]] = field(default_factory=dict)
+    #: ``asset path -> every grid that could hold these frames``. Somebody
+    #: checking a cut is choosing from this list, not solving for it, and the
+    #: list is usually two or three long.
+    options: dict[str, list[Grid]] = field(default_factory=dict)
+    #: ``asset path -> where the image export wrote the sheet``, relative to
+    #: ``images/``. Read from its ``_index.json`` rather than worked out again,
+    #: so the report links the file that is actually there.
+    pictures: dict[str, str] = field(default_factory=dict)
 
     def render(self) -> str:
         lines = [f"sprites -> {self.root}"]
@@ -149,11 +163,21 @@ class SpriteExport:
             )
         if len(self.suspect) > 5:
             lines.append(f"    ... and {len(self.suspect) - 5} more")
+        waiting = len(unfilled_grids())
+        if waiting:
+            lines.append(
+                f"  {waiting:,} sheets are waiting for somebody to say how they "
+                f"divide. Look at them and type the grid:"
+            )
+            lines.append(
+                "    python -m idleonwikibot.tools.grid_check --version <v>"
+            )
         lines.append(
             "  a sheet with no grid is cut into nothing rather than guessed at, "
             "and a cut that does not look like the ones known to be right is "
-            "not written -- write its grid into overrides/sprite_grids.toml, or "
-            "pass --include-suspect to look at what the detector did"
+            "not written -- an entry in overrides/sprite_grids.toml is the "
+            "vouching that releases it, or pass --include-suspect to look at "
+            "what the detector did"
         )
         return "\n".join(lines)
 
@@ -248,6 +272,7 @@ def export_version_sprites(
     result = SpriteExport(root=root)
     found = sheets(version)
     result.shipped = _shipped(version, found)
+    result.pictures = _pictures(root)
     names = _names(found)
     claimed: dict[Path, str] = {}
 
@@ -269,10 +294,22 @@ def export_version_sprites(
         result.grids[sheet.path] = (grid.columns, grid.rows, how)
         result.audits[sheet.path] = audit(picture, grid, sheet.frames)
         result.frames[sheet.path] = sheet.frames
+        result.sizes[sheet.path] = picture.size
+        result.options[sheet.path] = candidates(picture, sheet.frames)
         result.detected += how == DETECTED
         result.overridden += how == OVERRIDDEN
         measured = result.audits[sheet.path]
-        if measured.verdict is Verdict.Suspect and not include_suspect:
+        # A grid somebody wrote down is not re-judged. The envelope is measured
+        # from twenty samples and a genuinely long monster falls outside it, so
+        # holding a hand-counted grid to it withheld the very cuts the file
+        # exists to rescue -- the entry is the vouching. Still audited, and
+        # still listed in the report, so an entry that has gone stale is
+        # visible rather than silent.
+        if (
+            measured.verdict is Verdict.Suspect
+            and how != OVERRIDDEN
+            and not include_suspect
+        ):
             result.withheld += 1
             continue
         parts = animate.split(
@@ -298,6 +335,22 @@ def export_version_sprites(
         result.written += len(written.written)
         result.monsters += 1
     return result
+
+
+def _pictures(root: Path) -> dict[str, str]:
+    """``asset path -> where the image export wrote it``, from ``_index.json``.
+
+    Read rather than recomputed. The two exports name a file the same way by
+    construction, but "by construction" is what decision 127 stopped trusting:
+    the index is the image export's own record of what it wrote, so a link
+    built from it points at a file that exists. Empty where the images have not
+    been exported, which only costs the report its links.
+    """
+    index = root / INDEX
+    if not index.is_file():
+        return {}
+    written = json.loads(index.read_text(encoding="utf-8")).get("written", {})
+    return {str(k): str(v) for k, v in written.items()} if isinstance(written, dict) else {}
 
 
 def _shipped(version: ArchivedVersion, found: list[Sheet]) -> int:
@@ -358,9 +411,13 @@ def _stem(path: str) -> str:
 
 
 def _grid_for(
-    sheet: Sheet, picture: Image.Image, overrides: dict[str, tuple[int, int]]
+    sheet: Sheet, picture: Image.Image, overrides: dict[tuple[str, str], tuple[int, int]]
 ) -> tuple[Grid | None, str]:
     """The grid to cut on, and whether a person or the pixels decided it.
+
+    An entry naming this sheet outright wins over one naming only the monster,
+    so a monster with two sheets can have a grid for each and one with a single
+    sheet needs no stem at all.
 
     An override that does not divide the sheet is **refused rather than used**.
     A hand-written grid is the more trusted of the two, so a wrong one would
@@ -368,7 +425,8 @@ def _grid_for(
     available where the file is read, so this is the first place the check can
     happen.
     """
-    written = overrides.get(sheet.monster)
+    stem = _stem(sheet.path)
+    written = overrides.get((sheet.monster, stem)) or overrides.get((sheet.monster, ""))
     if written is not None:
         columns, rows = written
         width, height = picture.size
@@ -410,6 +468,53 @@ def _worlds(data: dict[str, Any]) -> dict[str, str]:
         for row in rows.values()
         if isinstance(row, dict) and row.get("displayName") and row.get("world")
     }
+
+
+def _embed(result: SpriteExport, sheet_path: str, report: Path) -> str:
+    """The sheet itself, so a page of these reads as a contact sheet."""
+    placed = result.pictures.get(sheet_path)
+    if not placed:
+        return "_(the images have not been exported, so there is nothing to show)_"
+    where = os.path.relpath(result.root / placed, report.parent).replace("\\", "/")
+    return f"![{result.named.get(sheet_path, sheet_path)}]({quote(where)})"
+
+
+def _still_blank(result: SpriteExport) -> str:
+    """How many stubs are waiting, phrased for the middle of a paragraph."""
+    waiting = len(unfilled_grids())
+    if not waiting:
+        return "None are still blank."
+    return f"**{waiting:,} are still blank.**"
+
+
+def _link(result: SpriteExport, sheet_path: str, report: Path) -> str:
+    """A link from the report to the sheet, so checking one is a click.
+
+    Falls back to the file's own name where the images have not been exported.
+    A name in backticks is still enough to find it; a link to a file that is
+    not there is worse than no link.
+    """
+    placed = result.pictures.get(sheet_path)
+    if not placed:
+        return f"`{sheet_path.rsplit('/', 1)[-1]}`"
+    where = os.path.relpath(result.root / placed, report.parent).replace("\\", "/")
+    return f"[open]({quote(where)})"
+
+
+def _others(result: SpriteExport, sheet_path: str) -> str:
+    """The grids that also fit, so a person picks rather than solves.
+
+    The chosen one is left out -- it is in its own column -- and the rest are
+    every division of the sheet that holds the frames with nothing drawn past
+    the last one. Usually one or two, which is a short enough list to look at.
+    """
+    columns, rows, _how = result.grids[sheet_path]
+    rest = [
+        f"{grid.columns}x{grid.rows}"
+        for grid in result.options.get(sheet_path, [])
+        if (grid.columns, grid.rows) != (columns, rows)
+    ]
+    return ", ".join(rest) if rest else "none -- no other grid divides it"
 
 
 def write_report(version: str, result: SpriteExport, path: Path | None = None) -> Path:
@@ -517,24 +622,67 @@ def write_report(version: str, result: SpriteExport, path: Path | None = None) -
         "",
         "**These are not written.** A monster sliced down the middle looks "
         "exactly like a good animation until somebody opens it, so the GIFs "
-        "are withheld until the cut is vouched for. Look at the sheet, and "
-        "write its grid into `overrides/sprite_grids.toml` under the key -- or "
-        "pass `--include-suspect` to see what the detector did.",
+        "are withheld until the cut is vouched for.",
         "",
-        "| Monster | Key | Grid | Frames | Off the edges | Empty | Shape | "
-        "Spread | What is odd |",
-        "| --- | --- | --- | ---: | ---: | ---: | ---: | ---: | --- |",
+        f"**Every one of them is already written out in "
+        f"`overrides/sprite_grids.toml` as a stub**, grid left at `0 x 0`, in "
+        f"this order. Filling one in is typing two numbers over the zeros, and "
+        f"an entry is a vouching as well as a grid: a hand-counted grid is not "
+        f"re-judged against the envelope, so writing it down releases the GIFs. "
+        f"{_still_blank(result)}",
+        "",
+        "**Do not fill them in by hand.** `python -m "
+        "idleonwikibot.tools.grid_check --version <v>` shows each sheet with "
+        "the grid drawn on it, redraws as you type, refuses one that does not "
+        "divide the picture, and writes the entry for you. `--include-suspect` "
+        "writes every cut as it stands, for looking at.",
+        "",
+        "Most of the time there is nothing to choose. Of these "
+        f"{len(result.suspect):,}, **{sum(1 for p in result.suspect if len(result.options.get(p, [])) < 2):,} "
+        "have exactly one grid that divides the sheet at all**, so the only "
+        "question is whether that grid is right. Every sheet is shown at the "
+        "bottom of this page, in the same order.",
+        "",
+        "| Monster | Key | Sheet | Size | Grid | Frames | Other grids that "
+        "fit | What is odd |",
+        "| --- | --- | --- | --- | --- | ---: | --- | --- |",
     ]
     for sheet_path in result.suspect:
         columns, rows, _how = result.grids[sheet_path]
-        found = result.audits[sheet_path]
+        width, height = result.sizes.get(sheet_path, (0, 0))
         lines.append(
             f"| {name_of.get(sheet_path, sheet_path)} | "
-            f"`{result.keys.get(sheet_path, '?')}` | {columns} x {rows} | "
-            f"{result.frames.get(sheet_path, 0)} | {found.edges:.2f} | "
-            f"{found.blank:.0%} | {found.aspect:.2f} | {found.spread:.1f} | "
-            f"{'; '.join(found.reasons)} |"
+            f"`{result.keys.get(sheet_path, '?')}` | "
+            f"{_link(result, sheet_path, target)} | "
+            f"{width}x{height} | **{columns} x {rows}** | "
+            f"{result.frames.get(sheet_path, 0)} | "
+            f"{_others(result, sheet_path)} | "
+            f"{'; '.join(result.audits[sheet_path].reasons)} |"
         )
+    if result.suspect:
+        lines += [
+            "",
+            "## Every withheld sheet, in order",
+            "",
+            "The same list again as pictures, so checking one is scrolling "
+            "rather than opening. Each is captioned with what the detector "
+            "chose and what else would fit.",
+            "",
+        ]
+        for sheet_path in result.suspect:
+            columns, rows, _how = result.grids[sheet_path]
+            width, height = result.sizes.get(sheet_path, (0, 0))
+            others = _others(result, sheet_path)
+            lines += [
+                f"**{name_of.get(sheet_path, sheet_path)}** "
+                f"`{result.keys.get(sheet_path, '?')}` -- {width}x{height}, "
+                f"{result.frames.get(sheet_path, 0)} frames, detector chose "
+                f"**{columns} x {rows}**"
+                + (f", also fits {others}" if "none" not in others else ""),
+                "",
+                _embed(result, sheet_path, target),
+                "",
+            ]
     lines += ["", "## Cut by hand", ""]
     if by_hand:
         lines += ["| Monster | Key | Grid |", "| --- | --- | --- |"]
