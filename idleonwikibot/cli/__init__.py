@@ -57,6 +57,7 @@ from idleonwikibot.cli import (
     logic,
     release,
     sections,
+    sprites,
     update,
 )
 from idleonwikibot.paths import EXPORTED_ROOT, SECTIONS_ROOT
@@ -77,6 +78,7 @@ COMMAND_MODULES = (
     archive,
     changelog,
     images,
+    sprites,
     release,
 )
 

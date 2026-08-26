@@ -11,6 +11,8 @@ depicts. Two routes do that, and neither of them guesses:
   called;
 * the filename carries a scene id -- ``scene-15.mbs``, ``scene-15.scn`` -- and
   the game ships its own table of what those maps are called;
+* the filename is a **sprite sheet** -- ``sprite-2-158.png`` -- and the sprite's
+  own animation list says which monster that sheet is of;
 * the filename is a prefix plus an index, and a binding in
   ``overrides/asset_families.toml`` records which table that index counts
   through, along with the evidence for saying so.
@@ -42,6 +44,11 @@ from idleonwikibot.repos.registry import by_name
 #: a frame or animation index and varies; the resource id is the first one.
 RESOURCE_NAMED = re.compile(r"(sound|sprite|background)-(\d+)(?:-\d+)?")
 
+#: ``sprite-2-158``: a sprite id and the sheet's position among that sprite's
+#: files. Separate from :data:`RESOURCE_NAMED`, which deliberately ignores the
+#: second number -- here it is the whole point.
+SHEET_NAMED = re.compile(r"sprite-(\d+)-(\d+)")
+
 #: ``scene-15``, which is both ``scene-15.mbs`` and ``scene-15.scn``. Scene ids
 #: live in their own numbering, not Stencyl's resource ids, so they get their own
 #: pattern rather than another alternative in the one above.
@@ -71,15 +78,25 @@ class _Naming:
     minified name is worse than admitting the file is unidentified, because it
     looks like an answer (decision 22).
 
-    The item route is the one that can answer with something that is not a name:
-    the item table's display name for a card is the card's own id, and for 278
-    unused slots it is `DONTFILL`. Both are refused, and the next route gets its
-    turn -- which is what lets `CardsA0.png` reach `CardRepo` (decision 129).
+    **Every route that reads a name out of another table is guarded**, because
+    every one of them can come back with something that is not a name. The item
+    table calls a card by its own id and calls 278 unused slots `DONTFILL`;
+    `MonsterRepo` calls seven of its registrations `Error`, `Filler` or
+    `behemoth`'s blank; a family binding can land on a row reading `UNDER
+    CONSTRUCTION`. A refused name falls through to the next route, and if
+    nothing else answers the file is honestly `Unnamed` (decision 129).
     """
 
     by_internal: dict[str, ItemDetail]
     monsters: dict[str, str]
     resources: dict[str, str]
+    #: ``sprite-2-158`` -> the animation that sheet holds, which for sprite 2 is
+    #: a monster's registration key. Keyed by the whole stem rather than by
+    #: sprite id, because working out which animation a file is takes the *set
+    #: of files that exist* and that is only known once.
+    sheets: dict[str, str]
+    #: ``sprite-2-158`` -> how many frames that animation has.
+    sheet_frames: dict[str, int]
     scenes: dict[int, str]
     bindings: dict[str, Any]
     loader: Loader
@@ -100,11 +117,19 @@ class _Naming:
         if item is not None and _is_a_name(item.render(), name):
             return item.render(), NamedBy.Item
         monster = self.monsters.get(name)
-        if monster is not None:
+        if monster is not None and _is_a_name(monster, name):
             return monster, NamedBy.Monster
         resource = self.resources.get(_resource_key(name))
         if resource:
             return resource, NamedBy.Resource
+        # After the resource route, not before it: where the resource table
+        # names the actor, that name is the game speaking directly, and this is
+        # the same table read one level deeper. It only ever answers where the
+        # first left off, because a sprite whose actor has a name has 63 files
+        # that would otherwise all be called the same thing.
+        sheet = self.monsters.get(self.sheets.get(name, ""))
+        if sheet and _is_a_name(sheet, name):
+            return sheet, NamedBy.Sprite
         scene = self.scenes.get(_scene_id(name))
         if scene:
             return scene, NamedBy.Scene
@@ -127,7 +152,9 @@ class _Naming:
             repo = self.loader.get(by_name(binding.repo))
             self.targets[binding.repo] = repo
         display = _row_name(repo, index, binding)
-        return display, NamedBy.Family if display is not None else NamedBy.Unnamed
+        if display is None or not _is_a_name(display, ""):
+            return None, NamedBy.Unnamed
+        return display, NamedBy.Family
 
 
 class AssetRepo(Repository[Asset]):
@@ -141,6 +168,7 @@ class AssetRepo(Repository[Asset]):
     monsters: MonsterRepo
 
     def build(self) -> None:
+        sheets, sheet_frames = self._sheet_animations()
         sources = _Naming(
             by_internal={
                 model.internal_name: model
@@ -153,6 +181,8 @@ class AssetRepo(Repository[Asset]):
                 if model.render()
             },
             resources=self._resource_names(),
+            sheets=sheets,
+            sheet_frames=sheet_frames,
             scenes=self._scene_names(),
             bindings=asset_families(),
             # Family bindings name repositories at runtime rather than through an
@@ -164,7 +194,7 @@ class AssetRepo(Repository[Asset]):
 
         for record in self.section():
             path = str(record["id"])
-            name = path.rsplit("/", 1)[-1].rsplit(".", 1)[0]
+            name = _stem(path)
             family, index = _split(name)
             display, named_by = sources.name_for(name, family, index)
             self.add(
@@ -178,6 +208,7 @@ class AssetRepo(Repository[Asset]):
                     display_name=display,
                     named_by=named_by,
                     family=family,
+                    frames=sources.sheet_frames.get(name),
                     index=index,
                 ),
             )
@@ -208,6 +239,52 @@ class AssetRepo(Repository[Asset]):
                 names[f"sprite-{record['spriteId']}"] = name
         return names
 
+    def _sheet_animations(self) -> tuple[dict[str, str], dict[str, int]]:
+        """Which animation each sheet holds, and how many frames that has.
+
+        ``sprite-2-158`` -> ``w6a1``, and ``sprite-2-158`` -> 26.
+
+        **The correspondence is ordinal, not positional.** The game does not
+        number its sheets by animation id -- 11 of sprite 2's 249 slots ship no
+        picture at all, and the filenames close over the gaps -- so the *k*th
+        animation the record lists belongs to the *k*th sheet that **exists**.
+        That is why this is worked out here, where the whole manifest is in
+        hand, rather than in the extractor.
+
+        Verified before it was built, against a tool that had hardcoded 135 of
+        these by hand: 135 of 135, no mismatches (`context/state/assets.md`).
+
+        The parse under-reads -- it recovers 231 of sprite 2's animations, not
+        all of them -- so the tail of each sprite's sheets goes unnamed rather
+        than being named by a shifted list. Short is recoverable; shifted is a
+        wrong name on every file after the gap, which is decision 22's failure
+        with a plausible answer in front of it.
+        """
+        if not self.version.has_section(RESOURCES_SECTION):
+            return {}, {}
+        existing: dict[int, list[int]] = {}
+        for record in self.section():
+            match = SHEET_NAMED.fullmatch(_stem(str(record["id"])))
+            if match is not None:
+                existing.setdefault(int(match.group(1)), []).append(int(match.group(2)))
+
+        sheets: dict[str, str] = {}
+        counts: dict[str, int] = {}
+        for record in self.version.section(RESOURCES_SECTION):
+            animations = record.get("animations")
+            if not isinstance(animations, list):
+                continue
+            indexes = sorted(existing.get(int(record["id"]), []))
+            for animation, index in zip(animations, indexes, strict=False):
+                stem = f"sprite-{record['id']}-{index}"
+                name = str(animation.get("name") or "")
+                if name:
+                    sheets[stem] = name
+                durations = animation.get("durations")
+                if isinstance(durations, list) and durations:
+                    counts[stem] = len(durations)
+        return sheets, counts
+
     def _scene_names(self) -> dict[int, str]:
         """The game's names for the numbered maps, keyed by scene id.
 
@@ -225,18 +302,30 @@ class AssetRepo(Repository[Asset]):
 
 
 def _is_a_name(display: str, internal: str) -> bool:
-    """Whether a display name says anything the filename did not.
+    """Whether a name a table handed back says anything worth recording.
 
     Two ways it does not, both measured on 1.20a. **The id spelled back**: ten
     items, `CardsA0` among them, whose table entry is their own internal name --
     decision 22's rule, in the one place it had not reached. And **the game's own
-    placeholder vocabulary**: 278 item slots are named `DONTFILL`, which says the
-    slot is unused rather than that the picture is of a thing called DONTFILL.
+    placeholder vocabulary**: 278 item slots are named `DONTFILL`, seven monsters
+    are named `Error` or `Filler`, and three family rows read `UNDER
+    CONSTRUCTION`. All of those say the entry is unused; none says what the
+    picture is of.
 
-    Refusing both is what makes the family route reachable: the card families
-    resolve through `CardRepo` and would otherwise never be asked.
+    Refusing them is what makes the later routes reachable -- the card families
+    resolve through `CardRepo` and would otherwise never be asked -- and it is
+    what stops four different sprite sheets all being called `Error`.
+
+    Pass "" for `internal` where the comparison does not apply, as it does not
+    for a family binding: the row is looked up by index, so it was never going
+    to be the filename spelled back.
     """
     return bool(display) and display != internal and not is_placeholder(display)
+
+
+def _stem(identifier: str) -> str:
+    """``assets/data/Ccards27.png`` -> ``Ccards27``."""
+    return identifier.rsplit("/", 1)[-1].rsplit(".", 1)[0]
 
 
 def _resource_key(name: str) -> str:

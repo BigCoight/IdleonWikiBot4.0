@@ -54,6 +54,15 @@ class Asset(Model):
     family: str | None = None
     index: int | None = None
 
+    #: How many frames a sprite sheet holds, from the game's own resource table.
+    #: ``None`` for everything that is not one, which is most of them.
+    #:
+    #: Recorded here rather than looked up when it is wanted, because the sheets
+    #: are cut from the **archive** and a capture's sections are long gone by
+    #: then. It is also the field a patch moves when it redraws an animation
+    #: with more frames in it, which is what the asset diff exists to notice.
+    frames: int | None = None
+
     class Meta:
         match_on = "path"
 
