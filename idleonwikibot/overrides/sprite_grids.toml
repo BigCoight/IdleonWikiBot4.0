@@ -4,12 +4,14 @@
 # The sheet's size and its frame count are both shipped by the game, and
 # `sprites/grid.py` works the grid out from them plus the picture itself. That
 # is right for every one of the twenty grids a human had previously worked out
-# by hand, and it resolves 210 of 231 sheets. This file is for the other 21, and
-# for any the detector gets wrong.
+# by hand. `sprites/audit.py` then measures the cut against the envelope those
+# twenty describe, and anything outside it is withheld rather than written.
 #
-# AN ENTRY ALWAYS WINS. It is not consulted only where detection failed -- the
-# entries worth writing are the ones the automatic answer gets wrong, and a file
-# that could only fill gaps could never correct anything.
+# AN ENTRY ALWAYS WINS, and an entry is also a **vouching**. A hand-counted grid
+# is not re-judged against the envelope -- twenty samples are a narrow base, a
+# genuinely long monster falls outside the shape band while being cut perfectly,
+# and holding a written grid to it would withhold the very cuts this file exists
+# to rescue. So writing one down both sets the grid and releases the GIFs.
 #
 # WHAT AN ENTRY NEEDS
 #
@@ -20,17 +22,862 @@
 # not divide the sheet produces an animation of a monster sliced down the
 # middle, and that is worse than no animation at all.
 #
-# The evidence is your eyes. Run
-#
-#     python -m idleonwikibot sprites --version <v> --report
-#
-# which lists every unresolved sheet with its size and frame count, and open the
-# sheet. Unlike `asset_families.toml` next to it, there is nothing here the game
-# could confirm -- it does not ship the grid at all, which is the whole reason
-# this file exists.
+# The evidence is your eyes. Unlike `asset_families.toml` next to it, there is
+# nothing here the game could confirm -- it does not ship the grid at all, which
+# is the whole reason this file exists.
 #
 # `note` says how you decided. Keep it: the next person to look at a wrong
 # animation needs to know whether the grid was counted or guessed.
+#
+# 0 x 0 MEANS NOBODY HAS LOOKED YET
+#
+# Every sheet the audit is unsure about is written out below as a stub, with the
+# grid left at `0 x 0`. Those are skipped when the file is read, so the file
+# loads and the export runs exactly as if they were absent -- filling one in is
+# typing two numbers over the zeros. `python -m idleonwikibot sprites --version
+# <v> --report` counts what is left.
+#
+# Each stub carries what the detector found and why it was unsure, a link to
+# the sheet, and every other grid that divides it. **Most of the time there is
+# nothing to choose**: 44 of these 76 have exactly one grid that fits at all, so
+# the question is only whether that grid is right. Where there are alternatives
+# they are listed.
+#
+# Ordered worst-first by how far the cut sits outside the envelope, so working
+# down the file is working down the doubt.
 
-# Nothing yet. The 21 sheets the detector cannot resolve are listed by
-# `--report`; none of them has been worked out by hand.
+# Fallen Meteor -- 95x43, 1 frames
+#   the detector chose 1 x 1, the only grid that fits
+#   unsure because: art runs off 3.00 cell edges per frame; a frame is 2.21 times as wide as it is tall
+#   ../../generated/exported/1.20a/images/Enemies/Sprites/_other/Fallen%20Meteor.png
+[[grid]]
+monster = "Meteor"
+sheet = "sprite-2-150"
+columns = 0
+rows = 0
+note = ""
+
+# Lazlo -- 124x300, 14 frames
+#   the detector chose 4 x 4, the only grid that fits
+#   unsure because: art runs off 2.21 cell edges per frame; a frame is 0.41 times as wide as it is tall
+#   ../../generated/exported/1.20a/images/Enemies/Sprites/_other/Lazlo.png
+[[grid]]
+monster = "totem"
+sheet = "sprite-2-101"
+columns = 0
+rows = 0
+note = ""
+
+# Grandfrogger -- 584x321, 11 frames
+#   the detector chose 4 x 3, the only grid that fits
+#   unsure because: art runs off 2.36 cell edges per frame
+#   ../../generated/exported/1.20a/images/Enemies/Sprites/_other/Grandfrogger.png
+[[grid]]
+monster = "frogGR"
+sheet = "sprite-2-91"
+columns = 0
+rows = 0
+note = ""
+
+# Valenslime -- 300x160, 27 frames
+#   the detector chose 6 x 5, the only grid that fits
+#   unsure because: the largest frame is 3.6x the median
+#   ../../generated/exported/1.20a/images/Enemies/Sprites/Companion/Valenslime.png
+[[grid]]
+monster = "slimeR"
+sheet = "sprite-2-68"
+columns = 0
+rows = 0
+note = ""
+
+# Penguin -- 665x288, 42 frames
+#   the detector chose 7 x 6, the only grid that fits
+#   unsure because: 2% of the frames are empty; a frame is 1.98 times as wide as it is tall; the largest frame is 3.0x the median
+#   ../../generated/exported/1.20a/images/Enemies/Sprites/Frostbite%20Tundra/Penguin.png
+[[grid]]
+monster = "penguin"
+sheet = "sprite-2-72"
+columns = 0
+rows = 0
+note = ""
+
+# Dreadnaught Captain -- 560x360, 29 frames
+#   the detector chose 5 x 6, the only grid that fits
+#   unsure because: art runs off 1.21 cell edges per frame; a frame is 1.87 times as wide as it is tall
+#   ../../generated/exported/1.20a/images/Enemies/Sprites/Shimmerfin%20Deep/Dreadnaught%20Captain.png
+[[grid]]
+monster = "w7b12"
+sheet = "sprite-2-215"
+columns = 0
+rows = 0
+note = ""
+
+# Motherlode -- 125x104, 1 frames
+#   the detector chose 1 x 1, and 5x1, 25x1 also fit
+#   unsure because: 100% of the frames are empty
+#   ../../generated/exported/1.20a/images/Enemies/Sprites/_other/Motherlode.png
+[[grid]]
+monster = "Motherlode"
+sheet = "sprite-2-176"
+columns = 0
+rows = 0
+note = ""
+
+# Dilapidated Slush -- 324x204, 12 frames
+#   the detector chose 4 x 3, and 1x12, 2x6, 3x4, 6x2, 12x1 also fit
+#   unsure because: art runs off 1.00 cell edges per frame
+#   ../../generated/exported/1.20a/images/Enemies/Sprites/Miniboss/Dilapidated%20Slush.png
+[[grid]]
+monster = "mini3a"
+sheet = "sprite-2-129"
+columns = 0
+rows = 0
+note = ""
+
+# Frog Nest -- 180x132, 8 frames
+#   the detector chose 3 x 3, and 2x4, 4x2 also fit
+#   unsure because: art runs off 1.00 cell edges per frame
+#   ../../generated/exported/1.20a/images/Enemies/Sprites/_other/Frog%20Nest.png
+[[grid]]
+monster = "frogNest"
+sheet = "sprite-2-90"
+columns = 0
+rows = 0
+note = ""
+
+# Rat -- 450x160, 25 frames
+#   the detector chose 5 x 5, and 25x1 also fit
+#   unsure because: a frame is 2.81 times as wide as it is tall
+#   ../../generated/exported/1.20a/images/Enemies/Sprites/Blunder%20Hills/Rat.png
+[[grid]]
+monster = "ratB"
+sheet = "sprite-2-26"
+columns = 5
+rows = 5
+note = "counted off the sheet: five across, five down, all 25 cells drawn in. The audit only ever disliked the shape -- a rat is 2.81 times as wide as it is tall -- and that is what a rat looks like. Left filled in as the worked example."
+
+# Large Fish -- 186x74, 6 frames
+#   the detector chose 3 x 2, and 6x1 also fit
+#   unsure because: art runs off 0.83 cell edges per frame
+#   ../../generated/exported/1.20a/images/Enemies/Sprites/_other/Large%20Fish%20%28sprite-2-156%29.png
+[[grid]]
+monster = "FishBig"
+sheet = "sprite-2-156"
+columns = 0
+rows = 0
+note = ""
+
+# Lava Slimer -- 540x200, 24 frames
+#   the detector chose 5 x 5, and 3x8, 6x4, 12x2 also fit
+#   unsure because: a frame is 2.70 times as wide as it is tall
+#   ../../generated/exported/1.20a/images/Enemies/Sprites/Companion/Lava%20Slimer.png
+[[grid]]
+monster = "frogR"
+sheet = "sprite-2-102"
+columns = 0
+rows = 0
+note = ""
+
+# Gigafrog -- 660x320, 27 frames
+#   the detector chose 6 x 5, the only grid that fits
+#   unsure because: the largest frame is 2.5x the median
+#   ../../generated/exported/1.20a/images/Enemies/Sprites/Blunder%20Hills/Gigafrog.png
+[[grid]]
+monster = "frogBIG"
+sheet = "sprite-2-25"
+columns = 0
+rows = 0
+note = ""
+
+# Crawler -- 350x175, 22 frames
+#   the detector chose 5 x 5, the only grid that fits
+#   unsure because: a frame is 2.00 times as wide as it is tall; the largest frame is 2.1x the median
+#   ../../generated/exported/1.20a/images/Enemies/Sprites/Smolderin%27%20Plateau/Crawler.png
+[[grid]]
+monster = "w5c1"
+sheet = "sprite-2-148"
+columns = 0
+rows = 0
+note = ""
+
+# Ghost (sprite-2-132) -- 240x196, 19 frames
+#   the detector chose 5 x 4, the only grid that fits
+#   unsure because: art runs off 0.68 cell edges per frame
+#   ../../generated/exported/1.20a/images/Enemies/Sprites/_other/Ghost%20%28sprite-2-132%29.png
+[[grid]]
+monster = "ghost"
+sheet = "sprite-2-132"
+columns = 0
+rows = 0
+note = ""
+
+# Octodar -- 540x216, 31 frames
+#   the detector chose 6 x 6, and 4x8 also fit
+#   unsure because: a frame is 2.50 times as wide as it is tall
+#   ../../generated/exported/1.20a/images/Enemies/Sprites/Hyperion%20Nebula/Octodar.png
+[[grid]]
+monster = "w4c2"
+sheet = "sprite-2-115"
+columns = 0
+rows = 0
+note = ""
+
+# Suggma -- 350x145, 22 frames
+#   the detector chose 5 x 5, the only grid that fits
+#   unsure because: a frame is 2.41 times as wide as it is tall; the largest frame is 1.6x the median
+#   ../../generated/exported/1.20a/images/Enemies/Sprites/Smolderin%27%20Plateau/Suggma.png
+[[grid]]
+monster = "w5a1"
+sheet = "sprite-2-136"
+columns = 0
+rows = 0
+note = ""
+
+# Chromatium Frog -- 600x200, 17 frames
+#   the detector chose 5 x 4, the only grid that fits
+#   unsure because: a frame is 2.40 times as wide as it is tall
+#   ../../generated/exported/1.20a/images/Enemies/Sprites/_other/Chromatium%20Frog.png
+[[grid]]
+monster = "frogW"
+sheet = "sprite-2-103"
+columns = 0
+rows = 0
+note = ""
+
+# Wood Mushroom -- 300x250, 24 frames
+#   the detector chose 5 x 5, and 12x2, 25x1 also fit
+#   unsure because: the largest frame is 2.2x the median
+#   ../../generated/exported/1.20a/images/Enemies/Sprites/Blunder%20Hills/Wood%20Mushroom.png
+[[grid]]
+monster = "mushW"
+sheet = "sprite-2-67"
+columns = 0
+rows = 0
+note = ""
+
+# Axolotl -- 475x200, 21 frames
+#   the detector chose 5 x 5, the only grid that fits
+#   unsure because: a frame is 2.38 times as wide as it is tall
+#   ../../generated/exported/1.20a/images/Enemies/Sprites/Companion/Axolotl.png
+[[grid]]
+monster = "Pet12"
+sheet = "sprite-2-184"
+columns = 0
+rows = 0
+note = ""
+
+# Purp Mushroom -- 408x250, 26 frames
+#   the detector chose 6 x 5, the only grid that fits
+#   unsure because: the largest frame is 2.1x the median
+#   ../../generated/exported/1.20a/images/Enemies/Sprites/Hyperion%20Nebula/Purp%20Mushroom.png
+[[grid]]
+monster = "mushP"
+sheet = "sprite-2-38"
+columns = 0
+rows = 0
+note = ""
+
+# Healing Rune -- 156x84, 6 frames
+#   the detector chose 3 x 2, and 1x6, 2x3, 6x1 also fit
+#   unsure because: art runs off 0.50 cell edges per frame
+#   ../../generated/exported/1.20a/images/Enemies/Sprites/_other/Healing%20Rune.png
+[[grid]]
+monster = "rockG"
+sheet = "sprite-2-47"
+columns = 0
+rows = 0
+note = ""
+
+# Shielding Rune -- 156x84, 6 frames
+#   the detector chose 3 x 2, and 1x6, 2x3, 6x1 also fit
+#   unsure because: art runs off 0.50 cell edges per frame
+#   ../../generated/exported/1.20a/images/Enemies/Sprites/_other/Shielding%20Rune.png
+[[grid]]
+monster = "rockB"
+sheet = "sprite-2-48"
+columns = 0
+rows = 0
+note = ""
+
+# Skeleton Rune -- 156x84, 6 frames
+#   the detector chose 3 x 2, and 1x6, 2x3, 6x1 also fit
+#   unsure because: art runs off 0.50 cell edges per frame
+#   ../../generated/exported/1.20a/images/Enemies/Sprites/_other/Skeleton%20Rune.png
+[[grid]]
+monster = "rockS"
+sheet = "sprite-2-82"
+columns = 0
+rows = 0
+note = ""
+
+# Whallamus -- 660x250, 26 frames
+#   the detector chose 6 x 5, the only grid that fits
+#   unsure because: a frame is 2.20 times as wide as it is tall
+#   ../../generated/exported/1.20a/images/Enemies/Sprites/Companion/Whallamus.png
+[[grid]]
+monster = "w7e1"
+sheet = "sprite-2-204"
+columns = 0
+rows = 0
+note = ""
+
+# Poppy -- 672x630, 43 frames
+#   the detector chose 7 x 7, and 3x15 also fit
+#   unsure because: the largest frame is 2.0x the median
+#   ../../generated/exported/1.20a/images/Enemies/Sprites/Companion/Poppy.png
+[[grid]]
+monster = "poppy"
+sheet = "sprite-2-234"
+columns = 0
+rows = 0
+note = ""
+
+# Mafioso -- 564x264, 36 frames
+#   the detector chose 6 x 6, and 3x12, 12x3 also fit
+#   unsure because: a frame is 2.14 times as wide as it is tall
+#   ../../generated/exported/1.20a/images/Enemies/Sprites/Yum-Yum%20Desert/Mafioso.png
+[[grid]]
+monster = "coconut"
+sheet = "sprite-2-39"
+columns = 0
+rows = 0
+note = ""
+
+# Sand Giant -- 600x288, 35 frames
+#   the detector chose 6 x 6, and 3x12, 4x9 also fit
+#   unsure because: 3% of the frames are empty; a frame is 2.08 times as wide as it is tall
+#   ../../generated/exported/1.20a/images/Enemies/Sprites/Yum-Yum%20Desert/Sand%20Giant.png
+[[grid]]
+monster = "sandgiant"
+sheet = "sprite-2-43"
+columns = 0
+rows = 0
+note = ""
+
+# Pipsqueak -- 1008x876, 36 frames
+#   the detector chose 6 x 6, and 3x12, 9x4, 12x3, 18x2, 36x1 also fit
+#   unsure because: the largest frame is 1.9x the median
+#   ../../generated/exported/1.20a/images/Enemies/Sprites/Companion/Pipsqueak.png
+[[grid]]
+monster = "r0d"
+sheet = "sprite-2-248"
+columns = 0
+rows = 0
+note = ""
+
+# Sir Stache -- 360x220, 26 frames
+#   the detector chose 6 x 5, the only grid that fits
+#   unsure because: the largest frame is 1.9x the median
+#   ../../generated/exported/1.20a/images/Enemies/Sprites/Frostbite%20Tundra/Sir%20Stache.png
+[[grid]]
+monster = "stache"
+sheet = "sprite-2-77"
+columns = 0
+rows = 0
+note = ""
+
+# Purgatory Stalker -- 200x184, 19 frames
+#   the detector chose 5 x 4, the only grid that fits
+#   unsure because: the largest frame is 1.8x the median
+#   ../../generated/exported/1.20a/images/Enemies/Sprites/Smolderin%27%20Plateau/Purgatory%20Stalker.png
+[[grid]]
+monster = "w5b2"
+sheet = "sprite-2-143"
+columns = 0
+rows = 0
+note = ""
+
+# Soda Can -- 300x250, 28 frames
+#   the detector chose 6 x 5, the only grid that fits
+#   unsure because: the largest frame is 1.8x the median
+#   ../../generated/exported/1.20a/images/Enemies/Sprites/Hyperion%20Nebula/Soda%20Can.png
+[[grid]]
+monster = "w4b2"
+sheet = "sprite-2-107"
+columns = 0
+rows = 0
+note = ""
+
+# Slime -- 250x100, 19 frames
+#   the detector chose 5 x 4, the only grid that fits
+#   unsure because: a frame is 2.00 times as wide as it is tall
+#   ../../generated/exported/1.20a/images/Enemies/Sprites/Blunder%20Hills/Slime.png
+[[grid]]
+monster = "slimeG"
+sheet = "sprite-2-3"
+columns = 0
+rows = 0
+note = ""
+
+# Mamooth -- 480x200, 26 frames
+#   the detector chose 6 x 5, the only grid that fits
+#   unsure because: a frame is 2.00 times as wide as it is tall
+#   ../../generated/exported/1.20a/images/Enemies/Sprites/Frostbite%20Tundra/Mamooth.png
+[[grid]]
+monster = "mamoth"
+sheet = "sprite-2-74"
+columns = 0
+rows = 0
+note = ""
+
+# Quenchie -- 434x264, 40 frames
+#   the detector chose 7 x 6, the only grid that fits
+#   unsure because: the largest frame is 1.8x the median
+#   ../../generated/exported/1.20a/images/Enemies/Sprites/Frostbite%20Tundra/Quenchie.png
+[[grid]]
+monster = "glass"
+sheet = "sprite-2-76"
+columns = 0
+rows = 0
+note = ""
+
+# Mashed Potato -- 582x534, 31 frames
+#   the detector chose 6 x 6, the only grid that fits
+#   unsure because: the largest frame is 1.8x the median
+#   ../../generated/exported/1.20a/images/Enemies/Sprites/Yum-Yum%20Desert/Mashed%20Potato.png
+[[grid]]
+monster = "potato"
+sheet = "sprite-2-18"
+columns = 0
+rows = 0
+note = ""
+
+# Ice Ball -- 250x280, 20 frames
+#   the detector chose 5 x 4, and 1x20, 2x10, 10x2 also fit
+#   unsure because: a frame is 0.71 times as wide as it is tall; the largest frame is 1.7x the median
+#   ../../generated/exported/1.20a/images/Enemies/Sprites/_other/Ice%20Ball.png
+[[grid]]
+monster = "Iceball"
+sheet = "sprite-2-104"
+columns = 0
+rows = 0
+note = ""
+
+# Pincermin -- 300x410, 21 frames
+#   the detector chose 5 x 5, the only grid that fits
+#   unsure because: a frame is 0.73 times as wide as it is tall; the largest frame is 1.7x the median
+#   ../../generated/exported/1.20a/images/Enemies/Sprites/Yum-Yum%20Desert/Pincermin.png
+[[grid]]
+monster = "pincermin"
+sheet = "sprite-2-2"
+columns = 0
+rows = 0
+note = ""
+
+# Poisonic Frog -- 280x160, 21 frames
+#   the detector chose 5 x 5, the only grid that fits
+#   unsure because: the largest frame is 1.8x the median
+#   ../../generated/exported/1.20a/images/Enemies/Sprites/Companion/Poisonic%20Frog.png
+[[grid]]
+monster = "frogP"
+sheet = "sprite-2-89"
+columns = 0
+rows = 0
+note = ""
+
+# Cryosnake -- 350x180, 23 frames
+#   the detector chose 5 x 5, the only grid that fits
+#   unsure because: a frame is 1.94 times as wide as it is tall
+#   ../../generated/exported/1.20a/images/Enemies/Sprites/Frostbite%20Tundra/Cryosnake.png
+[[grid]]
+monster = "snakeB"
+sheet = "sprite-2-75"
+columns = 0
+rows = 0
+note = ""
+
+# Stiltmole -- 215x325, 22 frames
+#   the detector chose 5 x 5, the only grid that fits
+#   unsure because: a frame is 0.66 times as wide as it is tall
+#   ../../generated/exported/1.20a/images/Enemies/Sprites/Smolderin%27%20Plateau/Stiltmole.png
+[[grid]]
+monster = "w5a5"
+sheet = "sprite-2-140"
+columns = 0
+rows = 0
+note = ""
+
+# Crystal Capybara -- 215x325, 22 frames
+#   the detector chose 5 x 5, the only grid that fits
+#   unsure because: a frame is 0.66 times as wide as it is tall
+#   ../../generated/exported/1.20a/images/Enemies/Sprites/Companion/Crystal%20Capybara.png
+[[grid]]
+monster = "Crystal4"
+sheet = "sprite-2-141"
+columns = 0
+rows = 0
+note = ""
+
+# Dog -- 280x176, 15 frames
+#   the detector chose 4 x 4, the only grid that fits
+#   unsure because: the largest frame is 1.8x the median
+#   ../../generated/exported/1.20a/images/Enemies/Sprites/_other/Dog.png
+[[grid]]
+monster = "Pet9"
+sheet = "sprite-2-133"
+columns = 0
+rows = 0
+note = ""
+
+# Bloque -- 480x210, 26 frames
+#   the detector chose 6 x 5, and 4x7 also fit
+#   unsure because: a frame is 1.90 times as wide as it is tall
+#   ../../generated/exported/1.20a/images/Enemies/Sprites/Frostbite%20Tundra/Bloque.png
+[[grid]]
+monster = "bloque"
+sheet = "sprite-2-69"
+columns = 0
+rows = 0
+note = ""
+
+# Bop Box -- 420x396, 32 frames
+#   the detector chose 6 x 6, and 3x11 also fit
+#   unsure because: the largest frame is 1.7x the median
+#   ../../generated/exported/1.20a/images/Enemies/Sprites/Frostbite%20Tundra/Bop%20Box.png
+[[grid]]
+monster = "speaker"
+sheet = "sprite-2-71"
+columns = 0
+rows = 0
+note = ""
+
+# King Frog -- 685x288, 20 frames
+#   the detector chose 5 x 4, the only grid that fits
+#   unsure because: a frame is 1.90 times as wide as it is tall
+#   ../../generated/exported/1.20a/images/Enemies/Sprites/Companion/King%20Frog.png
+[[grid]]
+monster = "frogY"
+sheet = "sprite-2-92"
+columns = 0
+rows = 0
+note = ""
+
+# Sand Castle -- 384x170, 26 frames
+#   the detector chose 6 x 5, the only grid that fits
+#   unsure because: a frame is 1.88 times as wide as it is tall
+#   ../../generated/exported/1.20a/images/Enemies/Sprites/Yum-Yum%20Desert/Sand%20Castle.png
+[[grid]]
+monster = "sandcastle"
+sheet = "sprite-2-44"
+columns = 0
+rows = 0
+note = ""
+
+# Frog -- 280x120, 20 frames
+#   the detector chose 5 x 4, and 1x20, 2x10, 4x5, 10x2, 20x1 also fit
+#   unsure because: a frame is 1.87 times as wide as it is tall
+#   ../../generated/exported/1.20a/images/Enemies/Sprites/Blunder%20Hills/Frog.png
+[[grid]]
+monster = "frogG"
+sheet = "sprite-2-23"
+columns = 0
+rows = 0
+note = ""
+
+# Lampar -- 200x275, 24 frames
+#   the detector chose 5 x 5, the only grid that fits
+#   unsure because: a frame is 0.73 times as wide as it is tall
+#   ../../generated/exported/1.20a/images/Enemies/Sprites/Smolderin%27%20Plateau/Lampar.png
+[[grid]]
+monster = "w5b4"
+sheet = "sprite-2-145"
+columns = 0
+rows = 0
+note = ""
+
+# Snakenhotep -- 540x592, 17 frames
+#   the detector chose 5 x 4, the only grid that fits
+#   unsure because: a frame is 0.73 times as wide as it is tall
+#   ../../generated/exported/1.20a/images/Enemies/Sprites/_other/Snakenhotep.png
+[[grid]]
+monster = "snakeZ"
+sheet = "sprite-2-96"
+columns = 0
+rows = 0
+note = ""
+
+# Cactopunk -- 225x305, 22 frames
+#   the detector chose 5 x 5, the only grid that fits
+#   unsure because: a frame is 0.74 times as wide as it is tall
+#   ../../generated/exported/1.20a/images/Enemies/Sprites/_other/Cactopunk.png
+[[grid]]
+monster = "cactus"
+sheet = "sprite-2-94"
+columns = 0
+rows = 0
+note = ""
+
+# Baby Boa -- 350x190, 21 frames
+#   the detector chose 5 x 5, the only grid that fits
+#   unsure because: a frame is 1.84 times as wide as it is tall
+#   ../../generated/exported/1.20a/images/Enemies/Sprites/Blunder%20Hills/Baby%20Boa.png
+[[grid]]
+monster = "snakeG"
+sheet = "sprite-2-20"
+columns = 0
+rows = 0
+note = ""
+
+# Santa Snake -- 350x190, 21 frames
+#   the detector chose 5 x 5, the only grid that fits
+#   unsure because: a frame is 1.84 times as wide as it is tall
+#   ../../generated/exported/1.20a/images/Enemies/Sprites/Companion/Santa%20Snake.png
+[[grid]]
+monster = "snakeR"
+sheet = "sprite-2-206"
+columns = 0
+rows = 0
+note = ""
+
+# Shell Snake -- 350x190, 22 frames
+#   the detector chose 5 x 5, the only grid that fits
+#   unsure because: a frame is 1.84 times as wide as it is tall
+#   ../../generated/exported/1.20a/images/Enemies/Sprites/Companion/Shell%20Snake.png
+[[grid]]
+monster = "snakeY"
+sheet = "sprite-2-86"
+columns = 0
+rows = 0
+note = ""
+
+# Bored Bean -- 460x250, 25 frames
+#   the detector chose 5 x 5, and 1x25 also fit
+#   unsure because: a frame is 1.84 times as wide as it is tall
+#   ../../generated/exported/1.20a/images/Enemies/Sprites/Blunder%20Hills/Bored%20Bean.png
+[[grid]]
+monster = "beanG"
+sheet = "sprite-2-28"
+columns = 0
+rows = 0
+note = ""
+
+# RIP Tide -- 924x528, 38 frames
+#   the detector chose 7 x 6, the only grid that fits
+#   unsure because: art runs off 0.29 cell edges per frame
+#   ../../generated/exported/1.20a/images/Enemies/Sprites/Companion/RIP%20Tide.png
+[[grid]]
+monster = "w7d1"
+sheet = "sprite-2-186"
+columns = 0
+rows = 0
+note = ""
+
+# Wickerlight Spirit -- 300x330, 30 frames
+#   the detector chose 6 x 5, and 1x30, 2x15, 3x10, 5x6, 10x3, 15x2, 30x1 also fit
+#   unsure because: a frame is 0.76 times as wide as it is tall
+#   ../../generated/exported/1.20a/images/Enemies/Sprites/Companion/Wickerlight%20Spirit.png
+[[grid]]
+monster = "w6b2b"
+sheet = "sprite-2-235"
+columns = 0
+rows = 0
+note = ""
+
+# Ghost (sprite-2-63) -- 350x260, 25 frames
+#   the detector chose 5 x 5, and 2x13, 25x1 also fit
+#   unsure because: 4% of the frames are empty
+#   ../../generated/exported/1.20a/images/Enemies/Sprites/_other/Ghost%20%28sprite-2-63%29.png
+[[grid]]
+monster = "ghost"
+sheet = "sprite-2-63"
+columns = 0
+rows = 0
+note = ""
+
+# Nutto -- 400x220, 21 frames
+#   the detector chose 5 x 5, and 2x11 also fit
+#   unsure because: a frame is 1.82 times as wide as it is tall
+#   ../../generated/exported/1.20a/images/Enemies/Sprites/Blunder%20Hills/Nutto.png
+[[grid]]
+monster = "acorn"
+sheet = "sprite-2-24"
+columns = 0
+rows = 0
+note = ""
+
+# Crescent Spud -- 582x534, 31 frames
+#   the detector chose 6 x 6, the only grid that fits
+#   unsure because: the largest frame is 1.7x the median
+#   ../../generated/exported/1.20a/images/Enemies/Sprites/Companion/Crescent%20Spud.png
+[[grid]]
+monster = "potatoB"
+sheet = "sprite-2-100"
+columns = 0
+rows = 0
+note = ""
+
+# Pufferblob -- 360x360, 32 frames
+#   the detector chose 6 x 6, and 4x8, 8x4 also fit
+#   unsure because: 3% of the frames are empty
+#   ../../generated/exported/1.20a/images/Enemies/Sprites/Shimmerfin%20Deep/Pufferblob.png
+[[grid]]
+monster = "w7a8"
+sheet = "sprite-2-193"
+columns = 0
+rows = 0
+note = ""
+
+# Balloonfish -- 564x624, 32 frames
+#   the detector chose 6 x 6, and 2x16, 4x8 also fit
+#   unsure because: 3% of the frames are empty
+#   ../../generated/exported/1.20a/images/Enemies/Sprites/Shimmerfin%20Deep/Balloonfish.png
+[[grid]]
+monster = "w7a5"
+sheet = "sprite-2-233"
+columns = 0
+rows = 0
+note = ""
+
+# Shellslug -- 540x250, 30 frames
+#   the detector chose 6 x 5, and 3x10, 15x2, 30x1 also fit
+#   unsure because: a frame is 1.80 times as wide as it is tall
+#   ../../generated/exported/1.20a/images/Enemies/Sprites/Shimmerfin%20Deep/Shellslug.png
+[[grid]]
+monster = "w7a4"
+sheet = "sprite-2-200"
+columns = 0
+rows = 0
+note = ""
+
+# Domeo Magmus -- 400x340, 15 frames
+#   the detector chose 4 x 4, the only grid that fits
+#   unsure because: art runs off 0.27 cell edges per frame
+#   ../../generated/exported/1.20a/images/Enemies/Sprites/Miniboss/Domeo%20Magmus.png
+[[grid]]
+monster = "mini5a"
+sheet = "sprite-2-173"
+columns = 0
+rows = 0
+note = ""
+
+# Demented Spiritlord -- 400x332, 15 frames
+#   the detector chose 4 x 4, the only grid that fits
+#   unsure because: art runs off 0.27 cell edges per frame
+#   ../../generated/exported/1.20a/images/Enemies/Sprites/Miniboss/Demented%20Spiritlord.png
+[[grid]]
+monster = "mini6a"
+sheet = "sprite-2-174"
+columns = 0
+rows = 0
+note = ""
+
+# Stilted Seeker -- 784x432, 37 frames
+#   the detector chose 7 x 6, the only grid that fits
+#   unsure because: the largest frame is 1.6x the median
+#   ../../generated/exported/1.20a/images/Enemies/Sprites/Hyperion%20Nebula/Stilted%20Seeker.png
+[[grid]]
+monster = "w4c4"
+sheet = "sprite-2-117"
+columns = 0
+rows = 0
+note = ""
+
+# Demon Hound -- 651x450, 37 frames
+#   the detector chose 7 x 6, the only grid that fits
+#   unsure because: the largest frame is 1.6x the median
+#   ../../generated/exported/1.20a/images/Enemies/Sprites/Companion/Demon%20Hound.png
+[[grid]]
+monster = "caveA"
+sheet = "sprite-2-177"
+columns = 0
+rows = 0
+note = ""
+
+# Bin Goosey -- 480x600, 34 frames
+#   the detector chose 6 x 6, the only grid that fits
+#   unsure because: a frame is 0.80 times as wide as it is tall
+#   ../../generated/exported/1.20a/images/Enemies/Sprites/Companion/Bin%20Goosey.png
+[[grid]]
+monster = "fm_goose"
+sheet = "sprite-2-243"
+columns = 0
+rows = 0
+note = ""
+
+# Squirrel -- 320x180, 21 frames
+#   the detector chose 5 x 5, and 4x6 also fit
+#   unsure because: a frame is 1.78 times as wide as it is tall
+#   ../../generated/exported/1.20a/images/Enemies/Sprites/Companion/Squirrel.png
+[[grid]]
+monster = "Pet0"
+sheet = "sprite-2-118"
+columns = 0
+rows = 0
+note = ""
+
+# Whale -- 400x180, 20 frames
+#   the detector chose 5 x 4, and 1x20, 2x10, 4x5, 10x2, 20x1 also fit
+#   unsure because: a frame is 1.78 times as wide as it is tall
+#   ../../generated/exported/1.20a/images/Enemies/Sprites/Companion/Whale.png
+[[grid]]
+monster = "Pet4"
+sheet = "sprite-2-122"
+columns = 0
+rows = 0
+note = ""
+
+# Litterfish -- 560x270, 40 frames
+#   the detector chose 7 x 6, and 4x10, 8x5, 20x2, 40x1 also fit
+#   unsure because: a frame is 1.78 times as wide as it is tall
+#   ../../generated/exported/1.20a/images/Enemies/Sprites/Shimmerfin%20Deep/Litterfish.png
+[[grid]]
+monster = "w7a7"
+sheet = "sprite-2-198"
+columns = 0
+rows = 0
+note = ""
+
+# Thermister -- 408x408, 36 frames
+#   the detector chose 6 x 6, and 3x12, 12x3 also fit
+#   unsure because: the largest frame is 1.6x the median
+#   ../../generated/exported/1.20a/images/Enemies/Sprites/Frostbite%20Tundra/Thermister.png
+[[grid]]
+monster = "thermostat"
+sheet = "sprite-2-32"
+columns = 0
+rows = 0
+note = ""
+
+# Ice Guard -- 288x320, 16 frames
+#   the detector chose 4 x 4, and 1x16, 2x8, 8x2, 16x1 also fit
+#   unsure because: art runs off 0.25 cell edges per frame
+#   ../../generated/exported/1.20a/images/Enemies/Sprites/_other/Ice%20Guard.png
+[[grid]]
+monster = "iceknight"
+sheet = "sprite-2-106"
+columns = 0
+rows = 0
+note = ""
+
+# Mutated Mush -- 484x312, 16 frames
+#   the detector chose 4 x 4, and 2x8 also fit
+#   unsure because: art runs off 0.25 cell edges per frame
+#   ../../generated/exported/1.20a/images/Enemies/Sprites/Miniboss/Mutated%20Mush.png
+[[grid]]
+monster = "mini4a"
+sheet = "sprite-2-130"
+columns = 0
+rows = 0
+note = ""
+
+# Abacus Frog -- 636x300, 27 frames
+#   the detector chose 6 x 5, the only grid that fits
+#   unsure because: a frame is 1.77 times as wide as it is tall
+#   ../../generated/exported/1.20a/images/Enemies/Sprites/Companion/Abacus%20Frog.png
+[[grid]]
+monster = "fm_frog"
+sheet = "sprite-2-241"
+columns = 0
+rows = 0
+note = ""
+
+# Tremor Wurm -- 440x200, 18 frames
+#   the detector chose 5 x 4, the only grid that fits
+#   unsure because: a frame is 1.76 times as wide as it is tall
+#   ../../generated/exported/1.20a/images/Enemies/Sprites/Smolderin%27%20Plateau/Tremor%20Wurm.png
+[[grid]]
+monster = "w5c2"
+sheet = "sprite-2-149"
+columns = 0
+rows = 0
+note = ""
