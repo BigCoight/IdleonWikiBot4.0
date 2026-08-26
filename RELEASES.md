@@ -43,6 +43,23 @@ release that made the move says so in its own entry.
 
 ---
 
+## 4.6.3 — 2026-08-26
+
+- A sprite sheet is tied to its monster by position -- the kth animation in the
+  game's resource table belongs to the kth sheet that ships -- and the scan that
+  reads those animations used to skip a record it could not parse and keep
+  counting. It cannot: a skipped record moves every later sheet along by one. On
+  1.20a that put **58 of the 219 named sheets under another monster's name**,
+  from `sprite-2-180` to the end. `sprite-2-239` is the Gold Champion Troll and
+  was filed, animated and shipped as Armadillo.
+- The scan now stops where it loses count, so a sheet past that point keeps its
+  internal name instead of taking somebody else's. 1.20a names 161 sheets rather
+  than 219, and **every one of them now admits a grid** -- the 21 sheets no grid
+  could be found for are gone, and they were all in the region the names had
+  slipped.
+- The grid report separates the two kinds of missing. A sheet nobody has counted
+  is a worklist; a sheet nobody can name is not, because no override will help.
+
 ## 4.6.2 — 2026-08-26
 
 - `docs/sprite-grids.md` names the monster. Every table read `sprite-2-183.png`,
