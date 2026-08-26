@@ -1,0 +1,16 @@
+"""The bonus each card id grants."""
+
+from __future__ import annotations
+
+from idleonwikibot.repos.bonusmap.base import BonusMapRepo
+
+
+class CardBonusRepo(BonusMapRepo):
+    """`IDforCardBonus`, keyed by the id a card's row points at.
+
+    `CardRepo` carries a card's bonus id; this is what that id means. The two are
+    deliberately not joined here -- a card's displayed bonus also needs its star
+    level, which lives on the card, so the join belongs where both are in hand.
+    """
+
+    sections = ("IDforCardBonus",)
