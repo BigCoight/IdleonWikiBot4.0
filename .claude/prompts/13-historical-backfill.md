@@ -91,7 +91,7 @@ BRIEF: .claude/tasks/13-historical-backfill.md
    - git switch main && git merge --no-ff task-13-<short-slug>
      If main moved while you worked, merge it into your branch first and re-run
      step 5 before merging back.
-   - python -m cli release
+   - python -m idleonwikibot release
      Not there yet? Task 16 has not landed. Say so, leave the fragment, stop --
      never assign a number by hand.
    - Never push. Never merge a red branch: leave the work on the branch, say so,

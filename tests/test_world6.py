@@ -10,14 +10,14 @@ from typing import Any
 
 import pytest
 
-from repos.base import Repository
-from repos.version import Version
-from repos.world6.jade_upgrade_repo import JadeUpgradeRepo
-from repos.world6.market_info_repo import MarketInfoRepo
-from repos.world6.ninja_upgrade_repo import NinjaUpgradeRepo
-from repos.world6.seed_info_repo import SeedInfoRepo
-from repos.world6.summon_unit_repo import SummonUnitRepo
-from repos.world6.summon_upgrade_repo import SummonUpgradeRepo
+from idleonwikibot.repos.base import Repository
+from idleonwikibot.repos.version import Version
+from idleonwikibot.repos.world6.jade_upgrade_repo import JadeUpgradeRepo
+from idleonwikibot.repos.world6.market_info_repo import MarketInfoRepo
+from idleonwikibot.repos.world6.ninja_upgrade_repo import NinjaUpgradeRepo
+from idleonwikibot.repos.world6.seed_info_repo import SeedInfoRepo
+from idleonwikibot.repos.world6.summon_unit_repo import SummonUnitRepo
+from idleonwikibot.repos.world6.summon_upgrade_repo import SummonUpgradeRepo
 
 
 @pytest.fixture

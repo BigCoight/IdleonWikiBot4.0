@@ -25,7 +25,7 @@ code, **no new dependency** — all still holds. `jinja2` is already in the tree
 `http.server` is stdlib.
 
 ```bash
-python -m cli app [--port 8000] [--no-browser]
+python -m idleonwikibot app [--port 8000] [--no-browser]
 ```
 
 ## The constraint that shapes everything
@@ -161,7 +161,7 @@ removes most of the reason to want the button.
 
 ## Acceptance
 
-- [x] `python -m cli app` serves all three views against the existing archive.
+- [x] `python -m idleonwikibot app` serves all three views against the existing archive.
       Verified live against the real archive (5 captures, 1.19 installed):
       index, changelog (1.18→1.19: 278 changed rules, 5/61 repos changed,
       matching the CLI's own numbers), rule browser (997 rules), data browser

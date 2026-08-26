@@ -14,7 +14,7 @@
 #
 # Regenerate the question list with:
 #
-#   python -m tools.questions
+#   python -m idleonwikibot.tools.questions
 #
 # Edit freely -- the generator only reads this file, it never writes to it.
 

@@ -4,11 +4,11 @@ from __future__ import annotations
 
 import pytest
 
-from app import crossref
-from logic.annotate import Resolver
-from logic.rules import RuleRecord
-from models.base import Model
-from repos.base import Repository
+from idleonwikibot.app import crossref
+from idleonwikibot.logic.annotate import Resolver
+from idleonwikibot.logic.rules import RuleRecord
+from idleonwikibot.models.base import Model
+from idleonwikibot.repos.base import Repository
 
 
 class FakeRepo(Repository[Model]):

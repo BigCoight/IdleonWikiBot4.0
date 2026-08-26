@@ -7,12 +7,12 @@ from pathlib import Path
 
 import pytest
 
-from extract.errors import SectionNotFound
-from models.base import Model, column
-from models.types import Count, DisplayText
-from repos.base import DependencyCycle, Loader, Repository
-from repos.overrides import is_placeholder
-from repos.version import Version
+from idleonwikibot.extract.errors import SectionNotFound
+from idleonwikibot.models.base import Model, column
+from idleonwikibot.models.types import Count, DisplayText
+from idleonwikibot.repos.base import DependencyCycle, Loader, Repository
+from idleonwikibot.repos.overrides import is_placeholder
+from idleonwikibot.repos.version import Version
 
 
 class Upgrade(Model):

@@ -21,12 +21,12 @@ claims (decision 79). **Six** versions are captured in the archive -- 1.20 was t
 **1.20's `N.js` and `default.pak` are archived**, every capture from here keeps
 its inputs with no flag, and the 16,646 image blobs now open -- they are gzip
 streams in the frozen `archive/blobs/` and real PNGs in `cache/blobs/`.
-`python -m cli images --version 1.20` writes 17,440 named PNGs in 26 seconds, and
-`python -m cli release` assigns version numbers from `changes/`. The other five
+`python -m idleonwikibot images --version 1.20` writes 17,440 named PNGs in 26 seconds, and
+`python -m idleonwikibot release` assigns version numbers from `changes/`. The other five
 captures have no bundle and can never be re-derived.
 
 The "4,683 rows" this line used to carry does not reconcile with anything the
-export prints: `python -m cli export --version 1.19` now reports **27,471 rows
+export prints: `python -m idleonwikibot export --version 1.19` now reports **27,471 rows
 across the 68 repositories**, 17,936 of which are `AssetRepo` and 2,441
 `SpecificItemRepo`. The old figure predates several repositories and its
 definition is not recorded, so it is dropped rather than adjusted -- guessing
@@ -43,7 +43,7 @@ which subset it meant would be inventing a number.
 worked, but three of their four inputs were gitignored, and Steam overwrites the
 game bundle in place. Old builds cannot be re-fetched, so every patch that landed
 before the archive existed permanently destroyed the ability to compare against
-it. Task 01 went first, ahead of the refactor, and is **done**: `python -m cli
+it. Task 01 went first, ahead of the refactor, and is **done**: `python -m idleonwikibot
 update --label <n>` now reads the installed build, runs the pipeline, files the
 capture, and prints what changed since the last one.
 
@@ -83,7 +83,7 @@ is now done.
 
 Built `app/` (a stdlib `http.server` app: `build_status.py`, `crossref.py`,
 `views.py`, `server.py`) and `templates/app/` (jinja2), wired in as
-`python -m cli app`. Verified live against the real archive and the installed
+`python -m idleonwikibot app`. Verified live against the real archive and the installed
 1.19 build in a browser -- changelog (1.18→1.19 matches the CLI's own 278
 changed rules, 5/61 repositories), rule browser (997 rules, residue filter
 narrows correctly), data browser (61 repositories, 24,261 rows, the new
@@ -662,7 +662,7 @@ BRIEF: .claude/tasks/<NN>-<slug>.md
    - git switch main && git merge --no-ff task-<NN>-<short-slug>
      If main moved while you worked, merge it into your branch first and re-run
      step 5 before merging back.
-   - python -m cli release
+   - python -m idleonwikibot release
      Not there yet? Task 16 has not landed. Say so, leave the fragment, stop --
      never assign a number by hand.
    - Never push. Never merge a red branch: leave the work on the branch, say so,

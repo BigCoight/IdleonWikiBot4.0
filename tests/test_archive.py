@@ -8,12 +8,12 @@ from pathlib import Path
 
 import pytest
 
-import cli
-from store.archive import Archive, LabelConflict, MissingArtefact
-from store.blobs import BlobMismatch, BlobStore
-from store.capture import CaptureError, capture
-from store.entry import Artefact, VersionEntry
-from store.report import build_changelog
+from idleonwikibot import cli
+from idleonwikibot.store.archive import Archive, LabelConflict, MissingArtefact
+from idleonwikibot.store.blobs import BlobMismatch, BlobStore
+from idleonwikibot.store.capture import CaptureError, capture
+from idleonwikibot.store.entry import Artefact, VersionEntry
+from idleonwikibot.store.report import build_changelog
 
 # ----------------------------------------------------------------------
 # fixtures: the smallest live tree a capture can read
@@ -202,7 +202,7 @@ def test_the_last_two_are_by_capture_order_not_by_label(tmp_path: Path) -> None:
 def test_a_missing_artefact_names_the_command_that_writes_it(tmp_path: Path) -> None:
     extract(tmp_path / "sections", "1.18")
     archive = take(tmp_path, "1.18")
-    with pytest.raises(MissingArtefact, match="cli logic --version 1.18"):
+    with pytest.raises(MissingArtefact, match="idleonwikibot logic --version 1.18"):
         archive.by_label("1.18").read(Artefact.RULES)
 
 
@@ -225,7 +225,7 @@ def test_a_comparison_that_cannot_be_made_does_not_report_no_changes(
 
     assets = next(c for c in changelog.comparisons if c.artefact is Artefact.ASSETS)
     assert not assets.made
-    assert "cli extract --version 1.18" in assets.body
+    assert "idleonwikibot extract --version 1.18" in assets.body
     assert "no change" not in assets.body.lower()
     assert assets in changelog.incomplete
     # Only sections were captured for either version, so only that one ran.

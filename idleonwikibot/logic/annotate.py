@@ -1,0 +1,207 @@
+"""Say what the bare numbers in a formula refer to.
+
+``Talent(1, 26)`` tells a reader nothing. ``Talent(1, 26 = CMON_OUT_CRYSTALS)``
+tells them the formula is about crystal spawning. The numbers index into data the
+extractor already has, so the lookup is just a matter of knowing which section --
+which is what ``overrides/logic_ids.toml`` records.
+"""
+
+from __future__ import annotations
+
+import re
+from dataclasses import dataclass
+from typing import Any
+
+from idleonwikibot.repos.overrides import load
+from idleonwikibot.repos.version import Version
+
+#: Long enough to identify what a number refers to, short enough that the
+#: formula around it stays readable. Some of these descriptions are sentences.
+NAME_LIMIT = 42
+
+
+def _tidy(text: str) -> str | None:
+    """A name fit to sit inside a formula."""
+    name = text.replace("_", " ").strip()
+    if not name:
+        return None
+    if len(name) > NAME_LIMIT:
+        name = name[: NAME_LIMIT - 1].rstrip() + "…"
+    return name
+
+
+@dataclass(frozen=True)
+class Resolver:
+    """How to turn one call argument into a name."""
+
+    call: str
+    arg: int
+    section: str
+    kind: str
+    column: int = 0
+    #: A second table to look the found value up in, when the value is itself a
+    #: key rather than a name. A companion's row gives `Pet2`; the monster table
+    #: turns that into `Wild Boar`.
+    names_from: str = ""
+    #: Which field of that second table's entry holds the name.
+    names_field: str = "Name"
+
+
+def resolvers() -> dict[str, Resolver]:
+    """Every declared resolver, keyed by call name."""
+    found = {}
+    for entry in load("logic_ids").get("resolver", []):
+        resolver = Resolver(
+            call=entry["call"],
+            arg=int(entry["arg"]),
+            section=entry["section"],
+            kind=entry["kind"],
+            column=int(entry.get("column", 0)),
+            names_from=str(entry.get("names_from", "")),
+            names_field=str(entry.get("names_field", "Name")),
+        )
+        found[resolver.call] = resolver
+    return found
+
+
+class Annotator:
+    """Adds names to the numeric arguments of known calls.
+
+    Args:
+        version: Supplies the sections the names are looked up in.
+        rename: The same rename map the rewriter used, so a call renamed there
+            can still be matched here.
+    """
+
+    def __init__(self, version: Version, rename: dict[str, str] | None = None) -> None:
+        self.version = version
+        self._resolvers = resolvers()
+        # A resolver is declared against the game's own name; if the rewriter
+        # renamed it for readability, accept the new name too.
+        for original, shown in (rename or {}).items():
+            if original in self._resolvers:
+                self._resolvers[shown] = self._resolvers[original]
+        self._cache: dict[str, Any] = {}
+        self._indexes: dict[tuple[str, int], str] | None = None
+        self.unresolved: set[str] = set()
+
+    def _section(self, name: str) -> Any:
+        if name not in self._cache:
+            try:
+                self._cache[name] = self.version.section(name)
+            except Exception:  # noqa: BLE001 - a missing section is not fatal here
+                self._cache[name] = None
+        return self._cache[name]
+
+    def name_for(self, call: str, arg_index: int, value: str) -> str | None:
+        """The name an argument refers to, if it can be worked out."""
+        resolver = self._resolvers.get(call)
+        if resolver is None or resolver.arg != arg_index:
+            return None
+        # Some of these ids are written as strings -- `EtcBonus("96")` -- and the
+        # quotes are the compiler's, not part of the id.
+        value = value.strip().strip('"')
+        if not re.fullmatch(r"-?\d+", value):
+            return None
+
+        data = self._section(resolver.section)
+        if data is None:
+            self.unresolved.add(resolver.section)
+            return None
+
+        index = int(value)
+        try:
+            if resolver.kind == "list":
+                entry = data[index]
+            elif resolver.kind == "rows":
+                entry = data[index][resolver.column]
+            elif resolver.kind == "dict":
+                entry = data[str(index)]
+            else:
+                return None
+        except (IndexError, KeyError, TypeError):
+            return None
+        if not isinstance(entry, str):
+            return None
+        if resolver.names_from:
+            entry = self._second_hop(resolver, entry)
+        return _tidy(entry)
+
+    def _second_hop(self, resolver: Resolver, key: str) -> str:
+        """Turn a key found in one table into a name from another.
+
+        Falls back to the key when the second table has no entry for it -- four
+        of the companions are not monsters, and `shovel` is a better answer than
+        nothing.
+        """
+        table = self._section(resolver.names_from)
+        if not isinstance(table, dict):
+            return key
+        entry = table.get(key)
+        if isinstance(entry, dict):
+            found = entry.get(resolver.names_field)
+            if isinstance(found, str) and found.strip():
+                return found
+        return key
+
+    def section_indexes(self) -> dict[tuple[str, int], str]:
+        """What each entry of a ragged section holds, from overrides.
+
+        Built by ``tools.index_atlas`` from where the game itself reads them, and
+        editable by hand. Feeding it back in here is what closes the loop: the
+        atlas learns names from the logic, and the logic then reads better.
+        """
+        if self._indexes is None:
+            try:
+                entries = load("section_indexes").get("entry", [])
+            except FileNotFoundError:
+                entries = []
+            self._indexes = {
+                (str(e["section"]), int(e["index"])): str(e["name"]) for e in entries
+            }
+        return self._indexes
+
+    def annotate_indexes(self, text: str) -> str:
+        """Rewrite ``HolesInfo[42]`` as ``HolesInfo[42 = BellCosts]``.
+
+        Only for reads of shipped tables. A ``save.`` read is a slot in the
+        player's save file, and two of those share a name with a table --
+        ``save.Research[12]`` is the player's research levels, nothing to do with
+        entry 12 of the ``Research`` table -- so naming it from the table would
+        put a confidently wrong label on it.
+        """
+        known = self.section_indexes()
+
+        def replace(match: re.Match[str]) -> str:
+            section, index = match.group(1), int(match.group(2))
+            name = known.get((section, index))
+            if name is None or name == section:
+                return match.group(0)
+            return f"{section}[{index} = {name}]"
+
+        return re.sub(r"(?<!save\.)\b(\w+)\[(\d+)\]", replace, text)
+
+    def annotate(self, text: str) -> str:
+        """Rewrite ``Talent(1, 26)`` as ``Talent(1, 26 = Cmon Out Crystals)``."""
+        pattern = re.compile(r"\b([A-Za-z_][\w]*)\(([^()]*)\)")
+
+        def replace(match: re.Match[str]) -> str:
+            call, raw = match.group(1), match.group(2)
+            if call not in self._resolvers or not raw.strip():
+                return match.group(0)
+            args = [a.strip() for a in raw.split(",")]
+            index = self._resolvers[call].arg
+            if index >= len(args):
+                return match.group(0)
+            name = self.name_for(call, index, args[index])
+            if name is None:
+                return match.group(0)
+            args[index] = f"{args[index]} = {name}"
+            return f"{call}({', '.join(args)})"
+
+        # Innermost-first, so nested calls are handled too.
+        previous = None
+        while previous != text:
+            previous = text
+            text = pattern.sub(replace, text)
+        return self.annotate_indexes(text)

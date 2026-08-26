@@ -13,8 +13,8 @@ from pathlib import Path
 
 import pytest
 
-from cli import COMMAND_MODULES, build_parser
-from cli.common import EXPORTED_ROOT, SECTIONS_ROOT
+from idleonwikibot.cli import COMMAND_MODULES, build_parser
+from idleonwikibot.paths import EXPORTED_ROOT, SECTIONS_ROOT
 
 #: Every command, in the order `--help` lists them. The order is a decision --
 #: pipeline, then comparisons, then patch day -- not an alphabetisation, so it is

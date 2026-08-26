@@ -10,7 +10,7 @@ from __future__ import annotations
 
 import pytest
 
-from logic.residue import residue, residue_of
+from idleonwikibot.logic.residue import residue, residue_of
 
 
 class TestResidueFlags:
@@ -50,8 +50,8 @@ def rules() -> dict[str, str]:
 
     Pinning it properly needs an archived bundle to decipher instead -- Task 16.
     """
-    from logic.report import Decipherer
-    from logic.rules import rules_of
+    from idleonwikibot.logic.report import Decipherer
+    from idleonwikibot.logic.rules import rules_of
 
     try:
         return rules_of(Decipherer("1.19"))

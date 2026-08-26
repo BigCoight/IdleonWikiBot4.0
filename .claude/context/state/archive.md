@@ -142,7 +142,7 @@ which no longer matters, because it is a cache.
 
 ### The image export
 
-`python -m cli images --version 1.20`, from the archived pak, **26 seconds**:
+`python -m idleonwikibot images --version 1.20`, from the archived pak, **26 seconds**:
 **17,440 written, 17,440 on disk, 0 skipped**, 1,575 disambiguated, 43.9 MB.
 500 randomly sampled files decode their IHDR.
 

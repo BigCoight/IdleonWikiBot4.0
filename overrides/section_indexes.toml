@@ -4,7 +4,7 @@
 # inside a dispatching function is strong evidence, the enclosing function
 # alone is weaker. Regenerate with:
 #
-#   python -m tools.index_atlas --source <3.0 tree> --version <n>
+#   python -m idleonwikibot.tools.index_atlas --source <3.0 tree> --version <n>
 #
 # Edit freely -- a name you work out by hand is better than one inferred,
 # and the generator will not overwrite this file without being asked.

@@ -1,5 +1,10 @@
 # Architecture patterns
 
+**Every package named here lives under `idleonwikibot/`** (decision 102), and is
+written without that prefix throughout -- `extract/`, `repos/`, `logic/`. The
+paths written in full are `generated/` and `archive/`, which are siblings of the
+code rather than part of it.
+
 ## The pipeline
 
 Four stages, each of which writes files the next stage reads. Nothing downstream
@@ -7,10 +12,10 @@ ever sees JavaScript.
 
 ```
  Steam install
-   app.asar ──> N.js  ──[extract]──> sections/<version>/*.json
-            └─> default.pak                    │
-                                               ├──[repos]──> exported/<version>/{repo,list,ts}/
-                                               └──[logic]──> exported/<version>/logic/
+   app.asar ──> N.js  ──[extract]──> generated/sections/<v>/*.json
+            └─> default.pak                        │
+                                                   ├──[repos]──> generated/exported/<v>/{repo,list,ts}/
+                                                   └──[logic]──> generated/exported/<v>/logic/
 ```
 
 **Stage boundaries are the important thing.** A repository must never reach for the
@@ -24,7 +29,7 @@ the game's data functions use. Discovers sections rather than being told about
 them, which is why a new section shows up in the patch report instead of being
 silently missed.
 
-What comes out, all written as `sections/<version>/`:
+What comes out, all written as `generated/sections/<version>/`:
 
 | File | Source | What it is |
 | --- | --- | --- |
@@ -101,8 +106,8 @@ Four diffs, gathered into one package (Task 03, done 2026-08-25).
 | --- | --- | --- |
 | sections | `diff/sections.py` | `_manifest.json` |
 | assets | `diff/assets.py` | `_assets.json` |
-| logic | `diff/logic.py` | `exported/<v>/logic/_rules.json`, via `logic/rules.py` |
-| data | `diff/data.py` | `exported/<v>/repo/**.json` |
+| logic | `diff/logic.py` | `generated/exported/<v>/logic/_rules.json`, via `logic/rules.py` |
+| data | `diff/data.py` | `generated/exported/<v>/repo/**.json` |
 
 All four share a shape, now stated as `diff.Comparison`: `old_version`,
 `new_version`, a `needs_attention` property, and a `render(self) -> str`. Each

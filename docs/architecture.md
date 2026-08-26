@@ -24,14 +24,20 @@ The job is to get that out, turn it into typed models, and publish it.
 ## Pipeline
 
 ```
-N.js  ──▶  extract/  ──▶  sections/<version>/*.json  ──▶  repos/  ──▶  export/
-                                                                       ├─ JSON
-                                                                       ├─ TypeScript
-                                                                       └─ wikitext
-                                              compare/ ──▶ changelog ──▶ upload/
+N.js  ──▶  extract/  ──▶  generated/sections/<v>/*.json  ──▶  repos/  ──▶  export/
+                                                                          ├─ JSON
+                                                                          ├─ TypeScript
+                                                                          └─ wikitext
+                                                 diff/ ──▶ changelog ──▶ upload/
 ```
 
-The important boundary is `sections/`. **Nothing downstream of it ever sees
+Every package named here lives under `idleonwikibot/`, and is written without
+that prefix throughout this document -- the stages are what matter, not the
+directory they sit in. The one path written in full is `generated/`, because it
+is a sibling of the code rather than part of it, and because it is deletable
+where the code is not.
+
+The important boundary is `generated/sections/`. **Nothing downstream of it ever sees
 JavaScript.** Repositories read plain JSON, which means they can be tested against a
 small fixture instead of a 36 MB bundle, and a parsing bug is separable from a
 modelling bug.
@@ -160,7 +166,7 @@ The evaluator handles both, and `tests/test_evaluate.py::TestBundleFormats` pins
 that they produce identical data. Expect more shapes over time; that test class is
 where they go.
 
-**`runner.py`** ties it together and writes `sections/<version>/`, plus
+**`runner.py`** ties it together and writes `generated/sections/<version>/`, plus
 `_manifest.json` recording every candidate and its outcome.
 
 ### The `new l()` map, and why reference semantics matter
@@ -230,7 +236,7 @@ the rest of stage one applies to it:
 `extract/manifest.py` unserialises that subset properly rather than pattern-matching
 it, for the usual reason: a field read as `None` shifts every following field of the
 record by one, and the result would still look like a list of assets. The output is
-written as `sections/<version>/_assets.json`, which puts it in the extraction report
+written as `generated/sections/<version>/_assets.json`, which puts it in the extraction report
 and the patch-day diff alongside everything else.
 
 Naming the assets is the harder half, and lives in `repos/misc/asset_repo.py`. Two
@@ -245,7 +251,7 @@ Everything else is listed with `namedBy: "Unnamed"` and no display name. There i
 real temptation to close that gap by matching family sizes against table sizes --
 127 of the 347 families match some repository exactly -- but `MineH` matching
 `StatueRepo` at 32 apiece means nothing, and a wrong name is indistinguishable from
-a right one once it reaches the wiki. `python -m tools.asset_families` writes
+a right one once it reaches the wiki. `python -m idleonwikibot.tools.asset_families` writes
 `docs/asset-families.md`, which ranks the unbound families by evidence and prints a
 paste-ready binding for the few where the game reads the repository's own section
 right where it builds the filename *and* the family is the right size to be that

@@ -21,12 +21,43 @@ string-slicing helpers that stood in for a parser.
 | 6. Recipes, items, enemies | not started |
 | 7. Upload package and docs | not started |
 
+## Where things live
+
+```
+idleonwikibot/    the code -- one package, so `python -m idleonwikibot` works
+                  from a fresh clone with no install step (decision 102)
+  extract/        bundle -> per-section JSON
+  models/ repos/  one row, and one table, of validated data
+  export/         JSON, ordered JSON and TypeScript
+  logic/          the game's compiled formulas, rewritten
+  diff/ store/    comparing versions, and archiving them
+  app/ tools/ cli/  the local server, the evidence miners, the commands
+  templates/      jinja2, shipped with the code
+
+generated/        deletable at any moment; two commands rebuild all of it
+  sections/ exported/ cache/
+
+archive/          NOT regenerable, and the only copy there will ever be. Steam
+                  overwrites the bundle in place, so a build not captured on the
+                  day is gone. It is a sibling of `generated/`, never a child.
+
+tests/ docs/ overrides/ changes/
+```
+
+Both trees are gitignored. The difference between them is the reason they are not
+one directory: everything under `generated/` can be rebuilt from the installed
+game, and nothing under `archive/` can be rebuilt from anything.
+
 ## Getting started
 
 ```bash
 python -m venv .venv
 .venv/Scripts/pip install -r requirements-dev.txt
 ```
+
+There is no install step and no `PYTHONPATH` to set. `python -m idleonwikibot`
+puts the working directory on `sys.path` by itself, so every command below works
+from the repository root of a fresh clone.
 
 ## Extracting a version
 
@@ -37,7 +68,7 @@ than a directory, so the extractor reads the archive format directly.
 Check what's installed:
 
 ```bash
-python -m cli game
+python -m idleonwikibot game
 ```
 
 ```
@@ -52,10 +83,10 @@ Then extract. The version number is **not in the bundle** — the game fetches i
 from the server — so you supply it:
 
 ```bash
-python -m cli extract --version 1.19
+python -m idleonwikibot extract --version 1.19
 ```
 
-That writes one JSON file per data section to `sections/1.19/`, plus a
+That writes one JSON file per data section to `generated/sections/1.19/`, plus a
 `_manifest.json` inventory of everything found, including the bundle's sha256 and
 Steam build id so two extractions can be proven to come from the same file. On the
 live bundle it takes about 14 seconds and produces 304 sections.
@@ -64,19 +95,19 @@ To read a bundle from somewhere else, pass it as an argument, or point at a
 different install with `--game-dir`:
 
 ```bash
-python -m cli extract path/to/N.js --version 1.19
+python -m idleonwikibot extract path/to/N.js --version 1.19
 ```
 
 Look at what came out:
 
 ```bash
-python -m cli sections --version 1.19 --match jade
+python -m idleonwikibot sections --version 1.19 --match jade
 ```
 
 Or at what could not be evaluated (almost all of it is engine code, not data):
 
 ```bash
-python -m cli sections --version 1.19 --failed
+python -m idleonwikibot sections --version 1.19 --failed
 ```
 
 ## Building the models
@@ -84,7 +115,7 @@ python -m cli sections --version 1.19 --failed
 Turn the extracted sections into typed models and write them out:
 
 ```bash
-python -m cli export --version 1.19
+python -m idleonwikibot export --version 1.19
 ```
 
 ```
@@ -98,11 +129,11 @@ python -m cli export --version 1.19
 That writes, mirroring 3.0's layout:
 
 ```
-exported/<version>/repo/<Category>/<Name>.json    JSON, keyed by name
-exported/<version>/list/<Category>/<Name>.json    JSON, ordered, every row
-exported/<version>/ts/model/<name>Model.ts        TypeScript interfaces
-exported/<version>/ts/enum/<name>Enum.ts          TypeScript enums
-exported/<version>/ts/data/<Name>Repo.ts          the data, as TypeScript
+generated/exported/<version>/repo/<Category>/<Name>.json    JSON, keyed by name
+generated/exported/<version>/list/<Category>/<Name>.json    JSON, ordered, every row
+generated/exported/<version>/ts/model/<name>Model.ts        TypeScript interfaces
+generated/exported/<version>/ts/enum/<name>Enum.ts          TypeScript enums
+generated/exported/<version>/ts/data/<Name>Repo.ts          the data, as TypeScript
 ```
 
 The keyed view leaves out placeholder rows (`FILLER`, `UNDER CONSTRUCTION`) and
@@ -137,9 +168,9 @@ string. In 1.19 there are **56 of them holding 997 named branches** — and each
 branch is one game rule, buried under engine plumbing.
 
 ```bash
-python -m cli logic --version 1.19                             # what exists
-python -m cli logic --version 1.19 ArbitraryCode                # its branches
-python -m cli logic --version 1.19 ArbitraryCode CrystalSpawn   # one rule
+python -m idleonwikibot logic --version 1.19                             # what exists
+python -m idleonwikibot logic --version 1.19 ArbitraryCode                # its branches
+python -m idleonwikibot logic --version 1.19 ArbitraryCode CrystalSpawn   # one rule
 ```
 
 What the bundle contains:
@@ -175,7 +206,7 @@ To write the lot out as browsable markdown — one page per function, each rule 
 section, with links between rules that reference each other:
 
 ```bash
-python -m cli logic --version 1.19 --markdown
+python -m idleonwikibot logic --version 1.19 --markdown
 ```
 
 ## Patch day
@@ -184,7 +215,7 @@ One command. It reads the installed build, runs the whole pipeline over it, file
 the result in the archive, and prints what changed since the last capture:
 
 ```bash
-python -m cli update --label 1.20
+python -m idleonwikibot update --label 1.20
 ```
 
 The bundle is identified by its `sha256`, so running this again on an install
@@ -230,17 +261,17 @@ touches no archived byte. `archive/index.json` is in **capture** order, which is
 not label order -- the game was renumbered, so `1.19` is newer than `2.35`.
 
 ```bash
-python -m cli archive list                       # what is captured, and what it holds
-python -m cli archive capture --version 1.19     # import what is on disk
-python -m cli archive relabel 1.20 1.20a         # rename, touching no archived byte
-python -m cli archive forget 1.20                # remove; keeps the inputs
-python -m cli changelog                          # the last two
-python -m cli changelog 1.19 1.20 --rederive     # ... rebuilt from the bundles
-python -m cli images --version 1.20              # the art, under readable names
+python -m idleonwikibot archive list                       # what is captured, and what it holds
+python -m idleonwikibot archive capture --version 1.19     # import what is on disk
+python -m idleonwikibot archive relabel 1.20 1.20a         # rename, touching no archived byte
+python -m idleonwikibot archive forget 1.20                # remove; keeps the inputs
+python -m idleonwikibot changelog                          # the last two
+python -m idleonwikibot changelog 1.19 1.20 --rederive     # ... rebuilt from the bundles
+python -m idleonwikibot images --version 1.20              # the art, under readable names
 ```
 
-`archive/` is gitignored and local. Note what that means: `sections/`, `exported/`
-and `cache/` are gitignored too, but they rebuild from the installed game or from
+`archive/` is gitignored and local. Note what that means: everything under
+`generated/` is gitignored too, but it rebuilds from the installed game or from
 the archive, and **an input rebuilds from nothing**. Back it up somewhere that is
 not this machine.
 
@@ -252,16 +283,16 @@ capture stale against a new one and the diff reports our change as the game's --
 1.19 to 1.20 once said `CardRepo: +1 ~272` when the game had changed one card.
 
 The fix is `--rederive`: rebuild both captures from their archived bundles with
-today's code, into `cache/` rather than into `archive/`. Every report says which
+today's code, into `generated/cache/` rather than into `archive/`. Every report says which
 of the two it did, and a comparison across differing **format versions** warns
 and points at the switch. A capture with no archived bundle cannot be re-derived
 at all, and the tool says so rather than doing half the job.
 
 #### The art
 
-Two stores, because neither replaces the other. `cache/blobs/` is keyed by
+Two stores, because neither replaces the other. `generated/cache/blobs/` is keyed by
 content hash and deduplicated across every version, so art a patch has since
-redrawn is still readable; `exported/<v>/images/` is one directory of ordinary
+redrawn is still readable; `generated/exported/<v>/images/` is one directory of ordinary
 PNGs named the way a person would name them. Both are gitignored and both rebuild
 from an archived pak.
 
@@ -280,18 +311,18 @@ changes:
 1.18 has no assets.json, so what art was added, removed or redrawn cannot be
 compared.
 It is written by:
-    python -m cli extract --version 1.18 --pak <that build's default.pak>
+    python -m idleonwikibot extract --version 1.18 --pak <that build's default.pak>
 ```
 
 ### The comparisons on their own
 
-Each is also a command, against the live `sections/` and `exported/` trees:
+Each is also a command, against the live `generated/sections/` and `generated/exported/` trees:
 
 ```bash
-python -m cli sections-diff 2.35 1.19    # what the bundle gained or lost
-python -m cli data-diff 1.18 1.19        # which rows and fields moved
-python -m cli logic-diff 1.18 1.19       # which rules changed
-python -m cli assets-diff 1.18 1.19      # what art changed
+python -m idleonwikibot sections-diff 2.35 1.19    # what the bundle gained or lost
+python -m idleonwikibot data-diff 1.18 1.19        # which rows and fields moved
+python -m idleonwikibot logic-diff 1.18 1.19       # which rules changed
+python -m idleonwikibot assets-diff 1.18 1.19      # what art changed
 ```
 
 ```

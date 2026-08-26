@@ -1,0 +1,33 @@
+"""Upgrade."""
+
+from __future__ import annotations
+
+from idleonwikibot.models.base import Model
+from idleonwikibot.models.base import column as at
+from idleonwikibot.models.types import Count, DisplayText, Numeric
+
+
+class SpelunkingUpgrade(Model):
+    """One row of the game's SpelunkUpg data."""
+
+    name: DisplayText = at(0)
+    cost_base: Numeric = at(1)
+    cost_increment: Numeric = at(2)
+    max_level: Count = at(3)
+    bonus_per_level: Count = at(4)
+    x1: Count = at(5)
+    required_upgrades: Count = at(6)
+    column: Count = at(7)
+    x2: Count = at(8)
+    x3: Count = at(9)
+    dash1: DisplayText = at(10)
+    dash2: DisplayText = at(11)
+    description: DisplayText = at(12)
+    dash3: DisplayText = at(13)
+
+    class Meta:
+        width = 14
+        match_on = "name"
+
+    def render(self) -> str:
+        return str(self.name)
