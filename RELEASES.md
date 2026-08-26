@@ -43,6 +43,12 @@ release that made the move says so in its own entry.
 
 ---
 
+## 4.6.4 — 2026-08-26
+
+- Added Task 19: the 80 placeholder columns go to the developer question list,
+  the changelog gains wiki-style tables, and the logic diff renders prose.
+- Board: Task 18 marked done at 4.6.3; its brief and prompt archived.
+
 ## 4.6.3 — 2026-08-26
 
 - A sprite sheet is tied to its monster by position -- the kth animation in the
