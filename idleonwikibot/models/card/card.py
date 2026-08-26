@@ -28,8 +28,10 @@ class Card(Model):
     effect: DisplayText = column(3)
     x2: Numeric = column(4)
 
-    #: The monster's name as a player sees it. A card is known by the thing it
-    #: is a card *of*, so this is what the card should be called.
+    #: What the card is called: the thing it is a card *of*, plus " Card" --
+    #: `Green Mushroom Card`. Worked out by `CardRepo`, which is the one place
+    #: that knows the exceptions (decision 130); the monster's own name is not
+    #: stored, because `monster` keys `MonsterRepo` directly.
     display_name: str = ""
 
     #: Which of the thirteen sets this card belongs to. Nothing in the row says

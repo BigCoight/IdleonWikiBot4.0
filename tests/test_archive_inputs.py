@@ -15,13 +15,17 @@ import pytest
 
 from idleonwikibot.diff.assets import diff_assets
 from idleonwikibot.export.images import (
+    INDEX,
     LOOSE,
+    OTHER,
+    Category,
     ImageExport,
+    Unreconciled,
     export_images,
     from_store,
 )
 from idleonwikibot.extract.images import NotAnImage, png_dimensions, unpack
-from idleonwikibot.store.archive import Archive, LabelConflict
+from idleonwikibot.store.archive import Archive, ArchivedVersion, LabelConflict
 from idleonwikibot.store.blobs import BlobMismatch, ImageCache, digest_of
 from idleonwikibot.store.capture import GameInputs, capture
 from idleonwikibot.store.entry import Artefact, VersionEntry
@@ -329,7 +333,7 @@ def test_an_image_is_written_under_its_display_name(tmp_path: Path) -> None:
     assert result.written == 1
     # `_loose/`, not the root: one `Ccards` file is a family of one, and a
     # family of one does not earn a directory.
-    written = result.root / LOOSE / "Owlio Card.png"
+    written = result.root / OTHER / LOOSE / "Owlio Card.png"
     assert png_dimensions(written.read_bytes()) == (1, 1)
 
 
@@ -358,8 +362,8 @@ def test_a_shared_display_name_is_disambiguated_by_the_internal_name(
     # Two members, so `Ccards` earns a directory -- and the disambiguation is
     # unchanged by that. Uniqueness stays global rather than per directory, so a
     # picture's name does not depend on how many siblings it happens to have.
-    assert (result.root / "Zonk" / "DONTFILL (Zonk27).png").is_file()
-    assert (result.root / "Zonk" / "DONTFILL (Zonk28).png").is_file()
+    assert (result.root / OTHER / "Zonk" / "DONTFILL (Zonk27).png").is_file()
+    assert (result.root / OTHER / "Zonk" / "DONTFILL (Zonk28).png").is_file()
 
 
 def test_an_unnamed_image_falls_back_to_its_internal_name(tmp_path: Path) -> None:
@@ -373,7 +377,7 @@ def test_an_unnamed_image_falls_back_to_its_internal_name(tmp_path: Path) -> Non
         from_store({"assets/data/Ccards27.png": "aa"}, lambda _d, _s: PNG),
         tmp_path,
     )
-    assert (result.root / LOOSE / "Ccards27.png").is_file()
+    assert (result.root / OTHER / LOOSE / "Ccards27.png").is_file()
 
 
 def test_an_image_that_cannot_be_read_is_recorded_rather_than_dropped(
@@ -790,9 +794,9 @@ def test_a_family_of_two_gets_a_directory_and_a_family_of_one_does_not(
     # each would be 2,377 folders holding one picture, which is a worse flat
     # directory rather than a better one.
     result = _export(_png_assets("UISkillIcon0", "UISkillIcon1", "Alone3"), tmp_path)
-    assert (result.root / "UISkillIcon" / "UISkillIcon0.png").is_file()
-    assert (result.root / "UISkillIcon" / "UISkillIcon1.png").is_file()
-    assert (result.root / LOOSE / "Alone3.png").is_file()
+    assert (result.root / OTHER / "UISkillIcon" / "UISkillIcon0.png").is_file()
+    assert (result.root / OTHER / "UISkillIcon" / "UISkillIcon1.png").is_file()
+    assert (result.root / OTHER / LOOSE / "Alone3.png").is_file()
     assert result.directories == 1
     assert result.loose == 1
 
@@ -800,8 +804,8 @@ def test_a_family_of_two_gets_a_directory_and_a_family_of_one_does_not(
 def test_an_image_with_no_trailing_number_has_no_family(tmp_path: Path) -> None:
     # 1,945 images are like this, and they are not one family called "".
     result = _export(_png_assets("Loading", "Splash"), tmp_path)
-    assert (result.root / LOOSE / "Loading.png").is_file()
-    assert (result.root / LOOSE / "Splash.png").is_file()
+    assert (result.root / OTHER / LOOSE / "Loading.png").is_file()
+    assert (result.root / OTHER / LOOSE / "Splash.png").is_file()
     assert result.directories == 0
 
 
@@ -817,7 +821,7 @@ def test_a_family_whose_pictures_all_fail_leaves_no_empty_directory(
     result = export_images(assets, {}, missing, tmp_path)
     assert result.written == 0
     assert result.directories == 0
-    assert not (result.root / "Ghost").exists()
+    assert not (result.root / OTHER / "Ghost").exists()
 
 
 def test_two_families_may_not_land_in_one_directory(tmp_path: Path) -> None:
@@ -830,3 +834,131 @@ def test_two_families_may_not_land_in_one_directory(tmp_path: Path) -> None:
     assets = _png_assets("A:b0", "A:b1", "A?b0", "A?b1")
     with pytest.raises(ValueError, match="both want the directory"):
         module._folders(assets, {})
+
+
+# ----------------------------------------------------------------------
+# the reconciliation (decision 127)
+# ----------------------------------------------------------------------
+
+
+def test_a_renamed_image_is_findable_through_the_index(tmp_path: Path) -> None:
+    # This is the bug the index exists for. 631 sprite atlases looked lost
+    # because `background-228-0.png` is written as `Beach.png`, and no count can
+    # see a rename: 15,196 written against 17,440 - 2,244 reconciles perfectly
+    # while the file is unfindable.
+    assets = [{"id": "assets/graphics/1x/background-228-0.png", "kind": "IMAGE"}]
+    result = export_images(
+        assets,
+        {"assets/graphics/1x/background-228-0.png": "Beach"},
+        from_store({"assets/graphics/1x/background-228-0.png": "aa"}, lambda _d, _s: PNG),
+        tmp_path,
+    )
+    written = result.placed["assets/graphics/1x/background-228-0.png"]
+    assert written.endswith("Beach.png")
+    assert (result.root / written).is_file()
+    index = json.loads((result.root / INDEX).read_text(encoding="utf-8"))
+    assert index["written"]["assets/graphics/1x/background-228-0.png"] == written
+
+
+def test_the_index_accounts_for_a_1x_copy_and_an_unreadable_file(
+    tmp_path: Path,
+) -> None:
+    # Excluded and skipped are different claims: one says the export chose not
+    # to write this, the other says it could not. An image in neither list and
+    # not on disk is the state that used to be invisible.
+    def only_the_first(identifier: str) -> bytes:
+        if identifier.endswith("Broken.png"):
+            raise FileNotFoundError("not in any store")
+        return PNG
+
+    assets = _png_assets("Copper", "Copper_x1", "Broken")
+    result = export_images(assets, {}, only_the_first, tmp_path)
+    index = json.loads((result.root / INDEX).read_text(encoding="utf-8"))
+    assert index["catalogued"] == 3
+    assert "assets/data/Copper.png" in index["written"]
+    assert "assets/data/Copper_x1.png" in index["excluded"]
+    assert "assets/data/Broken.png" in index["skipped"]
+
+
+def test_two_pictures_wanting_one_path_is_refused_rather_than_counted(
+    tmp_path: Path,
+) -> None:
+    # The failure arithmetic cannot see: one file overwrites another, the
+    # totals stay right, and a picture is gone. Three of these happened for real
+    # on 1.20 before the filename check was case-folded.
+    result = ImageExport(root=tmp_path)
+    result.placed = {"assets/data/A.png": "_other/_loose/x.png",
+                     "assets/data/B.png": "_other/_loose/x.png"}
+    with pytest.raises(Unreconciled, match="written more than once"):
+        result.reconcile(["assets/data/A.png", "assets/data/B.png"])
+
+
+def test_a_catalogued_image_in_none_of_the_three_lists_is_refused() -> None:
+    # "Where did this go?" must have an answer for every catalogued image, or
+    # the report is back to being a set of numbers that happen to add up.
+    result = ImageExport(root=Path("images"))
+    result.placed = {"assets/data/A.png": "_other/_loose/A.png"}
+    with pytest.raises(Unreconciled, match="unaccounted for"):
+        result.reconcile(["assets/data/A.png", "assets/data/B.png"])
+
+
+def test_a_second_copy_the_game_spells_differently_is_left_out(
+    tmp_path: Path,
+) -> None:
+    """The maintainer, 2026-08-26: the `Cards*` families are the 1x version of
+    `2Cards*` -- *"just bad naming on the developer"*.
+
+    Nothing in either filename says so, so this cannot be a rule over the
+    names. It is written down, and the index says which of the two spellings
+    left a picture out, because "1x copy" against `CardsA0.png` would otherwise
+    read as a claim about its name.
+    """
+    assets = _png_assets("CardsA0", "2CardsA0", "CardsBorder1")
+    result = export_images(assets, {}, lambda _i: PNG, tmp_path)
+    assert "assets/data/CardsA0.png" in result.excluded
+    assert "scale_families" in result.excluded["assets/data/CardsA0.png"]
+    # The full-size copy and a family that merely starts the same way both stay.
+    assert "assets/data/2CardsA0.png" in result.placed
+    assert "assets/data/CardsBorder1.png" in result.placed
+
+
+def test_an_item_picture_is_filed_under_the_items_own_type(tmp_path: Path) -> None:
+    """The maintainer, 2026-08-26: *"item categories should be by their nice
+    type field, if it exists"*.
+
+    It is nice -- already title-cased and already the words a player uses -- so
+    `Item/` becomes a hundred readable folders rather than 2,119 files in one.
+    Read from the archived export, so it answers for a capture whose sections
+    are long gone.
+    """
+    directory = tmp_path / "capture"
+    directory.mkdir(parents=True)
+    (directory / Artefact.DATA.filename).write_text(
+        json.dumps(
+            {
+                "Misc/AssetRepo": {
+                    "assets/data/EquipmentHats1.png": {
+                        "name": "EquipmentHats1",
+                        "namedBy": "Item",
+                    },
+                    "assets/data/Nameless.png": {
+                        "name": "Nameless",
+                        "namedBy": "Item",
+                    },
+                },
+                "Item/ItemDetailRepo": {"EquipmentHats1": {"Type": "Helmet"}},
+            }
+        ),
+        encoding="utf-8",
+    )
+    entry = VersionEntry(
+        sha256="a" * 64,
+        captured="2026-08-26 00:00:00",
+        directory="c",
+        label="1.20a",
+    )
+    categories = ArchivedVersion(entry=entry, directory=directory).asset_categories()
+    assert categories["assets/data/EquipmentHats1.png"] == Category("Item", "Helmet")
+    # An item the table has no type for keeps `Item/` itself. Inventing a folder
+    # would be a claim the data does not make.
+    assert categories["assets/data/Nameless.png"] == Category("Item", "")

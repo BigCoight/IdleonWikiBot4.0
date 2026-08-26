@@ -41,4 +41,9 @@ names = [
 
   # Unfinished prayers, all five sharing one template name.
   "some prayer name0",
+
+  # The game's own marker for an item slot that is deliberately empty. 278 item
+  # rows carry it as their display name, and no repository keys on it -- checked
+  # across every keyed export of 1.20a before it was added here (decision 129).
+  "dontfill",
 ]
