@@ -648,3 +648,44 @@ Decision numbers are global across this directory.
      frames; it was the wrong ones. Only somebody who knew what the animation
      should look like could tell, which is why the tool this replaces was worth
      reading rather than only its output.
+
+143. **The unnamed columns are asked per column of a section, not per field of
+     ours.** Task 19, 2026-08-26. A field name is this project's word and
+     `check_vocabulary` refuses a document that uses one (decision 67); a
+     section name and a column number are the game's own, so the question
+     becomes *"in `CardStuff`, what are columns 2 and 4?"* -- answerable with no
+     translation step.
+
+     It also stops the same question being asked three times. Measured on 1.20a:
+     **80 placeholder fields across 23 repositories, on 74 distinct columns of
+     21 sections.** `Owlz` is read by `Feather` and by `OwlUpgrade` (twice, for
+     Orion and for Poppy) and their placeholders sit on the *same three
+     columns*. The repository and field behind each column are kept, in
+     `docs/questions-internal.md`, which exists for exactly that.
+
+144. **A placeholder field must declare which column it reads, and the sweep
+     raises rather than skipping one that does not.** Task 19. Eight of the 80
+     were built by keyword in the repository instead of through `from_row`, so
+     the position lived in the repository and not on the model. Skipping them
+     would be a question the developer never gets asked with nothing to say it
+     went missing.
+
+     `Prayer` and `OwlUpgrade` now declare their columns and their repositories
+     build through `from_row(row, **extra)`, which also removes the second
+     statement of each layout -- `PrayerRepo` had a row of index constants
+     saying the same thing as the field list. The export is byte-identical
+     either way, verified by exporting 1.20a with both.
+
+     **`BigFishBonusRepo` needed something else**, and it is why
+     `Repository.row_path` exists: its rows are the comma-separated pieces of
+     `Spelunky[18]`, so *"`Spelunky` column 2"* names a column that section has
+     not got. With the path declared the question reads *"`Spelunky[18]`,
+     comma-separated, value 2"*. A plausible-looking wrong address is worse than
+     an admitted one, which is this project's first principle applied to a
+     document that leaves the building.
+
+     Six more placeholders sit on models no repository declares as its own --
+     `StampData` unpacks a comma-packed description line and
+     `PostOfficeUpgrade` is one slot of a group repeating three times along its
+     row. Neither is a column of a section, so both are counted in the internal
+     notes rather than given an address that would have to be invented.

@@ -223,3 +223,56 @@ minified temporary, which is decision 22's failure exactly.
 shape as before, since nothing in `models/` or `repos/` was touched. The saved
 rule record still has keys `formula`, `calls`, `state`, `params`, and
 `_residue.json` still `{name: [pattern]}`, so the exported *shape* is unchanged.
+
+## Task 19, measured 2026-08-26
+
+### The term diff, before and after masking compiler temporaries
+
+Measured on `logic-diff 1.19 1.20`, the one pair either side of a real patch
+rather than of a reformat.
+
+| | Term edits |
+| --- | ---: |
+| Before | 75 |
+| After | **67** |
+
+The eight that went are exactly the temporary renames: `pb -> qb` five times
+(the minified type argument of `__cast`), `o -> _`, `u -> o`, `_ -> r`. Three
+badly-restructured rules realign differently under masking and come out no worse.
+
+The other two pairs are both reformat boundaries (decision 52) and are not
+comparators: `1.18 -> 1.19` is 278 rules / 3,124 edits and `1.20 -> 1.20a` is
+382 / 1,507, dominated by Task 06's and Task 11's own rewrites.
+
+### How much of a patch reads as prose
+
+`logic-diff 1.19 1.20`, 37 changed rules, 67 term edits:
+
+| | Edits |
+| --- | ---: |
+| Read as a sentence | **32** |
+| Kept raw | **35** |
+
+The 35 are broken slices out of restructured rules (`Spelunk.ShopUpgBonus`,
+`TowerStats.damage`, `Summoning.AllMasterclassCostRedux`) and statement-shaped
+fragments -- `if t >= 52 : ...`, `return`, `then floor`. None of them is a term.
+
+Recognised shapes, all proved on the parse tree: `+ X`, `* X`, `- X`, `/ X`,
+`+ N * X`, `+ min(N, X)`, `+ max(N, X)`, `* max(1, X)`, `* (1 + X / 100)`,
+`* (1 + N * X)`, `* (1 + X)`, `* (1 / (1 + X / 100))`, `* (1 / (1 + X))`, a
+chain of any of the multiplicative ones, and a retuned constant.
+
+The acceptance rule reads:
+
+```
+    ArbitraryCode.CrystalSpawn
+        Added    Companions 171 (Armadillo) and CardBonus 14 (+{% Crystal Mob
+                 Spawn Chance), additive
+                   + (Companions(171 = Armadillo) + CardBonus(14 = +{% Crystal Mob Spawn Chance))
+        Removed  CardBonus 14 (+{% Crystal Mob Spawn Chance), as a percentage bonus
+                   * (1 + CardBonus(14 = +{% Crystal Mob Spawn Chance) / 100)
+```
+
+Note it names **both** references in the added fragment. The brief's worked
+example named only the companion, which would have dropped the card bonus the
+same fragment carries.
