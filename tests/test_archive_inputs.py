@@ -14,7 +14,12 @@ from pathlib import Path
 import pytest
 
 from idleonwikibot.diff.assets import diff_assets
-from idleonwikibot.export.images import export_images, from_store
+from idleonwikibot.export.images import (
+    LOOSE,
+    ImageExport,
+    export_images,
+    from_store,
+)
 from idleonwikibot.extract.images import NotAnImage, png_dimensions, unpack
 from idleonwikibot.store.archive import Archive, LabelConflict
 from idleonwikibot.store.blobs import BlobMismatch, ImageCache, digest_of
@@ -322,7 +327,10 @@ def test_an_image_is_written_under_its_display_name(tmp_path: Path) -> None:
         tmp_path,
     )
     assert result.written == 1
-    assert png_dimensions((result.root / "Owlio Card.png").read_bytes()) == (1, 1)
+    # `_loose/`, not the root: one `Ccards` file is a family of one, and a
+    # family of one does not earn a directory.
+    written = result.root / LOOSE / "Owlio Card.png"
+    assert png_dimensions(written.read_bytes()) == (1, 1)
 
 
 def test_a_shared_display_name_is_disambiguated_by_the_internal_name(
@@ -344,8 +352,11 @@ def test_a_shared_display_name_is_disambiguated_by_the_internal_name(
     )
     assert result.written == 2
     assert result.disambiguated == 2
-    assert (result.root / "DONTFILL (Ccards27).png").is_file()
-    assert (result.root / "DONTFILL (Ccards28).png").is_file()
+    # Two members, so `Ccards` earns a directory -- and the disambiguation is
+    # unchanged by that. Uniqueness stays global rather than per directory, so a
+    # picture's name does not depend on how many siblings it happens to have.
+    assert (result.root / "Ccards" / "DONTFILL (Ccards27).png").is_file()
+    assert (result.root / "Ccards" / "DONTFILL (Ccards28).png").is_file()
 
 
 def test_an_unnamed_image_falls_back_to_its_internal_name(tmp_path: Path) -> None:
@@ -359,7 +370,7 @@ def test_an_unnamed_image_falls_back_to_its_internal_name(tmp_path: Path) -> Non
         from_store({"assets/data/Ccards27.png": "aa"}, lambda _d, _s: PNG),
         tmp_path,
     )
-    assert (result.root / "Ccards27.png").is_file()
+    assert (result.root / LOOSE / "Ccards27.png").is_file()
 
 
 def test_an_image_that_cannot_be_read_is_recorded_rather_than_dropped(
@@ -749,3 +760,70 @@ def test_a_conflicting_label_is_refused_by_the_table_not_the_register(
             sections_root=tmp_path / "sections",
             exported_root=tmp_path / "exported",
         )
+
+
+# ----------------------------------------------------------------------
+# the image layout
+
+
+def _png_assets(*names: str) -> list[dict[str, object]]:
+    return [
+        {"id": f"assets/data/{name}.png", "kind": "IMAGE", "hash": "aa"}
+        for name in names
+    ]
+
+
+def _export(assets: list[dict[str, object]], destination: Path) -> ImageExport:
+    ids = {str(row["id"]): "aa" for row in assets}
+    return export_images(
+        assets, {}, from_store(ids, lambda _d, _s: PNG), destination
+    )
+
+
+def test_a_family_of_two_gets_a_directory_and_a_family_of_one_does_not(
+    tmp_path: Path,
+) -> None:
+    # 2,377 of the game's 3,284 families have exactly one member. A directory
+    # each would be 2,377 folders holding one picture, which is a worse flat
+    # directory rather than a better one.
+    result = _export(_png_assets("UISkillIcon0", "UISkillIcon1", "Alone3"), tmp_path)
+    assert (result.root / "UISkillIcon" / "UISkillIcon0.png").is_file()
+    assert (result.root / "UISkillIcon" / "UISkillIcon1.png").is_file()
+    assert (result.root / LOOSE / "Alone3.png").is_file()
+    assert result.directories == 1
+    assert result.loose == 1
+
+
+def test_an_image_with_no_trailing_number_has_no_family(tmp_path: Path) -> None:
+    # 1,945 images are like this, and they are not one family called "".
+    result = _export(_png_assets("Loading", "Splash"), tmp_path)
+    assert (result.root / LOOSE / "Loading.png").is_file()
+    assert (result.root / LOOSE / "Splash.png").is_file()
+    assert result.directories == 0
+
+
+def test_a_family_whose_pictures_all_fail_leaves_no_empty_directory(
+    tmp_path: Path,
+) -> None:
+    # An empty folder named for a family reads as "exported, nothing in it",
+    # which is indistinguishable from a family the game does not ship.
+    def missing(_identifier: str) -> bytes:
+        raise FileNotFoundError("not in any store")
+
+    assets = _png_assets("Ghost0", "Ghost1")
+    result = export_images(assets, {}, missing, tmp_path)
+    assert result.written == 0
+    assert result.directories == 0
+    assert not (result.root / "Ghost").exists()
+
+
+def test_two_families_may_not_land_in_one_directory(tmp_path: Path) -> None:
+    # Cannot happen from the game's data -- these come from filenames the
+    # filesystem already holds -- but putting one family's pictures in another's
+    # folder is not something to find out from a wrong picture on a wiki.
+    from idleonwikibot.export import images as module
+
+    # Both sanitise to `A_b`: the illegal characters map to the same "_".
+    assets = _png_assets("A:b0", "A:b1", "A?b0", "A?b1")
+    with pytest.raises(ValueError, match="both want the directory"):
+        module._folders(assets)

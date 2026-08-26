@@ -27,15 +27,11 @@ from typing import Any
 
 from idleonwikibot.models.enums.asset_kind import AssetKind, NamedBy
 from idleonwikibot.models.item.item_detail import ItemDetail
-from idleonwikibot.models.misc.asset import Asset
+from idleonwikibot.models.misc.asset import Asset, split_family
 from idleonwikibot.repos.base import Loader, Repository
 from idleonwikibot.repos.item.item_detail_repo import ItemDetailRepo
 from idleonwikibot.repos.overrides import FamilyBinding, asset_families
 from idleonwikibot.repos.registry import by_name
-
-#: ``Ccards27`` splits into ``Ccards`` and ``27``. A name that is all digits has
-#: no prefix to bind, so it is left whole.
-NUMBERED = re.compile(r"^(.*?)(\d+)$")
 
 #: ``sprite-204-7``, ``background-228-0``, ``sound-717``. The trailing number is
 #: a frame or animation index and varies; the resource id is the first one.
@@ -221,11 +217,8 @@ def _scene_id(name: str) -> int:
     return int(match.group(1)) if match else -1
 
 
-def _split(name: str) -> tuple[str | None, int | None]:
-    match = NUMBERED.match(name)
-    if match is None or not match.group(1):
-        return None, None
-    return match.group(1), int(match.group(2))
+#: The family split, which lives on the model beside the fields it fills in.
+_split = split_family
 
 
 def _row_name(

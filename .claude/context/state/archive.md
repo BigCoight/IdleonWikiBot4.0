@@ -146,6 +146,11 @@ which no longer matters, because it is a cache.
 **17,440 written, 17,440 on disk, 0 skipped**, 1,575 disambiguated, 43.9 MB.
 500 randomly sampled files decode their IHDR.
 
+Re-run on 1.20a 2026-08-26 with the per-family layout (decision 123): **17,440
+written, 0 skipped, 1,572 disambiguated, 907 directories, 4,322 in `_loose/`**.
+The top level is 908 entries and no loose files, and all 17,440 basenames are
+still distinct -- the layout moved files, it did not rename any.
+
 The first run wrote 17,440 and left **17,437** on disk. Three pictures were
 silently overwritten by **case-insensitive collisions on Windows** --
 `Trench Fish`/`trench fish`, `BasketBall`/`Basketball`, `FireBomb`/`Firebomb`.

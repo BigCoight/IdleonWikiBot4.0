@@ -27,6 +27,28 @@ deduplicate and does not survive a rename. This module is the second one.
 Mirroring the pak path was the obvious alternative and buys nothing: 16,477 of
 17,440 images live in ``assets/data``, so it is one flat directory either way.
 
+**Where a file goes** (the maintainer, 2026-08-26): into a directory named for
+its family, so ``UISkillIcon0.png`` through ``UISkillIcon689.png`` are one
+folder rather than 690 files loose among 17,000 others.
+
+A family of *one* is not a family, and 2,377 of the 3,284 are exactly that, so
+the threshold is two -- 907 directories holding 13,118 images. That is
+deliberately not :data:`tools.asset_families.MIN_MEMBERS`, which is 8: that
+number answers "is this family a rendered table worth binding?", and this one
+answers "is this a useful folder?". Reusing it would be a false economy, and it
+would leave 6,441 images -- 37% -- still in one flat directory.
+
+Everything else goes to :data:`LOOSE`. The leading underscore is this project's
+existing mark for a name that is not one of the game's own, and it keeps
+``images/`` to directories rather than mixing 4,322 loose files among 907
+folders.
+
+**Filenames are unchanged**, and uniqueness stays global rather than becoming
+per-directory. Scoping it per directory would drop most of the 1,566
+disambiguating suffixes and read better -- but the same picture would then be
+named differently depending on where the threshold happened to put it, and a
+file's name should not depend on how many siblings it has.
+
 This module imports :mod:`extract.pak`, which crosses a stage boundary the other
 way round from usual. It is deliberate and it is narrow: the pictures exist only
 inside ``default.pak``, no intermediate JSON carries them, and the alternative --
@@ -47,10 +69,20 @@ from idleonwikibot.extract.errors import ExtractionError
 from idleonwikibot.extract.images import NotAnImage, png_dimensions, unpack
 from idleonwikibot.extract.manifest import Asset
 from idleonwikibot.extract.pak import Pak
+from idleonwikibot.models.misc.asset import split_family
 
 #: Where the exported images go, under ``exported/<version>/``. Gitignored with
 #: the rest of that tree.
 IMAGES_DIR = "images"
+
+#: Images with no family, and families too small to be worth a directory.
+#: Underscored like ``_assets.json``: not one of the game's own names.
+LOOSE = "_loose"
+
+#: How many members a family needs before it gets its own directory. Two: a
+#: family of one is not a family. See the module docstring for why this is not
+#: the family tool's 8.
+MIN_FOR_DIRECTORY = 2
 
 #: The one kind exported. Sounds and music are 51 MB between them and nothing
 #: looks at a ``.mp3`` to see what changed.
@@ -82,6 +114,10 @@ class ImageExport:
     written: int = 0
     #: Assets whose name had to carry the internal name to stay unique.
     disambiguated: int = 0
+    #: Family directories written, not counting :data:`LOOSE`.
+    directories: int = 0
+    #: Images that went to :data:`LOOSE` -- no family, or a family of one.
+    loose: int = 0
     #: ``id -> why``, for anything that could not be written. Never silent: an
     #: image missing from the export with no reason given is indistinguishable
     #: from one the game does not ship.
@@ -91,6 +127,8 @@ class ImageExport:
         lines = [f"images -> {self.root}"]
         lines.append(f"  written        : {self.written:,}")
         lines.append(f"  disambiguated  : {self.disambiguated:,}")
+        lines.append(f"  directories    : {self.directories:,}")
+        lines.append(f"  loose          : {self.loose:,} -> {LOOSE}/")
         lines.append(f"  skipped        : {len(self.skipped):,}")
         for identifier, reason in list(self.skipped.items())[:10]:
             lines.append(f"    {identifier}: {reason}")
@@ -158,6 +196,8 @@ def export_images(
 
     images = [row for row in assets if row.get("kind") == IMAGE_KIND]
     filenames = _filenames(images, names)
+    folders = _folders(images)
+    made: set[str] = set()
     for row in images:
         identifier = str(row["id"])
         filename = filenames[identifier]
@@ -173,9 +213,55 @@ def export_images(
         except NotAnImage as error:
             result.skipped[identifier] = str(error)
             continue
-        (root / f"{filename}{Path(identifier).suffix}").write_bytes(picture)
+        folder = folders[identifier]
+        if folder == LOOSE:
+            result.loose += 1
+        # Created here rather than up front, so a family whose every picture is
+        # unreadable leaves no empty directory claiming it was exported.
+        if folder not in made:
+            (root / folder).mkdir(parents=True, exist_ok=True)
+            made.add(folder)
+        target = root / folder / f"{filename}{Path(identifier).suffix}"
+        target.write_bytes(picture)
         result.written += 1
+    result.directories = len(made - {LOOSE})
     return result
+
+
+def _folders(images: list[dict[str, Any]]) -> dict[str, str]:
+    """Which directory each image belongs in.
+
+    Raises:
+        ValueError: If two families want the same directory after sanitising.
+            The families come from filenames the filesystem already holds, so
+            this cannot happen from the data -- and putting one family's
+            pictures in another's folder is not something to discover from a
+            wrong picture on a wiki.
+    """
+    family_of = {
+        str(row["id"]): split_family(_stem(str(row["id"])))[0] for row in images
+    }
+    sizes = Counter(f for f in family_of.values() if f is not None)
+    def folder_for(family: str | None) -> str:
+        if family is None or sizes[family] < MIN_FOR_DIRECTORY:
+            return LOOSE
+        # A family whose whole name sanitises away has no directory to be in.
+        return _clean(family) or LOOSE
+
+    folders = {
+        identifier: folder_for(family) for identifier, family in family_of.items()
+    }
+    cleaned: dict[str, str] = {}
+    for identifier, folder in folders.items():
+        family = family_of[identifier]
+        if folder == LOOSE or family is None:
+            continue
+        if cleaned.setdefault(_key(folder), family) != family:
+            raise ValueError(
+                f"Families {cleaned[_key(folder)]!r} and {family!r} both want "
+                f"the directory {folder!r}."
+            )
+    return folders
 
 
 def _filenames(
