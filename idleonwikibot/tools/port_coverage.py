@@ -236,12 +236,19 @@ def classify(source: Path, version: str) -> tuple[list[Row], list[str]]:
     ported = {r.__name__: r for r in all_repositories()}
     verify(triage, set(by_name), ported)
 
+    # A source repository is named two ways -- its file stem here, its class name
+    # in every dependency edge -- and eight of the fork's files disagree. Testing
+    # only the stem reported `TaskDescriptionsRepo` as outstanding while
+    # `TaskDescriptionRepo` counted as a 4.0 repository with no source at all.
+    aliases = {c.repo: c.cls_name for c in found}
+
     made, blocked = survey(source, version)
     context = _Triage(
         notes={k: _text(v) for k, v in triage.get("note", {}).items()},
         renamed=triage.get("renamed", {}),
         dropped=triage.get("dropped", {}),
         ported=set(ported),
+        aliases=aliases,
         ready={spec.repo for spec in made},
         blocked=blocked,
     )
@@ -251,7 +258,7 @@ def classify(source: Path, version: str) -> tuple[list[Row], list[str]]:
         for cand in sorted(found, key=lambda c: (c.area, c.repo))
     ]
     claimed = {entry["to"] for entry in context.renamed.values()}
-    fresh = sorted(set(ported) - set(by_name) - claimed)
+    fresh = sorted(set(ported) - set(by_name) - set(aliases.values()) - claimed)
     return rows, fresh
 
 
@@ -275,6 +282,8 @@ class _Triage:
     dropped: dict[str, Any]
     #: 4.0 class names that exist. The strongest evidence there is.
     ported: set[str]
+    #: File stem -> the class name inside it, for the eight that differ.
+    aliases: dict[str, str]
     #: Source repositories the generator can prove a mapping for.
     ready: set[str]
     #: The generator's own account of why it could not, by repository.
@@ -296,7 +305,7 @@ class _Triage:
     def _bucket(
         self, repo: str, section: str, source: Path, version: str
     ) -> tuple[str, str, str]:
-        if repo in self.ported:
+        if repo in self.ported or self.aliases.get(repo, repo) in self.ported:
             return PORTED, PORTED, ""
         if repo in self.renamed:
             entry = self.renamed[repo]

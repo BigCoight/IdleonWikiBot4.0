@@ -195,6 +195,9 @@ class TestEveryOptInIsCoherent:
             "MapDataRepo": NameSource.MONSTER,
             "DungeonEnemyRepo": NameSource.MONSTER,
             "BossDetailRepo": NameSource.MONSTER,
+            # A pet is bred from a monster, so `mushG` here is the Green
+            # Mushroom and not the item of the same internal name.
+            "PetStatRepo": NameSource.MONSTER,
         }
         for repo_cls in all_repositories():
             if repo_cls.names_from is None:

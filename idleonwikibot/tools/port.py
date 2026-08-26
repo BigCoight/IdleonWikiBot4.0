@@ -73,7 +73,14 @@ class Candidate:
     need the tree's own dependencies and a parsed bundle.
     """
 
+    #: The file stem, which is how this tracker and `overrides/port_map.toml`
+    #: name a source repository.
     repo: str
+    #: The class inside that file. Usually the same; 8 of the fork's 165 files
+    #: differ -- `DiscoveryRepo.py` holds `SpelunkingDiscoveryRepo`, and
+    #: `NPCNoteRepo.py` holds `NpcNoteRepo`. Dependency edges are written in
+    #: *class* names, so matching on the stem alone loses those eight.
+    cls_name: str
     area: str
     category: str
     model: str | None
@@ -179,10 +186,12 @@ def candidates(source: Path) -> list[Candidate]:
         aliases = tuple(re.findall(r'"([^"]+)"', gm.group(1))) if gm else ()
         cat = re.search(r'def getCategory\(cls\)[^:]*:\s*return "([^"]+)"', text)
         model = re.search(r"class \w+\(\w*Repository\[(\w+)\]", text)
+        declared = re.findall(r"^class (\w+Repo)\(", text, re.M)
         area = path.parent.relative_to(root).as_posix()
         found.append(
             Candidate(
                 repo=path.stem,
+                cls_name=declared[0] if declared else path.stem,
                 area=area.removeprefix("misc/") if area.startswith("misc/") else area,
                 category=cat.group(1) if cat else "Misc",
                 model=model.group(1) if model else None,

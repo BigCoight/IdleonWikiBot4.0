@@ -324,3 +324,43 @@ in this directory, so they never collide and never need renumbering.
      `3Rd` forever to avoid a diff explained in one line, and decision 82 already
      settled that a 3.0 defect is corrected and listed as intended rather than
      reproduced.
+
+156. **A source repository is matched by its file stem *or* its class name.**
+     Task 09, 2026-08-27. `tools/port_coverage` keys its rows on the fork's file
+     stems, because that is what `overrides/port_map.toml` names and what a
+     human reading the tracker sees; but every dependency edge in the fork is
+     written in *class* names, and **8 of its 165 files disagree** --
+     `DiscoveryRepo.py` holds `SpelunkingDiscoveryRepo`, `NPCNoteRepo.py` holds
+     `NpcNoteRepo`, and six more in the spelunking package.
+
+     Testing only the stem was wrong twice over. It reported
+     `TaskDescriptionsRepo` as outstanding while counting the 4.0
+     `TaskDescriptionRepo` as a repository with no source at all, which is a
+     point of coverage in each direction; and it left two dependency edges
+     pointing at nothing, so `TunnelRepo` read as unblocked when it waits on
+     `DiscoveryRepo`.
+
+     A candidate now carries both names. The stem stays the identity -- renaming
+     the override keys would be a migration for no gain -- and the class name is
+     an alias tested alongside it. Renaming the fork's eight files was rejected:
+     it is someone else's tree and the port source has to stay comparable.
+
+157. **A column whose values are mostly numeric and sometimes a word is a
+     string, not a coerced blank.** Task 09, 2026-08-27.
+
+     Two turned up in one batch. `SpelunkRocks` column 7 holds a number on the
+     first rock of each tunnel -- 1, 50, 1500, up to 1.75e28 -- and the letter
+     `f` on the other 105. `TaskShopDesc` column 6 holds a number on all 43
+     finished rows and the word `cost` on the five the game has not written yet,
+     whose other columns read `IDK_YET`, `Descline2` and `Blank`.
+
+     Making either `None` means adding `f` and `cost` to `types.BLANK_WORDS`,
+     which **every model in the tree shares**. A bare `f` appears 196 times
+     across 8 sections and four of those are read by repositories that already
+     export, so widening the blank vocabulary is a measured change of its own
+     with its own `format` question -- not a detail of porting two tables.
+
+     Refusing the row instead was rejected for the usual reason: it would drop
+     105 of 115 rocks from the ordered export and shift every index into it. The
+     string keeps what the game actually shipped, and the column is on the
+     developer question list where the answer will settle its type.
