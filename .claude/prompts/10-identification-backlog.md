@@ -6,7 +6,7 @@
 | **Brief** | [`.claude/tasks/10-identification-backlog.md`](../tasks/10-identification-backlog.md) |
 | **Model** | **Opus** |
 | **Effort** | **L** (S under an hour, M a session, L more than one session) |
-| **Status** | **Ready**, but it is a loop rather than a task that finishes. `scenes.mbs` is the one part a worker can complete alone; the rest needs the maintainer to confirm bindings. |
+| **Status** | **Ready, and it must run alone** - phase 0 moves three directories (decision 115), which any other live branch would conflict with. Then the naming work. |
 
 **Why this model.** Two different jobs and both want Opus. `scenes.mbs` is binary format reverse-engineering — a 12-byte directory entry where the resource table uses 8 — with a reader that correctly refuses to guess, and getting it wrong names 318 files incorrectly. The evidence work is worse: this project has twice produced wrong answers from size coincidence, and the standing rule that a minified name is not a name exists because a confident wrong label is more damaging than an admitted gap. A model that reaches for a plausible binding is precisely the failure mode.
 
@@ -40,6 +40,13 @@ BRIEF: .claude/tasks/10-identification-backlog.md
    Measure before you believe anything. Plausible assumptions about this game's
    data have been wrong repeatedly, and confidently.
 
+   **Read narrowly.** The source is ~293,000 tokens and `logic/rewrite.py` alone
+   is 10,500; opening files whole is how a task runs out of context before it
+   runs out of work. Locate with `grep -n`, read the span with `sed -n`, and read
+   a whole file only when you intend to rewrite a whole file. To learn what a
+   module guarantees, `grep "def test_"` over its tests -- the names are the
+   specification and the bodies are not.
+
 2. ASK BEFORE WRITING CODE. The maintainer guides architecture personally and
    expects a question round and sign-off. Ask your brief's open questions, plus
    anything it did not anticipate. Do not default your way past a decision that
@@ -52,25 +59,33 @@ BRIEF: .claude/tasks/10-identification-backlog.md
    What the game's own data cannot settle goes to
    docs/questions-for-the-developer.md, with its evidence.
 
-4. BRANCH, THEN EXECUTE to the standards you read in step 1.
-       git switch main && git pull --ff-only 2>/dev/null || true
-       git switch -c task-10-<short-slug>
+4. BRANCH. Once, before you change a file. This command is safe to run again:
+       git switch -c task-10-<short-slug> 2>/dev/null || git switch task-10-<short-slug>
+   **Never `git switch main` while you have uncommitted work.** Git carries
+   your changes across, so you end up on `main` holding a task's worth of
+   edits -- which is how two earlier tasks lost their branch. If you find
+   yourself on `main` mid-task, the command above puts you back and brings
+   your changes with it.
    `main` must stay releasable at every moment: a capture taken from it is
    archived and cannot be regenerated (decision 89).
+
+5. EXECUTE, to the standards you read in step 1.
    A behaviour-preserving move stays behaviour-preserving. If a test must change,
    change it deliberately and say what the new expectation is.
 
-5. VERIFY. All three pass, and you paste the output:
+6. VERIFY. All three pass, and you paste the output:
        .venv/Scripts/python.exe -m pytest -q
        .venv/Scripts/python.exe -m ruff check .
        .venv/Scripts/python.exe -m mypy
    Touching extraction or export? Also run the real pipeline and report its row
    and problem counts.
 
-6. UPDATE .claude/MASTER_STATE.md -- your task's row, and any new questions.
+7. UPDATE .claude/MASTER_STATE.md -- your task's row, and any new questions.
    Anything you measured goes in .claude/context/state/<subject>.md.
 
-7. COMMIT, MERGE, RELEASE. Only if step 5 passed.
+8. COMMIT, MERGE, RELEASE. Only if step 6 passed.
+   - **Check `git branch --show-current` first.** If it says `main`, stop and
+     run step 4's command -- you are about to commit a task to `main`.
    - `git status`: account for every file.
    - Write changes/10-<short-slug>.md, in the same commit; format in
      changes/README.md. `bump: minor` for a new capability, `patch` for a fix or
@@ -81,7 +96,7 @@ BRIEF: .claude/tasks/10-identification-backlog.md
      measured, not which files. `Co-Authored-By:` trailer naming your model.
    - git switch main && git merge --no-ff task-10-<short-slug>
      If main moved while you worked, merge it into your branch first and re-run
-     step 5 before merging back.
+     step 6 before merging back.
    - python -m idleonwikibot release
      Not there yet? Task 16 has not landed. Say so, leave the fragment, stop --
      never assign a number by hand.
