@@ -1,9 +1,15 @@
 # Dispatch prompt — Task 10
 
+> **FOLDED INTO TASK 09 (decision 94). Do not dispatch this.**
+> Dispatch [`09`](./09-port-gap.md) instead -- it carries both loops.
+
+---
+
+
 | | |
 | --- | --- |
 | **Task** | 10 — The identification backlog |
-| **Brief** | [`.claude/tasks/10-identification-backlog.md`](../tasks/10-identification-backlog.md) |
+| **Brief** | [`.claude/tasks/10-identification-backlog.md`](../tasks/09-port-gap.md) |
 | **Model** | **Opus** |
 | **Effort** | **L** (S under an hour, M a session, L more than one session) |
 | **Status** | **Ready, and it must run alone** - phase 0 moves three directories (decision 115), which any other live branch would conflict with. Then the naming work. |
@@ -23,7 +29,7 @@ You are a worker agent on IdleonWikiBot 4.0 at
 C:\Users\AJZul\Desktop\IdleonWork\IdleonWikiBot4.0
 
 TASK: 10 — The identification backlog
-BRIEF: .claude/tasks/10-identification-backlog.md
+BRIEF: .claude/tasks/09-port-gap.md
 
 1. READ, then the source files your brief names.
    - .claude/standards/coding_style.md
@@ -59,7 +65,25 @@ BRIEF: .claude/tasks/10-identification-backlog.md
    What the game's own data cannot settle goes to
    docs/questions-for-the-developer.md, with its evidence.
 
-4. BRANCH. Once, before you change a file. This command is safe to run again:
+4. WAIT YOUR TURN, THEN BRANCH.
+
+   **There is one working tree.** Another live task's files are in the checkout
+   you are about to edit, and switching branches carries uncommitted work with
+   it -- which is how five tasks have already had their branch pulled out from
+   under them. So a second worker does not run beside you; it waits.
+
+   Before anything, check the tree is clear:
+       git status --porcelain                          # empty
+       git branch --list 'task-*' --no-merged main     # empty
+
+   If either prints anything, **you are queued, not blocked**. Wait for it in
+   the background rather than giving up or proceeding anyway:
+       while [ -n "$(git status --porcelain)$(git branch --list 'task-*' --no-merged main)" ]; do sleep 60; done
+   Say that you are waiting and what you are waiting for. When it returns, run
+   the two checks again before you trust it -- the maintainer can queue several
+   of you at once, and only one wins the race.
+
+   Then branch. This command is safe to run again:
        git switch -c task-10-<short-slug> 2>/dev/null || git switch task-10-<short-slug>
    **Never `git switch main` while you have uncommitted work.** Git carries
    your changes across, so you end up on `main` holding a task's worth of

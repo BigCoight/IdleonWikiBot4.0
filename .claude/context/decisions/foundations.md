@@ -343,3 +343,26 @@ in this directory, so they never collide and never need renumbering.
      derives the page from that. That is the substantive half: with two roots
      the page can be written somewhere the export is not, and a report nobody
      finds is decision 28 undone quietly.
+
+
+135. **A second worker queues; it does not run beside you.** The maintainer,
+     2026-08-26, asking to be able to line several up.
+
+     **There is one working tree.** Parallel tasks were never actually parallel:
+     both agents edit the same checkout, and `git switch` carries uncommitted
+     work across, so a second worker's branch change moves the first worker's
+     files. That is not a hypothetical -- it happened to Tasks 16 and 09, and
+     three times to the architect, in one day.
+
+     So step 4 waits: `git status --porcelain` and `git branch --list 'task-*'
+     --no-merged main` must both be empty, and a worker that finds otherwise
+     polls in the background and says what it is waiting for. Re-check after
+     waking, because several may be queued and only one wins.
+
+     This makes the constraint explicit rather than letting it corrupt. It does
+     not create the constraint -- that has been there since the first task.
+
+     **Real parallelism needs `git worktree`**, one checkout per task, and is
+     not taken here: the archive, `generated/` and the installed game are shared
+     whatever git does, so two tasks capturing or exporting at once would still
+     collide. Worth revisiting only if the queue becomes the bottleneck.

@@ -2,11 +2,11 @@
 
 | | |
 | --- | --- |
-| **Task** | 09 — Close the port gap from 3.0 |
+| **Task** | 09 — The coverage loops: port what is missing, name what is unnamed |
 | **Brief** | [`.claude/tasks/09-port-gap.md`](../tasks/09-port-gap.md) |
 | **Model** | **Opus** |
 | **Effort** | **L** (S under an hour, M a session, L more than one session) |
-| **Status** | **Triage and tracker done 2026-08-25; porting ready.** Independent of every other task. The next dispatch is the first porting batch — the item repositories, then the enemy group (decision 58). Shape is settled by decisions 53 and 56–58, so a porting worker asks nothing before starting. |
+| **Status** | **Ready. Absorbs Task 10.** Two open loops, neither of which finishes: porting at 75/160, naming at 36/305. Run a round, report where the counters landed. |
 
 **Why this model.** The triage is the hard part and it is a judgement task, not a typing one. Deciding whether `EnemyRepo` became `MonsterRepo` means checking sections and fields, and a wrong call records a missing repository as done — the worst outcome available here, and one that hides itself. **This was not hypothetical: the brief itself proposed two renames, and both were wrong.** The same pressure applies to every port — a column mapping that is guessed rather than proven produces data that looks right. This is 'never emit a plausible-looking value' applied to two thirds of the data layer, and it is the task where a cheaper model would most plausibly produce 102 confident wrong answers.
 
@@ -24,7 +24,7 @@ block below verbatim -- it is the Standardised Sub-Agent Prompt Template from
 You are a worker agent on IdleonWikiBot 4.0 at
 C:\Users\AJZul\Desktop\IdleonWork\IdleonWikiBot4.0
 
-TASK: 09 — Close the port gap from 3.0
+TASK: 09 — The coverage loops: port what is missing, name what is unnamed
 BRIEF: .claude/tasks/09-port-gap.md
 
 1. READ, then the source files your brief names.
@@ -32,8 +32,10 @@ BRIEF: .claude/tasks/09-port-gap.md
    - .claude/standards/architecture_patterns.md
    - .claude/context/decisions/foundations.md
    - .claude/context/decisions/port.md
+   - .claude/context/decisions/identification.md
    - .claude/context/state/overview.md
    - .claude/context/state/port.md
+   - .claude/context/state/assets.md
    - .claude/context/state/structural.md
    This list is complete for your task -- the decisions and state notes are split
    by subject and these are the parts that govern you. Read more only if
@@ -61,7 +63,25 @@ BRIEF: .claude/tasks/09-port-gap.md
    What the game's own data cannot settle goes to
    docs/questions-for-the-developer.md, with its evidence.
 
-4. BRANCH. Once, before you change a file. This command is safe to run again:
+4. WAIT YOUR TURN, THEN BRANCH.
+
+   **There is one working tree.** Another live task's files are in the checkout
+   you are about to edit, and switching branches carries uncommitted work with
+   it -- which is how five tasks have already had their branch pulled out from
+   under them. So a second worker does not run beside you; it waits.
+
+   Before anything, check the tree is clear:
+       git status --porcelain                          # empty
+       git branch --list 'task-*' --no-merged main     # empty
+
+   If either prints anything, **you are queued, not blocked**. Wait for it in
+   the background rather than giving up or proceeding anyway:
+       while [ -n "$(git status --porcelain)$(git branch --list 'task-*' --no-merged main)" ]; do sleep 60; done
+   Say that you are waiting and what you are waiting for. When it returns, run
+   the two checks again before you trust it -- the maintainer can queue several
+   of you at once, and only one wins the race.
+
+   Then branch. This command is safe to run again:
        git switch -c task-09-<short-slug> 2>/dev/null || git switch task-09-<short-slug>
    **Never `git switch main` while you have uncommitted work.** Git carries
    your changes across, so you end up on `main` holding a task's worth of

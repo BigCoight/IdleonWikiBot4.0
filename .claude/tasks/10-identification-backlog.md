@@ -1,5 +1,14 @@
 # Task 10 — The identification backlog
 
+> **FOLDED INTO TASK 09, 2026-08-26 (decision 94). Do not dispatch.**
+> The naming loop is unchanged and still open -- 36 of 305 families, 27.2% of
+> assets named. What changed is that it shares a worker with the porting loop,
+> because both are rounds over `repos/`, `tools/` and `overrides/` and could
+> never have run in parallel. The live spec is
+> [`09-port-gap.md`](./09-port-gap.md); this file is kept as the record of what
+> each round measured and closed.
+
+
 **Status: `scenes.mbs` is done. The rest is open and stays open** — it is not a
 task that finishes, and it needs the maintainer's wiki knowledge rather than more code.
 
