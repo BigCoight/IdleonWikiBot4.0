@@ -9,7 +9,7 @@ opens with ``"<Label>: {old} -> {new}"``. :class:`Comparison` states that shape.
 
 The four ``render()`` methods keep their own extra, defaulted parameters --
 ``AssetDiff.render(limit=40)``, ``LogicDiff.render(limit=30, context=2, ...)``
-and so on. Nothing here strips those away: ``cli.py``'s standalone
+and so on. Nothing here strips those away: ``cli/diff.py``'s standalone
 ``sections-diff``/``assets-diff``/``logic-diff``/``data-diff`` commands
 genuinely need per-invocation control (an operator typing ``--limit 100``), and
 ``store/report.py``'s changelog wants a different cut-off for a table of 4,700
