@@ -22,7 +22,75 @@ share, exactly one is poorer in the fork: `NpcHead`, missing `birthWeight`,
 `starSign` and `mothersMaidenName` -- the three fields decision 4 keeps by name.
 Every other shared model is identical or richer.
 
-### Coverage, re-measured 2026-08-26 after the enemy group
+### Coverage, re-measured 2026-08-26 after the structured sections
+
+| Bucket | Count |
+| --- | ---: |
+| Ported under the same name | 74 |
+| Renamed, evidenced by a shared section | 7 |
+| Dropped (decision 3) | 5 |
+| Outstanding | 79 |
+| **Total in the fork** | **165** |
+
+**81 of 160 -- 51%**, from 75 of 160 (47%). The six are the repositories whose
+sections the extractor already hands over structured, so 3.0's regular
+expressions over section text had nothing left to do: `CardBonusRepo`,
+`CardSetBonusRepo`, `EtcBonusRepo` (three identical bodies in 3.0, one shared
+base here), `SlabItemSortRepo`, `ArenaBonusRepo` and `DungeonTraitRepo`. Two are
+evidenced renames -- `DungTraitRepo` -> `DungeonTraitRepo`, spelling `Dungeon`
+out as three earlier ports did, and `EctBonusRepo` -> `EtcBonusRepo`, where the
+transposition was 3.0's and the game's section is `IDforETCbonus`.
+
+Verified by id against the fork's own export: **181 shared ids across the three
+bonus tables, one difference** -- `IDforETCbonus` id 2, `% DROP CHANCE` renamed
+to `% DROP RATE` since the fork's 2.28 capture. 40 ids are new.
+
+**Three 3.0 defects corrected rather than reproduced**, each measured:
+
+| | |
+| --- | --- |
+| `ArenaBonusRepo` called `.title()` on every description | `UNLOCKS_3RD_MOB` was published as `Unlocks 3Rd Mob`. The game writes these in capitals and 4.0 keeps them; casing is presentation |
+| `SlabItemSortRepo`'s duplicate guard read `cls.contains(line[0])` | `line` is the item name, so it asked whether any item starting with `C` had been seen. Harmless -- all 1,925 names are distinct -- but it guarded nothing |
+| Two wrapper models carrying one field each | `DungTrait{name}` and `QtylessComponent{item}` put `[{"name": "+5 Max HP"}]` and `{"item": {"item": "Copper"}}` trees in the export to carry strings |
+
+The nine dungeon trait sets, their names and their rank requirements were nine
+hand-written blocks of Python in 3.0 and are now
+`overrides/dungeon_traits.toml`. The cut is made from consecutive counts rather
+than written-down slice boundaries, and the total is checked against the
+section's length on every run -- a trait added to the game shifts every later
+set, and publishing nine sets whose contents have all moved by one is the silent
+failure that guards against.
+
+### What is actually blocking the rest, measured 2026-08-26
+
+Of the 85 outstanding before this batch, **only 20 were blocked on an unknown**:
+
+| | Count |
+| --- | ---: |
+| Ragged section, at least one index read on evidence weaker than a named function | 18 |
+| Behind those, transitively (`NinjaItemRepo`, `SummonEnemyRepo` via `SummonEnemyBonusRepo`) | 2 |
+| **Not blocked on anything -- the port is the work** | **65** |
+
+By section, naming the indices of `Spelunky` alone would unblock **7**
+repositories, `HolesInfo` 6 of its 14, `NinjaInfo` 3.
+
+Two entries in this table were wrong and are corrected. `ActiveTalentRepo`'s
+`atkMoveMap` is **not** missing: it is `scripts.CustomMaps.atkMoveMap`, built by
+repeated `addAtkMoveDef(...)` calls, and the section's `get` is one of the 353
+recorded extraction failures -- `UnsupportedConstruct: <call_expression>`, the
+same construct `scripts.DialogueDefinitions` already handles. `ButtonBonusRepo`'s
+`ButtonBonuses` is not a table at all: it is the literal `"Button_BonusPerTime"`
+inside a formula, `c.asNumber("2 3 2 2 4 5 4 25 5".split(" ")[0|t])`.
+
+**Two defects in `tools/port_coverage` itself**, found while measuring the
+closure and not yet fixed. It keys its rows on the fork's *file stems* but
+resolves dependency edges on *class names*, and two never match: `NPCNoteRepo.py`
+holds `NpcNoteRepo`, and `DiscoveryRepo.py` holds `SpelunkingDiscoveryRepo`. So
+those two edges dangle silently -- `TunnelRepo` reads as unblocked when it waits
+on `DiscoveryRepo`. Measured with the aliases resolved and the dropped
+`NpcNoteRepo` excluded, **`ItemRepo` is 13 repositories away, not 14.**
+
+### Coverage after the enemy group (superseded)
 
 | Bucket | Count |
 | --- | ---: |

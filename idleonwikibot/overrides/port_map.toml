@@ -76,6 +76,16 @@ reads `TalentDescriptions` for two further fields, so it is a superset. \
 `TalentTreeRepo` and `ActiveTalentRepo` are *not* covered by this and remain \
 outstanding -- `TalentOrder` and `atkMoveMap` are different tables."""
 
+[renamed.DungTraitRepo]
+to = "DungeonTraitRepo"
+section = "TraitDescriptions"
+evidence = """Same section, same nine sets, same rank requirements and the same cut of the 28 descriptions -- verified set by set against the fork's nine hand-written slices, which sum to exactly 28. Renamed only to spell `Dungeon` out, as `DungeonItemRepo`, `DungeonEnhancementRepo` and `DungeonEnemyRepo` were. 4.0 drops the fork's `DungTrait` wrapper model, which held a single `name` field and put a `[{"name": "+5 Max HP"}]` tree in the export to carry a list of strings, and moves the set names and rank requirements into `overrides/dungeon_traits.toml`."""
+
+[renamed.EctBonusRepo]
+to = "EtcBonusRepo"
+section = "IDforETCbonus"
+evidence = """Same section and the same id-to-bonus shape. The fork's alias is `IdEctBonus` and its class `EctBonusRepo`, but the game's own section is `IDforETCbonus` -- so the transposed `Ect` was 3.0's, not the game's, and 4.0 spells it `Etc`. Verified by id against the fork's export: 72 shared ids, one difference, id 2 `% DROP CHANCE` -> `% DROP RATE`, which the game renamed after the fork's 2.28-era capture. 35 ids are new since."""
+
 # ----------------------------------------------------------------------
 # Dropped: deliberately never ported.
 

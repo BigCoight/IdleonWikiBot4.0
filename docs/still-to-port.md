@@ -2,7 +2,7 @@
 
 Measured against game **1.19**, comparing with `IdleonWikiBot3.0-master`.
 
-**75 of 160 ported — 47%.** 85 outstanding.
+**81 of 160 ported — 51%.** 79 outstanding.
 
 The source tree holds 165 repositories. 5 are deliberately
 dropped and so are left out of the denominator; every one of the
@@ -25,10 +25,10 @@ python -m idleonwikibot.tools.port_coverage --source C:/Users/AJZul/Desktop/Idle
 
 | Bucket | Count |
 | --- | ---: |
-| [Ported](#ported) | 70 |
-| [Renamed](#renamed) | 5 |
+| [Ported](#ported) | 74 |
+| [Renamed](#renamed) | 7 |
 | [Dropped](#dropped) | 5 |
-| [Outstanding](#outstanding) | 85 |
+| [Outstanding](#outstanding) | 79 |
 | **Total** | **165** |
 
 ## Outstanding
@@ -40,7 +40,7 @@ What is left, hardest last.
 | [Depends on other repositories](#depends-on-other-repositories) | 23 |
 | [Indexed into a ragged section](#indexed-into-a-ragged-section) | 27 |
 | [Reads more than one section](#reads-more-than-one-section) | 9 |
-| [Section is not a flat table](#section-is-not-a-flat-table) | 14 |
+| [Section is not a flat table](#section-is-not-a-flat-table) | 8 |
 | [Section is not available](#section-is-not-available) | 2 |
 | [Field mapping cannot be trusted](#field-mapping-cannot-be-trusted) | 6 |
 | [Custom parsing](#custom-parsing) | 1 |
@@ -132,18 +132,12 @@ The section is a map, or its rows hold lists. Needs the shape stating.
 
 | Repository | Area | Section | Reason |
 | --- | --- | --- | --- |
-| `CardBonusRepo` | bonusmap | `IDforCardBonus` | section IDforCardBonus is not a list of rows |
-| `CardSetBonusRepo` | bonusmap | `IDforCardSETbonus` | section IDforCardSETbonus is not a list of rows |
-| `EctBonusRepo` | bonusmap | `IDforETCbonus` | section IDforETCbonus is not a list of rows |
-| `DungTraitRepo` | dungeons | `TraitDescriptions` | section TraitDescriptions is not a list of rows |
 | `TaskDescriptionsRepo` | misc | `TaskDescriptions` | section TaskDescriptions holds nested values |
 | `TaskShopDescRepo` | misc | `TaskShopDesc` | section TaskShopDesc holds nested values |
 | `TaskUnlocksRepo` | misc | `TaskUnlocks` | section TaskUnlocks holds nested values |
 | `WeeklyShopRepo` | weeklyboss | `WeeklySHOP` | section WeeklySHOP holds nested values |
 | `PostOfficeRepo` | world2 | `PostOfficePossibleOrders` | section PostOfficePossibleOrders holds nested values |
-| `ArenaBonusRepo` | world4 | `LabMainBonusDESC` | section LabMainBonusDESC is not a list of rows |
 | `PetStatRepo` | world4 | `PetStats` | section PetStats holds nested values |
-| `SlabItemSortRepo` | world5 | `SlabItemSort` | section SlabItemSort is not a list of rows |
 | `ChapterRepo` | world7/spelunking | `SpelunkChapters` | section SpelunkChapters holds nested values |
 | `DiscoveryRepo` | world7/spelunking | `SpelunkRocks` | section SpelunkRocks holds nested values |
 
@@ -194,9 +188,11 @@ a field comparison, checked on every run — see `overrides/port_map.toml`.
 
 | Repository | Area | Section | 4.0 name and evidence |
 | --- | --- | --- | --- |
+| `EctBonusRepo` | bonusmap | `IDforETCbonus` | `EtcBonusRepo` -- Same section and the same id-to-bonus shape. The fork's alias is `IdEctBonus` and its class `EctBonusRepo`, but the game's own section is `IDforETCbonus` -- so the transposed `Ect` was 3.0's, not the game's, and 4.0 spells it `Etc`. Verified by id against the fork's export: 72 shared ids, one difference, id 2 `% DROP CHANCE` -> `% DROP RATE`, which the game renamed after the fork's 2.28-era capture. 35 ids are new since. |
 | `DungEnemyRepo` | dungeons | `DungMobs` | `DungeonEnemyRepo` -- Same section, same eight positional columns, same keying by the monster's internal name. Renamed only to spell `Dungeon` out, matching `DungeonItemRepo` and `DungeonEnhancementRepo`, which were renamed the same way for the same reason. 4.0 drops the fork's `getWikiName`, which reached into the monster table from inside the repository; resolving a display name is the consumer's job and it already has `MonsterRepo`. |
 | `DungEnhanceRepo` | dungeons | `DungEnhanceINFO` | `DungeonEnhancementRepo` -- Same section and same tiered shape. 4.0 flattens the tiers and keeps the tier on the row, keying `<tier>:<effect>` because one effect appears in more than one tier with different ranges. |
 | `DungItemRepo` | dungeons | `DungItems` | `DungeonItemRepo` -- Same section, same eight columns, same keying by item name. 4.0 drops the fork's second section `UnlockinRNGitems`, which the fork read to work out which achievement unlocks each item; `UnlockRNG` is not in 1.19, and `DungeonItemRepo`'s docstring records the absence rather than inventing the two fields. |
+| `DungTraitRepo` | dungeons | `TraitDescriptions` | `DungeonTraitRepo` -- Same section, same nine sets, same rank requirements and the same cut of the 28 descriptions -- verified set by set against the fork's nine hand-written slices, which sum to exactly 28. Renamed only to spell `Dungeon` out, as `DungeonItemRepo`, `DungeonEnhancementRepo` and `DungeonEnemyRepo` were. 4.0 drops the fork's `DungTrait` wrapper model, which held a single `name` field and put a `[{"name": "+5 Max HP"}]` tree in the export to carry a list of strings, and moves the set names and rank requirements into `overrides/dungeon_traits.toml`. |
 | `EnemyDetailsRepo` | enemies | `scripts.MonsterDefinitions` | `MonsterRepo` -- The fork calls the section `Enemies`; its own CodeReader maps that alias straight to `scripts.MonsterDefinitions`, which is what 4.0 reads. All 18 of `EnemyDetails`'s fields appear on `Monster`, snake-cased one for one, and both key on the `addNewMonster` registration name. 4.0 does not carry `DefFor0`, which the fork computes by Newton iteration over `Damages[0]` rather than reading. |
 | `TalentNameRepo` | talents | `TalentIconNames` | `TalentRepo` -- The fork calls the section `TalentNames`; its CodeReader maps that alias to `TalentIconNames`. `TalentName` is `name` and `id`, both of which `Talent` carries with the same meaning and the same index-as-id keying. 4.0 also reads `TalentDescriptions` for two further fields, so it is a superset. `TalentTreeRepo` and `ActiveTalentRepo` are *not* covered by this and remain outstanding -- `TalentOrder` and `atkMoveMap` are different tables. |
 
@@ -219,6 +215,8 @@ Already in 4.0 under the same name.
 | Repository | Area | Section |
 | --- | --- | --- |
 | `ArcadeBonusRepo` | arcade | `ArcadeShopInfo` |
+| `CardBonusRepo` | bonusmap | `IDforCardBonus` |
+| `CardSetBonusRepo` | bonusmap | `IDforCardSETbonus` |
 | `FlurboShopRepo` | dungeons | `DungFlurboShop` |
 | `KeychainBonusRepo` | dungeons | `DungKEYCHAINS` |
 | `BossDetailRepo` | enemies | `BossDetails` |
@@ -259,6 +257,7 @@ Already in 4.0 under the same name.
 | `PrayerRepo` | world3 | `PrayerInfo` |
 | `SaltLickRepo` | world3 | `SaltLicks` |
 | `ShrineRepo` | world3 | `ShrineInfo` |
+| `ArenaBonusRepo` | world4 | `LabMainBonusDESC` |
 | `ChipRepo` | world4 | `ChipDesc` |
 | `InfiniteTerritoryRepo` | world4 | `TerritoryINF` |
 | `MealRepo` | world4 | `MealINFO` |
@@ -272,6 +271,7 @@ Already in 4.0 under the same name.
 | `GamingPaletteRepo` | world5 | `GamingPalette` |
 | `GamingSuperbitsRepo` | world5 | `GamingUpg` |
 | `GamingUpgradeRepo` | world5 | `GamingUpgrades` |
+| `SlabItemSortRepo` | world5 | `SlabItemSort` |
 | `LampWishRepo` | world5/hole | `LampWishes` |
 | `JadeUpgradeRepo` | world6 | `JadeUpg` |
 | `MarketInfoRepo` | world6 | `MarketInfo` |
