@@ -1,0 +1,57 @@
+{% extends "base.html" %}
+{% block title %}{{ context.page.title }} {{ context.old_label }} to {{ context.new_label }}{% endblock %}
+{% block content %}
+{% set pair = "old=" ~ context.old_label ~ "&new=" ~ context.new_label %}
+<p class="dim"><a href="/changelog?{{ pair }}">&larr; {{ context.old_label }} &rarr; {{ context.new_label }}</a></p>
+
+<h1>{{ context.page.title }}</h1>
+<p class="dim">{{ context.page.category }}{% if context.page.category %} &middot; {% endif %}{{ context.page.summary }}</p>
+
+{% if context.page.rows %}
+<table>
+  <tr><th></th><th>What</th><th>Was</th><th>Is now</th></tr>
+  {% for row in context.page.rows %}
+  <tr>
+    <td class="dim">{% if row.kind != "changed" %}{{ row.kind }}{% endif %}</td>
+    <td colspan="3"><strong>{{ row.heading }}</strong></td>
+  </tr>
+  {% for field in row.fields %}
+  <tr>
+    <td></td>
+    <td class="dim">{{ field.label }}</td>
+    <td class="mono">{{ field.before }}</td>
+    <td class="mono">{{ field.after }}</td>
+  </tr>
+  {% endfor %}
+  {% if row.hidden %}
+  <tr><td></td><td class="dim" colspan="3">{{ row.hidden }} more field(s), not shown</td></tr>
+  {% endif %}
+  {% endfor %}
+</table>
+{% endif %}
+
+{% for kind, heading in [("added", "New rules"), ("removed", "Rules gone")] %}
+{% set named = context.page.rules | selectattr("kind", "equalto", kind) | rejectattr("edits") | list %}
+{% if named %}
+<p><strong>{{ heading }} ({{ named|length }}):</strong>
+{% for rule in named %}<span class="tag">{{ rule.name }}</span>{% endfor %}</p>
+{% endif %}
+{% endfor %}
+
+{% for rule in context.page.rules if rule.edits %}
+<h3 class="mono">{{ rule.name }}</h3>
+<ul>
+  {% for edit in rule.edits %}
+  <li>
+    <strong>{{ edit.kind|title }}</strong>
+    {% if edit.reading %}{{ edit.reading }}<br><code>{{ edit.maths }}</code>
+    {% else %}<code>{{ edit.maths }}</code>{% endif %}
+  </li>
+  {% endfor %}
+</ul>
+{% endfor %}
+
+{% if context.page.more %}
+<p class="dim">&hellip;and {{ context.page.more }} more, not listed.</p>
+{% endif %}
+{% endblock %}

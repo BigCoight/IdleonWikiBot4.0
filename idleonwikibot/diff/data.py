@@ -19,6 +19,24 @@ from pathlib import Path
 from typing import Any
 
 
+class _Missing:
+    """A field one side of a comparison does not have at all.
+
+    Distinct from ``None``, and the distinction matters. A field this build's
+    models gained is absent on the old side and usually ``None`` on the new one,
+    and comparing those two as equal reported the row as changed while showing
+    nothing under it -- 18,311 asset rows across one capture pair, every one of
+    them a blank entry. A row that says it changed must say what changed.
+    """
+
+    def __repr__(self) -> str:
+        return "(no such field)"
+
+
+#: The one instance, so a caller can test for it with ``is``.
+MISSING = _Missing()
+
+
 @dataclass(frozen=True, slots=True)
 class FieldChange:
     """One field of one row."""
@@ -26,6 +44,16 @@ class FieldChange:
     field: str
     before: Any
     after: Any
+
+    @property
+    def shape_only(self) -> bool:
+        """Whether this says the two sides had different fields, not values.
+
+        Not a change the game made: it is this project's models gaining or
+        losing a field between two captures. Counted rather than hidden --
+        decision 96 is about being able to tell the two apart.
+        """
+        return self.before is MISSING or self.after is MISSING
 
     def describe(self) -> str:
         return f"{self.field}: {_short(self.before)} -> {_short(self.after)}"
@@ -51,6 +79,16 @@ class RepoDiff:
     unchanged: int = 0
     #: Set when the repository is present in only one of the two versions.
     only_in: str = ""
+    #: Row key -> the name the game itself gives that row, where it gives one.
+    #: A key is an internal id: `A0` is the Green Mushroom card, and a report
+    #: that only says `A0` makes its reader look the card up before they can
+    #: tell whether the change matters.
+    titles: dict[str, str] = field(default_factory=dict)
+    #: Every key in the order the game keeps them, new version first and any
+    #: key only the old one had in its own place. Sorting a report
+    #: alphabetically puts `A0, A1, A10, A11` in that order, which is nobody's
+    #: order; the export is already in the game's.
+    order: list[str] = field(default_factory=list)
 
     @property
     def touched(self) -> bool:
@@ -115,6 +153,8 @@ class ExportDiff:
 
 
 def _short(value: Any, width: int = 60) -> str:
+    if value is MISSING:
+        return repr(value)
     text = json.dumps(value, ensure_ascii=False) if not isinstance(value, str) else value
     text = text.replace("\n", " ")
     return text if len(text) <= width else text[: width - 1] + "…"
@@ -162,6 +202,25 @@ def split_key(key: str) -> tuple[str, str]:
     return category, name
 
 
+#: Where a row carries the name the game gives it, in the exported spelling.
+DISPLAY_NAME = "displayName"
+
+
+def _titles(old: Mapping[str, Any], new: Mapping[str, Any]) -> dict[str, str]:
+    """Each key's display name, preferring the new version's spelling of it.
+
+    A removed row has no new spelling, so the old one is what there is; a
+    renamed row is reported under both, which is the change.
+    """
+    found = {}
+    for rows in (old, new):
+        for key, row in rows.items():
+            name = row.get(DISPLAY_NAME) if isinstance(row, dict) else None
+            if isinstance(name, str) and name and name != key:
+                found[key] = name
+    return found
+
+
 def diff_repo(name: str, old: Any, new: Any, category: str = "") -> RepoDiff:
     """Compare one repository's keyed rows."""
     result = RepoDiff(name=name, category=category)
@@ -170,6 +229,8 @@ def diff_repo(name: str, old: Any, new: Any, category: str = "") -> RepoDiff:
 
     result.added = sorted(set(new) - set(old))
     result.removed = sorted(set(old) - set(new))
+    result.titles = _titles(old, new)
+    result.order = list(new) + [key for key in old if key not in new]
 
     for key in sorted(set(old) & set(new)):
         before, after = old[key], new[key]
@@ -179,8 +240,9 @@ def diff_repo(name: str, old: Any, new: Any, category: str = "") -> RepoDiff:
         changes: list[FieldChange] = []
         if isinstance(before, dict) and isinstance(after, dict):
             for name_ in sorted(set(before) | set(after)):
-                was, now = before.get(name_), after.get(name_)
-                if was != now:
+                was = before.get(name_, MISSING)
+                now = after.get(name_, MISSING)
+                if was != now or was is MISSING or now is MISSING:
                     changes.append(FieldChange(name_, was, now))
         else:
             changes.append(FieldChange("", before, after))
@@ -207,14 +269,25 @@ def diff_keyed(
         category, name = split_key(key)
         if only and only.lower() not in name.lower():
             continue
-        if key not in new:
+        if key not in new or key not in old:
+            # A repository on one side only still has rows, and they are the
+            # whole of what appeared or vanished. Reporting the name alone --
+            # which is all this did -- makes the largest event in a patch the
+            # least informative line in the report.
+            present = new[key] if key in new else old[key]
+            rows = present if isinstance(present, dict) else {}
+            side = new_version if key in new else old_version
+            gone = key not in new
             result.repos.append(
-                RepoDiff(name=name, category=category, only_in=old_version)
-            )
-            continue
-        if key not in old:
-            result.repos.append(
-                RepoDiff(name=name, category=category, only_in=new_version)
+                RepoDiff(
+                    name=name,
+                    category=category,
+                    only_in=side,
+                    added=[] if gone else sorted(rows),
+                    removed=sorted(rows) if gone else [],
+                    titles=_titles(rows, {}) if gone else _titles({}, rows),
+                    order=list(rows),
+                )
             )
             continue
         result.repos.append(diff_repo(name, old[key], new[key], category=category))

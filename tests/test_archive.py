@@ -258,8 +258,14 @@ def test_the_comparisons_run_from_the_archive_with_no_live_tree(
     old, new = archive.last(2)
     changelog = build_changelog(old, new)
     assert changelog.needs_attention
-    assert "cost: 1 -> 2" in changelog.render()
-    assert "retuned  1  ->  2" in changelog.render()
+    # `Cost`, not `cost`: the changelog labels a field the way a reader says
+    # it, from the model's own field name (decision 145).
+    assert "Cost: 1 -> 2" in changelog.render()
+    # A retuned constant now reads as a sentence with its maths under it, so
+    # the old `retuned  1  ->  2` line is two lines. Both halves are asserted:
+    # the reading is what a person reads, and the maths is what they check.
+    assert "Retuned  a constant, 1 becomes 2" in changelog.render()
+    assert "1  ->  2" in changelog.render()
 
 
 # ----------------------------------------------------------------------

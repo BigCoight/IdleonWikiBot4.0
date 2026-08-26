@@ -23,7 +23,8 @@ from dataclasses import dataclass, field
 from difflib import SequenceMatcher, unified_diff
 from pathlib import Path
 
-from idleonwikibot.diff.canonical import normalise, unbracketed
+from idleonwikibot.diff import reading
+from idleonwikibot.diff.canonical import invented, normalise, unbracketed
 from idleonwikibot.diff.tokens import _meaningful, _span, _tokens
 from idleonwikibot.logic.rules import load_rules
 
@@ -43,6 +44,23 @@ def _dedupe(edits: list[TermEdit]) -> list[TermEdit]:
     ]
 
 
+def _matched(token: str) -> str:
+    """One token, as the term matcher sees it.
+
+    The rule-level comparison masks compiler-invented names, because the same
+    temporary is `pb` in one build and `qb` in the next. The term-level one did
+    not, so a rule that changed for a real reason also reported every temporary
+    the compiler happened to renumber -- eight such edits between 1.19 and 1.20,
+    none of them anything the game did. Masking here is not a way of hiding
+    them: it stops them being called edits in the first place.
+
+    Masked for matching only. What a fragment *shows* is whatever the build
+    wrote, because a reader checking the page against the bundle needs to find
+    the name that is in it.
+    """
+    return "~" if invented(token) else token
+
+
 @dataclass(frozen=True, slots=True)
 class FunctionChange:
     """A logic function that appeared or vanished wholesale, and how big it is.
@@ -56,6 +74,10 @@ class FunctionChange:
 
     name: str
     rules: int
+    #: The rule names, so the function's own page can list what it brought or
+    #: took away. The count stays a field of its own because it is what the
+    #: summary line needs and what makes the arithmetic close.
+    names: tuple[str, ...] = ()
 
     def describe(self) -> str:
         return f"{self.name}  ({self.rules} rules)"
@@ -76,6 +98,37 @@ class TermEdit:
         if self.kind == "removed":
             return f"removed  {self.before}"
         return f"retuned  {self.before}  ->  {self.after}"
+
+    @property
+    def maths(self) -> str:
+        """The fragment itself, spaced the way the game's own text is written."""
+        if self.kind == "retuned":
+            return f"{reading.tidy(self.before)}  ->  {reading.tidy(self.after)}"
+        return reading.tidy(self.after or self.before)
+
+    def read(self) -> str | None:
+        """What this edit did, in a sentence, or None if it has no settled one.
+
+        None is a result, not a failure: the caller prints the fragment as it
+        stands and counts it. A rule restructured wholesale comes out of the
+        term matcher as a run of broken slices, and there is no honest sentence
+        for half of an expression.
+        """
+        if self.kind == "retuned":
+            return reading.retuned(self.before, self.after)
+        return reading.read(self.after or self.before)
+
+    def lines(self) -> list[str]:
+        """This edit as it is printed: the reading, then the maths under it.
+
+        The maths is printed either way. A reading is a way into the fragment
+        and not a replacement for it -- a reader checking the page against the
+        bundle needs the expression, and the maintainer asked for it to stay.
+        """
+        sentence = self.read()
+        if sentence is None:
+            return [f"{self.kind.title():8} {self.maths}"]
+        return [f"{self.kind.title():8} {sentence}", f"           {self.maths}"]
 
 
 @dataclass(frozen=True, slots=True)
@@ -107,7 +160,10 @@ class RuleChange:
 
         found: list[TermEdit] = []
         matcher = SequenceMatcher(
-            None, [tok for tok, _ in left], [tok for tok, _ in right], autojunk=False
+            None,
+            [_matched(tok) for tok, _ in left],
+            [_matched(tok) for tok, _ in right],
+            autojunk=False,
         )
         for tag, i1, i2, j1, j2 in matcher.get_opcodes():
             if tag == "equal":
@@ -174,6 +230,24 @@ class LogicDiff:
             or self.removed_functions
         )
 
+    def readings(self) -> tuple[int, int]:
+        """How many of the term changes have a settled reading, and how many not.
+
+        Reported beside the count of changed rules, because the second number is
+        the honest half of the first: a fragment with no reading is one this
+        cannot say anything about, and silence there would leave no way to tell a
+        finished pass from one the next patch has outgrown. Same reasoning as
+        decision 41, applied to the diff rather than to the rewriter.
+        """
+        read = raw = 0
+        for change in self.changed:
+            for edit in change.edits():
+                if edit.read() is None:
+                    raw += 1
+                else:
+                    read += 1
+        return read, raw
+
     def render(
         self,
         limit: int = 30,
@@ -203,14 +277,18 @@ class LogicDiff:
         block("NEW rules", self.added, in_old)
         block("REMOVED rules", self.removed, in_new)
 
-        lines.append(f"CHANGED rules ({len(self.changed)})")
+        read, raw = self.readings()
+        note = ""
+        if bodies and read + raw:
+            note = f"  -- {read} of {read + raw} changes read as prose"
+        lines.append(f"CHANGED rules ({len(self.changed)}){note}")
         if not self.changed:
             lines.append("    none")
         for change in self.changed[:limit]:
             lines.append(f"    {change.name}")
             if bodies:
                 for edit in change.edits():
-                    lines.append(f"        {edit.describe()}")
+                    lines.extend(f"        {line}" for line in edit.lines())
             if full:
                 # Skip the diff's own two header lines; the name is above.
                 lines.extend(
@@ -238,7 +316,15 @@ def diff_rules(
 
     def sized(names: set[str], rules: dict[str, str]) -> list[FunctionChange]:
         counts = Counter(name.split(".", 1)[0] for name in rules)
-        return [FunctionChange(name, counts[name]) for name in sorted(names)]
+        held = {
+            function: tuple(
+                sorted(one for one in rules if one.split(".", 1)[0] == function)
+            )
+            for function in names
+        }
+        return [
+            FunctionChange(name, counts[name], held[name]) for name in sorted(names)
+        ]
 
     fresh = functions(new) - functions(old)
     gone = functions(old) - functions(new)

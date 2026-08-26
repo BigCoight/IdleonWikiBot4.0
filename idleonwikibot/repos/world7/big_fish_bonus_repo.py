@@ -13,6 +13,10 @@ DELIMITER = ","
 class BigFishBonusRepo(Repository[BigFishBonus]):
     sections = ("Spelunky",)
     category = "Worlds/7"
+    #: Not the section's own entries: entry 18, each one comma-separated. Stated
+    #: here as well as in the loop below so that anything asking where a row came
+    #: from reads it from the class rather than from the body of `build`.
+    row_path = (SPELUNKY_ROW, DELIMITER)
 
     def build(self) -> None:
         section = self.section()

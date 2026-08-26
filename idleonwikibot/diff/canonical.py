@@ -28,6 +28,32 @@ import re
 #: only; the bodies shown in the diff keep whatever the build called them.
 MINIFIED = re.compile(r"\b[A-Za-z_]{1,2}\d*\b")
 
+#: The words the rewritten output uses, which the shape above would otherwise
+#: take for temporaries -- `if`, `in`, `or`, `is` are all two letters.
+KEYWORDS = frozenset(
+    {"if", "in", "is", "or", "and", "not", "then", "else", "elif", "for", "while",
+     "do", "return"}
+)
+
+
+def invented(token: str) -> bool:
+    """Whether one whole token is a name the compiler made up.
+
+    Narrower than :data:`MINIFIED`, and deliberately so. That pattern is a
+    substring match used to canonicalise a whole rule, and it swallows `Lv0`,
+    `C2` and `W6`, which are the game's own names. Here a token is judged whole
+    and only when it carries no digits, which covers every temporary the corpus
+    actually holds -- the single letters the compiler numbers its locals with,
+    and the two-letter class names `__cast` takes -- and spares the three that
+    mean something.
+    """
+    return (
+        len(token) <= 2
+        and token.isidentifier()
+        and not any(character.isdigit() for character in token)
+        and token not in KEYWORDS
+    )
+
 
 def normalise(body: str) -> str:
     """The form two versions of a rule are compared in.

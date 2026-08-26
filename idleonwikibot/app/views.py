@@ -16,6 +16,7 @@ from typing import Any
 
 from idleonwikibot.app.crossref import rules_reading, section_index
 from idleonwikibot.diff.assets import AssetChange, AssetDiff, diff_assets
+from idleonwikibot.diff.changelog import Page, PatchPages
 from idleonwikibot.extract.images import NotAnImage, png_dimensions
 from idleonwikibot.logic.residue import residue
 from idleonwikibot.logic.rules import RuleRecord
@@ -108,6 +109,19 @@ class ChangelogContext:
     asset_diff: AssetDiff | None
     asset_previews: list[AssetPreview]
     versions: list[VersionEntry]
+    #: The patch split into a page per repository and per logic function. The
+    #: index lists them; `/changelog/<kind>/<slug>` serves one.
+    pages: PatchPages
+
+
+@dataclass(frozen=True, slots=True)
+class PageContext:
+    """One repository's or one function's own page."""
+
+    page: Page
+    pages: PatchPages
+    old_label: str
+    new_label: str
 
 
 def image_cache() -> ImageCache:
@@ -194,6 +208,29 @@ def changelog_context(
         asset_diff=asset_diff,
         asset_previews=previews,
         versions=archive.entries(),
+        pages=changelog.pages(),
+    )
+
+
+def changelog_page_context(
+    archive: Archive, old_label: str | None, new_label: str | None, kind: str, slug: str
+) -> PageContext:
+    """One page of a changelog, for a repository or a logic function.
+
+    Raises:
+        KeyError: If the pair has no such page. The server turns that into a
+            404, which is the honest answer -- a page exists exactly when
+            something changed, so asking for one that does not is asking about
+            a repository this patch did not touch.
+        ValueError: See `store.archive.Archive.resolve_pair`.
+    """
+    old, new = archive.resolve_pair(old_label, new_label)
+    pages = build_changelog(old, new).pages()
+    page = pages.find(kind, slug)
+    if page is None:
+        raise KeyError(f"{new.label} has no {kind} page for {slug!r}")
+    return PageContext(
+        page=page, pages=pages, old_label=old.label, new_label=new.label
     )
 
 

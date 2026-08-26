@@ -1,0 +1,177 @@
+"""Turning a changed fragment of a rule into a sentence.
+
+The rule this whole module answers to is that a reading may never say more than
+its fragment does. Most of what is pinned here is a shape that must *not* get a
+reading.
+"""
+
+from __future__ import annotations
+
+import pytest
+
+from idleonwikibot.diff import reading
+from idleonwikibot.diff.canonical import invented
+from idleonwikibot.diff.logic import TermEdit, diff_rules
+
+CRYSTAL_ADDED = (
+    "+ (Companions(171 = Armadillo) + CardBonus(14 = + { % Crystal Mob Spawn Chance))"
+)
+CRYSTAL_REMOVED = "* (1 + CardBonus(14 = + { % Crystal Mob Spawn Chance) / 100)"
+
+
+# ----------------------------------------------------------------------
+# the shapes that do read
+
+
+def test_the_crystal_spawn_change_reads_as_prose() -> None:
+    added = reading.read(CRYSTAL_ADDED)
+    removed = reading.read(CRYSTAL_REMOVED)
+    assert added == (
+        "Companions 171 (Armadillo) and CardBonus 14 (+{% Crystal Mob Spawn "
+        "Chance), additive"
+    )
+    assert removed == (
+        "CardBonus 14 (+{% Crystal Mob Spawn Chance), as a percentage bonus"
+    )
+
+
+def test_a_fragment_with_two_references_names_both_of_them() -> None:
+    # The failure this guards against is a sentence that reads as complete
+    # while covering half the expression. The added fragment above brings in a
+    # companion *and* keeps the card bonus; naming only the companion would be
+    # a smaller, wronger sentence than the maths it replaced.
+    said = reading.read(CRYSTAL_ADDED)
+    assert said is not None
+    assert "Companions 171" in said
+    assert "CardBonus 14" in said
+
+
+@pytest.mark.parametrize(
+    ("fragment", "expected"),
+    [
+        ("+ CompLV2(143)", "CompLV2(143), additive"),
+        ("* max(1, RoyalG(\"a\", 1, 0))", 'RoyalG("a", 1, 0), as a multiplier, floored at 1'),
+        ("* (1 + Shrine(6 = Crescent) / 100)", "Shrine 6 (Crescent), as a percentage bonus"),
+        ("+ 30 * CompLV2(2)", "CompLV2(2), additive, 30 per unit"),
+        ("+ min(1, CompLV2(28))", "CompLV2(28), additive, capped at 1"),
+        ("* (1 + 24 * Spelunk(\"x\", 67, 0))", 'Spelunk("x", 67, 0), as a multiplier, 24 per unit'),
+        ("* (1 / (1 + Talent(1, 5 = Q) / 100))", "Talent 1, 5 (Q), as a percentage reduction"),
+    ],
+)
+def test_the_recognised_shapes(fragment: str, expected: str) -> None:
+    assert reading.read(fragment) == expected
+
+
+def test_two_multipliers_in_one_fragment_are_two_clauses() -> None:
+    # `* max(1, A) * (1 + B / 100)` is two bonuses arriving together. Calling
+    # it one thing would mean choosing which one the sentence is about.
+    said = reading.read('* max(1, getbonus2(1, 2, 3)) * (1 + Spelunk("x", 5, 0) / 100)')
+    assert said == (
+        "getbonus2(1, 2, 3), as a multiplier, floored at 1; "
+        'Spelunk("x", 5, 0), as a percentage bonus'
+    )
+
+
+def test_the_operator_may_sit_at_either_end() -> None:
+    # Which end it lands on is the term matcher's choice of where to open the
+    # run, not anything the game did.
+    assert reading.read("* max(1, RoyalG(\"a\", 3, 0))") == reading.read(
+        "max(1, RoyalG(\"a\", 3, 0)) *"
+    )
+
+
+def test_a_retuned_constant_reads_without_needing_a_shape() -> None:
+    assert reading.retuned("32", "43") == "a constant, 32 becomes 43"
+    assert reading.retuned("pb", "qb") is None
+
+
+# ----------------------------------------------------------------------
+# the shapes that must not read
+
+
+@pytest.mark.parametrize(
+    "fragment",
+    [
+        "RoyalG(\"StatueBon\", 2, 0) / 100) * (1 +)",  # a slice with loose brackets
+        "0) + Spelunk(\"ShopUpgBonus\", 64)",
+        "if t >= 52 : save.DNSM.X = (10 * save.DNSM.X)",  # statements, not a term
+        "s = 0 save.Spelunk[1] = 3",
+        "+ +",
+        "round",
+        "then floor",
+    ],
+)
+def test_a_fragment_that_is_not_one_whole_term_keeps_its_raw_form(
+    fragment: str,
+) -> None:
+    assert reading.read(fragment) is None
+
+
+def test_a_parsed_fragment_with_no_settled_shape_still_gets_no_reading() -> None:
+    # This one parses cleanly. There is no reading because "some arithmetic
+    # happened to a bonus" is not something worth a sentence, and guessing at
+    # which kind would be the invention the module refuses.
+    assert reading.parse("+ pow(CompLV2(2), 1.5)") is not None
+    assert reading.read("+ pow(CompLV2(2), 1.5)") is None
+
+
+def test_a_bare_string_is_not_named_as_though_it_were_a_bonus() -> None:
+    assert reading.read('+ "CardLv"') is None
+
+
+# ----------------------------------------------------------------------
+# the game's own text
+
+
+def test_the_placeholder_syntax_is_respaced_and_not_reworded() -> None:
+    # `+{% Crystal Mob Spawn Chance` is the game's own placeholder syntax; the
+    # tokeniser opens it up and this closes it again. Nothing else changes.
+    assert reading.tidy("+ { % Crystal Mob Spawn Chance") == "+{% Crystal Mob Spawn Chance"
+    assert reading.tidy("Crystal Mob Spawn Chance") == "Crystal Mob Spawn Chance"
+
+
+# ----------------------------------------------------------------------
+# compiler temporaries
+
+
+@pytest.mark.parametrize("token", ["pb", "qb", "o", "u", "_", "e", "t"])
+def test_a_short_name_with_no_digits_is_the_compilers(token: str) -> None:
+    assert invented(token)
+
+
+@pytest.mark.parametrize("token", ["Lv0", "C2", "W6", "if", "in", "is", "or", "save"])
+def test_a_name_the_game_uses_is_not(token: str) -> None:
+    # `Lv0` is 103 sites of real game data and would be swallowed by the
+    # substring mask the rule-level comparison uses. Judged whole, and only
+    # without digits, it survives.
+    assert not invented(token)
+
+
+def test_a_renamed_temporary_is_not_reported_as_an_edit() -> None:
+    # `__cast(x, pb)` in one build is `__cast(x, qb)` in the next: the class
+    # name is minified and reshuffles every build. Before this, a rule that
+    # changed for a real reason also reported every temporary the compiler
+    # renumbered.
+    result = diff_rules(
+        {"Fn.R": "return __cast(save.X, pb) * 2"},
+        {"Fn.R": "return __cast(save.X, qb) * 3"},
+    )
+    edits = result.changed[0].edits()
+    assert [(e.kind, e.before, e.after) for e in edits] == [("retuned", "2", "3")]
+
+
+def test_the_count_of_unread_fragments_is_reported() -> None:
+    result = diff_rules(
+        {"Fn.A": "return 5", "Fn.B": "return t = 1"},
+        {"Fn.A": "return 5 + CompLV2(2)", "Fn.B": "return t = 1 if x else 2"},
+    )
+    read, raw = result.readings()
+    assert read + raw == sum(len(change.edits()) for change in result.changed)
+    assert f"{read} of {read + raw} changes read as prose" in result.render()
+
+
+def test_the_maths_is_printed_whether_or_not_there_is_a_reading() -> None:
+    read = TermEdit("added", after="+ CompLV2(2)")
+    unread = TermEdit("added", after="0) + CompLV2(2)")
+    assert read.lines() == ["Added    CompLV2(2), additive", "           + CompLV2(2)"]
+    assert unread.lines() == ["Added    0) + CompLV2(2)"]
