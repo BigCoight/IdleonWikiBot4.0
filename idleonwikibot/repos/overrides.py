@@ -165,6 +165,78 @@ def scale_families() -> frozenset[str]:
     return frozenset(prefixes)
 
 
+@lru_cache(maxsize=1)
+def sprite_groups() -> dict[str, str]:
+    """Monster key (or ``key*``) to the folder its animations belong in.
+
+    112 of 219 sprite sheets get their folder from the map table, which says
+    which world a monster is fought in. This is for the rest, and it **wins over
+    the world** where both apply -- the same order `asset_groups` uses against
+    the automatic clustering, and for the same reason: the entries worth writing
+    are the ones the automatic answer gets wrong.
+
+    Needs no evidence, for decision 124's reason: a grouping cannot be wrong
+    about the game, only about what is useful. And it has to be hand-written --
+    `CompanionRepo` lists 73 ordinary monsters that happen to be available as
+    companions, so keying on it would file every rift monster under Companion.
+
+    Raises:
+        ValueError: If an entry is missing a field, or two groups claim one
+            pattern. Two claims on one monster means the folder depends on file
+            order, which is right until somebody re-saves the file.
+    """
+    groups: dict[str, str] = {}
+    for entry in load("sprite_groups").get("group", []):
+        try:
+            name, monsters = str(entry["name"]), entry["monsters"]
+        except KeyError as missing:
+            raise ValueError(
+                f"A sprite group has no {missing} field: {entry}"
+            ) from None
+        for pattern in monsters:
+            if str(pattern) in groups:
+                raise ValueError(
+                    f"Two sprite groups claim {pattern!r}: "
+                    f"{groups[str(pattern)]!r} and {name!r}."
+                )
+            groups[str(pattern)] = name
+    return groups
+
+
+@lru_cache(maxsize=1)
+def sprite_grids() -> dict[str, tuple[int, int]]:
+    """Monster registration key -> the ``(columns, rows)`` its sheet is cut on.
+
+    The one thing about the sprite sheets the game does not ship. Detection
+    handles 210 of 231 and is right on all twenty grids anyone had worked out by
+    hand; this is for the rest, and it **wins wherever it is written** rather
+    than filling gaps -- a file that could only fill gaps could never correct a
+    wrong answer.
+
+    Raises:
+        ValueError: If an entry is missing a field, names a monster twice, or
+            gives a dimension below 1. The sheet is not available here, so the
+            check that the grid actually divides it happens at the point of use;
+            what can be caught here is caught here.
+    """
+    grids: dict[str, tuple[int, int]] = {}
+    for entry in load("sprite_grids").get("grid", []):
+        try:
+            monster = str(entry["monster"])
+            columns, rows = int(entry["columns"]), int(entry["rows"])
+        except KeyError as missing:
+            raise ValueError(f"A sprite grid has no {missing} field: {entry}") from None
+        if columns < 1 or rows < 1:
+            raise ValueError(
+                f"The sprite grid for {monster!r} is {columns}x{rows}, which is "
+                f"not a grid."
+            )
+        if monster in grids:
+            raise ValueError(f"Two sprite grids for {monster!r}.")
+        grids[monster] = (columns, rows)
+    return grids
+
+
 @dataclass(frozen=True, slots=True)
 class SaveVerdict:
     """Whether a `save.<container>` attribute is real save state or a cache.

@@ -7,3 +7,9 @@ pydantic>=2.9
 
 # Wiki output
 Jinja2>=3.1
+
+# Sprite animation. The first dependency taken by decision rather than for
+# extraction or the models -- see decision 134. Pillow alone: `getbbox()` on an
+# alpha channel does the work the tool this replaces used OpenCV contours for,
+# so numpy and cv2 were measured as unnecessary rather than assumed to be.
+Pillow>=11.0
