@@ -7,6 +7,7 @@ from typing import Any
 from idleonwikibot.models.item.card_drop_chance import CardDropChance
 from idleonwikibot.repos.base import Repository
 from idleonwikibot.repos.card.card_repo import CardRepo
+from idleonwikibot.repos.names import NameSource
 
 #: Columns of a `MonsterDrops` row: what drops, how often, how many, and a
 #: fourth the tables fill with `N/A`.
@@ -40,6 +41,7 @@ class CardDropChanceRepo(Repository[CardDropChance]):
     sections = ("MonsterDrops", "FishPools", "DungMobs")
     category = "Item"
     ts_keyed = True
+    names_from = NameSource.ITEM
 
     cards: CardRepo
 

@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 from idleonwikibot.models.base import Model
+from idleonwikibot.models.types import ShippedName
 
 
 class EnemyNav(Model):
@@ -27,6 +28,12 @@ class EnemyNav(Model):
     has_crystal: bool = False
     crystal_name: str | None = None
     has_card: bool = False
+
+    #: This monster's own shipped name. `prev` and `next` stay internal ids:
+    #: resolving *those* would mean reaching into a repository from the model,
+    #: which is what the docstring above refuses. This one arrives from the
+    #: repository as a plain value, so the stage boundary holds.
+    display_name: ShippedName = None
 
     class Meta:
         match_on = "internal_name"

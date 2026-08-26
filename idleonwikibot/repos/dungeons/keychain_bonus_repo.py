@@ -5,11 +5,13 @@ from __future__ import annotations
 from idleonwikibot.models.dungeons.keychain_bonus import KeychainBonus
 from idleonwikibot.models.dungeons.keychain_bonuses import KeychainBonuses
 from idleonwikibot.repos.base import Repository
+from idleonwikibot.repos.names import NameSource
 
 
 class KeychainBonusRepo(Repository[KeychainBonuses]):
     sections = ("DungKEYCHAINS",)
     category = "Dungeon"
+    names_from = NameSource.ITEM
 
     def build(self) -> None:
         gathered: dict[str, KeychainBonuses] = {}

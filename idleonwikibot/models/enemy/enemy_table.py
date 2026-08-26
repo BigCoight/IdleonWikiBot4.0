@@ -4,6 +4,7 @@ from __future__ import annotations
 
 from idleonwikibot.models.base import Model
 from idleonwikibot.models.enemy.drop import Drop
+from idleonwikibot.models.types import ShippedName
 
 
 class EnemyTable(Model):
@@ -17,6 +18,9 @@ class EnemyTable(Model):
 
     monster: str
     drops: list[Drop]
+    #: The monster's shipped name -- `frogP` is `Wood Mushroom`.
+    display_name: ShippedName = None
+
 
     class Meta:
         match_on = "monster"

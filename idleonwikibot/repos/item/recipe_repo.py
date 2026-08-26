@@ -6,6 +6,7 @@ from idleonwikibot.models.common.component import Component, component_for
 from idleonwikibot.models.item.recipe import DetailedComponent, DetailedRecipe, Recipe
 from idleonwikibot.repos.base import Repository
 from idleonwikibot.repos.item.item_detail_repo import ItemDetailRepo
+from idleonwikibot.repos.names import NameSource
 
 
 class RecipeRepo(Repository[Recipe]):
@@ -21,6 +22,7 @@ class RecipeRepo(Repository[Recipe]):
     sections = ("ItemToCraftNAME", "ItemToCraftCostTYPE", "ItemToCraftEXP")
     category = "Item"
     ts_keyed = True
+    names_from = NameSource.ITEM
 
     details: ItemDetailRepo
 

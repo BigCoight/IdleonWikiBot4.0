@@ -3,7 +3,7 @@
 from __future__ import annotations
 
 from idleonwikibot.models.base import Model
-from idleonwikibot.models.types import Numeric
+from idleonwikibot.models.types import Numeric, ShippedName
 
 
 class DetDrop(Model):
@@ -38,6 +38,9 @@ class DetDrops(Model):
 
     item: str
     sources: list[DetDrop] = []
+    #: The dropped item's shipped name.
+    display_name: ShippedName = None
+
 
     class Meta:
         match_on = "item"

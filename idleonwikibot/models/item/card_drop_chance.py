@@ -3,7 +3,7 @@
 from __future__ import annotations
 
 from idleonwikibot.models.base import Model
-from idleonwikibot.models.types import Numeric
+from idleonwikibot.models.types import Numeric, ShippedName
 
 
 class CardDropChance(Model):
@@ -21,6 +21,9 @@ class CardDropChance(Model):
     """
 
     drop_chance: Numeric
+
+    #: The card item's shipped name -- `CardsA14` is `Nutto`.
+    display_name: ShippedName = None
 
     class Meta:
         leaf = True
