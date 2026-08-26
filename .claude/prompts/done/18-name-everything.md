@@ -3,7 +3,7 @@
 | | |
 | --- | --- |
 | **Task** | 18 — Link every name; file every image by its repository |
-| **Brief** | [`.claude/tasks/18-name-everything.md`](../tasks/18-name-everything.md) |
+| **Brief** | [`.claude/tasks/18-name-everything.md`](../../tasks/done/18-name-everything.md) |
 | **Model** | **Opus** |
 | **Effort** | **L** (S under an hour, M a session, L more than one session) |
 | **Status** | **Ready.** Four phases; phase 1 is a measured bug, phase 4 needs a dependency answer before any code. |
