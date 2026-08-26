@@ -155,3 +155,120 @@ Decision numbers are global across this directory.
      Asked of `AssetRepo`, not recomputed from the item table, for decision
      117's reason. A partly-named family stays in -- `StampB` at 57 of 58 still
      has a question.
+
+129. **A display name that is the id repeated back, or the game's own
+     `DONTFILL`, is not a name.** The maintainer, 2026-08-26, choosing to reject
+     both and let the next route answer. Decision 22, in the one place it had
+     not reached.
+
+     `AssetRepo`'s item route returned `"CardsA0"` for `CardsA0.png` -- the id,
+     spelled back -- while `SpecificItemRepo` had held `Green Mushroom Card` all
+     along. Measured on 1.20a: **10** image display names are the internal name
+     repeated back and **278** are `DONTFILL`, the game's own marker for an
+     unused item slot.
+
+     Rejecting them is what lets the family route reach the cards. `DONTFILL`
+     could have been kept -- it is the game genuinely saying "nothing here"
+     rather than a name that failed to arrive -- but 278 pictures sharing one
+     name is 278 disambiguating suffixes, and `Unnamed` is the honest word for a
+     slot the game says is unused.
+
+130. **The card families bind to `CardRepo`, and `CardRepo` owns what a card is
+     called.** Task 18, 2026-08-26.
+
+     The multi-hop the brief asked for was already built. `2CardsA0.png` resolved
+     to `Green Mushroom` before this task: the family binding reaches
+     `CardRepo["A0"]` and reads `display_name`, which `CardRepo.build` had
+     already filled from `MonsterRepo`. Decision 109's resolver plus decision
+     99's family route *is* an id reaching a name through another repository's
+     field. What was missing was bindings for `CardsA`-`CardsZ` and `Ccards`,
+     and decision 129's guard to stop the item route shadowing them.
+
+     So no new mechanism was built. Thirteen bindings were added, and the naming
+     rule moved.
+
+     **`Card.display_name` is the card's name, not the monster's** -- `Green
+     Mushroom Card`, which is what the field's own docstring always claimed it
+     was for. The rule that builds it moved from `SpecificItemRepo._card_name`
+     into `CardRepo`, so there is one implementation rather than a second one in
+     the asset layer, and `SpecificItemRepo` reads the field it used to compute.
+     Moving it is what exposed decision 132's three wrong names.
+
+     The names come through `ShippedNames` rather than a declared
+     `ItemDetailRepo` dependency. That was tried first and made `CardRepo`
+     unbuildable without the item table, which broke three unrelated
+     repositories' tests; the resolver already answers "no item table, no
+     names", which is the true answer.
+
+     The monster's spaced name is not stored any more and nothing wanted it:
+     `Card.monster` keys `MonsterRepo` directly, and the field's only reader was
+     the fallback this replaces.
+
+
+131. **The `Cards*` families are 1x copies and are left out of the export.**
+     The maintainer, 2026-08-26, mid-task: *"only keep the 2Cards, as the other
+     cards are the 1x version, just bad naming on the developer."*
+
+     Nothing in either filename says so, so this cannot be a rule over names --
+     it is written down, in `overrides/scale_families.toml`, and it is the one
+     override file whose evidence is a person rather than the bundle: both
+     families exist, both are real files, and the game never says one is a copy
+     of the other.
+
+     They stay in the **catalogue** and are named, which is the same split the
+     2,244 `_x1` files get and for the same reason (decision 126): the asset
+     diff reads the catalogue to say what a patch redrew. 293 pictures leave
+     the export, 15,196 -> **14,914**, and the index records which of the two
+     spellings left each one out -- "1x copy" against `CardsA0.png` would
+     otherwise read as a claim about its name.
+
+     Exact prefixes, no wildcards. `Cards*` would take `CardsBorder` and
+     `CardsBlank` with it, and pictures missing from an export look exactly
+     like pictures the game does not ship.
+
+132. **A card's name comes from the namespace the game's own `Type` field
+     names.** The maintainer, 2026-08-26: *"check the enemies that are
+     technically ore piles for cards too, that's an odd one the developer
+     does."* Checking it found three published names wrong.
+
+     `MonsterDefinitions` gives every registration a `Type`: **`Ore` 23, `Tree`
+     19, `Fish` 19, `Bug` 15, `Monster` 334**. A card of one of the first four
+     is named after what the node yields -- the copper vein registers as a
+     monster called `Copper` and its card is the `Copper Ore` card. Every other
+     card is named after the monster.
+
+     What this replaces was "ask the item table first, then the monster table",
+     which is decision 117's forbidden fallback wearing a reason. **58 of 273
+     card subjects exist in both namespaces**; it got 52 right and six wrong,
+     and a hand-written table of three crystal ids was patching the difference.
+     That table went stale: `Crystal4`, `Crystal5` and `Crystal6` arrived later
+     and were published as **`Magma Geode Card`, `Spirit Diamond Card` and
+     `Gem to W7 Card`** -- gemstones that merely share an id with them.
+
+     Verified by re-deriving all 273 names both ways: exactly **three** change,
+     and all three are the crystals. The hand-written table is deleted; the
+     comment that justified it (*"MonsterRepo has no entry for them"*) is no
+     longer true, and `MonsterRepo` now holds all six.
+
+     The lesson is decision 24's: a table of exceptions cannot cover a
+     collision the game keeps adding to, and it fails silently when the game
+     adds one. A field the game ships can.
+
+133. **The sweep separates "nothing can name this" from "nobody has".** Task
+     18. `tools/unnamed_images.py` writes `docs/unnamed-images.md`.
+
+     Four verdicts, each a measured fact: `bound` 308 (a binding covers the
+     family and the table has fewer rows than it has pictures), `keyed` 14 (the
+     filename is an exact repository key and no route asks it), `resource` 238
+     (the game's own table holds the entry and its name is blank), `family`
+     6,964 (a family of 8+ that nobody has bound), `none` **3,409**.
+
+     The first draft had one bucket for the last two and called it "the game
+     ships no data about these", which was 10,373 and **overclaimed**. A family
+     of 330 `FarmCrop` pictures is not unnameable; it is unnamed because the
+     table it counts through is one of the 85 repositories still to port. The
+     ceiling is 3,409 -- the pictures with no family to count through at all.
+
+     `WORTH_BINDING` is `tools.asset_families.MIN_MEMBERS` rather than a number
+     of its own, so this report cannot call a family bindable that the proposer
+     never offers.

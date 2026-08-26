@@ -693,3 +693,68 @@ in this directory, so they never collide and never need renumbering.
      `images` reads the archived capture's own names, which is right -- it is
      exporting that capture's art -- but it means the 77 monster names show as
      internal names until 1.20a is captured again.
+
+127. **The image export writes `_index.json`, and reconciles by file rather than
+     by arithmetic.** Task 18, 2026-08-26.
+
+     The brief opened on 631 sprite atlases "catalogued and not exported".
+     Measured: they *are* exported. `assets/graphics/1x/` holds 962 images on
+     1.20a, 631 of them carry a Stencyl resource name, and those 631 are written
+     under it -- `background-228-0.png` is `Beach.png`. 630 of the 631 were found
+     on disk by hand; the last is a name that sanitises.
+
+     So nothing was lost and the report was still wrong. `written 15,196,
+     skipped 0` reconciles against `17,440 - 2,244` by arithmetic, and a count
+     that reconciles while a person cannot find a file is measuring the wrong
+     thing: the export renames, and renaming is exactly what an inventory count
+     cannot see.
+
+     `images/_index.json` records, per catalogued image, where it went or why it
+     did not -- `written`, `excluded` (the 1x copies), `skipped` (with the
+     reason). `ImageExport.render()` then checks the three cover every
+     catalogued id exactly once and **raises if they do not**, rather than
+     printing a total. Underscored like `_loose/`: not one of the game's names.
+
+     1.5 MB of JSON in a gitignored tree, against the question "where did this
+     picture go" being unanswerable. The alternative -- printing more numbers --
+     is what already failed.
+
+128. **A repository row's own category is a folder, and everything with no
+     repository behind it goes to `_other/`.** The maintainer, 2026-08-26:
+     *"the repo based categories in the images/ folder then an `_other/`
+     subfolder to contain all the other images, as the images we really care
+     about are tied to repos."* Extends decision 125, which put the repository
+     above the family but left the other 73% at the top level.
+
+     `images/Cards/Blunder Hills/Green Mushroom Card.png`,
+     `images/Item/CardsA/CardsA0.png`, `images/_other/aBrew/aBrewBar/...`,
+     `images/_other/_loose/Beach.png`.
+
+     **A row category replaces the family folder rather than nesting above it.**
+     The card sets are the grouping a reader wants; `Cards/Blunder Hills/CardsA/`
+     subdivides a set by the spelling of the filename, which is the thing this
+     whole task is inverting. Where no row category applies, the family folder
+     stays exactly as decisions 123-124 left it.
+
+     Only a binding with a `key` template can be resolved to a row from the
+     archived keyed export, so only those contribute a row category. An offset
+     binding indexes `as_list`, which includes placeholders the keyed export
+     drops -- resolving one from `data.json` would be off by however many
+     placeholders precede it, and a picture filed under the wrong set is worse
+     than one filed under none.
+
+     Measured after building: `images/` is **8 top-level entries**, down from
+     309. 3,658 of 14,914 exported pictures sit in a repository-derived folder,
+     so `_other/` takes **11,256 -- 75%**. That ceiling is the point of the
+     naming sweep, not a defect to hide.
+
+     Two row categories are live, both the maintainer's, both mid-task:
+
+     * a card takes its **set** -- `Cards/Blunder Hills/`;
+     * an item takes its own **`Type`** -- `Item/Helmet/`, `Item/Boost Food/`,
+       `Item/Monster Drop/`. *"Item categories should be by their nice type
+       field, if it exists."* It is nice: 2,458 items carry it, already
+       title-cased and already the words a player uses, and it turns `Item/`
+       from 2,119 files in one folder into **111 readable ones with nothing
+       loose among them**. An item with no `Type` stays in `Item/` itself
+       rather than being given an invented folder.

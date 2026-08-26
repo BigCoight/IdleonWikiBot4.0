@@ -180,6 +180,47 @@ class TestCardDropChance:
         assert not CardDropChanceRepo.load(version).contains("CardPack6")
 
 
+def _monster(name: str, kind: str = "Monster") -> dict[str, object]:
+    """The smallest registration `MonsterRepo` will accept, plus its `Type`.
+
+    `Type` is the field this is here for: it is what says whether a card takes
+    the monster's name or the name of what the node yields.
+    """
+    return {
+        "Name": name,
+        "AFKtype": "FIGHTING",
+        "MonsterFace": 0,
+        "MonsterOffsetX": 0,
+        "MonsterOffsetY": 0,
+        "HeightOfMonster": 0,
+        "MonsterMoving": 0,
+        "MovingFrame": 0,
+        "DeathFrame": 0,
+        "RespawnTime": 0,
+        "MonsterHPTotal": 1,
+        "Type": kind,
+        "SpecialType": "_",
+        "ExpGiven": 1,
+        "ExpType": 0,
+        "Defence": 0,
+        "MoveSPEED": 1,
+    }
+
+
+def _item(display: str) -> dict[str, object]:
+    """The smallest item entry `ItemDetailRepo` will accept."""
+    return {
+        "common": {
+            "displayName": display,
+            "sellPrice": "1",
+            "typeGen": "bOre",
+            "ID": "0",
+            "Type": "ORE",
+            "lvReqToCraft": "0",
+        }
+    }
+
+
 class TestCards:
     def test_a_card_knows_its_set_and_place_in_it(self, build: BuildVersion) -> None:
         version = build(
@@ -193,3 +234,48 @@ class TestCards:
         assert repo.require("A0").category == "Blunder Hills"
         assert repo.require("B0").category == "Yum Yum Desert"
         assert repo.require("B0").order == 1
+
+    def test_a_resource_node_card_is_named_after_what_it_yields(
+        self, build: BuildVersion
+    ) -> None:
+        """The maintainer, 2026-08-26: *"the enemies that are technically ore
+        piles"*. The copper vein registers as a monster called `Copper` and its
+        card is the `Copper Ore` card.
+
+        The game says which is which in the registration's own `Type`, so this
+        is a lookup rather than a preference. Asking the item table first got
+        this right and the crystals wrong.
+        """
+        version = build(
+            CardStuff=[[["Copper", "A0", "5", "+{_Base_HP", "12"]]],
+            **{
+                "scripts__MonsterDefinitions": {
+                    "Copper": _monster("Copper", kind="Ore")
+                },
+                "scripts__ItemDefinitions": {"Copper": _item("Copper_Ore")},
+            },
+        )
+        assert CardRepo.load(version).require("A0").display_name == "Copper Ore Card"
+
+    def test_a_monster_that_shares_an_id_with_an_item_keeps_its_own_name(
+        self, build: BuildVersion
+    ) -> None:
+        """`Crystal6` is `Crystal Cuttlefish` and also a shop item called
+        `Gem to W7`, and the card is of the monster.
+
+        Three crystals were published under a gemstone's name until this: a
+        hand-written table covered `Crystal1`-`Crystal3` and went stale when
+        `Crystal4`-`Crystal6` arrived. A table of exceptions cannot cover a
+        collision the game keeps adding to; the `Type` field can.
+        """
+        version = build(
+            CardStuff=[[["Crystal6", "A0", "5", "+{_Base_HP", "12"]]],
+            **{
+                "scripts__MonsterDefinitions": {
+                    "Crystal6": _monster("Crystal_Cuttlefish", kind="Monster")
+                },
+                "scripts__ItemDefinitions": {"Crystal6": _item("Gem_to_W7")},
+            },
+        )
+        name = CardRepo.load(version).require("A0").display_name
+        assert name == "Crystal Cuttlefish Card"

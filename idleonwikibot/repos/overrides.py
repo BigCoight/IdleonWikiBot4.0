@@ -138,6 +138,33 @@ def asset_groups() -> dict[str, str]:
     return groups
 
 
+@lru_cache(maxsize=1)
+def scale_families() -> frozenset[str]:
+    """Family prefixes that are the game's smaller copy of art it already ships.
+
+    2,244 files say so in their own name by ending ``_x1``. These do not: the
+    developer spelled the same idea differently, so ``CardsA0.png`` is the 1x
+    copy of ``2CardsA0.png`` and nothing in either filename says so. The
+    maintainer, 2026-08-26, on the whole ``Cards*`` half: *"just bad naming on
+    the developer"*.
+
+    Listed as exact prefixes rather than a pattern. A wildcard over ``Cards``
+    would take ``CardsBorder`` and ``CardsBlank`` with it, and pictures missing
+    from the export look exactly like pictures the game does not ship.
+
+    Raises:
+        ValueError: If an entry has no prefix. A half-written entry would drop
+            nothing and read as though it had.
+    """
+    prefixes: set[str] = set()
+    for entry in load("scale_families").get("family", []):
+        prefix = str(entry.get("prefix", ""))
+        if not prefix:
+            raise ValueError(f"A scale-family entry has no prefix: {entry}")
+        prefixes.add(prefix)
+    return frozenset(prefixes)
+
+
 @dataclass(frozen=True, slots=True)
 class SaveVerdict:
     """Whether a `save.<container>` attribute is real save state or a cache.

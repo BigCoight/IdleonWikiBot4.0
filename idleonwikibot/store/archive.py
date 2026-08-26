@@ -41,6 +41,7 @@ from pathlib import Path
 from typing import Any
 
 from idleonwikibot import paths
+from idleonwikibot.export.images import Category
 from idleonwikibot.store.blobs import BlobStore
 from idleonwikibot.store.entry import Artefact, VersionEntry
 from idleonwikibot.store.versions import LabelInUse, VersionLabel, VersionTable
@@ -134,7 +135,7 @@ class ArchivedVersion:
             )
         return json.loads(path.read_text(encoding="utf-8"))
 
-    def asset_categories(self) -> dict[str, str]:
+    def asset_categories(self) -> dict[str, Category]:
         """Which repository's subject each asset is a picture of, where one is.
 
         The maintainer, 2026-08-26: *"use the repo to determine the folders"*.
@@ -142,7 +143,7 @@ class ArchivedVersion:
         this answers for a capture whose sections are long gone:
 
         * the filename **is** an item's internal name -- 2,412 images -- so it is
-          a picture of an item;
+          a picture of an item, filed under that item's own ``Type``;
         * the filename is a **monster's** registration key -- 150 -- so it is a
           picture of an enemy;
         * the family carries a **confirmed binding** in `asset_families.toml`, so
@@ -153,11 +154,19 @@ class ArchivedVersion:
         a monster id (decision 117's 52 ids, plus their scale variants), and the
         picture the item route named is the item's icon.
 
+        **A bound row's own category is part of the answer** (decision 128), so
+        `CardsA0.png` reads `Cards/Blunder Hills` rather than `Cards`. Only a
+        binding with a `key` template contributes one: an offset binding indexes
+        the *ordered* export, which keeps the placeholders the keyed export drops,
+        so resolving one from `data.json` would be off by however many
+        placeholders precede it -- and a picture filed under the wrong set is
+        worse than one filed under none.
+
         Returns:
-            Asset path to repository category -- ``Item``, ``Enemies``,
-            ``Worlds/3``. Absent for an asset no repository accounts for, which
-            is 76% of them: the game ships far more pictures than it ships data
-            about, and a category invented for those would be a guess.
+            Asset path to :class:`export.images.Category` -- ``Item``,
+            ``Enemies``, ``Cards`` plus the row's ``Blunder Hills``. Absent for an asset no repository accounts
+            for, which is 73% of them: the game ships far more pictures than it
+            ships data about, and a category invented for those would be a guess.
         """
         from idleonwikibot.repos.overrides import asset_families
         from idleonwikibot.repos.registry import by_name
@@ -169,21 +178,27 @@ class ArchivedVersion:
         if not isinstance(rows, dict):
             return {}
         monsters = set(data.get("Enemies/MonsterRepo", {}))
+        items = data.get("Item/ItemDetailRepo", {})
+        bindings = asset_families()
         bound = {
             prefix: _category_of(binding.repo, by_name)
-            for prefix, binding in asset_families().items()
+            for prefix, binding in bindings.items()
         }
 
-        categories: dict[str, str] = {}
+        categories: dict[str, Category] = {}
         for key, row in rows.items():
             if not isinstance(row, dict):
                 continue
             if row.get("namedBy") == "Item":
-                categories[key] = ITEM_CATEGORY
+                categories[key] = Category(
+                    ITEM_CATEGORY, _item_type(items, str(row.get("name") or ""))
+                )
             elif row.get("name") in monsters:
-                categories[key] = ENEMY_CATEGORY
+                categories[key] = Category(ENEMY_CATEGORY)
             elif (category := bound.get(row.get("family") or "")) is not None:
-                categories[key] = category
+                family = str(row.get("family") or "")
+                within = _row_category(data, category, bindings[family], row)
+                categories[key] = Category(category, within)
         return categories
 
     def asset_names(self) -> dict[str, str]:
@@ -549,6 +564,49 @@ def _write_once(path: Path, produce: Callable[[], bytes]) -> bool:
     path.parent.mkdir(parents=True, exist_ok=True)
     path.write_bytes(produce())
     return True
+
+
+def _item_type(items: Any, internal_name: str) -> str:
+    """The item's own ``Type`` -- ``Helmet``, ``Monster Drop``, ``Boost Food``.
+
+    The maintainer, 2026-08-26: *"item categories should be by their nice type
+    field, if it exists"*. It is nice: 2,458 items carry it, already title-cased
+    and already the words a player would use, so `Item/` becomes a hundred-odd
+    readable folders instead of 2,119 files in one.
+
+    Empty where the item has none, and the picture then sits in `Item/` itself.
+    Inventing a folder for it would be a claim the data does not make.
+    """
+    if not isinstance(items, dict):
+        return ""
+    row = items.get(internal_name)
+    if not isinstance(row, dict):
+        return ""
+    kind = row.get("Type")
+    return kind.strip() if isinstance(kind, str) else ""
+
+
+def _row_category(
+    data: dict[str, Any], category: str, binding: Any, row: dict[str, Any]
+) -> str:
+    """The bound row's own category, where the archived export can reach it.
+
+    Empty whenever anything is missing -- an offset binding, an index past the
+    end of the table, a repository whose rows carry no category. Empty means the
+    picture is filed under the repository alone, which is a true statement about
+    it; a guessed subfolder would not be.
+    """
+    index = row.get("index")
+    if not binding.key or index is None:
+        return ""
+    rows = data.get(f"{category}/{binding.repo}")
+    if not isinstance(rows, dict):
+        return ""
+    target = rows.get(binding.key.format(index=index))
+    if not isinstance(target, dict):
+        return ""
+    within = target.get("category")
+    return within.strip() if isinstance(within, str) else ""
 
 
 def _category_of(repo: str, by_name: Any) -> str:

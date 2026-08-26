@@ -112,3 +112,34 @@ def test_row_name_prefers_the_field_the_model_keys_itself_on() -> None:
     binding = FamilyBinding("NjJupg", "JadeUpgradeRepo", 0, "code")
     assert _row_name(Fake(), 0, binding) == "Quick Ref Access"  # type: ignore[arg-type]
     assert _row_name(Fake(), 7, binding) is None  # type: ignore[arg-type]
+
+
+def test_a_display_name_that_is_the_id_spelled_back_is_not_a_name(
+    assets: AssetRepo,
+) -> None:
+    # `CardsA0`'s row in the item table is called `CardsA0`. Taking it left the
+    # picture named after itself and stopped the card families ever being asked
+    # -- decision 22 in the one place it had not reached (decision 129).
+    asset = by_name(assets, "CardsA0")
+    assert asset.named_by is NamedBy.Family
+    assert asset.display_name == "Green Mushroom Card"
+
+
+def test_the_games_own_placeholder_is_not_a_name(assets: AssetRepo) -> None:
+    # 278 item slots are called `DONTFILL`, which says the slot is unused, not
+    # that the picture is of a thing called DONTFILL. Kept, it named 278
+    # pictures the same and cost 278 disambiguating suffixes.
+    named = [a for a in assets.as_list if a.display_name == "DONTFILL"]
+    assert named == []
+
+
+def test_a_card_reaches_its_monsters_name_through_the_card_table(
+    assets: AssetRepo,
+) -> None:
+    # The multi-hop the brief asked for, and it was already built: the family
+    # binding reaches `CardRepo["A0"]`, whose display name `CardRepo` had
+    # already resolved from `MonsterRepo`. Both card families use it.
+    for name in ("CardsA0", "2CardsA0"):
+        asset = by_name(assets, name)
+        assert asset.named_by is NamedBy.Family
+        assert asset.display_name == "Green Mushroom Card"

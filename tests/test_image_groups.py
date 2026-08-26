@@ -14,6 +14,7 @@ import pytest
 
 from idleonwikibot.export import image_groups
 from idleonwikibot.export.image_groups import group_families, head_word
+from idleonwikibot.export.images import Category
 from idleonwikibot.repos import overrides
 
 #: A one-pixel PNG. The exporter decodes what it writes rather than checking
@@ -179,11 +180,12 @@ class TestTheRepositoryDecidesTheFolder:
             {"id": "assets/data/CopperB0.png", "kind": "IMAGE"},
             {"id": "assets/data/CopperB1.png", "kind": "IMAGE"},
         ]
-        categories = {"assets/data/CopperA0.png": "Item"}
+        categories = {"assets/data/CopperA0.png": Category("Item")}
         folders = _folders(assets, categories)
         assert folders["assets/data/CopperA0.png"] == Path("Item/CopperA")
-        # ...and a sibling with no category still clusters.
-        assert folders["assets/data/CopperB0.png"] == Path("Copper/CopperB")
+        # ...and a sibling with no category still clusters, under `_other/`
+        # since decision 128 -- nothing accounts for it.
+        assert folders["assets/data/CopperB0.png"] == Path("_other/Copper/CopperB")
 
     def test_a_categorised_image_with_no_family_is_not_loose(self) -> None:
         # `Copper.png` has no trailing number, so before this it went to
@@ -191,7 +193,7 @@ class TestTheRepositoryDecidesTheFolder:
         from idleonwikibot.export.images import _folders
 
         assets = [{"id": "assets/data/Copper.png", "kind": "IMAGE"}]
-        folders = _folders(assets, {"assets/data/Copper.png": "Item"})
+        folders = _folders(assets, {"assets/data/Copper.png": Category("Item")})
         assert folders["assets/data/Copper.png"] == Path("Item")
 
     def test_a_nested_category_stays_nested(self) -> None:
@@ -199,8 +201,58 @@ class TestTheRepositoryDecidesTheFolder:
         from idleonwikibot.export.images import _folders
 
         assets = [{"id": "assets/data/Salt.png", "kind": "IMAGE"}]
-        folders = _folders(assets, {"assets/data/Salt.png": "Worlds/3"})
+        folders = _folders(assets, {"assets/data/Salt.png": Category("Worlds/3")})
         assert folders["assets/data/Salt.png"] == Path("Worlds/3")
+
+    def test_a_rows_own_category_replaces_the_family_directory(self) -> None:
+        """Decision 128. The card set is the grouping a reader wants.
+
+        Without this, `Cards/Blunder Hills/CardsA/` subdivides a set by the
+        spelling of the filename -- which is exactly what filing by repository
+        was meant to stop doing.
+        """
+        from idleonwikibot.export.images import _folders
+
+        assets = [
+            {"id": "assets/data/CardsA0.png", "kind": "IMAGE"},
+            {"id": "assets/data/CardsA1.png", "kind": "IMAGE"},
+        ]
+        categories = {
+            "assets/data/CardsA0.png": Category("Cards", "Blunder Hills"),
+            "assets/data/CardsA1.png": Category("Cards", "Blunder Hills"),
+        }
+        folders = _folders(assets, categories)
+        assert folders["assets/data/CardsA0.png"] == Path("Cards/Blunder Hills")
+
+    def test_two_families_may_share_one_card_set(self) -> None:
+        """`CardsA` and `2CardsA` are two pictures of the same cards.
+
+        The duplicate-directory guard is about two *families* landing on one
+        leaf, which would mix them up. Two families landing in one set is the
+        intended reading, so it must not trip -- and it did while the guard was
+        written as "one directory, one family".
+        """
+        from idleonwikibot.export.images import _folders
+
+        assets = [
+            {"id": "assets/data/CardsA0.png", "kind": "IMAGE"},
+            {"id": "assets/data/CardsA1.png", "kind": "IMAGE"},
+            {"id": "assets/data/2CardsA0.png", "kind": "IMAGE"},
+            {"id": "assets/data/2CardsA1.png", "kind": "IMAGE"},
+        ]
+        set_a = Category("Cards", "Blunder Hills")
+        categories = {str(row["id"]): set_a for row in assets}
+        folders = _folders(assets, categories)
+        assert folders["assets/data/2CardsA0.png"] == Path("Cards/Blunder Hills")
+
+    def test_a_picture_no_repository_accounts_for_goes_under_other(self) -> None:
+        """The maintainer: *"the images we really care about are tied to
+        repos"*. 73% of them are not, and they keep the grouping they had."""
+        from idleonwikibot.export.images import _folders
+
+        assets = [{"id": "assets/data/Beach.png", "kind": "IMAGE"}]
+        folders = _folders(assets, {})
+        assert folders["assets/data/Beach.png"] == Path("_other/_loose")
 
 
 class TestTheScaleCopies:
