@@ -2,7 +2,7 @@
 
 Measured against game **1.19**, comparing with `IdleonWikiBot3.0-master`.
 
-**81 of 160 ported — 51%.** 79 outstanding.
+**89 of 160 ported — 56%.** 71 outstanding.
 
 The source tree holds 165 repositories. 5 are deliberately
 dropped and so are left out of the denominator; every one of the
@@ -25,10 +25,10 @@ python -m idleonwikibot.tools.port_coverage --source C:/Users/AJZul/Desktop/Idle
 
 | Bucket | Count |
 | --- | ---: |
-| [Ported](#ported) | 74 |
+| [Ported](#ported) | 82 |
 | [Renamed](#renamed) | 7 |
 | [Dropped](#dropped) | 5 |
-| [Outstanding](#outstanding) | 79 |
+| [Outstanding](#outstanding) | 71 |
 | **Total** | **165** |
 
 ## Outstanding
@@ -40,7 +40,6 @@ What is left, hardest last.
 | [Depends on other repositories](#depends-on-other-repositories) | 23 |
 | [Indexed into a ragged section](#indexed-into-a-ragged-section) | 27 |
 | [Reads more than one section](#reads-more-than-one-section) | 9 |
-| [Section is not a flat table](#section-is-not-a-flat-table) | 8 |
 | [Section is not available](#section-is-not-available) | 2 |
 | [Field mapping cannot be trusted](#field-mapping-cannot-be-trusted) | 6 |
 | [Custom parsing](#custom-parsing) | 1 |
@@ -125,21 +124,6 @@ Two or more tables read side by side. Straightforward by hand; the generator onl
 | `HoleBuildingRepo` | world5/hole | `HolesBuildings` | reads 2 sections: HolesBuildings, HolesInfo |
 | `ButtonTaskRepo` | world7 | `ButtonTasks` | reads 2 sections: ButtonTasks, Research |
 | `SushiStationUpgradeRepo` | world7 | `SushiUPG` | reads 2 sections: SushiUPG, Research |
-
-### Section is not a flat table
-
-The section is a map, or its rows hold lists. Needs the shape stating.
-
-| Repository | Area | Section | Reason |
-| --- | --- | --- | --- |
-| `TaskDescriptionsRepo` | misc | `TaskDescriptions` | section TaskDescriptions holds nested values |
-| `TaskShopDescRepo` | misc | `TaskShopDesc` | section TaskShopDesc holds nested values |
-| `TaskUnlocksRepo` | misc | `TaskUnlocks` | section TaskUnlocks holds nested values |
-| `WeeklyShopRepo` | weeklyboss | `WeeklySHOP` | section WeeklySHOP holds nested values |
-| `PostOfficeRepo` | world2 | `PostOfficePossibleOrders` | section PostOfficePossibleOrders holds nested values |
-| `PetStatRepo` | world4 | `PetStats` | section PetStats holds nested values |
-| `ChapterRepo` | world7/spelunking | `SpelunkChapters` | section SpelunkChapters holds nested values |
-| `DiscoveryRepo` | world7/spelunking | `SpelunkRocks` | section SpelunkRocks holds nested values |
 
 ### Section is not available
 
@@ -246,10 +230,15 @@ Already in 4.0 under the same name.
 | `RandoListRepo` | misc | `RANDOlist` |
 | `SkullShopRepo` | misc | `SkullShopDesc` |
 | `StorageOrderRepo` | misc | `PlayerCapacities` |
+| `TaskDescriptionsRepo` | misc | `TaskDescriptions` |
+| `TaskShopDescRepo` | misc | `TaskShopDesc` |
+| `TaskUnlocksRepo` | misc | `TaskUnlocks` |
 | `WeeklyActionRepo` | weeklyboss | `WeeklyACTION` |
+| `WeeklyShopRepo` | weeklyboss | `WeeklySHOP` |
 | `WeeklyTaskRepo` | weeklyboss | `WeeklyTASK` |
 | `BribeRepo` | world1 | `BribeDescriptions` |
 | `FeatherRepo` | world1 | `Owlz` |
+| `PostOfficeRepo` | world2 | `PostOfficePossibleOrders` |
 | `PostOfficeUpgradesRepo` | world2 | `PostOffUpgradeInfo` |
 | `SigilRepo` | world2 | `SigilDesc` |
 | `AtomColliderRepo` | world3 | `AtomInfo` |
@@ -262,6 +251,7 @@ Already in 4.0 under the same name.
 | `InfiniteTerritoryRepo` | world4 | `TerritoryINF` |
 | `MealRepo` | world4 | `MealINFO` |
 | `PetGeneRepo` | world4 | `PetGenes` |
+| `PetStatRepo` | world4 | `PetStats` |
 | `PetUpgradeRepo` | world4 | `PetUpgradeINFO` |
 | `TerritoryFightRepo` | world4 | `TerritoryInfo` |
 | `ArtifactRepo` | world5 | `ArtifactInfo` |
@@ -287,6 +277,8 @@ Already in 4.0 under the same name.
 | `PoppyUpgradeRepo` | world7 | `Owlz` |
 | `ResearchGridBonusRepo` | world7 | `ResGridSquares` |
 | `ZenithMarketRepo` | world7 | `ZenithMarket` |
+| `ChapterRepo` | world7/spelunking | `SpelunkChapters` |
+| `DiscoveryRepo` | world7/spelunking | `SpelunkRocks` |
 | `UpgradeRepo` | world7/spelunking | `SpelunkUpg` |
 
 ## New in 4.0
