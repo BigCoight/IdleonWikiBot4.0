@@ -298,3 +298,33 @@ decision 131's 1x card copies do.
 139*. The check that would have is beside it: every named sheet's frame count
 has to divide its own picture into a grid. Arithmetic only, 219 sheets in half a
 second, 21 failures the day the names were wrong and none now.
+
+
+### Checking a grid is looking at one now -- 2026-08-26
+
+Decision 141, after "make it as easy as possible for me to manually check every
+sheet".
+
+Three things were wrong with the worklist before it was one:
+
+| | |
+| --- | --- |
+| an override set the grid and the audit withheld it anyway | measured: `ratB` written down as 5x5 stayed withheld. An `overridden` grid is no longer re-judged -- the entry **is** the vouching |
+| a monster with two sheets could not have a grid for each | `ghost` ships two; entries are keyed `(monster, sheet)` now, the stem optional |
+| an empty file said nothing about what was left | every unsure sheet is written out as a `0 x 0` stub, skipped when read, counted in the report |
+
+`python -m idleonwikibot.tools.grid_check --version 1.20a` shows each sheet with
+the grid drawn on it and the cells past the last frame in a second colour --
+those are the ones that have to be empty, so the check is looking rather than
+counting. It redraws as the answer is typed, refuses a grid that does not divide
+the picture, and writes the entry. The file is edited as text so the comments
+above each entry survive.
+
+`docs/sprite-grids.md` gained a link to every sheet, its pixel size, the other
+grids that would divide it, and a gallery of all 76 at the bottom.
+
+**Of the 76, 44 have only one grid that divides the sheet at all** -- for those
+the question is only whether that grid is right -- and **32 are flagged on frame
+shape alone**, the weakest of the four signals. `ratB` is filled in as the
+worked example: five across, five down, all 25 cells drawn, and the audit's only
+complaint was that a rat is 2.81 times as wide as it is tall.
