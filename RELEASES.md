@@ -43,6 +43,32 @@ release that made the move says so in its own entry.
 
 ---
 
+## 4.6.0 — 2026-08-26
+
+**Format version 1 → 2.** The shape of the exported data changed, so a comparison spanning this release reports our own models as the game's until the older capture is re-derived.
+
+- `python -m idleonwikibot sprites` cuts the monster sprite sheets into the
+  three animations the game's own markers divide them into, and writes **284
+  GIFs** into `images/Enemies/Sprites/<world>/` beside the sheets themselves.
+- **The game says which sheet is which monster, and nobody had asked it.**
+  `resources.mbs` carries each sprite's animations, and sprite 2's animation
+  names are the monsters' own registration keys. That reproduces all 135 of the
+  entries the previous tool hardcoded by hand, with no mismatches -- and it is a
+  sixth naming route as well: **219 sprite sheets named**, 5,035 -> 5,250
+  (27.5% -> 28.7%), and the unnamed sweep's `resource` verdict drops 238 -> 19.
+- **The frame grid is the one thing the game does not ship**, so it is worked
+  out from the picture and the frame count, and every cut is measured against
+  the envelope of the twenty cuts known to be right. **101 of 198 come out
+  clean and are written; 97 do not and are not written**; 21 sheets have no
+  possible grid and are cut into nothing. `docs/sprite-grids.md` ranks what is
+  left and `overrides/sprite_grids.toml` always wins.
+- `Pillow` is a new dependency, and the only one: `getbbox()` on an alpha
+  channel does the work the previous tool used OpenCV contours for, so numpy
+  and cv2 were measured as unnecessary rather than assumed to be.
+- Every naming route is now guarded against the game's own placeholder words,
+  not just the item route. Four sprite sheets were all called `Error` and three
+  of them were silently overwriting each other.
+
 ## 4.5.0 — 2026-08-26
 
 - The 631 "missing" sprite atlases were never missing: they are exported under
