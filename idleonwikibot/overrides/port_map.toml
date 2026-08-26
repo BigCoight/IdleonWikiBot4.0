@@ -86,6 +86,16 @@ to = "EtcBonusRepo"
 section = "IDforETCbonus"
 evidence = """Same section and the same id-to-bonus shape. The fork's alias is `IdEctBonus` and its class `EctBonusRepo`, but the game's own section is `IDforETCbonus` -- so the transposed `Ect` was 3.0's, not the game's, and 4.0 spells it `Etc`. Verified by id against the fork's export: 72 shared ids, one difference, id 2 `% DROP CHANCE` -> `% DROP RATE`, which the game renamed after the fork's 2.28-era capture. 35 ids are new since."""
 
+[renamed.DungPassivesRepo]
+to = "DungeonPassiveRepo"
+section = "DungPassiveStats"
+evidence = """Both sections, same six positional columns, same two sources keyed `Dungeon` and `Flurbo` in the same order. Renamed twice over: `Dungeon` spelled out, as `DungeonItemRepo`, `DungeonEnemyRepo`, `DungeonEnhancementRepo` and `DungeonTraitRepo` already are, and singular, because an entry is one source's set and the model is `DungeonPassiveSet`."""
+
+[renamed.StarSignsRepo]
+to = "StarSignRepo"
+section = "StarSigns"
+evidence = """Both sections, all 94 signs, same join on the index `SSignInfoUI` writes in its first column. Singular to match the model `StarSign`, which is this project's convention everywhere else -- `CardRepo`/`Card`, `MonsterRepo`/`Monster`. 4.0 keeps the bonus lines as a list where 3.0 joined them into one space-separated string that cannot be split again, and reports a sign with no interface row instead of raising `StopIteration` on it."""
+
 # ----------------------------------------------------------------------
 # Dropped: deliberately never ported.
 

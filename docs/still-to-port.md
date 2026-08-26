@@ -2,7 +2,7 @@
 
 Measured against game **1.19**, comparing with `IdleonWikiBot3.0-master`.
 
-**89 of 160 ported — 56%.** 71 outstanding.
+**93 of 160 ported — 58%.** 67 outstanding.
 
 The source tree holds 165 repositories. 5 are deliberately
 dropped and so are left out of the denominator; every one of the
@@ -25,10 +25,10 @@ python -m idleonwikibot.tools.port_coverage --source C:/Users/AJZul/Desktop/Idle
 
 | Bucket | Count |
 | --- | ---: |
-| [Ported](#ported) | 82 |
-| [Renamed](#renamed) | 7 |
+| [Ported](#ported) | 84 |
+| [Renamed](#renamed) | 9 |
 | [Dropped](#dropped) | 5 |
-| [Outstanding](#outstanding) | 71 |
+| [Outstanding](#outstanding) | 67 |
 | **Total** | **165** |
 
 ## Outstanding
@@ -39,7 +39,7 @@ What is left, hardest last.
 | --- | ---: |
 | [Depends on other repositories](#depends-on-other-repositories) | 23 |
 | [Indexed into a ragged section](#indexed-into-a-ragged-section) | 27 |
-| [Reads more than one section](#reads-more-than-one-section) | 9 |
+| [Reads more than one section](#reads-more-than-one-section) | 5 |
 | [Section is not available](#section-is-not-available) | 2 |
 | [Field mapping cannot be trusted](#field-mapping-cannot-be-trusted) | 6 |
 | [Custom parsing](#custom-parsing) | 1 |
@@ -115,11 +115,7 @@ Two or more tables read side by side. Straightforward by hand; the generator onl
 
 | Repository | Area | Section | Reason |
 | --- | --- | --- | --- |
-| `DungPassivesRepo` | dungeons | `DungPassiveStats` | reads 2 sections: DungPassiveStats, DungPassiveStats2 |
-| `StarSignsRepo` | misc | `StarSigns` | reads 2 sections: StarSigns, SSignInfoUI |
-| `TomeRepo` | misc | `Tome` | reads 2 sections: Tome, NinjaInfo |
 | `LabBonusRepo` | world4 | `LabMainBonus` | reads 2 sections: LabMainBonus, NinjaInfo |
-| `IslandInfoRepo` | world5 | `IslandInfo` | reads 2 sections: IslandInfo, IslandInfobox |
 | `CosmoUpgradeRepo` | world5/hole | `CosmoUpgrades` | reads 2 sections: CosmoUpgrades, HolesInfo |
 | `HoleBuildingRepo` | world5/hole | `HolesBuildings` | reads 2 sections: HolesBuildings, HolesInfo |
 | `ButtonTaskRepo` | world7 | `ButtonTasks` | reads 2 sections: ButtonTasks, Research |
@@ -176,8 +172,10 @@ a field comparison, checked on every run — see `overrides/port_map.toml`.
 | `DungEnemyRepo` | dungeons | `DungMobs` | `DungeonEnemyRepo` -- Same section, same eight positional columns, same keying by the monster's internal name. Renamed only to spell `Dungeon` out, matching `DungeonItemRepo` and `DungeonEnhancementRepo`, which were renamed the same way for the same reason. 4.0 drops the fork's `getWikiName`, which reached into the monster table from inside the repository; resolving a display name is the consumer's job and it already has `MonsterRepo`. |
 | `DungEnhanceRepo` | dungeons | `DungEnhanceINFO` | `DungeonEnhancementRepo` -- Same section and same tiered shape. 4.0 flattens the tiers and keeps the tier on the row, keying `<tier>:<effect>` because one effect appears in more than one tier with different ranges. |
 | `DungItemRepo` | dungeons | `DungItems` | `DungeonItemRepo` -- Same section, same eight columns, same keying by item name. 4.0 drops the fork's second section `UnlockinRNGitems`, which the fork read to work out which achievement unlocks each item; `UnlockRNG` is not in 1.19, and `DungeonItemRepo`'s docstring records the absence rather than inventing the two fields. |
+| `DungPassivesRepo` | dungeons | `DungPassiveStats` | `DungeonPassiveRepo` -- Both sections, same six positional columns, same two sources keyed `Dungeon` and `Flurbo` in the same order. Renamed twice over: `Dungeon` spelled out, as `DungeonItemRepo`, `DungeonEnemyRepo`, `DungeonEnhancementRepo` and `DungeonTraitRepo` already are, and singular, because an entry is one source's set and the model is `DungeonPassiveSet`. |
 | `DungTraitRepo` | dungeons | `TraitDescriptions` | `DungeonTraitRepo` -- Same section, same nine sets, same rank requirements and the same cut of the 28 descriptions -- verified set by set against the fork's nine hand-written slices, which sum to exactly 28. Renamed only to spell `Dungeon` out, as `DungeonItemRepo`, `DungeonEnhancementRepo` and `DungeonEnemyRepo` were. 4.0 drops the fork's `DungTrait` wrapper model, which held a single `name` field and put a `[{"name": "+5 Max HP"}]` tree in the export to carry a list of strings, and moves the set names and rank requirements into `overrides/dungeon_traits.toml`. |
 | `EnemyDetailsRepo` | enemies | `scripts.MonsterDefinitions` | `MonsterRepo` -- The fork calls the section `Enemies`; its own CodeReader maps that alias straight to `scripts.MonsterDefinitions`, which is what 4.0 reads. All 18 of `EnemyDetails`'s fields appear on `Monster`, snake-cased one for one, and both key on the `addNewMonster` registration name. 4.0 does not carry `DefFor0`, which the fork computes by Newton iteration over `Damages[0]` rather than reading. |
+| `StarSignsRepo` | misc | `StarSigns` | `StarSignRepo` -- Both sections, all 94 signs, same join on the index `SSignInfoUI` writes in its first column. Singular to match the model `StarSign`, which is this project's convention everywhere else -- `CardRepo`/`Card`, `MonsterRepo`/`Monster`. 4.0 keeps the bonus lines as a list where 3.0 joined them into one space-separated string that cannot be split again, and reports a sign with no interface row instead of raising `StopIteration` on it. |
 | `TalentNameRepo` | talents | `TalentIconNames` | `TalentRepo` -- The fork calls the section `TalentNames`; its CodeReader maps that alias to `TalentIconNames`. `TalentName` is `name` and `id`, both of which `Talent` carries with the same meaning and the same index-as-id keying. 4.0 also reads `TalentDescriptions` for two further fields, so it is a superset. `TalentTreeRepo` and `ActiveTalentRepo` are *not* covered by this and remain outstanding -- `TalentOrder` and `atkMoveMap` are different tables. |
 
 ## Dropped
@@ -233,6 +231,7 @@ Already in 4.0 under the same name.
 | `TaskDescriptionsRepo` | misc | `TaskDescriptions` |
 | `TaskShopDescRepo` | misc | `TaskShopDesc` |
 | `TaskUnlocksRepo` | misc | `TaskUnlocks` |
+| `TomeRepo` | misc | `Tome` |
 | `WeeklyActionRepo` | weeklyboss | `WeeklyACTION` |
 | `WeeklyShopRepo` | weeklyboss | `WeeklySHOP` |
 | `WeeklyTaskRepo` | weeklyboss | `WeeklyTASK` |
@@ -261,6 +260,7 @@ Already in 4.0 under the same name.
 | `GamingPaletteRepo` | world5 | `GamingPalette` |
 | `GamingSuperbitsRepo` | world5 | `GamingUpg` |
 | `GamingUpgradeRepo` | world5 | `GamingUpgrades` |
+| `IslandInfoRepo` | world5 | `IslandInfo` |
 | `SlabItemSortRepo` | world5 | `SlabItemSort` |
 | `LampWishRepo` | world5/hole | `LampWishes` |
 | `JadeUpgradeRepo` | world6 | `JadeUpg` |

@@ -1,0 +1,173 @@
+"""Tests for four repositories that read two sections side by side.
+
+The second section is never more of the same: it is a different table describing
+the same things from another angle -- where the interface draws a star sign,
+how many artifacts an island holds, the order the tome lists its lines in. So
+the interesting question in each port is *how the two are joined*, and every
+test below pins one join.
+"""
+
+from __future__ import annotations
+
+import json
+from collections.abc import Callable
+from pathlib import Path
+
+import pytest
+
+from idleonwikibot.repos.dungeons.dungeon_passive_repo import DungeonPassiveRepo
+from idleonwikibot.repos.misc.star_sign_repo import StarSignRepo
+from idleonwikibot.repos.misc.tome_repo import TomeRepo
+from idleonwikibot.repos.version import Version
+from idleonwikibot.repos.world5.island_info_repo import IslandInfoRepo
+
+BuildVersion = Callable[..., Version]
+
+
+@pytest.fixture
+def build(tmp_path: Path) -> BuildVersion:
+    def make(**sections: object) -> Version:
+        directory = tmp_path / "1.00"
+        directory.mkdir(parents=True, exist_ok=True)
+        for name, payload in sections.items():
+            directory.joinpath(f"{name}.json").write_text(
+                json.dumps(payload), encoding="utf-8"
+            )
+        return Version("1.00", tmp_path)
+
+    return make
+
+
+def island(distance: str = "25", clouds: str = "1.2") -> list[str]:
+    return ["Sahara", distance, "0", "-1", "-1", "10", clouds, "0,0", "2"]
+
+
+class TestDungeonPassives:
+    def test_the_section_is_the_source_and_the_key(self, build: BuildVersion) -> None:
+        # Two sections of identical shape. Which source a passive comes from is
+        # the section it sits in and nothing else, so it is the key rather than
+        # a column repeated on every row.
+        row = ["Max@HP", "50", "80", "decay", "_", "HP"]
+        version = build(DungPassiveStats=[row], DungPassiveStats2=[row])
+        sets = DungeonPassiveRepo.load(version)
+        assert set(sets.by_key) == {"Dungeon", "Flurbo"}
+
+    def test_the_games_line_break_is_not_part_of_the_name(
+        self, build: BuildVersion
+    ) -> None:
+        # `Max@HP` is one bonus shown on two lines, not two words joined by a
+        # symbol.
+        version = build(
+            DungPassiveStats=[["Max@HP", "50", "80", "decay", "_", "HP"]],
+            DungPassiveStats2=[],
+        )
+        passives = DungeonPassiveRepo.load(version).require("Dungeon").passives
+        assert str(passives[0].effect) == "Max HP"
+
+
+class TestIslands:
+    def test_the_two_sections_are_joined_by_position(
+        self, build: BuildVersion
+    ) -> None:
+        version = build(
+            IslandInfo=[island(), island("100")],
+            IslandInfobox=[[144, 65, 4, 239], [1, 2, 9, 3]],
+        )
+        islands = IslandInfoRepo.load(version)
+        assert islands.require("Safari Island").artifacts == 4
+        assert islands.require("Beachy Coast").artifacts == 9
+
+    def test_the_first_column_is_not_read(self, build: BuildVersion) -> None:
+        # All 17 rows carry the same literal `Sahara`, so the column identifies
+        # nothing; repeating it on every row would look like data. A row past the
+        # end of the name list is numbered rather than taking that label.
+        version = build(IslandInfo=[island()] * 17, IslandInfobox=[[0, 0, 0]] * 17)
+        islands = IslandInfoRepo.load(version)
+        assert "Sahara" not in islands.by_key
+        assert "Island 16" in islands.by_key
+
+    def test_the_column_that_is_not_a_number_keeps_its_text(
+        self, build: BuildVersion
+    ) -> None:
+        # Two of the 17 rows read `4.6.3` and `9.11`. 3.0 typed this numeric and
+        # its own numeric type swallowed both as -1.
+        version = build(IslandInfo=[island(clouds="4.6.3")], IslandInfobox=[[0, 0, 0]])
+        assert IslandInfoRepo.load(version).require("Safari Island").x1 == "4.6.3"
+
+
+class TestStarSigns:
+    def test_the_join_is_on_the_index_the_game_writes(
+        self, build: BuildVersion
+    ) -> None:
+        # `SSignInfoUI` names the sign it describes in its first column, so the
+        # join uses that rather than assuming the two sections are in step.
+        version = build(
+            StarSigns=[["The_Buff_Guy", "+1%_Total_Damage", "_", "_"], ["Second", "x", "_", "_"]],
+            SSignInfoUI=[["1", "10", "20", "0", "5"], ["0", "48", "82", "0", "0"]],
+        )
+        signs = StarSignRepo.load(version)
+        assert (signs.require("The Buff Guy").x, signs.require("The Buff Guy").y) == (48, 82)
+        assert signs.require("Second").cost == 5
+
+    def test_a_sign_with_no_interface_row_is_reported_not_raised(
+        self, build: BuildVersion
+    ) -> None:
+        # 3.0 searched the second section with `next(filter(...))`, which raises
+        # StopIteration and takes the whole build down.
+        version = build(
+            StarSigns=[["Lonely", "+1%_Damage", "_", "_"]], SSignInfoUI=[]
+        )
+        signs = StarSignRepo.load(version)
+        assert signs.require("Lonely").bonuses == ["+1% Damage"]
+        assert any("no SSignInfoUI row" in problem for problem in version.warnings)
+
+    def test_the_bonus_lines_stay_a_list(self, build: BuildVersion) -> None:
+        # 3.0 joined them with spaces into one string that cannot be split again.
+        # The game's blank `_` pads the unused slots and is left out.
+        version = build(
+            StarSigns=[["Two", "+1%_Damage", "+3_STR", "_"]],
+            SSignInfoUI=[["0", "1", "2", "3", "4"]],
+        )
+        assert StarSignRepo.load(version).require("Two").bonuses == [
+            "+1% Damage",
+            "+3 STR",
+        ]
+
+
+class TestTome:
+    def test_the_interface_order_comes_from_the_second_section(
+        self, build: BuildVersion
+    ) -> None:
+        version = build(
+            Tome=[
+                ["First", "10", "0", "1000", "filler", "desc"],
+                ["Second", "20", "2", "2000", "filler", "desc"],
+            ],
+            NinjaInfo=[[]] * 32 + [["1", "0"]],
+        )
+        tome = TomeRepo.load(version)
+        assert tome.require("First").ui_position == 1
+        assert tome.require("Second").ui_position == 0
+
+    def test_a_line_the_interface_does_not_list_goes_after_the_listed_ones(
+        self, build: BuildVersion
+    ) -> None:
+        # Not at zero, which would collide with the first listed line.
+        version = build(
+            Tome=[["Only", "10", "0", "1000", "filler", "desc"]],
+            NinjaInfo=[[]] * 32 + [[]],
+        )
+        assert TomeRepo.load(version).require("Only").ui_position == 0
+
+    def test_a_scaling_number_nobody_knows_is_refused(
+        self, build: BuildVersion
+    ) -> None:
+        # Publishing the row under a shape it may not have is worse than an
+        # admitted gap: the shape decides how the score is computed.
+        version = build(
+            Tome=[["Odd", "10", "9", "1000", "filler", "desc"]],
+            NinjaInfo=[[]] * 32 + [[]],
+        )
+        tome = TomeRepo.load(version)
+        assert not tome.as_list
+        assert any("scaling type" in problem for problem in version.warnings)

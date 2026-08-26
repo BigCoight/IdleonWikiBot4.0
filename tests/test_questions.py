@@ -328,3 +328,38 @@ def test_models_no_repository_declares_are_counted_not_asked_about() -> None:
     nested = nested_placeholders()
     assert "StampData" in nested
     assert all(name not in {site.model for site in field_sites()} for name in nested)
+
+
+def test_a_repository_reading_two_sections_says_which_holds_its_columns() -> None:
+    # "column 6" does not say column 6 of *what* when a repository reads two
+    # tables. Picking the first declared section would address a column of
+    # whichever happened to be written first -- a plausible-looking wrong answer
+    # rather than an admitted gap.
+    from idleonwikibot.models.base import Model
+    from idleonwikibot.repos.base import Repository
+    from idleonwikibot.tools.unnamed_columns import _section_of
+
+    class Silent(Repository[Model]):
+        sections = ("First", "Second")
+
+        def build(self) -> None:
+            """Never run: the sweep reads the class, it does not build it."""
+
+    with pytest.raises(ValueError, match="columns_from"):
+        _section_of(Silent)
+
+
+def test_a_repository_cannot_name_a_section_it_does_not_read() -> None:
+    from idleonwikibot.models.base import Model
+    from idleonwikibot.repos.base import Repository
+    from idleonwikibot.tools.unnamed_columns import _section_of
+
+    class Wrong(Repository[Model]):
+        sections = ("First", "Second")
+        columns_from = "Third"
+
+        def build(self) -> None:
+            """Never run: the sweep reads the class, it does not build it."""
+
+    with pytest.raises(ValueError, match="not one of the sections"):
+        _section_of(Wrong)

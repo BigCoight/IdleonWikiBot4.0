@@ -364,3 +364,18 @@ in this directory, so they never collide and never need renumbering.
      105 of 115 rocks from the ordered export and shift every index into it. The
      string keeps what the game actually shipped, and the column is on the
      developer question list where the answer will settle its type.
+
+158. **A repository that reads several sections names the one its unnamed
+     columns are in.** Task 09, 2026-08-27. `Repository.columns_from`.
+
+     `tools/unnamed_columns` refused a multi-section repository outright, and it
+     was right to: "column 6" does not say column 6 of *what*, and picking the
+     first declared section would address a column of whichever happened to be
+     written first. But that left `IslandInfoRepo` -- the first such repository
+     with an unnamed column -- unable to ask its question at all, which is the
+     opposite of what the sweep is for.
+
+     So the repository says. `columns_from` is checked against `sections` and a
+     name it does not read is refused, because a wrong section is exactly the
+     confident wrong answer the guard existed to prevent. Left `None` by the
+     repositories reading one section, where there is nothing to disambiguate.

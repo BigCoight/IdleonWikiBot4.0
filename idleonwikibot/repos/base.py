@@ -94,6 +94,14 @@ class Repository[T: Model](ABC):
     #: rather than an admitted gap.
     row_path: typing.ClassVar[tuple[int, str] | None] = None
 
+    #: Which of several sections this repository's rows -- and so its unnamed
+    #: columns -- come from. Only needed where `sections` names more than one:
+    #: with two sections, "column 6" does not say column 6 of *what*, and the
+    #: question is only useful if it names the table. Left `None` by the
+    #: repositories that read exactly one section, where there is nothing to
+    #: disambiguate.
+    columns_from: typing.ClassVar[str | None] = None
+
     def __init__(self, version: Version) -> None:
         self.version = version
         self._by_key: dict[str, T] = {}
@@ -349,6 +357,7 @@ _NOT_DEPENDENCIES = {
     "ts_keyed",
     "names_from",
     "row_path",
+    "columns_from",
     "version",
 }
 
