@@ -12,7 +12,7 @@ from pathlib import Path
 
 import pytest
 
-from extract.source import (
+from idleonwikibot.extract.source import (
     APP_ID,
     BUNDLE_PATH,
     AsarArchive,
@@ -146,7 +146,7 @@ class TestEndToEnd:
     def test_a_bundle_read_from_an_archive_extracts(
         self, steam: Path, tmp_path: Path
     ) -> None:
-        from extract.runner import extract_bundle, load_section
+        from idleonwikibot.extract.runner import extract_bundle, load_section
 
         root = tmp_path / "sections"
         report = extract_bundle(load_bundle(game_dir=steam), "1.19", root)

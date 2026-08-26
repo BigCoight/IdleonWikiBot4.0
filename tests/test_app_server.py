@@ -16,9 +16,9 @@ from urllib.request import urlopen
 
 import pytest
 
-from app.server import ArchiveServer, Handler
-from store.archive import Archive
-from store.entry import Artefact, VersionEntry
+from idleonwikibot.app.server import ArchiveServer, Handler
+from idleonwikibot.store.archive import Archive
+from idleonwikibot.store.entry import Artefact, VersionEntry
 
 MANIFEST = {"version": "1.19", "sections": [{"name": "S", "status": "extracted", "entries": 1}]}
 RULES = {"Fn.R": {"formula": "return 1", "calls": [], "state": [], "params": []}}

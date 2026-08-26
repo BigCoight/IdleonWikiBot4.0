@@ -12,11 +12,11 @@ from pathlib import Path
 
 import pytest
 
-from extract.locate import find_definitions, parse
-from logic.annotate import Annotator
-from logic.dispatch import branches_of, find_branch, logic_functions
-from logic.rewrite import Rewriter
-from repos.version import Version
+from idleonwikibot.extract.locate import find_definitions, parse
+from idleonwikibot.logic.annotate import Annotator
+from idleonwikibot.logic.dispatch import branches_of, find_branch, logic_functions
+from idleonwikibot.logic.rewrite import Rewriter
+from idleonwikibot.repos.version import Version
 
 BUNDLE = b"""
 r._customBlock_Demo = function (e) {
@@ -249,7 +249,7 @@ class TestAgainstTheRealBundle:
     """The shape the whole thing depends on: flat `if ("Name" == e)` sequences."""
 
     def test_the_real_dispatch_shape_still_holds(self) -> None:
-        from logic.report import Decipherer
+        from idleonwikibot.logic.report import Decipherer
 
         try:
             decipherer = Decipherer("1.19")
@@ -260,7 +260,7 @@ class TestAgainstTheRealBundle:
         assert sum(names.values()) > 500
 
     def test_a_known_formula_reads_cleanly(self) -> None:
-        from logic.report import Decipherer
+        from idleonwikibot.logic.report import Decipherer
 
         try:
             decipherer = Decipherer("1.19")
@@ -270,7 +270,7 @@ class TestAgainstTheRealBundle:
         assert result.formula == 'return 1 + StampBonus("QuestExp") / 100'
 
     def test_a_rule_reports_the_inputs_it_reads(self) -> None:
-        from logic.report import Decipherer
+        from idleonwikibot.logic.report import Decipherer
 
         try:
             decipherer = Decipherer("1.19")
@@ -323,18 +323,18 @@ class TestInlining:
 
 class TestPlainNumbers:
     def test_scientific_notation_becomes_digits(self) -> None:
-        from logic.rewrite import plain_number
+        from idleonwikibot.logic.rewrite import plain_number
 
         assert plain_number("2e3") == "2000"
         assert plain_number("86e3") == "86000"
 
     def test_small_fractions_stay_readable(self) -> None:
-        from logic.rewrite import plain_number
+        from idleonwikibot.logic.rewrite import plain_number
 
         assert plain_number("1e-5") == "0.00001"
 
     def test_ordinary_numbers_are_untouched(self) -> None:
-        from logic.rewrite import plain_number
+        from idleonwikibot.logic.rewrite import plain_number
 
         assert plain_number("7") == "7"
         assert plain_number("0.5") == "0.5"
@@ -349,7 +349,7 @@ class TestSectionIndexAnnotation:
     ) -> Iterator[Annotator]:
         import shutil
 
-        from repos.overrides import OVERRIDES_DIR, load, placeholder_names
+        from idleonwikibot.repos.overrides import OVERRIDES_DIR, load, placeholder_names
 
         fake = tmp_path / "overrides"
         fake.mkdir()
@@ -359,7 +359,7 @@ class TestSectionIndexAnnotation:
         )
         for name in ("logic_ids", "placeholders"):
             shutil.copy(OVERRIDES_DIR / f"{name}.toml", fake / f"{name}.toml")
-        monkeypatch.setattr("repos.overrides.OVERRIDES_DIR", fake)
+        monkeypatch.setattr("idleonwikibot.repos.overrides.OVERRIDES_DIR", fake)
         load.cache_clear()
         placeholder_names.cache_clear()
 

@@ -6,8 +6,14 @@ from pathlib import Path
 
 import pytest
 
-from logic.markdown import _fold, anchor, function_page, index_page, rule_section
-from logic.report import Deciphered
+from idleonwikibot.logic.markdown import (
+    _fold,
+    anchor,
+    function_page,
+    index_page,
+    rule_section,
+)
+from idleonwikibot.logic.report import Deciphered
 
 KNOWN = {"ArbitraryCode": {"CrystalSpawn", "CrystalSpawnCAP"}}
 
@@ -109,7 +115,7 @@ class TestPages:
 
 class TestAgainstTheRealBundle:
     def test_writing_every_page(self, tmp_path: Path) -> None:
-        from logic.markdown import write_all
+        from idleonwikibot.logic.markdown import write_all
 
         try:
             written = write_all("1.19", tmp_path)

@@ -1,0 +1,70 @@
+"""Every directory the code reaches for, derived once and named.
+
+Two roots, and the distinction between them is the point. :data:`PACKAGE_ROOT` is
+this package; :data:`REPO_ROOT` is the checkout that contains it. They differ by
+one level, and at a call site that difference is invisible -- which is exactly how
+a root comes to resolve somewhere plausible and wrong. Before the collapse into
+one package (decision 102) twelve modules each spelled out their own
+``Path(__file__).resolve().parent.parent / ...``; the same expression now means
+two different things depending on where the module sits, so it is written here
+instead of by feel.
+
+The second distinction is the one the layout exists to teach.
+:data:`GENERATED_ROOT` can be deleted at any moment and rebuilt from the installed
+game with two commands. :data:`ARCHIVE_ROOT` cannot be rebuilt from anything --
+Steam overwrites the bundle in place, so an old build cannot be fetched again --
+and it is deliberately *not* a child of the generated tree (decisions 50 and 102).
+
+These are defaults, not constants the code reaches for mid-run. A command is
+handed ``args.sections_root`` and passes it down; a run pointed at another
+directory stays pointed there all the way through.
+"""
+
+from __future__ import annotations
+
+from pathlib import Path
+
+#: The `idleonwikibot` package itself. Anything shipped *as part of the code*
+#: hangs off this -- the jinja2 templates, and the model and repository files
+#: `tools/port.py` generates.
+PACKAGE_ROOT = Path(__file__).resolve().parent
+
+#: The checkout. Everything a human maintains or the tools write for one --
+#: `docs/`, `overrides/`, `changes/`, `RELEASES.md` -- hangs off this.
+REPO_ROOT = PACKAGE_ROOT.parent
+
+#: Regenerable, and freely deletable. Two commands rebuild all of it from the
+#: installed game. Grouped under one parent so that fact is visible from `ls`.
+GENERATED_ROOT = REPO_ROOT / "generated"
+
+#: One subdirectory of extracted JSON per version, written by `extract`.
+SECTIONS_ROOT = GENERATED_ROOT / "sections"
+
+#: One subdirectory of exported JSON, TypeScript and rewritten logic per version.
+EXPORTED_ROOT = GENERATED_ROOT / "exported"
+
+#: Unpacked pictures and re-derived captures. Derived from the archive, never the
+#: other way round, which is why it lives out here rather than inside it.
+CACHE_ROOT = GENERATED_ROOT / "cache"
+
+#: The version archive. The one directory in this repository that cannot be
+#: rebuilt from anything, and the only copy of the game files it holds.
+ARCHIVE_ROOT = REPO_ROOT / "archive"
+
+#: Hand-maintained TOML: anything a human worked out and confirmed.
+OVERRIDES_DIR = REPO_ROOT / "overrides"
+
+#: Prose, plus the reports the tools write for a human to read.
+DOCS_ROOT = REPO_ROOT / "docs"
+
+#: The *game's* patch notes, one file per captured build. Not `RELEASES.md`,
+#: which is this project's own history -- two things called changelog in one
+#: repository is a trap every future reader walks into once.
+CHANGELOG_ROOT = DOCS_ROOT / "changelog"
+
+#: Unreleased change fragments, one per task, which `release` folds into
+#: `RELEASES.md` on `main` after a merge.
+CHANGES_ROOT = REPO_ROOT / "changes"
+
+#: jinja2 templates. Part of the code, so inside the package.
+TEMPLATES_ROOT = PACKAGE_ROOT / "templates"

@@ -5,8 +5,8 @@ from __future__ import annotations
 import pytest
 from pydantic import ValidationError
 
-from models.base import Model, RowWidthError, column
-from models.types import Count, DisplayText, Flag, Numeric
+from idleonwikibot.models.base import Model, RowWidthError, column
+from idleonwikibot.models.types import Count, DisplayText, Flag, Numeric
 
 
 class Upgrade(Model):

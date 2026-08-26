@@ -91,9 +91,10 @@ def test_rows_are_matched_by_key_not_position() -> None:
 ## Tooling
 
 - `ruff check .` clean; line length 90.
-- `mypy` clean over `extract`, `models`, `repos`, `logic`, `export`, `tools`,
-  `cli.py`, `tests`. Any new top-level package must be added to `pyproject.toml`'s
-  `files` list or it silently escapes type checking.
+- `mypy` clean over `idleonwikibot` and `tests`, which since decision 102 is the
+  whole tree. A new subpackage under `idleonwikibot/` is covered automatically;
+  a new *top-level* directory of Python is not, and must be added to
+  `pyproject.toml`'s `files` list or it silently escapes type checking.
 - Run all three before declaring anything done:
 
 ```bash

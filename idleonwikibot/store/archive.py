@@ -1,0 +1,491 @@
+"""The archive on disk: its register, its layout, and reading a capture back.
+
+::
+
+    archive/
+      index.json              the register, in capture order
+      bundles/<hash>.js.gz    the game's N.js, gzipped 5.5:1
+      paks/<hash>.pak         default.pak, stored raw -- it does not compress
+      <hash>/                 what our code made of that bundle, at the time
+        manifest.json         section inventory
+        assets.json           asset list, with content hashes
+        rules.json            deciphered logic
+        data.json             every keyed repository, merged
+      blobs/<aa>/<hash>.png   frozen; see store.blobs
+
+**The inputs are the half that cannot be replaced.** Steam overwrites the bundle
+in place and a pak only exists for the build currently installed, so an input not
+archived on the day is gone. The derived directory beside it is kept as well
+(decision 97), because it is the record of what our code produced *at the time* --
+re-deriving it later from the bundle answers a different question, and a report
+that cannot tell the two apart is how a patch came to look like it changed 272
+cards when it changed one.
+
+Six captures predate decision 88 and live under their label rather than their
+hash. They are not moved: decision 71 keeps everything that already exists, and a
+register that records where each capture is does not need them all in one shape.
+
+Order in ``index.json`` is capture order and nothing sorts it. The labels are
+hand-supplied and do not sort -- ``1.19`` is newer than ``2.35``, because the game
+was renumbered -- so the position in the list is the only thing that can say which
+capture came last.
+"""
+
+from __future__ import annotations
+
+import gzip
+import json
+from collections.abc import Callable
+from dataclasses import dataclass, field
+from pathlib import Path
+from typing import Any
+
+from idleonwikibot import paths
+from idleonwikibot.store.blobs import BlobStore
+from idleonwikibot.store.entry import Artefact, VersionEntry
+from idleonwikibot.store.versions import LabelInUse, VersionLabel, VersionTable
+
+ARCHIVE_ROOT = paths.ARCHIVE_ROOT
+
+#: The register.
+INDEX = "index.json"
+
+#: Where the content-addressed images live, relative to the archive root. Frozen
+#: since decision 98 -- read from, never written to.
+BLOBS = "blobs"
+
+#: The game's own inputs, named by short hash (decision 88).
+BUNDLES = "bundles"
+PAKS = "paks"
+
+#: Suffixes for the two inputs. The bundle is gzipped because it goes 5.5:1; the
+#: pak is not, because it returns 1.03:1 and is already 41 MB.
+BUNDLE_SUFFIX = ".js.gz"
+PAK_SUFFIX = ".pak"
+
+
+class MissingArtefact(FileNotFoundError):
+    """A capture does not hold the file a comparison needs."""
+
+
+class LabelConflict(Exception):
+    """Two different bundles want the same label."""
+
+
+@dataclass(frozen=True)
+class ArchivedVersion:
+    """One capture, and the artefacts it holds."""
+
+    entry: VersionEntry
+    directory: Path
+    #: The archive it came out of, so a reader can reach its inputs.
+    archive: Archive | None = None
+
+    @property
+    def label(self) -> str:
+        return self.entry.label
+
+    def path(self, artefact: Artefact) -> Path:
+        return self.directory / artefact.filename
+
+    def holds(self, artefact: Artefact) -> bool:
+        return self.path(artefact).is_file()
+
+    @property
+    def has_bundle(self) -> bool:
+        return self.archive is not None and self.archive.has_bundle(self.entry.sha256)
+
+    @property
+    def has_pak(self) -> bool:
+        return self.archive is not None and self.archive.has_pak(self.entry.sha256)
+
+    def inputs(self) -> str:
+        """What of the game's own files this capture kept, for `archive list`."""
+        held = [
+            name
+            for name, present in (("bundle", self.has_bundle), ("pak", self.has_pak))
+            if present
+        ]
+        return "+".join(held) or "-"
+
+    def read(self, artefact: Artefact) -> Any:
+        """One artefact's contents.
+
+        Raises:
+            MissingArtefact: If this capture does not hold it. The message names
+                the command that writes it, because reporting "no changes" for a
+                comparison that could not be made is the failure this whole
+                package exists to prevent.
+        """
+        path = self.path(artefact)
+        if not path.is_file():
+            raise MissingArtefact(
+                f"{self.label} has no {artefact.filename}, so {artefact.describes} "
+                f"cannot be compared.\nIt is written by:\n    "
+                f"{artefact.produced_by(self.label)}"
+            )
+        return json.loads(path.read_text(encoding="utf-8"))
+
+    def asset_names(self) -> dict[str, str]:
+        """What each asset depicts, from the archived export.
+
+        ``AssetRepo`` is keyed by path and its keyed and ordered exports are
+        identical -- 17,936 rows either way on 1.19, none of them placeholders --
+        so the merged ``data.json`` carries the names and the ordered export does
+        not need archiving as well.
+
+        Absent is fine: the asset diff still runs, it just reads in the game's
+        internal names.
+        """
+        if not self.holds(Artefact.DATA):
+            return {}
+        rows = self.read(Artefact.DATA).get("Misc/AssetRepo", {})
+        if not isinstance(rows, dict):
+            return {}
+        return {
+            key: row["displayName"]
+            for key, row in rows.items()
+            if isinstance(row, dict) and row.get("displayName")
+        }
+
+
+@dataclass(frozen=True)
+class Archive:
+    """The archive root, and the register of what is in it."""
+
+    root: Path = ARCHIVE_ROOT
+    #: An explicit label table. Almost never given -- see :attr:`versions`.
+    version_table: VersionTable | None = None
+
+    @property
+    def versions(self) -> VersionTable:
+        """Where this archive's labels live.
+
+        The real archive uses the committed table under ``overrides/``, which is
+        decision 88's whole point: the labels are then held somewhere git can
+        protect, while ``archive/`` is gitignored.
+
+        **A scratch archive gets a table of its own, beside it.** A test or a
+        throwaway root that shared the project's table could rename a real
+        capture, and a capture writes a row without being asked -- so the sharing
+        would not even be visible in the calling code.
+        """
+        if self.version_table is not None:
+            return self.version_table
+        if self.root == ARCHIVE_ROOT:
+            return VersionTable()
+        return VersionTable(self.root / "versions.toml")
+
+    @property
+    def index_path(self) -> Path:
+        return self.root / INDEX
+
+    @property
+    def blobs(self) -> BlobStore:
+        """The frozen image store. Read from; never added to (decision 98).
+
+        Its contents are the bytes the pak stored, which are compressed. Read one
+        through :func:`store.images.picture_bytes` rather than directly, or the
+        `.png` you get back will be a gzip stream.
+        """
+        return BlobStore(self.root / BLOBS)
+
+    def directory(self, entry: VersionEntry) -> Path:
+        return self.root / entry.directory
+
+    # ------------------------------------------------------------------
+    # the game's own inputs
+    # ------------------------------------------------------------------
+
+    def bundle_path(self, sha256: str) -> Path:
+        return self.root / BUNDLES / f"{sha256[:12]}{BUNDLE_SUFFIX}"
+
+    def pak_path(self, sha256: str) -> Path:
+        return self.root / PAKS / f"{sha256[:12]}{PAK_SUFFIX}"
+
+    def has_bundle(self, sha256: str) -> bool:
+        return self.bundle_path(sha256).is_file()
+
+    def has_pak(self, sha256: str) -> bool:
+        return self.pak_path(sha256).is_file()
+
+    def read_bundle(self, sha256: str) -> bytes:
+        """The archived ``N.js``, decompressed.
+
+        Raises:
+            MissingArtefact: If this build's bundle was never archived. Nothing
+                can produce it -- Steam overwrites the file in place -- so the
+                message says that rather than naming a command.
+        """
+        path = self.bundle_path(sha256)
+        if not path.is_file():
+            raise MissingArtefact(
+                f"No bundle archived for {sha256[:12]}, so nothing can be "
+                f"re-derived from it. Steam overwrites N.js in place, so a build "
+                f"whose bundle was not archived on the day cannot be fetched again."
+            )
+        return gzip.decompress(path.read_bytes())
+
+    def store_bundle(self, sha256: str, data: bytes) -> bool:
+        """Archive one ``N.js``, gzipped.
+
+        Returns:
+            True if this call wrote it, False if it was already archived. An
+            archived input is never overwritten: it is the one thing here that
+            cannot be made again, and a re-capture has no business touching it.
+        """
+        return _write_once(self.bundle_path(sha256), lambda: gzip.compress(data))
+
+    def store_pak(self, sha256: str, data: bytes) -> bool:
+        """Archive one ``default.pak``, raw -- it returns 1.03:1 from gzip.
+
+        Returns:
+            True if this call wrote it, False if it was already archived.
+        """
+        return _write_once(self.pak_path(sha256), lambda: data)
+
+    # ------------------------------------------------------------------
+    # the register
+    # ------------------------------------------------------------------
+
+    def entries(self) -> list[VersionEntry]:
+        """Every capture, in capture order, labelled from the version table.
+
+        An absent index is an empty archive, not an error -- that is a fresh
+        checkout.
+
+        Raises:
+            ValueError: If the index exists but holds no list of versions. The
+                one directory with no second copy does not get to be guessed at.
+        """
+        if not self.index_path.is_file():
+            return []
+        payload = json.loads(self.index_path.read_text(encoding="utf-8"))
+        versions = payload.get("versions", [])
+        if not isinstance(versions, list):
+            raise ValueError(f"{self.index_path} has no list of versions.")
+        labels = {row.sha256: row.label for row in self.versions.rows()}
+        return [
+            VersionEntry.from_json(row, labels.get(str(row.get("sha256", ""))))
+            for row in versions
+        ]
+
+    def write(self, entries: list[VersionEntry]) -> None:
+        """Replace the register with these entries, in this order.
+
+        Order is capture order and is meaningful, so this writes the list it is
+        given rather than sorting. The whole file is rewritten each time: it is a
+        few hundred lines, and a partial update to the index of the one
+        directory with no second copy is not worth the speed.
+        """
+        self.root.mkdir(parents=True, exist_ok=True)
+        self.index_path.write_text(
+            json.dumps(
+                {"versions": [entry.to_json() for entry in entries]},
+                indent=2,
+                ensure_ascii=False,
+            )
+            + "\n",
+            encoding="utf-8",
+        )
+
+    def find(self, sha256: str) -> VersionEntry | None:
+        """The capture of this exact bundle, if there is one."""
+        return next((e for e in self.entries() if e.sha256 == sha256), None)
+
+    def open(self, entry: VersionEntry) -> ArchivedVersion:
+        return ArchivedVersion(entry, self.directory(entry), self)
+
+    def by_label(self, label: str) -> ArchivedVersion:
+        """One capture by its label.
+
+        Raises:
+            KeyError: If nothing is captured under that label.
+        """
+        for entry in self.entries():
+            if entry.label == label:
+                return self.open(entry)
+        known = ", ".join(entry.label for entry in self.entries()) or "nothing"
+        raise KeyError(f"No capture labelled {label!r}. The archive holds: {known}")
+
+    def last(self, count: int = 2) -> list[ArchivedVersion]:
+        """The most recently captured versions, oldest of them first."""
+        return [self.open(entry) for entry in self.entries()[-count:]]
+
+    def resolve_pair(
+        self, old: str | None, new: str | None
+    ) -> tuple[ArchivedVersion, ArchivedVersion]:
+        """Which two captures a changelog means, for the CLI and the app alike.
+
+        No arguments is the last two in capture order -- not label order, because
+        the labels are hand-supplied and two numbering schemes are already in the
+        archive. One argument names the later of the pair and the one captured
+        before it is the earlier, which is the question actually being asked when
+        a single version is named.
+
+        Raises:
+            ValueError: If the archive does not hold enough captures.
+            KeyError: If a named label is not in it.
+        """
+        if old is not None and new is not None:
+            return self.by_label(old), self.by_label(new)
+
+        entries = self.entries()
+        if len(entries) < 2:
+            raise ValueError(
+                f"The archive holds {len(entries)} capture(s) and a changelog "
+                f"needs two. Capture a version that is already extracted with:\n"
+                f"    python -m idleonwikibot archive capture --version <n>"
+            )
+        if old is None:
+            return self.open(entries[-2]), self.open(entries[-1])
+
+        labels = [entry.label for entry in entries]
+        if old not in labels:
+            raise KeyError(f"No capture labelled {old!r}. The archive holds: {labels}")
+        position = labels.index(old)
+        if position == 0:
+            raise ValueError(f"{old} is the first capture; nothing precedes it.")
+        return self.open(entries[position - 1]), self.open(entries[position])
+
+    def record(self, entry: VersionEntry) -> bool:
+        """Put a capture in the register, replacing an earlier one in place.
+
+        Replacing in place rather than appending is what keeps capture order
+        meaningful when a version is re-captured: a rebuilt 1.18 is still the
+        1.18 that came before 1.19, whatever day the rebuild happened.
+
+        Matched on the hash alone. It used to also match on the label, and take a
+        ``force`` flag to say which of two clashing bundles won -- which is what
+        made the label an identity, since a re-capture under a new name left two
+        entries for one bundle. Labels now live in the version table and clash
+        there, where the fix is one line.
+
+        The label is written to that table here rather than by the caller, so
+        that a row in the register always has a name. A hash the table already
+        knows keeps the name it has: a re-capture must not undo a label somebody
+        corrected by hand, which is the whole reason the label stopped being a
+        directory name.
+
+        Returns:
+            True if this call named the bundle for the first time.
+
+        Raises:
+            LabelConflict: If a different bundle already answers to this label.
+        """
+        try:
+            named = self.versions.record(
+                VersionLabel(entry.sha256, entry.label, entry.steam_build)
+            )
+        except LabelInUse as error:
+            raise LabelConflict(str(error)) from error
+        entries = self.entries()
+        for position, existing in enumerate(entries):
+            if existing.sha256 == entry.sha256:
+                entries[position] = entry
+                break
+        else:
+            entries.append(entry)
+        self.write(entries)
+        return named
+
+    def relabel(self, old: str, new: str) -> str:
+        """Rename one capture, touching no archived byte.
+
+        Returns:
+            The short hash of the capture that was renamed.
+
+        Raises:
+            KeyError: If nothing is labelled ``old``.
+            LabelConflict: If ``new`` already names a different bundle.
+        """
+        try:
+            return self.versions.relabel(old, new).short_hash
+        except LabelInUse as error:
+            raise LabelConflict(str(error)) from error
+
+    def forget(self, label: str, inputs: bool = False) -> ForgetResult:
+        """Remove one capture from the register, without a hand-edit.
+
+        The register row and the derived directory both regenerate from the
+        archived bundle, which is what decision 97 keeps them alongside. The
+        bundle and the pak regenerate from nothing at all, so they are left where
+        they are and reported, unless ``inputs`` explicitly asks otherwise.
+
+        Args:
+            label: Which capture.
+            inputs: Also delete the archived bundle and pak. Irreversible.
+
+        Raises:
+            KeyError: If nothing is captured under that label.
+        """
+        version = self.by_label(label)
+        entry = version.entry
+        result = ForgetResult(label=label, sha256=entry.sha256)
+
+        if version.directory.is_dir():
+            for child in sorted(version.directory.rglob("*"), reverse=True):
+                if child.is_file():
+                    child.unlink()
+                else:
+                    child.rmdir()
+            version.directory.rmdir()
+            result.directory = version.directory
+
+        self.write([e for e in self.entries() if e.sha256 != entry.sha256])
+        self.versions.forget(entry.sha256)
+
+        for path, kept in (
+            (self.bundle_path(entry.sha256), not inputs),
+            (self.pak_path(entry.sha256), not inputs),
+        ):
+            if not path.is_file():
+                continue
+            if kept:
+                result.kept.append(path)
+            else:
+                path.unlink()
+                result.removed.append(path)
+        return result
+
+
+@dataclass
+class ForgetResult:
+    """What `archive forget` removed, and what it deliberately did not."""
+
+    label: str
+    sha256: str
+    directory: Path | None = None
+    #: Inputs left in place, because they cannot be made again.
+    kept: list[Path] = field(default_factory=list)
+    #: Inputs deleted, because ``--inputs`` asked for it.
+    removed: list[Path] = field(default_factory=list)
+
+    def render(self) -> str:
+        lines = [f"forgot {self.label}  ({self.sha256[:12]})"]
+        lines.append("  register entry removed")
+        if self.directory is not None:
+            lines.append(f"  removed {self.directory}")
+        for path in self.removed:
+            lines.append(f"  removed {path}  -- this cannot be fetched again")
+        for path in self.kept:
+            lines.append(f"  kept    {path}")
+        if self.kept:
+            lines.append(
+                "  The inputs are left because nothing can produce them again. "
+                "Pass --inputs to delete them too."
+            )
+        return "\n".join(lines)
+
+
+def _write_once(path: Path, produce: Callable[[], bytes]) -> bool:
+    """Write a file only if it is not there, and say whether it wrote.
+
+    ``produce`` is a callable rather than the bytes themselves so that gzipping
+    23.5 MB is not paid for on a re-capture that is about to skip the write.
+    """
+    if path.is_file():
+        return False
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_bytes(produce())
+    return True

@@ -133,7 +133,7 @@ whether that is worth waiting for.
 
 Settled with the maintainer on 2026-08-25: **twenty proposals per round.**
 
-`python -m tools.asset_families` regenerates `docs/asset-families.md`, which now
+`python -m idleonwikibot.tools.asset_families` regenerates `docs/asset-families.md`, which now
 opens with a **"This round"** section: the twenty best-evidenced candidates, each
 with its evidence and a ready-to-paste TOML stub, above the full ranked table.
 

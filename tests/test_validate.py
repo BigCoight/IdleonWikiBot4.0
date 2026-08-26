@@ -7,7 +7,7 @@ from pathlib import Path
 
 import pytest
 
-from export.validate import compare_repo, render
+from idleonwikibot.export.validate import compare_repo, render
 
 
 def write(root: Path, kind: str, category: str, name: str, payload: object) -> None:

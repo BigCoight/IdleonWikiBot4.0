@@ -176,7 +176,7 @@ evidence = "?"
 
 ### `WorshipSkull` -- 12 files, 1..12
 
-Built where the game reads `Platforms`, `ItemToDisplayStats`, but no repository owning one of those is the right size. Which table does the number count through?
+Built where the game reads `Platforms`, `ItemDefinitionsGET`, but no repository owning one of those is the right size. Which table does the number count through?
 
 - Built in: `SkillStats`, `skillstats2`
 - Same size as: LampWish -- a hint only
@@ -366,7 +366,7 @@ hints and nothing more.
 | `NjItem` | 15 | 0..14 | — | `Ninja` | `performETCaction`, `Ninja.GenerateItem` | AtomCollider | DungeonItem, ItemDetail, SpecificItem |
 | `Fish` | 14 | 1..14 | — | `MonsterDefinitionsGET`, `MonsterAlive` | `CreateMonster`, `ResourceGather` | DungeonEnhancement, DreamUpgrade | BigFishBonus, FishingToolkit, CardDropChance |
 | `FishingRod` (as `Fishing`) | 13 | 1..13 | — | `MonsterDefinitionsGET`, `AFKtarget` | `AFKgains`, `AFKfoodsTimeRedux` | PetUpgrade | FishingToolkit, BigFishBonus, CardDropChance |
-| `WorshipSkull` (as `Worship`) | 12 | 1..12 | — | `Platforms`, `ItemToDisplayStats` | `SkillStats`, `skillstats2` | LampWish | SkullShop |
+| `WorshipSkull` (as `Worship`) | 12 | 1..12 | — | `Platforms`, `ItemDefinitionsGET` | `SkillStats`, `skillstats2` | LampWish | SkullShop |
 | `CritterCard` (as `Critter`) | 11 | 1..11 | — | `CurrentMap` | `TrappingStuffs` | SaltLick | Card, CardDropChance |
 | `PetEgg` | 11 | 1..11 | — | `Breeding`, `ItemQuantity` | `SkullShopDesc`, `MonsterDrops` | SaltLick | PetGene, PetUpgrade |
 | `Dung` | 8 | 1..8 | — | `EquipmentOrder`, `InventoryOrder` | `TotalStats` | DivinityStyle, SummonUnit | DungeonItem, DungeonEnhancement, CardDropChance |
@@ -383,7 +383,7 @@ hints and nothing more.
 | `StatusSkull` | 17 | 0..16 | — | `PixelHelperActor`, `Holes` | `MonsterKill`, `dungeonKill` | — | SkullShop |
 | `Bug` | 15 | 1..15 | — | `MonsterDefinitionsGET`, `MapMonstersList` | `PlayerReach`, `NonDMGLinemonsterTypes` | AtomCollider | — |
 | `FoodG` | 15 | 1..15 | — | `OptionsListAccount`, `ItemQuantity` | `QuestComplete`, `1second` | AtomCollider | — |
-| `Line` | 15 | 1..15 | — | `DummyListDMGpixel`, `FishingToolkitOwned` | `CreateDmgPixel` | AtomCollider | — |
+| `Line` | 15 | 1..15 | — | `DummyListDMGpixel`, `FamilyValuesMap` | `CreateDmgPixel` | AtomCollider | — |
 | `CatchingNet` (as `Catching`) | 13 | 1..13 | — | `MonsterDefinitionsGET`, `AFKtarget` | `AFKgains`, `CastAttack2` | PetUpgrade | — |
 | `MaxCapBagB` (as `Max`) | 13 | 0..12 | — | `AFKtarget`, `MonsterDefinitionsGET` | `DamageDealed`, `RunCodeOfTypeXforThingY.OverkillStuffs` | PetUpgrade | — |
 | `MaxCapBagF` (as `Max`) | 13 | 0..12 | — | `AFKtarget`, `MonsterDefinitionsGET` | `DamageDealed`, `RunCodeOfTypeXforThingY.OverkillStuffs` | PetUpgrade | — |
@@ -424,10 +424,10 @@ hints and nothing more.
 | `PrayerSmol` | 25 | 0..24 | — | `PrayersActive` | — | KeychainBonus, WeeklyTask, Prayer | Prayer |
 | `NjTrP` | 23 | 0..22 | — | `Ninja`, `DummyList2` | `Ninja.PristineBon`, `Ninja.GenerateItem` | — | — |
 | `BubbaDice` | 20 | 1..20 | — | `Bubba` | — | SkullShop, PoppyUpgrade | BubbaUpgrade |
-| `FishTKweight` | 18 | 0..17 | — | `PersonalValuesMap`, `FishingToolkit` | — | GuildBonus | FishingToolkit, BigFishBonus, CardDropChance |
+| `FishTKweight` | 18 | 0..17 | — | `FishingToolkit`, `PersonalValuesMap` | — | GuildBonus | FishingToolkit, BigFishBonus, CardDropChance |
 | `GamingItem3_` | 16 | 0..15 | — | `GamingSprout` | — | MarketInfo | GamingPalette, GamingSuperbits, GamingBox |
 | `CaveBoss` | 15 | 0..14 | — | `QuestComplete` | — | AtomCollider | ArcadeBonus |
-| `FishTKline` | 15 | 0..14 | — | `PersonalValuesMap`, `FishingToolkit` | — | AtomCollider | Shrine, FishingToolkit, BigFishBonus |
+| `FishTKline` | 15 | 0..14 | — | `FishingToolkit`, `PersonalValuesMap` | — | AtomCollider | Shrine, FishingToolkit, BigFishBonus |
 | `Start` | 13 | 0..12 | — | `StartupImgInst` | — | PetUpgrade | Statue |
 | `DivGod` | 11 | 0..10 | — | `Divinity`, `OptionsListAccount` | — | SaltLick | DivinityStyle |
 | `TaskRank` | 11 | 0..10 | — | `Tasks` | — | SaltLick | WeeklyTask |
@@ -478,7 +478,7 @@ hints and nothing more.
 | `FoodHealth` | 19 | 1..19 | — | `OtherPlayers` | — | FlurboShop | — |
 | `CaveRocki` (as `CaveRock`) | 15 | 0..14 | — | `Number2Letter` | — | AtomCollider | — |
 | `NjHat` | 15 | 0..14 | — | `CustomMaps` | — | AtomCollider | — |
-| `Weight` | 15 | 1..15 | — | `FishingToolkitOwned`, `FamilyValuesMap` | — | AtomCollider | — |
+| `Weight` | 15 | 1..15 | — | `FamilyValuesMap`, `FishingToolkitOwned` | — | AtomCollider | — |
 | `CaveRockh` (as `CaveRock`) | 14 | 0..13 | — | `Number2Letter` | — | DungeonEnhancement, DreamUpgrade | — |
 | `aVials` | 14 | 0..13 | — | `CauldronInfo` | — | DungeonEnhancement, DreamUpgrade | — |
 | `aVialsOverlay` | 14 | 0..13 | — | `CauldronInfo` | — | DungeonEnhancement, DreamUpgrade | — |

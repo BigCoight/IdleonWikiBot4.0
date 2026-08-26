@@ -1,0 +1,384 @@
+"""Assign a version number, on `main`, after a merge.
+
+A worker never picks a number. It writes a fragment to ``changes/`` declaring a
+**level** -- ``minor`` for a new capability, ``patch`` for a fix or a refactor --
+and the number is assigned here.
+
+That is collision-proof by construction rather than by locking. Work happens on
+parallel branches, but merging into ``main`` is a queue of one, so version
+assignment sits at the only point in the workflow that is already serialised.
+Reserving a number up front fails instead: merge order is not work order, and an
+abandoned branch would burn a number forever. It is the same shape as this
+project's decision numbering, and for the same reason -- two workers once both
+claimed decision 46.
+
+One file per task, so git never has to merge anything. Distinct filenames merge
+cleanly every time; a worker that edits ``RELEASES.md`` from a branch reintroduces
+exactly the conflict this avoids.
+
+The **format version** is a second, independent counter (decision 96). It answers
+the one question a commit hash cannot: did the *shape* of the exported data
+change. Most commits do not touch a model, so a commit hash would raise a false
+alarm nearly every time; a format version raises one only when a comparison
+across it would report our own models as the game's.
+"""
+
+from __future__ import annotations
+
+import re
+import subprocess
+from dataclasses import dataclass, field
+from datetime import date
+from pathlib import Path
+
+from idleonwikibot import paths
+
+ROOT = paths.REPO_ROOT
+
+#: Where the unreleased fragments wait.
+CHANGES = ROOT / "changes"
+
+#: The release history. Written here and nowhere else.
+RELEASES = ROOT / "RELEASES.md"
+
+#: Both counters live here, under ``[tool]`` -- a ``[project]`` table would
+#: declare this installable, which its own first line says it is not.
+PYPROJECT = ROOT / "pyproject.toml"
+
+#: Not a fragment. The format guide lives beside the fragments it describes.
+NOT_A_FRAGMENT = "README.md"
+
+#: The levels, weakest first. The highest across every fragment wins.
+LEVELS = ("patch", "minor")
+
+_VERSION_LINE = re.compile(r'^(version\s*=\s*)"(\d+)\.(\d+)\.(\d+)"\s*$')
+_FORMAT_LINE = re.compile(r"^(format_version\s*=\s*)(\d+)\s*$")
+
+#: The first release heading in ``RELEASES.md``. A new entry goes above it.
+_FIRST_ENTRY = re.compile(r"^## \d", re.MULTILINE)
+
+
+class ReleaseError(Exception):
+    """A release cannot be made as things stand."""
+
+
+@dataclass(frozen=True, slots=True)
+class Fragment:
+    """One task's declaration of what it did and how much it moved."""
+
+    path: Path
+    task: str
+    bump: str
+    format_changed: bool
+    bullets: list[str]
+
+    @property
+    def name(self) -> str:
+        return self.path.stem
+
+
+@dataclass
+class ReleaseResult:
+    """What `release` assigned and wrote."""
+
+    #: The number just assigned.
+    version: str
+    previous: str
+    #: The shape counter, bumped only when the exported data's keys change. Two
+    #: captures with different values cannot be honestly compared until the older
+    #: one is re-derived (decision 96).
+    format_version: int
+    previous_format: int
+    #: The fragments folded into this release, in the order they are written out.
+    fragments: list[Fragment] = field(default_factory=list)
+    #: The commit this made, or ``None`` when ``--no-commit`` was passed.
+    committed: str | None = None
+
+    @property
+    def format_bumped(self) -> bool:
+        return self.format_version != self.previous_format
+
+    def render(self) -> str:
+        lines = [f"released {self.previous} -> {self.version}"]
+        if self.format_bumped:
+            lines.append(
+                f"  format version {self.previous_format} -> {self.format_version}"
+                f"  -- captures either side of this cannot be compared without "
+                f"re-deriving"
+            )
+        for fragment in self.fragments:
+            lines.append(f"  consumed {fragment.name}  ({fragment.bump})")
+        lines.append(f"  {RELEASES.name} updated")
+        if self.committed:
+            lines.append(f"  committed {self.committed}")
+        return "\n".join(lines)
+
+
+def read_versions(pyproject: Path = PYPROJECT) -> tuple[str, int]:
+    """The release version and the format version, as ``pyproject.toml`` holds them.
+
+    Read line by line rather than through ``tomllib`` because the same two lines
+    are rewritten in place a moment later, and a parse-then-serialise round trip
+    would discard the comments that explain what the second counter is for.
+
+    Raises:
+        ReleaseError: If either line is absent. Inventing a starting version is
+            worse than stopping -- it would silently restart the history.
+    """
+    version: str | None = None
+    format_version: int | None = None
+    for line in pyproject.read_text(encoding="utf-8").splitlines():
+        stripped = line.strip()
+        if (match := _VERSION_LINE.match(stripped)) is not None:
+            version = f"{match.group(2)}.{match.group(3)}.{match.group(4)}"
+        elif (formatted := _FORMAT_LINE.match(stripped)) is not None:
+            format_version = int(formatted.group(2))
+    if version is None or format_version is None:
+        raise ReleaseError(
+            f"{pyproject} does not hold both a version and a format_version "
+            f"under [tool.idleonwikibot]."
+        )
+    return version, format_version
+
+
+def format_version(pyproject: Path = PYPROJECT) -> int:
+    """Which shape of exported data this code writes. Stamped into every capture."""
+    return read_versions(pyproject)[1]
+
+
+def read_fragment(path: Path) -> Fragment:
+    """Parse one ``changes/<NN>-<slug>.md``.
+
+    The front matter is read as plain ``key: value`` lines rather than as YAML,
+    because it has three keys and adding a dependency to parse them would be the
+    tail wagging the dog.
+
+    Raises:
+        ReleaseError: If the front matter is missing or declares a level that is
+            not one of the two. A fragment that cannot be read is a task whose
+            release level nobody knows, and guessing it is how a capability
+            release gets filed as a patch.
+    """
+    text = path.read_text(encoding="utf-8")
+    parts = text.split("---")
+    if len(parts) < 3 or parts[0].strip():
+        raise ReleaseError(
+            f"{path.name} has no front matter. It must open with a --- fenced "
+            f"block declaring task, bump and format. See {CHANGES.name}/README.md."
+        )
+    meta: dict[str, str] = {}
+    for line in parts[1].splitlines():
+        key, sep, value = line.partition(":")
+        if sep:
+            meta[key.strip()] = value.split("#")[0].strip()
+
+    bump = meta.get("bump", "")
+    if bump not in LEVELS:
+        raise ReleaseError(
+            f"{path.name} declares bump {bump!r}. It must be one of: "
+            f"{', '.join(LEVELS)}."
+        )
+    bullets = _bullets("---".join(parts[2:]))
+    if not bullets:
+        raise ReleaseError(
+            f"{path.name} lists no changes. A release entry with no body says "
+            f"nothing to whoever reads it in six months."
+        )
+    return Fragment(
+        path=path,
+        task=meta.get("task", path.stem),
+        bump=bump,
+        format_changed=meta.get("format", "false").lower() == "true",
+        bullets=bullets,
+    )
+
+
+def _bullets(body: str) -> list[str]:
+    """The fragment's list items, each with the lines that continue it.
+
+    A bullet keeps its continuation lines. Taking only lines that *start* with a
+    dash truncated every bullet to its first line, which turned a release entry
+    into a column of half-sentences -- and the whole point of a fragment is that
+    somebody reads it in six months.
+
+    A paragraph after a blank line is not a bullet and does not reach
+    ``RELEASES.md``. That is where a fragment puts its workings -- how a `format`
+    flag was measured, say -- which belong to whoever reviews the branch rather
+    than to the release notes.
+    """
+    bullets: list[str] = []
+    listing = False
+    for line in body.splitlines():
+        if line.strip().startswith(("-", "*")):
+            bullets.append(line.rstrip())
+            listing = True
+        elif not line.strip():
+            # A blank line ends the list. Prose appended to the last bullet would
+            # read as part of it.
+            listing = False
+        elif listing and bullets:
+            bullets[-1] += f"\n{line.rstrip()}"
+    return bullets
+
+
+def fragments(changes: Path = CHANGES) -> list[Fragment]:
+    """Every unreleased fragment, in filename order."""
+    if not changes.is_dir():
+        return []
+    return [
+        read_fragment(path)
+        for path in sorted(changes.glob("*.md"))
+        if path.name != NOT_A_FRAGMENT
+    ]
+
+
+def next_version(current: str, level: str) -> str:
+    """The version a given level takes ``current`` to.
+
+    Major stays at 4. It is the rewrite generation, not a semver slot, and
+    burning it on the first format change would throw away the identity the
+    project is named for.
+    """
+    major, minor, patch = (int(part) for part in current.split("."))
+    if level == "minor":
+        return f"{major}.{minor + 1}.0"
+    return f"{major}.{minor}.{patch + 1}"
+
+
+def dirty(root: Path = ROOT) -> list[str]:
+    """Anything git would not carry into the release commit."""
+    result = subprocess.run(
+        ["git", "status", "--porcelain"],
+        cwd=root,
+        capture_output=True,
+        text=True,
+        check=True,
+    )
+    return [line for line in result.stdout.splitlines() if line.strip()]
+
+
+def release(
+    root: Path = ROOT,
+    changes: Path = CHANGES,
+    releases: Path = RELEASES,
+    pyproject: Path = PYPROJECT,
+    commit: bool = True,
+    today: date | None = None,
+) -> ReleaseResult:
+    """Consume every fragment, assign the number, and write the history.
+
+    Args:
+        root: The repository, for the cleanliness check and the commit.
+        changes: Where the fragments are.
+        releases: The history file to prepend to.
+        pyproject: Where both counters live.
+        commit: Make the release its own commit. Off for tests.
+        today: The date to stamp. Defaults to today's.
+
+    Raises:
+        ReleaseError: If the tree is dirty or there are no fragments. Both mean
+            something went wrong upstream, and inventing a release is worse than
+            stopping: a dirty tree means work that is not in the release is about
+            to be described by it, and no fragments means nothing merged.
+    """
+    if commit and (unclean := dirty(root)):
+        raise ReleaseError(
+            "The working tree is not clean, so a release would describe work that "
+            "is not in it. Commit or stash first:\n    "
+            + "\n    ".join(unclean[:10])
+        )
+    found = fragments(changes)
+    if not found:
+        raise ReleaseError(
+            f"No fragments in {changes}, so there is nothing to release. A task "
+            f"writes one as part of its own commit -- see {changes.name}/README.md."
+        )
+
+    current, current_format = read_versions(pyproject)
+    level = max((f.bump for f in found), key=LEVELS.index)
+    version = next_version(current, level)
+    new_format = current_format + 1 if any(f.format_changed for f in found) else (
+        current_format
+    )
+
+    _write_versions(pyproject, version, new_format)
+    _prepend(releases, version, new_format, current_format, found, today or date.today())
+    for fragment in found:
+        fragment.path.unlink()
+
+    result = ReleaseResult(
+        version=version,
+        previous=current,
+        format_version=new_format,
+        previous_format=current_format,
+        fragments=found,
+    )
+    if commit:
+        result.committed = _commit(root, result)
+    return result
+
+
+def _write_versions(pyproject: Path, version: str, format_version: int) -> None:
+    """Rewrite the two counter lines and nothing else."""
+    lines = pyproject.read_text(encoding="utf-8").splitlines(keepends=True)
+    for index, line in enumerate(lines):
+        ending = "\n" if line.endswith("\n") else ""
+        if (match := _VERSION_LINE.match(line.strip())) is not None:
+            lines[index] = f'{match.group(1)}"{version}"{ending}'
+        elif _FORMAT_LINE.match(line.strip()) is not None:
+            lines[index] = f"format_version = {format_version}{ending}"
+    pyproject.write_text("".join(lines), encoding="utf-8")
+
+
+def _prepend(
+    releases: Path,
+    version: str,
+    format_version: int,
+    previous_format: int,
+    found: list[Fragment],
+    when: date,
+) -> None:
+    """Put the new entry above the most recent one, rewriting nothing below it."""
+    entry = [f"## {version} — {when.isoformat()}", ""]
+    if format_version != previous_format:
+        entry.append(
+            f"**Format version {previous_format} → {format_version}.** The shape of "
+            f"the exported data changed, so a comparison spanning this release "
+            f"reports our own models as the game's until the older capture is "
+            f"re-derived."
+        )
+        entry.append("")
+    for fragment in found:
+        entry.extend(fragment.bullets)
+    entry.extend(["", ""])
+
+    text = releases.read_text(encoding="utf-8")
+    match = _FIRST_ENTRY.search(text)
+    at = match.start() if match else len(text)
+    releases.write_text(text[:at] + "\n".join(entry) + text[at:], encoding="utf-8")
+
+
+def _commit(root: Path, result: ReleaseResult) -> str:
+    """Commit the release as its own commit, and return its short hash."""
+    subject = f"Release {result.version}"
+    body = "\n".join(
+        f"- {bullet.lstrip('-* ').rstrip()}"
+        for fragment in result.fragments
+        for bullet in fragment.bullets
+    )
+    if result.format_bumped:
+        body += (
+            f"\n\nFormat version {result.previous_format} -> {result.format_version}."
+        )
+    subprocess.run(["git", "add", "-A"], cwd=root, check=True)
+    subprocess.run(
+        ["git", "commit", "-m", subject, "-m", body], cwd=root, check=True
+    )
+    result_hash = subprocess.run(
+        ["git", "rev-parse", "--short", "HEAD"],
+        cwd=root,
+        capture_output=True,
+        text=True,
+        check=True,
+    )
+    return result_hash.stdout.strip()

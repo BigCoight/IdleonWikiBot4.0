@@ -162,7 +162,7 @@ only; if a non-image is ever wanted, that is a separate decision.
 ## Commands
 
 ```bash
-python -m cli update --label 1.20 [--force]
+python -m idleonwikibot update --label 1.20 [--force]
 ```
 
 The one-command flow the maintainer asked for:
@@ -181,9 +181,9 @@ is an annotation and the buildid is recorded alongside. A capture with no label
 must fail loudly rather than inventing one.
 
 ```bash
-python -m cli archive list                             # what is captured
-python -m cli archive capture --version 1.18 --label 1.18   # import what is on disk
-python -m cli changelog [<old>] [<new>]                # defaults to the last two
+python -m idleonwikibot archive list                             # what is captured
+python -m idleonwikibot archive capture --version 1.18 --label 1.18   # import what is on disk
+python -m idleonwikibot changelog [<old>] [<new>]                # defaults to the last two
 ```
 
 `archive capture` imports a version that has already been extracted and exported,
@@ -227,9 +227,9 @@ shape — leave it discoverable, do not pre-build the protocol here.
 
 ## Acceptance
 
-- `python -m cli update` on an unchanged install prints "already captured" and
+- `python -m idleonwikibot update` on an unchanged install prints "already captured" and
   exits 0 without rewriting anything.
-- `python -m cli changelog` with no arguments compares the last two captures.
+- `python -m idleonwikibot changelog` with no arguments compares the last two captures.
 - Round-trip test: archive a version, delete `sections/` and `exported/`, and the
   four diffs still run against it.
 - A capture missing an artefact is readable, and a diff that needs the missing one

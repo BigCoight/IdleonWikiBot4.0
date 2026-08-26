@@ -9,26 +9,30 @@ __pycache__/
 *.js
 codefiles/
 
-# Generated, and regenerable from the installed game with two commands:
-#   python -m cli extract --version <n>
-#   python -m cli export  --version <n>
-sections/
-exported/
+# Everything under `generated/` is regenerable from the installed game, and the
+# directory exists to say so at a glance:
+#
+#   generated/sections/  python -m idleonwikibot extract --version <n>
+#   generated/exported/  python -m idleonwikibot export  --version <n>
+#   generated/cache/     derived again on demand -- `cache/blobs/` holds unpacked
+#                        pictures and `cache/rederived/` an old capture rebuilt
+#                        from its archived bundle
+#
+# `cache/` is deliberately here rather than inside `archive/`: putting
+# regenerable bytes into the one directory with no second copy is what decision
+# 50 avoided.
+generated/
 
-# Derived, and freely deletable. `cache/blobs/` holds unpacked pictures and
-# `cache/rederived/` holds an old capture rebuilt from its archived bundle.
-# Deliberately outside `archive/`: putting regenerable bytes into the one
-# directory with no second copy is what decision 50 avoided.
-cache/
-
-# The version archive is local (decision 50). It is NOT regenerable in the way
-# the two above are -- Steam overwrites the bundle in place and an old build
-# cannot be fetched again, so `archive/bundles/` and `archive/paks/` are the only
-# copies of the game's own files there will ever be. `archive/blobs/` is frozen
-# and is still the only copy of 76 of 1.19's pictures, whose pak was overwritten
-# before Task 16 landed. Everything else in this repository can be rebuilt from
-# the game; `archive/` cannot be rebuilt from anything. Back it up somewhere off
-# this machine, because git is no longer doing it.
+# The version archive is local (decision 50), and it stays a sibling of
+# `generated/` rather than a child of it, because the difference between them is
+# the whole point. It is NOT regenerable -- Steam overwrites the bundle in place
+# and an old build cannot be fetched again, so `archive/bundles/` and
+# `archive/paks/` are the only copies of the game's own files there will ever be.
+# `archive/blobs/` is frozen and is still the only copy of 76 of 1.19's pictures,
+# whose pak was overwritten before Task 16 landed. Everything else in this
+# repository can be rebuilt from the game; `archive/` cannot be rebuilt from
+# anything. Back it up somewhere off this machine, because git is no longer
+# doing it.
 archive/
 
 # `docs/changelog/` is deliberately absent from this file. It is written by

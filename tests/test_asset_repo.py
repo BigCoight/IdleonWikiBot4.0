@@ -4,11 +4,11 @@ from __future__ import annotations
 
 import pytest
 
-from models.enums.asset_kind import NamedBy
-from models.misc.asset import Asset
-from repos.misc.asset_repo import AssetRepo
-from repos.overrides import FamilyBinding
-from repos.version import Version
+from idleonwikibot.models.enums.asset_kind import NamedBy
+from idleonwikibot.models.misc.asset import Asset
+from idleonwikibot.repos.misc.asset_repo import AssetRepo
+from idleonwikibot.repos.overrides import FamilyBinding
+from idleonwikibot.repos.version import Version
 
 VERSION = "1.19"
 
@@ -95,7 +95,7 @@ def test_names_that_are_not_prefix_plus_number_have_no_family(
 
 
 def test_row_name_prefers_the_field_the_model_keys_itself_on() -> None:
-    from repos.misc.asset_repo import _row_name
+    from idleonwikibot.repos.misc.asset_repo import _row_name
 
     class Row:
         name = "Quick Ref Access"

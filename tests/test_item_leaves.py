@@ -14,15 +14,15 @@ from pathlib import Path
 
 import pytest
 
-from models.item.trap_box import TrapBox
-from repos.card.card_repo import CardRepo
-from repos.item.card_drop_chance_repo import CardDropChanceRepo
-from repos.item.fishing_toolkit_repo import FishingToolkitRepo
-from repos.item.recipe_repo import RecipeRepo
-from repos.item.stamp_description_repo import StampDescriptionRepo
-from repos.item.storage_order_repo import StorageOrderRepo
-from repos.item.trap_box_repo import TrapBoxRepo
-from repos.version import Version
+from idleonwikibot.models.item.trap_box import TrapBox
+from idleonwikibot.repos.card.card_repo import CardRepo
+from idleonwikibot.repos.item.card_drop_chance_repo import CardDropChanceRepo
+from idleonwikibot.repos.item.fishing_toolkit_repo import FishingToolkitRepo
+from idleonwikibot.repos.item.recipe_repo import RecipeRepo
+from idleonwikibot.repos.item.stamp_description_repo import StampDescriptionRepo
+from idleonwikibot.repos.item.storage_order_repo import StorageOrderRepo
+from idleonwikibot.repos.item.trap_box_repo import TrapBoxRepo
+from idleonwikibot.repos.version import Version
 
 
 def write(directory: Path, **sections: object) -> None:

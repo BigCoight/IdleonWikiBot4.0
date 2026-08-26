@@ -13,20 +13,20 @@ rewrite of 3.0 — same data, new architecture, AST-based rather than regex-base
 batch: **68 repositories**, **308 sections** (`_scenes` joined `_assets` and
 `_resources`), 17,936 catalogued assets of which **4,898 are named (27.3%)**, 997
 deciphered logic rules (264 still carry engine residue after Task 06's simplify
-pass, flagged and counted), **510 tests**, `ruff` and `mypy --strict` clean over
-**303 files**. **19 recorded problems** -- 14 genuine duplicate names in the
+pass, flagged and counted), **872 tests**, `ruff` and `mypy --strict` clean over
+**336 files**. **19 recorded problems** -- 14 genuine duplicate names in the
 game's own data, and 5 lines counting the 41 items whose `typeGen` no model
 claims (decision 79). **Six** versions are captured in the archive -- 1.20 was taken
 2026-08-26 (`25daf0ee63c5`, Steam 24933264). Task 16 landed the same day:
 **1.20's `N.js` and `default.pak` are archived**, every capture from here keeps
 its inputs with no flag, and the 16,646 image blobs now open -- they are gzip
 streams in the frozen `archive/blobs/` and real PNGs in `cache/blobs/`.
-`python -m cli images --version 1.20` writes 17,440 named PNGs in 26 seconds, and
-`python -m cli release` assigns version numbers from `changes/`. The other five
+`python -m idleonwikibot images --version 1.20` writes 17,440 named PNGs in 26 seconds, and
+`python -m idleonwikibot release` assigns version numbers from `changes/`. The other five
 captures have no bundle and can never be re-derived.
 
 The "4,683 rows" this line used to carry does not reconcile with anything the
-export prints: `python -m cli export --version 1.19` now reports **27,471 rows
+export prints: `python -m idleonwikibot export --version 1.19` now reports **27,471 rows
 across the 68 repositories**, 17,936 of which are `AssetRepo` and 2,441
 `SpecificItemRepo`. The old figure predates several repositories and its
 definition is not recorded, so it is dropped rather than adjusted -- guessing
@@ -43,7 +43,7 @@ which subset it meant would be inventing a number.
 worked, but three of their four inputs were gitignored, and Steam overwrites the
 game bundle in place. Old builds cannot be re-fetched, so every patch that landed
 before the archive existed permanently destroyed the ability to compare against
-it. Task 01 went first, ahead of the refactor, and is **done**: `python -m cli
+it. Task 01 went first, ahead of the refactor, and is **done**: `python -m idleonwikibot
 update --label <n>` now reads the installed build, runs the pipeline, files the
 capture, and prints what changed since the last one.
 
@@ -55,13 +55,13 @@ lines. This codebase does not need a sweeping restructure. Four specific places 
 | # | Task | Prompt | Model | Effort | Blocked | Files |
 | --- | --- | --- | --- | --- | --- | --- |
 | 01 | [Version archive + `update`/`changelog`](tasks/01-version-archive.md) | [dispatch](prompts/01-version-archive.md) | **Opus** | L | ✅ **done** | `store/`, `archive/`, `cli.py`, `export/diff.py`, `export/run.py` |
-| 02 | [Split `cli.py` into a package](tasks/02-cli-package.md) | [dispatch](prompts/02-cli-package.md) | ~~Sonnet~~ | ~~M~~ | ➡️ **absorbed by 08** (decision 94) | `cli.py` → `cli/`, `pyproject.toml` |
+| 02 | [Split `cli.py` into a package](tasks/02-cli-package.md) | [dispatch](prompts/02-cli-package.md) | ~~Sonnet~~ | ~~M~~ | ✅ **done inside 08**, 2026-08-26 (absorbed, decision 94) | `cli.py` → `cli/`, `pyproject.toml` |
 | 03 | [Gather the four diffs into `diff/`](tasks/03-diff-package.md) | [dispatch](prompts/03-diff-package.md) | Sonnet | M | ✅ **done** | `diff/` (new: `__init__.py`, `sections.py`, `assets.py`, `logic.py`, `data.py`, `tokens.py`, `canonical.py`), `logic/rules.py` (new), plus import updates in `cli.py`, `store/report.py`, `store/capture.py`, `logic/markdown.py` |
 | 04 | [Split `extract/runner.py`](tasks/04-runner-split.md) | [dispatch](prompts/04-runner-split.md) | Sonnet | M | ✅ **done** | `extract/runner.py`, `extract/sections.py`, `extract/report.py`, `extract/assets_pass.py`, `extract/resource_pass.py`, `extract/scene_pass.py` (all new except `runner.py`) |
 | 05 | [The changelog document](tasks/05-gui.md) | [dispatch](prompts/05-changelog-page.md) | Sonnet | M | ✅ **done** (absorbed by 01) | `docs/changelog/`, a jinja2 template |
 | 06 | [Simplify the logic output](tasks/06-logic-simplification.md) | [dispatch](prompts/06-logic-simplification.md) | **Opus** | L | ✅ **done** | `logic/rewrite.py`, `logic/simplify.py` (new), `logic/residue.py` (new), `logic/diff.py`, `logic/report.py`, `logic/markdown.py`, `cli.py` |
 | 07 | [The local app](tasks/07-local-app.md) | [dispatch](prompts/07-local-app.md) | Sonnet | L | ✅ **done** | `app/` (new), `templates/app/` (new), `cli.py`, `store/archive.py`, `diff/assets.py`, `logic/rules.py`, `logic/markdown.py`, `diff/logic.py`, `store/report.py`, `pyproject.toml` |
-| 08 | [Split `cli.py`, collapse the root, clean the codebase](tasks/08-codebase-cleanup.md) | [dispatch](prompts/08-codebase-cleanup.md) | **Opus** | L | — **RUN NEXT, ALONE** (absorbs 02) | every file in the repository |
+| 08 | [Split `cli.py`, collapse the root, clean the codebase](tasks/08-codebase-cleanup.md) | [dispatch](prompts/08-codebase-cleanup.md) | **Opus** | L | ✅ **done** 2026-08-26 (absorbed 02) | `idleonwikibot/` (everything moved), `cli/` (new, 12 modules), `paths.py` (new), `tools/asset_family_report.py` (new), five doubled-up model/repo files split, `tests/test_cli.py` `test_paths.py` `test_imports.py` `test_asset_families.py` (new) |
 | 09 | [Close the port gap from 3.0](tasks/09-port-gap.md) | [dispatch](prompts/09-port-gap.md) | **Opus** | L | triage ✅ **done**; item batch ✅ **done** (65/160, 41%); enemy group **ready** | `tools/port.py`, `tools/port_coverage.py`, `overrides/port_map.toml`, `overrides/item_tables.toml`, `docs/still-to-port.md`, `repos/item/`, `models/item/`, `export/ts_export.py` |
 | 10 | [The identification backlog](tasks/10-identification-backlog.md) | [dispatch](prompts/10-identification-backlog.md) | **Opus** | L | **round 1 done, loop open** | `extract/scenes.py` (new), `extract/pak.py`, `extract/runner.py`, `repos/misc/asset_repo.py`, `tools/asset_families.py`, `docs/` |
 | 11 | [Logic quality: expressions, names, honest diffs](tasks/11-expression-simplify.md) | [dispatch](prompts/11-expression-simplify.md) | **Opus** | L | — **ready** (absorbs 12, 17) | `logic/simplify.py`, `logic/rewrite.py`, `logic/residue.py` |
@@ -83,7 +83,7 @@ is now done.
 
 Built `app/` (a stdlib `http.server` app: `build_status.py`, `crossref.py`,
 `views.py`, `server.py`) and `templates/app/` (jinja2), wired in as
-`python -m cli app`. Verified live against the real archive and the installed
+`python -m idleonwikibot app`. Verified live against the real archive and the installed
 1.19 build in a browser -- changelog (1.18→1.19 matches the CLI's own 278
 changed rules, 5/61 repositories), rule browser (997 rules, residue filter
 narrows correctly), data browser (61 repositories, 24,261 rows, the new
@@ -662,7 +662,7 @@ BRIEF: .claude/tasks/<NN>-<slug>.md
    - git switch main && git merge --no-ff task-<NN>-<short-slug>
      If main moved while you worked, merge it into your branch first and re-run
      step 5 before merging back.
-   - python -m cli release
+   - python -m idleonwikibot release
      Not there yet? Task 16 has not landed. Say so, leave the fragment, stop --
      never assign a number by hand.
    - Never push. Never merge a red branch: leave the work on the branch, say so,

@@ -1,0 +1,279 @@
+"""Work out what each entry of a ragged section is for.
+
+Several sections are arrays of unrelated tables, and repositories index into them
+with bare numbers. Nothing in the data says what entry 42 of ``HolesInfo`` holds
+-- but the game reads the same entry somewhere, and that code has a name.
+
+Three sources of evidence, in descending order of usefulness:
+
+1. a named rule inside a string-dispatching function (`Holes.BellCosts`),
+2. the enclosing function alone, where the reference is not inside a named rule,
+3. nothing at all, which is what gets escalated for a human to identify.
+
+The result is written to ``overrides/section_indexes.toml``, which then feeds back
+into the deciphered logic so ``HolesInfo[42]`` reads ``HolesInfo[42 = BellCosts]``.
+"""
+
+from __future__ import annotations
+
+import argparse
+import json
+import re
+from collections import defaultdict
+from dataclasses import dataclass, field
+from pathlib import Path
+
+from idleonwikibot import paths
+from idleonwikibot.extract.locate import Definition, find_definitions, parse
+from idleonwikibot.extract.source import load_bundle
+from idleonwikibot.logic.dispatch import branches_of
+
+ROOT = paths.REPO_ROOT
+
+#: `getGameAttribute("CustomLists").h.HolesInfo[42]` survives minification as a
+#: `.h.<Section>[<index>]` access, which is enough to find every reference.
+REFERENCE = re.compile(rb"\.h\.(\w+)\[(\d+)\]")
+
+#: What the compiler renamed a function to. Not a name worth reporting.
+MINIFIED = re.compile(r"[A-Za-z_]{1,2}\d*")
+
+
+@dataclass
+class Entry:
+    """One (section, index) pair and everything that reads it."""
+
+    section: str
+    index: int
+    #: Named branches that read it. A rule's name was written by a person, and is
+    #: the evidence this tool is actually looking for.
+    rules: set[str] = field(default_factory=set)
+    #: Enclosing functions, which the compiler may have renamed. Weaker evidence
+    #: than :attr:`rules`, and filtered accordingly -- decision 22.
+    functions: set[str] = field(default_factory=set)
+    #: How many times it is read anywhere. Read once is usually not a table.
+    hits: int = 0
+
+    @property
+    def name(self) -> str | None:
+        """The best available name, preferring a named rule.
+
+        A minified identifier is not a name. The compiler renames most functions
+        to one or two letters, and calling entry 35 of Spelunky "N" is worse than
+        admitting it is unidentified, because it looks like an answer.
+        """
+        if self.rules:
+            return sorted(self.rules, key=len)[0].split(".", 1)[-1]
+        if len(self.functions) == 1:
+            only = next(iter(self.functions))
+            if not MINIFIED.fullmatch(only):
+                return only
+        return None
+
+    @property
+    def confidence(self) -> str:
+        if self.rules:
+            return "rule"
+        if self.functions:
+            return "function"
+        return "none"
+
+
+def build(source: bytes, sections: set[str]) -> dict[tuple[str, int], Entry]:
+    """Every reference to a section index anywhere in the bundle."""
+    tree = parse(source)
+    definitions = find_definitions(tree)
+
+    # Innermost-first, so a reference inside a nested function is attributed to it.
+    spans: list[tuple[int, int, Definition]] = sorted(
+        ((d.body.start_byte, d.body.end_byte, d) for d in definitions),
+        key=lambda s: s[1] - s[0],
+    )
+    branch_spans: list[tuple[int, int, str]] = []
+    for definition in definitions:
+        if definition.is_data_function:
+            continue
+        for branch in branches_of(definition, source):
+            branch_spans.append(
+                (
+                    branch.body.start_byte,
+                    branch.body.end_byte,
+                    f"{branch.function}.{branch.key}",
+                )
+            )
+    branch_spans.sort(key=lambda s: s[1] - s[0])
+
+    entries: dict[tuple[str, int], Entry] = {}
+    for match in REFERENCE.finditer(source):
+        section = match.group(1).decode()
+        if section not in sections:
+            continue
+        index = int(match.group(2))
+        offset = match.start()
+        entry = entries.setdefault((section, index), Entry(section, index))
+        entry.hits += 1
+
+        for start, end, rule in branch_spans:
+            if start <= offset < end:
+                entry.rules.add(rule)
+                break
+        for start, end, definition in spans:
+            if start <= offset < end:
+                name = definition.name.removeprefix("_customBlock_")
+                if not re.fullmatch(r"[a-z_]?\d*|make|get", name):
+                    entry.functions.add(name)
+                break
+    return entries
+
+
+def used_indexes(fork: Path, ragged: set[str]) -> dict[str, set[int]]:
+    """Which entries of a ragged section the 3.0 repositories index into.
+
+    Only subscripts of the section array itself count. A repository reading a
+    uniform section subscripts *rows* -- ``line[0]`` is a column, not an entry --
+    so those are ignored, and only sections known to be ragged are considered.
+    """
+    from idleonwikibot.tools import port as porter
+    from idleonwikibot.tools.port import section_map
+
+    porter.FORK = fork
+    sections = section_map()
+    wanted: dict[str, set[int]] = defaultdict(set)
+
+    for path in (fork / "repositories").rglob("*Repo.py"):
+        text = path.read_text(encoding="utf-8")
+        gm = re.search(r"def getSections\(cls\)[^:]*:\s*return \[(.*?)\]", text, re.S)
+        aliases = re.findall(r'"([^"]+)"', gm.group(1)) if gm else []
+        if not aliases:
+            continue
+        name = sections.get(aliases[0])
+        if not name or name not in ragged:
+            continue
+
+        body = text.split("def generateRepo", 1)[-1]
+        # The variable the whole section was read into, e.g. `data = getFrom...`.
+        holders = set(
+            re.findall(r"(\w+)\s*=\s*getFrom\w+\(\s*cls\.getSection\(", body)
+        )
+        for holder in holders:
+            for index in re.findall(rf"\b{holder}\[(\d+)\]", body):
+                wanted[name].add(int(index))
+    return wanted
+
+
+def ragged_sections(version: str, sections: set[str]) -> set[str]:
+    """Sections whose entries are tables of differing shape.
+
+    Only these have meaningful indexes: a uniform section is subscripted by row,
+    and a row is not an entry.
+    """
+    ragged = set()
+    for name in sections:
+        path = paths.SECTIONS_ROOT / version / f"{name}.json"
+        rows = json.loads(path.read_text(encoding="utf-8"))
+        if not (isinstance(rows, list) and rows):
+            continue
+        if all(isinstance(r, list) for r in rows) and len({len(r) for r in rows}) > 1:
+            ragged.add(name)
+    return ragged
+
+
+def write_overrides(entries: dict[tuple[str, int], Entry], path: Path) -> int:
+    """Record every index that could be named."""
+    named = {k: e for k, e in entries.items() if e.name}
+    lines = [
+        "# What each entry of a ragged section holds.",
+        "#",
+        "# Worked out by finding where the game itself reads the entry: a named rule",
+        "# inside a dispatching function is strong evidence, the enclosing function",
+        "# alone is weaker. Regenerate with:",
+        "#",
+        "#   python -m idleonwikibot.tools.index_atlas --source <3.0 tree> --version <n>",
+        "#",
+        "# Edit freely -- a name you work out by hand is better than one inferred,",
+        "# and the generator will not overwrite this file without being asked.",
+        "",
+    ]
+    for (section, index), entry in sorted(named.items()):
+        lines.append("[[entry]]")
+        lines.append(f'section = "{section}"')
+        lines.append(f"index = {index}")
+        lines.append(f'name = "{entry.name}"')
+        lines.append(f'evidence = "{entry.confidence}"')
+        lines.append("")
+    path.write_text("\n".join(lines), encoding="utf-8")
+    return len(named)
+
+
+def write_unknowns(
+    entries: dict[tuple[str, int], Entry], wanted: dict[str, set[int]], path: Path
+) -> int:
+    """Escalate the entries a repository needs but nothing in the game names."""
+    rows = []
+    for section, indexes in sorted(wanted.items()):
+        for index in sorted(indexes):
+            entry = entries.get((section, index))
+            if entry is None:
+                rows.append((section, index, "no reference anywhere in the bundle", 0))
+            elif not entry.name:
+                rows.append((section, index, "read, but by nothing that carries a name", entry.hits))
+
+    lines = [
+        "# Indexes I could not identify",
+        "",
+        "A repository reads each of these entries, but nothing in the game names it,",
+        "so I cannot check the index is the right one. Copying it on faith is exactly",
+        "how wrong-but-plausible data reaches the wiki.",
+        "",
+        "If you know what any of these hold, add it to `overrides/section_indexes.toml`",
+        "and the port becomes verifiable:",
+        "",
+        "```toml",
+        "[[entry]]",
+        'section = "HolesInfo"',
+        "index = 54",
+        'name = "JarBonuses"',
+        'evidence = "wiki"',
+        "```",
+        "",
+        f"**{len(rows)} to identify.**",
+        "",
+        "| Section | Index | Why | References in bundle |",
+        "| --- | ---: | --- | ---: |",
+    ]
+    for section, index, why, hits in rows:
+        lines.append(f"| `{section}` | {index} | {why} | {hits} |")
+    lines.append("")
+    path.write_text("\n".join(lines), encoding="utf-8")
+    return len(rows)
+
+
+def main() -> None:
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--source", type=Path, required=True, help="A 3.0 tree.")
+    parser.add_argument("--version", default="1.19")
+    parser.add_argument("--bundle", type=Path)
+    args = parser.parse_args()
+
+    data = args.bundle.read_bytes() if args.bundle else load_bundle().data
+    sections = {p.stem for p in (paths.SECTIONS_ROOT / args.version).glob("*.json")}
+    entries = build(data, sections)
+
+    wanted = used_indexes(args.source, ragged_sections(args.version, sections))
+
+    named = write_overrides(entries, ROOT / "overrides/section_indexes.toml")
+    unknown = write_unknowns(entries, wanted, ROOT / "docs/unknown-indexes.md")
+
+    by_rule = sum(1 for e in entries.values() if e.confidence == "rule")
+    by_function = sum(1 for e in entries.values() if e.confidence == "function")
+    print(f"section indexes referenced anywhere : {len(entries)}")
+    print(f"  named by a rule                   : {by_rule}")
+    print(f"  named only by their function      : {by_function}")
+    print(f"  written to overrides              : {named}")
+    print()
+    needed = sum(len(v) for v in wanted.values())
+    print(f"indexes a 3.0 repository reads      : {needed}")
+    print(f"  still unidentified                : {unknown}  -> docs/unknown-indexes.md")
+
+
+if __name__ == "__main__":
+    main()

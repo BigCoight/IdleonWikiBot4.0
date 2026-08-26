@@ -20,7 +20,7 @@ checked to read, and the report raises rather than renders if it does not.
 Regenerate with:
 
 ```bash
-python -m tools.port_coverage --source C:/Users/AJZul/Desktop/IdleonWork/IdleonWikiBot3.0-master --version 1.19
+python -m idleonwikibot.tools.port_coverage --source C:/Users/AJZul/Desktop/IdleonWork/IdleonWikiBot3.0-master --version 1.19
 ```
 
 | Bucket | Count |

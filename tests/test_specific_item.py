@@ -13,15 +13,15 @@ from pathlib import Path
 
 import pytest
 
-from models.item.definition import ItemDefinition, MissingBlock
-from models.item.specific.armour_item import ArmourItem
-from models.item.specific.base_item import BaseItem
-from models.item.specific.obol_item import ObolItem
-from models.item.specific.stone_item import StoneItem
-from models.item.statue import StatueData
-from repos.item.item_detail_repo import ITEM_SECTION_PREFIX
-from repos.item.specific_item_repo import SpecificItemRepo
-from repos.version import Version
+from idleonwikibot.models.item.definition import ItemDefinition, MissingBlock
+from idleonwikibot.models.item.specific.armour_item import ArmourItem
+from idleonwikibot.models.item.specific.base_item import BaseItem
+from idleonwikibot.models.item.specific.obol_item import ObolItem
+from idleonwikibot.models.item.specific.stone_item import StoneItem
+from idleonwikibot.models.item.statue import StatueData
+from idleonwikibot.repos.item.item_detail_repo import ITEM_SECTION_PREFIX
+from idleonwikibot.repos.item.specific_item_repo import SpecificItemRepo
+from idleonwikibot.repos.version import Version
 
 COMMON = {
     "displayName": "Copper_Helmet",
@@ -232,7 +232,7 @@ class TestMonsterNames:
         # TV became Tv, IdleOn became Idleon, RIP Tide became Rip Tide, and
         # every chest's Chest(W1) became Chest(w1). TitleText's own docstring
         # says it is for short category labels and never for prose.
-        from models.enemy.monster import Monster
+        from idleonwikibot.models.enemy.monster import Monster
 
         monster = Monster.model_validate(
             {
@@ -259,6 +259,6 @@ class TestMonsterNames:
         assert monster.name == "TV"
 
     def test_underscores_still_become_spaces(self) -> None:
-        from models.types import despace
+        from idleonwikibot.models.types import despace
 
         assert despace("Meaning_of_Giftmas") == "Meaning of Giftmas"

@@ -1,0 +1,20 @@
+"""WeeklyTask."""
+
+from __future__ import annotations
+
+from idleonwikibot.models.weeklyboss.weekly_task import WeeklyTask
+from idleonwikibot.repos.base import Repository
+
+
+class WeeklyTaskRepo(Repository[WeeklyTask]):
+    sections = ("WeeklyTASK",)
+    category = "Misc/WeeklyTask"
+
+    def build(self) -> None:
+        for index, raw in enumerate(self.section()):
+            try:
+                row = WeeklyTask.from_row(raw)
+            except ValueError as error:
+                self.version.problem(f"WeeklyTASK row {index}: {error}")
+                continue
+            self.add(f"{index}", row)

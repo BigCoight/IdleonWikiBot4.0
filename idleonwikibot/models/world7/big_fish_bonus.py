@@ -1,0 +1,29 @@
+"""Big Fish bonuses."""
+
+from __future__ import annotations
+
+from idleonwikibot.models.base import Model, column
+from idleonwikibot.models.types import DisplayText, Numeric
+
+
+class BigFishBonus(Model):
+    """One Big Fish bonus.
+
+    These do not live in a section of their own. They are entry 18 of the ragged
+    ``Spelunky`` array, and each entry is one comma-separated string rather than
+    an already-split row::
+
+        Advice_on_Life_and_Death,Well_uhh_dying_is_bad._@_+{%_faster_W7_mob_respawn_rate,10,26,filler
+    """
+
+    name: DisplayText = column(0)
+    description: DisplayText = column(1)
+    x0: Numeric = column(2)
+    x1: Numeric = column(3)
+
+    class Meta:
+        width = 5
+        match_on = "name"
+
+    def render(self) -> str:
+        return self.name

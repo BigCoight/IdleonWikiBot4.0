@@ -19,7 +19,7 @@
 # Proposals for the families still unbound are in `docs/asset-families.md`.
 # Regenerate that with:
 #
-#   python -m tools.asset_families
+#   python -m idleonwikibot.tools.asset_families
 
 # ----------------------------------------------------------------------
 # Confirmed from the game's own code: the bundle reads the repository's own

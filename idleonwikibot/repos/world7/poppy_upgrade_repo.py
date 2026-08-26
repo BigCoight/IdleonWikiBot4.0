@@ -1,0 +1,24 @@
+"""Poppy's upgrades: the rest of the ``Owlz`` table.
+
+Keyed by the row's position in the whole section rather than by its position in
+Poppy's own slice, so a key means the same thing in both repositories.
+"""
+
+from __future__ import annotations
+
+from idleonwikibot.models.world7.owl_upgrade import OwlUpgrade, upgrade_from_row
+from idleonwikibot.repos.base import Repository
+from idleonwikibot.repos.world7.orion_upgrade_repo import POPPY_STARTS_AT
+
+
+class PoppyUpgradeRepo(Repository[OwlUpgrade]):
+    sections = ("Owlz",)
+    category = "Worlds/7"
+
+    def build(self) -> None:
+        rows = self.section()
+        for index, row in enumerate(rows[POPPY_STARTS_AT:], start=POPPY_STARTS_AT):
+            try:
+                self.add(str(index), upgrade_from_row(row))
+            except (ValueError, IndexError) as error:
+                self.version.problem(f"Owlz row {index}: {error}")
