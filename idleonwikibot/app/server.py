@@ -1,15 +1,21 @@
 """Serve the app: stdlib ``http.server``, jinja2 templates, one process.
 
-Three HTML pages -- the changelog, the rule browser, the data browser -- each
-backed by a small JSON API the page's own script fetches and searches
-client-side (decision 42: a served page can hand a browser its own data; a
-``file://`` one cannot). Every route calls straight into :mod:`app.views`,
-which calls straight into the same modules the CLI does; nothing here computes
-game data of its own.
+Four things. Three HTML pages -- the changelog, the rule browser, the data
+browser -- each backed by a small JSON API the page's own script fetches and
+searches client-side (decision 42: a served page can hand a browser its own
+data; a ``file://`` one cannot). Every route calls straight into
+:mod:`app.views`, which calls straight into the same modules the CLI does;
+nothing here computes game data of its own.
+
+The fourth is the command runner: a generated form per command and a streaming
+run view. It computes nothing either -- :mod:`app.commands` reads the parser and
+:mod:`app.runner` starts a subprocess, so what the app runs is the command line
+it shows you.
 
 Binds to localhost only. This is a single-user tool over a developer's own
 archive, not a service anyone else reaches, so there is no authentication and
-no option to bind wider.
+no option to bind wider. That was a small claim while the app only read; it is
+the load-bearing one now that a POST to it can run ``update``.
 """
 
 from __future__ import annotations
@@ -17,17 +23,18 @@ from __future__ import annotations
 import json
 import mimetypes
 import webbrowser
+from collections.abc import Iterable
 from dataclasses import asdict
 from http import HTTPStatus
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 from typing import Any
-from urllib.parse import parse_qs, urlsplit
+from urllib.parse import parse_qs, unquote, urlsplit
 
 from jinja2 import Environment, FileSystemLoader, select_autoescape
 
 from idleonwikibot import paths
-from idleonwikibot.app import build_status, views
+from idleonwikibot.app import build_status, commands, runner, views
 from idleonwikibot.extract.images import NotAnImage
 from idleonwikibot.store.archive import ARCHIVE_ROOT, Archive, MissingArtefact
 from idleonwikibot.store.entry import Artefact
@@ -59,6 +66,10 @@ def _json(payload: Any) -> bytes:
     return json.dumps(payload).encode("utf-8")
 
 
+def _text(error: object) -> bytes:
+    return str(error).encode("utf-8")
+
+
 class ArchiveServer(ThreadingHTTPServer):
     """A `ThreadingHTTPServer` carrying the one thing every route needs."""
 
@@ -73,6 +84,13 @@ class Handler(BaseHTTPRequestHandler):
     #: Narrows the base class's more general `socketserver.BaseServer` type --
     #: an `ArchiveServer` is the only kind this handler is ever attached to.
     server: ArchiveServer
+
+    #: Chunked transfer encoding is an HTTP/1.1 feature, and the run view needs
+    #: it: a ten-minute `update` has to appear while it runs, not at the end.
+    #: The base class defaults to 1.0. Every other response goes through `_send`,
+    #: which has always set an accurate `Content-Length`, so nothing else has to
+    #: change for the connection to stay in sync.
+    protocol_version = "HTTP/1.1"
 
     def log_message(self, format: str, *args: Any) -> None:
         pass  # noqa: A002 - stdlib's signature; a developer tool needs no access log
@@ -114,6 +132,10 @@ class Handler(BaseHTTPRequestHandler):
             self._api_data_links(archive, parts[2])
         elif parts[0] == "api" and len(parts) >= 3 and parts[1] == "data":
             self._api_data(archive, parts[2])
+        elif parts[0] == "commands" and len(parts) == 1:
+            self._commands_page()
+        elif parts[0] == "commands":
+            self._command_page([unquote(p) for p in parts[1:]])
         elif parts[0] == "blob" and len(parts) == 2:
             self._blob(archive, parts[1])
         else:
@@ -174,6 +196,98 @@ class Handler(BaseHTTPRequestHandler):
     def _api_data_links(self, archive: Archive, label: str) -> None:
         links = views.linked_rules_by_repo(archive, label)
         self._send(HTTPStatus.OK, "application/json", _json(links))
+
+    # ------------------------------------------------------------------
+    # commands
+    # ------------------------------------------------------------------
+
+    def _commands_page(self) -> None:
+        body = _html(
+            "commands.html",
+            groups=commands.by_group(),
+            withheld=commands.WITHHELD,
+            running=runner.current(),
+            runs=runner.recent_runs(),
+        )
+        self._send(HTTPStatus.OK, "text/html; charset=utf-8", body)
+
+    def _command_page(self, parts: list[str]) -> None:
+        """One command's generated form.
+
+        An unknown name is the `KeyError` `do_GET` already turns into a 404, and
+        a withheld command reports the reason it is withheld rather than reading
+        as a typo.
+        """
+        spec = commands.find(" ".join(parts))
+        body = _html("command.html", spec=spec, running=runner.current())
+        self._send(HTTPStatus.OK, "text/html; charset=utf-8", body)
+
+    def do_POST(self) -> None:
+        """Run a command. The only POST this app answers.
+
+        GET is every other route because the rest of the app reads. This one
+        starts a subprocess, so it is a POST and it is the one place in the
+        server where the request can change something on disk.
+        """
+        split = urlsplit(self.path)
+        if split.path.rstrip("/") != "/run":
+            self._send(HTTPStatus.NOT_FOUND, "text/plain; charset=utf-8", b"Not found.")
+            return
+        length = int(self.headers.get("Content-Length") or 0)
+        body = self.rfile.read(length).decode("utf-8")
+        values = {k: v[0] for k, v in parse_qs(body, keep_blank_values=True).items()}
+        self._run(values)
+
+    def _run(self, values: dict[str, str]) -> None:
+        """Check, claim the one run slot, and stream.
+
+        The order matters. Everything that can refuse does so before a single
+        byte of the response is written, because once the stream is open the
+        status line is already sent and a refusal can only be prose in the
+        output. So an unknown command is a 400, an unconfirmed one a 403, and a
+        second concurrent run a 409 -- all of them before `execute` starts.
+        """
+        try:
+            spec = commands.find(values.get("command", ""))
+            runner.check_confirmation(spec, values)
+            argv = runner.argv_for(spec, values)
+        except (KeyError, runner.ArgumentError) as error:
+            self._send(
+                HTTPStatus.BAD_REQUEST, "text/plain; charset=utf-8", _text(error)
+            )
+            return
+        except runner.ConfirmationError as error:
+            self._send(HTTPStatus.FORBIDDEN, "text/plain; charset=utf-8", _text(error))
+            return
+
+        try:
+            with runner.claim(runner.display(argv)):
+                self._stream(runner.execute(argv))
+        except runner.BusyError as error:
+            self._send(HTTPStatus.CONFLICT, "text/plain; charset=utf-8", _text(error))
+
+    def _stream(self, lines: Iterable[str]) -> None:
+        """Send lines as they arrive, chunked.
+
+        Buffering the whole run and sending it at the end would need no chunking
+        and would defeat the point: `update` takes minutes, and a page that
+        shows nothing until it finishes cannot be told from one that has hung.
+        """
+        self.send_response(HTTPStatus.OK)
+        self.send_header("Content-Type", "text/plain; charset=utf-8")
+        self.send_header("Transfer-Encoding", "chunked")
+        self.send_header("Cache-Control", "no-store")
+        self.end_headers()
+        for line in lines:
+            self._chunk(f"{line}\n".encode())
+        self.wfile.write(b"0\r\n\r\n")
+        self.wfile.flush()
+
+    def _chunk(self, payload: bytes) -> None:
+        self.wfile.write(f"{len(payload):x}\r\n".encode("ascii"))
+        self.wfile.write(payload)
+        self.wfile.write(b"\r\n")
+        self.wfile.flush()
 
     # ------------------------------------------------------------------
     # blobs

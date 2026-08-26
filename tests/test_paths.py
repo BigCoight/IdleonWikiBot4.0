@@ -124,3 +124,11 @@ def test_the_defaults_the_cli_hands_out_are_these_roots() -> None:
     assert args.sections_root == paths.SECTIONS_ROOT
     assert args.exported_root == paths.EXPORTED_ROOT
 
+
+
+def test_the_run_log_is_regenerable_output_and_not_archived() -> None:
+    # The app's record of what it ran. Losing it costs the history and nothing
+    # else, so it belongs under `generated/` -- putting it in the archive would
+    # mix app noise into the one directory that holds only captures.
+    assert paths.RUN_LOG.parent == paths.GENERATED_ROOT
+    assert not paths.RUN_LOG.is_relative_to(paths.ARCHIVE_ROOT)
