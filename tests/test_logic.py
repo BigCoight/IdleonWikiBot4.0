@@ -323,18 +323,18 @@ class TestInlining:
 
 class TestPlainNumbers:
     def test_scientific_notation_becomes_digits(self) -> None:
-        from idleonwikibot.logic.rewrite import plain_number
+        from idleonwikibot.logic.rewrite_base import plain_number
 
         assert plain_number("2e3") == "2000"
         assert plain_number("86e3") == "86000"
 
     def test_small_fractions_stay_readable(self) -> None:
-        from idleonwikibot.logic.rewrite import plain_number
+        from idleonwikibot.logic.rewrite_base import plain_number
 
         assert plain_number("1e-5") == "0.00001"
 
     def test_ordinary_numbers_are_untouched(self) -> None:
-        from idleonwikibot.logic.rewrite import plain_number
+        from idleonwikibot.logic.rewrite_base import plain_number
 
         assert plain_number("7") == "7"
         assert plain_number("0.5") == "0.5"
