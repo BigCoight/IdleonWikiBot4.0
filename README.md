@@ -295,14 +295,22 @@ at all, and the tool says so rather than doing half the job.
 
 Two stores, because neither replaces the other. `generated/cache/blobs/` is keyed by
 content hash and deduplicated across every version, so art a patch has since
-redrawn is still readable; `generated/exported/<v>/images/` is one directory of ordinary
-PNGs named the way a person would name them. Both are gitignored and both rebuild
-from an archived pak.
+redrawn is still readable; `generated/exported/<v>/images/` is ordinary PNGs named
+the way a person would name them. Both are gitignored and both rebuild from an
+archived pak.
 
 Names are not unique, so they are made unique rather than assumed to be: measured
 on 1.20, 352 display names cover 1,566 images and `DONTFILL` alone covers 278, so
 a shared name becomes `DONTFILL (Ccards27).png`. The 76.1% with no display name
 keep the game's own internal name, which is unique across all 17,440.
+
+The files sit in a directory per family -- `UISkillIcon/` holds all 690 of them
+(decision 123). A family needs two members to earn one, because 2,377 of the
+3,284 families have exactly one and a folder each would be a worse flat directory
+rather than a better one; those and the 1,945 images with no trailing number go
+to `_loose/`. On 1.20a that is 907 directories and no files at the top level.
+Names do not change with the layout: uniqueness stays global, so a picture is
+not renamed by gaining or losing a sibling.
 
 A capture that lacks an artefact records that it lacks it, and a comparison that
 needs a missing one says which command writes it rather than reporting no

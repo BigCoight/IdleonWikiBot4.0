@@ -2,8 +2,28 @@
 
 from __future__ import annotations
 
+import re
+
 from idleonwikibot.models.base import Model
 from idleonwikibot.models.enums.asset_kind import AssetKind, NamedBy
+
+#: ``Ccards27`` splits into ``Ccards`` and ``27``. A name that is all digits has
+#: no prefix to bind, so it is left whole.
+NUMBERED = re.compile(r"^(.*?)(\d+)$")
+
+
+def split_family(name: str) -> tuple[str | None, int | None]:
+    """``Ccards27`` -> ``("Ccards", 27)``; ``27`` and ``Ccards`` -> ``(None, None)``.
+
+    Lives here, beside the two fields it fills in, because it was written out
+    three times -- in the repository, in the family tool and very nearly in the
+    image export -- and three copies of one rule is three chances for a file to
+    be in a family one of them does not agree it is in.
+    """
+    match = NUMBERED.match(name)
+    if match is None or not match.group(1):
+        return None, None
+    return match.group(1), int(match.group(2))
 
 
 class Asset(Model):

@@ -37,6 +37,7 @@ from idleonwikibot.extract.locate import Definition, find_definitions, parse
 from idleonwikibot.extract.manifest import read_manifest
 from idleonwikibot.extract.source import load_bundle
 from idleonwikibot.logic.dispatch import branches_of
+from idleonwikibot.models.misc.asset import split_family
 from idleonwikibot.repos.base import Loader, Repository
 from idleonwikibot.repos.overrides import asset_families
 from idleonwikibot.repos.registry import all_repositories
@@ -46,9 +47,6 @@ ROOT = paths.REPO_ROOT
 
 #: Families smaller than this are sprite variants of a single actor, not tables.
 MIN_MEMBERS = 8
-
-#: ``Ccards27`` -> ``Ccards`` + 27.
-NUMBERED = re.compile(r"^(.*?)(\d+)$")
 
 #: What the compiler renamed a function to. Not a name worth reporting -- the
 #: same rule the index atlas uses, for the same reason.
@@ -156,11 +154,10 @@ def families(assets: list[Any], folder: str) -> dict[str, Family]:
     for asset in assets:
         if asset.folder != folder:
             continue
-        match = NUMBERED.match(asset.name)
-        if match is None or not match.group(1):
+        prefix, index = split_family(asset.name)
+        if prefix is None or index is None:
             continue
-        prefix = match.group(1)
-        found.setdefault(prefix, Family(prefix)).indexes.add(int(match.group(2)))
+        found.setdefault(prefix, Family(prefix)).indexes.add(index)
     return {p: f for p, f in found.items() if f.members >= MIN_MEMBERS}
 
 

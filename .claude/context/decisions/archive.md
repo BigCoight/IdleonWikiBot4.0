@@ -558,3 +558,37 @@ in this directory, so they never collide and never need renumbering.
      So `forget` removes the entry and the derived directory, prints where the
      inputs are, and leaves them. `--inputs` deletes those too, and is a
      separate word someone has to type on purpose.
+
+123. **The image export is one directory per family, threshold two, leftovers in
+     `_loose/`.** The maintainer, 2026-08-26, on the fly. Extends decision 99,
+     which settled what a file is *called* and left 17,440 of them in one
+     directory.
+
+     Measured on 1.20a first, because the obvious reading is wrong: there are
+     **3,284 families and 2,377 of them have exactly one member**, so a directory
+     per family would be 2,377 folders holding one picture -- a worse flat
+     directory, not a better one. At two, 907 directories hold 13,118 images.
+
+     **Deliberately not `MIN_MEMBERS = 8`**, which the family tool uses. That
+     number answers "is this family a rendered table worth binding?"; this one
+     answers "is this a useful folder?". Reusing it would look like consistency
+     and would leave 6,441 images -- 37% -- still loose.
+
+     `_loose/` takes the 1,945 with no trailing number and every family of one.
+     Underscored like `_assets.json`: not one of the game's own names. It keeps
+     `images/` to directories only rather than mixing 4,322 files among 907
+     folders; measured after, the top level is 908 entries and no loose files.
+
+     **Filenames are unchanged and uniqueness stays global.** Per-directory
+     uniqueness would drop most of the 1,572 disambiguating suffixes and read
+     better, but a picture's name would then depend on how many siblings it
+     happens to have. Verified: 17,440 written, 0 skipped, 17,440 distinct
+     basenames.
+
+     A family whose every picture fails to read leaves no directory. An empty
+     folder named for a family reads as "exported, nothing in it", which is
+     indistinguishable from a family the game does not ship.
+
+     The rule splitting `Ccards27` into a family and an index was written out
+     three times -- repository, family tool, and nearly a third time here. It is
+     now `models/misc/asset.py:split_family`, beside the two fields it fills in.

@@ -18,6 +18,11 @@ format: true
 - The asset-family review round no longer spends slots on families that are
   already named. Ten of its twenty were, so half a sitting's review was work the
   item route had already done; 270 families are genuinely open, from 330.
+- Exported images are written into a directory per asset family --
+  `UISkillIcon/` holds all 690 of them -- instead of 17,440 files in one folder.
+  A family needs two members to earn a directory, because 2,377 of the game's
+  3,284 families have exactly one; those and the 1,945 images with no trailing
+  number go to `_loose/`. Filenames are unchanged.
 - The game's patch notes move to `generated/exported/<version>/changelog.md`,
   beside the rest of that build's output, and `overrides/` moves inside the
   package. The repository root is down to 11 entries.
