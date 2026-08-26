@@ -105,6 +105,39 @@ def asset_families() -> dict[str, FamilyBinding]:
     return bindings
 
 
+@lru_cache(maxsize=1)
+def asset_groups() -> dict[str, str]:
+    """Family prefix (or ``prefix*``) to the folder it belongs in.
+
+    The automatic clustering in `export.image_groups` handles most families; this
+    is for the ones it cannot reach. `CardsA` and `2CardsA` are the same kind of
+    picture and nothing in either name says so, so no rule that groups them would
+    avoid grouping everything else that starts with a digit.
+
+    Raises:
+        ValueError: If an entry is missing a field, or two rules name the same
+            pattern. Two rules for one family means the folder a picture lands in
+            depends on file order, which is the kind of answer that is right
+            until somebody re-saves the file.
+    """
+    groups: dict[str, str] = {}
+    for entry in load("asset_groups").get("group", []):
+        try:
+            name, families = str(entry["name"]), entry["families"]
+        except KeyError as missing:
+            raise ValueError(
+                f"An asset group has no {missing} field: {entry}"
+            ) from None
+        for pattern in families:
+            if str(pattern) in groups:
+                raise ValueError(
+                    f"Two asset groups claim {pattern!r}: "
+                    f"{groups[str(pattern)]!r} and {name!r}."
+                )
+            groups[str(pattern)] = name
+    return groups
+
+
 @dataclass(frozen=True, slots=True)
 class SaveVerdict:
     """Whether a `save.<container>` attribute is real save state or a cache.

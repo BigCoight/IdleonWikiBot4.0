@@ -67,6 +67,7 @@ def run(args: argparse.Namespace) -> int:
             ImageCache(),
             pak=pak,
             manifest=manifest,
+            entry_categories=version.asset_categories(),
         )
     except (MissingArtefact, NoPictures, ValueError) as error:
         return fail(error)

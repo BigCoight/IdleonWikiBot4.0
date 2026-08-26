@@ -18,11 +18,23 @@ format: true
 - The asset-family review round no longer spends slots on families that are
   already named. Ten of its twenty were, so half a sitting's review was work the
   item route had already done; 270 families are genuinely open, from 330.
-- Exported images are written into a directory per asset family --
-  `UISkillIcon/` holds all 690 of them -- instead of 17,440 files in one folder.
-  A family needs two members to earn a directory, because 2,377 of the game's
-  3,284 families have exactly one; those and the 1,945 images with no trailing
-  number go to `_loose/`. Filenames are unchanged.
+- Exported images are written into `<category>/<family>/` instead of 17,440
+  files in one folder. The repository that accounts for a picture decides the
+  top folder where one does -- items in `Item/`, enemies in `Enemies/`, a bound
+  family under its repository's category -- and for the 76% no repository
+  accounts for, the family names are clustered instead, so `aBrewBar` and
+  `aBrewBox` land under `aBrew/`. `overrides/asset_groups.toml` overrides that
+  wherever the names do not say enough, as with the cards. 309 top-level
+  folders, none loose among them, and filenames are unchanged.
+- Asset filenames that are a monster's registration key are now named:
+  `Boss2A.png` is Efaunt. `AssetRepo` had four naming routes and none of them
+  was the other half of the game's two id namespaces. 77 more named, 4,978 to
+  5,055 -- and measured exhaustively, that is every unnamed image whose name is
+  an exact key in any repository.
+- The game's 2,244 `_x1` copies are no longer exported. They stay in the
+  catalogue, which is what the asset diff reads to say what a patch redrew;
+  leaving them out of the export just means nobody scrolls past a second copy
+  of every picture. 17,440 files exported becomes 15,196.
 - The game's patch notes move to `generated/exported/<version>/changelog.md`,
   beside the rest of that build's output, and `overrides/` moves inside the
   package. The repository root is down to 11 entries.

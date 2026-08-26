@@ -45,6 +45,14 @@ from idleonwikibot.store.blobs import BlobStore
 from idleonwikibot.store.entry import Artefact, VersionEntry
 from idleonwikibot.store.versions import LabelInUse, VersionLabel, VersionTable
 
+#: Where a picture of an item goes, and a picture of a monster. These are
+#: `ItemDetailRepo.category` and `MonsterRepo.category`, written out rather
+#: than imported: reaching for those two classes here would pull the whole
+#: repository package into the archive for two strings, and a capture is
+#: read long after the code that built it.
+ITEM_CATEGORY = "Item"
+ENEMY_CATEGORY = "Enemies"
+
 ARCHIVE_ROOT = paths.ARCHIVE_ROOT
 
 #: The register.
@@ -125,6 +133,58 @@ class ArchivedVersion:
                 f"{artefact.produced_by(self.label)}"
             )
         return json.loads(path.read_text(encoding="utf-8"))
+
+    def asset_categories(self) -> dict[str, str]:
+        """Which repository's subject each asset is a picture of, where one is.
+
+        The maintainer, 2026-08-26: *"use the repo to determine the folders"*.
+        Three routes, all from the archived export rather than a live build, so
+        this answers for a capture whose sections are long gone:
+
+        * the filename **is** an item's internal name -- 2,412 images -- so it is
+          a picture of an item;
+        * the filename is a **monster's** registration key -- 150 -- so it is a
+          picture of an enemy;
+        * the family carries a **confirmed binding** in `asset_families.toml`, so
+          it is a picture of whatever that repository holds.
+
+        Item beats monster where both apply, which is not a tiebreak but the
+        order `AssetRepo` already names in: 73 filenames are both an item id and
+        a monster id (decision 117's 52 ids, plus their scale variants), and the
+        picture the item route named is the item's icon.
+
+        Returns:
+            Asset path to repository category -- ``Item``, ``Enemies``,
+            ``Worlds/3``. Absent for an asset no repository accounts for, which
+            is 76% of them: the game ships far more pictures than it ships data
+            about, and a category invented for those would be a guess.
+        """
+        from idleonwikibot.repos.overrides import asset_families
+        from idleonwikibot.repos.registry import by_name
+
+        if not self.holds(Artefact.DATA):
+            return {}
+        data = self.read(Artefact.DATA)
+        rows = data.get("Misc/AssetRepo", {})
+        if not isinstance(rows, dict):
+            return {}
+        monsters = set(data.get("Enemies/MonsterRepo", {}))
+        bound = {
+            prefix: _category_of(binding.repo, by_name)
+            for prefix, binding in asset_families().items()
+        }
+
+        categories: dict[str, str] = {}
+        for key, row in rows.items():
+            if not isinstance(row, dict):
+                continue
+            if row.get("namedBy") == "Item":
+                categories[key] = ITEM_CATEGORY
+            elif row.get("name") in monsters:
+                categories[key] = ENEMY_CATEGORY
+            elif (category := bound.get(row.get("family") or "")) is not None:
+                categories[key] = category
+        return categories
 
     def asset_names(self) -> dict[str, str]:
         """What each asset depicts, from the archived export.
@@ -489,3 +549,18 @@ def _write_once(path: Path, produce: Callable[[], bytes]) -> bool:
     path.parent.mkdir(parents=True, exist_ok=True)
     path.write_bytes(produce())
     return True
+
+
+def _category_of(repo: str, by_name: Any) -> str:
+    """The export category of a repository named in a family binding.
+
+    Falls back to `Misc` for a binding naming a repository that no longer
+    exists. That is a real state -- a binding outlives a rename -- and it is
+    already reported by the loader; failing the whole image export over it would
+    lose 17,440 pictures to one stale line of TOML.
+    """
+    try:
+        category: str = by_name(repo).category
+    except (KeyError, ValueError):
+        return "Misc"
+    return category
