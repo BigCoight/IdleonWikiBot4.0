@@ -83,16 +83,30 @@ class TestTheAnimationsOfASprite:
 
 
 class TestWhereTheScanLosesCount:
-    def test_two_names_in_a_row_stop_it(self) -> None:
+    def test_two_names_in_a_row_stop_the_positions(self) -> None:
         # This is the shape that broke it: `w7b2` carries no count the scan can
-        # read, and `w7b12`'s count sits where `w7b2`'s would be. Taking the
-        # second one and carrying on moved every later sheet along by one.
+        # read, and `w7b12`'s count sits where `w7b2`'s would be. Reading past
+        # `w7b2` moved every later sheet along by one.
         found = sprite(entry("mushG", 4) + named("w7b2") + entry("w7b12", 6))[0]
-        assert [a.name for a in found.animations] == ["mushG"]
+        assert [a.name for a in found.animations] == ["mushG", "w7b2", "w7b12"]
+        assert found.aligned == 1
 
-    def test_everything_after_the_stop_is_dropped_not_just_the_entry(self) -> None:
+    def test_the_name_is_kept_even_though_its_count_cannot_be_read(self) -> None:
+        # Dropping it would take its place in the order with it, which is the
+        # whole mistake. A name with no count still holds the queue.
+        found = sprite(entry("mushG", 4) + named("w7b2") + entry("w7b12", 6))[0]
+        assert found.animations[1].durations == ()
+        assert found.animations[1].frames == 0
+
+    def test_everything_after_the_stop_stays_readable_but_unplaced(self) -> None:
         body = entry("first", 2) + named("w7b2") + entry("w7b12", 6) + entry("later", 3)
-        assert [a.name for a in sprite(body)[0].animations] == ["first"]
+        found = sprite(body)[0]
+        assert [a.name for a in found.animations] == ["first", "w7b2", "w7b12", "later"]
+        assert found.aligned == 1
+
+    def test_a_clean_record_vouches_for_every_position(self) -> None:
+        found = sprite(entry("mushG", 4) + entry("mushR", 6))[0]
+        assert found.aligned == len(found.animations) == 2
 
     def test_bytes_that_read_as_a_name_but_stand_alone_do_not_stop_it(self) -> None:
         # A plausible name turns up in binary constantly. Only a name *followed
@@ -101,6 +115,7 @@ class TestWhereTheScanLosesCount:
         noise = named("zz") + struct.pack(">II", 9, 77)
         found = sprite(entry("first", 2) + noise + entry("second", 3))[0]
         assert [a.name for a in found.animations] == ["first", "second"]
+        assert found.aligned == 2
 
     def test_a_name_against_the_end_of_the_record_is_not_a_crash(self) -> None:
         assert sprite(entry("first", 2) + named("tail"))[0].animations[0].name == "first"

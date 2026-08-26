@@ -504,3 +504,58 @@ Decision numbers are global across this directory.
      eighty-five-byte one carrying what looks like collision data, and a
      pre-name block -- and sprite 2 holds 233 names for 238 files, so five
      sheets need explaining beyond the two the parse drops.
+
+140. **The sheet a monster is drawn on can be written down, and an entry always
+     wins.** The maintainer, 2026-08-26, holding out a hand-written
+     `monster_map` from `IdleonSprite`: "we have to somehow incorporate it and
+     add to it with the missing names."
+
+     Decision 139 stopped the naming where the reader loses count, which was
+     right and left 58 monsters without a sheet. `overrides/sprite_sheets.toml`
+     is where they come back: `monster` is the registration key, `sheet` is the
+     file stem, `note` is the evidence. Same precedence as `sprite_grids.toml`
+     beside it -- **an entry always wins**, because the bindings worth writing
+     are the ones the derived answer gets wrong, and a file that could only fill
+     gaps could never have corrected the 58.
+
+     Refused when the file is read: two entries for one monster, and two
+     monsters claiming one sheet. The second is the shape of the bug itself, so
+     it is caught at the file rather than found later in a wrong animation.
+
+     **The frame count is looked up by name, not by position.** That is the part
+     that was never in doubt -- what the scan lost was which file an entry
+     belongs to, not what the entry says -- so `_animations` now keeps reading
+     past the stop and `Resource.aligned` records how far the *positions* can be
+     trusted. Sprite 2 has no two animations sharing a name, so the lookup is
+     unambiguous. Without this the 60 would have names and folders and no GIFs.
+
+     **How the 60 were worked out.** The order is not negotiable: animations and
+     files both run one way, so the assignment is a monotone alignment and the
+     evidence scores it. 35 of the 60 the picture confirms outright -- the
+     declared frame count equals the number of cells actually drawn in, on a
+     grid measured off the pixel bands without consulting the record. The other
+     25 sit between confirmed neighbours with nowhere else to go. **None is
+     contradicted by its picture**, and moving any single one elsewhere and
+     re-optimising the rest costs at least four points of that evidence. Two
+     were checked by eye against the row that started it: `sprite-2-246` is an
+     armadillo and `sprite-2-245` is a grub in a wizard's hat.
+
+     **All 238 of sprite 2's files are now accounted for**: 233 animation names
+     and 5 copies. `sprite-2-188` and `sprite-2-221` are two more of the
+     Balloonfish sheet `w7a5` takes, `sprite-2-208` copies Mantaray's,
+     `sprite-2-228` copies Glimbo's, and `sprite-2-240` is the same 95-byte
+     blank as `sprite-2-176` -- found by thumbnail difference, all under 1% of
+     full scale. They stay unnamed, the same call decision 131 made for the 1x
+     card copies.
+
+     **What pins it.** `tests/data/monster_sheets.toml` holds all 135 hand-worked
+     pairings and `tests/test_monster_sheets.py` holds the route to them -- 135
+     of 135. Be clear what that does not cover: its highest sheet is
+     `sprite-2-172` and the slide began at 180, so **it would not have caught
+     decision 139**. The check that would have is in the same file and is the
+     one that did: every named sheet's frame count must divide its own picture
+     into a grid. Arithmetic only, 219 sheets in half a second, and 21 failures
+     the day the names were wrong.
+
+     On 1.20a: 161 sheets named to 221, GIFs 278 to **407**, and still nothing
+     unresolved.

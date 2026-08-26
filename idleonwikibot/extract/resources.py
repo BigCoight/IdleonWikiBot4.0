@@ -47,6 +47,7 @@ import re
 import struct
 from dataclasses import dataclass
 from enum import IntEnum
+from typing import Any
 
 from idleonwikibot.extract.errors import ExtractionError
 
@@ -100,7 +101,10 @@ class Animation:
 
     name: str
     #: Frame durations in milliseconds. Its length is the frame count, which is
-    #: what makes the sheet's grid recoverable.
+    #: what makes the sheet's grid recoverable. **Empty where the count could
+    #: not be read** -- two records on 1.20a hold a second name where the count
+    #: belongs, and a name with no count is worth more than no name at all,
+    #: because the name is what keeps the list's positions honest.
     durations: tuple[int, ...]
 
     @property
@@ -117,11 +121,16 @@ class Resource:
     name: str
     #: For an actor type, the sprite it draws itself with.
     sprite_id: int | None = None
-    #: For a sprite, its animations in the order the record lists them, up to
-    #: the point the scan could still say it had not lost count. That order is
-    #: what ties an animation to a filename, so it is a tuple rather than a
-    #: mapping by name -- and short rather than shifted (:func:`_animations`).
+    #: For a sprite, its animations in the order the record lists them. That
+    #: order is what ties an animation to a filename, so it is a tuple rather
+    #: than a mapping by name.
     animations: tuple[Animation, ...] = ()
+    #: How many of :attr:`animations` the scan can still vouch for **by
+    #: position**. Past this it kept reading -- the names and counts are still
+    #: the record's own -- but it can no longer say which sheet each one is
+    #: against, and a caller that numbers sheets off this list must stop here.
+    #: See :func:`_animations`.
+    aligned: int = 0
 
 
 def read_resources(blob: bytes) -> list[Resource]:
@@ -178,15 +187,20 @@ def read_resources(blob: bytes) -> list[Resource]:
                 kind=kind,
                 name=_name(record) or "",
                 sprite_id=sprite,
-                animations=_animations(record) if kind == Kind.Sprite else (),
+                **(_read_animations(record) if kind == Kind.Sprite else {}),
             )
         )
     return resources
 
 
-def _animations(record: bytes) -> tuple[Animation, ...]:
-    """A sprite's animations, in the order the record lists them, while the scan
-    can still say it has not lost its place.
+def _read_animations(record: bytes) -> dict[str, Any]:
+    """The animation fields of one sprite record, for the constructor."""
+    animations, aligned = _animations(record)
+    return {"animations": animations, "aligned": aligned}
+
+
+def _animations(record: bytes) -> tuple[tuple[Animation, ...], int]:
+    """A sprite's animations in record order, and how many of them are placed.
 
     Found by signature rather than by offset, because the sprite record's layout
     is not decoded: three zero bytes, a length, a name, a frame count, a literal
@@ -213,17 +227,22 @@ def _animations(record: bytes) -> tuple[Animation, ...]:
     Troll and was filed, animated and shipped as Armadillo. Nothing failed. The
     names simply stopped being true, and only the pictures said so.
 
-    So the scan **stops where it loses count**: a plausible name whose record it
-    cannot read, with another name hard against it, is exactly that -- an entry
-    of a shape this does not know, and no way to tell how many sheets it
-    accounts for. Everything after stays unnamed, which is recoverable, rather
-    than named from a list that has slipped, which is not.
+    So the scan **stops counting where it loses its place**: a plausible name
+    whose record it cannot read, with another name hard against it, is exactly
+    that -- an entry of a shape this does not know. It keeps reading, because
+    the names and counts after it are still the record's own and a caller may
+    want them by name; what it will not do is go on claiming it knows which
+    sheet they are against. :attr:`Resource.aligned` says how far the
+    positions can be trusted, and everything past it has to be named some
+    other way -- ``overrides/sprite_sheets.toml`` is where the answers worked
+    out by hand live.
 
-    Stopping is deliberately narrow. Binary that happens to read as a name turns
-    up often; binary that reads as a name *followed by another name* did not
-    once on 1.20a. The five sprites this stops on all stop on a real name --
-    ``MotherlodeFISH``, ``Laefi``, ``w6d``, ``Shop2``, ``WeeklyDead`` -- and it
-    costs 130 of 663 animations across the catalogue, 58 of them sprite 2's.
+    Stopping is deliberately narrow. Binary that happens to read as a name
+    turns up often; binary that reads as a name *followed by another name* did
+    not once on 1.20a. The five sprites this stops on all stop on a real name
+    -- ``MotherlodeFISH``, ``Laefi``, ``w6d``, ``Shop2``, ``WeeklyDead`` --
+    and it costs the positions of 130 of 663 animations across the catalogue,
+    60 of them sprite 2's.
 
     Reading those records properly is the way to get them back, and it is worth
     doing: the layout has a per-animation trailer in two shapes, an eight-byte
@@ -231,6 +250,7 @@ def _animations(record: bytes) -> tuple[Animation, ...]:
     Until then this is short rather than wrong.
     """
     found: list[Animation] = []
+    aligned: int | None = None
     position, end = 0, len(record)
     while position < end - 8:
         text = _string(record, position)
@@ -254,9 +274,17 @@ def _animations(record: bytes) -> tuple[Animation, ...]:
             position = stop
             continue
         if _string(record, after) is not None:
-            break
+            # Two names hard against each other. The first one's count is not
+            # where this can read it, so it is kept without one -- dropping it
+            # would take its place in the order with it, which is the whole
+            # mistake -- and the positions stop being vouched for here.
+            if aligned is None:
+                aligned = len(found)
+            found.append(Animation(name=name.decode(), durations=()))
+            position = after
+            continue
         position += 1
-    return tuple(found)
+    return tuple(found), len(found) if aligned is None else aligned
 
 
 def _string(record: bytes, position: int) -> tuple[bytes, int] | None:

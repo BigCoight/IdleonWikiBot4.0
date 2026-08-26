@@ -2,17 +2,17 @@
 
 Generated from `1.20a` by `python -m idleonwikibot sprites --report`.
 
-**161 sheets have a grid** -- 161 worked out from the picture, 0 written down by hand in `overrides/sprite_grids.toml`. **0 do not**, and those are cut into nothing rather than cut wrongly.
+**219 sheets have a grid** -- 219 worked out from the picture, 0 written down by hand in `overrides/sprite_grids.toml`. **0 do not**, and those are cut into nothing rather than cut wrongly.
 
-Of the ones that were cut, **99 came out clean** and **62 did not look like the cuts known to be right**. Those are listed below, worst first.
+Of the ones that were cut, **143 came out clean** and **76 did not look like the cuts known to be right**. Those are listed below, worst first.
 
 The game does not ship the grid. It ships the sheet and the frame count, and the rest is worked out from the picture: the cells past the last frame have to be empty, which refuses almost every wrong answer. Checked against the twenty grids somebody had previously counted by hand for these same sheets -- 20 of 20.
 
 ## Sheets that are not here
 
-**77 of 238.** Those sprites ship the picture and this cannot say whose it is, so they are not cut and not listed. They are not a worklist: no override will name them, because the grid is not what is missing.
+**19 of 238.** Those sprites ship the picture and nothing can say whose it is, so they are not cut and not listed below. **They are a different worklist**: what is missing is the monster, not the grid, so no entry in `overrides/sprite_grids.toml` will help.
 
-A monster is tied to its sheet by *position* -- the kth animation in the game's resource table belongs to the kth sheet that ships -- and `extract.resources` stops reading a sprite's animations at the first record whose shape it cannot hold, because from there it can no longer say which sheet it is looking at. Everything past that point keeps its internal name. Getting them back means reading those records, not counting grids.
+A monster is tied to its sheet by *position* -- the kth animation in the game's resource table belongs to the kth sheet that ships. `extract.resources` reads every animation but stops vouching for the positions at the first record whose shape it cannot hold, because from there it cannot say which sheet it is against (decision 139). Past that point a sheet is named only where somebody has written the pairing into `overrides/sprite_sheets.toml`, and these are the ones nobody has. Some never will be: a few are plain copies of the sheet next door, and that file's header names the ones already identified.
 
 ## Still to work out
 
@@ -20,7 +20,7 @@ Nothing. Every sheet has a grid.
 
 ## Cuts that do not look like the ones known to be right
 
-**62 of 161.** Four things are measured against the envelope of the twenty cuts a human had already worked out by hand -- art running off the sides or top of a cell, empty frames, a frame's shape, and one frame far bigger than its neighbours. A cut outside that envelope is worth looking at; it is **not** proof it is wrong, because twenty samples are a narrow base and a genuinely long monster sits outside the shape band while being cut perfectly.
+**76 of 219.** Four things are measured against the envelope of the twenty cuts a human had already worked out by hand -- art running off the sides or top of a cell, empty frames, a frame's shape, and one frame far bigger than its neighbours. A cut outside that envelope is worth looking at; it is **not** proof it is wrong, because twenty samples are a narrow base and a genuinely long monster sits outside the shape band while being cut perfectly.
 
 **These are not written.** A monster sliced down the middle looks exactly like a good animation until somebody opens it, so the GIFs are withheld until the cut is vouched for. Look at the sheet, and write its grid into `overrides/sprite_grids.toml` under the key -- or pass `--include-suspect` to see what the detector did.
 
@@ -31,6 +31,7 @@ Nothing. Every sheet has a grid.
 | Grandfrogger | `frogGR` | 4 x 3 | 11 | 2.36 | 0% | 1.36 | 1.0 | art runs off 2.36 cell edges per frame |
 | Valenslime | `slimeR` | 6 x 5 | 27 | 0.07 | 0% | 1.56 | 3.6 | the largest frame is 3.6x the median |
 | Penguin | `penguin` | 7 x 6 | 42 | 0.00 | 2% | 1.98 | 3.0 | 2% of the frames are empty; a frame is 1.98 times as wide as it is tall; the largest frame is 3.0x the median |
+| Dreadnaught Captain | `w7b12` | 5 x 6 | 29 | 1.21 | 0% | 1.87 | 1.4 | art runs off 1.21 cell edges per frame; a frame is 1.87 times as wide as it is tall |
 | Motherlode | `Motherlode` | 1 x 1 | 1 | 0.00 | 100% | 1.20 | 0.0 | 100% of the frames are empty |
 | Dilapidated Slush | `mini3a` | 4 x 3 | 12 | 1.00 | 0% | 1.19 | 1.2 | art runs off 1.00 cell edges per frame |
 | Frog Nest | `frogNest` | 3 x 3 | 8 | 1.00 | 0% | 1.36 | 1.1 | art runs off 1.00 cell edges per frame |
@@ -44,12 +45,16 @@ Nothing. Every sheet has a grid.
 | Suggma | `w5a1` | 5 x 5 | 22 | 0.05 | 0% | 2.41 | 1.6 | a frame is 2.41 times as wide as it is tall; the largest frame is 1.6x the median |
 | Chromatium Frog | `frogW` | 5 x 4 | 17 | 0.00 | 0% | 2.40 | 1.5 | a frame is 2.40 times as wide as it is tall |
 | Wood Mushroom | `mushW` | 5 x 5 | 24 | 0.00 | 0% | 1.20 | 2.2 | the largest frame is 2.2x the median |
+| Axolotl | `Pet12` | 5 x 5 | 21 | 0.00 | 0% | 2.38 | 1.2 | a frame is 2.38 times as wide as it is tall |
 | Purp Mushroom | `mushP` | 6 x 5 | 26 | 0.19 | 0% | 1.36 | 2.1 | the largest frame is 2.1x the median |
 | Healing Rune | `rockG` | 3 x 2 | 6 | 0.50 | 0% | 1.24 | 1.2 | art runs off 0.50 cell edges per frame |
 | Shielding Rune | `rockB` | 3 x 2 | 6 | 0.50 | 0% | 1.24 | 1.2 | art runs off 0.50 cell edges per frame |
 | Skeleton Rune | `rockS` | 3 x 2 | 6 | 0.50 | 0% | 1.24 | 1.2 | art runs off 0.50 cell edges per frame |
+| Whallamus | `w7e1` | 6 x 5 | 26 | 0.00 | 0% | 2.20 | 1.0 | a frame is 2.20 times as wide as it is tall |
+| Poppy | `poppy` | 7 x 7 | 43 | 0.00 | 0% | 1.07 | 2.0 | the largest frame is 2.0x the median |
 | Mafioso | `coconut` | 6 x 6 | 36 | 0.06 | 0% | 2.14 | 1.4 | a frame is 2.14 times as wide as it is tall |
 | Sand Giant | `sandgiant` | 6 x 6 | 35 | 0.03 | 3% | 2.08 | 1.4 | 3% of the frames are empty; a frame is 2.08 times as wide as it is tall |
+| Pipsqueak | `r0d` | 6 x 6 | 36 | 0.22 | 0% | 1.15 | 1.9 | the largest frame is 1.9x the median |
 | Sir Stache | `stache` | 6 x 5 | 26 | 0.00 | 0% | 1.36 | 1.9 | the largest frame is 1.9x the median |
 | Purgatory Stalker | `w5b2` | 5 x 4 | 19 | 0.21 | 0% | 0.87 | 1.8 | the largest frame is 1.8x the median |
 | Soda Can | `w4b2` | 6 x 5 | 28 | 0.04 | 0% | 1.00 | 1.8 | the largest frame is 1.8x the median |
@@ -73,44 +78,63 @@ Nothing. Every sheet has a grid.
 | Snakenhotep | `snakeZ` | 5 x 4 | 17 | 0.00 | 0% | 0.73 | 1.0 | a frame is 0.73 times as wide as it is tall |
 | Cactopunk | `cactus` | 5 x 5 | 22 | 0.18 | 0% | 0.74 | 1.2 | a frame is 0.74 times as wide as it is tall |
 | Baby Boa | `snakeG` | 5 x 5 | 21 | 0.00 | 0% | 1.84 | 1.4 | a frame is 1.84 times as wide as it is tall |
+| Santa Snake | `snakeR` | 5 x 5 | 21 | 0.00 | 0% | 1.84 | 1.3 | a frame is 1.84 times as wide as it is tall |
 | Shell Snake | `snakeY` | 5 x 5 | 22 | 0.00 | 0% | 1.84 | 1.4 | a frame is 1.84 times as wide as it is tall |
 | Bored Bean | `beanG` | 5 x 5 | 25 | 0.00 | 0% | 1.84 | 1.2 | a frame is 1.84 times as wide as it is tall |
+| RIP Tide | `w7d1` | 7 x 6 | 38 | 0.29 | 0% | 1.50 | 1.4 | art runs off 0.29 cell edges per frame |
+| Wickerlight Spirit | `w6b2b` | 6 x 5 | 30 | 0.00 | 0% | 0.76 | 1.1 | a frame is 0.76 times as wide as it is tall |
 | Ghost (sprite-2-63) | `ghost` | 5 x 5 | 25 | 0.00 | 4% | 1.35 | 1.1 | 4% of the frames are empty |
 | Nutto | `acorn` | 5 x 5 | 21 | 0.05 | 0% | 1.82 | 1.2 | a frame is 1.82 times as wide as it is tall |
 | Crescent Spud | `potatoB` | 6 x 6 | 31 | 0.10 | 0% | 1.09 | 1.7 | the largest frame is 1.7x the median |
+| Pufferblob | `w7a8` | 6 x 6 | 32 | 0.00 | 3% | 1.00 | 1.1 | 3% of the frames are empty |
+| Balloonfish | `w7a5` | 6 x 6 | 32 | 0.00 | 3% | 0.90 | 1.1 | 3% of the frames are empty |
+| Shellslug | `w7a4` | 6 x 5 | 30 | 0.00 | 0% | 1.80 | 1.2 | a frame is 1.80 times as wide as it is tall |
 | Domeo Magmus | `mini5a` | 4 x 4 | 15 | 0.27 | 0% | 1.18 | 1.1 | art runs off 0.27 cell edges per frame |
 | Demented Spiritlord | `mini6a` | 4 x 4 | 15 | 0.27 | 0% | 1.20 | 1.0 | art runs off 0.27 cell edges per frame |
 | Stilted Seeker | `w4c4` | 7 x 6 | 37 | 0.11 | 0% | 1.56 | 1.6 | the largest frame is 1.6x the median |
 | Demon Hound | `caveA` | 7 x 6 | 37 | 0.00 | 0% | 1.24 | 1.6 | the largest frame is 1.6x the median |
+| Bin Goosey | `fm_goose` | 6 x 6 | 34 | 0.12 | 0% | 0.80 | 1.3 | a frame is 0.80 times as wide as it is tall |
 | Squirrel | `Pet0` | 5 x 5 | 21 | 0.00 | 0% | 1.78 | 1.2 | a frame is 1.78 times as wide as it is tall |
 | Whale | `Pet4` | 5 x 4 | 20 | 0.10 | 0% | 1.78 | 1.3 | a frame is 1.78 times as wide as it is tall |
+| Litterfish | `w7a7` | 7 x 6 | 40 | 0.00 | 0% | 1.78 | 1.2 | a frame is 1.78 times as wide as it is tall |
 | Thermister | `thermostat` | 6 x 6 | 36 | 0.00 | 0% | 1.00 | 1.6 | the largest frame is 1.6x the median |
 | Ice Guard | `iceknight` | 4 x 4 | 16 | 0.25 | 0% | 0.90 | 1.0 | art runs off 0.25 cell edges per frame |
 | Mutated Mush | `mini4a` | 4 x 4 | 16 | 0.25 | 0% | 1.55 | 1.2 | art runs off 0.25 cell edges per frame |
+| Abacus Frog | `fm_frog` | 6 x 5 | 27 | 0.04 | 0% | 1.77 | 1.1 | a frame is 1.77 times as wide as it is tall |
 | Tremor Wurm | `w5c2` | 5 x 4 | 18 | 0.00 | 0% | 1.76 | 1.1 | a frame is 1.76 times as wide as it is tall |
 
 ## Cut by hand
 
 Nothing yet -- every grid so far came out of the picture.
 
-## Cut automatically (161)
+## Cut automatically (219)
 
 | Monster | Key | Grid |
 | --- | --- | --- |
+| Abacus Frog | `fm_frog` | 6 x 5 |
 | Ancient Golem | `caveC` | 7 x 6 |
+| Ancientfish | `w7b9` | 6 x 5 |
+| Armadillo | `r0b` | 5 x 5 |
+| Axolotl | `Pet12` | 5 x 5 |
 | Baba Yaga | `babayaga` | 6 x 5 |
 | Baby Boa | `snakeG` | 5 x 5 |
 | Baby Troll | `w6a4` | 6 x 6 |
+| Balloonfish | `w7a5` | 6 x 6 |
 | Bamboo Spirit | `w6b1` | 6 x 6 |
 | Beefie | `steakR` | 5 x 5 |
 | Biggie Hours | `babaHour` | 6 x 6 |
 | Biggole Mole | `w5b6` | 5 x 5 |
 | Biggole Wurm | `w4b5` | 5 x 4 |
+| Bin Goosey | `fm_goose` | 6 x 6 |
 | Bloodbone | `skele2` | 6 x 6 |
 | Bloque | `bloque` | 6 x 5 |
 | Boop | `poopD` | 5 x 4 |
 | Bop Box | `speaker` | 6 x 6 |
 | Bored Bean | `beanG` | 5 x 5 |
+| Bronze Champion Ram | `T1a` | 5 x 5 |
+| Bronze Champion Troll | `T2a` | 6 x 6 |
+| Bubba Supreme | `bubbab` | 6 x 6 |
+| Bubba the Seal | `bubba` | 6 x 5 |
 | Bunny | `CritterCard7` | 5 x 4 |
 | Cactopunk | `cactus` | 5 x 5 |
 | Carrotman | `carrotO` | 5 x 5 |
@@ -123,6 +147,8 @@ Nothing yet -- every grid so far came out of the picture.
 | Clammie | `w4c1` | 6 x 5 |
 | Cool Bird | `Pet10` | 6 x 5 |
 | Copper | `Copper` | 3 x 2 |
+| Coralcave Crab | `w7a11` | 6 x 5 |
+| Coralcave Guardian | `w7a12` | 6 x 6 |
 | Crabcake | `crabcake` | 5 x 5 |
 | Crawler | `w5c1` | 5 x 5 |
 | Crescent Spud | `potatoB` | 6 x 6 |
@@ -133,19 +159,27 @@ Nothing yet -- every grid so far came out of the picture.
 | Crystal Cattle | `Crystal2` | 6 x 6 |
 | Crystal Crabal | `Crystal1` | 6 x 5 |
 | Crystal Custard | `Crystal3` | 5 x 5 |
+| Crystal Cuttlefish | `Crystal6` | 5 x 5 |
+| Crystal Glunko | `caveD` | 6 x 6 |
 | Dedotated Ram | `ram` | 5 x 5 |
 | Demented Spiritlord | `mini6a` | 4 x 4 |
 | Dementia | `Dementia` | 3 x 2 |
 | Demon Genie | `demonP` | 7 x 7 |
 | Demon Hound | `caveA` | 7 x 6 |
+| Demonblub | `w7a9` | 6 x 6 |
 | Dig Doug | `shovelR` | 6 x 6 |
 | Dilapidated Slush | `mini3a` | 4 x 3 |
 | Dog | `Pet9` | 4 x 4 |
 | Domeo Magmus | `mini5a` | 4 x 4 |
 | Donut | `w4a3` | 6 x 5 |
+| Doodlefish | `w7a2` | 6 x 6 |
 | Dr Defecaus | `poopBig` | 5 x 4 |
 | Dreadlo | `Dreadlo` | 3 x 2 |
+| Dreadnaught Captain | `w7b12` | 5 x 6 |
+| Eamsy Earl | `w7a3` | 6 x 5 |
+| Eggroll | `w7b4` | 6 x 5 |
 | Eldritch Croaker | `frogGG` | 5 x 5 |
+| Equinox Broadbass | `w7a1` | 6 x 5 |
 | Fallen Meteor | `Meteor` | 1 x 1 |
 | Fire Spirit | `w5b5` | 6 x 5 |
 | Flombeige | `w4c3` | 6 x 5 |
@@ -159,11 +193,17 @@ Nothing yet -- every grid so far came out of the picture.
 | Ghost (sprite-2-63) | `ghost` | 5 x 5 |
 | Gigafrog | `frogBIG` | 6 x 5 |
 | Glaciaxus | `iceBossZ` | 4 x 4 |
+| Glimbo | `w7b3b` | 6 x 6 |
 | Globohopper | `frogD` | 5 x 5 |
 | Gloomie Mushroom | `caveB` | 6 x 6 |
+| Glowfish | `w7b8` | 7 x 6 |
 | Glublin | `goblinG` | 5 x 5 |
+| Glunko Supreme | `slimeBz` | 6 x 6 |
+| Glunko The Massive | `slimeB` | 6 x 6 |
 | Godshard | `Godshard` | 3 x 2 |
 | Gold | `Gold` | 3 x 2 |
+| Gold Champion Ram | `T1c` | 5 x 5 |
+| Gold Champion Troll | `T2c` | 6 x 6 |
 | Grandfrogger | `frogGR` | 4 x 3 |
 | Green Mushroom | `mushG` | 4 x 4 |
 | Grumblo | `rocky` | 5 x 4 |
@@ -171,21 +211,30 @@ Nothing yet -- every grid so far came out of the picture.
 | Hedgehog | `Pet11` | 5 x 5 |
 | Ice Ball | `Iceball` | 5 x 4 |
 | Ice Guard | `iceknight` | 4 x 4 |
+| Imperial Ogre | `r0c` | 6 x 6 |
 | Iron | `Iron` | 3 x 2 |
+| Jellofish | `w7b5` | 6 x 6 |
+| Kelpfish | `w7b6` | 7 x 6 |
 | King Doot | `babaMummy` | 6 x 5 |
 | King Frog | `frogY` | 5 x 4 |
+| Koi Fish | `w7b1b` | 5 x 5 |
 | Lampar | `w5b4` | 5 x 5 |
 | Lantern Spirit | `w6b2` | 6 x 5 |
 | Large Fish | `FishBig` | 3 x 2 |
 | Lava Slimer | `frogR` | 5 x 5 |
 | Lazlo | `totem` | 4 x 4 |
 | Leek Spirit | `w6b4` | 6 x 6 |
+| Litterfish | `w7a7` | 7 x 6 |
+| Lucky Slug | `slugG` | 5 x 5 |
 | Lustre | `Lustre` | 3 x 2 |
 | Maccie | `w5a2` | 5 x 5 |
 | Mafioso | `coconut` | 6 x 6 |
+| Magician Grub | `r0a` | 6 x 5 |
+| Magni Pufferfin | `w7b10` | 7 x 7 |
 | Mallay | `Pet3` | 5 x 4 |
 | Mama Troll | `w6b3` | 7 x 7 |
 | Mamooth | `mamoth` | 6 x 5 |
+| Mantaray | `w7b7` | 7 x 7 |
 | Marble | `Marble` | 1 x 1 |
 | Mashed Potato | `potato` | 6 x 6 |
 | Mechanical Mouse | `Pet7` | 6 x 5 |
@@ -199,19 +248,29 @@ Nothing yet -- every grid so far came out of the picture.
 | Mr Blueberry | `crabcakeB` | 5 x 5 |
 | Mr Pig | `Pet1` | 5 x 5 |
 | Mutated Mush | `mini4a` | 4 x 4 |
+| Neonscale | `w7b6b` | 7 x 6 |
 | Neyeptune | `eye` | 6 x 5 |
+| Noble Clam | `w7a6` | 6 x 5 |
 | Nutto | `acorn` | 5 x 5 |
 | Octodar | `w4c2` | 6 x 6 |
 | Panda | `Pet8` | 5 x 4 |
 | Penguin | `penguin` | 7 x 6 |
 | Pincermin | `pincermin` | 5 x 5 |
+| Pipsqueak | `r0d` | 6 x 6 |
+| Pirate Deckhand | `w7b11` | 6 x 6 |
+| Pirate Underling | `w7b3` | 6 x 6 |
 | Plasti Doug | `shovelY` | 6 x 6 |
 | Plat | `Plat` | 3 x 2 |
 | Poisonic Frog | `frogP` | 5 x 5 |
 | Poop | `poopSmall` | 4 x 4 |
+| Poppy | `poppy` | 7 x 7 |
+| Potluck | `luckEvent2` | 6 x 5 |
+| Prehistrium | `Prehistrium` | 1 x 1 |
+| Pufferblob | `w7a8` | 6 x 6 |
 | Purgatory Stalker | `w5b2` | 5 x 4 |
 | Purp Mushroom | `mushP` | 6 x 5 |
 | Quenchie | `glass` | 7 x 6 |
+| RIP Tide | `w7d1` | 7 x 6 |
 | Rat | `ratB` | 5 x 5 |
 | Red Mushroom | `mushR` | 5 x 4 |
 | Ricecake | `w6a2` | 6 x 6 |
@@ -226,18 +285,26 @@ Nothing yet -- every grid so far came out of the picture.
 | Sand Castle | `sandcastle` | 6 x 5 |
 | Sand Giant | `sandgiant` | 6 x 6 |
 | Sandy Pot | `jarSand` | 5 x 5 |
+| Santa Snake | `snakeR` | 5 x 5 |
+| Santas Little Helper | `w6c2b` | 6 x 6 |
 | Sheepie | `sheep` | 7 x 6 |
 | Shell Snake | `snakeY` | 5 x 5 |
+| Shellslug | `w7a4` | 6 x 5 |
 | Shielding Rune | `rockB` | 3 x 2 |
+| Silver Champion Ram | `T1b` | 5 x 5 |
+| Silver Champion Troll | `T2b` | 6 x 6 |
 | Sir Stache | `stache` | 6 x 5 |
 | Skeleton Rune | `rockS` | 3 x 2 |
 | Skydoggie Spirit | `w6c2` | 6 x 6 |
 | Slime | `slimeG` | 5 x 4 |
 | Small Fish | `FishSmall` | 3 x 2 |
+| Smoke Devil | `w5b5b` | 6 x 5 |
 | Snakenhotep | `snakeZ` | 5 x 4 |
 | Snelbie | `snailZ` | 7 x 6 |
 | Snowman | `snowball` | 6 x 5 |
 | Soda Can | `w4b2` | 6 x 5 |
+| Spearfish | `w7a10` | 6 x 5 |
+| Spirit Reindeer | `reindeer` | 6 x 6 |
 | Sprout Spirit | `w6a1` | 6 x 5 |
 | Squirrel | `Pet0` | 5 x 5 |
 | Starfire | `Starfire` | 3 x 2 |
@@ -248,11 +315,16 @@ Nothing yet -- every grid so far came out of the picture.
 | Target | `target` | 5 x 5 |
 | Thermister | `thermostat` | 6 x 6 |
 | Tremor Wurm | `w5c2` | 5 x 4 |
+| Trench Fish | `w7b1` | 5 x 5 |
 | Tyson | `steak` | 5 x 5 |
 | Valenslime | `slimeR` | 6 x 5 |
+| Vanillie | `w4b4b` | 6 x 5 |
+| Verminous | `fm_rat` | 6 x 6 |
 | Void | `Void` | 3 x 2 |
 | Walking Stick | `branch` | 5 x 5 |
 | Whale | `Pet4` | 5 x 4 |
+| Whallamus | `w7e1` | 6 x 5 |
+| Wickerlight Spirit | `w6b2b` | 6 x 5 |
 | Wild Boar | `Pet2` | 5 x 5 |
 | Wode Board | `plank` | 6 x 6 |
 | Wood Mushroom | `mushW` | 5 x 5 |
