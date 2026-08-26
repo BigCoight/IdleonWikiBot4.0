@@ -21,6 +21,7 @@ from idleonwikibot.sprites.grid import Grid, candidates
 from idleonwikibot.sprites.grouping import sprite_folder
 from idleonwikibot.store.archive import ArchivedVersion
 from idleonwikibot.store.entry import Artefact, VersionEntry
+from idleonwikibot.store.sprites import SpriteExport, write_report
 
 
 def sheet(columns: int, rows: int, frames: int, cell: tuple[int, int] = (10, 12)) -> Image.Image:
@@ -328,3 +329,53 @@ def test_a_sprite_sheets_category_is_keyed_by_its_path(tmp_path: Path) -> None:
     assert categories["assets/graphics/1x/sprite-2-0.png"] == Category(
         "Enemies", "Sprites/Blunder Hills"
     )
+
+
+class TestTheReportNamesMonsters:
+    """`sprite-2-183.png` says nothing about which monster needs looking at."""
+
+    def _result(self) -> SpriteExport:
+        result = SpriteExport(root=Path("images"))
+        result.named = {"assets/graphics/1x/sprite-2-183.png": "Axolotl"}
+        result.keys = {"assets/graphics/1x/sprite-2-183.png": "Pet12"}
+        result.unresolved = {
+            "assets/graphics/1x/sprite-2-183.png": "no grid divides 666x540 into 21"
+        }
+        return result
+
+    def test_an_unresolved_sheet_is_listed_under_its_display_name(
+        self, tmp_path: Path
+    ) -> None:
+        target = write_report("1.20a", self._result(), tmp_path / "grids.md")
+        page = target.read_text(encoding="utf-8")
+        assert "| Axolotl |" in page
+
+    def test_it_also_carries_the_key_an_override_is_written_against(
+        self, tmp_path: Path
+    ) -> None:
+        # The override file keys on the registration key, not the display name:
+        # a key survives the renames a display name goes through. Both are in
+        # the table because they answer different questions.
+        page = write_report("1.20a", self._result(), tmp_path / "grids.md").read_text(
+            encoding="utf-8"
+        )
+        assert "`Pet12`" in page
+        assert "`sprite-2-183.png`" in page
+
+    def test_the_printed_summary_names_them_too(self) -> None:
+        assert "Axolotl:" in self._result().render()
+        assert "sprite-2-183.png:" not in self._result().render()
+
+    def test_a_sheet_that_failed_before_it_was_named_still_reads(
+        self, tmp_path: Path
+    ) -> None:
+        # A picture that will not open fails before anything is recorded about
+        # it, and a row of empty cells reads as a monster with no name rather
+        # than as one that could not be read.
+        result = SpriteExport(root=Path("images"))
+        result.unresolved = {"assets/data/broken.png": "FileNotFoundError"}
+        page = write_report("1.20a", result, tmp_path / "grids.md").read_text(
+            encoding="utf-8"
+        )
+        assert "`broken.png`" in page
+        assert "FileNotFoundError" in page

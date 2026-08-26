@@ -110,6 +110,10 @@ class SpriteExport:
     #: ``asset path -> the name its GIFs were written under``, so a monster
     #: with more than one sheet can be told apart. Two do on 1.20a.
     named: dict[str, str] = field(default_factory=dict)
+    #: ``asset path -> the monster's registration key``. Both are wanted in the
+    #: report and they answer different questions: the name says which monster,
+    #: and the key is what an override entry is written against.
+    keys: dict[str, str] = field(default_factory=dict)
 
     def render(self) -> str:
         lines = [f"sprites -> {self.root}"]
@@ -121,8 +125,10 @@ class SpriteExport:
         lines.append(f"  cuts withheld  : {self.withheld:,}")
         lines.append(f"  cuts to check  : {len(self.suspect):,}")
         lines.append(f"  unresolved     : {len(self.unresolved):,}")
-        for monster, reason in list(self.unresolved.items())[:10]:
-            lines.append(f"    {monster}: {reason}")
+        # By name, not by path. `sprite-2-183.png` says nothing about which
+        # monster needs looking at, and the path is in the report beside it.
+        for path, reason in list(self.unresolved.items())[:10]:
+            lines.append(f"    {self.named.get(path, path)}: {reason}")
         if len(self.unresolved) > 10:
             lines.append(f"    ... and {len(self.unresolved) - 10} more")
         for path in self.suspect[:5]:
@@ -234,12 +240,13 @@ def export_version_sprites(
     claimed: dict[Path, str] = {}
 
     for sheet in found:
+        result.named[sheet.path] = names[sheet.path]
+        result.keys[sheet.path] = sheet.monster
         try:
             picture = Image.open(io.BytesIO(source.read(sheet.path))).convert("RGBA")
         except (OSError, KeyError, FileNotFoundError, NotAnImage) as error:
             result.unresolved[sheet.path] = f"{type(error).__name__}: {error}"
             continue
-        result.named[sheet.path] = names[sheet.path]
         grid, how = _grid_for(sheet, picture, overrides)
         if grid is None:
             width, height = picture.size
@@ -408,14 +415,21 @@ def write_report(version: str, result: SpriteExport, path: Path | None = None) -
     if result.unresolved:
         lines += [
             "Open the sheet, count the frames across and down, and add an entry "
-            "to `overrides/sprite_grids.toml`. An entry always wins.",
+            "to `overrides/sprite_grids.toml` under the **key** -- that is what "
+            "an override is written against, and it survives the renames a "
+            "display name goes through. An entry always wins.",
             "",
-            "| Monster | Why not |",
-            "| --- | --- |",
+            "| Monster | Key | Sheet | Why not |",
+            "| --- | --- | --- | --- |",
         ]
         lines += [
-            f"| `{sheet_path.rsplit('/', 1)[-1]}` | {reason} |"
-            for sheet_path, reason in sorted(result.unresolved.items())
+            f"| {name_of.get(sheet_path, '--')} | "
+            f"`{result.keys.get(sheet_path, '?')}` | "
+            f"`{sheet_path.rsplit('/', 1)[-1]}` | {reason} |"
+            for sheet_path, reason in sorted(
+                result.unresolved.items(),
+                key=lambda pair: name_of.get(pair[0], ""),
+            )
         ]
     else:
         lines.append("Nothing. Every sheet has a grid.")
@@ -431,35 +445,47 @@ def write_report(version: str, result: SpriteExport, path: Path | None = None) -
         "is wrong, because twenty samples are a narrow base and a genuinely long "
         "monster sits outside the shape band while being cut perfectly.",
         "",
-        "The GIFs are written either way. Look at the sheet, and if the cut is "
-        "wrong write the grid into `overrides/sprite_grids.toml`.",
+        "**These are not written.** A monster sliced down the middle looks "
+        "exactly like a good animation until somebody opens it, so the GIFs "
+        "are withheld until the cut is vouched for. Look at the sheet, and "
+        "write its grid into `overrides/sprite_grids.toml` under the key -- or "
+        "pass `--include-suspect` to see what the detector did.",
         "",
-        "| Monster | Grid | Frame | Off the edges | Empty | Shape | Spread | What is odd |",
-        "| --- | --- | --- | ---: | ---: | ---: | ---: | --- |",
+        "| Monster | Key | Grid | Frames | Off the edges | Empty | Shape | "
+        "Spread | What is odd |",
+        "| --- | --- | --- | ---: | ---: | ---: | ---: | ---: | --- |",
     ]
     for sheet_path in result.suspect:
         columns, rows, _how = result.grids[sheet_path]
         found = result.audits[sheet_path]
         lines.append(
-            f"| {name_of.get(sheet_path, sheet_path)} | {columns} x {rows} | "
-            f"{result.frames.get(sheet_path, 0)} frames | {found.edges:.2f} | "
+            f"| {name_of.get(sheet_path, sheet_path)} | "
+            f"`{result.keys.get(sheet_path, '?')}` | {columns} x {rows} | "
+            f"{result.frames.get(sheet_path, 0)} | {found.edges:.2f} | "
             f"{found.blank:.0%} | {found.aspect:.2f} | {found.spread:.1f} | "
             f"{'; '.join(found.reasons)} |"
         )
     lines += ["", "## Cut by hand", ""]
     if by_hand:
-        lines += ["| Monster | Grid |", "| --- | --- |"]
+        lines += ["| Monster | Key | Grid |", "| --- | --- | --- |"]
         lines += [
-            f"| {name_of.get(q, q)} | {result.grids[q][0]} x {result.grids[q][1]} |"
+            f"| {name_of.get(q, q)} | `{result.keys.get(q, '?')}` | "
+            f"{result.grids[q][0]} x {result.grids[q][1]} |"
             for q in by_hand
         ]
     else:
         lines.append("Nothing yet -- every grid so far came out of the picture.")
-    lines += ["", f"## Cut automatically ({len(detected):,})", "", "| Monster | Grid |",
-              "| --- | --- |"]
     lines += [
-        f"| {name_of.get(q, q)} | {result.grids[q][0]} x {result.grids[q][1]} |"
-        for q in detected
+        "",
+        f"## Cut automatically ({len(detected):,})",
+        "",
+        "| Monster | Key | Grid |",
+        "| --- | --- | --- |",
+    ]
+    lines += [
+        f"| {name_of.get(q, q)} | `{result.keys.get(q, '?')}` | "
+        f"{result.grids[q][0]} x {result.grids[q][1]} |"
+        for q in sorted(detected, key=lambda q: name_of.get(q, ""))
     ]
     lines.append("")
     target.parent.mkdir(parents=True, exist_ok=True)
