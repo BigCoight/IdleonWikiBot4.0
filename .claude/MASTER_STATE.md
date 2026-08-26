@@ -814,7 +814,7 @@ BRIEF: .claude/tasks/<NN>-<slug>.md
    - **Check `git branch --show-current` first.** If it says `main`, stop and
      run step 4's command -- you are about to commit a task to `main`.
    - `git status`: account for every file.
-   - Write changes/<NN>-<short-slug>.md, in the same commit; format in
+   - Write .claude/changes/<NN>-<short-slug>.md, in the same commit; format in
      changes/README.md. `bump: minor` for a new capability, `patch` for a fix or
      refactor. `format: true` only if the SHAPE of the exported data changed --
      measure that by exporting one capture with old code and new and comparing
@@ -849,7 +849,7 @@ anything the maintainer should know.
 - When a comparison reports implausibly much changing, the comparison is wrong
   before the game is. 510 of 994 rules "changed" turned out to be 13.
 - **Every task declares a bump level; the number is assigned at merge.** Decision
-  95. Write `changes/<NN>-<slug>.md`, never `RELEASES.md`. This is collision-proof
+  95. Write `.claude/changes/<NN>-<slug>.md`, never `RELEASES.md`. This is collision-proof
   because merging into `main` is a queue of one — the same reasoning that governs
   decision numbering, after two workers both claimed decision 46.
 - **Tokens are the budget. Spend them on work, not on re-reading.** Decision 94.

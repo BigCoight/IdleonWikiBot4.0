@@ -146,7 +146,8 @@ in this directory, so they never collide and never need renumbering.
     applies to briefs and to these decisions themselves.
 
 95. **A task declares a bump level; the number is assigned at merge.** A worker
-    writes `changes/<NN>-<slug>.md` carrying `bump: minor | patch` and a `format`
+    writes `.claude/changes/<NN>-<slug>.md` carrying `bump: minor | patch` and a
+    `format`
     flag. It never picks a number and never edits `RELEASES.md`.
 
     **Why this survives parallelism:** branches run in parallel, but merging into
@@ -163,7 +164,7 @@ in this directory, so they never collide and never need renumbering.
     `pyproject.toml` under `[tool.idleonwikibot]`, not `[project]` -- that table
     would declare this installable, which it is not.
 
-    **`RELEASES.md`, never "changelog".** `docs/changelog/` is the *game's* patch
+    **`RELEASES.md`, never "changelog".** The changelog directory is the *game's* patch
     notes and the app serves them; two things by that name is a trap.
 
 102. **The whole codebase moves into one package, `idleonwikibot/`.** The

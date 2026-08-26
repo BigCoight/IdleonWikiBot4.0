@@ -1,13 +1,15 @@
 # Releases
 
 This project's own version history. **Not the game's** — game patches are in
-[`docs/changelog/`](docs/changelog/), one file per captured build, and the two
+[`generated/exported/changelog/`](generated/exported/changelog/), one file per
+captured build, and the two
 must not be confused. This file says what *we* changed; that directory says what
 *Krome* changed.
 
 ## How a version is assigned
 
-A worker never picks a number. It writes a fragment to `changes/` declaring a
+A worker never picks a number. It writes a fragment to `.claude/changes/`
+declaring a
 **level**, and the number is assigned when its branch merges into `main`.
 
 That is collision-proof by construction rather than by locking: work happens in
@@ -218,8 +220,8 @@ release that made the move says so in its own entry.
   format versions warns and points at the switch. A capture with no bundle cannot
   be re-derived and the tool says so rather than doing half the job.
 - **`python -m cli release` assigns version numbers** from the fragments in
-  `changes/`, on `main` after a merge. It refuses a dirty tree and refuses an
-  empty `changes/`. Every existing capture is stamped format version 0 --
+  `.claude/changes/`, on `main` after a merge. It refuses a dirty tree and
+  refuses an empty fragment directory. Every existing capture is stamped format version 0 --
   provenance unknown.
 - Per-patch blob churn measured for the first time (decision 30 asked for it at
   the second capture): 1.19 → 1.20 added **414 distinct blobs, 4.6 MB**, about ten

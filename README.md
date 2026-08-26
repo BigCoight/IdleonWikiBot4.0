@@ -33,20 +33,26 @@ idleonwikibot/    the code -- one package, so `python -m idleonwikibot` works
   diff/ store/    comparing versions, and archiving them
   app/ tools/ cli/  the local server, the evidence miners, the commands
   templates/      jinja2, shipped with the code
+  overrides/      hand-confirmed TOML: data the package needs in order to run
 
 generated/        deletable at any moment; two commands rebuild all of it
   sections/ exported/ cache/
+  exported/changelog/  the exception: output, but committed
 
 archive/          NOT regenerable, and the only copy there will ever be. Steam
                   overwrites the bundle in place, so a build not captured on the
                   day is gone. It is a sibling of `generated/`, never a child.
 
-tests/ docs/ overrides/ changes/
+tests/ docs/
 ```
 
-Both trees are gitignored. The difference between them is the reason they are not
-one directory: everything under `generated/` can be rebuilt from the installed
-game, and nothing under `archive/` can be rebuilt from anything.
+Both trees are gitignored, bar the one line saying otherwise. The difference
+between them is the reason they are not one directory: everything under
+`generated/` can be rebuilt from the installed game, and nothing under `archive/`
+can be rebuilt from anything. The changelog pages are the exception in both
+senses -- `update` writes them, so they are output, but they are the only part of
+a patch's record git holds, so they are committed anyway and `.gitignore` carries
+a negation rule with the reasoning beside it.
 
 ## Getting started
 
@@ -228,8 +234,9 @@ Nothing was rebuilt. Pass --force to do it anyway.
 
 The report is four comparisons, inventory first -- a section that appeared means
 the bot is not reading something the game now ships, and that outranks a number
-moving. It is also written to `docs/changelog/<label>.md`, because a report that
-only reaches the scrollback accumulates nothing.
+moving. It is also written to `generated/exported/changelog/<label>.md`, because a
+report that only reaches the scrollback accumulates nothing. That directory is
+the one thing under `generated/` that is committed, and `.gitignore` says why.
 
 ### The archive
 

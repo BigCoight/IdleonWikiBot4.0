@@ -21,7 +21,23 @@ codefiles/
 # `cache/` is deliberately here rather than inside `archive/`: putting
 # regenerable bytes into the one directory with no second copy is what decision
 # 50 avoided.
-generated/
+#
+# Written `generated/*` rather than `generated/`, and that is not a typo: git
+# does not descend into a directory it has already excluded, so `generated/`
+# would make the negations below unreachable and silently untrack the pages.
+generated/*
+
+# The one exception, and it is deliberate. `generated/exported/changelog/` holds
+# the *game's* patch notes, written by `update`, and it is committed: the
+# comparison can always be run again from the archive, but a report that only
+# ever reaches the scrollback accumulates nothing, and with the archive local
+# these pages are the only part of a patch's record that git holds. It sits
+# under `generated/` because that is where `update` writes it (decision 115); it
+# stays tracked because of the sentence above. Both halves are needed -- a
+# negation rule with no reason beside it is one tidy-up away from deletion.
+!generated/exported/
+generated/exported/*
+!generated/exported/changelog/
 
 # The version archive is local (decision 50), and it stays a sibling of
 # `generated/` rather than a child of it, because the difference between them is
@@ -34,12 +50,6 @@ generated/
 # anything. Back it up somewhere off this machine, because git is no longer
 # doing it.
 archive/
-
-# `docs/changelog/` is deliberately absent from this file. It is written by
-# `update` and it is committed: the comparison can always be run again from
-# the archive, but a report that only ever reaches the scrollback accumulates
-# nothing, and with the archive local these pages are the only part of a
-# patch's record that git holds.
 
 # Machine-local permissions, not a project setting.
 .claude/settings.local.json
