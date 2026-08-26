@@ -2,7 +2,7 @@
 
 Measured against game **1.19**, comparing with `IdleonWikiBot3.0-master`.
 
-**65 of 160 ported — 41%.** 95 outstanding.
+**75 of 160 ported — 47%.** 85 outstanding.
 
 The source tree holds 165 repositories. 5 are deliberately
 dropped and so are left out of the denominator; every one of the
@@ -25,10 +25,10 @@ python -m idleonwikibot.tools.port_coverage --source C:/Users/AJZul/Desktop/Idle
 
 | Bucket | Count |
 | --- | ---: |
-| [Ported](#ported) | 61 |
-| [Renamed](#renamed) | 4 |
+| [Ported](#ported) | 70 |
+| [Renamed](#renamed) | 5 |
 | [Dropped](#dropped) | 5 |
-| [Outstanding](#outstanding) | 95 |
+| [Outstanding](#outstanding) | 85 |
 | **Total** | **165** |
 
 ## Outstanding
@@ -37,10 +37,10 @@ What is left, hardest last.
 
 | Group | Count |
 | --- | ---: |
-| [Depends on other repositories](#depends-on-other-repositories) | 30 |
+| [Depends on other repositories](#depends-on-other-repositories) | 23 |
 | [Indexed into a ragged section](#indexed-into-a-ragged-section) | 27 |
-| [Reads more than one section](#reads-more-than-one-section) | 11 |
-| [Section is not a flat table](#section-is-not-a-flat-table) | 15 |
+| [Reads more than one section](#reads-more-than-one-section) | 9 |
+| [Section is not a flat table](#section-is-not-a-flat-table) | 14 |
 | [Section is not available](#section-is-not-available) | 2 |
 | [Field mapping cannot be trusted](#field-mapping-cannot-be-trusted) | 6 |
 | [Custom parsing](#custom-parsing) | 1 |
@@ -54,14 +54,7 @@ Joins tables the loader must build first. Port the dependencies, then these fall
 | --- | --- | --- | --- |
 | `EnemyRepo` | collections | `--` | depends on 9 repositories: BossDetailRepo, DropTableRepo, EnemyDetailsRepo, EnemyNavRepo, EnemyNoteRepo, EnemyTableRepo, MapDataRepo, RecipeRepo, SpecificItemRepo |
 | `ItemRepo` | collections | `--` | depends on 10 repositories: AnvilRepo, DetDropsRepo, ItemNoteRepo, ItemSetRepo, RecipeRepo, SlabItemSortRepo, SourceRepo, SpecificItemRepo, VendorRepo, WikiSetRepo. Decision 56 ports it as a real repository. It will build without `notes` and without the wiki `itemSet`: both come from repositories decision 3 drops. The absence is recorded on the row, not filled with a blank. |
-| `DungEnemyRepo` | dungeons | `DungMobs` | depends on 1 repository: EnemyDetailsRepo |
-| `BossDetailRepo` | enemies | `BossDetails` | depends on 1 repository: EnemyDetailsRepo |
-| `DropTableRepo` | enemies | `DropTables` | depends on 3 repositories: RecipeRepo, SpecificItemRepo, TalentNameRepo |
-| `EnemyNavRepo` | enemies | `--` | depends on 1 repository: CardRepo |
-| `EnemyTableRepo` | enemies | `MonsterDrops` | depends on 3 repositories: RecipeRepo, SpecificItemRepo, TalentNameRepo |
-| `MapDataRepo` | enemies | `MapAFKtarget` | depends on 2 repositories: MapNameRepo, MapPortalsRepo |
 | `AnvilRepo` | item | `AnvilProductionInfo` | depends on 1 repository: ItemDetailRepo |
-| `DetDropsRepo` | item | `--` | depends on 4 repositories: DropTableRepo, EnemyDetailsRepo, EnemyTableRepo, SubTableRepo |
 | `UsesRepo` | item | `--` | depends on 8 repositories: BubbleRepo, BuildingRepo, NpcRepo, PostOfficeRepo, PrayerRepo, RecipeRepo, SaltLickRepo, SpecificItemRepo |
 | `VendorRepo` | item | `ShopNames` | depends on 2 repositories: ItemDetailRepo, MapNameRepo |
 | `ItemSetRepo` | item/sources | `--` | depends on 1 repository: ItemDetailRepo |
@@ -124,8 +117,6 @@ Two or more tables read side by side. Straightforward by hand; the generator onl
 | Repository | Area | Section | Reason |
 | --- | --- | --- | --- |
 | `DungPassivesRepo` | dungeons | `DungPassiveStats` | reads 2 sections: DungPassiveStats, DungPassiveStats2 |
-| `SubTableRepo` | enemies | `DropTables` | reads 2 sections: DropTables, MonsterDrops |
-| `MapNameRepo` | misc | `MapDispName` | reads 2 sections: MapDispName, MapName |
 | `StarSignsRepo` | misc | `StarSigns` | reads 2 sections: StarSigns, SSignInfoUI |
 | `TomeRepo` | misc | `Tome` | reads 2 sections: Tome, NinjaInfo |
 | `LabBonusRepo` | world4 | `LabMainBonus` | reads 2 sections: LabMainBonus, NinjaInfo |
@@ -145,7 +136,6 @@ The section is a map, or its rows hold lists. Needs the shape stating.
 | `CardSetBonusRepo` | bonusmap | `IDforCardSETbonus` | section IDforCardSETbonus is not a list of rows |
 | `EctBonusRepo` | bonusmap | `IDforETCbonus` | section IDforETCbonus is not a list of rows |
 | `DungTraitRepo` | dungeons | `TraitDescriptions` | section TraitDescriptions is not a list of rows |
-| `MapPortalsRepo` | misc | `MapDetails` | section MapDetails holds nested values |
 | `TaskDescriptionsRepo` | misc | `TaskDescriptions` | section TaskDescriptions holds nested values |
 | `TaskShopDescRepo` | misc | `TaskShopDesc` | section TaskShopDesc holds nested values |
 | `TaskUnlocksRepo` | misc | `TaskUnlocks` | section TaskUnlocks holds nested values |
@@ -204,6 +194,7 @@ a field comparison, checked on every run — see `overrides/port_map.toml`.
 
 | Repository | Area | Section | 4.0 name and evidence |
 | --- | --- | --- | --- |
+| `DungEnemyRepo` | dungeons | `DungMobs` | `DungeonEnemyRepo` -- Same section, same eight positional columns, same keying by the monster's internal name. Renamed only to spell `Dungeon` out, matching `DungeonItemRepo` and `DungeonEnhancementRepo`, which were renamed the same way for the same reason. 4.0 drops the fork's `getWikiName`, which reached into the monster table from inside the repository; resolving a display name is the consumer's job and it already has `MonsterRepo`. |
 | `DungEnhanceRepo` | dungeons | `DungEnhanceINFO` | `DungeonEnhancementRepo` -- Same section and same tiered shape. 4.0 flattens the tiers and keeps the tier on the row, keying `<tier>:<effect>` because one effect appears in more than one tier with different ranges. |
 | `DungItemRepo` | dungeons | `DungItems` | `DungeonItemRepo` -- Same section, same eight columns, same keying by item name. 4.0 drops the fork's second section `UnlockinRNGitems`, which the fork read to work out which achievement unlocks each item; `UnlockRNG` is not in 1.19, and `DungeonItemRepo`'s docstring records the absence rather than inventing the two fields. |
 | `EnemyDetailsRepo` | enemies | `scripts.MonsterDefinitions` | `MonsterRepo` -- The fork calls the section `Enemies`; its own CodeReader maps that alias straight to `scripts.MonsterDefinitions`, which is what 4.0 reads. All 18 of `EnemyDetails`'s fields appear on `Monster`, snake-cased one for one, and both key on the `addNewMonster` registration name. 4.0 does not carry `DefFor0`, which the fork computes by Newton iteration over `Damages[0]` rather than reading. |
@@ -230,10 +221,17 @@ Already in 4.0 under the same name.
 | `ArcadeBonusRepo` | arcade | `ArcadeShopInfo` |
 | `FlurboShopRepo` | dungeons | `DungFlurboShop` |
 | `KeychainBonusRepo` | dungeons | `DungKEYCHAINS` |
+| `BossDetailRepo` | enemies | `BossDetails` |
+| `DropTableRepo` | enemies | `DropTables` |
+| `EnemyNavRepo` | enemies | `--` |
+| `EnemyTableRepo` | enemies | `MonsterDrops` |
+| `MapDataRepo` | enemies | `MapAFKtarget` |
+| `SubTableRepo` | enemies | `DropTables` |
 | `DreamChallengeRepo` | equinox | `DreamChallenge` |
 | `DreamUpgradeRepo` | equinox | `DreamUpg` |
 | `CardDropChanceRepo` | item | `MonsterDrops` |
 | `CardRepo` | item | `CardStuff` |
+| `DetDropsRepo` | item | `--` |
 | `FishingToolkitRepo` | item | `FishToolkitInfo` |
 | `ItemDetailRepo` | item | `Items{i}` |
 | `RecipeRepo` | item | `ItemToCraftNAME` |
@@ -245,6 +243,8 @@ Already in 4.0 under the same name.
 | `AchievementRepo` | misc | `RegAchieves` |
 | `CompanionRepo` | misc | `CompanionDB` |
 | `GuildBonusRepo` | misc | `GuildBonuses` |
+| `MapNameRepo` | misc | `MapDispName` |
+| `MapPortalsRepo` | misc | `MapDetails` |
 | `RandoListRepo` | misc | `RANDOlist` |
 | `SkullShopRepo` | misc | `SkullShopDesc` |
 | `StorageOrderRepo` | misc | `PlayerCapacities` |

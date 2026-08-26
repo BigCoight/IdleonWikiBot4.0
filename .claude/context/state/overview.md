@@ -7,9 +7,9 @@ Measured, not estimated. Re-measure before trusting it.
 - Extraction is fully AST-based and handles the minified Steam bundle and the
   prettified historical codefiles identically. 308 sections from 685 candidates --
   308 rather than 307 since `_scenes` joined `_assets` and `_resources`.
-- 68 repositories build. 19 problems -- 14 genuine duplicate names in the game's
+- 78 repositories build. 20 problems -- 15 genuine duplicate names in the game's
   own data and 5 counting the 41 items whose `typeGen` no model claims
-  (decision 79). Zero validation failures. 27,471 rows, 27,204 keyed.
+  (decision 79). Zero validation failures. 29,944 rows, 29,304 keyed.
 - Verified against a 3.0 export at 2.28: 13/32 byte-identical, every difference
   explained — intended renames, 3.0 silently dropping substitution slots, a real
   3.0 bug in `SaltLickRepo`, and `-1` vs `null` from 3.0's `Integer` coercion.
@@ -42,15 +42,16 @@ Measured, not estimated. Re-measure before trusting it.
 
 ## Outstanding work not in this job
 
-- **95 repositories still to port from 3.0.** Coverage is 65 of 160 -- 41%,
-  re-measured 2026-08-26 against the fork, which is the source (decision 53):
-  30 blocked behind other repositories, 27 indexed into a ragged section, 15 whose
-  section is not a flat table, 11 reading two sections, 6 whose mapping or types
-  the generator cannot prove, 3 hand-authored constants, 2 whose section is not
-  available, 1 custom key. Tracked in `docs/still-to-port.md`; regenerate with
+- **85 repositories still to port from 3.0.** Coverage is 75 of 160 -- 47%,
+  re-measured 2026-08-26 against the fork, which is the source (decision 53),
+  after the enemy group landed: 27 indexed into a ragged section, 23 blocked
+  behind other repositories, 14 whose section is not a flat table, 9 reading two
+  sections, 6 whose mapping or types the generator cannot prove, 3 hand-authored
+  constants, 2 whose section is not available, 1 custom key. Tracked in
+  `docs/still-to-port.md`; regenerate with
   `python -m idleonwikibot.tools.port_coverage --source <fork> --version 1.19`.
-  `ItemRepo` is about 30 repositories away, not the ten the brief said; the
-  enemy group (decision 58) is what unblocks it.
+  **`ItemRepo` is 14 repositories away, from 19** -- measured through its whole
+  38-repository closure. The NPC group is now what stands in the way.
 - 325 asset families unidentified, ranked with evidence in `docs/asset-families.md`.
   **53 of those are ones the bundle builds by name**; the other 272 have nothing
   but a size behind them. Reviewed twenty at a time — see Task 10.
