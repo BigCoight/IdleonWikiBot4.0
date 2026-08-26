@@ -82,6 +82,18 @@ class Repository[T: Model](ABC):
     #: resolve their own names.
     names_from: typing.ClassVar[NameSource | None] = None
 
+    #: Where this repository's rows sit inside its section, when they are not the
+    #: section's own entries. ``(18, ",")`` reads as *element 18, split on
+    #: commas*, which is where ``BigFishBonusRepo`` finds its rows inside the
+    #: ragged ``Spelunky`` array.
+    #:
+    #: Declared so that a question about an unnamed column can address it the way
+    #: the game's own data is shaped. Without it the only address available is a
+    #: column number of the section's rows, which for a repository like that one
+    #: names a column the section has not got -- a plausible-looking wrong answer
+    #: rather than an admitted gap.
+    row_path: typing.ClassVar[tuple[int, str] | None] = None
+
     def __init__(self, version: Version) -> None:
         self.version = version
         self._by_key: dict[str, T] = {}
@@ -336,6 +348,7 @@ _NOT_DEPENDENCIES = {
     "category",
     "ts_keyed",
     "names_from",
+    "row_path",
     "version",
 }
 

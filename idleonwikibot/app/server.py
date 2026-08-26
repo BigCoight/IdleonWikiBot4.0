@@ -98,6 +98,10 @@ class Handler(BaseHTTPRequestHandler):
 
         if not parts:
             self._index(archive)
+        elif parts[0] == "changelog" and len(parts) == 3:
+            self._changelog_page(
+                archive, query.get("old"), query.get("new"), parts[1], parts[2]
+            )
         elif parts[0] == "changelog":
             self._changelog(archive, query.get("old"), query.get("new"))
         elif parts[0] == "rules" and len(parts) == 1:
@@ -127,6 +131,21 @@ class Handler(BaseHTTPRequestHandler):
     def _changelog(self, archive: Archive, old: str | None, new: str | None) -> None:
         context = views.changelog_context(archive, old, new)
         body = _html("changelog.html", context=context)
+        self._send(HTTPStatus.OK, "text/html; charset=utf-8", body)
+
+    def _changelog_page(
+        self, archive: Archive, old: str | None, new: str | None, kind: str, slug: str
+    ) -> None:
+        """One repository's or one function's page of a patch.
+
+        The pair travels in the query string exactly as it does on the index, so
+        a link out of one page keeps the comparison it belongs to. A page for a
+        pair that has none is a 404 through the `KeyError` the route already
+        catches -- a page exists when something changed, so asking for one that
+        does not is asking about something this patch did not touch.
+        """
+        context = views.changelog_page_context(archive, old, new, kind, slug)
+        body = _html("changelog_page.html", context=context)
         self._send(HTTPStatus.OK, "text/html; charset=utf-8", body)
 
     def _rules_page(self, archive: Archive, version: str | None) -> None:

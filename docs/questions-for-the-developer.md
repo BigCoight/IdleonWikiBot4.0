@@ -5,20 +5,20 @@ the data suggests an answer it is offered as a guess -- confirming or
 correcting one is quicker than explaining from scratch.
 
 Section and index names are the game's own. All measurements are from build
-`1.19`.
+`1.20a`.
 
 ---
 
 ## 1. What does each numbered save slot hold?
 
-**55** attributes are read at a literal slot number somewhere in the game's own formulas, **52** of them not the name of any table the game ships -- nothing can name their slots but the person who wrote the save format. Listed slots are the ones actually used, not the attribute's full width. **1794** call sites in total.
+**56** attributes are read at a literal slot number somewhere in the game's own formulas, **53** of them not the name of any table the game ships -- nothing can name their slots but the person who wrote the save format. Listed slots are the ones actually used, not the attribute's full width. **1819** call sites in total.
 
 - `PixelHelperActor` -- 0-9, 11, 21-27
 - `OptionsListAccount` -- 120 slots between 26 and 607
 - `Holes` -- 0-1, 3, 5, 7-9, 11-19, 21-24, 26, 28, 31
-- `UserInfo` -- 0
 - `DummyList` -- 1-2
-- `Spelunk` -- 0-2, 4-9, 11, 13-18, 44-46
+- `UserInfo` -- 0
+- `Spelunk` -- 0-2, 4-9, 11, 13-18, 44-47
 - `Lv0` -- 0-4, 11-20
 - `Sailing` -- 1-3
 - `GemItemsPurchased` -- 2, 4, 8-11, 40-44, 58, 104, 106, 110, 116, 119-120, 123, 125, 129, 133, 135, 139
@@ -26,6 +26,7 @@ Section and index names are the game's own. All measurements are from build
 - `AnvilPAstats` -- 1-5
 - `Tasks` -- 0, 2-4
 - `Sushi` -- 0-5, 7
+- `RoyalG` -- 0-3, 5, 22-23
 - `DungUpg` -- 0-2, 4-5
 - `GamingSprout` -- 28-29, 32-33
 - `Bubba` -- 0-5
@@ -69,7 +70,7 @@ Section and index names are the game's own. All measurements are from build
 Three of these also happen to share a name with a table the game ships. Their slots mostly land inside that table's row count, but not always, so the table is not assumed to be the answer -- a slot number and a table row are two different kinds of thing that happen to look alike:
 
 - `DungItems` -- 46; the shipped table has 48 rows, and 1 of 1 slots land inside that count
-- `Research` -- 0-2, 4-5, 7-9, 11-12; the shipped table has 40 rows, and 10 of 10 slots land inside that count
+- `Research` -- 0-2, 4-5, 7-9, 11-12; the shipped table has 44 rows, and 10 of 10 slots land inside that count
 - `TowerInfo` -- 2, 6, 62; the shipped table has 27 rows, and 2 of 3 slots land inside that count
 
 ## 2. What is at these ragged-section indices?
@@ -90,14 +91,200 @@ the number of values in that entry.
 - `Spelunky[16]` w12 -- `For_the_current_player,_{%_of_all_stami…, Highlights_an_area_on_the_floor._@_The_…, Gives_the_current_player_a_50%_chance_t…, Boosts_your_amber_gain_by_+{%_per_10_st…, Boosts_POW_to_5x_your_normal_amount._@_…, For_the_next_2_depths,_whenever_an_obje…, …`. Same width (w12) as `[17 = ElixirEffectQTY]` -- the same kind of table?
 - `Spelunky[23]` w9 -- `+{%_Daily_Reef_Coral, +{%_Spelunking_POW, +{%_Spelunking_Amber_gain, }x_Class_EXP_gain, +{%_Research_EXP, +{%_who_knows, …`. Same width (w9) as `[22 = DancingCoralCOST]` -- the same kind of table?
 - `Spelunky[27]` w9 -- `Pearls_you_find_are_worth_$_instead_of_…, Increases_the_total_number_of_clams_on_…, Pearls_have_a_$%_chance_to_be_worth_10x…, Boosts_pearl_value_based_on_your_Multik…, All_upgrades_are_$%_cheaper, Clams_now_drop_pure_pearls!_These_are_w…, …`. Same width (w9) as `[22 = DancingCoralCOST]` -- the same kind of table?
-- `Spelunky[35]` w6 -- `}x____, -$%_Costs, }x_Happiness, +{%_Dice_luk, +{%_2x_LVs, +{%_Coins`. Same width (w6) as `[18 = BigFishCost]` -- the same kind of table?
-- `Spelunky[36]` w6 -- `Hustle, Rizz, Joy, Courage, Mindful, Savvy`. Same width (w6) as `[18 = BigFishCost]` -- the same kind of table?
+- `Spelunky[35]` w6 -- `}x____, -$%_Costs, }x_Happiness, +{%_Dice_luk, +{%_2x_LVs, +{%_Coins`. Same width (w6) as `[37 = CharismaBonus]` -- the same kind of table?
+- `Spelunky[36]` w6 -- `Hustle, Rizz, Joy, Courage, Mindful, Savvy`. Same width (w6) as `[37 = CharismaBonus]` -- the same kind of table?
 - `Spelunky[38]` w12 -- `+1%_Meat_Slices_produced_per_total_upgr…, Bubba's_IdleOn_Bonuses_are_all_1.20x_hi…, You_can_now_select_2_Gifts_at_the_start…, Bubba's_IdleOn_Bonuses_are_now_all_1.40…, +1_Dice_rolled,_+5_max_sides_per_Dice,_…, Double_tap_a_Charisma_Attribute_to_emul…, …`. Same width (w12) as `[17 = ElixirEffectQTY]` -- the same kind of table?
-- `Spelunky[39]` w6 -- `Beeg_Slice, Beach_Ball, Numbahs, Red_Die, Slabcakes, Surprise_Box`. Same width (w6) as `[18 = BigFishCost]` -- the same kind of table?
-- `Spelunky[40]` w6 -- `}x_extra_Meat_Slice_production_@_貴貯_@_G…, +{%_extra_happiness_for_Bubba_from_all_…, }x_faster_Charisma_attribute_level_up_r…, +{%_Dice_Luck,_making_low_rolls_more_ra…, {%_chance_for_10x_smoked_meat_@_貴貯_@_Sm…, +{%_chance_for_+1_LV_when_upgrading_whi…`. Same width (w6) as `[18 = BigFishCost]` -- the same kind of table?
+- `Spelunky[39]` w6 -- `Beeg_Slice, Beach_Ball, Numbahs, Red_Die, Slabcakes, Surprise_Box`. Same width (w6) as `[37 = CharismaBonus]` -- the same kind of table?
+- `Spelunky[40]` w6 -- `}x_extra_Meat_Slice_production_@_貴貯_@_G…, +{%_extra_happiness_for_Bubba_from_all_…, }x_faster_Charisma_attribute_level_up_r…, +{%_Dice_Luck,_making_low_rolls_more_ra…, {%_chance_for_10x_smoked_meat_@_貴貯_@_Sm…, +{%_chance_for_+1_LV_when_upgrading_whi…`. Same width (w6) as `[37 = CharismaBonus]` -- the same kind of table?
 - `SummonEnemies[1]` w133 -- `26, 27, 20, 21, 26, 20, …`. Same width (w133) as `[5 = WinBonus]` -- the same kind of table?
 - `SummonEnemies[2]` w133 -- `41, 18, 21, 17, 19, 17, …`. Same width (w133) as `[5 = WinBonus]` -- the same kind of table?
 - `SummonEnemies[3]` w133 -- `8, 9, 10, 11, 11, 10, …`. Same width (w133) as `[5 = WinBonus]` -- the same kind of table?
 - `SummonEnemies[4]` w133 -- `Jonesy_and_his_Lil_Mushies, Lex_and_her_Hoppy_Frogs, _, _, TP_Pete_Jr_and_his_Battle_Poops, _, …`. Same width (w133) as `[5 = WinBonus]` -- the same kind of table?
 - `SummonEnemies[6]` w32 -- `<x_Total_DMG, <x_Jade_Gain, <x_Farming_SPD, <x_Artifact_Find, +{_Lab_Con_Range, <x_All_Essence, …`
 - `WeeklySHOP[0]` w12 -- `["Galaxy_UI", "50", "UImain_a", "filler…, ["Hardwood_UI", "15", "UImain_b", "fill…, ["Deadwood_UI", "15", "UImain_c", "fill…, ["Corkboard_UI", "25", "UImain_d", "fil…, ["Catacomb_UI", "40", "UImain_e", "fill…, ["Rift_UI", "35", "UImain_f", "filler",…, …`
+
+
+## 3. What do these columns hold?
+
+**74** columns across **21** tables are read without anything naming them, so whatever reads them has to call them by their position. Every other column of these tables is understood; these are the leftovers. Sampled values are the first few rows, exactly as the table holds them.
+
+(80 readers, 74 distinct columns -- some of these tables are read in more than one place, and the same column is not a different question for each.)
+
+### `ArcadeShopInfo` -- 72 rows, 7 values each
+
+First row: 0=`+{_Base_Damage`  1=`1`  2=`0`  3=`add`  4=`_`  5=`+{_Dmg`  6=`-1`
+
+- column 1 -- `1`, `0.2`, `60`, `60`, `60`, `4`
+- column 2 -- `0`, `0`, `100`, `100`, `100`, `100`
+
+### `BubbaUpg` -- 28 rows, 8 values each
+
+First row: 0=`1st_Slice`  1=`1`  2=`1.07`  3=`1`  4=`999`  5=`0`  6=`0`  7=`Produce_+{_Meat_Slices_per_seco…`
+
+- column 1 -- `1`, `1`, `.6`, `1`, `1`, `1.3`
+- column 5 -- `0`, `0`, `0`, `0`, `0`, `0`
+- column 6 -- `0`, `0`, `0`, `0`, `0`, `0`
+
+### `CardStuff` -- 312 rows, 5 values each
+
+First row: 0=`mushG`  1=`A0`  2=`5`  3=`+{_Base_HP`  4=`12`
+
+- column 2 -- `5`, `10`, `6`, `7`, `8`, `9`
+- column 4 -- `12`, `3`, `10`, `7`, `2`, `1`
+
+### `CompanionDB` -- 174 rows, 12 values each
+
+First row: 0=`babaMummy`  1=`All_Divinities_from_World_5_cou…`  2=`1`  3=`-66`  4=`-22`  5=`-14`  6=`2000`  7=`165`  8=`3000`  9=`240`  10=`All_Divinities_count_as_Active,…`  11=`1`
+
+- column 3 -- `-66`, `-31`, `-26`, `-19`, `-6`, `0`
+- column 4 -- `-22`, `6`, `16`, `20`, `0`, `0`
+- column 5 -- `-14`, `-14`, `-19`, `-8`, `-11`, `-5`
+- column 6 -- `2000`, `450`, `150`, `150`, `10`, `10`
+- column 7 -- `165`, `125`, `120`, `110`, `80`, `70`
+
+### `CoralReef` -- 6 rows, 14 values each
+
+First row: 0=`Every_day_you_play,_your_Grind_…`  1=`15`  2=`10`  3=`1.25`  4=`243`  5=`0`  6=`274`  7=`22`  8=`324`  9=`19`  10=`31`  11=`171`  12=`389`  13=`_`
+
+- column 1 -- `15`, `1`, `10`, `12`, `10`, `1`
+- column 2 -- `10`, `10`, `15`, `10`, `40`, `10`
+- column 3 -- `1.25`, `1.5`, `1.75`, `1.65`, `1.6`, `1.5`
+- column 4 -- `243`, `300`, `236`, `263`, `290`, `300`
+- column 5 -- `0`, `332`, `328`, `611`, `0`, `615`
+- column 6 -- `274`, `63`, `248`, `270`, `13`, `52`
+- column 7 -- `22`, `400`, `350`, `647`, `24`, `400`
+- column 8 -- `324`, `300`, `309`, `325`, `95`, `300`
+- column 9 -- `19`, `20`, `25`, `24`, `28`, `20`
+- column 10 -- `31`, `0`, `0`, `0`, `13`, `0`
+- column 11 -- `171`, `400`, `479`, `789`, `164`, `400`
+- column 12 -- `389`, `400`, `381`, `384`, `189`, `400`
+
+### `DreamUpg` -- 14 rows, 4 values each
+
+First row: 0=`Equinox_Dreams`  1=`Unlocks_a_Dream_cloud_through_w…`  2=`5`  3=`0`
+
+- column 2 -- `5`, `4`, `3`, `4`, `8`, `5`
+- column 3 -- `0`, `0`, `0`, `9`, `10`, `1`
+
+### `GamingPalette` -- 37 rows, 11 values each
+
+First row: 0=`128`  1=`150`  2=`0`  3=`Olive_Green`  4=`10`  5=`0`  6=`5000`  7=`1.35`  8=`2100000`  9=`9`  10=`Nothing_yet...`
+
+- column 9 -- `9`, `9`, `9`, `9`, `9`, `9`
+
+### `GamingUpg` -- 72 rows, 4 values each
+
+First row: 0=`x1.03₣_per_Achievement_you've_u…`  1=`1`  2=`9`  3=`Bits_Per|Achievement`
+
+- column 1 -- `1`, `3`, `2`, `5`, `1`, `3`
+- column 2 -- `9`, `10`, `12`, `16`, `22`, `44`
+
+### `GamingUpgrades` -- 3 rows, 6 values each
+
+First row: 0=`Sprout_Value`  1=`1`  2=`1`  3=`1`  4=`1`  5=`Sprouts_give_{_when_collected._…`
+
+- column 1 -- `1`, `1`, `1`
+- column 2 -- `1`, `1`, `1`
+- column 3 -- `1`, `1`, `1`
+- column 4 -- `1`, `1`, `1`
+
+### `GuildBonuses` -- 18 rows, 12 values each
+
+First row: 0=`Guild_Gifts`  1=`194`  2=`401`  3=`+{%_chance_for_an_extra_Guild_G…`  4=`700`  5=`100`  6=`decay`  7=`100`  8=`0`  9=`0`  10=`10`  11=`40`
+
+- column 4 -- `700`, `40`, `70`, `10`, `10`, `30`
+- column 5 -- `100`, `50`, `50`, `50`, `50`, `50`
+
+### `LampWishes` -- 12 rows, 5 values each
+
+First row: 0=`More_Wishes`  1=`1`  2=`3`  3=`1`  4=`Your_wish_is_my_command..._wait…`
+
+- column 1 -- `1`, `6`, `2`, `2`, `1`, `2`
+- column 2 -- `3`, `0`, `2`, `0`, `.2`, `.5`
+- column 3 -- `1`, `0`, `1`, `0`, `1`, `1`
+
+### `LegendTalents` -- 50 rows, 6 values each
+
+First row: 0=`Coral_Restoration`  1=`2`  2=`30`  3=`filler`  4=`+{%_Daily_Coral_gain`  5=`+{%_more_Daily_Coral_gained_eac…`
+
+- column 3 -- `filler`, `filler`, `filler`, `filler`, `filler`, `filler`
+
+### `Owlz` -- 29 rows, 7 values each
+
+First row: 0=`Feather|Generation`  1=`5`  2=`1.1`  3=`100`  4=`{/sec`  5=`Generates_}_feather_per_second`  6=`0`
+
+- column 1 -- `5`, `350`, `500`, `3000`, `1000000.0`, `2000000.0`
+- column 2 -- `1.1`, `25`, `1.11`, `1.16`, `14`, `1.12`
+- column 3 -- `100`, `1000`, `2500`, `30000`, `750000`, `10000000.0`
+- column 6 -- `0`, `0`, `0`, `0`, `0`, `0`
+
+### `PetGenes` -- 36 rows, 7 values each
+
+First row: 0=`Fighter`  1=`0`  2=`5`  3=`a`  4=`A`  5=`Throws_a_Rusty_Sword,_which_dea…`  6=`When_in_combat,_all_Mobs_on_tea…`
+
+- column 2 -- `5`, `10`, `12`, `13`, `17`, `15`
+
+### `PrayerInfo` -- 25 rows, 10 values each
+
+First row: 0=`Big_Brain_Time`  1=`+{%_Class_EXP`  2=`+{%_Max_HP_for_all_monsters`  3=`30`  4=`250`  5=`1`  6=`100`  7=`10`  8=`0`  9=`50`
+
+- column 3 -- `30`, `30`, `25`, `20`, `5`, `10`
+- column 4 -- `250`, `20`, `10`, `15`, `12`, `10`
+
+### `ResGridSquares` -- 240 rows, 6 values each
+
+First row: 0=`Name`  1=`1`  2=`1`  3=`0`  4=`0`  5=`desc`
+
+- column 2 -- `1`, `1`, `1`, `1`, `1`, `1`
+- column 3 -- `0`, `0`, `0`, `0`, `0`, `0`
+- column 4 -- `0`, `0`, `0`, `0`, `0`, `0`
+- column 5 -- `desc`, `desc`, `desc`, `desc`, `desc`, `desc`
+
+### `SigilDesc` -- 24 rows, 13 values each
+
+First row: 0=`BIG_MUSCLE`  1=`2`  2=`100`  3=`10`  4=`20`  5=`filler`  6=`Boosts_base_STR_by_+{`  7=`50000`  8=`40`  9=`250000`  10=`100`  11=`10000000`  12=`200`
+
+- column 7 -- `50000`, `60000`, `70000`, `90000`, `100000`, `130000`
+- column 8 -- `40`, `40`, `40`, `40`, `1000`, `30`
+- column 9 -- `250000`, `300000`, `400000`, `500000`, `600000`, `700000`
+- column 10 -- `100`, `100`, `100`, `100`, `5000`, `50`
+- column 11 -- `10000000`, `20000000`, `30000000`, `50000000`, `60000000`, `100000000`
+- column 12 -- `200`, `200`, `200`, `200`, `10000`, `60`
+
+### `SpelunkUpg` -- 68 rows, 14 values each
+
+First row: 0=`Learning_the_POW`  1=`0.07`  2=`1.50`  3=`99999`  4=`1`  5=`1`  6=`0`  7=`0`  8=`0`  9=`0`  10=`_`  11=`_`  12=`+{_POW_per_total_Spelunking_LV_…`  13=`_`
+
+- column 5 -- `1`, `1`, `1`, `1`, `1`, `1`
+- column 8 -- `0`, `1`, `2`, `3`, `0`, `1`
+- column 9 -- `0`, `0`, `0`, `0`, `0`, `0`
+
+### `Spelunky[18]`, comma-separated -- 7 rows, 5 values each
+
+First row: 0=`Advice_on_Life_and_Death`  1=`Well_uhh_dying_is_bad._@_+{%_fa…`  2=`10`  3=`26`  4=`filler`
+
+- value 2 -- `10`, `8`, `20`, `10`, `25`, `10`
+- value 3 -- `26`, `29`, `31`, `33`, `35`, `38`
+
+### `Titans` -- 35 rows, 13 values each
+
+First row: 0=`Mushgloom`  1=`100`  2=`1`  3=`3`  4=`600`  5=`1`  6=`1`  7=`1`  8=`1`  9=`0`  10=`10`  11=`9`  12=`17`
+
+- column 1 -- `100`, `100`, `100`, `100`, `100`, `100`
+- column 2 -- `1`, `14`, `24`, `28`, `30`, `15`
+- column 3 -- `3`, `3`, `1`, `2`, `3`, `7`
+- column 4 -- `600`, `520`, `600`, `420`, `480`, `520`
+- column 5 -- `1`, `1`, `1`, `1`, `1`, `1`
+- column 6 -- `1`, `1`, `1`, `1`, `1`, `1`
+- column 7 -- `1`, `1`, `1`, `1`, `1`, `1`
+- column 8 -- `1`, `1`, `1`, `1`, `1`, `1`
+- column 9 -- `0`, `0`, `0`, `0`, `0`, `0`
+- column 10 -- `10`, `15`, `20`, `25`, `10`, `500`
+- column 11 -- `9`, `13`, `25`, `31`, `82`, `10`
+- column 12 -- `17`, `0`, `11`, `1`, `54`, `7`
+
+### `ZenithMarket` -- 11 rows, 7 values each
+
+First row: 0=`TRUE_ZEN`  1=`1`  2=`1.140`  3=`250`  4=`2`  5=`1`  6=`}x_higher_bonuses_from_Zenith_S…`
+
+- column 5 -- `1`, `1`, `1`, `1`, `1`, `1`

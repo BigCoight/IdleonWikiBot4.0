@@ -24,9 +24,10 @@ from datetime import datetime
 from pathlib import Path
 from typing import Any
 
+from idleonwikibot.diff import changelog, changelog_render
 from idleonwikibot.diff.assets import diff_assets
-from idleonwikibot.diff.data import diff_keyed
-from idleonwikibot.diff.logic import diff_rules
+from idleonwikibot.diff.data import ExportDiff, diff_keyed
+from idleonwikibot.diff.logic import LogicDiff, diff_rules
 from idleonwikibot.diff.sections import diff_manifests
 from idleonwikibot.logic.rules import RuleRecord
 from idleonwikibot.store.archive import ArchivedVersion, MissingArtefact
@@ -48,6 +49,9 @@ LOGIC_LIMIT = 30
 LOGIC_CONTEXT = 2
 ASSET_LIMIT = 40
 
+#: Where the per-repository and per-function pages go, beside the index.
+PAGES_DIR = "changelog"
+
 
 @dataclass(frozen=True)
 class Comparison:
@@ -59,6 +63,10 @@ class Comparison:
     #: False when the capture did not hold what this comparison reads.
     made: bool = True
     needs_attention: bool = False
+    #: The comparison itself, for the two that split into pages. Kept rather
+    #: than recomputed: reading an archived artefact twice is the slow half of
+    #: a changelog, and two computations of one thing can disagree.
+    result: ExportDiff | LogicDiff | None = None
 
 
 @dataclass
@@ -149,13 +157,41 @@ class Changelog:
             )
         return "\n".join(lines)
 
-    def markdown(self) -> str:
-        """The same report as a page, for ``docs/changelog/<label>.md``.
+    def pages(self) -> changelog.PatchPages:
+        """This patch split into a page per repository and per logic function.
 
-        The bodies go in fenced blocks rather than being re-rendered as tables.
-        They are already laid out in columns, and a second rendering of the same
-        facts is a second thing to keep true.
+        Built from the comparisons that were actually made, so a capture that
+        could not answer for its data contributes no data pages rather than an
+        empty index -- a page that exists says something changed.
         """
+        data = self._result(Artefact.DATA)
+        logic = self._result(Artefact.RULES)
+        return changelog.build(
+            data if isinstance(data, ExportDiff) else None,
+            logic if isinstance(logic, LogicDiff) else None,
+            self.old.label,
+            self.new.label,
+        )
+
+    def _result(self, artefact: Artefact) -> ExportDiff | LogicDiff | None:
+        for one in self.comparisons:
+            if one.artefact is artefact and one.made:
+                return one.result
+        return None
+
+    def markdown(self) -> str:
+        """The index of the written changelog: what changed, and where to read it.
+
+        The four comparisons in order, with the two that split into pages
+        reduced to a table of links. Sections and assets stay whole here --
+        sections is a short inventory that belongs at the top of a patch, and
+        the asset list is one list of art with no natural per-thing page.
+
+        What does stay goes in a fenced block rather than being re-rendered as
+        a table. Those bodies are already laid out in columns, and a second
+        rendering of the same facts is a second thing to keep true.
+        """
+        pages = self.pages()
         lines = [f"# {self.heading()}", ""]
         lines.append(f"Written {datetime.now().isoformat(' ', 'seconds')}.")
         lines.append("")
@@ -184,6 +220,12 @@ class Changelog:
             lines.append("> ```")
             lines.append("")
         for one in self.comparisons:
+            if one.made and one.artefact is Artefact.DATA:
+                lines += changelog_render.index_markdown(pages, "data", PAGES_DIR)
+                continue
+            if one.made and one.artefact is Artefact.RULES:
+                lines += changelog_render.index_markdown(pages, "logic", PAGES_DIR)
+                continue
             lines.append(f"## {one.title}")
             lines.append("")
             if not one.made:
@@ -240,11 +282,21 @@ def _data(old: ArchivedVersion, new: ArchivedVersion, limit: int) -> Comparison:
         )
     except MissingArtefact as error:
         return _absent(Artefact.DATA, title, error)
+    pages = changelog.build(result, None, old.label, new.label)
+    body = "\n\n".join(
+        [
+            f"{len(pages.data)} of {pages.repositories} repositories changed",
+            *(changelog_render.render_page(page) for page in pages.data[:limit]),
+        ]
+        if pages.data
+        else ["No rows changed in any repository."]
+    )
     return Comparison(
         artefact=Artefact.DATA,
         title=title,
-        body=result.render(limit),
+        body=body,
         needs_attention=result.needs_attention,
+        result=result,
     )
 
 
@@ -274,6 +326,7 @@ def _logic(old: ArchivedVersion, new: ArchivedVersion, limit: int) -> Comparison
         title=title,
         body=result.render(limit, LOGIC_CONTEXT),
         needs_attention=result.needs_attention,
+        result=result,
     )
 
 
@@ -329,19 +382,37 @@ def build_changelog(
     )
 
 
-def write_markdown(changelog: Changelog, exported_root: Path) -> Path:
-    """Write the report to ``<exported_root>/<new label>/changelog.md``.
+def write_markdown(report: Changelog, exported_root: Path) -> Path:
+    """Write the report to ``<exported_root>/<new label>/``: an index and pages.
 
     Decision 28: the comparison can always be run again from the archive, but a
     report that only ever reaches the scrollback accumulates nothing.
 
-    Beside that build's ``repo/``, ``list/``, ``ts/`` and ``logic/`` rather than
-    in a directory of its own, so one capture's output is one directory. Taking
-    the export root rather than a changelog root is what makes that true by
-    construction: the page cannot be written somewhere the export is not.
+    ``changelog.md`` is the index and ``changelog/`` holds a page per repository
+    and per logic function, which is the shape the wiki's own patch pages take
+    -- ``Changelog/1.19/Items`` is one subject, not a whole build. Both sit
+    beside that build's ``repo/``, ``list/``, ``ts/`` and ``logic/``, so one
+    capture's output is still one directory. Taking the export root rather than
+    a changelog root is what keeps that true by construction: the pages cannot
+    be written somewhere the export is not.
+
+    Returns the index, which is what a caller announces.
     """
-    destination = exported_root / changelog.new.label
+    destination = exported_root / report.new.label
     destination.mkdir(parents=True, exist_ok=True)
-    path = destination / "changelog.md"
-    path.write_text(changelog.markdown(), encoding="utf-8")
-    return path
+    index = destination / "changelog.md"
+    index.write_text(report.markdown(), encoding="utf-8")
+
+    pages = report.pages()
+    directory = destination / PAGES_DIR
+    # Last run's pages are cleared rather than left: a repository that stopped
+    # changing between two builds must not leave a page behind saying it did.
+    for stale in sorted(directory.rglob("*.md")):
+        stale.unlink()
+    for page in pages.pages:
+        folder = directory / page.kind
+        folder.mkdir(parents=True, exist_ok=True)
+        (folder / f"{page.slug}.md").write_text(
+            changelog_render.page_markdown(page, pages), encoding="utf-8"
+        )
+    return index

@@ -18,8 +18,9 @@ ZONES = (
     "FILLER",
 )
 
-#: Column layout of one row.
-NAME, BONUS, CURSE, X1, X2, ID, COST_MULT, WAVE, ZONE, MAX_LEVEL = range(10)
+#: The two columns the row does not hand straight to the model. Every other
+#: column is declared on `Prayer` itself, so this is the whole of what is left.
+ZONE, MAX_LEVEL = 8, 9
 
 
 class PrayerRepo(Repository[Prayer]):
@@ -40,22 +41,13 @@ class PrayerRepo(Repository[Prayer]):
                 )
                 continue
             try:
-                prayer = Prayer.model_validate(
-                    {
-                        "name": row[NAME],
-                        "bonus": row[BONUS],
-                        "curse": row[CURSE],
-                        "x1": row[X1],
-                        "x2": row[X2],
-                        "id": row[ID],
-                        "cost_mult": row[COST_MULT],
-                        "unlock_wave": row[WAVE],
-                        # The soul is the zone's, one-indexed as an item name.
-                        "soul": f"Soul{zone + 1}",
-                        "unlock_zone": ZONES[zone],
-                        # Max level arrived in 1.50; older rows are nine wide.
-                        "max_level": row[MAX_LEVEL] if len(row) > MAX_LEVEL else -1,
-                    }
+                prayer = Prayer.from_row(
+                    row,
+                    # The soul is the zone's, one-indexed as an item name.
+                    soul=f"Soul{zone + 1}",
+                    unlock_zone=ZONES[zone],
+                    # Max level arrived in 1.50; older rows are nine wide.
+                    max_level=row[MAX_LEVEL] if len(row) > MAX_LEVEL else -1,
                 )
             except (ValueError, IndexError) as error:
                 self.version.problem(f"PrayerInfo row {index}: {error}")

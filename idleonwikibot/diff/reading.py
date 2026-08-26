@@ -1,0 +1,454 @@
+"""Say what a changed fragment of a rule does, in a sentence.
+
+The logic diff already knows more than it prints. A fragment like
+``+ (Companions(171 = Armadillo) + CardBonus(14 = +{% Crystal Mob Spawn Chance))``
+carries three separate things: the leading operator says how the term joins the
+sum, the calls say which of the game's bonuses it is, and the annotator has
+already resolved what the numbers mean. Printed raw, a reader has to take all
+three apart again. This module puts them together.
+
+**It turns structure it already has into a sentence. It does not re-read the
+game.** Every name in a reading is the call's own name, spelled as the bundle
+spells it, so a reader can find it in the rule page and in the bundle. Nothing
+here invents an English word for a call.
+
+**Nothing is dropped, ever.** The fragment is parsed whole: if a single token
+of it is not accounted for, there is no reading and the caller keeps the raw
+form. That is the point of parsing rather than pattern-matching on text -- a
+sentence that quietly covers half an expression is worse than the expression,
+because it reads as complete. The maths is printed under the sentence in any
+case, so the reading is a way in rather than a replacement.
+
+Only shapes with a settled meaning get a reading. ``* (1 + X / 100)`` is the
+game's percentage-bonus idiom and is named as one; a fragment whose shape is
+not on that list keeps its raw form even when it parses, and the number of
+those is reported.
+"""
+
+from __future__ import annotations
+
+import re
+from dataclasses import dataclass
+
+from idleonwikibot.diff.tokens import _tokens
+
+#: Arithmetic the game does to a bonus, as opposed to a bonus it looks up. These
+#: have their arguments read as expressions; everything else that is called is a
+#: reference, and its arguments are the game's business rather than ours.
+ARITHMETIC = frozenset(
+    {"max", "min", "floor", "round", "pow", "abs", "ceil", "sqrt", "len", "str"}
+)
+
+#: How the leading operator reads when the term is otherwise plain.
+JOINS = {
+    "+": "additive",
+    "-": "subtracted",
+    "*": "multiplicative",
+    "/": "as a divisor",
+}
+
+
+@dataclass(frozen=True, slots=True)
+class Node:
+    """Base for the little expression tree a fragment parses into."""
+
+
+@dataclass(frozen=True, slots=True)
+class Number(Node):
+    text: str
+
+
+@dataclass(frozen=True, slots=True)
+class Literal(Node):
+    """A quoted string standing on its own.
+
+    Its own node rather than a `Number`, so a coefficient shape can never read
+    a string as a per-unit count, and not a `Reference`, so a bare string is
+    never named as though it were one of the game's bonuses.
+    """
+
+    text: str
+
+
+@dataclass(frozen=True, slots=True)
+class Reference(Node):
+    """A call into the game's own data, or a read of a saved value.
+
+    ``args`` is kept as the text between the brackets rather than parsed. What
+    is in there is the game's own indexing, sometimes with the annotator's
+    resolution written into it, and re-deriving either would be inventing.
+    """
+
+    name: str
+    args: str
+    #: Trailing subscripts, e.g. the ``[4][10]`` of ``save.Spelunk[4][10]``.
+    subscript: str = ""
+
+    @property
+    def annotation(self) -> tuple[str, str] | None:
+        """The index and what the annotator resolved it to, if it did."""
+        head, sign, tail = self.args.partition(" = ")
+        if not sign:
+            return None
+        return head.strip(), _tidy(tail)
+
+    def describe(self) -> str:
+        """The reference as a reader should see it, with nothing left out."""
+        resolved = self.annotation
+        if resolved is None:
+            call = f"{self.name}({self.args})" if self.args or "(" in self.name else self.name
+            return call + self.subscript
+        index, meaning = resolved
+        return f"{self.name} {index} ({meaning}){self.subscript}"
+
+
+@dataclass(frozen=True, slots=True)
+class Call(Node):
+    name: str
+    args: tuple[Node, ...]
+
+
+@dataclass(frozen=True, slots=True)
+class Binary(Node):
+    operator: str
+    left: Node
+    right: Node
+
+
+@dataclass(frozen=True, slots=True)
+class Negated(Node):
+    inner: Node
+
+
+class NotAFragment(ValueError):
+    """The fragment is not a whole expression, so it gets no reading."""
+
+
+#: Spaces the tokeniser opened up inside the game's own placeholder syntax.
+#: `+{% Crystal Mob Spawn Chance` comes back as `+ { % Crystal ...`; closing
+#: those is tidying the presentation, which is allowed, and is the only thing
+#: done to the game's text.
+_LOOSE = re.compile(r"(?<=[{}]) | (?=[{}%])")
+
+
+def _tidy(text: str) -> str:
+    return _LOOSE.sub("", text.strip())
+
+
+class _Parser:
+    """A recursive-descent pass over one fragment's tokens.
+
+    Small on purpose. It recognises arithmetic and calls and nothing else --
+    no statements, no conditionals, no assignment -- because a fragment that
+    holds one of those is not a term and has no reading to give.
+    """
+
+    def __init__(self, tokens: list[str]) -> None:
+        self.tokens = tokens
+        self.at = 0
+
+    def peek(self) -> str | None:
+        return self.tokens[self.at] if self.at < len(self.tokens) else None
+
+    def take(self) -> str:
+        token = self.tokens[self.at]
+        self.at += 1
+        return token
+
+    def expect(self, token: str) -> None:
+        if self.peek() != token:
+            raise NotAFragment(f"expected {token!r}, found {self.peek()!r}")
+        self.at += 1
+
+    def expression(self) -> Node:
+        node = self.term()
+        while self.peek() in ("+", "-"):
+            node = Binary(self.take(), node, self.term())
+        return node
+
+    def term(self) -> Node:
+        node = self.unary()
+        while self.peek() in ("*", "/"):
+            node = Binary(self.take(), node, self.unary())
+        return node
+
+    def unary(self) -> Node:
+        if self.peek() == "-":
+            self.take()
+            return Negated(self.primary())
+        return self.primary()
+
+    def primary(self) -> Node:
+        token = self.peek()
+        if token is None:
+            raise NotAFragment("ran out of fragment")
+        if token == "(":
+            self.take()
+            node = self.expression()
+            self.expect(")")
+            return node
+        if re.fullmatch(r"\d+(?:\.\d+)?", token):
+            return Number(self.take())
+        if token.startswith('"'):
+            return Literal(self.take())
+        if re.fullmatch(r"[A-Za-z_][A-Za-z0-9_.]*", token):
+            return self.named(self.take())
+        raise NotAFragment(f"not a term: {token!r}")
+
+    def named(self, name: str) -> Node:
+        if self.peek() == "(" and name in ARITHMETIC:
+            self.take()
+            parsed = [self.expression()]
+            while self.peek() == ",":
+                self.take()
+                parsed.append(self.expression())
+            self.expect(")")
+            return Call(name, tuple(parsed))
+        args = self.bracketed("(", ")") if self.peek() == "(" else ""
+        subscript = ""
+        while self.peek() == "[":
+            subscript += "[" + self.bracketed("[", "]") + "]"
+        return Reference(name, args, subscript)
+
+    def bracketed(self, opener: str, closer: str) -> str:
+        """The raw text between one balanced pair, tokens rejoined as written."""
+        self.expect(opener)
+        depth = 1
+        parts: list[str] = []
+        while True:
+            token = self.peek()
+            if token is None:
+                raise NotAFragment("unbalanced brackets")
+            if token == opener:
+                depth += 1
+            elif token == closer:
+                depth -= 1
+                if depth == 0:
+                    self.take()
+                    break
+            parts.append(self.take())
+        return _join(parts)
+
+
+def _join(parts: list[str]) -> str:
+    """Tokens back to text, spaced the way the rewriter spaces them."""
+    out = ""
+    for part in parts:
+        glued = (
+            not out
+            or part in ")],."
+            or out[-1] in "([."
+            or (part in "([" and (out[-1].isalnum() or out[-1] in "_)]\""))
+        )
+        out += part if glued else " " + part
+    return out
+
+
+def parse(fragment: str) -> tuple[str, Node] | None:
+    """A fragment as its leading operator and the expression that follows it.
+
+    The operator can sit at either end. Which end it lands on is decided by
+    where the term matcher chose to open the run of changed tokens, not by
+    anything the game did -- `max(1, X) *` and `* max(1, X)` are the same term
+    joining the same product -- so both are read the same way.
+
+    Returns None when the fragment is not one whole expression -- a run of
+    statements, a broken slice out of the middle of one, anything with an ``=``
+    or an ``if`` in it. Those keep their raw form.
+    """
+    tokens = _tokens(fragment)
+    if not tokens:
+        return None
+    operator = ""
+    if tokens[0] in JOINS:
+        operator, tokens = tokens[0], tokens[1:]
+    elif len(tokens) > 1 and tokens[-1] in JOINS:
+        operator, tokens = tokens[-1], tokens[:-1]
+    parser = _Parser(tokens)
+    try:
+        node = parser.expression()
+    except NotAFragment:
+        return None
+    if parser.at != len(parser.tokens):
+        return None
+    return operator, node
+
+
+def references(node: Node) -> list[Reference]:
+    """Every reference in a parsed fragment, in the order it is written."""
+    if isinstance(node, Reference):
+        return [node]
+    if isinstance(node, Binary):
+        return references(node.left) + references(node.right)
+    if isinstance(node, Negated):
+        return references(node.inner)
+    if isinstance(node, Call):
+        return [ref for arg in node.args for ref in references(arg)]
+    return []
+
+
+def _is(node: Node, text: str) -> bool:
+    return isinstance(node, Number) and node.text == text
+
+
+def _factors(node: Node) -> list[Node]:
+    if isinstance(node, Binary) and node.operator == "*":
+        return _factors(node.left) + _factors(node.right)
+    return [node]
+
+
+def _addends(node: Node) -> list[Node]:
+    if isinstance(node, Binary) and node.operator in ("+", "-"):
+        return _addends(node.left) + _addends(node.right)
+    return [node]
+
+
+def _clauses(operator: str, node: Node) -> list[tuple[Node, str]] | None:
+    """The term broken into (what it reads, how it joins), or None.
+
+    A list because one fragment can carry more than one whole multiplier --
+    `* max(1, A) * (1 + B / 100)` is two bonuses arriving together, and calling
+    that one thing would have to pick which. Every clause must be a shape the
+    game writes on purpose; one unrecognised factor and the whole fragment
+    keeps its raw form, because a sentence covering three of four factors is
+    the half-truth this module exists to refuse.
+    """
+    if operator == "*":
+        found = []
+        for factor in _factors(node):
+            shape = _multiplier(factor)
+            if shape is None:
+                return None
+            found.append((factor, shape))
+        return found
+    join = JOINS.get(operator)
+    if join is None:
+        return None
+    if isinstance(node, Reference):
+        return [(node, join)]
+    if all(isinstance(part, Reference) for part in _addends(node)):
+        return [(node, join)]
+    if operator == "+":
+        if (
+            isinstance(node, Binary)
+            and node.operator == "*"
+            and isinstance(node.left, Number)
+            and _bonus(node.right)
+        ):
+            return [(node.right, f"{join}, {node.left.text} per unit")]
+        if isinstance(node, Call) and len(node.args) == 2:
+            first, second = node.args
+            if isinstance(first, Number) and _bonus(second):
+                if node.name == "min":
+                    return [(second, f"{join}, capped at {first.text}")]
+                if node.name == "max":
+                    return [(second, f"{join}, with a floor of {first.text}")]
+    return None
+
+
+def _bonus(node: Node) -> bool:
+    """Whether a node is the thing a shape is a shape *of*: at least one
+    reference, and nothing in it but references and numbers."""
+    parts = [
+        part for factor in _factors(node) for part in _addends(factor)
+    ]
+    return any(isinstance(p, Reference) for p in parts) and all(
+        isinstance(p, (Reference, Number)) for p in parts
+    )
+
+
+def _capped(node: Node) -> tuple[Node, str] | None:
+    """`min(X, N)` either way round: the thing, and what caps it."""
+    if isinstance(node, Call) and node.name == "min" and len(node.args) == 2:
+        first, second = node.args
+        if isinstance(first, Number) and _bonus(second):
+            return second, first.text
+        if isinstance(second, Number) and _bonus(first):
+            return first, second.text
+    return None
+
+
+def _multiplier(node: Node) -> str | None:
+    """The recognised shapes of one multiplicative factor."""
+    if (
+        isinstance(node, Call)
+        and node.name == "max"
+        and len(node.args) == 2
+        and _is(node.args[0], "1")
+        and _bonus(node.args[1])
+    ):
+        return "as a multiplier, floored at 1"
+    if isinstance(node, Reference):
+        return "multiplicative"
+    if isinstance(node, Binary) and node.operator == "+" and _is(node.left, "1"):
+        return _one_plus(node.right)
+    if isinstance(node, Binary) and node.operator == "/" and _is(node.left, "1"):
+        inner = _multiplier(node.right)
+        if inner is None:
+            return None
+        if inner == "as a percentage bonus":
+            return "as a percentage reduction"
+        if inner == "as a multiplier":
+            return "as a reduction"
+        if inner.startswith("as a multiplier, "):
+            return "as a reduction, " + inner.removeprefix("as a multiplier, ")
+        return None
+    return None
+
+
+def _one_plus(right: Node) -> str | None:
+    """The `1 + X` half of a multiplier, where X says what kind it is."""
+    if isinstance(right, Binary) and right.operator == "/" and _is(right.right, "100"):
+        capped = _capped(right.left)
+        if capped is not None:
+            return f"as a percentage bonus, capped at {capped[1]}"
+        if _bonus(right.left):
+            return "as a percentage bonus"
+        return None
+    if (
+        isinstance(right, Binary)
+        and right.operator == "*"
+        and isinstance(right.left, Number)
+        and _bonus(right.right)
+    ):
+        return f"as a multiplier, {right.left.text} per unit"
+    if _bonus(right):
+        return "as a multiplier"
+    return None
+
+def read(fragment: str) -> str | None:
+    """One fragment as a sentence, or None if it has no settled reading."""
+    parsed = parse(fragment)
+    if parsed is None:
+        return None
+    operator, node = parsed
+    clauses = _clauses(operator, node)
+    if not clauses:
+        return None
+    said = []
+    for part, shape in clauses:
+        found = references(part)
+        if not found:
+            return None
+        said.append(f"{_listed([one.describe() for one in found])}, {shape}")
+    return "; ".join(said)
+
+
+def _listed(names: list[str]) -> str:
+    if len(names) == 1:
+        return names[0]
+    return ", ".join(names[:-1]) + f" and {names[-1]}"
+
+
+def retuned(before: str, after: str) -> str | None:
+    """A reading for a constant that moved, which needs no shape at all."""
+    if re.fullmatch(r"-?\d+(?:\.\d+)?", before) and re.fullmatch(
+        r"-?\d+(?:\.\d+)?", after
+    ):
+        return f"a constant, {before} becomes {after}"
+    return None
+
+
+def tidy(fragment: str) -> str:
+    """A fragment as it should be shown: the game's own text, spaced its way."""
+    return _tidy(fragment)

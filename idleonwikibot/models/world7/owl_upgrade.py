@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from idleonwikibot.models.base import Model
+from idleonwikibot.models.base import Model, column
 from idleonwikibot.models.types import DisplayText, MaybeNumeric, Numeric
 
 #: The game writes an absent unlock requirement as a word.
@@ -14,14 +14,21 @@ class OwlUpgrade(Model):
 
     Orion's are rows 0-8 and Poppy's the rest, but the row shape is identical, so
     one model serves both. The name column packs two parts with a ``|``.
+
+    Two of the six need work before they are usable -- the name is split on its
+    pipe, and an absent unlock is a word rather than a number -- so
+    :func:`upgrade_from_row` overrides those two and lets the row supply the
+    other four. They still declare their column, because which column a field
+    came from is worth stating whoever does the reading; column 4 is declared by
+    nobody and read by nobody.
     """
 
-    name: DisplayText
-    x0: Numeric
-    x1: Numeric
-    unlock: MaybeNumeric
-    description: DisplayText
-    x2: Numeric
+    name: DisplayText = column(0)
+    x0: Numeric = column(1)
+    x1: Numeric = column(2)
+    unlock: MaybeNumeric = column(3)
+    description: DisplayText = column(5)
+    x2: Numeric = column(6)
 
     class Meta:
         match_on = "name"
@@ -33,21 +40,16 @@ class OwlUpgrade(Model):
 def upgrade_from_row(row: list[str]) -> OwlUpgrade:
     """One upgrade from one ``Owlz`` row.
 
-    Validated from a dict rather than constructed: every value here is a string
-    straight out of the row, and the model's validators are what turn them into
-    numbers.
+    Every value here is a string straight out of the row, and the model's
+    validators are what turn them into numbers. The two that need work first are
+    passed in; the rest come from the columns the model declares.
 
     Raises:
         ValueError, IndexError: If the row is short or a column will not coerce.
     """
-    return OwlUpgrade.model_validate(
-        {
-            # The name column joins two parts with a pipe.
-            "name": row[0].replace("|", " "),
-            "x0": row[1],
-            "x1": row[2],
-            "unlock": 0 if row[3] == NO_UNLOCK else row[3],
-            "description": row[5],
-            "x2": row[6],
-        }
+    return OwlUpgrade.from_row(
+        row,
+        # The name column joins two parts with a pipe.
+        name=row[0].replace("|", " "),
+        unlock=0 if row[3] == NO_UNLOCK else row[3],
     )
