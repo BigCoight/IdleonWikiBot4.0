@@ -4,7 +4,7 @@ from __future__ import annotations
 
 from idleonwikibot.models.base import Model
 from idleonwikibot.models.misc.map_name import MapName
-from idleonwikibot.models.types import Count
+from idleonwikibot.models.types import Count, ShippedName
 
 
 class MapData(Model):
@@ -24,6 +24,9 @@ class MapData(Model):
     world: str
     map: MapName
     portal_requirements: list[Count] = []
+
+    #: The monster's shipped name -- `mushG` is `Green Mushroom`.
+    display_name: ShippedName = None
 
     class Meta:
         match_on = "enemy"

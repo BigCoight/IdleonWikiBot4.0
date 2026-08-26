@@ -4,6 +4,7 @@ from __future__ import annotations
 
 from idleonwikibot.models.item.trap_box import TrapBox, TrapBoxTime
 from idleonwikibot.repos.base import Repository
+from idleonwikibot.repos.names import NameSource
 
 #: Columns of a `TrapBoxInfo` row.
 TIME, QTY, MULTIPLIER, KIND = range(4)
@@ -24,6 +25,7 @@ class TrapBoxRepo(Repository[TrapBox]):
 
     sections = ("TrapBoxInfo",)
     category = "Item"
+    names_from = NameSource.ITEM
 
     def build(self) -> None:
         for index, rows in enumerate(self.section(), start=1):

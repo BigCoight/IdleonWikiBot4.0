@@ -3,7 +3,7 @@
 from __future__ import annotations
 
 from idleonwikibot.models.base import Model
-from idleonwikibot.models.types import Count
+from idleonwikibot.models.types import Count, ShippedName
 
 
 class BossAttack(Model):
@@ -47,6 +47,11 @@ class BossDetails(Model):
     exp: Count
     keys: Count
     attacks: list[BossAttack] = []
+
+    #: The boss's shipped name -- `wolfA` is `Chizoar`. The same for all three
+    #: difficulties, because the difficulty is this project's key, not the
+    #: game's.
+    display_name: ShippedName = None
 
     class Meta:
         match_on = "internal_name"

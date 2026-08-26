@@ -6,6 +6,7 @@ from idleonwikibot.models.enemy.drop import Drop
 from idleonwikibot.models.enemy.enemy_table import EnemyTable
 from idleonwikibot.repos.base import Repository
 from idleonwikibot.repos.enemy.drop_table_repo import drop_from_row
+from idleonwikibot.repos.names import NameSource
 from idleonwikibot.repos.overrides import drop_inserts
 
 
@@ -20,6 +21,7 @@ class EnemyTableRepo(Repository[EnemyTable]):
 
     sections = ("MonsterDrops",)
     category = "Enemies"
+    names_from = NameSource.MONSTER
 
     def build(self) -> None:
         tables: dict[str, EnemyTable] = {}

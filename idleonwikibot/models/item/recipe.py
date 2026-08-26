@@ -4,7 +4,7 @@ from __future__ import annotations
 
 from idleonwikibot.models.base import Model
 from idleonwikibot.models.common.component import Component
-from idleonwikibot.models.types import Count
+from idleonwikibot.models.types import Count, ShippedName
 
 
 class DetailedComponent(Model):
@@ -61,6 +61,9 @@ class Recipe(Model):
 
     internal_name: str
     components: list[Component]
+    #: The crafted item's shipped name -- `Copper` is `Copper Ore`.
+    display_name: ShippedName = None
+
     level_req_to_craft: Count
     exp_given: Count
 

@@ -3,7 +3,7 @@
 from __future__ import annotations
 
 from idleonwikibot.models.base import Model, column
-from idleonwikibot.models.types import Count, Flag
+from idleonwikibot.models.types import Count, Flag, ShippedName
 
 
 class StorageOrder(Model):
@@ -26,6 +26,10 @@ class StorageOrder(Model):
     obtainable: Flag = column(1)
 
     bag: str = column(2)
+
+    #: The bag's shipped name -- `InvBag9` is `Wolf Fur Bag`. `None` for the
+    #: nine the game has not released, which have no definition to name them.
+    display_name: ShippedName = None
 
     class Meta:
         width = 3

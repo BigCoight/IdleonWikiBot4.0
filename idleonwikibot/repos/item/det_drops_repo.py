@@ -8,6 +8,7 @@ from idleonwikibot.repos.enemy.drop_table_repo import DropTableRepo
 from idleonwikibot.repos.enemy.enemy_table_repo import EnemyTableRepo
 from idleonwikibot.repos.enemy.monster_repo import MonsterRepo
 from idleonwikibot.repos.enemy.sub_table_repo import SubTableRepo
+from idleonwikibot.repos.names import NameSource
 from idleonwikibot.repos.overrides import ignored_enemies
 
 
@@ -30,6 +31,7 @@ class DetDropsRepo(Repository[DetDrops]):
 
     category = "Item"
     ts_keyed = True
+    names_from = NameSource.ITEM
 
     monsters: MonsterRepo
     tables: DropTableRepo

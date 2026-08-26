@@ -3,7 +3,7 @@
 from __future__ import annotations
 
 from idleonwikibot.models.base import Model
-from idleonwikibot.models.types import Count
+from idleonwikibot.models.types import Count, ShippedName
 
 
 class TrapBoxTime(Model):
@@ -38,6 +38,11 @@ class TrapBox(Model):
     """One trap's whole ladder."""
 
     times: list[TrapBoxTime]
+
+    #: The trap item's shipped name -- `TrapBoxSet1` is `Cardboard Traps`.
+    #: The repository calls these keys invented; the game ships items under
+    #: exactly those names, so they are the game's after all.
+    display_name: ShippedName = None
 
     def render(self) -> str:
         return f"{len(self.times)} settings"

@@ -9,6 +9,7 @@ from __future__ import annotations
 
 from idleonwikibot.models.base import Model
 from idleonwikibot.models.dungeons.keychain_bonus import KeychainBonus
+from idleonwikibot.models.types import ShippedName
 
 
 class KeychainBonuses(Model):
@@ -20,6 +21,10 @@ class KeychainBonuses(Model):
 
     name: str
     bonuses: list[KeychainBonus] = []
+    #: The keychain item's shipped name -- `EquipmentKeychain0` is
+    #: `Simple Key Chain`. `name` above is the internal id.
+    display_name: ShippedName = None
+
 
     class Meta:
         match_on = "name"

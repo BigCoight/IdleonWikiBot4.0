@@ -7,6 +7,7 @@ from idleonwikibot.models.enemy.enemy_nav import EnemyNav
 from idleonwikibot.repos.base import Repository
 from idleonwikibot.repos.card.card_repo import CardRepo
 from idleonwikibot.repos.enemy.monster_repo import MonsterRepo
+from idleonwikibot.repos.names import NameSource
 from idleonwikibot.repos.overrides import crystals, nav_categories
 
 #: Internal names beginning with this are the crystal variants themselves, which
@@ -30,6 +31,7 @@ class EnemyNavRepo(Repository[EnemyNav]):
 
     category = "Enemies"
     ts_keyed = True
+    names_from = NameSource.MONSTER
 
     cards: CardRepo
     monsters: MonsterRepo
