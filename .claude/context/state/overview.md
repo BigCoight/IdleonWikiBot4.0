@@ -34,7 +34,7 @@ Measured, not estimated. Re-measure before trusting it.
   what let the card families reach `CardRepo`: `CardsA0.png` is the Green
   Mushroom card. (1.19 was 17,936 and 4,898.)
 - Four diffs: `sections-diff`, `data-diff`, `logic-diff`, `assets-diff`.
-- **1,163 tests**, `ruff` and `mypy --strict` clean over **388 files**,
+- **1,168 tests**, `ruff` and `mypy --strict` clean over **388 files**,
   confirmed 2026-08-26 with Task 18 landed. 298 of those tests are one parametrised case
   per module, checking every module in the package imports -- `mypy` does not
   execute anything and so cannot see a circular import.

@@ -53,9 +53,9 @@
 [[grid]]
 monster = "Meteor"
 sheet = "sprite-2-150"
-columns = 0
-rows = 0
-note = ""
+columns = 1
+rows = 1
+note = "counted off the sheet in grid-check; the detector agreed"
 
 # Lazlo -- 124x300, 14 frames
 #   the detector chose 4 x 4, the only grid that fits
@@ -64,9 +64,9 @@ note = ""
 [[grid]]
 monster = "totem"
 sheet = "sprite-2-101"
-columns = 0
-rows = 0
-note = ""
+columns = 4
+rows = 4
+note = "counted off the sheet in grid-check; the detector agreed"
 
 # Grandfrogger -- 584x321, 11 frames
 #   the detector chose 4 x 3, the only grid that fits
@@ -75,9 +75,9 @@ note = ""
 [[grid]]
 monster = "frogGR"
 sheet = "sprite-2-91"
-columns = 0
-rows = 0
-note = ""
+columns = 4
+rows = 3
+note = "counted off the sheet in grid-check; the detector agreed"
 
 # Valenslime -- 300x160, 27 frames
 #   the detector chose 6 x 5, the only grid that fits
@@ -86,9 +86,9 @@ note = ""
 [[grid]]
 monster = "slimeR"
 sheet = "sprite-2-68"
-columns = 0
-rows = 0
-note = ""
+columns = 6
+rows = 5
+note = "counted off the sheet in grid-check; the detector agreed"
 
 # Penguin -- 665x288, 42 frames
 #   the detector chose 7 x 6, the only grid that fits
@@ -97,9 +97,9 @@ note = ""
 [[grid]]
 monster = "penguin"
 sheet = "sprite-2-72"
-columns = 0
-rows = 0
-note = ""
+columns = 7
+rows = 6
+note = "counted off the sheet in grid-check; the detector agreed"
 
 # Dreadnaught Captain -- 560x360, 29 frames
 #   the detector chose 5 x 6, the only grid that fits
@@ -108,9 +108,9 @@ note = ""
 [[grid]]
 monster = "w7b12"
 sheet = "sprite-2-215"
-columns = 0
-rows = 0
-note = ""
+columns = 7
+rows = 6
+note = "counted off the sheet in grid-check; the detector had it wrong"
 
 # Motherlode -- 125x104, 1 frames
 #   the detector chose 1 x 1, and 5x1, 25x1 also fit
@@ -119,9 +119,9 @@ note = ""
 [[grid]]
 monster = "Motherlode"
 sheet = "sprite-2-176"
-columns = 0
-rows = 0
-note = ""
+columns = 1
+rows = 1
+note = "counted off the sheet in grid-check; the detector agreed"
 
 # Dilapidated Slush -- 324x204, 12 frames
 #   the detector chose 4 x 3, and 1x12, 2x6, 3x4, 6x2, 12x1 also fit
@@ -130,9 +130,9 @@ note = ""
 [[grid]]
 monster = "mini3a"
 sheet = "sprite-2-129"
-columns = 0
-rows = 0
-note = ""
+columns = 4
+rows = 3
+note = "counted off the sheet in grid-check; the detector agreed"
 
 # Frog Nest -- 180x132, 8 frames
 #   the detector chose 3 x 3, and 2x4, 4x2 also fit
@@ -141,9 +141,9 @@ note = ""
 [[grid]]
 monster = "frogNest"
 sheet = "sprite-2-90"
-columns = 0
-rows = 0
-note = ""
+columns = 3
+rows = 3
+note = "counted off the sheet in grid-check; the detector agreed"
 
 # Rat -- 450x160, 25 frames
 #   the detector chose 5 x 5, and 25x1 also fit
@@ -163,9 +163,9 @@ note = "counted off the sheet: five across, five down, all 25 cells drawn in. Th
 [[grid]]
 monster = "FishBig"
 sheet = "sprite-2-156"
-columns = 0
-rows = 0
-note = ""
+columns = 3
+rows = 2
+note = "counted off the sheet in grid-check; the detector agreed"
 
 # Lava Slimer -- 540x200, 24 frames
 #   the detector chose 5 x 5, and 3x8, 6x4, 12x2 also fit
@@ -174,9 +174,9 @@ note = ""
 [[grid]]
 monster = "frogR"
 sheet = "sprite-2-102"
-columns = 0
-rows = 0
-note = ""
+columns = 5
+rows = 5
+note = "counted off the sheet in grid-check; the detector agreed"
 
 # Gigafrog -- 660x320, 27 frames
 #   the detector chose 6 x 5, the only grid that fits
@@ -185,9 +185,9 @@ note = ""
 [[grid]]
 monster = "frogBIG"
 sheet = "sprite-2-25"
-columns = 0
-rows = 0
-note = ""
+columns = 6
+rows = 5
+note = "counted off the sheet in grid-check; the detector agreed"
 
 # Crawler -- 350x175, 22 frames
 #   the detector chose 5 x 5, the only grid that fits
@@ -196,9 +196,9 @@ note = ""
 [[grid]]
 monster = "w5c1"
 sheet = "sprite-2-148"
-columns = 0
-rows = 0
-note = ""
+columns = 5
+rows = 5
+note = "counted off the sheet in grid-check; the detector agreed"
 
 # Ghost (sprite-2-132) -- 240x196, 19 frames
 #   the detector chose 5 x 4, the only grid that fits
@@ -207,9 +207,9 @@ note = ""
 [[grid]]
 monster = "ghost"
 sheet = "sprite-2-132"
-columns = 0
-rows = 0
-note = ""
+columns = 5
+rows = 4
+note = "counted off the sheet in grid-check; the detector agreed"
 
 # Octodar -- 540x216, 31 frames
 #   the detector chose 6 x 6, and 4x8 also fit
@@ -218,9 +218,9 @@ note = ""
 [[grid]]
 monster = "w4c2"
 sheet = "sprite-2-115"
-columns = 0
-rows = 0
-note = ""
+columns = 6
+rows = 6
+note = "counted off the sheet in grid-check; the detector agreed"
 
 # Suggma -- 350x145, 22 frames
 #   the detector chose 5 x 5, the only grid that fits
@@ -229,9 +229,9 @@ note = ""
 [[grid]]
 monster = "w5a1"
 sheet = "sprite-2-136"
-columns = 0
-rows = 0
-note = ""
+columns = 5
+rows = 5
+note = "counted off the sheet in grid-check; the detector agreed"
 
 # Chromatium Frog -- 600x200, 17 frames
 #   the detector chose 5 x 4, the only grid that fits
@@ -240,9 +240,9 @@ note = ""
 [[grid]]
 monster = "frogW"
 sheet = "sprite-2-103"
-columns = 0
-rows = 0
-note = ""
+columns = 5
+rows = 4
+note = "counted off the sheet in grid-check; the detector agreed"
 
 # Wood Mushroom -- 300x250, 24 frames
 #   the detector chose 5 x 5, and 12x2, 25x1 also fit
@@ -251,9 +251,9 @@ note = ""
 [[grid]]
 monster = "mushW"
 sheet = "sprite-2-67"
-columns = 0
-rows = 0
-note = ""
+columns = 5
+rows = 5
+note = "counted off the sheet in grid-check; the detector agreed"
 
 # Axolotl -- 475x200, 21 frames
 #   the detector chose 5 x 5, the only grid that fits
@@ -262,9 +262,9 @@ note = ""
 [[grid]]
 monster = "Pet12"
 sheet = "sprite-2-184"
-columns = 0
-rows = 0
-note = ""
+columns = 5
+rows = 5
+note = "counted off the sheet in grid-check; the detector agreed"
 
 # Purp Mushroom -- 408x250, 26 frames
 #   the detector chose 6 x 5, the only grid that fits
@@ -273,9 +273,9 @@ note = ""
 [[grid]]
 monster = "mushP"
 sheet = "sprite-2-38"
-columns = 0
-rows = 0
-note = ""
+columns = 6
+rows = 5
+note = "counted off the sheet in grid-check; the detector agreed"
 
 # Healing Rune -- 156x84, 6 frames
 #   the detector chose 3 x 2, and 1x6, 2x3, 6x1 also fit
@@ -284,9 +284,9 @@ note = ""
 [[grid]]
 monster = "rockG"
 sheet = "sprite-2-47"
-columns = 0
-rows = 0
-note = ""
+columns = 3
+rows = 2
+note = "counted off the sheet in grid-check; the detector agreed"
 
 # Shielding Rune -- 156x84, 6 frames
 #   the detector chose 3 x 2, and 1x6, 2x3, 6x1 also fit
@@ -295,9 +295,9 @@ note = ""
 [[grid]]
 monster = "rockB"
 sheet = "sprite-2-48"
-columns = 0
-rows = 0
-note = ""
+columns = 3
+rows = 2
+note = "counted off the sheet in grid-check; the detector agreed"
 
 # Skeleton Rune -- 156x84, 6 frames
 #   the detector chose 3 x 2, and 1x6, 2x3, 6x1 also fit
@@ -306,9 +306,9 @@ note = ""
 [[grid]]
 monster = "rockS"
 sheet = "sprite-2-82"
-columns = 0
-rows = 0
-note = ""
+columns = 3
+rows = 2
+note = "counted off the sheet in grid-check; the detector agreed"
 
 # Whallamus -- 660x250, 26 frames
 #   the detector chose 6 x 5, the only grid that fits
@@ -317,9 +317,9 @@ note = ""
 [[grid]]
 monster = "w7e1"
 sheet = "sprite-2-204"
-columns = 0
-rows = 0
-note = ""
+columns = 6
+rows = 5
+note = "counted off the sheet in grid-check; the detector agreed"
 
 # Poppy -- 672x630, 43 frames
 #   the detector chose 7 x 7, and 3x15 also fit
@@ -328,9 +328,9 @@ note = ""
 [[grid]]
 monster = "poppy"
 sheet = "sprite-2-234"
-columns = 0
-rows = 0
-note = ""
+columns = 7
+rows = 7
+note = "counted off the sheet in grid-check; the detector agreed"
 
 # Mafioso -- 564x264, 36 frames
 #   the detector chose 6 x 6, and 3x12, 12x3 also fit
@@ -339,9 +339,9 @@ note = ""
 [[grid]]
 monster = "coconut"
 sheet = "sprite-2-39"
-columns = 0
-rows = 0
-note = ""
+columns = 6
+rows = 6
+note = "counted off the sheet in grid-check; the detector agreed"
 
 # Sand Giant -- 600x288, 35 frames
 #   the detector chose 6 x 6, and 3x12, 4x9 also fit
@@ -350,9 +350,9 @@ note = ""
 [[grid]]
 monster = "sandgiant"
 sheet = "sprite-2-43"
-columns = 0
-rows = 0
-note = ""
+columns = 6
+rows = 6
+note = "counted off the sheet in grid-check; the detector agreed"
 
 # Pipsqueak -- 1008x876, 36 frames
 #   the detector chose 6 x 6, and 3x12, 9x4, 12x3, 18x2, 36x1 also fit
@@ -361,9 +361,9 @@ note = ""
 [[grid]]
 monster = "r0d"
 sheet = "sprite-2-248"
-columns = 0
-rows = 0
-note = ""
+columns = 6
+rows = 6
+note = "counted off the sheet in grid-check; the detector agreed"
 
 # Sir Stache -- 360x220, 26 frames
 #   the detector chose 6 x 5, the only grid that fits
@@ -372,9 +372,9 @@ note = ""
 [[grid]]
 monster = "stache"
 sheet = "sprite-2-77"
-columns = 0
-rows = 0
-note = ""
+columns = 6
+rows = 5
+note = "counted off the sheet in grid-check; the detector agreed"
 
 # Purgatory Stalker -- 200x184, 19 frames
 #   the detector chose 5 x 4, the only grid that fits
@@ -383,9 +383,9 @@ note = ""
 [[grid]]
 monster = "w5b2"
 sheet = "sprite-2-143"
-columns = 0
-rows = 0
-note = ""
+columns = 5
+rows = 4
+note = "counted off the sheet in grid-check; the detector agreed"
 
 # Soda Can -- 300x250, 28 frames
 #   the detector chose 6 x 5, the only grid that fits
@@ -394,9 +394,9 @@ note = ""
 [[grid]]
 monster = "w4b2"
 sheet = "sprite-2-107"
-columns = 0
-rows = 0
-note = ""
+columns = 6
+rows = 5
+note = "counted off the sheet in grid-check; the detector agreed"
 
 # Slime -- 250x100, 19 frames
 #   the detector chose 5 x 4, the only grid that fits
@@ -405,9 +405,9 @@ note = ""
 [[grid]]
 monster = "slimeG"
 sheet = "sprite-2-3"
-columns = 0
-rows = 0
-note = ""
+columns = 5
+rows = 4
+note = "counted off the sheet in grid-check; the detector agreed"
 
 # Mamooth -- 480x200, 26 frames
 #   the detector chose 6 x 5, the only grid that fits
@@ -416,9 +416,9 @@ note = ""
 [[grid]]
 monster = "mamoth"
 sheet = "sprite-2-74"
-columns = 0
-rows = 0
-note = ""
+columns = 6
+rows = 5
+note = "counted off the sheet in grid-check; the detector agreed"
 
 # Quenchie -- 434x264, 40 frames
 #   the detector chose 7 x 6, the only grid that fits
@@ -427,9 +427,9 @@ note = ""
 [[grid]]
 monster = "glass"
 sheet = "sprite-2-76"
-columns = 0
-rows = 0
-note = ""
+columns = 7
+rows = 6
+note = "counted off the sheet in grid-check; the detector agreed"
 
 # Mashed Potato -- 582x534, 31 frames
 #   the detector chose 6 x 6, the only grid that fits
@@ -438,9 +438,9 @@ note = ""
 [[grid]]
 monster = "potato"
 sheet = "sprite-2-18"
-columns = 0
-rows = 0
-note = ""
+columns = 6
+rows = 6
+note = "counted off the sheet in grid-check; the detector agreed"
 
 # Ice Ball -- 250x280, 20 frames
 #   the detector chose 5 x 4, and 1x20, 2x10, 10x2 also fit
@@ -449,9 +449,9 @@ note = ""
 [[grid]]
 monster = "Iceball"
 sheet = "sprite-2-104"
-columns = 0
-rows = 0
-note = ""
+columns = 5
+rows = 4
+note = "counted off the sheet in grid-check; the detector agreed"
 
 # Pincermin -- 300x410, 21 frames
 #   the detector chose 5 x 5, the only grid that fits
@@ -460,9 +460,9 @@ note = ""
 [[grid]]
 monster = "pincermin"
 sheet = "sprite-2-2"
-columns = 0
-rows = 0
-note = ""
+columns = 5
+rows = 5
+note = "counted off the sheet in grid-check; the detector agreed"
 
 # Poisonic Frog -- 280x160, 21 frames
 #   the detector chose 5 x 5, the only grid that fits
@@ -471,9 +471,9 @@ note = ""
 [[grid]]
 monster = "frogP"
 sheet = "sprite-2-89"
-columns = 0
-rows = 0
-note = ""
+columns = 5
+rows = 5
+note = "counted off the sheet in grid-check; the detector agreed"
 
 # Cryosnake -- 350x180, 23 frames
 #   the detector chose 5 x 5, the only grid that fits
@@ -482,9 +482,9 @@ note = ""
 [[grid]]
 monster = "snakeB"
 sheet = "sprite-2-75"
-columns = 0
-rows = 0
-note = ""
+columns = 5
+rows = 5
+note = "counted off the sheet in grid-check; the detector agreed"
 
 # Stiltmole -- 215x325, 22 frames
 #   the detector chose 5 x 5, the only grid that fits
@@ -493,9 +493,9 @@ note = ""
 [[grid]]
 monster = "w5a5"
 sheet = "sprite-2-140"
-columns = 0
-rows = 0
-note = ""
+columns = 5
+rows = 5
+note = "counted off the sheet in grid-check; the detector agreed"
 
 # Crystal Capybara -- 215x325, 22 frames
 #   the detector chose 5 x 5, the only grid that fits
@@ -504,9 +504,9 @@ note = ""
 [[grid]]
 monster = "Crystal4"
 sheet = "sprite-2-141"
-columns = 0
-rows = 0
-note = ""
+columns = 5
+rows = 5
+note = "counted off the sheet in grid-check; the detector agreed"
 
 # Dog -- 280x176, 15 frames
 #   the detector chose 4 x 4, the only grid that fits
@@ -515,9 +515,9 @@ note = ""
 [[grid]]
 monster = "Pet9"
 sheet = "sprite-2-133"
-columns = 0
-rows = 0
-note = ""
+columns = 4
+rows = 4
+note = "counted off the sheet in grid-check; the detector agreed"
 
 # Bloque -- 480x210, 26 frames
 #   the detector chose 6 x 5, and 4x7 also fit
@@ -526,9 +526,9 @@ note = ""
 [[grid]]
 monster = "bloque"
 sheet = "sprite-2-69"
-columns = 0
-rows = 0
-note = ""
+columns = 6
+rows = 5
+note = "counted off the sheet in grid-check; the detector agreed"
 
 # Bop Box -- 420x396, 32 frames
 #   the detector chose 6 x 6, and 3x11 also fit
@@ -537,9 +537,9 @@ note = ""
 [[grid]]
 monster = "speaker"
 sheet = "sprite-2-71"
-columns = 0
-rows = 0
-note = ""
+columns = 6
+rows = 6
+note = "counted off the sheet in grid-check; the detector agreed"
 
 # King Frog -- 685x288, 20 frames
 #   the detector chose 5 x 4, the only grid that fits
@@ -548,9 +548,9 @@ note = ""
 [[grid]]
 monster = "frogY"
 sheet = "sprite-2-92"
-columns = 0
-rows = 0
-note = ""
+columns = 5
+rows = 4
+note = "counted off the sheet in grid-check; the detector agreed"
 
 # Sand Castle -- 384x170, 26 frames
 #   the detector chose 6 x 5, the only grid that fits
@@ -559,9 +559,9 @@ note = ""
 [[grid]]
 monster = "sandcastle"
 sheet = "sprite-2-44"
-columns = 0
-rows = 0
-note = ""
+columns = 6
+rows = 5
+note = "counted off the sheet in grid-check; the detector agreed"
 
 # Frog -- 280x120, 20 frames
 #   the detector chose 5 x 4, and 1x20, 2x10, 4x5, 10x2, 20x1 also fit
@@ -570,9 +570,9 @@ note = ""
 [[grid]]
 monster = "frogG"
 sheet = "sprite-2-23"
-columns = 0
-rows = 0
-note = ""
+columns = 5
+rows = 4
+note = "counted off the sheet in grid-check; the detector agreed"
 
 # Lampar -- 200x275, 24 frames
 #   the detector chose 5 x 5, the only grid that fits
@@ -581,9 +581,9 @@ note = ""
 [[grid]]
 monster = "w5b4"
 sheet = "sprite-2-145"
-columns = 0
-rows = 0
-note = ""
+columns = 5
+rows = 5
+note = "counted off the sheet in grid-check; the detector agreed"
 
 # Snakenhotep -- 540x592, 17 frames
 #   the detector chose 5 x 4, the only grid that fits
@@ -592,9 +592,9 @@ note = ""
 [[grid]]
 monster = "snakeZ"
 sheet = "sprite-2-96"
-columns = 0
-rows = 0
-note = ""
+columns = 5
+rows = 4
+note = "counted off the sheet in grid-check; the detector agreed"
 
 # Cactopunk -- 225x305, 22 frames
 #   the detector chose 5 x 5, the only grid that fits
@@ -603,9 +603,9 @@ note = ""
 [[grid]]
 monster = "cactus"
 sheet = "sprite-2-94"
-columns = 0
-rows = 0
-note = ""
+columns = 5
+rows = 5
+note = "counted off the sheet in grid-check; the detector agreed"
 
 # Baby Boa -- 350x190, 21 frames
 #   the detector chose 5 x 5, the only grid that fits
@@ -614,9 +614,9 @@ note = ""
 [[grid]]
 monster = "snakeG"
 sheet = "sprite-2-20"
-columns = 0
-rows = 0
-note = ""
+columns = 5
+rows = 5
+note = "counted off the sheet in grid-check; the detector agreed"
 
 # Santa Snake -- 350x190, 21 frames
 #   the detector chose 5 x 5, the only grid that fits
@@ -625,9 +625,9 @@ note = ""
 [[grid]]
 monster = "snakeR"
 sheet = "sprite-2-206"
-columns = 0
-rows = 0
-note = ""
+columns = 5
+rows = 5
+note = "counted off the sheet in grid-check; the detector agreed"
 
 # Shell Snake -- 350x190, 22 frames
 #   the detector chose 5 x 5, the only grid that fits
@@ -636,9 +636,9 @@ note = ""
 [[grid]]
 monster = "snakeY"
 sheet = "sprite-2-86"
-columns = 0
-rows = 0
-note = ""
+columns = 5
+rows = 5
+note = "counted off the sheet in grid-check; the detector agreed"
 
 # Bored Bean -- 460x250, 25 frames
 #   the detector chose 5 x 5, and 1x25 also fit
@@ -647,9 +647,9 @@ note = ""
 [[grid]]
 monster = "beanG"
 sheet = "sprite-2-28"
-columns = 0
-rows = 0
-note = ""
+columns = 5
+rows = 5
+note = "counted off the sheet in grid-check; the detector agreed"
 
 # RIP Tide -- 924x528, 38 frames
 #   the detector chose 7 x 6, the only grid that fits
@@ -658,9 +658,9 @@ note = ""
 [[grid]]
 monster = "w7d1"
 sheet = "sprite-2-186"
-columns = 0
-rows = 0
-note = ""
+columns = 7
+rows = 6
+note = "counted off the sheet in grid-check; the detector agreed"
 
 # Wickerlight Spirit -- 300x330, 30 frames
 #   the detector chose 6 x 5, and 1x30, 2x15, 3x10, 5x6, 10x3, 15x2, 30x1 also fit
@@ -669,9 +669,9 @@ note = ""
 [[grid]]
 monster = "w6b2b"
 sheet = "sprite-2-235"
-columns = 0
-rows = 0
-note = ""
+columns = 6
+rows = 5
+note = "counted off the sheet in grid-check; the detector agreed"
 
 # Ghost (sprite-2-63) -- 350x260, 25 frames
 #   the detector chose 5 x 5, and 2x13, 25x1 also fit
@@ -680,9 +680,9 @@ note = ""
 [[grid]]
 monster = "ghost"
 sheet = "sprite-2-63"
-columns = 0
-rows = 0
-note = ""
+columns = 5
+rows = 5
+note = "counted off the sheet in grid-check; the detector agreed"
 
 # Nutto -- 400x220, 21 frames
 #   the detector chose 5 x 5, and 2x11 also fit
@@ -691,9 +691,9 @@ note = ""
 [[grid]]
 monster = "acorn"
 sheet = "sprite-2-24"
-columns = 0
-rows = 0
-note = ""
+columns = 5
+rows = 5
+note = "counted off the sheet in grid-check; the detector agreed"
 
 # Crescent Spud -- 582x534, 31 frames
 #   the detector chose 6 x 6, the only grid that fits
@@ -702,9 +702,9 @@ note = ""
 [[grid]]
 monster = "potatoB"
 sheet = "sprite-2-100"
-columns = 0
-rows = 0
-note = ""
+columns = 6
+rows = 6
+note = "counted off the sheet in grid-check; the detector agreed"
 
 # Pufferblob -- 360x360, 32 frames
 #   the detector chose 6 x 6, and 4x8, 8x4 also fit
@@ -713,9 +713,9 @@ note = ""
 [[grid]]
 monster = "w7a8"
 sheet = "sprite-2-193"
-columns = 0
-rows = 0
-note = ""
+columns = 6
+rows = 6
+note = "counted off the sheet in grid-check; the detector agreed"
 
 # Balloonfish -- 564x624, 32 frames
 #   the detector chose 6 x 6, and 2x16, 4x8 also fit
@@ -724,9 +724,9 @@ note = ""
 [[grid]]
 monster = "w7a5"
 sheet = "sprite-2-233"
-columns = 0
-rows = 0
-note = ""
+columns = 6
+rows = 6
+note = "counted off the sheet in grid-check; the detector agreed"
 
 # Shellslug -- 540x250, 30 frames
 #   the detector chose 6 x 5, and 3x10, 15x2, 30x1 also fit
@@ -735,9 +735,9 @@ note = ""
 [[grid]]
 monster = "w7a4"
 sheet = "sprite-2-200"
-columns = 0
-rows = 0
-note = ""
+columns = 6
+rows = 5
+note = "counted off the sheet in grid-check; the detector agreed"
 
 # Domeo Magmus -- 400x340, 15 frames
 #   the detector chose 4 x 4, the only grid that fits
@@ -746,9 +746,9 @@ note = ""
 [[grid]]
 monster = "mini5a"
 sheet = "sprite-2-173"
-columns = 0
-rows = 0
-note = ""
+columns = 4
+rows = 4
+note = "counted off the sheet in grid-check; the detector agreed"
 
 # Demented Spiritlord -- 400x332, 15 frames
 #   the detector chose 4 x 4, the only grid that fits
@@ -757,9 +757,9 @@ note = ""
 [[grid]]
 monster = "mini6a"
 sheet = "sprite-2-174"
-columns = 0
-rows = 0
-note = ""
+columns = 4
+rows = 4
+note = "counted off the sheet in grid-check; the detector agreed"
 
 # Stilted Seeker -- 784x432, 37 frames
 #   the detector chose 7 x 6, the only grid that fits
@@ -768,9 +768,9 @@ note = ""
 [[grid]]
 monster = "w4c4"
 sheet = "sprite-2-117"
-columns = 0
-rows = 0
-note = ""
+columns = 7
+rows = 6
+note = "counted off the sheet in grid-check; the detector agreed"
 
 # Demon Hound -- 651x450, 37 frames
 #   the detector chose 7 x 6, the only grid that fits
@@ -779,9 +779,9 @@ note = ""
 [[grid]]
 monster = "caveA"
 sheet = "sprite-2-177"
-columns = 0
-rows = 0
-note = ""
+columns = 7
+rows = 6
+note = "counted off the sheet in grid-check; the detector agreed"
 
 # Bin Goosey -- 480x600, 34 frames
 #   the detector chose 6 x 6, the only grid that fits
@@ -790,9 +790,9 @@ note = ""
 [[grid]]
 monster = "fm_goose"
 sheet = "sprite-2-243"
-columns = 0
-rows = 0
-note = ""
+columns = 6
+rows = 6
+note = "counted off the sheet in grid-check; the detector agreed"
 
 # Squirrel -- 320x180, 21 frames
 #   the detector chose 5 x 5, and 4x6 also fit
@@ -801,9 +801,9 @@ note = ""
 [[grid]]
 monster = "Pet0"
 sheet = "sprite-2-118"
-columns = 0
-rows = 0
-note = ""
+columns = 5
+rows = 5
+note = "counted off the sheet in grid-check; the detector agreed"
 
 # Whale -- 400x180, 20 frames
 #   the detector chose 5 x 4, and 1x20, 2x10, 4x5, 10x2, 20x1 also fit
@@ -812,9 +812,9 @@ note = ""
 [[grid]]
 monster = "Pet4"
 sheet = "sprite-2-122"
-columns = 0
-rows = 0
-note = ""
+columns = 5
+rows = 4
+note = "counted off the sheet in grid-check; the detector agreed"
 
 # Litterfish -- 560x270, 40 frames
 #   the detector chose 7 x 6, and 4x10, 8x5, 20x2, 40x1 also fit
@@ -823,9 +823,9 @@ note = ""
 [[grid]]
 monster = "w7a7"
 sheet = "sprite-2-198"
-columns = 0
-rows = 0
-note = ""
+columns = 7
+rows = 6
+note = "counted off the sheet in grid-check; the detector agreed"
 
 # Thermister -- 408x408, 36 frames
 #   the detector chose 6 x 6, and 3x12, 12x3 also fit
@@ -834,9 +834,9 @@ note = ""
 [[grid]]
 monster = "thermostat"
 sheet = "sprite-2-32"
-columns = 0
-rows = 0
-note = ""
+columns = 6
+rows = 6
+note = "counted off the sheet in grid-check; the detector agreed"
 
 # Ice Guard -- 288x320, 16 frames
 #   the detector chose 4 x 4, and 1x16, 2x8, 8x2, 16x1 also fit
@@ -845,9 +845,9 @@ note = ""
 [[grid]]
 monster = "iceknight"
 sheet = "sprite-2-106"
-columns = 0
-rows = 0
-note = ""
+columns = 4
+rows = 4
+note = "counted off the sheet in grid-check; the detector agreed"
 
 # Mutated Mush -- 484x312, 16 frames
 #   the detector chose 4 x 4, and 2x8 also fit
@@ -856,9 +856,9 @@ note = ""
 [[grid]]
 monster = "mini4a"
 sheet = "sprite-2-130"
-columns = 0
-rows = 0
-note = ""
+columns = 4
+rows = 4
+note = "counted off the sheet in grid-check; the detector agreed"
 
 # Abacus Frog -- 636x300, 27 frames
 #   the detector chose 6 x 5, the only grid that fits
@@ -867,9 +867,9 @@ note = ""
 [[grid]]
 monster = "fm_frog"
 sheet = "sprite-2-241"
-columns = 0
-rows = 0
-note = ""
+columns = 6
+rows = 5
+note = "counted off the sheet in grid-check; the detector agreed"
 
 # Tremor Wurm -- 440x200, 18 frames
 #   the detector chose 5 x 4, the only grid that fits
@@ -878,6 +878,6 @@ note = ""
 [[grid]]
 monster = "w5c2"
 sheet = "sprite-2-149"
-columns = 0
-rows = 0
-note = ""
+columns = 5
+rows = 4
+note = "counted off the sheet in grid-check; the detector agreed"
