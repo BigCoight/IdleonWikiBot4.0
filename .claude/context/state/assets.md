@@ -80,10 +80,13 @@ no trailing number at all, so they have no family to bind.
 | Family | 1,432 |
 | Resource | 1,083 |
 | Scene | 320 |
-| **Sprite -- new, decision 135** | **219** |
+| **Sprite -- new, decision 135** | **161** |
 | Monster | 77 |
-| **Named** | **5,250 of 18,311 -- 28.7%** |
-| Unnamed | 13,061 |
+| **Named** | **5,192 of 18,311 -- 28.4%** |
+| Unnamed | 13,119 |
+
+The `Sprite` row read 219 until the alignment was fixed, and 58 of those were
+another monster's name.  
 
 Phase 4 also found that decision 129's guard was only on the item route, so
 `MonsterRepo`'s seven placeholder names and three `UNDER CONSTRUCTION` rows were
@@ -132,26 +135,34 @@ Validated against `IdleonSprite`'s hand-written `monster_map`: **135 of 135, no
 mismatches**.
 
 The correspondence is **ordinal**: 11 of sprite 2's 249 slots ship no picture,
-so the *k*th animation belongs to the *k*th sheet that exists. The scan recovers
-**231** of the animations and skips the rest rather than shifting the list.
+so the *k*th animation belongs to the *k*th sheet that exists.
 
-| | |
-| --- | ---: |
-| sprite sheets named, a sixth route | **219** |
-| assets named | 5,035 -> **5,254 (28.7%)** |
-| the sweep's `resource` verdict | 238 -> **19** |
+**The scan skipped what it could not read and kept counting, and that was
+wrong** -- see "58 sheets were named after the wrong monster" below. It stops at
+the first such record now, so the numbers this table first carried (219 sheets,
+5,254 named) were 58 too many.
+
+| | | corrected |
+| --- | ---: | ---: |
+| sprite sheets named, a sixth route | 219 | **161** |
+| assets named | 5,250 | **5,192 (28.4%)** |
+| the sweep's `resource` verdict | 238 -> 19 | 238 -> **77** |
 
 ### The sprite animations
 
 `python -m idleonwikibot sprites --version 1.20a --report`:
 
-| | |
-| --- | ---: |
-| sheets cut | 198 |
-| cuts inside the known-good envelope, written | **101** |
-| GIFs written | **284** |
-| cuts outside it, withheld and listed | **97** |
-| sheets with no possible grid, cut into nothing | **21** |
+| | first run | after the names were fixed |
+| --- | ---: | ---: |
+| sheets cut | 198 | **161** |
+| cuts inside the known-good envelope, written | 101 | **99** |
+| GIFs written | 284 | **278** |
+| cuts outside it, withheld and listed | 97 | **62** |
+| sheets with no possible grid, cut into nothing | 21 | **0** |
+
+The last row is the check that matters. Every sheet that could not be cut was a
+sheet whose name had slipped, so the frame count belonged to a different
+picture; with the names right, **every named sheet admits a grid**.
 
 A suspect cut is **not written**. `--include-suspect` writes them for looking
 at; the default is that a monster sliced down the middle is a plausible-looking
@@ -201,8 +212,52 @@ folder would hold anything.
 
 ### The unnamed sweep
 
-`docs/unnamed-images.md`, from `tools/unnamed_images.py`. **10,718** pictures
-with no name, in 777 groups: `bound` 312, `keyed` 14, `resource` **19**,
-`family` 6,964, `none` **3,409**. The ceiling is 3,409 -- pictures with no
-family to count through at all, and phase 4 did not move it. What phase 4 moved
-was `resource`: 238 -> 19, because the 219 sprite atlases now have names.
+`docs/unnamed-images.md`, from `tools/unnamed_images.py`. **10,776** pictures
+with no name, in 777 groups; the ceiling is **3,409** -- pictures with no family
+to count through at all, and phase 4 did not move it. What phase 4 moved was
+`resource`: 238 -> 77, because the sprite atlases the parse can account for now
+have names. It read 19 before the alignment was fixed, when 58 more of them had
+names that were not theirs.
+
+
+### 58 sheets were named after the wrong monster -- fixed 2026-08-26
+
+Decision 139. The maintainer looked at one row of the grid report -- "Armadillo
+is 6x6, and has 34 frames, so theres something wrong with your algorithm that
+thinks its 25 frames" -- and the sheet turned out not to be Armadillo at all.
+`sprite-2-239` is the **Gold Champion Troll**; `sprite-2-238`, filed as Magician
+Grub, is the Silver one. Same creature, two metals, both 372x360, both 6x6, both
+34 frames.
+
+`_animations()` skipped any record whose shape it could not read and carried on
+counting. Some records carry two names in a row, so it walked past `w7b2` (Boomy
+Mine) and `MotherlodeFISH` (Trench Fish), and sprite 2's list came out **seven
+short of its 238 sheets**. Everything from `sprite-2-180` on was named from a
+list that had slipped.
+
+Found with the pictures, because no count can see a rename. For the 133 sheets
+whose grid can be read off the pixel bands without consulting the record:
+
+| | declared frames == frames drawn |
+| --- | ---: |
+| sheets before 180 | **90 of 95** |
+| sheets after 180 | **11 of 31** |
+
+The scan now stops at the first record it cannot hold. Narrow on purpose: binary
+reading as a name is common, binary reading as a name *followed by another name*
+did not happen once on 1.20a, and all five sprites it stops on stop on a real
+name. It costs 130 of 663 animations across the catalogue.
+
+Two approaches were tried and rejected. A best-fit re-alignment against the
+pictures scores **122 of 133** against the old 53 -- and it is a fit, so binding
+a name to it is decision 22 with a plausible answer in front of it. Refusing only
+the sheets whose count admits no grid catches **21 of the 58**, because a wrong
+count often still fits: `fm_rat`'s 31 frames sit happily in the Bronze Champion
+Troll's 6x6.
+
+**Still owed.** Reading those records properly. The layout is legible -- a
+per-animation trailer in two shapes, an eight-byte one and an eighty-five-byte
+one carrying what looks like collision data (`0.1`, `0.2`, `-1000` and a shape
+id), and a ten-word pre-name block. Sprite 2 holds **233 names for 238 files**,
+so recovering the two dropped names still leaves five sheets to explain. One of
+those five, `sprite-2-240`, is byte-identical to `sprite-2-176`.

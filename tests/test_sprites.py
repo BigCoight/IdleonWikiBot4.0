@@ -379,3 +379,38 @@ class TestTheReportNamesMonsters:
         )
         assert "`broken.png`" in page
         assert "FileNotFoundError" in page
+
+
+class TestTheSheetsThatAreNotNamed:
+    """A sheet nobody can name is a different kind of missing from one nobody
+    has counted, and the report has to keep them apart. An override fixes the
+    second and can do nothing about the first."""
+
+    def _result(self, shipped: int) -> SpriteExport:
+        result = SpriteExport(root=Path("images"))
+        result.named = {"assets/graphics/1x/sprite-2-0.png": "Green Mushroom"}
+        result.shipped = shipped
+        return result
+
+    def test_they_are_counted_against_what_the_sprite_ships(
+        self, tmp_path: Path
+    ) -> None:
+        page = write_report("1.20a", self._result(238), tmp_path / "grids.md").read_text(
+            encoding="utf-8"
+        )
+        assert "**237 of 238.**" in page
+
+    def test_the_section_says_an_override_will_not_help(self, tmp_path: Path) -> None:
+        page = write_report("1.20a", self._result(238), tmp_path / "grids.md").read_text(
+            encoding="utf-8"
+        )
+        assert "no override will name them" in page
+
+    def test_nothing_is_said_when_every_sheet_is_named(self, tmp_path: Path) -> None:
+        # The section is not a permanent fixture: once the records are read
+        # properly there is nothing to report, and a heading over a zero reads
+        # as a problem.
+        page = write_report("1.20a", self._result(1), tmp_path / "grids.md").read_text(
+            encoding="utf-8"
+        )
+        assert "Sheets that are not here" not in page
