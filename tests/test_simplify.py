@@ -7,7 +7,7 @@ read in the body, a value used twice -- are pinned as things it declines to touc
 
 from __future__ import annotations
 
-from logic.simplify import simplify
+from idleonwikibot.logic.simplify import simplify
 
 
 class TestContainerAlias:

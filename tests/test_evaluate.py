@@ -9,11 +9,11 @@ from __future__ import annotations
 import pytest
 from tree_sitter import Node
 
-from extract.errors import UnknownIdentifier, UnsupportedConstruct
-from extract.evaluate import Evaluator, parse_number, unescape
-from extract.locate import parse
-from extract.shims import registry_collectors
-from extract.values import HaxeMap, to_json
+from idleonwikibot.extract.errors import UnknownIdentifier, UnsupportedConstruct
+from idleonwikibot.extract.evaluate import Evaluator, parse_number, unescape
+from idleonwikibot.extract.locate import parse
+from idleonwikibot.extract.shims import registry_collectors
+from idleonwikibot.extract.values import HaxeMap, to_json
 
 
 def evaluate(source: str) -> object:

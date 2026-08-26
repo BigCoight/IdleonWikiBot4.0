@@ -7,11 +7,11 @@ from pathlib import Path
 
 import pytest
 
-from export.json_export import compact, export_repository
-from models.base import Model, column
-from models.types import Count, DisplayText
-from repos.base import Repository
-from repos.version import Version
+from idleonwikibot.export.json_export import compact, export_repository
+from idleonwikibot.models.base import Model, column
+from idleonwikibot.models.types import Count, DisplayText
+from idleonwikibot.repos.base import Repository
+from idleonwikibot.repos.version import Version
 
 
 class Widget(Model):
@@ -114,7 +114,7 @@ class TestExport:
 class TestRegistry:
     def test_every_registered_repository_builds(self) -> None:
         """A repository in the registry that cannot build is a broken export."""
-        from repos.registry import all_repositories
+        from idleonwikibot.repos.registry import all_repositories
 
         version = Version("1.19")
         for repo_class in all_repositories():
@@ -122,12 +122,12 @@ class TestRegistry:
             assert len(repo) > 0, f"{repo_class.__name__} built empty"
 
     def test_lookup_by_name_is_case_insensitive(self) -> None:
-        from repos.registry import by_name
+        from idleonwikibot.repos.registry import by_name
 
         assert by_name("seedinforepo").__name__ == "SeedInfoRepo"
 
     def test_unknown_name_lists_what_exists(self) -> None:
-        from repos.registry import by_name
+        from idleonwikibot.repos.registry import by_name
 
         with pytest.raises(KeyError, match="SeedInfoRepo"):
             by_name("NotARepo")

@@ -1,0 +1,161 @@
+"""Anvil recipes, and their expansion down to raw materials."""
+
+from __future__ import annotations
+
+from idleonwikibot.models.common.component import Component, component_for
+from idleonwikibot.models.item.recipe import DetailedComponent, DetailedRecipe, Recipe
+from idleonwikibot.repos.base import Repository
+from idleonwikibot.repos.item.item_detail_repo import ItemDetailRepo
+
+
+class RecipeRepo(Repository[Recipe]):
+    """Every anvil recipe, keyed by the item it produces.
+
+    Three sections read side by side, all shaped tab-by-recipe and joined only by
+    position: `ItemToCraftNAME` gives the item, `ItemToCraftCostTYPE` the
+    ingredients, `ItemToCraftEXP` the level requirement and experience. A tab
+    whose three arrays are not the same length would silently pair a recipe with
+    the wrong cost, so the widths are checked rather than zipped over blindly.
+    """
+
+    sections = ("ItemToCraftNAME", "ItemToCraftCostTYPE", "ItemToCraftEXP")
+    category = "Item"
+    ts_keyed = True
+
+    details: ItemDetailRepo
+
+    def build(self) -> None:
+        names, costs, levels = (self.section(name) for name in self.sections)
+        if not len(names) == len(costs) == len(levels):
+            self.version.problem(
+                f"The recipe sections disagree on how many anvil tabs there are: "
+                f"names {len(names)}, costs {len(costs)}, levels {len(levels)}"
+            )
+        for tab in range(min(len(names), len(costs), len(levels))):
+            self._build_tab(tab, names[tab], costs[tab], levels[tab])
+
+        # Expansion is a second pass because a recipe's ingredients are very
+        # often other recipes, and a recipe declared in tab 1 can be made of one
+        # declared in tab 5. Expanding as we go would read half-built rows.
+        for _, recipe in self.items():
+            self._expand(recipe, ())
+
+    def _build_tab(
+        self,
+        tab: int,
+        names: list[str],
+        costs: list[list[list[str]]],
+        levels: list[list[str]],
+    ) -> None:
+        if not len(names) == len(costs) == len(levels):
+            self.version.problem(
+                f"Anvil tab {tab + 1} has {len(names)} name(s), {len(costs)} "
+                f"cost(s) and {len(levels)} level(s); reading the shortest"
+            )
+        for index in range(min(len(names), len(costs), len(levels))):
+            level = levels[index]
+            if len(level) < 2:
+                self.version.problem(
+                    f"ItemToCraftEXP[{tab}][{index}] has {len(level)} column(s), "
+                    f"expected a level and an experience value"
+                )
+                continue
+            try:
+                # The level columns arrive as the strings the game wrote them
+                # as, so validation does the coercion rather than the caller.
+                recipe = Recipe.model_validate(
+                    {
+                        "internal_name": names[index],
+                        "components": [
+                            component_for(part, quantity)
+                            for part, quantity in costs[index]
+                        ],
+                        "level_req_to_craft": level[0],
+                        "exp_given": level[1],
+                        "craft_number": index + 1,
+                        "tab": tab + 1,
+                    }
+                )
+            except ValueError as error:
+                self.version.problem(f"recipe {names[index]!r}: {error}")
+                continue
+            self.add(recipe.internal_name, recipe)
+
+    # ------------------------------------------------------------------
+    # Expansion
+    # ------------------------------------------------------------------
+
+    def _expand(self, recipe: Recipe, chain: tuple[str, ...]) -> DetailedRecipe:
+        """Expand one recipe through every sub-recipe, memoised on the row.
+
+        ``chain`` is the path taken to get here. 3.0 had no such guard and
+        stopped only on a recipe literally named ``FillerMaterial``, which 1.19
+        no longer ships; a genuine loop would have recursed until the interpreter
+        gave up. Recording it as a problem says which recipes are involved.
+        """
+        if recipe.detailed_recipe is not None:
+            return recipe.detailed_recipe
+
+        steps: list[DetailedComponent] = []
+        here = (*chain, recipe.internal_name)
+        for part in recipe.components:
+            steps.append(
+                DetailedComponent(indent=0, item=part.item, quantity=part.quantity)
+            )
+            sub = self.get(part.item)
+            if sub is None:
+                continue
+            if part.item in here:
+                self.version.problem(
+                    "Recipe loop, expanded no further: "
+                    + " -> ".join((*here, part.item))
+                )
+                continue
+            for step in self._expand(sub, here).steps:
+                steps.append(
+                    DetailedComponent(
+                        indent=step.indent + 1,
+                        item=step.item,
+                        quantity=part.quantity * step.quantity,
+                    )
+                )
+
+        detailed = DetailedRecipe(steps=steps, totals=self._totals(recipe, here))
+        recipe.detailed_recipe = detailed
+        recipe.sell_price = self._raw_material_value(detailed.totals)
+        return detailed
+
+    def _totals(self, recipe: Recipe, chain: tuple[str, ...]) -> list[Component]:
+        """Everything a craft needs, collapsed to one line per raw material.
+
+        Breadth-first rather than reading ``steps``, because ``steps`` keeps a
+        material that appears at two depths as two lines and this has to keep it
+        as one.
+        """
+        gathered: dict[str, int] = {}
+        queue = list(recipe.components)
+        while queue:
+            part = queue.pop(0)
+            sub = self.get(part.item)
+            if sub is None or part.item in chain:
+                gathered[part.item] = gathered.get(part.item, 0) + part.quantity
+                continue
+            queue.extend(
+                Component(
+                    item=inner.item,
+                    quantity=inner.quantity * part.quantity,
+                    kind=inner.kind,
+                )
+                for inner in sub.components
+            )
+        return [
+            Component(item=item, quantity=quantity)
+            for item, quantity in gathered.items()
+        ]
+
+    def _raw_material_value(self, totals: list[Component]) -> int:
+        return sum(
+            detail.sell_price * part.quantity
+            for part in totals
+            if (detail := self.details.get(part.item)) is not None
+        )

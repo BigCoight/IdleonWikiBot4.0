@@ -35,7 +35,7 @@ ignore = [
 python_version = "3.13"
 strict = true
 warn_unreachable = true
-files = ["app", "diff", "extract", "models", "repos", "logic", "export", "store", "tools", "cli.py", "tests"]
+files = ["idleonwikibot", "tests"]
 
 # tree-sitter's generated language bindings ship no stubs.
 [[tool.mypy.overrides]]

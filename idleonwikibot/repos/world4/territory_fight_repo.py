@@ -1,0 +1,31 @@
+"""Pet arena battles."""
+
+from __future__ import annotations
+
+from idleonwikibot.models.world4.territory_enemy import enemies_from_row
+from idleonwikibot.models.world4.territory_fight import TerritoryFight
+from idleonwikibot.repos.base import Repository
+
+
+class TerritoryFightRepo(Repository[TerritoryFight]):
+    sections = ("TerritoryInfo",)
+    category = "Worlds/4"
+
+    #: The battle's own details come first; enemies start after them.
+    ENEMY_START = 8
+
+    def build(self) -> None:
+        for index, row in enumerate(self.section()):
+            try:
+                fight = TerritoryFight(
+                    image=row[0],
+                    trek_req=row[1],
+                    fight_power=row[2],
+                    enemy_attack=row[3],
+                    battle_name=row[4],
+                    enemies=enemies_from_row(row, self.ENEMY_START),
+                )
+            except (ValueError, IndexError) as error:
+                self.version.problem(f"TerritoryInfo row {index}: {error}")
+                continue
+            self.add(fight.battle_name, fight)

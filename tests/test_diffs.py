@@ -7,11 +7,11 @@ from pathlib import Path
 
 import pytest
 
-from diff.assets import diff_assets
-from diff.canonical import normalise, unbracketed
-from diff.data import diff_exports, diff_keyed, diff_repo, load_keyed
-from diff.logic import diff_rules
-from logic.rules import RuleRecord, load_rules, write_rules
+from idleonwikibot.diff.assets import diff_assets
+from idleonwikibot.diff.canonical import normalise, unbracketed
+from idleonwikibot.diff.data import diff_exports, diff_keyed, diff_repo, load_keyed
+from idleonwikibot.diff.logic import diff_rules
+from idleonwikibot.logic.rules import RuleRecord, load_rules, write_rules
 
 # ----------------------------------------------------------------------
 # assets
@@ -272,7 +272,7 @@ def test_an_archived_export_and_a_live_one_compare_the_same(tmp_path: Path) -> N
 
 
 def test_missing_export_says_how_to_produce_it(tmp_path: Path) -> None:
-    with pytest.raises(FileNotFoundError, match="cli export"):
+    with pytest.raises(FileNotFoundError, match="idleonwikibot export"):
         diff_exports("1", "2", tmp_path)
 
 
@@ -337,7 +337,7 @@ def test_the_same_edit_in_two_branches_is_reported_once() -> None:
 
 
 def test_two_character_operators_are_one_token() -> None:
-    from diff.tokens import _tokens
+    from idleonwikibot.diff.tokens import _tokens
 
     assert _tokens("6 == t && x >= 2") == ["6", "==", "t", "&&", "x", ">=", "2"]
 
@@ -346,8 +346,8 @@ def test_a_save_slot_is_not_named_from_a_table_that_shares_its_name() -> None:
     # `save.Research[12]` is the player's research levels. Entry 12 of the
     # `Research` table is something else entirely, and labelling one with the
     # other would be confidently wrong.
-    from logic.annotate import Annotator
-    from repos.version import Version
+    from idleonwikibot.logic.annotate import Annotator
+    from idleonwikibot.repos.version import Version
 
     annotator = Annotator(Version("1.19", strict=False))
     annotator._indexes = {("Research", 12): "SomeTableEntry"}

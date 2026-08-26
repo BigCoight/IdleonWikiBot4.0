@@ -7,8 +7,8 @@ from pathlib import Path
 
 import pytest
 
-from extract.errors import SectionNotFound
-from repos.version import Version
+from idleonwikibot.extract.errors import SectionNotFound
+from idleonwikibot.repos.version import Version
 
 
 @pytest.fixture
@@ -50,7 +50,7 @@ class TestLoading:
         assert Version("2.35", sections_root).available_sections() == ["JadeUpg"]
 
     def test_unextracted_version_fails_with_instructions(self, tmp_path: Path) -> None:
-        with pytest.raises(FileNotFoundError, match="python -m cli extract"):
+        with pytest.raises(FileNotFoundError, match="python -m idleonwikibot extract"):
             Version("9.99", tmp_path)
 
 

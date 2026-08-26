@@ -6,8 +6,8 @@
 # archived byte (decision 88).
 #
 # Unlike every other file in this directory, this one is written as well as read:
-# `python -m cli archive capture` appends a row for a hash it has not seen, and
-# `python -m cli archive relabel <old> <new>` rewrites one. Everything else here
+# `python -m idleonwikibot archive capture` appends a row for a hash it has not seen, and
+# `python -m idleonwikibot archive relabel <old> <new>` rewrites one. Everything else here
 # is hand-written only. Editing it by hand is still fine and is the intended way
 # to correct a label -- the writers only ever touch a single line.
 #

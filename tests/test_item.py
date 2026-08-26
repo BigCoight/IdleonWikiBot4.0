@@ -7,12 +7,12 @@ from pathlib import Path
 
 import pytest
 
-from extract.shims import registration_kind
-from models.base import Model
-from models.item.item_detail import ItemDetail
-from models.types import TitleText
-from repos.item.item_detail_repo import ITEM_SECTION_PREFIX, ItemDetailRepo
-from repos.version import Version
+from idleonwikibot.extract.shims import registration_kind
+from idleonwikibot.models.base import Model
+from idleonwikibot.models.item.item_detail import ItemDetail
+from idleonwikibot.models.types import TitleText
+from idleonwikibot.repos.item.item_detail_repo import ITEM_SECTION_PREFIX, ItemDetailRepo
+from idleonwikibot.repos.version import Version
 
 COMMON = {
     "displayName": "Copper_Ore",

@@ -1,0 +1,479 @@
+"""Generate the list of questions about Legends of Idleon's own data.
+
+Two kinds of question, both about things nothing in the shipped data can name:
+
+* **Numbered save slots** -- the deciphered logic reads ``save.<Container>[<N>]``
+  for 55 containers, and 52 of those are not any table the game ships, so nothing
+  can name what slot ``N`` holds. Only the person who wrote the save format can.
+* **Ragged section indices** -- entries of a section whose rows differ in width,
+  where a repository needs a particular entry and nothing in the game names it.
+  ``overrides/section_indexes.toml`` and ``docs/unknown-indexes.md`` already do
+  the finding; this shows the actual row at each one, with its width and its
+  already-named neighbours, so the question is answerable at a glance.
+
+The output, ``docs/questions-for-the-developer.md``, is for the person who wrote
+the game and has never heard of this project. So it may use the game's own
+section names, index numbers, values and call-site counts -- and nothing else.
+No repository or module name, no file path under this project, no task or
+decision number, and no "we" doing project work. ``check_vocabulary`` is the
+guard: it is run on the rendered text before anything is written, and the same
+check is pinned as a test, because this is the one rule the whole document
+exists to keep.
+
+Answers persist across regeneration two ways, both reusing an existing
+mechanism rather than inventing a new one for this task alone:
+
+* a ragged index dropped from ``docs/unknown-indexes.md`` once
+  ``overrides/section_indexes.toml`` names it -- the loop ``tools.index_atlas``
+  already closes;
+* a save container recorded in ``overrides/save_containers.toml`` -- new for
+  this task, same shape as the other override files.
+
+The three shipped-name containers (``Research``, ``TowerInfo``, ``DungItems``)
+are reported but never answered from their own section: `docs/architecture.md`
+found that route produces confident wrong labels on well-behaved-looking data,
+so the shared name is shown as a caveat, not used as an override key.
+
+Everything the public document must not say -- which outstanding repositories
+an answer would unblock -- is real and worth keeping, so the same analysis pass
+also writes ``docs/questions-internal.md`` for this project's own use.
+"""
+
+from __future__ import annotations
+
+import argparse
+import json
+import re
+from collections import Counter, defaultdict
+from dataclasses import dataclass, field
+from pathlib import Path
+from typing import Any
+
+from idleonwikibot import paths
+from idleonwikibot.logic.rules import RuleRecord, load_rules
+from idleonwikibot.repos.overrides import load, save_verdicts
+
+#: The checkout, for the documents this tool reads and the two it writes.
+ROOT = paths.REPO_ROOT
+
+#: The generated trees, named separately because they are not under :data:`ROOT`
+#: -- they sit under `generated/`, which can be deleted and rebuilt at any time.
+#: Both are module level so a test can point the whole tool at a fixture tree.
+SECTIONS = paths.SECTIONS_ROOT
+EXPORTED = paths.EXPORTED_ROOT
+
+#: `save.PixelHelperActor[3]` -- a read of a numbered slot in the player's save.
+SAVE_SLOT = re.compile(r"save\.(\w+)\[(\d+)\]")
+
+#: One row of `docs/unknown-indexes.md`'s table -- itself generated text, so
+#: reading it back with a pattern is the regex-over-our-own-output the coding
+#: standard allows.
+UNKNOWN_ROW = re.compile(r"^\| `(\w+)` \| (\d+) \| ([^|]+?) \| (\d+) \|\s*$")
+
+#: A row of `docs/still-to-port.md`'s tables: repository, area, section, and
+#: whatever detail column that bucket carries.
+PORT_ROW = re.compile(r"^\| `([^`]+)` \| ([^|]+) \| `([^`]+)` \|")
+
+#: How many values of a ragged row to preview. Enough to read as a table, not
+#: so many the bullet stops being a bullet.
+PREVIEW_LIMIT = 6
+
+#: How long a single previewed value is allowed to run before being cut off.
+#: The game's longer strings are whole sentences, and one of those is enough to
+#: make a bullet unreadable on its own.
+VALUE_LIMIT = 40
+
+#: Vocabulary that belongs to this project, not to the game. A question that
+#: uses any of these could not be answered by someone who has never heard of
+#: this codebase, which is the one rule the document exists to keep.
+FORBIDDEN = (
+    re.compile(r"\b[A-Z]\w*Repo\b"),
+    re.compile(r"\bdocs/"),
+    re.compile(r"\boverrides/"),
+    re.compile(r"\btools/"),
+    re.compile(r"\btools\."),
+    re.compile(r"\.claude"),
+    re.compile(r"_rules\.json"),
+    re.compile(r"\bcli\.py"),
+    re.compile(r"\bdecision \d+"),
+    re.compile(r"\bTask \d+"),
+    re.compile(r"\bwe (prefix|read|generate|port|export|track|propose)\b", re.I),
+    re.compile(r"\bour \w+", re.I),
+)
+
+
+def check_vocabulary(text: str) -> list[str]:
+    """Every match of this project's own vocabulary in text meant for someone else."""
+    return [m.group(0) for pattern in FORBIDDEN for m in pattern.finditer(text)]
+
+
+# ----------------------------------------------------------------------
+# Numbered save slots
+
+
+@dataclass
+class SaveContainer:
+    name: str
+    slots: Counter[int] = field(default_factory=Counter)
+    shipped: bool = False
+    #: Rows in the same-named shipped section, when `shipped` is true.
+    shipped_rows: int | None = None
+
+    @property
+    def sites(self) -> int:
+        return sum(self.slots.values())
+
+    @property
+    def inside_shipped(self) -> int:
+        """How many of this container's slots fall within its shipped namesake's rows."""
+        if self.shipped_rows is None:
+            return 0
+        return sum(1 for slot in self.slots if slot < self.shipped_rows)
+
+
+def save_containers(rules: dict[str, RuleRecord], version: str) -> dict[str, SaveContainer]:
+    """Every `save.<container>[<literal>]` read, grouped by container."""
+    shipped_dir = SECTIONS / version
+    shipped_names = {p.stem for p in shipped_dir.glob("*.json") if not p.stem.startswith("_")}
+
+    found: dict[str, SaveContainer] = {}
+    for record in rules.values():
+        for match in SAVE_SLOT.finditer(record.formula):
+            name, slot = match.group(1), int(match.group(2))
+            container = found.setdefault(name, SaveContainer(name))
+            container.slots[slot] += 1
+
+    for container in found.values():
+        if container.name in shipped_names:
+            container.shipped = True
+            rows = json.loads((shipped_dir / f"{container.name}.json").read_text(encoding="utf-8"))
+            container.shipped_rows = len(rows) if isinstance(rows, (list, dict)) else None
+    return found
+
+
+#: A compact range listing past this length reads worse than the plain count,
+#: so a very scattered attribute like `OptionsListAccount` falls back to it.
+SPAN_LIMIT = 80
+
+
+def _span(slots: Counter[int]) -> str:
+    """Slots as consecutive runs -- `0-9, 11, 21-27` -- or a plain count if that
+    would run long. Either way it fits on one line, which is the bar the style
+    sets."""
+    ordered = sorted(slots)
+    runs = []
+    start = prev = ordered[0]
+    for slot in ordered[1:]:
+        if slot == prev + 1:
+            prev = slot
+            continue
+        runs.append((start, prev))
+        start = prev = slot
+    runs.append((start, prev))
+    compact = ", ".join(str(a) if a == b else f"{a}-{b}" for a, b in runs)
+    if len(compact) <= SPAN_LIMIT:
+        return compact
+    return f"{len(ordered)} slots between {ordered[0]} and {ordered[-1]}"
+
+
+# ----------------------------------------------------------------------
+# Ragged section indices
+
+
+@dataclass
+class RaggedIndex:
+    section: str
+    index: int
+    hits: int
+    #: The row at this index, or None if the index does not exist -- which is
+    #: itself worth saying, not something to paper over.
+    row: list[Any] | None
+    width: int | None
+    #: (index, name, width) of already-named entries in the same section.
+    neighbours: list[tuple[int, str, int]]
+
+    @property
+    def matching_neighbour(self) -> tuple[int, str, int] | None:
+        """A named neighbour whose row is exactly the same width as this one.
+
+        The only structural evidence the brief allows: a width match to an
+        unrelated table is not evidence, but a match within the same ragged
+        section is the game's own layout saying two entries are the same kind
+        of thing.
+        """
+        if self.width is None:
+            return None
+        for neighbour in self.neighbours:
+            if neighbour[2] == self.width:
+                return neighbour
+        return None
+
+
+def unknown_indexes(path: Path) -> list[tuple[str, int, str, int]]:
+    """The (section, index, why, hits) rows of the unknown-indexes report."""
+    rows = []
+    for line in path.read_text(encoding="utf-8").splitlines():
+        match = UNKNOWN_ROW.match(line)
+        if match:
+            rows.append((match.group(1), int(match.group(2)), match.group(3).strip(), int(match.group(4))))
+    return rows
+
+
+def ragged_indexes(version: str) -> list[RaggedIndex]:
+    """Unidentified ragged indices, with the row at each and its named neighbours.
+
+    Filters live against `overrides/section_indexes.toml` rather than trusting
+    `docs/unknown-indexes.md` to be freshly regenerated -- that file needs the
+    3.0 fork and the bundle to rebuild, neither of which this generator has.
+    """
+    known = {(str(e["section"]), int(e["index"])): str(e["name"]) for e in load("section_indexes").get("entry", [])}
+    sections_dir = SECTIONS / version
+
+    by_section: dict[str, list[tuple[int, str]]] = defaultdict(list)
+    for (section, index), name in known.items():
+        by_section[section].append((index, name))
+
+    found: list[RaggedIndex] = []
+    for section, index, _why, hits in unknown_indexes(ROOT / "docs/unknown-indexes.md"):
+        if (section, index) in known:
+            continue
+        data = json.loads((sections_dir / f"{section}.json").read_text(encoding="utf-8"))
+        row = data[index] if 0 <= index < len(data) else None
+        width = len(row) if isinstance(row, list) else None
+
+        neighbours = []
+        for n_index, n_name in sorted(by_section.get(section, [])):
+            n_row = data[n_index] if 0 <= n_index < len(data) else None
+            if isinstance(n_row, list):
+                neighbours.append((n_index, n_name, len(n_row)))
+        found.append(RaggedIndex(section, index, hits, row, width, neighbours))
+    return found
+
+
+# ----------------------------------------------------------------------
+# The public document
+
+
+def _shorten(value: str) -> str:
+    if len(value) <= VALUE_LIMIT:
+        return value
+    return value[: VALUE_LIMIT - 1].rstrip() + "…"
+
+
+def _row_preview(row: list[Any]) -> str:
+    """A row as text -- most entries are strings, but some hold nested lists."""
+    shown = row[:PREVIEW_LIMIT]
+    text = ", ".join(_shorten(v if isinstance(v, str) else json.dumps(v)) for v in shown)
+    if len(row) > PREVIEW_LIMIT:
+        text += ", …"
+    return text
+
+
+def render_public(
+    containers: dict[str, SaveContainer], ragged: list[RaggedIndex], version: str
+) -> str:
+    """The document sent to the game's developer.
+
+    Two questions, and one rule that outranks both: it must be readable by
+    someone who has never seen this project. `check_vocabulary` refuses the
+    document rather than shipping one full of words only we use, which is why
+    this raises rather than warns.
+
+    Raises:
+        ValueError: If the finished text uses this project's own vocabulary.
+    """
+    verdicts = save_verdicts()
+    open_containers = {
+        name: c for name, c in containers.items() if name not in verdicts
+    }
+    lines = [
+        *_public_preamble(version),
+        *_save_slot_question(open_containers),
+        *_ragged_index_question(ragged),
+    ]
+    text = "\n".join(lines)
+    bad = check_vocabulary(text)
+    if bad:
+        raise ValueError(
+            f"The public question list uses this project's own vocabulary: {bad}"
+        )
+    return text
+
+
+def _public_preamble(version: str) -> list[str]:
+    """What the document is, and that the names in it are the game's own."""
+    return [
+        "# Questions about Legends of Idleon's data",
+        "",
+        "Questions about the game's own data, from reading the shipped logic. Where",
+        "the data suggests an answer it is offered as a guess -- confirming or",
+        "correcting one is quicker than explaining from scratch.",
+        "",
+        "Section and index names are the game's own. All measurements are from build",
+        f"`{version}`.",
+        "",
+        "---",
+        "",
+    ]
+
+
+def _save_slot_question(open_containers: dict[str, SaveContainer]) -> list[str]:
+    """Question 1: the numbered save slots nothing shipped can name.
+
+    The shipped-name collisions are listed separately and hedged on purpose. A
+    slot number and a table row are two different kinds of thing that happen to
+    look alike, and treating a coincidence of names as an answer is the mistake
+    this whole document exists to avoid making on the developer's behalf.
+    """
+    unshipped = {n: c for n, c in open_containers.items() if not c.shipped}
+    shipped = {n: c for n, c in open_containers.items() if c.shipped}
+    sites = sum(c.sites for c in unshipped.values())
+
+    lines = [
+        "## 1. What does each numbered save slot hold?",
+        "",
+        f"**{len(open_containers)}** attributes are read at a literal slot number "
+        f"somewhere in the game's own formulas, **{len(unshipped)}** of them not "
+        f"the name of any table the game ships -- nothing can name their slots but "
+        f"the person who wrote the save format. Listed slots are the ones actually "
+        f"used, not the attribute's full width. **{sites}** call sites in "
+        "total.",
+        "",
+    ]
+    for name, container in sorted(unshipped.items(), key=lambda kv: -kv[1].sites):
+        lines.append(f"- `{name}` -- {_span(container.slots)}")
+    if shipped:
+        lines += [
+            "",
+            "Three of these also happen to share a name with a table the game ships. "
+            "Their slots mostly land inside that table's row count, but not always, so "
+            "the table is not assumed to be the answer -- a slot number and a table row "
+            "are two different kinds of thing that happen to look alike:",
+            "",
+        ]
+        for name, container in sorted(shipped.items()):
+            lines.append(
+                f"- `{name}` -- {_span(container.slots)}; the shipped table has "
+                f"{container.shipped_rows} rows, and {container.inside_shipped} of "
+                f"{len(container.slots)} slots land inside that count"
+            )
+    return lines
+
+
+def _ragged_index_question(ragged: list[RaggedIndex]) -> list[str]:
+    """Question 2: entries of ragged sections that nothing names."""
+    lines = [
+        "",
+        "## 2. What is at these ragged-section indices?",
+        "",
+        "Each is one entry of a section whose entries have differing widths. `w` is",
+        "the number of values in that entry.",
+        "",
+    ]
+    for entry in sorted(ragged, key=lambda e: (e.section, e.index)):
+        lines.append(_ragged_bullet(entry))
+    lines.append("")
+    return lines
+
+
+def _ragged_bullet(entry: RaggedIndex) -> str:
+    """One ragged index, with its row and any same-width neighbour.
+
+    The neighbour is offered as a question rather than a claim: a matching width
+    is a hint that two entries are the same kind of table, and nothing more.
+    """
+    if entry.row is None:
+        return (
+            f"- `{entry.section}[{entry.index}]` -- no such row "
+            f"({entry.hits} references)"
+        )
+    preview = _row_preview(entry.row)
+    bullet = f"- `{entry.section}[{entry.index}]` w{entry.width} -- `{preview}`"
+    match = entry.matching_neighbour
+    if match is not None:
+        n_index, n_name, n_width = match
+        bullet += (
+            f". Same width (w{n_width}) as `[{n_index} = {n_name}]` "
+            "-- the same kind of table?"
+        )
+    return bullet
+
+def port_sections(path: Path) -> dict[str, list[str]]:
+    """Section -> the outstanding repository names that read it, from the port tracker."""
+    found: dict[str, list[str]] = defaultdict(list)
+    for line in path.read_text(encoding="utf-8").splitlines():
+        match = PORT_ROW.match(line)
+        if match:
+            found[match.group(3)].append(match.group(1))
+    return dict(found)
+
+
+def render_internal(
+    containers: dict[str, SaveContainer], ragged: list[RaggedIndex], version: str
+) -> str:
+    """The same two questions, for us rather than for the game's developer.
+
+    Free to use this project's own vocabulary, and to say which repository each
+    answer would unblock -- both of which would be noise in the document that
+    goes out, and neither of which is worth losing.
+    """
+    verdicts = save_verdicts()
+    open_containers = {n: c for n, c in containers.items() if n not in verdicts}
+    unshipped = {n: c for n, c in open_containers.items() if not c.shipped}
+    by_section = port_sections(ROOT / "docs/still-to-port.md")
+
+    lines = [
+        "# Save-slot and ragged-index questions -- internal notes",
+        "",
+        "What the public question list at `docs/questions-for-the-developer.md`",
+        "deliberately leaves out: which outstanding repositories an answer would",
+        "affect. Computed from the same pass over the deciphered logic, so the two",
+        "documents cannot drift apart. Not for the developer -- this names this",
+        "project's own repositories.",
+        "",
+        f"Build `{version}`. **{len(verdicts)}** save containers already answered "
+        f"({', '.join(sorted(f'{n}={v.verdict}' for n, v in verdicts.items())) or 'none'}).",
+        "",
+        "## Save containers still open",
+        "",
+    ]
+    for name, container in sorted(unshipped.items(), key=lambda kv: -kv[1].sites):
+        repos = by_section.get(name)
+        note = f" -- read by {', '.join(sorted(repos))}" if repos else ""
+        lines.append(f"- `{name}`: {container.sites} sites, {len(container.slots)} slots{note}")
+    lines += ["", "## Ragged indices still open", ""]
+    for entry in sorted(ragged, key=lambda e: (e.section, e.index)):
+        repos = list(by_section.get(entry.section, []))
+        note = f" -- unblocks {', '.join(sorted(repos))}" if repos else ""
+        lines.append(f"- `{entry.section}[{entry.index}]`{note}")
+    lines.append("")
+    return "\n".join(lines)
+
+
+def main() -> None:
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--version", default="1.19")
+    args = parser.parse_args()
+
+    rules = load_rules(args.version, EXPORTED)
+    containers = save_containers(rules, args.version)
+    ragged = ragged_indexes(args.version)
+
+    public = render_public(containers, ragged, args.version)
+    internal = render_internal(containers, ragged, args.version)
+
+    (ROOT / "docs/questions-for-the-developer.md").write_text(public, encoding="utf-8")
+    (ROOT / "docs/questions-internal.md").write_text(internal, encoding="utf-8")
+
+    verdicts = save_verdicts()
+    unshipped = sum(1 for c in containers.values() if not c.shipped and c.name not in verdicts)
+    print(f"save containers with a numbered slot : {len(containers)}")
+    print(f"  not a shipped section, still open   : {unshipped}")
+    print(f"  answered                            : {len(verdicts)}")
+    print(f"ragged indices still unidentified     : {len(ragged)}")
+    print("-> docs/questions-for-the-developer.md")
+    print("-> docs/questions-internal.md")
+
+
+if __name__ == "__main__":
+    main()

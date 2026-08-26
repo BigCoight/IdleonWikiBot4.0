@@ -11,17 +11,17 @@ first even if yours is keyed; it explains the parts they share.
 ## 1. Find your section
 
 Extraction discovers sections rather than being told about them, so the odds are
-yours is already sitting in `sections/<version>/`.
+yours is already sitting in `generated/sections/<version>/`.
 
 ```bash
-python -m cli sections --version 2.35 --match jade
+python -m idleonwikibot sections --version 2.35 --match jade
 ```
 
 ```
 JadeUpg                                          50 entries
 ```
 
-Open `sections/2.35/JadeUpg.json` and look at a row:
+Open `generated/sections/2.35/JadeUpg.json` and look at a row:
 
 ```json
 ["Quick_Ref_Access", "500", "1", "0", "filler", "filler",
@@ -31,7 +31,7 @@ Open `sections/2.35/JadeUpg.json` and look at a row:
 If it is *not* there, check whether the extractor saw it but could not evaluate it:
 
 ```bash
-python -m cli sections --version 2.35 --failed | grep -i jade
+python -m idleonwikibot sections --version 2.35 --failed | grep -i jade
 ```
 
 A failure names the JavaScript construct and the byte offset in the bundle. Most
@@ -306,9 +306,9 @@ Then run the gate:
 
 ## Checklist
 
-1. Find the section: `python -m cli sections --version <v> --match <name>`
-2. Model in `models/`, with `column()` for rows or aliases for keyed entries
-3. Repository in `repos/`, with `sections` and `build()`
+1. Find the section: `python -m idleonwikibot sections --version <v> --match <name>`
+2. Model in `idleonwikibot/models/`, with `column()` for rows or aliases for keyed entries
+3. Repository in `idleonwikibot/repos/`, with `sections` and `build()`
 4. Dependencies as annotated attributes
 5. A test with a fixture section
 6. `pytest`, `ruff check .`, `mypy`

@@ -1,5 +1,9 @@
 # Task 08 — Split `cli.py`, then clean the codebase
 
+**DONE, 2026-08-26.** All three phases landed. What follows is the brief as
+written; **"What it came out as" at the foot of this file records the outcome,
+including the four places where the brief's own measurements were wrong.**
+
 **Absorbs Task 02 (decision 94). Unblocked** — Tasks 03, 04 and 06 all landed,
 and Task 02 was the only thing left in front of this one. Rather than spawn a
 worker to do 02 and a second worker to read the same codebase again and sweep it,
@@ -107,7 +111,8 @@ find what it missed.
 `python -m cli` across 39 files, 17 of them in `.claude/prompts/`. Nothing tests a
 document. A stale prompt hands a future worker a command that no longer exists,
 and it will be believed. Grep for `m cli ` and account for every hit -- that count
-is an acceptance criterion, not a hint.
+is an acceptance criterion, not a hint. *(Measured at execution: 110 across 40
+files, plus 16 to `python -m tools.X`.)*
 
 **Add `idleonwikibot/__main__.py`** so the command is `python -m idleonwikibot
 update`, not `python -m idleonwikibot.cli update`. It is typed daily, forever.
@@ -270,3 +275,79 @@ it, and it becomes its own task.
   reason for each that remains.
 - Tests, ruff, mypy clean. Test count not lower than when the task started.
 - `current_state.md`'s structural table re-measured and updated.
+
+
+---
+
+# What it came out as, 2026-08-26
+
+Three commits on `task-08-cli-split-and-collapse`, one per phase, each green
+before the next began.
+
+## Where the brief's own numbers were wrong
+
+| Brief said | Measured |
+| --- | --- |
+| `cli.py` is 848 lines | **995** -- Task 16 grew it further after the note was added |
+| 722 import lines change | **809**, across 248 files |
+| 96 `python -m cli` references in 39 files | **110** in 40 files, **plus 16** to `python -m tools.X` |
+| `ls` at the root returns 12 | **13** -- the target table counted `requirements.txt` and `requirements-dev.txt` as one line |
+
+None of the four changed the work; they are recorded because the next brief
+should assume its own measurements have aged.
+
+## The pipeline is byte-identical, all three stages
+
+Old code against new, same inputs:
+
+| Stage | Files | Result |
+| --- | ---: | --- |
+| `extract --version 1.20` | 314 | byte-identical |
+| `export --version 1.19` | 307 | byte-identical -- 68 repositories, 27,471 rows, **19 problems** |
+| `logic --version 1.20 --markdown` | 60 | byte-identical -- 276 residue rules |
+
+Re-checked after every phase and again at the end. `docs/still-to-port.md` and
+both question documents regenerate byte-identical too.
+
+**The archive was not touched.** No file in it has an mtime later than 08:49;
+this branch began at 10:12.
+
+## What the sweep found that the brief did not anticipate
+
+1. **`tools/port.py:emit` was generating dead imports.** The collapse moved
+   `models.base` and `repos.base`, and the generator builds its import lines out
+   of string literals -- so nothing type checked them and no test read them.
+   Anything it generated from that point would not have imported. Fixed, and
+   `tests/test_port_coverage.py` now imports every module the generated files
+   name.
+2. **`mypy --strict` cannot see a circular import**, because it executes nothing.
+   Splitting `asset_families.py` produced one, and only running the tool found
+   it. `tests/test_imports.py` now imports all 298 modules, one parametrised case
+   each.
+3. **`docs/asset-families.md` was not reproducible.** `_tables_near` returned a
+   `set[str]` into a `Counter`, and `most_common` breaks ties on insertion order,
+   so string hash randomisation reordered the Reads column between runs of
+   identical code on identical input. Six rows moved once; no count or proposal
+   was affected.
+4. **`Annotate._section` caught `Exception`.** A missing section should be
+   swallowed; a section that will not parse should not be, and was.
+
+## Deliberate exceptions
+
+- **`run_update` stays at 69 lines** -- decision 106.
+- **`cli/archive.py` 191 and `cli/diff.py` 155 exceed Task 02's cap** -- decision
+  105.
+- **Four `python -m cli` references remain**: three in `RELEASES.md`, which now
+  carries a note saying the command was renamed and that older entries record
+  what was true on the day, and one in decision 102, which is counting the
+  command being replaced.
+- **43 functions remain over 40 lines**, 2.7% of 1,583 and the lowest share yet.
+  Everything over 60 was split except the one above.
+
+## Not done
+
+- **`extract/evaluate.py` and `logic/rewrite.py`'s node dispatch** -- the standing
+  exclusion, untouched except for a docstring on `Evaluator.evaluate` and the
+  `_collect_inlinable` split the brief asked for by name.
+- **Nothing that would change output.** The one place output moved is the
+  asset-family report's tie order, which was previously random.

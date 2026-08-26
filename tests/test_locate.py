@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from extract.locate import (
+from idleonwikibot.extract.locate import (
     Definition,
     find_definitions,
     find_module_aliases,

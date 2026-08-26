@@ -6,10 +6,10 @@ from pathlib import Path
 
 import pytest
 
-from app import build_status
-from extract.source import BundleSource, GameNotFound
-from store.archive import Archive
-from store.entry import VersionEntry
+from idleonwikibot.app import build_status
+from idleonwikibot.extract.source import BundleSource, GameNotFound
+from idleonwikibot.store.archive import Archive
+from idleonwikibot.store.entry import VersionEntry
 
 
 def test_an_uncaptured_build_is_reported_as_such(
