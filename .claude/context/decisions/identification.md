@@ -559,3 +559,53 @@ Decision numbers are global across this directory.
 
      On 1.20a: 161 sheets named to 221, GIFs 278 to **407**, and still nothing
      unresolved.
+
+141. **A grid somebody wrote down is a vouching, not just a number -- and the
+     way to write it down is to look at the sheet and type it.** The
+     maintainer, 2026-08-26: "Make it as easy as possible for me to manually
+     check every sheet", then "can you write a script that will present me the
+     sprite sheets and I can enter the rowxcol instead".
+
+     Three things were wrong with the worklist before it was one.
+
+     **An override did not release the GIFs.** `sprite_grids.toml` set the grid
+     and the audit then measured that grid against the twenty-sample envelope
+     and withheld it anyway -- measured, not argued: `ratB` written down as 5x5
+     stayed withheld. So the file could not rescue the very cuts it exists for.
+     An `overridden` grid is no longer re-judged. It is still audited and still
+     listed, so a stale entry is visible, but the entry is the vouching.
+
+     **A monster can have two sheets and the file could not say which.** `ghost`
+     ships two on 1.20a -- decision 99 already handles it for the filenames --
+     and keying on the monster alone made the second entry read as a duplicate.
+     Entries are keyed `(monster, sheet)` now, the stem optional and only needed
+     where a monster has more than one.
+
+     **A grid of `0 x 0` means nobody has looked yet.** Every sheet the audit is
+     unsure about is written out as a stub, skipped when the file is read, so
+     the file loads and the export runs exactly as if it were absent. That turns
+     an empty file into a worklist with a count on it, and `unfilled_grids`
+     puts that count in the report.
+
+     `tools/grid_check.py` is how they get filled. It shows the sheet with the
+     grid drawn over it and the cells past the last frame in a second colour --
+     those are the ones that have to be empty, so the check is looking rather
+     than counting -- redraws as the answer is typed, refuses a grid that does
+     not divide the picture or cannot hold the frames, and writes the entry.
+     The file is edited **as text**, so the comments above each entry survive:
+     they carry what the detector chose and why it was unsure, which is the
+     context for anybody re-reading the decision later.
+
+     Nothing here infers a grid. The number written down is one a person read
+     off a picture of the thing it describes, which is exactly what this file
+     asks for and cannot check.
+
+     Two measurements that shape the work, both in the report: of the 76 cuts
+     outside the envelope, **44 have only one grid that divides the sheet at
+     all**, so for those the question is only whether that grid is right; and
+     **32 are flagged on frame shape alone**, the weakest of the four signals,
+     because the twenty samples are all world-6 and rift monsters and a long
+     monster falls outside the band while being cut perfectly. `ratB` is left
+     filled in as the worked example: five across, five down, all 25 cells
+     drawn, and the only complaint was that a rat is 2.81 times as wide as it
+     is tall.

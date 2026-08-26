@@ -9,7 +9,7 @@ IdleonWikiBot 4.0 extracts Legends of Idleon's game data from the shipped
 JavaScript bundle and publishes it to idleon.info and a wiki. It is a complete
 rewrite of 3.0 — same data, new architecture, AST-based rather than regex-based.
 
-**Build state: working and clean.** Re-measured 2026-08-26 at **4.7.0**: **78 repositories**, **29,751 rows** on capture `1.20a`, **1,132 tests**, `ruff` and `mypy --strict` clean over **386 files**. Seven captures archived, the last two carrying their own bundle and pak. Port coverage **75 of 160 (47%)**.
+**Build state: working and clean.** Re-measured 2026-08-26 at **4.7.0**: **78 repositories**, **29,751 rows** on capture `1.20a`, **1,163 tests**, `ruff` and `mypy --strict` clean over **388 files**. Seven captures archived, the last two carrying their own bundle and pak. Port coverage **75 of 160 (47%)**. 219 sprite sheets named and **407 animations cut**; the 76 cuts the audit is unsure about ship as blank entries in `overrides/sprite_grids.toml` for `python -m idleonwikibot.tools.grid_check` to fill in.
 
 The "4,683 rows" this line used to carry does not reconcile with anything the
 export prints: `python -m idleonwikibot export --version 1.19` now reports **27,471 rows
@@ -53,6 +53,7 @@ lines. This codebase does not need a sweeping restructure. Four specific places 
 | 11 | [Logic quality: expressions, names, honest diffs](tasks/11-expression-simplify.md) | [dispatch](prompts/11-expression-simplify.md) | **Opus** | L | ✅ **done** — 4.2.0, all four phases | `logic/`, `diff/logic.py`, `cli/logic.py` |
 | 18 | [Link every name; file images by repository](tasks/done/18-name-everything.md) | [dispatch](prompts/done/18-name-everything.md) | **Opus** | L | ✅ **done** — 4.7.0, six branches, phases 1–5 | `export/images.py`, `repos/names.py`, `extract/resources.py`, `tools/` |
 | 19 | [Output a human can read](tasks/19-readable-output.md) | [dispatch](prompts/19-readable-output.md) | **Opus** | L | - **ready** | `tools/questions.py`, `diff/data.py`, `diff/logic.py`, `models/`, `store/report.py` |
+| 20 | [Run every command from the app](tasks/20-command-gui.md) | [dispatch](prompts/20-command-gui.md) | **Opus** | L | - **ready** | `app/`, `cli/`, `templates/app/` |
 
 | 13 | [Back-fill the 93 historical bundles](tasks/done/13-historical-backfill.md) | [dispatch](prompts/done/13-historical-backfill.md) | ~~Opus~~ | ~~L~~ | ❌ **cancelled** (decision 71) | `store/`, `archive/`; reads `codefiles/` |
 | 14 | [Archived images are gzip, not PNG](tasks/done/14-blob-decompression.md) | [dispatch](prompts/done/14-blob-decompression.md) | ~~Opus~~ | ~~M~~ | ➡️ **absorbed by 16** (decision 86) | `store/blobs.py`, `store/capture.py`, `extract/pak.py`, `archive/blobs/` |

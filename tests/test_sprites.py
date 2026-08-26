@@ -9,6 +9,7 @@ from __future__ import annotations
 import io
 import json
 from pathlib import Path
+from typing import Any
 
 import pytest
 from PIL import Image
@@ -77,30 +78,88 @@ class TestTheGrid:
 
 
 class TestTheOverrideFile:
-    def test_it_parses(self) -> None:
-        # It ships empty, and an empty file that fails to parse would only be
-        # noticed by whoever first writes an entry into it.
+    @staticmethod
+    def _with(body: str, tmp_path: Path) -> Any:
+        """Read `sprite_grids.toml` from a file written here instead."""
         overrides.sprite_grids.cache_clear()
-        assert overrides.sprite_grids() == {}
-        overrides.sprite_grids.cache_clear()
-
-    def test_a_grid_of_zero_is_refused(self, tmp_path: Path) -> None:
-        # A missing number reads as 0 in TOML's absence, and a grid of zero
-        # columns divides by zero rather than saying what is wrong.
-        overrides.sprite_grids.cache_clear()
+        overrides.unfilled_grids.cache_clear()
         overrides.load.cache_clear()
-        (tmp_path / "sprite_grids.toml").write_text(
-            '[[grid]]\nmonster = "w7a3"\ncolumns = 0\nrows = 6\n', encoding="utf-8"
-        )
+        (tmp_path / "sprite_grids.toml").write_text(body, encoding="utf-8")
         original = overrides.OVERRIDES_DIR
         overrides.OVERRIDES_DIR = tmp_path
+        return original
+
+    @staticmethod
+    def _restore(original: Any) -> None:
+        overrides.OVERRIDES_DIR = original
+        overrides.sprite_grids.cache_clear()
+        overrides.unfilled_grids.cache_clear()
+        overrides.load.cache_clear()
+
+    def test_the_shipped_file_parses(self) -> None:
+        # A file that fails to parse would only be noticed by whoever next
+        # writes an entry into it, which is the worst time to find out.
+        overrides.sprite_grids.cache_clear()
+        overrides.sprite_grids()
+        overrides.sprite_grids.cache_clear()
+
+    def test_a_stub_is_not_an_answer(self, tmp_path: Path) -> None:
+        # 0 x 0 is how the file says "nobody has looked at this one yet". It has
+        # to load, and it has to have no effect at all until it is filled in.
+        original = self._with(
+            '[[grid]]\nmonster = "w7a3"\ncolumns = 0\nrows = 0\n', tmp_path
+        )
         try:
-            with pytest.raises(ValueError, match="not a grid"):
+            assert overrides.sprite_grids() == {}
+            assert overrides.unfilled_grids() == ("w7a3",)
+        finally:
+            self._restore(original)
+
+    def test_a_half_filled_stub_is_refused(self, tmp_path: Path) -> None:
+        # Five columns and no rows is somebody interrupted, and the grid it
+        # would produce is not one they chose.
+        original = self._with(
+            '[[grid]]\nmonster = "w7a3"\ncolumns = 0\nrows = 6\n', tmp_path
+        )
+        try:
+            with pytest.raises(ValueError, match="neither a grid nor"):
                 overrides.sprite_grids()
         finally:
-            overrides.OVERRIDES_DIR = original
-            overrides.sprite_grids.cache_clear()
-            overrides.load.cache_clear()
+            self._restore(original)
+
+    def test_one_monster_may_have_a_grid_for_each_of_its_sheets(
+        self, tmp_path: Path
+    ) -> None:
+        # `ghost` ships two sheets on 1.20a. Keyed on the monster alone, the
+        # second entry would read as a duplicate of the first.
+        original = self._with(
+            '[[grid]]\nmonster = "ghost"\nsheet = "sprite-2-63"\n'
+            "columns = 5\nrows = 5\n\n"
+            '[[grid]]\nmonster = "ghost"\nsheet = "sprite-2-132"\n'
+            "columns = 5\nrows = 4\n",
+            tmp_path,
+        )
+        try:
+            assert overrides.sprite_grids() == {
+                ("ghost", "sprite-2-63"): (5, 5),
+                ("ghost", "sprite-2-132"): (5, 4),
+            }
+        finally:
+            self._restore(original)
+
+    def test_two_entries_for_one_sheet_are_refused(self, tmp_path: Path) -> None:
+        original = self._with(
+            '[[grid]]\nmonster = "ghost"\nsheet = "sprite-2-63"\n'
+            "columns = 5\nrows = 5\n\n"
+            '[[grid]]\nmonster = "ghost"\nsheet = "sprite-2-63"\n'
+            "columns = 4\nrows = 4\n",
+            tmp_path,
+        )
+        try:
+            with pytest.raises(ValueError, match="Two sprite grids"):
+                overrides.sprite_grids()
+        finally:
+            self._restore(original)
 
 
 class TestSplittingTheStrip:
