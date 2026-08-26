@@ -36,7 +36,7 @@ from typing import Any
 from idleonwikibot import paths
 
 ROOT = paths.REPO_ROOT
-PORT_MAP = ROOT / "overrides/port_map.toml"
+PORT_MAP = paths.OVERRIDES_DIR / "port_map.toml"
 
 PORTED, RENAMED, DROPPED, OUTSTANDING = "Ported", "Renamed", "Dropped", "Outstanding"
 

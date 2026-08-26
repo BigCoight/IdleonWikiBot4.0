@@ -36,9 +36,10 @@ in this directory, so they never collide and never need renumbering.
     directory. Capture order is the only usable ordering, which is what "compare
     to the last" means.
 
-28. **`update` prints the report and writes `docs/changelog/<label>.md`.** The
+28. **`update` prints the report and writes the changelog page.** The
     comparison can always be re-run from the archive, but a report that only
-    reaches the scrollback accumulates nothing.
+    reaches the scrollback accumulates nothing. The page moved to
+    `generated/exported/changelog/` in decision 115 and stays committed there.
 
 29. **Every version is retained.** At 364 KB apiece, pruning would discard the one
     thing that cannot be regenerated to save an amount that does not matter.
@@ -180,7 +181,7 @@ in this directory, so they never collide and never need renumbering.
 
     Two things fell out with it. `.gitattributes` is gone -- it existed only to
     stop `core.autocrlf` rewriting the archive's line endings on checkout, and
-    nothing checks the archive out any more. `docs/changelog/` stays committed:
+    nothing checks the archive out any more. The changelog pages stay committed:
     it is small, it is the human-readable record, and decision 28 is untouched.
 
 66. **Every image blob in the archive is a gzip stream saved under a `.png`

@@ -10,6 +10,9 @@ why it is asserted rather than looked at.
 
 from __future__ import annotations
 
+import subprocess
+from pathlib import Path
+
 from idleonwikibot import paths
 
 
@@ -32,6 +35,56 @@ def test_the_committed_directories_are_where_they_are_said_to_be() -> None:
     assert paths.CHANGELOG_ROOT.is_dir()
     assert paths.CHANGES_ROOT.is_dir()
     assert (paths.TEMPLATES_ROOT / "app" / "base.html").is_file()
+
+
+def test_the_overrides_are_inside_the_package() -> None:
+    # Decision 115. Being hand-edited was the argument for the root, and it loses
+    # to these being data the package needs in order to run -- like `templates/`,
+    # which the test below pins for the same reason. Asserting existence alone
+    # would not have caught the move: the files exist either way.
+    assert paths.OVERRIDES_DIR.parent == paths.PACKAGE_ROOT
+
+
+def test_the_changelog_is_output_and_the_fragments_are_not() -> None:
+    # Two directories that were both at the root and are now in opposite places,
+    # because they are opposite things. `update` *writes* the changelog, so it
+    # belongs with the other output; a task worker writes a release fragment, so
+    # it belongs with the rest of the task material.
+    assert paths.CHANGELOG_ROOT.parent == paths.EXPORTED_ROOT
+    assert paths.CHANGES_ROOT.parent == paths.REPO_ROOT / ".claude"
+
+
+def test_the_changelog_pages_are_not_ignored_though_generated_is() -> None:
+    """The trap decision 115 exists to defuse.
+
+    `generated/` is gitignored and these pages are the only part of a patch's
+    record git holds, because the archive is local. A `.gitignore` written the
+    obvious way -- `generated/` rather than `generated/*` -- stops git descending
+    and makes the negation rule below it unreachable, so a future page is never
+    added and the files sit there on disk looking saved.
+
+    Asked of `check-ignore` rather than `ls-files`, because a tracked file stays
+    tracked after it becomes ignored: the damage shows up only on the *next*
+    page, which is far too late to notice.
+    """
+    def ignored(path: Path) -> bool:
+        return (
+            subprocess.run(
+                ["git", "check-ignore", "-q", str(path)],
+                cwd=paths.REPO_ROOT,
+                capture_output=True,
+            ).returncode
+            == 0
+        )
+
+    pages = sorted(paths.CHANGELOG_ROOT.glob("*.md"))
+    assert pages
+    assert not any(ignored(page) for page in pages)
+    # A page that does not exist yet is the case that actually matters.
+    assert not ignored(paths.CHANGELOG_ROOT / "9.99.md")
+    # ...and the rest of the tree is still ignored, or the rule is too wide.
+    assert ignored(paths.SECTIONS_ROOT)
+    assert ignored(paths.EXPORTED_ROOT / "1.19")
 
 
 def test_templates_are_inside_the_package_and_not_beside_it() -> None:

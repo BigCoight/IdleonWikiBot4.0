@@ -30,7 +30,7 @@ from pathlib import Path
 PACKAGE_ROOT = Path(__file__).resolve().parent
 
 #: The checkout. Everything a human maintains or the tools write for one --
-#: `docs/`, `overrides/`, `changes/`, `RELEASES.md` -- hangs off this.
+#: `docs/`, `RELEASES.md`, and the archive -- hangs off this.
 REPO_ROOT = PACKAGE_ROOT.parent
 
 #: Regenerable, and freely deletable. Two commands rebuild all of it from the
@@ -51,8 +51,12 @@ CACHE_ROOT = GENERATED_ROOT / "cache"
 #: rebuilt from anything, and the only copy of the game files it holds.
 ARCHIVE_ROOT = REPO_ROOT / "archive"
 
-#: Hand-maintained TOML: anything a human worked out and confirmed.
-OVERRIDES_DIR = REPO_ROOT / "overrides"
+#: Hand-maintained TOML: anything a human worked out and confirmed. Inside the
+#: package, not beside it (decision 115): being hand-edited was the argument for
+#: keeping it at the root, and it loses to these being data the package needs in
+#: order to run at all, exactly as `templates/` is. `versions.toml` is written by
+#: `capture` as well as read, so it was never purely hand-maintained either.
+OVERRIDES_DIR = PACKAGE_ROOT / "overrides"
 
 #: Prose, plus the reports the tools write for a human to read.
 DOCS_ROOT = REPO_ROOT / "docs"
@@ -60,11 +64,17 @@ DOCS_ROOT = REPO_ROOT / "docs"
 #: The *game's* patch notes, one file per captured build. Not `RELEASES.md`,
 #: which is this project's own history -- two things called changelog in one
 #: repository is a trap every future reader walks into once.
-CHANGELOG_ROOT = DOCS_ROOT / "changelog"
+#:
+#: Output, so it lives under :data:`GENERATED_ROOT` with the rest of what
+#: `update` writes -- but it is the one thing under there that is *committed*,
+#: because with the archive local these pages are the only part of a patch's
+#: record git holds. `.gitignore` carries a negation rule and the reason for it.
+CHANGELOG_ROOT = EXPORTED_ROOT / "changelog"
 
 #: Unreleased change fragments, one per task, which `release` folds into
-#: `RELEASES.md` on `main` after a merge.
-CHANGES_ROOT = REPO_ROOT / "changes"
+#: `RELEASES.md` on `main` after a merge. Under `.claude/` because a task worker
+#: writes them and nothing else reads them (decision 115).
+CHANGES_ROOT = REPO_ROOT / ".claude" / "changes"
 
 #: jinja2 templates. Part of the code, so inside the package.
 TEMPLATES_ROOT = PACKAGE_ROOT / "templates"

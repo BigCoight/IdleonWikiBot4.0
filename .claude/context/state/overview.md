@@ -30,7 +30,7 @@ Measured, not estimated. Re-measure before trusting it.
   pictures -- and `cache/blobs/` holds 16,646 unpacked ones that actually open.
 - `python -m idleonwikibot images --version 1.20` writes **17,440 PNGs in 26 seconds**
   under readable names. `python -m idleonwikibot release` assigns version numbers from
-  `changes/`. Task 16, done 2026-08-26.
+  `.claude/changes/`. Task 16, done 2026-08-26.
 - `python -m idleonwikibot app` serves the changelog, a rule browser and a data browser
   over the archive, stdlib `http.server` + `jinja2`. Task 07, done 2026-08-26 --
   see `state/findings.md` for what it measured.
