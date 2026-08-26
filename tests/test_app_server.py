@@ -11,11 +11,14 @@ import json
 import threading
 from collections.abc import Iterator
 from pathlib import Path
+from typing import Any
 from urllib.error import HTTPError
-from urllib.request import urlopen
+from urllib.parse import urlencode
+from urllib.request import Request, urlopen
 
 import pytest
 
+from idleonwikibot.app import commands, runner
 from idleonwikibot.app.server import ArchiveServer, Handler
 from idleonwikibot.store.archive import Archive
 from idleonwikibot.store.entry import Artefact, VersionEntry
@@ -88,3 +91,103 @@ def test_an_unknown_route_is_reported_not_found(running_server: str) -> None:
     with pytest.raises(HTTPError) as excinfo:
         urlopen(f"{running_server}/nonsense")
     assert excinfo.value.code == 404
+
+
+# ----------------------------------------------------------------------
+# running commands
+# ----------------------------------------------------------------------
+
+
+@pytest.fixture
+def quiet_run_log(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> Path:
+    """Point the run log at a temporary file.
+
+    Without this the suite appends to the developer's own
+    ``generated/runs.jsonl``, which is a record of what they ran and not a
+    scratch file.
+    """
+    log = tmp_path / "runs.jsonl"
+    monkeypatch.setattr(runner, "RUN_LOG", log)
+    return log
+
+
+def _post(base: str, fields: dict[str, str]) -> Any:
+    request = Request(
+        base + "/run",
+        data=urlencode(fields).encode("utf-8"),
+        headers={"Content-Type": "application/x-www-form-urlencoded"},
+    )
+    return urlopen(request)
+
+
+def test_the_commands_page_lists_every_offered_command(running_server: str) -> None:
+    with urlopen(running_server + "/commands") as response:
+        page = response.read().decode("utf-8")
+    for spec in commands.offered_commands():
+        assert f"/commands/{spec.slug}" in page, f"{spec.name} is not linked"
+
+
+def test_a_withheld_command_has_no_page_and_says_why(running_server: str) -> None:
+    with pytest.raises(HTTPError) as caught:
+        urlopen(running_server + "/commands/archive/forget")
+    assert caught.value.code == 404
+    assert "no second copy" in caught.value.read().decode("utf-8")
+
+
+def test_a_run_streams_its_command_line_then_its_exit_code(
+    running_server: str, tmp_path: Path, quiet_run_log: Path
+) -> None:
+    with _post(running_server, {"command": "game"}) as response:
+        assert response.status == 200
+        # Chunked, not buffered: a Content-Length here would mean the whole run
+        # was collected before anything was sent.
+        assert response.headers.get("Transfer-Encoding") == "chunked"
+        assert response.headers.get("Content-Length") is None
+        lines = [line.decode("utf-8").rstrip() for line in response]
+
+    assert lines[0] == "$ python -m idleonwikibot game"
+    assert lines[-1].startswith("[exit ")
+    assert json.loads(quiet_run_log.read_text(encoding="utf-8"))["command"] == (
+        "python -m idleonwikibot game"
+    )
+
+
+def test_an_archive_command_without_its_typed_confirmation_does_not_run(
+    running_server: str, quiet_run_log: Path
+) -> None:
+    with pytest.raises(HTTPError) as caught:
+        _post(running_server, {"command": "update", "label": "9.99"})
+    assert caught.value.code == 403
+    assert "9.99" in caught.value.read().decode("utf-8")
+    # Nothing ran, so nothing was logged. A refusal that still started the
+    # subprocess would be no refusal at all.
+    assert not quiet_run_log.exists()
+
+
+def test_a_field_the_command_does_not_have_is_refused(running_server: str) -> None:
+    with pytest.raises(HTTPError) as caught:
+        _post(running_server, {"command": "game", "invented": "x"})
+    assert caught.value.code == 400
+
+
+def test_a_second_run_while_one_is_in_flight_is_refused(running_server: str) -> None:
+    with (
+        runner.claim("python -m idleonwikibot update --label 1.21"),
+        pytest.raises(HTTPError) as caught,
+    ):
+        _post(running_server, {"command": "game"})
+    assert caught.value.code == 409
+    assert "update --label 1.21" in caught.value.read().decode("utf-8")
+
+
+def test_only_the_run_route_answers_a_post(running_server: str) -> None:
+    # Every other route reads. `/run` is the one place a request can change
+    # something on disk, and it should stay the only one.
+    request = Request(
+        running_server + "/commands",
+        data=urlencode({"command": "game"}).encode("utf-8"),
+        headers={"Content-Type": "application/x-www-form-urlencoded"},
+    )
+    with pytest.raises(HTTPError) as caught:
+        urlopen(request)
+    assert caught.value.code == 404

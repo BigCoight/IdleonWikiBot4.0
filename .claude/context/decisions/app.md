@@ -107,3 +107,88 @@ in this directory, so they never collide and never need renumbering.
      subject exactly: telling a build's own models moving apart from the game
      changing. It is reported rather than hidden because only a person can say
      which of the two they are looking at.
+
+151. **The app runs commands, and every form is generated from the parser.**
+     Task 20, 2026-08-26. This revises decision 45, which said the app is
+     read-only.
+
+     Decision 31 rejected triggering `update` because "a long-running job with
+     progress reporting is most of the work and none of the value", and decision
+     45 kept that. What changed is that the work turned out to be small:
+     `ThreadingHTTPServer` was already in use, chunked transfer encoding is
+     stdlib, and `run_update` already takes a `progress` callback. The reporting
+     is the subprocess's own stdout.
+
+     **87 arguments was the brief's number; the parser actually carries 102,
+     across 17 top-level commands and 20 runnable leaves.** That gap is the
+     argument in miniature: the brief's count was taken before `sprites`
+     landed, and a hand-written form per command would have drifted the same
+     way. So `app/commands.py` walks `cli.build_parser()` and generates the
+     fields, and a command added to `cli/` gets a form the day it is added,
+     carrying the help text `--help` prints.
+
+     This rests on `parser._actions` and `_SubParsersAction.choices`, both
+     private. There is no public route: `format_help()` is prose for a person,
+     and re-declaring 102 arguments beside the parser is the second declaration
+     the module exists to avoid. Said plainly in the module docstring rather
+     than dressed up, and pinned by a test that invents a command, registers it
+     the way `cli/` does, and asserts a form appears.
+
+     It also found a real gap it was not looking for. `tests/test_cli.py` listed
+     sixteen commands by hand and had been missing `sprites` since it landed:
+     the test only checked that the names it knew appeared in order, so a
+     registered-but-unlisted command passed. That test now asserts the set of
+     registered commands equals the stated tuple.
+
+152. **Three commands are withheld, and an unclassified one is treated as
+     destructive.** The maintainer, 2026-08-26, asked which destructive commands
+     should appear at all.
+
+     Withheld, each for its own reason: **`archive forget`**, because `archive/`
+     is the only directory with no second copy and `--inputs` deletes an `N.js`
+     Steam overwrites in place; **`release`**, because it commits to git on
+     `main` and merging into `main` is the queue of one that decision 95 relies
+     on being a queue; **`app`**, because it is the server. The terminal still
+     runs all three, and the page lists them with the reason rather than
+     pretending they do not exist.
+
+     The other 17 are tiered by what they cost at worst -- reads, writes under
+     `generated/`, reaches `archive/` -- and the tier cannot be read off
+     argparse, which knows `--force` is a boolean and not that it overwrites a
+     capture. So it is declared, and **a command nobody has classified is
+     treated as the most dangerous kind**, its form saying so.
+
+     Fail-safe rather than fail-loud, which is a deliberate exception. Refusing
+     to serve an unclassified command would make adding one to `cli/` a change
+     that breaks the app -- the coupling decision 151 exists to remove -- and
+     treating it as harmless would let a new `forget` arrive as a one-click
+     button. A round of unnecessary typing, paid once by whoever classifies it,
+     is the cheaper mistake.
+
+153. **One run at a time, confirmed by typing the capture's label, and every run
+     recorded.** Task 20, 2026-08-26.
+
+     Two concurrent `update` runs would interleave writes into the archive, so
+     the lock **refuses** rather than queues, naming what is already running: a
+     queued `update` starting twenty minutes later against a Steam install that
+     has since changed is worse than one that never started.
+
+     Anything reaching `archive/` asks for **the capture's own label typed
+     back**, not an OK button -- typing `1.21` is an act about that capture,
+     where clicking OK is an act about nothing. `--force` is never a checkbox
+     ticked in passing: it sits in its own block with its consequence stated,
+     and ticking it pulls the run up to typed confirmation whatever tier it
+     started in.
+
+     Runs go to `generated/runs.jsonl` -- command line, exit code, when, how
+     long. Not the archive: losing the log costs the history and nothing else,
+     and the archive holds captures. A terminal has scrollback and an app that
+     puts these actions one click away has nothing, which is why it needs the
+     record more than the terminal does.
+
+     The subprocess is the point, not an implementation detail. `argv_for`
+     builds one argv, `display` renders that same argv, and the page shows it
+     above the output -- so the app provably runs what you would have typed,
+     and there is no second code path into the pipeline for it to drift down.
+     `PYTHONUNBUFFERED` goes in the child's environment rather than `-u` in its
+     argv, so what is shown stays what a person would type.
