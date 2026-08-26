@@ -22,6 +22,7 @@ the grid                nowhere -- detected, or overridden by hand
 from __future__ import annotations
 
 import io
+import re
 from collections import Counter
 from dataclasses import dataclass, field
 from pathlib import Path
@@ -43,6 +44,11 @@ from idleonwikibot.store.archive import Archive, ArchivedVersion
 from idleonwikibot.store.blobs import ImageCache
 from idleonwikibot.store.entry import Artefact
 from idleonwikibot.store.images import picture_source
+
+#: ``sprite-2-158`` -- a sprite id and the sheet's place among that sprite's
+#: files. The same shape `repos.misc.asset_repo` names by; here it is only used
+#: to ask which sprite a sheet belongs to.
+SHEET = re.compile(r"sprite-(\d+)-\d+$")
 
 #: How a sheet was cut, for the report. The distinction is the point: a grid a
 #: person wrote down and a grid worked out from the pixels are not the same
@@ -114,6 +120,11 @@ class SpriteExport:
     #: report and they answer different questions: the name says which monster,
     #: and the key is what an override entry is written against.
     keys: dict[str, str] = field(default_factory=dict)
+    #: How many sheets the sprites this could name ship altogether. The
+    #: difference between this and what was cut is the sheets the name ran out
+    #: on, and it belongs in the report: a worklist that quietly omitted them
+    #: would read as if every sheet were accounted for.
+    shipped: int = 0
 
     def render(self) -> str:
         lines = [f"sprites -> {self.root}"]
@@ -236,6 +247,7 @@ def export_version_sprites(
     root = destination / IMAGES_DIR
     result = SpriteExport(root=root)
     found = sheets(version)
+    result.shipped = _shipped(version, found)
     names = _names(found)
     claimed: dict[Path, str] = {}
 
@@ -286,6 +298,32 @@ def export_version_sprites(
         result.written += len(written.written)
         result.monsters += 1
     return result
+
+
+def _shipped(version: ArchivedVersion, found: list[Sheet]) -> int:
+    """How many sheets the sprites represented in `found` ship in total.
+
+    Counted per sprite id rather than across the whole catalogue, because most
+    numbered sprites are scenery: the question the report has to answer is "of
+    the sheets belonging to the actors we can name at all, how many did we
+    name", and every other sprite would only pad the denominator.
+    """
+    rows = version.read(Artefact.DATA).get("Misc/AssetRepo", {})
+    cut = {sheet.path for sheet in found}
+    sprites = {
+        match.group(1)
+        for path, row in rows.items()
+        if path in cut
+        and isinstance(row, dict)
+        and (match := SHEET.match(str(row.get("name") or ""))) is not None
+    }
+    return sum(
+        1
+        for row in rows.values()
+        if isinstance(row, dict)
+        and (match := SHEET.match(str(row.get("name") or ""))) is not None
+        and match.group(1) in sprites
+    )
 
 
 def _names(found: list[Sheet]) -> dict[str, str]:
@@ -382,6 +420,12 @@ def write_report(version: str, result: SpriteExport, path: Path | None = None) -
     ``overrides/sprite_grids.toml``, and a report that only listed successes
     would leave them invisible -- which is the whole reason the export refuses
     to guess at them rather than cutting them badly.
+
+    The sheets that are not named at all are counted too, and separately. They
+    are a different kind of missing -- nobody can write their grid down, because
+    what is missing is the monster -- and a report that let them blend into the
+    worklist would send somebody counting frames on a picture that no override
+    can help.
     """
     target = path or REPORT
     detected = sorted(p for p, (_c, _r, how) in result.grids.items() if how == DETECTED)
@@ -409,6 +453,27 @@ def write_report(version: str, result: SpriteExport, path: Path | None = None) -
         "Checked against the twenty grids somebody had previously counted by "
         "hand for these same sheets -- 20 of 20.",
         "",
+    ]
+    missing = result.shipped - len(result.named)
+    if missing > 0:
+        lines += [
+            "## Sheets that are not here",
+            "",
+            f"**{missing:,} of {result.shipped:,}.** Those sprites ship the "
+            "picture and this cannot say whose it is, so they are not cut and "
+            "not listed. They are not a worklist: no override will name them, "
+            "because the grid is not what is missing.",
+            "",
+            "A monster is tied to its sheet by *position* -- the kth animation "
+            "in the game's resource table belongs to the kth sheet that ships "
+            "-- and `extract.resources` stops reading a sprite's animations at "
+            "the first record whose shape it cannot hold, because from there it "
+            "can no longer say which sheet it is looking at. Everything past "
+            "that point keeps its internal name. Getting them back means "
+            "reading those records, not counting grids.",
+            "",
+        ]
+    lines += [
         "## Still to work out",
         "",
     ]
