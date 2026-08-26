@@ -92,6 +92,10 @@ release that made the move says so in its own entry.
   is gone bar one, which carries a written reason. 43 of 1,583 functions exceed
   40 lines, 2.7% and the lowest share yet.
 
+> **Commands below 4.1.2 read `python -m cli ...`.** That entry point moved to
+> `python -m idleonwikibot ...` when the root collapsed (decision 102). The
+> entries are left as they shipped; the command to type today is the new one.
+
 ## 4.1.1 — 2026-08-26
 
 - `release` kept only the first line of a multi-line bullet, so 4.1.0 went into

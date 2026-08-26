@@ -1,29 +1,26 @@
-# Dispatch prompt — Task 17
-
-> **ABSORBED INTO TASK 11, 2026-08-26 (decision 94). Do not dispatch this.**
-> The work is unchanged and still has to happen; it runs inside Task 11 so that
-> one worker pays the read-in once. Dispatch [`11`](./11-*.md) instead, and read this
-> file's brief as part of it.
-
----
-
+# Dispatch prompt — Task 13
 
 | | |
 | --- | --- |
-| **Task** | 17 — The logic diff under-reports a new function's rules |
-| **Brief** | [`.claude/tasks/17-logic-diff-undercount.md`](../tasks/17-logic-diff-undercount.md) |
-| **Model** | Sonnet |
-| **Effort** | **S** (S under an hour, M a session, L more than one session) |
-| **Status** | **Ready.** Found against the first real patch since the diffs were built. Independent of everything else on the board. |
+| **Task** | 13 — Back-fill the 93 historical bundles |
+| **Brief** | [`.claude/tasks/done/13-historical-backfill.md`](../../tasks/done/13-historical-backfill.md) |
+| **Model** | **Opus** |
+| **Effort** | **L** (S under an hour, M a session, L more than one session) |
+| **Status** | **Ready.** Spawned by Task 01, decision 37. Four open questions in the brief; none may be defaulted. |
 
-**Why this model.** One renderer, one number to add, and the brief states both the
-measurement and the trap: the grouping that causes the undercount is deliberate
-and correct, so the fix is to report the missing count rather than to change how
-rules are grouped. A worker that reads "under-reports" as "listing is broken"
-would make the report worse, and that is the only real risk here.
+**Why this model.** The loop is mechanical; the policy is not. Many of the 93
+bundles predate most of what `repos/` knows how to read, and what a capture does
+about a version that will not build is genuinely undecided -- record a partial,
+skip it, or keep only the manifest. Getting that wrong writes 93 dishonest
+captures into the one directory that cannot be rebuilt from anything, and nobody
+will ever re-examine a 2021 row to catch it. The standing temptation here is to
+relax a model so an old row fits, which is the exact thing this project forbids,
+and it will present itself 93 times.
 
-**Why this effort.** Under an hour. A count in a render method, plus tests that
-the numbers reconcile.
+**Why this effort.** More than one session, most of it waiting. Each bundle is a
+full extract, export and logic pass; decision 37 estimates hours of pipeline and
+roughly 650 MB of working tree. The measurement pass over the first ten, and the
+failure policy those ten will force, is where the thinking goes.
 
 Everything above is dispatch metadata and is not part of the prompt. Paste the
 block below verbatim -- it is the Standardised Sub-Agent Prompt Template from
@@ -35,16 +32,16 @@ block below verbatim -- it is the Standardised Sub-Agent Prompt Template from
 You are a worker agent on IdleonWikiBot 4.0 at
 C:\Users\AJZul\Desktop\IdleonWork\IdleonWikiBot4.0
 
-TASK: 17 — The logic diff under-reports a new function's rules
-BRIEF: .claude/tasks/17-logic-diff-undercount.md
+TASK: 13 — Back-fill the 93 historical bundles
+BRIEF: .claude/tasks/done/13-historical-backfill.md
 
 1. READ, then the source files your brief names.
    - .claude/standards/coding_style.md
    - .claude/standards/architecture_patterns.md
    - .claude/context/decisions/foundations.md
-   - .claude/context/decisions/logic.md
+   - .claude/context/decisions/archive.md
    - .claude/context/state/overview.md
-   - .claude/context/state/logic.md
+   - .claude/context/state/archive.md
    This list is complete for your task -- the decisions and state notes are split
    by subject and these are the parts that govern you. Read more only if
    something you hit points at it; decisions_log.md and current_state.md are the
@@ -66,7 +63,7 @@ BRIEF: .claude/tasks/17-logic-diff-undercount.md
 
 4. BRANCH, THEN EXECUTE to the standards you read in step 1.
        git switch main && git pull --ff-only 2>/dev/null || true
-       git switch -c task-17-<short-slug>
+       git switch -c task-13-<short-slug>
    `main` must stay releasable at every moment: a capture taken from it is
    archived and cannot be regenerated (decision 89).
    A behaviour-preserving move stays behaviour-preserving. If a test must change,
@@ -84,14 +81,14 @@ BRIEF: .claude/tasks/17-logic-diff-undercount.md
 
 7. COMMIT, MERGE, RELEASE. Only if step 5 passed.
    - `git status`: account for every file.
-   - Write changes/17-<short-slug>.md, in the same commit; format in
+   - Write changes/13-<short-slug>.md, in the same commit; format in
      changes/README.md. `bump: minor` for a new capability, `patch` for a fix or
      refactor. `format: true` only if the SHAPE of the exported data changed --
      measure that by exporting one capture with old code and new and comparing
      the keys, do not judge it (decision 96). Never edit RELEASES.md yourself.
    - One commit. Subject names the task; body says what changed and what you
      measured, not which files. `Co-Authored-By:` trailer naming your model.
-   - git switch main && git merge --no-ff task-17-<short-slug>
+   - git switch main && git merge --no-ff task-13-<short-slug>
      If main moved while you worked, merge it into your branch first and re-run
      step 5 before merging back.
    - python -m idleonwikibot release

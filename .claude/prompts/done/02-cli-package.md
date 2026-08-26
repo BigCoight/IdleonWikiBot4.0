@@ -1,25 +1,24 @@
-# Dispatch prompt — Task 15
+# Dispatch prompt — Task 02
+
+> **ABSORBED INTO TASK 08, 2026-08-26 (decision 94). Do not dispatch this.**
+> The work is unchanged and still has to happen; it runs inside Task 08 so that
+> one worker pays the read-in once. Dispatch [`08`](./08-*.md) instead, and read this
+> file's brief as part of it.
+
+---
+
 
 | | |
 | --- | --- |
-| **Task** | 15 — Generate and maintain the developer question list |
-| **Brief** | [`.claude/tasks/15-developer-questions.md`](../tasks/15-developer-questions.md) |
+| **Task** | 02 — Split `cli.py` into a package |
+| **Brief** | [`.claude/tasks/done/02-cli-package.md`](../../tasks/done/02-cli-package.md) |
 | **Model** | **Sonnet** |
 | **Effort** | **M** (S under an hour, M a session, L more than one session) |
-| **Status** | **Ready.** The document exists, hand-seeded 2026-08-25; this makes it generated so it survives the next patch. |
+| **Status** | Blocked until Task 01 lands — it adds three commands this split has to place, and doing it first means doing it twice. |
 
-**Why this model.** The hard thinking is already in the brief and in the
-hand-written document it has to reproduce: which containers count as unknown,
-what evidence a proposal may rest on, and why a bare size match is not evidence.
-What remains is three joins over files that already exist -- rules to slots,
-unknown indices to their actual rows, indices to the repositories they block --
-and rendering them as bullets, following two existing tools that do the same
-thing. The one real trap, proposing an answer from a size coincidence, is named
-in the brief with the decision behind it.
+**Why this model.** Mechanical. The target layout is fully specified, every command is already its own function, and `build_parser` is long with zero branch nodes — the fix is location, not logic. The contract is identical output, which is checkable rather than arguable. Sonnet rather than Haiku only because the standard is that the codebase reads as one author, and splitting one file into ten is exactly where voice drifts.
 
-**Why this effort.** A session. Two extraction passes, the neighbour and
-blocked-repository joins that do most of the persuasive work, and the question of
-how answered entries survive a regeneration.
+**Why this effort.** A session. Ten commands at two functions each, the entry point moving off `cli.py`, the `pyproject.toml` mypy `files` list, the `--exported-root` uniformity fix, and the usage examples in the module docstring.
 
 Everything above is dispatch metadata and is not part of the prompt. Paste the
 block below verbatim -- it is the Standardised Sub-Agent Prompt Template from
@@ -31,20 +30,15 @@ block below verbatim -- it is the Standardised Sub-Agent Prompt Template from
 You are a worker agent on IdleonWikiBot 4.0 at
 C:\Users\AJZul\Desktop\IdleonWork\IdleonWikiBot4.0
 
-TASK: 15 — Generate and maintain the developer question list
-BRIEF: .claude/tasks/15-developer-questions.md
+TASK: 02 — Split `cli.py` into a package
+BRIEF: .claude/tasks/done/02-cli-package.md
 
 1. READ, then the source files your brief names.
    - .claude/standards/coding_style.md
    - .claude/standards/architecture_patterns.md
    - .claude/context/decisions/foundations.md
-   - .claude/context/decisions/logic.md
-   - .claude/context/decisions/identification.md
-   - .claude/context/decisions/port.md
    - .claude/context/state/overview.md
-   - .claude/context/state/logic.md
-   - .claude/context/state/assets.md
-   - .claude/context/state/port.md
+   - .claude/context/state/structural.md
    This list is complete for your task -- the decisions and state notes are split
    by subject and these are the parts that govern you. Read more only if
    something you hit points at it; decisions_log.md and current_state.md are the
@@ -66,7 +60,7 @@ BRIEF: .claude/tasks/15-developer-questions.md
 
 4. BRANCH, THEN EXECUTE to the standards you read in step 1.
        git switch main && git pull --ff-only 2>/dev/null || true
-       git switch -c task-15-<short-slug>
+       git switch -c task-02-<short-slug>
    `main` must stay releasable at every moment: a capture taken from it is
    archived and cannot be regenerated (decision 89).
    A behaviour-preserving move stays behaviour-preserving. If a test must change,
@@ -84,14 +78,14 @@ BRIEF: .claude/tasks/15-developer-questions.md
 
 7. COMMIT, MERGE, RELEASE. Only if step 5 passed.
    - `git status`: account for every file.
-   - Write changes/15-<short-slug>.md, in the same commit; format in
+   - Write changes/02-<short-slug>.md, in the same commit; format in
      changes/README.md. `bump: minor` for a new capability, `patch` for a fix or
      refactor. `format: true` only if the SHAPE of the exported data changed --
      measure that by exporting one capture with old code and new and comparing
      the keys, do not judge it (decision 96). Never edit RELEASES.md yourself.
    - One commit. Subject names the task; body says what changed and what you
      measured, not which files. `Co-Authored-By:` trailer naming your model.
-   - git switch main && git merge --no-ff task-15-<short-slug>
+   - git switch main && git merge --no-ff task-02-<short-slug>
      If main moved while you worked, merge it into your branch first and re-run
      step 5 before merging back.
    - python -m idleonwikibot release

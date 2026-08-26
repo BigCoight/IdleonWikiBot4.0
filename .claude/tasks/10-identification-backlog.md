@@ -168,3 +168,69 @@ There is no "done" here. Per round:
 - Tests, ruff, mypy clean.
 
 `scenes.mbs` is the one criterion that has closed: it reads, and it named 318.
+## Resolve internal names to shipped display names — decision 109
+
+**This half is a lookup, not a guess.** The rest of Task 10 proposes and waits for
+confirmation because it is inference. This does not: the game ships the display
+name, the repository just never reads it. Apply it directly, and keep the two
+halves apart -- the firewall is the same one Task 11 carries between provable
+rewrites and inferred names.
+
+### The join
+
+`scripts.MonsterDefinitions` and six `scripts.ItemDefinitions*` tables are dicts
+keyed by internal id. Two shapes only:
+
+| Shape | Tables | Entries |
+| --- | --- | ---: |
+| `.Name` | `scripts.MonsterDefinitions` | 410 |
+| `.common.displayName` | `scripts.ItemDefinitions`, `2`-`6` | 2,460 |
+
+2,796 distinct ids carry a shipped name. Worked: `babaMummy` -> `King_Doot`,
+`slimeB` -> `Glunko_The_Massive`, `ram` -> `Dedotated_Ram`.
+
+### The gap, measured on 1.20
+
+6,300 repository rows have a key with a shipped name, but **`ItemDetailRepo` and
+`MonsterRepo` already resolve theirs.** The real gap is **899 rows across six
+repositories**:
+
+| Repository | Nameable | Rows |
+| --- | ---: | ---: |
+| `RecipeRepo` | 410 | 410 |
+| `CardDropChanceRepo` | 228 | 228 |
+| `CompanionRepo` | 167 | 173 |
+| `StorageOrderRepo` | 81 | 90 |
+| `TrapBoxRepo` | 7 | 7 |
+| `SaltLickRepo` | 6 | 6 |
+
+Re-measure before building. This was taken with a two-level probe; a deeper or
+differently-shaped table would not have been seen, and the first version of this
+probe undercounted by 3.9x for exactly that reason.
+
+### Build a mechanism, not six patches
+
+The maintainer asked for *"a way to name it"*. So: one resolver any repository
+opts into, not a lookup pasted into six of them. `RecipeRepo` and `MonsterRepo`
+already carry an `internalName` field -- follow whatever they do rather than
+inventing a second convention.
+
+**Report what it cannot name.** Six companions and nine `StorageOrderRepo` rows
+have no shipped name; those are the interesting rows, and a resolver that hides
+them turns a visible gap into an invisible one.
+
+### Watch for
+
+- **`slimeB` is a duplicate key in `CompanionRepo`** and one of the 19 recorded
+  problems. Naming may explain it -- two rows, one id -- or may not. Say which.
+- A name is `Underscore_Separated`. Decide once whether the repositories store it
+  raw or spaced, and say why.
+- Localised names live in parallel `*LANG` arrays, one row per language, English
+  first. **Out of scope** unless asked -- English is what the wiki publishes.
+
+### Acceptance
+
+- One resolver, used by all six repositories, not six copies.
+- 899 rows gain a display name; the rows that cannot are listed, not dropped.
+- The two already-resolved repositories are unchanged.
+- Tests, ruff, mypy clean.

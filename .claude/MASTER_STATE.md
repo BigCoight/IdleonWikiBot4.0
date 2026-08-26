@@ -54,23 +54,21 @@ lines. This codebase does not need a sweeping restructure. Four specific places 
 
 | # | Task | Prompt | Model | Effort | Blocked | Files |
 | --- | --- | --- | --- | --- | --- | --- |
-| 01 | [Version archive + `update`/`changelog`](tasks/01-version-archive.md) | [dispatch](prompts/01-version-archive.md) | **Opus** | L | ✅ **done** | `store/`, `archive/`, `cli.py`, `export/diff.py`, `export/run.py` |
-| 02 | [Split `cli.py` into a package](tasks/02-cli-package.md) | [dispatch](prompts/02-cli-package.md) | ~~Sonnet~~ | ~~M~~ | ✅ **done inside 08**, 2026-08-26 (absorbed, decision 94) | `cli.py` → `cli/`, `pyproject.toml` |
-| 03 | [Gather the four diffs into `diff/`](tasks/03-diff-package.md) | [dispatch](prompts/03-diff-package.md) | Sonnet | M | ✅ **done** | `diff/` (new: `__init__.py`, `sections.py`, `assets.py`, `logic.py`, `data.py`, `tokens.py`, `canonical.py`), `logic/rules.py` (new), plus import updates in `cli.py`, `store/report.py`, `store/capture.py`, `logic/markdown.py` |
-| 04 | [Split `extract/runner.py`](tasks/04-runner-split.md) | [dispatch](prompts/04-runner-split.md) | Sonnet | M | ✅ **done** | `extract/runner.py`, `extract/sections.py`, `extract/report.py`, `extract/assets_pass.py`, `extract/resource_pass.py`, `extract/scene_pass.py` (all new except `runner.py`) |
-| 05 | [The changelog document](tasks/05-gui.md) | [dispatch](prompts/05-changelog-page.md) | Sonnet | M | ✅ **done** (absorbed by 01) | `docs/changelog/`, a jinja2 template |
-| 06 | [Simplify the logic output](tasks/06-logic-simplification.md) | [dispatch](prompts/06-logic-simplification.md) | **Opus** | L | ✅ **done** | `logic/rewrite.py`, `logic/simplify.py` (new), `logic/residue.py` (new), `logic/diff.py`, `logic/report.py`, `logic/markdown.py`, `cli.py` |
-| 07 | [The local app](tasks/07-local-app.md) | [dispatch](prompts/07-local-app.md) | Sonnet | L | ✅ **done** | `app/` (new), `templates/app/` (new), `cli.py`, `store/archive.py`, `diff/assets.py`, `logic/rules.py`, `logic/markdown.py`, `diff/logic.py`, `store/report.py`, `pyproject.toml` |
-| 08 | [Split `cli.py`, collapse the root, clean the codebase](tasks/08-codebase-cleanup.md) | [dispatch](prompts/08-codebase-cleanup.md) | **Opus** | L | ✅ **done** 2026-08-26 (absorbed 02) | `idleonwikibot/` (everything moved), `cli/` (new, 12 modules), `paths.py` (new), `tools/asset_family_report.py` (new), five doubled-up model/repo files split, `tests/test_cli.py` `test_paths.py` `test_imports.py` `test_asset_families.py` (new) |
+| 01 | [Version archive + `update`/`changelog`](tasks/done/01-version-archive.md) | [dispatch](prompts/done/01-version-archive.md) | **Opus** | L | ✅ **done** | `store/`, `archive/`, `cli.py`, `export/diff.py`, `export/run.py` |
+| 02 | [Split `cli.py` into a package](tasks/done/02-cli-package.md) | [dispatch](prompts/done/02-cli-package.md) | ~~Sonnet~~ | ~~M~~ | ✅ **done inside 08**, 2026-08-26 (absorbed, decision 94) | `cli.py` → `cli/`, `pyproject.toml` |
+| 03 | [Gather the four diffs into `diff/`](tasks/done/03-diff-package.md) | [dispatch](prompts/done/03-diff-package.md) | Sonnet | M | ✅ **done** | `diff/` (new: `__init__.py`, `sections.py`, `assets.py`, `logic.py`, `data.py`, `tokens.py`, `canonical.py`), `logic/rules.py` (new), plus import updates in `cli.py`, `store/report.py`, `store/capture.py`, `logic/markdown.py` |
+| 04 | [Split `extract/runner.py`](tasks/done/04-runner-split.md) | [dispatch](prompts/done/04-runner-split.md) | Sonnet | M | ✅ **done** | `extract/runner.py`, `extract/sections.py`, `extract/report.py`, `extract/assets_pass.py`, `extract/resource_pass.py`, `extract/scene_pass.py` (all new except `runner.py`) |
+| 05 | [The changelog document](tasks/done/05-gui.md) | [dispatch](prompts/done/05-changelog-page.md) | Sonnet | M | ✅ **done** (absorbed by 01) | `docs/changelog/`, a jinja2 template |
+| 06 | [Simplify the logic output](tasks/done/06-logic-simplification.md) | [dispatch](prompts/done/06-logic-simplification.md) | **Opus** | L | ✅ **done** | `logic/rewrite.py`, `logic/simplify.py` (new), `logic/residue.py` (new), `logic/diff.py`, `logic/report.py`, `logic/markdown.py`, `cli.py` |
+| 07 | [The local app](tasks/done/07-local-app.md) | [dispatch](prompts/done/07-local-app.md) | Sonnet | L | ✅ **done** | `app/` (new), `templates/app/` (new), `cli.py`, `store/archive.py`, `diff/assets.py`, `logic/rules.py`, `logic/markdown.py`, `diff/logic.py`, `store/report.py`, `pyproject.toml` |
+| 08 | [Split `cli.py`, collapse the root, clean the codebase](tasks/done/08-codebase-cleanup.md) | [dispatch](prompts/done/08-codebase-cleanup.md) | **Opus** | L | ✅ **done** 2026-08-26 (absorbed 02) | `idleonwikibot/` (everything moved), `cli/` (new, 12 modules), `paths.py` (new), `tools/asset_family_report.py` (new), five doubled-up model/repo files split, `tests/test_cli.py` `test_paths.py` `test_imports.py` `test_asset_families.py` (new) |
 | 09 | [Close the port gap from 3.0](tasks/09-port-gap.md) | [dispatch](prompts/09-port-gap.md) | **Opus** | L | triage ✅ **done**; item batch ✅ **done** (65/160, 41%); enemy group **ready** | `tools/port.py`, `tools/port_coverage.py`, `overrides/port_map.toml`, `overrides/item_tables.toml`, `docs/still-to-port.md`, `repos/item/`, `models/item/`, `export/ts_export.py` |
 | 10 | [The identification backlog](tasks/10-identification-backlog.md) | [dispatch](prompts/10-identification-backlog.md) | **Opus** | L | **round 1 done, loop open** | `extract/scenes.py` (new), `extract/pak.py`, `extract/runner.py`, `repos/misc/asset_repo.py`, `tools/asset_families.py`, `docs/` |
-| 11 | [Logic quality: expressions, names, honest diffs](tasks/11-expression-simplify.md) | [dispatch](prompts/11-expression-simplify.md) | **Opus** | L | — **ready** (absorbs 12, 17) | `logic/simplify.py`, `logic/rewrite.py`, `logic/residue.py` |
-| 12 | [Name the logic inputs](tasks/12-input-naming.md) | [dispatch](prompts/12-input-naming.md) | ~~Opus~~ | ~~L~~ | ➡️ **absorbed by 11** (decision 94) | new tool, `overrides/logic_inputs.toml`, `docs/logic-inputs.md` |
-| 13 | [Back-fill the 93 historical bundles](tasks/13-historical-backfill.md) | [dispatch](prompts/13-historical-backfill.md) | ~~Opus~~ | ~~L~~ | ❌ **cancelled** (decision 71) | `store/`, `archive/`; reads `codefiles/` |
-| 14 | [Archived images are gzip, not PNG](tasks/14-blob-decompression.md) | [dispatch](prompts/14-blob-decompression.md) | ~~Opus~~ | ~~M~~ | ➡️ **absorbed by 16** (decision 86) | `store/blobs.py`, `store/capture.py`, `extract/pak.py`, `archive/blobs/` |
-| 15 | [Generate the developer question list](tasks/15-developer-questions.md) | [dispatch](prompts/15-developer-questions.md) | Sonnet | M | ✅ **done** | `tools/questions.py` (new), `docs/questions-for-the-developer.md`, `docs/questions-internal.md` (new), `overrides/save_containers.toml` (new), `repos/overrides.py` |
-| 16 | [Archive the game's inputs; build `release`](tasks/16-archive-the-bundle.md) | [dispatch](prompts/16-archive-the-bundle.md) | **Opus** | L | ✅ **done** 2026-08-26 (absorbed 14; `release` now exists, so step 7 works) | `store/` (new: `versions.py`, `release.py`, `rederive.py`, `images.py`), `extract/images.py` (new), `export/images.py` (new), `cli.py`, `app/`, `diff/assets.py`, `overrides/versions.toml` (new), `changes/` |
-| 17 | [Logic diff under-reports new rules](tasks/17-logic-diff-undercount.md) | [dispatch](prompts/17-logic-diff-undercount.md) | ~~Sonnet~~ | ~~S~~ | ➡️ **absorbed by 11** (decision 94) | `diff/logic.py` |
+| 11 | [Logic quality: expressions, names, honest diffs](tasks/11-expression-simplify.md) | [dispatch](prompts/11-expression-simplify.md) | **Opus** | L | — **ready** (12 and 17 folded in) | `logic/simplify.py`, `logic/rewrite.py`, `logic/residue.py` |
+| 13 | [Back-fill the 93 historical bundles](tasks/done/13-historical-backfill.md) | [dispatch](prompts/done/13-historical-backfill.md) | ~~Opus~~ | ~~L~~ | ❌ **cancelled** (decision 71) | `store/`, `archive/`; reads `codefiles/` |
+| 14 | [Archived images are gzip, not PNG](tasks/done/14-blob-decompression.md) | [dispatch](prompts/done/14-blob-decompression.md) | ~~Opus~~ | ~~M~~ | ➡️ **absorbed by 16** (decision 86) | `store/blobs.py`, `store/capture.py`, `extract/pak.py`, `archive/blobs/` |
+| 15 | [Generate the developer question list](tasks/done/15-developer-questions.md) | [dispatch](prompts/done/15-developer-questions.md) | Sonnet | M | ✅ **done** | `tools/questions.py` (new), `docs/questions-for-the-developer.md`, `docs/questions-internal.md` (new), `overrides/save_containers.toml` (new), `repos/overrides.py` |
+| 16 | [Archive the game's inputs; build `release`](tasks/done/16-archive-the-bundle.md) | [dispatch](prompts/done/16-archive-the-bundle.md) | **Opus** | L | ✅ **done** 2026-08-26 (absorbed 14; `release` now exists, so step 7 works) | `store/` (new: `versions.py`, `release.py`, `rederive.py`, `images.py`), `extract/images.py` (new), `export/images.py` (new), `cli.py`, `app/`, `diff/assets.py`, `overrides/versions.toml` (new), `changes/` |
 
 Effort: S under an hour, M a session, L more than one session.
 
@@ -98,7 +96,7 @@ anticipated, both approved the same day: `logic.rules.RuleRecord` replaces
 because Uses/Reads/Inputs were never actually persisted (only ever rendered to
 markdown prose); and `jinja2`, declared in `requirements.txt` but imported
 nowhere until now, is used as originally planned rather than swapped for
-something else. Full reasoning for all four in `tasks/07-local-app.md`'s
+something else. Full reasoning for all four in `tasks/done/07-local-app.md`'s
 "Open questions" section.
 
 **Not yet numbered.** Another worker (Task 09, porting) was live in the tree at
@@ -422,7 +420,7 @@ Still open, and none of them blocking.
   points at `--rederive`.
 
 - **Four of Task 07's decisions have no number yet.** Answered 2026-08-26 with
-  full reasoning in "Task 07 is done" above and in `tasks/07-local-app.md`;
+  full reasoning in "Task 07 is done" above and in `tasks/done/07-local-app.md`;
   not filed in `decisions/app.md` because another worker (Task 09) was live in
   the tree at the same time, and `decisions_log.md`'s own instruction for that
   case is to report rather than claim a number.
@@ -561,6 +559,112 @@ archive the images that changed in this capture — yields the *after* image onl
 because those bytes come from the current pak while the *before* belongs to a pak
 Steam has overwritten. It would have looked like a comparison without being one.
 
+## How a brief is written — decision 107
+
+**A brief is a spec, not a record.** It says what to build, what is already
+decided, and what "done" means. Everything else is requested, not assumed.
+
+Target **under 1,200 tokens**. Past that, something in it belongs somewhere else.
+
+### The four parts, and nothing else
+
+1. **What and why** — a paragraph. The finding that motivated it belongs in
+   `context/state/findings.md`, not here.
+2. **What to build** — the spec, with the measurements that are the verification
+   target. Exact numbers stay; they are what the worker checks itself against.
+3. **Already decided** — decision *numbers*, not restated reasoning.
+   `Decisions 60-64 settle the forks; do not reopen them.` One line.
+4. **Acceptance** — testable statements.
+
+Then a short **"if you need more"** index: where the detail lives, so the worker
+fetches what it hits rather than reading what it might.
+
+### What stops going in
+
+| Out | Where it goes |
+| --- | --- |
+| Reasoning behind a settled decision | `context/decisions/<subject>.md`, which the worker already reads |
+| The rejected alternatives and why | Same. A brief says which route won |
+| "What was built" / "Done, measured" reports | The commit message, and `context/state/` |
+| Answered open-question tables | The decision that answered them |
+| Out-of-scope inventories | One line naming them, not a table row each |
+| Quotes framing a request | The instruction itself, in one line |
+
+**The duplication this fixes is mine.** Decision 102's rejected-routes table was
+written into both the decision and Task 08's brief, in the same sitting. The
+worker reads both. That is the same mistake as the dispatch prompt restating
+`standards/coding_style.md`, one layer up.
+
+### What must not be cut
+
+- **Exact measurements the worker verifies against.** 195 sites, 264 rules, 96
+  references -- these are acceptance criteria wearing plain clothes.
+- **Named traps.** "This probe also matches `* 1.5`, so the real count is lower."
+  A trap costs two lines and saves a wrong result.
+- **The firewall between provable and inferred**, wherever a task has both.
+
+A brief that has been compressed until a worker has to guess has not been
+compressed, it has been damaged.
+
+### Done briefs move to `.claude/tasks/done/`
+
+Measured 2026-08-26: **88,066 of 140,116 characters** of brief -- 63% -- belong
+to tasks no worker will read again. Compressing those saves nothing at runtime.
+Moving them out of the working set costs one `git mv` and makes the live set
+visible. Absorbed briefs (02, 12, 17) stay: they are still read, by the tasks
+that absorbed them.
+
+---
+
+## How a decision is written — decision 108
+
+Measured 2026-08-26: decisions 1-24 average **188 characters**; 85-102 average
+**1,301**. A monotonic 7x slide, so this is drift, not one bad batch, and the
+recent end of it is the architect's own writing.
+
+Decisions are **58% of a worker's context** -- 29,852 of Task 11's 51,501
+context characters. They are the largest single cost in the read-in.
+
+### A decision has a lifecycle
+
+**Open**: it carries the reasoning *and* the build instructions, because a worker
+is about to act on it.
+
+**Landed**: the build instructions *are the code now*. They stay in the file
+anyway, read by every worker forever. That is where nearly all the excess is.
+
+So a landed decision keeps three things and drops the rest:
+
+| Keep | Drop |
+| --- | --- |
+| The rule, stated once, in bold | Implementation directions -- the code holds them |
+| Why, including the measurement that proved it | The rejected alternatives, restated |
+| Any limit that still binds | The quote that prompted it, once the rule says the same thing |
+| | "This folds into Task N", once N has landed |
+| | Consequences already stated by the rule |
+
+**Superseded decisions collapse to one line** pointing at the successor. Decision
+86 still says `blobs/` is freely deletable; decision 98 overturned that after
+measuring 76 blobs that exist nowhere else. Both sit in the file at full length,
+and a worker reads the wrong one first.
+
+### The line that does not move
+
+**The reasoning stays.** It is what stops a question being reopened, and it is
+the half of a decision that earns its place. Compression here means cutting what
+the code, the commit or a later decision already holds -- never the why.
+
+A decision compressed until a worker cannot tell why it was made will be
+reopened, and the second answer will disagree with the first.
+
+### Target
+
+Landed decisions back toward the 1-24 norm: **one tight paragraph, 300-500
+characters.** Open ones stay long for as long as they are open.
+
+Projected: ~60,000 characters of decisions -> ~25,000, and a Task 11-shaped
+read-in from ~18,500 tokens to roughly 9,000.
+
 ## Standardised sub-agent prompt template
 
 **Prompts are written to files, not composed at dispatch time.** Every task has
@@ -582,8 +686,7 @@ Effort is the board's scale: S under an hour, M a session, L more than one sessi
 To fill the template by hand, fill the two bracketed fields — task number and
 title, and task file. Do not remove any step.
 
-**Compacted 2026-08-26, decision 94.** 1,470 -> 931 tokens per prompt; ~9,200
-tokens across the seventeen. The prompt is pasted into every worker, so its size
+**Compacted 2026-08-26, decision 94.** 1,470 -> 931 tokens per prompt. The prompt is pasted into every worker, so its size
 is a per-spawn cost, which is exactly what decision 94 is about.
 
 What was cut, and why it was safe:
@@ -691,8 +794,7 @@ anything the maintainer should know.
   because merging into `main` is a queue of one — the same reasoning that governs
   decision numbering, after two workers both claimed decision 46.
 - **Tokens are the budget. Spend them on work, not on re-reading.** Decision 94.
-  A worker pays its read-in -- currently ~9,500 tokens of standards, decisions and
-  state -- before it does anything at all, and pays it again on the next spawn.
+  A worker pays its read-in -- measured at 15,000-19,000 tokens of standards, decisions, state and brief -- before it does anything at all, and pays it again on the next spawn.
   That cost is fixed per task, so it is a **tax on splitting work up**.
   - **Prefer one task that does three related things** over three tasks that each
     re-read the same context. An S task that needs the full logic context is

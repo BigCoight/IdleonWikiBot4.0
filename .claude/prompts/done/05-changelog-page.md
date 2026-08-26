@@ -1,25 +1,16 @@
-# Dispatch prompt — Task 14
+# Dispatch prompt — Task 05
 
 | | |
 | --- | --- |
-| **Task** | 14 — The archived images are gzip streams, not PNGs |
-| **Brief** | [`.claude/tasks/14-blob-decompression.md`](../tasks/14-blob-decompression.md) |
-| **Model** | **Opus** |
+| **Task** | 05 — The changelog document |
+| **Brief** | [`.claude/tasks/done/05-gui.md`](../../tasks/done/05-gui.md) |
+| **Model** | **Sonnet** |
 | **Effort** | **M** (S under an hour, M a session, L more than one session) |
-| **Status** | **Ready, and should run before Task 13.** A bug: all 16,232 blobs are gzip streams named `.png`. Two open questions, one of them a migration decision. |
+| **Status** | Blocked on Task 01, which is not finished. Needs two captures before the output can be checked against anything real. |
 
-**Why this model.** The fix is four lines; the decision around it is not. The
-content hash currently covers the *compressed* bytes, so a future build that
-recompresses an unchanged image reports a redraw that never happened — and
-choosing between keeping that, changing it, or carrying both hashes has
-consequences for every archived version's asset diff. On top of that the
-migration rewrites 16,232 files in `archive/`, which decision 50 left gitignored
-with no second copy anywhere, so a careless in-place rewrite is unrecoverable.
-Small task, expensive mistakes.
+**Why this model.** Re-scoped on 2026-08-24 and smaller again: the browser-facing half moved to Task 07, leaving the renderer and the file on disk. One real constraint carries the task — the renderer must return a document with no server, no browser and no request object in its signature, because the maintainer wants the changelog on the wiki eventually and a renderer entangled with the app has to be written twice. That is a shape to hold, not a problem to solve.
 
-**Why this effort.** A session. The decompression and the pass-through for
-uncompressed assets are quick; the migration with a verified copy, and checking
-whether the other 867 non-image assets share the problem, is the rest of it.
+**Why this effort.** A session. Four comparison sections into one markdown document, the no-predecessor case for the first capture, and the tests that pin the renderer as callable without a server.
 
 Everything above is dispatch metadata and is not part of the prompt. Paste the
 block below verbatim -- it is the Standardised Sub-Agent Prompt Template from
@@ -31,17 +22,17 @@ block below verbatim -- it is the Standardised Sub-Agent Prompt Template from
 You are a worker agent on IdleonWikiBot 4.0 at
 C:\Users\AJZul\Desktop\IdleonWork\IdleonWikiBot4.0
 
-TASK: 14 — The archived images are gzip streams, not PNGs
-BRIEF: .claude/tasks/14-blob-decompression.md
+TASK: 05 — The changelog document
+BRIEF: .claude/tasks/done/05-gui.md
 
 1. READ, then the source files your brief names.
    - .claude/standards/coding_style.md
    - .claude/standards/architecture_patterns.md
    - .claude/context/decisions/foundations.md
    - .claude/context/decisions/archive.md
+   - .claude/context/decisions/app.md
    - .claude/context/state/overview.md
    - .claude/context/state/archive.md
-   - .claude/context/state/assets.md
    This list is complete for your task -- the decisions and state notes are split
    by subject and these are the parts that govern you. Read more only if
    something you hit points at it; decisions_log.md and current_state.md are the
@@ -63,7 +54,7 @@ BRIEF: .claude/tasks/14-blob-decompression.md
 
 4. BRANCH, THEN EXECUTE to the standards you read in step 1.
        git switch main && git pull --ff-only 2>/dev/null || true
-       git switch -c task-14-<short-slug>
+       git switch -c task-05-<short-slug>
    `main` must stay releasable at every moment: a capture taken from it is
    archived and cannot be regenerated (decision 89).
    A behaviour-preserving move stays behaviour-preserving. If a test must change,
@@ -81,14 +72,14 @@ BRIEF: .claude/tasks/14-blob-decompression.md
 
 7. COMMIT, MERGE, RELEASE. Only if step 5 passed.
    - `git status`: account for every file.
-   - Write changes/14-<short-slug>.md, in the same commit; format in
+   - Write changes/05-<short-slug>.md, in the same commit; format in
      changes/README.md. `bump: minor` for a new capability, `patch` for a fix or
      refactor. `format: true` only if the SHAPE of the exported data changed --
      measure that by exporting one capture with old code and new and comparing
      the keys, do not judge it (decision 96). Never edit RELEASES.md yourself.
    - One commit. Subject names the task; body says what changed and what you
      measured, not which files. `Co-Authored-By:` trailer naming your model.
-   - git switch main && git merge --no-ff task-14-<short-slug>
+   - git switch main && git merge --no-ff task-05-<short-slug>
      If main moved while you worked, merge it into your branch first and re-run
      step 5 before merging back.
    - python -m idleonwikibot release

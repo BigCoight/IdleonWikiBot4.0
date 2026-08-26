@@ -1,24 +1,16 @@
-# Dispatch prompt — Task 02
-
-> **ABSORBED INTO TASK 08, 2026-08-26 (decision 94). Do not dispatch this.**
-> The work is unchanged and still has to happen; it runs inside Task 08 so that
-> one worker pays the read-in once. Dispatch [`08`](./08-*.md) instead, and read this
-> file's brief as part of it.
-
----
-
+# Dispatch prompt — Task 04
 
 | | |
 | --- | --- |
-| **Task** | 02 — Split `cli.py` into a package |
-| **Brief** | [`.claude/tasks/02-cli-package.md`](../tasks/02-cli-package.md) |
+| **Task** | 04 — Split `extract/runner.py` |
+| **Brief** | [`.claude/tasks/done/04-runner-split.md`](../../tasks/done/04-runner-split.md) |
 | **Model** | **Sonnet** |
 | **Effort** | **M** (S under an hour, M a session, L more than one session) |
-| **Status** | Blocked until Task 01 lands — it adds three commands this split has to place, and doing it first means doing it twice. |
+| **Status** | **Ready now, and safe to run alongside Task 06** — its `logic/rewrite.py` rider was deferred on 2026-08-25 precisely so it could. Do not touch `logic/` in this task. |
 
-**Why this model.** Mechanical. The target layout is fully specified, every command is already its own function, and `build_parser` is long with zero branch nodes — the fix is location, not logic. The contract is identical output, which is checkable rather than arguable. Sonnet rather than Haiku only because the standard is that the codebase reads as one author, and splitting one file into ten is exactly where voice drifts.
+**Why this model.** A behaviour-preserving split with an unusually strong acceptance test: a full `extract` must produce byte-identical output, so a wrong answer is caught rather than shipped. The target layout, the constants that must stay importable, and the pak-mismatch guard that must survive are all spelled out. The `_collect_inlinable` rider that used to need care here has been deferred to keep this task clear of Task 06, which leaves a split with no judgement calls left in it.
 
-**Why this effort.** A session. Ten commands at two functions each, the entry point moving off `cli.py`, the `pyproject.toml` mypy `files` list, the `--exported-root` uniformity fix, and the usage examples in the module docstring.
+**Why this effort.** A session. Five modules out of one, the named helper in `logic/rewrite.py`, and confirming extraction output is byte-identical either side of the split.
 
 Everything above is dispatch metadata and is not part of the prompt. Paste the
 block below verbatim -- it is the Standardised Sub-Agent Prompt Template from
@@ -30,8 +22,8 @@ block below verbatim -- it is the Standardised Sub-Agent Prompt Template from
 You are a worker agent on IdleonWikiBot 4.0 at
 C:\Users\AJZul\Desktop\IdleonWork\IdleonWikiBot4.0
 
-TASK: 02 — Split `cli.py` into a package
-BRIEF: .claude/tasks/02-cli-package.md
+TASK: 04 — Split `extract/runner.py`
+BRIEF: .claude/tasks/done/04-runner-split.md
 
 1. READ, then the source files your brief names.
    - .claude/standards/coding_style.md
@@ -60,7 +52,7 @@ BRIEF: .claude/tasks/02-cli-package.md
 
 4. BRANCH, THEN EXECUTE to the standards you read in step 1.
        git switch main && git pull --ff-only 2>/dev/null || true
-       git switch -c task-02-<short-slug>
+       git switch -c task-04-<short-slug>
    `main` must stay releasable at every moment: a capture taken from it is
    archived and cannot be regenerated (decision 89).
    A behaviour-preserving move stays behaviour-preserving. If a test must change,
@@ -78,14 +70,14 @@ BRIEF: .claude/tasks/02-cli-package.md
 
 7. COMMIT, MERGE, RELEASE. Only if step 5 passed.
    - `git status`: account for every file.
-   - Write changes/02-<short-slug>.md, in the same commit; format in
+   - Write changes/04-<short-slug>.md, in the same commit; format in
      changes/README.md. `bump: minor` for a new capability, `patch` for a fix or
      refactor. `format: true` only if the SHAPE of the exported data changed --
      measure that by exporting one capture with old code and new and comparing
      the keys, do not judge it (decision 96). Never edit RELEASES.md yourself.
    - One commit. Subject names the task; body says what changed and what you
      measured, not which files. `Co-Authored-By:` trailer naming your model.
-   - git switch main && git merge --no-ff task-02-<short-slug>
+   - git switch main && git merge --no-ff task-04-<short-slug>
      If main moved while you worked, merge it into your branch first and re-run
      step 5 before merging back.
    - python -m idleonwikibot release

@@ -3,7 +3,7 @@
 | | |
 | --- | --- |
 | **Task** | 07 — The local app |
-| **Brief** | [`.claude/tasks/07-local-app.md`](../tasks/07-local-app.md) |
+| **Brief** | [`.claude/tasks/done/07-local-app.md`](../../tasks/done/07-local-app.md) |
 | **Model** | **Sonnet** |
 | **Effort** | **L** (S under an hour, M a session, L more than one session) |
 | **Status** | Blocked on Tasks 01 and 05. Task 06 is not a hard dependency, but the rule browser's residue filter has nothing to filter on until it lands. |
@@ -23,7 +23,7 @@ You are a worker agent on IdleonWikiBot 4.0 at
 C:\Users\AJZul\Desktop\IdleonWork\IdleonWikiBot4.0
 
 TASK: 07 — The local app
-BRIEF: .claude/tasks/07-local-app.md
+BRIEF: .claude/tasks/done/07-local-app.md
 
 1. READ, then the source files your brief names.
    - .claude/standards/coding_style.md

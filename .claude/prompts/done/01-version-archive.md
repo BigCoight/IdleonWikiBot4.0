@@ -1,16 +1,16 @@
-# Dispatch prompt — Task 05
+# Dispatch prompt — Task 01
 
 | | |
 | --- | --- |
-| **Task** | 05 — The changelog document |
-| **Brief** | [`.claude/tasks/05-gui.md`](../tasks/05-gui.md) |
-| **Model** | **Sonnet** |
-| **Effort** | **M** (S under an hour, M a session, L more than one session) |
-| **Status** | Blocked on Task 01, which is not finished. Needs two captures before the output can be checked against anything real. |
+| **Task** | 01 — Version archive, and the `update` / `changelog` commands |
+| **Brief** | [`.claude/tasks/done/01-version-archive.md`](../../tasks/done/01-version-archive.md) |
+| **Model** | **Opus** |
+| **Effort** | **L** (S under an hour, M a session, L more than one session) |
+| **Status** | **Ready.** All five blocking questions were answered on 2026-08-24, along with a sixth that surfaced while checking them. Decisions 25–31. |
 
-**Why this model.** Re-scoped on 2026-08-24 and smaller again: the browser-facing half moved to Task 07, leaving the renderer and the file on disk. One real constraint carries the task — the renderer must return a document with no server, no browser and no request object in its signature, because the maintainer wants the changelog on the wiki eventually and a renderer entangled with the app has to be written twice. That is a shape to hold, not a problem to solve.
+**Why this model.** A new subsystem rather than a rearrangement of an existing one, and most of the work is judgement rather than typing: how the merged `data.json` keeps the category `RepoDiff` needs, how a loader accepts both an archived file and a live `exported/<v>/repo/` directory, how a capture missing an artefact stays readable, and how the content-addressed blob store is seeded and grown. It reaches across `extract/`, `export/` and `cli.py`, it creates the git repository, and it defines the storage Tasks 02, 03 and 05 build on. Getting the shape wrong here is expensive downstream in a way none of the other four are.
 
-**Why this effort.** A session. Four comparison sections into one markdown document, the no-predecessor case for the first capture, and the tests that pin the renderer as callable without a server.
+**Why this effort.** More than one session. The capture path, the `update` flow, the combined `changelog`, the 38.6 MB blob-store seed, and tests for capture, no-op re-capture, `--force`, capture-order ordering with labels that do not sort, and missing artefacts are each substantial on their own.
 
 Everything above is dispatch metadata and is not part of the prompt. Paste the
 block below verbatim -- it is the Standardised Sub-Agent Prompt Template from
@@ -22,15 +22,14 @@ block below verbatim -- it is the Standardised Sub-Agent Prompt Template from
 You are a worker agent on IdleonWikiBot 4.0 at
 C:\Users\AJZul\Desktop\IdleonWork\IdleonWikiBot4.0
 
-TASK: 05 — The changelog document
-BRIEF: .claude/tasks/05-gui.md
+TASK: 01 — Version archive, and the `update` / `changelog` commands
+BRIEF: .claude/tasks/done/01-version-archive.md
 
 1. READ, then the source files your brief names.
    - .claude/standards/coding_style.md
    - .claude/standards/architecture_patterns.md
    - .claude/context/decisions/foundations.md
    - .claude/context/decisions/archive.md
-   - .claude/context/decisions/app.md
    - .claude/context/state/overview.md
    - .claude/context/state/archive.md
    This list is complete for your task -- the decisions and state notes are split
@@ -54,7 +53,7 @@ BRIEF: .claude/tasks/05-gui.md
 
 4. BRANCH, THEN EXECUTE to the standards you read in step 1.
        git switch main && git pull --ff-only 2>/dev/null || true
-       git switch -c task-05-<short-slug>
+       git switch -c task-01-<short-slug>
    `main` must stay releasable at every moment: a capture taken from it is
    archived and cannot be regenerated (decision 89).
    A behaviour-preserving move stays behaviour-preserving. If a test must change,
@@ -72,14 +71,14 @@ BRIEF: .claude/tasks/05-gui.md
 
 7. COMMIT, MERGE, RELEASE. Only if step 5 passed.
    - `git status`: account for every file.
-   - Write changes/05-<short-slug>.md, in the same commit; format in
+   - Write changes/01-<short-slug>.md, in the same commit; format in
      changes/README.md. `bump: minor` for a new capability, `patch` for a fix or
      refactor. `format: true` only if the SHAPE of the exported data changed --
      measure that by exporting one capture with old code and new and comparing
      the keys, do not judge it (decision 96). Never edit RELEASES.md yourself.
    - One commit. Subject names the task; body says what changed and what you
      measured, not which files. `Co-Authored-By:` trailer naming your model.
-   - git switch main && git merge --no-ff task-05-<short-slug>
+   - git switch main && git merge --no-ff task-01-<short-slug>
      If main moved while you worked, merge it into your branch first and re-run
      step 5 before merging back.
    - python -m idleonwikibot release

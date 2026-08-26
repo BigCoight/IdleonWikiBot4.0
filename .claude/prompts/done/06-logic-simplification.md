@@ -3,7 +3,7 @@
 | | |
 | --- | --- |
 | **Task** | 06 — Simplify the logic output |
-| **Brief** | [`.claude/tasks/06-logic-simplification.md`](../tasks/06-logic-simplification.md) |
+| **Brief** | [`.claude/tasks/done/06-logic-simplification.md`](../../tasks/done/06-logic-simplification.md) |
 | **Model** | **Opus** |
 | **Effort** | **L** (S under an hour, M a session, L more than one session) |
 | **Status** | ✅ **Done** (2026-08-25). Ran before Task 03 (decision 49). Mechanism settled as decisions 46–49; measured outcome as 51–52. New modules `logic/simplify.py` and `logic/residue.py`; `logic/diff.py` gained the notation canonicaliser. 264 rules still carry residue. |
@@ -23,7 +23,7 @@ You are a worker agent on IdleonWikiBot 4.0 at
 C:\Users\AJZul\Desktop\IdleonWork\IdleonWikiBot4.0
 
 TASK: 06 — Simplify the logic output
-BRIEF: .claude/tasks/06-logic-simplification.md
+BRIEF: .claude/tasks/done/06-logic-simplification.md
 
 1. READ, then the source files your brief names.
    - .claude/standards/coding_style.md

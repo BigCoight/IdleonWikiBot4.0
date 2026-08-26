@@ -111,38 +111,22 @@ they were written first and are cited from Task 06.*
     peephole removes.
 
 52. **The diff canonicaliser reaches every notation rule but no structural one,
-    and that is a property of the archive, not a bug.** Decision 40 has the diff
-    normalise both sides so a reformat cannot read as a game change. Measured on
-    1.19: of 514 rules the pass rewrote, the canonicaliser converges 254 -- every
-    single-line rule, whose reformat is notation the canonicaliser reproduces on
-    text (flip the literal to the right, `&&`→`and`, `indexOf`→`in`). The other
-    260 are multi-statement, and their reformat is *structural* -- a loop rewritten
-    as a range, an alias folded away -- which needs the parse tree the rewriter
-    had and an archived text no longer carries. So a version captured before this
-    task and one captured after will still report those 260 as changed when
-    compared across that one-time boundary; they cannot be reconciled without the
-    old bundle, which is gone.
+    and that is a property of the archive, not a bug.** Measured on 1.19: of 514
+    rewritten rules it converges 254 -- every single-line rule, whose reformat is
+    notation it can reproduce on text. The other 260 are multi-statement and their
+    reformat is *structural* (a loop rewritten as a range, an alias folded away),
+    which needs the parse tree the rewriter had and an archived text no longer
+    carries.
 
-    This is not a hole in decision 40. Every capture from this task onward is
-    produced by the same pipeline (`store/update.py` calls `write_all`), so two of
-    them compare with no spurious change -- the identical-rule case reduces to
-    identical text. The boundary bites once, between the pre-existing captures and
-    the first new one, and only for the structural rules. The alternative --
-    reproducing the structural transforms on archived text -- was rejected: it
-    would mean re-deriving a parse tree from text the rewriter flattened, which is
-    the plausible-looking reconstruction the first principle forbids.
+    So captures either side of this task report those 260 as changed, once, and
+    cannot be reconciled without the old bundle. Reproducing the structural
+    transforms on archived text was rejected: it means re-deriving a parse tree
+    from text the rewriter flattened, which is the plausible-looking
+    reconstruction the first principle forbids.
 
-    **One follow-up is left for the `store` owner.** The changelog reads
-    `_rules.json` from the *archive* (`store/report.py`, `Artefact.RULES`), not
-    from `exported/`. This task regenerated `exported/1.19/logic/` in the new form
-    -- which is what `logic-diff --version` reads -- but the archive still holds
-    the old-format 1.19 captured during Task 01. The next `update` compares the new
-    build against the last capture, which is 1.19, so to spare that one comparison
-    its 260 structural false-changes, re-capture 1.19 from the regenerated
-    `exported/1.19` (its bundle is the only one still installed; the others cannot
-    be regenerated). Left to the store owner rather than done here because the
-    archive is local and mid-change under decision 50, and re-capture is its
-    concern, not the logic pass's.
+    Every capture from here is produced by the same pipeline, so two of them
+    compare cleanly. Decision 90 later generalised this shape to data and gave it
+    the fix this decision lacked: re-derive from archived inputs.
 
 59. **Each rule shows its inputs (`t`, `i`) as a presentation-layer header, not in
     the compared body.** the maintainer, seeing `t` used but never set in `AtomBonuses`, asked
@@ -214,39 +198,26 @@ they were written first and are cited from Task 06.*
     would be worse for the audience decision 62 is written for.
 
 65. **`DNSM` is not save data. It is the developer's cache of calculated
-    values.** the maintainer, 2026-08-25: *"DNSM doesn't exist on the save .. that's usually
-    where the developer caches calculated values so he doesn't recalculate them
-    on every game loop."*
+    values.** The maintainer, 2026-08-25, correcting decision 23 -- which was right
+    about where the data comes from and wrong about what it means. The `save.`
+    prefix claims "the player's saved state", and for DNSM that is false.
 
-    This corrects decision 23, which gives the `save.` prefix to everything read
-    through `getGameAttribute` except `CustomLists` and `CustomMaps`. The rule
-    was right about where the data comes from and wrong about what it means: the
-    prefix says "this is the player's saved state", and for DNSM that is false.
+    Measured: **302 of 997 rules touch it, across 2,242 `save.DNSM.<key>` sites
+    and 262 distinct keys.** `DNSM` expands to `DummyNumbersStatManager`, and
+    "Dummy" is this codebase's word for scratch state. **1,040 of its keys end in
+    `DN` or `zDN`**, which reads as a "do not save" convention and corroborates
+    the maintainer independently.
 
-    The scale, measured: **302 of 997 rules touch it**, across **2,242
-    `save.DNSM.<key>` sites and 262 distinct keys**. That is more mislabelled
-    sites than any single transform in Task 11 corrects. `DNSM` expands to
-    **`DummyNumbersStatManager`** -- the bundle uses both spellings as
-    `getGameAttribute` keys, 6,329 call sites for `DNSM` and 994 for the long
-    form -- and "Dummy" is this codebase's word for scratch state, as in
-    `DummyList` and `dummyMonsterNODE`. **1,040 of DNSM's keys end in `DN` or
-    `zDN`**, which reads as a "do not save" convention and corroborates the maintainer
-    directly.
+    - **The `hasOwnProperty` guard is a memoisation check**, not a property test.
+      55 of the corpus's 65 guards target `save.DNSM`. `if !hasOwnProperty(DNSM,
+      "AtomBonCalc1")` means *"if this has not been computed yet, compute it"* --
+      render it as the cache-miss it is, or the reader is told something
+      technically correct and actually wrong.
+    - **Task 10's save-slot analysis needs re-reading against this.** "55
+      attributes" and "55 DNSM guards" agreeing exactly wants checking rather than
+      assuming.
 
-    Two consequences beyond the label:
+    **Open:** which of the other 120 `save.<container>` names are genuine save
+    state and which are caches. Not readable off the bundle; first entry on the
+    developer question list.
 
-    - **The `hasOwnProperty` guard is a memoisation check.** 55 of the 65 guards
-      in the corpus target `save.DNSM` specifically. `if !hasOwnProperty(DNSM,
-      "AtomBonCalc1")` is not a property test, it is *"if this has not been
-      computed yet, compute it"*. Task 11 should render it as the cache-miss it
-      is rather than as a membership test, which would be technically correct and
-      still tell the reader the wrong thing.
-    - **Task 10's save-slot analysis needs re-reading against this.** It counted
-      1,885 numbered-slot reads across 55 attributes. DNSM's keys are named
-      rather than numbered so it is probably not in that count, but "55
-      attributes" and "55 DNSM guards" agreeing exactly is close enough to want
-      checking rather than assuming.
-
-    **What is not settled:** which of the other 120 `save.<container>` names are
-    genuine save state and which are caches. That cannot be read off the bundle
-    and is now the first entry on the developer question list.

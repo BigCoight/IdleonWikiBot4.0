@@ -96,29 +96,21 @@ in this directory, so they never collide and never need renumbering.
     Pushing stays out. There is no remote, and whether to have one is still open.
 
 
-73. **A worker reads only the context its task needs.** Split on 2026-08-25,
-    after measuring that every worker read **~20,900 tokens** before opening a
-    source file -- 12,000 of it the decisions log, most of which governed
-    somebody else's task.
+73. **A worker reads only the context its task needs.** Split 2026-08-25, after
+    measuring ~20,900 tokens of read-in per worker -- 12,000 of it decisions
+    governing somebody else's task. `decisions_log.md` and `current_state.md`
+    became indexes; the content lives in `context/decisions/*.md` and
+    `context/state/*.md`, split by subject, and each prompt names what its task
+    needs.
 
-    `decisions_log.md` and `current_state.md` are now indexes; the content lives
-    in `context/decisions/*.md` and `context/state/*.md`, split by subject. Each
-    dispatch prompt names the files its task needs. Mean read-in is now **9,460
-    tokens, a 55% cut**, and the mechanical tasks are far below that -- Task 02
-    reads 5,075.
+    Two properties are deliberate. **Numbers are global across the files**, so
+    nothing renumbers when a decision moves and two files growing at once cannot
+    collide -- which has happened. And the split is by **subject, not task**, so a
+    decision has one obvious home; the drift this replaced had decision 50, about
+    the archive, filed under logic simplification.
 
-    Two properties were kept deliberately. **Decision numbers stay global across
-    every file**, so nothing renumbers when a decision moves and two files
-    growing at once cannot collide -- which has happened. And the split is by
-    *subject*, not by task, so a decision has one obvious home rather than being
-    filed wherever it was convenient. The drift this replaced was real: decision
-    50, about the archive, was sitting under a heading about logic simplification
-    because it had been renumbered, and 69-72 were under "Task 03's findings"
-    because that section happened to be last when they were appended.
-
-    Worker findings moved to `state/findings.md`. They are measurements, not
-    decisions, and they were making the decisions log a third longer than it
-    needed to be.
+    Worker findings moved to `state/findings.md`: they are measurements, not
+    decisions.
 
 89. **Every task works on its own branch and merges to `main` when green.** The
     maintainer, 2026-08-26. Added to the template as part of steps 4 and 7.
@@ -141,69 +133,38 @@ in this directory, so they never collide and never need renumbering.
 
 
 94. **Token usage is a first-class constraint, and tasks are collapsed to
-    respect it.** The maintainer, 2026-08-26: *"if we are reading data from disk
-    and using tokens, we need to get the most out of those tokens... usage
-    minimization and token minimization are very important."*
+    respect it.** A worker's read-in is a **fixed cost per spawn**, so ten narrow
+    tasks pay it ten times over the same context. The board is kept **few and
+    broad**, and a task is split only when the split buys genuine parallelism, a
+    different specialism, or an avoided merge conflict -- never because two pieces
+    of work are merely distinct.
 
-    The mechanism that matters: a worker's read-in is a **fixed cost per spawn**,
-    ~9,500 tokens after the context split. Ten small tasks pay it ten times for
-    the same context. So the board is kept **few and broad** rather than many and
-    narrow, and a task is split only when the split buys genuine parallelism, a
-    different specialism, or an avoided merge conflict -- never merely because
-    two pieces of work are conceptually distinct.
+    Applied 2026-08-26: Tasks 12 and 17 folded into 11, Task 02 into 08.
 
-    Applied the same day: Task 12 and Task 17 folded into Task 11, and Task 02
-    into Task 08. Seven open tasks became five, and three of the five are loops
-    that were already broad.
+    This licenses doing the same work in fewer, larger units, and reading less to
+    do it. It does not license doing less. See decisions 107 and 108 for how that
+    applies to briefs and to these decisions themselves.
 
-    This does not license doing less. It licenses doing the same work in fewer,
-    larger units, and reading less to do it.
+95. **A task declares a bump level; the number is assigned at merge.** A worker
+    writes `changes/<NN>-<slug>.md` carrying `bump: minor | patch` and a `format`
+    flag. It never picks a number and never edits `RELEASES.md`.
 
-95. **A task declares a bump level; the number is assigned at merge.** The
-    maintainer, 2026-08-26: *"each task should add a subversion or version
-    depending on what it does, and a master change log can show what changed. I
-    leave it up to the subtasks to decide."*
+    **Why this survives parallelism:** branches run in parallel, but merging into
+    `main` is a queue of one. Assignment sits at the only already-serialised point
+    in the workflow, so collisions are impossible by construction rather than
+    prevented by locking. Reserving a number up front fails instead -- merge order
+    is not work order, and an abandoned branch burns a number forever. One file
+    per task means git never reconciles edits to the same file. Same shape as
+    decision numbering, after two workers both claimed 46.
 
-    **Workers never pick a number.** A worker writes `changes/<NN>-<slug>.md`
-    declaring `bump: minor | patch` and a `format` flag; `release` assigns the
-    number on `main` after the merge.
+    `4.MINOR.PATCH`. Major stays at **4**, the rewrite generation, not a semver
+    slot. `minor` is a new capability; `patch` is a fix or refactor whose exported
+    output is byte-identical. Release on every merge. The version lives in
+    `pyproject.toml` under `[tool.idleonwikibot]`, not `[project]` -- that table
+    would declare this installable, which it is not.
 
-    **Why that is safe under parallelism, which was the maintainer's question.**
-    Branches run in parallel, but merging into `main` is a queue of one -- two
-    branches cannot merge at the same instant. So version assignment sits at the
-    only point in the workflow that is already serialised, and collisions are
-    impossible by construction rather than prevented by locking. Reserving a
-    number up front fails instead: merge order is not work order, and an
-    abandoned branch burns a number forever.
-
-    **One file per task, so git never merges anything.** Distinct filenames merge
-    cleanly every time. A worker that edits `RELEASES.md` directly reintroduces
-    exactly the conflict this avoids -- so it does not, ever.
-
-    This is the same shape as decision numbering, and for the same reason: two
-    concurrent workers once both claimed decision 46, and the answer there was
-    also "report it, let the merge point assign it".
-
-    **Scheme.** `4.MINOR.PATCH`. Major stays at 4 -- it is the rewrite
-    generation, not a semver slot, and burning it on the first format change
-    would throw away the identity the project is named for.
-
-    | Level | Means |
-    | --- | --- |
-    | `minor` | a new capability -- a repository ported, a command added, a diff that did not exist |
-    | `patch` | a fix or a refactor; exported output byte-identical |
-
-    **Release on every merge**, the maintainer's choice. Merges are already
-    serialised, so it costs nothing, and it keeps a release traceable to exactly
-    one task.
-
-    The version lives in `pyproject.toml` under `[tool.idleonwikibot]`, not in a
-    `[project]` table -- that table would declare this installable, which the
-    file's own first line says it is not.
-
-    **`RELEASES.md`, never "changelog".** `docs/changelog/` is the *game's*
-    patch notes and the app serves them. Two things called changelog in one
-    repository is a trap every future worker walks into once.
+    **`RELEASES.md`, never "changelog".** `docs/changelog/` is the *game's* patch
+    notes and the app serves them; two things by that name is a trap.
 
 102. **The whole codebase moves into one package, `idleonwikibot/`.** The
      maintainer, 2026-08-26: *"the main directory is overwhelming"*, then chose
@@ -247,26 +208,22 @@ in this directory, so they never collide and never need renumbering.
      Root: 26 entries -> 12. Folded into Task 08, which runs it **before** its
      sweep and **only when nothing else is in flight**.
 
-103. **Every root is derived once, in `idleonwikibot/paths.py`.** Task 08,
-     2026-08-26, as a direct consequence of decision 102.
+103. **Every root is derived once, in `idleonwikibot/paths.py`.** Task 08, as a
+     direct consequence of decision 102.
 
      Twelve modules each spelled out `Path(__file__).resolve().parent.parent`.
-     After the collapse that same expression means two different things: from
-     `idleonwikibot/app/server.py` it is the package, which is where `templates/`
-     went, and from `idleonwikibot/store/archive.py` it is the checkout, which is
-     where `archive/` stayed. **At a call site the difference is invisible**, and
-     a root that resolves somewhere plausible and wrong is precisely the quiet
-     failure this project refuses -- an export written into a directory nobody
-     looks in reports success.
+     After the collapse that expression means two different things: from
+     `app/server.py` it is the package, where `templates/` went; from
+     `store/archive.py` it is the checkout, where `archive/` stayed. **At a call
+     site the difference is invisible**, and a root that resolves somewhere
+     plausible and wrong is the quiet failure this project refuses -- an export
+     written where nobody looks reports success. `tools/port.py` proved it: one
+     `NEW` was carrying both at once.
 
-     So `PACKAGE_ROOT` and `REPO_ROOT` are named, and everything else hangs off
-     one of them. `tools/port.py` proved the point on its own: its single `NEW`
-     was carrying both at once, reading sections from the repository and writing
-     generated models into the package.
-
-     `tests/test_paths.py` pins each one, including that `ARCHIVE_ROOT` is not
-     under `GENERATED_ROOT`. The layout is meant to teach that difference, so it
-     is asserted rather than looked at.
+     So `PACKAGE_ROOT` and `REPO_ROOT` are named and everything hangs off one of
+     them. `tests/test_paths.py` pins each, including that `ARCHIVE_ROOT` is not
+     under `GENERATED_ROOT` -- the layout teaches that difference, so it is
+     asserted rather than trusted.
 
 104. **The command modules export `add_parser` and nothing else.** Task 08,
      2026-08-26, amending Task 02's design.
@@ -300,3 +257,19 @@ in this directory, so they never collide and never need renumbering.
      Extracting the middle would hide the one thing the module exists to show --
      what patch day actually does, start to finish -- to move a number. Every
      other function over 60 lines was split.
+
+107. **A brief is a spec, not a record** -- what to build, what is decided (as
+     decision numbers), what done means. Under 1,200 tokens; anything else is
+     requested, not assumed. Done briefs and prompts live in `done/`.
+     Written by the architect; the full convention is in `MASTER_STATE.md`.
+
+108. **A decision you record is trimmed to the rule, the why, and the
+     measurement that proved it.** Build instructions belong in the code, not
+     here -- decision 52 kept a paragraph of them for eleven days after they were
+     done. Superseded decisions collapse to one line pointing at the successor.
+
+     **The reasoning stays.** It is what stops a question being reopened.
+
+     Measured 2026-08-26: decisions 1-24 average 188 characters, 85-102 average
+     1,301, and they are 58% of a worker's context. Aim at the older norm.
+
