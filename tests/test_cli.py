@@ -1,6 +1,6 @@
 """What the command line promises, pinned so a package split cannot quietly move it.
 
-`cli/` is sixteen commands across twelve modules. Nothing else in the tree
+`cli/` is seventeen commands across thirteen modules. Nothing else in the tree
 notices if one stops being registered, changes its place in `--help`, or loses a
 flag, because argparse builds the whole surface at runtime out of whatever the
 modules happen to do.
@@ -37,6 +37,7 @@ COMMANDS = (
     "archive",
     "changelog",
     "images",
+    "sprites",
     "release",
 )
 
@@ -52,6 +53,7 @@ READS_THE_EXPORT = (
     "data-diff",
     "update",
     "images",
+    "sprites",
 )
 
 
@@ -61,7 +63,7 @@ def _help(*command: str) -> None:
         build_parser().parse_args([*command, "--help"])
 
 
-def test_help_lists_the_sixteen_commands_in_order(
+def test_help_lists_the_seventeen_commands_in_order(
     capsys: pytest.CaptureFixture[str],
 ) -> None:
     # A command module left out of COMMAND_MODULES disappears with no error at
@@ -71,6 +73,21 @@ def test_help_lists_the_sixteen_commands_in_order(
     text = capsys.readouterr().out
     positions = [text.index(name) for name in COMMANDS]
     assert positions == sorted(positions), "commands are out of their stated order"
+
+
+def test_the_stated_commands_are_all_of_them() -> None:
+    # Ordering alone is not enough, and this test is why the tuple above gained
+    # `sprites` in Task 20: a command that is registered but unlisted satisfied
+    # every assertion here, because `index` only looks up the names it was
+    # given. `sprites` had been missing since it landed and nothing said so.
+    parser = build_parser()
+    registered = {
+        name
+        for action in parser._actions
+        if isinstance(action, argparse._SubParsersAction)
+        for name in action.choices
+    }
+    assert registered == set(COMMANDS)
 
 
 def test_every_command_module_registers_itself() -> None:
