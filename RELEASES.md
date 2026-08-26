@@ -43,6 +43,27 @@ release that made the move says so in its own entry.
 
 ---
 
+## 4.7.0 — 2026-08-26
+
+- The sheet a monster is drawn on can now be written down.
+  `overrides/sprite_sheets.toml` binds a registration key to a file stem, and an
+  entry always wins -- the same rule `sprite_grids.toml` uses, and for the same
+  reason: the bindings worth writing are the ones the derived answer gets wrong.
+  Two entries for one monster, or two monsters on one sheet, are refused when
+  the file is read.
+- **The 58 monsters decision 139 unnamed are back, and on the right pictures.**
+  1.20a names **221** sheets rather than 161 and cuts **407** animations rather
+  than 278, with nothing unresolved. Armadillo is `sprite-2-246`; the sheet it
+  used to ship as is the Gold Champion Troll's.
+- The animation scan keeps reading past the point it loses count and records how
+  far the *positions* can be trusted, rather than throwing the rest away. The
+  names and frame counts after that point are still the record's own -- what was
+  lost is which file they belong to -- so a bound sheet gets its frame count
+  looked up by name, and its GIFs with it.
+- `tests/data/monster_sheets.toml` holds the 135 pairings somebody worked out by
+  hand years ago, and the suite holds the route to them: **135 of 135**.
+-- every named sheet's frame count must divide its own picture into a grid.
+
 ## 4.6.4 — 2026-08-26
 
 - Added Task 19: the 80 placeholder columns go to the developer question list,
