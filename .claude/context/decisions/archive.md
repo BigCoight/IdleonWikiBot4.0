@@ -38,8 +38,8 @@ in this directory, so they never collide and never need renumbering.
 
 28. **`update` prints the report and writes the changelog page.** The
     comparison can always be re-run from the archive, but a report that only
-    reaches the scrollback accumulates nothing. The page moved to
-    `generated/exported/changelog/` in decision 115 and stays committed there.
+    reaches the scrollback accumulates nothing. The page is now
+    `generated/exported/<label>/changelog.md` and is not committed (decision 116).
 
 29. **Every version is retained.** At 364 KB apiece, pruning would discard the one
     thing that cannot be regenerated to save an amount that does not matter.
@@ -181,8 +181,9 @@ in this directory, so they never collide and never need renumbering.
 
     Two things fell out with it. `.gitattributes` is gone -- it existed only to
     stop `core.autocrlf` rewriting the archive's line endings on checkout, and
-    nothing checks the archive out any more. The changelog pages stay committed:
-    it is small, it is the human-readable record, and decision 28 is untouched.
+    nothing checks the archive out any more. The changelog pages stayed
+    committed at the time -- small, human-readable, decision 28 untouched -- and
+    stopped being so under decision 116.
 
 66. **Every image blob in the archive is a gzip stream saved under a `.png`
     name.** Found 2026-08-25 after the maintainer reported that no PNG would open.

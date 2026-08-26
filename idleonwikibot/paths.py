@@ -61,15 +61,15 @@ OVERRIDES_DIR = PACKAGE_ROOT / "overrides"
 #: Prose, plus the reports the tools write for a human to read.
 DOCS_ROOT = REPO_ROOT / "docs"
 
-#: The *game's* patch notes, one file per captured build. Not `RELEASES.md`,
-#: which is this project's own history -- two things called changelog in one
-#: repository is a trap every future reader walks into once.
-#:
-#: Output, so it lives under :data:`GENERATED_ROOT` with the rest of what
-#: `update` writes -- but it is the one thing under there that is *committed*,
-#: because with the archive local these pages are the only part of a patch's
-#: record git holds. `.gitignore` carries a negation rule and the reason for it.
-CHANGELOG_ROOT = EXPORTED_ROOT / "changelog"
+# The *game's* patch notes have no root of their own. `update` writes one page
+# per build to `EXPORTED_ROOT / <label> / "changelog.md"`, beside that build's
+# repo, list, ts and logic output, so everything one capture produced sits in one
+# directory. They were committed at `docs/changelog/` until decision 115; they
+# are output like the rest of this tree now, and the comparison can be run again
+# from the archive whenever a page is wanted back.
+#
+# Not `RELEASES.md`, which is this project's own history -- two things called
+# changelog in one repository is a trap every future reader walks into once.
 
 #: Unreleased change fragments, one per task, which `release` folds into
 #: `RELEASES.md` on `main` after a merge. Under `.claude/` because a task worker

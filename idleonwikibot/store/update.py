@@ -16,7 +16,6 @@ from collections.abc import Callable
 from dataclasses import dataclass
 from pathlib import Path
 
-from idleonwikibot import paths
 from idleonwikibot.export.run import ExportSummary, export_all
 from idleonwikibot.extract.pak import Pak, PakError, load_pak
 from idleonwikibot.extract.runner import ExtractionReport, extract_bundle
@@ -28,9 +27,6 @@ from idleonwikibot.store.archive import Archive
 from idleonwikibot.store.capture import CaptureResult, GameInputs, capture
 from idleonwikibot.store.entry import VersionEntry
 from idleonwikibot.store.report import Changelog, build_changelog, write_markdown
-
-#: Where the written reports go.
-CHANGELOG_ROOT = paths.CHANGELOG_ROOT
 
 #: Called with one line of progress. The pipeline takes minutes and silence for
 #: minutes reads as a hang.
@@ -66,7 +62,6 @@ def run_update(
     bundle: Path | None = None,
     game_dir: Path | None = None,
     pak_path: Path | None = None,
-    changelog_root: Path = CHANGELOG_ROOT,
     force: bool = False,
     progress: Progress = _quiet,
 ) -> UpdateResult:
@@ -81,7 +76,6 @@ def run_update(
         bundle: An explicit ``N.js``. Omit to read the Steam install.
         game_dir: The install directory, skipping Steam discovery.
         pak_path: An explicit ``default.pak``.
-        changelog_root: Where ``<label>.md`` is written.
         force: Rebuild and re-capture a bundle already in the archive.
         progress: Called with each step as it starts.
 
@@ -125,7 +119,7 @@ def run_update(
         inputs=GameInputs(bundle=source.data, pak=pak),
     )
 
-    _compare(archive, label, changelog_root, result, progress)
+    _compare(archive, label, exported_root, result, progress)
     return result
 
 
@@ -146,7 +140,7 @@ def _load_pak(pak_path: Path | None, progress: Progress) -> Pak | None:
 def _compare(
     archive: Archive,
     label: str,
-    changelog_root: Path,
+    exported_root: Path,
     result: UpdateResult,
     progress: Progress,
 ) -> None:
@@ -169,4 +163,4 @@ def _compare(
     progress("comparing")
     previous = archive.by_label(entries[position - 1].label)
     result.changelog = build_changelog(previous, archive.by_label(label))
-    result.page = write_markdown(result.changelog, changelog_root)
+    result.page = write_markdown(result.changelog, exported_root)
