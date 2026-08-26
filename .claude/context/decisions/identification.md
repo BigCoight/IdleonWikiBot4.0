@@ -448,3 +448,59 @@ Decision numbers are global across this directory.
      picture and every sheet quietly lost its folder while the export still
      reported success. Pinned by a test that asserts the category dictionary is
      keyed by path.
+
+139. **A scan that names by position must stop where it loses count, not carry
+     on.** Measured 2026-08-26, after the maintainer said "Armadillo is 6x6, and
+     has 34 frames, so theres something wrong with your algorithm that thinks
+     its 25 frames."
+
+     They were right about the sheet and it was not the algorithm.
+     `sprite-2-239.png` is not Armadillo. It is the **Gold Champion Troll**, and
+     `sprite-2-238` beside it -- filed as Magician Grub -- is the Silver one:
+     the same creature in two metals, both 372x360, both 6x6, both 34 frames,
+     and `T2a`/`T2b`/`T2c` all declare exactly 34.
+
+     Decision 135's sixth naming route matches the *k*th animation in the
+     resource record to the *k*th sheet that ships. `_animations()` scanned for
+     a signature and skipped any record it could not read, and the docstring
+     said that made the list "short rather than wrong". It did not. **A skipped
+     record in the middle is not one name missing; it is every name after it
+     moved along by one.** Some records carry two names in a row::
+
+         00 00 00 04 "w7b2"  00 00 00 05 "w7b12"  00 00 00 1d  00 00 00 01 ...
+
+     The scan walked past `w7b2` (Boomy Mine) and `MotherlodeFISH` (Trench
+     Fish), and sprite 2's list came out seven short of its 238 sheets. **58 of
+     1.20a's 219 named sheets carried another monster's name**, from
+     `sprite-2-180` to the end, and their GIFs shipped in 4.6.0 through 4.6.2.
+
+     Nothing failed and no count could see it. What saw it was the picture: for
+     sheets whose grid can be read off the pixel bands independently of the
+     record, the declared frame count matched what is drawn **90 times in 95**
+     before sheet 180 and **11 times in 31** after it. All 21 sheets the export
+     could find no grid for at all were index 183 or higher.
+
+     So the scan now **stops at the first record whose shape it cannot hold**,
+     and everything after keeps its internal name. Deliberately narrow: binary
+     that reads as a name is common, binary that reads as a name *followed by
+     another name* did not occur once on 1.20a, and the five sprites this stops
+     on all stop on a real name. It costs 130 of 663 animations across the
+     catalogue and 58 of sprite 2's, taking 1.20a from 219 named sheets to 161.
+
+     The pictures then agree, which is the check that matters: **every named
+     sheet now admits a grid** -- unresolved went 21 to 0 -- where before the
+     failures were all in the region the names had slipped.
+
+     Two things were ruled out and are recorded so they are not retried. A
+     best-fit re-alignment against the pictures scores 122 of 133 against the
+     old 53, and it is a *fit*: binding a name to it is decision 22 with a
+     plausible answer in front of it. And refusing only the sheets whose count
+     admits no grid catches 21 of the 58, because a wrong count often still
+     fits -- `fm_rat`'s 31 frames sit happily in the Bronze Champion Troll's
+     6x6.
+
+     What is still owed: reading those records properly. The layout is legible
+     -- a per-animation trailer in two shapes, an eight-byte one and an
+     eighty-five-byte one carrying what looks like collision data, and a
+     pre-name block -- and sprite 2 holds 233 names for 238 files, so five
+     sheets need explaining beyond the two the parse drops.
