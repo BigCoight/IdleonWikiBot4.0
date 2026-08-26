@@ -22,7 +22,69 @@ share, exactly one is poorer in the fork: `NpcHead`, missing `birthWeight`,
 `starSign` and `mothersMaidenName` -- the three fields decision 4 keeps by name.
 Every other shared model is identical or richer.
 
-### Coverage, re-measured 2026-08-26 after the structured sections
+### Coverage, re-measured 2026-08-27 after the task tables
+
+| Bucket | Count |
+| --- | ---: |
+| Ported under the same name | 82 |
+| Renamed, evidenced by a shared section | 7 |
+| Dropped (decision 3) | 5 |
+| Outstanding | 71 |
+| **Total in the fork** | **165** |
+
+**89 of 160 -- 56%**, from 81 (51%) and 75 (47%). Eight repositories, plus one
+point recovered from a defect in the tracker itself.
+
+The eight are the tables whose sections nest their rows: `ChapterRepo`,
+`DiscoveryRepo`, `PetStatRepo`, `PostOfficeRepo`, `TaskDescriptionRepo`,
+`TaskShopDescRepo`, `TaskUnlocksRepo`, `WeeklyShopRepo`. The group's position is
+the only thing saying which world, tunnel, shop or chapter a row belongs to, so
+every row now carries its group rather than leaving it implicit in the export's
+ordering.
+
+**Rows 3.0 discarded, measured and kept**
+
+| | |
+| --- | --- |
+| `PostOfficeRepo` dropped any row not three wide | exactly one five-wide row per box, six in total, with the comment "Lava needs to fix this" |
+| `TaskShopDescRepo` keyed on the group index and passed the whole group to a twelve-field model | five of every six rows never reached the export; all 48 are there |
+| `TaskUnlocksRepo` had a bare `return` inside its loop | hitting it abandons the build, losing every later world. No row on 1.20a trips it, so it never fired |
+| `PetStats` group 9 | 30 rows of four columns past the eight worlds. Left unread and asked about, rather than forced into a six-column model |
+
+**Export: 92 repositories, 411 files, 32,301 keyed rows, 24 problems.** The four
+new problems are all real: the one 14-wide `TaskDescriptions` row
+(`Achievement_Hunter`, missing its third column), two task names used twice, and
+the unread ninth `PetStats` group.
+
+**The unnamed-column sweep grew from 74 columns in 21 tables to 93 in 26**,
+which is the intended direction: the new models name what they can prove and
+leave the rest neutral, and every neutral one reaches
+`docs/questions-for-the-developer.md` with its section, column number and six
+sampled values.
+
+### The tracker was counting eight repositories under the wrong name
+
+Decision 156. `port_coverage` keys rows on the fork's **file stems** and
+resolves dependency edges on **class names**; 8 of the fork's 165 files
+disagree:
+
+| File | Class inside it |
+| --- | --- |
+| `TaskDescriptionsRepo.py` | `TaskDescriptionRepo` |
+| `LegendTalentRepo.py` | `LegendTalentsRepo` |
+| `ChapterRepo.py` | `SpelunkingChapterRepo` |
+| `DiscoveryRepo.py` | `SpelunkingDiscoveryRepo` |
+| `ElixirRepo.py` | `SpelunkingElixirRepo` |
+| `TunnelRepo.py` | `SpelunkingTunnelRepo` |
+| `UpgradeRepo.py` | `SpelunkingUpgradeRepo` |
+| `NPCNoteRepo.py` | `NpcNoteRepo` |
+
+A candidate carries both names now. It was wrong in both directions at once --
+`TaskDescriptionsRepo` read as outstanding while the 4.0 `TaskDescriptionRepo`
+counted as a repository with no source -- and it is why `TunnelRepo` appeared
+unblocked when it waits on `DiscoveryRepo`.
+
+### Coverage, measured 2026-08-26 after the structured sections (superseded)
 
 | Bucket | Count |
 | --- | ---: |

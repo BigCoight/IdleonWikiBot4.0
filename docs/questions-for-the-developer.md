@@ -106,9 +106,9 @@ the number of values in that entry.
 
 ## 3. What do these columns hold?
 
-**74** columns across **21** tables are read without anything naming them, so whatever reads them has to call them by their position. Every other column of these tables is understood; these are the leftovers. Sampled values are the first few rows, exactly as the table holds them.
+**93** columns across **26** tables are read without anything naming them, so whatever reads them has to call them by their position. Every other column of these tables is understood; these are the leftovers. Sampled values are the first few rows, exactly as the table holds them.
 
-(80 readers, 74 distinct columns -- some of these tables are read in more than one place, and the same column is not a different question for each.)
+(99 readers, 93 distinct columns -- some of these tables are read in more than one place, and the same column is not a different question for each.)
 
 ### `ArcadeShopInfo` -- 72 rows, 7 values each
 
@@ -224,6 +224,15 @@ First row: 0=`Fighter`  1=`0`  2=`5`  3=`a`  4=`A`  5=`Throws_a_Rusty_Sword,_whi
 
 - column 2 -- `5`, `10`, `12`, `13`, `17`, `15`
 
+### `PetStats` -- 102 rows
+
+First row: 0=`mushG`  1=`0`  2=`2`  3=`10`  4=`3`  5=`1`
+
+- column 1 -- `0`, `_`, `1`, `2`, `3`, `4`
+- column 2 -- `2`, `2`, `2`, `2`, `2`, `2`
+- column 3 -- `10`, `10`, `10`, `10`, `10`, `10`
+- column 4 -- `3`, `3`, `3`, `3`, `3`, `3`
+
 ### `PrayerInfo` -- 25 rows, 10 values each
 
 First row: 0=`Big_Brain_Time`  1=`+{%_Class_EXP`  2=`+{%_Max_HP_for_all_monsters`  3=`30`  4=`250`  5=`1`  6=`100`  7=`10`  8=`0`  9=`50`
@@ -251,6 +260,16 @@ First row: 0=`BIG_MUSCLE`  1=`2`  2=`100`  3=`10`  4=`20`  5=`filler`  6=`Boosts
 - column 11 -- `10000000`, `20000000`, `30000000`, `50000000`, `60000000`, `100000000`
 - column 12 -- `200`, `200`, `200`, `200`, `10000`, `60`
 
+### `SpelunkRocks` -- 115 rows, 8 values each
+
+First row: 0=`Smol_Pebbles`  1=`.01`  2=`1`  3=`1.0`  4=`0`  5=`1`  6=`0`  7=`1`
+
+- column 2 -- `1`, `1`, `2`, `2`, `3`, `4`
+- column 4 -- `0`, `0`, `0`, `0`, `0`, `1`
+- column 5 -- `1`, `1`, `1`, `1`, `1`, `1.2`
+- column 6 -- `0`, `2`, `6`, `11`, `16`, `20`
+- column 7 -- `1`, `f`, `f`, `f`, `f`, `f`
+
 ### `SpelunkUpg` -- 68 rows, 14 values each
 
 First row: 0=`Learning_the_POW`  1=`0.07`  2=`1.50`  3=`99999`  4=`1`  5=`1`  6=`0`  7=`0`  8=`0`  9=`0`  10=`_`  11=`_`  12=`+{_POW_per_total_Spelunking_LV_…`  13=`_`
@@ -265,6 +284,25 @@ First row: 0=`Advice_on_Life_and_Death`  1=`Well_uhh_dying_is_bad._@_+{%_fa…` 
 
 - value 2 -- `10`, `8`, `20`, `10`, `25`, `10`
 - value 3 -- `26`, `29`, `31`, `33`, `35`, `38`
+
+### `TaskDescriptions` -- 116 rows
+
+First row: 0=`Faceless_Deathmachine`  1=`Defeat_a_total_of_{_monsters._T…`  2=`broken_homes|more_widows|sad_ch…`  3=`5`  4=`1|0|Was_it_worth_it?_All_that_b…`  5=`2000`  6=`10000`  7=`20000`  8=`100000`  9=`500000`  10=`2000000`  11=`6000000`  12=`12000000`  13=`25000000`  14=`50000000`
+
+- column 2 -- `broken_homes|more_widows|sad_ch…`, `Blank420q`, `Blank420q`, `Bored_Bean|Slime|Carrotman|Giga…`, `Blank420q`, `Blank420q`
+- column 3 -- `5`, `5`, `5`, `5`, `5`, `5`
+
+### `TaskShopDesc` -- 48 rows, 12 values each
+
+First row: 0=`Inventory_Bag_}_is_applied_to_e…`  1=`but_only_if_your_1st_character_…`  2=`0`  3=`0`  4=`0`  5=`5`  6=`1`  7=`bonusGiven`  8=`BonusPerLv`  9=`B|C|E|F|H|BCEFH`  10=`TaskSa1`  11=`0`
+
+- column 2 -- `0`, `0`, `0`, `0`, `0`, `1`
+- column 3 -- `0`, `0`, `0`, `0`, `0`, `6`
+- column 4 -- `0`, `0`, `0`, `0`, `0`, `2`
+- column 5 -- `5`, `10`, `12`, `10`, `10`, `5`
+- column 6 -- `1`, `1`, `1`, `2`, `1`, `2`
+- column 9 -- `B|C|E|F|H|BCEFH`, `Blank420q`, `Blank420q`, `Blank420q`, `Blank420q`, `Shoes|Pants|Torso|Helmet|Pendan…`
+- column 11 -- `0`, `2`, `4`, `5`, `7`, `0`
 
 ### `Titans` -- 35 rows, 13 values each
 
@@ -282,6 +320,12 @@ First row: 0=`Mushgloom`  1=`100`  2=`1`  3=`3`  4=`600`  5=`1`  6=`1`  7=`1`  8
 - column 10 -- `10`, `15`, `20`, `25`, `10`, `500`
 - column 11 -- `9`, `13`, `25`, `31`, `82`, `10`
 - column 12 -- `17`, `0`, `11`, `1`, `54`, `7`
+
+### `WeeklySHOP` -- 21 rows, 5 values each
+
+First row: 0=`Galaxy_UI`  1=`50`  2=`UImain_a`  3=`filler`  4=`0`
+
+- column 4 -- `0`, `0`, `0`, `0`, `0`, `0`
 
 ### `ZenithMarket` -- 11 rows, 7 values each
 

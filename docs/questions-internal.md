@@ -93,7 +93,7 @@ Build `1.20a`. **2** save containers already answered (DNSM=cache, DummyNumbersS
 
 ## Unnamed columns still open
 
-**80** placeholder fields across **23** repositories, on **74** distinct columns of **21** sections. Asked per column, because a column two models both read is one question and not two.
+**99** placeholder fields across **28** repositories, on **93** distinct columns of **26** sections. Asked per column, because a column two models both read is one question and not two.
 
 ### `ArcadeShopInfo`
 
@@ -181,6 +181,13 @@ Build `1.20a`. **2** save containers already answered (DNSM=cache, DummyNumbersS
 
 - `PetGenes` column 2 -- PetGene.x2 (PetGeneRepo)
 
+### `PetStats`
+
+- `PetStats` column 1 -- PetStat.x1 (PetStatRepo)
+- `PetStats` column 2 -- PetStat.x2 (PetStatRepo)
+- `PetStats` column 3 -- PetStat.x3 (PetStatRepo)
+- `PetStats` column 4 -- PetStat.x4 (PetStatRepo)
+
 ### `PrayerInfo`
 
 - `PrayerInfo` column 3 -- Prayer.x1 (PrayerRepo)
@@ -202,6 +209,14 @@ Build `1.20a`. **2** save containers already answered (DNSM=cache, DummyNumbersS
 - `SigilDesc` column 11 -- Sigil.x5 (SigilRepo)
 - `SigilDesc` column 12 -- Sigil.x6 (SigilRepo)
 
+### `SpelunkRocks`
+
+- `SpelunkRocks` column 2 -- SpelunkingDiscovery.x1 (DiscoveryRepo)
+- `SpelunkRocks` column 4 -- SpelunkingDiscovery.x2 (DiscoveryRepo)
+- `SpelunkRocks` column 5 -- SpelunkingDiscovery.x3 (DiscoveryRepo)
+- `SpelunkRocks` column 6 -- SpelunkingDiscovery.x4 (DiscoveryRepo)
+- `SpelunkRocks` column 7 -- SpelunkingDiscovery.x5 (DiscoveryRepo)
+
 ### `SpelunkUpg`
 
 - `SpelunkUpg` column 5 -- SpelunkingUpgrade.x1 (UpgradeRepo)
@@ -212,6 +227,21 @@ Build `1.20a`. **2** save containers already answered (DNSM=cache, DummyNumbersS
 
 - `Spelunky[18]`, comma-separated, value 2 -- BigFishBonus.x0 (BigFishBonusRepo)
 - `Spelunky[18]`, comma-separated, value 3 -- BigFishBonus.x1 (BigFishBonusRepo)
+
+### `TaskDescriptions`
+
+- `TaskDescriptions` column 2 -- TaskDescription.x1 (TaskDescriptionRepo)
+- `TaskDescriptions` column 3 -- TaskDescription.x2 (TaskDescriptionRepo)
+
+### `TaskShopDesc`
+
+- `TaskShopDesc` column 2 -- TaskShopEntry.x1 (TaskShopDescRepo)
+- `TaskShopDesc` column 3 -- TaskShopEntry.x2 (TaskShopDescRepo)
+- `TaskShopDesc` column 4 -- TaskShopEntry.x3 (TaskShopDescRepo)
+- `TaskShopDesc` column 5 -- TaskShopEntry.x4 (TaskShopDescRepo)
+- `TaskShopDesc` column 6 -- TaskShopEntry.x5 (TaskShopDescRepo)
+- `TaskShopDesc` column 9 -- TaskShopEntry.x6 (TaskShopDescRepo)
+- `TaskShopDesc` column 11 -- TaskShopEntry.x7 (TaskShopDescRepo)
 
 ### `Titans`
 
@@ -228,13 +258,19 @@ Build `1.20a`. **2** save containers already answered (DNSM=cache, DummyNumbersS
 - `Titans` column 11 -- Titan.x11 (TitanRepo)
 - `Titans` column 12 -- Titan.x12 (TitanRepo)
 
+### `WeeklySHOP`
+
+- `WeeklySHOP` column 4 -- WeeklyShop.x1 (WeeklyShopRepo)
+
 ### `ZenithMarket`
 
 - `ZenithMarket` column 5 -- ZenithMarket.x1 (ZenithMarketRepo)
 
 ### Not asked about
 
-**6** more placeholder fields sit on **2** model(s) no repository declares as its own, and none of them is one column of a section's rows -- `StampData` unpacks a comma-packed description line, and `PostOfficeUpgrade` is one slot of a group that repeats three times along its row. Counted here rather than made into a question that would have to invent an address:
+**17** more placeholder fields sit on **4** model(s) no repository declares as its own, and none of them is one column of a section's rows -- `StampData` unpacks a comma-packed description line, and `PostOfficeUpgrade` is one slot of a group that repeats three times along its row. Counted here rather than made into a question that would have to invent an address:
 
+- `ChapterBonus`: x1, x2, x3, x4, x5, x6
+- `PostOfficeExtra`: x1, x2, x3, x4, x5
 - `PostOfficeUpgrade`: x1, x2
 - `StampData`: x1, x2, i10, i12
