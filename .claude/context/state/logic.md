@@ -95,3 +95,119 @@ bundle is not one of the 93 fully-gone historical ones -- `idleon1.18.txt`
 survives in the 3.0 fork's `codefiles/` -- so re-capturing it, not only 1.19,
 is possible if wanted.
 
+
+## Task 11, measured 2026-08-26
+
+Re-measured on the **installed 1.20a build, 1,070 rules**, not 1.19's 997. Where
+the brief's figure is 1.19's it is given beside the new one.
+
+### Phase 0 -- the split, byte-identical
+
+`logic/rewrite.py` was 729 lines and one class with 54 methods. It is now five
+modules, and `simplify.py` gave its statement tree to `logic/blocks.py`:
+
+| | Lines |
+| --- | ---: |
+| `rewrite.py` -- `Rewritten`, `_Uses`, `Rewriter` | 164 |
+| `rewrite_base.py` -- shared state, dispatch, tables | 184 |
+| `rewrite_expressions.py` | 219 |
+| `rewrite_statements.py` | 210 |
+| `rewrite_idioms.py` -- the JavaScript idiom recognisers | 67 |
+| `blocks.py` -- the peephole's statement tree | 191 |
+| `simplify.py` | 331 |
+
+Every rule of the installed bundle deciphered before and after -- formula,
+calls, state and params -- came out **byte-identical**, twice: once for the
+rewriter split and once for the peephole split. Nothing in `logic/` now exceeds
+400 lines; before, two modules did.
+
+### Phase 1 -- what the transforms moved
+
+380 of 1,070 rules changed. 690 came through byte-identical.
+
+| Pattern | Before | After |
+| --- | ---: | ---: |
+| `hasOwnProperty` | 99 sites, 71 rules | **0** |
+| `.length` | 284 sites | **0** |
+| `("" + x)` and bare `"" + x` | 470 sites | **0** |
+| `Object.keys(` | 31 sites | **0** |
+| `save.DNSM` / `save.DummyNumbersStatManager` | 2,549 sites | **0** (now `cache.`) |
+| `.indexOf(` | 46 sites, 29 rules | 38 sites, 27 rules |
+
+Produced: 240 augmented assignments (`+=` 145, `*=` 84, `/=` 8, `-=` 3), 310
+bracket removals and augmentations between them, 34 `elif` collapses, 78 cache
+probes (54 `is not set`, 24 `is set`), 4 `startswith`.
+
+**The arithmetic identities are ten sites, not 74.** The survey's ~74 was a text
+probe that also matched `* 1.5` and the `1` ending `AFKgetDN1`. Exact, on the
+literal node: `* 1` 4 sites, `/ 1` 4, `1 *` 3 (one overlapping), and **`+ 0`,
+`- 0` and `0 +` are all zero** -- that half of decision 64 was already a no-op.
+
+**The augmented-assignment traps are real but not in this corpus.** Zero
+instances of `X = (expr - X)` and zero of a non-commuting multi-operator `-`/`/`
+that a naive rule would take. The *prefix* trap is live: 13 lines like
+`r = r[("" + x)] + 1` and
+`cache.DNSM.ResearchExpIndi = cache.DNSM.ResearchExpIndi2 * 4`, each of which a
+prefix match would rewrite into a different rule. All three are pinned by tests
+in `tests/test_shorthand.py`.
+
+Every one of the 310 shorthand sites was verified by **reconstruction**: the
+corpus was run again with the shorthand pass switched off, and each short form
+rebuilt into its long form by string concatenation and compared. All 310 match.
+
+### Residue, before and after, over 1,070 rules
+
+| Category | Before | After |
+| --- | ---: | ---: |
+| engine-behavior | 134 | 134 |
+| engine-cast | 136 | 136 |
+| uncounted-loop | 137 | 137 |
+| post-increment | 127 | 127 |
+| has-own-property | 71 | **0** |
+| index-search | 29 | 27 |
+| **any residue** | 276 | **257** |
+| **clean** | 794 | **813** |
+
+`logic --markdown` now prints every category, zeros included, so a closed one is
+visibly closed rather than merely absent.
+
+**The 27 `index-search` rules that remain, per rule:** 33 sites across 23 rules
+use the position as a value (a subscript, a call argument, arithmetic on it); 4
+sites across 4 rules compare it against something that is not a sentinel
+(`Divinity.DivPerHr`, `Labb.BonusLineWidth`, `Ninja.Stealth`, `Ninja.coin`); 1
+site is `Breeding.crystalmob_DropMulti`'s `t.indexOf("Crystal") == 0`, where the
+receiver's type cannot be established and `== 0` would mean two different things.
+
+### Phase 2 -- the diff adds up
+
+`logic-diff 1.19 1.20` now reads `RoyalG  (63 rules)` under NEW functions and
+`NEW rules (10)  -- in functions that already existed`. 63 + 10 = 73, which is
+what the patch moved. `REMOVED functions` carries the same shape; it was checked
+rather than assumed.
+
+### Phase 3 -- the inputs, measured on 1.20a
+
+**1,947 inputs across 975 rules**, every one of them a single character (1.19's
+figures were 1,802 across 902). Evidence:
+
+| | Inputs |
+| --- | ---: |
+| index exactly one named container | 130 |
+| only literals or call sites behind them | 683 |
+| nothing at all | **1,134** |
+
+The 1,134 keep their minified names, and that is the reported result rather than
+a backlog: an input nothing in the game explains cannot be named by looking
+harder at the game. Twenty proposals are in `docs/logic-inputs.md`, all of them
+rank 1. `overrides/logic_inputs.toml` holds none.
+
+Requiring a `save.`/`cache.`/`CustomLists.`/`CustomMaps.` prefix on the indexed
+container costs 11 of 141 candidates -- and all 11 were an input "indexing" a
+minified temporary, which is decision 22's failure exactly.
+
+### The export is untouched
+
+68 repositories, 27,913 rows, 27,647 keyed, 19 problems on 1.20a -- the same
+shape as before, since nothing in `models/` or `repos/` was touched. The saved
+rule record still has keys `formula`, `calls`, `state`, `params`, and
+`_residue.json` still `{name: [pattern]}`, so the exported *shape* is unchanged.

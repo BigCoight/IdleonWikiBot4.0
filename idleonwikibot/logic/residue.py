@@ -24,6 +24,7 @@ from __future__ import annotations
 
 import json
 import re
+from collections.abc import Mapping
 from pathlib import Path
 
 #: Written beside the markdown pages and `_rules.json`. The rule browser in Task
@@ -40,9 +41,13 @@ PATTERNS: dict[str, re.Pattern[str]] = {
     "engine-cast": re.compile(r"__cast\("),
     #: Reads into an actor's behaviour state -- engine internals with no data name.
     "engine-behavior": re.compile(r"\.getBehavior\(|_GenINFO|PixelHelperActor"),
-    #: A property-existence guard the rewriter has no readable form for.
+    #: A property-existence guard left unread. Closed by Task 11 -- every guard
+    #: is now either a membership test or a cache probe -- and kept here so that
+    #: a patch reintroducing the shape is flagged rather than passing in silence.
     "has-own-property": re.compile(r"hasOwnProperty"),
-    #: A substring search left as an index test rather than a membership.
+    #: A substring search left as an index test rather than a membership. What
+    #: survives is `.indexOf` asking *where* something is rather than whether it
+    #: is there at all, which is a real question with no shorter reading.
     "index-search": re.compile(r"\.indexOf\("),
     #: A counter the loop idiom could not absorb, so `i++` survives.
     "post-increment": re.compile(r"\w\+\+|\w--"),
@@ -67,6 +72,24 @@ def residue_of(rules: dict[str, str]) -> dict[str, list[str]]:
     """
     found = {name: residue(body) for name, body in rules.items()}
     return {name: flags for name, flags in found.items() if flags}
+
+
+def counts(flags: Mapping[str, list[str]]) -> dict[str, int]:
+    """How many rules carry each pattern, **including the patterns at zero**.
+
+    Takes what :func:`residue_of` produced rather than the rules again, so a
+    caller that has already written ``_residue.json`` can report from it.
+
+    A category that has been closed has to be observably closed. Reporting only
+    what was found would make "no rule writes `hasOwnProperty` any more" and
+    "the detector stopped looking for it" read exactly the same, and the second
+    is the one worth noticing the morning after a game patch.
+    """
+    found = dict.fromkeys(PATTERNS, 0)
+    for names in flags.values():
+        for name in names:
+            found[name] += 1
+    return found
 
 
 def write_residue(rules: dict[str, str], destination: Path) -> Path:
