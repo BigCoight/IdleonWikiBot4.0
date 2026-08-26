@@ -1,0 +1,61 @@
+{% extends "base.html" %}
+{% block title %}Commands{% endblock %}
+{% block content %}
+<h1>Commands</h1>
+
+<p class="dim">Every form on these pages is generated from the parser, so a command
+added to <code>cli/</code> appears here with no other change, carrying the same
+help text <code>--help</code> prints.</p>
+
+{% if running %}
+<p class="warn"><strong>Running now:</strong> <code>{{ running.command_line }}</code>
+   since {{ running.started }}. One run at a time.</p>
+{% endif %}
+
+{% for group, specs in groups %}
+{% if specs %}
+<h2>{{ group.value }}</h2>
+<table>
+{% for spec in specs %}
+<tr>
+  <td style="white-space: nowrap"><a href="/commands/{{ spec.slug }}"><code>{{ spec.name }}</code></a></td>
+  <td>
+    {% if spec.tier.value == "writes-archive" %}<span class="tag residue">archive</span>
+    {% elif spec.tier.value == "writes-generated" %}<span class="tag">generated/</span>
+    {% else %}<span class="tag">reads</span>{% endif %}
+    {% if spec.unclassified %}<span class="tag residue">unclassified</span>{% endif %}
+  </td>
+  <td class="dim">{{ spec.args|length }} argument{{ "" if spec.args|length == 1 else "s" }}</td>
+</tr>
+{% endfor %}
+</table>
+{% endif %}
+{% endfor %}
+
+<h2>Not offered here</h2>
+<p class="dim">Three commands are deliberately absent. The terminal still runs them.</p>
+<table>
+{% for name, reason in withheld.items() %}
+<tr><td style="white-space: nowrap"><code>{{ name }}</code></td><td class="dim">{{ reason }}</td></tr>
+{% endfor %}
+</table>
+
+<h2>Recent runs</h2>
+{% if not runs %}
+<p class="dim">Nothing has been run from the app yet.</p>
+{% else %}
+<table>
+<tr><th>Started</th><th>Command</th><th>Exit</th><th>Elapsed</th></tr>
+{% for run in runs %}
+<tr>
+  <td class="mono">{{ run.started }}</td>
+  <td class="mono">{{ run.command }}</td>
+  <td class="{{ 'warn' if run.exit_code else 'dim' }}">{{ run.exit_code }}</td>
+  <td class="dim">{{ run.elapsed }}s</td>
+</tr>
+{% endfor %}
+</table>
+<p class="dim">From <code>generated/runs.jsonl</code>. A terminal has scrollback; this
+   is the app's.</p>
+{% endif %}
+{% endblock %}

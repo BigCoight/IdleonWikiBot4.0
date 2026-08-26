@@ -47,6 +47,13 @@ EXPORTED_ROOT = GENERATED_ROOT / "exported"
 #: other way round, which is why it lives out here rather than inside it.
 CACHE_ROOT = GENERATED_ROOT / "cache"
 
+#: Every command the app has run: command line, exit code, when, how long. A
+#: terminal has scrollback; an app that puts these actions one click away has
+#: nothing unless it keeps a record. Regenerable output in the sense that losing
+#: it costs nothing but the history, which is why it sits here rather than in the
+#: archive.
+RUN_LOG = GENERATED_ROOT / "runs.jsonl"
+
 #: The version archive. The one directory in this repository that cannot be
 #: rebuilt from anything, and the only copy of the game files it holds.
 ARCHIVE_ROOT = REPO_ROOT / "archive"

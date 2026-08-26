@@ -66,6 +66,17 @@ Measured, not estimated. Re-measure before trusting it.
 - `python -m idleonwikibot app` serves the changelog, a rule browser and a data browser
   over the archive, stdlib `http.server` + `jinja2`. Task 07, done 2026-08-26 --
   see `state/findings.md` for what it measured.
+- **The app runs commands too** (Task 20, 2026-08-26). A fourth view: a grouped
+  list, a generated form per command, and a run view that streams. The parser
+  carries **17 top-level commands, 20 runnable leaves and 102 arguments** -- not
+  the 87 the brief estimated -- and every field is walked off
+  `cli.build_parser()`, so a command added to `cli/` appears with no other
+  change. **17 of the 20 are offered**; `archive forget`, `release` and `app` are
+  withheld with their reasons on the page (decision 152). Runs are real
+  subprocesses over chunked transfer encoding, one at a time, with the capture's
+  label typed back before anything touches `archive/`, and every run appended to
+  `generated/runs.jsonl`. Verified end to end in a browser: `changelog 1.19 1.20`
+  streamed 1,054 lines and reported `[exit 0, 1.8s]`.
 - **The whole codebase is one package, `idleonwikibot/`, and the command is
   `python -m idleonwikibot`** -- no install step, because `-m` puts the working
   directory on `sys.path`. `generated/` holds the three regenerable trees;
