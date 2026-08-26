@@ -31,6 +31,14 @@ re-derived. Decision 96.
 Do not judge that flag; measure it. Export the same capture with the old code and
 the new, and compare the keys.
 
+## A note on the command name
+
+Older entries say `python -m cli`. The whole codebase moved into one package
+(decision 102) and the command became `python -m idleonwikibot`; nothing after it
+changed. Those entries are left as they were written, because a release note
+records what was true on the day rather than being a document kept current. The
+release that made the move says so in its own entry.
+
 ---
 
 ## 4.1.1 — 2026-08-26

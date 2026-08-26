@@ -186,11 +186,11 @@ copy, which is the whole thing decision 50 avoided.
 
 This is here rather than in its own task because it touches `index.json` and the
 re-derive path, both of which you are already rewriting. **It also unblocks every
-other task**: step 7 of the dispatch template now ends `python -m cli release`,
+other task**: step 7 of the dispatch template now ends `python -m idleonwikibot release`,
 and until that command exists every worker has to stop and say so. You are the
 bootstrap.
 
-**`python -m cli release`**, run on `main` after a merge:
+**`python -m idleonwikibot release`**, run on `main` after a merge:
 
 1. Read every fragment in `changes/` (format in `changes/README.md`).
 2. Take the highest `bump` across them — `minor` beats `patch`.
@@ -289,7 +289,7 @@ right, and where it will be obvious if it is not.
 - An asset whose packed bytes change but whose picture does not is reported as
   unchanged art, which the packed hash alone cannot do.
 - Every report states whether it compared at-the-time or re-derived artefacts.
-- `python -m cli release` consumes its own fragment and produces 4.1.0, or
+- `python -m idleonwikibot release` consumes its own fragment and produces 4.1.0, or
   whatever the levels come to — assigned by the tool, not typed by hand.
 - `release` refuses a dirty tree and refuses an empty `changes/`.
 - A comparison across differing format versions warns in its header; one within

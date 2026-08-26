@@ -14,9 +14,9 @@ from pathlib import Path
 
 import pytest
 
-from repos.misc.rando_list_repo import RandoListRepo
-from repos.overrides import OVERRIDES_DIR, load, placeholder_names
-from repos.version import Version
+from idleonwikibot.repos.misc.rando_list_repo import RandoListRepo
+from idleonwikibot.repos.overrides import OVERRIDES_DIR, load, placeholder_names
+from idleonwikibot.repos.version import Version
 
 ROWS = [
     ["mushG", "frogG", "beanG"],
@@ -56,7 +56,7 @@ def fake_overrides(
     fake.mkdir()
     (fake / "randolist.toml").write_text(NAMES, encoding="utf-8")
     shutil.copy(OVERRIDES_DIR / "placeholders.toml", fake / "placeholders.toml")
-    monkeypatch.setattr("repos.overrides.OVERRIDES_DIR", fake)
+    monkeypatch.setattr("idleonwikibot.repos.overrides.OVERRIDES_DIR", fake)
     load.cache_clear()
     placeholder_names.cache_clear()
     yield fake

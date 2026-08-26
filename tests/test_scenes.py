@@ -7,7 +7,7 @@ import struct
 
 import pytest
 
-from extract.scenes import (
+from idleonwikibot.extract.scenes import (
     COUNT_AT,
     MAGIC,
     TABLE_START,

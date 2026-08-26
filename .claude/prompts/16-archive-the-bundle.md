@@ -24,7 +24,7 @@ decompressed, the extract-on-demand path with its cache, the re-derive mode
 decision 90 asks for, and enough testing of the mixed archive to be sure the four
 grandfathered captures still compare.
 
-**It is also the bootstrap.** Step 7 of your own prompt ends `python -m cli
+**It is also the bootstrap.** Step 7 of your own prompt ends `python -m idleonwikibot
 release`, and that command does not exist until you write it. You are the first
 task that can complete step 7 rather than stopping at it, and your own fragment is
 the first one `release` will ever consume. Every other task on the board is
@@ -104,7 +104,7 @@ BRIEF: .claude/tasks/16-archive-the-bundle.md
    - git switch main && git merge --no-ff task-16-<short-slug>
      If main moved while you worked, merge it into your branch first and re-run
      step 5 before merging back.
-   - python -m cli release
+   - python -m idleonwikibot release
      Not there yet? Task 16 has not landed. Say so, leave the fragment, stop --
      never assign a number by hand.
    - Never push. Never merge a red branch: leave the work on the branch, say so,

@@ -104,9 +104,9 @@ acceptable. Do not hand-edit them; write the rewrite, run it, and let the tools
 find what it missed.
 
 **The unverified half is where the care goes.** There are **96** references to
-`python -m cli` across 39 files, 17 of them in `.claude/prompts/`. Nothing tests a
+`python -m idleonwikibot` across 39 files, 17 of them in `.claude/prompts/`. Nothing tests a
 document. A stale prompt hands a future worker a command that no longer exists,
-and it will be believed. Grep for `m cli ` and account for every hit -- that count
+and it will be believed. Grep for `m idleonwikibot ` and account for every hit -- that count
 is an acceptance criterion, not a hint.
 
 **Add `idleonwikibot/__main__.py`** so the command is `python -m idleonwikibot
@@ -131,7 +131,7 @@ update`, not `python -m idleonwikibot.cli update`. It is typed daily, forever.
 
 - `ls` at the root returns 12 entries.
 - `python -m idleonwikibot update` and every other subcommand run unchanged.
-- `grep -rn "m cli " --include=*.md --include=*.py .` returns nothing outside a
+- `grep -rn "m idleonwikibot " --include=*.md --include=*.py .` returns nothing outside a
   deliberate historical note.
 - **The archive is untouched**: no capture moved, renamed or rewritten, and
   `archive/blobs/` stays frozen -- decision 98 measured 76 blobs that exist

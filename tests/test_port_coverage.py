@@ -8,8 +8,8 @@ from typing import Any
 
 import pytest
 
-from tools import port
-from tools.port_coverage import TriageError, load_map, verify
+from idleonwikibot.tools import port
+from idleonwikibot.tools.port_coverage import TriageError, load_map, verify
 
 
 def tree(root: Path, repos: dict[str, str], sections: str = "", models: str = "") -> Path:
@@ -214,7 +214,7 @@ def test_the_shipped_port_map_verifies_against_the_real_repositories() -> None:
     # from the map's own keys. What it does check for real is the half that can
     # silently mislead: every rename target exists in 4.0 and declares the
     # section the map claims they share.
-    from repos.registry import all_repositories
+    from idleonwikibot.repos.registry import all_repositories
 
     claim = load_map()
     named = {

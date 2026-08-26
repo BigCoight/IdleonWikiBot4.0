@@ -9,7 +9,7 @@ from pathlib import Path
 import pytest
 from pydantic import Field
 
-from export.ts_export import (
+from idleonwikibot.export.ts_export import (
     UnsupportedType,
     data_source,
     enum_source,
@@ -20,10 +20,10 @@ from export.ts_export import (
     row_models,
     union_name,
 )
-from models.base import Model, column
-from models.types import Count, DisplayText, MaybeNumeric
-from repos.base import Repository
-from repos.version import Version
+from idleonwikibot.models.base import Model, column
+from idleonwikibot.models.types import Count, DisplayText, MaybeNumeric
+from idleonwikibot.repos.base import Repository
+from idleonwikibot.repos.version import Version
 
 
 class Rarity(StrEnum):
@@ -204,7 +204,7 @@ class TestWriteAll:
 
 class TestAgainstRealData:
     def test_the_item_enum_reaches_the_typescript(self) -> None:
-        from repos.item.item_detail_repo import ItemDetailRepo
+        from idleonwikibot.repos.item.item_detail_repo import ItemDetailRepo
 
         source = data_source(ItemDetailRepo.load(Version("1.19")))
         assert "TypeGenEnum.bOre" in source

@@ -1,0 +1,31 @@
+"""Big Fish bonuses."""
+
+from __future__ import annotations
+
+from idleonwikibot.models.world7.big_fish_bonus import BigFishBonus
+from idleonwikibot.repos.base import Repository
+
+#: Which entry of the ragged Spelunky array holds these, and how it is delimited.
+SPELUNKY_ROW = 18
+DELIMITER = ","
+
+
+class BigFishBonusRepo(Repository[BigFishBonus]):
+    sections = ("Spelunky",)
+    category = "Worlds/7"
+
+    def build(self) -> None:
+        section = self.section()
+        if len(section) <= SPELUNKY_ROW:
+            self.version.problem(
+                f"Spelunky has {len(section)} entries; Big Fish bonuses were at "
+                f"{SPELUNKY_ROW}. The array's layout may have changed."
+            )
+            return
+        for index, entry in enumerate(section[SPELUNKY_ROW]):
+            try:
+                bonus = BigFishBonus.from_row(str(entry).split(DELIMITER))
+            except ValueError as error:
+                self.version.problem(f"Spelunky[{SPELUNKY_ROW}][{index}]: {error}")
+                continue
+            self.add(bonus.name, bonus)

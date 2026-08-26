@@ -9,7 +9,7 @@ from __future__ import annotations
 
 import pytest
 
-from models.formula import (
+from idleonwikibot.models.formula import (
     DEFAULT_SAMPLE_LEVELS,
     Bonus,
     UnknownFormula,

@@ -1,0 +1,24 @@
+"""Bribe."""
+
+from __future__ import annotations
+
+from idleonwikibot.models.base import Model, column
+from idleonwikibot.models.types import Count, DisplayText
+
+
+class Bribe(Model):
+    """One row of the game's BribeDescriptions data."""
+
+    name: DisplayText = column(0)
+    desc: DisplayText = column(1)
+    cost: Count = column(2)
+    type: DisplayText = column(3)
+    int_name: DisplayText = column(4)
+    amount: DisplayText = column(5)
+
+    class Meta:
+        width = 6
+        match_on = "name"
+
+    def render(self) -> str:
+        return str(self.name)

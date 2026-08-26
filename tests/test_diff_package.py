@@ -2,11 +2,11 @@
 
 from __future__ import annotations
 
-from diff import CombinedReport, Comparison
-from diff.assets import diff_assets
-from diff.data import diff_keyed
-from diff.logic import diff_rules
-from diff.sections import diff_manifests
+from idleonwikibot.diff import CombinedReport, Comparison
+from idleonwikibot.diff.assets import diff_assets
+from idleonwikibot.diff.data import diff_keyed
+from idleonwikibot.diff.logic import diff_rules
+from idleonwikibot.diff.sections import diff_manifests
 
 
 def _manifest(version: str, names: list[str]) -> dict[str, object]:

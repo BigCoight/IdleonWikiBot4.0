@@ -10,9 +10,9 @@ from pathlib import Path
 
 import pytest
 
-from logic.rules import RuleRecord
-from repos.overrides import OVERRIDES_DIR, load, save_verdicts
-from tools import questions
+from idleonwikibot.logic.rules import RuleRecord
+from idleonwikibot.repos.overrides import OVERRIDES_DIR, load, save_verdicts
+from idleonwikibot.tools import questions
 
 
 @pytest.fixture
@@ -22,8 +22,12 @@ def project(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> Iterator[Path]:
     fake_overrides.mkdir()
     for name in ("section_indexes", "save_containers"):
         shutil.copy(OVERRIDES_DIR / f"{name}.toml", fake_overrides / f"{name}.toml")
-    monkeypatch.setattr("repos.overrides.OVERRIDES_DIR", fake_overrides)
+    monkeypatch.setattr("idleonwikibot.repos.overrides.OVERRIDES_DIR", fake_overrides)
+    # Three roots, not one: `generated/` is a sibling of the documents, not a
+    # child of them, so pointing the tool at a fixture tree has to say both.
     monkeypatch.setattr(questions, "ROOT", tmp_path)
+    monkeypatch.setattr(questions, "SECTIONS", tmp_path / "sections")
+    monkeypatch.setattr(questions, "EXPORTED", tmp_path / "exported")
     load.cache_clear()
     save_verdicts.cache_clear()
     (tmp_path / "docs").mkdir()

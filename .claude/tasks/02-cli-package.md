@@ -51,8 +51,8 @@ are ten commands and they are code.
 
 ## Constraints
 
-- `python -m cli <command>` must keep working exactly as now. The entry point moves
-  from `cli.py` to `cli/__init__.py`; check `python -m cli` still resolves and that
+- `python -m idleonwikibot <command>` must keep working exactly as now. The entry point moves
+  from `cli.py` to `cli/__init__.py`; check `python -m idleonwikibot` still resolves and that
   `cli.py` is deleted rather than left shadowing the package.
 - `--exported-root` is currently declared on some parsers and not others; three
   diff commands needed it added by hand. Put it in `common.py` and apply it
@@ -64,6 +64,6 @@ are ten commands and they are code.
 ## Acceptance
 
 - Every existing command runs with identical output.
-- `python -m cli --help` lists the same commands in the same order.
+- `python -m idleonwikibot --help` lists the same commands in the same order.
 - No module in `cli/` exceeds 120 lines.
 - Tests, ruff, mypy clean.
