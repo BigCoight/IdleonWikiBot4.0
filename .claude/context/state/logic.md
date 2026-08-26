@@ -128,6 +128,15 @@ rewriter split, for the peephole split, and for `guards.py`, which came out of
 
 380 of 1,070 rules changed. 690 came through byte-identical.
 
+**The brief's "no game changes" check, done on one bundle rather than two.**
+Comparing 1.20 against 1.20a would mix the reformat with a real patch, so the
+installed bundle was deciphered with the old code and the new and the two run
+through `diff_rules`: 0 added, 0 removed, 0 functions moved, 380 changed, 690
+unchanged -- and **0 term edits that turn one number into another**. A reformat
+is exactly what it should look like. (The 380 are the decision 52 boundary again:
+notation the canonicaliser can reproduce converges, structural reformatting
+cannot, so captures either side of this report them once.)
+
 | Pattern | Before | After |
 | --- | ---: | ---: |
 | `hasOwnProperty` | 99 sites, 71 rules | **0** |
