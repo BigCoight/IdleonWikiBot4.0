@@ -609,3 +609,42 @@ Decision numbers are global across this directory.
      filled in as the worked example: five across, five down, all 25 cells
      drawn, and the only complaint was that a rat is 2.81 times as wide as it
      is tall.
+
+142. **The strip's two markers are not the same kind of number, and a GIF's
+     fade has to take pixels away.** The maintainer, 2026-08-26, holding out
+     the tool this replaces: "it seems the moving frame has one extra frame it
+     shouldnt... We are also missing the fade out frame."
+
+     Both were true, and both had been wrong since the animations first landed.
+
+     **`movingFrame` is the last frame of the idle; `deathFrame` is the first
+     frame of the death.** `split()` read both as starts, so the walk began one
+     frame early and took a frame belonging to the idle -- on every one of the
+     219 sheets. The asymmetry is the game's own and it is what the earlier tool
+     did: `cropped_images[moving_frame + 1:death_frame]`.
+
+     The cost was worse than one frame. **`movingFrame` is 0 for 89 monsters**,
+     which under the old reading left the idle with no frames at all, and the
+     code papered over that by labelling the walk as the idle -- so those
+     monsters had no walking animation and an idle that was the walk. Fixed,
+     1.20a writes 629 animations rather than 610.
+
+     **A GIF has one bit of transparency.** `save_transparent_gif` keeps a pixel
+     unless its alpha is exactly zero, and `_fade` ramped the alpha linearly, so
+     five of the six fade frames were pixel-identical to the frame before them
+     and the sixth was a hard cut. Measured on `Rat Death.gif`: 693 opaque
+     pixels in every frame of the "fade". The decision note that said this
+     matched the six masks the earlier tool composited was wrong -- compositing
+     masks *removes pixels*, which is the only fade one bit can hold.
+
+     It dissolves now, by **ordered dither**: a threshold repeating every four
+     pixels, so what goes is spread evenly over the sprite rather than eaten
+     from a corner, and is the same every run. No mask files and nothing random.
+     Rat's death now reads 693, 564, 470, 349, 218, 125, 0.
+
+     Worth keeping, because it is the shape of both mistakes: neither could be
+     seen in a count. The export reported six fade frames and wrote six fade
+     frames; they just all looked the same. The walk had the right number of
+     frames; it was the wrong ones. Only somebody who knew what the animation
+     should look like could tell, which is why the tool this replaces was worth
+     reading rather than only its output.

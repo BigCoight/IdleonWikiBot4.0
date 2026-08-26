@@ -360,3 +360,23 @@ none, which is the opposite of what the parse assumes. Nothing else is affected
 on 1.20a: the only other pair is `MotherlodeFISH`/`slimeB` and that sheet is
 blank. Fixing it properly wants either the record read for real or a `frames` on
 the grid entry.
+
+
+### The split and the fade, both wrong since they landed -- 2026-08-26
+
+Decision 142, from the maintainer reading the tool this replaces against it.
+
+| | |
+| --- | --- |
+| `movingFrame` is the **last** frame of the idle, not the first of the walk | the walk began one frame early on all 219 sheets |
+| `movingFrame` is 0 for **89 monsters** | which left the idle empty, and the walk was written out under the idle's name -- so those monsters had no walking animation |
+| a GIF has **one bit** of transparency | so the alpha ramp faded nothing: five of six fade frames identical to the one before, then a hard cut |
+
+Animations written: 610 -> **629**. The fade dissolves now, by ordered dither,
+which is what compositing masks amounted to in the tool this replaces. Rat's
+death reads 693, 564, 470, 349, 218, 125, 0 opaque pixels where it used to read
+693 six times and then 0.
+
+Neither could be seen in a count, which is the thing worth remembering: the
+export reported six fade frames and wrote six, and the walk had the right
+*number* of frames.
