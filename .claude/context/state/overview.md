@@ -21,15 +21,16 @@ Measured, not estimated. Re-measure before trusting it.
 - 997 logic rules rewritten with nothing unhandled, published as markdown pages.
   Task 06 simplified them: 264 still carry engine residue (down from 271
   multi-statement), flagged in place and in `_residue.json`. See below.
-- On 1.20a: **18,311 assets catalogued, 5,035 named (27.5%)** -- 2,119 by item,
-  1,436 by family binding, 1,083 by the Stencyl resource table, 320 by the scene
-  table, 77 by monster. A display name that is the id spelled back, or the
+- On 1.20a: **18,311 assets catalogued, 5,250 named (28.7%)** -- 2,119 by item,
+  1,432 by family binding, 1,083 by the Stencyl resource table, 320 by the scene
+  table, **219 by the sprite sheet's own animation name** (decision 135), 77 by
+  monster. A display name that is the id spelled back, or the
   game's own `DONTFILL`, no longer counts as a name (decision 129), which is
   what let the card families reach `CardRepo`: `CardsA0.png` is the Green
   Mushroom card. (1.19 was 17,936 and 4,898.)
 - Four diffs: `sections-diff`, `data-diff`, `logic-diff`, `assets-diff`.
-- **1,070 tests**, `ruff` and `mypy --strict` clean over **375 files**,
-  confirmed 2026-08-26 with Task 18 landed. 298 of those tests are one parametrised case
+- **1,099 tests**, `ruff` and `mypy --strict` clean over **384 files**,
+  confirmed 2026-08-26 with Task 18 phase 4 landed. 298 of those tests are one parametrised case
   per module, checking every module in the package imports -- `mypy` does not
   execute anything and so cannot see a circular import.
 - The version archive holds six captures. **1.20's `N.js` and `default.pak` are
@@ -48,6 +49,15 @@ Measured, not estimated. Re-measure before trusting it.
   finish unless those reconcile **by file** (decision 127). Task 18,
   2026-08-26. `python -m idleonwikibot release` assigns version numbers from
   `.claude/changes/`. Task 16, done 2026-08-26.
+- `python -m idleonwikibot sprites --version 1.20a --report` cuts the monster
+  sprite sheets into **284 GIFs** -- idle, walking, dying -- into
+  `images/Enemies/Sprites/<world>/` beside the sheets themselves. Which sheet
+  belongs to which monster comes out of `resources.mbs`; the frame grid is the
+  one thing the game does not ship, so it is detected and audited against the
+  envelope of twenty cuts known to be right: **101 of 198 clean and written as
+  284 GIFs, 97 withheld, 21 sheets with no possible grid cut into nothing**. `docs/sprite-grids.md`
+  ranks them and `overrides/sprite_grids.toml` always wins. Pillow is the only
+  dependency this took (decision 134). Task 18 phase 4, 2026-08-26.
 - `python -m idleonwikibot app` serves the changelog, a rule browser and a data browser
   over the archive, stdlib `http.server` + `jinja2`. Task 07, done 2026-08-26 --
   see `state/findings.md` for what it measured.

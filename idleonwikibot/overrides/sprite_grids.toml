@@ -1,0 +1,36 @@
+# How a monster's sprite sheet is divided into frames, where the automatic
+# answer is wrong or where there is none.
+#
+# The sheet's size and its frame count are both shipped by the game, and
+# `sprites/grid.py` works the grid out from them plus the picture itself. That
+# is right for every one of the twenty grids a human had previously worked out
+# by hand, and it resolves 210 of 231 sheets. This file is for the other 21, and
+# for any the detector gets wrong.
+#
+# AN ENTRY ALWAYS WINS. It is not consulted only where detection failed -- the
+# entries worth writing are the ones the automatic answer gets wrong, and a file
+# that could only fill gaps could never correct anything.
+#
+# WHAT AN ENTRY NEEDS
+#
+# `monster` is the registration key -- `w7b8`, not "Sprout Spirit". `columns`
+# and `rows` divide the sheet exactly: `width % columns` and `height % rows`
+# must both be zero, and `columns * rows` must be at least the animation's frame
+# count. All three are checked when the file is read, because a grid that does
+# not divide the sheet produces an animation of a monster sliced down the
+# middle, and that is worse than no animation at all.
+#
+# The evidence is your eyes. Run
+#
+#     python -m idleonwikibot sprites --version <v> --report
+#
+# which lists every unresolved sheet with its size and frame count, and open the
+# sheet. Unlike `asset_families.toml` next to it, there is nothing here the game
+# could confirm -- it does not ship the grid at all, which is the whole reason
+# this file exists.
+#
+# `note` says how you decided. Keep it: the next person to look at a wrong
+# animation needs to know whether the grid was counted or guessed.
+
+# Nothing yet. The 21 sheets the detector cannot resolve are listed by
+# `--report`; none of them has been worked out by hand.

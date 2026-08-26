@@ -42,6 +42,8 @@ from typing import Any
 
 from idleonwikibot import paths
 from idleonwikibot.export.images import Category
+from idleonwikibot.sprites.grouping import NO_WORLD as _NO_WORLD
+from idleonwikibot.sprites.grouping import sprite_folder
 from idleonwikibot.store.blobs import BlobStore
 from idleonwikibot.store.entry import Artefact, VersionEntry
 from idleonwikibot.store.versions import LabelInUse, VersionLabel, VersionTable
@@ -53,6 +55,15 @@ from idleonwikibot.store.versions import LabelInUse, VersionLabel, VersionTable
 #: read long after the code that built it.
 ITEM_CATEGORY = "Item"
 ENEMY_CATEGORY = "Enemies"
+
+#: Where a monster's sprite sheet and the animations cut from it live, under
+#: `Enemies/`. The maintainer, 2026-08-26: *"Enemies/Sprites/World, so
+#: Sprites/Category"*.
+SPRITES = "Sprites"
+
+#: Re-exported so callers that already import this module for `SPRITES` get the
+#: matching leftover folder from the one place that defines it.
+NO_WORLD = _NO_WORLD
 
 ARCHIVE_ROOT = paths.ARCHIVE_ROOT
 
@@ -146,6 +157,9 @@ class ArchivedVersion:
           a picture of an item, filed under that item's own ``Type``;
         * the filename is a **monster's** registration key -- 150 -- so it is a
           picture of an enemy;
+        * the filename is a **sprite sheet** whose animation is a monster's, so
+          it goes to ``Enemies/Sprites/<world>/`` beside the animations cut from
+          it;
         * the family carries a **confirmed binding** in `asset_families.toml`, so
           it is a picture of whatever that repository holds.
 
@@ -179,6 +193,8 @@ class ArchivedVersion:
             return {}
         monsters = set(data.get("Enemies/MonsterRepo", {}))
         items = data.get("Item/ItemDetailRepo", {})
+        worlds = _worlds(data)
+        keys = _monster_keys(data)
         bindings = asset_families()
         bound = {
             prefix: _category_of(binding.repo, by_name)
@@ -195,6 +211,12 @@ class ArchivedVersion:
                 )
             elif row.get("name") in monsters:
                 categories[key] = Category(ENEMY_CATEGORY)
+            elif row.get("namedBy") == "Sprite":
+                display = str(row.get("displayName") or "")
+                folder = sprite_folder(
+                    keys.get(display, ""), worlds.get(display, "")
+                )
+                categories[key] = Category(ENEMY_CATEGORY, f"{SPRITES}/{folder}")
             elif (category := bound.get(row.get("family") or "")) is not None:
                 family = str(row.get("family") or "")
                 within = _row_category(data, category, bindings[family], row)
@@ -564,6 +586,46 @@ def _write_once(path: Path, produce: Callable[[], bytes]) -> bool:
     path.parent.mkdir(parents=True, exist_ok=True)
     path.write_bytes(produce())
     return True
+
+
+def _monster_keys(data: dict[str, Any]) -> dict[str, str]:
+    """Monster display name -> registration key, from the archived export.
+
+    A sprite sheet's row carries the name and not the key, and the key is what
+    `sprite_groups` is written against -- `Pet0` rather than `Squirrel`, because
+    a registration key is stable across the renames a display name goes through.
+    """
+    rows = data.get("Enemies/MonsterRepo", {})
+    if not isinstance(rows, dict):
+        return {}
+    return {
+        row["name"]: str(key)
+        for key, row in rows.items()
+        if isinstance(row, dict) and row.get("name")
+    }
+
+
+def _worlds(data: dict[str, Any]) -> dict[str, str]:
+    """Monster display name -> the world the map table places it in.
+
+    Keyed by display name rather than by registration key, because a sprite
+    sheet's row carries the name and not the key -- both sides come out of
+    `MonsterRepo.render()`, so they are the same string by construction.
+    Checked on 1.20a: 115 display names, none of them in two worlds.
+
+    Covers **112 of 223** sprite sheets. The rest are bosses, pets, crystals and
+    spawned-only enemies, which appear in no map table -- so they have no world
+    in the data, and inventing one from the shape of their ids would be decision
+    22 in a new place.
+    """
+    rows = data.get("Enemies/MapDataRepo", {})
+    if not isinstance(rows, dict):
+        return {}
+    return {
+        row["displayName"]: row["world"]
+        for row in rows.values()
+        if isinstance(row, dict) and row.get("displayName") and row.get("world")
+    }
 
 
 def _item_type(items: Any, internal_name: str) -> str:

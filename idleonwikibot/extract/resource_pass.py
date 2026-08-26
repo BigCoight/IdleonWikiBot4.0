@@ -71,6 +71,18 @@ def resource_pass(
             "kind": int(resource.kind),
             "name": resource.name,
             **({"spriteId": resource.sprite_id} if resource.sprite_id is not None else {}),
+            # Written only where there are any, so 676 of 691 rows are unchanged
+            # and a diff of this section still reads as a list of names.
+            **(
+                {
+                    "animations": [
+                        {"name": animation.name, "durations": list(animation.durations)}
+                        for animation in resource.animations
+                    ]
+                }
+                if resource.animations
+                else {}
+            ),
         }
         for resource in resources
     ]

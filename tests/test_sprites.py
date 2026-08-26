@@ -1,0 +1,249 @@
+"""Cutting sprite sheets into animations.
+
+The subject here is the grid: it is the one thing about a sprite sheet the game
+does not ship, so it is the one thing that can be wrong.
+"""
+
+from __future__ import annotations
+
+import io
+from pathlib import Path
+
+import pytest
+from PIL import Image
+
+from idleonwikibot.repos import overrides
+from idleonwikibot.sprites import animate
+from idleonwikibot.sprites.audit import Verdict, audit, choose
+from idleonwikibot.sprites.grid import Grid, candidates
+
+
+def sheet(columns: int, rows: int, frames: int, cell: tuple[int, int] = (10, 12)) -> Image.Image:
+    """A sheet with the first `frames` cells drawn in and the rest transparent.
+
+    Each frame is a filled rectangle inset by two pixels, so the frames have a
+    bounding box smaller than the cell -- which is what the crop has to cope
+    with and what a per-frame crop would make jitter.
+    """
+    width, height = cell[0] * columns, cell[1] * rows
+    image = Image.new("RGBA", (width, height), (0, 0, 0, 0))
+    for index in range(frames):
+        row, column = divmod(index, columns)
+        left, top = column * cell[0] + 2, row * cell[1] + 2
+        for x in range(left, left + cell[0] - 4):
+            for y in range(top, top + cell[1] - 4):
+                image.putpixel((x, y), (200, 30, 30, 255))
+    return image
+
+
+class TestTheGrid:
+    def test_a_full_grid_is_found(self) -> None:
+        assert choose(sheet(4, 4, 16), 16) == Grid(4, 4)
+
+    def test_padding_past_the_last_frame_is_what_refuses_a_wrong_grid(self) -> None:
+        # 22 frames in a 5x5 grid leaves cells 22, 23 and 24 empty, which is
+        # what a right answer looks like. A 25x1 grid divides the same sheet and
+        # holds the same 22 frames -- but its cells 22..24 fall inside the drawn
+        # area, so its "padding" is not empty and it is refused.
+        #
+        # This is the constraint that makes detection reliable rather than a
+        # coin toss, and it only exists because the game ships the frame count.
+        image = sheet(5, 5, 22)
+        assert Grid(5, 5) in candidates(image, 22)
+        assert Grid(25, 1) not in candidates(image, 22)
+        assert choose(image, 22) == Grid(5, 5)
+
+    def test_a_sheet_no_grid_fits_yields_nothing(self) -> None:
+        # 21 named frames on a sheet that cannot hold them in any even grid.
+        # Nothing is the right answer: half a monster in every frame looks like
+        # a bug in the game rather than a bug here.
+        assert choose(sheet(2, 2, 4), 21) is None
+        assert candidates(sheet(2, 2, 4), 21) == []
+
+    def test_the_monsters_own_height_only_breaks_a_tie(self) -> None:
+        # `HeightOfMonster` gives the right frame height for 140 of 223 sheets
+        # and fails quietly on the rest, so it sits below the pixel evidence.
+        # Here it agrees with a grid the pixels had already settled on.
+        image = sheet(4, 4, 16, cell=(10, 12))
+        assert choose(image, 16, height_of_monster=12) == Grid(4, 4)
+        # ...and a wrong height does not drag the answer away from the pixels.
+        assert choose(image, 16, height_of_monster=999) == Grid(4, 4)
+
+
+class TestTheOverrideFile:
+    def test_it_parses(self) -> None:
+        # It ships empty, and an empty file that fails to parse would only be
+        # noticed by whoever first writes an entry into it.
+        overrides.sprite_grids.cache_clear()
+        assert overrides.sprite_grids() == {}
+        overrides.sprite_grids.cache_clear()
+
+    def test_a_grid_of_zero_is_refused(self, tmp_path: Path) -> None:
+        # A missing number reads as 0 in TOML's absence, and a grid of zero
+        # columns divides by zero rather than saying what is wrong.
+        overrides.sprite_grids.cache_clear()
+        overrides.load.cache_clear()
+        (tmp_path / "sprite_grids.toml").write_text(
+            '[[grid]]\nmonster = "w7a3"\ncolumns = 0\nrows = 6\n', encoding="utf-8"
+        )
+        original = overrides.OVERRIDES_DIR
+        overrides.OVERRIDES_DIR = tmp_path
+        try:
+            with pytest.raises(ValueError, match="not a grid"):
+                overrides.sprite_grids()
+        finally:
+            overrides.OVERRIDES_DIR = original
+            overrides.sprite_grids.cache_clear()
+            overrides.load.cache_clear()
+
+
+class TestSplittingTheStrip:
+    def test_the_games_markers_divide_the_strip(self) -> None:
+        frames = [Image.new("RGBA", (4, 4)) for _ in range(16)]
+        parts = animate.split(frames, moving_frame=4, death_frame=12)
+        assert [len(part) for part in parts.values()] == [4, 8, 4]
+        assert set(parts) == {animate.IDLE, animate.WALKING, animate.DEATH}
+
+    def test_a_monster_that_never_stands_still_has_no_idle(self) -> None:
+        # `MovingFrame` is 0 for four monsters in five. Writing an empty `Idle`
+        # for them, or writing the walk twice under two names, would both be
+        # worse than saying the animation is the walk.
+        frames = [Image.new("RGBA", (4, 4)) for _ in range(12)]
+        parts = animate.split(frames, moving_frame=0, death_frame=8)
+        assert animate.WALKING not in parts
+        assert len(parts[animate.IDLE]) == 8
+        assert len(parts[animate.DEATH]) == 4
+
+    def test_a_marker_past_the_end_clamps_rather_than_raising(self) -> None:
+        # The resource table and MonsterDefinitions are two different files, so
+        # a patch can move one before the other. Clamping loses the tail of an
+        # animation; raising would lose the monster.
+        frames = [Image.new("RGBA", (4, 4)) for _ in range(6)]
+        parts = animate.split(frames, moving_frame=2, death_frame=99)
+        assert len(parts[animate.IDLE]) == 2
+        assert len(parts[animate.WALKING]) == 4
+        assert animate.DEATH not in parts
+
+
+class TestWritingTheGifs:
+    def test_every_frame_of_one_animation_shares_a_crop_box(self) -> None:
+        # A per-frame crop makes the monster jump around inside the GIF,
+        # because the tight bounding box moves with the animation.
+        wide = Image.new("RGBA", (20, 20), (0, 0, 0, 0))
+        for x in range(2, 18):
+            wide.putpixel((x, 10), (255, 0, 0, 255))
+        narrow = Image.new("RGBA", (20, 20), (0, 0, 0, 0))
+        narrow.putpixel((10, 10), (255, 0, 0, 255))
+        cropped = animate._framed([wide, narrow])
+        assert cropped[0].size == cropped[1].size
+
+    def test_three_gifs_are_written_and_they_open(self, tmp_path: Path) -> None:
+        image = sheet(4, 4, 16)
+        frames = animate.cut(image, Grid(4, 4), 16)
+        parts = animate.split(frames, moving_frame=4, death_frame=12)
+        written = animate.write(parts, tmp_path, "Green Mushroom")
+        assert len(written.written) == 3
+        for target in written.written:
+            with Image.open(target) as opened:
+                assert opened.format == "GIF"
+                assert opened.n_frames > 1  # type: ignore[attr-defined]
+
+    def test_a_transparent_frame_stays_transparent(self, tmp_path: Path) -> None:
+        # Pillow writes black where transparency was unless the palette is
+        # remapped -- python-pillow/Pillow#4640 -- which is the whole reason
+        # `transparent_gif` is vendored. Every monster would be on a black
+        # rectangle without it.
+        image = sheet(2, 2, 4)
+        parts = animate.split(animate.cut(image, Grid(2, 2), 4), 0, 2)
+        written = animate.write(parts, tmp_path, "Test")
+        with Image.open(written.written[0]) as opened:
+            assert opened.info.get("transparency") == 0
+
+    def test_the_death_animation_fades_out(self, tmp_path: Path) -> None:
+        # Without the fade a death GIF ends on the corpse and loops straight
+        # back to it, which reads as a stutter rather than as dying.
+        image = sheet(2, 2, 4)
+        parts = animate.split(animate.cut(image, Grid(2, 2), 4), 0, 2)
+        written = animate.write(parts, tmp_path, "Test")
+        death = next(p for p in written.written if p.name.endswith("Death.gif"))
+        with Image.open(death) as opened:
+            assert opened.n_frames == 2 + animate.FADE_FRAMES  # type: ignore[attr-defined]
+
+
+def test_a_gif_written_from_a_real_sheet_is_smaller_than_the_sheet(
+    tmp_path: Path,
+) -> None:
+    # The crop is the point: a 200x200 sheet of 16 frames should give a GIF the
+    # size of one frame, not of the sheet.
+    image = sheet(4, 4, 16, cell=(50, 50))
+    frames = animate.cut(image, Grid(4, 4), 16)
+    parts = animate.split(frames, 4, 12)
+    written = animate.write(parts, tmp_path, "Big")
+    with Image.open(written.written[0]) as opened:
+        assert opened.size[0] < image.size[0]
+        assert opened.size[1] < image.size[1]
+
+
+def test_a_sheet_read_from_bytes_round_trips() -> None:
+    # The export reads pictures out of a pak as bytes, not off disk.
+    buffer = io.BytesIO()
+    sheet(3, 2, 6).save(buffer, format="PNG")
+    reopened = Image.open(io.BytesIO(buffer.getvalue())).convert("RGBA")
+    assert choose(reopened, 6) == Grid(3, 2)
+
+
+class TestTheAudit:
+    def test_a_clean_cut_is_called_clean(self) -> None:
+        # Frames inset inside their cells, all the same size, none empty: the
+        # shape every one of the twenty known-correct cuts has.
+        image = sheet(4, 4, 16)
+        found = audit(image, Grid(4, 4), 16)
+        assert found.verdict is Verdict.Clean
+        assert found.reasons == ()
+        assert found.distance == 0
+
+    def test_art_running_off_the_sides_is_caught(self) -> None:
+        # What a grid one column out looks like: every frame's art cut at the
+        # cell wall. This is the measure that catches a wrong grid, and it is
+        # why the bottom edge is excluded -- a monster stands on its cell floor.
+        image = Image.new("RGBA", (40, 40), (200, 0, 0, 255))
+        found = audit(image, Grid(4, 4), 16)
+        assert found.verdict is Verdict.Suspect
+        assert any("runs off" in reason for reason in found.reasons)
+
+    def test_a_frame_shaped_like_a_sliver_is_caught(self) -> None:
+        # A 5-pixel-wide cell is not a monster. Grids like this were being
+        # chosen before the shape of a frame was part of the evidence.
+        image = sheet(20, 1, 20, cell=(5, 60))
+        found = audit(image, Grid(20, 1), 20)
+        assert found.verdict is Verdict.Suspect
+        assert any("as wide as it is tall" in reason for reason in found.reasons)
+
+    def test_an_empty_frame_is_caught(self) -> None:
+        # The game says the animation has this many frames. One of them being
+        # blank means the grid is putting the art somewhere else.
+        image = sheet(4, 4, 12)
+        found = audit(image, Grid(4, 4), 16)
+        assert found.verdict is Verdict.Suspect
+        assert any("empty" in reason for reason in found.reasons)
+
+    def test_the_bottom_edge_alone_is_not_suspicious(self) -> None:
+        # Every monster stands on the floor of its cell. Counting the bottom
+        # would call all twenty known-correct cuts suspect.
+        image = Image.new("RGBA", (40, 40), (0, 0, 0, 0))
+        for index in range(16):
+            row, column = divmod(index, 4)
+            for x in range(column * 10 + 2, column * 10 + 8):
+                for y in range(row * 10 + 3, row * 10 + 10):
+                    image.putpixel((x, y), (200, 0, 0, 255))
+        assert audit(image, Grid(4, 4), 16).verdict is Verdict.Clean
+
+    def test_the_chosen_grid_is_the_one_that_audits_best(self) -> None:
+        # Selection and checking share one envelope on purpose. Two sets of
+        # thresholds would drift apart, and the pair that disagreed would be
+        # the one nobody noticed.
+        image = sheet(5, 5, 22)
+        chosen = choose(image, 22)
+        assert chosen is not None
+        best = min(candidates(image, 22), key=lambda g: audit(image, g, 22).distance)
+        assert chosen == best
