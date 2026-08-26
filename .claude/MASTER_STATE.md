@@ -9,12 +9,12 @@ IdleonWikiBot 4.0 extracts Legends of Idleon's game data from the shipped
 JavaScript bundle and publishes it to idleon.info and a wiki. It is a complete
 rewrite of 3.0 — same data, new architecture, AST-based rather than regex-based.
 
-**Build state: working and clean.** Re-measured 2026-08-26 after Task 09's item
-batch: **68 repositories**, **308 sections** (`_scenes` joined `_assets` and
+**Build state: working and clean.** Re-measured 2026-08-26 after Task 09's enemy
+group: **78 repositories**, **308 sections** (`_scenes` joined `_assets` and
 `_resources`), 17,936 catalogued assets of which **4,898 are named (27.3%)**, 997
 deciphered logic rules (264 still carry engine residue after Task 06's simplify
-pass, flagged and counted), **872 tests**, `ruff` and `mypy --strict` clean over
-**336 files**. **19 recorded problems** -- 14 genuine duplicate names in the
+pass, flagged and counted), **928 tests**, `ruff` and `mypy --strict` clean over
+**359 files**. **20 recorded problems** -- 15 genuine duplicate names in the
 game's own data, and 5 lines counting the 41 items whose `typeGen` no model
 claims (decision 79). **Six** versions are captured in the archive -- 1.20 was taken
 2026-08-26 (`25daf0ee63c5`, Steam 24933264). Task 16 landed the same day:
@@ -62,7 +62,7 @@ lines. This codebase does not need a sweeping restructure. Four specific places 
 | 06 | [Simplify the logic output](tasks/done/06-logic-simplification.md) | [dispatch](prompts/done/06-logic-simplification.md) | **Opus** | L | ✅ **done** | `logic/rewrite.py`, `logic/simplify.py` (new), `logic/residue.py` (new), `logic/diff.py`, `logic/report.py`, `logic/markdown.py`, `cli.py` |
 | 07 | [The local app](tasks/done/07-local-app.md) | [dispatch](prompts/done/07-local-app.md) | Sonnet | L | ✅ **done** | `app/` (new), `templates/app/` (new), `cli.py`, `store/archive.py`, `diff/assets.py`, `logic/rules.py`, `logic/markdown.py`, `diff/logic.py`, `store/report.py`, `pyproject.toml` |
 | 08 | [Split `cli.py`, collapse the root, clean the codebase](tasks/done/08-codebase-cleanup.md) | [dispatch](prompts/done/08-codebase-cleanup.md) | **Opus** | L | ✅ **done** 2026-08-26 (absorbed 02) | `idleonwikibot/` (everything moved), `cli/` (new, 12 modules), `paths.py` (new), `tools/asset_family_report.py` (new), five doubled-up model/repo files split, `tests/test_cli.py` `test_paths.py` `test_imports.py` `test_asset_families.py` (new) |
-| 09 | [Close the port gap from 3.0](tasks/09-port-gap.md) | [dispatch](prompts/09-port-gap.md) | **Opus** | L | triage ✅ **done**; item batch ✅ **done** (65/160, 41%); enemy group **ready** | `tools/port.py`, `tools/port_coverage.py`, `overrides/port_map.toml`, `overrides/item_tables.toml`, `docs/still-to-port.md`, `repos/item/`, `models/item/`, `export/ts_export.py` |
+| 09 | [Close the port gap from 3.0](tasks/09-port-gap.md) | [dispatch](prompts/09-port-gap.md) | **Opus** | L | triage ✅ **done**; item batch ✅ **done**; enemy group ✅ **done** (75/160, 47%); NPC group **ready** | `tools/port.py`, `tools/port_coverage.py`, `overrides/port_map.toml`, `overrides/item_tables.toml`, `overrides/enemy_tables.toml`, `overrides/drop_inserts.toml`, `docs/still-to-port.md`, `repos/enemy/`, `repos/misc/`, `models/enemy/`, `models/misc/` |
 | 10 | [The identification backlog](tasks/10-identification-backlog.md) | [dispatch](prompts/10-identification-backlog.md) | **Opus** | L | **round 1 done, loop open** | `extract/scenes.py` (new), `extract/pak.py`, `extract/runner.py`, `repos/misc/asset_repo.py`, `tools/asset_families.py`, `docs/` |
 | 11 | [Logic quality: expressions, names, honest diffs](tasks/11-expression-simplify.md) | [dispatch](prompts/11-expression-simplify.md) | **Opus** | L | ✅ **done** 2026-08-26 (12 and 17 folded in; phase 0 split added mid-task) | `logic/rewrite*.py` (5 modules), `logic/blocks.py`, `logic/shorthand.py` (new), `logic/simplify.py`, `logic/residue.py`, `diff/logic.py`, `cli/logic.py`, `logic/markdown.py`, `tools/logic_inputs.py` (new), `overrides/logic_inputs.toml` (new), `overrides/save_containers.toml`, `docs/logic-inputs.md` (new) |
 | 13 | [Back-fill the 93 historical bundles](tasks/done/13-historical-backfill.md) | [dispatch](prompts/done/13-historical-backfill.md) | ~~Opus~~ | ~~L~~ | ❌ **cancelled** (decision 71) | `store/`, `archive/`; reads `codefiles/` |
@@ -159,11 +159,11 @@ never be cheaper, but it is hours of pipeline, ~650 MB of working tree, no asset
 for any of them, and many will fail to build against today's models. Decision 37
 makes it a separate task rather than a clause in this one.
 
-### The port gap is measured now: 41% ported
+### The port gap is measured now: 47% ported
 
-Task 09's triage is **done**, and so is its first porting batch -- the six item
-leaves plus `SpecificItemRepo`, landed 2026-08-26. The numbers this section
-carried until 2026-08-25 were measured against the wrong tree and are replaced.
+Task 09's triage is **done**, and so are its first two porting batches -- the six
+item leaves plus `SpecificItemRepo` on 2026-08-26, then decision 58's enemy group
+the same day.
 
 **There are two 3.0 trees on disk.** `Desktop/IdleonWork/IdleonWikiBot3.0` is the maintainer's
 own, 120 repositories, stopped at the 2.28 era.
@@ -172,21 +172,35 @@ superset** -- `set(own) - set(fork)` is empty. `docs/still-to-port.md` was alway
 generated from the fork; the earlier gap analysis used the maintainer's tree. Decision 53 makes
 the fork the source and the denominator.
 
-| | 2026-08-25 | 2026-08-26 |
-| --- | ---: | ---: |
-| Fork repositories | 165 | 165 |
-| 4.0 repository classes | 61 | **68** |
-| Ported under the same name | 54 | **61** |
-| Renamed, evidenced by a shared section | 4 | 4 |
-| Dropped under decision 3 | 5 | 5 |
-| **Outstanding** | 102 | **95** |
-| **Coverage** | 58 of 160 -- 36% | **65 of 160 -- 41%** |
-| New in 4.0, no source counterpart | 3 | 3 |
+| | 2026-08-25 | item batch | enemy group |
+| --- | ---: | ---: | ---: |
+| Fork repositories | 165 | 165 | 165 |
+| 4.0 repository classes | 61 | 68 | **78** |
+| Ported under the same name | 54 | 61 | **70** |
+| Renamed, evidenced by a shared section | 4 | 4 | **5** |
+| Dropped under decision 3 | 5 | 5 | 5 |
+| **Outstanding** | 102 | 95 | **85** |
+| **Coverage** | 58 of 160 -- 36% | 65 of 160 -- 41% | **75 of 160 -- 47%** |
+| New in 4.0, no source counterpart | 3 | 3 | 3 |
 
-**`ItemRepo` is about 30 repositories away, not the ten the brief claimed.**
-`SourceRepo` brings 16 dependencies of its own and `DetDropsRepo` brings the
-whole enemy group, so decision 78 defers it and decision 58's enemy group is the
-next batch.
+**`ItemRepo` is 14 repositories away, from 19.** Measured through its whole
+dependency closure, which is 38 repositories including itself; five of the ten
+just ported are in it. The NPC group -- `NpcRepo`, `NpcHeadRepo`, `NpcNoteRepo`,
+`QuestNameRepo` -- is now the thing in the way, along with `SourceRepo`,
+`AnvilRepo`, `VendorRepo`, `GemShopRepo`, `PostOfficeRepo`, `TaskUnlocksRepo`,
+`CustomSourceRepo`, `ItemSetRepo` and `SlabItemSortRepo`. That is the next batch.
+
+**The enemy group was verified row by row against 3.0's own 1.19-era export.**
+Four of the ten are identical -- `DropTableRepo` over 49 keys, `SubTableRepo`
+over 44, `DungeonEnemyRepo` over 49, `MapPortalsRepo` over 327 -- and every
+difference in the other six is a placeholder key 4.0 deliberately does not key
+(decision 9), a recorded decision, or a 3.0 defect. The full table is in
+`state/port.md`.
+
+Three things it found and fixed: the game splices **26 drops** into its tables
+after load and 3.0 carried 22 of them, four attached to the wrong monster;
+3.0 discarded **19 of 122 boss attack damage values** to name collisions; and six
+monsters were published linking to `Blank`, a monster that does not exist.
 
 **Why the tracker missed them.** `docs/still-to-port.md` recorded what the
 auto-generator *tried and could not prove*, not what is missing. Measured by
