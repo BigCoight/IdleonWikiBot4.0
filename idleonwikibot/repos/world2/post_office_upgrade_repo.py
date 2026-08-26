@@ -2,10 +2,8 @@
 
 from __future__ import annotations
 
-from idleonwikibot.models.world2.post_office_upgrade import (
-    PostOfficeBox,
-    PostOfficeUpgrade,
-)
+from idleonwikibot.models.world2.post_office_box import PostOfficeBox
+from idleonwikibot.models.world2.post_office_upgrade import PostOfficeUpgrade
 from idleonwikibot.repos.base import Repository
 
 UPGRADES = 3

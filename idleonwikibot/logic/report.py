@@ -122,6 +122,12 @@ class Decipherer:
         )
 
     def keys(self, function: str) -> list[Branch]:
+        """Every named branch of one logic function, matched case-insensitively.
+
+        Raises:
+            KeyError: If no function has that name, listing eight that do. A
+                typed function name is the most likely thing to be wrong here.
+        """
         for name, found in self.functions.items():
             if name.lower() == function.lower():
                 return found

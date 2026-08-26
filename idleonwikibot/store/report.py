@@ -107,6 +107,12 @@ class Changelog:
         )
 
     def provenance(self) -> list[str]:
+        """One line per side saying what is being compared, and how it was made.
+
+        Printed above every changelog, because two captures are only comparable
+        if they were produced the same way. The format version and the re-derived
+        marker are what say whether they were.
+        """
         rows = []
         for version in (self.old, self.new):
             entry = version.entry

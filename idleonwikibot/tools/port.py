@@ -97,12 +97,22 @@ class Spec:
     area: str
     category: str
     section: str
+    #: Field name and the type the fork declared for it, in declaration order.
     fields: list[tuple[str, str]]
+    #: Which column of the row each field reads.
     columns: dict[str, int]
+    #: Columns per row, which the generated model asserts on every row it builds.
     width: int
+    #: The column the rows are keyed by, or ``None`` when they are keyed by
+    #: position -- which is not a fallback but a statement that the game indexes
+    #: into this table.
     key_col: int | None
+    #: How to build a key when there is no key column, with ``{n}`` for the index.
     key_template: str | None
     entries: int
+    #: Fields that hold a short category label rather than prose, and so take
+    #: ``TitleText``. ``DisplayText`` is the default because capitalising prose
+    #: damages it -- ``RIP Tide`` became ``Rip Tide`` on 34 monster names.
     titled: set[str] = field(default_factory=set)
 
 
@@ -195,6 +205,13 @@ def candidates(source: Path) -> list[Candidate]:
 
 
 def model_fields(model: str) -> list[tuple[str, str]] | None:
+    """The fields the fork declares for one model, in declaration order.
+
+    Looked up by filename first and by class declaration second, because the fork
+    does not always name the file after the class it holds. ``None`` means the
+    model was not found at all, which is a different answer from "found, and it
+    has no fields" -- and only the second is safe to generate from.
+    """
     paths = list((FORK / "definitions").rglob(f"{model}.py"))
     if not paths:
         paths = [
@@ -455,86 +472,143 @@ def main() -> None:
 
 
 def emit(spec: Spec) -> None:
-    area, concept = spec.area, spec.concept
-    module, fields, columns = snake(concept), spec.fields, spec.columns
+    """Write one repository's model and repository files, or print nothing.
 
-    def kind(field_name: str, declared: str) -> str:
-        base = TYPES.get(declared) or OPTIONAL[declared]
-        return "TitleText" if field_name in spec.titled and base == "DisplayText" else base
+    Split into four because it was four jobs: deciding what the generated fields
+    are called and typed, rendering the model, rendering the repository, and
+    putting them on disk. The naming decisions are shared by both files and were
+    being made in the middle of building the first one.
+    """
+    names = _Names(spec)
+    if DRY_RUN:
+        return
+    _write(spec, "models", names.module, "", _model_source(spec, names))
+    _write(spec, "repos", names.module, "_repo", _repo_source(spec, names))
 
-    used = sorted({kind(f, t) for f, t in fields})
-    key_field = None
-    if spec.key_col is not None:
-        key_field = next(
-            (snake(f) for f, _ in fields if columns[f] == spec.key_col), None
+
+class _Names:
+    """What the generated files call things, decided once for both of them."""
+
+    def __init__(self, spec: Spec) -> None:
+        self.spec = spec
+        #: The module stem both files take their name from.
+        self.module = snake(spec.concept)
+        #: A field can be named `column` (SpelunkingUpgrade has one), which would
+        #: shadow the helper. Import it under another name in that case.
+        self.helper = (
+            "at" if any(snake(f) == "column" for f, _ in spec.fields) else "column"
         )
+        #: The field the rows are keyed by, if the section has one.
+        self.key_field: str | None = None
+        if spec.key_col is not None:
+            self.key_field = next(
+                (snake(f) for f, _ in spec.fields if spec.columns[f] == spec.key_col),
+                None,
+            )
 
-    # A field can be named `column` (SpelunkingUpgrade has one), which would
-    # shadow the helper. Import it under another name in that case.
-    helper = "at" if any(snake(f) == "column" for f, _ in fields) else "column"
-    import_line = (
-        "from models.base import Model, column"
-        if helper == "column"
-        else "from models.base import Model, column as at"
-    )
+    def kind(self, field_name: str, declared: str) -> str:
+        """The model type one field is given, before any optional wrapper."""
+        base = TYPES.get(declared) or OPTIONAL[declared]
+        titled = field_name in self.spec.titled and base == "DisplayText"
+        return "TitleText" if titled else base
 
-    model_lines = [
-        f'"""{concept}."""', "", "from __future__ import annotations", "",
+    @property
+    def used(self) -> list[str]:
+        """Every type the model file has to import, in import order."""
+        return sorted({self.kind(f, t) for f, t in self.spec.fields})
+
+
+def _model_source(spec: Spec, names: _Names) -> list[str]:
+    """The generated model file, as lines."""
+    import_line = "from idleonwikibot.models.base import Model, column"
+    if names.helper != "column":
+        import_line += " as at"
+
+    lines = [
+        f'"""{spec.concept}."""',
+        "",
+        "from __future__ import annotations",
+        "",
         import_line,
-        f"from models.types import {', '.join(used)}", "", "",
+        f"from idleonwikibot.models.types import {', '.join(names.used)}",
+        "",
+        "",
         f"class {spec.model}(Model):",
-        f'    """One row of the game\'s {spec.section} data."""', "",
+        f'    """One row of the game\'s {spec.section} data."""',
+        "",
     ]
-    for fname, ftype in fields:
-        at = columns[fname]
+    for fname, ftype in spec.fields:
+        at = spec.columns[fname]
         if ftype in OPTIONAL:
-            model_lines.append(
+            lines.append(
                 f"    {snake(fname)}: {OPTIONAL[ftype]} | None = "
-                f"{helper}({at}, default=None)"
+                f"{names.helper}({at}, default=None)"
             )
         else:
-            model_lines.append(f"    {snake(fname)}: {kind(fname, ftype)} = {helper}({at})")
-    model_lines += ["", "    class Meta:", f"        width = {spec.width}"]
-    if key_field:
-        model_lines.append(f'        match_on = "{key_field}"')
-        model_lines += ["", "    def render(self) -> str:", f"        return str(self.{key_field})"]
-    model_lines.append("")
+            lines.append(
+                f"    {snake(fname)}: {names.kind(fname, ftype)} = "
+                f"{names.helper}({at})"
+            )
+    lines += ["", "    class Meta:", f"        width = {spec.width}"]
+    if names.key_field:
+        lines.append(f'        match_on = "{names.key_field}"')
+        lines += [
+            "",
+            "    def render(self) -> str:",
+            f"        return str(self.{names.key_field})",
+        ]
+    lines.append("")
+    return lines
 
-    if key_field:
-        add = f"            self.add(str(row.{key_field}), row)"
+
+def _repo_source(spec: Spec, names: _Names) -> list[str]:
+    """The generated repository file, as lines."""
+    if names.key_field:
+        add = f"            self.add(str(row.{names.key_field}), row)"
     else:
         template = (spec.key_template or "").replace("{n}", "{index}")
         add = f'            self.add(f"{template}", row)'
 
-    repo_lines = [
-        f'"""{concept}."""', "", "from __future__ import annotations", "",
-        f"from models.{area.replace('/', '.')}.{module} import {spec.model}",
-        "from repos.base import Repository", "", "",
+    area = spec.area.replace("/", ".")
+    problem = f'self.version.problem(f"{spec.section} row {{index}}: {{error}}")'
+    return [
+        f'"""{spec.concept}."""',
+        "",
+        "from __future__ import annotations",
+        "",
+        f"from idleonwikibot.models.{area}.{names.module} import {spec.model}",
+        "from idleonwikibot.repos.base import Repository",
+        "",
+        "",
         f"class {spec.repo}(Repository[{spec.model}]):",
         f'    sections = ("{spec.section}",)',
-        f'    category = "{spec.category}"', "",
+        f'    category = "{spec.category}"',
+        "",
         "    def build(self) -> None:",
         "        for index, raw in enumerate(self.section()):",
         "            try:",
         f"                row = {spec.model}.from_row(raw)",
         "            except ValueError as error:",
-        f'                self.version.problem(f"{spec.section} row {{index}}: {{error}}")',
+        f"                {problem}",
         "                continue",
-        add, "",
+        add,
+        "",
     ]
 
-    if DRY_RUN:
-        return
-    for root, lines, suffix in (
-        ("models", model_lines, ""),
-        ("repos", repo_lines, "_repo"),
-    ):
-        path = NEW / root / area / f"{module}{suffix}.py"
-        path.parent.mkdir(parents=True, exist_ok=True)
-        for parent in list(path.parents)[: len(area.split("/")) + 1]:
-            if parent.is_relative_to(NEW / root) or parent == NEW / root:
-                (parent / "__init__.py").touch()
-        path.write_text("\n".join(lines), encoding="utf-8")
+
+def _write(spec: Spec, root: str, module: str, suffix: str, lines: list[str]) -> None:
+    """Put one generated file on disk, with `__init__.py` above it where needed.
+
+    Generated code is code, so it goes inside the package -- unlike the sections
+    it was generated *from*, which live under `generated/`. :data:`NEW` is the
+    package for that reason, and the two are one level apart.
+    """
+    path = NEW / root / spec.area / f"{module}{suffix}.py"
+    path.parent.mkdir(parents=True, exist_ok=True)
+    for parent in list(path.parents)[: len(spec.area.split("/")) + 1]:
+        if parent.is_relative_to(NEW / root) or parent == NEW / root:
+            (parent / "__init__.py").touch()
+    path.write_text("\n".join(lines), encoding="utf-8")
 
 
 if __name__ == "__main__":

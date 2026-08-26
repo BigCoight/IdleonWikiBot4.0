@@ -25,19 +25,6 @@ def anchor(text: str) -> str:
     return re.sub(r"-+", "-", slug)
 
 
-def _link_calls(formula: str, known: dict[str, set[str]], current: str) -> str:
-    """Turn `ArbitraryCode("CrystalSpawn")` into a link to that rule's section."""
-
-    def replace(match: re.Match[str]) -> str:
-        function, key = match.group(1), match.group(2)
-        if key not in known.get(function, ()):  # not a rule we documented
-            return match.group(0)
-        target = "" if function == current else f"{function}.md"
-        return f'[{function}("{key}")]({target}#{anchor(key)})'
-
-    return re.sub(r'\b(\w+)\("([^"]+)"\)', replace, formula)
-
-
 def rule_section(
     item: Deciphered, known: dict[str, set[str]], wrap: int = WRAP
 ) -> str:
@@ -175,6 +162,12 @@ def function_page(
 def index_page(
     counts: list[tuple[str, int]], version: str, residue_count: int = 0
 ) -> str:
+    """The README that fronts one version's rewritten logic.
+
+    Carries the residue count as well as the rule count. A page that showed only
+    what was rewritten would read as if everything had come out clean, when 276
+    rules still carry engine scaffolding that a reader needs warning about.
+    """
     total = sum(c for _, c in counts)
     lines = [
         "# Game logic",

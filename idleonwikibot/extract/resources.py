@@ -142,27 +142,3 @@ def _name(record: bytes) -> str | None:
     return None
 
 
-def names_by_asset(resources: list[Resource]) -> dict[str, str]:
-    """Map the numbered filenames onto names.
-
-    Three shapes, all keyed on the bare filename without its extension:
-
-    * ``sound-717`` -- the sound's own name;
-    * ``background-228-0`` -- the background's name, for any frame;
-    * ``sprite-204-7`` -- the name of the *actor* that draws itself with that
-      sprite, which is the useful name. The sprite's own record holds animation
-      names rather than a name for the thing.
-
-    Returned as prefixes to match against, since the frame number varies.
-    """
-    names: dict[str, str] = {}
-    for resource in resources:
-        if not resource.name:
-            continue
-        if resource.kind == Kind.Sound:
-            names[f"sound-{resource.id}"] = resource.name
-        elif resource.kind == Kind.Background:
-            names[f"background-{resource.id}"] = resource.name
-        elif resource.kind == Kind.ActorType and resource.sprite_id is not None:
-            names[f"sprite-{resource.sprite_id}"] = resource.name
-    return names

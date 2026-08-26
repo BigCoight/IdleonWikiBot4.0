@@ -2,6 +2,8 @@
 
 from __future__ import annotations
 
+import ast
+import importlib
 import json
 from pathlib import Path
 from typing import Any
@@ -262,3 +264,50 @@ def test_the_generator_still_writes_the_same_files(
     repo = (tmp_path / "repos/world1/bribe_repo.py").read_text(encoding="utf-8")
     assert 'sections = ("BribeDescriptions",)' in repo
     assert "self.add(str(row.name), row)" in repo
+
+
+def test_generated_files_import_from_the_package(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    # The generator builds its imports out of string literals, so nothing type
+    # checks them and no test that only reads field lines would notice. The
+    # collapse into one package (decision 102) moved every one of these and left
+    # the generator emitting `from models.base import Model` -- code that has not
+    # been importable since. Every import it writes is checked against what the
+    # process can actually import.
+    monkeypatch.setattr(port, "NEW", tmp_path)
+    monkeypatch.setattr(port, "DRY_RUN", False)
+    port.emit(
+        port.Spec(
+            concept="Bribe",
+            model="Bribe",
+            repo="BribeRepo",
+            area="world1",
+            category="Worlds/1",
+            section="BribeDescriptions",
+            fields=[("name", "str"), ("cost", "Integer")],
+            columns={"name": 0, "cost": 1},
+            width=2,
+            key_col=0,
+            key_template=None,
+            entries=12,
+        )
+    )
+    written = [
+        tmp_path / "models/world1/bribe.py",
+        tmp_path / "repos/world1/bribe_repo.py",
+    ]
+    for path in written:
+        source = path.read_text(encoding="utf-8")
+        modules = [
+            node.module
+            for node in ast.walk(ast.parse(source))
+            if isinstance(node, ast.ImportFrom) and node.module != "__future__"
+        ]
+        assert modules, f"{path.name} imports nothing"
+        for module in modules:
+            assert module is not None
+            assert module.startswith("idleonwikibot."), (
+                f"{path.name} imports {module}, which is not in the package"
+            )
+            importlib.import_module(module)

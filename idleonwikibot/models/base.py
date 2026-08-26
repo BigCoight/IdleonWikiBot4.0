@@ -50,6 +50,10 @@ def column(index: int, **kwargs: Any) -> Any:
     Args:
         index: Zero-based position in the row.
         **kwargs: Passed through to ``pydantic.Field``.
+
+    Raises:
+        ValueError: If the index is negative. Python would read -1 as the last
+            column and quietly produce a plausible wrong value.
     """
     if index < 0:
         raise ValueError(f"Column index must not be negative, got {index}")

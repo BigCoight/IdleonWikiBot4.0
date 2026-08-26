@@ -12,6 +12,7 @@ import re
 from dataclasses import dataclass
 from typing import Any
 
+from idleonwikibot.extract.errors import SectionNotFound
 from idleonwikibot.repos.overrides import load
 from idleonwikibot.repos.version import Version
 
@@ -89,7 +90,11 @@ class Annotator:
         if name not in self._cache:
             try:
                 self._cache[name] = self.version.section(name)
-            except Exception:  # noqa: BLE001 - a missing section is not fatal here
+            except SectionNotFound:
+                # An annotation resolver naming a section this build does not
+                # ship is not fatal: the call is left unannotated. A section that
+                # exists and will not parse is a different thing entirely and is
+                # allowed to raise, which catching `Exception` here hid.
                 self._cache[name] = None
         return self._cache[name]
 

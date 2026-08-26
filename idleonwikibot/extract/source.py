@@ -86,7 +86,11 @@ def _steam_roots() -> list[Path]:
         with winreg.OpenKey(winreg.HKEY_CURRENT_USER, r"Software\Valve\Steam") as key:
             value, _ = winreg.QueryValueEx(key, "SteamPath")
             roots.append(Path(str(value)))
-    except Exception:  # noqa: BLE001 - absent registry key or non-Windows
+    except (ImportError, OSError):
+        # `winreg` does not exist off Windows, and `OpenKey` raises when Steam
+        # has never been installed. Both are ordinary here -- the fallback paths
+        # below are what the function is really for -- but they are the only two
+        # that are, so anything else is left to propagate.
         pass
     roots.extend(Path(candidate) for candidate in _STEAM_FALLBACKS)
     return [root for root in roots if root.is_dir()]

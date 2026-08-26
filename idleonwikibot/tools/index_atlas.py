@@ -44,8 +44,13 @@ class Entry:
 
     section: str
     index: int
+    #: Named branches that read it. A rule's name was written by a person, and is
+    #: the evidence this tool is actually looking for.
     rules: set[str] = field(default_factory=set)
+    #: Enclosing functions, which the compiler may have renamed. Weaker evidence
+    #: than :attr:`rules`, and filtered accordingly -- decision 22.
     functions: set[str] = field(default_factory=set)
+    #: How many times it is read anywhere. Read once is usually not a table.
     hits: int = 0
 
     @property

@@ -72,11 +72,6 @@ class Rederived:
         return self.version.label
 
 
-def can_rederive(archive: Archive, entry: VersionEntry) -> bool:
-    """Whether this capture kept the bundle it would have to be rebuilt from."""
-    return archive.has_bundle(entry.sha256)
-
-
 def why_not(archive: Archive, versions: list[ArchivedVersion]) -> str | None:
     """The reason a pair cannot be re-derived, or ``None`` if it can.
 
@@ -221,13 +216,6 @@ def rederive_pair(
         rederive(archive, versions[0].entry, root, progress).version,
         rederive(archive, versions[1].entry, root, progress).version,
     )
-
-
-def missing_inputs(archive: Archive, entry: VersionEntry) -> str | None:
-    """What a capture would need before it could be re-derived, for `archive list`."""
-    if archive.has_bundle(entry.sha256):
-        return None
-    return "no bundle"
 
 
 def read_or_rederive(

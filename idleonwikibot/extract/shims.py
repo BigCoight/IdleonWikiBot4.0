@@ -97,7 +97,12 @@ class Registry:
         self.chains: dict[str, Chain] = {}
 
     def add(self, method: str, key: Any = None, value: Any = None, *rest: Any) -> None:
-        """Record an ``addX(name, definition)`` call, tagged with what added it."""
+        """Record an ``addX(name, definition)`` call, tagged with what added it.
+
+        Raises:
+            ValueError: If the entry already carries the tag field. Overwriting it
+                would silently replace the game's own data with our bookkeeping.
+        """
         entry = to_json(value)
         if isinstance(entry, dict):
             if REGISTERED_BY in entry:

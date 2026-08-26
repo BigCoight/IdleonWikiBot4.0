@@ -30,7 +30,7 @@ from idleonwikibot.export.images import (
     from_pak,
     from_store,
 )
-from idleonwikibot.extract.images import NotAnImage, unpack
+from idleonwikibot.extract.images import unpack
 from idleonwikibot.extract.manifest import Asset, read_manifest
 from idleonwikibot.extract.pak import Pak
 from idleonwikibot.store.archive import Archive
@@ -193,21 +193,3 @@ def picture_bytes(
     return picture
 
 
-def seed_cache(archive: Archive, cache: ImageCache, digests: dict[str, str]) -> tuple[int, int]:
-    """Fill the cache from the frozen store, for versions with no pak.
-
-    Returns:
-        How many pictures were seeded, and how many could not be.
-    """
-    seeded = failed = 0
-    for identifier, digest in digests.items():
-        suffix = Path(identifier).suffix
-        if cache.has(digest, suffix):
-            continue
-        try:
-            picture_bytes(archive, cache, digest, suffix)
-        except (FileNotFoundError, NotAnImage):
-            failed += 1
-        else:
-            seeded += 1
-    return seeded, failed

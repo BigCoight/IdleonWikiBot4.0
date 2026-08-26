@@ -246,3 +246,57 @@ in this directory, so they never collide and never need renumbering.
 
      Root: 26 entries -> 12. Folded into Task 08, which runs it **before** its
      sweep and **only when nothing else is in flight**.
+
+103. **Every root is derived once, in `idleonwikibot/paths.py`.** Task 08,
+     2026-08-26, as a direct consequence of decision 102.
+
+     Twelve modules each spelled out `Path(__file__).resolve().parent.parent`.
+     After the collapse that same expression means two different things: from
+     `idleonwikibot/app/server.py` it is the package, which is where `templates/`
+     went, and from `idleonwikibot/store/archive.py` it is the checkout, which is
+     where `archive/` stayed. **At a call site the difference is invisible**, and
+     a root that resolves somewhere plausible and wrong is precisely the quiet
+     failure this project refuses -- an export written into a directory nobody
+     looks in reports success.
+
+     So `PACKAGE_ROOT` and `REPO_ROOT` are named, and everything else hangs off
+     one of them. `tools/port.py` proved the point on its own: its single `NEW`
+     was carrying both at once, reading sections from the repository and writing
+     generated models into the package.
+
+     `tests/test_paths.py` pins each one, including that `ARCHIVE_ROOT` is not
+     under `GENERATED_ROOT`. The layout is meant to teach that difference, so it
+     is asserted rather than looked at.
+
+104. **The command modules export `add_parser` and nothing else.** Task 08,
+     2026-08-26, amending Task 02's design.
+
+     That brief specified two functions per module, `add_parser` and `run`. Five
+     of the twelve modules carry more than one command -- `export` also has
+     `validate`, `diff` has all four -- so a single `run` could not have been the
+     entry point for them anyway. Since every parser already declares its handler
+     through `set_defaults(handler=...)`, `cli/__init__.py` never needs to import
+     a `run` at all: registration is the only thing it does.
+
+     One list, `COMMAND_MODULES`, states the order `--help` prints. It is a
+     decision -- pipeline, then comparisons, then patch day -- and not an
+     alphabetisation, so it is written out rather than derived, and pinned by a
+     test.
+
+105. **Two module-level caps are exceeded deliberately.** Task 08, 2026-08-26.
+
+     Task 02 asked for no module in `cli/` over 120 lines. `cli/archive.py` is
+     191 and `cli/diff.py` 155. Both hold one argparse subcommand *group*, and
+     splitting either across modules would mean two files cooperating to build
+     one `add_subparsers` -- worse than the length. The cap was written when
+     there were ten commands and `cli.py` was 538 lines; there are now sixteen
+     and it was 995. Every other module is under 120.
+
+106. **`run_update` stays at 69 lines.** Task 08, 2026-08-26, as the written
+     reason its acceptance criterion asks for.
+
+     Thirty of those lines are eleven parameters and a documented `Args`/`Raises`
+     block; the body is six named pipeline stages in order, with two branches.
+     Extracting the middle would hide the one thing the module exists to show --
+     what patch day actually does, start to finish -- to move a number. Every
+     other function over 60 lines was split.

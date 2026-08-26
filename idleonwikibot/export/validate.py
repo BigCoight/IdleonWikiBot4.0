@@ -34,16 +34,29 @@ class RepoComparison:
     new_rows: int = 0
     old_keys: int = 0
     new_keys: int = 0
+    #: Keys 3.0 published that 4.0 does not.
     missing_keys: list[str] = field(default_factory=list)
+    #: Keys 4.0 publishes that 3.0 did not.
     extra_keys: list[str] = field(default_factory=list)
+    #: Field names on one side only. Usually an intended rename, which is why
+    #: these are reported apart from the values.
     only_old_fields: list[str] = field(default_factory=list)
     only_new_fields: list[str] = field(default_factory=list)
+    #: One line per differing value, already rendered for reading.
     value_diffs: list[str] = field(default_factory=list)
+    #: ``"ok"``, ``"differs"``, or why the comparison could not be made at all.
     status: str = "ok"
+    #: What explains the difference, where it is known and intended.
     note: str = ""
 
     @property
     def is_clean(self) -> bool:
+        """True when 3.0 and 4.0 agree on the rows, the keys and the values.
+
+        Field names appearing on one side only do not count against this: most
+        are intended renames, and they are reported separately so a rename is not
+        mistaken for a data difference.
+        """
         return not (
             self.missing_keys
             or self.extra_keys

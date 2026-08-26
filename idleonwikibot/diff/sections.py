@@ -23,10 +23,16 @@ class SectionDiff:
 
     old_version: str
     new_version: str
+    #: Section names present in the new manifest and not the old.
     added: list[str] = field(default_factory=list)
     removed: list[str] = field(default_factory=list)
+    #: Name, and the reason it now fails. A section that stops evaluating is the
+    #: most important row here -- it is data silently going missing.
     newly_failing: list[tuple[str, str]] = field(default_factory=list)
+    #: Names that failed before and evaluate now, usually because the evaluator
+    #: learned something rather than because the game changed.
     newly_working: list[str] = field(default_factory=list)
+    #: Name, old entry count, new entry count.
     resized: list[tuple[str, int, int]] = field(default_factory=list)
 
     @property
@@ -63,6 +69,12 @@ class SectionDiff:
 
 
 def load_manifest(version: str, sections_root: Path) -> dict[str, Any]:
+    """One version's extraction manifest, or a message saying how to make it.
+
+    Raises:
+        FileNotFoundError: If the version has not been extracted, naming the
+            command that would extract it.
+    """
     path = sections_root / version / "_manifest.json"
     if not path.is_file():
         raise FileNotFoundError(

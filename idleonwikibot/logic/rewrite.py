@@ -58,15 +58,52 @@ DATA_CONTAINERS = frozenset({"CustomLists", "CustomMaps"})
 #: collide: `Research` is both a shipped table and the player's research levels.
 STATE_PREFIX = "save."
 
+#: The longest name the minifier gives a temporary. Anything longer was written
+#: by a person and means something.
+MAX_TEMPORARY_NAME = 2
+
+#: Read more often than this and the name is load-bearing rather than noise.
+MAX_READS = 4
+
+#: A substituted value longer than this makes the formula harder to read, which
+#: is the opposite of what inlining is for.
+MAX_INLINED = 60
+
 
 @dataclass
 class Rewritten:
     """A rewritten expression, plus what it referenced."""
 
+    #: The rewritten expression itself.
     text: str
+    #: Rules this one reaches, as ``Function("Key")``. What makes the cross-links
+    #: between markdown pages possible.
     calls: set[str] = field(default_factory=set)
+    #: Reads of the player's save file, without the ``save.`` prefix. Kept apart
+    #: from :attr:`calls` because a save slot has no shipped table behind it, and
+    #: annotating one with a table's meaning is the bug the prefix exists to stop.
     state: set[str] = field(default_factory=set)
+    #: Names the rewriter could not account for. Reported, never guessed at.
     unknown: set[str] = field(default_factory=set)
+
+
+@dataclass
+class _Uses:
+    """How often each name in one subtree is written and read.
+
+    Kept apart from the decision that reads it, because "written more than once?"
+    is a question about the parse tree and "worth inlining?" is a question about
+    readability, and they were being answered in one pass.
+    """
+
+    #: Writes per name. `i++` counts as two, which is what stops a loop counter
+    #: being replaced by its initial value -- pinned by a test.
+    writes: dict[str, int] = field(default_factory=dict)
+    #: The value of each name's *first* write. A second write disqualifies the
+    #: name, so nothing later would have a use for its value.
+    values: dict[str, Node] = field(default_factory=dict)
+    #: Reads per name, counted from every identifier in the subtree.
+    reads: dict[str, int] = field(default_factory=dict)
 
 
 class Rewriter:
@@ -112,46 +149,74 @@ class Rewriter:
 
         The minifier turns `DNSM.BoxRewards.Spawn` into `t = DNSM.BoxRewards`
         followed by `t.Spawn`, which reads as noise. A name assigned exactly once,
-        read once or twice, and holding a short expression is inlined so the
-        formula shows what it is really made of.
+        read a few times, and holding a short expression is inlined so the formula
+        shows what it is really made of.
+
+        Every threshold here is a guard against inlining something that is not a
+        minifier temporary. A long name was written by a person; a name read many
+        times is load-bearing; a long value makes the formula worse, not better.
         """
-        assignments: dict[str, list[Node]] = {}
-        reads: dict[str, int] = {}
+        uses = self._uses(root)
+        out: dict[str, str] = {}
+        for variable, count in uses.writes.items():
+            if count != 1 or len(variable) > MAX_TEMPORARY_NAME:
+                continue
+            if uses.reads.get(variable, 0) > MAX_READS:
+                continue
+            rendered = self._node(uses.values[variable])
+            if len(rendered) <= MAX_INLINED and "\n" not in rendered:
+                out[variable] = rendered
+        return out
+
+    def _uses(self, root: Node) -> _Uses:
+        """How often each name in the subtree is written and read.
+
+        Written *more than once* is the question this exists to answer, and it is
+        the one the four node types below disagree about: a declarator and a plain
+        assignment each carry the value they store, while `i++` and `x += 1` carry
+        none and are counted as two writes so that a loop counter can never be
+        mistaken for a temporary. Reads are counted from every identifier,
+        including the ones inside those writes -- deliberately, since over-counting
+        can only make this decline to inline.
+        """
+        uses = _Uses()
         stack = [root]
         while stack:
             node = stack.pop()
             if node.type == "variable_declarator":
-                name = node.child_by_field_name("name")
-                value = node.child_by_field_name("value")
-                if name is not None and value is not None and name.type == "identifier":
-                    assignments.setdefault(self.text(name), []).append(value)
+                self._record_write(
+                    uses,
+                    node.child_by_field_name("name"),
+                    node.child_by_field_name("value"),
+                )
             elif node.type == "assignment_expression":
-                left = node.child_by_field_name("left")
-                value = node.child_by_field_name("right")
-                if left is not None and value is not None and left.type == "identifier":
-                    assignments.setdefault(self.text(left), []).append(value)
+                self._record_write(
+                    uses,
+                    node.child_by_field_name("left"),
+                    node.child_by_field_name("right"),
+                )
             elif node.type in ("update_expression", "augmented_assignment_expression"):
-                # `i++` and `x += 1` change the value. Counting them as writes is
-                # what stops a loop counter being replaced by its initial value.
                 for child in node.named_children:
                     if child.type == "identifier":
-                        assignments.setdefault(self.text(child), []).extend(
-                            [child, child]
+                        uses.writes[self.text(child)] = (
+                            uses.writes.get(self.text(child), 0) + 2
                         )
             elif node.type == "identifier":
-                reads[self.text(node)] = reads.get(self.text(node), 0) + 1
+                uses.reads[self.text(node)] = uses.reads.get(self.text(node), 0) + 1
             stack.extend(node.children)
+        return uses
 
-        out: dict[str, str] = {}
-        for variable, values in assignments.items():
-            if len(values) != 1 or len(variable) > 2:
-                continue
-            if reads.get(variable, 0) > 4:
-                continue
-            rendered = self._node(values[0])
-            if len(rendered) <= 60 and "\n" not in rendered:
-                out[variable] = rendered
-        return out
+    def _record_write(self, uses: _Uses, name: Node | None, value: Node | None) -> None:
+        """One name given one value. Only the first value is kept.
+
+        A second write disqualifies the name anyway, so there is nothing for a
+        later value to be used for.
+        """
+        if name is None or value is None or name.type != "identifier":
+            return
+        variable = self.text(name)
+        uses.writes[variable] = uses.writes.get(variable, 0) + 1
+        uses.values.setdefault(variable, value)
 
     # ------------------------------------------------------------------
 

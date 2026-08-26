@@ -141,6 +141,16 @@ class Unserializer:
     # -- values --------------------------------------------------------
 
     def value(self) -> object:
+        """One value, from the single letter that says what kind it is.
+
+        Haxe's serialisation writes a type code and then the payload, so reading
+        it is one dispatch per value. ``R`` is a back-reference into the strings
+        already seen, which is why they are kept as this walks.
+
+        Raises:
+            ValueError: On a code this does not handle. The manifest is 17,936
+                entries and a silently skipped one is an asset that vanishes.
+        """
         code = self.text[self.at]
         self.at += 1
         if code == "y":

@@ -1,4 +1,4 @@
-"""Pet arena battles."""
+"""One battle in the pet arena."""
 
 from __future__ import annotations
 
@@ -25,12 +25,3 @@ class TerritoryFight(Model):
 
     def render(self) -> str:
         return self.battle_name
-
-
-class InfiniteTerritory(Model):
-    """One wave of the endless pet arena: five enemies and nothing else."""
-
-    enemies: list[TerritoryEnemy] = []
-
-    def render(self) -> str:
-        return ", ".join(enemy.render() for enemy in self.enemies)

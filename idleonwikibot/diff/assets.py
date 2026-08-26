@@ -232,31 +232,55 @@ def diff_assets(
 
     for identifier in sorted(set(before) & set(after)):
         was, now = before[identifier], after[identifier]
-        old_hash, new_hash = was.get("hash"), now.get("hash")
-        old_image, new_image = was.get("imageHash"), now.get("imageHash")
         change = AssetChange(
             identifier,
             named(identifier),
             was.get("bytes", 0),
             now.get("bytes", 0),
-            old_hash=old_hash,
-            new_hash=new_hash,
-            old_image=old_image,
-            new_image=new_image,
+            old_hash=was.get("hash"),
+            new_hash=now.get("hash"),
+            old_image=was.get("imageHash"),
+            new_image=now.get("imageHash"),
         )
-        if old_hash and new_hash:
-            if old_hash == new_hash:
-                result.unchanged += 1
-            elif old_image and new_image and old_image == new_image:
-                result.repacked.append(change)
-            else:
-                result.redrawn.append(change)
-        elif was.get("bytes") != now.get("bytes"):
-            result.resized.append(change)
-        else:
+        bucket = _bucket(result, change, was, now)
+        if bucket is None:
             result.unchanged += 1
+        else:
+            bucket.append(change)
     return result
 
+
+def _bucket(
+    result: AssetDiff, change: AssetChange, was: dict[str, Any], now: dict[str, Any]
+) -> list[AssetChange] | None:
+    """Which list one surviving asset belongs in, or None for unchanged.
+
+    The order of these questions is the whole point, and each one is a lesson
+    that cost something:
+
+    * **Content hashes first.** A redrawn icon keeps its name and very often its
+      byte count, so comparing sizes alone reported nothing had changed.
+    * **Equal packed hashes mean unchanged**, even when the size moved.
+    * **A changed packed hash with an unchanged image hash is a repack**, not a
+      redraw. The pak's compression is not stable between builds, so this bucket
+      is what stops a patch reporting thousands of identical pictures as new art
+      (decision 91 keeps both hashes for exactly this).
+    * **Size only when there are no hashes at all**, which is the older captures.
+      It is the weakest test available and is used only when nothing better is.
+    """
+    if change.old_hash and change.new_hash:
+        if change.old_hash == change.new_hash:
+            return None
+        if (
+            change.old_image
+            and change.new_image
+            and change.old_image == change.new_image
+        ):
+            return result.repacked
+        return result.redrawn
+    if was.get("bytes") != now.get("bytes"):
+        return result.resized
+    return None
 
 def diff_asset_versions(
     old_version: str,

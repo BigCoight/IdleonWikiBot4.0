@@ -272,15 +272,37 @@ def _row_preview(row: list[Any]) -> str:
 def render_public(
     containers: dict[str, SaveContainer], ragged: list[RaggedIndex], version: str
 ) -> str:
+    """The document sent to the game's developer.
+
+    Two questions, and one rule that outranks both: it must be readable by
+    someone who has never seen this project. `check_vocabulary` refuses the
+    document rather than shipping one full of words only we use, which is why
+    this raises rather than warns.
+
+    Raises:
+        ValueError: If the finished text uses this project's own vocabulary.
+    """
     verdicts = save_verdicts()
     open_containers = {
         name: c for name, c in containers.items() if name not in verdicts
     }
-    unshipped = {n: c for n, c in open_containers.items() if not c.shipped}
-    shipped = {n: c for n, c in open_containers.items() if c.shipped}
-    unshipped_sites = sum(c.sites for c in unshipped.values())
-
     lines = [
+        *_public_preamble(version),
+        *_save_slot_question(open_containers),
+        *_ragged_index_question(ragged),
+    ]
+    text = "\n".join(lines)
+    bad = check_vocabulary(text)
+    if bad:
+        raise ValueError(
+            f"The public question list uses this project's own vocabulary: {bad}"
+        )
+    return text
+
+
+def _public_preamble(version: str) -> list[str]:
+    """What the document is, and that the names in it are the game's own."""
+    return [
         "# Questions about Legends of Idleon's data",
         "",
         "Questions about the game's own data, from reading the shipped logic. Where",
@@ -292,13 +314,29 @@ def render_public(
         "",
         "---",
         "",
+    ]
+
+
+def _save_slot_question(open_containers: dict[str, SaveContainer]) -> list[str]:
+    """Question 1: the numbered save slots nothing shipped can name.
+
+    The shipped-name collisions are listed separately and hedged on purpose. A
+    slot number and a table row are two different kinds of thing that happen to
+    look alike, and treating a coincidence of names as an answer is the mistake
+    this whole document exists to avoid making on the developer's behalf.
+    """
+    unshipped = {n: c for n, c in open_containers.items() if not c.shipped}
+    shipped = {n: c for n, c in open_containers.items() if c.shipped}
+    sites = sum(c.sites for c in unshipped.values())
+
+    lines = [
         "## 1. What does each numbered save slot hold?",
         "",
         f"**{len(open_containers)}** attributes are read at a literal slot number "
         f"somewhere in the game's own formulas, **{len(unshipped)}** of them not "
         f"the name of any table the game ships -- nothing can name their slots but "
         f"the person who wrote the save format. Listed slots are the ones actually "
-        f"used, not the attribute's full width. **{unshipped_sites}** call sites in "
+        f"used, not the attribute's full width. **{sites}** call sites in "
         "total.",
         "",
     ]
@@ -319,34 +357,46 @@ def render_public(
                 f"{container.shipped_rows} rows, and {container.inside_shipped} of "
                 f"{len(container.slots)} slots land inside that count"
             )
-    lines += ["", "## 2. What is at these ragged-section indices?", ""]
-    lines += [
+    return lines
+
+
+def _ragged_index_question(ragged: list[RaggedIndex]) -> list[str]:
+    """Question 2: entries of ragged sections that nothing names."""
+    lines = [
+        "",
+        "## 2. What is at these ragged-section indices?",
+        "",
         "Each is one entry of a section whose entries have differing widths. `w` is",
         "the number of values in that entry.",
         "",
     ]
     for entry in sorted(ragged, key=lambda e: (e.section, e.index)):
-        if entry.row is None:
-            lines.append(f"- `{entry.section}[{entry.index}]` -- no such row ({entry.hits} references)")
-            continue
-        preview = _row_preview(entry.row)
-        bullet = f"- `{entry.section}[{entry.index}]` w{entry.width} -- `{preview}`"
-        match = entry.matching_neighbour
-        if match is not None:
-            n_index, n_name, n_width = match
-            bullet += f". Same width (w{n_width}) as `[{n_index} = {n_name}]` -- the same kind of table?"
-        lines.append(bullet)
+        lines.append(_ragged_bullet(entry))
     lines.append("")
-    text = "\n".join(lines)
-    bad = check_vocabulary(text)
-    if bad:
-        raise ValueError(f"The public question list uses this project's own vocabulary: {bad}")
-    return text
+    return lines
 
 
-# ----------------------------------------------------------------------
-# The internal document
+def _ragged_bullet(entry: RaggedIndex) -> str:
+    """One ragged index, with its row and any same-width neighbour.
 
+    The neighbour is offered as a question rather than a claim: a matching width
+    is a hint that two entries are the same kind of table, and nothing more.
+    """
+    if entry.row is None:
+        return (
+            f"- `{entry.section}[{entry.index}]` -- no such row "
+            f"({entry.hits} references)"
+        )
+    preview = _row_preview(entry.row)
+    bullet = f"- `{entry.section}[{entry.index}]` w{entry.width} -- `{preview}`"
+    match = entry.matching_neighbour
+    if match is not None:
+        n_index, n_name, n_width = match
+        bullet += (
+            f". Same width (w{n_width}) as `[{n_index} = {n_name}]` "
+            "-- the same kind of table?"
+        )
+    return bullet
 
 def port_sections(path: Path) -> dict[str, list[str]]:
     """Section -> the outstanding repository names that read it, from the port tracker."""
@@ -361,6 +411,12 @@ def port_sections(path: Path) -> dict[str, list[str]]:
 def render_internal(
     containers: dict[str, SaveContainer], ragged: list[RaggedIndex], version: str
 ) -> str:
+    """The same two questions, for us rather than for the game's developer.
+
+    Free to use this project's own vocabulary, and to say which repository each
+    answer would unblock -- both of which would be noise in the document that
+    goes out, and neither of which is worth losing.
+    """
     verdicts = save_verdicts()
     open_containers = {n: c for n, c in containers.items() if n not in verdicts}
     unshipped = {n: c for n, c in open_containers.items() if not c.shipped}

@@ -13,8 +13,8 @@ rewrite of 3.0 — same data, new architecture, AST-based rather than regex-base
 batch: **68 repositories**, **308 sections** (`_scenes` joined `_assets` and
 `_resources`), 17,936 catalogued assets of which **4,898 are named (27.3%)**, 997
 deciphered logic rules (264 still carry engine residue after Task 06's simplify
-pass, flagged and counted), **510 tests**, `ruff` and `mypy --strict` clean over
-**303 files**. **19 recorded problems** -- 14 genuine duplicate names in the
+pass, flagged and counted), **872 tests**, `ruff` and `mypy --strict` clean over
+**336 files**. **19 recorded problems** -- 14 genuine duplicate names in the
 game's own data, and 5 lines counting the 41 items whose `typeGen` no model
 claims (decision 79). **Six** versions are captured in the archive -- 1.20 was taken
 2026-08-26 (`25daf0ee63c5`, Steam 24933264). Task 16 landed the same day:
@@ -55,13 +55,13 @@ lines. This codebase does not need a sweeping restructure. Four specific places 
 | # | Task | Prompt | Model | Effort | Blocked | Files |
 | --- | --- | --- | --- | --- | --- | --- |
 | 01 | [Version archive + `update`/`changelog`](tasks/01-version-archive.md) | [dispatch](prompts/01-version-archive.md) | **Opus** | L | ✅ **done** | `store/`, `archive/`, `cli.py`, `export/diff.py`, `export/run.py` |
-| 02 | [Split `cli.py` into a package](tasks/02-cli-package.md) | [dispatch](prompts/02-cli-package.md) | ~~Sonnet~~ | ~~M~~ | ➡️ **absorbed by 08** (decision 94) | `cli.py` → `cli/`, `pyproject.toml` |
+| 02 | [Split `cli.py` into a package](tasks/02-cli-package.md) | [dispatch](prompts/02-cli-package.md) | ~~Sonnet~~ | ~~M~~ | ✅ **done inside 08**, 2026-08-26 (absorbed, decision 94) | `cli.py` → `cli/`, `pyproject.toml` |
 | 03 | [Gather the four diffs into `diff/`](tasks/03-diff-package.md) | [dispatch](prompts/03-diff-package.md) | Sonnet | M | ✅ **done** | `diff/` (new: `__init__.py`, `sections.py`, `assets.py`, `logic.py`, `data.py`, `tokens.py`, `canonical.py`), `logic/rules.py` (new), plus import updates in `cli.py`, `store/report.py`, `store/capture.py`, `logic/markdown.py` |
 | 04 | [Split `extract/runner.py`](tasks/04-runner-split.md) | [dispatch](prompts/04-runner-split.md) | Sonnet | M | ✅ **done** | `extract/runner.py`, `extract/sections.py`, `extract/report.py`, `extract/assets_pass.py`, `extract/resource_pass.py`, `extract/scene_pass.py` (all new except `runner.py`) |
 | 05 | [The changelog document](tasks/05-gui.md) | [dispatch](prompts/05-changelog-page.md) | Sonnet | M | ✅ **done** (absorbed by 01) | `docs/changelog/`, a jinja2 template |
 | 06 | [Simplify the logic output](tasks/06-logic-simplification.md) | [dispatch](prompts/06-logic-simplification.md) | **Opus** | L | ✅ **done** | `logic/rewrite.py`, `logic/simplify.py` (new), `logic/residue.py` (new), `logic/diff.py`, `logic/report.py`, `logic/markdown.py`, `cli.py` |
 | 07 | [The local app](tasks/07-local-app.md) | [dispatch](prompts/07-local-app.md) | Sonnet | L | ✅ **done** | `app/` (new), `templates/app/` (new), `cli.py`, `store/archive.py`, `diff/assets.py`, `logic/rules.py`, `logic/markdown.py`, `diff/logic.py`, `store/report.py`, `pyproject.toml` |
-| 08 | [Split `cli.py`, collapse the root, clean the codebase](tasks/08-codebase-cleanup.md) | [dispatch](prompts/08-codebase-cleanup.md) | **Opus** | L | — **RUN NEXT, ALONE** (absorbs 02) | every file in the repository |
+| 08 | [Split `cli.py`, collapse the root, clean the codebase](tasks/08-codebase-cleanup.md) | [dispatch](prompts/08-codebase-cleanup.md) | **Opus** | L | ✅ **done** 2026-08-26 (absorbed 02) | `idleonwikibot/` (everything moved), `cli/` (new, 12 modules), `paths.py` (new), `tools/asset_family_report.py` (new), five doubled-up model/repo files split, `tests/test_cli.py` `test_paths.py` `test_imports.py` `test_asset_families.py` (new) |
 | 09 | [Close the port gap from 3.0](tasks/09-port-gap.md) | [dispatch](prompts/09-port-gap.md) | **Opus** | L | triage ✅ **done**; item batch ✅ **done** (65/160, 41%); enemy group **ready** | `tools/port.py`, `tools/port_coverage.py`, `overrides/port_map.toml`, `overrides/item_tables.toml`, `docs/still-to-port.md`, `repos/item/`, `models/item/`, `export/ts_export.py` |
 | 10 | [The identification backlog](tasks/10-identification-backlog.md) | [dispatch](prompts/10-identification-backlog.md) | **Opus** | L | **round 1 done, loop open** | `extract/scenes.py` (new), `extract/pak.py`, `extract/runner.py`, `repos/misc/asset_repo.py`, `tools/asset_families.py`, `docs/` |
 | 11 | [Logic quality: expressions, names, honest diffs](tasks/11-expression-simplify.md) | [dispatch](prompts/11-expression-simplify.md) | **Opus** | L | — **ready** (absorbs 12, 17) | `logic/simplify.py`, `logic/rewrite.py`, `logic/residue.py` |
