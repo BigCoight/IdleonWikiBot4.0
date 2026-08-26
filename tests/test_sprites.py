@@ -163,20 +163,40 @@ class TestTheOverrideFile:
 
 
 class TestSplittingTheStrip:
+    """The two markers are not the same kind of number, and that is the bug.
+
+    `movingFrame` is the **last** frame of the idle; `deathFrame` is the
+    **first** frame of the death. Reading both as starts gave the walk a frame
+    belonging to the idle on every sheet.
+    """
+
     def test_the_games_markers_divide_the_strip(self) -> None:
         frames = [Image.new("RGBA", (4, 4)) for _ in range(16)]
         parts = animate.split(frames, moving_frame=4, death_frame=12)
-        assert [len(part) for part in parts.values()] == [4, 8, 4]
+        assert [len(part) for part in parts.values()] == [5, 7, 4]
         assert set(parts) == {animate.IDLE, animate.WALKING, animate.DEATH}
 
-    def test_a_monster_that_never_stands_still_has_no_idle(self) -> None:
-        # `MovingFrame` is 0 for four monsters in five. Writing an empty `Idle`
-        # for them, or writing the walk twice under two names, would both be
-        # worse than saying the animation is the walk.
+    def test_the_moving_frame_belongs_to_the_idle(self) -> None:
+        # The frame at `movingFrame` is the last of the idle, not the first of
+        # the walk. Off by one here is off by one on every monster.
+        frames = [Image.new("RGBA", (1, 1), (index, 0, 0, 255)) for index in range(10)]
+        parts = animate.split(frames, moving_frame=3, death_frame=7)
+        assert parts[animate.IDLE][-1] is frames[3]
+        assert parts[animate.WALKING][0] is frames[4]
+
+    def test_the_death_frame_is_the_first_of_the_death(self) -> None:
+        frames = [Image.new("RGBA", (1, 1), (index, 0, 0, 255)) for index in range(10)]
+        parts = animate.split(frames, moving_frame=3, death_frame=7)
+        assert parts[animate.WALKING][-1] is frames[6]
+        assert parts[animate.DEATH][0] is frames[7]
+
+    def test_a_monster_whose_idle_is_one_frame_still_has_a_walk(self) -> None:
+        # `movingFrame` is 0 for 89 monsters. Read as a start that left the idle
+        # empty, and the walk was then written out under the idle's name.
         frames = [Image.new("RGBA", (4, 4)) for _ in range(12)]
         parts = animate.split(frames, moving_frame=0, death_frame=8)
-        assert animate.WALKING not in parts
-        assert len(parts[animate.IDLE]) == 8
+        assert len(parts[animate.IDLE]) == 1
+        assert len(parts[animate.WALKING]) == 7
         assert len(parts[animate.DEATH]) == 4
 
     def test_a_marker_past_the_end_clamps_rather_than_raising(self) -> None:
@@ -185,9 +205,54 @@ class TestSplittingTheStrip:
         # animation; raising would lose the monster.
         frames = [Image.new("RGBA", (4, 4)) for _ in range(6)]
         parts = animate.split(frames, moving_frame=2, death_frame=99)
-        assert len(parts[animate.IDLE]) == 2
-        assert len(parts[animate.WALKING]) == 4
+        assert len(parts[animate.IDLE]) == 3
+        assert len(parts[animate.WALKING]) == 3
         assert animate.DEATH not in parts
+
+
+class TestTheDeathDissolve:
+    """A GIF has one bit of transparency, so a fade has to take pixels away."""
+
+    solid = Image.new("RGBA", (40, 40), (200, 30, 30, 255))
+
+    def _opaque(self, frame: Image.Image) -> int:
+        return sum(1 for value in frame.getchannel("A").tobytes() if value)
+
+    def test_each_step_takes_more_pixels_than_the_one_before(self) -> None:
+        # The version this replaces lowered the alpha instead, which a GIF
+        # discards: six frames identical to the one before them, then a hard
+        # cut. Measured on Rat Death.gif -- 693 opaque pixels in every one.
+        counts = [self._opaque(frame) for frame in animate._fade(self.solid)]
+        assert counts == sorted(counts, reverse=True)
+        assert len(set(counts)) == len(counts)
+
+    def test_it_ends_with_nothing(self) -> None:
+        assert self._opaque(animate._fade(self.solid)[-1]) == 0
+
+    def test_no_pixel_is_left_half_transparent(self) -> None:
+        # Partial alpha does not survive the writer, so a step that produced any
+        # would be a step that changed nothing.
+        for frame in animate._fade(self.solid):
+            assert set(frame.getchannel("A").tobytes()) <= {0, 255}
+
+    def test_what_goes_is_spread_rather_than_clumped(self) -> None:
+        # An ordered dither takes a pixel from every four-by-four block, so the
+        # sprite thins out evenly instead of being eaten from one corner.
+        half = animate._fade(self.solid)[2].getchannel("A").tobytes()
+        rows = [
+            sum(1 for value in half[y * 40 : (y + 1) * 40] if value)
+            for y in range(0, 40, 4)
+        ]
+        assert max(rows) - min(rows) <= 10
+
+    def test_it_is_the_same_every_run(self) -> None:
+        first = [frame.tobytes() for frame in animate._fade(self.solid)]
+        assert first == [frame.tobytes() for frame in animate._fade(self.solid)]
+
+    def test_a_transparent_pixel_is_not_brought_back(self) -> None:
+        part = Image.new("RGBA", (8, 8), (0, 0, 0, 0))
+        part.putpixel((4, 4), (255, 255, 255, 255))
+        assert self._opaque(animate._fade(part)[0]) <= 1
 
 
 class TestWritingTheGifs:

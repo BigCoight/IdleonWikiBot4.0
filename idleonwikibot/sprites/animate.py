@@ -32,7 +32,7 @@ from __future__ import annotations
 from dataclasses import dataclass
 from pathlib import Path
 
-from PIL import Image
+from PIL import Image, ImageChops
 
 from idleonwikibot.sprites.grid import Grid
 from idleonwikibot.sprites.transparent_gif import save_transparent_gif
@@ -50,6 +50,16 @@ DEATH_HOLD_MS = 1500
 #: Frames the fade-out is spread over. Six, matching the six masks the tool this
 #: replaces composited, so the timing of a death is unchanged.
 FADE_FRAMES = 6
+
+#: The 4x4 ordered dither matrix, 0..15. Multiplied up to 0..255 in
+#: :func:`_dither`. Its whole job is to spread the pixels a dissolve takes away
+#: evenly instead of in clumps.
+BAYER = (
+    (0, 8, 2, 10),
+    (12, 4, 14, 6),
+    (3, 11, 1, 9),
+    (15, 7, 13, 5),
+)
 
 #: The names the three animations are written under. Kept as the tool that
 #: produced these before used them -- files already exist under these names.
@@ -76,6 +86,15 @@ def split(
 ) -> dict[str, list[Image.Image]]:
     """The three stretches the game's own two markers divide the strip into.
 
+    **The two markers are not the same kind of number.** ``movingFrame`` is the
+    *last* frame of the idle animation, so walking starts at the one after it;
+    ``deathFrame`` is the *first* frame of the death. Taking both as starts gave
+    walking a frame that belongs to idle -- on 1.20a that is every one of the
+    219 sheets, and for the 89 monsters whose ``movingFrame`` is 0 it left idle
+    with no frames at all, which the code then papered over by labelling the
+    walk as the idle. The asymmetry is the game's, and it is what the tool that
+    cut these before this landed did.
+
     A marker past the end of the strip is clamped rather than raising: the
     resource table and ``MonsterDefinitions`` are two different files and a
     patch can move one before the other. Clamping loses the tail of an
@@ -87,11 +106,11 @@ def split(
         one-frame GIF of nothing.
     """
     total = len(frames)
-    moving = max(0, min(moving_frame, total))
-    dying = max(moving, min(death_frame, total))
+    walking = max(0, min(moving_frame + 1, total))
+    dying = max(walking, min(death_frame, total))
     parts = {
-        IDLE: frames[:moving],
-        WALKING if moving else IDLE: frames[moving:dying],
+        IDLE: frames[:walking],
+        WALKING: frames[walking:dying],
         DEATH: frames[dying:],
     }
     return {name: part for name, part in parts.items() if part}
@@ -140,15 +159,49 @@ def _framed(part: list[Image.Image]) -> list[Image.Image]:
 
 
 def _fade(last: Image.Image) -> list[Image.Image]:
-    """A linear fade to nothing, from the animation's final frame."""
+    """A dissolve to nothing, from the animation's final frame.
+
+    **A GIF has one bit of transparency**, and this file's own writer keeps a
+    pixel unless its alpha is exactly zero. So lowering the alpha does nothing:
+    the first version of this ramped it linearly and produced five frames
+    identical to the one before them followed by a hard cut -- measured on
+    `Rat Death.gif`, 693 opaque pixels in every frame of the "fade".
+
+    What works in one bit is taking pixels away, which is what the tool this
+    replaces did by compositing six masks. The pixels to drop are chosen by an
+    **ordered dither**: a threshold that repeats every four pixels, so what goes
+    is spread evenly over the sprite rather than clumped, and is the same every
+    run. No mask files, and nothing random to reproduce.
+    """
     alpha = last.getchannel("A")
+    pattern = _dither(last.size)
     faded = []
     for step in range(1, FADE_FRAMES + 1):
-        share = 1.0 - step / FADE_FRAMES
+        # 256 rather than 255 on the last step, so the threshold clears the
+        # top of the pattern and the final frame is empty rather than
+        # keeping the one pixel in sixteen that sits exactly at 255.
+        cut = round(256 * step / FADE_FRAMES)
+        keeping = pattern.point(lambda value, c=cut: 255 if value >= c else 0)
         frame = last.copy()
-        frame.putalpha(alpha.point(lambda value, s=share: int(value * s)))
+        frame.putalpha(ImageChops.multiply(alpha, keeping))
         faded.append(frame)
     return faded
+
+
+def _dither(size: tuple[int, int]) -> Image.Image:
+    """A repeating threshold, one value per pixel, spread over 0..255.
+
+    The 4x4 ordered dither matrix, scaled up. Built a row at a time rather than
+    a pixel at a time: a per-pixel loop over 219 monsters' death frames is
+    seconds of work for a picture that repeats every four columns.
+    """
+    width, height = size
+    rows = [
+        bytes(BAYER[y][x % 4] * 17 for x in range(width)) for y in range(4)
+    ]
+    return Image.frombytes(
+        "L", size, b"".join(rows[y % 4] for y in range(height))
+    )
 
 
 def _durations(count: int, name: str) -> list[int]:
