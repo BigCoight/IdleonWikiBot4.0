@@ -328,3 +328,35 @@ the question is only whether that grid is right -- and **32 are flagged on frame
 shape alone**, the weakest of the four signals. `ratB` is filled in as the
 worked example: five across, five down, all 25 cells drawn, and the audit's only
 complaint was that a rat is 2.81 times as wide as it is tall.
+
+
+### Every sheet cut -- 2026-08-26
+
+The maintainer worked through all 76 grids with `tools/grid_check.py` and the
+export finished:
+
+| | before | after |
+| --- | ---: | ---: |
+| sheets cut | 143 | **219** |
+| GIFs written | 407 | **610** |
+| withheld | 76 | **0** |
+| unresolved | 0 | **0** |
+
+**The detector was right about 75 of the 76.** The one it had wrong is
+`Dreadnaught Captain`: 5 x 6 where the sheet is 7 x 6.
+
+The report stops calling a vouched-for cut withheld. The same sheets stay listed
+-- the audit goes on measuring a hand-written grid even though it no longer
+overrules one, which is how a stale entry stays visible -- but the wording
+follows whether anything is actually being held back.
+
+**Still owed, and found by that one correction.** `Dreadnaught Captain`'s sheet
+holds 40 frames on its 7 x 6 grid and the record claims 29, so its death
+animation is eleven frames short. The 29 is not its own: `w7b12`'s record is one
+of the two carrying a second name where the count belongs, and 29 is the count
+of `w7b2` beside it -- `Boomy Mine`, whose sheet has exactly 29 cells drawn in.
+So a chained pair's single count belongs to the **first** name and the second has
+none, which is the opposite of what the parse assumes. Nothing else is affected
+on 1.20a: the only other pair is `MotherlodeFISH`/`slimeB` and that sheet is
+blank. Fixing it properly wants either the record read for real or a `frames` on
+the grid entry.

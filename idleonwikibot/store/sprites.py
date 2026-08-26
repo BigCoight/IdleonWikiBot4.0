@@ -173,11 +173,16 @@ class SpriteExport:
                 "    python -m idleonwikibot.tools.grid_check --version <v>"
             )
         lines.append(
-            "  a sheet with no grid is cut into nothing rather than guessed at, "
-            "and a cut that does not look like the ones known to be right is "
-            "not written -- an entry in overrides/sprite_grids.toml is the "
-            "vouching that releases it, or pass --include-suspect to look at "
-            "what the detector did"
+            "  a sheet with no grid is cut into nothing rather than guessed at"
+            + (
+                "; every cut that fell outside the envelope has an entry "
+                "vouching for it in overrides/sprite_grids.toml"
+                if not self.withheld
+                else ", and a cut that does not look like the ones known to be "
+                "right is not written -- an entry in overrides/sprite_grids.toml "
+                "is the vouching that releases it, or pass --include-suspect to "
+                "look at what the detector did"
+            )
         )
         return "\n".join(lines)
 
@@ -487,6 +492,45 @@ def _still_blank(result: SpriteExport) -> str:
     return f"**{waiting:,} are still blank.**"
 
 
+def _vouching(result: SpriteExport) -> list[str]:
+    """What the suspect list means today: a worklist, or a page of receipts.
+
+    The same sheets are listed either way, because the audit goes on measuring a
+    hand-written grid even though it no longer overrules one -- that is how an
+    entry that has gone stale stays visible. What changes is whether anything is
+    being withheld, and saying "these are not written" over a page of written
+    animations is the kind of stale sentence that costs a reader their trust in
+    the rest of it.
+    """
+    if not result.withheld:
+        return [
+            "**All of these are written.** Every one has an entry in "
+            "`overrides/sprite_grids.toml`, which is a vouching as well as a "
+            "grid: somebody looked at the sheet and said how it divides, so the "
+            "envelope no longer gets a say.",
+            "",
+            "They stay listed because the audit still measures them. An entry "
+            "that has gone stale -- a sheet redrawn in a patch, a grid typed "
+            "wrong -- shows up here rather than nowhere.",
+        ]
+    return [
+        f"**{result.withheld:,} of these are not written.** A monster sliced "
+        "down the middle looks exactly like a good animation until somebody "
+        "opens it, so the GIFs are withheld until the cut is vouched for.",
+        "",
+        f"**Every one is already written out in `overrides/sprite_grids.toml` "
+        f"as a stub**, grid left at `0 x 0`, in this order. Filling one in is "
+        f"typing two numbers over the zeros, and the entry releases the GIFs. "
+        f"{_still_blank(result)}",
+        "",
+        "**Do not fill them in by hand.** `python -m "
+        "idleonwikibot.tools.grid_check --version <v>` shows each sheet with "
+        "the grid drawn on it, redraws as you type, refuses one that does not "
+        "divide the picture, and writes the entry for you. `--include-suspect` "
+        "writes every cut as it stands, for looking at.",
+    ]
+
+
 def _link(result: SpriteExport, sheet_path: str, report: Path) -> str:
     """A link from the report to the sheet, so checking one is a click.
 
@@ -620,22 +664,7 @@ def write_report(version: str, result: SpriteExport, path: Path | None = None) -
         "is wrong, because twenty samples are a narrow base and a genuinely long "
         "monster sits outside the shape band while being cut perfectly.",
         "",
-        "**These are not written.** A monster sliced down the middle looks "
-        "exactly like a good animation until somebody opens it, so the GIFs "
-        "are withheld until the cut is vouched for.",
-        "",
-        f"**Every one of them is already written out in "
-        f"`overrides/sprite_grids.toml` as a stub**, grid left at `0 x 0`, in "
-        f"this order. Filling one in is typing two numbers over the zeros, and "
-        f"an entry is a vouching as well as a grid: a hand-counted grid is not "
-        f"re-judged against the envelope, so writing it down releases the GIFs. "
-        f"{_still_blank(result)}",
-        "",
-        "**Do not fill them in by hand.** `python -m "
-        "idleonwikibot.tools.grid_check --version <v>` shows each sheet with "
-        "the grid drawn on it, redraws as you type, refuses one that does not "
-        "divide the picture, and writes the entry for you. `--include-suspect` "
-        "writes every cut as it stands, for looking at.",
+        *_vouching(result),
         "",
         "Most of the time there is nothing to choose. Of these "
         f"{len(result.suspect):,}, **{sum(1 for p in result.suspect if len(result.options.get(p, [])) < 2):,} "

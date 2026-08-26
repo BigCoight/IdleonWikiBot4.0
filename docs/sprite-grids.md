@@ -2,7 +2,7 @@
 
 Generated from `1.20a` by `python -m idleonwikibot sprites --report`.
 
-**219 sheets have a grid** -- 218 worked out from the picture, 1 written down by hand in `overrides/sprite_grids.toml`. **0 do not**, and those are cut into nothing rather than cut wrongly.
+**219 sheets have a grid** -- 143 worked out from the picture, 76 written down by hand in `overrides/sprite_grids.toml`. **0 do not**, and those are cut into nothing rather than cut wrongly.
 
 Of the ones that were cut, **143 came out clean** and **76 did not look like the cuts known to be right**. Those are listed below, worst first.
 
@@ -22,11 +22,9 @@ Nothing. Every sheet has a grid.
 
 **76 of 219.** Four things are measured against the envelope of the twenty cuts a human had already worked out by hand -- art running off the sides or top of a cell, empty frames, a frame's shape, and one frame far bigger than its neighbours. A cut outside that envelope is worth looking at; it is **not** proof it is wrong, because twenty samples are a narrow base and a genuinely long monster sits outside the shape band while being cut perfectly.
 
-**These are not written.** A monster sliced down the middle looks exactly like a good animation until somebody opens it, so the GIFs are withheld until the cut is vouched for.
+**All of these are written.** Every one has an entry in `overrides/sprite_grids.toml`, which is a vouching as well as a grid: somebody looked at the sheet and said how it divides, so the envelope no longer gets a say.
 
-**Every one of them is already written out in `overrides/sprite_grids.toml` as a stub**, grid left at `0 x 0`, in this order. Filling one in is typing two numbers over the zeros, and an entry is a vouching as well as a grid: a hand-counted grid is not re-judged against the envelope, so writing it down releases the GIFs. **75 are still blank.**
-
-**Do not fill them in by hand.** `python -m idleonwikibot.tools.grid_check --version <v>` shows each sheet with the grid drawn on it, redraws as you type, refuses one that does not divide the picture, and writes the entry for you. `--include-suspect` writes every cut as it stands, for looking at.
+They stay listed because the audit still measures them. An entry that has gone stale -- a sheet redrawn in a patch, a grid typed wrong -- shows up here rather than nowhere.
 
 Most of the time there is nothing to choose. Of these 76, **44 have exactly one grid that divides the sheet at all**, so the only question is whether that grid is right. Every sheet is shown at the bottom of this page, in the same order.
 
@@ -37,7 +35,6 @@ Most of the time there is nothing to choose. Of these 76, **44 have exactly one 
 | Grandfrogger | `frogGR` | [open](../generated/exported/1.20a/images/Enemies/Sprites/_other/Grandfrogger.png) | 584x321 | **4 x 3** | 11 | none -- no other grid divides it | art runs off 2.36 cell edges per frame |
 | Valenslime | `slimeR` | [open](../generated/exported/1.20a/images/Enemies/Sprites/Companion/Valenslime.png) | 300x160 | **6 x 5** | 27 | none -- no other grid divides it | the largest frame is 3.6x the median |
 | Penguin | `penguin` | [open](../generated/exported/1.20a/images/Enemies/Sprites/Frostbite%20Tundra/Penguin.png) | 665x288 | **7 x 6** | 42 | none -- no other grid divides it | 2% of the frames are empty; a frame is 1.98 times as wide as it is tall; the largest frame is 3.0x the median |
-| Dreadnaught Captain | `w7b12` | [open](../generated/exported/1.20a/images/Enemies/Sprites/Shimmerfin%20Deep/Dreadnaught%20Captain.png) | 560x360 | **5 x 6** | 29 | none -- no other grid divides it | art runs off 1.21 cell edges per frame; a frame is 1.87 times as wide as it is tall |
 | Motherlode | `Motherlode` | [open](../generated/exported/1.20a/images/Enemies/Sprites/_other/Motherlode.png) | 125x104 | **1 x 1** | 1 | 5x1, 25x1 | 100% of the frames are empty |
 | Dilapidated Slush | `mini3a` | [open](../generated/exported/1.20a/images/Enemies/Sprites/Miniboss/Dilapidated%20Slush.png) | 324x204 | **4 x 3** | 12 | 1x12, 2x6, 3x4, 6x2, 12x1 | art runs off 1.00 cell edges per frame |
 | Frog Nest | `frogNest` | [open](../generated/exported/1.20a/images/Enemies/Sprites/_other/Frog%20Nest.png) | 180x132 | **3 x 3** | 8 | 2x4, 4x2 | art runs off 1.00 cell edges per frame |
@@ -68,6 +65,7 @@ Most of the time there is nothing to choose. Of these 76, **44 have exactly one 
 | Mamooth | `mamoth` | [open](../generated/exported/1.20a/images/Enemies/Sprites/Frostbite%20Tundra/Mamooth.png) | 480x200 | **6 x 5** | 26 | none -- no other grid divides it | a frame is 2.00 times as wide as it is tall |
 | Quenchie | `glass` | [open](../generated/exported/1.20a/images/Enemies/Sprites/Frostbite%20Tundra/Quenchie.png) | 434x264 | **7 x 6** | 40 | none -- no other grid divides it | the largest frame is 1.8x the median |
 | Mashed Potato | `potato` | [open](../generated/exported/1.20a/images/Enemies/Sprites/Yum-Yum%20Desert/Mashed%20Potato.png) | 582x534 | **6 x 6** | 31 | none -- no other grid divides it | the largest frame is 1.8x the median |
+| Dreadnaught Captain | `w7b12` | [open](../generated/exported/1.20a/images/Enemies/Sprites/Shimmerfin%20Deep/Dreadnaught%20Captain.png) | 560x360 | **7 x 6** | 29 | 5x6 | the largest frame is 1.8x the median |
 | Ice Ball | `Iceball` | [open](../generated/exported/1.20a/images/Enemies/Sprites/_other/Ice%20Ball.png) | 250x280 | **5 x 4** | 20 | 1x20, 2x10, 10x2 | a frame is 0.71 times as wide as it is tall; the largest frame is 1.7x the median |
 | Pincermin | `pincermin` | [open](../generated/exported/1.20a/images/Enemies/Sprites/Yum-Yum%20Desert/Pincermin.png) | 300x410 | **5 x 5** | 21 | none -- no other grid divides it | a frame is 0.73 times as wide as it is tall; the largest frame is 1.7x the median |
 | Poisonic Frog | `frogP` | [open](../generated/exported/1.20a/images/Enemies/Sprites/Companion/Poisonic%20Frog.png) | 280x160 | **5 x 5** | 21 | none -- no other grid divides it | the largest frame is 1.8x the median |
@@ -132,10 +130,6 @@ The same list again as pictures, so checking one is scrolling rather than openin
 **Penguin** `penguin` -- 665x288, 42 frames, detector chose **7 x 6**
 
 ![Penguin](../generated/exported/1.20a/images/Enemies/Sprites/Frostbite%20Tundra/Penguin.png)
-
-**Dreadnaught Captain** `w7b12` -- 560x360, 29 frames, detector chose **5 x 6**
-
-![Dreadnaught Captain](../generated/exported/1.20a/images/Enemies/Sprites/Shimmerfin%20Deep/Dreadnaught%20Captain.png)
 
 **Motherlode** `Motherlode` -- 125x104, 1 frames, detector chose **1 x 1**, also fits 5x1, 25x1
 
@@ -256,6 +250,10 @@ The same list again as pictures, so checking one is scrolling rather than openin
 **Mashed Potato** `potato` -- 582x534, 31 frames, detector chose **6 x 6**
 
 ![Mashed Potato](../generated/exported/1.20a/images/Enemies/Sprites/Yum-Yum%20Desert/Mashed%20Potato.png)
+
+**Dreadnaught Captain** `w7b12` -- 560x360, 29 frames, detector chose **7 x 6**, also fits 5x6
+
+![Dreadnaught Captain](../generated/exported/1.20a/images/Enemies/Sprites/Shimmerfin%20Deep/Dreadnaught%20Captain.png)
 
 **Ice Ball** `Iceball` -- 250x280, 20 frames, detector chose **5 x 4**, also fits 1x20, 2x10, 10x2
 
@@ -422,44 +420,109 @@ The same list again as pictures, so checking one is scrolling rather than openin
 
 | Monster | Key | Grid |
 | --- | --- | --- |
+| Crescent Spud | `potatoB` | 6 x 6 |
+| Lazlo | `totem` | 4 x 4 |
+| Lava Slimer | `frogR` | 5 x 5 |
+| Chromatium Frog | `frogW` | 5 x 4 |
+| Ice Ball | `Iceball` | 5 x 4 |
+| Ice Guard | `iceknight` | 4 x 4 |
+| Soda Can | `w4b2` | 6 x 5 |
+| Octodar | `w4c2` | 6 x 6 |
+| Stilted Seeker | `w4c4` | 7 x 6 |
+| Squirrel | `Pet0` | 5 x 5 |
+| Whale | `Pet4` | 5 x 4 |
+| Dilapidated Slush | `mini3a` | 4 x 3 |
+| Mutated Mush | `mini4a` | 4 x 4 |
+| Ghost (sprite-2-132) | `ghost` | 5 x 4 |
+| Dog | `Pet9` | 4 x 4 |
+| Suggma | `w5a1` | 5 x 5 |
+| Stiltmole | `w5a5` | 5 x 5 |
+| Crystal Capybara | `Crystal4` | 5 x 5 |
+| Purgatory Stalker | `w5b2` | 5 x 4 |
+| Lampar | `w5b4` | 5 x 5 |
+| Crawler | `w5c1` | 5 x 5 |
+| Tremor Wurm | `w5c2` | 5 x 4 |
+| Fallen Meteor | `Meteor` | 1 x 1 |
+| Large Fish | `FishBig` | 3 x 2 |
+| Domeo Magmus | `mini5a` | 4 x 4 |
+| Demented Spiritlord | `mini6a` | 4 x 4 |
+| Motherlode | `Motherlode` | 1 x 1 |
+| Demon Hound | `caveA` | 7 x 6 |
+| Mashed Potato | `potato` | 6 x 6 |
+| Axolotl | `Pet12` | 5 x 5 |
+| RIP Tide | `w7d1` | 7 x 6 |
+| Pufferblob | `w7a8` | 6 x 6 |
+| Litterfish | `w7a7` | 7 x 6 |
+| Pincermin | `pincermin` | 5 x 5 |
+| Baby Boa | `snakeG` | 5 x 5 |
+| Shellslug | `w7a4` | 6 x 5 |
+| Whallamus | `w7e1` | 6 x 5 |
+| Santa Snake | `snakeR` | 5 x 5 |
+| Dreadnaught Captain | `w7b12` | 7 x 6 |
+| Frog | `frogG` | 5 x 4 |
+| Balloonfish | `w7a5` | 6 x 6 |
+| Poppy | `poppy` | 7 x 7 |
+| Wickerlight Spirit | `w6b2b` | 6 x 5 |
+| Nutto | `acorn` | 5 x 5 |
+| Abacus Frog | `fm_frog` | 6 x 5 |
+| Bin Goosey | `fm_goose` | 6 x 6 |
+| Pipsqueak | `r0d` | 6 x 6 |
+| Gigafrog | `frogBIG` | 6 x 5 |
 | Rat | `ratB` | 5 x 5 |
+| Bored Bean | `beanG` | 5 x 5 |
+| Slime | `slimeG` | 5 x 4 |
+| Thermister | `thermostat` | 6 x 6 |
+| Purp Mushroom | `mushP` | 6 x 5 |
+| Mafioso | `coconut` | 6 x 6 |
+| Sand Giant | `sandgiant` | 6 x 6 |
+| Sand Castle | `sandcastle` | 6 x 5 |
+| Healing Rune | `rockG` | 3 x 2 |
+| Shielding Rune | `rockB` | 3 x 2 |
+| Ghost (sprite-2-63) | `ghost` | 5 x 5 |
+| Wood Mushroom | `mushW` | 5 x 5 |
+| Valenslime | `slimeR` | 6 x 5 |
+| Bloque | `bloque` | 6 x 5 |
+| Bop Box | `speaker` | 6 x 6 |
+| Penguin | `penguin` | 7 x 6 |
+| Mamooth | `mamoth` | 6 x 5 |
+| Cryosnake | `snakeB` | 5 x 5 |
+| Quenchie | `glass` | 7 x 6 |
+| Sir Stache | `stache` | 6 x 5 |
+| Skeleton Rune | `rockS` | 3 x 2 |
+| Shell Snake | `snakeY` | 5 x 5 |
+| Poisonic Frog | `frogP` | 5 x 5 |
+| Frog Nest | `frogNest` | 3 x 3 |
+| Grandfrogger | `frogGR` | 4 x 3 |
+| King Frog | `frogY` | 5 x 4 |
+| Cactopunk | `cactus` | 5 x 5 |
+| Snakenhotep | `snakeZ` | 5 x 4 |
 
-## Cut automatically (218)
+## Cut automatically (143)
 
 | Monster | Key | Grid |
 | --- | --- | --- |
-| Abacus Frog | `fm_frog` | 6 x 5 |
 | Ancient Golem | `caveC` | 7 x 6 |
 | Ancientfish | `w7b9` | 6 x 5 |
 | Armadillo | `r0b` | 5 x 5 |
-| Axolotl | `Pet12` | 5 x 5 |
 | Baba Yaga | `babayaga` | 6 x 5 |
-| Baby Boa | `snakeG` | 5 x 5 |
 | Baby Troll | `w6a4` | 6 x 6 |
-| Balloonfish | `w7a5` | 6 x 6 |
 | Bamboo Spirit | `w6b1` | 6 x 6 |
 | Beefie | `steakR` | 5 x 5 |
 | Biggie Hours | `babaHour` | 6 x 6 |
 | Biggole Mole | `w5b6` | 5 x 5 |
 | Biggole Wurm | `w4b5` | 5 x 4 |
-| Bin Goosey | `fm_goose` | 6 x 6 |
 | Bloodbone | `skele2` | 6 x 6 |
-| Bloque | `bloque` | 6 x 5 |
 | Boop | `poopD` | 5 x 4 |
-| Bop Box | `speaker` | 6 x 6 |
-| Bored Bean | `beanG` | 5 x 5 |
 | Bronze Champion Ram | `T1a` | 5 x 5 |
 | Bronze Champion Troll | `T2a` | 6 x 6 |
 | Bubba Supreme | `bubbab` | 6 x 6 |
 | Bubba the Seal | `bubba` | 6 x 5 |
 | Bunny | `CritterCard7` | 5 x 4 |
-| Cactopunk | `cactus` | 5 x 5 |
 | Carrotman | `carrotO` | 5 x 5 |
 | Ceramic Spirit | `w6c1` | 6 x 6 |
 | Cheese Nub | `w5a4` | 5 x 5 |
 | Chippy | `Pet5` | 5 x 5 |
 | Choccie | `w4b4` | 6 x 5 |
-| Chromatium Frog | `frogW` | 5 x 4 |
 | Citringe | `w5b3` | 6 x 5 |
 | Clammie | `w4c1` | 6 x 5 |
 | Cool Bird | `Pet10` | 6 x 5 |
@@ -467,11 +530,7 @@ The same list again as pictures, so checking one is scrolling rather than openin
 | Coralcave Crab | `w7a11` | 6 x 5 |
 | Coralcave Guardian | `w7a12` | 6 x 6 |
 | Crabcake | `crabcake` | 5 x 5 |
-| Crawler | `w5c1` | 5 x 5 |
-| Crescent Spud | `potatoB` | 6 x 6 |
-| Cryosnake | `snakeB` | 5 x 5 |
 | Crystal Candalight | `Crystal5` | 5 x 5 |
-| Crystal Capybara | `Crystal4` | 5 x 5 |
 | Crystal Carrot | `Crystal0` | 5 x 5 |
 | Crystal Cattle | `Crystal2` | 6 x 6 |
 | Crystal Crabal | `Crystal1` | 6 x 5 |
@@ -479,36 +538,24 @@ The same list again as pictures, so checking one is scrolling rather than openin
 | Crystal Cuttlefish | `Crystal6` | 5 x 5 |
 | Crystal Glunko | `caveD` | 6 x 6 |
 | Dedotated Ram | `ram` | 5 x 5 |
-| Demented Spiritlord | `mini6a` | 4 x 4 |
 | Dementia | `Dementia` | 3 x 2 |
 | Demon Genie | `demonP` | 7 x 7 |
-| Demon Hound | `caveA` | 7 x 6 |
 | Demonblub | `w7a9` | 6 x 6 |
 | Dig Doug | `shovelR` | 6 x 6 |
-| Dilapidated Slush | `mini3a` | 4 x 3 |
-| Dog | `Pet9` | 4 x 4 |
-| Domeo Magmus | `mini5a` | 4 x 4 |
 | Donut | `w4a3` | 6 x 5 |
 | Doodlefish | `w7a2` | 6 x 6 |
 | Dr Defecaus | `poopBig` | 5 x 4 |
 | Dreadlo | `Dreadlo` | 3 x 2 |
-| Dreadnaught Captain | `w7b12` | 5 x 6 |
 | Eamsy Earl | `w7a3` | 6 x 5 |
 | Eggroll | `w7b4` | 6 x 5 |
 | Eldritch Croaker | `frogGG` | 5 x 5 |
 | Equinox Broadbass | `w7a1` | 6 x 5 |
-| Fallen Meteor | `Meteor` | 1 x 1 |
 | Fire Spirit | `w5b5` | 6 x 5 |
 | Flombeige | `w4c3` | 6 x 5 |
 | Floofie | `sheepB` | 7 x 6 |
 | Flying Worm | `w4b1` | 6 x 5 |
-| Frog | `frogG` | 5 x 4 |
-| Frog Nest | `frogNest` | 3 x 3 |
 | Frost Flake | `flake` | 6 x 5 |
 | Gelatinous Cuboid | `w4b3` | 6 x 5 |
-| Ghost (sprite-2-132) | `ghost` | 5 x 4 |
-| Ghost (sprite-2-63) | `ghost` | 5 x 5 |
-| Gigafrog | `frogBIG` | 6 x 5 |
 | Glaciaxus | `iceBossZ` | 4 x 4 |
 | Glimbo | `w7b3b` | 6 x 6 |
 | Globohopper | `frogD` | 5 x 5 |
@@ -521,39 +568,26 @@ The same list again as pictures, so checking one is scrolling rather than openin
 | Gold | `Gold` | 3 x 2 |
 | Gold Champion Ram | `T1c` | 5 x 5 |
 | Gold Champion Troll | `T2c` | 6 x 6 |
-| Grandfrogger | `frogGR` | 4 x 3 |
 | Green Mushroom | `mushG` | 4 x 4 |
 | Grumblo | `rocky` | 5 x 4 |
-| Healing Rune | `rockG` | 3 x 2 |
 | Hedgehog | `Pet11` | 5 x 5 |
-| Ice Ball | `Iceball` | 5 x 4 |
-| Ice Guard | `iceknight` | 4 x 4 |
 | Imperial Ogre | `r0c` | 6 x 6 |
 | Iron | `Iron` | 3 x 2 |
 | Jellofish | `w7b5` | 6 x 6 |
 | Kelpfish | `w7b6` | 7 x 6 |
 | King Doot | `babaMummy` | 6 x 5 |
-| King Frog | `frogY` | 5 x 4 |
 | Koi Fish | `w7b1b` | 5 x 5 |
-| Lampar | `w5b4` | 5 x 5 |
 | Lantern Spirit | `w6b2` | 6 x 5 |
-| Large Fish | `FishBig` | 3 x 2 |
-| Lava Slimer | `frogR` | 5 x 5 |
-| Lazlo | `totem` | 4 x 4 |
 | Leek Spirit | `w6b4` | 6 x 6 |
-| Litterfish | `w7a7` | 7 x 6 |
 | Lucky Slug | `slugG` | 5 x 5 |
 | Lustre | `Lustre` | 3 x 2 |
 | Maccie | `w5a2` | 5 x 5 |
-| Mafioso | `coconut` | 6 x 6 |
 | Magician Grub | `r0a` | 6 x 5 |
 | Magni Pufferfin | `w7b10` | 7 x 7 |
 | Mallay | `Pet3` | 5 x 4 |
 | Mama Troll | `w6b3` | 7 x 7 |
-| Mamooth | `mamoth` | 6 x 5 |
 | Mantaray | `w7b7` | 7 x 7 |
 | Marble | `Marble` | 1 x 1 |
-| Mashed Potato | `potato` | 6 x 6 |
 | Mechanical Mouse | `Pet7` | 6 x 5 |
 | Medium Fish | `FishMed` | 3 x 3 |
 | Mimic | `mimicA` | 6 x 6 |
@@ -561,33 +595,19 @@ The same list again as pictures, so checking one is scrolling rather than openin
 | Mister Brightside | `w5a3` | 6 x 5 |
 | Molti | `w5b1` | 5 x 5 |
 | Moonmoon | `moonman` | 6 x 5 |
-| Motherlode | `Motherlode` | 1 x 1 |
 | Mr Blueberry | `crabcakeB` | 5 x 5 |
 | Mr Pig | `Pet1` | 5 x 5 |
-| Mutated Mush | `mini4a` | 4 x 4 |
 | Neonscale | `w7b6b` | 7 x 6 |
 | Neyeptune | `eye` | 6 x 5 |
 | Noble Clam | `w7a6` | 6 x 5 |
-| Nutto | `acorn` | 5 x 5 |
-| Octodar | `w4c2` | 6 x 6 |
 | Panda | `Pet8` | 5 x 4 |
-| Penguin | `penguin` | 7 x 6 |
-| Pincermin | `pincermin` | 5 x 5 |
-| Pipsqueak | `r0d` | 6 x 6 |
 | Pirate Deckhand | `w7b11` | 6 x 6 |
 | Pirate Underling | `w7b3` | 6 x 6 |
 | Plasti Doug | `shovelY` | 6 x 6 |
 | Plat | `Plat` | 3 x 2 |
-| Poisonic Frog | `frogP` | 5 x 5 |
 | Poop | `poopSmall` | 4 x 4 |
-| Poppy | `poppy` | 7 x 7 |
 | Potluck | `luckEvent2` | 6 x 5 |
 | Prehistrium | `Prehistrium` | 1 x 1 |
-| Pufferblob | `w7a8` | 6 x 6 |
-| Purgatory Stalker | `w5b2` | 5 x 4 |
-| Purp Mushroom | `mushP` | 6 x 5 |
-| Quenchie | `glass` | 7 x 6 |
-| RIP Tide | `w7d1` | 7 x 6 |
 | Red Mushroom | `mushR` | 5 x 4 |
 | Ricecake | `w6a2` | 6 x 6 |
 | Rift Hivemind | `rift4` | 6 x 6 |
@@ -598,52 +618,30 @@ The same list again as pictures, so checking one is scrolling rather than openin
 | River Spirit | `w6a3` | 6 x 6 |
 | Royal Egg | `w6d1` | 6 x 5 |
 | Samurai Guardian | `w6d3` | 7 x 7 |
-| Sand Castle | `sandcastle` | 6 x 5 |
-| Sand Giant | `sandgiant` | 6 x 6 |
 | Sandy Pot | `jarSand` | 5 x 5 |
-| Santa Snake | `snakeR` | 5 x 5 |
 | Santas Little Helper | `w6c2b` | 6 x 6 |
 | Sheepie | `sheep` | 7 x 6 |
-| Shell Snake | `snakeY` | 5 x 5 |
-| Shellslug | `w7a4` | 6 x 5 |
-| Shielding Rune | `rockB` | 3 x 2 |
 | Silver Champion Ram | `T1b` | 5 x 5 |
 | Silver Champion Troll | `T2b` | 6 x 6 |
-| Sir Stache | `stache` | 6 x 5 |
-| Skeleton Rune | `rockS` | 3 x 2 |
 | Skydoggie Spirit | `w6c2` | 6 x 6 |
-| Slime | `slimeG` | 5 x 4 |
 | Small Fish | `FishSmall` | 3 x 2 |
 | Smoke Devil | `w5b5b` | 6 x 5 |
-| Snakenhotep | `snakeZ` | 5 x 4 |
 | Snelbie | `snailZ` | 7 x 6 |
 | Snowman | `snowball` | 6 x 5 |
-| Soda Can | `w4b2` | 6 x 5 |
 | Spearfish | `w7a10` | 6 x 5 |
 | Spirit Reindeer | `reindeer` | 6 x 6 |
 | Sprout Spirit | `w6a1` | 6 x 5 |
-| Squirrel | `Pet0` | 5 x 5 |
 | Starfire | `Starfire` | 3 x 2 |
-| Stilted Seeker | `w4c4` | 7 x 6 |
-| Stiltmole | `w5a5` | 5 x 5 |
-| Suggma | `w5a1` | 5 x 5 |
 | TV | `w4a2` | 6 x 5 |
 | Target | `target` | 5 x 5 |
-| Thermister | `thermostat` | 6 x 6 |
-| Tremor Wurm | `w5c2` | 5 x 4 |
 | Trench Fish | `w7b1` | 5 x 5 |
 | Tyson | `steak` | 5 x 5 |
-| Valenslime | `slimeR` | 6 x 5 |
 | Vanillie | `w4b4b` | 6 x 5 |
 | Verminous | `fm_rat` | 6 x 6 |
 | Void | `Void` | 3 x 2 |
 | Walking Stick | `branch` | 5 x 5 |
-| Whale | `Pet4` | 5 x 4 |
-| Whallamus | `w7e1` | 6 x 5 |
-| Wickerlight Spirit | `w6b2b` | 6 x 5 |
 | Wild Boar | `Pet2` | 5 x 5 |
 | Wode Board | `plank` | 6 x 6 |
-| Wood Mushroom | `mushW` | 5 x 5 |
 | Woodlin Spirit | `w6a5` | 6 x 5 |
 | Xylobone | `skele` | 6 x 6 |
 
