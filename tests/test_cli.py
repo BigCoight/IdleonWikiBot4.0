@@ -1,0 +1,174 @@
+"""What the command line promises, pinned so a package split cannot quietly move it.
+
+`cli/` is sixteen commands across twelve modules. Nothing else in the tree
+notices if one stops being registered, changes its place in `--help`, or loses a
+flag, because argparse builds the whole surface at runtime out of whatever the
+modules happen to do.
+"""
+
+from __future__ import annotations
+
+import argparse
+from pathlib import Path
+
+import pytest
+
+from cli import COMMAND_MODULES, build_parser
+from cli.common import EXPORTED_ROOT, SECTIONS_ROOT
+
+#: Every command, in the order `--help` lists them. The order is a decision --
+#: pipeline, then comparisons, then patch day -- not an alphabetisation, so it is
+#: written out rather than derived.
+COMMANDS = (
+    "extract",
+    "export",
+    "validate",
+    "logic",
+    "sections",
+    "sections-diff",
+    "assets-diff",
+    "logic-diff",
+    "data-diff",
+    "game",
+    "app",
+    "update",
+    "archive",
+    "changelog",
+    "images",
+    "release",
+)
+
+#: The commands that read or write `exported/`. Three of the diffs once had
+#: `--exported-root` added by hand and four others that use the directory never
+#: declared it at all, so the set is pinned rather than left to whoever edits a
+#: parser next.
+READS_THE_EXPORT = (
+    "export",
+    "validate",
+    "assets-diff",
+    "logic-diff",
+    "data-diff",
+    "update",
+    "images",
+)
+
+
+def _help(*command: str) -> None:
+    """Print one command's help, which argparse does on its way to exiting."""
+    with pytest.raises(SystemExit):
+        build_parser().parse_args([*command, "--help"])
+
+
+def test_help_lists_the_sixteen_commands_in_order(
+    capsys: pytest.CaptureFixture[str],
+) -> None:
+    # A command module left out of COMMAND_MODULES disappears with no error at
+    # all -- argparse only knows what it was told -- and a reordered tuple
+    # silently reshuffles the help of the one document a new reader starts from.
+    _help()
+    text = capsys.readouterr().out
+    positions = [text.index(name) for name in COMMANDS]
+    assert positions == sorted(positions), "commands are out of their stated order"
+
+
+def test_every_command_module_registers_itself() -> None:
+    for module in COMMAND_MODULES:
+        assert callable(module.add_parser), f"{module.__name__} has no add_parser"
+
+
+def test_every_command_sets_a_callable_handler() -> None:
+    # `main` asserts this at run time; asserting it here means a command whose
+    # handler was never wired up fails the suite rather than the operator.
+    for command, argv in _minimal_invocations().items():
+        args = build_parser().parse_args(argv)
+        assert callable(args.handler), f"{command} left no handler"
+
+
+def test_the_export_root_is_declared_wherever_the_export_is_used(
+    capsys: pytest.CaptureFixture[str],
+) -> None:
+    for command in COMMANDS:
+        _help(command)
+        text = capsys.readouterr().out
+        declared = "--exported-root" in text
+        assert declared == (command in READS_THE_EXPORT), (
+            f"{command} {'declares' if declared else 'does not declare'} "
+            f"--exported-root, which is not what READS_THE_EXPORT says"
+        )
+
+
+def test_archive_capture_declares_the_export_root_too(
+    capsys: pytest.CaptureFixture[str],
+) -> None:
+    # `archive capture` is a subcommand, so it is not in COMMANDS, but it reads
+    # `exported/<version>/` exactly as `update` does.
+    _help("archive", "capture")
+    assert "--exported-root" in capsys.readouterr().out
+
+
+def test_the_roots_default_to_the_repository_and_not_the_working_directory() -> None:
+    # Run from anywhere, the defaults have to point at this checkout. A relative
+    # default would silently extract into whatever directory happened to be current.
+    assert SECTIONS_ROOT.is_absolute()
+    assert EXPORTED_ROOT.is_absolute()
+    args = build_parser().parse_args(["sections", "--version", "1.19"])
+    assert args.sections_root == SECTIONS_ROOT
+
+
+def test_a_bare_markdown_flag_is_distinguishable_from_no_flag_at_all() -> None:
+    # `--markdown` means "the default directory" and `--markdown DIR` means DIR,
+    # so both a bare flag and an absent one give None and the value cannot say
+    # which happened. This used to be settled by looking at `sys.argv`, which is
+    # the process's argv -- so `main(["logic", ..., "--markdown"])` wrote nothing
+    # and reported success. SUPPRESS leaves the attribute off instead.
+    parser = build_parser()
+    absent = parser.parse_args(["logic", "--version", "1.19"])
+    assert not hasattr(absent, "markdown")
+
+    bare = parser.parse_args(["logic", "--version", "1.19", "--markdown"])
+    assert hasattr(bare, "markdown")
+    assert bare.markdown is None
+
+    explicit = parser.parse_args(
+        ["logic", "--version", "1.19", "--markdown", "somewhere"]
+    )
+    assert explicit.markdown == Path("somewhere")
+
+
+def test_an_unknown_command_is_rejected_rather_than_ignored() -> None:
+    with pytest.raises(SystemExit):
+        build_parser().parse_args(["nosuchcommand"])
+
+
+def _minimal_invocations() -> dict[str, list[str]]:
+    """The shortest argument list each command accepts, for parser-level checks."""
+    version = ["--version", "1.19"]
+    pair = ["1.18", "1.19"]
+    return {
+        "extract": ["extract", *version],
+        "export": ["export", *version],
+        "validate": ["validate", *version, "--reference", "somewhere"],
+        "logic": ["logic", *version],
+        "sections": ["sections", *version],
+        "sections-diff": ["sections-diff", *pair],
+        "assets-diff": ["assets-diff", *pair],
+        "logic-diff": ["logic-diff", *pair],
+        "data-diff": ["data-diff", *pair],
+        "game": ["game"],
+        "app": ["app"],
+        "update": ["update", "--label", "1.20"],
+        "archive list": ["archive", "list"],
+        "archive capture": ["archive", "capture", *version],
+        "archive relabel": ["archive", "relabel", "1.19", "1.19a"],
+        "archive forget": ["archive", "forget", "1.19"],
+        "changelog": ["changelog"],
+        "images": ["images", *version],
+        "release": ["release"],
+    }
+
+
+def test_the_parser_is_built_fresh_each_time() -> None:
+    # argparse parsers hold mutable state; a shared one would accumulate defaults
+    # between calls, which matters because the tests and `main` both build one.
+    assert build_parser() is not build_parser()
+    assert isinstance(build_parser(), argparse.ArgumentParser)
