@@ -337,10 +337,12 @@ this branch began at 10:12.
 - **`run_update` stays at 69 lines** -- decision 106.
 - **`cli/archive.py` 191 and `cli/diff.py` 155 exceed Task 02's cap** -- decision
   105.
-- **Four `python -m cli` references remain**: three in `RELEASES.md`, which now
-  carries a note saying the command was renamed and that older entries record
-  what was true on the day, and one in decision 102, which is counting the
-  command being replaced.
+- **Ten `python -m cli` references remain, none of them a live instruction.**
+  Three are released entries in `RELEASES.md`, left as written because a release
+  note records what was true on the day; a fourth is the preamble note added
+  there to say so. One is in decision 102, counting the command being replaced.
+  The other five are in this file: the brief's own original measurement, its
+  acceptance grep, and this section quoting both.
 - **43 functions remain over 40 lines**, 2.7% of 1,583 and the lowest share yet.
   Everything over 60 was split except the one above.
 
