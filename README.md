@@ -33,15 +33,17 @@ idleonwikibot/    the code -- one package, so `python -m idleonwikibot` works
   diff/ store/    comparing versions, and archiving them
   app/ tools/ cli/  the local server, the evidence miners, the commands
   templates/      jinja2, shipped with the code
+  overrides/      hand-confirmed TOML: data the package needs in order to run
 
 generated/        deletable at any moment; two commands rebuild all of it
   sections/ exported/ cache/
+  exported/<version>/  repo, list, ts, logic and that build's changelog page
 
 archive/          NOT regenerable, and the only copy there will ever be. Steam
                   overwrites the bundle in place, so a build not captured on the
                   day is gone. It is a sibling of `generated/`, never a child.
 
-tests/ docs/ overrides/ changes/
+tests/ docs/
 ```
 
 Both trees are gitignored. The difference between them is the reason they are not
@@ -228,8 +230,9 @@ Nothing was rebuilt. Pass --force to do it anyway.
 
 The report is four comparisons, inventory first -- a section that appeared means
 the bot is not reading something the game now ships, and that outranks a number
-moving. It is also written to `docs/changelog/<label>.md`, because a report that
-only reaches the scrollback accumulates nothing.
+moving. It is also written to `generated/exported/<label>/changelog.md`, beside that
+build's other output, because a report that only reaches the scrollback
+accumulates nothing.
 
 ### The archive
 
@@ -292,14 +295,33 @@ at all, and the tool says so rather than doing half the job.
 
 Two stores, because neither replaces the other. `generated/cache/blobs/` is keyed by
 content hash and deduplicated across every version, so art a patch has since
-redrawn is still readable; `generated/exported/<v>/images/` is one directory of ordinary
-PNGs named the way a person would name them. Both are gitignored and both rebuild
-from an archived pak.
+redrawn is still readable; `generated/exported/<v>/images/` is ordinary PNGs named
+the way a person would name them. Both are gitignored and both rebuild from an
+archived pak.
 
 Names are not unique, so they are made unique rather than assumed to be: measured
 on 1.20, 352 display names cover 1,566 images and `DONTFILL` alone covers 278, so
 a shared name becomes `DONTFILL (Ccards27).png`. The 76.1% with no display name
 keep the game's own internal name, which is unique across all 17,440.
+
+The files sit in a directory per family -- `UISkillIcon/` holds all 690 of them
+(decision 123) -- inside a folder for whatever accounts for them. **The
+repository decides that** where one does (decision 125): the 2,412 pictures whose
+filename is an item's internal name go to `Item/`, the 112 that are a monster's
+go to `Enemies/`, and a family with a confirmed binding goes to that repository's
+category. The other 76% have no repository behind them, so their folder is
+clustered from the family names instead -- `aBrewBar` and `aBrewBox` under
+`aBrew/` -- and `overrides/asset_groups.toml` overrides that wherever the names
+do not say enough, as with the cards (decision 124).
+
+A family needs two members to earn a directory, because 2,377 of the 3,284 have
+exactly one; those and the images with no trailing number go to `_loose/`. The
+game's 2,244 `_x1` copies are left out entirely -- they stay in the catalogue,
+which is what the asset diff reads, but nobody wants to scroll past a second copy
+of every picture (decision 126). On 1.20a that is 15,196 files under 309
+top-level folders, with none loose among them. Names do not change with the
+layout: uniqueness stays global, so a picture is not renamed by gaining or losing
+a sibling.
 
 A capture that lacks an artefact records that it lacks it, and a comparison that
 needs a missing one says which command writes it rather than reporting no

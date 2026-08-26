@@ -30,7 +30,7 @@ from pathlib import Path
 PACKAGE_ROOT = Path(__file__).resolve().parent
 
 #: The checkout. Everything a human maintains or the tools write for one --
-#: `docs/`, `overrides/`, `changes/`, `RELEASES.md` -- hangs off this.
+#: `docs/`, `RELEASES.md`, and the archive -- hangs off this.
 REPO_ROOT = PACKAGE_ROOT.parent
 
 #: Regenerable, and freely deletable. Two commands rebuild all of it from the
@@ -51,20 +51,30 @@ CACHE_ROOT = GENERATED_ROOT / "cache"
 #: rebuilt from anything, and the only copy of the game files it holds.
 ARCHIVE_ROOT = REPO_ROOT / "archive"
 
-#: Hand-maintained TOML: anything a human worked out and confirmed.
-OVERRIDES_DIR = REPO_ROOT / "overrides"
+#: Hand-maintained TOML: anything a human worked out and confirmed. Inside the
+#: package, not beside it (decision 115): being hand-edited was the argument for
+#: keeping it at the root, and it loses to these being data the package needs in
+#: order to run at all, exactly as `templates/` is. `versions.toml` is written by
+#: `capture` as well as read, so it was never purely hand-maintained either.
+OVERRIDES_DIR = PACKAGE_ROOT / "overrides"
 
 #: Prose, plus the reports the tools write for a human to read.
 DOCS_ROOT = REPO_ROOT / "docs"
 
-#: The *game's* patch notes, one file per captured build. Not `RELEASES.md`,
-#: which is this project's own history -- two things called changelog in one
-#: repository is a trap every future reader walks into once.
-CHANGELOG_ROOT = DOCS_ROOT / "changelog"
+# The *game's* patch notes have no root of their own. `update` writes one page
+# per build to `EXPORTED_ROOT / <label> / "changelog.md"`, beside that build's
+# repo, list, ts and logic output, so everything one capture produced sits in one
+# directory. They were committed at `docs/changelog/` until decision 115; they
+# are output like the rest of this tree now, and the comparison can be run again
+# from the archive whenever a page is wanted back.
+#
+# Not `RELEASES.md`, which is this project's own history -- two things called
+# changelog in one repository is a trap every future reader walks into once.
 
 #: Unreleased change fragments, one per task, which `release` folds into
-#: `RELEASES.md` on `main` after a merge.
-CHANGES_ROOT = REPO_ROOT / "changes"
+#: `RELEASES.md` on `main` after a merge. Under `.claude/` because a task worker
+#: writes them and nothing else reads them (decision 115).
+CHANGES_ROOT = REPO_ROOT / ".claude" / "changes"
 
 #: jinja2 templates. Part of the code, so inside the package.
 TEMPLATES_ROOT = PACKAGE_ROOT / "templates"

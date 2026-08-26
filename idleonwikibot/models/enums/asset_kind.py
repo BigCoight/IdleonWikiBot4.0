@@ -40,5 +40,9 @@ class NamedBy(StrEnum):
     #: The filename carries a scene id, and the game's own scene table gives that
     #: id a map name.
     Scene = "Scene"
+    #: The filename *is* a monster's registration key, so the monster's display
+    #: name is unarguably the asset's subject. Exactly the claim :attr:`Item`
+    #: makes, over the other of the game's two id namespaces (decision 117).
+    Monster = "Monster"
     #: Nothing names it yet.
     Unnamed = "Unnamed"

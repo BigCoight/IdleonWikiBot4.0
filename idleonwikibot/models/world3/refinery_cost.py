@@ -4,7 +4,7 @@ from __future__ import annotations
 
 from idleonwikibot.models.base import Model
 from idleonwikibot.models.common.component import Component
-from idleonwikibot.models.types import DisplayText
+from idleonwikibot.models.types import DisplayText, ShippedName
 
 
 class RefineryCost(Model):
@@ -17,6 +17,10 @@ class RefineryCost(Model):
 
     name: DisplayText
     cost: list[Component] = []
+    #: The salt this slot refines, by its shipped name -- `Refinery1` is
+    #: `Redox Salts`. `name` above is the internal id.
+    display_name: ShippedName = None
+
 
     class Meta:
         match_on = "name"

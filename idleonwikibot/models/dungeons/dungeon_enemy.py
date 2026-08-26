@@ -3,7 +3,7 @@
 from __future__ import annotations
 
 from idleonwikibot.models.base import Model
-from idleonwikibot.models.types import Count, Numeric
+from idleonwikibot.models.types import Count, Numeric, ShippedName
 
 
 class DungeonEnemy(Model):
@@ -29,6 +29,9 @@ class DungeonEnemy(Model):
     coins: Count
     item_drop_chance: Numeric
     card_drop_chance: Numeric
+
+    #: The monster's shipped name, the same one `MonsterRepo` carries.
+    display_name: ShippedName = None
 
     class Meta:
         match_on = "internal_name"

@@ -260,7 +260,7 @@ def main() -> None:
 
     wanted = used_indexes(args.source, ragged_sections(args.version, sections))
 
-    named = write_overrides(entries, ROOT / "overrides/section_indexes.toml")
+    named = write_overrides(entries, paths.OVERRIDES_DIR / "section_indexes.toml")
     unknown = write_unknowns(entries, wanted, ROOT / "docs/unknown-indexes.md")
 
     by_rule = sum(1 for e in entries.values() if e.confidence == "rule")

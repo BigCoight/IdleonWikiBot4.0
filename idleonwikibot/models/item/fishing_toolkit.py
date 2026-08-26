@@ -3,7 +3,7 @@
 from __future__ import annotations
 
 from idleonwikibot.models.base import Model, column
-from idleonwikibot.models.types import Count, DisplayText
+from idleonwikibot.models.types import Count, DisplayText, ShippedName
 
 
 class FishingToolkit(Model):
@@ -26,6 +26,10 @@ class FishingToolkit(Model):
     fishing_exp: Count = column(5)
     fishing_speed: Count = column(6)
     fishing_power: Count = column(7)
+
+    #: The tackle item's shipped name -- `Weight1` is `Wormie Weight`. `None`
+    #: for the two slots the game ships no item for.
+    display_name: ShippedName = None
 
     class Meta:
         width = 8

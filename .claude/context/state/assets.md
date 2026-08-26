@@ -23,7 +23,30 @@ That 38.6 MB is the one-off seed for the content-addressed blob store in decisio
 30. **Per-patch image churn is not measured** — only one asset manifest has ever
 been captured. Measure it at the second capture.
 
-### Naming, re-measured 2026-08-25 after the scene table landed
+### Naming, re-measured 2026-08-26 on 1.20a
+
+| Route | Assets named |
+| --- | ---: |
+| Item | 2,412 |
+| Family | 1,163 |
+| Resource | 1,083 |
+| Scene | 320 |
+| **Monster — new, decision 126** | **77** |
+| **Named** | **5,055 of 18,311 — 27.6%** |
+| Unnamed | 13,256 |
+
+`AssetRepo` had four routes and none of them was the other half of the game's two
+id namespaces, so `Boss2A.png` sat unnamed while `MonsterRepo` held its name --
+Efaunt. Measured exhaustively: **78 of the 13,234 unnamed image stems are an
+exact key in any repository at all**, and 77 of those are monsters. There is no
+larger seam of this kind left.
+
+**72 of the 353 gathered families need no binding at all**: every one of their
+files is already named, almost always because the filename *is* an item's
+internal name. Ten of them were sitting in the review round until decision 122
+took them out. 270 are genuinely open.
+
+### Naming on 1.19, measured 2026-08-25 after the scene table landed
 
 | Route | Assets named |
 | --- | ---: |

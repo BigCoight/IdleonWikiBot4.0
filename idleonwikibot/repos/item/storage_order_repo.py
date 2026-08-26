@@ -4,6 +4,7 @@ from __future__ import annotations
 
 from idleonwikibot.models.item.storage_order import StorageOrder
 from idleonwikibot.repos.base import Repository
+from idleonwikibot.repos.names import NameSource
 
 #: Which groups of ``PlayerCapacities`` hold orderings. The section has three:
 #: 0 is the inventory bags, 1 the storage chests, and 2 is the material-bag
@@ -23,6 +24,7 @@ class StorageOrderRepo(Repository[StorageOrder]):
     sections = ("PlayerCapacities",)
     category = "Item"
     ts_keyed = True
+    names_from = NameSource.ITEM
 
     def build(self) -> None:
         groups = self.section()

@@ -3,7 +3,7 @@
 from __future__ import annotations
 
 from idleonwikibot.models.base import Model, column
-from idleonwikibot.models.types import Count, DisplayText, Numeric
+from idleonwikibot.models.types import Count, DisplayText, Numeric, ShippedName
 
 
 class SaltLick(Model):
@@ -15,6 +15,9 @@ class SaltLick(Model):
     base_bonus: Numeric = column(3)
     max_level: Count = column(4)
     cost_inc: Numeric = column(5)
+
+    #: The upgrade item's shipped name -- `Refinery1` is `Redox Salts`.
+    display_name: ShippedName = None
 
     class Meta:
         width = 6

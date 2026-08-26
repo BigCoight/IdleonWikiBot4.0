@@ -146,7 +146,8 @@ in this directory, so they never collide and never need renumbering.
     applies to briefs and to these decisions themselves.
 
 95. **A task declares a bump level; the number is assigned at merge.** A worker
-    writes `changes/<NN>-<slug>.md` carrying `bump: minor | patch` and a `format`
+    writes `.claude/changes/<NN>-<slug>.md` carrying `bump: minor | patch` and a
+    `format`
     flag. It never picks a number and never edits `RELEASES.md`.
 
     **Why this survives parallelism:** branches run in parallel, but merging into
@@ -163,7 +164,7 @@ in this directory, so they never collide and never need renumbering.
     `pyproject.toml` under `[tool.idleonwikibot]`, not `[project]` -- that table
     would declare this installable, which it is not.
 
-    **`RELEASES.md`, never "changelog".** `docs/changelog/` is the *game's* patch
+    **`RELEASES.md`, never "changelog".** The changelog directory is the *game's* patch
     notes and the app serves them; two things by that name is a trap.
 
 102. **The whole codebase moves into one package, `idleonwikibot/`.** The
@@ -322,3 +323,23 @@ in this directory, so they never collide and never need renumbering.
 
      `OVERRIDES_DIR` moves from `REPO_ROOT` to `PACKAGE_ROOT` -- exactly the
      distinction decision 103 named, and `tests/test_paths.py` already pins it.
+
+116. **The game's patch notes are per-build output, and not committed.** The
+     maintainer, 2026-08-26, mid-task, amending decision 115.
+
+     `generated/exported/<label>/changelog.md` -- beside that build's `repo/`,
+     `list/`, `ts/` and `logic/`, so one capture's output is one directory. The
+     comparison can be re-run from the archive whenever a page is wanted back,
+     which is what makes not committing them safe.
+
+     This removes the trap decision 115 was written around: no negation rule, no
+     `generated/*` spelling, and no test asking git whether the pages are
+     ignored. Root is 13 entries -> 11, not the 10 that decision predicted --
+     only two of the three moves take a root entry away, since `docs/` still
+     holds the rest of the prose.
+
+     `CHANGELOG_ROOT` is gone rather than repointed. A per-build file is not a
+     root, and `update` already takes `--exported-root`, so `write_markdown`
+     derives the page from that. That is the substantive half: with two roots
+     the page can be written somewhere the export is not, and a report nobody
+     finds is decision 28 undone quietly.

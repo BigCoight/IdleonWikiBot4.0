@@ -4,6 +4,7 @@ from __future__ import annotations
 
 from idleonwikibot.models.dungeons.dungeon_enemy import DungeonEnemy
 from idleonwikibot.repos.base import Repository
+from idleonwikibot.repos.names import NameSource
 
 #: Columns of a `DungMobs` row.
 HEALTH, DAMAGE, CREDIT1, CREDIT2, CARD_VALUE, COINS, ITEM_CHANCE, CARD_CHANCE = range(8)
@@ -19,6 +20,7 @@ class DungeonEnemyRepo(Repository[DungeonEnemy]):
 
     sections = ("DungMobs",)
     category = "Dungeon"
+    names_from = NameSource.MONSTER
 
     def build(self) -> None:
         for name, row in self.section().items():
