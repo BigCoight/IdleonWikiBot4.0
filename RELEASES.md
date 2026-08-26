@@ -1,8 +1,8 @@
 # Releases
 
 This project's own version history. **Not the game's** — game patches are in
-[`generated/exported/changelog/`](generated/exported/changelog/), one file per
-captured build, and the two
+`generated/exported/<version>/changelog.md`, one page per captured build, and the
+two
 must not be confused. This file says what *we* changed; that directory says what
 *Krome* changed.
 

@@ -329,13 +329,19 @@ def build_changelog(
     )
 
 
-def write_markdown(changelog: Changelog, destination: Path) -> Path:
-    """Write the report to ``<destination>/<new label>.md``.
+def write_markdown(changelog: Changelog, exported_root: Path) -> Path:
+    """Write the report to ``<exported_root>/<new label>/changelog.md``.
 
     Decision 28: the comparison can always be run again from the archive, but a
     report that only ever reaches the scrollback accumulates nothing.
+
+    Beside that build's ``repo/``, ``list/``, ``ts/`` and ``logic/`` rather than
+    in a directory of its own, so one capture's output is one directory. Taking
+    the export root rather than a changelog root is what makes that true by
+    construction: the page cannot be written somewhere the export is not.
     """
+    destination = exported_root / changelog.new.label
     destination.mkdir(parents=True, exist_ok=True)
-    path = destination / f"{changelog.new.label}.md"
+    path = destination / "changelog.md"
     path.write_text(changelog.markdown(), encoding="utf-8")
     return path

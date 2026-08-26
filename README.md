@@ -37,7 +37,7 @@ idleonwikibot/    the code -- one package, so `python -m idleonwikibot` works
 
 generated/        deletable at any moment; two commands rebuild all of it
   sections/ exported/ cache/
-  exported/changelog/  the exception: output, but committed
+  exported/<version>/  repo, list, ts, logic and that build's changelog page
 
 archive/          NOT regenerable, and the only copy there will ever be. Steam
                   overwrites the bundle in place, so a build not captured on the
@@ -46,13 +46,9 @@ archive/          NOT regenerable, and the only copy there will ever be. Steam
 tests/ docs/
 ```
 
-Both trees are gitignored, bar the one line saying otherwise. The difference
-between them is the reason they are not one directory: everything under
-`generated/` can be rebuilt from the installed game, and nothing under `archive/`
-can be rebuilt from anything. The changelog pages are the exception in both
-senses -- `update` writes them, so they are output, but they are the only part of
-a patch's record git holds, so they are committed anyway and `.gitignore` carries
-a negation rule with the reasoning beside it.
+Both trees are gitignored. The difference between them is the reason they are not
+one directory: everything under `generated/` can be rebuilt from the installed
+game, and nothing under `archive/` can be rebuilt from anything.
 
 ## Getting started
 
@@ -234,9 +230,9 @@ Nothing was rebuilt. Pass --force to do it anyway.
 
 The report is four comparisons, inventory first -- a section that appeared means
 the bot is not reading something the game now ships, and that outranks a number
-moving. It is also written to `generated/exported/changelog/<label>.md`, because a
-report that only reaches the scrollback accumulates nothing. That directory is
-the one thing under `generated/` that is committed, and `.gitignore` says why.
+moving. It is also written to `generated/exported/<label>/changelog.md`, beside that
+build's other output, because a report that only reaches the scrollback
+accumulates nothing.
 
 ### The archive
 

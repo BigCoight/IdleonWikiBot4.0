@@ -10,10 +10,14 @@ why it is asserted rather than looked at.
 
 from __future__ import annotations
 
-import subprocess
 from pathlib import Path
+from types import SimpleNamespace
+from typing import cast
+
+import pytest
 
 from idleonwikibot import paths
+from idleonwikibot.cli import build_parser
 
 
 def test_the_package_root_is_the_package() -> None:
@@ -32,7 +36,6 @@ def test_the_repository_root_is_one_level_above_the_package() -> None:
 def test_the_committed_directories_are_where_they_are_said_to_be() -> None:
     assert (paths.OVERRIDES_DIR / "versions.toml").is_file()
     assert paths.DOCS_ROOT.is_dir()
-    assert paths.CHANGELOG_ROOT.is_dir()
     assert paths.CHANGES_ROOT.is_dir()
     assert (paths.TEMPLATES_ROOT / "app" / "base.html").is_file()
 
@@ -45,46 +48,49 @@ def test_the_overrides_are_inside_the_package() -> None:
     assert paths.OVERRIDES_DIR.parent == paths.PACKAGE_ROOT
 
 
-def test_the_changelog_is_output_and_the_fragments_are_not() -> None:
-    # Two directories that were both at the root and are now in opposite places,
-    # because they are opposite things. `update` *writes* the changelog, so it
-    # belongs with the other output; a task worker writes a release fragment, so
-    # it belongs with the rest of the task material.
-    assert paths.CHANGELOG_ROOT.parent == paths.EXPORTED_ROOT
+def test_the_release_fragments_live_with_the_task_material() -> None:
+    # It moved out of the root with the changelog, and to the opposite place,
+    # because they are opposite things: `update` writes a changelog page, so that
+    # is output; a task worker writes a release fragment, so that is task
+    # material. Asserting existence alone would not have caught either move.
     assert paths.CHANGES_ROOT.parent == paths.REPO_ROOT / ".claude"
 
 
-def test_the_changelog_pages_are_not_ignored_though_generated_is() -> None:
-    """The trap decision 115 exists to defuse.
+def test_the_changelog_page_is_written_beside_that_builds_other_output(
+    tmp_path: Path,
+) -> None:
+    """The maintainer's call, amending decision 115.
 
-    `generated/` is gitignored and these pages are the only part of a patch's
-    record git holds, because the archive is local. A `.gitignore` written the
-    obvious way -- `generated/` rather than `generated/*` -- stops git descending
-    and makes the negation rule below it unreachable, so a future page is never
-    added and the files sit there on disk looking saved.
+    The patch notes are output like everything else ``update`` writes, so they
+    are neither committed nor given a directory of their own; each page sits with
+    the ``repo/``, ``list/``, ``ts/`` and ``logic/`` of the same build.
 
-    Asked of `check-ignore` rather than `ls-files`, because a tracked file stays
-    tracked after it becomes ignored: the damage shows up only on the *next*
-    page, which is far too late to notice.
+    Taking the export root rather than a changelog root is what makes that true
+    by construction -- with two roots the page can be written somewhere the
+    export is not, and a report nobody finds is decision 28 undone quietly.
     """
-    def ignored(path: Path) -> bool:
-        return (
-            subprocess.run(
-                ["git", "check-ignore", "-q", str(path)],
-                cwd=paths.REPO_ROOT,
-                capture_output=True,
-            ).returncode
-            == 0
-        )
+    from idleonwikibot.store.report import Changelog, write_markdown
 
-    pages = sorted(paths.CHANGELOG_ROOT.glob("*.md"))
-    assert pages
-    assert not any(ignored(page) for page in pages)
-    # A page that does not exist yet is the case that actually matters.
-    assert not ignored(paths.CHANGELOG_ROOT / "9.99.md")
-    # ...and the rest of the tree is still ignored, or the rule is too wide.
-    assert ignored(paths.SECTIONS_ROOT)
-    assert ignored(paths.EXPORTED_ROOT / "1.19")
+    # A stand-in rather than a real Changelog: `write_markdown` reads the new
+    # label and calls `markdown()`, and building a real one needs two archive
+    # entries, which would make this a test of the archive instead.
+    class _Page:
+        new = SimpleNamespace(label="1.21")
+
+        def markdown(self) -> str:
+            return "# 1.21\n"
+
+    page = write_markdown(cast(Changelog, _Page()), tmp_path)
+    assert page == tmp_path / "1.21" / "changelog.md"
+    assert page.read_text(encoding="utf-8")
+
+
+def test_update_has_no_changelog_root_of_its_own() -> None:
+    # The second half of the same point: one root, so the two cannot disagree.
+    with pytest.raises(SystemExit):
+        build_parser().parse_args(
+            ["update", "--label", "1.21", "--changelog-root", "somewhere"]
+        )
 
 
 def test_templates_are_inside_the_package_and_not_beside_it() -> None:
@@ -110,8 +116,7 @@ def test_the_archive_is_not_under_generated() -> None:
 
 
 def test_the_defaults_the_cli_hands_out_are_these_roots() -> None:
-    from idleonwikibot.cli import build_parser
-
     args = build_parser().parse_args(["export", "--version", "1.19"])
     assert args.sections_root == paths.SECTIONS_ROOT
     assert args.exported_root == paths.EXPORTED_ROOT
+
