@@ -43,6 +43,10 @@ release that made the move says so in its own entry.
 
 ---
 
+## 4.7.1 — 2026-08-26
+
+- Board: Task 18 done at 4.7.0; executive summary re-measured.
+
 ## 4.7.0 — 2026-08-26
 
 - The sheet a monster is drawn on can now be written down.
