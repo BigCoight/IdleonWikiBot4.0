@@ -179,11 +179,25 @@ Three things were tried and dropped, recorded so they are not tried again:
 signal at all -- `rift1` is 0% single-blob and is a correct cut; and
 **`HeightOfMonster` as the frame height** is right 140 of 223 times.
 
-Folders under `Sprites/`: the world for 112, `Companion` for 15
-(`overrides/sprite_groups.toml`), `_other` for the rest. **No titan and no world
-boss has a sprite sheet** -- `TitanRepo`'s 35 names are in no monster table and
-`BossDetailRepo`'s 18 keys have no sheets -- so those folders would hold
-nothing. The four `mini*` and six `T1`/`T2` champions are waiting on a name.
+Folders under `Sprites/`, in the order they are asked (decision 138), each
+sheet written once:
+
+| Source | Sheets |
+| --- | ---: |
+| `overrides/sprite_groups.toml` -- `Rift` 5, `Miniboss` 4 | 9 |
+| the world `MapDataRepo` gives | 112 |
+| `Companion`, from `CompanionRepo` | 68 |
+| `_other` | 30 |
+
+**`CompanionRepo` is the companion roster**, checked against
+`idleon.wiki/wiki/Pets`: all 65 companions that page names are in it, none
+missing. The 104 beyond it are ones the wiki, last updated four months ago, has
+not caught up on. 94 sheets are both a world monster and a companion, which is
+why the world is asked first.
+
+**No titan and no world boss has a sprite sheet** -- `TitanRepo`'s 35 names are
+in no monster table and `BossDetailRepo`'s 18 keys have no sheets -- so neither
+folder would hold anything.
 
 ### The unnamed sweep
 

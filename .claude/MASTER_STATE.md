@@ -9,7 +9,7 @@ IdleonWikiBot 4.0 extracts Legends of Idleon's game data from the shipped
 JavaScript bundle and publishes it to idleon.info and a wiki. It is a complete
 rewrite of 3.0 — same data, new architecture, AST-based rather than regex-based.
 
-**Build state: working and clean.** Re-measured 2026-08-26 after Task 18: **78 repositories**, **29,751 rows** on capture `1.20a`, **1,099 tests**, `ruff` and `mypy --strict` clean over **384 files**. Seven captures archived, the last two carrying their own bundle and pak. Port coverage **75 of 160 (47%)**. The image export is **14,914 files in 8 top-level folders**, from 309, and reconciles by file against the 17,440-image catalogue. **284 monster animations** are cut from the sprite sheets -- the 101 of 198 cuts that sit inside the envelope of the cuts known to be right; the other 97 are withheld and listed for a human.
+**Build state: working and clean.** Re-measured 2026-08-26 after Task 18: **78 repositories**, **29,751 rows** on capture `1.20a`, **1,105 tests**, `ruff` and `mypy --strict` clean over **384 files**. Seven captures archived, the last two carrying their own bundle and pak. Port coverage **75 of 160 (47%)**. The image export is **14,914 files in 8 top-level folders**, from 309, and reconciles by file against the 17,440-image catalogue. **284 monster animations** are cut from the sprite sheets -- the 101 of 198 cuts that sit inside the envelope of the cuts known to be right; the other 97 are withheld and listed for a human.
 
 The "4,683 rows" this line used to carry does not reconcile with anything the
 export prints: `python -m idleonwikibot export --version 1.19` now reports **27,471 rows

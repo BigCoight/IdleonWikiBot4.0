@@ -6,36 +6,52 @@ opposite sides of a stage boundary: the **image export** files the sheet, and th
 animations are in ``Companion/`` is the reading nobody wants, and it is the sort
 of thing that happens when one rule is written twice.
 
-Three sources, in this order:
+**A monster is usually several things at once**, so the order is the design.
+94 of 219 sheets are both a world monster and a companion -- Green Mushroom is a
+Blunder Hills monster you can also own -- and all five Rift monsters are
+companions too. Each sheet is written once, so:
 
-1. a hand-written group in ``overrides/sprite_groups.toml`` -- ``Companion``,
-   ``Miniboss``. First for decision 124's reason: the entries worth writing down
-   are the ones the automatic answer gets wrong.
-2. the **world** ``MapDataRepo`` places the monster in, which covers 112 of 219
-   sheets and is the game saying so outright.
-3. :data:`NO_WORLD` for the rest -- 91 crystals, bosses, rift monsters and
-   spawned-only enemies that appear in no map table at all. Naming a folder for
-   them out of the shape of their ids would be decision 22 in a new place.
-
-Nothing on 1.20a is in both a group and a world, since a companion is in no map
-table either -- but the order is stated rather than left to luck.
+1. a group in ``overrides/sprite_groups.toml`` -- ``Rift``, ``Miniboss``. First
+   because these are the cases where the derived answer is true and unhelpful:
+   every Rift monster is in the companion table, and the Rift is still where you
+   would look for one.
+2. the **world** ``MapDataRepo`` places the monster in, which covers 112 sheets
+   and is the game saying so outright. Before the companion table on the
+   maintainer's call: a Blunder Hills monster belongs under Blunder Hills, even
+   though you can also own it.
+3. ``Companion`` where ``CompanionRepo`` has the monster -- 68 sheets once the
+   first two have taken theirs. **That table is the roster**: checked against
+   the wiki's list of 65 companions, every one of them is in it. The 104 it
+   holds beyond the wiki are ones the wiki, last updated four months ago, has
+   not caught up on -- and one is the unreleased row decision 121 describes.
+4. :data:`NO_WORLD` for the 30 that are none of those: healing runes, ore nodes,
+   event drops and the spawned-only enemies. Naming a folder for them out of the
+   shape of their ids would be decision 22 in a new place.
 """
 
 from __future__ import annotations
 
 from idleonwikibot.repos.overrides import sprite_groups
 
-#: The folder for a monster with neither a group nor a world. Underscored like
-#: ``_other/`` and ``_loose/``: not one of the game's own names.
+#: The folder for a monster with no group, no world and no companion entry.
+#: Underscored like ``_other/`` and ``_loose/``: not one of the game's own names.
 NO_WORLD = "_other"
 
+#: What the companion folder is called. Not read from the override file -- it is
+#: derived from `CompanionRepo` rather than written down, so it has no entry
+#: there to take its name from.
+COMPANION = "Companion"
 
-def sprite_folder(monster: str, world: str) -> str:
+
+def sprite_folder(monster: str, world: str, companion: bool = False) -> str:
     """The folder name for one monster's sheet and animations.
 
     Args:
-        monster: The registration key -- ``Pet0``, ``w6a1``.
+        monster: The registration key -- ``rift1``, ``w6a1``. Keys rather than
+            display names throughout: a key survives the renames a display name
+            goes through.
         world: What ``MapDataRepo`` says, or ``""`` where it says nothing.
+        companion: Whether ``CompanionRepo`` holds this monster.
     """
     groups = sprite_groups()
     if monster in groups:
@@ -50,4 +66,6 @@ def sprite_folder(monster: str, world: str) -> str:
     ]
     if matches:
         return max(matches)[1]
-    return world or NO_WORLD
+    if world:
+        return world
+    return COMPANION if companion else NO_WORLD

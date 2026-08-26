@@ -195,6 +195,7 @@ class ArchivedVersion:
         items = data.get("Item/ItemDetailRepo", {})
         worlds = _worlds(data)
         keys = _monster_keys(data)
+        companions = set(data.get("Misc/CompanionRepo", {}))
         bindings = asset_families()
         bound = {
             prefix: _category_of(binding.repo, by_name)
@@ -213,8 +214,13 @@ class ArchivedVersion:
                 categories[key] = Category(ENEMY_CATEGORY)
             elif row.get("namedBy") == "Sprite":
                 display = str(row.get("displayName") or "")
+                # Not `key`: that is the asset's path and the loop variable, and
+                # shadowing it filed 219 categories under a monster id instead
+                # of under a picture. Nothing failed; the sheets just quietly
+                # stopped being categorised.
+                monster = keys.get(display, "")
                 folder = sprite_folder(
-                    keys.get(display, ""), worlds.get(display, "")
+                    monster, worlds.get(display, ""), monster in companions
                 )
                 categories[key] = Category(ENEMY_CATEGORY, f"{SPRITES}/{folder}")
             elif (category := bound.get(row.get("family") or "")) is not None:

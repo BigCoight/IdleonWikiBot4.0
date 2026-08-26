@@ -1,10 +1,10 @@
 # Which folder under `images/Enemies/Sprites/` a monster's animations go in,
-# where the map table does not place it in a world.
+# for the groups the game's own tables do not already give.
 #
-# 112 of 219 sprite sheets get their folder from `MapDataRepo`, which says
-# outright which world a monster is fought in. The other 107 are in no map table
-# at all -- companions, crystals, rift monsters and the spawned-only enemies --
-# and the game says nothing about how those group.
+# Most of the answer is derived and is not in this file. `sprites/grouping.py`
+# asks, in order: a group written here, then the world `MapDataRepo` places the
+# monster in, then `CompanionRepo`, then `_other`. This file is only the first
+# step, and it is short on purpose.
 #
 # WHAT AN ENTRY NEEDS
 #
@@ -16,59 +16,33 @@
 # be wrong about what is *useful*, so prefer a folder somebody would go looking
 # for.
 #
-# It is a file rather than a rule because the data cannot settle it.
-# `CompanionRepo` lists 73 ordinary monsters that happen to be available as
-# companions, including every rift monster, so keying on it would file Rift
-# Stalker under Companion.
+# `monsters` takes exact registration keys -- `rift1`, not "Rift Spooker". A key
+# may end in `*` to take everything beneath it and the longest match wins, but
+# prefer exact keys: `Pet*` reads as "the pets" and would also take a monster
+# called `Petal` the day one is added. A monster missing its folder is visible
+# and one line to fix; a monster silently filed in the wrong one is not.
 #
-# `monsters` takes exact registration keys. A key may end in `*` to take
-# everything beneath it, and the longest match wins -- but prefer exact keys.
-# `Pet*` reads as "the pets" and would also take a monster called `Petal` the
-# day one is added, which is the mistake `scale_families.toml` next door spells
-# out at length. A new companion missing its folder is visible and one line to
-# fix; a monster silently filed as one is not.
+# WHY THIS COMES FIRST
 #
-# An entry here **wins over the world**, the same way an asset group beats the
-# automatic clustering: the cases worth writing down are the ones the automatic
-# answer gets wrong. Nothing here has both, since a companion is in no map table
-# either.
+# Because a monster is often several things at once, and something has to win.
+# 94 of the 219 sheets are both a world monster and a companion -- Green
+# Mushroom is a Blunder Hills monster you can also own -- and all five Rift
+# monsters are companions too. Each sheet is written **once**, so the order is
+# the whole design: the entries here are the ones where the derived answer,
+# though true, is not the one you would go looking under.
 
-# The gacha companions. `Pet0`-`Pet12` have their own art; the three `fm_`
-# frogs and geese arrived later under a different prefix. `Pet6` is registered
-# and ships no sheet, so it is absent here rather than listed and unused.
+# The five Rift monsters. All five are also in `CompanionRepo` and would
+# otherwise land in `Companion/`, which is true and unhelpful: the Rift is where
+# you meet them.
 [[group]]
-name = "Companion"
-monsters = [
-  "Pet0", "Pet1", "Pet2", "Pet3", "Pet4", "Pet5", "Pet7",
-  "Pet8", "Pet9", "Pet10", "Pet11", "Pet12",
-  "fm_frog", "fm_goose", "fm_rat",
-]
+name = "Rift"
+monsters = ["rift1", "rift2", "rift3", "rift4", "rift5"]
 
-# ----------------------------------------------------------------------------
-# WAITING ON A NAME
-#
-# Two small sets have their own sheets and no folder yet, because naming them is
-# game knowledge and guessing at it once already produced a wrong label. Both
-# sit in `_other/` until somebody who knows the game says what they are.
-#
-#   mini3a  Dilapidated Slush        T1a  Bronze Champion Ram
-#   mini4a  Mutated Mush             T1b  Silver Champion Ram
-#   mini5a  Domeo Magmus             T1c  Gold Champion Ram
-#   mini6a  Demented Spiritlord      T2a  Bronze Champion Troll
-#                                    T2b  Silver Champion Troll
-#                                    T2c  Gold Champion Troll
-#
-# Measured while looking for them, and worth writing down so nobody looks again:
-# **no titan and no world boss has a sprite sheet.** `TitanRepo`'s 35 names --
-# Mushgloom, Croakmaw, Blightcap -- appear nowhere in `MonsterDefinitions`, and
-# none of `BossDetailRepo`'s 18 keys has a sheet in sprite 2 either. So neither
-# a Titan nor a Boss folder has anything to hold, whatever these six and four
-# turn out to be called.
-#
-# [[group]]
-# name = "..."
-# monsters = ["mini3a", "mini4a", "mini5a", "mini6a"]
-#
-# [[group]]
-# name = "..."
-# monsters = ["T1a", "T1b", "T1c", "T2a", "T2b", "T2c"]
+# The four world minibosses. `riftAll` -- "The Rift" -- is registered as a
+# monster and ships no sheet, so it is absent rather than listed and unused, and
+# every other monster id beginning `mini` is one of these four. Written out
+# rather than matched so a fifth arriving in a patch shows up in `_other` and
+# gets looked at.
+[[group]]
+name = "Miniboss"
+monsters = ["mini3a", "mini4a", "mini5a", "mini6a"]

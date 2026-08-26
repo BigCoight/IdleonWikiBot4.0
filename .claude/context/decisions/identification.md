@@ -396,32 +396,55 @@ Decision numbers are global across this directory.
 
 
 138. **Where a monster's sheet and its animations go is one rule in one place,
-     and the groups the game does not name are written by hand.** The
-     maintainer, 2026-08-26: *"there should also be the companion subfolder and
-     the miniboss subfolder in the Sprites subfolder"*.
+     and the order is the whole design.** The maintainer, 2026-08-26, across
+     four corrections.
 
      `sprites/grouping.py` answers for both the image export, which files the
      sheet, and the sprite export, which files the GIFs cut out of it. Written
      twice they would drift, and a sheet in `_other/` whose animations are in
-     `Companion/` is the reading nobody wants. Order: a hand-written group, then
-     the world `MapDataRepo` gives (112 of 219), then `_other` (91).
+     `Companion/` is the reading nobody wants.
 
-     **`CompanionRepo` cannot be the rule**, which is why there is a file. It
-     lists 73 of the 107 unworlded monsters -- every rift monster among them --
-     because it records which monsters are *available* as companions, not which
-     are companion art. `overrides/sprite_groups.toml` names the fifteen
-     (`Pet0`-`Pet12`, three `fm_`) by exact key: `Pet*` would take a monster
-     called `Petal` the day one is added, and a companion missing its folder is
-     visible where a monster wrongly filed as one is not.
+     **A monster is usually several things at once.** 94 of 219 sheets are both
+     a world monster and a companion -- Green Mushroom is a Blunder Hills
+     monster you can also own -- and all five Rift monsters are companions too.
+     Each sheet is written **once**, so:
 
-     **Two groups are deliberately left unnamed.** A `Miniboss` folder was
-     asked for and built over `mini3a`-`mini6a`; the maintainer then said
-     *"titans and minibosses are something different"*, so the label came back
-     out rather than stay a guess. Those four and the six `T1`/`T2` champions
-     sit in `_other/` with the candidates written into the override file,
-     waiting on a name.
+     | | | on 1.20a |
+     | --- | --- | ---: |
+     | 1 | a group in `overrides/sprite_groups.toml` -- `Rift`, `Miniboss` | 9 |
+     | 2 | the world `MapDataRepo` gives | 112 |
+     | 3 | `Companion`, where `CompanionRepo` has the monster | 68 |
+     | 4 | `_other` | 30 |
 
-     Measured while looking, and recorded so nobody looks twice: **no titan and
-     no world boss has a sprite sheet.** `TitanRepo`'s 35 names appear nowhere
-     in `MonsterDefinitions`, and none of `BossDetailRepo`'s 18 keys has a sheet
-     in sprite 2. Neither a Titan nor a Boss folder has anything to hold.
+     The world beats the companion table on the maintainer's call: a Blunder
+     Hills monster belongs under Blunder Hills. The two named groups beat both,
+     because there the derived answer is true and unhelpful -- every Rift
+     monster is in the companion table, and the Rift is still where you look.
+
+     **`CompanionRepo` is the roster, and the wiki proves it.** It was rejected
+     first, on the reasoning that it lists rift monsters and so cannot be
+     companions-only. The maintainer pointed at `idleon.wiki/wiki/Pets`, which
+     settles it: Rift Slug, Crystal Custard and Green Mushroom *are*
+     companions. Checked name by name -- **all 65 companions the wiki lists are
+     in the table, none missing**. The 104 it holds beyond the wiki are ones
+     that page, last updated four months ago, has not caught up on. So the
+     folder is derived and there is no hand-written companion list to go stale.
+
+     Two labels were got wrong before being got right, and both were the same
+     mistake: guessing at game knowledge. A `Miniboss` folder over
+     `mini3a`-`mini6a` was built, withdrawn when the maintainer said titans and
+     minibosses are different things, and restored when they confirmed the four
+     are minibosses. Recorded so the next worker asks first.
+
+     Measured while looking, and worth keeping: **no titan and no world boss has
+     a sprite sheet.** `TitanRepo`'s 35 names appear nowhere in
+     `MonsterDefinitions`, and none of `BossDetailRepo`'s 18 keys has a sheet in
+     sprite 2. Neither folder would hold anything. The six `T1`/`T2` champions
+     are in the companion table and land there.
+
+     One bug worth the line it takes: the sprite branch reassigned `key`, the
+     loop variable holding the asset's **path**, to the monster's registration
+     key -- so 219 categories were filed under `mushG` rather than under a
+     picture and every sheet quietly lost its folder while the export still
+     reported success. Pinned by a test that asserts the category dictionary is
+     keyed by path.
