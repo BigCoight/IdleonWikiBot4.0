@@ -2,17 +2,17 @@
 
 Generated from `1.20a` by `python -m idleonwikibot.tools.unnamed_images`. Nothing here is a binding: it is what the data says is missing, ranked by size.
 
-**10,933 pictures have no name**, in 777 groups. The 1x copies are left out -- they are unnamed on purpose.
+**10,718 pictures have no name**, in 777 groups. The 1x copies are left out -- they are unnamed on purpose.
 
 | Verdict | Pictures | What it means |
 | --- | ---: | --- |
-| `bound` | 308 | a binding covers the family, and the table it counts through has fewer rows than the family has pictures |
+| `bound` | 312 | a binding covers the family, and the table it counts through has fewer rows than the family has pictures |
 | `keyed` | 14 | the filename is an exact key in a repository, and no naming route asks it |
-| `resource` | 238 | the game's own resource table holds this entry, and its name is blank |
+| `resource` | 19 | the game's own resource table holds this entry, and its name is blank |
 | `family` | 6,964 | a family of 8+ with no binding -- ranked in `asset-families.md` |
 | `none` | 3,409 | no family to count through, or one too small to be one |
 
-**3,409 pictures have nothing to count through** -- no family, or a family too small to be one -- so no binding can reach them and no route ever will. That is the honest ceiling. The other 7,524 are work: mostly the 6,964 in 8+ families that nobody has bound, which usually means the table they count through is one of the repositories still to port.
+**3,409 pictures have nothing to count through** -- no family, or a family too small to be one -- so no binding can reach them and no route ever will. That is the honest ceiling. The other 7,309 are work: mostly the 6,964 in 8+ families that nobody has bound, which usually means the table they count through is one of the repositories still to port.
 
 ## The 40 largest groups
 
@@ -20,8 +20,7 @@ Generated from `1.20a` by `python -m idleonwikibot.tools.unnamed_images`. Nothin
 | --- | ---: | ---: | --- | --- | --- |
 | `(no family)` | 1,677 | 259 | `none` | -- | `default-font`, `0bg`, `0c` |
 | `FarmCrop` | 330 | 0 | `family` | 330 files, nothing binds the family | `FarmCrop0`, `FarmCrop1`, `FarmCrop10` |
-| `UISkillIcon` | 281 | 409 | `bound` | TalentRepo has fewer rows than this | `UISkillIcon126`, `UISkillIcon128`, `UISkillIcon134` |
-| `sprite-2-` | 238 | 0 | `resource` | sprite-2 is in the resource table with no name | `sprite-2-0`, `sprite-2-1`, `sprite-2-10` |
+| `UISkillIcon` | 282 | 408 | `bound` | TalentRepo has fewer rows than this | `UISkillIcon126`, `UISkillIcon128`, `UISkillIcon134` |
 | `CookingPlate` | 215 | 0 | `family` | 215 files, nothing binds the family | `CookingPlate0`, `CookingPlate1`, `CookingPlate10` |
 | `Plat` | 203 | 0 | `family` | 203 files, nothing binds the family | `Plat0`, `Plat1`, `Plat10` |
 | `MfaceT` | 185 | 0 | `family` | 185 files, nothing binds the family | `MfaceT0`, `MfaceT1`, `MfaceT10` |
@@ -58,4 +57,5 @@ Generated from `1.20a` by `python -m idleonwikibot.tools.unnamed_images`. Nothin
 | `SushiUpg` | 45 | 0 | `family` | 45 files, nothing binds the family | `SushiUpg0`, `SushiUpg1`, `SushiUpg10` |
 | `UISkillTabs` | 44 | 0 | `family` | 44 files, nothing binds the family | `UISkillTabs0`, `UISkillTabs1`, `UISkillTabs10` |
 | `aStirStick` | 44 | 0 | `family` | 44 files, nothing binds the family | `aStirStick00`, `aStirStick01`, `aStirStick010` |
+| `Dung2Map` | 43 | 0 | `family` | 43 files, nothing binds the family | `Dung2Map0`, `Dung2Map1`, `Dung2Map10` |
 

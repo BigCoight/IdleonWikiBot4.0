@@ -44,5 +44,10 @@ class NamedBy(StrEnum):
     #: name is unarguably the asset's subject. Exactly the claim :attr:`Item`
     #: makes, over the other of the game's two id namespaces (decision 117).
     Monster = "Monster"
+    #: The filename is a sprite sheet, and the sprite's own animation for it is
+    #: named after a monster. One hop further than :attr:`Resource`: that route
+    #: asks the resource table what the *sprite* is called, this one asks which
+    #: of its animations the sheet holds.
+    Sprite = "Sprite"
     #: Nothing names it yet.
     Unnamed = "Unnamed"

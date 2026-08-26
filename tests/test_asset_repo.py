@@ -82,8 +82,14 @@ def test_spare_artwork_past_the_end_of_a_table_stays_unnamed(
     assets: AssetRepo,
 ) -> None:
     # JadeUpg has 50 rows but the game ships 51 icons.
-    assert by_name(assets, "NjJupg49").display_name
+    assert by_name(assets, "NjJupg46").display_name == "Optimal Optometry"
     assert by_name(assets, "NjJupg50").display_name is None
+    # 47 to 49 are inside the table and still unnamed: the game calls those
+    # three upgrades `UNDER CONSTRUCTION`, which decision 129's guard refuses
+    # the same way it refuses `DONTFILL`. That is a different thing from
+    # running off the end of the table, and the catalogue says so by leaving
+    # both `None` -- the distinction lives in `docs/unnamed-images.md`.
+    assert by_name(assets, "NjJupg47").display_name is None
 
 
 def test_names_that_are_not_prefix_plus_number_have_no_family(

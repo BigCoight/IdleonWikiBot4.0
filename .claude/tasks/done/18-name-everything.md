@@ -1,7 +1,8 @@
 # Task 18 — Link every name; file every image by its repository
 
-**Status: done, 2026-08-26.** Phases 1-3 built; phase 4 measured and
-deliberately not built. What follows is the brief as written, amended below.
+**Status: done, 2026-08-26.** All four phases built. Phases 1-3 shipped as
+4.5.0; phase 4 followed once the maintainer approved the dependency. What
+follows is the brief as written, amended below.
 
 **Status when written: ready.** One task because it is one idea: *the game already knows what
 these things are called, and we keep not asking it.* Decision 109 proved the
@@ -133,8 +134,15 @@ copy of `2Cards*` and leaves the export (131); a card's namespace comes from
 name (132); items are filed by their own `Type`, which turns `Item/` into 111
 readable folders (128).
 
-**Phase 4 was measured, not built, on the maintainer's call.** `resources.mbs`
-carries the monster-to-sprite-sheet map and it reproduces all 135 of
-`IdleonSprite`'s hand-written entries with no mismatches. The evidence, the
-caveats and what is still hardcoded are in `context/state/assets.md`. No new
-dependency was taken.
+**Phase 4 was measured first and then built**, once the maintainer approved
+Pillow. `resources.mbs` carries the monster-to-sprite-sheet map -- all 135 of
+`IdleonSprite`'s hand-written entries, no mismatches -- and it turned into a
+sixth naming route as well as the GIFs: 219 sprite sheets named, 549 animations
+cut (decisions 134-137).
+
+**The grid was the only thing the game does not ship**, so it is detected,
+overridable and *audited*: 101 of 198 cuts sit inside the envelope of the twenty
+cuts known to be right, 97 do not and are listed for a human, and 21 sheets have
+no possible grid and are cut into nothing. The maintainer asked for that audit
+after seeing the first output, and it found two silent overwrites and a gap in
+decision 129's guard on the way.

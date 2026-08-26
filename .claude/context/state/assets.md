@@ -77,12 +77,18 @@ no trailing number at all, so they have no family to bind.
 | Route | Assets named |
 | --- | ---: |
 | Item | 2,119 |
-| Family | 1,436 |
+| Family | 1,432 |
 | Resource | 1,083 |
 | Scene | 320 |
+| **Sprite -- new, decision 135** | **219** |
 | Monster | 77 |
-| **Named** | **5,035 of 18,311 -- 27.5%** |
-| Unnamed | 13,276 |
+| **Named** | **5,250 of 18,311 -- 28.7%** |
+| Unnamed | 13,061 |
+
+Phase 4 also found that decision 129's guard was only on the item route, so
+`MonsterRepo`'s seven placeholder names and three `UNDER CONSTRUCTION` rows were
+still reaching the catalogue. Guarding every route took 8 more names off
+(decision 137), and the `Sprite` route put 219 on.
 
 Reconciles against decision 126's 5,055 exactly: the item route lost **293** to
 decision 129's guard, and the family route gained **273** of them back through
@@ -117,41 +123,72 @@ of `assets/graphics/1x` are written. The export renames, and **no total can see
 a rename** -- 15,196 written against 17,440 - 2,244 reconciled perfectly while
 the files were unfindable.
 
-### `resources.mbs` carries the monster-to-sprite-sheet map -- proven
+### `resources.mbs` carries the monster-to-sprite-sheet map -- built
 
-The finding that phase 4 was asked to measure before porting anything.
+Measured first, then built (decision 135). A sprite record carries its
+animations -- name, frame count, a literal 1, then that many frame durations --
+and **sprite 2's animation names are the monsters' registration keys**.
+Validated against `IdleonSprite`'s hand-written `monster_map`: **135 of 135, no
+mismatches**.
 
-`sprite-2-<n>.png` is animation *n* of Stencyl actor 1 -- the actor every
-monster is drawn as, and the **one** actor of 63 whose name did not decode,
-which is why the largest unnamed family in the game (238 files) has no name.
+The correspondence is **ordinal**: 11 of sprite 2's 249 slots ship no picture,
+so the *k*th animation belongs to the *k*th sheet that exists. The scan recovers
+**231** of the animations and skips the rest rather than shifting the list.
 
-Inside `resources.mbs`, the **sprite record for resource 2 holds its animation
-names in order, and they are monster registration keys**: `mushG`, `mushR`,
-`pincermin`, `slimeG`, `Copper`, `Iron`... Each is a length-prefixed name
-followed by a frame count and that many frame durations.
+| | |
+| --- | ---: |
+| sprite sheets named, a sixth route | **219** |
+| assets named | 5,035 -> **5,254 (28.7%)** |
+| the sweep's `resource` verdict | 238 -> **19** |
 
-**Validated against `D:\Projects\GIT\IdleonSprite`'s hand-written
-`monster_map`: 135 of 135, no mismatches.** The alignment is *ordinal*, not
-positional -- the *k*th animation record corresponds to the *k*th `sprite-2-*`
-file that exists, and 11 of the 249 slots ship no sheet. Lining the parsed names
-up against the sorted list of existing file indexes reproduces every one of that
-tool's 135 hand-written entries.
+### The sprite animations
 
-So `monster_map` is **derivable, not hardcoded**, and `MonsterDefinitions`
-already carries `MovingFrame` (4), `DeathFrame` (12), `Name`, `HeightOfMonster`
-and the offsets. What is **not** in the data, as far as this measured:
-`hardcode_map` (13 frame sizes) and `hardcode_map_rc` (20 row/column grids).
+`python -m idleonwikibot sprites --version 1.20a --report`:
 
-Two caveats for whoever picks this up. The parser is a byte scan that recovers
-**231** animation records, not a decoder of the record format -- it drops some,
-which is why the validation is by ordinal position and covers indices 0-172
-rather than all 249. And the animation names would name the 238 sprite atlases
-whatever happens to phase 4, which is a naming win independent of the GIFs.
+| | |
+| --- | ---: |
+| sheets cut | 198 |
+| cuts inside the known-good envelope, written | **101** |
+| GIFs written | **284** |
+| cuts outside it, withheld and listed | **97** |
+| sheets with no possible grid, cut into nothing | **21** |
+
+A suspect cut is **not written**. `--include-suspect` writes them for looking
+at; the default is that a monster sliced down the middle is a plausible-looking
+file in place of a real one.
+
+**The grid is not in the game.** Searched for exhaustively against 20 known
+grids as `fw`, `fh`, `2fw`, `2fh`, `cols`, `rows` -- absent at every offset.
+`HeightOfMonster` gives the right frame height for **140 of 223** and fails
+quietly on the rest, so it only breaks ties.
+
+Detection uses the frame count the game *does* ship: divides evenly, holds the
+frames with no empty trailing row, and every cell past the last frame
+transparent. **20 of 20** against the hand-worked grids.
+
+The audit measures four things against the envelope of those twenty -- non-bottom
+edges touched per frame (max 0.24), empty frames (0), frame aspect (0.83-1.75),
+largest frame over median (max 1.60). Of the 97 outside it, **25 are flagged on
+shape alone**, which is the weakest signal: the twenty samples are all world-6
+and rift monsters, and a genuinely long monster sits outside that band while
+being cut perfectly. The other 72 carry pixel evidence as well.
+
+Three things were tried and dropped, recorded so they are not tried again:
+**column-major** frame order explains 1 sheet of 231 against row-major's 20 of
+20; **connectedness** (one blob per frame, what the OpenCV tool tested) is not a
+signal at all -- `rift1` is 0% single-blob and is a correct cut; and
+**`HeightOfMonster` as the frame height** is right 140 of 223 times.
+
+Folders under `Sprites/`: the world for 112, `Companion` for 15
+(`overrides/sprite_groups.toml`), `_other` for the rest. **No titan and no world
+boss has a sprite sheet** -- `TitanRepo`'s 35 names are in no monster table and
+`BossDetailRepo`'s 18 keys have no sheets -- so those folders would hold
+nothing. The four `mini*` and six `T1`/`T2` champions are waiting on a name.
 
 ### The unnamed sweep
 
-`docs/unnamed-images.md`, from `tools/unnamed_images.py`. 10,933 pictures with
-no name, in 777 groups: `bound` 308, `keyed` 14, `resource` 238, `family`
-6,964, `none` **3,409**. The ceiling is 3,409 -- pictures with no family to
-count through at all. The 14 `keyed` are the ids decision 129 stopped naming
-after themselves; the 238 `resource` are the sprite atlases above.
+`docs/unnamed-images.md`, from `tools/unnamed_images.py`. **10,718** pictures
+with no name, in 777 groups: `bound` 312, `keyed` 14, `resource` **19**,
+`family` 6,964, `none` **3,409**. The ceiling is 3,409 -- pictures with no
+family to count through at all, and phase 4 did not move it. What phase 4 moved
+was `resource`: 238 -> 19, because the 219 sprite atlases now have names.

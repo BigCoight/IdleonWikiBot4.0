@@ -272,3 +272,156 @@ Decision numbers are global across this directory.
      `WORTH_BINDING` is `tools.asset_families.MIN_MEMBERS` rather than a number
      of its own, so this report cannot call a family bindable that the proposer
      never offers.
+
+
+134. **Pillow, and only Pillow.** The maintainer, 2026-08-26, approving the
+     project's first dependency taken by decision rather than by necessity.
+
+     `IdleonSprite` uses Pillow, OpenCV and numpy. Measured before asking:
+     `Image.getchannel("A").getbbox()` does everything the OpenCV contour pass
+     did -- whether a cell has art in it, the bounding box to crop to, the width
+     to trim -- so two of the three were shown unnecessary rather than assumed
+     to be. numpy was offered for speed and refused: a dependency for seconds.
+
+     `save_transparent_gif` is **vendored**, ~150 lines, from
+     python-pillow/Pillow#4644. Pillow paints transparent pixels black when it
+     saves an animated GIF (#4640), so without it every monster stands on a
+     black rectangle. Vendoring is the smaller cost than a second dependency for
+     one function, and the algorithm is a palette remap -- exactly the kind of
+     code that is easy to "tidy" into a colour shift, so only the signatures
+     were touched, to make `mypy --strict` cover it like everything else.
+
+135. **`resources.mbs` says which sprite sheet is which monster, and that is a
+     sixth naming route.** Task 18 phase 4, 2026-08-26.
+
+     A sprite record carries its animations -- a name, a frame count, a literal
+     1, then that many frame durations -- and **sprite 2's animation names are
+     the monsters' own registration keys**. That is the link `IdleonSprite`
+     hardcoded 135 times by hand, and all 135 come back out of the parse with no
+     mismatches.
+
+     **The correspondence is ordinal, not positional.** 11 of sprite 2's 249
+     slots ship no picture, and the filenames close over the gaps, so the *k*th
+     animation belongs to the *k*th sheet that **exists**. Worked out in
+     `AssetRepo`, where the whole manifest is in hand, rather than in the
+     extractor.
+
+     The scan under-reads on purpose: it recovers 231 of sprite 2's animations
+     and skips any whose shape it does not recognise, so the tail goes unnamed
+     rather than being named by a shifted list. Short is recoverable; shifted is
+     a wrong name on every file after the gap.
+
+     **219 sheets named**, and the sweep's `resource` verdict falls 238 -> 19.
+     `Asset.frames` records the count, because the sheets are cut from the
+     archive and a capture's sections are long gone by then -- and it is the
+     field a patch moves when it redraws an animation with more frames, which is
+     what the asset diff exists to notice. That is the one key this adds, and it
+     is why this release is `format: true`.
+
+136. **The frame grid is inferred, and the same measurement both chooses it and
+     checks it.** The maintainer, 2026-08-26: detect, let an override win,
+     report the rest.
+
+     The grid is the one thing about a sheet the game does not ship. Searched
+     for exhaustively against twenty known grids -- as `fw`, `fh`, `2fw`, `2fh`,
+     `cols`, `rows` -- and it is not in the record at any offset.
+     `HeightOfMonster` looked like the answer and gives the right frame height
+     for **140 of 223**, failing quietly on the rest, so it only ever breaks a
+     tie.
+
+     What makes detection work is the **frame count**, which the game does ship:
+     the sheet must divide evenly, the grid must hold the frames with no empty
+     trailing row, and **every cell after the last frame must be transparent**.
+     A grid one column out puts half of frame 5 in cell 6, so its padding stops
+     being empty and it is refused.
+
+     Where several divisions survive, the one chosen is the one whose cut looks
+     most like the cuts **known** to be right -- the envelope of those twenty:
+     art running off at most 0.24 non-bottom cell edges per frame, no empty
+     frames, a frame 0.83 to 1.75 times as wide as it is tall, and no frame more
+     than 1.6x the median. **20 of 20** under that rule.
+
+     **Selecting and checking share one envelope**, deliberately. Two sets of
+     thresholds would drift, and the pair that disagreed would be the one nobody
+     noticed. It also means a "clean" verdict is a real statement: 101 of 198
+     cuts are inside the envelope on every measure, 97 are not, and 21 sheets
+     have no possible grid at all and are **cut into nothing**.
+
+     A verdict is not proof. Twenty samples is a narrow base and all of them are
+     world-6 and rift monsters, so a genuinely long monster falls outside the
+     shape band while being cut perfectly -- 25 of the 97 are flagged on shape
+     alone. `docs/sprite-grids.md` ranks by how far outside, and
+     `overrides/sprite_grids.toml` always wins.
+
+     **A suspect cut is not written**, added after the maintainer looked at the
+     first run: *"there are still broken sprite sheets"*, with two of them. It
+     is the pillar applied to pictures -- a monster sliced down the middle is a
+     plausible-looking file in place of a real one, and it is indistinguishable
+     from a good one until somebody opens it. 549 GIFs become **284**, and the
+     97 that are not written are counted, listed and one override line each away
+     from being written. `--include-suspect` writes them for looking at.
+
+     Three other things were tried against the twenty and dropped, which is
+     worth recording so they are not tried again: **column-major** frame order
+     (explains 1 sheet of 231), **connectedness** -- one blob per frame, which
+     is what the OpenCV tool tested -- (`rift1` is 0% single-blob and correct,
+     so it is not a signal at all), and **`HeightOfMonster` as the frame
+     height** (140 of 223).
+
+     Column-major frame order was measured as an alternative and explains
+     exactly **one** sheet of 231 while row-major explains all twenty known
+     ones, so it was dropped rather than carried as a second interpretation of
+     every sheet.
+
+137. **Every route that reads a name out of another table is guarded, not just
+     the item route.** Task 18 phase 4, found by building it.
+
+     Decision 129 guarded the item route. Phase 4 then produced four sprite
+     sheets all called `Error` and silently overwrote three of them, because
+     `MonsterRepo` calls seven of its registrations `Error`, `Filler` or worse,
+     and a family binding can land on a row reading `UNDER CONSTRUCTION`. The
+     guard now sits on the monster, sprite and family routes as well.
+
+     Eight names left the catalogue: 4 `Error`, 3 `UNDER CONSTRUCTION`, 1
+     `Filler`. `tests/test_asset_repo.py` changed with it -- `NjJupg49` used to
+     assert that a bound family member has a name, and it lands on an unfinished
+     upgrade; it now asserts against `NjJupg46`, and pins that 47-49 are
+     honestly unnamed for a different reason than 50, which runs off the end of
+     the table.
+
+     Two silent overwrites were found the same way and both now raise: two
+     sheets wanting one GIF filename, and the per-monster report maps dropping a
+     monster's second sheet. The GIF names disambiguate the way decision 99's
+     filenames do -- `Ghost (sprite-2-63) Walking.gif`.
+
+
+138. **Where a monster's sheet and its animations go is one rule in one place,
+     and the groups the game does not name are written by hand.** The
+     maintainer, 2026-08-26: *"there should also be the companion subfolder and
+     the miniboss subfolder in the Sprites subfolder"*.
+
+     `sprites/grouping.py` answers for both the image export, which files the
+     sheet, and the sprite export, which files the GIFs cut out of it. Written
+     twice they would drift, and a sheet in `_other/` whose animations are in
+     `Companion/` is the reading nobody wants. Order: a hand-written group, then
+     the world `MapDataRepo` gives (112 of 219), then `_other` (91).
+
+     **`CompanionRepo` cannot be the rule**, which is why there is a file. It
+     lists 73 of the 107 unworlded monsters -- every rift monster among them --
+     because it records which monsters are *available* as companions, not which
+     are companion art. `overrides/sprite_groups.toml` names the fifteen
+     (`Pet0`-`Pet12`, three `fm_`) by exact key: `Pet*` would take a monster
+     called `Petal` the day one is added, and a companion missing its folder is
+     visible where a monster wrongly filed as one is not.
+
+     **Two groups are deliberately left unnamed.** A `Miniboss` folder was
+     asked for and built over `mini3a`-`mini6a`; the maintainer then said
+     *"titans and minibosses are something different"*, so the label came back
+     out rather than stay a guess. Those four and the six `T1`/`T2` champions
+     sit in `_other/` with the candidates written into the override file,
+     waiting on a name.
+
+     Measured while looking, and recorded so nobody looks twice: **no titan and
+     no world boss has a sprite sheet.** `TitanRepo`'s 35 names appear nowhere
+     in `MonsterDefinitions`, and none of `BossDetailRepo`'s 18 keys has a sheet
+     in sprite 2. Neither a Titan nor a Boss folder has anything to hold.
