@@ -122,10 +122,37 @@ def test_new_and_removed_rules() -> None:
     assert not result.added_functions
 
 
-def test_a_wholly_new_function_is_reported_once() -> None:
+def test_a_wholly_new_function_is_reported_once_and_with_its_size() -> None:
+    # Without the size the arithmetic cannot close. `1.19 -> 1.20` added 73 rules
+    # and reported `NEW functions (1)` and `NEW rules (10)`, which reads as "this
+    # patch added ten rules"; the 63 inside the new function were nowhere.
     result = diff_rules({"Fn.A": "x"}, {"Fn.A": "x", "New.B": "y", "New.C": "z"})
-    assert result.added_functions == ["New"]
+    assert [(f.name, f.rules) for f in result.added_functions] == [("New", 2)]
     assert result.added == []
+
+
+def test_a_removed_function_carries_its_size_too() -> None:
+    # Counted from the old side, which is the only one that still has the rules.
+    result = diff_rules({"Fn.A": "x", "Old.B": "y", "Old.C": "z"}, {"Fn.A": "x"})
+    assert [(f.name, f.rules) for f in result.removed_functions] == [("Old", 2)]
+    assert result.removed == []
+
+
+def test_the_new_function_and_new_rule_counts_add_up() -> None:
+    old = {"Fn.A": "x"}
+    new = {"Fn.A": "x", "Fn.B": "b", "New.C": "c", "New.D": "d"}
+    result = diff_rules(old, new)
+    report = result.render()
+    assert "New  (2 rules)" in report
+    assert "NEW rules (1)  -- in functions that already existed" in report
+    added = sum(f.rules for f in result.added_functions) + len(result.added)
+    assert added == len(set(new) - set(old)) == 3
+
+
+def test_the_qualifier_is_left_off_when_no_function_is_new() -> None:
+    # With nothing to confuse the new rules with, the clarification is noise.
+    report = diff_rules({"Fn.A": "x"}, {"Fn.A": "x", "Fn.B": "y"}).render()
+    assert "NEW rules (1)\n" in report
 
 
 def test_normalise_leaves_real_names_alone() -> None:

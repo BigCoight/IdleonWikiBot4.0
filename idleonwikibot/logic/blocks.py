@@ -24,6 +24,11 @@ from dataclasses import dataclass, field
 
 INDENT = "    "
 
+#: The four containers everything in the game's logic is read out of: the
+#: shipped tables, the player's save, and the developer's cache. Anything else
+#: at the head of a path is a temporary or an engine object.
+_CONTAINER = re.compile(r"(save|cache|CustomLists|CustomMaps)\.")
+
 #: A compiler-invented temporary: one or two letters or underscores and an
 #: optional digit. The same alphabet the logic diff masks with
 #: (``diff.canonical.MINIFIED``), so the two passes agree on what counts as
@@ -172,16 +177,16 @@ def _has_top_operator(text: str) -> bool:
 
 
 def _is_container_path(text: str) -> bool:
-    """Whether ``text`` is a bare read of a shipped or save container.
+    """Whether ``text`` is a bare read of a shipped, save or cache container.
 
-    ``save.DNSM`` and ``save.AnvilPA[floor(save.AnvilPAselect[s])]`` qualify;
+    ``cache.DNSM`` and ``save.AnvilPA[floor(save.AnvilPAselect[s])]`` qualify;
     ``save.X + 1`` does not. Only these are aliased away, because only these are
     the same object however often they are re-read -- so substituting the path
     back in reproduces exactly what the alias stood for. An index expression sits
     inside brackets and is invariant across the alias's life, so recomputing it at
     each use gives the same answer the compiler cached.
     """
-    return bool(re.match(r"(save|CustomLists|CustomMaps)\.", text)) and not _has_top_operator(text)
+    return bool(_CONTAINER.match(text)) and not _has_top_operator(text)
 
 
 def _apply_aliases(text: str, aliases: dict[str, str]) -> str:

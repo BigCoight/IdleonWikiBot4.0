@@ -12,7 +12,7 @@ from __future__ import annotations
 
 from tree_sitter import Node
 
-from idleonwikibot.logic.rewrite_base import NodeRenderer, _indent
+from idleonwikibot.logic.rewrite_base import NodeRenderer, _indent, _unwrap
 
 
 class Statements(NodeRenderer):
@@ -169,9 +169,7 @@ class Statements(NodeRenderer):
         if condition is None or consequence is None or alternative is None:
             return None
         out = f"if {self._node(condition)}:\n{_indent(self._block_body(consequence))}"
-        inner = alternative
-        while inner.type == "parenthesized_expression" and len(inner.named_children) == 1:
-            inner = inner.named_children[0]
+        inner = _unwrap(alternative)
         if inner.type == "ternary_expression":
             # `x ? a : y ? b : c` is an if/elif chain; flatten it as one.
             out += "\nel" + self._statement(inner)
@@ -187,10 +185,7 @@ class Statements(NodeRenderer):
         indented block, so they are dropped. Routed through `_statement` so a
         short-circuit or ternary nested in the body becomes control flow too.
         """
-        inner = node
-        while inner.type == "parenthesized_expression" and len(inner.named_children) == 1:
-            inner = inner.named_children[0]
-        return self._statement(inner)
+        return self._statement(_unwrap(node))
 
     def _n_return_statement(self, node: Node) -> str:
         if not node.named_children:

@@ -43,12 +43,38 @@ STATE_ACCESSORS = frozenset({"getGameAttribute", "getReserved", "getValueForScen
 #: progress. Everything else read through `getGameAttribute` is save state.
 DATA_CONTAINERS = frozenset({"CustomLists", "CustomMaps"})
 
+#: Game attributes that are the developer's scratch cache of calculated values
+#: rather than anything the player has. `DNSM` expands to
+#: `DummyNumbersStatManager` and the game reads it under both names.
+CACHE_CONTAINERS = frozenset({"DNSM", "DummyNumbersStatManager"})
+
+#: JavaScript's own machinery, showing through as though it were a game rule.
+#: `f.call(this, x)` is how JavaScript invokes a function, and `Object.keys` is
+#: how it lists an object's keys; neither is a piece of Idleon. They were being
+#: recorded in `calls` and printed in the Uses line of 74 rules.
+ENGINE_CALLS = frozenset({"call", "keys"})
+
 #: Marks a read of the player's save file. Worth the noise: `Spelunk[46]` looks
 #: exactly like a table lookup, and a reader who goes hunting for what entry 46
 #: of Spelunk means will not find one -- nothing in the shipped data says, because
 #: it is a slot in a save file. It also separates two names that genuinely
 #: collide: `Research` is both a shipped table and the player's research levels.
 STATE_PREFIX = "save."
+
+#: Marks a read of the developer's cache. A third category, and it earns its own
+#: mark for the same reason `save.` does: unprefixed, `DNSM` reads like a shipped
+#: table and sends a reader hunting for data that does not exist; prefixed
+#: `save.`, it claims to be the player's own progress, which decision 65
+#: established it is not. The maintainer settled the choice on 2026-08-26.
+CACHE_PREFIX = "cache."
+
+#: Comparisons an `.indexOf` sentinel test can be spelled with. Both orientations
+#: are here because the compiler writes either -- `0 <= x.indexOf(y)` is the same
+#: question as `x.indexOf(y) >= 0`, and the de-yoda flip that would make them
+#: look alike happens on text, too late for this. Which sentinel and which
+#: direction still decide whether there is a short reading at all:
+#: `indexOf(y) > 0` is "found, but not first", and has none.
+INDEX_TESTS = frozenset({"==", "!=", ">=", "<", "<=", ">"})
 
 #: The longest name the minifier gives a temporary. Anything longer was written
 #: by a person and means something.
@@ -104,6 +130,18 @@ class NodeRenderer:
 
     def _field(self, node: Node, name: str) -> Node | None:
         return node.child_by_field_name(name)
+
+def _unwrap(node: Node) -> Node:
+    """Strip redundant parentheses to reach the expression inside them."""
+    while node.type == "parenthesized_expression" and len(node.named_children) == 1:
+        node = node.named_children[0]
+    return node
+
+
+def _is_empty_string(node: Node) -> bool:
+    """Whether a node is the empty string literal the compiler coerces with."""
+    return node.type == "string" and node.end_byte - node.start_byte == 2
+
 
 def _is_atomic(text: str) -> bool:
     """Whether a rendered expression needs no parentheses around it.

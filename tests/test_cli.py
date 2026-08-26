@@ -14,6 +14,8 @@ from pathlib import Path
 import pytest
 
 from idleonwikibot.cli import COMMAND_MODULES, build_parser
+from idleonwikibot.cli.logic import _mismatch
+from idleonwikibot.extract.source import BundleSource
 from idleonwikibot.paths import EXPORTED_ROOT, SECTIONS_ROOT
 
 #: Every command, in the order `--help` lists them. The order is a decision --
@@ -172,3 +174,36 @@ def test_the_parser_is_built_fresh_each_time() -> None:
     # between calls, which matters because the tests and `main` both build one.
     assert build_parser() is not build_parser()
     assert isinstance(build_parser(), argparse.ArgumentParser)
+
+
+class TestLogicRefusesAMismatchedVersion:
+    """`--version` names the build, and the command checks that it does.
+
+    It used to name only which sections supplied the annotator's names, while
+    the bundle parsed was whatever Steam had on disk. The morning after a patch,
+    `logic --version 1.20 --markdown` therefore wrote the *new* build's rules
+    into `exported/1.20/logic/` under the old build's name, silently -- and that
+    artefact is what `logic-diff` compares and what the archive keeps, in the one
+    directory that cannot be rebuilt from anything.
+    """
+
+    def installed(self) -> BundleSource:
+        return BundleSource(data=b"", origin="app.asar", sha256="abc123def456")
+
+    def test_the_installed_build_is_accepted(self) -> None:
+        assert _mismatch("1.20a", self.installed(), "1.20a") is None
+
+    def test_another_version_is_refused_and_told_what_is_installed(self) -> None:
+        message = _mismatch("1.19", self.installed(), "1.20a")
+        assert message is not None
+        assert "1.19 does not name the installed build" in message
+        assert "'1.20a'" in message
+        assert "abc123def456" in message
+        assert "--bundle" in message
+
+    def test_an_unlabelled_install_is_refused_too(self) -> None:
+        # It might be the named build and it might be the one Steam updated an
+        # hour ago. Nothing tells them apart, so nothing may assume one.
+        message = _mismatch("1.19", self.installed(), None)
+        assert message is not None
+        assert "has no label yet" in message

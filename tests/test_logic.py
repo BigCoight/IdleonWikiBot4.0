@@ -159,9 +159,12 @@ class TestRewrite:
 
     def test_engine_plumbing_is_stripped(self) -> None:
         # asNumber(getGameAttribute("DNSM").h.BoxRewards.h.Spawn)
-        # `save.` marks a read of the player's save file rather than a
-        # shipped table -- see DATA_CONTAINERS in logic/rewrite.py.
-        assert demo("Plumbing") == "return save.DNSM.BoxRewards.Spawn"
+        # `cache.` marks the developer's scratch store of calculated values.
+        # It used to read `save.`, which claimed DNSM was the player's own
+        # progress; decision 65 established it is not, and the maintainer
+        # settled the prefix on 2026-08-26. See CACHE_CONTAINERS in
+        # logic/rewrite_base.py, and DATA_CONTAINERS for the shipped tables.
+        assert demo("Plumbing") == "return cache.DNSM.BoxRewards.Spawn"
 
     def test_the_integer_cast_becomes_floor(self) -> None:
         assert demo("Cast") == "return floor(save.Lv0[1]) + 1"
@@ -296,7 +299,7 @@ class TestInlining:
         branch = find_branch(parse(source), source, "D", "T")
         assert branch is not None
         text = Rewriter(source).rewrite(branch.body).text
-        assert text.strip() == "return save.DNSM.BoxRewards.Spawn"
+        assert text.strip() == "return cache.DNSM.BoxRewards.Spawn"
 
     def test_a_loop_counter_is_never_inlined(self) -> None:
         """It changes, so replacing it with its initial value would be wrong."""
@@ -410,3 +413,139 @@ class TestSavePrefix:
             b' + a.engine.getGameAttribute("CustomLists").h.Research[28]'
         )
         assert text == "return save.Research[12] + CustomLists.Research[28]"
+
+
+class TestJavaScriptIdioms:
+    """Idioms the compiler had no operator for, read back as what they ask.
+
+    Every one of these is decided at the parse tree rather than on rendered text,
+    because the operator, which side the literal sits on, and what type the
+    receiver is are questions only the tree answers.
+    """
+
+    def test_a_string_coercion_becomes_str(self) -> None:
+        assert rewrite_expr(b'("" + t)') == "return str(t)"
+
+    def test_a_bare_string_coercion_is_caught_too(self) -> None:
+        # 135 of the corpus's sites have no brackets round them, almost all of
+        # them array subscripts: `save.PlayerDATABASE["" + d]`.
+        assert rewrite_expr(b'x["" + d]') == "return x[str(d)]"
+
+    def test_a_real_concatenation_is_left_alone(self) -> None:
+        assert rewrite_expr(b'"Kick_" + t') == 'return "Kick_" + t'
+
+    def test_length_becomes_len(self) -> None:
+        assert rewrite_expr(b"save.Meals[0].length") == "return len(save.Meals[0])"
+
+    def test_counting_an_objects_keys_becomes_len_of_the_object(self) -> None:
+        # `Object.keys(x).length` is asking how many keys `x` has. The list of
+        # keys is JavaScript's way of counting them, not part of the question.
+        assert rewrite_expr(b"Object.keys(t).length") == "return len(t)"
+
+    def test_listing_an_objects_keys_keeps_the_list(self) -> None:
+        assert rewrite_expr(b"Object.keys(t)[i]") == "return keys(t)[i]"
+
+    def test_an_arithmetic_identity_is_dropped(self) -> None:
+        assert rewrite_expr(b"t * 1") == "return t"
+        assert rewrite_expr(b"t / 1") == "return t"
+        assert rewrite_expr(b"t + 0") == "return t"
+        assert rewrite_expr(b"1 * t") == "return t"
+
+    def test_a_near_miss_identity_is_not_dropped(self) -> None:
+        # The survey's text probe for `* 1` also matched `* 1.5`, and its probe
+        # for `1 *` matched the `1` ending `AFKgetDN1`. Matching the literal node
+        # instead is why neither can happen here.
+        assert rewrite_expr(b"t * 1.5") == "return t * 1.5"
+        assert rewrite_expr(b"AFKgetDN1 * t") == "return AFKgetDN1 * t"
+
+    def test_a_signed_one_is_not_an_identity(self) -> None:
+        # `-1 * t` negates; `-1` parses as a unary minus over a number, never as
+        # the literal `1`, so it cannot be mistaken for one.
+        assert rewrite_expr(b"-1 * t") == "return -1 * t"
+
+    def test_a_string_concatenation_with_zero_is_not_an_identity(self) -> None:
+        assert rewrite_expr(b'"abc" + 0') == 'return "abc" + 0'
+
+    def test_a_non_commuting_identity_only_fires_on_the_right(self) -> None:
+        # `t / 1` is `t`; `1 / t` is a reciprocal.
+        assert rewrite_expr(b"1 / t") == "return 1 / t"
+        assert rewrite_expr(b"0 - t") == "return 0 - t"
+
+
+class TestIndexSearch:
+    """An `.indexOf` compared against a sentinel, read as the test it stands for."""
+
+    def test_not_minus_one_is_membership(self) -> None:
+        assert rewrite_expr(b'-1 != x.indexOf("a")') == 'return "a" in x'
+
+    def test_minus_one_is_absence(self) -> None:
+        assert rewrite_expr(b'-1 == x.indexOf("a")') == 'return "a" not in x'
+
+    def test_at_least_zero_is_membership(self) -> None:
+        assert rewrite_expr(b'x.indexOf("a") >= 0') == 'return "a" in x'
+
+    def test_below_zero_is_absence(self) -> None:
+        assert rewrite_expr(b'x.indexOf("a") < 0') == 'return "a" not in x'
+
+    def test_zero_on_a_provable_string_is_a_prefix_test(self) -> None:
+        assert rewrite_expr(b'("" + t).indexOf("Mob") == 0') == (
+            'return str(t).startswith("Mob")'
+        )
+
+    def test_not_zero_on_a_provable_string_negates_the_prefix_test(self) -> None:
+        assert rewrite_expr(b'("" + t).indexOf("Mob") != 0') == (
+            'return not str(t).startswith("Mob")'
+        )
+
+    def test_zero_on_an_unprovable_receiver_is_left_alone(self) -> None:
+        # `== 0` means "starts with" for a string and "is the first element" for
+        # an array. `t` could be either, so the site stays as it was and is
+        # counted as residue -- which is what the residue count is for.
+        assert rewrite_expr(b't.indexOf("Crystal") == 0') == (
+            'return t.indexOf("Crystal") == 0'
+        )
+
+    def test_an_index_used_as_a_position_is_not_a_membership_test(self) -> None:
+        # 38 of the corpus's 46 sites ask *where* something is and use the answer
+        # as a subscript. That is a real question, not an un-rewritten idiom.
+        assert rewrite_expr(b"y[x.indexOf(t)]") == "return y[x.indexOf(t)]"
+
+    def test_a_javascript_builtin_is_not_recorded_as_a_game_rule(self) -> None:
+        # `f.call(this, x)` and `Object.keys(x)` were being listed in the Uses
+        # line of 74 rules as though they were pieces of Idleon.
+        source = b'r._customBlock_D = function (e) { if ("T" == e) return Object.keys(t).length; };'
+        branch = find_branch(parse(source), source, "D", "T")
+        assert branch is not None
+        assert "keys" not in Rewriter(source).rewrite(branch.body).calls
+
+
+def test_the_rewriter_finds_handlers_from_every_module() -> None:
+    """The class is assembled from mixins, and nothing else would notice a gap.
+
+    Handlers are looked up by name off `self`, so a module that stopped being
+    mixed in would not fail to import -- it would quietly render those nodes as
+    raw source text and count them as unknown.
+    """
+    for handler, module in (
+        ("_n_binary_expression", "rewrite_expressions"),
+        ("_n_if_statement", "rewrite_statements"),
+        ("_index_of", "rewrite_idioms"),
+        ("_node", "rewrite_base"),
+    ):
+        found = getattr(Rewriter, handler, None)
+        assert found is not None, handler
+        assert found.__module__.endswith(module), handler
+
+
+def test_a_yoda_index_test_is_read_in_either_direction() -> None:
+    """`0 <= x.indexOf(y)` is the same question as `x.indexOf(y) >= 0`.
+
+    The compiler writes both, and the de-yoda flip that makes them look alike
+    runs on rendered text -- too late for the tree to still be asking. Missing
+    this left one real membership test in the residue count.
+    """
+    assert rewrite_expr(b'0 <= x.indexOf("a")') == 'return "a" in x'
+    assert rewrite_expr(b'0 > x.indexOf("a")') == 'return "a" not in x'
+    # `indexOf(y) > 0` is "found, but not first", which is a different claim.
+    assert rewrite_expr(b'x.indexOf("a") > 0') == 'return x.indexOf("a") > 0'
+    assert rewrite_expr(b'x.indexOf("a") <= 0') == 'return x.indexOf("a") <= 0'
