@@ -5,6 +5,19 @@ function's named branches; with two it prints one rewritten rule. ``--markdown``
 writes the lot to `exported/<version>/logic/`, which is also the artefact
 ``logic-diff`` compares -- old bundles cannot be re-fetched, so a version's rules
 have to be written out while its bundle is still to hand.
+
+**``--version`` names the build, and this command checks that it does.** It used
+to name only which sections supplied the annotator's names, while the bundle
+being parsed was whatever Steam had on disk -- so the morning after a patch,
+``logic --version 1.20 --markdown`` wrote the *new* build's rules into
+``exported/1.20/logic/`` under the old build's name, and nothing said so. That
+artefact is what ``logic-diff`` compares and what the archive keeps, and an
+archived capture cannot be regenerated: this is decision 90's shape exactly, and
+the pipeline was the only caller safe from it because ``store/update.py`` and
+``store/rederive.py`` pass their bundle explicitly.
+
+So a mismatch is refused rather than reconciled, ``--bundle`` is how an older
+version is deciphered, and which bundle was read is printed either way.
 """
 
 from __future__ import annotations
@@ -14,11 +27,12 @@ import json
 from pathlib import Path
 
 from idleonwikibot.cli.common import fail
-from idleonwikibot.extract.source import GameNotFound
+from idleonwikibot.extract.source import BundleSource, GameNotFound, load_bundle
 from idleonwikibot.logic.markdown import write_all
 from idleonwikibot.logic.report import Decipherer
-from idleonwikibot.logic.residue import RESIDUE_FILE
+from idleonwikibot.logic.residue import RESIDUE_FILE, counts
 from idleonwikibot.paths import EXPORTED_ROOT
+from idleonwikibot.store.versions import VersionTable
 
 
 def add_parser(subcommands: argparse._SubParsersAction[argparse.ArgumentParser]) -> None:
@@ -64,8 +78,18 @@ def run(args: argparse.Namespace) -> int:
         # have to be written out while its bundle is still to hand, because
         # `logic-diff` compares the saved rules rather than re-reading a bundle
         # that may no longer exist.
-        bundle = args.bundle.read_bytes() if args.bundle else None
-        decipherer = Decipherer(args.version, bundle)
+        if args.bundle:
+            source = args.bundle.read_bytes()
+            print(f"reading {args.bundle}")
+        else:
+            installed = load_bundle()
+            label = VersionTable().label_of(installed.sha256)
+            mismatch = _mismatch(args.version, installed, label)
+            if mismatch is not None:
+                return fail(mismatch)
+            print(f"reading the installed game: {installed.origin}")
+            source = installed.data
+        decipherer = Decipherer(args.version, source)
     except (GameNotFound, FileNotFoundError, OSError) as error:
         return fail(error)
 
@@ -76,6 +100,32 @@ def run(args: argparse.Namespace) -> int:
     return _print_branches(args, decipherer)
 
 
+def _mismatch(version: str, installed: BundleSource, label: str | None) -> str | None:
+    """Why ``--version`` cannot be trusted against the installed bundle, or None.
+
+    The label is an annotation on a hash (decision 27), so the question is
+    whether *this* hash is the one carrying the name asked for. An unlabelled
+    install is refused too: it might be the named build and it might be the one
+    Steam updated an hour ago, and there is nothing to tell them apart.
+
+    The label is passed in rather than looked up so that this stays a decision
+    about two strings, testable without a bundle or a version table.
+    """
+    if label == version:
+        return None
+    named = f"is {label!r}" if label else "has no label yet"
+    return (
+        f"--version {version} does not name the installed build, which "
+        f"{named} ({installed.short_hash}).\n"
+        f"Deciphering it anyway would write one build's rules under another "
+        f"build's name, and an archived capture cannot be regenerated.\n"
+        f"Either decipher the installed build:\n"
+        f"    python -m idleonwikibot logic --version {label or '<label>'}\n"
+        f"or point at the bundle you mean:\n"
+        f"    python -m idleonwikibot logic --version {version} --bundle <N.js>"
+    )
+
+
 def _write_markdown(args: argparse.Namespace, decipherer: Decipherer) -> int:
     destination = args.markdown or (EXPORTED_ROOT / args.version / "logic")
     written = write_all(args.version, destination, decipherer)
@@ -83,8 +133,12 @@ def _write_markdown(args: argparse.Namespace, decipherer: Decipherer) -> int:
     print(f"  index: {written[0]}")
     flagged = json.loads((destination / RESIDUE_FILE).read_text(encoding="utf-8"))
     # Reported like the extraction run reports its problems: a bad row does not
-    # sink the build, but the count is never left silent (decision 41).
+    # sink the build, but the count is never left silent (decision 41). Every
+    # category is printed, including the ones at zero -- a closed category has to
+    # be visibly closed rather than merely absent.
     print(f"  engine residue    : {len(flagged)} rules still carry it")
+    for name, count in sorted(counts(flagged).items()):
+        print(f"    {name:20} {count:5}")
     return 0
 
 

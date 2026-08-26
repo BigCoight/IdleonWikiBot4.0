@@ -70,7 +70,10 @@ class TestChainedAssignment:
 
 class TestAdjacentCollapse:
     def test_an_intermediate_read_next_is_folded_in(self) -> None:
-        assert simplify("s = 1 + Talent(2)\nsave.X = s") == "save.X = (1 + Talent(2))"
+        # The collapse brackets what it folds in, so that `x * s` cannot become
+        # `x * a + b`; when the fold lands on a whole right-hand side those
+        # brackets wrap everything and the shorthand pass then removes them.
+        assert simplify("s = 1 + Talent(2)\nsave.X = s") == "save.X = 1 + Talent(2)"
 
     def test_a_bare_value_needs_no_brackets(self) -> None:
         assert simplify("s = Talent(2)\nsave.X = s") == "save.X = Talent(2)"
@@ -100,3 +103,71 @@ class TestPassThrough:
     def test_a_clean_multi_line_rule_is_returned_unchanged(self) -> None:
         text = "if save.X > 5:\n    return 1\nreturn 0"
         assert simplify(text) == text
+
+
+class TestPropertyGuards:
+    """`hasOwnProperty` read as the question it asks, which is not always the same one.
+
+    On an ordinary container it asks whether a key is there. On the developer's
+    cache it asks whether a value has been worked out yet -- 55 of the corpus's
+    65 guarded rules -- and rendering that as a membership test is technically
+    correct and tells the reader the wrong thing (decision 65).
+    """
+
+    def test_a_guard_on_a_save_container_is_a_membership_test(self) -> None:
+        text = 'if Object.prototype.hasOwnProperty.call(save.TimeAway, "Daily"):\n    x = 1'
+        assert simplify(text) == 'if "Daily" in save.TimeAway:\n    x = 1'
+
+    def test_a_negated_guard_on_a_save_container_is_an_absence_test(self) -> None:
+        text = 'if !Object.prototype.hasOwnProperty.call(save.TimeAway, "Daily"):\n    x = 1'
+        assert simplify(text) == 'if "Daily" not in save.TimeAway:\n    x = 1'
+
+    def test_a_negated_guard_on_the_cache_is_a_cache_miss(self) -> None:
+        text = 'if !Object.prototype.hasOwnProperty.call(cache.DNSM, "AtomBonCalc1"):\n    x = 1'
+        assert simplify(text) == "if cache.DNSM.AtomBonCalc1 is not set:\n    x = 1"
+
+    def test_a_guard_on_the_cache_is_a_cache_hit(self) -> None:
+        text = 'if Object.prototype.hasOwnProperty.call(cache.DNSM, "Prices"):\n    x = 1'
+        assert simplify(text) == "if cache.DNSM.Prices is set:\n    x = 1"
+
+    def test_the_guard_names_the_path_the_body_writes_to(self) -> None:
+        # Guard and body have to name the same thing, or the reader has to work
+        # out that `"AtomBonCalc1" in cache.DNSM` and `cache.DNSM.AtomBonCalc1`
+        # are the same place.
+        text = (
+            'if !Object.prototype.hasOwnProperty.call(cache.DNSM, "AtomBonCalc1"):\n'
+            "    cache.DNSM.AtomBonCalc1 = 0"
+        )
+        assert simplify(text).splitlines()[0] == "if cache.DNSM.AtomBonCalc1 is not set:"
+
+    def test_a_computed_key_keeps_its_subscript(self) -> None:
+        text = 'if !Object.prototype.hasOwnProperty.call(cache.DNSM, str(i)):\n    x = 1'
+        assert simplify(text) == "if cache.DNSM[str(i)] is not set:\n    x = 1"
+
+    def test_a_key_that_is_not_an_identifier_keeps_its_subscript(self) -> None:
+        text = 'if !Object.prototype.hasOwnProperty.call(cache.DNSM, "5secDN"):\n    x = 1'
+        assert simplify(text) == 'if cache.DNSM["5secDN"] is not set:\n    x = 1'
+
+    def test_the_container_is_resolved_before_the_question_is_asked(self) -> None:
+        # This is why the guard is read here and not at the parse tree: the
+        # compiler parks the container in a temporary, so at the tree the
+        # container is `e` and there is no way to tell a cache from a save.
+        text = 'e = cache.DNSM\nif !Object.prototype.hasOwnProperty.call(e, "A"):\n    e.A = 0'
+        assert simplify(text) == "if cache.DNSM.A is not set:\n    cache.DNSM.A = 0"
+
+    def test_an_unresolved_container_gets_the_membership_form(self) -> None:
+        # `i` is an input, not a container this pass can name. Claiming it is a
+        # cache would be a guess; the membership test is what is actually known.
+        text = 'if Object.prototype.hasOwnProperty.call(i, "RooTotalShiny"):\n    x = 1'
+        assert simplify(text) == 'if "RooTotalShiny" in i:\n    x = 1'
+
+    def test_a_guard_inside_a_larger_expression_is_still_read(self) -> None:
+        text = 'return if Object.prototype.hasOwnProperty.call(save.KRbest, t) then 1 else 0'
+        assert simplify(text) == "return if t in save.KRbest then 1 else 0"
+
+    def test_two_guards_on_one_line_are_both_read(self) -> None:
+        text = (
+            'if Object.prototype.hasOwnProperty.call(save.A, "x") '
+            'and !Object.prototype.hasOwnProperty.call(cache.DNSM, "y"):\n    z = 1'
+        )
+        assert simplify(text) == 'if "x" in save.A and cache.DNSM.y is not set:\n    z = 1'

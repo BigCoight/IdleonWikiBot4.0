@@ -1,0 +1,42 @@
+# What each of a logic rule's inputs is for.
+#
+# Every rule takes its arguments from the dispatch function that holds it --
+# `_customBlock_AtomCollider(e, t, i)` -- and the compiler left nothing of them
+# but one letter. A reader meeting `save.Atoms[floor(t)]` has to work out what
+# `t` is before anything else on the page can be read.
+#
+# A name here belongs to ONE RULE. `t` in two rules is two different parameters
+# that happen to share a minified name -- `Summoning`'s `t` alone indexes fifteen
+# different containers across its branches -- so a global binding would be wrong
+# hundreds of times over.
+#
+#   [[input]]
+#   rule = "AtomCollider.AtomBonuses"
+#   input = "t"
+#   name = "atom"
+#   evidence = "indexes save.Atoms and CustomLists.AtomInfo"
+#
+# WHAT EVIDENCE AN ENTRY NEEDS. One of these, written into `evidence`:
+#
+#   * the input indexes one named container, and only one -- `save.Atoms[floor(t)]`
+#     says `t` is an atom. Two containers is not weaker evidence, it is absent
+#     evidence: the input is doing two jobs, or one match is a coincidence.
+#   * the input is compared against literals that match a known table's keys
+#     or an enum's values.
+#   * every call site passes something recognisable -- a caller writing
+#     `Divinity("Bonus_MAJOR", save.GetPlayersUsernames.indexOf(...), 7)` says
+#     the first input is a player, from the outside.
+#   * your own knowledge of the game, which beats all of the above. Say so.
+#
+# A guess is not evidence. Decision 22: a minified name is not a name, and a
+# confidently wrong *good-looking* name is worse than `t`, because `t` at least
+# admits it is unidentified. An input with nothing behind it keeps its letter.
+#
+# Ranked proposals with their evidence are generated into `docs/logic-inputs.md`:
+#
+#   python -m idleonwikibot.tools.logic_inputs --version <n>
+#
+# That report never writes here. This file is hand-maintained only, and editing
+# it by hand is the intended way to add, correct or remove a name.
+
+input = []

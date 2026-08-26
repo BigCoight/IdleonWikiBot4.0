@@ -29,174 +29,45 @@ before the collapse tidies what is left.
 Nothing here widens a transform to make one awkward rule fit: a shape a pass does
 not recognise is left exactly as it was, to be counted as residue (see
 :mod:`logic.residue`), not bent into a plausible-looking shape.
+
+The tree these passes walk, and the text primitives they use to pick a statement
+apart, live in :mod:`logic.blocks`. The statement *shorthands* -- augmented
+assignment, redundant brackets, `elif` -- live in :mod:`logic.shorthand`: they
+rewrite a statement into a shorter form of itself, where everything here is
+removing scaffolding the compiler put in.
 """
+
 
 from __future__ import annotations
 
 import re
-from dataclasses import dataclass, field
 
-INDENT = "    "
-
-#: A compiler-invented temporary: one or two letters or underscores and an
-#: optional digit. The same alphabet the logic diff masks with
-#: (``diff.canonical.MINIFIED``), so the two passes agree on what counts as
-#: scaffolding -- the game reuses `_` as a counter and an alias, and dropping it
-#: here left those un-folded.
-_TEMP = re.compile(r"[A-Za-z_]{1,2}\d*")
-
-#: Operators that, seen at bracket depth zero, mean an expression is a computation
-#: rather than a bare container path. Membership and the words come from the
-#: rewriter's own output.
-_TOP_OPERATORS = frozenset(
-    {"+", "-", "*", "/", "%", "<", ">", "<=", ">=", "==", "!=",
-     "and", "or", "in", "not", "?", ":", ","}
+from idleonwikibot.logic.blocks import (
+    Block,
+    Leaf,
+    Statement,
+    _apply_aliases,
+    _assignment,
+    _has_top_operator,
+    _is_container_path,
+    _is_temp,
+    _parse,
+    _render,
+    _split_top,
+    _substitute,
+    _uses,
 )
+from idleonwikibot.logic.shorthand import shorten
 
-_TOKEN = re.compile(
-    r'"[^"]*"'                 # a quoted string
-    r"|[A-Za-z_]\w*"           # a bare identifier (dots stay separate)
-    r"|\d+(?:\.\d+)?"          # a number
-    r"|<=|>=|==|!=|\+\+|--"    # two-character operators
-    r"|\S"                     # anything else, one character
-)
+#: How the compiler spells "does this object have this key". It is a literal
+#: string in text this project generated itself, so locating one is exact rather
+#: than a pattern match that might be wrong.
+_OWN_PROPERTY = "Object.prototype.hasOwnProperty.call("
 
-
-# -- the statement tree ------------------------------------------------------
-
-
-@dataclass
-class Leaf:
-    """A single statement line."""
-
-    text: str
-
-
-@dataclass
-class Block:
-    """A header line (``if …:``, ``for …:``, ``else:``) and its indented body."""
-
-    header: str
-    body: list[Statement] = field(default_factory=list)
-
-
-Statement = Leaf | Block
-
-
-def _indent_of(line: str) -> int:
-    return (len(line) - len(line.lstrip(" "))) // len(INDENT)
-
-
-def _parse(lines: list[str], pos: int, level: int) -> tuple[list[Statement], int]:
-    """Read the statements at one indentation level into a tree."""
-    out: list[Statement] = []
-    while pos < len(lines):
-        line = lines[pos]
-        if not line.strip():
-            pos += 1
-            continue
-        if _indent_of(line) < level:
-            break
-        text = line.strip()
-        if text.endswith(":"):
-            body, pos = _parse(lines, pos + 1, level + 1)
-            out.append(Block(text, body))
-        else:
-            out.append(Leaf(text))
-            pos += 1
-    return out, pos
-
-
-def _render(statements: list[Statement], level: int = 0) -> list[str]:
-    out: list[str] = []
-    for statement in statements:
-        if isinstance(statement, Leaf):
-            out.append(INDENT * level + statement.text)
-        else:
-            out.append(INDENT * level + statement.header)
-            out.extend(_render(statement.body, level + 1))
-    return out
-
-
-# -- token helpers over our own output ---------------------------------------
-
-
-def _uses(text: str, name: str) -> int:
-    """How many times ``name`` appears as a standalone identifier in ``text``.
-
-    Not preceded by a word character or a dot, so the ``s`` in ``save`` and the
-    ``x`` in ``a.x`` are not miscounted as uses of the temporary.
-    """
-    return len(re.findall(rf"(?<![\w.]){re.escape(name)}(?![\w])", text))
-
-
-def _substitute(text: str, name: str, replacement: str) -> str:
-    """Replace every standalone ``name`` with ``replacement``, spacing untouched."""
-    return re.sub(rf"(?<![\w.]){re.escape(name)}(?![\w])", lambda _m: replacement, text)
-
-
-def _split_top(text: str, separator: str) -> list[str]:
-    """Split on ``separator`` only where it sits outside every bracket."""
-    parts, depth, last = [], 0, 0
-    i = 0
-    while i < len(text):
-        char = text[i]
-        if char in "([":
-            depth += 1
-        elif char in ")]":
-            depth -= 1
-        elif depth == 0 and text.startswith(separator, i):
-            parts.append(text[last:i])
-            i += len(separator)
-            last = i
-            continue
-        i += 1
-    parts.append(text[last:])
-    return parts
-
-
-def _assignment(text: str) -> tuple[str, str] | None:
-    """``(target, value)`` for a simple ``target = value``, else None.
-
-    Splits on a top-level ``" = "``; the rewriter renders comparisons as ``==``,
-    ``!=``, ``<=``, ``>=`` and augmented assignment as ``+=``, so a bare spaced
-    ``=`` is only ever an assignment. A chained ``a = b = c`` yields three parts
-    and is not simple.
-    """
-    parts = _split_top(text, " = ")
-    if len(parts) != 2:
-        return None
-    return parts[0].strip(), parts[1].strip()
-
-
-def _is_temp(name: str) -> bool:
-    return bool(_TEMP.fullmatch(name))
-
-
-def _has_top_operator(text: str) -> bool:
-    depth = 0
-    for token in _TOKEN.findall(text):
-        if token in "([":
-            depth += 1
-        elif token in ")]":
-            depth -= 1
-        elif depth == 0 and token in _TOP_OPERATORS:
-            return True
-    return False
-
-
-def _is_container_path(text: str) -> bool:
-    """Whether ``text`` is a bare read of a shipped or save container.
-
-    ``save.DNSM`` and ``save.AnvilPA[floor(save.AnvilPAselect[s])]`` qualify;
-    ``save.X + 1`` does not. Only these are aliased away, because only these are
-    the same object however often they are re-read -- so substituting the path
-    back in reproduces exactly what the alias stood for. An index expression sits
-    inside brackets and is invariant across the alias's life, so recomputing it at
-    each use gives the same answer the compiler cached.
-    """
-    return bool(re.match(r"(save|CustomLists|CustomMaps)\.", text)) and not _has_top_operator(text)
-
+#: The prefix marking the developer's cache, from `logic.rewrite_base`. Repeated
+#: rather than imported: this pass reads rendered text and knows nothing else
+#: about the rewriter.
+_CACHE = "cache."
 
 # -- pass 1: de-alias --------------------------------------------------------
 
@@ -212,12 +83,12 @@ def _dealias(statements: list[Statement], inherited: dict[str, str]) -> list[Sta
     out: list[Statement] = []
     for statement in statements:
         if isinstance(statement, Block):
-            out.append(Block(_apply(statement.header, aliases), _dealias(statement.body, aliases)))
+            out.append(Block(_apply_aliases(statement.header, aliases), _dealias(statement.body, aliases)))
             continue
         assignment = _assignment(statement.text)
         if assignment is not None and _is_temp(assignment[0]):
             target, value = assignment
-            resolved = _apply(value, aliases)
+            resolved = _apply_aliases(value, aliases)
             if _is_container_path(resolved):
                 # `e = save.DNSM`: record it and drop the line. Every later use of
                 # `e` becomes the path itself.
@@ -226,17 +97,91 @@ def _dealias(statements: list[Statement], inherited: dict[str, str]) -> list[Sta
             # The alias name has been reassigned to a computed value, so it no
             # longer stands for a container; forget it and keep the line.
             aliases.pop(target, None)
-        out.append(Leaf(_apply(statement.text, aliases)))
+        out.append(Leaf(_apply_aliases(statement.text, aliases)))
+    return out
+
+# -- pass 2: read a property guard as the question it asks --------------------
+
+
+def _property_guards(statements: list[Statement]) -> list[Statement]:
+    """`hasOwnProperty(X, "K")` as a membership test, or as a cache probe.
+
+    On an ordinary container the call asks whether a key is present, and `"K" in
+    X` says that. On the developer's cache it asks something else entirely -- *has
+    this been worked out yet* -- and 55 of the corpus's 65 guarded rules are on
+    the cache (decision 65). Rendering those as a membership test is technically
+    correct and tells the reader the wrong thing, which is the failure this
+    project cares about most.
+
+    This runs **after** de-aliasing, and that is why it is here rather than at the
+    parse tree with the other notation transforms. The compiler parks the
+    container in a temporary -- `e = cache.DNSM` … `hasOwnProperty(e, "K")` --
+    so at the tree the container is `e` and the question cannot be answered.
+    By this point it is `cache.DNSM` and it can.
+    """
+    out: list[Statement] = []
+    for statement in statements:
+        if isinstance(statement, Block):
+            out.append(
+                Block(_read_guards(statement.header), _property_guards(statement.body))
+            )
+        else:
+            out.append(Leaf(_read_guards(statement.text)))
     return out
 
 
-def _apply(text: str, aliases: dict[str, str]) -> str:
-    for name, replacement in aliases.items():
-        text = _substitute(text, name, replacement)
-    return text
+def _read_guards(line: str) -> str:
+    """Every property guard in one line, rewritten. Others are left alone."""
+    while True:
+        start = line.find(_OWN_PROPERTY)
+        if start < 0:
+            return line
+        end = _closing_bracket(line, start + len(_OWN_PROPERTY))
+        if end < 0:
+            return line
+        arguments = _split_top(line[start + len(_OWN_PROPERTY) : end], ", ")
+        if len(arguments) != 2:
+            return line
+        negated = line[:start].endswith("!")
+        head = line[: start - 1] if negated else line[:start]
+        container, key = arguments[0].strip(), arguments[1].strip()
+        line = head + _guard(container, key, negated) + line[end + 1 :]
 
 
-# -- pass 2: the loop idiom --------------------------------------------------
+def _closing_bracket(text: str, position: int) -> int:
+    """Where the bracket opened before ``position`` closes, or -1."""
+    depth = 1
+    for index in range(position, len(text)):
+        if text[index] in "([":
+            depth += 1
+        elif text[index] in ")]":
+            depth -= 1
+            if depth == 0:
+                return index
+    return -1
+
+
+def _guard(container: str, key: str, negated: bool) -> str:
+    """One guard, as either a membership test or a cache probe."""
+    if not container.startswith(_CACHE):
+        return f"{key} {'not in' if negated else 'in'} {container}"
+    path = _cache_path(container, key)
+    return f"{path} {'is not set' if negated else 'is set'}"
+
+
+def _cache_path(container: str, key: str) -> str:
+    """Where a cache entry lives, written as the path the rule itself writes to.
+
+    A literal key becomes an attribute -- `cache.DNSM.AtomBonCalc1` -- which is
+    exactly how the lines under the guard refer to it, so guard and body name the
+    same thing. A computed key keeps the subscript it needs.
+    """
+    if len(key) > 2 and key[0] == '"' == key[-1] and key[1:-1].isidentifier():
+        return f"{container}.{key[1:-1]}"
+    return f"{container}[{key}]"
+
+
+# -- pass 3: the loop idiom --------------------------------------------------
 
 _COUNTER_STEP = re.compile(r"^([A-Za-z_]{1,2}\d*) = ([A-Za-z_]{1,2}\d*)\+\+$")
 
@@ -353,7 +298,7 @@ def _uses_statement(statement: Statement, name: str) -> bool:
     )
 
 
-# -- pass 3: split chained assignments ---------------------------------------
+# -- pass 4: split chained assignments ---------------------------------------
 
 
 def _split_chains(statements: list[Statement]) -> list[Statement]:
@@ -378,7 +323,7 @@ def _split_chains(statements: list[Statement]) -> list[Statement]:
     return out
 
 
-# -- pass 4: collapse an adjacent intermediate -------------------------------
+# -- pass 5: collapse an adjacent intermediate -------------------------------
 
 
 def _collapse(statements: list[Statement]) -> list[Statement]:
@@ -435,7 +380,7 @@ def _bracket_if_needed(value: str) -> str:
     return f"({value})" if _has_top_operator(value) else value
 
 
-# -- pass 5: drop dead self-assignments --------------------------------------
+# -- pass 6: drop dead self-assignments --------------------------------------
 
 
 def _drop_self_assign(statements: list[Statement]) -> list[Statement]:
@@ -471,8 +416,12 @@ def simplify(text: str) -> str:
     lines = text.split("\n")
     statements, _ = _parse(lines, 0, 0)
     statements = _dealias(statements, {})
+    statements = _property_guards(statements)
     statements = _loop_idiom(statements)
     statements = _split_chains(statements)
     statements = _collapse(statements)
     statements = _drop_self_assign(statements)
-    return "\n".join(_render(statements))
+    # Last, because a shorthand is only safe once the statement is final: the
+    # collapse above brackets what it folds in, and those brackets are exactly
+    # what the bracket pass then has grounds to remove.
+    return "\n".join(_render(shorten(statements)))

@@ -199,13 +199,19 @@ def index_page(
     return "\n".join(lines)
 
 
-def write_all(version: str, destination: Path, decipherer: Decipherer | None = None) -> list[Path]:
+def write_all(version: str, destination: Path, decipherer: Decipherer) -> list[Path]:
     """Write the index and one page per logic function.
+
+    The decipherer is required rather than defaulted. It used to fall back to
+    ``Decipherer(version)``, which reads whatever Steam has installed -- so a
+    caller naming an old version got the *new* build's rules written under the
+    old name, silently. Making it an argument means the bundle is always a
+    caller's decision, which is a structural fix rather than a check that has to
+    be remembered.
 
     Returns:
         The paths written.
     """
-    decipherer = decipherer or Decipherer(version)
     known = {
         name: {branch.key for branch in branches}
         for name, branches in decipherer.functions.items()
