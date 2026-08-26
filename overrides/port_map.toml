@@ -61,6 +61,11 @@ of `EnemyDetails`'s fields appear on `Monster`, snake-cased one for one, and bot
 key on the `addNewMonster` registration name. 4.0 does not carry `DefFor0`, which \
 the fork computes by Newton iteration over `Damages[0]` rather than reading."""
 
+[renamed.DungEnemyRepo]
+to = "DungeonEnemyRepo"
+section = "DungMobs"
+evidence = """Same section, same eight positional columns, same keying by the monster's internal name. Renamed only to spell `Dungeon` out, matching `DungeonItemRepo` and `DungeonEnhancementRepo`, which were renamed the same way for the same reason. 4.0 drops the fork's `getWikiName`, which reached into the monster table from inside the repository; resolving a display name is the consumer's job and it already has `MonsterRepo`."""
+
 [renamed.TalentNameRepo]
 to = "TalentRepo"
 section = "TalentIconNames"

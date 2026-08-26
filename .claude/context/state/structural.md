@@ -30,16 +30,18 @@ The pre-Task-01 table that used to sit here has been deleted rather than
 annotated: three of its seven rows named modules that no longer exist, and a
 table of solved problems reads as a list of open ones.
 
-| | 2026-08-23 | 2026-08-25 | 2026-08-26 |
-| --- | ---: | ---: | ---: |
-| Python files | 225 | 251 | **336** |
-| Lines | 14,801 | 19,686 | **29,370** |
-| Functions over 40 lines | 20 of 530 | 36 of 1,117 (3.2%) | **43 of 1,583** (2.7%) |
-| Root directory entries | -- | 26 | **13** |
-| Tests | -- | 553 | **872** |
+| | 2026-08-23 | 2026-08-25 | 2026-08-26 (Task 08) | 2026-08-26 (Task 09) |
+| --- | ---: | ---: | ---: | ---: |
+| Python files | 225 | 251 | 336 | **359** |
+| Lines | 14,801 | 19,686 | 29,370 | **31,074** |
+| Functions over 40 lines | 20 of 530 | 36 of 1,117 (3.2%) | 43 of 1,583 (2.7%) | **43 of 1,661** (2.6%) |
+| Root directory entries | -- | 26 | 13 | 13 |
+| Tests | -- | 553 | 872 | **928** |
 
-The share over 40 lines has gone 3.8% -> 2.8% -> 3.2% -> **2.7%**, the lowest it
-has been, while the codebase grew by half again. Nothing here needs tearing up.
+The share over 40 lines has gone 3.8% -> 2.8% -> 3.2% -> 2.7% -> **2.6%**, the
+lowest it has been, while the codebase grew by half again. Nothing here needs
+tearing up. Task 09's enemy group added 23 files and not one function over 40
+lines.
 
 The file and line counts jump partly because they now include `cli/` as twelve
 modules rather than one, and partly because Task 08 added prose: the sweep put
