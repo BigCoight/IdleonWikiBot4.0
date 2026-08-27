@@ -432,3 +432,13 @@ sample = ["+{%_Drop_Rate", "+{%_Class_EXP", "+{%_Skill_EXP"]
 index = 92
 name = "shiny_bonus_per_lvl"
 sample = ["1", "1", "2"]
+
+[[entry]]
+index = 80
+name = "npcs_in_spirited"
+sample = ["Lafu_Shi", "Hoov", "Woodlin_Elder"]
+
+[[entry]]
+index = 114
+name = "npcs_in_shimmerfin"
+sample = ["Snootie", "Sad_Urie", "Bloo_Radley"]

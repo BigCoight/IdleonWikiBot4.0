@@ -14,6 +14,14 @@ class ComponentKind(StrEnum):
     """
 
     Item = "Item"
+    #: A quest reward, not a crafting ingredient. `Experience0` is class
+    #: experience, `COIN` is coins, `SmithingRecipes1` unlocks a recipe and
+    #: `TalentBook1` grants levels of a special talent -- the last two carry the
+    #: thing they point at rather than the code the game writes.
+    Experience = "Experience"
+    Coin = "Coin"
+    Recipe = "Recipe"
+    Talent = "Talent"
     Crop = "Crop"
     Jade = "Jade"
     Summon = "Summon"

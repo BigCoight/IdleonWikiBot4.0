@@ -81,3 +81,28 @@ def component_for(part: str, quantity: Any) -> Component:
                 {"item": part[len(prefix):], "quantity": quantity, "kind": kind}
             )
     return Component.model_validate({"item": part, "quantity": quantity})
+
+
+#: How a quest reward names the thing it gives. `Experience<n>` is the skill's
+#: index; `SmithingRecipes<tab>` carries the recipe's position in `quantity`;
+#: `TalentBook<n>` packs a talent index and an amount into one number.
+REWARD_PREFIXES: tuple[tuple[str, ComponentKind], ...] = (
+    ("Experience", ComponentKind.Experience),
+    ("SmithingRecipes", ComponentKind.Recipe),
+    ("TalentBook", ComponentKind.Talent),
+)
+
+
+def reward_kind(part: str) -> ComponentKind:
+    """Which kind of thing a quest reward names.
+
+    Separate from :func:`component_for` on purpose: a recipe's ingredient list
+    never holds coins or experience, and teaching the crafting builder about
+    them would let a mis-parsed ingredient come out as a reward.
+    """
+    if "COIN" in part:
+        return ComponentKind.Coin
+    for prefix, kind in REWARD_PREFIXES:
+        if part.startswith(prefix) and part[len(prefix) :].isdigit():
+            return kind
+    return ComponentKind.Item

@@ -1,0 +1,202 @@
+"""Tests for the NPC group.
+
+3.0 reached the dialogue with regular expressions over the section's text and
+kept everything else in a wiki scrape its repository could not regenerate. Both
+halves are gone: the extractor evaluates the game's own `addLine_` calls, and
+what the wiki knew is written down in an override anyone can edit.
+"""
+
+from __future__ import annotations
+
+import json
+from collections.abc import Callable
+from pathlib import Path
+
+import pytest
+
+from idleonwikibot.models.common.component import reward_kind
+from idleonwikibot.models.enums.component_kind import ComponentKind
+from idleonwikibot.repos.npc.npc_head_repo import NpcHeadRepo
+from idleonwikibot.repos.npc.npc_repo import NpcRepo
+from idleonwikibot.repos.npc.quest_name_repo import QuestNameRepo
+from idleonwikibot.repos.version import Version
+
+BuildVersion = Callable[..., Version]
+
+
+@pytest.fixture
+def build(tmp_path: Path) -> BuildVersion:
+    def make(**sections: object) -> Version:
+        directory = tmp_path / "1.00"
+        directory.mkdir(parents=True, exist_ok=True)
+        for name, payload in sections.items():
+            directory.joinpath(f"{name.replace('__', '.')}.json").write_text(
+                json.dumps(payload), encoding="utf-8"
+            )
+        return Version("1.00", tmp_path)
+
+    return make
+
+
+def line(kind: str, **args: object) -> dict[str, object]:
+    return {
+        "kind": kind,
+        "args": [{"DialogueText": "text", "NextIndex": 1, **args}],
+    }
+
+
+class TestQuestNames:
+    def test_a_two_digit_difficulty_is_not_truncated(
+        self, build: BuildVersion
+    ) -> None:
+        # 3.0 read `diff[0]` -- the first *character* -- so the three quests at
+        # difficulty 10 were published as difficulty 1.
+        version = build(
+            SceneNPCquestInfo=[["Royal_Bidding", "Royal_Worm", "10", "32"]]
+        )
+        assert QuestNameRepo.load(version).require("Royal Worm32").difficulty == 10
+
+    def test_a_stray_letter_after_the_number_is_ignored(
+        self, build: BuildVersion
+    ) -> None:
+        # One row of the section reads `4f` where every other reads a number.
+        version = build(SceneNPCquestInfo=[["Rhyming", "Loominadi", "4f", "3"]])
+        assert QuestNameRepo.load(version).require("Loominadi3").difficulty == 4
+
+    def test_the_games_padding_row_is_left_out(self, build: BuildVersion) -> None:
+        version = build(SceneNPCquestInfo=[["f", "f", "f", "f"]])
+        assert not QuestNameRepo.load(version).as_list
+
+
+class TestRewardKinds:
+    @pytest.mark.parametrize(
+        ("item", "kind"),
+        [
+            ("COIN", ComponentKind.Coin),
+            ("Experience0", ComponentKind.Experience),
+            ("SmithingRecipes1", ComponentKind.Recipe),
+            ("TalentBook1", ComponentKind.Talent),
+            ("MaxCapBagT1", ComponentKind.Item),
+            # Guards against a prefix match swallowing an ordinary item whose
+            # name merely starts the same way.
+            ("Experiment", ComponentKind.Item),
+            ("ExpBalloon1", ComponentKind.Item),
+        ],
+    )
+    def test_a_reward_is_classified_by_the_name_the_game_writes(
+        self, item: str, kind: ComponentKind
+    ) -> None:
+        assert reward_kind(item) is kind
+
+
+class TestNpcs:
+    def test_a_quest_is_identified_by_its_line_not_its_title(
+        self, build: BuildVersion
+    ) -> None:
+        # 3.0 keyed quests on the title and fell back to the word `Filler` when
+        # a line had none, so two unnamed quests on one NPC collided. Decision
+        # 113 settled the same question for boss attacks the same way.
+        version = build(
+            scripts__DialogueDefinitions={
+                "Woodsman": [
+                    line("addLine_None"),
+                    line(
+                        "addLine_ItemsAndSpaceRequired",
+                        ItemTypeReq=["OakTree"],
+                        ItemNumReq=[3],
+                        ConsumeItems=True,
+                        InventorySpacesNeeded=1,
+                        NoSpaceIndex=3,
+                        Rewards=["COIN", 100],
+                        QuestName="Woodsman1",
+                    ),
+                ]
+            },
+            scripts__DialogueDefinitions2={},
+            SceneNPCquestInfo=[],
+            RANDOlist=[],
+        )
+        npc = NpcRepo.load(version).require("Woodsman")
+        assert [q.index for q in npc.quests] == [1]
+        assert npc.quests[0].internal_name == "Woodsman1"
+        assert npc.quests[0].name == ""
+
+    def test_the_whole_script_is_kept_alongside_the_quests(
+        self, build: BuildVersion
+    ) -> None:
+        version = build(
+            scripts__DialogueDefinitions={
+                "Sprout": [line("addLine_None"), line("addLine_None", NextIndex=2)]
+            },
+            scripts__DialogueDefinitions2={},
+            SceneNPCquestInfo=[],
+            RANDOlist=[],
+        )
+        npc = NpcRepo.load(version).require("Sprout")
+        assert (len(npc.dialogue), len(npc.quests)) == (2, 0)
+        assert npc.dialogue[1].next_index == 2
+
+    def test_a_title_does_not_make_a_line_a_quest(
+        self, build: BuildVersion
+    ) -> None:
+        # Two lines that are not quests carry a title in SceneNPCquestInfo --
+        # Scripticus's `Git Gud` and Desert Davey's task-board introduction.
+        version = build(
+            scripts__DialogueDefinitions={"Scripticus": [line("addLine_None")]},
+            scripts__DialogueDefinitions2={},
+            SceneNPCquestInfo=[["Git_Gud", "Scripticus", "1", "0"]],
+            RANDOlist=[],
+        )
+        npc = NpcRepo.load(version).require("Scripticus")
+        assert str(npc.dialogue[0].name) == "Git Gud"
+        assert not npc.quests
+
+    def test_a_custom_condition_of_the_wrong_width_is_reported(
+        self, build: BuildVersion
+    ) -> None:
+        version = build(
+            scripts__DialogueDefinitions={
+                "Sprout": [
+                    line(
+                        "addLine_Custom",
+                        CustomType="Sprout1",
+                        CustomArray=[["Kills:", "30", "GreaterEqual"]],
+                        ConsumeItems=False,
+                        InventorySpacesNeeded=0,
+                        NoSpaceIndex=0,
+                        Rewards=[],
+                        QuestName="Sprout1",
+                    )
+                ]
+            },
+            scripts__DialogueDefinitions2={},
+            SceneNPCquestInfo=[],
+            RANDOlist=[],
+        )
+        npc = NpcRepo.load(version).require("Sprout")
+        assert not npc.quests[0].custom_requirements
+        assert any("a condition is 4" in p for p in version.warnings)
+
+
+class TestNpcHeads:
+    def test_the_joke_is_rolled_from_the_name_and_is_stable(
+        self, build: BuildVersion
+    ) -> None:
+        # 3.0 rolled these once with an unseeded global generator, which is why
+        # its values survive only in what it published. An NPC with no entry
+        # gets one seeded on its own name, so every run agrees.
+        version = build(RANDOlist=[])
+        first = NpcHeadRepo.load(version)
+        second = NpcHeadRepo.load(build(RANDOlist=[]))
+        names = set(first.by_key) & set(second.by_key)
+        assert names
+        for name in list(names)[:20]:
+            assert first.require(name).star_sign == second.require(name).star_sign
+
+    def test_a_lifted_value_is_not_marked_rolled(self, build: BuildVersion) -> None:
+        # The difference matters: a value the wiki already shows must never be
+        # mistaken for one this project invented.
+        version = build(RANDOlist=[])
+        heads = NpcHeadRepo.load(version)
+        assert not heads.require("Woodsman").rolled
+        assert heads.require("Woodsman").star_sign == "Leo"
