@@ -115,6 +115,10 @@ class NodeRenderer:
         self.state: set[str] = set()
         self.unknown: set[str] = set()
         self._inlined: dict[str, str] = {}
+        #: The rule's own inputs, minified name to the name to print. Set per
+        #: rule by :meth:`Rewriter.rewrite`, because a name belongs to one rule
+        #: -- `t` is the atom in one branch and something else in the next.
+        self.inputs: dict[str, str] = {}
 
     def text(self, node: Node) -> str:
         return self.source[node.start_byte : node.end_byte].decode("utf-8", "replace")

@@ -9,6 +9,7 @@ from idleonwikibot.extract.locate import parse
 from idleonwikibot.extract.source import load_bundle
 from idleonwikibot.logic.annotate import Annotator
 from idleonwikibot.logic.dispatch import Branch, logic_functions
+from idleonwikibot.logic.inputs import names_for
 from idleonwikibot.logic.rewrite import Rewriter
 from idleonwikibot.logic.simplify import simplify
 from idleonwikibot.repos.overrides import load
@@ -121,6 +122,16 @@ class Decipherer:
         self.annotator = Annotator(
             Version(version, sections_root), rename=RENAME, with_proposals=with_proposals
         )
+        self.with_proposals = with_proposals
+        #: How many input names this run has printed, by verdict. The save-slot
+        #: counts live on the annotator, which is where those names are applied;
+        #: these are applied in the rewriter, so they are counted here.
+        self.confirmed_input_names = 0
+        self.proposed_input_names = 0
+        #: Rules with a recorded input name that was refused because the rule
+        #: assigns to that letter. Named rather than counted -- there should
+        #: never be many, and each one is an override entry to correct.
+        self.shadowed_inputs: list[str] = []
 
     def names(self) -> list[tuple[str, int]]:
         """Every logic function and how many named branches it has."""
@@ -153,7 +164,16 @@ class Decipherer:
         for branch in self.keys(function):
             if branch.key.lower() != key.lower():
                 continue
-            rewritten = self.rewriter.rewrite(branch.body)
+            name = f"{branch.function}.{branch.key}"
+            inputs = names_for(
+                name, branch.params, branch.body, self.with_proposals
+            )
+            self.confirmed_input_names += inputs.confirmed
+            self.proposed_input_names += inputs.proposed
+            self.shadowed_inputs.extend(
+                f"{name} ({param})" for param in inputs.shadowed
+            )
+            rewritten = self.rewriter.rewrite(branch.body, inputs.shown)
             simplified = simplify(rewritten.text)
             return Deciphered(
                 function=branch.function,
@@ -162,7 +182,7 @@ class Decipherer:
                 calls=sorted(rewritten.calls),
                 state=sorted(rewritten.state),
                 size=branch.size,
-                params=list(branch.params),
+                params=[inputs.shown.get(p, p) for p in branch.params],
             )
         available = ", ".join(b.key for b in self.keys(function)[:10])
         raise KeyError(f"{function} has no branch {key!r}. Some it does have: {available}")
