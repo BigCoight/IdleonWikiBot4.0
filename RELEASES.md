@@ -43,6 +43,12 @@ release that made the move says so in its own entry.
 
 ---
 
+## 4.28.5 — 2026-08-28
+
+- Recorded why the save-key transcription stopped at 5 of 28: not a technical
+  limit — 22 of 28 map cleanly — but the brief's framing. This round sweeps the
+  reference exhaustively.
+
 ## 4.28.4 — 2026-08-28
 
 - Task 09 gains a third counter: the save-slot atlas covers 5 of the 28 save
