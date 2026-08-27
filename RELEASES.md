@@ -43,6 +43,11 @@ release that made the move says so in its own entry.
 
 ---
 
+## 4.29.2 — 2026-08-28
+
+- Task 26 Part B now covers `update` refreshing the committed
+  `exported/latest/` — copied, not linked, and without `images/`.
+
 ## 4.29.1 — 2026-08-28
 
 - Added Task 32: recover the lost builds from Steam by manifest, identified by
