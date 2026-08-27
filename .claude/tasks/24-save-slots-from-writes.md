@@ -75,6 +75,65 @@ were written only with constants and are therefore unnameable this way, and how
 many are read but never written — that last group is the one this method cannot
 touch at all, and it is the honest limit.
 
+## A second opinion exists: `idleon-efficiency`
+
+`C:\Users\AJZul\Downloads\idleon-efficiency-main` is a working site that reads
+the cloud save. Measured with a crude first pass, it carries **170 named
+(save key, index) bindings across 28 keys** -- and the real number is higher,
+because that pass only caught one of its idioms.
+
+It is machine-extractable. The pattern is a local bound to a save key, then
+indexed into a **named field**:
+
+```ts
+const optionList = data.get("OptLacc") as number[];
+emperor.emperorKills      = optionList?.[369] || 0;
+emperor.maxEmperorAttempts = optionList?.[382] || 0;
+```
+
+The field name is the index's meaning. Harvest it, and expect other idioms.
+
+### The save keys are not the engine's attribute names
+
+**`OptLacc` is `OptionsListAccount`.** The cloud save uses short keys; the engine
+uses long ones, and both appear in that project -- its parser reads `OptLacc`
+while its copies of the game's own code read `getGameAttribute("OptionsListAccount")`.
+It reads **160 distinct save keys**.
+
+That mapping is a deliverable in its own right, and this project does not have
+it. Work it out and write it down; several of the 949 slots are the same slot
+under two names.
+
+### Corroboration, never a source
+
+**Their names can be wrong too.** They are one team's inference from the same
+bundle, with no documentation either. So:
+
+- Where a write-inference **agrees** with their name, that is two independent
+  routes to the same answer -- the strongest evidence this task can produce.
+- Where it **disagrees**, that is a finding worth reporting, not a tie to break
+  by preferring theirs.
+- A name taken only from them, with no supporting write, is still a proposal and
+  still needs confirming. It does not get promoted for having a source.
+
+**Record where each name came from.** The override files already demand evidence;
+"seen in idleon-efficiency at `OptLacc[369]`" is evidence of a particular kind
+and must be labelled as that rather than blended with a write-inference.
+
+### It does not help the shipped-section indices
+
+Their `Holes` and `Spelunk` are **player state** -- `Holes[1] = level`,
+`[2] = currentExp`, `[3] = opals`. Our `HolesInfo` and `Spelunky` are **shipped
+tables of bonus definitions**. Same-ish name, different thing, which is precisely
+the confusion decision 76 closed on. **The three deferred off-by-ones are not
+answered by this project and must not be touched with it.**
+
+### Ask before copying wholesale
+
+There is **no `LICENSE` file** in that checkout. Attribution in the override file
+is the minimum either way; whether to lift its atlas in bulk rather than use it
+to check our own is the maintainer's call, not the worker's. Ask.
+
 ## Verification
 
 - The extraction is AST-based; no proposal rests on a text slice.
@@ -82,6 +141,9 @@ touch at all, and it is the honest limit.
 - Nothing reaches `overrides/` unconfirmed.
 - The counts reconcile: slots written, slots proposed, slots unnameable, and
   slots read but never written.
+- The agreement rate with `idleon-efficiency` is reported: how many of its named
+  indices the write-inference reaches independently, how many it contradicts, and
+  how many it cannot speak to. That number is the honest measure of this method.
 - `OptionsList[5]` and `OptionsList[1]` come out as a hiscore and a counter, or
   the report says why not — they are the two this brief claims are legible.
 - Tests, ruff, mypy clean.
