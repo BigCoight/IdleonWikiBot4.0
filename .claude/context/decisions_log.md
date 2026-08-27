@@ -10,7 +10,7 @@ global numbering prevents.
 
 | File | Decisions | Read it for |
 | --- | --- | --- |
-| [`decisions/foundations.md`](decisions/foundations.md) | 1–138 (45) | Foundations |
+| [`decisions/foundations.md`](decisions/foundations.md) | 1–139 (46) | Foundations |
 | [`decisions/archive.md`](decisions/archive.md) | 25–126 (34) | The archive, the store and the blobs |
 | [`decisions/app.md`](decisions/app.md) | 31–167 (14) | The changelog and the local app |
 | [`decisions/logic.md`](decisions/logic.md) | 38–164 (22) | Deciphering and simplifying the logic |
