@@ -96,6 +96,12 @@ to = "StarSignRepo"
 section = "StarSigns"
 evidence = """Both sections, all 94 signs, same join on the index `SSignInfoUI` writes in its first column. Singular to match the model `StarSign`, which is this project's convention everywhere else -- `CardRepo`/`Card`, `MonsterRepo`/`Monster`. 4.0 keeps the bonus lines as a list where 3.0 joined them into one space-separated string that cannot be split again, and reports a sign with no interface row instead of raising `StopIteration` on it."""
 
+
+[renamed.ConstellationsRepo]
+to = "ConstellationRepo"
+section = "StarQuests"
+evidence = """Same section, all 64 rows, same 15 all-blank rows treated as padding. Singular to match the model `Constellation`, as this project names every other pair. 4.0 derives a constellation's world from its map index rather than from 3.0's hand-written row offsets -- `1 + n - 12`, `- 23`, `- 34`, `- 44`, `- 54` -- which are a table of row positions written as arithmetic, include a branch that can never fire, and skip the letter `F`."""
+
 # ----------------------------------------------------------------------
 # Dropped: deliberately never ported.
 
