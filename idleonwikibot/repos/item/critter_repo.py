@@ -1,0 +1,24 @@
+"""The trapping critters."""
+
+from __future__ import annotations
+
+from idleonwikibot.models.item.critter import Critter
+from idleonwikibot.repos.base import Repository
+from idleonwikibot.repos.names import NameSource
+
+
+class CritterRepo(Repository[Critter]):
+    """`TrappingInfo`, keyed by the critter's internal name."""
+
+    sections = ("TrappingInfo",)
+    category = "Item"
+    names_from = NameSource.ITEM
+
+    def build(self) -> None:
+        for index, row in enumerate(self.section()):
+            try:
+                critter = Critter.from_row(row)
+            except ValueError as error:
+                self.version.problem(f"TrappingInfo row {index}: {error}")
+                continue
+            self.add(str(critter.internal_name), critter)

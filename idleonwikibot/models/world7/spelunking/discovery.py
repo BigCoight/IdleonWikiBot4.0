@@ -4,7 +4,7 @@ from __future__ import annotations
 
 from idleonwikibot.models.base import Model
 from idleonwikibot.models.base import column as at
-from idleonwikibot.models.types import Count, DisplayText, Numeric
+from idleonwikibot.models.types import Count, DisplayText, MaybeNumeric, Numeric
 
 
 class SpelunkingDiscovery(Model):
@@ -30,14 +30,11 @@ class SpelunkingDiscovery(Model):
     x2: Numeric = at(4)
     x3: Numeric = at(5)
     x4: Numeric = at(6)
-    #: A string, deliberately. It holds a number on the *first* rock of each
-    #: tunnel -- 1, 50, 1500, up to 1.75e28 -- and the letter `f` on all 105
-    #: others, so it is a per-tunnel value carried on a row. Coercing `f` to
-    #: `None` would need `f` added to `types.BLANK_WORDS`, which is shared by
-    #: every model: a bare `f` appears 196 times across 8 sections, four of them
-    #: read by repositories that already export, so widening the blank
-    #: vocabulary is a measured change of its own and not a detail of this port.
-    x5: DisplayText = at(7)
+    #: A number on the *first* rock of each tunnel -- 1, 50, 1500, up to
+    #: 1.75e28 -- and nothing on the other 105, so it is a per-tunnel value
+    #: carried on a row. The game writes that nothing as `f`, which
+    #: `types.BLANK_WORDS` now reads as blank.
+    x5: MaybeNumeric = at(7)
 
     class Meta:
         width = 8

@@ -74,15 +74,16 @@ class TestDiscovery:
         rocks = DiscoveryRepo.load(version)
         assert rocks.require("Stubby Coral").tunnel == 1
 
-    def test_the_last_column_keeps_the_games_letter(self, build: BuildVersion) -> None:
-        # Column 7 holds a number on the first rock of each tunnel and the
-        # letter `f` on the other 105. Coercing `f` away would need it added to
-        # the blank vocabulary every model shares, and a bare `f` appears 196
-        # times across 8 sections -- four of them read by repositories that
-        # already export.
+    def test_the_games_f_is_no_value_not_a_letter(self, build: BuildVersion) -> None:
+        # Column 7 holds a number on the first rock of each tunnel and `f` on
+        # the other 105. `f` is the game's own blank, not something reading it
+        # invented -- the bundle ships `"4th_Bucket! 1 2 3000 f Adds_yet..."` as
+        # one string -- so it reads as no value rather than as the text "f".
+        # Zero would be wrong: it is not a per-tunnel value of nothing, it is a
+        # row that has not got one.
         version = build(SpelunkRocks=[[rock("A", "50"), rock("B")]])
         rocks = DiscoveryRepo.load(version)
-        assert (rocks.require("A").x5, rocks.require("B").x5) == ("50", "f")
+        assert (rocks.require("A").x5, rocks.require("B").x5) == (50, None)
 
 
 class TestChapters:

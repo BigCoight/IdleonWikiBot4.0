@@ -81,7 +81,17 @@ def _flag(value: Any) -> Any:
 #: Words the game writes into a numeric cell to mean "nothing here". Distinct from
 #: the placeholder *row* names in overrides/placeholders.toml: this is about a
 #: single empty cell, that is about a whole row being padding.
-BLANK_WORDS = frozenset({"", "-", "_", "filler", "blank", "none", "null", "n/a", "na"})
+#:
+#: ``f`` is the game's own, not an artefact of reading it: the bundle ships
+#: ``"4th_Bucket! 1 2 3000 f Adds_yet_another_bucket_at_the_Well!"`` as one
+#: string. Measured on 1.20a, a bare ``f`` appears 196 times across 8 sections --
+#: 105 in ``SpelunkRocks``, 81 in ``HolesBuildings``, and singly elsewhere -- and
+#: always where a number would otherwise be. Adding it can only affect
+#: :data:`MaybeNumeric` fields, where it is a hard validation failure today, so
+#: no value that currently exports changes.
+BLANK_WORDS = frozenset(
+    {"", "-", "_", "f", "filler", "blank", "none", "null", "n/a", "na"}
+)
 
 
 def _maybe_numeric(value: Any) -> Any:
