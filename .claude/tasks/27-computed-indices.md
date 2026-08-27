@@ -96,6 +96,31 @@ two agree rather than fight.
 shape genuinely changes, in which case it is `format: true` and a bump
 (decision 137). Say which you did.
 
+## Also: `--with-proposals` only reaches half the proposals
+
+Task 25 built the flag the maintainer asked for and it covers **save slots
+only** -- its own help says *"Also show save-slot names nobody has confirmed"*.
+
+Meanwhile `docs/logic-inputs.md` holds **20 proposed input names** with their
+evidence, and `overrides/logic_inputs.toml` is an empty template. So a reader who
+turns proposals on sees `save.Ninja[369 ?Emperor kills]` and still sees `t`.
+
+**Extend the same flag to input names**, with the same marking. `Ninja.ItemStat`
+should be able to render `?ninja` where it currently renders `t`.
+
+Measured: **1,947 inputs across 975 rules**; 813 carry evidence of some kind,
+**1,134 carry none** and keep their minified name whatever happens.
+
+**Keep Task 25's safety property exactly.** Its flag already warns that a
+proposal must not be baked into a capture -- *"regenerate without this flag
+before `archive capture`, or a proposal is baked into a capture that can never be
+regenerated"*. That line is the whole reason the flag is safe. Whatever you add
+inherits it, and the warning must name both kinds.
+
+This sits here rather than in Task 26 because it is the same file and the same
+rendering path as the index work, and Task 26 is under an acceptance bar that
+should not be diluted.
+
 ## Verification
 
 - `save.TowerInfo[9 + s]` renders as a span, with its bound named.
@@ -103,6 +128,8 @@ shape genuinely changes, in which case it is `format: true` and a bump
   separately: resolved to a span, named by their indexing read, left to the
   residue work, and reclassified as keyed lookups.
 - The 263 proposal-named literals are untouched — they were never computed.
+- `--with-proposals` shows proposed input names as well as slot names, marked
+  the same way, and its capture warning names both.
 - A span is never wider than the loop proves.
 - Every one of the four groups renders differently and correctly — no group is
   left as it is today, and none is given another group's treatment.
