@@ -9,7 +9,7 @@
 | | |
 | --- | --- |
 | **Task** | 28 - Make the rendered logic readable |
-| **Brief** | [`.claude/tasks/28-engine-identifiers.md`](../tasks/27-computed-indices.md) |
+| **Brief** | [`.claude/tasks/28-engine-identifiers.md`](../../tasks/27-computed-indices.md) |
 | **Model** | **Opus** |
 | **Effort** | **L** (S under an hour, M a session, L more than one session) |
 | **Status** | **Ready, queueable.** Part A: 673 engine-identifier sites, most untracked by the residue count. Part B: 182 mangled loop headers across 121 rules. |
