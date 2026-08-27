@@ -43,6 +43,12 @@ release that made the move says so in its own entry.
 
 ---
 
+## 4.28.3 — 2026-08-28
+
+- Task 29 gains part B: a span rendered inside a loop body says a rule reads
+  nine slots when it reads one. All 15 spans are inside loop bodies.
+- Task 27 archived to done/; prompt written for 29.
+
 ## 4.28.2 — 2026-08-28
 
 - Corrected a finding Task 27 recorded a wrong diagnosis for, and raised it as
