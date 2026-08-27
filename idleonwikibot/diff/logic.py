@@ -25,7 +25,8 @@ from pathlib import Path
 
 from idleonwikibot.diff import reading
 from idleonwikibot.diff.canonical import invented, normalise, unbracketed
-from idleonwikibot.diff.tokens import _meaningful, _span, _tokens
+from idleonwikibot.diff.tokens import _meaningful, _span, _tokens, balanced
+from idleonwikibot.diff.whole import MarkedLine, mark
 from idleonwikibot.logic.rules import load_rules
 
 
@@ -61,6 +62,91 @@ def _matched(token: str) -> str:
     return "~" if invented(token) else token
 
 
+#: Why a rule is shown whole rather than term by term. Said out loud wherever
+#: it happens: silence here is what let `* (1 +)` be printed in bold as though
+#: it were a finding.
+NOT_ISOLATED = "the change could not be isolated to a term, so the rule is shown whole"
+
+
+@dataclass
+class Tally:
+    """Where a patch's term changes ended up, so the counts can be added up."""
+
+    #: Changes that came out as a sentence.
+    read: int = 0
+    #: Changes printed as the fragment they are, having no settled reading.
+    raw: int = 0
+    #: Changes inside a rule shown whole, so not printed as term lines at all.
+    whole: int = 0
+
+    @property
+    def total(self) -> int:
+        return self.read + self.raw + self.whole
+
+    def describe(self) -> str:
+        said = f"{self.read} of {self.total} changes read as prose"
+        if self.whole:
+            said += f", {self.whole} in rules shown whole"
+        return said
+
+
+def _split(kind: str, fragment: str) -> list[TermEdit]:
+    """One run of changed tokens as one edit per mathematical object.
+
+    A fragment that does not parse, or that parses into a single term, comes
+    back as the one edit it already was. A fragment whose brackets do not close
+    is not a term at all and is left whole: it is about to make its rule show
+    itself entire, and slicing it further would only make more nonsense.
+    """
+    pieces = reading.terms(fragment) if balanced(fragment) else None
+    if not pieces:
+        return [TermEdit(kind, before=fragment) if kind == "removed"
+                else TermEdit(kind, after=fragment)]
+    return [
+        TermEdit(kind, before=piece) if kind == "removed" else TermEdit(kind, after=piece)
+        for piece in pieces
+    ]
+
+
+def _paired(edits: list[TermEdit]) -> list[TermEdit]:
+    """An add and a remove of the same term, reported as the one move it is.
+
+    `CardBonus 14` was reported added and removed in the same rule between 1.19
+    and 1.20, and it was neither: it left its own multiplier and joined the
+    crystal-spawn pool. Read as two findings the two contradict, and a reader
+    takes "Removed" as *this card no longer helps crystal spawn*, which is
+    false.
+
+    Same term means naming exactly the same game calls -- see
+    :func:`reading.named`. The move takes the removed edit's position, because
+    that is where a reader following the old rule expects to find it.
+    """
+    calls = {
+        index: reading.named(edit.before if edit.kind == "removed" else edit.after)
+        for index, edit in enumerate(edits)
+        if edit.kind in ("added", "removed")
+    }
+    taken: set[int] = set()
+    moves: dict[int, TermEdit] = {}
+    for gone, edit in enumerate(edits):
+        if edit.kind != "removed" or calls.get(gone) is None:
+            continue
+        for fresh, other in enumerate(edits):
+            if other.kind != "added" or fresh in taken:
+                continue
+            if calls.get(fresh) != calls[gone]:
+                continue
+            moves[gone] = TermEdit("moved", edit.before, other.after)
+            taken.add(fresh)
+            taken.add(gone)
+            break
+    return [
+        moves.get(index, edit)
+        for index, edit in enumerate(edits)
+        if index not in taken or index in moves
+    ]
+
+
 @dataclass(frozen=True, slots=True)
 class FunctionChange:
     """A logic function that appeared or vanished wholesale, and how big it is.
@@ -87,22 +173,36 @@ class FunctionChange:
 class TermEdit:
     """One thing that actually changed inside a rule."""
 
-    #: ``added``, ``removed`` or ``retuned``.
+    #: ``added``, ``removed``, ``retuned`` or ``moved``.
     kind: str
     before: str = ""
     after: str = ""
+
+    @property
+    def isolated(self) -> bool:
+        """Whether both sides of this edit are whole terms.
+
+        A run of changed tokens can be a slice through the middle of an
+        expression, and a fragment whose brackets do not close is not a term --
+        see :func:`tokens.balanced`.
+        """
+        return all(
+            balanced(side) for side in (self.before, self.after) if side
+        )
 
     def describe(self) -> str:
         if self.kind == "added":
             return f"added    {self.after}"
         if self.kind == "removed":
             return f"removed  {self.before}"
+        if self.kind == "moved":
+            return f"moved    {self.before}  ->  {self.after}"
         return f"retuned  {self.before}  ->  {self.after}"
 
     @property
     def maths(self) -> str:
         """The fragment itself, spaced the way the game's own text is written."""
-        if self.kind == "retuned":
+        if self.kind in ("retuned", "moved"):
             return f"{reading.tidy(self.before)}  ->  {reading.tidy(self.after)}"
         return reading.tidy(self.after or self.before)
 
@@ -116,6 +216,8 @@ class TermEdit:
         """
         if self.kind == "retuned":
             return reading.retuned(self.before, self.after)
+        if self.kind == "moved":
+            return reading.moved(self.before, self.after)
         return reading.read(self.after or self.before)
 
     def lines(self) -> list[str]:
@@ -151,6 +253,21 @@ class RuleChange:
         Comparing the token sequences instead says *what* moved: a term added, a
         constant retuned. Bracket-only edits are dropped -- two builds bracket
         the same sum differently, and that is not a change to report.
+
+        Three passes over the runs the matcher finds:
+
+        * **Split.** A run that parses into a sum or a product becomes one edit
+          per term. Two objects on one line cannot say that one of them moved,
+          which is how a companion the patch added and a card bonus that only
+          changed shape came out as a single *Added*.
+        * **Dedupe.** A two-branch rule produces every edit twice, and the two
+          branches are the same event.
+        * **Pair.** An add and a remove naming exactly the same game calls are
+          one *Moved*, not two contradicting findings.
+
+        The order matters: splitting first is what makes the pairing possible,
+        and deduping before pairing stops a branch's duplicate being matched as
+        a second move.
         """
         before, after = _tokens(self.before), _tokens(self.after)
         # Matched on the meaningful tokens only. Brackets and commas are where
@@ -173,12 +290,29 @@ class RuleChange:
             if not was and not now:
                 continue
             if not was:
-                found.append(TermEdit("added", after=now))
+                found.extend(_split("added", now))
             elif not now:
-                found.append(TermEdit("removed", before=was))
+                found.extend(_split("removed", was))
             else:
+                # A retune has one term on each side by construction, and none
+                # in this corpus has more: measured on 1.19 -> 1.20, zero of the
+                # twelve retunes parses into more than one term.
                 found.append(TermEdit("retuned", was, now))
-        return _dedupe(found)
+        return _paired(_dedupe(found))
+
+    def isolated(self) -> bool:
+        """Whether every edit in this rule is a whole term.
+
+        One that is not means the rule is a procedure the term matcher cut
+        through, and the rule is shown whole instead of term by term. Per rule
+        and not per edit: a page that printed four good term lines and then a
+        whole rule for the fifth would be saying the same change twice.
+        """
+        return all(edit.isolated for edit in self.edits())
+
+    def marked(self) -> tuple[MarkedLine, ...]:
+        """The rule shown whole, before and after, with its changed lines marked."""
+        return mark(self.before, self.after)
 
     def unified(self, context: int = 2) -> str:
         """The change as a unified diff, ready to print."""
@@ -230,23 +364,33 @@ class LogicDiff:
             or self.removed_functions
         )
 
-    def readings(self) -> tuple[int, int]:
-        """How many of the term changes have a settled reading, and how many not.
+    def readings(self) -> Tally:
+        """Where every term change ends up: read, kept raw, or in a whole rule.
 
-        Reported beside the count of changed rules, because the second number is
-        the honest half of the first: a fragment with no reading is one this
-        cannot say anything about, and silence there would leave no way to tell a
-        finished pass from one the next patch has outgrown. Same reasoning as
-        decision 41, applied to the diff rather than to the rewriter.
+        Reported beside the count of changed rules, because the other two
+        numbers are the honest half of the first: a fragment with no reading is
+        one this cannot say anything about, and silence there would leave no way
+        to tell a finished pass from one the next patch has outgrown. Same
+        reasoning as decision 41, applied to the diff rather than to the
+        rewriter.
+
+        Three buckets and not two since Task 21. A rule the term matcher cut
+        through has its term lines dropped in favour of the whole rule, and
+        those changes are neither read nor printed as maths -- counting them in
+        either would stop the arithmetic closing.
         """
-        read = raw = 0
+        tally = Tally()
         for change in self.changed:
-            for edit in change.edits():
+            edits = change.edits()
+            if not change.isolated():
+                tally.whole += len(edits)
+                continue
+            for edit in edits:
                 if edit.read() is None:
-                    raw += 1
+                    tally.raw += 1
                 else:
-                    read += 1
-        return read, raw
+                    tally.read += 1
+        return tally
 
     def render(
         self,
@@ -277,18 +421,23 @@ class LogicDiff:
         block("NEW rules", self.added, in_old)
         block("REMOVED rules", self.removed, in_new)
 
-        read, raw = self.readings()
+        tally = self.readings()
         note = ""
-        if bodies and read + raw:
-            note = f"  -- {read} of {read + raw} changes read as prose"
+        if bodies and tally.total:
+            note = f"  -- {tally.describe()}"
         lines.append(f"CHANGED rules ({len(self.changed)}){note}")
         if not self.changed:
             lines.append("    none")
         for change in self.changed[:limit]:
             lines.append(f"    {change.name}")
-            if bodies:
+            if bodies and change.isolated():
                 for edit in change.edits():
                     lines.extend(f"        {line}" for line in edit.lines())
+            elif bodies:
+                lines.append(f"        ({NOT_ISOLATED})")
+                lines.extend(
+                    f"        {row.mark} {row.text}" for row in change.marked()
+                )
             if full:
                 # Skip the diff's own two header lines; the name is above.
                 lines.extend(
