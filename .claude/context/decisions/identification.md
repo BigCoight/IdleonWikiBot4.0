@@ -56,6 +56,34 @@ Decision numbers are global across this directory.
     reports the ceiling: slots written only with constants cannot be named this
     way, and slots read but never written cannot be touched by it at all.
 
+76c. **`idleon-efficiency` is a second opinion on the save indexes, not a
+    source.** The maintainer supplied it 2026-08-27 -- a working site that reads
+    the cloud save, in `Downloads/idleon-efficiency-main`.
+
+    Measured on a crude first pass: **170 named (save key, index) bindings across
+    28 keys**, machine-extractable from `const x = data.get("KEY")` followed by
+    `field = x[N]`, where the field's name is the index's meaning.
+
+    **It reads 160 save keys, and they are not the engine's attribute names** --
+    `OptLacc` is `OptionsListAccount`. That mapping is a deliverable this project
+    lacks, and without it the same slot is counted twice under two names.
+
+    **Their names are inference too**, from the same bundle and with no
+    documentation either. Agreement with our own write-inference is strong
+    evidence; disagreement is a finding to report rather than a tie to break in
+    their favour; a name taken only from them is still a proposal. Where a name
+    came from is recorded, never blended.
+
+    **It does not touch the shipped sections.** Their `Holes` and `Spelunk` are
+    player state -- `Holes[1]` is a level, `[3]` is opals. Our `HolesInfo` and
+    `Spelunky` are shipped tables of bonus definitions. The similar names are the
+    exact confusion decision 76 closed on, so the three deferred off-by-ones are
+    not answered by that project.
+
+    There is **no `LICENSE` file** in the checkout. Attribution is the minimum;
+    whether to lift its atlas wholesale is the maintainer's call, and Task 24
+    asks rather than assuming.
+
 77. **The three suspected off-by-ones stay bound and stay open.** The maintainer:
     *"leave them for now, lets come back to it."* `Spelunky[34]`, `Spelunky[37]`
     and `HolesInfo[52]` keep `evidence = "rule"`. Recorded so the next worker
