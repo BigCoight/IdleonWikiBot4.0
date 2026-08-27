@@ -6,13 +6,15 @@
 #
 #   python -m idleonwikibot.tools.index_atlas --source <3.0 tree> --version <n>
 #
-# Edit freely -- a name you work out by hand is better than one inferred,
-# and the generator will not overwrite this file without being asked.
+# Edit freely -- a name you work out by hand is better than one inferred.
+# A regeneration keeps every entry already here, including ones it could
+# have named itself, and adds the ones it found that were missing.
 #
-# `evidence = "content"` means the entry names itself: a list of 15 place names
-# beside a list of 15 depths, read by a repository about tunnels, is not a guess
-# in the way a size coincidence is. Weaker than "rule" and stronger than
-# nothing, and always written with a `note` saying what the contents are.
+# `evidence = "content"` means the entry names itself: a list of 15 place
+# names beside a list of 15 depths, read by a repository about tunnels, is
+# not a guess in the way a size coincidence is. Weaker than "rule" and
+# stronger than nothing, and always written with a `note` saying what the
+# contents are.
 
 [[entry]]
 section = "ArtifactInfo"
@@ -604,6 +606,13 @@ evidence = "rule"
 
 [[entry]]
 section = "Research"
+index = 30
+name = "SushiNames"
+evidence = "content"
+note = "63 sushi names -- Fish_Eggs, Eggroll, Egg_Maki, Sashimi -- the same length as the five other sushi rows beside it. No logic rule reads it."
+
+[[entry]]
+section = "Research"
 index = 32
 name = "UpgCost"
 evidence = "rule"
@@ -628,6 +637,13 @@ evidence = "rule"
 
 [[entry]]
 section = "Research"
+index = 36
+name = "SushiUnlockBonus"
+evidence = "content"
+note = "63 bonus descriptions, one per sushi, each naming a Research or Minehead effect. No logic rule reads it."
+
+[[entry]]
+section = "Research"
 index = 37
 name = "SushiStuff"
 evidence = "function"
@@ -636,6 +652,24 @@ evidence = "function"
 section = "Research"
 index = 39
 name = "Button_Task"
+evidence = "rule"
+
+[[entry]]
+section = "Research"
+index = 41
+name = "StatueBon"
+evidence = "rule"
+
+[[entry]]
+section = "Research"
+index = 42
+name = "StatueBon"
+evidence = "rule"
+
+[[entry]]
+section = "Research"
+index = 43
+name = "ArmoryUpgCost"
 evidence = "rule"
 
 [[entry]]
@@ -667,6 +701,27 @@ section = "Spelunky"
 index = 0
 name = "PlayerSelectSlots"
 evidence = "rule"
+
+[[entry]]
+section = "Spelunky"
+index = 6
+name = "TunnelNames"
+evidence = "content"
+note = "15 place names -- Pebble_Cove, Sedimeadow, Blushpit, Chucklemire -- read where the game lists tunnels. No logic rule reads it."
+
+[[entry]]
+section = "Spelunky"
+index = 7
+name = "TunnelBossDepth"
+evidence = "content"
+note = "15 ascending numbers beside the tunnel names, 6 to 129. Read as the depth at which each tunnel's boss appears."
+
+[[entry]]
+section = "Spelunky"
+index = 14
+name = "TunnelLoreBonus"
+evidence = "content"
+note = "15 sentences describing an unlock, one per tunnel. No logic rule reads it."
 
 [[entry]]
 section = "Spelunky"
@@ -883,38 +938,3 @@ section = "UpgradeVault"
 index = 60
 name = "VaultUpgBonus"
 evidence = "rule"
-
-[[entry]]
-section = "Research"
-index = 30
-name = "SushiNames"
-evidence = "content"
-note = "63 sushi names -- Fish_Eggs, Eggroll, Egg_Maki, Sashimi -- the same length as the five other sushi rows beside it. No logic rule reads it."
-
-[[entry]]
-section = "Research"
-index = 36
-name = "SushiUnlockBonus"
-evidence = "content"
-note = "63 bonus descriptions, one per sushi, each naming a Research or Minehead effect. No logic rule reads it."
-
-[[entry]]
-section = "Spelunky"
-index = 6
-name = "TunnelNames"
-evidence = "content"
-note = "15 place names -- Pebble_Cove, Sedimeadow, Blushpit, Chucklemire -- read where the game lists tunnels. No logic rule reads it."
-
-[[entry]]
-section = "Spelunky"
-index = 7
-name = "TunnelBossDepth"
-evidence = "content"
-note = "15 ascending numbers beside the tunnel names, 6 to 129. Read as the depth at which each tunnel's boss appears."
-
-[[entry]]
-section = "Spelunky"
-index = 14
-name = "TunnelLoreBonus"
-evidence = "content"
-note = "15 sentences describing an unlock, one per tunnel. No logic rule reads it."

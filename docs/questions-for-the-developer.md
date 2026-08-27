@@ -80,14 +80,19 @@ the number of values in that entry.
 
 - `CosmoUpgrades[0]` w9 -- `["25", "0", "Monumental_Vibes", "All_of…, ["1", "0", "String_is_Strung", "Adds_{_…, ["30", "0", "Wishy_Washy", "+{%_chance_…, ["35", "0", "Rupies_Everywhere", "Incre…, ["1", "0", "Profoun-tain", "Each_level_…, ["10", "0", "Confused_Bonus", "Who_am_I…, …`
 - `EmperorBon[0]` w12 -- `}x_Ninja_Stealth, }x_Deathbringer_Extra_Bones, $%_cheaper_Farming_Upgrades, +{_Opals, }x_Windwalker_Extra_Dust, +{%_Equinox_Bar_Fill_Rate, …`. Same width (w12) as `[1 = EmperorBon]` -- the same kind of table?
+- `HolesInfo[28]` w16 -- `BIGGER_BITE, Hounds_now_have_a_base_attack_value_of_{, ELUSIVE_INSTINCT, Hounds_now_require_{_Accuracy_for_100%_…, CANINE_RECOVERY, All_hounds_now_heal_{%_HP_every_3s, …`
+- `HolesInfo[30]` w8 -- `1, 80, 300, 750, 2000, 5000, …`
+- `HolesInfo[31]` w46 -- `Swords_deal_{~}_damage, +2_additional_Sword, You_can_Re-Throw_5_swords_per_story, +1_additional_Sword, You_get_1_Retelling_per_story, +1_additional_Sword, …`
+- `HolesInfo[32]` w58 -- `+{%|Mining|Efficiency, }x_Bucket|Fill_Rate, }x|Cooking_Speed, +{%_EXP|Gain_for|Villagers, }x|Gaming_Bits|Gain, +{%_Chance|for_Bravery|Opals, …`
+- `HolesInfo[45]` w7 -- `Creates_{_of_the_note_you're_tuned_to!_…, Has_a_{%_chance_of_finding_an_opal!_@_L…, Doesn't_do_anything..._but_its_LV_bonus…, Creates_{_of_the_tune,_and_notes_next_t…, Gives_{_EXP_to_all_string_types!_@_LV_b…, Creates_{_of_every_note_you_know!_@_LV_…, …`. Same width (w7) as `[47 = HarpStringLVbonus]` -- the same kind of table?
 - `HolesInfo[54]` w17 -- `+{%_VILLAGER|EXP_GAIN, +{%_BRAVERY|SWORD_MAX_DMG, +{%_BELL_RING|访_PING_RATE, +{%_HARP|NOTE_GAIN, +{%_DAILY|LAMP_WISHES, +{%_BUCKET|FILL_RATE, …`. Same width (w17) as `[50 = CanWeAffordMeasurement]` -- the same kind of table?
+- `HolesInfo[60]` w6 -- `+{%_Bell_Ring/hr, +{%_Bell_Clean/hr, +{%_Bell_Ring/hr, +{%_Bell_Ping/hr, +{%_Bell_Ring/hr, +{%_Bell_Ring/hr`. Same width (w6) as `[61 = BellMethodsQTY]` -- the same kind of table?
+- `HolesInfo[68]` w20 -- `THE_WELL, MOTHERLODE, THE_DEN, BRAVERY, THE_BELL, THE_HARP, …`. Same width (w20) as `[70 = StudyBolaiaBonuses]` -- the same kind of table?
+- `HolesInfo[69]` w18 -- `You_only_lose_25%_sediment_when_bar_exp…, Every_layer_destroyed_lowers_the_resour…, Defeating_the_Golden_Hound_gives_a_}x_s…, Minimum_DMG_is_at_least_{%_of_Max,_and_…, Every_20th_Bell_Ring_gives_a_random_bon…, All_strings_give_2x_EXP,_and_have_a_1%_…, …`
 - `NinjaInfo[37]` w20 -- `1, 5, 20, 30, 60, 80, …`. Same width (w20) as `[36 = LankRankUpgBonus]` -- the same kind of table?
 - `NinjaInfo[39]` w102 -- `Golden_Tome_@_Adds_a_new_DMG_Multi_bonu…, 35, Stamp_Stack_@_Get_+3_Stamp_LVs_every_da…, 30, Bubble_Broth_@_Get_+5_LVs_for_a_random_…, 20, …`
 - `PlayerCapacities[0]` w40 -- `["0", "1", "InvBag1"], ["1", "1", "InvBag2"], ["2", "1", "InvBag3"], ["3", "1", "InvBag4"], ["4", "1", "InvBag5"], ["5", "1", "InvBag6"], …`
 - `PlayerCapacities[1]` w50 -- `["0", "1", "InvStorage1"], ["1", "1", "InvStorage2"], ["2", "1", "InvStorage3"], ["3", "1", "InvStorage4"], ["4", "1", "InvStorage5"], ["5", "1", "InvStorage6"], …`
-- `Spelunky[6]` w15 -- `Pebble_Cove, Sedimeadow, Rustbelt_03, Blushpit, Chucklemire, Lunarheim, …`. Same width (w15) as `[0 = PlayerSelectSlots]` -- the same kind of table?
-- `Spelunky[7]` w15 -- `6, 10, 19, 29, 39, 49, …`. Same width (w15) as `[0 = PlayerSelectSlots]` -- the same kind of table?
-- `Spelunky[14]` w15 -- `World's_End_island_&_Omnipotent_Artifac…, Superbits_in_Gaming_now_has_a_2nd_page_…, Cards_can_now_be_upgraded_to_6-Star_Maj…, Unlocks_the_Exotic_Market_tab_&_Medal_s…, Teal_Summoning_is_now_available,_with_n…, +30_Max_LV_for_Cooking_Meals!_@_+1_Supe…, …`. Same width (w15) as `[0 = PlayerSelectSlots]` -- the same kind of table?
 - `Spelunky[16]` w12 -- `For_the_current_player,_{%_of_all_stami…, Highlights_an_area_on_the_floor._@_The_…, Gives_the_current_player_a_50%_chance_t…, Boosts_your_amber_gain_by_+{%_per_10_st…, Boosts_POW_to_5x_your_normal_amount._@_…, For_the_next_2_depths,_whenever_an_obje…, …`. Same width (w12) as `[17 = ElixirEffectQTY]` -- the same kind of table?
 - `Spelunky[23]` w9 -- `+{%_Daily_Reef_Coral, +{%_Spelunking_POW, +{%_Spelunking_Amber_gain, }x_Class_EXP_gain, +{%_Research_EXP, +{%_who_knows, …`. Same width (w9) as `[22 = DancingCoralCOST]` -- the same kind of table?
 - `Spelunky[27]` w9 -- `Pearls_you_find_are_worth_$_instead_of_…, Increases_the_total_number_of_clams_on_…, Pearls_have_a_$%_chance_to_be_worth_10x…, Boosts_pearl_value_based_on_your_Multik…, All_upgrades_are_$%_cheaper, Clams_now_drop_pure_pearls!_These_are_w…, …`. Same width (w9) as `[22 = DancingCoralCOST]` -- the same kind of table?
@@ -106,9 +111,16 @@ the number of values in that entry.
 
 ## 3. What do these columns hold?
 
-**93** columns across **26** tables are read without anything naming them, so whatever reads them has to call them by their position. Every other column of these tables is understood; these are the leftovers. Sampled values are the first few rows, exactly as the table holds them.
+**133** columns across **39** tables are read without anything naming them, so whatever reads them has to call them by their position. Every other column of these tables is understood; these are the leftovers. Sampled values are the first few rows, exactly as the table holds them.
 
-(99 readers, 93 distinct columns -- some of these tables are read in more than one place, and the same column is not a different question for each.)
+(139 readers, 133 distinct columns -- some of these tables are read in more than one place, and the same column is not a different question for each.)
+
+### `AlchemyDescription` -- 244 rows
+
+First row: 0=`ROID_RAGIN`  1=`1`  2=`0`  3=`addDECAY`  4=`0`  5=`Copper`  6=`Liquid1`  7=`Blank`  8=`Blank`  9=`+{_Total_STR_for_all_players,_a…`  10=`0`  11=`1`  12=`2`  13=`0`  14=`0`  15=`TotalSTR`
+
+- column 1 -- `1`, `2`, `50`, `23.5`, `100`, `4`
+- column 2 -- `0`, `50`, `100`, `1.5`, `80`, `0`
 
 ### `ArcadeShopInfo` -- 72 rows, 7 values each
 
@@ -116,6 +128,14 @@ First row: 0=`+{_Base_Damage`  1=`1`  2=`0`  3=`add`  4=`_`  5=`+{_Dmg`  6=`-1`
 
 - column 1 -- `1`, `0.2`, `60`, `60`, `60`, `4`
 - column 2 -- `0`, `0`, `100`, `100`, `100`, `100`
+
+### `ArcaneUpg` -- 63 rows, 10 values each
+
+First row: 0=`Arcanist_Damage_製_(Tap_for_more…`  1=`8`  2=`1.08`  3=`0`  4=`999999`  5=`1`  6=`0`  7=`0`  8=`0`  9=`+{_Base_Damage_in_Arcanist_Form`
+
+- column 3 -- `0`, `0`, `0`, `0`, `0`, `0`
+- column 7 -- `0`, `0`, `0`, `0`, `0`, `0`
+- column 8 -- `0`, `0`, `0`, `0`, `0`, `0`
 
 ### `BubbaUpg` -- 28 rows, 8 values each
 
@@ -125,12 +145,35 @@ First row: 0=`1st_Slice`  1=`1`  2=`1.07`  3=`1`  4=`999`  5=`0`  6=`0`  7=`Prod
 - column 5 -- `0`, `0`, `0`, `0`, `0`, `0`
 - column 6 -- `0`, `0`, `0`, `0`, `0`, `0`
 
+### `ButtonTasks` -- 57 rows, 5 values each
+
+First row: 0=`Have_a_total_of_{_STR_or_more`  1=`1000`  2=`exponent`  3=`1.045`  4=`0`
+
+- column 4 -- `0`, `0`, `0`, `0`, `0`, `0`
+
 ### `CardStuff` -- 312 rows, 5 values each
 
 First row: 0=`mushG`  1=`A0`  2=`5`  3=`+{_Base_HP`  4=`12`
 
 - column 2 -- `5`, `10`, `6`, `7`, `8`, `9`
 - column 4 -- `12`, `3`, `10`, `7`, `2`, `1`
+
+### `ColosseumInfo` -- 6 rows, 15 values each
+
+First row: 0=`2`  1=`14`  2=`36`  3=`1`  4=`1071`  5=`53`  6=`10000`  7=`10000`  8=`50000`  9=`0`  10=`1`  11=`2`  12=`665`  13=`475`  14=`168`
+
+- column 0 -- `2`, `52`, `103`, `152`, `202`, `252`
+- column 1 -- `14`, `11`, `9`, `13`, `10`, `9`
+- column 2 -- `36`, `68`, `115`, `164`, `215`, `265`
+- column 3 -- `1`, `2`, `3`, `6`, `10`, `30`
+- column 4 -- `1071`, `632`, `584`, `662`, `103`, `139`
+- column 5 -- `53`, `86`, `355`, `380`, `10`, `536`
+- column 9 -- `0`, `0`, `0`, `0`, `1`, `0`
+- column 10 -- `1`, `0`, `0`, `0`, `1`, `1`
+- column 11 -- `2`, `3`, `1`, `0`, `2`, `2`
+- column 12 -- `665`, `475`, `50`, `300`, `900`, `590`
+- column 13 -- `475`, `256`, `375`, `700`, `1020`, `470`
+- column 14 -- `168`, `190`, `708`, `950`, `400`, `400`
 
 ### `CompanionDB` -- 174 rows, 12 values each
 
@@ -141,6 +184,16 @@ First row: 0=`babaMummy`  1=`All_Divinities_from_World_5_cou…`  2=`1`  3=`-66`
 - column 5 -- `-14`, `-14`, `-19`, `-8`, `-11`, `-5`
 - column 6 -- `2000`, `450`, `150`, `150`, `10`, `10`
 - column 7 -- `165`, `125`, `120`, `110`, `80`, `70`
+
+### `CompassUpg` -- 173 rows, 12 values each
+
+First row: 0=`Pathfinder`  1=`2`  2=`1.10`  3=`0`  4=`1`  5=`1`  6=`0`  7=`693`  8=`540`  9=`0`  10=`0`  11=`You_can_open_portals_using_dust…`
+
+- column 6 -- `0`, `0`, `0`, `0`, `0`, `0`
+- column 7 -- `693`, `581`, `525`, `443`, `406`, `297`
+- column 8 -- `540`, `470`, `377`, `444`, `347`, `385`
+- column 9 -- `0`, `0`, `0`, `0`, `0`, `0`
+- column 10 -- `0`, `0`, `0`, `0`, `0`, `0`
 
 ### `CoralReef` -- 6 rows, 14 values each
 
@@ -188,12 +241,34 @@ First row: 0=`Sprout_Value`  1=`1`  2=`1`  3=`1`  4=`1`  5=`Sprouts_give_{_when_
 - column 3 -- `1`, `1`, `1`
 - column 4 -- `1`, `1`, `1`
 
+### `GrimoireUpg` -- 55 rows, 10 values each
+
+First row: 0=`Wraith_Damage_製_(Tap_for_more_i…`  1=`8`  2=`1.10`  3=`0`  4=`999999`  5=`1`  6=`0`  7=`0`  8=`0`  9=`+{_Base_Damage_in_Wraith_Form`
+
+- column 3 -- `0`, `0`, `0`, `0`, `0`, `0`
+- column 7 -- `0`, `0`, `0`, `0`, `0`, `0`
+- column 8 -- `0`, `0`, `0`, `0`, `0`, `0`
+
 ### `GuildBonuses` -- 18 rows, 12 values each
 
 First row: 0=`Guild_Gifts`  1=`194`  2=`401`  3=`+{%_chance_for_an_extra_Guild_G…`  4=`700`  5=`100`  6=`decay`  7=`100`  8=`0`  9=`0`  10=`10`  11=`40`
 
 - column 4 -- `700`, `40`, `70`, `10`, `10`, `30`
 - column 5 -- `100`, `50`, `50`, `50`, `50`, `50`
+
+### `HolesBuildings` -- 107 rows, 6 values each
+
+First row: 0=`Opal_Dividends`  1=`0`  2=`0`  3=`6`  4=`1`  5=`Each_opal_invested_in_a_village…`
+
+- column 1 -- `0`, `1`, `0`, `1`, `1`, `1`
+- column 2 -- `0`, `0`, `0`, `0`, `1`, `2`
+- column 4 -- `1`, `1`, `1`, `1`, `1`, `f`
+
+### `IslandInfo` -- 17 rows, 9 values each
+
+First row: 0=`Sahara`  1=`25`  2=`0`  3=`-1`  4=`-1`  5=`10`  6=`1.2`  7=`0,0`  8=`2`
+
+- column 6 -- `1.2`, `3.5`, `4.6.3`, `5`, `1`, `7`
 
 ### `LampWishes` -- 12 rows, 5 values each
 
@@ -208,6 +283,12 @@ First row: 0=`More_Wishes`  1=`1`  2=`3`  3=`1`  4=`Your_wish_is_my_command..._w
 First row: 0=`Coral_Restoration`  1=`2`  2=`30`  3=`filler`  4=`+{%_Daily_Coral_gain`  5=`+{%_more_Daily_Coral_gained_eac…`
 
 - column 3 -- `filler`, `filler`, `filler`, `filler`, `filler`, `filler`
+
+### `MTXinfo` -- 144 rows, 8 values each
+
+First row: 0=`Quest90`  1=`2_HOUR_LANTERN`  2=`Gives_you_a_Lantern_usable_item…`  3=`160`  4=`0`  5=`8`  6=`1`  7=`0`
+
+- column 4 -- `0`, `1`, `2`, `3`, `4`, `5`
 
 ### `Owlz` -- 29 rows, 7 values each
 
@@ -285,6 +366,20 @@ First row: 0=`Advice_on_Life_and_Death`  1=`Well_uhh_dying_is_bad._@_+{%_fa…` 
 - value 2 -- `10`, `8`, `20`, `10`, `25`, `10`
 - value 3 -- `26`, `29`, `31`, `33`, `35`, `38`
 
+### `StarQuests` -- 64 rows
+
+First row: 0=`0`  1=`908`  2=`21`  3=`30`  4=`99`  5=`4`  6=`3`  7=`Reach_Lv_30_on_four_players_@_P…`  8=`1`
+
+- column 1 -- `908`, `827`, `575`, `387`, `296`, `653`
+- column 4 -- `99`, `99`, `99`, `99`, `99`, `30`
+- column 5 -- `4`, `1`, `4`, `3`, `3`, `1`
+
+### `SushiUPG` -- 45 rows, 6 values each
+
+First row: 0=`Sushi_Slot`  1=`50`  2=`3.50`  3=`1`  4=`0`  5=`Adds_a_new_slot_for_your_Sushi_…`
+
+- column 4 -- `0`, `0`, `0`, `0`, `0`, `0`
+
 ### `TaskDescriptions` -- 116 rows
 
 First row: 0=`Faceless_Deathmachine`  1=`Defeat_a_total_of_{_monsters._T…`  2=`broken_homes|more_widows|sad_ch…`  3=`5`  4=`1|0|Was_it_worth_it?_All_that_b…`  5=`2000`  6=`10000`  7=`20000`  8=`100000`  9=`500000`  10=`2000000`  11=`6000000`  12=`12000000`  13=`25000000`  14=`50000000`
@@ -320,6 +415,21 @@ First row: 0=`Mushgloom`  1=`100`  2=`1`  3=`3`  4=`600`  5=`1`  6=`1`  7=`1`  8
 - column 10 -- `10`, `15`, `20`, `25`, `10`, `500`
 - column 11 -- `9`, `13`, `25`, `31`, `82`, `10`
 - column 12 -- `17`, `0`, `11`, `1`, `54`, `7`
+
+### `TrappingInfo` -- 11 rows, 7 values each
+
+First row: 0=`16`  1=`1`  2=`Critter1`  3=`8`  4=`35`  5=`2`  6=`5`
+
+- column 1 -- `1`, `2`, `6`, `8`, `8`, `1`
+- column 3 -- `8`, `8`, `7`, `10`, `9`, `8`
+
+### `UpgradeVault` -- 90 rows, 11 values each
+
+First row: 0=`Bigger_Damage`  1=`8`  2=`1.025`  3=`0`  4=`500`  5=`1`  6=`0`  7=`0`  8=`0`  9=`+{_Damage._Monsters_hate_this_u…`  10=`_`
+
+- column 3 -- `0`, `0`, `0`, `0`, `0`, `0`
+- column 7 -- `0`, `0`, `0`, `0`, `0`, `0`
+- column 8 -- `0`, `0`, `0`, `0`, `0`, `0`
 
 ### `WeeklySHOP` -- 21 rows, 5 values each
 

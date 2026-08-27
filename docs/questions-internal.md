@@ -68,14 +68,19 @@ Build `1.20a`. **2** save containers already answered (DNSM=cache, DummyNumbersS
 
 - `CosmoUpgrades[0]` -- unblocks CosmoUpgradeRepo
 - `EmperorBon[0]` -- unblocks EmperorBonusRepo
+- `HolesInfo[28]` -- unblocks AmplifierStoneRepo, BellActionRepo, BellBonusRepo, BellImprovementRepo, CourtCaseRepo, GambitBonusRepo, HarpNotesRepo, HarpStringsRepo, HoleJarBonusRepo, HoleJarRepo, MeasurementRepo, MonumentRepo, SedimentRepo, StudyRepo
+- `HolesInfo[30]` -- unblocks AmplifierStoneRepo, BellActionRepo, BellBonusRepo, BellImprovementRepo, CourtCaseRepo, GambitBonusRepo, HarpNotesRepo, HarpStringsRepo, HoleJarBonusRepo, HoleJarRepo, MeasurementRepo, MonumentRepo, SedimentRepo, StudyRepo
+- `HolesInfo[31]` -- unblocks AmplifierStoneRepo, BellActionRepo, BellBonusRepo, BellImprovementRepo, CourtCaseRepo, GambitBonusRepo, HarpNotesRepo, HarpStringsRepo, HoleJarBonusRepo, HoleJarRepo, MeasurementRepo, MonumentRepo, SedimentRepo, StudyRepo
+- `HolesInfo[32]` -- unblocks AmplifierStoneRepo, BellActionRepo, BellBonusRepo, BellImprovementRepo, CourtCaseRepo, GambitBonusRepo, HarpNotesRepo, HarpStringsRepo, HoleJarBonusRepo, HoleJarRepo, MeasurementRepo, MonumentRepo, SedimentRepo, StudyRepo
+- `HolesInfo[45]` -- unblocks AmplifierStoneRepo, BellActionRepo, BellBonusRepo, BellImprovementRepo, CourtCaseRepo, GambitBonusRepo, HarpNotesRepo, HarpStringsRepo, HoleJarBonusRepo, HoleJarRepo, MeasurementRepo, MonumentRepo, SedimentRepo, StudyRepo
 - `HolesInfo[54]` -- unblocks AmplifierStoneRepo, BellActionRepo, BellBonusRepo, BellImprovementRepo, CourtCaseRepo, GambitBonusRepo, HarpNotesRepo, HarpStringsRepo, HoleJarBonusRepo, HoleJarRepo, MeasurementRepo, MonumentRepo, SedimentRepo, StudyRepo
+- `HolesInfo[60]` -- unblocks AmplifierStoneRepo, BellActionRepo, BellBonusRepo, BellImprovementRepo, CourtCaseRepo, GambitBonusRepo, HarpNotesRepo, HarpStringsRepo, HoleJarBonusRepo, HoleJarRepo, MeasurementRepo, MonumentRepo, SedimentRepo, StudyRepo
+- `HolesInfo[68]` -- unblocks AmplifierStoneRepo, BellActionRepo, BellBonusRepo, BellImprovementRepo, CourtCaseRepo, GambitBonusRepo, HarpNotesRepo, HarpStringsRepo, HoleJarBonusRepo, HoleJarRepo, MeasurementRepo, MonumentRepo, SedimentRepo, StudyRepo
+- `HolesInfo[69]` -- unblocks AmplifierStoneRepo, BellActionRepo, BellBonusRepo, BellImprovementRepo, CourtCaseRepo, GambitBonusRepo, HarpNotesRepo, HarpStringsRepo, HoleJarBonusRepo, HoleJarRepo, MeasurementRepo, MonumentRepo, SedimentRepo, StudyRepo
 - `NinjaInfo[37]` -- unblocks EventShopBonusRepo, MeritocratyBonusRepo, VoteBonusRepo
 - `NinjaInfo[39]` -- unblocks EventShopBonusRepo, MeritocratyBonusRepo, VoteBonusRepo
 - `PlayerCapacities[0]` -- unblocks StorageOrderRepo
 - `PlayerCapacities[1]` -- unblocks StorageOrderRepo
-- `Spelunky[6]` -- unblocks BigFishBonusRepo, BubbaCharismaBonusRepo, BubbaGiftRepo, BubbaMegafleshRepo, ClamworksBonusRepo, DancingCoralBonusRepo, ElixirRepo, TomeEpilogueBonusRepo, TunnelRepo
-- `Spelunky[7]` -- unblocks BigFishBonusRepo, BubbaCharismaBonusRepo, BubbaGiftRepo, BubbaMegafleshRepo, ClamworksBonusRepo, DancingCoralBonusRepo, ElixirRepo, TomeEpilogueBonusRepo, TunnelRepo
-- `Spelunky[14]` -- unblocks BigFishBonusRepo, BubbaCharismaBonusRepo, BubbaGiftRepo, BubbaMegafleshRepo, ClamworksBonusRepo, DancingCoralBonusRepo, ElixirRepo, TomeEpilogueBonusRepo, TunnelRepo
 - `Spelunky[16]` -- unblocks BigFishBonusRepo, BubbaCharismaBonusRepo, BubbaGiftRepo, BubbaMegafleshRepo, ClamworksBonusRepo, DancingCoralBonusRepo, ElixirRepo, TomeEpilogueBonusRepo, TunnelRepo
 - `Spelunky[23]` -- unblocks BigFishBonusRepo, BubbaCharismaBonusRepo, BubbaGiftRepo, BubbaMegafleshRepo, ClamworksBonusRepo, DancingCoralBonusRepo, ElixirRepo, TomeEpilogueBonusRepo, TunnelRepo
 - `Spelunky[27]` -- unblocks BigFishBonusRepo, BubbaCharismaBonusRepo, BubbaGiftRepo, BubbaMegafleshRepo, ClamworksBonusRepo, DancingCoralBonusRepo, ElixirRepo, TomeEpilogueBonusRepo, TunnelRepo
@@ -93,12 +98,23 @@ Build `1.20a`. **2** save containers already answered (DNSM=cache, DummyNumbersS
 
 ## Unnamed columns still open
 
-**99** placeholder fields across **28** repositories, on **93** distinct columns of **26** sections. Asked per column, because a column two models both read is one question and not two.
+**139** placeholder fields across **41** repositories, on **133** distinct columns of **39** sections. Asked per column, because a column two models both read is one question and not two.
+
+### `AlchemyDescription`
+
+- `AlchemyDescription` column 1 -- Bubble.x1 (BubbleRepo)
+- `AlchemyDescription` column 2 -- Bubble.x2 (BubbleRepo)
 
 ### `ArcadeShopInfo`
 
 - `ArcadeShopInfo` column 1 -- ArcadeBonus.x1 (ArcadeBonusRepo)
 - `ArcadeShopInfo` column 2 -- ArcadeBonus.x2 (ArcadeBonusRepo)
+
+### `ArcaneUpg`
+
+- `ArcaneUpg` column 3 -- TieredUpgrade.x1 (TesseractUpgradeRepo)
+- `ArcaneUpg` column 7 -- TieredUpgrade.x2 (TesseractUpgradeRepo)
+- `ArcaneUpg` column 8 -- TieredUpgrade.x3 (TesseractUpgradeRepo)
 
 ### `BubbaUpg`
 
@@ -106,10 +122,29 @@ Build `1.20a`. **2** save containers already answered (DNSM=cache, DummyNumbersS
 - `BubbaUpg` column 5 -- BubbaUpgrade.x2 (BubbaUpgradeRepo)
 - `BubbaUpg` column 6 -- BubbaUpgrade.x3 (BubbaUpgradeRepo)
 
+### `ButtonTasks`
+
+- `ButtonTasks` column 4 -- ButtonTask.x1 (ButtonTaskRepo)
+
 ### `CardStuff`
 
 - `CardStuff` column 2 -- Card.x1 (CardRepo)
 - `CardStuff` column 4 -- Card.x2 (CardRepo)
+
+### `ColosseumInfo`
+
+- `ColosseumInfo` column 0 -- Colosseum.x1 (ColosseumRepo)
+- `ColosseumInfo` column 1 -- Colosseum.x2 (ColosseumRepo)
+- `ColosseumInfo` column 2 -- Colosseum.x3 (ColosseumRepo)
+- `ColosseumInfo` column 3 -- Colosseum.x4 (ColosseumRepo)
+- `ColosseumInfo` column 4 -- Colosseum.x5 (ColosseumRepo)
+- `ColosseumInfo` column 5 -- Colosseum.x6 (ColosseumRepo)
+- `ColosseumInfo` column 9 -- Colosseum.x7 (ColosseumRepo)
+- `ColosseumInfo` column 10 -- Colosseum.x8 (ColosseumRepo)
+- `ColosseumInfo` column 11 -- Colosseum.x9 (ColosseumRepo)
+- `ColosseumInfo` column 12 -- Colosseum.x10 (ColosseumRepo)
+- `ColosseumInfo` column 13 -- Colosseum.x11 (ColosseumRepo)
+- `ColosseumInfo` column 14 -- Colosseum.x12 (ColosseumRepo)
 
 ### `CompanionDB`
 
@@ -118,6 +153,14 @@ Build `1.20a`. **2** save containers already answered (DNSM=cache, DummyNumbersS
 - `CompanionDB` column 5 -- Companion.x3 (CompanionRepo)
 - `CompanionDB` column 6 -- Companion.x4 (CompanionRepo)
 - `CompanionDB` column 7 -- Companion.x5 (CompanionRepo)
+
+### `CompassUpg`
+
+- `CompassUpg` column 6 -- CompassUpgrade.x1 (CompassUpgradeRepo)
+- `CompassUpg` column 7 -- CompassUpgrade.x2 (CompassUpgradeRepo)
+- `CompassUpg` column 8 -- CompassUpgrade.x3 (CompassUpgradeRepo)
+- `CompassUpg` column 9 -- CompassUpgrade.x4 (CompassUpgradeRepo)
+- `CompassUpg` column 10 -- CompassUpgrade.x5 (CompassUpgradeRepo)
 
 ### `CoralReef`
 
@@ -155,10 +198,26 @@ Build `1.20a`. **2** save containers already answered (DNSM=cache, DummyNumbersS
 - `GamingUpgrades` column 3 -- GamingUpgrade.x3 (GamingUpgradeRepo)
 - `GamingUpgrades` column 4 -- GamingUpgrade.x4 (GamingUpgradeRepo)
 
+### `GrimoireUpg`
+
+- `GrimoireUpg` column 3 -- TieredUpgrade.x1 (GrimoireUpgradeRepo)
+- `GrimoireUpg` column 7 -- TieredUpgrade.x2 (GrimoireUpgradeRepo)
+- `GrimoireUpg` column 8 -- TieredUpgrade.x3 (GrimoireUpgradeRepo)
+
 ### `GuildBonuses`
 
 - `GuildBonuses` column 4 -- GuildBonus.x1 (GuildBonusRepo)
 - `GuildBonuses` column 5 -- GuildBonus.x2 (GuildBonusRepo)
+
+### `HolesBuildings`
+
+- `HolesBuildings` column 1 -- HoleBuilding.x1 (HoleBuildingRepo)
+- `HolesBuildings` column 2 -- HoleBuilding.x2 (HoleBuildingRepo)
+- `HolesBuildings` column 4 -- HoleBuilding.x3 (HoleBuildingRepo)
+
+### `IslandInfo`
+
+- `IslandInfo` column 6 -- IslandInfo.x1 (IslandInfoRepo)
 
 ### `LampWishes`
 
@@ -169,6 +228,10 @@ Build `1.20a`. **2** save containers already answered (DNSM=cache, DummyNumbersS
 ### `LegendTalents`
 
 - `LegendTalents` column 3 -- LegendTalent.x3 (LegendTalentRepo)
+
+### `MTXinfo`
+
+- `MTXinfo` column 4 -- GemShopItem.x1 (GemShopRepo)
 
 ### `Owlz`
 
@@ -228,6 +291,16 @@ Build `1.20a`. **2** save containers already answered (DNSM=cache, DummyNumbersS
 - `Spelunky[18]`, comma-separated, value 2 -- BigFishBonus.x0 (BigFishBonusRepo)
 - `Spelunky[18]`, comma-separated, value 3 -- BigFishBonus.x1 (BigFishBonusRepo)
 
+### `StarQuests`
+
+- `StarQuests` column 1 -- Constellation.x1 (ConstellationRepo)
+- `StarQuests` column 4 -- Constellation.x2 (ConstellationRepo)
+- `StarQuests` column 5 -- Constellation.x3 (ConstellationRepo)
+
+### `SushiUPG`
+
+- `SushiUPG` column 4 -- SushiStationUpgrade.x1 (SushiStationUpgradeRepo)
+
 ### `TaskDescriptions`
 
 - `TaskDescriptions` column 2 -- TaskDescription.x1 (TaskDescriptionRepo)
@@ -258,6 +331,17 @@ Build `1.20a`. **2** save containers already answered (DNSM=cache, DummyNumbersS
 - `Titans` column 11 -- Titan.x11 (TitanRepo)
 - `Titans` column 12 -- Titan.x12 (TitanRepo)
 
+### `TrappingInfo`
+
+- `TrappingInfo` column 1 -- Critter.x1 (CritterRepo)
+- `TrappingInfo` column 3 -- Critter.x2 (CritterRepo)
+
+### `UpgradeVault`
+
+- `UpgradeVault` column 3 -- TieredUpgrade.x1 (UpgradeVaultRepo)
+- `UpgradeVault` column 7 -- TieredUpgrade.x2 (UpgradeVaultRepo)
+- `UpgradeVault` column 8 -- TieredUpgrade.x3 (UpgradeVaultRepo)
+
 ### `WeeklySHOP`
 
 - `WeeklySHOP` column 4 -- WeeklyShop.x1 (WeeklyShopRepo)
@@ -268,9 +352,11 @@ Build `1.20a`. **2** save containers already answered (DNSM=cache, DummyNumbersS
 
 ### Not asked about
 
-**17** more placeholder fields sit on **4** model(s) no repository declares as its own, and none of them is one column of a section's rows -- `StampData` unpacks a comma-packed description line, and `PostOfficeUpgrade` is one slot of a group that repeats three times along its row. Counted here rather than made into a question that would have to invent an address:
+**22** more placeholder fields sit on **6** model(s) no repository declares as its own, and none of them is one column of a section's rows -- `StampData` unpacks a comma-packed description line, and `PostOfficeUpgrade` is one slot of a group that repeats three times along its row. Counted here rather than made into a question that would have to invent an address:
 
 - `ChapterBonus`: x1, x2, x3, x4, x5, x6
+- `DungeonPassive`: x1, x2
 - `PostOfficeExtra`: x1, x2, x3, x4, x5
 - `PostOfficeUpgrade`: x1, x2
 - `StampData`: x1, x2, i10, i12
+- `VaultUpgrade`: x1, x2, x3
