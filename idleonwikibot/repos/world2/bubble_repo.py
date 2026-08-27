@@ -1,0 +1,119 @@
+"""The alchemy bubbles."""
+
+from __future__ import annotations
+
+from typing import Any
+
+from idleonwikibot.models.common.component import Component, component_for
+from idleonwikibot.models.world2.bubble import Bubble
+from idleonwikibot.repos.base import Repository
+from idleonwikibot.repos.overrides import load, placeholder_names
+
+#: Columns holding the four ingredient slots, and the columns holding how many
+#: of each. The two runs are not adjacent -- the game puts the description
+#: between them -- which is why they are written out rather than walked.
+INGREDIENTS = (5, 6, 7, 8)
+QUANTITIES = (11, 12, 13, 14)
+
+#: The game's word for an unused ingredient slot.
+BLANK = "Blank"
+
+NAME, X1, X2, SCALING, DESCRIPTION = 0, 1, 2, 3, 9
+
+#: This table's own padding vocabulary, on top of the shared list. A bubble
+#: called `BUBBLE` is the game keeping a slot warm; the word is only a
+#: placeholder *here*, which is why it is not in `overrides/placeholders.toml`
+#: where every repository would see it.
+PADDING = frozenset({"bubble", "empty space"})
+
+
+class BubbleRepo(Repository[Bubble]):
+    """`AlchemyDescription`, keyed by the bubble's name.
+
+    Keyed by cauldron and name: thirteen names appear in two cauldrons.
+
+    Rows are 12, 16 or 17 columns wide. The wide ones pair ingredient slots 5-8
+    with quantity slots 11-14; the 12-column ones are vials, which name what they
+    are made from and never how many -- their column 11 is the bonus key. 3.0
+    paired the two runs unconditionally, so a vial came out as `Copper` times
+    `OrangeBrew`.
+
+    An ingredient with no quantity is recorded with **-1**, which is this
+    project's existing word for "a reference, not an amount": `Component.render`
+    already prints such a component as the bare item.
+    """
+
+    sections = ("AlchemyDescription",)
+    category = "Worlds/2"
+
+    def build(self) -> None:
+        names = [str(name) for name in load("cauldrons")["names"]]
+        groups = self.section()
+        if len(names) != len(groups):
+            self.version.problem(
+                f"AlchemyDescription holds {len(groups)} cauldron(s) but "
+                f"overrides/cauldrons.toml names {len(names)}"
+            )
+        for group, rows in enumerate(groups):
+            cauldron = names[group] if group < len(names) else f"Cauldron {group}"
+            for index, row in enumerate(rows):
+                name = str(row[NAME]).replace("_", " ").strip()
+                self.add(
+                    f"{cauldron}: {name}",
+                    Bubble(
+                        cauldron=cauldron,
+                        index=index,
+                        name=row[NAME],
+                        x1=row[X1],
+                        x2=row[X2],
+                        scaling=row[SCALING],
+                        description=row[DESCRIPTION] if len(row) > DESCRIPTION else "",
+                        bonus_key=str(row[-1]),
+                        requirements=self._ingredients(cauldron, index, row),
+                    ),
+                )
+
+    def is_placeholder(self, key: str, value: Bubble) -> bool:
+        """Recognised from the bubble's name, not from the key.
+
+        The key carries the cauldron, so the shared check -- which tests the key
+        -- would never match. Same reason `CardRepo` overrides this.
+        """
+        name = str(value.name).strip().lower()
+        return name in PADDING or name in placeholder_names()
+
+    def _ingredients(self, cauldron: str, index: int, row: Any) -> list[Component]:
+        """What the bubble is brewed from, stopping at the first empty slot.
+
+        A row too short to hold the quantity run is a vial: it names its
+        ingredients and not how many, so each is recorded with -1 rather than
+        with a zero this table never states.
+        """
+        found = []
+        # A row that does not reach the quantity run is a vial. Testing the row's
+        # width once is the difference between reading a vial and reading its
+        # bonus key as a number.
+        has_quantities = len(row) > max(QUANTITIES)
+        for item_at, quantity_at in zip(INGREDIENTS, QUANTITIES, strict=True):
+            if item_at >= len(row) or str(row[item_at]) == BLANK:
+                break
+            quantity: Any = -1
+            if has_quantities:
+                if not _is_number(row[quantity_at]):
+                    self.version.problem(
+                        f"AlchemyDescription[{cauldron}] row {index} has the "
+                        f"ingredient {row[item_at]!r} and {row[quantity_at]!r} "
+                        f"where a quantity belongs"
+                    )
+                    break
+                quantity = row[quantity_at]
+            found.append(component_for(str(row[item_at]), quantity))
+        return found
+
+
+def _is_number(value: Any) -> bool:
+    try:
+        float(str(value))
+    except ValueError:
+        return False
+    return True

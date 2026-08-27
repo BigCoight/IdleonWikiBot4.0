@@ -2,7 +2,7 @@
 
 Measured against game **1.19**, comparing with `IdleonWikiBot3.0-master`.
 
-**116 of 160 ported — 72%.** 44 outstanding.
+**118 of 160 ported — 74%.** 42 outstanding.
 
 The source tree holds 165 repositories. 5 are deliberately
 dropped and so are left out of the denominator; every one of the
@@ -25,10 +25,10 @@ python -m idleonwikibot.tools.port_coverage --source C:/Users/AJZul/Desktop/Idle
 
 | Bucket | Count |
 | --- | ---: |
-| [Ported](#ported) | 105 |
+| [Ported](#ported) | 107 |
 | [Renamed](#renamed) | 11 |
 | [Dropped](#dropped) | 5 |
-| [Outstanding](#outstanding) | 44 |
+| [Outstanding](#outstanding) | 42 |
 | **Total** | **165** |
 
 ## Outstanding
@@ -37,7 +37,7 @@ What is left, hardest last.
 
 | Group | Count |
 | --- | ---: |
-| [Depends on other repositories](#depends-on-other-repositories) | 12 |
+| [Depends on other repositories](#depends-on-other-repositories) | 10 |
 | [Indexed into a ragged section](#indexed-into-a-ragged-section) | 24 |
 | [Reads more than one section](#reads-more-than-one-section) | 3 |
 | [Section is not available](#section-is-not-available) | 2 |
@@ -52,11 +52,9 @@ Joins tables the loader must build first. Port the dependencies, then these fall
 | `EnemyRepo` | collections | `--` | depends on 9 repositories: BossDetailRepo, DropTableRepo, EnemyDetailsRepo, EnemyNavRepo, EnemyNoteRepo, EnemyTableRepo, MapDataRepo, RecipeRepo, SpecificItemRepo |
 | `ItemRepo` | collections | `--` | depends on 10 repositories: AnvilRepo, DetDropsRepo, ItemNoteRepo, ItemSetRepo, RecipeRepo, SlabItemSortRepo, SourceRepo, SpecificItemRepo, VendorRepo, WikiSetRepo. Decision 56 ports it as a real repository. It will build without `notes` and without the wiki `itemSet`: both come from repositories decision 3 drops. The absence is recorded on the row, not filled with a blank. |
 | `UsesRepo` | item | `--` | depends on 8 repositories: BubbleRepo, BuildingRepo, NpcRepo, PostOfficeRepo, PrayerRepo, RecipeRepo, SaltLickRepo, SpecificItemRepo |
-| `VendorRepo` | item | `ShopNames` | depends on 2 repositories: ItemDetailRepo, MapNameRepo |
 | `SourceRepo` | item/sources | `--` | depends on 16 repositories: AnvilRepo, CustomSourceRepo, DropTableRepo, EnemyDetailsRepo, EnemyTableRepo, FlurboShopRepo, GemShopRepo, ItemDetailRepo, KeychainBonusRepo, NpcRepo, PostOfficeRepo, RecipeRepo, RefineryCostRepo, SkullShopRepo, TaskUnlocksRepo, VendorRepo. The largest port on the list: 347 lines and 16 dependencies, not the eight the brief first claimed. Late work whatever else is done first. |
 | `GemShopRepo` | misc | `MTXinfo` | depends on 1 repository: ItemDetailRepo |
 | `TalentTreeRepo` | talents | `TalentOrder` | depends on 1 repository: ActiveTalentRepo |
-| `BubbleRepo` | world2 | `AlchemyDescription` | depends on 1 repository: ItemDetailRepo |
 | `PetRepo` | world4 | `--` | depends on 3 repositories: PetGeneRepo, PetStatRepo, RandoListRepo |
 | `NinjaItemRepo` | world6 | `NjEQ` | depends on 1 repository: SummonEnemyBonusRepo |
 | `SummonEnemyRepo` | world6 | `SummonEnemies` | depends on 1 repository: SummonEnemyBonusRepo |
@@ -185,6 +183,7 @@ Already in 4.0 under the same name.
 | `StampDescriptionRepo` | item | `StampDescriptions` |
 | `StatueRepo` | item | `StatueInfo` |
 | `TrapBoxRepo` | item | `TrapBoxInfo` |
+| `VendorRepo` | item | `ShopNames` |
 | `ItemSetRepo` | item/sources | `--` |
 | `AchievementRepo` | misc | `RegAchieves` |
 | `CardSetRepo` | misc | `CardSets` |
@@ -213,6 +212,7 @@ Already in 4.0 under the same name.
 | `WeeklyTaskRepo` | weeklyboss | `WeeklyTASK` |
 | `BribeRepo` | world1 | `BribeDescriptions` |
 | `FeatherRepo` | world1 | `Owlz` |
+| `BubbleRepo` | world2 | `AlchemyDescription` |
 | `FishPoolRepo` | world2 | `FishPools` |
 | `PostOfficeRepo` | world2 | `PostOfficePossibleOrders` |
 | `PostOfficeUpgradesRepo` | world2 | `PostOffUpgradeInfo` |
