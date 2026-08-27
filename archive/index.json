@@ -1,0 +1,16 @@
+{
+  "versions": [
+    {
+      "sha256": "f189f5ea766555d151885a94883e7495f8b6258b61d10f0efc08c86ed9a3693e",
+      "directory": "f189f5ea7665",
+      "steamBuild": "24938667",
+      "captured": "2026-08-28 07:54:50",
+      "formatVersion": 3,
+      "sections": 314,
+      "repositories": 150,
+      "assets": 18311,
+      "rules": 1070,
+      "blobs": 16570
+    }
+  ]
+}
