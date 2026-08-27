@@ -43,6 +43,12 @@ release that made the move says so in its own entry.
 
 ---
 
+## 4.25.2 — 2026-08-27
+
+- Board swept and re-measured at 4.25.1: porting 130/159, naming 36/304.
+- Tasks 11, 19, 20 and 21 archived to `done/`; Task 10's brief archived as
+  folded into 09. Twenty-one merged branches deleted.
+
 ## 4.25.1 — 2026-08-27
 
 - The developer question list is 245 lines, down from 630. The columns question
