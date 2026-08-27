@@ -43,6 +43,19 @@ release that made the move says so in its own entry.
 
 ---
 
+## 4.15.0 — 2026-08-27
+
+**Format version 2 → 3.** The shape of the exported data changed, so a comparison spanning this release reports our own models as the game's until the older capture is re-derived.
+
+- Nineteen more repositories ported from 3.0, taking coverage to **108 of 160 (68%)** from 93 (58%). The export is now 111 repositories, 487 files, 30 problems. `AnvilRepo`, `BellActionRepo`, `BellBonusRepo`, `CardSetRepo`, `ConstellationRepo`, `CritterRepo`, `FishPoolRepo`, `GodInfoRepo`, `GrimoireUpgradeRepo`, `HarpNotesRepo`, `HoleBuildingRepo`, `JewelRepo`, `TesseractUpgradeRepo`, `UpgradeVaultRepo`, `WeeklyBossRepo`, and the four two-section repositories released separately.
+- **`f` is the game's blank, and now reads as one.** It is not an artefact of reading the bundle: the game ships `"4th_Bucket! 1 2 3000 f Adds_yet_another_bucket_at_the_Well!"` as a single string. Measured on 1.20a a bare `f` appears **196 times across 8 sections** -- 105 in `SpelunkRocks`, 81 in `HolesBuildings` -- always where a number would be. It joins `_`, `filler` and `blank` in the shared blank vocabulary, which turns what were hard validation failures into an honest "no value".
+- **Three tables that were three near-identical repositories are one.** `GrimoireUpg`, `ArcaneUpg` and `UpgradeVault` hold the same ten columns; 3.0 had three bodies of the same code, each repeating a block of comments about which column was which -- including the two it had not worked out. Those two keep neutral names and are asked about per table.
+- **Rows 3.0 lost, measured and kept.** `FishPoolRepo` keyed on the fish, but `FishEquinox` lists Fish13 in all four of its slots and `MotherlodeFISH` lists Fish14 in all four of its, so six of its twenty rows collided away; it is keyed by pool and slot now. `HoleBuildingRepo` zipped 107 buildings against 106 orders and dropped the odd one out; the extra keeps its row and the mismatch is reported.
+- **`GodInfoRepo` keeps a pointer where 3.0 followed it.** Each row's `bonusIndex` names another row, and 3.0 copied that row's three bonus fields over the god's own -- so what it published for a god was three fields from somewhere else with no record of where.
+- **`ConstellationRepo` derives a constellation's world from its map index.** 3.0 named them from a running row count corrected by hand -- `1 + n - 12`, `- 23`, `- 34`, `- 44`, `- 54` -- which is a table of row positions written as arithmetic, contains a branch that can never fire, and skips the letter `F`.
+- `BellActionRepo` and `HarpNotesRepo` carry no game data at all: the bundle drives both by index and names neither, so the labels moved from Python lists into `overrides/hole_tables.toml`.
+- **Column bindings are inherited.** The harvest pops `column` out of each field's schema extra and `model_fields` are shared with the parent, so a subclass came out knowing only the columns it declared itself. `VaultUpgrade` is the first model in the tree to subclass a column-bound one; every other model subclass has a parent with no columns, so nothing existing changes.
+
 ## 4.14.0 — 2026-08-27
 
 - Four more repositories ported from 3.0, taking coverage to **93 of 160 (58%)** from 89 (56%). The export is now 96 repositories, 428 files, 32,536 keyed rows, 24 problems -- the same 24, so the four added none. `DungeonPassiveRepo`, `IslandInfoRepo`, `StarSignRepo`, `TomeRepo`.
