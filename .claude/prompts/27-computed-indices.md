@@ -2,22 +2,26 @@
 
 | | |
 | --- | --- |
-| **Task** | 27 - Resolve computed save indices to the slots they mean |
+| **Task** | 27 - Every computed save index says what it reads |
 | **Brief** | [`.claude/tasks/27-computed-indices.md`](../tasks/27-computed-indices.md) |
 | **Model** | **Opus** |
-| **Effort** | **M** (S under an hour, M a session, L more than one session) |
-| **Status** | **Ready, queueable.** 943 of 2,590 indexed reads name no slot; 244 are loop variables and a loop has a bound. |
+| **Effort** | **L** (S under an hour, M a session, L more than one session) |
+| **Status** | **Ready, queueable.** All **539** computed indices are classified into four groups, each with its own route. Scope is all of them. |
 
-**Why this model.** The tractable slice is mechanical -- find the enclosing
-loop, read its range -- and the judgement is in what happens at the edges. A span
-asserted wider than the loop proves is a confident wrong claim about what a rule
-reads, which is decision 22 in a new place and no test will catch it. 699 of the
-943 sites are shapes a regular expression called "nested" or "other", and the
-brief says to look at them rather than trust that classification; a worker that
-takes the table at face value will report a ceiling that is really a blind spot.
+**Why this model.** The bulk is mechanical -- find the enclosing loop, read its
+range -- and every hard part is a place where the wrong answer looks right. A
+span asserted wider than the loop proves is a confident false claim about what a
+rule reads: decision 22 in a new costume, and no test catches it. 78 sites are
+indexed by another read and want a description rather than a span. 24 are not
+save slots at all but keyed lookups into a shipped table, and consulting Task
+24's atlas for them would name them confidently and wrongly. The brief's own
+classification came from a regular expression and was wrong by 404 sites on its
+previous pass -- a worker that builds on the table instead of re-deriving it
+inherits that.
 
-**Why this effort.** A session. A scope walk, a renderer change, and an honest
-count of what stayed unresolved.
+**Why this effort.** A session, possibly more. Four groups, four renderings, a
+scope walk for the loop bounds, and a classification re-derived from the parse
+tree rather than trusted.
 
 Everything above is dispatch metadata and is not part of the prompt. Paste the
 block below verbatim.
@@ -28,7 +32,7 @@ block below verbatim.
 You are a worker agent on IdleonWikiBot 4.0 at
 C:\Users\AJZul\Desktop\IdleonWork\IdleonWikiBot4.0
 
-TASK: 27 - Resolve computed save indices to the slots they mean
+TASK: 27 - Every computed save index says what it reads
 BRIEF: .claude/tasks/27-computed-indices.md
 
 1. READ, then the source files your brief names.
