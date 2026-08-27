@@ -32,28 +32,40 @@ class TestContainerAlias:
 
 
 class TestLoopIdiom:
+    """The `range` conversion.
+
+    Each of these ends in an indexed save read, and Task 27's span pass now
+    resolves those to the slots the loop walks -- `save.X[s]` under
+    `range(9)` is `save.X[0..8]`. The expectations were updated on purpose: the
+    body is what these say about the conversion, and the span is a statement
+    about the same loop from `tests/test_spans.py`.
+    """
+
     def test_a_counted_loop_becomes_a_range(self) -> None:
         text = "for (i = 0; i < 9):\n    s = i++\n    save.X[s] = 1"
-        assert simplify(text) == "for s in range(9):\n    save.X[s] = 1"
+        assert simplify(text) == "for s in range(9):\n    save.X[0..8] = 1"
 
     def test_an_inclusive_bound_adds_one(self) -> None:
         text = "for (i = 0; i <= 5):\n    s = i++\n    save.X[s] = 1"
-        assert simplify(text) == "for s in range(5 + 1):\n    save.X[s] = 1"
+        assert simplify(text) == "for s in range(5 + 1):\n    save.X[0..5] = 1"
 
     def test_an_expression_bound_is_kept(self) -> None:
         text = "for (i = 0; i < save.Meals[0].length):\n    s = i++\n    save.X[s] = 1"
-        assert simplify(text) == "for s in range(save.Meals[0].length):\n    save.X[s] = 1"
+        assert simplify(text) == (
+            "for s in range(save.Meals[0].length):\n"
+            "    save.X[0..save.Meals[0].length - 1] = 1"
+        )
 
     def test_a_chained_init_hoists_its_container_half(self) -> None:
         text = "for (i = save.DNSM.Calc = 0; i < 9):\n    s = i++\n    save.X[s] = 1"
         assert simplify(text) == (
-            "save.DNSM.Calc = 0\nfor s in range(9):\n    save.X[s] = 1"
+            "save.DNSM.Calc = 0\nfor s in range(9):\n    save.X[0..8] = 1"
         )
 
     def test_a_preceding_chained_init_is_adopted(self) -> None:
         text = "i = save.DNSM.Calc = 0\nfor (i < 9):\n    s = i++\n    save.X[s] = 1"
         assert simplify(text) == (
-            "save.DNSM.Calc = 0\nfor s in range(9):\n    save.X[s] = 1"
+            "save.DNSM.Calc = 0\nfor s in range(9):\n    save.X[0..8] = 1"
         )
 
     def test_a_counter_still_read_in_the_body_is_not_a_plain_loop(self) -> None:
