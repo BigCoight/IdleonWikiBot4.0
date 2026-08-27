@@ -29,17 +29,23 @@ codefiles/
 # archive whenever a page is wanted back.
 generated/
 
-# The version archive is local (decision 50), and it stays a sibling of
-# `generated/` rather than a child of it, because the difference between them is
-# the whole point. It is NOT regenerable -- Steam overwrites the bundle in place
-# and an old build cannot be fetched again, so `archive/bundles/` and
-# `archive/paks/` are the only copies of the game's own files there will ever be.
-# `archive/blobs/` is frozen and is still the only copy of 76 of 1.19's pictures,
-# whose pak was overwritten before Task 16 landed. Everything else in this
-# repository can be rebuilt from the game; `archive/` cannot be rebuilt from
-# anything. Back it up somewhere off this machine, because git is no longer
-# doing it.
-archive/
+# The version archive is COMMITTED, from 2026-08-28 (decision 140). It was local
+# under decision 50, on the reasoning that the package generates all the data.
+# Decisions 70 and 85 undid that reasoning without undoing the rule: the archive
+# holds the game's own inputs, and Steam overwrites them in place, so a bundle
+# lost is lost forever.
+#
+# It was then lost. A junction from a throwaway worktree pointed at `archive/`
+# and `git worktree remove --force` followed it, taking seven captures, both
+# archived bundles and both paks. Only the installed build could be recovered.
+#
+# So git holds it now. That is the second copy the maintainer was told to make
+# off-machine and had not yet made, and it is the copy that would have made that
+# afternoon a nuisance instead of a loss.
+#
+# `blobs/` stays out: decision 86 demoted it to a cache and decision 98 froze it,
+# and every picture in it is recoverable from the paks that now sit beside it.
+archive/blobs/
 
 # Machine-local permissions, not a project setting.
 .claude/settings.local.json
