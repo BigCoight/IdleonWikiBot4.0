@@ -43,6 +43,11 @@ release that made the move says so in its own entry.
 
 ---
 
+## 4.28.4 — 2026-08-28
+
+- Task 09 gains a third counter: the save-slot atlas covers 5 of the 28 save
+  keys `idleon-efficiency` names, leaving roughly 53 names untranscribed.
+
 ## 4.28.3 — 2026-08-28
 
 - Task 29 gains part B: a span rendered inside a loop body says a rule reads
