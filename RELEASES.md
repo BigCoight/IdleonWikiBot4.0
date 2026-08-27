@@ -43,6 +43,16 @@ release that made the move says so in its own entry.
 
 ---
 
+## 4.27.1 — 2026-08-27
+
+- `logic --with-proposals` can now be combined with `--markdown`, on the
+  maintainer's direct request -- it was refused outright in 4.27.0. Writing
+  marked proposals into `generated/exported/<version>/logic/` now prints a
+  `WARNING` naming the destination, since that is exactly what
+  `archive capture` reads verbatim into a capture that can never be
+  regenerated: regenerate without the flag before capturing, or a proposal is
+  baked in for good.
+
 ## 4.27.0 — 2026-08-27
 
 - `logic --with-proposals` shows a save-slot name nobody has confirmed yet,
