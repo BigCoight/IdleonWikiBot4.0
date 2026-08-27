@@ -458,3 +458,50 @@ def test_the_grab_bag_row_carries_no_name() -> None:
     recorded = save_indexes()
     assert ("Holes", (11,)) not in recorded
     assert recorded[("Holes", (11, 37))].name == "Jar types owned"
+
+
+# ----------------------------------------------------------------------
+# What the other route independently found (Task 29)
+# ----------------------------------------------------------------------
+
+
+class TestCorroboration:
+    """Two routes reaching one slot is the strongest evidence this atlas has.
+
+    It was computed on every report run and written down nowhere, so nothing
+    downstream -- and no reader of the file -- could see it.
+    """
+
+    def test_the_agreement_is_recorded_on_the_entry(self) -> None:
+        recorded = save_indexes()
+        reached = [e for e in recorded.values() if e.corroborated_by]
+        assert len(reached) == 117
+        assert all(e.corroborated_by == "write" for e in reached)
+        assert all(e.write_evidence.strip() for e in reached)
+
+    def test_a_name_still_comes_from_exactly_one_route(self) -> None:
+        # `source` says where the NAME came from and is never blended: a name
+        # transcribed from another project is a different kind of claim from one
+        # read off the game's own code, and a reader has to tell them apart.
+        for entry in save_indexes().values():
+            assert entry.source in {"write", "idleon-efficiency", "developer"}
+
+    def test_a_disagreement_is_kept_rather_than_resolved(self) -> None:
+        # 11 of the 143. Neither side is quietly preferred -- the transcription
+        # keeps the name, and what the write says sits beside it.
+        unmatched = [e for e in save_indexes().values() if e.unmatched]
+        assert len(unmatched) == 11
+        for entry in unmatched:
+            assert entry.corroborated_by == "write"
+            assert entry.name and entry.write_evidence
+
+    def test_a_slot_no_write_reaches_claims_no_corroboration(self) -> None:
+        # 26 are read but never written, which is Task 24's stated ceiling.
+        quiet = [e for e in save_indexes().values() if not e.corroborated_by]
+        assert len(quiet) == 26
+        assert not any(e.unmatched for e in quiet)
+
+    def test_nothing_was_promoted_on_the_way_through(self) -> None:
+        # Recording evidence is not agreeing with it. Confirmation stays the
+        # maintainer's call, and a bulk promotion has to change this on purpose.
+        assert confirmed_save_indexes() == {}
