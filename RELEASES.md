@@ -43,6 +43,13 @@ release that made the move says so in its own entry.
 
 ---
 
+## 4.27.2 — 2026-08-27
+
+- Task 27 scoped to every computed save index: all 539 classified into four
+  groups, each with its own rendering.
+- Corrected the count from 943 to 539 — the earlier pass swept in 263 literals
+  carrying proposed names and double-counted nested brackets.
+
 ## 4.27.1 — 2026-08-27
 
 - `logic --with-proposals` can now be combined with `--markdown`, on the
