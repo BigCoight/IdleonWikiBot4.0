@@ -165,3 +165,22 @@ And one came back:
 - Export unchanged: **78 repositories, 30,389 rows, 29,751 keyed, 20 problems**
   on 1.20a, and `repo/` is byte-identical to the same capture exported with the
   pre-task code.
+
+## The archive after the loss, measured 2026-08-28
+
+`archive/` holds **one capture, `1.20a`**, where it held seven. `generated/` was
+emptied at the same time and has been rebuilt; `cache/` is gone. Six captures,
+and the only copies of 1.19's 76 pictures, are unaccounted for.
+
+**Decision 85 -- a lost bundle cannot be re-fetched -- is not settled after
+all.** Steam serves a depot by manifest id to an account that owns the game, and
+**Steam's own cache on this machine holds two manifests for depot 1476971**: the
+installed build, and `1658369253347520411` from 2026-08-25 17:10 UTC, six hours
+earlier, 371 bytes and one chunk different. That is a build this machine no
+longer has, and its id is what a download is asked for by. Whether Steam still
+serves it is untested: the fetch needs the client's console and is the
+maintainer's to run.
+
+The brief for that work said the local depot cache was empty. The *library's*
+`steamapps/depotcache` is; Steam's own, beside the client, held **667
+manifests**.

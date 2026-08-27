@@ -38,6 +38,7 @@ COMMANDS = (
     "changelog",
     "images",
     "sprites",
+    "recover",
     "release",
 )
 

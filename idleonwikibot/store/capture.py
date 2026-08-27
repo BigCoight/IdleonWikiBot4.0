@@ -44,6 +44,7 @@ from idleonwikibot.store.archive import Archive
 from idleonwikibot.store.blobs import digest_of
 from idleonwikibot.store.entry import Artefact, VersionEntry
 from idleonwikibot.store.release import format_version
+from idleonwikibot.store.stated_version import SECTION, agrees_with, stated_version
 
 #: Where each artefact comes from in the live tree. ``sections`` and ``exported``
 #: name which root it is relative to.
@@ -94,6 +95,10 @@ class CaptureResult:
     inputs_present: list[str] = field(default_factory=list)
     #: Why no inputs were archived, when none were.
     inputs_skipped: str | None = None
+    #: The version the build states about itself, or None when its data names
+    #: none. Reported rather than only checked: a build that cannot say what it
+    #: is has been identified one way fewer than the others.
+    stated: str | None = None
     #: True if this capture put a new row in the version table.
     labelled: bool = False
     #: Which table that was. Named rather than assumed, because a scratch archive
@@ -106,6 +111,11 @@ class CaptureResult:
         if self.missing:
             lines.append(f"  not captured: {', '.join(a.value for a in self.missing)}")
         lines.append(f"  format version: {self.entry.format_version}")
+        lines.append(
+            f"  states         : {self.stated}"
+            if self.stated
+            else f"  states         : nothing -- no {SECTION} row names a version"
+        )
         if self.inputs_skipped:
             lines.append(f"  inputs: {self.inputs_skipped}")
         else:
@@ -151,6 +161,48 @@ def identify(version: str, sections_root: Path, label: str) -> tuple[str, str | 
     return str(sha256), manifest.get("build_id")
 
 
+def check_stated_version(version: str, sections_root: Path, label: str) -> str | None:
+    """Refuse a capture whose label contradicts the version the game states.
+
+    A capture is named by a person and identified by a hash, and until now
+    nothing compared the two against what the build says about *itself*. The
+    game does say: `RANDOlist` carries the release banner and the banner names
+    the version (see :mod:`store.stated_version`). For a build recovered from
+    Steam, where the alternative evidence is a filename and a store page, that
+    is the only route that can contradict the name somebody typed.
+
+    A disagreement stops the capture. The archive is the one place with no
+    second copy and it is committed now (decision 140), so a bundle filed under
+    the wrong label is a mistake that outlives every comparison made against it
+    -- decision 22's failure with a 43 MB payload.
+
+    A version nobody can read does **not** stop it. That is not a
+    disagreement, it is an absence, and the two are different findings: the
+    caller reports it and carries on.
+
+    Returns:
+        The stated version, or None when no row states one.
+
+    Raises:
+        CaptureError: If the build states a version the label contradicts.
+    """
+    path = sections_root / version / f"{SECTION}.json"
+    if not path.is_file():
+        return None
+    stated = stated_version(json.loads(path.read_text(encoding="utf-8")))
+    if stated is None or agrees_with(label, stated):
+        return stated
+    raise CaptureError(
+        f"{label} does not match the version this build states about itself.\n"
+        f"  the label says       : {label}\n"
+        f"  {SECTION} says       : {stated}\n"
+        f"A hotfix suffix is fine -- 1.20a agrees with 1.20 -- so this is a "
+        f"different build than the label claims, or the label is a typo. The "
+        f"archive is committed and cannot be un-mistaken; fix the label and "
+        f"capture again."
+    )
+
+
 def capture(
     archive: Archive,
     label: str,
@@ -177,6 +229,7 @@ def capture(
         LabelConflict: If a different bundle already holds this label.
     """
     sha256, build_id = identify(version, sections_root, label)
+    stated = check_stated_version(version, sections_root, label)
     roots = {"sections": sections_root / version, "exported": exported_root / version}
 
     # A re-capture keeps whatever directory it already had. Six captures predate
@@ -201,6 +254,7 @@ def capture(
         ),
         written=written,
         missing=missing,
+        stated=stated,
     )
     _store_inputs(archive, sha256, inputs, result)
     result.labelled = archive.record(result.entry)

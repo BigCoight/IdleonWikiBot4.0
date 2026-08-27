@@ -31,6 +31,7 @@ from dataclasses import dataclass
 from pathlib import Path
 
 from idleonwikibot import paths
+from idleonwikibot.store.labels import check
 
 #: Where the table lives. Under ``overrides/`` with the other hand-maintained
 #: data, and so committed -- which makes it the *safer* home for a label than
@@ -141,6 +142,7 @@ class VersionTable:
                 make fixable, and letting it happen silently would put the
                 ambiguity back.
         """
+        check(entry.label)
         existing = {row.sha256: row for row in self.rows()}
         if entry.sha256 in existing:
             return False
@@ -186,6 +188,7 @@ class VersionTable:
             KeyError: If nothing is labelled ``old``.
             LabelInUse: If ``new`` already names a different bundle.
         """
+        check(new)
         rows = self.rows()
         target = next((row for row in rows if row.label == old), None)
         if target is None:
