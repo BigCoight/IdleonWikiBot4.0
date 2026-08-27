@@ -61,6 +61,7 @@ lines. This codebase does not need a sweeping restructure. Four specific places 
 | 25 | [Proposals you can see, and a suite you can run](tasks/done/25-proposals-and-suite.md) | [dispatch](prompts/done/25-proposals-and-suite.md) | Sonnet | M | ✅ **done** — 63.4s → 28.9s full suite, `--with-proposals` can export to disk with a warning | `logic/annotate.py`, `cli/logic.py`, `tests/conftest.py`, `pytest.ini` |
 | 26 | [The walk takes the first frame of the death](tasks/26-walk-death-boundary.md) | [dispatch](prompts/26-walk-death-boundary.md) | Sonnet | S | — **ready, queueable** | `sprites/animate.py` |
 | 27 | [Every computed save index says what it reads](tasks/27-computed-indices.md) | [dispatch](prompts/27-computed-indices.md) | **Opus** | L | — **ready, queueable** | `logic/rewrite*.py`, `logic/annotate.py` |
+| 28 | [Make the rendered logic readable](tasks/28-engine-identifiers.md) | [dispatch](prompts/28-engine-identifiers.md) | **Opus** | L | — **ready, queueable** | `logic/rewrite*.py`, `logic/simplify.py`, `logic/residue.py` |
 
 | 13 | [Back-fill the 93 historical bundles](tasks/done/13-historical-backfill.md) | [dispatch](prompts/done/13-historical-backfill.md) | ~~Opus~~ | ~~L~~ | ❌ **cancelled** (decision 71) | `store/`, `archive/`; reads `codefiles/` |
 | 14 | [Archived images are gzip, not PNG](tasks/done/14-blob-decompression.md) | [dispatch](prompts/done/14-blob-decompression.md) | ~~Opus~~ | ~~M~~ | ➡️ **absorbed by 16** (decision 86) | `store/blobs.py`, `store/capture.py`, `extract/pak.py`, `archive/blobs/` |
