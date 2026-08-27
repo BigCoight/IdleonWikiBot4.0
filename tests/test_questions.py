@@ -394,9 +394,55 @@ def test_the_unnamed_row_question_names_the_table_not_the_repository() -> None:
     # project, so a question says which of the game's tables an id came from.
     from idleonwikibot.tools.questions import UnnamedRow, _unnamed_row_question
 
-    lines = _unnamed_row_question(
-        [UnnamedRow("monster", "BirchTree2", {"MonsterDrops"})]
-    )
+    lines = _unnamed_row_question([UnnamedRow("monster", "BirchTree2", {"MonsterDrops"})])
     text = "\n".join(lines)
     assert "`MonsterDrops`" in text
     assert not questions.check_vocabulary(text)
+
+
+def test_the_public_column_bullet_is_an_address_and_the_samples_are_internal(
+    project: Path,
+) -> None:
+    # The two documents are written for two different readers. The person the
+    # public one is for wrote these tables, so naming a table and pointing at a
+    # position is the whole question -- 51 tables fit on 51 lines. The person
+    # reading the internal one is trying to work out what a column *is*, and
+    # cannot do that without seeing values, so the samples go there instead of
+    # nowhere.
+    write_section(project, "CardStuff", [[["mushG", "A0", "5", "hp", "12"]]])
+    columns = unnamed_columns("1.19", project / "sections")
+    sampled = [
+        value
+        for section in columns
+        for column in section.columns
+        for value in column.sample
+    ]
+    assert sampled, "nothing to tell the two documents apart"
+
+    public = "\n".join(questions._unnamed_column_question(columns))
+    internal = "\n".join(questions._internal_columns(columns))
+    for value in sampled:
+        assert f"`{value}`" not in public
+        assert f"`{value}`" in internal
+
+
+def test_one_table_asks_on_one_line(project: Path) -> None:
+    # The compaction that makes the document readable end to end: a table with
+    # three unnamed columns is one bullet naming all three, not three bullets
+    # and a heading. Pinned because the obvious edit -- adding a line per
+    # column -- would quietly undo it.
+    columns = unnamed_columns("1.19", project / "sections")
+    many = next((one for one in columns if len(one.columns) > 1), None)
+    assert many is not None
+
+    bullets = [
+        line
+        for line in questions._unnamed_column_question(columns)
+        if line.startswith("- ")
+    ]
+    assert len(bullets) == len(columns)
+    assert not any(line.startswith("#") for line in bullets)
+
+    mine = next(line for line in bullets if line.startswith(f"- {many.table}"))
+    for column in many.columns:
+        assert str(column.column) in mine
