@@ -3,7 +3,7 @@
 | | |
 | --- | --- |
 | **Task** | 27 - The logic overhaul |
-| **Brief** | [`.claude/tasks/27-computed-indices.md`](../tasks/27-computed-indices.md) |
+| **Brief** | [`.claude/tasks/done/27-computed-indices.md`](../../tasks/done/27-computed-indices.md) |
 | **Model** | **Opus** |
 | **Effort** | **L** (S under an hour, M a session, L more than one session) |
 | **Status** | **Ready, queueable. Absorbs Task 28.** Five parts, ordered cheapest-and-safest first. Every count is measured in the brief. |
@@ -34,7 +34,7 @@ You are a worker agent on IdleonWikiBot 4.0 at
 C:\Users\AJZul\Desktop\IdleonWork\IdleonWikiBot4.0
 
 TASK: 27 - The logic overhaul
-BRIEF: .claude/tasks/27-computed-indices.md
+BRIEF: .claude/tasks/done/27-computed-indices.md
 
 1. READ, then the source files your brief names.
    - .claude/standards/coding_style.md
