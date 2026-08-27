@@ -1,9 +1,14 @@
-# Task 29 — Two things Task 27 left wrong in the rewriter
+# Task 29 — Three things left behind: a false span, a hidden atlas, a leaking map
 
-Part A is a cross-rule state leak Task 27 found, measured and deliberately did
-not fix. Part B is something Task 27 built that is wrong in every place it
-fires. Both are `logic/rewrite*.py`. **Do B first** -- it is smaller, and it is
-currently printing a false statement.
+Three things Task 27 and Task 24 left behind. **B, then C, then A** -- B is
+printing something false, C is a fifth of an atlas being invisible, and A is a
+design call that needs the most care.
+
+| | | |
+| --- | --- | --- |
+| **B** | a span inside a loop body says a rule reads nine slots when it reads one | 15 lines, all of them |
+| **C** | 595 write-derived proposals never reached the overrides file | the annotator shows 183, all transcribed |
+| **A** | one rule's temporaries leak into the next | 19 of 57 functions |
 
 ---
 
@@ -112,3 +117,48 @@ exist rather than assuming the 15 are all of them.
 
 
 ---
+
+---
+
+# Part C — 595 proposals were derived and never written down
+
+Task 24's write inference produced **595 proposals** and its transcription
+produced **143**. Only the 143 reached `overrides/save_indexes.toml`: every
+entry in that file carries `source = "idleon-efficiency"` and **not one carries
+`source = "write"`**.
+
+`logic/annotate.py` reads `save_indexes()`, which reads that file. So
+`--with-proposals` shows **183 marked reads, across exactly the five transcribed
+containers** — `OptionsListAccount`, `Holes`, `Spelunk`, `Divinity`, `Rift` —
+and nothing the write inference derived. The larger half of Task 24's work is
+invisible to every reader of the logic.
+
+**Write the 595 in**, with `verdict = "proposed"` and `source = "write"`, so the
+two routes sit in one file and the annotator can show both. Where a slot has both
+a write proposal and a transcription, keep both sources on the entry — that
+agreement is the strongest evidence the atlas has, and collapsing it to one
+source throws it away.
+
+## The file's own header is now false
+
+It says a `proposed` entry *"never reaches the deciphered logic"*. Task 25's
+`--with-proposals` made that untrue, and the header still asserts it. Correct it
+to what is now the case: a proposal reaches the logic **only** behind the flag,
+**only** marked, and never in a capture.
+
+## Do not
+
+- Promote anything to `confirmed`. 0 are confirmed and that stays the
+  maintainer's call.
+- Drop the write proposals that disagree with a transcription. Task 24 listed 11
+  such slots for review; they are a finding, and a file that quietly keeps one
+  side has decided something nobody decided.
+
+## Done means
+
+- `overrides/save_indexes.toml` holds both routes, each entry saying which it
+  came from, and slots reached by both saying so.
+- `--with-proposals` shows write-derived names, and the count it prints reflects
+  the whole atlas rather than a fifth of it.
+- The header describes what the file now does.
+- Nothing is confirmed; nothing reaches a capture.
