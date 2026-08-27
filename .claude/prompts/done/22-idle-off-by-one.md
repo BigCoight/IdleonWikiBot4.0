@@ -77,6 +77,15 @@ BRIEF: .claude/tasks/22-idle-off-by-one.md
 5. EXECUTE, to the standards you read in step 1.
    - A behaviour-preserving move stays behaviour-preserving. A test that must
      change, changes deliberately, and you say what the new expectation is.
+   - **Commit to your branch as you go**, whenever a piece is green -- do not
+     save it all for step 8. Uncommitted work is the only kind that can be lost,
+     and a branch switch carries it somewhere you did not mean. One task nearly
+     lost its last increment this way: it stashed instead, then merged and
+     released without it.
+   - **Files in the tree that are not yours: leave them exactly alone.** Do not
+     commit, stash, `git clean`, or move them. Say in your report that they were
+     there. The task that stashed a stray file also swept its own work in and
+     did not notice.
 
 6. VERIFY. All three pass, and you paste the output:
          .venv/Scripts/python.exe -m pytest -q
@@ -91,7 +100,8 @@ BRIEF: .claude/tasks/22-idle-off-by-one.md
 8. COMMIT, MERGE, RELEASE. Only if step 6 passed.
    - **`git branch --show-current` must not say `main`.** If it does, stop and run
      step 4's command.
-   - `git status`: account for every file.
+   - `git status`: account for every file, and `git stash list` must not hold
+     any of your work. Anything not yours stays where it is.
    - Write `changes/22-<short-slug>.md` in the same commit (format in
      `changes/README.md`):
          bump: minor    a new capability

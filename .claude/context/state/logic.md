@@ -353,5 +353,19 @@ byte-identical before and after this change, since none of the 136 recorded
 slots are `confirmed` yet -- `annotate_save_indexes` was already a no-op for
 every one of them and stays one unless the flag is passed.
 
-Refused together with `--markdown`: the flag can only reach the terminal, never
-`generated/exported/<version>/logic/`, which `archive capture` reads verbatim.
+Combinable with `--markdown`, on the maintainer's word after the first cut
+refused it -- run against the installed 1.20a build directly:
+`generated/exported/1.20a/logic/` now carries 526 `?`-marked proposals, 0
+confirmed, and the run prints a `WARNING` naming the destination, since
+`archive capture` reads that same directory verbatim into a capture that can
+never be regenerated. Regenerate without the flag before capturing.
+
+**`save.TowerInfo[9 + s]` (`AtomCollider.md`) cannot carry a proposal, ever, by
+construction.** `extract/writes.py`'s `find_slot_writes`/`find_slot_reads`
+only recognise a subscript that is a tree-sitter `number` node -- a variable
+index such as `9 + s` is invisible to both, so no write or read under this
+loop is counted at all, and `annotate_save_indexes`'s regex
+(`\bsave\.(\w+)\[(\d+)\]`) only matches a literal digit string besides. `docs/
+save-slots.md`'s single `TowerInfo` slot is an unrelated literal elsewhere in
+the bundle. Naming what this loop walks over needs tracking `s`'s range, which
+is a different piece of analysis than either tool does.

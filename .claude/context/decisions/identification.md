@@ -911,17 +911,24 @@ the installed 1.20a build, 60 pages plus `_rules.json` and `_residue.json`,
 before and after this change. The `?` is plain text so it survives a
 copy-paste; colour alone would not have.
 
-**The flag is refused together with `--markdown`.** `--with-proposals` only
-ever reaches the terminal -- `_write_markdown` is not offered `with_proposals`
-at all when both flags are given; the run is refused up front instead. The
-alternative -- allowing it, relying on the mark to keep a proposal honest once
-it is inside `_rules.json` -- was raised and the maintainer chose refusal:
-`_rules.json` is exactly the artefact `archive capture` reads verbatim into a
-capture that can never be regenerated, and `logic --markdown` writes into the
-same `generated/exported/<version>/logic/` directory the real pipeline uses.
-So the flag cannot touch `generated/`, `exported/`, or an archived capture --
-the pipeline callers (`store/update.py`, `store/rederive.py`) never pass it,
-and the CLI refuses the one combination that could.
+**The flag can be combined with `--markdown`, on the maintainer's word.**
+First built refusing the combination outright -- `_write_markdown` was not
+offered `with_proposals` at all, and the run failed up front. The maintainer
+asked for the export directly the same day, and on being shown the risk this
+had been written to avoid, chose to allow the combination everywhere,
+including the pipeline's own default `generated/exported/<version>/logic/`,
+rather than restrict it to an explicit non-default directory.
+
+So `_write_markdown` now prints a loud `WARNING` naming the destination
+whenever `with_proposals` is set, because the risk is real and unremoved:
+`_rules.json` is exactly what `archive capture` reads verbatim into a capture
+that can never be regenerated, so a version captured before being regenerated
+*without* the flag bakes a marked proposal into one for good. The mark itself
+still holds -- a reader who does see it in an archived capture sees `?`, not a
+confirmed fact -- but nothing stops it landing there any more, on purpose.
+The pipeline callers (`store/update.py`, `store/rederive.py`) still never pass
+the flag, so an ordinary patch-day capture is unaffected; only a person
+running `logic --markdown --with-proposals` by hand touches this.
 
 **A run with the flag on reports both counts.** `save-slot names shown: N
 confirmed, M proposed` prints after the underlying command runs, so a reader
