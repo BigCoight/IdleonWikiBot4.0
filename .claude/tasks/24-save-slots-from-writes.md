@@ -128,11 +128,22 @@ tables of bonus definitions**. Same-ish name, different thing, which is precisel
 the confusion decision 76 closed on. **The three deferred off-by-ones are not
 answered by this project and must not be touched with it.**
 
-### Ask before copying wholesale
+### Permission is granted; use it
 
-There is **no `LICENSE` file** in that checkout. Attribution in the override file
-is the minimum either way; whether to lift its atlas in bulk rather than use it
-to check our own is the maintainer's call, not the worker's. Ask.
+Its author gave the maintainer express permission, and was also a maintainer of
+WikiBot 3.0. **Harvest the atlas.** Attribute each name to it in the override
+file -- the evidence trail demands a source anyway, and this is a source.
+
+**Permission settles what you may copy, not whether a name is right.** The
+corroboration rule above is unchanged. What it does change is weight: a 3.0
+maintainer has read this data professionally, so a name of theirs is a
+well-informed inference, not a stranger's guess -- and still not documentation.
+
+**The agreement is genuinely independent, which was checked rather than assumed.**
+3.0 never named a save index; its only `getGameAttribute` is a regular expression
+for stripping type casts. So nothing this project holds shares an origin with
+their atlas, and where a write-inference and their name agree, that is two real
+routes to one answer.
 
 ## Verification
 

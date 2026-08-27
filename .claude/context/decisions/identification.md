@@ -80,9 +80,23 @@ Decision numbers are global across this directory.
     exact confusion decision 76 closed on, so the three deferred off-by-ones are
     not answered by that project.
 
-    There is **no `LICENSE` file** in the checkout. Attribution is the minimum;
-    whether to lift its atlas wholesale is the maintainer's call, and Task 24
-    asks rather than assuming.
+    **Permission is explicit.** The maintainer, 2026-08-27: its author gave
+    express permission to use the source, and was also a maintainer of WikiBot
+    3.0. So the licence question is closed -- use it, and attribute each name to
+    it in the override file, which the evidence trail requires anyway.
+
+    **Permission does not change what is true.** It settles what we may copy, not
+    whether a name is right; the corroboration rule above stands. What does move
+    is the weight: a 3.0 maintainer has read this data professionally, so their
+    naming is a well-informed inference rather than a stranger's guess. It is
+    still not documentation.
+
+    **Checked, and the agreement is genuinely independent.** The worry would be a
+    shared lineage -- the same hand naming things in both 3.0 and that project,
+    making "two sources agree" one source counted twice. Measured: 3.0 never
+    named a save index. Its only use of `getGameAttribute` is a regular
+    expression in `TypeCastRemover.py` for stripping type casts. Nothing we hold
+    shares an origin with their atlas.
 
 77. **The three suspected off-by-ones stay bound and stay open.** The maintainer:
     *"leave them for now, lets come back to it."* `Spelunky[34]`, `Spelunky[37]`
