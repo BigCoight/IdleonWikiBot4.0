@@ -26,3 +26,20 @@ format: false
 - `overrides/save_indexes.toml` stopped claiming a proposed entry "never reaches
   the deciphered logic". Task 25 made that untrue; the header now says behind
   the flag only, marked only, and never in a capture.
+- **One rule's temporaries no longer leak into the next.** The rewriter cleared
+  its inline map with the assignment that filled it, so every candidate value
+  was rendered through the *previous* rule's map: **19 of the 57 logic functions
+  changed what a later rule said**. The corpus is now order-independent -- 0
+  rules differ between two decipher orders, from 2 before.
+- **A value is never substituted into an assignment's target**, which is a place
+  and not a value. That is what printed
+  `cache.DNSM.GrimoireTotLV + save.Grimoire[r] = …` -- an assignment to a sum.
+  In statement position such a line is dead and goes; in expression position it
+  stays, because there its value is what the expression evaluates to.
+- **The inliner no longer inlines a value that steps a counter.** `h = t[u++]`
+  and `_ = h` chain onto one increment, so substituting stepped it twice.
+- Together: **55 of 1,070 rules change**, and `Summoning.GrimoireUpgTotal` --
+  which rendered one way from the CLI and another in `_rules.json`, the second
+  reading perfectly while saying the loop counter steps twice per iteration --
+  now reads `for r in range(len(CustomLists.GrimoireUpg)):` with
+  `+= save.Grimoire[r]` under it.

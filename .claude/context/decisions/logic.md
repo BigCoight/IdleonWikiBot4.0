@@ -608,3 +608,55 @@ slots are named.
 in.** A read inside an inner loop that indexes on the outer loop's variable is
 noted on the outer header. Two reads of the same slots are one fact about the
 loop and are noted once: 24 sites become **11 notes across 10 rules**.
+
+**The inline map belongs to one rule, and a value never goes into a target.**
+Task 29 part A, answering the design call the brief left open.
+
+`rewrite()` cleared `_inlined` with the assignment that filled it:
+
+```python
+self._inlined = self._collect_inlinable(node) if self.inline else {}
+```
+
+`_collect_inlinable` renders every candidate value through `_node`, and `_node`
+substitutes whatever `_inlined` holds -- on the right of that assignment, still
+the previous rule's map. **19 of the 57 logic functions changed what a later
+rule rendered as**, and it compounded, because a value collected through a stale
+map was itself stale for the rule after that.
+
+Three rules, each true on its own, replace it:
+
+- **`_inlined` is cleared before collecting**, not by the assignment.
+- **A value is substituted where a value is wanted, and never into an
+  assignment's target.** A target is a place. Substituting there produced
+  `me.getWidth(s) = me.getWidth(s)`, and where the two sides rendered
+  differently, an assignment to a sum that no peephole could remove.
+- **In statement position an assignment to an inlined name is a dead line and
+  goes** -- the rule `_declarations` already applied to `var s = …`. It is done
+  in `Statements._statement`, which is decision 46's seam: in *expression*
+  position the same assignment is not dead, its value is what the expression
+  evaluates to, so it stays and reads `s = <value>`. Task 27 measured the
+  alternative -- dropping it in `_n_assignment_expression` -- and it emptied an
+  operand, leaving `Thingies.SumStoneType` ending a line on a bare `or`.
+
+A fourth fell out of measuring rather than out of the brief: **the inliner never
+refused a value carrying `++`.** `h = t[u++]` and `_ = h` chain onto one
+increment, so substituting stepped the counter twice. The peephole's own
+collapse has refused this since Task 06; the inliner got away with it only
+because the stale map usually left the name behind.
+
+Measured on 1.20a: the corpus is **order-independent** -- 0 rules differ between
+two decipher orders and the span counts agree exactly, from 2 rules and
+mismatched counts before. **55 of 1,070 rules change**; lines assigning to a
+computed expression fall 21 -> 19, the two genuinely nonsensical ones going.
+`logic-diff` over the same bundle reports 0 added, 0 removed, 0 functions moved
+and no edit with a number on either side.
+
+**What the exported pages held was the more dangerous half.** The same rule
+rendered two ways depending on how it was asked for:
+`Summoning.GrimoireUpgTotal` printed
+`cache.DNSM.GrimoireTotLV + save.Grimoire[r] = …` from the CLI -- visible
+nonsense -- and `cache.DNSM.GrimoireTotLV += save.Grimoire[e++]` in
+`_rules.json`, which reads perfectly and says the loop counter steps a second
+time every iteration. It now reads `for r in range(len(CustomLists.GrimoireUpg)):`
+with `+= save.Grimoire[r]` under it.
