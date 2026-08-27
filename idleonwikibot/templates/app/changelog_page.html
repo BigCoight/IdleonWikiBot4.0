@@ -38,8 +38,9 @@
 {% endif %}
 {% endfor %}
 
-{% for rule in context.page.rules if rule.edits %}
+{% for rule in context.page.rules if rule.edits or rule.whole %}
 <h3 class="mono">{{ rule.name }}</h3>
+{% if rule.edits %}
 <ul>
   {% for edit in rule.edits %}
   <li>
@@ -49,6 +50,12 @@
   </li>
   {% endfor %}
 </ul>
+{% endif %}
+{% if rule.whole %}
+<p class="dim">{{ rule.why }}.</p>
+<pre class="mono">{% for row in rule.whole %}{{ row.mark }} {{ row.text }}
+{% endfor %}</pre>
+{% endif %}
 {% endfor %}
 
 {% if context.page.more %}

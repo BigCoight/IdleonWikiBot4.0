@@ -30,7 +30,7 @@ from __future__ import annotations
 import re
 from dataclasses import dataclass
 
-from idleonwikibot.diff.tokens import _tokens
+from idleonwikibot.diff.tokens import _tokens, balanced
 
 #: Arithmetic the game does to a bonus, as opposed to a bonus it looks up. These
 #: have their arguments read as expressions; everything else that is called is a
@@ -287,6 +287,136 @@ def references(node: Node) -> list[Reference]:
     return []
 
 
+#: How tightly each operator binds, for putting a parsed node back into text.
+PRECEDENCE = {"+": 1, "-": 1, "*": 2, "/": 2}
+
+
+def render(node: Node) -> str:
+    """A parsed node back as text, bracketed only where it has to be.
+
+    Used to write one term of a split fragment on its own line. The tokens are
+    the build's own; what this decides is where the brackets go, and it puts
+    back exactly the ones precedence needs -- so `* (1 + X / 100)` keeps its
+    pair and `+ Companions(171)` gains none.
+    """
+    if isinstance(node, (Number, Literal)):
+        return node.text
+    if isinstance(node, Reference):
+        call = f"{node.name}({node.args})" if node.args or "(" in node.name else node.name
+        return call + node.subscript
+    if isinstance(node, Call):
+        return f"{node.name}({', '.join(render(arg) for arg in node.args)})"
+    if isinstance(node, Negated):
+        return "-" + _bracketed(node.inner, max(PRECEDENCE.values()) + 1)
+    if isinstance(node, Binary):
+        rank = PRECEDENCE[node.operator]
+        left = _bracketed(node.left, rank)
+        # The right of a `-` or a `/` needs brackets at its own level too:
+        # `a - (b - c)` is not `a - b - c`.
+        return f"{left} {node.operator} {_bracketed(node.right, rank + 1)}"
+    raise NotAFragment(f"nothing to render: {node!r}")
+
+
+def _bracketed(node: Node, rank: int) -> str:
+    text = render(node)
+    if isinstance(node, Binary) and PRECEDENCE[node.operator] < rank:
+        return f"({text})"
+    return text
+
+
+def terms(fragment: str) -> list[str] | None:
+    """One fragment as its separate terms, each whole and with its own operator.
+
+    A line that holds two objects cannot say that one of them moved, which is
+    what let `+ (Companions(171) + CardBonus(14))` be reported as one addition
+    when only the companion was new. Split, the card bonus is on a line of its
+    own and can be paired with the multiplier it left.
+
+    The leading operator is put at the front of every piece, including when the
+    fragment carried it at the back -- the term matcher decides which end it
+    lands on and the game does not, so normalising it is presentation rather
+    than a change of meaning.
+
+    None when the fragment is not one whole expression, and when it is one the
+    game joins in a way that does not distribute: `/ (A * B)` is not `/ A / B`.
+    """
+    parsed = parse(fragment)
+    if parsed is None:
+        return None
+    operator, node = parsed
+    if operator in ("+", "-"):
+        return [
+            f"{sign} {_bracketed(part, PRECEDENCE['*'])}"
+            for sign, part in _signed(node, operator)
+        ]
+    if operator == "*":
+        return [
+            f"* {_bracketed(part, PRECEDENCE['*'])}" for part in _factors(node)
+        ]
+    return None
+
+
+def _signed(node: Node, sign: str) -> list[tuple[str, Node]]:
+    """The addends of a sum, each with the sign it actually carries.
+
+    `- (A - B)` is `- A` and `+ B`. Flattening without tracking the sign would
+    put both under the leading operator and turn a subtraction into an addition,
+    which is a wrong number rather than an untidy one.
+    """
+    if isinstance(node, Binary) and node.operator in ("+", "-"):
+        right = sign if node.operator == "+" else _flipped(sign)
+        return _signed(node.left, sign) + _signed(node.right, right)
+    return [(sign, node)]
+
+
+def _flipped(sign: str) -> str:
+    return "-" if sign == "+" else "+"
+
+
+def named(fragment: str) -> tuple[str, ...] | None:
+    """Every game call a fragment names, sorted, or None if it names none.
+
+    This is what says two term lines are the same object. Comparing the
+    fragments themselves would never match -- the whole point of a move is that
+    the arithmetic around the call changed -- and matching on any *shared* call
+    would call `+ A` and `+ A * B` a move when the second is an addition.
+    """
+    parsed = parse(fragment)
+    if parsed is None:
+        return None
+    found = references(parsed[1])
+    if not found:
+        return None
+    return tuple(sorted(one.describe() for one in found))
+
+
+def moved(before: str, after: str) -> str | None:
+    """A term that left one place in a rule and arrived in another.
+
+    Reported from the two shapes and nothing else. Where the term went -- which
+    sum it joined -- is not in the fragment, and a fragment does not know its
+    neighbours; saying it anyway would be the plausible-looking answer the
+    first principle forbids.
+    """
+    was, now = read(before), read(after)
+    if was is None or now is None:
+        return None
+    names = named(after)
+    if names is None:
+        return None
+    return f"{_listed(list(names))}, no longer {_shape(was)}; now {_shape(now)}"
+
+
+def _shape(said: str) -> str:
+    """The `, as a percentage bonus` half of a reading, without the names."""
+    return said.split(", ", 1)[1] if ", " in said else said
+
+
+def is_term(fragment: str) -> bool:
+    """Whether a fragment is a term at all, which is whether its brackets close."""
+    return balanced(fragment)
+
+
 def _is(node: Node, text: str) -> bool:
     return isinstance(node, Number) and node.text == text
 
@@ -415,6 +545,7 @@ def _one_plus(right: Node) -> str | None:
     if _bonus(right):
         return "as a multiplier"
     return None
+
 
 def read(fragment: str) -> str | None:
     """One fragment as a sentence, or None if it has no settled reading."""

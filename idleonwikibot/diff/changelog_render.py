@@ -47,6 +47,9 @@ def render_page(page: Page) -> str:
             lines.append(f"        {edit.kind.title():8} {head}")
             if edit.reading is not None:
                 lines.append(f"                   {edit.maths}")
+        if rule.whole:
+            lines.append(f"        ({rule.why})")
+            lines.extend(f"        {row.mark} {row.text}" for row in rule.whole)
     if page.more:
         lines.append(f"    ... and {page.more} more")
     return "\n".join(lines)
@@ -115,7 +118,7 @@ def _rule_list(page: Page) -> list[str]:
     neither belongs in a cell -- a formula in a table column wraps into
     something nobody can read.
     """
-    detailed = [rule for rule in page.rules if rule.edits]
+    detailed = [rule for rule in page.rules if rule.edits or rule.whole]
     lines: list[str] = []
     for kind, heading in (("added", "New rules"), ("removed", "Rules gone")):
         # A rule with no before-and-after -- one a patch brought or took away
@@ -137,6 +140,13 @@ def _rule_list(page: Page) -> list[str]:
                     f"- **{edit.kind.title()}** {edit.reading}",
                     f"  <br>`{edit.maths}`",
                 ]
+        if rule.whole:
+            # A fenced block and not a list. The rule is being shown as a rule,
+            # and the marks down its left edge are the whole point -- a list
+            # item would reflow them into the prose.
+            lines += [f"*{rule.why}.*", "", "```diff"]
+            lines += [f"{row.mark} {row.text}" for row in rule.whole]
+            lines += ["```"]
         lines.append("")
     return lines
 
@@ -161,7 +171,10 @@ def index_markdown(pages: PatchPages, kind: str, link: str) -> list[str]:
                 f"| [{page.title}]({where}) | {page.category} | {page.summary} |"
             )
     else:
-        read = f"{pages.read} of {pages.read + pages.raw} changes read as prose"
+        total = pages.read + pages.raw + pages.whole
+        read = f"{pages.read} of {total} changes read as prose"
+        if pages.whole:
+            read += f", {pages.whole} in rules shown whole"
         lines += [
             f"**{len(chosen)}** functions changed, {pages.unchanged_rules} rules "
             f"unchanged. {read}.",
