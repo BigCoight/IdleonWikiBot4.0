@@ -37,7 +37,10 @@ def render_page(page: Page) -> str:
     for row in page.rows:
         lines.append(f"    {MARKS[row.kind]} {row.heading}")
         for one in row.fields:
-            lines.append(f"        {one.label}: {one.before} -> {one.after}")
+            if one.note:
+                lines.append(f"        ({one.label})")
+            else:
+                lines.append(f"        {one.label}: {one.before} -> {one.after}")
         if row.hidden:
             lines.append(f"        ({row.hidden} more field(s), not shown here)")
     for rule in page.rules:
@@ -102,6 +105,9 @@ def _row_table(page: Page) -> list[str]:
     for row in page.rows:
         lines.append(f"| {WORDS[row.kind]} | **{_cell(row.heading)}** | | |")
         for one in row.fields:
+            if one.note:
+                lines.append(f"| | *{_cell(one.label)}* | | |")
+                continue
             lines.append(
                 f"| | {_cell(one.label)} | {_cell(one.before)} | {_cell(one.after)} |"
             )

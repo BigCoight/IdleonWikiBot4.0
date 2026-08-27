@@ -22,6 +22,10 @@ the derivation reads badly:
     meant a field nobody had thought to list changing was invisible, and a
     changelog that can hide a change is not a changelog.
 
+``Meta.title``
+    Which field names a row, where that is not ``display_name``. Seven models
+    declare it, all of them keyed by a bare number.
+
 Nothing here is a format. A label is a name, not a table cell and not a wiki
 parameter, so the same declaration serves the page, the terminal and the app --
 which is the whole reason ``writeWiki`` did not come across with the rest.
@@ -48,6 +52,12 @@ PLACEHOLDER = re.compile(r"[xi]\d+")
 #: Where one word ends and the next begins in a camelCase name.
 _WORDS = re.compile(r"(?<=[a-z0-9])(?=[A-Z])|(?<=[A-Z])(?=[A-Z][a-z])")
 
+#: The field a row is named by unless its model says otherwise. Decision 119
+#: settled that a shipped name is stored spaced in ``display_name``, so this is
+#: the derivation and ``Meta.title`` is the exception -- and it is also what an
+#: archived export of a repository this build no longer has falls back to.
+DISPLAY_NAME = "displayName"
+
 
 @dataclass(frozen=True, slots=True)
 class RowStyle:
@@ -65,6 +75,21 @@ class RowStyle:
     order: tuple[str, ...]
     #: Exported field keys the model asks a changelog to leave out.
     hidden: frozenset[str]
+    #: The exported key of the field a row is named by.
+    title_field: str = DISPLAY_NAME
+
+    def name_of(self, row: Any) -> str:
+        """The name the game gives one row, or empty when it gives none.
+
+        A name that is the key spelled back is not a name -- decision 22, and
+        decision 129 for the sweep that applied it to the asset catalogue. A
+        heading that repeats the id says nothing and hides that nothing is
+        known.
+        """
+        if not isinstance(row, dict):
+            return ""
+        found = row.get(self.title_field)
+        return found if isinstance(found, str) else ""
 
     def label(self, key: str) -> str:
         return self.labels.get(key, key)
@@ -147,6 +172,7 @@ def style_of_model(model: type[Model], title: str, category: str = "") -> RowSty
     keys: dict[str, str] = {
         name: _exported_key(model, name) for name in model.model_fields
     }
+    declared = model.meta("title", None)
     return RowStyle(
         title=title,
         category=category,
@@ -156,6 +182,7 @@ def style_of_model(model: type[Model], title: str, category: str = "") -> RowSty
         },
         order=tuple(keys.values()),
         hidden=frozenset(keys[name] for name in hidden if name in keys),
+        title_field=keys.get(str(declared), DISPLAY_NAME),
     )
 
 

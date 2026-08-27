@@ -26,6 +26,16 @@ than what is done with it:
     declaration decides naming and order, never whether a change is shown, and
     what ``hide`` leaves out is counted in the report rather than vanishing.
 
+``Meta.title``
+    Which of my fields is the name a reader knows a row by, where that is not
+    ``display_name``. Thirty repositories are keyed by a bare number and eight
+    of them ship a name, so a changelog headed ``225`` was printing the number
+    over a row that said ``Castle Convene`` right underneath it. It is
+    declared rather than derived because ``name`` is not reliably a name:
+    ``Asset.name`` is the file's stem on 13,059 rows and disagrees with its own
+    ``display_name`` on 5,252 of them, so a repository that guessed would head
+    thousands of rows with a filename (decision 22).
+
 Together they replace 3.0's ``shouldCompare``, ``compareKey``,
 ``useCompareKeyName`` and the dead ``_overrideDict``. ``shouldCompare`` was
 misnamed: returning ``False`` meant "do not decompose me", not "do not compare me".
@@ -47,7 +57,8 @@ COLUMN_KEY = "column"
 #: ``width``     required row width for positional data; inferred if omitted
 #: ``labels``    ``{field: "Name a reader knows it by"}``, for the changelog
 #: ``hide``      fields a changelog leaves out, and says it has left out
-META_KEYS = frozenset({"leaf", "match_on", "width", "labels", "hide"})
+#: ``title``     which field names a row, where that is not ``display_name``
+META_KEYS = frozenset({"leaf", "match_on", "width", "labels", "hide", "title"})
 
 
 def column(index: int, **kwargs: Any) -> Any:

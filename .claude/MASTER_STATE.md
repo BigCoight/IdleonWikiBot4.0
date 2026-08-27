@@ -9,7 +9,7 @@ IdleonWikiBot 4.0 extracts Legends of Idleon's game data from the shipped
 JavaScript bundle and publishes it to idleon.info and a wiki. It is a complete
 rewrite of 3.0 — same data, new architecture, AST-based rather than regex-based.
 
-**Build state: working and clean.** Re-measured 2026-08-27 at **4.25.1**: **150 repositories**, **41,260 rows** on capture `1.20a`, **1,531 tests**, `ruff` and `mypy --strict` clean over **551 files**. Seven captures archived, the last three carrying their own bundle and pak. Port coverage **130 of 159 (82%)**; asset naming **36 of 304 families**.
+**Build state: working and clean.** Re-measured 2026-08-27 after Task 22: **150 repositories**, **42,071 rows / 41,260 keyed** on capture `1.20a`, **1,562 tests**, `ruff` and `mypy --strict` clean over **553 files**. Seven captures archived, the last three carrying their own bundle and pak. Port coverage **130 of 159 (82%)**; asset naming **36 of 304 families**.
 
 The "4,683 rows" this line used to carry does not reconcile with anything the
 export prints: `python -m idleonwikibot export --version 1.19` now reports **27,471 rows
@@ -55,8 +55,8 @@ lines. This codebase does not need a sweeping restructure. Four specific places 
 | 19 | [Output a human can read](tasks/done/19-readable-output.md) | [dispatch](prompts/done/19-readable-output.md) | **Opus** | L | ✅ **done** — decisions 143–150 | `tools/questions.py`, `diff/`, `models/` |
 | 20 | [Run every command from the app](tasks/done/20-command-gui.md) | [dispatch](prompts/done/20-command-gui.md) | **Opus** | L | ✅ **done** — decisions 151–153, 20 runnable leaves | `app/`, `cli/` |
 | 21 | [One edit per line, and no broken slices](tasks/done/21-changelog-honesty.md) | [dispatch](prompts/done/21-changelog-honesty.md) | **Opus** | M | ✅ **done** | `diff/logic.py` |
-| 22 | [Three fixes: the idle frame, and two changelogs that hide the change](tasks/22-idle-off-by-one.md) | [dispatch](prompts/22-idle-off-by-one.md) | Sonnet | L | — **ready, queueable** (absorbs 23) | `sprites/animate.py`, `diff/whole.py`, `diff/data.py`, the changelog renderer |
-| 23 | [Wrap a whole rule so the change is findable](tasks/23-wrap-whole-rules.md) | — | ~~Sonnet~~ | ~~S~~ | ➡️ **folded into 22** (decision 94) | — |
+| 22 | [Three fixes: the idle frame, and two changelogs that hide the change](tasks/done/22-idle-off-by-one.md) | [dispatch](prompts/done/22-idle-off-by-one.md) | **Opus** | L | ✅ **done** 2026-08-27 — decisions 161–167 (absorbed 23) | `sprites/animate.py`, `diff/wrapping.py` (new), `diff/whole.py`, `diff/data.py`, `diff/changelog.py`, `diff/presentation.py`, `models/base.py` + 6 models |
+| 23 | [Wrap a whole rule so the change is findable](tasks/done/23-wrap-whole-rules.md) | — | ~~Sonnet~~ | ~~S~~ | ➡️ **folded into 22** (decision 94) | — |
 | 24 | [Infer the save slots from what the game writes](tasks/24-save-slots-from-writes.md) | [dispatch](prompts/24-save-slots-from-writes.md) | **Opus** | L | — **ready, queueable** | `extract/`, new tool, `docs/`, `overrides/` |
 
 | 13 | [Back-fill the 93 historical bundles](tasks/done/13-historical-backfill.md) | [dispatch](prompts/done/13-historical-backfill.md) | ~~Opus~~ | ~~L~~ | ❌ **cancelled** (decision 71) | `store/`, `archive/`; reads `codefiles/` |
@@ -406,6 +406,19 @@ checking them, and six more during Task 01's implementation. They are recorded
 with their reasoning as decisions 25–37 and 50 in `context/decisions_log.md` and
 the briefs have been rewritten to match. Do not reopen them; a worker that wants
 to is misreading the brief.
+
+### Answered 2026-08-27, during Task 22
+
+Four put to the maintainer, all answered; the reasoning is decisions 162-167.
+**No new question goes to the developer:** every one this task raised was
+settled by the game's own data or by the maintainer.
+
+| Question | Answer |
+| --- | --- |
+| A monster with `MovingFrame == 0` has no idle -- write the walk under the idle's name, as the tool this replaces does? | **No.** Walking only, no `Idle` file. 617 animations become 610 |
+| Should a new row show every field, or only the ones with a value? | **Only the ones with a value.** `AssetRepo` brings 319 new rows of eleven fields to one page |
+| How does a row learn which field names it? | **`Meta.title` on the model**, applying wherever declared. Deriving it from `name` would head 13,059 asset rows with a file stem |
+| What length should a rule line be wrapped at? | **None.** *One read of the game's data or the player's save per line* -- content, not length |
 
 ### Answered 2026-08-26, during Task 11
 

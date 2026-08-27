@@ -485,8 +485,13 @@ def test_a_rule_the_matcher_cut_through_is_shown_whole_and_says_why() -> None:
     (change,) = result.changed
     assert not change.isolated()
     rows = change.marked()
-    assert [row.mark for row in rows] == [" ", " ", "-", "+"]
+    # The rule is shown whole *and* one read per line, so the change is the one
+    # inserted factor rather than the whole `return` twice over. Before the
+    # wrapping this read `[" ", " ", "-", "+"]` -- 3,580 characters of
+    # KillPerKill to find the 80 that moved.
+    assert [row.mark for row in rows] == [" ", " ", " ", "+", " "]
     assert rows[0].text == "if x:"
+    assert rows[3].text.strip() == "* (1 + Royal(9) / 100)"
     page = changelog.logic_pages(result)[0]
     assert page.rules[0].edits == ()
     assert page.rules[0].why == NOT_ISOLATED

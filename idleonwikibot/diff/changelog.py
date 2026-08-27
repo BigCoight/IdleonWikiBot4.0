@@ -14,12 +14,29 @@ an index is the wrong amount of room for it.
 Three things happen here and nowhere else:
 
 * **Rows are named.** ``A0`` becomes *Green Mushroom Card*, with the id kept
-  beside it so it can still be looked up.
+  beside it so it can still be looked up. Which field carries the name is the
+  model's to declare -- see ``Meta.title`` -- because thirty repositories are
+  keyed by a bare number and eight of those ship a name.
 * **Rows keep the game's order.** The comparison sorts its keys, which puts
   ``A0, A1, A10, A11`` in that order. The export is already in the order the
   game keeps its rows in, and that is the order a reader is following.
 * **Fields are labelled and ordered by the model**, through
   :mod:`diff.presentation`.
+
+**A change is carried, not announced.** Three ways of announcing one without
+carrying it were found by reading the output and are fixed here:
+
+* A row a patch *added* showed an empty line -- 387 of them across 1.19 to
+  1.20. "Something appeared" is the one thing a reader could already see from
+  the count, so a new row now shows its fields, the same ones a changed row
+  would show. Fields it has no value for are left out and counted: a new card's
+  empty slots are not what a reader came for.
+* A **long value** was cut to its first 70 characters on both sides, so a list
+  that changed at element 40 printed the same prefix twice. A list now says
+  which element moved, a nested object names the field inside it that moved,
+  and a long string is windowed around the change instead of from the start.
+* A row keyed by a **number** was headed by the number, with its own name in
+  the row underneath.
 
 **A page is structure, not text.** Decision 44 says the changelog must stay
 renderable outside the app, and the way to keep that true is for the thing being
@@ -34,16 +51,31 @@ from __future__ import annotations
 
 import json
 from dataclasses import dataclass, field
+from difflib import SequenceMatcher
 from typing import Any
 
 from idleonwikibot.diff.data import MISSING, ExportDiff, RepoDiff
 from idleonwikibot.diff.logic import NOT_ISOLATED, LogicDiff, RuleChange
-from idleonwikibot.diff.presentation import RowStyle, style_for
+from idleonwikibot.diff.presentation import RowStyle, style_for, words
 from idleonwikibot.diff.whole import MarkedLine
 
 #: How much of one value is shown before it is cut. A description field runs to
 #: a paragraph, and a changelog that wraps is a changelog nobody finishes.
 VALUE_LIMIT = 70
+
+#: Changed elements of one list shown before the rest become a count. Measured
+#: over every list change in the archive: they are either an edit of one or two
+#: elements or a bulk append -- 11 elements onto `dcredits_to_rank` -- and this
+#: is the line between the two. A handful of edits is worth listing; an append
+#: is worth counting.
+ELEMENT_LIMIT = 4
+
+#: Characters of run-up kept before the first difference when a long value is
+#: windowed. Enough for a word or two of context to place the change.
+AROUND = 12
+
+#: What separates a field from a field inside it. `Card data -> Display name`.
+PATH = " → "
 
 #: What a value that is not there on one side is shown as.
 ABSENT = "--"
@@ -61,11 +93,18 @@ PAGE_LIMIT = 400
 
 @dataclass(frozen=True, slots=True)
 class FieldLine:
-    """One field of one row, before and after."""
+    """One field of one row, before and after.
+
+    ``note`` marks a line that is a remark about the field rather than a value
+    of it -- how many more elements of a list changed than are listed. It reads
+    as a sentence in every renderer instead of being pushed through the
+    before-and-after columns, which produced `7 more elements changed:  -> `.
+    """
 
     label: str
     before: str
     after: str
+    note: bool = False
 
 
 @dataclass(frozen=True, slots=True)
@@ -211,14 +250,137 @@ class PatchPages:
 # the data side
 
 
-def _short(value: Any) -> str:
+def _text(value: Any) -> str:
+    """One value as a line of text, at whatever length it turns out to be."""
     if value is MISSING:
         return NO_FIELD
     if value is None:
         return ABSENT
     text = value if isinstance(value, str) else json.dumps(value, ensure_ascii=False)
-    text = " ".join(text.split())
+    return " ".join(text.split())
+
+
+def _short(value: Any) -> str:
+    text = _text(value)
     return text if len(text) <= VALUE_LIMIT else text[: VALUE_LIMIT - 1] + "…"
+
+
+def _windowed(before: Any, after: Any) -> tuple[str, str]:
+    """Two long values, cut around where they differ rather than from the start.
+
+    Cutting from the start is what produced two identical 70-character prefixes
+    for a list that changed past element ten: the beginning of a forty-element
+    list is exactly the part that did not change. Here the common prefix is
+    measured first and the window opens :data:`AROUND` characters before it, so
+    the difference is on screen by construction.
+    """
+    was, now = _text(before), _text(after)
+    if len(was) <= VALUE_LIMIT and len(now) <= VALUE_LIMIT:
+        return was, now
+    common = 0
+    while common < min(len(was), len(now)) and was[common] == now[common]:
+        common += 1
+    start = max(0, common - AROUND)
+    return _cut(was, start), _cut(now, start)
+
+
+def _cut(text: str, start: int) -> str:
+    """One value from ``start``, marked at whichever end was cut off."""
+    if len(text) <= VALUE_LIMIT and not start:
+        return text
+    head = "…" if start else ""
+    body = text[start : start + VALUE_LIMIT - len(head)]
+    tail = "…" if start + len(body) < len(text) else ""
+    return f"{head}{body[: VALUE_LIMIT - len(head) - len(tail)]}{tail}"
+
+
+def _value_lines(label: str, before: Any, after: Any) -> list[FieldLine]:
+    """One changed field, as the lines it takes to say what changed inside it.
+
+    A field whose value is a container announced its own change without
+    carrying it: flattened to one string and cut, a nested object and a long
+    list both printed the same prefix on both sides. So the difference is
+    looked for *inside* the value -- the field path for an object, the index
+    for a list -- and only the leaf that moved is printed.
+    """
+    if isinstance(before, dict) and isinstance(after, dict):
+        return _inside(label, before, after)
+    if isinstance(before, list) and isinstance(after, list):
+        return _elements(label, before, after)
+    was, now = _windowed(before, after)
+    return [FieldLine(label=label, before=was, after=now)]
+
+
+def _inside(label: str, before: dict[str, Any], after: dict[str, Any]) -> list[FieldLine]:
+    """A nested object, as the paths of the fields that moved inside it."""
+    found: list[FieldLine] = []
+    for key in sorted(set(before) | set(after)):
+        was, now = before.get(key, MISSING), after.get(key, MISSING)
+        if was == now and was is not MISSING and now is not MISSING:
+            continue
+        found.extend(_value_lines(f"{label}{PATH}{words(key)}", was, now))
+    return found
+
+
+def _elements(label: str, before: list[Any], after: list[Any]) -> list[FieldLine]:
+    """A list, as the indices that moved.
+
+    Matched with :class:`SequenceMatcher` rather than position for position.
+    "The game inserts rows mid-array" is this project's oldest comparison
+    lesson and it holds one level down: a value inserted at the front would
+    otherwise report every element after it as changed.
+    """
+    was = [json.dumps(one, ensure_ascii=False, sort_keys=True) for one in before]
+    now = [json.dumps(one, ensure_ascii=False, sort_keys=True) for one in after]
+    moved: list[tuple[int, Any, Any]] = []
+    for tag, i1, i2, j1, j2 in SequenceMatcher(None, was, now, autojunk=False).get_opcodes():
+        if tag == "equal":
+            continue
+        for step in range(max(i2 - i1, j2 - j1)):
+            here = j1 + step if j1 + step < j2 else i1 + step
+            moved.append((
+                here,
+                before[i1 + step] if i1 + step < i2 else None,
+                after[j1 + step] if j1 + step < j2 else None,
+            ))
+    found = [
+        line
+        for index, old, new in moved[:ELEMENT_LIMIT]
+        for line in _value_lines(f"{label} [{index}]", old, new)
+    ]
+    if len(moved) > ELEMENT_LIMIT:
+        rest = len(moved) - ELEMENT_LIMIT
+        found.append(
+            FieldLine(
+                label=f"{rest} more of {len(after)} elements changed",
+                before="",
+                after="",
+                note=True,
+            )
+        )
+    return found
+
+
+def _new_fields(body: Any, style: RowStyle) -> tuple[list[FieldLine], int]:
+    """What a row a patch added or removed actually is, and what was left out.
+
+    Only the fields it has a value for. A new card's monster, effect, category
+    and order are what a reader came for; its empty slots are the noise that
+    made showing them at all look unaffordable -- `AssetRepo` alone brings 319
+    new rows of eleven fields to one page.
+    """
+    if not isinstance(body, dict):
+        return [], 0
+    shown = [
+        key
+        for key in sorted(body, key=style.rank)
+        if key not in style.hidden and body[key] not in (None, "", [], {})
+    ]
+    left_out = sum(1 for key in body if key in style.hidden)
+    return [
+        FieldLine(label=style.label(key), before=ABSENT, after=_short(body[key]))
+        for key in shown
+    ], left_out
 
 
 def _row_lines(repo: RepoDiff, style: RowStyle) -> list[RowLine]:
@@ -245,29 +407,41 @@ def _row_lines(repo: RepoDiff, style: RowStyle) -> list[RowLine]:
         else:
             continue
         row = changed.get(key)
-        shown = [
-            change
-            for change in (row.fields if row is not None else ())
-            if change.field not in style.hidden
-        ]
-        hidden = (len(row.fields) if row is not None else 0) - len(shown)
-        # Sorted on the field's exported key, which is what the model's
-        # declaration order is in. Sorting on the label instead would order the
-        # report alphabetically by an English word, which is nobody's layout.
-        shown.sort(key=lambda change: style.rank(change.field))
-        lines = [
-            FieldLine(
-                label=style.label(change.field),
-                before=_short(change.before),
-                after=_short(change.after),
-            )
-            for change in shown
-        ]
-        shape_only = bool(shown) and all(change.shape_only for change in shown)
+        body = repo.rows.get(key)
+        if row is None:
+            # A row that arrived or vanished whole. It has no before-and-after,
+            # so what it *is* is the only thing there is to say -- and saying
+            # nothing was 387 empty rows across one patch.
+            lines, hidden = _new_fields(body, style)
+            if kind == "removed":
+                lines = [
+                    FieldLine(label=one.label, before=one.after, after=ABSENT)
+                    for one in lines
+                ]
+            shape_only = False
+        else:
+            shown = [
+                change for change in row.fields if change.field not in style.hidden
+            ]
+            hidden = len(row.fields) - len(shown)
+            # Sorted on the field's exported key, which is what the model's
+            # declaration order is in. Sorting on the label instead would order
+            # the report alphabetically by an English word, which is nobody's
+            # layout.
+            shown.sort(key=lambda change: style.rank(change.field))
+            lines = [
+                line
+                for change in shown
+                for line in _value_lines(
+                    style.label(change.field), change.before, change.after
+                )
+            ]
+            shape_only = bool(shown) and all(change.shape_only for change in shown)
+        name = style.name_of(body)
         found.append(
             RowLine(
                 kind=kind,
-                title=repo.titles.get(key, ""),
+                title=name if name != key else "",
                 key=key,
                 fields=tuple(lines),
                 hidden=hidden,
