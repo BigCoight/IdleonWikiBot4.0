@@ -442,3 +442,80 @@ First row: 0=`Galaxy_UI`  1=`50`  2=`UImain_a`  3=`filler`  4=`0`
 First row: 0=`TRUE_ZEN`  1=`1`  2=`1.140`  3=`250`  4=`2`  5=`1`  6=`}x_higher_bonuses_from_Zenith_S…`
 
 - column 5 -- `1`, `1`, `1`, `1`, `1`, `1`
+
+
+## 4. What are these called?
+
+**66** internal ids are used by the game's tables but have no display name in the item or monster definitions, so nothing in the data says what a player sees for them. Some are certainly unused slots; the ones that are not are the question.
+
+### Used as an item -- 49 id(s)
+
+- `Fishing Twine` -- in `FishToolkitInfo`
+- `Fly` -- in `FishToolkitInfo`
+- `GemP17`
+- `GemP2`
+- `GemP26`
+- `GemP27`
+- `GemP28`
+- `GemP29`
+- `GemP3`
+- `GemP31`
+- `GemP32`
+- `GemP39`
+- `GemP4`
+- `GemP40`
+- `GemP41`
+- `GemP42`
+- `GemP43`
+- `GemP48`
+- `GemP49`
+- `GemP5`
+- `GemP50`
+- `GemP51`
+- `GemP52`
+- `GemP53`
+- `GemP54`
+- `GemP55`
+- `GemP56`
+- `GemP57`
+- `GemP6`
+- `GemP7`
+- `GemP8`
+- `GemQ18`
+- `GemQ19`
+- `InvBag10` -- in `PlayerCapacities`
+- `InvBag11` -- in `PlayerCapacities`
+- `InvBag12` -- in `PlayerCapacities`
+- `InvBag13` -- in `PlayerCapacities`
+- `InvBag14` -- in `PlayerCapacities`
+- `InvBag15` -- in `PlayerCapacities`
+- `InvBag16` -- in `PlayerCapacities`
+- `InvBag17` -- in `PlayerCapacities`
+- `InvBag18` -- in `PlayerCapacities`
+- `ObolGold`
+- `Pdaily0`
+- `Pdaily1`
+- `Quest116`
+- `Quest2`
+- `RibbonBig16`
+- `Timecandy#`
+
+### Used as a monster -- 17 id(s)
+
+- `BirchTree2` -- in `MonsterDrops`
+- `BirchTree3` -- in `MonsterDrops`
+- `Boss6` -- in `MonsterDrops`
+- `Fillerzz3` -- in `DungMobs`
+- `GiantMobzz69` -- in `MonsterDrops`
+- `GrasslandsBoss` -- in `MonsterDrops`
+- `frogFiller1` -- in `MonsterDrops`
+- `frogFiller1b` -- in `MonsterDrops`
+- `frogFiller1d` -- in `MonsterDrops`
+- `frogFiller3de` -- in `MonsterDrops`
+- `frogFiller3drt` -- in `MonsterDrops`
+- `frogFiller3ed` -- in `MonsterDrops`
+- `frogFiller3fd` -- in `MonsterDrops`
+- `shovel` -- in `CompanionDB`
+- `slimmer` -- in `CompanionDB`
+- `w7b8zzz` -- in `CompanionDB`
+- `w7b9zzz` -- in `CompanionDB`

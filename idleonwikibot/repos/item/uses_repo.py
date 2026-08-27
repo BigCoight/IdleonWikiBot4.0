@@ -4,6 +4,8 @@ from __future__ import annotations
 
 from collections import defaultdict
 
+from idleonwikibot.models.common.component import Component
+from idleonwikibot.models.enums.component_kind import ComponentKind
 from idleonwikibot.models.item.uses import ItemUses, Use
 from idleonwikibot.repos.base import Repository
 from idleonwikibot.repos.item.recipe_repo import RecipeRepo
@@ -26,6 +28,12 @@ class UsesRepo(Repository[ItemUses]):
     fail loudly. But it carries **references only** -- which repository, which
     row, how many -- and not the rendered names 3.0 stored beside them, because
     a display name copied here is a second copy to keep right.
+
+    **Only components that name an item are indexed.** A recipe or a bubble can
+    ask for a meal, a liquid, a spice or a quantity of jade, and
+    `component_for` strips those to a bare index -- `Meal0` becomes item `0` of
+    kind `Meal`. Keying on that would file a use under `"0"`, which is not an
+    item id and reads as one. Those are counted and reported instead.
     """
 
     sections = ()
@@ -40,9 +48,12 @@ class UsesRepo(Repository[ItemUses]):
 
     def build(self) -> None:
         found: dict[str, list[Use]] = defaultdict(list)
+        self._skipped = 0
 
         for recipe in self.recipes.as_list:
             for part in recipe.components:
+                if not self._is_item(part):
+                    continue
                 found[str(part.item)].append(
                     Use(
                         repository="RecipeRepo",
@@ -52,6 +63,8 @@ class UsesRepo(Repository[ItemUses]):
                 )
         for bubble in self.bubbles.as_list:
             for part in bubble.requirements:
+                if not self._is_item(part):
+                    continue
                 found[str(part.item)].append(
                     Use(
                         repository="BubbleRepo",
@@ -61,6 +74,8 @@ class UsesRepo(Repository[ItemUses]):
                 )
         for jewel in self.jewels.as_list:
             for part in jewel.requirements:
+                if not self._is_item(part):
+                    continue
                 found[str(part.item)].append(
                     Use(
                         repository="JewelRepo",
@@ -90,3 +105,18 @@ class UsesRepo(Repository[ItemUses]):
 
         for item in sorted(found):
             self.add(item, ItemUses(item=item, uses=found[item]))
+
+        if self._skipped:
+            self.version.problem(
+                f"{self._skipped} ingredient(s) name a meal, liquid, spice or "
+                f"quantity of jade rather than an item, so they are not indexed "
+                f"here -- their reference is an index into another table, not an "
+                f"item id"
+            )
+
+    def _is_item(self, part: Component) -> bool:
+        """Whether a component names an item, rather than a slot in some table."""
+        if part.kind is ComponentKind.Item and str(part.item):
+            return True
+        self._skipped += 1
+        return False

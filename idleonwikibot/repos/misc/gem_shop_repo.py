@@ -4,7 +4,6 @@ from __future__ import annotations
 
 from idleonwikibot.models.misc.gem_shop_item import GemShopItem
 from idleonwikibot.repos.base import Repository
-from idleonwikibot.repos.names import NameSource
 from idleonwikibot.repos.overrides import load
 
 
@@ -20,7 +19,6 @@ class GemShopRepo(Repository[GemShopItem]):
 
     sections = ("MTXinfo",)
     category = "Misc"
-    names_from = NameSource.ITEM
 
     def build(self) -> None:
         sections = {

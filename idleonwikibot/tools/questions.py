@@ -56,7 +56,8 @@ from typing import Any
 
 from idleonwikibot import paths
 from idleonwikibot.logic.rules import RuleRecord, load_rules
-from idleonwikibot.repos.overrides import load, save_verdicts
+from idleonwikibot.repos.overrides import load, placeholder_names, save_verdicts
+from idleonwikibot.tools.shipped_names import row_id
 from idleonwikibot.tools.unnamed_columns import (
     SectionColumns,
     nested_placeholders,
@@ -279,15 +280,139 @@ def _row_preview(row: list[Any]) -> str:
     return text
 
 
+@dataclass
+class UnnamedRow:
+    """One internal id the game's own definition tables give no display name.
+
+    Grouped by the section the id was read from, never by the repository that
+    read it: the public document must be readable by someone who has never seen
+    this project, and a table name is the game's own where a repository name is
+    ours.
+    """
+
+    namespace: str
+    identifier: str
+    sections: set[str] = field(default_factory=set)
+
+
+def unnamed_rows(version: str) -> list[UnnamedRow]:
+    """Ids that reach a repository but that no definition table names.
+
+    Deduplicated across repositories. The same id often appears in several --
+    a monster is in its drop table and on its map -- and asking about it once
+    per place would turn 300 questions into a thousand.
+
+    **An id that names a table is not an unnamed thing; it is a reference.**
+    `DropTable1` reaches the drop-source table as the name of a shared drop
+    table, and nothing names *that* because it is not something a player sees.
+    Such ids are left out by asking which tables are in a naming namespace at
+    all: a key of one that is not is structural. That needs no list of patterns
+    and keeps working as tables are added.
+
+    Repositories that join others rather than reading a section of their own
+    contribute their ids but no table name; the id is almost always also held
+    by one of the tables they join, which is where the name comes from.
+    """
+    from idleonwikibot.repos.base import Loader
+    from idleonwikibot.repos.registry import all_repositories
+    from idleonwikibot.repos.version import Version
+
+    built = Version(version)
+    loader = Loader.for_version(built)
+    found: dict[tuple[str, str], UnnamedRow] = {}
+
+    # Keys of the tables that are not in a naming namespace at all. Those keys
+    # are structural -- `DropTable1` names a shared drop table, not a thing a
+    # player sees -- so an id that is one of them has its answer already.
+    structural: set[str] = set()
+    for repo_cls in all_repositories():
+        if repo_cls.names_from is not None:
+            continue
+        if not repo_cls(built).sections_present():
+            continue
+        structural.update(loader.get(repo_cls).by_key)
+
+    for repo_cls in all_repositories():
+        if repo_cls.names_from is None:
+            continue
+        if not repo_cls(built).sections_present():
+            continue
+        repo = loader.get(repo_cls)
+        namespace = str(repo_cls.names_from)
+        for row in repo.as_list:
+            if getattr(row, "display_name", None):
+                continue
+            identifier = row_id(row)
+            if not _askable(identifier) or identifier in structural:
+                continue
+            entry = found.setdefault(
+                (namespace, identifier), UnnamedRow(namespace, identifier)
+            )
+            entry.sections.update(repo_cls.sections)
+
+    return sorted(found.values(), key=lambda one: (one.namespace, one.identifier))
+
+
+def _askable(identifier: str) -> bool:
+    """Whether an id is worth a person's attention.
+
+    Two kinds are not. A model's repr means the row carried no id field this
+    could read -- a defect here, not a question for anyone, and printing it
+    would send someone this project's own internals. And a name the game itself
+    uses for padding is already answered: `FILLER` is not a thing anybody
+    forgot to name.
+    """
+    if not identifier or "(" in identifier or "=" in identifier:
+        return False
+    return identifier.strip().lower() not in placeholder_names()
+
+
+def _unnamed_row_question(rows: list[UnnamedRow]) -> list[str]:
+    """Ask what the ids with no shipped display name are called.
+
+    Separate from the column question because it is the other half of the same
+    gap: there the table has a column nobody can name, here the table has a row.
+    Both are answered by someone who knows what the data is for.
+    """
+    if not rows:
+        return []
+    by_namespace: dict[str, list[UnnamedRow]] = defaultdict(list)
+    for row in rows:
+        by_namespace[row.namespace].append(row)
+
+    lines = [
+        "",
+        "## 4. What are these called?",
+        "",
+        f"**{len(rows)}** internal ids are used by the game's tables but have no "
+        f"display name in the item or monster definitions, so nothing in the "
+        f"data says what a player sees for them. Some are certainly unused "
+        f"slots; the ones that are not are the question.",
+        "",
+    ]
+    for namespace in sorted(by_namespace):
+        group = by_namespace[namespace]
+        lines.append(f"### Used as {'an item' if namespace == 'item' else 'a monster'} -- {len(group)} id(s)")
+        lines.append("")
+        for row in group:
+            where = ", ".join(f"`{name}`" for name in sorted(row.sections))
+            lines.append(
+                f"- `{row.identifier}` -- in {where}" if where else f"- `{row.identifier}`"
+            )
+        lines.append("")
+    return lines
+
+
 def render_public(
     containers: dict[str, SaveContainer],
     ragged: list[RaggedIndex],
     columns: list[SectionColumns],
+    rows: list[UnnamedRow],
     version: str,
 ) -> str:
     """The document sent to the game's developer.
 
-    Three questions, and one rule that outranks all of them: it must be readable
+    Four questions, and one rule that outranks all of them: it must be readable
     by someone who has never seen this project. `check_vocabulary` refuses the
     document rather than shipping one full of words only we use, which is why
     this raises rather than warns.
@@ -304,6 +429,7 @@ def render_public(
         *_save_slot_question(open_containers),
         *_ragged_index_question(ragged),
         *_unnamed_column_question(columns),
+        *_unnamed_row_question(rows),
     ]
     text = "\n".join(lines)
     bad = check_vocabulary(text)
@@ -583,8 +709,9 @@ def main() -> None:
     containers = save_containers(rules, args.version)
     ragged = ragged_indexes(args.version)
     columns = unnamed_columns(args.version, SECTIONS)
+    rows = unnamed_rows(args.version)
 
-    public = render_public(containers, ragged, columns, args.version)
+    public = render_public(containers, ragged, columns, rows, args.version)
     internal = render_internal(containers, ragged, columns, args.version)
 
     (ROOT / "docs/questions-for-the-developer.md").write_text(public, encoding="utf-8")
@@ -592,6 +719,7 @@ def main() -> None:
 
     verdicts = save_verdicts()
     unshipped = sum(1 for c in containers.values() if not c.shipped and c.name not in verdicts)
+    print(f"ids with no shipped display name      : {len(rows)}")
     print(f"save containers with a numbered slot : {len(containers)}")
     print(f"  not a shipped section, still open   : {unshipped}")
     print(f"  answered                            : {len(verdicts)}")
