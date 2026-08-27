@@ -43,6 +43,11 @@ release that made the move says so in its own entry.
 
 ---
 
+## 4.27.6 — 2026-08-27
+
+- Tasks 27 and 28 merged into one logic overhaul: five parts, ordered
+  cheapest-and-safest first, with the loop-header transform last and alone.
+
 ## 4.27.5 — 2026-08-27
 
 - Added Task 28: engine identifiers leaking into the rendered logic (673 sites,
