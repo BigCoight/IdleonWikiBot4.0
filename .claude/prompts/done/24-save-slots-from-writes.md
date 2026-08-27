@@ -3,7 +3,7 @@
 | | |
 | --- | --- |
 | **Task** | 24 - Infer the save slots from what the game writes into them |
-| **Brief** | [`.claude/tasks/24-save-slots-from-writes.md`](../tasks/24-save-slots-from-writes.md) |
+| **Brief** | [`.claude/tasks/24-save-slots-from-writes.md`](../../tasks/done/24-save-slots-from-writes.md) |
 | **Model** | **Opus** |
 | **Effort** | **L** (S under an hour, M a session, L more than one session) |
 | **Status** | **Ready, queueable. Reopens decision 76 on stated grounds** - the developer has no documentation, so there is no answer to ask for, and 76's own proposed route was mis-measured. |

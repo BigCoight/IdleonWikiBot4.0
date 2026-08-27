@@ -9,7 +9,7 @@
 | | |
 | --- | --- |
 | **Task** | 23 - Wrap a whole rule so the change is findable |
-| **Brief** | [`.claude/tasks/23-wrap-whole-rules.md`](../tasks/22-idle-off-by-one.md) |
+| **Brief** | [`.claude/tasks/23-wrap-whole-rules.md`](../../tasks/done/22-idle-off-by-one.md) |
 | **Model** | Sonnet |
 | **Effort** | **S** (S under an hour, M a session, L more than one session) |
 | **Status** | **Ready, queueable.** Follows Task 21, whose fallback is right and whose output is still unreadable on one rule. |

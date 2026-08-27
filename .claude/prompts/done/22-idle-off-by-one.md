@@ -3,7 +3,7 @@
 | | |
 | --- | --- |
 | **Task** | 22 — Three fixes: the idle frame, and two changelogs that hide the change |
-| **Brief** | [`.claude/tasks/22-idle-off-by-one.md`](../tasks/22-idle-off-by-one.md) |
+| **Brief** | [`.claude/tasks/22-idle-off-by-one.md`](../../tasks/done/22-idle-off-by-one.md) |
 | **Model** | Sonnet |
 | **Effort** | **L** (S under an hour, M a session, L more than one session) |
 | **Status** | **Ready, queueable. Absorbs Task 23**, plus a third part. Three independent fixes in one spawn — measured, ~24,600 tokens of read-in saved. |
