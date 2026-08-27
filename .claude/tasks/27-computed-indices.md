@@ -1,37 +1,59 @@
-# Task 27 — `save.TowerInfo[9 + s]` should say which slots it means
+# Task 27 — Every computed save index says what it reads
 
 **Status: ready, queueable.** Its own task rather than another part of 26: that
 one is a changelog renderer under a hard acceptance bar, this is analysis over
 the rules, and loading both into one worker would put the bar at risk.
 
-## The measurement
+## The measurement — every computed index, classified
 
 On 1.20a, indexed reads of the player's save:
 
-| | Sites | Distinct |
-| --- | ---: | ---: |
-| Literal index — `save.X[12]` | 1,647 | 322 |
-| **Computed index — `save.X[9 + s]`** | **943** | **205** |
+| | Sites |
+| --- | ---: |
+| Literal index — `save.X[12]` | 1,647 |
+| Literal carrying a proposed name — `save.Holes[11 ?Bell extra calculations]` | 263 |
+| **Genuinely computed** | **539** |
 
-**36% of indexed reads name no slot.** Task 15 flagged this and could only report
-the count; Task 24's atlas names slots by number, so every computed index is a
-slot its work cannot reach.
+An earlier pass of this said 943. It was wrong twice over: it counted the 263
+proposal-named literals as computed, and double-counted nested brackets. **539 is
+the number; re-derive it rather than trusting either figure.**
 
-By shape:
+Every one of the 539, with a route for each:
 
-| Shape | Sites | Tractable? |
+| Shape | Sites | What it needs |
 | --- | ---: | --- |
-| `floor(var)` | 155 | **yes** — a loop variable |
-| bare `x[i]` | 65 | **yes** — a loop variable |
-| `x[9 + s]` | 24 | **yes** — a loop variable with an offset |
-| nested save read — `x[save.Y[2]]` | 226 | sometimes |
-| other | 473 | unknown until looked at |
+| `floor(var)` — `save.Atoms[floor(t)]` | 175 | the loop's bound |
+| bare variable — `save.AnvilPAselect[s]` | 83 | the loop's bound |
+| `floor/round(var + literal)` — `save.Breeding[floor(i + 4)]` | 74 | bound + offset |
+| `var ± literal` — `save.TowerInfo[9 + s]` | 27 | bound + offset |
+| `round(var)` — `save.Grimoire[round(t)]` | 19 | the loop's bound |
+| **loop variable, subtotal** | **378 (70%)** | **a span** |
+| contains another read — `save.ChestOrder[floor(cache.DNSM.AnvilPAqd2)]` | 78 | name the indexing read |
+| arithmetic or call — `save.ChestOrder[r++]` | 59 | mostly a counter with engine residue |
+| `str(var)` — `save.ItemDefinitionsGET[str(N)]` | 24 | **not a slot at all** |
 
-The first three are **244 sites** where the index is a loop variable, and a loop
-has a bound.
+### The four groups want four different answers
 
-Most computed reads by container: `Holes` 163, `OptionsListAccount` 99,
-`OtherPlayers` 89, `PlayerDATABASE` 71, `Ninja` 62.
+**378 loop variables → a span.** `save.TowerInfo[9 + s]` in
+`for s in range(floor(save.TowerSlots))` reads slots **9 through 9 + n**. This is
+the bulk and the point of the task.
+
+**78 indexed by another read → name the index, not a span.** The slot depends on
+a value that is not known statically, so the honest rendering says *which read
+selects it*: `save.ChestOrder[chosen by cache.DNSM.AnvilPAqd2]`, or whatever
+reads best. A span here would be a lie.
+
+**59 arithmetic or call.** `r++` inside an index is a loop counter carrying engine
+residue — `post-increment` is one of the categories `logic/residue.py` already
+counts and Task 11 left out of scope. **Check the overlap before writing
+anything**: some of these may resolve for free once the residue is gone, and
+duplicating that work here would be waste.
+
+**24 `str(var)` are not save slots.** `save.ItemDefinitionsGET[str(N)]` is a
+*keyed lookup into a shipped table*, not a numbered slot of the player's save.
+Treating them as slots is a category error, and Task 24's atlas must never be
+consulted for them. Render them as the keyed lookup they are, and say how many
+you found — the count is worth knowing on its own.
 
 ## What "resolved" means
 
@@ -58,9 +80,10 @@ is more use than `s`, even without a number.
   the wrong range.
 - **Do not widen a span to make it look tidy.** `9..12` and `9..40` are different
   claims about what a rule reads.
-- The nested and "other" shapes are 699 of the 943. **Look at a sample before
-  deciding anything about them**, and say what you found — the classification
-  above came from a regular expression and deserves checking.
+- **The table above came from a regular expression over the rendered rules.** It
+  is good enough to scope by and not good enough to build on. Re-derive the
+  classification from the parse tree, and say where it disagrees — an earlier
+  version of this same count was wrong by 404 sites.
 
 ## Where it lands
 
@@ -76,11 +99,13 @@ shape genuinely changes, in which case it is `format: true` and a bump
 ## Verification
 
 - `save.TowerInfo[9 + s]` renders as a span, with its bound named.
-- The counts reconcile: computed reads, resolved, unresolved, and unresolved by
-  shape.
+- The counts reconcile against **539**, and the four groups are reported
+  separately: resolved to a span, named by their indexing read, left to the
+  residue work, and reclassified as keyed lookups.
+- The 263 proposal-named literals are untouched — they were never computed.
 - A span is never wider than the loop proves.
-- A sample of the nested and "other" shapes is examined and reported on, not
-  waved at.
+- Every one of the four groups renders differently and correctly — no group is
+  left as it is today, and none is given another group's treatment.
 - Tests, ruff, mypy clean.
 
 ## If you need more
