@@ -43,6 +43,16 @@ release that made the move says so in its own entry.
 
 ---
 
+## 4.29.3 — 2026-08-28
+
+- The 30 tests reading the real, installed corpus no longer hard-code `"1.19"`.
+  A session-scoped fixture, `tests/conftest.py:newest_capture_label`, asks the
+  archive for its most recent capture's label instead, so a future capture
+  loss or relabel costs test data, not thirty broken tests.
+- Every pinned number was re-measured against `1.20a` rather than adjusted:
+  all of it held (World 6's row counts and field values are unchanged from
+  1.19), so no assertion changed and none was weakened.
+
 ## 4.29.2 — 2026-08-28
 
 - Task 26 Part B now covers `update` refreshing the committed
