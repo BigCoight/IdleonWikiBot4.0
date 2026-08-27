@@ -42,6 +42,29 @@ containers**: `OptionsListAccount` (110), `Holes` (16), `Divinity` (5),
 **Roughly 53 names across 23 keys.** `Breeding` is among them, which the
 maintainer asked about and was told had nothing.
 
+### Why it stopped at five, so this round does not repeat it
+
+**Not a technical limit.** Measured against the game's own serialiser table,
+**22 of the 28 keys map cleanly to an engine attribute**; only `achievements`,
+`prayers`, `stamps`, `players`, `bribes` and `statues` do not. So 17 keys that
+resolve perfectly were never reached.
+
+The cause was Task 24's brief, which framed that project as *"corroboration,
+never a source"* and spent two paragraphs on it before one line saying harvest
+the atlas. Task 24's analysis ran over containers with many **writes** --
+`OptionsListAccount` alone has 471 written indices -- and the 17 missing keys
+have few or none, so they never came up. The worker followed the emphasis it was
+given.
+
+**This round sweeps the reference exhaustively**, key by key, and does not stop
+at the containers the write inference happens to be looking at. The two routes
+are independent, which is the whole reason agreement between them means
+anything.
+
+For the six unmapped keys, say what they are before assuming they are missing:
+they are lowercase where the mapped ones are not, which suggests a different
+serialisation, not an absent one.
+
 Transcribe the rest **by hand**, as Task 24 did and for its stated reason:
 reading it rather than parsing it is what caught `OptLacc[230]` being read two
 incompatible ways in one of their files. Cite file and line for each, keep
