@@ -379,3 +379,37 @@ in this directory, so they never collide and never need renumbering.
      name it does not read is refused, because a wrong section is exactly the
      confident wrong answer the guard existed to prevent. Left `None` by the
      repositories reading one section, where there is nothing to disambiguate.
+
+159. **A ragged index may be named by its contents, and the atlas says so.**
+     Task 09, 2026-08-27. `evidence = "content"` in
+     `overrides/section_indexes.toml`.
+
+     Five indices were read by a repository and by no logic rule at all:
+     `Research[30]` and `[36]`, `Spelunky[6]`, `[7]` and `[14]`. `rule` evidence
+     was never going to arrive for them -- `_rules.json` does not mention any of
+     the five -- so the choice was to name them from what they hold or to leave
+     two repositories unported forever.
+
+     `Spelunky[6]` is fifteen place names beside fifteen ascending numbers and
+     fifteen unlock sentences, read where the game lists tunnels. That is not
+     the coincidence decision 24 refuses: a size match says two tables are the
+     same length, and this says a list *is* a list of places. Every such entry
+     carries a `note` saying what the contents are, so the reasoning is on the
+     row rather than in a commit message.
+
+     Weaker than `rule` and recorded as such. If the game's logic ever reads one
+     of these, the stronger evidence replaces the weaker.
+
+160. **An aggregator carries references, not copies.** Task 09, 2026-08-27,
+     settling for `UsesRepo` and `SourceRepo` what decision 56 left open.
+
+     3.0's `UsesRepo` stored a rendered display name beside every reference --
+     `"Boxing Gloves Recipe"`, `"Copper Ore Detailed Recipe"` -- so a name lived
+     in the recipe repository and again in every use of it. Two copies of a name
+     drift, and the second one is the one nobody updates.
+
+     So a use says which repository and which row, and a source says which kind
+     and which reference. The reader already has the repositories; what it does
+     not have, and cannot compute, is the join. The exception is where the
+     source's name exists nowhere else -- an event box, a contest prize -- and
+     those carry it because there is nothing to look up.
