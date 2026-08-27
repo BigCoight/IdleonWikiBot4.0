@@ -22,6 +22,7 @@ substitution has to reason about all three. An identifier node is one thing.
 
 from __future__ import annotations
 
+import re
 from dataclasses import dataclass, field
 
 from tree_sitter import Node
@@ -75,6 +76,101 @@ def assigned_names(body: Node) -> set[str]:
                 if child.type == "identifier":
                     found.add(_name(child))
     return found
+
+
+@dataclass(frozen=True)
+class Shown:
+    """Which of a rule's declared inputs the rule actually reads."""
+
+    #: The ones to print, in the signature's order.
+    kept: tuple[str, ...] = ()
+    #: Of those, the ones the rule goes on to reuse for something else.
+    reused: tuple[str, ...] = ()
+
+
+def shown_inputs(params: tuple[str, ...], body: Node, formula: str) -> Shown:
+    """What a rule's `inputs:` header should say.
+
+    A rule's parameters are the *enclosing dispatch function's* signature
+    (decision 59), so every branch of `_customBlock_Breeding(e, t, i, s)`
+    inherits all of them whether it touches them or not. Measured on 1.20a, of
+    1,947 declared inputs:
+
+    | | |
+    | --- | ---: |
+    | never appear in their rule at all | **1,303** |
+    | read and never written -- a genuine input | 561 |
+    | written before ever being read -- the compiler recycling the slot | 50 |
+    | read as the input, then reused | 33 |
+
+    Decision 59 added this header to explain the free variables in a body. A
+    name that never appears in the body explains nothing, and a name the rule
+    writes before reading was never the caller's argument -- in
+    `Breeding.ShinyBonusS`, `t` is `for t in range(4)` and the real input is
+    `i`. Both are dropped, and a rule left with none prints no header at all,
+    which is 493 of the 975.
+
+    A name that *is* read as the input and then reused is kept and flagged: in
+    `DungeonCalc.RNGdropID` the whole top of the rule branches on `t` before
+    `t = 0` turns it into a counter, so dropping it would say the rule takes
+    nothing while it dispatches five ways on its argument.
+    """
+    written = assigned_names(body)
+    kept, reused = [], []
+    for param in params:
+        if not re.search(rf"(?<![\w.]){re.escape(param)}(?![\w])", formula):
+            continue
+        if param not in written:
+            kept.append(param)
+        elif _read_before_written(body, param):
+            kept.append(param)
+            reused.append(param)
+    return Shown(tuple(kept), tuple(reused))
+
+
+def _read_before_written(body: Node, name: str) -> bool:
+    """Whether the rule reads ``name`` before it first writes to it.
+
+    Source order decides it, which is why this is done on the tree: a letter
+    read first carried the caller's argument for that stretch, and one written
+    first never did.
+    """
+    nodes, stack = [], [body]
+    while stack:
+        node = stack.pop()
+        nodes.append(node)
+        stack.extend(node.children)
+
+    writes: list[int] = []
+    targets: set[tuple[int, int]] = set()
+    for node in nodes:
+        for target in _written_targets(node):
+            if _name(target) == name:
+                writes.append(node.start_byte)
+                targets.add((target.start_byte, target.end_byte))
+    if not writes:
+        return False
+    for node in nodes:
+        if node.type != "identifier" or _name(node) != name:
+            continue
+        if (node.start_byte, node.end_byte) in targets:
+            continue
+        if node.start_byte < min(writes):
+            return True
+    return False
+
+
+def _written_targets(node: Node) -> list[Node]:
+    """Every identifier this node writes to."""
+    if node.type in ("assignment_expression", "augmented_assignment_expression"):
+        left = node.child_by_field_name("left")
+        return [left] if left is not None and left.type == "identifier" else []
+    if node.type == "variable_declarator":
+        name = node.child_by_field_name("name")
+        return [name] if name is not None and name.type == "identifier" else []
+    if node.type == "update_expression":
+        return [c for c in node.named_children if c.type == "identifier"]
+    return []
 
 
 def _name(node: Node) -> str:

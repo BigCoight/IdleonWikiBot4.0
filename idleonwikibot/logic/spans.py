@@ -56,7 +56,13 @@ _SAVE_READ = re.compile(r"\bsave\.(\w+)\[")
 #: What separates a loop header from the note after it. `#` occurs nowhere in
 #: the 1,070 rendered rules, so it cannot be mistaken for anything the game
 #: wrote, and it is what a Python-like pseudocode reader expects (decision 39).
-COMMENT = "    # "
+#:
+#: **One space, not four.** Decision 163 asserts that joining a wrapped line's
+#: pieces with a single space rebuilds it word for word, over every rule of the
+#: installed build -- which is what makes the wrapping a rewrapping rather than
+#: an edit. Any run of two or more spaces breaks that, wrapped or not. Four
+#: spaces read better and cost the invariant, so they went.
+COMMENT = " # "
 
 #: An index that is one variable, optionally offset by a literal and optionally
 #: wrapped in a rounding call. `floor(v)` is `v` for an integer counter, and the

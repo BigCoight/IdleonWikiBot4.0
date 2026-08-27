@@ -35,7 +35,15 @@ def rule_section(
     # wrapper declared; naming them here is what stops a reader hunting for where
     # `t` was set inside the body, where it never was.
     if item.params:
-        lines += ["**Inputs:** " + ", ".join(f"`{p}`" for p in item.params), ""]
+        lines += [
+            "**Inputs:** "
+            + ", ".join(
+                f"`{p}` (read, then reused as a counter)" if p in item.reused
+                else f"`{p}`"
+                for p in item.params
+            ),
+            "",
+        ]
 
     formula = item.formula.removeprefix("return ").strip()
     lines += ["```", *_fold(formula, wrap), "```", ""]
