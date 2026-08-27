@@ -562,3 +562,49 @@ for the same reason: a generated document cannot hold hand-corrected data, and a
 second file splits one subject in two. The 20 proposals in `docs/logic-inputs.md`
 are transcribed in as `proposed` with their evidence. `logic --with-proposals`
 shows them marked, inheriting Task 25's warning, which now names both kinds.
+
+---
+
+## Task 29's decisions, awaiting numbers
+
+Recorded under a heading rather than claimed as numbers, per the hazard note in
+`MASTER_STATE.md`. Task 29, 2026-08-28.
+
+**A span is a statement about the loop, and it goes on the loop's header.**
+Task 27 resolved a computed index to the span of slots a loop walks and attached
+it to the *read*:
+
+```
+for s in range(9):
+    if save.TowerInfo[9..17] > 50:
+```
+
+At one iteration that reads **one** slot. The line said it read nine -- more
+informative, and false, which is the trade this project does not make. The same
+rule already showed the honest shape two loops down, where `save.Meals[0][s]`
+needed no resolving and so was left alone.
+
+Measured on 1.20a: **every span the pass can derive sits inside a loop body** --
+24 sites on 18 lines across 10 rules, and **none outside**. A span is *derived*
+from a loop, so the read was the only place it could appear and the only place
+it was wrong. There was no correct outside-a-loop case to preserve; that was
+checked rather than assumed.
+
+So the read is left exactly as the compiler wrote it and the span is noted once,
+after the header:
+
+```
+for s in range(9):    # walks save.TowerInfo[9..17]
+    if save.TowerInfo[9 + s] > 50:
+```
+
+`#` was chosen as the marker because it **occurs nowhere in the 1,070 rendered
+rules**, so it cannot be mistaken for anything the game wrote, and because
+decision 39 already targets Python-like pseudocode. Dropping the span instead
+was rejected: it was worth deriving, and the atlas will want it when a span's
+slots are named.
+
+**A span belongs to the loop whose variable proved it, not to the loop it sits
+in.** A read inside an inner loop that indexes on the outer loop's variable is
+noted on the outer header. Two reads of the same slots are one fact about the
+loop and are noted once: 24 sites become **11 notes across 10 rules**.
