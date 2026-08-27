@@ -1,0 +1,38 @@
+"""The lab jewels."""
+
+from __future__ import annotations
+
+from idleonwikibot.models.common.component import component_for
+from idleonwikibot.models.world4.jewel import Jewel
+from idleonwikibot.repos.base import Repository
+
+#: Where the three item-then-quantity cost pairs start, and how many there are.
+FIRST_COST, COST_PAIRS = 5, 3
+
+
+class JewelRepo(Repository[Jewel]):
+    """`JewelDesc`, keyed by the jewel's name.
+
+    A cost pair whose item is the game's blank is left out rather than carried
+    as a component of nothing: a jewel costing two things should not export a
+    third empty one.
+    """
+
+    sections = ("JewelDesc",)
+    category = "Worlds/4"
+
+    def build(self) -> None:
+        for index, row in enumerate(self.section()):
+            costs = []
+            for pair in range(COST_PAIRS):
+                at = FIRST_COST + pair * 2
+                item, quantity = str(row[at]), row[at + 1]
+                if item.lower() in {"blank", "_", ""}:
+                    continue
+                costs.append(component_for(item, quantity))
+            try:
+                jewel = Jewel.from_row(row, requirements=costs)
+            except ValueError as error:
+                self.version.problem(f"JewelDesc row {index}: {error}")
+                continue
+            self.add(str(jewel.name), jewel)

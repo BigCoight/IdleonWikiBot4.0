@@ -120,7 +120,12 @@ class Model(BaseModel):
         """
         super().__pydantic_init_subclass__(**kwargs)
         cls._check_meta()
-        harvested: dict[str, int] = {}
+        # Start from whatever the parent already harvested. The scan below pops
+        # `column` out of each field's schema extra, and `model_fields` are
+        # shared with the parent -- so by the time a subclass is built the
+        # parent's fields no longer carry their column and a subclass would come
+        # out knowing only the columns it declared itself.
+        harvested: dict[str, int] = dict(cls.columns)
         for name, field in cls.model_fields.items():
             extra = field.json_schema_extra
             if isinstance(extra, dict) and COLUMN_KEY in extra:
