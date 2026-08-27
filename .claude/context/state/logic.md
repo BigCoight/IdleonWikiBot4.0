@@ -647,3 +647,34 @@ time every iteration. It now reads
 
 `logic-diff` over the same bundle, before the task and after: 0 added, 0
 removed, 0 functions moved, and no edit with a number on either side.
+
+## The `inputs:` header, measured 2026-08-28 on 1.20a
+
+Raised by the maintainer reading `Breeding.ShinyBonusS`, where `t` was listed as
+an input and used as `for t in range(4)`.
+
+| of 1,947 declared inputs across 975 rules | |
+| --- | ---: |
+| never appear in their rule at all | **1,303 (67%)** |
+| read and never written -- a genuine input | 561 |
+| written before ever being read -- the parameter slot recycled | 50 |
+| read as the input, then reused | 33 |
+
+Of the reuse, **41 letters are visibly written** in the rendered text and **15
+are visibly both**; the peephole folds the other 27 away, so a reader never
+meets them.
+
+The header now lists **594**, and **493 of the 975 rules print no `inputs:`
+line**. `Deciphered.reused` carries the flag for the two renderers and is not
+written to `_rules.json`.
+
+### The suite was annotating today's bundle with last version's tables
+
+`tests/conftest.py:real_decipherer` was pinned to `Decipherer("1.19")` while the
+bundle it reads is always the installed build. Task 31 moved thirty tests onto
+the archive's newest capture and missed this one. It surfaced as **17 tests
+skipping with "game bundle not available"** once `generated/sections/1.19` was
+destroyed -- a message untrue in both halves.
+
+Measured before repointing: **all 17 pass against `1.20a` and none asserts a
+1.19 value.** 1,681 passed / 17 skipped becomes **1,698 passed / 0 skipped**.
