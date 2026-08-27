@@ -112,14 +112,25 @@ class TestExport:
 
 
 class TestRegistry:
-    def test_every_registered_repository_builds(self) -> None:
-        """A repository in the registry that cannot build is a broken export."""
+    @pytest.mark.parametrize("label", ["1.19", "1.20a"])
+    def test_every_registered_repository_builds(self, label: str) -> None:
+        """A repository in the registry that cannot build is a broken export.
+
+        Run against both captures, and skipping the tables a capture has not
+        got. That is not a loosening: a table added to the game after a build
+        was taken is genuinely absent from it -- `ArmoryUpg` and `OrbletMarket`
+        are World 7 and 1.19 predates them -- and the export skips such a
+        repository for the same reason. Checking 1.20a as well keeps the
+        guarantee whole where every table does exist.
+        """
         from idleonwikibot.repos.registry import all_repositories
 
-        version = Version("1.19")
+        version = Version(label)
         for repo_class in all_repositories():
+            if not repo_class(version).sections_present():
+                continue
             repo = repo_class.load(version)
-            assert len(repo) > 0, f"{repo_class.__name__} built empty"
+            assert len(repo) > 0, f"{repo_class.__name__} built empty on {label}"
 
     def test_lookup_by_name_is_case_insensitive(self) -> None:
         from idleonwikibot.repos.registry import by_name

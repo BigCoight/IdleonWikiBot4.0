@@ -111,9 +111,9 @@ the number of values in that entry.
 
 ## 3. What do these columns hold?
 
-**133** columns across **39** tables are read without anything naming them, so whatever reads them has to call them by their position. Every other column of these tables is understood; these are the leftovers. Sampled values are the first few rows, exactly as the table holds them.
+**169** columns across **47** tables are read without anything naming them, so whatever reads them has to call them by their position. Every other column of these tables is understood; these are the leftovers. Sampled values are the first few rows, exactly as the table holds them.
 
-(139 readers, 133 distinct columns -- some of these tables are read in more than one place, and the same column is not a different question for each.)
+(175 readers, 169 distinct columns -- some of these tables are read in more than one place, and the same column is not a different question for each.)
 
 ### `AlchemyDescription` -- 244 rows
 
@@ -132,6 +132,14 @@ First row: 0=`+{_Base_Damage`  1=`1`  2=`0`  3=`add`  4=`_`  5=`+{_Dmg`  6=`-1`
 ### `ArcaneUpg` -- 63 rows, 10 values each
 
 First row: 0=`Arcanist_Damage_製_(Tap_for_more…`  1=`8`  2=`1.08`  3=`0`  4=`999999`  5=`1`  6=`0`  7=`0`  8=`0`  9=`+{_Base_Damage_in_Arcanist_Form`
+
+- column 3 -- `0`, `0`, `0`, `0`, `0`, `0`
+- column 7 -- `0`, `0`, `0`, `0`, `0`, `0`
+- column 8 -- `0`, `0`, `0`, `0`, `0`, `0`
+
+### `ArmoryUpg` -- 83 rows, 10 values each
+
+First row: 0=`Resource_Grades_製`  1=`1`  2=`1.00`  3=`0`  4=`1`  5=`1`  6=`0`  7=`0`  8=`0`  9=`Whenever_an_'Empty'_resource_ge…`
 
 - column 3 -- `0`, `0`, `0`, `0`, `0`, `0`
 - column 7 -- `0`, `0`, `0`, `0`, `0`, `0`
@@ -157,6 +165,16 @@ First row: 0=`mushG`  1=`A0`  2=`5`  3=`+{_Base_HP`  4=`12`
 
 - column 2 -- `5`, `10`, `6`, `7`, `8`, `9`
 - column 4 -- `12`, `3`, `10`, `7`, `2`, `1`
+
+### `ClassFamilyBonuses` -- 42 rows, 7 values each
+
+First row: 0=`NO_FAMILY_BONUS`  1=`_`  2=`_`  3=`txt`  4=`_`  5=`_`  6=`txt`
+
+- column 1 -- `_`, `0`, `1`, `6`, `5`, `1`
+- column 2 -- `_`, `0`, `5`, `100`, `250`, `0`
+- column 4 -- `_`, `_`, `_`, `_`, `_`, `_`
+- column 5 -- `_`, `_`, `_`, `_`, `_`, `_`
+- column 6 -- `txt`, `txt`, `txt`, `txt`, `txt`, `txt`
 
 ### `ColosseumInfo` -- 6 rows, 15 values each
 
@@ -290,6 +308,42 @@ First row: 0=`Quest90`  1=`2_HOUR_LANTERN`  2=`Gives_you_a_Lantern_usable_item�
 
 - column 4 -- `0`, `1`, `2`, `3`, `4`, `5`
 
+### `MarketExoticInfo` -- 80 rows, 6 values each
+
+First row: 0=`SPROUTLUCK_I`  1=`}x_crop_evolution_chance`  2=`3`  3=`500`  4=`1`  5=`2`
+
+- column 2 -- `3`, `5`, `6`, `7`, `9`, `11`
+- column 3 -- `500`, `600`, `700`, `800`, `6`, `12`
+- column 4 -- `1`, `1`, `1`, `1`, `1`, `1`
+- column 5 -- `2`, `2`, `2`, `2`, `2`, `2`
+
+### `MineheadUPG` -- 30 rows, 6 values each
+
+First row: 0=`Base_Damage_I`  1=`9999`  2=`1.10`  3=`1`  4=`0`  5=`Boosts_your_base_damage_in_the_…`
+
+- column 4 -- `0`, `0`, `0`, `0`, `0`, `0`
+
+### `Occurrences` -- 80 rows, 8 values each
+
+First row: 0=`Bored_Tree`  1=`1`  2=`14`  3=`553`  4=`484`  5=`1`  6=`1`  7=`Found_in_World_1,_where_boredom…`
+
+- column 1 -- `1`, `3`, `5`, `6`, `8`, `10`
+- column 2 -- `14`, `300`, `51`, `24`, `301`, `27`
+- column 3 -- `553`, `1462`, `658`, `1173`, `993`, `551`
+- column 4 -- `484`, `795`, `342`, `355`, `708`, `337`
+- column 5 -- `1`, `2`, `3`, `4`, `5`, `6`
+- column 6 -- `1`, `30`, `50`, `60`, `70`, `75`
+
+### `OrbletMarket` -- 10 rows, 7 values each
+
+First row: 0=`EMULSION`  1=`2`  2=`50`  3=`5`  4=`1`  5=`1`  6=`{%_chance_to_get_1M_statues_wor…`
+
+- column 1 -- `2`, `3`, `5`, `10`, `25`, `20`
+- column 2 -- `50`, `1.08`, `1.120`, `1.250`, `1.250`, `1.125`
+- column 3 -- `5`, `200`, `100`, `50`, `50`, `100`
+- column 4 -- `1`, `5`, `1`, `1`, `4`, `1`
+- column 5 -- `1`, `1`, `1`, `4`, `1`, `1`
+
 ### `Owlz` -- 29 rows, 7 values each
 
 First row: 0=`Feather|Generation`  1=`5`  2=`1.1`  3=`100`  4=`{/sec`  5=`Generates_}_feather_per_second`  6=`0`
@@ -380,6 +434,15 @@ First row: 0=`Sushi_Slot`  1=`50`  2=`3.50`  3=`1`  4=`0`  5=`Adds_a_new_slot_fo
 
 - column 4 -- `0`, `0`, `0`, `0`, `0`, `0`
 
+### `TDtraits` -- 9 rows, 6 values each
+
+First row: 0=`+{%_chance_to_multi_hit`  1=`25`  2=`3`  3=`Hits_push_back_Non_Gigao_enemie…`  4=`5`  5=`5`
+
+- column 1 -- `25`, `15`, `50`, `15`, `200`, `25`
+- column 2 -- `3`, `4`, `4`, `4`, `4`, `0`
+- column 4 -- `5`, `25`, `2`, `2`, `20`, `15`
+- column 5 -- `5`, `5`, `5`, `5`, `1`, `9`
+
 ### `TaskDescriptions` -- 116 rows
 
 First row: 0=`Faceless_Deathmachine`  1=`Defeat_a_total_of_{_monsters._T…`  2=`broken_homes|more_widows|sad_ch…`  3=`5`  4=`1|0|Was_it_worth_it?_All_that_b…`  5=`2000`  6=`10000`  7=`20000`  8=`100000`  9=`500000`  10=`2000000`  11=`6000000`  12=`12000000`  13=`25000000`  14=`50000000`
@@ -436,6 +499,19 @@ First row: 0=`Bigger_Damage`  1=`8`  2=`1.025`  3=`0`  4=`500`  5=`1`  6=`0`  7=
 First row: 0=`Galaxy_UI`  1=`50`  2=`UImain_a`  3=`filler`  4=`0`
 
 - column 4 -- `0`, `0`, `0`, `0`, `0`, `0`
+
+### `WorshipBASEinfos` -- 8 rows, 9 values each
+
+First row: 0=`3`  1=`130`  2=`goblinG`  3=`0`  4=`170`  5=`570`  6=`25`  7=`60`  8=`1`
+
+- column 0 -- `3`, `5`, `9`, `15`, `30`, `55`
+- column 1 -- `130`, `70`, `40`, `190`, `300`, `45`
+- column 3 -- `0`, `21`, `38`, `56`, `74`, `91`
+- column 4 -- `170`, `42`, `655`, `42`, `2`, `158`
+- column 5 -- `570`, `357`, `200`, `357`, `493`, `362`
+- column 6 -- `25`, `40`, `60`, `90`, `120`, `250`
+- column 7 -- `60`, `250`, `1000`, `3000`, `8000`, `20000`
+- column 8 -- `1`, `10`, `30`, `40`, `50`, `60`
 
 ### `ZenithMarket` -- 11 rows, 7 values each
 
