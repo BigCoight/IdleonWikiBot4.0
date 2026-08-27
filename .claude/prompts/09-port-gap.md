@@ -6,7 +6,7 @@
 | **Brief** | [`.claude/tasks/09-port-gap.md`](../tasks/09-port-gap.md) |
 | **Model** | **Opus** |
 | **Effort** | **L** (S under an hour, M a session, L more than one session) |
-| **Status** | **Ready. Absorbs Task 10.** Two open loops, neither of which finishes: porting at 75/160, naming at 36/305. Run a round, report where the counters landed. |
+| **Status** | **Ready, queueable.** Three counters, none of which finishes: porting **130/159**, asset families **36/305**, save-key atlas **5 of 28 transcribed**. Report where they land. |
 
 **Why this model.** The triage is the hard part and it is a judgement task, not a typing one. Deciding whether `EnemyRepo` became `MonsterRepo` means checking sections and fields, and a wrong call records a missing repository as done — the worst outcome available here, and one that hides itself. **This was not hypothetical: the brief itself proposed two renames, and both were wrong.** The same pressure applies to every port — a column mapping that is guessed rather than proven produces data that looks right. This is 'never emit a plausible-looking value' applied to two thirds of the data layer, and it is the task where a cheaper model would most plausibly produce 102 confident wrong answers.
 
@@ -36,6 +36,7 @@ BRIEF: .claude/tasks/09-port-gap.md
    - .claude/context/state/overview.md
    - .claude/context/state/port.md
    - .claude/context/state/assets.md
+   - .claude/context/decisions/identification.md
    - .claude/context/state/structural.md
    - That list is complete. `decisions_log.md` and `current_state.md` are indexes.
    - Measure before you believe anything. Plausible assumptions about this game's

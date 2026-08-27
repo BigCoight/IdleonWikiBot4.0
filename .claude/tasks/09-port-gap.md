@@ -21,6 +21,49 @@ stops confirming. Report where the counters landed; do not report "done".
 Re-measure before you start. These move under you, and the percentage can fall
 while nothing is lost — 1.20a ships 375 more files than 1.19.
 
+## Third counter: the save-slot atlas, and a transcription that stopped early
+
+Task 24 built `overrides/save_indexes.toml` from the game's writes plus names
+transcribed from `idleon-efficiency`. It transcribed **135 names into 5
+containers**: `OptionsListAccount` (110), `Holes` (16), `Divinity` (5),
+`Spelunk` (3), `Rift` (2).
+
+**The reference names indices across 28 save keys.** Measured:
+
+| Left untranscribed | Named indices |
+| --- | ---: |
+| `achievements` | 13 |
+| `Bubba` | 6 |
+| `Ninja`, `Summon` | 4 each |
+| `DungUpg`, `FarmRank`, `CauldronP2W` | 3 each |
+| `prayers`, `Breeding`, `Territory`, `Meals`, `Gaming`, `FarmUpg`, `Sailing`, `stamps` | 2 each |
+| `players`, `bribes`, `Dream`, `TotemInfo`, `CookMaster`, `statues`, `Sushi`, `Refinery` | 1 each |
+
+**Roughly 53 names across 23 keys.** `Breeding` is among them, which the
+maintainer asked about and was told had nothing.
+
+Transcribe the rest **by hand**, as Task 24 did and for its stated reason:
+reading it rather than parsing it is what caught `OptLacc[230]` being read two
+incompatible ways in one of their files. Cite file and line for each, keep
+`verdict = "proposed"`, and report the agreement rate with our own write
+inference as Task 24 did.
+
+**The engine-name to save-key mapping is already built** — `capture` writes it
+from the game's own serialiser, and `Tower` is `TowerInfo`. Use it rather than
+guessing which container a save key belongs to.
+
+### What this will not reach
+
+`save.TowerInfo[9..17]`, which prompted this: `TowerInfo` has **one** indexed
+write in the whole bundle, at index 66, so the write inference cannot see slots
+9-17 — and the reference does not name `Tower` indices either. Those nine slots
+are unidentified by every source available, and the developer has no
+documentation.
+
+**Say so in the report rather than leaving them silently blank.** A slot no
+method can reach is a different fact from a slot nobody has got to yet, and only
+one of them is worth anybody's time.
+
 ## Porting — the next batch is the NPC group
 
 Decision 58 named the order and it has held through three batches (triage, items,
