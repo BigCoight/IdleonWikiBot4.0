@@ -814,3 +814,87 @@ Decision numbers are global across this directory.
      and the game does loop that same stretch while the monster is standing
      still. A file under a name that is not what it holds is worse than a file
      that is not there.
+
+## Task 24's decisions, awaiting numbers
+
+Recorded under a heading rather than claimed as numbers, per the hazard note in
+`MASTER_STATE.md`. Task 24, 2026-08-27, reopening decision 76 on 76b's grounds.
+
+**The save-key table is extracted, not inferred.** The maintainer's answer, and
+the finding behind the question: the game ships the mapping itself. Its
+serialiser calls `addSaveEntryList("OptLacc", getGameAttribute("OptionsListAccount"))`,
+and **199 such calls yield 175 entries across 174 keys** -- 118 literal, 57
+per-character prefixes. So `OptLacc` *is* `OptionsListAccount` because the game
+says so, not because another project's parser implies it.
+
+It is written as a section, `_savekeys.json`, beside `_assets`, `_resources` and
+`_scenes`. The reason is versioning: a key added or renamed in a patch has to
+show up in the patch report like everything else, and that only works if each
+capture keeps its own copy. Deriving it on demand would read whatever Steam last
+overwrote.
+
+This displaces the brief's route. It expected the mapping to be worked out from
+`idleon-efficiency`, which reads 156 `data.get` keys -- but **only 69 of those
+are real save keys**; the other 87 are that project's own domain-model names.
+Working the mapping out from their side would have inherited that confusion.
+
+**The atlas was harvested by hand, and no TypeScript parser was added.** The
+maintainer's answer. Measured first: **759 of `idleon-efficiency`'s 774 `.ts` and
+`.tsx` files fail to parse under our JavaScript grammar**, so the existing parser
+cannot read it, and a regular expression over their source is the failure the
+coding style bans wearing a different language. The remaining routes were a new
+dependency or a person; the maintainer chose the person.
+
+**135 entries transcribed**, across `OptionsListAccount` (109), `Holes` (16),
+`Divinity` (5), `Spelunk` (3) and `Rift` (2). Every one cites the file and line
+it came from. Reading them by hand is also what caught what a harvester would
+have swallowed: `OptLacc[230]` is read as a podium count *and* as a boolean
+unlock in the same file, so it was left out rather than bound to either.
+
+**A slot's name lives in `overrides/save_indexes.toml` with a verdict, and only
+`confirmed` binds.** This is a deliberate reading of the brief's "nothing reaches
+`overrides/` unconfirmed": nothing *binds* unconfirmed. The alternatives were
+worse -- a generated document cannot hold hand-transcribed data without being
+overwritten, and a second file would split one subject in two. A `proposed` entry
+is read by the report and refused by the annotator, and confirming one is a
+one-word edit. `tests/test_save_slots.py` asserts the confirmed set is empty, so
+a later bulk promotion has to change a test on purpose.
+
+**The logic prints confirmed save-slot names, and this task built that half.**
+The maintainer's answer, against the brief's proposal-only shape. `Annotator
+.annotate_save_indexes` is the mirror of `annotate_indexes`, which deliberately
+skips `save.` reads: that one refuses because a shipped table of the same name
+would mislabel a slot (decision 76), this one has names that came from the
+writes and no table involved.
+
+**No formula changed in this commit**, because nothing is confirmed yet. The
+logic-diff baseline moves on the first confirmation, not on this merge, which is
+the property that let both answers hold at once.
+
+**The whole round is reported, not twenty of it.** The maintainer's answer,
+against decision 75's cap. **595 proposals** grouped by evidence kind rather than
+listed flat, so the 167 with the strongest evidence are not buried under the 118
+that only know which function wrote them.
+
+**Counter-shape outranks a value-write.** Not asked; measured while checking the
+brief's two named slots. `OptionsList[1]` is incremented in `_event_Attacks` and
+*also* assigned `OptionsListAccount[0] - 1`, and ranking value-writes first named
+it "OptionsListAccount" -- the place a starting number came from. A slot the game
+steps up from its own contents is a running count and stays one.
+
+**A slot written only with a literal is counted, never proposed.** 368 of the 949,
+282 of them only ever 0 or 1. Their enclosing functions and neighbours would earn
+them a row apiece and the row would say nothing. Reporting the count is what makes
+"unnameable this way" a measurement instead of a shrug.
+
+**Scratch state is never offered as a name.** `x[211] = DNSM.something` says the
+value was computed and cached before being stored (decision 65). That is worth
+knowing and is not a name; five of the transcribed slots would otherwise have
+been proposed as "DNSM".
+
+**Where the two routes disagree, the report raises it and decides nothing.** 15 of
+the 135 transcriptions share no four-letter word with what the game writes there.
+The test is deliberately weak and most of what it raises is compatible -- the
+container a value came from is often the *system* a slot belongs to rather than
+the slot's own meaning, so "Highest snail level" sits in that list beside
+`GamingSprout` agreeing with it.

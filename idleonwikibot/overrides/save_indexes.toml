@@ -1,0 +1,1165 @@
+# What each numbered slot of a `save.<attribute>` holds.
+#
+# `save.OptionsListAccount[369]` is a number the shipped data cannot explain --
+# it is a slot in the player's cloud save, not a row of a table. Two routes
+# reach it, and an entry here says which one it came from.
+#
+#   [[entry]]
+#   container = "OptionsListAccount"   # the ENGINE's name, not the save key
+#   index = 369
+#   name = "Emperor kills"
+#   verdict = "proposed"               # proposed | confirmed
+#   source = "write"                   # write | idleon-efficiency | developer
+#   evidence = "written in `_customEvent_EmperorDed`; idleon-efficiency reads
+#               OptLacc[369] as emperor.emperorKills"
+#
+# ## Only `confirmed` binds
+#
+# A `proposed` entry is written down and read by the report; it never reaches the
+# deciphered logic. Confirming one is a one-word edit, and until somebody makes
+# it the formulas keep saying `save.OptionsListAccount[369]`, which admits it is
+# unidentified. Decision 22: a good-looking wrong name is worse than no name,
+# because the bare number does not pretend to be an answer.
+#
+# ## What evidence an entry needs
+#
+# - `source = "write"` -- the game itself puts something named into the slot, or
+#   the shape of the write says what kind of thing it is. Name the function and
+#   quote the write. A slot that is only ever assigned a constant cannot be named
+#   this way, however obvious the constant looks.
+# - `source = "idleon-efficiency"` -- transcribed from that project, which reads
+#   real cloud saves. Their author gave express permission and was a maintainer
+#   of WikiBot 3.0, so these are well-informed inferences by someone who has read
+#   this data professionally. They are still inferences, from the same bundle and
+#   with no documentation behind them, so they arrive `proposed` like everything
+#   else. Cite the file and line.
+# - `source = "developer"` -- the game's author said so. None yet: the maintainer
+#   established on 2026-08-27 that no documentation of the save indexes exists.
+#
+# Where a write-inference and a transcription agree, that is two independent
+# routes to one answer and the evidence says both. Where they disagree, that is
+# a finding: record it in the report, do not quietly prefer one.
+#
+# ## The container is the engine's name
+#
+# The save file spells these differently -- `OptLacc` is `OptionsListAccount`,
+# `OptL` is `OptionsList`. The mapping is extracted from the game's own
+# serialiser into `_savekeys.json`; entries here use the engine's name, because
+# that is what the deciphered logic prints.
+#
+# **A container never takes its slot names from a shipped section of the same
+# name.** `save.Research[12]` is the player's research levels, not row 12 of the
+# `Research` table -- that route put confident wrong labels on 13 of 14 slots and
+# is why decision 76 closed this subject the first time.
+#
+# Regenerate the report with:
+#
+#   python -m idleonwikibot.tools.save_slots
+#
+# Edit freely -- the generator only reads this file, it never writes to it.
+
+# ----------------------------------------------------------------------
+# OptionsListAccount -- save key `OptLacc`. The account-wide catch-all, and
+# by far the largest: 474 of the 949 written slots live here.
+# ----------------------------------------------------------------------
+
+[[entry]]
+container = "OptionsListAccount"
+index = 71
+name = "Dungeon XP"
+verdict = "proposed"
+source = "idleon-efficiency"
+evidence = "`dungeons.xp = optionList[71]`, data/domain/dungeons.tsx:270. The next line compares it against a rank requirement table."
+
+[[entry]]
+container = "OptionsListAccount"
+index = 72
+name = "Dungeon credits"
+verdict = "proposed"
+source = "idleon-efficiency"
+evidence = "`dungeons.credits = optionList[72]`, data/domain/dungeons.tsx:279."
+
+[[entry]]
+container = "OptionsListAccount"
+index = 73
+name = "Dungeon flurbos"
+verdict = "proposed"
+source = "idleon-efficiency"
+evidence = "`dungeons.flurbos = optionList[73]`, data/domain/dungeons.tsx:278."
+
+[[entry]]
+container = "OptionsListAccount"
+index = 74
+name = "Arcade balls"
+verdict = "proposed"
+source = "idleon-efficiency"
+evidence = "`arcade.balls = optionList[74]`, data/domain/world-2/arcade.tsx:176."
+
+[[entry]]
+container = "OptionsListAccount"
+index = 75
+name = "Arcade gold balls"
+verdict = "proposed"
+source = "idleon-efficiency"
+evidence = "`arcade.goldBalls = optionList[75]`, data/domain/world-2/arcade.tsx:177."
+
+[[entry]]
+container = "OptionsListAccount"
+index = 85
+name = "Territory fights won"
+verdict = "proposed"
+source = "idleon-efficiency"
+evidence = "`const territoryFightsWon = optionList[85]`, data/domain/world-4/breeding.tsx:542."
+
+[[entry]]
+container = "OptionsListAccount"
+index = 87
+name = "Time until next egg"
+verdict = "proposed"
+source = "idleon-efficiency"
+evidence = "`breeding.timeTillEgg = optionList[87]`, data/domain/world-4/breeding.tsx:499."
+
+[[entry]]
+container = "OptionsListAccount"
+index = 89
+name = "Pet arena wave"
+verdict = "proposed"
+source = "idleon-efficiency"
+evidence = "`breeding.arenaWave = optionList[89]`, data/domain/world-4/breeding.tsx:500."
+
+[[entry]]
+container = "OptionsListAccount"
+index = 96
+name = "Days since W3 miniboss kill"
+verdict = "proposed"
+source = "idleon-efficiency"
+evidence = "`setDaysSinceLastKill(optionList[96])` under `bossInternalName == \"mini3a\"`, data/domain/account.tsx:206. One of a run of four, 96/98/225/226 for worlds 3 to 6."
+
+[[entry]]
+container = "OptionsListAccount"
+index = 98
+name = "Days since W4 miniboss kill"
+verdict = "proposed"
+source = "idleon-efficiency"
+evidence = "`setDaysSinceLastKill(optionList[98])` under `mini4a`, data/domain/account.tsx:210."
+
+[[entry]]
+container = "OptionsListAccount"
+index = 134
+name = "Days since Hydrogen atom upgrade"
+verdict = "proposed"
+source = "idleon-efficiency"
+evidence = "`(collider.atoms[0] as HydrogenAtom).daysSinceUpgrade = optLacc[134]`, data/domain/world-3/construction/atomCollider.tsx:195."
+
+[[entry]]
+container = "OptionsListAccount"
+index = 138
+name = "Divine Knight orb kills"
+verdict = "proposed"
+source = "idleon-efficiency"
+evidence = "`const divineKnightOrbKills = optLacc[138]`, data/domain/world-3/construction/printer.tsx:170."
+
+[[entry]]
+container = "OptionsListAccount"
+index = 154
+name = "Gilded stamps owned"
+verdict = "proposed"
+source = "idleon-efficiency"
+evidence = "`const gildedStampCount = parseInt(optLacc[154])`, data/domain/world-1/stamps.tsx:314."
+
+[[entry]]
+container = "OptionsListAccount"
+index = 155
+name = "Cardified five-star cards"
+verdict = "proposed"
+source = "idleon-efficiency"
+evidence = "`(optLacc[155] ?? \"\").split(\",\")`, data/domain/cards.tsx:274. A comma-separated string, not a number."
+
+[[entry]]
+container = "OptionsListAccount"
+index = 172
+name = "Best W2 dummy DPS"
+verdict = "proposed"
+source = "idleon-efficiency"
+evidence = "Tome line 14, commented \"DPS record on Shimmer Island on dummy in W2\", data/domain/world-4/tome.tsx:658."
+
+[[entry]]
+container = "OptionsListAccount"
+index = 184
+name = "Fractal Island bonus progress"
+verdict = "proposed"
+source = "idleon-efficiency"
+evidence = "Compared against `FractIslandBonusesThresholds` at three tiers, data/domain/world-2/islandExpedition.tsx:34-36. The thresholds name the tiers; the slot is the progress they are read against."
+
+[[entry]]
+container = "OptionsListAccount"
+index = 192
+name = "Nuggets dug since best nugget"
+verdict = "proposed"
+source = "idleon-efficiency"
+evidence = "`(equinox.upgrades[7] as MetalDetector).nuggetsDugSinceBestNugget = optionList[192]`, data/domain/world-3/equinox.tsx:274."
+
+[[entry]]
+container = "OptionsListAccount"
+index = 193
+name = "Bosses killed for Food Lust"
+verdict = "proposed"
+source = "idleon-efficiency"
+evidence = "`(equinox.upgrades[9] as FoodLust).bossesKilled = optionList[193]`, data/domain/world-3/equinox.tsx:272."
+
+[[entry]]
+container = "OptionsListAccount"
+index = 198
+name = "Most money held in storage"
+verdict = "proposed"
+source = "idleon-efficiency"
+evidence = "Tome line 8, commented \"Most money held in Storage\", data/domain/world-4/tome.tsx:634."
+
+[[entry]]
+container = "OptionsListAccount"
+index = 199
+name = "Arcade jackpots hit"
+verdict = "proposed"
+source = "idleon-efficiency"
+evidence = "Tome line 25, commented \"Number of times Jackpot is hit in arcade\", data/domain/world-4/tome.tsx:705."
+
+[[entry]]
+container = "OptionsListAccount"
+index = 200
+name = "Highest drop multiplier"
+verdict = "proposed"
+source = "idleon-efficiency"
+evidence = "Tome line 18, commented \"Highest drop multi\", data/domain/world-4/tome.tsx:677."
+
+[[entry]]
+container = "OptionsListAccount"
+index = 201
+name = "Best spike trap round"
+verdict = "proposed"
+source = "idleon-efficiency"
+evidence = "Tome line 12, commented \"Best spike trap round reached\", data/domain/world-4/tome.tsx:650."
+
+[[entry]]
+container = "OptionsListAccount"
+index = 202
+name = "Lowest average kills per crystal"
+verdict = "proposed"
+source = "idleon-efficiency"
+evidence = "Tome line 16, commented \"Lowest average kill for crystal spawn\", read as `1 / value`, data/domain/world-4/tome.tsx:669."
+
+[[entry]]
+container = "OptionsListAccount"
+index = 203
+name = "Highest gravestone damage"
+verdict = "proposed"
+source = "idleon-efficiency"
+evidence = "Tome line 20, commented \"Highest damage dealt to gravestone (weekly battle in W2 town)\", data/domain/world-4/tome.tsx:685."
+
+[[entry]]
+container = "OptionsListAccount"
+index = 204
+name = "Best Killroy score, Warrior"
+verdict = "proposed"
+source = "idleon-efficiency"
+evidence = "Tome line 27, data/domain/world-4/tome.tsx:713. One of a run of three, 204/205/206 for the three classes."
+
+[[entry]]
+container = "OptionsListAccount"
+index = 205
+name = "Best Killroy score, Archer"
+verdict = "proposed"
+source = "idleon-efficiency"
+evidence = "Tome line 28, data/domain/world-4/tome.tsx:717."
+
+[[entry]]
+container = "OptionsListAccount"
+index = 206
+name = "Best Killroy score, Mage"
+verdict = "proposed"
+source = "idleon-efficiency"
+evidence = "Tome line 29, data/domain/world-4/tome.tsx:721."
+
+[[entry]]
+container = "OptionsListAccount"
+index = 207
+name = "Fastest Efaunt kill"
+verdict = "proposed"
+source = "idleon-efficiency"
+evidence = "Tome line 30, read as `1000 - value`, data/domain/world-4/tome.tsx:725. Stored as a countdown so that a bigger number is a better time."
+
+[[entry]]
+container = "OptionsListAccount"
+index = 208
+name = "Most spore caps held in storage"
+verdict = "proposed"
+source = "idleon-efficiency"
+evidence = "Tome line 9, data/domain/world-4/tome.tsx:638."
+
+[[entry]]
+container = "OptionsListAccount"
+index = 209
+name = "Best Goblin Gorefest wave"
+verdict = "proposed"
+source = "idleon-efficiency"
+evidence = "Tome line 36, commented \"Best non duplicate Goblin Gorefest wave (worship)\", data/domain/world-4/tome.tsx:749."
+
+[[entry]]
+container = "OptionsListAccount"
+index = 210
+name = "Highest snail level"
+verdict = "proposed"
+source = "idleon-efficiency"
+evidence = "`(box as ImmortalSnail).highestSnailLevel = Math.max(..., optionList[210])`, data/domain/world-5/gaming.tsx:250."
+
+[[entry]]
+container = "OptionsListAccount"
+index = 211
+name = "Largest Oak Log sample"
+verdict = "proposed"
+source = "idleon-efficiency"
+evidence = "Tome line 31, data/domain/world-4/tome.tsx:729. One of a run of five, 211-215, one per gathering skill."
+
+[[entry]]
+container = "OptionsListAccount"
+index = 212
+name = "Largest Copper Ore sample"
+verdict = "proposed"
+source = "idleon-efficiency"
+evidence = "Tome line 32, data/domain/world-4/tome.tsx:733."
+
+[[entry]]
+container = "OptionsListAccount"
+index = 213
+name = "Largest Spore Cap sample"
+verdict = "proposed"
+source = "idleon-efficiency"
+evidence = "Tome line 33, data/domain/world-4/tome.tsx:737."
+
+[[entry]]
+container = "OptionsListAccount"
+index = 214
+name = "Largest Goldfish sample"
+verdict = "proposed"
+source = "idleon-efficiency"
+evidence = "Tome line 34, data/domain/world-4/tome.tsx:741."
+
+[[entry]]
+container = "OptionsListAccount"
+index = 215
+name = "Largest Fly sample"
+verdict = "proposed"
+source = "idleon-efficiency"
+evidence = "Tome line 35, data/domain/world-4/tome.tsx:745."
+
+[[entry]]
+container = "OptionsListAccount"
+index = 217
+name = "Most Giants killed in a week"
+verdict = "proposed"
+source = "idleon-efficiency"
+evidence = "Tome line 54, data/domain/world-4/tome.tsx:821."
+
+[[entry]]
+container = "OptionsListAccount"
+index = 218
+name = "Fastest 200 Tremor Wurm kills"
+verdict = "proposed"
+source = "idleon-efficiency"
+evidence = "Tome line 56, read as `1000 - value`, data/domain/world-4/tome.tsx:831."
+
+[[entry]]
+container = "OptionsListAccount"
+index = 219
+name = "Highest crop OG, as a power of two"
+verdict = "proposed"
+source = "idleon-efficiency"
+evidence = "`Math.pow(2, optionListAccount[219])`, data/domain/world-4/tome.tsx:525. The slot holds the exponent, not the crop count."
+
+[[entry]]
+container = "OptionsListAccount"
+index = 220
+name = "Fastest Arena round 100"
+verdict = "proposed"
+source = "idleon-efficiency"
+evidence = "Tome line 47, read as `1000 - value`, data/domain/world-4/tome.tsx:793."
+
+[[entry]]
+container = "OptionsListAccount"
+index = 221
+name = "Largest Magic Bean trade"
+verdict = "proposed"
+source = "idleon-efficiency"
+evidence = "Tome line 78, data/domain/world-4/tome.tsx:919."
+
+[[entry]]
+container = "OptionsListAccount"
+index = 222
+name = "Most bonus balls from LBoFaF"
+verdict = "proposed"
+source = "idleon-efficiency"
+evidence = "Tome line 79, commented \"Most balls earned from LBoFaF (bonus balls from arcade)\", data/domain/world-4/tome.tsx:923."
+
+[[entry]]
+container = "OptionsListAccount"
+index = 224
+name = "Most greenstacks in storage"
+verdict = "proposed"
+source = "idleon-efficiency"
+evidence = "Tome line 44, data/domain/world-4/tome.tsx:781."
+
+[[entry]]
+container = "OptionsListAccount"
+index = 225
+name = "Days since W5 miniboss kill"
+verdict = "proposed"
+source = "idleon-efficiency"
+evidence = "`setDaysSinceLastKill(optionList[225])` under `mini5a`, data/domain/account.tsx:214."
+
+[[entry]]
+container = "OptionsListAccount"
+index = 226
+name = "Days since W6 miniboss kill"
+verdict = "proposed"
+source = "idleon-efficiency"
+evidence = "`setDaysSinceLastKill(optionList[226])` under `mini6a`, data/domain/account.tsx:218."
+
+[[entry]]
+container = "OptionsListAccount"
+index = 228
+name = "Killroy artifact-find podiums"
+verdict = "proposed"
+source = "idleon-efficiency"
+evidence = "`artifactFindChanceBonus = 1 + o[228]/(300 + o[228])`, data/domain/world-2/killroy.tsx:30. The slot is the count the diminishing-returns curve is fed, not the bonus itself."
+
+[[entry]]
+container = "OptionsListAccount"
+index = 229
+name = "Killroy farming-evolution podiums"
+verdict = "proposed"
+source = "idleon-efficiency"
+evidence = "`farmingNextEvoChanceBonus = 1 + 9 * (o[229]/(300 + o[229]))`, data/domain/world-2/killroy.tsx:31."
+
+[[entry]]
+container = "OptionsListAccount"
+index = 231
+name = "Current sneaking mastery"
+verdict = "proposed"
+source = "idleon-efficiency"
+evidence = "`sneakMastery.currentMastery = optionList[231]`, data/domain/world-4/rift.tsx:371."
+
+[[entry]]
+container = "OptionsListAccount"
+index = 242
+name = "Best Hoops score"
+verdict = "proposed"
+source = "idleon-efficiency"
+evidence = "`hoops.highestScore = optionList[242]`, data/domain/world-1/hoops.tsx:58."
+
+[[entry]]
+container = "OptionsListAccount"
+index = 253
+name = "Orion feathers owned"
+verdict = "proposed"
+source = "idleon-efficiency"
+evidence = "`orion.ownedFeather = optionList[253]`, data/domain/world-1/orion.tsx:68."
+
+[[entry]]
+container = "OptionsListAccount"
+index = 262
+name = "Orion megafeathers owned"
+verdict = "proposed"
+source = "idleon-efficiency"
+evidence = "`orion.ownedMegafeathers = optionList[262]`, data/domain/world-1/orion.tsx:69, and independently Tome line 85, commented \"Megafeathers from the Orion minigame\", data/domain/world-4/tome.tsx:947. Two places in that project agree."
+
+[[entry]]
+container = "OptionsListAccount"
+index = 263
+name = "Orion feathers produced, lifetime"
+verdict = "proposed"
+source = "idleon-efficiency"
+evidence = "`orion.totalProducedFeather = optionList[263]`, data/domain/world-1/orion.tsx:70."
+
+[[entry]]
+container = "OptionsListAccount"
+index = 264
+name = "Orion shiny feathers owned"
+verdict = "proposed"
+source = "idleon-efficiency"
+evidence = "`orion.ownedShinyFeather = optionList[264]`, data/domain/world-1/orion.tsx:71."
+
+[[entry]]
+container = "OptionsListAccount"
+index = 267
+name = "Poppy fishes owned"
+verdict = "proposed"
+source = "idleon-efficiency"
+evidence = "`poppy.ownedFishes = optionList[267]`, data/domain/world-2/poppy.tsx:106. The same slot is read as `bubba.someValue` at data/domain/world-3/bubba.tsx:153, which names nothing and does not contradict this."
+
+[[entry]]
+container = "OptionsListAccount"
+index = 279
+name = "Poppy megafish owned"
+verdict = "proposed"
+source = "idleon-efficiency"
+evidence = "`poppy.ownedMegafishes = optionList[279]`, data/domain/world-2/poppy.tsx:109, and independently Tome line 86, commented \"Megafish from the Poppy minigame\", data/domain/world-4/tome.tsx:951."
+
+[[entry]]
+container = "OptionsListAccount"
+index = 281
+name = "Poppy shiny fish 1"
+verdict = "proposed"
+source = "idleon-efficiency"
+evidence = "`poppy.shinyFishes[0] = optionList[281]`, data/domain/world-2/poppy.tsx:126. One of a run of six, 281-286."
+
+[[entry]]
+container = "OptionsListAccount"
+index = 282
+name = "Poppy shiny fish 2"
+verdict = "proposed"
+source = "idleon-efficiency"
+evidence = "`poppy.shinyFishes[1] = optionList[282]`, data/domain/world-2/poppy.tsx:127."
+
+[[entry]]
+container = "OptionsListAccount"
+index = 283
+name = "Poppy shiny fish 3"
+verdict = "proposed"
+source = "idleon-efficiency"
+evidence = "`poppy.shinyFishes[2] = optionList[283]`, data/domain/world-2/poppy.tsx:128."
+
+[[entry]]
+container = "OptionsListAccount"
+index = 284
+name = "Poppy shiny fish 4"
+verdict = "proposed"
+source = "idleon-efficiency"
+evidence = "`poppy.shinyFishes[3] = optionList[284]`, data/domain/world-2/poppy.tsx:129."
+
+[[entry]]
+container = "OptionsListAccount"
+index = 285
+name = "Poppy shiny fish 5"
+verdict = "proposed"
+source = "idleon-efficiency"
+evidence = "`poppy.shinyFishes[4] = optionList[285]`, data/domain/world-2/poppy.tsx:130."
+
+[[entry]]
+container = "OptionsListAccount"
+index = 286
+name = "Poppy shiny fish 6"
+verdict = "proposed"
+source = "idleon-efficiency"
+evidence = "`poppy.shinyFishes[5] = optionList[286]`, data/domain/world-2/poppy.tsx:131."
+
+[[entry]]
+container = "OptionsListAccount"
+index = 296
+name = "Poppy tartar fishes owned"
+verdict = "proposed"
+source = "idleon-efficiency"
+evidence = "`poppy.ownedTartarFishes = optionList[296]`, data/domain/world-2/poppy.tsx:107."
+
+[[entry]]
+container = "OptionsListAccount"
+index = 311
+name = "Event shop bonuses owned"
+verdict = "proposed"
+source = "idleon-efficiency"
+evidence = "`const eventShopBonusOwned = (optionList[311] as string)`, data/domain/eventShop.tsx:33. A string of letters, tested with `includes` rather than compared as a number."
+
+[[entry]]
+container = "OptionsListAccount"
+index = 324
+name = "Arcade cosmic balls"
+verdict = "proposed"
+source = "idleon-efficiency"
+evidence = "`arcade.cosmicBalls = optionList[324]`, data/domain/world-2/arcade.tsx:178."
+
+[[entry]]
+container = "OptionsListAccount"
+index = 330
+name = "Grimoire femur bones"
+verdict = "proposed"
+source = "idleon-efficiency"
+evidence = "`grimoire.resources[BoneType.Femur] = optionList[330]`, data/domain/grimoire.tsx:847. One of a run of four, 330-333, one per bone type."
+
+[[entry]]
+container = "OptionsListAccount"
+index = 331
+name = "Grimoire ribcage bones"
+verdict = "proposed"
+source = "idleon-efficiency"
+evidence = "`grimoire.resources[BoneType.Ribcage] = optionList[331]`, data/domain/grimoire.tsx:848."
+
+[[entry]]
+container = "OptionsListAccount"
+index = 332
+name = "Grimoire cranium bones"
+verdict = "proposed"
+source = "idleon-efficiency"
+evidence = "`grimoire.resources[BoneType.Cranium] = optionList[332]`, data/domain/grimoire.tsx:849."
+
+[[entry]]
+container = "OptionsListAccount"
+index = 333
+name = "Grimoire bovinae bones"
+verdict = "proposed"
+source = "idleon-efficiency"
+evidence = "`grimoire.resources[BoneType.Bovinae] = optionList[333]`, data/domain/grimoire.tsx:850."
+
+[[entry]]
+container = "OptionsListAccount"
+index = 334
+name = "Grimoire KO target count"
+verdict = "proposed"
+source = "idleon-efficiency"
+evidence = "`grimoire.targetCounts[334] = optionList[334] // KO target count`, data/domain/grimoire.tsx:852."
+
+[[entry]]
+container = "OptionsListAccount"
+index = 335
+name = "Grimoire elimination target count"
+verdict = "proposed"
+source = "idleon-efficiency"
+evidence = "`grimoire.targetCounts[335] = optionList[335] // Elimination target count`, data/domain/grimoire.tsx:853."
+
+[[entry]]
+container = "OptionsListAccount"
+index = 336
+name = "Grimoire annihilation target count"
+verdict = "proposed"
+source = "idleon-efficiency"
+evidence = "`grimoire.targetCounts[336] = optionList[336] // Annihilation target count`, data/domain/grimoire.tsx:854."
+
+[[entry]]
+container = "OptionsListAccount"
+index = 353
+name = "Best Dawg Den round"
+verdict = "proposed"
+source = "idleon-efficiency"
+evidence = "`wisdomMonument.highestPureMemoryRound = Math.round(Math.min(12, optionListAccount[353]) + 1)`, data/domain/world-5/hole/hole.tsx:857; Tome line 91 calls the same value \"Best Dawg Den score\"."
+
+[[entry]]
+container = "OptionsListAccount"
+index = 356
+name = "Best Deathbringer damage, Wraith mode"
+verdict = "proposed"
+source = "idleon-efficiency"
+evidence = "Tome line 90, data/domain/world-4/tome.tsx:967."
+
+[[entry]]
+container = "OptionsListAccount"
+index = 357
+name = "Compass stardust"
+verdict = "proposed"
+source = "idleon-efficiency"
+evidence = "`compass.availableDust[DustType.Stardust] = optionList[357]`, data/domain/compass.tsx:614. One of a run of five, 357-361, one per dust type."
+
+[[entry]]
+container = "OptionsListAccount"
+index = 358
+name = "Compass moondust"
+verdict = "proposed"
+source = "idleon-efficiency"
+evidence = "`compass.availableDust[DustType.Moondust] = optionList[358]`, data/domain/compass.tsx:615."
+
+[[entry]]
+container = "OptionsListAccount"
+index = 359
+name = "Compass solardust"
+verdict = "proposed"
+source = "idleon-efficiency"
+evidence = "`compass.availableDust[DustType.Solardust] = optionList[359]`, data/domain/compass.tsx:616."
+
+[[entry]]
+container = "OptionsListAccount"
+index = 360
+name = "Compass cooldust"
+verdict = "proposed"
+source = "idleon-efficiency"
+evidence = "`compass.availableDust[DustType.Cooldust] = optionList[360]`, data/domain/compass.tsx:617."
+
+[[entry]]
+container = "OptionsListAccount"
+index = 361
+name = "Compass novadust"
+verdict = "proposed"
+source = "idleon-efficiency"
+evidence = "`compass.availableDust[DustType.Novadust] = optionList[361]`, data/domain/compass.tsx:618."
+
+[[entry]]
+container = "OptionsListAccount"
+index = 362
+name = "Compass dust collected, lifetime"
+verdict = "proposed"
+source = "idleon-efficiency"
+evidence = "`compass.totalDustsCollected = optionList[362]`, data/domain/compass.tsx:619."
+
+[[entry]]
+container = "OptionsListAccount"
+index = 369
+name = "Emperor kills"
+verdict = "proposed"
+source = "idleon-efficiency"
+evidence = "Two independent routes agree. The game writes this slot in `_customEvent_EmperorDed` and nowhere else that names it; idleon-efficiency reads it as `emperor.emperorKills` (data/domain/world-6/emperor.tsx:57) and as Tome line 95, commented \"Current w6 boss kills (reset when you reset the bonuses)\" (data/domain/world-4/tome.tsx:987)."
+
+[[entry]]
+container = "OptionsListAccount"
+index = 379
+name = "Unlocked equipment sets"
+verdict = "proposed"
+source = "idleon-efficiency"
+evidence = "`const unlockedSets = (optionList[379] ?? \"\").toString().split(',')`, data/domain/misc/equipmentSets.tsx:61."
+
+[[entry]]
+container = "OptionsListAccount"
+index = 380
+name = "Smithy unlocked"
+verdict = "proposed"
+source = "idleon-efficiency"
+evidence = "`const smithyUnlocked = optionList[380]`, data/domain/misc/equipmentSets.tsx:60."
+
+[[entry]]
+container = "OptionsListAccount"
+index = 382
+name = "Maximum emperor attempts"
+verdict = "proposed"
+source = "idleon-efficiency"
+evidence = "`emperor.maxEmperorAttempts = optionList[382]`, data/domain/world-6/emperor.tsx:60. No literal write reaches this slot, so the transcription is the only evidence there is."
+
+[[entry]]
+container = "OptionsListAccount"
+index = 384
+name = "Prismatic bubbles"
+verdict = "proposed"
+source = "idleon-efficiency"
+evidence = "`const prismaticBubbles = optionList[384] as string`, data/domain/world-2/alchemy/alchemy.tsx:768."
+
+[[entry]]
+container = "OptionsListAccount"
+index = 388
+name = "Purple tesseracts"
+verdict = "proposed"
+source = "idleon-efficiency"
+evidence = "`tesseract.resources[TesseractType.Purple] = optionList[388]`, data/domain/tesseract.tsx:647. One of a run of six, 388-393, one per tesseract colour."
+
+[[entry]]
+container = "OptionsListAccount"
+index = 389
+name = "Brown tesseracts"
+verdict = "proposed"
+source = "idleon-efficiency"
+evidence = "`tesseract.resources[TesseractType.Brown] = optionList[389]`, data/domain/tesseract.tsx:648."
+
+[[entry]]
+container = "OptionsListAccount"
+index = 390
+name = "Green tesseracts"
+verdict = "proposed"
+source = "idleon-efficiency"
+evidence = "`tesseract.resources[TesseractType.Green] = optionList[390]`, data/domain/tesseract.tsx:649."
+
+[[entry]]
+container = "OptionsListAccount"
+index = 391
+name = "Red tesseracts"
+verdict = "proposed"
+source = "idleon-efficiency"
+evidence = "`tesseract.resources[TesseractType.Red] = optionList[391]`, data/domain/tesseract.tsx:650."
+
+[[entry]]
+container = "OptionsListAccount"
+index = 392
+name = "Silver tesseracts"
+verdict = "proposed"
+source = "idleon-efficiency"
+evidence = "`tesseract.resources[TesseractType.Silver] = optionList[392]`, data/domain/tesseract.tsx:651."
+
+[[entry]]
+container = "OptionsListAccount"
+index = 393
+name = "Gold tesseracts"
+verdict = "proposed"
+source = "idleon-efficiency"
+evidence = "`tesseract.resources[TesseractType.Gold] = optionList[393]`, data/domain/tesseract.tsx:652."
+
+[[entry]]
+container = "OptionsListAccount"
+index = 395
+name = "Prisma bubbles found"
+verdict = "proposed"
+source = "idleon-efficiency"
+evidence = "`tesseract.prismaBubblesFound = optionList[395]`, data/domain/tesseract.tsx:681."
+
+[[entry]]
+container = "OptionsListAccount"
+index = 418
+name = "Hoops points owned"
+verdict = "proposed"
+source = "idleon-efficiency"
+evidence = "`hoops.pointsOwned = optionList[418]`, data/domain/world-1/hoops.tsx:59."
+
+[[entry]]
+container = "OptionsListAccount"
+index = 423
+name = "Hoops cooldown, seconds"
+verdict = "proposed"
+source = "idleon-efficiency"
+evidence = "`hoops.timeUntilCanPlay = optionList[423] // timer until can play again (in seconds)`, data/domain/world-1/hoops.tsx:60."
+
+[[entry]]
+container = "OptionsListAccount"
+index = 434
+name = "Darts points owned"
+verdict = "proposed"
+source = "idleon-efficiency"
+evidence = "`darts.pointsOwned = optionList[434]`, data/domain/world-1/darts.tsx:61."
+
+[[entry]]
+container = "OptionsListAccount"
+index = 437
+name = "Vault cost reduction from darts"
+verdict = "proposed"
+source = "idleon-efficiency"
+evidence = "`const costReductionFromDarts = optionList[437]`, data/domain/upgradeVault.tsx:174."
+
+[[entry]]
+container = "OptionsListAccount"
+index = 441
+name = "Darts cooldown, seconds"
+verdict = "proposed"
+source = "idleon-efficiency"
+evidence = "`darts.timeUntilCanPlay = optionList[441] // timer until can play again (in seconds)`, data/domain/world-1/darts.tsx:62."
+
+[[entry]]
+container = "OptionsListAccount"
+index = 442
+name = "Best Darts score"
+verdict = "proposed"
+source = "idleon-efficiency"
+evidence = "`darts.highestScore = optionList[442]`, data/domain/world-1/darts.tsx:60."
+
+[[entry]]
+container = "OptionsListAccount"
+index = 443
+name = "Dev streams watched"
+verdict = "proposed"
+source = "idleon-efficiency"
+evidence = "Tome line 106, commented \"Lava Dev Streams watched\", data/domain/world-4/tome.tsx:1035."
+
+[[entry]]
+container = "OptionsListAccount"
+index = 445
+name = "Best Windwalker damage, Tempest mode"
+verdict = "proposed"
+source = "idleon-efficiency"
+evidence = "Tome line 100, data/domain/world-4/tome.tsx:1008."
+
+[[entry]]
+container = "OptionsListAccount"
+index = 446
+name = "Best Arcane Cultist damage, Arcanist mode"
+verdict = "proposed"
+source = "idleon-efficiency"
+evidence = "Tome line 101, data/domain/world-4/tome.tsx:1012."
+
+[[entry]]
+container = "OptionsListAccount"
+index = 454
+name = "Pearls owned"
+verdict = "proposed"
+source = "idleon-efficiency"
+evidence = "`clamWork.pearlsOwned = optionList[454]`, data/domain/world-7/clamworks.tsx:74."
+
+[[entry]]
+container = "OptionsListAccount"
+index = 464
+name = "Clamworks promotion level"
+verdict = "proposed"
+source = "idleon-efficiency"
+evidence = "`clamWork.promoLevel = optionList[464]`, data/domain/world-7/clamworks.tsx:72."
+
+[[entry]]
+container = "OptionsListAccount"
+index = 467
+name = "Killroy podiums, tier 2"
+verdict = "proposed"
+source = "idleon-efficiency"
+evidence = "`podiumsOwnedLv2 = 10 * (o[467]/(200 + o[467]))`, data/domain/world-2/killroy.tsx:33. One of a run of five, 467-471, each a podium count fed to its own curve."
+
+[[entry]]
+container = "OptionsListAccount"
+index = 468
+name = "Killroy master-class podiums"
+verdict = "proposed"
+source = "idleon-efficiency"
+evidence = "`masterClassBonusDrop = 1 + 1.3 * (o[468]/(200 + o[468]))`, data/domain/world-2/killroy.tsx:34."
+
+[[entry]]
+container = "OptionsListAccount"
+index = 469
+name = "Killroy spelunking-exp podiums"
+verdict = "proposed"
+source = "idleon-efficiency"
+evidence = "`spelunkingExpMulti = 1 + .8 * (o[469]/(150 + o[469]))`, data/domain/world-2/killroy.tsx:35."
+
+[[entry]]
+container = "OptionsListAccount"
+index = 470
+name = "Killroy coral-reef podiums"
+verdict = "proposed"
+source = "idleon-efficiency"
+evidence = "`dailyCoralReefGains = 25 * (o[470]/(250 + o[470]))`, data/domain/world-2/killroy.tsx:36."
+
+[[entry]]
+container = "OptionsListAccount"
+index = 471
+name = "Killroy next-update podiums"
+verdict = "proposed"
+source = "idleon-efficiency"
+evidence = "`nextUpdateBonus = 1 + 2 * (o[471]/(200 + o[471]))`, data/domain/world-2/killroy.tsx:37."
+
+[[entry]]
+container = "OptionsListAccount"
+index = 472
+name = "Meritocracy vote available"
+verdict = "proposed"
+source = "idleon-efficiency"
+evidence = "`meritocraty.canVote = (optionList[472] || 0) == 1`, data/domain/world-7/meritocraty.tsx:56."
+
+[[entry]]
+container = "OptionsListAccount"
+index = 486
+name = "Zenith clusters deposited"
+verdict = "proposed"
+source = "idleon-efficiency"
+evidence = "`zenithMarket.depositedClusters = optionList[486]`, data/domain/world-7/zenithShop.tsx:64."
+
+# ----------------------------------------------------------------------
+# Divinity -- save key `Divinity`.
+# ----------------------------------------------------------------------
+
+[[entry]]
+container = "Divinity"
+index = 24
+name = "Current divinity points"
+verdict = "proposed"
+source = "idleon-efficiency"
+evidence = "`divinity.currentDivinity = divinityData[24]`, data/domain/world-5/divinity.tsx:177."
+
+[[entry]]
+container = "Divinity"
+index = 25
+name = "Gods unlocked"
+verdict = "proposed"
+source = "idleon-efficiency"
+evidence = "`const numberOfUnlockedGods = divinityData[25]`, data/domain/world-5/divinity.tsx:145."
+
+[[entry]]
+container = "Divinity"
+index = 26
+name = "God offering 1"
+verdict = "proposed"
+source = "idleon-efficiency"
+evidence = "`divinity.offerings.push(new GodOffering(0, divinityData[26]))`, data/domain/world-5/divinity.tsx:181."
+
+[[entry]]
+container = "Divinity"
+index = 27
+name = "God offering 2"
+verdict = "proposed"
+source = "idleon-efficiency"
+evidence = "`divinity.offerings.push(new GodOffering(1, divinityData[27]))`, data/domain/world-5/divinity.tsx:182."
+
+[[entry]]
+container = "Divinity"
+index = 39
+name = "Collider particles"
+verdict = "proposed"
+source = "idleon-efficiency"
+evidence = "`collider.particles = divinityData[39]`, data/domain/world-3/construction/atomCollider.tsx:176. Read out of the divinity save entry despite belonging to the atom collider."
+
+# ----------------------------------------------------------------------
+# Rift -- save key `Rift`.
+# ----------------------------------------------------------------------
+
+[[entry]]
+container = "Rift"
+index = 0
+name = "Rift level"
+verdict = "proposed"
+source = "idleon-efficiency"
+evidence = "`rift.level = riftData[0]`, data/domain/world-4/rift.tsx:336."
+
+[[entry]]
+container = "Rift"
+index = 1
+name = "Rift task progress"
+verdict = "proposed"
+source = "idleon-efficiency"
+evidence = "`rift.taskProgress = riftData[1]`, data/domain/world-4/rift.tsx:337."
+
+# ----------------------------------------------------------------------
+# Holes -- save key `Holes`. The player's own progress in the Hole, and
+# nothing to do with the shipped `HolesInfo` table of bonus definitions:
+# decision 76 closed this subject the first time on exactly that confusion.
+# Not one of these slots is ever written with a literal index, so the
+# transcription is the only evidence any of them has.
+# ----------------------------------------------------------------------
+
+[[entry]]
+container = "Holes"
+index = 0
+name = "Player location data"
+verdict = "proposed"
+source = "idleon-efficiency"
+evidence = "`hole.playerLocationData = holeData[0]`, data/domain/world-5/hole/hole.tsx:776."
+
+[[entry]]
+container = "Holes"
+index = 1
+name = "Villager levels"
+verdict = "proposed"
+source = "idleon-efficiency"
+evidence = "`villager.level = holeData[1][villager.index]`, data/domain/world-5/hole/hole.tsx:778. A per-villager array, so the slot is the whole column."
+
+[[entry]]
+container = "Holes"
+index = 2
+name = "Villager experience"
+verdict = "proposed"
+source = "idleon-efficiency"
+evidence = "`villager.currentExp = holeData[2][villager.index]`, data/domain/world-5/hole/hole.tsx:779."
+
+[[entry]]
+container = "Holes"
+index = 3
+name = "Villager opals"
+verdict = "proposed"
+source = "idleon-efficiency"
+evidence = "`villager.opals = holeData[3][villager.index]`, data/domain/world-5/hole/hole.tsx:780."
+
+[[entry]]
+container = "Holes"
+index = 4
+name = "Hole majik levels"
+verdict = "proposed"
+source = "idleon-efficiency"
+evidence = "`hole.majiks.HoleUpgrades.forEach(... holeData[4][index])`, data/domain/world-5/hole/hole.tsx:786. One of three majik groups, 4/5/6."
+
+[[entry]]
+container = "Holes"
+index = 5
+name = "Village majik levels"
+verdict = "proposed"
+source = "idleon-efficiency"
+evidence = "`hole.majiks.VillageUpgrades.forEach(... holeData[5][index])`, data/domain/world-5/hole/hole.tsx:791."
+
+[[entry]]
+container = "Holes"
+index = 6
+name = "Idleon majik levels"
+verdict = "proposed"
+source = "idleon-efficiency"
+evidence = "`hole.majiks.IdleonUpgrades.forEach(... holeData[6][index])`, data/domain/world-5/hole/hole.tsx:796."
+
+[[entry]]
+container = "Holes"
+index = 8
+name = "Sediment multipliers"
+verdict = "proposed"
+source = "idleon-efficiency"
+evidence = "`schematic.sedimentMulti = holeData[8]`, data/domain/world-5/hole/hole.tsx:824."
+
+[[entry]]
+container = "Holes"
+index = 9
+name = "Well sediment"
+verdict = "proposed"
+source = "idleon-efficiency"
+evidence = "`schematic.wellSediment = holeData[9]`, data/domain/world-5/hole/hole.tsx:825."
+
+[[entry]]
+container = "Holes"
+index = 11
+name = "Bell extra calculations"
+verdict = "proposed"
+source = "idleon-efficiency"
+evidence = "`schematic.extraCalculations = holeData[11]`, data/domain/world-5/hole/hole.tsx:826."
+
+[[entry]]
+container = "Holes"
+index = 13
+name = "Schematics unlocked"
+verdict = "proposed"
+source = "idleon-efficiency"
+evidence = "`schematic.unlocked = holeData[13][schematic.index] == 1`, data/domain/world-5/hole/hole.tsx:821."
+
+[[entry]]
+container = "Holes"
+index = 16
+name = "Bell improvement methods"
+verdict = "proposed"
+source = "idleon-efficiency"
+evidence = "`schematic.bellImprovementMethods = holeData[16]`, data/domain/world-5/hole/hole.tsx:827."
+
+[[entry]]
+container = "Holes"
+index = 21
+name = "Wish counts"
+verdict = "proposed"
+source = "idleon-efficiency"
+evidence = "`wish.wishCount = holeData[21][wish.index]`, data/domain/world-5/hole/hole.tsx:811."
+
+[[entry]]
+container = "Holes"
+index = 22
+name = "Measurement levels"
+verdict = "proposed"
+source = "idleon-efficiency"
+evidence = "`measurement.level = holeData[22][measurement.index]`, data/domain/world-5/hole/hole.tsx:834."
+
+[[entry]]
+container = "Holes"
+index = 23
+name = "Villager gem-shop upgrades"
+verdict = "proposed"
+source = "idleon-efficiency"
+evidence = "`villager.gemshopUpgrade = holeData[23][villager.index] == 1`, data/domain/world-5/hole/hole.tsx:781."
+
+[[entry]]
+container = "Holes"
+index = 26
+name = "Study levels"
+verdict = "proposed"
+source = "idleon-efficiency"
+evidence = "`study.level = holeData[26][study.index]`, data/domain/world-5/hole/hole.tsx:816."
+
+# ----------------------------------------------------------------------
+# Spelunk -- save key `Spelunk`. The player's spelunking progress, not the
+# shipped `Spelunky` table. The same warning as `Holes` applies.
+# ----------------------------------------------------------------------
+
+[[entry]]
+container = "Spelunk"
+index = 9
+name = "Palette levels"
+verdict = "proposed"
+source = "idleon-efficiency"
+evidence = "`const paletteLevels = spelunkingData[9]`, data/domain/world-5/gaming.tsx:233."
+
+[[entry]]
+container = "Spelunk"
+index = 11
+name = "Big fish levels"
+verdict = "proposed"
+source = "idleon-efficiency"
+evidence = "`const bigFishLevels = spelunkingData[11]`, data/domain/world-7/bigFish.tsx:56."
+
+[[entry]]
+container = "Spelunk"
+index = 13
+name = "Epilogue unlocks"
+verdict = "proposed"
+source = "idleon-efficiency"
+evidence = "`const spelunkEpilogUnlocks = spelunk[13][2]`, data/domain/world-4/tome.tsx:279."

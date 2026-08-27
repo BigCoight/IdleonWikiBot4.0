@@ -5,12 +5,13 @@ with real logic, so correcting a name meant editing code. Here it lives in TOML
 under ``overrides/``, editable by anyone maintaining the wiki without touching
 Python.
 
-Six files so far: the placeholder list, the asset-family bindings, the item
+Seven files so far: the placeholder list, the asset-family bindings, the item
 tables the item definitions index into without ever naming, the confirmed
-verdicts on which ``save.`` attributes are real save state, the enemy-side
-lookups the map and boss tables need, and the drops the engine splices in after
-load. ``Constants``'s remaining tables -- island and post-office names -- move
-here as the repositories that need them are ported.
+verdicts on which ``save.`` attributes are real save state, what each numbered
+slot of one of those attributes holds, the enemy-side lookups the map and boss
+tables need, and the drops the engine splices in after load. ``Constants``'s
+remaining tables -- island and post-office names -- move here as the repositories
+that need them are ported.
 """
 
 from __future__ import annotations
@@ -375,6 +376,84 @@ def save_verdicts() -> dict[str, SaveVerdict]:
             )
         verdicts[verdict.name] = verdict
     return verdicts
+
+
+#: A save-slot name that has been checked by a person and may be printed in the
+#: deciphered logic. Anything else is written down and shown in the report only.
+CONFIRMED = "confirmed"
+
+#: A save-slot name that has evidence behind it and nobody's word for it yet.
+PROPOSED = "proposed"
+
+
+@dataclass(frozen=True, slots=True)
+class SaveIndex:
+    """What one numbered slot of a `save.<attribute>` holds.
+
+    The player's save is not a shipped table, so nothing in the extracted data
+    can say what slot 369 of `OptionsListAccount` is for. These are worked out
+    from what the game writes there and from a second project that reads real
+    saves, and every one names which.
+    """
+
+    container: str
+    index: int
+    name: str
+    #: `confirmed` -- checked by a person, and printed in the logic.
+    #: `proposed` -- has evidence, has nobody's word for it, and stays out.
+    verdict: str
+    #: `write`, `idleon-efficiency`, or `developer`. Never blended: a name taken
+    #: from another project is a different kind of claim from one read off the
+    #: game's own code, and a reader has to be able to tell which they have.
+    source: str
+    evidence: str
+
+    @property
+    def is_confirmed(self) -> bool:
+        return self.verdict == CONFIRMED
+
+
+@lru_cache(maxsize=1)
+def save_indexes() -> dict[tuple[str, int], SaveIndex]:
+    """Every recorded save-slot name, keyed by container and index.
+
+    Raises:
+        ValueError: If an entry is missing a field or carries an unknown
+            verdict. A half-recorded name is worse than none: it would either
+            reach the logic without anybody having agreed to it, or sit in the
+            file looking answered while naming nothing.
+    """
+    found: dict[tuple[str, int], SaveIndex] = {}
+    for entry in load("save_indexes").get("entry", []):
+        try:
+            recorded = SaveIndex(
+                container=str(entry["container"]),
+                index=int(entry["index"]),
+                name=str(entry["name"]),
+                verdict=str(entry["verdict"]),
+                source=str(entry["source"]),
+                evidence=str(entry["evidence"]),
+            )
+        except KeyError as missing:
+            raise ValueError(
+                f"A save-index entry has no {missing} field: {entry}"
+            ) from None
+        if recorded.verdict not in (CONFIRMED, PROPOSED):
+            raise ValueError(
+                f"{recorded.container}[{recorded.index}] has verdict "
+                f"{recorded.verdict!r}, not {CONFIRMED}/{PROPOSED}."
+            )
+        found[(recorded.container, recorded.index)] = recorded
+    return found
+
+
+def confirmed_save_indexes() -> dict[tuple[str, int], str]:
+    """The save-slot names a person has actually agreed to, and only those."""
+    return {
+        key: entry.name
+        for key, entry in save_indexes().items()
+        if entry.is_confirmed
+    }
 
 
 def is_placeholder(key: str) -> bool:
