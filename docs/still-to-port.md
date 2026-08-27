@@ -2,7 +2,7 @@
 
 Measured against game **1.19**, comparing with `IdleonWikiBot3.0-master`.
 
-**93 of 160 ported — 58%.** 67 outstanding.
+**100 of 160 ported — 62%.** 60 outstanding.
 
 The source tree holds 165 repositories. 5 are deliberately
 dropped and so are left out of the denominator; every one of the
@@ -25,10 +25,10 @@ python -m idleonwikibot.tools.port_coverage --source C:/Users/AJZul/Desktop/Idle
 
 | Bucket | Count |
 | --- | ---: |
-| [Ported](#ported) | 84 |
+| [Ported](#ported) | 91 |
 | [Renamed](#renamed) | 9 |
 | [Dropped](#dropped) | 5 |
-| [Outstanding](#outstanding) | 67 |
+| [Outstanding](#outstanding) | 60 |
 | **Total** | **165** |
 
 ## Outstanding
@@ -37,12 +37,11 @@ What is left, hardest last.
 
 | Group | Count |
 | --- | ---: |
-| [Depends on other repositories](#depends-on-other-repositories) | 23 |
+| [Depends on other repositories](#depends-on-other-repositories) | 22 |
 | [Indexed into a ragged section](#indexed-into-a-ragged-section) | 27 |
 | [Reads more than one section](#reads-more-than-one-section) | 5 |
 | [Section is not available](#section-is-not-available) | 2 |
-| [Field mapping cannot be trusted](#field-mapping-cannot-be-trusted) | 6 |
-| [Custom parsing](#custom-parsing) | 1 |
+| [Field mapping cannot be trusted](#field-mapping-cannot-be-trusted) | 1 |
 | [Not a parsed section](#not-a-parsed-section) | 3 |
 
 ### Depends on other repositories
@@ -66,7 +65,6 @@ Joins tables the loader must build first. Port the dependencies, then these fall
 | `NpcHeadRepo` | npc | `Quests` | depends on 1 repository: RandoListRepo. **Port from the local 3.0 tree, not the fork.** The fork removed `birthWeight`, `starSign` and `mothersMaidenName` from `NpcHead`, and decision 4 keeps them. Measured: of 145 models both trees share, this is the only one where the fork carries fewer fields. The fork also turned it into a `FileRepository` over cached wiki JSON, so its `generateRepo` raises. |
 | `NpcRepo` | npc | `Quests` | depends on 6 repositories: ItemDetailRepo, NpcHeadRepo, NpcNoteRepo, QuestNameRepo, RecipeRepo, TalentNameRepo |
 | `TalentTreeRepo` | talents | `TalentOrder` | depends on 1 repository: ActiveTalentRepo |
-| `WeeklyBossRepo` | weeklyboss | `WeeklyBOSS` | depends on 1 repository: WeeklyTaskRepo |
 | `BubbleRepo` | world2 | `AlchemyDescription` | depends on 1 repository: ItemDetailRepo |
 | `FishPoolRepo` | world2 | `FishPools` | depends on 1 repository: ItemDetailRepo |
 | `JewelRepo` | world4 | `JewelDesc` | depends on 1 repository: MealRepo |
@@ -136,20 +134,7 @@ A field is computed rather than read straight from a column, so auto-mapping wou
 
 | Repository | Area | Section | Reason |
 | --- | --- | --- | --- |
-| `CritterRepo` | item | `TrappingInfo` | a field is computed, not read from a column |
-| `GrimoireUpgradeRepo` | misc | `GrimoireUpg` | a field is computed, not read from a column |
-| `TesseractUpgradeRepo` | misc | `ArcaneUpg` | a field is computed, not read from a column |
-| `UpgradeVaultRepo` | misc | `UpgradeVault` | a field is computed, not read from a column |
 | `QuestNameRepo` | npc | `SceneNPCquestInfo` | a field is computed, not read from a column |
-| `GodInfoRepo` | world5 | `GodsInfo` | a field is computed, not read from a column |
-
-### Custom parsing
-
-Reads a section but reshapes it in ways the generator cannot infer.
-
-| Repository | Area | Section | Reason |
-| --- | --- | --- | --- |
-| `CardSetRepo` | misc | `CardSets` | key expression not recognised |
 
 ### Not a parsed section
 
@@ -211,6 +196,7 @@ Already in 4.0 under the same name.
 | `DreamUpgradeRepo` | equinox | `DreamUpg` |
 | `CardDropChanceRepo` | item | `MonsterDrops` |
 | `CardRepo` | item | `CardStuff` |
+| `CritterRepo` | item | `TrappingInfo` |
 | `DetDropsRepo` | item | `--` |
 | `FishingToolkitRepo` | item | `FishToolkitInfo` |
 | `ItemDetailRepo` | item | `Items{i}` |
@@ -221,7 +207,9 @@ Already in 4.0 under the same name.
 | `StatueRepo` | item | `StatueInfo` |
 | `TrapBoxRepo` | item | `TrapBoxInfo` |
 | `AchievementRepo` | misc | `RegAchieves` |
+| `CardSetRepo` | misc | `CardSets` |
 | `CompanionRepo` | misc | `CompanionDB` |
+| `GrimoireUpgradeRepo` | misc | `GrimoireUpg` |
 | `GuildBonusRepo` | misc | `GuildBonuses` |
 | `MapNameRepo` | misc | `MapDispName` |
 | `MapPortalsRepo` | misc | `MapDetails` |
@@ -231,8 +219,11 @@ Already in 4.0 under the same name.
 | `TaskDescriptionsRepo` | misc | `TaskDescriptions` |
 | `TaskShopDescRepo` | misc | `TaskShopDesc` |
 | `TaskUnlocksRepo` | misc | `TaskUnlocks` |
+| `TesseractUpgradeRepo` | misc | `ArcaneUpg` |
 | `TomeRepo` | misc | `Tome` |
+| `UpgradeVaultRepo` | misc | `UpgradeVault` |
 | `WeeklyActionRepo` | weeklyboss | `WeeklyACTION` |
+| `WeeklyBossRepo` | weeklyboss | `WeeklyBOSS` |
 | `WeeklyShopRepo` | weeklyboss | `WeeklySHOP` |
 | `WeeklyTaskRepo` | weeklyboss | `WeeklyTASK` |
 | `BribeRepo` | world1 | `BribeDescriptions` |
@@ -260,6 +251,7 @@ Already in 4.0 under the same name.
 | `GamingPaletteRepo` | world5 | `GamingPalette` |
 | `GamingSuperbitsRepo` | world5 | `GamingUpg` |
 | `GamingUpgradeRepo` | world5 | `GamingUpgrades` |
+| `GodInfoRepo` | world5 | `GodsInfo` |
 | `IslandInfoRepo` | world5 | `IslandInfo` |
 | `SlabItemSortRepo` | world5 | `SlabItemSort` |
 | `LampWishRepo` | world5/hole | `LampWishes` |
@@ -289,5 +281,6 @@ port and are not counted above.
 | Repository |
 | --- |
 | `AssetRepo` |
+| `ConstellationRepo` |
 | `GuildIconRepo` |
 | `TitanRepo` |
