@@ -13,7 +13,7 @@ from pathlib import Path
 
 from idleonwikibot.logic.report import Deciphered, Decipherer
 from idleonwikibot.logic.residue import residue, residue_of, write_residue
-from idleonwikibot.logic.rules import records_of, write_rules
+from idleonwikibot.logic.rules import RuleRecord, records_from, write_rules
 
 #: Formulas longer than this get folded onto several lines in the code block.
 WRAP = 88
@@ -221,18 +221,20 @@ def write_all(version: str, destination: Path, decipherer: Decipherer) -> list[P
     written = [destination / "README.md"]
 
     counts = []
+    records: dict[str, RuleRecord] = {}
     for name, _ in decipherer.names():
         rules = sorted(decipherer.decipher_all(name), key=lambda r: r.key.lower())
         page = destination / f"{name}.md"
         page.write_text(function_page(name, rules, known), encoding="utf-8")
         written.append(page)
         counts.append((name, len(rules)))
+        records.update(records_from(name, rules))
 
     # Deciphered once, then written three ways: the pages above, the machine
     # `_rules.json` the diff compares (an old build cannot be fetched again, so
     # this is the only lasting record of its logic), and the `_residue.json` the
-    # rule browser filters on.
-    records = records_of(decipherer)
+    # rule browser filters on. The comment said "once" and the code asked the
+    # decipherer a second time, which doubled every per-run count it carries.
     bodies = {name: record.formula for name, record in records.items()}
     residue_flags = residue_of(bodies)
     written[0].write_text(
