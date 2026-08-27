@@ -6,7 +6,7 @@
 | **Brief** | [`.claude/tasks/27-computed-indices.md`](../tasks/27-computed-indices.md) |
 | **Model** | **Opus** |
 | **Effort** | **L** (S under an hour, M a session, L more than one session) |
-| **Status** | **Ready, queueable.** All **539** computed indices are classified into four groups, each with its own route. Scope is all of them. |
+| **Status** | **Ready, queueable.** All **539** computed indices classified into four groups, plus extending `--with-proposals` to input names, which it does not currently reach. |
 
 **Why this model.** The bulk is mechanical -- find the enclosing loop, read its
 range -- and every hard part is a place where the wrong answer looks right. A
