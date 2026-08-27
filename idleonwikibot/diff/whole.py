@@ -22,12 +22,20 @@ largest is 200 lines and printing it twice is 400 lines to find one change in.
 Above :data:`WHOLE_LIMIT` the unchanged runs collapse to a count; the rule is
 still shown whole, which is what was asked, and the collapsed lines are said
 out loud rather than dropped.
+
+**Whole is not the same as legible**, which is what :mod:`diff.wrapping` is
+for: a rule's longest line runs to 3,539 characters, and a line diff over two
+of those says only that the line moved. Both sides are wrapped one read of the
+game per line before they are compared, so the diff lands on the bonus that
+changed. The wrapping is display only -- ``_rules.json`` is never touched.
 """
 
 from __future__ import annotations
 
 from dataclasses import dataclass
 from difflib import SequenceMatcher
+
+from idleonwikibot.diff.wrapping import wrap
 
 #: Lines a rule may have before its unchanged runs are collapsed. Measured on
 #: 1.20: 1,070 rules, median 1 line, 90th percentile 10, and only 14 above this.
@@ -55,7 +63,7 @@ def mark(
     before: str, after: str, limit: int = WHOLE_LIMIT, context: int = CONTEXT
 ) -> tuple[MarkedLine, ...]:
     """One rule, before and after, as a single marked block."""
-    old, new = before.splitlines(), after.splitlines()
+    old, new = wrap(before).splitlines(), wrap(after).splitlines()
     rows: list[MarkedLine] = []
     for tag, i1, i2, j1, j2 in SequenceMatcher(
         None, old, new, autojunk=False

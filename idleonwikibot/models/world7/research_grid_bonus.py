@@ -24,6 +24,8 @@ class ResearchGridBonus(Model):
     class Meta:
         width = 7
         match_on = "square"
+        # Keyed by the square's number, and the game gives it a name.
+        title = "name"
 
     def render(self) -> str:
         return f"{self.square}: {self.name}"

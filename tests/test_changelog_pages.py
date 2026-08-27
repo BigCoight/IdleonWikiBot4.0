@@ -104,6 +104,22 @@ class _Labelled(Model):
         hide = ("internal",)
 
 
+class _Listed(Model):
+    """A model whose value really is a list, as `RandoList`'s is."""
+
+    elements: list[str] = []
+
+
+class _Numbered(Model):
+    """A repository keyed by a bare number, which 30 of the 78 are."""
+
+    name: DisplayText = column(0)
+    cost: Numeric = column(1)
+
+    class Meta:
+        title = "name"
+
+
 def test_a_model_may_rename_a_field_and_leave_one_out() -> None:
     assert _Labelled.meta("labels") == {"cost": "Price"}
     assert _Labelled.meta("hide") == ("internal",)
@@ -250,3 +266,203 @@ def test_a_comparison_that_could_not_be_made_contributes_no_pages() -> None:
     pages = changelog.build(None, None, "1.19", "1.20")
     assert pages.pages == []
     assert pages.find("data", "CardRepo") is None
+
+
+# ----------------------------------------------------------------------
+# a change is carried, not announced
+
+
+def test_a_new_row_says_what_it_is() -> None:
+    # 387 rows across 1.19 -> 1.20 said `**new**` with empty Was and Is now
+    # columns. "Something appeared" is the one thing the reader could already
+    # see from the count.
+    diff = diff_keyed(
+        cards({}),
+        cards({"Z27": {"displayName": "Verminous", "monster": "fm_rat", "order": 29}}),
+    )
+    (row,) = changelog.data_pages(diff)[0].rows
+    assert row.kind == "added"
+    assert row.heading == "Verminous  (Z27)"
+    # In the model's own declaration order, the same as a changed row.
+    assert [(one.label, one.after) for one in row.fields] == [
+        ("Monster", "fm_rat"),
+        ("Display name", "Verminous"),
+        ("Order", "29"),
+    ]
+
+
+def test_a_new_rows_empty_slots_are_left_out() -> None:
+    # A new card's monster and effect are what a reader came for. Its empty
+    # slots are what made showing anything at all look unaffordable: AssetRepo
+    # brings 319 new rows of eleven fields to one page.
+    diff = diff_keyed(
+        cards({}), cards({"Z27": {"displayName": "Verminous", "effect": "", "x2": None}})
+    )
+    (row,) = changelog.data_pages(diff)[0].rows
+    assert [one.label for one in row.fields] == ["Display name"]
+
+
+def test_a_removed_row_says_what_it_was() -> None:
+    diff = diff_keyed(cards({"Z27": {"displayName": "Verminous"}}), cards({}))
+    (row,) = changelog.data_pages(diff)[0].rows
+    assert row.kind == "removed"
+    assert [(one.before, one.after) for one in row.fields] == [("Verminous", "--")]
+
+
+def _listed(before: list[str], after: list[str]) -> changelog.RowLine:
+    """One row of a model that really does hold a list, so the label is real."""
+    diff = diff_keyed(
+        cards({"A0": {"elements": before}}), cards({"A0": {"elements": after}})
+    )
+    (row,) = changelog._row_lines(diff.touched[0], style_of_model(_Listed, "Listed"))
+    return row
+
+
+def test_a_list_says_which_element_changed() -> None:
+    # Flattened to one string and cut at 70 characters, a list that changed
+    # past element ten printed the same prefix in both columns.
+    before = [str(n) for n in range(40)]
+    row = _listed(before, [*before[:12], "changed", *before[13:]])
+    assert [(one.label, one.before, one.after) for one in row.fields] == [
+        ("Elements [12]", "12", "changed")
+    ]
+
+
+def test_a_list_that_grew_in_the_middle_does_not_report_the_rest_as_changed() -> None:
+    # "The game inserts rows mid-array" is this project's oldest comparison
+    # lesson, and it holds one level down inside a value too.
+    before = [str(n) for n in range(20)]
+    row = _listed(before, [*before[:3], "new", *before[3:]])
+    assert [(one.label, one.before, one.after) for one in row.fields] == [
+        ("Elements [3]", "--", "new")
+    ]
+
+
+def test_many_changed_elements_are_counted_rather_than_all_printed() -> None:
+    before = [str(n) for n in range(40)]
+    row = _listed(before, before + [f"extra{n}" for n in range(11)])
+    assert len(row.fields) == changelog.ELEMENT_LIMIT + 1
+    note = row.fields[-1]
+    assert note.note and note.label == "7 more of 51 elements changed"
+    # A note is a sentence, not a value pushed through the two columns.
+    assert (note.before, note.after) == ("", "")
+
+
+def test_a_nested_object_names_the_field_that_moved() -> None:
+    # Flattened, `cardData` printed 70 identical characters twice over on 312
+    # rows of one comparison.
+    card = {"monster": "mushG", "x1": 5, "effect": "+{ Base HP", "displayName": "Green Mushroom"}
+    diff = diff_keyed(
+        cards({"A0": {"cardData": card}}),
+        cards({"A0": {"cardData": {**card, "displayName": "Green Mushroom Card"}}}),
+    )
+    (row,) = changelog.data_pages(diff)[0].rows
+    assert [(one.label, one.before, one.after) for one in row.fields] == [
+        ("cardData → Display name", "Green Mushroom", "Green Mushroom Card")
+    ]
+
+
+def test_a_long_value_is_cut_around_the_change_and_not_from_the_start() -> None:
+    # The beginning of a long value is exactly the part that did not change.
+    head = "the same words " * 8
+    diff = diff_keyed(
+        cards({"A0": {"effect": head + "before the end"}}),
+        cards({"A0": {"effect": head + "after the end"}}),
+    )
+    (row,) = changelog.data_pages(diff)[0].rows
+    (one,) = row.fields
+    assert one.before != one.after
+    assert one.before.startswith("…") and one.after.startswith("…")
+    assert "before the end" in one.before and "after the end" in one.after
+
+
+def test_a_row_keyed_by_a_number_is_headed_by_its_name() -> None:
+    # 30 repositories are keyed by a bare number and 8 of them ship a name.
+    # `TalentRepo` printed `225` over a row that said `Castle Convene`.
+    style = style_of_model(_Numbered, "Numbered")
+    assert style.title_field == "name"
+    diff = diff_keyed(
+        cards({"225": {"name": "Castle Convene", "cost": 1}}),
+        cards({"225": {"name": "Castle Convene", "cost": 2}}),
+    )
+    (row,) = changelog._row_lines(diff.touched[0], style)
+    # The number stays: the game's own logic refers to it, and a rule reading
+    # `Talent(1, 225)` has to stay findable from the changelog.
+    assert row.heading == "Castle Convene  (225)"
+
+
+def test_a_model_that_declares_no_title_still_uses_the_shipped_name() -> None:
+    # Derived by default, declared by exception. `display_name` is where a
+    # shipped name is stored (decision 119), so nothing had to be declared for
+    # the seventy-one repositories that already worked.
+    assert style_for("CardRepo").title_field == "displayName"
+    assert style_for("AssetRepo").title_field == "displayName"
+
+
+def test_only_the_models_that_need_it_declare_a_title() -> None:
+    # `Asset.name` is the file's stem on 13,059 rows and disagrees with its own
+    # `display_name` on 5,252, so a derivation that read any field called
+    # `name` would head thousands of rows with a filename -- decision 22.
+    declared = sorted(
+        name for name, style in styles().items() if style.title_field != "displayName"
+    )
+    assert declared == [
+        "DreamUpgradeRepo",
+        "HarpNotesRepo",
+        "OrionUpgradeRepo",
+        "PoppyUpgradeRepo",
+        "ResearchGridBonusRepo",
+        "StatueRepo",
+        "TalentRepo",
+    ]
+    assert all(style.title_field == "name" for name, style in styles().items()
+               if name in declared)
+
+
+# ----------------------------------------------------------------------
+# the third renderer: the app's own template
+
+
+def _rendered(page: changelog.Page) -> str:
+    """One page through the app's template, with the app's own environment.
+
+    The page structure carries no format of its own, so it has three readers and
+    only two of them are in this module. Reaching the third here rather than
+    through a running server is what decision 44 keeps possible.
+    """
+    from idleonwikibot.app.server import _env
+
+    class _Context:
+        def __init__(self, page: changelog.Page) -> None:
+            self.page = page
+            self.old_label = "1.19"
+            self.new_label = "1.20"
+
+    return str(_env.get_template("changelog_page.html").render(context=_Context(page)))
+
+
+def test_the_app_renders_a_new_row_and_a_note() -> None:
+    # A note is a sentence about the field, not a value: pushed through the two
+    # value columns it printed `7 more elements changed:  -> `.
+    before = {"A0": {"displayName": "Green Mushroom Card", "monster": "mushG"}}
+    after = {
+        **before,
+        "Z27": {"displayName": "Verminous", "monster": "fm_rat"},
+    }
+    after["A0"] = {**before["A0"], "monster": "mushR"}
+    page = changelog.data_pages(diff_keyed(cards(before), cards(after)))[0]
+    html = _rendered(page)
+    assert "<strong>Verminous  (Z27)</strong>" in html
+    assert "fm_rat" in html
+
+
+def test_the_app_gives_a_note_the_whole_row() -> None:
+    row = changelog.RowLine(
+        kind="changed",
+        title="",
+        key="A0",
+        fields=(changelog.FieldLine("7 more of 87 elements changed", "", "", note=True),),
+    )
+    page = changelog.Page(kind="data", slug="CardRepo", title="Card", rows=[row])
+    html = _rendered(page)
+    assert '<td class="dim" colspan="3">7 more of 87 elements changed</td>' in html

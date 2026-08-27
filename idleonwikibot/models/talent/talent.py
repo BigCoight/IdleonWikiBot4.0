@@ -22,6 +22,9 @@ class Talent(Model):
 
     class Meta:
         match_on = "name"
+        # Keyed by the talent's number, and the game gives it a name. 680 rows
+        # were headed `225` over a row reading `Castle Convene`.
+        title = "name"
 
     def render(self) -> str:
         return self.name

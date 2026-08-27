@@ -32,6 +32,8 @@ class OwlUpgrade(Model):
 
     class Meta:
         match_on = "name"
+        # Keyed by the upgrade's number, and the game gives it a name.
+        title = "name"
 
     def render(self) -> str:
         return self.name
