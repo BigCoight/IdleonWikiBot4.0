@@ -19,7 +19,7 @@
 | | |
 | --- | --- |
 | **Task** | 12 — Name the logic inputs |
-| **Brief** | [`.claude/tasks/12-input-naming.md`](../../tasks/11-expression-simplify.md) |
+| **Brief** | [`.claude/tasks/12-input-naming.md`](../../tasks/done/11-expression-simplify.md) |
 | **Model** | **Opus** |
 | **Effort** | **L** (S under an hour, M a session, L more than one session) |
 | **Status** | **Ready**, but it is a proposal loop like Task 10 — it ends when the maintainer stops confirming, not when the code runs. Three open questions in the brief, including where the name appears at all. |
@@ -39,7 +39,7 @@ You are a worker agent on IdleonWikiBot 4.0 at
 C:\Users\AJZul\Desktop\IdleonWork\IdleonWikiBot4.0
 
 TASK: 12 — Name the logic inputs
-BRIEF: .claude/tasks/11-expression-simplify.md
+BRIEF: .claude/tasks/done/11-expression-simplify.md
 
 1. READ, then the source files your brief names.
    - .claude/standards/coding_style.md
