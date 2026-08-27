@@ -59,6 +59,7 @@ from idleonwikibot.logic.blocks import (
 )
 from idleonwikibot.logic.guards import property_guards
 from idleonwikibot.logic.shorthand import shorten
+from idleonwikibot.logic.spans import Spans, resolve_spans
 
 # -- pass 1: de-alias --------------------------------------------------------
 
@@ -392,6 +393,15 @@ def simplify(text: str) -> str:
     A rule with nothing to collapse comes back unchanged, character for character;
     that is what keeps the pass off the 726 rules that were already clean.
     """
+    return simplify_counted(text)[0]
+
+
+def simplify_counted(text: str) -> tuple[str, Spans]:
+    """:func:`simplify`, plus what the span pass wrote and what it refused.
+
+    The counts are the honest ceiling of the span work and are reported per run,
+    so a caller that wants them does not have to re-derive them from the text.
+    """
     lines = text.split("\n")
     statements, _ = _parse(lines, 0, 0)
     statements = _dealias(statements, {})
@@ -400,7 +410,11 @@ def simplify(text: str) -> str:
     statements = _split_chains(statements)
     statements = _collapse(statements)
     statements = _drop_self_assign(statements)
+    # After the collapse, because that is what puts the loop's real bound into
+    # the `range(...)` header -- before it the bound is often still a temporary,
+    # and `range(o)` says nothing a reader can use.
+    statements, spans = resolve_spans(statements)
     # Last, because a shorthand is only safe once the statement is final: the
     # collapse above brackets what it folds in, and those brackets are exactly
     # what the bracket pass then has grounds to remove.
-    return "\n".join(_render(shorten(statements)))
+    return "\n".join(_render(shorten(statements))), spans

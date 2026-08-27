@@ -206,7 +206,28 @@ def _write_markdown(args: argparse.Namespace, decipherer: Decipherer) -> int:
     print(f"  engine residue    : {len(flagged)} rules still carry it")
     for name, count in sorted(counts(flagged).items()):
         print(f"    {name:20} {count:5}")
+    _report_spans(decipherer)
     return 0
+
+
+def _report_spans(decipherer: Decipherer) -> None:
+    """What the span pass wrote, and every way it declined to.
+
+    Decision 41's shape applied to a different pass: the refusals are the
+    honest ceiling, and a reader has to be able to tell "nothing here could be
+    resolved" from "the resolver stopped looking". Seven tenths of what looks
+    like a loop variable is the rule's own input, so most of what is printed
+    here is a pointer at `--with-proposals` rather than at a gap.
+    """
+    spans = decipherer.spans
+    print(f"  indexed save reads: {spans.written} written as a span of slots")
+    for label, count in (
+        ("not a loop variable", spans.not_a_loop_variable),
+        ("the whole container", spans.whole_container),
+        ("arithmetic, not a span", spans.not_a_span),
+        ("loop variable reassigned", spans.reassigned),
+    ):
+        print(f"    left as it was, {label:26} {count:5}")
 
 
 def _list_functions(decipherer: Decipherer) -> int:

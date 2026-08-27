@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from dataclasses import dataclass, field
+from dataclasses import dataclass, field, fields
 from pathlib import Path
 
 from idleonwikibot.extract.locate import parse
@@ -12,7 +12,8 @@ from idleonwikibot.logic.dispatch import Branch, logic_functions
 from idleonwikibot.logic.engine_names import engine_classes
 from idleonwikibot.logic.inputs import names_for
 from idleonwikibot.logic.rewrite import Rewriter
-from idleonwikibot.logic.simplify import simplify
+from idleonwikibot.logic.simplify import simplify_counted
+from idleonwikibot.logic.spans import Spans
 from idleonwikibot.repos.overrides import load
 from idleonwikibot.repos.version import Version
 
@@ -136,6 +137,11 @@ class Decipherer:
         #: assigns to that letter. Named rather than counted -- there should
         #: never be many, and each one is an override entry to correct.
         self.shadowed_inputs: list[str] = []
+        #: Indexed save reads this run turned into a span of slots, and the
+        #: three ways one can fail to be provable. Counted rather than left
+        #: silent: the refusals are the ceiling, and seven tenths of what looks
+        #: like a loop variable is the rule's own input.
+        self.spans = Spans()
 
     def names(self) -> list[tuple[str, int]]:
         """Every logic function and how many named branches it has."""
@@ -178,7 +184,13 @@ class Decipherer:
                 f"{name} ({param})" for param in inputs.shadowed
             )
             rewritten = self.rewriter.rewrite(branch.body, inputs.shown)
-            simplified = simplify(rewritten.text)
+            simplified, spans = simplify_counted(rewritten.text)
+            for counter in fields(Spans):
+                setattr(
+                    self.spans,
+                    counter.name,
+                    getattr(self.spans, counter.name) + getattr(spans, counter.name),
+                )
             return Deciphered(
                 function=branch.function,
                 key=branch.key,
