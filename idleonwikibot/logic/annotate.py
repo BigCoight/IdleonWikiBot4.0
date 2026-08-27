@@ -20,6 +20,14 @@ from idleonwikibot.repos.version import Version
 #: formula around it stays readable. Some of these descriptions are sentences.
 NAME_LIMIT = 42
 
+#: A read of the player's save at one or more literal slots, however deep. The
+#: chain stops at the first bracket holding anything but a number, so
+#: ``save.Holes[11][floor(t)]`` still has its row named and its computed slot
+#: left alone.
+_SAVE_READ = re.compile(r"\bsave\.(\w+)((?:\[\d+\])+)")
+
+_INDEX = re.compile(r"\[(\d+)\]")
+
 
 def _tidy(text: str) -> str | None:
     """A name fit to sit inside a formula."""
@@ -94,7 +102,7 @@ class Annotator:
                 self._resolvers[shown] = self._resolvers[original]
         self._cache: dict[str, Any] = {}
         self._indexes: dict[tuple[str, int], str] | None = None
-        self._save_indexes: dict[tuple[str, int], SaveIndex] | None = None
+        self._save_indexes: dict[tuple[str, tuple[int, ...]], SaveIndex] | None = None
         self.unresolved: set[str] = set()
         #: How many save-slot names this instance has printed, by verdict.
         #: `annotate_save_indexes` is the only writer.
@@ -201,7 +209,7 @@ class Annotator:
 
         return re.sub(r"(?<!save\.)\b(\w+)\[(\d+)\]", replace, text)
 
-    def save_indexes(self) -> dict[tuple[str, int], SaveIndex]:
+    def save_indexes(self) -> dict[tuple[str, tuple[int, ...]], SaveIndex]:
         """What each numbered save slot holds, confirmed and proposed alike.
 
         The other half of what :meth:`annotate_indexes` deliberately refuses.
@@ -234,19 +242,36 @@ class Annotator:
             return text
 
         def replace(match: re.Match[str]) -> str:
-            container, index = match.group(1), int(match.group(2))
-            entry = known.get((container, index))
-            if entry is None:
-                return match.group(0)
-            if entry.is_confirmed:
-                self.confirmed_save_names += 1
-                return f"save.{container}[{index} = {entry.name}]"
-            if not self.with_proposals:
-                return match.group(0)
-            self.proposed_save_names += 1
-            return f"save.{container}[{index} ?{entry.name}]"
+            container = match.group(1)
+            path = tuple(int(step) for step in _INDEX.findall(match.group(2)))
+            brackets = [
+                self._slot_name(container, path[: depth + 1], index)
+                for depth, index in enumerate(path)
+            ]
+            return f"save.{container}" + "".join(brackets)
 
-        return re.sub(r"\bsave\.(\w+)\[(\d+)\]", replace, text)
+        return _SAVE_READ.sub(replace, text)
+
+    def _slot_name(self, container: str, path: tuple[int, ...], index: int) -> str:
+        """One bracket of a save read, named if anything names it.
+
+        Every depth is looked up, so a row name and a slot name can appear on
+        one read -- ``save.Holes[1 ?Villager levels][3]``. That is the honest
+        rendering of a two-dimensional container: the row means one thing and
+        the slot inside it means another, and until this was a path the row's
+        name was the only one that could be written and it landed on the
+        outermost bracket whatever the read went on to do.
+        """
+        entry = self.save_indexes().get((container, path))
+        if entry is None:
+            return f"[{index}]"
+        if entry.is_confirmed:
+            self.confirmed_save_names += 1
+            return f"[{index} = {entry.name}]"
+        if not self.with_proposals:
+            return f"[{index}]"
+        self.proposed_save_names += 1
+        return f"[{index} ?{entry.name}]"
 
     def annotate(self, text: str) -> str:
         """Rewrite ``Talent(1, 26)`` as ``Talent(1, 26 = Cmon Out Crystals)``."""
