@@ -313,7 +313,19 @@ def annotator(tmp_path: Path) -> Annotator:
 
 
 def test_a_confirmed_name_is_printed_inside_the_formula(annotator: Annotator) -> None:
-    annotator._save_indexes = {("OptionsListAccount", 369): "Emperor kills"}
+    # `_save_indexes` now holds the whole entry, not just its name -- Task 25
+    # added a proposed verdict that annotates differently, and telling the two
+    # apart needs the verdict, which only the entry carries.
+    annotator._save_indexes = {
+        ("OptionsListAccount", 369): SaveIndex(
+            container="OptionsListAccount",
+            index=369,
+            name="Emperor kills",
+            verdict="confirmed",
+            source="write",
+            evidence="test",
+        )
+    }
     assert (
         annotator.annotate("save.OptionsListAccount[369] + 1")
         == "save.OptionsListAccount[369 = Emperor kills] + 1"

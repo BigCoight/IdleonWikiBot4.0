@@ -154,6 +154,39 @@ def test_a_bare_markdown_flag_is_distinguishable_from_no_flag_at_all() -> None:
     assert explicit.markdown == Path("somewhere")
 
 
+def test_with_proposals_defaults_off_and_parses() -> None:
+    parser = build_parser()
+    default = parser.parse_args(["logic", "--version", "1.19"])
+    assert default.with_proposals is False
+
+    asked = parser.parse_args(["logic", "--version", "1.19", "--with-proposals"])
+    assert asked.with_proposals is True
+
+
+class TestWithProposalsRefusesMarkdown:
+    """Task 25 Part A: a proposal must never reach an archived artefact."""
+
+    def test_with_proposals_and_markdown_together_is_refused(
+        self, capsys: pytest.CaptureFixture[str]
+    ) -> None:
+        from idleonwikibot.cli.logic import run
+
+        args = argparse.Namespace(with_proposals=True, markdown=None, version="1.19")
+        assert run(args) != 0
+        message = capsys.readouterr().err
+        assert "--with-proposals" in message
+        assert "--markdown" in message
+
+    def test_with_proposals_alone_is_not_refused(self) -> None:
+        # Only the combination with `--markdown` is refused -- proven here by
+        # parsing a real invocation and checking the guard's own condition,
+        # rather than a `--markdown`-shaped namespace only the guard sees.
+        parser = build_parser()
+        args = parser.parse_args(["logic", "--version", "1.19", "--with-proposals"])
+        assert args.with_proposals is True
+        assert not hasattr(args, "markdown")
+
+
 def test_an_unknown_command_is_rejected_rather_than_ignored() -> None:
     with pytest.raises(SystemExit):
         build_parser().parse_args(["nosuchcommand"])

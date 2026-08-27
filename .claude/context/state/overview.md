@@ -41,6 +41,11 @@ Measured, not estimated. Re-measure before trusting it.
   confirmed 2026-08-26 with Task 18 landed. 298 of those tests are one parametrised case
   per module, checking every module in the package imports -- `mypy` does not
   execute anything and so cannot see a circular import.
+- **1,604 tests, 28.9-29.3s full suite, ~18.5s with `-m "not slow"`.** Task 25,
+  2026-08-27: five tests across three files each parsed the installed game's
+  24 MB bundle independently -- 43.2s of a 63.4s suite. One session-scoped
+  fixture (`tests/conftest.py:real_decipherer`) makes that one parse; the five
+  are marked `@pytest.mark.slow`, registered in `pytest.ini`.
 - The version archive holds six captures. **1.20's `N.js` and `default.pak` are
   archived**, so it is the first build that can be re-derived; the other five
   never can be. Every capture from here archives its inputs with no flag.

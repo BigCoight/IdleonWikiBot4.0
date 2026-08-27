@@ -10,6 +10,7 @@ from __future__ import annotations
 
 import pytest
 
+from idleonwikibot.logic.report import Decipherer
 from idleonwikibot.logic.residue import PATTERNS, counts, residue, residue_of
 
 
@@ -44,7 +45,7 @@ class TestResidueFlags:
 
 
 @pytest.fixture(scope="module")
-def rules() -> dict[str, str]:
+def rules(real_decipherer: Decipherer) -> dict[str, str]:
     """Every rule of the *installed* build, as rewritten today.
 
     Not a pinned corpus, despite what this used to claim. ``Decipherer``'s
@@ -54,14 +55,15 @@ def rules() -> dict[str, str]:
     assertion about today's build rather than about this code.
 
     Pinning it properly needs an archived bundle to decipher instead -- Task 16.
+
+    Built from the shared ``real_decipherer`` session fixture, which is the one
+    place the bundle is actually parsed -- rewriting every rule from the same
+    already-parsed tree is cheap; re-parsing 24 MB of JavaScript five times over
+    the suite was not.
     """
-    from idleonwikibot.logic.report import Decipherer
     from idleonwikibot.logic.rules import rules_of
 
-    try:
-        return rules_of(Decipherer("1.19"))
-    except Exception:  # pragma: no cover - game not installed
-        pytest.skip("game bundle not available")
+    return rules_of(real_decipherer)
 
 
 class TestTheRealCorpus:
@@ -71,6 +73,8 @@ class TestTheRealCorpus:
     Observed build 24933264, 2026-08-26: 1,070 rules, 276 with residue -- the
     whole increase is the new `RoyalG` function's 63 rules plus 10 elsewhere.
     """
+
+    pytestmark = pytest.mark.slow
 
     def test_the_corpus_is_not_catastrophically_short(self, rules: dict[str, str]) -> None:
         # An exact count used to be asserted here, against a corpus that was never
