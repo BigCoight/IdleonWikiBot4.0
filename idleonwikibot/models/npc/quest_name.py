@@ -1,0 +1,32 @@
+"""The title and difficulty the quest log shows for a quest."""
+
+from __future__ import annotations
+
+from idleonwikibot.models.base import Model
+from idleonwikibot.models.types import Count, DisplayText
+
+
+class QuestName(Model):
+    """A quest's title, and which of an NPC's dialogue lines it belongs to.
+
+    `SceneNPCquestInfo` is four columns: the title, the NPC, a number, and the
+    NPC's dialogue line. The join to the dialogue is exact -- all 346 quests in
+    `scripts.DialogueDefinitions` have a row here and every row points at a real
+    line -- so nothing about this is inferred except what the third column means.
+
+    3.0 read that column as the quest's difficulty and the wiki shows it that
+    way. Nothing in the bundle confirms it: no logic rule reads the section at
+    all. The reading is kept and the column is on the developer question list.
+    """
+
+    npc: str
+    #: Which of the NPC's dialogue lines this quest is, from 0.
+    dialogue_index: Count
+    name: DisplayText
+    difficulty: Count
+
+    class Meta:
+        match_on = "name"
+
+    def render(self) -> str:
+        return str(self.name)
