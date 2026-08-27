@@ -1,0 +1,8 @@
+export interface LegendTalentModel {
+    name: string,
+    maxLevel: number,
+    bonusValue?: number,
+    x3: string,
+    bonus: string,
+    description: string
+}

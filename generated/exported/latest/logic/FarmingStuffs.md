@@ -1,0 +1,632 @@
+# FarmingStuffs
+
+37 rules, rewritten from the game bundle.
+
+[← index](README.md)
+
+## Contents
+
+- [AttemptMegacropGrowth](#attemptmegacropgrowth)
+- [BeanTradeQTY](#beantradeqty)
+- [CropsBonusValue](#cropsbonusvalue)
+- [CropSCbonMulti](#cropscbonmulti)
+- [CropSCbonus](#cropscbonus)
+- [CropsOnVine](#cropsonvine)
+- [CropType](#croptype)
+- [ExoticBonusQTY](#exoticbonusqty)
+- [ExoticLVQTY](#exoticlvqty)
+- [ExoticPurchasesAllowed](#exoticpurchasesallowed)
+- [FarmingEXP](#farmingexp)
+- [GrowthRate](#growthrate)
+- [GrowthReq](#growthreq)
+- [LandRank5thColumnMaxLV](#landrank5thcolumnmaxlv)
+- [LandRankUpgBonusTOTAL](#landrankupgbonustotal)
+- [LankRankEXPreq](#lankrankexpreq)
+- [LankRankPTSleft](#lankrankptsleft)
+- [LankRankUpgBonus](#lankrankupgbonus)
+- [MarketCostQTY](#marketcostqty)
+- [MarketCostType](#marketcosttype)
+- [MarketMaxLV](#marketmaxlv)
+- [MarketUpgUnlocked](#marketupgunlocked)
+- [MedalSeedsAvailable](#medalseedsavailable)
+- [NextCropChance](#nextcropchance)
+- [NextCropChanceDENOM](#nextcropchancedenom)
+- [NextOGchance](#nextogchance)
+- [NumberOfBigStickers](#numberofbigstickers)
+- [OGmulti](#ogmulti)
+- [OGunlocked](#ogunlocked)
+- [PCTofExoticPurchasesFREE](#pctofexoticpurchasesfree)
+- [PlotOwned](#plotowned)
+- [StickerBonus](#stickerbonus)
+- [StickerDMGmulti](#stickerdmgmulti)
+- [StickerOdds](#stickerodds)
+- [StickerOddsMulti](#stickeroddsmulti)
+- [StickersPerRow](#stickersperrow)
+- [TotalStickers](#totalstickers)
+
+---
+
+### AttemptMegacropGrowth
+
+**Inputs:** `t`, `i`
+
+```
+if ResearchStuff("FarmingStickersUnlocked", 0, 0) == 1 and randomFloat() < FarmingStuffs("StickerOdds", t, 0)
+  * max(1, i) then 1 else 0
+```
+
+**Uses:** `FarmingStuffs`, `ResearchStuff`  
+
+### BeanTradeQTY
+
+```
+cache.DNSM.FarmiBeanDN = 0
+u = 0
+for (u < len(t = keys(save.FarmCrop))):
+    h = keys(save.FarmCrop)[u++]
+    cache.DNSM.FarmiBeanDN2 = h
+    for i in range(len(CustomLists.SeedInfo)):
+        if cache.DNSM.FarmiBeanDN2 <= CustomLists.SeedInfo[i][3]:
+            cache.DNSM.FarmiBeanDN += save.FarmCrop[str(h)] * pow(2.5, i) * pow(1.08, cache.DNSM.FarmiBeanDN2 - CustomLists.SeedInfo[i][2])
+            break
+return pow(cache.DNSM.FarmiBeanDN, 0.5) * (1 + FarmingStuffs("BasketUpgQTY", 0, 6) / 100) * (1 + (25 * Ninja("EmporiumBonus", 15, 0) + (5 * AchieveStatus(363 = Crop Flooding) + (FarmingStuffs("ExoticBonusQTY", 16, 0) + (FarmingStuffs("ExoticBonusQTY", 17, 0) + (FarmingStuffs("ExoticBonusQTY", 18, 0) + Summoning("VaultUpgBonus", 85, 0)))))) / 100) * (1 + FarmingStuffs("ExoticBonusQTY", 19, 0) / 100) * (1 + FarmingStuffs("ExoticBonusQTY", 20, 0) / 100)
+```
+
+**Uses:** `AchieveStatus`, `FarmingStuffs`, `Ninja`, `Summoning`  
+**Reads:** `CustomLists`, `DNSM`, `FarmCrop`  
+
+**Engine residue:** `post-increment`, `uncounted-loop`
+
+### CropsBonusValue
+
+**Inputs:** `t`, `i`
+
+```
+if i == 69420 then min(10000 * (1
+  + (FarmingStuffs("ExoticBonusQTY", 23, 0) + (FarmingStuffs("ExoticBonusQTY", 24, 0) + FarmingStuffs("ExoticBonusQTY", 25, 0)))
+  / 100), round((1 + FarmingStuffs("LandRankUpgBonusTOTAL", 1, 0) / 100)
+  * max(1, FarmingStuffs("BasketUpgQTY", 99, 6))
+  * (1 + (FarmingStuffs("LankRankUpgBonus", 1, 0) * save.FarmRank[0][floor(t)] + Summoning("VotingBonusz", 29, 0)) / 100))) else min(10000
+  * (1 + (FarmingStuffs("ExoticBonusQTY", 23, 0) + (FarmingStuffs("ExoticBonusQTY", 24, 0) + FarmingStuffs("ExoticBonusQTY", 25, 0)))
+  / 100), round(max(1, floor(1 + (randomFloat() + (FarmingStuffs("BasketUpgQTY", 0, 5) + (FarmingStuffs("ExoticBonusQTY", 28, 0) + FarmingStuffs("ExoticBonusQTY", 29, 0))) / 100)))
+  * (1 + FarmingStuffs("LandRankUpgBonusTOTAL", 1, 0) / 100)
+  * max(1, FarmingStuffs("BasketUpgQTY", 99, 6))
+  * (1 + (FarmingStuffs("LankRankUpgBonus", 1, 0) * save.FarmRank[0][floor(t)] + Summoning("VotingBonusz", 29, 0)) / 100)))
+```
+
+**Uses:** `FarmingStuffs`, `Summoning`  
+**Reads:** `FarmRank`  
+
+### CropSCbonMulti
+
+```
+(1 + MainframeBonus(17) / 100)
+  * (1 + (Summoning("GrimoireUpgBonus", 22, 0)
+  + (FarmingStuffs("ExoticBonusQTY", 40, 0) + Summoning("VaultUpgBonus", 79, 0)))
+  / 100)
+```
+
+**Uses:** `FarmingStuffs`, `MainframeBonus`, `Summoning`  
+
+### CropSCbonus
+
+**Inputs:** `t`
+
+```
+if t == 0 and Ninja("EmporiumBonus", 27, 0) == 1 then 20
+  * round(len(save.FarmCrop)) * FarmingStuffs("CropSCbonMulti", 0, 0) else if t == 1 and Ninja("EmporiumBonus", 24, 0) == 1 then pow(1.02, round(len(save.FarmCrop)))
+  * FarmingStuffs("CropSCbonMulti", 0, 0) else if t == 2 and Ninja("EmporiumBonus", 25, 0) == 1 then 8
+  * round(len(save.FarmCrop)) * FarmingStuffs("CropSCbonMulti", 0, 0) else if t == 3 and Ninja("EmporiumBonus", 26, 0) == 1 then pow(1.1, round(len(save.FarmCrop)))
+  * FarmingStuffs("CropSCbonMulti", 0, 0) else if t == 4 and Ninja("EmporiumBonus", 23, 0) == 1 then 15
+  * round(len(save.FarmCrop)) * FarmingStuffs("CropSCbonMulti", 0, 0) else if t == 5 and Ninja("EmporiumBonus", 28, 0) == 1 then 7
+  * round(len(save.FarmCrop)) * FarmingStuffs("CropSCbonMulti", 0, 0) else if t == 6 and Ninja("EmporiumBonus", 29, 0) == 1 then 0.1
+  * round(len(save.FarmCrop)) * FarmingStuffs("CropSCbonMulti", 0, 0) else if t == 7 and Ninja("EmporiumBonus", 38, 0) == 1 then round(max(0, len(save.FarmCrop)
+  - 100)) * FarmingStuffs("CropSCbonMulti", 0, 0) else if t == 8 and Ninja("EmporiumBonus", 40, 0) == 1 then 5
+  * round(max(0, len(save.FarmCrop)
+  - 200)) * FarmingStuffs("CropSCbonMulti", 0, 0) else if t == 9 and Ninja("EmporiumBonus", 44, 0) == 1 then round(max(0, floor((len(save.FarmCrop) - 200) / 10)))
+  * FarmingStuffs("CropSCbonMulti", 0, 0) else 0
+```
+
+**Uses:** `FarmingStuffs`, `Ninja`  
+**Reads:** `FarmCrop`  
+
+### CropsOnVine
+
+```
+floor(1 + (randomFloat() + (FarmingStuffs("BasketUpgQTY", 0, 1)
+  + (20 * save.GemItemsPurchased[139] + (FarmingStuffs("ExoticBonusQTY", 31, 0) + FarmingStuffs("ExoticBonusQTY", 32, 0) + FarmingStuffs("ExoticBonusQTY", 33, 0))))
+  / 100))
+```
+
+**Uses:** `FarmingStuffs`  
+**Reads:** `GemItemsPurchased`  
+
+### CropType
+
+**Inputs:** `t`
+
+```
+round(CustomLists.SeedInfo[floor(max(0, save.FarmPlot[floor(t)][0]))][2]
+  + save.FarmPlot[floor(t)][2])
+```
+
+**Reads:** `CustomLists`, `FarmPlot`  
+
+### ExoticBonusQTY
+
+**Inputs:** `t`
+
+```
+if cache.DNSM.ExoticFarmBon is not set or t == -1:
+    _ = []
+    cache.DNSM = _
+    cache.DNSM.ExoticFarmBon = _
+    cache.DNSM.ExoticFarmDN = 0
+    for i in range(80): # walks save.FarmUpg[20..99]
+        cache.DNSM.ExoticFarmDN += ceil(save.FarmUpg[round(20 + i)])
+        if CustomLists.MarketExoticInfo[i][4] == 1:
+            cache.DNSM.ExoticFarmBon.push(CustomLists.MarketExoticInfo[i][3] * (save.FarmUpg[round(20 + i)] / (1000 + save.FarmUpg[round(20 + i)])))
+        else:
+            cache.DNSM.ExoticFarmBon.push(CustomLists.MarketExoticInfo[i][3] * save.FarmUpg[round(20 + i)])
+    cache.DNSM.ExoticFarmBon.push(cache.DNSM.ExoticFarmDN)
+    if cache.DNSM.ExoticFarmDN is set:
+        deletee.ExoticFarmDN
+return if t == -1 then 0 else if t == 99 then cache.DNSM.ExoticFarmBon[80] else cache.DNSM.ExoticFarmBon[floor(t)]
+```
+
+**Uses:** `push`  
+**Reads:** `CustomLists`, `DNSM`, `FarmUpg`  
+
+### ExoticLVQTY
+
+**Inputs:** `t`
+
+```
+ceil((Log2(t) / 2 + getLOG(t))
+  * (1 + FarmingStuffs("ExoticBonusQTY", 38, 0) / 100)
+  * (1 + Thingies("LegendPTS_bonus", 8, 0) / 100))
+```
+
+**Uses:** `FarmingStuffs`, `Log2`, `Thingies`, `getLOG`  
+
+### ExoticPurchasesAllowed
+
+```
+round(4 + (Minehead("BonusQTY", 8, 0)
+  + (8 * Summoning("EventShopOwned", 43, 0)
+  + (SushiStuff("RoG_BonusQTY", 33, 0) + 3 * Dreamstuff("CloudBonus", 66)))))
+```
+
+**Uses:** `Dreamstuff`, `Minehead`, `Summoning`, `SushiStuff`  
+
+### FarmingEXP
+
+```
+max(1, FarmingStuffs("BasketUpgQTY", 99, 4))
+  * SkillStats("AllSkillxpMULTI")
+  * (1 + (FarmingStuffs("BasketUpgQTY", 0, 3)
+  + (GamingStatType("MSA_Bonus", 6, 0)
+  + 25 * RiftStuff("RiftSkillBonus,15", 0)
+  + (MealBonus("zFarmExp") + (ArcadeBonus(36 = +{% Farming EXP) + (FarmingStuffs("ExoticBonusQTY", 21, 0) + Summoning("VaultUpgBonus", 77, 0))))))
+  / 100) * (1 + FarmingStuffs("ExoticBonusQTY", 22, 0)
+  / 100) * (1 + Summoning("WinBonus", 8, 0)
+  / 100) * (1 + (cache.DNSM.AlchVials["6FarmEXP"]
+  + (ArbitraryCode("StatueBonusGiven25")
+  + (2 * RunCodeOfTypeXforThingY("CardLv", "w6b2") + Ninja("PristineBon", 9, 0)))
+  + (MainframeBonus(16) + (cache.DNSM.StarSigns[66] + (GuildBonuses(14 = Skilley Skillet) + (10 * AchieveStatus(360 = Science Undergrad) + (15 * AchieveStatus(356 = Major Overgrowth) + Summoning("VotingBonusz", 29, 0)))))))
+  / 100) * (1 + (Breeding("ShinyBonusS", "Nah", 24, -1)
+  + 2 * save.Tasks[2][5][2]) / 100)
+  * (1 + FarmingStuffs("LandRankUpgBonusTOTAL", 4, 0)
+  / 100) * (1 + getbonus2(1, 206, -1)
+  / 100)
+```
+
+**Uses:** `AchieveStatus`, `ArbitraryCode`, `ArcadeBonus`, `Breeding`, `FarmingStuffs`, `GamingStatType`, `GuildBonuses`, `MainframeBonus`, `MealBonus`, `Ninja`, `RiftStuff`, `RunCodeOfTypeXforThingY`, `SkillStats`, `Summoning`, `getbonus2`  
+**Reads:** `DNSM`, `Tasks`  
+
+**Follows on to:** [AllSkillxpMULTI](SkillStats.md#allskillxpmulti)
+
+### GrowthRate
+
+```
+max(1, FarmingStuffs("BasketUpgQTY", 99, 2))
+  * (1 + (FarmingStuffs("BasketUpgQTY", 0, 2)
+  + (cache.DNSM.AlchVials["6FarmSpd"] + FarmingStuffs("ExoticBonusQTY", 30, 0)))
+  / 100) * (1 + Summoning("WinBonus", 2, 0)
+  / 100)
+```
+
+**Uses:** `FarmingStuffs`, `Summoning`  
+**Reads:** `DNSM`  
+
+### GrowthReq
+
+**Inputs:** `t`
+
+```
+if save.FarmPlot[floor(t)][0] == 6 then 25200
+  * FarmingStuffs("GrowthRate", 0, 0) else 14400
+  * pow(1.5, save.FarmPlot[floor(t)][0])
+```
+
+**Uses:** `FarmingStuffs`  
+**Reads:** `FarmPlot`  
+
+### LandRank5thColumnMaxLV
+
+```
+round(1 + (Summoning("GrimoireUpgBonus", 9, 0)
+  + ceil(FarmingStuffs("ExoticBonusQTY", 15, 0)))
+  + Thingies("LegendPTS_bonus", 3, 0))
+```
+
+**Uses:** `FarmingStuffs`, `Summoning`, `Thingies`  
+
+### LandRankUpgBonusTOTAL
+
+**Inputs:** `t`
+
+```
+if t == 0 then (1 + FarmingStuffs("LankRankUpgBonus", 3, 0)
+  / 100) * (1 + FarmingStuffs("LankRankUpgBonus", 10, 0)
+  / 100) * (1 + FarmingStuffs("LankRankUpgBonus", 15, 0)
+  / 100) else if t == 1 then FarmingStuffs("LankRankUpgBonus", 8, 0)
+  + FarmingStuffs("LankRankUpgBonus", 17, 0) else if t == 2 then FarmingStuffs("LankRankUpgBonus", 6, 0)
+  + FarmingStuffs("LankRankUpgBonus", 13, 0) else if t == 3 then FarmingStuffs("LankRankUpgBonus", 7, 0)
+  + (FarmingStuffs("LankRankUpgBonus", 11, 0)
+  + FarmingStuffs("LankRankUpgBonus", 18, 0)) else if t == 4 then FarmingStuffs("LankRankUpgBonus", 5, 0)
+  + (FarmingStuffs("LankRankUpgBonus", 12, 0)
+  + FarmingStuffs("LankRankUpgBonus", 16, 0)) else 1
+```
+
+**Uses:** `FarmingStuffs`  
+
+### LankRankEXPreq
+
+**Inputs:** `t`
+
+```
+(7 * save.FarmRank[0][floor(t)] + 25 * floor(save.FarmRank[0][floor(t)] / 5) + 10)
+  * pow(1.11, save.FarmRank[0][floor(t)])
+```
+
+**Reads:** `FarmRank`  
+
+### LankRankPTSleft
+
+```
+cache.DNSM.FarmiDNm = 0
+for i in range(36):
+    cache.DNSM.FarmiDNm = round(cache.DNSM.FarmiDNm + save.FarmRank[0][i])
+for i in range(20):
+    cache.DNSM.FarmiDNm = round(cache.DNSM.FarmiDNm - save.FarmRank[2][i])
+return cache.DNSM.FarmiDNm
+```
+
+**Reads:** `DNSM`, `FarmRank`  
+
+### LankRankUpgBonus
+
+**Inputs:** `t`
+
+```
+if t == 4 or t == 9 or t == 14 or t == 19 then max(1, getbonus2(1, 207, -1))
+  * (1 + FarmingStuffs("ExoticBonusQTY", 14, 0)
+  / 100) * CustomLists.NinjaInfo[36 = LankRankUpgBonus][floor(t)]
+  * save.FarmRank[2][floor(t)] else max(1, getbonus2(1, 207, -1))
+  * (1 + FarmingStuffs("ExoticBonusQTY", 14, 0)
+  / 100) * (1.7 * CustomLists.NinjaInfo[36 = LankRankUpgBonus][floor(t)]
+  * save.FarmRank[2][floor(t)] / (save.FarmRank[2][floor(t)] + 80))
+```
+
+**Uses:** `FarmingStuffs`, `getbonus2`  
+**Reads:** `CustomLists`, `FarmRank`  
+
+### MarketCostQTY
+
+**Inputs:** `t`, `i`
+
+```
+cache.DNSM.FarmiDNmcqty = max(0.001, 1 - Thingies("EmperorBon", 2, 0) / (Thingies("EmperorBon", 2, 0) + 100)) * CustomLists.MarketInfo[round(i + 8 * t)][4] * pow(CustomLists.MarketInfo[round(i + 8 * t)][5], save.FarmUpg[round(2 + i + 8 * t)])
+if t == 0:
+    cache.DNSM.FarmiDNmcqty *= max(0.1, 1 - FarmingStuffs("ExoticBonusQTY", 34, 0) / 100) * max(0.1, 1 - FarmingStuffs("ExoticBonusQTY", 35, 0) / 100)
+if t == 1:
+    cache.DNSM.FarmiDNmcqty *= max(0.1, 1 - FarmingStuffs("ExoticBonusQTY", 36, 0) / 100) * max(0.1, 1 - FarmingStuffs("ExoticBonusQTY", 37, 0) / 100)
+return if cache.DNSM.FarmiDNmcqty < 100000000 then floor(cache.DNSM.FarmiDNmcqty) else cache.DNSM.FarmiDNmcqty
+```
+
+**Uses:** `FarmingStuffs`, `Thingies`  
+**Reads:** `CustomLists`, `DNSM`, `FarmUpg`  
+
+### MarketCostType
+
+**Inputs:** `t`, `i`
+
+```
+if i == 0 and t == 0:
+    _ = CustomLists.MarketInfo[0 = MarketCostType][2] + CustomLists.MarketInfo[0 = MarketCostType][3] * (save.FarmUpg[2] + (2 * floor(save.FarmUpg[2] / 3) + floor(save.FarmUpg[2] / 4)))
+elif t == 3:
+else:
+    _ = CustomLists.MarketInfo[round(i + 8 * t)][2] + CustomLists.MarketInfo[round(i + 8 * t)][3] * save.FarmUpg[round(2 + i + 8 * t)]
+e.FarmiDNmct = _
+return if cache.DNSM.FarmiDNmct < 100000000 then floor(cache.DNSM.FarmiDNmct) else cache.DNSM.FarmiDNmct
+```
+
+**Uses:** `__cast`, `getBehavior`  
+**Reads:** `CustomLists`, `DNSM`, `FarmUpg`, `PixelHelperActor`  
+
+### MarketMaxLV
+
+**Inputs:** `t`, `i`
+
+```
+if i == 0 or t == 1 and i == 5 then floor(CustomLists.MarketInfo[round(i
+  + 8 * t)][7]) else floor(ResearchStuff("Grid_Bonus", 171, 0)
+  + CustomLists.MarketInfo[round(i
+  + 8 * t)][7])
+```
+
+**Uses:** `ResearchStuff`  
+**Reads:** `CustomLists`  
+
+### MarketUpgUnlocked
+
+**Inputs:** `t`
+
+```
+if (t == 3):
+    return 8
+cache.DNSM.FarmiDN = 8
+for i in range(8):
+    if FarmingStuffs("CropsFound", 1, 0) < CustomLists.MarketInfo[round(i + 8 * t)][6]:
+        cache.DNSM.FarmiDN = i
+        break
+return cache.DNSM.FarmiDN
+```
+
+**Uses:** `FarmingStuffs`  
+**Reads:** `CustomLists`, `DNSM`  
+
+### MedalSeedsAvailable
+
+```
+min(50, Spelunk("DoWeHaveLoreN1", 3, 0))
+```
+
+**Uses:** `Spelunk`  
+
+### NextCropChance
+
+**Inputs:** `t`
+
+```
+if save.Lv0[16] < 2 then 0 else if t == 99 then (1
+  + FarmingStuffs("BasketUpgQTY", 0, 4)
+  / 100) * (1 + Summoning("WinBonus", 10, 0)
+  / 100) * (1 + Holes("LampBonuses", 2, 0)
+  / 100) * (1 + SushiStuff("RoG_BonusQTY", 35, 0)
+  / 100) * (1 + cache.DNSM.AlchBubbles.W10AllCharz
+  / 100) * (1 + cache.DNSM.AlchBubbles.Y6
+  / 100) * (1 + cache.DNSM.AlchVials["6FarmEvo"]
+  / 100) * (1 + 50 * RunCodeOfTypeXforThingY("CardLv", "w7b5")
+  / 100) * (1 + MealBonus("zCropEvo")
+  / 100) * (1 + Summoning("VaultUpgBonus", 78, 0)
+  / 100) * (1 + Holes("MonumentROGbonuses", 2, 4)
+  / 100) * (1 + StampBonus("CropEvo")
+  / 100) * (1 + Summoning("GrimoireUpgBonus", 14, 0)
+  / 100) * (1 + MealBonus("zCropEvoSumm")
+  * ceil((save.Lv0[18] + 1) / 50)
+  / 100) * (1 + 5 * AchieveStatus(355 = Lil' Overgrowth)
+  / 100) * max(1, RandomEvent("KillroyBonuses", 1, 0))
+  * max(1, FarmingStuffs("BasketUpgQTY", 99, 1))
+  * (1 + 15 * RiftStuff("RiftSkillBonus,15", 1)
+  / 100) * (1 + cache.DNSM.StarSigns[65]
+  * save.Lv0[16] / 100) * max(1, FarmingStuffs("LandRankUpgBonusTOTAL", 0, 0))
+  * max(1, getbonus2(1, 205, -1))
+  * (1 + (FarmingStuffs("LankRankUpgBonus", 0, 0)
+  * save.FarmRank[0][0] + Summoning("VotingBonusz", 29, 0))
+  / 100) * (1 + FarmingStuffs("ExoticBonusQTY", 0, 0)
+  / 100) * (1 + Minehead("Button_Bonuses", 5, 0)
+  / 100) * (1 + FarmingStuffs("ExoticBonusQTY", 1, 0)
+  / 100) * (1 + FarmingStuffs("StickerBonus", 4, 0)
+  / 100) * (1 + FarmingStuffs("ExoticBonusQTY", 2, 0)
+  / 100) * (1 + FarmingStuffs("ExoticBonusQTY", 3, 0)
+  / 100) * (1 + (max(0, save.Lv0[16]
+  - 50) * FarmingStuffs("ExoticBonusQTY", 4, 0)
+  + (max(0, save.Lv0[16] - 100) * FarmingStuffs("ExoticBonusQTY", 5, 0)
+  + (max(0, save.Lv0[16] - 150) * FarmingStuffs("ExoticBonusQTY", 6, 0) + (max(0, save.Lv0[16] - 200) * FarmingStuffs("ExoticBonusQTY", 7, 0) + max(0, save.Lv0[16] - 250) * FarmingStuffs("ExoticBonusQTY", 8, 0)))))
+  / 100) else if FarmingStuffs("CropType", t, 0) == CustomLists.SeedInfo[floor(save.FarmPlot[floor(t)][0])][3] then 0 else (1
+  + FarmingStuffs("BasketUpgQTY", 0, 4)
+  / 100) * (1 + Summoning("WinBonus", 10, 0)
+  / 100) * (1 + Holes("LampBonuses", 2, 0)
+  / 100) * (1 + SushiStuff("RoG_BonusQTY", 35, 0)
+  / 100) * (1 + cache.DNSM.AlchBubbles.W10AllCharz
+  / 100) * (1 + cache.DNSM.AlchBubbles.Y6
+  / 100) * (1 + cache.DNSM.AlchVials["6FarmEvo"]
+  / 100) * (1 + 50 * RunCodeOfTypeXforThingY("CardLv", "w7b5")
+  / 100) * (1 + MealBonus("zCropEvo")
+  / 100) * (1 + Summoning("VaultUpgBonus", 78, 0)
+  / 100) * (1 + Holes("MonumentROGbonuses", 2, 4)
+  / 100) * (1 + StampBonus("CropEvo")
+  / 100) * (1 + Summoning("GrimoireUpgBonus", 14, 0)
+  / 100) * (1 + MealBonus("zCropEvoSumm")
+  * ceil((save.Lv0[18] + 1) / 50)
+  / 100) * (1 + 5 * AchieveStatus(355 = Lil' Overgrowth)
+  / 100) * max(1, RandomEvent("KillroyBonuses", 1, 0))
+  * max(1, FarmingStuffs("BasketUpgQTY", 99, 1))
+  * (1 + 15 * RiftStuff("RiftSkillBonus,15", 1)
+  / 100) * (1 + cache.DNSM.StarSigns[65]
+  * save.Lv0[16] / 100) * max(1, FarmingStuffs("LandRankUpgBonusTOTAL", 0, 0))
+  * max(1, getbonus2(1, 205, -1))
+  * (1 + (FarmingStuffs("LankRankUpgBonus", 0, 0)
+  * save.FarmRank[0][floor(t)] + Summoning("VotingBonusz", 29, 0))
+  / 100) * (1 + FarmingStuffs("ExoticBonusQTY", 0, 0)
+  / 100) * (1 + Minehead("Button_Bonuses", 5, 0)
+  / 100) * (1 + FarmingStuffs("ExoticBonusQTY", 1, 0)
+  / 100) * (1 + FarmingStuffs("StickerBonus", 4, 0)
+  / 100) * (1 + FarmingStuffs("ExoticBonusQTY", 2, 0)
+  / 100) * (1 + FarmingStuffs("ExoticBonusQTY", 3, 0)
+  / 100) * (1 + (max(0, save.Lv0[16]
+  - 50) * FarmingStuffs("ExoticBonusQTY", 4, 0)
+  + (max(0, save.Lv0[16] - 100) * FarmingStuffs("ExoticBonusQTY", 5, 0)
+  + (max(0, save.Lv0[16] - 150) * FarmingStuffs("ExoticBonusQTY", 6, 0) + (max(0, save.Lv0[16] - 200) * FarmingStuffs("ExoticBonusQTY", 7, 0) + max(0, save.Lv0[16] - 250) * FarmingStuffs("ExoticBonusQTY", 8, 0)))))
+  / 100) * n.__cast(save.PixelHelperActor[24].behaviors.getBehavior("ActorEvents_623"), xa)._GenINFO[68][floor(save.FarmPlot[floor(t)][0])]
+  * pow(FarmingStuffs("NextCropChanceDENOM", CustomLists.SeedInfo[floor(save.FarmPlot[floor(t)][0])][6], 0), save.FarmPlot[floor(t)][2])
+```
+
+**Uses:** `AchieveStatus`, `FarmingStuffs`, `Holes`, `MealBonus`, `Minehead`, `RandomEvent`, `RiftStuff`, `RunCodeOfTypeXforThingY`, `StampBonus`, `Summoning`, `SushiStuff`, `__cast`, `getBehavior`, `getbonus2`  
+**Reads:** `CustomLists`, `DNSM`, `FarmPlot`, `FarmRank`, `Lv0`, `PixelHelperActor`  
+
+**Engine residue:** `engine-behavior`, `engine-cast`
+
+### NextCropChanceDENOM
+
+**Inputs:** `t`
+
+```
+if t == 0.000069 then 1 / pow(10, 110) else t
+```
+
+### NextOGchance
+
+**Inputs:** `t`
+
+```
+pow(0.4, save.FarmPlot[floor(t)][5] + 1)
+  * max(1, FarmingStuffs("BasketUpgQTY", 1, 3))
+  * (1 + Ninja("PristineBon", 11, 0) / 100)
+  * (1 + cache.DNSM.StarSigns[67] / 100)
+  * (1 + 2 * save.Tasks[2][5][2] / 100)
+  * (1 + 15 * AchieveStatus(365 = Big Time Land Owner) / 100)
+  * (1 + FarmingStuffs("LandRankUpgBonusTOTAL", 3, 0) / 100)
+  * (1 + FarmingStuffs("ExoticBonusQTY", 26, 0) / 100)
+  * (1 + FarmingStuffs("ExoticBonusQTY", 27, 0) / 100)
+```
+
+**Uses:** `AchieveStatus`, `FarmingStuffs`, `Ninja`  
+**Reads:** `DNSM`, `FarmPlot`, `Tasks`  
+
+### NumberOfBigStickers
+
+```
+7
+```
+
+### OGmulti
+
+**Inputs:** `t`
+
+```
+min(1000000000, max(1, pow(2, save.FarmPlot[floor(t)][5])))
+```
+
+**Reads:** `FarmPlot`  
+
+### OGunlocked
+
+```
+if save.FarmUpg[10] >= 1 then 1 else 0
+```
+
+**Reads:** `FarmUpg`  
+
+### PCTofExoticPurchasesFREE
+
+```
+min(80, 30 * Summoning("EventShopOwned", 43, 0))
+  + min(25, 25 * Minehead("BonusQTY", 8, 0))
+```
+
+**Uses:** `Minehead`, `Summoning`  
+
+### PlotOwned
+
+```
+round(min(36, 1 + (FarmingStuffs("BasketUpgQTY", 0, 0)
+  + (save.GemItemsPurchased[135] + min(3, save.Tasks[2][5][2])))))
+```
+
+**Uses:** `FarmingStuffs`  
+**Reads:** `GemItemsPurchased`, `Tasks`  
+
+### StickerBonus
+
+**Inputs:** `t`
+
+```
+(1 + (ResearchStuff("Grid_Bonus", 68, 2) + 30 * Summoning("EventShopOwned", 37, 0))
+  / 100) * (1 + 20 * GamingStatType("SuperBitType", 62, 0)
+  / 100) * save.Research[9][floor(t)]
+  * CustomLists.Research[25 = StickerBonus][floor(t)]
+```
+
+**Uses:** `GamingStatType`, `ResearchStuff`, `Summoning`  
+**Reads:** `CustomLists`, `Research`  
+
+### StickerDMGmulti
+
+```
+if ResearchStuff("FarmingStickerDMG_unlocked", 0, 0) == 1 then 1
+  + ResearchStuff("Grid_Bonus", 47, 0)
+  * FarmingStuffs("TotalStickers", 0, 0)
+  / 100 else 1
+```
+
+**Uses:** `FarmingStuffs`, `ResearchStuff`  
+
+### StickerOdds
+
+**Inputs:** `t`
+
+```
+FarmingStuffs("StickerOddsMulti", 0, 0)
+  / (5000 * pow(7, t) * pow(max(10
+  - save.Research[9][floor(t)], 5), save.Research[9][floor(t)]))
+```
+
+**Uses:** `FarmingStuffs`  
+**Reads:** `Research`  
+
+### StickerOddsMulti
+
+```
+max(1, pow(2, min(12, save.OptionsListAccount[607]))
+  + 1500 * max(0, save.OptionsListAccount[607] - 11))
+  * (1 + ResearchStuff("Grid_Bonus", 67, 2)
+  / 100) * (1 + ResearchStuff("Grid_Bonus", 88, 0)
+  / 100) * (1 + FarmingStuffs("StickerBonus", 5, 0)
+  / 100) * (1 + ArcadeBonus(64 = +{% Megacrop Chance)
+  / 100) * (1 + 0.02 * GamingStatType("SuperBitType", 55, 0)
+  * max(0, save.Lv0[16] - 300)) * (1
+  + SushiStuff("RoG_BonusQTY", 55, 0)
+  / 100)
+```
+
+**Uses:** `ArcadeBonus`, `FarmingStuffs`, `GamingStatType`, `ResearchStuff`, `SushiStuff`  
+**Reads:** `Lv0`, `OptionsListAccount`  
+
+### StickersPerRow
+
+```
+cache.DNSM.StickerDN = 18
+for (FarmingStuffs("TotalStickers", 0, 0) > 4 * cache.DNSM.StickerDN):
+    cache.DNSM.StickerDN = floor(2.25 * cache.DNSM.StickerDN)
+return cache.DNSM.StickerDN
+```
+
+**Uses:** `FarmingStuffs`  
+**Reads:** `DNSM`  
+
+**Engine residue:** `uncounted-loop`
+
+### TotalStickers
+
+```
+if cache.DNSM.TotStickrz is not set:
+    cache.DNSM.TotStickrz = 0
+    for i in range(len(save.Research[9])):
+        cache.DNSM.TotStickrz = round(cache.DNSM.TotStickrz + save.Research[9][i])
+return round(cache.DNSM.TotStickrz)
+```
+
+**Reads:** `DNSM`, `Research`  

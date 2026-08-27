@@ -1,0 +1,83 @@
+{
+  "Eclectic Lazlo": {
+    "name": "Eclectic Lazlo",
+    "taskIndices": [2, 3, 18],
+    "health": 200,
+    "healthMultiplier": 2.6,
+    "x": 440,
+    "y": 90,
+    "xOffset": 0
+  },
+  "Decibop Box": {
+    "name": "Decibop Box",
+    "taskIndices": [1, 21, 2],
+    "health": 250,
+    "healthMultiplier": 2.8,
+    "x": 442,
+    "y": 95,
+    "xOffset": -5
+  },
+  "Mutalius Cuboid": {
+    "name": "Mutalius Cuboid",
+    "taskIndices": [5, 19, 4],
+    "health": 300,
+    "healthMultiplier": 2.7,
+    "x": 434,
+    "y": 105,
+    "xOffset": -15
+  },
+  "Jupiteye Major": {
+    "name": "Jupiteye Major",
+    "taskIndices": [6, 24, 18],
+    "health": 400,
+    "healthMultiplier": 2.5,
+    "x": 443,
+    "y": 100,
+    "xOffset": -10
+  },
+  "The Nugenator": {
+    "name": "The Nugenator",
+    "taskIndices": [17, 7, 0],
+    "health": 100,
+    "healthMultiplier": 3.7,
+    "x": 440,
+    "y": 95,
+    "xOffset": -5
+  },
+  "Fat Eggplonk": {
+    "name": "Fat Eggplonk",
+    "taskIndices": [4, 18, 19],
+    "health": 600,
+    "healthMultiplier": 2.3,
+    "x": 441,
+    "y": 91,
+    "xOffset": -1
+  },
+  "Mollo Gomm": {
+    "name": "Mollo Gomm",
+    "taskIndices": [0, 15, 18],
+    "health": 1000,
+    "healthMultiplier": 1.9,
+    "x": 440,
+    "y": 101,
+    "xOffset": -11
+  },
+  "Unit T-31": {
+    "name": "Unit T-31",
+    "taskIndices": [8, 9, 20],
+    "health": 200,
+    "healthMultiplier": 3,
+    "x": 438,
+    "y": 93,
+    "xOffset": -3
+  },
+  "SWR Containment": {
+    "name": "SWR Containment",
+    "taskIndices": [7, 23, 24],
+    "health": 350,
+    "healthMultiplier": 2.6,
+    "x": 439,
+    "y": 105,
+    "xOffset": -15
+  }
+}

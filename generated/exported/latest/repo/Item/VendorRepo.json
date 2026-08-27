@@ -1,0 +1,196 @@
+{
+  "0": {
+    "mapIndex": 0,
+    "stock": [
+      {"item": "FoodHealth1", "quantity": 750, "displayName": null},
+      {"item": "FoodHealth3", "quantity": 750, "displayName": null},
+      {"item": "FoodHealth2", "quantity": 750, "displayName": null},
+      {"item": "CraftMat3", "quantity": 5000, "displayName": null},
+      {"item": "FoodPotMana1", "quantity": 500, "displayName": null},
+      {"item": "FoodPotOr1", "quantity": 400, "displayName": null},
+      {"item": "FoodPotRe1", "quantity": 400, "displayName": null},
+      {"item": "FoodPotGr1", "quantity": 400, "displayName": null},
+      {"item": "OilBarrel1", "quantity": 1000, "displayName": null},
+      {"item": "StoneW1", "quantity": 12, "displayName": null},
+      {"item": "StoneA1", "quantity": 24, "displayName": null},
+      {"item": "StoneT1", "quantity": 16, "displayName": null},
+      {"item": "EquipmentRings7", "quantity": 1, "displayName": null},
+      {"item": "EquipmentStatues1", "quantity": 3, "displayName": null},
+      {"item": "SmithingHammerChisel", "quantity": 4, "displayName": null},
+      {"item": "StampA5", "quantity": 1, "displayName": null},
+      {"item": "StampA6", "quantity": 1, "displayName": null},
+      {"item": "StampA3", "quantity": 1, "displayName": null},
+      {"item": "InvBag104", "quantity": 1, "displayName": null},
+      {"item": "InvStorage2", "quantity": 1, "displayName": null},
+      {"item": "InvStorage6", "quantity": 1, "displayName": null},
+      {"item": "InvStorage7", "quantity": 1, "displayName": null},
+      {"item": "Quest86", "quantity": 1, "displayName": null},
+      {"item": "Quest104", "quantity": 1, "displayName": null},
+      {"item": "rtt0", "quantity": 50, "displayName": null},
+      {"item": "ResetFrag", "quantity": 1, "displayName": null}
+    ]
+  },
+  "27": {
+    "mapIndex": 27,
+    "stock": [
+      {"item": "FoodHealth3", "quantity": 1000, "displayName": null},
+      {"item": "FoodHealth2", "quantity": 1000, "displayName": null},
+      {"item": "FoodHealth5", "quantity": 1000, "displayName": null},
+      {"item": "FoodPotOr2", "quantity": 500, "displayName": null},
+      {"item": "FoodPotYe1", "quantity": 500, "displayName": null},
+      {"item": "StoneA2", "quantity": 6, "displayName": null},
+      {"item": "StampA12", "quantity": 1, "displayName": null},
+      {"item": "EquipmentPendant12", "quantity": 1, "displayName": null},
+      {"item": "Quest37", "quantity": 1, "displayName": null},
+      {"item": "InvBag105", "quantity": 2, "displayName": null},
+      {"item": "InvStorage8", "quantity": 1, "displayName": null},
+      {"item": "InvStorage12", "quantity": 1, "displayName": null},
+      {"item": "rtt0", "quantity": 30, "displayName": null},
+      {"item": "ResetFrag", "quantity": 1, "displayName": null}
+    ]
+  },
+  "50": {
+    "mapIndex": 50,
+    "stock": [
+      {"item": "FoodHealth6", "quantity": 25000, "displayName": null},
+      {"item": "FoodHealth7", "quantity": 25000, "displayName": null},
+      {"item": "FoodHealth4", "quantity": 25000, "displayName": null},
+      {"item": "Quest19", "quantity": 10000, "displayName": null},
+      {"item": "BobJoePickle", "quantity": 1, "displayName": null},
+      {"item": "StoneW2", "quantity": 12, "displayName": null},
+      {"item": "StoneA2", "quantity": 24, "displayName": null},
+      {"item": "StoneT2", "quantity": 16, "displayName": null},
+      {"item": "FoodPotOr2", "quantity": 20000, "displayName": null},
+      {"item": "FoodPotGr2", "quantity": 20000, "displayName": null},
+      {"item": "FoodPotRe2", "quantity": 20000, "displayName": null},
+      {"item": "InvBag106", "quantity": 1, "displayName": null},
+      {"item": "InvStorage9", "quantity": 1, "displayName": null},
+      {"item": "InvStorage10", "quantity": 1, "displayName": null},
+      {"item": "InvStorage13", "quantity": 1, "displayName": null},
+      {"item": "InvStorage15", "quantity": 1, "displayName": null},
+      {"item": "SmithingHammerChisel2", "quantity": 1, "displayName": null},
+      {"item": "StampC11", "quantity": 1, "displayName": null},
+      {"item": "rtt0", "quantity": 40, "displayName": null},
+      {"item": "ResetFrag", "quantity": 2, "displayName": null},
+      {"item": "Quest87", "quantity": 1, "displayName": null}
+    ]
+  },
+  "55": {
+    "mapIndex": 55,
+    "stock": [
+      {"item": "Line1", "quantity": 1, "displayName": null},
+      {"item": "Weight1", "quantity": 1, "displayName": null},
+      {"item": "Line5", "quantity": 1, "displayName": null},
+      {"item": "Weight5", "quantity": 1, "displayName": null},
+      {"item": "Weight10", "quantity": 1, "displayName": null},
+      {"item": "Line10", "quantity": 1, "displayName": null},
+      {"item": "Weight11", "quantity": 1, "displayName": null},
+      {"item": "StoneT1", "quantity": 2, "displayName": null},
+      {"item": "StoneT2", "quantity": 1, "displayName": null},
+      {"item": "StampB8", "quantity": 1, "displayName": null},
+      {"item": "StampA15", "quantity": 1, "displayName": null},
+      {"item": "NPCtoken27", "quantity": 1, "displayName": null},
+      {"item": "ResetFrag", "quantity": 1, "displayName": null}
+    ]
+  },
+  "100": {
+    "mapIndex": 100,
+    "stock": [
+      {"item": "FoodHealth10", "quantity": 25000, "displayName": null},
+      {"item": "FoodHealth9", "quantity": 25000, "displayName": null},
+      {"item": "FoodHealth11", "quantity": 25000, "displayName": null},
+      {"item": "TrapBoxSet1", "quantity": 99, "displayName": null},
+      {"item": "WorshipSkull1", "quantity": 99, "displayName": null},
+      {"item": "StoneW3", "quantity": 12, "displayName": null},
+      {"item": "StoneA3", "quantity": 30, "displayName": null},
+      {"item": "StoneT3", "quantity": 21, "displayName": null},
+      {"item": "FoodPotOr3", "quantity": 20000, "displayName": null},
+      {"item": "FoodPotGr3", "quantity": 20000, "displayName": null},
+      {"item": "FoodPotRe3", "quantity": 20000, "displayName": null},
+      {"item": "InvBag107", "quantity": 1, "displayName": null},
+      {"item": "InvStorage16", "quantity": 1, "displayName": null},
+      {"item": "InvStorage17", "quantity": 1, "displayName": null},
+      {"item": "InvStorage18", "quantity": 1, "displayName": null},
+      {"item": "InvStorage19", "quantity": 1, "displayName": null},
+      {"item": "InvStorage20", "quantity": 1, "displayName": null},
+      {"item": "InvStorage21", "quantity": 1, "displayName": null},
+      {"item": "rtt0", "quantity": 60, "displayName": null},
+      {"item": "ResetFrag", "quantity": 3, "displayName": null},
+      {"item": "Quest57", "quantity": 1, "displayName": null},
+      {"item": "Quest67", "quantity": 1, "displayName": null},
+      {"item": "Whetstone", "quantity": 1, "displayName": null}
+    ]
+  },
+  "150": {
+    "mapIndex": 150,
+    "stock": [
+      {"item": "Quest65", "quantity": 1, "displayName": null},
+      {"item": "Quest66", "quantity": 1, "displayName": null},
+      {"item": "FoodHealth13", "quantity": 5000000, "displayName": null},
+      {"item": "FoodHealth12", "quantity": 5000000, "displayName": null},
+      {"item": "DNAgun0", "quantity": 10, "displayName": null},
+      {"item": "StoneW4", "quantity": 12, "displayName": null},
+      {"item": "StoneA4", "quantity": 30, "displayName": null},
+      {"item": "StoneT4", "quantity": 21, "displayName": null},
+      {"item": "FoodPotOr4", "quantity": 300000, "displayName": null},
+      {"item": "FoodPotGr4", "quantity": 300000, "displayName": null},
+      {"item": "FoodPotRe4", "quantity": 300000, "displayName": null},
+      {"item": "FoodPotYe4", "quantity": 300000, "displayName": null},
+      {"item": "InvBag108", "quantity": 1, "displayName": null},
+      {"item": "StampB41", "quantity": 1, "displayName": null},
+      {"item": "StampB38", "quantity": 1, "displayName": null},
+      {"item": "StampC12", "quantity": 1, "displayName": null},
+      {"item": "Quest83", "quantity": 1, "displayName": null}
+    ]
+  },
+  "200": {
+    "mapIndex": 200,
+    "stock": [
+      {"item": "FoodHealth14", "quantity": 7500000, "displayName": null},
+      {"item": "FoodHealth15", "quantity": 7500000, "displayName": null},
+      {"item": "OilBarrel6", "quantity": 200000, "displayName": null},
+      {"item": "StoneW5", "quantity": 12, "displayName": null},
+      {"item": "StoneA5", "quantity": 30, "displayName": null},
+      {"item": "StoneT5", "quantity": 21, "displayName": null},
+      {"item": "StampC22", "quantity": 1, "displayName": null},
+      {"item": "InvBag113", "quantity": 1, "displayName": null},
+      {"item": "Quest84", "quantity": 1, "displayName": null}
+    ]
+  },
+  "250": {
+    "mapIndex": 250,
+    "stock": [
+      {"item": "BoneJoePickle", "quantity": 1, "displayName": null},
+      {"item": "Quest80", "quantity": 1, "displayName": null},
+      {"item": "FoodHealth16", "quantity": 7500000, "displayName": null},
+      {"item": "FoodHealth17", "quantity": 7500000, "displayName": null},
+      {"item": "OilBarrel7", "quantity": 200000, "displayName": null},
+      {"item": "StoneW8", "quantity": 12, "displayName": null},
+      {"item": "StoneA7", "quantity": 30, "displayName": null},
+      {"item": "StoneT7", "quantity": 21, "displayName": null},
+      {"item": "StampC10", "quantity": 1, "displayName": null},
+      {"item": "InvBag114", "quantity": 1, "displayName": null},
+      {"item": "InvStorage26", "quantity": 1, "displayName": null},
+      {"item": "InvStorage27", "quantity": 1, "displayName": null},
+      {"item": "InvStorage28", "quantity": 1, "displayName": null}
+    ]
+  },
+  "300": {
+    "mapIndex": 300,
+    "stock": [
+      {"item": "TrophyReplica0", "quantity": 10, "displayName": null},
+      {"item": "EquipmentNametagReplica0", "quantity": 10, "displayName": null},
+      {"item": "FoodHealth18", "quantity": 9000000, "displayName": null},
+      {"item": "FoodHealth19", "quantity": 9000000, "displayName": null},
+      {"item": "Quest103", "quantity": 1, "displayName": null},
+      {"item": "StoneW9", "quantity": 4, "displayName": null},
+      {"item": "StoneA8", "quantity": 4, "displayName": null},
+      {"item": "StoneT8", "quantity": 4, "displayName": null},
+      {"item": "StampC26", "quantity": 1, "displayName": null},
+      {"item": "InvBag115", "quantity": 1, "displayName": null},
+      {"item": "InvStorage29", "quantity": 1, "displayName": null},
+      {"item": "InvStorage30", "quantity": 1, "displayName": null},
+      {"item": "Quest105", "quantity": 1, "displayName": null}
+    ]
+  }
+}

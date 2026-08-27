@@ -1,0 +1,917 @@
+{
+  "DropTable1": {
+    "name": "DropTable1",
+    "drops": [
+      {"item": "COIN", "chance": 0, "quantity": 1, "kind": "Coin", "questLink": null},
+      {
+        "item": "SmithingRecipes1",
+        "chance": 0.008,
+        "quantity": 27,
+        "kind": "Recipe",
+        "questLink": null
+      },
+      {"item": "EquipmentHats5", "chance": 0.01, "quantity": 1, "kind": "Item", "questLink": null},
+      {"item": "EquipmentPants10", "chance": 0.02, "quantity": 1, "kind": "Item", "questLink": null},
+      {"item": "StampB3", "chance": 0.0012, "quantity": 1, "kind": "Item", "questLink": null},
+      {"item": "Quest24", "chance": 0.5, "quantity": 3, "kind": "Item", "questLink": "Mutton4"},
+      {"item": "ObolBronze0", "chance": 0.001155, "quantity": 1, "kind": "Item", "questLink": null},
+      {
+        "item": "SuperDropTable1",
+        "chance": 0.004,
+        "quantity": 1,
+        "kind": "SubTable",
+        "questLink": null
+      }
+    ]
+  },
+  "DropTable2": {
+    "name": "DropTable2",
+    "drops": [
+      {"item": "COIN", "chance": 0, "quantity": 1, "kind": "Coin", "questLink": null},
+      {"item": "EquipmentStatues1", "chance": 0.12, "quantity": 1, "kind": "Item", "questLink": null},
+      {"item": "FoodPotOr2", "chance": 0.2, "quantity": 10, "kind": "Item", "questLink": null},
+      {"item": "rtt0", "chance": 0.02, "quantity": 1, "kind": "Item", "questLink": null},
+      {"item": "EquipmentShirts21", "chance": 0.01, "quantity": 1, "kind": "Item", "questLink": null},
+      {"item": "Quest21", "chance": 0.3, "quantity": 1, "kind": "Item", "questLink": "Funguy3"},
+      {"item": "Quest24", "chance": 0.5, "quantity": 4, "kind": "Item", "questLink": "Mutton4"},
+      {"item": "ObolBronze1", "chance": 0.001155, "quantity": 1, "kind": "Item", "questLink": null},
+      {
+        "item": "SuperDropTable1",
+        "chance": 0.0045,
+        "quantity": 1,
+        "kind": "SubTable",
+        "questLink": null
+      }
+    ]
+  },
+  "DropTable3": {
+    "name": "DropTable3",
+    "drops": [
+      {"item": "COIN", "chance": 0, "quantity": 1, "kind": "Coin", "questLink": null},
+      {"item": "EquipmentStatues5", "chance": 0.12, "quantity": 1, "kind": "Item", "questLink": null},
+      {
+        "item": "SmithingRecipes1",
+        "chance": 5e-05,
+        "quantity": 39,
+        "kind": "Recipe",
+        "questLink": null
+      },
+      {"item": "StoneT2", "chance": 0.03, "quantity": 1, "kind": "Item", "questLink": null},
+      {"item": "rtt0", "chance": 0.05, "quantity": 1, "kind": "Item", "questLink": null},
+      {"item": "Quest24", "chance": 0.5, "quantity": 6, "kind": "Item", "questLink": "Mutton4"},
+      {"item": "ObolBronze2", "chance": 0.001155, "quantity": 1, "kind": "Item", "questLink": null},
+      {
+        "item": "SuperDropTable1",
+        "chance": 0.005,
+        "quantity": 1,
+        "kind": "SubTable",
+        "questLink": null
+      }
+    ]
+  },
+  "DropTable3b": {
+    "name": "DropTable3b",
+    "drops": [
+      {"item": "COIN", "chance": 0, "quantity": 1, "kind": "Coin", "questLink": null},
+      {"item": "FoodPotRe1", "chance": 0.4, "quantity": 25, "kind": "Item", "questLink": null},
+      {"item": "FoodPotMana1", "chance": 0.4, "quantity": 25, "kind": "Item", "questLink": null},
+      {"item": "EquipmentStatues5", "chance": 0.09, "quantity": 1, "kind": "Item", "questLink": null},
+      {"item": "EquipmentStatues4", "chance": 0.05, "quantity": 1, "kind": "Item", "questLink": null},
+      {"item": "Quest24", "chance": 0.5, "quantity": 3, "kind": "Item", "questLink": "Mutton4"},
+      {
+        "item": "SuperDropTable1",
+        "chance": 0.0055,
+        "quantity": 1,
+        "kind": "SubTable",
+        "questLink": null
+      }
+    ]
+  },
+  "DropTable3c": {
+    "name": "DropTable3c",
+    "drops": [
+      {"item": "COIN", "chance": 0, "quantity": 1, "kind": "Coin", "questLink": null},
+      {"item": "FoodPotRe1", "chance": 0.4, "quantity": 25, "kind": "Item", "questLink": null},
+      {"item": "FoodPotMana1", "chance": 0.4, "quantity": 25, "kind": "Item", "questLink": null},
+      {"item": "Quest24", "chance": 0.5, "quantity": 3, "kind": "Item", "questLink": "Mutton4"},
+      {
+        "item": "SuperDropTable1",
+        "chance": 0.0055,
+        "quantity": 1,
+        "kind": "SubTable",
+        "questLink": null
+      }
+    ]
+  },
+  "DropTable4": {
+    "name": "DropTable4",
+    "drops": [
+      {"item": "COIN", "chance": 0, "quantity": 1, "kind": "Coin", "questLink": null},
+      {"item": "StoneA1", "chance": 0.03, "quantity": 1, "kind": "Item", "questLink": null},
+      {"item": "StoneT1", "chance": 0.03, "quantity": 1, "kind": "Item", "questLink": null},
+      {"item": "StampB11", "chance": 0.0009, "quantity": 1, "kind": "Item", "questLink": null},
+      {"item": "FoodPotGr1", "chance": 0.2, "quantity": 5, "kind": "Item", "questLink": null},
+      {"item": "StampA13", "chance": 0.00015, "quantity": 1, "kind": "Item", "questLink": null},
+      {"item": "ObolBronze3", "chance": 0.001155, "quantity": 1, "kind": "Item", "questLink": null},
+      {
+        "item": "SuperDropTable1",
+        "chance": 0.006,
+        "quantity": 1,
+        "kind": "SubTable",
+        "questLink": null
+      }
+    ]
+  },
+  "DropTable5": {
+    "name": "DropTable5",
+    "drops": [
+      {"item": "COIN", "chance": 0, "quantity": 1, "kind": "Coin", "questLink": null},
+      {"item": "Leaf1", "chance": 0.5, "quantity": 5, "kind": "Item", "questLink": null},
+      {"item": "StoneW1", "chance": 0.03, "quantity": 1, "kind": "Item", "questLink": null},
+      {"item": "StoneT1", "chance": 0.03, "quantity": 1, "kind": "Item", "questLink": null},
+      {"item": "FoodPotOr1", "chance": 0.1, "quantity": 5, "kind": "Item", "questLink": null},
+      {"item": "StampB9", "chance": 0.0015, "quantity": 1, "kind": "Item", "questLink": null},
+      {"item": "ObolSilver0", "chance": 0.000735, "quantity": 1, "kind": "Item", "questLink": null},
+      {
+        "item": "SuperDropTable1",
+        "chance": 0.006,
+        "quantity": 1,
+        "kind": "SubTable",
+        "questLink": null
+      }
+    ]
+  },
+  "SuperDropTable1": {
+    "name": "SuperDropTable1",
+    "drops": [
+      {"item": "COIN", "chance": 0, "quantity": 1, "kind": "Coin", "questLink": null},
+      {"item": "Trophy2", "chance": 0.0003, "quantity": 1, "kind": "Item", "questLink": null},
+      {"item": "SilverPen", "chance": 0.07, "quantity": 1, "kind": "Item", "questLink": null},
+      {"item": "TalentBook1", "chance": 0.1, "quantity": 3623100, "kind": "Talent", "questLink": null},
+      {"item": "ResetFrag", "chance": 0.1, "quantity": 1, "kind": "Item", "questLink": null},
+      {"item": "TalentBook1", "chance": 0.1, "quantity": 362450, "kind": "Talent", "questLink": null},
+      {"item": "FoodG4", "chance": 0.5, "quantity": 1, "kind": "Item", "questLink": null},
+      {"item": "ObolSilverMoney", "chance": 0.0315, "quantity": 1, "kind": "Item", "questLink": null},
+      {
+        "item": "ObolSilverDamage",
+        "chance": 0.03255,
+        "quantity": 1,
+        "kind": "Item",
+        "questLink": null
+      },
+      {"item": "ObolBronzeEXP", "chance": 0.03045, "quantity": 1, "kind": "Item", "questLink": null},
+      {"item": "StoneZ1", "chance": 0.85, "quantity": 2, "kind": "Item", "questLink": null}
+    ]
+  },
+  "DropTable5b": {
+    "name": "DropTable5b",
+    "drops": [
+      {"item": "COIN", "chance": 0, "quantity": 1, "kind": "Coin", "questLink": null},
+      {"item": "EquipmentStatues2", "chance": 0.07, "quantity": 1, "kind": "Item", "questLink": null},
+      {"item": "EquipmentStatues4", "chance": 0.05, "quantity": 1, "kind": "Item", "questLink": null},
+      {"item": "EquipmentStatues14", "chance": 0.05, "quantity": 1, "kind": "Item", "questLink": null},
+      {"item": "EquipmentStatues3", "chance": 0.05, "quantity": 1, "kind": "Item", "questLink": null},
+      {"item": "EquipmentStatues7", "chance": 0.05, "quantity": 1, "kind": "Item", "questLink": null},
+      {"item": "EquipmentStatues15", "chance": 0.02, "quantity": 1, "kind": "Item", "questLink": null}
+    ]
+  },
+  "DropTable5c": {
+    "name": "DropTable5c",
+    "drops": [
+      {"item": "COIN", "chance": 0, "quantity": 1, "kind": "Coin", "questLink": null},
+      {"item": "EquipmentStatues8", "chance": 0.05, "quantity": 1, "kind": "Item", "questLink": null},
+      {"item": "EquipmentStatues9", "chance": 0.05, "quantity": 1, "kind": "Item", "questLink": null},
+      {"item": "EquipmentStatues10", "chance": 0.05, "quantity": 1, "kind": "Item", "questLink": null}
+    ]
+  },
+  "DropTable6": {
+    "name": "DropTable6",
+    "drops": [
+      {"item": "COIN", "chance": 0, "quantity": 1, "kind": "Coin", "questLink": null},
+      {"item": "InvBag7", "chance": 0.0018, "quantity": 1, "kind": "Item", "questLink": null},
+      {"item": "FoodHealth6", "chance": 0.42, "quantity": 15, "kind": "Item", "questLink": null},
+      {"item": "FoodPotGr2", "chance": 0.4, "quantity": 25, "kind": "Item", "questLink": null},
+      {"item": "StampB15", "chance": 0.0006, "quantity": 1, "kind": "Item", "questLink": null},
+      {"item": "EquipmentStatues12", "chance": 0.07, "quantity": 1, "kind": "Item", "questLink": null},
+      {
+        "item": "Quest32",
+        "chance": 0.6,
+        "quantity": 1,
+        "kind": "Item",
+        "questLink": "XxX_Cattleprod_XxX3"
+      },
+      {"item": "Quest24", "chance": 0.5, "quantity": 7, "kind": "Item", "questLink": "Mutton4"},
+      {"item": "Quest23", "chance": 0.3, "quantity": 3, "kind": "Item", "questLink": "Mutton4"},
+      {"item": "ObolSilver1", "chance": 0.000735, "quantity": 1, "kind": "Item", "questLink": null},
+      {
+        "item": "SuperDropTable2",
+        "chance": 0.006,
+        "quantity": 1,
+        "kind": "SubTable",
+        "questLink": null
+      }
+    ]
+  },
+  "DropTable7": {
+    "name": "DropTable7",
+    "drops": [
+      {"item": "COIN", "chance": 0, "quantity": 1, "kind": "Coin", "questLink": null},
+      {"item": "InvStorage14", "chance": 0.0012, "quantity": 1, "kind": "Item", "questLink": null},
+      {"item": "StoneA2b", "chance": 0.005, "quantity": 1, "kind": "Item", "questLink": null},
+      {"item": "FoodHealth7", "chance": 0.42, "quantity": 15, "kind": "Item", "questLink": null},
+      {"item": "StampB16", "chance": 0.0004, "quantity": 1, "kind": "Item", "questLink": null},
+      {"item": "EquipmentStatues11", "chance": 0.04, "quantity": 1, "kind": "Item", "questLink": null},
+      {
+        "item": "Quest32",
+        "chance": 0.9,
+        "quantity": 1,
+        "kind": "Item",
+        "questLink": "XxX_Cattleprod_XxX3"
+      },
+      {"item": "Quest24", "chance": 0.5, "quantity": 8, "kind": "Item", "questLink": "Mutton4"},
+      {"item": "Quest23", "chance": 0.3, "quantity": 3, "kind": "Item", "questLink": "Mutton4"},
+      {"item": "ObolSilver2", "chance": 0.000735, "quantity": 1, "kind": "Item", "questLink": null},
+      {
+        "item": "SuperDropTable2",
+        "chance": 0.006,
+        "quantity": 1,
+        "kind": "SubTable",
+        "questLink": null
+      }
+    ]
+  },
+  "DropTable8": {
+    "name": "DropTable8",
+    "drops": [
+      {"item": "COIN", "chance": 0, "quantity": 1, "kind": "Coin", "questLink": null},
+      {"item": "MidnightCookie", "chance": 0.003, "quantity": 1, "kind": "Item", "questLink": null},
+      {"item": "StampA17", "chance": 0.01, "quantity": 1, "kind": "Item", "questLink": null},
+      {"item": "FoodPotRe3", "chance": 0.4, "quantity": 25, "kind": "Item", "questLink": null},
+      {"item": "StampB24", "chance": 0.00015, "quantity": 1, "kind": "Item", "questLink": null},
+      {"item": "EquipmentStatues13", "chance": 0.07, "quantity": 1, "kind": "Item", "questLink": null},
+      {"item": "Quest24", "chance": 0.5, "quantity": 8, "kind": "Item", "questLink": "Mutton4"},
+      {"item": "Quest23", "chance": 0.3, "quantity": 3, "kind": "Item", "questLink": "Mutton4"},
+      {"item": "ObolSilver3", "chance": 0.000735, "quantity": 1, "kind": "Item", "questLink": null},
+      {
+        "item": "SuperDropTable2",
+        "chance": 0.006,
+        "quantity": 1,
+        "kind": "SubTable",
+        "questLink": null
+      }
+    ]
+  },
+  "DropTable9": {
+    "name": "DropTable9",
+    "drops": [
+      {"item": "COIN", "chance": 0, "quantity": 1, "kind": "Coin", "questLink": null},
+      {"item": "StampB23", "chance": 0.001, "quantity": 1, "kind": "Item", "questLink": null},
+      {"item": "EquipmentHats27", "chance": 0.0001, "quantity": 1, "kind": "Item", "questLink": null},
+      {
+        "item": "SuperDropTable2",
+        "chance": 0.006,
+        "quantity": 1,
+        "kind": "SubTable",
+        "questLink": null
+      }
+    ]
+  },
+  "DropTable10": {
+    "name": "DropTable10",
+    "drops": [
+      {"item": "COIN", "chance": 0, "quantity": 1, "kind": "Coin", "questLink": null},
+      {"item": "StoneA2", "chance": 0.002, "quantity": 1, "kind": "Item", "questLink": null},
+      {"item": "StoneT1", "chance": 0.03, "quantity": 1, "kind": "Item", "questLink": null},
+      {"item": "FoodPotGr1", "chance": 0.2, "quantity": 5, "kind": "Item", "questLink": null},
+      {
+        "item": "SuperDropTable2",
+        "chance": 0.006,
+        "quantity": 1,
+        "kind": "SubTable",
+        "questLink": null
+      }
+    ]
+  },
+  "DropTable11": {
+    "name": "DropTable11",
+    "drops": [
+      {"item": "COIN", "chance": 0, "quantity": 1, "kind": "Coin", "questLink": null},
+      {"item": "Leaf2", "chance": 0.5, "quantity": 4, "kind": "Item", "questLink": null},
+      {"item": "StoneW2", "chance": 0.002, "quantity": 1, "kind": "Item", "questLink": null},
+      {"item": "StoneT1", "chance": 0.03, "quantity": 1, "kind": "Item", "questLink": null},
+      {"item": "FoodPotOr1", "chance": 0.07, "quantity": 5, "kind": "Item", "questLink": null},
+      {"item": "StampB13", "chance": 0.0003, "quantity": 1, "kind": "Item", "questLink": null},
+      {
+        "item": "SuperDropTable2",
+        "chance": 0.006,
+        "quantity": 1,
+        "kind": "SubTable",
+        "questLink": null
+      }
+    ]
+  },
+  "DropTable12": {
+    "name": "DropTable12",
+    "drops": [
+      {"item": "COIN", "chance": 0, "quantity": 1, "kind": "Coin", "questLink": null},
+      {"item": "StoneT2", "chance": 0.002, "quantity": 1, "kind": "Item", "questLink": null},
+      {"item": "StoneT1", "chance": 0.03, "quantity": 1, "kind": "Item", "questLink": null},
+      {"item": "StampA11", "chance": 0.0002, "quantity": 1, "kind": "Item", "questLink": null},
+      {"item": "FoodPotOr1", "chance": 0.07, "quantity": 5, "kind": "Item", "questLink": null},
+      {"item": "StampB21", "chance": 0.0001, "quantity": 1, "kind": "Item", "questLink": null},
+      {
+        "item": "SuperDropTable2",
+        "chance": 0.006,
+        "quantity": 1,
+        "kind": "SubTable",
+        "questLink": null
+      }
+    ]
+  },
+  "DropTable13": {
+    "name": "DropTable13",
+    "drops": [
+      {"item": "ExpBalloon1", "chance": 0.5, "quantity": 1, "kind": "Item", "questLink": null},
+      {"item": "PremiumGem", "chance": 1, "quantity": 4, "kind": "Item", "questLink": null},
+      {"item": "Timecandy1", "chance": 0.6, "quantity": 1, "kind": "Item", "questLink": null},
+      {"item": "Timecandy2", "chance": 0.4, "quantity": 1, "kind": "Item", "questLink": null},
+      {"item": "Timecandy3", "chance": 0.1, "quantity": 1, "kind": "Item", "questLink": null},
+      {"item": "Timecandy4", "chance": 0.03, "quantity": 1, "kind": "Item", "questLink": null},
+      {"item": "Timecandy5", "chance": 0.005, "quantity": 1, "kind": "Item", "questLink": null},
+      {"item": "Timecandy6", "chance": 0.0003, "quantity": 1, "kind": "Item", "questLink": null}
+    ]
+  },
+  "SuperDropTable2": {
+    "name": "SuperDropTable2",
+    "drops": [
+      {"item": "COIN", "chance": 0, "quantity": 1, "kind": "Coin", "questLink": null},
+      {"item": "SilverPen", "chance": 0.09, "quantity": 1, "kind": "Item", "questLink": null},
+      {"item": "Trophy2", "chance": 0.0003, "quantity": 1, "kind": "Item", "questLink": null},
+      {"item": "ResetFrag", "chance": 0.15, "quantity": 1, "kind": "Item", "questLink": null},
+      {"item": "FoodG3", "chance": 0.5, "quantity": 1, "kind": "Item", "questLink": null},
+      {"item": "ObolGold3", "chance": 0.01575, "quantity": 1, "kind": "Item", "questLink": null},
+      {"item": "ObolSilverLuck", "chance": 0.02625, "quantity": 1, "kind": "Item", "questLink": null},
+      {"item": "ObolBronzeDef", "chance": 0.03045, "quantity": 1, "kind": "Item", "questLink": null},
+      {"item": "StoneZ1", "chance": 0.7, "quantity": 3, "kind": "Item", "questLink": null}
+    ]
+  },
+  "DropTable14": {
+    "name": "DropTable14",
+    "drops": [
+      {"item": "COIN", "chance": 0, "quantity": 1, "kind": "Coin", "questLink": null},
+      {"item": "StampB30", "chance": 0.001, "quantity": 1, "kind": "Item", "questLink": null},
+      {"item": "PureWater", "chance": 0.022, "quantity": 1, "kind": "Item", "questLink": null},
+      {"item": "StampB36", "chance": 0.0006, "quantity": 1, "kind": "Item", "questLink": null},
+      {"item": "EquipmentStatues18", "chance": 0.05, "quantity": 1, "kind": "Item", "questLink": null},
+      {"item": "EquipmentStatues2", "chance": 0.03, "quantity": 1, "kind": "Item", "questLink": null},
+      {"item": "FoodPotOr3", "chance": 0.15, "quantity": 25, "kind": "Item", "questLink": null},
+      {"item": "Quest24", "chance": 0.5, "quantity": 8, "kind": "Item", "questLink": "Mutton4"},
+      {"item": "Quest23", "chance": 0.3, "quantity": 5, "kind": "Item", "questLink": "Mutton4"},
+      {"item": "Quest22", "chance": 0.2, "quantity": 3, "kind": "Item", "questLink": "Mutton4"},
+      {
+        "item": "ObolBronzeWorship",
+        "chance": 0.000945,
+        "quantity": 1,
+        "kind": "Item",
+        "questLink": null
+      },
+      {
+        "item": "SuperDropTable3",
+        "chance": 0.006,
+        "quantity": 1,
+        "kind": "SubTable",
+        "questLink": null
+      }
+    ]
+  },
+  "DropTable15": {
+    "name": "DropTable15",
+    "drops": [
+      {"item": "COIN", "chance": 0, "quantity": 1, "kind": "Coin", "questLink": null},
+      {"item": "StampC19", "chance": 0.0003, "quantity": 1, "kind": "Item", "questLink": null},
+      {"item": "PureWater", "chance": 0.025, "quantity": 1, "kind": "Item", "questLink": null},
+      {"item": "StampA20", "chance": 0.00015, "quantity": 1, "kind": "Item", "questLink": null},
+      {"item": "FoodHealth10", "chance": 0.5, "quantity": 15, "kind": "Item", "questLink": null},
+      {
+        "item": "SmithingRecipes3",
+        "chance": 0.002,
+        "quantity": 63,
+        "kind": "Recipe",
+        "questLink": null
+      },
+      {"item": "EquipmentStatues18", "chance": 0.04, "quantity": 1, "kind": "Item", "questLink": null},
+      {"item": "Quest24", "chance": 0.5, "quantity": 9, "kind": "Item", "questLink": "Mutton4"},
+      {"item": "Quest23", "chance": 0.3, "quantity": 5, "kind": "Item", "questLink": "Mutton4"},
+      {"item": "Quest22", "chance": 0.2, "quantity": 3, "kind": "Item", "questLink": "Mutton4"},
+      {
+        "item": "ObolBronzeTrapping",
+        "chance": 0.000945,
+        "quantity": 1,
+        "kind": "Item",
+        "questLink": null
+      },
+      {
+        "item": "SuperDropTable3",
+        "chance": 0.006,
+        "quantity": 1,
+        "kind": "SubTable",
+        "questLink": null
+      }
+    ]
+  },
+  "DropTable16": {
+    "name": "DropTable16",
+    "drops": [
+      {"item": "COIN", "chance": 0, "quantity": 1, "kind": "Coin", "questLink": null},
+      {"item": "StampB34", "chance": 0.0001, "quantity": 1, "kind": "Item", "questLink": null},
+      {"item": "PureWater", "chance": 0.027, "quantity": 1, "kind": "Item", "questLink": null},
+      {"item": "StampA27", "chance": 8e-05, "quantity": 1, "kind": "Item", "questLink": null},
+      {"item": "FoodPotYe2", "chance": 0.1, "quantity": 25, "kind": "Item", "questLink": null},
+      {"item": "EquipmentStatues4", "chance": 0.03, "quantity": 1, "kind": "Item", "questLink": null},
+      {"item": "Quest24", "chance": 0.5, "quantity": 10, "kind": "Item", "questLink": "Mutton4"},
+      {"item": "Quest22", "chance": 0.2, "quantity": 3, "kind": "Item", "questLink": "Mutton4"},
+      {"item": "Quest23", "chance": 0.3, "quantity": 5, "kind": "Item", "questLink": "Mutton4"},
+      {"item": "ObolBronzeCons", "chance": 0.000945, "quantity": 1, "kind": "Item", "questLink": null},
+      {
+        "item": "SuperDropTable3",
+        "chance": 0.006,
+        "quantity": 1,
+        "kind": "SubTable",
+        "questLink": null
+      }
+    ]
+  },
+  "DropTable17": {
+    "name": "DropTable17",
+    "drops": [
+      {"item": "COIN", "chance": 0, "quantity": 1, "kind": "Coin", "questLink": null},
+      {"item": "Leaf3", "chance": 0.5, "quantity": 3, "kind": "Item", "questLink": null},
+      {"item": "StampB25", "chance": 0.0012, "quantity": 1, "kind": "Item", "questLink": null},
+      {
+        "item": "SuperDropTable3",
+        "chance": 0.006,
+        "quantity": 1,
+        "kind": "SubTable",
+        "questLink": null
+      }
+    ]
+  },
+  "DropTable18": {
+    "name": "DropTable18",
+    "drops": [
+      {"item": "COIN", "chance": 0, "quantity": 1, "kind": "Coin", "questLink": null},
+      {"item": "StampB27", "chance": 0.0012, "quantity": 1, "kind": "Item", "questLink": null},
+      {
+        "item": "SuperDropTable3",
+        "chance": 0.006,
+        "quantity": 1,
+        "kind": "SubTable",
+        "questLink": null
+      }
+    ]
+  },
+  "SuperDropTable3": {
+    "name": "SuperDropTable3",
+    "drops": [
+      {"item": "COIN", "chance": 0, "quantity": 1, "kind": "Coin", "questLink": null},
+      {"item": "SilverPen", "chance": 0.09, "quantity": 1, "kind": "Item", "questLink": null},
+      {"item": "StampB31", "chance": 0.015, "quantity": 1, "kind": "Item", "questLink": null},
+      {"item": "Trophy2", "chance": 0.0003, "quantity": 1, "kind": "Item", "questLink": null},
+      {"item": "ResetFrag", "chance": 0.15, "quantity": 1, "kind": "Item", "questLink": null},
+      {"item": "FoodG5", "chance": 0.5, "quantity": 1, "kind": "Item", "questLink": null},
+      {"item": "FoodG8", "chance": 0.4, "quantity": 1, "kind": "Item", "questLink": null},
+      {"item": "ObolBronzeKill", "chance": 0.03045, "quantity": 1, "kind": "Item", "questLink": null},
+      {"item": "StoneZ2", "chance": 0.7, "quantity": 3, "kind": "Item", "questLink": null}
+    ]
+  },
+  "DropTable19": {
+    "name": "DropTable19",
+    "drops": [
+      {"item": "COIN", "chance": 0, "quantity": 1, "kind": "Coin", "questLink": null},
+      {
+        "item": "EquipmentStatues20",
+        "chance": 0.025,
+        "quantity": 1,
+        "kind": "Item",
+        "questLink": null
+      },
+      {"item": "StampA31", "chance": 0.00027, "quantity": 1, "kind": "Item", "questLink": null},
+      {"item": "Weight7", "chance": 0.00023, "quantity": 1, "kind": "Item", "questLink": null},
+      {"item": "Quest24", "chance": 0.5, "quantity": 8, "kind": "Item", "questLink": "Mutton4"},
+      {"item": "Quest22", "chance": 0.2, "quantity": 3, "kind": "Item", "questLink": "Mutton4"},
+      {
+        "item": "SuperDropTable4",
+        "chance": 0.006,
+        "quantity": 1,
+        "kind": "SubTable",
+        "questLink": null
+      }
+    ]
+  },
+  "DropTable20": {
+    "name": "DropTable20",
+    "drops": [
+      {"item": "COIN", "chance": 0, "quantity": 1, "kind": "Coin", "questLink": null},
+      {
+        "item": "EquipmentStatues21",
+        "chance": 0.025,
+        "quantity": 1,
+        "kind": "Item",
+        "questLink": null
+      },
+      {"item": "Line8", "chance": 0.00015, "quantity": 1, "kind": "Item", "questLink": null},
+      {"item": "FoodPotMana4", "chance": 0.15, "quantity": 50, "kind": "Item", "questLink": null},
+      {"item": "Quest24", "chance": 0.5, "quantity": 8, "kind": "Item", "questLink": "Mutton4"},
+      {"item": "Quest22", "chance": 0.2, "quantity": 3, "kind": "Item", "questLink": "Mutton4"},
+      {
+        "item": "SuperDropTable4",
+        "chance": 0.006,
+        "quantity": 1,
+        "kind": "SubTable",
+        "questLink": null
+      }
+    ]
+  },
+  "DropTable21": {
+    "name": "DropTable21",
+    "drops": [
+      {"item": "COIN", "chance": 0, "quantity": 1, "kind": "Coin", "questLink": null},
+      {
+        "item": "EquipmentStatues22",
+        "chance": 0.025,
+        "quantity": 1,
+        "kind": "Item",
+        "questLink": null
+      },
+      {"item": "StampA32", "chance": 0.00018, "quantity": 1, "kind": "Item", "questLink": null},
+      {"item": "Weight13", "chance": 5e-05, "quantity": 1, "kind": "Item", "questLink": null},
+      {"item": "Quest24", "chance": 0.5, "quantity": 8, "kind": "Item", "questLink": "Mutton4"},
+      {"item": "Quest22", "chance": 0.2, "quantity": 3, "kind": "Item", "questLink": "Mutton4"},
+      {
+        "item": "SuperDropTable4",
+        "chance": 0.006,
+        "quantity": 1,
+        "kind": "SubTable",
+        "questLink": null
+      }
+    ]
+  },
+  "DropTable22": {
+    "name": "DropTable22",
+    "drops": [
+      {"item": "COIN", "chance": 0, "quantity": 1, "kind": "Coin", "questLink": null},
+      {"item": "Leaf4", "chance": 0.5, "quantity": 3, "kind": "Item", "questLink": null},
+      {"item": "Weight4", "chance": 0.0008, "quantity": 1, "kind": "Item", "questLink": null},
+      {
+        "item": "SuperDropTable4",
+        "chance": 0.006,
+        "quantity": 1,
+        "kind": "SubTable",
+        "questLink": null
+      }
+    ]
+  },
+  "DropTable23": {
+    "name": "DropTable23",
+    "drops": [
+      {"item": "COIN", "chance": 0, "quantity": 1, "kind": "Coin", "questLink": null},
+      {"item": "Line13", "chance": 0.0008, "quantity": 1, "kind": "Item", "questLink": null},
+      {
+        "item": "SuperDropTable4",
+        "chance": 0.006,
+        "quantity": 1,
+        "kind": "SubTable",
+        "questLink": null
+      }
+    ]
+  },
+  "SuperDropTable4": {
+    "name": "SuperDropTable4",
+    "drops": [
+      {"item": "COIN", "chance": 0, "quantity": 1, "kind": "Coin", "questLink": null},
+      {"item": "SilverPen", "chance": 0.09, "quantity": 1, "kind": "Item", "questLink": null},
+      {"item": "Trophy2", "chance": 0.0003, "quantity": 1, "kind": "Item", "questLink": null},
+      {"item": "ResetFrag", "chance": 0.15, "quantity": 1, "kind": "Item", "questLink": null},
+      {"item": "FoodG7", "chance": 0.5, "quantity": 1, "kind": "Item", "questLink": null},
+      {"item": "StoneZ2", "chance": 0.7, "quantity": 3, "kind": "Item", "questLink": null}
+    ]
+  },
+  "DropTable25": {
+    "name": "DropTable25",
+    "drops": [
+      {"item": "COIN", "chance": 0, "quantity": 1, "kind": "Coin", "questLink": null},
+      {
+        "item": "EquipmentStatues23",
+        "chance": 0.015,
+        "quantity": 1,
+        "kind": "Item",
+        "questLink": null
+      },
+      {"item": "StampA33", "chance": 0.00017, "quantity": 1, "kind": "Item", "questLink": null},
+      {"item": "FoodG10", "chance": 0.0063, "quantity": 1, "kind": "Item", "questLink": null},
+      {"item": "FoodPotYe5", "chance": 0.1, "quantity": 20, "kind": "Item", "questLink": null},
+      {"item": "InvStorage24", "chance": 0.0012, "quantity": 1, "kind": "Item", "questLink": null},
+      {"item": "Quest24", "chance": 0.5, "quantity": 8, "kind": "Item", "questLink": "Mutton4"},
+      {"item": "Quest22", "chance": 0.2, "quantity": 3, "kind": "Item", "questLink": "Mutton4"},
+      {
+        "item": "SuperDropTable5",
+        "chance": 0.005,
+        "quantity": 1,
+        "kind": "SubTable",
+        "questLink": null
+      }
+    ]
+  },
+  "DropTable26": {
+    "name": "DropTable26",
+    "drops": [
+      {"item": "COIN", "chance": 0, "quantity": 1, "kind": "Coin", "questLink": null},
+      {
+        "item": "EquipmentStatues25",
+        "chance": 0.015,
+        "quantity": 1,
+        "kind": "Item",
+        "questLink": null
+      },
+      {"item": "StampA35", "chance": 0.00015, "quantity": 1, "kind": "Item", "questLink": null},
+      {"item": "FoodG9", "chance": 0.015, "quantity": 1, "kind": "Item", "questLink": null},
+      {"item": "FoodPotYe5", "chance": 0.14, "quantity": 20, "kind": "Item", "questLink": null},
+      {"item": "InvStorage25", "chance": 0.0003, "quantity": 1, "kind": "Item", "questLink": null},
+      {"item": "Quest24", "chance": 0.5, "quantity": 8, "kind": "Item", "questLink": "Mutton4"},
+      {"item": "Quest22", "chance": 0.2, "quantity": 3, "kind": "Item", "questLink": "Mutton4"},
+      {
+        "item": "SuperDropTable5",
+        "chance": 0.005,
+        "quantity": 1,
+        "kind": "SubTable",
+        "questLink": null
+      }
+    ]
+  },
+  "DropTable27": {
+    "name": "DropTable27",
+    "drops": [
+      {"item": "COIN", "chance": 0, "quantity": 1, "kind": "Coin", "questLink": null},
+      {
+        "item": "EquipmentStatues24",
+        "chance": 0.015,
+        "quantity": 1,
+        "kind": "Item",
+        "questLink": null
+      },
+      {"item": "Weight9", "chance": 0.00023, "quantity": 1, "kind": "Item", "questLink": null},
+      {"item": "FoodG9", "chance": 0.025, "quantity": 1, "kind": "Item", "questLink": null},
+      {"item": "FoodG10", "chance": 0.0083, "quantity": 1, "kind": "Item", "questLink": null},
+      {"item": "FoodPotYe5", "chance": 0.19, "quantity": 20, "kind": "Item", "questLink": null},
+      {"item": "Quest24", "chance": 0.5, "quantity": 8, "kind": "Item", "questLink": "Mutton4"},
+      {"item": "Quest22", "chance": 0.2, "quantity": 3, "kind": "Item", "questLink": "Mutton4"},
+      {
+        "item": "SuperDropTable5",
+        "chance": 0.005,
+        "quantity": 1,
+        "kind": "SubTable",
+        "questLink": null
+      }
+    ]
+  },
+  "DropTable28": {
+    "name": "DropTable28",
+    "drops": [
+      {"item": "COIN", "chance": 0, "quantity": 1, "kind": "Coin", "questLink": null},
+      {"item": "Leaf5", "chance": 0.5, "quantity": 3, "kind": "Item", "questLink": null},
+      {"item": "Line4", "chance": 0.0008, "quantity": 1, "kind": "Item", "questLink": null},
+      {
+        "item": "SuperDropTable5",
+        "chance": 0.006,
+        "quantity": 1,
+        "kind": "SubTable",
+        "questLink": null
+      }
+    ]
+  },
+  "SuperDropTable5": {
+    "name": "SuperDropTable5",
+    "drops": [
+      {"item": "COIN", "chance": 0, "quantity": 1, "kind": "Coin", "questLink": null},
+      {"item": "SilverPen", "chance": 0.09, "quantity": 1, "kind": "Item", "questLink": null},
+      {"item": "Trophy2", "chance": 0.0003, "quantity": 1, "kind": "Item", "questLink": null},
+      {"item": "ResetFrag", "chance": 0.15, "quantity": 1, "kind": "Item", "questLink": null},
+      {"item": "FoodG9", "chance": 0.5, "quantity": 1, "kind": "Item", "questLink": null},
+      {"item": "StoneZ3", "chance": 0.25, "quantity": 1, "kind": "Item", "questLink": null}
+    ]
+  },
+  "DropTable29": {
+    "name": "DropTable29",
+    "drops": [
+      {"item": "COIN", "chance": 0, "quantity": 1, "kind": "Coin", "questLink": null},
+      {"item": "FoodG12", "chance": 0.004, "quantity": 1, "kind": "Item", "questLink": null},
+      {"item": "StampB52", "chance": 0.00013, "quantity": 1, "kind": "Item", "questLink": null},
+      {"item": "EquipmentStatues26", "chance": 0.01, "quantity": 1, "kind": "Item", "questLink": null},
+      {"item": "StampB50", "chance": 0.00025, "quantity": 1, "kind": "Item", "questLink": null},
+      {"item": "Quest24", "chance": 0.5, "quantity": 8, "kind": "Item", "questLink": "Mutton4"},
+      {"item": "Quest22", "chance": 0.2, "quantity": 3, "kind": "Item", "questLink": "Mutton4"},
+      {
+        "item": "SuperDropTable6",
+        "chance": 0.005,
+        "quantity": 1,
+        "kind": "SubTable",
+        "questLink": null
+      }
+    ]
+  },
+  "DropTable30": {
+    "name": "DropTable30",
+    "drops": [
+      {"item": "COIN", "chance": 0, "quantity": 1, "kind": "Coin", "questLink": null},
+      {
+        "item": "EquipmentStatues27",
+        "chance": 0.008,
+        "quantity": 1,
+        "kind": "Item",
+        "questLink": null
+      },
+      {"item": "FoodG11", "chance": 0.0063, "quantity": 1, "kind": "Item", "questLink": null},
+      {"item": "StampB49", "chance": 0.00017, "quantity": 1, "kind": "Item", "questLink": null},
+      {"item": "Quest24", "chance": 0.5, "quantity": 8, "kind": "Item", "questLink": "Mutton4"},
+      {"item": "Quest22", "chance": 0.2, "quantity": 3, "kind": "Item", "questLink": "Mutton4"},
+      {
+        "item": "SuperDropTable6",
+        "chance": 0.005,
+        "quantity": 1,
+        "kind": "SubTable",
+        "questLink": null
+      }
+    ]
+  },
+  "DropTable31": {
+    "name": "DropTable31",
+    "drops": [
+      {"item": "COIN", "chance": 0, "quantity": 1, "kind": "Coin", "questLink": null},
+      {
+        "item": "EquipmentStatues28",
+        "chance": 0.007,
+        "quantity": 1,
+        "kind": "Item",
+        "questLink": null
+      },
+      {"item": "StampA42", "chance": 0.00012, "quantity": 1, "kind": "Item", "questLink": null},
+      {"item": "Quest24", "chance": 0.5, "quantity": 8, "kind": "Item", "questLink": "Mutton4"},
+      {"item": "Quest22", "chance": 0.2, "quantity": 3, "kind": "Item", "questLink": "Mutton4"},
+      {
+        "item": "SuperDropTable6",
+        "chance": 0.005,
+        "quantity": 1,
+        "kind": "SubTable",
+        "questLink": null
+      }
+    ]
+  },
+  "DropTable32": {
+    "name": "DropTable32",
+    "drops": [
+      {"item": "COIN", "chance": 0, "quantity": 1, "kind": "Coin", "questLink": null},
+      {"item": "FoodG12", "chance": 0.0065, "quantity": 1, "kind": "Item", "questLink": null},
+      {"item": "StampB54", "chance": 8e-05, "quantity": 1, "kind": "Item", "questLink": null},
+      {"item": "Quest24", "chance": 0.5, "quantity": 8, "kind": "Item", "questLink": "Mutton4"},
+      {"item": "Quest22", "chance": 0.2, "quantity": 3, "kind": "Item", "questLink": "Mutton4"},
+      {
+        "item": "SuperDropTable6",
+        "chance": 0.005,
+        "quantity": 1,
+        "kind": "SubTable",
+        "questLink": null
+      }
+    ]
+  },
+  "DropTable33": {
+    "name": "DropTable33",
+    "drops": [
+      {"item": "COIN", "chance": 0, "quantity": 1, "kind": "Coin", "questLink": null},
+      {"item": "Leaf6", "chance": 0.5, "quantity": 3, "kind": "Item", "questLink": null},
+      {
+        "item": "SuperDropTable6",
+        "chance": 0.006,
+        "quantity": 1,
+        "kind": "SubTable",
+        "questLink": null
+      }
+    ]
+  },
+  "SuperDropTable6": {
+    "name": "SuperDropTable6",
+    "drops": [
+      {"item": "COIN", "chance": 0, "quantity": 1, "kind": "Coin", "questLink": null},
+      {"item": "SilverPen", "chance": 0.09, "quantity": 1, "kind": "Item", "questLink": null},
+      {"item": "StampC23", "chance": 0.0009, "quantity": 1, "kind": "Item", "questLink": null},
+      {"item": "Trophy2", "chance": 0.0003, "quantity": 1, "kind": "Item", "questLink": null},
+      {"item": "StoneZ4", "chance": 0.015, "quantity": 1, "kind": "Item", "questLink": null}
+    ]
+  },
+  "DropTable34": {
+    "name": "DropTable34",
+    "drops": [
+      {"item": "COIN", "chance": 0, "quantity": 1, "kind": "Coin", "questLink": null},
+      {"item": "FoodG14", "chance": 0.0004, "quantity": 1, "kind": "Item", "questLink": null},
+      {
+        "item": "EquipmentStatues31",
+        "chance": 0.0008,
+        "quantity": 1,
+        "kind": "Item",
+        "questLink": null
+      },
+      {"item": "Quest24", "chance": 0.5, "quantity": 8, "kind": "Item", "questLink": "Mutton4"},
+      {"item": "Quest22", "chance": 0.2, "quantity": 3, "kind": "Item", "questLink": "Mutton4"},
+      {
+        "item": "SuperDropTable7",
+        "chance": 0.005,
+        "quantity": 1,
+        "kind": "SubTable",
+        "questLink": null
+      }
+    ]
+  },
+  "DropTable35": {
+    "name": "DropTable35",
+    "drops": [
+      {"item": "COIN", "chance": 0, "quantity": 1, "kind": "Coin", "questLink": null},
+      {"item": "Quest24", "chance": 0.5, "quantity": 8, "kind": "Item", "questLink": "Mutton4"},
+      {"item": "Quest22", "chance": 0.2, "quantity": 3, "kind": "Item", "questLink": "Mutton4"},
+      {
+        "item": "SuperDropTable7",
+        "chance": 0.005,
+        "quantity": 1,
+        "kind": "SubTable",
+        "questLink": null
+      }
+    ]
+  },
+  "DropTable36": {
+    "name": "DropTable36",
+    "drops": [
+      {"item": "COIN", "chance": 0, "quantity": 1, "kind": "Coin", "questLink": null},
+      {"item": "Quest24", "chance": 0.5, "quantity": 8, "kind": "Item", "questLink": "Mutton4"},
+      {"item": "Quest22", "chance": 0.2, "quantity": 3, "kind": "Item", "questLink": "Mutton4"},
+      {
+        "item": "SuperDropTable7",
+        "chance": 0.005,
+        "quantity": 1,
+        "kind": "SubTable",
+        "questLink": null
+      }
+    ]
+  },
+  "DropTable37": {
+    "name": "DropTable37",
+    "drops": [
+      {"item": "COIN", "chance": 0, "quantity": 1, "kind": "Coin", "questLink": null},
+      {"item": "Quest24", "chance": 0.5, "quantity": 8, "kind": "Item", "questLink": "Mutton4"},
+      {"item": "Quest22", "chance": 0.2, "quantity": 3, "kind": "Item", "questLink": "Mutton4"},
+      {
+        "item": "SuperDropTable7",
+        "chance": 0.005,
+        "quantity": 1,
+        "kind": "SubTable",
+        "questLink": null
+      }
+    ]
+  },
+  "DropTable38": {
+    "name": "DropTable38",
+    "drops": [
+      {"item": "COIN", "chance": 0, "quantity": 1, "kind": "Coin", "questLink": null},
+      {
+        "item": "SuperDropTable6",
+        "chance": 0.006,
+        "quantity": 1,
+        "kind": "SubTable",
+        "questLink": null
+      }
+    ]
+  },
+  "SuperDropTable7": {
+    "name": "SuperDropTable7",
+    "drops": [
+      {"item": "COIN", "chance": 0, "quantity": 1, "kind": "Coin", "questLink": null},
+      {
+        "item": "EquipmentStatues32",
+        "chance": 0.001,
+        "quantity": 1,
+        "kind": "Item",
+        "questLink": null
+      },
+      {"item": "Trophy25", "chance": 2e-07, "quantity": 1, "kind": "Item", "questLink": null}
+    ]
+  },
+  "DropTable39": {
+    "name": "DropTable39",
+    "drops": [
+      {"item": "COIN", "chance": 0, "quantity": 1, "kind": "Coin", "questLink": null},
+      {"item": "HoleGshape6", "chance": 1e-06, "quantity": 1, "kind": "Item", "questLink": null},
+      {"item": "HoleGshape7", "chance": 1e-07, "quantity": 1, "kind": "Item", "questLink": null},
+      {"item": "HoleGshape8", "chance": 1e-08, "quantity": 1, "kind": "Item", "questLink": null},
+      {"item": "HoleGshape9", "chance": 1e-09, "quantity": 1, "kind": "Item", "questLink": null},
+      {"item": "HoleGshape10", "chance": 1e-10, "quantity": 1, "kind": "Item", "questLink": null},
+      {"item": "HoleGshape11", "chance": 1e-11, "quantity": 1, "kind": "Item", "questLink": null}
+    ]
+  }
+}

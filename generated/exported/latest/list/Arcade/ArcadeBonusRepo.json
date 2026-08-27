@@ -1,0 +1,543 @@
+[
+  {"effect": "+{ Base Damage", "x1": 1, "x2": 0, "func": "add", "type": "", "lvlUpText": "+{ Dmg"},
+  {
+    "effect": "+{ Base Defence",
+    "x1": 0.2,
+    "x2": 0,
+    "func": "add",
+    "type": "",
+    "lvlUpText": "+{ Def"
+  },
+  {
+    "effect": "+{% Total Accuracy",
+    "x1": 60,
+    "x2": 100,
+    "func": "decay",
+    "type": "",
+    "lvlUpText": "+{% Acc"
+  },
+  {
+    "effect": "+{% Mining EXP gain",
+    "x1": 60,
+    "x2": 100,
+    "func": "decay",
+    "type": "%",
+    "lvlUpText": "+{% Min EXP"
+  },
+  {
+    "effect": "+{% Fishing EXP gain",
+    "x1": 60,
+    "x2": 100,
+    "func": "decay",
+    "type": "%",
+    "lvlUpText": "+{% Fish EXP"
+  },
+  {
+    "effect": "+{% Sample Size",
+    "x1": 4,
+    "x2": 100,
+    "func": "decay",
+    "type": "%",
+    "lvlUpText": "+{% Size"
+  },
+  {
+    "effect": "+{% AFK Gains Rate",
+    "x1": 4,
+    "x2": 100,
+    "func": "decay",
+    "type": "%",
+    "lvlUpText": "+{% Rate"
+  },
+  {
+    "effect": "+{ Cap for all Liquids",
+    "x1": 25,
+    "x2": 100,
+    "func": "decay",
+    "type": "%",
+    "lvlUpText": "+{ Cap"
+  },
+  {
+    "effect": "+{% Multikill per Tier",
+    "x1": 10,
+    "x2": 100,
+    "func": "decay",
+    "type": "%",
+    "lvlUpText": "+{% Multikill"
+  },
+  {
+    "effect": "+{% Catching EXP gain",
+    "x1": 50,
+    "x2": 100,
+    "func": "decay",
+    "type": "%",
+    "lvlUpText": "+{% Catch EXP"
+  },
+  {
+    "effect": "+{% Cash from Mobs",
+    "x1": 20,
+    "x2": 100,
+    "func": "decay",
+    "type": "%",
+    "lvlUpText": "+{% Cash"
+  },
+  {
+    "effect": "+{% Cash from Mobs",
+    "x1": 30,
+    "x2": 100,
+    "func": "decay",
+    "type": "%",
+    "lvlUpText": "+{% Cash"
+  },
+  {
+    "effect": "+{% Class EXP gain",
+    "x1": 20,
+    "x2": 100,
+    "func": "decay",
+    "type": "%",
+    "lvlUpText": "+{% EXP"
+  },
+  {
+    "effect": "+{% Shiny Chance",
+    "x1": 100,
+    "x2": 100,
+    "func": "decay",
+    "type": "%",
+    "lvlUpText": "+{% Chance"
+  },
+  {
+    "effect": "+{% Trapping EXP",
+    "x1": 50,
+    "x2": 100,
+    "func": "decay",
+    "type": "%",
+    "lvlUpText": "+{% Trap EXP"
+  },
+  {
+    "effect": "+{ Starting TD Pts",
+    "x1": 1,
+    "x2": 0,
+    "func": "add",
+    "type": "",
+    "lvlUpText": "+{ Worship Pts"
+  },
+  {
+    "effect": "+{ Tab 1 Talent Pt",
+    "x1": 1,
+    "x2": 10,
+    "func": "intervalAdd",
+    "type": "",
+    "lvlUpText": "+1 Pt per 10 LVs"
+  },
+  {
+    "effect": "+{ Weapon Power",
+    "x1": 0.07,
+    "x2": 0,
+    "func": "add",
+    "type": "",
+    "lvlUpText": "+{ Wep POW"
+  },
+  {
+    "effect": "+{% Skill EXP gain",
+    "x1": 20,
+    "x2": 100,
+    "func": "decay",
+    "type": "%",
+    "lvlUpText": "+{% EXP"
+  },
+  {"effect": "+{ Base STR", "x1": 1, "x2": 0, "func": "add", "type": "", "lvlUpText": "+{ STR"},
+  {"effect": "+{ Base AGI", "x1": 1, "x2": 0, "func": "add", "type": "", "lvlUpText": "+{ AGI"},
+  {"effect": "+{ Base WIS", "x1": 1, "x2": 0, "func": "add", "type": "", "lvlUpText": "+{ WIS"},
+  {"effect": "+{ Base LUK", "x1": 1, "x2": 0, "func": "add", "type": "", "lvlUpText": "+{ LUK"},
+  {
+    "effect": "+{% Trapping Critters",
+    "x1": 30,
+    "x2": 100,
+    "func": "decay",
+    "type": "%",
+    "lvlUpText": "+{% Critters"
+  },
+  {
+    "effect": "+{% Worship Souls",
+    "x1": 30,
+    "x2": 100,
+    "func": "decay",
+    "type": "%",
+    "lvlUpText": "+{% Souls"
+  },
+  {
+    "effect": "+{% Refinery Speed",
+    "x1": 30,
+    "x2": 100,
+    "func": "decay",
+    "type": "%",
+    "lvlUpText": "+{% Speed"
+  },
+  {
+    "effect": "+{% Forge Capacity",
+    "x1": 100,
+    "x2": 100,
+    "func": "decay",
+    "type": "%",
+    "lvlUpText": "+{% Cap"
+  },
+  {
+    "effect": "+{% Drop Rate",
+    "x1": 30,
+    "x2": 100,
+    "func": "decay",
+    "type": "%",
+    "lvlUpText": "+{% Drop"
+  },
+  {
+    "effect": "+{% Cook SPD multi",
+    "x1": 40,
+    "x2": 100,
+    "func": "decay",
+    "type": "%",
+    "lvlUpText": "+{% SPD"
+  },
+  {
+    "effect": "+{% Lab EXP gain",
+    "x1": 30,
+    "x2": 100,
+    "func": "decay",
+    "type": "%",
+    "lvlUpText": "+{% EXP"
+  },
+  {
+    "effect": "+{% Breed Mob DMG",
+    "x1": 40,
+    "x2": 100,
+    "func": "decay",
+    "type": "%",
+    "lvlUpText": "+{% DMG"
+  },
+  {
+    "effect": "+{% Nugget Regen",
+    "x1": 30,
+    "x2": 100,
+    "func": "decay",
+    "type": "%",
+    "lvlUpText": "+{% Regen"
+  },
+  {
+    "effect": "+{% Artifact Find",
+    "x1": 50,
+    "x2": 100,
+    "func": "decay",
+    "type": "%",
+    "lvlUpText": "+{% Chance"
+  },
+  {
+    "effect": "+{% Sailing Loot",
+    "x1": 30,
+    "x2": 100,
+    "func": "decay",
+    "type": "%",
+    "lvlUpText": "+{% Loot"
+  },
+  {
+    "effect": "+{% W Ess gain",
+    "x1": 40,
+    "x2": 100,
+    "func": "decay",
+    "type": "%",
+    "lvlUpText": "+{% W Ess"
+  },
+  {
+    "effect": "+{% Jade gain",
+    "x1": 50,
+    "x2": 100,
+    "func": "decay",
+    "type": "%",
+    "lvlUpText": "+{% Jade"
+  },
+  {
+    "effect": "+{% Farming EXP",
+    "x1": 30,
+    "x2": 100,
+    "func": "decay",
+    "type": "%",
+    "lvlUpText": "+{% EXP"
+  },
+  {
+    "effect": "+{% Divinity EXP",
+    "x1": 40,
+    "x2": 100,
+    "func": "decay",
+    "type": "%",
+    "lvlUpText": "+{% EXP"
+  },
+  {
+    "effect": "+{% Villager XP multi",
+    "x1": 40,
+    "x2": 100,
+    "func": "decay",
+    "type": "%",
+    "lvlUpText": "+{% XP multi"
+  },
+  {
+    "effect": "+{% Gold Ball Gain",
+    "x1": 1,
+    "x2": 0,
+    "func": "add",
+    "type": "%",
+    "lvlUpText": "+{% Balls"
+  },
+  {
+    "effect": "+{% Deathbringer Bones",
+    "x1": 1,
+    "x2": 0,
+    "func": "add",
+    "type": "%",
+    "lvlUpText": "+{% Bones"
+  },
+  {
+    "effect": "+{% Equinox Fill Rate",
+    "x1": 0.75,
+    "x2": 0,
+    "func": "add",
+    "type": "%",
+    "lvlUpText": "+{% Fill Rate"
+  },
+  {
+    "effect": "+{% Monument AFK",
+    "x1": 0.5,
+    "x2": 0,
+    "func": "add",
+    "type": "%",
+    "lvlUpText": "+{% AFK"
+  },
+  {
+    "effect": "+{% Sigil Speed",
+    "x1": 1,
+    "x2": 0,
+    "func": "add",
+    "type": "%",
+    "lvlUpText": "+{% Speed"
+  },
+  {
+    "effect": "+{% Construction Build",
+    "x1": 2,
+    "x2": 0,
+    "func": "add",
+    "type": "%",
+    "lvlUpText": "+{% Build Rate"
+  },
+  {
+    "effect": "+{% Burger",
+    "x1": 1,
+    "x2": 0,
+    "func": "add",
+    "type": "%",
+    "lvlUpText": "+{% Burger"
+  },
+  {
+    "effect": "+{% Total Damage",
+    "x1": 2,
+    "x2": 0,
+    "func": "add",
+    "type": "%",
+    "lvlUpText": "+{% Damage"
+  },
+  {
+    "effect": "+{% Windwalker Dust",
+    "x1": 1,
+    "x2": 0,
+    "func": "add",
+    "type": "%",
+    "lvlUpText": "+{% Dust"
+  },
+  {
+    "effect": "+{% Medallion Chance",
+    "x1": 0.5,
+    "x2": 0,
+    "func": "add",
+    "type": "%",
+    "lvlUpText": "+{% Chance"
+  },
+  {
+    "effect": "+{% Breedability Rate",
+    "x1": 100,
+    "x2": 100,
+    "func": "decay",
+    "type": "%",
+    "lvlUpText": "+{% Breed Rate"
+  },
+  {
+    "effect": "+{% Arcane Tachyons",
+    "x1": 1,
+    "x2": 0,
+    "func": "add",
+    "type": "%",
+    "lvlUpText": "+{% Tachyons"
+  },
+  {
+    "effect": "+{% Emperor Bonuses",
+    "x1": 0.2,
+    "x2": 0,
+    "func": "add",
+    "type": "%",
+    "lvlUpText": "+{% Bonus"
+  },
+  {
+    "effect": "+{% Sneaking XP multi",
+    "x1": 100,
+    "x2": 100,
+    "func": "decay",
+    "type": "%",
+    "lvlUpText": "+{% XP multi"
+  },
+  {
+    "effect": "+{% Summon XP multi",
+    "x1": 100,
+    "x2": 100,
+    "func": "decay",
+    "type": "%",
+    "lvlUpText": "+{% XP multi"
+  },
+  {
+    "effect": "+{% Prisma Bonuses",
+    "x1": 10,
+    "x2": 100,
+    "func": "decay",
+    "type": "%",
+    "lvlUpText": "+{% Bonus"
+  },
+  {
+    "effect": "+{% Spelunking Amber",
+    "x1": 50,
+    "x2": 100,
+    "func": "decay",
+    "type": "%",
+    "lvlUpText": "+{% Amber"
+  },
+  {
+    "effect": "+{% Spelunk XP multi",
+    "x1": 30,
+    "x2": 100,
+    "func": "decay",
+    "type": "%",
+    "lvlUpText": "+{% XP multi"
+  },
+  {
+    "effect": "+{% Daily Coral",
+    "x1": 10,
+    "x2": 100,
+    "func": "decay",
+    "type": "%",
+    "lvlUpText": "+{% Coral"
+  },
+  {
+    "effect": "+{% Palette Luck",
+    "x1": 50,
+    "x2": 100,
+    "func": "decay",
+    "type": "%",
+    "lvlUpText": "+{% Luck"
+  },
+  {
+    "effect": "+{% Meritocracy Bonus",
+    "x1": 10,
+    "x2": 100,
+    "func": "decay",
+    "type": "%",
+    "lvlUpText": "+{% Bonus"
+  },
+  {
+    "effect": "+{% Class XP multi",
+    "x1": 50,
+    "x2": 100,
+    "func": "decay",
+    "type": "%",
+    "lvlUpText": "+{% XP multi"
+  },
+  {
+    "effect": "+{% Kruk Bubble LVs",
+    "x1": 40,
+    "x2": 100,
+    "func": "decay",
+    "type": "%",
+    "lvlUpText": "+{% Bubble LV"
+  },
+  {
+    "effect": "+{% Minehead Currency",
+    "x1": 25,
+    "x2": 100,
+    "func": "decay",
+    "type": "%",
+    "lvlUpText": "+{% Currency"
+  },
+  {
+    "effect": "+{% Research XP",
+    "x1": 20,
+    "x2": 100,
+    "func": "decay",
+    "type": "%",
+    "lvlUpText": "+{% XP"
+  },
+  {
+    "effect": "+{% Megacrop Chance",
+    "x1": 50,
+    "x2": 100,
+    "func": "decay",
+    "type": "%",
+    "lvlUpText": "+{% Chance"
+  },
+  {
+    "effect": "+{% New Crown Chance",
+    "x1": 15,
+    "x2": 100,
+    "func": "decay",
+    "type": "%",
+    "lvlUpText": "+{% Chance"
+  },
+  {
+    "effect": "+{% Artifact Find",
+    "x1": 60,
+    "x2": 100,
+    "func": "decay",
+    "type": "%",
+    "lvlUpText": "+{% Chance"
+  },
+  {
+    "effect": "+{% Sushi Bucks",
+    "x1": 25,
+    "x2": 100,
+    "func": "decay",
+    "type": "%",
+    "lvlUpText": "+{% Bucks"
+  },
+  {
+    "effect": "+{% Fountain Speed",
+    "x1": 30,
+    "x2": 100,
+    "func": "decay",
+    "type": "%",
+    "lvlUpText": "+{% Fill Spd"
+  },
+  {
+    "effect": "+{% Cook Mastery EXP",
+    "x1": 100,
+    "x2": 100,
+    "func": "decay",
+    "type": "%",
+    "lvlUpText": "+{% EXP"
+  },
+  {
+    "effect": "+{% Kingdom Resources",
+    "x1": 6,
+    "x2": 100,
+    "func": "decay",
+    "type": "%",
+    "lvlUpText": "+{% Resources"
+  },
+  {
+    "effect": "+{% Marble Drop Rate",
+    "x1": 3,
+    "x2": 100,
+    "func": "decay",
+    "type": "%",
+    "lvlUpText": "+{% Marble DR"
+  }
+]

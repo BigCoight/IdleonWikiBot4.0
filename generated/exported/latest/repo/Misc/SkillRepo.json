@@ -1,0 +1,201 @@
+{
+  "Mining": {
+    "index": 0,
+    "name": "Mining",
+    "statistics": [
+      "Mining Efficiency:",
+      "Mining Speed:",
+      "Multi-Ore Drop Chance:",
+      "Ore Value Per Drop:",
+      "EXP Multiplier:",
+      "Minigame Reward Multi:",
+      "Chance@To Mine Current@Rock:"
+    ]
+  },
+  "Smithing": {
+    "index": 1,
+    "name": "Smithing",
+    "statistics": ["Special Craft Chance:", "Production Speed:", "Speed Multi from AGI:", "EXP Multiplier:"]
+  },
+  "Chopping": {
+    "index": 2,
+    "name": "Chopping",
+    "statistics": [
+      "Choppin Efficiency:",
+      "Choppin Speed:",
+      "Multi-Log Drop Chance:",
+      "Log Value Per Drop:",
+      "EXP Multiplier:",
+      "Minigame Reward Multi:",
+      "Chance@To Chop Current@Tree:"
+    ]
+  },
+  "Fishing": {
+    "index": 3,
+    "name": "Fishing",
+    "statistics": [
+      "Fishing Efficiency:",
+      "Average Catch Time:",
+      "Multi-Fish Chance:",
+      "Fish Value Per Drop:",
+      "EXP Multiplier:",
+      "Minigame Reward Multi:"
+    ]
+  },
+  "Alchemy": {
+    "index": 4,
+    "name": "Alchemy",
+    "statistics": ["Your Cauldron:", "Total Brew Speed:", "Speed Multi from WIS:", "EXP Multiplier:"]
+  },
+  "Catching": {
+    "index": 5,
+    "name": "Catching",
+    "statistics": [
+      "Catching Efficiency:",
+      "Catching Speed:",
+      "Multi-Bug Chance:",
+      "Bug Value Per Drop:",
+      "EXP Multiplier:",
+      "Minigame Reward Multi:"
+    ]
+  },
+  "Trapping": {
+    "index": 6,
+    "name": "Trapping",
+    "statistics": [
+      "Trapping Efficiency:",
+      "Bonus Capture for Critters",
+      "on Current Map:",
+      "EXP Multiplier:",
+      "Minigame Reward Multi:",
+      "Current Active Traps:"
+    ]
+  },
+  "Construction": {
+    "index": 7,
+    "name": "Construction",
+    "statistics": [
+      "Build Rate:",
+      "Speed Multi from STR:",
+      "EXP Multiplier:",
+      "Trimmed Slot Speed:",
+      "Printer Sample Rate:"
+    ]
+  },
+  "Worship": {
+    "index": 8,
+    "name": "Worship",
+    "statistics": [
+      "Worship Efficiency:",
+      "Bonus Souls on This Map:",
+      "Charge Speed:",
+      "EXP Multiplier:",
+      "Minigame Reward Multi:",
+      "Current Charge:"
+    ]
+  },
+  "Cooking": {
+    "index": 9,
+    "name": "Cooking",
+    "statistics": ["Cooking Efficiency:", "EXP Multiplier:", "Bonus Ladles from Efficiency:"]
+  },
+  "Breeding": {
+    "index": 10,
+    "name": "Breeding",
+    "statistics": ["EXP Multiplier:", "杆Breeding Lv and EXP are shared", "between all characters"]
+  },
+  "Laboratory": {
+    "index": 11,
+    "name": "Laboratory",
+    "statistics": ["Lab Efficiency:", "EXP Multiplier:", "Total Line Width:", "EXP from Lab Efficiency:"]
+  },
+  "Sailing": {
+    "index": 12,
+    "name": "Sailing",
+    "statistics": [
+      "Boat Speed Multi:",
+      "EXP Multi:",
+      "Sailing Time to claim:",
+      "Artifact Find Chance:",
+      "杆Sailing Lv and EXP are shared",
+      "between all characters"
+    ]
+  },
+  "Divinity": {
+    "index": 13,
+    "name": "Divinity",
+    "statistics": ["Div Pts per hr:", "EXP Multi:", "Current Link:", "Current Style:"]
+  },
+  "Gaming": {
+    "index": 14,
+    "name": "Gaming",
+    "statistics": [
+      "Sprouts to harvest:",
+      "Total Bit Multi:",
+      "EXP Multi:",
+      "杆Gaming Lv and EXP are shared",
+      "between all characters"
+    ]
+  },
+  "Farming": {
+    "index": 15,
+    "name": "Farming",
+    "statistics": [
+      "Crop Value Multi:",
+      "Farming Speed Multi:",
+      "Crop Evolution Multi:",
+      "EXP Multi:",
+      "Magic Bean Bonus:",
+      "Land Rank EXP Multi:",
+      "杆Farming Lv and EXP are shared",
+      "between all characters"
+    ]
+  },
+  "Sneaking": {
+    "index": 16,
+    "name": "Sneaking",
+    "statistics": ["Ninja Twin Stealth:", "EXP Multi:"]
+  },
+  "Summoning": {
+    "index": 17,
+    "name": "Summoning",
+    "statistics": [
+      "(W) Essence Gain:",
+      "(G) Essence Gain:",
+      "(Y) Essence Gain:",
+      "(B) Essence Gain:",
+      "(P) Essence Gain:",
+      "(R) Essence Gain:",
+      "(C) Essence Gain:",
+      "(T) Essence Gain:",
+      "EXP Multi:",
+      "杆Summoning Lv and EXP are shared",
+      "between all characters"
+    ]
+  },
+  "Spelunking": {
+    "index": 18,
+    "name": "Spelunking",
+    "statistics": [
+      "Spelunking Efficiency:",
+      "Spelunking Speed:",
+      "Multi-Page Drop Chance:",
+      "Page Value Per Drop:",
+      "EXP Multi:",
+      "(Cave Delving Info)",
+      "Total POW Multi:",
+      "Total Amber gain Multi:"
+    ]
+  },
+  "Research": {
+    "index": 19,
+    "name": "Research",
+    "statistics": [
+      "Current EXP gain:",
+      "EXP Multi:",
+      "AFK Gains rate:",
+      "杆Research Lv and EXP are shared",
+      "between all characters"
+    ]
+  }
+}

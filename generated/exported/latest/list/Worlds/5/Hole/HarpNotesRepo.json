@@ -1,0 +1,12 @@
+[
+  {"index": 0, "name": "Crotchet Note"},
+  {"index": 1, "name": "Natural Note"},
+  {"index": 2, "name": "Bass Note"},
+  {"index": 3, "name": "Treble Note"},
+  {"index": 4, "name": "Eighth Note"},
+  {"index": 5, "name": "Quaver Note"},
+  {"index": 6, "name": "Sharp Note"},
+  {"index": 7, "name": "(F)Clef Note"},
+  {"index": 8, "name": "(G)Clef Note"},
+  {"index": 9, "name": "Sixteenth Note"}
+]

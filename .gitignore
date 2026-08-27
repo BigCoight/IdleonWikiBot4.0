@@ -27,7 +27,22 @@ codefiles/
 # at the root until decision 115; the maintainer's call is that they are output
 # like everything else here, and the comparison can be run again from the
 # archive whenever a page is wanted back.
-generated/
+# Everything under `generated/` is regenerable and ignored -- EXCEPT
+# `exported/latest/` (decision 141). Git must be able to descend, so the
+# contents are excluded rather than the directory.
+#
+# `latest/` is the newest capture's data, overwritten in place by `update`: a
+# `git diff` on it is exactly what a patch changed, and history holds every
+# previous state without a directory per version. JSON and TypeScript delta
+# well between builds, unlike a pak.
+#
+# `images/` stays out -- 15,000 PNGs that delta badly and rebuild from the
+# archived pak whenever they are wanted.
+generated/*
+!generated/exported/
+generated/exported/*
+!generated/exported/latest/
+generated/exported/latest/images/
 
 # The version archive is COMMITTED, from 2026-08-28 (decision 140). It was local
 # under decision 50, on the reasoning that the package generates all the data.

@@ -1,0 +1,56 @@
+{
+  "Refinery1": {
+    "item": "Refinery1",
+    "desc": "Samples taken for the 3D printer are +{% bigger!",
+    "baseCost": 5,
+    "baseBonus": 0.5,
+    "maxLevel": 20,
+    "costInc": 1.5,
+    "displayName": "Redox Salts"
+  },
+  "Refinery2": {
+    "item": "Refinery2",
+    "desc": "+{% Refinery Speed for all cycle types. In other words, cycles take less time.",
+    "baseCost": 5,
+    "baseBonus": 2,
+    "maxLevel": 100,
+    "costInc": 1.15,
+    "displayName": "Explosive Salts"
+  },
+  "Refinery3": {
+    "item": "Refinery3",
+    "desc": "+{ Max level for talent books from the library. RNG be with you!",
+    "baseCost": 5,
+    "baseBonus": 2,
+    "maxLevel": 10,
+    "costInc": 2.2,
+    "displayName": "Spontaneity Salts"
+  },
+  "Refinery4": {
+    "item": "Refinery4",
+    "desc": "+{% Points Earned during Worship Tower Defense from killing monsters.",
+    "baseCost": 5,
+    "baseBonus": 5,
+    "maxLevel": 10,
+    "costInc": 2.1,
+    "displayName": "Dioxide Synthesis"
+  },
+  "Refinery5": {
+    "item": "Refinery5",
+    "desc": "+{% Multikill Rate for all worlds. All of them!",
+    "baseCost": 5,
+    "baseBonus": 3,
+    "maxLevel": 10,
+    "costInc": 2.2,
+    "displayName": "Purple Salt"
+  },
+  "Refinery6": {
+    "item": "Refinery6",
+    "desc": "+{% Cooking Mastery EXP gain, a feature unlocked via Rift 61 deep in World 4.",
+    "baseCost": 100,
+    "baseBonus": 1,
+    "maxLevel": 100,
+    "costInc": 1.22,
+    "displayName": "Nullo Salt"
+  }
+}

@@ -1,0 +1,170 @@
+{
+  "Galaxy UI": {
+    "name": "Galaxy UI",
+    "cost": 50,
+    "internalName": "UImain_a",
+    "description": "filler",
+    "x1": 0,
+    "section": "UI"
+  },
+  "Hardwood UI": {
+    "name": "Hardwood UI",
+    "cost": 15,
+    "internalName": "UImain_b",
+    "description": "filler",
+    "x1": 0,
+    "section": "UI"
+  },
+  "Deadwood UI": {
+    "name": "Deadwood UI",
+    "cost": 15,
+    "internalName": "UImain_c",
+    "description": "filler",
+    "x1": 0,
+    "section": "UI"
+  },
+  "Corkboard UI": {
+    "name": "Corkboard UI",
+    "cost": 25,
+    "internalName": "UImain_d",
+    "description": "filler",
+    "x1": 0,
+    "section": "UI"
+  },
+  "Catacomb UI": {
+    "name": "Catacomb UI",
+    "cost": 40,
+    "internalName": "UImain_e",
+    "description": "filler",
+    "x1": 0,
+    "section": "UI"
+  },
+  "Rift UI": {
+    "name": "Rift UI",
+    "cost": 35,
+    "internalName": "UImain_f",
+    "description": "filler",
+    "x1": 0,
+    "section": "UI"
+  },
+  "Magma UI": {
+    "name": "Magma UI",
+    "cost": 40,
+    "internalName": "UImain_g",
+    "description": "filler",
+    "x1": 0,
+    "section": "UI"
+  },
+  "Grassy UI": {
+    "name": "Grassy UI",
+    "cost": 30,
+    "internalName": "UImain_h",
+    "description": "filler",
+    "x1": 0,
+    "section": "UI"
+  },
+  "Sandburn UI": {
+    "name": "Sandburn UI",
+    "cost": 25,
+    "internalName": "UImain_i",
+    "description": "filler",
+    "x1": 0,
+    "section": "UI"
+  },
+  "Graveyard UI": {
+    "name": "Graveyard UI",
+    "cost": 20,
+    "internalName": "UImain_j",
+    "description": "filler",
+    "x1": 0,
+    "section": "UI"
+  },
+  "Goldwood UI": {
+    "name": "Goldwood UI",
+    "cost": 60,
+    "internalName": "UImain_k",
+    "description": "filler",
+    "x1": 0,
+    "section": "UI"
+  },
+  "Peachwood UI": {
+    "name": "Peachwood UI",
+    "cost": 20,
+    "internalName": "UImain_l",
+    "description": "filler",
+    "x1": 0,
+    "section": "UI"
+  },
+  "Pink Headband": {
+    "name": "Pink Headband",
+    "cost": 999,
+    "internalName": "EquipmentHats10",
+    "description": "The legendary Pink Headband",
+    "x1": 1,
+    "section": "Items"
+  },
+  "Killroy Skulls": {
+    "name": "Killroy Skulls",
+    "cost": 14,
+    "internalName": "Quest69",
+    "description": "25 Skulls for Killroy's Shop, deposited instantly for use",
+    "x1": 0,
+    "section": "Items"
+  },
+  "Trophy Starbook": {
+    "name": "Trophy Starbook",
+    "cost": 25,
+    "internalName": "TalentBook1",
+    "description": "Trophy Star Talent book with random Max LV up to Lv 100",
+    "x1": 0,
+    "section": "Items"
+  },
+  "Death Starbook": {
+    "name": "Death Starbook",
+    "cost": 25,
+    "internalName": "TalentBook1",
+    "description": "Death Star Talent book with random Max LV up to Lv 100",
+    "x1": 0,
+    "section": "Items"
+  },
+  "The Crow Perch": {
+    "name": "The Crow Perch",
+    "cost": 125,
+    "internalName": "EquipmentHats84",
+    "description": "A little crow on a hat, perfect for premiumify-ing",
+    "x1": 1,
+    "section": "Items"
+  },
+  "Gold Food": {
+    "name": "Gold Food",
+    "cost": 12,
+    "internalName": "FoodG",
+    "description": "100 Gold Food of the type shown to the left",
+    "x1": 0,
+    "section": "Items"
+  },
+  "Statues": {
+    "name": "Statues",
+    "cost": 12,
+    "internalName": "EquipmentStatues",
+    "description": "1000 Statues of the type shown to the left",
+    "x1": 0,
+    "section": "Items"
+  },
+  "Silver Pocketwatch": {
+    "name": "Silver Pocketwatch",
+    "cost": 2,
+    "internalName": "Quest76",
+    "description": "Alter your daily reset time forward or backward by 15 mins",
+    "x1": 1,
+    "section": "Items"
+  },
+  "Gold Pocketwatch": {
+    "name": "Gold Pocketwatch",
+    "cost": 50,
+    "internalName": "Quest77",
+    "description": "Shift time forward by 24 hours, triggering daily bonuses and resets",
+    "x1": 1,
+    "section": "Items"
+  }
+}

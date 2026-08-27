@@ -1,0 +1,16 @@
+[
+  {"effect": "% CRIT CHANCE", "minimum": 6, "maximum": 18, "tier": 0},
+  {"effect": "% TOTAL DAMAGE", "minimum": 5, "maximum": 30, "tier": 0},
+  {"effect": "% BOSS DAMAGE", "minimum": 10, "maximum": 40, "tier": 0},
+  {"effect": "% MASTERY", "minimum": 10, "maximum": 32, "tier": 0},
+  {"effect": "% CRIT DMG", "minimum": 30, "maximum": 100, "tier": 0},
+  {"effect": "% MOVE SPEED", "minimum": 3, "maximum": 5, "tier": 1},
+  {"effect": "% TOTAL HP", "minimum": 8, "maximum": 25, "tier": 1},
+  {"effect": "% TOTAL MP", "minimum": 8, "maximum": 25, "tier": 1},
+  {"effect": "% BLOCK CHANCE", "minimum": 3, "maximum": 6, "tier": 1},
+  {"effect": "% BOSS DAMAGE", "minimum": 5, "maximum": 15, "tier": 1},
+  {"effect": "% CASH FROM MOBS", "minimum": 15, "maximum": 40, "tier": 2},
+  {"effect": "% DROP CHANCE", "minimum": 8, "maximum": 20, "tier": 2},
+  {"effect": "% XTRA DICE CHANCE", "minimum": 25, "maximum": 50, "tier": 2},
+  {"effect": "% TOTAL DAMAGE", "minimum": 3, "maximum": 15, "tier": 2}
+]

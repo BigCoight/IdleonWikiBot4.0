@@ -1,0 +1,814 @@
+{
+  "mushG": {
+    "enemy": "mushG",
+    "world": "Blunder Hills",
+    "map": {"id": 1, "internalName": "GrasslandsA", "name": "Spore Meadows"},
+    "portalRequirements": [21],
+    "displayName": "Green Mushroom"
+  },
+  "frogG": {
+    "enemy": "frogG",
+    "world": "Blunder Hills",
+    "map": {"id": 2, "internalName": "GrasslandsB", "name": "Froggy Fields"},
+    "portalRequirements": [25],
+    "displayName": "Frog"
+  },
+  "JungleZ": {
+    "enemy": "JungleZ",
+    "world": "Blunder Hills",
+    "map": {"id": 3, "internalName": "JungleZ", "name": "JungleZ"},
+    "portalRequirements": [150, 10],
+    "displayName": null
+  },
+  "Copper": {
+    "enemy": "Copper",
+    "world": "Blunder Hills",
+    "map": {"id": 6, "internalName": "MininggA", "name": "Tunnels Entrance"},
+    "portalRequirements": [10],
+    "displayName": "Copper"
+  },
+  "Iron": {
+    "enemy": "Iron",
+    "world": "Blunder Hills",
+    "map": {"id": 7, "internalName": "MininggB", "name": "Freefall Caverns"},
+    "portalRequirements": [25, 81],
+    "displayName": "Iron"
+  },
+  "poopSmall": {
+    "enemy": "poopSmall",
+    "world": "Blunder Hills",
+    "map": {"id": 8, "internalName": "SewerA", "name": "Poopy Sewers"},
+    "portalRequirements": [20000],
+    "displayName": "Poop"
+  },
+  "Plat": {
+    "enemy": "Plat",
+    "world": "Blunder Hills",
+    "map": {"id": 10, "internalName": "MininggC", "name": "The Ol' Straightaway"},
+    "portalRequirements": [40],
+    "displayName": "Plat"
+  },
+  "Void": {
+    "enemy": "Void",
+    "world": "Blunder Hills",
+    "map": {"id": 11, "internalName": "MininggD", "name": "Echoing Egress"},
+    "portalRequirements": [50, 60],
+    "displayName": "Void"
+  },
+  "Starfire": {
+    "enemy": "Starfire",
+    "world": "Blunder Hills",
+    "map": {"id": 12, "internalName": "MininggE", "name": "Slip Slidy Ledges"},
+    "portalRequirements": [60],
+    "displayName": "Starfire"
+  },
+  "branch": {
+    "enemy": "branch",
+    "world": "Blunder Hills",
+    "map": {"id": 13, "internalName": "TreeInteriorA", "name": "The Base Of The Bark"},
+    "portalRequirements": [2500, 50000],
+    "displayName": "Walking Stick"
+  },
+  "beanG": {
+    "enemy": "beanG",
+    "world": "Blunder Hills",
+    "map": {"id": 14, "internalName": "GrasslandsC", "name": "Valley Of The Beans"},
+    "portalRequirements": [50, 2000],
+    "displayName": "Bored Bean"
+  },
+  "ratB": {
+    "enemy": "ratB",
+    "world": "Blunder Hills",
+    "map": {"id": 15, "internalName": "SewerB", "name": "Rats Nest"},
+    "portalRequirements": [35000],
+    "displayName": "Rat"
+  },
+  "slimeG": {
+    "enemy": "slimeG",
+    "world": "Blunder Hills",
+    "map": {"id": 16, "internalName": "JungleA", "name": "Jungle Perimeter"},
+    "portalRequirements": [60, 3000],
+    "displayName": "Slime"
+  },
+  "mushR": {
+    "enemy": "mushR",
+    "world": "Blunder Hills",
+    "map": {"id": 17, "internalName": "GrasslandsD", "name": "Birch Enclave"},
+    "portalRequirements": [0],
+    "displayName": "Red Mushroom"
+  },
+  "acorn": {
+    "enemy": "acorn",
+    "world": "Blunder Hills",
+    "map": {"id": 18, "internalName": "TreeInteriorB", "name": "Hollowed Trunk"},
+    "portalRequirements": [5000],
+    "displayName": "Nutto"
+  },
+  "snakeG": {
+    "enemy": "snakeG",
+    "world": "Blunder Hills",
+    "map": {"id": 19, "internalName": "JungleB", "name": "Winding Willows"},
+    "portalRequirements": [90],
+    "displayName": "Baby Boa"
+  },
+  "carrotO": {
+    "enemy": "carrotO",
+    "world": "Blunder Hills",
+    "map": {"id": 24, "internalName": "JungleC", "name": "Vegetable Patch"},
+    "portalRequirements": [120, 2000],
+    "displayName": "Carrotman"
+  },
+  "goblinG": {
+    "enemy": "goblinG",
+    "world": "Blunder Hills",
+    "map": {"id": 26, "internalName": "ForestA", "name": "Forest Outskirts"},
+    "portalRequirements": [130],
+    "displayName": "Glublin"
+  },
+  "plank": {
+    "enemy": "plank",
+    "world": "Blunder Hills",
+    "map": {"id": 27, "internalName": "ForestB", "name": "Encroaching Forest Villas"},
+    "portalRequirements": [30, 4200],
+    "displayName": "Wode Board"
+  },
+  "frogBIG": {
+    "enemy": "frogBIG",
+    "world": "Blunder Hills",
+    "map": {"id": 28, "internalName": "ForestC", "name": "Tucked Away"},
+    "portalRequirements": [0],
+    "displayName": "Gigafrog"
+  },
+  "mushW": {
+    "enemy": "mushW",
+    "world": "Blunder Hills",
+    "map": {"id": 31, "internalName": "TreeInteriorC", "name": "Where the Branches End"},
+    "portalRequirements": [0],
+    "displayName": "Wood Mushroom"
+  },
+  "Godshard": {
+    "enemy": "Godshard",
+    "world": "Blunder Hills",
+    "map": {"id": 32, "internalName": "MininggF", "name": "Motherlode Pit"},
+    "portalRequirements": [0],
+    "displayName": "Godshard"
+  },
+  "poopD": {
+    "enemy": "poopD",
+    "world": "Blunder Hills",
+    "map": {"id": 38, "internalName": "SewerD", "name": "Meel's Crypt"},
+    "portalRequirements": [0],
+    "displayName": "Boop"
+  },
+  "jarSand": {
+    "enemy": "jarSand",
+    "world": "Yum-Yum Desert",
+    "map": {"id": 51, "internalName": "zDesertCalmA", "name": "Jar Bridge"},
+    "portalRequirements": [100],
+    "displayName": "Sandy Pot"
+  },
+  "mimicA": {
+    "enemy": "mimicA",
+    "world": "Yum-Yum Desert",
+    "map": {"id": 52, "internalName": "zDesertCalmB", "name": "The Mimic Hole"},
+    "portalRequirements": [120, 1000],
+    "displayName": "Mimic"
+  },
+  "crabcake": {
+    "enemy": "crabcake",
+    "world": "Yum-Yum Desert",
+    "map": {"id": 53, "internalName": "zDesertCalmC", "name": "Dessert Dunes"},
+    "portalRequirements": [150],
+    "displayName": "Crabcake"
+  },
+  "FishSmall": {
+    "enemy": "FishSmall",
+    "world": "Yum-Yum Desert",
+    "map": {"id": 54, "internalName": "zFishingA", "name": "Salty Shores"},
+    "portalRequirements": [15],
+    "displayName": "Small Fish"
+  },
+  "coconut": {
+    "enemy": "coconut",
+    "world": "Yum-Yum Desert",
+    "map": {"id": 57, "internalName": "zDesertMildA", "name": "The Grandioso Canyon"},
+    "portalRequirements": [200],
+    "displayName": "Mafioso"
+  },
+  "sandcastle": {
+    "enemy": "sandcastle",
+    "world": "Yum-Yum Desert",
+    "map": {"id": 58, "internalName": "zDesertMildB", "name": "Shifty Sandbox"},
+    "portalRequirements": [250],
+    "displayName": "Sand Castle"
+  },
+  "pincermin": {
+    "enemy": "pincermin",
+    "world": "Yum-Yum Desert",
+    "map": {"id": 59, "internalName": "zDesertMildC", "name": "Pincer Plateau"},
+    "portalRequirements": [300],
+    "displayName": "Pincermin"
+  },
+  "potato": {
+    "enemy": "potato",
+    "world": "Yum-Yum Desert",
+    "map": {"id": 60, "internalName": "zDesertMildD", "name": "Slamabam Straightaway"},
+    "portalRequirements": [500, 0],
+    "displayName": "Mashed Potato"
+  },
+  "FishMed": {
+    "enemy": "FishMed",
+    "world": "Yum-Yum Desert",
+    "map": {"id": 61, "internalName": "zFishingC", "name": "Deepwater Docks"},
+    "portalRequirements": [30],
+    "displayName": "Medium Fish"
+  },
+  "steak": {
+    "enemy": "steak",
+    "world": "Yum-Yum Desert",
+    "map": {"id": 62, "internalName": "zDesertNightA", "name": "The Ring"},
+    "portalRequirements": [1000],
+    "displayName": "Tyson"
+  },
+  "moonman": {
+    "enemy": "moonman",
+    "world": "Yum-Yum Desert",
+    "map": {"id": 63, "internalName": "zDesertNightB", "name": "Up Up Down Down"},
+    "portalRequirements": [2000],
+    "displayName": "Moonmoon"
+  },
+  "sandgiant": {
+    "enemy": "sandgiant",
+    "world": "Yum-Yum Desert",
+    "map": {"id": 64, "internalName": "zDesertNightC", "name": "Sands of Time"},
+    "portalRequirements": [3000],
+    "displayName": "Sand Giant"
+  },
+  "snailZ": {
+    "enemy": "snailZ",
+    "world": "Yum-Yum Desert",
+    "map": {"id": 65, "internalName": "zDesertNightD", "name": "Djonnuttown"},
+    "portalRequirements": [1],
+    "displayName": "Snelbie"
+  },
+  "Bug2": {
+    "enemy": "Bug2",
+    "world": "Yum-Yum Desert",
+    "map": {"id": 67, "internalName": "zDesertCavernA", "name": "Bandit Bob's Hideout"},
+    "portalRequirements": [0],
+    "displayName": "Butterflies"
+  },
+  "sheep": {
+    "enemy": "sheep",
+    "world": "Frostbite Tundra",
+    "map": {"id": 101, "internalName": "ySnowA1", "name": "Steep Sheep Ledge"},
+    "portalRequirements": [1000],
+    "displayName": "Sheepie"
+  },
+  "flake": {
+    "enemy": "flake",
+    "world": "Frostbite Tundra",
+    "map": {"id": 103, "internalName": "ySnowA2", "name": "Snowfield Outskirts"},
+    "portalRequirements": [2000],
+    "displayName": "Frost Flake"
+  },
+  "stache": {
+    "enemy": "stache",
+    "world": "Frostbite Tundra",
+    "map": {"id": 104, "internalName": "ySnowA3", "name": "The Stache Split"},
+    "portalRequirements": [3000, 100000],
+    "displayName": "Sir Stache"
+  },
+  "bloque": {
+    "enemy": "bloque",
+    "world": "Frostbite Tundra",
+    "map": {"id": 105, "internalName": "ySnowB1", "name": "Refrigeration Station"},
+    "portalRequirements": [4000],
+    "displayName": "Bloque"
+  },
+  "mamoth": {
+    "enemy": "mamoth",
+    "world": "Frostbite Tundra",
+    "map": {"id": 106, "internalName": "ySnowB2", "name": "Mamooooth Mountain"},
+    "portalRequirements": [6000],
+    "displayName": "Mamooth"
+  },
+  "snowball": {
+    "enemy": "snowball",
+    "world": "Frostbite Tundra",
+    "map": {"id": 107, "internalName": "ySnowB3", "name": "Rollin' Tundra"},
+    "portalRequirements": [8000],
+    "displayName": "Snowman"
+  },
+  "penguin": {
+    "enemy": "penguin",
+    "world": "Frostbite Tundra",
+    "map": {"id": 108, "internalName": "ySnowB4", "name": "Signature Slopes"},
+    "portalRequirements": [11000],
+    "displayName": "Penguin"
+  },
+  "thermostat": {
+    "enemy": "thermostat",
+    "world": "Frostbite Tundra",
+    "map": {"id": 109, "internalName": "ySnowB5", "name": "Thermonuclear Climb"},
+    "portalRequirements": [15000],
+    "displayName": "Thermister"
+  },
+  "glass": {
+    "enemy": "glass",
+    "world": "Frostbite Tundra",
+    "map": {"id": 110, "internalName": "ySnowC1", "name": "Waterlogged Entrance"},
+    "portalRequirements": [18000],
+    "displayName": "Quenchie"
+  },
+  "snakeB": {
+    "enemy": "snakeB",
+    "world": "Frostbite Tundra",
+    "map": {"id": 111, "internalName": "ySnowC2", "name": "Cryo Catacombs"},
+    "portalRequirements": [22000],
+    "displayName": "Cryosnake"
+  },
+  "speaker": {
+    "enemy": "speaker",
+    "world": "Frostbite Tundra",
+    "map": {"id": 112, "internalName": "ySnowC3", "name": "Overpass of Sound"},
+    "portalRequirements": [35000],
+    "displayName": "Bop Box"
+  },
+  "eye": {
+    "enemy": "eye",
+    "world": "Frostbite Tundra",
+    "map": {"id": 113, "internalName": "ySnowC4", "name": "Crystal Basecamp"},
+    "portalRequirements": [120000],
+    "displayName": "Neyeptune"
+  },
+  "ram": {
+    "enemy": "ram",
+    "world": "Frostbite Tundra",
+    "map": {"id": 116, "internalName": "ySnowD1", "name": "Wam Wonderland"},
+    "portalRequirements": [250000],
+    "displayName": "Dedotated Ram"
+  },
+  "skele2": {
+    "enemy": "skele2",
+    "world": "Frostbite Tundra",
+    "map": {"id": 117, "internalName": "ySnowD2", "name": "Hell Hath Frozen Over"},
+    "portalRequirements": [0],
+    "displayName": "Bloodbone"
+  },
+  "mushP": {
+    "enemy": "mushP",
+    "world": "Hyperion Nebula",
+    "map": {"id": 151, "internalName": "xSpaceA1", "name": "Spaceway Raceway"},
+    "portalRequirements": [5000],
+    "displayName": "Purp Mushroom"
+  },
+  "w4a2": {
+    "enemy": "w4a2",
+    "world": "Hyperion Nebula",
+    "map": {"id": 152, "internalName": "xSpaceA2", "name": "TV Outpost"},
+    "portalRequirements": [12000],
+    "displayName": "TV"
+  },
+  "w4a3": {
+    "enemy": "w4a3",
+    "world": "Hyperion Nebula",
+    "map": {"id": 153, "internalName": "xSpaceA3", "name": "Donut Drive-In"},
+    "portalRequirements": [18000],
+    "displayName": "Donut"
+  },
+  "demonP": {
+    "enemy": "demonP",
+    "world": "Hyperion Nebula",
+    "map": {"id": 154, "internalName": "xSpaceA4", "name": "Outskirts of Fallstar Isle"},
+    "portalRequirements": [25000],
+    "displayName": "Demon Genie"
+  },
+  "w4b2": {
+    "enemy": "w4b2",
+    "world": "Hyperion Nebula",
+    "map": {"id": 155, "internalName": "xSpaceB1", "name": "Mountainous Deugh"},
+    "portalRequirements": [40000],
+    "displayName": "Soda Can"
+  },
+  "w4b1": {
+    "enemy": "w4b1",
+    "world": "Hyperion Nebula",
+    "map": {"id": 156, "internalName": "xSpaceB2", "name": "Wurm Highway"},
+    "portalRequirements": [60000],
+    "displayName": "Flying Worm"
+  },
+  "w4b3": {
+    "enemy": "w4b3",
+    "world": "Hyperion Nebula",
+    "map": {"id": 157, "internalName": "xSpaceB3", "name": "Jelly Cube Bridge"},
+    "portalRequirements": [90000],
+    "displayName": "Gelatinous Cuboid"
+  },
+  "w4b4": {
+    "enemy": "w4b4",
+    "world": "Hyperion Nebula",
+    "map": {"id": 158, "internalName": "xSpaceB4", "name": "Cocoa Tunnel"},
+    "portalRequirements": [120000],
+    "displayName": "Choccie"
+  },
+  "w4b5": {
+    "enemy": "w4b5",
+    "world": "Hyperion Nebula",
+    "map": {"id": 159, "internalName": "xSpaceB5", "name": "Standstill Plains"},
+    "portalRequirements": [150000],
+    "displayName": "Biggole Wurm"
+  },
+  "w4c1": {
+    "enemy": "w4c1",
+    "world": "Hyperion Nebula",
+    "map": {"id": 160, "internalName": "xSpaceC1", "name": "Shelled Shores"},
+    "portalRequirements": [190000],
+    "displayName": "Clammie"
+  },
+  "w4c2": {
+    "enemy": "w4c2",
+    "world": "Hyperion Nebula",
+    "map": {"id": 161, "internalName": "xSpaceC2", "name": "The Untraveled Octopath"},
+    "portalRequirements": [250000],
+    "displayName": "Octodar"
+  },
+  "w4c3": {
+    "enemy": "w4c3",
+    "world": "Hyperion Nebula",
+    "map": {"id": 162, "internalName": "xSpaceC3", "name": "Flamboyant Bayou"},
+    "portalRequirements": [300000],
+    "displayName": "Flombeige"
+  },
+  "w4c4": {
+    "enemy": "w4c4",
+    "world": "Hyperion Nebula",
+    "map": {"id": 163, "internalName": "xSpaceC4", "name": "Enclave of Eyes"},
+    "portalRequirements": [350000],
+    "displayName": "Stilted Seeker"
+  },
+  "riftAll": {
+    "enemy": "riftAll",
+    "world": "Hyperion Nebula",
+    "map": {"id": 166, "internalName": "xSpaceRift", "name": "The Rift"},
+    "portalRequirements": [100],
+    "displayName": "The Rift"
+  },
+  "w5a1": {
+    "enemy": "w5a1",
+    "world": "Smolderin' Plateau",
+    "map": {"id": 201, "internalName": "wLavaA1", "name": "Naut Sake Perimeter"},
+    "portalRequirements": [15000],
+    "displayName": "Suggma"
+  },
+  "w5a2": {
+    "enemy": "w5a2",
+    "world": "Smolderin' Plateau",
+    "map": {"id": 202, "internalName": "wLavaA2", "name": "Niagrilled Falls"},
+    "portalRequirements": [25000],
+    "displayName": "Maccie"
+  },
+  "w5a3": {
+    "enemy": "w5a3",
+    "world": "Smolderin' Plateau",
+    "map": {"id": 203, "internalName": "wLavaA3", "name": "The Killer Roundabout"},
+    "portalRequirements": [40000],
+    "displayName": "Mister Brightside"
+  },
+  "w5a4": {
+    "enemy": "w5a4",
+    "world": "Smolderin' Plateau",
+    "map": {"id": 204, "internalName": "wLavaA4", "name": "Cracker Jack Lake"},
+    "portalRequirements": [50000],
+    "displayName": "Cheese Nub"
+  },
+  "w5a5": {
+    "enemy": "w5a5",
+    "world": "Smolderin' Plateau",
+    "map": {"id": 205, "internalName": "wLavaA5", "name": "The Great Molehill"},
+    "portalRequirements": [75000],
+    "displayName": "Stiltmole"
+  },
+  "w5b1": {
+    "enemy": "w5b1",
+    "world": "Smolderin' Plateau",
+    "map": {"id": 206, "internalName": "wLavaB1", "name": "Erruption River"},
+    "portalRequirements": [100000],
+    "displayName": "Molti"
+  },
+  "w5b2": {
+    "enemy": "w5b2",
+    "world": "Smolderin' Plateau",
+    "map": {"id": 207, "internalName": "wLavaB2", "name": "Mount Doomish"},
+    "portalRequirements": [200000],
+    "displayName": "Purgatory Stalker"
+  },
+  "w5b3": {
+    "enemy": "w5b3",
+    "world": "Smolderin' Plateau",
+    "map": {"id": 208, "internalName": "wLavaB3", "name": "OJ Bay"},
+    "portalRequirements": [300000],
+    "displayName": "Citringe"
+  },
+  "w5b4": {
+    "enemy": "w5b4",
+    "world": "Smolderin' Plateau",
+    "map": {"id": 209, "internalName": "wLavaB4", "name": "Lampar Lake"},
+    "portalRequirements": [450000],
+    "displayName": "Lampar"
+  },
+  "w5b5": {
+    "enemy": "w5b5",
+    "world": "Smolderin' Plateau",
+    "map": {"id": 210, "internalName": "wLavaB5", "name": "Spitfire River"},
+    "portalRequirements": [600000],
+    "displayName": "Fire Spirit"
+  },
+  "w5b6": {
+    "enemy": "w5b6",
+    "world": "Smolderin' Plateau",
+    "map": {"id": 211, "internalName": "wLavaB6", "name": "Miner Mole Outskirts"},
+    "portalRequirements": [1000000],
+    "displayName": "Biggole Mole"
+  },
+  "w5c1": {
+    "enemy": "w5c1",
+    "world": "Smolderin' Plateau",
+    "map": {"id": 212, "internalName": "wLavaC1", "name": "Crawly Catacombs"},
+    "portalRequirements": [3000000],
+    "displayName": "Crawler"
+  },
+  "w5c2": {
+    "enemy": "w5c2",
+    "world": "Smolderin' Plateau",
+    "map": {"id": 213, "internalName": "wLavaC2", "name": "The Worm Nest"},
+    "portalRequirements": [60000],
+    "displayName": "Tremor Wurm"
+  },
+  "w6a1": {
+    "enemy": "w6a1",
+    "world": "Spirited Valley",
+    "map": {"id": 251, "internalName": "vSpiritA1", "name": "Gooble Goop Creek"},
+    "portalRequirements": [30000],
+    "displayName": "Sprout Spirit"
+  },
+  "w6a2": {
+    "enemy": "w6a2",
+    "world": "Spirited Valley",
+    "map": {"id": 252, "internalName": "vSpiritA2", "name": "Picnic Bridgeways"},
+    "portalRequirements": [50000],
+    "displayName": "Ricecake"
+  },
+  "w6a3": {
+    "enemy": "w6a3",
+    "world": "Spirited Valley",
+    "map": {"id": 253, "internalName": "vSpiritA3", "name": "Irrigation Station"},
+    "portalRequirements": [100000],
+    "displayName": "River Spirit"
+  },
+  "w6a4": {
+    "enemy": "w6a4",
+    "world": "Spirited Valley",
+    "map": {"id": 254, "internalName": "vSpiritA4", "name": "Troll Playground"},
+    "portalRequirements": [250000],
+    "displayName": "Baby Troll"
+  },
+  "w6a5": {
+    "enemy": "w6a5",
+    "world": "Spirited Valley",
+    "map": {"id": 255, "internalName": "vSpiritA5", "name": "Edge of the Valley"},
+    "portalRequirements": [400000],
+    "displayName": "Woodlin Spirit"
+  },
+  "w6b1": {
+    "enemy": "w6b1",
+    "world": "Spirited Valley",
+    "map": {"id": 256, "internalName": "vSpiritB1", "name": "Bamboo Laboredge"},
+    "portalRequirements": [1100000],
+    "displayName": "Bamboo Spirit"
+  },
+  "w6b2": {
+    "enemy": "w6b2",
+    "world": "Spirited Valley",
+    "map": {"id": 257, "internalName": "vSpiritB2", "name": "Lightway Path"},
+    "portalRequirements": [3200000],
+    "displayName": "Lantern Spirit"
+  },
+  "w6b3": {
+    "enemy": "w6b3",
+    "world": "Spirited Valley",
+    "map": {"id": 258, "internalName": "vSpiritB3", "name": "Troll Broodnest"},
+    "portalRequirements": [8000000],
+    "displayName": "Mama Troll"
+  },
+  "w6b4": {
+    "enemy": "w6b4",
+    "world": "Spirited Valley",
+    "map": {"id": 259, "internalName": "vSpiritB4", "name": "Above the Clouds"},
+    "portalRequirements": [12000000],
+    "displayName": "Leek Spirit"
+  },
+  "w6c1": {
+    "enemy": "w6c1",
+    "world": "Spirited Valley",
+    "map": {"id": 260, "internalName": "vSpiritC1", "name": "Sleepy Skyline"},
+    "portalRequirements": [25000000],
+    "displayName": "Ceramic Spirit"
+  },
+  "w6c2": {
+    "enemy": "w6c2",
+    "world": "Spirited Valley",
+    "map": {"id": 261, "internalName": "vSpiritC2", "name": "Dozey Dogpark"},
+    "portalRequirements": [70000000],
+    "displayName": "Skydoggie Spirit"
+  },
+  "w6d1": {
+    "enemy": "w6d1",
+    "world": "Spirited Valley",
+    "map": {"id": 262, "internalName": "vSpiritD1", "name": "Yolkrock Basin"},
+    "portalRequirements": [100000000],
+    "displayName": "Royal Egg"
+  },
+  "w6d2": {
+    "enemy": "w6d2",
+    "world": "Spirited Valley",
+    "map": {"id": 263, "internalName": "vSpiritD2", "name": "Chieftain Stairway"},
+    "portalRequirements": [150000000],
+    "displayName": "Minichief Spirit"
+  },
+  "w6d3": {
+    "enemy": "w6d3",
+    "world": "Spirited Valley",
+    "map": {"id": 264, "internalName": "vSpiritD3", "name": "Emperor's Castle Doorstep"},
+    "portalRequirements": [100],
+    "displayName": "Samurai Guardian"
+  },
+  "w7a1": {
+    "enemy": "w7a1",
+    "world": "Shimmerfin Deep",
+    "map": {"id": 301, "internalName": "uAquaA1", "name": "Refraction Bend"},
+    "portalRequirements": [100000],
+    "displayName": "Equinox Broadbass"
+  },
+  "w7a2": {
+    "enemy": "w7a2",
+    "world": "Shimmerfin Deep",
+    "map": {"id": 302, "internalName": "uAquaA2", "name": "Doodle Reef"},
+    "portalRequirements": [250000],
+    "displayName": "Doodlefish"
+  },
+  "w7a3": {
+    "enemy": "w7a3",
+    "world": "Shimmerfin Deep",
+    "map": {"id": 303, "internalName": "uAquaA3", "name": "Seaweed Street"},
+    "portalRequirements": [10000000, 1500000],
+    "displayName": "Eamsy Earl"
+  },
+  "w7a4": {
+    "enemy": "w7a4",
+    "world": "Shimmerfin Deep",
+    "map": {"id": 304, "internalName": "uAquaA4", "name": "Barnacle Curb"},
+    "portalRequirements": [5000000],
+    "displayName": "Shellslug"
+  },
+  "w7a5": {
+    "enemy": "w7a5",
+    "world": "Shimmerfin Deep",
+    "map": {"id": 305, "internalName": "uAquaA5", "name": "Balloon Bay"},
+    "portalRequirements": [20000000, 1000000],
+    "displayName": "Balloonfish"
+  },
+  "w7a6": {
+    "enemy": "w7a6",
+    "world": "Shimmerfin Deep",
+    "map": {"id": 306, "internalName": "uAquaA6", "name": "The Clamworks"},
+    "portalRequirements": [0],
+    "displayName": "Noble Clam"
+  },
+  "w7a7": {
+    "enemy": "w7a7",
+    "world": "Shimmerfin Deep",
+    "map": {"id": 307, "internalName": "uAquaA7", "name": "Plastic Basin"},
+    "portalRequirements": [250000000, 20000000],
+    "displayName": "Litterfish"
+  },
+  "w7a8": {
+    "enemy": "w7a8",
+    "world": "Shimmerfin Deep",
+    "map": {"id": 308, "internalName": "uAquaA8", "name": "Puffpuff Overpass"},
+    "portalRequirements": [60000000],
+    "displayName": "Pufferblob"
+  },
+  "w7a9": {
+    "enemy": "w7a9",
+    "world": "Shimmerfin Deep",
+    "map": {"id": 309, "internalName": "uAquaA9", "name": "Pinpoint Summit"},
+    "portalRequirements": [0],
+    "displayName": "Demonblub"
+  },
+  "w7a10": {
+    "enemy": "w7a10",
+    "world": "Shimmerfin Deep",
+    "map": {"id": 310, "internalName": "uAquaA10", "name": "Middle of Nowhere"},
+    "portalRequirements": [500000000, 75000000],
+    "displayName": "Spearfish"
+  },
+  "w7a11": {
+    "enemy": "w7a11",
+    "world": "Shimmerfin Deep",
+    "map": {"id": 311, "internalName": "uAquaA11", "name": "Coralcave Outskirts"},
+    "portalRequirements": [1000000000],
+    "displayName": "Coralcave Crab"
+  },
+  "w7a12": {
+    "enemy": "w7a12",
+    "world": "Shimmerfin Deep",
+    "map": {"id": 312, "internalName": "uAquaA12", "name": "Coralcave Perimeter"},
+    "portalRequirements": [0],
+    "displayName": "Coralcave Guardian"
+  },
+  "w7b1": {
+    "enemy": "w7b1",
+    "world": "Shimmerfin Deep",
+    "map": {"id": 315, "internalName": "uAquaB1", "name": "Deep End of the Koipond"},
+    "portalRequirements": [2000000],
+    "displayName": "Trench Fish"
+  },
+  "w7b2": {
+    "enemy": "w7b2",
+    "world": "Shimmerfin Deep",
+    "map": {"id": 316, "internalName": "uAquaB2", "name": "Minefield"},
+    "portalRequirements": [6000000],
+    "displayName": "Boomy Mine"
+  },
+  "w7b3": {
+    "enemy": "w7b3",
+    "world": "Shimmerfin Deep",
+    "map": {"id": 317, "internalName": "uAquaB3", "name": "Pirate Upper Deck"},
+    "portalRequirements": [1000000000, 40000000],
+    "displayName": "Pirate Underling"
+  },
+  "w7b4": {
+    "enemy": "w7b4",
+    "world": "Shimmerfin Deep",
+    "map": {"id": 318, "internalName": "uAquaB4", "name": "Sushi Perimeter"},
+    "portalRequirements": [60000000],
+    "displayName": "Eggroll"
+  },
+  "w7b5": {
+    "enemy": "w7b5",
+    "world": "Shimmerfin Deep",
+    "map": {"id": 319, "internalName": "uAquaB5", "name": "Jellofish Fields"},
+    "portalRequirements": [125000000],
+    "displayName": "Jellofish"
+  },
+  "w7b6": {
+    "enemy": "w7b6",
+    "world": "Shimmerfin Deep",
+    "map": {"id": 320, "internalName": "uAquaB6", "name": "Where the Kelp Meets Trench"},
+    "portalRequirements": [250000000],
+    "displayName": "Kelpfish"
+  },
+  "w7b7": {
+    "enemy": "w7b7",
+    "world": "Shimmerfin Deep",
+    "map": {"id": 321, "internalName": "uAquaB7", "name": "Trench Precipice"},
+    "portalRequirements": [350000000],
+    "displayName": "Mantaray"
+  },
+  "w7b8": {
+    "enemy": "w7b8",
+    "world": "Shimmerfin Deep",
+    "map": {"id": 322, "internalName": "uAquaB8", "name": "The Glowing Underbelly"},
+    "portalRequirements": [500000000],
+    "displayName": "Glowfish"
+  },
+  "w7b9": {
+    "enemy": "w7b9",
+    "world": "Shimmerfin Deep",
+    "map": {"id": 323, "internalName": "uAquaB9", "name": "fillername"},
+    "portalRequirements": [750000000],
+    "displayName": "Ancientfish"
+  },
+  "w7b10": {
+    "enemy": "w7b10",
+    "world": "Shimmerfin Deep",
+    "map": {"id": 324, "internalName": "uAquaB10", "name": "fillername"},
+    "portalRequirements": [1000000000],
+    "displayName": "Magni Pufferfin"
+  },
+  "w7b11": {
+    "enemy": "w7b11",
+    "world": "Shimmerfin Deep",
+    "map": {"id": 325, "internalName": "uAquaB11", "name": "Pirate Mess Hall"},
+    "portalRequirements": [2000000000],
+    "displayName": "Pirate Deckhand"
+  },
+  "w7b12": {
+    "enemy": "w7b12",
+    "world": "Shimmerfin Deep",
+    "map": {"id": 326, "internalName": "uAquaB12", "name": "Dreadnaught Chamber"},
+    "portalRequirements": [0],
+    "displayName": "Dreadnaught Captain"
+  }
+}

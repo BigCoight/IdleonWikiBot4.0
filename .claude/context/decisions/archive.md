@@ -782,3 +782,28 @@ in this directory, so they never collide and never need renumbering.
      year at a dozen patches; the pak does not compress. Git LFS is the
      conventional answer if that becomes uncomfortable, and the time to decide is
      before there are ten of them.
+
+141. **`generated/exported/latest/` is committed, and `update` overwrites it.**
+     The maintainer, 2026-08-28.
+
+     One directory rather than one per version. A `git diff` on it is exactly
+     what a patch changed to the game's data, and history holds every previous
+     state without the working tree growing a folder per capture.
+
+     **It is cheaper than it looks.** 712 files, 54 MB — `ts/` 24, `repo/` 15,
+     `list/` 14, `logic/` 1.4 — but it is JSON and TypeScript, which git deltas
+     well between builds. A patch costs roughly what it changed, unlike
+     `archive/paks/`, which does not compress at all and costs 43 MB every time.
+
+     `images/` is excluded: 15,000 PNGs that delta badly and rebuild from the
+     archived pak on demand.
+
+     The `.gitignore` spells the contents out rather than the directory —
+     `generated/*` then `!generated/exported/` then `generated/exported/*` then
+     `!generated/exported/latest/` — because git will not descend into an
+     excluded directory to find a re-included child. Writing `generated/` and a
+     negation below it silently matches nothing.
+
+     **This is not a substitute for decision 140.** `latest/` holds what the
+     code produced; `archive/` holds what the game shipped. Only the second is
+     unrecoverable when Steam overwrites a build.

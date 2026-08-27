@@ -1,0 +1,261 @@
+import { ComponentKindEnum } from '../enum/componentKindEnum';
+import { ComponentModel } from '../model/componentModel';
+import { RefineryCostModel } from '../model/refineryCostModel';
+
+export class RefineryCostBase { constructor(public index: number, public data: RefineryCostModel) { } }
+
+
+
+export const initRefineryCostRepo = () => {
+    return [    
+        new RefineryCostBase(0, <RefineryCostModel>{
+            "name": "Refinery1",
+            "cost": [
+                {
+                    "item": "Grasslands1",
+                    "quantity": 10,
+                    "kind": ComponentKindEnum.Item
+                },
+                {
+                    "item": "Copper",
+                    "quantity": 5,
+                    "kind": ComponentKindEnum.Item
+                }
+            ],
+            "displayName": "Redox Salts"
+        }),
+        new RefineryCostBase(1, <RefineryCostModel>{
+            "name": "Refinery2",
+            "cost": [
+                {
+                    "item": "Forest3",
+                    "quantity": 10,
+                    "kind": ComponentKindEnum.Item
+                },
+                {
+                    "item": "ForestTree",
+                    "quantity": 5,
+                    "kind": ComponentKindEnum.Item
+                },
+                {
+                    "item": "Refinery1",
+                    "quantity": 2,
+                    "kind": ComponentKindEnum.Item
+                }
+            ],
+            "displayName": "Explosive Salts"
+        }),
+        new RefineryCostBase(2, <RefineryCostModel>{
+            "name": "Refinery3",
+            "cost": [
+                {
+                    "item": "DesertA1",
+                    "quantity": 50,
+                    "kind": ComponentKindEnum.Item
+                },
+                {
+                    "item": "Fish1",
+                    "quantity": 30,
+                    "kind": ComponentKindEnum.Item
+                },
+                {
+                    "item": "Bug1",
+                    "quantity": 40,
+                    "kind": ComponentKindEnum.Item
+                },
+                {
+                    "item": "Refinery2",
+                    "quantity": 2,
+                    "kind": ComponentKindEnum.Item
+                }
+            ],
+            "displayName": "Spontaneity Salts"
+        }),
+        new RefineryCostBase(3, <RefineryCostModel>{
+            "name": "Refinery4",
+            "cost": [
+                {
+                    "item": "SnowA1",
+                    "quantity": 10,
+                    "kind": ComponentKindEnum.Item
+                },
+                {
+                    "item": "Soul2",
+                    "quantity": 2,
+                    "kind": ComponentKindEnum.Item
+                },
+                {
+                    "item": "Critter3",
+                    "quantity": 1,
+                    "kind": ComponentKindEnum.Item
+                },
+                {
+                    "item": "Refinery3",
+                    "quantity": 1,
+                    "kind": ComponentKindEnum.Item
+                }
+            ],
+            "displayName": "Dioxide Synthesis"
+        }),
+        new RefineryCostBase(4, <RefineryCostModel>{
+            "name": "Refinery5",
+            "cost": [
+                {
+                    "item": "SnowB4",
+                    "quantity": 25,
+                    "kind": ComponentKindEnum.Item
+                },
+                {
+                    "item": "Fish4",
+                    "quantity": 5,
+                    "kind": ComponentKindEnum.Item
+                },
+                {
+                    "item": "Bug3",
+                    "quantity": 5,
+                    "kind": ComponentKindEnum.Item
+                },
+                {
+                    "item": "Critter4",
+                    "quantity": 5,
+                    "kind": ComponentKindEnum.Item
+                },
+                {
+                    "item": "Refinery4",
+                    "quantity": 2,
+                    "kind": ComponentKindEnum.Item
+                }
+            ],
+            "displayName": "Purple Salt"
+        }),
+        new RefineryCostBase(5, <RefineryCostModel>{
+            "name": "Refinery6",
+            "cost": [
+                {
+                    "item": "SnowC4",
+                    "quantity": 50,
+                    "kind": ComponentKindEnum.Item
+                },
+                {
+                    "item": "VoidBar",
+                    "quantity": 5,
+                    "kind": ComponentKindEnum.Item
+                },
+                {
+                    "item": "Tree7",
+                    "quantity": 5,
+                    "kind": ComponentKindEnum.Item
+                },
+                {
+                    "item": "Bug6",
+                    "quantity": 5,
+                    "kind": ComponentKindEnum.Item
+                },
+                {
+                    "item": "Soul4",
+                    "quantity": 5,
+                    "kind": ComponentKindEnum.Item
+                },
+                {
+                    "item": "Refinery5",
+                    "quantity": 2,
+                    "kind": ComponentKindEnum.Item
+                }
+            ],
+            "displayName": "Nullo Salt"
+        }),
+        new RefineryCostBase(6, <RefineryCostModel>{
+            "name": "Refinery7",
+            "cost": [
+                {
+                    "item": "SpiB2",
+                    "quantity": 10,
+                    "kind": ComponentKindEnum.Item
+                },
+                {
+                    "item": "Soul7",
+                    "quantity": 2,
+                    "kind": ComponentKindEnum.Item
+                },
+                {
+                    "item": "Critter11",
+                    "quantity": 1,
+                    "kind": ComponentKindEnum.Item
+                },
+                {
+                    "item": "Refinery6",
+                    "quantity": 1,
+                    "kind": ComponentKindEnum.Item
+                }
+            ],
+            "displayName": "Crosslink Salt"
+        }),
+        new RefineryCostBase(7, <RefineryCostModel>{
+            "name": "Refinery8",
+            "cost": [
+                {
+                    "item": "w7A1",
+                    "quantity": 25,
+                    "kind": ComponentKindEnum.Item
+                },
+                {
+                    "item": "Fish12",
+                    "quantity": 5,
+                    "kind": ComponentKindEnum.Item
+                },
+                {
+                    "item": "Bug15",
+                    "quantity": 5,
+                    "kind": ComponentKindEnum.Item
+                },
+                {
+                    "item": "PrehistriumBar",
+                    "quantity": 5,
+                    "kind": ComponentKindEnum.Item
+                },
+                {
+                    "item": "Refinery7",
+                    "quantity": 2,
+                    "kind": ComponentKindEnum.Item
+                }
+            ],
+            "displayName": "Propagated Salt"
+        }),
+        new RefineryCostBase(8, <RefineryCostModel>{
+            "name": "Refinery9",
+            "cost": [
+                {
+                    "item": "w7B10",
+                    "quantity": 50,
+                    "kind": ComponentKindEnum.Item
+                },
+                {
+                    "item": "FillerMaterial",
+                    "quantity": 5,
+                    "kind": ComponentKindEnum.Item
+                },
+                {
+                    "item": "FillerMaterial",
+                    "quantity": 5,
+                    "kind": ComponentKindEnum.Item
+                },
+                {
+                    "item": "FillerMaterial",
+                    "quantity": 5,
+                    "kind": ComponentKindEnum.Item
+                },
+                {
+                    "item": "Soul8",
+                    "quantity": 5,
+                    "kind": ComponentKindEnum.Item
+                },
+                {
+                    "item": "Refinery8",
+                    "quantity": 2,
+                    "kind": ComponentKindEnum.Item
+                }
+            ],
+            "displayName": "Anionic Salt"
+        })    
+]
+}

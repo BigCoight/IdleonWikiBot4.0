@@ -1,0 +1,375 @@
+{
+  "Scripticus": {
+    "npc": "Scripticus",
+    "x1": [0, 0],
+    "x2": [
+      6,
+      9,
+      13,
+      17,
+      20,
+      23,
+      25,
+      33,
+      39,
+      42
+    ],
+    "x3": [99999]
+  },
+  "Glumlee": {
+    "npc": "Glumlee",
+    "x1": [0, 0],
+    "x2": [3, 6],
+    "x3": [99999]
+  },
+  "Picnic Stowaway": {
+    "npc": "Picnic_Stowaway",
+    "x1": [0, 0],
+    "x2": [-7, -5],
+    "x3": [20]
+  },
+  "Stiltzcho": {
+    "npc": "Stiltzcho",
+    "x1": [9, -3],
+    "x2": [-7, -5],
+    "x3": [99999]
+  },
+  "Town Marble": {
+    "npc": "Town_Marble",
+    "x1": [-16, 0],
+    "x2": [-7, -5],
+    "x3": [99999]
+  },
+  "Woodsman": {
+    "npc": "Woodsman",
+    "x1": [18, 0],
+    "x2": [-7, -5],
+    "x3": [99999]
+  },
+  "TP Pete": {
+    "npc": "TP_Pete",
+    "x1": [-8, -4],
+    "x2": [-7, -5],
+    "x3": [99999]
+  },
+  "Promotheus": {
+    "npc": "Promotheus",
+    "x1": [-10, 0],
+    "x2": [2, 10],
+    "x3": [99999]
+  },
+  "Speccius": {
+    "npc": "Speccius",
+    "x1": [36, 27],
+    "x2": [1, 8],
+    "x3": [99999]
+  },
+  "Whattso": {
+    "npc": "Whattso",
+    "x1": [-17, -21],
+    "x2": [-7, -5],
+    "x3": [99999]
+  },
+  "Scubidew": {
+    "npc": "Scubidew",
+    "x1": [-7, -7],
+    "x2": [-7, -5],
+    "x3": [99999]
+  },
+  "Fishpaste97": {
+    "npc": "Fishpaste97",
+    "x1": [-7, -10],
+    "x2": [-7, -5],
+    "x3": [99999]
+  },
+  "Loveulyte": {
+    "npc": "Loveulyte",
+    "x1": [-15, 14],
+    "x2": [-7, -5],
+    "x3": [1]
+  },
+  "Cowbo Jones": {
+    "npc": "Cowbo_Jones",
+    "x1": [0, 0],
+    "x2": [
+      1,
+      4,
+      7,
+      12,
+      19,
+      22,
+      24,
+      27,
+      33,
+      38,
+      44,
+      47,
+      50,
+      54
+    ],
+    "x3": [99999]
+  },
+  "Giftmas Blobulyte": {
+    "npc": "Giftmas_Blobulyte",
+    "x1": [0, 0],
+    "x2": [-7, -5],
+    "x3": [1]
+  },
+  "Hoggindaz": {
+    "npc": "Hoggindaz",
+    "x1": [-8, 15],
+    "x2": [
+      3,
+      7,
+      10,
+      15,
+      19,
+      25,
+      28,
+      31,
+      36,
+      39
+    ],
+    "x3": [99999]
+  },
+  "Carpetiem": {
+    "npc": "Carpetiem",
+    "x1": [0, 0],
+    "x2": [5, 9, 13, 17],
+    "x3": [99999]
+  },
+  "Coastiolyte": {
+    "npc": "Coastiolyte",
+    "x1": [0, 0],
+    "x2": [-7, -5],
+    "x3": [1]
+  },
+  "Gangster Gus": {
+    "npc": "Gangster_Gus",
+    "x1": [50, -15],
+    "x2": [-7, -5],
+    "x3": [99999]
+  },
+  "Shuvelle": {
+    "npc": "Shuvelle",
+    "x1": [0, 0],
+    "x2": [3, 6, 9, 12],
+    "x3": [99999]
+  },
+  "Yondergreen": {
+    "npc": "Yondergreen",
+    "x1": [0, 0],
+    "x2": [3, 6, 9, 12],
+    "x3": [99999]
+  },
+  "Bill Brr": {
+    "npc": "Bill_Brr",
+    "x1": [0, 0],
+    "x2": [2, 5, 9, 12],
+    "x3": [99999]
+  },
+  "Gobo": {
+    "npc": "Gobo",
+    "x1": [65, -34],
+    "x2": [3, 6, 9, 12, 16],
+    "x3": [99999]
+  },
+  "Nebula Neddy": {
+    "npc": "Nebula_Neddy",
+    "x1": [-7, -6],
+    "x2": [-7, -5],
+    "x3": [99999]
+  },
+  "Lava Larry": {
+    "npc": "Lava_Larry",
+    "x1": [-7, -6],
+    "x2": [-7, -5],
+    "x3": [99999]
+  },
+  "Eliteus": {
+    "npc": "Eliteus",
+    "x1": [-7, 0],
+    "x2": [2, 4],
+    "x3": [99999]
+  },
+  "Slargon": {
+    "npc": "Slargon",
+    "x1": [16, 7],
+    "x2": [-7, -5],
+    "x3": [99999]
+  },
+  "Pirate Porkchop": {
+    "npc": "Pirate_Porkchop",
+    "x1": [-10, 0],
+    "x2": [-7, -5],
+    "x3": [99999]
+  },
+  "Poigu": {
+    "npc": "Poigu",
+    "x1": [-10, -3],
+    "x2": [-7, -5],
+    "x3": [99999]
+  },
+  "Muhmuguh": {
+    "npc": "Muhmuguh",
+    "x1": [12, -45],
+    "x2": [2, 6, 10],
+    "x3": [99999]
+  },
+  "Nebulyte": {
+    "npc": "Nebulyte",
+    "x1": [15, -28],
+    "x2": [-7, -5],
+    "x3": [99999]
+  },
+  "Monolith": {
+    "npc": "Monolith",
+    "x1": [-25, -10],
+    "x2": [1, 4, 7],
+    "x3": [99999]
+  },
+  "Lafu Shi": {
+    "npc": "Lafu_Shi",
+    "x1": [63, 0],
+    "x2": [2, 5, 8, 11, 14, 17],
+    "x3": [99999]
+  },
+  "Spirit Sungmin": {
+    "npc": "Spirit_Sungmin",
+    "x1": [20, -6],
+    "x2": [-7, -5],
+    "x3": [99999]
+  },
+  "Masterius": {
+    "npc": "Masterius",
+    "x1": [0, 0],
+    "x2": [2, 4],
+    "x3": [99999]
+  },
+  "Snootie": {
+    "npc": "Snootie",
+    "x1": [-20, -325],
+    "x2": [-7, -5],
+    "x3": [99999]
+  },
+  "Bloo Radley": {
+    "npc": "Bloo_Radley",
+    "x1": [1000, 0],
+    "x2": [-7, -5],
+    "x3": [99999]
+  },
+  "Toobus Goobus": {
+    "npc": "Toobus_Goobus",
+    "x1": [-9, -20],
+    "x2": [4, 7, 10, 13],
+    "x3": [99999]
+  },
+  "Zenelith": {
+    "npc": "Zenelith",
+    "x1": [-17, -8],
+    "x2": [1],
+    "x3": [99999]
+  },
+  "Coral Kid": {
+    "npc": "Coral_Kid",
+    "x1": [0, 0],
+    "x2": [-7, -5],
+    "x3": [99999]
+  },
+  "Musselini": {
+    "npc": "Musselini",
+    "x1": [0, 0],
+    "x2": [-7, -5],
+    "x3": [99999]
+  },
+  "Forest Soul": {
+    "npc": "Forest_Soul",
+    "x1": [0, 0],
+    "x2": [-7, -5],
+    "x3": [99999]
+  },
+  "Dune Soul": {
+    "npc": "Dune_Soul",
+    "x1": [0, 0],
+    "x2": [-7, -5],
+    "x3": [99999]
+  },
+  "Root Soul": {
+    "npc": "Root_Soul",
+    "x1": [0, 0],
+    "x2": [-7, -5],
+    "x3": [99999]
+  },
+  "Frigid Soul": {
+    "npc": "Frigid_Soul",
+    "x1": [0, 0],
+    "x2": [-7, -5],
+    "x3": [99999]
+  },
+  "Squish Soul": {
+    "npc": "Squish_Soul",
+    "x1": [0, 0],
+    "x2": [-7, -5],
+    "x3": [99999]
+  },
+  "Oozie Soul": {
+    "npc": "Oozie_Soul",
+    "x1": [0, 0],
+    "x2": [-7, -5],
+    "x3": [99999]
+  },
+  "Brezy Soul": {
+    "npc": "Brezy_Soul",
+    "x1": [0, 0],
+    "x2": [-7, -5],
+    "x3": [99999]
+  },
+  "Deeps Soul": {
+    "npc": "Deeps_Soul",
+    "x1": [0, 0],
+    "x2": [-7, -5],
+    "x3": [99999]
+  },
+  "Keymaster": {
+    "npc": "Keymaster",
+    "x1": [0, 0],
+    "x2": [-7, -5],
+    "x3": [99999]
+  },
+  "Pet Dog": {
+    "npc": "Pet_Dog",
+    "x1": [0, 0],
+    "x2": [-7, -5],
+    "x3": [99999]
+  },
+  "Minehead": {
+    "npc": "Minehead",
+    "x1": [0, 0],
+    "x2": [-7, -5],
+    "x3": [99999]
+  },
+  "D. Coral": {
+    "npc": "D._Coral",
+    "x1": [0, 0],
+    "x2": [-7, -5],
+    "x3": [99999]
+  },
+  "Glimbo": {
+    "npc": "Glimbo",
+    "x1": [0, 0],
+    "x2": [-7, -5],
+    "x3": [99999]
+  },
+  "Sushi Station": {
+    "npc": "Sushi_Station",
+    "x1": [0, 0],
+    "x2": [-7, -5],
+    "x3": [99999]
+  },
+  "The Button": {
+    "npc": "The_Button",
+    "x1": [0, 0],
+    "x2": [-7, -5],
+    "x3": [99999]
+  }
+}

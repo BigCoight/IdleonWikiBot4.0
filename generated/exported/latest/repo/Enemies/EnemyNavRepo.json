@@ -1,0 +1,1316 @@
+{
+  "mushG": {
+    "internalName": "mushG",
+    "prev": null,
+    "next": "mushR",
+    "hasCrystal": true,
+    "crystalName": "Crystal0",
+    "hasCard": true,
+    "displayName": "Green Mushroom"
+  },
+  "mushR": {
+    "internalName": "mushR",
+    "prev": "mushG",
+    "next": "frogG",
+    "hasCrystal": true,
+    "crystalName": "Crystal0",
+    "hasCard": true,
+    "displayName": "Red Mushroom"
+  },
+  "frogG": {
+    "internalName": "frogG",
+    "prev": "mushR",
+    "next": "beanG",
+    "hasCrystal": true,
+    "crystalName": "Crystal0",
+    "hasCard": true,
+    "displayName": "Frog"
+  },
+  "beanG": {
+    "internalName": "beanG",
+    "prev": "frogG",
+    "next": "slimeG",
+    "hasCrystal": true,
+    "crystalName": "Crystal0",
+    "hasCard": true,
+    "displayName": "Bored Bean"
+  },
+  "slimeG": {
+    "internalName": "slimeG",
+    "prev": "beanG",
+    "next": "snakeG",
+    "hasCrystal": true,
+    "crystalName": "Crystal0",
+    "hasCard": true,
+    "displayName": "Slime"
+  },
+  "snakeG": {
+    "internalName": "snakeG",
+    "prev": "slimeG",
+    "next": "carrotO",
+    "hasCrystal": true,
+    "crystalName": "Crystal0",
+    "hasCard": true,
+    "displayName": "Baby Boa"
+  },
+  "carrotO": {
+    "internalName": "carrotO",
+    "prev": "snakeG",
+    "next": "goblinG",
+    "hasCrystal": true,
+    "crystalName": "Crystal0",
+    "hasCard": true,
+    "displayName": "Carrotman"
+  },
+  "goblinG": {
+    "internalName": "goblinG",
+    "prev": "carrotO",
+    "next": "plank",
+    "hasCrystal": true,
+    "crystalName": "Crystal0",
+    "hasCard": true,
+    "displayName": "Glublin"
+  },
+  "plank": {
+    "internalName": "plank",
+    "prev": "goblinG",
+    "next": "frogBIG",
+    "hasCrystal": true,
+    "crystalName": "Crystal0",
+    "hasCard": true,
+    "displayName": "Wode Board"
+  },
+  "frogBIG": {
+    "internalName": "frogBIG",
+    "prev": "plank",
+    "next": "poopSmall",
+    "hasCrystal": true,
+    "crystalName": "Crystal0",
+    "hasCard": true,
+    "displayName": "Gigafrog"
+  },
+  "poopSmall": {
+    "internalName": "poopSmall",
+    "prev": "frogBIG",
+    "next": "ratB",
+    "hasCrystal": true,
+    "crystalName": "Crystal0",
+    "hasCard": true,
+    "displayName": "Poop"
+  },
+  "ratB": {
+    "internalName": "ratB",
+    "prev": "poopSmall",
+    "next": "branch",
+    "hasCrystal": true,
+    "crystalName": "Crystal0",
+    "hasCard": true,
+    "displayName": "Rat"
+  },
+  "branch": {
+    "internalName": "branch",
+    "prev": "ratB",
+    "next": "acorn",
+    "hasCrystal": true,
+    "crystalName": "Crystal0",
+    "hasCard": true,
+    "displayName": "Walking Stick"
+  },
+  "acorn": {
+    "internalName": "acorn",
+    "prev": "branch",
+    "next": "Crystal0",
+    "hasCrystal": true,
+    "crystalName": "Crystal0",
+    "hasCard": true,
+    "displayName": "Nutto"
+  },
+  "Crystal0": {
+    "internalName": "Crystal0",
+    "prev": "acorn",
+    "next": "mushW",
+    "hasCrystal": false,
+    "crystalName": "Crystal0",
+    "hasCard": true,
+    "displayName": "Crystal Carrot"
+  },
+  "mushW": {
+    "internalName": "mushW",
+    "prev": "Crystal0",
+    "next": null,
+    "hasCrystal": true,
+    "crystalName": "Crystal0",
+    "hasCard": true,
+    "displayName": "Wood Mushroom"
+  },
+  "jarSand": {
+    "internalName": "jarSand",
+    "prev": null,
+    "next": "mimicA",
+    "hasCrystal": true,
+    "crystalName": "Crystal1",
+    "hasCard": true,
+    "displayName": "Sandy Pot"
+  },
+  "mimicA": {
+    "internalName": "mimicA",
+    "prev": "jarSand",
+    "next": "crabcake",
+    "hasCrystal": true,
+    "crystalName": "Crystal1",
+    "hasCard": true,
+    "displayName": "Mimic"
+  },
+  "crabcake": {
+    "internalName": "crabcake",
+    "prev": "mimicA",
+    "next": "coconut",
+    "hasCrystal": true,
+    "crystalName": "Crystal1",
+    "hasCard": true,
+    "displayName": "Crabcake"
+  },
+  "coconut": {
+    "internalName": "coconut",
+    "prev": "crabcake",
+    "next": "sandcastle",
+    "hasCrystal": true,
+    "crystalName": "Crystal1",
+    "hasCard": true,
+    "displayName": "Mafioso"
+  },
+  "sandcastle": {
+    "internalName": "sandcastle",
+    "prev": "coconut",
+    "next": "pincermin",
+    "hasCrystal": true,
+    "crystalName": "Crystal1",
+    "hasCard": true,
+    "displayName": "Sand Castle"
+  },
+  "pincermin": {
+    "internalName": "pincermin",
+    "prev": "sandcastle",
+    "next": "potato",
+    "hasCrystal": true,
+    "crystalName": "Crystal1",
+    "hasCard": true,
+    "displayName": "Pincermin"
+  },
+  "potato": {
+    "internalName": "potato",
+    "prev": "pincermin",
+    "next": "steak",
+    "hasCrystal": true,
+    "crystalName": "Crystal1",
+    "hasCard": true,
+    "displayName": "Mashed Potato"
+  },
+  "steak": {
+    "internalName": "steak",
+    "prev": "potato",
+    "next": "moonman",
+    "hasCrystal": true,
+    "crystalName": "Crystal1",
+    "hasCard": true,
+    "displayName": "Tyson"
+  },
+  "moonman": {
+    "internalName": "moonman",
+    "prev": "steak",
+    "next": "sandgiant",
+    "hasCrystal": true,
+    "crystalName": "Crystal1",
+    "hasCard": true,
+    "displayName": "Moonmoon"
+  },
+  "sandgiant": {
+    "internalName": "sandgiant",
+    "prev": "moonman",
+    "next": "snailZ",
+    "hasCrystal": true,
+    "crystalName": "Crystal1",
+    "hasCard": true,
+    "displayName": "Sand Giant"
+  },
+  "snailZ": {
+    "internalName": "snailZ",
+    "prev": "sandgiant",
+    "next": "shovelR",
+    "hasCrystal": true,
+    "crystalName": "Crystal1",
+    "hasCard": true,
+    "displayName": "Snelbie"
+  },
+  "shovelR": {
+    "internalName": "shovelR",
+    "prev": "snailZ",
+    "next": "Crystal1",
+    "hasCrystal": true,
+    "crystalName": "Crystal1",
+    "hasCard": true,
+    "displayName": "Dig Doug"
+  },
+  "Crystal1": {
+    "internalName": "Crystal1",
+    "prev": "shovelR",
+    "next": "Bandit_Bob",
+    "hasCrystal": false,
+    "crystalName": "Crystal1",
+    "hasCard": true,
+    "displayName": "Crystal Crabal"
+  },
+  "Bandit_Bob": {
+    "internalName": "Bandit_Bob",
+    "prev": "Crystal1",
+    "next": null,
+    "hasCrystal": true,
+    "crystalName": "Crystal1",
+    "hasCard": true,
+    "displayName": "Bandit Bob"
+  },
+  "sheep": {
+    "internalName": "sheep",
+    "prev": null,
+    "next": "flake",
+    "hasCrystal": true,
+    "crystalName": "Crystal2",
+    "hasCard": true,
+    "displayName": "Sheepie"
+  },
+  "flake": {
+    "internalName": "flake",
+    "prev": "sheep",
+    "next": "stache",
+    "hasCrystal": true,
+    "crystalName": "Crystal2",
+    "hasCard": true,
+    "displayName": "Frost Flake"
+  },
+  "stache": {
+    "internalName": "stache",
+    "prev": "flake",
+    "next": "bloque",
+    "hasCrystal": true,
+    "crystalName": "Crystal2",
+    "hasCard": true,
+    "displayName": "Sir Stache"
+  },
+  "bloque": {
+    "internalName": "bloque",
+    "prev": "stache",
+    "next": "mamoth",
+    "hasCrystal": true,
+    "crystalName": "Crystal2",
+    "hasCard": true,
+    "displayName": "Bloque"
+  },
+  "mamoth": {
+    "internalName": "mamoth",
+    "prev": "bloque",
+    "next": "snowball",
+    "hasCrystal": true,
+    "crystalName": "Crystal2",
+    "hasCard": true,
+    "displayName": "Mamooth"
+  },
+  "snowball": {
+    "internalName": "snowball",
+    "prev": "mamoth",
+    "next": "penguin",
+    "hasCrystal": true,
+    "crystalName": "Crystal2",
+    "hasCard": true,
+    "displayName": "Snowman"
+  },
+  "penguin": {
+    "internalName": "penguin",
+    "prev": "snowball",
+    "next": "thermostat",
+    "hasCrystal": true,
+    "crystalName": "Crystal2",
+    "hasCard": true,
+    "displayName": "Penguin"
+  },
+  "thermostat": {
+    "internalName": "thermostat",
+    "prev": "penguin",
+    "next": "glass",
+    "hasCrystal": true,
+    "crystalName": "Crystal2",
+    "hasCard": true,
+    "displayName": "Thermister"
+  },
+  "glass": {
+    "internalName": "glass",
+    "prev": "thermostat",
+    "next": "snakeB",
+    "hasCrystal": true,
+    "crystalName": "Crystal2",
+    "hasCard": true,
+    "displayName": "Quenchie"
+  },
+  "snakeB": {
+    "internalName": "snakeB",
+    "prev": "glass",
+    "next": "speaker",
+    "hasCrystal": true,
+    "crystalName": "Crystal2",
+    "hasCard": true,
+    "displayName": "Cryosnake"
+  },
+  "speaker": {
+    "internalName": "speaker",
+    "prev": "snakeB",
+    "next": "eye",
+    "hasCrystal": true,
+    "crystalName": "Crystal2",
+    "hasCard": true,
+    "displayName": "Bop Box"
+  },
+  "eye": {
+    "internalName": "eye",
+    "prev": "speaker",
+    "next": "ram",
+    "hasCrystal": true,
+    "crystalName": "Crystal2",
+    "hasCard": true,
+    "displayName": "Neyeptune"
+  },
+  "ram": {
+    "internalName": "ram",
+    "prev": "eye",
+    "next": "skele",
+    "hasCrystal": true,
+    "crystalName": "Crystal2",
+    "hasCard": true,
+    "displayName": "Dedotated Ram"
+  },
+  "skele": {
+    "internalName": "skele",
+    "prev": "ram",
+    "next": "skele2",
+    "hasCrystal": true,
+    "crystalName": "Crystal2",
+    "hasCard": true,
+    "displayName": "Xylobone"
+  },
+  "skele2": {
+    "internalName": "skele2",
+    "prev": "skele",
+    "next": "Crystal2",
+    "hasCrystal": true,
+    "crystalName": "Crystal2",
+    "hasCard": true,
+    "displayName": "Bloodbone"
+  },
+  "Crystal2": {
+    "internalName": "Crystal2",
+    "prev": "skele2",
+    "next": null,
+    "hasCrystal": false,
+    "crystalName": "Crystal2",
+    "hasCard": true,
+    "displayName": "Crystal Cattle"
+  },
+  "mushP": {
+    "internalName": "mushP",
+    "prev": null,
+    "next": "w4a2",
+    "hasCrystal": true,
+    "crystalName": "Crystal3",
+    "hasCard": true,
+    "displayName": "Purp Mushroom"
+  },
+  "w4a2": {
+    "internalName": "w4a2",
+    "prev": "mushP",
+    "next": "w4a3",
+    "hasCrystal": true,
+    "crystalName": "Crystal3",
+    "hasCard": true,
+    "displayName": "TV"
+  },
+  "w4a3": {
+    "internalName": "w4a3",
+    "prev": "w4a2",
+    "next": "demonP",
+    "hasCrystal": true,
+    "crystalName": "Crystal3",
+    "hasCard": true,
+    "displayName": "Donut"
+  },
+  "demonP": {
+    "internalName": "demonP",
+    "prev": "w4a3",
+    "next": "w4b2",
+    "hasCrystal": true,
+    "crystalName": "Crystal3",
+    "hasCard": true,
+    "displayName": "Demon Genie"
+  },
+  "w4b2": {
+    "internalName": "w4b2",
+    "prev": "demonP",
+    "next": "w4b1",
+    "hasCrystal": true,
+    "crystalName": "Crystal3",
+    "hasCard": true,
+    "displayName": "Soda Can"
+  },
+  "w4b1": {
+    "internalName": "w4b1",
+    "prev": "w4b2",
+    "next": "w4b3",
+    "hasCrystal": true,
+    "crystalName": "Crystal3",
+    "hasCard": true,
+    "displayName": "Flying Worm"
+  },
+  "w4b3": {
+    "internalName": "w4b3",
+    "prev": "w4b1",
+    "next": "w4b4",
+    "hasCrystal": true,
+    "crystalName": "Crystal3",
+    "hasCard": true,
+    "displayName": "Gelatinous Cuboid"
+  },
+  "w4b4": {
+    "internalName": "w4b4",
+    "prev": "w4b3",
+    "next": "w4b5",
+    "hasCrystal": true,
+    "crystalName": "Crystal3",
+    "hasCard": true,
+    "displayName": "Choccie"
+  },
+  "w4b5": {
+    "internalName": "w4b5",
+    "prev": "w4b4",
+    "next": "w4c1",
+    "hasCrystal": true,
+    "crystalName": "Crystal3",
+    "hasCard": true,
+    "displayName": "Biggole Wurm"
+  },
+  "w4c1": {
+    "internalName": "w4c1",
+    "prev": "w4b5",
+    "next": "w4c2",
+    "hasCrystal": true,
+    "crystalName": "Crystal3",
+    "hasCard": true,
+    "displayName": "Clammie"
+  },
+  "w4c2": {
+    "internalName": "w4c2",
+    "prev": "w4c1",
+    "next": "w4c3",
+    "hasCrystal": true,
+    "crystalName": "Crystal3",
+    "hasCard": true,
+    "displayName": "Octodar"
+  },
+  "w4c3": {
+    "internalName": "w4c3",
+    "prev": "w4c2",
+    "next": "w4c4",
+    "hasCrystal": true,
+    "crystalName": "Crystal3",
+    "hasCard": true,
+    "displayName": "Flombeige"
+  },
+  "w4c4": {
+    "internalName": "w4c4",
+    "prev": "w4c3",
+    "next": "Crystal3",
+    "hasCrystal": true,
+    "crystalName": "Crystal3",
+    "hasCard": true,
+    "displayName": "Stilted Seeker"
+  },
+  "Crystal3": {
+    "internalName": "Crystal3",
+    "prev": "w4c4",
+    "next": null,
+    "hasCrystal": false,
+    "crystalName": "Crystal3",
+    "hasCard": true,
+    "displayName": "Crystal Custard"
+  },
+  "w5a1": {
+    "internalName": "w5a1",
+    "prev": null,
+    "next": "w5a2",
+    "hasCrystal": true,
+    "crystalName": "Crystal4",
+    "hasCard": true,
+    "displayName": "Suggma"
+  },
+  "w5a2": {
+    "internalName": "w5a2",
+    "prev": "w5a1",
+    "next": "w5a3",
+    "hasCrystal": true,
+    "crystalName": "Crystal4",
+    "hasCard": true,
+    "displayName": "Maccie"
+  },
+  "w5a3": {
+    "internalName": "w5a3",
+    "prev": "w5a2",
+    "next": "w5a4",
+    "hasCrystal": true,
+    "crystalName": "Crystal4",
+    "hasCard": true,
+    "displayName": "Mister Brightside"
+  },
+  "w5a4": {
+    "internalName": "w5a4",
+    "prev": "w5a3",
+    "next": "w5a5",
+    "hasCrystal": true,
+    "crystalName": "Crystal4",
+    "hasCard": true,
+    "displayName": "Cheese Nub"
+  },
+  "w5a5": {
+    "internalName": "w5a5",
+    "prev": "w5a4",
+    "next": "w5b1",
+    "hasCrystal": true,
+    "crystalName": "Crystal4",
+    "hasCard": true,
+    "displayName": "Stiltmole"
+  },
+  "w5b1": {
+    "internalName": "w5b1",
+    "prev": "w5a5",
+    "next": "w5b2",
+    "hasCrystal": true,
+    "crystalName": "Crystal4",
+    "hasCard": true,
+    "displayName": "Molti"
+  },
+  "w5b2": {
+    "internalName": "w5b2",
+    "prev": "w5b1",
+    "next": "w5b3",
+    "hasCrystal": true,
+    "crystalName": "Crystal4",
+    "hasCard": true,
+    "displayName": "Purgatory Stalker"
+  },
+  "w5b3": {
+    "internalName": "w5b3",
+    "prev": "w5b2",
+    "next": "w5b4",
+    "hasCrystal": true,
+    "crystalName": "Crystal4",
+    "hasCard": true,
+    "displayName": "Citringe"
+  },
+  "w5b4": {
+    "internalName": "w5b4",
+    "prev": "w5b3",
+    "next": "w5b5",
+    "hasCrystal": true,
+    "crystalName": "Crystal4",
+    "hasCard": true,
+    "displayName": "Lampar"
+  },
+  "w5b5": {
+    "internalName": "w5b5",
+    "prev": "w5b4",
+    "next": "w5b6",
+    "hasCrystal": true,
+    "crystalName": "Crystal4",
+    "hasCard": true,
+    "displayName": "Fire Spirit"
+  },
+  "w5b6": {
+    "internalName": "w5b6",
+    "prev": "w5b5",
+    "next": "w5c1",
+    "hasCrystal": true,
+    "crystalName": "Crystal4",
+    "hasCard": true,
+    "displayName": "Biggole Mole"
+  },
+  "w5c1": {
+    "internalName": "w5c1",
+    "prev": "w5b6",
+    "next": "w5c2",
+    "hasCrystal": true,
+    "crystalName": "Crystal4",
+    "hasCard": true,
+    "displayName": "Crawler"
+  },
+  "w5c2": {
+    "internalName": "w5c2",
+    "prev": "w5c1",
+    "next": "caveB",
+    "hasCrystal": true,
+    "crystalName": "Crystal4",
+    "hasCard": true,
+    "displayName": "Tremor Wurm"
+  },
+  "caveB": {
+    "internalName": "caveB",
+    "prev": "w5c2",
+    "next": "caveC",
+    "hasCrystal": true,
+    "crystalName": "Crystal4",
+    "hasCard": true,
+    "displayName": "Gloomie Mushroom"
+  },
+  "caveC": {
+    "internalName": "caveC",
+    "prev": "caveB",
+    "next": "caveD",
+    "hasCrystal": true,
+    "crystalName": "Crystal4",
+    "hasCard": true,
+    "displayName": "Ancient Golem"
+  },
+  "caveD": {
+    "internalName": "caveD",
+    "prev": "caveC",
+    "next": "Crystal4",
+    "hasCrystal": true,
+    "crystalName": "Crystal4",
+    "hasCard": true,
+    "displayName": "Crystal Glunko"
+  },
+  "Crystal4": {
+    "internalName": "Crystal4",
+    "prev": "caveD",
+    "next": null,
+    "hasCrystal": false,
+    "crystalName": "Crystal4",
+    "hasCard": true,
+    "displayName": "Crystal Capybara"
+  },
+  "w6a1": {
+    "internalName": "w6a1",
+    "prev": null,
+    "next": "w6a2",
+    "hasCrystal": true,
+    "crystalName": "Crystal5",
+    "hasCard": true,
+    "displayName": "Sprout Spirit"
+  },
+  "w6a2": {
+    "internalName": "w6a2",
+    "prev": "w6a1",
+    "next": "w6a3",
+    "hasCrystal": true,
+    "crystalName": "Crystal5",
+    "hasCard": true,
+    "displayName": "Ricecake"
+  },
+  "w6a3": {
+    "internalName": "w6a3",
+    "prev": "w6a2",
+    "next": "w6a4",
+    "hasCrystal": true,
+    "crystalName": "Crystal5",
+    "hasCard": true,
+    "displayName": "River Spirit"
+  },
+  "w6a4": {
+    "internalName": "w6a4",
+    "prev": "w6a3",
+    "next": "w6a5",
+    "hasCrystal": true,
+    "crystalName": "Crystal5",
+    "hasCard": true,
+    "displayName": "Baby Troll"
+  },
+  "w6a5": {
+    "internalName": "w6a5",
+    "prev": "w6a4",
+    "next": "w6b1",
+    "hasCrystal": true,
+    "crystalName": "Crystal5",
+    "hasCard": true,
+    "displayName": "Woodlin Spirit"
+  },
+  "w6b1": {
+    "internalName": "w6b1",
+    "prev": "w6a5",
+    "next": "w6b2",
+    "hasCrystal": true,
+    "crystalName": "Crystal5",
+    "hasCard": true,
+    "displayName": "Bamboo Spirit"
+  },
+  "w6b2": {
+    "internalName": "w6b2",
+    "prev": "w6b1",
+    "next": "w6b3",
+    "hasCrystal": true,
+    "crystalName": "Crystal5",
+    "hasCard": true,
+    "displayName": "Lantern Spirit"
+  },
+  "w6b3": {
+    "internalName": "w6b3",
+    "prev": "w6b2",
+    "next": "w6b4",
+    "hasCrystal": true,
+    "crystalName": "Crystal5",
+    "hasCard": true,
+    "displayName": "Mama Troll"
+  },
+  "w6b4": {
+    "internalName": "w6b4",
+    "prev": "w6b3",
+    "next": "w6c1",
+    "hasCrystal": true,
+    "crystalName": "Crystal5",
+    "hasCard": true,
+    "displayName": "Leek Spirit"
+  },
+  "w6c1": {
+    "internalName": "w6c1",
+    "prev": "w6b4",
+    "next": "w6c2",
+    "hasCrystal": true,
+    "crystalName": "Crystal5",
+    "hasCard": true,
+    "displayName": "Ceramic Spirit"
+  },
+  "w6c2": {
+    "internalName": "w6c2",
+    "prev": "w6c1",
+    "next": "w6d1",
+    "hasCrystal": true,
+    "crystalName": "Crystal5",
+    "hasCard": true,
+    "displayName": "Skydoggie Spirit"
+  },
+  "w6d1": {
+    "internalName": "w6d1",
+    "prev": "w6c2",
+    "next": "w6d2",
+    "hasCrystal": true,
+    "crystalName": "Crystal5",
+    "hasCard": true,
+    "displayName": "Royal Egg"
+  },
+  "w6d2": {
+    "internalName": "w6d2",
+    "prev": "w6d1",
+    "next": "w6d3",
+    "hasCrystal": true,
+    "crystalName": "Crystal5",
+    "hasCard": true,
+    "displayName": "Minichief Spirit"
+  },
+  "w6d3": {
+    "internalName": "w6d3",
+    "prev": "w6d2",
+    "next": "Crystal5",
+    "hasCrystal": true,
+    "crystalName": "Crystal5",
+    "hasCard": true,
+    "displayName": "Samurai Guardian"
+  },
+  "Crystal5": {
+    "internalName": "Crystal5",
+    "prev": "w6d3",
+    "next": null,
+    "hasCrystal": false,
+    "crystalName": "Crystal5",
+    "hasCard": true,
+    "displayName": "Crystal Candalight"
+  },
+  "w7a1": {
+    "internalName": "w7a1",
+    "prev": null,
+    "next": "w7a2",
+    "hasCrystal": true,
+    "crystalName": "Crystal6",
+    "hasCard": true,
+    "displayName": "Equinox Broadbass"
+  },
+  "w7a2": {
+    "internalName": "w7a2",
+    "prev": "w7a1",
+    "next": "w7a3",
+    "hasCrystal": true,
+    "crystalName": "Crystal6",
+    "hasCard": true,
+    "displayName": "Doodlefish"
+  },
+  "w7a3": {
+    "internalName": "w7a3",
+    "prev": "w7a2",
+    "next": "w7a4",
+    "hasCrystal": true,
+    "crystalName": "Crystal6",
+    "hasCard": true,
+    "displayName": "Eamsy Earl"
+  },
+  "w7a4": {
+    "internalName": "w7a4",
+    "prev": "w7a3",
+    "next": "w7a5",
+    "hasCrystal": true,
+    "crystalName": "Crystal6",
+    "hasCard": true,
+    "displayName": "Shellslug"
+  },
+  "w7a5": {
+    "internalName": "w7a5",
+    "prev": "w7a4",
+    "next": "w7a6",
+    "hasCrystal": true,
+    "crystalName": "Crystal6",
+    "hasCard": true,
+    "displayName": "Balloonfish"
+  },
+  "w7a6": {
+    "internalName": "w7a6",
+    "prev": "w7a5",
+    "next": "w7a7",
+    "hasCrystal": true,
+    "crystalName": "Crystal6",
+    "hasCard": true,
+    "displayName": "Noble Clam"
+  },
+  "w7a7": {
+    "internalName": "w7a7",
+    "prev": "w7a6",
+    "next": "w7a8",
+    "hasCrystal": true,
+    "crystalName": "Crystal6",
+    "hasCard": true,
+    "displayName": "Litterfish"
+  },
+  "w7a8": {
+    "internalName": "w7a8",
+    "prev": "w7a7",
+    "next": "w7a9",
+    "hasCrystal": true,
+    "crystalName": "Crystal6",
+    "hasCard": true,
+    "displayName": "Pufferblob"
+  },
+  "w7a9": {
+    "internalName": "w7a9",
+    "prev": "w7a8",
+    "next": "w7a10",
+    "hasCrystal": true,
+    "crystalName": "Crystal6",
+    "hasCard": true,
+    "displayName": "Demonblub"
+  },
+  "w7a10": {
+    "internalName": "w7a10",
+    "prev": "w7a9",
+    "next": "w7a11",
+    "hasCrystal": true,
+    "crystalName": "Crystal6",
+    "hasCard": true,
+    "displayName": "Spearfish"
+  },
+  "w7a11": {
+    "internalName": "w7a11",
+    "prev": "w7a10",
+    "next": "w7a12",
+    "hasCrystal": true,
+    "crystalName": "Crystal6",
+    "hasCard": true,
+    "displayName": "Coralcave Crab"
+  },
+  "w7a12": {
+    "internalName": "w7a12",
+    "prev": "w7a11",
+    "next": "w7b1",
+    "hasCrystal": true,
+    "crystalName": "Crystal6",
+    "hasCard": true,
+    "displayName": "Coralcave Guardian"
+  },
+  "w7b1": {
+    "internalName": "w7b1",
+    "prev": "w7a12",
+    "next": "w7b2",
+    "hasCrystal": true,
+    "crystalName": "Crystal6",
+    "hasCard": true,
+    "displayName": "Trench Fish"
+  },
+  "w7b2": {
+    "internalName": "w7b2",
+    "prev": "w7b1",
+    "next": "w7b3",
+    "hasCrystal": true,
+    "crystalName": "Crystal6",
+    "hasCard": true,
+    "displayName": "Boomy Mine"
+  },
+  "w7b3": {
+    "internalName": "w7b3",
+    "prev": "w7b2",
+    "next": "w7b4",
+    "hasCrystal": true,
+    "crystalName": "Crystal6",
+    "hasCard": true,
+    "displayName": "Pirate Underling"
+  },
+  "w7b4": {
+    "internalName": "w7b4",
+    "prev": "w7b3",
+    "next": "w7b5",
+    "hasCrystal": true,
+    "crystalName": "Crystal6",
+    "hasCard": true,
+    "displayName": "Eggroll"
+  },
+  "w7b5": {
+    "internalName": "w7b5",
+    "prev": "w7b4",
+    "next": "w7b6",
+    "hasCrystal": true,
+    "crystalName": "Crystal6",
+    "hasCard": true,
+    "displayName": "Jellofish"
+  },
+  "w7b6": {
+    "internalName": "w7b6",
+    "prev": "w7b5",
+    "next": "w7b7",
+    "hasCrystal": true,
+    "crystalName": "Crystal6",
+    "hasCard": true,
+    "displayName": "Kelpfish"
+  },
+  "w7b7": {
+    "internalName": "w7b7",
+    "prev": "w7b6",
+    "next": "w7b8",
+    "hasCrystal": true,
+    "crystalName": "Crystal6",
+    "hasCard": true,
+    "displayName": "Mantaray"
+  },
+  "w7b8": {
+    "internalName": "w7b8",
+    "prev": "w7b7",
+    "next": "w7b9",
+    "hasCrystal": true,
+    "crystalName": "Crystal6",
+    "hasCard": true,
+    "displayName": "Glowfish"
+  },
+  "w7b9": {
+    "internalName": "w7b9",
+    "prev": "w7b8",
+    "next": "w7b10",
+    "hasCrystal": true,
+    "crystalName": "Crystal6",
+    "hasCard": true,
+    "displayName": "Ancientfish"
+  },
+  "w7b10": {
+    "internalName": "w7b10",
+    "prev": "w7b9",
+    "next": "w7b11",
+    "hasCrystal": true,
+    "crystalName": "Crystal6",
+    "hasCard": true,
+    "displayName": "Magni Pufferfin"
+  },
+  "w7b11": {
+    "internalName": "w7b11",
+    "prev": "w7b10",
+    "next": "w7b12",
+    "hasCrystal": true,
+    "crystalName": "Crystal6",
+    "hasCard": true,
+    "displayName": "Pirate Deckhand"
+  },
+  "w7b12": {
+    "internalName": "w7b12",
+    "prev": "w7b11",
+    "next": "Crystal6",
+    "hasCrystal": true,
+    "crystalName": "Crystal6",
+    "hasCard": true,
+    "displayName": "Dreadnaught Captain"
+  },
+  "Crystal6": {
+    "internalName": "Crystal6",
+    "prev": "w7b12",
+    "next": null,
+    "hasCrystal": false,
+    "crystalName": "Crystal6",
+    "hasCard": true,
+    "displayName": "Crystal Cuttlefish"
+  },
+  "slimeB": {
+    "internalName": "slimeB",
+    "prev": null,
+    "next": "babayaga",
+    "hasCrystal": true,
+    "crystalName": null,
+    "hasCard": true,
+    "displayName": "Glunko The Massive"
+  },
+  "babayaga": {
+    "internalName": "babayaga",
+    "prev": "slimeB",
+    "next": "poopBig",
+    "hasCrystal": true,
+    "crystalName": null,
+    "hasCard": true,
+    "displayName": "Baba Yaga"
+  },
+  "poopBig": {
+    "internalName": "poopBig",
+    "prev": "babayaga",
+    "next": "poopD",
+    "hasCrystal": true,
+    "crystalName": null,
+    "hasCard": true,
+    "displayName": "Dr Defecaus"
+  },
+  "poopD": {
+    "internalName": "poopD",
+    "prev": "poopBig",
+    "next": "wolfA",
+    "hasCrystal": true,
+    "crystalName": null,
+    "hasCard": true,
+    "displayName": "Boop"
+  },
+  "wolfA": {
+    "internalName": "wolfA",
+    "prev": "poopD",
+    "next": "wolfB",
+    "hasCrystal": true,
+    "crystalName": null,
+    "hasCard": true,
+    "displayName": "Amarok"
+  },
+  "wolfB": {
+    "internalName": "wolfB",
+    "prev": "wolfA",
+    "next": "wolfC",
+    "hasCrystal": true,
+    "crystalName": null,
+    "hasCard": true,
+    "displayName": "Chaotic Amarok"
+  },
+  "wolfC": {
+    "internalName": "wolfC",
+    "prev": "wolfB",
+    "next": "babaHour",
+    "hasCrystal": true,
+    "crystalName": null,
+    "hasCard": true,
+    "displayName": "Radiant Amarok"
+  },
+  "babaHour": {
+    "internalName": "babaHour",
+    "prev": "wolfC",
+    "next": "babaMummy",
+    "hasCrystal": true,
+    "crystalName": null,
+    "hasCard": true,
+    "displayName": "Biggie Hours"
+  },
+  "babaMummy": {
+    "internalName": "babaMummy",
+    "prev": "babaHour",
+    "next": "Boss2A",
+    "hasCrystal": true,
+    "crystalName": null,
+    "hasCard": true,
+    "displayName": "King Doot"
+  },
+  "Boss2A": {
+    "internalName": "Boss2A",
+    "prev": "babaMummy",
+    "next": "Boss2B",
+    "hasCrystal": true,
+    "crystalName": null,
+    "hasCard": true,
+    "displayName": "Efaunt"
+  },
+  "Boss2B": {
+    "internalName": "Boss2B",
+    "prev": "Boss2A",
+    "next": "Boss2C",
+    "hasCrystal": true,
+    "crystalName": null,
+    "hasCard": true,
+    "displayName": "Chaotic Efaunt"
+  },
+  "Boss2C": {
+    "internalName": "Boss2C",
+    "prev": "Boss2B",
+    "next": "mini3a",
+    "hasCrystal": true,
+    "crystalName": null,
+    "hasCard": true,
+    "displayName": "Gilded Efaunt"
+  },
+  "mini3a": {
+    "internalName": "mini3a",
+    "prev": "Boss2C",
+    "next": "Boss3A",
+    "hasCrystal": true,
+    "crystalName": null,
+    "hasCard": true,
+    "displayName": "Dilapidated Slush"
+  },
+  "Boss3A": {
+    "internalName": "Boss3A",
+    "prev": "mini3a",
+    "next": "Boss3B",
+    "hasCrystal": true,
+    "crystalName": null,
+    "hasCard": true,
+    "displayName": "Chizoar"
+  },
+  "Boss3B": {
+    "internalName": "Boss3B",
+    "prev": "Boss3A",
+    "next": "Boss3C",
+    "hasCrystal": true,
+    "crystalName": null,
+    "hasCard": true,
+    "displayName": "Chaotic Chizoar"
+  },
+  "Boss3C": {
+    "internalName": "Boss3C",
+    "prev": "Boss3B",
+    "next": "mini4a",
+    "hasCrystal": true,
+    "crystalName": null,
+    "hasCard": true,
+    "displayName": "Blighted Chizoar"
+  },
+  "mini4a": {
+    "internalName": "mini4a",
+    "prev": "Boss3C",
+    "next": "Boss4A",
+    "hasCrystal": true,
+    "crystalName": null,
+    "hasCard": true,
+    "displayName": "Mutated Mush"
+  },
+  "Boss4A": {
+    "internalName": "Boss4A",
+    "prev": "mini4a",
+    "next": "Boss4B",
+    "hasCrystal": true,
+    "crystalName": null,
+    "hasCard": true,
+    "displayName": "Massive Troll"
+  },
+  "Boss4B": {
+    "internalName": "Boss4B",
+    "prev": "Boss4A",
+    "next": "Boss4C",
+    "hasCrystal": true,
+    "crystalName": null,
+    "hasCard": true,
+    "displayName": "Chaotic Troll"
+  },
+  "Boss4C": {
+    "internalName": "Boss4C",
+    "prev": "Boss4B",
+    "next": "mini5a",
+    "hasCrystal": true,
+    "crystalName": null,
+    "hasCard": true,
+    "displayName": "Blitzkrieg Troll"
+  },
+  "mini5a": {
+    "internalName": "mini5a",
+    "prev": "Boss4C",
+    "next": "Boss5A",
+    "hasCrystal": true,
+    "crystalName": null,
+    "hasCard": true,
+    "displayName": "Domeo Magmus"
+  },
+  "Boss5A": {
+    "internalName": "Boss5A",
+    "prev": "mini5a",
+    "next": "Boss5B",
+    "hasCrystal": true,
+    "crystalName": null,
+    "hasCard": true,
+    "displayName": "Kattlekruk"
+  },
+  "Boss5B": {
+    "internalName": "Boss5B",
+    "prev": "Boss5A",
+    "next": "Boss5C",
+    "hasCrystal": true,
+    "crystalName": null,
+    "hasCard": true,
+    "displayName": "Chaotic Kattlekruk"
+  },
+  "Boss5C": {
+    "internalName": "Boss5C",
+    "prev": "Boss5B",
+    "next": "mini6a",
+    "hasCrystal": true,
+    "crystalName": null,
+    "hasCard": true,
+    "displayName": "Sacrilegious Kattlekruk"
+  },
+  "mini6a": {
+    "internalName": "mini6a",
+    "prev": "Boss5C",
+    "next": "Boss6A",
+    "hasCrystal": true,
+    "crystalName": null,
+    "hasCard": true,
+    "displayName": "Demented Spiritlord"
+  },
+  "Boss6A": {
+    "internalName": "Boss6A",
+    "prev": "mini6a",
+    "next": "Boss6B",
+    "hasCrystal": true,
+    "crystalName": null,
+    "hasCard": true,
+    "displayName": "Emperor"
+  },
+  "Boss6B": {
+    "internalName": "Boss6B",
+    "prev": "Boss6A",
+    "next": "Boss6C",
+    "hasCrystal": true,
+    "crystalName": null,
+    "hasCard": true,
+    "displayName": "Chaotic Emperor"
+  },
+  "Boss6C": {
+    "internalName": "Boss6C",
+    "prev": "Boss6B",
+    "next": "fm_rat",
+    "hasCrystal": true,
+    "crystalName": null,
+    "hasCard": true,
+    "displayName": "Sovereign Emperor"
+  },
+  "fm_rat": {
+    "internalName": "fm_rat",
+    "prev": "Boss6C",
+    "next": null,
+    "hasCrystal": true,
+    "crystalName": null,
+    "hasCard": true,
+    "displayName": "Verminous"
+  }
+}

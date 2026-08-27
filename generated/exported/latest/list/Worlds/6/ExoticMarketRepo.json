@@ -1,0 +1,642 @@
+[
+  {
+    "name": "SPROUTLUCK I",
+    "bonus": "}x crop evolution chance",
+    "x1": 3,
+    "x2": 500,
+    "x3": 1,
+    "x4": 2
+  },
+  {
+    "name": "SPROUTLUCK II",
+    "bonus": "}x crop evolution chance",
+    "x1": 5,
+    "x2": 600,
+    "x3": 1,
+    "x4": 2
+  },
+  {
+    "name": "SPROUTLUCK III",
+    "bonus": "}x crop evolution chance",
+    "x1": 6,
+    "x2": 700,
+    "x3": 1,
+    "x4": 2
+  },
+  {
+    "name": "SPROUTLUCK IV",
+    "bonus": "}x crop evolution chance",
+    "x1": 7,
+    "x2": 800,
+    "x3": 1,
+    "x4": 2
+  },
+  {
+    "name": "GENEOLOGY I",
+    "bonus": "+{% crop evolution chance per Farming LV above 50",
+    "x1": 9,
+    "x2": 6,
+    "x3": 1,
+    "x4": 2
+  },
+  {
+    "name": "GENEOLOGY II",
+    "bonus": "+{% crop evolution chance per Farming LV above 100",
+    "x1": 11,
+    "x2": 12,
+    "x3": 1,
+    "x4": 2
+  },
+  {
+    "name": "GENEOLOGY III",
+    "bonus": "+{% crop evolution chance per Farming LV above 150",
+    "x1": 13,
+    "x2": 20,
+    "x3": 1,
+    "x4": 2
+  },
+  {
+    "name": "GENEOLOGY IV",
+    "bonus": "+{% crop evolution chance per Farming LV above 200",
+    "x1": 15,
+    "x2": 28,
+    "x3": 1,
+    "x4": 2
+  },
+  {
+    "name": "GENEOLOGY V",
+    "bonus": "+{% crop evolution chance per Farming LV above 250",
+    "x1": 16,
+    "x2": 50,
+    "x3": 1,
+    "x4": 2
+  },
+  {
+    "name": "STABLEROOT I",
+    "bonus": "+{% Land Rank EXP gain for all plots",
+    "x1": 17,
+    "x2": 350,
+    "x3": 1,
+    "x4": 2
+  },
+  {
+    "name": "STABLEROOT II",
+    "bonus": "+{% Land Rank EXP gain for all plots",
+    "x1": 18,
+    "x2": 250,
+    "x3": 1,
+    "x4": 2
+  },
+  {
+    "name": "STABLEROOT III",
+    "bonus": "+{% Land Rank EXP gain for all plots",
+    "x1": 20,
+    "x2": 400,
+    "x3": 1,
+    "x4": 2
+  },
+  {
+    "name": "VIGOUROOT I",
+    "bonus": "}x Land Rank EXP gain for all plots",
+    "x1": 21,
+    "x2": 100,
+    "x3": 1,
+    "x4": 2
+  },
+  {
+    "name": "VIGOUROOT II",
+    "bonus": "}x Land Rank EXP gain for all plots",
+    "x1": 23,
+    "x2": 130,
+    "x3": 1,
+    "x4": 2
+  },
+  {
+    "name": "PLUMP DATABASE",
+    "bonus": "+{% higher bonuses from the Land Rank Database",
+    "x1": 24,
+    "x2": 60,
+    "x3": 1,
+    "x4": 2
+  },
+  {
+    "name": "DATADIGGING",
+    "bonus": "+$ higher max LV for 5th column of Land Rank Database",
+    "x1": 25,
+    "x2": 5,
+    "x3": 1,
+    "x4": 2
+  },
+  {
+    "name": "LEGUMIOSO I",
+    "bonus": "+{% Extra Beans from Legumulyte",
+    "x1": 27,
+    "x2": 250,
+    "x3": 1,
+    "x4": 2
+  },
+  {
+    "name": "LEGUMIOSO II",
+    "bonus": "+{% Extra Beans from Legumulyte",
+    "x1": 29,
+    "x2": 350,
+    "x3": 1,
+    "x4": 2
+  },
+  {
+    "name": "LEGUMIOSO III",
+    "bonus": "+{% Extra Beans from Legumulyte",
+    "x1": 30,
+    "x2": 420,
+    "x3": 1,
+    "x4": 2
+  },
+  {
+    "name": "LARGUMES I",
+    "bonus": "}x more Beans from Lugumulyte",
+    "x1": 31,
+    "x2": 90,
+    "x3": 1,
+    "x4": 2
+  },
+  {
+    "name": "LARGUMES II",
+    "bonus": "}x more Beans from Lugumulyte",
+    "x1": 32,
+    "x2": 130,
+    "x3": 1,
+    "x4": 2
+  },
+  {
+    "name": "FARMER BRAIN",
+    "bonus": "+{% Farming EXP gain on all characters",
+    "x1": 33,
+    "x2": 300,
+    "x3": 1,
+    "x4": 2
+  },
+  {
+    "name": "FARMER KNOWHOW",
+    "bonus": "}x Farming EXP gain on all characters",
+    "x1": 34,
+    "x2": 120,
+    "x3": 1,
+    "x4": 2
+  },
+  {
+    "name": "STALK VALUE I",
+    "bonus": "+{% higher Crop Value max cap",
+    "x1": 36,
+    "x2": 50,
+    "x3": 1,
+    "x4": 2
+  },
+  {
+    "name": "STALK VALUE II",
+    "bonus": "+{% higher Crop Value max cap",
+    "x1": 37,
+    "x2": 70,
+    "x3": 1,
+    "x4": 2
+  },
+  {
+    "name": "STALK VALUE III",
+    "bonus": "+{% higher Crop Value max cap",
+    "x1": 38,
+    "x2": 120,
+    "x3": 1,
+    "x4": 2
+  },
+  {
+    "name": "EVERGROW I",
+    "bonus": "}x Overgrowth Chance for all crops",
+    "x1": 40,
+    "x2": 100,
+    "x3": 1,
+    "x4": 2
+  },
+  {
+    "name": "EVERGROW II",
+    "bonus": "}x Overgrowth Chance for all crops",
+    "x1": 41,
+    "x2": 150,
+    "x3": 1,
+    "x4": 2
+  },
+  {
+    "name": "DOUBLE PETAL I",
+    "bonus": "+{% chance for crops to be worth 2x when harvested",
+    "x1": 42,
+    "x2": 50,
+    "x3": 1,
+    "x4": 2
+  },
+  {
+    "name": "DOUBLE PETAL II",
+    "bonus": "+{% chance for crops to be worth 2x when harvested",
+    "x1": 44,
+    "x2": 70,
+    "x3": 1,
+    "x4": 2
+  },
+  {
+    "name": "GOGOGROW",
+    "bonus": "+{% Growth Speed for all land plots",
+    "x1": 45,
+    "x2": 50,
+    "x3": 1,
+    "x4": 2
+  },
+  {
+    "name": "BOUNTIFUL I",
+    "bonus": "+{% chance for +1 crop when fully grown",
+    "x1": 46,
+    "x2": 50,
+    "x3": 1,
+    "x4": 2
+  },
+  {
+    "name": "BOUNTIFUL II",
+    "bonus": "+{% chance for +1 crop when fully grown",
+    "x1": 48,
+    "x2": 60,
+    "x3": 1,
+    "x4": 2
+  },
+  {
+    "name": "BOUNTIFUL III",
+    "bonus": "+{% chance for +1 crop when fully grown",
+    "x1": 50,
+    "x2": 70,
+    "x3": 1,
+    "x4": 2
+  },
+  {
+    "name": "BETTER DAY I",
+    "bonus": "+{% cheaper Day Market upgrades",
+    "x1": 51,
+    "x2": 40,
+    "x3": 1,
+    "x4": 2
+  },
+  {
+    "name": "BETTER DAY II",
+    "bonus": "+{% cheaper Day Market upgrades",
+    "x1": 53,
+    "x2": 55,
+    "x3": 1,
+    "x4": 2
+  },
+  {
+    "name": "BETTER NIGHT I",
+    "bonus": "+{% cheaper Night Market upgrades",
+    "x1": 54,
+    "x2": 40,
+    "x3": 1,
+    "x4": 2
+  },
+  {
+    "name": "BETTER NIGHT II",
+    "bonus": "+{% cheaper Night Market upgrades",
+    "x1": 56,
+    "x2": 55,
+    "x3": 1,
+    "x4": 2
+  },
+  {
+    "name": "BETTER EXOTIC",
+    "bonus": "+{% extra LVs when buying Exotic Upgrades",
+    "x1": 58,
+    "x2": 70,
+    "x3": 1,
+    "x4": 2
+  },
+  {
+    "name": "FREEXOTIC",
+    "bonus": "+{% chance to save a purchase when buying Exotic",
+    "x1": 60,
+    "x2": 30,
+    "x3": 1,
+    "x4": 2
+  },
+  {
+    "name": "SCIENTERRIFIC",
+    "bonus": "+{% higher bonuses from Crop Scientist",
+    "x1": 62,
+    "x2": 20,
+    "x3": 1,
+    "x4": 2
+  },
+  {
+    "name": "BRIAR PATCH",
+    "bonus": "+{% Total Damage @ (Not Farming Related)",
+    "x1": 64,
+    "x2": 1,
+    "x3": 0,
+    "x4": 2
+  },
+  {
+    "name": "GRAVEL POUND",
+    "bonus": "}x Total Spelunking POW @ (Not Farming Related)",
+    "x1": 66,
+    "x2": 300,
+    "x3": 1,
+    "x4": 2
+  },
+  {
+    "name": "SAP SURGE",
+    "bonus": "}x Amber found in Spelunking @ (Not Farming Related)",
+    "x1": 67,
+    "x2": 500,
+    "x3": 1,
+    "x4": 2
+  },
+  {
+    "name": "4 LEAF CLOVER",
+    "bonus": "+{% Palette Luck in Gaming @ (Not Farming Related)",
+    "x1": 69,
+    "x2": 150,
+    "x3": 1,
+    "x4": 2
+  },
+  {
+    "name": "5 LEAF CLOVER",
+    "bonus": "}x Artifact Find Chance @ (Not Farming Related)",
+    "x1": 79,
+    "x2": 30,
+    "x3": 1,
+    "x4": 2
+  },
+  {
+    "name": "BUD COURIER",
+    "bonus": "+{% chance for 2x Snail Mail @ (Not Farming Related)",
+    "x1": 71,
+    "x2": 35,
+    "x3": 1,
+    "x4": 2
+  },
+  {
+    "name": "STUDIOUS SPORE",
+    "bonus": "+{% Spelunking EXP Gain @ (Not Farming Related)",
+    "x1": 73,
+    "x2": 200,
+    "x3": 1,
+    "x4": 2
+  },
+  {
+    "name": "PRISMA PETAL",
+    "bonus": "+{% Prisma Bubble Bonus @ (Not Farming Related)",
+    "x1": 75,
+    "x2": 2,
+    "x3": 1,
+    "x4": 2
+  },
+  {
+    "name": "EXALTED ELDOU",
+    "bonus": "+{% Exalted Stamp Bonus @ (Not Farming Related)",
+    "x1": 77,
+    "x2": 2,
+    "x3": 1,
+    "x4": 2
+  },
+  {
+    "name": "INTELLEAF",
+    "bonus": "+{% Class EXP @ (Not Farming Related)",
+    "x1": 78,
+    "x2": 300,
+    "x3": 1,
+    "x4": 2
+  },
+  {
+    "name": "GRAPEVINE",
+    "bonus": "}x Villager EXP gain @ (Not Farming Related)",
+    "x1": 81,
+    "x2": 70,
+    "x3": 1,
+    "x4": 2
+  },
+  {
+    "name": "HOLLOW TRUNK",
+    "bonus": "}x Jar Collectibles Chance @ (Not Farming Related)",
+    "x1": 83,
+    "x2": 200,
+    "x3": 1,
+    "x4": 2
+  },
+  {
+    "name": "BONEMEAL SOIL",
+    "bonus": "+{% Deathbringer Bones @ (Not Farming Related)",
+    "x1": 85,
+    "x2": 160,
+    "x3": 1,
+    "x4": 2
+  },
+  {
+    "name": "FORCE OF NAUTRE",
+    "bonus": "+{% Windwalker Dust @ (Not Farming Related)",
+    "x1": 86,
+    "x2": 160,
+    "x3": 1,
+    "x4": 2
+  },
+  {
+    "name": "PURPLE GRASS",
+    "bonus": "+{% Arcane Cultist Tachyons @ (Not Farming Related)",
+    "x1": 87,
+    "x2": 160,
+    "x3": 1,
+    "x4": 2
+  },
+  {
+    "name": "POTENT HEMLOCK",
+    "bonus": "+{% Kill per Kill @ (Not Farming Related)",
+    "x1": 88,
+    "x2": 35,
+    "x3": 1,
+    "x4": 2
+  },
+  {
+    "name": "GOLD FIGLEAF",
+    "bonus": "+{% Gold Balls gained in Arcade @ (Not Farming Related)",
+    "x1": 89,
+    "x2": 10,
+    "x3": 1,
+    "x4": 2
+  },
+  {
+    "name": "SNAPEGRASS",
+    "bonus": "}x Jade Gain in Sneaking @ (Not Farming Related)",
+    "x1": 91,
+    "x2": 1500,
+    "x3": 1,
+    "x4": 2
+  },
+  {
+    "name": "POMMELION SEED",
+    "bonus": "+{% Drop Rate @ (Not Farming Related)",
+    "x1": 92,
+    "x2": 25,
+    "x3": 1,
+    "x4": 2
+  },
+  {
+    "name": "NAME MAGNI",
+    "bonus": "+{% everything is awesome evrythn is cool when u r tem",
+    "x1": 93,
+    "x2": 1,
+    "x3": 0,
+    "x4": 2
+  },
+  {
+    "name": "NAME MAGNI",
+    "bonus": "+{% everything is awesome evrythn is cool when u r tem",
+    "x1": 94,
+    "x2": 1,
+    "x3": 0,
+    "x4": 2
+  },
+  {
+    "name": "NAME MAGNI",
+    "bonus": "+{% everything is awesome evrythn is cool when u r tem",
+    "x1": 95,
+    "x2": 1,
+    "x3": 0,
+    "x4": 2
+  },
+  {
+    "name": "NAME MAGNI",
+    "bonus": "+{% everything is awesome evrythn is cool when u r tem",
+    "x1": 96,
+    "x2": 1,
+    "x3": 0,
+    "x4": 2
+  },
+  {
+    "name": "NAME MAGNI",
+    "bonus": "+{% everything is awesome evrythn is cool when u r tem",
+    "x1": 97,
+    "x2": 1,
+    "x3": 0,
+    "x4": 2
+  },
+  {
+    "name": "NAME MAGNI",
+    "bonus": "+{% everything is awesome evrythn is cool when u r tem",
+    "x1": 98,
+    "x2": 1,
+    "x3": 0,
+    "x4": 2
+  },
+  {
+    "name": "NAME MAGNI",
+    "bonus": "+{% everything is awesome evrythn is cool when u r tem",
+    "x1": 99,
+    "x2": 1,
+    "x3": 0,
+    "x4": 2
+  },
+  {
+    "name": "NAME MAGNI",
+    "bonus": "+{% everything is awesome evrythn is cool when u r tem",
+    "x1": 100,
+    "x2": 1,
+    "x3": 0,
+    "x4": 2
+  },
+  {
+    "name": "NAME MAGNI",
+    "bonus": "+{% everything is awesome evrythn is cool when u r tem",
+    "x1": 101,
+    "x2": 1,
+    "x3": 0,
+    "x4": 2
+  },
+  {
+    "name": "NAME MAGNI",
+    "bonus": "+{% everything is awesome evrythn is cool when u r tem",
+    "x1": 102,
+    "x2": 1,
+    "x3": 0,
+    "x4": 2
+  },
+  {
+    "name": "NAME MAGNI",
+    "bonus": "+{% everything is awesome evrythn is cool when u r tem",
+    "x1": 104,
+    "x2": 1,
+    "x3": 0,
+    "x4": 2
+  },
+  {
+    "name": "NAME MAGNI",
+    "bonus": "+{% everything is awesome evrythn is cool when u r tem",
+    "x1": 106,
+    "x2": 1,
+    "x3": 0,
+    "x4": 2
+  },
+  {
+    "name": "NAME MAGNI",
+    "bonus": "+{% everything is awesome evrythn is cool when u r tem",
+    "x1": 108,
+    "x2": 1,
+    "x3": 0,
+    "x4": 2
+  },
+  {
+    "name": "NAME MAGNI",
+    "bonus": "+{% everything is awesome evrythn is cool when u r tem",
+    "x1": 110,
+    "x2": 1,
+    "x3": 0,
+    "x4": 2
+  },
+  {
+    "name": "NAME MAGNI",
+    "bonus": "+{% everything is awesome evrythn is cool when u r tem",
+    "x1": 112,
+    "x2": 1,
+    "x3": 0,
+    "x4": 2
+  },
+  {
+    "name": "NAME MAGNI",
+    "bonus": "+{% everything is awesome evrythn is cool when u r tem",
+    "x1": 113,
+    "x2": 1,
+    "x3": 0,
+    "x4": 2
+  },
+  {
+    "name": "NAME MAGNI",
+    "bonus": "+{% everything is awesome evrythn is cool when u r tem",
+    "x1": 114,
+    "x2": 1,
+    "x3": 0,
+    "x4": 2
+  },
+  {
+    "name": "NAME MAGNI",
+    "bonus": "+{% everything is awesome evrythn is cool when u r tem",
+    "x1": 116,
+    "x2": 1,
+    "x3": 0,
+    "x4": 2
+  },
+  {
+    "name": "NAME MAGNI",
+    "bonus": "+{% everything is awesome evrythn is cool when u r tem",
+    "x1": 118,
+    "x2": 1,
+    "x3": 0,
+    "x4": 2
+  },
+  {
+    "name": "NAME MAGNI",
+    "bonus": "+{% everything is awesome evrythn is cool when u r tem",
+    "x1": 119,
+    "x2": 1,
+    "x3": 0,
+    "x4": 2
+  }
+]

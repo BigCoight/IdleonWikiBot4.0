@@ -1,0 +1,95 @@
+[
+  {
+    "name": "Refinery1",
+    "cost": [
+      {"item": "Grasslands1", "quantity": 10, "kind": "Item"},
+      {"item": "Copper", "quantity": 5, "kind": "Item"}
+    ],
+    "displayName": "Redox Salts"
+  },
+  {
+    "name": "Refinery2",
+    "cost": [
+      {"item": "Forest3", "quantity": 10, "kind": "Item"},
+      {"item": "ForestTree", "quantity": 5, "kind": "Item"},
+      {"item": "Refinery1", "quantity": 2, "kind": "Item"}
+    ],
+    "displayName": "Explosive Salts"
+  },
+  {
+    "name": "Refinery3",
+    "cost": [
+      {"item": "DesertA1", "quantity": 50, "kind": "Item"},
+      {"item": "Fish1", "quantity": 30, "kind": "Item"},
+      {"item": "Bug1", "quantity": 40, "kind": "Item"},
+      {"item": "Refinery2", "quantity": 2, "kind": "Item"}
+    ],
+    "displayName": "Spontaneity Salts"
+  },
+  {
+    "name": "Refinery4",
+    "cost": [
+      {"item": "SnowA1", "quantity": 10, "kind": "Item"},
+      {"item": "Soul2", "quantity": 2, "kind": "Item"},
+      {"item": "Critter3", "quantity": 1, "kind": "Item"},
+      {"item": "Refinery3", "quantity": 1, "kind": "Item"}
+    ],
+    "displayName": "Dioxide Synthesis"
+  },
+  {
+    "name": "Refinery5",
+    "cost": [
+      {"item": "SnowB4", "quantity": 25, "kind": "Item"},
+      {"item": "Fish4", "quantity": 5, "kind": "Item"},
+      {"item": "Bug3", "quantity": 5, "kind": "Item"},
+      {"item": "Critter4", "quantity": 5, "kind": "Item"},
+      {"item": "Refinery4", "quantity": 2, "kind": "Item"}
+    ],
+    "displayName": "Purple Salt"
+  },
+  {
+    "name": "Refinery6",
+    "cost": [
+      {"item": "SnowC4", "quantity": 50, "kind": "Item"},
+      {"item": "VoidBar", "quantity": 5, "kind": "Item"},
+      {"item": "Tree7", "quantity": 5, "kind": "Item"},
+      {"item": "Bug6", "quantity": 5, "kind": "Item"},
+      {"item": "Soul4", "quantity": 5, "kind": "Item"},
+      {"item": "Refinery5", "quantity": 2, "kind": "Item"}
+    ],
+    "displayName": "Nullo Salt"
+  },
+  {
+    "name": "Refinery7",
+    "cost": [
+      {"item": "SpiB2", "quantity": 10, "kind": "Item"},
+      {"item": "Soul7", "quantity": 2, "kind": "Item"},
+      {"item": "Critter11", "quantity": 1, "kind": "Item"},
+      {"item": "Refinery6", "quantity": 1, "kind": "Item"}
+    ],
+    "displayName": "Crosslink Salt"
+  },
+  {
+    "name": "Refinery8",
+    "cost": [
+      {"item": "w7A1", "quantity": 25, "kind": "Item"},
+      {"item": "Fish12", "quantity": 5, "kind": "Item"},
+      {"item": "Bug15", "quantity": 5, "kind": "Item"},
+      {"item": "PrehistriumBar", "quantity": 5, "kind": "Item"},
+      {"item": "Refinery7", "quantity": 2, "kind": "Item"}
+    ],
+    "displayName": "Propagated Salt"
+  },
+  {
+    "name": "Refinery9",
+    "cost": [
+      {"item": "w7B10", "quantity": 50, "kind": "Item"},
+      {"item": "FillerMaterial", "quantity": 5, "kind": "Item"},
+      {"item": "FillerMaterial", "quantity": 5, "kind": "Item"},
+      {"item": "FillerMaterial", "quantity": 5, "kind": "Item"},
+      {"item": "Soul8", "quantity": 5, "kind": "Item"},
+      {"item": "Refinery8", "quantity": 2, "kind": "Item"}
+    ],
+    "displayName": "Anionic Salt"
+  }
+]

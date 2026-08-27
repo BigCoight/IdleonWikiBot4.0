@@ -1,0 +1,326 @@
+{
+  "3D Printer": {
+    "name": "3D Printer",
+    "description": "Using the new Star Talent (on the 2nd tab of Star Talents), you can collect samples to start printing resources! @ Current Bonuses: @ $ Player Slots Unlocked",
+    "bonus": "",
+    "levelUpReq": [
+      {"item": "Refinery1", "quantity": 3, "kind": "Item"}
+    ],
+    "maxLevel": 11,
+    "costIncrement": 1,
+    "bonusIncrement": [1, 30],
+    "misc": 10
+  },
+  "Talent Book Library": {
+    "name": "Talent Book Library",
+    "description": "Relive your youth by checking out books, and further relive your youth by never returning them! Instead, use them to boost your talent max levels. @ Current Bonuses: @ +{% Checkout Refresh Speed",
+    "bonus": "",
+    "levelUpReq": [
+      {"item": "Refinery1", "quantity": 6, "kind": "Item"}
+    ],
+    "maxLevel": 101,
+    "costIncrement": 1.18,
+    "bonusIncrement": [5, 30],
+    "misc": 201
+  },
+  "Death Note": {
+    "name": "Death Note",
+    "description": "Defeat TONS of monsters to boost your Multikill Rate for each world. Upgrading this tower also boosts your base Multikill Bonus in all worlds. @ Current Bonuses: @ +{% Multikill Bonus",
+    "bonus": "",
+    "levelUpReq": [
+      {"item": "Refinery2", "quantity": 10, "kind": "Item"}
+    ],
+    "maxLevel": 51,
+    "costIncrement": 1.23,
+    "bonusIncrement": [2, 50],
+    "misc": 51
+  },
+  "Salt Lick": {
+    "name": "Salt Lick",
+    "description": "Spend refinery salts and other World 3 Resources in return for bonuses from the hungry blobulytes! @ Current Bonuses: @ $ Available Upgrades",
+    "bonus": "",
+    "levelUpReq": [
+      {"item": "Refinery2", "quantity": 20, "kind": "Item"}
+    ],
+    "maxLevel": 11,
+    "costIncrement": 2,
+    "bonusIncrement": [1, 30],
+    "misc": 10
+  },
+  "Chest Space": {
+    "name": "Chest Space",
+    "description": "Just gives more Storage Chest slots, straight up. I gotchu dawg, yeh. (Passive Upgrade) @ Current Bonuses: @ +2 Storage Chest Slots @ +{ more Storage Chest Slots",
+    "bonus": "",
+    "levelUpReq": [
+      {"item": "Refinery2", "quantity": 25, "kind": "Item"}
+    ],
+    "maxLevel": 25,
+    "costIncrement": 1.27,
+    "bonusIncrement": [2, 30],
+    "misc": 25
+  },
+  "Cost Cruncher": {
+    "name": "Cost Cruncher",
+    "description": "Reduces the resource costs of upgrading buildings. Doesn't affect 'building' phase cost (Passive Upgrade) @ Current Bonuses: @ -10% Resource Cost @ -{% more Resource Cost",
+    "bonus": "",
+    "levelUpReq": [
+      {"item": "Refinery3", "quantity": 20, "kind": "Item"}
+    ],
+    "maxLevel": 60,
+    "costIncrement": 1.106,
+    "bonusIncrement": [1, 30],
+    "misc": 60
+  },
+  "Trapper Drone": {
+    "name": "Trapper Drone",
+    "description": "Remotely deploy AND collect traps to and from any discovered critter location! Collect-all is based on Hunter's Eagle Eye Talent. @ Current Bonuses: @ +{% Extra critters from all traps",
+    "bonus": "",
+    "levelUpReq": [
+      {"item": "Refinery3", "quantity": 30, "kind": "Item"}
+    ],
+    "maxLevel": 15,
+    "costIncrement": 1.95,
+    "bonusIncrement": [10, 1],
+    "misc": 50
+  },
+  "Automation Arm": {
+    "name": "Automation Arm",
+    "description": "Automate some of the more tedious actions with the flip of a switch! Let the robots do the dirty work! @ Current Bonuses: @ +{ Automated System, controlled via @ the Robotic Arm.",
+    "bonus": "",
+    "levelUpReq": [
+      {"item": "Refinery3", "quantity": 50, "kind": "Item"}
+    ],
+    "maxLevel": 5,
+    "costIncrement": 4,
+    "bonusIncrement": [1, 1],
+    "misc": 5
+  },
+  "Atom Collider": {
+    "name": "Atom Collider",
+    "description": "Accelerate enough material to high speeds, and you can create the first physical atoms in this pixellated world! @ Current Bonuses: @ Upgrade costs for atoms are {% cheaper (Increases every 10 lvs).",
+    "bonus": "",
+    "levelUpReq": [
+      {"item": "Refinery6", "quantity": 10, "kind": "Item"}
+    ],
+    "maxLevel": 200,
+    "costIncrement": 1.14,
+    "bonusIncrement": [0.1, 0.1],
+    "misc": 200
+  },
+  "Pulse Mage": {
+    "name": "Pulse Mage",
+    "description": "Zaps a single nearby monster. @ Has fast speed, and low damage. @ Current Bonuses: @ +{% Damage @ +}% Lower Upgrade Costs in Worship",
+    "bonus": "",
+    "levelUpReq": [
+      {"item": "Refinery1", "quantity": 2, "kind": "Item"}
+    ],
+    "maxLevel": 50,
+    "costIncrement": 1.365,
+    "bonusIncrement": [15, 1.4],
+    "misc": 130
+  },
+  "Fireball Lobber": {
+    "name": "Fireball Lobber",
+    "description": "Lobs exploding fireballs. @ Has medium speed, and medium damage. @ Current Bonuses: @ +{% Damage @ +}% Lower Upgrade Costs in Worship",
+    "bonus": "",
+    "levelUpReq": [
+      {"item": "Refinery1", "quantity": 4, "kind": "Item"}
+    ],
+    "maxLevel": 50,
+    "costIncrement": 1.33,
+    "bonusIncrement": [20, 1.5],
+    "misc": 130
+  },
+  "Boulder Roller": {
+    "name": "Boulder Roller",
+    "description": "Rolls a boulder forward. @ Has slow speed, and medium damage, but reliably hits multiple enemies. @ Current Bonuses: @ +{% Damage @ +}% Lower Upgrade Costs in Worship",
+    "bonus": "",
+    "levelUpReq": [
+      {"item": "Refinery2", "quantity": 4, "kind": "Item"}
+    ],
+    "maxLevel": 50,
+    "costIncrement": 1.276,
+    "bonusIncrement": [25, 1.6],
+    "misc": 130
+  },
+  "Frozone Malone": {
+    "name": "Frozone Malone",
+    "description": "Casts a wave of freezing snow. @ Has slow speed, but can stack it's effect with other Freeze Towers. @ Current Bonuses: @ +{% Range @ +}% Lower Upgrade Costs in Worship",
+    "bonus": "",
+    "levelUpReq": [
+      {"item": "Refinery2", "quantity": 7, "kind": "Item"}
+    ],
+    "maxLevel": 50,
+    "costIncrement": 1.246,
+    "bonusIncrement": [1.5, 1.6],
+    "misc": 130
+  },
+  "Stormcaller": {
+    "name": "Stormcaller",
+    "description": "Smites enemies with lightning @ Has super slow speed, but high damage. @ Current Bonuses: @ +{% Damage @ +}% Lower Upgrade Costs in Worship",
+    "bonus": "",
+    "levelUpReq": [
+      {"item": "Refinery3", "quantity": 5, "kind": "Item"}
+    ],
+    "maxLevel": 50,
+    "costIncrement": 1.23,
+    "bonusIncrement": [30, 1.7],
+    "misc": 130
+  },
+  "Party Starter": {
+    "name": "Party Starter",
+    "description": "Confetti! @ Has no function other than its Trait Boosts. @ Current Bonuses: @ +{% Range @ +}% Lower Upgrade Costs in Worship",
+    "bonus": "",
+    "levelUpReq": [
+      {"item": "Refinery3", "quantity": 9, "kind": "Item"}
+    ],
+    "maxLevel": 50,
+    "costIncrement": 1.222,
+    "bonusIncrement": [4, 1.7],
+    "misc": 130
+  },
+  "Kraken Cosplayer": {
+    "name": "Kraken Cosplayer",
+    "description": "Summons eyeball defenders. @ Has slow speed, and just keeps monsters away. @ Current Bonuses: @ +{% Spawn Rate @ +}% Lower Upgrade Costs in Worship",
+    "bonus": "",
+    "levelUpReq": [
+      {"item": "Refinery4", "quantity": 7, "kind": "Item"}
+    ],
+    "maxLevel": 50,
+    "costIncrement": 1.22,
+    "bonusIncrement": [3, 1.6],
+    "misc": 130
+  },
+  "Poisonic Elder": {
+    "name": "Poisonic Elder",
+    "description": "Poisons enemies. @ Has slow speed, but great AoE for hitting large crowds of mobs. @ Current Bonuses: @ +{% Damage @ +}% Lower Upgrade Costs in Worship",
+    "bonus": "",
+    "levelUpReq": [
+      {"item": "Refinery5", "quantity": 10, "kind": "Item"}
+    ],
+    "maxLevel": 50,
+    "costIncrement": 1.21,
+    "bonusIncrement": [15, 1.6],
+    "misc": 130
+  },
+  "Voidinator": {
+    "name": "Voidinator",
+    "description": "Casts a wave of null and void, removing enemy colours. @ Current Bonuses: @ +{% Range @ +}% Lower Upgrade Costs in Worship",
+    "bonus": "",
+    "levelUpReq": [
+      {"item": "Refinery6", "quantity": 20, "kind": "Item"}
+    ],
+    "maxLevel": 50,
+    "costIncrement": 1.4,
+    "bonusIncrement": [0.7, 0.8],
+    "misc": 130
+  },
+  "Woodular Shrine": {
+    "name": "Woodular Shrine",
+    "description": "This shrine increases the Total Damage of all characters on the same map. Level it up by claiming AFK Gains on the same map. @ Current Bonuses: @ +{% Level Up Rate",
+    "bonus": "",
+    "levelUpReq": [
+      {"item": "Refinery1", "quantity": 2, "kind": "Item"}
+    ],
+    "maxLevel": 100,
+    "costIncrement": 1.16,
+    "bonusIncrement": [10, 30],
+    "misc": 200
+  },
+  "Isaccian Shrine": {
+    "name": "Isaccian Shrine",
+    "description": "This shrine increases the Max HP and Total Defence of characters on the same map. Level it up by claiming AFK Gains on the same map. @ Current Bonuses: @ +{% Level Up Rate",
+    "bonus": "",
+    "levelUpReq": [
+      {"item": "Refinery1", "quantity": 5, "kind": "Item"}
+    ],
+    "maxLevel": 100,
+    "costIncrement": 1.15,
+    "bonusIncrement": [10, 30],
+    "misc": 200
+  },
+  "Crystal Shrine": {
+    "name": "Crystal Shrine",
+    "description": "This shrine increases Shrine Level Up Rate for all other shrines on the same map. Level it up by claiming AFK Gains on the same map. @ Current Bonuses: @ +{% Level Up Rate",
+    "bonus": "",
+    "levelUpReq": [
+      {"item": "Refinery2", "quantity": 4, "kind": "Item"}
+    ],
+    "maxLevel": 100,
+    "costIncrement": 1.13,
+    "bonusIncrement": [10, 30],
+    "misc": 200
+  },
+  "Pantheon Shrine": {
+    "name": "Pantheon Shrine",
+    "description": "This shrine increases the Carry Capacity of all characters on the same map. Level it up by claiming AFK Gains on the same map. @ Current Bonuses: @ +{% Level Up Rate",
+    "bonus": "",
+    "levelUpReq": [
+      {"item": "Refinery2", "quantity": 7, "kind": "Item"}
+    ],
+    "maxLevel": 100,
+    "costIncrement": 1.115,
+    "bonusIncrement": [10, 30],
+    "misc": 200
+  },
+  "Clover Shrine": {
+    "name": "Clover Shrine",
+    "description": "This shrine increases the Drop Rate of all characters on the same map. Level it up by claiming AFK Gains on the same map. @ Current Bonuses: @ +{% Level Up Rate",
+    "bonus": "",
+    "levelUpReq": [
+      {"item": "Refinery3", "quantity": 5, "kind": "Item"}
+    ],
+    "maxLevel": 100,
+    "costIncrement": 1.11,
+    "bonusIncrement": [10, 30],
+    "misc": 200
+  },
+  "Summereading Shrine": {
+    "name": "Summereading Shrine",
+    "description": "This shrine increases all EXP gain for all characters on the same map. Level it up by claiming AFK Gains on the same map. @ Current Bonuses: @ +{% Level Up Rate",
+    "bonus": "",
+    "levelUpReq": [
+      {"item": "Refinery3", "quantity": 10, "kind": "Item"}
+    ],
+    "maxLevel": 100,
+    "costIncrement": 1.106,
+    "bonusIncrement": [10, 30],
+    "misc": 200
+  },
+  "Crescent Shrine": {
+    "name": "Crescent Shrine",
+    "description": "This shrine increases Crystal and Giant Spawn chance, and Active EXP gain, of all characters on the same map. @ Current Bonuses: @ +{% Level Up Rate",
+    "bonus": "",
+    "levelUpReq": [
+      {"item": "Refinery4", "quantity": 12, "kind": "Item"}
+    ],
+    "maxLevel": 100,
+    "costIncrement": 1.106,
+    "bonusIncrement": [10, 30],
+    "misc": 200
+  },
+  "Undead Shrine": {
+    "name": "Undead Shrine",
+    "description": "This shrine increases the Respawn rate of all monsters on the same map. @ Current Bonuses: @ +{% Level Up Rate",
+    "bonus": "",
+    "levelUpReq": [
+      {"item": "Refinery5", "quantity": 14, "kind": "Item"}
+    ],
+    "maxLevel": 100,
+    "costIncrement": 1.1,
+    "bonusIncrement": [10, 30],
+    "misc": 200
+  },
+  "Primordial Shrine": {
+    "name": "Primordial Shrine",
+    "description": "This shrine increases the AFK Gain Rate of all characters on the same map. @ Current Bonuses: @ +{% Level Up Rate",
+    "bonus": "",
+    "levelUpReq": [
+      {"item": "Refinery6", "quantity": 10, "kind": "Item"}
+    ],
+    "maxLevel": 100,
+    "costIncrement": 1.09,
+    "bonusIncrement": [10, 30],
+    "misc": 200
+  }
+}
