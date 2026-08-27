@@ -10,12 +10,10 @@ from idleonwikibot.repos.misc.asset_repo import AssetRepo
 from idleonwikibot.repos.overrides import FamilyBinding
 from idleonwikibot.repos.version import Version
 
-VERSION = "1.19"
-
 
 @pytest.fixture(scope="module")
-def assets() -> AssetRepo:
-    repo = AssetRepo.load(Version(VERSION, strict=False))
+def assets(newest_capture_label: str) -> AssetRepo:
+    repo = AssetRepo.load(Version(newest_capture_label, strict=False))
     assert isinstance(repo, AssetRepo)
     return repo
 

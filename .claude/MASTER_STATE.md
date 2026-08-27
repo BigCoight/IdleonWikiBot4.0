@@ -9,7 +9,7 @@ IdleonWikiBot 4.0 extracts Legends of Idleon's game data from the shipped
 JavaScript bundle and publishes it to idleon.info and a wiki. It is a complete
 rewrite of 3.0 — same data, new architecture, AST-based rather than regex-based.
 
-**Build state: working and clean.** Re-measured 2026-08-27 with Task 27 landed: **150 repositories**, **41,260 rows** on capture `1.20a`, **1,681 tests**, `ruff` and `mypy --strict` clean over **567 files**. Seven captures archived. Port coverage **130 of 159 (82%)**; asset naming **36 of 304 families**; save slots **813 of 1,420 proposed, none bound** -- the ceiling moved because a slot is a path now and the finders walk it, not because the game changed.
+**Build state: working and clean.** Re-measured 2026-08-27 with Task 27 landed: **150 repositories**, **41,260 rows** on capture `1.20a`, **1,681 tests**, `ruff` and `mypy --strict` clean over **567 files**. **One capture archived (`1.20a`)**, down from seven -- the 2026-08-28 archive loss, decision 140. Port coverage **130 of 159 (82%)**; asset naming **36 of 304 families**; save slots **813 of 1,420 proposed, none bound** -- the ceiling moved because a slot is a path now and the finders walk it, not because the game changed.
 
 The "4,683 rows" this line used to carry does not reconcile with anything the
 export prints: `python -m idleonwikibot export --version 1.19` now reports **27,471 rows
@@ -63,7 +63,7 @@ lines. This codebase does not need a sweeping restructure. Four specific places 
 | 27 | [The logic overhaul](tasks/done/27-computed-indices.md) | [dispatch](prompts/done/27-computed-indices.md) | **Opus** | L | ✅ **done** — 4.28.2, five parts (absorbed 28) | `logic/` |
 | 28 | [Make the rendered logic readable](tasks/done/28-engine-identifiers.md) | — | ~~Opus~~ | ~~L~~ | ➡️ **folded into 27** (decision 94) | — |
 | 29 | [A false span, a hidden atlas, a leaking map](tasks/29-stale-inline-map.md) | [dispatch](prompts/29-stale-inline-map.md) | **Opus** | M | ✅ **done** 2026-08-28 — all three parts; the corpus is order-independent, spans moved onto the loop they describe, the atlas records both routes; brief and prompt left in place, the prompt being edited by the architect | `logic/rewrite*.py`, `logic/spans.py`, `repos/overrides.py`, `overrides/save_indexes.toml` |
-| 31 | [The corpus is pinned to a lost capture](tasks/31-corpus-pinned-to-a-lost-capture.md) | [dispatch](prompts/31-corpus-pinned-to-a-lost-capture.md) | Sonnet | M | ⚠️ **RUN FIRST — the suite is red** | `tests/` |
+| 31 | [The corpus is pinned to a lost capture](tasks/31-corpus-pinned-to-a-lost-capture.md) | [dispatch](prompts/31-corpus-pinned-to-a-lost-capture.md) | Sonnet | M | ✅ **done** 2026-08-28 — decision 168; 30 tests repointed at the archive's newest capture, no number needed changing, none needed the two-capture skip | `tests/conftest.py`, `tests/test_export.py`, `tests/test_world6.py`, `tests/test_asset_repo.py` |
 | 32 | [Get the lost builds back from Steam](tasks/32-recover-old-builds.md) | [dispatch](prompts/32-recover-old-builds.md) | **Opus** | M | — **ready** (try one, then decide) | `extract/source.py`, `archive/`, `overrides/versions.toml` |
 
 | 13 | [Back-fill the 93 historical bundles](tasks/done/13-historical-backfill.md) | [dispatch](prompts/done/13-historical-backfill.md) | ~~Opus~~ | ~~L~~ | ❌ **cancelled** (decision 71) | `store/`, `archive/`; reads `codefiles/` |

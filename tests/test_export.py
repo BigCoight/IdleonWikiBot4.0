@@ -111,17 +111,33 @@ class TestExport:
         assert all("Worlds" in str(p) and "6" in str(p) for p in written)
 
 
+def _archived_labels() -> list[str]:
+    """Every capture the archive currently holds, oldest first.
+
+    Not a hard-coded pair: Task 31 found this test pinned to ``["1.19",
+    "1.20a"]``, and when 1.19 was destroyed (decision 140) the parametrized
+    case for it failed with nothing to test. Asking the archive means the
+    case list follows what actually exists -- one entry today, and it grows
+    by itself the day a second capture lands, rather than someone
+    remembering to edit this string.
+    """
+    from idleonwikibot.store.archive import Archive
+
+    return [entry.label for entry in Archive().entries()]
+
+
 class TestRegistry:
-    @pytest.mark.parametrize("label", ["1.19", "1.20a"])
+    @pytest.mark.parametrize("label", _archived_labels())
     def test_every_registered_repository_builds(self, label: str) -> None:
         """A repository in the registry that cannot build is a broken export.
 
-        Run against both captures, and skipping the tables a capture has not
-        got. That is not a loosening: a table added to the game after a build
-        was taken is genuinely absent from it -- `ArmoryUpg` and `OrbletMarket`
-        are World 7 and 1.19 predates them -- and the export skips such a
-        repository for the same reason. Checking 1.20a as well keeps the
-        guarantee whole where every table does exist.
+        Run against every capture the archive holds, skipping the tables a
+        capture has not got. That is not a loosening: a table added to the
+        game after a build was taken is genuinely absent from it -- a repo
+        reading World 7 data is absent from a capture that predates World 7
+        -- and the export skips such a repository for the same reason.
+        Checking every capture (rather than one) keeps the guarantee whole
+        for whichever tables did exist at each point.
         """
         from idleonwikibot.repos.registry import all_repositories
 
