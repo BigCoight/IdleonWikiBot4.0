@@ -1,5 +1,11 @@
 # Task 28 — Make the rendered logic readable
 
+> **FOLDED INTO TASK 27, 2026-08-27 (decision 94). Do not dispatch.**
+> Both halves are unchanged and both still needed; they are parts D and E of
+> the logic overhaul, which carries all five pieces of the same job. The live
+> spec is [`27`](../27-computed-indices.md).
+
+
 Two parts. **A** is engine identifiers leaking through; **B** is the loop
 rendering that makes a rule unreadable even when every name in it is right. Both
 are the logic output, both land in `logic/`. Independent, either order.

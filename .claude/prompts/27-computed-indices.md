@@ -2,26 +2,27 @@
 
 | | |
 | --- | --- |
-| **Task** | 27 - Every computed save index says what it reads |
+| **Task** | 27 - The logic overhaul |
 | **Brief** | [`.claude/tasks/27-computed-indices.md`](../tasks/27-computed-indices.md) |
 | **Model** | **Opus** |
 | **Effort** | **L** (S under an hour, M a session, L more than one session) |
-| **Status** | **Ready, queueable.** All **539** computed indices classified into four groups, plus extending `--with-proposals` to input names, which it does not currently reach. |
+| **Status** | **Ready, queueable. Absorbs Task 28.** Five parts, ordered cheapest-and-safest first. Every count is measured in the brief. |
 
-**Why this model.** The bulk is mechanical -- find the enclosing loop, read its
-range -- and every hard part is a place where the wrong answer looks right. A
-span asserted wider than the loop proves is a confident false claim about what a
-rule reads: decision 22 in a new costume, and no test catches it. 78 sites are
-indexed by another read and want a description rather than a span. 24 are not
-save slots at all but keyed lookups into a shipped table, and consulting Task
-24's atlas for them would name them confidently and wrongly. The brief's own
-classification came from a regular expression and was wrong by 404 sites on its
-previous pass -- a worker that builds on the table instead of re-deriving it
-inherits that.
+**Why this model.** Every part has a shape where the wrong answer reads better
+than no answer, and none of them has a test that catches it. A span asserted
+wider than the loop proves; a two-dimensional slot named one level too shallow --
+`Holes[11]` is nine different things in the reference project, and 16 entries
+already describe `Holes` as if it were flat; a minified receiver treated as one
+namespace when the same letter may bind to several; and, worst, a loop
+initialiser hoisted out of a header where `t` is assigned from `e++` and then
+reassigned from `len(...)`, so the plausible reading is the wrong one. The
+project has deferred the last of those twice, deliberately. The judgement being
+paid for is knowing which of the five to stop on.
 
-**Why this effort.** A session, possibly more. Four groups, four renderings, a
-scope walk for the loop bounds, and a classification re-derived from the parse
-tree rather than trusted.
+
+**Why this effort.** More than one session, and it should not be rushed into
+one. Five parts, each landing green and separately, with a hand review of the
+whole rule corpus behind the last two.
 
 Everything above is dispatch metadata and is not part of the prompt. Paste the
 block below verbatim.
@@ -32,7 +33,7 @@ block below verbatim.
 You are a worker agent on IdleonWikiBot 4.0 at
 C:\Users\AJZul\Desktop\IdleonWork\IdleonWikiBot4.0
 
-TASK: 27 - Every computed save index says what it reads
+TASK: 27 - The logic overhaul
 BRIEF: .claude/tasks/27-computed-indices.md
 
 1. READ, then the source files your brief names.
