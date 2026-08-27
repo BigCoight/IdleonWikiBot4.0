@@ -43,6 +43,13 @@ release that made the move says so in its own entry.
 
 ---
 
+## 4.25.7 — 2026-08-27
+
+- Recorded express permission to use `idleon-efficiency`'s source, and that its
+  author maintained WikiBot 3.0. Task 24 harvests the atlas with attribution;
+  the corroboration rule stands, because permission settles what may be copied
+  and not whether a name is right.
+
 ## 4.25.6 — 2026-08-27
 
 - Task 24 gains `idleon-efficiency` as a second opinion: 170 named save-index
