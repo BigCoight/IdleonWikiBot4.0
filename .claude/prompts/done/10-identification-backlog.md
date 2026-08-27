@@ -1,29 +1,26 @@
-# Dispatch prompt - Task 21
+# Dispatch prompt — Task 10
+
+> **FOLDED INTO TASK 09 (decision 94). Do not dispatch this.**
+> Dispatch [`09`](./09-port-gap.md) instead -- it carries both loops.
+
+---
+
 
 | | |
 | --- | --- |
-| **Task** | 21 - One edit per line, and no broken slices |
-| **Brief** | [`.claude/tasks/21-changelog-honesty.md`](../tasks/21-changelog-honesty.md) |
+| **Task** | 10 — The identification backlog |
+| **Brief** | [`.claude/tasks/done/10-identification-backlog.md`](../../tasks/09-port-gap.md) |
 | **Model** | **Opus** |
-| **Effort** | **M** (S under an hour, M a session, L more than one session) |
-| **Status** | **Ready, and queueable.** A follow-up round on Task 19's phase 3, found by reading its real output. |
+| **Effort** | **L** (S under an hour, M a session, L more than one session) |
+| **Status** | **Ready, and it must run alone** - phase 0 moves three directories (decision 115), which any other live branch would conflict with. Then the naming work. |
 
-**Why this model.** Two of the three fixes are mechanical. The middle one is not:
-deciding that an add and a remove of the same term are one *move* means the
-renderer has to hold a claim about what happened rather than what the text did,
-and getting it wrong prints a confident falsehood -- the current output already
-says a card bonus was removed when it is still in the formula. That is this
-project's first principle failing in the one place no test looks, because the
-sentence is grammatical either way.
+**Why this model.** Two different jobs and both want Opus. `scenes.mbs` is binary format reverse-engineering — a 12-byte directory entry where the resource table uses 8 — with a reader that correctly refuses to guess, and getting it wrong names 318 files incorrectly. The evidence work is worse: this project has twice produced wrong answers from size coincidence, and the standing rule that a minified name is not a name exists because a confident wrong label is more damaging than an admitted gap. A model that reaches for a plausible binding is precisely the failure mode.
 
-**Why this effort.** A session. A split, a pairing rule, and a fallback that
-shows a whole rule instead of a broken slice.
-
-**Queue it.** It touches `diff/logic.py` and the changelog renderer, which Task
-19 has just finished with; step 4 will wait if anything else is live.
+**Why this effort.** More than one session, and it does not end. `scenes.mbs` alone is a session of format work. After that it is rounds of ranked proposals with evidence, each needing the maintainer's review, with the count falling faster later as each confirmed binding improves the next proposal.
 
 Everything above is dispatch metadata and is not part of the prompt. Paste the
-block below verbatim.
+block below verbatim -- it is the Standardised Sub-Agent Prompt Template from
+`MASTER_STATE.md` with its fields filled and no step removed.
 
 ---
 
@@ -31,17 +28,17 @@ block below verbatim.
 You are a worker agent on IdleonWikiBot 4.0 at
 C:\Users\AJZul\Desktop\IdleonWork\IdleonWikiBot4.0
 
-TASK: 21 - One edit per line, and no broken slices
-BRIEF: .claude/tasks/21-changelog-honesty.md
+TASK: 10 — The identification backlog
+BRIEF: .claude/tasks/09-port-gap.md
 
 1. READ, then the source files your brief names.
    - .claude/standards/coding_style.md
    - .claude/standards/architecture_patterns.md
    - .claude/context/decisions/foundations.md
-   - .claude/context/decisions/logic.md
+   - .claude/context/decisions/identification.md
    - .claude/context/state/overview.md
+   - .claude/context/state/assets.md
    - .claude/context/state/logic.md
-   - .claude/context/decisions/app.md
    This list is complete for your task -- the decisions and state notes are split
    by subject and these are the parts that govern you. Read more only if
    something you hit points at it; decisions_log.md and current_state.md are the
@@ -87,7 +84,7 @@ BRIEF: .claude/tasks/21-changelog-honesty.md
    of you at once, and only one wins the race.
 
    Then branch. This command is safe to run again:
-       git switch -c task-21-<short-slug> 2>/dev/null || git switch task-21-<short-slug>
+       git switch -c task-10-<short-slug> 2>/dev/null || git switch task-10-<short-slug>
    **Never `git switch main` while you have uncommitted work.** Git carries
    your changes across, so you end up on `main` holding a task's worth of
    edits -- which is how two earlier tasks lost their branch. If you find
@@ -114,14 +111,14 @@ BRIEF: .claude/tasks/21-changelog-honesty.md
    - **Check `git branch --show-current` first.** If it says `main`, stop and
      run step 4's command -- you are about to commit a task to `main`.
    - `git status`: account for every file.
-   - Write changes/21-<short-slug>.md, in the same commit; format in
+   - Write changes/10-<short-slug>.md, in the same commit; format in
      changes/README.md. `bump: minor` for a new capability, `patch` for a fix or
      refactor. `format: true` only if the SHAPE of the exported data changed --
      measure that by exporting one capture with old code and new and comparing
      the keys, do not judge it (decision 96). Never edit RELEASES.md yourself.
    - One commit. Subject names the task; body says what changed and what you
      measured, not which files. `Co-Authored-By:` trailer naming your model.
-   - git switch main && git merge --no-ff task-21-<short-slug>
+   - git switch main && git merge --no-ff task-10-<short-slug>
      If main moved while you worked, merge it into your branch first and re-run
      step 6 before merging back.
    - python -m idleonwikibot release

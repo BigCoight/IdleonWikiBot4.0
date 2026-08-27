@@ -19,7 +19,7 @@
 | | |
 | --- | --- |
 | **Task** | 17 — The logic diff under-reports a new function's rules |
-| **Brief** | [`.claude/tasks/17-logic-diff-undercount.md`](../../tasks/11-expression-simplify.md) |
+| **Brief** | [`.claude/tasks/17-logic-diff-undercount.md`](../../tasks/done/11-expression-simplify.md) |
 | **Model** | Sonnet |
 | **Effort** | **S** (S under an hour, M a session, L more than one session) |
 | **Status** | **Ready.** Found against the first real patch since the diffs were built. Independent of everything else on the board. |
@@ -44,7 +44,7 @@ You are a worker agent on IdleonWikiBot 4.0 at
 C:\Users\AJZul\Desktop\IdleonWork\IdleonWikiBot4.0
 
 TASK: 17 — The logic diff under-reports a new function's rules
-BRIEF: .claude/tasks/11-expression-simplify.md
+BRIEF: .claude/tasks/done/11-expression-simplify.md
 
 1. READ, then the source files your brief names.
    - .claude/standards/coding_style.md

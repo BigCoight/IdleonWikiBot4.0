@@ -3,7 +3,7 @@
 | | |
 | --- | --- |
 | **Task** | 19 - Output a human can read |
-| **Brief** | [`.claude/tasks/19-readable-output.md`](../tasks/19-readable-output.md) |
+| **Brief** | [`.claude/tasks/done/19-readable-output.md`](../../tasks/done/19-readable-output.md) |
 | **Model** | **Opus** |
 | **Effort** | **L** (S under an hour, M a session, L more than one session) |
 | **Status** | **Ready.** Three phases; phase 1 is independent and small, 2 and 3 share a renderer. |
@@ -33,7 +33,7 @@ You are a worker agent on IdleonWikiBot 4.0 at
 C:\Users\AJZul\Desktop\IdleonWork\IdleonWikiBot4.0
 
 TASK: 19 - Output a human can read
-BRIEF: .claude/tasks/19-readable-output.md
+BRIEF: .claude/tasks/done/19-readable-output.md
 
 1. READ, then the source files your brief names.
    - .claude/standards/coding_style.md

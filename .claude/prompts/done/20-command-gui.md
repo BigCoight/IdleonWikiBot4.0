@@ -1,32 +1,34 @@
-# Dispatch prompt — Task 11
+# Dispatch prompt - Task 20
 
 | | |
 | --- | --- |
-| **Task** | 11 — Logic quality: expressions, input names, honest diffs |
-| **Brief** | [`.claude/tasks/11-expression-simplify.md`](../tasks/11-expression-simplify.md) |
+| **Task** | 20 - Run every command from the app |
+| **Brief** | [`.claude/tasks/done/20-command-gui.md`](../../tasks/done/20-command-gui.md) |
 | **Model** | **Opus** |
 | **Effort** | **L** (S under an hour, M a session, L more than one session) |
-| **Status** | **Ready. Absorbs Tasks 12 and 17** (decision 94). Decisions 60–64 settle the simplification forks; decision 22 governs the naming half. |
+| **Status** | **Ready.** One open question in the brief: whether the destructive commands appear at all. |
 
-**Why this model.** Sonnet was right for the simplification half alone. The task
-now carries Task 12 as well, which is inference rather than proof, and the whole
-risk of the merge is a worker that lets the second half's standards leak into the
-first -- applying a *good-looking* inferred name the way it applied a provable
-rewrite an hour earlier. Holding two different standards of evidence inside one
-task, and knowing which one is in force, is the judgement being paid for.
+**Why this model.** The build is ordinary web work; the judgement is not. This is
+the first change that lets the app *do* something rather than show something, and
+what it can do includes deleting from the one directory with no second copy. A
+worker that treats `archive forget` as the seventeenth form has understood the
+mechanism and missed the task. The other trap is quieter: the obvious
+implementation hand-writes 87 fields, which works on the day and drifts forever
+after -- recognising that the parser tree is the source of truth, and that
+argparse's private `_actions` is the honest price of not duplicating it, is the
+call worth paying for.
 
-**Why this effort.** More than a session: nine mechanical rewrites, then a
-renderer fix, then an open-ended proposal loop that ends when the maintainer stops
-confirming rather than when the code runs. **Land them in that order** -- the
-cheap certain work first, so a session that runs short still delivers.
+**Why this effort.** More than a session. A generated form layer over 17
+parsers, subprocess streaming through an HTTP handler with no new dependency, a
+run lock, a confirmation path, and a fourth view that leaves the other three
+alone.
 
-**On the simplification half specifically.** Every transform here is provable and the risky ones were removed by the maintainer's answers: general bracket stripping is out (decision 60), `engine-cast` is out (61), inline conditionals are out (62). What remains is nine mechanical rewrites onto a pass that already exists, with a verification method Task 06 has already proved out. The three genuine traps — prefix-matching an augmented assignment, non-commuting `-` and `/`, and `.indexOf(y) == 0` meaning different things for strings and arrays — are each named in the brief with the negative test that catches them. That is a task Sonnet holds well; Opus would be paying for judgement the answers already removed.
-
-**Why this effort.** A session. Nine transform families over roughly 1,200 sites, but they are small and independent, and `logic/simplify.py` is already the right home. The golden-corpus review is the slow part, and Task 06 left the baseline in place.
+**It can run beside Task 19.** Task 19 lives in `tools/questions.py`, `diff/`
+and `models/`; this lives in `app/` and `cli/`. Confirm with `git status` before
+starting rather than trusting this line.
 
 Everything above is dispatch metadata and is not part of the prompt. Paste the
-block below verbatim -- it is the Standardised Sub-Agent Prompt Template from
-`MASTER_STATE.md` with its fields filled and no step removed.
+block below verbatim.
 
 ---
 
@@ -34,8 +36,8 @@ block below verbatim -- it is the Standardised Sub-Agent Prompt Template from
 You are a worker agent on IdleonWikiBot 4.0 at
 C:\Users\AJZul\Desktop\IdleonWork\IdleonWikiBot4.0
 
-TASK: 11 — Logic quality: expressions, input names, honest diffs
-BRIEF: .claude/tasks/11-expression-simplify.md
+TASK: 20 - Run every command from the app
+BRIEF: .claude/tasks/done/20-command-gui.md
 
 1. READ, then the source files your brief names.
    - .claude/standards/coding_style.md
@@ -43,7 +45,8 @@ BRIEF: .claude/tasks/11-expression-simplify.md
    - .claude/context/decisions/foundations.md
    - .claude/context/decisions/logic.md
    - .claude/context/state/overview.md
-   - .claude/context/state/logic.md
+   - .claude/context/state/structural.md
+   - .claude/context/decisions/app.md
    This list is complete for your task -- the decisions and state notes are split
    by subject and these are the parts that govern you. Read more only if
    something you hit points at it; decisions_log.md and current_state.md are the
@@ -89,7 +92,7 @@ BRIEF: .claude/tasks/11-expression-simplify.md
    of you at once, and only one wins the race.
 
    Then branch. This command is safe to run again:
-       git switch -c task-11-<short-slug> 2>/dev/null || git switch task-11-<short-slug>
+       git switch -c task-20-<short-slug> 2>/dev/null || git switch task-20-<short-slug>
    **Never `git switch main` while you have uncommitted work.** Git carries
    your changes across, so you end up on `main` holding a task's worth of
    edits -- which is how two earlier tasks lost their branch. If you find
@@ -116,14 +119,14 @@ BRIEF: .claude/tasks/11-expression-simplify.md
    - **Check `git branch --show-current` first.** If it says `main`, stop and
      run step 4's command -- you are about to commit a task to `main`.
    - `git status`: account for every file.
-   - Write changes/11-<short-slug>.md, in the same commit; format in
+   - Write changes/20-<short-slug>.md, in the same commit; format in
      changes/README.md. `bump: minor` for a new capability, `patch` for a fix or
      refactor. `format: true` only if the SHAPE of the exported data changed --
      measure that by exporting one capture with old code and new and comparing
      the keys, do not judge it (decision 96). Never edit RELEASES.md yourself.
    - One commit. Subject names the task; body says what changed and what you
      measured, not which files. `Co-Authored-By:` trailer naming your model.
-   - git switch main && git merge --no-ff task-11-<short-slug>
+   - git switch main && git merge --no-ff task-20-<short-slug>
      If main moved while you worked, merge it into your branch first and re-run
      step 6 before merging back.
    - python -m idleonwikibot release
