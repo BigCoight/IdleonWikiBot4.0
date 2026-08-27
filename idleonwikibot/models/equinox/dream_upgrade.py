@@ -16,3 +16,5 @@ class DreamUpgrade(Model):
 
     class Meta:
         width = 4
+        # Keyed by the upgrade's number, and the game gives it a name.
+        title = "name"

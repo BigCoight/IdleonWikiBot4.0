@@ -754,3 +754,63 @@ Decision numbers are global across this directory.
      `PostOfficeUpgrade` is one slot of a group repeating three times along its
      row. Neither is a column of a section, so both are counted in the internal
      notes rather than given an address that would have to be invented.
+
+161. **`MovingFrame` is a count of idle frames, the same kind of number as
+     `DeathFrame`, and the game's own code says so.** Task 22, 2026-08-27,
+     reversing the first half of decision 142.
+
+     Decision 142 read `movingFrame` as the *last* frame of the idle and called
+     the asymmetry the game's own. It is not. The idle is
+     `frames[:movingFrame]` and the walk starts *at* `movingFrame`, so the two
+     markers are the same kind of number and no frame belongs to nothing.
+
+     **Sourced in the bundle rather than fitted to a frame count**, because this
+     boundary has now been moved twice and two counts agreeing is not proof.
+     `ActorEvents_1`::
+
+         0 == getXVelocity()
+           ? (getCurrentFrame() > _MovingFrame - 1 && 0 != _MovingFrame
+                ? setCurrentFrame(0) : ...)
+           : (getCurrentFrame() < _MovingFrame
+                || getCurrentFrame() > _DeathFrame - 2) && setCurrentFrame(_MovingFrame)
+
+     Standing still it wraps to 0 once the frame reaches `_MovingFrame`; moving,
+     it jumps to `_MovingFrame` whenever the frame is below it. The
+     `0 != _MovingFrame` guard says outright that a monster whose marker is 0
+     has no idle loop.
+
+     Corroborated twice more. The resource table's per-frame durations: `ratB`
+     holds 85ms across frames 9 to 17 where its markers are 9 and 18, and over
+     the corpus a duration run starts at `movingFrame` **6 times and at
+     `movingFrame + 1` never** -- the same score in the same direction as the
+     `deathFrame` nobody disputes. And by eye: the last frame of Rat's old idle
+     is visibly the crouched running pose.
+
+     **What the reference tool got right and wrong.** `IdleonSprite` slices
+     `[:movingFrame]` and `[movingFrame + 1:deathFrame]`, so the frame at
+     `movingFrame` goes nowhere. Its idle is right and its walk is one frame
+     short, and it cannot be both -- which is why matching its counts would
+     have installed the next off-by-one. Measured after the fix: of 239
+     comparable animations the idle now agrees **109 of 109**, and the walk is
+     one longer on 113 -- exactly the frame the reference drops.
+
+     **Two comparisons do not resolve and should not.** `Bunny`: the reference
+     reads `Pet6`'s markers for `sprite-2-124` where our sprite-name route
+     reads `CritterCard7`'s -- two monster rows, one sheet. `Cool Bird`:
+     identical markers and totals on both sides, but the reference splits
+     7/9/17 where its own rule gives 8/8/17.
+
+162. **A monster that never stands still gets no `Idle` file.** Task 22,
+     2026-08-27, the maintainer choosing this over writing the walk under the
+     idle's name.
+
+     43 of the 219 sheets have `movingFrame == 0`, so `frames[:0]` is empty.
+     The reference tool writes their walk out as `<name> Idle.gif` and the
+     module docstring still described doing the same; decision 142 had already
+     called that papering over, and it stands. The walk is a walk.
+
+     The cost is stated rather than hidden: 40 `Idle` files stop being written,
+     33 `Walking` files appear in their place, 617 animations become **610**,
+     and the game does loop that same stretch while the monster is standing
+     still. A file under a name that is not what it holds is worse than a file
+     that is not there.

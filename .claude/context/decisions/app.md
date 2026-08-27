@@ -192,3 +192,88 @@ in this directory, so they never collide and never need renumbering.
      and there is no second code path into the pipeline for it to drift down.
      `PYTHONUNBUFFERED` goes in the child's environment rather than `-u` in its
      argv, so what is shown stays what a person would type.
+
+165. **A row a patch added shows what it is, and its empty slots are left out.**
+     Task 22, 2026-08-27. Decision 147 said a row that says it changed must say
+     what changed; this is the half of that sentence a row that says it
+     *arrived* was still missing.
+
+     Measured on 1.19 -> 1.20: **387 rows read `**new**` with empty *Was* and
+     *Is now* columns** -- 319 of them assets, and a whole new card whose
+     monster, effect, category and order the repository was holding all along.
+     "Something appeared" is the one thing the reader could already see from the
+     count.
+
+     A new row now shows its fields, the same ones and in the same order a
+     changed row would. **Fields it has no value for are left out**, chosen by
+     the maintainer over showing every field: `AssetRepo` brings 319 new rows of
+     eleven fields to one page, and a new row's nulls are the noise that made
+     showing anything at all look unaffordable. Fields the model hides are
+     counted the way they already were.
+
+     This is why `RepoDiff` carries the row bodies rather than only the field
+     list. Naming a row wanted them too, so the two arrived together.
+
+166. **A field whose value is a container is diffed inside the value.** Task 22,
+     2026-08-27.
+
+     A value was flattened to one string and cut at 70 characters, so a list
+     that changed past element ten printed **the same prefix in both columns**
+     and the reader learned nothing. Measured: on 1.20 -> 1.20a that is **312
+     rows of `SpecificItemRepo`**, every one of them `cardData` whose
+     `displayName` gained the word "Card"; on 1.19 -> 1.20 it is
+     `RandoListRepo.dcredits_to_rank`, 76 elements becoming 87.
+
+     So a list says which index moved and shows that element, a nested object
+     names the field path inside it, and a long string is windowed around the
+     first difference rather than cut from the start -- the beginning of a
+     forty-element list is exactly the part that did not change.
+
+     **A list is matched, not indexed position for position.** "The game inserts
+     rows mid-array" is this project's oldest comparison lesson and it holds one
+     level down: a value inserted at the front would otherwise report every
+     element after it as changed. Every list change in the archive today is
+     either a one or two element edit or a bulk append, and the matcher agrees
+     with position on all four -- it is there for the fifth.
+
+     Above four changed elements the rest become a count, which is the line
+     between an edit worth listing and an append worth counting. That count is a
+     `note` on the field line rather than a value pushed through the two
+     columns, because `7 more elements changed:  -> ` is what the other way
+     printed.
+
+167. **Which field names a row is the model's to declare, and only where it is
+     not `display_name`.** Task 22, 2026-08-27, from the maintainer: *"the
+     changelog should show the display name, not the internal number, especially
+     in TalentRepo."*
+
+     `TalentRepo` printed `**225**` as a heading over a row that said
+     `Castle Convene` directly underneath it. Measured on 1.20a: **30
+     repositories are keyed by a bare number and 8 of them ship a name** --
+     `TalentRepo` (680 rows), `ResearchGridBonusRepo` (240),
+     `SteamAchievementRepo` (130, and already working because it calls the field
+     `displayName`), and five smaller.
+
+     **Derived by default, declared by exception**, the same shape as
+     `Meta.labels`: `display_name` is where a shipped name is stored (decision
+     119), so seventy-one repositories needed nothing and seven gained
+     `Meta.title = "name"`.
+
+     **It is declared rather than derived because `name` is not reliably a
+     name.** Measured: reading any field called `name` would put a title on
+     14,995 more rows, 13,059 of them `AssetRepo` rows headed by a file stem --
+     and on 5,252 of those the stem *disagrees* with the row's own
+     `display_name`. That is decision 22's failure with a plausible answer in
+     front of it.
+
+     The number stays beside the name -- `Castle Convene  (225)` -- because the
+     game's own logic refers to it, and a rule reading `Talent(1, 225)` has to
+     stay findable from the changelog. **The other 22 numeric-keyed
+     repositories are left alone**: they have no name to show, and that is a
+     naming gap for Task 09's loop rather than a rendering one.
+
+     A consequence worth naming: the title derivation moved out of `diff/data.py`
+     into `diff/changelog.py`, because a model declaration is not something the
+     model-free comparison layer can see. `RowStyle` carries the field and
+     applies decision 22's guard -- a name that is the key spelled back is not
+     a name.

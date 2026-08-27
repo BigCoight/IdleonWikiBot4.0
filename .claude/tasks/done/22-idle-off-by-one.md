@@ -1,5 +1,9 @@
 # Task 22 — Three fixes: the idle frame, and two changelogs that hide the change
 
+**Done 2026-08-27.** Decisions 161-167. What was built and measured is in
+`context/state/assets.md` and `context/state/logic.md`; the answers the
+maintainer gave are recorded below against the questions they settle.
+
 **Absorbs Task 23** (decision 94), and carries a third part added 2026-08-27.
 Part A is a sprite off-by-one and is unrelated to the rest; parts B and C are both
 the changelog failing to carry the change it announces. Merged for read-in
@@ -242,3 +246,44 @@ not fall back to a neighbouring field that merely looks like a name (decision 22
 `sprites/animate.py`'s module docstring for the frame model; decision 52 for why
 the stored rule text must not be reformatted; `diff/whole.py` for what Task 21
 built.
+
+
+---
+
+# What the maintainer settled, 2026-08-27
+
+**Part A, `MovingFrame == 0` (43 sheets).** Walking only, no `Idle` file --
+decision 162. The reference tool writes the walk under the idle's name and the
+module docstring still described doing the same; decision 142 had already called
+that papering over and it stands. 617 animations become 610.
+
+**Part A, how it was proved.** Not by frame counts. The game's own
+`ActorEvents_1` was read out of the archived bundle and it settles both markers
+outright; the resource table's per-frame durations corroborate independently;
+the GIFs were opened. See decision 161 -- the brief was right that "a change
+tuned until two numbers match is how the next off-by-one arrives", and the
+reference tool turns out to be internally inconsistent, so its counts could
+never have been the test.
+
+**Part B, the threshold.** There is none. The rule is *one read of the game's
+data or the player's save per line*, fixed by three worked cases the maintainer
+gave rather than by a character count -- decision 163. A length gate was
+offered with corpus percentiles and rejected.
+
+**Part B, the slicer.** Measured first as the brief asked: 1 of the 10 rules
+shown whole is the repeated-ternary shape, so the wrapping is the whole fix and
+the slicer is unchanged -- decision 164.
+
+**Part C1, a new row's fields.** Only the fields it has a value for --
+decision 165. Showing every field puts 319 rows of eleven fields on
+`AssetRepo`'s page.
+
+**Part C3, how a row learns its name.** `Meta.title` on the model, applying
+wherever it is declared and not only to numeric keys -- decision 167. Deriving
+it from any field called `name` was measured and would head 13,059 `AssetRepo`
+rows with a file stem.
+
+**Not done, deliberately.** `DeathFrame` is untouched. The two comparisons the
+brief flagged as unexplained (`Bunny`, `Cool Bird`) were named and do not
+resolve; neither is this boundary. The 22 numeric-keyed repositories with no
+name to show are left alone -- that is Task 09's loop, not a rendering gap.

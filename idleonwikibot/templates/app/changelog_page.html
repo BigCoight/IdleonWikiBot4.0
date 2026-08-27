@@ -18,9 +18,13 @@
   {% for field in row.fields %}
   <tr>
     <td></td>
+    {% if field.note %}
+    <td class="dim" colspan="3">{{ field.label }}</td>
+    {% else %}
     <td class="dim">{{ field.label }}</td>
     <td class="mono">{{ field.before }}</td>
     <td class="mono">{{ field.after }}</td>
+    {% endif %}
   </tr>
   {% endfor %}
   {% if row.hidden %}

@@ -276,3 +276,68 @@ The acceptance rule reads:
 Note it names **both** references in the added fragment. The brief's worked
 example named only the companion, which would have dropped the card bonus the
 same fragment carries.
+
+## Task 22, measured 2026-08-27
+
+### A rule shown whole, wrapped one read of the game per line
+
+The corpus, on 1.20a's 1,070 rules and 4,404 lines: median line 53 characters,
+90th percentile 197, longest 4,025. **1,989 top-level factors across 549 lines**,
+median factor 48 characters and mean 80.
+
+Decision 163's rule -- a line carries one read of the game's data or the
+player's save -- splits **395 of the 4,404 lines**. Joining a wrapped line's
+pieces back with one space rebuilds it word for word, asserted over every rule
+rather than over an example, and `_rules.json` is byte-identical before and
+after.
+
+The ten rules `1.19 -> 1.20` shows whole, longest line and marked lines:
+
+| Rule | before | after |
+| --- | --- | --- |
+| `ArbitraryCode.KillPerKill` | 1,828 chars, 2 marked | **437 chars, 2 marked** |
+| `Spelunk.POW_multi` | 1,417, 2 | **123, 3** |
+| `Summoning.RooCatchFishQTY` | 633, 2 | **194, 1** |
+| `Spelunk.SpelunkingEfficiency` | 468, 2 | **197, 3** |
+| `DamageDealed.Max` | 3,539, 17 | 842, 17 |
+| `Spelunk.ShopUpgBonus` | 135, 53 | 135, **62** |
+| `ResearchStuff.ResearchEXPmulti` | 1,433, 2 | unchanged |
+| `Spelunk.AmberGain` | 1,629, 10 | 1,507, 11 |
+
+The three that barely move are nested additive chains inside one bracket, which
+never return to depth zero. Recursing into the bracket to reach them was
+measured and **made `KillPerKill` worse** -- 2 marked lines became 5 -- so it was
+dropped rather than carried.
+
+**Only 1 of those 10 is the repeated-ternary shape** that made `KillPerKill` fall
+back at all, so the slicer was not taught about repeated subexpressions
+(decision 164).
+
+### The changelog carries its changes now
+
+Measured on the two pairs the archive can compare:
+
+| | 1.19 -> 1.20 | 1.20 -> 1.20a |
+| --- | ---: | ---: |
+| rows that said `**new**` and nothing else | **387** | -- |
+| changed fields whose two columns printed the same prefix | 1 | **312** |
+
+The 387 are 319 assets plus a new card the repository could already name. The
+312 are `SpecificItemRepo.cardData`, a nested object flattened to one string and
+cut at 70 characters; they now read
+`cardData -> Display name | Green Mushroom | Green Mushroom Card`. The one on
+the other pair is `RandoListRepo.dcredits_to_rank`, 76 elements to 87, which
+now names the four that appeared and counts the other seven.
+
+**30 repositories are keyed by a bare number and 8 ship a name**;
+`SteamAchievementRepo` already worked because it calls the field `displayName`,
+and seven models gained `Meta.title = "name"`. Reading any field called `name`
+instead would have titled 14,995 more rows, **13,059 of them `AssetRepo` rows
+headed by a file stem**, disagreeing with their own `display_name` on 5,252.
+
+### The export is untouched
+
+`export --version 1.20a`: 150 repositories, 42,071 rows, 41,260 keyed, 32
+problems -- and `repo/` and `ts/` are **byte-identical** to the same capture
+exported with the pre-task code. Nothing this task did changes the shape of the
+exported data, so the release is `format: false`.

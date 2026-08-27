@@ -163,26 +163,28 @@ class TestTheOverrideFile:
 
 
 class TestSplittingTheStrip:
-    """The two markers are not the same kind of number, and that is the bug.
+    """Both markers count the frames before them, and no frame is left over.
 
-    `movingFrame` is the **last** frame of the idle; `deathFrame` is the
-    **first** frame of the death. Reading both as starts gave the walk a frame
-    belonging to the idle on every sheet.
+    The game's own actor code wraps the idle to 0 once the frame reaches
+    `_MovingFrame` and jumps to `_MovingFrame` whenever a moving actor is below
+    it, so the idle is `[:movingFrame]` and the walk starts *at* it. Reading
+    `movingFrame` as the idle's last frame put a walking frame at the end of
+    every idle loop.
     """
 
     def test_the_games_markers_divide_the_strip(self) -> None:
         frames = [Image.new("RGBA", (4, 4)) for _ in range(16)]
         parts = animate.split(frames, moving_frame=4, death_frame=12)
-        assert [len(part) for part in parts.values()] == [5, 7, 4]
+        assert [len(part) for part in parts.values()] == [4, 8, 4]
         assert set(parts) == {animate.IDLE, animate.WALKING, animate.DEATH}
 
-    def test_the_moving_frame_belongs_to_the_idle(self) -> None:
-        # The frame at `movingFrame` is the last of the idle, not the first of
-        # the walk. Off by one here is off by one on every monster.
+    def test_the_moving_frame_is_the_first_of_the_walk(self) -> None:
+        # The frame at `movingFrame` starts the walk. Off by one here is off by
+        # one on every monster, and it has been wrong in both directions.
         frames = [Image.new("RGBA", (1, 1), (index, 0, 0, 255)) for index in range(10)]
         parts = animate.split(frames, moving_frame=3, death_frame=7)
-        assert parts[animate.IDLE][-1] is frames[3]
-        assert parts[animate.WALKING][0] is frames[4]
+        assert parts[animate.IDLE][-1] is frames[2]
+        assert parts[animate.WALKING][0] is frames[3]
 
     def test_the_death_frame_is_the_first_of_the_death(self) -> None:
         frames = [Image.new("RGBA", (1, 1), (index, 0, 0, 255)) for index in range(10)]
@@ -190,13 +192,22 @@ class TestSplittingTheStrip:
         assert parts[animate.WALKING][-1] is frames[6]
         assert parts[animate.DEATH][0] is frames[7]
 
-    def test_a_monster_whose_idle_is_one_frame_still_has_a_walk(self) -> None:
-        # `movingFrame` is 0 for 89 monsters. Read as a start that left the idle
-        # empty, and the walk was then written out under the idle's name.
+    def test_no_frame_belongs_to_none_of_the_three(self) -> None:
+        # The tool this replaces sliced `[:movingFrame]` and
+        # `[movingFrame + 1:deathFrame]`, so the frame at `movingFrame` went
+        # nowhere. Two readings of one marker cannot both be right.
+        frames = [Image.new("RGBA", (1, 1), (index, 0, 0, 255)) for index in range(10)]
+        parts = animate.split(frames, moving_frame=3, death_frame=7)
+        assert sum(len(part) for part in parts.values()) == len(frames)
+
+    def test_a_monster_that_never_stands_still_has_no_idle(self) -> None:
+        # `movingFrame` is 0 for 43 of the sheets, and the game's own guard
+        # (`0 != _MovingFrame`) never runs the idle loop for them. An empty
+        # stretch is absent, so no one-frame `Idle` GIF is written.
         frames = [Image.new("RGBA", (4, 4)) for _ in range(12)]
         parts = animate.split(frames, moving_frame=0, death_frame=8)
-        assert len(parts[animate.IDLE]) == 1
-        assert len(parts[animate.WALKING]) == 7
+        assert animate.IDLE not in parts
+        assert len(parts[animate.WALKING]) == 8
         assert len(parts[animate.DEATH]) == 4
 
     def test_a_marker_past_the_end_clamps_rather_than_raising(self) -> None:
@@ -205,8 +216,8 @@ class TestSplittingTheStrip:
         # animation; raising would lose the monster.
         frames = [Image.new("RGBA", (4, 4)) for _ in range(6)]
         parts = animate.split(frames, moving_frame=2, death_frame=99)
-        assert len(parts[animate.IDLE]) == 3
-        assert len(parts[animate.WALKING]) == 3
+        assert len(parts[animate.IDLE]) == 2
+        assert len(parts[animate.WALKING]) == 4
         assert animate.DEATH not in parts
 
 

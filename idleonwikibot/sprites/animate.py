@@ -1,18 +1,23 @@
 """Cutting one sheet into the three animations a monster actually has.
 
 The game lays every monster's frames out in one strip, in one order, and says
-where the parts of it begin:
+how many frames each of the first two parts has:
 
-===============  ===========================================================
-frames 0 ..      ``MovingFrame``      the monster standing still
-``MovingFrame``  .. ``DeathFrame``    the monster walking
-``DeathFrame``   ..                   the monster dying
-===============  ===========================================================
+=====================================  =====================================
+frames 0 .. ``MovingFrame``            the monster standing still
+``MovingFrame`` .. ``DeathFrame``      the monster walking
+``DeathFrame`` ..                      the monster dying
+=====================================  =====================================
 
-``MovingFrame`` is 0 for a monster that does not stand still -- 4 of 5 in the
-data -- and then there is no idle animation and the walk is the whole first
-stretch. That is why the walk is written as ``Idle`` in that case rather than
-being written twice under two names or, worse, left out.
+**Both markers are counts of the frames before them**, so each stretch begins
+where the last one ended and no frame belongs to nothing. See :func:`split` for
+the game's own code, which is what settles it.
+
+``MovingFrame`` is 0 for a monster that does not stand still -- 43 of the 219
+sheets on 1.20a -- and then there is no idle animation and the walk is the whole
+first stretch. Such a monster gets no ``Idle`` file. Writing the walk out under
+the idle's name was what this did before, and it left those monsters with no
+walking animation and an idle that was a walk.
 
 **Every frame is cropped to one box, not to its own.** A per-frame crop makes
 the monster jump around inside the GIF, because the tight bounding box moves
@@ -21,10 +26,9 @@ so the walk cycle can use a wider box than the idle without either of them
 wobbling. Height is shared and width is trimmed to the union as well, which is
 what stops a wide death animation padding out a narrow idle.
 
-The death animation fades out at the end. That is done by scaling the alpha
-channel, not by compositing the six mask images the tool this replaces carried
-around: a linear fade needs no files, and files that have to travel with the
-code are files that go missing.
+The death animation fades out at the end, by an ordered dither that takes
+pixels away -- see :func:`_fade`. Scaling the alpha channel is what this did
+first and it faded nothing, because a GIF has one bit of transparency.
 """
 
 from __future__ import annotations
@@ -86,14 +90,35 @@ def split(
 ) -> dict[str, list[Image.Image]]:
     """The three stretches the game's own two markers divide the strip into.
 
-    **The two markers are not the same kind of number.** ``movingFrame`` is the
-    *last* frame of the idle animation, so walking starts at the one after it;
-    ``deathFrame`` is the *first* frame of the death. Taking both as starts gave
-    walking a frame that belongs to idle -- on 1.20a that is every one of the
-    219 sheets, and for the 89 monsters whose ``movingFrame`` is 0 it left idle
-    with no frames at all, which the code then papered over by labelling the
-    walk as the idle. The asymmetry is the game's, and it is what the tool that
-    cut these before this landed did.
+    **Both markers are the same kind of number: a count of the frames before
+    them.** The idle is ``frames[:movingFrame]`` and the walk starts *at*
+    ``movingFrame``, not one past it. This module read ``movingFrame`` as the
+    last frame of the idle for a while, which put the first walking frame at the
+    end of every idle loop -- a running monster spliced onto a standing one, on
+    all 219 sheets.
+
+    The game's own actor code is what settles it, and it is worth quoting
+    because two frame counts agreeing is not proof and this boundary has now
+    been moved twice::
+
+        0 == getXVelocity()
+          ? (getCurrentFrame() > _MovingFrame - 1 && 0 != _MovingFrame
+               ? setCurrentFrame(0) : ...)
+          : (getCurrentFrame() < _MovingFrame
+               || getCurrentFrame() > _DeathFrame - 2) && setCurrentFrame(_MovingFrame)
+
+    Standing still it wraps to 0 once the frame reaches ``_MovingFrame``, so the
+    idle is ``0 .. _MovingFrame - 1``. Moving, it jumps to ``_MovingFrame``
+    whenever the frame is below it, so the walk begins there. The
+    ``0 != _MovingFrame`` guard says outright that a monster whose
+    ``_MovingFrame`` is 0 has no idle loop at all.
+
+    The resource table corroborates it independently: it gives a duration per
+    frame, and ``ratB`` holds 85ms across frames 9 to 17 where its
+    ``movingFrame`` is 9 and its ``deathFrame`` 18. Over the corpus a duration
+    run starts at ``movingFrame`` six times and at ``movingFrame + 1`` never --
+    the same score, in the same direction, as the ``deathFrame`` nobody
+    disputes.
 
     A marker past the end of the strip is clamped rather than raising: the
     resource table and ``MonsterDefinitions`` are two different files and a
@@ -106,7 +131,7 @@ def split(
         one-frame GIF of nothing.
     """
     total = len(frames)
-    walking = max(0, min(moving_frame + 1, total))
+    walking = max(0, min(moving_frame, total))
     dying = max(walking, min(death_frame, total))
     parts = {
         IDLE: frames[:walking],
