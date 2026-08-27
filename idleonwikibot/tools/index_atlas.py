@@ -19,6 +19,7 @@ from __future__ import annotations
 import argparse
 import json
 import re
+import tomllib
 from collections import defaultdict
 from dataclasses import dataclass, field
 from pathlib import Path
@@ -125,18 +126,49 @@ def build(source: bytes, sections: set[str]) -> dict[tuple[str, int], Entry]:
     return entries
 
 
+def named_constants(fork: Path) -> dict[str, int]:
+    """Every ``NAME = <whole number>`` in the fork, by name.
+
+    A repository does not always write its index as a digit. The hole
+    repositories index through an enum -- ``data[HoleOrder.BellBonusTypes.value]``
+    -- and the sushi ones through a class attribute --
+    ``data[cls.RESEARCH_NAMES_ROW]``. Matching digits alone finds neither, which
+    left **8 `HolesInfo` entries and several others out of the question list
+    entirely**: the repositories that read them were reported as needing no
+    answer, when between them they are what blocks 24 ports.
+
+    One flat map by name is enough. A name defined twice with different values
+    would be ambiguous, so those are dropped rather than guessed at.
+    """
+    found: dict[str, int] = {}
+    clashed: set[str] = set()
+    for path in fork.rglob("*.py"):
+        text = path.read_text(encoding="utf-8", errors="replace")
+        for name, value in re.findall(r"^\s*([A-Za-z_]\w*)\s*=\s*(\d+)\s*(?:#.*)?$", text, re.M):
+            if name in found and found[name] != int(value):
+                clashed.add(name)
+            found[name] = int(value)
+    for name in clashed:
+        del found[name]
+    return found
+
+
 def used_indexes(fork: Path, ragged: set[str]) -> dict[str, set[int]]:
     """Which entries of a ragged section the 3.0 repositories index into.
 
     Only subscripts of the section array itself count. A repository reading a
     uniform section subscripts *rows* -- ``line[0]`` is a column, not an entry --
     so those are ignored, and only sections known to be ragged are considered.
+
+    An index written as a name rather than a digit is resolved through
+    :func:`named_constants`; see there for what that was hiding.
     """
     from idleonwikibot.tools import port as porter
     from idleonwikibot.tools.port import section_map
 
     porter.FORK = fork
     sections = section_map()
+    constants = named_constants(fork)
     wanted: dict[str, set[int]] = defaultdict(set)
 
     for path in (fork / "repositories").rglob("*Repo.py"):
@@ -157,6 +189,16 @@ def used_indexes(fork: Path, ragged: set[str]) -> dict[str, set[int]]:
         for holder in holders:
             for index in re.findall(rf"\b{holder}\[(\d+)\]", body):
                 wanted[name].add(int(index))
+            # An index written as a name, not a digit:
+            # `data[HoleOrder.BellBonusTypes.value]` in the hole repositories
+            # and `data[cls.RESEARCH_NAMES_ROW]` in the sushi ones.
+            for token in re.findall(
+                rf"\b{holder}\[\s*(?:cls\.)?([A-Za-z_][\w.]*)\s*\]",
+                body,
+            ):
+                resolved = constants.get(token.removesuffix(".value").rsplit(".", 1)[-1])
+                if resolved is not None:
+                    wanted[name].add(resolved)
     return wanted
 
 
@@ -178,8 +220,23 @@ def ragged_sections(version: str, sections: set[str]) -> set[str]:
 
 
 def write_overrides(entries: dict[tuple[str, int], Entry], path: Path) -> int:
-    """Record every index that could be named."""
-    named = {k: e for k, e in entries.items() if e.name}
+    """Record every index that could be named, keeping the hand-worked ones.
+
+    The file invites editing, so it must survive a regeneration: an entry it
+    holds that this run cannot name is kept exactly as written, and one it holds
+    that this run *can* name is still kept, because a person who wrote a name
+    down knew more than a rule reference does.
+
+    Before this, a run replaced the file outright. Five hand-worked entries were
+    lost that way the first time it was run after they were added, silently,
+    which makes "edit freely" a trap rather than an invitation.
+    """
+    written = {
+        key: (str(e.name), e.confidence, "")
+        for key, e in entries.items()
+        if e.name
+    }
+    written.update(_existing(path))
     lines = [
         "# What each entry of a ragged section holds.",
         "#",
@@ -189,19 +246,48 @@ def write_overrides(entries: dict[tuple[str, int], Entry], path: Path) -> int:
         "#",
         "#   python -m idleonwikibot.tools.index_atlas --source <3.0 tree> --version <n>",
         "#",
-        "# Edit freely -- a name you work out by hand is better than one inferred,",
-        "# and the generator will not overwrite this file without being asked.",
+        "# Edit freely -- a name you work out by hand is better than one inferred.",
+        "# A regeneration keeps every entry already here, including ones it could",
+        "# have named itself, and adds the ones it found that were missing.",
+        "#",
+        "# `evidence = \"content\"` means the entry names itself: a list of 15 place",
+        "# names beside a list of 15 depths, read by a repository about tunnels, is",
+        "# not a guess in the way a size coincidence is. Weaker than \"rule\" and",
+        "# stronger than nothing, and always written with a `note` saying what the",
+        "# contents are.",
         "",
     ]
-    for (section, index), entry in sorted(named.items()):
+    for (section, index), (name, evidence, note) in sorted(written.items()):
         lines.append("[[entry]]")
         lines.append(f'section = "{section}"')
         lines.append(f"index = {index}")
-        lines.append(f'name = "{entry.name}"')
-        lines.append(f'evidence = "{entry.confidence}"')
+        lines.append(f"name = {json.dumps(name)}")
+        lines.append(f"evidence = {json.dumps(evidence)}")
+        if note:
+            lines.append(f"note = {json.dumps(note)}")
         lines.append("")
     path.write_text("\n".join(lines), encoding="utf-8")
-    return len(named)
+    return len(written)
+
+
+def _existing(path: Path) -> dict[tuple[str, int], tuple[str, str, str]]:
+    """What the override already says, so a regeneration does not lose it.
+
+    Returns:
+        ``(section, index)`` to ``(name, evidence, note)``, exactly as written.
+    """
+    if not path.is_file():
+        return {}
+    with path.open("rb") as handle:
+        data = tomllib.load(handle)
+    return {
+        (str(one["section"]), int(one["index"])): (
+            str(one["name"]),
+            str(one.get("evidence", "")),
+            str(one.get("note", "")),
+        )
+        for one in data.get("entry", [])
+    }
 
 
 def write_unknowns(
