@@ -2,15 +2,18 @@
 
 from __future__ import annotations
 
-from dataclasses import dataclass, field
+from dataclasses import dataclass, field, fields
 from pathlib import Path
 
 from idleonwikibot.extract.locate import parse
 from idleonwikibot.extract.source import load_bundle
 from idleonwikibot.logic.annotate import Annotator
 from idleonwikibot.logic.dispatch import Branch, logic_functions
+from idleonwikibot.logic.engine_names import engine_classes
+from idleonwikibot.logic.inputs import names_for
 from idleonwikibot.logic.rewrite import Rewriter
-from idleonwikibot.logic.simplify import simplify
+from idleonwikibot.logic.simplify import simplify_counted
+from idleonwikibot.logic.spans import Spans
 from idleonwikibot.repos.overrides import load
 from idleonwikibot.repos.version import Version
 
@@ -116,11 +119,29 @@ class Decipherer:
         self.tree = parse(self.source)
         self.functions = logic_functions(self.tree, self.source)
         self.rewriter = Rewriter(
-            self.source, rename=RENAME, names=readable_names()
+            self.source,
+            rename=RENAME,
+            names=readable_names(),
+            engine=engine_classes(self.tree, self.source),
         )
         self.annotator = Annotator(
             Version(version, sections_root), rename=RENAME, with_proposals=with_proposals
         )
+        self.with_proposals = with_proposals
+        #: How many input names this run has printed, by verdict. The save-slot
+        #: counts live on the annotator, which is where those names are applied;
+        #: these are applied in the rewriter, so they are counted here.
+        self.confirmed_input_names = 0
+        self.proposed_input_names = 0
+        #: Rules with a recorded input name that was refused because the rule
+        #: assigns to that letter. Named rather than counted -- there should
+        #: never be many, and each one is an override entry to correct.
+        self.shadowed_inputs: list[str] = []
+        #: Indexed save reads this run turned into a span of slots, and the
+        #: three ways one can fail to be provable. Counted rather than left
+        #: silent: the refusals are the ceiling, and seven tenths of what looks
+        #: like a loop variable is the rule's own input.
+        self.spans = Spans()
 
     def names(self) -> list[tuple[str, int]]:
         """Every logic function and how many named branches it has."""
@@ -153,8 +174,23 @@ class Decipherer:
         for branch in self.keys(function):
             if branch.key.lower() != key.lower():
                 continue
-            rewritten = self.rewriter.rewrite(branch.body)
-            simplified = simplify(rewritten.text)
+            name = f"{branch.function}.{branch.key}"
+            inputs = names_for(
+                name, branch.params, branch.body, self.with_proposals
+            )
+            self.confirmed_input_names += inputs.confirmed
+            self.proposed_input_names += inputs.proposed
+            self.shadowed_inputs.extend(
+                f"{name} ({param})" for param in inputs.shadowed
+            )
+            rewritten = self.rewriter.rewrite(branch.body, inputs.shown)
+            simplified, spans = simplify_counted(rewritten.text)
+            for counter in fields(Spans):
+                setattr(
+                    self.spans,
+                    counter.name,
+                    getattr(self.spans, counter.name) + getattr(spans, counter.name),
+                )
             return Deciphered(
                 function=branch.function,
                 key=branch.key,
@@ -162,7 +198,7 @@ class Decipherer:
                 calls=sorted(rewritten.calls),
                 state=sorted(rewritten.state),
                 size=branch.size,
-                params=list(branch.params),
+                params=[inputs.shown.get(p, p) for p in branch.params],
             )
         available = ", ".join(b.key for b in self.keys(function)[:10])
         raise KeyError(f"{function} has no branch {key!r}. Some it does have: {available}")

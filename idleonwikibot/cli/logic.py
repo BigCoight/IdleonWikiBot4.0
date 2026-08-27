@@ -21,9 +21,11 @@ version is deciphered, and which bundle was read is printed either way.
 
 **``--with-proposals`` is opt-in and marks every name it shows.** Default
 output -- printed or ``--markdown`` -- is unchanged; asking for it shows
-save-slot names nobody has confirmed, each marked ``?`` rather than ``=``
+**two** kinds of name nobody has confirmed: a save slot, marked
+``save.Holes[11 ?Bell extra calculations]`` rather than ``=``, and a rule's
+own input, marked ``save.Ninja[floor(?ninja)]`` rather than left as ``t``
 (decision 22: a proposal that looked confirmed would be worse than the bare
-number it replaces). It can be combined with ``--markdown``, on the
+letter or number it replaces). It can be combined with ``--markdown``, on the
 maintainer's explicit call, 2026-08-27 -- so ``_write_markdown`` prints a
 loud warning whenever it does, because that writes into
 ``exported/<version>/logic/``, which ``archive capture`` reads verbatim: a
@@ -67,13 +69,14 @@ def add_parser(subcommands: argparse._SubParsersAction[argparse.ArgumentParser])
     logic.add_argument(
         "--with-proposals",
         action="store_true",
-        help="Also show save-slot names nobody has confirmed, each marked with "
-        "a `?` (e.g. `save.OptionsListAccount[369 ?Emperor kills]`) so it cannot "
-        "be mistaken for a confirmed name. Off by default: default output is "
-        "unchanged. Combining this with --markdown writes marked proposals into "
-        "the exported pages and _rules.json -- regenerate without this flag "
-        "before `archive capture`, or a proposal is baked into a capture that "
-        "can never be regenerated.",
+        help="Also show save-slot names and rule-input names nobody has "
+        "confirmed, each marked with a `?` (e.g. "
+        "`save.OptionsListAccount[369 ?Emperor kills]`, `save.Ninja[floor(?ninja)]`) "
+        "so neither can be mistaken for a confirmed name. Off by default: "
+        "default output is unchanged. Combining this with --markdown writes "
+        "marked proposals into the exported pages and _rules.json -- regenerate "
+        "without this flag before `archive capture`, or a proposal is baked into "
+        "a capture that can never be regenerated.",
     )
     # `--markdown` on its own means "the default directory", and `--markdown DIR`
     # means DIR, so the flag's presence cannot be read off its value: both give
@@ -123,13 +126,35 @@ def run(args: argparse.Namespace) -> int:
         result = _print_branches(args, decipherer)
 
     if args.with_proposals:
-        confirmed = decipherer.annotator.confirmed_save_names
-        proposed = decipherer.annotator.proposed_save_names
-        print(
-            f"save-slot names shown: {confirmed} confirmed, {proposed} proposed "
-            "(marked with `?`, not yet confirmed)"
-        )
+        _report_proposals(decipherer)
     return result
+
+
+def _report_proposals(decipherer: Decipherer) -> None:
+    """Say how much of what was just shown is somebody's word and how much a guess.
+
+    Both kinds are reported, because both are opt-in and both are marked the
+    same way: a reader who sees ten `?` marks on a page needs to know whether
+    they were slots, inputs or a mix before deciding how much of it to trust.
+    """
+    print(
+        f"save-slot names shown: {decipherer.annotator.confirmed_save_names} "
+        f"confirmed, {decipherer.annotator.proposed_save_names} proposed "
+        "(marked with `?`, not yet confirmed)"
+    )
+    print(
+        f"input names shown: {decipherer.confirmed_input_names} confirmed, "
+        f"{decipherer.proposed_input_names} proposed "
+        "(marked with `?`, not yet confirmed)"
+    )
+    for shadowed in decipherer.shadowed_inputs:
+        # Not a soft failure: the entry names something the rule uses for two
+        # different values, so it is refused and said out loud rather than
+        # applied to whichever of the two came first.
+        print(
+            f"  refused {shadowed}: the rule assigns to that letter, so it is "
+            "the input for part of the rule and a temporary for the rest"
+        )
 
 
 def _mismatch(version: str, installed: BundleSource, label: str | None) -> str | None:
@@ -166,10 +191,10 @@ def _write_markdown(args: argparse.Namespace, decipherer: Decipherer) -> int:
         # cannot be regenerated once taken -- so a marked proposal that ends up
         # in one is there for good unless this is re-run without the flag first.
         print(
-            "WARNING: proposed save-slot names (marked `?`) were written into "
-            f"{destination}. Regenerate without --with-proposals before "
-            "`archive capture`, or a proposal is baked into a capture that can "
-            "never be regenerated."
+            "WARNING: proposed names (marked `?`) -- save slots and rule inputs "
+            f"alike -- were written into {destination}. Regenerate without "
+            "--with-proposals before `archive capture`, or a proposal is baked "
+            "into a capture that can never be regenerated."
         )
     print(f"wrote {len(written)} pages to {destination}")
     print(f"  index: {written[0]}")
@@ -181,7 +206,28 @@ def _write_markdown(args: argparse.Namespace, decipherer: Decipherer) -> int:
     print(f"  engine residue    : {len(flagged)} rules still carry it")
     for name, count in sorted(counts(flagged).items()):
         print(f"    {name:20} {count:5}")
+    _report_spans(decipherer)
     return 0
+
+
+def _report_spans(decipherer: Decipherer) -> None:
+    """What the span pass wrote, and every way it declined to.
+
+    Decision 41's shape applied to a different pass: the refusals are the
+    honest ceiling, and a reader has to be able to tell "nothing here could be
+    resolved" from "the resolver stopped looking". Seven tenths of what looks
+    like a loop variable is the rule's own input, so most of what is printed
+    here is a pointer at `--with-proposals` rather than at a gap.
+    """
+    spans = decipherer.spans
+    print(f"  indexed save reads: {spans.written} written as a span of slots")
+    for label, count in (
+        ("not a loop variable", spans.not_a_loop_variable),
+        ("the whole container", spans.whole_container),
+        ("arithmetic, not a span", spans.not_a_span),
+        ("loop variable reassigned", spans.reassigned),
+    ):
+        print(f"    left as it was, {label:26} {count:5}")
 
 
 def _list_functions(decipherer: Decipherer) -> int:

@@ -32,28 +32,40 @@ class TestContainerAlias:
 
 
 class TestLoopIdiom:
+    """The `range` conversion.
+
+    Each of these ends in an indexed save read, and Task 27's span pass now
+    resolves those to the slots the loop walks -- `save.X[s]` under
+    `range(9)` is `save.X[0..8]`. The expectations were updated on purpose: the
+    body is what these say about the conversion, and the span is a statement
+    about the same loop from `tests/test_spans.py`.
+    """
+
     def test_a_counted_loop_becomes_a_range(self) -> None:
         text = "for (i = 0; i < 9):\n    s = i++\n    save.X[s] = 1"
-        assert simplify(text) == "for s in range(9):\n    save.X[s] = 1"
+        assert simplify(text) == "for s in range(9):\n    save.X[0..8] = 1"
 
     def test_an_inclusive_bound_adds_one(self) -> None:
         text = "for (i = 0; i <= 5):\n    s = i++\n    save.X[s] = 1"
-        assert simplify(text) == "for s in range(5 + 1):\n    save.X[s] = 1"
+        assert simplify(text) == "for s in range(5 + 1):\n    save.X[0..5] = 1"
 
     def test_an_expression_bound_is_kept(self) -> None:
         text = "for (i = 0; i < save.Meals[0].length):\n    s = i++\n    save.X[s] = 1"
-        assert simplify(text) == "for s in range(save.Meals[0].length):\n    save.X[s] = 1"
+        assert simplify(text) == (
+            "for s in range(save.Meals[0].length):\n"
+            "    save.X[0..save.Meals[0].length - 1] = 1"
+        )
 
     def test_a_chained_init_hoists_its_container_half(self) -> None:
         text = "for (i = save.DNSM.Calc = 0; i < 9):\n    s = i++\n    save.X[s] = 1"
         assert simplify(text) == (
-            "save.DNSM.Calc = 0\nfor s in range(9):\n    save.X[s] = 1"
+            "save.DNSM.Calc = 0\nfor s in range(9):\n    save.X[0..8] = 1"
         )
 
     def test_a_preceding_chained_init_is_adopted(self) -> None:
         text = "i = save.DNSM.Calc = 0\nfor (i < 9):\n    s = i++\n    save.X[s] = 1"
         assert simplify(text) == (
-            "save.DNSM.Calc = 0\nfor s in range(9):\n    save.X[s] = 1"
+            "save.DNSM.Calc = 0\nfor s in range(9):\n    save.X[0..8] = 1"
         )
 
     def test_a_counter_still_read_in_the_body_is_not_a_plain_loop(self) -> None:
@@ -171,3 +183,63 @@ class TestPropertyGuards:
             'and !Object.prototype.hasOwnProperty.call(cache.DNSM, "y"):\n    z = 1'
         )
         assert simplify(text) == 'if "x" in save.A and cache.DNSM.y is not set:\n    z = 1'
+
+
+class TestAnInitialiserHoistedOutOfAHeader:
+    """Task 27 Part E, on the peephole's side of the hoist.
+
+    The rewriter now lifts a `for`'s initialisers above the loop, so what
+    arrives here is several ordinary statements followed by a one-line header.
+    What the peephole had to learn is that the counter's own initialiser is no
+    longer the line immediately above the loop.
+    """
+
+    def test_the_counter_init_is_found_past_unrelated_statements(self) -> None:
+        # `for (t = e++, cache.DNSM.K = t, s = 0, t = len(X); s < t; )` hoists to
+        # four lines, and `s = 0` lands third of them. Looking only at the line
+        # above would leave a dead `s = 0` beside a `range` that has already
+        # absorbed it.
+        text = "s = 0\ncache.DNSM.K = 1\nfor (s < 4):\n    o = s++\n    save.Y = o"
+        assert simplify(text) == (
+            "cache.DNSM.K = 1\nfor o in range(4):\n    save.Y = o"
+        )
+
+    def test_the_scan_stops_at_a_statement_that_reads_the_counter(self) -> None:
+        # If something between the initialiser and the loop reads the counter,
+        # the initialiser is load-bearing where it stands and is left alone.
+        # (`s + s` rather than a single use, so the adjacent collapse -- which
+        # runs after this, by which time the loop no longer needs `s` -- also
+        # declines and the line is still there to assert on.)
+        text = "s = 0\nsave.Z = s + s\nfor (s < 4):\n    o = s++\n    save.Y = o"
+        assert simplify(text).startswith("s = 0\nsave.Z = s + s\n")
+
+    def test_an_unrelated_assignment_above_a_loop_is_not_adopted(self) -> None:
+        text = "cache.DNSM.K = 0\nfor (s < 4):\n    o = s++\n    save.Y = o"
+        assert simplify(text).startswith("cache.DNSM.K = 0\n")
+
+
+class TestTheCollapseWillNotStrandAName:
+    """A fold removes the line that set the name, so nothing may still read it."""
+
+    def test_a_name_read_after_the_fold_is_not_folded(self) -> None:
+        # `_ = []` … `e = _` … `cache.X = _`. Folding the first would store the
+        # value `_` held four lines earlier. Measured on `Spelunk.ShopUpgBonus`,
+        # which is where this arrived once the header parsed properly.
+        text = "_ = []\ne = _\ncache.DNSM.X = _"
+        assert simplify(text) == text
+
+    def test_a_name_overwritten_after_the_fold_is_still_folded(self) -> None:
+        # The compiler reuses two-letter names constantly. Once `o` is written
+        # again without being read, everything after is a different value and
+        # the first job is finished.
+        text = "o = len(save.A)\nsave.X = o\no = len(save.B)\nsave.Y = o"
+        assert simplify(text) == "save.X = len(save.A)\nsave.Y = len(save.B)"
+
+    def test_a_block_that_reads_the_name_blocks_the_fold(self) -> None:
+        # One use in a header is not one use in the block: the body would be
+        # left holding a name nothing defines. The value is arithmetic rather
+        # than a bare container path, or the de-alias pass claims it first and
+        # substitutes it everywhere -- which is a different transform and a safe
+        # one, since re-reading a container gives the same container.
+        text = "s = save.A[0] + 1\nfor r in range(s):\n    save.Y = s"
+        assert simplify(text) == text

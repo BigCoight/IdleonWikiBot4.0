@@ -53,8 +53,12 @@ class SlotWrite:
 
     #: The game attribute written into, e.g. ``OptionsListAccount``.
     container: str
-    #: The literal slot number.
-    index: int
+    #: The literal slot numbers, outermost first: ``(11, 37)`` for
+    #: ``getGameAttribute("Holes")[11][37]``. A path rather than one number
+    #: because the game's save is not flat -- 789 of the bundle's writes are two
+    #: deep and one is three, and a finder that stopped at the first subscript
+    #: could not see any of them.
+    path: tuple[int, ...]
     #: The right-hand side as the game spells it, truncated to :data:`VALUE_LIMIT`.
     value: str
     #: The right-hand side's node type, which is what separates a constant from
@@ -208,6 +212,36 @@ def _name_given_to(function: Node) -> str:
     return _text(named) if named is not None else "<anonymous>"
 
 
+def slot_path(node: Node) -> tuple[str, tuple[int, ...]] | None:
+    """``(container, path)`` for a chain of literal subscripts on a save read.
+
+    Walks ``getGameAttribute("Holes")[11][37]`` down to its base, collecting the
+    numbers on the way. Returns None the moment an index is not a literal, which
+    is the same refusal the single-index version made: a variable subscript names
+    no particular slot, and deciding which one it walks over is a different piece
+    of analysis than this.
+    """
+    path: list[int] = []
+    current: Node | None = node
+    while current is not None and current.type == "subscript_expression":
+        index = current.child_by_field_name("index")
+        if index is None or index.type != "number":
+            return None
+        path.append(int(_text(index)))
+        current = current.child_by_field_name("object")
+    if current is None:
+        return None
+    container = _attribute_written(current)
+    if container is None:
+        return None
+    return container, tuple(reversed(path))
+
+
+def slot_text(container: str, path: tuple[int, ...]) -> str:
+    """``Holes[11][37]``, the way the deciphered logic writes it."""
+    return container + "".join(f"[{index}]" for index in path)
+
+
 def find_slot_writes(tree: Tree) -> list[SlotWrite]:
     """Every write to a numbered save slot, in bundle order.
 
@@ -226,18 +260,15 @@ def find_slot_writes(tree: Tree) -> list[SlotWrite]:
         value = node.child_by_field_name("right")
         if target is None or value is None or target.type != "subscript_expression":
             continue
-        index = target.child_by_field_name("index")
-        if index is None or index.type != "number":
+        reached = slot_path(target)
+        if reached is None:
             continue
-        written = target.child_by_field_name("object")
-        container = _attribute_written(written) if written is not None else None
-        if container is None:
-            continue
+        container, path = reached
         text = _text(value)
         found.append(
             SlotWrite(
                 container=container,
-                index=int(_text(index)),
+                path=path,
                 value=text[:VALUE_LIMIT],
                 value_kind=value.type,
                 function=_function_name(node),
@@ -249,31 +280,53 @@ def find_slot_writes(tree: Tree) -> list[SlotWrite]:
     return found
 
 
-def find_slot_reads(tree: Tree) -> dict[tuple[str, int], int]:
-    """How often each numbered slot is read, keyed by container and index.
+def find_slot_reads(tree: Tree) -> dict[tuple[str, tuple[int, ...]], int]:
+    """How often each numbered slot is read, keyed by container and path.
 
     The counterpart to :func:`find_slot_writes`, and the reason the ceiling can
     be stated honestly: a slot that is read but never written cannot be named by
     this method at all, and saying how many of those there are is the difference
     between a limit and a silence.
+
+    A read is counted where it *ends*, not at every level it passes through:
+    ``Holes[11][37]`` is one read of ``Holes[11][37]``, not also a read of
+    ``Holes[11]``. Counting the prefixes as well would say a row was read every
+    time any one of its slots was, which is true of the array and useless about
+    the slot. A read of the whole row -- ``len(save.Holes[11])`` -- still counts
+    at its own depth, because that is where that read ends.
     """
-    reads: dict[tuple[str, int], int] = {}
+    reads: dict[tuple[str, tuple[int, ...]], int] = {}
     stack: list[Node] = [tree.root_node]
     while stack:
         node = stack.pop()
         stack.extend(node.children)
-        if node.type != "subscript_expression":
+        if node.type != "subscript_expression" or _is_assignment_target(node):
             continue
-        index = node.child_by_field_name("index")
-        written = node.child_by_field_name("object")
-        if index is None or index.type != "number" or written is None:
+        if _is_inner_subscript(node):
             continue
-        container = _attribute_written(written)
-        if container is None or _is_assignment_target(node):
+        reached = slot_path(node)
+        if reached is None:
             continue
-        key = (container, int(_text(index)))
-        reads[key] = reads.get(key, 0) + 1
+        reads[reached] = reads.get(reached, 0) + 1
     return reads
+
+
+def _is_inner_subscript(node: Node) -> bool:
+    """True when this subscript is only the object of the one outside it.
+
+    Compared by extent for the same reason :func:`_is_assignment_target` is:
+    tree-sitter hands out a fresh wrapper for the same node each time it is
+    asked for, so ``is`` is never true.
+    """
+    parent = node.parent
+    if parent is None or parent.type != "subscript_expression":
+        return False
+    obj = parent.child_by_field_name("object")
+    return (
+        obj is not None
+        and obj.start_byte == node.start_byte
+        and obj.end_byte == node.end_byte
+    )
 
 
 def _is_assignment_target(node: Node) -> bool:
@@ -297,17 +350,19 @@ def _is_assignment_target(node: Node) -> bool:
     )
 
 
-def writes_by_slot(writes: list[SlotWrite]) -> dict[tuple[str, int], list[SlotWrite]]:
+def writes_by_slot(
+    writes: list[SlotWrite],
+) -> dict[tuple[str, tuple[int, ...]], list[SlotWrite]]:
     """Group writes by the slot they target, keeping bundle order within a slot."""
-    grouped: dict[tuple[str, int], list[SlotWrite]] = {}
+    grouped: dict[tuple[str, tuple[int, ...]], list[SlotWrite]] = {}
     for write in writes:
-        grouped.setdefault((write.container, write.index), []).append(write)
+        grouped.setdefault((write.container, write.path), []).append(write)
     return grouped
 
 
 def written_together(
     writes: list[SlotWrite], window: int
-) -> dict[tuple[str, int], set[tuple[str, int]]]:
+) -> dict[tuple[str, tuple[int, ...]], set[tuple[str, tuple[int, ...]]]]:
     """Which slots are written near each other in the same function.
 
     The brief's fourth kind of evidence: slots set side by side are usually one
@@ -317,16 +372,18 @@ def written_together(
     """
     offsets = sorted((write.offset, write) for write in writes)
     positions = [offset for offset, _ in offsets]
-    neighbours: dict[tuple[str, int], set[tuple[str, int]]] = {}
+    neighbours: dict[
+        tuple[str, tuple[int, ...]], set[tuple[str, tuple[int, ...]]]
+    ] = {}
     for offset, write in offsets:
         first = bisect.bisect_left(positions, offset - window)
         last = bisect.bisect_right(positions, offset + window)
-        key = (write.container, write.index)
+        key = (write.container, write.path)
         near = neighbours.setdefault(key, set())
         for _, other in offsets[first:last]:
             if other.function != write.function:
                 continue
-            other_key = (other.container, other.index)
+            other_key = (other.container, other.path)
             if other_key != key:
                 near.add(other_key)
     return neighbours

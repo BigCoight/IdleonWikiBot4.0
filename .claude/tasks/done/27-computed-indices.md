@@ -1,5 +1,51 @@
 # Task 27 — The logic overhaul
 
+> **Amended on landing, 2026-08-27.** What this brief got wrong, and what the
+> question round settled. The body below is the brief as written; read this first.
+>
+> **Part A's premise did not survive re-derivation.** The brief scoped 378 of 539
+> computed indices as loop variables wanting a span. Measured over the rendered
+> statement tree with scope, of the **698** `save.` subscripts with that shape,
+> **504 (72%) are the rule's own input** -- `t` 447, `i` 51, `s` 6 -- and only
+> **62** are a loop variable with a derivable bound. `save.Ninja[floor(t)]` is one
+> slot the caller chose; a span there would be a confident wrong claim. The 504
+> went to Part C. The brief's regular expression also could not see the second
+> bracket of a two-dimensional read, so the corpus holds **3,744** subscripts on a
+> `save.` path, not 2,648.
+>
+> **Order: C, B, D, E, A.** Part E still lands on its own commit with its own
+> golden-corpus review; it simply is not the last one, because A's span pass only
+> reaches loops the range idiom converted and E converts 179 more headers.
+>
+> **A span substitutes its bound inline and carries no footnote** --
+> `save.TowerInfo[9..17]`, not `[9..9+n]  (n = save.TowerSlots)`. And a span
+> bounded by the length of the very container it indexes is **not written**: it
+> says what the `for` header said one line above, at five times the width. 40 of
+> the 65 provable spans are that shape.
+>
+> **Part D infers nothing.** The bundle registers every class it emits through
+> `X.__name__` -- **1,075 of them, and no letter bound to two** -- so `c` being one
+> namespace is proved rather than assumed and `new l()` is a `haxe.ds.StringMap`
+> because the bundle says so. `Script` loses its receiver; every other class keeps
+> its real name. The brief missed `com.stencyl.utils.Utils` entirely (35 sites);
+> its `contains` and `mapCount` have settled readings, proved by reading those
+> functions.
+>
+> **Part B keys a slot by a path of any depth**, and the write and read finders
+> walk it: **1,420 written slots, from 949**. `Holes[11]` is removed from the
+> atlas -- it is read as nine different things -- and its slots are recorded one
+> level down. Two of the brief's stated reasons were wrong and both conclusions
+> survive: `GemItemsPurchased` is written at 39 indices, not 0-7, and `Breeding`
+> does have deep writes, just not at `(2, 4)`.
+>
+> **Part E found two renderings that were saying something false**, both in the
+> peephole and both pre-existing: `ShinyBonusS` printed `0 < t`, a loop condition
+> that never changes, and the adjacent collapse dropped the line that set a name
+> while something later still read it, in 71 rules. Both fixed at the source.
+>
+> Every measurement is in `.claude/context/state/logic.md`; the reasoning is in
+> `.claude/context/decisions/logic.md` and `.../identification.md`.
+
 **Absorbs Task 28** (decision 94). Five pieces of one job: the rendered logic
 says less than it knows, in five different ways. One worker, one golden-corpus
 review, one read-in.

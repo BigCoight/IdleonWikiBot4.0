@@ -66,7 +66,7 @@ def _table(header: list[str], rows: list[list[str]]) -> list[str]:
 
 
 def _slot(proposal: Proposal) -> str:
-    return f"`save.{proposal.container}[{proposal.index}]`"
+    return f"`save.{proposal.slot}`"
 
 
 def _evidence(proposal: Proposal) -> str:
@@ -106,6 +106,20 @@ def _preamble(digest: str, ceiling: Ceiling) -> list[str]:
         "12 of the `Research` table. That route was measured putting confident",
         "wrong labels on 13 of 14 slots, and it is why this subject was closed",
         "once already.",
+        "",
+        "**A slot is a path, and these numbers moved when it became one.** Task",
+        "24 measured 949 written slots and 648 read but never written, and that",
+        "was a *depth-1* measurement: the finders stopped at the first subscript,",
+        "so every `Holes[11][37]` was counted as a write to `Holes[11]` and no",
+        "deeper slot existed as far as they were concerned. They now walk the",
+        "whole chain of literal subscripts, which is why the written count is",
+        "larger here. Nothing about the game changed and no method got better --",
+        "the older figures were true of what was being looked at.",
+        "",
+        "A read is counted where it *ends*. `Holes[11][37]` is a read of",
+        "`Holes[11][37]`, not also of `Holes[11]`: counting the prefixes too",
+        "would say a row was read every time any one of its slots was, which is",
+        "true of the array and useless about the slot.",
         "",
     ]
 
