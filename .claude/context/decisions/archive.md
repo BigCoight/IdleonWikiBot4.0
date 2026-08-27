@@ -758,3 +758,27 @@ in this directory, so they never collide and never need renumbering.
        from 2,119 files in one folder into **111 readable ones with nothing
        loose among them**. An item with no `Type` stays in `Item/` itself
        rather than being given an invented folder.
+
+140. **The archive is committed.** The maintainer, 2026-08-28, after it was
+     destroyed. Decision 50 kept it out of git on the reasoning that *"the
+     package generates all the data"*. Decisions 70 and 85 retired that reasoning
+     when the archive became the game's own **inputs** — and nobody retired the
+     rule.
+
+     What it cost: a junction from a throwaway git worktree pointed at
+     `archive/`, and `git worktree remove --force` followed it. Seven captures,
+     both archived bundles, both paks, and 16,646 blobs. Only the installed build
+     survived, because Steam still had it.
+
+     **1.19 is gone permanently** — its bundle was overwritten before Task 16
+     archived inputs, which is precisely the scenario Task 16 existed to prevent,
+     and did prevent for 1.20a.
+
+     So: `archive/` is tracked — index, inputs and derived artefacts.
+     `archive/blobs/` stays ignored, being a cache (86) that is frozen (98) and
+     rebuildable from the paks now committed beside it.
+
+     **Cost: about 48 MB per capture, and git never forgets.** Roughly 575 MB a
+     year at a dozen patches; the pak does not compress. Git LFS is the
+     conventional answer if that becomes uncomfortable, and the time to decide is
+     before there are ten of them.
