@@ -53,6 +53,11 @@ _RANGE_HEADER = re.compile(r"^for (\w+) in range\((.+)\):$")
 #: whether a span is worth writing depends on it.
 _SAVE_READ = re.compile(r"\bsave\.(\w+)\[")
 
+#: What separates a loop header from the note after it. `#` occurs nowhere in
+#: the 1,070 rendered rules, so it cannot be mistaken for anything the game
+#: wrote, and it is what a Python-like pseudocode reader expects (decision 39).
+COMMENT = "    # "
+
 #: An index that is one variable, optionally offset by a literal and optionally
 #: wrapped in a rounding call. `floor(v)` is `v` for an integer counter, and the
 #: compiler writes one round nearly everywhere.
@@ -88,33 +93,62 @@ class Spans:
 
 
 def resolve_spans(statements: list[Statement]) -> tuple[list[Statement], Spans]:
-    """Rewrite every provable indexed read into the span of slots it walks."""
+    """Note on each loop which save slots it walks, leaving its reads alone."""
     found = Spans()
-    return _walk(statements, {}, found), found
+    return _walk(statements, {}, found, {}), found
 
 
 def _walk(
-    statements: list[Statement], bounds: dict[str, str], found: Spans
+    statements: list[Statement],
+    bounds: dict[str, str],
+    found: Spans,
+    sink: dict[str, list[str]],
 ) -> list[Statement]:
+    """Walk a block, gathering each loop's spans onto that loop's own header.
+
+    ``sink`` collects spans by the loop variable that produced them, so a read
+    inside an inner loop that indexes on the *outer* loop's variable is noted on
+    the outer loop, which is the one it is true of. Each loop takes its own
+    variable's spans off the sink as it closes; anything left belongs further
+    out.
+    """
     out: list[Statement] = []
     for statement in statements:
         if isinstance(statement, Leaf):
-            out.append(Leaf(_line(statement.text, bounds, found)))
+            _collect(statement.text, bounds, found, sink)
+            out.append(statement)
             continue
         header = _RANGE_HEADER.match(statement.header)
         inner = dict(bounds)
+        variable = ""
         if header is not None:
             variable, bound = header.group(1), header.group(2)
             # A loop that writes its own variable is walking something other
             # than `range(N)` says, so nothing inside it can be spanned by it.
             inner[variable] = "" if _reassigned(statement.body, variable) else bound
-        out.append(
-            Block(
-                _line(statement.header, bounds, found),
-                _walk(statement.body, inner, found),
-            )
-        )
+        _collect(statement.header, bounds, found, sink)
+        body = _walk(statement.body, inner, found, sink)
+        out.append(Block(_headline(statement.header, sink.pop(variable, [])), body))
     return out
+
+
+def _headline(header: str, spans: list[str]) -> str:
+    """A loop header, with what it walks noted after it.
+
+    The span goes here and not on the read because here is where it is true. At
+    one iteration ``save.TowerInfo[9 + s]`` reads **one** slot; the loop as a
+    whole reads nine. Writing ``save.TowerInfo[9..17]`` on the read said the
+    rule reads nine of them every time round, which is more informative and
+    false -- and the same rule two loops down already showed the honest shape,
+    because ``save.Meals[0][s]`` needed no resolving and so was left alone.
+
+    Measured on 1.20a: every span the pass can derive sits inside a loop body,
+    so the read was the one place a span could appear and the one place it was
+    wrong.
+    """
+    if not spans:
+        return header
+    return f"{header}{COMMENT}walks {', '.join(spans)}"
 
 
 def _reassigned(body: list[Statement], variable: str) -> bool:
@@ -129,8 +163,10 @@ def _reassigned(body: list[Statement], variable: str) -> bool:
     return False
 
 
-def _line(text: str, bounds: dict[str, str], found: Spans) -> str:
-    """Rewrite every save subscript on one line that a span can describe.
+def _collect(
+    text: str, bounds: dict[str, str], found: Spans, sink: dict[str, list[str]]
+) -> None:
+    """Note every span this line's save reads prove, against their loop variable.
 
     Scanned even where no loop is open, because the refusals are the number
     worth reporting: a variable-indexed save read outside every converted loop
@@ -138,23 +174,20 @@ def _line(text: str, bounds: dict[str, str], found: Spans) -> str:
     makes "62 provable of 698 that look provable" a measurement.
     """
     if "save." not in text:
-        return text
-    out, position = [], 0
+        return
     for match in _SAVE_READ.finditer(text):
-        if match.start() < position:
-            continue
         close = _closing(text, match.end() - 1)
         if close is None:
             continue
-        inner = text[match.end() : close]
-        span = _span(inner, f"save.{match.group(1)}", bounds, found)
-        if span is None:
+        container = f"save.{match.group(1)}"
+        reached = _span(text[match.end() : close], container, bounds, found)
+        if reached is None:
             continue
-        out.append(text[position : match.end()])
-        out.append(span)
-        position = close
-    out.append(text[position:])
-    return "".join(out)
+        variable, span = reached
+        noted = f"{container}[{span}]"
+        # Two reads of the same slots are one fact about the loop.
+        if noted not in sink.setdefault(variable, []):
+            sink[variable].append(noted)
 
 
 def _closing(text: str, opening: int) -> int | None:
@@ -172,8 +205,11 @@ def _closing(text: str, opening: int) -> int | None:
 
 def _span(
     inner: str, container: str, bounds: dict[str, str], found: Spans
-) -> str | None:
-    """``9..12`` for one subscript, or None when nothing is provable.
+) -> tuple[str, str] | None:
+    """``(loop variable, "9..12")`` for one subscript, or None if unprovable.
+
+    The variable comes back with the span because the span is a statement about
+    *that loop*, and the caller has to know which header to write it on.
 
     Counts its own refusals, because the count is the honest ceiling and the
     thing most worth reporting about this pass.
@@ -207,7 +243,7 @@ def _span(
         found.whole_container += 1
         return None
     found.written += 1
-    return f"{offset}..{upper}"
+    return name, f"{offset}..{upper}"
 
 
 def _mentions_a_bound(inner: str, bounds: dict[str, str]) -> bool:

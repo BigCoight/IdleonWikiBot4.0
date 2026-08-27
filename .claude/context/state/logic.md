@@ -597,3 +597,53 @@ caller is `tools/save_slots.py`, which is not on the extract-to-export path.
 - `Spelunk.ShopUpgBonus` opens `if (save.PlayerDATABASE == 1)` where the bundle
   says `if (1 == i)` -- the rewriter's inliner substituting an input. Also
   pre-existing and unchanged here.
+
+## Task 29, measured 2026-08-28 on the installed 1.20a build, 1,070 rules
+
+Three things Task 27 and Task 24 left behind, landed B, C, A.
+
+| | before | after |
+| --- | ---: | ---: |
+| rules whose text depends on decipher order | 2 | **0** |
+| logic functions that change a later rule | 19 | **0** |
+| lines assigning to a computed expression | 21 | **19** |
+| span sites written onto a read | 24 | **0** |
+| loop headers noting what they walk | 0 | **11** |
+| transcribed slots recording the other route's agreement | 0 | **117** |
+| rules changed | -- | **65 of 1,070** (B 10, A 55) |
+
+### Part B -- a span belongs to the loop
+
+**24 span sites on 18 lines across 10 rules, every one inside a loop body and
+none outside.** A span is derived from a loop, so the read was the only place it
+could appear and the only place it was false; that was checked rather than
+assumed, because a span outside a loop would have been correct. Deduplicated per
+loop, 24 sites become 11 notes.
+
+### Part C -- the atlas records both routes
+
+Of the write inference's **813** proposals (595 was Task 24's, before a slot was
+a path): **508 have no name at all**, and of the 305 that do, the 117 English
+phrases all come from the transcription. The write route's own 162 names are the
+container the value was read from -- `UserInfo[0]`, the player's username, comes
+out "OptionsList". So nothing new was named.
+
+What was recorded instead: of 143 transcribed slots, **106 reached independently
+by a write**, 26 never written, **11 sharing no word** with what the write says.
+
+### Part A -- the inline map
+
+**19 of 57 logic functions changed what a later rule rendered as.** Fixed by
+clearing `_inlined` before collecting, never substituting a value into an
+assignment's target, dropping the dead line only in statement position, and
+refusing to inline a value carrying `++`.
+
+**The exported half was the dangerous one.** `Summoning.GrimoireUpgTotal`
+rendered `cache.DNSM.GrimoireTotLV + save.Grimoire[r] = …` from the CLI --
+visible nonsense -- and `cache.DNSM.GrimoireTotLV += save.Grimoire[e++]` in
+`_rules.json`, which reads perfectly and says the loop counter steps a second
+time every iteration. It now reads
+`for r in range(len(CustomLists.GrimoireUpg)):` with `+= save.Grimoire[r]`.
+
+`logic-diff` over the same bundle, before the task and after: 0 added, 0
+removed, 0 functions moved, and no edit with a number on either side.

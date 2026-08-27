@@ -562,3 +562,101 @@ for the same reason: a generated document cannot hold hand-corrected data, and a
 second file splits one subject in two. The 20 proposals in `docs/logic-inputs.md`
 are transcribed in as `proposed` with their evidence. `logic --with-proposals`
 shows them marked, inheriting Task 25's warning, which now names both kinds.
+
+---
+
+## Task 29's decisions, awaiting numbers
+
+Recorded under a heading rather than claimed as numbers, per the hazard note in
+`MASTER_STATE.md`. Task 29, 2026-08-28.
+
+**A span is a statement about the loop, and it goes on the loop's header.**
+Task 27 resolved a computed index to the span of slots a loop walks and attached
+it to the *read*:
+
+```
+for s in range(9):
+    if save.TowerInfo[9..17] > 50:
+```
+
+At one iteration that reads **one** slot. The line said it read nine -- more
+informative, and false, which is the trade this project does not make. The same
+rule already showed the honest shape two loops down, where `save.Meals[0][s]`
+needed no resolving and so was left alone.
+
+Measured on 1.20a: **every span the pass can derive sits inside a loop body** --
+24 sites on 18 lines across 10 rules, and **none outside**. A span is *derived*
+from a loop, so the read was the only place it could appear and the only place
+it was wrong. There was no correct outside-a-loop case to preserve; that was
+checked rather than assumed.
+
+So the read is left exactly as the compiler wrote it and the span is noted once,
+after the header:
+
+```
+for s in range(9):    # walks save.TowerInfo[9..17]
+    if save.TowerInfo[9 + s] > 50:
+```
+
+`#` was chosen as the marker because it **occurs nowhere in the 1,070 rendered
+rules**, so it cannot be mistaken for anything the game wrote, and because
+decision 39 already targets Python-like pseudocode. Dropping the span instead
+was rejected: it was worth deriving, and the atlas will want it when a span's
+slots are named.
+
+**A span belongs to the loop whose variable proved it, not to the loop it sits
+in.** A read inside an inner loop that indexes on the outer loop's variable is
+noted on the outer header. Two reads of the same slots are one fact about the
+loop and are noted once: 24 sites become **11 notes across 10 rules**.
+
+**The inline map belongs to one rule, and a value never goes into a target.**
+Task 29 part A, answering the design call the brief left open.
+
+`rewrite()` cleared `_inlined` with the assignment that filled it:
+
+```python
+self._inlined = self._collect_inlinable(node) if self.inline else {}
+```
+
+`_collect_inlinable` renders every candidate value through `_node`, and `_node`
+substitutes whatever `_inlined` holds -- on the right of that assignment, still
+the previous rule's map. **19 of the 57 logic functions changed what a later
+rule rendered as**, and it compounded, because a value collected through a stale
+map was itself stale for the rule after that.
+
+Three rules, each true on its own, replace it:
+
+- **`_inlined` is cleared before collecting**, not by the assignment.
+- **A value is substituted where a value is wanted, and never into an
+  assignment's target.** A target is a place. Substituting there produced
+  `me.getWidth(s) = me.getWidth(s)`, and where the two sides rendered
+  differently, an assignment to a sum that no peephole could remove.
+- **In statement position an assignment to an inlined name is a dead line and
+  goes** -- the rule `_declarations` already applied to `var s = …`. It is done
+  in `Statements._statement`, which is decision 46's seam: in *expression*
+  position the same assignment is not dead, its value is what the expression
+  evaluates to, so it stays and reads `s = <value>`. Task 27 measured the
+  alternative -- dropping it in `_n_assignment_expression` -- and it emptied an
+  operand, leaving `Thingies.SumStoneType` ending a line on a bare `or`.
+
+A fourth fell out of measuring rather than out of the brief: **the inliner never
+refused a value carrying `++`.** `h = t[u++]` and `_ = h` chain onto one
+increment, so substituting stepped the counter twice. The peephole's own
+collapse has refused this since Task 06; the inliner got away with it only
+because the stale map usually left the name behind.
+
+Measured on 1.20a: the corpus is **order-independent** -- 0 rules differ between
+two decipher orders and the span counts agree exactly, from 2 rules and
+mismatched counts before. **55 of 1,070 rules change**; lines assigning to a
+computed expression fall 21 -> 19, the two genuinely nonsensical ones going.
+`logic-diff` over the same bundle reports 0 added, 0 removed, 0 functions moved
+and no edit with a number on either side.
+
+**What the exported pages held was the more dangerous half.** The same rule
+rendered two ways depending on how it was asked for:
+`Summoning.GrimoireUpgTotal` printed
+`cache.DNSM.GrimoireTotLV + save.Grimoire[r] = …` from the CLI -- visible
+nonsense -- and `cache.DNSM.GrimoireTotLV += save.Grimoire[e++]` in
+`_rules.json`, which reads perfectly and says the loop counter steps a second
+time every iteration. It now reads `for r in range(len(CustomLists.GrimoireUpg)):`
+with `+= save.Grimoire[r]` under it.

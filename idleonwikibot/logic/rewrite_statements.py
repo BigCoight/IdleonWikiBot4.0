@@ -161,7 +161,16 @@ class Statements(NodeRenderer):
         # The comma operator in statement position is just several statements run
         # in turn, so each element is rendered as a statement -- which is what lets
         # a short-circuit buried in a comma list still become an `if`.
-        return "\n".join(self._statement(child) for child in node.named_children)
+        #
+        # Empties are dropped rather than joined. An element that only writes a
+        # name already substituted away renders as nothing, and joining nothing
+        # leaves a blank line -- or, where the whole sequence is an operand of
+        # an `or`, a line ending on a bare `or` with its right side on the next.
+        return "\n".join(
+            rendered
+            for rendered in (self._statement(c) for c in node.named_children)
+            if rendered
+        )
 
     def _statement(self, node: Node) -> str:
         """Render a node that stands in statement position.
@@ -179,7 +188,13 @@ class Statements(NodeRenderer):
         if node.type == "parenthesized_expression" and len(node.named_children) == 1:
             return self._statement(node.named_children[0])
         if node.type == "sequence_expression":
-            return "\n".join(self._statement(child) for child in node.named_children)
+            return "\n".join(
+                rendered
+                for rendered in (self._statement(c) for c in node.named_children)
+                if rendered
+            )
+        if self._is_dead_assignment(node):
+            return ""
         if node.type == "binary_expression":
             op = self._field(node, "operator")
             left = self._field(node, "left")
@@ -196,6 +211,17 @@ class Statements(NodeRenderer):
             if rendered is not None:
                 return rendered
         return self._node(node)
+
+    def _is_dead_assignment(self, node: Node) -> bool:
+        """Whether this statement only writes a name already substituted away."""
+        if node.type != "assignment_expression":
+            return False
+        left = self._field(node, "left")
+        return (
+            left is not None
+            and left.type == "identifier"
+            and self.text(left) in self._inlined
+        )
 
     def _ternary_statement(self, node: Node) -> str | None:
         condition = self._field(node, "condition")

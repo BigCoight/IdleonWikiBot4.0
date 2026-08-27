@@ -43,6 +43,11 @@ release that made the move says so in its own entry.
 
 ---
 
+## 4.28.7 — 2026-08-28
+
+- Step 2 of every prompt: a question shows one real input and what each option
+  produces from it, plus a recommendation. Decision 139.
+
 ## 4.28.6 — 2026-08-28
 
 - Task 29 gains part C: 595 write-derived save-slot proposals never reached the
