@@ -447,6 +447,64 @@ def save_indexes() -> dict[tuple[str, int], SaveIndex]:
     return found
 
 
+@dataclass(frozen=True, slots=True)
+class LogicInput:
+    """What one input of one logic rule is for.
+
+    A name belongs to one rule. `t` is the atom in ``AtomCollider.AtomBonuses``
+    and something else in the next branch, so a global binding would be wrong
+    hundreds of times over -- which is why the key carries the rule.
+    """
+
+    #: ``Function.Branch``, as the deciphered pages name it.
+    rule: str
+    #: The minified parameter, e.g. ``t``.
+    input: str
+    name: str
+    #: `confirmed` -- checked by a person, and printed unmarked.
+    #: `proposed` -- has evidence, has nobody's word for it, and is printed
+    #: only under ``--with-proposals``, marked.
+    verdict: str
+    evidence: str
+
+    @property
+    def is_confirmed(self) -> bool:
+        return self.verdict == CONFIRMED
+
+
+@lru_cache(maxsize=1)
+def logic_inputs() -> dict[tuple[str, str], LogicInput]:
+    """Every recorded input name, keyed by rule and minified parameter.
+
+    Raises:
+        ValueError: If an entry is missing a field or carries an unknown
+            verdict. Same reasoning as :func:`save_indexes`: a half-recorded
+            name would either reach the logic with nobody having agreed to it,
+            or sit in the file looking answered while naming nothing.
+    """
+    found: dict[tuple[str, str], LogicInput] = {}
+    for entry in load("logic_inputs").get("input", []):
+        try:
+            recorded = LogicInput(
+                rule=str(entry["rule"]),
+                input=str(entry["input"]),
+                name=str(entry["name"]),
+                verdict=str(entry["verdict"]),
+                evidence=str(entry["evidence"]),
+            )
+        except KeyError as missing:
+            raise ValueError(
+                f"A logic-input entry has no {missing} field: {entry}"
+            ) from None
+        if recorded.verdict not in (CONFIRMED, PROPOSED):
+            raise ValueError(
+                f"{recorded.rule} input {recorded.input!r} has verdict "
+                f"{recorded.verdict!r}, not {CONFIRMED}/{PROPOSED}."
+            )
+        found[(recorded.rule, recorded.input)] = recorded
+    return found
+
+
 def confirmed_save_indexes() -> dict[tuple[str, int], str]:
     """The save-slot names a person has actually agreed to, and only those."""
     return {

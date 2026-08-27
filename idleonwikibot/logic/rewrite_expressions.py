@@ -48,6 +48,11 @@ class Expressions(Idioms):
         name = self.text(node)
         if name in self._inlined:
             return self._inlined[name]
+        # An input's name is per-rule and beats the global table: `t` means one
+        # thing in this branch and another in the next, which is exactly what a
+        # global rename could not express.
+        if name in self.inputs:
+            return self.inputs[name]
         return self.names.get(name, name)
 
     def _n_true(self, node: Node) -> str:
