@@ -151,7 +151,7 @@ The check existed and was not run, so this brief makes it a criterion:
 
 ---
 
-# Part B — The changelog prints and does not write
+# Part B — What `update` writes, and where
 
 The maintainer: the improvements from the changelog tasks show in the terminal,
 and the folder on disk never updates. Both halves of that are true, and the
@@ -172,6 +172,34 @@ nobody noticed because `update` still wrote one on capture.
 
 Make the export the default destination. Keep a way to send it elsewhere, and say
 what happens on a re-run.
+
+## And `update` must maintain `exported/latest/`
+
+`generated/exported/latest/` is committed (decision 141) and **nothing keeps it
+current** — the architect copied it in by hand on 2026-08-28 and it will go stale
+at the next capture.
+
+`update` writes `exported/<label>/`. It must then refresh `exported/latest/` from
+it, so the committed folder is always the newest capture and `git diff` on it is
+exactly what the patch changed.
+
+- **Exclude `images/`.** 15,000 PNGs that delta badly; they rebuild from the
+  archived pak on demand. `.gitignore` already excludes them, so writing them
+  there is silent waste rather than an error.
+- **A real copy. Not a junction, not a symlink.** On 2026-08-28 a junction into
+  `archive/` was followed by `git worktree remove --force` and destroyed seven
+  captures. Nothing in this repository links to anything ever again.
+- **Replace, do not merge.** A file that existed in the last capture and not in
+  this one must disappear from `latest/`, or the folder becomes a union of every
+  build and the diff stops meaning anything.
+- Say how long it adds to `update`. 712 files and 54 MB is not free, and if it is
+  slow enough to notice, that is worth knowing before it annoys somebody.
+
+**Check what `git status` says afterwards.** The point of the folder is that a
+capture produces a reviewable diff; if it produces 712 modified files with no
+content change — a timestamp, a key order, a trailing newline — then it produces
+noise and the diff is worthless. Fix that here rather than discovering it on the
+next patch.
 
 ## Two patch reports are missing entirely
 
@@ -199,6 +227,9 @@ that nothing regenerates is just lost.
 ## Verification
 
 - A plain `changelog old new` writes its pages to the export, and says where.
+- `update` refreshes `exported/latest/` from the capture it just wrote, without
+  `images/`, by copying rather than linking, and the resulting `git status` is a
+  reviewable diff rather than 712 files touched for nothing.
 - `1.19` and `1.20a` have changelog pages; `1.20`'s is unchanged or better.
 - Re-running a comparison is safe and its behaviour is stated.
 - The four sections still reconcile with the terminal output -- what is printed

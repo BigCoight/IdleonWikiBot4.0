@@ -6,7 +6,7 @@
 | **Brief** | [`.claude/tasks/26-walk-death-boundary.md`](../tasks/26-walk-death-boundary.md) |
 | **Model** | Sonnet |
 | **Effort** | **L** (S under an hour, M a session, L more than one session) |
-| **Status** | **Ready, queueable.** **One bar**: every logic change reads as one term per line. Measured, 49 of 112 lines fail it today. Five known obstacles; the bar is the acceptance, not the five. |
+| **Status** | **Ready, queueable.** **One bar**: every logic change reads as one term per line — 49 of 112 lines fail it. Five parts, plus `update` maintaining the committed `exported/latest/`. |
 
 **Why this model.** The change is `death_frame` to `death_frame - 1`, and the
 brief carries the derivation -- 92 of 96 monsters fit it exactly. The risk is
