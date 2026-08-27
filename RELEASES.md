@@ -43,6 +43,11 @@ release that made the move says so in its own entry.
 
 ---
 
+## 4.29.0 — 2026-08-28
+
+- `generated/exported/latest/` is committed and overwritten by each capture:
+  one directory, and `git diff` on it is what the patch changed. Decision 141.
+
 ## 4.28.8 — 2026-08-28
 
 - **A span now sits on the loop it describes, not on the read.** Task 27
