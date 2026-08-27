@@ -43,6 +43,11 @@ release that made the move says so in its own entry.
 
 ---
 
+## 4.28.6 — 2026-08-28
+
+- Task 29 gains part C: 595 write-derived save-slot proposals never reached the
+  overrides file, so `--with-proposals` shows only the 143 transcribed ones.
+
 ## 4.28.5 — 2026-08-28
 
 - Recorded why the save-key transcription stopped at 5 of 28: not a technical
