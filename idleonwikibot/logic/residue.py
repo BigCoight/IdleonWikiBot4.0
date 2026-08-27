@@ -53,6 +53,17 @@ PATTERNS: dict[str, re.Pattern[str]] = {
     "post-increment": re.compile(r"\w\+\+|\w--"),
     #: A loop the range idiom did not recognise, still spelled `for (cond):`.
     "uncounted-loop": re.compile(r"(?m)^\s*for \("),
+    #: A method called on a one-or-two-character receiver. Either the engine
+    #: leaking a minified namespace through -- `c.getCurrentSceneName()` inside
+    #: a rule whose inputs are `t`, `i`, `s`, where `c` is scoped to nothing --
+    #: or a method on a value the formula computed, which has no name either.
+    #: `n.__cast` is excluded because it has its own category and is
+    #: deliberately out of scope (decision 61); counting it twice would make
+    #: this one's before and after unreadable.
+    "engine-namespace": re.compile(r"(?<![\w.])(?!n\.__cast)[A-Za-z_]{1,2}\d?\.\w+\("),
+    #: `new l()` -- a class the compiler minified to a letter. A reader is told
+    #: an object was made and nothing about what kind.
+    "engine-constructor": re.compile(r"\bnew [A-Za-z_]{1,2}\d?\("),
 }
 
 

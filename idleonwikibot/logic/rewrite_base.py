@@ -19,6 +19,8 @@ from collections.abc import Callable
 
 from tree_sitter import Node
 
+from idleonwikibot.logic.engine_names import SCRIPT, EngineClasses
+
 #: Wrappers the compiler inserts that carry no game meaning.
 TRANSPARENT_CALLS = frozenset(
     {
@@ -97,6 +99,9 @@ class NodeRenderer:
             ``GetTalentNumber`` into ``Talent``.
         names: Readable names for the game's own identifiers, from overrides.
         inline: Whether to substitute the minifier's temporaries away.
+        engine: The bundle's own registry of minified class names, so a leaked
+            receiver can be printed as what it is. Resolved per site, never by
+            the letter -- see :mod:`logic.engine_names`.
     """
 
     def __init__(
@@ -105,8 +110,14 @@ class NodeRenderer:
         rename: dict[str, str] | None = None,
         names: dict[str, str] | None = None,
         inline: bool = True,
+        engine: EngineClasses | None = None,
     ) -> None:
         self.source = source
+        #: What the bundle calls each of its own minified classes. Empty when a
+        #: caller has no tree to read it off, in which case every receiver is
+        #: printed as the compiler left it -- the same output as before this
+        #: existed.
+        self.engine = engine if engine is not None else EngineClasses()
         self.rename = rename or {}
         #: Readable names for the game's own identifiers, from overrides.
         self.names = names or {}
@@ -115,6 +126,10 @@ class NodeRenderer:
         self.state: set[str] = set()
         self.unknown: set[str] = set()
         self._inlined: dict[str, str] = {}
+        #: The rule's own inputs, minified name to the name to print. Set per
+        #: rule by :meth:`Rewriter.rewrite`, because a name belongs to one rule
+        #: -- `t` is the atom in one branch and something else in the next.
+        self.inputs: dict[str, str] = {}
 
     def text(self, node: Node) -> str:
         return self.source[node.start_byte : node.end_byte].decode("utf-8", "replace")
@@ -130,6 +145,25 @@ class NodeRenderer:
 
     def _field(self, node: Node, name: str) -> Node | None:
         return node.child_by_field_name(name)
+
+    def _engine_class(self, node: Node | None) -> str | None:
+        """The fully qualified engine class this receiver is, or None."""
+        if node is None:
+            return None
+        return self.engine.of(node, self.source)
+
+    def _receiver(self, node: Node | None) -> str | None:
+        """How to print an engine receiver: its real name, or nothing at all.
+
+        Returns the short class name, or the empty string for Stencyl's own
+        script helper, whose members are the game's scripting verbs and whose
+        receiver carries nothing -- ``c.randomInt(1, 6)`` is ``randomInt(1, 6)``.
+        None when this is not an engine class here.
+        """
+        found = self._engine_class(node)
+        if found is None:
+            return None
+        return "" if found == SCRIPT else found.rsplit(".", 1)[-1]
 
 def _unwrap(node: Node) -> Node:
     """Strip redundant parentheses to reach the expression inside them."""

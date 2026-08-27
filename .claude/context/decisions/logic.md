@@ -471,3 +471,94 @@ candidates, and all 11 were decision 22's failure mode exactly.
      restructured procedures with no tree to slice. So the wrapping is the whole
      fix, and a matcher taught to see through a repeat would earn its
      complexity on one rule.
+
+---
+
+## Task 27's decisions, awaiting numbers
+
+Recorded under a heading rather than claimed as numbers, per the hazard note in
+`MASTER_STATE.md`. Task 27, 2026-08-27.
+
+**Part A's premise did not survive measurement: seven tenths of the "loop
+variables" are the rule's own inputs.** The brief scoped 378 of 539 computed
+indices as loop variables wanting a span. Re-derived over the rendered statement
+tree with scope, on 1.20a's 1,070 rules: of **698** `save.` subscripts whose
+index has that shape, **504 (72%) are the rule's own input** -- `t` 447, `i` 51,
+`s` 6 -- **109** are assigned earlier in the rule, **62 (9%)** are a loop
+variable with a derivable bound, 18 are free, and 5 are the counter of a loop
+the range idiom never converted.
+
+`save.Ninja[floor(t)]` is not a span. It is one slot chosen by the argument the
+caller passed, and a span there would be precisely the confident wrong claim
+decision 22 exists to forbid. So **the 504 are Part C's**, not Part A's: naming
+the input is what makes them readable. The maintainer took this over rendering
+them as "chosen by input t", which would add width to 504 sites for something
+the rule's own `inputs:` header already says.
+
+The brief's regular expression also could not see the second bracket of a
+two-dimensional read, so every `save.Holes[11][28]` counted once. Over the whole
+corpus there are **3,744** subscripts on a `save.` path, of which 2,538 are a
+bare literal.
+
+**A resolved span substitutes its bound inline and carries no footnote.**
+`save.TowerInfo[9 + s]` under `for s in range(floor(save.TowerSlots))` renders
+`save.TowerInfo[9..8 + save.TowerSlots]`; a literal bound resolves fully, so
+`range(4)` gives `save.TowerInfo[9..12]`. Chosen over the brief's
+`[9..9+n]  (n = save.TowerSlots)`: a binding note in the middle of a formula is
+a second thing to read, and Task 26 is separately making the changelog one term
+per line, which a footnote would break. `range(N)` is `0..N-1`, so the span's
+upper end is `offset + N - 1` and never one slot wider than the loop.
+
+**Part E runs before Part A, and still lands on its own commit.** The span pass
+only reaches loops the range idiom converted, and Part E converts 179 more
+headers. Running A first would have measured its ceiling against a corpus whose
+loops were still broken across three lines, and reported an understatement
+nobody could act on. The brief's reason for putting E last -- its own
+golden-corpus review, unmixed with another part's -- is a property of the
+commit, not of the position, and is kept.
+
+**The minified engine classes name themselves, so Part D infers nothing.** The
+bundle carries `X.__name__ = "fully.qualified.Name"` for **1,075 classes, and
+not one minified letter is bound to two of them**. That answers the brief's
+"confirm `c` is one namespace before treating it as one" with a proof rather
+than an assumption, and it removes decision 22's objection entirely: `new l()`
+is `haxe.ds.StringMap` because the bundle says so.
+
+| | is | sites |
+| --- | --- | ---: |
+| `c` | `com.stencyl.behavior.Script` | 211 |
+| `n` | `js.Boot` | 415, untouched (decision 61) |
+| `D` | `com.stencyl.utils.Utils` | **35, uncounted by the brief** |
+| `u` | `FirebaseStorage` | 36 of 47; the other 11 are locals |
+| `y` | `StringTools` | 4 |
+| `l` | `haxe.ds.StringMap` | 24 |
+| `V`, `ph`, `Jb` | `B2Vec2`, `B2EdgeShape`, `haxe.ds.IntMap` | 3 |
+| `Q`, `ja`, `M` | `scripts.ItemDefinitions4/5/6` | 3 |
+
+**The receiver is dropped for `Script` and named for everything else.**
+`c.randomInt(1, 6)` is `randomInt(1, 6)` -- Script is the game's own script
+helper namespace and the receiver carries nothing. `Utils.contains`,
+`StringTools.replace`, `FirebaseStorage.getServerVarLoad`, `new StringMap()`,
+`ItemDefinitions4.get()` keep a name, because dropping it would put an engine
+utility in the Uses line as though it were a piece of Idleon.
+
+**The receiver is resolved per site on the parse tree, never by its letter.**
+The brief's "dangerous twelve" resolve individually: `y.replace` x4 and
+`a.toPhysicalUnits` x2 are the module bindings; `t.getAnimation` x2, `t.getX`,
+`t.getCurrentFrame`, `t.indexOf` and `s.push` are **local values** -- actors, a
+string, an array. A rule keyed on the letter would have turned five method calls
+on a value into what looks like a plain function. Eleven of `u`'s 47 sites are
+locals for the same reason.
+
+**`Utils.contains(x, y)` is read as `y in x`, and `Utils.mapCount(x)` as
+`len(x)`.** The same proof Task 11 used on `.indexOf`, one level more direct:
+the bundle's own `contains` is a loop comparing each element and returning a
+boolean, and `mapCount` counts `Object.keys(x.h)`. Read in the bundle, not
+inferred from the name.
+
+**A proposed input name lives in `overrides/logic_inputs.toml` with a verdict,
+and only `confirmed` binds.** The same shape Task 24 settled for save slots, and
+for the same reason: a generated document cannot hold hand-corrected data, and a
+second file splits one subject in two. The 20 proposals in `docs/logic-inputs.md`
+are transcribed in as `proposed` with their evidence. `logic --with-proposals`
+shows them marked, inheriting Task 25's warning, which now names both kinds.

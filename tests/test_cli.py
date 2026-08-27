@@ -178,6 +178,7 @@ class TestWithProposalsAndMarkdown:
 
         from idleonwikibot.cli.logic import run
         from idleonwikibot.repos.overrides import OVERRIDES_DIR, load
+        from idleonwikibot.repos.overrides import logic_inputs as logic_inputs_table
         from idleonwikibot.repos.overrides import save_indexes as save_indexes_table
 
         fake = tmp_path / "overrides"
@@ -192,13 +193,16 @@ class TestWithProposalsAndMarkdown:
             'evidence = "test"\n',
             encoding="utf-8",
         )
-        for name in ("logic_ids", "placeholders", "section_indexes"):
+        # `logic_inputs` joined the files a decipher reads when Task 27 gave
+        # `--with-proposals` its second kind of name.
+        for name in ("logic_ids", "placeholders", "section_indexes", "logic_inputs"):
             source_file = OVERRIDES_DIR / f"{name}.toml"
             if source_file.exists():
                 shutil.copy(source_file, fake / f"{name}.toml")
         monkeypatch.setattr("idleonwikibot.repos.overrides.OVERRIDES_DIR", fake)
         load.cache_clear()
         save_indexes_table.cache_clear()
+        logic_inputs_table.cache_clear()
 
         bundle = tmp_path / "N.js"
         bundle.write_bytes(
@@ -216,10 +220,14 @@ class TestWithProposalsAndMarkdown:
         finally:
             load.cache_clear()
             save_indexes_table.cache_clear()
+            logic_inputs_table.cache_clear()
 
         out = capsys.readouterr().out
         assert "WARNING" in out
         assert str(destination) in out
+        # The warning has to name both kinds of proposal, or a reader who only
+        # turned the flag on for input names will not know what else went in.
+        assert "save slots and rule inputs" in out
         page = (destination / "Demo.md").read_text(encoding="utf-8")
         assert "42 ?Some guess" in page
 

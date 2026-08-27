@@ -397,7 +397,12 @@ class SaveIndex:
     """
 
     container: str
-    index: int
+    #: The literal slot numbers, outermost first. ``(369,)`` is
+    #: ``save.OptionsListAccount[369]``; ``(11, 37)`` is ``save.Holes[11][37]``.
+    #: A path rather than one number because the save is not flat: 1,051 of the
+    #: corpus's reads go two brackets deep, 35 go three and 7 go four, and until
+    #: this was a path there was no way to write any of them down.
+    path: tuple[int, ...]
     name: str
     #: `confirmed` -- checked by a person, and printed in the logic.
     #: `proposed` -- has evidence, has nobody's word for it, and stays out.
@@ -412,9 +417,39 @@ class SaveIndex:
     def is_confirmed(self) -> bool:
         return self.verdict == CONFIRMED
 
+    @property
+    def slot(self) -> str:
+        """``Holes[11][37]``, the way the deciphered logic writes it."""
+        return self.container + "".join(f"[{index}]" for index in self.path)
+
+
+def _slot_path(entry: dict[str, Any]) -> tuple[int, ...]:
+    """The path an entry names, written either way.
+
+    ``index = 11`` and ``path = [11]`` mean the same thing, and both spellings
+    are kept: the flat case is the overwhelming majority and is shorter to
+    hand-write, and 135 entries were already written that way. Giving both is
+    refused rather than resolved -- an entry that says two things about which
+    slot it names is a mistake to be shown, not a precedence rule to invent.
+    """
+    named = "index" in entry, "path" in entry
+    if named == (True, True):
+        raise ValueError(
+            f"A save-index entry gives both index and path: {entry}. "
+            "One or the other -- `index = 11` is `path = [11]`."
+        )
+    if named == (False, False):
+        raise KeyError("path")
+    if "index" in entry:
+        return (int(entry["index"]),)
+    steps = entry["path"]
+    if not isinstance(steps, list) or not steps:
+        raise ValueError(f"A save-index entry's path is not a list of numbers: {entry}")
+    return tuple(int(step) for step in steps)
+
 
 @lru_cache(maxsize=1)
-def save_indexes() -> dict[tuple[str, int], SaveIndex]:
+def save_indexes() -> dict[tuple[str, tuple[int, ...]], SaveIndex]:
     """Every recorded save-slot name, keyed by container and index.
 
     Raises:
@@ -423,12 +458,12 @@ def save_indexes() -> dict[tuple[str, int], SaveIndex]:
             reach the logic without anybody having agreed to it, or sit in the
             file looking answered while naming nothing.
     """
-    found: dict[tuple[str, int], SaveIndex] = {}
+    found: dict[tuple[str, tuple[int, ...]], SaveIndex] = {}
     for entry in load("save_indexes").get("entry", []):
         try:
             recorded = SaveIndex(
                 container=str(entry["container"]),
-                index=int(entry["index"]),
+                path=_slot_path(entry),
                 name=str(entry["name"]),
                 verdict=str(entry["verdict"]),
                 source=str(entry["source"]),
@@ -440,14 +475,72 @@ def save_indexes() -> dict[tuple[str, int], SaveIndex]:
             ) from None
         if recorded.verdict not in (CONFIRMED, PROPOSED):
             raise ValueError(
-                f"{recorded.container}[{recorded.index}] has verdict "
+                f"{recorded.slot} has verdict "
                 f"{recorded.verdict!r}, not {CONFIRMED}/{PROPOSED}."
             )
-        found[(recorded.container, recorded.index)] = recorded
+        found[(recorded.container, recorded.path)] = recorded
     return found
 
 
-def confirmed_save_indexes() -> dict[tuple[str, int], str]:
+@dataclass(frozen=True, slots=True)
+class LogicInput:
+    """What one input of one logic rule is for.
+
+    A name belongs to one rule. `t` is the atom in ``AtomCollider.AtomBonuses``
+    and something else in the next branch, so a global binding would be wrong
+    hundreds of times over -- which is why the key carries the rule.
+    """
+
+    #: ``Function.Branch``, as the deciphered pages name it.
+    rule: str
+    #: The minified parameter, e.g. ``t``.
+    input: str
+    name: str
+    #: `confirmed` -- checked by a person, and printed unmarked.
+    #: `proposed` -- has evidence, has nobody's word for it, and is printed
+    #: only under ``--with-proposals``, marked.
+    verdict: str
+    evidence: str
+
+    @property
+    def is_confirmed(self) -> bool:
+        return self.verdict == CONFIRMED
+
+
+@lru_cache(maxsize=1)
+def logic_inputs() -> dict[tuple[str, str], LogicInput]:
+    """Every recorded input name, keyed by rule and minified parameter.
+
+    Raises:
+        ValueError: If an entry is missing a field or carries an unknown
+            verdict. Same reasoning as :func:`save_indexes`: a half-recorded
+            name would either reach the logic with nobody having agreed to it,
+            or sit in the file looking answered while naming nothing.
+    """
+    found: dict[tuple[str, str], LogicInput] = {}
+    for entry in load("logic_inputs").get("input", []):
+        try:
+            recorded = LogicInput(
+                rule=str(entry["rule"]),
+                input=str(entry["input"]),
+                name=str(entry["name"]),
+                verdict=str(entry["verdict"]),
+                evidence=str(entry["evidence"]),
+            )
+        except KeyError as missing:
+            raise ValueError(
+                f"A logic-input entry has no {missing} field: {entry}"
+            ) from None
+        if recorded.verdict not in (CONFIRMED, PROPOSED):
+            raise ValueError(
+                f"{recorded.rule} input {recorded.input!r} has verdict "
+                f"{recorded.verdict!r}, not {CONFIRMED}/{PROPOSED}."
+            )
+        found[(recorded.rule, recorded.input)] = recorded
+    return found
+
+
+def confirmed_save_indexes() -> dict[tuple[str, tuple[int, ...]], str]:
     """The save-slot names a person has actually agreed to, and only those."""
     return {
         key: entry.name

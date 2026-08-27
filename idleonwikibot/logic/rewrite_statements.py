@@ -68,8 +68,33 @@ class Statements(NodeRenderer):
         return prefix, self._node(test)
 
     def _n_for_statement(self, node: Node) -> str:
+        """A C-style ``for``, with its initialiser lifted above the loop.
+
+        ``for (init; cond; step) body`` is ``init; while (cond) { body; step }``
+        -- the initialiser runs exactly once, before the first test -- so
+        hoisting it out is meaning-preserving whatever it holds. The compiler
+        writes several initialisers welded together with the comma operator, and
+        flattening those into the header produced a `for (` whose head ran to
+        three lines and whose condition was not on the first of them.
+
+        It also stopped anything downstream from reading the loop. The peephole
+        parses the rewriter's text back by indentation, so a header spanning
+        three lines came out as two loose statements and a block whose header
+        was the tail of the real one -- and the adjacent-collapse pass then
+        folded the counter's ``s = 0`` into that tail, turning ``s < t`` into
+        ``0 < t``: a condition that never changes, printed as though it were the
+        game's. That was live on the corpus until this.
+
+        The *increment* clause stays in the header. It runs once per iteration,
+        and hoisting it would be the change of meaning this is careful not to
+        make. Measured on 1.20a: 179 of the 280 ``for`` statements carry a comma
+        initialiser and **none of the 280 carries an increment at all** -- the
+        compiler folds the step into the body -- so nothing in this corpus tests
+        that branch and it is written to be right rather than to be exercised.
+        """
+        hoisted = self._for_initialiser(node)
         parts = []
-        for label in ("initializer", "condition", "increment"):
+        for label in ("condition", "increment"):
             child = self._field(node, label)
             if child is not None:
                 rendered = self._node(child).strip().rstrip(";")
@@ -77,7 +102,17 @@ class Statements(NodeRenderer):
                     parts.append(rendered)
         body = self._field(node, "body")
         rendered_body = _indent(self._node(body)) if body is not None else ""
-        return f"for ({'; '.join(parts)}):\n{rendered_body}"
+        return f"{hoisted}for ({'; '.join(parts)}):\n{rendered_body}"
+
+    def _for_initialiser(self, node: Node) -> str:
+        """The loop's initialisers as their own lines, ending in a newline."""
+        child = self._field(node, "initializer")
+        if child is None:
+            return ""
+        rendered = self._node(child).strip().rstrip(";").strip()
+        if not rendered:
+            return ""
+        return rendered + "\n"
 
     def _n_while_statement(self, node: Node) -> str:
         condition = self._field(node, "condition")

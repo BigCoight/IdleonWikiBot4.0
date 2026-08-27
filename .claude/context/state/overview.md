@@ -116,13 +116,17 @@ Measured, not estimated. Re-measure before trusting it.
   `Spelunky[34]`, `Spelunky[37]`, `HolesInfo[52]`. The maintainer deferred these on
   2026-08-25 — "leave them for now" — so the bindings stand and the item is open
   on purpose.
-- **595 save slots proposed and none confirmed**, in `docs/save-slots.md`.
-  Task 24, 2026-08-27, reopening the dead end below. 949 slots are written
-  somewhere in the bundle; 368 of those only ever with a constant, and 648 more
-  are read and never written, which is the ceiling nothing moves. 135 names are
-  transcribed by hand from `idleon-efficiency` and 110 of them are reached
-  independently by a write. Confirm into `overrides/save_indexes.toml`; only a
-  `confirmed` entry is printed in the logic, so no formula has changed yet.
+- **813 save slots proposed and none confirmed**, in `docs/save-slots.md`.
+  Task 24 reopened the dead end below; Task 27 made a slot a **path**, so
+  `save.Holes[11][37]` is expressible and the write finder can see it. **1,420
+  slots are written somewhere in the bundle**, from 949 -- 471 of the new ones
+  two or more brackets deep -- and 848 are read and never written, which is the
+  ceiling nothing moves. Task 24's 949/648 was a depth-1 measurement and the
+  report says so. 143 names are transcribed by hand from `idleon-efficiency`;
+  `Holes[11]` was removed from that set, because it is read as nine different
+  things and no name belongs on the row. Confirm into
+  `overrides/save_indexes.toml`; only a `confirmed` entry is printed in the
+  logic, so no formula has changed yet.
 
 One item left this list on 2026-08-25 and is not coming back:
 

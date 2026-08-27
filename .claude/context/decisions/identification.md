@@ -935,3 +935,57 @@ confirmed, M proposed` prints after the underlying command runs, so a reader
 can calibrate how much of what they saw was somebody's word against how much
 is still a guess. Counted on `Annotator`, which is constructed fresh per
 `Decipherer` and per CLI invocation, so the counts belong to one run.
+
+## Task 27's decisions, awaiting numbers
+
+Task 27, 2026-08-27, extending Task 24's atlas.
+
+**A save slot is keyed by a path of any depth, and `index = N` still means
+`path = [N]`.** `overrides/save_indexes.toml` could only say `index = 11`, so
+`save.Breeding[2][4]` -- the read the maintainer asked about -- was not
+expressible at all, and the annotator put `Holes[11]`'s row name on the wrong
+bracket: `save.Holes[11 ?Bell extra calculations][37]` over a jar count.
+
+Depth is a list rather than a pair because the corpus needs it: of **1,051
+two-dimensional reads across 486 distinct paths and 45 containers**, 1,009 are
+two deep, 35 are three and 7 are four. Keeping `index = N` as a synonym leaves
+all 135 existing entries untouched and keeps the common flat case short to
+hand-write. A shorter path still names its own bracket, so a row name and a slot
+name coexist: `save.Holes[1 ?Villager levels][3]`.
+
+**`find_slot_writes` and `find_slot_reads` walk the chain, and that is where the
+depth earns its keep.** They required the subscript's object to be
+`getGameAttribute("X")` directly, so every deep write was invisible. Walking down
+a chain of numeric subscripts to the base finds **8,867 writes across 1,420
+distinct slots**, from 8,077 across 949 -- **471 of the new ones are deep**, and
+2,687 deep reads across 711 distinct slots. `Holes[11]` alone has 40+ deep slots
+written, which is the row with no honest name at depth 1 turning out to be
+nameable one level down.
+
+**`docs/save-slots.md` is regenerated and says what moved.** Task 24's
+949-written / 648-read-never-written ceiling was a depth-1 measurement, and a
+reader comparing the two would otherwise find two ceilings and nothing
+explaining the gap.
+
+**`Holes[11]` is removed from the atlas and `Holes[9]` is narrowed.** The brief
+asked whether any of the 16 transcribed `Holes` entries name a *row* as though
+it were a slot. Fourteen do not -- `Holes[1]` really is villager levels, one per
+villager. Two do:
+
+- **`Holes[11]` is a grab-bag.** `idleon-efficiency` reads it as `ownedJars`
+  [37], `gloomieKills` [28], `golemKills` [63], `bestScore` [8], `highestRound`
+  [73/74/75], `maxTime` [index + 65], and a cavren layer and resource at
+  `[index * 2 (+ 1)]`. `schematic.extraCalculations = holeData[11]` is one
+  consumer taking the whole row, not the row's meaning. No name belongs on it at
+  that depth, so the entry goes and the finding is written into the file's
+  header as the worked example.
+- **`Holes[9]` is half right.** `schematic.wellSediment = holeData[9]` and
+  `noteData = holeData[9].slice(10, 20)` -- two blocks in one row. Narrowed to
+  the slots it is true of.
+
+**Two of the brief's stated reasons were wrong, and the conclusions survive
+anyway.** `GemItemsPurchased` is written at **39 indices, not 0-7** -- but not at
+125, so that read is still read-and-never-written. `Breeding` does have deep
+writes, at `(0,0) (0,1) (1,0) (1,1) (1,2) (1,3) (3,8)` -- but not at `(2,4)`, so
+`save.Breeding[2][4]` becomes *expressible* without becoming *known*. That is
+Task 24's ceiling, not a gap this key change closes.

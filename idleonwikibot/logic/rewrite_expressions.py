@@ -14,6 +14,7 @@ from __future__ import annotations
 
 from tree_sitter import Node
 
+from idleonwikibot.logic.engine_names import SCRIPT
 from idleonwikibot.logic.rewrite_base import (
     CACHE_CONTAINERS,
     CACHE_PREFIX,
@@ -28,9 +29,15 @@ from idleonwikibot.logic.rewrite_base import (
     WORD_OPERATORS,
     _is_atomic,
     _is_num_literal,
+    _unwrap,
     plain_number,
 )
 from idleonwikibot.logic.rewrite_idioms import Idioms
+
+#: Stencyl's collection helpers, two of which have a settled reading. Named
+#: here rather than in `engine_names` because this is about how a call is
+#: *printed*, and that module is about what a letter *is*.
+UTILS = "Utils"
 
 
 class Expressions(Idioms):
@@ -48,6 +55,11 @@ class Expressions(Idioms):
         name = self.text(node)
         if name in self._inlined:
             return self._inlined[name]
+        # An input's name is per-rule and beats the global table: `t` means one
+        # thing in this branch and another in the next, which is exactly what a
+        # global rename could not express.
+        if name in self.inputs:
+            return self.inputs[name]
         return self.names.get(name, name)
 
     def _n_true(self, node: Node) -> str:
@@ -88,6 +100,12 @@ class Expressions(Idioms):
             if arguments is not None
             else ""
         )
+        engine = self._receiver(constructor)
+        if engine:
+            # `new l()` is a `haxe.ds.StringMap` because the bundle registers it
+            # as one, so this is a reading rather than a guess -- which is what
+            # takes it out of decision 22's reach.
+            return f"new {engine}({args})"
         name = self._node(constructor) if constructor is not None else "?"
         return f"new {name}({args})"
 
@@ -143,6 +161,15 @@ class Expressions(Idioms):
         if operator == "!" and arg.type == "number":
             # `!0` is true, `!1` is false.
             return "false" if rendered == "1" else "true"
+        if operator == "!":
+            negated = self._negated_membership(arg)
+            if negated is not None:
+                # `!Utils.contains(x, y)` is `y not in x`. Printed here rather
+                # than as `!y in x`, which is a different claim: `!` binds to
+                # the left operand and the sentence comes out saying the wrong
+                # thing. The same shape `.indexOf` already had (decision 61's
+                # sibling in `rewrite_idioms._index_test`), one call along.
+                return negated
         return f"{operator}{rendered}"
 
     def _n_ternary_expression(self, node: Node) -> str:
@@ -185,6 +212,13 @@ class Expressions(Idioms):
         # `.h.` is the Haxe map's backing object; it carries no meaning.
         if name == "h":
             return self._node(obj)
+        engine = self._receiver(obj)
+        if engine is not None:
+            # `y.replace` is `StringTools.replace`, and the bundle says so. A
+            # bare member of the script helper keeps a qualifier even though a
+            # *call* on it drops one, because an unqualified `mpx` would read as
+            # a variable the formula had set.
+            return f"{engine or SCRIPT.rsplit('.', 1)[-1]}.{name}"
         if name == "length":
             # `Object.keys(x).length` asks how many keys `x` has, which is
             # `len(x)`. The intermediate list of keys is JavaScript's way of
@@ -235,12 +269,61 @@ class Expressions(Idioms):
         if keys is not None:
             return f"keys({keys})"
 
+        # Last, so that every handler which already understands the call has
+        # had its turn. `Math` and each scene's `ActorEvents_579` are registered
+        # classes too, and `floor(x)` and `ResearchStuff(...)` are what those
+        # should read as -- naming the receiver first would have undone both.
+        if callee.type == "member_expression":
+            engine = self._receiver(self._field(callee, "object"))
+            if engine is not None:
+                return self._engine_call(engine, name, args)
+
         # Anything still here is named by the game, so it is worth recording as
         # something this rule uses -- unless it is JavaScript's own machinery,
         # which was being listed as game logic in the Uses line of 74 rules.
         if name not in ENGINE_CALLS:
             self.calls.add(name)
         return f"{self._node(callee)}({', '.join(args)})"
+
+    def _negated_membership(self, node: Node) -> str | None:
+        """``y not in x`` when ``node`` is a ``Utils.contains(x, y)`` call."""
+        inner = _unwrap(node)
+        if inner.type != "call_expression":
+            return None
+        callee = self._field(inner, "function")
+        arguments = self._field(inner, "arguments")
+        if callee is None or arguments is None or callee.type != "member_expression":
+            return None
+        if self._receiver(self._field(callee, "object")) != UTILS:
+            return None
+        if self._callee_name(callee) != "contains":
+            return None
+        args = [self._node(a) for a in arguments.named_children]
+        if len(args) != 2:
+            return None
+        return f"{args[1]} not in {args[0]}"
+
+    def _engine_call(self, owner: str, name: str, args: list[str]) -> str:
+        """A call on a class the bundle names, printed as what it is.
+
+        Two of Stencyl's utilities have a settled reading and are given it, on
+        the same proof Task 11 used for `.indexOf`: the bundle's own
+        ``Utils.contains`` is a loop comparing each element and returning a
+        boolean, and ``Utils.mapCount`` counts ``Object.keys(x.h)``. Read in the
+        bundle rather than guessed from the name.
+
+        None of these goes into :attr:`calls`. They are the engine's own
+        machinery, and listing `randomInt` in a rule's Uses line as though it
+        were a piece of Idleon is the mistake `call` and `keys` were excluded
+        for.
+        """
+        if owner == UTILS:
+            if name == "contains" and len(args) == 2:
+                return f"{args[1]} in {args[0]}"
+            if name == "mapCount" and len(args) == 1:
+                return f"len({args[0]})"
+        joined = ", ".join(args)
+        return f"{name}({joined})" if not owner else f"{owner}.{name}({joined})"
 
     def _callee_name(self, callee: Node) -> str:
         if callee.type == "member_expression":

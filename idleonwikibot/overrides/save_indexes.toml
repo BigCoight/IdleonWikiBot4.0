@@ -13,6 +13,43 @@
 #   evidence = "written in `_customEvent_EmperorDed`; idleon-efficiency reads
 #               OptLacc[369] as emperor.emperorKills"
 #
+# ## A slot may be any number of brackets deep
+#
+# The save is not flat. `save.Holes[11][37]` is the number of jar types owned,
+# and until this file took a path there was no way to write it down -- the key
+# was `(container, one index)`, so the only name that could be recorded landed
+# on `[11]` and was printed over whatever the read went on to do.
+#
+#   [[entry]]
+#   container = "Holes"
+#   path = [11, 37]
+#   name = "Jar types owned"
+#
+# `index = 11` and `path = [11]` mean the same thing; both spellings are read,
+# and giving both in one entry is an error rather than a precedence rule.
+# Measured on 1.20a: of 1,051 two-dimensional reads across 486 distinct paths,
+# 1,009 are two brackets deep, 35 are three and 7 are four.
+#
+# Every depth is looked up independently, so a row name and a slot name can both
+# appear on one read: `save.Holes[1 ?Villager levels][3]`.
+#
+# ## Do not name a row that holds several unrelated things
+#
+# This is the wrong-depth mistake, and it is decision 22's failure arriving by a
+# route that does not look like guessing. `Holes[11]` was recorded here as "Bell
+# extra calculations", because `idleon-efficiency` writes
+# `schematic.extraCalculations = holeData[11]`. But that is one consumer taking
+# the whole row: the same file reads `holeData[11][37]` as owned jars, `[28]` as
+# gloomie kills, `[63]` as golem kills, `[8]` as a dawg-den best score, `[73]`,
+# `[74]` and `[75]` as monument rounds, `[index + 65]` as a challenge time and
+# `[index * 2 (+ 1)]` as a cavren's layer and resource. No single name belongs on
+# the row, so the entry was removed (Task 27, 2026-08-27) rather than left to
+# print over nine different things.
+#
+# `Holes[9]` was narrowed for the same reason and to a lesser degree: it holds
+# well sediment in its first ten slots and a separate notes block in
+# `slice(10, 20)`.
+#
 # ## Only `confirmed` binds
 #
 # A `proposed` entry is written down and read by the report; it never reaches the
@@ -1074,18 +1111,92 @@ evidence = "`schematic.sedimentMulti = holeData[8]`, data/domain/world-5/hole/ho
 [[entry]]
 container = "Holes"
 index = 9
-name = "Well sediment"
+name = "Well sediment (slots 0-9)"
 verdict = "proposed"
 source = "idleon-efficiency"
-evidence = "`schematic.wellSediment = holeData[9]`, data/domain/world-5/hole/hole.tsx:825."
+evidence = "`schematic.wellSediment = holeData[9]`, hole.tsx:825 -- but the same file reads `holeData[9].slice(10, 20)` as note data at hole.tsx:649, so the row holds two blocks and the name is true only of the first."
+
+# The nine things `Holes[11]` is actually read as, each on its own slot. These
+# are the first entries this file could not have held before it took a path,
+# and they are why the row's own name had to go.
 
 [[entry]]
 container = "Holes"
-index = 11
-name = "Bell extra calculations"
+path = [11, 8]
+name = "Dawg den best score"
 verdict = "proposed"
 source = "idleon-efficiency"
-evidence = "`schematic.extraCalculations = holeData[11]`, data/domain/world-5/hole/hole.tsx:826."
+evidence = "`hole.dawgDen.bestScore = holeData[11][8]`, data/domain/world-5/hole/hole.tsx:890."
+
+[[entry]]
+container = "Holes"
+path = [11, 28]
+name = "Gloomie kills"
+verdict = "proposed"
+source = "idleon-efficiency"
+evidence = "`measurement.gloomieKills = holeData[11][28]`, data/domain/world-5/hole/hole.tsx:837."
+
+[[entry]]
+container = "Holes"
+path = [11, 29]
+name = "Pocket upgrade linked god 1"
+verdict = "proposed"
+source = "idleon-efficiency"
+evidence = "`pocketUpgrade.linkedGods.push(holeData[11][29])`, data/domain/world-5/hole/hole.tsx:802."
+
+[[entry]]
+container = "Holes"
+path = [11, 30]
+name = "Pocket upgrade linked god 2"
+verdict = "proposed"
+source = "idleon-efficiency"
+evidence = "`pocketUpgrade.linkedGods.push(holeData[11][30])`, data/domain/world-5/hole/hole.tsx:805."
+
+[[entry]]
+container = "Holes"
+path = [11, 37]
+name = "Jar types owned"
+verdict = "proposed"
+source = "idleon-efficiency"
+evidence = "`const ownedJars = holeData[11][37]`, data/domain/world-5/hole/hole.tsx:900."
+
+[[entry]]
+container = "Holes"
+path = [11, 63]
+name = "Golem kills"
+verdict = "proposed"
+source = "idleon-efficiency"
+evidence = "`measurement.golemKills = holeData[11][63]`, data/domain/world-5/hole/hole.tsx:838."
+
+[[entry]]
+container = "Holes"
+path = [11, 73]
+name = "Bravery monument highest round"
+verdict = "proposed"
+source = "idleon-efficiency"
+evidence = "`braveryMonument.highestRound = holeData[11][73]`, data/domain/world-5/hole/hole.tsx:848."
+
+[[entry]]
+container = "Holes"
+path = [11, 74]
+name = "Justice monument highest round"
+verdict = "proposed"
+source = "idleon-efficiency"
+evidence = "`justiceMonument.highestRound = holeData[11][74]`, data/domain/world-5/hole/hole.tsx:852."
+
+[[entry]]
+container = "Holes"
+path = [11, 75]
+name = "Wisdom monument highest round"
+verdict = "proposed"
+source = "idleon-efficiency"
+evidence = "`wisdomMonument.highestRound = holeData[11][75]`, data/domain/world-5/hole/hole.tsx:856."
+
+# `Holes[11]` deliberately has no entry. It is a grab-bag row -- owned jars at
+# [37], gloomie kills at [28], golem kills at [63], a best score at [8],
+# monument rounds at [73]-[75] -- and the name it used to carry here,
+# "Bell extra calculations", was one consumer reading the whole row. See the
+# wrong-depth note at the top of this file. Name its slots with a `path`.
 
 [[entry]]
 container = "Holes"

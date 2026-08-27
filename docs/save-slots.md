@@ -18,6 +18,20 @@ same name.** `save.Research[12]` is the player's research levels, not row
 wrong labels on 13 of 14 slots, and it is why this subject was closed
 once already.
 
+**A slot is a path, and these numbers moved when it became one.** Task
+24 measured 949 written slots and 648 read but never written, and that
+was a *depth-1* measurement: the finders stopped at the first subscript,
+so every `Holes[11][37]` was counted as a write to `Holes[11]` and no
+deeper slot existed as far as they were concerned. They now walk the
+whole chain of literal subscripts, which is why the written count is
+larger here. Nothing about the game changed and no method got better --
+the older figures were true of what was being looked at.
+
+A read is counted where it *ends*. `Holes[11][37]` is a read of
+`Holes[11][37]`, not also of `Holes[11]`: counting the prefixes too
+would say a row was read every time any one of its slots was, which is
+true of the array and useless about the slot.
+
 ## The ceiling
 
 What this method reaches and what it cannot, in numbers that add up.
@@ -25,13 +39,13 @@ What this method reaches and what it cannot, in numbers that add up.
 |  | Slots |
 | --- | --- |
 | Containers with a numbered slot | 122 |
-| **Written somewhere in the bundle** | **949** |
-| -- of those, proposed here | 595 |
-| -- of those, written only with constants and unnameable this way | 368 |
-| ---- of those, only ever 0 or 1, so flags | 282 |
-| -- written but never read back | 194 |
-| **Read but never written -- untouchable by this method** | **648** |
-| Distinct slots seen at all | 1597 |
+| **Written somewhere in the bundle** | **1420** |
+| -- of those, proposed here | 813 |
+| -- of those, written only with constants and unnameable this way | 623 |
+| ---- of those, only ever 0 or 1, so flags | 493 |
+| -- written but never read back | 381 |
+| **Read but never written -- untouchable by this method** | **848** |
+| Distinct slots seen at all | 2268 |
 
 A slot written only with constants cannot be named from what is written,
 however obvious the constant looks: `x[47] = 10` says a ten went in and
@@ -46,9 +60,9 @@ many does the write-inference reach on its own?
 
 |  | Slots |
 | --- | --- |
-| Transcribed by hand from that project | 135 |
-| -- also reached by a write here | 110 |
-| -- no write reaches them, so transcription is the only evidence | 25 |
+| Transcribed by hand from that project | 143 |
+| -- also reached by a write here | 117 |
+| -- no write reaches them, so transcription is the only evidence | 26 |
 | -- naming nothing the other names | 11 |
 | Confirmed by a person so far | 0 |
 
@@ -80,11 +94,11 @@ strongest evidence.
 
 | Kind | Slots |
 | --- | --- |
-| [From what is written](#from-what-is-written) | 167 |
-| [Counters](#counters) | 260 |
-| [From the enclosing function](#from-the-enclosing-function) | 118 |
-| [From their neighbours](#from-their-neighbours) | 25 |
-| [Reached only by transcription](#reached-only-by-transcription) | 25 |
+| [From what is written](#from-what-is-written) | 193 |
+| [Counters](#counters) | 419 |
+| [From the enclosing function](#from-the-enclosing-function) | 148 |
+| [From their neighbours](#from-their-neighbours) | 27 |
+| [Reached only by transcription](#reached-only-by-transcription) | 26 |
 
 ### From what is written
 
@@ -97,26 +111,23 @@ The game puts something named into the slot. The strongest evidence there is, an
 | `save.DummyList[2]` | PlayerDATABASE | reads `NodeLength`, `NodeX`, `PlayerDATABASE`; written in `_event_Results`, `_event_01sec`, `_event_RiftETC` | 7 | 119 |
 | `save.OptionsList[12]` | NONdummies | reads `NONdummies`; written in `_event_Quests2`, `_customEvent_scroll` | 3 | 92 |
 | `save.OptionsList[3]` | NONdummies | reads `NONdummies`; written in `_event_Chest`, `_event_ConsumeFood`, `_event_STAMPS2` | 8 | 91 |
-| `save.DummyList[1]` | CauldronInfo | reads `PixelHelperActor`, `DummyNumber5`, `DummyNumber4`, `CauldronInfo`; written in `_event_Results`, `_event_01sec`, `_event_PLAY` | 4 | 86 |
-| `save.OptionsList[13]` | CSdummyL | reads `DNSM`, `CSdummyL`; written in `_customBlock_LoadPlayerInfo`, `_customBlock_CloudSAVE` | 4 | 83 |
-| `save.CauldronInfo[8]` | CSdummyL | reads `DNSM`, `CSdummyL`; written in `_customBlock_initialize1`, `_customBlock_CloudSAVE`, `_customEvent_LoadAllData` | 4 | 58 |
+| `save.DummyList[1]` | CauldronInfo | reads `PixelHelperActor`, `DummyNumber5`, `DummyNumber4`, `CauldronInfo`; written in `_event_Results`, `_event_01sec`, `_event_PLAY` | 4 | 78 |
 | `save.Rift[0]` | Rift level | reads `PixelHelperActor`; written in `_customBlock_OnPlayStart2`, `_event_01secsailing`; idleon-efficiency: Rift level | 2 | 54 |
-| `save.Cards[2]` | CardPreset | reads `DummyMap`, `CardEquip`, `CardPreset`; written in `_customBlock_LoadPlayerInfo`, `_customBlock_initialize2`, `_event_Release` | 4 | 53 |
 | `save.NodeX[9]` | SceneEvents_n | reads `SceneEvents_n` | 85 | 40 |
+| `save.Cards[2]` | CardPreset | reads `DummyMap`, `CardEquip`, `CardPreset`; written in `_customBlock_LoadPlayerInfo`, `_customBlock_initialize2`, `_event_Release` | 4 | 35 |
 | `save.DummyList2[0]` | -- | reads `DummyText`; written in `_event_5`, `_customBlock_initialize3` | 2 | 35 |
 | `save.NodeX[7]` | SceneEvents_n | reads `SceneEvents_n` | 115 | 34 |
-| `save.ObolEquippedOrder[0]` | -- | reads `DummyMap`, `DummyList`; written in `_customBlock_LoadPlayerInfo` | 2 | 33 |
 | `save.NodeX[8]` | SceneEvents_n | reads `SceneEvents_n` | 98 | 30 |
 | `save.NodeX[6]` | SceneEvents_n | reads `SceneEvents_n` | 125 | 28 |
 | `save.NodeX[12]` | SceneEvents_n | reads `SceneEvents_n` | 51 | 24 |
+| `save.EquipmentOrder[0][0]` | StartingHat | reads `CustomLists`, `StartingHat`; written in `_event_CreationINFO` | 3 | 22 |
 | `save.NodeX[10]` | SceneEvents_n | reads `SceneEvents_n` | 71 | 22 |
+| `save.OptionsList[13]` | CSdummyL | reads `DNSM`, `CSdummyL`; written in `_customBlock_LoadPlayerInfo`, `_customBlock_CloudSAVE` | 4 | 21 |
 | `save.OptionsListAccount[169]` | Number2Letter | reads `Number2Letter`; written in `_customBlock_OnPlayStart3`, `_event_Released` | 2 | 21 |
 | `save.DummyList3[1]` | NPCdialogue | reads `NPCdialogue`; written in `_customEvent_TalkToNPC` | 2 | 20 |
-| `save.OptionsList[11]` | CSdummyL | reads `DNSM`, `CSdummyL`; written in `_customBlock_LoadPlayerInfo`, `_customBlock_CloudSAVE` | 4 | 20 |
 | `save.NodeX[5]` | SceneEvents_n | reads `SceneEvents_n` | 136 | 19 |
-| `save.PostOfficeInfo[3]` | -- | reads `DummyMap`, `DummyList2`; written in `_customBlock_LoadPlayerInfo`, `_customBlock_initialize1` | 3 | 19 |
 | `save.NodeX[11]` | SceneEvents_n | reads `SceneEvents_n` | 60 | 18 |
-| `save.ObolEquippedMap[2]` | -- | reads `DummyList2`; written in `_customBlock_WhenUPressPlayButton`, `_customEvent_LoadAllData` | 2 | 18 |
+| `save.ObolEquippedOrder[2][1]` | ObolRarities | reads `ItemDefinitionsGET`, `CustomLists`, `ObolRarities`; written in `_customBlock_WhenUPressPlayButton`, `_event_ObolUpgrades` | 2 | 18 |
 | `save.NodeX[1]` | SceneEvents_n | reads `SceneEvents_n` | 157 | 17 |
 | `save.Lv0[11]` | -- | reads `DummyNumber3` | 1 | 14 |
 | `save.Cards[3]` | CSetEq | reads `DummyMap`, `CSetEq`; written in `_customBlock_LoadPlayerInfo` | 1 | 13 |
@@ -125,18 +136,20 @@ The game puts something named into the slot. The strongest evidence there is, an
 | `save.NodeX[3]` | SceneEvents_n | reads `SceneEvents_n` | 148 | 12 |
 | `save.NodeX[4]` | SceneEvents_n | reads `SceneEvents_n` | 143 | 12 |
 | `save.NodeX[13]` | SceneEvents_n | reads `SceneEvents_n` | 38 | 12 |
-| `save.ObolEquippedMap[0]` | -- | reads `DummyMap`, `DummyList2`; written in `_customBlock_LoadPlayerInfo` | 2 | 12 |
+| `save.OptionsList[11]` | CSdummyL | reads `DNSM`, `CSdummyL`; written in `_customBlock_LoadPlayerInfo`, `_customBlock_CloudSAVE` | 4 | 12 |
 | `save.OptionsListAccount[38]` | GuildIcons | reads `CustomLists`, `GuildIcons`; written in `_customBlock_WhenUPressPlayButton`, `_event_5`, `_event_MultiplayerCheck` | 4 | 12 |
 | `save.Gaming[12]` | Number2Letter | reads `Number2Letter`; written in `_customBlock_OnPlayStart2`, `_event_release2` | 2 | 11 |
 | `save.NodeX[2]` | SceneEvents_n | reads `SceneEvents_n` | 155 | 11 |
 | `save.NodeY[9]` | SceneEvents_n | reads `SceneEvents_n` | 85 | 11 |
 | `save.OptionsList[10]` | NONdummies | reads `NONdummies`; written in `_event_Drawing`, `_event_QuestDesc`, `_customEvent_scrollio` | 3 | 11 |
+| `save.Ninja[102][9]` | Number2Letter | reads `CustomLists`, `NinjaInfo`, `Number2Letter`; written in `_event_9` | 1 | 10 |
 | `save.NodeX[14]` | SceneEvents_n | reads `SceneEvents_n` | 31 | 10 |
 | `save.NodeLength[9]` | NodeX | reads `NodeX` | 85 | 9 |
 | `save.NodeX[15]` | SceneEvents_n | reads `SceneEvents_n` | 25 | 9 |
 | `save.NodeX[16]` | SceneEvents_n | reads `SceneEvents_n` | 20 | 9 |
+| `save.ObolEquippedOrder[0]` | -- | reads `DummyMap`, `DummyList`; written in `_customBlock_LoadPlayerInfo` | 2 | 9 |
 | `save.OptionsListAccount[474]` | InventoryOrder | reads `InventoryOrder`; written in `_customBlock_QuestComplete` | 2 | 9 |
-| `save.TalPresetATTACKS[0]` | PlayerDATABASE | reads `PlayerDATABASE`; written in `_customBlock_initialize2`, `_customBlock_OnPlayStart3` | 2 | 9 |
+| `save.CauldronInfo[8]` | CSdummyL | reads `DNSM`, `CSdummyL`; written in `_customBlock_initialize1`, `_customBlock_CloudSAVE`, `_customEvent_LoadAllData` | 4 | 8 |
 | `save.NodeX[17]` | SceneEvents_n | reads `SceneEvents_n` | 14 | 8 |
 | `save.SuperDL[0]` | StarQuests | reads `CustomLists`, `StarQuests` | 1 | 8 |
 | `save.DummyList3[2]` | NPCdialogue | reads `NPCdialogue`; written in `_customEvent_TalkToNPC` | 2 | 7 |
@@ -146,6 +159,7 @@ The game puts something named into the slot. The strongest evidence there is, an
 | `save.NodeLength[7]` | SceneEvents_n | reads `NodeX`, `SceneEvents_n` | 115 | 6 |
 | `save.NodeX[18]` | SceneEvents_n | reads `SceneEvents_n` | 12 | 6 |
 | `save.OptionsListAccount[61]` | WorldSelected | reads `FamilyValuesMap`, `WorldSelected`; written in `_event_Menutype` | 2 | 6 |
+| `save.Holes[11][83]` | Number2Letter | reads `Number2Letter`; written in `_event_caverns617` | 2 | 5 |
 | `save.NONdummies[10]` | -- | reads `DummyNumber`, `DummyNumber3`; written in `_event_Companions`, `_event_servertime` | 4 | 5 |
 | `save.NodeLength[6]` | SceneEvents_n | reads `NodeX`, `SceneEvents_n` | 125 | 5 |
 | `save.NodeX[20]` | SceneEvents_n | reads `SceneEvents_n` | 8 | 5 |
@@ -154,21 +168,31 @@ The game puts something named into the slot. The strongest evidence there is, an
 | `save.OptionsListAccount[36]` | OptionsList | reads `OptionsList`; written in `_event_Options`, `_customBlock_WhenUPressPlayButton` | 2 | 5 |
 | `save.OptionsListAccount[172]` | Best W2 dummy DPS | reads `PixelHelperActor`; idleon-efficiency: Best W2 dummy DPS | 1 | 5 |
 | `save.OptionsListAccount[219]` | Highest crop OG, as a power of two | reads `FarmPlot`; idleon-efficiency: Highest crop OG, as a power of two | 1 | 5 |
+| `save.PostOfficeInfo[3]` | -- | reads `DummyMap`, `DummyList2`; written in `_customBlock_LoadPlayerInfo`, `_customBlock_initialize1` | 3 | 5 |
+| `save.GamingSprout[26][1]` | -- | reads `DummyNumber3`; written in `_event_Click2`, `_customEvent_W5stuffzz` | 2 | 4 |
 | `save.NodeLength[4]` | SceneEvents_n | reads `NodeX`, `SceneEvents_n`; written in `_customEvent_EmperorDed` | 144 | 4 |
 | `save.NodeLength[5]` | SceneEvents_n | reads `NodeX`, `SceneEvents_n`; written in `_event_Boss0Death` | 137 | 4 |
 | `save.OptionsListAccount[40]` | StarQuests | reads `CustomLists`, `SSignInfoUI`, `StarQuests`; written in `_customBlock_WhenUPressPlayButton`, `_event_` | 3 | 4 |
 | `save.OptionsListAccount[340]` | -- | reads `DummyNumber`; written in `_customEvent_Tasks` | 1 | 4 |
 | `save.OptionsListAccount[345]` | -- | reads `DummyNumber`; written in `_customEvent_Tasks` | 1 | 4 |
 | `save.OptionsListAccount[346]` | -- | reads `DummyNumber`; written in `_customEvent_Tasks` | 1 | 4 |
+| `save.Sushi[4][2]` | Research | reads `Research`; written in `_customEvent_ResearchStuffs` | 1 | 4 |
+| `save.CookMaster[1][3]` | ItemQuantity | reads `ItemQuantity`; written in `_event_InvItem4custom` | 1 | 3 |
+| `save.Holes[11][33]` | PixelHelperActor | reads `PixelHelperActor`; written in `_customBlock_MonsterKill` | 1 | 3 |
+| `save.Holes[11][34]` | PixelHelperActor | reads `PixelHelperActor`; written in `_customBlock_MonsterKill` | 1 | 3 |
+| `save.Holes[11][35]` | PixelHelperActor | reads `PixelHelperActor`; written in `_customBlock_MonsterKill` | 1 | 3 |
+| `save.Holes[11][36]` | PixelHelperActor | reads `PixelHelperActor`; written in `_customBlock_MonsterKill` | 1 | 3 |
+| `save.Holes[11][38]` | Jars | reads `Jars`; written in `_customBlock_OnPlayStart3`, `_customEvent_CavernStuffz2` | 2 | 3 |
+| `save.Holes[11][39]` | Jars | reads `Jars`; written in `_customBlock_OnPlayStart3`, `_customEvent_CavernStuffz2` | 2 | 3 |
 | `save.LvTotal0[0]` | PlayerDATABASE | reads `PlayerDATABASE`; written in `_event_PLAY` | 2 | 3 |
-| `save.MapBon[1]` | -- | reads `DummyList2`; written in `_customBlock_OnPlayStart4` | 1 | 3 |
 | `save.NodeLength[8]` | NodeX | reads `NodeX` | 98 | 3 |
 | `save.NodeX[21]` | SceneEvents_n | reads `SceneEvents_n` | 8 | 3 |
+| `save.ObolEquippedMap[0]` | -- | reads `DummyMap`, `DummyList2`; written in `_customBlock_LoadPlayerInfo` | 2 | 3 |
 | `save.OptionsListAccount[13]` | OptionsList | reads `OptionsList`; written in `_event_Options` | 1 | 3 |
 | `save.OptionsListAccount[125]` | Sailing | reads `Sailing`; written in `_customBlock_CastAttack2`, `_event_Every1sec` | 2 | 3 |
 | `save.OptionsListAccount[342]` | Gaming | reads `Gaming`; written in `_event_release2` | 2 | 3 |
 | `save.SkillLevelsMAX[625]` | CauldronInfo | reads `CauldronInfo`; written in `_customBlock_TotalTalentPoints`, `_event_CAULDRON` | 2 | 3 |
-| `save.TalPresetLISTS[0]` | PlayerDATABASE | reads `PlayerDATABASE`; written in `_customBlock_initialize2`, `_customBlock_OnPlayStart3` | 2 | 3 |
+| `save.Breeding[1][0]` | PetStats | reads `CustomLists`, `PetStats`; written in `_customBlock_OnPlayStart2` | 1 | 2 |
 | `save.NONdummies[5]` | indexOf | reads `CustomLists`, `MapName`, `indexOf`; written in `_event_PLAY` | 3 | 2 |
 | `save.NodeLength[12]` | SceneEvents_n | reads `NodeX`, `SceneEvents_n` | 51 | 2 |
 | `save.NodeY[2]` | SceneEvents_n | reads `SceneEvents_n` | 155 | 2 |
@@ -192,10 +216,11 @@ The game puts something named into the slot. The strongest evidence there is, an
 | `save.OptionsListAccount[384]` | Prismatic bubbles | reads `Number2Letter`; written in `_event_released`; idleon-efficiency: Prismatic bubbles | 1 | 2 |
 | `save.OptionsListAccount[451]` | GlobalTime | reads `TimeAway`, `GlobalTime`; written in `_event_2` | 1 | 2 |
 | `save.Rift[2]` | UserInfo | reads `UserInfo`; written in `_customBlock_OnPlayStart2`, `_customBlock_ActionBlock`, `_event_01secsailing` | 4 | 2 |
-| `save.RoyalMaps[1]` | -- | reads `DummyList2`; written in `_customBlock_initialize4` | 1 | 2 |
 | `save.SkillLevelsMAX[87]` | CauldronInfo | reads `CauldronInfo`; written in `_customBlock_TotalTalentPoints` | 1 | 2 |
 | `save.SkillLevelsMAX[266]` | CauldronInfo | reads `CauldronInfo`; written in `_customBlock_TotalTalentPoints` | 1 | 2 |
 | `save.SkillLevelsMAX[446]` | CauldronInfo | reads `CauldronInfo`; written in `_customBlock_TotalTalentPoints` | 1 | 2 |
+| `save.Breeding[1][1]` | PetStats | reads `CustomLists`, `PetStats`; written in `_customBlock_OnPlayStart2` | 1 | 1 |
+| `save.Breeding[1][2]` | PetStats | reads `CustomLists`, `PetStats`; written in `_customBlock_OnPlayStart2` | 1 | 1 |
 | `save.NONdummies[30]` | GlobalTime | reads `TimeAway`, `GlobalTime` | 1 | 1 |
 | `save.NONdummies[31]` | GlobalTime | reads `TimeAway`, `GlobalTime`; written in `_event_Menutype`, `_event_map` | 4 | 1 |
 | `save.NodeX[27]` | SceneEvents_n | reads `SceneEvents_n` | 1 | 1 |
@@ -208,6 +233,7 @@ The game puts something named into the slot. The strongest evidence there is, an
 | `save.NodeY[13]` | SceneEvents_n | reads `SceneEvents_n` | 38 | 1 |
 | `save.NodeY[14]` | SceneEvents_n | reads `SceneEvents_n` | 31 | 1 |
 | `save.ObolEquippedMap[1]` | -- | reads `DummyList2`; written in `_customBlock_WhenUPressPlayButton`, `_customEvent_LoadAllData` | 2 | 1 |
+| `save.ObolEquippedMap[2]` | -- | reads `DummyList2`; written in `_customBlock_WhenUPressPlayButton`, `_customEvent_LoadAllData` | 2 | 1 |
 | `save.OptionsListAccount[191]` | -- | reads `DummyNumber` | 1 | 1 |
 | `save.OptionsListAccount[448]` | GlobalTime | reads `TimeAway`, `GlobalTime`; written in `_event_MinigamesRELEASE` | 1 | 1 |
 | `save.OptionsListAccount[481]` | GlobalTime | reads `TimeAway`, `GlobalTime` | 1 | 1 |
@@ -217,8 +243,15 @@ The game puts something named into the slot. The strongest evidence there is, an
 | `save.SkillLevelsMAX[267]` | CauldronInfo | reads `CauldronInfo`; written in `_customBlock_TotalTalentPoints` | 1 | 1 |
 | `save.SkillLevelsMAX[447]` | CauldronInfo | reads `CauldronInfo`; written in `_customBlock_TotalTalentPoints` | 1 | 1 |
 | `save.SteamAchieve[27]` | OptionsListAccount | reads `OptionsListAccount` | 1 | 1 |
+| `save.TalPresetATTACKS[0]` | PlayerDATABASE | reads `PlayerDATABASE`; written in `_customBlock_initialize2`, `_customBlock_OnPlayStart3` | 2 | 1 |
+| `save.TalPresetLISTS[0]` | PlayerDATABASE | reads `PlayerDATABASE`; written in `_customBlock_initialize2`, `_customBlock_OnPlayStart3` | 2 | 1 |
 | `save.CardPreset[0]` | PlayerDATABASE | reads `PlayerDATABASE`; written in `_customBlock_initialize2` | 1 | 0 |
 | `save.ExpReq0[11]` | Lv0 | reads `Lv0`; written in `_customBlock_IncreaseExpREQ` | 1 | 0 |
+| `save.MapBon[1]` | -- | reads `DummyList2`; written in `_customBlock_OnPlayStart4` | 1 | 0 |
+| `save.NONdummies[34][0]` | DungUpg | reads `DungUpg` | 1 | 0 |
+| `save.NONdummies[34][1]` | DungUpg | reads `DungUpg` | 1 | 0 |
+| `save.NONdummies[34][2]` | DungUpg | reads `DungUpg` | 1 | 0 |
+| `save.NONdummies[34][3]` | DungUpg | reads `DungUpg` | 1 | 0 |
 | `save.NodeLength[10]` | SceneEvents_n | reads `NodeX`, `SceneEvents_n` | 71 | 0 |
 | `save.NodeLength[11]` | NodeX | reads `NodeX`; written in `_customEvent_TrollDed` | 61 | 0 |
 | `save.NodeLength[13]` | NodeX | reads `NodeX` | 38 | 0 |
@@ -254,11 +287,18 @@ The game puts something named into the slot. The strongest evidence there is, an
 | `save.ObolInventorySlotsOwned[2]` | GemItemsPurchased | reads `GemItemsPurchased` | 1 | 0 |
 | `save.ObolInventorySlotsOwned[3]` | GemItemsPurchased | reads `GemItemsPurchased` | 1 | 0 |
 | `save.OptionsList[5]` | MinigameHiscores | reads `FamilyValuesMap`, `MinigameHiscores`; written in `_event_PopupButtons`, `_customBlock_CloudSAVE` | 5 | 0 |
+| `save.RoyalMaps[1]` | -- | reads `DummyList2`; written in `_customBlock_initialize4` | 1 | 0 |
 | `save.SkillLevelsMAX[627]` | Tasks | reads `Tasks`; written in `_customEvent_TaskShopPurchase` | 1 | 0 |
 | `save.SkillLevelsMAX[630]` | Tasks | reads `Tasks`; written in `_customEvent_TaskShopPurchase` | 1 | 0 |
 | `save.SkillLevelsMAX[634]` | Tasks | reads `Tasks`; written in `_customEvent_TaskShopPurchase` | 1 | 0 |
 | `save.SkillLevelsMAX[651]` | Tasks | reads `Tasks`; written in `_customEvent_TaskShopPurchase` | 1 | 0 |
 | `save.SkillLevelsMAX[652]` | Tasks | reads `Tasks`; written in `_customEvent_TaskShopPurchase` | 1 | 0 |
+| `save.TalPresetATTACKS[0][0]` | AttackLoadout | reads `AttackLoadout`; written in `_event_3` | 1 | 0 |
+| `save.TalPresetATTACKS[0][1]` | AttackLoadout | reads `AttackLoadout`; written in `_event_3` | 1 | 0 |
+| `save.TalPresetATTACKS[0][2]` | AttackLoadout | reads `AttackLoadout`; written in `_event_3` | 1 | 0 |
+| `save.TalPresetATTACKS[0][3]` | AttackLoadout | reads `AttackLoadout`; written in `_event_3` | 1 | 0 |
+| `save.TalPresetATTACKS[0][4]` | AttackLoadout | reads `AttackLoadout`; written in `_event_3` | 1 | 0 |
+| `save.TalPresetATTACKS[0][5]` | AttackLoadout | reads `AttackLoadout`; written in `_event_3` | 1 | 0 |
 
 ### Counters
 
@@ -268,24 +308,28 @@ The slot is stepped up or down from its own value, so it counts something. What 
 | --- | --- | --- | --- | --- |
 | `save.OptionsList[6]` | -- | reads `SceneEvents_n` | 639 | 817 |
 | `save.NONdummies[0]` | -- | written in `onScroll` | 1 | 127 |
-| `save.DummyList[0]` | -- | written in `_event_Results`, `_event_PLAY` | 3 | 87 |
 | `save.OptionsListAccount[25]` | -- | written in `_customBlock_WhenUPressPlayButton`, `_customBlock_OnPlayStart2`, `_customBlock_OnPlayStart3` | 26 | 82 |
+| `save.DummyList[0]` | -- | written in `_event_Results`, `_event_PLAY` | 3 | 75 |
 | `save.OptionsList[1]` | -- | reads `OptionsListAccount`; written in `_event_Attacks`, `_event_BankingPCAtks` | 10 | 65 |
+| `save.Ninja[102][0]` | -- | written in `_event_RiftETC`, `_event_8`, `_event_9` | 8 | 63 |
 | `save.OptionsList[14]` | -- | written in `_event_Menutype` | 2 | 62 |
 | `save.Divinity[25]` | Gods unlocked | written in `_customBlock_OnPlayStart2`; idleon-efficiency: Gods unlocked | 3 | 57 |
 | `save.OptionsListAccount[325]` | -- | written in `_event_KILL`, `_customBlock_OnPlayStart3`, `_customBlock_OnPlayStart4` | 47 | 55 |
 | `save.OptionsListAccount[10]` | -- | written in `_event_Click2` | 2 | 52 |
+| `save.Holes[11][80]` | -- | written in `_event_caverns617` | 2 | 50 |
 | `save.OptionsListAccount[11]` | -- | written in `_event_Click2` | 2 | 48 |
 | `save.OptionsListAccount[185]` | -- | written in `_customBlock_OnPlayStart3`, `_event_2` | 12 | 43 |
 | `save.NONdummies[25]` | -- | written in `_customEvent_DungeonStuffsZ`, `_customEvent_Dungeon2Eventc` | 11 | 42 |
+| `save.Holes[11][19]` | -- | written in `_event_cavern45` | 2 | 39 |
 | `save.AnvilPAstats[2]` | -- | written in `_event_AnvilTab` | 2 | 33 |
-| `save.OptionsListAccount[351]` | -- | beside `PixelHelperActor[23]` | 1 | 33 |
+| `save.OptionsListAccount[351]` | -- | beside `GamingSprout[32][1]`, `PixelHelperActor[23]` | 1 | 33 |
 | `save.OptionsListAccount[494]` | -- | written in `_event_8` | 2 | 33 |
 | `save.OptionsListAccount[32]` | -- | written in `_event_PLAY`, `_customEvent_MakePurchase` | 9 | 31 |
 | `save.OptionsListAccount[310]` | -- | reads `ItemQuantity`, `CustomLists`, `NinjaInfo`; written in `_event_InvItem6custom`, `_event_`, `_event_Events` | 26 | 31 |
 | `save.OptionsListAccount[74]` | Arcade balls | written in `_event_Click2`, `_customBlock_initialize1`, `_customBlock_WhenUPressPlayButton`; idleon-efficiency: Arcade balls | 25 | 30 |
 | `save.OptionsListAccount[311]` | Event shop bonuses owned | reads `Number2Letter`; written in `_event_`, `_event_4`; idleon-efficiency: Event shop bonuses owned | 2 | 29 |
 | `save.Gaming[0]` | -- | written in `_customBlock_removeitems`, `_customBlock_OnPlayStart2`, `_event_release2` | 10 | 28 |
+| `save.GamingSprout[32][1]` | -- | written in `_customBlock_OnPlayStart2`, `_event_release2` | 5 | 28 |
 | `save.OptionsListAccount[369]` | Emperor kills | written in `_customEvent_EmperorDed`, `_event_3`; idleon-efficiency: Emperor kills | 2 | 28 |
 | `save.OptionsListAccount[231]` | Current sneaking mastery | written in `_event_RiftETC`; idleon-efficiency: Current sneaking mastery | 3 | 27 |
 | `save.NONdummies[24]` | -- | beside `NONdummies[12]`, `NONdummies[14]`, `NONdummies[15]` | 7 | 24 |
@@ -300,33 +344,49 @@ The slot is stepped up or down from its own value, so it counts something. What 
 | `save.OptionsListAccount[75]` | Arcade gold balls | reads `DummyNumber5`; written in `_event_InvItem6custom`, `_customEvent_PachiStuff`, `_customEvent_PachiStuff2`; idleon-efficiency: Arcade gold balls | 17 | 20 |
 | `save.OptionsListAccount[87]` | Time until next egg | reads `ItemQuantity`; written in `_event_InvItem4custom`, `_event_AFKTime`, `_event_007sec`; idleon-efficiency: Time until next egg | 6 | 20 |
 | `save.OptionsList[19]` | -- | written in `_event_MenuButtons1st` | 2 | 19 |
+| `save.Refinery[0][0]` | -- | written in `_event_8` | 1 | 19 |
+| `save.Ninja[102][1]` | -- | written in `_customBlock_removeitems`, `_event_8`, `_event_9` | 6 | 18 |
+| `save.Spelunk[4][6]` | -- | written in `_event_10` | 2 | 18 |
 | `save.Divinity[24]` | Current divinity points | written in `_customBlock_OnPlayStart2`, `_customBlock_OnPlayStart3`, `_event_4`; idleon-efficiency: Current divinity points | 8 | 17 |
 | `save.Dream[0]` | -- | written in `_customBlock_AFKcode`, `_customBlock_OnPlayStart3`, `_event_3` | 7 | 17 |
 | `save.OptionsListAccount[72]` | Dungeon credits | written in `_customBlock_WhenUPressPlayButton`, `_customBlock_ItemUsed`, `_customEvent_ItemPickupInTheFirstPlace`; idleon-efficiency: Dungeon credits | 7 | 17 |
 | `save.OptionsListAccount[102]` | -- | written in `_customBlock_ArbitraryCode`, `_event_Every1sec` | 15 | 17 |
 | `save.OptionsListAccount[195]` | -- | written in `_event_BossDoor2`, `_event_Every1sec` | 6 | 17 |
 | `save.OptionsListAccount[383]` | -- | written in `_event_CAULDRON`, `_event_released`, `_event_InvItem6custom` | 11 | 17 |
+| `save.Sailing[1][0]` | -- | written in `_customBlock_OnPlayStart3`, `_event_release`, `_event_4` | 5 | 17 |
 | `save.Gaming[11]` | -- | written in `_customBlock_OnPlayStart4`, `_customEvent_GardenETC` | 4 | 16 |
 | `save.Lv0[6]` | -- | beside `Lv0[4]`, `Lv0[5]`, `OptionsListAccount[266]` | 2 | 16 |
 | `save.OptionsListAccount[289]` | -- | written in `_customBlock_AFKcode`, `_customEvent_OpenEventBox2`, `_event_2` | 9 | 16 |
 | `save.OptionsListAccount[454]` | Pearls owned | written in `_customEvent_DungeonPickup`, `_event_Reef`, `_event_10`; idleon-efficiency: Pearls owned | 7 | 16 |
 | `save.OptionsListAccount[464]` | Clamworks promotion level | written in `_customBlock_OnPlayStart4`, `_event_10`; idleon-efficiency: Clamworks promotion level | 2 | 16 |
+| `save.Holes[11][20]` | -- | written in `_event_cavern45` | 1 | 15 |
 | `save.OptionsListAccount[39]` | -- | written in `_customBlock_WhenUPressPlayButton`, `_event_InvItem6custom` | 4 | 15 |
 | `save.OptionsListAccount[187]` | -- | written in `_customBlock_OnPlayStart3`, `_event_2` | 4 | 15 |
 | `save.OptionsListAccount[253]` | Orion feathers owned | written in `_customBlock_AFKcode`, `_customEvent_OpenEventBox2`, `_customEvent_OwlStuffz`; idleon-efficiency: Orion feathers owned | 7 | 15 |
 | `save.OptionsListAccount[267]` | Poppy fishes owned | written in `_event_2`, `_event_Kangaroo`, `_customEvent_OwlStuffz`; idleon-efficiency: Poppy fishes owned | 5 | 15 |
 | `save.OptionsListAccount[477]` | -- | reads `DummyList`; written in `_event_Quests2`, `_event_MultiplayerCheck` | 5 | 15 |
 | `save.PlayerStuff[0]` | -- | reads `DNSM`, `TimeAway`, `Player`, `GlobalTime`, `CurrentMap`, `CustomLists`, `WorshipBASEinfos`; written in `_customBlock_CastAttack2`, `_customBlock_AFKgains`, `_event_3` | 7 | 15 |
+| `save.Bubba[0][0]` | -- | written in `_customBlock_AFKcode`, `_customEvent_OpenEventBox2`, `_event_HatsBubba` | 7 | 14 |
+| `save.CookMaster[1][0]` | -- | written in `_customBlock_OnPlayStart4` | 3 | 14 |
 | `save.Divinity[39]` | Collider particles | written in `_customEvent_BubbleHoldDown`, `_customBlock_OnPlayStart3`, `_customBlock_ActionBlock`; idleon-efficiency: Collider particles | 6 | 14 |
 | `save.OptionsListAccount[71]` | Dungeon XP | written in `_customBlock_WhenUPressPlayButton`, `_customBlock_ItemUsed`, `_customEvent_ItemPickupInTheFirstPlace`; idleon-efficiency: Dungeon XP | 3 | 14 |
 | `save.OptionsListAccount[124]` | -- | written in `_event_` | 3 | 14 |
+| `save.Sushi[4][0]` | -- | reads `Research`; written in `_customBlock_OnPlayStart4`, `_event_12`, `_event_SushiandRG` | 6 | 14 |
+| `save.DungUpg[4][3]` | -- | written in `_event_4` | 1 | 13 |
 | `save.OptionsListAccount[594]` | -- | written in `_event_11` | 2 | 13 |
+| `save.Bubba[0][1]` | -- | written in `_customBlock_AFKcode`, `_customEvent_OpenEventBox2`, `_event_12` | 8 | 12 |
+| `save.GamingSprout[27][5]` | -- | written in `_event_Gaming` | 2 | 12 |
+| `save.GamingSprout[32][2]` | -- | written in `_event_release2` | 3 | 12 |
 | `save.OptionsListAccount[44]` | -- | written in `_event_MultiplayerCheck`, `_event_Updating` | 9 | 12 |
 | `save.OptionsListAccount[55]` | -- | reads `CustomLists`, `SkullShopDesc`, `Lab`; written in `_event_Click2`, `_event_5`, `_event_killroy` | 6 | 12 |
 | `save.OptionsListAccount[324]` | Arcade cosmic balls | written in `_event_InvItem6custom`, `_event_Release`, `_event_Events`; idleon-efficiency: Arcade cosmic balls | 10 | 12 |
 | `save.OptionsListAccount[370]` | -- | written in `_customBlock_OnPlayStart4`, `_event_3`, `_event_Every1sec` | 5 | 12 |
 | `save.OptionsListAccount[394]` | -- | written in `_customEvent_DungeonPickup` | 6 | 12 |
 | `save.OptionsListAccount[425]` | -- | written in `_event_Divchange` | 3 | 12 |
+| `save.Research[7][3]` | -- | written in `_customBlock_AFKcode`, `_event_InvItem6custom`, `_event_8` | 6 | 12 |
+| `save.Summon[3][0]` | -- | written in `_event_5`, `_event_12`, `_customEvent_SummonStuff` | 9 | 12 |
+| `save.GamingSprout[28][2]` | -- | written in `_event_2` | 1 | 11 |
+| `save.Holes[11][37]` | Jar types owned | written in `_event_caverns617`; idleon-efficiency: Jar types owned | 1 | 11 |
 | `save.NONdummies[26]` | -- | written in `_event_PARTYACTIONS`, `_customEvent_DungeonStuffsZ`, `_customEvent_Dungeon2Event` | 6 | 11 |
 | `save.OptionsListAccount[15]` | -- | written in `_customBlock_ActionBlock`, `_event_OnActor2` | 4 | 11 |
 | `save.OptionsListAccount[16]` | -- | written in `_customBlock_ActionBlock`, `_event_KeyDrop` | 4 | 11 |
@@ -336,6 +396,8 @@ The slot is stepped up or down from its own value, so it counts something. What 
 | `save.OptionsListAccount[56]` | -- | written in `_customBlock_ActionBlock`, `_event_OnActor` | 4 | 11 |
 | `save.OptionsListAccount[362]` | Compass dust collected, lifetime | written in `_customEvent_DungeonPickup`; idleon-efficiency: Compass dust collected, lifetime | 5 | 11 |
 | `save.OptionsListAccount[512]` | -- | written in `_event_Release`, `_event_` | 3 | 11 |
+| `save.RoyalG[3][2]` | -- | written in `_event_SushiandRG` | 2 | 11 |
+| `save.Sushi[4][4]` | -- | written in `_customEvent_sushistuff2` | 2 | 11 |
 | `save.Gaming[4]` | -- | written in `_event_release2` | 1 | 10 |
 | `save.NONdummies[47]` | -- | written in `_event_KILL`, `_event_Click2` | 2 | 10 |
 | `save.NONdummies[57]` | -- | written in `_event_Release` | 2 | 10 |
@@ -353,8 +415,15 @@ The slot is stepped up or down from its own value, so it counts something. What 
 | `save.OptionsListAccount[434]` | Darts points owned | written in `_event_10`; idleon-efficiency: Darts points owned | 2 | 10 |
 | `save.Rift[1]` | Rift task progress | written in `_customBlock_OnPlayStart2`, `_customBlock_ActionBlock`, `_event_01secsailing`; idleon-efficiency: Rift task progress | 6 | 10 |
 | `save.SuperDL[1]` | -- | reads `CustomLists`, `StarQuests` | 2 | 10 |
+| `save.Sushi[4][3]` | -- | reads `Research`; written in `_event_SushiandRG`, `_customEvent_ResearchStuffs`, `_customEvent_sushistuff` | 5 | 10 |
+| `save.Bubba[0][4]` | -- | written in `_customBlock_AFKcode`, `_customEvent_OpenEventBox2`, `_customEvent_Bubbathings` | 6 | 9 |
 | `save.Gaming[5]` | -- | written in `_event_release2`, `_customEvent_GardenETC` | 2 | 9 |
 | `save.Gaming[13]` | -- | reads `GamingSprout`; written in `_customBlock_OnPlayStart4`, `_event_release2`, `_customEvent_SpelunkStuff` | 4 | 9 |
+| `save.GamingSprout[28][1]` | -- | written in `_event_Gaming` | 3 | 9 |
+| `save.Holes[11][21]` | -- | written in `_event_cavern45` | 2 | 9 |
+| `save.Holes[11][26]` | -- | written in `_customBlock_MonsterKill` | 1 | 9 |
+| `save.Holes[11][56]` | -- | written in `_customEvent_DungeonPickup`, `_event_caverns617` | 2 | 9 |
+| `save.Holes[11][81]` | -- | written in `_event_caverns617`, `_event_12` | 2 | 9 |
 | `save.OptionsListAccount[135]` | -- | written in `_customEvent_BubbleHoldDown`, `_event_7`, `_event_Every1sec` | 3 | 9 |
 | `save.OptionsListAccount[184]` | Fractal Island bonus progress | idleon-efficiency: Fractal Island bonus progress | 1 | 9 |
 | `save.OptionsListAccount[335]` | Grimoire elimination target count | written in `_customBlock_OnPlayStart3`, `_event_1secallMobDead`; idleon-efficiency: Grimoire elimination target count | 2 | 9 |
@@ -365,14 +434,31 @@ The slot is stepped up or down from its own value, so it counts something. What 
 | `save.OptionsListAccount[439]` | -- | written in `_customBlock_AFKcode`, `_event_Darts`, `_event_Every1sec` | 4 | 9 |
 | `save.OptionsListAccount[447]` | -- | written in `_event_MinigamesRELEASE`, `_event_Tome` | 2 | 9 |
 | `save.OptionsListAccount[484]` | -- | written in `_customBlock_OnPlayStart4`, `_event_Every1sec` | 4 | 9 |
+| `save.Research[7][4]` | -- | written in `_customEvent_MineheadStuff` | 1 | 9 |
 | `save.SkillLevels[505]` | -- | written in `_event_EveryNsecs` | 1 | 9 |
+| `save.Spelunk[4][0]` | -- | written in `_customBlock_ActionBlock`, `_event_Spelunking`, `_event_7` | 5 | 9 |
+| `save.Spelunk[4][8]` | -- | written in `_event_Spelunking` | 1 | 9 |
+| `save.Summon[3][2]` | -- | beside `Lab[14][18]`, `Lab[14][19]`, `Lab[14][20]` | 8 | 9 |
 | `save.AnvilPAstats[1]` | -- | written in `_event_AnvilTab` | 2 | 8 |
+| `save.CookMaster[1][1]` | -- | written in `_customBlock_OnPlayStart4` | 5 | 8 |
+| `save.GamingSprout[27][4]` | -- | written in `_event_Gaming` | 2 | 8 |
+| `save.Holes[7][15]` | -- | written in `_event_caverns617` | 1 | 8 |
 | `save.Lv0[5]` | -- | beside `Lv0[4]`, `Lv0[6]` | 2 | 8 |
 | `save.NONdummies[55]` | -- | written in `_customBlock_CastAttackofID1`, `_event_Boss0Death`, `_event_Boss1Death` | 8 | 8 |
 | `save.OptionsListAccount[113]` | -- | written in `_event_Click2`, `_customBlock_OnPlayStart2` | 4 | 8 |
 | `save.OptionsListAccount[161]` | -- | written in `_customEvent_DungeonPickup`, `_event_Released` | 2 | 8 |
+| `save.Research[7][8]` | -- | written in `_customBlock_OnPlayStart4`, `_event_`, `_event_4` | 5 | 8 |
+| `save.RoyalG[3][0]` | -- | written in `_customBlock_AFKcode`, `_customEvent_CollectAll` | 3 | 8 |
+| `save.RoyalG[3][7]` | -- | written in `_event_SushiandRG` | 2 | 8 |
+| `save.Spelunk[4][2]` | -- | written in `_event_Spelunking`, `_customEvent_SpelunkStuff2` | 2 | 8 |
+| `save.Spelunk[4][5]` | -- | written in `_event_10` | 3 | 8 |
+| `save.Spelunk[4][9]` | -- | reads `CustomLists`, `Spelunky`; written in `_event_Spelunking`, `_customEvent_SpelunkStuff2` | 2 | 8 |
+| `save.Tasks[4][0]` | -- | written in `_event_` | 1 | 8 |
+| `save.Breeding[3][8]` | -- | written in `_customBlock_ActionBlock`, `_event_release` | 5 | 7 |
 | `save.Gaming[7]` | -- | written in `_event_release2` | 1 | 7 |
 | `save.Gaming[9]` | -- | written in `_event_release2` | 4 | 7 |
+| `save.Holes[11][9]` | -- | written in `_event_caverns03` | 1 | 7 |
+| `save.Holes[11][22]` | -- | written in `_event_12`, `_customEvent_CavernStuffz` | 2 | 7 |
 | `save.OptionsListAccount[33]` | -- | reads `GemItemsPurchased`; written in `_event_PopupButtons`, `_event_Every1sec`, `_customEvent_MakePurchase` | 5 | 7 |
 | `save.OptionsListAccount[57]` | -- | written in `_customBlock_MonsterKill` | 2 | 7 |
 | `save.OptionsListAccount[89]` | Pet arena wave | written in `_customBlock_OnPlayStart2`, `_event_Drawing`; idleon-efficiency: Pet arena wave | 2 | 7 |
@@ -385,7 +471,16 @@ The slot is stepped up or down from its own value, so it counts something. What 
 | `save.OptionsListAccount[263]` | Orion feathers produced, lifetime | written in `_customBlock_AFKcode`, `_customEvent_OpenEventBox2`, `_customEvent_OwlStuffz`; idleon-efficiency: Orion feathers produced, lifetime | 5 | 7 |
 | `save.OptionsListAccount[416]` | -- | written in `_event_5` | 2 | 7 |
 | `save.OptionsListAccount[602]` | -- | written in `_customBlock_OnPlayStart4`, `_event_Release`, `_event_` | 4 | 7 |
+| `save.Research[7][2]` | -- | written in `_customBlock_ArbitraryCode`, `_event_Release`, `_event_` | 4 | 7 |
 | `save.AnvilPAstats[0]` | -- | reads `Lv0`, `SkillLevels`; written in `_event_AnvilProdCFShold`, `_event_InvItem6custom` | 2 | 6 |
+| `save.Bubba[0][7]` | -- | written in `_customBlock_AFKcode`, `_customEvent_OpenEventBox2`, `_event_HatsBubba` | 5 | 6 |
+| `save.CauldronInfo[0][0]` | -- | reads `OptionsListAccount`; written in `_event_Every1sec` | 2 | 6 |
+| `save.CauldronInfo[1][0]` | -- | reads `OptionsListAccount`; written in `_event_Every1sec` | 2 | 6 |
+| `save.CauldronInfo[2][0]` | -- | reads `OptionsListAccount`; written in `_event_Every1sec` | 2 | 6 |
+| `save.CauldronInfo[3][0]` | -- | reads `OptionsListAccount`; written in `_event_Every1sec` | 2 | 6 |
+| `save.DungUpg[3][4]` | -- | written in `_customBlock_OnPlayStart2` | 1 | 6 |
+| `save.Holes[1][0]` | -- | written in `_customBlock_OnPlayStart3` | 2 | 6 |
+| `save.Holes[9][3]` | -- | written in `_event_cavern45` | 1 | 6 |
 | `save.OptionsListAccount[29]` | -- | written in `_event_KILL`, `_customBlock_ArbitraryCode`, `_customBlock_WhenUPressPlayButton` | 10 | 6 |
 | `save.OptionsListAccount[114]` | -- | written in `_event_KILL` | 1 | 6 |
 | `save.OptionsListAccount[133]` | -- | written in `_event_7` | 2 | 6 |
@@ -404,10 +499,17 @@ The slot is stepped up or down from its own value, so it counts something. What 
 | `save.AnvilPAstats[3]` | -- | written in `_event_AnvilTab`, `_event_AnvilProdCFShold`, `_event_InvItem6custom` | 3 | 5 |
 | `save.AnvilPAstats[4]` | -- | written in `_event_AnvilTab`, `_event_AnvilProdCFShold`, `_event_InvItem6custom` | 3 | 5 |
 | `save.AnvilPAstats[5]` | -- | written in `_event_AnvilTab`, `_event_AnvilProdCFShold`, `_event_InvItem6custom` | 3 | 5 |
+| `save.CauldronP2W[5][0]` | -- | -- | 2 | 5 |
 | `save.Divinity[38]` | -- | written in `_event_4` | 3 | 5 |
+| `save.DungUpg[3][8]` | -- | written in `_customBlock_OnPlayStart2` | 1 | 5 |
 | `save.Exp0[11]` | -- | reads `DummyNumber4`; written in `_customBlock_giveEXP` | 2 | 5 |
 | `save.FarmUpg[19]` | -- | reads `GemItemsPurchased`; written in `_event_5`, `_event_Every1sec`, `_customEvent_MakePurchase` | 3 | 5 |
 | `save.Gaming[14]` | -- | written in `_event_Gaming`, `_event_release2` | 2 | 5 |
+| `save.Holes[11][24]` | -- | written in `_event_caverns617` | 1 | 5 |
+| `save.Holes[11][25]` | -- | written in `_event_caverns617`, `_event_Every1sec` | 3 | 5 |
+| `save.Holes[11][55]` | -- | written in `_customBlock_MonsterKill` | 1 | 5 |
+| `save.Holes[14][0]` | -- | written in `_customBlock_OnPlayStart3`, `_event_InvItem6custom` | 2 | 5 |
+| `save.Holes[33][0]` | -- | written in `_event_12` | 3 | 5 |
 | `save.NONdummies[1]` | -- | written in `_event_Quests2`, `_event_ConsumeFood` | 2 | 5 |
 | `save.OptionsListAccount[86]` | -- | written in `_event_release` | 5 | 5 |
 | `save.OptionsListAccount[92]` | -- | written in `_event_Release`, `_customEvent_MakePurchase` | 2 | 5 |
@@ -422,9 +524,23 @@ The slot is stepped up or down from its own value, so it counts something. What 
 | `save.OptionsListAccount[358]` | Compass moondust | written in `_customBlock_OnPlayStart4`, `_customEvent_DungeonPickup`; idleon-efficiency: Compass moondust | 2 | 5 |
 | `save.OptionsListAccount[480]` | -- | written in `_event_OwlEvent`, `_event_GrimoireVault`, `_event_3` | 5 | 5 |
 | `save.OptionsListAccount[486]` | Zenith clusters deposited | reads `ItemQuantity`; written in `_event_Reef`, `_event_10`; idleon-efficiency: Zenith clusters deposited | 2 | 5 |
+| `save.Research[7][5]` | -- | written in `_customEvent_ResearchStuffs`, `_customEvent_MineheadStuff` | 2 | 5 |
+| `save.Sailing[2][0]` | -- | written in `_event_release` | 1 | 5 |
 | `save.dummyActor[1]` | -- | written in `_customBlock_CastAttackofID1` | 1 | 5 |
+| `save.Bubba[0][8]` | -- | written in `_event_HatsBubba`, `_customEvent_Bubbathings` | 3 | 4 |
+| `save.Bubba[0][13]` | -- | written in `_customBlock_AFKcode`, `_event_HatsBubba` | 3 | 4 |
+| `save.Bubba[0][14]` | -- | written in `_event_HatsBubba`, `_customEvent_Bubbathings` | 2 | 4 |
+| `save.CauldronInfo[1][11]` | -- | written in `_event_Every1sec` | 1 | 4 |
+| `save.Holes[7][2]` | -- | written in `_event_12` | 1 | 4 |
+| `save.Holes[11][28]` | Gloomie kills | reads `DNSM`, `AlchVials`, `MultiKillPlay`; written in `_customBlock_MonsterKill`, `_customBlock_killmonsterQuest`; idleon-efficiency: Gloomie kills | 2 | 4 |
+| `save.Holes[11][63]` | Golem kills | reads `DNSM`, `AlchVials`, `MultiKillPlay`; written in `_customBlock_MonsterKill`, `_customBlock_killmonsterQuest`; idleon-efficiency: Golem kills | 2 | 4 |
+| `save.Holes[14][2]` | -- | written in `_customBlock_OnPlayStart3`, `_event_InvItem6custom` | 2 | 4 |
+| `save.Holes[18][5]` | -- | written in `_customEvent_CavernStuffz3` | 1 | 4 |
+| `save.Holes[33][1]` | -- | written in `_event_12` | 3 | 4 |
+| `save.Holes[33][2]` | -- | written in `_event_12` | 3 | 4 |
 | `save.NONdummies[6]` | -- | written in `_customBlock_PlaySound` | 3 | 4 |
 | `save.NONdummies[60]` | -- | beside `Gaming[8]` | 2 | 4 |
+| `save.Ninja[102][8]` | -- | written in `_event_8`, `_event_9`, `_event_Every1sec` | 4 | 4 |
 | `save.OptionsListAccount[62]` | -- | written in `_customEvent_BubbleHoldDown`, `_customEvent_AlchShopPurchase` | 3 | 4 |
 | `save.OptionsListAccount[98]` | Days since W4 miniboss kill | written in `_customBlock_OnPlayStart2`, `_customEvent_ItemDroppie`; idleon-efficiency: Days since W4 miniboss kill | 3 | 4 |
 | `save.OptionsListAccount[112]` | -- | written in `_customBlock_OnPlayStart2`, `_event_killroy` | 2 | 4 |
@@ -448,8 +564,24 @@ The slot is stepped up or down from its own value, so it counts something. What 
 | `save.OptionsListAccount[473]` | -- | written in `_event_clicknotice` | 1 | 4 |
 | `save.OptionsListAccount[485]` | -- | written in `_customBlock_OnPlayStart4`, `_event_5`, `_event_Every1sec` | 3 | 4 |
 | `save.OptionsListAccount[601]` | -- | written in `_event_12` | 1 | 4 |
+| `save.Sailing[2][1]` | -- | written in `_event_release` | 1 | 4 |
+| `save.Spelunk[4][1]` | -- | written in `_event_Spelunking`, `_customEvent_SpelunkStuff` | 2 | 4 |
+| `save.Spelunk[4][3]` | -- | written in `_customEvent_SpelunkStuff` | 1 | 4 |
 | `save.StatueG[0]` | -- | written in `_customBlock_QuestComplete`, `_customBlock_OnPlayStart4` | 4 | 4 |
+| `save.Sushi[4][1]` | -- | written in `_event_12` | 1 | 4 |
+| `save.Bubba[0][5]` | -- | written in `_event_HatsBubba`, `_event_12`, `_customEvent_Bubbathings` | 4 | 3 |
 | `save.FarmUpg[1]` | -- | written in `_event_5` | 2 | 3 |
+| `save.GamingSprout[25][0]` | -- | written in `_customBlock_OnPlayStart2`, `_customEvent_MakePurchase` | 2 | 3 |
+| `save.Holes[7][3]` | -- | written in `_customBlock_OnPlayStart3` | 2 | 3 |
+| `save.Holes[7][5]` | -- | written in `_customEvent_CavernStuffz` | 1 | 3 |
+| `save.Holes[7][10]` | -- | written in `_customEvent_CavernStuffz2` | 1 | 3 |
+| `save.Holes[7][13]` | -- | -- | 1 | 3 |
+| `save.Holes[9][0]` | -- | written in `_event_caverns03` | 2 | 3 |
+| `save.Holes[11][27]` | -- | reads `DNSM`, `AlchVials`, `MultiKillPlay`; written in `_customBlock_MonsterKill`, `_customBlock_killmonsterQuest` | 3 | 3 |
+| `save.Holes[11][32]` | -- | written in `_customEvent_ItemPickupInTheFirstPlace` | 1 | 3 |
+| `save.Holes[11][60]` | -- | reads `Jars`; written in `_customEvent_CavernStuffz2` | 3 | 3 |
+| `save.Holes[14][4]` | -- | written in `_customBlock_OnPlayStart3`, `_event_InvItem6custom` | 2 | 3 |
+| `save.Ninja[102][2]` | -- | written in `_customEvent_NinjaStuff` | 3 | 3 |
 | `save.OptionsList[32]` | -- | written in `_event_LevelUps` | 1 | 3 |
 | `save.OptionsListAccount[8]` | -- | written in `_event_Drawing`, `_event_Updating` | 2 | 3 |
 | `save.OptionsListAccount[9]` | -- | written in `_event_Drawing`, `_event_Updating` | 2 | 3 |
@@ -494,8 +626,33 @@ The slot is stepped up or down from its own value, so it counts something. What 
 | `save.OptionsListAccount[596]` | -- | written in `_customEvent_MineheadStuff` | 1 | 3 |
 | `save.OptionsListAccount[607]` | -- | written in `_customEvent_FarmingStuff`, `_event_Every1sec` | 4 | 3 |
 | `save.OptionsListAccount[668]` | -- | written in `_customBlock_killmonsterQuest` | 1 | 3 |
+| `save.Spelunk[4][4]` | -- | written in `_customEvent_SpelunkStuff` | 1 | 3 |
+| `save.Spelunk[17][6]` | -- | written in `_customEvent_W7stuffo` | 3 | 3 |
+| `save.Summon[2][0]` | -- | written in `_customBlock_removeitems` | 1 | 3 |
+| `save.Summon[3][1]` | -- | written in `_customEvent_SummonStuff` | 2 | 3 |
+| `save.Summon[3][3]` | -- | written in `_event_Every1sec` | 2 | 3 |
+| `save.Bubba[0][9]` | -- | written in `_customBlock_Bubbastuff`, `_customEvent_Bubbathings` | 2 | 2 |
+| `save.Bubba[0][10]` | -- | written in `_customBlock_Bubbastuff`, `_customEvent_Bubbathings` | 2 | 2 |
+| `save.Bubba[0][11]` | -- | written in `_customBlock_Bubbastuff`, `_customEvent_Bubbathings` | 2 | 2 |
+| `save.Bubba[0][12]` | -- | written in `_customBlock_Bubbastuff`, `_customEvent_Bubbathings` | 2 | 2 |
 | `save.CloudSaveCD[0]` | -- | written in `_customBlock_contributeGP`, `_event_InvItem5custom`, `_event_InvItem6custom` | 9 | 2 |
+| `save.DungUpg[3][5]` | -- | written in `_customBlock_OnPlayStart2` | 1 | 2 |
+| `save.DungUpg[3][6]` | -- | written in `_customBlock_OnPlayStart2` | 1 | 2 |
+| `save.DungUpg[3][7]` | -- | written in `_customBlock_OnPlayStart2` | 1 | 2 |
 | `save.Exp0[0]` | -- | reads `DummyNumberSafe`; written in `_customBlock_giveEXP`, `_customBlock_ItemUsed`, `_event_InvItem6custom` | 4 | 2 |
+| `save.Holes[7][0]` | -- | written in `_event_caverns03` | 1 | 2 |
+| `save.Holes[7][6]` | -- | written in `_event_caverns617` | 1 | 2 |
+| `save.Holes[7][8]` | -- | written in `_customBlock_MonsterKill` | 1 | 2 |
+| `save.Holes[7][9]` | -- | written in `_customBlock_OnPlayStart3` | 2 | 2 |
+| `save.Holes[7][12]` | -- | -- | 1 | 2 |
+| `save.Holes[7][14]` | -- | written in `_customBlock_MonsterKill` | 1 | 2 |
+| `save.Holes[9][14]` | -- | written in `_event_cavern45` | 1 | 2 |
+| `save.Holes[9][25]` | -- | written in `_customBlock_OnPlayStart3`, `_event_cavern45` | 3 | 2 |
+| `save.Holes[11][31]` | -- | written in `_customEvent_CavernStuffz3` | 2 | 2 |
+| `save.Holes[11][73]` | Bravery monument highest round | written in `_event_10`; idleon-efficiency: Bravery monument highest round | 1 | 2 |
+| `save.Holes[11][74]` | Justice monument highest round | written in `_event_10`; idleon-efficiency: Justice monument highest round | 1 | 2 |
+| `save.Holes[11][75]` | Wisdom monument highest round | written in `_event_11`; idleon-efficiency: Wisdom monument highest round | 1 | 2 |
+| `save.Holes[11][84]` | -- | written in `_event_InvItem6custom`, `_event_Every1sec` | 2 | 2 |
 | `save.NONdummies[3]` | -- | written in `_event_KILL`, `_event_Every5secs` | 3 | 2 |
 | `save.NONdummies[29]` | -- | written in `_customBlock_KilledMonsterType` | 3 | 2 |
 | `save.NONdummies[59]` | -- | -- | 2 | 2 |
@@ -522,9 +679,51 @@ The slot is stepped up or down from its own value, so it counts something. What 
 | `save.OptionsListAccount[514]` | -- | written in `_event_Release` | 2 | 2 |
 | `save.OptionsListAccount[603]` | -- | written in `_event_Release` | 1 | 2 |
 | `save.OptionsListAccount[604]` | -- | written in `_event_caverns617`, `_event_Every1sec` | 2 | 2 |
+| `save.RoyalG[3][5]` | -- | written in `_customBlock_MonsterKill` | 1 | 2 |
+| `save.Summon[2][1]` | -- | written in `_customBlock_removeitems` | 1 | 2 |
+| `save.Summon[2][2]` | -- | written in `_customBlock_removeitems` | 1 | 2 |
+| `save.Summon[2][3]` | -- | written in `_customBlock_removeitems` | 1 | 2 |
+| `save.Summon[2][4]` | -- | written in `_customBlock_removeitems` | 1 | 2 |
+| `save.AnvilCraftStatus[0][1]` | -- | written in `_event_ItemCraftcode` | 1 | 1 |
+| `save.AnvilCraftStatus[0][2]` | -- | written in `_event_ItemCraftcode` | 1 | 1 |
+| `save.AnvilCraftStatus[0][3]` | -- | written in `_event_ItemCraftcode` | 1 | 1 |
+| `save.AnvilCraftStatus[0][6]` | -- | written in `_event_ItemCraftcode` | 1 | 1 |
+| `save.AnvilCraftStatus[0][7]` | -- | written in `_event_ItemCraftcode` | 1 | 1 |
+| `save.AnvilCraftStatus[0][9]` | -- | written in `_event_ItemCraftcode` | 1 | 1 |
+| `save.AnvilCraftStatus[0][11]` | -- | written in `_event_ItemCraftcode` | 1 | 1 |
+| `save.AnvilCraftStatus[0][13]` | -- | written in `_event_ItemCraftcode` | 1 | 1 |
+| `save.AnvilCraftStatus[0][15]` | -- | written in `_event_ItemCraftcode` | 1 | 1 |
+| `save.AnvilCraftStatus[0][17]` | -- | written in `_event_ItemCraftcode` | 1 | 1 |
+| `save.AnvilCraftStatus[0][18]` | -- | written in `_event_ItemCraftcode` | 1 | 1 |
+| `save.AnvilCraftStatus[0][19]` | -- | written in `_event_ItemCraftcode` | 1 | 1 |
+| `save.CauldronInfo[0][11]` | -- | written in `_event_Every1sec` | 1 | 1 |
+| `save.CauldronInfo[1][2]` | -- | written in `_event_Every1sec` | 1 | 1 |
+| `save.CauldronInfo[3][8]` | -- | written in `_event_Every1sec` | 1 | 1 |
+| `save.CauldronInfo[3][9]` | -- | written in `_event_Every1sec` | 1 | 1 |
+| `save.CauldronP2W[2][1]` | -- | written in `_customBlock_OnPlayStart2` | 1 | 1 |
+| `save.DungUpg[3][0]` | -- | written in `_event_4` | 1 | 1 |
+| `save.DungUpg[3][1]` | -- | written in `_event_4` | 1 | 1 |
+| `save.DungUpg[3][2]` | -- | written in `_event_4` | 1 | 1 |
+| `save.DungUpg[3][3]` | -- | written in `_event_4` | 1 | 1 |
+| `save.DungUpg[3][9]` | -- | written in `_customBlock_OnPlayStart2` | 1 | 1 |
 | `save.Exp0[5]` | -- | written in `_event_002sec` | 1 | 1 |
 | `save.Exp0[8]` | -- | written in `_event_1secallMobDead` | 1 | 1 |
 | `save.Exp0[17]` | -- | written in `_customEvent_NinjaStuff` | 1 | 1 |
+| `save.Holes[2][1]` | -- | written in `_customBlock_OnPlayStart3` | 1 | 1 |
+| `save.Holes[2][2]` | -- | written in `_customBlock_OnPlayStart3` | 1 | 1 |
+| `save.Holes[2][3]` | -- | written in `_customBlock_OnPlayStart3` | 1 | 1 |
+| `save.Holes[7][4]` | -- | written in `_customEvent_CavernStuffz3` | 1 | 1 |
+| `save.Holes[11][6]` | -- | written in `_customEvent_ItemPickupInTheFirstPlace` | 1 | 1 |
+| `save.Holes[14][1]` | -- | written in `_customBlock_OnPlayStart3` | 1 | 1 |
+| `save.Holes[14][3]` | -- | written in `_customBlock_OnPlayStart3` | 1 | 1 |
+| `save.Holes[14][5]` | -- | written in `_customBlock_OnPlayStart3` | 1 | 1 |
+| `save.Holes[14][6]` | -- | written in `_event_InvItem6custom` | 1 | 1 |
+| `save.Holes[16][5]` | -- | written in `_customBlock_OnPlayStart3` | 1 | 1 |
+| `save.Sushi[4][5]` | -- | written in `_customEvent_sushistuff` | 1 | 1 |
+| `save.Sushi[4][6]` | -- | written in `_customEvent_sushistuff` | 1 | 1 |
+| `save.Sushi[4][7]` | -- | written in `_customEvent_sushistuff` | 1 | 1 |
+| `save.Tasks[4][2]` | -- | written in `_customBlock_WhenUPressPlayButton` | 1 | 1 |
+| `save.AnvilCraftStatus[3][50]` | -- | written in `_customBlock_OnPlayStart4` | 1 | 0 |
 | `save.OptionsListAccount[612]` | -- | written in `_event_8` | 1 | 0 |
 
 ### From the enclosing function
@@ -533,54 +732,56 @@ The write sits in a function the developer named. That says which system the slo
 
 | Slot | Proposed name | Evidence | Writes | Reads |
 | --- | --- | --- | --- | --- |
-| `save.Cards[1]` | -- | written in `_customEvent_LoadAllData` | 1 | 167 |
-| `save.Tasks[2]` | -- | written in `_customEvent_LoadAllData` | 1 | 141 |
-| `save.Tasks[1]` | -- | written in `_customEvent_LoadAllData` | 1 | 119 |
-| `save.Tasks[5]` | -- | written in `_customEvent_LoadAllData` | 1 | 83 |
-| `save.ObolEquippedOrder[2]` | -- | written in `_customEvent_LoadAllData` | 1 | 74 |
-| `save.PostOfficeInfo[1]` | -- | written in `_customEvent_LoadAllData` | 1 | 51 |
-| `save.CauldronJobs[1]` | -- | written in `_customEvent_LoadAllData` | 1 | 44 |
+| `save.Cards[1]` | -- | written in `_customEvent_LoadAllData` | 1 | 141 |
 | `save.DummyList3[0]` | -- | written in `_customEvent_TalkToNPC` | 2 | 42 |
 | `save.NONdummies[54]` | -- | written in `_customBlock_CastAttackofID1`, `_customBlock_initialize2`, `_customEvent_anotherThing` | 3 | 40 |
 | `save.Cards[0]` | -- | written in `_customEvent_LoadAllData` | 1 | 39 |
-| `save.NONdummies[34]` | -- | written in `_customBlock_initialize2`, `_customEvent_DungeonStuffsZ` | 4 | 38 |
-| `save.PostOfficeInfo[2]` | -- | written in `_customEvent_LoadAllData` | 1 | 36 |
-| `save.PostOfficeInfo[0]` | -- | written in `_customEvent_LoadAllData` | 1 | 33 |
-| `save.Tasks[0]` | -- | written in `_customEvent_LoadAllData` | 1 | 31 |
+| `save.OptionsList[13][2]` | -- | written in `_event_Quests2` | 5 | 35 |
 | `save.OptionsListAccount[37]` | -- | written in `_customBlock_initialize1`, `_customBlock_WhenUPressPlayButton`, `_event_5` | 5 | 30 |
 | `save.PlayerStuff[1]` | -- | written in `_event_resetTalPresets` | 1 | 26 |
-| `save.AnvilCraftStatus[4]` | -- | written in `_customBlock_OnPlayStart2` | 1 | 25 |
 | `save.OptionsListAccount[319]` | -- | written in `_customBlock_OnPlayStart3`, `_customEvent_SummonStuff` | 2 | 23 |
-| `save.CauldronJobs[0]` | -- | written in `_customEvent_LoadAllData` | 1 | 22 |
-| `save.Tasks[4]` | -- | written in `_customEvent_LoadAllData` | 1 | 19 |
 | `save.OptionsListAccount[478]` | -- | written in `_customBlock_initialize3`, `_customBlock_ActionBlock` | 2 | 17 |
 | `save.OptionsListAccount[153]` | -- | written in `_event_swappages`, `_event_Click` | 2 | 16 |
-| `save.Tasks[3]` | -- | written in `_customEvent_LoadAllData` | 1 | 16 |
-| `save.AnvilCraftStatus[3]` | -- | written in `_customBlock_OnPlayStart2` | 1 | 15 |
-| `save.AnvilCraftStatus[5]` | -- | written in `_customBlock_OnPlayStart3` | 1 | 12 |
-| `save.ObolEquippedOrder[1]` | -- | written in `_customEvent_LoadAllData` | 1 | 12 |
+| `save.Bubba[0][6]` | -- | written in `_event_12`, `_customEvent_Bubbathings` | 2 | 15 |
+| `save.ObolEquippedMap[2][0]` | -- | written in `_event_ObolUpgrades` | 2 | 13 |
+| `save.Bubba[0][2]` | -- | written in `_event_12`, `_customEvent_Bubbathings` | 2 | 12 |
+| `save.Holes[11][61]` | -- | written in `_event_villagers` | 1 | 12 |
+| `save.Bubba[0][3]` | -- | written in `_event_12`, `_customEvent_Bubbathings` | 2 | 10 |
+| `save.NONdummies[34]` | -- | written in `_customBlock_initialize2`, `_customEvent_DungeonStuffsZ` | 4 | 10 |
 | `save.NONdummies[62]` | -- | written in `_customBlock_initialize2` | 1 | 9 |
 | `save.OptionsListAccount[7]` | -- | written in `_event_EveryNsecs` | 3 | 9 |
 | `save.OptionsListAccount[308]` | -- | written in `_event_`, `_event_4` | 3 | 9 |
 | `save.OptionsListAccount[450]` | -- | written in `_event_2`, `_event_4` | 3 | 9 |
+| `save.CauldronJobs[1]` | -- | written in `_customEvent_LoadAllData` | 1 | 8 |
 | `save.Gaming[8]` | -- | written in `_event_3`, `_event_DivinitySlab` | 3 | 8 |
+| `save.NonCloudsave[0][2]` | -- | written in `_event_Quests2` | 5 | 8 |
 | `save.OptionsListAccount[99]` | -- | written in `_customEvent_TrappinMG` | 1 | 8 |
 | `save.PixelHelperActor[18]` | -- | written in `_event_Updating2` | 5 | 8 |
+| `save.PostOfficeInfo[0]` | -- | written in `_customEvent_LoadAllData` | 1 | 8 |
+| `save.PostOfficeInfo[1]` | -- | written in `_customEvent_LoadAllData` | 1 | 7 |
 | `save.NONdummies[58]` | -- | written in `_event_Released` | 3 | 6 |
 | `save.NONdummies[66]` | -- | written in `_customBlock_Teleport`, `_event_map` | 3 | 6 |
 | `save.OptionsList[30]` | -- | written in `_event_8` | 3 | 6 |
+| `save.RoyalG[3][6]` | -- | written in `_event_3` | 1 | 6 |
+| `save.Holes[11][8]` | Dawg den best score | written in `_event_12`; idleon-efficiency: Dawg den best score | 1 | 5 |
+| `save.Holes[11][62]` | -- | written in `_customBlock_OnPlayStart3`, `_event_caverns617` | 3 | 5 |
 | `save.NONdummies[23]` | -- | written in `_customEvent_DungeonStuffsZ` | 2 | 5 |
 | `save.OptionsListAccount[120]` | -- | written in `_customBlock_OnPlayStart2`, `_customBlock_ActionBlock` | 2 | 5 |
+| `save.PostOfficeInfo[2]` | -- | written in `_customEvent_LoadAllData` | 1 | 5 |
+| `save.Bubba[0][15]` | -- | written in `_event_12`, `_customEvent_Bubbathings` | 2 | 4 |
 | `save.FarmUpg[0]` | -- | written in `_event_5` | 2 | 4 |
 | `save.NONdummies[33]` | -- | written in `_customEvent_DungeonStuffs` | 2 | 4 |
+| `save.ObolEquippedOrder[1]` | -- | written in `_customEvent_LoadAllData` | 1 | 4 |
 | `save.OptionsListAccount[181]` | -- | written in `_customBlock_ActionBlock` | 2 | 4 |
 | `save.OptionsListAccount[465]` | -- | written in `_event_8`, `_event_10` | 2 | 4 |
 | `save.OptionsListAccount[519]` | -- | written in `_customBlock_OnPlayStart4`, `_customEvent_TournyStuff` | 3 | 4 |
 | `save.PlayerImgInst[6]` | -- | written in `_event_ImgInst` | 2 | 4 |
 | `save.PlayerStuff[2]` | -- | written in `_event_Release` | 1 | 4 |
+| `save.AnvilCraftStatus[4]` | -- | written in `_customBlock_OnPlayStart2` | 1 | 3 |
 | `save.Gaming[10]` | -- | written in `_event_Gaming` | 1 | 3 |
 | `save.MapBon[0]` | -- | written in `_customBlock_OnPlayStart4` | 1 | 3 |
 | `save.NONdummies[36]` | -- | written in `_event_PARTYACTIONS` | 1 | 3 |
+| `save.OptionsList[11][1]` | -- | written in `_event_Drawing`, `_event_3` | 2 | 3 |
 | `save.OptionsList[15]` | -- | written in `_event_Menutype` | 2 | 3 |
 | `save.OptionsListAccount[78]` | -- | written in `_event_Menutype` | 1 | 3 |
 | `save.OptionsListAccount[200]` | Highest drop multiplier | written in `_customEvent_TomeQTY`, `_customBlock_OnPlayStart4`; idleon-efficiency: Highest drop multiplier | 2 | 3 |
@@ -596,7 +797,8 @@ The write sits in a function the developer named. That says which system the slo
 | `save.PlayerImgInst[4]` | -- | written in `_event_Updating` | 2 | 3 |
 | `save.PlayerImgInst[5]` | -- | written in `_event_ImgInst` | 2 | 3 |
 | `save.PlayerImgInst[7]` | -- | written in `_event_ImgInst` | 2 | 3 |
-| `save.AnvilCraftStatus[6]` | -- | written in `_customBlock_OnPlayStart4` | 1 | 2 |
+| `save.Research[7][6]` | -- | written in `_event_4` | 1 | 3 |
+| `save.Holes[11][82]` | -- | written in `_customBlock_initialize3`, `_customBlock_OnPlayStart4`, `_event_caverns617` | 3 | 2 |
 | `save.MTXpreSelect[0]` | -- | written in `_customBlock_GemShop` | 3 | 2 |
 | `save.MTXpreSelect[3]` | -- | written in `_event_Chest`, `_event_EZAccessClick`, `_event_OwlEvent` | 8 | 2 |
 | `save.NONdummies[7]` | -- | written in `_event_Every005Seconds`, `_event_PLAY` | 3 | 2 |
@@ -604,6 +806,7 @@ The write sits in a function the developer named. That says which system the slo
 | `save.NONdummies[28]` | -- | written in `_event_Menutype`, `_customBlock_initialize2` | 2 | 2 |
 | `save.NONdummies[40]` | -- | written in `_customBlock_initialize2` | 1 | 2 |
 | `save.NONdummies[65]` | -- | written in `_customEvent_ChatSend` | 1 | 2 |
+| `save.OptionsList[11][0]` | -- | written in `_event_Drawing` | 1 | 2 |
 | `save.OptionsListAccount[136]` | -- | written in `_event_4` | 1 | 2 |
 | `save.OptionsListAccount[201]` | Best spike trap round | written in `_event_Drawing`; idleon-efficiency: Best spike trap round | 1 | 2 |
 | `save.OptionsListAccount[202]` | Lowest average kills per crystal | written in `_customEvent_TomeQTY`; idleon-efficiency: Lowest average kills per crystal | 1 | 2 |
@@ -624,22 +827,48 @@ The write sits in a function the developer named. That says which system the slo
 | `save.OptionsListAccount[516]` | -- | written in `_event_8` | 1 | 2 |
 | `save.OptionsListAccount[610]` | -- | written in `_customEvent_TournyStuff2` | 1 | 2 |
 | `save.OptionsListAccount[614]` | -- | written in `_event_8` | 1 | 2 |
+| `save.Research[7][1]` | -- | written in `_event_2` | 1 | 2 |
+| `save.Tasks[1]` | -- | written in `_customEvent_LoadAllData` | 1 | 2 |
+| `save.AnvilCraftStatus[3]` | -- | written in `_customBlock_OnPlayStart2` | 1 | 1 |
+| `save.AnvilCraftStatus[5]` | -- | written in `_customBlock_OnPlayStart3` | 1 | 1 |
+| `save.AnvilCraftStatus[6]` | -- | written in `_customBlock_OnPlayStart4` | 1 | 1 |
+| `save.Bubba[4][0]` | -- | written in `_customEvent_Bubbathings` | 2 | 1 |
+| `save.Bubba[4][1]` | -- | written in `_customEvent_Bubbathings` | 2 | 1 |
+| `save.Bubba[4][2]` | -- | written in `_customEvent_Bubbathings` | 2 | 1 |
+| `save.Bubba[4][3]` | -- | written in `_customEvent_Bubbathings` | 2 | 1 |
+| `save.Bubba[4][4]` | -- | written in `_customEvent_Bubbathings` | 2 | 1 |
+| `save.Bubba[4][5]` | -- | written in `_customEvent_Bubbathings` | 2 | 1 |
+| `save.Bubba[4][6]` | -- | written in `_customEvent_Bubbathings` | 2 | 1 |
+| `save.Bubba[4][7]` | -- | written in `_customEvent_Bubbathings` | 2 | 1 |
+| `save.CauldronJobs[0]` | -- | written in `_customEvent_LoadAllData` | 1 | 1 |
 | `save.Divinity[26]` | God offering 1 | written in `_event_4`; idleon-efficiency: God offering 1 | 3 | 1 |
 | `save.Divinity[27]` | God offering 2 | written in `_event_4`; idleon-efficiency: God offering 2 | 3 | 1 |
 | `save.MTXpreSelect[1]` | -- | written in `_customBlock_GemShop` | 3 | 1 |
 | `save.MTXpreSelect[2]` | -- | written in `_customBlock_GemShop` | 3 | 1 |
+| `save.NonCloudsave[0][3]` | -- | written in `_event_Quests2`, `_event_ScrollCircles`, `_customEvent_scroll` | 4 | 1 |
+| `save.ObolEquippedOrder[2]` | -- | written in `_customEvent_LoadAllData` | 1 | 1 |
+| `save.OptionsList[13][3]` | -- | written in `_event_Quests2`, `_event_ScrollCircles`, `_customEvent_scroll` | 7 | 1 |
 | `save.OptionsListAccount[97]` | -- | written in `_event_swappages` | 1 | 1 |
 | `save.OptionsListAccount[511]` | -- | written in `_event_8` | 1 | 1 |
 | `save.OptionsListAccount[517]` | -- | written in `_event_3` | 1 | 1 |
 | `save.OptionsListAccount[521]` | -- | written in `_event_4` | 1 | 1 |
 | `save.OptionsListAccount[611]` | -- | written in `_event_8` | 1 | 1 |
 | `save.OptionsListAccount[613]` | -- | written in `_event_Tournament` | 1 | 1 |
+| `save.Research[7][7]` | -- | written in `_customEvent_ResearchStuffs` | 1 | 1 |
 | `save.SkillLevelsMAX[11]` | -- | written in `_customBlock_TotalTalentPoints` | 1 | 1 |
 | `save.SkillLevelsMAX[12]` | -- | written in `_customBlock_TotalTalentPoints` | 1 | 1 |
 | `save.SkillLevelsMAX[23]` | -- | written in `_customBlock_TotalTalentPoints` | 1 | 1 |
+| `save.Tasks[0]` | -- | written in `_customEvent_LoadAllData` | 1 | 1 |
+| `save.Tasks[2]` | -- | written in `_customEvent_LoadAllData` | 1 | 1 |
+| `save.Tasks[3]` | -- | written in `_customEvent_LoadAllData` | 1 | 1 |
+| `save.Tasks[4]` | -- | written in `_customEvent_LoadAllData` | 1 | 1 |
+| `save.Tasks[5]` | -- | written in `_customEvent_LoadAllData` | 1 | 1 |
+| `save.CauldronP2W[5][1]` | -- | written in `_customEvent_ChangeAlchemy2` | 2 | 0 |
+| `save.EquipmentMap[0][12]` | -- | written in `_event_MultiplayerCheck` | 3 | 0 |
 | `save.ItemMap[15]` | -- | written in `_event_MultiplayerCheck` | 3 | 0 |
 | `save.NONdummies[22]` | -- | written in `_customBlock_initialize2` | 1 | 0 |
 | `save.NONdummies[63]` | -- | written in `_event_4` | 1 | 0 |
+| `save.ObolEquippedMap[2][2]` | -- | written in `_event_ObolUpgrades` | 2 | 0 |
 | `save.OptionsListAccount[82]` | -- | written in `_customBlock_OnPlayStart2` | 1 | 0 |
 | `save.OptionsListAccount[281]` | Poppy shiny fish 1 | written in `_customEvent_OwlStuffz`; idleon-efficiency: Poppy shiny fish 1 | 1 | 0 |
 | `save.OptionsListAccount[282]` | Poppy shiny fish 2 | written in `_customEvent_OwlStuffz`; idleon-efficiency: Poppy shiny fish 2 | 1 | 0 |
@@ -660,14 +889,16 @@ Written beside other slots in the same function, so probably one feature with th
 | --- | --- | --- | --- | --- |
 | `save.PixelHelperActor[0]` | -- | beside `ForgeItemOrder[2]`, `ForgeItemQuantity[2]` | 1 | 1476 |
 | `save.PixelHelperActor[10]` | -- | beside `PixelHelperActor[11]` | 1 | 312 |
+| `save.PixelHelperActor[5]` | -- | beside `CauldronP2W[5][1]` | 1 | 166 |
 | `save.PixelHelperActor[23]` | -- | beside `OptionsListAccount[351]` | 1 | 164 |
 | `save.PixelHelperActor[1]` | -- | beside `Platforms[0]`, `Platforms[1]` | 3 | 156 |
+| `save.PixelHelperActor[25]` | -- | beside `Holes[1][0]`, `Holes[9][0]`, `Holes[11][11]` | 1 | 153 |
 | `save.PixelHelperActor[3]` | -- | beside `OptionsList[21]` | 1 | 98 |
 | `save.PixelHelperActor[26]` | -- | beside `NONdummies[67]`, `NONdummies[68]` | 1 | 95 |
-| `save.PixelHelperActor[14]` | -- | beside `PixelHelperActor[18]` | 1 | 21 |
 | `save.PixelHelperActor[11]` | -- | beside `PixelHelperActor[10]` | 1 | 20 |
-| `save.Platforms[1]` | -- | beside `NONdummies[29]`, `NONdummies[30]`, `OptionsList[1]` | 157 | 6 |
+| `save.Platforms[1]` | -- | beside `KillsLeft2Advance[29][0]`, `KillsLeft2Advance[66][0]`, `KillsLeft2Advance[114][0]` | 157 | 6 |
 | `save.OptionsListAccount[60]` | -- | beside `OptionsListAccount[46]`, `OptionsListAccount[168]`, `OptionsListAccount[181]` | 3 | 3 |
+| `save.PixelHelperActor[14]` | -- | beside `PixelHelperActor[18]` | 1 | 3 |
 | `save.OptionsListAccount[49]` | -- | beside `OptionsListAccount[45]`, `OptionsListAccount[46]` | 1 | 2 |
 | `save.OptionsListAccount[221]` | Largest Magic Bean trade | beside `FarmUpg[1]`; idleon-efficiency: Largest Magic Bean trade | 1 | 2 |
 | `save.NONdummies[50]` | -- | beside `OptionsListAccount[7]` | 2 | 1 |
@@ -690,59 +921,83 @@ No literal write touches these, so `idleon-efficiency` is the whole of the evide
 
 | Slot | Transcribed name | Reads |
 | --- | --- | --- |
-| `save.Holes[11]` | Bell extra calculations | 475 |
-| `save.Holes[0]` | Player location data | 136 |
-| `save.Holes[9]` | Well sediment | 128 |
-| `save.Spelunk[13]` | Epilogue unlocks | 55 |
 | `save.OptionsListAccount[279]` | Poppy megafish owned | 31 |
-| `save.Holes[3]` | Villager opals | 29 |
-| `save.Holes[26]` | Study levels | 29 |
-| `save.Holes[1]` | Villager levels | 28 |
-| `save.Spelunk[9]` | Palette levels | 23 |
-| `save.Holes[2]` | Villager experience | 17 |
-| `save.Holes[22]` | Measurement levels | 17 |
-| `save.Holes[21]` | Wish counts | 15 |
 | `save.OptionsListAccount[262]` | Orion megafeathers owned | 14 |
-| `save.Holes[16]` | Bell improvement methods | 11 |
-| `save.Holes[8]` | Sediment multipliers | 10 |
-| `save.Holes[13]` | Schematics unlocked | 8 |
-| `save.Spelunk[11]` | Big fish levels | 6 |
 | `save.OptionsListAccount[437]` | Vault cost reduction from darts | 5 |
-| `save.Holes[5]` | Village majik levels | 3 |
-| `save.Holes[23]` | Villager gem-shop upgrades | 3 |
+| `save.Holes[11][29]` | Pocket upgrade linked god 1 | 4 |
+| `save.Holes[11][30]` | Pocket upgrade linked god 2 | 4 |
 | `save.OptionsListAccount[353]` | Best Dawg Den round | 3 |
-| `save.Holes[4]` | Hole majik levels | 2 |
-| `save.Holes[6]` | Idleon majik levels | 2 |
+| `save.Holes[1]` | Villager levels | 2 |
+| `save.Holes[26]` | Study levels | 2 |
 | `save.OptionsListAccount[218]` | Fastest 200 Tremor Wurm kills | 2 |
 | `save.OptionsListAccount[382]` | Maximum emperor attempts | 2 |
+| `save.Holes[9]` | Well sediment (slots 0-9) | 1 |
+| `save.Holes[13]` | Schematics unlocked | 1 |
+| `save.Holes[16]` | Bell improvement methods | 1 |
+| `save.Holes[22]` | Measurement levels | 1 |
+| `save.Spelunk[9]` | Palette levels | 1 |
+| `save.Holes[0]` | Player location data | 0 |
+| `save.Holes[2]` | Villager experience | 0 |
+| `save.Holes[3]` | Villager opals | 0 |
+| `save.Holes[4]` | Hole majik levels | 0 |
+| `save.Holes[5]` | Village majik levels | 0 |
+| `save.Holes[6]` | Idleon majik levels | 0 |
+| `save.Holes[8]` | Sediment multipliers | 0 |
+| `save.Holes[21]` | Wish counts | 0 |
+| `save.Holes[23]` | Villager gem-shop upgrades | 0 |
+| `save.Spelunk[11]` | Big fish levels | 0 |
+| `save.Spelunk[13]` | Epilogue unlocks | 0 |
 
 ## Written only with constants
 
-368 slots are only ever assigned a literal, and
-282 of those only ever 0 or 1. `x[47] = 10` says a ten went
+623 slots are only ever assigned a literal, and
+493 of those only ever 0 or 1. `x[47] = 10` says a ten went
 in and nothing about what a ten means there, so none of them is proposed.
 Counted here so the limit is a measurement rather than a silence.
 
 | Container | Constant-only slots |
 | --- | --- |
 | `OptionsListAccount` | 184 |
+| `AnvilCraftStatus` | 72 |
+| `Holes` | 56 |
 | `GemItemsPurchased` | 39 |
 | `NONdummies` | 27 |
 | `BGunlocked` | 24 |
+| `GamingSprout` | 18 |
 | `ForgeIntervalProgress` | 16 |
 | `Divinity` | 14 |
-| `OptionsList` | 8 |
+| `Spelunk` | 13 |
+| `Bubba` | 12 |
+| `OptionsList` | 10 |
+| `Sushi` | 10 |
+| `KillsLeft2Advance` | 9 |
+| `Lab` | 7 |
+| `AttackLoadout` | 6 |
+| `EquipmentQuantity` | 6 |
 | `Lv0` | 6 |
 | `NodeX` | 6 |
 | `NodeY` | 6 |
 | `SteamAchieve` | 6 |
+| `EquipmentOrder` | 5 |
+| `GuildTasks` | 5 |
+| `CauldronInfo` | 4 |
 | `Exp0` | 4 |
 | `ExpReq0` | 4 |
 | `MonsterHP` | 4 |
 | `NodeLength` | 4 |
+| `PlayerImgInst` | 4 |
+| `StampLevelMAX` | 4 |
+| `Breeding` | 3 |
+| `Ninja` | 3 |
+| `Refinery` | 3 |
 | `ForgeItemOrder` | 2 |
 | `ForgeItemQuantity` | 2 |
+| `NonCloudsave` | 2 |
+| `ObolEquippedOrder` | 2 |
 | `Rift` | 2 |
+| `RoyalG` | 2 |
+| `Sailing` | 2 |
+| `CookMaster` | 1 |
 | `DummyList` | 1 |
 | `DummyList2` | 1 |
 | `InventoryOrder` | 1 |
@@ -751,7 +1006,11 @@ Counted here so the limit is a measurement rather than a silence.
 | `MonsterRespawnTime` | 1 |
 | `PixelHelperActor` | 1 |
 | `Platforms` | 1 |
+| `Research` | 1 |
+| `ShopStock` | 1 |
 | `SkillLevelsMAX` | 1 |
+| `Summon` | 1 |
+| `Tasks` | 1 |
 | `TowerInfo` | 1 |
 
 ## What the save file calls each attribute

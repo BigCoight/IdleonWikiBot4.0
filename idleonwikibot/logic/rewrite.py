@@ -82,9 +82,17 @@ class Rewriter(Expressions, Statements):
     point and the inliner. Construction is :class:`NodeRenderer`'s.
     """
 
-    def rewrite(self, node: Node) -> Rewritten:
-        """Rewrite one expression or statement."""
+    def rewrite(self, node: Node, inputs: dict[str, str] | None = None) -> Rewritten:
+        """Rewrite one expression or statement.
+
+        Args:
+            node: The branch body.
+            inputs: What to print for this rule's own inputs, minified name to
+                shown name. Empty for every rule nobody has named an input of,
+                which on 1.20a is 1,050 of the 1,070.
+        """
         self.calls, self.state, self.unknown = set(), set(), set()
+        self.inputs = inputs or {}
         self._inlined = self._collect_inlinable(node) if self.inline else {}
         body = self._node(node)
         return Rewritten(body, set(self.calls), set(self.state), set(self.unknown))
