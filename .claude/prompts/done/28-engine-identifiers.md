@@ -1,9 +1,15 @@
 # Dispatch prompt - Task 28
 
+> **FOLDED INTO TASK 27 (decision 94). Do not dispatch this.**
+> Dispatch [`27`](../27-computed-indices.md) -- it carries all five parts.
+
+---
+
+
 | | |
 | --- | --- |
 | **Task** | 28 - Make the rendered logic readable |
-| **Brief** | [`.claude/tasks/28-engine-identifiers.md`](../tasks/28-engine-identifiers.md) |
+| **Brief** | [`.claude/tasks/28-engine-identifiers.md`](../tasks/27-computed-indices.md) |
 | **Model** | **Opus** |
 | **Effort** | **L** (S under an hour, M a session, L more than one session) |
 | **Status** | **Ready, queueable.** Part A: 673 engine-identifier sites, most untracked by the residue count. Part B: 182 mangled loop headers across 121 rules. |
@@ -33,7 +39,7 @@ You are a worker agent on IdleonWikiBot 4.0 at
 C:\Users\AJZul\Desktop\IdleonWork\IdleonWikiBot4.0
 
 TASK: 28 - Make the rendered logic readable
-BRIEF: .claude/tasks/28-engine-identifiers.md
+BRIEF: .claude/tasks/27-computed-indices.md
 
 1. READ, then the source files your brief names.
    - .claude/standards/coding_style.md

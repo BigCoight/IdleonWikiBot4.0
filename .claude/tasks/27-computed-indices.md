@@ -1,10 +1,57 @@
-# Task 27 — Every computed save index says what it reads
+# Task 27 — The logic overhaul
 
-**Status: ready, queueable.** Its own task rather than another part of 26: that
-one is a changelog renderer under a hard acceptance bar, this is analysis over
-the rules, and loading both into one worker would put the bar at risk.
+**Absorbs Task 28** (decision 94). Five pieces of one job: the rendered logic
+says less than it knows, in five different ways. One worker, one golden-corpus
+review, one read-in.
 
-## The measurement — every computed index, classified
+**Order matters, and it is cheapest-and-safest first.** A session that runs short
+should still have landed something true.
+
+| | Part | Scale | Risk |
+| --- | --- | --- | --- |
+| 1 | **C** — `--with-proposals` reaches input names | 20 names | none; a flag |
+| 2 | **A** — every computed index says what it reads | 539 sites | a span wider than proved |
+| 3 | **B** — the atlas cannot key a two-dimensional slot | 1,012 reads | naming a row as a slot |
+| 4 | **D** — engine identifiers leaking through | 673 sites, 27 constructors | a namespace that is not one |
+| 5 | **E** — loop headers carrying three statements | 182 headers, 121 rules | **a wrong hoist reads as correct** |
+
+**E last, and on its own commit.** It is the most dangerous transform left in
+this codebase and the one where a mistake is invisible. Do not mix it into
+another part's golden-corpus review.
+
+**Each part lands green, separately.** If one defeats you, the others still ship
+and you say which and why.
+
+---
+
+# Part C — `--with-proposals` only reaches half the proposals
+
+Task 25 built the flag the maintainer asked for and it covers **save slots
+only** -- its own help says *"Also show save-slot names nobody has confirmed"*.
+
+Meanwhile `docs/logic-inputs.md` holds **20 proposed input names** with their
+evidence, and `overrides/logic_inputs.toml` is an empty template. So a reader who
+turns proposals on sees `save.Ninja[369 ?Emperor kills]` and still sees `t`.
+
+**Extend the same flag to input names**, with the same marking. `Ninja.ItemStat`
+should be able to render `?ninja` where it currently renders `t`.
+
+Measured: **1,947 inputs across 975 rules**; 813 carry evidence of some kind,
+**1,134 carry none** and keep their minified name whatever happens.
+
+**Keep Task 25's safety property exactly.** Its flag already warns that a
+proposal must not be baked into a capture -- *"regenerate without this flag
+before `archive capture`, or a proposal is baked into a capture that can never be
+regenerated"*. That line is the whole reason the flag is safe. Whatever you add
+inherits it, and the warning must name both kinds.
+
+This sits here rather than in Task 26 because it is the same file and the same
+rendering path as the index work, and Task 26 is under an acceptance bar that
+should not be diluted.
+
+---
+
+# Part A — Every computed index says what it reads
 
 On 1.20a, indexed reads of the player's save:
 
@@ -96,32 +143,50 @@ two agree rather than fight.
 shape genuinely changes, in which case it is `format: true` and a bump
 (decision 137). Say which you did.
 
-## Also: `--with-proposals` only reaches half the proposals
+## What "resolved" means
 
-Task 25 built the flag the maintainer asked for and it covers **save slots
-only** -- its own help says *"Also show save-slot names nobody has confirmed"*.
+`save.TowerInfo[9 + s]` inside `for s in range(floor(save.TowerSlots))` reads
+slots **9 through 9 + n**. Say so:
 
-Meanwhile `docs/logic-inputs.md` holds **20 proposed input names** with their
-evidence, and `overrides/logic_inputs.toml` is an empty template. So a reader who
-turns proposals on sees `save.Ninja[369 ?Emperor kills]` and still sees `t`.
+```
+save.TowerInfo[9 + s]        ->   save.TowerInfo[9..9+n]  (n = save.TowerSlots)
+```
 
-**Extend the same flag to input names**, with the same marking. `Ninja.ItemStat`
-should be able to render `?ninja` where it currently renders `t`.
+And where Task 24's atlas names those slots, the span can carry the names — a
+span of four slots that are all known is worth naming; a span of forty is worth a
+count and a range.
 
-Measured: **1,947 inputs across 975 rules**; 813 carry evidence of some kind,
-**1,134 carry none** and keep their minified name whatever happens.
+**A bound that is itself a save read is still progress.** `n = save.TowerSlots`
+is more use than `s`, even without a number.
 
-**Keep Task 25's safety property exactly.** Its flag already warns that a
-proposal must not be baked into a capture -- *"regenerate without this flag
-before `archive capture`, or a proposal is baked into a capture that can never be
-regenerated"*. That line is the whole reason the flag is safe. Whatever you add
-inherits it, and the warning must name both kinds.
+## Do not guess the bound
 
-This sits here rather than in Task 26 because it is the same file and the same
-rendering path as the index work, and Task 26 is under an acceptance bar that
-should not be diluted.
+- A loop whose range is not derivable stays as it is. **Report the count**; that
+  is the honest ceiling, the same as Task 24 reported its own.
+- Do not assume a variable named `s` is the nearest loop's variable — check the
+  scope. Decision 22's failure mode arrives here as a span that is confidently
+  the wrong range.
+- **Do not widen a span to make it look tidy.** `9..12` and `9..40` are different
+  claims about what a rule reads.
+- **The table above came from a regular expression over the rendered rules.** It
+  is good enough to scope by and not good enough to build on. Re-derive the
+  classification from the parse tree, and say where it disagrees — an earlier
+  version of this same count was wrong by 404 sites.
 
-## Also: the atlas cannot describe a two-dimensional slot
+## Where it lands
+
+The rules' own rendering, so the improvement shows everywhere the logic is read —
+the exported logic, the rule browser, and the changelog. Task 26 is separately
+making the changelog show one term per line; a resolved span is one term, so the
+two agree rather than fight.
+
+**Do not reformat `_rules.json`'s stored text as part of this** unless the export
+shape genuinely changes, in which case it is `format: true` and a bump
+(decision 137). Say which you did.
+
+---
+
+# Part B — The atlas cannot key a two-dimensional slot
 
 `round(5 + (save.Breeding[2][4] + 2 * save.GemItemsPurchased[125]))` -- the
 maintainer asked why neither carries a proposed name. Three reasons, and only the
@@ -152,24 +217,190 @@ before extending**, and say what you find. A wrong name already in the file is
 worse than a missing one, and this is exactly how decision 22's failure enters:
 not by guessing, but by describing the right thing at the wrong depth.
 
+---
+
+# Part D — `c`, `u` and `new l()` are the engine leaking through
+
+**Status: ready, queueable.** Found by the maintainer reading rules: `c` in
+`if ("Tutorial" not in c.getCurrentSceneName())`, inside a rule whose declared
+inputs are `t`, `i`, `s`. `c` is scoped to nothing. Neither is the `l` in
+`cache.DNSM.ShinyBonusS = new l()`.
+
+These are minified engine identifiers — a helper namespace and a class — rendered
+as though they were part of the formula.
+
+## Measured on 1.20a
+
+| Leak | Sites | Rules | Tracked in `_residue.json`? |
+| --- | ---: | ---: | --- |
+| `n.__cast` | 415 | — | **yes**, `engine-cast`; out of scope by decision 61 |
+| `c.*` | **211** | | **no** |
+| `u.getServerVarLoad` | 19 | | **no** |
+| `t.` `y.` `a.` `s.` | 12 | | **no** |
+| `new <minified>()` — `l` 24, `V`, `ph`, `Jb` | **27** | 14 | **no** |
+
+673 method-call sites on single-letter receivers, across **194 rules**.
+
+**The residue count has been understating this the whole time.** The five tracked
+categories are `uncounted-loop`, `engine-cast`, `engine-behavior`,
+`post-increment` and `index-search`. Nothing counts `c.`, `u.` or a constructor,
+so a reader of `_residue.json` sees a corpus cleaner than it is. **Add categories
+for them before fixing anything** — the count is how anyone will know whether
+this worked.
+
+## Most of `c` is meaningful and provably renameable
+
+| Call | Sites | Reads as |
+| --- | ---: | --- |
+| `c.randomInt`, `c.randomFloat`, `c.randomFloatBetween` | 140 | `randomInt(...)` — RNG |
+| `c.getCurrentSceneName` | 16 | `getCurrentSceneName()` |
+| `c.getActorType`, `c.getMouseY`, `c.createRecycledActor`, `c.recycleActor` | 36 | engine calls on the running game |
+
+Dropping the receiver is a **text-level, provable** change: `c` is a module
+namespace, not a value the formula computes. `c.randomInt(1, 6)` means
+`randomInt(1, 6)` and nothing is lost.
+
+**Confirm `c` is one namespace before treating it as one.** It is a minified
+name; the same letter could bind to different modules in different scopes. Check
+in the bundle rather than assuming — if it is not always the same thing, say so
+and handle only the part that is.
+
+## `t.` `y.` `a.` `s.` are the dangerous twelve
+
+`t` and `s` are also two of the commonest **input names**. A reader seeing
+`t.something()` cannot tell whether an input is being called or an engine
+namespace is showing through — and a renderer that strips the receiver would turn
+an engine call into what looks like a plain function.
+
+**Twelve sites. Look at every one** and say what each is, rather than applying a
+rule to them.
+
+## `new l()` is a different problem
+
+24 of the 27 are `new l()`, assigned into `cache.DNSM.*`. A minified class name
+tells a reader nothing, and unlike `c.randomInt` there is no obvious better
+rendering.
+
+Decide and justify one of: name it from what the bundle shows the class doing;
+render it as an opaque "a new engine object" so the reader knows to stop reading;
+or leave it and count it. **Any of the three is acceptable; silently leaving it
+uncounted is not.**
+
+## Do not
+
+- Rename `n.__cast`. It is `engine-cast`, 415 sites, deliberately out of scope
+  since decision 61. Leave it exactly as it is.
+- Invent a name for a minified identifier from what it looks like. Decision 22:
+  `l` admits it is unidentified, `ShinyBonusCalculator` does not.
+- Fix the count by fixing the leak. Add the categories first, so the before and
+  after are both measured.
+
 ## Verification
 
-- `save.TowerInfo[9 + s]` renders as a span, with its bound named.
-- The counts reconcile against **539**, and the four groups are reported
-  separately: resolved to a span, named by their indexing read, left to the
-  residue work, and reclassified as keyed lookups.
-- The 263 proposal-named literals are untouched — they were never computed.
-- `--with-proposals` shows proposed input names as well as slot names, marked
-  the same way, and its capture warning names both.
-- A two-dimensional slot is expressible in `overrides/save_indexes.toml`, and the
-  16 existing `Holes` entries are checked for depth rather than assumed correct.
-- A span is never wider than the loop proves.
-- Every one of the four groups renders differently and correctly — no group is
-  left as it is today, and none is given another group's treatment.
+- `_residue.json` gains categories covering `c.`, `u.`, the twelve, and
+  constructors, and the counts are reported before and after.
+- `c.getCurrentSceneName()` and the RNG calls render without a receiver, and the
+  claim that `c` is one namespace is checked in the bundle, not assumed.
+- All twelve mixed-letter sites are individually accounted for.
+- `n.__cast` is untouched at 415.
 - Tests, ruff, mypy clean.
+
+---
+
+---
+
+# Part E — A loop header carrying three statements
+
+The maintainer's specimen, `ShinyBonusS`:
+
+```
+for (cache.DNSM = cache.DNSM
+cache.DNSM.ShinyBonusS = new l()
+e = 0; e < 4):
+    for (t = e++
+    cache.DNSM.PetszzBrDNq = t
+    t = len(CustomLists.PetStats[floor(cache.DNSM.PetszzBrDNq)]); 0 < t):
+        o = s++
+```
+
+Every name here is already resolved. It is still unreadable, because a C-style
+`for (init; cond; step)` with several initialisers has been flattened into the
+header instead of hoisted above the loop.
+
+## Measured
+
+| | Count |
+| --- | ---: |
+| `for (` headers that do not close on their own line | **182**, across **121 rules** |
+| for-headers carrying an assignment | **210 of 217** |
+| Lines carrying a post-increment | 238 |
+| `uncounted-loop` (residue) | 137 rules |
+| `post-increment` (residue) | 127 rules |
+
+**This is the two largest untouched residue categories meeting.** Task 06 built
+the range conversion and these are the loops it could not count; Task 11 listed
+both as out of scope, deliberately. They are what is left.
+
+## What it should read as
+
+```
+cache.DNSM.ShinyBonusS = new l()
+for e in range(4):
+    cache.DNSM.PetszzBrDNq = e
+    for o in range(len(CustomLists.PetStats[cache.DNSM.PetszzBrDNq])):
+```
+
+Initialisers hoisted above the loop, the counter turned into a range, the
+post-increment gone.
+
+## The line this must not cross
+
+**Hoisting an initialiser out of a loop header changes structure, and a wrong
+hoist changes meaning.** An initialiser that runs once is not the same as one
+that runs per iteration, and `t = e++` inside a header both reads and writes.
+
+- **Golden corpus over all rules**, reviewed by hand, exactly as Task 06 and Task
+  11 did. A rule with no loop must come out **byte-identical**.
+- Where the shape cannot be established, **leave it and count it**. 121 rules is
+  a target, not a quota, and a loop rewritten wrongly is far worse than a loop
+  left ugly — it will read as correct.
+- `logic-diff` between old and new output must report **no game changes**.
+
+## Do not
+
+- Reorder statements to make a loop fit a shape.
+- Assume a header's variable is the loop's counter. In the specimen, `t` is
+  assigned from `e++` and then reassigned from `len(...)` in the same header.
+- Take on Part A's engine identifiers here. They are separate, and mixing them
+  makes the golden-corpus review unreadable.
+
+## Verification
+
+- `ShinyBonusS` reads as ordinary nested loops with its initialisers above them.
+- `uncounted-loop` and `post-increment` both fall, and by how much is reported.
+- Every rule the pass did not change is byte-identical.
+- The rules it could not resolve are counted and listed.
+
+---
+
+## Across all five
+
+- **The golden corpus is the check that matters**, as it was for Tasks 06 and 11:
+  record the output, apply, review the diff by hand. A rule no part touches comes
+  out **byte-identical**.
+- **`logic-diff` between old and new output reports no game changes.** If it
+  does, that finding outranks this whole task.
+- **Every count is reported before and after** — 539 computed indices, 1,012
+  two-dimensional reads, 673 engine sites, 182 loop headers, and the five residue
+  categories. A number that does not move is as much a result as one that does.
+- **What cannot be resolved is counted, not forced.** Every part of this task has
+  a shape where the wrong answer reads better than no answer.
+- `format: true` if any of it changes the shape of the exported data — measure it
+  by exporting one capture with old code and new (decision 137).
 
 ## If you need more
 
-`docs/save-slots.md` for the atlas a resolved span can draw on; Task 15's
-follow-up questions for where this was first flagged; `logic/rewrite*.py` for
-where the rendering happens.
+Decisions 22 and 24 for why a wrong name costs more than none; 61 for why
+`engine-cast` stays; 137 for the format bump; `docs/save-slots.md` for the atlas;
+`logic/residue.py` for the categories; Tasks 06 and 11 in `.claude/tasks/done/`
+for the golden-corpus method.

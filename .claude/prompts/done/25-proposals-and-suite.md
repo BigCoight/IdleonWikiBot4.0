@@ -3,7 +3,7 @@
 | | |
 | --- | --- |
 | **Task** | 25 - Proposals you can see, and a suite you can run |
-| **Brief** | [`.claude/tasks/25-proposals-and-suite.md`](../tasks/25-proposals-and-suite.md) |
+| **Brief** | [`.claude/tasks/25-proposals-and-suite.md`](../../tasks/done/25-proposals-and-suite.md) |
 | **Model** | Sonnet |
 | **Effort** | **M** (S under an hour, M a session, L more than one session) |
 | **Status** | **Ready, queueable.** Two independent parts, merged for read-in economy. |
