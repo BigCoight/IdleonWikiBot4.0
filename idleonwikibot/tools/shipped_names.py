@@ -43,7 +43,16 @@ REPORT = paths.DOCS_ROOT / "shipped-names.md"
 #: Fields a model may carry its own id under, most specific first. The resolver
 #: works from the repository's key, which the ordered view does not keep, so the
 #: report reads the id back off the row to say *which* rows went unnamed.
-ID_FIELDS = ("internal_name", "item", "monster", "enemy", "bag", "id", "name")
+ID_FIELDS = (
+    "internal_name",
+    "item",
+    "monster",
+    "enemy",
+    "pet_id",
+    "bag",
+    "id",
+    "name",
+)
 
 
 @dataclass

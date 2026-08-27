@@ -119,7 +119,7 @@ def test_an_answered_container_is_dropped_from_the_public_document(
 
     container = questions.SaveContainer("DNSM")
     container.slots = Counter({1: 5})
-    text = questions.render_public({"DNSM": container}, [], [], "1.19")
+    text = questions.render_public({"DNSM": container}, [], [], [], "1.19")
     assert "DNSM" not in text
 
 
@@ -241,7 +241,7 @@ def test_render_public_never_contains_project_vocabulary(project: Path) -> None:
     )
     ragged = questions.ragged_indexes("1.19")
     columns = unnamed_columns("1.19", project / "sections")
-    text = questions.render_public(containers, ragged, columns, "1.19")
+    text = questions.render_public(containers, ragged, columns, [], "1.19")
     assert questions.check_vocabulary(text) == []
 
 
@@ -366,3 +366,37 @@ def test_a_repository_cannot_name_a_section_it_does_not_read() -> None:
 
     with pytest.raises(ValueError, match="not one of the sections"):
         _section_of(Wrong)
+
+
+def test_a_model_repr_is_never_asked_about() -> None:
+    # `row_id` falls back to the model's repr for a row whose id field it cannot
+    # read. That is a defect here, not a question for anyone, and printing it
+    # would send this project's own internals to someone outside it.
+    from idleonwikibot.tools.questions import _askable
+
+    assert not _askable("PetStat(pet_id='_', x1=0.0, unlock_order=1)")
+    assert not _askable("")
+    assert _askable("BirchTree2")
+
+
+def test_the_games_own_padding_is_not_asked_about() -> None:
+    # `FILLER` is not a thing anybody forgot to name, and neither is the single
+    # `Z` that fills 161 of the map table's 327 slots.
+    from idleonwikibot.tools.questions import _askable
+
+    assert not _askable("FILLER")
+    assert not _askable("Z")
+    assert not _askable("_")
+
+
+def test_the_unnamed_row_question_names_the_table_not_the_repository() -> None:
+    # The public document must be readable by someone who has never seen this
+    # project, so a question says which of the game's tables an id came from.
+    from idleonwikibot.tools.questions import UnnamedRow, _unnamed_row_question
+
+    lines = _unnamed_row_question(
+        [UnnamedRow("monster", "BirchTree2", {"MonsterDrops"})]
+    )
+    text = "\n".join(lines)
+    assert "`MonsterDrops`" in text
+    assert not questions.check_vocabulary(text)
