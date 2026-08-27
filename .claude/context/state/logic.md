@@ -523,6 +523,20 @@ if ("Tutorial" not in getCurrentSceneName()):
             for o in range(len(CustomLists.PetStats[floor(cache.DNSM.PetszzBrDNq)])):
 ```
 
+### The per-run counts were doubled, and the comment said they were not
+
+`logic --markdown` deciphered the whole corpus **twice** -- once for the pages,
+then again inside `records_of` for `_rules.json` -- while the comment above that
+call read *"Deciphered once, then written three ways"*. Every per-run count a
+decipherer carries came out at exactly double: the span counts this task added,
+and Task 25's save-slot count, which is why `state/logic.md` recorded 526 marked
+proposals in `exported/1.20a/logic/` where the file holds 263.
+
+Fixed by building the records from the rules the page loop already deciphered.
+The 60 pages, `_rules.json` and `_residue.json` are **byte-identical** before and
+after, and the reported counts halve to the true ones: 25 spans written, 320 not
+a loop variable, 40 the whole container, 55 arithmetic, 10 reassigned.
+
 ### The export is untouched
 
 `export --version 1.20a` with the new code: **150 repositories, 42,071 rows,
@@ -534,6 +548,33 @@ caller is `tools/save_slots.py`, which is not on the extract-to-export path.
 
 ### Known and not fixed
 
+- **The rewriter is not deterministic across rules, on two of the 1,070.**
+  Found 2026-08-27 while checking why a refusal count differed by 2 between two
+  iteration orders. Deciphering `createPolygon.MbsWireframe` changes what
+  `playerfitsinshape.circle` renders as afterwards: text from the first leaks
+  into the second's subscript --
+  `save.OtherPlayers[me.getHeight(e[r].getXCenter())]`, which is two rules
+  spliced together. Reproduced on a bare `Rewriter(source)` with no engine
+  table and no renames, so it **predates Task 27** and is not any of its
+  transforms:
+
+  ```python
+  d = Decipherer("1.20a")
+  plain = Rewriter(d.source)
+  circle = [b for b in d.keys("playerfitsinshape") if b.key == "circle"][0]
+  poly = [b for b in d.keys("createPolygon") if b.key == "MbsWireframe"][0]
+  before = plain.rewrite(circle.body).text
+  plain.rewrite(poly.body)
+  assert plain.rewrite(circle.body).text == before   # fails
+  ```
+
+  Nothing in `Rewriter` carries state between rules -- `calls`, `state`,
+  `unknown`, `inputs` and `_inlined` are all reset by `rewrite()` -- so the
+  suspect is a tree-sitter `Node` going stale rather than anything in this
+  codebase's own bookkeeping. `createPolygon.MbsWireframe` is the corpus's
+  worst-formed rule (it renders an assignment whose left side is a *call*),
+  which is presumably why it is the one that trips it. Two rules, and left for
+  its own task rather than folded into this one.
 - `deletet[r]` and `deletet.NJbonusPerms` in `Ninja.NinjaBonus`: the rewriter
   prints a `delete` expression without the space. Two sites, unchanged by this
   task, and out of its scope.

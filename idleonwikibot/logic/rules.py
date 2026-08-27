@@ -31,11 +31,12 @@ caller reaching for that text extracts ``.formula`` at the boundary instead.
 from __future__ import annotations
 
 import json
+from collections.abc import Iterable
 from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Any
 
-from idleonwikibot.logic.report import Decipherer
+from idleonwikibot.logic.report import Deciphered, Decipherer
 
 #: Written beside the markdown pages, and the only thing the diff needs.
 RULES_FILE = "_rules.json"
@@ -86,14 +87,28 @@ def records_of(decipherer: Decipherer) -> dict[str, RuleRecord]:
     """Every rule in one bundle, as ``function.rule -> RuleRecord``."""
     records: dict[str, RuleRecord] = {}
     for name, _count in decipherer.names():
-        for rule in decipherer.decipher_all(name):
-            records[f"{name}.{rule.key}"] = RuleRecord(
-                formula=rule.formula,
-                calls=rule.calls,
-                state=rule.state,
-                params=rule.params,
-            )
+        records.update(records_from(name, decipherer.decipher_all(name)))
     return records
+
+
+def records_from(function: str, rules: Iterable[Deciphered]) -> dict[str, RuleRecord]:
+    """The same records, from rules a caller has already deciphered.
+
+    ``write_all`` deciphers every rule to write its page and then wanted the
+    same rules again for ``_rules.json``. Asking the decipherer twice did the
+    whole corpus twice -- and the per-run counts a decipherer carries, which is
+    how a reader calibrates how much of a page is somebody's guess, came out at
+    exactly double. That is the number this exists to fix, not the work.
+    """
+    return {
+        f"{function}.{rule.key}": RuleRecord(
+            formula=rule.formula,
+            calls=rule.calls,
+            state=rule.state,
+            params=rule.params,
+        )
+        for rule in rules
+    }
 
 
 def rules_of(decipherer: Decipherer) -> dict[str, str]:
