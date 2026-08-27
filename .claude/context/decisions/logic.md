@@ -395,3 +395,79 @@ candidates, and all 11 were decision 22's failure mode exactly.
      that mean something. Fragments still *show* whatever the build wrote,
      because a reader checking the page against the bundle needs the name that
      is in it.
+
+---
+
+## Task 22: a rule shown whole is not yet a rule you can read
+
+163. **A line of a rule shown whole carries one read of the game's data or the
+     player's save.** The maintainer, 2026-08-27, choosing content over length
+     after being shown both.
+
+     Task 21's whole-rule fallback stopped the term matcher printing `* (1 +)`
+     as a finding, which was right and not enough. Measured on
+     `ArbitraryCode.KillPerKill`, 1.19 -> 1.20: **3,580 characters shown to find
+     the 80 that changed**, as two unwrapped lines of 1,750 and 1,830. The
+     change is one factor inserted in both branches of a ternary that repeats
+     the whole product, and the character diff answered with two fragments
+     neither of which is an expression -- the same cut-through-the-middle that
+     produced `* (1 +)`, one level down.
+
+     The rule is the maintainer's own *one mathematical object per line*,
+     applied to the rule body. **A length threshold was offered and rejected.**
+     Three worked cases fix it:
+
+     | | |
+     | --- | --- |
+     | `cache.DNSM.SailzArtiBonusL[25] = 2 * cache.DNSM.SailzArtiBonusL[25]` | one line |
+     | `cache.DNSM.HoleozDNm / 500` | one line |
+     | `return max(0, save.Meals[0][73] - 75) * Summoning2("BonusAmountcook", t, 0)` | two |
+
+     Length has nothing to do with it: the first two hold one read each and the
+     third holds two. A bare `2` and a bare `500` are how a bonus is scaled, not
+     a second bonus, so a factor that is only literals, inputs and maths rides
+     along with the read above it -- which is also what keeps `/ 100` under the
+     bonus it is a percentage of. The assignment target is not counted, or the
+     first case splits on its own name appearing either side of its `=`.
+
+     A read is a `save.`/`cache.`/`CustomLists.`/`CustomMaps.` prefix (decisions
+     23 and 65, so the test agrees with what the page already says) or a call
+     whose name is neither maths nor language. **A name in neither list counts
+     as a read**, so a function the next patch introduces gets its own line
+     rather than being folded silently into another bonus.
+
+     Two alternatives were measured and dropped. *Anything that is not a bare
+     number* agrees on all three worked cases but splits 95 lines the
+     maintainer's rule leaves alone, every one of them arithmetic on an input.
+     *Recursing into a factor's brackets* to break the nested additive chains
+     made `KillPerKill` **worse** -- 2 changed lines became 5 -- because the two
+     sides then split differently; the compiler writes a sum as a right-nested
+     chain that never returns to depth zero, and there is nothing at the top
+     level to break at.
+
+     Result on the ten rules 1.19 -> 1.20 shows whole: `KillPerKill` 1,828
+     characters on its longest line and 2 marked lines, from 1,828 and 2 whole
+     lines; `POW_multi` 1,417 -> 123; `RooCatchFishQTY` 633 -> 194 and 2 marked
+     lines -> 1. One gets noisier -- `Spelunk.ShopUpgBonus`, 53 marked lines ->
+     62 -- and the maintainer took that: it is a wholesale restructure of a
+     43-line procedure either way, and a second threshold to rescue it is the
+     thing this rule just replaced.
+
+     **The stored rule text is not touched.** `_rules.json` is what the logic
+     diff compares and it is archived; decision 52 describes that boundary, it
+     cost 260 rules once, and a capture whose bundle Steam has overwritten
+     cannot be re-derived to undo it. Asserted by a test over every rule of the
+     installed build, both that the file is byte-identical and that joining a
+     wrapped line's pieces rebuilds it word for word.
+
+164. **The slicer is not taught about a repeated subexpression, because one
+     rule needs it.** Task 22, 2026-08-27, the measurement the brief asked for
+     before building.
+
+     `KillPerKill` falls back to the whole rule only because it is a ternary
+     repeating the entire product in both branches, and `RoyalG(...)` is a
+     genuine term the slicer would otherwise have found. Of the **10 rules
+     shown whole on 1.19 -> 1.20, exactly 1 is that shape**; the other nine are
+     restructured procedures with no tree to slice. So the wrapping is the whole
+     fix, and a matcher taught to see through a repeat would earn its
+     complexity on one rule.

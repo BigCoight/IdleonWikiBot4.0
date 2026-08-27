@@ -380,3 +380,60 @@ death reads 693, 564, 470, 349, 218, 125, 0 opaque pixels where it used to read
 Neither could be seen in a count, which is the thing worth remembering: the
 export reported six fade frames and wrote six, and the walk had the right
 *number* of frames.
+
+
+## Task 22, measured 2026-08-27 on 1.20a
+
+### The idle animations were carrying a walking frame
+
+`MovingFrame` is a **count of idle frames**, not the last frame of the idle
+(decision 161, reversing half of decision 142). The `+ 1` put the first walking
+frame at the end of every idle loop, on all 219 sheets.
+
+Sourced in the bundle, not fitted to a count -- the game's own `ActorEvents_1`
+wraps a standing actor to frame 0 once the frame reaches `_MovingFrame`, and
+jumps a moving one to `_MovingFrame` whenever it is below it. Corroborated by
+the resource table's per-frame durations: `ratB` holds 85ms across frames 9 to
+17 where its markers are 9 and 18, and over the corpus a duration run starts at
+`movingFrame` **6 times and at `movingFrame + 1` never** -- the same score, in
+the same direction, as the `deathFrame` nobody disputes.
+
+Against `IdleonSprite`'s output, over the animations both tools write:
+
+| | before | after |
+| --- | ---: | ---: |
+| idle exactly matching the reference | 0 | **109** |
+| idle one frame longer than it | 109 | 0 |
+| idle where the reference has 5-10 and we had 1 | 18 | -- no idle written |
+| walking one frame longer than the reference | 0 | **113** |
+
+That last row is not a regression. The reference slices `[:movingFrame]` and
+`[movingFrame + 1:deathFrame]`, so **the frame at `movingFrame` goes nowhere**;
+its idle is right and its walk is one short, and it cannot be both. Matching its
+counts is what would have installed the next off-by-one.
+
+**Two comparisons do not resolve, and are not this boundary.** `Bunny`: the
+reference reads `Pet6`'s markers for `sprite-2-124` where our sprite-name route
+reads `CritterCard7`'s -- two monster rows, one sheet. `Cool Bird`: identical
+markers and totals on both sides, but the reference splits 7/9/17 where its own
+rule gives 8/8/17. (`Panda` and `Hedgehog` differ for a third reason: the
+reference's `EnemyDetailsRepo.json` predates 1.20a and has `DeathFrame` one
+lower.)
+
+### What the export writes now
+
+| | before | after |
+| --- | ---: | ---: |
+| sheets cut | 219 | 219 |
+| animations written | 617 | **610** |
+| `Idle` files that stop being written | -- | **40** |
+| `Walking` files that appear | -- | **33** |
+
+The 40 are the `movingFrame == 0` monsters -- **43 of the 219 sheets** -- which
+have no idle animation at all (decision 162). 19 of them had a real walk written
+under the idle's name and a one-frame idle beside it; the rest are mining nodes
+and rocks whose whole pre-death strip is one frame.
+
+Verified by looking, both populations. Rat's old idle ended on the crouched
+running pose; Globohopper's 10-frame hop was a 1-frame `Idle` and a 9-frame
+`Walking`.

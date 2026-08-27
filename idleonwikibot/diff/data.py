@@ -79,11 +79,14 @@ class RepoDiff:
     unchanged: int = 0
     #: Set when the repository is present in only one of the two versions.
     only_in: str = ""
-    #: Row key -> the name the game itself gives that row, where it gives one.
-    #: A key is an internal id: `A0` is the Green Mushroom card, and a report
-    #: that only says `A0` makes its reader look the card up before they can
-    #: tell whether the change matters.
-    titles: dict[str, str] = field(default_factory=dict)
+    #: Row key -> the whole row, from whichever side has it, for every key this
+    #: reports. Two things need it and neither can be answered from the field
+    #: list alone: naming a row -- `A0` is the Green Mushroom card, and a report
+    #: that only says `A0` makes its reader look the card up -- and saying what
+    #: a *new* row is, which is the one thing 387 `new` rows did not say.
+    #: Which field carries the name is the model's to declare, so that decision
+    #: is made a layer up, in `diff.presentation`.
+    rows: dict[str, Any] = field(default_factory=dict)
     #: Every key in the order the game keeps them, new version first and any
     #: key only the old one had in its own place. Sorting a report
     #: alphabetically puts `A0, A1, A10, A11` in that order, which is nobody's
@@ -202,23 +205,15 @@ def split_key(key: str) -> tuple[str, str]:
     return category, name
 
 
-#: Where a row carries the name the game gives it, in the exported spelling.
-DISPLAY_NAME = "displayName"
+def _bodies(
+    keys: list[str], old: Mapping[str, Any], new: Mapping[str, Any]
+) -> dict[str, Any]:
+    """Each key's whole row, preferring the new version's copy of it.
 
-
-def _titles(old: Mapping[str, Any], new: Mapping[str, Any]) -> dict[str, str]:
-    """Each key's display name, preferring the new version's spelling of it.
-
-    A removed row has no new spelling, so the old one is what there is; a
-    renamed row is reported under both, which is the change.
+    A removed row has no new copy, so the old one is what there is; a row that
+    changed is reported under the new one, which is what a reader is looking at.
     """
-    found = {}
-    for rows in (old, new):
-        for key, row in rows.items():
-            name = row.get(DISPLAY_NAME) if isinstance(row, dict) else None
-            if isinstance(name, str) and name and name != key:
-                found[key] = name
-    return found
+    return {key: new[key] if key in new else old[key] for key in keys if key in old or key in new}
 
 
 def diff_repo(name: str, old: Any, new: Any, category: str = "") -> RepoDiff:
@@ -229,7 +224,6 @@ def diff_repo(name: str, old: Any, new: Any, category: str = "") -> RepoDiff:
 
     result.added = sorted(set(new) - set(old))
     result.removed = sorted(set(old) - set(new))
-    result.titles = _titles(old, new)
     result.order = list(new) + [key for key in old if key not in new]
 
     for key in sorted(set(old) & set(new)):
@@ -247,6 +241,9 @@ def diff_repo(name: str, old: Any, new: Any, category: str = "") -> RepoDiff:
         else:
             changes.append(FieldChange("", before, after))
         result.changed.append(RowChange(key, tuple(changes)))
+    result.rows = _bodies(
+        result.added + result.removed + [row.key for row in result.changed], old, new
+    )
     return result
 
 
@@ -285,7 +282,7 @@ def diff_keyed(
                     only_in=side,
                     added=[] if gone else sorted(rows),
                     removed=sorted(rows) if gone else [],
-                    titles=_titles(rows, {}) if gone else _titles({}, rows),
+                    rows=dict(rows),
                     order=list(rows),
                 )
             )
