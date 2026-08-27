@@ -43,6 +43,11 @@ release that made the move says so in its own entry.
 
 ---
 
+## 4.27.4 — 2026-08-27
+
+- Task 27 also covers two-dimensional slots: 1,012 reads the atlas cannot key,
+  and a check that the 16 existing `Holes` entries are not naming a row as a slot.
+
 ## 4.27.3 — 2026-08-27
 
 - Task 27 also extends `--with-proposals` to input names: Task 25's flag reaches
