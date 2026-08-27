@@ -43,6 +43,12 @@ release that made the move says so in its own entry.
 
 ---
 
+## 4.25.6 — 2026-08-27
+
+- Task 24 gains `idleon-efficiency` as a second opinion: 170 named save-index
+  bindings, the `OptLacc` to `OptionsListAccount` key mapping, and the rule that
+  it corroborates rather than sources. Decision 76c.
+
 ## 4.25.5 — 2026-08-27
 
 - Added Task 24: infer the numbered save slots from the game's writes.
