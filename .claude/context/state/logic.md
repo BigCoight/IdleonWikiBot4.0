@@ -369,3 +369,174 @@ loop is counted at all, and `annotate_save_indexes`'s regex
 save-slots.md`'s single `TowerInfo` slot is an unrelated literal elsewhere in
 the bundle. Naming what this loop walks over needs tracking `s`'s range, which
 is a different piece of analysis than either tool does.
+
+## Task 27, measured 2026-08-27 on the installed 1.20a build, 1,070 rules
+
+Five parts, landed in the order C, B, D, E, A -- the brief's order with E moved
+ahead of A, because A's span pass only reaches loops the range idiom converted
+and E converts 179 more headers.
+
+### The corpus, before and after
+
+| | before | after |
+| --- | ---: | ---: |
+| rules with any residue | 257 | **215** |
+| `uncounted-loop` | 137 | **77** |
+| `post-increment` | 127 | **66** |
+| `engine-namespace` (new) | 95 | **4** |
+| `engine-constructor` (new) | 14 | **0** |
+| `engine-cast` | 136 | 136 |
+| `engine-behavior` | 134 | 134 |
+| `index-search` | 27 | 27 |
+| `has-own-property` | 0 | 0 |
+| `for (` headers not closing on their own line | 183 | **11** |
+| rules changed | -- | **215 of 1,070** |
+
+**The two new categories cost 49 rules before they gained any.** Counting them
+took "rules with any residue" from 257 to 306 before a line of the fix was
+written, which is the brief's point exactly: five categories had been reporting
+a corpus cleaner than it was.
+
+`logic-diff` over the same bundle deciphered with the old code and the new:
+0 added, 0 removed, 0 functions moved, 855 unchanged, 889 term edits -- and the
+only two with a number on either side are `0 -> r` and `0 -> e`, which are the
+false loop conditions below being repaired.
+
+### Part A -- what an indexed save read actually walks
+
+**The brief's premise did not survive re-derivation.** It scoped 378 of 539
+computed indices as loop variables wanting a span. Measured over the rendered
+statement tree with scope, of **698** `save.` subscripts whose index has that
+shape:
+
+| where the variable comes from | sites |
+| --- | ---: |
+| **the rule's own input** (`t` 447, `i` 51, `s` 6) | **504 (72%)** |
+| assigned earlier in the rule | 109 |
+| **a loop variable with a derivable bound** | **62 (9%)** |
+| free variable, no source in the rule | 18 |
+| counter of a loop the range idiom never converted | 5 |
+
+The brief's regular expression also could not see the second bracket of a
+two-dimensional read, so `save.Holes[11][28]` counted once. The corpus holds
+**3,744** subscripts on a `save.` path, 2,538 of them a bare literal.
+
+**25 spans written across 10 rules**, of 65 provable. Written:
+`CogOrder[228..251]` (5 sites), `FarmUpg[20..99]` (4), `Divinity[12..23]` (3),
+`Ninja[60..99]` (3), `TowerInfo[9..17]` (2), `Ninja[12..99]` (2),
+`Dream[2..15]`, `Number2Letter[0..9]`, and two cross-container spans --
+`Ninja[0..len(save.GetPlayersUsernames) - 1]` (one slot per player) and
+`Arcane[0..len(CustomLists.ArcaneUpg) - 1]`. Every one checked by hand against
+the bundle's source.
+
+Refused and counted, printed by `logic --markdown`: **322** not a loop variable,
+**55** arithmetic a span cannot describe, **40** the whole container, **10** a
+loop that reassigns its own variable.
+
+### Part B -- a slot is a path
+
+**1,051 two-dimensional reads across 486 distinct paths and 45 containers** --
+1,009 two deep, 35 three, 7 four. Walking the chain in `find_slot_writes` and
+`find_slot_reads` finds **8,867 writes across 1,420 distinct slots**, from 8,077
+across 949; **471 of the new ones are deep**, and there are 2,687 deep reads
+across 711 distinct slots. `docs/save-slots.md` regenerated: **813 proposals**,
+from 595.
+
+`Holes[11]` alone has 40+ deep slots written, which is the row with no honest
+name at depth 1 turning out to be nameable one level down. Nine of its slots are
+now recorded, and one of them -- `[11][37]`, jar types owned -- is reached
+independently by a write in `_event_caverns617`.
+
+Two of the brief's stated reasons were wrong and both conclusions survive:
+`GemItemsPurchased` is written at **39 indices, not 0-7**, though not at 125;
+`Breeding` does have deep writes -- `(0,0) (0,1) (1,0) (1,1) (1,2) (1,3) (3,8)`
+-- but not at `(2,4)`, so `save.Breeding[2][4]` becomes expressible without
+becoming known.
+
+### Part C -- the input names
+
+**20 input names shown under `--with-proposals`, 0 confirmed, 0 refused for
+shadowing.** Default output over all 1,070 rules is byte-identical. The
+save-slot proposal count falls from 263 marked sites to **205**, because
+`Holes[11]`'s wrong row name stopped being printed.
+
+### Part D -- the engine's own names
+
+**1,075 classes register themselves through `X.__name__`, and no minified letter
+is bound to two.** That is the proof the brief asked for before treating `c` as
+one namespace.
+
+| letter | is | sites |
+| --- | --- | ---: |
+| `n` | `js.Boot` | 415, left alone (decision 61) |
+| `c` | `com.stencyl.behavior.Script` | 211 |
+| `u` | `FirebaseStorage` | 36 of 47; 11 are locals |
+| `D` | `com.stencyl.utils.Utils` | **35, uncounted by the brief** |
+| `l` | `haxe.ds.StringMap` | 24 |
+| `y` | `StringTools` | 4 |
+| `V`, `ph`, `Jb`, `Q`, `ja`, `M`, `cb`, `ca`, `me` | B2Vec2, B2EdgeShape, IntMap, ItemDefinitions4/5/6, GameModel, HxOverrides, ShapeReader | 3, 3, 3 |
+
+The brief's "dangerous twelve", each accounted for: `y.replace` x4 and
+`a.toPhysicalUnits` x2 are module bindings and are named; `t.getAnimation` x2,
+`t.getX`, `t.getCurrentFrame`, `t.indexOf` and `s.push` are **methods on values
+the rule computed** and are left alone. Those, plus `_.push`, are the seven
+sites across 4 rules that `engine-namespace` still counts.
+
+**94 rules stop listing engine machinery in their Uses line** -- `randomFloat`
+in 20, `contains` in 15, `getServerVarLoad` in 14, `getCurrentSceneName` in 14 --
+as though it were a piece of Idleon.
+
+### Part E -- the loop headers, and two false renderings
+
+**280 `for` statements, 179 with a comma initialiser across 118 rules, and none
+with an increment clause at all** -- the compiler folds the step into the body.
+So hoisting the initialiser is the whole structural change, and it is
+unconditionally meaning-preserving. **No `while` has a comma condition either**,
+so the hoist decision 47 put in `_n_while_statement` is not currently wrong,
+though it would be if one appeared.
+
+The eleven headers left are a different shape: an assignment welded into the
+**condition** (`e < 10 and (t = e++, cond)`), which runs every pass.
+
+Two renderings were **saying something false** and the correct parse exposed
+both:
+
+- The three-line header hid the counter's own initialiser from the range idiom,
+  and the adjacent collapse folded it into the header tail. `ShinyBonusS`
+  printed **`0 < t`** -- a loop condition that never changes.
+- The collapse checked only the *next* statement for a use, so it dropped the
+  line that set a name while something later still read it: **71 rules**,
+  including `Divinity.Bonus_MAJOR` (`r = str(...)` gone while the body read
+  `r`) and `Spelunk.ShopUpgBonus` (`_ = []` folded away while the next line
+  stored `_` into a cache field). It now refuses on a later *read* and allows a
+  later *overwrite*, which is what keeps `range(len(CustomLists.SpelunkUpg))`
+  rather than `range(o)`.
+
+The maintainer's specimen now reads:
+
+```
+if ("Tutorial" not in getCurrentSceneName()):
+    if cache.DNSM.ShinyBonusS is not set:
+        cache.DNSM.ShinyBonusS = new StringMap()
+        for t in range(4):
+            cache.DNSM.PetszzBrDNq = t
+            for o in range(len(CustomLists.PetStats[floor(cache.DNSM.PetszzBrDNq)])):
+```
+
+### The export is untouched
+
+`export --version 1.20a` with the new code: **150 repositories, 42,071 rows,
+41,260 keyed, 32 problems, 652 files**, and `repo/` and `ts/` are
+**byte-identical** to the trees the pre-task code wrote. So the release is
+`format: false`. `repos/overrides.py` changed but `save_indexes()` has two
+callers and neither is a repository; `extract/writes.py` changed but its one
+caller is `tools/save_slots.py`, which is not on the extract-to-export path.
+
+### Known and not fixed
+
+- `deletet[r]` and `deletet.NJbonusPerms` in `Ninja.NinjaBonus`: the rewriter
+  prints a `delete` expression without the space. Two sites, unchanged by this
+  task, and out of its scope.
+- `Spelunk.ShopUpgBonus` opens `if (save.PlayerDATABASE == 1)` where the bundle
+  says `if (1 == i)` -- the rewriter's inliner substituting an input. Also
+  pre-existing and unchanged here.

@@ -9,7 +9,7 @@ IdleonWikiBot 4.0 extracts Legends of Idleon's game data from the shipped
 JavaScript bundle and publishes it to idleon.info and a wiki. It is a complete
 rewrite of 3.0 — same data, new architecture, AST-based rather than regex-based.
 
-**Build state: working and clean.** Re-measured 2026-08-27 at **4.26.0**: **150 repositories**, **41,260 rows** on capture `1.20a`, **1,596 tests**, `ruff` and `mypy --strict` clean over **559 files**. Seven captures archived. Port coverage **130 of 159 (82%)**; asset naming **36 of 304 families**; save slots **595 of 949 proposed, none bound**.
+**Build state: working and clean.** Re-measured 2026-08-27 with Task 27 landed: **150 repositories**, **41,260 rows** on capture `1.20a`, **1,681 tests**, `ruff` and `mypy --strict` clean over **567 files**. Seven captures archived. Port coverage **130 of 159 (82%)**; asset naming **36 of 304 families**; save slots **813 of 1,420 proposed, none bound** -- the ceiling moved because a slot is a path now and the finders walk it, not because the game changed.
 
 The "4,683 rows" this line used to carry does not reconcile with anything the
 export prints: `python -m idleonwikibot export --version 1.19` now reports **27,471 rows
@@ -60,7 +60,7 @@ lines. This codebase does not need a sweeping restructure. Four specific places 
 | 24 | [Infer the save slots from what the game writes](tasks/done/24-save-slots-from-writes.md) | [dispatch](prompts/done/24-save-slots-from-writes.md) | **Opus** | L | ✅ **done** — 4.26.0, **595 of 949** proposed, none bound | `tools/save_slots.py`, `overrides/save_indexes.toml` |
 | 25 | [Proposals you can see, and a suite you can run](tasks/done/25-proposals-and-suite.md) | [dispatch](prompts/done/25-proposals-and-suite.md) | Sonnet | M | ✅ **done** — 4.27.0; suite 63s → 29s | `logic/annotate.py`, `tests/conftest.py` |
 | 26 | [A death frame, a changelog that stays put, and a diff that reports noise](tasks/26-walk-death-boundary.md) | [dispatch](prompts/26-walk-death-boundary.md) | Sonnet | L | — **ready** (five parts, under the one-term bar) | `sprites/animate.py`, `diff/`, `cli/changelog.py` |
-| 27 | [The logic overhaul](tasks/27-computed-indices.md) | [dispatch](prompts/27-computed-indices.md) | **Opus** | L | — **ready, queueable** (absorbs 28) | `logic/` — rewrite, simplify, annotate, residue |
+| 27 | [The logic overhaul](tasks/done/27-computed-indices.md) | [dispatch](prompts/done/27-computed-indices.md) | **Opus** | L | ✅ **done** 2026-08-27 (absorbed 28) — all five parts; residue 257 → 215 rules, `for (` headers 183 → 11, save slots keyed by a path | `logic/` (new: `engine_names.py`, `inputs.py`, `spans.py`), `extract/writes.py`, `repos/overrides.py`, `overrides/save_indexes.toml`, `overrides/logic_inputs.toml` |
 | 28 | [Make the rendered logic readable](tasks/done/28-engine-identifiers.md) | — | ~~Opus~~ | ~~L~~ | ➡️ **folded into 27** (decision 94) | — |
 
 | 13 | [Back-fill the 93 historical bundles](tasks/done/13-historical-backfill.md) | [dispatch](prompts/done/13-historical-backfill.md) | ~~Opus~~ | ~~L~~ | ❌ **cancelled** (decision 71) | `store/`, `archive/`; reads `codefiles/` |
