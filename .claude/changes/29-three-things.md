@@ -43,3 +43,14 @@ format: false
   reading perfectly while saying the loop counter steps twice per iteration --
   now reads `for r in range(len(CustomLists.GrimoireUpg)):` with
   `+= save.Grimoire[r]` under it.
+
+`format: false`, measured: `export --version 1.20a` with the new code into a
+separate root gives 150 repositories, 42,071 rows, 41,260 keyed, 32 problems,
+and `repo/` and `ts/` are byte-identical to the trees the pre-task code wrote.
+`repos/overrides.py` gained three optional fields on `SaveIndex`, but no
+repository reads that table.
+
+`_rules.json`'s content moves, as two rendering fixes must: 64 of 1,070 rules
+across the task. `logic-diff` over the same bundle before and after reports 0
+added, 0 removed, 0 functions moved, and of 183 term edits not one has a number
+on either side.
