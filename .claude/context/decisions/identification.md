@@ -33,6 +33,29 @@ Decision numbers are global across this directory.
     only once. Naming these needs the game's *writes*, a different analysis over a
     different part of the bundle. That is where a future attempt starts.
 
+76b. **Decision 76 is reopened, 2026-08-27, on two stated grounds.** It closed
+    the numbered save slots as a dead end and was right on its evidence. What
+    changed:
+
+    - **The fallback is gone.** The maintainer: the developer has no
+      documentation on the save indexes. Decision 67's "ask the developer" has no
+      answer waiting, so inference is the only route rather than the lazy one.
+    - **76's own proposed route was mis-measured.** It said naming these needs the
+      game's *writes*. Measured: the deciphered rules corpus holds **22** indexed
+      writes across 2 containers, because it holds formulas, which read. The
+      bundle holds **8,138**, across **949 distinct slots**. Anyone starting from
+      76's sentence would have looked at the 22, found nothing, and closed it
+      again.
+
+    What 76 got right still binds and is repeated in Task 24: a container's
+    shipped namesake must never name its slots -- `save.Research[12]` is the
+    player's research levels, not row 12 of the `Research` table, and that route
+    produced confident wrong labels 13 times in 14.
+
+    Task 24 carries it. It proposes and does not bind (decisions 22, 24), and
+    reports the ceiling: slots written only with constants cannot be named this
+    way, and slots read but never written cannot be touched by it at all.
+
 77. **The three suspected off-by-ones stay bound and stay open.** The maintainer:
     *"leave them for now, lets come back to it."* `Spelunky[34]`, `Spelunky[37]`
     and `HolesInfo[52]` keep `evidence = "rule"`. Recorded so the next worker
