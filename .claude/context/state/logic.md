@@ -548,33 +548,49 @@ caller is `tools/save_slots.py`, which is not on the extract-to-export path.
 
 ### Known and not fixed
 
-- **The rewriter is not deterministic across rules, on two of the 1,070.**
-  Found 2026-08-27 while checking why a refusal count differed by 2 between two
-  iteration orders. Deciphering `createPolygon.MbsWireframe` changes what
-  `playerfitsinshape.circle` renders as afterwards: text from the first leaks
-  into the second's subscript --
-  `save.OtherPlayers[me.getHeight(e[r].getXCenter())]`, which is two rules
-  spliced together. Reproduced on a bare `Rewriter(source)` with no engine
-  table and no renames, so it **predates Task 27** and is not any of its
-  transforms:
+- **The rewriter carries one rule's temporaries into the next, and the fix is
+  not one line.** Found 2026-08-27 while checking why a refusal count differed
+  by 2 between two iteration orders, and diagnosed properly after a first
+  reading blamed tree-sitter. It does not: a *fresh* `Rewriter` renders the
+  stable answer, and a fresh *parse tree* with the same `Rewriter` does not, so
+  the state is this codebase's own.
+
+  **`rewrite()` clears `_inlined` with the assignment that fills it:**
 
   ```python
-  d = Decipherer("1.20a")
-  plain = Rewriter(d.source)
-  circle = [b for b in d.keys("playerfitsinshape") if b.key == "circle"][0]
-  poly = [b for b in d.keys("createPolygon") if b.key == "MbsWireframe"][0]
-  before = plain.rewrite(circle.body).text
-  plain.rewrite(poly.body)
-  assert plain.rewrite(circle.body).text == before   # fails
+  self._inlined = self._collect_inlinable(node) if self.inline else {}
   ```
 
-  Nothing in `Rewriter` carries state between rules -- `calls`, `state`,
-  `unknown`, `inputs` and `_inlined` are all reset by `rewrite()` -- so the
-  suspect is a tree-sitter `Node` going stale rather than anything in this
-  codebase's own bookkeeping. `createPolygon.MbsWireframe` is the corpus's
-  worst-formed rule (it renders an assignment whose left side is a *call*),
-  which is presumably why it is the one that trips it. Two rules, and left for
-  its own task rather than folded into this one.
+  `_collect_inlinable` renders every candidate value through `_node`, and
+  `_node` substitutes whatever `_inlined` holds -- which, on the right-hand side
+  of that assignment, is still the *previous rule's* map. So one rule's
+  temporaries are spliced into the next rule's collected values, and the
+  corruption compounds, because a value collected through a stale map is itself
+  stale for the rule after that. Caught in the act:
+
+  ```
+  r.rewrite(circle);  r.rewrite(polygon)
+  r._inlined -> {'r': 'me.getHeight(e[r].getXCenter())', ...}   # two rules spliced
+  ```
+
+  Measured over the 57 logic functions, each in a fresh `Decipherer`:
+  **19 of them change what a later rule renders as.** The visible damage on the
+  installed build is 2 rules -- `playerfitsinshape.circle` comes out reading
+  `save.OtherPlayers[me.getHeight(e[r].getXCenter())]`, half of it from
+  `createPolygon.MbsWireframe` -- because the corpus is deciphered in one fixed
+  order and most splices land where nothing survives to the page.
+
+  **Both candidate fixes were built and measured, and neither is safe alone.**
+
+  | | effect |
+  | --- | --- |
+  | clear `_inlined` *before* collecting (one line) | corpus becomes order-independent -- 0 rules differ between the two orders, span counts agree at 324 -- but **4 rules render worse**, gaining a dead `<expr> = <expr>` line |
+  | also drop an assignment whose target is inlined | those 4 come out clean and 24 rules change in total, but it returns `""` from `_n_assignment_expression`, which is used in **expression** position too: `Divinity.BlesssBonus` ends a line on a bare `or`, and `FarmingStuffs.BeanTradeQTY` loses `h = t[u++]` while the next line still reads `h` |
+
+  The second fix is right in statement position and wrong in expression
+  position, which is the same seam decision 46 draws and a design call rather
+  than a repair. Left for its own task with both measurements taken; the code
+  was reverted, and `4.28.1`'s output is unchanged by any of this.
 - `deletet[r]` and `deletet.NJbonusPerms` in `Ninja.NinjaBonus`: the rewriter
   prints a `delete` expression without the space. Two sites, unchanged by this
   task, and out of its scope.
