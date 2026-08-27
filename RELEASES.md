@@ -43,6 +43,11 @@ release that made the move says so in its own entry.
 
 ---
 
+## 4.26.1 — 2026-08-27
+
+- Board swept at 4.26.0: Tasks 22 and 24 done and archived, branches deleted.
+- Verified both against their acceptance criteria rather than their commits.
+
 ## 4.26.0 — 2026-08-27
 
 - The numbered save slots can be named again. `extract/writes.py` collects every
