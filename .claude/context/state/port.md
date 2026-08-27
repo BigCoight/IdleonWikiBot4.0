@@ -22,6 +22,43 @@ share, exactly one is poorer in the fork: `NpcHead`, missing `birthWeight`,
 `starSign` and `mothersMaidenName` -- the three fields decision 4 keeps by name.
 Every other shared model is identical or richer.
 
+### Eleven tables nothing had read, now read -- 2026-08-27
+
+The sweep below found 177 tables no repository declared. Eleven were worth
+having, and porting them took the game's own coverage from **133 of 310 to 150**.
+
+| Repository | Table(s) | Rows | What it is |
+| --- | --- | ---: | --- |
+| `ArmoryUpgradeRepo` | `ArmoryUpg` | 83 | The Armory's upgrades -- **the exact `TieredUpgrade` shape** already built three times |
+| `VialRepo` | `AlchemyVialItems`, `...PCT`, `AlchemyVialQTYreq` | 86 | What each vial is brewed from and how often it works. A gap *inside* a ported area |
+| `OccurrenceRepo` | `Occurrences` | 43 | Named secrets and their riddles. 37 of the 80 rows are the game's `Name` padding |
+| `GameClassRepo` | `ClassFamilyBonuses`, `ClassAccountBonus`, `ClassPromotionChoices`, `ClassNames` | 42 | The class tree: family bonus, account bonus, and what each promotes into |
+| `SkillRepo` | `SkillNames`, `SkillDescriptions` | 20 | The game's own skill list and panel labels |
+| `WorshipRepo` | `WorshipBASEinfos`, `WorshipMapType` | 8 | The totems and the maps they stand on |
+| `GuildTaskRepo` | `GuildGPtasks` | 20 | What the guild sets and what it pays |
+| `ExoticMarketRepo` | `MarketExoticInfo` | 60 | Beside the ported Night Market |
+| `OrbletMarketRepo` | `OrbletMarket` | 10 | The third market |
+| `MineheadUpgradeRepo` | `MineheadUPG` | 30 | The `SushiStationUpgrade` shape |
+| `TowerTraitRepo` | `TDtraits` | 9 | Tower-defence traits |
+
+**Export: 144 repositories, 627 files, 40,511 keyed rows, 32 problems.**
+
+**`ExpType` is now checked rather than trusted.** It was copied out of 3.0 by
+hand and had never been compared with anything. `SkillNames` is where those
+names come from, and the two agree exactly once two things are stated: the enum
+is offset by one, because the game's skill 0 is Mining and `ExpType` reserves 0
+for the class level; and `Choppin` is the game's word in its skill panels where
+`Chopping` is its word in the list. **The game ships twenty skills and the enum
+names ten**, which is now a recorded gap rather than a latent surprise.
+
+**Two repositories read tables 1.19 has not got** -- `ArmoryUpg` and
+`OrbletMarket` are World 7 and the capture predates them. The registry test runs
+against both captures now and skips what a capture does not have, which is what
+the export already did.
+
+**36 more unnamed columns reach the developer**, 133 in 39 tables to 169 in 47:
+every column in the eleven that could not be proved keeps a neutral name.
+
 ### The port number measures 3.0, not the game -- 2026-08-27
 
 **82% ported is 82% of what 3.0 could see.** Measured after the port finished:

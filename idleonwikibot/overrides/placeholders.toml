@@ -48,6 +48,8 @@ names = [
   "dontfill",
   # A class slot the game keeps but has not filled -- 12 of TalentOrder's 41.
   "nope",
+  # The Exotic Market's unfilled slots, 19 of its 80.
+  "name magni",
   # The two single characters the game pads with: `Z` fills 161 of the map
   # table's 327 slots, and `_` fills the empty breeding worlds.
   "z",
