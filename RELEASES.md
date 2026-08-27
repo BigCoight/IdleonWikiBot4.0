@@ -43,6 +43,12 @@ release that made the move says so in its own entry.
 
 ---
 
+## 4.25.4 — 2026-08-27
+
+- Task 23 folded into Task 22, and Task 22 gained a third part: the changelog
+  showing a new row's data, diffing inside lists and nested objects, and heading
+  a row by its display name rather than its internal number.
+
 ## 4.25.3 — 2026-08-27
 
 - Added Task 23: a whole rule shown as one 1,800-character line still hides the
