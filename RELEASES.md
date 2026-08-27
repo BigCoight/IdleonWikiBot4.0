@@ -43,6 +43,11 @@ release that made the move says so in its own entry.
 
 ---
 
+## 4.27.3 — 2026-08-27
+
+- Task 27 also extends `--with-proposals` to input names: Task 25's flag reaches
+  save slots only, so 20 proposed input names had no way to appear.
+
 ## 4.27.2 — 2026-08-27
 
 - Task 27 scoped to every computed save index: all 539 classified into four
