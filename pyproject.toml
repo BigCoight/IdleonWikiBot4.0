@@ -3,7 +3,7 @@
 # table would declare this installable, which it is not. See RELEASES.md.
 
 [tool.idleonwikibot]
-version = "4.28.7"
+version = "4.28.8"
 # Bumped only when the shape of the exported data changes. Stamped into every
 # capture's index.json entry so a comparison across a change of shape can say so
 # rather than reporting our own models as the game's. Decision 96.
