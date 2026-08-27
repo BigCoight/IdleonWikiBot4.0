@@ -346,3 +346,74 @@ Three things the patch exposed:
    proportion; pinning it properly needs an archived bundle to decipher, which is
    Task 16.
 
+
+## Task 24 — what the save-slot writes measured, 2026-08-27
+
+Not numbered: per the hazard note in `MASTER_STATE.md`, numbering in this file is
+the architect's to assign. The decisions are in `decisions/identification.md`
+under "Task 24's decisions".
+
+**The brief's headline figures were reproduced exactly, from a different pass.**
+949 distinct written slots, and 22 writes inside a named dispatch branch -- the
+same 22 the brief attributes to the rules corpus, arrived at here by intersecting
+AST write sites with `logic.dispatch.logic_functions`. That the two agree is the
+check that the counting is sound, not a coincidence worth restating.
+
+**Named dispatch branches are useless here, and that is worth knowing before
+anyone tries.** 1,070 branches carry **22** of the 8,077 writes, over **9** slots
+-- `ArbitraryCode.AddChatMessage` alone holds 17. The strongest naming route this
+codebase has for shipped tables (`tools/index_atlas.py`, decision 21) reaches
+almost nothing here, because the game's rules read and its event handlers write.
+The evidence that does work is the enclosing `_event_*` / `_customEvent_*` /
+`_customBlock_*` name, which is a different mechanism entirely.
+
+**A first pass with a regular expression under-counted the strongest evidence by
+five and a half times.** Looking for `.h.<Name>` in the captured right-hand side
+found 35 slots reading something named; climbing the access path on the tree finds
+**192**. The regex missed every write whose value is wrapped
+(`asNumber(getGameAttribute("X").h.Y[3])`) and every one where the name is the
+container rather than a member. Recorded because the text-slice version *looked*
+like it was working.
+
+**Walking the value for names collects four times more noise than signal.** A
+plain walk over the right-hand side returns `engine`, `getGameAttribute`,
+`asNumber` and `round` alongside the one name that means something. Only the
+member chain hanging off a `getGameAttribute` call is evidence, which is what
+`extract/writes._reached_from` climbs.
+
+**`idleon-efficiency` reads 156 `data.get` keys and only 69 of them are save
+keys.** The other 87 are its own domain-model names (`players`, `alchemy`,
+`cards`), stored in the same map. The brief's "160 save keys" counted both, and
+the mapping deliverable it proposed to derive from that project would have
+inherited the confusion. The game's own serialiser answers it instead: **199
+`addSaveEntry*` calls, 175 entries, 174 keys**.
+
+**Only five of their keys carry legible numeric-index bindings at any scale**:
+`OptLacc` (109 transcribed), `Holes` (16), `Divinity` (5), `Spelunk` (3), `Rift`
+(2). The rest are read whole and iterated, so there is no index to name. That is
+the real size of the atlas, against the brief's crude estimate of 170 across 28
+keys.
+
+**Their richest source is comments, not field names.** `data/domain/world-4/tome.tsx`
+carries around thirty slots as a `switch` whose cases are commented in prose --
+"Fastest time to kill Efaunt", "Largest Oak Log sample" -- with the index passed
+to a method that names nothing. A field-assignment harvester would have missed all
+of them, which is one reason reading it by hand was the right call.
+
+**Reading by hand also caught a contradiction inside their own atlas.**
+`OptLacc[230]` is read as a podium count feeding a diminishing-returns curve
+*and* as `thirdBattleUnlocked = (value == 1)`, seven lines apart in
+`data/domain/world-2/killroy.tsx`. Both cannot be the slot's meaning. It is left
+out rather than bound to either.
+
+**Three slots are named twice over, independently.** `OptLacc[369]`: that project
+reads it as `emperor.emperorKills` in one file and as "Current w6 boss kills" in
+another, and the game writes it in `_customEvent_EmperorDed`. `OptLacc[262]` and
+`[279]` are each named twice within their own code. These are the strongest
+results this task produced and they are still proposals.
+
+**The export did not move, measured rather than judged.** `repo/`, `list/` and
+`ts/` for capture 1.20a are byte-identical exported with the old code and the new
+-- 150 repositories, 652 files, 32 problems either side. Nothing downstream reads
+`_savekeys`, and no save-slot name is confirmed, so no formula changed either.
+`format: false`.

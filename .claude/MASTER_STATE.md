@@ -57,7 +57,7 @@ lines. This codebase does not need a sweeping restructure. Four specific places 
 | 21 | [One edit per line, and no broken slices](tasks/done/21-changelog-honesty.md) | [dispatch](prompts/done/21-changelog-honesty.md) | **Opus** | M | ✅ **done** | `diff/logic.py` |
 | 22 | [Three fixes: the idle frame, and two changelogs that hide the change](tasks/done/22-idle-off-by-one.md) | [dispatch](prompts/done/22-idle-off-by-one.md) | **Opus** | L | ✅ **done** 2026-08-27 — decisions 161–167 (absorbed 23) | `sprites/animate.py`, `diff/wrapping.py` (new), `diff/whole.py`, `diff/data.py`, `diff/changelog.py`, `diff/presentation.py`, `models/base.py` + 6 models |
 | 23 | [Wrap a whole rule so the change is findable](tasks/done/23-wrap-whole-rules.md) | — | ~~Sonnet~~ | ~~S~~ | ➡️ **folded into 22** (decision 94) | — |
-| 24 | [Infer the save slots from what the game writes](tasks/24-save-slots-from-writes.md) | [dispatch](prompts/24-save-slots-from-writes.md) | **Opus** | L | — **ready, queueable** | `extract/`, new tool, `docs/`, `overrides/` |
+| 24 | [Infer the save slots from what the game writes](tasks/done/24-save-slots-from-writes.md) | [dispatch](prompts/done/24-save-slots-from-writes.md) | **Opus** | L | ✅ **done** 2026-08-27 — 595 proposals, 0 confirmed; decision 76 reopened | `extract/writes.py` `save_keys.py` `save_key_pass.py` (new), `tools/save_slots.py` `save_slot_report.py` (new), `overrides/save_indexes.toml` (new), `logic/annotate.py`, `repos/overrides.py`, `docs/save-slots.md` |
 
 | 13 | [Back-fill the 93 historical bundles](tasks/done/13-historical-backfill.md) | [dispatch](prompts/done/13-historical-backfill.md) | ~~Opus~~ | ~~L~~ | ❌ **cancelled** (decision 71) | `store/`, `archive/`; reads `codefiles/` |
 | 14 | [Archived images are gzip, not PNG](tasks/done/14-blob-decompression.md) | [dispatch](prompts/done/14-blob-decompression.md) | ~~Opus~~ | ~~M~~ | ➡️ **absorbed by 16** (decision 86) | `store/blobs.py`, `store/capture.py`, `extract/pak.py`, `archive/blobs/` |
@@ -419,6 +419,25 @@ settled by the game's own data or by the maintainer.
 | Should a new row show every field, or only the ones with a value? | **Only the ones with a value.** `AssetRepo` brings 319 new rows of eleven fields to one page |
 | How does a row learn which field names it? | **`Meta.title` on the model**, applying wherever declared. Deriving it from `name` would head 13,059 asset rows with a file stem |
 | What length should a rule line be wrapped at? | **None.** *One read of the game's data or the player's save per line* -- content, not length |
+
+### Answered 2026-08-27, during Task 24
+
+Four put to the maintainer, all answered; the reasoning is in
+`context/decisions/identification.md` under "Task 24's decisions".
+
+| Question | Answer |
+| --- | --- |
+| Add `tree-sitter-typescript` to harvest `idleon-efficiency`? 759 of its 774 files fail under our JavaScript grammar | **No -- harvest by hand.** No new dependency; 135 entries transcribed with file and line |
+| Where does the save-key map (`OptLacc` -> `OptionsListAccount`) live? | **A new extracted section, `_savekeys.json`**, so a key renamed in a patch shows up in the patch report |
+| Proposal-side only, or annotate the logic too? | **Annotate too.** Built, and inert until a name is confirmed, so no formula moved in that commit |
+| Twenty a round, per decision 75? | **No cap this round.** 595 proposals, grouped by evidence kind rather than listed flat |
+
+**Now open, and it is a review rather than a question.** 595 save-slot proposals
+in `docs/save-slots.md` and 135 transcribed names in
+`overrides/save_indexes.toml`, none confirmed. Setting `verdict = "confirmed"` on
+an entry is what puts the name into the deciphered logic. 15 of the
+transcriptions name something the write-inference does not, and those are listed
+for a person rather than resolved.
 
 ### Answered 2026-08-26, during Task 11
 
