@@ -989,3 +989,61 @@ anyway.** `GemItemsPurchased` is written at **39 indices, not 0-7** -- but not a
 writes, at `(0,0) (0,1) (1,0) (1,1) (1,2) (1,3) (3,8)` -- but not at `(2,4)`, so
 `save.Breeding[2][4]` becomes *expressible* without becoming *known*. That is
 Task 24's ceiling, not a gap this key change closes.
+
+## Task 29's decisions, awaiting numbers
+
+Task 29, 2026-08-28.
+
+**The write inference has no name to write down, and the atlas records its
+agreement instead.** The brief asked for Task 24's 595 write-derived proposals
+to be written into `overrides/save_indexes.toml` so `--with-proposals` could
+show them. Measured first, on 1.20a, where the count is now **813** rather than
+595 (Task 27 made a slot a path):
+
+| of the 813 proposals | |
+| --- | ---: |
+| no name at all -- a counter, a function, a neighbour | **508** |
+| named | 305 |
+
+And of the 305, the shape of the name decides everything:
+
+| | |
+| --- | ---: |
+| an English phrase -- **every one of them from the transcription** | 117 |
+| a bare identifier | 87 |
+| **a save container's name** | 67 |
+| a shipped section's name | 8 |
+
+`Proposal.name` prefers the transcription wherever there is one, so the **write
+inference never produces an English phrase on its own**. Its 162 `write only`
+names are exactly the 87 + 67 + 8, and each names *the container the value was
+read from*, not the slot: `UserInfo[0]` comes out "OptionsList" on a slot that
+holds the player's username, `DummyList[2]` comes out "PlayerDATABASE",
+`NodeX[9]` comes out "SceneEvents_n". Task 24 already knew this -- it recorded
+that "the container a value came from is often the *system* a slot belongs to
+rather than the slot's own meaning" -- and kept them in a report a person reads.
+Printing them inside a formula is a different act, and it is decision 22's
+failure with a plausible answer in front of it.
+
+So nothing new is named. What *was* being thrown away is the agreement: of the
+143 transcribed slots, **106 are reached independently by a write**, 26 are
+never written at all, and **11 share no word with what the write says**. That
+was recomputed on every report run and recorded nowhere, so no reader of the
+file and nothing downstream could see it.
+
+Each entry now carries `corroborated_by`, `write_evidence` and `unmatched`
+beside the name. **`source` stays unblended** -- it says where the *name* came
+from, and a name transcribed from another project is a different kind of claim
+from one read off the game's own code. The 11 are kept as a finding with both
+readings side by side; neither is preferred, and `unmatched` is documented as
+the weak test it is, because Task 24 measured that most of what it raises is
+compatible rather than contradictory.
+
+**The file's own header no longer claims a proposal cannot reach the logic.**
+It said a `proposed` entry *"never reaches the deciphered logic"*; Task 25 made
+that untrue and the file went on asserting it for a fortnight. It now states
+what is the case: behind `--with-proposals` only, marked `?` only, and never in
+a capture, because `archive capture` reads the default output.
+
+**`logic --with-proposals` prints the atlas's reach, not only its own count.**
+A count of marks says how much was shown and not how much there is to show.

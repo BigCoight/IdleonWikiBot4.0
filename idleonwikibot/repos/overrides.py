@@ -412,6 +412,20 @@ class SaveIndex:
     #: game's own code, and a reader has to be able to tell which they have.
     source: str
     evidence: str
+    #: The *other* route, where it independently reached this same slot. The
+    #: name still comes from :attr:`source` alone; this says who else got here.
+    #: Two routes agreeing is the strongest evidence this atlas has, and until
+    #: 2026-08-28 it was computed on every report run and written down nowhere.
+    corroborated_by: str = ""
+    #: What that other route found, in its own words, so a reader can weigh it.
+    write_evidence: str = ""
+    #: True when the corroborating route's evidence shares no word with
+    #: :attr:`name`. Deliberately a weak test -- Task 24 measured that most of
+    #: what it raises is compatible, because the container a value came from is
+    #: often the *system* a slot belongs to rather than the slot's own meaning.
+    #: It is a prompt to look, never a contradiction, and neither side of one is
+    #: quietly preferred.
+    unmatched: bool = False
 
     @property
     def is_confirmed(self) -> bool:
@@ -468,6 +482,9 @@ def save_indexes() -> dict[tuple[str, tuple[int, ...]], SaveIndex]:
                 verdict=str(entry["verdict"]),
                 source=str(entry["source"]),
                 evidence=str(entry["evidence"]),
+                corroborated_by=str(entry.get("corroborated_by", "")),
+                write_evidence=str(entry.get("write_evidence", "")),
+                unmatched=bool(entry.get("unmatched", False)),
             )
         except KeyError as missing:
             raise ValueError(
