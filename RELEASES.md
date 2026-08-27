@@ -43,6 +43,12 @@ release that made the move says so in its own entry.
 
 ---
 
+## 4.25.5 — 2026-08-27
+
+- Added Task 24: infer the numbered save slots from the game's writes.
+- Reopened decision 76 as 76b, on two stated grounds — the developer has no
+  documentation, and 76's own proposed route was mis-measured.
+
 ## 4.25.4 — 2026-08-27
 
 - Task 23 folded into Task 22, and Task 22 gained a third part: the changelog
