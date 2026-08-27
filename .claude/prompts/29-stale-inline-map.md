@@ -2,11 +2,11 @@
 
 | | |
 | --- | --- |
-| **Task** | 29 - Two things Task 27 left wrong in the rewriter |
+| **Task** | 29 - Three things left behind: a false span, a hidden atlas, a leaking map |
 | **Brief** | [`.claude/tasks/29-stale-inline-map.md`](../tasks/29-stale-inline-map.md) |
 | **Model** | **Opus** |
 | **Effort** | **M** (S under an hour, M a session, L more than one session) |
-| **Status** | **Ready, queueable.** Part B first -- it is smaller and currently prints a false statement. Part A was diagnosed and measured by Task 27, which built both candidate fixes and reverted them with reasons. |
+| **Status** | **Ready, queueable.** Order is **B, C, A** — B prints something false, C leaves four fifths of an atlas invisible, A is the design call. |
 
 **Why this model.** Part A is a design call the previous worker was right not to
 force: clearing the inline map makes the corpus order-independent but leaves four
@@ -14,12 +14,15 @@ rules with a dead `<expr> = <expr>` line, and the obvious second fix corrupts
 expression position -- a rule ends on a bare `or`, another loses an assignment
 whose name the next line still reads. That is decision 46's statement/expression
 seam, and getting it wrong produces rules that parse fine and mean something
-else. Part B is easier to see and just as easy to get wrong in the tidy
-direction: the span is genuinely more informative than the index, and it is
-false, so the temptation is to keep it.
+else. Part B is easier to see and just as easy to get wrong in the tidy direction: the
+span is genuinely more informative than the index, and it is false, so the
+temptation is to keep it. Part C's trap is quieter still -- 11 slots have a
+write proposal that disagrees with a transcription, and a file that silently
+keeps one side has decided something nobody decided.
 
-**Why this effort.** A session. Part B is a placement change; Part A needs the
-position distinction and a hand review of every rule it moves.
+**Why this effort.** A session, perhaps more. B is a placement change and C is a
+file to fill; A needs the statement/expression distinction and a hand review of
+every rule it moves.
 
 Everything above is dispatch metadata and is not part of the prompt. Paste the
 block below verbatim.
@@ -30,7 +33,7 @@ block below verbatim.
 You are a worker agent on IdleonWikiBot 4.0 at
 C:\Users\AJZul\Desktop\IdleonWork\IdleonWikiBot4.0
 
-TASK: 29 - Two things Task 27 left wrong in the rewriter
+TASK: 29 - Three things left behind: a false span, a hidden atlas, a leaking map
 BRIEF: .claude/tasks/29-stale-inline-map.md
 
 1. READ, then the source files your brief names.
