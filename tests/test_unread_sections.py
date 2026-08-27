@@ -53,3 +53,36 @@ def test_a_width_is_only_reported_when_every_row_shares_it() -> None:
     even = unread_sections.Unread(name="Y", rows=2)
     even.widths.update([5, 5])
     assert even.width == 5
+
+
+def test_the_skill_names_the_game_ships_agree_with_the_enum() -> None:
+    # `ExpType` was copied out of 3.0 by hand and had never been checked against
+    # anything. `SkillNames` is where those names actually come from, so the two
+    # are pinned together rather than one being trusted.
+    #
+    # The enum is offset by one: the game's skill 0 is Mining, and `ExpType`
+    # reserves 0 for the class level, which is not a skill. And `Choppin` is the
+    # game's word in its skill panels where `Chopping` is its word in this list
+    # -- both are the game's, so the enum keeps the one 3.0 used.
+    from idleonwikibot.models.enums.exp_type import ExpType
+    from idleonwikibot.repos.misc.skill_repo import SkillRepo
+    from idleonwikibot.repos.version import Version
+
+    shipped = [str(skill.name) for skill in SkillRepo.load(Version("1.20a")).as_list]
+    spelled_differently = {"Choppin": "Chopping"}
+    for entry in ExpType:
+        if entry is ExpType.Class:
+            continue
+        expected = spelled_differently.get(entry.name, entry.name)
+        assert shipped[entry.value - 1] == expected, entry.name
+
+
+def test_the_game_ships_more_skills_than_the_enum_names() -> None:
+    # Ten in the enum, twenty in the game. Recorded so the gap is a known one
+    # rather than a surprise the next time a level requirement names skill 14.
+    from idleonwikibot.models.enums.exp_type import ExpType
+    from idleonwikibot.repos.misc.skill_repo import SkillRepo
+    from idleonwikibot.repos.version import Version
+
+    named = len(SkillRepo.load(Version("1.20a")).by_key)
+    assert named > len(ExpType) - 1

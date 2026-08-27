@@ -98,7 +98,7 @@ Build `1.20a`. **2** save containers already answered (DNSM=cache, DummyNumbersS
 
 ## Unnamed columns still open
 
-**139** placeholder fields across **41** repositories, on **133** distinct columns of **39** sections. Asked per column, because a column two models both read is one question and not two.
+**175** placeholder fields across **49** repositories, on **169** distinct columns of **47** sections. Asked per column, because a column two models both read is one question and not two.
 
 ### `AlchemyDescription`
 
@@ -116,6 +116,12 @@ Build `1.20a`. **2** save containers already answered (DNSM=cache, DummyNumbersS
 - `ArcaneUpg` column 7 -- TieredUpgrade.x2 (TesseractUpgradeRepo)
 - `ArcaneUpg` column 8 -- TieredUpgrade.x3 (TesseractUpgradeRepo)
 
+### `ArmoryUpg`
+
+- `ArmoryUpg` column 3 -- TieredUpgrade.x1 (ArmoryUpgradeRepo)
+- `ArmoryUpg` column 7 -- TieredUpgrade.x2 (ArmoryUpgradeRepo)
+- `ArmoryUpg` column 8 -- TieredUpgrade.x3 (ArmoryUpgradeRepo)
+
 ### `BubbaUpg`
 
 - `BubbaUpg` column 1 -- BubbaUpgrade.x0 (BubbaUpgradeRepo)
@@ -130,6 +136,14 @@ Build `1.20a`. **2** save containers already answered (DNSM=cache, DummyNumbersS
 
 - `CardStuff` column 2 -- Card.x1 (CardRepo)
 - `CardStuff` column 4 -- Card.x2 (CardRepo)
+
+### `ClassFamilyBonuses`
+
+- `ClassFamilyBonuses` column 1 -- GameClass.x1 (GameClassRepo)
+- `ClassFamilyBonuses` column 2 -- GameClass.x2 (GameClassRepo)
+- `ClassFamilyBonuses` column 4 -- GameClass.x3 (GameClassRepo)
+- `ClassFamilyBonuses` column 5 -- GameClass.x4 (GameClassRepo)
+- `ClassFamilyBonuses` column 6 -- GameClass.x5 (GameClassRepo)
 
 ### `ColosseumInfo`
 
@@ -233,6 +247,34 @@ Build `1.20a`. **2** save containers already answered (DNSM=cache, DummyNumbersS
 
 - `MTXinfo` column 4 -- GemShopItem.x1 (GemShopRepo)
 
+### `MarketExoticInfo`
+
+- `MarketExoticInfo` column 2 -- ExoticMarketUpgrade.x1 (ExoticMarketRepo)
+- `MarketExoticInfo` column 3 -- ExoticMarketUpgrade.x2 (ExoticMarketRepo)
+- `MarketExoticInfo` column 4 -- ExoticMarketUpgrade.x3 (ExoticMarketRepo)
+- `MarketExoticInfo` column 5 -- ExoticMarketUpgrade.x4 (ExoticMarketRepo)
+
+### `MineheadUPG`
+
+- `MineheadUPG` column 4 -- SushiStationUpgrade.x1 (MineheadUpgradeRepo)
+
+### `Occurrences`
+
+- `Occurrences` column 1 -- Occurrence.x1 (OccurrenceRepo)
+- `Occurrences` column 2 -- Occurrence.x2 (OccurrenceRepo)
+- `Occurrences` column 3 -- Occurrence.x3 (OccurrenceRepo)
+- `Occurrences` column 4 -- Occurrence.x4 (OccurrenceRepo)
+- `Occurrences` column 5 -- Occurrence.x5 (OccurrenceRepo)
+- `Occurrences` column 6 -- Occurrence.x6 (OccurrenceRepo)
+
+### `OrbletMarket`
+
+- `OrbletMarket` column 1 -- OrbletMarketUpgrade.x1 (OrbletMarketRepo)
+- `OrbletMarket` column 2 -- OrbletMarketUpgrade.x2 (OrbletMarketRepo)
+- `OrbletMarket` column 3 -- OrbletMarketUpgrade.x3 (OrbletMarketRepo)
+- `OrbletMarket` column 4 -- OrbletMarketUpgrade.x4 (OrbletMarketRepo)
+- `OrbletMarket` column 5 -- OrbletMarketUpgrade.x5 (OrbletMarketRepo)
+
 ### `Owlz`
 
 - `Owlz` column 1 -- Feather.x1 (FeatherRepo), OwlUpgrade.x0 (OrionUpgradeRepo), OwlUpgrade.x0 (PoppyUpgradeRepo)
@@ -301,6 +343,13 @@ Build `1.20a`. **2** save containers already answered (DNSM=cache, DummyNumbersS
 
 - `SushiUPG` column 4 -- SushiStationUpgrade.x1 (SushiStationUpgradeRepo)
 
+### `TDtraits`
+
+- `TDtraits` column 1 -- TowerTrait.x1 (TowerTraitRepo)
+- `TDtraits` column 2 -- TowerTrait.x2 (TowerTraitRepo)
+- `TDtraits` column 4 -- TowerTrait.x3 (TowerTraitRepo)
+- `TDtraits` column 5 -- TowerTrait.x4 (TowerTraitRepo)
+
 ### `TaskDescriptions`
 
 - `TaskDescriptions` column 2 -- TaskDescription.x1 (TaskDescriptionRepo)
@@ -345,6 +394,17 @@ Build `1.20a`. **2** save containers already answered (DNSM=cache, DummyNumbersS
 ### `WeeklySHOP`
 
 - `WeeklySHOP` column 4 -- WeeklyShop.x1 (WeeklyShopRepo)
+
+### `WorshipBASEinfos`
+
+- `WorshipBASEinfos` column 0 -- WorshipTotem.x1 (WorshipRepo)
+- `WorshipBASEinfos` column 1 -- WorshipTotem.x2 (WorshipRepo)
+- `WorshipBASEinfos` column 3 -- WorshipTotem.x3 (WorshipRepo)
+- `WorshipBASEinfos` column 4 -- WorshipTotem.x4 (WorshipRepo)
+- `WorshipBASEinfos` column 5 -- WorshipTotem.x5 (WorshipRepo)
+- `WorshipBASEinfos` column 6 -- WorshipTotem.x6 (WorshipRepo)
+- `WorshipBASEinfos` column 7 -- WorshipTotem.x7 (WorshipRepo)
+- `WorshipBASEinfos` column 8 -- WorshipTotem.x8 (WorshipRepo)
 
 ### `ZenithMarket`
 
