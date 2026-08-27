@@ -41,6 +41,7 @@ from idleonwikibot.extract.writes import (
     SlotWrite,
     find_slot_reads,
     find_slot_writes,
+    slot_text,
     writes_by_slot,
     written_together,
 )
@@ -68,7 +69,9 @@ class Proposal:
     """One slot, everything known about it, and what that is worth."""
 
     container: str
-    index: int
+    #: The literal slot numbers, outermost first. ``(11, 37)`` is
+    #: ``save.Holes[11][37]``; a flat slot is a one-element path.
+    path: tuple[int, ...]
     #: The strongest evidence kind this slot has. See :data:`KINDS`.
     kind: str
     #: A suggested name, or ``None``. Only a value-write or a transcription
@@ -88,6 +91,11 @@ class Proposal:
     harvested: SaveIndex | None = None
     #: One of ``both``, ``write only``, ``transcription only``, or ``unmatched``.
     agreement: str = ""
+
+    @property
+    def slot(self) -> str:
+        """``Holes[11][37]``, the way the deciphered logic writes it."""
+        return slot_text(self.container, self.path)
 
 
 @dataclass
@@ -259,7 +267,7 @@ def _agreement(kind: str, sources: tuple[str, ...], harvested: SaveIndex | None)
 
 def propose(
     bundle: bytes,
-    recorded: dict[tuple[str, int], SaveIndex] | None = None,
+    recorded: dict[tuple[str, tuple[int, ...]], SaveIndex] | None = None,
 ) -> tuple[list[Proposal], Ceiling, list[SaveEntry]]:
     """Every slot with evidence behind it, ranked, with the ceiling beside it.
 
@@ -288,11 +296,11 @@ def propose(
 
     proposals: list[Proposal] = []
     for key in sorted(set(grouped) | set(recorded)):
-        container, index = key
+        container, path = key
         sites = grouped.get(key, [])
         sources = _foreign_sources(sites, container)
         functions = _named_functions(sites)
-        near = tuple(f"{other[0]}[{other[1]}]" for other in sorted(neighbours.get(key, ())))
+        near = tuple(slot_text(*other) for other in sorted(neighbours.get(key, ())))
         harvested = recorded.get(key)
         kind = _kind_of(sources, sites, container, functions, near, harvested)
         if sites and all(site.is_constant for site in sites):
@@ -307,7 +315,7 @@ def propose(
         agreement = _agreement(kind, sources, harvested)
         proposal = Proposal(
             container=container,
-            index=index,
+            path=path,
             kind=kind,
             # Only a value-write suggests a name. A counter's seed write
             # names where a starting number came from, not what is counted.
@@ -331,7 +339,7 @@ def propose(
             ceiling.transcription_only += 1
 
     ceiling.proposed = len(proposals)
-    proposals.sort(key=lambda p: (KINDS.index(p.kind), -p.reads, p.container, p.index))
+    proposals.sort(key=lambda p: (KINDS.index(p.kind), -p.reads, p.container, p.path))
     return proposals, ceiling, find_save_entries(tree)
 
 

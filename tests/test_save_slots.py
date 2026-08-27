@@ -17,6 +17,7 @@ from idleonwikibot.extract.writes import (
 from idleonwikibot.logic.annotate import Annotator
 from idleonwikibot.repos.overrides import (
     SaveIndex,
+    _slot_path,
     confirmed_save_indexes,
     save_indexes,
 )
@@ -40,7 +41,7 @@ from idleonwikibot.tools.save_slots import (
 def test_an_indexed_write_is_found_with_its_container_and_index() -> None:
     source = b'a.engine.getGameAttribute("OptionsList")[5]=3'
     writes = find_slot_writes(parse(source))
-    assert [(w.container, w.index) for w in writes] == [("OptionsList", 5)]
+    assert [(w.container, w.path) for w in writes] == [("OptionsList", (5,))]
 
 
 def test_the_value_keeps_its_whole_extent() -> None:
@@ -70,7 +71,7 @@ def test_a_read_is_not_counted_as_a_write() -> None:
     # true and every write would be filed as a read as well.
     source = b'x=a.engine.getGameAttribute("OptionsList")[5]'
     assert find_slot_writes(parse(source)) == []
-    assert find_slot_reads(parse(source)) == {("OptionsList", 5): 1}
+    assert find_slot_reads(parse(source)) == {("OptionsList", (5,)): 1}
 
 
 def test_the_enclosing_function_name_is_kept_without_its_object() -> None:
@@ -106,7 +107,7 @@ def test_slots_written_in_different_functions_are_not_neighbours() -> None:
         b'v._event_B=function(){a.engine.getGameAttribute("O")[2]=1}'
     )
     writes = find_slot_writes(parse(source))
-    assert written_together(writes, 400) == {("O", 1): set(), ("O", 2): set()}
+    assert written_together(writes, 400) == {("O", (1,)): set(), ("O", (2,)): set()}
 
 
 # ----------------------------------------------------------------------
@@ -165,8 +166,8 @@ def test_a_slot_written_from_something_named_is_proposed_with_that_name() -> Non
         b'v._event_PopupButtons=function(){a.engine.getGameAttribute("OptionsList")[5]='
         b'a.engine.getGameAttribute("FamilyValuesMap").h.MinigameHiscores[3]}'
     )
-    proposals = {(p.container, p.index): p for p in propose(source, {})[0]}
-    slot = proposals[("OptionsList", 5)]
+    proposals = {(p.container, p.path): p for p in propose(source, {})[0]}
+    slot = proposals[("OptionsList", (5,))]
     assert (slot.kind, slot.name) == (VALUE, "MinigameHiscores")
 
 
@@ -181,7 +182,7 @@ def test_a_counter_is_reported_as_one_and_offered_no_name() -> None:
         b'a.engine.getGameAttribute("OptionsList")[1]='
         b'c.asNumber(a.engine.getGameAttribute("OptionsListAccount")[0])-1}'
     )
-    slot = {(p.container, p.index): p for p in propose(source, {})[0]}[("OptionsList", 1)]
+    slot = {(p.container, p.path): p for p in propose(source, {})[0]}[("OptionsList", (1,))]
     assert (slot.kind, slot.name) == (COUNTER, None)
 
 
@@ -251,7 +252,7 @@ def test_a_transcription_naming_something_else_is_raised_not_resolved() -> None:
 def _harvested() -> SaveIndex:
     return SaveIndex(
         container="OptionsList",
-        index=5,
+        path=(5,),
         name="Minigame hiscores",
         verdict="proposed",
         source="idleon-efficiency",
@@ -297,7 +298,7 @@ def test_grouping_keeps_a_slots_writes_in_bundle_order() -> None:
         b'a.engine.getGameAttribute("O")[1]=2}'
     )
     grouped = writes_by_slot(find_slot_writes(parse(source)))
-    assert [w.value for w in grouped[("O", 1)]] == ["1", "2"]
+    assert [w.value for w in grouped[("O", (1,))]] == ["1", "2"]
 
 
 # ----------------------------------------------------------------------
@@ -317,9 +318,9 @@ def test_a_confirmed_name_is_printed_inside_the_formula(annotator: Annotator) ->
     # added a proposed verdict that annotates differently, and telling the two
     # apart needs the verdict, which only the entry carries.
     annotator._save_indexes = {
-        ("OptionsListAccount", 369): SaveIndex(
+        ("OptionsListAccount", (369,)): SaveIndex(
             container="OptionsListAccount",
-            index=369,
+            path=(369,),
             name="Emperor kills",
             verdict="confirmed",
             source="write",
@@ -349,3 +350,111 @@ def test_a_shipped_table_never_names_a_save_slot(annotator: Annotator) -> None:
     annotator._save_indexes = {}
     text = "save.Research[12] + Research[12]"
     assert annotator.annotate(text) == "save.Research[12] + Research[12 = Glimbo Cost]"
+
+
+# ----------------------------------------------------------------------
+# A slot is a path (Task 27)
+# ----------------------------------------------------------------------
+
+
+def test_a_write_two_brackets_deep_is_found_at_its_full_path() -> None:
+    # The whole point of the path key. Before this the finder stopped at the
+    # first subscript, so 789 of the bundle's writes were invisible and the
+    # only name that could be recorded landed on the row.
+    source = b'a.engine.getGameAttribute("Holes")[11][37]=3'
+    writes = find_slot_writes(parse(source))
+    assert [(w.container, w.path) for w in writes] == [("Holes", (11, 37))]
+
+
+def test_a_read_is_counted_where_it_ends_not_at_every_level() -> None:
+    # Counting the prefixes as well would say `Holes[11]` was read every time
+    # any one of its eighty-odd slots was, which is true of the array and
+    # useless about the slot.
+    source = b'x=a.engine.getGameAttribute("Holes")[11][37]'
+    assert find_slot_reads(parse(source)) == {("Holes", (11, 37)): 1}
+
+
+def test_reading_a_whole_row_still_counts_at_its_own_depth() -> None:
+    source = b'x=a.engine.getGameAttribute("Holes")[11].length'
+    assert find_slot_reads(parse(source)) == {("Holes", (11,)): 1}
+
+
+def test_a_computed_bracket_anywhere_in_the_chain_names_no_slot() -> None:
+    # `Holes[11][t]` walks over a slot nobody can name from here. Refusing is
+    # the same refusal the single-index finder made, one level deeper.
+    source = b'x=a.engine.getGameAttribute("Holes")[11][t]'
+    assert find_slot_reads(parse(source)) == {}
+
+
+class TestTheOverrideKey:
+    def test_an_index_and_a_one_element_path_are_the_same_slot(self) -> None:
+        assert _slot_path({"index": 11}) == _slot_path({"path": [11]}) == (11,)
+
+    def test_a_path_may_be_any_depth(self) -> None:
+        assert _slot_path({"path": [11, 37, 2, 5]}) == (11, 37, 2, 5)
+
+    def test_an_entry_giving_both_is_an_error_not_a_precedence_rule(self) -> None:
+        # An entry that says two things about which slot it names is a mistake
+        # to be shown, not something to resolve quietly in favour of one.
+        with pytest.raises(ValueError, match="both index and path"):
+            _slot_path({"index": 11, "path": [11, 37]})
+
+    def test_an_entry_naming_no_slot_at_all_is_refused(self) -> None:
+        with pytest.raises(KeyError):
+            _slot_path({"name": "Something"})
+
+
+class TestNamingEachDepth:
+    def test_a_row_and_a_slot_can_both_be_named_on_one_read(
+        self, annotator: Annotator
+    ) -> None:
+        annotator.with_proposals = True
+        annotator._save_indexes = {
+            ("Holes", (1,)): _entry("Holes", (1,), "Villager levels"),
+            ("Holes", (1, 3)): _entry("Holes", (1, 3), "That villager"),
+        }
+        assert (
+            annotator.annotate("save.Holes[1][3]")
+            == "save.Holes[1 ?Villager levels][3 ?That villager]"
+        )
+
+    def test_a_row_is_named_even_when_the_slot_inside_it_is_computed(
+        self, annotator: Annotator
+    ) -> None:
+        annotator.with_proposals = True
+        annotator._save_indexes = {("Holes", (1,)): _entry("Holes", (1,), "Villager levels")}
+        assert (
+            annotator.annotate("save.Holes[1][floor(t)]")
+            == "save.Holes[1 ?Villager levels][floor(t)]"
+        )
+
+    def test_a_row_name_does_not_reach_a_slot_it_does_not_name(
+        self, annotator: Annotator
+    ) -> None:
+        # The bug the path key exists to fix: `Holes[11]` is a grab-bag row, so
+        # the name recorded for it was printed over a jar count, a kill count
+        # and a best score alike.
+        annotator.with_proposals = True
+        annotator._save_indexes = {("Holes", (11, 37)): _entry("Holes", (11, 37), "Jars")}
+        assert annotator.annotate("save.Holes[11][37]") == "save.Holes[11][37 ?Jars]"
+
+
+def _entry(container: str, path: tuple[int, ...], name: str) -> SaveIndex:
+    return SaveIndex(
+        container=container,
+        path=path,
+        name=name,
+        verdict="proposed",
+        source="idleon-efficiency",
+        evidence="test fixture",
+    )
+
+
+def test_the_grab_bag_row_carries_no_name() -> None:
+    # Task 27's audit of the sixteen transcribed `Holes` entries. Fourteen name
+    # a row that means one thing; `Holes[11]` is read as owned jars, gloomie
+    # kills, golem kills, a best score and three monument rounds, so it has no
+    # name at that depth and its slots carry theirs instead.
+    recorded = save_indexes()
+    assert ("Holes", (11,)) not in recorded
+    assert recorded[("Holes", (11, 37))].name == "Jar types owned"
