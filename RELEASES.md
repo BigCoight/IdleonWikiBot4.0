@@ -43,6 +43,12 @@ release that made the move says so in its own entry.
 
 ---
 
+## 4.26.2 — 2026-08-27
+
+- Added Task 25: an opt-in flag to render proposed save-slot names with every
+  one visibly marked, and a session-scoped bundle fixture plus a slow marker to
+  take the suite from 63 seconds to about 25.
+
 ## 4.26.1 — 2026-08-27
 
 - Board swept at 4.26.0: Tasks 22 and 24 done and archived, branches deleted.
