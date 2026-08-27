@@ -37,93 +37,77 @@ BRIEF: .claude/tasks/09-port-gap.md
    - .claude/context/state/port.md
    - .claude/context/state/assets.md
    - .claude/context/state/structural.md
-   This list is complete for your task -- the decisions and state notes are split
-   by subject and these are the parts that govern you. Read more only if
-   something you hit points at it; decisions_log.md and current_state.md are the
-   indexes.
-   Measure before you believe anything. Plausible assumptions about this game's
-   data have been wrong repeatedly, and confidently.
+   - That list is complete. `decisions_log.md` and `current_state.md` are indexes.
+   - Measure before you believe anything. Plausible assumptions about this game's
+     data have been wrong repeatedly, and confidently.
+   - Read narrowly: `grep -n` to locate, `sed -n` for the span. Whole files only
+     when you will rewrite them; `grep "def test_"` beats reading test bodies.
+     The source is ~293,000 tokens and will not fit.
 
-   **Read narrowly.** The source is ~293,000 tokens and `logic/rewrite.py` alone
-   is 10,500; opening files whole is how a task runs out of context before it
-   runs out of work. Locate with `grep -n`, read the span with `sed -n`, and read
-   a whole file only when you intend to rewrite a whole file. To learn what a
-   module guarantees, `grep "def test_"` over its tests -- the names are the
-   specification and the bodies are not.
+2. ASK BEFORE WRITING CODE.
+   - The maintainer guides architecture and expects a question round first.
+   - Ask your brief's open questions, plus anything it did not anticipate.
+   - Never default past a decision that is theirs. Nothing open? Say so, carry on.
 
-2. ASK BEFORE WRITING CODE. The maintainer guides architecture personally and
-   expects a question round and sign-off. Ask your brief's open questions, plus
-   anything it did not anticipate. Do not default your way past a decision that
-   is genuinely theirs. Nothing open? Say so and continue.
-
-3. RECORD THE ANSWERS. Decisions go in .claude/context/decisions/<subject>.md
-   with their reasoning -- the reasoning is what stops a question being reopened.
-   Amend your brief to match. If another worker is live, report your decisions
-   instead of numbering them; number 46 was claimed twice.
-   What the game's own data cannot settle goes to
-   docs/questions-for-the-developer.md, with its evidence.
+3. RECORD THE ANSWERS.
+   - Decisions -> `.claude/context/decisions/<subject>.md`, **with the reasoning**;
+     that is what stops a question being reopened. Amend your brief to match.
+   - Another worker live? Report decisions, do not number them -- 46 was claimed
+     twice.
+   - What the game's data cannot settle -> `docs/questions-for-the-developer.md`.
 
 4. WAIT YOUR TURN, THEN BRANCH.
-
-   **There is one working tree.** Another live task's files are in the checkout
-   you are about to edit, and switching branches carries uncommitted work with
-   it -- which is how five tasks have already had their branch pulled out from
-   under them. So a second worker does not run beside you; it waits.
-
-   Before anything, check the tree is clear:
-       git status --porcelain                          # empty
-       git branch --list 'task-*' --no-merged main     # empty
-
-   If either prints anything, **you are queued, not blocked**. Wait for it in
-   the background rather than giving up or proceeding anyway:
-       while [ -n "$(git status --porcelain)$(git branch --list 'task-*' --no-merged main)" ]; do sleep 60; done
-   Say that you are waiting and what you are waiting for. When it returns, run
-   the two checks again before you trust it -- the maintainer can queue several
-   of you at once, and only one wins the race.
-
-   Then branch. This command is safe to run again:
-       git switch -c task-09-<short-slug> 2>/dev/null || git switch task-09-<short-slug>
-   **Never `git switch main` while you have uncommitted work.** Git carries
-   your changes across, so you end up on `main` holding a task's worth of
-   edits -- which is how two earlier tasks lost their branch. If you find
-   yourself on `main` mid-task, the command above puts you back and brings
-   your changes with it.
-   `main` must stay releasable at every moment: a capture taken from it is
-   archived and cannot be regenerated (decision 89).
+   - **One working tree**, so a second worker waits rather than running beside
+     you: `git switch` carries a live task's files across, and five tasks lost
+     their branch that way. Clear only when both print nothing:
+         git status --porcelain
+         git branch --list 'task-*' --no-merged main
+   - Busy means **queued, not blocked**. Say what you wait for, then re-check on
+     waking -- several may be queued and one wins:
+         while [ -n "$(git status --porcelain)$(git branch --list 'task-*' --no-merged main)" ]; do sleep 60; done
+   - Branch (safe to re-run; also recovers a lost branch). Never `git switch main`
+     holding uncommitted work:
+         git switch -c task-09-<short-slug> 2>/dev/null || git switch task-09-<short-slug>
 
 5. EXECUTE, to the standards you read in step 1.
-   A behaviour-preserving move stays behaviour-preserving. If a test must change,
-   change it deliberately and say what the new expectation is.
+   - A behaviour-preserving move stays behaviour-preserving. A test that must
+     change, changes deliberately, and you say what the new expectation is.
 
 6. VERIFY. All three pass, and you paste the output:
-       .venv/Scripts/python.exe -m pytest -q
-       .venv/Scripts/python.exe -m ruff check .
-       .venv/Scripts/python.exe -m mypy
-   Touching extraction or export? Also run the real pipeline and report its row
-   and problem counts.
+         .venv/Scripts/python.exe -m pytest -q
+         .venv/Scripts/python.exe -m ruff check .
+         .venv/Scripts/python.exe -m mypy
+   - Touching extraction or export? Run the real pipeline and report its row and
+     problem counts.
 
-7. UPDATE .claude/MASTER_STATE.md -- your task's row, and any new questions.
-   Anything you measured goes in .claude/context/state/<subject>.md.
+7. UPDATE `.claude/MASTER_STATE.md` -- your task's row, any new questions.
+   - Measurements go to `.claude/context/state/<subject>.md`.
 
 8. COMMIT, MERGE, RELEASE. Only if step 6 passed.
-   - **Check `git branch --show-current` first.** If it says `main`, stop and
-     run step 4's command -- you are about to commit a task to `main`.
+   - **`git branch --show-current` must not say `main`.** If it does, stop and run
+     step 4's command.
    - `git status`: account for every file.
-   - Write changes/09-<short-slug>.md, in the same commit; format in
-     changes/README.md. `bump: minor` for a new capability, `patch` for a fix or
-     refactor. `format: true` only if the SHAPE of the exported data changed --
-     measure that by exporting one capture with old code and new and comparing
-     the keys, do not judge it (decision 96). Never edit RELEASES.md yourself.
+   - Write `changes/09-<short-slug>.md` in the same commit (format in
+     `changes/README.md`):
+         bump: minor    a new capability
+         bump: patch    a fix or refactor
+         format: true   ONLY if the SHAPE of exported data changed
+   - **`format: true` matters most**: a field added or removed, a key renamed, a
+     type altered -- anything making today's export differ in shape from
+     yesterday's. **Measure it** (export one capture with old code and new,
+     compare the keys); do not judge it. It bumps `format_version`, the only
+     thing that lets a later comparison warn instead of reporting our model
+     change as the game's (decision 96).
+   - **Never edit `RELEASES.md`.** You declare a level; the merge assigns a number.
    - One commit. Subject names the task; body says what changed and what you
-     measured, not which files. `Co-Authored-By:` trailer naming your model.
-   - git switch main && git merge --no-ff task-09-<short-slug>
-     If main moved while you worked, merge it into your branch first and re-run
-     step 6 before merging back.
-   - python -m idleonwikibot release
-     Not there yet? Task 16 has not landed. Say so, leave the fragment, stop --
-     never assign a number by hand.
-   - Never push. Never merge a red branch: leave the work on the branch, say so,
-     and stop. Unfinished is reported as unfinished, not merged and called done.
+     measured, not which files. End with `Co-Authored-By:` naming your model.
+   - Merge, then release. If `main` moved, merge it into your branch first and
+     re-run step 6:
+         git switch main && git merge --no-ff task-09-<short-slug>
+         python -m idleonwikibot release
+   - **Never push** -- the architect pushes and handles releases. **Never merge a
+     red branch**: leave the work on it, say so, stop. Unfinished is reported as
+     unfinished, not merged and called done.
 
 REPORT: what changed, what you measured, what you deliberately did not do, and
 anything the maintainer should know.
