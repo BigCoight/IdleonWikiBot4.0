@@ -121,6 +121,37 @@ This sits here rather than in Task 26 because it is the same file and the same
 rendering path as the index work, and Task 26 is under an acceptance bar that
 should not be diluted.
 
+## Also: the atlas cannot describe a two-dimensional slot
+
+`round(5 + (save.Breeding[2][4] + 2 * save.GemItemsPurchased[125]))` -- the
+maintainer asked why neither carries a proposed name. Three reasons, and only the
+third is a gap:
+
+- `GemItemsPurchased` is **written at indices 0-7 only**, so 125 is read and
+  never written -- Task 24's stated ceiling, the 648 it cannot reach.
+- `Breeding` has **no indexed writes at all**. Same ceiling, more completely.
+- **`save.Breeding[2][4]` is two-dimensional, and `overrides/save_indexes.toml`
+  is keyed by `(container, one index)`.** There is no way to write that entry.
+
+Measured: **1,012 two-dimensional reads, 466 distinct**. `Holes` 223, `Ninja` 97,
+`Spelunk` 75, `Research` 67, `Sailing` 51.
+
+**Extend the key to a path**, so `Breeding[2][4]` is expressible. The atlas has
+136 entries across five containers today; this decides whether the other 466
+distinct slots can ever be named.
+
+### And check the 16 `Holes` entries against it
+
+`Holes` has 16 atlas entries keyed by a single index, and 223 two-dimensional
+reads. `idleon-efficiency` reads `Holes[11]` as **nine different things** --
+`bestScore`, `gloomieKills`, `highestRound`, `ownedJars` and more -- which is
+what a nested array looks like when it is described one level too shallow.
+
+So some of those 16 may be naming a *row* as though it were a *slot*. **Check
+before extending**, and say what you find. A wrong name already in the file is
+worse than a missing one, and this is exactly how decision 22's failure enters:
+not by guessing, but by describing the right thing at the wrong depth.
+
 ## Verification
 
 - `save.TowerInfo[9 + s]` renders as a span, with its bound named.
@@ -130,6 +161,8 @@ should not be diluted.
 - The 263 proposal-named literals are untouched — they were never computed.
 - `--with-proposals` shows proposed input names as well as slot names, marked
   the same way, and its capture warning names both.
+- A two-dimensional slot is expressible in `overrides/save_indexes.toml`, and the
+  16 existing `Holes` entries are checked for depth rather than assumed correct.
 - A span is never wider than the loop proves.
 - Every one of the four groups renders differently and correctly — no group is
   left as it is today, and none is given another group's treatment.
