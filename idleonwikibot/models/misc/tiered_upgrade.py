@@ -43,6 +43,7 @@ class TieredUpgrade(Model):
     has_tooltip: bool = False
 
     class Meta:
+        width = 10
         match_on = "name"
 
     def render(self) -> str:
