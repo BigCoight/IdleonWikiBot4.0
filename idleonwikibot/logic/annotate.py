@@ -13,7 +13,7 @@ from dataclasses import dataclass
 from typing import Any
 
 from idleonwikibot.extract.errors import SectionNotFound
-from idleonwikibot.repos.overrides import confirmed_save_indexes, load
+from idleonwikibot.repos.overrides import SaveIndex, load, save_indexes
 from idleonwikibot.repos.version import Version
 
 #: Long enough to identify what a number refers to, short enough that the
@@ -72,10 +72,20 @@ class Annotator:
         version: Supplies the sections the names are looked up in.
         rename: The same rename map the rewriter used, so a call renamed there
             can still be matched here.
+        with_proposals: Show a save-slot name nobody has confirmed, marked with
+            a `?` so it cannot be mistaken for one that has (decision 22). Off
+            by default, which is what keeps every caller that does not ask for
+            this byte-identical to before it existed.
     """
 
-    def __init__(self, version: Version, rename: dict[str, str] | None = None) -> None:
+    def __init__(
+        self,
+        version: Version,
+        rename: dict[str, str] | None = None,
+        with_proposals: bool = False,
+    ) -> None:
         self.version = version
+        self.with_proposals = with_proposals
         self._resolvers = resolvers()
         # A resolver is declared against the game's own name; if the rewriter
         # renamed it for readability, accept the new name too.
@@ -84,8 +94,12 @@ class Annotator:
                 self._resolvers[shown] = self._resolvers[original]
         self._cache: dict[str, Any] = {}
         self._indexes: dict[tuple[str, int], str] | None = None
-        self._save_indexes: dict[tuple[str, int], str] | None = None
+        self._save_indexes: dict[tuple[str, int], SaveIndex] | None = None
         self.unresolved: set[str] = set()
+        #: How many save-slot names this instance has printed, by verdict.
+        #: `annotate_save_indexes` is the only writer.
+        self.confirmed_save_names = 0
+        self.proposed_save_names = 0
 
     def _section(self, name: str) -> Any:
         if name not in self._cache:
@@ -187,8 +201,8 @@ class Annotator:
 
         return re.sub(r"(?<!save\.)\b(\w+)\[(\d+)\]", replace, text)
 
-    def save_indexes(self) -> dict[tuple[str, int], str]:
-        """What each numbered save slot holds, for the ones somebody confirmed.
+    def save_indexes(self) -> dict[tuple[str, int], SaveIndex]:
+        """What each numbered save slot holds, confirmed and proposed alike.
 
         The other half of what :meth:`annotate_indexes` deliberately refuses.
         That method skips ``save.`` reads because a shipped table of the same
@@ -196,29 +210,41 @@ class Annotator:
         decision 76, which measured that going wrong 13 times in 14. This one
         does not consult a table at all: it reads names worked out from what the
         game *writes* into the slot, which is the only thing that knows.
-
-        Only confirmed names are used. A proposal is evidence waiting for a
-        person, and printing it inside a formula would make it look settled.
         """
         if self._save_indexes is None:
             try:
-                self._save_indexes = confirmed_save_indexes()
+                self._save_indexes = save_indexes()
             except FileNotFoundError:
                 self._save_indexes = {}
         return self._save_indexes
 
     def annotate_save_indexes(self, text: str) -> str:
-        """Rewrite ``save.OptionsListAccount[369]`` as ``[369 = Emperor kills]``."""
+        """Rewrite ``save.OptionsListAccount[369]``.
+
+        A confirmed slot reads ``[369 = Emperor kills]``, the same shape
+        :meth:`annotate_indexes` uses for a shipped table. A proposed one is
+        never printed unless ``with_proposals`` was asked for, and even then it
+        is marked ``[369 ?Emperor kills]`` rather than ``=`` -- a person has not
+        agreed to it, and decision 22 is that a good-looking wrong name is worse
+        than an admitted guess. The mark is plain text so it survives a
+        copy-paste; styling alone would not.
+        """
         known = self.save_indexes()
         if not known:
             return text
 
         def replace(match: re.Match[str]) -> str:
             container, index = match.group(1), int(match.group(2))
-            name = known.get((container, index))
-            if name is None:
+            entry = known.get((container, index))
+            if entry is None:
                 return match.group(0)
-            return f"save.{container}[{index} = {name}]"
+            if entry.is_confirmed:
+                self.confirmed_save_names += 1
+                return f"save.{container}[{index} = {entry.name}]"
+            if not self.with_proposals:
+                return match.group(0)
+            self.proposed_save_names += 1
+            return f"save.{container}[{index} ?{entry.name}]"
 
         return re.sub(r"\bsave\.(\w+)\[(\d+)\]", replace, text)
 

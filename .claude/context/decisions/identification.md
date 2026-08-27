@@ -898,3 +898,33 @@ The test is deliberately weak and most of what it raises is compatible -- the
 container a value came from is often the *system* a slot belongs to rather than
 the slot's own meaning, so "Highest snail level" sits in that list beside
 `GamingSprout` agreeing with it.
+
+## Task 25's decisions, awaiting numbers
+
+Task 25 Part A, 2026-08-27.
+
+**A proposed save-slot name is opt-in, per-index, and marked in the rendering
+itself.** `logic --with-proposals` shows a save-slot name nobody has confirmed,
+written `save.OptionsListAccount[71 ?Dungeon XP]` rather than the confirmed
+shape's `[71 = Dungeon XP]`. Off by default -- verified byte-identical against
+the installed 1.20a build, 60 pages plus `_rules.json` and `_residue.json`,
+before and after this change. The `?` is plain text so it survives a
+copy-paste; colour alone would not have.
+
+**The flag is refused together with `--markdown`.** `--with-proposals` only
+ever reaches the terminal -- `_write_markdown` is not offered `with_proposals`
+at all when both flags are given; the run is refused up front instead. The
+alternative -- allowing it, relying on the mark to keep a proposal honest once
+it is inside `_rules.json` -- was raised and the maintainer chose refusal:
+`_rules.json` is exactly the artefact `archive capture` reads verbatim into a
+capture that can never be regenerated, and `logic --markdown` writes into the
+same `generated/exported/<version>/logic/` directory the real pipeline uses.
+So the flag cannot touch `generated/`, `exported/`, or an archived capture --
+the pipeline callers (`store/update.py`, `store/rederive.py`) never pass it,
+and the CLI refuses the one combination that could.
+
+**A run with the flag on reports both counts.** `save-slot names shown: N
+confirmed, M proposed` prints after the underlying command runs, so a reader
+can calibrate how much of what they saw was somebody's word against how much
+is still a guess. Counted on `Annotator`, which is constructed fresh per
+`Decipherer` and per CLI invocation, so the counts belong to one run.

@@ -9,12 +9,14 @@ from __future__ import annotations
 import json
 from collections.abc import Iterator
 from pathlib import Path
+from typing import Any
 
 import pytest
 
 from idleonwikibot.extract.locate import find_definitions, parse
 from idleonwikibot.logic.annotate import Annotator
 from idleonwikibot.logic.dispatch import branches_of, find_branch, logic_functions
+from idleonwikibot.logic.report import Decipherer
 from idleonwikibot.logic.rewrite import Rewriter
 from idleonwikibot.repos.version import Version
 
@@ -251,36 +253,24 @@ class TestAnnotate:
 class TestAgainstTheRealBundle:
     """The shape the whole thing depends on: flat `if ("Name" == e)` sequences."""
 
-    def test_the_real_dispatch_shape_still_holds(self) -> None:
-        from idleonwikibot.logic.report import Decipherer
+    pytestmark = pytest.mark.slow
 
-        try:
-            decipherer = Decipherer("1.19")
-        except Exception:  # pragma: no cover - game not installed
-            pytest.skip("game bundle not available")
-        names = dict(decipherer.names())
+    def test_the_real_dispatch_shape_still_holds(
+        self, real_decipherer: Decipherer
+    ) -> None:
+        names = dict(real_decipherer.names())
         assert names.get("ArbitraryCode", 0) > 10
         assert sum(names.values()) > 500
 
-    def test_a_known_formula_reads_cleanly(self) -> None:
-        from idleonwikibot.logic.report import Decipherer
-
-        try:
-            decipherer = Decipherer("1.19")
-        except Exception:  # pragma: no cover - game not installed
-            pytest.skip("game bundle not available")
-        result = decipherer.decipher("ArbitraryCode", "QuestEXP")
+    def test_a_known_formula_reads_cleanly(self, real_decipherer: Decipherer) -> None:
+        result = real_decipherer.decipher("ArbitraryCode", "QuestEXP")
         assert result.formula == 'return 1 + StampBonus("QuestExp") / 100'
 
-    def test_a_rule_reports_the_inputs_it_reads(self) -> None:
-        from idleonwikibot.logic.report import Decipherer
-
-        try:
-            decipherer = Decipherer("1.19")
-        except Exception:  # pragma: no cover - game not installed
-            pytest.skip("game bundle not available")
+    def test_a_rule_reports_the_inputs_it_reads(
+        self, real_decipherer: Decipherer
+    ) -> None:
         # `AtomCollider(e, t, i)`: `t` selects the bonus and indexes the tables.
-        result = decipherer.decipher("AtomCollider", "AtomBonuses")
+        result = real_decipherer.decipher("AtomCollider", "AtomBonuses")
         assert result.params == ["t", "i"]
 
 
@@ -383,6 +373,92 @@ class TestSectionIndexAnnotation:
 
     def test_it_runs_as_part_of_annotate(self, annotator: Annotator) -> None:
         assert "BellCosts" in annotator.annotate("CustomLists.HolesInfo[42][0]")
+
+
+class TestSaveIndexAnnotation:
+    """Task 25 Part A: a proposed save-slot name is opt-in and always marked."""
+
+    @pytest.fixture
+    def annotator_for(
+        self, tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+    ) -> Iterator[Any]:
+        import shutil
+
+        from idleonwikibot.repos.overrides import (
+            OVERRIDES_DIR,
+            load,
+            placeholder_names,
+        )
+        from idleonwikibot.repos.overrides import save_indexes as save_indexes_table
+
+        fake = tmp_path / "overrides"
+        fake.mkdir()
+        (fake / "save_indexes.toml").write_text(
+            '[[entry]]\n'
+            'container = "OptionsListAccount"\n'
+            "index = 369\n"
+            'name = "Emperor kills"\n'
+            'verdict = "confirmed"\n'
+            'source = "write"\n'
+            'evidence = "test"\n'
+            "\n"
+            "[[entry]]\n"
+            'container = "OptionsListAccount"\n'
+            "index = 42\n"
+            'name = "Some guess"\n'
+            'verdict = "proposed"\n'
+            'source = "write"\n'
+            'evidence = "test"\n',
+            encoding="utf-8",
+        )
+        for name in ("logic_ids", "placeholders"):
+            shutil.copy(OVERRIDES_DIR / f"{name}.toml", fake / f"{name}.toml")
+        monkeypatch.setattr("idleonwikibot.repos.overrides.OVERRIDES_DIR", fake)
+        load.cache_clear()
+        placeholder_names.cache_clear()
+        save_indexes_table.cache_clear()
+
+        (tmp_path / "sections" / "1.19").mkdir(parents=True)
+
+        def make(with_proposals: bool = False) -> Annotator:
+            return Annotator(
+                Version("1.19", tmp_path / "sections"), with_proposals=with_proposals
+            )
+
+        yield make
+        load.cache_clear()
+        placeholder_names.cache_clear()
+        save_indexes_table.cache_clear()
+
+    def test_default_output_hides_a_proposal(self, annotator_for: Any) -> None:
+        annotator = annotator_for()
+        text = "save.OptionsListAccount[42]"
+        assert annotator.annotate_save_indexes(text) == text
+        assert annotator.proposed_save_names == 0
+
+    def test_a_confirmed_name_is_shown_regardless_of_the_flag(
+        self, annotator_for: Any
+    ) -> None:
+        annotator = annotator_for()
+        out = annotator.annotate_save_indexes("save.OptionsListAccount[369]")
+        assert out == "save.OptionsListAccount[369 = Emperor kills]"
+        assert annotator.confirmed_save_names == 1
+
+    def test_a_proposal_is_shown_only_when_asked_for(self, annotator_for: Any) -> None:
+        annotator = annotator_for(with_proposals=True)
+        out = annotator.annotate_save_indexes("save.OptionsListAccount[42]")
+        assert out == "save.OptionsListAccount[42 ?Some guess]"
+        assert annotator.proposed_save_names == 1
+
+    def test_a_proposal_never_uses_the_confirmed_mark(self, annotator_for: Any) -> None:
+        annotator = annotator_for(with_proposals=True)
+        out = annotator.annotate_save_indexes("save.OptionsListAccount[42]")
+        assert "=" not in out
+        assert "?" in out
+
+    def test_it_runs_as_part_of_annotate(self, annotator_for: Any) -> None:
+        annotator = annotator_for(with_proposals=True)
+        assert "?Some guess" in annotator.annotate("save.OptionsListAccount[42]")
 
 
 class TestSavePrefix:

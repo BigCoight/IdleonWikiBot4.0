@@ -182,6 +182,25 @@ decisions this produced and their reasoning; this section is measurements only.
 the time both were done, verified by the full suite passing (475 tests) against
 the merged working tree, not by coordination between the two sessions.
 
+### Task 25 — proposals and the suite
+
+**The brief's `pyproject.toml` for the marker registration was wrong; pytest's
+actual config lives in `pytest.ini`.** Measured: `pyproject.toml` has no
+`[tool.pytest.ini_options]` table at all, so `markers = ...` would have gone
+into a file pytest never reads for this project. Registered in `pytest.ini`
+instead, next to `testpaths` and `pythonpath`.
+
+**The shared bundle fixture deliberately catches a narrower set of exceptions
+than every site it replaced.** Three of the five call sites caught bare
+`except Exception`; `test_logic_markdown.py`'s already carried the reason not
+to, in a comment: a bare `except Exception` around `Decipherer("1.19")` once
+read a real signature error as "game not installed" and the test caught
+nothing for a while. Narrowing the shared fixture to
+`(GameNotFound, FileNotFoundError, OSError)` applies that lesson to all eight
+tests the fixture now gates, not just the one that already knew it -- a
+genuine bug in `Decipherer` fails the session loudly instead of being silently
+skipped everywhere at once.
+
 **Verified against the real 1.19 bundle, not only fixtures.** Re-ran
 `logic --version 1.19 --markdown` after the schema change: 997 rules written,
 264 still residue-flagged (matching the count already on record), 740 of them
