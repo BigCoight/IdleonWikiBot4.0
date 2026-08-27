@@ -341,3 +341,17 @@ headed by a file stem**, disagreeing with their own `display_name` on 5,252.
 problems -- and `repo/` and `ts/` are **byte-identical** to the same capture
 exported with the pre-task code. Nothing this task did changes the shape of the
 exported data, so the release is `format: false`.
+
+## `--with-proposals`, Task 25, 2026-08-27
+
+`logic --with-proposals` shows a save-slot name from `overrides/save_indexes.toml`
+whether it is `confirmed` or only `proposed`, marking the latter `?` instead of
+`=` -- `save.OptionsListAccount[71 ?Dungeon XP]` against the confirmed shape's
+`[71 = Dungeon XP]`. Verified against the installed 1.20a build: default
+`logic --markdown` output (60 pages, `_rules.json`, `_residue.json`) is
+byte-identical before and after this change, since none of the 136 recorded
+slots are `confirmed` yet -- `annotate_save_indexes` was already a no-op for
+every one of them and stays one unless the flag is passed.
+
+Refused together with `--markdown`: the flag can only reach the terminal, never
+`generated/exported/<version>/logic/`, which `archive capture` reads verbatim.

@@ -394,3 +394,46 @@ in this directory, so they never collide and never need renumbering.
      the old code and the new, and compare the keys present. A worker asked to
      assess its own blast radius will under-call it; a worker asked to run an
      export twice cannot.
+
+## Task 25's decisions, awaiting numbers
+
+Task 25 Part B, 2026-08-27.
+
+**Five real-bundle tests reparsed the same 24 MB bundle five times over, and one
+session-scoped fixture fixes that.** `tests/conftest.py:real_decipherer`
+constructs `Decipherer("1.19")` once per test session; the three inline
+constructions in `test_logic.py`, the one in `test_logic_markdown.py`, and the
+module-scoped fixture in `test_residue.py` now all draw on it. Measured: the
+full suite went from a pre-measured **63.4s** (43.2s of that five real-bundle
+parses) to **28.9-29.3s** across repeated runs, and `pytest -q -m "not slow"`
+runs the other 1,594 in **~18.5s**.
+
+The narrowed exception it catches is deliberate, not incidental.
+`test_logic_markdown.py`'s own comment already recorded why: a bare `except
+Exception` around `Decipherer("1.19")` once read a genuine signature error as
+"game not installed" and the test caught nothing for a while. The shared
+fixture catches `(GameNotFound, FileNotFoundError, OSError)` only, so a real
+bug in `Decipherer` now fails loudly for the whole session rather than being
+silently skipped -- fail loudly, fail fast, applied to the fixture that gates
+eight tests instead of one.
+
+**The marker is registered in `pytest.ini`, not `pyproject.toml`.** The brief
+named `pyproject.toml`; measured, pytest's actual config lives in `pytest.ini`
+(`[pytest]`, `testpaths`, `pythonpath`) and `pyproject.toml` carries no
+`[tool.pytest.ini_options]` table at all. Registering the marker in a file
+pytest does not read would have left it exactly as unregistered as not
+registering it, just quietly. `@pytest.mark.slow` is applied at the class
+level on `TestAgainstTheRealBundle` (both copies) and `TestTheRealCorpus`,
+since every test in each depends on the same real-bundle fixture.
+
+**No test was deleted, weakened, or skipped by default.** The full run still
+executes all 1,604 tests (up from the pre-task count by the tests Part A
+added); the marker only changes what `-m "not slow"` chooses to run, which is
+an opt-in filter a developer reaches for, not the default `pytest -q` step 6
+runs.
+
+**`pytest-xdist` was not added.** The brief asked that a claim to the contrary
+be measured rather than assumed; not measured here because nothing changed the
+premise -- a worker process re-parsing the bundle once each would still cost
+more than the one parse the session fixture now pays, for a 24 MB bundle
+already parsed in a few seconds.
