@@ -95,6 +95,7 @@ class Decipherer:
         version: str,
         bundle: bytes | None = None,
         sections_root: Path | None = None,
+        with_proposals: bool = False,
     ) -> None:
         """
         Args:
@@ -105,6 +106,11 @@ class Decipherer:
                 rather than into the live tree -- writing regenerable data back
                 into ``sections/`` would leave a version there that no capture
                 ever asked for.
+            with_proposals: Print save-slot names nobody has confirmed yet,
+                each one marked so it cannot be mistaken for a confirmed name.
+                Off by default; every pipeline caller (``store/update.py``,
+                ``store/rederive.py``) leaves it off, so an archived capture is
+                never affected by it.
         """
         self.source = bundle if bundle is not None else load_bundle().data
         self.tree = parse(self.source)
@@ -112,7 +118,9 @@ class Decipherer:
         self.rewriter = Rewriter(
             self.source, rename=RENAME, names=readable_names()
         )
-        self.annotator = Annotator(Version(version, sections_root), rename=RENAME)
+        self.annotator = Annotator(
+            Version(version, sections_root), rename=RENAME, with_proposals=with_proposals
+        )
 
     def names(self) -> list[tuple[str, int]]:
         """Every logic function and how many named branches it has."""

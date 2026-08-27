@@ -18,6 +18,15 @@ the pipeline was the only caller safe from it because ``store/update.py`` and
 
 So a mismatch is refused rather than reconciled, ``--bundle`` is how an older
 version is deciphered, and which bundle was read is printed either way.
+
+**``--with-proposals`` is opt-in, terminal-only, and never touches an
+artefact.** Default output -- printed or ``--markdown`` -- is unchanged; asking
+for it shows save-slot names nobody has confirmed, each marked ``?`` rather
+than ``=`` (decision 22: a proposal that looked confirmed would be worse than
+the bare number it replaces). It is refused together with ``--markdown``
+because ``_rules.json`` and the pages it writes are exactly what
+``archive capture`` reads verbatim into a capture that can never be
+regenerated -- so the flag can only reach the terminal.
 """
 
 from __future__ import annotations
@@ -53,6 +62,15 @@ def add_parser(subcommands: argparse._SubParsersAction[argparse.ArgumentParser])
     logic.add_argument(
         "--all", action="store_true", help="Rewrite every branch of the function."
     )
+    logic.add_argument(
+        "--with-proposals",
+        action="store_true",
+        help="Also show save-slot names nobody has confirmed, each marked with "
+        "a `?` (e.g. `save.OptionsListAccount[369 ?Emperor kills]`) so it cannot "
+        "be mistaken for a confirmed name. Off by default: default output is "
+        "unchanged. Refused together with --markdown -- a proposal must never "
+        "reach the pages or _rules.json that get archived.",
+    )
     # `--markdown` on its own means "the default directory", and `--markdown DIR`
     # means DIR, so the flag's presence cannot be read off its value: both give
     # None. SUPPRESS leaves the attribute off the namespace entirely when the flag
@@ -73,6 +91,12 @@ def add_parser(subcommands: argparse._SubParsersAction[argparse.ArgumentParser])
 
 
 def run(args: argparse.Namespace) -> int:
+    if args.with_proposals and hasattr(args, "markdown"):
+        return fail(
+            "--with-proposals cannot be combined with --markdown: a proposal "
+            "must never reach _rules.json or the markdown pages, which "
+            "`archive capture` reads verbatim and cannot regenerate."
+        )
     try:
         # An explicit bundle is how an older version gets deciphered: its rules
         # have to be written out while its bundle is still to hand, because
@@ -89,15 +113,25 @@ def run(args: argparse.Namespace) -> int:
                 return fail(mismatch)
             print(f"reading the installed game: {installed.origin}")
             source = installed.data
-        decipherer = Decipherer(args.version, source)
+        decipherer = Decipherer(args.version, source, with_proposals=args.with_proposals)
     except (GameNotFound, FileNotFoundError, OSError) as error:
         return fail(error)
 
     if hasattr(args, "markdown"):
-        return _write_markdown(args, decipherer)
-    if args.function is None:
-        return _list_functions(decipherer)
-    return _print_branches(args, decipherer)
+        result = _write_markdown(args, decipherer)
+    elif args.function is None:
+        result = _list_functions(decipherer)
+    else:
+        result = _print_branches(args, decipherer)
+
+    if args.with_proposals:
+        confirmed = decipherer.annotator.confirmed_save_names
+        proposed = decipherer.annotator.proposed_save_names
+        print(
+            f"save-slot names shown: {confirmed} confirmed, {proposed} proposed "
+            "(marked with `?`, not yet confirmed)"
+        )
+    return result
 
 
 def _mismatch(version: str, installed: BundleSource, label: str | None) -> str | None:
