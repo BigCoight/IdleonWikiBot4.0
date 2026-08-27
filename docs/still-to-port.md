@@ -2,9 +2,9 @@
 
 Measured against game **1.19**, comparing with `IdleonWikiBot3.0-master`.
 
-**128 of 160 ported — 80%.** 32 outstanding.
+**129 of 159 ported — 81%.** 30 outstanding.
 
-The source tree holds 165 repositories. 5 are deliberately
+The source tree holds 165 repositories. 6 are deliberately
 dropped and so are left out of the denominator; every one of the
 165 appears in exactly one row below.
 
@@ -25,10 +25,10 @@ python -m idleonwikibot.tools.port_coverage --source C:/Users/AJZul/Desktop/Idle
 
 | Bucket | Count |
 | --- | ---: |
-| [Ported](#ported) | 117 |
+| [Ported](#ported) | 118 |
 | [Renamed](#renamed) | 11 |
-| [Dropped](#dropped) | 5 |
-| [Outstanding](#outstanding) | 32 |
+| [Dropped](#dropped) | 6 |
+| [Outstanding](#outstanding) | 30 |
 | **Total** | **165** |
 
 ## Outstanding
@@ -40,8 +40,8 @@ What is left, hardest last.
 | [Depends on other repositories](#depends-on-other-repositories) | 3 |
 | [Indexed into a ragged section](#indexed-into-a-ragged-section) | 23 |
 | [Reads more than one section](#reads-more-than-one-section) | 1 |
-| [Section is not available](#section-is-not-available) | 2 |
-| [Not a parsed section](#not-a-parsed-section) | 3 |
+| [Section is not available](#section-is-not-available) | 1 |
+| [Not a parsed section](#not-a-parsed-section) | 2 |
 
 ### Depends on other repositories
 
@@ -97,7 +97,6 @@ The extractor has no such section for this version. Either the game dropped the 
 
 | Repository | Area | Section | Reason |
 | --- | --- | --- | --- |
-| `ActiveTalentRepo` | talents | `atkMoveMap` | section atkMoveMap not extracted in 1.19 |
 | `ButtonBonusRepo` | world7 | `ButtonBonuses` | section alias 'ButtonBonuses' is not in the source's CodeReader |
 
 ### Not a parsed section
@@ -106,7 +105,6 @@ Hand-authored constants dressed as a repository. These belong in `overrides/` ra
 
 | Repository | Area | Section | Reason |
 | --- | --- | --- | --- |
-| `CustomSourceRepo` | item/sources | `--` | declares no section. Not a parsed section: hand-written lists binding items to event boxes. Belongs in `overrides/` rather than being ported as a repository. |
 | `OrionMegafeatherRepo` | world7 | `--` | declares no section. Names and descriptions transcribed by hand from the bundle's actor setup, which is not a data function. Either `overrides/`, or teach the extractor to reach it. |
 | `PoppyMegafishRepo` | world7 | `--` | declares no section. Names and descriptions transcribed by hand from the bundle's actor setup, which is not a data function. Either `overrides/`, or teach the extractor to reach it. |
 
@@ -136,6 +134,7 @@ Deliberately never ported.
 | Repository | Area | Section | Reason |
 | --- | --- | --- | --- |
 | `EnemyNoteRepo` | enemies | `--` | decision 3 -- wiki-scraping repos (sets and notes) -- A `FileRepository` over cached wiki JSON; `generateRepo` raises. |
+| `CustomSourceRepo` | item/sources | `--` | decision 3 -- hand-written data, not a parsed section -- Not dropped, moved: its 405 lines of Python are now `overrides/custom_sources.toml`, read by `SourceRepo` as its `Custom` route. All 44 of its `addToSource` calls are accounted for -- 49 sources covering 305 items, read out with `ast` rather than by eye -- and 34 of them carry a wiki page. It declares no section and never did: every value is a human's knowledge of where an event box or a contest prize came from, which is the hand-data-in-code pattern `repos/overrides.py` exists to end.. Not a parsed section: hand-written lists binding items to event boxes. Belongs in `overrides/` rather than being ported as a repository. |
 | `ItemNoteRepo` | item/sources | `--` | decision 3 -- wiki-scraping repos (sets and notes) -- A `FileRepository` over cached wiki JSON; `generateRepo` raises. |
 | `WikiSetRepo` | item/sources | `--` | decision 3 -- wiki-scraping repos (sets and notes) -- A `FileRepository` whose `generateRepo` raises: its data is a cached JSON scraped from the wiki, not anything in the bundle. Not to be confused with `ItemSetRepo`, which derives sets from `ItemDetailRepo` and is game data. |
 | `WikiSourceRepo` | item/sources | `--` | decision 3 -- wiki-scraping repos (sets and notes) -- A `FileRepository` over cached wiki JSON; `generateRepo` raises. |
@@ -201,6 +200,7 @@ Already in 4.0 under the same name.
 | `NpcHeadRepo` | npc | `Quests` |
 | `NpcRepo` | npc | `Quests` |
 | `QuestNameRepo` | npc | `SceneNPCquestInfo` |
+| `ActiveTalentRepo` | talents | `atkMoveMap` |
 | `WeeklyActionRepo` | weeklyboss | `WeeklyACTION` |
 | `WeeklyBossRepo` | weeklyboss | `WeeklyBOSS` |
 | `WeeklyShopRepo` | weeklyboss | `WeeklySHOP` |
