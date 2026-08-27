@@ -1,0 +1,36 @@
+# The gem shop's sections, as the interface groups them.
+#
+# `MTXinfo` is three groups of six lists and names none of them. 3.0 held these
+# in `helpers/Constants.py` as `gemShopSections`, a three-by-six table with
+# `Blank` in the slots the game does not use.
+#
+# Order is significant in both directions -- a section is its position in the
+# grid -- so a name added in the wrong place relabels the ones after it. From
+# the wiki. `blank = true` marks a slot the game ships but does not fill.
+
+[[section]]
+group = 0
+names = ["Hats", "Chat Rings"]
+
+[[section]]
+group = 1
+names = [
+  "Time Candy",
+  "Inventory & Storage",
+  "Dailies N' Resets",
+  "Cards",
+  "Goods & Services",
+  "Limited Specials",
+]
+
+[[section]]
+group = 2
+names = [
+  "Premium Stones",
+  "World 1&2",
+  "World 3",
+  "World 4",
+  "World 5",
+  "World 6",
+  "World 7",
+]

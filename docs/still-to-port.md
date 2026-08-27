@@ -2,7 +2,7 @@
 
 Measured against game **1.19**, comparing with `IdleonWikiBot3.0-master`.
 
-**118 of 160 ported — 74%.** 42 outstanding.
+**128 of 160 ported — 80%.** 32 outstanding.
 
 The source tree holds 165 repositories. 5 are deliberately
 dropped and so are left out of the denominator; every one of the
@@ -25,10 +25,10 @@ python -m idleonwikibot.tools.port_coverage --source C:/Users/AJZul/Desktop/Idle
 
 | Bucket | Count |
 | --- | ---: |
-| [Ported](#ported) | 107 |
+| [Ported](#ported) | 117 |
 | [Renamed](#renamed) | 11 |
 | [Dropped](#dropped) | 5 |
-| [Outstanding](#outstanding) | 42 |
+| [Outstanding](#outstanding) | 32 |
 | **Total** | **165** |
 
 ## Outstanding
@@ -37,9 +37,9 @@ What is left, hardest last.
 
 | Group | Count |
 | --- | ---: |
-| [Depends on other repositories](#depends-on-other-repositories) | 10 |
-| [Indexed into a ragged section](#indexed-into-a-ragged-section) | 24 |
-| [Reads more than one section](#reads-more-than-one-section) | 3 |
+| [Depends on other repositories](#depends-on-other-repositories) | 3 |
+| [Indexed into a ragged section](#indexed-into-a-ragged-section) | 23 |
+| [Reads more than one section](#reads-more-than-one-section) | 1 |
 | [Section is not available](#section-is-not-available) | 2 |
 | [Not a parsed section](#not-a-parsed-section) | 3 |
 
@@ -49,16 +49,9 @@ Joins tables the loader must build first. Port the dependencies, then these fall
 
 | Repository | Area | Section | Reason |
 | --- | --- | --- | --- |
-| `EnemyRepo` | collections | `--` | depends on 9 repositories: BossDetailRepo, DropTableRepo, EnemyDetailsRepo, EnemyNavRepo, EnemyNoteRepo, EnemyTableRepo, MapDataRepo, RecipeRepo, SpecificItemRepo |
-| `ItemRepo` | collections | `--` | depends on 10 repositories: AnvilRepo, DetDropsRepo, ItemNoteRepo, ItemSetRepo, RecipeRepo, SlabItemSortRepo, SourceRepo, SpecificItemRepo, VendorRepo, WikiSetRepo. Decision 56 ports it as a real repository. It will build without `notes` and without the wiki `itemSet`: both come from repositories decision 3 drops. The absence is recorded on the row, not filled with a blank. |
-| `UsesRepo` | item | `--` | depends on 8 repositories: BubbleRepo, BuildingRepo, NpcRepo, PostOfficeRepo, PrayerRepo, RecipeRepo, SaltLickRepo, SpecificItemRepo |
-| `SourceRepo` | item/sources | `--` | depends on 16 repositories: AnvilRepo, CustomSourceRepo, DropTableRepo, EnemyDetailsRepo, EnemyTableRepo, FlurboShopRepo, GemShopRepo, ItemDetailRepo, KeychainBonusRepo, NpcRepo, PostOfficeRepo, RecipeRepo, RefineryCostRepo, SkullShopRepo, TaskUnlocksRepo, VendorRepo. The largest port on the list: 347 lines and 16 dependencies, not the eight the brief first claimed. Late work whatever else is done first. |
-| `GemShopRepo` | misc | `MTXinfo` | depends on 1 repository: ItemDetailRepo |
 | `TalentTreeRepo` | talents | `TalentOrder` | depends on 1 repository: ActiveTalentRepo |
-| `PetRepo` | world4 | `--` | depends on 3 repositories: PetGeneRepo, PetStatRepo, RandoListRepo |
 | `NinjaItemRepo` | world6 | `NjEQ` | depends on 1 repository: SummonEnemyBonusRepo |
 | `SummonEnemyRepo` | world6 | `SummonEnemies` | depends on 1 repository: SummonEnemyBonusRepo |
-| `TunnelRepo` | world7/spelunking | `Spelunky` | depends on 1 repository: SpelunkingDiscoveryRepo |
 
 ### Indexed into a ragged section
 
@@ -86,7 +79,6 @@ The section holds rows of differing width and the repository picks particular on
 | `DancingCoralBonusRepo` | world7 | `Spelunky` | ragged widths [5, 6, 7, 8, 9, 10]; `[22]` **unverified**; `[23]` **unverified**; `[24]` **unverified** |
 | `EventShopBonusRepo` | world7 | `NinjaInfo` | ragged widths [4, 6, 8, 9, 10, 12]; `[0]` **unverified**; `[1]` **unverified**; `[37]` **unverified** |
 | `MeritocratyBonusRepo` | world7 | `NinjaInfo` | ragged widths [4, 6, 8, 9, 10, 12]; `[39]` **unverified** |
-| `SushiRepo` | world7 | `Research` | ragged widths [1, 3, 4, 5, 10, 11] |
 | `TomeEpilogueBonusRepo` | world7 | `Spelunky` | ragged widths [5, 6, 7, 8, 9, 10]; `[0]` **unverified**; `[1]` **unverified**; `[20]` **unverified**; `[21]` **unverified** |
 | `VoteBonusRepo` | world7 | `NinjaInfo` | ragged widths [4, 6, 8, 9, 10, 12]; `[36]` **unverified** |
 | `ElixirRepo` | world7/spelunking | `Spelunky` | ragged widths [5, 6, 7, 8, 9, 10]; `[16]` **unverified** |
@@ -98,8 +90,6 @@ Two or more tables read side by side. Straightforward by hand; the generator onl
 | Repository | Area | Section | Reason |
 | --- | --- | --- | --- |
 | `CosmoUpgradeRepo` | world5/hole | `CosmoUpgrades` | reads 2 sections: CosmoUpgrades, HolesInfo |
-| `ButtonTaskRepo` | world7 | `ButtonTasks` | reads 2 sections: ButtonTasks, Research |
-| `SushiStationUpgradeRepo` | world7 | `SushiUPG` | reads 2 sections: SushiUPG, Research |
 
 ### Section is not available
 
@@ -160,6 +150,8 @@ Already in 4.0 under the same name.
 | `ArcadeBonusRepo` | arcade | `ArcadeShopInfo` |
 | `CardBonusRepo` | bonusmap | `IDforCardBonus` |
 | `CardSetBonusRepo` | bonusmap | `IDforCardSETbonus` |
+| `EnemyRepo` | collections | `--` |
+| `ItemRepo` | collections | `--` |
 | `FlurboShopRepo` | dungeons | `DungFlurboShop` |
 | `KeychainBonusRepo` | dungeons | `DungKEYCHAINS` |
 | `BossDetailRepo` | enemies | `BossDetails` |
@@ -183,13 +175,16 @@ Already in 4.0 under the same name.
 | `StampDescriptionRepo` | item | `StampDescriptions` |
 | `StatueRepo` | item | `StatueInfo` |
 | `TrapBoxRepo` | item | `TrapBoxInfo` |
+| `UsesRepo` | item | `--` |
 | `VendorRepo` | item | `ShopNames` |
 | `ItemSetRepo` | item/sources | `--` |
+| `SourceRepo` | item/sources | `--` |
 | `AchievementRepo` | misc | `RegAchieves` |
 | `CardSetRepo` | misc | `CardSets` |
 | `ColosseumRepo` | misc | `ColosseumInfo` |
 | `CompanionRepo` | misc | `CompanionDB` |
 | `CompassUpgradeRepo` | misc | `CompassUpg` |
+| `GemShopRepo` | misc | `MTXinfo` |
 | `GrimoireUpgradeRepo` | misc | `GrimoireUpg` |
 | `GuildBonusRepo` | misc | `GuildBonuses` |
 | `MapNameRepo` | misc | `MapDispName` |
@@ -229,6 +224,7 @@ Already in 4.0 under the same name.
 | `LabBonusRepo` | world4 | `LabMainBonus` |
 | `MealRepo` | world4 | `MealINFO` |
 | `PetGeneRepo` | world4 | `PetGenes` |
+| `PetRepo` | world4 | `--` |
 | `PetStatRepo` | world4 | `PetStats` |
 | `PetUpgradeRepo` | world4 | `PetUpgradeINFO` |
 | `TerritoryFightRepo` | world4 | `TerritoryInfo` |
@@ -255,14 +251,18 @@ Already in 4.0 under the same name.
 | `SummonUpgradeRepo` | world6 | `SummonUPG` |
 | `BigFishBonusRepo` | world7 | `Spelunky` |
 | `BubbaUpgradeRepo` | world7 | `BubbaUpg` |
+| `ButtonTaskRepo` | world7 | `ButtonTasks` |
 | `CoralReefUpgradeRepo` | world7 | `CoralReef` |
 | `LegendTalentRepo` | world7 | `LegendTalents` |
 | `OrionUpgradeRepo` | world7 | `Owlz` |
 | `PoppyUpgradeRepo` | world7 | `Owlz` |
 | `ResearchGridBonusRepo` | world7 | `ResGridSquares` |
+| `SushiRepo` | world7 | `Research` |
+| `SushiStationUpgradeRepo` | world7 | `SushiUPG` |
 | `ZenithMarketRepo` | world7 | `ZenithMarket` |
 | `ChapterRepo` | world7/spelunking | `SpelunkChapters` |
 | `DiscoveryRepo` | world7/spelunking | `SpelunkRocks` |
+| `TunnelRepo` | world7/spelunking | `Spelunky` |
 | `UpgradeRepo` | world7/spelunking | `SpelunkUpg` |
 
 ## New in 4.0
