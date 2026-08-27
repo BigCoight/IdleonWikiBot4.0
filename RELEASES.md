@@ -43,6 +43,11 @@ release that made the move says so in its own entry.
 
 ---
 
+## 4.29.1 — 2026-08-28
+
+- Added Task 32: recover the lost builds from Steam by manifest, identified by
+  hash and by the version the game states in `RANDOlist`.
+
 ## 4.29.0 — 2026-08-28
 
 - `generated/exported/latest/` is committed and overwritten by each capture:
