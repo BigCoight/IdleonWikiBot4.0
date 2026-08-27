@@ -43,6 +43,12 @@ release that made the move says so in its own entry.
 
 ---
 
+## 4.27.5 — 2026-08-27
+
+- Added Task 28: engine identifiers leaking into the rendered logic (673 sites,
+  most untracked by the residue count), and the mangled loop headers that make a
+  rule unreadable even when every name in it is right (182 across 121 rules).
+
 ## 4.27.4 — 2026-08-27
 
 - Task 27 also covers two-dimensional slots: 1,012 reads the atlas cannot key,
