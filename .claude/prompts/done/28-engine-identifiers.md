@@ -1,7 +1,7 @@
 # Dispatch prompt - Task 28
 
 > **FOLDED INTO TASK 27 (decision 94). Do not dispatch this.**
-> Dispatch [`27`](../27-computed-indices.md) -- it carries all five parts.
+> Dispatch [`27`](../../prompts/27-computed-indices.md) -- it carries all five parts.
 
 ---
 
