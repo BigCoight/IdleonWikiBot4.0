@@ -135,10 +135,21 @@ class TestTheRealCorpus:
         # -- which have no name to give them.
         assert counts(residue_of(rules))["engine-namespace"] <= 6
 
-    def test_the_haxe_cast_is_left_exactly_where_it_was(
+    def test_no_haxe_cast_ever_loses_its_receiver(
         self, rules: dict[str, str]
     ) -> None:
-        # Decision 61. Naming `n` would have rewritten 415 sites of a category
-        # this project has decided not to touch until somebody proves the cast
-        # never changes a value.
-        assert sum(body.count("n.__cast(") for body in rules.values()) == 415
+        # Decision 61. `js.Boot` is the one class Task 27 refuses to name, so
+        # every `__cast` in the corpus still reads `n.__cast`. Asserted as a
+        # ratio rather than as a count of sites: a site count also moves when a
+        # dead `X = X` holding a cast is dropped, or when a loop bound holding
+        # one is folded into its header, and neither of those is the thing this
+        # is guarding.
+        total = sum(body.count("__cast(") for body in rules.values())
+        received = sum(body.count("n.__cast(") for body in rules.values())
+        assert total > 400
+        assert received == total
+
+    def test_the_cast_category_still_covers_the_same_rules(
+        self, rules: dict[str, str]
+    ) -> None:
+        assert counts(residue_of(rules))["engine-cast"] == 136
