@@ -44,20 +44,20 @@ class TestLoopIdiom:
     def test_a_counted_loop_becomes_a_range(self) -> None:
         text = "for (i = 0; i < 9):\n    s = i++\n    save.X[s] = 1"
         assert simplify(text) == (
-            "for s in range(9):    # walks save.X[0..8]\n    save.X[s] = 1"
+            "for s in range(9): # walks save.X[0..8]\n    save.X[s] = 1"
         )
 
     def test_an_inclusive_bound_adds_one(self) -> None:
         text = "for (i = 0; i <= 5):\n    s = i++\n    save.X[s] = 1"
         assert simplify(text) == (
-            "for s in range(5 + 1):    # walks save.X[0..5]\n    save.X[s] = 1"
+            "for s in range(5 + 1): # walks save.X[0..5]\n    save.X[s] = 1"
         )
 
     def test_an_expression_bound_is_kept(self) -> None:
         text = "for (i = 0; i < save.Meals[0].length):\n    s = i++\n    save.X[s] = 1"
         assert simplify(text) == (
             "for s in range(save.Meals[0].length):"
-            "    # walks save.X[0..save.Meals[0].length - 1]\n"
+            " # walks save.X[0..save.Meals[0].length - 1]\n"
             "    save.X[s] = 1"
         )
 
@@ -65,7 +65,7 @@ class TestLoopIdiom:
         text = "for (i = save.DNSM.Calc = 0; i < 9):\n    s = i++\n    save.X[s] = 1"
         assert simplify(text) == (
             "save.DNSM.Calc = 0\n"
-            "for s in range(9):    # walks save.X[0..8]\n"
+            "for s in range(9): # walks save.X[0..8]\n"
             "    save.X[s] = 1"
         )
 
@@ -73,7 +73,7 @@ class TestLoopIdiom:
         text = "i = save.DNSM.Calc = 0\nfor (i < 9):\n    s = i++\n    save.X[s] = 1"
         assert simplify(text) == (
             "save.DNSM.Calc = 0\n"
-            "for s in range(9):    # walks save.X[0..8]\n"
+            "for s in range(9): # walks save.X[0..8]\n"
             "    save.X[s] = 1"
         )
 
