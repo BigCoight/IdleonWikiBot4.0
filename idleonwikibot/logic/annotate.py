@@ -13,7 +13,7 @@ from dataclasses import dataclass
 from typing import Any
 
 from idleonwikibot.extract.errors import SectionNotFound
-from idleonwikibot.repos.overrides import load
+from idleonwikibot.repos.overrides import confirmed_save_indexes, load
 from idleonwikibot.repos.version import Version
 
 #: Long enough to identify what a number refers to, short enough that the
@@ -84,6 +84,7 @@ class Annotator:
                 self._resolvers[shown] = self._resolvers[original]
         self._cache: dict[str, Any] = {}
         self._indexes: dict[tuple[str, int], str] | None = None
+        self._save_indexes: dict[tuple[str, int], str] | None = None
         self.unresolved: set[str] = set()
 
     def _section(self, name: str) -> Any:
@@ -186,6 +187,41 @@ class Annotator:
 
         return re.sub(r"(?<!save\.)\b(\w+)\[(\d+)\]", replace, text)
 
+    def save_indexes(self) -> dict[tuple[str, int], str]:
+        """What each numbered save slot holds, for the ones somebody confirmed.
+
+        The other half of what :meth:`annotate_indexes` deliberately refuses.
+        That method skips ``save.`` reads because a shipped table of the same
+        name would put its own row's meaning on a slot of the player's file --
+        decision 76, which measured that going wrong 13 times in 14. This one
+        does not consult a table at all: it reads names worked out from what the
+        game *writes* into the slot, which is the only thing that knows.
+
+        Only confirmed names are used. A proposal is evidence waiting for a
+        person, and printing it inside a formula would make it look settled.
+        """
+        if self._save_indexes is None:
+            try:
+                self._save_indexes = confirmed_save_indexes()
+            except FileNotFoundError:
+                self._save_indexes = {}
+        return self._save_indexes
+
+    def annotate_save_indexes(self, text: str) -> str:
+        """Rewrite ``save.OptionsListAccount[369]`` as ``[369 = Emperor kills]``."""
+        known = self.save_indexes()
+        if not known:
+            return text
+
+        def replace(match: re.Match[str]) -> str:
+            container, index = match.group(1), int(match.group(2))
+            name = known.get((container, index))
+            if name is None:
+                return match.group(0)
+            return f"save.{container}[{index} = {name}]"
+
+        return re.sub(r"\bsave\.(\w+)\[(\d+)\]", replace, text)
+
     def annotate(self, text: str) -> str:
         """Rewrite ``Talent(1, 26)`` as ``Talent(1, 26 = Cmon Out Crystals)``."""
         pattern = re.compile(r"\b([A-Za-z_][\w]*)\(([^()]*)\)")
@@ -209,4 +245,4 @@ class Annotator:
         while previous != text:
             previous = text
             text = pattern.sub(replace, text)
-        return self.annotate_indexes(text)
+        return self.annotate_save_indexes(self.annotate_indexes(text))
