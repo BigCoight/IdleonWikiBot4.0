@@ -43,6 +43,18 @@ release that made the move says so in its own entry.
 
 ---
 
+## 4.25.1 — 2026-08-27
+
+- The developer question list is 245 lines, down from 630. The columns question
+  was a heading and a numbered row per table and is now one bullet per table --
+  51 tables on 51 lines, each naming the table and the positions in it that
+  nothing names.
+- Sampled values moved out of the public list and into the internal one, for
+  both the unnamed columns and the ragged indices. The person the public list is
+  written for wrote these tables, so the table and the position are the whole
+  question; the person reading the internal copy is working out what a column
+  is, and needs the values to do it.
+
 ## 4.25.0 — 2026-08-27
 
 - **Eleven more unread tables are read**, taking coverage of the game from **150 of 310 to 161**. The export is 150 repositories, 652 files, 32 problems.
