@@ -2,22 +2,23 @@
 
 | | |
 | --- | --- |
-| **Task** | 22 - The idle animations carry a frame that is not theirs |
+| **Task** | 22 — Three fixes: the idle frame, and two changelogs that hide the change |
 | **Brief** | [`.claude/tasks/22-idle-off-by-one.md`](../tasks/22-idle-off-by-one.md) |
 | **Model** | Sonnet |
-| **Effort** | **S** (S under an hour, M a session, L more than one session) |
-| **Status** | **Ready, and queueable.** The diagnosis is done and measured; this is the fix and the looking. |
+| **Effort** | **L** (S under an hour, M a session, L more than one session) |
+| **Status** | **Ready, queueable. Absorbs Task 23**, plus a third part. Three independent fixes in one spawn — measured, ~24,600 tokens of read-in saved. |
 
-**Why this model.** The change is one line and the brief already carries the
-evidence for it -- 94 monsters a frame too long, 18 reduced to a single static
-frame, and a docstring describing behaviour the code does not have. What is left
-is applying it and *looking at the result*, which is the whole risk: this
-boundary has been moved once before on a measurement that looked convincing, and
-tuning it until two counts agree is how the next off-by-one arrives. A worker
-that opens the GIFs will finish this; one that only runs the comparison may
-reintroduce it.
+**Why this model.** Both parts are small and the brief carries the measurement
+for each. What each needs is the discipline to check the result rather than the
+number: Part A's boundary has already been moved once on evidence that looked
+convincing, and tuning it until two frame counts agree is how the next off-by-one
+arrives -- a worker that opens the GIFs finishes it, one that only runs the
+comparison may reintroduce it. Part B's trap is stated outright: wrap on the way
+to the page, never reformat the stored `_rules.json`, or every archived
+comparison moves across a boundary that cannot be undone.
 
-**Why this effort.** Under an hour, plus the looking.
+
+**Why this effort.** A session for the two together, most of it looking at output rather than writing code.
 
 Everything above is dispatch metadata and is not part of the prompt. Paste the
 block below verbatim.
@@ -28,7 +29,7 @@ block below verbatim.
 You are a worker agent on IdleonWikiBot 4.0 at
 C:\Users\AJZul\Desktop\IdleonWork\IdleonWikiBot4.0
 
-TASK: 22 - The idle animations carry a frame that is not theirs
+TASK: 22 — Three fixes: the idle frame, and two changelogs that hide the change
 BRIEF: .claude/tasks/22-idle-off-by-one.md
 
 1. READ, then the source files your brief names.
@@ -36,8 +37,10 @@ BRIEF: .claude/tasks/22-idle-off-by-one.md
    - .claude/standards/architecture_patterns.md
    - .claude/context/decisions/foundations.md
    - .claude/context/decisions/identification.md
+   - .claude/context/decisions/logic.md
    - .claude/context/state/overview.md
    - .claude/context/state/assets.md
+   - .claude/context/state/logic.md
    - .claude/context/decisions/app.md
    This list is complete for your task -- the decisions and state notes are split
    by subject and these are the parts that govern you. Read more only if

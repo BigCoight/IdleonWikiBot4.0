@@ -1,5 +1,11 @@
 # Task 23 — A whole rule shown as one 1,800-character line is still hiding the change
 
+> **FOLDED INTO TASK 22, 2026-08-27 (decision 94). Do not dispatch.**
+> Unchanged and still needed; it shares a spawn with the sprite off-by-one because
+> two S tasks would pay the same 55,000 characters of context twice — measured at
+> ~15,200 tokens. The live spec is [`22`](./22-idle-off-by-one.md), part B.
+
+
 **Status: ready, small, queueable.** Task 21's whole-rule fallback works and is
 the right answer; this is the half it could not have known about until the output
 was read.
