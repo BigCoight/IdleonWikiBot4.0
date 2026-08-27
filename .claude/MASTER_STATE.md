@@ -55,8 +55,8 @@ lines. This codebase does not need a sweeping restructure. Four specific places 
 | 19 | [Output a human can read](tasks/done/19-readable-output.md) | [dispatch](prompts/done/19-readable-output.md) | **Opus** | L | ✅ **done** — decisions 143–150 | `tools/questions.py`, `diff/`, `models/` |
 | 20 | [Run every command from the app](tasks/done/20-command-gui.md) | [dispatch](prompts/done/20-command-gui.md) | **Opus** | L | ✅ **done** — decisions 151–153, 20 runnable leaves | `app/`, `cli/` |
 | 21 | [One edit per line, and no broken slices](tasks/done/21-changelog-honesty.md) | [dispatch](prompts/done/21-changelog-honesty.md) | **Opus** | M | ✅ **done** | `diff/logic.py` |
-| 22 | [The idle animations carry a frame that is not theirs](tasks/22-idle-off-by-one.md) | [dispatch](prompts/22-idle-off-by-one.md) | Sonnet | S | — **ready, queueable** | `sprites/animate.py` |
-| 23 | [Wrap a whole rule so the change is findable](tasks/23-wrap-whole-rules.md) | [dispatch](prompts/23-wrap-whole-rules.md) | Sonnet | S | — **ready, queueable** | `diff/whole.py`, the changelog renderer |
+| 22 | [Three fixes: the idle frame, and two changelogs that hide the change](tasks/22-idle-off-by-one.md) | [dispatch](prompts/22-idle-off-by-one.md) | Sonnet | L | — **ready, queueable** (absorbs 23) | `sprites/animate.py`, `diff/whole.py`, `diff/data.py`, the changelog renderer |
+| 23 | [Wrap a whole rule so the change is findable](tasks/23-wrap-whole-rules.md) | — | ~~Sonnet~~ | ~~S~~ | ➡️ **folded into 22** (decision 94) | — |
 
 | 13 | [Back-fill the 93 historical bundles](tasks/done/13-historical-backfill.md) | [dispatch](prompts/done/13-historical-backfill.md) | ~~Opus~~ | ~~L~~ | ❌ **cancelled** (decision 71) | `store/`, `archive/`; reads `codefiles/` |
 | 14 | [Archived images are gzip, not PNG](tasks/done/14-blob-decompression.md) | [dispatch](prompts/done/14-blob-decompression.md) | ~~Opus~~ | ~~M~~ | ➡️ **absorbed by 16** (decision 86) | `store/blobs.py`, `store/capture.py`, `extract/pak.py`, `archive/blobs/` |
