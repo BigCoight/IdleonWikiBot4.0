@@ -102,6 +102,11 @@ to = "ConstellationRepo"
 section = "StarQuests"
 evidence = """Same section, all 64 rows, same 15 all-blank rows treated as padding. Singular to match the model `Constellation`, as this project names every other pair. 4.0 derives a constellation's world from its map index rather than from 3.0's hand-written row offsets -- `1 + n - 12`, `- 23`, `- 34`, `- 44`, `- 54` -- which are a table of row positions written as arithmetic, include a branch that can never fire, and skip the letter `F`."""
 
+[renamed.EquipmentSetsRepo]
+to = "EquipmentSetRepo"
+section = "EquipmentSets"
+evidence = """Same section, all 19 sets, same four lists per set and the same five metadata values. Singular to match the model `EquipmentSet`, as this project names every other pair. 4.0 reads the section as the mapping the extractor gives rather than with 3.0's regular expression over its text, and takes the interface order from the `RANDOlist` entry naming all 19 sets, which is named here for the first time."""
+
 # ----------------------------------------------------------------------
 # Dropped: deliberately never ported.
 
