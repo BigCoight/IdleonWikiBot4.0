@@ -366,3 +366,31 @@ in this directory, so they never collide and never need renumbering.
      not taken here: the archive, `generated/` and the installed game are shared
      whatever git does, so two tasks capturing or exporting at once would still
      collide. Worth revisiting only if the queue becomes the bottleneck.
+
+
+136. **Workers never push. The architect pushes, and handles releases.** The
+     maintainer, 2026-08-27. This replaces the half of decision 89 that said
+     *"never push, there is no remote"* -- there is one now,
+     `github.com/BigCoight/IdleonWikiBot4.0`, and eight prompts were carrying a
+     statement that had become false in both halves.
+
+     A single writer to the remote keeps the property the release numbering
+     depends on: `main` is a queue of one (decision 95), and it stays one only if
+     one hand pushes it.
+
+137. **A task that changes the shape of exported data sets `format: true`, and
+     that is measured, not judged.** The maintainer, 2026-08-27, folding it into
+     the dispatch prompt.
+
+     Decision 96 built `format_version` so a comparison across a change of shape
+     could warn rather than report our own models as the game's. Task 19 then
+     found it stuck at **0 on both the 1.20 and 1.20a captures**, although one
+     holds 68 repositories and the other 150 -- so `format_warning()` has never
+     fired on the pair that most needs it. The mechanism was right and nothing
+     was feeding it.
+
+     So step 8 now spells out what counts -- a field added or removed, a key
+     renamed, a type altered -- and how to establish it: export one capture with
+     the old code and the new, and compare the keys present. A worker asked to
+     assess its own blast radius will under-call it; a worker asked to run an
+     export twice cannot.
