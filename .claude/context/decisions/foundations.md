@@ -437,3 +437,25 @@ be measured rather than assumed; not measured here because nothing changed the
 premise -- a worker process re-parsing the bundle once each would still cost
 more than the one parse the session fixture now pays, for a 24 MB bundle
 already parsed in a few seconds.
+
+138. **Commit to your branch as you go, and never touch a file that is not
+     yours.** The maintainer, 2026-08-27, after a task nearly released without
+     its own last increment.
+
+     Task 25 found untracked files in the tree that belonged to Task 26, stashed
+     them with an honest message -- *"not part of task 25"* -- and swept its own
+     uncommitted work in with them. It then merged and released 4.27.0 without
+     `cli/logic.py` (+24/-16), `tests/test_cli.py` (+55/-18), a decision and an
+     unconsumed release fragment. All of it green; all of it stranded in a stash
+     nobody would have looked in.
+
+     The stash was well meant and is still the wrong move. **Foreign files are
+     left exactly where they are** -- not committed, stashed, cleaned or moved --
+     and mentioned in the report. Whoever owns them can see them.
+
+     And the deeper rule: **uncommitted work is the only kind that can be lost.**
+     A branch is free, so a green piece is committed when it is green, not held
+     for step 8. `git stash list` must be empty of your own work before a merge.
+
+     This binds the architect too, who had been holding briefs uncommitted across
+     live workers for exactly the reason that made them vulnerable.

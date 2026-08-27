@@ -19,14 +19,16 @@ the pipeline was the only caller safe from it because ``store/update.py`` and
 So a mismatch is refused rather than reconciled, ``--bundle`` is how an older
 version is deciphered, and which bundle was read is printed either way.
 
-**``--with-proposals`` is opt-in, terminal-only, and never touches an
-artefact.** Default output -- printed or ``--markdown`` -- is unchanged; asking
-for it shows save-slot names nobody has confirmed, each marked ``?`` rather
-than ``=`` (decision 22: a proposal that looked confirmed would be worse than
-the bare number it replaces). It is refused together with ``--markdown``
-because ``_rules.json`` and the pages it writes are exactly what
-``archive capture`` reads verbatim into a capture that can never be
-regenerated -- so the flag can only reach the terminal.
+**``--with-proposals`` is opt-in and marks every name it shows.** Default
+output -- printed or ``--markdown`` -- is unchanged; asking for it shows
+save-slot names nobody has confirmed, each marked ``?`` rather than ``=``
+(decision 22: a proposal that looked confirmed would be worse than the bare
+number it replaces). It can be combined with ``--markdown``, on the
+maintainer's explicit call, 2026-08-27 -- so ``_write_markdown`` prints a
+loud warning whenever it does, because that writes into
+``exported/<version>/logic/``, which ``archive capture`` reads verbatim: a
+version captured before it is regenerated *without* the flag would bake
+marked proposals into an archived capture that can never be regenerated.
 """
 
 from __future__ import annotations
@@ -68,8 +70,10 @@ def add_parser(subcommands: argparse._SubParsersAction[argparse.ArgumentParser])
         help="Also show save-slot names nobody has confirmed, each marked with "
         "a `?` (e.g. `save.OptionsListAccount[369 ?Emperor kills]`) so it cannot "
         "be mistaken for a confirmed name. Off by default: default output is "
-        "unchanged. Refused together with --markdown -- a proposal must never "
-        "reach the pages or _rules.json that get archived.",
+        "unchanged. Combining this with --markdown writes marked proposals into "
+        "the exported pages and _rules.json -- regenerate without this flag "
+        "before `archive capture`, or a proposal is baked into a capture that "
+        "can never be regenerated.",
     )
     # `--markdown` on its own means "the default directory", and `--markdown DIR`
     # means DIR, so the flag's presence cannot be read off its value: both give
@@ -91,12 +95,6 @@ def add_parser(subcommands: argparse._SubParsersAction[argparse.ArgumentParser])
 
 
 def run(args: argparse.Namespace) -> int:
-    if args.with_proposals and hasattr(args, "markdown"):
-        return fail(
-            "--with-proposals cannot be combined with --markdown: a proposal "
-            "must never reach _rules.json or the markdown pages, which "
-            "`archive capture` reads verbatim and cannot regenerate."
-        )
     try:
         # An explicit bundle is how an older version gets deciphered: its rules
         # have to be written out while its bundle is still to hand, because
@@ -163,6 +161,16 @@ def _mismatch(version: str, installed: BundleSource, label: str | None) -> str |
 def _write_markdown(args: argparse.Namespace, decipherer: Decipherer) -> int:
     destination = args.markdown or (EXPORTED_ROOT / args.version / "logic")
     written = write_all(args.version, destination, decipherer)
+    if decipherer.annotator.with_proposals:
+        # `_rules.json` is what `archive capture` reads verbatim, and a capture
+        # cannot be regenerated once taken -- so a marked proposal that ends up
+        # in one is there for good unless this is re-run without the flag first.
+        print(
+            "WARNING: proposed save-slot names (marked `?`) were written into "
+            f"{destination}. Regenerate without --with-proposals before "
+            "`archive capture`, or a proposal is baked into a capture that can "
+            "never be regenerated."
+        )
     print(f"wrote {len(written)} pages to {destination}")
     print(f"  index: {written[0]}")
     flagged = json.loads((destination / RESIDUE_FILE).read_text(encoding="utf-8"))

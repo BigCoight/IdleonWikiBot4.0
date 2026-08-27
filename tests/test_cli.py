@@ -163,28 +163,65 @@ def test_with_proposals_defaults_off_and_parses() -> None:
     assert asked.with_proposals is True
 
 
-class TestWithProposalsRefusesMarkdown:
-    """Task 25 Part A: a proposal must never reach an archived artefact."""
+class TestWithProposalsAndMarkdown:
+    """Task 25 Part A, reversed 2026-08-27: the maintainer chose to allow this
+    combination rather than refuse it, so a proposal can be exported to disk.
+    """
 
-    def test_with_proposals_and_markdown_together_is_refused(
-        self, capsys: pytest.CaptureFixture[str]
+    def test_a_written_proposal_is_marked_and_warned_about(
+        self,
+        tmp_path: Path,
+        monkeypatch: pytest.MonkeyPatch,
+        capsys: pytest.CaptureFixture[str],
     ) -> None:
+        import shutil
+
         from idleonwikibot.cli.logic import run
+        from idleonwikibot.repos.overrides import OVERRIDES_DIR, load
+        from idleonwikibot.repos.overrides import save_indexes as save_indexes_table
 
-        args = argparse.Namespace(with_proposals=True, markdown=None, version="1.19")
-        assert run(args) != 0
-        message = capsys.readouterr().err
-        assert "--with-proposals" in message
-        assert "--markdown" in message
+        fake = tmp_path / "overrides"
+        fake.mkdir()
+        (fake / "save_indexes.toml").write_text(
+            '[[entry]]\n'
+            'container = "OptionsListAccount"\n'
+            "index = 42\n"
+            'name = "Some guess"\n'
+            'verdict = "proposed"\n'
+            'source = "write"\n'
+            'evidence = "test"\n',
+            encoding="utf-8",
+        )
+        for name in ("logic_ids", "placeholders", "section_indexes"):
+            source_file = OVERRIDES_DIR / f"{name}.toml"
+            if source_file.exists():
+                shutil.copy(source_file, fake / f"{name}.toml")
+        monkeypatch.setattr("idleonwikibot.repos.overrides.OVERRIDES_DIR", fake)
+        load.cache_clear()
+        save_indexes_table.cache_clear()
 
-    def test_with_proposals_alone_is_not_refused(self) -> None:
-        # Only the combination with `--markdown` is refused -- proven here by
-        # parsing a real invocation and checking the guard's own condition,
-        # rather than a `--markdown`-shaped namespace only the guard sees.
-        parser = build_parser()
-        args = parser.parse_args(["logic", "--version", "1.19", "--with-proposals"])
-        assert args.with_proposals is True
-        assert not hasattr(args, "markdown")
+        bundle = tmp_path / "N.js"
+        bundle.write_bytes(
+            b'r._customBlock_Demo = function (e) {'
+            b'if ("T" == e) return a.engine.getGameAttribute("OptionsListAccount")[42];'
+            b"};"
+        )
+        destination = tmp_path / "out"
+        args = argparse.Namespace(
+            bundle=bundle, version="1.19", with_proposals=True, markdown=destination
+        )
+
+        try:
+            assert run(args) == 0
+        finally:
+            load.cache_clear()
+            save_indexes_table.cache_clear()
+
+        out = capsys.readouterr().out
+        assert "WARNING" in out
+        assert str(destination) in out
+        page = (destination / "Demo.md").read_text(encoding="utf-8")
+        assert "42 ?Some guess" in page
 
 
 def test_an_unknown_command_is_rejected_rather_than_ignored() -> None:
