@@ -839,6 +839,15 @@ BRIEF: .claude/tasks/<NN>-<slug>.md
 2. ASK BEFORE WRITING CODE.
    - The maintainer guides architecture and expects a question round first.
    - Ask your brief's open questions, plus anything it did not anticipate.
+   - **Show every option; do not describe it.** A question is one real input and
+     what each option would produce from it, side by side. Take the input from
+     the actual corpus, never an invented one -- a made-up example hides exactly
+     the awkward cases the question is about.
+   - **Say which you would choose and why**, then let it be overruled. A bare
+     menu makes the reader do the work twice: infer what each option means, then
+     decide.
+   - A question that cannot be shown that way is usually two questions, or one
+     you have not finished thinking about. Split it or answer it yourself.
    - Never default past a decision that is theirs. Nothing open? Say so, carry on.
 
 3. RECORD THE ANSWERS.
