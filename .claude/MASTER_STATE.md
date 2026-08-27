@@ -57,6 +57,7 @@ lines. This codebase does not need a sweeping restructure. Four specific places 
 | 21 | [One edit per line, and no broken slices](tasks/done/21-changelog-honesty.md) | [dispatch](prompts/done/21-changelog-honesty.md) | **Opus** | M | ✅ **done** | `diff/logic.py` |
 | 22 | [Three fixes: the idle frame, and two changelogs that hide the change](tasks/22-idle-off-by-one.md) | [dispatch](prompts/22-idle-off-by-one.md) | Sonnet | L | — **ready, queueable** (absorbs 23) | `sprites/animate.py`, `diff/whole.py`, `diff/data.py`, the changelog renderer |
 | 23 | [Wrap a whole rule so the change is findable](tasks/23-wrap-whole-rules.md) | — | ~~Sonnet~~ | ~~S~~ | ➡️ **folded into 22** (decision 94) | — |
+| 24 | [Infer the save slots from what the game writes](tasks/24-save-slots-from-writes.md) | [dispatch](prompts/24-save-slots-from-writes.md) | **Opus** | L | — **ready, queueable** | `extract/`, new tool, `docs/`, `overrides/` |
 
 | 13 | [Back-fill the 93 historical bundles](tasks/done/13-historical-backfill.md) | [dispatch](prompts/done/13-historical-backfill.md) | ~~Opus~~ | ~~L~~ | ❌ **cancelled** (decision 71) | `store/`, `archive/`; reads `codefiles/` |
 | 14 | [Archived images are gzip, not PNG](tasks/done/14-blob-decompression.md) | [dispatch](prompts/done/14-blob-decompression.md) | ~~Opus~~ | ~~M~~ | ➡️ **absorbed by 16** (decision 86) | `store/blobs.py`, `store/capture.py`, `extract/pak.py`, `archive/blobs/` |
