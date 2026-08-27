@@ -198,6 +198,8 @@ class TestEveryOptInIsCoherent:
             # A pet is bred from a monster, so `mushG` here is the Green
             # Mushroom and not the item of the same internal name.
             "PetStatRepo": NameSource.MONSTER,
+            # The aggregator over five monster-keyed repositories.
+            "EnemyRepo": NameSource.MONSTER,
         }
         for repo_cls in all_repositories():
             if repo_cls.names_from is None:
