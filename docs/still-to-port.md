@@ -2,7 +2,7 @@
 
 Measured against game **1.19**, comparing with `IdleonWikiBot3.0-master`.
 
-**108 of 160 ported — 68%.** 52 outstanding.
+**111 of 160 ported — 69%.** 49 outstanding.
 
 The source tree holds 165 repositories. 5 are deliberately
 dropped and so are left out of the denominator; every one of the
@@ -25,10 +25,10 @@ python -m idleonwikibot.tools.port_coverage --source C:/Users/AJZul/Desktop/Idle
 
 | Bucket | Count |
 | --- | ---: |
-| [Ported](#ported) | 98 |
+| [Ported](#ported) | 101 |
 | [Renamed](#renamed) | 10 |
 | [Dropped](#dropped) | 5 |
-| [Outstanding](#outstanding) | 52 |
+| [Outstanding](#outstanding) | 49 |
 | **Total** | **165** |
 
 ## Outstanding
@@ -37,11 +37,10 @@ What is left, hardest last.
 
 | Group | Count |
 | --- | ---: |
-| [Depends on other repositories](#depends-on-other-repositories) | 18 |
+| [Depends on other repositories](#depends-on-other-repositories) | 16 |
 | [Indexed into a ragged section](#indexed-into-a-ragged-section) | 24 |
 | [Reads more than one section](#reads-more-than-one-section) | 4 |
 | [Section is not available](#section-is-not-available) | 2 |
-| [Field mapping cannot be trusted](#field-mapping-cannot-be-trusted) | 1 |
 | [Not a parsed section](#not-a-parsed-section) | 3 |
 
 ### Depends on other repositories
@@ -60,8 +59,6 @@ Joins tables the loader must build first. Port the dependencies, then these fall
 | `CompassUpgradeRepo` | misc | `CompassUpg` | depends on 1 repository: RandoListRepo |
 | `EquipmentSetsRepo` | misc | `EquipmentSets` | depends on 1 repository: RandoListRepo |
 | `GemShopRepo` | misc | `MTXinfo` | depends on 1 repository: ItemDetailRepo |
-| `NpcHeadRepo` | npc | `Quests` | depends on 1 repository: RandoListRepo. **Port from the local 3.0 tree, not the fork.** The fork removed `birthWeight`, `starSign` and `mothersMaidenName` from `NpcHead`, and decision 4 keeps them. Measured: of 145 models both trees share, this is the only one where the fork carries fewer fields. The fork also turned it into a `FileRepository` over cached wiki JSON, so its `generateRepo` raises. |
-| `NpcRepo` | npc | `Quests` | depends on 6 repositories: ItemDetailRepo, NpcHeadRepo, NpcNoteRepo, QuestNameRepo, RecipeRepo, TalentNameRepo |
 | `TalentTreeRepo` | talents | `TalentOrder` | depends on 1 repository: ActiveTalentRepo |
 | `BubbleRepo` | world2 | `AlchemyDescription` | depends on 1 repository: ItemDetailRepo |
 | `PetRepo` | world4 | `--` | depends on 3 repositories: PetGeneRepo, PetStatRepo, RandoListRepo |
@@ -119,14 +116,6 @@ The extractor has no such section for this version. Either the game dropped the 
 | --- | --- | --- | --- |
 | `ActiveTalentRepo` | talents | `atkMoveMap` | section atkMoveMap not extracted in 1.19 |
 | `ButtonBonusRepo` | world7 | `ButtonBonuses` | section alias 'ButtonBonuses' is not in the source's CodeReader |
-
-### Field mapping cannot be trusted
-
-A field is computed rather than read straight from a column, so auto-mapping would silently produce wrong data.
-
-| Repository | Area | Section | Reason |
-| --- | --- | --- | --- |
-| `QuestNameRepo` | npc | `SceneNPCquestInfo` | a field is computed, not read from a column |
 
 ### Not a parsed section
 
@@ -216,6 +205,9 @@ Already in 4.0 under the same name.
 | `TesseractUpgradeRepo` | misc | `ArcaneUpg` |
 | `TomeRepo` | misc | `Tome` |
 | `UpgradeVaultRepo` | misc | `UpgradeVault` |
+| `NpcHeadRepo` | npc | `Quests` |
+| `NpcRepo` | npc | `Quests` |
+| `QuestNameRepo` | npc | `SceneNPCquestInfo` |
 | `WeeklyActionRepo` | weeklyboss | `WeeklyACTION` |
 | `WeeklyBossRepo` | weeklyboss | `WeeklyBOSS` |
 | `WeeklyShopRepo` | weeklyboss | `WeeklySHOP` |
