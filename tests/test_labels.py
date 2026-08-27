@@ -1,0 +1,104 @@
+"""Tests for what a capture may be called.
+
+The maintainer's scheme, 2026-08-28: a release is `<major>.<minor>`, the first
+build of it carries no letter, and every build after takes the next -- `a`, `b`,
+`c`. All seven labels the table already held fit it, so this writes down what
+was being done rather than changing it.
+"""
+
+from __future__ import annotations
+
+import pytest
+
+from idleonwikibot.store.labels import (
+    InvalidLabel,
+    check,
+    next_label,
+    parse,
+    suffixes,
+)
+
+
+class TestTheShape:
+    @pytest.mark.parametrize("label", ["1.20", "1.20a", "1.20z", "2.35", "10.4c"])
+    def test_a_release_or_a_lettered_build_is_a_label(self, label: str) -> None:
+        assert check(label) == label
+
+    @pytest.mark.parametrize(
+        "label",
+        [
+            "1.20A",  # a capital reads as a different build than the one meant
+            "1.20a1",  # a letter and a number is two schemes at once
+            "1.20ab",  # two letters is not this scheme
+            "1.21-hotfix",  # the shape this replaced
+            "1",  # no minor
+            "",
+        ],
+    )
+    def test_anything_else_is_refused(self, label: str) -> None:
+        with pytest.raises(InvalidLabel):
+            check(label)
+
+    def test_a_refusal_is_never_a_correction(self) -> None:
+        # `1.20A` is not silently lower-cased. A label is a person's word for a
+        # build, and fixing it quietly decides something they may not have meant.
+        with pytest.raises(InvalidLabel, match="not a capture label"):
+            check("1.20A")
+
+    def test_everything_before_the_trailing_letter_is_the_release(self) -> None:
+        # `1.201a` is release 1.201's second build, not release 1.20's. The
+        # scheme reads it one way, which is the point of having a scheme.
+        assert parse("1.201a") == ("1.201", "a")
+
+    def test_a_label_splits_into_its_release_and_its_letter(self) -> None:
+        assert parse("1.20a") == ("1.20", "a")
+        assert parse("1.20") == ("1.20", "")
+        assert parse("nonsense") is None
+
+
+class TestWhatComesNext:
+    def test_the_first_build_of_a_release_has_no_letter(self) -> None:
+        assert next_label([], "1.21") == "1.21"
+
+    def test_the_second_takes_a(self) -> None:
+        assert next_label(["1.21"], "1.21") == "1.21a"
+
+    def test_the_third_takes_b(self) -> None:
+        assert next_label(["1.21", "1.21a"], "1.21") == "1.21b"
+
+    def test_other_releases_do_not_count(self) -> None:
+        assert next_label(["1.20", "1.20a", "1.20b"], "1.21") == "1.21"
+
+    def test_a_gap_is_not_filled(self) -> None:
+        # A missing letter is a capture that was lost or forgotten -- the archive
+        # lost six of seven on 2026-08-28. Reusing its letter would give one name
+        # to two builds.
+        assert next_label(["1.21", "1.21b"], "1.21") == "1.21c"
+
+    def test_the_release_must_be_a_release(self) -> None:
+        with pytest.raises(InvalidLabel, match="not a release"):
+            next_label([], "1.21a")
+
+    def test_running_out_of_letters_is_a_decision_not_a_wrap(self) -> None:
+        every = ["1.21"] + [f"1.21{chr(ord('a') + n)}" for n in range(26)]
+        with pytest.raises(InvalidLabel, match="nobody has taken"):
+            next_label(every, "1.21")
+
+    def test_the_suffixes_of_one_release_are_reported_in_order(self) -> None:
+        assert suffixes(["1.20a", "1.20", "1.19", "1.20b"], "1.20") == ["", "a", "b"]
+
+
+class TestTheTableEnforcesIt:
+    def test_every_label_already_recorded_fits(self) -> None:
+        # The scheme was written down after the fact, so this is the check that
+        # it describes the archive rather than changing it.
+        from idleonwikibot.store.versions import VersionTable
+
+        for row in VersionTable().rows():
+            assert check(row.label) == row.label
+
+    def test_the_release_and_its_hotfix_are_what_the_table_holds(self) -> None:
+        from idleonwikibot.store.versions import VersionTable
+
+        labels = [row.label for row in VersionTable().rows()]
+        assert suffixes(labels, "1.20") == ["", "a"]

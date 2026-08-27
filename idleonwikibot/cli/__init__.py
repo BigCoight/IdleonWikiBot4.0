@@ -55,6 +55,7 @@ from idleonwikibot.cli import (
     game,
     images,
     logic,
+    recover,
     release,
     sections,
     sprites,
@@ -79,6 +80,7 @@ COMMAND_MODULES = (
     changelog,
     images,
     sprites,
+    recover,
     release,
 )
 

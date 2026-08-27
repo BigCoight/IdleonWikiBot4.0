@@ -850,3 +850,72 @@ in this directory, so they never collide and never need renumbering.
      `test_every_registered_repository_builds` now parametrizes over the
      archive's one capture instead of two hard-coded labels, and will grow
      back to two the day a second capture is archived.
+
+## Task 32's decisions, awaiting numbers
+
+Task 32, 2026-08-28. Decision 85 said a lost bundle cannot be re-fetched. This
+is the task that tested it, after the archive was destroyed and left holding one
+capture.
+
+**The depot cache was not empty, and the brief said it was.** The brief reported
+"the local depot cache is empty, so nothing is recoverable without asking
+Steam". Measured: the *library's* `steamapps/depotcache` is empty, and **Steam's
+own cache, beside the client, held 667 manifests -- two of them for depot
+1476971.** One is the installed build; the other,
+`1658369253347520411`, is a build this machine no longer has, and its manifest
+id is what a download is asked for by.
+
+| | gid | created | size | chunks |
+| --- | --- | --- | ---: | ---: |
+| older | `1658369253347520411` | 2026-08-25 17:10 UTC | 321,593,008 | 462 |
+| installed | `7476548045608738099` | 2026-08-25 23:28 UTC | 321,593,379 | 463 |
+
+Six hours and nineteen minutes apart, 371 bytes and one chunk different: two
+builds, certainly. **Which build the older one is cannot be read from the
+manifest** -- it carries no version -- so it is reported as a manifest id and
+nothing more. The hash decides, after a download.
+
+**`store/recover.py` finds manifest ids; it never fetches one.** The fetch is
+`download_depot` in the Steam client's own console, against the session already
+logged in there: nothing installed, no credential typed anywhere new. A
+third-party downloader was offered and dropped for that reason. So the command
+is stated and never run, which is decision 153's shape applied where the risk is
+somebody's Steam account rather than the archive.
+
+**Five integers are read out of the manifest positionally, and a message shaped
+differently is skipped rather than guessed at.** The alternative is a generated
+protobuf dependency for a depot id, a gid, a timestamp, a size and a chunk
+count.
+
+**A build states its own version, and a capture checks it.** `RANDOlist` carries
+the release banner and the banner names the version -- `Summer_Event_v1.19`,
+`Royal_Guardian_v1.20`. Nobody had looked. It is the third name a build has,
+after the hash that identifies it and the Steam build id that finds it in the
+store, and the only one that can contradict a label somebody typed -- which is
+what a recovered build needs, having nothing but a filename otherwise.
+
+Found by the shape `_v<major>.<minor>`, **never by index**: it sits at row 61 of
+115 today and moves whenever the developer adds a row. Verified on the installed
+build, where exactly one row matches. It gives the release and not the hotfix,
+so `1.20a`'s bundle states `v1.20` and correctly.
+
+`capture()` refuses a label the build contradicts, because the archive is
+committed and has no second copy. A build whose data names no version is
+captured and reported: an absence is not a disagreement.
+
+**`PatchNotesInfo` is not the source.** Twenty rows ending at V1.00, a
+historical list not updated per patch. It is the obvious place to look and it is
+the wrong one.
+
+**A capture's label is `<release>`, then `a`, `b`, `c`.** The maintainer,
+2026-08-28: the first build of a release carries no letter and every one after
+takes the next. All seven labels the table held already fit, and `1.20` already
+had exactly `['', 'a']`, so this writes down what was being done.
+
+The **shape** is enforced wherever a label is recorded -- `1.20A`, `1.20a1` and
+`1.21-hotfix` are refused, and refused rather than corrected, because a label is
+a person's word for a build and lower-casing it quietly decides something they
+may not have meant. The **sequence** is offered by `next_label` and *not*
+enforced: the archive lost six of seven captures, so `1.20a` is held while
+`1.20` is not, and requiring the un-lettered build to exist first would refuse a
+correct label on the grounds that the first build was destroyed.

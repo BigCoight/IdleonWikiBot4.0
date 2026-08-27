@@ -198,11 +198,17 @@ def test_a_label_cannot_name_two_bundles(tmp_path: Path) -> None:
 def test_a_recapture_does_not_undo_a_hand_corrected_label(tmp_path: Path) -> None:
     # The label is the one part of a capture a human curates. A second capture of
     # the same bundle must not quietly rename it back.
+    #
+    # The correction is `1.21a` rather than the `1.21-hotfix` this used: the
+    # labelling scheme the maintainer set on 2026-08-28 gives the first build of
+    # a release no letter and every one after it a single letter, and
+    # `VersionTable` now refuses anything else. The label here is incidental to
+    # what the test asserts, so it moved to a valid one.
     table = VersionTable(tmp_path / "versions.toml")
     table.record(VersionLabel("aa" * 32, "1.21"))
-    table.relabel("1.21", "1.21-hotfix")
+    table.relabel("1.21", "1.21a")
     assert table.record(VersionLabel("aa" * 32, "1.21")) is False
-    assert table.label_of("aa" * 32) == "1.21-hotfix"
+    assert table.label_of("aa" * 32) == "1.21a"
 
 
 def test_the_tables_comments_survive_a_relabel(tmp_path: Path) -> None:
