@@ -142,10 +142,14 @@ class SaveContainer:
         return sum(1 for slot in self.slots if slot < self.shipped_rows)
 
 
-def save_containers(rules: dict[str, RuleRecord], version: str) -> dict[str, SaveContainer]:
+def save_containers(
+    rules: dict[str, RuleRecord], version: str
+) -> dict[str, SaveContainer]:
     """Every `save.<container>[<literal>]` read, grouped by container."""
     shipped_dir = SECTIONS / version
-    shipped_names = {p.stem for p in shipped_dir.glob("*.json") if not p.stem.startswith("_")}
+    shipped_names = {
+        p.stem for p in shipped_dir.glob("*.json") if not p.stem.startswith("_")
+    }
 
     found: dict[str, SaveContainer] = {}
     for record in rules.values():
@@ -157,7 +161,9 @@ def save_containers(rules: dict[str, RuleRecord], version: str) -> dict[str, Sav
     for container in found.values():
         if container.name in shipped_names:
             container.shipped = True
-            rows = json.loads((shipped_dir / f"{container.name}.json").read_text(encoding="utf-8"))
+            rows = json.loads(
+                (shipped_dir / f"{container.name}.json").read_text(encoding="utf-8")
+            )
             container.shipped_rows = len(rows) if isinstance(rows, (list, dict)) else None
     return found
 
@@ -226,7 +232,14 @@ def unknown_indexes(path: Path) -> list[tuple[str, int, str, int]]:
     for line in path.read_text(encoding="utf-8").splitlines():
         match = UNKNOWN_ROW.match(line)
         if match:
-            rows.append((match.group(1), int(match.group(2)), match.group(3).strip(), int(match.group(4))))
+            rows.append(
+                (
+                    match.group(1),
+                    int(match.group(2)),
+                    match.group(3).strip(),
+                    int(match.group(4)),
+                )
+            )
     return rows
 
 
@@ -237,7 +250,10 @@ def ragged_indexes(version: str) -> list[RaggedIndex]:
     `docs/unknown-indexes.md` to be freshly regenerated -- that file needs the
     3.0 fork and the bundle to rebuild, neither of which this generator has.
     """
-    known = {(str(e["section"]), int(e["index"])): str(e["name"]) for e in load("section_indexes").get("entry", [])}
+    known = {
+        (str(e["section"]), int(e["index"])): str(e["name"])
+        for e in load("section_indexes").get("entry", [])
+    }
     sections_dir = SECTIONS / version
 
     by_section: dict[str, list[tuple[int, str]]] = defaultdict(list)
@@ -392,12 +408,16 @@ def _unnamed_row_question(rows: list[UnnamedRow]) -> list[str]:
     ]
     for namespace in sorted(by_namespace):
         group = by_namespace[namespace]
-        lines.append(f"### Used as {'an item' if namespace == 'item' else 'a monster'} -- {len(group)} id(s)")
+        lines.append(
+            f"### Used as {'an item' if namespace == 'item' else 'a monster'} -- {len(group)} id(s)"
+        )
         lines.append("")
         for row in group:
             where = ", ".join(f"`{name}`" for name in sorted(row.sections))
             lines.append(
-                f"- `{row.identifier}` -- in {where}" if where else f"- `{row.identifier}`"
+                f"- `{row.identifier}` -- in {where}"
+                if where
+                else f"- `{row.identifier}`"
             )
         lines.append("")
     return lines
@@ -421,9 +441,7 @@ def render_public(
         ValueError: If the finished text uses this project's own vocabulary.
     """
     verdicts = save_verdicts()
-    open_containers = {
-        name: c for name, c in containers.items() if name not in verdicts
-    }
+    open_containers = {name: c for name, c in containers.items() if name not in verdicts}
     lines = [
         *_public_preamble(version),
         *_save_slot_question(open_containers),
@@ -521,14 +539,17 @@ def _ragged_bullet(entry: RaggedIndex) -> str:
 
     The neighbour is offered as a question rather than a claim: a matching width
     is a hint that two entries are the same kind of table, and nothing more.
+
+    The entry's own values are not shown. They are how this project worked out
+    that the entry is unnamed, and the person reading this wrote the table -- the
+    address and the width are the whole question. The values are in the internal
+    copy, for the reader who is trying to work out what the entry is.
     """
     if entry.row is None:
         return (
-            f"- `{entry.section}[{entry.index}]` -- no such row "
-            f"({entry.hits} references)"
+            f"- `{entry.section}[{entry.index}]` -- no such row ({entry.hits} references)"
         )
-    preview = _row_preview(entry.row)
-    bullet = f"- `{entry.section}[{entry.index}]` w{entry.width} -- `{preview}`"
+    bullet = f"- `{entry.section}[{entry.index}]` w{entry.width}"
     match = entry.matching_neighbour
     if match is not None:
         n_index, n_name, n_width = match
@@ -538,14 +559,20 @@ def _ragged_bullet(entry: RaggedIndex) -> str:
         )
     return bullet
 
+
 def _unnamed_column_question(columns: list[SectionColumns]) -> list[str]:
     """Question 3: columns that are read but that nothing names.
 
-    Grouped by section and, within a section, in column order, so the developer
-    reads one of their own tables at a time rather than a flat list ordered by
-    something of ours. The first row is printed with its positions written out
-    because counting commas in a thirteen-value row is exactly the kind of
-    small friction that turns an answerable question into an unanswered one.
+    One line per table, listing the positions that need a name. It used to print
+    each table's first row numbered out and a few sampled values per column,
+    which ran to hundreds of lines; the person reading this wrote the tables, so
+    naming one and pointing at a position is the whole question. The samples are
+    still gathered and still go in the internal copy, where they are read by
+    somebody who does *not* already know what the column is.
+
+    Grouped by table, and within a table in column order, so the developer reads
+    one of their own tables at a time rather than a flat list ordered by
+    something of ours.
     """
     fields = sum(len(one.sites) for section in columns for one in section.columns)
     total = sum(len(section.columns) for section in columns)
@@ -556,8 +583,7 @@ def _unnamed_column_question(columns: list[SectionColumns]) -> list[str]:
         f"**{total}** columns across **{len(columns)}** tables are read without "
         f"anything naming them, so whatever reads them has to call them by their "
         f"position. Every other column of these tables is understood; these are "
-        f"the leftovers. Sampled values are the first few rows, exactly as the "
-        f"table holds them.",
+        f"the leftovers. Positions count from 0.",
         "",
     ]
     if fields != total:
@@ -568,8 +594,18 @@ def _unnamed_column_question(columns: list[SectionColumns]) -> list[str]:
             "",
         ]
     for section in columns:
-        lines.extend(_section_block(section))
+        lines.append(f"- {section.table.rstrip(chr(44))} -- {_positions(section)}")
+    lines.append("")
     return lines
+
+
+def _positions(section: SectionColumns) -> str:
+    """The positions of one table that need naming, as one phrase."""
+    labels = {column.label for column in section.columns}
+    word = labels.pop() if len(labels) == 1 else "column"
+    numbers = ", ".join(str(column.column) for column in section.columns)
+    plural = "s" if len(section.columns) != 1 else ""
+    return f"{word}{plural} {numbers}"
 
 
 def _section_block(section: SectionColumns) -> list[str]:
@@ -643,12 +679,16 @@ def render_internal(
     for name, container in sorted(unshipped.items(), key=lambda kv: -kv[1].sites):
         repos = by_section.get(name)
         note = f" -- read by {', '.join(sorted(repos))}" if repos else ""
-        lines.append(f"- `{name}`: {container.sites} sites, {len(container.slots)} slots{note}")
+        lines.append(
+            f"- `{name}`: {container.sites} sites, {len(container.slots)} slots{note}"
+        )
     lines += ["", "## Ragged indices still open", ""]
     for entry in sorted(ragged, key=lambda e: (e.section, e.index)):
         repos = list(by_section.get(entry.section, []))
         note = f" -- unblocks {', '.join(sorted(repos))}" if repos else ""
         lines.append(f"- `{entry.section}[{entry.index}]`{note}")
+        if entry.row is not None:
+            lines.append(f"  - w{entry.width}: `{_row_preview(entry.row)}`")
     lines.extend(_internal_columns(columns))
     return "\n".join(lines)
 
@@ -673,12 +713,20 @@ def _internal_columns(columns: list[SectionColumns]) -> list[str]:
         f"column, because a column two models both read is one question and not "
         f"two.",
         "",
+        "The sampled values live here rather than in the public document. The "
+        "person that one is written for wrote the tables, so naming a table and "
+        "pointing at a position is the whole question; the person reading this "
+        "one is trying to work out what the column is, and needs to see it.",
+        "",
     ]
     for one in columns:
         lines += [f"### `{one.section}`", ""]
         for column in one.columns:
             who = ", ".join(f"{site.qualified} ({site.repo})" for site in column.sites)
+            sample = ", ".join(f"`{value}`" for value in column.sample)
             lines.append(f"- {column.address} -- {who}")
+            if sample:
+                lines.append(f"  - {sample}")
         lines.append("")
     nested = nested_placeholders()
     if nested:
@@ -718,7 +766,9 @@ def main() -> None:
     (ROOT / "docs/questions-internal.md").write_text(internal, encoding="utf-8")
 
     verdicts = save_verdicts()
-    unshipped = sum(1 for c in containers.values() if not c.shipped and c.name not in verdicts)
+    unshipped = sum(
+        1 for c in containers.values() if not c.shipped and c.name not in verdicts
+    )
     print(f"ids with no shipped display name      : {len(rows)}")
     print(f"save containers with a numbered slot : {len(containers)}")
     print(f"  not a shipped section, still open   : {unshipped}")
