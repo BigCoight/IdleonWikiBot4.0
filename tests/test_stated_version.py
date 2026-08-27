@@ -21,7 +21,24 @@ from idleonwikibot.store.stated_version import (
     stated_version,
     stated_versions,
 )
-from tests.test_archive import extract, take
+
+
+def extracted(sections_root: Path, version: str) -> Path:
+    """The smallest `_manifest.json` a capture will accept.
+
+    Written here rather than imported from `test_archive`: importing one test
+    module from another makes mypy see the same file under two module names,
+    and a four-line fixture is cheaper than a package layout.
+    """
+    directory = sections_root / version
+    directory.mkdir(parents=True, exist_ok=True)
+    (directory / "_manifest.json").write_text(
+        json.dumps(
+            {"version": version, "source": f"{version}.js", "sha256": "aa" * 32}
+        ),
+        encoding="utf-8",
+    )
+    return directory
 
 
 class TestReadingIt:
@@ -91,7 +108,7 @@ class TestAtCaptureTime:
     ) -> None:
         # The archive is committed and has no second copy, so a bundle filed
         # under the wrong label outlives every comparison made against it.
-        extract(tmp_path / "sections", "1.19")
+        extracted(tmp_path / "sections", "1.19")
         self.randolist(tmp_path / "sections", "1.19", [["Royal_Guardian_v1.20"]])
         with pytest.raises(CaptureError, match="states about itself"):
             capture(
@@ -103,14 +120,14 @@ class TestAtCaptureTime:
             )
 
     def test_nothing_is_written_when_the_label_is_refused(self, tmp_path: Path) -> None:
-        extract(tmp_path / "sections", "1.19")
+        extracted(tmp_path / "sections", "1.19")
         self.randolist(tmp_path / "sections", "1.19", [["Royal_Guardian_v1.20"]])
         with pytest.raises(CaptureError):
             check_stated_version("1.19", tmp_path / "sections", "1.19")
         assert not (tmp_path / "archive").exists()
 
     def test_a_hotfix_label_is_allowed_through(self, tmp_path: Path) -> None:
-        extract(tmp_path / "sections", "1.20a")
+        extracted(tmp_path / "sections", "1.20a")
         self.randolist(tmp_path / "sections", "1.20a", [["Royal_Guardian_v1.20"]])
         assert check_stated_version("1.20a", tmp_path / "sections", "1.20a") == "1.20"
 
@@ -119,15 +136,22 @@ class TestAtCaptureTime:
     ) -> None:
         # An absence is not a disagreement. A version whose data names none is
         # identified one way fewer, and the capture says so rather than refusing.
-        extract(tmp_path / "sections", "1.18")
+        extracted(tmp_path / "sections", "1.18")
         self.randolist(tmp_path / "sections", "1.18", [["nothing here"]])
-        archive = take(tmp_path, "1.18")
-        assert archive.entries()[-1].label == "1.18"
+        result = capture(
+            Archive(tmp_path / "archive"),
+            label="1.18",
+            version="1.18",
+            sections_root=tmp_path / "sections",
+            exported_root=tmp_path / "exported",
+        )
+        assert result.stated is None
+        assert "states         : nothing" in result.render()
 
     def test_a_version_with_no_randolist_at_all_is_captured(
         self, tmp_path: Path
     ) -> None:
         # The three codefile builds have no such section; refusing them would
         # make this check a gate on data it was never about.
-        extract(tmp_path / "sections", "2.28")
+        extracted(tmp_path / "sections", "2.28")
         assert check_stated_version("2.28", tmp_path / "sections", "2.28") is None
