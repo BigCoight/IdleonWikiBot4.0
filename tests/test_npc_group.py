@@ -52,7 +52,9 @@ class TestQuestNames:
         # 3.0 read `diff[0]` -- the first *character* -- so the three quests at
         # difficulty 10 were published as difficulty 1.
         version = build(
-            SceneNPCquestInfo=[["Royal_Bidding", "Royal_Worm", "10", "32"]]
+            SceneNPCquestInfo=[["Royal_Bidding", "Royal_Worm", "10", "32"]],
+            SceneNPCquestOrder=["Royal_Worm3"],
+            QuestsToRECLAIM=[],
         )
         assert QuestNameRepo.load(version).require("Royal Worm32").difficulty == 10
 
@@ -60,11 +62,19 @@ class TestQuestNames:
         self, build: BuildVersion
     ) -> None:
         # One row of the section reads `4f` where every other reads a number.
-        version = build(SceneNPCquestInfo=[["Rhyming", "Loominadi", "4f", "3"]])
+        version = build(
+            SceneNPCquestInfo=[["Rhyming", "Loominadi", "4f", "3"]],
+            SceneNPCquestOrder=["Loominadi2"],
+            QuestsToRECLAIM=[],
+        )
         assert QuestNameRepo.load(version).require("Loominadi3").difficulty == 4
 
     def test_the_games_padding_row_is_left_out(self, build: BuildVersion) -> None:
-        version = build(SceneNPCquestInfo=[["f", "f", "f", "f"]])
+        version = build(
+            SceneNPCquestInfo=[["f", "f", "f", "f"]],
+            SceneNPCquestOrder=["Blank"],
+            QuestsToRECLAIM=[],
+        )
         assert not QuestNameRepo.load(version).as_list
 
 
@@ -114,6 +124,8 @@ class TestNpcs:
             },
             scripts__DialogueDefinitions2={},
             SceneNPCquestInfo=[],
+            SceneNPCquestOrder=[],
+            QuestsToRECLAIM=[],
             RANDOlist=[],
         )
         npc = NpcRepo.load(version).require("Woodsman")
@@ -130,6 +142,8 @@ class TestNpcs:
             },
             scripts__DialogueDefinitions2={},
             SceneNPCquestInfo=[],
+            SceneNPCquestOrder=[],
+            QuestsToRECLAIM=[],
             RANDOlist=[],
         )
         npc = NpcRepo.load(version).require("Sprout")
@@ -145,6 +159,8 @@ class TestNpcs:
             scripts__DialogueDefinitions={"Scripticus": [line("addLine_None")]},
             scripts__DialogueDefinitions2={},
             SceneNPCquestInfo=[["Git_Gud", "Scripticus", "1", "0"]],
+            SceneNPCquestOrder=["Scripticus1"],
+            QuestsToRECLAIM=[],
             RANDOlist=[],
         )
         npc = NpcRepo.load(version).require("Scripticus")
@@ -171,6 +187,8 @@ class TestNpcs:
             },
             scripts__DialogueDefinitions2={},
             SceneNPCquestInfo=[],
+            SceneNPCquestOrder=[],
+            QuestsToRECLAIM=[],
             RANDOlist=[],
         )
         npc = NpcRepo.load(version).require("Sprout")
@@ -200,3 +218,22 @@ class TestNpcHeads:
         heads = NpcHeadRepo.load(version)
         assert not heads.require("Woodsman").rolled
         assert heads.require("Woodsman").star_sign == "Leo"
+
+
+def test_the_quest_order_names_the_same_quests_the_dialogue_does() -> None:
+    # `SceneNPCquestOrder` is 349 long, the same as the quest-info table, and its
+    # nth entry is the internal name of the quest the nth row describes. That is
+    # the string `NpcRepo` already carries, so the join is exact rather than
+    # positional -- and it is exact in both directions on 1.20a.
+    #
+    # The two extras are the two dialogue lines that carry a quest title without
+    # being quests: Scripticus's `Git Gud` and Desert Davey's task-board
+    # introduction. A title does not make a line a quest.
+    from idleonwikibot.repos.version import Version
+
+    built = Version("1.20a")
+    titled = {q.internal_name for q in QuestNameRepo.load(built).as_list}
+    asked = {q.internal_name for n in NpcRepo.load(built).as_list for q in n.quests}
+
+    assert asked <= titled, sorted(asked - titled)
+    assert titled - asked == {"Scripticus1", "Desert_Davey1"}

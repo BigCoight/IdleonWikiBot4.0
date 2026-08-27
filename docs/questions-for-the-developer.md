@@ -111,9 +111,16 @@ the number of values in that entry.
 
 ## 3. What do these columns hold?
 
-**169** columns across **47** tables are read without anything naming them, so whatever reads them has to call them by their position. Every other column of these tables is understood; these are the leftovers. Sampled values are the first few rows, exactly as the table holds them.
+**182** columns across **51** tables are read without anything naming them, so whatever reads them has to call them by their position. Every other column of these tables is understood; these are the leftovers. Sampled values are the first few rows, exactly as the table holds them.
 
-(175 readers, 169 distinct columns -- some of these tables are read in more than one place, and the same column is not a different question for each.)
+(188 readers, 182 distinct columns -- some of these tables are read in more than one place, and the same column is not a different question for each.)
+
+### `AccountWideQuests`
+
+The table could not be read to sample it.
+
+- column 1
+- column 2
 
 ### `AlchemyDescription` -- 244 rows
 
@@ -308,6 +315,14 @@ First row: 0=`Quest90`  1=`2_HOUR_LANTERN`  2=`Gives_you_a_Lantern_usable_itemâ€
 
 - column 4 -- `0`, `1`, `2`, `3`, `4`, `5`
 
+### `MainQuests`
+
+The table could not be read to sample it.
+
+- column 0
+- column 1
+- column 2
+
 ### `MarketExoticInfo` -- 80 rows, 6 values each
 
 First row: 0=`SPROUTLUCK_I`  1=`}x_crop_evolution_chance`  2=`3`  3=`500`  4=`1`  5=`2`
@@ -384,6 +399,15 @@ First row: 0=`Name`  1=`1`  2=`1`  3=`0`  4=`0`  5=`desc`
 - column 4 -- `0`, `0`, `0`, `0`, `0`, `0`
 - column 5 -- `desc`, `desc`, `desc`, `desc`, `desc`, `desc`
 
+### `RoyalResources` -- 80 rows, 4 values each
+
+First row: 0=`93`  1=`361`  2=`1000000`  3=`5`
+
+- column 0 -- `93`, `197`, `327`, `343`, `467`, `395`
+- column 1 -- `361`, `151`, `115`, `281`, `403`, `198`
+- column 2 -- `1000000`, `15000`, `1500`, `50000`, `50000`, `30000`
+- column 3 -- `5`, `3`, `3`, `3`, `5`, `0`
+
 ### `SigilDesc` -- 24 rows, 13 values each
 
 First row: 0=`BIG_MUSCLE`  1=`2`  2=`100`  3=`10`  4=`20`  5=`filler`  6=`Boosts_base_STR_by_+{`  7=`50000`  8=`40`  9=`250000`  10=`100`  11=`10000000`  12=`200`
@@ -427,6 +451,15 @@ First row: 0=`0`  1=`908`  2=`21`  3=`30`  4=`99`  5=`4`  6=`3`  7=`Reach_Lv_30_
 - column 1 -- `908`, `827`, `575`, `387`, `296`, `653`
 - column 4 -- `99`, `99`, `99`, `99`, `99`, `30`
 - column 5 -- `4`, `1`, `4`, `3`, `3`, `1`
+
+### `SteamAchieves` -- 61 rows, 4 values each
+
+First row: 0=`1`  1=`10`  2=`0`  3=`0`
+
+- column 0 -- `1`, `1`, `1`, `20`, `40`, `60`
+- column 1 -- `10`, `18`, `25`, `8`, `12`, `16`
+- column 2 -- `0`, `0`, `0`, `0`, `0`, `0`
+- column 3 -- `0`, `0`, `0`, `0`, `0`, `0`
 
 ### `SushiUPG` -- 45 rows, 6 values each
 
