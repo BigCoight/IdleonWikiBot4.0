@@ -2,7 +2,7 @@
 
 Measured against game **1.19**, comparing with `IdleonWikiBot3.0-master`.
 
-**129 of 159 ported — 81%.** 30 outstanding.
+**130 of 159 ported — 82%.** 29 outstanding.
 
 The source tree holds 165 repositories. 6 are deliberately
 dropped and so are left out of the denominator; every one of the
@@ -25,10 +25,10 @@ python -m idleonwikibot.tools.port_coverage --source C:/Users/AJZul/Desktop/Idle
 
 | Bucket | Count |
 | --- | ---: |
-| [Ported](#ported) | 118 |
+| [Ported](#ported) | 119 |
 | [Renamed](#renamed) | 11 |
 | [Dropped](#dropped) | 6 |
-| [Outstanding](#outstanding) | 30 |
+| [Outstanding](#outstanding) | 29 |
 | **Total** | **165** |
 
 ## Outstanding
@@ -37,7 +37,7 @@ What is left, hardest last.
 
 | Group | Count |
 | --- | ---: |
-| [Depends on other repositories](#depends-on-other-repositories) | 3 |
+| [Depends on other repositories](#depends-on-other-repositories) | 2 |
 | [Indexed into a ragged section](#indexed-into-a-ragged-section) | 23 |
 | [Reads more than one section](#reads-more-than-one-section) | 1 |
 | [Section is not available](#section-is-not-available) | 1 |
@@ -49,7 +49,6 @@ Joins tables the loader must build first. Port the dependencies, then these fall
 
 | Repository | Area | Section | Reason |
 | --- | --- | --- | --- |
-| `TalentTreeRepo` | talents | `TalentOrder` | depends on 1 repository: ActiveTalentRepo |
 | `NinjaItemRepo` | world6 | `NjEQ` | depends on 1 repository: SummonEnemyBonusRepo |
 | `SummonEnemyRepo` | world6 | `SummonEnemies` | depends on 1 repository: SummonEnemyBonusRepo |
 
@@ -201,6 +200,7 @@ Already in 4.0 under the same name.
 | `NpcRepo` | npc | `Quests` |
 | `QuestNameRepo` | npc | `SceneNPCquestInfo` |
 | `ActiveTalentRepo` | talents | `atkMoveMap` |
+| `TalentTreeRepo` | talents | `TalentOrder` |
 | `WeeklyActionRepo` | weeklyboss | `WeeklyACTION` |
 | `WeeklyBossRepo` | weeklyboss | `WeeklyBOSS` |
 | `WeeklyShopRepo` | weeklyboss | `WeeklySHOP` |

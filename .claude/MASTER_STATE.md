@@ -48,7 +48,7 @@ lines. This codebase does not need a sweeping restructure. Four specific places 
 | 06 | [Simplify the logic output](tasks/done/06-logic-simplification.md) | [dispatch](prompts/done/06-logic-simplification.md) | **Opus** | L | ✅ **done** | `logic/rewrite.py`, `logic/simplify.py` (new), `logic/residue.py` (new), `logic/diff.py`, `logic/report.py`, `logic/markdown.py`, `cli.py` |
 | 07 | [The local app](tasks/done/07-local-app.md) | [dispatch](prompts/done/07-local-app.md) | Sonnet | L | ✅ **done** | `app/` (new), `templates/app/` (new), `cli.py`, `store/archive.py`, `diff/assets.py`, `logic/rules.py`, `logic/markdown.py`, `diff/logic.py`, `store/report.py`, `pyproject.toml` |
 | 08 | [Split `cli.py`, collapse the root, clean the codebase](tasks/done/08-codebase-cleanup.md) | [dispatch](prompts/done/08-codebase-cleanup.md) | **Opus** | L | ✅ **done** 2026-08-26 (absorbed 02) | `idleonwikibot/` (everything moved), `cli/` (new, 12 modules), `paths.py` (new), `tools/asset_family_report.py` (new), five doubled-up model/repo files split, `tests/test_cli.py` `test_paths.py` `test_imports.py` `test_asset_families.py` (new) |
-| 09 | [Close the port gap from 3.0](tasks/09-port-gap.md) | [dispatch](prompts/09-port-gap.md) | **Opus** | L | triage ✅; items ✅; enemy group ✅; structured sections ✅; task tables ✅; two-section ✅ — **93/160, 58%**, 67 left. Scope widened 2026-08-26: port **all unblocked**, batch by batch | `tools/port.py`, `repos/`, `models/`, `overrides/port_map.toml` |
+| 09 | [Close the port gap from 3.0](tasks/09-port-gap.md) | [dispatch](prompts/09-port-gap.md) | **Opus** | L | **every portable repository is ported** — **130/159, 82%**. The 29 outstanding all wait on an answer nobody has, not on work | `tools/port.py`, `repos/`, `models/`, `overrides/port_map.toml` |
 | 10 | [The identification backlog](tasks/10-identification-backlog.md) | [dispatch](prompts/10-identification-backlog.md) | **Opus** | L | ✅ **done** — phase 0 moves, image export, naming round | `paths.py`, `repos/`, `export/images.py`, `tools/asset_families.py` |
 | 11 | [Logic quality: expressions, names, honest diffs](tasks/11-expression-simplify.md) | [dispatch](prompts/11-expression-simplify.md) | **Opus** | L | ✅ **done** — 4.2.0, all four phases | `logic/`, `diff/logic.py`, `cli/logic.py` |
 | 18 | [Link every name; file images by repository](tasks/done/18-name-everything.md) | [dispatch](prompts/done/18-name-everything.md) | **Opus** | L | ✅ **done** — 4.7.0, six branches, phases 1–5 | `export/images.py`, `repos/names.py`, `extract/resources.py`, `tools/` |
@@ -151,13 +151,17 @@ never be cheaper, but it is hours of pipeline, ~650 MB of working tree, no asset
 for any of them, and many will fail to build against today's models. Decision 37
 makes it a separate task rather than a clause in this one.
 
-### The port gap is measured now: 58% ported
+### The port gap is measured now: 82% ported, and the rest is blocked
 
-Task 09's triage is **done**, and so are its first four porting batches -- the
-six item leaves plus `SpecificItemRepo` on 2026-08-26, then decision 58's enemy
-group the same day, then the six structured-section repositories, then the eight
-nested-section task and shop tables on 2026-08-27, then the four that read two
-sections side by side.
+**Task 09's porting is finished, in the only sense it can be**: every
+repository that can be ported from the fork is ported, and the 29 that remain
+each wait on something nobody has answered. 130 of 159 -- 82% -- from 75 (47%)
+when the task started.
+
+The batches, in order: the six item leaves plus `SpecificItemRepo`, decision
+58's enemy group, six structured-section repositories, eight nested-section task
+and shop tables, four that read two sections, nineteen leaves, the NPC group,
+seven more leaves, and the four aggregators. Released as 4.12.0 through 4.20.0.
 
 **The scope widened on 2026-08-26.** The maintainer: port everything that is not
 blocked; the blocked ones wait on the developer question list. Measured across
