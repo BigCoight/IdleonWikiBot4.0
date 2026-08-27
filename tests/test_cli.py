@@ -173,6 +173,7 @@ class TestWithProposalsAndMarkdown:
         tmp_path: Path,
         monkeypatch: pytest.MonkeyPatch,
         capsys: pytest.CaptureFixture[str],
+        newest_capture_label: str,
     ) -> None:
         import shutil
 
@@ -212,7 +213,10 @@ class TestWithProposalsAndMarkdown:
         )
         destination = tmp_path / "out"
         args = argparse.Namespace(
-            bundle=bundle, version="1.19", with_proposals=True, markdown=destination
+            bundle=bundle,
+            version=newest_capture_label,
+            with_proposals=True,
+            markdown=destination,
         )
 
         try:

@@ -203,10 +203,12 @@ class TestWriteAll:
 
 
 class TestAgainstRealData:
-    def test_the_item_enum_reaches_the_typescript(self) -> None:
+    def test_the_item_enum_reaches_the_typescript(
+        self, newest_capture_label: str
+    ) -> None:
         from idleonwikibot.repos.item.item_detail_repo import ItemDetailRepo
 
-        source = data_source(ItemDetailRepo.load(Version("1.19")))
+        source = data_source(ItemDetailRepo.load(Version(newest_capture_label)))
         assert "TypeGenEnum.bOre" in source
         assert "import { TypeGenEnum } from '../enum/typeGenEnum';" in source
 

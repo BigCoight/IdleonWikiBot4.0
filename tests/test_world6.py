@@ -1,7 +1,8 @@
 """Tests for the world 6 repositories, against the real extracted data.
 
-These run against `sections/1.19`, so they check the models describe the game's
-actual column layout rather than a fixture invented to match them.
+These run against the archive's newest capture, so they check the models
+describe the game's actual column layout rather than a fixture invented to
+match them.
 """
 
 from __future__ import annotations
@@ -21,8 +22,8 @@ from idleonwikibot.repos.world6.summon_upgrade_repo import SummonUpgradeRepo
 
 
 @pytest.fixture
-def version() -> Version:
-    return Version("1.19")
+def version(newest_capture_label: str) -> Version:
+    return Version(newest_capture_label)
 
 
 class TestRowCounts:

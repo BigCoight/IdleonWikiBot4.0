@@ -376,14 +376,16 @@ def test_two_character_operators_are_one_token() -> None:
     assert _tokens("6 == t && x >= 2") == ["6", "==", "t", "&&", "x", ">=", "2"]
 
 
-def test_a_save_slot_is_not_named_from_a_table_that_shares_its_name() -> None:
+def test_a_save_slot_is_not_named_from_a_table_that_shares_its_name(
+    newest_capture_label: str,
+) -> None:
     # `save.Research[12]` is the player's research levels. Entry 12 of the
     # `Research` table is something else entirely, and labelling one with the
     # other would be confidently wrong.
     from idleonwikibot.logic.annotate import Annotator
     from idleonwikibot.repos.version import Version
 
-    annotator = Annotator(Version("1.19", strict=False))
+    annotator = Annotator(Version(newest_capture_label, strict=False))
     annotator._indexes = {("Research", 12): "SomeTableEntry"}
     assert annotator.annotate_indexes("save.Research[12]") == "save.Research[12]"
     assert (

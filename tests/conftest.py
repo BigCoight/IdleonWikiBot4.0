@@ -14,6 +14,29 @@ import pytest
 
 from idleonwikibot.extract.source import GameNotFound
 from idleonwikibot.logic.report import Decipherer
+from idleonwikibot.store.archive import Archive
+
+
+@pytest.fixture(scope="session")
+def newest_capture_label() -> str:
+    """The label of the archive's most recent capture -- not a pinned string.
+
+    Task 31: the corpus used to be named directly (``Version("1.19")``) in
+    over a dozen tests, and when 1.19 was destroyed (decision 140) every one
+    of them broke at once, because a lost capture and a lost *label* were the
+    same event. Asking the archive instead means the suite always exercises
+    whatever is actually there, and a future loss or relabel costs one
+    capture's worth of test data, not thirty tests.
+
+    Session-scoped: ``Archive().entries()`` reads and parses
+    ``archive/index.json`` plus ``overrides/versions.toml`` fresh each call,
+    and nothing a test does to the returned label should change what a later
+    test sees.
+    """
+    entries = Archive().entries()
+    if not entries:
+        pytest.skip("no capture in the archive")
+    return entries[-1].label
 
 
 @pytest.fixture(scope="session")

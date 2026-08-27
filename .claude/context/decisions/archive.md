@@ -807,3 +807,46 @@ in this directory, so they never collide and never need renumbering.
      **This is not a substitute for decision 140.** `latest/` holds what the
      code produced; `archive/` holds what the game shipped. Only the second is
      unrecoverable when Steam overwrites a build.
+
+168. **Tests that need a real capture ask the archive for the newest one; none
+     is allowed to name a label.** Task 31, 2026-08-28, the direct fallout of
+     decision 140's loss.
+
+     Thirty tests across six files called `Version("1.19")` -- or a module
+     constant `VERSION = "1.19"` -- reading the real, installed corpus rather
+     than a fixture. When 1.19 was destroyed, all thirty went red at once,
+     with the identical `FileNotFoundError`: a lost capture and a lost
+     *label* were the same event, because the label was written into the
+     test file rather than asked of anything.
+
+     `tests/conftest.py:newest_capture_label` is a session-scoped fixture
+     returning `Archive().entries()[-1].label` -- the same route `archive
+     list` and the changelog use to find the latest capture, so the suite and
+     the CLI agree on what "newest" means by construction rather than by two
+     people remembering the same rule. `tests/test_export.py:_archived_labels`
+     does the equivalent for the one test that parametrizes over every
+     capture rather than just the newest -- a plain function, not a fixture,
+     because `pytest.mark.parametrize` needs its values at collection time.
+
+     **Every pinned number was re-measured against 1.20a, not adjusted to
+     pass.** All of them still held: 1.20a's World 6 tables (`JadeUpgradeRepo`
+     50, `MarketInfoRepo` 16, `NinjaUpgradeRepo` 29, `SeedInfoRepo` 7,
+     `SummonUnitRepo` 8, `SummonUpgradeRepo` 82) and the specific field values
+     tested alongside them (`seed_id`, `cost_exponent`, "Another Slot"
+     appearing twice, and the rest) are unchanged from 1.19 -- World 6 itself
+     did not change between the two captures. No test needed a new number,
+     and none was weakened to get there.
+
+     **No test needed the two-capture skip.** Everything that named `"1.19"`
+     alongside `"1.20"` elsewhere in the suite turned out to be either
+     argument-parsing checks (`build_parser().parse_args(...)`, never touching
+     a real capture) or synthetic fixtures building their own scratch
+     `Archive`/`Version` under `tmp_path` -- decision 140's loss cost the
+     suite thirty single-capture tests and zero real comparisons.
+
+     The suite went from 4 failed / 1652 passed / 26 errors to **1681 passed,
+     17 skipped** (pre-existing, unrelated to this task) -- one fewer test
+     than the prior green baseline's 1698, because
+     `test_every_registered_repository_builds` now parametrizes over the
+     archive's one capture instead of two hard-coded labels, and will grow
+     back to two the day a second capture is archived.
