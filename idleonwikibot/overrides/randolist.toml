@@ -442,3 +442,33 @@ sample = ["Lafu_Shi", "Hoov", "Woodlin_Elder"]
 index = 114
 name = "npcs_in_shimmerfin"
 sample = ["Snootie", "Sad_Urie", "Bloo_Radley"]
+
+[[entry]]
+index = 105
+name = "compass_elemental_upgrades"
+sample = ["3", "2", "4"]
+
+[[entry]]
+index = 106
+name = "compass_fighter_upgrades"
+sample = ["14", "17", "119"]
+
+[[entry]]
+index = 107
+name = "compass_survival_upgrades"
+sample = ["28", "29", "139"]
+
+[[entry]]
+index = 108
+name = "compass_nomadic_upgrades"
+sample = ["42", "41", "43"]
+
+[[entry]]
+index = 109
+name = "compass_abomination_upgrades"
+sample = ["60", "61", "62"]
+
+[[entry]]
+index = 113
+name = "equipment_sets_display_order"
+sample = ["COPPER_SET", "IRON_SET", "AMAROK_SET"]

@@ -2,7 +2,7 @@
 
 Measured against game **1.19**, comparing with `IdleonWikiBot3.0-master`.
 
-**111 of 160 ported — 69%.** 49 outstanding.
+**118 of 160 ported — 74%.** 42 outstanding.
 
 The source tree holds 165 repositories. 5 are deliberately
 dropped and so are left out of the denominator; every one of the
@@ -25,10 +25,10 @@ python -m idleonwikibot.tools.port_coverage --source C:/Users/AJZul/Desktop/Idle
 
 | Bucket | Count |
 | --- | ---: |
-| [Ported](#ported) | 101 |
-| [Renamed](#renamed) | 10 |
+| [Ported](#ported) | 107 |
+| [Renamed](#renamed) | 11 |
 | [Dropped](#dropped) | 5 |
-| [Outstanding](#outstanding) | 49 |
+| [Outstanding](#outstanding) | 42 |
 | **Total** | **165** |
 
 ## Outstanding
@@ -37,9 +37,9 @@ What is left, hardest last.
 
 | Group | Count |
 | --- | ---: |
-| [Depends on other repositories](#depends-on-other-repositories) | 16 |
+| [Depends on other repositories](#depends-on-other-repositories) | 10 |
 | [Indexed into a ragged section](#indexed-into-a-ragged-section) | 24 |
-| [Reads more than one section](#reads-more-than-one-section) | 4 |
+| [Reads more than one section](#reads-more-than-one-section) | 3 |
 | [Section is not available](#section-is-not-available) | 2 |
 | [Not a parsed section](#not-a-parsed-section) | 3 |
 
@@ -52,15 +52,9 @@ Joins tables the loader must build first. Port the dependencies, then these fall
 | `EnemyRepo` | collections | `--` | depends on 9 repositories: BossDetailRepo, DropTableRepo, EnemyDetailsRepo, EnemyNavRepo, EnemyNoteRepo, EnemyTableRepo, MapDataRepo, RecipeRepo, SpecificItemRepo |
 | `ItemRepo` | collections | `--` | depends on 10 repositories: AnvilRepo, DetDropsRepo, ItemNoteRepo, ItemSetRepo, RecipeRepo, SlabItemSortRepo, SourceRepo, SpecificItemRepo, VendorRepo, WikiSetRepo. Decision 56 ports it as a real repository. It will build without `notes` and without the wiki `itemSet`: both come from repositories decision 3 drops. The absence is recorded on the row, not filled with a blank. |
 | `UsesRepo` | item | `--` | depends on 8 repositories: BubbleRepo, BuildingRepo, NpcRepo, PostOfficeRepo, PrayerRepo, RecipeRepo, SaltLickRepo, SpecificItemRepo |
-| `VendorRepo` | item | `ShopNames` | depends on 2 repositories: ItemDetailRepo, MapNameRepo |
-| `ItemSetRepo` | item/sources | `--` | depends on 1 repository: ItemDetailRepo |
 | `SourceRepo` | item/sources | `--` | depends on 16 repositories: AnvilRepo, CustomSourceRepo, DropTableRepo, EnemyDetailsRepo, EnemyTableRepo, FlurboShopRepo, GemShopRepo, ItemDetailRepo, KeychainBonusRepo, NpcRepo, PostOfficeRepo, RecipeRepo, RefineryCostRepo, SkullShopRepo, TaskUnlocksRepo, VendorRepo. The largest port on the list: 347 lines and 16 dependencies, not the eight the brief first claimed. Late work whatever else is done first. |
-| `ColosseumRepo` | misc | `ColosseumInfo` | depends on 1 repository: EnemyDetailsRepo |
-| `CompassUpgradeRepo` | misc | `CompassUpg` | depends on 1 repository: RandoListRepo |
-| `EquipmentSetsRepo` | misc | `EquipmentSets` | depends on 1 repository: RandoListRepo |
 | `GemShopRepo` | misc | `MTXinfo` | depends on 1 repository: ItemDetailRepo |
 | `TalentTreeRepo` | talents | `TalentOrder` | depends on 1 repository: ActiveTalentRepo |
-| `BubbleRepo` | world2 | `AlchemyDescription` | depends on 1 repository: ItemDetailRepo |
 | `PetRepo` | world4 | `--` | depends on 3 repositories: PetGeneRepo, PetStatRepo, RandoListRepo |
 | `NinjaItemRepo` | world6 | `NjEQ` | depends on 1 repository: SummonEnemyBonusRepo |
 | `SummonEnemyRepo` | world6 | `SummonEnemies` | depends on 1 repository: SummonEnemyBonusRepo |
@@ -103,7 +97,6 @@ Two or more tables read side by side. Straightforward by hand; the generator onl
 
 | Repository | Area | Section | Reason |
 | --- | --- | --- | --- |
-| `LabBonusRepo` | world4 | `LabMainBonus` | reads 2 sections: LabMainBonus, NinjaInfo |
 | `CosmoUpgradeRepo` | world5/hole | `CosmoUpgrades` | reads 2 sections: CosmoUpgrades, HolesInfo |
 | `ButtonTaskRepo` | world7 | `ButtonTasks` | reads 2 sections: ButtonTasks, Research |
 | `SushiStationUpgradeRepo` | world7 | `SushiUPG` | reads 2 sections: SushiUPG, Research |
@@ -142,6 +135,7 @@ a field comparison, checked on every run — see `overrides/port_map.toml`.
 | `DungTraitRepo` | dungeons | `TraitDescriptions` | `DungeonTraitRepo` -- Same section, same nine sets, same rank requirements and the same cut of the 28 descriptions -- verified set by set against the fork's nine hand-written slices, which sum to exactly 28. Renamed only to spell `Dungeon` out, as `DungeonItemRepo`, `DungeonEnhancementRepo` and `DungeonEnemyRepo` were. 4.0 drops the fork's `DungTrait` wrapper model, which held a single `name` field and put a `[{"name": "+5 Max HP"}]` tree in the export to carry a list of strings, and moves the set names and rank requirements into `overrides/dungeon_traits.toml`. |
 | `EnemyDetailsRepo` | enemies | `scripts.MonsterDefinitions` | `MonsterRepo` -- The fork calls the section `Enemies`; its own CodeReader maps that alias straight to `scripts.MonsterDefinitions`, which is what 4.0 reads. All 18 of `EnemyDetails`'s fields appear on `Monster`, snake-cased one for one, and both key on the `addNewMonster` registration name. 4.0 does not carry `DefFor0`, which the fork computes by Newton iteration over `Damages[0]` rather than reading. |
 | `ConstellationsRepo` | misc | `StarQuests` | `ConstellationRepo` -- Same section, all 64 rows, same 15 all-blank rows treated as padding. Singular to match the model `Constellation`, as this project names every other pair. 4.0 derives a constellation's world from its map index rather than from 3.0's hand-written row offsets -- `1 + n - 12`, `- 23`, `- 34`, `- 44`, `- 54` -- which are a table of row positions written as arithmetic, include a branch that can never fire, and skip the letter `F`. |
+| `EquipmentSetsRepo` | misc | `EquipmentSets` | `EquipmentSetRepo` -- Same section, all 19 sets, same four lists per set and the same five metadata values. Singular to match the model `EquipmentSet`, as this project names every other pair. 4.0 reads the section as the mapping the extractor gives rather than with 3.0's regular expression over its text, and takes the interface order from the `RANDOlist` entry naming all 19 sets, which is named here for the first time. |
 | `StarSignsRepo` | misc | `StarSigns` | `StarSignRepo` -- Both sections, all 94 signs, same join on the index `SSignInfoUI` writes in its first column. Singular to match the model `StarSign`, which is this project's convention everywhere else -- `CardRepo`/`Card`, `MonsterRepo`/`Monster`. 4.0 keeps the bonus lines as a list where 3.0 joined them into one space-separated string that cannot be split again, and reports a sign with no interface row instead of raising `StopIteration` on it. |
 | `TalentNameRepo` | talents | `TalentIconNames` | `TalentRepo` -- The fork calls the section `TalentNames`; its CodeReader maps that alias to `TalentIconNames`. `TalentName` is `name` and `id`, both of which `Talent` carries with the same meaning and the same index-as-id keying. 4.0 also reads `TalentDescriptions` for two further fields, so it is a superset. `TalentTreeRepo` and `ActiveTalentRepo` are *not* covered by this and remain outstanding -- `TalentOrder` and `atkMoveMap` are different tables. |
 
@@ -189,9 +183,13 @@ Already in 4.0 under the same name.
 | `StampDescriptionRepo` | item | `StampDescriptions` |
 | `StatueRepo` | item | `StatueInfo` |
 | `TrapBoxRepo` | item | `TrapBoxInfo` |
+| `VendorRepo` | item | `ShopNames` |
+| `ItemSetRepo` | item/sources | `--` |
 | `AchievementRepo` | misc | `RegAchieves` |
 | `CardSetRepo` | misc | `CardSets` |
+| `ColosseumRepo` | misc | `ColosseumInfo` |
 | `CompanionRepo` | misc | `CompanionDB` |
+| `CompassUpgradeRepo` | misc | `CompassUpg` |
 | `GrimoireUpgradeRepo` | misc | `GrimoireUpg` |
 | `GuildBonusRepo` | misc | `GuildBonuses` |
 | `MapNameRepo` | misc | `MapDispName` |
@@ -214,6 +212,7 @@ Already in 4.0 under the same name.
 | `WeeklyTaskRepo` | weeklyboss | `WeeklyTASK` |
 | `BribeRepo` | world1 | `BribeDescriptions` |
 | `FeatherRepo` | world1 | `Owlz` |
+| `BubbleRepo` | world2 | `AlchemyDescription` |
 | `FishPoolRepo` | world2 | `FishPools` |
 | `PostOfficeRepo` | world2 | `PostOfficePossibleOrders` |
 | `PostOfficeUpgradesRepo` | world2 | `PostOffUpgradeInfo` |
@@ -227,6 +226,7 @@ Already in 4.0 under the same name.
 | `ChipRepo` | world4 | `ChipDesc` |
 | `InfiniteTerritoryRepo` | world4 | `TerritoryINF` |
 | `JewelRepo` | world4 | `JewelDesc` |
+| `LabBonusRepo` | world4 | `LabMainBonus` |
 | `MealRepo` | world4 | `MealINFO` |
 | `PetGeneRepo` | world4 | `PetGenes` |
 | `PetStatRepo` | world4 | `PetStats` |
