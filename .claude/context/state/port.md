@@ -22,7 +22,41 @@ share, exactly one is poorer in the fork: `NpcHead`, missing `birthWeight`,
 `starSign` and `mothersMaidenName` -- the three fields decision 4 keeps by name.
 Every other shared model is identical or richer.
 
-### Coverage, final for this task -- 2026-08-27
+### The port number measures 3.0, not the game -- 2026-08-27
+
+**82% ported is 82% of what 3.0 could see.** Measured after the port finished:
+
+| | Count |
+| --- | ---: |
+| Tables the extractor writes | **310** |
+| Tables a repository reads | **133** |
+| Tables nothing reads | **177** |
+| Of those, never within 3.0's reach either | **168** |
+
+3.0's `CodeReader` names **131** tables. So 4.0 already reads more of the game
+than 3.0 ever could, and finishing the port finishes 3.0's coverage rather than
+the game's. `docs/unread-sections.md` lists all 177, ranked, with a width hint
+against existing models -- regenerate with `tools/unread_sections`.
+
+Plenty of the 177 is interface scaffolding. What is not, on a first read:
+
+| Table(s) | Rows | Why it looks worth having |
+| --- | ---: | --- |
+| `ArmoryUpg` | 83 | Ten columns and the tooltip marker -- **the exact `TieredUpgrade` shape** already built for the Grimoire, Tesseract and Vault |
+| `AlchemyVialItems`, `...PCT`, `AlchemyVialQTYreq` | 86, 86, 14 | What each vial is brewed from, its chance and its level thresholds. A gap *inside* a ported area: `BubbleRepo` has the vials' text and not this |
+| `Occurrences` | 80 | A whole content system with descriptions -- `Bored_Tree ... Found_in_World_1, where boredom meets bean` |
+| `MarketExoticInfo`, `OrbletMarket` | 80, 10 | Two more markets beside the ported `MarketInfoRepo` |
+| `ClassFamilyBonuses`, `ClassAccountBonus`, `ClassPromotionChoices`, `ClassSpecializeSkills` | 42-48 | The class tree and its bonuses. `TalentTreeRepo` carries the talent tabs and nothing carries this |
+| `SkillNames`, `SkillDescriptions` | 24, 24 | The game's own skill names, which would replace the `ExpType` enum copied from 3.0 by hand |
+| `WorshipBASEinfos`, `WorshipInfo`, `WorshipNODESnETC`, `WorshipMapType` | 8 each | The whole worship system |
+| `MineheadUPG` | 30 | Minehead upgrades, the `SushiStationUpgrade` shape |
+| `RoyalResources`, `GuildGPtasks`, `TDtraits`, `RiftStuff`, `Dungeon3Jobs`, `BugNestInfo` | 80, 26, 9, 7, 18, 15 | One system each, none modelled |
+| `MainQuests`, `AccountWideQuests`, `QuestsToRECLAIM`, `SceneNPCquestOrder` | 56, 95, 40, 349 | Quest ordering and kind, which `NpcRepo` does not carry |
+| `MapMainNPC`, `SceneTransitions`, `MapAFKtargetSide` | 327 each | Per-map metadata |
+| `AchSteam2Reg`, `SteamAchieves` | 130, 61 | The Steam achievement mapping beside the ported `AchievementRepo` |
+| `PatchNotesInfo` | 20 | The game's own patch notes |
+
+### Coverage of the port itself, final for this task -- 2026-08-27
 
 **130 of 159 -- 82%**, from 75 of 160 (47%) when the task began.
 
