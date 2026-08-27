@@ -189,7 +189,15 @@ class Expressions(Idioms):
         right = self._field(node, "right")
         if left is None or right is None:
             return " ".join(self.text(node).split())
-        return f"{self._node(left)} = {self._node(right)}"
+        return f"{self._target(left)} = {self._node(right)}"
+
+    def _target(self, node: Node) -> str:
+        """Render the left of an assignment: a place, never a value."""
+        if node.type == "identifier":
+            name = self.text(node)
+            if name in self._inlined:
+                return self.inputs.get(name, self.names.get(name, name))
+        return self._node(node)
 
     def _n_subscript_expression(self, node: Node) -> str:
         obj = self._field(node, "object")

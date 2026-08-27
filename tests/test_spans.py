@@ -21,34 +21,62 @@ def loop(body: str, bound: str = "4", variable: str = "s") -> str:
 
 
 class TestASpanTheTreeProves:
-    def test_an_offset_index_names_the_slots_it_walks(self) -> None:
-        # The brief's own worked example, and the maintainer's chosen form:
-        # the bound is substituted inline, with no footnote to look up.
+    """Task 29 part B moved the span from the read to the loop.
+
+    At one iteration `save.TowerInfo[9 + s]` reads **one** slot; the loop as a
+    whole reads nine. Writing the span on the read said the rule read all nine
+    every time round, which is more informative and false. The read is now left
+    exactly as it was and the span is stated once, on the header it is true of.
+    """
+
+    def test_an_offset_index_notes_the_slots_the_loop_walks(self) -> None:
         assert spanned(loop("save.TowerInfo[9 + s] = 1", "9")) == (
-            "for s in range(9):\n    save.TowerInfo[9..17] = 1"
+            "for s in range(9):    # walks save.TowerInfo[9..17]\n"
+            "    save.TowerInfo[9 + s] = 1"
         )
 
+    def test_the_read_itself_is_untouched(self) -> None:
+        # The half that was wrong. A line inside the loop says what that
+        # iteration does, and nothing else.
+        body = spanned(loop("save.X[s] = 1")).split("\n")[1]
+        assert body.strip() == "save.X[s] = 1"
+
     def test_a_bare_index_starts_at_zero(self) -> None:
-        assert "save.X[0..3]" in spanned(loop("save.X[s] = 1"))
+        assert "# walks save.X[0..3]" in spanned(loop("save.X[s] = 1"))
 
     def test_a_rounding_call_around_the_variable_is_the_variable(self) -> None:
         # A loop counter is an integer, so `floor(s)` is `s`. The compiler
         # writes one round on nearly every subscript.
-        assert "save.X[0..3]" in spanned(loop("save.X[floor(s)] = 1"))
+        assert "# walks save.X[0..3]" in spanned(loop("save.X[floor(s)] = 1"))
+
+    def test_two_reads_of_the_same_slots_are_one_fact_about_the_loop(self) -> None:
+        assert spanned(loop("save.X[s] = save.X[s] + 1")).count("save.X[0..3]") == 1
+
+    def test_a_read_on_the_outer_variable_is_noted_on_the_outer_loop(self) -> None:
+        # The span belongs to the loop that declares the variable, not to
+        # whichever loop the read happens to sit in.
+        text = (
+            "for s in range(4):\n"
+            "    for i in range(3):\n"
+            "        save.X[s] = save.Y[i]\n"
+        )
+        outer, inner = spanned(text).split("\n")[:2]
+        assert outer == "for s in range(4):    # walks save.X[0..3]"
+        assert inner.strip() == "for i in range(3):    # walks save.Y[0..2]"
 
     def test_an_expression_bound_keeps_its_expression(self) -> None:
         # A bound that is itself a read is more use than the letter, even
         # without a number: `save.Arcane[0..len(CustomLists.ArcaneUpg) - 1]`
         # says one slot per upgrade.
-        assert "save.Arcane[0..len(CustomLists.ArcaneUpg) - 1]" in spanned(
+        assert "# walks save.Arcane[0..len(CustomLists.ArcaneUpg) - 1]" in spanned(
             loop("save.Arcane[s] = 1", "len(CustomLists.ArcaneUpg)")
         )
 
     def test_the_span_is_never_one_slot_wider_than_the_loop(self) -> None:
         # `range(N)` is `0..N-1`. Off by one here would be a claim about a slot
         # the rule never touches, printed as though the rule touched it.
-        assert "save.X[0..0]" in spanned(loop("save.X[s] = 1", "1"))
-        assert "save.X[5..5]" in spanned(loop("save.X[5 + s] = 1", "1"))
+        assert "# walks save.X[0..0]" in spanned(loop("save.X[s] = 1", "1"))
+        assert "# walks save.X[5..5]" in spanned(loop("save.X[5 + s] = 1", "1"))
 
 
 class TestWhatIsLeftAsItWas:
@@ -56,7 +84,7 @@ class TestWhatIsLeftAsItWas:
         # 504 of the 698 loop-variable-shaped subscripts in the corpus. The
         # caller chose the slot; there is no range.
         text = loop("save.Ninja[floor(t)] = 1")
-        assert "save.Ninja[floor(t)]" in spanned(text)
+        assert "#" not in spanned(text)
         assert simplify_counted(text)[1].not_a_loop_variable == 1
 
     def test_a_variable_outside_every_loop_is_left_alone(self) -> None:
@@ -80,20 +108,20 @@ class TestWhatIsLeftAsItWas:
         # `save.X[2 * s]` walks every other slot. `0..6` would be a lie about
         # four of the seven it names.
         text = loop("save.X[2 * s] = 1")
-        assert "save.X[2 * s]" in spanned(text)
+        assert "#" not in spanned(text)
         assert simplify_counted(text)[1].not_a_span == 1
 
     def test_a_countdown_index_is_not_a_span(self) -> None:
         # `9 - s` runs the other way, so the span would have to be written the
         # other way round. Rare enough to refuse rather than reason about.
-        assert "save.X[9 - s]" in spanned(loop("save.X[9 - s] = 1"))
+        assert "#" not in spanned(loop("save.X[9 - s] = 1"))
 
     def test_a_span_covering_its_own_container_is_not_written(self) -> None:
         # `save.AnvilPA[0..len(save.AnvilPA) - 1]` says exactly what the `for`
         # header said one line above, at five times the width. 40 of the
         # corpus's 65 provable spans are this shape.
         text = loop("save.AnvilPA[s] = 1", "len(save.AnvilPA)")
-        assert "save.AnvilPA[s]" in spanned(text)
+        assert "#" not in spanned(text)
         assert simplify_counted(text)[1].whole_container == 1
 
     def test_a_shipped_table_is_not_a_save_slot(self) -> None:
@@ -101,7 +129,7 @@ class TestWhatIsLeftAsItWas:
         # named by a different route entirely.
         # Assigned into a save path rather than a temporary, or the de-alias
         # pass claims the line before this one ever sees it.
-        assert "CustomLists.Owlz[s]" in spanned(loop("save.Z = CustomLists.Owlz[s]"))
+        assert "#" not in spanned(loop("save.Z = CustomLists.Owlz[s]"))
 
 
 class TestTheCounts:

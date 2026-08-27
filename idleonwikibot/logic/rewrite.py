@@ -93,6 +93,7 @@ class Rewriter(Expressions, Statements):
         """
         self.calls, self.state, self.unknown = set(), set(), set()
         self.inputs = inputs or {}
+        self._inlined = {}
         self._inlined = self._collect_inlinable(node) if self.inline else {}
         body = self._node(node)
         return Rewritten(body, set(self.calls), set(self.state), set(self.unknown))
@@ -117,6 +118,15 @@ class Rewriter(Expressions, Statements):
             if uses.reads.get(variable, 0) > MAX_READS:
                 continue
             rendered = self._node(uses.values[variable])
+            if "++" in rendered or "--" in rendered:
+                # A value that steps a counter can only be evaluated once.
+                # Substituting it at the use moves the increment, and where two
+                # temporaries chain onto the same one (`h = t[u++]`, `_ = h`)
+                # it would be evaluated twice and step twice. The peephole's
+                # own collapse has refused this since Task 06; the inliner
+                # never did, and got away with it only because the name it
+                # would have carried was usually left behind by the stale map.
+                continue
             if len(rendered) <= MAX_INLINED and "\n" not in rendered:
                 out[variable] = rendered
         return out

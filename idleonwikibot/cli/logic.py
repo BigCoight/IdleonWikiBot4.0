@@ -45,6 +45,7 @@ from idleonwikibot.logic.markdown import write_all
 from idleonwikibot.logic.report import Decipherer
 from idleonwikibot.logic.residue import RESIDUE_FILE, counts
 from idleonwikibot.paths import EXPORTED_ROOT
+from idleonwikibot.repos.overrides import save_indexes
 from idleonwikibot.store.versions import VersionTable
 
 
@@ -142,6 +143,7 @@ def _report_proposals(decipherer: Decipherer) -> None:
         f"confirmed, {decipherer.annotator.proposed_save_names} proposed "
         "(marked with `?`, not yet confirmed)"
     )
+    _report_atlas()
     print(
         f"input names shown: {decipherer.confirmed_input_names} confirmed, "
         f"{decipherer.proposed_input_names} proposed "
@@ -155,6 +157,31 @@ def _report_proposals(decipherer: Decipherer) -> None:
             f"  refused {shadowed}: the rule assigns to that letter, so it is "
             "the input for part of the rule and a temporary for the rest"
         )
+
+
+def _report_atlas() -> None:
+    """How much of the atlas is behind those names, and how well evidenced.
+
+    A count of marks says how much was shown; it does not say how much there is
+    to show. The atlas covers five containers because that is how far the
+    transcription reached, and the write inference -- which reaches 66 -- has no
+    *name* for any slot the transcription missed: it derives the container a
+    value came from, which is the system a slot belongs to and not the slot's
+    own meaning. Printing the reach here is what stops "197 names" reading as
+    "197 of what there is".
+    """
+    try:
+        atlas = save_indexes()
+    except FileNotFoundError:
+        return
+    containers = {container for container, _ in atlas}
+    reached = sum(1 for entry in atlas.values() if entry.corroborated_by)
+    unmatched = sum(1 for entry in atlas.values() if entry.unmatched)
+    print(
+        f"  the atlas holds {len(atlas)} names across {len(containers)} "
+        f"containers; the game's own writes reach {reached} of them "
+        f"independently, {unmatched} of those sharing no word with the name"
+    )
 
 
 def _mismatch(version: str, installed: BundleSource, label: str | None) -> str | None:

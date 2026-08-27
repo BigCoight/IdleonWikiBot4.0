@@ -459,3 +459,28 @@ already parsed in a few seconds.
 
      This binds the architect too, who had been holding briefs uncommitted across
      live workers for exactly the reason that made them vulnerable.
+
+139. **A question shows its options; it does not describe them.** The maintainer,
+     2026-08-28: *"many times a question is asked and I have to infer what they
+     mean."*
+
+     So step 2 now requires **one real input from the corpus, and what each
+     option would produce from it, side by side** — plus the worker's own
+     recommendation and its reason.
+
+     Three things follow from it, and each is why the rule is worth its lines:
+
+     - **A described option is answered twice.** The reader infers what it means,
+       then decides. The inference is the expensive half and the worker is better
+       placed to do it, having just built both.
+     - **A made-up example hides the awkward case.** The question is almost
+       always *about* the awkward case, so an invented input answers a different
+       question than the one asked.
+     - **A question that cannot be shown that way is not ready.** It is usually
+       two questions, or one the worker has not finished thinking about, and
+       finding that out costs the worker minutes and the maintainer nothing.
+
+     The pattern this replaces was real and repeated: `--rederive` naming,
+     `Object.keys` normalisation, the image-export fallback for the unnamed 72.7%
+     — each asked as a menu of abstractions and each needing a round trip to
+     establish what the options actually looked like.
