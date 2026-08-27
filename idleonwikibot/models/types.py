@@ -90,7 +90,21 @@ def _flag(value: Any) -> Any:
 #: :data:`MaybeNumeric` fields, where it is a hard validation failure today, so
 #: no value that currently exports changes.
 BLANK_WORDS = frozenset(
-    {"", "-", "_", "f", "filler", "blank", "none", "null", "n/a", "na"}
+    {
+        "",
+        "-",
+        "_",
+        "f",
+        "filler",
+        "blank",
+        "none",
+        "null",
+        "n/a",
+        "na",
+        # The gem shop writes this where a price belongs on the rows it has
+        # not filled in -- the ones whose name reads `NAME OF ITEM`.
+        "gemcostnum",
+    }
 )
 
 

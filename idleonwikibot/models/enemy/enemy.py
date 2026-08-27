@@ -1,0 +1,36 @@
+"""Everything the game knows about one monster, in one place."""
+
+from __future__ import annotations
+
+from idleonwikibot.models.base import Model
+from idleonwikibot.models.enemy.boss_details import BossDetails
+from idleonwikibot.models.enemy.enemy_nav import EnemyNav
+from idleonwikibot.models.enemy.enemy_table import EnemyTable
+from idleonwikibot.models.enemy.map_data import MapData
+from idleonwikibot.models.enemy.monster import Monster
+from idleonwikibot.models.types import ShippedName
+
+
+class Enemy(Model):
+    """A monster, joined to everything keyed by its registration name.
+
+    An aggregator in decision 56's sense: the join lives where it can fail
+    loudly rather than being left to whatever reads the export. Every part is
+    optional because not every monster has one -- only 18 are bosses, and a
+    monster with no map is a real thing the tables disagree about.
+    """
+
+    internal_name: str
+    display_name: ShippedName = None
+
+    details: Monster | None = None
+    drops: EnemyTable | None = None
+    map_data: MapData | None = None
+    navigation: EnemyNav | None = None
+    boss: BossDetails | None = None
+
+    class Meta:
+        match_on = "internal_name"
+
+    def render(self) -> str:
+        return str(self.display_name or self.internal_name)

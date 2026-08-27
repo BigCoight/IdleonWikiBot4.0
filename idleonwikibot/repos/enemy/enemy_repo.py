@@ -1,0 +1,52 @@
+"""Every monster, joined to everything the game says about it."""
+
+from __future__ import annotations
+
+from idleonwikibot.models.enemy.enemy import Enemy
+from idleonwikibot.repos.base import Repository
+from idleonwikibot.repos.enemy.boss_detail_repo import BossDetailRepo
+from idleonwikibot.repos.enemy.enemy_nav_repo import EnemyNavRepo
+from idleonwikibot.repos.enemy.enemy_table_repo import EnemyTableRepo
+from idleonwikibot.repos.enemy.map_data_repo import MapDataRepo
+from idleonwikibot.repos.enemy.monster_repo import MonsterRepo
+from idleonwikibot.repos.names import NameSource
+
+
+class EnemyRepo(Repository[Enemy]):
+    """One entry per monster, keyed by its registration name.
+
+    An aggregator (decision 56): five repositories key off the same monster
+    name, and joining them here puts the decision about what a monster *is* in
+    a place that can fail loudly, rather than leaving it to whoever reads the
+    export.
+
+    3.0's version also carried the wiki note, which decision 3 drops. Every part
+    is optional and a missing one is not reported: only 18 monsters are bosses,
+    145 have a navigation entry of 366, and a monster on no map is something the
+    game's own tables disagree about rather than a fault in reading them.
+    """
+
+    sections = ()
+    category = "Enemies"
+    names_from = NameSource.MONSTER
+
+    monsters: MonsterRepo
+    tables: EnemyTableRepo
+    maps: MapDataRepo
+    navigation: EnemyNavRepo
+    bosses: BossDetailRepo
+
+    def build(self) -> None:
+        for monster in self.monsters.as_list:
+            name = str(monster.internal_name)
+            self.add(
+                name,
+                Enemy(
+                    internal_name=name,
+                    details=monster,
+                    drops=self.tables.get(name),
+                    map_data=self.maps.get(name),
+                    navigation=self.navigation.get(name),
+                    boss=self.bosses.get(name),
+                ),
+            )
