@@ -14,6 +14,8 @@ from __future__ import annotations
 
 from collections import defaultdict
 
+from idleonwikibot.models.enums.component_kind import ComponentKind
+from idleonwikibot.models.enums.drop_kind import DropKind
 from idleonwikibot.models.enums.source_kind import SourceKind
 from idleonwikibot.models.item.source import ItemSources, Source
 from idleonwikibot.repos.base import Repository
@@ -27,8 +29,13 @@ from idleonwikibot.repos.misc.gem_shop_repo import GemShopRepo
 from idleonwikibot.repos.misc.skull_shop_repo import SkullShopRepo
 from idleonwikibot.repos.names import NameSource
 from idleonwikibot.repos.npc.npc_repo import NpcRepo
-from idleonwikibot.repos.overrides import load
+from idleonwikibot.repos.overrides import load, placeholder_names
 from idleonwikibot.repos.world2.post_office_repo import PostOfficeRepo
+
+#: The drop kinds that name an item. A card is an item -- `CardsA0` is in the
+#: item tables -- but a coin, a link to another table and the packed codes for a
+#: recipe or a talent book are not.
+ITEM_DROPS = frozenset({str(DropKind.Item), str(DropKind.Card)})
 
 
 class SourceRepo(Repository[ItemSources]):
@@ -76,9 +83,18 @@ class SourceRepo(Repository[ItemSources]):
     # ------------------------------------------------------------------
 
     def _drops(self, found: dict[str, list[Source]]) -> None:
-        """Everything a monster drops."""
+        """Every *item* a monster drops.
+
+        A drop table also yields coins, a link to another table, and the codes
+        for a recipe or a talent book -- 740 of the 1,782 drops on 1.20a. None of
+        those is an item id, so keying on them would file a source under
+        `DropTable14` and leave it looking like an item nobody has named. The
+        drop's own `kind` says which is which (decision 111).
+        """
         for table in self.enemies.as_list:
             for drop in table.drops:
+                if str(drop.kind) not in ITEM_DROPS:
+                    continue
                 found[str(drop.item)].append(
                     Source(
                         kind=SourceKind.Drop,
@@ -118,6 +134,8 @@ class SourceRepo(Repository[ItemSources]):
                     )
                 )
         for purchase in self.gems.as_list:
+            if str(purchase.item).strip().lower() in placeholder_names():
+                continue
             found[str(purchase.item)].append(
                 Source(
                     kind=SourceKind.GemShop,
@@ -145,10 +163,17 @@ class SourceRepo(Repository[ItemSources]):
                 )
 
     def _quests(self, found: dict[str, list[Source]]) -> None:
-        """Everything an NPC hands over for finishing a quest."""
+        """Every *item* an NPC hands over for finishing a quest.
+
+        A quest also pays experience, coins, a recipe and a talent book. Those
+        carry their kind (`reward_kind`) and are not items, so they are left out
+        for the same reason the drop tables' links are.
+        """
         for npc in self.quests.as_list:
             for quest in npc.quests:
                 for reward in quest.rewards:
+                    if reward.kind is not ComponentKind.Item or not str(reward.item):
+                        continue
                     found[str(reward.item)].append(
                         Source(
                             kind=SourceKind.Quest,

@@ -48,6 +48,10 @@ names = [
   "dontfill",
   # A class slot the game keeps but has not filled -- 12 of TalentOrder's 41.
   "nope",
+  # The two single characters the game pads with: `Z` fills 161 of the map
+  # table's 327 slots, and `_` fills the empty breeding worlds.
+  "z",
+  "_",
   # The gem shop's unwritten slots, 16 of them on 1.20a.
   "name of item",
   "description of item",

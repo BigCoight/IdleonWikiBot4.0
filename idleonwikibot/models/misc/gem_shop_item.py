@@ -4,12 +4,7 @@ from __future__ import annotations
 
 from idleonwikibot.models.base import Model
 from idleonwikibot.models.base import column as at
-from idleonwikibot.models.types import (
-    Count,
-    DisplayText,
-    MaybeNumeric,
-    ShippedName,
-)
+from idleonwikibot.models.types import Count, DisplayText, MaybeNumeric
 
 
 class GemShopItem(Model):
@@ -33,8 +28,6 @@ class GemShopItem(Model):
     cost_increment: MaybeNumeric = at(7)
 
     section: str = ""
-    #: The item's shipped name, where the purchase is an item the game defines.
-    display_name: ShippedName = None
 
     class Meta:
         width = 8
