@@ -128,21 +128,24 @@ def test_an_answered_container_is_dropped_from_the_public_document(
 
 
 def test_a_ragged_index_shows_its_row_and_width(project: Path) -> None:
+    # Index 8, not 6: `Spelunky[6]` is the tunnel-name list and is named in
+    # `overrides/section_indexes.toml` now, so an entry for it is dropped
+    # rather than asked about -- which is what the next test pins.
     write_section(
         project,
         "Spelunky",
-        [["x"] * 15] * 6
+        [["x"] * 15] * 8
         + [["Hustle", "Rizz", "Joy", "Courage", "Mindful", "Savvy"]]
         + [["y"]] * 30,
     )
     (project / "docs/unknown-indexes.md").write_text(
-        "| `Spelunky` | 6 | read, but by nothing that carries a name | 3 |\n",
+        "| `Spelunky` | 8 | read, but by nothing that carries a name | 3 |\n",
         encoding="utf-8",
     )
     found = questions.ragged_indexes("1.19")
     assert len(found) == 1
     assert found[0].section == "Spelunky"
-    assert found[0].index == 6
+    assert found[0].index == 8
     assert found[0].width == 6
     assert found[0].row == ["Hustle", "Rizz", "Joy", "Courage", "Mindful", "Savvy"]
 
