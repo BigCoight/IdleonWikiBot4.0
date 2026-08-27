@@ -22,6 +22,13 @@ class QuestName(Model):
     npc: str
     #: Which of the NPC's dialogue lines this quest is, from 0.
     dialogue_index: Count
+    #: The game's own name for the quest -- `Woodsman1` -- from
+    #: `SceneNPCquestOrder`, whose *n*th entry names the quest this row's
+    #: *n*th row describes. That is the same string `NpcRepo` carries on a
+    #: quest, so the two tables join directly rather than by position.
+    internal_name: str = ""
+    #: Whether the quest can be handed in again for its reward.
+    reclaimable: bool = False
     name: DisplayText
     difficulty: Count
 

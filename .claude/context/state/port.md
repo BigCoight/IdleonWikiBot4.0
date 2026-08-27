@@ -22,6 +22,37 @@ share, exactly one is poorer in the fork: `NpcHead`, missing `birthWeight`,
 `starSign` and `mothersMaidenName` -- the three fields decision 4 keeps by name.
 Every other shared model is identical or richer.
 
+### The rest of the unread tables worth having -- 2026-08-27
+
+Eleven more, taking the game's own coverage from **150 of 310 to 161**.
+
+| Repository | Table(s) | Rows | What it is |
+| --- | --- | ---: | --- |
+| `MapSceneRepo` | `MapMainNPC`, `MapAFKtargetSide`, `SceneTransitions`, `SceneNPCnodes` | 327 | Each map's NPC, its side target and where it leads. 270 maps have an NPC, 303 exits, 3 of them to a destination the game does not name |
+| `MainQuestRepo` | `MainQuests` | 56 | Three lists per NPC, none of them named anywhere |
+| `AccountWideQuestRepo` | `AccountWideQuests` | 95 | Quests that count once for the whole account |
+| `SteamAchievementRepo` | `AchSteam2Reg` | 130 | Which of the game's 420 achievements each Steam one comes from |
+| `SteamAchieveRepo` | `SteamAchieves` | 61 | Sixty-one rows of four numbers, deliberately **not** joined to the mapping above -- 130 against 61 lines up nowhere |
+| `RoyalResourceRepo` | `RoyalResources` | 80 | Four numbers a row and not one word in the table |
+
+**`QuestNameRepo` gained the join it never had.** `SceneNPCquestOrder` is 349
+long -- the same as the quest-info table -- and its *n*th entry is the
+**internal name** of the quest the *n*th row describes. That is the same string
+`NpcRepo` carries on a quest, so the two tables join directly instead of by
+`npc + dialogue index`.
+
+**Checked in both directions: 346 of 346 of the dialogue's quests are named by
+the order table**, and the two extras are exactly the two dialogue lines found
+at the start of this task that carry a quest title without being quests --
+Scripticus's `Git Gud` and Desert Davey's task-board introduction. Pinned as a
+test.
+
+`QuestsToRECLAIM` names the **40** quests that can be handed in again, which is
+now a field rather than a table nobody read.
+
+**Export: 150 repositories, 652 files, 32 problems.** 182 unnamed columns in 51
+tables now reach the developer, from 169 in 47.
+
 ### Eleven tables nothing had read, now read -- 2026-08-27
 
 The sweep below found 177 tables no repository declared. Eleven were worth

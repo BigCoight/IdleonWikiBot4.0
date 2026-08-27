@@ -98,7 +98,12 @@ Build `1.20a`. **2** save containers already answered (DNSM=cache, DummyNumbersS
 
 ## Unnamed columns still open
 
-**175** placeholder fields across **49** repositories, on **169** distinct columns of **47** sections. Asked per column, because a column two models both read is one question and not two.
+**188** placeholder fields across **53** repositories, on **182** distinct columns of **51** sections. Asked per column, because a column two models both read is one question and not two.
+
+### `AccountWideQuests`
+
+- `AccountWideQuests` column 1 -- AccountWideQuest.x1 (AccountWideQuestRepo)
+- `AccountWideQuests` column 2 -- AccountWideQuest.x2 (AccountWideQuestRepo)
 
 ### `AlchemyDescription`
 
@@ -247,6 +252,12 @@ Build `1.20a`. **2** save containers already answered (DNSM=cache, DummyNumbersS
 
 - `MTXinfo` column 4 -- GemShopItem.x1 (GemShopRepo)
 
+### `MainQuests`
+
+- `MainQuests` column 0 -- MainQuestLine.x1 (MainQuestRepo)
+- `MainQuests` column 1 -- MainQuestLine.x2 (MainQuestRepo)
+- `MainQuests` column 2 -- MainQuestLine.x3 (MainQuestRepo)
+
 ### `MarketExoticInfo`
 
 - `MarketExoticInfo` column 2 -- ExoticMarketUpgrade.x1 (ExoticMarketRepo)
@@ -305,6 +316,13 @@ Build `1.20a`. **2** save containers already answered (DNSM=cache, DummyNumbersS
 - `ResGridSquares` column 4 -- ResearchGridBonus.x3 (ResearchGridBonusRepo)
 - `ResGridSquares` column 5 -- ResearchGridBonus.x4 (ResearchGridBonusRepo)
 
+### `RoyalResources`
+
+- `RoyalResources` column 0 -- RoyalResource.x1 (RoyalResourceRepo)
+- `RoyalResources` column 1 -- RoyalResource.x2 (RoyalResourceRepo)
+- `RoyalResources` column 2 -- RoyalResource.x3 (RoyalResourceRepo)
+- `RoyalResources` column 3 -- RoyalResource.x4 (RoyalResourceRepo)
+
 ### `SigilDesc`
 
 - `SigilDesc` column 7 -- Sigil.x1 (SigilRepo)
@@ -338,6 +356,13 @@ Build `1.20a`. **2** save containers already answered (DNSM=cache, DummyNumbersS
 - `StarQuests` column 1 -- Constellation.x1 (ConstellationRepo)
 - `StarQuests` column 4 -- Constellation.x2 (ConstellationRepo)
 - `StarQuests` column 5 -- Constellation.x3 (ConstellationRepo)
+
+### `SteamAchieves`
+
+- `SteamAchieves` column 0 -- SteamAchieveRow.x1 (SteamAchieveRepo)
+- `SteamAchieves` column 1 -- SteamAchieveRow.x2 (SteamAchieveRepo)
+- `SteamAchieves` column 2 -- SteamAchieveRow.x3 (SteamAchieveRepo)
+- `SteamAchieves` column 3 -- SteamAchieveRow.x4 (SteamAchieveRepo)
 
 ### `SushiUPG`
 
