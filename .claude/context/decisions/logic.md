@@ -660,3 +660,68 @@ nonsense -- and `cache.DNSM.GrimoireTotLV += save.Grimoire[e++]` in
 `_rules.json`, which reads perfectly and says the loop counter steps a second
 time every iteration. It now reads `for r in range(len(CustomLists.GrimoireUpg)):`
 with `+= save.Grimoire[r]` under it.
+
+**A rule's `inputs:` header lists what that rule reads, and nothing else.** The
+maintainer, 2026-08-28, after asking why `Breeding.ShinyBonusS` shows `t` as both
+an input and a loop variable.
+
+It shows both because the game does. The bundle writes
+`for(t = e++, DNSM.PetszzBrDNq = t, s = 0, t = CustomLists.PetStats[…].length; s < t;)`
+-- the compiler reusing the enclosing function's own parameter slot as scratch.
+The rendering was faithful; the *header* was not, because it advertised `t` as
+an argument the rule takes.
+
+Measured on 1.20a, over 1,947 declared inputs across 975 rules:
+
+| | |
+| --- | ---: |
+| never appear in their rule at all | **1,303 (67%)** |
+| read and never written -- a genuine input | 561 |
+| written before ever being read -- the slot recycled | 50 |
+| read as the input, then reused | 33 |
+
+The header lists 594 names now, from 1,947, and **493 of the 975 rules print no
+`inputs:` line at all**. Three calls, each taken separately:
+
+- **Unused names go.** Decision 59 added this header to explain the free
+  variables in a body -- they are the dispatch function's parameters and the
+  rewriter strips the wrapper, so they read as free. A name that never appears
+  in the body explains nothing. A rule left with none prints no line rather than
+  an empty one, which would say the question was asked and came back blank.
+- **A name written before it is ever read goes silently**, like any other
+  unused one. It was never the caller's argument: in `ShinyBonusS` the real
+  input is `i`, and `t` is `for t in range(4)`. Marking it was offered and
+  refused -- one rule for the header, not two.
+- **A name read as the input and then reused stays, and says so**:
+  `inputs: t (read, then reused as a counter)`. `DungeonCalc.RNGdropID` branches
+  five ways on `t` before `t = 0` turns it into a counter, so dropping it would
+  claim the rule takes nothing while it dispatches on its argument. 33 names,
+  15 of them visibly reused on the page. Counting them as residue was offered
+  and refused: residue is engine garbage the pass could not turn into game logic
+  (decision 41), and this is a faithful rendering of what the game does.
+
+**Presentation-layer, as decision 59 established.** `Deciphered.reused` carries
+the flag for the two renderers and is not written to `_rules.json`, whose shape
+the archive and the logic diff already depend on (decision 48). The saved
+record's `params` narrows with the header, so the rule browser, the page and the
+CLI all say the same thing.
+
+---
+
+**The suite's shared decipherer is annotated against its own build's sections.**
+Task 31 moved thirty tests off the hard-coded `"1.19"` and onto the archive's
+newest capture; `tests/conftest.py:real_decipherer` was the one it missed, and
+it mattered more than the thirty.
+
+The bundle there is always `load_bundle()` -- whatever Steam has on disk -- so
+the version argument only ever chose which sections the *annotator* resolved
+names in. Pinned to `"1.19"`, it was deciphering today's build while naming its
+indices out of the previous build's tables: **the exact mismatch `cli/logic.py`
+refuses at the command line**, running unremarked inside the suite.
+
+It surfaced only when `generated/sections/1.19` was destroyed, and it surfaced
+as a lie -- 17 tests skipping with *"game bundle not available"* while the
+bundle loaded fine. Measured before repointing: **all 17 pass against `1.20a`
+and not one asserts a 1.19 value**, which is what "the argument never chose the
+corpus" means in numbers. 1,681 passed with 17 skipped becomes **1,698 passed
+with none**.

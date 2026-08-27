@@ -1,11 +1,11 @@
 """Fixtures shared across the suite.
 
-``Decipherer("1.19")`` parses roughly 24 MB of the installed game's minified
-JavaScript, about 8 seconds a time. It used to be constructed independently in
-five places over three files -- three times inside test bodies in
-``test_logic.py``, once in ``test_logic_markdown.py``, and once in a
-module-scoped fixture in ``test_residue.py`` -- so the suite paid that parse
-five times over for the same bundle. One session-scoped fixture makes it once.
+Deciphering the installed game parses roughly 24 MB of minified JavaScript,
+about 8 seconds a time. It used to be constructed independently in five places
+over three files -- three times inside test bodies in ``test_logic.py``, once in
+``test_logic_markdown.py``, and once in a module-scoped fixture in
+``test_residue.py`` -- so the suite paid that parse five times over for the same
+bundle. One session-scoped fixture makes it once.
 """
 
 from __future__ import annotations
@@ -40,15 +40,29 @@ def newest_capture_label() -> str:
 
 
 @pytest.fixture(scope="session")
-def real_decipherer() -> Decipherer:
-    """``Decipherer("1.19")`` over whatever build is installed, parsed once.
+def real_decipherer(newest_capture_label: str) -> Decipherer:
+    """The installed build, deciphered once and annotated against its own sections.
 
-    Not a pinned corpus: the ``version`` argument only selects which annotation
-    overrides ``"1.19"`` names, and the bundle itself is always
-    ``load_bundle()``, reading whatever Steam has on disk. Every test drawing on
-    this fixture is a statement about today's installed build, and it is shared
-    read-only -- nothing a test does to the returned ``Decipherer`` should carry
-    meaning between tests, since every other test in the run session sees the
+    The bundle is always ``load_bundle()``, whatever Steam has on disk, so every
+    test drawing on this fixture is a statement about today's installed build.
+    The ``version`` argument chooses which extracted sections the *annotator*
+    resolves index names in, and it used to be the string ``"1.19"``.
+
+    That was the mismatch ``cli/logic.py`` refuses at the command line, running
+    unremarked inside the suite: today's bundle annotated against the previous
+    build's tables. It went unnoticed while ``generated/sections/1.19`` still
+    existed, and turned into 17 tests skipping with "game bundle not available"
+    the moment it did not -- a message that was untrue in both halves, since the
+    bundle was there and the corpus was not the thing missing.
+
+    Measured before repointing it: all 17 pass against ``1.20a`` and not one
+    asserts a 1.19 value, which is what it means to say the argument never chose
+    the corpus. Task 31 moved thirty other tests onto
+    :func:`newest_capture_label` for the same reason and this fixture was the one
+    it missed.
+
+    Shared read-only -- nothing a test does to the returned ``Decipherer`` should
+    carry meaning between tests, since every other test in the session sees the
     same instance.
 
     The caught exceptions are deliberately narrow. A bare ``except Exception``
@@ -57,6 +71,6 @@ def real_decipherer() -> Decipherer:
     this fixture, silently, for the whole session.
     """
     try:
-        return Decipherer("1.19")
+        return Decipherer(newest_capture_label)
     except (GameNotFound, FileNotFoundError, OSError):  # pragma: no cover
         pytest.skip("game bundle not available")
