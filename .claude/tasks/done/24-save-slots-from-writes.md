@@ -1,6 +1,11 @@
 # Task 24 — Infer the save slots from what the game writes into them
 
-**Status: ready. This reopens decision 76, deliberately.** That decision closed
+**Status: done, 2026-08-27.** What the brief got right, what it got wrong, and
+what the question round settled are recorded at the foot of this file. The
+decisions are in `context/decisions/identification.md` under "Task 24's
+decisions"; the measurements are in `context/state/findings.md`.
+
+**This reopens decision 76, deliberately.** That decision closed
 the numbered save slots as a dead end on 2026-08-25, and it was right on the
 evidence it had. Two things changed.
 
@@ -173,3 +178,46 @@ routes to one answer.
 Decisions 22, 24, 65, 67 and 76 in `context/decisions/identification.md` and
 `foundations.md`; `docs/architecture.md` for what the earlier attempt measured;
 `extract/` for the parser this rests on.
+
+
+## What landed, and where the brief was wrong
+
+**Done.** `extract/writes.py` and `extract/save_keys.py` parse the writes and the
+save-key table; `extract/save_key_pass.py` makes the latter a section;
+`tools/save_slots.py` and `tools/save_slot_report.py` rank the evidence into
+`docs/save-slots.md`; `overrides/save_indexes.toml` holds 135 hand-transcribed
+names, all `proposed`; `logic/annotate.py` prints the confirmed ones, of which
+there are none yet.
+
+**Four questions were put to the maintainer and answered.**
+
+- *A TypeScript parser for the harvest?* **No -- harvest by hand.** 759 of
+  `idleon-efficiency`'s 774 `.ts`/`.tsx` files fail under our JavaScript grammar,
+  so the choice was a new dependency or a person, and the maintainer chose the
+  person.
+- *Where does the save-key map live?* **A new extracted section, `_savekeys.json`.**
+- *Proposal-side only, or annotate too?* **Annotate too.** Built; inert until a
+  name is confirmed.
+- *Round size?* **No cap.** 595 proposals, grouped by evidence kind.
+
+**Three things the brief had wrong, all measured rather than argued.**
+
+1. **The save-key mapping does not have to come from `idleon-efficiency`. The
+   game ships it.** `addSaveEntryList("OptLacc", getGameAttribute("OptionsListAccount"))`,
+   199 calls, 175 entries. The brief called the mapping "a deliverable in its own
+   right" and pointed at the wrong source for it.
+2. **That project reads 156 `data.get` keys, not 160 save keys. Only 69 are save
+   keys**; the rest are its own domain-model names. And only five of the 69 carry
+   numeric-index bindings worth harvesting, which is why 135 entries came out
+   rather than the estimated 170 across 28 keys.
+3. **8,077 literal-index writes, not 8,138.** The larger figure counts writes
+   whose index is computed at run time, which name nothing.
+
+**The brief's two named slots both came out.** `OptionsList[5]` is a minigame
+hiscore, written from `FamilyValuesMap.MinigameHiscores`. `OptionsList[1]` is a
+counter -- and getting it to say so needed counter-shape to outrank a
+value-write, because it is *also* seeded from `OptionsListAccount[0] - 1`.
+
+**Deliberately not done.** The three deferred off-by-ones were not touched.
+Containers that are never written were reported and left. No proposal was
+promoted to `confirmed`; that is the maintainer's edit and the loop's next turn.

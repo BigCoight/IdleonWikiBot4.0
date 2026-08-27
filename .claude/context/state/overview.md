@@ -7,6 +7,9 @@ Measured, not estimated. Re-measure before trusting it.
 - Extraction is fully AST-based and handles the minified Steam bundle and the
   prettified historical codefiles identically. 308 sections from 685 candidates --
   308 rather than 307 since `_scenes` joined `_assets` and `_resources`.
+  A fifth pass joined them on 2026-08-27: `_savekeys`, **175 entries across 174
+  keys**, which is what the cloud save calls each engine attribute. On the
+  current install that reads **314 sections from 710 candidates**.
 - 78 repositories build. Re-measured 2026-08-26 on 1.20a: **30,389 rows, 29,751
   keyed, 20 problems** -- 15 genuine duplicate names in the game's own data and
   5 counting the items whose `typeGen` no model claims (decision 79). Zero
@@ -108,13 +111,25 @@ Measured, not estimated. Re-measure before trusting it.
   `Spelunky[34]`, `Spelunky[37]`, `HolesInfo[52]`. The maintainer deferred these on
   2026-08-25 — "leave them for now" — so the bindings stand and the item is open
   on purpose.
+- **595 save slots proposed and none confirmed**, in `docs/save-slots.md`.
+  Task 24, 2026-08-27, reopening the dead end below. 949 slots are written
+  somewhere in the bundle; 368 of those only ever with a constant, and 648 more
+  are read and never written, which is the ceiling nothing moves. 135 names are
+  transcribed by hand from `idleon-efficiency` and 110 of them are reached
+  independently by a write. Confirm into `overrides/save_indexes.toml`; only a
+  `confirmed` entry is printed in the logic, so no formula has changed yet.
 
-Two items left this list on 2026-08-25 and are not coming back:
+One item left this list on 2026-08-25 and is not coming back:
 
 - **`scenes.mbs` reads.** `extract/scenes.py`, `_scenes.json`, and a fourth
   `AssetRepo` naming route. 318 files named. See below.
-- **Save-state slots are a dead end**, recorded as a settled limit in
-  `docs/architecture.md` rather than as work that might one day close.
+
+And one came back:
+
+- **Save-state slots were a dead end** and were reopened on 2026-08-27, on two
+  stated grounds: the developer has no documentation to ask for, and the route
+  the closure named had never been measured. See `docs/architecture.md`, which
+  keeps the closure and the reopening in one place.
 
 
 ## Task 19, measured 2026-08-26

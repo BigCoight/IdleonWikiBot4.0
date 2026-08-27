@@ -377,7 +377,11 @@ soon as an entry 12 was identified. It now skips anything behind `save.`.
 `CustomLists` and `CustomMaps` are the only two attributes holding shipped data;
 everything else read through `getGameAttribute` gets the prefix.
 
-#### The 372 slots are a dead end, and that is the finding
+#### The 372 slots were closed as a dead end, and were reopened on 2026-08-27
+
+**Read the rest of this section first: it is still correct, and it is still the
+protection.** What changed is the last paragraph's route, which had been guessed
+at rather than measured. The reopening is Task 24; the results are below it.
 
 Recorded on 2026-08-25 as a settled limit rather than outstanding work, so it
 stops being re-raised as a backlog item that might one day close.
@@ -403,6 +407,55 @@ protection, and it works by saying the search is futile rather than unfinished.
 Anything better needs the game's *writes*, not its reads, and that is a different
 analysis over a different part of the bundle. If it is ever attempted it starts
 here, not from the assumption that the tables can be matched up by name.
+
+#### What the writes turned out to hold
+
+Task 24, 2026-08-27. The sentence above was right about the route and wrong about
+its size, and the difference is why nobody had followed it: the deciphered rules
+corpus holds **22** indexed writes, because it holds formulas, which read. A pass
+over the whole bundle finds **8,077**, across **949 distinct slots**. Anyone
+starting from that sentence would have looked at the 22, found nothing, and closed
+the subject again.
+
+`extract/writes.py` collects them as AST nodes -- the assignment, its right-hand
+side, and the function it sits in -- and `tools/save_slots.py` ranks what that is
+worth into `docs/save-slots.md`. Measured on `f189f5ea7665`:
+
+| | Slots |
+| --- | ---: |
+| Containers with a numbered slot | 122 |
+| **Written somewhere in the bundle** | **949** |
+| -- proposed, with evidence named | 595 |
+| -- written only with constants, so unnameable this way | 368 (282 flags) |
+| **Read but never written -- untouchable by this method** | **648** |
+| Distinct slots seen at all | 1,597 |
+
+The two the reopening claimed were legible both are. `OptionsList[5]` is written
+four times from `FamilyValuesMap.MinigameHiscores[0..3]`; `OptionsList[1]` is
+stepped by one in `_event_Attacks`, and is a counter rather than the container it
+is also seeded from.
+
+**The `save.` prefix is unchanged and is still the protection.** A slot takes a
+name only when a person confirms one into `overrides/save_indexes.toml`; nothing
+in the table above binds anything, and the shipped-table route this section warns
+about is still refused outright.
+
+#### The cloud save's own key table
+
+The same pass answered a question this project had not been able to ask. The save
+file does not use the engine's names -- it stores `OptLacc` where the code says
+`OptionsListAccount` -- and the game ships the mapping in its serialiser:
+
+```js
+u.addSaveEntryList("OptLacc", a.engine.getGameAttribute("OptionsListAccount"))
+```
+
+**175 entries across 174 keys**, extracted to `sections/<version>/_savekeys.json`
+like any other section, so a key added or renamed in a patch shows up in the
+patch report. 118 are plain keys; 57 are per-character prefixes, built by
+appending the character index (`"OptL" + DummyText3`). One key, `PldTraps`, is
+serialised from two attributes and keeps both rows, because that is what the game
+does.
 
 ## Conventions
 
