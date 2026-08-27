@@ -43,6 +43,11 @@ release that made the move says so in its own entry.
 
 ---
 
+## 4.25.3 — 2026-08-27
+
+- Added Task 23: a whole rule shown as one 1,800-character line still hides the
+  change. Measured on `KillPerKill` — 80 characters changed of 3,580 shown.
+
 ## 4.25.2 — 2026-08-27
 
 - Board swept and re-measured at 4.25.1: porting 130/159, naming 36/304.
