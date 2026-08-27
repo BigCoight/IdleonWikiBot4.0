@@ -22,7 +22,91 @@ share, exactly one is poorer in the fork: `NpcHead`, missing `birthWeight`,
 `starSign` and `mothersMaidenName` -- the three fields decision 4 keeps by name.
 Every other shared model is identical or richer.
 
-### Coverage, re-measured 2026-08-27 after the two-section batch
+### Coverage, final for this task -- 2026-08-27
+
+**130 of 159 -- 82%**, from 75 of 160 (47%) when the task began.
+
+| Bucket | Count |
+| --- | ---: |
+| Ported under the same name | 119 |
+| Renamed, evidenced by a shared section | 11 |
+| Dropped, or moved to `overrides/` | 6 |
+| Outstanding | 29 |
+| **Total in the fork** | **165** |
+
+**Export: 133 repositories, 585 files, 31 problems.**
+
+**Every repository that can be ported is ported.** The 29 outstanding are not
+work anybody has left undone; each waits on an answer:
+
+| Why | Count |
+| --- | ---: |
+| Reads a ragged-section index nobody has named | 24 |
+| Behind one of those | 3 (`NinjaItemRepo`, `SummonEnemyRepo`, `TalentTreeRepo`'s siblings) |
+| Not a parsed section -- transcribed from the bundle's actor setup | 2 (`OrionMegafeatherRepo`, `PoppyMegafishRepo`) |
+
+The 24 read 8 unnamed `HolesInfo` indices, 19 `Spelunky` ones and a handful in
+`NinjaInfo` and `SummonEnemies`. **The logic cannot name them**: `_rules.json`
+reads 16 `HolesInfo` indices and every one is already in the override, and none
+of the unnamed ones appears at all. They are developer questions.
+
+### Two things thought blocked that were not
+
+**`atkMoveMap` was never missing.** It was recorded as "not extracted in 1.19"
+and treated as blocked for most of this task. The bundle reads
+`nb.atkMoveMap = new l, nb.addAtkMoveDef("BLAH", {...})`, and `addAtkMoveDef` is
+one of the registering methods `extract/shims.py` already handles -- so all 93
+attack moves have been sitting in `scripts.CustomMaps` since that shim was
+written. `ActiveTalentRepo` needed no extractor change at all.
+
+**Five ragged indices name themselves.** `Research[30]` is 63 sushi names and
+`[36]` their unlock descriptions; `Spelunky[6]`, `[7]` and `[14]` are 15 tunnel
+names, boss depths and lore lines. No logic rule reads any of them, so `rule`
+evidence was never going to arrive. They are recorded with
+`evidence = "content"` -- a kind this project did not have before -- and each
+carries a note saying what its contents are. That unblocked `SushiRepo` and
+`TunnelRepo`.
+
+### The four aggregators
+
+| | |
+| --- | --- |
+| `SourceRepo` | 3,654 sources for 1,736 items across ten routes |
+| `ItemRepo` | 2,458 items -- the far side of decision 78's 14-repository closure |
+| `EnemyRepo` | 410 monsters joined to five tables |
+| `UsesRepo` | 1,944 uses across 647 items, the sources read backwards |
+
+Neither aggregator copies a display name it did not compute. 3.0's `UsesRepo`
+stored rendered strings like `"Boxing Gloves Recipe"` beside every reference.
+
+### 3.0 defects corrected, measured
+
+| | |
+| --- | --- |
+| `str.strip("$$NEWLINE$$")` takes a *character set* | 41 of 95 NPC head values lost their first letter. 37 restored; the four reading `ee` rolled fresh, because Lee, Nee and Wee are all real |
+| quest difficulty read as `diff[0]` | three quests at difficulty 10 published as 1 |
+| `FishPoolRepo` keyed on the fish | two pools list one fish in all four slots; six of twenty rows collided away |
+| `HoleBuildingRepo` zipped 107 buildings against 106 orders | the odd one out vanished |
+| `TaskShopDescRepo` keyed on the group index | five of every six rows never reached the export |
+| a bare `return` inside `TaskUnlocksRepo`'s loop | would abandon the whole build |
+| `next(filter(...))` in `StarSignsRepo` | raises `StopIteration` on a sign with no interface row |
+| `GodInfoRepo` followed each row's `bonusIndex` | and copied another row's three bonus fields over the god's own |
+| a colosseum enemy's quantity read from column 2 | column 2 is the platform; the quantity is column 1 |
+| `ItemSetRepo` published a `The` set | 19 items that merely start with an article |
+| a vial paired with the quantity run | came out as `Copper` times `OrangeBrew` |
+| `PetRepo` indexed four lists by unlock order with no bounds test | one of them at `unlockOrder - 1` |
+| `LabBonusRepo`'s `12 + 11 + 1 - 1` | whose `- 1` carried a comment saying it worked around 3.0's own reader |
+| `ConstellationRepo`'s `1 + n - 12`, `- 23`, `- 34` | a table of row positions written as arithmetic, with a dead branch, skipping the letter `F` |
+| `TalentTreeRepo`'s literal 615 | which is 41 classes times 15, and is derived now |
+
+### `f` is the game's blank
+
+Not an artefact of reading the bundle: it ships
+`"4th_Bucket! 1 2 3000 f Adds_yet_another_bucket_at_the_Well!"` as one string.
+196 occurrences across 8 sections, always where a number belongs. `GemCostNum`
+joined it, from the gem shop's unwritten rows.
+
+### Coverage, measured 2026-08-27 after the two-section batch (superseded)
 
 **93 of 160 -- 58%**, from 89 (56%), 81 (51%) and 75 (47%). 67 outstanding.
 `DungeonPassiveRepo`, `IslandInfoRepo`, `StarSignRepo`, `TomeRepo` -- the
