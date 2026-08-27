@@ -10,7 +10,7 @@ from idleonwikibot.extract.source import load_bundle
 from idleonwikibot.logic.annotate import Annotator
 from idleonwikibot.logic.dispatch import Branch, logic_functions
 from idleonwikibot.logic.engine_names import engine_classes
-from idleonwikibot.logic.inputs import names_for
+from idleonwikibot.logic.inputs import names_for, shown_inputs
 from idleonwikibot.logic.rewrite import Rewriter
 from idleonwikibot.logic.simplify import simplify_counted
 from idleonwikibot.logic.spans import Spans
@@ -47,14 +47,34 @@ class Deciphered:
     calls: list[str]
     state: list[str]
     size: int
-    #: The formula's inputs, in order -- the caller's arguments to this rule. See
-    #: `logic.dispatch.Branch.params` for why the dispatch key is not among them.
+    #: The inputs this rule actually reads, in the signature's order. The
+    #: enclosing function's other parameters are left out: they are declared for
+    #: every branch and touched by few, and a header naming a variable that does
+    #: not appear explains nothing (see `logic.inputs.shown_inputs`).
     params: list[str] = field(default_factory=list)
+    #: Of those, the ones the rule reads and then reuses for something else.
+    #: Carried so the header can say so, and not written to `_rules.json`: it is
+    #: a fact about the rendering, and the saved record's shape is what the
+    #: archive and the logic diff already depend on (decision 48).
+    reused: list[str] = field(default_factory=list)
+
+    def input_line(self) -> str:
+        """The inputs, with a reused one saying so.
+
+        `DungeonCalc.RNGdropID` branches five ways on `t` and then does `t = 0`
+        and loops on it. Both meanings are on the page, so the name has to stay
+        listed and has to carry the warning; without it a reader carries the
+        input's meaning down past the assignment.
+        """
+        return ", ".join(
+            f"{p} (read, then reused as a counter)" if p in self.reused else p
+            for p in self.params
+        )
 
     def render(self, width: int = 96) -> str:
         lines = [f"{self.function}.{self.key}", "=" * (len(self.function) + len(self.key) + 1), ""]
         if self.params:
-            lines += [f"inputs: {', '.join(self.params)}", ""]
+            lines += [f"inputs: {self.input_line()}", ""]
         lines.append(_wrap(self.formula, width))
         if self.calls:
             lines += ["", "calls: " + ", ".join(self.calls)]
@@ -185,6 +205,7 @@ class Decipherer:
             )
             rewritten = self.rewriter.rewrite(branch.body, inputs.shown)
             simplified, spans = simplify_counted(rewritten.text)
+            shown = shown_inputs(branch.params, branch.body, simplified)
             for counter in fields(Spans):
                 setattr(
                     self.spans,
@@ -198,7 +219,8 @@ class Decipherer:
                 calls=sorted(rewritten.calls),
                 state=sorted(rewritten.state),
                 size=branch.size,
-                params=[inputs.shown.get(p, p) for p in branch.params],
+                params=[inputs.shown.get(p, p) for p in shown.kept],
+                reused=[inputs.shown.get(p, p) for p in shown.reused],
             )
         available = ", ".join(b.key for b in self.keys(function)[:10])
         raise KeyError(f"{function} has no branch {key!r}. Some it does have: {available}")

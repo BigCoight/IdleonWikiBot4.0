@@ -270,8 +270,43 @@ class TestAgainstTheRealBundle:
         self, real_decipherer: Decipherer
     ) -> None:
         # `AtomCollider(e, t, i)`: `t` selects the bonus and indexes the tables.
+        # `i` is declared by the enclosing dispatch function and never appears
+        # in this branch, so it is left out -- the header exists to explain the
+        # free variables in the body, and a name that is not in the body
+        # explains nothing. The expectation changed deliberately.
         result = real_decipherer.decipher("AtomCollider", "AtomBonuses")
-        assert result.params == ["t", "i"]
+        assert result.params == ["t"]
+        assert result.reused == []
+
+    def test_a_reused_input_is_listed_and_flagged(
+        self, real_decipherer: Decipherer
+    ) -> None:
+        # `DungeonCalc.RNGdropID` branches five ways on `t` and then does
+        # `t = 0` and loops on it. Both meanings are on the page, so the name
+        # stays listed and says so; dropping it would claim the rule takes
+        # nothing while it dispatches on its argument.
+        result = real_decipherer.decipher("DungeonCalc", "RNGdropID")
+        assert result.params == ["t"]
+        assert result.reused == ["t"]
+        assert result.input_line() == "t (read, then reused as a counter)"
+
+    def test_an_input_the_rule_only_uses_as_scratch_is_not_listed(
+        self, real_decipherer: Decipherer
+    ) -> None:
+        # `Breeding.ShinyBonusS` declares `t, i, s`. `t` is written before it is
+        # ever read -- the compiler recycling the parameter slot as
+        # `for t in range(4)` -- and `s` never appears. `i` is the real input.
+        result = real_decipherer.decipher("Breeding", "ShinyBonusS")
+        assert result.params == ["i"]
+
+    def test_a_rule_that_reads_none_of_its_inputs_prints_no_header(
+        self, real_decipherer: Decipherer
+    ) -> None:
+        # 493 of the 975 rules that declare inputs. An empty line is worse than
+        # no line: it says the question was asked and came back blank.
+        result = real_decipherer.decipher("Summoning", "GrimoireUpgTotal")
+        assert result.params == []
+        assert "inputs:" not in result.render()
 
 
 class TestInlining:

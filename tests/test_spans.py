@@ -31,7 +31,7 @@ class TestASpanTheTreeProves:
 
     def test_an_offset_index_notes_the_slots_the_loop_walks(self) -> None:
         assert spanned(loop("save.TowerInfo[9 + s] = 1", "9")) == (
-            "for s in range(9):    # walks save.TowerInfo[9..17]\n"
+            "for s in range(9): # walks save.TowerInfo[9..17]\n"
             "    save.TowerInfo[9 + s] = 1"
         )
 
@@ -61,8 +61,8 @@ class TestASpanTheTreeProves:
             "        save.X[s] = save.Y[i]\n"
         )
         outer, inner = spanned(text).split("\n")[:2]
-        assert outer == "for s in range(4):    # walks save.X[0..3]"
-        assert inner.strip() == "for i in range(3):    # walks save.Y[0..2]"
+        assert outer == "for s in range(4): # walks save.X[0..3]"
+        assert inner.strip() == "for i in range(3): # walks save.Y[0..2]"
 
     def test_an_expression_bound_keeps_its_expression(self) -> None:
         # A bound that is itself a read is more use than the letter, even
