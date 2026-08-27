@@ -9,6 +9,7 @@ from idleonwikibot.extract.locate import parse
 from idleonwikibot.extract.source import load_bundle
 from idleonwikibot.logic.annotate import Annotator
 from idleonwikibot.logic.dispatch import Branch, logic_functions
+from idleonwikibot.logic.engine_names import engine_classes
 from idleonwikibot.logic.inputs import names_for
 from idleonwikibot.logic.rewrite import Rewriter
 from idleonwikibot.logic.simplify import simplify
@@ -117,7 +118,10 @@ class Decipherer:
         self.tree = parse(self.source)
         self.functions = logic_functions(self.tree, self.source)
         self.rewriter = Rewriter(
-            self.source, rename=RENAME, names=readable_names()
+            self.source,
+            rename=RENAME,
+            names=readable_names(),
+            engine=engine_classes(self.tree, self.source),
         )
         self.annotator = Annotator(
             Version(version, sections_root), rename=RENAME, with_proposals=with_proposals

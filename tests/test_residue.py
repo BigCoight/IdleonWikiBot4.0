@@ -121,4 +121,24 @@ class TestTheRealCorpus:
         # detector stopped looking" have to be told apart after a game patch.
         found = counts(residue_of(rules))
         assert found["has-own-property"] == 0
+        # Task 27 closed the constructors: every `new l()` is now `new
+        # StringMap()`, because the bundle registers the class under that name.
+        assert found["engine-constructor"] == 0
         assert set(found) == set(PATTERNS)
+
+    def test_a_named_engine_class_is_no_longer_a_leaked_namespace(
+        self, rules: dict[str, str]
+    ) -> None:
+        # The category went in before the fix so the before and after were both
+        # measured: 95 rules carried a minified receiver, and what survives is
+        # methods on values the formula computed -- an actor, a string, an array
+        # -- which have no name to give them.
+        assert counts(residue_of(rules))["engine-namespace"] <= 6
+
+    def test_the_haxe_cast_is_left_exactly_where_it_was(
+        self, rules: dict[str, str]
+    ) -> None:
+        # Decision 61. Naming `n` would have rewritten 415 sites of a category
+        # this project has decided not to touch until somebody proves the cast
+        # never changes a value.
+        assert sum(body.count("n.__cast(") for body in rules.values()) == 415
