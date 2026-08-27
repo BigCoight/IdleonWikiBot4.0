@@ -37,8 +37,9 @@ from dataclasses import dataclass, field
 from typing import Any
 
 from idleonwikibot.diff.data import MISSING, ExportDiff, RepoDiff
-from idleonwikibot.diff.logic import LogicDiff, RuleChange
+from idleonwikibot.diff.logic import NOT_ISOLATED, LogicDiff, RuleChange
 from idleonwikibot.diff.presentation import RowStyle, style_for
+from idleonwikibot.diff.whole import MarkedLine
 
 #: How much of one value is shown before it is cut. A description field runs to
 #: a paragraph, and a changelog that wraps is a changelog nobody finishes.
@@ -113,6 +114,14 @@ class RuleLine:
     #: The rule's own name, without the function it lives in.
     name: str
     edits: tuple[EditLine, ...] = ()
+    #: The whole rule, marked, for a change the term matcher could not isolate.
+    #: Empty for every rule whose edits are whole terms, and when it is filled
+    #: ``edits`` is empty -- the two are alternatives, not a rule shown twice.
+    whole: tuple[MarkedLine, ...] = ()
+    #: Why the rule is shown whole. Carried on the structure rather than left to
+    #: each renderer, because it is content: it is the sentence that stops the
+    #: block reading as though the rule itself had been rewritten.
+    why: str = ""
 
 
 @dataclass
@@ -182,9 +191,11 @@ class PatchPages:
     repositories: int = 0
     #: Rules the logic comparison found unchanged.
     unchanged_rules: int = 0
-    #: Rule changes with a settled reading, and those without.
+    #: Rule changes with a settled reading, those without, and those inside a
+    #: rule shown whole. The three add up to every term change the patch made.
     read: int = 0
     raw: int = 0
+    whole: int = 0
 
     @property
     def pages(self) -> list[Page]:
@@ -297,10 +308,27 @@ def data_pages(diff: ExportDiff, limit: int = PAGE_LIMIT) -> list[Page]:
 # the logic side
 
 
-def _edits(change: RuleChange) -> tuple[EditLine, ...]:
-    return tuple(
-        EditLine(kind=edit.kind, reading=edit.read(), maths=edit.maths)
-        for edit in change.edits()
+def _rule_line(change: RuleChange) -> RuleLine:
+    """One changed rule: its term lines, or the whole rule when they broke.
+
+    A rule the term matcher cut through gets no term lines at all. Printing the
+    good ones beside the whole rule would report the same change twice, and
+    printing the broken one is what this exists to stop.
+    """
+    if not change.isolated():
+        return RuleLine(
+            kind="changed",
+            name=change.rule,
+            whole=change.marked(),
+            why=NOT_ISOLATED,
+        )
+    return RuleLine(
+        kind="changed",
+        name=change.rule,
+        edits=tuple(
+            EditLine(kind=edit.kind, reading=edit.read(), maths=edit.maths)
+            for edit in change.edits()
+        ),
     )
 
 
@@ -344,9 +372,7 @@ def logic_pages(diff: LogicDiff, limit: int = PAGE_LIMIT) -> list[Page]:
         by_function.setdefault(function, []).append(RuleLine("removed", rule))
         counts.setdefault(function, [0, 0, 0])[1] += 1
     for change in diff.changed:
-        by_function.setdefault(change.function, []).append(
-            RuleLine("changed", change.rule, _edits(change))
-        )
+        by_function.setdefault(change.function, []).append(_rule_line(change))
         counts.setdefault(change.function, [0, 0, 0])[2] += 1
 
     for function in sorted(by_function):
@@ -387,5 +413,6 @@ def build(
     if logic is not None:
         pages.logic = logic_pages(logic, limit)
         pages.unchanged_rules = logic.unchanged
-        pages.read, pages.raw = logic.readings()
+        tally = logic.readings()
+        pages.read, pages.raw, pages.whole = tally.read, tally.raw, tally.whole
     return pages

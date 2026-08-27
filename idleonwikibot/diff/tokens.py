@@ -42,25 +42,33 @@ def _render(parts: list[str]) -> str:
             or (part in "([" and (out[-1].isalnum() or out[-1] in "_)]"))
         )
         out += part if joined else " " + part
-    return _balance(out)
+    return out
 
 
-def _balance(text: str) -> str:
-    """Close the brackets an extracted fragment left open.
+def balanced(text: str) -> bool:
+    """Whether every bracket in a fragment closes, and none closes too early.
 
-    A run of changed tokens is a slice out of the middle of an expression, so it
-    routinely opens brackets it does not close. Closing them makes the fragment
-    readable; dropping the unmatched closers at the front does the same.
+    This is the whole test for whether a fragment is a term. A run of changed
+    tokens is a slice out of the middle of an expression, and where the rule is
+    a procedure rather than a formula the slice routinely cuts an expression in
+    half: `RoyalG("StatueBon", 2, 0) / 100) * (1 +)` is what that looks like.
+    Bracket balance catches every one of them, needs no parse tree, and is
+    exact -- which is why it is preferred to anything cleverer.
+
+    Earlier this module closed such brackets by appending the missing closers.
+    That made a broken slice *look* like a term, which is the failure the check
+    exists to stop; the closers that are genuinely there are taken by
+    :func:`_span` instead, and the ones that are not are now a finding.
     """
-    while text[:1] in (")", "]"):
-        text = text[1:].lstrip()
-    stack: list[str] = []
+    depth = 0
     for char in text:
         if char in "([":
-            stack.append(")" if char == "(" else "]")
-        elif char in ")]" and stack and stack[-1] == char:
-            stack.pop()
-    return text + "".join(reversed(stack))
+            depth += 1
+        elif char in ")]":
+            depth -= 1
+            if depth < 0:
+                return False
+    return depth == 0
 
 
 def _meaningful(parts: list[str]) -> list[tuple[str, int]]:
@@ -70,10 +78,29 @@ def _meaningful(parts: list[str]) -> list[tuple[str, int]]:
     ]
 
 
+def _depth(parts: list[str]) -> int:
+    return sum(1 for p in parts if p in "([") - sum(1 for p in parts if p in ")]")
+
+
 def _span(
     parts: list[str], kept: list[tuple[str, int]], start: int, end: int
 ) -> str:
-    """The original text behind a run of meaningful tokens."""
+    """The original text behind a run of meaningful tokens.
+
+    The run is bounded by meaningful tokens, so a closing bracket that belongs
+    to the fragment but sits after its last one -- the `)` of
+    `* max(0.2, 1 - Companions(57) / 100)` -- falls outside it. Those are taken
+    in, because they really are there in the build's own text. Closers that are
+    *not* adjacent are left alone: a fragment missing one of those is a slice
+    through the middle of an expression, and :func:`balanced` is what says so.
+    """
     if start >= end:
         return ""
-    return _render(parts[kept[start][1] : kept[end - 1][1] + 1])
+    first, last = kept[start][1], kept[end - 1][1]
+    while (
+        _depth(parts[first : last + 1]) > 0
+        and last + 1 < len(parts)
+        and parts[last + 1] in ")]"
+    ):
+        last += 1
+    return _render(parts[first : last + 1])

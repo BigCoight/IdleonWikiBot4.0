@@ -7,10 +7,13 @@ from pathlib import Path
 
 import pytest
 
+from idleonwikibot.diff import changelog
 from idleonwikibot.diff.assets import diff_assets
 from idleonwikibot.diff.canonical import normalise, unbracketed
 from idleonwikibot.diff.data import diff_exports, diff_keyed, diff_repo, load_keyed
-from idleonwikibot.diff.logic import diff_rules
+from idleonwikibot.diff.logic import NOT_ISOLATED, TermEdit, diff_rules
+from idleonwikibot.diff.tokens import balanced
+from idleonwikibot.diff.whole import mark
 from idleonwikibot.logic.rules import RuleRecord, load_rules, write_rules
 
 # ----------------------------------------------------------------------
@@ -315,10 +318,14 @@ def only_change(old: str, new: str) -> list[str]:
 
 
 def test_an_added_term_is_named_rather_than_the_whole_formula() -> None:
+    # The operator leads, whichever end the term matcher left it on. Which end
+    # that is depends on where the run of changed tokens happened to open, not
+    # on anything the game did, so the same term would otherwise be written two
+    # ways in the same report.
     assert only_change(
         "return 1 + (Spelunk[46].length + (10 * Summoning(30))) / 100",
         "return 1 + (Spelunk[46].length + (Companions(31) + 10 * Summoning(30))) / 100",
-    ) == ["added    Companions(31) +"]
+    ) == ["added    + Companions(31)"]
 
 
 def test_a_retuned_constant_is_reported_as_a_value() -> None:
@@ -383,3 +390,148 @@ def test_a_save_slot_is_not_named_from_a_table_that_shares_its_name() -> None:
         annotator.annotate_indexes("CustomLists.Research[12]")
         == "CustomLists.Research[12 = SomeTableEntry]"
     )
+
+
+# ----------------------------------------------------------------------
+# one edit per line, and no broken slices
+# ----------------------------------------------------------------------
+
+
+#: `ArbitraryCode.CrystalSpawn`, exactly as 1.19 and 1.20 deciphered it. A real
+#: extracted pair rather than an invented one: what makes this hard is where the
+#: token matcher chooses to open and close its runs, and an invented formula
+#: aligns differently and stops testing the thing.
+CRYSTAL_OLD = (
+    'return (5 * Summoning("EventShopOwned", 42, 0) '
+    "+ (1 + Talent(1, 26 = CMON OUT CRYSTALS) / 100) "
+    "* (1 + (save.DNSM.BoxRewards.CrystalSpawn + Shrine(6 = Crescent Shrine)) / 100) "
+    "* (1 + Talent(1, 619 = CRYSTALS 4 DAYYS) / 100) "
+    '* (1 + StampBonus("CrySpawn") / 100) '
+    "* (1 + CardBonus(14 = +{% Crystal Mob Spawn Chance) / 100)) / 2000"
+)
+
+CRYSTAL_NEW = (
+    'return (5 * Summoning("EventShopOwned", 42, 0) '
+    "+ (1 + Talent(1, 26 = CMON OUT CRYSTALS) / 100) "
+    "* (1 + (save.DNSM.BoxRewards.CrystalSpawn + (Shrine(6 = Crescent Shrine) "
+    "+ (Companions(171 = Armadillo) "
+    "+ CardBonus(14 = +{% Crystal Mob Spawn Chance)))) / 100) "
+    "* (1 + Talent(1, 619 = CRYSTALS 4 DAYYS) / 100) "
+    '* (1 + StampBonus("CrySpawn") / 100)) / 2000'
+)
+
+
+def test_two_bonuses_arriving_together_are_two_edits() -> None:
+    # One line held `Companions(171) + CardBonus(14)` and called both of them
+    # added. Only the companion was.
+    kinds = [edit.describe().split()[0] for edit in _crystal()]
+    assert kinds == ["added", "moved"]
+
+
+def _crystal() -> list[TermEdit]:
+    result = diff_rules({"Fn.R": CRYSTAL_OLD}, {"Fn.R": CRYSTAL_NEW})
+    (change,) = result.changed
+    assert change.isolated()
+    return change.edits()
+
+
+def test_an_add_and_a_remove_of_the_same_term_is_one_move() -> None:
+    # The pair that made this task exist. Verified against the live formula:
+    # `CardBonus(14)` is still in the rule after 1.20, inside the shared
+    # crystal-spawn pool. Reported as a removal it says the card no longer helps
+    # crystal spawn, which is false -- and the same report also called it added.
+    (_, move) = _crystal()
+    assert move.kind == "moved"
+    assert move.read() == (
+        "CardBonus 14 (+{% Crystal Mob Spawn Chance), "
+        "no longer as a percentage bonus; now additive"
+    )
+
+
+def test_the_games_own_word_for_how_a_bonus_stacks_survives_the_move() -> None:
+    # `CompanionDB[171]`'s effect text is `{100%_additive_Crystal_Monster_Spawn
+    # _chance`. "Additive" is the game's word and is not to be reworded into
+    # something that reads more neatly.
+    (added, move) = _crystal()
+    assert added.read() == "Companions 171 (Armadillo), additive"
+    moved = move.read()
+    assert moved is not None and moved.endswith("now additive")
+
+
+def test_the_genuinely_new_companion_is_still_reported_added() -> None:
+    # The move must not swallow the term beside it. Armadillo is new.
+    (added, _) = _crystal()
+    assert added.kind == "added"
+    assert added.maths == "+ Companions(171 = Armadillo)"
+
+
+def test_a_fragment_whose_brackets_do_not_close_is_not_a_term() -> None:
+    assert balanced("* max(1, Comp(9))")
+    # The shape this exists for: a slice through the middle of a procedural
+    # rule, which closes a bracket it never opened and opens one it never
+    # closes.
+    assert not balanced('RoyalG("StatueBon", 2, 0) / 100) * (1 +')
+
+
+def test_a_rule_the_matcher_cut_through_is_shown_whole_and_says_why() -> None:
+    # `KillPerKill` is a procedure, not a formula. Term-slicing it produced
+    # `RoyalG("StatueBon", 2, 0) / 100) * (1 +)`, printed in bold as though it
+    # were a finding. Nobody can do anything with that; a person can diff two
+    # rules by eye.
+    result = diff_rules(
+        {"Fn.R": "if x:\n    a = 1\nreturn (1 + Comp(4)) * (1 + Other(2))"},
+        {"Fn.R": "if x:\n    a = 1\nreturn (1 + Comp(4)) * (1 + Royal(9) / 100) * (1 + Other(2))"},
+    )
+    (change,) = result.changed
+    assert not change.isolated()
+    rows = change.marked()
+    assert [row.mark for row in rows] == [" ", " ", "-", "+"]
+    assert rows[0].text == "if x:"
+    page = changelog.logic_pages(result)[0]
+    assert page.rules[0].edits == ()
+    assert page.rules[0].why == NOT_ISOLATED
+    assert page.rules[0].whole == rows
+
+
+def test_a_rule_shown_whole_prints_no_broken_fragment() -> None:
+    result = diff_rules(
+        {"Fn.R": "if x:\n    a = 1\nreturn (1 + Comp(4)) * (1 + Other(2))"},
+        {"Fn.R": "if x:\n    a = 1\nreturn (1 + Comp(4)) * (1 + Royal(9) / 100) * (1 + Other(2))"},
+    )
+    printed = result.render()
+    assert NOT_ISOLATED in printed
+    # Every fragment that reaches the page closes its own brackets.
+    for line in printed.splitlines():
+        if line.strip().startswith(("Added", "Removed", "Moved", "Retuned")):
+            assert balanced(line)
+
+
+def test_a_long_rule_collapses_its_unchanged_runs_and_is_still_whole() -> None:
+    # 1,070 rules, median 1 line and 90th percentile 10, so whole display is
+    # cheap almost everywhere. Fourteen are over 40 lines and the largest is
+    # 200; printing those in full would bury the one line that moved.
+    body = "\n".join(f"    step{i} = {i}" for i in range(60))
+    rows = mark(f"a = 1\n{body}", f"a = 2\n{body}")
+    assert rows[0].mark == "-" and rows[1].mark == "+"
+    (elided,) = [row for row in rows if row.mark == "…"]
+    assert elided.text == "57 unchanged lines"
+    # The count of real lines shown plus the count collapsed is the whole rule.
+    assert sum(1 for row in rows if row.mark == " ") + 57 == 60
+
+
+def test_the_three_buckets_account_for_every_term_change() -> None:
+    result = diff_rules(
+        {
+            "Fn.A": "return 5",
+            "Fn.B": "return t = 1",
+            "Fn.C": "if x:\n    a = 1\nreturn (1 + Comp(4)) * (1 + Other(2))",
+        },
+        {
+            "Fn.A": "return 5 + CompLV2(2)",
+            "Fn.B": "return t = 1 if x else 2",
+            "Fn.C": "if x:\n    a = 1\nreturn (1 + Comp(4)) * (1 + Royal(9) / 100) * (1 + Other(2))",
+        },
+    )
+    tally = result.readings()
+    assert tally.total == sum(len(change.edits()) for change in result.changed)
+    assert tally.whole > 0

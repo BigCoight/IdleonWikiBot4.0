@@ -41,7 +41,7 @@ comparisons could not be made -- see below for what each needs.</p>
 {% elif comparison.made and comparison.artefact.value == "rules" %}
   <h2>Logic</h2>
   <p><strong>{{ context.pages.logic|length }}</strong> functions changed, {{ context.pages.unchanged_rules }} rules unchanged.
-  {{ context.pages.read }} of {{ context.pages.read + context.pages.raw }} changes read as prose.</p>
+  {{ context.pages.read }} of {{ context.pages.read + context.pages.raw + context.pages.whole }} changes read as prose{% if context.pages.whole %}, {{ context.pages.whole }} in rules shown whole{% endif %}.</p>
   <table>
     <tr><th>Function</th><th>What changed</th></tr>
     {% for page in context.pages.logic %}

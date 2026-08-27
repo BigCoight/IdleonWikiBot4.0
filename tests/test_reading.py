@@ -165,9 +165,13 @@ def test_the_count_of_unread_fragments_is_reported() -> None:
         {"Fn.A": "return 5", "Fn.B": "return t = 1"},
         {"Fn.A": "return 5 + CompLV2(2)", "Fn.B": "return t = 1 if x else 2"},
     )
-    read, raw = result.readings()
-    assert read + raw == sum(len(change.edits()) for change in result.changed)
-    assert f"{read} of {read + raw} changes read as prose" in result.render()
+    tally = result.readings()
+    # Three buckets, and they account for every edit between them. A rule shown
+    # whole contributes its edits to `whole` and prints none of them, so leaving
+    # that bucket out would make the report's arithmetic stop closing.
+    assert tally.total == sum(len(change.edits()) for change in result.changed)
+    assert tally.read + tally.raw + tally.whole == tally.total
+    assert f"{tally.read} of {tally.total} changes read as prose" in result.render()
 
 
 def test_the_maths_is_printed_whether_or_not_there_is_a_reading() -> None:
@@ -175,3 +179,90 @@ def test_the_maths_is_printed_whether_or_not_there_is_a_reading() -> None:
     unread = TermEdit("added", after="0) + CompLV2(2)")
     assert read.lines() == ["Added    CompLV2(2), additive", "           + CompLV2(2)"]
     assert unread.lines() == ["Added    0) + CompLV2(2)"]
+
+
+# ----------------------------------------------------------------------
+# one term per line
+
+
+def test_a_fragment_holding_two_bonuses_is_split_into_two_terms() -> None:
+    # This is the fix everything else in Task 21 rests on. While the companion
+    # and the card bonus shared a line, the line could not say that only one of
+    # them was new and the other had merely moved.
+    assert reading.terms(CRYSTAL_ADDED) == [
+        "+ Companions(171 = Armadillo)",
+        "+ CardBonus(14 = + { % Crystal Mob Spawn Chance)",
+    ]
+
+
+def test_a_split_term_keeps_the_brackets_its_arithmetic_needs() -> None:
+    # `* 1 + X / 100` is a different number from `* (1 + X / 100)`. The brackets
+    # go back in by precedence rather than by being remembered, so a term that
+    # needs none does not gain any.
+    assert reading.terms("* (1 + Stamp(4) / 100) * max(1, Comp(9))") == [
+        "* (1 + Stamp(4) / 100)",
+        "* max(1, Comp(9))",
+    ]
+
+
+def test_the_operator_leads_every_term_whichever_end_it_was_on() -> None:
+    # Which end the term matcher leaves it on says nothing about the game.
+    assert reading.terms("Companions(31) +") == ["+ Companions(31)"]
+    assert reading.terms("+ Companions(31)") == ["+ Companions(31)"]
+
+
+def test_a_subtracted_sum_keeps_the_sign_each_term_actually_carries() -> None:
+    # `- (A - B)` is `- A` and `+ B`. Flattening without tracking the sign would
+    # put both under the leading `-` and report a wrong number, not an untidy
+    # one.
+    assert reading.terms("- (Alpha(1) - Beta(2))") == ["- Alpha(1)", "+ Beta(2)"]
+
+
+def test_a_divisor_is_not_split_because_it_does_not_distribute() -> None:
+    # `/ (A * B)` is not `/ A / B`, and there is no honest way to put those on
+    # two lines. It stays one term.
+    assert reading.terms("/ (Alpha(1) * Beta(2))") is None
+
+
+def test_a_fragment_that_is_not_a_term_splits_into_nothing() -> None:
+    assert reading.terms("if t >= 52 : x") is None
+
+
+# ----------------------------------------------------------------------
+# a move is not an add and a remove
+
+
+def test_a_term_that_only_changed_shape_reads_as_a_move() -> None:
+    # Verified against the live formula: CardBonus 14 is still in
+    # `ArbitraryCode.CrystalSpawn` after 1.20, inside the shared crystal-spawn
+    # pool. Reported as a removal it would tell a reader the card no longer
+    # helps crystal spawn, which is false.
+    said = reading.moved(CRYSTAL_REMOVED, "+ CardBonus(14 = + { % Crystal Mob Spawn Chance)")
+    assert said == (
+        "CardBonus 14 (+{% Crystal Mob Spawn Chance), "
+        "no longer as a percentage bonus; now additive"
+    )
+
+
+def test_a_move_says_nothing_about_where_the_term_went() -> None:
+    # A fragment does not know its neighbours. Naming the sum it joined would be
+    # inventing, so the reading is the two shapes and nothing else.
+    said = reading.moved(CRYSTAL_REMOVED, "+ CardBonus(14 = + { % Crystal Mob Spawn Chance)")
+    assert said is not None and "pool" not in said and "Crystal Mob" in said
+
+
+def test_two_terms_are_the_same_object_when_they_name_the_same_calls() -> None:
+    assert reading.named("+ CardBonus(14 = x)") == reading.named(
+        "* (1 + CardBonus(14 = x) / 100)"
+    )
+
+
+def test_a_term_that_gained_a_second_call_is_not_the_same_object() -> None:
+    # `+ A` and `+ A * B` share a call. They are an addition, not a move, and
+    # matching on any shared call rather than on all of them would say otherwise.
+    assert reading.named("+ Alpha(1)") != reading.named("+ Alpha(1) * Beta(2)")
+
+
+def test_a_fragment_naming_no_call_is_never_matched_as_a_move() -> None:
+    # Two bare constants are not the same object just because neither names one.
+    assert reading.named("+ 5") is None
