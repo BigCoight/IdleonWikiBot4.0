@@ -182,22 +182,37 @@ def _counter_init(clauses: list[str], counter: str) -> list[Statement]:
 
 
 def _adopt_preceding_init(preceding: list[Statement], counter: str) -> None:
-    """Fold a counter initialiser sitting right before the loop back into it.
+    """Fold the loop's counter initialiser back into the loop.
 
     Once the loop is a `range`, the ``counter = 0`` half is dead. A plain
     ``i = 0`` is dropped; a chained ``i = save.X = 0`` keeps its container half and
     loses only the counter's. Anything whose first target is not the counter is
     left, because it is not certainly the loop's.
+
+    The initialiser is not always the line immediately above. Hoisting a comma
+    initialiser out of the header (see ``rewrite_statements._n_for_statement``)
+    puts several statements between it and the loop -- the compiler writes
+    ``for (t = e++, cache.DNSM.PetszzBrDNq = t, s = 0, t = len(...); s < t; )``,
+    so ``s = 0`` lands third of four. So this looks back past statements that
+    **neither read nor write the counter**: those cannot change what it holds,
+    which is what makes dropping the initialiser still safe. The scan stops at
+    the first statement that touches it, and at the first block, whose body this
+    cannot see into.
     """
-    if not preceding or not isinstance(preceding[-1], Leaf):
-        return
-    parts = [p.strip() for p in _split_top(preceding[-1].text, " = ")]
-    if len(parts) < 2 or parts[0] != counter:
-        return
-    value = parts[-1]
-    kept = parts[1:-1]  # middle targets: neither the counter nor the value
-    preceding.pop()
-    preceding.extend(Leaf(f"{target} = {value}") for target in kept)
+    for position in range(len(preceding) - 1, -1, -1):
+        statement = preceding[position]
+        if not isinstance(statement, Leaf):
+            return
+        parts = [p.strip() for p in _split_top(statement.text, " = ")]
+        if len(parts) >= 2 and parts[0] == counter:
+            value = parts[-1]
+            kept = parts[1:-1]  # middle targets: neither the counter nor the value
+            preceding[position : position + 1] = [
+                Leaf(f"{target} = {value}") for target in kept
+            ]
+            return
+        if _uses(statement.text, counter):
+            return
 
 
 def _uses_statement(statement: Statement, name: str) -> bool:
@@ -239,10 +254,23 @@ def _split_chains(statements: list[Statement]) -> list[Statement]:
 def _collapse(statements: list[Statement]) -> list[Statement]:
     """`s = <expr>` then one use of `s` on the next line becomes one line.
 
-    The 829 the survey found. Safe because the two lines are adjacent: nothing
+    The 829 the survey found. Safe because the two lines are adjacent -- nothing
     changes ``s``'s value between its assignment and its single use, so folding
-    the expression into that use evaluates it in the same place, once. A value
-    read more than once, or one carrying a side effect (``i++``), is left alone.
+    the expression into that use evaluates it in the same place, once -- **and**
+    because nothing after that use reads ``s`` again. Folding removes the line
+    that set the name, so a later reader would be left with a name nothing
+    defines, holding whatever the letter meant before.
+
+    That second condition used to be assumed rather than checked, and it held
+    only because the reader was usually out of reach: a `for` header flattened
+    across three lines did not parse as an assignment, so the fold could not
+    fire beside one. Task 27's hoist fixed the parse and the latent case
+    arrived -- `Spelunk.ShopUpgBonus` folded ``_ = []`` into ``e = _`` while the
+    next line still assigned ``_`` into a cache field, which would have stored
+    the boolean from four lines earlier.
+
+    A value read more than once on the next line, or one carrying a side effect
+    (``i++``), is left alone as before.
     """
     statements = [
         Block(s.header, _collapse(s.body)) if isinstance(s, Block) else s
@@ -253,7 +281,11 @@ def _collapse(statements: list[Statement]) -> list[Statement]:
     while i < len(statements):
         current = statements[i]
         nxt = statements[i + 1] if i + 1 < len(statements) else None
-        folded = _fold_pair(current, nxt) if isinstance(current, Leaf) else None
+        folded = (
+            _fold_pair(current, nxt, statements[i + 2 :])
+            if isinstance(current, Leaf)
+            else None
+        )
         if folded is not None:
             out.append(folded)
             i += 2
@@ -263,7 +295,9 @@ def _collapse(statements: list[Statement]) -> list[Statement]:
     return out
 
 
-def _fold_pair(current: Leaf, nxt: Statement | None) -> Statement | None:
+def _fold_pair(
+    current: Leaf, nxt: Statement | None, rest: list[Statement]
+) -> Statement | None:
     if nxt is None:
         return None
     assignment = _assignment(current.text)
@@ -275,10 +309,45 @@ def _fold_pair(current: Leaf, nxt: Statement | None) -> Statement | None:
     target_text = nxt.text if isinstance(nxt, Leaf) else nxt.header
     if _uses(target_text, name) != 1:
         return None
+    if isinstance(nxt, Block) and any(_uses_statement(s, name) for s in nxt.body):
+        # One use in the header is not one use in the block. A body still
+        # reading the name would be left with nothing defining it.
+        return None
+    if _read_again(rest, name):
+        return None
     substituted = _substitute(target_text, name, _bracket_if_needed(value))
     if isinstance(nxt, Leaf):
         return Leaf(substituted)
     return Block(substituted, nxt.body)
+
+
+def _read_again(rest: list[Statement], name: str) -> bool:
+    """Whether anything after the fold reads ``name`` before overwriting it.
+
+    A later *read* is what makes the fold unsafe: removing the assignment would
+    leave that reader holding whatever the letter meant before. A later
+    *overwrite* is not -- the compiler reuses two-letter names constantly, and
+    ``o = len(A)`` … ``for r in range(o)`` … ``o = len(B)`` is one name doing two
+    unrelated jobs, where the first job is finished by the time the second
+    starts. Refusing on the overwrite as well would keep `o` in the header of
+    every loop that names something read once and reassigned later.
+
+    A block is refused whenever it mentions the name at all: an assignment
+    inside an `if` runs only sometimes, so it does not end the first job.
+    """
+    for statement in rest:
+        if isinstance(statement, Block):
+            if _uses_statement(statement, name):
+                return True
+            continue
+        assignment = _assignment(statement.text)
+        if assignment is not None and assignment[0] == name:
+            # Overwritten without being read on the way: everything after this
+            # is about a different value.
+            return _uses(assignment[1], name) > 0
+        if _uses(statement.text, name) > 0:
+            return True
+    return False
 
 
 def _bracket_if_needed(value: str) -> str:
