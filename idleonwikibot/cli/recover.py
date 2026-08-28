@@ -21,8 +21,10 @@ from idleonwikibot.store.recover import (
     APP,
     DEPOT,
     DOWNLOAD_PATH,
+    SWEEP_DAYS,
     cached_manifests,
     console_command,
+    within_sweep,
 )
 from idleonwikibot.store.versions import VersionTable
 
@@ -36,32 +38,51 @@ def add_parser(subcommands: argparse._SubParsersAction[argparse.ArgumentParser])
         "--manifest",
         help="Print the download command for this manifest id instead of listing.",
     )
+    recover.add_argument(
+        "--days",
+        type=int,
+        default=SWEEP_DAYS,
+        help=f"How far back to sweep. Default {SWEEP_DAYS}: older builds are a "
+        "different game, since the developer renumbered after 2.52.",
+    )
     recover.set_defaults(handler=run)
 
 
 def run(args: argparse.Namespace) -> int:
     if args.manifest:
         return _print_command(args)
-    return _list()
+    return _list(args.days)
 
 
-def _list() -> int:
+def _list(days: int) -> int:
     """What Steam has already downloaded for this depot, and what it is not."""
-    found = cached_manifests()
+    all_found = cached_manifests()
+    found = within_sweep(all_found, days)
     installed = _installed_build()
     print(f"app {APP}, depot {DEPOT}")
-    if not found:
+    if not all_found:
         print("  Steam has no cached manifest for this depot.")
         print("  Manifest ids for older builds are published at")
         print(f"    https://steamdb.info/depot/{DEPOT}/manifests/")
         return 0
-    print(f"  {len(found)} manifest(s) cached by Steam, oldest first:")
+    older = len(all_found) - len(found)
+    print(
+        f"  {len(found)} manifest(s) cached by Steam within {days} days, "
+        f"oldest first"
+        + (f" ({older} older, left out)" if older else "")
+        + ":"
+    )
     for manifest in found:
         mark = "  <- the installed build" if manifest.gid == installed else ""
         print(
             f"    {manifest.gid:22} {manifest.when}  "
             f"{manifest.size:,} bytes  {manifest.chunks} chunks{mark}"
         )
+    print()
+    print("  Sweep them oldest first. That order is what names them: a build")
+    print("  states its release and not its hotfix, so the first one stating a")
+    print("  release is that release and the next is its `a`. A build whose")
+    print("  name is not certain is captured under its hash and named later.")
     others = [m for m in found if m.gid != installed]
     if others:
         count = "one" if len(others) == 1 else str(len(others))

@@ -919,3 +919,36 @@ may not have meant. The **sequence** is offered by `next_label` and *not*
 enforced: the archive lost six of seven captures, so `1.20a` is held while
 `1.20` is not, and requiring the un-lettered build to exist first would refuse a
 correct label on the grounds that the first build was destroyed.
+
+**A build nobody can name with certainty is captured under its hash, and the
+version table gets no row.** The maintainer, 2026-08-28, sweeping the recovered
+builds. `capture(label=None)` writes the capture under its short hash and adds
+nothing to `versions.toml`; `VersionEntry.from_json` already fell back to the
+short hash, so the reading side needed no change and an unlabelled capture shows
+as `25daf0ee63c5`.
+
+The table then means exactly one thing -- **a person has said what this build is
+called** -- and a hash is not a person saying anything. `archive relabel`
+promotes it once the name is known. A row carrying the hash as its own label was
+rejected for putting a hash in the field decision 88 separated from one, and
+`label_of()` would have started returning hashes to callers expecting `1.20`.
+
+The stated version is still read and reported for an unlabelled capture, because
+it is the evidence that decides what to relabel it to. There is simply no label
+for it to contradict.
+
+**The sweep runs oldest to newest, and that order is what names the builds.**
+The maintainer's insight, and it closes a gap `RANDOlist` alone cannot: a build
+states its *release* and not its hotfix, so `1.20` and `1.20a` both say `v1.20`.
+Going in order supplies the rest -- the first build stating a release **is** that
+release, and the next one stating it is its `a`. That is `labels.next_label`
+applied to what is already held, and `within_sweep` sorts rather than trusting
+its caller, because the order decides a name rather than a presentation.
+
+Sound only while the sweep is complete. A build Steam has pruned is a gap, and
+the build after it would take the missing one's letter -- so a run that cannot
+fetch something says so, and what is labelled after that is a person's call.
+
+**A sweep goes back about a year.** Older builds are a different game: the
+developer renumbered after 2.52, and the changelog has nothing to say across that
+boundary. `--days` moves it for anyone who disagrees on a given run.

@@ -155,3 +155,49 @@ class TestAtCaptureTime:
         # make this check a gate on data it was never about.
         extracted(tmp_path / "sections", "2.28")
         assert check_stated_version("2.28", tmp_path / "sections", "2.28") is None
+
+
+class TestACaptureWithNoName:
+    def test_a_hash_only_capture_writes_no_row_in_the_version_table(
+        self, tmp_path: Path
+    ) -> None:
+        # The maintainer, 2026-08-28: a build nobody can name with certainty is
+        # stored by hash. The table then means one thing -- a person has said
+        # what this build is called -- and a hash is not a person saying
+        # anything.
+        extracted(tmp_path / "sections", "recovered")
+        result = capture(
+            Archive(tmp_path / "archive"),
+            label=None,
+            version="recovered",
+            sections_root=tmp_path / "sections",
+            exported_root=tmp_path / "exported",
+        )
+        assert result.labelled is False
+        assert result.entry.label == result.entry.short_hash
+
+    def test_an_unnamed_capture_still_reports_what_the_build_states(
+        self, tmp_path: Path
+    ) -> None:
+        # The stated version is the evidence that decides what to relabel it to,
+        # so it is read and reported even when there is no label to check.
+        extracted(tmp_path / "sections", "recovered")
+        (tmp_path / "sections" / "recovered" / f"{SECTION}.json").write_text(
+            json.dumps([["Royal_Guardian_v1.20"]]), encoding="utf-8"
+        )
+        result = capture(
+            Archive(tmp_path / "archive"),
+            label=None,
+            version="recovered",
+            sections_root=tmp_path / "sections",
+            exported_root=tmp_path / "exported",
+        )
+        assert result.stated == "1.20"
+        assert result.labelled is False
+
+    def test_a_build_with_no_label_cannot_contradict_one(self, tmp_path: Path) -> None:
+        extracted(tmp_path / "sections", "recovered")
+        (tmp_path / "sections" / "recovered" / f"{SECTION}.json").write_text(
+            json.dumps([["Summer_Event_v1.19"]]), encoding="utf-8"
+        )
+        assert check_stated_version("recovered", tmp_path / "sections", None) == "1.19"

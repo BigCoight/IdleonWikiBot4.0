@@ -17,6 +17,7 @@ from idleonwikibot.store.recover import (
     METADATA_MAGIC,
     cached_manifests,
     console_command,
+    sweep_label,
 )
 
 
@@ -102,3 +103,36 @@ class TestTheCommandIsStatedAndNotRun:
         # Not beside the installed game, which is the first place a person looks.
         landing = DOWNLOAD_PATH.format(app=APP, depot=DEPOT)
         assert landing.endswith(f"app_{APP}/depot_{DEPOT}/")
+
+
+class TestTheSweepOrderIsWhatNamesThings:
+    def test_only_the_last_year_is_swept(self) -> None:
+        from datetime import UTC, datetime, timedelta
+
+        from idleonwikibot.store.recover import CachedManifest, within_sweep
+
+        now = datetime(2026, 8, 28, tzinfo=UTC)
+        def at(days: int) -> CachedManifest:
+            return CachedManifest(DEPOT, str(days), now - timedelta(days=days), 1, 1)
+
+        found = within_sweep([at(400), at(10), at(200)], days=365, now=now)
+        # Oldest first within the window, and the 400-day-old one left out:
+        # older builds are a different game, renumbered after 2.52.
+        assert [m.gid for m in found] == ["200", "10"]
+
+    def test_the_first_build_of_a_release_is_that_release(self) -> None:
+        assert sweep_label("1.20", []) == "1.20"
+
+    def test_the_next_one_stating_it_is_the_hotfix(self) -> None:
+        # The whole reason the sweep runs oldest to newest. A build states its
+        # release and not its hotfix, so order supplies what the data cannot.
+        assert sweep_label("1.20", ["1.20"]) == "1.20a"
+        assert sweep_label("1.20", ["1.20", "1.20a"]) == "1.20b"
+
+    def test_a_build_that_states_nothing_gets_no_name(self) -> None:
+        # There is no release to count within, so the hash is the only honest
+        # name and the capture keeps it.
+        assert sweep_label(None, ["1.20"]) is None
+
+    def test_a_different_release_starts_its_own_count(self) -> None:
+        assert sweep_label("1.19", ["1.20", "1.20a"]) == "1.19"

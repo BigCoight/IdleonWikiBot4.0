@@ -34,9 +34,12 @@ somebody's note.
 from __future__ import annotations
 
 import struct
+from collections.abc import Iterable
 from dataclasses import dataclass
-from datetime import UTC, datetime
+from datetime import UTC, datetime, timedelta
 from pathlib import Path
+
+from idleonwikibot.store.labels import next_label
 
 #: Steam's own manifest cache, beside the client rather than inside a library.
 #: The library's `steamapps/depotcache` is a different, usually empty directory,
@@ -46,6 +49,11 @@ DEPOT_CACHE = Path(r"C:/Program Files (x86)/Steam/depotcache")
 #: Legends of Idleon: the app, and the depot its content lives in.
 APP = "1476970"
 DEPOT = "1476971"
+
+#: How far back a sweep goes. The maintainer, 2026-08-28: about a year. Older
+#: builds are a different game -- the developer renumbered after 2.52 -- and the
+#: changelog has nothing to say across that boundary anyway.
+SWEEP_DAYS = 365
 
 #: The chunk header of a manifest's metadata section. A manifest file is a run
 #: of `<magic:4><length:4><protobuf>` chunks; this is the only one wanted here.
@@ -86,6 +94,25 @@ def cached_manifests(depot: str = DEPOT, cache: Path = DEPOT_CACHE) -> list[Cach
         if read is not None:
             found.append(read)
     return sorted(found, key=lambda m: m.created)
+
+
+def within_sweep(
+    manifests: list[CachedManifest],
+    days: int = SWEEP_DAYS,
+    now: datetime | None = None,
+) -> list[CachedManifest]:
+    """The manifests a sweep should try, oldest first.
+
+    Oldest first is not presentation. It is what makes the labelling sound: a
+    build that states `v1.20` is `1.20` when no 1.20 is held yet and `1.20a`
+    when one is, and that only follows if builds arrive in the order they were
+    made. Sorting the other way would name the hotfix as the release.
+    """
+    cutoff = (now or datetime.now(UTC)) - timedelta(days=days)
+    # Sorted here rather than trusted from the caller. The order is not
+    # presentation -- it decides what each build is named -- so the function
+    # that promises it is the one that has to guarantee it.
+    return sorted((m for m in manifests if m.created >= cutoff), key=lambda m: m.created)
 
 
 def _metadata(raw: bytes) -> CachedManifest | None:
@@ -155,6 +182,27 @@ def console_command(manifest: str, app: str = APP, depot: str = DEPOT) -> str:
     command shown is about the depot that was actually looked in.
     """
     return f"download_depot {app} {depot} {manifest}"
+
+
+def sweep_label(stated: str | None, held: Iterable[str]) -> str | None:
+    """What the next build of a sweep should be called, or None to use its hash.
+
+    The stated version gives the release and not the hotfix -- `1.20a`'s bundle
+    says `v1.20` -- so on its own it cannot tell one from the other. **The
+    sweep's order supplies the rest**: going oldest to newest, the first build
+    stating a release *is* that release, and the next one is its `a`.
+
+    Returns None when the build states nothing, because then there is no release
+    to count within and a hash is the only honest name.
+
+    Sound only while the sweep is complete and in order. A build Steam has
+    pruned is a gap, and the build after it would take the missing one's letter
+    -- so a run that could not fetch something says so, and what it labels after
+    that is a person's call rather than this function's.
+    """
+    if stated is None:
+        return None
+    return next_label(held, stated)
 
 
 #: Where the Steam client puts a console download. Stated rather than guessed at
