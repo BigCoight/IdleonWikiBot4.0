@@ -47,6 +47,20 @@ def _add_capture(inner: argparse._SubParsersAction[argparse.ArgumentParser]) -> 
         "--label", help="What to call it in the archive. Defaults to the version."
     )
     grab.add_argument(
+        "--no-label",
+        action="store_true",
+        help="Capture under the bundle hash and write no row in versions.toml. "
+        "For a build nobody can name with certainty -- a recovered one, "
+        "usually. The version table means a person has said what a build is "
+        "called, and a guess is not that. `archive relabel` names it later.",
+    )
+    grab.add_argument(
+        "--manifest",
+        help="The Steam depot manifest id this build came from, recorded so it "
+        "can be fetched again. Without it a lost capture can only be found by "
+        "matching dates on a web page.",
+    )
+    grab.add_argument(
         "--inputs",
         action="store_true",
         help="Also archive this version's N.js and default.pak. Reads the Steam "
@@ -132,9 +146,16 @@ def run_list(args: argparse.Namespace) -> int:
 
 def run_capture(args: argparse.Namespace) -> int:
     archive = Archive(args.archive_root)
-    label = args.label or args.version
+    if args.no_label and args.label:
+        return fail(
+            ValueError(
+                "--label and --no-label ask for opposite things. Drop one: "
+                "--no-label captures under the hash, --label names it."
+            )
+        )
+    label = None if args.no_label else (args.label or args.version)
     try:
-        sha256, _ = identify(args.version, args.sections_root, label)
+        sha256, _ = identify(args.version, args.sections_root, label or args.version)
     except CaptureError as error:
         return fail(error)
 
@@ -155,6 +176,7 @@ def run_capture(args: argparse.Namespace) -> int:
             sections_root=args.sections_root,
             exported_root=args.exported_root,
             inputs=_game_inputs(args),
+            manifest_id=args.manifest,
         )
     except (CaptureError, LabelConflict, GameNotFound, PakError) as error:
         return fail(error)

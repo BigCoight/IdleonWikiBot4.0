@@ -135,6 +135,40 @@ class TestLoadBundle:
         assert len(source.sha256) == 64
         assert source.short_hash == source.sha256[:12]
 
+    def test_an_asar_given_as_the_bundle_is_opened_rather_than_hashed(
+        self, steam: Path
+    ) -> None:
+        # `extract <path>/app.asar` is the natural thing to type when the build
+        # is a depot download rather than an install, and it used to hash the
+        # container. The sha256 is the archive's identity, so that files a real
+        # build under a name nothing else agrees with: two recovered builds were
+        # extracted this way on 2026-08-28 and one was reported as an unknown
+        # build when it was already in the version table.
+        asar = steam / "resources" / "app.asar"
+        assert load_bundle(bundle=asar).data == BUNDLE_BYTES
+        assert load_bundle(bundle=asar).sha256 == load_bundle(game_dir=steam).sha256
+
+    def test_the_origin_says_it_went_inside(self, steam: Path) -> None:
+        # The one field that distinguished the two readings after the fact.
+        origin = load_bundle(bundle=steam / "resources" / "app.asar").origin
+        assert origin.endswith("N.js")
+
+    def test_a_bundle_is_still_read_as_a_bundle(self, tmp_path: Path) -> None:
+        # Recognised by shape, not by suffix, and the shape check has to not
+        # fire on a minified bundle -- whose first sixteen bytes are real code.
+        loose = tmp_path / "N.js"
+        loose.write_bytes(b"la.Other=function(){return[]};" * 40)
+        assert load_bundle(bundle=loose).data == loose.read_bytes()
+
+    def test_something_that_is_neither_is_read_as_a_bundle_not_guessed_at(
+        self, tmp_path: Path
+    ) -> None:
+        # A short or truncated file has no asar header to find. Reading it as
+        # given lets the parser downstream say what is wrong with it.
+        odd = tmp_path / "N.js"
+        odd.write_bytes(b"tiny")
+        assert load_bundle(bundle=odd).data == b"tiny"
+
     def test_a_directory_without_the_archive_fails_clearly(
         self, tmp_path: Path
     ) -> None:

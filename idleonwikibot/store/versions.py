@@ -79,10 +79,27 @@ class VersionLabel:
     sha256: str
     label: str
     steam_build: str | None = None
+    #: The Steam depot manifest this build came from, so it can be fetched
+    #: again. The hash says which build this is; the manifest says where to get
+    #: it. Six captures were destroyed on 2026-08-28 with only the first.
+    manifest: str | None = None
 
     @property
     def short_hash(self) -> str:
         return self.sha256[:12]
+
+
+def _or_none(value: object) -> str | None:
+    """One optional field of a row, as a string, with `false` meaning nobody knows.
+
+    `false` is written rather than the key being left out, so a row shows every
+    field a person could fill in. It has to be read back as None: `str(False)`
+    is `"False"`, a five-character truthy string that reads as a real build id
+    right up to the moment something tries to use it.
+    """
+    if value is None or value is False:
+        return None
+    return str(value)
 
 
 @dataclass(frozen=True)
@@ -111,9 +128,8 @@ class VersionTable:
             VersionLabel(
                 sha256=str(row["sha256"]),
                 label=str(row["label"]),
-                steam_build=(
-                    None if row.get("steam_build") is None else str(row["steam_build"])
-                ),
+                manifest=_or_none(row.get("manifest")),
+                steam_build=_or_none(row.get("steam_build")),
             )
             for row in rows
         ]
@@ -166,6 +182,11 @@ class VersionTable:
             if entry.steam_build is None
             else f'steam_build = "{entry.steam_build}"'
         )
+        manifest = (
+            "manifest = false"
+            if entry.manifest is None
+            else f'manifest = "{entry.manifest}"'
+        )
         # `steam_build = false` rather than omitting the key: an absent key and a
         # build id nobody recorded read the same to tomllib, and a row that shows
         # the field is a row a human can fill in without looking up the format.
@@ -173,10 +194,52 @@ class VersionTable:
             f"{text}\n[[{TABLE}]]\n"
             f'sha256 = "{entry.sha256}"\n'
             f'label = "{entry.label}"\n'
-            f"{build}\n",
+            f"{build}\n"
+            f"{manifest}\n",
             encoding="utf-8",
         )
         return True
+
+    def assign(self, entry: VersionLabel) -> list[str]:
+        """Give a label to a hash, taking it off whatever held it before.
+
+        The blunt one. :meth:`record` refuses to rename a hash and refuses to
+        move a label, both on purpose: a re-capture must not silently rename a
+        build, and two builds under one name is the ambiguity the archive exists
+        to prevent. This overrides both, and only one caller should want it.
+
+        That caller is the sweep. A label is a fact about a whole ordered run --
+        the first build stating `v1.20` is `1.20` and the next is `1.20a` -- and
+        the rows already in the table were assigned one build at a time, with no
+        view of what came before. A complete sweep knows better and wins
+        (the maintainer, 2026-08-28). Rows for hashes it never fetched are not
+        touched.
+
+        Returns:
+            The short hashes this took a name away from, for the run to report.
+            Empty when nothing was displaced.
+        """
+        check(entry.label)
+        # A sweep knows the manifest it downloaded; it does not know Steam's
+        # build id, which only an installed copy reports. So a build id already
+        # recorded for this hash is carried across rather than blanked -- the
+        # sweep is authoritative about names, not about facts it never had.
+        known = next((row for row in self.rows() if row.sha256 == entry.sha256), None)
+        if entry.steam_build is None and known is not None:
+            entry = VersionLabel(
+                entry.sha256, entry.label, known.steam_build, entry.manifest
+            )
+        displaced = [
+            row.short_hash
+            for row in self.rows()
+            if row.label == entry.label and row.sha256 != entry.sha256
+        ]
+        for row in self.rows():
+            if row.label == entry.label and row.sha256 != entry.sha256:
+                self.forget(row.sha256)
+        self.forget(entry.sha256)
+        self.record(entry)
+        return displaced
 
     def relabel(self, old: str, new: str) -> VersionLabel:
         """Rename one capture, rewriting a single line of the file.
@@ -203,7 +266,7 @@ class VersionTable:
                 f"relabel that capture first."
             )
         self._rewrite_label(target.sha256, new)
-        return VersionLabel(target.sha256, new, target.steam_build)
+        return VersionLabel(target.sha256, new, target.steam_build, target.manifest)
 
     def forget(self, sha256: str) -> bool:
         """Drop one row, leaving the rest of the file untouched.

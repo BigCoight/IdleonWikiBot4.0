@@ -14,6 +14,7 @@ import pytest
 
 from idleonwikibot.extract.source import GameNotFound
 from idleonwikibot.logic.report import Decipherer
+from idleonwikibot.paths import SECTIONS_ROOT
 from idleonwikibot.store.archive import Archive
 
 
@@ -32,11 +33,21 @@ def newest_capture_label() -> str:
     ``archive/index.json`` plus ``overrides/versions.toml`` fresh each call,
     and nothing a test does to the returned label should change what a later
     test sees.
+
+    A capture's label and the directory it was extracted under are not always
+    the same string. `update` extracts under the label; the depot sweep extracts
+    under the short hash, because a swept build has no name until the run ends.
+    So the newest capture is asked for the name that `sections/` actually holds,
+    and a capture whose sections have been cleaned away is passed over rather
+    than skipping the whole suite -- otherwise recovering one old build turns
+    thirty tests red.
     """
     entries = Archive().entries()
-    if not entries:
-        pytest.skip("no capture in the archive")
-    return entries[-1].label
+    for entry in reversed(entries):
+        for name in (entry.label, entry.directory):
+            if (SECTIONS_ROOT / name).is_dir():
+                return name
+    pytest.skip("no capture in the archive with extracted sections")
 
 
 @pytest.fixture(scope="session")

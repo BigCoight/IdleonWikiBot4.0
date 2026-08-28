@@ -981,3 +981,46 @@ manifest is served is the very question, and no tool choice changes the answer.
 serves a pruned manifest, and a campaign built on that guess is what the brief
 warned against; one result settles it, and a sweep interrupted partway would give
 the build after the gap a missing build's letter anyway.
+
+**A sweep, after all — and the manifest id is what makes one possible.** The
+maintainer, 2026-08-28: sweep the last two years. That overturns "one build, then
+report" above, which was written before anybody knew whether Steam still served a
+pruned manifest. It does; three builds came back. Two years of the depot's history
+is 99 of its 225 manifests, about fifteen gigabytes and hours of work.
+
+**The manifest id is recorded wherever a build is written down** — the register
+line in `index.json` and the row in `versions.toml`. The `sha256` says *which*
+build a capture is; only this says where to get those bytes back. It is also what
+makes a ten-hour run resumable: a second run skips every manifest the archive
+already holds, without re-fetching to find out.
+
+**Naming happens once, at the end, over the whole run.** A build states its
+release and not its hotfix — all three builds of 25 August 2026 say `v1.20` — so
+a label is a fact about an ordered run rather than about the build in front of
+you. A pass that named as it went would guess at builds it had not fetched, and
+the guess is wrong exactly when the run turns out to be incomplete. So the sweep
+captures everything under its hash first and names in a second pass, which
+`--names-only` can also run on its own.
+
+**The stated version is kept on the entry.** The naming pass read it from
+`generated/`, which is scratch, gets cleaned, and is named after whatever
+`--version` somebody typed. A capture stores four files and `RANDOlist` is not
+one of them, so there was no copy that outlived the run that made it.
+
+**A complete sweep outranks the rows already in the table.** The maintainer,
+2026-08-28, shown the real conflict: the sweep reads the 25 August cluster as
+1.20 / 1.20a / 1.20b where the table says the second is 1.20 and the third is
+1.20a. The existing rows were assigned one build at a time with no view of what
+came before; an ordered sweep knows better and wins. `VersionTable.assign` is the
+primitive that lets it, and it reports what it displaced. Rows for hashes the
+sweep never fetches are left alone.
+
+**A pruned manifest does not stop the run.** The maintainer, 2026-08-28: label
+anyway and record the gap. A gap shifts every letter after it and the run cannot
+know which release it fell in, so every name from a run with a gap is marked as
+worth checking rather than trusted.
+
+**The 157 MB depot is deleted once captured.** The maintainer, 2026-08-28. The
+archive keeps the bundle and the pak, which is everything the pipeline reads, and
+the manifest id makes the depot re-fetchable. Peak disk stays near one build
+instead of accumulating fifteen gigabytes.

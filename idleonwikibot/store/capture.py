@@ -215,6 +215,7 @@ def capture(
     sections_root: Path,
     exported_root: Path,
     inputs: GameInputs | None = None,
+    manifest_id: str | None = None,
 ) -> CaptureResult:
     """Archive one already-extracted version.
 
@@ -230,6 +231,10 @@ def capture(
         version: The directory name under ``sections_root``/``exported_root``.
         sections_root: The live ``sections/`` tree.
         exported_root: The live ``exported/`` tree.
+        manifest_id: The Steam depot manifest this build came from, recorded so
+            the build can be fetched again. Worth supplying for every Steam
+            build and not only recovered ones: the hash says which build a
+            capture is, and only this says where to get those bytes back.
         inputs: The game's own files, archived whenever they are supplied. There
             is deliberately no flag to remember: an input not kept on the day is
             gone, and the cost of keeping one that was not needed is disk.
@@ -265,6 +270,8 @@ def capture(
             # inventing a name the other would not.
             label=label or directory_name,
             build_id=build_id,
+            manifest_id=manifest_id,
+            stated=stated,
             existing=existing,
         ),
         written=written,
@@ -272,9 +279,14 @@ def capture(
         stated=stated,
     )
     _store_inputs(archive, sha256, inputs, result)
-    # No label, no row. The capture is under its hash and stays there until
-    # somebody names it.
-    result.labelled = archive.record(result.entry) if label is not None else False
+    # No label, no row in the version table -- but the register always gets a
+    # line, because what the archive holds is not the same question as what
+    # somebody has decided to call it.
+    if label is None:
+        archive.register(result.entry)
+        result.labelled = False
+    else:
+        result.labelled = archive.record(result.entry)
     result.table = archive.versions.path
     return result
 
@@ -288,6 +300,8 @@ def _entry(
     directory_name: str,
     label: str,
     build_id: str | None,
+    manifest_id: str | None,
+    stated: str | None,
     existing: VersionEntry | None,
 ) -> VersionEntry:
     """The register line for one capture: what it holds, counted from what landed.
@@ -307,6 +321,8 @@ def _entry(
         directory=directory_name,
         label=label,
         steam_build=build_id,
+        manifest=manifest_id,
+        stated=stated,
         format_version=format_version(),
         sections=manifest.get("extracted"),
         repositories=None if data is None else len(data),

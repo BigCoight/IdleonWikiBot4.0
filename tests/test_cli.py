@@ -39,6 +39,7 @@ COMMANDS = (
     "images",
     "sprites",
     "recover",
+    "sweep",
     "release",
 )
 
@@ -55,6 +56,7 @@ READS_THE_EXPORT = (
     "update",
     "images",
     "sprites",
+    "sweep",
 )
 
 

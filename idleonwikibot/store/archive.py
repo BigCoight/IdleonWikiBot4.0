@@ -478,10 +478,29 @@ class Archive:
         """
         try:
             named = self.versions.record(
-                VersionLabel(entry.sha256, entry.label, entry.steam_build)
+                VersionLabel(
+                    entry.sha256, entry.label, entry.steam_build, entry.manifest
+                )
             )
         except LabelInUse as error:
             raise LabelConflict(str(error)) from error
+        self.register(entry)
+        return named
+
+    def register(self, entry: VersionEntry) -> None:
+        """Put a capture in the register, named or not.
+
+        Split out of :meth:`record` because a capture with no label used to skip
+        that method entirely and so never reached the register at all: it wrote
+        every one of its artefacts, its bundle and its pak, and left no row
+        saying they were there. Two builds recovered from Steam on 2026-08-28
+        landed that way -- 19 MB each on disk and invisible to `archive list`,
+        to the sweep's resume, and to the naming pass that reads the register.
+
+        Being in the register is a fact about what the archive holds. Having a
+        name is a fact about what somebody has decided to call it, and the
+        second is what `versions.toml` is for.
+        """
         entries = self.entries()
         for position, existing in enumerate(entries):
             if existing.sha256 == entry.sha256:
@@ -490,7 +509,6 @@ class Archive:
         else:
             entries.append(entry)
         self.write(entries)
-        return named
 
     def relabel(self, old: str, new: str) -> str:
         """Rename one capture, touching no archived byte.
