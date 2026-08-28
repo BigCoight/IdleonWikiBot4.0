@@ -101,8 +101,24 @@ def unbracketed(body: str) -> str:
     counted, 13 without. Not *all* noise though: `(a + b) * c` and `a + b * c`
     differ only in brackets and are different sums, so a rule that differs only
     this way gets its own bucket rather than being called unchanged.
+
+    The bracket is dropped as a **token** and the line re-rendered, rather than
+    deleted from the text. Deleting it welded the tokens on each side together:
+    `elif (t == 1):` reduced to `elif~ == 1:` while the unbracketed spelling of
+    the same branch gave `elif ~ == 1:`, so two rules differing by exactly one
+    bracket were reported as a real change -- decision 40's failure, in the
+    function written to prevent it. It also let `floor(x)` reduce to `floorx`,
+    which a different rule could spell for real. Substituting a space instead
+    fails the other way, splitting `x):` into `x :` where the bracketless side
+    has `x:`. Only re-rendering gives both sides the one spelling.
     """
-    return normalise(body).replace("(", "").replace(")", "")
+    return "\n".join(_unbracketed_line(line) for line in normalise(body).split("\n"))
+
+
+def _unbracketed_line(line: str) -> str:
+    indent = len(line) - len(line.lstrip(" "))
+    kept = [token for token in _tokens(line.strip()) if token not in ("(", ")")]
+    return " " * indent + _render(kept)
 
 
 _CTOKEN = re.compile(

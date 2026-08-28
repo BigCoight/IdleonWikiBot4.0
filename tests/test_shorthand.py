@@ -132,3 +132,38 @@ class TestUntouched:
         # `simplify` splits these before the shorthand runs; if one ever arrives
         # here it must be left alone rather than half-read.
         assert short("a = b = 0") == "a = b = 0"
+
+
+class TestABracketRoundAWholeCondition:
+    """Decision 60's rule, reaching the header it had never been applied to.
+
+    This pass only ever rewrote assignments, so a condition kept whatever the
+    branch it came from happened to give it. A real `if` arrived without a
+    bracket and a ternary arrived with one, and `WeeklyBoss.TaskQTY` asked the
+    same question 26 times with the first 17 bracketed and the rest not. 172
+    headers in the corpus were the bracketed spelling; none are now.
+    """
+
+    def test_a_bracket_wrapping_the_whole_condition_goes(self) -> None:
+        assert short("if (a == 1):\n    b = 2") == "if a == 1:\n    b = 2"
+
+    def test_elif_and_while_are_the_same_case(self) -> None:
+        assert short("while (a < 2):\n    b = 2") == "while a < 2:\n    b = 2"
+
+    def test_a_bracket_round_only_part_of_it_stays(self) -> None:
+        # `(a) and (b)` is two brackets, neither wrapping the whole condition.
+        # Nothing here reasons about precedence, so both are left.
+        text = "if (a) and (b):\n    c = 2"
+        assert short(text) == text
+
+    def test_an_inner_bracket_that_reaches_the_end_is_not_the_whole(self) -> None:
+        # `a and (b)` ends in `)` but does not start the bracket that closes
+        # there. Matching on the last character alone would eat the `a`.
+        text = "if a and (b):\n    c = 2"
+        assert short(text) == text
+
+    def test_a_loop_header_is_not_a_condition(self) -> None:
+        # `range(4)` ends in a bracket that does not wrap a condition, because
+        # there is no condition. Matching `for` here would eat the range.
+        text = "for index in range(4):\n    save.X[index] = 1"
+        assert short(text) == text

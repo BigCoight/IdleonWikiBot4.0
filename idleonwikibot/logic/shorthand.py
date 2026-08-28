@@ -35,6 +35,8 @@ ones.
 
 from __future__ import annotations
 
+import re
+
 from idleonwikibot.logic.blocks import _TOKEN, Block, Leaf, Statement, _split_top
 
 #: Operators an augmented assignment can be written with, grouped by precedence.
@@ -44,6 +46,11 @@ _PRECEDENCE = (("+", "-"), ("*", "/"))
 
 #: Operators that do not commute, so ``X = X op a op b`` is not ``X op= a op b``.
 _ONE_ONLY = frozenset({"-", "/"})
+
+#: A header whose whole condition could be wrapped in one bracket. `for` is not
+#: here: its header is `for x in range(...)`, which no bracket wraps, and the
+#: span note the loop may carry would be inside anything that did.
+_CONDITION = re.compile(r"^(if|elif|while) (.+):$")
 
 
 def _top_level(text: str, operators: tuple[str, ...]) -> list[tuple[int, int, str]]:
@@ -121,11 +128,39 @@ def _shorten(text: str) -> str:
     return f"{target} = {value}"
 
 
+def _shorten_header(header: str) -> str:
+    """A condition with a bracket round the whole of it loses the bracket.
+
+    Decision 60's rule, applied to the one place it had never reached. The
+    header was left alone because this pass only ever rewrote assignments, and
+    the result was that `WeeklyBoss.TaskQTY` asked the same question 26 times
+    and bracketed it for the first 17 -- `if (WeeklyBoss("BossTask", 0) == 0):`
+    above `elif WeeklyBoss("BossTask", 0) == 18:`. Whether a branch came from a
+    real `if` or from a ternary is not something a reader should be able to
+    tell, and it is not something they should have to.
+
+    The same guard as everywhere else here: the bracket has to wrap the whole
+    condition. Nothing reasons about precedence, so `(a) and (b)` keeps both.
+    """
+    found = _CONDITION.match(header)
+    if found is None:
+        return header
+    keyword, condition = found.group(1), found.group(2)
+    if not _wraps_whole(condition):
+        return header
+    return f"{keyword} {condition[1:-1].strip()}:"
+
+
 def _shorten_statements(statements: list[Statement]) -> list[Statement]:
     out: list[Statement] = []
     for statement in statements:
         if isinstance(statement, Block):
-            out.append(Block(statement.header, _shorten_statements(statement.body)))
+            out.append(
+                Block(
+                    _shorten_header(statement.header),
+                    _shorten_statements(statement.body),
+                )
+            )
         else:
             out.append(Leaf(_shorten(statement.text)))
     return out

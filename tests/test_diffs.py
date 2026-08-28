@@ -608,3 +608,28 @@ def test_a_whole_branch_is_reported_with_its_reads_one_to_a_line() -> None:
     # the wall -- so the lines under it are all the reader gets and all they need.
     assert edit.lines()[0].endswith("a branch for `t >= 70`, reading:")
     assert len(edit.lines()) == 4
+
+
+class TestDroppingABracketLeavesAWordBoundary:
+    """`unbracketed` deleted the character, welding its neighbours together.
+
+    `elif (t == 1):` reduced to `elif~ == 1:` while the same branch written
+    without the bracket gave `elif ~ == 1:`, so two rules differing by exactly
+    one bracket compared unequal -- in the function whose whole purpose is to
+    make them compare equal (decision 40). Substituting a space fails the other
+    way, splitting `x):` into `x :`. The brackets are dropped as tokens and the
+    line re-rendered, so both spellings reduce to one.
+    """
+
+    def test_a_bracketed_condition_matches_the_bare_one(self) -> None:
+        assert unbracketed("if (t == 1):") == unbracketed("if t == 1:")
+
+    def test_a_call_does_not_weld_into_one_name(self) -> None:
+        # `floor(x)` reducing to `floorx` would collide with a rule that spells
+        # `floorx` for real.
+        assert "floorx" not in unbracketed("save.A = floor(x)")
+
+    def test_two_different_sums_still_differ(self) -> None:
+        # The whole point of the bracket-blind bucket is that it is a *bucket*,
+        # not a verdict: these two are different values and must not match.
+        assert unbracketed("a = (b + c) * d") == unbracketed("a = b + c * d")
