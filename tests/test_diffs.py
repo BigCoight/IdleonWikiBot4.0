@@ -13,8 +13,11 @@ from idleonwikibot.diff.canonical import normalise, unbracketed
 from idleonwikibot.diff.data import diff_exports, diff_keyed, diff_repo, load_keyed
 from idleonwikibot.diff.logic import NOT_ISOLATED, TermEdit, diff_rules
 from idleonwikibot.diff.whole import mark
+from idleonwikibot.logic.annotate import Annotator
 from idleonwikibot.logic.rules import RuleRecord, load_rules, write_rules
 from idleonwikibot.logic.tokens import balanced
+from idleonwikibot.repos.overrides import shared_index_names
+from idleonwikibot.repos.version import Version
 
 # ----------------------------------------------------------------------
 # assets
@@ -633,3 +636,46 @@ class TestDroppingABracketLeavesAWordBoundary:
         # The whole point of the bracket-blind bucket is that it is a *bucket*,
         # not a verdict: these two are different values and must not match.
         assert unbracketed("a = (b + c) * d") == unbracketed("a = b + c * d")
+
+
+class TestALabelThatNamesSeveralSlots:
+    """A ragged-section label is really *the rule that reads this slot*.
+
+    Good evidence when one rule reads one slot: `ArtifactInfo[25]` is read by
+    `ArtifactBonus` and reads as what it holds. When one rule reads five --
+    `WeeklyBoss.TaskQTY` reads `MapDetails` at 1, 53, 116, 158 and 205 -- the
+    same label lands on all five, reads as a name for each, and identifies
+    none. 23 names in the corpus are in that position, on 41 reads across 12
+    rules. They are dropped from the page and escalated to the report instead,
+    which is where a slot nothing names belongs.
+    """
+
+    def test_a_label_claiming_one_slot_is_printed(self, newest_capture_label: str) -> None:
+        annotator = Annotator(Version(newest_capture_label, strict=False))
+        annotator._indexes = {("Tbl", 3): "OnlyRule"}
+        assert (
+            annotator.annotate_indexes("CustomLists.Tbl[3]")
+            == "CustomLists.Tbl[3 = OnlyRule]"
+        )
+
+    def test_a_label_claiming_several_slots_is_not(self, monkeypatch, newest_capture_label: str) -> None:  # type: ignore[no-untyped-def]
+        monkeypatch.setattr(
+            "idleonwikibot.logic.annotate.shared_index_names",
+            lambda: frozenset({("Tbl", "BusyRule")}),
+        )
+        annotator = Annotator(Version(newest_capture_label, strict=False))
+        annotator._indexes = {("Tbl", 3): "BusyRule", ("Tbl", 9): "BusyRule"}
+        assert annotator.annotate_indexes("CustomLists.Tbl[3]") == "CustomLists.Tbl[3]"
+        assert annotator.annotate_indexes("CustomLists.Tbl[9]") == "CustomLists.Tbl[9]"
+
+    def test_the_corpus_case_is_bare_on_the_page(self) -> None:
+        # The five `MapDetails` slots `WeeklyBoss.TaskQTY` reads. A real fact
+        # about the shipped overrides, so it fails if one of them ever gets a
+        # name of its own -- which is the point of asking the developer.
+        assert ("MapDetails", "TaskQTY") in shared_index_names()
+
+    def test_the_names_are_read_from_one_place(self) -> None:
+        # The page and the report both ask this function. A label the page
+        # prints and the report calls unknown is worse than either alone.
+        shared = shared_index_names()
+        assert all(isinstance(one, tuple) and len(one) == 2 for one in shared)

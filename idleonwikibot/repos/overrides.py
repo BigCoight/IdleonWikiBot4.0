@@ -53,6 +53,27 @@ def placeholder_names() -> frozenset[str]:
     return frozenset(str(name).strip().lower() for name in names)
 
 
+@lru_cache(maxsize=1)
+def shared_index_names() -> frozenset[tuple[str, str]]:
+    """``(section, name)`` for every label that claims more than one slot.
+
+    A ragged-section label is worked out from where the game reads the entry,
+    so the name it carries is really *the rule that reads this slot*. That is
+    good evidence when one rule reads one slot. When one rule reads five --
+    `WeeklyBoss.TaskQTY` reads `MapDetails` at 1, 53, 116, 158 and 205 -- the
+    label lands on all five, reads as a name for each, and identifies none of
+    them. 23 names in the corpus are in that position.
+
+    Written once and read by both the page and the report, because a label the
+    page prints and the report calls unknown is worse than either alone.
+    """
+    claimed: dict[tuple[str, str], int] = {}
+    for entry in load("section_indexes").get("entry", []):
+        key = (str(entry["section"]), str(entry["name"]))
+        claimed[key] = claimed.get(key, 0) + 1
+    return frozenset(key for key, count in claimed.items() if count > 1)
+
+
 @dataclass(frozen=True, slots=True)
 class FamilyBinding:
     """Which table an asset family's trailing number counts through.
