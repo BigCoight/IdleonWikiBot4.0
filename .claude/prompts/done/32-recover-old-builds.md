@@ -3,7 +3,7 @@
 | | |
 | --- | --- |
 | **Task** | 32 - Get the lost builds back from Steam |
-| **Brief** | [`.claude/tasks/32-recover-old-builds.md`](../tasks/32-recover-old-builds.md) |
+| **Brief** | [`.claude/tasks/done/32-recover-old-builds.md`](../../tasks/done/32-recover-old-builds.md) |
 | **Model** | **Opus** |
 | **Effort** | **M** (S under an hour, M a session, L more than one session) |
 | **Status** | **Ready. Try ONE build (23860451) and report.** Everything past that depends on whether Steam still serves it, which nobody knows. |
@@ -31,7 +31,7 @@ You are a worker agent on IdleonWikiBot 4.0 at
 C:\Users\AJZul\Desktop\IdleonWork\IdleonWikiBot4.0
 
 TASK: 32 - Get the lost builds back from Steam
-BRIEF: .claude/tasks/32-recover-old-builds.md
+BRIEF: .claude/tasks/done/32-recover-old-builds.md
 
 1. READ, then the source files your brief names.
    - .claude/standards/coding_style.md

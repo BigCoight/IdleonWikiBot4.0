@@ -3,7 +3,7 @@
 | | |
 | --- | --- |
 | **Task** | 31 - The corpus is pinned to a capture that no longer exists |
-| **Brief** | [`.claude/tasks/31-corpus-pinned-to-a-lost-capture.md`](../tasks/31-corpus-pinned-to-a-lost-capture.md) |
+| **Brief** | [`.claude/tasks/done/31-corpus-pinned-to-a-lost-capture.md`](../../tasks/done/31-corpus-pinned-to-a-lost-capture.md) |
 | **Model** | Sonnet |
 | **Effort** | **M** (S under an hour, M a session, L more than one session) |
 | **Status** | **Ready, and it blocks everything** - the suite is red, 4 failed and 26 errors, all pinned to 1.19's sections, which no longer exist and cannot be regenerated. |
@@ -27,7 +27,7 @@ You are a worker agent on IdleonWikiBot 4.0 at
 C:\Users\AJZul\Desktop\IdleonWork\IdleonWikiBot4.0
 
 TASK: 31 - The corpus is pinned to a capture that no longer exists
-BRIEF: .claude/tasks/31-corpus-pinned-to-a-lost-capture.md
+BRIEF: .claude/tasks/done/31-corpus-pinned-to-a-lost-capture.md
 
 1. READ, then the source files your brief names.
    - .claude/standards/coding_style.md
