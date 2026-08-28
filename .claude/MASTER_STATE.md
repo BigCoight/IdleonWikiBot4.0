@@ -9,7 +9,7 @@ IdleonWikiBot 4.0 extracts Legends of Idleon's game data from the shipped
 JavaScript bundle and publishes it to idleon.info and a wiki. It is a complete
 rewrite of 3.0 — same data, new architecture, AST-based rather than regex-based.
 
-**Build state: working and clean.** Re-measured 2026-08-28 at **4.35.0**: **150 repositories**, **41,260 rows**, **1,880 tests**, `ruff` and `mypy --strict` clean over **581 files**.
+**Build state: working and clean.** Re-measured 2026-08-28 with Task 26 landed: **150 repositories**, **41,260 rows**, **1,913 tests**, `ruff` and `mypy --strict` clean over **583 files**.
 
 **The archive was destroyed and is now larger than it ever was.** A junction into it was followed by `git worktree remove --force`; seven captures went. Task 32 then recovered **49 builds from Steam, 1.00 to 1.20b**, every one with its bundle *and* its pak — 2.8 GB on disk, tracked in git (decision 140). 1.19, which could never have come back any other way, is among them.
 
@@ -63,7 +63,7 @@ lines. This codebase does not need a sweeping restructure. Four specific places 
 | 23 | [Wrap a whole rule so the change is findable](tasks/done/23-wrap-whole-rules.md) | — | ~~Sonnet~~ | ~~S~~ | ➡️ **folded into 22**, done with it | — |
 | 24 | [Infer the save slots from what the game writes](tasks/done/24-save-slots-from-writes.md) | [dispatch](prompts/done/24-save-slots-from-writes.md) | **Opus** | L | ✅ **done** — 4.26.0, **595 of 949** proposed, none bound | `tools/save_slots.py`, `overrides/save_indexes.toml` |
 | 25 | [Proposals you can see, and a suite you can run](tasks/done/25-proposals-and-suite.md) | [dispatch](prompts/done/25-proposals-and-suite.md) | Sonnet | M | ✅ **done** — 4.27.0; suite 63s → 29s | `logic/annotate.py`, `tests/conftest.py` |
-| 26 | [A death frame, a changelog that stays put, and a diff that reports noise](tasks/26-walk-death-boundary.md) | [dispatch](prompts/26-walk-death-boundary.md) | Sonnet | L | — **ready** (five parts, under the one-term bar) | `sprites/animate.py`, `diff/`, `cli/changelog.py` |
+| 26 | [A death frame, a changelog that stays put, and a diff that reports noise](tasks/26-walk-death-boundary.md) | [dispatch](prompts/26-walk-death-boundary.md) | **Opus** | L | ✅ **done** 2026-08-28 — all five parts; the walk stops one frame short of the death, `changelog` writes and `latest/` is kept current, and the one-term bar goes **30 of 96 → 6 of 129** | `sprites/animate.py`, `diff/`, `cli/changelog.py`, `store/latest.py` (new) |
 | 27 | [The logic overhaul](tasks/done/27-computed-indices.md) | [dispatch](prompts/done/27-computed-indices.md) | **Opus** | L | ✅ **done** — 4.28.2, five parts (absorbed 28) | `logic/` |
 | 28 | [Make the rendered logic readable](tasks/done/28-engine-identifiers.md) | — | ~~Opus~~ | ~~L~~ | ➡️ **folded into 27** (decision 94) | — |
 | 29 | [A false span, a hidden atlas, a leaking map](tasks/29-stale-inline-map.md) | [dispatch](prompts/29-stale-inline-map.md) | **Opus** | M | ✅ **done** 2026-08-28 — all three parts; the corpus is order-independent, spans moved onto the loop they describe, the atlas records both routes; brief and prompt left in place, the prompt being edited by the architect | `logic/rewrite*.py`, `logic/spans.py`, `repos/overrides.py`, `overrides/save_indexes.toml` |

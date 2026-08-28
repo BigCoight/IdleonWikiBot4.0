@@ -678,3 +678,71 @@ destroyed -- a message untrue in both halves.
 
 Measured before repointing: **all 17 pass against `1.20a` and none asserts a
 1.19 value.** 1,681 passed / 17 skipped becomes **1,698 passed / 0 skipped**.
+
+## Task 26, measured 2026-08-28 on the whole archive
+
+### The one-term bar, 1.19 -> 1.20
+
+Terms on one rendered change line, counted the way decision 163 counts a line:
+on the maths only, with the assignment target excluded, and a move or a retune
+scored on its heavier side.
+
+| Terms | Before | After |
+| --- | ---: | ---: |
+| 0 | 13 | 39 |
+| 1 -- correct | 53 | 84 |
+| 2 | 15 | 5 |
+| 3 | 2 | 1 |
+| 4 | 4 | -- |
+| 5 | 2 | -- |
+| 6 or more | **7** | **--** |
+| **more than one** | **30 of 96 (31%)** | **6 of 129 (5%)** |
+
+The worst two lines were 22 terms and 953 characters -- whole `return`
+statements from `ResearchStuff` and `DamageDealed`. Neither survives.
+
+**The six that remain, named rather than hidden.** One `Summoning` condition
+holding two reads and a nested `if`; three `Spelunk` lines where
+`save.PlayerDATABASE[str(save.GetPlayersUsernames[0])]` is one read written
+inside another's subscript; one `TowerStats` clause testing and returning the
+same read; and one term bullet,
+`* 1 / (1 + save.RoyalG[3][2] * RoyalG("ArmoryUpgBonus", 79, 0) / 100)`, which
+is genuinely one percentage reduction over two reads and already reads as a
+single sentence.
+
+### Rules shown whole
+
+| | |
+| --- | ---: |
+| changed rules, 1.19 -> 1.20 | 36 |
+| shown whole before | 9 |
+| shown whole after | **7** |
+
+Six left the fallback by the line-diff route (`KillPerKill`, `RooCatchFishQTY`,
+`POW_multi`, `AmberGain`, `SpelunkingEfficiency`, `DamageDealed.Max`) and four
+joined it because a balanced half-statement is no longer counted as a term.
+
+Changed `+` lines across the rules shown whole fell **34 -> 23** on masking
+alone, and the 11 that went are exactly the compiler renames.
+
+### Why a changed fragment gets no sentence
+
+Over the archive's **48 adjacent pairs**, 466 term edits:
+
+| | |
+| --- | ---: |
+| reads as prose | 208 |
+| unbalanced -- a cut through an expression | 126 |
+| **balanced, holds one of the rewriter's own words** | **70** |
+| parses, no settled reading for its arithmetic | 62 |
+| balanced, no word, still will not parse | 20 |
+
+And the 70 split **13 whole clauses to 52 slices through one**, with 5 more that
+parsed only because a bare keyword was accepted as a name.
+
+### Near-identical line pairs
+
+18 of the 34 changed `+` lines across the whole-shown rules were more than 80%
+identical to a `-` line before masking; 7 of 23 after. Those are what the pair
+matcher reads inside, and `DamageDealed.Max`'s appended
+`* (1 + Companions(170 = Magician Grub))` is the shape.
