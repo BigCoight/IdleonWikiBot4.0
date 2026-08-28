@@ -355,3 +355,72 @@ class TestADeadRepeat:
         assert simplify(body) == _lines(
             "_ = str(save.UserInfo[1])", "return save.A[_] + save.B[_]"
         )
+
+
+class TestALongReadSpelledOverAndOver:
+    """`WeeklyBoss.TaskQTY` answers 17 of its 26 questions with the same 87
+    characters and a different final index.
+
+    The prefix is identical on every branch; the index is the only thing that
+    differs and the only thing a reader is there to find. Named once at the
+    top, each branch is `return PlayerDATABASE_entry.Lv0[1]`.
+
+    Named after what it is made of -- an entry of `PlayerDATABASE` -- and
+    nothing else. `chosen` or `this_player` would be a guess about meaning of
+    exactly the kind decision 22 refuses.
+
+    The refusals matter more than the fold, because a name lifted above a loop
+    is one value standing for many.
+    """
+
+    def test_a_read_on_every_branch_is_named_once(self) -> None:
+        text = _lines(
+            "if t == 0:",
+            "    return save.PlayerDATABASE[str(save.GetPlayersUsernames[floor(save.OptionsListAccount[185])])].Lv0[1]",
+            "if t == 1:",
+            "    return save.PlayerDATABASE[str(save.GetPlayersUsernames[floor(save.OptionsListAccount[185])])].Lv0[4]",
+            "else:",
+            "    return save.PlayerDATABASE[str(save.GetPlayersUsernames[floor(save.OptionsListAccount[185])])].Lv0[9]",
+        )
+        out = simplify(text)
+        assert out.startswith("PlayerDATABASE_entry = save.PlayerDATABASE[str(save.GetPlayersUsernames[floor(save.OptionsListAccount[185])])]")
+        assert "return PlayerDATABASE_entry.Lv0[1]" in out
+        assert out.count("save.PlayerDATABASE[str(save.GetPlayersUsernames[floor(save.OptionsListAccount[185])])]") == 1
+
+    def test_the_name_comes_from_the_container_it_starts_at(self) -> None:
+        # Not from the last container the subscript consults on the way, which
+        # is `OptionsListAccount` here and names the wrong thing entirely.
+        out = simplify(
+            _lines("save.A = save.PlayerDATABASE[str(save.GetPlayersUsernames[floor(save.OptionsListAccount[185])])]", "save.B = save.PlayerDATABASE[str(save.GetPlayersUsernames[floor(save.OptionsListAccount[185])])]", "save.C = save.PlayerDATABASE[str(save.GetPlayersUsernames[floor(save.OptionsListAccount[185])])]")
+        )
+        assert out.startswith("PlayerDATABASE_entry = ")
+
+    def test_a_read_that_changes_each_time_round_is_left_alone(self) -> None:
+        # `Sailing.ArtifactChance` reads a different slot every iteration. A
+        # name lifted above the loop would be one value standing for many.
+        text = _lines(
+            "for index in range(4):",
+            "    a = save.Sailing[3][floor(cache.DNSM.SailzDNzzzz + index)]",
+            "    b = save.Sailing[3][floor(cache.DNSM.SailzDNzzzz + index)]",
+            "    c = save.Sailing[3][floor(cache.DNSM.SailzDNzzzz + index)]",
+        )
+        assert "_entry" not in simplify(text)
+
+    def test_a_read_whose_container_the_rule_writes_is_left_alone(self) -> None:
+        # If the rule assigns into `save.Thing`, the read before the write and
+        # the read after it are two different values.
+        text = _lines(
+            "a = save.ThingyThingyThing[floor(save.SomeOtherLongThing[2])]",
+            "b = save.ThingyThingyThing[floor(save.SomeOtherLongThing[2])]",
+            "save.ThingyThingyThing = 1",
+            "c = save.ThingyThingyThing[floor(save.SomeOtherLongThing[2])]",
+        )
+        assert "_entry" not in simplify(text)
+
+    def test_a_read_spelled_twice_is_not_yet_a_pattern(self) -> None:
+        text = _lines("save.A = save.PlayerDATABASE[str(save.GetPlayersUsernames[floor(save.OptionsListAccount[185])])]", "save.B = save.PlayerDATABASE[str(save.GetPlayersUsernames[floor(save.OptionsListAccount[185])])]")
+        assert "_entry" not in simplify(text)
+
+    def test_a_short_read_is_shorter_than_a_name_for_it(self) -> None:
+        text = _lines("a = save.X[0]", "b = save.X[0]", "c = save.X[0]")
+        assert "_entry" not in simplify(text)

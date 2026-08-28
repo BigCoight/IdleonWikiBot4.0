@@ -643,6 +643,211 @@ def simplify(text: str) -> str:
     return simplify_counted(text)[0]
 
 
+
+#: How long a repeated read has to be before naming it beats spelling it, and
+#: how many times it has to appear. Both measured rather than chosen: below 40
+#: characters the read is shorter than most names for it, and a read spelled
+#: twice is not yet a pattern a reader has to hold.
+_LONG_READ = 40
+_REPEATS = 3
+
+#: The head of a container read -- one of the game's four roots, a dotted path,
+#: then a subscript. Anything else is a call or a bare name and is not a read
+#: this can name.
+_READ_HEAD = re.compile(r"\b(?:save|cache|CustomLists|CustomMaps)(?:\.\w+)+\[")
+
+#: The last named segment of a container path, which is what the hoisted line
+#: is named after.
+_LAST_SEGMENT = re.compile(r"(\w+)\[")
+
+
+def _name_repeats(statements: list[Statement]) -> list[Statement]:
+    """Name a long read the rule spells out over and over.
+
+    `WeeklyBoss.TaskQTY` asks 26 questions and answers 17 of them with
+    `save.PlayerDATABASE[str(save.GetPlayersUsernames[floor(save.OptionsListAccount[185])])].Lv0[N]`
+    -- 87 characters of identical prefix on every branch, where the only thing
+    that differs, and the only thing a reader is there to find, is `N`. Named
+    once at the top, each branch is `return PlayerDATABASE_entry.Lv0[1]`.
+
+    Named after what it is made of and nothing else. The path really is an
+    entry of `PlayerDATABASE`, and that is all this knows -- calling it
+    `chosen` or `this_player` would be a guess about meaning of exactly the
+    kind decision 22 refuses.
+
+    **Only a read that cannot change between its uses.** Two of the rules that
+    look like candidates are inside loops --
+    `save.Sailing[3][floor(cache.DNSM.SailzDN + index)]` is a different slot
+    every time round -- so a name lifted above the loop would be one value
+    standing for many. A path is only lifted when nothing in the rule assigns
+    any name it mentions and nothing writes to its container.
+    """
+    reads = _repeated_reads(statements)
+    if not reads:
+        return statements
+    written = _written_prefixes(statements)
+    taken: set[str] = set()
+    hoisted: list[Statement] = []
+    out = statements
+    for path in reads:
+        if _overwritten_path(path, written) or _varies(path, statements):
+            continue
+        # Re-counted against what is left, not against the original. Naming the
+        # 87-character path in `WeeklyBoss.TaskQTY` takes the 61-character path
+        # inside it out of the body at the same time, and hoisting that one too
+        # would put a line at the top that nothing below reads.
+        if _times(out, path) < _REPEATS:
+            continue
+        name = _entry_name(path, taken)
+        taken.add(name)
+        hoisted.append(Leaf(f"{name} = {path}"))
+        out = _replace_read(out, path, name)
+    return hoisted + out
+
+
+def _repeated_reads(statements: list[Statement]) -> list[str]:
+    """The long reads spelled often enough to name, longest first.
+
+    Longest first so that naming the outer read removes the inner one with it:
+    `WeeklyBoss.TaskQTY` repeats both the 87-character path and the
+    61-character path inside it, and they are the same repetition counted
+    twice.
+    """
+    text = "\n".join(_render(statements))
+    counted: dict[str, int] = {}
+    for one in _container_reads(text):
+        if len(one) >= _LONG_READ:
+            counted[one] = counted.get(one, 0) + 1
+    found = [one for one, count in counted.items() if count >= _REPEATS]
+    return sorted(found, key=len, reverse=True)
+
+
+def _times(statements: list[Statement], path: str) -> int:
+    """How often this exact read is still spelled out in these statements."""
+    return "\n".join(_render(statements)).count(path)
+
+
+def _container_reads(text: str) -> list[str]:
+    """Every `root.path[...]` read, with its subscripts balanced."""
+    found: list[str] = []
+    for match in _READ_HEAD.finditer(text):
+        end = _read_end(text, match.end() - 1)
+        if end > match.start():
+            found.append(text[match.start() : end])
+    return found
+
+
+def _read_end(text: str, opened: int) -> int:
+    """Where the subscript chain opening at ``opened`` finishes."""
+    position, depth = opened, 0
+    while position < len(text):
+        if text[position] in "([":
+            depth += 1
+        elif text[position] in ")]":
+            depth -= 1
+            if depth == 0:
+                position += 1
+                if position < len(text) and text[position] == "[":
+                    continue
+                return position
+        position += 1
+    return -1
+
+
+def _prefix(path: str) -> str:
+    """The container a read starts from -- `save.PlayerDATABASE`."""
+    return path.split("[", 1)[0]
+
+
+def _written_prefixes(statements: list[Statement]) -> set[str]:
+    """Every container this rule assigns into, at any depth."""
+    written: set[str] = set()
+    for statement in statements:
+        if isinstance(statement, Block):
+            written |= _written_prefixes(statement.body)
+            continue
+        parts = _split_top(statement.text, " = ")
+        if len(parts) < 2:
+            continue
+        written.add(_prefix(parts[0].strip()))
+    return written
+
+
+def _overwritten_path(path: str, written: set[str]) -> bool:
+    """Whether the rule writes anywhere inside, or above, this read.
+
+    Compared as paths rather than as roots. A rule writing `save.DummyList`
+    says nothing about `save.PlayerDATABASE`, and treating every `save.` write
+    as touching every `save.` read refused 14 of the 15 reads worth naming.
+    A write at or above the read's own container is what matters: `save.Thing`
+    and `save.Thing[0].x` both make the read before the write and the read
+    after it two different values.
+    """
+    container = _prefix(path)
+    return any(
+        container.startswith(target) or target.startswith(container)
+        for target in written
+    )
+
+
+def _varies(path: str, statements: list[Statement]) -> bool:
+    """Whether any name the read mentions is assigned anywhere in the rule.
+
+    A loop counter is an assignment like any other, which is what keeps
+    `save.Sailing[3][floor(cache.DNSM.SailzDN + index)]` where it is.
+    """
+    mentioned = set(_NAMES.findall(path))
+    return bool(mentioned & _assigned_names(statements))
+
+
+def _assigned_names(statements: list[Statement]) -> set[str]:
+    """Every bare name this rule writes, counters included."""
+    names: set[str] = set()
+    for statement in statements:
+        if isinstance(statement, Block):
+            counter = _range_counter(statement.header)
+            if counter is not None:
+                names.add(counter)
+            found = _RANGE_LOOP.match(statement.header.strip())
+            if found is not None:
+                names.add(found.group(1))
+            names |= _assigned_names(statement.body)
+            continue
+        parts = _split_top(statement.text, " = ")
+        if len(parts) < 2:
+            continue
+        # Bare names only -- a local, a counter, a temporary. A write to
+        # `save.Thing` is a container write and `_overwritten_path` is the
+        # guard for those; counting its root here would make every read of
+        # anything under `save.` look as though it changed.
+        target = parts[0].strip()
+        if target.isidentifier():
+            names.add(target)
+    return names
+
+
+def _entry_name(path: str, taken: set[str]) -> str:
+    """What the hoisted line is called: the container it reads an entry of."""
+    segments = _LAST_SEGMENT.findall(path)
+    # The *first* segment, which is the container the read starts from.
+    # `save.PlayerDATABASE[str(save.GetPlayersUsernames[...])]` is an entry of
+    # `PlayerDATABASE`; the last segment is `OptionsListAccount`, which is a
+    # container the subscript happens to consult on the way.
+    base = f"{segments[0]}_entry" if segments else "entry"
+    name, suffix = base, 2
+    while name in taken:
+        name, suffix = f"{base}{suffix}", suffix + 1
+    return name
+
+
+def _replace_read(statements: list[Statement], path: str, name: str) -> list[Statement]:
+    return [
+        Block(one.header.replace(path, name), _replace_read(one.body, path, name))
+        if isinstance(one, Block)
+        else Leaf(one.text.replace(path, name))
+        for one in statements
+    ]
+
 def simplify_counted(text: str) -> tuple[str, Spans]:
     """:func:`simplify`, plus what the span pass wrote and what it refused.
 
@@ -667,6 +872,9 @@ def simplify_counted(text: str) -> tuple[str, Spans]:
     # values under one name. The shape is settled first; the naming is the last
     # thing that happens to it.
     statements = _named_counters(statements)
+    # After the counters, so a hoisted read cannot be given a name the
+    # counter pass is about to hand to a loop.
+    statements = _name_repeats(statements)
     # After the collapse, because that is what puts the loop's real bound into
     # the `range(...)` header -- before it the bound is often still a temporary,
     # and `range(o)` says nothing a reader can use.
