@@ -22,6 +22,11 @@ MARKS = {"added": "+", "removed": "-", "changed": "~"}
 WORDS = {"added": "**new**", "removed": "**gone**", "changed": ""}
 
 
+def _plain(text: str) -> str:
+    """A note without its markdown emphasis, for the terminal."""
+    return text.replace("**", "").replace("`", "")
+
+
 def _cell(text: str) -> str:
     """One value, safe to put in a table cell."""
     return text.replace("|", "\\|")
@@ -34,6 +39,8 @@ def _cell(text: str) -> str:
 def render_page(page: Page) -> str:
     """One page for a terminal: indented, no table drawing."""
     lines = [f"{page.title}  ({page.summary})", ""]
+    for note in page.notes:
+        lines += [f"    {_plain(note.text)}", ""]
     for row in page.rows:
         lines.append(f"    {MARKS[row.kind]} {row.heading}")
         for one in row.fields:
@@ -86,6 +93,10 @@ def page_markdown(page: Page, pages: PatchPages) -> str:
         f"{pages.old_version} → {pages.new_version}. *{page.summary}.*",
         "",
     ]
+    # Above the table: a note stands in for rows the table no longer lists, so
+    # a reader meets the count before wondering where those rows went.
+    for note in page.notes:
+        lines += [note.text, ""]
     if page.rows:
         lines += _row_table(page)
     if page.rules:

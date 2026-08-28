@@ -58,7 +58,12 @@ COLUMN_KEY = "column"
 #: ``labels``    ``{field: "Name a reader knows it by"}``, for the changelog
 #: ``hide``      fields a changelog leaves out, and says it has left out
 #: ``title``     which field names a row, where that is not ``display_name``
-META_KEYS = frozenset({"leaf", "match_on", "width", "labels", "hide", "title"})
+#: ``reported_by`` ``{field: "the comparison that answers it better"}``. The
+#:               changelog counts those rows and names where they are reported
+#:               rather than listing them, which is not the same as hiding one.
+META_KEYS = frozenset(
+    {"leaf", "match_on", "width", "labels", "hide", "title", "reported_by"}
+)
 
 
 def column(index: int, **kwargs: Any) -> Any:

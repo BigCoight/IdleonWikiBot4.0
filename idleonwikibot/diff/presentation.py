@@ -34,7 +34,7 @@ which is the whole reason ``writeWiki`` did not come across with the rest.
 from __future__ import annotations
 
 import re
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 from functools import cache
 from typing import Any
 
@@ -75,6 +75,10 @@ class RowStyle:
     order: tuple[str, ...]
     #: Exported field keys the model asks a changelog to leave out.
     hidden: frozenset[str]
+    #: Exported field key -> where that field's changes are reported instead.
+    #: Not hiding: a row whose every change is one of these is *counted* on the
+    #: page and the reader is sent to the comparison that says it better.
+    reported_by: dict[str, str] = field(default_factory=dict)
     #: The exported key of the field a row is named by.
     title_field: str = DISPLAY_NAME
 
@@ -90,6 +94,11 @@ class RowStyle:
             return ""
         found = row.get(self.title_field)
         return found if isinstance(found, str) else ""
+
+    @property
+    def reported_labels(self) -> frozenset[str]:
+        """The *labels* of the deferred fields, which is what a line carries."""
+        return frozenset(self.label(key) for key in self.reported_by)
 
     def label(self, key: str) -> str:
         return self.labels.get(key, key)
@@ -169,6 +178,7 @@ def style_of_model(model: type[Model], title: str, category: str = "") -> RowSty
     """
     labels = _declared(model, "labels")
     hidden = set(model.meta("hide", ()) or ())
+    deferred = dict(model.meta("reported_by", {}) or {})
     keys: dict[str, str] = {
         name: _exported_key(model, name) for name in model.model_fields
     }
@@ -182,6 +192,9 @@ def style_of_model(model: type[Model], title: str, category: str = "") -> RowSty
         },
         order=tuple(keys.values()),
         hidden=frozenset(keys[name] for name in hidden if name in keys),
+        reported_by={
+            keys[name]: where for name, where in deferred.items() if name in keys
+        },
         title_field=keys.get(str(declared), DISPLAY_NAME),
     )
 
