@@ -56,6 +56,11 @@ def add_parser(subcommands: argparse._SubParsersAction[argparse.ArgumentParser])
         "already logged in once by hand -- this never types a password.",
     )
     recover.add_argument(
+        "--steamcmd",
+        help="Where steamcmd.exe is, if it is somewhere this cannot guess. "
+        "PATH and the usual install folders are tried first.",
+    )
+    recover.add_argument(
         "--username",
         help="The Steam account that owns the game, for --run. No password: "
         "steamcmd caches the session from your own first login.",
@@ -80,15 +85,23 @@ def _fetch(args: argparse.Namespace) -> int:
     """
     if not args.manifest:
         return fail("--run needs --manifest <id>. `recover` on its own lists them.")
-    steamcmd = find_steamcmd()
+    steamcmd = find_steamcmd(args.steamcmd)
     if steamcmd is None:
         return fail(
-            "steamcmd is not installed, and this does not install it.\n"
-            "It is Valve's own command-line client. Install it, then log in "
-            "once yourself so it caches the session:\n"
-            "    steamcmd +login <your-steam-username>\n"
-            "Answer the password and Steam Guard prompts. After that, --run "
-            "works unattended and no password is ever typed here."
+            "steamcmd was not found, and this does not install it.\n"
+            "It is Valve's own command-line client, and it ships as a zip with "
+            "no installer -- so unzipping it puts nothing on PATH, which is why "
+            "typing `steamcmd` does nothing.\n"
+            "\n"
+            "  1. Get steamcmd.zip from Valve's own page:\n"
+            "       https://developer.valvesoftware.com/wiki/SteamCMD\n"
+            "  2. Unzip it somewhere. C:\\steamcmd is the convention.\n"
+            "  3. Run it once so it updates itself, then log in so it caches\n"
+            "     the session -- you type the password, not this:\n"
+            "       C:\\steamcmd\\steamcmd.exe +login <your-steam-username>\n"
+            "\n"
+            "After that --run works unattended and no password is ever typed "
+            "here. If you unzipped it elsewhere, pass --steamcmd <path>."
         )
     if not args.username:
         return fail(
