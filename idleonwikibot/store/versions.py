@@ -200,6 +200,38 @@ class VersionTable:
         )
         return True
 
+    def assign(self, entry: VersionLabel) -> list[str]:
+        """Give a label to a hash, taking it off whatever held it before.
+
+        The blunt one. :meth:`record` refuses to rename a hash and refuses to
+        move a label, both on purpose: a re-capture must not silently rename a
+        build, and two builds under one name is the ambiguity the archive exists
+        to prevent. This overrides both, and only one caller should want it.
+
+        That caller is the sweep. A label is a fact about a whole ordered run --
+        the first build stating `v1.20` is `1.20` and the next is `1.20a` -- and
+        the rows already in the table were assigned one build at a time, with no
+        view of what came before. A complete sweep knows better and wins
+        (the maintainer, 2026-08-28). Rows for hashes it never fetched are not
+        touched.
+
+        Returns:
+            The short hashes this took a name away from, for the run to report.
+            Empty when nothing was displaced.
+        """
+        check(entry.label)
+        displaced = [
+            row.short_hash
+            for row in self.rows()
+            if row.label == entry.label and row.sha256 != entry.sha256
+        ]
+        for row in self.rows():
+            if row.label == entry.label and row.sha256 != entry.sha256:
+                self.forget(row.sha256)
+        self.forget(entry.sha256)
+        self.record(entry)
+        return displaced
+
     def relabel(self, old: str, new: str) -> VersionLabel:
         """Rename one capture, rewriting a single line of the file.
 

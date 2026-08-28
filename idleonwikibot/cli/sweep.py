@@ -1,0 +1,286 @@
+"""``sweep`` -- fetch the depot's history, capture it, then name it.
+
+The long one. Two years of manifests is 99 builds, about fifteen gigabytes of
+downloading and ten hours of work, so everything here is built to be stopped and
+started again: each build is captured before the next is fetched, the archive
+records the manifest each capture came from, and a second run skips what the
+first already got.
+
+Naming happens once at the end, over the whole run -- see :mod:`store.sweep` for
+why a label cannot be decided one build at a time.
+"""
+
+from __future__ import annotations
+
+import argparse
+import json
+import shutil
+import subprocess
+import time
+from pathlib import Path
+
+from idleonwikibot.cli.common import (
+    add_archive_root,
+    add_common,
+    add_exported_root,
+    fail,
+)
+from idleonwikibot.export.run import export_all
+from idleonwikibot.extract.pak import Pak, PakError, load_pak
+from idleonwikibot.extract.runner import extract_bundle
+from idleonwikibot.extract.source import GameInstall, GameNotFound, load_bundle
+from idleonwikibot.repos.version import Version
+from idleonwikibot.store.archive import Archive, LabelConflict
+from idleonwikibot.store.capture import CaptureError, GameInputs, capture
+from idleonwikibot.store.recover import APP, DEPOT, find_steamcmd, steamcmd_argv
+from idleonwikibot.store.stated_version import SECTION, stated_version
+from idleonwikibot.store.sweep import (
+    SWEEP_YEARS,
+    Published,
+    SweepReport,
+    Swept,
+    assign_labels,
+    parse_list,
+    plan,
+)
+from idleonwikibot.store.versions import VersionLabel
+
+#: The hand-transcribed manifest list. SteamDB serves 403 to a fetch and a
+#: browser attempt crashed the client, so the list is a paste kept in the repo.
+LIST = Path("docs/steam-manifests.md")
+
+
+def add_parser(subcommands: argparse._SubParsersAction[argparse.ArgumentParser]) -> None:
+    sweep = subcommands.add_parser(
+        "sweep",
+        help="Fetch every build in a window, capture it, and name the run.",
+        description=__doc__,
+        formatter_class=argparse.RawDescriptionHelpFormatter,
+    )
+    sweep.add_argument(
+        "--years",
+        type=int,
+        default=SWEEP_YEARS,
+        help=f"How far back to go. Default {SWEEP_YEARS}.",
+    )
+    sweep.add_argument("--username", help="The Steam account steamcmd logs in as.")
+    sweep.add_argument("--steamcmd", help="Where steamcmd.exe is, if not conventional.")
+    sweep.add_argument(
+        "--list", type=Path, default=LIST, help=f"The manifest list. Default {LIST}."
+    )
+    sweep.add_argument(
+        "--dry-run",
+        action="store_true",
+        help="Say what would be fetched and stop. Costs nothing and is the "
+        "sensible thing to run first: the real thing is hours long.",
+    )
+    sweep.add_argument(
+        "--limit",
+        type=int,
+        help="Stop after this many builds. For trying the machinery on one.",
+    )
+    sweep.add_argument(
+        "--keep-depots",
+        action="store_true",
+        help="Leave each 157 MB download in place. Off by default: the archive "
+        "keeps the bundle and the pak, which is everything the pipeline reads, "
+        "and the manifest id makes the depot re-fetchable.",
+    )
+    sweep.add_argument(
+        "--betas", action="store_true", help="Include beta-branch manifests."
+    )
+    sweep.add_argument(
+        "--names-only",
+        action="store_true",
+        help="Skip fetching and name what the archive already holds. The second "
+        "pass on its own, for when a run was interrupted after capturing.",
+    )
+    add_exported_root(sweep)
+    add_archive_root(sweep)
+    add_common(sweep)
+    sweep.set_defaults(handler=run)
+
+
+def run(args: argparse.Namespace) -> int:
+    archive = Archive(args.archive_root)
+    if args.names_only:
+        return _name(archive, args, gaps=0)
+
+    if not args.list.is_file():
+        return fail(f"no manifest list at {args.list}")
+    held = frozenset(
+        one.manifest for one in archive.entries() if one.manifest is not None
+    )
+    wanted = plan(
+        parse_list(args.list.read_text(encoding="utf-8")),
+        years=args.years,
+        already=held,
+        betas=args.betas,
+    )
+    if args.limit is not None:
+        wanted = wanted[: args.limit]
+    if not wanted:
+        print("Nothing to fetch: the archive already holds every manifest in range.")
+        return _name(archive, args, gaps=0)
+
+    print(f"{len(wanted)} build(s) to fetch, oldest first.")
+    print(f"  {wanted[0].when.date()} .. {wanted[-1].when.date()}")
+    print(f"  ~{len(wanted) * 157 / 1024:.1f} GB of downloading, hours of work.")
+    if held:
+        print(f"  {len(held)} already held and skipped.")
+    if args.dry_run:
+        print()
+        for one in wanted:
+            print(f"  {one.when:%Y-%m-%d %H:%M}  {one.gid}")
+        return 0
+
+    # Checked after the plan, not before it. A dry run costs nothing, is the
+    # sensible thing to run first, and has no business demanding an account.
+    steamcmd = find_steamcmd(args.steamcmd)
+    if steamcmd is None:
+        return fail("steamcmd was not found. `recover --run` explains how to get it.")
+    if not args.username:
+        return fail(
+            "--username <your-steam-account>. There is no password argument and "
+            "never will be: steamcmd uses the session your own login cached."
+        )
+
+    report = SweepReport(skipped=len(held))
+    for position, published in enumerate(wanted, start=1):
+        print()
+        print(f"[{position}/{len(wanted)}] {published.when:%Y-%m-%d %H:%M}  {published.gid}")
+        _one(archive, args, steamcmd, published, report)
+
+    print()
+    print(report.render())
+    return _name(archive, args, gaps=len(report.gaps))
+
+
+def _one(
+    archive: Archive,
+    args: argparse.Namespace,
+    steamcmd: str,
+    published: Published,
+    report: SweepReport,
+) -> None:
+    """Fetch, extract, export and capture one build. Never raises.
+
+    A run is hours long and unattended, so one build that will not come back
+    must not end it -- the failure is recorded and the sweep goes on. What is
+    lost is the letter counting after that point, which the report says.
+    """
+    started = time.monotonic()
+    depot = _fetch(steamcmd, args.username, published.gid)
+    if depot is None:
+        print("    could not fetch -- Valve has pruned it")
+        report.gaps.append(published.gid)
+        return
+
+    try:
+        source = load_bundle(depot / "resources" / "app.asar", None)
+        short = source.short_hash
+        print(f"    {short}  extracting")
+        pak = _pak_in(depot)
+        extract_bundle(source, short, args.sections_root, pak=pak)
+        print("    exporting")
+        export_all(
+            Version(short, args.sections_root, strict=False),
+            args.exported_root / short,
+        )
+        capture(
+            archive,
+            label=None,
+            version=short,
+            sections_root=args.sections_root,
+            exported_root=args.exported_root,
+            inputs=GameInputs(bundle=source.data, pak=pak) if pak else None,
+            manifest_id=published.gid,
+        )
+        report.fetched.append(
+            Swept(published.gid, source.sha256, _stated(args.sections_root, short))
+        )
+        print(f"    captured in {time.monotonic() - started:.0f}s")
+    except (CaptureError, LabelConflict, GameNotFound, PakError, OSError) as error:
+        print(f"    kept nothing: {error}")
+        report.failed.append(published.gid)
+    finally:
+        if not args.keep_depots and depot.is_dir():
+            shutil.rmtree(depot, ignore_errors=True)
+
+
+def _fetch(steamcmd: str, username: str, gid: str) -> Path | None:
+    """Ask steamcmd for one depot, and say where it landed, or None."""
+    argv = steamcmd_argv(gid, username, steamcmd)
+    completed = subprocess.run(argv, check=False, capture_output=True, text=True)
+    landing = (
+        Path(steamcmd).parent / "steamapps" / "content" / f"app_{APP}" / f"depot_{DEPOT}"
+    )
+    if completed.returncode != 0 or not landing.is_dir():
+        return None
+    # Moved out of the way at once: steamcmd downloads every depot to the same
+    # path, so the next build would land on top of this one.
+    kept = landing.with_name(f"{landing.name}_{gid}")
+    if kept.is_dir():
+        shutil.rmtree(kept, ignore_errors=True)
+    landing.rename(kept)
+    return kept
+
+
+def _pak_in(depot: Path) -> Pak | None:
+    """The packed asset blob inside a downloaded depot's asar.
+
+    Its absence costs the readable names of sprite files and nothing else, so a
+    depot without one is extracted anyway rather than skipped.
+    """
+    install = GameInstall(directory=depot, build_id=None, last_updated=None)
+    try:
+        return load_pak(game=install)
+    except (PakError, GameNotFound, OSError):
+        return None
+
+
+def _stated(sections_root: Path, version: str) -> str | None:
+    """What a freshly extracted build says its release is."""
+    path = sections_root / version / f"{SECTION}.json"
+    if not path.is_file():
+        return None
+    try:
+        return stated_version(json.loads(path.read_text(encoding="utf-8")))
+    except (OSError, ValueError):
+        return None
+
+
+def _name(archive: Archive, args: argparse.Namespace, gaps: int) -> int:
+    """The second pass: name every swept build, in publication order.
+
+    Reads the archive rather than the run, so it works after an interrupted
+    run and can be asked for on its own with ``--names-only``.
+    """
+    builds = [
+        Swept(one.manifest, one.sha256, _stated(args.sections_root, one.directory))
+        for one in archive.entries()
+        if one.manifest is not None
+    ]
+    if not builds:
+        print()
+        print("Nothing to name: no capture records the manifest it came from.")
+        return 0
+
+    print()
+    print(f"Naming {len(builds)} build(s) in publication order.")
+    for named in assign_labels(builds, gaps=gaps):
+        if named.label is None:
+            print(f"  {named.build.short}  -- states nothing, keeps its hash")
+            continue
+        displaced = archive.versions.assign(
+            VersionLabel(named.build.sha256, named.label, None, named.build.gid)
+        )
+        note = f"  (taken from {', '.join(displaced)})" if displaced else ""
+        print(f"  {named.build.short}  {named.label}{note}")
+    if gaps:
+        print()
+        print(
+            f"{gaps} manifest(s) could not be fetched. A gap shifts every letter "
+            f"after it, so check these names rather than trusting them."
+        )
+    return 0

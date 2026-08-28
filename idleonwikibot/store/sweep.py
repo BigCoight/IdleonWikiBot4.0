@@ -1,0 +1,197 @@
+"""Walking the whole depot history, oldest first, and naming what comes back.
+
+:mod:`store.recover` fetches one build. This is the campaign: every manifest
+Valve still serves inside a window, fetched in publication order, extracted,
+captured, and only then named.
+
+## Why the naming happens last
+
+A build states its release and not its hotfix -- `1.20a`'s bundle says `v1.20`
+and so does `1.20`'s -- so the stated version alone cannot tell one from the
+other. Order supplies the rest: going oldest to newest, the first build stating
+a release *is* that release and the next is its `a`.
+
+That makes a label a fact about the **whole run**, not about the build in front
+of you. So the run captures everything under its hash first and assigns labels
+in a second pass, once every hash and every stated version is known. A pass that
+named as it went would have to guess at a build it had not fetched yet, and the
+guess would be wrong exactly when the run turned out to be incomplete.
+
+The second pass is authoritative and rewrites rows that disagree with it
+(the maintainer, 2026-08-28). The version table's existing names were assigned
+one at a time as builds arrived, with no view of what came before; a complete
+ordered sweep knows better, and letting it win is the only way the scheme stays
+consistent. Rows for hashes the sweep never sees are left alone.
+
+## Gaps
+
+A pruned manifest breaks the counting: the build after it takes the missing
+one's letter. The run labels anyway and records the gap
+(the maintainer, 2026-08-28), so a name assigned after a gap is a name to check
+rather than a name to trust. :class:`SweepReport` carries the gaps so the report
+can say where the counting stopped being sound.
+"""
+
+from __future__ import annotations
+
+import re
+from dataclasses import dataclass, field
+from datetime import UTC, datetime, timedelta
+
+from idleonwikibot.store.labels import next_label
+
+#: How far back a sweep goes by default. Two years (the maintainer,
+#: 2026-08-28), which on the depot's history is 99 of its 225 manifests.
+SWEEP_YEARS = 2
+
+#: One row of the hand-transcribed manifest list: a date, a time, an id, and
+#: optionally the word `beta`. SteamDB serves 403 to a fetch, so the list is a
+#: paste and this reads it back -- see `docs/steam-manifests.md`.
+ROW = re.compile(
+    r"^(\d{1,2} \w+ \d{4})\s*\S\s*(\d{2}:\d{2}:\d{2}) UTC\s+(\d+)(\s+beta)?$"
+)
+
+
+@dataclass(frozen=True, slots=True)
+class Published:
+    """One manifest as the list records it: when Valve published it, and its id."""
+
+    when: datetime
+    gid: str
+    #: Published to a beta branch rather than the default one. Kept out of a
+    #: sweep by default: a beta build is not part of the release sequence the
+    #: letters count through, so including one would shift every later letter.
+    beta: bool = False
+
+
+def parse_list(text: str) -> list[Published]:
+    """Every manifest in the transcribed list, oldest first.
+
+    Lines that are not rows are skipped, which is most of the file -- it is a
+    document with prose around the list rather than a data file.
+    """
+    found = []
+    for line in text.splitlines():
+        row = ROW.match(line.strip())
+        if row is not None:
+            found.append(
+                Published(
+                    when=datetime.strptime(
+                        f"{row.group(1)} {row.group(2)}", "%d %B %Y %H:%M:%S"
+                    ).replace(tzinfo=UTC),
+                    gid=row.group(3),
+                    beta=bool(row.group(4)),
+                )
+            )
+    return sorted(found, key=lambda one: one.when)
+
+
+def plan(
+    published: list[Published],
+    years: int = SWEEP_YEARS,
+    now: datetime | None = None,
+    already: frozenset[str] = frozenset(),
+    betas: bool = False,
+) -> list[Published]:
+    """What a sweep should fetch, oldest first.
+
+    Args:
+        published: Every manifest the list knows about.
+        years: How far back to go.
+        now: The moment the window is measured from, for tests.
+        already: Manifest ids the archive already holds, which is what makes a
+            run resumable. The archive records the manifest a capture came from
+            precisely so a ten-hour run that stops halfway can be started again
+            without re-fetching fifteen gigabytes.
+        betas: Include beta-branch manifests. Off by default -- a beta build is
+            not part of the release sequence the letters count through.
+    """
+    cutoff = (now or datetime.now(UTC)) - timedelta(days=365 * years)
+    wanted = [
+        one
+        for one in published
+        if one.when >= cutoff and one.gid not in already and (betas or not one.beta)
+    ]
+    return sorted(wanted, key=lambda one: one.when)
+
+
+@dataclass(frozen=True, slots=True)
+class Swept:
+    """One build a sweep got back, before anybody has named it."""
+
+    gid: str
+    sha256: str
+    #: What its own data says its release is, or None when it says nothing.
+    stated: str | None
+
+    @property
+    def short(self) -> str:
+        return self.sha256[:12]
+
+
+@dataclass(frozen=True, slots=True)
+class Named:
+    """One build with the name the run's order gives it."""
+
+    build: Swept
+    #: None when the build states no version: there is no release to count
+    #: within, so the hash is the only honest name.
+    label: str | None
+    #: Assigned after a manifest the run could not fetch, so the letter may be
+    #: the missing build's. Recorded rather than hidden, because the name is
+    #: still worth having and the doubt is worth seeing.
+    after_gap: bool = False
+
+
+def assign_labels(builds: list[Swept], gaps: int = 0) -> list[Named]:
+    """Name every build of a completed run, in the order they were published.
+
+    Takes the whole run rather than one build because that is the scope a label
+    is a fact about: `1.20a` is only `1.20a` if nothing between it and `1.20`
+    was missed. Called once, at the end.
+
+    Args:
+        builds: What the run fetched, oldest first.
+        gaps: How many manifests the run could not fetch, from
+            :attr:`SweepReport.gaps`. Every name is marked doubtful when there
+            was one, since a gap anywhere shifts every letter after it and the
+            run does not know where it fell relative to each release.
+    """
+    held: list[str] = []
+    named = []
+    for build in builds:
+        label = None if build.stated is None else next_label(held, build.stated)
+        if label is not None:
+            held.append(label)
+        named.append(Named(build=build, label=label, after_gap=bool(gaps)))
+    return named
+
+
+@dataclass
+class SweepReport:
+    """What a run did, kept as it goes so an interrupted run still reports."""
+
+    fetched: list[Swept] = field(default_factory=list)
+    #: Manifest ids Steam would not serve. Each one breaks the letter counting
+    #: for everything after it.
+    gaps: list[str] = field(default_factory=list)
+    #: Manifest ids that came back but could not be extracted or captured.
+    failed: list[str] = field(default_factory=list)
+    #: Manifest ids skipped because the archive already held them.
+    skipped: int = 0
+
+    def render(self) -> str:
+        lines = [
+            f"fetched          : {len(self.fetched)}",
+            f"already held     : {self.skipped}",
+            f"could not fetch  : {len(self.gaps)}",
+            f"could not keep   : {len(self.failed)}",
+        ]
+        if self.gaps:
+            lines += [
+                "",
+                "Valve has pruned these, and a gap shifts every letter after it.",
+                "The names below are worth checking rather than trusting:",
+                *(f"    {gid}" for gid in self.gaps),
+            ]
+        return "\n".join(lines)
