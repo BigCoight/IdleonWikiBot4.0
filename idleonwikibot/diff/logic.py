@@ -271,6 +271,7 @@ class TermEdit:
         """
         return all(
             balanced(side)
+            and not reading.bare_arithmetic(side)
             and (not reading.holds_word(side) or reading.parse(side) is not None)
             for side in (self.before, self.after)
             if side

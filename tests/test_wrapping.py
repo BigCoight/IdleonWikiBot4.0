@@ -197,6 +197,19 @@ class TestGoingDeeper:
             "    else if Fn(41) >= 1 then 100 else 1",
         ]
 
+    def test_a_bracket_that_opens_on_a_line_closes_on_a_line(self) -> None:
+        # `max(` used to open on the same line as its first argument and close
+        # three lines down glued to something else, so nothing on the page said
+        # which bracket closed where. 55 lines across the archive were that.
+        line = (
+            "return max(1, (1 + Comp(4)) * (1 + Talent(1, 9) / 100)"
+            " * (1 + save.A[2] / 100))"
+        )
+        shown = wrap(line, deep=True).splitlines()
+        assert shown[0] == "return max("
+        assert shown[-1] == ")"
+        assert all(one.startswith("    ") for one in shown[1:-1])
+
     def test_it_is_off_unless_asked_for(self) -> None:
         # Decision 163 measured blanket recursion and rejected it: the two sides
         # then split differently. It is a display step for the block a reader is
@@ -212,14 +225,16 @@ class TestGoingDeeper:
         # `1 + (A + B + ...) / 100` is not `1 + A + B + ... / 100`. Dropping the
         # sum's own bracket along with the nesting would be a different number.
         line = "return (1 + (Talent(1, 9) + (Companions(4) + (save.A + save.B))) / 100)"
-        shown = wrap(line, deep=True).splitlines()
-        assert shown[1].strip() == "+ ("
-        assert shown[-1].strip() == ") / 100)"
-        assert [one.strip() for one in shown[2:-1]] == [
-            "Talent(1, 9)",
-            "+ Companions(4)",
-            "+ save.A",
-            "+ save.B",
+        assert wrap(line, deep=True).splitlines() == [
+            "return (",
+            "    1",
+            "    + (",
+            "        Talent(1, 9)",
+            "        + Companions(4)",
+            "        + save.A",
+            "        + save.B",
+            "    ) / 100",
+            ")",
         ]
 
     def test_going_deeper_keeps_every_token_the_build_wrote_in_order(self) -> None:

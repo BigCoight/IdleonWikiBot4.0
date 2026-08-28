@@ -205,18 +205,46 @@ def _deepened(line: str, indent: str, depth: int = 0) -> list[str]:
     start, stop = inner
     addends = _chain(line[start:stop])
     if addends is not None and len(addends) > 2:
-        # The sum's own bracket stays on the line that opens it and the line
-        # that closes it; only the nesting inside has gone.
-        # Indented from *this* line rather than from the statement, so a sum
-        # nested inside a product steps in from the line that opens it.
-        here = " " * (len(line) - len(line.lstrip()))
-        return [
-            line[:start],
-            *(here + CONTINUATION + one for one in addends),
-            here + line[stop:],
-        ]
+        return _around(line, start, stop, addends, depth)
     pieces = _factors(line, DEEP_OPERATORS, start, stop)
-    return _emitted(line, pieces, stop, indent, depth) or [line]
+    if len(pieces) < 2:
+        return [line]
+    return _around(line, start, stop, [line[at:end] for at, end in pieces], depth)
+
+
+def _around(
+    line: str, start: int, stop: int, parts: list[str], depth: int
+) -> list[str]:
+    """The bracket on the line that opens it, the parts inside, then the closer.
+
+    The alternative -- what this did first -- keeps the opener on the same line
+    as the first part and glues the closer to the last, so `max(` opens and
+    three lines later something ends in `)))` with no way to see which bracket
+    closed where. **55 lines across the archive's 48 pairs are that shape.**
+    A bracket that opens on its own line and closes on its own line is the one
+    arrangement where a reader can see the nesting without counting.
+
+    Indented from *this* line rather than from the statement, so a group nested
+    inside a product steps in from the line that opened it.
+    """
+    here = " " * (len(line) - len(line.lstrip()))
+    inside = here + CONTINUATION
+    found = [line[:start]]
+    for one in parts:
+        if not one:
+            continue
+        if reads_the_game(one) or len(found) == 1:
+            found.append(inside + one)
+        else:
+            # A part that is only arithmetic joins the read above it, which is
+            # what keeps `/ 100` under the bonus it is a percentage of.
+            found[-1] = f"{found[-1]} {one}"
+    found.append(here + line[stop:])
+    if len(found) < 3 or any(one == line for one in found):
+        return [line]
+    return [found[0], *(
+        out for one in found[1:-1] for out in _deepened(one, inside, depth + 1)
+    ), found[-1]]
 
 
 def _chain(text: str) -> list[str] | None:
