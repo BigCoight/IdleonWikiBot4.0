@@ -106,11 +106,20 @@ class Statements(NodeRenderer):
         return f"{hoisted}for ({'; '.join(parts)}):\n{rendered_body}"
 
     def _for_initialiser(self, node: Node) -> str:
-        """The loop's initialisers as their own lines, ending in a newline."""
+        """The loop's initialisers as their own lines, ending in a newline.
+
+        Asks :meth:`_statement` for them, because that is what they are: the
+        compiler welds several with the comma operator and each runs once,
+        before the loop. This was the only caller that reached
+        `_n_sequence_expression` from statement position, and it is the reason
+        that handler used to join with newlines -- which then put a newline
+        inside the brackets of every *condition* holding a comma list. Each
+        position now asks for what it means, and neither has to guess.
+        """
         child = self._field(node, "initializer")
         if child is None:
             return ""
-        rendered = self._node(child).strip().rstrip(";").strip()
+        rendered = self._statement(child).strip().rstrip(";").strip()
         if not rendered:
             return ""
         return rendered + "\n"
@@ -159,9 +168,24 @@ class Statements(NodeRenderer):
         return self._statement(node.named_children[0])
 
     def _n_sequence_expression(self, node: Node) -> str:
-        # The comma operator in statement position is just several statements run
-        # in turn, so each element is rendered as a statement -- which is what lets
-        # a short-circuit buried in a comma list still become an `if`.
+        # **This is the value position.** A comma list standing as a statement
+        # never arrives here: `_statement` matches `sequence_expression` itself
+        # and renders each element on its own line, which is what lets a
+        # short-circuit buried in a comma list become an `if`. Everything that
+        # reaches *this* handler came through `_node`, where the comma list is
+        # a value -- one value, being the last element, with the ones before it
+        # evaluated for their effects.
+        #
+        # It rendered them as statements anyway, joined by newlines, and so put
+        # a newline inside the brackets of whatever was asking for the value:
+        #
+        #     for (i < round(SushiStuff("MaxTier", 0, 0) + 1) and (n = i++
+        #     save.Sushi[5][n] >= 0)):
+        #
+        # Neither line's brackets balance, so neither is anything a reader can
+        # follow -- and the peephole parses this text back by indentation, so
+        # neither is anything a later pass can read either. 17 rules were cut
+        # in half this way. Joined with commas, as the game wrote it.
         #
         # Empties are dropped rather than joined. An element that only writes a
         # name already substituted away renders as nothing, and joining nothing
@@ -176,9 +200,21 @@ class Statements(NodeRenderer):
         # never reaches it**, and 12 rules on 1.20b opened with
         # `then (cache.DNSM = cache.DNSM` -- one of them corrupting the whole
         # `else` branch of `CauldronStats.ResearchSpeed`.
-        return "\n".join(
+        # Rendered with `_node` and not `_statement`, for the same reason the
+        # join is a comma: an element of a value is a value. `_statement` turns
+        # a `&&` into an `if` block, and comma-joining a block put a header and
+        # a body on the same line inside the brackets of the condition asking
+        # for the value -- `and (if cache.DNSM.NjaDN22 == -1 ...:` in
+        # `Ninja.GenerateItem`. The two filters `_statement` applied are kept:
+        # an assignment nothing reads is still dropped, and so is a write that
+        # writes what was already there.
+        return ", ".join(
             rendered
-            for rendered in (self._statement(c) for c in node.named_children)
+            for rendered in (
+                self._node(child)
+                for child in node.named_children
+                if not self._is_dead_assignment(child)
+            )
             if rendered and not _writes_nothing(rendered)
         )
 

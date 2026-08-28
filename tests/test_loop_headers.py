@@ -104,3 +104,58 @@ class TestTheSpecimen:
         # And nothing left spelling a loop the old way.
         assert "for (" not in body
         assert "++" not in body
+
+
+class TestACommaListUsedAsAValue:
+    """The comma operator means one thing in each position, and the renderer
+    now asks for the one it means.
+
+    In statement position `a, b` is two statements, and that is what lets a
+    short-circuit buried in a comma list become an `if`. In a **value** -- a
+    condition, an operand -- it is one value, being the last element, with the
+    ones before it evaluated for their effects. The handler rendered the
+    statement reading everywhere, so a comma list inside a condition put a
+    newline inside that condition's own brackets:
+
+        for (i < round(SushiStuff("MaxTier", 0, 0) + 1) and (n = i++
+        save.Sushi[5][n] >= 0)):
+
+    Neither line's brackets balance, so neither is anything a reader can follow
+    -- and the peephole parses this text back by indentation, so neither is
+    anything a later pass can read either. 17 rules were cut in half this way.
+    """
+
+    def test_a_comma_list_in_a_condition_stays_on_one_line(self) -> None:
+        rendered = rewrite("for (i = 0; i < 4 && (n = i++, save.X[n] > 0);) s = n;")
+        assert "(n = i++, save.X[n] > 0)" in rendered
+
+    def test_the_initialiser_is_still_one_statement_to_a_line(self) -> None:
+        # The other position, and the one caller that used to reach the value
+        # handler from statement position. Each initialiser runs once, before
+        # the loop, so each gets its own line -- and the range idiom looks for
+        # `i = 0` on a line of its own.
+        rendered = rewrite("for (i = 0, save.X = 1; i < 4;) s = i;")
+        assert rendered.startswith("i = 0\nsave.X = 1\nfor (")
+
+    def test_no_rendered_line_splits_a_bracket(self) -> None:
+        # The invariant the split broke, stated directly.
+        rendered = rewrite("for (i = 0; i < 4 && (n = i++, save.X[n] > 0);) s = n;")
+        for line in rendered.split("\n"):
+            assert _balanced(line), line
+
+
+def _balanced(line: str) -> bool:
+    """Whether one line closes every bracket it opens, strings skipped."""
+    depth, quoted = 0, False
+    for character in line:
+        if character == '"':
+            quoted = not quoted
+        elif quoted:
+            continue
+        elif character in "([":
+            depth += 1
+        elif character in ")]":
+            depth -= 1
+            if depth < 0:
+                return False
+    return depth == 0
