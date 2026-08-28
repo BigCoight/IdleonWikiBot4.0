@@ -15,12 +15,19 @@ measured, Steam's own cache held **667 manifests, two of them for depot
 1476971** -- the installed build and one older. That older gid is a lost build's
 manifest id, found without asking SteamDB anything.
 
-**Fetching it** is not. `download_depot` runs in the Steam client's own console,
-against the session already logged in there -- which is why it is the route this
-project points at: nothing is installed, and no credential is typed anywhere new.
-A third-party downloader was considered and dropped for exactly that reason.
-So this states the command and never runs one; what a person types is the whole
-of the fetch, and there is no second path into a download.
+**Fetching it** is somebody else's session. Two routes, and the split between
+them is who types the password:
+
+- The Steam client's own console (`steam://open/console`) uses the session
+  already logged in there. It is a tab inside a GUI window, so it is typed by a
+  person and cannot be driven from here.
+- `steamcmd`, Valve's own command-line client, authenticates once
+  interactively and caches the session. **The maintainer performs that login**;
+  afterwards this can invoke it, and no credential is ever seen or typed here.
+
+So a password never reaches this code, `--run` refuses unless `steamcmd` is
+already installed and a username is given, and the argv is built rather than
+described -- what runs is what is printed.
 
 ## What a recovered build has to prove
 
@@ -33,6 +40,7 @@ somebody's note.
 
 from __future__ import annotations
 
+import shutil
 import struct
 from collections.abc import Iterable
 from dataclasses import dataclass
@@ -203,6 +211,37 @@ def sweep_label(stated: str | None, held: Iterable[str]) -> str | None:
     if stated is None:
         return None
     return next_label(held, stated)
+
+
+def steamcmd_argv(
+    manifest: str,
+    username: str,
+    steamcmd: str = "steamcmd",
+    app: str = APP,
+    depot: str = DEPOT,
+) -> list[str]:
+    """The `steamcmd` invocation that fetches one build.
+
+    No password. `steamcmd` prompts on the first login and caches the session,
+    which is the whole reason this can be run unattended afterwards -- and the
+    reason the first login belongs to a person rather than to this.
+    """
+    return [
+        steamcmd,
+        "+login", username,
+        "+download_depot", app, depot, manifest,
+        "+quit",
+    ]
+
+
+def find_steamcmd() -> str | None:
+    """Where `steamcmd` is, or None when it is not installed.
+
+    Not installed by this project. It is Valve's own tool, it needs an
+    interactive login the first time, and both of those are the maintainer's to
+    do -- see this module's docstring for the split.
+    """
+    return shutil.which("steamcmd")
 
 
 #: Where the Steam client puts a console download. Stated rather than guessed at

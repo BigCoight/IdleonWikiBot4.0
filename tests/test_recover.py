@@ -17,6 +17,7 @@ from idleonwikibot.store.recover import (
     METADATA_MAGIC,
     cached_manifests,
     console_command,
+    steamcmd_argv,
     sweep_label,
 )
 
@@ -136,3 +137,28 @@ class TestTheSweepOrderIsWhatNamesThings:
 
     def test_a_different_release_starts_its_own_count(self) -> None:
         assert sweep_label("1.19", ["1.20", "1.20a"]) == "1.19"
+
+
+class TestSteamcmdIsInvokedNotAuthenticated:
+    def test_the_argv_logs_in_and_asks_for_one_depot(self) -> None:
+        argv = steamcmd_argv("1658369253347520411", "someone")
+        assert argv == [
+            "steamcmd",
+            "+login", "someone",
+            "+download_depot", APP, DEPOT, "1658369253347520411",
+            "+quit",
+        ]
+
+    def test_no_password_ever_reaches_the_command_line(self) -> None:
+        # steamcmd caches the session from the maintainer's own first login.
+        # There is no password argument here and there is not meant to be: one
+        # on a command line is one in the shell history.
+        argv = steamcmd_argv("1", "someone")
+        assert not any("pass" in part.lower() for part in argv)
+
+    def test_the_binary_is_found_rather_than_assumed(self) -> None:
+        # `steamcmd` bare would be run through the shell's PATH at call time;
+        # resolving it first is what lets --run refuse clearly when it is absent
+        # instead of failing inside the subprocess.
+        argv = steamcmd_argv("1", "someone", steamcmd="C:/steamcmd/steamcmd.exe")
+        assert argv[0] == "C:/steamcmd/steamcmd.exe"
