@@ -103,6 +103,7 @@ def run(args: argparse.Namespace) -> int:
     if result.export is not None:
         print(f"  repositories      : {len(result.export.built)}")
     print(f"  logic pages       : {result.rules}")
+    print(f"  mirrored to latest: {result.mirrored} files")
     print()
     print(result.captured.render())
     print()

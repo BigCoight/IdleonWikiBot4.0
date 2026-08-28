@@ -188,7 +188,7 @@ def test_recapturing_replaces_in_place_rather_than_appending(tmp_path: Path) -> 
 # ----------------------------------------------------------------------
 
 
-def test_the_last_two_are_by_capture_order_not_by_label(tmp_path: Path) -> None:
+def test_the_last_two_are_by_build_order_not_by_label(tmp_path: Path) -> None:
     # The labels are hand-supplied and two numbering schemes are in the archive
     # already: 1.19 is newer than 2.35, because the game was renumbered. Sorting
     # by label would compare the wrong pair and quietly report a patch backwards.
@@ -197,6 +197,44 @@ def test_the_last_two_are_by_capture_order_not_by_label(tmp_path: Path) -> None:
         take(tmp_path, version)
     archive = Archive(tmp_path / "archive")
     assert [v.label for v in archive.last(2)] == ["1.18", "1.19"]
+
+
+def _row(version: str) -> str:
+    """One row of the version table, as the table itself writes them."""
+    return f'[[version]]\nsha256 = "{version}-hash"\nlabel = "{version}"\n'
+
+
+def test_build_order_survives_captures_taken_out_of_sequence(tmp_path: Path) -> None:
+    # 48 builds were recovered from Steam on 2026-08-28 and re-captured in an
+    # afternoon, newest first. Capture order then said 1.00 was the last build,
+    # so a bare `changelog` reported 1.00a next to 1.00 and `update` would have
+    # compared the next patch against the oldest one in the archive.
+    for version in ("1.19", "1.18", "2.28"):
+        extract(tmp_path / "sections", version, sha256=f"{version}-hash")
+        take(tmp_path, version)
+    archive = Archive(tmp_path / "archive")
+    assert [e.label for e in archive.entries()] == ["1.19", "1.18", "2.28"]
+    # The version table is written oldest first and appended to, so it is the
+    # sequence -- and it is the file a human corrects when a label is wrong.
+    archive.versions.path.write_text(
+        "\n".join(_row(version) for version in ("2.28", "1.18", "1.19")),
+        encoding="utf-8",
+    )
+    assert [e.label for e in archive.in_build_order()] == ["2.28", "1.18", "1.19"]
+    assert [v.label for v in archive.last(2)] == ["1.18", "1.19"]
+
+
+def test_a_capture_the_table_has_never_named_sorts_last(tmp_path: Path) -> None:
+    # An unlabelled capture has no place in the sequence until somebody gives it
+    # one. Putting it anywhere else would be inventing a position for it.
+    for version in ("1.18", "1.19"):
+        extract(tmp_path / "sections", version, sha256=f"{version}-hash")
+        take(tmp_path, version)
+    archive = Archive(tmp_path / "archive")
+    archive.versions.path.write_text(_row("1.19"), encoding="utf-8")
+    ordered = archive.in_build_order()
+    assert ordered[0].label == "1.19"
+    assert ordered[-1].sha256 == "1.18-hash"
 
 
 # ----------------------------------------------------------------------

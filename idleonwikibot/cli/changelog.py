@@ -5,6 +5,18 @@ whole captures and runs all four against them, handling the case the standalone
 commands cannot: a capture that never held what a comparison needs renders as
 "not comparable", never as "no changes".
 
+**The report is written, not only printed.** It goes to
+``exported/<new label>/``, which is the capture being reported -- so re-reading
+1.19 against 1.20 rewrites 1.20's own page, which is the page it should write,
+and last run's pages are cleared rather than left behind. ``--markdown DIR``
+sends it elsewhere and ``--no-markdown`` suppresses it.
+
+This was off by default until Task 26, on the reasoning that *"re-reading an old
+comparison cannot overwrite a patch's own report"*. That was written when the
+pages were flat files named for the label; Task 10's amendment keyed them to the
+capture, and the guard outlived what it guarded. Nobody noticed because `update`
+still wrote one, so a plain ``changelog`` quietly touched no pages at all.
+
 ``--rederive`` is the switch between the two honest answers. Without it the report
 says what changed *between these builds as we saw them at the time*; with it both
 sides are rebuilt from their archived bundles with today's code, so it says what
@@ -17,7 +29,7 @@ from __future__ import annotations
 import argparse
 from pathlib import Path
 
-from idleonwikibot.cli.common import add_archive_root, fail
+from idleonwikibot.cli.common import add_archive_root, add_exported_root, fail
 from idleonwikibot.store.archive import Archive
 from idleonwikibot.store.rederive import CannotRederive, rederive_pair
 from idleonwikibot.store.report import (
@@ -46,9 +58,13 @@ def add_parser(subcommands: argparse._SubParsersAction[argparse.ArgumentParser])
         "--markdown",
         type=Path,
         metavar="DIR",
-        help="Also write the report to DIR/<label>.md. Off by default so that "
-        "re-reading an old comparison cannot overwrite a patch's own report; "
-        "`update` always writes one.",
+        help="Write the pages under DIR/<new label>/ rather than into the "
+        "export. The export is the default.",
+    )
+    changelog.add_argument(
+        "--no-markdown",
+        action="store_true",
+        help="Print the report and write nothing.",
     )
     changelog.add_argument(
         "--rederive",
@@ -62,6 +78,7 @@ def add_parser(subcommands: argparse._SubParsersAction[argparse.ArgumentParser])
     changelog.add_argument(
         "--strict", action="store_true", help="Exit non-zero when anything changed."
     )
+    add_exported_root(changelog)
     add_archive_root(changelog)
     changelog.set_defaults(handler=run)
 
@@ -85,6 +102,7 @@ def run(args: argparse.Namespace) -> int:
 
     changelog = build_changelog(old, new, limit=args.limit, mode=mode)
     print(changelog.render())
-    if args.markdown is not None:
-        print(f"written to {write_markdown(changelog, args.markdown)}")
+    if not args.no_markdown:
+        destination = args.markdown or args.exported_root
+        print(f"written to {write_markdown(changelog, destination)}")
     return 1 if args.strict and changelog.needs_attention else 0

@@ -277,3 +277,63 @@ in this directory, so they never collide and never need renumbering.
      model-free comparison layer can see. `RowStyle` carries the field and
      applies decision 22's guard -- a name that is the key spelled back is not
      a name.
+
+## Task 26's decisions, awaiting numbers
+
+Recorded under a heading rather than claimed as numbers, per the hazard note in
+`MASTER_STATE.md`. Task 26, 2026-08-28.
+
+**`changelog` writes its pages into the export, and it did not.** The maintainer,
+2026-08-28. A plain `changelog 1.19 1.20` touched **zero** pages; the help said
+why -- *"so that re-reading an old comparison cannot overwrite a patch's own
+report"* -- and that reason had expired.
+
+It was written when a page was a flat file named for the label. Decision 146
+moved the pages to `generated/exported/<new version>/changelog/`, keyed by the
+capture being reported, so re-reading 1.19 against 1.20 now writes exactly
+1.20's own page -- the page it should write. `write_markdown` already unlinks
+last run's pages first, so a re-run is a replacement rather than a merge. The
+guard outlived the layout it guarded and nobody noticed, because `update` still
+wrote one on capture.
+
+`--markdown DIR` sends the pages elsewhere and `--no-markdown` suppresses them.
+
+**`update` refreshes `exported/latest/`, and it is a copy.** Nothing kept the
+one committed directory under `generated/` current; the architect copied it in
+by hand on 2026-08-28 and it would have gone stale at the next capture.
+
+Three rules, each of them something that has gone wrong. **A real copy**, never
+a junction or a symlink -- one junction into `archive/` was followed by
+`git worktree remove --force` and destroyed seven captures. **Replace, do not
+merge**, or the folder becomes the union of every build and its diff stops
+meaning anything. **`images/` stays out**: 15,000 PNGs that delta badly, already
+gitignored inside `latest/`, so writing them would be silent waste.
+
+Measured on 1.20b: 712 files and 54 MB, **0.6s to copy and 0.17s to clear**,
+against an `update` that takes minutes -- which is why it is a step and not a
+flag. And the export is byte-deterministic: re-exporting 1.20b and diffing
+against the committed tree gives **zero differing files**, so a refresh produces
+a reviewable diff rather than 712 files touched for nothing.
+
+**The changelog goes into `latest/` too.** The maintainer, 2026-08-28, choosing
+this over data only. Eight more small files, and the committed diff of
+`latest/changelog.md` is then the patch report itself, in git, replaced whole
+each capture. Decision 116 kept the game's patch notes out of git when they were
+flat files at the root; `latest/` is the deliberate exception the rest of
+`generated/` already makes for this build's data.
+
+**Capture order stopped being build order, so build order is the version
+table's.** `archive/index.json` runs `1.20b, 1.20, 1.20a, 1.19b ... 1.00` since
+48 builds were recovered from Steam on 2026-08-28 and re-captured in one
+afternoon, newest first. A bare `changelog` therefore reported **`1.00a ->
+1.00`**, and `update` would have compared the next patch against the oldest
+capture in the archive.
+
+The labels are not an order either -- `1.19` is newer than `2.35`, because the
+game was renumbered. But `overrides/versions.toml` is written oldest first,
+`record` appends, and it is already the hand-maintained file that says what a
+build is called: **its file order is the build order**. `Archive.in_build_order`
+reads it; `resolve_pair`, `last` and `update`'s comparison use it. A capture the
+table has never named sorts after everything it has, because it has no place in
+the sequence until somebody gives it one. Naming both labels stays exact and is
+what the backfill used.
