@@ -1,6 +1,6 @@
 """Canonicalise a rule's notation, so a reformat cannot masquerade as a change.
 
-Own module for the same reason :mod:`diff.tokens` is: self-contained, fiddly,
+Own module for the same reason :mod:`logic.tokens` is: self-contained, fiddly,
 and it is what keeps :mod:`diff.logic` under the package's 250-line limit.
 
 The rewriter flips `9 > i` to `i < 9`, writes `and` for `&&`, turns
@@ -22,7 +22,7 @@ from __future__ import annotations
 
 import re
 
-from idleonwikibot.diff.tokens import _render, _tokens
+from idleonwikibot.logic.tokens import _render, _tokens
 
 #: A name the compiler invented. These are reshuffled on every build -- the same
 #: temporary is `A` in one and `R` in the next -- so comparing them reports half

@@ -9,9 +9,10 @@ from __future__ import annotations
 
 import json
 
-from idleonwikibot.diff.tokens import _tokens
+from idleonwikibot.diff import reading
 from idleonwikibot.diff.whole import mark
-from idleonwikibot.diff.wrapping import reads_the_game, wrap
+from idleonwikibot.logic.layout import reads_the_game, wrap
+from idleonwikibot.logic.tokens import _tokens
 from idleonwikibot.paths import EXPORTED_ROOT
 
 
@@ -269,9 +270,55 @@ def test_a_product_splits_when_one_factor_holds_both_reads() -> None:
 
 
 def _reads_of(text: str) -> int:
-    from idleonwikibot.diff.wrapping import CALL, LANGUAGE, MATHS, READ, _body
+    from idleonwikibot.logic.layout import CALL, LANGUAGE, MATHS, READ, _body
 
     body = text[_body(text) :]
     return len(READ.findall(body)) + sum(
         1 for name in CALL.findall(body) if name not in MATHS and name not in LANGUAGE
     )
+
+
+def test_a_laid_out_rule_is_the_same_expression_the_build_wrote() -> None:
+    # The property that matters more than any shape: the layout may move a rule
+    # onto forty lines and drop the compiler's associativity, and it may not
+    # change what the rule says. Compared as values -- sums flattened carrying
+    # the signs their addends actually have -- so a bracket that mattered, such
+    # as the one a divisor divides, shows up as a difference.
+    rules = json.loads(
+        (EXPORTED_ROOT / "1.20a" / "logic" / "_rules.json").read_text(encoding="utf-8")
+    )
+    compared = 0
+    for rule in rules.values():
+        formula = rule["formula"].removeprefix("return ").strip()
+        if "\n" in formula:
+            continue
+        shown = " ".join(wrap(formula, deep=True, width=88).split())
+        before, after = reading.parse(formula), reading.parse(shown)
+        if before is None or after is None:
+            continue
+        compared += 1
+        assert _valued(before[1]) == _valued(after[1]), rule["formula"][:80]
+    assert compared > 500, "the corpus should offer hundreds of single expressions"
+
+
+def _valued(node: reading.Node) -> object:
+    """One node as a tuple, with its `+` chains flattened in the order written."""
+    if isinstance(node, reading.Binary) and node.operator in ("+", "-"):
+        return ("sum", tuple(
+            (sign, _valued(part)) for sign, part in reading._signed(node, "+")
+        ))
+    if isinstance(node, reading.Binary):
+        return ("op", node.operator, _valued(node.left), _valued(node.right))
+    if isinstance(node, reading.Branch):
+        # The condition is text on the node, so it is compared with its
+        # whitespace collapsed: an indent is not part of an expression.
+        return ("branch", " ".join(node.condition.split()), _valued(node.body))
+    if isinstance(node, reading.Negated):
+        return ("neg", _valued(node.inner))
+    if isinstance(node, reading.Call):
+        return ("call", node.name, tuple(_valued(one) for one in node.args))
+    if isinstance(node, reading.Reference):
+        return ("ref", node.name, node.args, node.subscript)
+    if isinstance(node, reading.Number | reading.Literal):
+        return ("value", node.text)
+    raise AssertionError(f"no shape for {node!r}")

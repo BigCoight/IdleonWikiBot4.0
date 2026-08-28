@@ -23,7 +23,7 @@ Above :data:`WHOLE_LIMIT` the unchanged runs collapse to a count; the rule is
 still shown whole, which is what was asked, and the collapsed lines are said
 out loud rather than dropped.
 
-**Whole is not the same as legible**, which is what :mod:`diff.wrapping` is
+**Whole is not the same as legible**, which is what :mod:`logic.layout` is
 for: a rule's longest line runs to 3,539 characters, and a line diff over two
 of those says only that the line moved. Both sides are wrapped one read of the
 game per line before they are compared, so the diff lands on the bonus that
@@ -49,7 +49,7 @@ from dataclasses import dataclass
 from difflib import SequenceMatcher
 
 from idleonwikibot.diff.canonical import masked_line
-from idleonwikibot.diff.wrapping import wrap
+from idleonwikibot.logic.layout import wrap
 
 #: Lines a rule may have before its unchanged runs are collapsed. Measured on
 #: 1.20: 1,070 rules, median 1 line, 90th percentile 10, and only 14 above this.

@@ -6,8 +6,8 @@ from pathlib import Path
 
 import pytest
 
+from idleonwikibot.logic.layout import _fold
 from idleonwikibot.logic.markdown import (
-    _fold,
     anchor,
     function_page,
     index_page,
@@ -37,6 +37,13 @@ class TestAnchors:
 
 
 class TestFolding:
+    """The width backstop, which lives in `logic.layout` since Task 33.
+
+    It stopped being the rule for a rule page when the read pass went in front
+    of it: `wrap(deep=True, width=WRAP)` breaks where a line holds two reads
+    and this catches whatever is still too wide.
+    """
+
     def test_short_formulas_are_left_alone(self) -> None:
         assert _fold("1 + 2", 88) == ["1 + 2"]
 

@@ -30,7 +30,7 @@ from __future__ import annotations
 import re
 from dataclasses import dataclass
 
-from idleonwikibot.diff.tokens import SIGNS_A_NUMBER, _render, _tokens, balanced
+from idleonwikibot.logic.tokens import SIGNS_A_NUMBER, _render, _tokens, balanced
 
 #: Arithmetic the game does to a bonus, as opposed to a bonus it looks up. These
 #: have their arguments read as expressions; everything else that is called is a

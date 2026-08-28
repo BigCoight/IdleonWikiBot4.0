@@ -12,9 +12,9 @@ from idleonwikibot.diff.assets import diff_assets
 from idleonwikibot.diff.canonical import normalise, unbracketed
 from idleonwikibot.diff.data import diff_exports, diff_keyed, diff_repo, load_keyed
 from idleonwikibot.diff.logic import NOT_ISOLATED, TermEdit, diff_rules
-from idleonwikibot.diff.tokens import balanced
 from idleonwikibot.diff.whole import mark
 from idleonwikibot.logic.rules import RuleRecord, load_rules, write_rules
+from idleonwikibot.logic.tokens import balanced
 
 # ----------------------------------------------------------------------
 # assets
@@ -371,7 +371,7 @@ def test_the_same_edit_in_two_branches_is_reported_once() -> None:
 
 
 def test_two_character_operators_are_one_token() -> None:
-    from idleonwikibot.diff.tokens import _tokens
+    from idleonwikibot.logic.tokens import _tokens
 
     assert _tokens("6 == t && x >= 2") == ["6", "==", "t", "&&", "x", ">=", "2"]
 
