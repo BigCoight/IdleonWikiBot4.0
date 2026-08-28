@@ -1,0 +1,5971 @@
+{
+  "version": "a9d721cf91ad",
+  "source": "C:\\steamcmd\\steamapps\\content\\app_1476970\\depot_1476971_9105330936686458865\\resources\\app.asar!/distBuild/static/game/N.js",
+  "total_definitions": 2671,
+  "candidates": 658,
+  "extracted": 295,
+  "empty": 47,
+  "failed": 320,
+  "sha256": "a9d721cf91ad443d4c50d0f21a1e8dc1780a6ed922cd305e3c8c72c44b43313f",
+  "build_id": null,
+  "sections": [
+    {
+      "name": "AFKdescriptions",
+      "owner": "Oa",
+      "module": "scripts.CustomMapsREAL",
+      "offset": 13025181,
+      "status": "extracted",
+      "entries": 15,
+      "error": null
+    },
+    {
+      "name": "AFKicons",
+      "owner": "Oa",
+      "module": "scripts.CustomMapsREAL",
+      "offset": 13016174,
+      "status": "extracted",
+      "entries": 15,
+      "error": null
+    },
+    {
+      "name": "AccountWideQuests",
+      "owner": "Oa",
+      "module": "scripts.CustomMapsREAL",
+      "offset": 13018863,
+      "status": "extracted",
+      "entries": 93,
+      "error": null
+    },
+    {
+      "name": "AchBallzBonuses",
+      "owner": "ja",
+      "module": "scripts.CustomLists2",
+      "offset": 12796577,
+      "status": "extracted",
+      "entries": 24,
+      "error": null
+    },
+    {
+      "name": "AchSteam2Reg",
+      "owner": "ja",
+      "module": "scripts.CustomLists2",
+      "offset": 12756291,
+      "status": "extracted",
+      "entries": 130,
+      "error": null
+    },
+    {
+      "name": "AchieveOrderingz",
+      "owner": "ja",
+      "module": "scripts.CustomLists2",
+      "offset": 12755018,
+      "status": "extracted",
+      "entries": 6,
+      "error": null
+    },
+    {
+      "name": "AchieveSpacing",
+      "owner": "ja",
+      "module": "scripts.CustomLists2",
+      "offset": 12754899,
+      "status": "extracted",
+      "entries": 6,
+      "error": null
+    },
+    {
+      "name": "AlchemyCoords",
+      "owner": "ka",
+      "module": "scripts.CustomLists",
+      "offset": 12330801,
+      "status": "extracted",
+      "entries": 5,
+      "error": null
+    },
+    {
+      "name": "AlchemyDescription",
+      "owner": "ka",
+      "module": "scripts.CustomLists",
+      "offset": 12333209,
+      "status": "extracted",
+      "entries": 6,
+      "error": null
+    },
+    {
+      "name": "AlchemyShopsLANG",
+      "owner": "ci",
+      "module": "scripts.LanguageLists3",
+      "offset": 15529858,
+      "status": "extracted",
+      "entries": 5,
+      "error": null
+    },
+    {
+      "name": "AlchemyVialItems",
+      "owner": "ka",
+      "module": "scripts.CustomLists",
+      "offset": 12375562,
+      "status": "extracted",
+      "entries": 84,
+      "error": null
+    },
+    {
+      "name": "AlchemyVialItemsPCT",
+      "owner": "ka",
+      "module": "scripts.CustomLists",
+      "offset": 12376282,
+      "status": "extracted",
+      "entries": 84,
+      "error": null
+    },
+    {
+      "name": "AlchemyVialQTYreq",
+      "owner": "ka",
+      "module": "scripts.CustomLists",
+      "offset": 12333107,
+      "status": "extracted",
+      "entries": 14,
+      "error": null
+    },
+    {
+      "name": "AnimationOffsets",
+      "owner": "ka",
+      "module": "scripts.CustomLists",
+      "offset": 12123801,
+      "status": "extracted",
+      "entries": 14,
+      "error": null
+    },
+    {
+      "name": "AnvilProductionInfo",
+      "owner": "ka",
+      "module": "scripts.CustomLists",
+      "offset": 12282858,
+      "status": "extracted",
+      "entries": 14,
+      "error": null
+    },
+    {
+      "name": "AnvilRecipeHints",
+      "owner": "ja",
+      "module": "scripts.CustomLists2",
+      "offset": 12691387,
+      "status": "extracted",
+      "entries": 7,
+      "error": null
+    },
+    {
+      "name": "ArcadeRewardPossibilities",
+      "owner": "ja",
+      "module": "scripts.CustomLists2",
+      "offset": 12690567,
+      "status": "extracted",
+      "entries": 7,
+      "error": null
+    },
+    {
+      "name": "ArcadeShopInfo",
+      "owner": "ja",
+      "module": "scripts.CustomLists2",
+      "offset": 12685412,
+      "status": "extracted",
+      "entries": 62,
+      "error": null
+    },
+    {
+      "name": "ArcaneUpg",
+      "owner": "ja",
+      "module": "scripts.CustomLists2",
+      "offset": 12514814,
+      "status": "extracted",
+      "entries": 63,
+      "error": null
+    },
+    {
+      "name": "ArrowBulletFrames",
+      "owner": "Oa",
+      "module": "scripts.CustomMapsREAL",
+      "offset": 13023888,
+      "status": "extracted",
+      "entries": 5,
+      "error": null
+    },
+    {
+      "name": "ArtifactInfo",
+      "owner": "ja",
+      "module": "scripts.CustomLists2",
+      "offset": 12639149,
+      "status": "extracted",
+      "entries": 37,
+      "error": null
+    },
+    {
+      "name": "AtomInfo",
+      "owner": "ja",
+      "module": "scripts.CustomLists2",
+      "offset": 12620940,
+      "status": "extracted",
+      "entries": 13,
+      "error": null
+    },
+    {
+      "name": "BGselectOrder",
+      "owner": "ka",
+      "module": "scripts.CustomLists",
+      "offset": 12122403,
+      "status": "extracted",
+      "entries": 48,
+      "error": null
+    },
+    {
+      "name": "BoatsInHarbor",
+      "owner": "ja",
+      "module": "scripts.CustomLists2",
+      "offset": 12637059,
+      "status": "extracted",
+      "entries": 20,
+      "error": null
+    },
+    {
+      "name": "BossAttackSequences",
+      "owner": "ka",
+      "module": "scripts.CustomLists",
+      "offset": 12317188,
+      "status": "extracted",
+      "entries": 1,
+      "error": null
+    },
+    {
+      "name": "BossDetails",
+      "owner": "ka",
+      "module": "scripts.CustomLists",
+      "offset": 12316125,
+      "status": "extracted",
+      "entries": 6,
+      "error": null
+    },
+    {
+      "name": "BossLinks",
+      "owner": "ka",
+      "module": "scripts.CustomLists",
+      "offset": 12317141,
+      "status": "extracted",
+      "entries": 1,
+      "error": null
+    },
+    {
+      "name": "BribeDescriptions",
+      "owner": "ka",
+      "module": "scripts.CustomLists",
+      "offset": 12310960,
+      "status": "extracted",
+      "entries": 41,
+      "error": null
+    },
+    {
+      "name": "BubbleLANG",
+      "owner": "ci",
+      "module": "scripts.LanguageLists3",
+      "offset": 15432240,
+      "status": "extracted",
+      "entries": 5,
+      "error": null
+    },
+    {
+      "name": "BugNestCurrentMap",
+      "owner": "ka",
+      "module": "scripts.CustomLists",
+      "offset": 12162137,
+      "status": "extracted",
+      "entries": 15,
+      "error": null
+    },
+    {
+      "name": "BugNestInfo",
+      "owner": "ka",
+      "module": "scripts.CustomLists",
+      "offset": 12162233,
+      "status": "extracted",
+      "entries": 15,
+      "error": null
+    },
+    {
+      "name": "CaptainBonuses",
+      "owner": "ja",
+      "module": "scripts.CustomLists2",
+      "offset": 12638918,
+      "status": "extracted",
+      "entries": 5,
+      "error": null
+    },
+    {
+      "name": "CardBonusDesc",
+      "owner": "gd",
+      "module": "scripts.LanguageLists2",
+      "offset": 15421170,
+      "status": "extracted",
+      "entries": 5,
+      "error": null
+    },
+    {
+      "name": "CardSets",
+      "owner": "ja",
+      "module": "scripts.CustomLists2",
+      "offset": 12663414,
+      "status": "extracted",
+      "entries": 15,
+      "error": null
+    },
+    {
+      "name": "CardStuff",
+      "owner": "ja",
+      "module": "scripts.CustomLists2",
+      "offset": 12649673,
+      "status": "extracted",
+      "entries": 13,
+      "error": null
+    },
+    {
+      "name": "CardsHideStats",
+      "owner": "ka",
+      "module": "scripts.CustomLists",
+      "offset": 12432022,
+      "status": "extracted",
+      "entries": 116,
+      "error": null
+    },
+    {
+      "name": "CarryCapItemNames",
+      "owner": "ka",
+      "module": "scripts.CustomLists",
+      "offset": 12283354,
+      "status": "extracted",
+      "entries": 9,
+      "error": null
+    },
+    {
+      "name": "CauldronP2Wbonuses",
+      "owner": "ka",
+      "module": "scripts.CustomLists",
+      "offset": 12376531,
+      "status": "extracted",
+      "entries": 4,
+      "error": null
+    },
+    {
+      "name": "Censorship",
+      "owner": "Oa",
+      "module": "scripts.CustomMapsREAL",
+      "offset": 13024062,
+      "status": "extracted",
+      "entries": 2,
+      "error": null
+    },
+    {
+      "name": "CharFamInfo",
+      "owner": "ja",
+      "module": "scripts.CustomLists2",
+      "offset": 12796798,
+      "status": "extracted",
+      "entries": 40,
+      "error": null
+    },
+    {
+      "name": "ChatboxMapRandoms",
+      "owner": "ka",
+      "module": "scripts.CustomLists",
+      "offset": 12116450,
+      "status": "extracted",
+      "entries": 1,
+      "error": null
+    },
+    {
+      "name": "ChipDesc",
+      "owner": "ja",
+      "module": "scripts.CustomLists2",
+      "offset": 12743552,
+      "status": "extracted",
+      "entries": 22,
+      "error": null
+    },
+    {
+      "name": "ClassAccountBonus",
+      "owner": "ka",
+      "module": "scripts.CustomLists",
+      "offset": 12166518,
+      "status": "extracted",
+      "entries": 42,
+      "error": null
+    },
+    {
+      "name": "ClassFamilyBonusDISPorder",
+      "owner": "ka",
+      "module": "scripts.CustomLists",
+      "offset": 12165950,
+      "status": "extracted",
+      "entries": 25,
+      "error": null
+    },
+    {
+      "name": "ClassFamilyBonuses",
+      "owner": "ka",
+      "module": "scripts.CustomLists",
+      "offset": 12163838,
+      "status": "extracted",
+      "entries": 42,
+      "error": null
+    },
+    {
+      "name": "ClassNames",
+      "owner": "ka",
+      "module": "scripts.CustomLists",
+      "offset": 12163220,
+      "status": "extracted",
+      "entries": 61,
+      "error": null
+    },
+    {
+      "name": "ClassNamesLANG",
+      "owner": "gd",
+      "module": "scripts.LanguageLists2",
+      "offset": 15392162,
+      "status": "extracted",
+      "entries": 2,
+      "error": null
+    },
+    {
+      "name": "ClassPromotionChoices",
+      "owner": "ka",
+      "module": "scripts.CustomLists",
+      "offset": 12167411,
+      "status": "extracted",
+      "entries": 42,
+      "error": null
+    },
+    {
+      "name": "ClassSpecializeSkills",
+      "owner": "ka",
+      "module": "scripts.CustomLists",
+      "offset": 12166067,
+      "status": "extracted",
+      "entries": 48,
+      "error": null
+    },
+    {
+      "name": "ClassStatTypes",
+      "owner": "Oa",
+      "module": "scripts.CustomMapsREAL",
+      "offset": 13024563,
+      "status": "extracted",
+      "entries": 4,
+      "error": null
+    },
+    {
+      "name": "CloudsMap",
+      "owner": "ja",
+      "module": "scripts.CustomLists2",
+      "offset": 12637286,
+      "status": "extracted",
+      "entries": 18,
+      "error": null
+    },
+    {
+      "name": "CogMapKeys",
+      "owner": "Oa",
+      "module": "scripts.CustomMapsREAL",
+      "offset": 12995937,
+      "status": "extracted",
+      "entries": 11,
+      "error": null
+    },
+    {
+      "name": "CogMapSurroundDisp",
+      "owner": "Oa",
+      "module": "scripts.CustomMapsREAL",
+      "offset": 12996229,
+      "status": "extracted",
+      "entries": 11,
+      "error": null
+    },
+    {
+      "name": "CogMatrices",
+      "owner": "ac",
+      "module": "scripts.CustomLists3",
+      "offset": 12925753,
+      "status": "extracted",
+      "entries": 11,
+      "error": null
+    },
+    {
+      "name": "CoinStrings",
+      "owner": "ka",
+      "module": "scripts.CustomLists",
+      "offset": 12122309,
+      "status": "extracted",
+      "entries": 20,
+      "error": null
+    },
+    {
+      "name": "ColosseumInfo",
+      "owner": "ka",
+      "module": "scripts.CustomLists",
+      "offset": 12317311,
+      "status": "extracted",
+      "entries": 6,
+      "error": null
+    },
+    {
+      "name": "ColosseumWaves",
+      "owner": "ka",
+      "module": "scripts.CustomLists",
+      "offset": 12317669,
+      "status": "extracted",
+      "entries": 6,
+      "error": null
+    },
+    {
+      "name": "CompanionDB",
+      "owner": "ja",
+      "module": "scripts.CustomLists2",
+      "offset": 12544402,
+      "status": "extracted",
+      "entries": 49,
+      "error": null
+    },
+    {
+      "name": "CompanionDefLANG",
+      "owner": "gd",
+      "module": "scripts.LanguageLists2",
+      "offset": 15109868,
+      "status": "extracted",
+      "entries": 6,
+      "error": null
+    },
+    {
+      "name": "CompanionSetsInfo",
+      "owner": "ja",
+      "module": "scripts.CustomLists2",
+      "offset": 12544290,
+      "status": "extracted",
+      "entries": 1,
+      "error": null
+    },
+    {
+      "name": "CompassIconz",
+      "owner": "Oa",
+      "module": "scripts.CustomMapsREAL",
+      "offset": 12973527,
+      "status": "extracted",
+      "entries": 67,
+      "error": null
+    },
+    {
+      "name": "CompassUpg",
+      "owner": "ja",
+      "module": "scripts.CustomLists2",
+      "offset": 12521282,
+      "status": "extracted",
+      "entries": 173,
+      "error": null
+    },
+    {
+      "name": "CoralReef",
+      "owner": "ac",
+      "module": "scripts.CustomLists3",
+      "offset": 12826960,
+      "status": "extracted",
+      "entries": 6,
+      "error": null
+    },
+    {
+      "name": "CosmoUpgrades",
+      "owner": "ja",
+      "module": "scripts.CustomLists2",
+      "offset": 12473725,
+      "status": "extracted",
+      "entries": 3,
+      "error": null
+    },
+    {
+      "name": "DeathNoteMobs",
+      "owner": "ka",
+      "module": "scripts.CustomLists",
+      "offset": 12437202,
+      "status": "extracted",
+      "entries": 7,
+      "error": null
+    },
+    {
+      "name": "DesertBossLimbs",
+      "owner": "Oa",
+      "module": "scripts.CustomMapsREAL",
+      "offset": 13102142,
+      "status": "extracted",
+      "entries": 27,
+      "error": null
+    },
+    {
+      "name": "DivStyle",
+      "owner": "ja",
+      "module": "scripts.CustomLists2",
+      "offset": 12626457,
+      "status": "extracted",
+      "entries": 8,
+      "error": null
+    },
+    {
+      "name": "DreamChallenge",
+      "owner": "ja",
+      "module": "scripts.CustomLists2",
+      "offset": 12603068,
+      "status": "extracted",
+      "entries": 36,
+      "error": null
+    },
+    {
+      "name": "DreamUpg",
+      "owner": "ja",
+      "module": "scripts.CustomLists2",
+      "offset": 12607812,
+      "status": "extracted",
+      "entries": 14,
+      "error": null
+    },
+    {
+      "name": "DropTables",
+      "owner": "Oa",
+      "module": "scripts.CustomMapsREAL",
+      "offset": 13090812,
+      "status": "extracted",
+      "entries": 47,
+      "error": null
+    },
+    {
+      "name": "DungEnhanceINFO",
+      "owner": "ja",
+      "module": "scripts.CustomLists2",
+      "offset": 12703796,
+      "status": "extracted",
+      "entries": 3,
+      "error": null
+    },
+    {
+      "name": "DungEquipClassReq",
+      "owner": "ja",
+      "module": "scripts.CustomLists2",
+      "offset": 12797507,
+      "status": "extracted",
+      "entries": 24,
+      "error": null
+    },
+    {
+      "name": "DungFlurboShop",
+      "owner": "ja",
+      "module": "scripts.CustomLists2",
+      "offset": 12704230,
+      "status": "extracted",
+      "entries": 19,
+      "error": null
+    },
+    {
+      "name": "DungItems",
+      "owner": "Oa",
+      "module": "scripts.CustomMapsREAL",
+      "offset": 12988750,
+      "status": "extracted",
+      "entries": 48,
+      "error": null
+    },
+    {
+      "name": "DungKEYCHAINS",
+      "owner": "ja",
+      "module": "scripts.CustomLists2",
+      "offset": 12689070,
+      "status": "extracted",
+      "entries": 29,
+      "error": null
+    },
+    {
+      "name": "DungMobs",
+      "owner": "Oa",
+      "module": "scripts.CustomMapsREAL",
+      "offset": 12986803,
+      "status": "extracted",
+      "entries": 49,
+      "error": null
+    },
+    {
+      "name": "DungPassiveStats",
+      "owner": "ja",
+      "module": "scripts.CustomLists2",
+      "offset": 12702991,
+      "status": "extracted",
+      "entries": 8,
+      "error": null
+    },
+    {
+      "name": "DungPassiveStats2",
+      "owner": "ja",
+      "module": "scripts.CustomLists2",
+      "offset": 12703403,
+      "status": "extracted",
+      "entries": 8,
+      "error": null
+    },
+    {
+      "name": "DungPlatforms",
+      "owner": "ac",
+      "module": "scripts.CustomLists3",
+      "offset": 12914764,
+      "status": "extracted",
+      "entries": 42,
+      "error": null
+    },
+    {
+      "name": "Dungeon3Jobs",
+      "owner": "ja",
+      "module": "scripts.CustomLists2",
+      "offset": 12706708,
+      "status": "extracted",
+      "entries": 18,
+      "error": null
+    },
+    {
+      "name": "EmperorBon",
+      "owner": "ja",
+      "module": "scripts.CustomLists2",
+      "offset": 12473247,
+      "status": "extracted",
+      "entries": 3,
+      "error": null
+    },
+    {
+      "name": "EquipmentBonusMISC",
+      "owner": "gd",
+      "module": "scripts.LanguageLists2",
+      "offset": 15415649,
+      "status": "extracted",
+      "entries": 5,
+      "error": null
+    },
+    {
+      "name": "EquipmentSets",
+      "owner": "Oa",
+      "module": "scripts.CustomMapsREAL",
+      "offset": 13028785,
+      "status": "extracted",
+      "entries": 19,
+      "error": null
+    },
+    {
+      "name": "EquipmentTypeReq",
+      "owner": "ka",
+      "module": "scripts.CustomLists",
+      "offset": 12245960,
+      "status": "extracted",
+      "entries": 3,
+      "error": null
+    },
+    {
+      "name": "EquiptypeGens",
+      "owner": "ka",
+      "module": "scripts.CustomLists",
+      "offset": 12123438,
+      "status": "extracted",
+      "entries": 3,
+      "error": null
+    },
+    {
+      "name": "ExpBarHues",
+      "owner": "ka",
+      "module": "scripts.CustomLists",
+      "offset": 12123687,
+      "status": "extracted",
+      "entries": 25,
+      "error": null
+    },
+    {
+      "name": "ExtraLetters4Chat",
+      "owner": "Oa",
+      "module": "scripts.CustomMapsREAL",
+      "offset": 13023650,
+      "status": "extracted",
+      "entries": 14,
+      "error": null
+    },
+    {
+      "name": "FishItemXYcoords",
+      "owner": "ka",
+      "module": "scripts.CustomLists",
+      "offset": 12324106,
+      "status": "extracted",
+      "entries": 5,
+      "error": null
+    },
+    {
+      "name": "FishPools",
+      "owner": "Oa",
+      "module": "scripts.CustomMapsREAL",
+      "offset": 13027667,
+      "status": "extracted",
+      "entries": 5,
+      "error": null
+    },
+    {
+      "name": "FishToolkitInfo",
+      "owner": "ka",
+      "module": "scripts.CustomLists",
+      "offset": 12324331,
+      "status": "extracted",
+      "entries": 2,
+      "error": null
+    },
+    {
+      "name": "FlagReqs",
+      "owner": "ac",
+      "module": "scripts.CustomLists3",
+      "offset": 12925373,
+      "status": "extracted",
+      "entries": 96,
+      "error": null
+    },
+    {
+      "name": "GamingBoxes",
+      "owner": "ja",
+      "module": "scripts.CustomLists2",
+      "offset": 12630250,
+      "status": "extracted",
+      "entries": 10,
+      "error": null
+    },
+    {
+      "name": "GamingPalette",
+      "owner": "ac",
+      "module": "scripts.CustomLists3",
+      "offset": 12840985,
+      "status": "extracted",
+      "entries": 37,
+      "error": null
+    },
+    {
+      "name": "GamingUpg",
+      "owner": "ja",
+      "module": "scripts.CustomLists2",
+      "offset": 12631624,
+      "status": "extracted",
+      "entries": 48,
+      "error": null
+    },
+    {
+      "name": "GamingUpgrades",
+      "owner": "ja",
+      "module": "scripts.CustomLists2",
+      "offset": 12623583,
+      "status": "extracted",
+      "entries": 3,
+      "error": null
+    },
+    {
+      "name": "GemPopupBundleMessages",
+      "owner": "Oa",
+      "module": "scripts.CustomMapsREAL",
+      "offset": 13003500,
+      "status": "extracted",
+      "entries": 36,
+      "error": null
+    },
+    {
+      "name": "GemShopExtraDisplay",
+      "owner": "Oa",
+      "module": "scripts.CustomMapsREAL",
+      "offset": 13011439,
+      "status": "extracted",
+      "entries": 24,
+      "error": null
+    },
+    {
+      "name": "GemshopEtcLANG",
+      "owner": "gd",
+      "module": "scripts.LanguageLists2",
+      "offset": 15299166,
+      "status": "extracted",
+      "entries": 5,
+      "error": null
+    },
+    {
+      "name": "Genders",
+      "owner": "ka",
+      "module": "scripts.CustomLists",
+      "offset": 12129360,
+      "status": "extracted",
+      "entries": 5,
+      "error": null
+    },
+    {
+      "name": "GodsInfo",
+      "owner": "ja",
+      "module": "scripts.CustomLists2",
+      "offset": 12623939,
+      "status": "extracted",
+      "entries": 10,
+      "error": null
+    },
+    {
+      "name": "GrassBossLimbs",
+      "owner": "Oa",
+      "module": "scripts.CustomMapsREAL",
+      "offset": 13101524,
+      "status": "extracted",
+      "entries": 16,
+      "error": null
+    },
+    {
+      "name": "GrimoireUpg",
+      "owner": "ja",
+      "module": "scripts.CustomLists2",
+      "offset": 12509464,
+      "status": "extracted",
+      "entries": 55,
+      "error": null
+    },
+    {
+      "name": "GuildBonuses",
+      "owner": "ja",
+      "module": "scripts.CustomLists2",
+      "offset": 12781958,
+      "status": "extracted",
+      "entries": 18,
+      "error": null
+    },
+    {
+      "name": "GuildGPtasks",
+      "owner": "ka",
+      "module": "scripts.CustomLists",
+      "offset": 12433146,
+      "status": "extracted",
+      "entries": 26,
+      "error": null
+    },
+    {
+      "name": "GuildIcons",
+      "owner": "ja",
+      "module": "scripts.CustomLists2",
+      "offset": 12783595,
+      "status": "extracted",
+      "entries": 18,
+      "error": null
+    },
+    {
+      "name": "Hints",
+      "owner": "ac",
+      "module": "scripts.CustomLists3",
+      "offset": 12850549,
+      "status": "extracted",
+      "entries": 4,
+      "error": null
+    },
+    {
+      "name": "HolesBuildings",
+      "owner": "ja",
+      "module": "scripts.CustomLists2",
+      "offset": 12476808,
+      "status": "extracted",
+      "entries": 100,
+      "error": null
+    },
+    {
+      "name": "HolesInfo",
+      "owner": "ja",
+      "module": "scripts.CustomLists2",
+      "offset": 12437970,
+      "status": "extracted",
+      "entries": 75,
+      "error": null
+    },
+    {
+      "name": "IDforCardBonus",
+      "owner": "Oa",
+      "module": "scripts.CustomMapsREAL",
+      "offset": 12999866,
+      "status": "extracted",
+      "entries": 101,
+      "error": null
+    },
+    {
+      "name": "IDforCardSETbonus",
+      "owner": "Oa",
+      "module": "scripts.CustomMapsREAL",
+      "offset": 13003069,
+      "status": "extracted",
+      "entries": 13,
+      "error": null
+    },
+    {
+      "name": "IDforETCbonus",
+      "owner": "Oa",
+      "module": "scripts.CustomMapsREAL",
+      "offset": 12997400,
+      "status": "extracted",
+      "entries": 98,
+      "error": null
+    },
+    {
+      "name": "ImgInstCards",
+      "owner": "Oa",
+      "module": "scripts.CustomMapsREAL",
+      "offset": 13009815,
+      "status": "extracted",
+      "entries": 61,
+      "error": null
+    },
+    {
+      "name": "IslandInfo",
+      "owner": "ja",
+      "module": "scripts.CustomLists2",
+      "offset": 12637536,
+      "status": "extracted",
+      "entries": 16,
+      "error": null
+    },
+    {
+      "name": "IslandInfobox",
+      "owner": "ja",
+      "module": "scripts.CustomLists2",
+      "offset": 12638486,
+      "status": "extracted",
+      "entries": 16,
+      "error": null
+    },
+    {
+      "name": "IslandPlatformsInfo",
+      "owner": "ja",
+      "module": "scripts.CustomLists2",
+      "offset": 12617665,
+      "status": "extracted",
+      "entries": 6,
+      "error": null
+    },
+    {
+      "name": "ItemEquipDesc",
+      "owner": "Oa",
+      "module": "scripts.CustomMapsREAL",
+      "offset": 13024700,
+      "status": "extracted",
+      "entries": 7,
+      "error": null
+    },
+    {
+      "name": "ItemNamesLANG",
+      "owner": "gd",
+      "module": "scripts.LanguageLists2",
+      "offset": 15114954,
+      "status": "extracted",
+      "entries": 6,
+      "error": null
+    },
+    {
+      "name": "ItemToCraftCostTYPE",
+      "owner": "ka",
+      "module": "scripts.CustomLists",
+      "offset": 12252540,
+      "status": "extracted",
+      "entries": 7,
+      "error": null
+    },
+    {
+      "name": "ItemToCraftEXP",
+      "owner": "ka",
+      "module": "scripts.CustomLists",
+      "offset": 12275348,
+      "status": "extracted",
+      "entries": 7,
+      "error": null
+    },
+    {
+      "name": "ItemToCraftNAME",
+      "owner": "ka",
+      "module": "scripts.CustomLists",
+      "offset": 12246276,
+      "status": "extracted",
+      "entries": 7,
+      "error": null
+    },
+    {
+      "name": "JadeUpg",
+      "owner": "ja",
+      "module": "scripts.CustomLists2",
+      "offset": 12586463,
+      "status": "extracted",
+      "entries": 50,
+      "error": null
+    },
+    {
+      "name": "JewelDesc",
+      "owner": "ja",
+      "module": "scripts.CustomLists2",
+      "offset": 12747007,
+      "status": "extracted",
+      "entries": 24,
+      "error": null
+    },
+    {
+      "name": "LabMainBonus",
+      "owner": "ja",
+      "module": "scripts.CustomLists2",
+      "offset": 12740081,
+      "status": "extracted",
+      "entries": 14,
+      "error": null
+    },
+    {
+      "name": "LabMainBonusDESC",
+      "owner": "ja",
+      "module": "scripts.CustomLists2",
+      "offset": 12743085,
+      "status": "extracted",
+      "entries": 16,
+      "error": null
+    },
+    {
+      "name": "LampWishes",
+      "owner": "ja",
+      "module": "scripts.CustomLists2",
+      "offset": 12471405,
+      "status": "extracted",
+      "entries": 12,
+      "error": null
+    },
+    {
+      "name": "LangMapName",
+      "owner": "Gh",
+      "module": "scripts.LanguageLists",
+      "offset": 14753170,
+      "status": "extracted",
+      "entries": 5,
+      "error": null
+    },
+    {
+      "name": "LegendTalents",
+      "owner": "ac",
+      "module": "scripts.CustomLists3",
+      "offset": 12820115,
+      "status": "extracted",
+      "entries": 50,
+      "error": null
+    },
+    {
+      "name": "LimeAssets_onChange",
+      "owner": "Pa",
+      "module": "openfl.utils.Assets",
+      "offset": 3103112,
+      "status": "failed",
+      "entries": 0,
+      "error": "UnsupportedConstruct: Unsupported JavaScript construct <new_expression> (section 'openfl.utils.Assets', byte 3103163):"
+    },
+    {
+      "name": "MTXdescriptions",
+      "owner": "ka",
+      "module": "scripts.CustomLists",
+      "offset": 12376759,
+      "status": "extracted",
+      "entries": 3,
+      "error": null
+    },
+    {
+      "name": "MTXinfo",
+      "owner": "ka",
+      "module": "scripts.CustomLists",
+      "offset": 12378767,
+      "status": "extracted",
+      "entries": 3,
+      "error": null
+    },
+    {
+      "name": "MainQuests",
+      "owner": "Oa",
+      "module": "scripts.CustomMapsREAL",
+      "offset": 13017198,
+      "status": "extracted",
+      "entries": 38,
+      "error": null
+    },
+    {
+      "name": "MapAFKtarget",
+      "owner": "ka",
+      "module": "scripts.CustomLists",
+      "offset": 12146666,
+      "status": "extracted",
+      "entries": 317,
+      "error": null
+    },
+    {
+      "name": "MapAFKtargetSide",
+      "owner": "ka",
+      "module": "scripts.CustomLists",
+      "offset": 12148058,
+      "status": "extracted",
+      "entries": 315,
+      "error": null
+    },
+    {
+      "name": "MapDetails",
+      "owner": "ka",
+      "module": "scripts.CustomLists",
+      "offset": 12130393,
+      "status": "extracted",
+      "entries": 315,
+      "error": null
+    },
+    {
+      "name": "MapDispName",
+      "owner": "ka",
+      "module": "scripts.CustomLists",
+      "offset": 12143865,
+      "status": "extracted",
+      "entries": 315,
+      "error": null
+    },
+    {
+      "name": "MapMainNPC",
+      "owner": "ka",
+      "module": "scripts.CustomLists",
+      "offset": 12150245,
+      "status": "extracted",
+      "entries": 315,
+      "error": null
+    },
+    {
+      "name": "MapMulticharReq",
+      "owner": "Oa",
+      "module": "scripts.CustomMapsREAL",
+      "offset": 13009697,
+      "status": "extracted",
+      "entries": 6,
+      "error": null
+    },
+    {
+      "name": "MapName",
+      "owner": "ka",
+      "module": "scripts.CustomLists",
+      "offset": 12141967,
+      "status": "extracted",
+      "entries": 315,
+      "error": null
+    },
+    {
+      "name": "MapType",
+      "owner": "ka",
+      "module": "scripts.CustomLists",
+      "offset": 12140636,
+      "status": "extracted",
+      "entries": 2,
+      "error": null
+    },
+    {
+      "name": "MarketExoticInfo",
+      "owner": "ja",
+      "module": "scripts.CustomLists2",
+      "offset": 12596283,
+      "status": "extracted",
+      "entries": 80,
+      "error": null
+    },
+    {
+      "name": "MarketInfo",
+      "owner": "ja",
+      "module": "scripts.CustomLists2",
+      "offset": 12594726,
+      "status": "extracted",
+      "entries": 16,
+      "error": null
+    },
+    {
+      "name": "MealINFO",
+      "owner": "ja",
+      "module": "scripts.CustomLists2",
+      "offset": 12707772,
+      "status": "extracted",
+      "entries": 71,
+      "error": null
+    },
+    {
+      "name": "MinigameANItoHS",
+      "owner": "Oa",
+      "module": "scripts.CustomMapsREAL",
+      "offset": 13012769,
+      "status": "extracted",
+      "entries": 4,
+      "error": null
+    },
+    {
+      "name": "MobNamesLANG",
+      "owner": "gd",
+      "module": "scripts.LanguageLists2",
+      "offset": 15277611,
+      "status": "extracted",
+      "entries": 6,
+      "error": null
+    },
+    {
+      "name": "MonsterDrops",
+      "owner": "Oa",
+      "module": "scripts.CustomMapsREAL",
+      "offset": 13034586,
+      "status": "extracted",
+      "entries": 344,
+      "error": null
+    },
+    {
+      "name": "MusicTracks",
+      "owner": "Oa",
+      "module": "scripts.CustomMapsREAL",
+      "offset": 12996446,
+      "status": "extracted",
+      "entries": 23,
+      "error": null
+    },
+    {
+      "name": "NPCdialogue0",
+      "owner": "ar",
+      "module": "scripts.LanguageNPClist",
+      "offset": 15543362,
+      "status": "extracted",
+      "entries": 101,
+      "error": null
+    },
+    {
+      "name": "NPCdialogueChina",
+      "owner": "dr",
+      "module": "scripts.LanguageNPClist5",
+      "offset": 16476391,
+      "status": "extracted",
+      "entries": 102,
+      "error": null
+    },
+    {
+      "name": "NPCdialogueFillerLang",
+      "owner": "Mo",
+      "module": "scripts.LanguageNPClist2",
+      "offset": 15982398,
+      "status": "extracted",
+      "entries": 84,
+      "error": null
+    },
+    {
+      "name": "NPCdialogueGer",
+      "owner": "Mo",
+      "module": "scripts.LanguageNPClist2",
+      "offset": 15759158,
+      "status": "extracted",
+      "entries": 102,
+      "error": null
+    },
+    {
+      "name": "NPCdialogueJapan",
+      "owner": "br",
+      "module": "scripts.LanguageNPClist3",
+      "offset": 15985355,
+      "status": "extracted",
+      "entries": 102,
+      "error": null
+    },
+    {
+      "name": "NPCdialogueKorea",
+      "owner": "cr",
+      "module": "scripts.LanguageNPClist4",
+      "offset": 16253317,
+      "status": "extracted",
+      "entries": 102,
+      "error": null
+    },
+    {
+      "name": "NestActorNum",
+      "owner": "Oa",
+      "module": "scripts.CustomMapsREAL",
+      "offset": 13034262,
+      "status": "extracted",
+      "entries": 12,
+      "error": null
+    },
+    {
+      "name": "NewCharLvReq",
+      "owner": "ka",
+      "module": "scripts.CustomLists",
+      "offset": 12129584,
+      "status": "extracted",
+      "entries": 38,
+      "error": null
+    },
+    {
+      "name": "NinjaInfo",
+      "owner": "ja",
+      "module": "scripts.CustomLists2",
+      "offset": 12491215,
+      "status": "extracted",
+      "entries": 42,
+      "error": null
+    },
+    {
+      "name": "NinjaUpg",
+      "owner": "ja",
+      "module": "scripts.CustomLists2",
+      "offset": 12582713,
+      "status": "extracted",
+      "entries": 29,
+      "error": null
+    },
+    {
+      "name": "NjEQ",
+      "owner": "Oa",
+      "module": "scripts.CustomMapsREAL",
+      "offset": 12976021,
+      "status": "extracted",
+      "entries": 87,
+      "error": null
+    },
+    {
+      "name": "NoReviveScreens",
+      "owner": "Oa",
+      "module": "scripts.CustomMapsREAL",
+      "offset": 13016925,
+      "status": "extracted",
+      "entries": 1,
+      "error": null
+    },
+    {
+      "name": "NonAFKmonsters",
+      "owner": "ka",
+      "module": "scripts.CustomLists",
+      "offset": 12161402,
+      "status": "extracted",
+      "entries": 74,
+      "error": null
+    },
+    {
+      "name": "NonAFKscreens",
+      "owner": "Oa",
+      "module": "scripts.CustomMapsREAL",
+      "offset": 13016637,
+      "status": "extracted",
+      "entries": 20,
+      "error": null
+    },
+    {
+      "name": "NonDMGLinemonsterTypes",
+      "owner": "ka",
+      "module": "scripts.CustomLists",
+      "offset": 12162065,
+      "status": "extracted",
+      "entries": 4,
+      "error": null
+    },
+    {
+      "name": "Num",
+      "owner": "ka",
+      "module": "scripts.CustomLists",
+      "offset": 12122574,
+      "status": "extracted",
+      "entries": 10,
+      "error": null
+    },
+    {
+      "name": "NumberOfWeaponsMAP",
+      "owner": "Oa",
+      "module": "scripts.CustomMapsREAL",
+      "offset": 13012443,
+      "status": "extracted",
+      "entries": 6,
+      "error": null
+    },
+    {
+      "name": "ObolRarities",
+      "owner": "ka",
+      "module": "scripts.CustomLists",
+      "offset": 12243467,
+      "status": "extracted",
+      "entries": 6,
+      "error": null
+    },
+    {
+      "name": "ObolShapes",
+      "owner": "ka",
+      "module": "scripts.CustomLists",
+      "offset": 12243395,
+      "status": "extracted",
+      "entries": 4,
+      "error": null
+    },
+    {
+      "name": "ObolXYcoords",
+      "owner": "ka",
+      "module": "scripts.CustomLists",
+      "offset": 12242578,
+      "status": "extracted",
+      "entries": 4,
+      "error": null
+    },
+    {
+      "name": "OptionsTogglesData",
+      "owner": "ka",
+      "module": "scripts.CustomLists",
+      "offset": 12162438,
+      "status": "extracted",
+      "entries": 12,
+      "error": null
+    },
+    {
+      "name": "Owlz",
+      "owner": "ja",
+      "module": "scripts.CustomLists2",
+      "offset": 12547720,
+      "status": "extracted",
+      "entries": 29,
+      "error": null
+    },
+    {
+      "name": "PatchNotesInfo",
+      "owner": "ja",
+      "module": "scripts.CustomLists2",
+      "offset": 12664051,
+      "status": "extracted",
+      "entries": 20,
+      "error": null
+    },
+    {
+      "name": "PetGenes",
+      "owner": "ja",
+      "module": "scripts.CustomLists2",
+      "offset": 12717551,
+      "status": "extracted",
+      "entries": 36,
+      "error": null
+    },
+    {
+      "name": "PetStats",
+      "owner": "ja",
+      "module": "scripts.CustomLists2",
+      "offset": 12724826,
+      "status": "extracted",
+      "entries": 9,
+      "error": null
+    },
+    {
+      "name": "PetUpgradeINFO",
+      "owner": "ja",
+      "module": "scripts.CustomLists2",
+      "offset": 12737278,
+      "status": "extracted",
+      "entries": 13,
+      "error": null
+    },
+    {
+      "name": "PlayerCapacities",
+      "owner": "ja",
+      "module": "scripts.CustomLists2",
+      "offset": 12798128,
+      "status": "extracted",
+      "entries": 3,
+      "error": null
+    },
+    {
+      "name": "PlayerInfoStatsLANG",
+      "owner": "gd",
+      "module": "scripts.LanguageLists2",
+      "offset": 15391163,
+      "status": "extracted",
+      "entries": 5,
+      "error": null
+    },
+    {
+      "name": "PlayerSelectBG",
+      "owner": "ka",
+      "module": "scripts.CustomLists",
+      "offset": 12122622,
+      "status": "extracted",
+      "entries": 30,
+      "error": null
+    },
+    {
+      "name": "PostOffUpgradeInfo",
+      "owner": "ja",
+      "module": "scripts.CustomLists2",
+      "offset": 12784960,
+      "status": "extracted",
+      "entries": 24,
+      "error": null
+    },
+    {
+      "name": "PostOfficePossibleOrders",
+      "owner": "ka",
+      "module": "scripts.CustomLists",
+      "offset": 12325593,
+      "status": "extracted",
+      "entries": 6,
+      "error": null
+    },
+    {
+      "name": "PowerSuffixes",
+      "owner": "ka",
+      "module": "scripts.CustomLists",
+      "offset": 12283632,
+      "status": "extracted",
+      "entries": 7,
+      "error": null
+    },
+    {
+      "name": "PrayerInfo",
+      "owner": "ja",
+      "module": "scripts.CustomLists2",
+      "offset": 12802039,
+      "status": "extracted",
+      "entries": 25,
+      "error": null
+    },
+    {
+      "name": "QuestsToRECLAIM",
+      "owner": "ka",
+      "module": "scripts.CustomLists",
+      "offset": 12283734,
+      "status": "extracted",
+      "entries": 20,
+      "error": null
+    },
+    {
+      "name": "RANDOlist",
+      "owner": "ka",
+      "module": "scripts.CustomLists",
+      "offset": 12402044,
+      "status": "extracted",
+      "entries": 115,
+      "error": null
+    },
+    {
+      "name": "RandoListo2",
+      "owner": "ja",
+      "module": "scripts.CustomLists2",
+      "offset": 12627271,
+      "status": "extracted",
+      "entries": 8,
+      "error": null
+    },
+    {
+      "name": "RandoMap",
+      "owner": "Oa",
+      "module": "scripts.CustomMapsREAL",
+      "offset": 13016987,
+      "status": "extracted",
+      "entries": 7,
+      "error": null
+    },
+    {
+      "name": "RandostuffLANG",
+      "owner": "gd",
+      "module": "scripts.LanguageLists2",
+      "offset": 15393419,
+      "status": "extracted",
+      "entries": 5,
+      "error": null
+    },
+    {
+      "name": "RecipeDescriptions",
+      "owner": "ka",
+      "module": "scripts.CustomLists",
+      "offset": 12162945,
+      "status": "extracted",
+      "entries": 1,
+      "error": null
+    },
+    {
+      "name": "RefineryInfo",
+      "owner": "ac",
+      "module": "scripts.CustomLists3",
+      "offset": 12957231,
+      "status": "extracted",
+      "entries": 6,
+      "error": null
+    },
+    {
+      "name": "RegAchieves",
+      "owner": "ac",
+      "module": "scripts.CustomLists3",
+      "offset": 12867844,
+      "status": "extracted",
+      "entries": 420,
+      "error": null
+    },
+    {
+      "name": "RiftStuff",
+      "owner": "ja",
+      "module": "scripts.CustomLists2",
+      "offset": 12618428,
+      "status": "extracted",
+      "entries": 7,
+      "error": null
+    },
+    {
+      "name": "SSignInfoUI",
+      "owner": "ac",
+      "module": "scripts.CustomLists3",
+      "offset": 12957746,
+      "status": "extracted",
+      "entries": 94,
+      "error": null
+    },
+    {
+      "name": "SailingMapPaths",
+      "owner": "ja",
+      "module": "scripts.CustomLists2",
+      "offset": 12635931,
+      "status": "extracted",
+      "entries": 16,
+      "error": null
+    },
+    {
+      "name": "SaltLicks",
+      "owner": "ja",
+      "module": "scripts.CustomLists2",
+      "offset": 12810745,
+      "status": "extracted",
+      "entries": 10,
+      "error": null
+    },
+    {
+      "name": "SceneNPCnodes",
+      "owner": "ka",
+      "module": "scripts.CustomLists",
+      "offset": 12158971,
+      "status": "extracted",
+      "entries": 315,
+      "error": null
+    },
+    {
+      "name": "SceneNPCquestInfo",
+      "owner": "ka",
+      "module": "scripts.CustomLists",
+      "offset": 12288080,
+      "status": "extracted",
+      "entries": 347,
+      "error": null
+    },
+    {
+      "name": "SceneNPCquestOrder",
+      "owner": "ka",
+      "module": "scripts.CustomLists",
+      "offset": 12284003,
+      "status": "extracted",
+      "entries": 347,
+      "error": null
+    },
+    {
+      "name": "SceneTransitions",
+      "owner": "ka",
+      "module": "scripts.CustomLists",
+      "offset": 12151552,
+      "status": "extracted",
+      "entries": 315,
+      "error": null
+    },
+    {
+      "name": "SeedInfo",
+      "owner": "ja",
+      "module": "scripts.CustomLists2",
+      "offset": 12602740,
+      "status": "extracted",
+      "entries": 7,
+      "error": null
+    },
+    {
+      "name": "ShopLocations",
+      "owner": "ka",
+      "module": "scripts.CustomLists",
+      "offset": 12245892,
+      "status": "extracted",
+      "entries": 9,
+      "error": null
+    },
+    {
+      "name": "ShopNames",
+      "owner": "ka",
+      "module": "scripts.CustomLists",
+      "offset": 12243552,
+      "status": "extracted",
+      "entries": 9,
+      "error": null
+    },
+    {
+      "name": "ShopQTY",
+      "owner": "ka",
+      "module": "scripts.CustomLists",
+      "offset": 12245269,
+      "status": "extracted",
+      "entries": 9,
+      "error": null
+    },
+    {
+      "name": "ShrineInfo",
+      "owner": "ja",
+      "module": "scripts.CustomLists2",
+      "offset": 12804749,
+      "status": "extracted",
+      "entries": 9,
+      "error": null
+    },
+    {
+      "name": "SigilDesc",
+      "owner": "ja",
+      "module": "scripts.CustomLists2",
+      "offset": 12752238,
+      "status": "extracted",
+      "entries": 24,
+      "error": null
+    },
+    {
+      "name": "SkillDescNumber1",
+      "owner": "ka",
+      "module": "scripts.CustomLists",
+      "offset": 12116399,
+      "status": "extracted",
+      "entries": 4,
+      "error": null
+    },
+    {
+      "name": "SkillDescriptions",
+      "owner": "ka",
+      "module": "scripts.CustomLists",
+      "offset": 12304380,
+      "status": "extracted",
+      "entries": 24,
+      "error": null
+    },
+    {
+      "name": "SkillInfoDesc",
+      "owner": "gd",
+      "module": "scripts.LanguageLists2",
+      "offset": 15432070,
+      "status": "extracted",
+      "entries": 2,
+      "error": null
+    },
+    {
+      "name": "SkillLvReqSymbol",
+      "owner": "ka",
+      "module": "scripts.CustomLists",
+      "offset": 12129800,
+      "status": "extracted",
+      "entries": 22,
+      "error": null
+    },
+    {
+      "name": "SkillNames",
+      "owner": "ka",
+      "module": "scripts.CustomLists",
+      "offset": 12162990,
+      "status": "extracted",
+      "entries": 24,
+      "error": null
+    },
+    {
+      "name": "SkullShopDesc",
+      "owner": "ja",
+      "module": "scripts.CustomLists2",
+      "offset": 12756663,
+      "status": "extracted",
+      "entries": 20,
+      "error": null
+    },
+    {
+      "name": "SlabItemSort",
+      "owner": "ja",
+      "module": "scripts.CustomLists2",
+      "offset": 12758362,
+      "status": "extracted",
+      "entries": 1851,
+      "error": null
+    },
+    {
+      "name": "SnowBossLimbs",
+      "owner": "Oa",
+      "module": "scripts.CustomMapsREAL",
+      "offset": 13103137,
+      "status": "extracted",
+      "entries": 19,
+      "error": null
+    },
+    {
+      "name": "SpecLetters",
+      "owner": "Oa",
+      "module": "scripts.CustomMapsREAL",
+      "offset": 12974456,
+      "status": "extracted",
+      "entries": 41,
+      "error": null
+    },
+    {
+      "name": "SpecLetters2",
+      "owner": "Oa",
+      "module": "scripts.CustomMapsREAL",
+      "offset": 12975229,
+      "status": "extracted",
+      "entries": 40,
+      "error": null
+    },
+    {
+      "name": "SpeedNames",
+      "owner": "ka",
+      "module": "scripts.CustomLists",
+      "offset": 12124559,
+      "status": "extracted",
+      "entries": 12,
+      "error": null
+    },
+    {
+      "name": "SpelunkChapters",
+      "owner": "ac",
+      "module": "scripts.CustomLists3",
+      "offset": 12827642,
+      "status": "extracted",
+      "entries": 4,
+      "error": null
+    },
+    {
+      "name": "SpelunkRocks",
+      "owner": "ac",
+      "module": "scripts.CustomLists3",
+      "offset": 12837014,
+      "status": "extracted",
+      "entries": 8,
+      "error": null
+    },
+    {
+      "name": "SpelunkUpg",
+      "owner": "ac",
+      "module": "scripts.CustomLists3",
+      "offset": 12828640,
+      "status": "extracted",
+      "entries": 43,
+      "error": null
+    },
+    {
+      "name": "SpelunkingOverworldZones",
+      "owner": "Oa",
+      "module": "scripts.CustomMapsREAL",
+      "offset": 12973366,
+      "status": "extracted",
+      "entries": 4,
+      "error": null
+    },
+    {
+      "name": "Spelunky",
+      "owner": "ac",
+      "module": "scripts.CustomLists3",
+      "offset": 12811860,
+      "status": "extracted",
+      "entries": 32,
+      "error": null
+    },
+    {
+      "name": "StampBonusIndex",
+      "owner": "ka",
+      "module": "scripts.CustomLists",
+      "offset": 12309908,
+      "status": "extracted",
+      "entries": 3,
+      "error": null
+    },
+    {
+      "name": "StampDescriptions",
+      "owner": "ka",
+      "module": "scripts.CustomLists",
+      "offset": 12306732,
+      "status": "extracted",
+      "entries": 3,
+      "error": null
+    },
+    {
+      "name": "StarQuests",
+      "owner": "ja",
+      "module": "scripts.CustomLists2",
+      "offset": 12805807,
+      "status": "extracted",
+      "entries": 64,
+      "error": null
+    },
+    {
+      "name": "StarSigns",
+      "owner": "ka",
+      "module": "scripts.CustomLists",
+      "offset": 12124695,
+      "status": "extracted",
+      "entries": 94,
+      "error": null
+    },
+    {
+      "name": "StartingHat",
+      "owner": "ka",
+      "module": "scripts.CustomLists",
+      "offset": 12129440,
+      "status": "extracted",
+      "entries": 5,
+      "error": null
+    },
+    {
+      "name": "StartupImgInst",
+      "owner": "ka",
+      "module": "scripts.CustomLists",
+      "offset": 12162587,
+      "status": "extracted",
+      "entries": 13,
+      "error": null
+    },
+    {
+      "name": "StatueInfo",
+      "owner": "ka",
+      "module": "scripts.CustomLists",
+      "offset": 12281606,
+      "status": "extracted",
+      "entries": 32,
+      "error": null
+    },
+    {
+      "name": "SteamAchieves",
+      "owner": "ac",
+      "module": "scripts.CustomLists3",
+      "offset": 12926174,
+      "status": "extracted",
+      "entries": 61,
+      "error": null
+    },
+    {
+      "name": "SummonEnemies",
+      "owner": "ja",
+      "module": "scripts.CustomLists2",
+      "offset": 12573888,
+      "status": "extracted",
+      "entries": 15,
+      "error": null
+    },
+    {
+      "name": "SummonUPG",
+      "owner": "ja",
+      "module": "scripts.CustomLists2",
+      "offset": 12561374,
+      "status": "extracted",
+      "entries": 82,
+      "error": null
+    },
+    {
+      "name": "SummonUnits",
+      "owner": "ja",
+      "module": "scripts.CustomLists2",
+      "offset": 12582395,
+      "status": "extracted",
+      "entries": 8,
+      "error": null
+    },
+    {
+      "name": "TDtraits",
+      "owner": "ac",
+      "module": "scripts.CustomLists3",
+      "offset": 12955315,
+      "status": "extracted",
+      "entries": 9,
+      "error": null
+    },
+    {
+      "name": "TalentDescLANG",
+      "owner": "Gh",
+      "module": "scripts.LanguageLists",
+      "offset": 14797183,
+      "status": "extracted",
+      "entries": 5,
+      "error": null
+    },
+    {
+      "name": "TalentDescriptions",
+      "owner": "ka",
+      "module": "scripts.CustomLists",
+      "offset": 12176959,
+      "status": "extracted",
+      "entries": 680,
+      "error": null
+    },
+    {
+      "name": "TalentEnhDisp",
+      "owner": "Oa",
+      "module": "scripts.CustomMapsREAL",
+      "offset": 13014971,
+      "status": "extracted",
+      "entries": 11,
+      "error": null
+    },
+    {
+      "name": "TalentIconNames",
+      "owner": "ka",
+      "module": "scripts.CustomLists",
+      "offset": 12170378,
+      "status": "extracted",
+      "entries": 680,
+      "error": null
+    },
+    {
+      "name": "TalentMultiDisp",
+      "owner": "Oa",
+      "module": "scripts.CustomMapsREAL",
+      "offset": 13013440,
+      "status": "extracted",
+      "entries": 54,
+      "error": null
+    },
+    {
+      "name": "TalentNamesLANG",
+      "owner": "Gh",
+      "module": "scripts.LanguageLists",
+      "offset": 14764741,
+      "status": "extracted",
+      "entries": 5,
+      "error": null
+    },
+    {
+      "name": "TalentOrder",
+      "owner": "ka",
+      "module": "scripts.CustomLists",
+      "offset": 12167769,
+      "status": "extracted",
+      "entries": 680,
+      "error": null
+    },
+    {
+      "name": "TalentPow10Disp",
+      "owner": "Oa",
+      "module": "scripts.CustomMapsREAL",
+      "offset": 13012857,
+      "status": "extracted",
+      "entries": 20,
+      "error": null
+    },
+    {
+      "name": "TaskDescriptions",
+      "owner": "ac",
+      "module": "scripts.CustomLists3",
+      "offset": 12926921,
+      "status": "extracted",
+      "entries": 6,
+      "error": null
+    },
+    {
+      "name": "TaskShopDesc",
+      "owner": "ac",
+      "module": "scripts.CustomLists3",
+      "offset": 12948891,
+      "status": "extracted",
+      "entries": 6,
+      "error": null
+    },
+    {
+      "name": "TaskUnlocks",
+      "owner": "ac",
+      "module": "scripts.CustomLists3",
+      "offset": 12844296,
+      "status": "extracted",
+      "entries": 7,
+      "error": null
+    },
+    {
+      "name": "TerritoryINF",
+      "owner": "ja",
+      "module": "scripts.CustomLists2",
+      "offset": 12732746,
+      "status": "extracted",
+      "entries": 50,
+      "error": null
+    },
+    {
+      "name": "TerritoryInfo",
+      "owner": "ja",
+      "module": "scripts.CustomLists2",
+      "offset": 12727848,
+      "status": "extracted",
+      "entries": 28,
+      "error": null
+    },
+    {
+      "name": "Titans",
+      "owner": "ja",
+      "module": "scripts.CustomLists2",
+      "offset": 12541971,
+      "status": "extracted",
+      "entries": 35,
+      "error": null
+    },
+    {
+      "name": "Tome",
+      "owner": "ja",
+      "module": "scripts.CustomLists2",
+      "offset": 12550698,
+      "status": "extracted",
+      "entries": 108,
+      "error": null
+    },
+    {
+      "name": "TotalFramesPerSpriteForAnimationABC",
+      "owner": "Oa",
+      "module": "scripts.CustomMapsREAL",
+      "offset": 13012637,
+      "status": "extracted",
+      "entries": 4,
+      "error": null
+    },
+    {
+      "name": "TowerInfo",
+      "owner": "ja",
+      "module": "scripts.CustomLists2",
+      "offset": 12788734,
+      "status": "extracted",
+      "entries": 27,
+      "error": null
+    },
+    {
+      "name": "TraitDescriptions",
+      "owner": "ja",
+      "module": "scripts.CustomLists2",
+      "offset": 12794870,
+      "status": "extracted",
+      "entries": 28,
+      "error": null
+    },
+    {
+      "name": "TrapBoxInfo",
+      "owner": "ac",
+      "module": "scripts.CustomLists3",
+      "offset": 12956693,
+      "status": "extracted",
+      "entries": 7,
+      "error": null
+    },
+    {
+      "name": "TrappingInfo",
+      "owner": "ac",
+      "module": "scripts.CustomLists3",
+      "offset": 12956184,
+      "status": "extracted",
+      "entries": 11,
+      "error": null
+    },
+    {
+      "name": "UnlockinRNGitems",
+      "owner": "ja",
+      "module": "scripts.CustomLists2",
+      "offset": 12796398,
+      "status": "extracted",
+      "entries": 48,
+      "error": null
+    },
+    {
+      "name": "UpgradeVault",
+      "owner": "ja",
+      "module": "scripts.CustomLists2",
+      "offset": 12502237,
+      "status": "extracted",
+      "entries": 62,
+      "error": null
+    },
+    {
+      "name": "VialsLANG",
+      "owner": "ci",
+      "module": "scripts.LanguageLists3",
+      "offset": 15498324,
+      "status": "extracted",
+      "entries": 5,
+      "error": null
+    },
+    {
+      "name": "WeeklyACTION",
+      "owner": "ja",
+      "module": "scripts.CustomLists2",
+      "offset": 12613363,
+      "status": "extracted",
+      "entries": 22,
+      "error": null
+    },
+    {
+      "name": "WeeklyBOSS",
+      "owner": "ja",
+      "module": "scripts.CustomLists2",
+      "offset": 12609745,
+      "status": "extracted",
+      "entries": 9,
+      "error": null
+    },
+    {
+      "name": "WeeklySHOP",
+      "owner": "ja",
+      "module": "scripts.CustomLists2",
+      "offset": 12616247,
+      "status": "extracted",
+      "entries": 2,
+      "error": null
+    },
+    {
+      "name": "WeeklyTASK",
+      "owner": "ja",
+      "module": "scripts.CustomLists2",
+      "offset": 12610253,
+      "status": "extracted",
+      "entries": 25,
+      "error": null
+    },
+    {
+      "name": "WorldServerNames",
+      "owner": "ka",
+      "module": "scripts.CustomLists",
+      "offset": 12130180,
+      "status": "extracted",
+      "entries": 24,
+      "error": null
+    },
+    {
+      "name": "WorshipBASEinfos",
+      "owner": "ka",
+      "module": "scripts.CustomLists",
+      "offset": 12436531,
+      "status": "extracted",
+      "entries": 8,
+      "error": null
+    },
+    {
+      "name": "WorshipInfo",
+      "owner": "ka",
+      "module": "scripts.CustomLists",
+      "offset": 12433966,
+      "status": "extracted",
+      "entries": 8,
+      "error": null
+    },
+    {
+      "name": "WorshipMapType",
+      "owner": "Oa",
+      "module": "scripts.CustomMapsREAL",
+      "offset": 13034450,
+      "status": "extracted",
+      "entries": 8,
+      "error": null
+    },
+    {
+      "name": "WorshipNODESnETC",
+      "owner": "ka",
+      "module": "scripts.CustomLists",
+      "offset": 12436957,
+      "status": "extracted",
+      "entries": 8,
+      "error": null
+    },
+    {
+      "name": "XYoffsetCape",
+      "owner": "Oa",
+      "module": "scripts.CustomMapsREAL",
+      "offset": 13022725,
+      "status": "extracted",
+      "entries": 15,
+      "error": null
+    },
+    {
+      "name": "YoutubeVideos",
+      "owner": "ja",
+      "module": "scripts.CustomLists2",
+      "offset": 12797257,
+      "status": "extracted",
+      "entries": 3,
+      "error": null
+    },
+    {
+      "name": "__getDeviceData",
+      "owner": "Qd",
+      "module": "lime.ui.Joystick",
+      "offset": 2300945,
+      "status": "failed",
+      "entries": 0,
+      "error": "UnknownIdentifier: Unknown identifier 'navigator' in section 'lime.ui.Joystick'. If this is a game-engine global, add a shim for it in extract/shims.py."
+    },
+    {
+      "name": "__sysName",
+      "owner": "Sh",
+      "module": "lime.system.CFFI",
+      "offset": 2280858,
+      "status": "empty",
+      "entries": 0,
+      "error": null
+    },
+    {
+      "name": "__update",
+      "owner": "df",
+      "module": "lime.system.Clipboard",
+      "offset": 2281795,
+      "status": "failed",
+      "entries": 0,
+      "error": "UnsupportedConstruct: Unsupported JavaScript construct <call_expression> (section 'lime.system.Clipboard', byte 2281860):"
+    },
+    {
+      "name": "_assets",
+      "owner": "ManifestResources",
+      "module": null,
+      "offset": 0,
+      "status": "extracted",
+      "entries": 15992,
+      "error": null
+    },
+    {
+      "name": "_customBlock_1second",
+      "owner": "q",
+      "module": "scripts.ActorEvents_189",
+      "offset": 4871797,
+      "status": "failed",
+      "entries": 0,
+      "error": "UnsupportedConstruct: Unsupported JavaScript construct <if_statement> (section 'scripts.ActorEvents_189', byte 4871831):"
+    },
+    {
+      "name": "_customBlock_5sec",
+      "owner": "q",
+      "module": "scripts.ActorEvents_189",
+      "offset": 4877149,
+      "status": "failed",
+      "entries": 0,
+      "error": "UnsupportedConstruct: Unsupported JavaScript construct <if_statement> (section 'scripts.ActorEvents_189', byte 4877180):"
+    },
+    {
+      "name": "_customBlock_AutoRespawnTime",
+      "owner": "k",
+      "module": "scripts.ActorEvents_124",
+      "offset": 4204609,
+      "status": "failed",
+      "entries": 0,
+      "error": "UnsupportedConstruct: Unsupported JavaScript construct <call_expression> (section 'scripts.ActorEvents_124', byte 4204661):"
+    },
+    {
+      "name": "_customBlock_CheckQuests",
+      "owner": "q",
+      "module": "scripts.ActorEvents_189",
+      "offset": 4863784,
+      "status": "failed",
+      "entries": 0,
+      "error": "UnsupportedConstruct: Unsupported JavaScript construct <if_statement> (section 'scripts.ActorEvents_189', byte 4863822):"
+    },
+    {
+      "name": "_customBlock_ClearLocalData",
+      "owner": "x",
+      "module": "scripts.ActorEvents_266",
+      "offset": 6117271,
+      "status": "failed",
+      "entries": 0,
+      "error": "UnknownIdentifier: Unknown identifier 'a' in section 'scripts.ActorEvents_266'. If this is a game-engine global, add a shim for it in extract/shims.py."
+    },
+    {
+      "name": "_customBlock_CloudSAVE",
+      "owner": "x",
+      "module": "scripts.ActorEvents_266",
+      "offset": 6021497,
+      "status": "failed",
+      "entries": 0,
+      "error": "UnsupportedConstruct: Unsupported JavaScript construct <if_statement> (section 'scripts.ActorEvents_266', byte 6021533):"
+    },
+    {
+      "name": "_customBlock_CritChance",
+      "owner": "w",
+      "module": "scripts.ActorEvents_12",
+      "offset": 3863382,
+      "status": "failed",
+      "entries": 0,
+      "error": "UnsupportedConstruct: Unsupported JavaScript construct <if_statement> (section 'scripts.ActorEvents_12', byte 3863419):"
+    },
+    {
+      "name": "_customBlock_CritDamage",
+      "owner": "w",
+      "module": "scripts.ActorEvents_12",
+      "offset": 3865103,
+      "status": "failed",
+      "entries": 0,
+      "error": "UnsupportedConstruct: Unsupported JavaScript construct <if_statement> (section 'scripts.ActorEvents_12', byte 3865140):"
+    },
+    {
+      "name": "_customBlock_Dungon",
+      "owner": "r",
+      "module": "scripts.ActorEvents_345",
+      "offset": 7327838,
+      "status": "failed",
+      "entries": 0,
+      "error": "UnknownIdentifier: Unknown identifier 'a' in section 'scripts.ActorEvents_345'. If this is a game-engine global, add a shim for it in extract/shims.py."
+    },
+    {
+      "name": "_customBlock_JumpRange",
+      "owner": "w",
+      "module": "scripts.ActorEvents_12",
+      "offset": 3892640,
+      "status": "failed",
+      "entries": 0,
+      "error": "UnsupportedConstruct: Unsupported JavaScript construct <call_expression> (section 'scripts.ActorEvents_12', byte 3892708):"
+    },
+    {
+      "name": "_customBlock_LANGUAGEfont",
+      "owner": "m",
+      "module": "scripts.ActorEvents_579",
+      "offset": 10111607,
+      "status": "failed",
+      "entries": 0,
+      "error": "UnknownIdentifier: Unknown identifier 'a' in section 'scripts.ActorEvents_579'. If this is a game-engine global, add a shim for it in extract/shims.py."
+    },
+    {
+      "name": "_customBlock_Language",
+      "owner": "m",
+      "module": "scripts.ActorEvents_579",
+      "offset": 10111403,
+      "status": "failed",
+      "entries": 0,
+      "error": "UnknownIdentifier: Unknown identifier 'a' in section 'scripts.ActorEvents_579'. If this is a game-engine global, add a shim for it in extract/shims.py."
+    },
+    {
+      "name": "_customBlock_MiningChance",
+      "owner": "w",
+      "module": "scripts.ActorEvents_12",
+      "offset": 4021253,
+      "status": "failed",
+      "entries": 0,
+      "error": "UnsupportedConstruct: Unsupported JavaScript construct <if_statement> (section 'scripts.ActorEvents_12', byte 4021292):"
+    },
+    {
+      "name": "_customBlock_MovementBlocker",
+      "owner": "q",
+      "module": "scripts.ActorEvents_189",
+      "offset": 4773781,
+      "status": "failed",
+      "entries": 0,
+      "error": "UnknownIdentifier: Unknown identifier 'a' in section 'scripts.ActorEvents_189'. If this is a game-engine global, add a shim for it in extract/shims.py."
+    },
+    {
+      "name": "_customBlock_OnPlayStart2",
+      "owner": "x",
+      "module": "scripts.ActorEvents_266",
+      "offset": 5945648,
+      "status": "failed",
+      "entries": 0,
+      "error": "UnsupportedConstruct: Unsupported JavaScript construct <if_statement> (section 'scripts.ActorEvents_266', byte 5945687):"
+    },
+    {
+      "name": "_customBlock_OnPlayStart3",
+      "owner": "x",
+      "module": "scripts.ActorEvents_266",
+      "offset": 5975505,
+      "status": "failed",
+      "entries": 0,
+      "error": "UnsupportedConstruct: Unsupported JavaScript construct <if_statement> (section 'scripts.ActorEvents_266', byte 5975544):"
+    },
+    {
+      "name": "_customBlock_OnPlayStart4",
+      "owner": "x",
+      "module": "scripts.ActorEvents_266",
+      "offset": 6009049,
+      "status": "failed",
+      "entries": 0,
+      "error": "UnsupportedConstruct: Unsupported JavaScript construct <if_statement> (section 'scripts.ActorEvents_266', byte 6009088):"
+    },
+    {
+      "name": "_customBlock_PlayerAccTot",
+      "owner": "w",
+      "module": "scripts.ActorEvents_12",
+      "offset": 3909539,
+      "status": "failed",
+      "entries": 0,
+      "error": "UnsupportedConstruct: Unsupported JavaScript construct <if_statement> (section 'scripts.ActorEvents_12', byte 3909578):"
+    },
+    {
+      "name": "_customBlock_PlayerHPmax",
+      "owner": "w",
+      "module": "scripts.ActorEvents_12",
+      "offset": 3905320,
+      "status": "failed",
+      "entries": 0,
+      "error": "UnsupportedConstruct: Unsupported JavaScript construct <if_statement> (section 'scripts.ActorEvents_12', byte 3905358):"
+    },
+    {
+      "name": "_customBlock_PlayerMPmax",
+      "owner": "w",
+      "module": "scripts.ActorEvents_12",
+      "offset": 3908240,
+      "status": "failed",
+      "entries": 0,
+      "error": "UnknownIdentifier: Unknown identifier 'r' in section 'scripts.ActorEvents_12'. If this is a game-engine global, add a shim for it in extract/shims.py."
+    },
+    {
+      "name": "_customBlock_PlayerReach",
+      "owner": "w",
+      "module": "scripts.ActorEvents_12",
+      "offset": 3903199,
+      "status": "failed",
+      "entries": 0,
+      "error": "UnknownIdentifier: Unknown identifier 'a' in section 'scripts.ActorEvents_12'. If this is a game-engine global, add a shim for it in extract/shims.py."
+    },
+    {
+      "name": "_customBlock_PlayerSpeed",
+      "owner": "w",
+      "module": "scripts.ActorEvents_12",
+      "offset": 3897489,
+      "status": "failed",
+      "entries": 0,
+      "error": "UnsupportedConstruct: Unsupported JavaScript construct <call_expression> (section 'scripts.ActorEvents_12', byte 3897551):"
+    },
+    {
+      "name": "_customBlock_PlayerSpeedBonus",
+      "owner": "w",
+      "module": "scripts.ActorEvents_12",
+      "offset": 3897587,
+      "status": "failed",
+      "entries": 0,
+      "error": "UnknownIdentifier: Unknown identifier 'a' in section 'scripts.ActorEvents_12'. If this is a game-engine global, add a shim for it in extract/shims.py."
+    },
+    {
+      "name": "_customBlock_SaveGamee",
+      "owner": "k",
+      "module": "scripts.ActorEvents_124",
+      "offset": 4386805,
+      "status": "failed",
+      "entries": 0,
+      "error": "UnknownIdentifier: Unknown identifier 'a' in section 'scripts.ActorEvents_124'. If this is a game-engine global, add a shim for it in extract/shims.py."
+    },
+    {
+      "name": "_customBlock_SteamAchievements",
+      "owner": "r",
+      "module": "scripts.ActorEvents_345",
+      "offset": 7284738,
+      "status": "failed",
+      "entries": 0,
+      "error": "UnsupportedConstruct: Unsupported JavaScript construct <for_statement> (section 'scripts.ActorEvents_345', byte 7284782):"
+    },
+    {
+      "name": "_customBlock_WhenUPressPlayButton",
+      "owner": "x",
+      "module": "scripts.ActorEvents_266",
+      "offset": 5924409,
+      "status": "failed",
+      "entries": 0,
+      "error": "UnsupportedConstruct: Unsupported JavaScript construct <for_statement> (section 'scripts.ActorEvents_266', byte 5924456):"
+    },
+    {
+      "name": "_customBlock_changemonsterDEF",
+      "owner": "x",
+      "module": "scripts.ActorEvents_266",
+      "offset": 6077334,
+      "status": "failed",
+      "entries": 0,
+      "error": "UnsupportedConstruct: Unsupported JavaScript construct <if_statement> (section 'scripts.ActorEvents_266', byte 6077377):"
+    },
+    {
+      "name": "_customBlock_eventStatus",
+      "owner": "r",
+      "module": "scripts.ActorEvents_345",
+      "offset": 7327525,
+      "status": "failed",
+      "entries": 0,
+      "error": "UnknownIdentifier: Unknown identifier 'v' in section 'scripts.ActorEvents_345'. If this is a game-engine global, add a shim for it in extract/shims.py."
+    },
+    {
+      "name": "_customBlock_initialize1",
+      "owner": "x",
+      "module": "scripts.ActorEvents_266",
+      "offset": 5809117,
+      "status": "failed",
+      "entries": 0,
+      "error": "UnknownIdentifier: Unknown identifier 'a' in section 'scripts.ActorEvents_266'. If this is a game-engine global, add a shim for it in extract/shims.py."
+    },
+    {
+      "name": "_customBlock_initialize2",
+      "owner": "x",
+      "module": "scripts.ActorEvents_266",
+      "offset": 5833589,
+      "status": "failed",
+      "entries": 0,
+      "error": "UnsupportedConstruct: Unsupported JavaScript construct <if_statement> (section 'scripts.ActorEvents_266', byte 5833627):"
+    },
+    {
+      "name": "_customBlock_initialize3",
+      "owner": "x",
+      "module": "scripts.ActorEvents_266",
+      "offset": 5868443,
+      "status": "failed",
+      "entries": 0,
+      "error": "UnsupportedConstruct: Unsupported JavaScript construct <if_statement> (section 'scripts.ActorEvents_266', byte 5868481):"
+    },
+    {
+      "name": "_resources",
+      "owner": "StencylResources",
+      "module": null,
+      "offset": 0,
+      "status": "extracted",
+      "entries": 647,
+      "error": null
+    },
+    {
+      "name": "_savekeys",
+      "owner": "CloudSave",
+      "module": null,
+      "offset": 0,
+      "status": "extracted",
+      "entries": 168,
+      "error": null
+    },
+    {
+      "name": "_scenes",
+      "owner": "StencylScenes",
+      "module": null,
+      "offset": 0,
+      "status": "extracted",
+      "entries": 149,
+      "error": null
+    },
+    {
+      "name": "abort",
+      "owner": "m",
+      "module": "scripts.ActorEvents_579",
+      "offset": 22949932,
+      "status": "empty",
+      "entries": 0,
+      "error": null
+    },
+    {
+      "name": "areSoundsInaccessible",
+      "owner": "he",
+      "module": "openfl.media.SoundMixer",
+      "offset": 2968546,
+      "status": "extracted",
+      "entries": 1,
+      "error": null
+    },
+    {
+      "name": "beginSave",
+      "owner": "v",
+      "module": "FirebaseStorage",
+      "offset": 14458,
+      "status": "failed",
+      "entries": 0,
+      "error": "UnknownIdentifier: Unknown identifier 'window' in section 'FirebaseStorage'. If this is a game-engine global, add a shim for it in extract/shims.py."
+    },
+    {
+      "name": "callStack",
+      "owner": "ic",
+      "module": "haxe.NativeStackTrace",
+      "offset": 1984618,
+      "status": "failed",
+      "entries": 0,
+      "error": "UnsupportedConstruct: Unsupported JavaScript construct <call_expression> (section 'haxe.NativeStackTrace', byte 1984648):"
+    },
+    {
+      "name": "captureScreenshot",
+      "owner": "c",
+      "module": "com.stencyl.behavior.Script",
+      "offset": 1495785,
+      "status": "failed",
+      "entries": 0,
+      "error": "UnsupportedConstruct: Unsupported JavaScript construct <new_expression> (section 'com.stencyl.behavior.Script', byte 1495822):"
+    },
+    {
+      "name": "clearJoystickConfig",
+      "owner": "ha",
+      "module": "com.stencyl.Input",
+      "offset": 1465418,
+      "status": "empty",
+      "entries": 0,
+      "error": null
+    },
+    {
+      "name": "commitSave",
+      "owner": "v",
+      "module": "FirebaseStorage",
+      "offset": 15274,
+      "status": "failed",
+      "entries": 0,
+      "error": "UnknownIdentifier: Unknown identifier 'window' in section 'FirebaseStorage'. If this is a game-engine global, add a shim for it in extract/shims.py."
+    },
+    {
+      "name": "configureTracing",
+      "owner": "Ka",
+      "module": "ApplicationMain",
+      "offset": 8411,
+      "status": "failed",
+      "entries": 0,
+      "error": "UnsupportedConstruct: Unsupported JavaScript construct <function_expression> (section 'ApplicationMain', byte 8451):"
+    },
+    {
+      "name": "createAux",
+      "owner": "Y",
+      "module": "lime.media.openal.AL",
+      "offset": 2271530,
+      "status": "empty",
+      "entries": 0,
+      "error": null
+    },
+    {
+      "name": "createBuffer",
+      "owner": "E",
+      "module": "lime.graphics.opengl.GL",
+      "offset": 2216950,
+      "status": "failed",
+      "entries": 0,
+      "error": "KeyError: 'context'"
+    },
+    {
+      "name": "createBuffer",
+      "owner": "Y",
+      "module": "lime.media.openal.AL",
+      "offset": 2271566,
+      "status": "empty",
+      "entries": 0,
+      "error": null
+    },
+    {
+      "name": "createDocument",
+      "owner": "ta",
+      "module": "Xml",
+      "offset": 1164283,
+      "status": "failed",
+      "entries": 0,
+      "error": "UnsupportedConstruct: Unsupported JavaScript construct <new_expression> (section 'Xml', byte 1164319):"
+    },
+    {
+      "name": "createEffect",
+      "owner": "Y",
+      "module": "lime.media.openal.AL",
+      "offset": 2271605,
+      "status": "empty",
+      "entries": 0,
+      "error": null
+    },
+    {
+      "name": "createFilter",
+      "owner": "Y",
+      "module": "lime.media.openal.AL",
+      "offset": 2271644,
+      "status": "empty",
+      "entries": 0,
+      "error": null
+    },
+    {
+      "name": "createFramebuffer",
+      "owner": "E",
+      "module": "lime.graphics.opengl.GL",
+      "offset": 2217009,
+      "status": "failed",
+      "entries": 0,
+      "error": "KeyError: 'context'"
+    },
+    {
+      "name": "createGrayscaleFilter",
+      "owner": "c",
+      "module": "com.stencyl.behavior.Script",
+      "offset": 1510369,
+      "status": "failed",
+      "entries": 0,
+      "error": "UnsupportedConstruct: Unsupported JavaScript construct <new_expression> (section 'com.stencyl.behavior.Script', byte 1510525):"
+    },
+    {
+      "name": "createNegativeFilter",
+      "owner": "c",
+      "module": "com.stencyl.behavior.Script",
+      "offset": 1510710,
+      "status": "failed",
+      "entries": 0,
+      "error": "UnsupportedConstruct: Unsupported JavaScript construct <new_expression> (section 'com.stencyl.behavior.Script', byte 1510865):"
+    },
+    {
+      "name": "createParty",
+      "owner": "v",
+      "module": "FirebaseStorage",
+      "offset": 20777,
+      "status": "failed",
+      "entries": 0,
+      "error": "UnknownIdentifier: Unknown identifier 'window' in section 'FirebaseStorage'. If this is a game-engine global, add a shim for it in extract/shims.py."
+    },
+    {
+      "name": "createProgram",
+      "owner": "E",
+      "module": "lime.graphics.opengl.GL",
+      "offset": 2217078,
+      "status": "failed",
+      "entries": 0,
+      "error": "KeyError: 'context'"
+    },
+    {
+      "name": "createQuery",
+      "owner": "E",
+      "module": "lime.graphics.opengl.GL",
+      "offset": 2217139,
+      "status": "failed",
+      "entries": 0,
+      "error": "KeyError: 'context'"
+    },
+    {
+      "name": "createRenderbuffer",
+      "owner": "E",
+      "module": "lime.graphics.opengl.GL",
+      "offset": 2217196,
+      "status": "failed",
+      "entries": 0,
+      "error": "KeyError: 'context'"
+    },
+    {
+      "name": "createSampler",
+      "owner": "E",
+      "module": "lime.graphics.opengl.GL",
+      "offset": 2217267,
+      "status": "failed",
+      "entries": 0,
+      "error": "KeyError: 'context'"
+    },
+    {
+      "name": "createSepiaFilter",
+      "owner": "c",
+      "module": "com.stencyl.behavior.Script",
+      "offset": 1510536,
+      "status": "failed",
+      "entries": 0,
+      "error": "UnsupportedConstruct: Unsupported JavaScript construct <new_expression> (section 'com.stencyl.behavior.Script', byte 1510699):"
+    },
+    {
+      "name": "createSource",
+      "owner": "Y",
+      "module": "lime.media.openal.AL",
+      "offset": 2271683,
+      "status": "empty",
+      "entries": 0,
+      "error": null
+    },
+    {
+      "name": "createTexture",
+      "owner": "E",
+      "module": "lime.graphics.opengl.GL",
+      "offset": 2217389,
+      "status": "failed",
+      "entries": 0,
+      "error": "KeyError: 'context'"
+    },
+    {
+      "name": "createTransformFeedback",
+      "owner": "E",
+      "module": "lime.graphics.opengl.GL",
+      "offset": 2217450,
+      "status": "failed",
+      "entries": 0,
+      "error": "KeyError: 'context'"
+    },
+    {
+      "name": "createVertexArray",
+      "owner": "E",
+      "module": "lime.graphics.opengl.GL",
+      "offset": 2217531,
+      "status": "failed",
+      "entries": 0,
+      "error": "KeyError: 'context'"
+    },
+    {
+      "name": "disableDebugDrawing",
+      "owner": "c",
+      "module": "com.stencyl.behavior.Script",
+      "offset": 1510204,
+      "status": "failed",
+      "entries": 0,
+      "error": "UnknownIdentifier: Unknown identifier 'a' in section 'com.stencyl.behavior.Script'. If this is a game-engine global, add a shim for it in extract/shims.py."
+    },
+    {
+      "name": "enable",
+      "owner": "ha",
+      "module": "com.stencyl.Input",
+      "offset": 1466217,
+      "status": "failed",
+      "entries": 0,
+      "error": "UnknownIdentifier: Unknown identifier 'a' in section 'com.stencyl.Input'. If this is a game-engine global, add a shim for it in extract/shims.py."
+    },
+    {
+      "name": "enableContinuousCollisions",
+      "owner": "c",
+      "module": "com.stencyl.behavior.Script",
+      "offset": 1490929,
+      "status": "failed",
+      "entries": 0,
+      "error": "UnknownIdentifier: Unknown identifier 'Zc' in section 'com.stencyl.behavior.Script'. If this is a game-engine global, add a shim for it in extract/shims.py."
+    },
+    {
+      "name": "enableDebugDrawing",
+      "owner": "c",
+      "module": "com.stencyl.behavior.Script",
+      "offset": 1510095,
+      "status": "failed",
+      "entries": 0,
+      "error": "UnknownIdentifier: Unknown identifier 'a' in section 'com.stencyl.behavior.Script'. If this is a game-engine global, add a shim for it in extract/shims.py."
+    },
+    {
+      "name": "enableJoystick",
+      "owner": "ha",
+      "module": "com.stencyl.Input",
+      "offset": 1466186,
+      "status": "empty",
+      "entries": 0,
+      "error": null
+    },
+    {
+      "name": "endFill",
+      "owner": "V",
+      "module": "openfl.display._internal.CanvasGraphics",
+      "offset": 2632220,
+      "status": "failed",
+      "entries": 0,
+      "error": "KeyError: 'context'"
+    },
+    {
+      "name": "endStroke",
+      "owner": "V",
+      "module": "openfl.display._internal.CanvasGraphics",
+      "offset": 2632321,
+      "status": "failed",
+      "entries": 0,
+      "error": "KeyError: 'context'"
+    },
+    {
+      "name": "endTransformFeedback",
+      "owner": "E",
+      "module": "lime.graphics.opengl.GL",
+      "offset": 2219216,
+      "status": "failed",
+      "entries": 0,
+      "error": "KeyError: 'context'"
+    },
+    {
+      "name": "exceptionStack",
+      "owner": "ic",
+      "module": "haxe.NativeStackTrace",
+      "offset": 1984752,
+      "status": "failed",
+      "entries": 0,
+      "error": "KeyError: 'lastError'"
+    },
+    {
+      "name": "exitGame",
+      "owner": "c",
+      "module": "com.stencyl.behavior.Script",
+      "offset": 1510345,
+      "status": "empty",
+      "entries": 0,
+      "error": null
+    },
+    {
+      "name": "exports",
+      "owner": "t",
+      "module": "com.stencyl.utils.motion.Easing",
+      "offset": 22926500,
+      "status": "failed",
+      "entries": 0,
+      "error": "UnsupportedConstruct: Unsupported JavaScript construct <this> (section 'com.stencyl.utils.motion.Easing', byte 22926551):"
+    },
+    {
+      "name": "exports",
+      "owner": "t",
+      "module": "com.stencyl.utils.motion.Easing",
+      "offset": 22947779,
+      "status": "failed",
+      "entries": 0,
+      "error": "UnsupportedConstruct: Unsupported JavaScript construct <this> (section 'com.stencyl.utils.motion.Easing', byte 22947800):"
+    },
+    {
+      "name": "f",
+      "owner": "lj",
+      "module": "polygonal.ds.tools.Shuffle",
+      "offset": 3218574,
+      "status": "failed",
+      "entries": 0,
+      "error": "UnknownIdentifier: Unknown identifier 'Math' in section 'polygonal.ds.tools.Shuffle'. If this is a game-engine global, add a shim for it in extract/shims.py."
+    },
+    {
+      "name": "fillerzz4",
+      "owner": "Gh",
+      "module": "scripts.LanguageLists",
+      "offset": 15109741,
+      "status": "extracted",
+      "entries": 2,
+      "error": null
+    },
+    {
+      "name": "fillerzz4~2",
+      "owner": "gd",
+      "module": "scripts.LanguageLists2",
+      "offset": 15432113,
+      "status": "extracted",
+      "entries": 2,
+      "error": null
+    },
+    {
+      "name": "finish",
+      "owner": "E",
+      "module": "lime.graphics.opengl.GL",
+      "offset": 2219343,
+      "status": "failed",
+      "entries": 0,
+      "error": "KeyError: 'context'"
+    },
+    {
+      "name": "flagDelete",
+      "owner": "v",
+      "module": "FirebaseStorage",
+      "offset": 14280,
+      "status": "empty",
+      "entries": 0,
+      "error": null
+    },
+    {
+      "name": "flush",
+      "owner": "E",
+      "module": "lime.graphics.opengl.GL",
+      "offset": 2219383,
+      "status": "failed",
+      "entries": 0,
+      "error": "KeyError: 'context'"
+    },
+    {
+      "name": "frand",
+      "owner": "lj",
+      "module": "polygonal.ds.tools.Shuffle",
+      "offset": 3218645,
+      "status": "failed",
+      "entries": 0,
+      "error": "UnsupportedConstruct: Unsupported JavaScript construct <call_expression> (section 'polygonal.ds.tools.Shuffle', byte 3218672):"
+    },
+    {
+      "name": "freePool",
+      "owner": "W",
+      "module": "box2D.common.math.B2Vec2",
+      "offset": 1169257,
+      "status": "empty",
+      "entries": 0,
+      "error": null
+    },
+    {
+      "name": "gameURL",
+      "owner": "c",
+      "module": "com.stencyl.behavior.Script",
+      "offset": 1510314,
+      "status": "empty",
+      "entries": 0,
+      "error": null
+    },
+    {
+      "name": "gc",
+      "owner": "bh",
+      "module": "openfl.system.System",
+      "offset": 2989221,
+      "status": "empty",
+      "entries": 0,
+      "error": null
+    },
+    {
+      "name": "gemshopDescLANG",
+      "owner": "gd",
+      "module": "scripts.LanguageLists2",
+      "offset": 15314166,
+      "status": "extracted",
+      "entries": 5,
+      "error": null
+    },
+    {
+      "name": "genBuffer",
+      "owner": "Y",
+      "module": "lime.media.openal.AL",
+      "offset": 2272167,
+      "status": "empty",
+      "entries": 0,
+      "error": null
+    },
+    {
+      "name": "genSource",
+      "owner": "Y",
+      "module": "lime.media.openal.AL",
+      "offset": 2272093,
+      "status": "empty",
+      "entries": 0,
+      "error": null
+    },
+    {
+      "name": "get",
+      "owner": "Xc",
+      "module": "com.stencyl.Data",
+      "offset": 1395383,
+      "status": "failed",
+      "entries": 0,
+      "error": "UnsupportedConstruct: Unsupported JavaScript construct <call_expression> (section 'com.stencyl.Data', byte 1395447):"
+    },
+    {
+      "name": "get",
+      "owner": "dg",
+      "module": "com.stencyl.io.mbs.Typedefs",
+      "offset": 1654382,
+      "status": "empty",
+      "entries": 0,
+      "error": null
+    },
+    {
+      "name": "get",
+      "owner": "db",
+      "module": "com.stencyl.models.GameModel",
+      "offset": 1812904,
+      "status": "empty",
+      "entries": 0,
+      "error": null
+    },
+    {
+      "name": "get",
+      "owner": "nd",
+      "module": "com.stencyl.models.actor.Collision",
+      "offset": 1843996,
+      "status": "empty",
+      "entries": 0,
+      "error": null
+    },
+    {
+      "name": "get",
+      "owner": "mb",
+      "module": "scripts.CustomMaps",
+      "offset": 12972940,
+      "status": "failed",
+      "entries": 0,
+      "error": "UnsupportedConstruct: Unsupported JavaScript construct <call_expression> (section 'scripts.CustomMaps', byte 12972986):"
+    },
+    {
+      "name": "get",
+      "owner": "ob",
+      "module": "scripts.DialogueDefinitions",
+      "offset": 13620369,
+      "status": "failed",
+      "entries": 0,
+      "error": "UnsupportedConstruct: Unsupported JavaScript construct <call_expression> (section 'scripts.DialogueDefinitions', byte 13620417):"
+    },
+    {
+      "name": "get",
+      "owner": "Rc",
+      "module": "scripts.DialogueDefinitions2",
+      "offset": 13695413,
+      "status": "failed",
+      "entries": 0,
+      "error": "UnsupportedConstruct: Unsupported JavaScript construct <call_expression> (section 'scripts.DialogueDefinitions2', byte 13695461):"
+    },
+    {
+      "name": "get",
+      "owner": "M",
+      "module": "scripts.ItemDefinitions",
+      "offset": 13904241,
+      "status": "failed",
+      "entries": 0,
+      "error": "UnsupportedConstruct: Unsupported JavaScript construct <call_expression> (section 'scripts.ItemDefinitions', byte 13904283):"
+    },
+    {
+      "name": "get",
+      "owner": "O",
+      "module": "scripts.ItemDefinitions2",
+      "offset": 14108937,
+      "status": "failed",
+      "entries": 0,
+      "error": "UnsupportedConstruct: Unsupported JavaScript construct <call_expression> (section 'scripts.ItemDefinitions2', byte 14108979):"
+    },
+    {
+      "name": "get",
+      "owner": "U",
+      "module": "scripts.ItemDefinitions3",
+      "offset": 14282760,
+      "status": "failed",
+      "entries": 0,
+      "error": "UnsupportedConstruct: Unsupported JavaScript construct <call_expression> (section 'scripts.ItemDefinitions3', byte 14282802):"
+    },
+    {
+      "name": "get",
+      "owner": "S",
+      "module": "scripts.ItemDefinitions4",
+      "offset": 14482508,
+      "status": "failed",
+      "entries": 0,
+      "error": "UnsupportedConstruct: Unsupported JavaScript construct <call_expression> (section 'scripts.ItemDefinitions4', byte 14482550):"
+    },
+    {
+      "name": "get",
+      "owner": "ma",
+      "module": "scripts.ItemDefinitions5",
+      "offset": 14577750,
+      "status": "failed",
+      "entries": 0,
+      "error": "UnsupportedConstruct: Unsupported JavaScript construct <call_expression> (section 'scripts.ItemDefinitions5', byte 14577794):"
+    },
+    {
+      "name": "get",
+      "owner": "Q",
+      "module": "scripts.ItemDefinitions6",
+      "offset": 14752614,
+      "status": "failed",
+      "entries": 0,
+      "error": "UnsupportedConstruct: Unsupported JavaScript construct <call_expression> (section 'scripts.ItemDefinitions6', byte 14752656):"
+    },
+    {
+      "name": "get",
+      "owner": "G",
+      "module": "scripts.MonsterDefinitions",
+      "offset": 16784020,
+      "status": "failed",
+      "entries": 0,
+      "error": "UnsupportedConstruct: Unsupported JavaScript construct <call_expression> (section 'scripts.MonsterDefinitions', byte 16784065):"
+    },
+    {
+      "name": "getAllActorTypes",
+      "owner": "c",
+      "module": "com.stencyl.behavior.Script",
+      "offset": 1490404,
+      "status": "failed",
+      "entries": 0,
+      "error": "UnknownIdentifier: Unknown identifier 'Xc' in section 'com.stencyl.behavior.Script'. If this is a game-engine global, add a shim for it in extract/shims.py."
+    },
+    {
+      "name": "getAllRegions",
+      "owner": "c",
+      "module": "com.stencyl.behavior.Script",
+      "offset": 1483893,
+      "status": "failed",
+      "entries": 0,
+      "error": "UnsupportedConstruct: Unsupported JavaScript construct <for_statement> (section 'com.stencyl.behavior.Script', byte 1483920):"
+    },
+    {
+      "name": "getAprilFoolsRank",
+      "owner": "v",
+      "module": "FirebaseStorage",
+      "offset": 24015,
+      "status": "failed",
+      "entries": 0,
+      "error": "UnknownIdentifier: Unknown identifier 'window' in section 'FirebaseStorage'. If this is a game-engine global, add a shim for it in extract/shims.py."
+    },
+    {
+      "name": "getAprilFoolsTimer",
+      "owner": "v",
+      "module": "FirebaseStorage",
+      "offset": 24105,
+      "status": "failed",
+      "entries": 0,
+      "error": "UnknownIdentifier: Unknown identifier 'window' in section 'FirebaseStorage'. If this is a game-engine global, add a shim for it in extract/shims.py."
+    },
+    {
+      "name": "getBottomLayer",
+      "owner": "c",
+      "module": "com.stencyl.behavior.Script",
+      "offset": 1503044,
+      "status": "failed",
+      "entries": 0,
+      "error": "KeyError: 'engine'"
+    },
+    {
+      "name": "getCamera",
+      "owner": "c",
+      "module": "com.stencyl.behavior.Script",
+      "offset": 1488595,
+      "status": "failed",
+      "entries": 0,
+      "error": "KeyError: 'engine'"
+    },
+    {
+      "name": "getCollisionInfo",
+      "owner": "yg",
+      "module": "com.stencyl.models.collision.CollisionInfo",
+      "offset": 1852033,
+      "status": "empty",
+      "entries": 0,
+      "error": null
+    },
+    {
+      "name": "getCompanionInfoMe",
+      "owner": "v",
+      "module": "FirebaseStorage",
+      "offset": 22350,
+      "status": "failed",
+      "entries": 0,
+      "error": "UnknownIdentifier: Unknown identifier 'window' in section 'FirebaseStorage'. If this is a game-engine global, add a shim for it in extract/shims.py."
+    },
+    {
+      "name": "getContextAttributes",
+      "owner": "E",
+      "module": "lime.graphics.opengl.GL",
+      "offset": 2220562,
+      "status": "failed",
+      "entries": 0,
+      "error": "KeyError: 'context'"
+    },
+    {
+      "name": "getCreateGuildStatus",
+      "owner": "v",
+      "module": "FirebaseStorage",
+      "offset": 18119,
+      "status": "failed",
+      "entries": 0,
+      "error": "UnknownIdentifier: Unknown identifier 'window' in section 'FirebaseStorage'. If this is a game-engine global, add a shim for it in extract/shims.py."
+    },
+    {
+      "name": "getCurrentCompanion",
+      "owner": "v",
+      "module": "FirebaseStorage",
+      "offset": 22518,
+      "status": "failed",
+      "entries": 0,
+      "error": "UnknownIdentifier: Unknown identifier 'window' in section 'FirebaseStorage'. If this is a game-engine global, add a shim for it in extract/shims.py."
+    },
+    {
+      "name": "getCurrentContext",
+      "owner": "xc",
+      "module": "lime.media.openal.ALC",
+      "offset": 2275175,
+      "status": "empty",
+      "entries": 0,
+      "error": null
+    },
+    {
+      "name": "getCurrentFriendsList",
+      "owner": "v",
+      "module": "FirebaseStorage",
+      "offset": 17225,
+      "status": "failed",
+      "entries": 0,
+      "error": "UnknownIdentifier: Unknown identifier 'window' in section 'FirebaseStorage'. If this is a game-engine global, add a shim for it in extract/shims.py."
+    },
+    {
+      "name": "getCurrentScene",
+      "owner": "c",
+      "module": "com.stencyl.behavior.Script",
+      "offset": 1485539,
+      "status": "failed",
+      "entries": 0,
+      "error": "UnsupportedConstruct: Unsupported JavaScript construct <call_expression> (section 'com.stencyl.behavior.Script', byte 1485575):"
+    },
+    {
+      "name": "getCurrentSceneName",
+      "owner": "c",
+      "module": "com.stencyl.behavior.Script",
+      "offset": 1485721,
+      "status": "failed",
+      "entries": 0,
+      "error": "UnsupportedConstruct: Unsupported JavaScript construct <call_expression> (section 'com.stencyl.behavior.Script', byte 1485761):"
+    },
+    {
+      "name": "getDelta",
+      "owner": "v",
+      "module": "FirebaseStorage",
+      "offset": 24315,
+      "status": "failed",
+      "entries": 0,
+      "error": "UnsupportedConstruct: Unsupported JavaScript construct <for_statement> (section 'FirebaseStorage', byte 24337):"
+    },
+    {
+      "name": "getEnv",
+      "owner": "pf",
+      "module": "lime.system.JNI",
+      "offset": 2283892,
+      "status": "failed",
+      "entries": 0,
+      "error": "UnsupportedConstruct: Unsupported JavaScript construct <call_expression> (section 'lime.system.JNI', byte 2283920):"
+    },
+    {
+      "name": "getError",
+      "owner": "E",
+      "module": "lime.graphics.opengl.GL",
+      "offset": 2220637,
+      "status": "failed",
+      "entries": 0,
+      "error": "KeyError: 'context'"
+    },
+    {
+      "name": "getError",
+      "owner": "Y",
+      "module": "lime.media.openal.AL",
+      "offset": 2272670,
+      "status": "extracted",
+      "entries": 1,
+      "error": null
+    },
+    {
+      "name": "getErrorString",
+      "owner": "Y",
+      "module": "lime.media.openal.AL",
+      "offset": 2272702,
+      "status": "failed",
+      "entries": 0,
+      "error": "UnsupportedConstruct: Unsupported JavaScript construct <switch_statement> (section 'lime.media.openal.AL', byte 2272730):"
+    },
+    {
+      "name": "getEvents",
+      "owner": "v",
+      "module": "FirebaseStorage",
+      "offset": 13928,
+      "status": "failed",
+      "entries": 0,
+      "error": "UnsupportedConstruct: Unsupported JavaScript construct <if_statement> (section 'FirebaseStorage', byte 13951):"
+    },
+    {
+      "name": "getFromPool",
+      "owner": "W",
+      "module": "box2D.common.math.B2Vec2",
+      "offset": 1169290,
+      "status": "failed",
+      "entries": 0,
+      "error": "UnsupportedConstruct: Unsupported JavaScript construct <if_statement> (section 'box2D.common.math.B2Vec2', byte 1169315):"
+    },
+    {
+      "name": "getGravity",
+      "owner": "c",
+      "module": "com.stencyl.behavior.Script",
+      "offset": 1490773,
+      "status": "failed",
+      "entries": 0,
+      "error": "KeyError: 'engine'"
+    },
+    {
+      "name": "getGuildApplicants",
+      "owner": "v",
+      "module": "FirebaseStorage",
+      "offset": 19071,
+      "status": "failed",
+      "entries": 0,
+      "error": "UnknownIdentifier: Unknown identifier 'window' in section 'FirebaseStorage'. If this is a game-engine global, add a shim for it in extract/shims.py."
+    },
+    {
+      "name": "getGuildEvents",
+      "owner": "v",
+      "module": "FirebaseStorage",
+      "offset": 19163,
+      "status": "failed",
+      "entries": 0,
+      "error": "UnknownIdentifier: Unknown identifier 'window' in section 'FirebaseStorage'. If this is a game-engine global, add a shim for it in extract/shims.py."
+    },
+    {
+      "name": "getGuildMembers",
+      "owner": "v",
+      "module": "FirebaseStorage",
+      "offset": 18985,
+      "status": "failed",
+      "entries": 0,
+      "error": "UnknownIdentifier: Unknown identifier 'window' in section 'FirebaseStorage'. If this is a game-engine global, add a shim for it in extract/shims.py."
+    },
+    {
+      "name": "getGuildPoints",
+      "owner": "v",
+      "module": "FirebaseStorage",
+      "offset": 19679,
+      "status": "failed",
+      "entries": 0,
+      "error": "UnknownIdentifier: Unknown identifier 'window' in section 'FirebaseStorage'. If this is a game-engine global, add a shim for it in extract/shims.py."
+    },
+    {
+      "name": "getInboundTrades",
+      "owner": "v",
+      "module": "FirebaseStorage",
+      "offset": 22999,
+      "status": "failed",
+      "entries": 0,
+      "error": "UnknownIdentifier: Unknown identifier 'window' in section 'FirebaseStorage'. If this is a game-engine global, add a shim for it in extract/shims.py."
+    },
+    {
+      "name": "getLastCreatedActor",
+      "owner": "c",
+      "module": "com.stencyl.behavior.Script",
+      "offset": 1489736,
+      "status": "failed",
+      "entries": 0,
+      "error": "KeyError: 'lastCreatedActor'"
+    },
+    {
+      "name": "getLastCreatedRegion",
+      "owner": "c",
+      "module": "com.stencyl.behavior.Script",
+      "offset": 1483831,
+      "status": "empty",
+      "entries": 0,
+      "error": null
+    },
+    {
+      "name": "getLocalStorage",
+      "owner": "Ph",
+      "module": "js.Browser",
+      "offset": 2042975,
+      "status": "failed",
+      "entries": 0,
+      "error": "UnsupportedConstruct: Unsupported JavaScript construct <try_statement> (section 'js.Browser', byte 2043005):"
+    },
+    {
+      "name": "getLoot",
+      "owner": "v",
+      "module": "FirebaseStorage",
+      "offset": 13279,
+      "status": "failed",
+      "entries": 0,
+      "error": "UnknownIdentifier: Unknown identifier 'window' in section 'FirebaseStorage'. If this is a game-engine global, add a shim for it in extract/shims.py."
+    },
+    {
+      "name": "getMiddleLayer",
+      "owner": "c",
+      "module": "com.stencyl.behavior.Script",
+      "offset": 1503106,
+      "status": "failed",
+      "entries": 0,
+      "error": "KeyError: 'engine'"
+    },
+    {
+      "name": "getMousePressedX",
+      "owner": "c",
+      "module": "com.stencyl.behavior.Script",
+      "offset": 1489403,
+      "status": "failed",
+      "entries": 0,
+      "error": "KeyError: 'mpx'"
+    },
+    {
+      "name": "getMousePressedY",
+      "owner": "c",
+      "module": "com.stencyl.behavior.Script",
+      "offset": 1489447,
+      "status": "failed",
+      "entries": 0,
+      "error": "KeyError: 'mpy'"
+    },
+    {
+      "name": "getMouseReleasedX",
+      "owner": "c",
+      "module": "com.stencyl.behavior.Script",
+      "offset": 1489491,
+      "status": "failed",
+      "entries": 0,
+      "error": "KeyError: 'mrx'"
+    },
+    {
+      "name": "getMouseReleasedY",
+      "owner": "c",
+      "module": "com.stencyl.behavior.Script",
+      "offset": 1489536,
+      "status": "failed",
+      "entries": 0,
+      "error": "KeyError: 'mry'"
+    },
+    {
+      "name": "getMouseWorldX",
+      "owner": "c",
+      "module": "com.stencyl.behavior.Script",
+      "offset": 1489275,
+      "status": "failed",
+      "entries": 0,
+      "error": "UnknownIdentifier: Unknown identifier 'ha' in section 'com.stencyl.behavior.Script'. If this is a game-engine global, add a shim for it in extract/shims.py."
+    },
+    {
+      "name": "getMouseWorldY",
+      "owner": "c",
+      "module": "com.stencyl.behavior.Script",
+      "offset": 1489339,
+      "status": "failed",
+      "entries": 0,
+      "error": "UnknownIdentifier: Unknown identifier 'ha' in section 'com.stencyl.behavior.Script'. If this is a game-engine global, add a shim for it in extract/shims.py."
+    },
+    {
+      "name": "getMouseX",
+      "owner": "c",
+      "module": "com.stencyl.behavior.Script",
+      "offset": 1489177,
+      "status": "failed",
+      "entries": 0,
+      "error": "UnknownIdentifier: Unknown identifier 'ha' in section 'com.stencyl.behavior.Script'. If this is a game-engine global, add a shim for it in extract/shims.py."
+    },
+    {
+      "name": "getMouseY",
+      "owner": "c",
+      "module": "com.stencyl.behavior.Script",
+      "offset": 1489226,
+      "status": "failed",
+      "entries": 0,
+      "error": "UnknownIdentifier: Unknown identifier 'ha' in section 'com.stencyl.behavior.Script'. If this is a game-engine global, add a shim for it in extract/shims.py."
+    },
+    {
+      "name": "getMyStars",
+      "owner": "v",
+      "module": "FirebaseStorage",
+      "offset": 22274,
+      "status": "failed",
+      "entries": 0,
+      "error": "UnknownIdentifier: Unknown identifier 'window' in section 'FirebaseStorage'. If this is a game-engine global, add a shim for it in extract/shims.py."
+    },
+    {
+      "name": "getOutboundTrades",
+      "owner": "v",
+      "module": "FirebaseStorage",
+      "offset": 23087,
+      "status": "failed",
+      "entries": 0,
+      "error": "UnknownIdentifier: Unknown identifier 'window' in section 'FirebaseStorage'. If this is a game-engine global, add a shim for it in extract/shims.py."
+    },
+    {
+      "name": "getPartyEvents",
+      "owner": "v",
+      "module": "FirebaseStorage",
+      "offset": 21276,
+      "status": "failed",
+      "entries": 0,
+      "error": "UnknownIdentifier: Unknown identifier 'window' in section 'FirebaseStorage'. If this is a game-engine global, add a shim for it in extract/shims.py."
+    },
+    {
+      "name": "getPartyInvites",
+      "owner": "v",
+      "module": "FirebaseStorage",
+      "offset": 21102,
+      "status": "failed",
+      "entries": 0,
+      "error": "UnknownIdentifier: Unknown identifier 'window' in section 'FirebaseStorage'. If this is a game-engine global, add a shim for it in extract/shims.py."
+    },
+    {
+      "name": "getPartyMembers",
+      "owner": "v",
+      "module": "FirebaseStorage",
+      "offset": 21016,
+      "status": "failed",
+      "entries": 0,
+      "error": "UnknownIdentifier: Unknown identifier 'window' in section 'FirebaseStorage'. If this is a game-engine global, add a shim for it in extract/shims.py."
+    },
+    {
+      "name": "getPartyRequests",
+      "owner": "v",
+      "module": "FirebaseStorage",
+      "offset": 21188,
+      "status": "failed",
+      "entries": 0,
+      "error": "UnknownIdentifier: Unknown identifier 'window' in section 'FirebaseStorage'. If this is a game-engine global, add a shim for it in extract/shims.py."
+    },
+    {
+      "name": "getRandom",
+      "owner": "v",
+      "module": "FirebaseStorage",
+      "offset": 16932,
+      "status": "failed",
+      "entries": 0,
+      "error": "KeyError: 'rng'"
+    },
+    {
+      "name": "getRegisterPlayerNameStatus",
+      "owner": "v",
+      "module": "FirebaseStorage",
+      "offset": 13751,
+      "status": "failed",
+      "entries": 0,
+      "error": "UnknownIdentifier: Unknown identifier 'window' in section 'FirebaseStorage'. If this is a game-engine global, add a shim for it in extract/shims.py."
+    },
+    {
+      "name": "getScene",
+      "owner": "c",
+      "module": "com.stencyl.behavior.Script",
+      "offset": 1485494,
+      "status": "failed",
+      "entries": 0,
+      "error": "KeyError: 'engine'"
+    },
+    {
+      "name": "getSceneHeight",
+      "owner": "c",
+      "module": "com.stencyl.behavior.Script",
+      "offset": 1485839,
+      "status": "failed",
+      "entries": 0,
+      "error": "UnsupportedConstruct: Unsupported JavaScript construct <call_expression> (section 'com.stencyl.behavior.Script', byte 1485874):"
+    },
+    {
+      "name": "getSceneWidth",
+      "owner": "c",
+      "module": "com.stencyl.behavior.Script",
+      "offset": 1485780,
+      "status": "failed",
+      "entries": 0,
+      "error": "UnsupportedConstruct: Unsupported JavaScript construct <call_expression> (section 'com.stencyl.behavior.Script', byte 1485814):"
+    },
+    {
+      "name": "getScreenHeight",
+      "owner": "c",
+      "module": "com.stencyl.behavior.Script",
+      "offset": 1507090,
+      "status": "failed",
+      "entries": 0,
+      "error": "UnknownIdentifier: Unknown identifier 'a' in section 'com.stencyl.behavior.Script'. If this is a game-engine global, add a shim for it in extract/shims.py."
+    },
+    {
+      "name": "getScreenWidth",
+      "owner": "c",
+      "module": "com.stencyl.behavior.Script",
+      "offset": 1507040,
+      "status": "failed",
+      "entries": 0,
+      "error": "UnknownIdentifier: Unknown identifier 'a' in section 'com.stencyl.behavior.Script'. If this is a game-engine global, add a shim for it in extract/shims.py."
+    },
+    {
+      "name": "getScreenX",
+      "owner": "c",
+      "module": "com.stencyl.behavior.Script",
+      "offset": 1488350,
+      "status": "failed",
+      "entries": 0,
+      "error": "UnknownIdentifier: Unknown identifier 'a' in section 'com.stencyl.behavior.Script'. If this is a game-engine global, add a shim for it in extract/shims.py."
+    },
+    {
+      "name": "getScreenXCenter",
+      "owner": "c",
+      "module": "com.stencyl.behavior.Script",
+      "offset": 1488450,
+      "status": "failed",
+      "entries": 0,
+      "error": "UnknownIdentifier: Unknown identifier 'a' in section 'com.stencyl.behavior.Script'. If this is a game-engine global, add a shim for it in extract/shims.py."
+    },
+    {
+      "name": "getScreenY",
+      "owner": "c",
+      "module": "com.stencyl.behavior.Script",
+      "offset": 1488400,
+      "status": "failed",
+      "entries": 0,
+      "error": "UnknownIdentifier: Unknown identifier 'a' in section 'com.stencyl.behavior.Script'. If this is a game-engine global, add a shim for it in extract/shims.py."
+    },
+    {
+      "name": "getScreenYCenter",
+      "owner": "c",
+      "module": "com.stencyl.behavior.Script",
+      "offset": 1488522,
+      "status": "failed",
+      "entries": 0,
+      "error": "UnknownIdentifier: Unknown identifier 'a' in section 'com.stencyl.behavior.Script'. If this is a game-engine global, add a shim for it in extract/shims.py."
+    },
+    {
+      "name": "getSignInStatus",
+      "owner": "v",
+      "module": "FirebaseStorage",
+      "offset": 11240,
+      "status": "failed",
+      "entries": 0,
+      "error": "UnknownIdentifier: Unknown identifier 'window' in section 'FirebaseStorage'. If this is a game-engine global, add a shim for it in extract/shims.py."
+    },
+    {
+      "name": "getStageHeight",
+      "owner": "c",
+      "module": "com.stencyl.behavior.Script",
+      "offset": 1507196,
+      "status": "failed",
+      "entries": 0,
+      "error": "UnknownIdentifier: Unknown identifier 'a' in section 'com.stencyl.behavior.Script'. If this is a game-engine global, add a shim for it in extract/shims.py."
+    },
+    {
+      "name": "getStageWidth",
+      "owner": "c",
+      "module": "com.stencyl.behavior.Script",
+      "offset": 1507142,
+      "status": "failed",
+      "entries": 0,
+      "error": "UnknownIdentifier: Unknown identifier 'a' in section 'com.stencyl.behavior.Script'. If this is a game-engine global, add a shim for it in extract/shims.py."
+    },
+    {
+      "name": "getStepSize",
+      "owner": "c",
+      "module": "com.stencyl.behavior.Script",
+      "offset": 1485449,
+      "status": "failed",
+      "entries": 0,
+      "error": "UnknownIdentifier: Unknown identifier 'a' in section 'com.stencyl.behavior.Script'. If this is a game-engine global, add a shim for it in extract/shims.py."
+    },
+    {
+      "name": "getStorage",
+      "owner": "v",
+      "module": "FirebaseStorage",
+      "offset": 22442,
+      "status": "failed",
+      "entries": 0,
+      "error": "UnknownIdentifier: Unknown identifier 'window' in section 'FirebaseStorage'. If this is a game-engine global, add a shim for it in extract/shims.py."
+    },
+    {
+      "name": "getSupportedExtensions",
+      "owner": "E",
+      "module": "lime.graphics.opengl.GL",
+      "offset": 2221928,
+      "status": "failed",
+      "entries": 0,
+      "error": "KeyError: 'context'"
+    },
+    {
+      "name": "getTileHeight",
+      "owner": "c",
+      "module": "com.stencyl.behavior.Script",
+      "offset": 1485957,
+      "status": "failed",
+      "entries": 0,
+      "error": "UnsupportedConstruct: Unsupported JavaScript construct <call_expression> (section 'com.stencyl.behavior.Script', byte 1485991):"
+    },
+    {
+      "name": "getTileWidth",
+      "owner": "c",
+      "module": "com.stencyl.behavior.Script",
+      "offset": 1485900,
+      "status": "failed",
+      "entries": 0,
+      "error": "UnsupportedConstruct: Unsupported JavaScript construct <call_expression> (section 'com.stencyl.behavior.Script', byte 1485933):"
+    },
+    {
+      "name": "getTime",
+      "owner": "v",
+      "module": "FirebaseStorage",
+      "offset": 13420,
+      "status": "failed",
+      "entries": 0,
+      "error": "UnknownIdentifier: Unknown identifier 'window' in section 'FirebaseStorage'. If this is a game-engine global, add a shim for it in extract/shims.py."
+    },
+    {
+      "name": "getTimer",
+      "owner": "xb",
+      "module": "lime.system.System",
+      "offset": 2288780,
+      "status": "failed",
+      "entries": 0,
+      "error": "UnknownIdentifier: Unknown identifier 'window' in section 'lime.system.System'. If this is a game-engine global, add a shim for it in extract/shims.py."
+    },
+    {
+      "name": "getTimer",
+      "owner": "fb",
+      "module": "openfl.Lib",
+      "offset": 2366370,
+      "status": "failed",
+      "entries": 0,
+      "error": "UnknownIdentifier: Unknown identifier 'xb' in section 'openfl.Lib'. If this is a game-engine global, add a shim for it in extract/shims.py."
+    },
+    {
+      "name": "getTopLayer",
+      "owner": "c",
+      "module": "com.stencyl.behavior.Script",
+      "offset": 1502988,
+      "status": "failed",
+      "entries": 0,
+      "error": "KeyError: 'engine'"
+    },
+    {
+      "name": "getTotalBoxesOpened",
+      "owner": "v",
+      "module": "FirebaseStorage",
+      "offset": 22612,
+      "status": "failed",
+      "entries": 0,
+      "error": "UnknownIdentifier: Unknown identifier 'window' in section 'FirebaseStorage'. If this is a game-engine global, add a shim for it in extract/shims.py."
+    },
+    {
+      "name": "getUserNameList",
+      "owner": "v",
+      "module": "FirebaseStorage",
+      "offset": 13490,
+      "status": "failed",
+      "entries": 0,
+      "error": "UnknownIdentifier: Unknown identifier 'window' in section 'FirebaseStorage'. If this is a game-engine global, add a shim for it in extract/shims.py."
+    },
+    {
+      "name": "get_MAX_VALUE",
+      "owner": "ia",
+      "module": "box2D.common.math.B2Math",
+      "offset": 1228875,
+      "status": "failed",
+      "entries": 0,
+      "error": "UnknownIdentifier: Unknown identifier 'Number' in section 'box2D.common.math.B2Math'. If this is a game-engine global, add a shim for it in extract/shims.py."
+    },
+    {
+      "name": "get_MIN_VALUE",
+      "owner": "ia",
+      "module": "box2D.common.math.B2Math",
+      "offset": 1228928,
+      "status": "failed",
+      "entries": 0,
+      "error": "UnknownIdentifier: Unknown identifier 'Number' in section 'box2D.common.math.B2Math'. If this is a game-engine global, add a shim for it in extract/shims.py."
+    },
+    {
+      "name": "get_X_AXIS",
+      "owner": "xd",
+      "module": "lime.math.Vector4",
+      "offset": 2251890,
+      "status": "failed",
+      "entries": 0,
+      "error": "UnsupportedConstruct: Unsupported JavaScript construct <new_expression> (section 'lime.math.Vector4', byte 2251922):"
+    },
+    {
+      "name": "get_X_AXIS",
+      "owner": "de",
+      "module": "openfl.geom.Vector3D",
+      "offset": 2961780,
+      "status": "failed",
+      "entries": 0,
+      "error": "UnsupportedConstruct: Unsupported JavaScript construct <new_expression> (section 'openfl.geom.Vector3D', byte 2961812):"
+    },
+    {
+      "name": "get_Y_AXIS",
+      "owner": "xd",
+      "module": "lime.math.Vector4",
+      "offset": 2251937,
+      "status": "failed",
+      "entries": 0,
+      "error": "UnsupportedConstruct: Unsupported JavaScript construct <new_expression> (section 'lime.math.Vector4', byte 2251969):"
+    },
+    {
+      "name": "get_Y_AXIS",
+      "owner": "de",
+      "module": "openfl.geom.Vector3D",
+      "offset": 2961827,
+      "status": "failed",
+      "entries": 0,
+      "error": "UnsupportedConstruct: Unsupported JavaScript construct <new_expression> (section 'openfl.geom.Vector3D', byte 2961859):"
+    },
+    {
+      "name": "get_Z_AXIS",
+      "owner": "xd",
+      "module": "lime.math.Vector4",
+      "offset": 2251984,
+      "status": "failed",
+      "entries": 0,
+      "error": "UnsupportedConstruct: Unsupported JavaScript construct <new_expression> (section 'lime.math.Vector4', byte 2252016):"
+    },
+    {
+      "name": "get_Z_AXIS",
+      "owner": "de",
+      "module": "openfl.geom.Vector3D",
+      "offset": 2961874,
+      "status": "failed",
+      "entries": 0,
+      "error": "UnsupportedConstruct: Unsupported JavaScript construct <new_expression> (section 'openfl.geom.Vector3D', byte 2961906):"
+    },
+    {
+      "name": "get_allowScreenTimeout",
+      "owner": "xb",
+      "module": "lime.system.System",
+      "offset": 2289502,
+      "status": "extracted",
+      "entries": 1,
+      "error": null
+    },
+    {
+      "name": "get_application",
+      "owner": "fb",
+      "module": "openfl.Lib",
+      "offset": 2368132,
+      "status": "failed",
+      "entries": 0,
+      "error": "UnknownIdentifier: Unknown identifier 'Bd' in section 'openfl.Lib'. If this is a game-engine global, add a shim for it in extract/shims.py."
+    },
+    {
+      "name": "get_applicationDirectory",
+      "owner": "xb",
+      "module": "lime.system.System",
+      "offset": 2289597,
+      "status": "failed",
+      "entries": 0,
+      "error": "KeyError: '__applicationDirectory'"
+    },
+    {
+      "name": "get_applicationStorageDirectory",
+      "owner": "xb",
+      "module": "lime.system.System",
+      "offset": 2289752,
+      "status": "failed",
+      "entries": 0,
+      "error": "KeyError: '__applicationStorageDirectory'"
+    },
+    {
+      "name": "get_cpuArchitecture",
+      "owner": "qd",
+      "module": "openfl.system.Capabilities",
+      "offset": 2987136,
+      "status": "extracted",
+      "entries": 1,
+      "error": null
+    },
+    {
+      "name": "get_current",
+      "owner": "fb",
+      "module": "openfl.Lib",
+      "offset": 2368185,
+      "status": "failed",
+      "entries": 0,
+      "error": "UnknownIdentifier: Unknown identifier 'Bd' in section 'openfl.Lib'. If this is a game-engine global, add a shim for it in extract/shims.py."
+    },
+    {
+      "name": "get_cursor",
+      "owner": "hf",
+      "module": "openfl.ui.Mouse",
+      "offset": 3076087,
+      "status": "empty",
+      "entries": 0,
+      "error": null
+    },
+    {
+      "name": "get_defaultEndian",
+      "owner": "hd",
+      "module": "openfl.utils.ByteArrayData",
+      "offset": 3108474,
+      "status": "failed",
+      "entries": 0,
+      "error": "UnknownIdentifier: Unknown identifier 'xb' in section 'openfl.utils.ByteArrayData'. If this is a game-engine global, add a shim for it in extract/shims.py."
+    },
+    {
+      "name": "get_desktopDirectory",
+      "owner": "xb",
+      "module": "lime.system.System",
+      "offset": 2290047,
+      "status": "failed",
+      "entries": 0,
+      "error": "KeyError: '__desktopDirectory'"
+    },
+    {
+      "name": "get_deviceModel",
+      "owner": "xb",
+      "module": "lime.system.System",
+      "offset": 2289935,
+      "status": "failed",
+      "entries": 0,
+      "error": "KeyError: '__deviceModel'"
+    },
+    {
+      "name": "get_deviceVendor",
+      "owner": "xb",
+      "module": "lime.system.System",
+      "offset": 2289990,
+      "status": "failed",
+      "entries": 0,
+      "error": "KeyError: '__deviceVendor'"
+    },
+    {
+      "name": "get_documentsDirectory",
+      "owner": "xb",
+      "module": "lime.system.System",
+      "offset": 2290186,
+      "status": "failed",
+      "entries": 0,
+      "error": "KeyError: '__documentsDirectory'"
+    },
+    {
+      "name": "get_endianness",
+      "owner": "xb",
+      "module": "lime.system.System",
+      "offset": 2290333,
+      "status": "failed",
+      "entries": 0,
+      "error": "UnsupportedConstruct: Unsupported JavaScript construct <if_statement> (section 'lime.system.System', byte 2290362):"
+    },
+    {
+      "name": "get_fontsDirectory",
+      "owner": "xb",
+      "module": "lime.system.System",
+      "offset": 2290926,
+      "status": "failed",
+      "entries": 0,
+      "error": "KeyError: '__fontsDirectory'"
+    },
+    {
+      "name": "get_internalEncoding",
+      "owner": "Vf",
+      "module": "lime._internal.unifill.InternalEncoding",
+      "offset": 2138971,
+      "status": "extracted",
+      "entries": 1,
+      "error": null
+    },
+    {
+      "name": "get_isSupported",
+      "owner": "fe",
+      "module": "com.stencyl.graphics.shaders.PostProcess",
+      "offset": 1600739,
+      "status": "extracted",
+      "entries": 1,
+      "error": null
+    },
+    {
+      "name": "get_language",
+      "owner": "qd",
+      "module": "openfl.system.Capabilities",
+      "offset": 2987183,
+      "status": "failed",
+      "entries": 0,
+      "error": "UnknownIdentifier: Unknown identifier 'Lf' in section 'openfl.system.Capabilities'. If this is a game-engine global, add a shim for it in extract/shims.py."
+    },
+    {
+      "name": "get_level",
+      "owner": "sd",
+      "module": "lime.utils.Log",
+      "offset": 2341090,
+      "status": "failed",
+      "entries": 0,
+      "error": "UnknownIdentifier: Unknown identifier 'la' in section 'lime.utils.Log'. If this is a game-engine global, add a shim for it in extract/shims.py."
+    },
+    {
+      "name": "get_manufacturer",
+      "owner": "qd",
+      "module": "openfl.system.Capabilities",
+      "offset": 2987629,
+      "status": "failed",
+      "entries": 0,
+      "error": "UnknownIdentifier: Unknown identifier 'xb' in section 'openfl.system.Capabilities'. If this is a game-engine global, add a shim for it in extract/shims.py."
+    },
+    {
+      "name": "get_multitouchSupported",
+      "owner": "gc",
+      "module": "com.stencyl.gestures.RoxGestureAgent",
+      "offset": 1532182,
+      "status": "failed",
+      "entries": 0,
+      "error": "UnknownIdentifier: Unknown identifier 'Hf' in section 'com.stencyl.gestures.RoxGestureAgent'. If this is a game-engine global, add a shim for it in extract/shims.py."
+    },
+    {
+      "name": "get_numDisplays",
+      "owner": "xb",
+      "module": "lime.system.System",
+      "offset": 2291057,
+      "status": "extracted",
+      "entries": 1,
+      "error": null
+    },
+    {
+      "name": "get_os",
+      "owner": "qd",
+      "module": "openfl.system.Capabilities",
+      "offset": 2987723,
+      "status": "failed",
+      "entries": 0,
+      "error": "UnknownIdentifier: Unknown identifier 'xb' in section 'openfl.system.Capabilities'. If this is a game-engine global, add a shim for it in extract/shims.py."
+    },
+    {
+      "name": "get_pan",
+      "owner": "F",
+      "module": "com.stencyl.utils.Utils",
+      "offset": 1955485,
+      "status": "failed",
+      "entries": 0,
+      "error": "KeyError: '_pan'"
+    },
+    {
+      "name": "get_pixelAspectRatio",
+      "owner": "qd",
+      "module": "openfl.system.Capabilities",
+      "offset": 2987794,
+      "status": "extracted",
+      "entries": 1,
+      "error": null
+    },
+    {
+      "name": "get_platformLabel",
+      "owner": "xb",
+      "module": "lime.system.System",
+      "offset": 2291097,
+      "status": "failed",
+      "entries": 0,
+      "error": "UnsupportedConstruct: Unsupported JavaScript construct <if_statement> (section 'lime.system.System', byte 2291129):"
+    },
+    {
+      "name": "get_platformName",
+      "owner": "xb",
+      "module": "lime.system.System",
+      "offset": 2291316,
+      "status": "extracted",
+      "entries": 1,
+      "error": null
+    },
+    {
+      "name": "get_platformVersion",
+      "owner": "xb",
+      "module": "lime.system.System",
+      "offset": 2291426,
+      "status": "failed",
+      "entries": 0,
+      "error": "KeyError: '__platformVersion'"
+    },
+    {
+      "name": "get_screenDPI",
+      "owner": "qd",
+      "module": "openfl.system.Capabilities",
+      "offset": 2987839,
+      "status": "failed",
+      "entries": 0,
+      "error": "UnknownIdentifier: Unknown identifier 'Bd' in section 'openfl.system.Capabilities'. If this is a game-engine global, add a shim for it in extract/shims.py."
+    },
+    {
+      "name": "get_screenResolutionX",
+      "owner": "qd",
+      "module": "openfl.system.Capabilities",
+      "offset": 2987962,
+      "status": "failed",
+      "entries": 0,
+      "error": "UnknownIdentifier: Unknown identifier 'Bd' in section 'openfl.system.Capabilities'. If this is a game-engine global, add a shim for it in extract/shims.py."
+    },
+    {
+      "name": "get_screenResolutionY",
+      "owner": "qd",
+      "module": "openfl.system.Capabilities",
+      "offset": 2988181,
+      "status": "failed",
+      "entries": 0,
+      "error": "UnknownIdentifier: Unknown identifier 'Bd' in section 'openfl.system.Capabilities'. If this is a game-engine global, add a shim for it in extract/shims.py."
+    },
+    {
+      "name": "get_soundTransform",
+      "owner": "he",
+      "module": "openfl.media.SoundMixer",
+      "offset": 2968825,
+      "status": "failed",
+      "entries": 0,
+      "error": "KeyError: '__soundTransform'"
+    },
+    {
+      "name": "get_supported",
+      "owner": "Ph",
+      "module": "js.Browser",
+      "offset": 2042844,
+      "status": "failed",
+      "entries": 0,
+      "error": "UnknownIdentifier: Unknown identifier 'window' in section 'js.Browser'. If this is a game-engine global, add a shim for it in extract/shims.py."
+    },
+    {
+      "name": "get_supportsTouchEvents",
+      "owner": "Hf",
+      "module": "openfl.ui.Multitouch",
+      "offset": 3077720,
+      "status": "failed",
+      "entries": 0,
+      "error": "UnknownIdentifier: Unknown identifier 'document' in section 'openfl.ui.Multitouch'. If this is a game-engine global, add a shim for it in extract/shims.py."
+    },
+    {
+      "name": "get_text",
+      "owner": "df",
+      "module": "lime.system.Clipboard",
+      "offset": 2281884,
+      "status": "failed",
+      "entries": 0,
+      "error": "UnsupportedConstruct: Unsupported JavaScript construct <call_expression> (section 'lime.system.Clipboard', byte 2281914):"
+    },
+    {
+      "name": "get_totalMemory",
+      "owner": "bh",
+      "module": "openfl.system.System",
+      "offset": 2989574,
+      "status": "failed",
+      "entries": 0,
+      "error": "UnknownIdentifier: Unknown identifier 'window' in section 'openfl.system.System'. If this is a game-engine global, add a shim for it in extract/shims.py."
+    },
+    {
+      "name": "get_userDirectory",
+      "owner": "xb",
+      "module": "lime.system.System",
+      "offset": 2291489,
+      "status": "failed",
+      "entries": 0,
+      "error": "KeyError: '__userDirectory'"
+    },
+    {
+      "name": "get_version",
+      "owner": "Vk",
+      "module": "lime.graphics.cairo.Cairo",
+      "offset": 2208883,
+      "status": "extracted",
+      "entries": 1,
+      "error": null
+    },
+    {
+      "name": "get_version",
+      "owner": "qd",
+      "module": "openfl.system.Capabilities",
+      "offset": 2988402,
+      "status": "failed",
+      "entries": 0,
+      "error": "UnknownIdentifier: Unknown identifier 'B' in section 'openfl.system.Capabilities'. If this is a game-engine global, add a shim for it in extract/shims.py."
+    },
+    {
+      "name": "get_versionString",
+      "owner": "Vk",
+      "module": "lime.graphics.cairo.Cairo",
+      "offset": 2208919,
+      "status": "empty",
+      "entries": 0,
+      "error": null
+    },
+    {
+      "name": "get_vertices",
+      "owner": "fe",
+      "module": "com.stencyl.graphics.shaders.PostProcess",
+      "offset": 1600779,
+      "status": "extracted",
+      "entries": 24,
+      "error": null
+    },
+    {
+      "name": "get_vmVersion",
+      "owner": "bh",
+      "module": "openfl.system.System",
+      "offset": 2989701,
+      "status": "extracted",
+      "entries": 1,
+      "error": null
+    },
+    {
+      "name": "get_volume",
+      "owner": "F",
+      "module": "com.stencyl.utils.Utils",
+      "offset": 1955335,
+      "status": "failed",
+      "entries": 0,
+      "error": "KeyError: '_volume'"
+    },
+    {
+      "name": "hide",
+      "owner": "hf",
+      "module": "openfl.ui.Mouse",
+      "offset": 3075882,
+      "status": "failed",
+      "entries": 0,
+      "error": "UnsupportedConstruct: Unsupported JavaScript construct <for_statement> (section 'openfl.ui.Mouse', byte 3075916):"
+    },
+    {
+      "name": "hideCursor",
+      "owner": "c",
+      "module": "com.stencyl.behavior.Script",
+      "offset": 1489616,
+      "status": "failed",
+      "entries": 0,
+      "error": "UnknownIdentifier: Unknown identifier 'hf' in section 'com.stencyl.behavior.Script'. If this is a game-engine global, add a shim for it in extract/shims.py."
+    },
+    {
+      "name": "hideKeyboard",
+      "owner": "c",
+      "module": "com.stencyl.behavior.Script",
+      "offset": 1510000,
+      "status": "empty",
+      "entries": 0,
+      "error": null
+    },
+    {
+      "name": "init",
+      "owner": "v",
+      "module": "FirebaseStorage",
+      "offset": 11122,
+      "status": "failed",
+      "entries": 0,
+      "error": "UnknownIdentifier: Unknown identifier 'window' in section 'FirebaseStorage'. If this is a game-engine global, add a shim for it in extract/shims.py."
+    },
+    {
+      "name": "init",
+      "owner": "gc",
+      "module": "com.stencyl.gestures.RoxGestureAgent",
+      "offset": 1531773,
+      "status": "failed",
+      "entries": 0,
+      "error": "UnsupportedConstruct: Unsupported JavaScript construct <if_statement> (section 'com.stencyl.gestures.RoxGestureAgent', byte 1531792):"
+    },
+    {
+      "name": "init",
+      "owner": "pf",
+      "module": "lime.system.JNI",
+      "offset": 2283936,
+      "status": "empty",
+      "entries": 0,
+      "error": null
+    },
+    {
+      "name": "init",
+      "owner": "sa",
+      "module": "openfl.utils.AGALMiniAssembler",
+      "offset": 3078034,
+      "status": "failed",
+      "entries": 0,
+      "error": "UnsupportedConstruct: Unsupported JavaScript construct <new_expression> (section 'openfl.utils.AGALMiniAssembler', byte 3078088):"
+    },
+    {
+      "name": "init",
+      "owner": "Ib",
+      "module": "polygonal.ds.Printf",
+      "offset": 3182314,
+      "status": "failed",
+      "entries": 0,
+      "error": "UnsupportedConstruct: Unsupported JavaScript construct <call_expression> (section 'polygonal.ds.Printf', byte 3182339):"
+    },
+    {
+      "name": "initCodes",
+      "owner": "Bf",
+      "module": "haxe.Unserializer",
+      "offset": 1991996,
+      "status": "failed",
+      "entries": 0,
+      "error": "UnsupportedConstruct: Unsupported JavaScript construct <for_statement> (section 'haxe.Unserializer', byte 1992020):"
+    },
+    {
+      "name": "initSymbol",
+      "owner": "$jscomp",
+      "module": null,
+      "offset": 851,
+      "status": "failed",
+      "entries": 0,
+      "error": "UnsupportedConstruct: Unsupported JavaScript construct <function_expression> (section 'initSymbol', byte 900):"
+    },
+    {
+      "name": "initSymbol",
+      "owner": "$jscomp",
+      "module": null,
+      "offset": 881,
+      "status": "empty",
+      "entries": 0,
+      "error": null
+    },
+    {
+      "name": "initSymbolAsyncIterator",
+      "owner": "$jscomp",
+      "module": null,
+      "offset": 1814,
+      "status": "failed",
+      "entries": 0,
+      "error": "UnsupportedConstruct: Unsupported JavaScript construct <call_expression> (section 'initSymbolAsyncIterator', byte 1857):"
+    },
+    {
+      "name": "initSymbolAsyncIterator",
+      "owner": "$jscomp",
+      "module": null,
+      "offset": 2009,
+      "status": "empty",
+      "entries": 0,
+      "error": null
+    },
+    {
+      "name": "initSymbolIterator",
+      "owner": "$jscomp",
+      "module": null,
+      "offset": 1403,
+      "status": "failed",
+      "entries": 0,
+      "error": "UnsupportedConstruct: Unsupported JavaScript construct <call_expression> (section 'initSymbolIterator', byte 1441):"
+    },
+    {
+      "name": "initSymbolIterator",
+      "owner": "$jscomp",
+      "module": null,
+      "offset": 1773,
+      "status": "empty",
+      "entries": 0,
+      "error": null
+    },
+    {
+      "name": "initTypeMap",
+      "owner": "gc",
+      "module": "com.stencyl.gestures.RoxGestureAgent",
+      "offset": 1532279,
+      "status": "failed",
+      "entries": 0,
+      "error": "UnsupportedConstruct: Unsupported JavaScript construct <for_statement> (section 'com.stencyl.gestures.RoxGestureAgent', byte 1532305):"
+    },
+    {
+      "name": "initialize",
+      "owner": "Sd",
+      "module": "com.stencyl.graphics.GLUtil",
+      "offset": 1574382,
+      "status": "failed",
+      "entries": 0,
+      "error": "KeyError: 'gl'"
+    },
+    {
+      "name": "initializeType",
+      "owner": "bc",
+      "module": "com.stencyl.io.mbs.MbsResource",
+      "offset": 1636139,
+      "status": "failed",
+      "entries": 0,
+      "error": "KeyError: 'MBS_RESOURCE'"
+    },
+    {
+      "name": "initializeType",
+      "owner": "cc",
+      "module": "com.stencyl.io.mbs.MbsBackground",
+      "offset": 1637585,
+      "status": "failed",
+      "entries": 0,
+      "error": "KeyError: 'MBS_BACKGROUND'"
+    },
+    {
+      "name": "initializeType",
+      "owner": "le",
+      "module": "com.stencyl.io.mbs.MbsBlank",
+      "offset": 1640970,
+      "status": "failed",
+      "entries": 0,
+      "error": "KeyError: 'MBS_BLANK'"
+    },
+    {
+      "name": "initializeType",
+      "owner": "vc",
+      "module": "com.stencyl.io.mbs.MbsCustomBlock",
+      "offset": 1641956,
+      "status": "failed",
+      "entries": 0,
+      "error": "KeyError: 'MBS_CUSTOM_BLOCK'"
+    },
+    {
+      "name": "initializeType",
+      "owner": "$c",
+      "module": "com.stencyl.io.mbs.MbsFont",
+      "offset": 1644755,
+      "status": "failed",
+      "entries": 0,
+      "error": "KeyError: 'MBS_FONT'"
+    },
+    {
+      "name": "initializeType",
+      "owner": "md",
+      "module": "com.stencyl.io.mbs.MbsMusic",
+      "offset": 1646709,
+      "status": "failed",
+      "entries": 0,
+      "error": "KeyError: 'MBS_MUSIC'"
+    },
+    {
+      "name": "initializeType",
+      "owner": "pd",
+      "module": "mbs.core.header.MbsHeader",
+      "offset": 1648757,
+      "status": "failed",
+      "entries": 0,
+      "error": "KeyError: 'MBS_HEADER'"
+    },
+    {
+      "name": "initializeType",
+      "owner": "Id",
+      "module": "mbs.core.header.MbsTypeInfo",
+      "offset": 1651226,
+      "status": "failed",
+      "entries": 0,
+      "error": "KeyError: 'MBS_TYPE_INFO'"
+    },
+    {
+      "name": "initializeType",
+      "owner": "Td",
+      "module": "mbs.core.header.MbsFieldInfo",
+      "offset": 1652666,
+      "status": "failed",
+      "entries": 0,
+      "error": "KeyError: 'MBS_FIELD_INFO'"
+    },
+    {
+      "name": "initializeType",
+      "owner": "wb",
+      "module": "com.stencyl.io.mbs.actortype.MbsActorType",
+      "offset": 1657270,
+      "status": "failed",
+      "entries": 0,
+      "error": "KeyError: 'MBS_ACTOR_TYPE'"
+    },
+    {
+      "name": "initializeType",
+      "owner": "Ec",
+      "module": "com.stencyl.io.mbs.actortype.MbsAnimShape",
+      "offset": 1662347,
+      "status": "failed",
+      "entries": 0,
+      "error": "KeyError: 'MBS_ANIM_SHAPE'"
+    },
+    {
+      "name": "initializeType",
+      "owner": "Mb",
+      "module": "com.stencyl.io.mbs.actortype.MbsAnimation",
+      "offset": 1664777,
+      "status": "failed",
+      "entries": 0,
+      "error": "KeyError: 'MBS_ANIMATION'"
+    },
+    {
+      "name": "initializeType",
+      "owner": "ld",
+      "module": "com.stencyl.io.mbs.actortype.MbsSprite",
+      "offset": 1668664,
+      "status": "failed",
+      "entries": 0,
+      "error": "KeyError: 'MBS_SPRITE'"
+    },
+    {
+      "name": "initializeType",
+      "owner": "Fd",
+      "module": "com.stencyl.io.mbs.game.MbsAtlas",
+      "offset": 1670617,
+      "status": "failed",
+      "entries": 0,
+      "error": "KeyError: 'MBS_ATLAS'"
+    },
+    {
+      "name": "initializeType",
+      "owner": "ne",
+      "module": "com.stencyl.io.mbs.game.MbsCollisionGroup",
+      "offset": 1672133,
+      "status": "failed",
+      "entries": 0,
+      "error": "KeyError: 'MBS_COLLISION_GROUP'"
+    },
+    {
+      "name": "initializeType",
+      "owner": "oe",
+      "module": "com.stencyl.io.mbs.game.MbsCollisionPair",
+      "offset": 1673168,
+      "status": "failed",
+      "entries": 0,
+      "error": "KeyError: 'MBS_COLLISION_PAIR'"
+    },
+    {
+      "name": "initializeType",
+      "owner": "me",
+      "module": "com.stencyl.io.mbs.game.MbsCollisionShape",
+      "offset": 1674269,
+      "status": "failed",
+      "entries": 0,
+      "error": "KeyError: 'MBS_COLLISION_SHAPE'"
+    },
+    {
+      "name": "initializeType",
+      "owner": "id",
+      "module": "com.stencyl.io.mbs.game.MbsGame",
+      "offset": 1675753,
+      "status": "failed",
+      "entries": 0,
+      "error": "KeyError: 'MBS_GAME'"
+    },
+    {
+      "name": "initializeType",
+      "owner": "dd",
+      "module": "com.stencyl.io.mbs.game.autotile.MbsAutotileFormat",
+      "offset": 1678605,
+      "status": "failed",
+      "entries": 0,
+      "error": "KeyError: 'MBS_AUTOTILE_FORMAT'"
+    },
+    {
+      "name": "initializeType",
+      "owner": "Wd",
+      "module": "com.stencyl.io.mbs.game.autotile.MbsCorners",
+      "offset": 1680868,
+      "status": "failed",
+      "entries": 0,
+      "error": "KeyError: 'MBS_CORNERS'"
+    },
+    {
+      "name": "initializeType",
+      "owner": "Sb",
+      "module": "com.stencyl.io.mbs.scene.MbsActorInstance",
+      "offset": 1682247,
+      "status": "failed",
+      "entries": 0,
+      "error": "KeyError: 'MBS_ACTOR_INSTANCE'"
+    },
+    {
+      "name": "initializeType",
+      "owner": "Sa",
+      "module": "com.stencyl.io.mbs.scene.MbsScene",
+      "offset": 1686135,
+      "status": "failed",
+      "entries": 0,
+      "error": "KeyError: 'MBS_SCENE'"
+    },
+    {
+      "name": "initializeType",
+      "owner": "be",
+      "module": "com.stencyl.io.mbs.scene.MbsSceneHeader",
+      "offset": 1694425,
+      "status": "failed",
+      "entries": 0,
+      "error": "KeyError: 'MBS_SCENE_HEADER'"
+    },
+    {
+      "name": "initializeType",
+      "owner": "Fc",
+      "module": "com.stencyl.io.mbs.scene.MbsTile",
+      "offset": 1695723,
+      "status": "failed",
+      "entries": 0,
+      "error": "KeyError: 'MBS_TILE'"
+    },
+    {
+      "name": "initializeType",
+      "owner": "ad",
+      "module": "com.stencyl.io.mbs.scene.MbsTileset",
+      "offset": 1698355,
+      "status": "failed",
+      "entries": 0,
+      "error": "KeyError: 'MBS_TILESET'"
+    },
+    {
+      "name": "initializeType",
+      "owner": "Ze",
+      "module": "com.stencyl.io.mbs.scene.layers.MbsColorBackground",
+      "offset": 1700463,
+      "status": "failed",
+      "entries": 0,
+      "error": "KeyError: 'MBS_COLOR_BACKGROUND'"
+    },
+    {
+      "name": "initializeType",
+      "owner": "pe",
+      "module": "com.stencyl.io.mbs.scene.layers.MbsGradientBackground",
+      "offset": 1701334,
+      "status": "failed",
+      "entries": 0,
+      "error": "KeyError: 'MBS_GRADIENT_BACKGROUND'"
+    },
+    {
+      "name": "initializeType",
+      "owner": "dc",
+      "module": "com.stencyl.io.mbs.scene.layers.MbsLayer",
+      "offset": 1702437,
+      "status": "failed",
+      "entries": 0,
+      "error": "KeyError: 'MBS_LAYER'"
+    },
+    {
+      "name": "initializeType",
+      "owner": "qe",
+      "module": "com.stencyl.io.mbs.scene.layers.MbsImageBackground",
+      "offset": 1704992,
+      "status": "failed",
+      "entries": 0,
+      "error": "KeyError: 'MBS_IMAGE_BACKGROUND'"
+    },
+    {
+      "name": "initializeType",
+      "owner": "$e",
+      "module": "com.stencyl.io.mbs.scene.layers.MbsInteractiveLayer",
+      "offset": 1706215,
+      "status": "failed",
+      "entries": 0,
+      "error": "KeyError: 'MBS_INTERACTIVE_LAYER'"
+    },
+    {
+      "name": "initializeType",
+      "owner": "Kc",
+      "module": "com.stencyl.io.mbs.scene.physics.MbsJoint",
+      "offset": 1707138,
+      "status": "failed",
+      "entries": 0,
+      "error": "KeyError: 'MBS_JOINT'"
+    },
+    {
+      "name": "initializeType",
+      "owner": "bd",
+      "module": "com.stencyl.io.mbs.scene.physics.MbsHingeJoint",
+      "offset": 1708728,
+      "status": "failed",
+      "entries": 0,
+      "error": "KeyError: 'MBS_HINGE_JOINT'"
+    },
+    {
+      "name": "initializeType",
+      "owner": "Qc",
+      "module": "com.stencyl.io.mbs.scene.physics.MbsRegion",
+      "offset": 1710666,
+      "status": "failed",
+      "entries": 0,
+      "error": "KeyError: 'MBS_REGION'"
+    },
+    {
+      "name": "initializeType",
+      "owner": "Gc",
+      "module": "com.stencyl.io.mbs.scene.physics.MbsSlidingJoint",
+      "offset": 1712419,
+      "status": "failed",
+      "entries": 0,
+      "error": "KeyError: 'MBS_SLIDING_JOINT'"
+    },
+    {
+      "name": "initializeType",
+      "owner": "re",
+      "module": "com.stencyl.io.mbs.scene.physics.MbsStickJoint",
+      "offset": 1714771,
+      "status": "failed",
+      "entries": 0,
+      "error": "KeyError: 'MBS_STICK_JOINT'"
+    },
+    {
+      "name": "initializeType",
+      "owner": "Qe",
+      "module": "com.stencyl.io.mbs.scene.physics.MbsTerrainRegion",
+      "offset": 1715901,
+      "status": "failed",
+      "entries": 0,
+      "error": "KeyError: 'MBS_TERRAIN_REGION'"
+    },
+    {
+      "name": "initializeType",
+      "owner": "Ie",
+      "module": "com.stencyl.io.mbs.shape.MbsShape",
+      "offset": 1716791,
+      "status": "failed",
+      "entries": 0,
+      "error": "KeyError: 'MBS_SHAPE'"
+    },
+    {
+      "name": "initializeType",
+      "owner": "xe",
+      "module": "com.stencyl.io.mbs.shape.MbsCircle",
+      "offset": 1717347,
+      "status": "failed",
+      "entries": 0,
+      "error": "KeyError: 'MBS_CIRCLE'"
+    },
+    {
+      "name": "initializeType",
+      "owner": "jd",
+      "module": "com.stencyl.io.mbs.shape.MbsPoint",
+      "offset": 1718338,
+      "status": "failed",
+      "entries": 0,
+      "error": "KeyError: 'MBS_POINT'"
+    },
+    {
+      "name": "initializeType",
+      "owner": "Nd",
+      "module": "com.stencyl.io.mbs.shape.MbsPolygon",
+      "offset": 1719283,
+      "status": "failed",
+      "entries": 0,
+      "error": "KeyError: 'MBS_POLYGON'"
+    },
+    {
+      "name": "initializeType",
+      "owner": "ge",
+      "module": "com.stencyl.io.mbs.shape.MbsPolyRegion",
+      "offset": 1720235,
+      "status": "failed",
+      "entries": 0,
+      "error": "KeyError: 'MBS_POLY_REGION'"
+    },
+    {
+      "name": "initializeType",
+      "owner": "af",
+      "module": "com.stencyl.io.mbs.shape.MbsWireframe",
+      "offset": 1721338,
+      "status": "failed",
+      "entries": 0,
+      "error": "KeyError: 'MBS_WIREFRAME'"
+    },
+    {
+      "name": "initializeType",
+      "owner": "Vd",
+      "module": "com.stencyl.io.mbs.snippet.MbsAttribute",
+      "offset": 1722159,
+      "status": "failed",
+      "entries": 0,
+      "error": "KeyError: 'MBS_ATTRIBUTE'"
+    },
+    {
+      "name": "initializeType",
+      "owner": "rc",
+      "module": "com.stencyl.io.mbs.snippet.MbsAttributeDef",
+      "offset": 1723360,
+      "status": "failed",
+      "entries": 0,
+      "error": "KeyError: 'MBS_ATTRIBUTE_DEF'"
+    },
+    {
+      "name": "initializeType",
+      "owner": "Ud",
+      "module": "com.stencyl.io.mbs.snippet.MbsBlock",
+      "offset": 1726006,
+      "status": "failed",
+      "entries": 0,
+      "error": "KeyError: 'MBS_BLOCK'"
+    },
+    {
+      "name": "initializeType",
+      "owner": "cd",
+      "module": "com.stencyl.io.mbs.snippet.MbsEvent",
+      "offset": 1727147,
+      "status": "failed",
+      "entries": 0,
+      "error": "KeyError: 'MBS_EVENT'"
+    },
+    {
+      "name": "initializeType",
+      "owner": "se",
+      "module": "com.stencyl.io.mbs.snippet.MbsMapElement",
+      "offset": 1728973,
+      "status": "failed",
+      "entries": 0,
+      "error": "KeyError: 'MBS_MAP_ELEMENT'"
+    },
+    {
+      "name": "initializeType",
+      "owner": "vd",
+      "module": "com.stencyl.io.mbs.snippet.MbsSnippet",
+      "offset": 1730039,
+      "status": "failed",
+      "entries": 0,
+      "error": "KeyError: 'MBS_SNIPPET'"
+    },
+    {
+      "name": "initializeType",
+      "owner": "Pb",
+      "module": "com.stencyl.io.mbs.snippet.MbsSnippetDef",
+      "offset": 1731542,
+      "status": "failed",
+      "entries": 0,
+      "error": "KeyError: 'MBS_SNIPPET_DEF'"
+    },
+    {
+      "name": "isAccessible",
+      "owner": "eb",
+      "module": "openfl.ui.Keyboard",
+      "offset": 3071341,
+      "status": "extracted",
+      "entries": 1,
+      "error": null
+    },
+    {
+      "name": "isContextLost",
+      "owner": "E",
+      "module": "lime.graphics.opengl.GL",
+      "offset": 2222977,
+      "status": "failed",
+      "entries": 0,
+      "error": "KeyError: 'context'"
+    },
+    {
+      "name": "isCtrlDown",
+      "owner": "c",
+      "module": "com.stencyl.behavior.Script",
+      "offset": 1488642,
+      "status": "failed",
+      "entries": 0,
+      "error": "UnknownIdentifier: Unknown identifier 'ha' in section 'com.stencyl.behavior.Script'. If this is a game-engine global, add a shim for it in extract/shims.py."
+    },
+    {
+      "name": "isElectron",
+      "owner": "v",
+      "module": "FirebaseStorage",
+      "offset": 20069,
+      "status": "failed",
+      "entries": 0,
+      "error": "UnknownIdentifier: Unknown identifier 'window' in section 'FirebaseStorage'. If this is a game-engine global, add a shim for it in extract/shims.py."
+    },
+    {
+      "name": "isMouseDown",
+      "owner": "c",
+      "module": "com.stencyl.behavior.Script",
+      "offset": 1489025,
+      "status": "failed",
+      "entries": 0,
+      "error": "UnknownIdentifier: Unknown identifier 'ha' in section 'com.stencyl.behavior.Script'. If this is a game-engine global, add a shim for it in extract/shims.py."
+    },
+    {
+      "name": "isMousePressed",
+      "owner": "c",
+      "module": "com.stencyl.behavior.Script",
+      "offset": 1489071,
+      "status": "failed",
+      "entries": 0,
+      "error": "UnknownIdentifier: Unknown identifier 'ha' in section 'com.stencyl.behavior.Script'. If this is a game-engine global, add a shim for it in extract/shims.py."
+    },
+    {
+      "name": "isMouseReleased",
+      "owner": "c",
+      "module": "com.stencyl.behavior.Script",
+      "offset": 1489123,
+      "status": "failed",
+      "entries": 0,
+      "error": "UnknownIdentifier: Unknown identifier 'ha' in section 'com.stencyl.behavior.Script'. If this is a game-engine global, add a shim for it in extract/shims.py."
+    },
+    {
+      "name": "isShiftDown",
+      "owner": "c",
+      "module": "com.stencyl.behavior.Script",
+      "offset": 1488715,
+      "status": "failed",
+      "entries": 0,
+      "error": "UnknownIdentifier: Unknown identifier 'ha' in section 'com.stencyl.behavior.Script'. If this is a game-engine global, add a shim for it in extract/shims.py."
+    },
+    {
+      "name": "isSteamDeck",
+      "owner": "v",
+      "module": "FirebaseStorage",
+      "offset": 23829,
+      "status": "failed",
+      "entries": 0,
+      "error": "UnknownIdentifier: Unknown identifier 'window' in section 'FirebaseStorage'. If this is a game-engine global, add a shim for it in extract/shims.py."
+    },
+    {
+      "name": "isTransitioning",
+      "owner": "c",
+      "module": "com.stencyl.behavior.Script",
+      "offset": 1507361,
+      "status": "failed",
+      "entries": 0,
+      "error": "KeyError: 'engine'"
+    },
+    {
+      "name": "jsGetDelta",
+      "owner": "v",
+      "module": "FirebaseStorage",
+      "offset": 25458,
+      "status": "failed",
+      "entries": 0,
+      "error": "UnsupportedConstruct: Unsupported JavaScript construct <for_statement> (section 'FirebaseStorage', byte 25482):"
+    },
+    {
+      "name": "leaveCurrentParty",
+      "owner": "v",
+      "module": "FirebaseStorage",
+      "offset": 20694,
+      "status": "failed",
+      "entries": 0,
+      "error": "UnknownIdentifier: Unknown identifier 'window' in section 'FirebaseStorage'. If this is a game-engine global, add a shim for it in extract/shims.py."
+    },
+    {
+      "name": "leaveGuild",
+      "owner": "v",
+      "module": "FirebaseStorage",
+      "offset": 18375,
+      "status": "failed",
+      "entries": 0,
+      "error": "UnknownIdentifier: Unknown identifier 'window' in section 'FirebaseStorage'. If this is a game-engine global, add a shim for it in extract/shims.py."
+    },
+    {
+      "name": "library_onChange",
+      "owner": "Wa",
+      "module": "lime.utils.Assets",
+      "offset": 2334971,
+      "status": "failed",
+      "entries": 0,
+      "error": "UnsupportedConstruct: Unsupported JavaScript construct <call_expression> (section 'lime.utils.Assets', byte 2335002):"
+    },
+    {
+      "name": "load",
+      "owner": "wa",
+      "module": "com.stencyl.Config",
+      "offset": 1392465,
+      "status": "failed",
+      "entries": 0,
+      "error": "UnknownIdentifier: Unknown identifier 'F' in section 'com.stencyl.Config'. If this is a game-engine global, add a shim for it in extract/shims.py."
+    },
+    {
+      "name": "loadInputConfig",
+      "owner": "ha",
+      "module": "com.stencyl.Input",
+      "offset": 1465454,
+      "status": "failed",
+      "entries": 0,
+      "error": "UnsupportedConstruct: Unsupported JavaScript construct <for_statement> (section 'com.stencyl.Input', byte 1465484):"
+    },
+    {
+      "name": "loadStatus",
+      "owner": "v",
+      "module": "FirebaseStorage",
+      "offset": 14382,
+      "status": "failed",
+      "entries": 0,
+      "error": "UnknownIdentifier: Unknown identifier 'window' in section 'FirebaseStorage'. If this is a game-engine global, add a shim for it in extract/shims.py."
+    },
+    {
+      "name": "loadVarStatus",
+      "owner": "v",
+      "module": "FirebaseStorage",
+      "offset": 16299,
+      "status": "failed",
+      "entries": 0,
+      "error": "UnknownIdentifier: Unknown identifier 'window' in section 'FirebaseStorage'. If this is a game-engine global, add a shim for it in extract/shims.py."
+    },
+    {
+      "name": "log",
+      "owner": "console",
+      "module": null,
+      "offset": 21352689,
+      "status": "empty",
+      "entries": 0,
+      "error": null
+    },
+    {
+      "name": "main",
+      "owner": "Ka",
+      "module": "ApplicationMain",
+      "offset": 6082,
+      "status": "failed",
+      "entries": 0,
+      "error": "UnsupportedConstruct: Unsupported JavaScript construct <call_expression> (section 'ApplicationMain', byte 6101):"
+    },
+    {
+      "name": "makeClipPointVector",
+      "owner": "Rb",
+      "module": "box2D.collision.B2Collision",
+      "offset": 1175739,
+      "status": "extracted",
+      "entries": 2,
+      "error": null
+    },
+    {
+      "name": "mute",
+      "owner": "c",
+      "module": "com.stencyl.behavior.Script",
+      "offset": 1491620,
+      "status": "empty",
+      "entries": 0,
+      "error": null
+    },
+    {
+      "name": "next",
+      "owner": "n",
+      "module": "js.Boot",
+      "offset": 2390,
+      "status": "failed",
+      "entries": 0,
+      "error": "UnsupportedConstruct: Unsupported JavaScript construct <unary_expression> (section 'js.Boot', byte 2429):"
+    },
+    {
+      "name": "next",
+      "owner": "mh",
+      "module": "polygonal.ds.HashKey",
+      "offset": 3124253,
+      "status": "failed",
+      "entries": 0,
+      "error": "UnknownIdentifier: Unknown identifier '$a' in section 'polygonal.ds.HashKey'. If this is a game-engine global, add a shim for it in extract/shims.py."
+    },
+    {
+      "name": "notifyOnline",
+      "owner": "v",
+      "module": "FirebaseStorage",
+      "offset": 14207,
+      "status": "failed",
+      "entries": 0,
+      "error": "UnknownIdentifier: Unknown identifier 'window' in section 'FirebaseStorage'. If this is a game-engine global, add a shim for it in extract/shims.py."
+    },
+    {
+      "name": "now",
+      "owner": "da",
+      "module": "HxOverrides",
+      "offset": 26880,
+      "status": "failed",
+      "entries": 0,
+      "error": "UnknownIdentifier: Unknown identifier 'Date' in section 'HxOverrides'. If this is a game-engine global, add a shim for it in extract/shims.py."
+    },
+    {
+      "name": "now",
+      "owner": "window.performance",
+      "module": null,
+      "offset": 2047775,
+      "status": "failed",
+      "entries": 0,
+      "error": "UnknownIdentifier: Unknown identifier 'Date' in section 'now'. If this is a game-engine global, add a shim for it in extract/shims.py."
+    },
+    {
+      "name": "onMainThread",
+      "owner": "Ku",
+      "module": "lime.system.JNISafetyTools",
+      "offset": 2285152,
+      "status": "extracted",
+      "entries": 1,
+      "error": null
+    },
+    {
+      "name": "onended",
+      "owner": "r",
+      "module": "scripts.ActorEvents_345",
+      "offset": 22872372,
+      "status": "failed",
+      "entries": 0,
+      "error": "UnsupportedConstruct: Unsupported JavaScript construct <call_expression> (section 'scripts.ActorEvents_345', byte 22872393):"
+    },
+    {
+      "name": "onerror",
+      "owner": "m",
+      "module": "scripts.ActorEvents_579",
+      "offset": 22891990,
+      "status": "failed",
+      "entries": 0,
+      "error": "UnknownIdentifier: Unknown identifier 'e' in section 'scripts.ActorEvents_579'. If this is a game-engine global, add a shim for it in extract/shims.py."
+    },
+    {
+      "name": "onload",
+      "owner": "m",
+      "module": "scripts.ActorEvents_579",
+      "offset": 22891823,
+      "status": "failed",
+      "entries": 0,
+      "error": "UnknownIdentifier: Unknown identifier 'e' in section 'scripts.ActorEvents_579'. If this is a game-engine global, add a shim for it in extract/shims.py."
+    },
+    {
+      "name": "onloadend",
+      "owner": "t",
+      "module": "com.stencyl.utils.motion.Easing",
+      "offset": 22949412,
+      "status": "failed",
+      "entries": 0,
+      "error": "UnknownIdentifier: Unknown identifier 'a' in section 'com.stencyl.utils.motion.Easing'. If this is a game-engine global, add a shim for it in extract/shims.py."
+    },
+    {
+      "name": "pannerAttr",
+      "owner": "Howl.prototype",
+      "module": null,
+      "offset": 22898784,
+      "status": "failed",
+      "entries": 0,
+      "error": "UnknownIdentifier: Unknown identifier 'arguments' in section 'pannerAttr'. If this is a game-engine global, add a shim for it in extract/shims.py."
+    },
+    {
+      "name": "pause",
+      "owner": "c",
+      "module": "com.stencyl.behavior.Script",
+      "offset": 1506831,
+      "status": "failed",
+      "entries": 0,
+      "error": "KeyError: 'engine'"
+    },
+    {
+      "name": "pause",
+      "owner": "bh",
+      "module": "openfl.system.System",
+      "offset": 2989240,
+      "status": "failed",
+      "entries": 0,
+      "error": "UnknownIdentifier: Unknown identifier 'Bd' in section 'openfl.system.System'. If this is a game-engine global, add a shim for it in extract/shims.py."
+    },
+    {
+      "name": "pauseAll",
+      "owner": "c",
+      "module": "com.stencyl.behavior.Script",
+      "offset": 1506968,
+      "status": "failed",
+      "entries": 0,
+      "error": "UnknownIdentifier: Unknown identifier 'a' in section 'com.stencyl.behavior.Script'. If this is a game-engine global, add a shim for it in extract/shims.py."
+    },
+    {
+      "name": "pauseTransformFeedback",
+      "owner": "E",
+      "module": "lime.graphics.opengl.GL",
+      "offset": 2223777,
+      "status": "failed",
+      "entries": 0,
+      "error": "KeyError: 'context'"
+    },
+    {
+      "name": "preloaderComplete",
+      "owner": "Ka",
+      "module": "ApplicationMain",
+      "offset": 8272,
+      "status": "failed",
+      "entries": 0,
+      "error": "UnsupportedConstruct: Unsupported JavaScript construct <try_statement> (section 'ApplicationMain', byte 8304):"
+    },
+    {
+      "name": "preventDefaultTouchMove",
+      "owner": "fb",
+      "module": "openfl.Lib",
+      "offset": 2366991,
+      "status": "failed",
+      "entries": 0,
+      "error": "UnsupportedConstruct: Unsupported JavaScript construct <function_expression> (section 'openfl.Lib', byte 2367075):"
+    },
+    {
+      "name": "printCallstackIfAvailable",
+      "owner": "F",
+      "module": "com.stencyl.utils.Utils",
+      "offset": 1959254,
+      "status": "failed",
+      "entries": 0,
+      "error": "UnknownIdentifier: Unknown identifier 'od' in section 'com.stencyl.utils.Utils'. If this is a game-engine global, add a shim for it in extract/shims.py."
+    },
+    {
+      "name": "printExceptionstackIfAvailable",
+      "owner": "F",
+      "module": "com.stencyl.utils.Utils",
+      "offset": 1959333,
+      "status": "failed",
+      "entries": 0,
+      "error": "UnknownIdentifier: Unknown identifier 'od' in section 'com.stencyl.utils.Utils'. If this is a game-engine global, add a shim for it in extract/shims.py."
+    },
+    {
+      "name": "processQueue",
+      "owner": "Bb",
+      "module": "lime._internal.backend.html5.HTML5HTTPRequest",
+      "offset": 2056093,
+      "status": "failed",
+      "entries": 0,
+      "error": "UnsupportedConstruct: Unsupported JavaScript construct <if_statement> (section 'lime._internal.backend.html5.HTML5HTTPRequest', byte 2056120):"
+    },
+    {
+      "name": "random",
+      "owner": "ia",
+      "module": "box2D.common.math.B2Math",
+      "offset": 1228589,
+      "status": "failed",
+      "entries": 0,
+      "error": "UnknownIdentifier: Unknown identifier 'Math' in section 'box2D.common.math.B2Math'. If this is a game-engine global, add a shim for it in extract/shims.py."
+    },
+    {
+      "name": "randomFloat",
+      "owner": "c",
+      "module": "com.stencyl.behavior.Script",
+      "offset": 1507467,
+      "status": "failed",
+      "entries": 0,
+      "error": "UnknownIdentifier: Unknown identifier 'Math' in section 'com.stencyl.behavior.Script'. If this is a game-engine global, add a shim for it in extract/shims.py."
+    },
+    {
+      "name": "reloadGame",
+      "owner": "Ka",
+      "module": "ApplicationMain",
+      "offset": 6211,
+      "status": "failed",
+      "entries": 0,
+      "error": "UnsupportedConstruct: Unsupported JavaScript construct <for_statement> (section 'ApplicationMain', byte 6236):"
+    },
+    {
+      "name": "reloadGame",
+      "owner": "a",
+      "module": "com.stencyl.Engine",
+      "offset": 1404092,
+      "status": "failed",
+      "entries": 0,
+      "error": "KeyError: 'am'"
+    },
+    {
+      "name": "reloadTracingConfig",
+      "owner": "a",
+      "module": "com.stencyl.Engine",
+      "offset": 1404234,
+      "status": "failed",
+      "entries": 0,
+      "error": "KeyError: 'am'"
+    },
+    {
+      "name": "requestTime",
+      "owner": "v",
+      "module": "FirebaseStorage",
+      "offset": 13349,
+      "status": "failed",
+      "entries": 0,
+      "error": "UnknownIdentifier: Unknown identifier 'window' in section 'FirebaseStorage'. If this is a game-engine global, add a shim for it in extract/shims.py."
+    },
+    {
+      "name": "resetCamera",
+      "owner": "F",
+      "module": "com.stencyl.utils.Utils",
+      "offset": 1955285,
+      "status": "failed",
+      "entries": 0,
+      "error": "UnsupportedConstruct: Unsupported JavaScript construct <member_expression> (section 'com.stencyl.utils.Utils', byte 1955321):"
+    },
+    {
+      "name": "resetStatics",
+      "owner": "Xc",
+      "module": "com.stencyl.Data",
+      "offset": 1395483,
+      "status": "empty",
+      "entries": 0,
+      "error": null
+    },
+    {
+      "name": "resetStatics",
+      "owner": "a",
+      "module": "com.stencyl.Engine",
+      "offset": 1401564,
+      "status": "failed",
+      "entries": 0,
+      "error": "KeyError: 'engine'"
+    },
+    {
+      "name": "resetStatics",
+      "owner": "ha",
+      "module": "com.stencyl.Input",
+      "offset": 1462924,
+      "status": "failed",
+      "entries": 0,
+      "error": "KeyError: 'onKeyDown'"
+    },
+    {
+      "name": "resetStatics",
+      "owner": "c",
+      "module": "com.stencyl.behavior.Script",
+      "offset": 1482736,
+      "status": "empty",
+      "entries": 0,
+      "error": null
+    },
+    {
+      "name": "resetStatics",
+      "owner": "Ee",
+      "module": "com.stencyl.graphics.G",
+      "offset": 1567084,
+      "status": "empty",
+      "entries": 0,
+      "error": null
+    },
+    {
+      "name": "resetStatics",
+      "owner": "hc",
+      "module": "com.stencyl.models.Actor",
+      "offset": 1745294,
+      "status": "empty",
+      "entries": 0,
+      "error": null
+    },
+    {
+      "name": "resetStatics",
+      "owner": "xg",
+      "module": "com.stencyl.models.Font",
+      "offset": 1809464,
+      "status": "empty",
+      "entries": 0,
+      "error": null
+    },
+    {
+      "name": "resetStatics",
+      "owner": "db",
+      "module": "com.stencyl.models.GameModel",
+      "offset": 1812838,
+      "status": "empty",
+      "entries": 0,
+      "error": null
+    },
+    {
+      "name": "resetStatics",
+      "owner": "Nc",
+      "module": "com.stencyl.models.SoundChannel",
+      "offset": 1833346,
+      "status": "empty",
+      "entries": 0,
+      "error": null
+    },
+    {
+      "name": "resetStatics",
+      "owner": "kf",
+      "module": "com.stencyl.models.actor.Animation",
+      "offset": 1840898,
+      "status": "empty",
+      "entries": 0,
+      "error": null
+    },
+    {
+      "name": "resetStatics",
+      "owner": "nd",
+      "module": "com.stencyl.models.actor.Collision",
+      "offset": 1843339,
+      "status": "empty",
+      "entries": 0,
+      "error": null
+    },
+    {
+      "name": "resetStatics",
+      "owner": "Fe",
+      "module": "com.stencyl.models.actor.CollisionPoint",
+      "offset": 1846717,
+      "status": "empty",
+      "entries": 0,
+      "error": null
+    },
+    {
+      "name": "resetStatics",
+      "owner": "yg",
+      "module": "com.stencyl.models.collision.CollisionInfo",
+      "offset": 1851989,
+      "status": "empty",
+      "entries": 0,
+      "error": null
+    },
+    {
+      "name": "resetStatics",
+      "owner": "gf",
+      "module": "com.stencyl.models.scene.TileLayer",
+      "offset": 1876279,
+      "status": "empty",
+      "entries": 0,
+      "error": null
+    },
+    {
+      "name": "resetStatics",
+      "owner": "F",
+      "module": "com.stencyl.utils.Utils",
+      "offset": 1961624,
+      "status": "empty",
+      "entries": 0,
+      "error": null
+    },
+    {
+      "name": "resetStatics",
+      "owner": "lc",
+      "module": "com.stencyl.utils.motion.TweenManager",
+      "offset": 1976701,
+      "status": "empty",
+      "entries": 0,
+      "error": null
+    },
+    {
+      "name": "resume",
+      "owner": "nf",
+      "module": "lime.media.AudioManager",
+      "offset": 2256685,
+      "status": "failed",
+      "entries": 0,
+      "error": "UnsupportedConstruct: Unsupported JavaScript construct <if_statement> (section 'lime.media.AudioManager', byte 2256706):"
+    },
+    {
+      "name": "resume",
+      "owner": "bh",
+      "module": "openfl.system.System",
+      "offset": 2989384,
+      "status": "failed",
+      "entries": 0,
+      "error": "UnknownIdentifier: Unknown identifier 'Bd' in section 'openfl.system.System'. If this is a game-engine global, add a shim for it in extract/shims.py."
+    },
+    {
+      "name": "resumeTransformFeedback",
+      "owner": "E",
+      "module": "lime.graphics.opengl.GL",
+      "offset": 2224328,
+      "status": "failed",
+      "entries": 0,
+      "error": "KeyError: 'context'"
+    },
+    {
+      "name": "run",
+      "owner": "i",
+      "module": null,
+      "offset": 1991219,
+      "status": "failed",
+      "entries": 0,
+      "error": "UnsupportedConstruct: Unsupported JavaScript construct <call_expression> (section 'run', byte 1991236):"
+    },
+    {
+      "name": "run",
+      "owner": "t",
+      "module": "com.stencyl.utils.motion.Easing",
+      "offset": 2367250,
+      "status": "failed",
+      "entries": 0,
+      "error": "UnknownIdentifier: Unknown identifier 'e' in section 'com.stencyl.utils.motion.Easing'. If this is a game-engine global, add a shim for it in extract/shims.py."
+    },
+    {
+      "name": "run",
+      "owner": "this.__timer",
+      "module": null,
+      "offset": 2976179,
+      "status": "failed",
+      "entries": 0,
+      "error": "UnknownIdentifier: Unknown identifier 'e' in section 'run'. If this is a game-engine global, add a shim for it in extract/shims.py."
+    },
+    {
+      "name": "saveStatus",
+      "owner": "v",
+      "module": "FirebaseStorage",
+      "offset": 14306,
+      "status": "failed",
+      "entries": 0,
+      "error": "UnknownIdentifier: Unknown identifier 'window' in section 'FirebaseStorage'. If this is a game-engine global, add a shim for it in extract/shims.py."
+    },
+    {
+      "name": "scripts.CustomMaps",
+      "owner": "mb",
+      "module": "scripts.CustomMaps",
+      "offset": 12960479,
+      "status": "extracted",
+      "entries": 89,
+      "error": null
+    },
+    {
+      "name": "scripts.DialogueDefinitions",
+      "owner": "ob",
+      "module": "scripts.DialogueDefinitions",
+      "offset": 13369114,
+      "status": "extracted",
+      "entries": 69,
+      "error": null
+    },
+    {
+      "name": "scripts.DialogueDefinitions2",
+      "owner": "Rc",
+      "module": "scripts.DialogueDefinitions2",
+      "offset": 13622163,
+      "status": "extracted",
+      "entries": 34,
+      "error": null
+    },
+    {
+      "name": "scripts.ItemDefinitions",
+      "owner": "M",
+      "module": "scripts.ItemDefinitions",
+      "offset": 13697196,
+      "status": "extracted",
+      "entries": 476,
+      "error": null
+    },
+    {
+      "name": "scripts.ItemDefinitions2",
+      "owner": "O",
+      "module": "scripts.ItemDefinitions2",
+      "offset": 13904800,
+      "status": "extracted",
+      "entries": 434,
+      "error": null
+    },
+    {
+      "name": "scripts.ItemDefinitions3",
+      "owner": "U",
+      "module": "scripts.ItemDefinitions3",
+      "offset": 14109496,
+      "status": "extracted",
+      "entries": 375,
+      "error": null
+    },
+    {
+      "name": "scripts.ItemDefinitions4",
+      "owner": "S",
+      "module": "scripts.ItemDefinitions4",
+      "offset": 14283319,
+      "status": "extracted",
+      "entries": 407,
+      "error": null
+    },
+    {
+      "name": "scripts.ItemDefinitions5",
+      "owner": "ma",
+      "module": "scripts.ItemDefinitions5",
+      "offset": 14483070,
+      "status": "extracted",
+      "entries": 214,
+      "error": null
+    },
+    {
+      "name": "scripts.ItemDefinitions6",
+      "owner": "Q",
+      "module": "scripts.ItemDefinitions6",
+      "offset": 14578315,
+      "status": "extracted",
+      "entries": 426,
+      "error": null
+    },
+    {
+      "name": "scripts.MonsterDefinitions",
+      "owner": "G",
+      "module": "scripts.MonsterDefinitions",
+      "offset": 16670010,
+      "status": "extracted",
+      "entries": 364,
+      "error": null
+    },
+    {
+      "name": "setDrawingLayerToSceneLayer",
+      "owner": "c",
+      "module": "com.stencyl.behavior.Script",
+      "offset": 1488248,
+      "status": "failed",
+      "entries": 0,
+      "error": "UnknownIdentifier: Unknown identifier 'a' in section 'com.stencyl.behavior.Script'. If this is a game-engine global, add a shim for it in extract/shims.py."
+    },
+    {
+      "name": "setStaticFields",
+      "owner": "wa",
+      "module": "com.stencyl.Config",
+      "offset": 1393739,
+      "status": "failed",
+      "entries": 0,
+      "error": "KeyError: 'data'"
+    },
+    {
+      "name": "show",
+      "owner": "hf",
+      "module": "openfl.ui.Mouse",
+      "offset": 3076000,
+      "status": "failed",
+      "entries": 0,
+      "error": "UnsupportedConstruct: Unsupported JavaScript construct <call_expression> (section 'openfl.ui.Mouse', byte 3076069):"
+    },
+    {
+      "name": "showCursor",
+      "owner": "c",
+      "module": "com.stencyl.behavior.Script",
+      "offset": 1489581,
+      "status": "failed",
+      "entries": 0,
+      "error": "UnknownIdentifier: Unknown identifier 'hf' in section 'com.stencyl.behavior.Script'. If this is a game-engine global, add a shim for it in extract/shims.py."
+    },
+    {
+      "name": "showKeyboard",
+      "owner": "c",
+      "module": "com.stencyl.behavior.Script",
+      "offset": 1509972,
+      "status": "empty",
+      "entries": 0,
+      "error": null
+    },
+    {
+      "name": "shutdown",
+      "owner": "nf",
+      "module": "lime.media.AudioManager",
+      "offset": 2256884,
+      "status": "failed",
+      "entries": 0,
+      "error": "UnsupportedConstruct: Unsupported JavaScript construct <if_statement> (section 'lime.media.AudioManager', byte 2256907):"
+    },
+    {
+      "name": "signIn",
+      "owner": "v",
+      "module": "FirebaseStorage",
+      "offset": 11179,
+      "status": "failed",
+      "entries": 0,
+      "error": "UnknownIdentifier: Unknown identifier 'window' in section 'FirebaseStorage'. If this is a game-engine global, add a shim for it in extract/shims.py."
+    },
+    {
+      "name": "signout",
+      "owner": "v",
+      "module": "FirebaseStorage",
+      "offset": 16827,
+      "status": "failed",
+      "entries": 0,
+      "error": "UnknownIdentifier: Unknown identifier 'window' in section 'FirebaseStorage'. If this is a game-engine global, add a shim for it in extract/shims.py."
+    },
+    {
+      "name": "stamp",
+      "owner": "Jf",
+      "module": "haxe.Timer",
+      "offset": 1991368,
+      "status": "failed",
+      "entries": 0,
+      "error": "UnsupportedConstruct: Unsupported JavaScript construct <call_expression> (section 'haxe.Timer', byte 1991394):"
+    },
+    {
+      "name": "startListener",
+      "owner": "wl",
+      "module": "scripts.MouseScroll",
+      "offset": 16784863,
+      "status": "failed",
+      "entries": 0,
+      "error": "KeyError: 'onScroll'"
+    },
+    {
+      "name": "startLoad",
+      "owner": "v",
+      "module": "FirebaseStorage",
+      "offset": 15343,
+      "status": "failed",
+      "entries": 0,
+      "error": "UnknownIdentifier: Unknown identifier 'window' in section 'FirebaseStorage'. If this is a game-engine global, add a shim for it in extract/shims.py."
+    },
+    {
+      "name": "startServerVarLoad",
+      "owner": "v",
+      "module": "FirebaseStorage",
+      "offset": 16381,
+      "status": "failed",
+      "entries": 0,
+      "error": "UnknownIdentifier: Unknown identifier 'window' in section 'FirebaseStorage'. If this is a game-engine global, add a shim for it in extract/shims.py."
+    },
+    {
+      "name": "stopAll",
+      "owner": "he",
+      "module": "openfl.media.SoundMixer",
+      "offset": 2968592,
+      "status": "failed",
+      "entries": 0,
+      "error": "UnsupportedConstruct: Unsupported JavaScript construct <for_statement> (section 'openfl.media.SoundMixer', byte 2968614):"
+    },
+    {
+      "name": "stopAllSounds",
+      "owner": "c",
+      "module": "com.stencyl.behavior.Script",
+      "offset": 1493030,
+      "status": "failed",
+      "entries": 0,
+      "error": "UnsupportedConstruct: Unsupported JavaScript construct <for_statement> (section 'com.stencyl.behavior.Script', byte 1493057):"
+    },
+    {
+      "name": "stopShakingScreen",
+      "owner": "c",
+      "module": "com.stencyl.behavior.Script",
+      "offset": 1502927,
+      "status": "failed",
+      "entries": 0,
+      "error": "KeyError: 'engine'"
+    },
+    {
+      "name": "suspend",
+      "owner": "nf",
+      "module": "lime.media.AudioManager",
+      "offset": 2257135,
+      "status": "failed",
+      "entries": 0,
+      "error": "UnsupportedConstruct: Unsupported JavaScript construct <if_statement> (section 'lime.media.AudioManager', byte 2257157):"
+    },
+    {
+      "name": "test",
+      "owner": "v",
+      "module": "FirebaseStorage",
+      "offset": 11326,
+      "status": "extracted",
+      "entries": 1,
+      "error": null
+    },
+    {
+      "name": "timeFlag",
+      "owner": "F",
+      "module": "com.stencyl.utils.Utils",
+      "offset": 1958993,
+      "status": "failed",
+      "entries": 0,
+      "error": "UnsupportedConstruct: Unsupported JavaScript construct <call_expression> (section 'com.stencyl.utils.Utils', byte 1959021):"
+    },
+    {
+      "name": "toString",
+      "owner": "$jscomp.SymbolClass.prototype",
+      "module": null,
+      "offset": 1118,
+      "status": "failed",
+      "entries": 0,
+      "error": "UnsupportedConstruct: Unsupported JavaScript construct <this> (section 'toString', byte 1175):"
+    },
+    {
+      "name": "toggleFullScreen",
+      "owner": "c",
+      "module": "com.stencyl.behavior.Script",
+      "offset": 1506909,
+      "status": "failed",
+      "entries": 0,
+      "error": "UnknownIdentifier: Unknown identifier 'a' in section 'com.stencyl.behavior.Script'. If this is a game-engine global, add a shim for it in extract/shims.py."
+    },
+    {
+      "name": "unmute",
+      "owner": "c",
+      "module": "com.stencyl.behavior.Script",
+      "offset": 1491640,
+      "status": "empty",
+      "entries": 0,
+      "error": null
+    },
+    {
+      "name": "unpause",
+      "owner": "c",
+      "module": "com.stencyl.behavior.Script",
+      "offset": 1506868,
+      "status": "failed",
+      "entries": 0,
+      "error": "KeyError: 'engine'"
+    },
+    {
+      "name": "unpauseAll",
+      "owner": "c",
+      "module": "com.stencyl.behavior.Script",
+      "offset": 1507003,
+      "status": "failed",
+      "entries": 0,
+      "error": "UnknownIdentifier: Unknown identifier 'a' in section 'com.stencyl.behavior.Script'. If this is a game-engine global, add a shim for it in extract/shims.py."
+    },
+    {
+      "name": "update",
+      "owner": "ha",
+      "module": "com.stencyl.Input",
+      "offset": 1467325,
+      "status": "failed",
+      "entries": 0,
+      "error": "UnsupportedConstruct: Unsupported JavaScript construct <if_statement> (section 'com.stencyl.Input', byte 1467346):"
+    },
+    {
+      "name": "visitStringCache",
+      "owner": "Ee",
+      "module": "com.stencyl.graphics.G",
+      "offset": 1567130,
+      "status": "failed",
+      "entries": 0,
+      "error": "UnsupportedConstruct: Unsupported JavaScript construct <for_statement> (section 'com.stencyl.graphics.G', byte 1567161):"
+    }
+  ]
+}

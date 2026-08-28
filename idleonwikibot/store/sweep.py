@@ -193,6 +193,10 @@ class SweepReport:
     gaps: list[str] = field(default_factory=list)
     #: Manifest ids that came back but could not be extracted or captured.
     failed: list[str] = field(default_factory=list)
+    #: Manifest ids captured without their repositories or their rules. The
+    #: bundle and the pak are held, which is the part that cannot be derived
+    #: again -- the rest can be, once whatever choked on an old build is fixed.
+    incomplete: list[str] = field(default_factory=list)
     #: The manifest the run stopped at: the first build, walking backwards,
     #: whose `RANDOlist` states no version. Not a failure -- it is the edge the
     #: run was looking for, and it is not captured, because a build that cannot
@@ -207,7 +211,15 @@ class SweepReport:
             f"already held     : {self.skipped}",
             f"could not fetch  : {len(self.gaps)}",
             f"could not keep   : {len(self.failed)}",
+            f"kept incomplete  : {len(self.incomplete)}",
         ]
+        if self.incomplete:
+            lines += [
+                "",
+                "Captured without repositories or rules. The bundle and pak are",
+                "held, so these can be rebuilt without fetching anything again:",
+                *(f"    {gid}" for gid in self.incomplete),
+            ]
         if self.edge is not None:
             lines += [
                 "",
@@ -222,3 +234,64 @@ class SweepReport:
                 *(f"    {gid}" for gid in self.gaps),
             ]
         return "\n".join(lines)
+
+
+@dataclass(frozen=True, slots=True)
+class Renames:
+    """What the generated tree should be called once a run has named itself."""
+
+    #: `(current name, wanted name)`, for directories not already right.
+    moves: tuple[tuple[str, str], ...] = ()
+    #: Directories holding a build another directory also holds. A build
+    #: extracted under its hash and again under an old label leaves two copies
+    #: of one thing, and only one of them can have the name.
+    duplicates: tuple[str, ...] = ()
+    #: Directories whose build the archive does not know. Left alone: they are
+    #: somebody's, and this has no business guessing at them.
+    unknown: tuple[str, ...] = ()
+
+
+def plan_renames(present: dict[str, str], labels: dict[str, str]) -> Renames:
+    """Name the generated directories after the builds they hold.
+
+    `generated/` is keyed by whatever `--version` said at extraction time --
+    the label when `update` made it, the short hash when the sweep did, because
+    a swept build has no name until its run ends. Once it has one, the hash is
+    a worse name for a directory a person reads.
+
+    Args:
+        present: directory name -> the sha256 of the build inside it, read from
+            that directory's own `_manifest.json`. **Not** inferred from the
+            name: a directory called `1.20a` held what is now `1.20b`, and
+            trusting the name would have renamed one build over another.
+        labels: sha256 -> label, from the archive.
+
+    Where two directories hold one build, the one already named for the label
+    keeps it and the other is reported as a duplicate -- the caller decides
+    whether regenerable bytes are worth deleting.
+    """
+    moves: list[tuple[str, str]] = []
+    duplicates: list[str] = []
+    unknown = sorted(name for name, sha in present.items() if sha not in labels)
+    claimed: dict[str, str] = {}
+    for name in sorted(present):
+        sha = present[name]
+        wanted = labels.get(sha)
+        if wanted is None:
+            continue
+        if sha in claimed:
+            # Second directory for one build. The one that is already correctly
+            # named wins; otherwise the first seen does.
+            loser = name if claimed[sha] == wanted else claimed[sha]
+            if name == wanted:
+                claimed[sha] = name
+            duplicates.append(loser)
+            continue
+        claimed[sha] = name
+        if name != wanted:
+            moves.append((name, wanted))
+    return Renames(
+        moves=tuple(moves),
+        duplicates=tuple(sorted(duplicates)),
+        unknown=tuple(unknown),
+    )

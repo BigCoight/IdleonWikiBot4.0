@@ -1053,3 +1053,24 @@ cloning. `recover --run` and `sweep` take `--username` first and fall back to
 `$IDLEON_STEAM_USER`; there is no default, because an account that belongs to
 somebody else should not be reachable at all. The password rule is unchanged and
 stricter: `steamcmd_argv` has no password argument and is not to grow one.
+
+**The generated tree is named after the build, the archive after the hash.** The
+maintainer, 2026-08-28, on the archive's hash-named directories: keep the hash
+and improve the view, but leave a stub in the directory that says the version.
+So `archive/399de2ced67d/` gains `1.20.md` beside its artefacts -- the *name* is
+the point, since a directory listing then answers the question -- and renaming a
+build renames a few hundred bytes instead of moving nineteen megabytes. Decision
+88 survives intact: no archived byte moves when a build is renamed.
+
+`generated/sections/` and `generated/exported/` do get renamed, at the end of the
+naming pass, because that is when the names exist. A build is identified by the
+`sha256` in its own `_manifest.json` and **never by what its directory is
+called**: `sections/1.20a` held the build that the sweep renamed to `1.20b` while
+the real `1.20a` sat under its hash, so going by names would have renamed one
+build over another. The moves run in two passes for the same reason -- a name one
+build is leaving has to be free before the next takes it.
+
+Three things are never renamed: `exported/latest/` (decision 141), a directory
+holding a build the archive does not know, and the second of two directories
+holding one build -- that one keeps its old name and is reported rather than
+deleted.

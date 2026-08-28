@@ -396,3 +396,22 @@ class TestEnemyNav:
         nav = EnemyNavRepo.load(version).require("Crystal0")
         assert nav.has_crystal is False
         assert nav.crystal_name == "Crystal0"
+
+    def test_an_enemy_past_the_end_of_the_map_table_is_reported_not_raised(
+        self, build: BuildVersion
+    ) -> None:
+        # `MapAFKtarget` outruns `MapName` on builds older than about 1.05, and
+        # reaching past the end raised IndexError -- which ended an unattended
+        # sweep of the depot's history on 2026-08-28 at its 28th build rather
+        # than costing it one row. The world index a few lines above already
+        # had this guard; the map index did not.
+        version = build(
+            MapAFKtarget=["mushG", "jarSand"],
+            MapName=["GrasslandsA"],
+            MapDispName=["Spore_Meadows"],
+            MapDetails=[[[1], [1], [0, 0, 0]]],
+        )
+        repo = MapDataRepo.load(version)
+        assert repo.require("mushG").map.name == "Spore Meadows"
+        assert repo.get("jarSand") is None
+        assert any("MapAFKtarget[1] has no map" in one for one in version.warnings)

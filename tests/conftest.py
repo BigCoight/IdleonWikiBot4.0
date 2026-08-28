@@ -10,12 +10,16 @@ bundle. One session-scoped fixture makes it once.
 
 from __future__ import annotations
 
+from pathlib import Path
+
 import pytest
 
 from idleonwikibot.extract.source import GameNotFound
 from idleonwikibot.logic.report import Decipherer
 from idleonwikibot.paths import SECTIONS_ROOT
 from idleonwikibot.store.archive import Archive
+from idleonwikibot.store.entry import VersionEntry
+from idleonwikibot.store.sweep import parse_list
 
 
 @pytest.fixture(scope="session")
@@ -42,12 +46,35 @@ def newest_capture_label() -> str:
     than skipping the whole suite -- otherwise recovering one old build turns
     thirty tests red.
     """
-    entries = Archive().entries()
-    for entry in reversed(entries):
+    for entry in _newest_first(Archive().entries()):
         for name in (entry.label, entry.directory):
             if (SECTIONS_ROOT / name).is_dir():
                 return name
     pytest.skip("no capture in the archive with extracted sections")
+
+
+def _newest_first(entries: list[VersionEntry]) -> list[VersionEntry]:
+    """The archive's captures, newest build first.
+
+    Not capture order, which is what `entries()` gives and what this used to
+    take the last of. Those agreed only while the archive grew forwards. The
+    depot sweep on 2026-08-28 back-filled it with builds from 1.05 onwards, so
+    the last capture became the *oldest* build and this fixture handed thirty
+    tests a five-year-old corpus that does not have the rows they check.
+
+    Publication order comes from the manifest list, the same source the sweep's
+    naming pass uses. A capture whose manifest the list does not mention keeps
+    its capture-order position, behind everything the list can date.
+    """
+    listing = Path("docs/steam-manifests.md")
+    when = (
+        {one.gid: one.when for one in parse_list(listing.read_text(encoding="utf-8"))}
+        if listing.is_file()
+        else {}
+    )
+    dated = [one for one in entries if one.manifest in when]
+    dated.sort(key=lambda one: when[str(one.manifest)], reverse=True)
+    return dated + [one for one in reversed(entries) if one.manifest not in when]
 
 
 @pytest.fixture(scope="session")

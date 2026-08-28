@@ -17,6 +17,7 @@ import json
 import shutil
 import subprocess
 import time
+from collections.abc import Callable
 from datetime import UTC, datetime
 from pathlib import Path
 
@@ -33,8 +34,8 @@ from idleonwikibot.extract.source import GameInstall, GameNotFound, load_bundle
 from idleonwikibot.logic.markdown import write_all
 from idleonwikibot.logic.report import Decipherer
 from idleonwikibot.repos.version import Version
-from idleonwikibot.store.archive import Archive, LabelConflict
-from idleonwikibot.store.capture import CaptureError, GameInputs, capture
+from idleonwikibot.store.archive import Archive
+from idleonwikibot.store.capture import GameInputs, capture
 from idleonwikibot.store.recover import (
     APP,
     DEPOT,
@@ -52,6 +53,7 @@ from idleonwikibot.store.sweep import (
     assign_labels,
     parse_list,
     plan,
+    plan_renames,
 )
 from idleonwikibot.store.versions import VersionLabel
 
@@ -232,17 +234,23 @@ def _one(
             report.edge = published.gid
             return False
 
-        print("    exporting")
-        export_all(
-            Version(short, args.sections_root, strict=False),
-            args.exported_root / short,
-        )
-        # The rules, too. `logic-diff` and `changelog` compare saved rules
-        # rather than re-reading a bundle, so a capture without them can never
-        # be compared to anything -- which is most of the reason to hold two
-        # years of builds at all. Written here, while the bundle is to hand.
-        print("    deciphering")
-        write_all(short, args.exported_root / short / "logic", Decipherer(short, source.data))
+        # Export and decipher are allowed to fail without costing the build.
+        # The repositories are written against the game as it is now and a
+        # five-year-old build is a different game -- `MapDataRepo` raised
+        # IndexError on 2025-12-26's data, which is a fact about that build and
+        # not a reason to lose it. The bundle and the pak cannot be derived
+        # again; the repositories can, once somebody fixes the repository.
+        missing = []
+        if not _try("exporting", lambda: _export(args, short)):
+            missing.append("repositories")
+        # The rules matter more than most of it: `logic-diff` and `changelog`
+        # compare saved rules rather than re-reading a bundle, so a capture
+        # without them can never be compared to anything.
+        if not _try("deciphering", lambda: _decipher(args, short, source.data)):
+            missing.append("rules")
+        if missing:
+            report.incomplete.append(published.gid)
+
         result = capture(
             archive,
             label=None,
@@ -253,13 +261,49 @@ def _one(
             manifest_id=published.gid,
         )
         report.fetched.append(Swept(published.gid, source.sha256, result.stated))
-        print(f"    captured in {time.monotonic() - started:.0f}s, states {stated}")
-    except (CaptureError, LabelConflict, GameNotFound, PakError, OSError) as error:
-        print(f"    kept nothing: {error}")
+        short_of = f", without {' or '.join(missing)}" if missing else ""
+        print(
+            f"    captured in {time.monotonic() - started:.0f}s, "
+            f"states {stated}{short_of}"
+        )
+    except Exception as error:  # noqa: BLE001 - see below
+        # Deliberately everything. This runs the whole pipeline against builds
+        # up to five years old, and any part of it can meet data it was never
+        # written for -- the failure that proved it was an IndexError deep in a
+        # repository, which the previous list of five exception types did not
+        # name and could not have. A run is hours long and unattended; the
+        # promise that one bad build does not end it has to be kept against
+        # what actually happens rather than against what was foreseen.
+        print(f"    kept nothing: {type(error).__name__}: {error}")
         report.failed.append(published.gid)
     finally:
         if not args.keep_depots and depot.is_dir():
             shutil.rmtree(depot, ignore_errors=True)
+    return True
+
+
+def _export(args: argparse.Namespace, short: str) -> None:
+    export_all(
+        Version(short, args.sections_root, strict=False), args.exported_root / short
+    )
+
+
+def _decipher(args: argparse.Namespace, short: str, source: bytes) -> None:
+    write_all(short, args.exported_root / short / "logic", Decipherer(short, source))
+
+
+def _try(what: str, step: Callable[[], None]) -> bool:
+    """Run one step of a build, and say whether it worked rather than raising.
+
+    The steps either side of it are worth doing even when this one fails, and
+    the capture is worth taking without it.
+    """
+    print(f"    {what}")
+    try:
+        step()
+    except Exception as error:  # noqa: BLE001 - see _one
+        print(f"      failed: {type(error).__name__}: {error}")
+        return False
     return True
 
 
@@ -356,6 +400,11 @@ def _name(archive: Archive, args: argparse.Namespace, gaps: int) -> int:
         displaced = archive.versions.assign(
             VersionLabel(named.build.sha256, named.label, None, named.build.gid)
         )
+        # The naming pass goes straight to the table, so the signpost -- the
+        # file whose name says which build a hash-named directory holds -- has
+        # to be refreshed here too. Every build the run displaced gets one back
+        # under its new name on its own turn through this loop.
+        archive.signpost(named.build.sha256)
         note = f"  (taken from {', '.join(displaced)})" if displaced else ""
         print(f"  {named.build.short}  {named.label}{note}")
     if gaps:
@@ -364,4 +413,82 @@ def _name(archive: Archive, args: argparse.Namespace, gaps: int) -> int:
             f"{gaps} manifest(s) could not be fetched. A gap shifts every letter "
             f"after it, so check these names rather than trusting them."
         )
+    _rename_generated(archive, args)
     return 0
+
+
+#: Never renamed and never treated as a build's directory. `exported/latest/` is
+#: the newest capture's data, committed and overwritten in place, and a `git
+#: diff` on it is exactly what a patch changed (decision 141).
+KEPT = frozenset({"latest"})
+
+
+def _rename_generated(archive: Archive, args: argparse.Namespace) -> None:
+    """Name `sections/` and `exported/` after the builds they hold.
+
+    Runs at the end of naming because that is when the names exist. Each
+    directory is identified by the sha256 in its own `_manifest.json` rather
+    than by what it is called -- a directory named `1.20a` held the build that
+    is now `1.20b`, and going by the name would have renamed one over another.
+    """
+    labels = {
+        one.sha256: one.label
+        for one in archive.entries()
+        if one.label and not one.label.startswith(one.sha256[:8])
+    }
+    present = _builds_in(args.sections_root)
+    plan = plan_renames(present, labels)
+    if not plan.moves and not plan.duplicates:
+        return
+
+    print()
+    print(f"Naming the generated tree after {len(plan.moves)} build(s).")
+    for root in (args.sections_root, args.exported_root):
+        _apply(root, plan.moves)
+    if plan.duplicates:
+        print(
+            f"  {len(plan.duplicates)} directory(ies) hold a build another "
+            f"directory also holds, and keep their old names: "
+            f"{', '.join(plan.duplicates)}"
+        )
+    if plan.unknown:
+        print(f"  {len(plan.unknown)} not in the archive, left alone")
+
+
+def _builds_in(root: Path) -> dict[str, str]:
+    """Which build each directory holds, read from its own manifest."""
+    found = {}
+    for directory in sorted(p for p in root.iterdir() if p.is_dir()):
+        if directory.name in KEPT:
+            continue
+        manifest = directory / "_manifest.json"
+        if not manifest.is_file():
+            continue
+        try:
+            sha = json.loads(manifest.read_text(encoding="utf-8")).get("sha256")
+        except (OSError, ValueError):
+            continue
+        if sha:
+            found[directory.name] = str(sha)
+    return found
+
+
+def _apply(root: Path, moves: tuple[tuple[str, str], ...]) -> None:
+    """Rename in two passes, so a name one build is leaving can be taken by another.
+
+    `1.20a` was held by the build that is now `1.20b` while the real `1.20a`
+    waited under its hash. A single pass renames one onto the other.
+    """
+    staged = []
+    for old, new in moves:
+        source = root / old
+        if not source.is_dir():
+            continue
+        holding = root / f"{old}.renaming"
+        source.rename(holding)
+        staged.append((holding, root / new))
+    for holding, destination in staged:
+        if destination.exists():
+            print(f"  {destination.name} is occupied; {holding.name} left as it is")
+            continue
+        holding.rename(destination)
