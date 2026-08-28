@@ -10,15 +10,19 @@ from __future__ import annotations
 import struct
 from pathlib import Path
 
+import pytest
+
 from idleonwikibot.store.recover import (
     APP,
     DEPOT,
     DOWNLOAD_PATH,
     METADATA_MAGIC,
+    STEAM_USER_VAR,
     STEAMCMD_PATHS,
     cached_manifests,
     console_command,
     find_steamcmd,
+    steam_username,
     steamcmd_argv,
     sweep_label,
 )
@@ -186,3 +190,46 @@ class TestFindingSteamcmd:
         # and `--run` reported it missing while it sat in C:\steamcmd.
         assert any("steamcmd" in path for path in STEAMCMD_PATHS)
         assert all(path.endswith("steamcmd.exe") for path in STEAMCMD_PATHS)
+
+
+class TestTheAccountNameStaysOutOfTheTree:
+    def test_the_command_line_wins(self, monkeypatch: pytest.MonkeyPatch) -> None:
+        monkeypatch.setenv(STEAM_USER_VAR, "from-the-environment")
+        assert steam_username("explicit") == "explicit"
+
+    def test_the_environment_supplies_it_when_nobody_typed_one(
+        self, monkeypatch: pytest.MonkeyPatch
+    ) -> None:
+        # The maintainer, 2026-08-28: the username is not to be in the package
+        # anywhere. It is not a secret the way a password is, but it is theirs
+        # and not the project's, and a value baked into a file is one somebody
+        # else picks up by cloning. An environment variable is the machine's.
+        monkeypatch.setenv(STEAM_USER_VAR, "someone")
+        assert steam_username(None) == "someone"
+
+    def test_nobody_saying_is_none_rather_than_a_default(
+        self, monkeypatch: pytest.MonkeyPatch
+    ) -> None:
+        # Never a fallback account. One that is wrong fails at Steam; one that
+        # belongs to somebody else should not be reachable by cloning.
+        monkeypatch.delenv(STEAM_USER_VAR, raising=False)
+        assert steam_username(None) is None
+
+    def test_an_empty_variable_is_nobody_saying(
+        self, monkeypatch: pytest.MonkeyPatch
+    ) -> None:
+        # `set IDLEON_STEAM_USER=` leaves an empty string, and passing that to
+        # steamcmd asks it to log in as nobody.
+        monkeypatch.setenv(STEAM_USER_VAR, "")
+        assert steam_username(None) is None
+
+    def test_there_is_no_default_account_to_bake_one_into(self) -> None:
+        # The guard on the rule rather than on one spelling of it. `argv` takes
+        # the username as a required argument and `steam_username` has no
+        # fallback, so there is nowhere for a real account name to sit.
+        import inspect
+
+        assert inspect.signature(steamcmd_argv).parameters["username"].default is (
+            inspect.Parameter.empty
+        )
+        assert inspect.signature(steam_username).parameters["explicit"].default is None

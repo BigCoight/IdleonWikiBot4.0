@@ -27,7 +27,8 @@ download_depot 1476970 1476971 <manifest id>
 ```
 
 or, with steamcmd already logged in,
-`python -m idleonwikibot recover --run --manifest <id> --username <account>`.
+`python -m idleonwikibot recover --run --manifest <id>`, which reads the Steam
+account name from `$IDLEON_STEAM_USER` so it is not typed or stored here.
 
 ## The list
 

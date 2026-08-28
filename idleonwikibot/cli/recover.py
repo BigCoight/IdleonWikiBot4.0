@@ -23,10 +23,12 @@ from idleonwikibot.store.recover import (
     APP,
     DEPOT,
     DOWNLOAD_PATH,
+    STEAM_USER_VAR,
     SWEEP_DAYS,
     cached_manifests,
     console_command,
     find_steamcmd,
+    steam_username,
     steamcmd_argv,
     within_sweep,
 )
@@ -62,8 +64,9 @@ def add_parser(subcommands: argparse._SubParsersAction[argparse.ArgumentParser])
     )
     recover.add_argument(
         "--username",
-        help="The Steam account that owns the game, for --run. No password: "
-        "steamcmd caches the session from your own first login.",
+        help=f"The Steam account that owns the game, for --run. Defaults to "
+        f"${STEAM_USER_VAR}, so it need not be typed or stored here. No "
+        f"password: steamcmd caches the session from your own first login.",
     )
     recover.set_defaults(handler=run)
 
@@ -103,13 +106,16 @@ def _fetch(args: argparse.Namespace) -> int:
             "After that --run works unattended and no password is ever typed "
             "here. If you unzipped it elsewhere, pass --steamcmd <path>."
         )
-    if not args.username:
+    username = steam_username(args.username)
+    if not username:
         return fail(
-            "--run needs --username <your-steam-account>. There is no password "
-            "argument and never will be: steamcmd uses the session your own "
-            "first login cached."
+            f"--run needs a Steam account name. Pass --username, or set "
+            f"${STEAM_USER_VAR} once so it need not be typed:\n"
+            f"    $env:{STEAM_USER_VAR} = '<your-steam-account>'\n"
+            f"There is no password argument and never will be: steamcmd uses "
+            f"the session your own first login cached."
         )
-    argv = steamcmd_argv(args.manifest, args.username, steamcmd)
+    argv = steamcmd_argv(args.manifest, username, steamcmd)
     print("running, with the session your own login cached:")
     print("    " + " ".join(argv))
     print()
