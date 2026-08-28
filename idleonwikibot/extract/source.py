@@ -222,6 +222,20 @@ def load_bundle(
         GameNotFound: If neither a bundle nor an install could be found.
     """
     if bundle is not None:
+        inside = _bundle_inside(bundle)
+        if inside is not None:
+            # An `app.asar` handed over as the bundle. Read what is in it rather
+            # than the container: hashing the container produces a sha256 that
+            # is not the build's identity, and since the identity is what the
+            # archive keys on (decision 27), the capture files a real build
+            # under a name nothing else will ever agree with. Two recovered
+            # builds were extracted this way on 2026-08-28 and one of them was
+            # reported as an unrecorded build when it was 1.20 all along.
+            return BundleSource(
+                data=inside,
+                origin=f"{bundle}!/{'/'.join(BUNDLE_PATH)}",
+                sha256=_digest(inside),
+            )
         data = bundle.read_bytes()
         return BundleSource(
             data=data, origin=str(bundle), sha256=_digest(data)
@@ -242,6 +256,30 @@ def load_bundle(
         sha256=_digest(data),
         build_id=install.build_id,
     )
+
+
+def _bundle_inside(path: Path) -> bytes | None:
+    """``N.js`` out of an asar, or None when this file is not one.
+
+    Recognised by shape rather than by suffix. A file named `app.asar` that is
+    really a bundle should still be read as one, and a bundle someone renamed
+    should not be taken apart -- the name is the least reliable thing about
+    either.
+    """
+    with path.open("rb") as handle:
+        head = handle.read(16)
+    if len(head) < 16:
+        return None
+    _, _, _, json_length = struct.unpack("<4I", head)
+    # An asar opens with four little-endian sizes and then its JSON header. A
+    # minified bundle read the same way gives a length that is nonsense, so an
+    # implausible one is the tell.
+    if not 0 < json_length < 100_000_000 or json_length > path.stat().st_size:
+        return None
+    try:
+        return AsarArchive(path).read(*BUNDLE_PATH)
+    except (KeyError, UnicodeDecodeError, json.JSONDecodeError, struct.error):
+        return None
 
 
 def _digest(data: bytes) -> str:
