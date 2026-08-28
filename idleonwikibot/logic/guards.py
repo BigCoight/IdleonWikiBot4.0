@@ -35,6 +35,32 @@ _OWN_PROPERTY = "Object.prototype.hasOwnProperty.call("
 #: about the rewriter.
 _CACHE = "cache."
 
+#: Where a container path starts. A guard on one of these is answered from the
+#: path itself; a guard on anything else is answered from what the name holds.
+_ROOTS = ("save.", "cache.", "CustomLists.", "CustomMaps.")
+
+
+def _bound(statement: Statement, bindings: dict[str, str]) -> None:
+    """Record, or clear, what a bare name is holding after this statement.
+
+    Cleared on reassignment as carefully as it is set. `SushiStuff.UniqueSushi`
+    gives `e` the cache and then gives the same `e` a loop bound, and a guard
+    below the second one is not asking about the cache any more.
+    """
+    if not isinstance(statement, Leaf):
+        return
+    parts = _split_top(statement.text, " = ")
+    if len(parts) != 2:
+        return
+    name, value = parts[0].strip(), parts[1].strip()
+    if not name.isidentifier():
+        return
+    if value.startswith(_ROOTS):
+        bindings[name] = value
+    else:
+        bindings.pop(name, None)
+
+
 def property_guards(statements: list[Statement]) -> list[Statement]:
     """`hasOwnProperty(X, "K")` as a membership test, or as a cache probe.
 
@@ -51,19 +77,46 @@ def property_guards(statements: list[Statement]) -> list[Statement]:
     so at the tree the container is `e` and the question cannot be answered.
     By this point it is `cache.DNSM` and it can.
     """
+    return _guarded(statements, {})
+
+
+def _guarded(
+    statements: list[Statement], bindings: dict[str, str]
+) -> list[Statement]:
+    """The pass proper, carrying what each temporary is currently holding.
+
+    The de-aliaser cannot always substitute the temporary away. It refuses when
+    a name is given two different things -- `SushiStuff.UniqueSushi` gives `e`
+    the cache and then a loop bound -- and that refusal is what stopped twelve
+    branches being emptied, so it stays. But it left the guard reading
+    `hasOwnProperty(e, "UNQ_sushi")`, with nothing here able to tell a cache
+    from a save attribute, and 9 cache probes came out as membership tests: the
+    wording decision 65 exists to avoid, because it says *does this key exist*
+    where the game is asking *has this been worked out yet*.
+
+    So the guard looks up what the name is holding, which is what a reader does
+    with the line above. Still one decision in one place -- this pass is the
+    only thing that classifies a guard -- and it is made with the information
+    the reader has.
+    """
     out: list[Statement] = []
     for statement in statements:
         if isinstance(statement, Block):
             out.append(
-                Block(_read_guards(statement.header), property_guards(statement.body))
+                Block(
+                    _read_guards(statement.header, bindings),
+                    _guarded(statement.body, dict(bindings)),
+                )
             )
         else:
-            out.append(Leaf(_read_guards(statement.text)))
+            out.append(Leaf(_read_guards(statement.text, bindings)))
+        _bound(statement, bindings)
     return out
 
 
-def _read_guards(line: str) -> str:
+def _read_guards(line: str, bindings: dict[str, str] | None = None) -> str:
     """Every property guard in one line, rewritten. Others are left alone."""
+    bindings = {} if bindings is None else bindings
     while True:
         start = line.find(_OWN_PROPERTY)
         if start < 0:
@@ -85,6 +138,8 @@ def _read_guards(line: str) -> str:
         head = before[:-1] if negated else before[:-4] if worded else before
         negated = negated or worded
         container, key = arguments[0].strip(), arguments[1].strip()
+        # A guard on a bare temporary asks about whatever the temporary holds.
+        container = bindings.get(container, container)
         line = head + _guard(container, key, negated) + line[end + 1 :]
 
 

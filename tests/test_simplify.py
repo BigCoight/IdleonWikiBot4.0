@@ -7,6 +7,8 @@ read in the body, a value used twice -- are pinned as things it declines to touc
 
 from __future__ import annotations
 
+from idleonwikibot.logic.blocks import _parse, _render
+from idleonwikibot.logic.guards import property_guards
 from idleonwikibot.logic.simplify import simplify
 
 
@@ -424,3 +426,72 @@ class TestALongReadSpelledOverAndOver:
     def test_a_short_read_is_shorter_than_a_name_for_it(self) -> None:
         text = _lines("a = save.X[0]", "b = save.X[0]", "c = save.X[0]")
         assert "_entry" not in simplify(text)
+
+
+class TestAGuardOnATemporary:
+    """The de-aliaser cannot always substitute the temporary away.
+
+    It refuses when a name is given two different things -- `SushiStuff.UniqueSushi`
+    gives `e` the cache and then a loop bound -- and that refusal is what stopped
+    twelve branches being emptied, so it stays. But it left the guard reading
+    `hasOwnProperty(e, "K")` with nothing able to tell a cache from a save
+    attribute, and **9 cache probes came out as membership tests**: the wording
+    decision 65 exists to avoid, because it says *does this key exist* where the
+    game is asking *has this been worked out yet*.
+
+    So the guard looks up what the name is holding, which is what a reader does
+    with the line above.
+    """
+
+    def test_a_guard_on_a_bound_cache_reads_as_a_cache_probe(self) -> None:
+        statements, _ = _parse(
+            [
+                "e = cache.DNSM",
+                'if !Object.prototype.hasOwnProperty.call(e, "K"):',
+                "    save.X = 1",
+            ],
+            0,
+            0,
+        )
+        out = "\n".join(_render(property_guards(statements)))
+        assert "if cache.DNSM.K is not set:" in out
+
+    def test_a_guard_on_a_bound_save_attribute_reads_as_membership(self) -> None:
+        # The other half of decision 65: on an ordinary container the call
+        # really is asking whether a key is present.
+        statements, _ = _parse(
+            [
+                "e = save.Thing",
+                'if Object.prototype.hasOwnProperty.call(e, "K"):',
+                "    save.X = 1",
+            ],
+            0,
+            0,
+        )
+        out = "\n".join(_render(property_guards(statements)))
+        assert 'if "K" in save.Thing:' in out
+
+    def test_a_rebound_name_is_not_the_container_any_more(self) -> None:
+        # `UniqueSushi` gives `e` the cache and then a loop bound. A guard
+        # below the second one is not asking about the cache.
+        statements, _ = _parse(
+            [
+                "e = cache.DNSM",
+                "e = round(9)",
+                'if Object.prototype.hasOwnProperty.call(e, "K"):',
+                "    save.X = 1",
+            ],
+            0,
+            0,
+        )
+        out = "\n".join(_render(property_guards(statements)))
+        assert 'if "K" in e:' in out
+
+    def test_a_name_bound_to_nothing_is_left_as_it_is(self) -> None:
+        statements, _ = _parse(
+            ['if Object.prototype.hasOwnProperty.call(e, "K"):', "    save.X = 1"],
+            0,
+            0,
+        )
+        out = "\n".join(_render(property_guards(statements)))
+        assert 'if "K" in e:' in out

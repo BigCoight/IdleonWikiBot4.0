@@ -859,6 +859,10 @@ def simplify_counted(text: str) -> tuple[str, Spans]:
     statements = _drop_dead_stores(statements)
     statements = _dealias(statements, {})
     statements = property_guards(statements)
+    # Again, because the guard pass resolves a temporary into the container
+    # it holds and the binding above it is then read by nothing. The first
+    # sweep could not know that: it ran while the guard still named `e`.
+    statements = _drop_dead_stores(statements)
     statements = _loop_idiom(statements)
     statements = _split_chains(statements)
     statements = _collapse(statements)
