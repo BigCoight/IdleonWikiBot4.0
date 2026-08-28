@@ -53,6 +53,7 @@ from idleonwikibot.store.sweep import (
     assign_labels,
     parse_list,
     plan,
+    plan_renames,
 )
 from idleonwikibot.store.versions import VersionLabel
 
@@ -412,4 +413,82 @@ def _name(archive: Archive, args: argparse.Namespace, gaps: int) -> int:
             f"{gaps} manifest(s) could not be fetched. A gap shifts every letter "
             f"after it, so check these names rather than trusting them."
         )
+    _rename_generated(archive, args)
     return 0
+
+
+#: Never renamed and never treated as a build's directory. `exported/latest/` is
+#: the newest capture's data, committed and overwritten in place, and a `git
+#: diff` on it is exactly what a patch changed (decision 141).
+KEPT = frozenset({"latest"})
+
+
+def _rename_generated(archive: Archive, args: argparse.Namespace) -> None:
+    """Name `sections/` and `exported/` after the builds they hold.
+
+    Runs at the end of naming because that is when the names exist. Each
+    directory is identified by the sha256 in its own `_manifest.json` rather
+    than by what it is called -- a directory named `1.20a` held the build that
+    is now `1.20b`, and going by the name would have renamed one over another.
+    """
+    labels = {
+        one.sha256: one.label
+        for one in archive.entries()
+        if one.label and not one.label.startswith(one.sha256[:8])
+    }
+    present = _builds_in(args.sections_root)
+    plan = plan_renames(present, labels)
+    if not plan.moves and not plan.duplicates:
+        return
+
+    print()
+    print(f"Naming the generated tree after {len(plan.moves)} build(s).")
+    for root in (args.sections_root, args.exported_root):
+        _apply(root, plan.moves)
+    if plan.duplicates:
+        print(
+            f"  {len(plan.duplicates)} directory(ies) hold a build another "
+            f"directory also holds, and keep their old names: "
+            f"{', '.join(plan.duplicates)}"
+        )
+    if plan.unknown:
+        print(f"  {len(plan.unknown)} not in the archive, left alone")
+
+
+def _builds_in(root: Path) -> dict[str, str]:
+    """Which build each directory holds, read from its own manifest."""
+    found = {}
+    for directory in sorted(p for p in root.iterdir() if p.is_dir()):
+        if directory.name in KEPT:
+            continue
+        manifest = directory / "_manifest.json"
+        if not manifest.is_file():
+            continue
+        try:
+            sha = json.loads(manifest.read_text(encoding="utf-8")).get("sha256")
+        except (OSError, ValueError):
+            continue
+        if sha:
+            found[directory.name] = str(sha)
+    return found
+
+
+def _apply(root: Path, moves: tuple[tuple[str, str], ...]) -> None:
+    """Rename in two passes, so a name one build is leaving can be taken by another.
+
+    `1.20a` was held by the build that is now `1.20b` while the real `1.20a`
+    waited under its hash. A single pass renames one onto the other.
+    """
+    staged = []
+    for old, new in moves:
+        source = root / old
+        if not source.is_dir():
+            continue
+        holding = root / f"{old}.renaming"
+        source.rename(holding)
+        staged.append((holding, root / new))
+    for holding, destination in staged:
+        if destination.exists():
+            print(f"  {destination.name} is occupied; {holding.name} left as it is")
+            continue
+        holding.rename(destination)

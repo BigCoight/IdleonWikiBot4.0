@@ -18,6 +18,7 @@ from idleonwikibot.store.sweep import (
     assign_labels,
     parse_list,
     plan,
+    plan_renames,
 )
 
 NOW = datetime(2026, 8, 28, tzinfo=UTC)
@@ -220,3 +221,40 @@ class TestOneBadBuildDoesNotEndTheRun:
         rendered = SweepReport().render()
         for line in ("fetched", "already held", "could not fetch", "could not keep"):
             assert line in rendered
+
+
+class TestNamingTheGeneratedTree:
+    def test_a_directory_named_for_a_hash_takes_the_label(self) -> None:
+        plan = plan_renames({"399de2ced67d": "39" * 32}, {"39" * 32: "1.20"})
+        assert plan.moves == (("399de2ced67d", "1.20"),)
+
+    def test_one_already_named_is_left_alone(self) -> None:
+        assert plan_renames({"1.20": "39" * 32}, {"39" * 32: "1.20"}).moves == ()
+
+    def test_the_build_is_read_from_the_directory_not_its_name(self) -> None:
+        # The one that matters. `generated/sections/1.20a` held the build that
+        # the sweep renamed to 1.20b, while the real 1.20a sat under its hash.
+        # Going by the name would have renamed one build over another.
+        plan = plan_renames(
+            {"1.20a": "f1" * 32, "25daf0ee63c5": "25" * 32},
+            {"f1" * 32: "1.20b", "25" * 32: "1.20a"},
+        )
+        assert sorted(plan.moves) == [
+            ("1.20a", "1.20b"),
+            ("25daf0ee63c5", "1.20a"),
+        ]
+
+    def test_two_directories_for_one_build_leave_one_named(self) -> None:
+        # Extracted under its hash and again under an old label. Only one can
+        # have the name, and the bytes are regenerable either way.
+        plan = plan_renames(
+            {"1.20": "39" * 32, "399de2ced67d": "39" * 32}, {"39" * 32: "1.20"}
+        )
+        assert plan.duplicates == ("399de2ced67d",)
+        assert plan.moves == ()
+
+    def test_a_build_the_archive_does_not_know_is_left_alone(self) -> None:
+        # Somebody's working directory. This has no business guessing at it.
+        plan = plan_renames({"scratch": "ab" * 32}, {"39" * 32: "1.20"})
+        assert plan.unknown == ("scratch",)
+        assert plan.moves == ()
