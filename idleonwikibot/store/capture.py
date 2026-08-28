@@ -161,7 +161,9 @@ def identify(version: str, sections_root: Path, label: str) -> tuple[str, str | 
     return str(sha256), manifest.get("build_id")
 
 
-def check_stated_version(version: str, sections_root: Path, label: str) -> str | None:
+def check_stated_version(
+    version: str, sections_root: Path, label: str | None
+) -> str | None:
     """Refuse a capture whose label contradicts the version the game states.
 
     A capture is named by a person and identified by a hash, and until now
@@ -190,7 +192,10 @@ def check_stated_version(version: str, sections_root: Path, label: str) -> str |
     if not path.is_file():
         return None
     stated = stated_version(json.loads(path.read_text(encoding="utf-8")))
-    if stated is None or agrees_with(label, stated):
+    # An unlabelled capture has nothing to contradict. The stated version is
+    # still read and reported, because for a build stored by hash it is the
+    # evidence that decides what to relabel it to.
+    if label is None or stated is None or agrees_with(label, stated):
         return stated
     raise CaptureError(
         f"{label} does not match the version this build states about itself.\n"
@@ -205,7 +210,7 @@ def check_stated_version(version: str, sections_root: Path, label: str) -> str |
 
 def capture(
     archive: Archive,
-    label: str,
+    label: str | None,
     version: str,
     sections_root: Path,
     exported_root: Path,
@@ -215,7 +220,13 @@ def capture(
 
     Args:
         archive: Where to write it.
-        label: The name this capture goes under in the version table.
+        label: The name this capture goes under in the version table, or None
+            for a build nobody can name with certainty. None writes **no row**:
+            the capture lives under its short hash and `entries()` shows that
+            hash, because the version table means "a person has said what this
+            build is called" and a hash is not a person saying anything. A
+            recovered build starts here and `archive relabel` promotes it once
+            the name is known.
         version: The directory name under ``sections_root``/``exported_root``.
         sections_root: The live ``sections/`` tree.
         exported_root: The live ``exported/`` tree.
@@ -228,7 +239,7 @@ def capture(
             bundle hash, or if the inputs given belong to a different build.
         LabelConflict: If a different bundle already holds this label.
     """
-    sha256, build_id = identify(version, sections_root, label)
+    sha256, build_id = identify(version, sections_root, label or version)
     stated = check_stated_version(version, sections_root, label)
     roots = {"sections": sections_root / version, "exported": exported_root / version}
 
@@ -248,7 +259,11 @@ def capture(
             data,
             sha256=sha256,
             directory_name=directory_name,
-            label=label,
+            # An unlabelled capture carries its own directory name -- the short
+            # hash -- which is what `VersionEntry.from_json` falls back to when
+            # the version table has no row for it. The two agree rather than one
+            # inventing a name the other would not.
+            label=label or directory_name,
             build_id=build_id,
             existing=existing,
         ),
@@ -257,7 +272,9 @@ def capture(
         stated=stated,
     )
     _store_inputs(archive, sha256, inputs, result)
-    result.labelled = archive.record(result.entry)
+    # No label, no row. The capture is under its hash and stays there until
+    # somebody names it.
+    result.labelled = archive.record(result.entry) if label is not None else False
     result.table = archive.versions.path
     return result
 
