@@ -79,10 +79,27 @@ class VersionLabel:
     sha256: str
     label: str
     steam_build: str | None = None
+    #: The Steam depot manifest this build came from, so it can be fetched
+    #: again. The hash says which build this is; the manifest says where to get
+    #: it. Six captures were destroyed on 2026-08-28 with only the first.
+    manifest: str | None = None
 
     @property
     def short_hash(self) -> str:
         return self.sha256[:12]
+
+
+def _or_none(value: object) -> str | None:
+    """One optional field of a row, as a string, with `false` meaning nobody knows.
+
+    `false` is written rather than the key being left out, so a row shows every
+    field a person could fill in. It has to be read back as None: `str(False)`
+    is `"False"`, a five-character truthy string that reads as a real build id
+    right up to the moment something tries to use it.
+    """
+    if value is None or value is False:
+        return None
+    return str(value)
 
 
 @dataclass(frozen=True)
@@ -111,9 +128,8 @@ class VersionTable:
             VersionLabel(
                 sha256=str(row["sha256"]),
                 label=str(row["label"]),
-                steam_build=(
-                    None if row.get("steam_build") is None else str(row["steam_build"])
-                ),
+                manifest=_or_none(row.get("manifest")),
+                steam_build=_or_none(row.get("steam_build")),
             )
             for row in rows
         ]
@@ -166,6 +182,11 @@ class VersionTable:
             if entry.steam_build is None
             else f'steam_build = "{entry.steam_build}"'
         )
+        manifest = (
+            "manifest = false"
+            if entry.manifest is None
+            else f'manifest = "{entry.manifest}"'
+        )
         # `steam_build = false` rather than omitting the key: an absent key and a
         # build id nobody recorded read the same to tomllib, and a row that shows
         # the field is a row a human can fill in without looking up the format.
@@ -173,7 +194,8 @@ class VersionTable:
             f"{text}\n[[{TABLE}]]\n"
             f'sha256 = "{entry.sha256}"\n'
             f'label = "{entry.label}"\n'
-            f"{build}\n",
+            f"{build}\n"
+            f"{manifest}\n",
             encoding="utf-8",
         )
         return True
@@ -203,7 +225,7 @@ class VersionTable:
                 f"relabel that capture first."
             )
         self._rewrite_label(target.sha256, new)
-        return VersionLabel(target.sha256, new, target.steam_build)
+        return VersionLabel(target.sha256, new, target.steam_build, target.manifest)
 
     def forget(self, sha256: str) -> bool:
         """Drop one row, leaving the rest of the file untouched.

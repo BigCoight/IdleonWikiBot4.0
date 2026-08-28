@@ -478,7 +478,9 @@ class Archive:
         """
         try:
             named = self.versions.record(
-                VersionLabel(entry.sha256, entry.label, entry.steam_build)
+                VersionLabel(
+                    entry.sha256, entry.label, entry.steam_build, entry.manifest
+                )
             )
         except LabelInUse as error:
             raise LabelConflict(str(error)) from error

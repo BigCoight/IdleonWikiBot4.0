@@ -100,6 +100,12 @@ class VersionEntry:
     #: the register is read, and falls back to the short hash -- an unlabelled
     #: capture shows its hash rather than borrowing a name.
     label: str
+    #: The Steam depot manifest this build came from. **This is what makes a
+    #: build re-fetchable**: `download_depot 1476970 1476971 <manifest>` gets
+    #: exactly these bytes back, and without it a lost capture can only be found
+    #: again by matching dates on a web page. Recorded from 2026-08-28, after the
+    #: archive was destroyed and six captures had no way home.
+    manifest: str | None = None
     #: Steam's build id, where the bundle came from a Steam install.
     steam_build: str | None = None
     #: Which shape of exported data the code that captured this was writing.
@@ -144,6 +150,7 @@ class VersionEntry:
         payload: dict[str, Any] = {
             "sha256": self.sha256,
             "directory": self.directory,
+            "manifest": self.manifest,
             "steamBuild": self.steam_build,
             "captured": self.captured,
             "formatVersion": self.format_version,
@@ -188,6 +195,7 @@ class VersionEntry:
             captured=str(payload.get("captured", "")),
             directory=directory,
             label=str(label or stored_label or sha256[:12]),
+            manifest=payload.get("manifest"),
             steam_build=payload.get("steamBuild"),
             format_version=int(payload.get("formatVersion", UNSTAMPED)),
             sections=payload.get("sections"),
