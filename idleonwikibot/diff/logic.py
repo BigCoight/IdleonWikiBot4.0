@@ -24,7 +24,7 @@ from difflib import SequenceMatcher, unified_diff
 from pathlib import Path
 
 from idleonwikibot.diff import reading
-from idleonwikibot.diff.canonical import invented, normalise, unbracketed
+from idleonwikibot.diff.canonical import mask, normalise, unbracketed
 from idleonwikibot.diff.tokens import _meaningful, _span, _tokens, balanced
 from idleonwikibot.diff.whole import MarkedLine, mark
 from idleonwikibot.logic.rules import load_rules
@@ -58,8 +58,12 @@ def _matched(token: str) -> str:
     Masked for matching only. What a fragment *shows* is whatever the build
     wrote, because a reader checking the page against the bundle needs to find
     the name that is in it.
+
+    One line, because :func:`diff.canonical.mask` is where the masking lives and
+    all three comparison paths reach it: two maskers that disagree hide a rename
+    between them.
     """
-    return "~" if invented(token) else token
+    return mask(token)
 
 
 #: Why a rule is shown whole rather than term by term. Said out loud wherever

@@ -131,3 +131,37 @@ def test_the_inserted_factor_is_the_only_line_marked() -> None:
     changed = [row for row in rows if row.mark != " "]
     assert [row.mark for row in changed] == ["+"]
     assert changed[0].text.strip() == inserted
+
+
+def test_a_compiler_rename_marks_no_line_at_all() -> None:
+    # `o` became `_` between 1.19 and 1.20 and the game did nothing. Decision
+    # 150 masked these for the term matcher; this path was built afterwards and
+    # marked four lines of `DamageDealed.Max` for it -- 11 of the 34 changed
+    # lines across the nine rules shown whole on that pair.
+    before = (
+        "for o in range(floor(save.FoodSlotsOwned)):\n"
+        '    if "Blank" != save.EquipmentOrder[2][o]:\n'
+        "        cache.DNSM.DDoTmap = save.ItemDefinitionsGET[str(save.EquipmentOrder[2][o])]"
+    )
+    after = before.replace("[o]", "[_]").replace("for o in", "for _ in")
+    assert [row.mark for row in mark(before, after)] == [" ", " ", " "]
+
+
+def test_a_real_change_on_a_renamed_line_is_still_shown() -> None:
+    # Masking must not swallow the line it happens to sit on: the temporary is
+    # blanked for the match, and the rest of the line still has to differ for
+    # the line to compare equal.
+    before = "cache.DNSM.X = 10 * n.__cast(save.PixelHelperActor[26], pb)._GenINFO[107]"
+    after = "cache.DNSM.X = 20 * n.__cast(save.PixelHelperActor[26], qb)._GenINFO[107]"
+    assert [row.mark for row in mark(before, after)] == ["-", "+"]
+
+
+def test_a_line_shown_as_unchanged_is_the_new_builds_own_text() -> None:
+    # Two builds spell one temporary differently and the line is unchanged, so
+    # only one of the two spellings can be printed. The new one is the version a
+    # reader can look up against the bundle on their disk.
+    before = "return max(1, o) * (1 + StampBonus('a') / 100)"
+    after = "return max(1, _) * (1 + StampBonus('a') / 100)"
+    rows = mark(before, after)
+    assert [row.mark for row in rows] == [" "]
+    assert "max(1, _)" in rows[0].text
