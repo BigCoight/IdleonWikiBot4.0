@@ -142,6 +142,12 @@ class EditLine:
     #: None when the fragment has no settled reading -- see :mod:`diff.reading`.
     reading: str | None
     maths: str
+    #: One line per read of the game, for a change that is a whole conditional
+    #: clause rather than a term. Filled and ``maths`` unused, because a branch
+    #: has no one-line maths: `else if t >= 70 then round(...)` is a price tier
+    #: carrying three reads, and printing it whole is the wall the one-term bar
+    #: exists to remove.
+    beneath: tuple[str, ...] = ()
 
 
 @dataclass(frozen=True, slots=True)
@@ -489,7 +495,8 @@ def _rule_line(change: RuleChange) -> RuleLine:
     good ones beside the whole rule would report the same change twice, and
     printing the broken one is what this exists to stop.
     """
-    if not change.isolated():
+    readable = change.readable()
+    if readable is None:
         return RuleLine(
             kind="changed",
             name=change.rule,
@@ -500,8 +507,13 @@ def _rule_line(change: RuleChange) -> RuleLine:
         kind="changed",
         name=change.rule,
         edits=tuple(
-            EditLine(kind=edit.kind, reading=edit.read(), maths=edit.maths)
-            for edit in change.edits()
+            EditLine(
+                kind=edit.kind,
+                reading=edit.read(),
+                maths=edit.maths,
+                beneath=edit.beneath,
+            )
+            for edit in readable
         ),
     )
 

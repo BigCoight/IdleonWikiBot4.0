@@ -48,7 +48,9 @@ def render_page(page: Page) -> str:
         for edit in rule.edits:
             head = edit.reading or edit.maths
             lines.append(f"        {edit.kind.title():8} {head}")
-            if edit.reading is not None:
+            if edit.beneath:
+                lines.extend(f"                   {one}" for one in edit.beneath)
+            elif edit.reading is not None:
                 lines.append(f"                   {edit.maths}")
         if rule.whole:
             lines.append(f"        ({rule.why})")
@@ -141,6 +143,12 @@ def _rule_list(page: Page) -> list[str]:
         for edit in rule.edits:
             if edit.reading is None:
                 lines += [f"- **{edit.kind.title()}** `{edit.maths}`"]
+            elif edit.beneath:
+                # A branch, so the sentence names it and the reads go one to a
+                # line underneath. There is no single-line maths to print: the
+                # body is the thing that would be a wall.
+                lines += [f"- **{edit.kind.title()}** {edit.reading}"]
+                lines += [f"  - {line}" for line in edit.beneath]
             else:
                 lines += [
                     f"- **{edit.kind.title()}** {edit.reading}",

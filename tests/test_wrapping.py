@@ -9,6 +9,7 @@ from __future__ import annotations
 
 import json
 
+from idleonwikibot.diff.tokens import _tokens
 from idleonwikibot.diff.whole import mark
 from idleonwikibot.diff.wrapping import reads_the_game, wrap
 from idleonwikibot.paths import EXPORTED_ROOT
@@ -165,3 +166,97 @@ def test_a_line_shown_as_unchanged_is_the_new_builds_own_text() -> None:
     rows = mark(before, after)
     assert [row.mark for row in rows] == [" "]
     assert "max(1, _)" in rows[0].text
+
+
+def _bare(text: str) -> list[str]:
+    """Every token but the brackets, which is what the deep pass may drop."""
+    return [one for one in _tokens(text) if one not in "()"]
+
+
+class TestGoingDeeper:
+    """`deep` breaks inside a line, and only where a rule is shown whole."""
+
+    def test_a_right_nested_sum_becomes_one_bonus_per_line(self) -> None:
+        # `ResearchStuff.ResearchEXPmulti` chains 21 bonuses onto one 950
+        # character line. There is nothing at the top level to break at -- the
+        # chain never returns to depth zero -- but inside the brackets it does.
+        line = "return (1 + (Talent(1, 9) + (Companions(4) + save.Thing)))"
+        assert wrap(line, deep=True).splitlines() == [
+            "return (",
+            "    1",
+            "    + Talent(1, 9)",
+            "    + Companions(4)",
+            "    + save.Thing",
+            ")",
+        ]
+
+    def test_a_chain_of_branches_becomes_one_branch_per_line(self) -> None:
+        line = "return if Fn(51) >= 1 then 1000 else if Fn(41) >= 1 then 100 else 1"
+        assert wrap(line, deep=True).splitlines() == [
+            "return if Fn(51) >= 1 then 1000",
+            "    else if Fn(41) >= 1 then 100 else 1",
+        ]
+
+    def test_it_is_off_unless_asked_for(self) -> None:
+        # Decision 163 measured blanket recursion and rejected it: the two sides
+        # then split differently. It is a display step for the block a reader is
+        # shown, never the thing the line pairing matches on.
+        line = "return (1 + (Talent(1, 9) + (Companions(4) + save.Thing)))"
+        assert wrap(line) == line
+
+    def test_a_line_holding_one_read_is_left_alone(self) -> None:
+        line = "return (1 + (save.Thing + 2) / 100)"
+        assert wrap(line, deep=True) == line
+
+    def test_a_flattened_sum_keeps_the_bracket_the_divisor_divides(self) -> None:
+        # `1 + (A + B + ...) / 100` is not `1 + A + B + ... / 100`. Dropping the
+        # sum's own bracket along with the nesting would be a different number.
+        line = "return (1 + (Talent(1, 9) + (Companions(4) + (save.A + save.B))) / 100)"
+        shown = wrap(line, deep=True).splitlines()
+        assert shown[1].strip() == "+ ("
+        assert shown[-1].strip() == ") / 100)"
+        assert [one.strip() for one in shown[2:-1]] == [
+            "Talent(1, 9)",
+            "+ Companions(4)",
+            "+ save.A",
+            "+ save.B",
+        ]
+
+    def test_going_deeper_keeps_every_token_the_build_wrote_in_order(self) -> None:
+        # The deep pass drops the compiler's associativity brackets and nothing
+        # else, so the word-for-word rebuild the shallow pass promises becomes
+        # this: the tokens are the build's own, in order, and only a `(` or `)`
+        # can go. Asserted over every rule of the installed build.
+        rules = json.loads(
+            (EXPORTED_ROOT / "1.20a" / "logic" / "_rules.json").read_text(encoding="utf-8")
+        )
+        for rule in rules.values():
+            for line in rule["formula"].splitlines():
+                shown = wrap(line, deep=True)
+                assert _bare(shown) == _bare(line)
+                assert shown.count("(") <= line.count("(")
+                assert shown.count(")") <= line.count(")")
+
+
+def test_a_product_splits_when_one_factor_holds_both_reads() -> None:
+    # `cache.X *= i * pow(...) * (1 + (save.A[t] - 1) * CustomLists.B[t][2] / 100)`
+    # has three factors and only one of them reads, so the product never split
+    # and its two reads stayed on one 150-character line. Only where a rule is
+    # shown whole: the pairing wants both sides to break the same way.
+    line = (
+        "cache.DNSM.X *= i * pow(1.2, i)"
+        " * (1 + (save.A[t] - 1) * CustomLists.B[t][2] / 100)"
+    )
+    assert wrap(line) == line
+    assert len(wrap(line, deep=True).splitlines()) > 1
+    for shown in wrap(line, deep=True).splitlines():
+        assert _reads_of(shown) <= 1
+
+
+def _reads_of(text: str) -> int:
+    from idleonwikibot.diff.wrapping import CALL, LANGUAGE, MATHS, READ, _body
+
+    body = text[_body(text) :]
+    return len(READ.findall(body)) + sum(
+        1 for name in CALL.findall(body) if name not in MATHS and name not in LANGUAGE
+    )

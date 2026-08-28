@@ -475,25 +475,41 @@ def test_a_fragment_whose_brackets_do_not_close_is_not_a_term() -> None:
     assert not balanced('RoyalG("StatueBon", 2, 0) / 100) * (1 +')
 
 
-def test_a_rule_the_matcher_cut_through_is_shown_whole_and_says_why() -> None:
-    # `KillPerKill` is a procedure, not a formula. Term-slicing it produced
-    # `RoyalG("StatueBon", 2, 0) / 100) * (1 +)`, printed in bold as though it
-    # were a finding. Nobody can do anything with that; a person can diff two
-    # rules by eye.
+def test_a_rule_the_matcher_cut_through_is_read_off_its_line_diff() -> None:
+    # This shape fell back to the whole rule until Task 26. The token matcher
+    # does cut through it -- a `return` repeating a product gives back
+    # `Royal(9) / 100) * (1 +` -- but the *wrapped line* diff lands on the whole
+    # factor, and within one line pair the run has one place to go rather than
+    # several. `KillPerKill` and `RooCatchFishQTY` are the two real cases, and
+    # both were opening their page saying the change could not be isolated.
     result = diff_rules(
         {"Fn.R": "if x:\n    a = 1\nreturn (1 + Comp(4)) * (1 + Other(2))"},
         {"Fn.R": "if x:\n    a = 1\nreturn (1 + Comp(4)) * (1 + Royal(9) / 100) * (1 + Other(2))"},
     )
     (change,) = result.changed
+    assert not all(edit.isolated for edit in change.edits())
+    assert change.isolated()
+    (edit,) = change.readable() or []
+    assert edit.kind == "added"
+    assert edit.maths == "* (1 + Royal(9) / 100)"
+    assert edit.read() == "Royal(9), as a percentage bonus"
+
+
+def test_a_rule_that_was_rewritten_is_still_shown_whole_and_says_why() -> None:
+    # The fallback stays honest. A rule whose body was replaced has no term to
+    # name -- the line route finds a removed `return` and an added one, and
+    # neither reads as a sentence -- and a rule tuned until nothing falls back
+    # is one that will some day summarise a rewrite as a tweak.
+    result = diff_rules(
+        {"Fn.R": "if x:\n    a = 1\nreturn if save.A[1] < Other(2) then 0.05 else 1"},
+        {"Fn.R": 'if x:\n    a = 1\nreturn Fn2("Prefix", 0, 0) * (1 + Other(2) / 100)'},
+    )
+    (change,) = result.changed
     assert not change.isolated()
     rows = change.marked()
-    # The rule is shown whole *and* one read per line, so the change is the one
-    # inserted factor rather than the whole `return` twice over. Before the
-    # wrapping this read `[" ", " ", "-", "+"]` -- 3,580 characters of
-    # KillPerKill to find the 80 that moved.
-    assert [row.mark for row in rows] == [" ", " ", " ", "+", " "]
     assert rows[0].text == "if x:"
-    assert rows[3].text.strip() == "* (1 + Royal(9) / 100)"
+    assert [row.mark for row in rows[:2]] == [" ", " "]
+    assert {row.mark for row in rows[2:]} == {"-", "+"}
     page = changelog.logic_pages(result)[0]
     assert page.rules[0].edits == ()
     assert page.rules[0].why == NOT_ISOLATED
@@ -502,8 +518,8 @@ def test_a_rule_the_matcher_cut_through_is_shown_whole_and_says_why() -> None:
 
 def test_a_rule_shown_whole_prints_no_broken_fragment() -> None:
     result = diff_rules(
-        {"Fn.R": "if x:\n    a = 1\nreturn (1 + Comp(4)) * (1 + Other(2))"},
-        {"Fn.R": "if x:\n    a = 1\nreturn (1 + Comp(4)) * (1 + Royal(9) / 100) * (1 + Other(2))"},
+        {"Fn.R": "if x:\n    a = 1\nreturn if save.A[1] < Other(2) then 0.05 else 1"},
+        {"Fn.R": 'if x:\n    a = 1\nreturn Fn2("Prefix", 0, 0) * (1 + Other(2) / 100)'},
     )
     printed = result.render()
     assert NOT_ISOLATED in printed
@@ -542,3 +558,53 @@ def test_the_three_buckets_account_for_every_term_change() -> None:
     tally = result.readings()
     assert tally.total == sum(len(change.edits()) for change in result.changed)
     assert tally.whole > 0
+
+
+def test_a_factor_appended_inside_a_bracket_reads_as_the_one_term_it_is() -> None:
+    # Part E's own case. `DamageDealed.Max` appends one factor inside a
+    # `max(1, ...)` the top-level wrapping cannot reach, and both 200-character
+    # lines were printed whole to show it. 47 changed line pairs across the
+    # logic changelog are more than 80% identical.
+    before = "cache.DNSM.X = max(1, (1 + Comp(12)) * (1 + 0.5 * Comp(168)))"
+    after = "cache.DNSM.X = max(1, (1 + Comp(12)) * (1 + 0.5 * Comp(168)) * (1 + Comp(170)))"
+    result = diff_rules({"Fn.R": before}, {"Fn.R": after})
+    (change,) = result.changed
+    (edit,) = change.readable() or []
+    assert edit.kind == "added"
+    assert edit.maths == "* (1 + Comp(170))"
+
+
+def test_the_same_term_added_in_two_places_is_one_finding_that_says_twice() -> None:
+    # A conditional bonus is written into both arms of a ternary, so the
+    # compiler produces it twice and the two are one event. It has always been
+    # collapsed; it never said it had been.
+    result = diff_rules(
+        {"Fn.R": "return if x then Comp(4) * Other(2) else Comp(4) * Other(2)"},
+        {
+            "Fn.R": "return if x then Comp(4) * Royal(9) * Other(2)"
+            " else Comp(4) * Royal(9) * Other(2)"
+        },
+    )
+    (change,) = result.changed
+    (edit,) = change.readable() or []
+    assert edit.repeats == 2
+    assert (edit.read() or "").endswith(", twice")
+
+
+def test_a_whole_branch_is_reported_with_its_reads_one_to_a_line() -> None:
+    # The bar's own example, `DungeonCalc.ArcadeCost`. A whole added price tier
+    # carrying three reads and no settled reading for any of them: the branch
+    # names itself and the reads go one to a line, rather than a wall.
+    tier = (
+        'else if t >= 70 then round(max(0.6, 1 - StampBonus("GoldBallz") / 100)'
+        " * (20 + (10 * save.ArcadeUpg[floor(t)]"
+        " + pow(save.ArcadeUpg[floor(t)], 1.92))))"
+    )
+    edit = TermEdit("added", after=tier)
+    assert edit.isolated
+    assert edit.read() == "a branch for `t >= 70`, reading:"
+    assert len(edit.beneath) == 3
+    # The maths is not printed beside it -- the body is the thing that would be
+    # the wall -- so the lines under it are all the reader gets and all they need.
+    assert edit.lines()[0].endswith("a branch for `t >= 70`, reading:")
+    assert len(edit.lines()) == 4

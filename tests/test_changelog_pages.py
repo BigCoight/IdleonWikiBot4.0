@@ -466,3 +466,35 @@ def test_the_app_gives_a_note_the_whole_row() -> None:
     page = changelog.Page(kind="data", slug="CardRepo", title="Card", rows=[row])
     html = _rendered(page)
     assert '<td class="dim" colspan="3">7 more of 87 elements changed</td>' in html
+
+
+def test_a_branch_prints_its_reads_as_sub_bullets_and_no_maths_line() -> None:
+    # A branch has no one-line maths to print: the body is three reads and
+    # printing it beside the sentence puts the wall straight back.
+    page = changelog.Page(
+        kind="logic",
+        slug="DungeonCalc",
+        title="DungeonCalc",
+        rules=[
+            changelog.RuleLine(
+                kind="changed",
+                name="ArcadeCost",
+                edits=(
+                    changelog.EditLine(
+                        kind="added",
+                        reading="a branch for `t >= 70`, reading:",
+                        maths="else if t >= 70 then round(...)",
+                        beneath=('`StampBonus("GoldBallz")`', "`save.ArcadeUpg[t]`"),
+                    ),
+                ),
+            )
+        ],
+    )
+    written = changelog_render.page_markdown(page, changelog.PatchPages("1.19", "1.20", logic=[page]))
+    section = written.split("### `ArcadeCost`", 1)[1]
+    assert "- **Added** a branch for `t >= 70`, reading:" in section
+    assert '  - `StampBonus("GoldBallz")`' in section
+    assert "else if t >= 70 then round(...)" not in section
+    # And the same content reaches the terminal renderer.
+    printed = changelog_render.render_page(page)
+    assert '`StampBonus("GoldBallz")`' in printed

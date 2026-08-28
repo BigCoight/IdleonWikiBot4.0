@@ -725,3 +725,161 @@ bundle loaded fine. Measured before repointing: **all 17 pass against `1.20a`
 and not one asserts a 1.19 value**, which is what "the argument never chose the
 corpus" means in numbers. 1,681 passed with 17 skipped becomes **1,698 passed
 with none**.
+
+---
+
+## Task 26's decisions, awaiting numbers
+
+Recorded under a heading rather than claimed as numbers, per the hazard note in
+`MASTER_STATE.md`. Task 26, 2026-08-28.
+
+**A rule the term matcher cut through gets a second reading, off its own
+wrapped line diff.** Decision 164 measured that exactly 1 of the 10 rules shown
+whole was a repeated-subexpression ternary and concluded the wrapping was the
+whole fix. The count was the right measurement and the wrong question: *which*
+rules matters, and `KillPerKill` and `RooCatchFishQTY` -- one added factor each
+-- were the two a reader most expects a sentence for, both opening their page
+with *"the change could not be isolated to a term"*.
+
+The fix is not a matcher taught to see through a repeat. It is the observation
+that the **line** diff over the wrapped rule already lands on whole factors, and
+that within one line pair `difflib` has one place to put the run where over a
+whole rule it has several. So `changes()` pairs each changed line with the
+near-identical line it rewrote (80% or better), and the ordinary token matcher
+runs over that pair alone.
+
+That is Parts C and E of the brief in one mechanism, and Part E's own example
+falls out of it: `DamageDealed.Max` appends `* (1 + Companions(170 = Magician
+Grub))` inside a `max(1, ...)` the top-level wrapping cannot reach, and the pair
+matcher finds exactly that factor rather than printing two 200-character lines.
+
+**The gate is that every edit must read as a sentence**, not merely balance its
+brackets. The maintainer, 2026-08-28, choosing this over the looser test. The
+line route is a fallback from the fallback and earns its place only by producing
+something better than the rule: under bracket balance alone
+`Summoning.AllMasterclassCostRedux` leaves the fallback and prints its old
+ternary as one **Removed** line carrying four terms, which is the wall the bar
+exists to remove.
+
+Measured on 1.19 -> 1.20: **9 rules shown whole become 7**, six of them leaving
+by this route and four joining from the rule below.
+
+**A fragment holding one of the rewriter's own words is a term only when it
+parses as a whole conditional clause.** Bracket balance has been the test since
+Task 21 and it is not enough one grammar up: `if Spelunk("ShopUpgBonus", 51, 0)
+>= 1 then 1000000000000000000000 else` closes every bracket it opens and is
+plainly half a statement, printed in bold as a finding.
+
+Measured over the archive's 48 adjacent pairs, 466 term edits: 208 read, 126 are
+unbalanced cuts, **70 are balanced and hold a word**, 62 parse with no settled
+reading, 20 neither. Of the 70, **13 are a whole clause and 52 are a slice
+through one**; the remaining 5 parsed only because `_Parser.primary` accepted any
+identifier-shaped token as a name, so a bare `and` or `return` read as a
+reference to something called `and`. A keyword is refused as a name now.
+
+**The parser learns one conditional clause, and the branch names itself while
+its reads go one to a line.** The maintainer, 2026-08-28, asking why
+`else if t >= 70 then round(max(0.6, 1 - StampBonus("GoldBallz") / 100) * ...)`
+would not parse. Two refusals, both deliberate and only one of them about the
+grammar: the maths parses whole already, and even stripped of its conditional it
+gets no sentence, because decision 149 names four arithmetic shapes and all four
+are bonuses. A price tier is not a bonus.
+
+So the clause is parsed and the *condition* is the sentence -- `a branch for
+t >= 70` -- and each read goes on its own line with the arithmetic that is only
+about it, **copied from the build rather than described**:
+
+    - **Added** a branch for `t >= 70`, reading:
+      - `StampBonus("GoldBallz")` -- in `max(0.6, 1 - StampBonus("GoldBallz") / 100)`
+      - `save.ArcadeUpg[floor(t)]` -- in `10 * save.ArcadeUpg[floor(t)]`
+      - `save.ArcadeUpg[floor(t)]` -- in `pow(save.ArcadeUpg[floor(t)], 1.92)`
+
+The context is derived, not chosen: the largest subtree still holding exactly
+that one reference. Naming the arithmetic instead -- "capping the discount at
+0.6" -- was offered and refused, because it means inventing a fifth reading and
+that is decision 22 in a new place.
+
+A clause that reads nothing gets no sentence: `if i == 0 then floor` is the
+matcher's cut with a call's brackets missing, and "a branch that reads nothing"
+is not a finding.
+
+**Bracket recursion is back, conditional, and only where a rule is shown
+whole.** Decision 163 measured blanket recursion and rejected it: `KillPerKill`
+went from 2 marked lines to 5, because the two sides then split differently. The
+objection was real and it was about *matching*. So `wrap(deep=True)` is a
+**display** step used by the block a reader is actually shown, and the shallow
+wrap stays what the line pairing matches on -- deepening the pairing cost
+`DamageDealed.Max` and `Spelunk.SpelunkingEfficiency` their term readings, which
+is decision 163's warning in the place where it applies.
+
+Two things it breaks that the top level cannot. A line still carrying two reads
+is split **inside its one outermost bracket group**, at the additive operators as
+well -- a right-nested sum never returns to depth zero at the top level but does
+inside the brackets, which is what turns `ResearchStuff.ResearchEXPmulti`'s
+`return (1 + (A + (B + ...)))` from one 950-character line of 22 terms into 21
+lines of one. And a **chain of branches** is split one clause per line, because
+`return if A then X else if B then Y else Z` is a list of branches exactly as a
+product is a list of factors.
+
+Measured on 1.19 -> 1.20, terms on one rendered change line, counted on the
+maths with the assignment target excluded (decision 163):
+
+| Terms | Before | After |
+| --- | ---: | ---: |
+| 0 | 13 | 36 |
+| 1 -- correct | 53 | 86 |
+| 2 | 15 | 9 |
+| 3 | 2 | 1 |
+| 4 | 4 | -- |
+| 5 | 2 | -- |
+| 6 or more | **7** | **--** |
+
+**30 of 96 lines carried more than one term; 10 of 132 do.** The ten are named
+rather than hidden: four `TowerStats` lines where two reads sit inside one
+factor and the line has two top-level bracket groups, so there is no single
+group to descend into; three `Spelunk` lines where
+`save.PlayerDATABASE[str(save.GetPlayersUsernames[0])]` is one read nested in
+another's subscript; one `Summoning` condition holding two reads and a nested
+`if`; and one term bullet, `save.RoyalG[3][2] * RoyalG("ArmoryUpgBonus", 79, 0)`,
+which is genuinely one percentage reduction over two reads and already reads as
+one sentence.
+
+**An edit found in more than one place says so, and says only that.** A
+conditional bonus is written into both arms of a ternary, so the compiler
+produces it twice; `_dedupe` has always collapsed the pair and never said it
+had. It reads `, twice` now. **Not "in both branches"**, which the brief's
+example wrote and the fragment cannot support: a fragment does not know its
+neighbours, which is the same reason `reading.moved` refuses to say where a term
+went.
+
+**The masker is one function.** `canonical.mask` is where a compiler temporary
+is blanked, and the term matcher, the rule-level comparison and the whole-rule
+line diff all reach it. Decision 150 warned about this in the abstract; the
+whole-rule path proved it by being built afterwards and inheriting nothing.
+
+**The compiler's associativity brackets are dropped where a rule is shown
+whole, and the sum's own bracket is not.** The maintainer, 2026-08-28, on being
+shown twenty-one closing brackets stacked on one line: *"Those brackets are not
+readable ... Goal number 1 with logic is to make it readable."*
+
+`ResearchStuff.ResearchEXPmulti` chains 21 bonuses, and the compiler writes
+`A + B + C` as `A + (B + (C))`, so the last addend arrived carrying every
+closer at once. Re-wrapping alone could not help: the brackets are in the text
+and the wrapping had promised to rebuild it word for word.
+
+So `wrap(deep=True)` drops them -- **the one place a bracket the build wrote
+does not survive**, and only inside a right-nested chain of `+`. Three limits,
+each of them a wrong number avoided:
+
+- **The chain's own bracket stays.** The line reads `1 + (A + B + ...) / 100`;
+  flattening that one away as well gives `1 + A + B + ... / 100`, and the
+  divisor then divides the last bonus rather than the sum.
+- **Only `+`.** `A - (B + C)` is `A - B - C`, and redistributing a sign is an
+  edit rather than a rewrap.
+- **Display only, and only where a rule is shown whole.** The shallow wrap the
+  line pairing matches on is untouched, and so is `_rules.json`.
+
+The word-for-word rebuild becomes a narrower promise, asserted over every rule
+of the installed build: **the tokens are the build's own and in order, and only
+a bracket can go.** The changed line in `ResearchEXPmulti` is now
+`+ Spelunk("ShopUpgBonus", 63, 0)` where it was two 950-character walls.

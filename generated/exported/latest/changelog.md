@@ -1,6 +1,6 @@
 # 1.20 -> 1.20b
 
-Written 2026-08-28 19:54:15.
+Written 2026-08-28 20:35:15.
 
 Compared using **at-the-time artefacts, as each capture recorded them**.
 

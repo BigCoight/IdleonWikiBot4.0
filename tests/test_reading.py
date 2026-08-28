@@ -266,3 +266,57 @@ def test_a_term_that_gained_a_second_call_is_not_the_same_object() -> None:
 def test_a_fragment_naming_no_call_is_never_matched_as_a_move() -> None:
     # Two bare constants are not the same object just because neither names one.
     assert reading.named("+ 5") is None
+
+
+ARCADE = (
+    'else if t >= 70 then round(max(0.6, 1 - StampBonus("GoldBallz") / 100)'
+    " * (20 + (10 * save.ArcadeUpg[floor(t)]"
+    " + pow(save.ArcadeUpg[floor(t)], 1.92))))"
+)
+
+
+class TestAWholeBranch:
+    """A conditional clause is not a term, and it is not nothing either."""
+
+    def test_the_condition_is_the_sentence(self) -> None:
+        # The maths parses on its own; what it has no reading for is the body,
+        # because the four shapes that get named are all bonuses and this is a
+        # price. So the branch says which branch it is and stops there.
+        assert reading.read(ARCADE) == "a branch for `t >= 70`, reading:"
+
+    def test_each_read_gets_a_line_with_the_maths_that_is_only_about_it(self) -> None:
+        # The largest subtree still holding that one reference, so nothing is
+        # chosen and nothing is described -- every character is the build's.
+        assert reading.beneath(ARCADE) == (
+            '`StampBonus("GoldBallz")` -- in `max(0.6, 1 - StampBonus("GoldBallz") / 100)`',
+            "`save.ArcadeUpg[floor(t)]` -- in `10 * save.ArcadeUpg[floor(t)]`",
+            "`save.ArcadeUpg[floor(t)]` -- in `pow(save.ArcadeUpg[floor(t)], 1.92)`",
+        )
+
+    def test_an_ordinary_term_has_nothing_beneath_it(self) -> None:
+        assert reading.beneath("+ Companions(171 = Armadillo)") == ()
+
+    def test_a_branch_that_reads_nothing_gets_no_sentence(self) -> None:
+        # The matcher's cut with a call's brackets missing. "A branch that reads
+        # nothing" is not a finding.
+        assert reading.read("if i == 0 or t == 1 and i == 5 then floor") is None
+
+    def test_half_a_branch_is_not_a_term_however_its_brackets_close(self) -> None:
+        # 52 of the 70 balanced fragments holding one of the rewriter's own
+        # words are this: a slice through a statement whose brackets happen to
+        # balance, printed in bold as a finding.
+        half = 'if Spelunk("ShopUpgBonus", 51, 0) >= 1 then 1000000000000000000000 else'
+        assert reading.holds_word(half)
+        assert reading.parse(half) is None
+        assert not TermEdit("added", after=half).isolated
+
+    def test_a_keyword_is_not_a_name(self) -> None:
+        # `primary` accepted any identifier-shaped token, so a bare `and` parsed
+        # as a reference to something called `and`.
+        for word in ("and", "return", "else"):
+            assert reading.parse(word) is None
+
+    def test_a_condition_may_sit_inside_its_own_brackets(self) -> None:
+        # The rewriter writes `if(A == 1 and B == 2)`, and an expression parser
+        # stops dead on the first `==`.
+        assert reading.parse("if(Fn(1) == 1 and t == 25) then save.A[2]") is not None
