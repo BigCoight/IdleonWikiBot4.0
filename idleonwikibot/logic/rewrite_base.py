@@ -39,7 +39,13 @@ MATH_FUNCTIONS = frozenset(
 )
 
 #: Engine accessors whose only argument is the name of the thing being read.
-STATE_ACCESSORS = frozenset({"getGameAttribute", "getReserved", "getValueForScene"})
+#: `getValueForScene` is **not** here, and that is the point: it takes two
+#: arguments -- the attribute and a key within it -- where these take one.
+#: Read as one of them it dropped the key and prefixed the attribute twice,
+#: so `getValueForScene(save.SceneEvents_n, "_DefaultExpType")` printed as
+#: `save.save.SceneEvents_n`: a name that does not exist, and the only
+#: string the whole corpus lost. One rule, `ArbitraryCode.LevelReqPortals`.
+STATE_ACCESSORS = frozenset({"getGameAttribute", "getReserved"})
 
 #: Game attributes that hold data the game *ships* rather than the player's own
 #: progress. Everything else read through `getGameAttribute` is save state.

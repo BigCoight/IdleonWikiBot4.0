@@ -41,6 +41,7 @@ removing scaffolding the compiler put in.
 from __future__ import annotations
 
 import re
+from collections.abc import Iterator
 
 from idleonwikibot.logic.blocks import (
     Block,
@@ -64,24 +65,44 @@ from idleonwikibot.logic.spans import Spans, resolve_spans
 # -- pass 1: de-alias --------------------------------------------------------
 
 
-def _dealias(statements: list[Statement], inherited: dict[str, str]) -> list[Statement]:
+def _dealias(
+    statements: list[Statement],
+    inherited: dict[str, str],
+    unreachable: dict[str, str] | None = None,
+) -> list[Statement]:
     """Substitute container aliases away, block by block.
 
     ``aliases`` is copied per block so an alias set inside a loop does not leak
     out of it, while an alias set outside is still visible within -- which is how
     the compiler's own scoping works.
+
+    **A name whose value is read where the substitution cannot reach is left
+    alone** (:func:`_out_of_reach`). Dropping such a line loses game logic
+    rather than tidying it: `Ninja.ActionREQ` sets `r` in both arms of a
+    ternary, and `save.Ninja[floor(t)][0]` is a bare container path, so the
+    `else` arm's assignment was recorded as an alias and dropped -- while the
+    use, being *after* the block, kept the bare `r`. The page showed an `else:`
+    with nothing under it. **12 rules on 1.20b**, and the only defect found all
+    session where the page silently omits what the game does.
     """
-    aliases = dict(inherited)
+    settled = _settled(statements) if unreachable is None else unreachable
+
+    aliases = dict(inherited) if inherited else dict(settled)
     out: list[Statement] = []
     for statement in statements:
         if isinstance(statement, Block):
-            out.append(Block(_apply_aliases(statement.header, aliases), _dealias(statement.body, aliases)))
+            out.append(
+                Block(
+                    _apply_aliases(statement.header, aliases),
+                    _dealias(statement.body, aliases, settled),
+                )
+            )
             continue
         assignment = _assignment(statement.text)
         if assignment is not None and _is_temp(assignment[0]):
             target, value = assignment
             resolved = _apply_aliases(value, aliases)
-            if _is_container_path(resolved):
+            if _is_container_path(resolved) and settled.get(target) == resolved:
                 # `e = save.DNSM`: record it and drop the line. Every later use of
                 # `e` becomes the path itself.
                 aliases[target] = resolved
@@ -91,6 +112,87 @@ def _dealias(statements: list[Statement], inherited: dict[str, str]) -> list[Sta
             aliases.pop(target, None)
         out.append(Leaf(_apply_aliases(statement.text, aliases)))
     return out
+
+
+def _settled(statements: list[Statement]) -> dict[str, str]:
+    """Names that are one and the same container path at every assignment.
+
+    **The condition under which dropping an assignment cannot lose anything.**
+    Substituting one path for a name is right at every use only if the name
+    means that path at every use; a name assigned two different paths in two
+    branches has a use that neither substitution fits, so it is not aliased and
+    both lines stay.
+
+    The alternative -- alias positionally and veto only where a *use* is out of
+    the block's reach -- was measured and kept losing: 4 rules still came out
+    with a branch emptied, because a read can hide on the left of an assignment
+    (`s.NjaDN1 = r` reads `s`) or inside a block header. Being right here is
+    worth 39 extra alias lines across 1,070 rules.
+    """
+    values: dict[str, set[str]] = {}
+    for target, value in _assignments(statements):
+        if _is_temp(target):
+            values.setdefault(target, set()).add(value)
+    return {
+        name: next(iter(seen))
+        for name, seen in values.items()
+        if len(seen) == 1 and _is_container_path(next(iter(seen)))
+    }
+
+
+def _assignments(statements: list[Statement]) -> Iterator[tuple[str, str]]:
+    """Every assignment in a rule, blocks included, as target and value."""
+    for statement in statements:
+        if isinstance(statement, Block):
+            yield from _assignments(statement.body)
+            continue
+        found = _assignment(statement.text)
+        if found is not None:
+            yield found
+
+
+def _drop_dead_stores(statements: list[Statement]) -> list[Statement]:
+    """Remove an assignment overwritten at the same level before any read.
+
+    `e = save.DNSM` followed by `e = Talent(3) + 1` writes a value nothing ever
+    sees. Dropping it is safe whatever the two values are, which is why it is
+    its own rule rather than a case of the aliasing above -- and it is what
+    keeps the aliaser's new caution from costing tidiness.
+    """
+    out: list[Statement] = []
+    for index, statement in enumerate(statements):
+        if isinstance(statement, Block):
+            out.append(Block(statement.header, _drop_dead_stores(statement.body)))
+            continue
+        found = _assignment(statement.text)
+        if (
+            found is not None
+            and _is_temp(found[0])
+            # The store is dead; the *call* on its right is not. A
+            # `_customBlock_` writes to the game's cache, so dropping the line
+            # would drop that write -- the same guard `_drop_repeats` uses.
+            and _repeatable(statement.text)
+            and _overwritten(statements[index + 1 :], found[0])
+        ):
+            continue
+        out.append(statement)
+    return out
+
+
+def _overwritten(rest: list[Statement], name: str) -> bool:
+    """Whether the very next thing done with ``name`` is to write it again."""
+    for statement in rest:
+        if isinstance(statement, Block):
+            return False
+        found = _assignment(statement.text)
+        if found is not None and found[0] == name:
+            # `_ = _ + 1` overwrites *and* reads, so the earlier value is what
+            # it is built from and dropping it would drop that.
+            return name not in _NAMES.findall(found[1])
+        if name in _NAMES.findall(statement.text):
+            return False
+    return False
+
 
 # -- pass 2: the loop idiom --------------------------------------------------
 
@@ -423,6 +525,10 @@ def _drop_repeats(statements: list[Statement]) -> list[Statement]:
     return out
 
 
+#: A bare identifier, for finding where a short name is read.
+_NAMES = re.compile(r"(?<![\w.])([A-Za-z_]\w*)")
+
+
 #: Anything shaped like a call, so a repeat is judged by what it calls.
 _CALLED = re.compile(r"([A-Za-z_]\w*)\s*\(")
 
@@ -457,6 +563,7 @@ def simplify_counted(text: str) -> tuple[str, Spans]:
     """
     lines = text.split("\n")
     statements, _ = _parse(lines, 0, 0)
+    statements = _drop_dead_stores(statements)
     statements = _dealias(statements, {})
     statements = property_guards(statements)
     statements = _loop_idiom(statements)

@@ -289,10 +289,17 @@ class TestADeadRepeat:
         )
         assert simplify(body) == body
 
-    def test_two_different_assignments_are_both_kept(self) -> None:
+    def test_a_value_overwritten_before_it_is_read_is_dropped(self) -> None:
+        # Not the same rule as the repeat above and worth its own line: the two
+        # values differ, so this is not "said twice" -- it is a store nothing
+        # ever sees, which is dead whatever the two values are. Only where the
+        # right-hand side can be skipped; a call that writes to the game's cache
+        # is kept, which the test above pins.
         body = _lines(
             "_ = str(save.UserInfo[0])",
             "_ = str(save.UserInfo[1])",
             "return save.A[_] + save.B[_]",
         )
-        assert simplify(body) == body
+        assert simplify(body) == _lines(
+            "_ = str(save.UserInfo[1])", "return save.A[_] + save.B[_]"
+        )

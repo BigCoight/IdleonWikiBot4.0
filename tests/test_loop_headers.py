@@ -92,7 +92,14 @@ class TestTheSpecimen:
         body = real_decipherer.decipher("Breeding", "ShinyBonusS").formula
         # Two `for (` headers, three initialisers and a `new l()` before this.
         assert "for t in range(4):" in body
-        assert "cache.DNSM.ShinyBonusS = new StringMap()" in body
+        # `r.ShinyBonusS = new StringMap()`, not `cache.DNSM.ShinyBonusS`. `r`
+        # aliases two different paths in this rule -- `cache.DNSM` and
+        # `cache.DNSM.ShinyBonusS` -- so substituting either everywhere would be
+        # wrong in the other place, and the de-aliaser leaves it alone. That
+        # caution is what stopped twelve rules losing a whole branch; the cost
+        # is 77 rules that still show a one-letter alias, and recovering those
+        # wants a scope *and order* analysis rather than this one.
+        assert "ShinyBonusS = new StringMap()" in body
         assert "for o in range(len(CustomLists.PetStats[" in body
         # And nothing left spelling a loop the old way.
         assert "for (" not in body

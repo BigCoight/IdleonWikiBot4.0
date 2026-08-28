@@ -107,6 +107,14 @@ READ = re.compile(r"\b(?:save|cache|CustomLists|CustomMaps)\.")
 #: introduces gets its own line rather than being folded silently into another.
 CALL = re.compile(r"\b([A-Za-z_]\w*)\s*\(")
 
+#: Where a block header may be broken. The joins the condition itself has, and
+#: nothing else: a condition is one thing a reader reads as one thing.
+CONDITIONS = (" and ", " or ")
+
+#: A line that opens a block. Its `:` belongs on the line that opens it, so it
+#: is kept off both the read pass and the width backstop.
+_HEADER = re.compile(r"^\s*(if|elif|else|for|while)\b.*:\s*$")
+
 #: What a continuation line is indented by, beyond its statement's own indent.
 CONTINUATION = "    "
 
@@ -151,9 +159,69 @@ def wrap(text: str, deep: bool = False, width: int = 0) -> str:
     """
     found: list[str] = []
     for line in text.splitlines():
-        for one in _wrapped(line, deep):
-            found.extend(_within(one, width) if width else [one])
+        head, note = _without_note(line)
+        broken = (
+            _header(head, width)
+            if _opens_a_block(head)
+            else [
+                out
+                for one in _wrapped(head, deep)
+                for out in (_within(one, width) if width else [one])
+            ]
+        )
+        broken[0] += note
+        found.extend(broken)
     return "\n".join(found)
+
+
+def _without_note(line: str) -> tuple[str, str]:
+    """A line and its span note, kept apart so the note is never broken.
+
+    Task 29 writes ``# walks save.ChestOrder[9..17]`` after a loop header. Wrap
+    it like anything else and a reader gets ``# walks save.ChestOrder[0..floor(``
+    with ``- 1]`` on the line below -- a comment cut in half, which is worse than
+    a long one. ``#`` occurs nowhere in the 1,070 rendered rules, so finding one
+    is unambiguous.
+    """
+    at = line.find("  # ")
+    return (line[:at], line[at:]) if at >= 0 else (line, "")
+
+
+def _opens_a_block(line: str) -> bool:
+    """Whether the line is an `if`/`for`/`while` header rather than a value."""
+    return bool(_HEADER.match(line))
+
+
+def _header(line: str, width: int) -> list[str]:
+    """A block header, broken only where a condition really joins.
+
+    **Never by the read rule and never by the width.** A condition is one thing
+    a reader reads as one thing, and breaking it mid-call put the ``:`` three
+    lines below the ``if`` -- 60 rules on 1.20b. It breaks at ``and`` and ``or``,
+    which are the joins the condition itself has, or not at all: 76 headers are
+    over 120 characters and a header with no ``and`` in it stays long rather
+    than being cut somewhere that means nothing.
+    """
+    if width and len(line) <= width:
+        return [line]
+    indent = " " * (len(line) - len(line.lstrip())) + CONTINUATION
+    pieces = _factors(line, CONDITIONS)
+    if len(pieces) < 2:
+        # The compiler brackets a whole condition -- `if (A and B and C):` --
+        # so at the top level there is nothing to break at and the joins are
+        # one level in. The `:` and the closing bracket stay with the last.
+        inner = _group(line)
+        if inner is None:
+            return [line]
+        pieces = _factors(line, CONDITIONS, *inner)
+        if len(pieces) < 2:
+            return [line]
+        return [line[: pieces[0][1]]] + [
+            indent + line[at:end] for at, end in pieces[1:-1]
+        ] + [indent + line[pieces[-1][0] : pieces[-1][1]] + line[inner[1] :]]
+    return [line[pieces[0][0] : pieces[0][1]]] + [
+        indent + line[at:end] for at, end in pieces[1:]
+    ]
 
 
 def _within(line: str, width: int) -> list[str]:
