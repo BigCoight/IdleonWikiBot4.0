@@ -252,3 +252,47 @@ class TestTheCollapseWillNotStrandAName:
         # one, since re-reading a container gives the same container.
         text = "s = save.A[0] + 1\nfor r in range(s):\n    save.Y = s"
         assert simplify(text) == text
+
+
+def _lines(*statements: str) -> str:
+    """A rule body from its statements, so no fixture has to spell an escape."""
+    return "\n".join(statements)
+
+
+class TestADeadRepeat:
+    """The compiler sets one scratch name twice in a row, and the second is dead.
+
+    The name is read twice in each fixture, so the collapse pass leaves it
+    standing and what is under test is the repeat and nothing else.
+    """
+
+    def test_an_identical_assignment_just_before_is_dropped(self) -> None:
+        # `_ = str(save.UserInfo[0])` twice running. 23 such lines across 1.20b
+        # once the Haxe cast around the use was gone and the inliner stopped
+        # swallowing the first of them.
+        body = _lines(
+            "_ = str(save.UserInfo[0])",
+            "_ = str(save.UserInfo[0])",
+            "return save.A[_] + save.B[_]",
+        )
+        assert simplify(body) == _lines(
+            "_ = str(save.UserInfo[0])", "return save.A[_] + save.B[_]"
+        )
+
+    def test_a_repeat_of_something_that_writes_is_kept(self) -> None:
+        # A `_customBlock_` call writes to the game's own cache, so a second one
+        # is a second write, and dropping it would be dropping that.
+        body = _lines(
+            's = Summoning("VaultUpgBonus", 5, 0)',
+            's = Summoning("VaultUpgBonus", 5, 0)',
+            "return save.A[s] + save.B[s]",
+        )
+        assert simplify(body) == body
+
+    def test_two_different_assignments_are_both_kept(self) -> None:
+        body = _lines(
+            "_ = str(save.UserInfo[0])",
+            "_ = str(save.UserInfo[1])",
+            "return save.A[_] + save.B[_]",
+        )
+        assert simplify(body) == body

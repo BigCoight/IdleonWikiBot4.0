@@ -251,6 +251,25 @@ class Expressions(Idioms):
         if name in TRANSPARENT_CALLS and len(args) == 1:
             return args[0]
 
+        # `js.Boot.__cast(x, Pa)` is `x`. The cast is the Haxe compiler proving
+        # a type to itself; the second argument is a minified class name that is
+        # reshuffled every build, which is why `diff.canonical` has always had to
+        # mask it. 414 sites on 1.20b, and none of them says anything about the
+        # game -- it is 38 characters of every read of an actor's behaviour.
+        if name == "__cast" and len(args) == 2:
+            return args[0]
+
+        # `x.behaviors.getBehavior("ActorEvents_713")` is one thing, so it reads
+        # as one: `x.ActorEvents_713`. Measured on 1.20b, **18 behaviours and 18
+        # `PixelHelperActor` slots pair one to one** -- no behaviour is fetched
+        # off two actors and no actor holds two -- so nothing is lost by putting
+        # the name where the field it owns can be seen next to it.
+        if name == "getBehavior" and len(args) == 1 and callee.type == "member_expression":
+            owner = self._field(callee, "object")
+            behaviour = args[0].strip('"')
+            if owner is not None and behaviour.isidentifier():
+                return f"{self._behaviour_owner(owner)}.{behaviour}"
+
         # Reading a named piece of game state reads better as the name itself.
         if name in STATE_ACCESSORS and args:
             attribute = args[0].strip('"')
@@ -310,6 +329,15 @@ class Expressions(Idioms):
         if len(args) != 2:
             return None
         return f"{args[1]} not in {args[0]}"
+
+    def _behaviour_owner(self, owner: Node) -> str:
+        """The actor a behaviour is fetched off, without its `.behaviors`.
+
+        `save.PixelHelperActor[26].behaviors` is the actor's behaviour bag, and
+        naming the bag as well as the behaviour says the same thing twice.
+        """
+        shown = self._node(owner)
+        return shown.removesuffix(".behaviors")
 
     def _engine_call(self, owner: str, name: str, args: list[str]) -> str:
         """A call on a class the bundle names, printed as what it is.

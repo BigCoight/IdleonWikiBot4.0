@@ -140,6 +140,7 @@ def _canonical_line(line: str) -> str:
     tokens = _CTOKEN.findall(line.strip())
     tokens = ["and" if t == "&&" else "or" if t == "||" else t for t in tokens]
     tokens = _fuse_signs(tokens)
+    tokens = _engine_noise(tokens)
     tokens = _flip_comparisons(tokens)
     tokens = _membership(tokens)
     return " " * indent + _join(tokens)
@@ -164,6 +165,91 @@ def _fuse_signs(tokens: list[str]) -> list[str]:
             out.append(token)
             index += 1
     return out
+
+
+def _engine_noise(tokens: list[str]) -> list[str]:
+    """Drop the Haxe cast and fold a behaviour fetch, as the rewriter now does.
+
+    **The archive is why this is here.** Task 33 taught the rewriter that
+    `js.Boot.__cast(x, Pa)` is `x` and that
+    `x.behaviors.getBehavior("ActorEvents_713")` is `x.ActorEvents_713`. Every
+    one of the archive's 49 captures holds the *old* spelling, so without this a
+    comparison across the change reports **136 rules changed and nothing the
+    game did** -- decision 40's failure exactly, which is why decision 40 says
+    the diff normalises both sides rather than the reformat being staged behind
+    a capture.
+
+    Applied to text, so it reaches an archived capture that no parse tree
+    survives for.
+    """
+    out: list[str] = []
+    index = 0
+    while index < len(tokens):
+        if tokens[index] == "__cast" and tokens[index + 1 : index + 2] == ["("]:
+            inner, stop = _first_argument(tokens, index + 1)
+            if inner is not None:
+                # The cast wrapper goes and its value stays, `n .` included:
+                # `n . __cast ( x , Pa )` leaves just `x`.
+                while out and out[-1] in (".", "n"):
+                    out.pop()
+                out.extend(_engine_noise(inner))
+                index = stop
+                continue
+        if (
+            tokens[index : index + 2] == [".", "getBehavior"]
+            and tokens[index + 2 : index + 3] == ["("]
+        ):
+            inner, stop = _first_argument(tokens, index + 2)
+            if inner is not None and len(inner) == 1 and inner[0].startswith('"'):
+                if out[-2:] == [".", "behaviors"]:
+                    del out[-2:]
+                out.extend([".", inner[0].strip('"')])
+                index = stop
+                continue
+        out.append(tokens[index])
+        index += 1
+    return out
+
+
+def _first_argument(
+    tokens: list[str], opener: int
+) -> tuple[list[str] | None, int]:
+    """The tokens of the first argument of the call opening at ``opener``.
+
+    Returns them and the index just past the closing bracket, or ``(None, 0)``
+    if the brackets do not close -- an archived rule can be a fragment.
+    """
+    depth = 0
+    first: list[str] = []
+    index = opener
+    while index < len(tokens):
+        token = tokens[index]
+        if token in "([":
+            depth += 1
+            if depth == 1:
+                index += 1
+                continue
+        elif token in ")]":
+            depth -= 1
+            if depth == 0:
+                return first, index + 1
+        elif token == "," and depth == 1:
+            # Everything after the first argument is the cast's type or the
+            # behaviour's spare arguments, and neither is shown.
+            depth_after = depth
+            while index < len(tokens):
+                if tokens[index] in "([":
+                    depth_after += 1
+                elif tokens[index] in ")]":
+                    depth_after -= 1
+                    if depth_after == 0:
+                        return first, index + 1
+                index += 1
+            return None, 0
+        if depth >= 1:
+            first.append(token)
+        index += 1
+    return None, 0
 
 
 def _flip_comparisons(tokens: list[str]) -> list[str]:

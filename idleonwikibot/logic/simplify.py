@@ -384,6 +384,59 @@ def _drop_self_assign(statements: list[Statement]) -> list[Statement]:
     return out
 
 
+#: Calls a repeated assignment may hold and still be dead. Everything here
+#: returns a value and touches nothing; the game's own `_customBlock_` functions
+#: write to its cache, so a repeat of one of those is not a repeat of nothing.
+PURE_CALLS = frozenset({"str", "floor", "round", "ceil", "min", "max", "len", "abs"})
+
+#: What a dead repeat is allowed to read. The four prefixes decisions 23 and 65
+#: put on a read, so the test agrees with what the page says.
+_PURE_READ = re.compile(r"^[\s\w.\[\]\"',+\-*/()]*$")
+
+
+def _drop_repeats(statements: list[Statement]) -> list[Statement]:
+    """Remove an assignment identical to the statement just before it.
+
+    The compiler writes a comma expression that sets the same scratch name twice
+    in a row -- `_ = str(save.UserInfo[0])` and then `_ = str(save.UserInfo[0])`
+    -- and once the Haxe cast around the use is gone (Task 33) the second is left
+    standing where the inliner used to swallow it. Measured on 1.20b: **23 such
+    lines across the corpus, every one of them `name = str(<a save path>)`.**
+
+    Only where the value can be read twice for the same answer. `str(save.X)` can;
+    a `_customBlock_` call writes to the game's cache, and dropping a second one
+    of those would be dropping a write.
+    """
+    out: list[Statement] = []
+    for statement in statements:
+        if isinstance(statement, Block):
+            out.append(Block(statement.header, _drop_repeats(statement.body)))
+            continue
+        previous = out[-1] if out and not isinstance(out[-1], Block) else None
+        if (
+            previous is not None
+            and previous.text.strip() == statement.text.strip()
+            and _repeatable(statement.text)
+        ):
+            continue
+        out.append(statement)
+    return out
+
+
+#: Anything shaped like a call, so a repeat is judged by what it calls.
+_CALLED = re.compile(r"([A-Za-z_]\w*)\s*\(")
+
+
+def _repeatable(text: str) -> bool:
+    """Whether running this line twice gives what running it once gives."""
+    assignment = _assignment(text)
+    if assignment is None:
+        return False
+    value = assignment[1]
+    calls = _CALLED.findall(value)
+    return all(one in PURE_CALLS for one in calls) and bool(_PURE_READ.match(value))
+
+
 # -- entry point -------------------------------------------------------------
 
 
@@ -410,6 +463,7 @@ def simplify_counted(text: str) -> tuple[str, Spans]:
     statements = _split_chains(statements)
     statements = _collapse(statements)
     statements = _drop_self_assign(statements)
+    statements = _drop_repeats(statements)
     # After the collapse, because that is what puts the loop's real bound into
     # the `range(...)` header -- before it the bound is often still a temporary,
     # and `range(o)` says nothing a reader can use.

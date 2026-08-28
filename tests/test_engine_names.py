@@ -85,11 +85,13 @@ class TestWhatEachReceiverBecomes:
     def test_a_constructor_says_what_it_makes(self) -> None:
         assert rule("return new l();") == "return new StringMap()"
 
-    def test_the_haxe_runtime_is_left_exactly_as_it_is(self) -> None:
-        # 415 sites of deliberate residue (decision 61). Naming the receiver
-        # would rewrite every one of them for a category this project has
-        # decided not to touch.
-        assert rule("return n.__cast(t, i);") == "return n.__cast(t, i)"
+    def test_the_haxe_cast_goes_and_its_value_stays(self) -> None:
+        # Decision 61 left `js.Boot` unnamed and, with it, 415 sites of
+        # `n.__cast(x, T)`. Naming the receiver was the wrong question: the cast
+        # is the compiler proving a type to itself and its value is the whole of
+        # what it means, so it is dropped rather than qualified. `js.Boot` is
+        # still not named -- there is nothing left of it to name.
+        assert rule("return n.__cast(t, i);") == "return t"
 
     def test_a_bare_member_of_the_script_helper_keeps_a_qualifier(self) -> None:
         # A *call* drops the receiver; a plain member must not, or `mpx` would
