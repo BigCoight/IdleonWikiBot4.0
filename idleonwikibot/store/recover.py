@@ -40,6 +40,7 @@ somebody's note.
 
 from __future__ import annotations
 
+import os
 import pathlib
 import shutil
 import struct
@@ -245,6 +246,24 @@ STEAMCMD_PATHS = (
     r"C:\Program Files\steamcmd\steamcmd.exe",
     r"C:\Program Files (x86)\steamcmd\steamcmd.exe",
 )
+
+
+#: Where the Steam account name is read from when it is not on the command line.
+#: The maintainer, 2026-08-28: the username is not to be in the package
+#: anywhere. It is not a secret the way a password is, but it is theirs and not
+#: the project's, and a default baked into a file is a value somebody else picks
+#: up by cloning. An environment variable belongs to the machine.
+STEAM_USER_VAR = "IDLEON_STEAM_USER"
+
+
+def steam_username(explicit: str | None = None) -> str | None:
+    """The Steam account to log in as, or None when nobody has said.
+
+    `--username` first, then the environment. Never a file in this repository
+    and never a default: an account name that is wrong fails at Steam, and one
+    that belongs to somebody else should not be reachable by cloning.
+    """
+    return explicit or os.environ.get(STEAM_USER_VAR) or None
 
 
 def find_steamcmd(extra: str | None = None) -> str | None:

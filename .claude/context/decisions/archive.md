@@ -1044,3 +1044,12 @@ and the alternative — a hash-only capture — would fill the archive with a lo
 tail nobody can ever name.
 
 `--years` survives as an optional bound for a run somebody wants to keep short.
+
+**The Steam account name is read from the environment, never from the tree.**
+The maintainer, 2026-08-28, supplying it: "I don't want that in the package
+anywhere." It is not a secret the way a password is, but it is theirs and not the
+project's, and a value baked into a file is one somebody else picks up by
+cloning. `recover --run` and `sweep` take `--username` first and fall back to
+`$IDLEON_STEAM_USER`; there is no default, because an account that belongs to
+somebody else should not be reachable at all. The password rule is unchanged and
+stricter: `steamcmd_argv` has no password argument and is not to grow one.

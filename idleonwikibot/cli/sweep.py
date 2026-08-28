@@ -35,7 +35,14 @@ from idleonwikibot.logic.report import Decipherer
 from idleonwikibot.repos.version import Version
 from idleonwikibot.store.archive import Archive, LabelConflict
 from idleonwikibot.store.capture import CaptureError, GameInputs, capture
-from idleonwikibot.store.recover import APP, DEPOT, find_steamcmd, steamcmd_argv
+from idleonwikibot.store.recover import (
+    APP,
+    DEPOT,
+    STEAM_USER_VAR,
+    find_steamcmd,
+    steam_username,
+    steamcmd_argv,
+)
 from idleonwikibot.store.stated_version import SECTION, stated_version
 from idleonwikibot.store.sweep import (
     SWEEP_YEARS,
@@ -73,7 +80,11 @@ def add_parser(subcommands: argparse._SubParsersAction[argparse.ArgumentParser])
         "RANDOlist states no version, and stops there. A date is a guess about "
         "where the version banner starts; the banner itself is not.",
     )
-    sweep.add_argument("--username", help="The Steam account steamcmd logs in as.")
+    sweep.add_argument(
+        "--username",
+        help=f"The Steam account steamcmd logs in as. Defaults to "
+        f"${STEAM_USER_VAR}, so it need not be typed or stored here.",
+    )
     sweep.add_argument("--steamcmd", help="Where steamcmd.exe is, if not conventional.")
     sweep.add_argument(
         "--list", type=Path, default=LIST, help=f"The manifest list. Default {LIST}."
@@ -154,17 +165,21 @@ def run(args: argparse.Namespace) -> int:
     steamcmd = find_steamcmd(args.steamcmd)
     if steamcmd is None:
         return fail("steamcmd was not found. `recover --run` explains how to get it.")
-    if not args.username:
+    username = steam_username(args.username)
+    if not username:
         return fail(
-            "--username <your-steam-account>. There is no password argument and "
-            "never will be: steamcmd uses the session your own login cached."
+            f"No Steam account name. Pass --username, or set ${STEAM_USER_VAR} "
+            f"once so it need not be typed:\n"
+            f"    $env:{STEAM_USER_VAR} = '<your-steam-account>'\n"
+            f"There is no password argument and never will be: steamcmd uses "
+            f"the session your own login cached."
         )
 
     report = SweepReport(skipped=len(held))
     for position, published in enumerate(wanted, start=1):
         print()
         print(f"[{position}/{len(wanted)}] {published.when:%Y-%m-%d %H:%M}  {published.gid}")
-        if not _one(archive, args, steamcmd, published, report):
+        if not _one(archive, args, steamcmd, username, published, report):
             break
 
     print()
@@ -176,6 +191,7 @@ def _one(
     archive: Archive,
     args: argparse.Namespace,
     steamcmd: str,
+    username: str,
     published: Published,
     report: SweepReport,
 ) -> bool:
@@ -192,7 +208,7 @@ def _one(
         2026-08-28 is to stop at the first one rather than probe past it.
     """
     started = time.monotonic()
-    depot = _fetch(steamcmd, args.username, published.gid)
+    depot = _fetch(steamcmd, username, published.gid)
     if depot is None:
         print("    could not fetch -- Valve has pruned it")
         report.gaps.append(published.gid)
