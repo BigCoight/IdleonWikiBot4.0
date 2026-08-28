@@ -912,6 +912,57 @@ def _replace_read(statements: list[Statement], path: str, name: str) -> list[Sta
         for one in statements
     ]
 
+
+#: What the compiler's scratch register is called once `_` has gone. `_` means
+#: "I am not used" to everyone who has ever written Python, and this one is
+#: used -- read on the next line, and often several lines further down. It is
+#: not named after what it holds, because it holds a different thing each time
+#: the compiler reaches for it; `temp` is what it is.
+SCRATCH = "temp"
+
+#: The compiler's scratch register as it arrives: a bare underscore, never part
+#: of a longer name and never a member.
+_SCRATCH_USE = re.compile(r"(?<![\w.])_(?![\w])")
+
+
+def _named_scratch(statements: list[Statement]) -> list[Statement]:
+    """Rename the bare `_` the compiler uses as a scratch register.
+
+    The maintainer: *"Should never use _ as a variable name ... _ is also
+    ambiguous to a human reader."* It is worse than ambiguous. Every other
+    one-letter name the compiler picks says nothing; `_` says something, and
+    the thing it says is false -- 267 lines across 43 rules read `_` after
+    assigning it.
+
+    Renamed to `temp`, and not to anything derived from what it holds, because
+    it holds a different thing each time the compiler reaches for it:
+    `Spelunk.ShopUpgBonus` gives it a cache probe, then `true`, then an empty
+    list, then a running total. One register, reused, and `temp` says exactly
+    that. Numbered only if the rule already has a `temp` of its own.
+    """
+    if not any(_SCRATCH_USE.search(one) for one in _render(statements)):
+        return statements
+    taken = {
+        name
+        for line in _render(statements)
+        for name in _NAMES.findall(line)
+    }
+    name, suffix = SCRATCH, 2
+    while name in taken:
+        name, suffix = f"{SCRATCH}{suffix}", suffix + 1
+    return _rescratched(statements, name)
+
+
+def _rescratched(statements: list[Statement], name: str) -> list[Statement]:
+    return [
+        Block(
+            _SCRATCH_USE.sub(name, one.header), _rescratched(one.body, name)
+        )
+        if isinstance(one, Block)
+        else Leaf(_SCRATCH_USE.sub(name, one.text))
+        for one in statements
+    ]
+
 def simplify_counted(text: str) -> tuple[str, Spans]:
     """:func:`simplify`, plus what the span pass wrote and what it refused.
 
@@ -940,6 +991,7 @@ def simplify_counted(text: str) -> tuple[str, Spans]:
     # values under one name. The shape is settled first; the naming is the last
     # thing that happens to it.
     statements = _named_counters(statements)
+    statements = _named_scratch(statements)
     # After the counters, so a hoisted read cannot be given a name the
     # counter pass is about to hand to a loop.
     statements = _name_repeats(statements)

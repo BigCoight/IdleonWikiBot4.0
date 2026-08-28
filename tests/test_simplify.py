@@ -289,7 +289,10 @@ class TestTheCollapseWillNotStrandAName:
         # value `_` held four lines earlier. Measured on `Spelunk.ShopUpgBonus`,
         # which is where this arrived once the header parsed properly.
         text = "_ = []\ne = _\ncache.DNSM.X = _"
-        assert simplify(text) == text
+        # Spelled out rather than asserted equal to the input: the scratch
+        # register is renamed on the way out, so identity would now fail for a
+        # reason that has nothing to do with the fold this pins.
+        assert simplify(text) == "temp = []\ne = temp\ncache.DNSM.X = temp"
 
     def test_a_name_overwritten_after_the_fold_is_still_folded(self) -> None:
         # The compiler reuses two-letter names constantly. Once `o` is written
@@ -330,7 +333,7 @@ class TestADeadRepeat:
             "return save.A[_] + save.B[_]",
         )
         assert simplify(body) == _lines(
-            "_ = str(save.UserInfo[0])", "return save.A[_] + save.B[_]"
+            "temp = str(save.UserInfo[0])", "return save.A[temp] + save.B[temp]"
         )
 
     def test_a_repeat_of_something_that_writes_is_kept(self) -> None:
@@ -355,7 +358,7 @@ class TestADeadRepeat:
             "return save.A[_] + save.B[_]",
         )
         assert simplify(body) == _lines(
-            "_ = str(save.UserInfo[1])", "return save.A[_] + save.B[_]"
+            "temp = str(save.UserInfo[1])", "return save.A[temp] + save.B[temp]"
         )
 
 
@@ -589,3 +592,52 @@ class TestNegatingACondition:
 
     def test_two_comparisons_are_not_one_question(self) -> None:
         assert negated("a < b < c").startswith("not ")
+
+
+class TestTheScratchRegisterIsNamed:
+    """The maintainer: *"Should never use _ as a variable name ... _ is also
+    ambiguous to a human reader."*
+
+    It is worse than ambiguous. Every other one-letter name the compiler picks
+    says nothing; `_` says something, and the thing it says is false -- **267
+    lines across 43 rules** read `_` after assigning it.
+
+    Renamed to `temp`, and not to anything derived from what it holds, because
+    it holds a different thing each time the compiler reaches for it:
+    `Spelunk.ShopUpgBonus` gives it a cache probe, then `true`, then an empty
+    list, then a running total. One register, reused, and `temp` says that.
+
+    Each fixture reads the name twice, so the collapse pass leaves it standing
+    and the rename is what is under test.
+    """
+
+    def test_the_scratch_register_gets_a_name(self) -> None:
+        # Arithmetic rather than a bare container path, or the de-alias pass
+        # claims it first and substitutes it away entirely -- which is a better
+        # page still, and a different transform.
+        assert simplify(
+            _lines("_ = max(0, save.A[0])", "return save.B[_] + save.C[_]")
+        ) == _lines(
+            "temp = max(0, save.A[0])", "return save.B[temp] + save.C[temp]"
+        )
+
+    def test_a_member_called_underscore_is_not_the_register(self) -> None:
+        # `save.A._` is a field the game named, not the compiler's scratch name,
+        # and renaming it would be renaming the game's own data.
+        text = _lines("save.B = save.A._", "save.C = save.A._")
+        assert simplify(text) == text
+
+    def test_the_rename_runs_last(self) -> None:
+        # `temp` is four letters, and the dead-store and collapse passes only
+        # rewrite one- and two-letter names. Renaming before them would take the
+        # register out of their reach: this is a store nothing ever reads, and
+        # it is still dropped.
+        assert simplify(
+            _lines(
+                "_ = str(save.X[0])",
+                "_ = str(save.X[1])",
+                "return save.A[_] + save.B[_]",
+            )
+        ) == _lines(
+            "temp = str(save.X[1])", "return save.A[temp] + save.B[temp]"
+        )
