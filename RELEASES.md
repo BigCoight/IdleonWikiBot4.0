@@ -45,8 +45,6 @@ release that made the move says so in its own entry.
 
 ## 4.33.0 — 2026-08-28
 
-**Format version 3 → 4.** The shape of the exported data changed, so a comparison spanning this release reports our own models as the game's until the older capture is re-derived.
-
 - A capture records the Steam depot manifest it came from, in `versions.toml`
   and in the register. The hash says which build a capture is; only the manifest
   says where to get those bytes back, and it is what lets a long fetch resume.
