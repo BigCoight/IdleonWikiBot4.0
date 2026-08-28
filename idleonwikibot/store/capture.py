@@ -271,6 +271,7 @@ def capture(
             label=label or directory_name,
             build_id=build_id,
             manifest_id=manifest_id,
+            stated=stated,
             existing=existing,
         ),
         written=written,
@@ -295,6 +296,7 @@ def _entry(
     label: str,
     build_id: str | None,
     manifest_id: str | None,
+    stated: str | None,
     existing: VersionEntry | None,
 ) -> VersionEntry:
     """The register line for one capture: what it holds, counted from what landed.
@@ -315,6 +317,7 @@ def _entry(
         label=label,
         steam_build=build_id,
         manifest=manifest_id,
+        stated=stated,
         format_version=format_version(),
         sections=manifest.get("extracted"),
         repositories=None if data is None else len(data),

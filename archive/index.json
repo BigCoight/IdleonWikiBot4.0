@@ -10,7 +10,9 @@
       "repositories": 150,
       "assets": 18311,
       "rules": 1070,
-      "blobs": 16570
+      "blobs": 16570,
+      "manifest": "7476548045608738099",
+      "stated": "1.20"
     }
   ]
 }

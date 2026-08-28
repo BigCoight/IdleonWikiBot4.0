@@ -13,7 +13,6 @@ why a label cannot be decided one build at a time.
 from __future__ import annotations
 
 import argparse
-import json
 import shutil
 import subprocess
 import time
@@ -33,7 +32,6 @@ from idleonwikibot.repos.version import Version
 from idleonwikibot.store.archive import Archive, LabelConflict
 from idleonwikibot.store.capture import CaptureError, GameInputs, capture
 from idleonwikibot.store.recover import APP, DEPOT, find_steamcmd, steamcmd_argv
-from idleonwikibot.store.stated_version import SECTION, stated_version
 from idleonwikibot.store.sweep import (
     SWEEP_YEARS,
     Published,
@@ -187,7 +185,7 @@ def _one(
             Version(short, args.sections_root, strict=False),
             args.exported_root / short,
         )
-        capture(
+        result = capture(
             archive,
             label=None,
             version=short,
@@ -196,9 +194,7 @@ def _one(
             inputs=GameInputs(bundle=source.data, pak=pak) if pak else None,
             manifest_id=published.gid,
         )
-        report.fetched.append(
-            Swept(published.gid, source.sha256, _stated(args.sections_root, short))
-        )
+        report.fetched.append(Swept(published.gid, source.sha256, result.stated))
         print(f"    captured in {time.monotonic() - started:.0f}s")
     except (CaptureError, LabelConflict, GameNotFound, PakError, OSError) as error:
         print(f"    kept nothing: {error}")
@@ -239,17 +235,6 @@ def _pak_in(depot: Path) -> Pak | None:
         return None
 
 
-def _stated(sections_root: Path, version: str) -> str | None:
-    """What a freshly extracted build says its release is."""
-    path = sections_root / version / f"{SECTION}.json"
-    if not path.is_file():
-        return None
-    try:
-        return stated_version(json.loads(path.read_text(encoding="utf-8")))
-    except (OSError, ValueError):
-        return None
-
-
 def _name(archive: Archive, args: argparse.Namespace, gaps: int) -> int:
     """The second pass: name every swept build, in publication order.
 
@@ -257,7 +242,7 @@ def _name(archive: Archive, args: argparse.Namespace, gaps: int) -> int:
     run and can be asked for on its own with ``--names-only``.
     """
     builds = [
-        Swept(one.manifest, one.sha256, _stated(args.sections_root, one.directory))
+        Swept(one.manifest, one.sha256, one.stated)
         for one in archive.entries()
         if one.manifest is not None
     ]

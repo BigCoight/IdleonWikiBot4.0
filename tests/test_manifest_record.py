@@ -72,6 +72,38 @@ class TestTheManifestIsKeptWithTheCapture:
         assert VersionEntry.from_json(bare.to_json()).manifest is None
 
 
+class TestTheStatedVersionIsKeptToo:
+    def test_a_capture_records_what_the_build_states(self, tmp_path: Path) -> None:
+        # A capture stores four files and `RANDOlist` is not one of them, so
+        # without this the only copy is in `generated/`, which is scratch.
+        # Naming a swept run reads it long after the scratch is gone.
+        sections = tmp_path / "sections"
+        extracted(sections, "1.20")
+        (sections / "1.20" / "RANDOlist.json").write_text(
+            json.dumps([["Royal_Guardian_v1.20"]]), encoding="utf-8"
+        )
+        result = capture(
+            Archive(tmp_path / "archive"),
+            label="1.20",
+            version="1.20",
+            sections_root=sections,
+            exported_root=tmp_path / "exported",
+        )
+        assert result.entry.stated == "1.20"
+        assert Archive(tmp_path / "archive").entries()[0].stated == "1.20"
+
+    def test_a_build_that_states_nothing_records_nothing(self, tmp_path: Path) -> None:
+        extracted(tmp_path / "sections", "1.20")
+        result = capture(
+            Archive(tmp_path / "archive"),
+            label="1.20",
+            version="1.20",
+            sections_root=tmp_path / "sections",
+            exported_root=tmp_path / "exported",
+        )
+        assert result.entry.stated is None
+
+
 class TestTheVersionTableCarriesItToo:
     def test_the_row_written_holds_the_manifest(self, tmp_path: Path) -> None:
         table = VersionTable(tmp_path / "versions.toml")

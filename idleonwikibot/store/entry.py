@@ -106,6 +106,11 @@ class VersionEntry:
     #: again by matching dates on a web page. Recorded from 2026-08-28, after the
     #: archive was destroyed and six captures had no way home.
     manifest: str | None = None
+    #: The release the build's own data states, from `RANDOlist`. Kept on the
+    #: entry because a capture stores four files and that section is not one of
+    #: them -- so without this, the only copy lives in `generated/`, which is
+    #: scratch. Naming a swept run needs it long after the scratch is gone.
+    stated: str | None = None
     #: Steam's build id, where the bundle came from a Steam install.
     steam_build: str | None = None
     #: Which shape of exported data the code that captured this was writing.
@@ -151,6 +156,7 @@ class VersionEntry:
             "sha256": self.sha256,
             "directory": self.directory,
             "manifest": self.manifest,
+            "stated": self.stated,
             "steamBuild": self.steam_build,
             "captured": self.captured,
             "formatVersion": self.format_version,
@@ -196,6 +202,7 @@ class VersionEntry:
             directory=directory,
             label=str(label or stored_label or sha256[:12]),
             manifest=payload.get("manifest"),
+            stated=payload.get("stated"),
             steam_build=payload.get("steamBuild"),
             format_version=int(payload.get("formatVersion", UNSTAMPED)),
             sections=payload.get("sections"),
