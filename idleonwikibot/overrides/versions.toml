@@ -42,11 +42,19 @@ label = "1.19"
 steam_build = "23860451"
 
 [[version]]
-sha256 = "25daf0ee63c5671616098975381af8a453f7eb664a3e78d2f676bdf7602d0932"
+sha256 = "399de2ced67d88edcbbacce07f1aecd00fed5943595e0941c5eea42c968aebce"
 label = "1.20"
+steam_build = false
+manifest = "7317111908606784190"
+
+[[version]]
+sha256 = "25daf0ee63c5671616098975381af8a453f7eb664a3e78d2f676bdf7602d0932"
+label = "1.20a"
 steam_build = "24933264"
+manifest = "1658369253347520411"
 
 [[version]]
 sha256 = "f189f5ea766555d151885a94883e7495f8b6258b61d10f0efc08c86ed9a3693e"
-label = "1.20a"
+label = "1.20b"
 steam_build = "24938667"
+manifest = "7476548045608738099"

@@ -72,6 +72,61 @@ class TestTheManifestIsKeptWithTheCapture:
         assert VersionEntry.from_json(bare.to_json()).manifest is None
 
 
+class TestAnUnnamedCaptureIsStillInTheRegister:
+    def test_it_gets_a_line_even_with_no_label(self, tmp_path: Path) -> None:
+        # It used to write every artefact, its bundle and its pak, and leave no
+        # row saying they were there -- 19 MB on disk and invisible to
+        # `archive list`, to the sweep's resume, and to the naming pass. Being
+        # in the register is a fact about what the archive holds; having a name
+        # is a fact about what somebody has decided to call it.
+        extracted(tmp_path / "sections", "1.20")
+        archive = Archive(tmp_path / "archive")
+        capture(
+            archive,
+            label=None,
+            version="1.20",
+            sections_root=tmp_path / "sections",
+            exported_root=tmp_path / "exported",
+            manifest_id=GID,
+        )
+        entries = Archive(tmp_path / "archive").entries()
+        assert [one.short_hash for one in entries] == ["aaaaaaaaaaaa"]
+        assert entries[0].manifest == GID
+
+    def test_it_is_still_not_named(self, tmp_path: Path) -> None:
+        # The register gains a line; the version table does not.
+        extracted(tmp_path / "sections", "1.20")
+        archive = Archive(tmp_path / "archive")
+        result = capture(
+            archive,
+            label=None,
+            version="1.20",
+            sections_root=tmp_path / "sections",
+            exported_root=tmp_path / "exported",
+        )
+        assert result.labelled is False
+        assert Archive(tmp_path / "archive").versions.rows() == []
+
+    def test_a_sweep_can_resume_past_it(self, tmp_path: Path) -> None:
+        # The point of the register line: a ten-hour run that stops halfway
+        # asks the archive which manifests it already has.
+        extracted(tmp_path / "sections", "1.20")
+        capture(
+            Archive(tmp_path / "archive"),
+            label=None,
+            version="1.20",
+            sections_root=tmp_path / "sections",
+            exported_root=tmp_path / "exported",
+            manifest_id=GID,
+        )
+        held = {
+            one.manifest
+            for one in Archive(tmp_path / "archive").entries()
+            if one.manifest is not None
+        }
+        assert held == {GID}
+
+
 class TestTheStatedVersionIsKeptToo:
     def test_a_capture_records_what_the_build_states(self, tmp_path: Path) -> None:
         # A capture stores four files and `RANDOlist` is not one of them, so

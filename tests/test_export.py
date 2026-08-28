@@ -121,9 +121,20 @@ def _archived_labels() -> list[str]:
     by itself the day a second capture lands, rather than someone
     remembering to edit this string.
     """
+    from idleonwikibot.paths import SECTIONS_ROOT
     from idleonwikibot.store.archive import Archive
 
-    return [entry.label for entry in Archive().entries()]
+    # By the name `sections/` holds, which is the label for a capture made by
+    # `update` and the short hash for one made by the depot sweep -- a swept
+    # build has no name until the run that fetched it ends. A capture whose
+    # sections have been cleaned away is left out: there is nothing to build.
+    names = []
+    for entry in Archive().entries():
+        for name in (entry.label, entry.directory):
+            if (SECTIONS_ROOT / name).is_dir():
+                names.append(name)
+                break
+    return names
 
 
 class TestRegistry:

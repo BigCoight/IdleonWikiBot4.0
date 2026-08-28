@@ -97,8 +97,18 @@ class TestTheTableEnforcesIt:
         for row in VersionTable().rows():
             assert check(row.label) == row.label
 
-    def test_the_release_and_its_hotfix_are_what_the_table_holds(self) -> None:
+    def test_a_release_in_the_table_is_lettered_without_gaps(self) -> None:
+        # The property, not a pinned list. It used to read `== ["", "a"]` and
+        # went red the day a third 1.20 build was recovered from Steam -- the
+        # scheme was working exactly as intended and the test said otherwise.
+        from string import ascii_lowercase
+
+        from idleonwikibot.store.labels import LABEL
         from idleonwikibot.store.versions import VersionTable
 
         labels = [row.label for row in VersionTable().rows()]
-        assert suffixes(labels, "1.20") == ["", "a"]
+        releases = {match.group(1) for one in labels if (match := LABEL.match(one))}
+        assert releases, "the table holds no labels to check"
+        for release in releases:
+            found = suffixes(labels, release)
+            assert found == ["", *ascii_lowercase[: len(found) - 1]]

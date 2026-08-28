@@ -220,6 +220,15 @@ class VersionTable:
             Empty when nothing was displaced.
         """
         check(entry.label)
+        # A sweep knows the manifest it downloaded; it does not know Steam's
+        # build id, which only an installed copy reports. So a build id already
+        # recorded for this hash is carried across rather than blanked -- the
+        # sweep is authoritative about names, not about facts it never had.
+        known = next((row for row in self.rows() if row.sha256 == entry.sha256), None)
+        if entry.steam_build is None and known is not None:
+            entry = VersionLabel(
+                entry.sha256, entry.label, known.steam_build, entry.manifest
+            )
         displaced = [
             row.short_hash
             for row in self.rows()

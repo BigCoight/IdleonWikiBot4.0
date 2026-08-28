@@ -279,9 +279,14 @@ def capture(
         stated=stated,
     )
     _store_inputs(archive, sha256, inputs, result)
-    # No label, no row. The capture is under its hash and stays there until
-    # somebody names it.
-    result.labelled = archive.record(result.entry) if label is not None else False
+    # No label, no row in the version table -- but the register always gets a
+    # line, because what the archive holds is not the same question as what
+    # somebody has decided to call it.
+    if label is None:
+        archive.register(result.entry)
+        result.labelled = False
+    else:
+        result.labelled = archive.record(result.entry)
     result.table = archive.versions.path
     return result
 

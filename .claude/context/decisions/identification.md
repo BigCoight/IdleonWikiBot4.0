@@ -1047,3 +1047,26 @@ a capture, because `archive capture` reads the default output.
 
 **`logic --with-proposals` prints the atlas's reach, not only its own count.**
 A count of marks says how much was shown and not how much there is to show.
+
+**An `app.asar` handed over as the bundle is opened, not hashed.**
+`extract <path>/app.asar` is the natural thing to type when a build is a depot
+download rather than an install, and `load_bundle` took the explicit-path branch
+and hashed the container. The `sha256` is the archive's identity (decision 27),
+so that files a real build under a name nothing else will ever agree with.
+
+It did. Two builds recovered from Steam on 2026-08-28 were extracted that way and
+reported as unrecorded; one of them hashes to `25daf0ee63c5`, which is `1.20` and
+had been in the version table all along. Both hashes are 64 hex characters and
+neither looks wrong on its own — the only thing that gave it away was `source`,
+which read `app.asar` where a correct extraction reads
+`app.asar!/distBuild/static/game/N.js`.
+
+Recognised by header shape rather than by suffix, so a bundle somebody renamed is
+still read as a bundle and a truncated file is read as given rather than guessed
+at.
+
+**`false` in the version table reads back as nothing, not as `"False"`.** A row
+writes `steam_build = false` when nobody knows the id, so that the field shows in
+a row a person can fill in. `str(False)` is a five-character truthy string that
+reads as a real build id right up to the moment something tries to use it. Both
+optional fields go through one reader now.

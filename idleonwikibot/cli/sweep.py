@@ -16,6 +16,7 @@ import argparse
 import shutil
 import subprocess
 import time
+from datetime import UTC, datetime
 from pathlib import Path
 
 from idleonwikibot.cli.common import (
@@ -28,6 +29,8 @@ from idleonwikibot.export.run import export_all
 from idleonwikibot.extract.pak import Pak, PakError, load_pak
 from idleonwikibot.extract.runner import extract_bundle
 from idleonwikibot.extract.source import GameInstall, GameNotFound, load_bundle
+from idleonwikibot.logic.markdown import write_all
+from idleonwikibot.logic.report import Decipherer
 from idleonwikibot.repos.version import Version
 from idleonwikibot.store.archive import Archive, LabelConflict
 from idleonwikibot.store.capture import CaptureError, GameInputs, capture
@@ -46,6 +49,10 @@ from idleonwikibot.store.versions import VersionLabel
 #: The hand-transcribed manifest list. SteamDB serves 403 to a fetch and a
 #: browser attempt crashed the client, so the list is a paste kept in the repo.
 LIST = Path("docs/steam-manifests.md")
+
+#: Where a build the list does not mention is sorted. Last, not first: it
+#: cannot take a letter off a build whose date is known.
+_LAST = datetime.max.replace(tzinfo=UTC)
 
 
 def add_parser(subcommands: argparse._SubParsersAction[argparse.ArgumentParser]) -> None:
@@ -185,6 +192,12 @@ def _one(
             Version(short, args.sections_root, strict=False),
             args.exported_root / short,
         )
+        # The rules, too. `logic-diff` and `changelog` compare saved rules
+        # rather than re-reading a bundle, so a capture without them can never
+        # be compared to anything -- which is most of the reason to hold two
+        # years of builds at all. Written here, while the bundle is to hand.
+        print("    deciphering")
+        write_all(short, args.exported_root / short / "logic", Decipherer(short, source.data))
         result = capture(
             archive,
             label=None,
@@ -241,10 +254,27 @@ def _name(archive: Archive, args: argparse.Namespace, gaps: int) -> int:
     Reads the archive rather than the run, so it works after an interrupted
     run and can be asked for on its own with ``--names-only``.
     """
-    builds = [
-        Swept(one.manifest, one.sha256, one.stated)
+    # Publication order, which is not capture order. `entries()` is ordered by
+    # when the archive got each build -- a recovered 1.20 fetched today sits
+    # after a 1.20b captured last week -- and the letters count through the
+    # order the developer shipped in. The list is the authority on that.
+    when = {
+        one.gid: one.when
+        for one in (
+            parse_list(args.list.read_text(encoding="utf-8"))
+            if args.list.is_file()
+            else []
+        )
+    }
+    held = [
+        (one.manifest, one)
         for one in archive.entries()
         if one.manifest is not None
+    ]
+    unlisted = [one.short_hash for gid, one in held if gid not in when]
+    builds = [
+        Swept(gid, one.sha256, one.stated)
+        for gid, one in sorted(held, key=lambda pair: when.get(pair[0]) or _LAST)
     ]
     if not builds:
         print()
@@ -253,6 +283,11 @@ def _name(archive: Archive, args: argparse.Namespace, gaps: int) -> int:
 
     print()
     print(f"Naming {len(builds)} build(s) in publication order.")
+    if unlisted:
+        print(
+            f"  {len(unlisted)} not in {args.list} and sorted last, so their "
+            f"letters are guesses: {', '.join(unlisted)}"
+        )
     for named in assign_labels(builds, gaps=gaps):
         if named.label is None:
             print(f"  {named.build.short}  -- states nothing, keeps its hash")
