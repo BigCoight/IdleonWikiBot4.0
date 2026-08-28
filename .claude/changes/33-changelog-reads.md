@@ -1,7 +1,11 @@
 ---
 task: 33
 bump: minor
-format: false
+# 147 rules render differently across this boundary -- the layout, the
+# counters, the ladders, the membership tests and the named reads. Decision
+# 96's mechanism: the reader is warned rather than left to read a reformat
+# as a change the game made.
+format: true
 ---
 - **Every rule this project shows now goes through one layout.** The 1,070 rule
   pages, the app's rule browser and the changelog block used three different
@@ -43,3 +47,45 @@ format: false
 `exported/latest/` changes **56 markdown pages and nothing else** --
 `_rules.json`, `repo/`, `list/` and `ts/` are all byte-identical, which is the
 boundary decision 52 draws.
+- **A loop counter is called `index`.** The compiler numbers its locals with
+  whatever letter is free, so the corpus was full of `for s in range(9)` and,
+  worse, `for _ in range(5)` -- which says "I am not used" to every Python
+  reader while the body goes on to use it. A counter over a range is an index,
+  which is the one name in this package that comes from the code rather than
+  from a guess. **129 rules**; the other 34 keep their letter because something
+  after the loop still reads it.
+- **A ladder of three arms or more is written out.** `Minehead.Button_uHave`
+  chained 59 `?:` arms into a single line of **2,568 characters**; it is 118
+  short branches now, longest line 204. **90 rules.** A choice between two
+  values is still shown as one value.
+- **An or-chain of equality tests is one question.** `Summoning.VaultUpgBonus`
+  asked `t == 32 or t == 1 or ...` thirty times and now asks `t in (32, 1, ...)`
+  once, keeping the game's order and its own duplicate `999`. **13 rules**, and
+  the three chains left are refused because an arm of each asks something else.
+- **A read spelled seventeen times gets a name.** `WeeklyBoss.TaskQTY` answered
+  17 of its 26 questions with the same 87 characters and a different final
+  index. Named once at the top after the container it reads --
+  `PlayerDATABASE_entry` -- each branch is now `return PlayerDATABASE_entry.Lv0[1]`.
+  **13 rules.**
+- **A label that names five slots names none of them.** `WeeklyBoss.TaskQTY`
+  reads `MapDetails` at 1, 53, 116, 158 and 205, and all five came out labelled
+  `TaskQTY`. **41 labels across 12 rules** are gone from the pages, and the
+  slots are asked about in `docs/unknown-indexes.md` instead.
+- **Seventeen rules were being cut in half.** A comma list inside a condition
+  was rendered as statements, putting a newline inside the condition's own
+  brackets -- `for (i < round(...) and (n = i++` on one line and
+  `save.Sushi[5][n] >= 0)):` on the next, neither of them balanced, neither of
+  them anything a reader or a later pass could parse. **Unbalanced lines: 34 to
+  0.**
+- **One spelling for a condition.** `WeeklyBoss.TaskQTY` asked the same question
+  26 times and bracketed it for the first 17, because a real `if` arrives
+  unbracketed and a ternary arrives wrapped. **172 bracketed conditions, none
+  left.** That exposed a bug in the comparison itself: `unbracketed` deleted the
+  bracket character and welded its neighbours, so ten rules differing by exactly
+  one bracket were reported as changed -- inside the function whose purpose is
+  that they compare equal.
+- **Nothing above drops anything the game does, and it is measured.** Every
+  `_customBlock_` call, `getGameAttribute` read and string literal is taken off
+  each branch's own parse tree and looked for in that branch's rendered text:
+  **0 missing of each, across all 1,070 rules.**
+- Rules with a line over 120 characters after layout: **171 to 129**.

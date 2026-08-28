@@ -795,3 +795,61 @@ one read written inside another's subscript; a `TowerStats` clause testing and
 returning the same read; and one bullet,
 `* 1 / (1 + save.RoyalG[3][2] * RoyalG("ArmoryUpgBonus", 79, 0) / 100)`, which
 is genuinely one percentage reduction over two reads.
+
+## Task 33, second half, measured 2026-08-29
+
+The maintainer's instruction was *"critically look at every single output logic
+file and tell me if you think its human readable"*, and then *"validate the good
+output against the bare, make sure they read identical and nothing important is
+dropped"*. What follows is the second, measured.
+
+### Nothing the rewriting drops
+
+`tools/against_bare.py` takes every `_customBlock_` call, every
+`getGameAttribute` read and every string literal off the parse tree of *each
+branch* and looks for it in *that branch's* rendered text, so nothing is
+excused by another rule happening to mention it. After every change in this
+task, across all **1,070 rules**:
+
+| Kind | Missing from the page |
+| --- | ---: |
+| a bonus function the rule calls | 0 |
+| a read of the save or a shipped table | 0 |
+| a string the game keys on | 0 |
+
+### Shapes a reader stumbled on, before and after
+
+| | Before | After |
+| --- | ---: | ---: |
+| lines whose brackets do not balance | 34 | **0** |
+| lines chaining three or more `then` arms | 90 | **2** |
+| conditions bracketed where the next one is not | 172 | **0** |
+| `or` chains of four or more equality tests | 8 | **3** |
+| labels naming several slots of one section | 41 | **0** |
+| rules using a bare compiler letter as a counter | 163 | **34** |
+| lines over 120 characters after layout | 171 | **129** |
+
+The residues are refusals rather than misses. The 2 remaining ladders are in
+value position, where there is no `return` to hang branches from. The 3
+remaining `or` chains each have an arm asking something else -- a call, a range
+test, a compound -- and folding the rest would hide that arm inside a list. The
+34 counters are read after their loop ends, so renaming only the header would
+leave that read pointing at nothing.
+
+### The rename changes names and nothing else
+
+Every rule was rendered by both pipelines and compared under the project's own
+canonical form, which blanks compiler temporaries and now blanks `index` with
+them: **0 of 1,070 differ once names are blanked**. The check earned its keep --
+it is what caught `Breeding.ShinyBonusS` coming out with two different values
+under one name, because renaming before the collapse changed what the collapse
+would fold.
+
+### A bug the bracket work exposed
+
+`diff.canonical.unbracketed` deleted the bracket character rather than dropping
+it as a token, welding its neighbours together: `elif (t == 1):` reduced to
+`elif~ == 1:` where the bare spelling gave `elif ~ == 1:`. **Ten rules**
+differing by exactly one bracket compared unequal, inside the function whose
+whole purpose is that they compare equal (decision 40). It also reduced
+`floor(x)` to `floorx`, which another rule could spell for real.

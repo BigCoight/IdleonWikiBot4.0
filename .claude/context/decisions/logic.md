@@ -857,6 +857,14 @@ is blanked, and the term matcher, the rule-level comparison and the whole-rule
 line diff all reach it. Decision 150 warned about this in the abstract; the
 whole-rule path proved it by being built afterwards and inheriting nothing.
 
+## Task 33's decisions, awaiting numbers
+
+Recorded under a heading rather than claimed as numbers, per the hazard note in
+`MASTER_STATE.md`. Task 33, 2026-08-28 and 2026-08-29. The whole task answers
+one instruction from the maintainer: *"I want you to critically look at every
+single output logic file and tell me if you think its human readable. We need
+to make this package export human readable code."*
+
 **The compiler's associativity brackets are dropped where a rule is shown
 whole, and the sum's own bracket is not.** The maintainer, 2026-08-28, on being
 shown twenty-one closing brackets stacked on one line: *"Those brackets are not
@@ -883,3 +891,106 @@ The word-for-word rebuild becomes a narrower promise, asserted over every rule
 of the installed build: **the tokens are the build's own and in order, and only
 a bracket can go.** The changed line in `ResearchEXPmulti` is now
 `+ Spelunk("ShopUpgBonus", 63, 0)` where it was two 950-character walls.
+
+**A loop counter is called `index`, and it is the only name this package
+invents.** Decision 22 says a minified name is not a name and refuses to guess
+one. A counter is the single value in the corpus whose meaning is exhaustive
+and comes from the code rather than from a guess: a counter over a range is an
+index into whatever the body subscripts. 129 rules say so; the other 34 keep
+their letter, because something after the loop still reads it and renaming only
+the header would leave that read pointing at nothing. Numbered across the whole
+rule, not per nesting level, so no two loops in one rule share a name.
+
+**The rename runs last, after every pass that moves a statement.** Renaming
+earlier changed what the collapse would fold: in `Breeding.ShinyBonusS` the
+inner loop's bound stopped folding into its own header once it and the outer
+counter were both called `index`, and the rule came out with two different
+values under one name. The shape is settled first; naming is the last thing
+that happens to it. Verified by rendering all 1,070 rules both ways: 0 differ
+once names are blanked.
+
+**A condition is written one way, whatever branch it came from.** Decision 60's
+rule -- drop only a bracket that provably wraps the whole thing, never reason
+about precedence -- had never been applied to a header, because the shorthand
+pass only ever rewrote assignments. A real `if` arrives unbracketed and a
+ternary arrives wrapped, so `WeeklyBoss.TaskQTY` asked the same question 26
+times and bracketed it for the first 17. Whether a branch began life as a
+ternary is not something a reader should be able to tell from the page. 172
+bracketed conditions, none left.
+
+That exposed an older bug in `diff.canonical.unbracketed`, which deleted the
+bracket character and welded its neighbours: `elif (t == 1):` reduced to
+`elif~ == 1:` where the bare spelling gave `elif ~ == 1:`. Ten rules differing
+by exactly one bracket compared unequal, **inside the function whose whole
+purpose is that they compare equal** (decision 40). Substituting a space fails
+the other way, splitting `x):` into `x :`. Brackets are dropped as tokens and
+the line re-rendered, so both spellings reduce to one.
+
+**A comma list is one value in a value position and several statements in a
+statement position, and the renderer asks for the one it means.** 17 rules were
+rendered with a newline inside a bracket -- `for (i < round(...) and (n = i++`
+on one line and `save.Sushi[5][n] >= 0)):` on the next. Neither line's brackets
+balance, so neither is anything a reader can follow, and the peephole parses
+this text back by indentation, so neither is anything a later pass can read
+either. `_statement` already handled the statement reading itself; the one
+caller still reaching the value handler from statement position was the `for`
+initialiser, and it asks for what it means now.
+
+**A returned ternary ladder of three arms or more is written out as if/elif.**
+The maintainer, 2026-08-29, choosing this over leaving them as values.
+`Minehead.Button_uHave` chains 59 arms into a single 2,568-character line. Two
+arms are left alone: a choice between two values fits on a line, and unfolding
+it into four would spend a reader's attention to say less. Once a ladder
+unfolds, the whole of it unfolds -- chaining only the arms that themselves
+qualified opened a ladder at the top and left the other 58 inline beneath it --
+and arms are counted wherever the compiler wrote them, not down the else side
+alone, or `Holes.WellOpal_cost` (`A ? (B ? x : C ? y : z) : w`) stays at 190
+characters on one line. 90 rules; 2 three-arm chains left in the corpus, both
+in value position where there is no `return` to hang branches from.
+
+**An `||` chain of equality tests on one subject is a membership test.** The
+maintainer, 2026-08-29. `Summoning.VaultUpgBonus` asks `t == 32 or t == 1 or
+...` thirty times; it is one question, and one line a reader takes in at once.
+The order stays the game's and so do its repeats -- that rule really does ask
+`t == 999` twice, and dropping the second would be editing the game rather than
+reading it. Folded only when **every** arm tests the same subject against a
+literal, at four arms or more: an arm asking something else makes the chain a
+different question, and folding the rest would hide that arm inside a list
+where nobody would look for it. All three chains left in the corpus are refused
+for exactly that reason. Done at the parse tree, where notation belongs
+(decision 46).
+
+**A label that names several slots of its section names none of them, and is
+asked about instead.** The maintainer, 2026-08-29, choosing this over showing
+the evidence (`[53 = read by TaskQTY]`) or leaving it. A ragged-section label is
+worked out from where the game reads the entry, so it is really *the rule that
+reads this slot* -- good evidence when one rule reads one slot, and no
+identification at all when `WeeklyBoss.TaskQTY` reads `MapDetails` at 1, 53,
+116, 158 and 205 and all five come out labelled `TaskQTY`. 23 names, 41 reads,
+12 rules, none printed now. `docs/unknown-indexes.md` gains a third row kind so
+the slot is asked about rather than quietly left blank. The test lives in
+`repos.overrides` and both the page and the report ask it: a label the page
+prints and the report calls unknown is worse than either alone.
+
+**A long read a rule spells three times or more is named once, after what it is
+made of.** The maintainer, 2026-08-29, choosing a line local to the rule over a
+global shorthand. `WeeklyBoss.TaskQTY` answers 17 of its 26 questions with the
+same 87 characters and a different final index. The name is the container the
+read starts from -- `PlayerDATABASE_entry` -- not `chosen` or `this_player`,
+which are guesses about meaning of the kind decision 22 refuses, and not the
+last container the subscript consults on the way, which is `OptionsListAccount`
+and names something else entirely.
+
+Two guards, each asking about the thing it is about. A container write at or
+above the read means the read before it and the read after it are different
+values. A bare name assigned anywhere -- a local, a temporary, a loop counter --
+means the read is not the same read each time, which is what keeps
+`save.Sailing[3][floor(cache.DNSM.SailzDN + index)]` where it is. Asking one
+blunt question instead of these two refused 14 of the 15 reads worth naming,
+because any rule writing any save field would have blocked every save read.
+
+**Nothing in this task drops anything the game does, and that is measured
+rather than argued.** `tools/against_bare.py` takes every `_customBlock_` call,
+every `getGameAttribute` read and every string literal off the parse tree of
+each branch and looks for it in that branch's own rendered text. Across all
+1,070 rules it reports **0 missing** of each, after every change above.

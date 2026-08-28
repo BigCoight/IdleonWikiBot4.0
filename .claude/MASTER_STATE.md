@@ -9,7 +9,7 @@ IdleonWikiBot 4.0 extracts Legends of Idleon's game data from the shipped
 JavaScript bundle and publishes it to idleon.info and a wiki. It is a complete
 rewrite of 3.0 — same data, new architecture, AST-based rather than regex-based.
 
-**Build state: working and clean.** Re-measured 2026-08-28 with Task 33 landed: **150 repositories**, **41,260 rows**, **1,921 tests**, `ruff` and `mypy --strict` clean over **583 files**.
+**Build state: working and clean.** Re-measured 2026-08-29 with Task 33 landed in full: **150 repositories**, **41,260 rows**, **1,966 tests**, `ruff` and `mypy --strict` clean over **584 files**. Every rendered rule is validated against the bundle's own bytes -- 0 calls, 0 reads and 0 strings missing across all 1,070 (`tools/against_bare.py`).
 
 **The archive was destroyed and is now larger than it ever was.** A junction into it was followed by `git worktree remove --force`; seven captures went. Task 32 then recovered **49 builds from Steam, 1.00 to 1.20b**, every one with its bundle *and* its pak — 2.8 GB on disk, tracked in git (decision 140). 1.19, which could never have come back any other way, is among them.
 
