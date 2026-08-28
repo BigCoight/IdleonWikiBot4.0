@@ -32,14 +32,279 @@ label = "2.35"
 steam_build = false
 
 [[version]]
-sha256 = "44e982ebabc30f0388c1a3579f186116513e6fb5748ffdd55b21499bccd8eb7d"
+sha256 = "0d4c0141de969f087063ffe3d982b8c9d5d2339accb582afad26328bf5067973"
+label = "1.00"
+steam_build = false
+manifest = "4140020007360806173"
+
+[[version]]
+sha256 = "05dbc6836ffc4faa80967fd138108c3a23344d5e0d74efe4b16221e0e6f4ceca"
+label = "1.00a"
+steam_build = false
+manifest = "2501296479280078361"
+
+[[version]]
+sha256 = "1703ade58f83bc7e8cfa1f5751284fba9a62b0da88da302c86f09628ff17b099"
+label = "1.00b"
+steam_build = false
+manifest = "5620843935419931701"
+
+[[version]]
+sha256 = "13475d55d3768dbcae05f9eeac8ce4934519e3b20eef178fd5e2d59e0be6f6fd"
+label = "1.00c"
+steam_build = false
+manifest = "7876787257525725744"
+
+[[version]]
+sha256 = "b008ea18fcad7672473221266c510a3c57a75c6c29d0a3bd1cd5e3e1062ab7a4"
+label = "1.00d"
+steam_build = false
+manifest = "8707340459283270691"
+
+[[version]]
+sha256 = "46703a66f64dd8b99e1b58ce58ba5a9f283523f3350d3b59c1eed5571cf8e395"
+label = "1.00e"
+steam_build = false
+manifest = "8120468288062663607"
+
+[[version]]
+sha256 = "a9d721cf91ad443d4c50d0f21a1e8dc1780a6ed922cd305e3c8c72c44b43313f"
+label = "1.00f"
+steam_build = false
+manifest = "9105330936686458865"
+
+[[version]]
+sha256 = "a4446a6d8321ac22491c92db80bfaef2b4f352dab394036130e9d86078f067f4"
+label = "1.01"
+steam_build = false
+manifest = "3626868998021529850"
+
+[[version]]
+sha256 = "690850fd78c52168c83215bac35e7caaa05c0ca1159747f255c29ce8594c79a4"
+label = "1.01a"
+steam_build = false
+manifest = "1812359046390841593"
+
+[[version]]
+sha256 = "eb633c54c87553c31fa2126dfbc62d89b21a1cb4842443010fce95b8746a1e9a"
+label = "1.02"
+steam_build = false
+manifest = "2682612051545255486"
+
+[[version]]
+sha256 = "f347ef40fed7d707d501ef2ac2eec72300a2294f5c655fe33dbb30cbd767a1e9"
+label = "1.03"
+steam_build = false
+manifest = "2027333360006696571"
+
+[[version]]
+sha256 = "0b993ee5b3ee515d789b4943d95e1f91651753c0af34b6ef00c7240607471294"
+label = "1.03a"
+steam_build = false
+manifest = "4607335257896911792"
+
+[[version]]
+sha256 = "ad0350fa2621d0e7005645c9c87dcfb72ddf9770c0b78f67fb18d36be7261b45"
+label = "1.03b"
+steam_build = false
+manifest = "2889664397833536123"
+
+[[version]]
+sha256 = "5e10ac9bd7aab7e4eeb928d981395a8d406c1e9dad3a01ff000270e2ea1ecf4e"
+label = "1.03c"
+steam_build = false
+manifest = "8949205000290413373"
+
+[[version]]
+sha256 = "8ea5e22433464ef3f68c0c3674a64dbf9057d88efda96b0680a775e52452eabb"
+label = "1.04"
+steam_build = false
+manifest = "23784641239179778"
+
+[[version]]
+sha256 = "9543adb217c0c6ad447f733030ce2e49aab4690b7816b64218d886ad59d54089"
+label = "1.04a"
+steam_build = false
+manifest = "2983007817328320548"
+
+[[version]]
+sha256 = "95dd4b8e9208d9aa18e07d558f6ff8b42ea92a9603221b0a4dc2d8943eeb721e"
+label = "1.04b"
+steam_build = false
+manifest = "7994187832489785808"
+
+[[version]]
+sha256 = "fe4be638cfc78db358f1cd9cb8821d8fadeaa39e2ded3032425690bf6ccc1c7e"
+label = "1.04c"
+steam_build = false
+manifest = "4111299071481677540"
+
+[[version]]
+sha256 = "8695c752a3619d7dde0bbcb0010277ada0446bc68b26bcfa17451686c2f0034d"
+label = "1.05"
+steam_build = false
+manifest = "6038836711143335847"
+
+[[version]]
+sha256 = "132ebcf66a5bc580917526a0862426a0f8435b98c226a1fe64b03996af1a1b52"
+label = "1.05a"
+steam_build = false
+manifest = "671534055310428780"
+
+[[version]]
+sha256 = "61f02b0dd517ae8c7c3f62456a579d5b403ff9003fec338b8765eb0d61134192"
+label = "1.06"
+steam_build = false
+manifest = "1486421452582574014"
+
+[[version]]
+sha256 = "3142e925d3908fdaf5ec6c2eadb8fb4b941718b9cf97dbad96807a434456379b"
+label = "1.06a"
+steam_build = false
+manifest = "4879929629817201898"
+
+[[version]]
+sha256 = "1ea6a0fe68fb6bec7dc3c9b3e3686a1c85c55ec327318e9944a0506a67a3b600"
+label = "1.07"
+steam_build = false
+manifest = "3249144827744816336"
+
+[[version]]
+sha256 = "cd9e7be30898bc701308f5785080f7cab7ad04caafe44801beada55e5456bc93"
+label = "1.08"
+steam_build = false
+manifest = "636244153548705579"
+
+[[version]]
+sha256 = "693a8d596a2489aa2e6e285ae6afdbce888c8044d4fbd61ddac01f7100eb2e3c"
+label = "1.09"
+steam_build = false
+manifest = "8413001923628981855"
+
+[[version]]
+sha256 = "cc88334d7f2c8a6e3ba20588a94964c9178e5cc98a85c5c0b6493e3c3b1bce52"
+label = "1.09a"
+steam_build = false
+manifest = "7681482276082352552"
+
+[[version]]
+sha256 = "627026c6a7a7511adfa7e080541248372b68371060dd649c29966ec649fa43a0"
+label = "1.10"
+steam_build = false
+manifest = "8003758309155664781"
+
+[[version]]
+sha256 = "213027a1a05ded7bcd320fb4f139c86002efb148c7cb7f3f89b8dcb421e33062"
+label = "1.11"
+steam_build = false
+manifest = "960761203615720671"
+
+[[version]]
+sha256 = "6c35529c2b43124cc1884a36c5b1391373c7abde818c11902cfddffa9d29d9c9"
+label = "1.11a"
+steam_build = false
+manifest = "137655350763050735"
+
+[[version]]
+sha256 = "d22081dea64ad3d46060a048a07c8b657c03cccd6d33edaf3edacb4e56baa3d8"
+label = "1.12"
+steam_build = false
+manifest = "2391627534509050315"
+
+[[version]]
+sha256 = "ca75206f2c3e8b4022492b29c2ebda7864c0a0ba6bef8d59c327a22c509269bd"
+label = "1.12a"
+steam_build = false
+manifest = "4553184769409305872"
+
+[[version]]
+sha256 = "0a50d39d02933d7e3b31947c2181aabf04873fac863988e38b6c6685a0dbcc47"
+label = "1.13"
+steam_build = false
+manifest = "701668494481021390"
+
+[[version]]
+sha256 = "c4735902273eb76903a7c4326d1cebe98244312c965d567d2ac7b92805b6504b"
+label = "1.14"
+steam_build = false
+manifest = "7567682871554139423"
+
+[[version]]
+sha256 = "297d0ec0e3004bb45351383233d6bbbb24ab6b1c763e287d8bb5389038278baf"
+label = "1.14a"
+steam_build = false
+manifest = "1823413915635529413"
+
+[[version]]
+sha256 = "9c9a9c0549ec601f0a02d142d68096b6e0b7f77023ce0815fc8c3b87169580c7"
+label = "1.15"
+steam_build = false
+manifest = "1150675574844072961"
+
+[[version]]
+sha256 = "6b72087954cde2d85a8d3e2dc90d71f28d1ead020c4a428591d7f2ca6a281907"
+label = "1.16"
+steam_build = false
+manifest = "7702614232696321521"
+
+[[version]]
+sha256 = "106cb7a96b430c02658d1fec1cd7d112ad664356df3e0289f957e98b512a5035"
+label = "1.17"
+steam_build = false
+manifest = "2126297544135938241"
+
+[[version]]
+sha256 = "d215be30c7177cf5d90825565339b45c48de7d852f27dc79698e6dcb4bb1abe0"
+label = "1.17a"
+steam_build = false
+manifest = "4169378105930808197"
+
+[[version]]
+sha256 = "58dada4416f12003d84a7beb03d692f8826f24bc0064cf864747bc641f433d8a"
+label = "1.17b"
+steam_build = false
+manifest = "1210809312407681101"
+
+[[version]]
+sha256 = "99385dc16417c1e97aeddfaac300e2826725d8b6b3656a9bf55d3e98b3e2f544"
 label = "1.18"
 steam_build = false
+manifest = "4141580211766214568"
+
+[[version]]
+sha256 = "1ac0377c0c847d9767ee07e5bccf9e65a83b4b791f44d5b10ef85246c6d8b6e8"
+label = "1.18a"
+steam_build = false
+manifest = "1146531474503776574"
+
+[[version]]
+sha256 = "bb0961f407c97bfabda644e87888a595d05f9e2da99aac3a7b0a58d8eecead7d"
+label = "1.18b"
+steam_build = false
+manifest = "6437308834067256300"
+
+[[version]]
+sha256 = "d136596ab49a5ab7a54f981665502288245983b00b0e176c2428748976394fb2"
+label = "1.18c"
+steam_build = false
+manifest = "2913420516324253331"
+
+[[version]]
+sha256 = "59ac69500c88bc5204a28fce8ec53e11057210f2492e01a001912fcdc59c130c"
+label = "1.19"
+steam_build = false
+manifest = "1762823869236280862"
+
+[[version]]
+sha256 = "9ef45d3f1f5f54141597d1178b9feaafc549f0099798fc21459556a642679fee"
+label = "1.19a"
+steam_build = false
+manifest = "5950219869564308573"
 
 [[version]]
 sha256 = "1251d9b28be3955e95e818e92bfb3d903651d27fa1b57ea48f7fb617ae4d51cc"
-label = "1.19"
-steam_build = "23860451"
+label = "1.19b"
+steam_build = false
 manifest = "3343071310254993802"
 
 [[version]]
