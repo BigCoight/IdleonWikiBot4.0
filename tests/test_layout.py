@@ -331,3 +331,35 @@ def test_a_calls_arguments_break_at_the_comma() -> None:
     line = "return max(1, min(2, Companions(143)) + CompLV2(143)) * save.A[1]"
     shown = wrap(line, deep=True).splitlines()
     assert "1," in [one.strip() for one in shown]
+
+
+class TestAnApostropheInTheGamesOwnProse:
+    """An annotation carries the game's text, and some of it has an apostrophe.
+
+    `AchieveStatus(235 = Zero G Scorin')` has exactly one. Read as an opening
+    quote it swallowed the rest of the line: every bracket after it went
+    uncounted, no top-level operator could be found, and
+    `ArbitraryCode.MonsterCash` fell back to a width-only fold at **992
+    characters** -- `SkillStats.AllSkillxpz` at 844 for the same reason. Both
+    are 86 now.
+
+    The rewriter writes every string literal with a double quote, so that is
+    the only thing that opens one.
+    """
+
+    def test_a_sum_still_flattens_past_an_apostrophe(self) -> None:
+        text = (
+            "return 1 + (A(1 = Alpha) + (B(2 = Zero G Scorin') "
+            "+ (C(3 = Gamma) + D(4 = Delta))))"
+        )
+        out = wrap(text, deep=True, width=96)
+        assert "    + C(3 = Gamma)" in out
+        assert max(len(line) for line in out.split(chr(10))) < 40
+
+    def test_a_double_quoted_string_still_hides_its_brackets(self) -> None:
+        # A bracket inside a real string literal is text, not structure, and
+        # counting it would put the whole line at the wrong depth.
+        out = wrap('return A("a)b") * B(2) * C(3)', deep=True, width=20)
+        assert '"a)b"' in out
+        assert "* B(2)" in out
+        assert "* C(3)" in out
