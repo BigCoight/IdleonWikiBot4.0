@@ -139,3 +139,34 @@ class TestTheCounts:
     def test_every_span_written_is_counted(self) -> None:
         found = simplify_counted(loop("save.X[s] = save.Y[1 + s]"))[1]
         assert found.written == 2
+
+
+class TestALoopThatCanStopEarly:
+    """range(9) is how far a loop may go, not how far it goes.
+
+    Task 33 turned a guard welded into a loop condition into an
+    if/break at the top of the body, which gave eight rules a real
+    range where they had none. The span pass then read that range as
+    the slots the loop walks -- and a loop breaking at the first zero
+    may never read seven of them. Same refusal as the loop that
+    rewrites its own variable, and for the same reason.
+    """
+
+    def test_a_loop_that_breaks_spans_nothing(self) -> None:
+        text = (
+            "for index in range(9):\n"
+            "    if save.X[index] < 0:\n"
+            "        break\n"
+            "    save.X[index] = 1"
+        )
+        assert "#" not in spanned(text)
+
+    def test_a_break_in_a_nested_loop_belongs_to_that_loop(self) -> None:
+        # It stops the inner loop, and says nothing about the outer one.
+        text = (
+            "for index in range(4):\n"
+            "    save.X[index] = 1\n"
+            "    for index2 in range(3):\n"
+            "        break"
+        )
+        assert "# walks save.X[0..3]" in spanned(text)

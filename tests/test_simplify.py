@@ -7,7 +7,7 @@ read in the body, a value used twice -- are pinned as things it declines to touc
 
 from __future__ import annotations
 
-from idleonwikibot.logic.blocks import _parse, _render
+from idleonwikibot.logic.blocks import _parse, _render, negated
 from idleonwikibot.logic.guards import property_guards
 from idleonwikibot.logic.simplify import simplify
 
@@ -495,3 +495,97 @@ class TestAGuardOnATemporary:
         )
         out = "\n".join(_render(property_guards(statements)))
         assert 'if "K" in e:' in out
+
+
+class TestAGuardWeldedIntoALoopCondition:
+    """`for (i < N and (n = i++, keep_going)):` is a counted loop that stops.
+
+    The maintainer, on being shown one: *"n is literally just the i loop right?
+    It reads really weird."* It is. `n = i++` takes the old `i`, so `n` runs
+    0, 1, 2 … and `i` is only its successor -- two names counting one thing,
+    with the loop's real question buried behind them. 8 rules carried one.
+
+    The range is what the counter does; the guard is a separate question asked
+    each pass, so it becomes the `if … break` it always was.
+    """
+
+    def test_the_two_counters_become_one_range(self) -> None:
+        text = _lines(
+            "i = 0",
+            "for (i < 9 and (n = i++, save.X[n] >= 0)):",
+            "    save.Y = n + 1",
+        )
+        assert simplify(text) == _lines(
+            "for index in range(9):",
+            "    if save.X[index] < 0:",
+            "        break",
+            "    save.Y = index + 1",
+        )
+
+    def test_statements_before_the_guard_are_kept_in_order(self) -> None:
+        # `Breeding.TotalBreedChance` sets a cache field every pass, including
+        # the pass that stops it. Only the last element of a comma list is the
+        # value it tests -- that is what the comma operator means.
+        text = _lines(
+            "i = 0",
+            "for (i < 9 and (n = i++, save.Z = n, save.X[n] != 0)):",
+            "    save.Y = n",
+        )
+        assert simplify(text) == _lines(
+            "for index in range(9):",
+            "    save.Z = index",
+            "    if save.X[index] == 0:",
+            "        break",
+            "    save.Y = index",
+        )
+
+    def test_a_body_still_reading_the_raw_counter_is_left_alone(self) -> None:
+        # Then the two names are not counting one thing after all.
+        text = _lines(
+            "i = 0",
+            "for (i < 9 and (n = i++, save.X[n] >= 0)):",
+            "    save.Y = i",
+        )
+        assert simplify(text).count("for (") == 1
+
+    def test_an_inclusive_bound_adds_one_here_too(self) -> None:
+        text = _lines(
+            "i = 0",
+            "for (i <= 5 and (n = i++, save.X[n] >= 0)):",
+            "    save.Y = n",
+        )
+        assert "for index in range(5 + 1):" in simplify(text)
+
+
+class TestNegatingACondition:
+    """`not X >= 0` is the machine's negation; `X < 0` is the one a person writes.
+
+    The pass that turns a guard welded into a loop condition into an
+    `if … break` has to say the opposite of that guard, and
+    `if not save.Sushi[5][index] >= 0:` is not what anybody means. A condition
+    that **is** one comparison is flipped; anything else still takes a `not`,
+    because flipping an operator inside `a < 1 and b` would claim something the
+    game never says.
+    """
+
+    def test_a_comparison_flips(self) -> None:
+        assert negated("save.X[i] >= 0") == "save.X[i] < 0"
+        assert negated("save.X[i] != 0") == "save.X[i] == 0"
+        assert negated("a <= 1") == "a > 1"
+
+    def test_membership_flips(self) -> None:
+        assert negated('"a" in save.X') == '"a" not in save.X'
+        assert negated('"a" not in save.X') == '"a" in save.X'
+
+    def test_the_cache_wording_is_still_the_projects_own(self) -> None:
+        # Task 11's decision B: `X is not set`, never `not X is set`.
+        assert negated("cache.DNSM.K is set") == "cache.DNSM.K is not set"
+        assert negated("cache.DNSM.K is not set") == "cache.DNSM.K is set"
+
+    def test_a_compound_condition_takes_a_not(self) -> None:
+        # Flipping the `<` here would negate one half and claim the whole.
+        assert negated("x < 1 and y") == "not (x < 1 and y)"
+        assert negated("a > 5 or b") == "not (a > 5 or b)"
+
+    def test_two_comparisons_are_not_one_question(self) -> None:
+        assert negated("a < b < c").startswith("not ")

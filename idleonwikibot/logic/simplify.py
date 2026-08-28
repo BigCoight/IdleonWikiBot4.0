@@ -57,6 +57,7 @@ from idleonwikibot.logic.blocks import (
     _split_top,
     _substitute,
     _uses,
+    negated,
 )
 from idleonwikibot.logic.guards import property_guards
 from idleonwikibot.logic.shorthand import shorten
@@ -212,7 +213,9 @@ def _loop_idiom(statements: list[Statement]) -> list[Statement]:
             out.append(statement)
             continue
         body = _loop_idiom(statement.body)
-        rebuilt = _as_range_loop(statement.header, body, out)
+        rebuilt = _as_range_loop(statement.header, body, out) or _as_guarded_loop(
+            statement.header, body, out
+        )
         if rebuilt is None:
             out.append(Block(statement.header, body))
         else:
@@ -339,6 +342,67 @@ def _as_range_loop(
     hoisted = _counter_init(clauses, counter)
     _adopt_preceding_init(preceding, counter)
     return hoisted, Block(f"for {loop_var} in range({bound}):", remainder)
+
+
+#: `<counter> < <bound> and (<name> = <counter>++, ..., <guard>)` -- a counted
+#: loop with a guard welded into its own condition. The compiler writes a
+#: "walk until this stops being true" loop this way, and 8 rules carry one.
+_GUARDED = re.compile(
+    r"for \((\w+) (<|<=) (.+?) and \((\w+) = (\w+)\+\+, (.+)\)\):"
+)
+
+
+def _as_guarded_loop(
+    header: str, body: list[Statement], preceding: list[Statement]
+) -> tuple[list[Statement], Block] | None:
+    """`for (i < N and (n = i++, keep_going)):` as a range loop that breaks.
+
+    The maintainer, on being shown one: *"n is literally just the i loop right?
+    It reads really weird."* It is. `n = i++` takes the old `i`, so `n` runs
+    0, 1, 2 ... and `i` is only its successor -- two names counting one thing,
+    with the loop's real question buried behind them:
+
+        for (i < round(SushiStuff("MaxTier", 0, 0) + 1)
+             and (n = i++, save.Sushi[5][n] >= 0)):
+            cache.DNSM.UNQ_sushi = n + 1
+
+    The range is what the counter does; the guard is a separate question asked
+    each pass, so it becomes the `if ... break` it always was.
+
+    **The comma list can hold statements between the increment and the guard**,
+    and they run on the stopping pass too -- `Breeding.TotalBreedChance` sets
+    `cache.DNSM.PetszzBrDN1` every pass including the one that stops it. They
+    are kept, in order, above the break. Only the last element of the list is
+    the guard; that is what the comma operator means.
+
+    Declined when the body still reads the raw counter, because then the two
+    names are not counting one thing after all.
+    """
+    found = _GUARDED.fullmatch(header.strip())
+    if found is None:
+        return None
+    counter, operator, limit, loop_var, stepped, rest = found.groups()
+    if stepped != counter or loop_var == counter:
+        return None
+    parts = [one.strip() for one in _split_top(rest, ", ")]
+    if not parts:
+        return None
+    *each_pass, guard = parts
+    if not guard:
+        return None
+    # The loop variable carries the index; a body still reading `i` is a
+    # different loop and is left alone.
+    if any(_uses_statement(one, counter) for one in body):
+        return None
+    if any(_uses(one, counter) for one in each_pass):
+        return None
+    bound = limit.strip() if operator == "<" else f"{limit.strip()} + 1"
+    stop = Block(f"if {negated(guard)}:", [Leaf("break")])
+    inner: list[Statement] = [Leaf(one) for one in each_pass if one]
+    inner.append(stop)
+    inner.extend(body)
+    _adopt_preceding_init(preceding, counter)
+    return [], Block(f"for {loop_var} in range({bound}):", inner)
 
 
 def _range_bound(clauses: list[str], counter: str) -> str | None:
