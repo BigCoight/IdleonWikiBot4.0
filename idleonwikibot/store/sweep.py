@@ -40,9 +40,12 @@ from datetime import UTC, datetime, timedelta
 
 from idleonwikibot.store.labels import next_label
 
-#: How far back a sweep goes by default. Two years (the maintainer,
-#: 2026-08-28), which on the depot's history is 99 of its 225 manifests.
-SWEEP_YEARS = 2
+#: An optional bound on how far back a sweep goes, in years. `None` -- the
+#: default -- means the run is bounded by the data instead: it walks back until
+#: it reaches a build whose `RANDOlist` states no version, and stops there
+#: (the maintainer, 2026-08-28). A date is a guess about where the version
+#: banner starts; the banner itself is not.
+SWEEP_YEARS: int | None = None
 
 #: One row of the hand-transcribed manifest list: a date, a time, an id, and
 #: optionally the word `beta`. SteamDB serves 403 to a fetch, so the list is a
@@ -88,31 +91,44 @@ def parse_list(text: str) -> list[Published]:
 
 def plan(
     published: list[Published],
-    years: int = SWEEP_YEARS,
+    years: int | None = SWEEP_YEARS,
     now: datetime | None = None,
     already: frozenset[str] = frozenset(),
     betas: bool = False,
 ) -> list[Published]:
-    """What a sweep should fetch, oldest first.
+    """What a sweep should fetch, **newest first**.
+
+    Newest first is the fetch order, not the naming order. Naming is a separate
+    pass that sorts by publication date (:func:`assign_labels`), which is what
+    frees this to run backwards -- and it has to run backwards, because where
+    the sweep should stop is a fact about the oldest build that still states a
+    version, and the only way to learn it is to walk back until one does not.
 
     Args:
         published: Every manifest the list knows about.
-        years: How far back to go.
-        now: The moment the window is measured from, for tests.
+        years: An optional bound, for a run somebody wants to keep short.
+            `None` lets the data decide.
+        now: The moment a bound is measured from, for tests.
         already: Manifest ids the archive already holds, which is what makes a
             run resumable. The archive records the manifest a capture came from
-            precisely so a ten-hour run that stops halfway can be started again
-            without re-fetching fifteen gigabytes.
+            precisely so a long run that stops halfway can be started again
+            without re-fetching what it got the first time.
         betas: Include beta-branch manifests. Off by default -- a beta build is
             not part of the release sequence the letters count through.
     """
-    cutoff = (now or datetime.now(UTC)) - timedelta(days=365 * years)
+    cutoff = (
+        None
+        if years is None
+        else (now or datetime.now(UTC)) - timedelta(days=365 * years)
+    )
     wanted = [
         one
         for one in published
-        if one.when >= cutoff and one.gid not in already and (betas or not one.beta)
+        if (cutoff is None or one.when >= cutoff)
+        and one.gid not in already
+        and (betas or not one.beta)
     ]
-    return sorted(wanted, key=lambda one: one.when)
+    return sorted(wanted, key=lambda one: one.when, reverse=True)
 
 
 @dataclass(frozen=True, slots=True)
@@ -177,6 +193,11 @@ class SweepReport:
     gaps: list[str] = field(default_factory=list)
     #: Manifest ids that came back but could not be extracted or captured.
     failed: list[str] = field(default_factory=list)
+    #: The manifest the run stopped at: the first build, walking backwards,
+    #: whose `RANDOlist` states no version. Not a failure -- it is the edge the
+    #: run was looking for, and it is not captured, because a build that cannot
+    #: say what it is has nothing to be named by.
+    edge: str | None = None
     #: Manifest ids skipped because the archive already held them.
     skipped: int = 0
 
@@ -187,6 +208,12 @@ class SweepReport:
             f"could not fetch  : {len(self.gaps)}",
             f"could not keep   : {len(self.failed)}",
         ]
+        if self.edge is not None:
+            lines += [
+                "",
+                f"Stopped at {self.edge}: it states no version, and everything",
+                "older than it is older than the version banner. Not captured.",
+            ]
         if self.gaps:
             lines += [
                 "",

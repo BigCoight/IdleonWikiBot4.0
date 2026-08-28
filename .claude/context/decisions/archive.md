@@ -1024,3 +1024,23 @@ worth checking rather than trusted.
 archive keeps the bundle and the pak, which is everything the pipeline reads, and
 the manifest id makes the depot re-fetchable. Peak disk stays near one build
 instead of accumulating fifteen gigabytes.
+
+**The window is the version banner, not a date.** The maintainer, 2026-08-28,
+revising the two-year bound: go as far back as `RANDOlist` states a version, and
+ignore a build that states nothing. A date was always a guess about where the
+banner starts; the banner itself is not, and the run can simply ask.
+
+So the fetch runs **newest first** and stops at the first build whose `RANDOlist`
+says nothing — the maintainer's call over probing further, which costs one
+fetch at the edge instead of three and accepts that one build with a broken
+banner would end a run early. Fetching backwards is free because naming is
+already a separate pass that sorts by publication date; the two orders were
+decoupled before this needed them to be.
+
+A silent build is **not captured**. It is asked before anything is exported or
+deciphered for it, so the edge costs a download and an extract rather than the
+full four minutes. A build that cannot say what it is has nothing to be named by,
+and the alternative — a hash-only capture — would fill the archive with a long
+tail nobody can ever name.
+
+`--years` survives as an optional bound for a run somebody wants to keep short.

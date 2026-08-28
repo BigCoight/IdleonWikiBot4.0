@@ -64,30 +64,40 @@ class TestReadingTheList:
 
 
 class TestWhatARunFetches:
-    def test_only_the_window_is_swept(self) -> None:
+    def test_it_goes_newest_first_so_it_can_find_the_edge(self) -> None:
+        # Not the naming order. Naming is a separate pass that sorts by
+        # publication date, and that is what frees the fetch to run backwards --
+        # which it has to, because where the sweep should stop is a fact about
+        # the oldest build that still states a version.
+        rows = [at(2026, 8, 25, "c"), at(2025, 1, 1, "a"), at(2026, 1, 1, "b")]
+        assert [one.gid for one in plan(rows, now=NOW)] == ["c", "b", "a"]
+
+    def test_nothing_is_ruled_out_by_date_unless_asked(self) -> None:
+        # The maintainer, 2026-08-28: go as far back as RANDOlist versions. A
+        # date is a guess about where the banner starts; the banner is not.
+        old, recent = at(2021, 4, 2, "old"), at(2026, 6, 22, "recent")
+        assert len(plan([old, recent], now=NOW)) == 2
+
+    def test_a_year_bound_can_still_be_asked_for(self) -> None:
         old, recent = at(2021, 4, 2, "old"), at(2026, 6, 22, "recent")
         assert [one.gid for one in plan([old, recent], years=2, now=NOW)] == ["recent"]
 
-    def test_it_goes_oldest_first_because_that_is_what_names_things(self) -> None:
-        rows = [at(2026, 8, 25, "c"), at(2025, 1, 1, "a"), at(2026, 1, 1, "b")]
-        assert [one.gid for one in plan(rows, years=2, now=NOW)] == ["a", "b", "c"]
-
     def test_what_the_archive_already_holds_is_not_fetched_again(self) -> None:
-        # Ten hours and fifteen gigabytes. The archive records the manifest each
-        # capture came from so a run that stops halfway can be started again.
+        # Hours and gigabytes. The archive records the manifest each capture
+        # came from so a run that stops halfway can be started again.
         rows = [at(2026, 1, 1, "a"), at(2026, 2, 1, "b")]
-        planned = plan(rows, years=2, now=NOW, already=frozenset({"a"}))
-        assert [one.gid for one in planned] == ["b"]
+        planned = plan(rows, now=NOW, already=frozenset({"b"}))
+        assert [one.gid for one in planned] == ["a"]
 
     def test_a_beta_build_is_left_out_by_default(self) -> None:
         # It is not part of the release sequence the letters count through, so
         # sweeping one would shift every later letter by one.
         rows = [at(2026, 1, 1, "a"), at(2026, 2, 1, "b", beta=True)]
-        assert [one.gid for one in plan(rows, years=2, now=NOW)] == ["a"]
+        assert [one.gid for one in plan(rows, now=NOW)] == ["a"]
 
     def test_a_beta_build_can_be_asked_for(self) -> None:
         rows = [at(2026, 2, 1, "b", beta=True)]
-        assert [one.gid for one in plan(rows, years=2, now=NOW, betas=True)] == ["b"]
+        assert [one.gid for one in plan(rows, now=NOW, betas=True)] == ["b"]
 
 
 class TestNamingHappensOnTheWholeRun:
@@ -156,6 +166,25 @@ class TestNamingHappensOnTheWholeRun:
 
     def test_no_gap_leaves_the_names_unqualified(self) -> None:
         assert assign_labels([Swept("g1", "aa" * 32, "1.20")])[0].after_gap is False
+
+
+class TestTheEdgeOfTheBanner:
+    def test_the_edge_is_reported_as_a_finding_not_a_failure(self) -> None:
+        # It is what the backwards walk was looking for. The run did not break;
+        # it reached the era before the game stated its own version.
+        report = SweepReport(edge="9126688935474949980")
+        assert "9126688935474949980" in report.render()
+        assert "states no version" in report.render()
+
+    def test_the_edge_build_is_not_among_the_fetched(self) -> None:
+        # The maintainer, 2026-08-28: if RANDOlist carries nothing, ignore it.
+        # A build that cannot say what it is has nothing to be named by.
+        report = SweepReport(edge="g9")
+        assert report.fetched == []
+
+    def test_a_run_that_never_reached_an_edge_says_nothing_about_one(self) -> None:
+        report = SweepReport(fetched=[Swept("g", "aa" * 32, "1.20")])
+        assert "states no version" not in report.render()
 
 
 class TestTheReport:
