@@ -952,3 +952,32 @@ fetch something says so, and what is labelled after that is a person's call.
 **A sweep goes back about a year.** Older builds are a different game: the
 developer renumbered after 2.52, and the changelog has nothing to say across that
 boundary. `--days` moves it for anyone who disagrees on a given run.
+
+**The maintainer logs in once; the worker runs the downloads.** The maintainer,
+2026-08-28, asking whether logging into Steam would let a worker run the fetches.
+It would not: `steam://open/console` is a tab inside the Steam GUI, with no stdin
+to write to, and driving it would mean synthesised keystrokes into somebody's
+authenticated session for an action that writes 300 MB.
+
+`steamcmd` -- Valve's own command-line client -- authenticates separately and
+**caches the session after one interactive login**. So the split is: the
+maintainer installs it and performs that login, answering the password and Steam
+Guard prompts; every download after that runs unattended. No password is ever
+seen or typed by the worker, and `steamcmd_argv` has no password argument and is
+not meant to grow one -- a password on a command line is a password in the shell
+history.
+
+`recover --run` refuses rather than improvises: it will not install steamcmd, and
+without a username it says so instead of guessing one. **The cost, stated because
+it is real:** a cached session means anything running as that Windows user can
+download as that account until it expires.
+
+DepotDownloader was the alternative and has the better reputation for old
+manifests. Valve's own tool won because it introduces no third-party binary, and
+the reliability difference is untestable from here anyway -- whether a pruned
+manifest is served is the very question, and no tool choice changes the answer.
+
+**One build, then report.** Not a sweep. Nobody has established that Steam still
+serves a pruned manifest, and a campaign built on that guess is what the brief
+warned against; one result settles it, and a sweep interrupted partway would give
+the build after the gap a missing build's letter anyway.

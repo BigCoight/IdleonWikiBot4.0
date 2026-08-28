@@ -15,7 +15,9 @@ somebody else's account rather than the archive.
 from __future__ import annotations
 
 import argparse
+import subprocess
 
+from idleonwikibot.cli.common import fail
 from idleonwikibot.extract.source import GameNotFound, find_game
 from idleonwikibot.store.recover import (
     APP,
@@ -24,6 +26,8 @@ from idleonwikibot.store.recover import (
     SWEEP_DAYS,
     cached_manifests,
     console_command,
+    find_steamcmd,
+    steamcmd_argv,
     within_sweep,
 )
 from idleonwikibot.store.versions import VersionTable
@@ -45,13 +49,70 @@ def add_parser(subcommands: argparse._SubParsersAction[argparse.ArgumentParser])
         help=f"How far back to sweep. Default {SWEEP_DAYS}: older builds are a "
         "different game, since the developer renumbered after 2.52.",
     )
+    recover.add_argument(
+        "--run",
+        action="store_true",
+        help="Actually fetch it, with steamcmd. Needs steamcmd installed and "
+        "already logged in once by hand -- this never types a password.",
+    )
+    recover.add_argument(
+        "--username",
+        help="The Steam account that owns the game, for --run. No password: "
+        "steamcmd caches the session from your own first login.",
+    )
     recover.set_defaults(handler=run)
 
 
 def run(args: argparse.Namespace) -> int:
+    if args.run:
+        return _fetch(args)
     if args.manifest:
         return _print_command(args)
     return _list(args.days)
+
+
+def _fetch(args: argparse.Namespace) -> int:
+    """Fetch one build, once, with a tool somebody else installed and logged in.
+
+    One build and not a sweep: nobody has established that Steam still serves a
+    pruned manifest, and a campaign built on that guess is what the brief warned
+    against. One result settles it.
+    """
+    if not args.manifest:
+        return fail("--run needs --manifest <id>. `recover` on its own lists them.")
+    steamcmd = find_steamcmd()
+    if steamcmd is None:
+        return fail(
+            "steamcmd is not installed, and this does not install it.\n"
+            "It is Valve's own command-line client. Install it, then log in "
+            "once yourself so it caches the session:\n"
+            "    steamcmd +login <your-steam-username>\n"
+            "Answer the password and Steam Guard prompts. After that, --run "
+            "works unattended and no password is ever typed here."
+        )
+    if not args.username:
+        return fail(
+            "--run needs --username <your-steam-account>. There is no password "
+            "argument and never will be: steamcmd uses the session your own "
+            "first login cached."
+        )
+    argv = steamcmd_argv(args.manifest, args.username, steamcmd)
+    print("running, with the session your own login cached:")
+    print("    " + " ".join(argv))
+    print()
+    completed = subprocess.run(argv, check=False)
+    if completed.returncode != 0:
+        return fail(
+            f"steamcmd exited {completed.returncode}. If it says the manifest is "
+            f"unavailable, that is the answer this task exists to get: Valve has "
+            f"pruned {args.manifest} and this build cannot be recovered this way."
+        )
+    landing = DOWNLOAD_PATH.format(app=APP, depot=DEPOT)
+    print()
+    print(f"It should be under {landing} in steamcmd's own directory.")
+    print("Identify it before believing it -- a filename is not evidence:")
+    print("    python -m idleonwikibot extract <the app.asar> --version <a label>")
+    return 0
 
 
 def _list(days: int) -> int:
