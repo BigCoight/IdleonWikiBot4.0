@@ -19,14 +19,14 @@ their own module. See either for what they do and why.
 from __future__ import annotations
 
 from collections import Counter
-from dataclasses import dataclass, field
+from dataclasses import dataclass, field, replace
 from difflib import SequenceMatcher, unified_diff
 from pathlib import Path
 
 from idleonwikibot.diff import reading
-from idleonwikibot.diff.canonical import invented, normalise, unbracketed
-from idleonwikibot.diff.tokens import _meaningful, _span, _tokens, balanced
-from idleonwikibot.diff.whole import MarkedLine, mark
+from idleonwikibot.diff.canonical import mask, normalise, unbracketed
+from idleonwikibot.diff.tokens import PUNCTUATION, _meaningful, _span, _tokens, balanced
+from idleonwikibot.diff.whole import MarkedLine, changes, mark
 from idleonwikibot.logic.rules import load_rules
 
 
@@ -40,7 +40,7 @@ def _dedupe(edits: list[TermEdit]) -> list[TermEdit]:
             counts[edit] = 0
         counts[edit] += 1
     return [
-        edit if counts[edit] == 1 else TermEdit(edit.kind, edit.before, edit.after)
+        edit if counts[edit] == 1 else replace(edit, repeats=counts[edit])
         for edit in seen
     ]
 
@@ -58,8 +58,79 @@ def _matched(token: str) -> str:
     Masked for matching only. What a fragment *shows* is whatever the build
     wrote, because a reader checking the page against the bundle needs to find
     the name that is in it.
+
+    One line, because :func:`diff.canonical.mask` is where the masking lives and
+    all three comparison paths reach it: two maskers that disagree hide a rename
+    between them.
     """
-    return "~" if invented(token) else token
+    return mask(token)
+
+
+#: A run made only of brackets and commas. Two builds bracket one sum
+#: differently, so a run of nothing else is the build talking, not the game.
+_JUNK = "".join(PUNCTUATION) + " "
+
+
+def _runs(before: str, after: str, punctuation: bool = False) -> list[tuple[str, str]]:
+    """Where two pieces of a rule differ, as the text on each side of each run.
+
+    Matched on the meaningful tokens only by default. Brackets and commas are
+    where two builds differ without anything changing, and leaving them in
+    produces edits that are pure punctuation and splits real edits in two.
+
+    ``punctuation`` is the retry, and it exists for one shape. Dropping the
+    punctuation lets ``difflib`` join two insertions that have nothing but a
+    ``)`` between them: ``+ CompLV2(153)`` and ``* (1 + 0.15 * CompLV2(54))``
+    come back as the single unbalanced run ``+ CompLV2(153)) * (1 + 0.15 *
+    CompLV2(54)``. Kept, the two close their own brackets. It is a retry rather
+    than the rule because over a whole rule it is the punctuation edits that
+    dominate.
+    """
+    was, now = _tokens(before), _tokens(after)
+    if punctuation:
+        left = [(token, index) for index, token in enumerate(was)]
+        right = [(token, index) for index, token in enumerate(now)]
+    else:
+        left, right = _meaningful(was), _meaningful(now)
+    matcher = SequenceMatcher(
+        None,
+        [_matched(token) for token, _ in left],
+        [_matched(token) for token, _ in right],
+        autojunk=False,
+    )
+    found = []
+    for tag, i1, i2, j1, j2 in matcher.get_opcodes():
+        if tag == "equal":
+            continue
+        pair = (_span(was, left, i1, i2), _span(now, right, j1, j2))
+        if not pair[0].strip(_JUNK) and not pair[1].strip(_JUNK):
+            continue
+        found.append(pair)
+    return found
+
+
+def _line_edits(before: str, after: str) -> list[TermEdit]:
+    """What changed between two lines that are nearly the same line.
+
+    The token matcher again, over one pair rather than over the rule. That is
+    the whole of Part E: the same matcher that cuts through the middle of a
+    ternary lands cleanly here, because within one line the compiler has not
+    repeated the product and ``difflib`` has one place to put the run.
+    """
+    runs = _runs(before, after)
+    if not all(balanced(was) and balanced(now) for was, now in runs):
+        wider = _runs(before, after, punctuation=True)
+        if all(balanced(was) and balanced(now) for was, now in wider):
+            runs = wider
+    found: list[TermEdit] = []
+    for was, now in runs:
+        if not was:
+            found += _split("added", now)
+        elif not now:
+            found += _split("removed", was)
+        else:
+            found.append(TermEdit("retuned", was, now))
+    return found
 
 
 #: Why a rule is shown whole rather than term by term. Said out loud wherever
@@ -177,6 +248,10 @@ class TermEdit:
     kind: str
     before: str = ""
     after: str = ""
+    #: How many places in the rule this same edit was found in. A conditional
+    #: bonus is written into both arms of a ternary, so the compiler produces
+    #: it twice and the two are one event.
+    repeats: int = 1
 
     @property
     def isolated(self) -> bool:
@@ -185,10 +260,28 @@ class TermEdit:
         A run of changed tokens can be a slice through the middle of an
         expression, and a fragment whose brackets do not close is not a term --
         see :func:`tokens.balanced`.
+
+        **Bracket balance is not enough once the fragment holds a keyword.**
+        `if Spelunk("ShopUpgBonus", 51, 0) >= 1 then 1000000000000000000000
+        else` closes every bracket it opens and is plainly half a statement.
+        Measured over the archive's 48 adjacent pairs: 70 balanced fragments
+        hold one of the rewriter's own words, and **52 of them are a slice
+        through a branch** -- so a fragment holding a word is a term only when
+        it parses as a whole conditional clause (:func:`reading.parse`).
         """
         return all(
-            balanced(side) for side in (self.before, self.after) if side
+            balanced(side)
+            and (not reading.holds_word(side) or reading.parse(side) is not None)
+            for side in (self.before, self.after)
+            if side
         )
+
+    @property
+    def times(self) -> str:
+        """How the repetition reads, or nothing when there is only one."""
+        if self.repeats < 2:
+            return ""
+        return ", twice" if self.repeats == 2 else f", {self.repeats} times"
 
     def describe(self) -> str:
         if self.kind == "added":
@@ -215,10 +308,23 @@ class TermEdit:
         for half of an expression.
         """
         if self.kind == "retuned":
-            return reading.retuned(self.before, self.after)
-        if self.kind == "moved":
-            return reading.moved(self.before, self.after)
-        return reading.read(self.after or self.before)
+            said = reading.retuned(self.before, self.after)
+        elif self.kind == "moved":
+            said = reading.moved(self.before, self.after)
+        else:
+            said = reading.read(self.after or self.before)
+        # "twice" rather than "in both branches": the fragment does not know its
+        # neighbours, so where the second one sits is not something it can say.
+        return None if said is None else said + self.times
+
+    @property
+    def beneath(self) -> tuple[str, ...]:
+        """Lines that go under the reading, one read of the game each.
+
+        Filled for a conditional clause, which is a branch rather than a term
+        and has no one-line maths to print. Empty for everything else.
+        """
+        return reading.beneath(self.after or self.before)
 
     def lines(self) -> list[str]:
         """This edit as it is printed: the reading, then the maths under it.
@@ -230,6 +336,11 @@ class TermEdit:
         sentence = self.read()
         if sentence is None:
             return [f"{self.kind.title():8} {self.maths}"]
+        under = self.beneath
+        if under:
+            return [f"{self.kind.title():8} {sentence}"] + [
+                f"             {line}" for line in under
+            ]
         return [f"{self.kind.title():8} {sentence}", f"           {self.maths}"]
 
 
@@ -269,26 +380,8 @@ class RuleChange:
         and deduping before pairing stops a branch's duplicate being matched as
         a second move.
         """
-        before, after = _tokens(self.before), _tokens(self.after)
-        # Matched on the meaningful tokens only. Brackets and commas are where
-        # two builds differ without anything changing, and leaving them in both
-        # produces edits that are pure punctuation and splits real edits in two.
-        left, right = _meaningful(before), _meaningful(after)
-
         found: list[TermEdit] = []
-        matcher = SequenceMatcher(
-            None,
-            [_matched(tok) for tok, _ in left],
-            [_matched(tok) for tok, _ in right],
-            autojunk=False,
-        )
-        for tag, i1, i2, j1, j2 in matcher.get_opcodes():
-            if tag == "equal":
-                continue
-            was = _span(before, left, i1, i2)
-            now = _span(after, right, j1, j2)
-            if not was and not now:
-                continue
+        for was, now in _runs(self.before, self.after):
             if not was:
                 found.extend(_split("added", now))
             elif not now:
@@ -300,15 +393,62 @@ class RuleChange:
                 found.append(TermEdit("retuned", was, now))
         return _paired(_dedupe(found))
 
-    def isolated(self) -> bool:
-        """Whether every edit in this rule is a whole term.
+    def line_edits(self) -> list[TermEdit]:
+        """The same question asked of the wrapped line diff, line pair by pair.
 
-        One that is not means the rule is a procedure the term matcher cut
-        through, and the rule is shown whole instead of term by term. Per rule
-        and not per edit: a page that printed four good term lines and then a
-        whole rule for the fifth would be saying the same change twice.
+        The fallback from the fallback, and it is Parts C and E of Task 26 in
+        one mechanism. A rule shown whole is one the token matcher cut through,
+        and it cuts because the compiler repeats a whole product in both
+        branches of a ternary -- but the *line* diff over the wrapped rule lands
+        on whole factors, and within one line pair the matcher has one place to
+        put the run rather than several.
+
+        `ArbitraryCode.KillPerKill` and `Summoning.RooCatchFishQTY` are the two
+        the maintainer named: a single added factor each, and each of them was
+        opening its page with "the change could not be isolated to a term".
         """
-        return all(edit.isolated for edit in self.edits())
+        found: list[TermEdit] = []
+        for was, now in changes(self.before, self.after):
+            if not was:
+                found += _split("added", now)
+            elif not now:
+                found += _split("removed", was)
+            else:
+                found += _line_edits(was, now)
+        return _paired(_dedupe(found))
+
+    def readable(self) -> list[TermEdit] | None:
+        """The edits to print, or None when the rule must be shown whole.
+
+        Two routes and one gate. The term matcher first, because it is the one
+        that sees a move across a rule; then the line diff, and **only if every
+        edit it finds reads as a sentence**. The line route is a fallback from
+        the fallback and it earns its place by producing something better than
+        the rule, not merely something shorter -- `AllMasterclassCostRedux`
+        replaces a whole ternary with a call, and reporting that as a Removed
+        line carrying four terms is the wall this exists to remove.
+
+        Measured on 1.19 -> 1.20: 9 rules shown whole become **3**.
+        """
+        edits = self.edits()
+        if all(edit.isolated for edit in edits):
+            return edits
+        lines = self.line_edits()
+        if lines and all(
+            edit.isolated and edit.read() is not None for edit in lines
+        ):
+            return lines
+        return None
+
+    def isolated(self) -> bool:
+        """Whether this rule's change can be printed term by term at all.
+
+        False means the rule is a procedure both routes cut through, and it is
+        shown whole. Per rule and not per edit: a page that printed four good
+        term lines and then a whole rule for the fifth would be saying the same
+        change twice.
+        """
+        return self.readable() is not None
 
     def marked(self) -> tuple[MarkedLine, ...]:
         """The rule shown whole, before and after, with its changed lines marked."""
@@ -381,9 +521,9 @@ class LogicDiff:
         """
         tally = Tally()
         for change in self.changed:
-            edits = change.edits()
-            if not change.isolated():
-                tally.whole += len(edits)
+            edits = change.readable()
+            if edits is None:
+                tally.whole += len(change.edits())
                 continue
             for edit in edits:
                 if edit.read() is None:
@@ -430,8 +570,9 @@ class LogicDiff:
             lines.append("    none")
         for change in self.changed[:limit]:
             lines.append(f"    {change.name}")
-            if bodies and change.isolated():
-                for edit in change.edits():
+            readable = change.readable() if bodies else None
+            if readable is not None:
+                for edit in readable:
                     lines.extend(f"        {line}" for line in edit.lines())
             elif bodies:
                 lines.append(f"        ({NOT_ISOLATED})")

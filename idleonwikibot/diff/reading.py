@@ -30,7 +30,7 @@ from __future__ import annotations
 import re
 from dataclasses import dataclass
 
-from idleonwikibot.diff.tokens import _tokens, balanced
+from idleonwikibot.diff.tokens import _render, _tokens, balanced
 
 #: Arithmetic the game does to a bonus, as opposed to a bonus it looks up. These
 #: have their arguments read as expressions; everything else that is called is a
@@ -38,6 +38,24 @@ from idleonwikibot.diff.tokens import _tokens, balanced
 ARITHMETIC = frozenset(
     {"max", "min", "floor", "round", "pow", "abs", "ceil", "sqrt", "len", "str"}
 )
+
+#: The rewritten output's own words. None of them is a name, and `primary`
+#: accepted any identifier-shaped token as one -- so a fragment that is just
+#: `and`, or `return`, parsed as a reference to something called `and` and was
+#: then reported as a term. The same class of error as `* (1 +)`, one grammar up.
+KEYWORDS = frozenset(
+    {"if", "elif", "else", "then", "and", "or", "not", "in", "for", "while",
+     "return", "do"}
+)
+
+#: Where a conditional's test ends and its value begins. The renderer writes
+#: ``then`` for an inline conditional and ``:`` for a statement one.
+THEN = ("then", ":")
+
+#: Comparisons a condition is built from. Kept apart from the arithmetic: a
+#: comparison is never a term, so reaching one outside a condition is how this
+#: knows a fragment is a slice through the middle of a test.
+COMPARISONS = frozenset({"==", "!=", "<", ">", "<=", ">="})
 
 #: How the leading operator reads when the term is otherwise plain.
 JOINS = {
@@ -120,6 +138,20 @@ class Negated(Node):
     inner: Node
 
 
+@dataclass(frozen=True, slots=True)
+class Branch(Node):
+    """One clause of a conditional: a test, and what it evaluates to.
+
+    ``condition`` is the build's own text rather than a tree. It is shown and
+    never taken apart -- what makes a branch readable is *which* test it is,
+    and re-deriving `t >= 70` from a parse would say nothing the tokens do not.
+    A bare ``else`` clause has no condition.
+    """
+
+    condition: str
+    body: Node
+
+
 class NotAFragment(ValueError):
     """The fragment is not a whole expression, so it gets no reading."""
 
@@ -138,9 +170,16 @@ def _tidy(text: str) -> str:
 class _Parser:
     """A recursive-descent pass over one fragment's tokens.
 
-    Small on purpose. It recognises arithmetic and calls and nothing else --
-    no statements, no conditionals, no assignment -- because a fragment that
-    holds one of those is not a term and has no reading to give.
+    Small on purpose. It recognises arithmetic, calls and **one conditional
+    clause** -- no statements, no assignment, no chain of them -- because a
+    fragment holding one of those is not a term and has no reading to give.
+
+    The conditional came late and deliberately narrow. Measured over the 48
+    adjacent pairs in the archive, **70** balanced fragments hold one of the
+    rewriter's own words; **13** of those are a whole clause and 52 are a slice
+    through the middle of one (`if X then` with nothing after it, `then 0.25
+    else 1`). Bracket balance passes all 70, which is why it cannot be the only
+    test: a fragment holding a word is a term only when it parses as a clause.
     """
 
     def __init__(self, tokens: list[str]) -> None:
@@ -159,6 +198,50 @@ class _Parser:
         if self.peek() != token:
             raise NotAFragment(f"expected {token!r}, found {self.peek()!r}")
         self.at += 1
+
+    def clause(self) -> Node:
+        """One clause of a conditional -- ``if``, ``elif``, or a bare ``else``.
+
+        A trailing ``else`` or ``elif`` is consumed and dropped rather than
+        parsed into the node. The clause a term edit reports is the one that
+        arrived; what the rule falls back to is the rest of the rule, which the
+        fragment does not hold and so cannot honestly claim.
+        """
+        head = self.take()
+        if head == "else" and self.peek() not in ("if", "elif"):
+            return Branch("", self.expression())
+        if head == "else":
+            head = self.take()
+        start = self.at
+        self.condition()
+        condition = _render(self.tokens[start : self.at])
+        if self.peek() not in THEN:
+            raise NotAFragment(f"a branch with no body: {self.peek()!r}")
+        self.take()
+        node = Branch(condition, self.expression())
+        if self.peek() in ("elif", "else"):
+            self.clause()
+        return node
+
+    def condition(self) -> Node:
+        node = self.conjunction()
+        while self.peek() == "or":
+            self.take()
+            node = Binary("or", node, self.conjunction())
+        return node
+
+    def conjunction(self) -> Node:
+        node = self.comparison()
+        while self.peek() == "and":
+            self.take()
+            node = Binary("and", node, self.comparison())
+        return node
+
+    def comparison(self) -> Node:
+        left = self.expression()
+        if self.peek() in COMPARISONS:
+            return Binary(self.take(), left, self.expression())
+        return left
 
     def expression(self) -> Node:
         node = self.term()
@@ -184,13 +267,18 @@ class _Parser:
             raise NotAFragment("ran out of fragment")
         if token == "(":
             self.take()
-            node = self.expression()
+            # A condition, not an expression: the rewriter writes `if(A == 1
+            # and B == 2)` with the test inside the brackets, and an expression
+            # parser stops dead on the first `==`.
+            node = self.condition()
             self.expect(")")
             return node
         if re.fullmatch(r"\d+(?:\.\d+)?", token):
             return Number(self.take())
         if token.startswith('"'):
             return Literal(self.take())
+        if token in KEYWORDS:
+            raise NotAFragment(f"a keyword is not a name: {token!r}")
         if re.fullmatch(r"[A-Za-z_][A-Za-z0-9_.]*", token):
             return self.named(self.take())
         raise NotAFragment(f"not a term: {token!r}")
@@ -259,6 +347,13 @@ def parse(fragment: str) -> tuple[str, Node] | None:
     tokens = _tokens(fragment)
     if not tokens:
         return None
+    if tokens[0] in ("if", "elif", "else"):
+        parser = _Parser(tokens)
+        try:
+            clause = parser.clause()
+        except (NotAFragment, IndexError):
+            return None
+        return ("", clause) if parser.at == len(parser.tokens) else None
     operator = ""
     if tokens[0] in JOINS:
         operator, tokens = tokens[0], tokens[1:]
@@ -275,16 +370,52 @@ def parse(fragment: str) -> tuple[str, Node] | None:
 
 
 def references(node: Node) -> list[Reference]:
-    """Every reference in a parsed fragment, in the order it is written."""
+    """Every reference in a parsed fragment, in the order it is written.
+
+    A bare arithmetic name is not one. `floor` on its own is a call the term
+    matcher cut the brackets off, and counting it as a read would put `floor`
+    in a list of the game's data.
+    """
     if isinstance(node, Reference):
-        return [node]
+        return [] if node.name in ARITHMETIC and not node.args else [node]
     if isinstance(node, Binary):
         return references(node.left) + references(node.right)
     if isinstance(node, Negated):
         return references(node.inner)
     if isinstance(node, Call):
         return [ref for arg in node.args for ref in references(arg)]
+    if isinstance(node, Branch):
+        return references(node.body)
     return []
+
+
+def _children(node: Node) -> tuple[Node, ...]:
+    """The parts of a node, for walking down to a single reference."""
+    if isinstance(node, Binary):
+        return (node.left, node.right)
+    if isinstance(node, Negated):
+        return (node.inner,)
+    if isinstance(node, Call):
+        return node.args
+    if isinstance(node, Branch):
+        return (node.body,)
+    return ()
+
+
+def _contexts(node: Node) -> list[tuple[Reference, Node]]:
+    """Each read in a body, with the most of the maths that is only about it.
+
+    The largest subtree still holding exactly that one reference. On
+    `round(max(0.6, 1 - StampBonus("GoldBallz") / 100) * (20 + (10 *
+    save.ArcadeUpg[t] + pow(save.ArcadeUpg[t], 1.92))))` that is
+    `max(0.6, 1 - StampBonus("GoldBallz") / 100)`, `10 * save.ArcadeUpg[t]` and
+    `pow(save.ArcadeUpg[t], 1.92)` -- one line each, which is the bar, and every
+    character of it the build's own.
+    """
+    found = references(node)
+    if len(found) == 1:
+        return [(found[0], node)]
+    return [pair for child in _children(node) for pair in _contexts(child)]
 
 
 #: How tightly each operator binds, for putting a parsed node back into text.
@@ -410,6 +541,15 @@ def moved(before: str, after: str) -> str | None:
 def _shape(said: str) -> str:
     """The `, as a percentage bonus` half of a reading, without the names."""
     return said.split(", ", 1)[1] if ", " in said else said
+
+
+def holds_word(fragment: str) -> bool:
+    """Whether a fragment carries one of the rewriter's own words.
+
+    What makes bracket balance insufficient. `if X >= 1 then 1e21 else` closes
+    every bracket it opens; it is still half a statement.
+    """
+    return bool(KEYWORDS.intersection(_tokens(fragment)))
 
 
 def is_term(fragment: str) -> bool:
@@ -553,6 +693,8 @@ def read(fragment: str) -> str | None:
     if parsed is None:
         return None
     operator, node = parsed
+    if isinstance(node, Branch):
+        return _branch(node)
     clauses = _clauses(operator, node)
     if not clauses:
         return None
@@ -563,6 +705,44 @@ def read(fragment: str) -> str | None:
             return None
         said.append(f"{_listed([one.describe() for one in found])}, {shape}")
     return "; ".join(said)
+
+
+def _branch(node: Branch) -> str | None:
+    """A conditional clause as a sentence, or None if it reads nothing.
+
+    The condition is named and the body is not: `t >= 70` is which branch this
+    is, and that is what a reader needs to place it. What the body *does* goes
+    one read per line under it -- see :func:`beneath` -- because decision 149
+    names four arithmetic shapes and all four are bonuses, so a price tier has
+    no settled reading and inventing one here is decision 22 in a new place.
+
+    None when the body reads nothing at all. `if i == 0 then floor` is the
+    matcher's cut with a call's brackets missing, and "a branch that reads
+    nothing" is not a finding.
+    """
+    if not references(node.body):
+        return None
+    where = f"a branch for `{node.condition}`" if node.condition else "a fallback"
+    return f"{where}, reading:"
+
+
+def beneath(fragment: str) -> tuple[str, ...]:
+    """The lines that go under a reading, one read of the game each.
+
+    Empty for an ordinary term, whose whole maths is one line already. A
+    conditional clause gets one line per read, with the arithmetic that is only
+    about that read printed beside it -- copied from the build, never described,
+    so nothing here can be confidently wrong.
+    """
+    parsed = parse(fragment)
+    if parsed is None or not isinstance(parsed[1], Branch):
+        return ()
+    return tuple(
+        f"`{one.describe()}` -- in `{tidy(render(context))}`"
+        if context is not one
+        else f"`{one.describe()}`"
+        for one, context in _contexts(parsed[1].body)
+    )
 
 
 def _listed(names: list[str]) -> str:

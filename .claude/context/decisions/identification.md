@@ -1070,3 +1070,49 @@ writes `steam_build = false` when nobody knows the id, so that the field shows i
 a row a person can fill in. `str(False)` is a five-character truthy string that
 reads as a real build id right up to the moment something tries to use it. Both
 optional fields go through one reader now.
+
+## Task 26's decisions, awaiting numbers
+
+Recorded under a heading rather than claimed as numbers, per the hazard note in
+`MASTER_STATE.md`. Task 26, 2026-08-28.
+
+**The frame at `DeathFrame - 1` is the walk loop's repeated closing frame, and
+it belongs to nothing.** The maintainer, 2026-08-28, choosing this over the
+brief's own instruction to append it to the death.
+
+The brief derived `dying = death_frame - 1` from our GIF frame counts agreeing
+with `IdleonSprite`'s. That agreement is not evidence: the reference's
+`fade_out_frame` composites six masks **and appends a blank**, so its death GIF
+carries **seven** appended frames where ours carried six. Measured over the 114
+comparable deaths, `reference GIF - (total - DeathFrame)` is 7 on 111 of them.
+The "-1 on 111" the brief measured was our fade being one frame shorter, and the
+death slices already agreed.
+
+Sourced in the bundle instead, and it says something neither earlier reading
+did. Ten sites, one constant:
+
+    walking: getCurrentFrame() < _MovingFrame || getCurrentFrame() > _DeathFrame - 2
+                 -> setCurrentFrame(_MovingFrame)
+    dying:   setCurrentFrame(0 | this._DeathFrame)
+    and:     runLater(round(getNumFrames() - this._DeathFrame + 1) / 10 * 1e3, ...)
+
+So a walking monster shows `_MovingFrame .. _DeathFrame - 2` and a dying one
+starts **at** `_DeathFrame`. Frame `_DeathFrame - 1` is displayed in neither.
+
+It is not a frame lost, either. **On 170 of 219 sheets it is pixel-identical to
+frame `MovingFrame`** -- median distance 0.00, and under half a walk's own
+frame-to-frame step on 159 of the 195 sheets where that can be measured. It is
+the strip's way of closing the loop, and including it played the same pose twice
+running at the seam. That is the stutter the maintainer saw.
+
+**Both earlier readings were half right and this is the third.** Decision 142
+called the two markers different kinds of number and moved the *idle* boundary.
+Decision 161 measured that asymmetry away and moved it back, and did not read
+the `- 2` in the clause beside it. The asymmetry is real; it is at the other end.
+
+**The fade appends an empty frame, so a death is six dissolve steps and then
+nothing.** The comment in `sprites/animate.py` claimed the six matched the six
+masks the tool this replaces composites; it did not, because our sixth step
+*was* the empty frame. Rat's death now reads 693, 564, 470, 349, 218, 125, 0
+across seven appended frames rather than six, which is what the comment always
+said it did.

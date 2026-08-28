@@ -437,3 +437,43 @@ and rocks whose whole pre-death strip is one frame.
 Verified by looking, both populations. Rat's old idle ended on the crouched
 running pose; Globohopper's 10-frame hop was a 1-frame `Idle` and a 9-frame
 `Walking`.
+
+## Task 26, measured 2026-08-28 on 1.20b
+
+### The walk stopped one frame short of the death
+
+Against `IdleonSprite`'s output, comparing **real frames** rather than GIF
+lengths -- the reference appends **seven** fade frames (six composited masks and
+a blank) where this appended six, so a GIF-length comparison compares two
+off-by-ones at once. Measured: `reference Death GIF - (total - DeathFrame)` is 7
+on 111 of the 114 comparable deaths.
+
+| | before | after |
+| --- | ---: | ---: |
+| walking exactly matching the reference | 0 of 102 | **98 of 102** |
+| walking one frame longer | 98 | 0 |
+| death exactly matching | 111 of 114 | 111 of 114 |
+| idle exactly matching | 94 of 114 | 94 of 114 |
+
+**The frame at `DeathFrame - 1` is pixel-identical to the frame at
+`MovingFrame` on 170 of the 219 sheets**, and under half a walk's own median
+frame-to-frame step on 159 of the 195 where that can be measured. It is the
+strip closing its own loop, and playing it put the same pose on screen twice
+running. Confirmed by eye on Rat and Slime.
+
+**The four that do not fit, and none of them is this boundary.** The reference's
+`EnemyDetailsRepo.json` has `DeathFrame` one lower for **Hedgehog** (11 against
+12) and **Panda** (12 against 13), so their walks are one short there and their
+deaths agree with ours only because its stale marker and our old one cancelled.
+**Bunny** reads `Pet6`'s markers for `sprite-2-124` where our sprite-name route
+reads `CritterCard7`'s. **Penguin** and **Sand Giant** carry markers identical
+to ours, so their one-frame death difference is the reference's own strip
+holding 41 and 34 frames where the sheets hold 42 and 35. **Cool Bird** splits
+7/9/17 where its own rule gives 8/8/17.
+
+### The fade
+
+Six dissolve steps and then an empty frame, from five and an empty frame. The
+comment claimed the six matched the six masks the tool this replaces composites;
+it did not, because the sixth step *was* the blank. Rat's death now reads
+693, 564, 470, 349, 218, 125, 0 across seven appended frames.

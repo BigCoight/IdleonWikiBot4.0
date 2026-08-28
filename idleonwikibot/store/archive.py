@@ -25,10 +25,13 @@ Six captures predate decision 88 and live under their label rather than their
 hash. They are not moved: decision 71 keeps everything that already exists, and a
 register that records where each capture is does not need them all in one shape.
 
-Order in ``index.json`` is capture order and nothing sorts it. The labels are
-hand-supplied and do not sort -- ``1.19`` is newer than ``2.35``, because the game
-was renumbered -- so the position in the list is the only thing that can say which
-capture came last.
+Order in ``index.json`` is capture order and nothing sorts it. That is *when we
+looked*, and it stopped being *when the game shipped* on 2026-08-28, when 48
+builds were recovered from Steam in one afternoon. Which build came before which
+is :meth:`Archive.in_build_order`, and it comes off ``overrides/versions.toml``:
+the labels do not sort -- ``1.19`` is newer than ``2.35``, because the game was
+renumbered -- but that file is written oldest first and appended to, so its file
+order is the sequence.
 """
 
 from __future__ import annotations
@@ -393,6 +396,31 @@ class Archive:
             for row in versions
         ]
 
+    def in_build_order(self) -> list[VersionEntry]:
+        """Every capture, oldest build first, and not in capture order.
+
+        Capture order was "the only usable order" while every capture was made
+        the day its build shipped. It stopped being one on 2026-08-28, when 48
+        builds were recovered from Steam and re-captured in an afternoon: the
+        register now runs ``1.20b, 1.20, 1.20a, 1.19b ... 1.00``, so "the one
+        before" named ``1.00`` and a bare ``changelog`` reported ``1.00a`` next
+        to ``1.00``.
+
+        The labels are not the order either -- ``1.19`` is newer than ``2.35``,
+        because the game was renumbered. But ``overrides/versions.toml`` is
+        written oldest first and ``record`` appends, so **its file order is the
+        build order**, hand-maintained, in the one file that already says what a
+        build is called. A capture the table has never named sorts after
+        everything it has, in capture order: it has no place in the sequence
+        until somebody gives it one.
+        """
+        place = {row.sha256: index for index, row in enumerate(self.versions.rows())}
+        after = len(place)
+        return sorted(
+            self.entries(),
+            key=lambda entry: place.get(entry.sha256, after),
+        )
+
     def write(self, entries: list[VersionEntry]) -> None:
         """Replace the register with these entries, in this order.
 
@@ -432,19 +460,22 @@ class Archive:
         raise KeyError(f"No capture labelled {label!r}. The archive holds: {known}")
 
     def last(self, count: int = 2) -> list[ArchivedVersion]:
-        """The most recently captured versions, oldest of them first."""
-        return [self.open(entry) for entry in self.entries()[-count:]]
+        """The newest builds, oldest of them first.
+
+        Build order, not capture order -- see :meth:`in_build_order`.
+        """
+        return [self.open(entry) for entry in self.in_build_order()[-count:]]
 
     def resolve_pair(
         self, old: str | None, new: str | None
     ) -> tuple[ArchivedVersion, ArchivedVersion]:
         """Which two captures a changelog means, for the CLI and the app alike.
 
-        No arguments is the last two in capture order -- not label order, because
-        the labels are hand-supplied and two numbering schemes are already in the
-        archive. One argument names the later of the pair and the one captured
-        before it is the earlier, which is the question actually being asked when
-        a single version is named.
+        No arguments is the last two in **build** order -- see
+        :meth:`in_build_order` for why that is neither capture order nor label
+        order. One argument names the later of the pair and the build before it
+        is the earlier, which is the question actually being asked when a single
+        version is named. Naming both is always available and always exact.
 
         Raises:
             ValueError: If the archive does not hold enough captures.
@@ -453,7 +484,7 @@ class Archive:
         if old is not None and new is not None:
             return self.by_label(old), self.by_label(new)
 
-        entries = self.entries()
+        entries = self.in_build_order()
         if len(entries) < 2:
             raise ValueError(
                 f"The archive holds {len(entries)} capture(s) and a changelog "

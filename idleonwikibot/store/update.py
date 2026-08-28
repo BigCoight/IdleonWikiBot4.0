@@ -26,6 +26,7 @@ from idleonwikibot.repos.version import Version
 from idleonwikibot.store.archive import Archive
 from idleonwikibot.store.capture import CaptureResult, GameInputs, capture
 from idleonwikibot.store.entry import VersionEntry
+from idleonwikibot.store.latest import refresh
 from idleonwikibot.store.report import Changelog, build_changelog, write_markdown
 
 #: Called with one line of progress. The pipeline takes minutes and silence for
@@ -52,6 +53,8 @@ class UpdateResult:
     page: Path | None = None
     #: Why no changelog was produced, when there is none.
     no_changelog: str | None = None
+    #: Files mirrored onto the committed ``exported/latest/``.
+    mirrored: int = 0
 
 
 def run_update(
@@ -120,6 +123,11 @@ def run_update(
     )
 
     _compare(archive, label, exported_root, result, progress)
+
+    # After the comparison, so the committed folder carries this build's own
+    # changelog beside its data and one `git diff` is the whole patch.
+    progress("refreshing latest")
+    result.mirrored = refresh(exported_root, label)
     return result
 
 
@@ -144,18 +152,19 @@ def _compare(
     result: UpdateResult,
     progress: Progress,
 ) -> None:
-    """Compare the new capture against the one before it in capture order.
+    """Compare the new capture against the build before it.
 
-    Capture order, not label order. The labels are hand-supplied and two
-    numbering schemes are already in the archive -- ``1.19`` is newer than
-    ``2.35`` -- so position in the register is the only thing that means "the
-    last one".
+    Build order, which is neither capture order nor label order -- see
+    :meth:`store.archive.Archive.in_build_order`. Capture order stood in for it
+    until 48 builds were recovered from Steam in one afternoon and re-captured
+    newest first; it then named ``1.00`` as the last build, so the next patch
+    would have been reported against the oldest capture in the archive.
     """
-    entries = archive.entries()
+    entries = archive.in_build_order()
     position = next(i for i, entry in enumerate(entries) if entry.label == label)
     if position == 0:
         result.no_changelog = (
-            f"{label} is the first capture in the archive, so there is nothing "
+            f"{label} is the earliest build in the archive, so there is nothing "
             f"to compare it against."
         )
         return

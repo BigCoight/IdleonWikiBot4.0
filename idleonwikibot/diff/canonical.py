@@ -22,6 +22,8 @@ from __future__ import annotations
 
 import re
 
+from idleonwikibot.diff.tokens import _render, _tokens
+
 #: A name the compiler invented. These are reshuffled on every build -- the same
 #: temporary is `A` in one and `R` in the next -- so comparing them reports half
 #: the rules as changed and hides the few that are. Masked for the comparison
@@ -53,6 +55,28 @@ def invented(token: str) -> bool:
         and not any(character.isdigit() for character in token)
         and token not in KEYWORDS
     )
+
+
+def mask(token: str) -> str:
+    """One token as any comparison here sees it: an invented name blanked.
+
+    The single place a compiler temporary is masked, and deliberately so.
+    Decision 150 masked them for the term matcher after the rule-level
+    comparison had done it for years; the whole-rule path arrived later and did
+    neither. Three maskers that could disagree is a worse bug than one path
+    missing it, because a rename falling between two of them is invisible.
+    """
+    return "~" if invented(token) else token
+
+
+def masked_line(text: str) -> str:
+    """One line as a line diff should see it, with invented names blanked.
+
+    What a line *shows* is still whatever the build wrote -- a reader checking
+    the page against the bundle needs the name that is in it. This is only the
+    key two lines are matched on.
+    """
+    return _render([mask(part) for part in _tokens(text)])
 
 
 def normalise(body: str) -> str:

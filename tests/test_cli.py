@@ -54,6 +54,7 @@ READS_THE_EXPORT = (
     "logic-diff",
     "data-diff",
     "update",
+    "changelog",
     "images",
     "sprites",
     "sweep",
@@ -155,6 +156,17 @@ def test_a_bare_markdown_flag_is_distinguishable_from_no_flag_at_all() -> None:
         ["logic", "--version", "1.19", "--markdown", "somewhere"]
     )
     assert explicit.markdown == Path("somewhere")
+
+
+def test_a_changelog_writes_its_pages_into_the_export_by_default() -> None:
+    # Off by default until Task 26, so `changelog 1.19 1.20` touched no pages at
+    # all. The guard was written when a page was a flat file named for the
+    # label; keyed to the capture, re-reading a comparison writes exactly the
+    # page it should.
+    args = build_parser().parse_args(["changelog", "1.19", "1.20"])
+    assert args.markdown is None
+    assert not args.no_markdown
+    assert args.exported_root == EXPORTED_ROOT
 
 
 def test_with_proposals_defaults_off_and_parses() -> None:
