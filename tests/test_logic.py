@@ -778,3 +778,31 @@ class TestAnOrChainOfEqualityTests:
             b"1 == save.T && save.U == 1 || 2 == save.T || 3 == save.T || 4 == save.T"
         )
         assert " in (" not in out
+
+
+class TestAnAssignmentUsedAsAReceiver:
+    """The compiler parks a container in a temporary *while* writing through it.
+
+    Rendered as one line, `(e = D).h.X = v` came out `e = cache.DNSM.X = v`,
+    which reads as a chain -- and the peephole then split it the way chains
+    split, into `e = v` and `cache.DNSM.X = v`. So the page carried a write to
+    `e` that never happens, and once the de-aliaser resolved the temporary it
+    read `cache.DNSM = v`: a claim that the whole cache had been replaced by one
+    value. **12 rules said it, and none do now.**
+
+    `against_bare` could never have caught this. It asks what the page is
+    missing, and this was the page saying something extra.
+    """
+
+    def test_the_binding_and_the_write_are_two_statements(self) -> None:
+        out = rewrite_body(b'(e=a.engine.getGameAttribute("DNSM")).h.X=5;')
+        assert out == "e = cache.DNSM\ncache.DNSM.X = 5"
+
+    def test_the_container_is_written_not_the_temporary(self) -> None:
+        out = rewrite_body(b'(e=a.engine.getGameAttribute("DNSM")).h.X=5;')
+        assert "cache.DNSM = 5" not in out
+        assert "e = 5" not in out
+
+    def test_an_ordinary_chain_is_still_a_chain(self) -> None:
+        # `save.A = save.B = 0` really does write both, and must not be touched.
+        assert rewrite_body(b"save.A=save.B=0;") == "save.A = save.B = 0"

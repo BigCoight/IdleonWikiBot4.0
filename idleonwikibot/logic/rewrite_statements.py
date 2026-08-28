@@ -223,6 +223,49 @@ class Statements(NodeRenderer):
             if rendered and not _writes_nothing(rendered)
         )
 
+    def _receiver_binding(self, node: Node) -> str | None:
+        """`(e = D).h.X = v` as the two statements it is.
+
+        The compiler parks a container in a temporary *while* writing through
+        it. Rendered as one line it came out `e = cache.DNSM.X = v`, which
+        reads as a chain -- and the peephole then split that chain the way
+        chains split, into `e = v` and `cache.DNSM.X = v`. So the page carried
+        a write to `e` that never happens, and once the de-aliaser resolved the
+        temporary it read `cache.DNSM = v`: a claim that the whole cache had
+        been replaced by one value. 12 rules said it.
+
+        What the game does is bind the temporary and write through the
+        container: `e = cache.DNSM` and `cache.DNSM.X = v`. The de-aliaser then
+        substitutes the temporary and drops the dead binding, which is how
+        every other alias in this corpus is already handled.
+        """
+        if node.type != "assignment_expression":
+            return None
+        left = self._field(node, "left")
+        right = self._field(node, "right")
+        if left is None or right is None:
+            return None
+        inner = _receiver_assignment(left)
+        if inner is None:
+            return None
+        target = self._field(inner, "left")
+        value = self._field(inner, "right")
+        if target is None or value is None:
+            return None
+        bound, container = self._target(target), self._node(value)
+        # The path with the binding still in it, so the tail can be taken off
+        # it rather than rebuilt from source -- the source carries the engine's
+        # `.h` and its casts, and this is the rendered spelling.
+        rendered = self._node(left)
+        prefix = f"{bound} = {container}"
+        if not rendered.startswith(prefix):
+            return None
+        tail = rendered[len(prefix) :]
+        return (
+            f"{bound} = {container}\n"
+            f"{container}{tail} = {self._node(right)}"
+        )
+
     def _statement(self, node: Node) -> str:
         """Render a node that stands in statement position.
 
@@ -238,6 +281,9 @@ class Statements(NodeRenderer):
         """
         if node.type == "parenthesized_expression" and len(node.named_children) == 1:
             return self._statement(node.named_children[0])
+        bound = self._receiver_binding(node)
+        if bound is not None:
+            return bound
         if node.type == "sequence_expression":
             return "\n".join(
                 rendered
@@ -430,6 +476,24 @@ def _ladder_arms(node: Node) -> int:
             arms += 1
         pending.extend(current.named_children)
     return arms
+
+
+def _receiver_assignment(node: Node) -> Node | None:
+    """The assignment a place is written *through*, if there is one.
+
+    Walks down the object side of `(e = D).h.X[0]` to whatever the path starts
+    at, and answers only when that is a bracketed assignment.
+    """
+    current = node
+    while current.type in ("member_expression", "subscript_expression"):
+        objected = current.child_by_field_name("object")
+        if objected is None:
+            return None
+        current = objected
+    if current.type != "parenthesized_expression" or len(current.named_children) != 1:
+        return None
+    inner = current.named_children[0]
+    return inner if inner.type == "assignment_expression" else None
 
 def _writes_nothing(rendered: str) -> bool:
     """Whether a rendered statement is `X = X`, which writes nothing.

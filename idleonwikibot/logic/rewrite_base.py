@@ -152,6 +152,17 @@ class NodeRenderer:
     def _field(self, node: Node, name: str) -> Node | None:
         return node.child_by_field_name(name)
 
+    def _target(self, node: Node) -> str:
+        """Render a node standing where a *place* is written, not a value.
+
+        Declared here rather than only on the expression mixin because both
+        halves of the renderer need it: an assignment used as a receiver is
+        rewritten in statement position and has to name the place it binds.
+        The expression mixin overrides it with the substitution rules; this is
+        the plain rendering it falls back to.
+        """
+        return self._node(node)
+
     def _engine_class(self, node: Node | None) -> str | None:
         """The fully qualified engine class this receiver is, or None."""
         if node is None:
