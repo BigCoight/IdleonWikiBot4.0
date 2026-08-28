@@ -40,6 +40,7 @@ somebody's note.
 
 from __future__ import annotations
 
+import pathlib
 import shutil
 import struct
 from collections.abc import Iterable
@@ -234,14 +235,38 @@ def steamcmd_argv(
     ]
 
 
-def find_steamcmd() -> str | None:
-    """Where `steamcmd` is, or None when it is not installed.
+#: Where `steamcmd` usually ends up on Windows. It ships as a zip with no
+#: installer, so it does not put itself on `PATH` and there is no registry key to
+#: ask -- unzipping it to `C:\steamcmd` is the convention Valve's own
+#: instructions produce, not a rule.
+STEAMCMD_PATHS = (
+    r"C:\steamcmd\steamcmd.exe",
+    r"D:\steamcmd\steamcmd.exe",
+    r"C:\Program Files\steamcmd\steamcmd.exe",
+    r"C:\Program Files (x86)\steamcmd\steamcmd.exe",
+)
+
+
+def find_steamcmd(extra: str | None = None) -> str | None:
+    r"""Where `steamcmd` is, or None when it cannot be found.
 
     Not installed by this project. It is Valve's own tool, it needs an
     interactive login the first time, and both of those are the maintainer's to
     do -- see this module's docstring for the split.
+
+    `PATH` is asked first and is usually the wrong place to look: steamcmd ships
+    as a zip with no installer, so unzipping it leaves nothing on `PATH` and
+    `--run` reported it missing when it was sitting in `C:\steamcmd`. So the
+    conventional locations are tried too, and `extra` -- `--steamcmd` on the
+    command line -- always wins, because a convention is not a rule and somebody
+    who put it elsewhere should not have to move it.
     """
-    return shutil.which("steamcmd")
+    if extra:
+        return extra if pathlib.Path(extra).is_file() else None
+    found = shutil.which("steamcmd")
+    if found:
+        return found
+    return next((p for p in STEAMCMD_PATHS if pathlib.Path(p).is_file()), None)
 
 
 #: Where the Steam client puts a console download. Stated rather than guessed at

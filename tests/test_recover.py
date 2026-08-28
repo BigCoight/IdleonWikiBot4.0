@@ -15,8 +15,10 @@ from idleonwikibot.store.recover import (
     DEPOT,
     DOWNLOAD_PATH,
     METADATA_MAGIC,
+    STEAMCMD_PATHS,
     cached_manifests,
     console_command,
+    find_steamcmd,
     steamcmd_argv,
     sweep_label,
 )
@@ -162,3 +164,25 @@ class TestSteamcmdIsInvokedNotAuthenticated:
         # instead of failing inside the subprocess.
         argv = steamcmd_argv("1", "someone", steamcmd="C:/steamcmd/steamcmd.exe")
         assert argv[0] == "C:/steamcmd/steamcmd.exe"
+
+
+class TestFindingSteamcmd:
+    def test_an_explicit_path_wins(self, tmp_path: Path) -> None:
+        # A convention is not a rule: somebody who unzipped it elsewhere should
+        # not have to move it.
+        exe = tmp_path / "steamcmd.exe"
+        exe.write_text("", encoding="utf-8")
+        assert find_steamcmd(str(exe)) == str(exe)
+
+    def test_an_explicit_path_that_is_not_there_is_not_found(
+        self, tmp_path: Path
+    ) -> None:
+        # Refused rather than falling back to a guess: somebody who named a path
+        # meant that path, and searching on would run a different binary.
+        assert find_steamcmd(str(tmp_path / "absent.exe")) is None
+
+    def test_the_conventional_locations_are_searched(self) -> None:
+        # steamcmd ships as a zip with no installer, so it puts nothing on PATH
+        # and `--run` reported it missing while it sat in C:\steamcmd.
+        assert any("steamcmd" in path for path in STEAMCMD_PATHS)
+        assert all(path.endswith("steamcmd.exe") for path in STEAMCMD_PATHS)
