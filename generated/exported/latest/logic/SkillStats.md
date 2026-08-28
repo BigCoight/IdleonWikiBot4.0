@@ -29,27 +29,65 @@ Breeding("ShinyBonusS", "Nah", 22, -1)
 ### AllEfficiencies
 
 ```
-(1 + (cache.DNSM.FamBonusQTYs[42]
-  + (EtcBonus("48" = % SKILL EFFICIENCY)
-  + cache.DNSM.AlchVials["6SkillEff"]
-  + (Sailing("ArtifactBonus", 15, 0) + min(0.1 * ArbitraryCode("TotalQuestsComplete"), Talent(1, 617 = STUDIOUS QUESTER)))))
-  / 100) * (1 + (MealBonus("Seff")
-  + Talent(1, 646 = ANCIENT MULTITOOL)
-  + (Summoning("TomeBonus", 1, 0)
-  + GamingStatType("PaletteBonus", 10, 0))
-  + (chipBonuses("toteff") + (3 * RunCodeOfTypeXforThingY("CardLv", "Crystal4") + Thingies("FriendBonusStatz", 2, 0)))
-  + (RiftStuff("RiftSkillETC", 2)
-  + (Holes("B_UPG", 49, 15) + save.OptionsListAccount[422])
-  + save.OptionsListAccount[180]
-  * Dreamstuff("AllShimmerBonuses", 0)))
-  / 100) * (1 + (CardBonus(84 = +{% All Skill Efficiency)
-  + Companions(5 = Molti)) / 100)
-  * (1 + Summoning("WinBonus", 14, 0)
-  / 100) * (1 + (GuildBonuses(6 = Multi Tool)
-  + (CardSetBonuses(0 = {% EXP if below Lv 50, "2")
-  + prayersReal(1, 0))) / 100) * max(1
-  - (GetBuffBonuses(40, 2) + prayersReal(17, 1))
-  / 100, 0.01)
+(
+    1
+    + (
+        cache.DNSM.FamBonusQTYs[42]
+        + EtcBonus("48" = % SKILL EFFICIENCY)
+        + cache.DNSM.AlchVials["6SkillEff"]
+        + Sailing("ArtifactBonus", 15, 0)
+        + min(
+            0.1
+            * ArbitraryCode("TotalQuestsComplete"),
+            Talent(1, 617 = STUDIOUS QUESTER)
+        )
+    ) / 100
+)
+    * (
+        1
+        + (
+            MealBonus("Seff")
+            + Talent(1, 646 = ANCIENT MULTITOOL)
+            + (
+                Summoning("TomeBonus", 1, 0)
+                + GamingStatType("PaletteBonus", 10, 0)
+            )
+            + (
+                chipBonuses("toteff")
+                + 3 * RunCodeOfTypeXforThingY("CardLv", "Crystal4")
+                + Thingies("FriendBonusStatz", 2, 0)
+            )
+            + RiftStuff("RiftSkillETC", 2)
+            + (
+                Holes("B_UPG", 49, 15)
+                + save.OptionsListAccount[422]
+            )
+            + save.OptionsListAccount[180] * Dreamstuff("AllShimmerBonuses", 0)
+        ) / 100
+    )
+    * (
+        1
+        + (
+            CardBonus(84 = +{% All Skill Efficiency)
+            + Companions(5 = Molti)
+        ) / 100
+    )
+    * (1 + Summoning("WinBonus", 14, 0) / 100)
+    * (
+        1
+        + (
+            GuildBonuses(6 = Multi Tool)
+            + CardSetBonuses(0 = {% EXP if below Lv 50, "2")
+            + prayersReal(1, 0)
+        ) / 100
+    )
+    * max(
+        1
+        - (
+            GetBuffBonuses(40, 2)
+            + prayersReal(17, 1)
+        ) / 100, 0.01
+    )
 ```
 
 **Uses:** `ArbitraryCode`, `CardBonus`, `CardSetBonuses`, `Companions`, `Dreamstuff`, `EtcBonus`, `GamingStatType`, `GetBuffBonuses`, `GuildBonuses`, `Holes`, `MealBonus`, `RiftStuff`, `RunCodeOfTypeXforThingY`, `Sailing`, `Summoning`, `Talent`, `Thingies`, `chipBonuses`, `prayersReal`  
@@ -59,8 +97,8 @@ Breeding("ShinyBonusS", "Nah", 22, -1)
 
 ```
 (1 + Summoning2("MeritocBonusz", 10, 0) / 100)
-  * (1 + Thingies("LegendPTS_bonus", 20, 0) / 100)
-  * (1 + Companions(32 = Whale))
+    * (1 + Thingies("LegendPTS_bonus", 20, 0) / 100)
+    * (1 + Companions(32 = Whale))
 ```
 
 **Uses:** `Companions`, `Summoning2`, `Thingies`  
@@ -93,7 +131,9 @@ cache.DNSM.StarSigns.SkillEXP + (2
 ### TownProdSpeedPCT
 
 ```
-Talent(1, 269 = BROKEN TIME) + cache.DNSM.StarSigns.TownSkillSpd
+Talent(
+    1, 269 = BROKEN TIME
+) + cache.DNSM.StarSigns.TownSkillSpd
 ```
 
 **Uses:** `Talent`  

@@ -746,3 +746,52 @@ parsed only because a bare keyword was accepted as a name.
 identical to a `-` line before masking; 7 of 23 after. Those are what the pair
 matcher reads inside, and `DamageDealed.Max`'s appended
 `* (1 + Companions(170 = Magician Grub))` is the shape.
+
+## Task 33, measured 2026-08-28
+
+### The rule pages, once every renderer became one
+
+Longest line per rule, over 1.20b's 1,070 rules.
+
+| | `_fold` alone | the read pass alone | the read pass, then `_fold` |
+| --- | ---: | ---: | ---: |
+| worst rule | 3,552 | 1,454 | **1,040** |
+| median | 76 | 73 | **65** |
+| rules with a line over 120 | 329 | 281 | **155** |
+
+`SkillStats.AllSkillxpz` is the 1,040: a sum the compiler did *not* right-nest,
+so the chain flattener has nothing to take and the width does the work.
+
+### Nothing the layout does changes what a rule says
+
+Of the 1,070 rules, **653 are a single expression and all 653 parse to the same
+expression after layout** -- compared as values, with sums flattened carrying
+the signs their addends actually have, so the bracket a divisor divides would
+show as a difference if it were dropped. The other 417 are procedures, where
+every token survives in order and only a bracket may go.
+
+**Read against the bundle, twice.** `ResearchStuff.ResearchEXPmulti`: 22 addends
+in the game's order -- including the two the compiler wrote at the same nesting
+level rather than one deeper -- `/100` closing the sum and not its last term,
+and eight multipliers ending `Math.max(1, RoyalG("OutpostROGbon",1,0))`.
+`Minehead.CurrencyGain`: eleven factors, the `max(1, min(2, Companions(143)) +
+CompLV2(143))` argument split at its comma after the first reading left where
+the `+` attached ambiguous. The only differences from the bundle are this
+project's own: the `save.`/`cache.` prefixes, `.15` read as `0.15`, `Math.max`
+as `max`, and the annotator's `ArcadeBonus(63 = +{% Research XP)`.
+
+### The one-term bar, after
+
+| Terms on one rendered change line | Task 26 | Task 33 |
+| --- | ---: | ---: |
+| 1 -- correct | 84 | 74 |
+| 2 | 5 | 3 |
+| 3 | 1 | 1 |
+| **more than one** | **6 of 129 (5%)** | **4 of 144 (3%)** |
+
+The four: a `Summoning` condition holding two reads and a nested `if`; a
+`Spelunk` line where `save.PlayerDATABASE[str(save.GetPlayersUsernames[0])]` is
+one read written inside another's subscript; a `TowerStats` clause testing and
+returning the same read; and one bullet,
+`* 1 / (1 + save.RoyalG[3][2] * RoyalG("ArmoryUpgBonus", 79, 0) / 100)`, which
+is genuinely one percentage reduction over two reads.

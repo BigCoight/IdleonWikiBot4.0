@@ -25,7 +25,10 @@ if (save.PlayerAutoMoveTOGGLE == 1):
     if e:
         removeImage(n.__cast(save.PixelHelperActor[0].behaviors.getBehavior("ActorEvents_29"), B)._UIinventory[332])
         n.__cast(save.PixelHelperActor[0].behaviors.getBehavior("ActorEvents_29"), B)._UIinventory[332] = addImgInst("UIbuttons7.png")
-        attachImageToActor(n.__cast(save.PixelHelperActor[0].behaviors.getBehavior("ActorEvents_29"), B)._UIinventory[332], save.PixelHelperActor[0], 413, 480, 1)
+        attachImageToActor(
+            n.__cast(save.PixelHelperActor[0].behaviors.getBehavior("ActorEvents_29"), B)._UIinventory[332],
+            save.PixelHelperActor[0], 413, 480, 1
+        )
         i = str(save.UserInfo[0])
         i = str(save.UserInfo[0])
         n.__cast(save.OtherPlayers[i].behaviors.getBehavior("ActorEvents_20"), z)._MouseClickX = save.OtherPlayers[i].getXCenter()

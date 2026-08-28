@@ -76,7 +76,7 @@
 
 ```
 if RoyalG("ArmoryUpgBonus", 58, 0) >= 1 then (1 + RoyalG("ArmoryUpgBonus", 58, 0) / 100)
-  * RoyalG("XtraClearKillz", 0, 0) else 0
+    * RoyalG("XtraClearKillz", 0, 0) else 0
 ```
 
 **Uses:** `RoyalG`  
@@ -86,7 +86,8 @@ if RoyalG("ArmoryUpgBonus", 58, 0) >= 1 then (1 + RoyalG("ArmoryUpgBonus", 58, 0
 **Inputs:** `t`
 
 ```
-save.RoyalG[2][floor(t)] * CustomLists.ArmoryUpg[floor(t)][5]
+save.RoyalG[2][floor(t)]
+    * CustomLists.ArmoryUpg[floor(t)][5]
 ```
 
 **Reads:** `CustomLists`, `RoyalG`  
@@ -97,9 +98,12 @@ save.RoyalG[2][floor(t)] * CustomLists.ArmoryUpg[floor(t)][5]
 
 ```
 if save.RoyalG[2][46] < 3 and CustomLists.Research[43 = ArmoryUpgCost][floor(t)] == 46 or save.RoyalG[2][58] < 1 and CustomLists.Research[43 = ArmoryUpgCost][floor(t)] == 58 then if CustomLists.Research[43 = ArmoryUpgCost][floor(t)] == 46 then 2 else 3 else 35
-  * Summoning("AllMasterclassCostRedux", 0, 0)
-  * pow(1.28, t) * (3 + 6 * t) * CustomLists.ArmoryUpg[floor(CustomLists.Research[43 = ArmoryUpgCost][floor(t)])][1]
-  * pow(CustomLists.ArmoryUpg[floor(CustomLists.Research[43 = ArmoryUpgCost][floor(t)])][2], save.RoyalG[2][round(CustomLists.Research[43 = ArmoryUpgCost][floor(t)])])
+    * Summoning("AllMasterclassCostRedux", 0, 0) * pow(1.28, t) * (3 + 6 * t)
+    * CustomLists.ArmoryUpg[floor(CustomLists.Research[43 = ArmoryUpgCost][floor(t)])][1]
+    * pow(
+        CustomLists.ArmoryUpg[floor(CustomLists.Research[43 = ArmoryUpgCost][floor(t)])][2],
+        save.RoyalG[2][round(CustomLists.Research[43 = ArmoryUpgCost][floor(t)])]
+    )
 ```
 
 **Uses:** `Summoning`  
@@ -138,7 +142,19 @@ return round(min(cache.DNSM.rArmoryDN, len(CustomLists.Research[43 = ArmoryUpgCo
 cache.DNSM.rBarXPdn2 = 1
 if len(save.RoyalMaps[floor(i)]) > 3 and save.RoyalMaps[floor(i)][12] >= 1:
     cache.DNSM.rBarXPdn = 2 * cache.DNSM.rBarXPdn
-return RoyalG("BarExpRate_Base", t, 1) * cache.DNSM.rBarXPdn2 * (1 + 200 * RoyalG("isMapPurified", t, 0) / 100) * (1 + RoyalG("OutpostEXPrank", i, 1) * RoyalG("ArmoryUpgBonus", 72, 0) / 100) * (1 + RoyalG("SupportEXP", 0, 0) * RoyalG("TotalSupports", i, 0) / 100)
+return RoyalG("BarExpRate_Base", t, 1)
+    * cache.DNSM.rBarXPdn2
+    * (1 + 200 * RoyalG("isMapPurified", t, 0) / 100)
+    * (
+        1
+        + RoyalG("OutpostEXPrank", i, 1)
+        * RoyalG("ArmoryUpgBonus", 72, 0) / 100
+    )
+    * (
+        1
+        + RoyalG("SupportEXP", 0, 0)
+        * RoyalG("TotalSupports", i, 0) / 100
+    )
 ```
 
 **Uses:** `RoyalG`  
@@ -154,7 +170,8 @@ if t == 4:
     cache.DNSM.rBarXPdn *= (1 + Spelunk("ShopUpgBonus", 65, 0) / 100)
 if Spelunk("ShopUpgBonus", 77, 0) >= 1 and t == save.RoyalG[3][7]:
     cache.DNSM.rBarXPdn *= (1 + Spelunk("ShopUpgBonus", 77, 0) / 100)
-return (1 + RoyalG("UnitSpecEffect", ["1", "3", "5", "6", "7"][floor(t)], 0) / 100) * cache.DNSM.rBarXPdn
+return (1 + RoyalG("UnitSpecEffect", ["1", "3", "5", "6", "7"][floor(t)], 0) / 100)
+    * cache.DNSM.rBarXPdn
 ```
 
 **Uses:** `RoyalG`, `Spelunk`, `Thingies`  
@@ -199,7 +216,8 @@ return if t then 0 else 1
 **Inputs:** `t`
 
 ```
-if len(save.RoyalMaps[floor(t)]) < 2 then 0 else min(RoyalG("OutpostEXPrank", t, 4), 1)
+if len(save.RoyalMaps[floor(t)]) < 2 then 0
+    else min(RoyalG("OutpostEXPrank", t, 4), 1)
 ```
 
 **Uses:** `RoyalG`  
@@ -228,7 +246,11 @@ if t == 0 and RoyalG("ArmoryUpgBonus", 30, 0) == 1 or t == 1 and RoyalG("ArmoryU
 **Inputs:** `t`
 
 ```
-if t == 0 then if save.RoyalG[2][27] >= 1 then 1 else 0 else if t == 1 then if save.RoyalG[2][29] >= 1 then 1 else 0 else if t == 2 then if save.RoyalG[2][73] >= 1 then 1 else 0 else if t == 3 then if save.RoyalG[2][74] >= 1 then 1 else 0 else if t == 4 and save.RoyalG[2][75] >= 1 then 1 else 0
+if t == 0 then if save.RoyalG[2][27] >= 1 then 1 else 0
+    else if t == 1 then if save.RoyalG[2][29] >= 1 then 1 else 0
+    else if t == 2 then if save.RoyalG[2][73] >= 1 then 1 else 0
+    else if t == 3 then if save.RoyalG[2][74] >= 1 then 1 else 0
+    else if t == 4 and save.RoyalG[2][75] >= 1 then 1 else 0
 ```
 
 **Reads:** `RoyalG`  
@@ -238,7 +260,10 @@ if t == 0 then if save.RoyalG[2][27] >= 1 then 1 else 0 else if t == 1 then if s
 ```
 cache.DNSM.rArmoryDN = 0
 for _ in range(10):
-    cache.DNSM.rArmoryDN = round(cache.DNSM.rArmoryDN + RoyalG("MapOutpostBarUnlocked", _, 0))
+    cache.DNSM.rArmoryDN = round(
+        cache.DNSM.rArmoryDN
+        + RoyalG("MapOutpostBarUnlocked", _, 0)
+    )
 return cache.DNSM.rArmoryDN
 ```
 
@@ -248,9 +273,16 @@ return cache.DNSM.rArmoryDN
 ### MapWorldsUnlocked
 
 ```
-round(1 + (RoyalG("ArmoryUpgBonus", 2, 0)
-  + (RoyalG("ArmoryUpgBonus", 3, 0)
-  + (RoyalG("ArmoryUpgBonus", 4, 0) + (RoyalG("ArmoryUpgBonus", 5, 0) + (RoyalG("ArmoryUpgBonus", 6, 0) + (RoyalG("ArmoryUpgBonus", 7, 0) + RoyalG("ArmoryUpgBonus", 8, 0))))))))
+round(
+    1
+    + RoyalG("ArmoryUpgBonus", 2, 0)
+    + RoyalG("ArmoryUpgBonus", 3, 0)
+    + RoyalG("ArmoryUpgBonus", 4, 0)
+    + RoyalG("ArmoryUpgBonus", 5, 0)
+    + RoyalG("ArmoryUpgBonus", 6, 0)
+    + RoyalG("ArmoryUpgBonus", 7, 0)
+    + RoyalG("ArmoryUpgBonus", 8, 0)
+)
 ```
 
 **Uses:** `RoyalG`  
@@ -260,12 +292,19 @@ round(1 + (RoyalG("ArmoryUpgBonus", 2, 0)
 **Inputs:** `t`
 
 ```
-1 / (1000 + 300 * pow(t, 2)) * max(1, getbonus2(1, 232, -1))
-  * (1 + (RoyalG("ArmoryUpgBonus", 41, 0)
-  + (SushiStuff("RoG_BonusQTY", 62, 0)
-  + (ArcadeBonus(71 = +{% Marble Drop Rate) + (Companions(172 = Imperial Ogre) + EtcBonus("107" = % MARBLE DROP)))))
-  / 100) * (1 + 50 * Spelunk("DoWeHaveLoreN1", 9, 0)
-  / 100)
+1 / (1000 + 300 * pow(t, 2))
+    * max(1, getbonus2(1, 232, -1))
+    * (
+        1
+        + (
+            RoyalG("ArmoryUpgBonus", 41, 0)
+            + SushiStuff("RoG_BonusQTY", 62, 0)
+            + ArcadeBonus(71 = +{% Marble Drop Rate)
+            + Companions(172 = Imperial Ogre)
+            + EtcBonus("107" = % MARBLE DROP)
+        ) / 100
+    )
+    * (1 + 50 * Spelunk("DoWeHaveLoreN1", 9, 0) / 100)
 ```
 
 **Uses:** `ArcadeBonus`, `Companions`, `EtcBonus`, `RoyalG`, `Spelunk`, `SushiStuff`, `getbonus2`  
@@ -302,7 +341,8 @@ if i == 4 then 100000 * pow(10, t) else if i == 2 then (50 + 50 * t)
 
 ```
 cache.DNSM.rArmoryDN = 0
-for (save.RoyalMaps[floor(t)][round(3 + i)] >= RoyalG("OutpostEXPformula", cache.DNSM.rArmoryDN, i)):
+for (save.RoyalMaps[floor(t)][round(3
+  + i)] >= RoyalG("OutpostEXPformula", cache.DNSM.rArmoryDN, i)):
     cache.DNSM.rArmoryDN = round(cache.DNSM.rArmoryDN + 1)
 return cache.DNSM.rArmoryDN
 ```
@@ -318,9 +358,13 @@ return cache.DNSM.rArmoryDN
 
 ```
 cache.DNSM.rArmoryDN = 0
-for (save.RoyalMaps[floor(t)][round(3 + i)] >= RoyalG("OutpostEXPformula", cache.DNSM.rArmoryDN, i)):
+for (save.RoyalMaps[floor(t)][round(3
+  + i)] >= RoyalG("OutpostEXPformula", cache.DNSM.rArmoryDN, i)):
     cache.DNSM.rArmoryDN = round(cache.DNSM.rArmoryDN + 1)
-return RoyalG("OutpostEXPformula", cache.DNSM.rArmoryDN, i)
+return RoyalG(
+    "OutpostEXPformula",
+    cache.DNSM.rArmoryDN, i
+)
 ```
 
 **Uses:** `RoyalG`  
@@ -334,9 +378,14 @@ return RoyalG("OutpostEXPformula", cache.DNSM.rArmoryDN, i)
 
 ```
 cache.DNSM.rArmoryDN = 0
-for (save.RoyalMaps[floor(t)][round(3 + i)] >= RoyalG("OutpostEXPformula", cache.DNSM.rArmoryDN, i)):
+for (save.RoyalMaps[floor(t)][round(3
+  + i)] >= RoyalG("OutpostEXPformula", cache.DNSM.rArmoryDN, i)):
     cache.DNSM.rArmoryDN = round(cache.DNSM.rArmoryDN + 1)
-return if cache.DNSM.rArmoryDN == 0 then 0 else RoyalG("OutpostEXPformula", round(cache.DNSM.rArmoryDN - 1), i)
+return if cache.DNSM.rArmoryDN == 0 then 0
+    else RoyalG(
+        "OutpostEXPformula",
+        round(cache.DNSM.rArmoryDN - 1), i
+    )
 ```
 
 **Uses:** `RoyalG`  
@@ -350,9 +399,9 @@ return if cache.DNSM.rArmoryDN == 0 then 0 else RoyalG("OutpostEXPformula", roun
 
 ```
 if str(t) in CustomMaps.RG_KillReq then CustomMaps.RG_KillReq[str(t)] else 3
-  * (25 + 5 * t + CustomLists.MapDetails[floor(t)][0][0]
-  * pow(1.3 - 0.01 * floor(t / 50), 0.2 * (t - 50 * floor(t / 50)))
-  * pow(4, floor(t / 50)) * (1 + 29 * min(1, floor(t / 50))))
+    * (25 + 5 * t + CustomLists.MapDetails[floor(t)][0][0]
+      * pow(1.3 - 0.01 * floor(t / 50), 0.2 * (t - 50 * floor(t / 50)))
+      * pow(4, floor(t / 50)) * (1 + 29 * min(1, floor(t / 50))))
 ```
 
 **Reads:** `CustomLists`, `CustomMaps`  
@@ -372,14 +421,32 @@ if t == 0 then 1 else if t == 1 then if i == 0 then 5 else 250 else if t == 2 th
 ```
 cache.DNSM.rArmoryPTS = 0
 if len(save.RoyalMaps[floor(t)]) > 3:
-    cache.DNSM.rArmoryPTS = 2 + (RoyalG("ArmoryUpgBonus", round(9 + floor(t / 50)), 0) + RoyalG("OutpostEXPrank", t, 0))
+    cache.DNSM.rArmoryPTS = 2 + (
+        RoyalG("ArmoryUpgBonus", round(9 + floor(t / 50)), 0)
+        + RoyalG("OutpostEXPrank", t, 0)
+    )
     if RoyalG("ArmoryUpgBonus", 71, 0) >= 1:
-        cache.DNSM.rArmoryPTS += floor(RoyalG("OutpostEXPrank", t, 0) / (11 - RoyalG("ArmoryUpgBonus", 71, 0)))
+        cache.DNSM.rArmoryPTS += floor(
+            RoyalG("OutpostEXPrank", t, 0)
+            / (11 - RoyalG("ArmoryUpgBonus", 71, 0))
+        )
     if save.RoyalMaps[floor(t)][12] >= 1:
         cache.DNSM.rArmoryPTS += 10
-    cache.DNSM.rArmoryPTS = round(cache.DNSM.rArmoryPTS - save.RoyalMaps[floor(t)][0] * RoyalG("OutpostCost", t, 0))
-    cache.DNSM.rArmoryPTS = round(cache.DNSM.rArmoryPTS - save.RoyalMaps[floor(t)][1] * RoyalG("OutpostCost", t, 1))
-    cache.DNSM.rArmoryPTS = round(cache.DNSM.rArmoryPTS - save.RoyalMaps[floor(t)][2] * RoyalG("OutpostCost", t, 2))
+    cache.DNSM.rArmoryPTS = round(
+        cache.DNSM.rArmoryPTS
+        - save.RoyalMaps[floor(t)][0]
+        * RoyalG("OutpostCost", t, 0)
+    )
+    cache.DNSM.rArmoryPTS = round(
+        cache.DNSM.rArmoryPTS
+        - save.RoyalMaps[floor(t)][1]
+        * RoyalG("OutpostCost", t, 1)
+    )
+    cache.DNSM.rArmoryPTS = round(
+        cache.DNSM.rArmoryPTS
+        - save.RoyalMaps[floor(t)][2]
+        * RoyalG("OutpostCost", t, 2)
+    )
 return cache.DNSM.rArmoryPTS
 ```
 
@@ -413,35 +480,77 @@ floor(min(999, 80 + Thingies("OrbletMarketBonus", 8, 0)
 **Inputs:** `t`
 
 ```
-125 * (1 + Companions(141 = Coralcave Guardian))
-  * (1 + (Thingies("OrbletMarketBonus", 1, 0)
-  + (SushiStuff("RoG_BonusQTY", 60, 0)
-  + (min(50, cache.DNSM.AlchBubbles.W14) + ArcadeBonus(70 = +{% Kingdom Resources))))
-  / 100) * (1 + RoyalG("OutpostPurifyBonus", 0, 0)
-  * RoyalG("isMapPurified", t, 0)
-  / 100) * (1 + RoyalG("SupportCollection", 0, 0)
-  * RoyalG("TotalSupports", t, 0)
-  / 100) * (1 + RoyalG("OutpostLV_Bonuses", 1, 0)
-  * save.RoyalMaps[floor(t)][1] / 100)
-  * (1 + RoyalG("OutpostEXPrank", t, 2)
-  * RoyalG("ArmoryUpgBonus", 73, 0)
-  / 100) * (1 + RoyalG("TotalStatz", 0, 0)
-  * RoyalG("ArmoryUpgBonus", 18, 0)
-  / 100) * (1 + RoyalG("TotalStatz", 1, 0)
-  * RoyalG("ArmoryUpgBonus", 50, 0)
-  / 100) * (1 + RoyalG("TotalStatz", 2, 0)
-  * RoyalG("ArmoryUpgBonus", 51, 0)
-  / 100) * (1 + floor(max(0, save.Lv0[0]
-  - 1000) / 100) * RoyalG("ArmoryUpgBonus", 52, 0)
-  / 100) * (1 + RoyalG("UnitSpecEffect", 0, 0)
-  * RoyalG("TotalUnitsz", t, 0) / 100)
-  * (1 + (getbonus2(1, 225, -1) + getbonus2(1, 226, -1))
-  / 100) * max(1, getbonus2(1, 230, -1))
-  * (1 + RoyalG("TotalStatz", 3, 0)
-  * RoyalG("ArmoryUpgBonus", 53, 0)
-  / 100) * (1 + Thingies("ZenithMarketBonus", 10, 0)
-  / 100) * min(5, 1 + 10 * max(0, round(save.RoyalMaps[floor(t)][0]
-  - 5)) / 100)
+125
+    * (1 + Companions(141 = Coralcave Guardian))
+    * (
+        1
+        + (
+            Thingies("OrbletMarketBonus", 1, 0)
+            + SushiStuff("RoG_BonusQTY", 60, 0)
+            + min(50, cache.DNSM.AlchBubbles.W14)
+            + ArcadeBonus(70 = +{% Kingdom Resources)
+        ) / 100
+    )
+    * (
+        1
+        + RoyalG("OutpostPurifyBonus", 0, 0)
+        * RoyalG("isMapPurified", t, 0) / 100
+    )
+    * (
+        1
+        + RoyalG("SupportCollection", 0, 0)
+        * RoyalG("TotalSupports", t, 0) / 100
+    )
+    * (
+        1
+        + RoyalG("OutpostLV_Bonuses", 1, 0)
+        * save.RoyalMaps[floor(t)][1] / 100
+    )
+    * (
+        1
+        + RoyalG("OutpostEXPrank", t, 2)
+        * RoyalG("ArmoryUpgBonus", 73, 0) / 100
+    )
+    * (
+        1
+        + RoyalG("TotalStatz", 0, 0)
+        * RoyalG("ArmoryUpgBonus", 18, 0) / 100
+    )
+    * (
+        1
+        + RoyalG("TotalStatz", 1, 0)
+        * RoyalG("ArmoryUpgBonus", 50, 0) / 100
+    )
+    * (
+        1
+        + RoyalG("TotalStatz", 2, 0)
+        * RoyalG("ArmoryUpgBonus", 51, 0) / 100
+    )
+    * (
+        1
+        + floor(max(0, save.Lv0[0] - 1000) / 100)
+        * RoyalG("ArmoryUpgBonus", 52, 0) / 100
+    )
+    * (
+        1
+        + RoyalG("UnitSpecEffect", 0, 0)
+        * RoyalG("TotalUnitsz", t, 0) / 100
+    )
+    * (
+        1
+        + (
+            getbonus2(1, 225, -1)
+            + getbonus2(1, 226, -1)
+        ) / 100
+    )
+    * max(1, getbonus2(1, 230, -1))
+    * (
+        1
+        + RoyalG("TotalStatz", 3, 0)
+        * RoyalG("ArmoryUpgBonus", 53, 0) / 100
+    )
+    * (1 + Thingies("ZenithMarketBonus", 10, 0) / 100)
+    * min(5, 1 + 10 * max(0, round(save.RoyalMaps[floor(t)][0] - 5)) / 100)
 ```
 
 **Uses:** `ArcadeBonus`, `Companions`, `RoyalG`, `SushiStuff`, `Thingies`, `getbonus2`  
@@ -452,16 +561,14 @@ floor(min(999, 80 + Thingies("OrbletMarketBonus", 8, 0)
 **Inputs:** `t`
 
 ```
-if save.RoyalG[3][2] == t then if t == 0 then 1
-  + max(1, RoyalG("TotalStatz", 4, 0) - 6)
-  / (40 + max(1, RoyalG("TotalStatz", 4, 0) - 6))
-  * 10 else if t == 1 then 1 + max(1, RoyalG("TotalStatz", 4, 0) - 6)
-  / (40 + max(1, RoyalG("TotalStatz", 4, 0) - 6))
-  * 2 else if t == 2 then 1 + max(1, RoyalG("TotalStatz", 4, 0) - 6)
-  / (40 + max(1, RoyalG("TotalStatz", 4, 0) - 6)) else if t == 3 then 1
-  + max(1, RoyalG("TotalStatz", 4, 0) - 6)
-  / (40 + max(1, RoyalG("TotalStatz", 4, 0) - 6))
-  * 4 else 1 else 1
+if save.RoyalG[3][2] == t then if t == 0 then 1 + max(1, RoyalG("TotalStatz", 4, 0) - 6)
+    / (40 + max(1, RoyalG("TotalStatz", 4, 0) - 6))
+    * 10 else if t == 1 then 1 + max(1, RoyalG("TotalStatz", 4, 0) - 6)
+    / (40 + max(1, RoyalG("TotalStatz", 4, 0) - 6))
+    * 2 else if t == 2 then 1 + max(1, RoyalG("TotalStatz", 4, 0) - 6)
+    / (40 + max(1, RoyalG("TotalStatz", 4, 0) - 6))
+    else if t == 3 then 1 + max(1, RoyalG("TotalStatz", 4, 0) - 6)
+    / (40 + max(1, RoyalG("TotalStatz", 4, 0) - 6)) * 4 else 1 else 1
 ```
 
 **Uses:** `RoyalG`  
@@ -472,7 +579,8 @@ if save.RoyalG[3][2] == t then if t == 0 then 1
 **Inputs:** `t`
 
 ```
-if t == 1 then round(RoyalG("ArmoryUpgBonus", 42, 0)) else if t == 2 then round(RoyalG("ArmoryUpgBonus", 44, 0)) else 999
+if t == 1 then round(RoyalG("ArmoryUpgBonus", 42, 0))
+    else if t == 2 then round(RoyalG("ArmoryUpgBonus", 44, 0)) else 999
 ```
 
 **Uses:** `RoyalG`  
@@ -480,8 +588,11 @@ if t == 1 then round(RoyalG("ArmoryUpgBonus", 42, 0)) else if t == 2 then round(
 ### OutpostTypesUnlocked
 
 ```
-round(1 + (min(1, RoyalG("ArmoryUpgBonus", 42, 0))
-  + min(1, RoyalG("ArmoryUpgBonus", 44, 0))))
+round(
+    1
+    + min(1, RoyalG("ArmoryUpgBonus", 42, 0))
+    + min(1, RoyalG("ArmoryUpgBonus", 44, 0))
+)
 ```
 
 **Uses:** `RoyalG`  
@@ -508,9 +619,14 @@ RoyalG("ArmoryUpgBonus", 39, 0) / 100
 
 ```
 if RoyalG("ArmoryUpgBonus", 37, 0) >= 1 then 0.001
-  * (1 + (RoyalG("ArmoryUpgBonus", 38, 0)
-  + (Thingies("OrbletMarketBonus", 9, 0) + Companions(172 = Imperial Ogre)))
-  / 100) else 0.001
+    * (
+        1
+        + (
+            RoyalG("ArmoryUpgBonus", 38, 0)
+            + Thingies("OrbletMarketBonus", 9, 0)
+            + Companions(172 = Imperial Ogre)
+        ) / 100
+    ) else 0.001
 ```
 
 **Uses:** `Companions`, `RoyalG`, `Thingies`  
@@ -528,11 +644,11 @@ min(0.75, RoyalG("ArmoryUpgBonus", 40, 0) / 100)
 **Inputs:** `t`, `i`
 
 ```
-if i == 0 then floor(max(0, RoyalG("OutpostEXPrank", t, 2))
-  / 4) + min(1, save.RoyalMaps[floor(t)][12]) else if i == 1 then floor(max(0, RoyalG("OutpostEXPrank", t, 2)
-  - 1) / 4) else if i == 2 then floor(max(0, RoyalG("OutpostEXPrank", t, 2)
-  - 2) / 4) else if i == 3 then floor(max(0, RoyalG("OutpostEXPrank", t, 2)
-  - 3) / 4) else 0
+if i == 0 then floor(max(0, RoyalG("OutpostEXPrank", t, 2)) / 4)
+  + min(1, save.RoyalMaps[floor(t)][12])
+    else if i == 1 then floor(max(0, RoyalG("OutpostEXPrank", t, 2) - 1) / 4)
+    else if i == 2 then floor(max(0, RoyalG("OutpostEXPrank", t, 2) - 2) / 4)
+    else if i == 3 then floor(max(0, RoyalG("OutpostEXPrank", t, 2) - 3) / 4) else 0
 ```
 
 **Uses:** `RoyalG`  
@@ -541,7 +657,8 @@ if i == 0 then floor(max(0, RoyalG("OutpostEXPrank", t, 2))
 ### RatDMG
 
 ```
-(10 + RoyalG("ArmoryUpgBonus", 35, 0)) * (1 + RoyalG("ArmoryUpgBonus", 36, 0) / 100)
+(10 + RoyalG("ArmoryUpgBonus", 35, 0))
+    * (1 + RoyalG("ArmoryUpgBonus", 36, 0) / 100)
 ```
 
 **Uses:** `RoyalG`  
@@ -549,8 +666,16 @@ if i == 0 then floor(max(0, RoyalG("OutpostEXPrank", t, 2))
 ### RatResp
 
 ```
-max(5, 60 / (1 + (RoyalG("ArmoryUpgBonus", 33, 0) + RoyalG("ArmoryUpgBonus", 34, 0))
-  / 100))
+max(
+    5, 60
+    / (
+        1
+        + (
+            RoyalG("ArmoryUpgBonus", 33, 0)
+            + RoyalG("ArmoryUpgBonus", 34, 0)
+        ) / 100
+    )
+)
 ```
 
 **Uses:** `RoyalG`  
@@ -560,9 +685,9 @@ max(5, 60 / (1 + (RoyalG("ArmoryUpgBonus", 33, 0) + RoyalG("ArmoryUpgBonus", 34,
 **Inputs:** `t`
 
 ```
-5 * CustomLists.RoyalResources[floor(t)][2]
-  * pow(1.5, save.RoyalG[5][floor(t)])
-  * pow(5, floor(t / 20))
+5
+    * CustomLists.RoyalResources[floor(t)][2]
+    * pow(1.5, save.RoyalG[5][floor(t)]) * pow(5, floor(t / 20))
 ```
 
 **Reads:** `CustomLists`, `RoyalG`  
@@ -584,8 +709,8 @@ if RoyalG("ArmoryUpgBonus", 0, 0) >= 1 then 1 else 0
 ### RI_chance
 
 ```
-Talent(1, 229 = REGAL INTERVENTION)
-  / 100 * (1 + Thingies("OrbletMarketBonus", 5, 0) / 100)
+Talent(1, 229 = REGAL INTERVENTION) / 100
+    * (1 + Thingies("OrbletMarketBonus", 5, 0) / 100)
 ```
 
 **Uses:** `Talent`, `Thingies`  
@@ -593,9 +718,14 @@ Talent(1, 229 = REGAL INTERVENTION)
 ### RI_mobs
 
 ```
-floor(Talent(2, 229 = REGAL INTERVENTION)
-  + (10 * RoyalG("isMapPurified", save.CurrentMap, 0)
-  + SushiStuff("RoG_BonusQTY", 61, 0)))
+floor(
+    Talent(2, 229 = REGAL INTERVENTION)
+    + 10 * RoyalG(
+        "isMapPurified",
+        save.CurrentMap, 0
+    )
+    + SushiStuff("RoG_BonusQTY", 61, 0)
+)
 ```
 
 **Uses:** `RoyalG`, `SushiStuff`, `Talent`  
@@ -614,9 +744,12 @@ floor(Talent(2, 229 = REGAL INTERVENTION)
 **Inputs:** `t`
 
 ```
-2 * (300 * save.RoyalG[22][floor(t)]
-  + (100 * floor(save.RoyalG[22][floor(t)] / 2)
-  + 200 * floor(save.RoyalG[22][floor(t)] / 3)))
+2
+    * (
+        300 * save.RoyalG[22][floor(t)]
+        + 100 * floor(save.RoyalG[22][floor(t)] / 2)
+        + 200 * floor(save.RoyalG[22][floor(t)] / 3)
+    )
 ```
 
 **Reads:** `RoyalG`  
@@ -665,7 +798,8 @@ n.__cast(save.PixelHelperActor[5].behaviors.getBehavior("ActorEvents_232"), Pa).
 
 ```
 if save.RoyalG[0][floor(t)] == 0 then if n.__cast(save.PixelHelperActor[5].behaviors.getBehavior("ActorEvents_232"), Pa)._ItemsAndStorageOWNED["RGshard"
-  + t] >= RoyalG("Statue_Cost", 0, 0) then 1 else 0 else if n.__cast(save.PixelHelperActor[5].behaviors.getBehavior("ActorEvents_232"), Pa)._ItemsAndStorageOWNED.RGenh >= RoyalG("Statue_Cost", 0, 0) then 1 else 0
+  + t] >= RoyalG("Statue_Cost", 0, 0) then 1 else 0
+    else if n.__cast(save.PixelHelperActor[5].behaviors.getBehavior("ActorEvents_232"), Pa)._ItemsAndStorageOWNED.RGenh >= RoyalG("Statue_Cost", 0, 0) then 1 else 0
 ```
 
 **Uses:** `RoyalG`, `__cast`, `getBehavior`  
@@ -684,11 +818,13 @@ if save.RoyalG[0][floor(t)] == 0 then if n.__cast(save.PixelHelperActor[5].behav
 **Inputs:** `t`
 
 ```
-if save.RoyalG[0][floor(t)] == 0 then 0 else (1
-  + RoyalG("ArmoryUpgBonus", 45, 0)
-  / 100) * (CustomLists.Research[41 = StatueBon][floor(t)]
-  + CustomLists.Research[42 = StatueBon][floor(t)]
-  * max(0, save.RoyalG[0][floor(t)] - 1))
+if save.RoyalG[0][floor(t)] == 0 then 0
+    else (1 + RoyalG("ArmoryUpgBonus", 45, 0) / 100)
+    * (
+        CustomLists.Research[41 = StatueBon][floor(t)]
+        + CustomLists.Research[42 = StatueBon][floor(t)]
+        * max(0, save.RoyalG[0][floor(t)] - 1)
+    )
 ```
 
 **Uses:** `RoyalG`  
@@ -711,9 +847,9 @@ if save.RoyalG[0][floor(t)] == 0 then 0 else (1
 ```
 if save.RoyalG[0][floor(t)] == 0 then 1
   / "25 50 100 250 500 1000 2500 10000".split(" ")[floor(t)] else 1
-  / (10 * ceil((25 + 15 * pow(t, 2))
-  * max(1, 1 + (save.RoyalG[0][floor(t)] - 1) / 4)
-  / 10))
+    / (10 * ceil((25 + 15 * pow(t, 2))
+      * max(1, 1 + (save.RoyalG[0][floor(t)] - 1) / 4)
+      / 10))
 ```
 
 **Uses:** `split`  
@@ -734,7 +870,11 @@ if cache.DNSM.TotKngdSt[str(t)] is not set:
     elif (t == 1):
         for _ in range(len(save.RoyalMaps)):
             if len(save.RoyalMaps[_]) >= 3:
-                cache.DNSM.TKnS_DN += (save.RoyalMaps[_][0] + (save.RoyalMaps[_][1] + save.RoyalMaps[_][2]))
+                cache.DNSM.TKnS_DN += (
+                    save.RoyalMaps[_][0]
+                    + save.RoyalMaps[_][1]
+                    + save.RoyalMaps[_][2]
+                )
     elif (t == 2):
         for _ in range(len(save.RoyalMaps)):
             if len(save.RoyalMaps[_]) >= 3 and RoyalG("OutpostEXPrank", _, 4) >= 1:
@@ -791,7 +931,9 @@ if cache.DNSM.TotUnitzAllMapz[str(t)] is not set:
     cache.DNSM.TUAM_DL.push(0)
     for _ in range(9):
         if round(str(save.RoyalMaps[floor(t)][11]).charAt(_) - 2) >= 0:
-            cache.DNSM.TUAM_DL[round(str(save.RoyalMaps[floor(t)][11]).charAt(_) - 2)] = round(cache.DNSM.TUAM_DL[round(str(save.RoyalMaps[floor(t)][11]).charAt(_) - 2)] + 1)
+            cache.DNSM.TUAM_DL[round(str(save.RoyalMaps[floor(t)][11]).charAt(_)
+              - 2)] = round(cache.DNSM.TUAM_DL[round(str(save.RoyalMaps[floor(t)][11]).charAt(_)
+              - 2)] + 1)
     cache.DNSM.TUAM_DL[0] = round(cache.DNSM.TUAM_DL[0] + RoyalG("PassiveUnitsz", t, 0))
     cache.DNSM.TUAM_DL[1] = round(cache.DNSM.TUAM_DL[1] + RoyalG("PassiveUnitsz", t, 1))
     cache.DNSM.TUAM_DL[2] = round(cache.DNSM.TUAM_DL[2] + RoyalG("PassiveUnitsz", t, 2))
@@ -808,10 +950,15 @@ return cache.DNSM.TotUnitzAllMapz[str(t)][floor(i)]
 **Inputs:** `t`
 
 ```
-if t == 0 then 50 + RoyalG("ArmoryUpgBonus", 19, 0) else if t == 1 then RoyalG("ArmoryUpgBonus", 20, 0) else if t == 2 then 25
-  + RoyalG("ArmoryUpgBonus", 21, 0) else if t == 3 then RoyalG("ArmoryUpgBonus", 22, 0) else if t == 4 then 4000
-  * (1 + RoyalG("ArmoryUpgBonus", 23, 0) / 100)
-  * RoyalG("XtraClearKillz", 0, 0) else if t == 5 then RoyalG("ArmoryUpgBonus", 24, 0) else if t == 6 then RoyalG("ArmoryUpgBonus", 25, 0) else if t == 7 then RoyalG("ArmoryUpgBonus", 26, 0) else 0
+if t == 0 then 50 + RoyalG("ArmoryUpgBonus", 19, 0)
+    else if t == 1 then RoyalG("ArmoryUpgBonus", 20, 0)
+    else if t == 2 then 25 + RoyalG("ArmoryUpgBonus", 21, 0)
+    else if t == 3 then RoyalG("ArmoryUpgBonus", 22, 0) else if t == 4 then 4000
+    * (1 + RoyalG("ArmoryUpgBonus", 23, 0) / 100)
+    * RoyalG("XtraClearKillz", 0, 0)
+    else if t == 5 then RoyalG("ArmoryUpgBonus", 24, 0)
+    else if t == 6 then RoyalG("ArmoryUpgBonus", 25, 0)
+    else if t == 7 then RoyalG("ArmoryUpgBonus", 26, 0) else 0
 ```
 
 **Uses:** `RoyalG`  
@@ -831,9 +978,14 @@ if t == 0 then round(min(4, 1 + (min(1, RoyalG("ArmoryUpgBonus", 27, 0))
 ### XtraClearKillz
 
 ```
-max(1, getbonus2(1, 231, -1)) * (1
-  + (Thingies("OrbletMarketBonus", 3, 0) + Spelunk("BigFishBonuses", 6, 0))
-  / 100)
+max(1, getbonus2(1, 231, -1))
+    * (
+        1
+        + (
+            Thingies("OrbletMarketBonus", 3, 0)
+            + Spelunk("BigFishBonuses", 6, 0)
+        ) / 100
+    )
 ```
 
 **Uses:** `Spelunk`, `Thingies`, `getbonus2`  

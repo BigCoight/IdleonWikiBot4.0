@@ -322,3 +322,12 @@ def _valued(node: reading.Node) -> object:
     if isinstance(node, reading.Number | reading.Literal):
         return ("value", node.text)
     raise AssertionError(f"no shape for {node!r}")
+
+
+def test_a_calls_arguments_break_at_the_comma() -> None:
+    # `max(1, min(2, Comp(143)) + CompLV2(143))` put `1,` on the same line as
+    # the second argument's first term, so where the `+` attached took a second
+    # read. Verified against the bundle on `Minehead.CurrencyGain`.
+    line = "return max(1, min(2, Companions(143)) + CompLV2(143)) * save.A[1]"
+    shown = wrap(line, deep=True).splitlines()
+    assert "1," in [one.strip() for one in shown]

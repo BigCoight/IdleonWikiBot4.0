@@ -46,15 +46,22 @@ if cache.DNSM.EclipseSk is not set:
             Engine.engine.gameAttributes.DummyNumber4 = 0
             if save.DummyNumber3 >= 0:
                 i = Engine.engine
-                o = CustomLists.MapDetails[floor(save.DummyNumber3)][0][0] - save.KillsLeft2Advance[floor(save.DummyNumber3)][0]
+                o = CustomLists.MapDetails[floor(save.DummyNumber3)][0][0]
+                  - save.KillsLeft2Advance[floor(save.DummyNumber3)][0]
                 i.gameAttributes.DummyNumber4 = o
                 r = 0
                 for (r < len(o = keys(save.PlayerDATABASE))):
                     i = o[r++]
                     if save.UserInfo[0] != i:
                         _ = Engine.engine
-                        _.gameAttributes.DummyNumber4 = save.DummyNumber4 + (CustomLists.MapDetails[floor(save.DummyNumber3)][0][0] - save.PlayerDATABASE[str(i)].KillsLeft2Advance[floor(save.DummyNumber3)][0])
-            if WorkbenchStuff("DeathNoteRank", save.DummyNumber4, 0) >= 15:
+                        _.gameAttributes.DummyNumber4 = save.DummyNumber4 + (
+                            CustomLists.MapDetails[floor(save.DummyNumber3)][0][0]
+                            - save.PlayerDATABASE[str(i)].KillsLeft2Advance[floor(save.DummyNumber3)][0]
+                        )
+            if WorkbenchStuff(
+                "DeathNoteRank",
+                save.DummyNumber4, 0
+            ) >= 15:
                 cache.DNSM.EclipseSk = round(cache.DNSM.EclipseSk + 1)
 return 5 * cache.DNSM.EclipseSk
 ```
@@ -67,7 +74,8 @@ return 5 * cache.DNSM.EclipseSk
 ### enabledStarSigns
 
 ```
-if save.Rift[0] < 10 then 0 else 5 + Breeding("ShinyBonusS", "Nah", 3, -1)
+if save.Rift[0] < 10 then 0
+    else 5 + Breeding("ShinyBonusS", "Nah", 3, -1)
 ```
 
 **Uses:** `Breeding`  
@@ -76,8 +84,9 @@ if save.Rift[0] < 10 then 0 else 5 + Breeding("ShinyBonusS", "Nah", 3, -1)
 ### gildedStampChance
 
 ```
-if save.Rift[0] < 25 then 0 else n.__cast(save.PixelHelperActor[8].behaviors.getBehavior("ActorEvents_481"), na)._GenINFO[106]
-  / 10000
+if save.Rift[0] < 25 then 0
+    else n.__cast(save.PixelHelperActor[8].behaviors.getBehavior("ActorEvents_481"), na)._GenINFO[106]
+      / 10000
 ```
 
 **Uses:** `__cast`, `getBehavior`  
@@ -131,7 +140,8 @@ if RiftStuff("KillroyXtra", 0) == 1 and save.OptionsListAccount[466] >= 3 then 1
 ### Mob
 
 ```
-save.Rift[0] - 70 * floor(save.Rift[0] / 70)
+save.Rift[0] - 70
+    * floor(save.Rift[0] / 70)
 ```
 
 **Reads:** `Rift`  
@@ -139,9 +149,13 @@ save.Rift[0] - 70 * floor(save.Rift[0] / 70)
 ### mobHP
 
 ```
-5000000 * pow(1.11 + 0.02 * min(1, save.Rift[0]
-  / 10) + (0.08 * min(1, max(0, save.Rift[0] - 10) / 20)
-  + 0.18 * min(1, max(0, save.Rift[0] - 20) / 23)), save.Rift[0])
+5000000
+    * pow(
+        1.11
+        + 0.02 * min(1, save.Rift[0] / 10)
+        + (0.08 * min(1, max(0, save.Rift[0] - 10) / 20)
+          + 0.18 * min(1, max(0, save.Rift[0] - 20) / 23)), save.Rift[0]
+    )
 ```
 
 **Reads:** `Rift`  
@@ -179,11 +193,13 @@ if save.Rift[1] >= CustomLists.RiftStuff[5 = RiftCompleted][floor(RiftStuff("Tas
 cache.DNSM.skillLvRanksDN2 = 7
 for s in range(18):
     if t == 1:
-        cache.DNSM.skillLvRanksDN2 += 10 * RiftStuff("RiftSkillBonus," + s, round(t + 2))
+        cache.DNSM.skillLvRanksDN2 += 10
+          * RiftStuff("RiftSkillBonus," + s, round(t + 2))
     elif t == 3:
         cache.DNSM.skillLvRanksDN2 += RiftStuff("RiftSkillBonus," + s, round(t + 2))
     elif t == 4:
-        cache.DNSM.skillLvRanksDN2 += 25 * RiftStuff("RiftSkillBonus," + s, round(t + 2))
+        cache.DNSM.skillLvRanksDN2 += 25
+          * RiftStuff("RiftSkillBonus," + s, round(t + 2))
     elif s != 0 and s != 2 and s != 3 and s != 5 and s != 6 and s != 8 and s != 8:
         cache.DNSM.skillLvRanksDN2 += 5 * RiftStuff("RiftSkillBonus," + s, round(t + 2))
 return cache.DNSM.skillLvRanksDN2
@@ -205,7 +221,8 @@ for s in range(24):
     cache.DNSM.skillLvRanksDN = 0
     cache.DNSM.skillLvRanksDN2 = s
     for _ in range(len(save.GetPlayersUsernames)):
-        cache.DNSM.skillLvRanksDN += save.PlayerDATABASE[str(save.GetPlayersUsernames[_])].Lv0[floor(cache.DNSM.skillLvRanksDN2 + 1)]
+        cache.DNSM.skillLvRanksDN += save.PlayerDATABASE[str(save.GetPlayersUsernames[_])].Lv0[floor(cache.DNSM.skillLvRanksDN2
+          + 1)]
     cache.DNSM.skillLvTotals.push(cache.DNSM.skillLvRanksDN)
     if cache.DNSM.skillLvRanksDN < 150:
         cache.DNSM.skillLvRanksDN2 = 0

@@ -1,6 +1,6 @@
 # Game logic
 
-Rewritten from the game bundle, version **1.20a**.
+Rewritten from the game bundle, version **1.20b**.
 
 The game keeps its rules in large functions that dispatch on a string.
 Each of those is a page here, and each named rule inside it a section.

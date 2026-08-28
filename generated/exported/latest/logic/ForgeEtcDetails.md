@@ -20,7 +20,10 @@ n = str(save.ForgeItemOrder[floor(3 * t + 1)])
 if ("DoubleBarsForge" == save.ItemDefinitionsGET[n].Effect):
     n = str(save.ForgeItemOrder[floor(3 * t + 1)])
     n = str(save.ForgeItemOrder[floor(3 * t + 1)])
-    cache.DNSM.ForgeETCdn *= 1 + save.ItemDefinitionsGET[n].Amount * FoodBonuses(save.ItemDefinitionsGET[n].Effect + "EffectBonus") / 100
+    cache.DNSM.ForgeETCdn *= 1 + save.ItemDefinitionsGET[n].Amount
+        * FoodBonuses(
+            save.ItemDefinitionsGET[n].Effect + "EffectBonus"
+        ) / 100
 if save.GemItemsPurchased[104] > t:
     cache.DNSM.ForgeETCdn = 1.5 * cache.DNSM.ForgeETCdn
 return cache.DNSM.ForgeETCdn

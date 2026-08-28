@@ -17,7 +17,10 @@
 
 ```
 CustomLists.WeeklyBOSS[floor(WeeklyBoss("BossID", 0))][4]
-  * pow(CustomLists.WeeklyBOSS[floor(WeeklyBoss("BossID", 0))][5], save.OptionsListAccount[187])
+    * pow(
+        CustomLists.WeeklyBOSS[floor(WeeklyBoss("BossID", 0))][5],
+        save.OptionsListAccount[187]
+    )
 ```
 
 **Uses:** `WeeklyBoss`  
@@ -26,9 +29,17 @@ CustomLists.WeeklyBOSS[floor(WeeklyBoss("BossID", 0))][4]
 ### BossID
 
 ```
-max(0, min(len(CustomLists.WeeklyBOSS)
-  - 1, floor(n.__cast(save.PixelHelperActor[24].behaviors.getBehavior("ActorEvents_623"), xa)._GenINFO[37]
-  / 1000 * len(CustomLists.WeeklyBOSS))))
+max(
+    0,
+    min(
+        len(CustomLists.WeeklyBOSS) - 1,
+        floor(
+            n.__cast(save.PixelHelperActor[24].behaviors.getBehavior("ActorEvents_623"), xa)._GenINFO[37]
+              / 1000
+            * len(CustomLists.WeeklyBOSS)
+        )
+    )
+)
 ```
 
 **Uses:** `__cast`, `getBehavior`  
@@ -89,7 +100,8 @@ if (WeeklyBoss("BossTask", 0) == 15):
 if (WeeklyBoss("BossTask", 0) == 16):
     return ArbitraryCode("TotalQuestsComplete")
 if (WeeklyBoss("BossTask", 0) == 17):
-    return ceil(getLOG(CustomLists.MapDetails[53 = TaskQTY][0][0] - save.PlayerDATABASE[str(save.GetPlayersUsernames[floor(save.OptionsListAccount[185])])].KillsLeft2Advance[53][0]))
+    return ceil(getLOG(CustomLists.MapDetails[53 = TaskQTY][0][0]
+      - save.PlayerDATABASE[str(save.GetPlayersUsernames[floor(save.OptionsListAccount[185])])].KillsLeft2Advance[53][0]))
 return if WeeklyBoss("BossTask", 0) == 18 then e = save.PlayerDATABASE
 e[str(save.GetPlayersUsernames[floor(save.OptionsListAccount[185])])].Lv0[0] else if WeeklyBoss("BossTask", 0) == 19 then i = CustomLists.MapDetails[1 = TaskQTY][0][0]
 ceil(getLOG(i - save.PlayerDATABASE[str(save.GetPlayersUsernames[floor(save.OptionsListAccount[185])])].KillsLeft2Advance[1][0])) else if WeeklyBoss("BossTask", 0) == 20 then i = CustomLists.MapDetails[116 = TaskQTY][0][0]

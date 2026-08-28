@@ -110,8 +110,7 @@ if ResearchStuff("Grid_Bonus", 128, 0) >= 1 and Spelunk("DoWeHaveLoreN1", 6, 0) 
 ```
 if ResearchStuff("GreenSigilsUnlocked", 0, 0) == 1 then 1
   + ResearchStuff("Grid_Bonus", 127, 0)
-  * Labb("TotalGreenSigils", "no", 0, 0)
-  / 100 else 1
+    * Labb("TotalGreenSigils", "no", 0, 0) / 100 else 1
 ```
 
 **Uses:** `Labb`, `ResearchStuff`  
@@ -122,16 +121,27 @@ if ResearchStuff("GreenSigilsUnlocked", 0, 0) == 1 then 1
 
 ```
 if i == 1 then round(save.Research[0][floor(t)]) else if i == 2 then if t == 31 then 25
-  * save.Research[0][floor(t)] else if t == 67 or t == 68 or t == 107 then ResearchStuff("Grid_Bonus", t, 0)
-  * len(save.Research[11]) else if t == 94 then ResearchStuff("Grid_Bonus", t, 0)
-  * ResearchStuff("TotalObsLVs", 0, 0) else if t == 112 then ResearchStuff("Grid_Bonus", t, 0)
-  * ResearchStuff("TotalOccurrencesFound", 0, 0) else if t == 151 then save.OptionsListAccount[500] else if t == 168 then ResearchStuff("Grid_Bonus", t, 0)
-  * floor(Minehead("GlimboTotalTrades", 0, 0)
-  / 100) else ResearchStuff("Grid_Bonus", t, 0) else if save.Research[1][floor(t)] == -1 then CustomLists.ResGridSquares[floor(t)][2]
-  * save.Research[0][floor(t)] * max(1, ResearchStuff("Grid_Bonus_Allmulti", 0, 0)) else CustomLists.ResGridSquares[floor(t)][2]
-  * save.Research[0][floor(t)] * (1
-  + CustomLists.Research[5 = Grid_Bonus][floor(save.Research[1][floor(t)])]
-  / 100) * max(1, ResearchStuff("Grid_Bonus_Allmulti", 0, 0))
+    * save.Research[0][floor(t)]
+    else if t == 67 or t == 68 or t == 107 then ResearchStuff("Grid_Bonus", t, 0)
+    * len(save.Research[11])
+    else if t == 94 then ResearchStuff("Grid_Bonus", t, 0)
+    * ResearchStuff("TotalObsLVs", 0, 0)
+    else if t == 112 then ResearchStuff("Grid_Bonus", t, 0)
+    * ResearchStuff("TotalOccurrencesFound", 0, 0)
+    else if t == 151 then save.OptionsListAccount[500]
+    else if t == 168 then ResearchStuff("Grid_Bonus", t, 0)
+    * floor(Minehead("GlimboTotalTrades", 0, 0) / 100)
+    else ResearchStuff("Grid_Bonus", t, 0)
+    else if save.Research[1][floor(t)] == -1 then CustomLists.ResGridSquares[floor(t)][2]
+    * save.Research[0][floor(t)]
+    * max(1, ResearchStuff("Grid_Bonus_Allmulti", 0, 0))
+    else CustomLists.ResGridSquares[floor(t)][2]
+    * save.Research[0][floor(t)]
+    * (
+        1
+        + CustomLists.Research[5 = Grid_Bonus][floor(save.Research[1][floor(t)])] / 100
+    )
+    * max(1, ResearchStuff("Grid_Bonus_Allmulti", 0, 0))
 ```
 
 **Uses:** `Minehead`, `ResearchStuff`  
@@ -140,11 +150,18 @@ if i == 1 then round(save.Research[0][floor(t)]) else if i == 2 then if t == 31 
 ### Grid_Bonus_Allmulti
 
 ```
-1 + (Companions(55 = Pirate Deckhand)
-  + (5 * min(1, save.Research[0][173]
-  * Companions(0 = King Doot)) + (Dreamstuff("CloudBonus", 71)
-  + (Dreamstuff("CloudBonus", 72) + (Dreamstuff("CloudBonus", 76) + SushiStuff("RoG_BonusQTY", 53, 0))))))
-  / 100
+1 + (
+    Companions(55 = Pirate Deckhand)
+    + 5 * min(
+        1,
+        save.Research[0][173]
+        * Companions(0 = King Doot)
+    )
+    + Dreamstuff("CloudBonus", 71)
+    + Dreamstuff("CloudBonus", 72)
+    + Dreamstuff("CloudBonus", 76)
+    + SushiStuff("RoG_BonusQTY", 53, 0)
+) / 100
 ```
 
 **Uses:** `Companions`, `Dreamstuff`, `SushiStuff`  
@@ -175,7 +192,8 @@ else:
 **Inputs:** `t`
 
 ```
-if t < 0 then 0 else if save.Research[0][floor(t)] < ResearchStuff("Grid_MaxLV", t, 0) and ResearchStuff("Grid_PTSavailable", 0, 0) > 0 then 1 else 0
+if t < 0 then 0
+    else if save.Research[0][floor(t)] < ResearchStuff("Grid_MaxLV", t, 0) and ResearchStuff("Grid_PTSavailable", 0, 0) > 0 then 1 else 0
 ```
 
 **Uses:** `ResearchStuff`  
@@ -186,7 +204,8 @@ if t < 0 then 0 else if save.Research[0][floor(t)] < ResearchStuff("Grid_MaxLV",
 **Inputs:** `t`
 
 ```
-if t == 0 then if save.Lv0[20] >= 10 then 1 else 0 else if t == 1 and (save.Lv0[20] >= 20 or ResearchStuff("ShapesOwned", 0, 0) >= 1) then 1 else 0
+if t == 0 then if save.Lv0[20] >= 10 then 1 else 0
+    else if t == 1 and (save.Lv0[20] >= 20 or ResearchStuff("ShapesOwned", 0, 0) >= 1) then 1 else 0
 ```
 
 **Uses:** `ResearchStuff`  
@@ -205,7 +224,10 @@ round(CustomLists.ResGridSquares[floor(t)][1])
 ### Grid_PTSavailable
 
 ```
-round(ResearchStuff("Grid_PTSearned", 0, 0) - ResearchStuff("Grid_PTSspent", 0, 0))
+round(
+    ResearchStuff("Grid_PTSearned", 0, 0)
+    - ResearchStuff("Grid_PTSspent", 0, 0)
+)
 ```
 
 **Uses:** `ResearchStuff`  
@@ -213,11 +235,18 @@ round(ResearchStuff("Grid_PTSearned", 0, 0) - ResearchStuff("Grid_PTSspent", 0, 
 ### Grid_PTSearned
 
 ```
-floor(save.Lv0[20] + (10 * Companions(153 = Rift Stalker)
-  + 5 * CompLV2(153) + (SushiStuff("RoG_BonusQTY", 3, 0)
-  + (SushiStuff("RoG_BonusQTY", 13, 0) + min(10, round(save.Sailing[3][37]))))
-  + floor(save.Lv0[20] / 10) * round(1
-  + (min(1, floor(save.Lv0[20] / 60)) + ResearchStuff("Grid_Bonus", 50, 1)))))
+floor(
+    save.Lv0[20]
+    + 10 * Companions(153 = Rift Stalker)
+    + 5 * CompLV2(153)
+    + (
+        SushiStuff("RoG_BonusQTY", 3, 0)
+        + SushiStuff("RoG_BonusQTY", 13, 0)
+        + min(10, round(save.Sailing[3][37]))
+    )
+    + floor(save.Lv0[20] / 10) * round(1
+      + (min(1, floor(save.Lv0[20] / 60)) + ResearchStuff("Grid_Bonus", 50, 1)))
+)
 ```
 
 **Uses:** `CompLV2`, `Companions`, `ResearchStuff`, `SushiStuff`  
@@ -231,7 +260,10 @@ floor(save.Lv0[20] + (10 * Companions(153 = Rift Stalker)
 if cache.DNSM.Grid_PTSspent is not set or t == -1:
     cache.DNSM.Grid_PTSspent = 0
     for s in range(len(save.Research[0])):
-        cache.DNSM.Grid_PTSspent = round(cache.DNSM.Grid_PTSspent + save.Research[0][s])
+        cache.DNSM.Grid_PTSspent = round(
+            cache.DNSM.Grid_PTSspent
+            + save.Research[0][s]
+        )
 return round(cache.DNSM.Grid_PTSspent)
 ```
 
@@ -240,9 +272,12 @@ return round(cache.DNSM.Grid_PTSspent)
 ### Kalei_MultiBase
 
 ```
-(30 + (ResearchStuff("Grid_Bonus", 52, 0)
-  + (ResearchStuff("Grid_Bonus", 72, 0) + 6 * Ninja("EmporiumBonus", 46, 0))))
-  / 100
+(
+    30
+    + ResearchStuff("Grid_Bonus", 52, 0)
+    + ResearchStuff("Grid_Bonus", 72, 0)
+    + 6 * Ninja("EmporiumBonus", 46, 0)
+) / 100
 ```
 
 **Uses:** `Ninja`, `ResearchStuff`  
@@ -256,7 +291,9 @@ if cache.DNSM.ResearchKalMap is not set or i == 999:
     r = new StringMap()
     cache.DNSM.ResearchKalMap = r
     for s in range(round(len(save.Research[5]) / 4)):
-        if save.Research[5][round(4 * s + 3)] == 2 and save.Research[5][round(4 * s + 2)] >= 0:
+        if save.Research[5][round(4
+          * s + 3)] == 2 and save.Research[5][round(4
+          * s + 2)] >= 0:
             if (save.Research[5][round(4 * s + 2)] % 8 != 7):
                 _ = str((save.Research[5][round(4 * s + 2)] + 1))
                 r = r[str((save.Research[5][round(4 * s + 2)] + 1))] + 1
@@ -273,7 +310,8 @@ if cache.DNSM.ResearchKalMap is not set or i == 999:
                 _ = str((save.Research[5][round(4 * s + 2)] + 8))
                 s = str((save.Research[5][round(4 * s + 2)] + 8))
                 cache.DNSM.ResearchKalMap[_] = cache.DNSM.ResearchKalMap[s] + 1
-return 1 + cache.DNSM.ResearchKalMap[str(t)] * ResearchStuff("Kalei_MultiBase", 0, 0)
+return 1 + cache.DNSM.ResearchKalMap[str(t)]
+    * ResearchStuff("Kalei_MultiBase", 0, 0)
 ```
 
 **Uses:** `ResearchStuff`  
@@ -282,7 +320,10 @@ return 1 + cache.DNSM.ResearchKalMap[str(t)] * ResearchStuff("Kalei_MultiBase", 
 ### KaleidoscopeOwned
 
 ```
-round(ResearchStuff("Grid_Bonus", 72, 1) + Summoning("EventShopOwned", 33, 0))
+round(
+    ResearchStuff("Grid_Bonus", 72, 1)
+    + Summoning("EventShopOwned", 33, 0)
+)
 ```
 
 **Uses:** `ResearchStuff`, `Summoning`  
@@ -298,9 +339,28 @@ if ResearchStuff("Grid_Bonus", 108, 0) >= 1 then 1 else 0
 ### MagnifiersOwned
 
 ```
-min(80, round(1 + (ResearchStuff("KaleidoscopeOwned", 0, 0) + ResearchStuff("OpticalMonocleOwned", 0, 0))
-  + (Minehead("BonusQTY", 2, 0) + (Minehead("BonusQTY", 12, 0) + (Minehead("BonusQTY", 20, 0) + (Summoning("EventShopOwned", 34, 0) + (Companions(153 = Rift Stalker) + SushiStuff("RoG_BonusQTY", 8, 0))))))
-  + (min(1, floor(save.Lv0[20] / 10)) + (min(1, floor(save.Lv0[20] / 100)) + (min(1, floor(save.Lv0[20] / 130)) + min(1, floor(save.Lv0[20] / 140)))))))
+min(
+    80,
+    round(
+        1
+        + (
+            ResearchStuff("KaleidoscopeOwned", 0, 0)
+            + ResearchStuff("OpticalMonocleOwned", 0, 0)
+        )
+        + (
+            Minehead("BonusQTY", 2, 0)
+            + Minehead("BonusQTY", 12, 0)
+            + Minehead("BonusQTY", 20, 0)
+            + Summoning("EventShopOwned", 34, 0)
+            + Companions(153 = Rift Stalker)
+            + SushiStuff("RoG_BonusQTY", 8, 0)
+        )
+        + min(1, floor(save.Lv0[20] / 10))
+        + min(1, floor(save.Lv0[20] / 100))
+        + min(1, floor(save.Lv0[20] / 130))
+        + min(1, floor(save.Lv0[20] / 140))
+    )
+)
 ```
 
 **Uses:** `Companions`, `Minehead`, `ResearchStuff`, `Summoning`, `SushiStuff`  
@@ -309,8 +369,15 @@ min(80, round(1 + (ResearchStuff("KaleidoscopeOwned", 0, 0) + ResearchStuff("Opt
 ### MagnifiersPerSlot
 
 ```
-min(4, round(1 + (min(1, floor(save.Lv0[20] / 40))
-  + (min(1, floor(save.Lv0[20] / 70)) + min(1, floor(save.Lv0[20] / 120))))))
+min(
+    4,
+    round(
+        1
+        + min(1, floor(save.Lv0[20] / 40))
+        + min(1, floor(save.Lv0[20] / 70))
+        + min(1, floor(save.Lv0[20] / 120))
+    )
+)
 ```
 
 **Reads:** `Lv0`  
@@ -318,7 +385,11 @@ min(4, round(1 + (min(1, floor(save.Lv0[20] / 40))
 ### MaxRoll
 
 ```
-floor(100 + (ResearchStuff("Grid_Bonus", 51, 1) + SushiStuff("RoG_BonusQTY", 30, 0)))
+floor(
+    100
+    + ResearchStuff("Grid_Bonus", 51, 1)
+    + SushiStuff("RoG_BonusQTY", 30, 0)
+)
 ```
 
 **Uses:** `ResearchStuff`, `SushiStuff`  
@@ -326,8 +397,14 @@ floor(100 + (ResearchStuff("Grid_Bonus", 51, 1) + SushiStuff("RoG_BonusQTY", 30,
 ### MinRoll
 
 ```
-floor(1 + min(save.OptionsListAccount[514]
-  * ResearchStuff("Grid_Bonus", 31, 1), ResearchStuff("Grid_Bonus", 31, 2)))
+floor(
+    1
+    + min(
+        save.OptionsListAccount[514]
+        * ResearchStuff("Grid_Bonus", 31, 1),
+        ResearchStuff("Grid_Bonus", 31, 2)
+    )
+)
 ```
 
 **Uses:** `ResearchStuff`  
@@ -351,9 +428,21 @@ if ResearchStuff("Grid_Bonus", 170, 0) >= 1 and save.OptionsListAccount[501] == 
 ```
 cache.DNSM.ResearchInsightDN = 0
 for s in range(round(len(save.Research[5]) / 4)):
-    if save.Research[5][round(4 * s + 3)] == 1 and save.Research[5][round(4 * s + 2)] == t:
+    if save.Research[5][round(4 * s
+      + 3)] == 1 and save.Research[5][round(4
+      * s + 2)] == t:
         cache.DNSM.ResearchInsightDN += 1
-cache.DNSM.ResearchInsightDN = 3 * cache.DNSM.ResearchInsightDN * (1 + (ResearchStuff("Grid_Bonus", 92, 0) + ResearchStuff("Grid_Bonus", 91, 0)) / 100) * (1 + 35 * Ninja("EmporiumBonus", 46, 0) / 100) * ResearchStuff("Kalei_MultiTot", t, 0)
+cache.DNSM.ResearchInsightDN = 3
+    * cache.DNSM.ResearchInsightDN
+    * (
+        1
+        + (
+            ResearchStuff("Grid_Bonus", 92, 0)
+            + ResearchStuff("Grid_Bonus", 91, 0)
+        ) / 100
+    )
+    * (1 + 35 * Ninja("EmporiumBonus", 46, 0) / 100)
+    * ResearchStuff("Kalei_MultiTot", t, 0)
 return cache.DNSM.ResearchInsightDN
 ```
 
@@ -365,8 +454,9 @@ return cache.DNSM.ResearchInsightDN
 **Inputs:** `t`
 
 ```
-(2 + 0.7 * t) * pow(1.75 + t / 200, save.Research[4][floor(t)])
-  * (1 + pow(t, 2) / 100) + save.Research[4][floor(t)]
+(2 + 0.7 * t)
+    * pow(1.75 + t / 200, save.Research[4][floor(t)])
+    * (1 + pow(t, 2) / 100) + save.Research[4][floor(t)]
 ```
 
 **Reads:** `Research`  
@@ -374,10 +464,15 @@ return cache.DNSM.ResearchInsightDN
 ### OccurrencesToBeFound
 
 ```
-if save.Lv0[20] < 1 then 0 else if save.Research[2][0] == 0 then 1 else min(43, 5
-  * floor((save.Lv0[20] + 10) / 10)
-  - floor(save.Lv0[20] / 20) - floor(save.Lv0[20] / 30)
-  - floor(save.Lv0[20] / 50))
+if save.Lv0[20] < 1 then 0
+    else if save.Research[2][0] == 0 then 1
+    else min(
+        43, 5
+        * floor((save.Lv0[20] + 10) / 10)
+        - floor(save.Lv0[20] / 20)
+        - floor(save.Lv0[20] / 30)
+        - floor(save.Lv0[20] / 50)
+    )
 ```
 
 **Reads:** `Lv0`, `Research`  
@@ -385,7 +480,8 @@ if save.Lv0[20] < 1 then 0 else if save.Research[2][0] == 0 then 1 else min(43, 
 ### OccurrenceYspacing
 
 ```
-if ResearchStuff("OccurrencesToBeFound", 0, 0) < 65 then 40 else if ResearchStuff("OccurrencesToBeFound", 0, 0) < 73 then 37 else 33
+if ResearchStuff("OccurrencesToBeFound", 0, 0) < 65 then 40
+    else if ResearchStuff("OccurrencesToBeFound", 0, 0) < 73 then 37 else 33
 ```
 
 **Uses:** `ResearchStuff`  
@@ -425,20 +521,51 @@ round(2 + ResearchStuff("RefineryTab3Unlocked", 0, 0))
 ### ResearchEXPmulti
 
 ```
-(1 + (FarmingStuffs("StickerBonus", 1, 0)
-  + (cache.DNSM.MealBonusesS.ResearchXP
-  + (Thingies("DancingCoralBonus", 4, 0) + (FarmingStuffs("CropSCbonus", 9, 0) + (ResearchStuff("Grid_Bonus", 50, 0) + (ResearchStuff("Grid_Bonus", 90, 0) + (ResearchStuff("Grid_Bonus", 110, 0) + (ResearchStuff("Grid_Bonus", 112, 2) + (Thingies("ZenithMarketBonus", 8, 0) + (GamingStatType("MSA_Bonus", 10, 0) + (Sailing("SlabboBonus", 7, 0) + (Thingies("LoreEpiBon", 7, 0) + (min(RunCodeOfTypeXforThingY("CardLv", "w7b1"), 10) + (min(2 * RunCodeOfTypeXforThingY("CardLv", "w7b4"), 15) + (ArcadeBonus(63 = +{% Research XP) + (min(50, GetSetBonus("PREHISTORIC_SET", "Bonus", 0, 0)) + (ResearchStuff("Grid_Bonus", 94, 2) + (ResearchStuff("Grid_Bonus", 31, 0) + ResearchStuff("Grid_Bonus", 51, 0) + (min(RunCodeOfTypeXforThingY("CardLv", "w7a11"), 10) + (min(3 * RunCodeOfTypeXforThingY("CardLv", "w7b8"), 20) + Spelunk("ShopUpgBonus", 63, 0)))))))))))))))))))))
-  / 100) * (1 + ResearchStuff("Grid_Bonus", 70, 0)
-  / 100) * (1 + 3 * save.Dream[14]
-  / 100) * (1 + Minehead("Button_Bonuses", 0, 0)
-  / 100) * (1 + RandomEvent("KillroyBonuses", 5, 0)
-  / 100) * max(1, (1 + Companions(52 = Jellofish))
-  * (1 + Companions(153 = Rift Stalker)
-  + CompLV2(153)) * (1 + 0.15 * CompLV2(54)))
-  * (1 + SushiStuff("RoG_BonusQTY", 0, 0)
-  / 100) * (1 + Holes2("Cglunko_upgBon", 11, 0)
-  / 100) * (1 + Holes2("Fountain_BonTOT", 2, 16)
-  / 100) * max(1, RoyalG("OutpostROGbon", 1, 0))
+(
+    1
+    + (
+        FarmingStuffs("StickerBonus", 1, 0)
+        + cache.DNSM.MealBonusesS.ResearchXP
+        + Thingies("DancingCoralBonus", 4, 0)
+        + FarmingStuffs("CropSCbonus", 9, 0)
+        + ResearchStuff("Grid_Bonus", 50, 0)
+        + ResearchStuff("Grid_Bonus", 90, 0)
+        + ResearchStuff("Grid_Bonus", 110, 0)
+        + ResearchStuff("Grid_Bonus", 112, 2)
+        + Thingies("ZenithMarketBonus", 8, 0)
+        + GamingStatType("MSA_Bonus", 10, 0)
+        + Sailing("SlabboBonus", 7, 0)
+        + Thingies("LoreEpiBon", 7, 0)
+        + min(RunCodeOfTypeXforThingY("CardLv", "w7b1"), 10)
+        + min(2 * RunCodeOfTypeXforThingY("CardLv", "w7b4"), 15)
+        + ArcadeBonus(63 = +{% Research XP)
+        + min(50, GetSetBonus("PREHISTORIC_SET", "Bonus", 0, 0))
+        + ResearchStuff("Grid_Bonus", 94, 2)
+        + ResearchStuff("Grid_Bonus", 31, 0)
+        + ResearchStuff("Grid_Bonus", 51, 0)
+        + min(RunCodeOfTypeXforThingY("CardLv", "w7a11"), 10)
+        + min(3 * RunCodeOfTypeXforThingY("CardLv", "w7b8"), 20)
+        + Spelunk("ShopUpgBonus", 63, 0)
+    ) / 100
+)
+    * (1 + ResearchStuff("Grid_Bonus", 70, 0) / 100)
+    * (1 + 3 * save.Dream[14] / 100)
+    * (1 + Minehead("Button_Bonuses", 0, 0) / 100)
+    * (1 + RandomEvent("KillroyBonuses", 5, 0) / 100)
+    * max(
+        1,
+        (1 + Companions(52 = Jellofish))
+        * (
+            1
+            + Companions(153 = Rift Stalker)
+            + CompLV2(153)
+        )
+        * (1 + 0.15 * CompLV2(54))
+    )
+    * (1 + SushiStuff("RoG_BonusQTY", 0, 0) / 100)
+    * (1 + Holes2("Cglunko_upgBon", 11, 0) / 100)
+    * (1 + Holes2("Fountain_BonTOT", 2, 16) / 100)
+    * max(1, RoyalG("OutpostROGbon", 1, 0))
 ```
 
 **Uses:** `ArcadeBonus`, `CompLV2`, `Companions`, `FarmingStuffs`, `GamingStatType`, `GetSetBonus`, `Holes2`, `Minehead`, `RandomEvent`, `ResearchStuff`, `RoyalG`, `RunCodeOfTypeXforThingY`, `Sailing`, `Spelunk`, `SushiStuff`, `Thingies`  
@@ -451,10 +578,20 @@ round(2 + ResearchStuff("RefineryTab3Unlocked", 0, 0))
 ```
 cache.DNSM.ResearchExpIndi2 = 0
 for s in range(round(len(save.Research[5]) / 4)):
-    if save.Research[5][round(4 * s + 3)] == 0 and save.Research[5][round(4 * s + 2)] == t:
+    if save.Research[5][round(4 * s
+      + 3)] == 0 and save.Research[5][round(4
+      * s + 2)] == t:
         cache.DNSM.ResearchExpIndi2 += 1
-cache.DNSM.ResearchExpIndi = cache.DNSM.ResearchExpIndi2 * ((4 + (t / 2 + floor(t / 4))) * (1 + pow(t, 1 + t / 15 * 0.4) / 10) + (pow(t, 1.5) + 1.5 * t))
-cache.DNSM.ResearchExpIndi *= (1 + ResearchStuff("Grid_Bonus", 93, 0) * save.Research[4][floor(t)] / 100) * ResearchStuff("Kalei_MultiTot", t, 0)
+cache.DNSM.ResearchExpIndi = cache.DNSM.ResearchExpIndi2
+  * ((4 + (t / 2 + floor(t / 4)))
+  * (1 + pow(t, 1 + t / 15 * 0.4) / 10)
+  + (pow(t, 1.5) + 1.5 * t))
+cache.DNSM.ResearchExpIndi *= (
+    1
+    + ResearchStuff("Grid_Bonus", 93, 0)
+    * save.Research[4][floor(t)] / 100
+)
+    * ResearchStuff("Kalei_MultiTot", t, 0)
 return cache.DNSM.ResearchExpIndi
 ```
 
@@ -467,7 +604,8 @@ return cache.DNSM.ResearchExpIndi
 cache.DNSM.ResearchExpTOT = 0
 for s in range(floor(ResearchStuff("OccurrencesToBeFound", 0, 0))):
     cache.DNSM.ResearchExpTOT += ResearchStuff("ResearchEXPrateObj", s, 99)
-return cache.DNSM.ResearchExpTOT * ResearchStuff("ResearchEXPmulti", 0, 0)
+return cache.DNSM.ResearchExpTOT
+    * ResearchStuff("ResearchEXPmulti", 0, 0)
 ```
 
 **Uses:** `ResearchStuff`  
@@ -476,8 +614,12 @@ return cache.DNSM.ResearchExpTOT * ResearchStuff("ResearchEXPmulti", 0, 0)
 ### RollsPerDay
 
 ```
-round(3 + (ResearchStuff("Grid_Bonus", 90, 1)
-  + (3 * Summoning("EventShopOwned", 35, 0) + SushiStuff("RoG_BonusQTY", 2, 0))))
+round(
+    3
+    + ResearchStuff("Grid_Bonus", 90, 1)
+    + 3 * Summoning("EventShopOwned", 35, 0)
+    + SushiStuff("RoG_BonusQTY", 2, 0)
+)
 ```
 
 **Uses:** `ResearchStuff`, `Summoning`, `SushiStuff`  
@@ -485,12 +627,30 @@ round(3 + (ResearchStuff("Grid_Bonus", 90, 1)
 ### ShapesOwned
 
 ```
-min(10, round(Summoning("EventShopOwned", 36, 0)
-  + min(1, max(0, floor(save.Lv0[20] / 20) * Companions(54 = Neonscale)))
-  + min(1, floor(save.Lv0[20] / 20)
-  * Spelunk("DoWeHaveLoreN1", 7, 0))
-  + (min(1, floor(save.Lv0[20] / 20))
-  + (min(1, floor(save.Lv0[20] / 30)) + (min(1, floor(save.Lv0[20] / 50)) + (min(1, floor(save.Lv0[20] / 80)) + min(1, floor(save.Lv0[20] / 110))))))))
+min(
+    10,
+    round(
+        Summoning("EventShopOwned", 36, 0)
+        + min(
+            1,
+            max(
+                0,
+                floor(save.Lv0[20] / 20)
+                * Companions(54 = Neonscale)
+            )
+        )
+        + min(
+            1,
+            floor(save.Lv0[20] / 20)
+            * Spelunk("DoWeHaveLoreN1", 7, 0)
+        )
+        + min(1, floor(save.Lv0[20] / 20))
+        + min(1, floor(save.Lv0[20] / 30))
+        + min(1, floor(save.Lv0[20] / 50))
+        + min(1, floor(save.Lv0[20] / 80))
+        + min(1, floor(save.Lv0[20] / 110))
+    )
+)
 ```
 
 **Uses:** `Companions`, `Spelunk`, `Summoning`  
@@ -520,7 +680,8 @@ if cache.DNSM.SCBcogTot is not set or t == -1:
     cache.DNSM.SCBcogTot.push(0)
     for s in range(24): # walks save.CogOrder[228..251]
         if "CogSm" in str(save.CogOrder[round(228 + s)]):
-            cache.DNSM.SCBcogTot[save.Number2Letter.indexOf(str(save.CogOrder[round(228 + s)]).charAt(5))] += ResearchStuff("SmallCogBonus", save.Number2Letter.indexOf(str(save.CogOrder[round(228 + s)]).charAt(5)), round(str(save.CogOrder[round(228 + s)]).substring(6, len(str(save.CogOrder[round(228 + s)])))))
+            cache.DNSM.SCBcogTot[save.Number2Letter.indexOf(str(save.CogOrder[round(228
+              + s)]).charAt(5))] += ResearchStuff("SmallCogBonus", save.Number2Letter.indexOf(str(save.CogOrder[round(228 + s)]).charAt(5)), round(str(save.CogOrder[round(228 + s)]).substring(6, len(str(save.CogOrder[round(228 + s)])))))
 return if t == -1 then 0 else round(cache.DNSM.SCBcogTot[floor(t)])
 ```
 
@@ -548,8 +709,13 @@ if ResearchStuff("Grid_Bonus", 106, 0) >= 1 then 1 else 0
 ### TinyCogsPerDay
 
 ```
-round((ResearchStuff("TinyCogsUnlocked", 0, 0) + SushiStuff("RoG_BonusQTY", 40, 0))
-  * max(1, 1 + Summoning("EventShopOwned", 39, 0)))
+round(
+    (
+        ResearchStuff("TinyCogsUnlocked", 0, 0)
+        + SushiStuff("RoG_BonusQTY", 40, 0)
+    )
+    * max(1, 1 + Summoning("EventShopOwned", 39, 0))
+)
 ```
 
 **Uses:** `ResearchStuff`, `Summoning`, `SushiStuff`  

@@ -16,12 +16,25 @@
 
 ```
 for s in range(len(save.AnvilPAselect)):
-    if (save.AnvilPAselect[s] != -1 and save.AnvilPA[floor(save.AnvilPAselect[s])][0] < AnvilProduceStats("Cap") and (save.AnvilPA[floor(save.AnvilPAselect[s])][2] = save.AnvilPA[floor(save.AnvilPAselect[s])][2] + AnvilProduceStats("ProductionSpeed") * t
+    if (save.AnvilPAselect[s] != -1 and save.AnvilPA[floor(save.AnvilPAselect[s])][0] < AnvilProduceStats("Cap") and (save.AnvilPA[floor(save.AnvilPAselect[s])][2] = save.AnvilPA[floor(save.AnvilPAselect[s])][2]
+      + AnvilProduceStats("ProductionSpeed")
+      * t
     save.AnvilPA[floor(save.AnvilPAselect[s])][2] >= CustomLists.AnvilProductionInfo[floor(save.AnvilPAselect[s])][1])):
-        cache.DNSM.AFKgetDN1 = min(AnvilProduceStats("Cap") - save.AnvilPA[floor(save.AnvilPAselect[s])][0], floor(save.AnvilPA[floor(save.AnvilPAselect[s])][2] / CustomLists.AnvilProductionInfo[floor(save.AnvilPAselect[s])][1]))
-        save.AnvilPA[floor(save.AnvilPAselect[s])][2] = min(save.AnvilPA[floor(save.AnvilPAselect[s])][2] - CustomLists.AnvilProductionInfo[floor(save.AnvilPAselect[s])][1] * cache.DNSM.AFKgetDN1, CustomLists.AnvilProductionInfo[floor(save.AnvilPAselect[s])][1])
+        cache.DNSM.AFKgetDN1 = min(
+            AnvilProduceStats("Cap")
+            - save.AnvilPA[floor(save.AnvilPAselect[s])][0],
+            floor(
+                save.AnvilPA[floor(save.AnvilPAselect[s])][2]
+                / CustomLists.AnvilProductionInfo[floor(save.AnvilPAselect[s])][1]
+            )
+        )
+        save.AnvilPA[floor(save.AnvilPAselect[s])][2] = min(save.AnvilPA[floor(save.AnvilPAselect[s])][2]
+          - CustomLists.AnvilProductionInfo[floor(save.AnvilPAselect[s])][1]
+          * cache.DNSM.AFKgetDN1, CustomLists.AnvilProductionInfo[floor(save.AnvilPAselect[s])][1])
         save.AnvilPA[floor(save.AnvilPAselect[s])][0] += cache.DNSM.AFKgetDN1
-        save.AnvilPA[floor(save.AnvilPAselect[s])][1] += cache.DNSM.AFKgetDN1 * AnvilProduceStats("ProdExpBonus") * CustomLists.AnvilProductionInfo[floor(save.AnvilPAselect[s])][3]
+        save.AnvilPA[floor(save.AnvilPAselect[s])][1] += cache.DNSM.AFKgetDN1
+            * AnvilProduceStats("ProdExpBonus")
+            * CustomLists.AnvilProductionInfo[floor(save.AnvilPAselect[s])][3]
         save.AnvilPA[floor(save.AnvilPAselect[s])][3] += cache.DNSM.AFKgetDN1
         if save.MenuType2 == 17 and n.__cast(save.PixelHelperActor[3].behaviors.getBehavior("ActorEvents_201"), tb)._UIinventoryOn4[0] == 1:
             n.__cast(save.PixelHelperActor[3].behaviors.getBehavior("ActorEvents_201"), tb)._GenINFO[5] = 1

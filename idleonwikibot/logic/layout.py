@@ -66,7 +66,7 @@ OPERATORS = (" * ", " / ")
 #: ones join here, because inside the brackets the right-nested chain does
 #: return to its own depth: ``(1 + (A + (B + C)))`` breaks into ``1``,
 #: ``+ (A + ...)`` and so on, one bonus at a time.
-DEEP_OPERATORS = (" * ", " / ", " + ", " - ")
+DEEP_OPERATORS = (" * ", " / ", " + ", " - ", ", ")
 
 #: Where a chain of conditional clauses is broken. `return if A then X else if
 #: B then Y else Z` is a list of branches written on one line, and one branch is
@@ -412,7 +412,10 @@ def _factors(
             continue
         for operator in operators:
             if line.startswith(operator, index):
-                cuts.append(index)
+                # The cut lands on the operator's own space, which is the one
+                # character rejoining drops. Every operator here but `", "`
+                # opens with it.
+                cuts.append(index + operator.index(" "))
                 skip = index + len(operator)
                 break
     spans, at = [], start

@@ -29,7 +29,19 @@
 
 ```
 cache.DNSM.CauldStatDL1 = CustomLists.AlchemyDescription[floor(t)][floor(i)]
-return if CauldronStats("isBubbleSuperr", t, i, 0) == 1 then max(1, ArcaneType("PrismaBonusMult", 0, 0)) * ArbitraryCode5Inputs(str(cache.DNSM.CauldStatDL1[3]), cache.DNSM.CauldStatDL1[1], cache.DNSM.CauldStatDL1[2], save.CauldronInfo[floor(t)][floor(i)], 0, 0) else ArbitraryCode5Inputs(str(cache.DNSM.CauldStatDL1[3]), cache.DNSM.CauldStatDL1[1], cache.DNSM.CauldStatDL1[2], save.CauldronInfo[floor(t)][floor(i)], 0, 0)
+return if CauldronStats("isBubbleSuperr", t, i, 0) == 1 then max(1, ArcaneType("PrismaBonusMult", 0, 0))
+    * ArbitraryCode5Inputs(
+        str(cache.DNSM.CauldStatDL1[3]),
+        cache.DNSM.CauldStatDL1[1],
+        cache.DNSM.CauldStatDL1[2],
+        save.CauldronInfo[floor(t)][floor(i)], 0, 0
+    )
+    else ArbitraryCode5Inputs(
+        str(cache.DNSM.CauldStatDL1[3]),
+        cache.DNSM.CauldStatDL1[1],
+        cache.DNSM.CauldStatDL1[2],
+        save.CauldronInfo[floor(t)][floor(i)], 0, 0
+    )
 ```
 
 **Uses:** `ArbitraryCode5Inputs`, `ArcaneType`, `CauldronStats`  
@@ -40,21 +52,57 @@ return if CauldronStats("isBubbleSuperr", t, i, 0) == 1 then max(1, ArcaneType("
 **Inputs:** `t`, `i`, `s` (read, then reused as a counter)
 
 ```
-if n.__cast(save.PixelHelperActor[5].behaviors.getBehavior("ActorEvents_232"), Pa)._GenINFO[17] == 1 then round(CustomLists.AlchemyDescription[floor(t)][floor(i)][floor(11 + s)] * pow(CustomLists.AlchemyDescription[floor(t)][floor(i)][4], save.CauldronInfo[10][floor(i)])) else if "Liquid" == str(CustomLists.AlchemyDescription[floor(t)][floor(i)][floor(5 + s)]).substring(0, round(len(str(CustomLists.AlchemyDescription[floor(t)][floor(i)][floor(5 + s)])) - 1)) then CustomLists.AlchemyDescription[floor(t)][floor(i)][floor(11 + s)] + floor(save.CauldronInfo[floor(t)][floor(i)] / 20) else if "Bits" == CustomLists.AlchemyDescription[floor(t)][floor(i)][floor(5 + s)] then CustomLists.AlchemyDescription[floor(t)][floor(i)][floor(11 + s)] * pow(2, save.CauldronInfo[floor(t)][floor(i)]) * max(0.1, pow(0.75, save.OptionsListAccount[62])) * max(0.9, 1 - 0.1 * AchieveStatus(108 = S-M-R-T)) else (if i > 14:
-    s = CustomLists.AlchemyDescription[floor(t)][floor(i)][floor(11 + s)] * pow(1.37 - 0.28 * save.CauldronInfo[floor(t)][floor(i)] / (60 + save.CauldronInfo[floor(t)][floor(i)]), save.CauldronInfo[floor(t)][floor(i)])
+if n.__cast(save.PixelHelperActor[5].behaviors.getBehavior("ActorEvents_232"), Pa)._GenINFO[17] == 1 then round(CustomLists.AlchemyDescription[floor(t)][floor(i)][floor(11
+  + s)] * pow(CustomLists.AlchemyDescription[floor(t)][floor(i)][4], save.CauldronInfo[10][floor(i)])) else if "Liquid" == str(CustomLists.AlchemyDescription[floor(t)][floor(i)][floor(5
+  + s)]).substring(0, round(len(str(CustomLists.AlchemyDescription[floor(t)][floor(i)][floor(5 + s)]))
+  - 1)) then CustomLists.AlchemyDescription[floor(t)][floor(i)][floor(11
+  + s)] + floor(save.CauldronInfo[floor(t)][floor(i)]
+  / 20) else if "Bits" == CustomLists.AlchemyDescription[floor(t)][floor(i)][floor(5
+  + s)] then CustomLists.AlchemyDescription[floor(t)][floor(i)][floor(11
+  + s)] * pow(2, save.CauldronInfo[floor(t)][floor(i)])
+  * max(0.1, pow(0.75, save.OptionsListAccount[62]))
+  * max(0.9, 1 - 0.1 * AchieveStatus(108 = S-M-R-T)) else (if i > 14:
+    s = CustomLists.AlchemyDescription[floor(t)][floor(i)][floor(11 + s)]
+        * pow(
+            1.37 - 0.28
+            * save.CauldronInfo[floor(t)][floor(i)]
+            / (60 + save.CauldronInfo[floor(t)][floor(i)]),
+            save.CauldronInfo[floor(t)][floor(i)]
+        )
 else:
-    s = CustomLists.AlchemyDescription[floor(t)][floor(i)][floor(11 + s)] * pow(1.35 - 0.3 * save.CauldronInfo[floor(t)][floor(i)] / (50 + save.CauldronInfo[floor(t)][floor(i)]), save.CauldronInfo[floor(t)][floor(i)])
+    s = CustomLists.AlchemyDescription[floor(t)][floor(i)][floor(11 + s)]
+        * pow(
+            1.35 - 0.3
+            * save.CauldronInfo[floor(t)][floor(i)]
+            / (50 + save.CauldronInfo[floor(t)][floor(i)]),
+            save.CauldronInfo[floor(t)][floor(i)]
+        )
 e.CauldStatDN1 = s
 if t == 0:
-    s = cache.DNSM.CauldStatDN1 * max(0.05, 1 - cache.DNSM.AlchBubbles.BubbleCostOr / 100)
+    s = cache.DNSM.CauldStatDN1
+        * max(0.05, 1 - cache.DNSM.AlchBubbles.BubbleCostOr / 100)
 elif t == 1:
-    s = cache.DNSM.CauldStatDN1 * max(0.05, 1 - cache.DNSM.AlchBubbles.BubbleCostGr / 100)
+    s = cache.DNSM.CauldStatDN1
+        * max(0.05, 1 - cache.DNSM.AlchBubbles.BubbleCostGr / 100)
 elif t == 2:
-    s = cache.DNSM.CauldStatDN1 * max(0.05, 1 - cache.DNSM.AlchBubbles.BubbleCostPu / 100)
+    s = cache.DNSM.CauldStatDN1
+        * max(0.05, 1 - cache.DNSM.AlchBubbles.BubbleCostPu / 100)
 else:
-    s = cache.DNSM.CauldStatDN1 * max(0.05, 1 - cache.DNSM.AlchBubbles.BubbleCostYe / 100)
+    s = cache.DNSM.CauldStatDN1
+        * max(0.05, 1 - cache.DNSM.AlchBubbles.BubbleCostYe / 100)
 e.CauldStatDN1 = s
-cache.DNSM.CauldStatDN1 *= max(0.1, 1 - CauldronStats("CauldronLvsBrewBonus", t, 2, 0) / 100) * max(0.05, 1 - (cache.DNSM.AlchVials.AlchBubbleCost + cache.DNSM.AlchBubbles.BubbleCost) / 100) * max(0.1, pow(0.75, save.OptionsListAccount[62])) * max(0.9, 1 - 0.1 * AchieveStatus(108 = S-M-R-T))
+cache.DNSM.CauldStatDN1 *= max(0.1, 1
+  - CauldronStats("CauldronLvsBrewBonus", t, 2, 0)
+  / 100)
+    * max(
+        0.05, 1
+        - (
+            cache.DNSM.AlchVials.AlchBubbleCost
+            + cache.DNSM.AlchBubbles.BubbleCost
+        ) / 100
+    )
+    * max(0.1, pow(0.75, save.OptionsListAccount[62]))
+    * max(0.9, 1 - 0.1 * AchieveStatus(108 = S-M-R-T))
 if cache.DNSM.CauldStatDN1 > 1000000000:
     cache.DNSM.CauldStatDN1 = 1000000000
 if cache.DNSM.CauldStatDN1 < 1:
@@ -72,13 +120,20 @@ round(cache.DNSM.CauldStatDN1))
 **Inputs:** `t`, `i`
 
 ```
-if t < 4 then if i == 0 then round(5
-  * save.CauldronInfo[8][floor(t)][0][1]) else if i == 1 then round(10
-  * (1 + 0.05 * save.CauldronInfo[8][floor(t)][1][1]))
-  / 10 else if i == 2 then round(10
-  * ArbitraryCode5Inputs("decay", 90, 100, save.CauldronInfo[8][floor(t)][2][1], 0, 0))
-  / 10 else round(2 * save.CauldronInfo[8][floor(t)][3][1]) else if i == 2 then round(save.CauldronInfo[8][floor(t)][floor(i)][1]) else round(2
-  * save.CauldronInfo[8][floor(t)][floor(i)][1])
+if t < 4 then if i == 0 then round(5 * save.CauldronInfo[8][floor(t)][0][1])
+    else if i == 1 then round(10 * (1 + 0.05 * save.CauldronInfo[8][floor(t)][1][1]))
+    / 10
+    else if i == 2 then round(
+        10
+        * ArbitraryCode5Inputs(
+            "decay", 90, 100,
+            save.CauldronInfo[8][floor(t)][2][1], 0, 0
+        )
+    )
+    / 10
+    else round(2 * save.CauldronInfo[8][floor(t)][3][1])
+    else if i == 2 then round(save.CauldronInfo[8][floor(t)][floor(i)][1])
+    else round(2 * save.CauldronInfo[8][floor(t)][floor(i)][1])
 ```
 
 **Uses:** `ArbitraryCode5Inputs`  
@@ -90,8 +145,15 @@ if t < 4 then if i == 0 then round(5
 
 ```
 cache.DNSM.CauldStatDN4 = save.CauldronInfo[8][floor(t)][floor(i)][1] + 1
-cache.DNSM.CauldStatDN5 = max((100 - cauldronp2wbonuses("CauldronBonus", 0, t, "2")) / 100, 0.05)
-return if t < 4 then floor(1 + pow(1.5 * cache.DNSM.CauldStatDN4, 1.6) * pow(1.073, cache.DNSM.CauldStatDN4) * 2 * cache.DNSM.CauldStatDN5) else floor(1.6 + pow(1.25 * cache.DNSM.CauldStatDN4, 1.8))
+cache.DNSM.CauldStatDN5 = max((100 - cauldronp2wbonuses("CauldronBonus", 0, t, "2"))
+  / 100, 0.05)
+return if t < 4 then floor(
+    1
+    + pow(1.5 * cache.DNSM.CauldStatDN4, 1.6)
+    * pow(1.073, cache.DNSM.CauldStatDN4) * 2
+    * cache.DNSM.CauldStatDN5
+)
+    else floor(1.6 + pow(1.25 * cache.DNSM.CauldStatDN4, 1.8))
 ```
 
 **Uses:** `cauldronp2wbonuses`  
@@ -115,16 +177,73 @@ if save.Number2Letter[floor(t)]
 ```
 cache.DNSM.CauldStatDN1 = CauldronStats("CauldronLvsBrewBonus", t + 4, 2, 0)
 if save.GemItemsPurchased[106] > t:
-    cache.DNSM.CauldStatDN1bb = 0.5 + SaltLick(5 = +{% Liquid rate and Capacity for all liqu…) / 100
+    cache.DNSM.CauldStatDN1bb = 0.5
+      + SaltLick(5 = +{% Liquid rate and Capacity for all liqu…)
+      / 100
 else:
     cache.DNSM.CauldStatDN1bb = 0
 if save.OptionsListAccount[123] > t:
     if cache.DNSM.CauldStatDN1bb == 0:
         cache.DNSM.CauldStatDN1bb = 1
     else:
-        cache.DNSM.CauldStatDN1bb = SaltLick(5 = +{% Liquid rate and Capacity for all liqu…) / 100 + 2
-cache.DNSM.CauldStatDNh20 = cache.DNSM.AlchBubbles.LqdCap * max(pow(n.__cast(save.PixelHelperActor[5].behaviors.getBehavior("ActorEvents_232"), Pa)._GenINFO[87] / 25, 0.3), 0)
-return if t == 0 then (1 + (cache.DNSM.CauldStatDN1bb + (MealBonus("Liquid12") + 5 * RiftStuff("RiftSkillBonus,4", 1)) / 100)) * MainframeBonus(6) * (10 + (cache.DNSM.CauldStatDN1 + (cache.DNSM.AlchVials.Liquid1Cap + (cauldronp2wbonuses("CauldronBonus", 1, 0, "1") + (cache.DNSM.CauldStatDNh20 + (StampBonus("LiquidCap") + ceil(ArcadeBonus(7 = +{ Cap for all Liquids)))))))) else if t == 1 then if n.__cast(save.PixelHelperActor[5].behaviors.getBehavior("ActorEvents_232"), Pa)._GenINFO[56] >= 2 then (1 + (cache.DNSM.CauldStatDN1bb + (MealBonus("Liquid12") + 5 * RiftStuff("RiftSkillBonus,4", 1)) / 100)) * MainframeBonus(6) * (10 + cache.DNSM.CauldStatDN1 + (cache.DNSM.AlchVials.Liquid2Cap + (cauldronp2wbonuses("CauldronBonus", 1, 1, "1") + (cache.DNSM.CauldStatDNh20 + (StampBonus("LiquidCap") + ceil(ArcadeBonus(7 = +{ Cap for all Liquids))))))) else 0 else if t == 2 then if n.__cast(save.PixelHelperActor[5].behaviors.getBehavior("ActorEvents_232"), Pa)._GenINFO[56] >= 3 then (1 + (cache.DNSM.CauldStatDN1bb + (MealBonus("Liquid34") + 5 * RiftStuff("RiftSkillBonus,4", 1)) / 100)) * MainframeBonus(6) * (10 + cache.DNSM.CauldStatDN1 + (cauldronp2wbonuses("CauldronBonus", 1, 2, "1") + cache.DNSM.CauldStatDNh20 + (StampBonus("LiquidCap") + (ceil(ArcadeBonus(7 = +{ Cap for all Liquids)) + cache.DNSM.AlchVials.Liquid3Cap)))) else 0 else if n.__cast(save.PixelHelperActor[5].behaviors.getBehavior("ActorEvents_232"), Pa)._GenINFO[56] >= 4 then (1 + (cache.DNSM.CauldStatDN1bb + (MealBonus("Liquid34") + 5 * RiftStuff("RiftSkillBonus,4", 1)) / 100)) * MainframeBonus(6) * (10 + (cache.DNSM.CauldStatDN1 + (cauldronp2wbonuses("CauldronBonus", 1, 3, "1") + cache.DNSM.CauldStatDNh20 + (StampBonus("LiquidCap") + ceil(ArcadeBonus(7 = +{ Cap for all Liquids)))))) else 0
+        cache.DNSM.CauldStatDN1bb = SaltLick(5 = +{% Liquid rate and Capacity for all liqu…)
+          / 100 + 2
+cache.DNSM.CauldStatDNh20 = cache.DNSM.AlchBubbles.LqdCap
+    * max(pow(n.__cast(save.PixelHelperActor[5].behaviors.getBehavior("ActorEvents_232"), Pa)._GenINFO[87]
+      / 25, 0.3), 0)
+return if t == 0 then (
+    1
+    + cache.DNSM.CauldStatDN1bb
+    + (
+        MealBonus("Liquid12") + 5
+        * RiftStuff("RiftSkillBonus,4", 1)
+    ) / 100
+)
+    * MainframeBonus(6)
+    * (
+        10
+        + cache.DNSM.CauldStatDN1
+        + cache.DNSM.AlchVials.Liquid1Cap
+        + cauldronp2wbonuses("CauldronBonus", 1, 0, "1")
+        + cache.DNSM.CauldStatDNh20
+        + StampBonus("LiquidCap")
+        + ceil(ArcadeBonus(7 = +{ Cap for all Liquids))
+    )
+    else if t == 1 then if n.__cast(save.PixelHelperActor[5].behaviors.getBehavior("ActorEvents_232"), Pa)._GenINFO[56] >= 2 then (1
+      + (cache.DNSM.CauldStatDN1bb + (MealBonus("Liquid12") + 5 * RiftStuff("RiftSkillBonus,4", 1)) / 100))
+    * MainframeBonus(6)
+    * (
+        10
+        + cache.DNSM.CauldStatDN1
+        + cache.DNSM.AlchVials.Liquid2Cap
+        + cauldronp2wbonuses("CauldronBonus", 1, 1, "1")
+        + cache.DNSM.CauldStatDNh20
+        + StampBonus("LiquidCap")
+        + ceil(ArcadeBonus(7 = +{ Cap for all Liquids))
+    ) else 0
+    else if t == 2 then if n.__cast(save.PixelHelperActor[5].behaviors.getBehavior("ActorEvents_232"), Pa)._GenINFO[56] >= 3 then (1
+      + (cache.DNSM.CauldStatDN1bb + (MealBonus("Liquid34") + 5 * RiftStuff("RiftSkillBonus,4", 1)) / 100))
+    * MainframeBonus(6)
+    * (
+        10
+        + cache.DNSM.CauldStatDN1
+        + cauldronp2wbonuses("CauldronBonus", 1, 2, "1")
+        + cache.DNSM.CauldStatDNh20
+        + StampBonus("LiquidCap")
+        + ceil(ArcadeBonus(7 = +{ Cap for all Liquids))
+        + cache.DNSM.AlchVials.Liquid3Cap
+    ) else 0
+    else if n.__cast(save.PixelHelperActor[5].behaviors.getBehavior("ActorEvents_232"), Pa)._GenINFO[56] >= 4 then (1
+      + (cache.DNSM.CauldStatDN1bb + (MealBonus("Liquid34") + 5 * RiftStuff("RiftSkillBonus,4", 1)) / 100))
+    * MainframeBonus(6)
+    * (
+        10
+        + cache.DNSM.CauldStatDN1
+        + cauldronp2wbonuses("CauldronBonus", 1, 3, "1")
+        + cache.DNSM.CauldStatDNh20
+        + StampBonus("LiquidCap")
+        + ceil(ArcadeBonus(7 = +{ Cap for all Liquids))
+    ) else 0
 ```
 
 **Uses:** `ArcadeBonus`, `CauldronStats`, `MainframeBonus`, `MealBonus`, `RiftStuff`, `SaltLick`, `StampBonus`, `__cast`, `cauldronp2wbonuses`, `getBehavior`  
@@ -138,19 +257,23 @@ return if t == 0 then (1 + (cache.DNSM.CauldStatDN1bb + (MealBonus("Liquid12") +
 
 ```
 if t == 0:
-    cache.DNSM.CauldStatDN1 = CauldronStats("CauldronLvsBrewBonus", 4, 3, 0) + cauldronp2wbonuses("CauldronBonus", 1, 0, "0")
+    cache.DNSM.CauldStatDN1 = CauldronStats("CauldronLvsBrewBonus", 4, 3, 0)
+      + cauldronp2wbonuses("CauldronBonus", 1, 0, "0")
 elif t == 1:
     if n.__cast(save.PixelHelperActor[5].behaviors.getBehavior("ActorEvents_232"), Pa)._GenINFO[86] > 19:
-        cache.DNSM.CauldStatDN1 = CauldronStats("CauldronLvsBrewBonus", 5, 3, 0) + cauldronp2wbonuses("CauldronBonus", 1, 1, "0")
+        cache.DNSM.CauldStatDN1 = CauldronStats("CauldronLvsBrewBonus", 5, 3, 0)
+          + cauldronp2wbonuses("CauldronBonus", 1, 1, "0")
     else:
         cache.DNSM.CauldStatDN1 = 0
 elif t == 2:
     if n.__cast(save.PixelHelperActor[5].behaviors.getBehavior("ActorEvents_232"), Pa)._GenINFO[86] > 34:
-        cache.DNSM.CauldStatDN1 = CauldronStats("CauldronLvsBrewBonus", 6, 3, 0) + cauldronp2wbonuses("CauldronBonus", 1, 2, "0")
+        cache.DNSM.CauldStatDN1 = CauldronStats("CauldronLvsBrewBonus", 6, 3, 0)
+          + cauldronp2wbonuses("CauldronBonus", 1, 2, "0")
     else:
         cache.DNSM.CauldStatDN1 = 0
 elif n.__cast(save.PixelHelperActor[5].behaviors.getBehavior("ActorEvents_232"), Pa)._GenINFO[86] > 119:
-    cache.DNSM.CauldStatDN1 = CauldronStats("CauldronLvsBrewBonus", 7, 3, 0) + cauldronp2wbonuses("CauldronBonus", 1, 3, "0")
+    cache.DNSM.CauldStatDN1 = CauldronStats("CauldronLvsBrewBonus", 7, 3, 0)
+      + cauldronp2wbonuses("CauldronBonus", 1, 3, "0")
 else:
     cache.DNSM.CauldStatDN1 = 0
 s = cache.DNSM.CauldStatDN1 + cache.DNSM.AlchVials.LiquidRegen
@@ -158,8 +281,50 @@ cache.DNSM.CauldStatDN1 = s
 cache.DNSM.CauldStatDN2 = 0
 for s in range(4):
     if save.CauldronJobs[0][floor(t + 4)][s] != -1:
-        cache.DNSM.CauldStatDN2 += CauldronStats("ResearchSpeed", save.CauldronJobs[0][floor(t + 4)][s], 0, 0)
-return if save.GemItemsPurchased[106] > t then if save.OptionsListAccount[123] > t then 1.9500000000000002 * (1 + cache.DNSM.CauldStatDN1 / 100) * (1 + (cache.DNSM.CauldStatDN2 + (StampBonus("LiquidSpd") + (SaltLick(5 = +{% Liquid rate and Capacity for all liqu…) + (Labb("SigilBonus", "Blank", 20, 0) + Summoning("VaultUpgBonus", 38, 0))))) / 100) * (1 - 7.5 * (MainframeBonus(6) - 1) / 100) * (1 + Summoning("VotingBonusz", 12, 0) / 100) else 1.5 * (1 + cache.DNSM.CauldStatDN1 / 100) * (1 + (cache.DNSM.CauldStatDN2 + (StampBonus("LiquidSpd") + (SaltLick(5 = +{% Liquid rate and Capacity for all liqu…) + (Labb("SigilBonus", "Blank", 20, 0) + Summoning("VaultUpgBonus", 38, 0))))) / 100) * (1 - 7.5 * (MainframeBonus(6) - 1) / 100) * (1 + Summoning("VotingBonusz", 12, 0) / 100) else (1 + cache.DNSM.CauldStatDN1 / 100) * (1 + (cache.DNSM.CauldStatDN2 + (StampBonus("LiquidSpd") + (SaltLick(5 = +{% Liquid rate and Capacity for all liqu…) + (Labb("SigilBonus", "Blank", 20, 0) + Summoning("VaultUpgBonus", 38, 0))))) / 100) * (1 - 7.5 * (MainframeBonus(6) - 1) / 100) * (1 + Summoning("VotingBonusz", 12, 0) / 100)
+        cache.DNSM.CauldStatDN2 += CauldronStats(
+            "ResearchSpeed",
+            save.CauldronJobs[0][floor(t + 4)][s], 0, 0
+        )
+return if save.GemItemsPurchased[106] > t then if save.OptionsListAccount[123] > t then 1.9500000000000002
+    * (1 + cache.DNSM.CauldStatDN1 / 100)
+    * (
+        1
+        + (
+            cache.DNSM.CauldStatDN2
+            + StampBonus("LiquidSpd")
+            + SaltLick(5 = +{% Liquid rate and Capacity for all liqu…)
+            + Labb("SigilBonus", "Blank", 20, 0)
+            + Summoning("VaultUpgBonus", 38, 0)
+        ) / 100
+    )
+    * (1 - 7.5 * (MainframeBonus(6) - 1) / 100)
+    * (1 + Summoning("VotingBonusz", 12, 0) / 100) else 1.5
+    * (1 + cache.DNSM.CauldStatDN1 / 100)
+    * (
+        1
+        + (
+            cache.DNSM.CauldStatDN2
+            + StampBonus("LiquidSpd")
+            + SaltLick(5 = +{% Liquid rate and Capacity for all liqu…)
+            + Labb("SigilBonus", "Blank", 20, 0)
+            + Summoning("VaultUpgBonus", 38, 0)
+        ) / 100
+    )
+    * (1 - 7.5 * (MainframeBonus(6) - 1) / 100)
+    * (1 + Summoning("VotingBonusz", 12, 0) / 100)
+    else (1 + cache.DNSM.CauldStatDN1 / 100)
+    * (
+        1
+        + (
+            cache.DNSM.CauldStatDN2
+            + StampBonus("LiquidSpd")
+            + SaltLick(5 = +{% Liquid rate and Capacity for all liqu…)
+            + Labb("SigilBonus", "Blank", 20, 0)
+            + Summoning("VaultUpgBonus", 38, 0)
+        ) / 100
+    )
+    * (1 - 7.5 * (MainframeBonus(6) - 1) / 100)
+    * (1 + Summoning("VotingBonusz", 12, 0) / 100)
 ```
 
 **Uses:** `CauldronStats`, `Labb`, `MainframeBonus`, `SaltLick`, `StampBonus`, `Summoning`, `__cast`, `cauldronp2wbonuses`, `getBehavior`  
@@ -173,7 +338,13 @@ return if save.GemItemsPurchased[106] > t then if save.OptionsListAccount[123] >
 
 ```
 cache.DNSM.CauldStatDN1 = CauldronStats("NumBubblesUnlocked", t, 0, 0)
-return if cache.DNSM.CauldStatDN1 == 0 then 0.01 else if cache.DNSM.CauldStatDN1 == 1 then 0.15 else if cache.DNSM.CauldStatDN1 == 2 then 0.75 else if cache.DNSM.CauldStatDN1 == 3 then 5 else if cache.DNSM.CauldStatDN1 == 4 then 20 else 1 + pow(3 * (cache.DNSM.CauldStatDN1 - 3), 2.2) * pow(1.3, cache.DNSM.CauldStatDN1 - 3)
+return if cache.DNSM.CauldStatDN1 == 0 then 0.01
+    else if cache.DNSM.CauldStatDN1 == 1 then 0.15
+    else if cache.DNSM.CauldStatDN1 == 2 then 0.75
+    else if cache.DNSM.CauldStatDN1 == 3 then 5
+    else if cache.DNSM.CauldStatDN1 == 4 then 20
+    else 1 + pow(3 * (cache.DNSM.CauldStatDN1 - 3), 2.2)
+    * pow(1.3, cache.DNSM.CauldStatDN1 - 3)
 ```
 
 **Uses:** `CauldronStats`  
@@ -202,8 +373,12 @@ return cache.DNSM.CauldStatDN3
 
 ```
 cache.DNSM.CauldStatDN1 = CauldronStats("NumBubblesUnlocked", t, 0, 0)
-cache.DNSM.CauldStatDN2 = 139 * pow(0.73, cache.DNSM.CauldStatDN1 + 1) / max(0.1 * cache.DNSM.CauldStatDN1 + 1, 1)
-cache.DNSM.CauldStatDN2 *= CauldronStats("CauldronLvsBrewBonus", t, 1, 0) * max(cauldronp2wbonuses("CauldronBonus", 0, t, "1"), 1) * (1 + Talent(2, 492 = BUBBLE BREAKTHROUGH) / 100)
+cache.DNSM.CauldStatDN2 = 139
+    * pow(0.73, cache.DNSM.CauldStatDN1 + 1)
+    / max(0.1 * cache.DNSM.CauldStatDN1 + 1, 1)
+cache.DNSM.CauldStatDN2 *= CauldronStats("CauldronLvsBrewBonus", t, 1, 0)
+    * max(cauldronp2wbonuses("CauldronBonus", 0, t, "1"), 1)
+    * (1 + Talent(2, 492 = BUBBLE BREAKTHROUGH) / 100)
 if "1" == str(save.OptionsListAccount[32]).charAt(floor(t)):
     cache.DNSM.CauldStatDN2 = 1.5 * cache.DNSM.CauldStatDN2
 return cache.DNSM.CauldStatDN2
@@ -219,18 +394,53 @@ return cache.DNSM.CauldStatDN2
 ```
 if str(save.GetPlayersUsernames[floor(t)]) in save.PlayerDATABASE:
     if ("gimmeBrewSPDnonLiquid" != save.DummyText3 and (save.CauldronJobs[1][floor(t)] > 3 or save.CauldronJobs[1][floor(t)] == -1 and (n.__cast(save.PixelHelperActor[5].behaviors.getBehavior("ActorEvents_232"), Pa)._GenINFO[17] == 1 or n.__cast(save.PixelHelperActor[5].behaviors.getBehavior("ActorEvents_232"), Pa)._GenINFO[17] == 3))):
-        return if save.CauldronJobs[1][floor(t)] > 99.9 or save.CauldronJobs[1][floor(t)] == -1 and n.__cast(save.PixelHelperActor[5].behaviors.getBehavior("ActorEvents_232"), Pa)._GenINFO[17] == 3 then round(10 * Labb("SigilBonusSpeed", "Blank", 0, 0)) / 10 else save.PlayerDATABASE = save.PlayerDATABASE
-        pow(2 * (save.PlayerDATABASE[str(save.GetPlayersUsernames[floor(t)])].Lv0[5] + 2), 0.65)
+        return if save.CauldronJobs[1][floor(t)] > 99.9 or save.CauldronJobs[1][floor(t)] == -1 and n.__cast(save.PixelHelperActor[5].behaviors.getBehavior("ActorEvents_232"), Pa)._GenINFO[17] == 3 then round(10
+          * Labb("SigilBonusSpeed", "Blank", 0, 0))
+          / 10 else save.PlayerDATABASE = save.PlayerDATABASE
+        pow(
+            2
+            * (
+                save.PlayerDATABASE[str(save.GetPlayersUsernames[floor(t)])].Lv0[5] + 2
+            ), 0.65
+        )
     s = cauldronp2wbonuses("CauldronBonus", 3, 0, "0")
-    _ = s * save.PlayerDATABASE[str(save.GetPlayersUsernames[floor(t)])].Lv0[5]
+    _ = s
+        * save.PlayerDATABASE[str(save.GetPlayersUsernames[floor(t)])].Lv0[5]
     cache.DNSM.CauldStatDN7 = _
     if save.GetPlayersUsernames[floor(t)] == save.UserInfo[0]:
-        cache.DNSM.CauldStatDN7 *= (1 + RunCodeOfTypeXforThingY("Stat2num", str(TotalStats("WIS"))) / 0.6)
-        cache.DNSM.CauldStatDN7 *= (1 + (Talent(1, 491 = BUSY BREWIN') + SkillStats("TownProdSpeedPCT")) / 100)
+        cache.DNSM.CauldStatDN7 *= (
+            1
+            + RunCodeOfTypeXforThingY(
+                "Stat2num",
+                str(TotalStats("WIS"))
+            ) / 0.6
+        )
+        cache.DNSM.CauldStatDN7 *= (1
+          + (Talent(1, 491 = BUSY BREWIN') + SkillStats("TownProdSpeedPCT"))
+          / 100)
     else:
-        _ = 1 + save.PlayerDATABASE[str(save.GetPlayersUsernames[floor(t)])].SkillLevels[491] / 100
-        cache.DNSM.CauldStatDN7 *= _ * (1 + RunCodeOfTypeXforThingY("Stat2num", str(save.PlayerDATABASE[str(save.GetPlayersUsernames[floor(t)])].PersonalValuesMap.StatList[2])) / 0.6)
-    return round(pow(save.PlayerDATABASE[str(save.GetPlayersUsernames[floor(t)])].Lv0[5], 0.8)) * (1 + (StampBonus("AlchSpd") + GuildBonuses(5 = Make or Break) + (cache.DNSM.AlchBubbles.BrewSpd + cache.DNSM.BoxRewards.BrewSpeed)) / 100) * (1 + cache.DNSM.CauldStatDN7 / 100) * (1 + Companions(46 = Mafioso) / 100)
+        _ = 1 + save.PlayerDATABASE[str(save.GetPlayersUsernames[floor(t)])].SkillLevels[491]
+          / 100
+        cache.DNSM.CauldStatDN7 *= _
+            * (
+                1
+                + RunCodeOfTypeXforThingY(
+                    "Stat2num",
+                    str(save.PlayerDATABASE[str(save.GetPlayersUsernames[floor(t)])].PersonalValuesMap.StatList[2])
+                ) / 0.6
+            )
+    return round(pow(save.PlayerDATABASE[str(save.GetPlayersUsernames[floor(t)])].Lv0[5], 0.8))
+        * (
+            1
+            + (
+                StampBonus("AlchSpd")
+                + GuildBonuses(5 = Make or Break)
+                + cache.DNSM.AlchBubbles.BrewSpd
+                + cache.DNSM.BoxRewards.BrewSpeed
+            ) / 100
+        )
+        * (1 + cache.DNSM.CauldStatDN7 / 100)
+        * (1 + Companions(46 = Mafioso) / 100)
 return 0
 ```
 
@@ -247,18 +457,23 @@ return 0
 
 ```
 if t == 0:
-    cache.DNSM.CauldStatDN1 = (1 + cache.DNSM.AlchVials.OrangeBrew / 100) * (1 + cauldronp2wbonuses("CauldronBonus", 0, 0, "0") / 100)
+    cache.DNSM.CauldStatDN1 = (1 + cache.DNSM.AlchVials.OrangeBrew / 100)
+        * (1 + cauldronp2wbonuses("CauldronBonus", 0, 0, "0") / 100)
 elif t == 1:
-    cache.DNSM.CauldStatDN1 = (1 + cache.DNSM.AlchVials.GreenBrew / 100) * (1 + cauldronp2wbonuses("CauldronBonus", 0, 1, "0") / 100)
+    cache.DNSM.CauldStatDN1 = (1 + cache.DNSM.AlchVials.GreenBrew / 100)
+        * (1 + cauldronp2wbonuses("CauldronBonus", 0, 1, "0") / 100)
 elif t == 2:
-    cache.DNSM.CauldStatDN1 = (1 + cache.DNSM.AlchVials.PurpleBrew / 100) * (1 + cauldronp2wbonuses("CauldronBonus", 0, 2, "0") / 100)
+    cache.DNSM.CauldStatDN1 = (1 + cache.DNSM.AlchVials.PurpleBrew / 100)
+        * (1 + cauldronp2wbonuses("CauldronBonus", 0, 2, "0") / 100)
 elif t == 3:
-    cache.DNSM.CauldStatDN1 = (1 + cache.DNSM.AlchVials.YellowBrew / 100) * (1 + cauldronp2wbonuses("CauldronBonus", 0, 3, "0") / 100)
+    cache.DNSM.CauldStatDN1 = (1 + cache.DNSM.AlchVials.YellowBrew / 100)
+        * (1 + cauldronp2wbonuses("CauldronBonus", 0, 3, "0") / 100)
 else:
     cache.DNSM.CauldStatDN1 = 1
 if "1" == str(save.OptionsListAccount[32]).charAt(floor(t)):
     cache.DNSM.CauldStatDN1 = 1.5 * cache.DNSM.CauldStatDN1
-return (1 + CauldronStats("CauldronLvsBrewBonus", t, 0, 0) / 100) * cache.DNSM.CauldStatDN1
+return (1 + CauldronStats("CauldronLvsBrewBonus", t, 0, 0) / 100)
+    * cache.DNSM.CauldStatDN1
 ```
 
 **Uses:** `CauldronStats`, `cauldronp2wbonuses`, `charAt`  
@@ -275,7 +490,23 @@ if save.Rift[0] > 34:
 else:
     cache.DNSM.CauldStatDNzz = 0
 cache.DNSM.CauldStatDNzz += Summoning("VaultUpgBonus", 42, 0)
-return if MainframeBonus(10) == 2 then 2 * (1 + cache.DNSM.CauldStatDNzz / 100) * (1 + Summoning2("MeritocBonusz", 20, 0) / 100) * ArbitraryCode5Inputs(str(cache.DNSM.CauldStatDL1[3]), cache.DNSM.CauldStatDL1[1], cache.DNSM.CauldStatDL1[2], save.CauldronInfo[floor(t)][floor(i)], 0, 0) else (1 + cache.DNSM.CauldStatDNzz / 100) * (1 + Summoning2("MeritocBonusz", 20, 0) / 100) * ArbitraryCode5Inputs(str(cache.DNSM.CauldStatDL1[3]), cache.DNSM.CauldStatDL1[1], cache.DNSM.CauldStatDL1[2], save.CauldronInfo[floor(t)][floor(i)], 0, 0)
+return if MainframeBonus(10) == 2 then 2
+    * (1 + cache.DNSM.CauldStatDNzz / 100)
+    * (1 + Summoning2("MeritocBonusz", 20, 0) / 100)
+    * ArbitraryCode5Inputs(
+        str(cache.DNSM.CauldStatDL1[3]),
+        cache.DNSM.CauldStatDL1[1],
+        cache.DNSM.CauldStatDL1[2],
+        save.CauldronInfo[floor(t)][floor(i)], 0, 0
+    )
+    else (1 + cache.DNSM.CauldStatDNzz / 100)
+    * (1 + Summoning2("MeritocBonusz", 20, 0) / 100)
+    * ArbitraryCode5Inputs(
+        str(cache.DNSM.CauldStatDL1[3]),
+        cache.DNSM.CauldStatDL1[1],
+        cache.DNSM.CauldStatDL1[2],
+        save.CauldronInfo[floor(t)][floor(i)], 0, 0
+    )
 ```
 
 **Uses:** `ArbitraryCode5Inputs`, `MainframeBonus`, `Summoning`, `Summoning2`, `__cast`, `getBehavior`  
@@ -289,7 +520,7 @@ return if MainframeBonus(10) == 2 then 2 * (1 + cache.DNSM.CauldStatDNzz / 100) 
 
 ```
 if i == 0 then CustomLists.AlchemyVialQTYreq[floor(save.CauldronInfo[4][floor(t)])] else 3
-  * (save.CauldronInfo[4][floor(t)] - 1 + 1)
+    * (save.CauldronInfo[4][floor(t)] - 1 + 1)
 ```
 
 **Reads:** `CauldronInfo`, `CustomLists`  

@@ -39,8 +39,9 @@ if t >= 0 then 360 + -1 * t else -1 * t
 **Inputs:** `t`
 
 ```
-4 * save.ItemDefinitionsGET[t].sellPrice
-  * (1 - GetBribeBonus("2" = Mandatory Fire Sale) / 100)
+4
+    * save.ItemDefinitionsGET[t].sellPrice
+    * (1 - GetBribeBonus("2" = Mandatory Fire Sale) / 100)
 ```
 
 **Uses:** `GetBribeBonus`  
@@ -60,9 +61,12 @@ for s in range(round(4 + (RiftStuff("5starCards", 0) + Spelunk("6starCards", 0, 
             cache.DNSM.cardLvCalco = s + 2
     elif len(n.__cast(save.PixelHelperActor[6].behaviors.getBehavior("ActorEvents_312"), jb)._GenINFO) < 46:
         cache.DNSM.cardLvCalco = 0
-    elif save.Cards[0][t] > n.__cast(save.PixelHelperActor[6].behaviors.getBehavior("ActorEvents_312"), jb)._GenINFO[45][t][2] * pow(s + 1 + (floor(s / 3) + (16 * floor(s / 4) + 100 * floor(s / 5))), 2):
+    elif save.Cards[0][t] > n.__cast(save.PixelHelperActor[6].behaviors.getBehavior("ActorEvents_312"), jb)._GenINFO[45][t][2]
+      * pow(s + 1 + (floor(s / 3) + (16 * floor(s / 4) + 100 * floor(s / 5))), 2):
         cache.DNSM.cardLvCalco = s + 2
-return if t in str(save.OptionsListAccount[603]).split(",") and cache.DNSM.cardLvCalco < 7 then 7 else if t in str(save.OptionsListAccount[155]).split(",") and cache.DNSM.cardLvCalco < 6 then 6 else cache.DNSM.cardLvCalco
+return if t in str(save.OptionsListAccount[603]).split(",") and cache.DNSM.cardLvCalco < 7 then 7
+    else if t in str(save.OptionsListAccount[155]).split(",") and cache.DNSM.cardLvCalco < 6 then 6
+    else cache.DNSM.cardLvCalco
 ```
 
 **Uses:** `RiftStuff`, `Spelunk`, `__cast`, `getBehavior`, `split`  
@@ -75,8 +79,14 @@ return if t in str(save.OptionsListAccount[603]).split(",") and cache.DNSM.cardL
 **Inputs:** `t`
 
 ```
-cache.DNSM.cardLvCalco2 = n.__cast(save.PixelHelperActor[6].behaviors.getBehavior("ActorEvents_312"), jb)._GenINFO[45][t][2] * pow(RunCodeOfTypeXforThingY("CardLv", t) + (floor(RunCodeOfTypeXforThingY("CardLv", t) / 4) + (16 * floor(RunCodeOfTypeXforThingY("CardLv", t) / 5) + 100 * floor(RunCodeOfTypeXforThingY("CardLv", t) / 6))), 2) - save.Cards[0][t]
-return if cache.DNSM.cardLvCalco2 < 1000000 then ceil(cache.DNSM.cardLvCalco2) else cache.DNSM.cardLvCalco2
+cache.DNSM.cardLvCalco2 = n.__cast(save.PixelHelperActor[6].behaviors.getBehavior("ActorEvents_312"), jb)._GenINFO[45][t][2]
+    * pow(RunCodeOfTypeXforThingY("CardLv", t)
+      + (floor(RunCodeOfTypeXforThingY("CardLv", t)
+      / 4) + (16 * floor(RunCodeOfTypeXforThingY("CardLv", t) / 5)
+      + 100 * floor(RunCodeOfTypeXforThingY("CardLv", t) / 6))), 2)
+      - save.Cards[0][t]
+return if cache.DNSM.cardLvCalco2 < 1000000 then ceil(cache.DNSM.cardLvCalco2)
+    else cache.DNSM.cardLvCalco2
 ```
 
 **Uses:** `RunCodeOfTypeXforThingY`, `__cast`, `getBehavior`  
@@ -89,8 +99,12 @@ return if cache.DNSM.cardLvCalco2 < 1000000 then ceil(cache.DNSM.cardLvCalco2) e
 **Inputs:** `t`
 
 ```
-if null != n.__cast(save.OtherPlayers[str(save.UserInfo[0])].behaviors.getBehavior("ActorEvents_20"), z)._TargetEnemy:
-    s = n.__cast(n.__cast(save.OtherPlayers[str(save.UserInfo[0])].behaviors.getBehavior("ActorEvents_20"), z)._TargetEnemy.behaviors.getBehavior("ActorEvents_1"), C)._MonsterType
+if null != n.__cast(
+    save.OtherPlayers[str(save.UserInfo[0])].behaviors.getBehavior("ActorEvents_20"), z
+)._TargetEnemy:
+    s = n.__cast(
+        n.__cast(save.OtherPlayers[str(save.UserInfo[0])].behaviors.getBehavior("ActorEvents_20"), z)._TargetEnemy.behaviors.getBehavior("ActorEvents_1"), C
+    )._MonsterType
 else:
 save.OtherPlayers.Chnc2HarvTxt = s
 if "Mining" == t:
@@ -123,7 +137,11 @@ elif "Spelunking" == t:
     cache.DummyNumbersStatManager.Chnc2HarvDN = s
 else:
     cache.DummyNumbersStatManager.Chnc2HarvDN = 0
-return if cache.DummyNumbersStatManager.Chnc2HarvDN >= 0.25 then min(1.512 * (cache.DummyNumbersStatManager.Chnc2HarvDN - 0.0763) / (cache.DummyNumbersStatManager.Chnc2HarvDN + 5), 1) else 0
+return if cache.DummyNumbersStatManager.Chnc2HarvDN >= 0.25 then min(
+    1.512
+    * (cache.DummyNumbersStatManager.Chnc2HarvDN - 0.0763)
+    / (cache.DummyNumbersStatManager.Chnc2HarvDN + 5), 1
+) else 0
 ```
 
 **Uses:** `SkillStats`, `Spelunk`, `__cast`, `getBehavior`  
@@ -148,11 +166,21 @@ if (t in str(str(CustomLists.HolesInfo[62 = Justice_EnemyName][floor(n.__cast(sa
     cache.DNSM.JusticeAcceptzDN = 0
     for s in range(len(str(str(CustomLists.HolesInfo[62 = Justice_EnemyName][floor(n.__cast(save.PixelHelperActor[25].behaviors.getBehavior("ActorEvents_670"), Ha)._GenINFO[141])]).split("|")[2]).split("."))):
         if (t in str(str(str(CustomLists.HolesInfo[62 = Justice_EnemyName][floor(n.__cast(save.PixelHelperActor[25].behaviors.getBehavior("ActorEvents_670"), Ha)._GenINFO[141])]).split("|")[2]).split(".")[s])):
-            cache.DNSM.JusticeAcceptzDN = StringTools.replace(str(str(str(CustomLists.HolesInfo[62 = Justice_EnemyName][floor(n.__cast(save.PixelHelperActor[25].behaviors.getBehavior("ActorEvents_670"), Ha)._GenINFO[141])]).split("|")[2]).split(".")[s]), t, "")
+            cache.DNSM.JusticeAcceptzDN = StringTools.replace(
+                str(str(str(CustomLists.HolesInfo[62 = Justice_EnemyName][floor(n.__cast(save.PixelHelperActor[25].behaviors.getBehavior("ActorEvents_670"), Ha)._GenINFO[141])]).split("|")[2]).split(".")[s]), t, ""
+            )
             if t in str(str(CustomLists.HolesInfo[62 = Justice_EnemyName][floor(n.__cast(save.PixelHelperActor[25].behaviors.getBehavior("ActorEvents_670"), Ha)._GenINFO[141])]).split("|")[4]):
-                cache.DNSM.JusticeAcceptzDN = round(cache.DNSM.JusticeAcceptzDN * ceil((n.__cast(save.PixelHelperActor[25].behaviors.getBehavior("ActorEvents_670"), Ha)._GenINFO[131] + 1) / 5))
+                cache.DNSM.JusticeAcceptzDN = round(
+                    cache.DNSM.JusticeAcceptzDN
+                    * ceil((n.__cast(save.PixelHelperActor[25].behaviors.getBehavior("ActorEvents_670"), Ha)._GenINFO[131]
+                      + 1) / 5)
+                )
             if "THE_HARBINGER" == str(RunCodeOfType("Justice_EnemyName")) and "c" == t:
-                cache.DNSM.JusticeAcceptzDN = round(cache.DNSM.JusticeAcceptzDN * (1 + 0.25 * floor(n.__cast(save.PixelHelperActor[25].behaviors.getBehavior("ActorEvents_670"), Ha)._GenINFO[131] / 13)))
+                cache.DNSM.JusticeAcceptzDN = round(
+                    cache.DNSM.JusticeAcceptzDN
+                    * (1 + 0.25 * floor(n.__cast(save.PixelHelperActor[25].behaviors.getBehavior("ActorEvents_670"), Ha)._GenINFO[131]
+                      / 13))
+                )
     return cache.DNSM.JusticeAcceptzDN
 return 0
 ```
@@ -173,9 +201,15 @@ if (t in str(str(CustomLists.HolesInfo[62 = Justice_EnemyName][floor(n.__cast(sa
     cache.DNSM.JusticeAcceptzDN = 0
     for s in range(len(str(str(CustomLists.HolesInfo[62 = Justice_EnemyName][floor(n.__cast(save.PixelHelperActor[25].behaviors.getBehavior("ActorEvents_670"), Ha)._GenINFO[141])]).split("|")[3]).split("."))):
         if t in str(str(str(CustomLists.HolesInfo[62 = Justice_EnemyName][floor(n.__cast(save.PixelHelperActor[25].behaviors.getBehavior("ActorEvents_670"), Ha)._GenINFO[141])]).split("|")[3]).split(".")[s]):
-            cache.DNSM.JusticeAcceptzDN = StringTools.replace(str(str(str(CustomLists.HolesInfo[62 = Justice_EnemyName][floor(n.__cast(save.PixelHelperActor[25].behaviors.getBehavior("ActorEvents_670"), Ha)._GenINFO[141])]).split("|")[3]).split(".")[s]), t, "")
+            cache.DNSM.JusticeAcceptzDN = StringTools.replace(
+                str(str(str(CustomLists.HolesInfo[62 = Justice_EnemyName][floor(n.__cast(save.PixelHelperActor[25].behaviors.getBehavior("ActorEvents_670"), Ha)._GenINFO[141])]).split("|")[3]).split(".")[s]), t, ""
+            )
             if t in str(str(CustomLists.HolesInfo[62 = Justice_EnemyName][floor(n.__cast(save.PixelHelperActor[25].behaviors.getBehavior("ActorEvents_670"), Ha)._GenINFO[141])]).split("|")[4]):
-                cache.DNSM.JusticeAcceptzDN = round(cache.DNSM.JusticeAcceptzDN * ceil((n.__cast(save.PixelHelperActor[25].behaviors.getBehavior("ActorEvents_670"), Ha)._GenINFO[131] + 1) / 5))
+                cache.DNSM.JusticeAcceptzDN = round(
+                    cache.DNSM.JusticeAcceptzDN
+                    * ceil((n.__cast(save.PixelHelperActor[25].behaviors.getBehavior("ActorEvents_670"), Ha)._GenINFO[131]
+                      + 1) / 5)
+                )
     return cache.DNSM.JusticeAcceptzDN
 return 0
 ```
@@ -225,20 +259,32 @@ else:
 if t == 0:
     return if RunCodeOfTypeXforThingY("OverkillStuffs", "2") == 1 then r = save.MonsterDefinitionsGET
     r[save.AFKtarget].MonsterHPTotal else (r = save.MonsterDefinitionsGET
-    r[save.AFKtarget].MonsterHPTotal * cache.DNSM.OverkillEXPONENT * pow(cache.DNSM.OverkillEXPONENT, RunCodeOfTypeXforThingY("OverkillStuffs", "2") - 1))
+    r[save.AFKtarget].MonsterHPTotal
+      * cache.DNSM.OverkillEXPONENT
+      * pow(cache.DNSM.OverkillEXPONENT, RunCodeOfTypeXforThingY("OverkillStuffs", "2")
+      - 1))
 if (t == 1):
-    return save.MonsterDefinitionsGET[save.AFKtarget].MonsterHPTotal * cache.DNSM.OverkillEXPONENT * pow(cache.DNSM.OverkillEXPONENT, RunCodeOfTypeXforThingY("OverkillStuffs", "2"))
+    return save.MonsterDefinitionsGET[save.AFKtarget].MonsterHPTotal
+        * cache.DNSM.OverkillEXPONENT
+        * pow(
+            cache.DNSM.OverkillEXPONENT,
+            RunCodeOfTypeXforThingY("OverkillStuffs", "2")
+        )
 if (t == 2):
     cache.DNSM.S2Nz4 = 1
     e = 0
     for (e < 50 and (s = e++
-    DamageDealed("Max") >= save.MonsterDefinitionsGET[save.AFKtarget].MonsterHPTotal * cache.DNSM.OverkillEXPONENT * pow(cache.DNSM.OverkillEXPONENT, s + 1))):
+    DamageDealed("Max") >= save.MonsterDefinitionsGET[save.AFKtarget].MonsterHPTotal
+      * cache.DNSM.OverkillEXPONENT
+      * pow(cache.DNSM.OverkillEXPONENT, s + 1))):
         cache.DNSM.S2Nz4 = s + 2
     return cache.DNSM.S2Nz4
 return if t == 3 then (t = DamageDealed("Max")
-if t >= save.MonsterDefinitionsGET[save.AFKtarget].MonsterHPTotal * cache.DNSM.OverkillEXPONENT and save.TowerInfo[2] > 0.5:
+if t >= save.MonsterDefinitionsGET[save.AFKtarget].MonsterHPTotal
+    * cache.DNSM.OverkillEXPONENT and save.TowerInfo[2] > 0.5:
     t = PlayerAccTot()
-    t = t > 1.5 * save.MonsterDefinitionsGET[save.AFKtarget].Defence
+    t = t > 1.5
+        * save.MonsterDefinitionsGET[save.AFKtarget].Defence
 else:
     t = false
 if t:
@@ -277,8 +323,10 @@ elif "LABORATORY" == save.MonsterDefinitionsGET[save.AFKtarget].AFKtype:
 elif "SPELUNKING" == save.MonsterDefinitionsGET[save.AFKtarget].AFKtype:
     cache.DNSM.RevProwCalcDN = 0.25 + ArbitraryCode("SpelunkingProwess")
 return if "FISHING" == save.MonsterDefinitionsGET[save.AFKtarget].AFKtype then (save.MonsterDefinitionsGET = CustomMaps.FishPools
-save.MonsterDefinitionsGET[save.AFKtarget][3][2] * pow(round(t), 1 / cache.DNSM.RevProwCalcDN)) else (save.MonsterDefinitionsGET = save.MonsterDefinitionsGET
-save.MonsterDefinitionsGET[save.AFKtarget].Defence / 0.1 * pow(round(t), 1 / cache.DNSM.RevProwCalcDN))
+save.MonsterDefinitionsGET[save.AFKtarget][3][2]
+  * pow(round(t), 1 / cache.DNSM.RevProwCalcDN)) else (save.MonsterDefinitionsGET = save.MonsterDefinitionsGET
+save.MonsterDefinitionsGET[save.AFKtarget].Defence
+  / 0.1 * pow(round(t), 1 / cache.DNSM.RevProwCalcDN))
 ```
 
 **Uses:** `ArbitraryCode`  
@@ -291,7 +339,16 @@ save.MonsterDefinitionsGET[save.AFKtarget].Defence / 0.1 * pow(round(t), 1 / cac
 ```
 if cache.DNSM.ItemzzSellPricesz[t] is set then cache.DNSM.ItemzzSellPricesz[t] else cache.DNSM.ItemzzSellPricesz = save.ItemDefinitionsGET
 if cache.DNSM.ItemzzSellPricesz[t] is set:
-    round(save.ItemDefinitionsGET[t].sellPrice * (1 + (GetBribeBonus("4" = Artificial Demand) + cache.DNSM.AlchVials.ShopSell) / 100))
+    round(
+        save.ItemDefinitionsGET[t].sellPrice
+        * (
+            1
+            + (
+                GetBribeBonus("4" = Artificial Demand)
+                + cache.DNSM.AlchVials.ShopSell
+            ) / 100
+        )
+    )
 else:
     1
 ```
@@ -302,9 +359,11 @@ else:
 ### ShopQtyBonus
 
 ```
-1 + (25 * AchieveStatus(306 = Sneaky Stealing)
-  + (GetBribeBonus("6" = Overstock Regulations) + StampBonus("ShopQty")))
-  / 100
+1 + (
+    25 * AchieveStatus(306 = Sneaky Stealing)
+    + GetBribeBonus("6" = Overstock Regulations)
+    + StampBonus("ShopQty")
+) / 100
 ```
 
 **Uses:** `AchieveStatus`, `GetBribeBonus`, `StampBonus`  
@@ -319,7 +378,8 @@ cache.DNSM.S2Nz3 = s
 if cache.DNSM.S2Nz3 < 1000:
     s = (pow(cache.DNSM.S2Nz3 + 1, 0.37) - 1) / 40
 else:
-    s = (cache.DNSM.S2Nz3 - 1000) / (cache.DNSM.S2Nz3 + 2500) * 0.5 + 0.297
+    s = (cache.DNSM.S2Nz3 - 1000)
+        / (cache.DNSM.S2Nz3 + 2500) * 0.5 + 0.297
 cache.DNSM.S2Nz3 = s
 return cache.DNSM.S2Nz3
 ```
