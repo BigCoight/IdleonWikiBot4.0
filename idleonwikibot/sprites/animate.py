@@ -1,17 +1,21 @@
 """Cutting one sheet into the three animations a monster actually has.
 
-The game lays every monster's frames out in one strip, in one order, and says
-how many frames each of the first two parts has:
+The game lays every monster's frames out in one strip, in one order, and marks
+it in two places:
 
-=====================================  =====================================
-frames 0 .. ``MovingFrame``            the monster standing still
-``MovingFrame`` .. ``DeathFrame``      the monster walking
-``DeathFrame`` ..                      the monster dying
-=====================================  =====================================
+=========================================  =================================
+frames 0 .. ``MovingFrame - 1``            the monster standing still
+``MovingFrame`` .. ``DeathFrame - 2``      the monster walking
+``DeathFrame`` ..                          the monster dying
+=========================================  =================================
 
-**Both markers are counts of the frames before them**, so each stretch begins
-where the last one ended and no frame belongs to nothing. See :func:`split` for
-the game's own code, which is what settles it.
+**The frame at ``DeathFrame - 1`` belongs to nothing**, and it is the one thing
+here that has to be said out loud, because two earlier readings of this strip
+each got half of it. It is the walk loop's repeated closing frame: on **170 of
+the 219 sheets it is pixel-identical to the frame at ``MovingFrame``**, and
+playing it left the same pose on screen twice running at the seam of every walk
+GIF. See :func:`split` for the game's own code, which is what settles all three
+boundaries.
 
 ``MovingFrame`` is 0 for a monster that does not stand still -- 43 of the 219
 sheets on 1.20a -- and then there is no idle animation and the walk is the whole
@@ -51,9 +55,15 @@ DEFAULT_FRAME_MS = 120
 #: ending rather than as a loop that stutters.
 DEATH_HOLD_MS = 1500
 
-#: Frames the fade-out is spread over. Six, matching the six masks the tool this
-#: replaces composited, so the timing of a death is unchanged.
-FADE_FRAMES = 6
+#: Dissolve steps a death fades over, each one taking more pixels away than the
+#: last. Six, matching the six masks the tool this replaces composites -- and an
+#: empty frame is appended after them, as it appends a blank, so a death ends on
+#: nothing rather than on the faintest step. Seven frames in all.
+FADE_STEPS = 6
+
+#: Frames :func:`_fade` returns: the dissolve, plus the empty frame that ends
+#: it. Named because callers count with it.
+FADE_FRAMES = FADE_STEPS + 1
 
 #: The 4x4 ordered dither matrix, 0..15. Multiplied up to 0..255 in
 #: :func:`_dither`. Its whole job is to spread the pixels a dissolve takes away
@@ -90,16 +100,10 @@ def split(
 ) -> dict[str, list[Image.Image]]:
     """The three stretches the game's own two markers divide the strip into.
 
-    **Both markers are the same kind of number: a count of the frames before
-    them.** The idle is ``frames[:movingFrame]`` and the walk starts *at*
-    ``movingFrame``, not one past it. This module read ``movingFrame`` as the
-    last frame of the idle for a while, which put the first walking frame at the
-    end of every idle loop -- a running monster spliced onto a standing one, on
-    all 219 sheets.
-
-    The game's own actor code is what settles it, and it is worth quoting
-    because two frame counts agreeing is not proof and this boundary has now
-    been moved twice::
+    The game's own actor code is what settles all three boundaries, and it is
+    worth quoting whole because this strip has now been read wrong twice, in two
+    different ways, and each time by fitting a frame count rather than by
+    reading the bundle::
 
         0 == getXVelocity()
           ? (getCurrentFrame() > _MovingFrame - 1 && 0 != _MovingFrame
@@ -107,18 +111,31 @@ def split(
           : (getCurrentFrame() < _MovingFrame
                || getCurrentFrame() > _DeathFrame - 2) && setCurrentFrame(_MovingFrame)
 
+    and, when the monster dies, ``setCurrentFrame(0 | this._DeathFrame)``.
+
     Standing still it wraps to 0 once the frame reaches ``_MovingFrame``, so the
-    idle is ``0 .. _MovingFrame - 1``. Moving, it jumps to ``_MovingFrame``
-    whenever the frame is below it, so the walk begins there. The
-    ``0 != _MovingFrame`` guard says outright that a monster whose
+    idle is ``0 .. _MovingFrame - 1``. Moving, it jumps back to ``_MovingFrame``
+    whenever the frame is below it **or above ``_DeathFrame - 2``**, so the walk
+    is ``_MovingFrame .. _DeathFrame - 2``. Dying, it is put on ``_DeathFrame``.
+    The ``0 != _MovingFrame`` guard says outright that a monster whose
     ``_MovingFrame`` is 0 has no idle loop at all.
 
-    The resource table corroborates it independently: it gives a duration per
-    frame, and ``ratB`` holds 85ms across frames 9 to 17 where its
-    ``movingFrame`` is 9 and its ``deathFrame`` 18. Over the corpus a duration
-    run starts at ``movingFrame`` six times and at ``movingFrame + 1`` never --
-    the same score, in the same direction, as the ``deathFrame`` nobody
-    disputes.
+    **So the frame at ``_DeathFrame - 1`` is shown in none of the three**, and
+    it is not a frame lost: on 170 of the 219 sheets it is pixel-identical to
+    the frame at ``_MovingFrame``, the strip's way of closing the walk loop.
+    Including it -- which this did until Task 26 -- played the same pose twice
+    running every time the walk repeated.
+
+    Two earlier readings each had half of this. Decision 142 called the markers
+    different kinds of number and moved the *idle* boundary; decision 161
+    measured that asymmetry away and moved it back, and read past the ``- 2`` in
+    the clause beside it. The asymmetry is real and it is at the other end.
+
+    The reference tool's counts are not evidence either way, which is the other
+    thing worth recording. Its walk is ``[movingFrame + 1:deathFrame]`` -- the
+    same length as this one and shifted by a frame -- and its death GIF carries
+    **seven** appended fade frames where this writes seven only since Task 26,
+    so comparing GIF lengths compares two off-by-ones at once.
 
     A marker past the end of the strip is clamped rather than raising: the
     resource table and ``MonsterDefinitions`` are two different files and a
@@ -133,9 +150,11 @@ def split(
     total = len(frames)
     walking = max(0, min(moving_frame, total))
     dying = max(walking, min(death_frame, total))
+    # The walk stops one frame short of the death, and that frame goes nowhere.
+    stops = max(walking, min(death_frame - 1, total))
     parts = {
         IDLE: frames[:walking],
-        WALKING: frames[walking:dying],
+        WALKING: frames[walking:stops],
         DEATH: frames[dying:],
     }
     return {name: part for name, part in parts.items() if part}
@@ -197,20 +216,25 @@ def _fade(last: Image.Image) -> list[Image.Image]:
     **ordered dither**: a threshold that repeats every four pixels, so what goes
     is spread evenly over the sprite rather than clumped, and is the same every
     run. No mask files, and nothing random to reproduce.
+
+    **Six dissolve steps and then an empty frame**, which is the shape the tool
+    this replaces has: it composites six masks and appends a blank. This wrote
+    six frames whose sixth *was* the blank, so it had five dissolve steps and a
+    comment claiming it had six. Rat's death reads 693, 564, 470, 349, 218, 125,
+    0 now, over seven appended frames.
     """
     alpha = last.getchannel("A")
     pattern = _dither(last.size)
     faded = []
-    for step in range(1, FADE_FRAMES + 1):
-        # 256 rather than 255 on the last step, so the threshold clears the
-        # top of the pattern and the final frame is empty rather than
-        # keeping the one pixel in sixteen that sits exactly at 255.
-        cut = round(256 * step / FADE_FRAMES)
+    for step in range(1, FADE_STEPS + 1):
+        cut = round(256 * step / (FADE_STEPS + 1))
         keeping = pattern.point(lambda value, c=cut: 255 if value >= c else 0)
         frame = last.copy()
         frame.putalpha(ImageChops.multiply(alpha, keeping))
         faded.append(frame)
-    return faded
+    empty = last.copy()
+    empty.putalpha(0)
+    return [*faded, empty]
 
 
 def _dither(size: tuple[int, int]) -> Image.Image:

@@ -163,19 +163,20 @@ class TestTheOverrideFile:
 
 
 class TestSplittingTheStrip:
-    """Both markers count the frames before them, and no frame is left over.
+    """The idle ends at `movingFrame`, the walk at `deathFrame - 1`.
 
     The game's own actor code wraps the idle to 0 once the frame reaches
-    `_MovingFrame` and jumps to `_MovingFrame` whenever a moving actor is below
-    it, so the idle is `[:movingFrame]` and the walk starts *at* it. Reading
-    `movingFrame` as the idle's last frame put a walking frame at the end of
-    every idle loop.
+    `_MovingFrame`, jumps a moving actor back to `_MovingFrame` whenever it is
+    below that *or above `_DeathFrame - 2`*, and puts a dying one on
+    `_DeathFrame`. So the frame at `deathFrame - 1` is shown in none of the
+    three, and on 170 of the 219 sheets it is a pixel copy of the frame at
+    `movingFrame` -- the strip closing its own walk loop.
     """
 
     def test_the_games_markers_divide_the_strip(self) -> None:
         frames = [Image.new("RGBA", (4, 4)) for _ in range(16)]
         parts = animate.split(frames, moving_frame=4, death_frame=12)
-        assert [len(part) for part in parts.values()] == [4, 8, 4]
+        assert [len(part) for part in parts.values()] == [4, 7, 4]
         assert set(parts) == {animate.IDLE, animate.WALKING, animate.DEATH}
 
     def test_the_moving_frame_is_the_first_of_the_walk(self) -> None:
@@ -189,16 +190,25 @@ class TestSplittingTheStrip:
     def test_the_death_frame_is_the_first_of_the_death(self) -> None:
         frames = [Image.new("RGBA", (1, 1), (index, 0, 0, 255)) for index in range(10)]
         parts = animate.split(frames, moving_frame=3, death_frame=7)
-        assert parts[animate.WALKING][-1] is frames[6]
         assert parts[animate.DEATH][0] is frames[7]
 
-    def test_no_frame_belongs_to_none_of_the_three(self) -> None:
-        # The tool this replaces sliced `[:movingFrame]` and
-        # `[movingFrame + 1:deathFrame]`, so the frame at `movingFrame` went
-        # nowhere. Two readings of one marker cannot both be right.
+    def test_the_walk_stops_one_frame_short_of_the_death(self) -> None:
+        # `getCurrentFrame() > _DeathFrame - 2` sends a walking monster back to
+        # `_MovingFrame`, so frame 6 is never shown while walking. It is also a
+        # copy of frame 3 on most sheets, and playing it put the same pose on
+        # screen twice at the seam of every walk loop.
         frames = [Image.new("RGBA", (1, 1), (index, 0, 0, 255)) for index in range(10)]
         parts = animate.split(frames, moving_frame=3, death_frame=7)
-        assert sum(len(part) for part in parts.values()) == len(frames)
+        assert parts[animate.WALKING][-1] is frames[5]
+
+    def test_the_frame_before_the_death_belongs_to_nothing(self) -> None:
+        # One frame of the strip is shown in none of the three, and it is the
+        # only one. Asserted as a count so that a boundary moving on one side
+        # without the other is a failure rather than a silent re-slice.
+        frames = [Image.new("RGBA", (1, 1), (index, 0, 0, 255)) for index in range(10)]
+        parts = animate.split(frames, moving_frame=3, death_frame=7)
+        assert sum(len(part) for part in parts.values()) == len(frames) - 1
+        assert not any(frames[6] in part for part in parts.values())
 
     def test_a_monster_that_never_stands_still_has_no_idle(self) -> None:
         # `movingFrame` is 0 for 43 of the sheets, and the game's own guard
@@ -207,7 +217,7 @@ class TestSplittingTheStrip:
         frames = [Image.new("RGBA", (4, 4)) for _ in range(12)]
         parts = animate.split(frames, moving_frame=0, death_frame=8)
         assert animate.IDLE not in parts
-        assert len(parts[animate.WALKING]) == 8
+        assert len(parts[animate.WALKING]) == 7
         assert len(parts[animate.DEATH]) == 4
 
     def test_a_marker_past_the_end_clamps_rather_than_raising(self) -> None:
@@ -236,6 +246,14 @@ class TestTheDeathDissolve:
         counts = [self._opaque(frame) for frame in animate._fade(self.solid)]
         assert counts == sorted(counts, reverse=True)
         assert len(set(counts)) == len(counts)
+
+    def test_it_is_six_dissolve_steps_and_then_a_blank(self) -> None:
+        # The tool this replaces composites six masks and appends a blank. This
+        # wrote six frames whose sixth was the blank, so it had five steps and
+        # a comment saying it had six.
+        counts = [self._opaque(frame) for frame in animate._fade(self.solid)]
+        assert len(counts) == animate.FADE_FRAMES == 7
+        assert all(count for count in counts[:-1])
 
     def test_it_ends_with_nothing(self) -> None:
         assert self._opaque(animate._fade(self.solid)[-1]) == 0
