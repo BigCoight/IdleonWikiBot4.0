@@ -1,18 +1,16 @@
-"""Breaking one long rule line so an ordinary line diff can find the change.
+"""Laying one rule out so a person can read it.
 
-Task 21's whole-rule fallback stopped the term matcher printing ``* (1 +)`` as
-a finding, and showing the rule whole is right. It is not enough on its own.
-Measured on ``ArbitraryCode.KillPerKill``, 1.19 -> 1.20: the reader was shown
-**3,580 characters** to find the **80** that changed, as two unwrapped lines of
-1,750 and 1,830 characters. The change is one factor inserted twice --
-``* (1 + RoyalG("StatueBon", 2, 0) / 100)`` -- and asked what differed, the
-character diff answered with two fragments neither of which is an expression.
+**Every rule this project shows goes through here**: the 1,070 pages
+`logic.markdown` writes, the rule browser the app serves, and the block
+`diff.whole` prints when a changed rule is shown whole. There were three
+renderers of one thing until Task 33 -- a width-based folder on the pages, this
+on the changelog, and the app printing the formula raw -- and the pages had the
+worst of it, one rule running to a single line of 3,552 characters.
 
 **A line carries one read of the game's data or the player's save.** That is
-the maintainer's own rule, one level down from where Task 21 applied it. A
-formula in this game is a product of bonuses; giving each bonus its own line
-means the ordinary line diff isolates an inserted one, and the factors are
-already delimited so nothing has to be re-parsed.
+the maintainer's own rule. A formula in this game is a product of bonuses;
+giving each bonus its own line means a reader sees the bonuses, and it means an
+ordinary line diff can isolate an inserted one.
 
 What rides along and what gets its own line, from the maintainer's three
 worked cases:
@@ -26,13 +24,28 @@ worked cases:
 Length has nothing to do with it. The first two hold one read each -- a bare
 ``2`` and a bare ``500`` are arithmetic, not a second bonus -- and the third
 holds two. The assignment target is not counted, or the first case would split
-on the same name appearing on both sides of its own ``=``.
+on the same name appearing on both sides of its own ``=``. A width is available
+as a *backstop* (:func:`_fold`), for the line that holds one read and runs to
+three thousand characters anyway.
 
-**This is display only.** ``_rules.json`` is what the logic diff compares and
-it is archived; reformatting it would make every capture taken before differ
-from every one after, on every rule it touched. Decision 52 describes that
-boundary, it cost 260 rules once, and a capture whose bundle Steam has
-overwritten cannot be re-derived to undo it.
+**Nothing here changes what a rule says.** Verified over 1.20b rather than
+argued: of the 1,070 rules, **653 are a single expression, and all 653 parse to
+the same expression after layout** -- compared as values, with sums flattened
+carrying the signs their addends actually have, so a bracket that mattered
+would show up. The other 417 are procedures, and for those every token the
+build wrote survives in order, only a bracket may go, and that is asserted over
+the whole corpus.
+
+The one thing that does go is the compiler's associativity: ``A + B + C`` is
+written ``A + (B + (C))``, and twenty-one of those closing brackets stacked on
+one line is the machine's grouping shown instead of the game's sum. See
+:func:`_chain`, which keeps the bracket a divisor divides.
+
+**``_rules.json`` is never touched.** It is what the logic diff compares and it
+is archived; reformatting it would make every capture taken before differ from
+every one after. Decision 52 describes that boundary, it cost 260 rules once,
+and a capture whose bundle Steam has overwritten cannot be re-derived to undo
+it.
 """
 
 from __future__ import annotations
@@ -40,7 +53,7 @@ from __future__ import annotations
 import re
 from collections.abc import Iterator
 
-from idleonwikibot.diff.tokens import balanced
+from idleonwikibot.logic.tokens import balanced
 
 #: The operators a product is broken at. Only the multiplicative ones: a sum
 #: of bonuses is written by the compiler as a right-nested chain that never
@@ -53,7 +66,7 @@ OPERATORS = (" * ", " / ")
 #: ones join here, because inside the brackets the right-nested chain does
 #: return to its own depth: ``(1 + (A + (B + C)))`` breaks into ``1``,
 #: ``+ (A + ...)`` and so on, one bonus at a time.
-DEEP_OPERATORS = (" * ", " / ", " + ", " - ")
+DEEP_OPERATORS = (" * ", " / ", " + ", " - ", ", ")
 
 #: Where a chain of conditional clauses is broken. `return if A then X else if
 #: B then Y else Z` is a list of branches written on one line, and one branch is
@@ -94,8 +107,21 @@ READ = re.compile(r"\b(?:save|cache|CustomLists|CustomMaps)\.")
 #: introduces gets its own line rather than being folded silently into another.
 CALL = re.compile(r"\b([A-Za-z_]\w*)\s*\(")
 
+#: Where a block header may be broken. The joins the condition itself has, and
+#: nothing else: a condition is one thing a reader reads as one thing.
+CONDITIONS = (" and ", " or ")
+
+#: A line that opens a block. Its `:` belongs on the line that opens it, so it
+#: is kept off both the read pass and the width backstop.
+_HEADER = re.compile(r"^\s*(if|elif|else|for|while)\b.*:\s*$")
+
 #: What a continuation line is indented by, beyond its statement's own indent.
 CONTINUATION = "    "
+
+#: The narrowest the width backstop is ever asked to fold to. A line nested six
+#: groups deep has little room left, and folding it to nothing would put one
+#: token on each line.
+_NARROWEST = 20
 
 
 def reads_the_game(text: str) -> bool:
@@ -109,7 +135,7 @@ def reads_the_game(text: str) -> bool:
     return any(name not in MATHS and name not in LANGUAGE for name in CALL.findall(text))
 
 
-def wrap(text: str, deep: bool = False) -> str:
+def wrap(text: str, deep: bool = False, width: int = 0) -> str:
     """One rule, broken so that each line carries one read of the game.
 
     A line that holds fewer than two reads comes back exactly as it was, so the
@@ -123,11 +149,89 @@ def wrap(text: str, deep: bool = False) -> str:
     `DamageDealed.Max` and `Spelunk.SpelunkingEfficiency` their term readings,
     because the two builds' lines then split differently -- decision 163's
     warning, in the place where it really applies.
+
+    ``width`` folds anything still wider than that afterwards -- see
+    :func:`_fold`. It is the backstop and not the rule: a line holding one read
+    means something whatever its length, and a line holding one read and 3,552
+    characters is still unreadable. Zero leaves the read pass to decide alone,
+    which is what the changelog wants, because a line broken at a width the two
+    builds happen to hit differently is a line the diff reports as changed.
     """
     found: list[str] = []
     for line in text.splitlines():
-        found.extend(_wrapped(line, deep))
+        head, note = _without_note(line)
+        broken = (
+            _header(head, width)
+            if _opens_a_block(head)
+            else [
+                out
+                for one in _wrapped(head, deep)
+                for out in (_within(one, width) if width else [one])
+            ]
+        )
+        broken[0] += note
+        found.extend(broken)
     return "\n".join(found)
+
+
+def _without_note(line: str) -> tuple[str, str]:
+    """A line and its span note, kept apart so the note is never broken.
+
+    Task 29 writes ``# walks save.ChestOrder[9..17]`` after a loop header. Wrap
+    it like anything else and a reader gets ``# walks save.ChestOrder[0..floor(``
+    with ``- 1]`` on the line below -- a comment cut in half, which is worse than
+    a long one. ``#`` occurs nowhere in the 1,070 rendered rules, so finding one
+    is unambiguous.
+    """
+    at = line.find("  # ")
+    return (line[:at], line[at:]) if at >= 0 else (line, "")
+
+
+def _opens_a_block(line: str) -> bool:
+    """Whether the line is an `if`/`for`/`while` header rather than a value."""
+    return bool(_HEADER.match(line))
+
+
+def _header(line: str, width: int) -> list[str]:
+    """A block header, broken only where a condition really joins.
+
+    **Never by the read rule and never by the width.** A condition is one thing
+    a reader reads as one thing, and breaking it mid-call put the ``:`` three
+    lines below the ``if`` -- 60 rules on 1.20b. It breaks at ``and`` and ``or``,
+    which are the joins the condition itself has, or not at all: 76 headers are
+    over 120 characters and a header with no ``and`` in it stays long rather
+    than being cut somewhere that means nothing.
+    """
+    if width and len(line) <= width:
+        return [line]
+    indent = " " * (len(line) - len(line.lstrip())) + CONTINUATION
+    pieces = _factors(line, CONDITIONS)
+    if len(pieces) < 2:
+        # The compiler brackets a whole condition -- `if (A and B and C):` --
+        # so at the top level there is nothing to break at and the joins are
+        # one level in. The `:` and the closing bracket stay with the last.
+        inner = _group(line)
+        if inner is None:
+            return [line]
+        pieces = _factors(line, CONDITIONS, *inner)
+        if len(pieces) < 2:
+            return [line]
+        return [line[: pieces[0][1]]] + [
+            indent + line[at:end] for at, end in pieces[1:-1]
+        ] + [indent + line[pieces[-1][0] : pieces[-1][1]] + line[inner[1] :]]
+    return [line[pieces[0][0] : pieces[0][1]]] + [
+        indent + line[at:end] for at, end in pieces[1:]
+    ]
+
+
+def _within(line: str, width: int) -> list[str]:
+    """One line folded to a width, keeping the indent the read pass gave it."""
+    if len(line) <= width:
+        return [line]
+    indent = " " * (len(line) - len(line.lstrip()))
+    return [
+        indent + one for one in _fold(line.strip(), max(_NARROWEST, width - len(indent)))
+    ]
 
 
 def _wrapped(line: str, deep: bool = False) -> list[str]:
@@ -136,7 +240,7 @@ def _wrapped(line: str, deep: bool = False) -> list[str]:
     An unbalanced line is left alone. The renderer breaks a long statement
     across lines -- ``for (r = a.engine`` and then ``b = 0; b < d):`` -- and
     half a statement has no depth to measure, so the bracket test
-    :mod:`diff.tokens` already applies to fragments is applied here too.
+    :mod:`logic.tokens` already applies to fragments is applied here too.
     """
     if not balanced(line):
         return [line]
@@ -205,18 +309,46 @@ def _deepened(line: str, indent: str, depth: int = 0) -> list[str]:
     start, stop = inner
     addends = _chain(line[start:stop])
     if addends is not None and len(addends) > 2:
-        # The sum's own bracket stays on the line that opens it and the line
-        # that closes it; only the nesting inside has gone.
-        # Indented from *this* line rather than from the statement, so a sum
-        # nested inside a product steps in from the line that opens it.
-        here = " " * (len(line) - len(line.lstrip()))
-        return [
-            line[:start],
-            *(here + CONTINUATION + one for one in addends),
-            here + line[stop:],
-        ]
+        return _around(line, start, stop, addends, depth)
     pieces = _factors(line, DEEP_OPERATORS, start, stop)
-    return _emitted(line, pieces, stop, indent, depth) or [line]
+    if len(pieces) < 2:
+        return [line]
+    return _around(line, start, stop, [line[at:end] for at, end in pieces], depth)
+
+
+def _around(
+    line: str, start: int, stop: int, parts: list[str], depth: int
+) -> list[str]:
+    """The bracket on the line that opens it, the parts inside, then the closer.
+
+    The alternative -- what this did first -- keeps the opener on the same line
+    as the first part and glues the closer to the last, so `max(` opens and
+    three lines later something ends in `)))` with no way to see which bracket
+    closed where. **55 lines across the archive's 48 pairs are that shape.**
+    A bracket that opens on its own line and closes on its own line is the one
+    arrangement where a reader can see the nesting without counting.
+
+    Indented from *this* line rather than from the statement, so a group nested
+    inside a product steps in from the line that opened it.
+    """
+    here = " " * (len(line) - len(line.lstrip()))
+    inside = here + CONTINUATION
+    found = [line[:start]]
+    for one in parts:
+        if not one:
+            continue
+        if reads_the_game(one) or len(found) == 1:
+            found.append(inside + one)
+        else:
+            # A part that is only arithmetic joins the read above it, which is
+            # what keeps `/ 100` under the bonus it is a percentage of.
+            found[-1] = f"{found[-1]} {one}"
+    found.append(here + line[stop:])
+    if len(found) < 3 or any(one == line for one in found):
+        return [line]
+    return [found[0], *(
+        out for one in found[1:-1] for out in _deepened(one, inside, depth + 1)
+    ), found[-1]]
 
 
 def _chain(text: str) -> list[str] | None:
@@ -348,7 +480,10 @@ def _factors(
             continue
         for operator in operators:
             if line.startswith(operator, index):
-                cuts.append(index)
+                # The cut lands on the operator's own space, which is the one
+                # character rejoining drops. Every operator here but `", "`
+                # opens with it.
+                cuts.append(index + operator.index(" "))
                 skip = index + len(operator)
                 break
     spans, at = [], start
@@ -364,7 +499,7 @@ def _scan(line: str) -> Iterator[tuple[int, str, int]]:
 
     Depth is reported *outside* the bracket for both an opener and its closer,
     so a factor's own brackets never look like nesting to the caller. Only
-    ``(`` and ``[`` count, matching :func:`diff.tokens.balanced`: an annotated
+    ``(`` and ``[`` count, matching :func:`logic.tokens.balanced`: an annotated
     call carries the game's own text -- ``ArcadeBonus(63 = +{% Research)`` --
     and a brace in it does not close.
     """
@@ -386,3 +521,82 @@ def _scan(line: str) -> Iterator[tuple[int, str, int]]:
             yield index, char, depth
         else:
             yield index, char, depth
+
+
+#: The operators the width backstop may break at, as bare tokens. Distinct
+#: from :data:`OPERATORS`, which are the spaced forms the read pass cuts on.
+BREAKS = frozenset({"+", "-", "*", "/"})
+
+
+def _fold(formula: str, width: int) -> list[str]:
+    """Break a line at its outermost operators, indenting continuations.
+
+    **The backstop, not the rule.** :func:`wrap` breaks where a line holds two
+    reads of the game, which is what makes a line mean something; this breaks
+    where the width runs out, which is what stops a line holding only one read
+    from running to 3,552 characters. Measured over 1.20b's 1,070 rules,
+    longest line per rule: this alone gives a worst of 3,552 and a median of
+    76, the read pass alone 1,454 and 73, and the read pass with this behind
+    it **1,040 and 65** -- 167 rules over 120 characters rather than 329.
+
+    Most formulas are one long product of `(1 + bonus / 100)` terms wrapped in a
+    single pair of parentheses, so breaking only at depth zero would never fire.
+    The whole expression is unwrapped first, then broken at the shallowest depth
+    that actually yields lines.
+    """
+    if "\n" in formula:
+        return formula.split("\n")
+    if len(formula) <= width:
+        return [formula]
+
+    prefix, suffix = "", ""
+    if formula.startswith("(") and _closes_at_end(formula):
+        prefix, formula, suffix = "(", formula[1:-1].strip(), ")"
+
+    # Try successively deeper nesting levels and keep the first result whose
+    # lines actually fit; otherwise the tightest one. Breaking only at depth zero
+    # usually fires once and leaves a 300-character line behind.
+    best: list[str] | None = None
+    for limit in (0, 1, 2, 3):
+        lines = _break_at(formula, width, limit)
+        if best is None or max(map(len, lines)) < max(map(len, best)):
+            best = lines
+        if max(map(len, lines)) <= width:
+            break
+
+    lines = best or [formula]
+    if prefix:
+        lines = list(lines)
+        lines[0] = prefix + lines[0]
+        lines[-1] = lines[-1] + suffix
+    return lines
+
+
+def _closes_at_end(text: str) -> bool:
+    depth = 0
+    for index, char in enumerate(text):
+        depth += (char == "(") - (char == ")")
+        if depth == 0:
+            return index == len(text) - 1
+    return False
+
+
+def _break_at(formula: str, width: int, limit: int) -> list[str]:
+    out: list[str] = []
+    line, depth = "", 0
+    for token in formula.split(" "):
+        opening = token.count("(")
+        closing = token.count(")")
+        if (
+            line
+            and depth <= limit
+            and token in BREAKS
+            and len(line.strip()) > width // 3
+        ):
+            out.append(line)
+            line = "  " + token
+        else:
+            line = f"{line} {token}" if line else token
+        depth += opening - closing
+    out.append(line)
+    return out

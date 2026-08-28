@@ -1,6 +1,6 @@
 """Canonicalise a rule's notation, so a reformat cannot masquerade as a change.
 
-Own module for the same reason :mod:`diff.tokens` is: self-contained, fiddly,
+Own module for the same reason :mod:`logic.tokens` is: self-contained, fiddly,
 and it is what keeps :mod:`diff.logic` under the package's 250-line limit.
 
 The rewriter flips `9 > i` to `i < 9`, writes `and` for `&&`, turns
@@ -22,13 +22,17 @@ from __future__ import annotations
 
 import re
 
-from idleonwikibot.diff.tokens import _render, _tokens
+from idleonwikibot.logic.tokens import _render, _tokens
 
 #: A name the compiler invented. These are reshuffled on every build -- the same
 #: temporary is `A` in one and `R` in the next -- so comparing them reports half
 #: the rules as changed and hides the few that are. Masked for the comparison
 #: only; the bodies shown in the diff keep whatever the build called them.
-MINIFIED = re.compile(r"\b[A-Za-z_]{1,2}\d*\b")
+#: `index`, `index2` … are masked with them. Task 33 renames a compiler letter
+#: used as a loop counter, and every archived capture holds the letter; masking
+#: both to one thing is what stops `for _ in` against `for index in` reading as
+#: a change the game made. Decision 40, again.
+MINIFIED = re.compile(r"\b(?:[A-Za-z_]{1,2}\d*|index\d*)\b")
 
 #: The words the rewritten output uses, which the shape above would otherwise
 #: take for temporaries -- `if`, `in`, `or`, `is` are all two letters.
@@ -97,8 +101,24 @@ def unbracketed(body: str) -> str:
     counted, 13 without. Not *all* noise though: `(a + b) * c` and `a + b * c`
     differ only in brackets and are different sums, so a rule that differs only
     this way gets its own bucket rather than being called unchanged.
+
+    The bracket is dropped as a **token** and the line re-rendered, rather than
+    deleted from the text. Deleting it welded the tokens on each side together:
+    `elif (t == 1):` reduced to `elif~ == 1:` while the unbracketed spelling of
+    the same branch gave `elif ~ == 1:`, so two rules differing by exactly one
+    bracket were reported as a real change -- decision 40's failure, in the
+    function written to prevent it. It also let `floor(x)` reduce to `floorx`,
+    which a different rule could spell for real. Substituting a space instead
+    fails the other way, splitting `x):` into `x :` where the bracketless side
+    has `x:`. Only re-rendering gives both sides the one spelling.
     """
-    return normalise(body).replace("(", "").replace(")", "")
+    return "\n".join(_unbracketed_line(line) for line in normalise(body).split("\n"))
+
+
+def _unbracketed_line(line: str) -> str:
+    indent = len(line) - len(line.lstrip(" "))
+    kept = [token for token in _tokens(line.strip()) if token not in ("(", ")")]
+    return " " * indent + _render(kept)
 
 
 _CTOKEN = re.compile(
@@ -140,6 +160,7 @@ def _canonical_line(line: str) -> str:
     tokens = _CTOKEN.findall(line.strip())
     tokens = ["and" if t == "&&" else "or" if t == "||" else t for t in tokens]
     tokens = _fuse_signs(tokens)
+    tokens = _engine_noise(tokens)
     tokens = _flip_comparisons(tokens)
     tokens = _membership(tokens)
     return " " * indent + _join(tokens)
@@ -164,6 +185,91 @@ def _fuse_signs(tokens: list[str]) -> list[str]:
             out.append(token)
             index += 1
     return out
+
+
+def _engine_noise(tokens: list[str]) -> list[str]:
+    """Drop the Haxe cast and fold a behaviour fetch, as the rewriter now does.
+
+    **The archive is why this is here.** Task 33 taught the rewriter that
+    `js.Boot.__cast(x, Pa)` is `x` and that
+    `x.behaviors.getBehavior("ActorEvents_713")` is `x.ActorEvents_713`. Every
+    one of the archive's 49 captures holds the *old* spelling, so without this a
+    comparison across the change reports **136 rules changed and nothing the
+    game did** -- decision 40's failure exactly, which is why decision 40 says
+    the diff normalises both sides rather than the reformat being staged behind
+    a capture.
+
+    Applied to text, so it reaches an archived capture that no parse tree
+    survives for.
+    """
+    out: list[str] = []
+    index = 0
+    while index < len(tokens):
+        if tokens[index] == "__cast" and tokens[index + 1 : index + 2] == ["("]:
+            inner, stop = _first_argument(tokens, index + 1)
+            if inner is not None:
+                # The cast wrapper goes and its value stays, `n .` included:
+                # `n . __cast ( x , Pa )` leaves just `x`.
+                while out and out[-1] in (".", "n"):
+                    out.pop()
+                out.extend(_engine_noise(inner))
+                index = stop
+                continue
+        if (
+            tokens[index : index + 2] == [".", "getBehavior"]
+            and tokens[index + 2 : index + 3] == ["("]
+        ):
+            inner, stop = _first_argument(tokens, index + 2)
+            if inner is not None and len(inner) == 1 and inner[0].startswith('"'):
+                if out[-2:] == [".", "behaviors"]:
+                    del out[-2:]
+                out.extend([".", inner[0].strip('"')])
+                index = stop
+                continue
+        out.append(tokens[index])
+        index += 1
+    return out
+
+
+def _first_argument(
+    tokens: list[str], opener: int
+) -> tuple[list[str] | None, int]:
+    """The tokens of the first argument of the call opening at ``opener``.
+
+    Returns them and the index just past the closing bracket, or ``(None, 0)``
+    if the brackets do not close -- an archived rule can be a fragment.
+    """
+    depth = 0
+    first: list[str] = []
+    index = opener
+    while index < len(tokens):
+        token = tokens[index]
+        if token in "([":
+            depth += 1
+            if depth == 1:
+                index += 1
+                continue
+        elif token in ")]":
+            depth -= 1
+            if depth == 0:
+                return first, index + 1
+        elif token == "," and depth == 1:
+            # Everything after the first argument is the cast's type or the
+            # behaviour's spare arguments, and neither is shown.
+            depth_after = depth
+            while index < len(tokens):
+                if tokens[index] in "([":
+                    depth_after += 1
+                elif tokens[index] in ")]":
+                    depth_after -= 1
+                    if depth_after == 0:
+                        return first, index + 1
+                index += 1
+            return None, 0
+        if depth >= 1:
+            first.append(token)
+        index += 1
+    return None, 0
 
 
 def _flip_comparisons(tokens: list[str]) -> list[str]:

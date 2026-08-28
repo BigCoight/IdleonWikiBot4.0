@@ -28,21 +28,33 @@ if randomFloatBetween(0, 1) < RunCodeOfTypeXforThingY("ChanceToHarvest", "Mining
         _.gameAttributes.DummyNumber2 = save.DummyNumber2 + 1
     for s in range(floor(save.DummyNumber2)):
         _ = Engine.engine
-        o = o[n.__cast(t.behaviors.getBehavior("ActorEvents_1"), C)._MonsterType].ExpGiven * ExpMulti(1)
+        o = o[n.__cast(t.behaviors.getBehavior("ActorEvents_1"), C)._MonsterType].ExpGiven
+          * ExpMulti(1)
         _.gameAttributes.dummyDamageDealt = o
         _ = Engine.engine
         _.gameAttributes.DummyNumber4 = save.MonsterDefinitionsGET[n.__cast(t.behaviors.getBehavior("ActorEvents_1"), C)._MonsterType].ExpType
-        giveEXP(save.DummyNumber4, save.dummyDamageDealt)
+        giveEXP(
+            save.DummyNumber4,
+            save.dummyDamageDealt
+        )
         Engine.engine.gameAttributes.dummyActor = []
         save.dummyActor.push(s)
-        save.dummyActor.push(save.DummyNumber2 - 1)
+        save.dummyActor.push(
+            save.DummyNumber2 - 1
+        )
         save.dummyActor.push(n.__cast(t.behaviors.getBehavior("ActorEvents_1"), C)._MonsterNODE)
         save.dummyActor.push(0)
         s = Engine.engine
         s.gameAttributes.dummyDisplayPopup = str(t.getAnimation())
         s = Engine.engine
         s.gameAttributes.DummyNumber = round(SkillStats("MiningOreValue"))
-        createRecycledActor(getActorType(44), t.getX() + n.__cast(t.behaviors.getBehavior("ActorEvents_1"), C)._Monster0ffsetX - 18, save.NodeY[floor(n.__cast(t.behaviors.getBehavior("ActorEvents_1"), C)._MonsterNODE)] - 36, 0)
+        createRecycledActor(
+            getActorType(44),
+            t.getX() + n.__cast(t.behaviors.getBehavior("ActorEvents_1"), C)._Monster0ffsetX
+              - 18,
+            save.NodeY[floor(n.__cast(t.behaviors.getBehavior("ActorEvents_1"), C)._MonsterNODE)]
+              - 36, 0
+        )
 if "BigPick" == r:
     cache.DNSM.ExtraMinEff = 1
 ```

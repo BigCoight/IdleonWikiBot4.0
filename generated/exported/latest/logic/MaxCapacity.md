@@ -23,9 +23,12 @@
 ### AllCapBASE
 
 ```
-Summoning("VaultUpgBonus", 11, 0)
-  + 1000 * (save.BundlesReceived.bon_w
-  + (save.BundlesReceived.bon_x + save.BundlesReceived.bon_y))
+Summoning("VaultUpgBonus", 11, 0) + 1000
+    * (
+        save.BundlesReceived.bon_w
+        + save.BundlesReceived.bon_x
+        + save.BundlesReceived.bon_y
+    )
 ```
 
 **Uses:** `Summoning`  
@@ -34,14 +37,24 @@ Summoning("VaultUpgBonus", 11, 0)
 ### AllCapBonuses
 
 ```
-(1 + (GuildBonuses(2 = Rucksack)
-  + Talent(1, 634 = TELEKINETIC STORAGE))
-  / 100) * (1 + Companions(18 = Gigafrog)
-  / 100) * (1 + Shrine(3 = Pantheon Shrine)
-  / 100) * max(1 - prayersReal(4, 1)
-  / 100, 0.4) * (1 + (prayersReal(12, 0)
-  + (GetBribeBonus("23" = Bottomless Bags) + 30 * CompLV2(2)))
-  / 100)
+(
+    1
+    + (
+        GuildBonuses(2 = Rucksack)
+        + Talent(1, 634 = TELEKINETIC STORAGE)
+    ) / 100
+)
+    * (1 + Companions(18 = Gigafrog) / 100)
+    * (1 + Shrine(3 = Pantheon Shrine) / 100)
+    * max(1 - prayersReal(4, 1) / 100, 0.4)
+    * (
+        1
+        + (
+            prayersReal(12, 0)
+            + GetBribeBonus("23" = Bottomless Bags)
+            + 30 * CompLV2(2)
+        ) / 100
+    )
 ```
 
 **Uses:** `CompLV2`, `Companions`, `GetBribeBonus`, `GuildBonuses`, `Shrine`, `Talent`, `prayersReal`  

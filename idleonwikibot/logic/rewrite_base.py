@@ -39,7 +39,13 @@ MATH_FUNCTIONS = frozenset(
 )
 
 #: Engine accessors whose only argument is the name of the thing being read.
-STATE_ACCESSORS = frozenset({"getGameAttribute", "getReserved", "getValueForScene"})
+#: `getValueForScene` is **not** here, and that is the point: it takes two
+#: arguments -- the attribute and a key within it -- where these take one.
+#: Read as one of them it dropped the key and prefixed the attribute twice,
+#: so `getValueForScene(save.SceneEvents_n, "_DefaultExpType")` printed as
+#: `save.save.SceneEvents_n`: a name that does not exist, and the only
+#: string the whole corpus lost. One rule, `ArbitraryCode.LevelReqPortals`.
+STATE_ACCESSORS = frozenset({"getGameAttribute", "getReserved"})
 
 #: Game attributes that hold data the game *ships* rather than the player's own
 #: progress. Everything else read through `getGameAttribute` is save state.
@@ -145,6 +151,17 @@ class NodeRenderer:
 
     def _field(self, node: Node, name: str) -> Node | None:
         return node.child_by_field_name(name)
+
+    def _target(self, node: Node) -> str:
+        """Render a node standing where a *place* is written, not a value.
+
+        Declared here rather than only on the expression mixin because both
+        halves of the renderer need it: an assignment used as a receiver is
+        rewritten in statement position and has to name the place it binds.
+        The expression mixin overrides it with the substitution rules; this is
+        the plain rendering it falls back to.
+        """
+        return self._node(node)
 
     def _engine_class(self, node: Node | None) -> str | None:
         """The fully qualified engine class this receiver is, or None."""

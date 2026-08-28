@@ -40,6 +40,12 @@ from idleonwikibot.logic.rewrite_idioms import Idioms
 UTILS = "Utils"
 
 
+#: How many equality tests an `||` chain needs before it is folded into a
+#: membership test. Two reads perfectly well as `a == 1 or a == 2`; the corpus
+#: reaches 30, which does not.
+_MEMBERS = 4
+
+
 class Expressions(Idioms):
     """How each kind of expression node is printed."""
 
@@ -109,6 +115,46 @@ class Expressions(Idioms):
         name = self._node(constructor) if constructor is not None else "?"
         return f"new {name}({args})"
 
+    def _membership(self, node: Node) -> str | None:
+        """An `||` chain of equality tests on one name, as `x in (a, b, c)`.
+
+        Only when **every** arm tests the same subject against a literal. One
+        arm asking something else makes the chain a different question, and
+        folding the rest of it would hide that arm inside a list where a reader
+        would never look for it. Nine rules qualify; the longest asks 30 times.
+
+        The subject is compared as rendered text rather than by node, because
+        `save.X[0]` written twice is two nodes and one subject.
+        """
+        arms = _or_arms(node)
+        if len(arms) < _MEMBERS:
+            return None
+        subject: str | None = None
+        values: list[str] = []
+        for arm in arms:
+            left = self._field(arm, "left")
+            right = self._field(arm, "right")
+            operator = self._field(arm, "operator")
+            if left is None or right is None or operator is None:
+                return None
+            if self.text(operator) != "==":
+                return None
+            # Either side may hold the literal; the de-yoda below has not run.
+            if _is_num_literal(right) and not _is_num_literal(left):
+                name, value = self._node(left), self._node(right)
+            elif _is_num_literal(left) and not _is_num_literal(right):
+                name, value = self._node(right), self._node(left)
+            else:
+                return None
+            if subject is None:
+                subject = name
+            elif name != subject:
+                return None
+            values.append(value)
+        if subject is None:
+            return None
+        return f"{subject} in ({', '.join(values)})"
+
     def _n_binary_expression(self, node: Node) -> str:
         left = self._field(node, "left")
         right = self._field(node, "right")
@@ -141,6 +187,16 @@ class Expressions(Idioms):
             index_test = self._index_test(left, right, operator)
             if index_test is not None:
                 return index_test
+
+        # `t == 32 || t == 1 || t == 6 || ...` asks one question, and asks it
+        # once per value. `Summoning.VaultUpgBonus` spells it 30 times in a row
+        # -- including `t == 999` twice, which is the game's own duplicate and
+        # is kept, because dropping it would be editing the game rather than
+        # reading it. The order is the game's too.
+        if operator == "||":
+            members = self._membership(node)
+            if members is not None:
+                return members
 
         # De-yoda: a literal on the left of a comparison reads backwards -- `9 > i`
         # is the game asking `i < 9`. The operator flips with the operands so the
@@ -251,6 +307,25 @@ class Expressions(Idioms):
         if name in TRANSPARENT_CALLS and len(args) == 1:
             return args[0]
 
+        # `js.Boot.__cast(x, Pa)` is `x`. The cast is the Haxe compiler proving
+        # a type to itself; the second argument is a minified class name that is
+        # reshuffled every build, which is why `diff.canonical` has always had to
+        # mask it. 414 sites on 1.20b, and none of them says anything about the
+        # game -- it is 38 characters of every read of an actor's behaviour.
+        if name == "__cast" and len(args) == 2:
+            return args[0]
+
+        # `x.behaviors.getBehavior("ActorEvents_713")` is one thing, so it reads
+        # as one: `x.ActorEvents_713`. Measured on 1.20b, **18 behaviours and 18
+        # `PixelHelperActor` slots pair one to one** -- no behaviour is fetched
+        # off two actors and no actor holds two -- so nothing is lost by putting
+        # the name where the field it owns can be seen next to it.
+        if name == "getBehavior" and len(args) == 1 and callee.type == "member_expression":
+            owner = self._field(callee, "object")
+            behaviour = args[0].strip('"')
+            if owner is not None and behaviour.isidentifier():
+                return f"{self._behaviour_owner(owner)}.{behaviour}"
+
         # Reading a named piece of game state reads better as the name itself.
         if name in STATE_ACCESSORS and args:
             attribute = args[0].strip('"')
@@ -311,6 +386,15 @@ class Expressions(Idioms):
             return None
         return f"{args[1]} not in {args[0]}"
 
+    def _behaviour_owner(self, owner: Node) -> str:
+        """The actor a behaviour is fetched off, without its `.behaviors`.
+
+        `save.PixelHelperActor[26].behaviors` is the actor's behaviour bag, and
+        naming the bag as well as the behaviour says the same thing twice.
+        """
+        shown = self._node(owner)
+        return shown.removesuffix(".behaviors")
+
     def _engine_call(self, owner: str, name: str, args: list[str]) -> str:
         """A call on a class the bundle names, printed as what it is.
 
@@ -340,3 +424,29 @@ class Expressions(Idioms):
         if callee.type == "identifier":
             return self.text(callee)
         return ""
+
+
+def _or_arms(node: Node) -> list[Node]:
+    """Every operand of one `||` chain, left to right.
+
+    The chain nests to the left -- `((a || b) || c)` -- so this walks down the
+    left spine. An arm that is itself a bracketed `||` is *not* flattened: the
+    game wrote the bracket, and a chain it groups may not be the same question.
+    """
+    arms: list[Node] = []
+    current: Node | None = node
+    while (
+        current is not None
+        and current.type == "binary_expression"
+        and current.child_by_field_name("operator") is not None
+        and current.child_by_field_name("operator").text == b"||"  # type: ignore[union-attr]
+    ):
+        right = current.child_by_field_name("right")
+        if right is None:
+            return []
+        arms.append(right)
+        current = current.child_by_field_name("left")
+    if current is None:
+        return []
+    arms.append(current)
+    return list(reversed(arms))

@@ -33,9 +33,11 @@ round(min(2000000000, MaxCapacity("bCraft") * (2 + 0.1 * save.AnvilPAstats[5])))
 ### Costs1
 
 ```
-round((pow(save.AnvilPAstats[1], 3) + 50)
-  * (1 + save.AnvilPAstats[1] / 100)
-  * max(0.1, 1 - cache.DNSM.AlchBubbles.AnvilProdCost / 100))
+round(
+    (pow(save.AnvilPAstats[1], 3) + 50)
+    * (1 + save.AnvilPAstats[1] / 100)
+    * max(0.1, 1 - cache.DNSM.AlchBubbles.AnvilProdCost / 100)
+)
 ```
 
 **Reads:** `AnvilPAstats`, `DNSM`  
@@ -43,8 +45,13 @@ round((pow(save.AnvilPAstats[1], 3) + 50)
 ### Costs2
 
 ```
-round((pow(save.AnvilPAstats[2] + 1, 1.5) + save.AnvilPAstats[2])
-  * max(0.1, 1 - cache.DNSM.AlchBubbles.AnvilProdCost / 100))
+round(
+    (
+        pow(save.AnvilPAstats[2] + 1, 1.5)
+        + save.AnvilPAstats[2]
+    )
+    * max(0.1, 1 - cache.DNSM.AlchBubbles.AnvilProdCost / 100)
+)
 ```
 
 **Reads:** `AnvilPAstats`, `DNSM`  
@@ -58,8 +65,14 @@ round((pow(save.AnvilPAstats[2] + 1, 1.5) + save.AnvilPAstats[2])
 ### ProdExpBonus
 
 ```
-cache.DNSM.AnvilPAxpDN = (1 + 3 * save.AnvilPAstats[3] / 100) * SkillStats("SmithingEXPmulti")
-return if cache.DNSM.AnvilPAxpDN < 20 then cache.DNSM.AnvilPAxpDN else min(20 + (cache.DNSM.AnvilPAxpDN - 20) / (cache.DNSM.AnvilPAxpDN - 20 + 70) * 50, 75)
+cache.DNSM.AnvilPAxpDN = (1 + 3 * save.AnvilPAstats[3] / 100)
+    * SkillStats("SmithingEXPmulti")
+return if cache.DNSM.AnvilPAxpDN < 20 then cache.DNSM.AnvilPAxpDN
+    else min(
+        20
+        + (cache.DNSM.AnvilPAxpDN - 20)
+        / (cache.DNSM.AnvilPAxpDN - 20 + 70) * 50, 75
+    )
 ```
 
 **Uses:** `SkillStats`  
@@ -68,12 +81,23 @@ return if cache.DNSM.AnvilPAxpDN < 20 then cache.DNSM.AnvilPAxpDN else min(20 + 
 ### ProdSpdBonus
 
 ```
-(1 + (StampBonus("AnvilPAspd")
-  + 2 * save.AnvilPAstats[4]) / 100)
-  * (1 + (cache.DNSM.BoxRewards.ProdSpd
-  + (ArbitraryCode("StatueBonusGiven11") + Summoning("VaultUpgBonus", 24, 0)))
-  / 100) * (1 + cache.DNSM.AlchBubbles.AnvilACTIVE
-  / 100) * AnvilProduceStats("ProdSpdBonusFromAGI")
+(
+    1
+    + (
+        StampBonus("AnvilPAspd") + 2
+        * save.AnvilPAstats[4]
+    ) / 100
+)
+    * (
+        1
+        + (
+            cache.DNSM.BoxRewards.ProdSpd
+            + ArbitraryCode("StatueBonusGiven11")
+            + Summoning("VaultUpgBonus", 24, 0)
+        ) / 100
+    )
+    * (1 + cache.DNSM.AlchBubbles.AnvilACTIVE / 100)
+    * AnvilProduceStats("ProdSpdBonusFromAGI")
 ```
 
 **Uses:** `AnvilProduceStats`, `ArbitraryCode`, `StampBonus`, `Summoning`  
@@ -87,7 +111,8 @@ return if cache.DNSM.AnvilPAxpDN < 20 then cache.DNSM.AnvilPAxpDN else min(20 + 
 if (TotalStats("AGI") < 1000):
     t = (pow(TotalStats("AGI") + 1, 0.37) - 1) / 40
 else:
-    t = (TotalStats("AGI") - 1000) / (TotalStats("AGI") + 2500) * 0.5 + 0.297
+    t = (TotalStats("AGI") - 1000)
+        / (TotalStats("AGI") + 2500) * 0.5 + 0.297
 e.ProdAGIspd = t
 cache.DNSM.ProdAGIspd = 2 * cache.DNSM.ProdAGIspd
 return 1 + cache.DNSM.ProdAGIspd
@@ -99,7 +124,8 @@ return 1 + cache.DNSM.ProdAGIspd
 ### ProductionSpeed
 
 ```
-AnvilProduceStats("ProdSpdBonus") * (1 + SkillStats("TownProdSpeedPCT") / 100)
+AnvilProduceStats("ProdSpdBonus")
+    * (1 + SkillStats("TownProdSpeedPCT") / 100)
 ```
 
 **Uses:** `AnvilProduceStats`, `SkillStats`  
@@ -114,19 +140,27 @@ for i in range(len(save.AnvilPA)):
     cache.DNSM.AnvilPAqd2 = -1
     cache.DNSM.AnvilPAqd3 = i
     if save.AnvilPA[i][0] > 0:
-        for r in range(floor(save.ChestSlotsOwned)): # walks save.ChestOrder[0..floor(save.ChestSlotsOwned) - 1]
+        for r in range(floor(save.ChestSlotsOwned)): # walks save.ChestOrder[0..floor(save.ChestSlotsOwned)
+          - 1]
             if (CustomLists.AnvilProductionInfo[floor(cache.DNSM.AnvilPAqd3)][0] == save.ChestOrder[r]):
                 cache.DNSM.AnvilPAqd2 = r
                 break
             if (r == round(save.ChestSlotsOwned - 1) and cache.DNSM.AnvilPAqd2 == -1):
-                for o in range(floor(save.ChestSlotsOwned)): # walks save.ChestOrder[0..floor(save.ChestSlotsOwned) - 1]
+                for o in range(floor(save.ChestSlotsOwned)): # walks save.ChestOrder[0..floor(save.ChestSlotsOwned)
+                  - 1]
                     if ("Blank" == save.ChestOrder[o]):
                         cache.DNSM.AnvilPAqd2 = o
                         break
         if cache.DNSM.AnvilPAqd2 != -1:
             save.ChestOrder[floor(cache.DNSM.AnvilPAqd2)] = CustomLists.AnvilProductionInfo[i][0]
-            save.ChestQuantity[floor(cache.DNSM.AnvilPAqd2)] = min(2000000000, save.ChestQuantity[floor(cache.DNSM.AnvilPAqd2)] + save.AnvilPA[i][0])
-            giveEXP(2, save.AnvilPA[i][0] * AnvilProduceStats("ProdExpBonus") * CustomLists.AnvilProductionInfo[i][3])
+            save.ChestQuantity[floor(cache.DNSM.AnvilPAqd2)] = min(2000000000, save.ChestQuantity[floor(cache.DNSM.AnvilPAqd2)]
+              + save.AnvilPA[i][0])
+            giveEXP(
+                2,
+                save.AnvilPA[i][0]
+                * AnvilProduceStats("ProdExpBonus")
+                * CustomLists.AnvilProductionInfo[i][3]
+            )
             save.AnvilPA[i][0] = 0
             save.AnvilPA[i][1] = 0
 return round(cache.DNSM.AnvilPAqd)
@@ -148,22 +182,34 @@ for (g < len(u)):
         cache.DNSM.AnvilPAqd2 = -1
         cache.DNSM.AnvilPAqd3 = i
         if save.PlayerDATABASE[str(l)].AnvilPA[i][0] > 0:
-            for r in range(floor(save.ChestSlotsOwned)): # walks save.ChestOrder[0..floor(save.ChestSlotsOwned) - 1]
+            for r in range(floor(save.ChestSlotsOwned)): # walks save.ChestOrder[0..floor(save.ChestSlotsOwned)
+              - 1]
                 if CustomLists.AnvilProductionInfo[floor(cache.DNSM.AnvilPAqd3)][0] == save.ChestOrder[r]:
                     cache.DNSM.AnvilPAqd2 = r
                     break
-                if (r == round(save.ChestSlotsOwned - 1) and cache.DNSM.AnvilPAqd2 == -1):
-                    for o in range(floor(save.ChestSlotsOwned)): # walks save.ChestOrder[0..floor(save.ChestSlotsOwned) - 1]
+                if (r == round(save.ChestSlotsOwned
+                  - 1) and cache.DNSM.AnvilPAqd2 == -1):
+                    for o in range(floor(save.ChestSlotsOwned)): # walks save.ChestOrder[0..floor(save.ChestSlotsOwned)
+                      - 1]
                         if "Blank" == save.ChestOrder[o]:
                             cache.DNSM.AnvilPAqd2 = o
                             break
             if cache.DNSM.AnvilPAqd2 != -1:
                 save.ChestOrder[floor(cache.DNSM.AnvilPAqd2)] = CustomLists.AnvilProductionInfo[i][0]
-                save.ChestQuantity[floor(cache.DNSM.AnvilPAqd2)] = min(2000000000, save.ChestQuantity[floor(cache.DNSM.AnvilPAqd2)] + save.PlayerDATABASE[str(l)].AnvilPA[i][0])
+                save.ChestQuantity[floor(cache.DNSM.AnvilPAqd2)] = min(2000000000, save.ChestQuantity[floor(cache.DNSM.AnvilPAqd2)]
+                  + save.PlayerDATABASE[str(l)].AnvilPA[i][0])
                 if l == save.UserInfo[0]:
-                    giveEXP(2, save.PlayerDATABASE[str(l)].AnvilPA[i][0] * AnvilProduceStats("ProdExpBonus") * CustomLists.AnvilProductionInfo[i][3])
+                    giveEXP(
+                        2,
+                        save.PlayerDATABASE[str(l)].AnvilPA[i][0]
+                        * AnvilProduceStats("ProdExpBonus")
+                        * CustomLists.AnvilProductionInfo[i][3]
+                    )
                 else:
-                    save.PlayerDATABASE[str(l)].Exp0[2] += save.PlayerDATABASE[str(l)].AnvilPA[i][0] * min(25, 1 + 3 * save.PlayerDATABASE[str(l)].AnvilPAstats[3] / 100) * CustomLists.AnvilProductionInfo[i][3]
+                    save.PlayerDATABASE[str(l)].Exp0[2] += save.PlayerDATABASE[str(l)].AnvilPA[i][0]
+                        * min(25, 1 + 3 * save.PlayerDATABASE[str(l)].AnvilPAstats[3]
+                          / 100)
+                        * CustomLists.AnvilProductionInfo[i][3]
                 save.PlayerDATABASE[str(l)].AnvilPA[i][0] = 0
                 save.PlayerDATABASE[str(l)].AnvilPA[i][1] = 0
 return round(cache.DNSM.AnvilPAqd)

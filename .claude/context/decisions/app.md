@@ -337,3 +337,48 @@ reads it; `resolve_pair`, `last` and `update`'s comparison use it. A capture the
 table has never named sorts after everything it has, because it has no place in
 the sequence until somebody gives it one. Naming both labels stays exact and is
 what the backfill used.
+
+## Task 33's decisions, awaiting numbers
+
+Recorded under a heading rather than claimed as numbers, per the hazard note in
+`MASTER_STATE.md`. Task 33, 2026-08-28.
+
+**Many rows saying one thing are said once, and counted.** The maintainer,
+2026-08-28. `SlabItemSortRepo` reported **1,514 changed rows** on 1.19 -> 1.20
+and every one of them is `Order` rising by 1, 4, 5, 13 or 14 -- fourteen items
+inserted into the ordering, and every later item shifted. `ItemRepo` is 1,509 of
+1,518 the same way.
+
+This is this project's oldest comparison lesson one level down. Rows match by
+key and not by position, because the game inserts mid-array; here the *value* is
+a position, and inserting shifts every value after it.
+
+**One line per constant, not one for the field.** Five constants is five places
+rows went in, and that is worth seeing:
+
+    **1505 rows changed only in `Order`.** It rose by 14 on 741, by 5 on 413,
+    by 1 on 253 and by 4 on 98.
+
+**Ten rows before a shift collapses.** The maintainer, shown `TomeRepo` both
+ways: eleven rows of one sentence is already a wall and the row that really
+changed sits in the middle of them. A shift covering nine rows is still listed.
+
+**A row the note stands in for leaves the table, and the note carries its own
+count**, so the summary line's arithmetic still closes over a page that no
+longer lists them. That is what decision 147 asks of anything a changelog does
+not spell out: `ItemRepo` goes from 820 lines to 127 and `SlabItemSortRepo` from
+818 to 82, and no reader has to wonder where 1,500 rows went.
+
+**A field another comparison answers better is declared, counted, and pointed
+at.** `Meta.reported_by = {"size": ...}` on the asset model. 157 of
+`AssetRepo`'s 171 changed rows were a picture's byte length, and **every one of
+them is among the 175 the assets comparison reports as redrawn, which finds 18
+more** -- art repainted at the same size. The data page was a weaker restatement
+of section four.
+
+Declared rather than derived, the same shape as `Meta.hide` and `Meta.title`:
+which comparison answers a field better is not something the field's name says.
+And counted rather than hidden -- decision 147 forbids a changelog that can hide
+a change, and naming where a change *is* reported is not hiding it. `Meta`'s key
+list refuses an unknown name, so the declaration cannot be a typo that silently
+does nothing.

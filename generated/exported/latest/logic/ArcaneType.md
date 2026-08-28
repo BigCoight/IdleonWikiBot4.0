@@ -17,7 +17,8 @@
 ```
 if cache.DNSM.ArcaneTotLV is not set:
     cache.DNSM.ArcaneTotLV = 0
-    for i in range(len(CustomLists.ArcaneUpg)): # walks save.Arcane[0..len(CustomLists.ArcaneUpg) - 1]
+    for i in range(len(CustomLists.ArcaneUpg)): # walks save.Arcane[0..len(CustomLists.ArcaneUpg)
+      - 1]
         cache.DNSM.ArcaneTotLV += save.Arcane[i]
 return cache.DNSM.ArcaneTotLV
 ```

@@ -2,12 +2,10 @@
 
 1.20 → 1.20b. *4 changed.*
 
+**2 rows changed only in `Size`.** That is reported by the assets comparison, which matches on content rather than on length.
+
 | | What | Was | Is now |
 | --- | --- | --- | --- |
-|  | **assets/data/behaviors.mbs** | | |
-| | Size | 55776 | 55773 |
-|  | **assets/data/bon_f.png** | | |
-| | Size | 18104 | 18124 |
 |  | **Silver Div Ring  (assets/data/EquipmentRingsChat14.png)** | | |
 | | Display name | Bronze Div Ring | Silver Div Ring |
 |  | **Gold Div Ring  (assets/data/EquipmentRingsChat15.png)** | | |

@@ -11,6 +11,7 @@ from __future__ import annotations
 import re
 from pathlib import Path
 
+from idleonwikibot.logic.layout import wrap as lay_out
 from idleonwikibot.logic.report import Deciphered, Decipherer
 from idleonwikibot.logic.residue import residue, residue_of, write_residue
 from idleonwikibot.logic.rules import RuleRecord, records_from, write_rules
@@ -45,8 +46,12 @@ def rule_section(
             "",
         ]
 
+    # One read of the game to a line, with the width as a backstop -- the same
+    # layout the changelog shows, from the same module (`logic.layout`). This
+    # page had its own width-only folder until Task 33, and the worst rule was
+    # a single line of 3,552 characters.
     formula = item.formula.removeprefix("return ").strip()
-    lines += ["```", *_fold(formula, wrap), "```", ""]
+    lines += ["```", *lay_out(formula, deep=True, width=wrap).splitlines(), "```", ""]
 
     if item.calls or item.state:
         if item.calls:
@@ -77,73 +82,6 @@ def _cross_links(formula: str, known: dict[str, set[str]], current: str) -> list
     return sorted(set(out))
 
 
-OPERATORS = frozenset({"+", "-", "*", "/"})
-
-
-def _fold(formula: str, width: int) -> list[str]:
-    """Break a formula at its outermost operators, indenting continuations.
-
-    Most formulas are one long product of `(1 + bonus / 100)` terms wrapped in a
-    single pair of parentheses, so breaking only at depth zero would never fire.
-    The whole expression is unwrapped first, then broken at the shallowest depth
-    that actually yields lines.
-    """
-    if "\n" in formula:
-        return formula.split("\n")
-    if len(formula) <= width:
-        return [formula]
-
-    prefix, suffix = "", ""
-    if formula.startswith("(") and _closes_at_end(formula):
-        prefix, formula, suffix = "(", formula[1:-1].strip(), ")"
-
-    # Try successively deeper nesting levels and keep the first result whose
-    # lines actually fit; otherwise the tightest one. Breaking only at depth zero
-    # usually fires once and leaves a 300-character line behind.
-    best: list[str] | None = None
-    for limit in (0, 1, 2, 3):
-        lines = _break_at(formula, width, limit)
-        if best is None or max(map(len, lines)) < max(map(len, best)):
-            best = lines
-        if max(map(len, lines)) <= width:
-            break
-
-    lines = best or [formula]
-    if prefix:
-        lines = list(lines)
-        lines[0] = prefix + lines[0]
-        lines[-1] = lines[-1] + suffix
-    return lines
-
-
-def _closes_at_end(text: str) -> bool:
-    depth = 0
-    for index, char in enumerate(text):
-        depth += (char == "(") - (char == ")")
-        if depth == 0:
-            return index == len(text) - 1
-    return False
-
-
-def _break_at(formula: str, width: int, limit: int) -> list[str]:
-    out: list[str] = []
-    line, depth = "", 0
-    for token in formula.split(" "):
-        opening = token.count("(")
-        closing = token.count(")")
-        if (
-            line
-            and depth <= limit
-            and token in OPERATORS
-            and len(line.strip()) > width // 3
-        ):
-            out.append(line)
-            line = "  " + token
-        else:
-            line = f"{line} {token}" if line else token
-        depth += opening - closing
-    out.append(line)
-    return out
 
 
 def function_page(

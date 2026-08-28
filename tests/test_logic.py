@@ -660,3 +660,149 @@ def test_a_yoda_index_test_is_read_in_either_direction() -> None:
     # `indexOf(y) > 0` is "found, but not first", which is a different claim.
     assert rewrite_expr(b'x.indexOf("a") > 0') == 'return x.indexOf("a") > 0'
     assert rewrite_expr(b'x.indexOf("a") <= 0') == 'return x.indexOf("a") <= 0'
+
+
+class TestAReturnedLadder:
+    """A `?:` chain in return position, once it stops fitting on a line.
+
+    A returned `?:` is a value and is shown as one -- that is what
+    `test_a_ternary_in_value_position_stays_an_expression` says, and it still
+    holds for a choice between two things. But the compiler chains these: 90
+    rules carry three arms or more, and `Minehead.Button_uHave` chains 59 into
+    a single line of 2,568 characters reading
+    `if t == 0 then ... else if t == 1 then ... else if t == 2 then ...`.
+    Nothing is a value at that length. Three arms is where it is written out.
+    """
+
+    def test_two_arms_stay_one_value(self) -> None:
+        assert rewrite_expr(b"0 == save.T ? 1 : 5 == save.T ? 2 : 3") == (
+            "return if save.T == 0 then 1 else if save.T == 5 then 2 else 3"
+        )
+
+    def test_three_arms_are_written_out(self) -> None:
+        out = rewrite_expr(
+            b"0 == save.T ? 1 : 5 == save.T ? 2 : 9 == save.T ? 3 : 4"
+        )
+        assert out == (
+            "if save.T == 0:\n"
+            "    return 1\n"
+            "elif save.T == 5:\n"
+            "    return 2\n"
+            "elif save.T == 9:\n"
+            "    return 3\n"
+            "else:\n"
+            "    return 4"
+        )
+
+    def test_the_whole_ladder_unfolds_not_just_its_head(self) -> None:
+        # Unfolding the first arm and leaving the rest inline would swap one
+        # long line for a slightly shorter one, which is not the point.
+        out = rewrite_expr(
+            b"0 == save.T ? 1 : 1 == save.T ? 2 : 2 == save.T ? 3 : "
+            b"3 == save.T ? 4 : 5"
+        )
+        assert "then" not in out
+        assert out.count("elif ") == 3
+
+    def test_arms_are_counted_wherever_they_are_written(self) -> None:
+        # `Holes.WellOpal_cost` is `A ? (B ? x : C ? y : z) : w` -- two arms on
+        # the else side, three choices in the expression. Counting only the
+        # else side left it as 190 characters on one line.
+        out = rewrite_expr(
+            b"0 == save.T ? (1 == save.X ? 6 : 2 == save.X ? 60 : 7) : 8"
+        )
+        assert out.startswith("if save.T == 0:")
+        assert "else:\n    return 8" in out
+
+    def test_an_arm_that_runs_statements_still_unfolds_at_any_length(self) -> None:
+        # The older reason, unchanged: statements inside a bracket opened on
+        # the `return` line are unreadable however short the chain is.
+        out = rewrite_expr(b"0 == save.T ? (save.X = 1, 2) : 3")
+        assert out == (
+            "if save.T == 0:\n"
+            "    save.X = 1\n"
+            "    return 2\n"
+            "else:\n"
+            "    return 3"
+        )
+
+
+class TestAnOrChainOfEqualityTests:
+    """`t == 32 || t == 1 || ...` asks one question, once per value.
+
+    `Summoning.VaultUpgBonus` spells it 30 times in a row. As a membership test
+    it is one line a reader takes in at once, and it is the same claim: the
+    order is the game's, and so are its duplicates -- that rule really does ask
+    `t == 999` twice, and dropping the second would be editing the game rather
+    than reading it.
+
+    The refusals are the half that matters. An arm testing something else makes
+    the chain a different question, and folding the rest would hide that arm
+    inside a list where nobody would look for it. All three chains left in the
+    corpus are refused for exactly that reason.
+    """
+
+    def test_a_chain_on_one_name_folds(self) -> None:
+        assert rewrite_expr(b"1 == save.T || 2 == save.T || 3 == save.T || 4 == save.T") == (
+            "return save.T in (1, 2, 3, 4)"
+        )
+
+    def test_the_order_and_the_repeats_are_the_games(self) -> None:
+        assert rewrite_expr(b"9 == save.T || 1 == save.T || 9 == save.T || 4 == save.T") == (
+            "return save.T in (9, 1, 9, 4)"
+        )
+
+    def test_a_short_chain_is_left_as_it_reads(self) -> None:
+        # `a == 1 or a == 2` is already what a person would say.
+        assert rewrite_expr(b"1 == save.T || 2 == save.T") == (
+            "return save.T == 1 or save.T == 2"
+        )
+
+    def test_a_chain_on_two_different_names_is_refused(self) -> None:
+        # `RunCodeOfType.AllowUI` mixes `save.MenuType2 == 70` with a call.
+        out = rewrite_expr(
+            b"1 == save.T || 2 == save.T || 3 == save.U || 4 == save.T"
+        )
+        assert " in (" not in out
+
+    def test_an_arm_asking_something_else_is_refused(self) -> None:
+        # `RunCodeOfTypeXforThingY.TalentBannedforAllLV` mixes a range test in.
+        out = rewrite_expr(
+            b"1 == save.T || save.T > 5 || 3 == save.T || 4 == save.T"
+        )
+        assert " in (" not in out
+
+    def test_a_compound_arm_is_refused(self) -> None:
+        # `GamingStatType.PaletteBonus` ands each equality with another test.
+        out = rewrite_expr(
+            b"1 == save.T && save.U == 1 || 2 == save.T || 3 == save.T || 4 == save.T"
+        )
+        assert " in (" not in out
+
+
+class TestAnAssignmentUsedAsAReceiver:
+    """The compiler parks a container in a temporary *while* writing through it.
+
+    Rendered as one line, `(e = D).h.X = v` came out `e = cache.DNSM.X = v`,
+    which reads as a chain -- and the peephole then split it the way chains
+    split, into `e = v` and `cache.DNSM.X = v`. So the page carried a write to
+    `e` that never happens, and once the de-aliaser resolved the temporary it
+    read `cache.DNSM = v`: a claim that the whole cache had been replaced by one
+    value. **12 rules said it, and none do now.**
+
+    `against_bare` could never have caught this. It asks what the page is
+    missing, and this was the page saying something extra.
+    """
+
+    def test_the_binding_and_the_write_are_two_statements(self) -> None:
+        out = rewrite_body(b'(e=a.engine.getGameAttribute("DNSM")).h.X=5;')
+        assert out == "e = cache.DNSM\ncache.DNSM.X = 5"
+
+    def test_the_container_is_written_not_the_temporary(self) -> None:
+        out = rewrite_body(b'(e=a.engine.getGameAttribute("DNSM")).h.X=5;')
+        assert "cache.DNSM = 5" not in out
+        assert "e = 5" not in out
+
+    def test_an_ordinary_chain_is_still_a_chain(self) -> None:
+        # `save.A = save.B = 0` really does write both, and must not be touched.
+        assert rewrite_body(b"save.A=save.B=0;") == "save.A = save.B = 0"

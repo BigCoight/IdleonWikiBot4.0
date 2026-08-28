@@ -6,7 +6,7 @@ from collections.abc import Mapping
 from typing import Any
 
 from idleonwikibot.diff import changelog, changelog_render
-from idleonwikibot.diff.data import MISSING, diff_keyed
+from idleonwikibot.diff.data import MISSING, ExportDiff, diff_keyed
 from idleonwikibot.diff.logic import diff_rules
 from idleonwikibot.diff.presentation import (
     style_for,
@@ -498,3 +498,96 @@ def test_a_branch_prints_its_reads_as_sub_bullets_and_no_maths_line() -> None:
     # And the same content reaches the terminal renderer.
     printed = changelog_render.render_page(page)
     assert '`StampBonus("GoldBallz")`' in printed
+
+
+def _order_diff(shifts: dict[str, int], extra: dict[str, str] | None = None) -> Any:
+    """One repository where rows moved in an ordering, and maybe something else."""
+    before: dict[str, dict[str, Any]] = {
+        key: {"order": start} for key, start in shifts.items()
+    }
+    after: dict[str, dict[str, Any]] = {
+        key: {"order": start + 1} for key, start in shifts.items()
+    }
+    for key, name in (extra or {}).items():
+        before[key] = {"order": 1, "name": name}
+        after[key] = {"order": 2, "name": f"{name}!"}
+    return diff_keyed({"Misc/Thing": before}, {"Misc/Thing": after}).touched[0]
+
+
+def test_rows_that_all_shift_one_field_are_said_once() -> None:
+    # Fourteen items inserted into the slab order shifted every later item, and
+    # `SlabItemSortRepo` reported that as 1,514 changed rows -- this project's
+    # oldest comparison lesson one level down, where the value is the position.
+    repo = _order_diff({f"row{i}": i for i in range(12)})
+    (page,) = changelog.data_pages(ExportDiff("1.19", "1.20", repos=[repo]))
+    (note,) = page.notes
+    assert note.rows == 12
+    assert "12 rows changed only in `order`" in note.text
+    assert "rose by 1" in note.text
+    assert page.rows == []
+    # The count on the summary line still covers them, so the arithmetic closes.
+    assert page.changed == 12
+
+
+def test_a_row_that_changed_for_another_reason_is_still_listed() -> None:
+    repo = _order_diff(
+        {f"row{i}": i for i in range(12)}, extra={"real": "Bell"}
+    )
+    (page,) = changelog.data_pages(ExportDiff("1.19", "1.20", repos=[repo]))
+    (note,) = page.notes
+    assert note.rows == 12
+    assert [row.key for row in page.rows] == ["real"]
+
+
+def test_a_shift_too_small_to_be_a_wall_is_left_listed() -> None:
+    # Nine rows of one sentence is a page a reader can still read; the eleven
+    # `TomeRepo` had is where it starts being a wall.
+    repo = _order_diff({f"row{i}": i for i in range(9)})
+    (page,) = changelog.data_pages(ExportDiff("1.19", "1.20", repos=[repo]))
+    assert page.notes == ()
+    assert len(page.rows) == 9
+
+
+def test_a_field_another_comparison_answers_is_counted_and_pointed_at() -> None:
+    # `AssetRepo` reported 157 rows of a picture's byte length. The assets
+    # comparison holds every one of them and 18 more, matched on content -- so
+    # the page was a weaker restatement of section four, 2,903 lines long.
+    # Declared by the model, never derived, and counted rather than hidden
+    # (decision 147).
+    style = style_of_model(_Sized, "Sized")
+    assert style.reported_by == {"size": "somewhere better"}
+    rows = [
+        changelog.RowLine(kind="changed", title="", key=f"a{i}",
+                          fields=(changelog.FieldLine("Size", "1", "2"),))
+        for i in range(3)
+    ] + [
+        changelog.RowLine(kind="changed", title="", key="real", fields=(
+            changelog.FieldLine("Size", "1", "2"),
+            changelog.FieldLine("Name", "B", "Bee"),
+        ))
+    ]
+    found = changelog._reported_elsewhere(rows, style)
+    assert found is not None
+    note, covered = found
+    assert note.rows == 3
+    assert note.text == (
+        "**3 rows changed only in `Size`.** That is reported by somewhere better."
+    )
+    # `real` changed its name as well, so it is not one the note stands in for.
+    assert covered == {"a0", "a1", "a2"}
+
+
+def test_a_repository_that_defers_nothing_gets_no_note() -> None:
+    rows = [
+        changelog.RowLine(kind="changed", title="", key="a",
+                          fields=(changelog.FieldLine("Size", "1", "2"),))
+    ]
+    assert changelog._reported_elsewhere(rows, style_for("Nothing")) is None
+
+
+class _Sized(Model):
+    size: int
+    name: str | None = None
+
+    class Meta:
+        reported_by = {"size": "somewhere better"}

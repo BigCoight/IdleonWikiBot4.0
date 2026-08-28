@@ -18,6 +18,8 @@ from idleonwikibot.app.crossref import rules_reading, section_index
 from idleonwikibot.diff.assets import AssetChange, AssetDiff, diff_assets
 from idleonwikibot.diff.changelog import Page, PatchPages
 from idleonwikibot.extract.images import NotAnImage, png_dimensions
+from idleonwikibot.logic.layout import wrap as lay_out
+from idleonwikibot.logic.markdown import WRAP
 from idleonwikibot.logic.residue import residue
 from idleonwikibot.logic.rules import RuleRecord
 from idleonwikibot.repos.base import Repository
@@ -301,7 +303,7 @@ def rule_browser_context(archive: Archive, label: str | None) -> RuleBrowserCont
             name=name,
             function=name.partition(".")[0],
             key=name.partition(".")[2],
-            formula=record.formula,
+            formula=lay_out(record.formula, deep=True, width=WRAP),
             calls=record.calls,
             state=record.state,
             params=record.params,

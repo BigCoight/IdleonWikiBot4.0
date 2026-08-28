@@ -41,6 +41,7 @@ removing scaffolding the compiler put in.
 from __future__ import annotations
 
 import re
+from collections.abc import Iterator
 
 from idleonwikibot.logic.blocks import (
     Block,
@@ -64,24 +65,44 @@ from idleonwikibot.logic.spans import Spans, resolve_spans
 # -- pass 1: de-alias --------------------------------------------------------
 
 
-def _dealias(statements: list[Statement], inherited: dict[str, str]) -> list[Statement]:
+def _dealias(
+    statements: list[Statement],
+    inherited: dict[str, str],
+    unreachable: dict[str, str] | None = None,
+) -> list[Statement]:
     """Substitute container aliases away, block by block.
 
     ``aliases`` is copied per block so an alias set inside a loop does not leak
     out of it, while an alias set outside is still visible within -- which is how
     the compiler's own scoping works.
+
+    **A name whose value is read where the substitution cannot reach is left
+    alone** (:func:`_out_of_reach`). Dropping such a line loses game logic
+    rather than tidying it: `Ninja.ActionREQ` sets `r` in both arms of a
+    ternary, and `save.Ninja[floor(t)][0]` is a bare container path, so the
+    `else` arm's assignment was recorded as an alias and dropped -- while the
+    use, being *after* the block, kept the bare `r`. The page showed an `else:`
+    with nothing under it. **12 rules on 1.20b**, and the only defect found all
+    session where the page silently omits what the game does.
     """
-    aliases = dict(inherited)
+    settled = _settled(statements) if unreachable is None else unreachable
+
+    aliases = dict(inherited) if inherited else dict(settled)
     out: list[Statement] = []
     for statement in statements:
         if isinstance(statement, Block):
-            out.append(Block(_apply_aliases(statement.header, aliases), _dealias(statement.body, aliases)))
+            out.append(
+                Block(
+                    _apply_aliases(statement.header, aliases),
+                    _dealias(statement.body, aliases, settled),
+                )
+            )
             continue
         assignment = _assignment(statement.text)
         if assignment is not None and _is_temp(assignment[0]):
             target, value = assignment
             resolved = _apply_aliases(value, aliases)
-            if _is_container_path(resolved):
+            if _is_container_path(resolved) and settled.get(target) == resolved:
                 # `e = save.DNSM`: record it and drop the line. Every later use of
                 # `e` becomes the path itself.
                 aliases[target] = resolved
@@ -91,6 +112,87 @@ def _dealias(statements: list[Statement], inherited: dict[str, str]) -> list[Sta
             aliases.pop(target, None)
         out.append(Leaf(_apply_aliases(statement.text, aliases)))
     return out
+
+
+def _settled(statements: list[Statement]) -> dict[str, str]:
+    """Names that are one and the same container path at every assignment.
+
+    **The condition under which dropping an assignment cannot lose anything.**
+    Substituting one path for a name is right at every use only if the name
+    means that path at every use; a name assigned two different paths in two
+    branches has a use that neither substitution fits, so it is not aliased and
+    both lines stay.
+
+    The alternative -- alias positionally and veto only where a *use* is out of
+    the block's reach -- was measured and kept losing: 4 rules still came out
+    with a branch emptied, because a read can hide on the left of an assignment
+    (`s.NjaDN1 = r` reads `s`) or inside a block header. Being right here is
+    worth 39 extra alias lines across 1,070 rules.
+    """
+    values: dict[str, set[str]] = {}
+    for target, value in _assignments(statements):
+        if _is_temp(target):
+            values.setdefault(target, set()).add(value)
+    return {
+        name: next(iter(seen))
+        for name, seen in values.items()
+        if len(seen) == 1 and _is_container_path(next(iter(seen)))
+    }
+
+
+def _assignments(statements: list[Statement]) -> Iterator[tuple[str, str]]:
+    """Every assignment in a rule, blocks included, as target and value."""
+    for statement in statements:
+        if isinstance(statement, Block):
+            yield from _assignments(statement.body)
+            continue
+        found = _assignment(statement.text)
+        if found is not None:
+            yield found
+
+
+def _drop_dead_stores(statements: list[Statement]) -> list[Statement]:
+    """Remove an assignment overwritten at the same level before any read.
+
+    `e = save.DNSM` followed by `e = Talent(3) + 1` writes a value nothing ever
+    sees. Dropping it is safe whatever the two values are, which is why it is
+    its own rule rather than a case of the aliasing above -- and it is what
+    keeps the aliaser's new caution from costing tidiness.
+    """
+    out: list[Statement] = []
+    for index, statement in enumerate(statements):
+        if isinstance(statement, Block):
+            out.append(Block(statement.header, _drop_dead_stores(statement.body)))
+            continue
+        found = _assignment(statement.text)
+        if (
+            found is not None
+            and _is_temp(found[0])
+            # The store is dead; the *call* on its right is not. A
+            # `_customBlock_` writes to the game's cache, so dropping the line
+            # would drop that write -- the same guard `_drop_repeats` uses.
+            and _repeatable(statement.text)
+            and _overwritten(statements[index + 1 :], found[0])
+        ):
+            continue
+        out.append(statement)
+    return out
+
+
+def _overwritten(rest: list[Statement], name: str) -> bool:
+    """Whether the very next thing done with ``name`` is to write it again."""
+    for statement in rest:
+        if isinstance(statement, Block):
+            return False
+        found = _assignment(statement.text)
+        if found is not None and found[0] == name:
+            # `_ = _ + 1` overwrites *and* reads, so the earlier value is what
+            # it is built from and dropping it would drop that.
+            return name not in _NAMES.findall(found[1])
+        if name in _NAMES.findall(statement.text):
+            return False
+    return False
+
 
 # -- pass 2: the loop idiom --------------------------------------------------
 
@@ -121,6 +223,90 @@ def _loop_idiom(statements: list[Statement]) -> list[Statement]:
             out.extend(hoisted)
             out.append(block)
     return out
+
+
+#: What a loop counter is called once the compiler's letter has gone. Numbered
+#: across the whole rule rather than per nesting level, so no two loops in one
+#: rule share a name and a reader never has to ask which `index` is meant.
+COUNTER = "index"
+
+
+def _named_counters(statements: list[Statement], taken: set[str] | None = None) -> list[Statement]:
+    """Give every `for <letter> in range(...)` loop a name a reader can read.
+
+    `for _ in range(5)` then reads `_` inside the body, and `_` means "I am not
+    used" to everyone who has ever written Python -- while `for s` and `for r`
+    say nothing at all. **129 rules on 1.20b** are renamed.
+
+    Renamed only where the name is not used outside the loop, because that is
+    the extent of what this can rewrite: the body is the block, and a counter
+    read after the loop would be left pointing at a name that no longer exists.
+    34 rules keep a letter for that reason.
+    """
+    taken = set() if taken is None else taken
+    out: list[Statement] = []
+    for position, statement in enumerate(statements):
+        if isinstance(statement, Leaf):
+            out.append(statement)
+            continue
+        counter = _range_counter(statement.header)
+        rest = statements[:position] + statements[position + 1 :]
+        if counter is None or _mentions(rest, counter):
+            out.append(Block(statement.header, _named_counters(statement.body, taken)))
+            continue
+        fresh = _fresh_counter(taken)
+        taken.add(fresh)
+        renamed = Block(
+            _rename(statement.header, counter, fresh),
+            _named_counters(
+                [
+                    Block(one.header, one.body) if isinstance(one, Block) else one
+                    for one in _renamed(statement.body, counter, fresh)
+                ],
+                taken,
+            ),
+        )
+        out.append(renamed)
+    return out
+
+
+def _fresh_counter(taken: set[str]) -> str:
+    name = COUNTER
+    suffix = 2
+    while name in taken:
+        name, suffix = f"{COUNTER}{suffix}", suffix + 1
+    return name
+
+
+def _range_counter(header: str) -> str | None:
+    """The counter of a `for <letter> in range(...)` header, if it has one."""
+    found = _RANGE_LOOP.match(header.strip())
+    return found.group(1) if found is not None and _is_temp(found.group(1)) else None
+
+
+def _renamed(statements: list[Statement], old: str, new: str) -> list[Statement]:
+    return [
+        Block(_rename(one.header, old, new), _renamed(one.body, old, new))
+        if isinstance(one, Block)
+        else Leaf(_rename(one.text, old, new))
+        for one in statements
+    ]
+
+
+def _rename(text: str, old: str, new: str) -> str:
+    return re.sub(rf"(?<![\w.]){re.escape(old)}(?![\w])", new, text)
+
+
+def _mentions(statements: list[Statement], name: str) -> bool:
+    """Whether a name appears anywhere in these statements or their blocks."""
+    for statement in statements:
+        if isinstance(statement, Block):
+            if name in _NAMES.findall(statement.header) or _mentions(statement.body, name):
+                return True
+            continue
+        if name in _NAMES.findall(statement.text):
+            return True
+    return False
 
 
 def _as_range_loop(
@@ -384,6 +570,67 @@ def _drop_self_assign(statements: list[Statement]) -> list[Statement]:
     return out
 
 
+#: Calls a repeated assignment may hold and still be dead. Everything here
+#: returns a value and touches nothing; the game's own `_customBlock_` functions
+#: write to its cache, so a repeat of one of those is not a repeat of nothing.
+PURE_CALLS = frozenset({"str", "floor", "round", "ceil", "min", "max", "len", "abs"})
+
+#: What a dead repeat is allowed to read. The four prefixes decisions 23 and 65
+#: put on a read, so the test agrees with what the page says.
+_PURE_READ = re.compile(r"^[\s\w.\[\]\"',+\-*/()]*$")
+
+
+def _drop_repeats(statements: list[Statement]) -> list[Statement]:
+    """Remove an assignment identical to the statement just before it.
+
+    The compiler writes a comma expression that sets the same scratch name twice
+    in a row -- `_ = str(save.UserInfo[0])` and then `_ = str(save.UserInfo[0])`
+    -- and once the Haxe cast around the use is gone (Task 33) the second is left
+    standing where the inliner used to swallow it. Measured on 1.20b: **23 such
+    lines across the corpus, every one of them `name = str(<a save path>)`.**
+
+    Only where the value can be read twice for the same answer. `str(save.X)` can;
+    a `_customBlock_` call writes to the game's cache, and dropping a second one
+    of those would be dropping a write.
+    """
+    out: list[Statement] = []
+    for statement in statements:
+        if isinstance(statement, Block):
+            out.append(Block(statement.header, _drop_repeats(statement.body)))
+            continue
+        previous = out[-1] if out and not isinstance(out[-1], Block) else None
+        if (
+            previous is not None
+            and previous.text.strip() == statement.text.strip()
+            and _repeatable(statement.text)
+        ):
+            continue
+        out.append(statement)
+    return out
+
+
+#: A  header, for renaming the counter.
+_RANGE_LOOP = re.compile(r"^for (\w+) in range\b")
+
+
+#: A bare identifier, for finding where a short name is read.
+_NAMES = re.compile(r"(?<![\w.])([A-Za-z_]\w*)")
+
+
+#: Anything shaped like a call, so a repeat is judged by what it calls.
+_CALLED = re.compile(r"([A-Za-z_]\w*)\s*\(")
+
+
+def _repeatable(text: str) -> bool:
+    """Whether running this line twice gives what running it once gives."""
+    assignment = _assignment(text)
+    if assignment is None:
+        return False
+    value = assignment[1]
+    calls = _CALLED.findall(value)
+    return all(one in PURE_CALLS for one in calls) and bool(_PURE_READ.match(value))
+
+
 # -- entry point -------------------------------------------------------------
 
 
@@ -396,6 +643,211 @@ def simplify(text: str) -> str:
     return simplify_counted(text)[0]
 
 
+
+#: How long a repeated read has to be before naming it beats spelling it, and
+#: how many times it has to appear. Both measured rather than chosen: below 40
+#: characters the read is shorter than most names for it, and a read spelled
+#: twice is not yet a pattern a reader has to hold.
+_LONG_READ = 40
+_REPEATS = 3
+
+#: The head of a container read -- one of the game's four roots, a dotted path,
+#: then a subscript. Anything else is a call or a bare name and is not a read
+#: this can name.
+_READ_HEAD = re.compile(r"\b(?:save|cache|CustomLists|CustomMaps)(?:\.\w+)+\[")
+
+#: The last named segment of a container path, which is what the hoisted line
+#: is named after.
+_LAST_SEGMENT = re.compile(r"(\w+)\[")
+
+
+def _name_repeats(statements: list[Statement]) -> list[Statement]:
+    """Name a long read the rule spells out over and over.
+
+    `WeeklyBoss.TaskQTY` asks 26 questions and answers 17 of them with
+    `save.PlayerDATABASE[str(save.GetPlayersUsernames[floor(save.OptionsListAccount[185])])].Lv0[N]`
+    -- 87 characters of identical prefix on every branch, where the only thing
+    that differs, and the only thing a reader is there to find, is `N`. Named
+    once at the top, each branch is `return PlayerDATABASE_entry.Lv0[1]`.
+
+    Named after what it is made of and nothing else. The path really is an
+    entry of `PlayerDATABASE`, and that is all this knows -- calling it
+    `chosen` or `this_player` would be a guess about meaning of exactly the
+    kind decision 22 refuses.
+
+    **Only a read that cannot change between its uses.** Two of the rules that
+    look like candidates are inside loops --
+    `save.Sailing[3][floor(cache.DNSM.SailzDN + index)]` is a different slot
+    every time round -- so a name lifted above the loop would be one value
+    standing for many. A path is only lifted when nothing in the rule assigns
+    any name it mentions and nothing writes to its container.
+    """
+    reads = _repeated_reads(statements)
+    if not reads:
+        return statements
+    written = _written_prefixes(statements)
+    taken: set[str] = set()
+    hoisted: list[Statement] = []
+    out = statements
+    for path in reads:
+        if _overwritten_path(path, written) or _varies(path, statements):
+            continue
+        # Re-counted against what is left, not against the original. Naming the
+        # 87-character path in `WeeklyBoss.TaskQTY` takes the 61-character path
+        # inside it out of the body at the same time, and hoisting that one too
+        # would put a line at the top that nothing below reads.
+        if _times(out, path) < _REPEATS:
+            continue
+        name = _entry_name(path, taken)
+        taken.add(name)
+        hoisted.append(Leaf(f"{name} = {path}"))
+        out = _replace_read(out, path, name)
+    return hoisted + out
+
+
+def _repeated_reads(statements: list[Statement]) -> list[str]:
+    """The long reads spelled often enough to name, longest first.
+
+    Longest first so that naming the outer read removes the inner one with it:
+    `WeeklyBoss.TaskQTY` repeats both the 87-character path and the
+    61-character path inside it, and they are the same repetition counted
+    twice.
+    """
+    text = "\n".join(_render(statements))
+    counted: dict[str, int] = {}
+    for one in _container_reads(text):
+        if len(one) >= _LONG_READ:
+            counted[one] = counted.get(one, 0) + 1
+    found = [one for one, count in counted.items() if count >= _REPEATS]
+    return sorted(found, key=len, reverse=True)
+
+
+def _times(statements: list[Statement], path: str) -> int:
+    """How often this exact read is still spelled out in these statements."""
+    return "\n".join(_render(statements)).count(path)
+
+
+def _container_reads(text: str) -> list[str]:
+    """Every `root.path[...]` read, with its subscripts balanced."""
+    found: list[str] = []
+    for match in _READ_HEAD.finditer(text):
+        end = _read_end(text, match.end() - 1)
+        if end > match.start():
+            found.append(text[match.start() : end])
+    return found
+
+
+def _read_end(text: str, opened: int) -> int:
+    """Where the subscript chain opening at ``opened`` finishes."""
+    position, depth = opened, 0
+    while position < len(text):
+        if text[position] in "([":
+            depth += 1
+        elif text[position] in ")]":
+            depth -= 1
+            if depth == 0:
+                position += 1
+                if position < len(text) and text[position] == "[":
+                    continue
+                return position
+        position += 1
+    return -1
+
+
+def _prefix(path: str) -> str:
+    """The container a read starts from -- `save.PlayerDATABASE`."""
+    return path.split("[", 1)[0]
+
+
+def _written_prefixes(statements: list[Statement]) -> set[str]:
+    """Every container this rule assigns into, at any depth."""
+    written: set[str] = set()
+    for statement in statements:
+        if isinstance(statement, Block):
+            written |= _written_prefixes(statement.body)
+            continue
+        parts = _split_top(statement.text, " = ")
+        if len(parts) < 2:
+            continue
+        written.add(_prefix(parts[0].strip()))
+    return written
+
+
+def _overwritten_path(path: str, written: set[str]) -> bool:
+    """Whether the rule writes anywhere inside, or above, this read.
+
+    Compared as paths rather than as roots. A rule writing `save.DummyList`
+    says nothing about `save.PlayerDATABASE`, and treating every `save.` write
+    as touching every `save.` read refused 14 of the 15 reads worth naming.
+    A write at or above the read's own container is what matters: `save.Thing`
+    and `save.Thing[0].x` both make the read before the write and the read
+    after it two different values.
+    """
+    container = _prefix(path)
+    return any(
+        container.startswith(target) or target.startswith(container)
+        for target in written
+    )
+
+
+def _varies(path: str, statements: list[Statement]) -> bool:
+    """Whether any name the read mentions is assigned anywhere in the rule.
+
+    A loop counter is an assignment like any other, which is what keeps
+    `save.Sailing[3][floor(cache.DNSM.SailzDN + index)]` where it is.
+    """
+    mentioned = set(_NAMES.findall(path))
+    return bool(mentioned & _assigned_names(statements))
+
+
+def _assigned_names(statements: list[Statement]) -> set[str]:
+    """Every bare name this rule writes, counters included."""
+    names: set[str] = set()
+    for statement in statements:
+        if isinstance(statement, Block):
+            counter = _range_counter(statement.header)
+            if counter is not None:
+                names.add(counter)
+            found = _RANGE_LOOP.match(statement.header.strip())
+            if found is not None:
+                names.add(found.group(1))
+            names |= _assigned_names(statement.body)
+            continue
+        parts = _split_top(statement.text, " = ")
+        if len(parts) < 2:
+            continue
+        # Bare names only -- a local, a counter, a temporary. A write to
+        # `save.Thing` is a container write and `_overwritten_path` is the
+        # guard for those; counting its root here would make every read of
+        # anything under `save.` look as though it changed.
+        target = parts[0].strip()
+        if target.isidentifier():
+            names.add(target)
+    return names
+
+
+def _entry_name(path: str, taken: set[str]) -> str:
+    """What the hoisted line is called: the container it reads an entry of."""
+    segments = _LAST_SEGMENT.findall(path)
+    # The *first* segment, which is the container the read starts from.
+    # `save.PlayerDATABASE[str(save.GetPlayersUsernames[...])]` is an entry of
+    # `PlayerDATABASE`; the last segment is `OptionsListAccount`, which is a
+    # container the subscript happens to consult on the way.
+    base = f"{segments[0]}_entry" if segments else "entry"
+    name, suffix = base, 2
+    while name in taken:
+        name, suffix = f"{base}{suffix}", suffix + 1
+    return name
+
+
+def _replace_read(statements: list[Statement], path: str, name: str) -> list[Statement]:
+    return [
+        Block(one.header.replace(path, name), _replace_read(one.body, path, name))
+        if isinstance(one, Block)
+        else Leaf(one.text.replace(path, name))
+        for one in statements
+    ]
+
 def simplify_counted(text: str) -> tuple[str, Spans]:
     """:func:`simplify`, plus what the span pass wrote and what it refused.
 
@@ -404,12 +856,29 @@ def simplify_counted(text: str) -> tuple[str, Spans]:
     """
     lines = text.split("\n")
     statements, _ = _parse(lines, 0, 0)
+    statements = _drop_dead_stores(statements)
     statements = _dealias(statements, {})
     statements = property_guards(statements)
+    # Again, because the guard pass resolves a temporary into the container
+    # it holds and the binding above it is then read by nothing. The first
+    # sweep could not know that: it ran while the guard still named `e`.
+    statements = _drop_dead_stores(statements)
     statements = _loop_idiom(statements)
     statements = _split_chains(statements)
     statements = _collapse(statements)
     statements = _drop_self_assign(statements)
+    statements = _drop_repeats(statements)
+    # After every pass that moves a statement, for the same reason the spans
+    # below are. Renaming earlier changed what the collapse was willing to fold:
+    # in `Breeding.ShinyBonusS` the inner loop's bound `o = len(...)` no longer
+    # folded into its own header once both it and the outer counter were called
+    # `index`, so the fold was refused and the rule came out with two different
+    # values under one name. The shape is settled first; the naming is the last
+    # thing that happens to it.
+    statements = _named_counters(statements)
+    # After the counters, so a hoisted read cannot be given a name the
+    # counter pass is about to hand to a loop.
+    statements = _name_repeats(statements)
     # After the collapse, because that is what puts the loop's real bound into
     # the `range(...)` header -- before it the bound is often still a temporary,
     # and `range(o)` says nothing a reader can use.

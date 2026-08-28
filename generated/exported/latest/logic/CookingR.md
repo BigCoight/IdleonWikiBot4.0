@@ -28,7 +28,28 @@
 cache.DNSM.CookinzzDN1 = 0
 if save.GemItemsPurchased[120] > t:
     cache.DNSM.CookinzzDN1 = 1
-return 5 * (1 + cache.DNSM.CookinzzDN1) * (1 + Summoning("VotingBonusz", 13, 0) / 100) * max(1, cache.DNSM.AlchBubbles.MealSpdz) * max(1, AtomCollider("AtomBonuses", 8, 0)) * (1 + GamingStatType("MSA_Bonus", 1, 0) / 100) * (1 + save.Cooking[floor(t)][7] / 10) * (1 + cache.DNSM.AlchVials.RecCook / 100) * (1 + StampBonus("RecipeCook") / 100) * (1 + MealBonus("Rcook") / 100) * (1 + min(6 * RunCodeOfTypeXforThingY("CardLv", "Boss4A"), 50) / 100) * (1 + MealBonus("KitchenEff") * floor((save.Cooking[floor(t)][6] + (save.Cooking[floor(t)][7] + save.Cooking[floor(t)][8])) / 10) / 100)
+return 5
+    * (1 + cache.DNSM.CookinzzDN1)
+    * (1 + Summoning("VotingBonusz", 13, 0) / 100)
+    * max(1, cache.DNSM.AlchBubbles.MealSpdz)
+    * max(1, AtomCollider("AtomBonuses", 8, 0))
+    * (1 + GamingStatType("MSA_Bonus", 1, 0) / 100)
+    * (1 + save.Cooking[floor(t)][7] / 10)
+    * (1 + cache.DNSM.AlchVials.RecCook / 100)
+    * (1 + StampBonus("RecipeCook") / 100)
+    * (1 + MealBonus("Rcook") / 100)
+    * (1 + min(6 * RunCodeOfTypeXforThingY("CardLv", "Boss4A"), 50) / 100)
+    * (
+        1
+        + MealBonus("KitchenEff")
+        * floor(
+            (
+                save.Cooking[floor(t)][6]
+                + save.Cooking[floor(t)][7]
+                + save.Cooking[floor(t)][8]
+            ) / 10
+        ) / 100
+    )
 ```
 
 **Uses:** `AtomCollider`, `GamingStatType`, `MealBonus`, `RunCodeOfTypeXforThingY`, `StampBonus`, `Summoning`  
@@ -41,8 +62,12 @@ return 5 * (1 + cache.DNSM.CookinzzDN1) * (1 + Summoning("VotingBonusz", 13, 0) 
 ```
 cache.DNSM.CookinPossibleRecps = CookingR("PossibleRecipes2", t, 0)
 cache.DNSM.CookinPossibleRecps = cache.DNSM.CookinPossibleRecps2
-cache.DNSM.CookinPossibleRecpsDN1 = cache.DNSM.CookinPossibleRecps[len(cache.DNSM.CookinPossibleRecps) - 1]
-return 2 * CustomLists.MealINFO[floor(min(66, cache.DNSM.CookinPossibleRecpsDN1))][1] * pow(25, max(0, cache.DNSM.CookinPossibleRecpsDN1 - 66))
+cache.DNSM.CookinPossibleRecpsDN1 = cache.DNSM.CookinPossibleRecps[
+    len(cache.DNSM.CookinPossibleRecps) - 1
+]
+return 2
+    * CustomLists.MealINFO[floor(min(66, cache.DNSM.CookinPossibleRecpsDN1))][1]
+    * pow(25, max(0, cache.DNSM.CookinPossibleRecpsDN1 - 66))
 ```
 
 **Uses:** `CookingR`  
@@ -81,9 +106,15 @@ return cache.DNSM.CookinPossibleRecpsDN2
 ### CookingMealBonusMultioo
 
 ```
-(1 + (MainframeBonus(116) + Breeding("ShinyBonusS", "Nah", 20, -1)) / 100)
-  * (1 + Summoning("WinBonus", 26, 0) / 100)
-  * (1 + 25 * Companions(162 = Wickerlight Spirit) / 100)
+(
+    1
+    + (
+        MainframeBonus(116)
+        + Breeding("ShinyBonusS", "Nah", 20, -1)
+    ) / 100
+)
+    * (1 + Summoning("WinBonus", 26, 0) / 100)
+    * (1 + 25 * Companions(162 = Wickerlight Spirit) / 100)
 ```
 
 **Uses:** `Breeding`, `Companions`, `MainframeBonus`, `Summoning`  
@@ -106,7 +137,66 @@ CustomLists.MealINFO[floor(t)][1]
 cache.DNSM.CookinzzDN1 = 0
 if save.GemItemsPurchased[120] > t:
     cache.DNSM.CookinzzDN1 = 2
-return 10 * (1 + TalentCalc(59 = BLOOD MARROW) / 100) * max(1, FarmingStuffs("CropSCbonus", 3, 0)) * max(1, TalentEnh(146 = APOCALYPSE CHOW)) * (1 + cache.DNSM.CookinzzDN1) * (1 + Summoning("VotingBonusz", 13, 0) / 100) * (1 + Summoning("VaultUpgBonus", 54, 0) / 100) * (1 + MealBonus("zMealFarm") * ceil((save.Lv0[16] + 1) / 50) / 100) * max(1, cache.DNSM.AlchBubbles.MealSpdz) * max(1, AtomCollider("AtomBonuses", 8, 0)) * (1 + GamingStatType("MSA_Bonus", 1, 0) / 100) * (1 + save.Cooking[floor(t)][6] / 10) * (1 + Sailing("ArtifactBonus", 13, 0) / 100) * (1 + Minehead("Button_Bonuses", 7, 0) / 100) * (1 + ArcadeBonus(28 = +{% Cook SPD multi) / 100) * (1 + cache.DNSM.AlchVials["6turtle"] / 100) * (1 + cache.DNSM.AlchVials.MealCook / 100) * (1 + (StampBonus("MealCook") + max(0, MainframeBonus(114))) / 100) * (1 + MealBonus("Mcook") / 100) * (1 + cache.DNSM.StarSigns[58] / 100) * (1 + Summoning("WinBonus", 15, 0) / 100) * (1 + Holes("MonumentROGbonuses", 0, 2) / 100) * max(1, Holes("B_UPG", 56, 0)) * (1 + 5 * RunCodeOfTypeXforThingY("CardLv", "w6c1") / 100) * (1 + Holes("LampBonuses", 0, 0) / 100) * (1 + cache.DNSM.AlchVials["6CookSpd"] / 100) * max(1, MainframeBonus(100)) * (1 + min(6 * RunCodeOfTypeXforThingY("CardLv", "Boss4A") + (20 * AchieveStatus(225 = Le Pretzel Bleu) + 10 * AchieveStatus(224 = Cabbage Patch)), 100) / 100) * (1 + MealBonus("KitchenEff") * floor((save.Cooking[floor(t)][6] + (save.Cooking[floor(t)][7] + save.Cooking[floor(t)][8])) / 10) / 100)
+return 10
+    * (1 + TalentCalc(59 = BLOOD MARROW) / 100)
+    * max(1, FarmingStuffs("CropSCbonus", 3, 0))
+    * max(1, TalentEnh(146 = APOCALYPSE CHOW))
+    * (1 + cache.DNSM.CookinzzDN1)
+    * (1 + Summoning("VotingBonusz", 13, 0) / 100)
+    * (1 + Summoning("VaultUpgBonus", 54, 0) / 100)
+    * (
+        1
+        + MealBonus("zMealFarm")
+        * ceil((save.Lv0[16] + 1) / 50) / 100
+    )
+    * max(1, cache.DNSM.AlchBubbles.MealSpdz)
+    * max(1, AtomCollider("AtomBonuses", 8, 0))
+    * (1 + GamingStatType("MSA_Bonus", 1, 0) / 100)
+    * (1 + save.Cooking[floor(t)][6] / 10)
+    * (1 + Sailing("ArtifactBonus", 13, 0) / 100)
+    * (1 + Minehead("Button_Bonuses", 7, 0) / 100)
+    * (1 + ArcadeBonus(28 = +{% Cook SPD multi) / 100)
+    * (1 + cache.DNSM.AlchVials["6turtle"] / 100)
+    * (1 + cache.DNSM.AlchVials.MealCook / 100)
+    * (
+        1
+        + (
+            StampBonus("MealCook")
+            + max(0, MainframeBonus(114))
+        ) / 100
+    )
+    * (1 + MealBonus("Mcook") / 100)
+    * (1 + cache.DNSM.StarSigns[58] / 100)
+    * (1 + Summoning("WinBonus", 15, 0) / 100)
+    * (1 + Holes("MonumentROGbonuses", 0, 2) / 100)
+    * max(1, Holes("B_UPG", 56, 0))
+    * (1 + 5 * RunCodeOfTypeXforThingY("CardLv", "w6c1") / 100)
+    * (1 + Holes("LampBonuses", 0, 0) / 100)
+    * (1 + cache.DNSM.AlchVials["6CookSpd"] / 100)
+    * max(1, MainframeBonus(100))
+    * (
+        1
+        + min(
+            6
+            * RunCodeOfTypeXforThingY("CardLv", "Boss4A")
+            + (
+                20
+                * AchieveStatus(225 = Le Pretzel Bleu) + 10
+                * AchieveStatus(224 = Cabbage Patch)
+            ), 100
+        ) / 100
+    )
+    * (
+        1
+        + MealBonus("KitchenEff")
+        * floor(
+            (
+                save.Cooking[floor(t)][6]
+                + save.Cooking[floor(t)][7]
+                + save.Cooking[floor(t)][8]
+            ) / 10
+        ) / 100
+    )
 ```
 
 **Uses:** `AchieveStatus`, `ArcadeBonus`, `AtomCollider`, `FarmingStuffs`, `GamingStatType`, `Holes`, `MainframeBonus`, `MealBonus`, `Minehead`, `RunCodeOfTypeXforThingY`, `Sailing`, `StampBonus`, `Summoning`, `TalentCalc`, `TalentEnh`  
@@ -120,7 +210,26 @@ return 10 * (1 + TalentCalc(59 = BLOOD MARROW) / 100) * max(1, FarmingStuffs("Cr
 cache.DNSM.CookinzzDN1 = 0
 if save.GemItemsPurchased[120] > t:
     cache.DNSM.CookinzzDN1 = 40
-return 1 + 1 / ((1 + (cache.DNSM.AlchVials.Kcosts + Labb("SigilBonus", "Blank", 18, 0)) / 100) * (1 + 30 * RandomEvent("FractalIslandBonus", 2, 999) / 100) * (1 + MealBonus("KitchC") / 100) * (1 + cache.DNSM.CookinzzDN1 / 100) * (1 + 0.5 * Breeding("PetArenaBonus", "0", 7, 0))) * (save.Cooking[floor(t)][floor(6 + i)] + 1 + floor(max(0, save.Cooking[floor(t)][floor(6 + i)] - 10) / 2) + pow(max(0, save.Cooking[floor(t)][floor(6 + i)] - 30), 1.2)) * pow(1.02, max(0, save.Cooking[floor(t)][floor(6 + i)] - 60))
+return 1 + 1
+    / (
+        (
+            1
+            + (
+                cache.DNSM.AlchVials.Kcosts
+                + Labb("SigilBonus", "Blank", 18, 0)
+            ) / 100
+        )
+        * (1 + 30 * RandomEvent("FractalIslandBonus", 2, 999) / 100)
+        * (1 + MealBonus("KitchC") / 100)
+        * (1 + cache.DNSM.CookinzzDN1 / 100)
+        * (1 + 0.5 * Breeding("PetArenaBonus", "0", 7, 0))
+    )
+    * (
+        save.Cooking[floor(t)][floor(6 + i)] + 1
+        + floor(max(0, save.Cooking[floor(t)][floor(6 + i)] - 10) / 2)
+        + pow(max(0, save.Cooking[floor(t)][floor(6 + i)] - 30), 1.2)
+    )
+    * pow(1.02, max(0, save.Cooking[floor(t)][floor(6 + i)] - 60))
 ```
 
 **Uses:** `Breeding`, `Labb`, `MealBonus`, `RandomEvent`  
@@ -137,7 +246,10 @@ floor(2 * t + i)
 ### PossibleRecipes
 
 ```
-CookingR("PossibleRecipes2", n.__cast(save.PixelHelperActor[21].behaviors.getBehavior("ActorEvents_510"), cc)._GenINFO[62], 0)
+CookingR(
+    "PossibleRecipes2",
+    n.__cast(save.PixelHelperActor[21].behaviors.getBehavior("ActorEvents_510"), cc)._GenINFO[62], 0
+)
 ```
 
 **Uses:** `CookingR`, `__cast`, `getBehavior`  
@@ -173,7 +285,9 @@ if t != -1:
     if cache.DNSM.CookinPossibleRecpsDN1 > 0.5:
         cache.DNSM.CookinPossibleRecpsDN2 = min(cache.DNSM.CookinPossibleRecpsDN3, 3)
         for i in range(floor(cache.DNSM.CookinPossibleRecpsDN2)):
-            round(min(73, max(0, cache.DNSM.CookinPossibleRecpsDN1 + (i - floor((cache.DNSM.CookinPossibleRecpsDN2 - 1) / 2))))) in cache.DNSM.CookinPossibleRecps or str(round(min(73, max(0, cache.DNSM.CookinPossibleRecpsDN1 + (i - floor((cache.DNSM.CookinPossibleRecpsDN2 - 1) / 2)))))) in CustomLists.RANDOlist[49 = PossibleRecipes2] or round(min(73, max(0, cache.DNSM.CookinPossibleRecpsDN1 + (i - floor((cache.DNSM.CookinPossibleRecpsDN2 - 1) / 2))))) < 74 and cache.DNSM.CookinPossibleRecps.push(round(min(73, max(0, cache.DNSM.CookinPossibleRecpsDN1 + (i - floor((cache.DNSM.CookinPossibleRecpsDN2 - 1) / 2))))))
+            round(min(73, max(0, cache.DNSM.CookinPossibleRecpsDN1
+              + (i - floor((cache.DNSM.CookinPossibleRecpsDN2 - 1) / 2))))) in cache.DNSM.CookinPossibleRecps or str(round(min(73, max(0, cache.DNSM.CookinPossibleRecpsDN1 + (i - floor((cache.DNSM.CookinPossibleRecpsDN2 - 1) / 2)))))) in CustomLists.RANDOlist[49 = PossibleRecipes2] or round(min(73, max(0, cache.DNSM.CookinPossibleRecpsDN1
+              + (i - floor((cache.DNSM.CookinPossibleRecpsDN2 - 1) / 2))))) < 74 and cache.DNSM.CookinPossibleRecps.push(round(min(73, max(0, cache.DNSM.CookinPossibleRecpsDN1 + (i - floor((cache.DNSM.CookinPossibleRecpsDN2 - 1) / 2))))))
 r = []
 cache.DNSM = r
 cache.DNSM.CookinPossibleRecps2 = r

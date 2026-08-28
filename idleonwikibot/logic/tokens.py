@@ -30,18 +30,28 @@ def _tokens(body: str) -> list[str]:
     return TOKEN.findall(body)
 
 
+#: Where a `-` signs the number after it rather than subtracting from what came
+#: before. The tokeniser splits the two, and a fragment then reads
+#: `getbonus2(1, 238, - 1)`, which is a third argument and a stray minus rather
+#: than the negative one the build wrote.
+SIGNS_A_NUMBER = frozenset("([,+-*/%<>=") | {""}
+
+
 def _render(parts: list[str]) -> str:
     """Put tokens back together the way they were written."""
     out = ""
+    signing = False
     for part in parts:
         joined = (
             not out
+            or signing
             or part in ")],."
             or out[-1] in "([."
             # `Companions(31)` and `Lv0[16]`, not `Companions (31)`.
             or (part in "([" and (out[-1].isalnum() or out[-1] in "_)]"))
         )
         out += part if joined else " " + part
+        signing = part == "-" and (out[:-1].rstrip()[-1:] in SIGNS_A_NUMBER)
     return out
 
 

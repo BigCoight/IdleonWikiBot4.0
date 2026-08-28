@@ -12,7 +12,13 @@ from __future__ import annotations
 
 from tree_sitter import Node
 
+from idleonwikibot.logic.blocks import _assignment
 from idleonwikibot.logic.rewrite_base import NodeRenderer, _indent, _unwrap
+
+#: How many arms a returned ternary ladder needs before it is written as
+#: if/elif instead of shown as one value. Two is a choice between two values
+#: and reads fine on a line; three is where the line stops being one.
+_LADDER = 3
 
 
 class Statements(NodeRenderer):
@@ -105,11 +111,20 @@ class Statements(NodeRenderer):
         return f"{hoisted}for ({'; '.join(parts)}):\n{rendered_body}"
 
     def _for_initialiser(self, node: Node) -> str:
-        """The loop's initialisers as their own lines, ending in a newline."""
+        """The loop's initialisers as their own lines, ending in a newline.
+
+        Asks :meth:`_statement` for them, because that is what they are: the
+        compiler welds several with the comma operator and each runs once,
+        before the loop. This was the only caller that reached
+        `_n_sequence_expression` from statement position, and it is the reason
+        that handler used to join with newlines -- which then put a newline
+        inside the brackets of every *condition* holding a comma list. Each
+        position now asks for what it means, and neither has to guess.
+        """
         child = self._field(node, "initializer")
         if child is None:
             return ""
-        rendered = self._node(child).strip().rstrip(";").strip()
+        rendered = self._statement(child).strip().rstrip(";").strip()
         if not rendered:
             return ""
         return rendered + "\n"
@@ -158,18 +173,97 @@ class Statements(NodeRenderer):
         return self._statement(node.named_children[0])
 
     def _n_sequence_expression(self, node: Node) -> str:
-        # The comma operator in statement position is just several statements run
-        # in turn, so each element is rendered as a statement -- which is what lets
-        # a short-circuit buried in a comma list still become an `if`.
+        # **This is the value position.** A comma list standing as a statement
+        # never arrives here: `_statement` matches `sequence_expression` itself
+        # and renders each element on its own line, which is what lets a
+        # short-circuit buried in a comma list become an `if`. Everything that
+        # reaches *this* handler came through `_node`, where the comma list is
+        # a value -- one value, being the last element, with the ones before it
+        # evaluated for their effects.
+        #
+        # It rendered them as statements anyway, joined by newlines, and so put
+        # a newline inside the brackets of whatever was asking for the value:
+        #
+        #     for (i < round(SushiStuff("MaxTier", 0, 0) + 1) and (n = i++
+        #     save.Sushi[5][n] >= 0)):
+        #
+        # Neither line's brackets balance, so neither is anything a reader can
+        # follow -- and the peephole parses this text back by indentation, so
+        # neither is anything a later pass can read either. 17 rules were cut
+        # in half this way. Joined with commas, as the game wrote it.
         #
         # Empties are dropped rather than joined. An element that only writes a
         # name already substituted away renders as nothing, and joining nothing
         # leaves a blank line -- or, where the whole sequence is an operand of
         # an `or`, a line ending on a bare `or` with its right side on the next.
-        return "\n".join(
+        #
+        # `X = X` goes with them, and it is the same thing one step later: the
+        # de-aliaser substitutes a container into the very line that named it,
+        # so `e = cache.DNSM` becomes `cache.DNSM = cache.DNSM`. Reading a path
+        # and writing it straight back is not a write. `simplify._drop_self_assign`
+        # catches these in statement position; **a sequence used as a *value*
+        # never reaches it**, and 12 rules on 1.20b opened with
+        # `then (cache.DNSM = cache.DNSM` -- one of them corrupting the whole
+        # `else` branch of `CauldronStats.ResearchSpeed`.
+        # Rendered with `_node` and not `_statement`, for the same reason the
+        # join is a comma: an element of a value is a value. `_statement` turns
+        # a `&&` into an `if` block, and comma-joining a block put a header and
+        # a body on the same line inside the brackets of the condition asking
+        # for the value -- `and (if cache.DNSM.NjaDN22 == -1 ...:` in
+        # `Ninja.GenerateItem`. The two filters `_statement` applied are kept:
+        # an assignment nothing reads is still dropped, and so is a write that
+        # writes what was already there.
+        return ", ".join(
             rendered
-            for rendered in (self._statement(c) for c in node.named_children)
-            if rendered
+            for rendered in (
+                self._node(child)
+                for child in node.named_children
+                if not self._is_dead_assignment(child)
+            )
+            if rendered and not _writes_nothing(rendered)
+        )
+
+    def _receiver_binding(self, node: Node) -> str | None:
+        """`(e = D).h.X = v` as the two statements it is.
+
+        The compiler parks a container in a temporary *while* writing through
+        it. Rendered as one line it came out `e = cache.DNSM.X = v`, which
+        reads as a chain -- and the peephole then split that chain the way
+        chains split, into `e = v` and `cache.DNSM.X = v`. So the page carried
+        a write to `e` that never happens, and once the de-aliaser resolved the
+        temporary it read `cache.DNSM = v`: a claim that the whole cache had
+        been replaced by one value. 12 rules said it.
+
+        What the game does is bind the temporary and write through the
+        container: `e = cache.DNSM` and `cache.DNSM.X = v`. The de-aliaser then
+        substitutes the temporary and drops the dead binding, which is how
+        every other alias in this corpus is already handled.
+        """
+        if node.type != "assignment_expression":
+            return None
+        left = self._field(node, "left")
+        right = self._field(node, "right")
+        if left is None or right is None:
+            return None
+        inner = _receiver_assignment(left)
+        if inner is None:
+            return None
+        target = self._field(inner, "left")
+        value = self._field(inner, "right")
+        if target is None or value is None:
+            return None
+        bound, container = self._target(target), self._node(value)
+        # The path with the binding still in it, so the tail can be taken off
+        # it rather than rebuilt from source -- the source carries the engine's
+        # `.h` and its casts, and this is the rendered spelling.
+        rendered = self._node(left)
+        prefix = f"{bound} = {container}"
+        if not rendered.startswith(prefix):
+            return None
+        tail = rendered[len(prefix) :]
+        return (
+            f"{bound} = {container}\n"
+            f"{container}{tail} = {self._node(right)}"
         )
 
     def _statement(self, node: Node) -> str:
@@ -187,6 +281,9 @@ class Statements(NodeRenderer):
         """
         if node.type == "parenthesized_expression" and len(node.named_children) == 1:
             return self._statement(node.named_children[0])
+        bound = self._receiver_binding(node)
+        if bound is not None:
+            return bound
         if node.type == "sequence_expression":
             return "\n".join(
                 rendered
@@ -206,6 +303,22 @@ class Statements(NodeRenderer):
                 and self.text(op) == "&&"
             ):
                 return f"if {self._node(left)}:\n{_indent(self._block_body(right))}"
+            # `a || b` in statement position is the same guard negated: the game
+            # runs the right side only when the left is *false*. Decision 51 took
+            # `&&` and left this, so `cache.DNSM.TotKngdSt is set or (e = ..., ...)`
+            # printed as a line ending on a bare `or` with its block below it --
+            # four rules on 1.20b, and the memoisation guard is exactly the shape
+            # a reader most needs to see as a guard.
+            if (
+                op is not None
+                and left is not None
+                and right is not None
+                and self.text(op) == "||"
+            ):
+                return (
+                    f"if {_negated(self._node(left))}:"
+                    f"\n{_indent(self._block_body(right))}"
+                )
         if node.type == "ternary_expression":
             rendered = self._ternary_statement(node)
             if rendered is not None:
@@ -256,11 +369,155 @@ class Statements(NodeRenderer):
         # comma operator is the compiler welding statements onto the returned
         # value; splitting them back out is the same lift as a sequence condition.
         if child.type == "sequence_expression":
-            *lifted, last = child.named_children
-            prefix = "".join(
-                f"{rendered}\n"
-                for rendered in (self._statement(c) for c in lifted)
-                if rendered
-            )
-            return f"{prefix}return {self._node(last)}"
+            return self._returned(child)
+        if child.type == "ternary_expression" and self._unfolds(child):
+            return self._returned_branches(child)
         return f"return {self._node(child)}"
+
+    def _branch_runs_statements(self, node: Node) -> bool:
+        """Whether either arm of a `?:` is a comma list rather than a value.
+
+        `return x ? (a, b, v) : w` is an if/else the compiler wrote inline, and
+        printing it inline puts *statements* after the word `then` -- an
+        indented block inside a bracket opened on the `return` line, which is a
+        shape a reader cannot follow at all. Measured on 1.20b: **11 rules**,
+        and it is where every surviving `cache.DNSM = cache.DNSM` lived, because
+        a statement stranded inside an expression never reaches the peephole
+        that drops one.
+        """
+        for label in ("consequence", "alternative"):
+            branch = self._field(node, label)
+            if branch is None:
+                continue
+            if _unwrap(branch).type == "sequence_expression":
+                return True
+            if branch.type == "ternary_expression" and self._branch_runs_statements(
+                branch
+            ):
+                return True
+        return False
+
+    def _unfolds(self, node: Node) -> bool:
+        """Whether a returned `?:` should be written as if/elif rather than shown.
+
+        Two reasons, and either is enough. An arm that runs statements has to
+        be unfolded whatever its length, because printing it inline puts an
+        indented block inside a bracket opened on the `return` line
+        (:meth:`_branch_runs_statements`). A ladder of three or more arms is
+        unfolded because of what it does to the line: `Minehead.Button_uHave`
+        chains 59 of them and came out as a single 2,568-character line reading
+        `if t == 0 then ... else if t == 1 then ... else if t == 2 then ...`.
+
+        Two arms are left alone. `if x then a else b` is a choice between two
+        values, it fits on a line, and unfolding it into four would be spending
+        a reader's attention to say less.
+        """
+        return self._branch_runs_statements(node) or _ladder_arms(node) >= _LADDER
+
+    def _returned_branches(self, node: Node) -> str:
+        """One `?:` whose arms run statements, as the if/else it always was.
+
+        Each arm keeps its own statements and ends in its own `return`, so the
+        value is where a reader looks for it. An arm that is itself such a `?:`
+        chains to `elif`, the way :meth:`_statement` already flattens one.
+        """
+        condition = self._field(node, "condition")
+        consequence = self._field(node, "consequence")
+        alternative = self._field(node, "alternative")
+        if condition is None or consequence is None or alternative is None:
+            return f"return {self._node(node)}"
+        out = f"if {self._node(condition)}:\n{_indent(self._returned(consequence))}"
+        # Once a ladder is being unfolded, the whole of it unfolds. Chaining
+        # only the arms that themselves qualify would open a ladder at the top
+        # and leave the remaining 58 arms inline on one line below it, which is
+        # the shape this is here to get rid of.
+        if alternative.type == "ternary_expression":
+            return out + "\nel" + self._returned_branches(alternative)
+        return out + f"\nelse:\n{_indent(self._returned(alternative))}"
+
+    def _returned(self, node: Node) -> str:
+        """What a `return` reaches: its statements, then the value.
+
+        Called for the whole returned expression and again for each arm of a
+        `?:`, which is what lets `return (a, b, x ? (c, v) : w)` come out as
+        three statements and an if/else rather than as a bracket opened on the
+        `return` line and closed six lines below it.
+        """
+        inner = _unwrap(node)
+        if inner.type == "ternary_expression" and self._unfolds(inner):
+            return self._returned_branches(inner)
+        if inner.type != "sequence_expression":
+            return f"return {self._node(inner)}"
+        *lifted, last = inner.named_children
+        prefix = "".join(
+            f"{rendered}\n"
+            for rendered in (self._statement(one) for one in lifted)
+            if rendered and not _writes_nothing(rendered)
+        )
+        return f"{prefix}{self._returned(last)}"
+
+
+
+def _ladder_arms(node: Node) -> int:
+    """How many choices this returned expression makes, wherever they sit.
+
+    Counted over the whole subtree rather than down the else side alone,
+    because the compiler nests them either way. `Holes.WellOpal_cost` is
+    `A ? (B ? 6 : C ? 60 : X) : Y` -- two arms on the else side, so an else-side
+    count says "leave it", and the ladder it is hiding renders as 190
+    characters on one line. Three choices is three choices whichever arm they
+    are written into.
+    """
+    arms = 0
+    pending = [node]
+    while pending:
+        current = pending.pop()
+        if current.type == "ternary_expression":
+            arms += 1
+        pending.extend(current.named_children)
+    return arms
+
+
+def _receiver_assignment(node: Node) -> Node | None:
+    """The assignment a place is written *through*, if there is one.
+
+    Walks down the object side of `(e = D).h.X[0]` to whatever the path starts
+    at, and answers only when that is a bracketed assignment.
+    """
+    current = node
+    while current.type in ("member_expression", "subscript_expression"):
+        objected = current.child_by_field_name("object")
+        if objected is None:
+            return None
+        current = objected
+    if current.type != "parenthesized_expression" or len(current.named_children) != 1:
+        return None
+    inner = current.named_children[0]
+    return inner if inner.type == "assignment_expression" else None
+
+def _writes_nothing(rendered: str) -> bool:
+    """Whether a rendered statement is `X = X`, which writes nothing.
+
+    One line, because it is asked in two places -- a sequence used as a value
+    and the prefix lifted out of `return (a, b, c)` -- and two spellings of "is
+    this a no-op" is one more than the number that can be right.
+    """
+    assignment = _assignment(rendered)
+    return assignment is not None and assignment[0] == assignment[1]
+
+
+def _negated(condition: str) -> str:
+    """The opposite of a rendered condition, said the way the page says it.
+
+    `not X is set` is the machine's negation and `X is not set` is the one this
+    project already writes (Task 11's decision B, which is why the guard reads
+    `is not set` rather than `is not cached`). The pairs are flipped in place;
+    anything else takes a `not`, bracketed where a word operator would otherwise
+    bind it loosely.
+    """
+    for said, opposite in ((" is not set", " is set"), (" is set", " is not set")):
+        if condition.endswith(said):
+            return condition[: -len(said)] + opposite
+    if any(f" {word} " in condition for word in ("and", "or", "is", "in", "not")):
+        return f"not ({condition})"
+    return f"not {condition}"

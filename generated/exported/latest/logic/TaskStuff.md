@@ -24,7 +24,10 @@ for t in range(7):
     for s in range(len(save.Tasks[3][floor(cache.DNSM.taskppNum)])):
         if (save.Tasks[3][floor(cache.DNSM.taskppNum)][s] == 1):
             cache.DNSM.taskppNum2 += 1
-return round(n.__cast(save.PixelHelperActor[6].behaviors.getBehavior("ActorEvents_312"), jb)._GenINFO[18] - cache.DNSM.taskppNum2)
+return round(
+    n.__cast(save.PixelHelperActor[6].behaviors.getBehavior("ActorEvents_312"), jb)._GenINFO[18]
+    - cache.DNSM.taskppNum2
+)
 ```
 
 **Uses:** `__cast`, `getBehavior`  
@@ -59,8 +62,9 @@ return round(cache.DNSM.taskppNum2)
 **Inputs:** `t`
 
 ```
-if t == 1 then round(TaskStuff("UnlockPtsFORMULA", n.__cast(save.PixelHelperActor[6].behaviors.getBehavior("ActorEvents_312"), jb)._GenINFO[18], "0")) else round(TaskStuff("UnlockPtsFORMULA", round(n.__cast(save.PixelHelperActor[6].behaviors.getBehavior("ActorEvents_312"), jb)._GenINFO[18]
-  + 1), "0"))
+if t == 1 then round(TaskStuff("UnlockPtsFORMULA", n.__cast(save.PixelHelperActor[6].behaviors.getBehavior("ActorEvents_312"), jb)._GenINFO[18], "0"))
+    else round(TaskStuff("UnlockPtsFORMULA", round(n.__cast(save.PixelHelperActor[6].behaviors.getBehavior("ActorEvents_312"), jb)._GenINFO[18]
+      + 1), "0"))
 ```
 
 **Uses:** `TaskStuff`, `__cast`, `getBehavior`  
@@ -73,7 +77,10 @@ if t == 1 then round(TaskStuff("UnlockPtsFORMULA", n.__cast(save.PixelHelperActo
 ```
 cache.DNSM.taskppNum3 = 1
 for t in range(6):
-    if round(n.__cast(save.PixelHelperActor[6].behaviors.getBehavior("ActorEvents_312"), jb)._GenINFO[20][t] - TaskStuff("RecipesUnlockedNUM", 0, "0")) <= 0 and save.CurrenciesOwned.AnvilTabsOwned > t + 1:
+    if round(
+        n.__cast(save.PixelHelperActor[6].behaviors.getBehavior("ActorEvents_312"), jb)._GenINFO[20][t]
+        - TaskStuff("RecipesUnlockedNUM", 0, "0")
+    ) <= 0 and save.CurrenciesOwned.AnvilTabsOwned > t + 1:
         cache.DNSM.taskppNum3 += 1
 return round(cache.DNSM.taskppNum3)
 ```
@@ -93,7 +100,8 @@ for t in range(150):
     cache.DNSM.taskppNum = 10 * (t + 1)
     if TaskStuff("UnlockPtsFORMULA", cache.DNSM.taskppNum, "0") > save.Tasks[4][0]:
         for s in range(10):
-            if !(TaskStuff("UnlockPtsFORMULA", cache.DNSM.taskppNum - (s + 1), "0") > save.Tasks[4][0]):
+            if !(TaskStuff("UnlockPtsFORMULA", cache.DNSM.taskppNum
+              - (s + 1), "0") > save.Tasks[4][0]):
                 cache.DNSM.taskppNum2 = cache.DNSM.taskppNum - (s + 1)
                 break
     if (cache.DNSM.taskppNum2 > -1):

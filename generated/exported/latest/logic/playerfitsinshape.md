@@ -17,7 +17,11 @@
 ```
 r = str(save.UserInfo[0])
 r = str(save.UserInfo[0])
-return if DistanceEqn(t, n, save.OtherPlayers[r].getXCenter(), save.OtherPlayers[r].getYCenter()) < i then "yes" else "no"
+return if DistanceEqn(
+    t, n,
+    save.OtherPlayers[r].getXCenter(),
+    save.OtherPlayers[r].getYCenter()
+) < i then "yes" else "no"
 ```
 
 **Uses:** `DistanceEqn`, `getXCenter`, `getYCenter`  

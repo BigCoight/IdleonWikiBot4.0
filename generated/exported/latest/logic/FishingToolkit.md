@@ -18,9 +18,11 @@
 ### D1
 
 ```
-max(0, cache.DNSM.FishTKdl[1] + EtcBonus("12" = YELLOW DEPTH)
-  + cache.DNSM.FishTKdl2[1] - FishingToolkit("D0")
-  / 3)
+max(
+    0, cache.DNSM.FishTKdl[1]
+    + EtcBonus("12" = YELLOW DEPTH)
+    + cache.DNSM.FishTKdl2[1] - FishingToolkit("D0") / 3
+)
 ```
 
 **Uses:** `EtcBonus`, `FishingToolkit`  
@@ -29,9 +31,11 @@ max(0, cache.DNSM.FishTKdl[1] + EtcBonus("12" = YELLOW DEPTH)
 ### D2
 
 ```
-max(0, cache.DNSM.FishTKdl[2] + EtcBonus("13" = RED DEPTH)
-  + cache.DNSM.FishTKdl2[2] - FishingToolkit("D0")
-  / 3)
+max(
+    0, cache.DNSM.FishTKdl[2]
+    + EtcBonus("13" = RED DEPTH)
+    + cache.DNSM.FishTKdl2[2] - FishingToolkit("D0") / 3
+)
 ```
 
 **Uses:** `EtcBonus`, `FishingToolkit`  
@@ -40,9 +44,11 @@ max(0, cache.DNSM.FishTKdl[2] + EtcBonus("13" = RED DEPTH)
 ### D3
 
 ```
-max(0, cache.DNSM.FishTKdl[3] + EtcBonus("14" = PURPLE DEPTH)
-  + cache.DNSM.FishTKdl2[3] - FishingToolkit("D0")
-  / 3)
+max(
+    0, cache.DNSM.FishTKdl[3]
+    + EtcBonus("14" = PURPLE DEPTH)
+    + cache.DNSM.FishTKdl2[3] - FishingToolkit("D0") / 3
+)
 ```
 
 **Uses:** `EtcBonus`, `FishingToolkit`  

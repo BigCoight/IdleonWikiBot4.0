@@ -13,7 +13,12 @@ from dataclasses import dataclass
 from typing import Any
 
 from idleonwikibot.extract.errors import SectionNotFound
-from idleonwikibot.repos.overrides import SaveIndex, load, save_indexes
+from idleonwikibot.repos.overrides import (
+    SaveIndex,
+    load,
+    save_indexes,
+    shared_index_names,
+)
 from idleonwikibot.repos.version import Version
 
 #: Long enough to identify what a number refers to, short enough that the
@@ -197,13 +202,22 @@ class Annotator:
         ``save.Research[12]`` is the player's research levels, nothing to do with
         entry 12 of the ``Research`` table -- so naming it from the table would
         put a confidently wrong label on it.
+
+        A label claiming more than one slot of its section is not printed
+        either, for the same reason. The name is worked out from the rule that
+        reads the slot, and when one rule reads five of them --
+        ``MapDetails`` at 1, 53, 116, 158 and 205, all read by
+        ``WeeklyBoss.TaskQTY`` -- the label reads as a name for each and
+        identifies none. Those slots go to `docs/unknown-indexes.md` instead,
+        which is where a slot nothing names belongs.
         """
         known = self.section_indexes()
+        shared = shared_index_names()
 
         def replace(match: re.Match[str]) -> str:
             section, index = match.group(1), int(match.group(2))
             name = known.get((section, index))
-            if name is None or name == section:
+            if name is None or name == section or (section, name) in shared:
                 return match.group(0)
             return f"{section}[{index} = {name}]"
 

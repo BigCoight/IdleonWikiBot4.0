@@ -7,6 +7,8 @@ read in the body, a value used twice -- are pinned as things it declines to touc
 
 from __future__ import annotations
 
+from idleonwikibot.logic.blocks import _parse, _render
+from idleonwikibot.logic.guards import property_guards
 from idleonwikibot.logic.simplify import simplify
 
 
@@ -39,42 +41,49 @@ class TestLoopIdiom:
     `range(9)` is `save.X[0..8]`. The expectations were updated on purpose: the
     body is what these say about the conversion, and the span is a statement
     about the same loop from `tests/test_spans.py`.
+
+    They were updated on purpose a second time, in Task 33. The counter is no
+    longer whichever letter the compiler happened to number its locals with:
+    it reads `index`. What these tests say about the conversion -- the bound,
+    the hoisted initialiser, the counter that is still read and so blocks it --
+    is unchanged, and only the counter's spelling moved. The rename has its own
+    tests below.
     """
 
     def test_a_counted_loop_becomes_a_range(self) -> None:
         text = "for (i = 0; i < 9):\n    s = i++\n    save.X[s] = 1"
         assert simplify(text) == (
-            "for s in range(9): # walks save.X[0..8]\n    save.X[s] = 1"
+            "for index in range(9): # walks save.X[0..8]\n    save.X[index] = 1"
         )
 
     def test_an_inclusive_bound_adds_one(self) -> None:
         text = "for (i = 0; i <= 5):\n    s = i++\n    save.X[s] = 1"
         assert simplify(text) == (
-            "for s in range(5 + 1): # walks save.X[0..5]\n    save.X[s] = 1"
+            "for index in range(5 + 1): # walks save.X[0..5]\n    save.X[index] = 1"
         )
 
     def test_an_expression_bound_is_kept(self) -> None:
         text = "for (i = 0; i < save.Meals[0].length):\n    s = i++\n    save.X[s] = 1"
         assert simplify(text) == (
-            "for s in range(save.Meals[0].length):"
+            "for index in range(save.Meals[0].length):"
             " # walks save.X[0..save.Meals[0].length - 1]\n"
-            "    save.X[s] = 1"
+            "    save.X[index] = 1"
         )
 
     def test_a_chained_init_hoists_its_container_half(self) -> None:
         text = "for (i = save.DNSM.Calc = 0; i < 9):\n    s = i++\n    save.X[s] = 1"
         assert simplify(text) == (
             "save.DNSM.Calc = 0\n"
-            "for s in range(9): # walks save.X[0..8]\n"
-            "    save.X[s] = 1"
+            "for index in range(9): # walks save.X[0..8]\n"
+            "    save.X[index] = 1"
         )
 
     def test_a_preceding_chained_init_is_adopted(self) -> None:
         text = "i = save.DNSM.Calc = 0\nfor (i < 9):\n    s = i++\n    save.X[s] = 1"
         assert simplify(text) == (
             "save.DNSM.Calc = 0\n"
-            "for s in range(9): # walks save.X[0..8]\n"
-            "    save.X[s] = 1"
+            "for index in range(9): # walks save.X[0..8]\n"
+            "    save.X[index] = 1"
         )
 
     def test_a_counter_still_read_in_the_body_is_not_a_plain_loop(self) -> None:
@@ -82,6 +91,51 @@ class TestLoopIdiom:
         # left as it was rather than quietly changed.
         text = "for (i = 0; i < 9):\n    s = i++\n    save.X = i"
         assert simplify(text).startswith("for (")
+
+
+class TestACounterIsNamed:
+    """A compiler letter is not a name (decision 22), and a loop counter is the
+    one place this package can supply a real one without guessing.
+
+    Everywhere else, inventing a name would be claiming to know what a value
+    means. Here the meaning is exhaustive and comes from the `for` itself: a
+    counter over `range(N)` is an index into whatever the body subscripts, and
+    `index` says so. 129 rules read better for it; the letters `s`, `r`, `i`
+    and `t` carried no information at all. The other 34 keep their letter,
+    because something after the loop still reads it.
+    """
+
+    def test_a_counter_reads_as_an_index(self) -> None:
+        text = "for s in range(4):\n    save.X[s] = 1"
+        assert simplify(text).startswith("for index in range(4):")
+
+    def test_a_second_loop_is_numbered_rather_than_reused(self) -> None:
+        # Numbered across the rule, not per nesting level. Two loops sharing
+        # the name would read as one thing being counted twice.
+        text = (
+            "for s in range(4):\n"
+            "    for i in range(3):\n"
+            "        save.X[s] = save.Y[i]"
+        )
+        rendered = simplify(text)
+        assert "for index in range(4):" in rendered
+        assert "for index2 in range(3):" in rendered
+        assert "save.X[index] = save.Y[index2]" in rendered
+
+    def test_a_counter_read_after_its_loop_keeps_its_name(self) -> None:
+        # The rename is local to the loop. A counter the following statements
+        # still read is not the loop's to rename, and renaming only the header
+        # would leave the read below pointing at nothing.
+        text = "for s in range(4):\n    save.X[s] = 1\nsave.Z = s"
+        assert "for s in range(4):" in simplify(text)
+        assert simplify(text).endswith("save.Z = s")
+
+    def test_a_loop_the_range_idiom_could_not_read_is_left_alone(self) -> None:
+        # No range means no proof the letter is an index, so there is nothing
+        # to claim and the letter stays.
+        text = "for (s < 4):\n    save.X[s] = 1\n    o = s++"
+        assert "s" in simplify(text)
+        assert "index" not in simplify(text)
 
 
 class TestChainedAssignment:
@@ -210,7 +264,7 @@ class TestAnInitialiserHoistedOutOfAHeader:
         # absorbed it.
         text = "s = 0\ncache.DNSM.K = 1\nfor (s < 4):\n    o = s++\n    save.Y = o"
         assert simplify(text) == (
-            "cache.DNSM.K = 1\nfor o in range(4):\n    save.Y = o"
+            "cache.DNSM.K = 1\nfor index in range(4):\n    save.Y = index"
         )
 
     def test_the_scan_stops_at_a_statement_that_reads_the_counter(self) -> None:
@@ -250,5 +304,194 @@ class TestTheCollapseWillNotStrandAName:
         # than a bare container path, or the de-alias pass claims it first and
         # substitutes it everywhere -- which is a different transform and a safe
         # one, since re-reading a container gives the same container.
-        text = "s = save.A[0] + 1\nfor r in range(s):\n    save.Y = s"
+        text = "s = save.A[0] + 1\nfor index in range(s):\n    save.Y = s"
         assert simplify(text) == text
+
+
+def _lines(*statements: str) -> str:
+    """A rule body from its statements, so no fixture has to spell an escape."""
+    return "\n".join(statements)
+
+
+class TestADeadRepeat:
+    """The compiler sets one scratch name twice in a row, and the second is dead.
+
+    The name is read twice in each fixture, so the collapse pass leaves it
+    standing and what is under test is the repeat and nothing else.
+    """
+
+    def test_an_identical_assignment_just_before_is_dropped(self) -> None:
+        # `_ = str(save.UserInfo[0])` twice running. 23 such lines across 1.20b
+        # once the Haxe cast around the use was gone and the inliner stopped
+        # swallowing the first of them.
+        body = _lines(
+            "_ = str(save.UserInfo[0])",
+            "_ = str(save.UserInfo[0])",
+            "return save.A[_] + save.B[_]",
+        )
+        assert simplify(body) == _lines(
+            "_ = str(save.UserInfo[0])", "return save.A[_] + save.B[_]"
+        )
+
+    def test_a_repeat_of_something_that_writes_is_kept(self) -> None:
+        # A `_customBlock_` call writes to the game's own cache, so a second one
+        # is a second write, and dropping it would be dropping that.
+        body = _lines(
+            's = Summoning("VaultUpgBonus", 5, 0)',
+            's = Summoning("VaultUpgBonus", 5, 0)',
+            "return save.A[s] + save.B[s]",
+        )
+        assert simplify(body) == body
+
+    def test_a_value_overwritten_before_it_is_read_is_dropped(self) -> None:
+        # Not the same rule as the repeat above and worth its own line: the two
+        # values differ, so this is not "said twice" -- it is a store nothing
+        # ever sees, which is dead whatever the two values are. Only where the
+        # right-hand side can be skipped; a call that writes to the game's cache
+        # is kept, which the test above pins.
+        body = _lines(
+            "_ = str(save.UserInfo[0])",
+            "_ = str(save.UserInfo[1])",
+            "return save.A[_] + save.B[_]",
+        )
+        assert simplify(body) == _lines(
+            "_ = str(save.UserInfo[1])", "return save.A[_] + save.B[_]"
+        )
+
+
+class TestALongReadSpelledOverAndOver:
+    """`WeeklyBoss.TaskQTY` answers 17 of its 26 questions with the same 87
+    characters and a different final index.
+
+    The prefix is identical on every branch; the index is the only thing that
+    differs and the only thing a reader is there to find. Named once at the
+    top, each branch is `return PlayerDATABASE_entry.Lv0[1]`.
+
+    Named after what it is made of -- an entry of `PlayerDATABASE` -- and
+    nothing else. `chosen` or `this_player` would be a guess about meaning of
+    exactly the kind decision 22 refuses.
+
+    The refusals matter more than the fold, because a name lifted above a loop
+    is one value standing for many.
+    """
+
+    def test_a_read_on_every_branch_is_named_once(self) -> None:
+        text = _lines(
+            "if t == 0:",
+            "    return save.PlayerDATABASE[str(save.GetPlayersUsernames[floor(save.OptionsListAccount[185])])].Lv0[1]",
+            "if t == 1:",
+            "    return save.PlayerDATABASE[str(save.GetPlayersUsernames[floor(save.OptionsListAccount[185])])].Lv0[4]",
+            "else:",
+            "    return save.PlayerDATABASE[str(save.GetPlayersUsernames[floor(save.OptionsListAccount[185])])].Lv0[9]",
+        )
+        out = simplify(text)
+        assert out.startswith("PlayerDATABASE_entry = save.PlayerDATABASE[str(save.GetPlayersUsernames[floor(save.OptionsListAccount[185])])]")
+        assert "return PlayerDATABASE_entry.Lv0[1]" in out
+        assert out.count("save.PlayerDATABASE[str(save.GetPlayersUsernames[floor(save.OptionsListAccount[185])])]") == 1
+
+    def test_the_name_comes_from_the_container_it_starts_at(self) -> None:
+        # Not from the last container the subscript consults on the way, which
+        # is `OptionsListAccount` here and names the wrong thing entirely.
+        out = simplify(
+            _lines("save.A = save.PlayerDATABASE[str(save.GetPlayersUsernames[floor(save.OptionsListAccount[185])])]", "save.B = save.PlayerDATABASE[str(save.GetPlayersUsernames[floor(save.OptionsListAccount[185])])]", "save.C = save.PlayerDATABASE[str(save.GetPlayersUsernames[floor(save.OptionsListAccount[185])])]")
+        )
+        assert out.startswith("PlayerDATABASE_entry = ")
+
+    def test_a_read_that_changes_each_time_round_is_left_alone(self) -> None:
+        # `Sailing.ArtifactChance` reads a different slot every iteration. A
+        # name lifted above the loop would be one value standing for many.
+        text = _lines(
+            "for index in range(4):",
+            "    a = save.Sailing[3][floor(cache.DNSM.SailzDNzzzz + index)]",
+            "    b = save.Sailing[3][floor(cache.DNSM.SailzDNzzzz + index)]",
+            "    c = save.Sailing[3][floor(cache.DNSM.SailzDNzzzz + index)]",
+        )
+        assert "_entry" not in simplify(text)
+
+    def test_a_read_whose_container_the_rule_writes_is_left_alone(self) -> None:
+        # If the rule assigns into `save.Thing`, the read before the write and
+        # the read after it are two different values.
+        text = _lines(
+            "a = save.ThingyThingyThing[floor(save.SomeOtherLongThing[2])]",
+            "b = save.ThingyThingyThing[floor(save.SomeOtherLongThing[2])]",
+            "save.ThingyThingyThing = 1",
+            "c = save.ThingyThingyThing[floor(save.SomeOtherLongThing[2])]",
+        )
+        assert "_entry" not in simplify(text)
+
+    def test_a_read_spelled_twice_is_not_yet_a_pattern(self) -> None:
+        text = _lines("save.A = save.PlayerDATABASE[str(save.GetPlayersUsernames[floor(save.OptionsListAccount[185])])]", "save.B = save.PlayerDATABASE[str(save.GetPlayersUsernames[floor(save.OptionsListAccount[185])])]")
+        assert "_entry" not in simplify(text)
+
+    def test_a_short_read_is_shorter_than_a_name_for_it(self) -> None:
+        text = _lines("a = save.X[0]", "b = save.X[0]", "c = save.X[0]")
+        assert "_entry" not in simplify(text)
+
+
+class TestAGuardOnATemporary:
+    """The de-aliaser cannot always substitute the temporary away.
+
+    It refuses when a name is given two different things -- `SushiStuff.UniqueSushi`
+    gives `e` the cache and then a loop bound -- and that refusal is what stopped
+    twelve branches being emptied, so it stays. But it left the guard reading
+    `hasOwnProperty(e, "K")` with nothing able to tell a cache from a save
+    attribute, and **9 cache probes came out as membership tests**: the wording
+    decision 65 exists to avoid, because it says *does this key exist* where the
+    game is asking *has this been worked out yet*.
+
+    So the guard looks up what the name is holding, which is what a reader does
+    with the line above.
+    """
+
+    def test_a_guard_on_a_bound_cache_reads_as_a_cache_probe(self) -> None:
+        statements, _ = _parse(
+            [
+                "e = cache.DNSM",
+                'if !Object.prototype.hasOwnProperty.call(e, "K"):',
+                "    save.X = 1",
+            ],
+            0,
+            0,
+        )
+        out = "\n".join(_render(property_guards(statements)))
+        assert "if cache.DNSM.K is not set:" in out
+
+    def test_a_guard_on_a_bound_save_attribute_reads_as_membership(self) -> None:
+        # The other half of decision 65: on an ordinary container the call
+        # really is asking whether a key is present.
+        statements, _ = _parse(
+            [
+                "e = save.Thing",
+                'if Object.prototype.hasOwnProperty.call(e, "K"):',
+                "    save.X = 1",
+            ],
+            0,
+            0,
+        )
+        out = "\n".join(_render(property_guards(statements)))
+        assert 'if "K" in save.Thing:' in out
+
+    def test_a_rebound_name_is_not_the_container_any_more(self) -> None:
+        # `UniqueSushi` gives `e` the cache and then a loop bound. A guard
+        # below the second one is not asking about the cache.
+        statements, _ = _parse(
+            [
+                "e = cache.DNSM",
+                "e = round(9)",
+                'if Object.prototype.hasOwnProperty.call(e, "K"):',
+                "    save.X = 1",
+            ],
+            0,
+            0,
+        )
+        out = "\n".join(_render(property_guards(statements)))
+        assert 'if "K" in e:' in out
+
+    def test_a_name_bound_to_nothing_is_left_as_it_is(self) -> None:
+        statements, _ = _parse(
+            ['if Object.prototype.hasOwnProperty.call(e, "K"):', "    save.X = 1"],
+            0,
+            0,
+        )
+        out = "\n".join(_render(property_guards(statements)))
+        assert 'if "K" in e:' in out

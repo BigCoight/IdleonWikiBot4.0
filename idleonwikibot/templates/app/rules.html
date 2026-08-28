@@ -51,7 +51,10 @@ function apply() {
     if (residueOnly && !r.residue.length) return false;
     if (!q) return true;
     return r.name.toLowerCase().includes(q)
-      || r.formula.toLowerCase().includes(q)
+      // The formula is laid out one read of the game to a line, so a phrase
+      // the reader can see whole may sit across a break. Searched with its
+      // whitespace collapsed, which is how it was searched when it was one line.
+      || r.formula.replace(/\s+/g, " ").toLowerCase().includes(q)
       || r.calls.some(c => c.toLowerCase().includes(q))
       || r.state.some(c => c.toLowerCase().includes(q));
   });

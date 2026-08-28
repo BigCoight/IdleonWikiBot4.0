@@ -135,21 +135,23 @@ class TestTheRealCorpus:
         # -- which have no name to give them.
         assert counts(residue_of(rules))["engine-namespace"] <= 6
 
-    def test_no_haxe_cast_ever_loses_its_receiver(
-        self, rules: dict[str, str]
-    ) -> None:
-        # Decision 61. `js.Boot` is the one class Task 27 refuses to name, so
-        # every `__cast` in the corpus still reads `n.__cast`. Asserted as a
-        # ratio rather than as a count of sites: a site count also moves when a
-        # dead `X = X` holding a cast is dropped, or when a loop bound holding
-        # one is folded into its header, and neither of those is the thing this
-        # is guarding.
-        total = sum(body.count("__cast(") for body in rules.values())
-        received = sum(body.count("n.__cast(") for body in rules.values())
-        assert total > 400
-        assert received == total
+    def test_no_haxe_cast_reaches_a_page(self, rules: dict[str, str]) -> None:
+        # It used to reach 414 sites across 136 rules, every one of them
+        # `n.__cast(x, Pa)` -- decision 61 left `js.Boot` unnamed and the cast
+        # with it. Task 33 dropped the cast instead: it is the compiler proving
+        # a type to itself, and 38 characters of every read of an actor.
+        assert sum(body.count("__cast(") for body in rules.values()) == 0
 
-    def test_the_cast_category_still_covers_the_same_rules(
+    def test_no_behaviour_is_fetched_on_a_page(self, rules: dict[str, str]) -> None:
+        # `x.behaviors.getBehavior("ActorEvents_713")` is `x.ActorEvents_713`.
+        # Measured on 1.20b: 18 behaviours and 18 `PixelHelperActor` slots pair
+        # one to one, so the fetch says nothing the name does not.
+        assert sum(body.count("getBehavior(") for body in rules.values()) == 0
+
+    def test_the_cast_category_now_covers_nothing(
         self, rules: dict[str, str]
     ) -> None:
-        assert counts(residue_of(rules))["engine-cast"] == 136
+        # 136 rules before. Residue is what the pass could not turn into game
+        # logic (decision 41); this one it can, so the category empties rather
+        # than the count being adjusted.
+        assert counts(residue_of(rules))["engine-cast"] == 0

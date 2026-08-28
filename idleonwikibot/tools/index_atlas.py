@@ -28,6 +28,7 @@ from idleonwikibot import paths
 from idleonwikibot.extract.locate import Definition, find_definitions, parse
 from idleonwikibot.extract.source import load_bundle
 from idleonwikibot.logic.dispatch import branches_of
+from idleonwikibot.repos.overrides import shared_index_names
 
 ROOT = paths.REPO_ROOT
 
@@ -295,6 +296,7 @@ def write_unknowns(
 ) -> int:
     """Escalate the entries a repository needs but nothing in the game names."""
     rows = []
+    shared = shared_index_names()
     for section, indexes in sorted(wanted.items()):
         for index in sorted(indexes):
             entry = entries.get((section, index))
@@ -302,6 +304,19 @@ def write_unknowns(
                 rows.append((section, index, "no reference anywhere in the bundle", 0))
             elif not entry.name:
                 rows.append((section, index, "read, but by nothing that carries a name", entry.hits))
+            elif (section, entry.name) in shared:
+                # Named, but the name is the rule that reads it and that rule
+                # reads several slots of this section -- so it tells a reader
+                # which rule to look at and nothing about which slot this is.
+                # The page does not print these either.
+                rows.append(
+                    (
+                        section,
+                        index,
+                        f"read by `{entry.name}`, which reads several slots here",
+                        entry.hits,
+                    )
+                )
 
     lines = [
         "# Indexes I could not identify",

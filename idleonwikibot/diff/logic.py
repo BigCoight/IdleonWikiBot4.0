@@ -12,7 +12,7 @@ artefact (:mod:`logic.rules`), because old bundles cannot be fetched again.
 
 The notation canonicaliser this module compares through lives in
 :mod:`diff.canonical`, and the formula tokeniser its term-level edits use lives
-in :mod:`diff.tokens` -- both self-contained enough, and fiddly enough, to earn
+in :mod:`logic.tokens` -- both self-contained enough, and fiddly enough, to earn
 their own module. See either for what they do and why.
 """
 
@@ -25,9 +25,9 @@ from pathlib import Path
 
 from idleonwikibot.diff import reading
 from idleonwikibot.diff.canonical import mask, normalise, unbracketed
-from idleonwikibot.diff.tokens import PUNCTUATION, _meaningful, _span, _tokens, balanced
 from idleonwikibot.diff.whole import MarkedLine, changes, mark
 from idleonwikibot.logic.rules import load_rules
+from idleonwikibot.logic.tokens import PUNCTUATION, _meaningful, _span, _tokens, balanced
 
 
 def _dedupe(edits: list[TermEdit]) -> list[TermEdit]:
@@ -271,6 +271,7 @@ class TermEdit:
         """
         return all(
             balanced(side)
+            and not reading.bare_arithmetic(side)
             and (not reading.holds_word(side) or reading.parse(side) is not None)
             for side in (self.before, self.after)
             if side

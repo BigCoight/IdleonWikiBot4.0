@@ -9,9 +9,10 @@ from __future__ import annotations
 
 import json
 
-from idleonwikibot.diff.tokens import _tokens
+from idleonwikibot.diff import reading
 from idleonwikibot.diff.whole import mark
-from idleonwikibot.diff.wrapping import reads_the_game, wrap
+from idleonwikibot.logic.layout import reads_the_game, wrap
+from idleonwikibot.logic.tokens import _tokens
 from idleonwikibot.paths import EXPORTED_ROOT
 
 
@@ -197,6 +198,19 @@ class TestGoingDeeper:
             "    else if Fn(41) >= 1 then 100 else 1",
         ]
 
+    def test_a_bracket_that_opens_on_a_line_closes_on_a_line(self) -> None:
+        # `max(` used to open on the same line as its first argument and close
+        # three lines down glued to something else, so nothing on the page said
+        # which bracket closed where. 55 lines across the archive were that.
+        line = (
+            "return max(1, (1 + Comp(4)) * (1 + Talent(1, 9) / 100)"
+            " * (1 + save.A[2] / 100))"
+        )
+        shown = wrap(line, deep=True).splitlines()
+        assert shown[0] == "return max("
+        assert shown[-1] == ")"
+        assert all(one.startswith("    ") for one in shown[1:-1])
+
     def test_it_is_off_unless_asked_for(self) -> None:
         # Decision 163 measured blanket recursion and rejected it: the two sides
         # then split differently. It is a display step for the block a reader is
@@ -212,14 +226,16 @@ class TestGoingDeeper:
         # `1 + (A + B + ...) / 100` is not `1 + A + B + ... / 100`. Dropping the
         # sum's own bracket along with the nesting would be a different number.
         line = "return (1 + (Talent(1, 9) + (Companions(4) + (save.A + save.B))) / 100)"
-        shown = wrap(line, deep=True).splitlines()
-        assert shown[1].strip() == "+ ("
-        assert shown[-1].strip() == ") / 100)"
-        assert [one.strip() for one in shown[2:-1]] == [
-            "Talent(1, 9)",
-            "+ Companions(4)",
-            "+ save.A",
-            "+ save.B",
+        assert wrap(line, deep=True).splitlines() == [
+            "return (",
+            "    1",
+            "    + (",
+            "        Talent(1, 9)",
+            "        + Companions(4)",
+            "        + save.A",
+            "        + save.B",
+            "    ) / 100",
+            ")",
         ]
 
     def test_going_deeper_keeps_every_token_the_build_wrote_in_order(self) -> None:
@@ -254,9 +270,64 @@ def test_a_product_splits_when_one_factor_holds_both_reads() -> None:
 
 
 def _reads_of(text: str) -> int:
-    from idleonwikibot.diff.wrapping import CALL, LANGUAGE, MATHS, READ, _body
+    from idleonwikibot.logic.layout import CALL, LANGUAGE, MATHS, READ, _body
 
     body = text[_body(text) :]
     return len(READ.findall(body)) + sum(
         1 for name in CALL.findall(body) if name not in MATHS and name not in LANGUAGE
     )
+
+
+def test_a_laid_out_rule_is_the_same_expression_the_build_wrote() -> None:
+    # The property that matters more than any shape: the layout may move a rule
+    # onto forty lines and drop the compiler's associativity, and it may not
+    # change what the rule says. Compared as values -- sums flattened carrying
+    # the signs their addends actually have -- so a bracket that mattered, such
+    # as the one a divisor divides, shows up as a difference.
+    rules = json.loads(
+        (EXPORTED_ROOT / "1.20a" / "logic" / "_rules.json").read_text(encoding="utf-8")
+    )
+    compared = 0
+    for rule in rules.values():
+        formula = rule["formula"].removeprefix("return ").strip()
+        if "\n" in formula:
+            continue
+        shown = " ".join(wrap(formula, deep=True, width=88).split())
+        before, after = reading.parse(formula), reading.parse(shown)
+        if before is None or after is None:
+            continue
+        compared += 1
+        assert _valued(before[1]) == _valued(after[1]), rule["formula"][:80]
+    assert compared > 500, "the corpus should offer hundreds of single expressions"
+
+
+def _valued(node: reading.Node) -> object:
+    """One node as a tuple, with its `+` chains flattened in the order written."""
+    if isinstance(node, reading.Binary) and node.operator in ("+", "-"):
+        return ("sum", tuple(
+            (sign, _valued(part)) for sign, part in reading._signed(node, "+")
+        ))
+    if isinstance(node, reading.Binary):
+        return ("op", node.operator, _valued(node.left), _valued(node.right))
+    if isinstance(node, reading.Branch):
+        # The condition is text on the node, so it is compared with its
+        # whitespace collapsed: an indent is not part of an expression.
+        return ("branch", " ".join(node.condition.split()), _valued(node.body))
+    if isinstance(node, reading.Negated):
+        return ("neg", _valued(node.inner))
+    if isinstance(node, reading.Call):
+        return ("call", node.name, tuple(_valued(one) for one in node.args))
+    if isinstance(node, reading.Reference):
+        return ("ref", node.name, node.args, node.subscript)
+    if isinstance(node, reading.Number | reading.Literal):
+        return ("value", node.text)
+    raise AssertionError(f"no shape for {node!r}")
+
+
+def test_a_calls_arguments_break_at_the_comma() -> None:
+    # `max(1, min(2, Comp(143)) + CompLV2(143))` put `1,` on the same line as
+    # the second argument's first term, so where the `+` attached took a second
+    # read. Verified against the bundle on `Minehead.CurrencyGain`.
+    line = "return max(1, min(2, Companions(143)) + CompLV2(143)) * save.A[1]"
+    shown = wrap(line, deep=True).splitlines()
+    assert "1," in [one.strip() for one in shown]

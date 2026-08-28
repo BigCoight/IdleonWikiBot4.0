@@ -65,6 +65,16 @@ class Asset(Model):
 
     class Meta:
         match_on = "path"
+        #: A picture's byte length changing is the *assets* comparison's
+        #: subject, and it answers better: it matches on the content hash, so
+        #: it catches art repainted at the same size. Measured on 1.19 -> 1.20,
+        #: all 157 rows this page would show are among its 175 redrawn, and it
+        #: finds 18 more. Declared rather than hidden -- the rows are counted
+        #: and the reader is told where they are (decision 147).
+        reported_by = {
+            "size": "the assets comparison, which matches on content rather"
+            " than on length"
+        }
 
     def render(self) -> str:
         return self.display_name or self.name

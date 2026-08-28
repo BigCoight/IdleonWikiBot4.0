@@ -31,15 +31,15 @@ class TestASpanTheTreeProves:
 
     def test_an_offset_index_notes_the_slots_the_loop_walks(self) -> None:
         assert spanned(loop("save.TowerInfo[9 + s] = 1", "9")) == (
-            "for s in range(9): # walks save.TowerInfo[9..17]\n"
-            "    save.TowerInfo[9 + s] = 1"
+            "for index in range(9): # walks save.TowerInfo[9..17]\n"
+            "    save.TowerInfo[9 + index] = 1"
         )
 
     def test_the_read_itself_is_untouched(self) -> None:
         # The half that was wrong. A line inside the loop says what that
         # iteration does, and nothing else.
         body = spanned(loop("save.X[s] = 1")).split("\n")[1]
-        assert body.strip() == "save.X[s] = 1"
+        assert body.strip() == "save.X[index] = 1"
 
     def test_a_bare_index_starts_at_zero(self) -> None:
         assert "# walks save.X[0..3]" in spanned(loop("save.X[s] = 1"))
@@ -61,8 +61,8 @@ class TestASpanTheTreeProves:
             "        save.X[s] = save.Y[i]\n"
         )
         outer, inner = spanned(text).split("\n")[:2]
-        assert outer == "for s in range(4): # walks save.X[0..3]"
-        assert inner.strip() == "for i in range(3): # walks save.Y[0..2]"
+        assert outer == "for index in range(4): # walks save.X[0..3]"
+        assert inner.strip() == "for index2 in range(3): # walks save.Y[0..2]"
 
     def test_an_expression_bound_keeps_its_expression(self) -> None:
         # A bound that is itself a read is more use than the letter, even
@@ -101,7 +101,7 @@ class TestWhatIsLeftAsItWas:
         # The reassignment sits after the read so the adjacent collapse, which
         # runs first, does not fold the seven in and answer a different question.
         text = "for s in range(4):\n    save.X[s] = 1\n    s = save.Y[0] + 1"
-        assert "save.X[s]" in spanned(text)
+        assert "save.X[index]" in spanned(text)
         assert simplify_counted(text)[1].reassigned == 1
 
     def test_a_multiplied_index_is_not_a_span(self) -> None:

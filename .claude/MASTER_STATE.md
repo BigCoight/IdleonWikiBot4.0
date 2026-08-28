@@ -9,7 +9,7 @@ IdleonWikiBot 4.0 extracts Legends of Idleon's game data from the shipped
 JavaScript bundle and publishes it to idleon.info and a wiki. It is a complete
 rewrite of 3.0 — same data, new architecture, AST-based rather than regex-based.
 
-**Build state: working and clean.** Re-measured 2026-08-28 with Task 26 landed: **150 repositories**, **41,260 rows**, **1,913 tests**, `ruff` and `mypy --strict` clean over **583 files**.
+**Build state: working and clean.** Re-measured 2026-08-29 with Task 33 landed in full: **150 repositories**, **41,260 rows**, **1,966 tests**, `ruff` and `mypy --strict` clean over **584 files**. Every rendered rule is validated against the bundle's own bytes -- 0 calls, 0 reads and 0 strings missing across all 1,070 (`tools/against_bare.py`).
 
 **The archive was destroyed and is now larger than it ever was.** A junction into it was followed by `git worktree remove --force`; seven captures went. Task 32 then recovered **49 builds from Steam, 1.00 to 1.20b**, every one with its bundle *and* its pak — 2.8 GB on disk, tracked in git (decision 140). 1.19, which could never have come back any other way, is among them.
 
@@ -69,6 +69,7 @@ lines. This codebase does not need a sweeping restructure. Four specific places 
 | 29 | [A false span, a hidden atlas, a leaking map](tasks/29-stale-inline-map.md) | [dispatch](prompts/29-stale-inline-map.md) | **Opus** | M | ✅ **done** 2026-08-28 — all three parts; the corpus is order-independent, spans moved onto the loop they describe, the atlas records both routes; brief and prompt left in place, the prompt being edited by the architect | `logic/rewrite*.py`, `logic/spans.py`, `repos/overrides.py`, `overrides/save_indexes.toml` |
 | 30 | [The `inputs:` header lists what the rule reads](tasks/done/30-inputs-header.md) | — | **Opus** | S | ✅ **done** 2026-08-28 — raised from a question, not dispatched; 1,947 listed names → 594, 493 rules lose the line, 33 flagged as reused; also unpinned the suite's decipherer from a lost capture | `logic/inputs.py`, `logic/report.py`, `logic/markdown.py`, `tests/conftest.py` |
 | 31 | [The corpus is pinned to a lost capture](tasks/done/31-corpus-pinned-to-a-lost-capture.md) | [dispatch](prompts/done/31-corpus-pinned-to-a-lost-capture.md) | Sonnet | M | ✅ **done** — 4.29.3; the fixture asks the archive, no number adjusted | `tests/` |
+| 33 | [The changelog and the rule pages read](tasks/done/33-changelog-reads.md) | — | **Opus** | M | ✅ **done** 2026-08-28 — raised from a question, not dispatched; one layout for every rule this project shows, and a data page says a repeated finding once | `logic/layout.py` (moved), `logic/tokens.py` (moved), `diff/changelog.py`, `models/misc/asset.py` |
 | 32 | [Get the lost builds back from Steam](tasks/done/32-recover-old-builds.md) | [dispatch](prompts/done/32-recover-old-builds.md) | **Opus** | M | ✅ **done** — 4.35.0; **49 builds recovered, 1.00 to 1.20b**, all with pak | `extract/`, `archive/` |
 
 | 13 | [Back-fill the 93 historical bundles](tasks/done/13-historical-backfill.md) | [dispatch](prompts/done/13-historical-backfill.md) | ~~Opus~~ | ~~L~~ | ❌ **cancelled** (decision 71) | `store/`, `archive/`; reads `codefiles/` |

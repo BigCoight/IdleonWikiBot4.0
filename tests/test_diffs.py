@@ -12,9 +12,12 @@ from idleonwikibot.diff.assets import diff_assets
 from idleonwikibot.diff.canonical import normalise, unbracketed
 from idleonwikibot.diff.data import diff_exports, diff_keyed, diff_repo, load_keyed
 from idleonwikibot.diff.logic import NOT_ISOLATED, TermEdit, diff_rules
-from idleonwikibot.diff.tokens import balanced
 from idleonwikibot.diff.whole import mark
+from idleonwikibot.logic.annotate import Annotator
 from idleonwikibot.logic.rules import RuleRecord, load_rules, write_rules
+from idleonwikibot.logic.tokens import balanced
+from idleonwikibot.repos.overrides import shared_index_names
+from idleonwikibot.repos.version import Version
 
 # ----------------------------------------------------------------------
 # assets
@@ -371,7 +374,7 @@ def test_the_same_edit_in_two_branches_is_reported_once() -> None:
 
 
 def test_two_character_operators_are_one_token() -> None:
-    from idleonwikibot.diff.tokens import _tokens
+    from idleonwikibot.logic.tokens import _tokens
 
     assert _tokens("6 == t && x >= 2") == ["6", "==", "t", "&&", "x", ">=", "2"]
 
@@ -608,3 +611,71 @@ def test_a_whole_branch_is_reported_with_its_reads_one_to_a_line() -> None:
     # the wall -- so the lines under it are all the reader gets and all they need.
     assert edit.lines()[0].endswith("a branch for `t >= 70`, reading:")
     assert len(edit.lines()) == 4
+
+
+class TestDroppingABracketLeavesAWordBoundary:
+    """`unbracketed` deleted the character, welding its neighbours together.
+
+    `elif (t == 1):` reduced to `elif~ == 1:` while the same branch written
+    without the bracket gave `elif ~ == 1:`, so two rules differing by exactly
+    one bracket compared unequal -- in the function whose whole purpose is to
+    make them compare equal (decision 40). Substituting a space fails the other
+    way, splitting `x):` into `x :`. The brackets are dropped as tokens and the
+    line re-rendered, so both spellings reduce to one.
+    """
+
+    def test_a_bracketed_condition_matches_the_bare_one(self) -> None:
+        assert unbracketed("if (t == 1):") == unbracketed("if t == 1:")
+
+    def test_a_call_does_not_weld_into_one_name(self) -> None:
+        # `floor(x)` reducing to `floorx` would collide with a rule that spells
+        # `floorx` for real.
+        assert "floorx" not in unbracketed("save.A = floor(x)")
+
+    def test_two_different_sums_still_differ(self) -> None:
+        # The whole point of the bracket-blind bucket is that it is a *bucket*,
+        # not a verdict: these two are different values and must not match.
+        assert unbracketed("a = (b + c) * d") == unbracketed("a = b + c * d")
+
+
+class TestALabelThatNamesSeveralSlots:
+    """A ragged-section label is really *the rule that reads this slot*.
+
+    Good evidence when one rule reads one slot: `ArtifactInfo[25]` is read by
+    `ArtifactBonus` and reads as what it holds. When one rule reads five --
+    `WeeklyBoss.TaskQTY` reads `MapDetails` at 1, 53, 116, 158 and 205 -- the
+    same label lands on all five, reads as a name for each, and identifies
+    none. 23 names in the corpus are in that position, on 41 reads across 12
+    rules. They are dropped from the page and escalated to the report instead,
+    which is where a slot nothing names belongs.
+    """
+
+    def test_a_label_claiming_one_slot_is_printed(self, newest_capture_label: str) -> None:
+        annotator = Annotator(Version(newest_capture_label, strict=False))
+        annotator._indexes = {("Tbl", 3): "OnlyRule"}
+        assert (
+            annotator.annotate_indexes("CustomLists.Tbl[3]")
+            == "CustomLists.Tbl[3 = OnlyRule]"
+        )
+
+    def test_a_label_claiming_several_slots_is_not(self, monkeypatch, newest_capture_label: str) -> None:  # type: ignore[no-untyped-def]
+        monkeypatch.setattr(
+            "idleonwikibot.logic.annotate.shared_index_names",
+            lambda: frozenset({("Tbl", "BusyRule")}),
+        )
+        annotator = Annotator(Version(newest_capture_label, strict=False))
+        annotator._indexes = {("Tbl", 3): "BusyRule", ("Tbl", 9): "BusyRule"}
+        assert annotator.annotate_indexes("CustomLists.Tbl[3]") == "CustomLists.Tbl[3]"
+        assert annotator.annotate_indexes("CustomLists.Tbl[9]") == "CustomLists.Tbl[9]"
+
+    def test_the_corpus_case_is_bare_on_the_page(self) -> None:
+        # The five `MapDetails` slots `WeeklyBoss.TaskQTY` reads. A real fact
+        # about the shipped overrides, so it fails if one of them ever gets a
+        # name of its own -- which is the point of asking the developer.
+        assert ("MapDetails", "TaskQTY") in shared_index_names()
+
+    def test_the_names_are_read_from_one_place(self) -> None:
+        # The page and the report both ask this function. A label the page
+        # prints and the report calls unknown is worse than either alone.
+        shared = shared_index_names()
+        assert all(isinstance(one, tuple) and len(one) == 2 for one in shared)

@@ -30,7 +30,7 @@ from __future__ import annotations
 import re
 from dataclasses import dataclass
 
-from idleonwikibot.diff.tokens import _render, _tokens, balanced
+from idleonwikibot.logic.tokens import SIGNS_A_NUMBER, _render, _tokens, balanced
 
 #: Arithmetic the game does to a bonus, as opposed to a bonus it looks up. These
 #: have their arguments read as expressions; everything else that is called is a
@@ -156,11 +156,13 @@ class NotAFragment(ValueError):
     """The fragment is not a whole expression, so it gets no reading."""
 
 
-#: Spaces the tokeniser opened up inside the game's own placeholder syntax.
-#: `+{% Crystal Mob Spawn Chance` comes back as `+ { % Crystal ...`; closing
-#: those is tidying the presentation, which is allowed, and is the only thing
-#: done to the game's text.
-_LOOSE = re.compile(r"(?<=[{}]) | (?=[{}%])")
+#: Spaces the tokeniser opened up inside the game's own text. `+{% Crystal Mob
+#: Spawn Chance` comes back as `+ { % Crystal ...` and `PIT O' PAGES` as
+#: `PIT O ' PAGES`; closing those is tidying the presentation, which is allowed,
+#: and is the only thing done to the game's own words. The apostrophe closes on
+#: its left only -- `PIT O' PAGES` has a space after it and the game put it
+#: there.
+_LOOSE = re.compile(r"(?<=[{}]) | (?=[{}%])|(?<=\w) (?=')")
 
 
 def _tidy(text: str) -> str:
@@ -319,16 +321,25 @@ class _Parser:
 
 
 def _join(parts: list[str]) -> str:
-    """Tokens back to text, spaced the way the rewriter spaces them."""
+    """Tokens back to text, spaced the way the rewriter spaces them.
+
+    The same spacing :func:`tokens._render` uses, including the sign rule: a
+    `-` after a bracket, a comma or an operator belongs to the number after it,
+    so an argument list reads `getbonus2(1, 238, -1)` rather than as a third
+    argument followed by a stray minus.
+    """
     out = ""
+    signing = False
     for part in parts:
         glued = (
             not out
+            or signing
             or part in ")],."
             or out[-1] in "([."
             or (part in "([" and (out[-1].isalnum() or out[-1] in "_)]\""))
         )
         out += part if glued else " " + part
+        signing = part == "-" and out[:-1].rstrip()[-1:] in SIGNS_A_NUMBER
     return out
 
 
@@ -541,6 +552,17 @@ def moved(before: str, after: str) -> str | None:
 def _shape(said: str) -> str:
     """The `, as a percentage bonus` half of a reading, without the names."""
     return said.split(", ", 1)[1] if ", " in said else said
+
+
+def bare_arithmetic(fragment: str) -> bool:
+    """Whether a fragment is an arithmetic name with its brackets cut off.
+
+    `round` on its own is the matcher having sliced through `round(...)`, and
+    `Removed round` is a finding about nothing. The same class as a keyword read
+    as a name, one step milder: the token is a real call, and what is missing is
+    everything it was called with.
+    """
+    return fragment.strip() in ARITHMETIC
 
 
 def holds_word(fragment: str) -> bool:
