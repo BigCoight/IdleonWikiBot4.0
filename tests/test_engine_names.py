@@ -150,3 +150,43 @@ class TestWhatReachesTheUsesLine:
 def _parsed(source: str) -> tuple[Tree, bytes]:
     raw = source.encode()
     return parse(raw), raw
+
+
+class TestAValueTheCompilerWroteAsStatements:
+    """A comma list used as a *value* is control flow, and now reads as one."""
+
+    def test_a_returned_ternary_with_statement_arms_becomes_if_else(self) -> None:
+        # `return x ? (a, b, v) : w` printed statements after the word `then`,
+        # inside a bracket opened on the `return` line and closed several lines
+        # below it. 11 rules on 1.20b, and it is where every surviving
+        # `cache.DNSM = cache.DNSM` lived: a statement stranded inside an
+        # expression never reaches the peephole that drops one.
+        out = rule("return t < 1 ? (i = 2, c.randomInt(i, 9)) : 5;")
+        assert out.splitlines()[0] == "if t < 1:"
+        assert "then (" not in out
+        assert out.splitlines()[-1] == "    return 5"
+
+    def test_each_arm_keeps_its_own_statements_and_its_own_return(self) -> None:
+        # The rewriter splits; folding `i = 2` into the return is the peephole's
+        # job and happens after, so what is asserted here is the split alone.
+        out = rule("return t < 1 ? (i = 2, i) : (i = 3, i);")
+        assert out.splitlines() == [
+            "if t < 1:",
+            "    i = 2",
+            "    return i",
+            "else:",
+            "    i = 3",
+            "    return i",
+        ]
+
+    def test_an_or_in_statement_position_is_the_guard_it_is(self) -> None:
+        # Decision 51 turned `a && b` in statement position into `if a:` and left
+        # its negation, so a memoisation guard printed a line ending on a bare
+        # `or` with its block below it -- four rules on 1.20b.
+        out = rule("t.b || (t.b = 1);")
+        assert out.startswith("if not ")
+        assert not out.rstrip().endswith(" or")
+
+    def test_the_cast_is_dropped_and_the_behaviour_names_the_field(self) -> None:
+        out = rule('return n.__cast(t.behaviors.getBehavior("ActorEvents_713"), i)._GenINFO;')
+        assert out == "return t.ActorEvents_713._GenINFO"

@@ -74,8 +74,16 @@ def _read_guards(line: str) -> str:
         arguments = _split_top(line[start + len(_OWN_PROPERTY) : end], ", ")
         if len(arguments) != 2:
             return line
-        negated = line[:start].endswith("!")
-        head = line[: start - 1] if negated else line[:start]
+        # `!` is how the bundle writes it; `not ` is how this project's own
+        # `||`-in-statement-position handler writes it, and both are the same
+        # negation. Without the second, a memoisation guard came out
+        # `if not cache.DNSM.TotKngdSt is set:` -- the machine's negation rather
+        # than the `is not set` Task 11's decision B settled on.
+        before = line[:start]
+        negated = before.endswith("!")
+        worded = not negated and before.endswith("not ")
+        head = before[:-1] if negated else before[:-4] if worded else before
+        negated = negated or worded
         container, key = arguments[0].strip(), arguments[1].strip()
         line = head + _guard(container, key, negated) + line[end + 1 :]
 
