@@ -196,3 +196,27 @@ class TestTheReport:
     def test_a_clean_run_says_nothing_about_gaps(self) -> None:
         report = SweepReport(fetched=[Swept("g", "aa" * 32, "1.20")])
         assert "pruned" not in report.render()
+
+
+class TestOneBadBuildDoesNotEndTheRun:
+    def test_a_capture_short_of_its_repositories_is_still_reported(self) -> None:
+        # The bundle and the pak cannot be derived again; the repositories can,
+        # once whatever choked on an old build is fixed. So the run keeps the
+        # build and says what it is missing.
+        report = SweepReport(
+            fetched=[Swept("g1", "aa" * 32, "1.04")], incomplete=["g1"]
+        )
+        assert "kept incomplete  : 1" in report.render()
+        assert "rebuilt without fetching anything again" in report.render()
+
+    def test_a_clean_run_says_nothing_about_incomplete_captures(self) -> None:
+        report = SweepReport(fetched=[Swept("g", "aa" * 32, "1.20")])
+        assert "kept incomplete  : 0" in report.render()
+        assert "rebuilt without fetching" not in report.render()
+
+    def test_the_counts_are_all_shown_even_at_zero(self) -> None:
+        # Same reason the extraction run prints its empty categories: a closed
+        # category has to be visibly closed rather than merely absent.
+        rendered = SweepReport().render()
+        for line in ("fetched", "already held", "could not fetch", "could not keep"):
+            assert line in rendered

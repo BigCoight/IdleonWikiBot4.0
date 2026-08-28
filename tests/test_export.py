@@ -149,6 +149,14 @@ class TestRegistry:
         -- and the export skips such a repository for the same reason.
         Checking every capture (rather than one) keeps the guarantee whole
         for whichever tables did exist at each point.
+
+        A table can also be *present and too short*, which the section check
+        cannot see. `SushiRepo` reads `Research` at rows 30 to 37, and on the
+        builds recovered from Steam on 2026-08-28 -- back to 1.05 -- `Research`
+        does not reach row 37, so the repo records a problem and builds nothing.
+        That is the right behaviour and not a broken export. So an empty build
+        is allowed only when the repository said why: empty and silent is still
+        a failure, which is the guarantee this test exists for.
         """
         from idleonwikibot.repos.registry import all_repositories
 
@@ -156,8 +164,14 @@ class TestRegistry:
         for repo_class in all_repositories():
             if not repo_class(version).sections_present():
                 continue
+            said = len(version.warnings)
             repo = repo_class.load(version)
-            assert len(repo) > 0, f"{repo_class.__name__} built empty on {label}"
+            if len(repo) > 0:
+                continue
+            assert len(version.warnings) > said, (
+                f"{repo_class.__name__} built empty on {label} and recorded no "
+                f"problem saying why"
+            )
 
     def test_lookup_by_name_is_case_insensitive(self) -> None:
         from idleonwikibot.repos.registry import by_name

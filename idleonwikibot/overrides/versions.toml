@@ -40,6 +40,7 @@ steam_build = false
 sha256 = "1251d9b28be3955e95e818e92bfb3d903651d27fa1b57ea48f7fb617ae4d51cc"
 label = "1.19"
 steam_build = "23860451"
+manifest = "3343071310254993802"
 
 [[version]]
 sha256 = "399de2ced67d88edcbbacce07f1aecd00fed5943595e0941c5eea42c968aebce"

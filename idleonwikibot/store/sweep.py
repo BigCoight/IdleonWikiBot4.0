@@ -193,6 +193,10 @@ class SweepReport:
     gaps: list[str] = field(default_factory=list)
     #: Manifest ids that came back but could not be extracted or captured.
     failed: list[str] = field(default_factory=list)
+    #: Manifest ids captured without their repositories or their rules. The
+    #: bundle and the pak are held, which is the part that cannot be derived
+    #: again -- the rest can be, once whatever choked on an old build is fixed.
+    incomplete: list[str] = field(default_factory=list)
     #: The manifest the run stopped at: the first build, walking backwards,
     #: whose `RANDOlist` states no version. Not a failure -- it is the edge the
     #: run was looking for, and it is not captured, because a build that cannot
@@ -207,7 +211,15 @@ class SweepReport:
             f"already held     : {self.skipped}",
             f"could not fetch  : {len(self.gaps)}",
             f"could not keep   : {len(self.failed)}",
+            f"kept incomplete  : {len(self.incomplete)}",
         ]
+        if self.incomplete:
+            lines += [
+                "",
+                "Captured without repositories or rules. The bundle and pak are",
+                "held, so these can be rebuilt without fetching anything again:",
+                *(f"    {gid}" for gid in self.incomplete),
+            ]
         if self.edge is not None:
             lines += [
                 "",

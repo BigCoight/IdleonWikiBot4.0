@@ -17,6 +17,7 @@ import json
 import shutil
 import subprocess
 import time
+from collections.abc import Callable
 from datetime import UTC, datetime
 from pathlib import Path
 
@@ -33,8 +34,8 @@ from idleonwikibot.extract.source import GameInstall, GameNotFound, load_bundle
 from idleonwikibot.logic.markdown import write_all
 from idleonwikibot.logic.report import Decipherer
 from idleonwikibot.repos.version import Version
-from idleonwikibot.store.archive import Archive, LabelConflict
-from idleonwikibot.store.capture import CaptureError, GameInputs, capture
+from idleonwikibot.store.archive import Archive
+from idleonwikibot.store.capture import GameInputs, capture
 from idleonwikibot.store.recover import (
     APP,
     DEPOT,
@@ -232,17 +233,23 @@ def _one(
             report.edge = published.gid
             return False
 
-        print("    exporting")
-        export_all(
-            Version(short, args.sections_root, strict=False),
-            args.exported_root / short,
-        )
-        # The rules, too. `logic-diff` and `changelog` compare saved rules
-        # rather than re-reading a bundle, so a capture without them can never
-        # be compared to anything -- which is most of the reason to hold two
-        # years of builds at all. Written here, while the bundle is to hand.
-        print("    deciphering")
-        write_all(short, args.exported_root / short / "logic", Decipherer(short, source.data))
+        # Export and decipher are allowed to fail without costing the build.
+        # The repositories are written against the game as it is now and a
+        # five-year-old build is a different game -- `MapDataRepo` raised
+        # IndexError on 2025-12-26's data, which is a fact about that build and
+        # not a reason to lose it. The bundle and the pak cannot be derived
+        # again; the repositories can, once somebody fixes the repository.
+        missing = []
+        if not _try("exporting", lambda: _export(args, short)):
+            missing.append("repositories")
+        # The rules matter more than most of it: `logic-diff` and `changelog`
+        # compare saved rules rather than re-reading a bundle, so a capture
+        # without them can never be compared to anything.
+        if not _try("deciphering", lambda: _decipher(args, short, source.data)):
+            missing.append("rules")
+        if missing:
+            report.incomplete.append(published.gid)
+
         result = capture(
             archive,
             label=None,
@@ -253,13 +260,49 @@ def _one(
             manifest_id=published.gid,
         )
         report.fetched.append(Swept(published.gid, source.sha256, result.stated))
-        print(f"    captured in {time.monotonic() - started:.0f}s, states {stated}")
-    except (CaptureError, LabelConflict, GameNotFound, PakError, OSError) as error:
-        print(f"    kept nothing: {error}")
+        short_of = f", without {' or '.join(missing)}" if missing else ""
+        print(
+            f"    captured in {time.monotonic() - started:.0f}s, "
+            f"states {stated}{short_of}"
+        )
+    except Exception as error:  # noqa: BLE001 - see below
+        # Deliberately everything. This runs the whole pipeline against builds
+        # up to five years old, and any part of it can meet data it was never
+        # written for -- the failure that proved it was an IndexError deep in a
+        # repository, which the previous list of five exception types did not
+        # name and could not have. A run is hours long and unattended; the
+        # promise that one bad build does not end it has to be kept against
+        # what actually happens rather than against what was foreseen.
+        print(f"    kept nothing: {type(error).__name__}: {error}")
         report.failed.append(published.gid)
     finally:
         if not args.keep_depots and depot.is_dir():
             shutil.rmtree(depot, ignore_errors=True)
+    return True
+
+
+def _export(args: argparse.Namespace, short: str) -> None:
+    export_all(
+        Version(short, args.sections_root, strict=False), args.exported_root / short
+    )
+
+
+def _decipher(args: argparse.Namespace, short: str, source: bytes) -> None:
+    write_all(short, args.exported_root / short / "logic", Decipherer(short, source))
+
+
+def _try(what: str, step: Callable[[], None]) -> bool:
+    """Run one step of a build, and say whether it worked rather than raising.
+
+    The steps either side of it are worth doing even when this one fails, and
+    the capture is worth taking without it.
+    """
+    print(f"    {what}")
+    try:
+        step()
+    except Exception as error:  # noqa: BLE001 - see _one
+        print(f"      failed: {type(error).__name__}: {error}")
+        return False
     return True
 
 
