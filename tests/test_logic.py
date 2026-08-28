@@ -660,3 +660,68 @@ def test_a_yoda_index_test_is_read_in_either_direction() -> None:
     # `indexOf(y) > 0` is "found, but not first", which is a different claim.
     assert rewrite_expr(b'x.indexOf("a") > 0') == 'return x.indexOf("a") > 0'
     assert rewrite_expr(b'x.indexOf("a") <= 0') == 'return x.indexOf("a") <= 0'
+
+
+class TestAReturnedLadder:
+    """A `?:` chain in return position, once it stops fitting on a line.
+
+    A returned `?:` is a value and is shown as one -- that is what
+    `test_a_ternary_in_value_position_stays_an_expression` says, and it still
+    holds for a choice between two things. But the compiler chains these: 90
+    rules carry three arms or more, and `Minehead.Button_uHave` chains 59 into
+    a single line of 2,568 characters reading
+    `if t == 0 then ... else if t == 1 then ... else if t == 2 then ...`.
+    Nothing is a value at that length. Three arms is where it is written out.
+    """
+
+    def test_two_arms_stay_one_value(self) -> None:
+        assert rewrite_expr(b"0 == save.T ? 1 : 5 == save.T ? 2 : 3") == (
+            "return if save.T == 0 then 1 else if save.T == 5 then 2 else 3"
+        )
+
+    def test_three_arms_are_written_out(self) -> None:
+        out = rewrite_expr(
+            b"0 == save.T ? 1 : 5 == save.T ? 2 : 9 == save.T ? 3 : 4"
+        )
+        assert out == (
+            "if save.T == 0:\n"
+            "    return 1\n"
+            "elif save.T == 5:\n"
+            "    return 2\n"
+            "elif save.T == 9:\n"
+            "    return 3\n"
+            "else:\n"
+            "    return 4"
+        )
+
+    def test_the_whole_ladder_unfolds_not_just_its_head(self) -> None:
+        # Unfolding the first arm and leaving the rest inline would swap one
+        # long line for a slightly shorter one, which is not the point.
+        out = rewrite_expr(
+            b"0 == save.T ? 1 : 1 == save.T ? 2 : 2 == save.T ? 3 : "
+            b"3 == save.T ? 4 : 5"
+        )
+        assert "then" not in out
+        assert out.count("elif ") == 3
+
+    def test_arms_are_counted_wherever_they_are_written(self) -> None:
+        # `Holes.WellOpal_cost` is `A ? (B ? x : C ? y : z) : w` -- two arms on
+        # the else side, three choices in the expression. Counting only the
+        # else side left it as 190 characters on one line.
+        out = rewrite_expr(
+            b"0 == save.T ? (1 == save.X ? 6 : 2 == save.X ? 60 : 7) : 8"
+        )
+        assert out.startswith("if save.T == 0:")
+        assert "else:\n    return 8" in out
+
+    def test_an_arm_that_runs_statements_still_unfolds_at_any_length(self) -> None:
+        # The older reason, unchanged: statements inside a bracket opened on
+        # the `return` line are unreadable however short the chain is.
+        out = rewrite_expr(b"0 == save.T ? (save.X = 1, 2) : 3")
+        assert out == (
+            "if save.T == 0:\n"
+            "    save.X = 1\n"
+            "    return 2\n"
+            "else:\n"
+            "    return 3"
+        )

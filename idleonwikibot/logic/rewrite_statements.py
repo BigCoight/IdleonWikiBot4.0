@@ -15,6 +15,11 @@ from tree_sitter import Node
 from idleonwikibot.logic.blocks import _assignment
 from idleonwikibot.logic.rewrite_base import NodeRenderer, _indent, _unwrap
 
+#: How many arms a returned ternary ladder needs before it is written as
+#: if/elif instead of shown as one value. Two is a choice between two values
+#: and reads fine on a line; three is where the line stops being one.
+_LADDER = 3
+
 
 class Statements(NodeRenderer):
     """How each kind of statement node is printed."""
@@ -319,7 +324,7 @@ class Statements(NodeRenderer):
         # value; splitting them back out is the same lift as a sequence condition.
         if child.type == "sequence_expression":
             return self._returned(child)
-        if child.type == "ternary_expression" and self._branch_runs_statements(child):
+        if child.type == "ternary_expression" and self._unfolds(child):
             return self._returned_branches(child)
         return f"return {self._node(child)}"
 
@@ -346,6 +351,23 @@ class Statements(NodeRenderer):
                 return True
         return False
 
+    def _unfolds(self, node: Node) -> bool:
+        """Whether a returned `?:` should be written as if/elif rather than shown.
+
+        Two reasons, and either is enough. An arm that runs statements has to
+        be unfolded whatever its length, because printing it inline puts an
+        indented block inside a bracket opened on the `return` line
+        (:meth:`_branch_runs_statements`). A ladder of three or more arms is
+        unfolded because of what it does to the line: `Minehead.Button_uHave`
+        chains 59 of them and came out as a single 2,568-character line reading
+        `if t == 0 then ... else if t == 1 then ... else if t == 2 then ...`.
+
+        Two arms are left alone. `if x then a else b` is a choice between two
+        values, it fits on a line, and unfolding it into four would be spending
+        a reader's attention to say less.
+        """
+        return self._branch_runs_statements(node) or _ladder_arms(node) >= _LADDER
+
     def _returned_branches(self, node: Node) -> str:
         """One `?:` whose arms run statements, as the if/else it always was.
 
@@ -359,9 +381,11 @@ class Statements(NodeRenderer):
         if condition is None or consequence is None or alternative is None:
             return f"return {self._node(node)}"
         out = f"if {self._node(condition)}:\n{_indent(self._returned(consequence))}"
-        if alternative.type == "ternary_expression" and self._branch_runs_statements(
-            alternative
-        ):
+        # Once a ladder is being unfolded, the whole of it unfolds. Chaining
+        # only the arms that themselves qualify would open a ladder at the top
+        # and leave the remaining 58 arms inline on one line below it, which is
+        # the shape this is here to get rid of.
+        if alternative.type == "ternary_expression":
             return out + "\nel" + self._returned_branches(alternative)
         return out + f"\nelse:\n{_indent(self._returned(alternative))}"
 
@@ -374,7 +398,7 @@ class Statements(NodeRenderer):
         `return` line and closed six lines below it.
         """
         inner = _unwrap(node)
-        if inner.type == "ternary_expression" and self._branch_runs_statements(inner):
+        if inner.type == "ternary_expression" and self._unfolds(inner):
             return self._returned_branches(inner)
         if inner.type != "sequence_expression":
             return f"return {self._node(inner)}"
@@ -386,6 +410,26 @@ class Statements(NodeRenderer):
         )
         return f"{prefix}{self._returned(last)}"
 
+
+
+def _ladder_arms(node: Node) -> int:
+    """How many choices this returned expression makes, wherever they sit.
+
+    Counted over the whole subtree rather than down the else side alone,
+    because the compiler nests them either way. `Holes.WellOpal_cost` is
+    `A ? (B ? 6 : C ? 60 : X) : Y` -- two arms on the else side, so an else-side
+    count says "leave it", and the ladder it is hiding renders as 190
+    characters on one line. Three choices is three choices whichever arm they
+    are written into.
+    """
+    arms = 0
+    pending = [node]
+    while pending:
+        current = pending.pop()
+        if current.type == "ternary_expression":
+            arms += 1
+        pending.extend(current.named_children)
+    return arms
 
 def _writes_nothing(rendered: str) -> bool:
     """Whether a rendered statement is `X = X`, which writes nothing.
