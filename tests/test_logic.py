@@ -725,3 +725,56 @@ class TestAReturnedLadder:
             "else:\n"
             "    return 3"
         )
+
+
+class TestAnOrChainOfEqualityTests:
+    """`t == 32 || t == 1 || ...` asks one question, once per value.
+
+    `Summoning.VaultUpgBonus` spells it 30 times in a row. As a membership test
+    it is one line a reader takes in at once, and it is the same claim: the
+    order is the game's, and so are its duplicates -- that rule really does ask
+    `t == 999` twice, and dropping the second would be editing the game rather
+    than reading it.
+
+    The refusals are the half that matters. An arm testing something else makes
+    the chain a different question, and folding the rest would hide that arm
+    inside a list where nobody would look for it. All three chains left in the
+    corpus are refused for exactly that reason.
+    """
+
+    def test_a_chain_on_one_name_folds(self) -> None:
+        assert rewrite_expr(b"1 == save.T || 2 == save.T || 3 == save.T || 4 == save.T") == (
+            "return save.T in (1, 2, 3, 4)"
+        )
+
+    def test_the_order_and_the_repeats_are_the_games(self) -> None:
+        assert rewrite_expr(b"9 == save.T || 1 == save.T || 9 == save.T || 4 == save.T") == (
+            "return save.T in (9, 1, 9, 4)"
+        )
+
+    def test_a_short_chain_is_left_as_it_reads(self) -> None:
+        # `a == 1 or a == 2` is already what a person would say.
+        assert rewrite_expr(b"1 == save.T || 2 == save.T") == (
+            "return save.T == 1 or save.T == 2"
+        )
+
+    def test_a_chain_on_two_different_names_is_refused(self) -> None:
+        # `RunCodeOfType.AllowUI` mixes `save.MenuType2 == 70` with a call.
+        out = rewrite_expr(
+            b"1 == save.T || 2 == save.T || 3 == save.U || 4 == save.T"
+        )
+        assert " in (" not in out
+
+    def test_an_arm_asking_something_else_is_refused(self) -> None:
+        # `RunCodeOfTypeXforThingY.TalentBannedforAllLV` mixes a range test in.
+        out = rewrite_expr(
+            b"1 == save.T || save.T > 5 || 3 == save.T || 4 == save.T"
+        )
+        assert " in (" not in out
+
+    def test_a_compound_arm_is_refused(self) -> None:
+        # `GamingStatType.PaletteBonus` ands each equality with another test.
+        out = rewrite_expr(
+            b"1 == save.T && save.U == 1 || 2 == save.T || 3 == save.T || 4 == save.T"
+        )
+        assert " in (" not in out
