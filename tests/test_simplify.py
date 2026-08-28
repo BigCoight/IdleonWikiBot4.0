@@ -39,42 +39,49 @@ class TestLoopIdiom:
     `range(9)` is `save.X[0..8]`. The expectations were updated on purpose: the
     body is what these say about the conversion, and the span is a statement
     about the same loop from `tests/test_spans.py`.
+
+    They were updated on purpose a second time, in Task 33. The counter is no
+    longer whichever letter the compiler happened to number its locals with:
+    it reads `index`. What these tests say about the conversion -- the bound,
+    the hoisted initialiser, the counter that is still read and so blocks it --
+    is unchanged, and only the counter's spelling moved. The rename has its own
+    tests below.
     """
 
     def test_a_counted_loop_becomes_a_range(self) -> None:
         text = "for (i = 0; i < 9):\n    s = i++\n    save.X[s] = 1"
         assert simplify(text) == (
-            "for s in range(9): # walks save.X[0..8]\n    save.X[s] = 1"
+            "for index in range(9): # walks save.X[0..8]\n    save.X[index] = 1"
         )
 
     def test_an_inclusive_bound_adds_one(self) -> None:
         text = "for (i = 0; i <= 5):\n    s = i++\n    save.X[s] = 1"
         assert simplify(text) == (
-            "for s in range(5 + 1): # walks save.X[0..5]\n    save.X[s] = 1"
+            "for index in range(5 + 1): # walks save.X[0..5]\n    save.X[index] = 1"
         )
 
     def test_an_expression_bound_is_kept(self) -> None:
         text = "for (i = 0; i < save.Meals[0].length):\n    s = i++\n    save.X[s] = 1"
         assert simplify(text) == (
-            "for s in range(save.Meals[0].length):"
+            "for index in range(save.Meals[0].length):"
             " # walks save.X[0..save.Meals[0].length - 1]\n"
-            "    save.X[s] = 1"
+            "    save.X[index] = 1"
         )
 
     def test_a_chained_init_hoists_its_container_half(self) -> None:
         text = "for (i = save.DNSM.Calc = 0; i < 9):\n    s = i++\n    save.X[s] = 1"
         assert simplify(text) == (
             "save.DNSM.Calc = 0\n"
-            "for s in range(9): # walks save.X[0..8]\n"
-            "    save.X[s] = 1"
+            "for index in range(9): # walks save.X[0..8]\n"
+            "    save.X[index] = 1"
         )
 
     def test_a_preceding_chained_init_is_adopted(self) -> None:
         text = "i = save.DNSM.Calc = 0\nfor (i < 9):\n    s = i++\n    save.X[s] = 1"
         assert simplify(text) == (
             "save.DNSM.Calc = 0\n"
-            "for s in range(9): # walks save.X[0..8]\n"
-            "    save.X[s] = 1"
+            "for index in range(9): # walks save.X[0..8]\n"
+            "    save.X[index] = 1"
         )
 
     def test_a_counter_still_read_in_the_body_is_not_a_plain_loop(self) -> None:
@@ -82,6 +89,51 @@ class TestLoopIdiom:
         # left as it was rather than quietly changed.
         text = "for (i = 0; i < 9):\n    s = i++\n    save.X = i"
         assert simplify(text).startswith("for (")
+
+
+class TestACounterIsNamed:
+    """A compiler letter is not a name (decision 22), and a loop counter is the
+    one place this package can supply a real one without guessing.
+
+    Everywhere else, inventing a name would be claiming to know what a value
+    means. Here the meaning is exhaustive and comes from the `for` itself: a
+    counter over `range(N)` is an index into whatever the body subscripts, and
+    `index` says so. 129 rules read better for it; the letters `s`, `r`, `i`
+    and `t` carried no information at all. The other 34 keep their letter,
+    because something after the loop still reads it.
+    """
+
+    def test_a_counter_reads_as_an_index(self) -> None:
+        text = "for s in range(4):\n    save.X[s] = 1"
+        assert simplify(text).startswith("for index in range(4):")
+
+    def test_a_second_loop_is_numbered_rather_than_reused(self) -> None:
+        # Numbered across the rule, not per nesting level. Two loops sharing
+        # the name would read as one thing being counted twice.
+        text = (
+            "for s in range(4):\n"
+            "    for i in range(3):\n"
+            "        save.X[s] = save.Y[i]"
+        )
+        rendered = simplify(text)
+        assert "for index in range(4):" in rendered
+        assert "for index2 in range(3):" in rendered
+        assert "save.X[index] = save.Y[index2]" in rendered
+
+    def test_a_counter_read_after_its_loop_keeps_its_name(self) -> None:
+        # The rename is local to the loop. A counter the following statements
+        # still read is not the loop's to rename, and renaming only the header
+        # would leave the read below pointing at nothing.
+        text = "for s in range(4):\n    save.X[s] = 1\nsave.Z = s"
+        assert "for s in range(4):" in simplify(text)
+        assert simplify(text).endswith("save.Z = s")
+
+    def test_a_loop_the_range_idiom_could_not_read_is_left_alone(self) -> None:
+        # No range means no proof the letter is an index, so there is nothing
+        # to claim and the letter stays.
+        text = "for (s < 4):\n    save.X[s] = 1\n    o = s++"
+        assert "s" in simplify(text)
+        assert "index" not in simplify(text)
 
 
 class TestChainedAssignment:
@@ -210,7 +262,7 @@ class TestAnInitialiserHoistedOutOfAHeader:
         # absorbed it.
         text = "s = 0\ncache.DNSM.K = 1\nfor (s < 4):\n    o = s++\n    save.Y = o"
         assert simplify(text) == (
-            "cache.DNSM.K = 1\nfor o in range(4):\n    save.Y = o"
+            "cache.DNSM.K = 1\nfor index in range(4):\n    save.Y = index"
         )
 
     def test_the_scan_stops_at_a_statement_that_reads_the_counter(self) -> None:
@@ -250,7 +302,7 @@ class TestTheCollapseWillNotStrandAName:
         # than a bare container path, or the de-alias pass claims it first and
         # substitutes it everywhere -- which is a different transform and a safe
         # one, since re-reading a container gives the same container.
-        text = "s = save.A[0] + 1\nfor r in range(s):\n    save.Y = s"
+        text = "s = save.A[0] + 1\nfor index in range(s):\n    save.Y = s"
         assert simplify(text) == text
 
 

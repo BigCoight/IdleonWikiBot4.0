@@ -225,6 +225,90 @@ def _loop_idiom(statements: list[Statement]) -> list[Statement]:
     return out
 
 
+#: What a loop counter is called once the compiler's letter has gone. Numbered
+#: across the whole rule rather than per nesting level, so no two loops in one
+#: rule share a name and a reader never has to ask which `index` is meant.
+COUNTER = "index"
+
+
+def _named_counters(statements: list[Statement], taken: set[str] | None = None) -> list[Statement]:
+    """Give every `for <letter> in range(...)` loop a name a reader can read.
+
+    `for _ in range(5)` then reads `_` inside the body, and `_` means "I am not
+    used" to everyone who has ever written Python -- while `for s` and `for r`
+    say nothing at all. **129 rules on 1.20b** are renamed.
+
+    Renamed only where the name is not used outside the loop, because that is
+    the extent of what this can rewrite: the body is the block, and a counter
+    read after the loop would be left pointing at a name that no longer exists.
+    34 rules keep a letter for that reason.
+    """
+    taken = set() if taken is None else taken
+    out: list[Statement] = []
+    for position, statement in enumerate(statements):
+        if isinstance(statement, Leaf):
+            out.append(statement)
+            continue
+        counter = _range_counter(statement.header)
+        rest = statements[:position] + statements[position + 1 :]
+        if counter is None or _mentions(rest, counter):
+            out.append(Block(statement.header, _named_counters(statement.body, taken)))
+            continue
+        fresh = _fresh_counter(taken)
+        taken.add(fresh)
+        renamed = Block(
+            _rename(statement.header, counter, fresh),
+            _named_counters(
+                [
+                    Block(one.header, one.body) if isinstance(one, Block) else one
+                    for one in _renamed(statement.body, counter, fresh)
+                ],
+                taken,
+            ),
+        )
+        out.append(renamed)
+    return out
+
+
+def _fresh_counter(taken: set[str]) -> str:
+    name = COUNTER
+    suffix = 2
+    while name in taken:
+        name, suffix = f"{COUNTER}{suffix}", suffix + 1
+    return name
+
+
+def _range_counter(header: str) -> str | None:
+    """The counter of a `for <letter> in range(...)` header, if it has one."""
+    found = _RANGE_LOOP.match(header.strip())
+    return found.group(1) if found is not None and _is_temp(found.group(1)) else None
+
+
+def _renamed(statements: list[Statement], old: str, new: str) -> list[Statement]:
+    return [
+        Block(_rename(one.header, old, new), _renamed(one.body, old, new))
+        if isinstance(one, Block)
+        else Leaf(_rename(one.text, old, new))
+        for one in statements
+    ]
+
+
+def _rename(text: str, old: str, new: str) -> str:
+    return re.sub(rf"(?<![\w.]){re.escape(old)}(?![\w])", new, text)
+
+
+def _mentions(statements: list[Statement], name: str) -> bool:
+    """Whether a name appears anywhere in these statements or their blocks."""
+    for statement in statements:
+        if isinstance(statement, Block):
+            if name in _NAMES.findall(statement.header) or _mentions(statement.body, name):
+                return True
+            continue
+        if name in _NAMES.findall(statement.text):
+            return True
+    return False
+
+
 def _as_range_loop(
     header: str, body: list[Statement], preceding: list[Statement]
 ) -> tuple[list[Statement], Block] | None:
@@ -525,6 +609,10 @@ def _drop_repeats(statements: list[Statement]) -> list[Statement]:
     return out
 
 
+#: A  header, for renaming the counter.
+_RANGE_LOOP = re.compile(r"^for (\w+) in range\b")
+
+
 #: A bare identifier, for finding where a short name is read.
 _NAMES = re.compile(r"(?<![\w.])([A-Za-z_]\w*)")
 
@@ -571,6 +659,14 @@ def simplify_counted(text: str) -> tuple[str, Spans]:
     statements = _collapse(statements)
     statements = _drop_self_assign(statements)
     statements = _drop_repeats(statements)
+    # After every pass that moves a statement, for the same reason the spans
+    # below are. Renaming earlier changed what the collapse was willing to fold:
+    # in `Breeding.ShinyBonusS` the inner loop's bound `o = len(...)` no longer
+    # folded into its own header once both it and the outer counter were called
+    # `index`, so the fold was refused and the rule came out with two different
+    # values under one name. The shape is settled first; the naming is the last
+    # thing that happens to it.
+    statements = _named_counters(statements)
     # After the collapse, because that is what puts the loop's real bound into
     # the `range(...)` header -- before it the bound is often still a temporary,
     # and `range(o)` says nothing a reader can use.
