@@ -43,6 +43,11 @@ release that made the move says so in its own entry.
 
 ---
 
+## 4.35.1 — 2026-08-28
+
+- Board refreshed at 4.35.0: Tasks 31 and 32 done and archived, 49 captures
+  recovered, twelve merged branches deleted.
+
 ## 4.35.0 — 2026-08-28
 
 - Every capture carries a signpost: a file named after the version, `1.20.md`,
