@@ -13,6 +13,7 @@ why a label cannot be decided one build at a time.
 from __future__ import annotations
 
 import argparse
+import json
 import shutil
 import subprocess
 import time
@@ -35,6 +36,7 @@ from idleonwikibot.repos.version import Version
 from idleonwikibot.store.archive import Archive, LabelConflict
 from idleonwikibot.store.capture import CaptureError, GameInputs, capture
 from idleonwikibot.store.recover import APP, DEPOT, find_steamcmd, steamcmd_argv
+from idleonwikibot.store.stated_version import SECTION, stated_version
 from idleonwikibot.store.sweep import (
     SWEEP_YEARS,
     Published,
@@ -66,7 +68,10 @@ def add_parser(subcommands: argparse._SubParsersAction[argparse.ArgumentParser])
         "--years",
         type=int,
         default=SWEEP_YEARS,
-        help=f"How far back to go. Default {SWEEP_YEARS}.",
+        help="Bound the run to this many years, for a short one. By default "
+        "the data decides: the run walks back until it reaches a build whose "
+        "RANDOlist states no version, and stops there. A date is a guess about "
+        "where the version banner starts; the banner itself is not.",
     )
     sweep.add_argument("--username", help="The Steam account steamcmd logs in as.")
     sweep.add_argument("--steamcmd", help="Where steamcmd.exe is, if not conventional.")
@@ -76,8 +81,9 @@ def add_parser(subcommands: argparse._SubParsersAction[argparse.ArgumentParser])
     sweep.add_argument(
         "--dry-run",
         action="store_true",
-        help="Say what would be fetched and stop. Costs nothing and is the "
-        "sensible thing to run first: the real thing is hours long.",
+        help="Say what is in range and stop. Costs nothing and is the sensible "
+        "thing to run first, though it can only say what the run will consider "
+        "-- where it stops depends on what the builds say about themselves.",
     )
     sweep.add_argument(
         "--limit",
@@ -128,9 +134,13 @@ def run(args: argparse.Namespace) -> int:
         print("Nothing to fetch: the archive already holds every manifest in range.")
         return _name(archive, args, gaps=0)
 
-    print(f"{len(wanted)} build(s) to fetch, oldest first.")
-    print(f"  {wanted[0].when.date()} .. {wanted[-1].when.date()}")
-    print(f"  ~{len(wanted) * 157 / 1024:.1f} GB of downloading, hours of work.")
+    print(f"{len(wanted)} manifest(s) in range, newest first.")
+    print(f"  {wanted[0].when.date()} back to {wanted[-1].when.date()}")
+    print(
+        "  The run stops at the first build that states no version, so it will "
+        "fetch fewer than this."
+    )
+    print(f"  At most ~{len(wanted) * 157 / 1024:.1f} GB of downloading.")
     if held:
         print(f"  {len(held)} already held and skipped.")
     if args.dry_run:
@@ -154,7 +164,8 @@ def run(args: argparse.Namespace) -> int:
     for position, published in enumerate(wanted, start=1):
         print()
         print(f"[{position}/{len(wanted)}] {published.when:%Y-%m-%d %H:%M}  {published.gid}")
-        _one(archive, args, steamcmd, published, report)
+        if not _one(archive, args, steamcmd, published, report):
+            break
 
     print()
     print(report.render())
@@ -167,19 +178,25 @@ def _one(
     steamcmd: str,
     published: Published,
     report: SweepReport,
-) -> None:
+) -> bool:
     """Fetch, extract, export and capture one build. Never raises.
 
     A run is hours long and unattended, so one build that will not come back
     must not end it -- the failure is recorded and the sweep goes on. What is
     lost is the letter counting after that point, which the report says.
+
+    Returns:
+        False when the run should stop. That is one case only: a build whose
+        `RANDOlist` states no version. Walking backwards, that is the edge of
+        the era the version banner exists in, and the maintainer's call on
+        2026-08-28 is to stop at the first one rather than probe past it.
     """
     started = time.monotonic()
     depot = _fetch(steamcmd, args.username, published.gid)
     if depot is None:
         print("    could not fetch -- Valve has pruned it")
         report.gaps.append(published.gid)
-        return
+        return True
 
     try:
         source = load_bundle(depot / "resources" / "app.asar", None)
@@ -187,6 +204,18 @@ def _one(
         print(f"    {short}  extracting")
         pak = _pak_in(depot)
         extract_bundle(source, short, args.sections_root, pak=pak)
+
+        # Asked before anything else is built for it. A build that states no
+        # version is the edge the backwards walk is looking for, and exporting
+        # and deciphering it would be three minutes spent on something that is
+        # then thrown away -- it is not captured, because a build that cannot
+        # say what it is has nothing to be named by.
+        stated = _stated(args.sections_root, short)
+        if stated is None:
+            print("    states no version -- this is the edge, stopping")
+            report.edge = published.gid
+            return False
+
         print("    exporting")
         export_all(
             Version(short, args.sections_root, strict=False),
@@ -208,13 +237,29 @@ def _one(
             manifest_id=published.gid,
         )
         report.fetched.append(Swept(published.gid, source.sha256, result.stated))
-        print(f"    captured in {time.monotonic() - started:.0f}s")
+        print(f"    captured in {time.monotonic() - started:.0f}s, states {stated}")
     except (CaptureError, LabelConflict, GameNotFound, PakError, OSError) as error:
         print(f"    kept nothing: {error}")
         report.failed.append(published.gid)
     finally:
         if not args.keep_depots and depot.is_dir():
             shutil.rmtree(depot, ignore_errors=True)
+    return True
+
+
+def _stated(sections_root: Path, version: str) -> str | None:
+    """What a freshly extracted build says its release is.
+
+    Read off `RANDOlist` in `sections/`, which is where it has just been
+    written and the only place it exists before a capture is taken.
+    """
+    path = sections_root / version / f"{SECTION}.json"
+    if not path.is_file():
+        return None
+    try:
+        return stated_version(json.loads(path.read_text(encoding="utf-8")))
+    except (OSError, ValueError):
+        return None
 
 
 def _fetch(steamcmd: str, username: str, gid: str) -> Path | None:
