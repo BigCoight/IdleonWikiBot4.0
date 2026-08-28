@@ -103,7 +103,12 @@ def test_a_capture_holds_everything_the_four_comparisons_read(tmp_path: Path) ->
     archive = take(tmp_path, "1.19")
 
     version = archive.by_label("1.19")
+    # Four artefacts and the signpost, whose *name* is what says which build
+    # this hash-named directory holds. Pinned as a whole rather than checked
+    # one by one: a capture gaining a file nobody meant it to is the thing this
+    # would catch.
     assert sorted(p.name for p in version.directory.iterdir()) == [
+        "1.19.md",
         "assets.json",
         "data.json",
         "manifest.json",

@@ -44,6 +44,7 @@ from idleonwikibot import paths
 from idleonwikibot.export.images import Category
 from idleonwikibot.sprites.grouping import NO_WORLD as _NO_WORLD
 from idleonwikibot.sprites.grouping import sprite_folder
+from idleonwikibot.store import signpost
 from idleonwikibot.store.blobs import BlobStore
 from idleonwikibot.store.entry import Artefact, VersionEntry
 from idleonwikibot.store.versions import LabelInUse, VersionLabel, VersionTable
@@ -296,6 +297,25 @@ class Archive:
     def directory(self, entry: VersionEntry) -> Path:
         return self.root / entry.directory
 
+    def signpost(self, sha256: str) -> Path | None:
+        """Refresh the file whose *name* says which build a directory holds.
+
+        A capture's directory is its hash and stays that way (decision 88), so
+        this is what makes the archive browsable: `1.20.md` beside the
+        artefacts, renamed when the build is renamed. See :mod:`store.signpost`.
+
+        Returns the file written, or None when the build has no name or no
+        directory to leave it in.
+        """
+        entry = self.find(sha256)
+        if entry is None:
+            return None
+        label = self.versions.label_of(sha256)
+        if label is None:
+            signpost.clear(self.directory(entry))
+            return None
+        return signpost.write(self.directory(entry), entry, label)
+
     # ------------------------------------------------------------------
     # the game's own inputs
     # ------------------------------------------------------------------
@@ -485,6 +505,7 @@ class Archive:
         except LabelInUse as error:
             raise LabelConflict(str(error)) from error
         self.register(entry)
+        self.signpost(entry.sha256)
         return named
 
     def register(self, entry: VersionEntry) -> None:
@@ -521,9 +542,11 @@ class Archive:
             LabelConflict: If ``new`` already names a different bundle.
         """
         try:
-            return self.versions.relabel(old, new).short_hash
+            renamed = self.versions.relabel(old, new)
         except LabelInUse as error:
             raise LabelConflict(str(error)) from error
+        self.signpost(renamed.sha256)
+        return renamed.short_hash
 
     def forget(self, label: str, inputs: bool = False) -> ForgetResult:
         """Remove one capture from the register, without a hand-edit.

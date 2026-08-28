@@ -43,6 +43,17 @@ class MapDataRepo(Repository[MapData]):
                     f"{len(names)} named in overrides/enemy_tables.toml"
                 )
                 continue
+            if index >= len(self.maps):
+                # The same guard as the one above, for the other table this
+                # reads by position. `MapAFKtarget` outruns `MapName` on builds
+                # older than about 1.05, and reaching past the end raised
+                # IndexError -- which killed an unattended sweep of the depot's
+                # history on 2026-08-28 rather than costing it one row.
+                self.version.problem(
+                    f"MapAFKtarget[{index}] has no map: MapName holds "
+                    f"{len(self.maps)}"
+                )
+                continue
             portals = self.portals.get(str(index))
             entry = MapData(
                 enemy=enemy,

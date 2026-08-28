@@ -399,6 +399,11 @@ def _name(archive: Archive, args: argparse.Namespace, gaps: int) -> int:
         displaced = archive.versions.assign(
             VersionLabel(named.build.sha256, named.label, None, named.build.gid)
         )
+        # The naming pass goes straight to the table, so the signpost -- the
+        # file whose name says which build a hash-named directory holds -- has
+        # to be refreshed here too. Every build the run displaced gets one back
+        # under its new name on its own turn through this loop.
+        archive.signpost(named.build.sha256)
         note = f"  (taken from {', '.join(displaced)})" if displaced else ""
         print(f"  {named.build.short}  {named.label}{note}")
     if gaps:
