@@ -15,6 +15,7 @@ archived N.js is irreversible, since Steam overwrites the bundle in place.
 from __future__ import annotations
 
 import argparse
+import json
 from pathlib import Path
 
 from idleonwikibot.core.cli.common import (
@@ -27,6 +28,8 @@ from idleonwikibot.core.extract.pak import PakError, load_pak
 from idleonwikibot.core.extract.source import GameNotFound, load_bundle
 from idleonwikibot.core.store.archive import Archive, LabelConflict
 from idleonwikibot.core.store.capture import CaptureError, GameInputs, capture, identify
+from idleonwikibot.core.store.naming import CannotName, derive
+from idleonwikibot.core.store.stated_version import SECTION
 
 
 def add_parser(subcommands: argparse._SubParsersAction[argparse.ArgumentParser]) -> None:
@@ -47,9 +50,24 @@ def _add_capture(inner: argparse._SubParsersAction[argparse.ArgumentParser]) -> 
         "capture",
         help="Archive a version that has already been extracted and exported.",
     )
-    grab.add_argument("--version", required=True, help="A directory under sections/.")
+    # `--version` is the name the capture goes under; `--from` is which
+    # extracted directory to file. They are two different things and this is the
+    # one command that needs both (decision 175). `--label` is retired: the
+    # archive's identity is the hash, so the only thing a person names is the
+    # build, and that word is `--version` everywhere.
     grab.add_argument(
-        "--label", help="What to call it in the archive. Defaults to the version."
+        "--version",
+        help="What to call this capture, e.g. 1.21. Omit it: the extracted "
+        "build states its own version in RANDOlist. Given when that inference "
+        "cannot be made -- which is any hotfix of a version already captured, "
+        "because the bundle states the base and never the letter.",
+    )
+    grab.add_argument(
+        "--from",
+        dest="source_version",
+        help="Which directory under sections/ to file. Defaults to --version, "
+        "which is the ordinary case; give it when the extraction is named "
+        "something else, as a recovered build's is (`1a45d0b87905`).",
     )
     grab.add_argument(
         "--no-label",
@@ -110,7 +128,13 @@ def _add_forget(inner: argparse._SubParsersAction[argparse.ArgumentParser]) -> N
         "forget",
         help="Remove a capture from the register, without a hand-edit.",
     )
-    drop.add_argument("label", help="Which capture.")
+    # `--version`, not a positional and not `--label`: Rule 1's one word per
+    # concept. Required, and deliberately so -- this is the only command with no
+    # newest-capture default, because "forget the newest thing I captured" is
+    # not a request anybody makes by accident and should not be one keystroke.
+    drop.add_argument(
+        "--version", required=True, help="Which capture to remove from the register."
+    )
     drop.add_argument(
         "--inputs",
         action="store_true",
@@ -151,16 +175,30 @@ def run_list(args: argparse.Namespace) -> int:
 
 def run_capture(args: argparse.Namespace) -> int:
     archive = Archive(args.archive_root)
-    if args.no_label and args.label:
+    if args.no_label and args.version:
         return fail(
             ValueError(
-                "--label and --no-label ask for opposite things. Drop one: "
-                "--no-label captures under the hash, --label names it."
+                "--version and --no-label ask for opposite things. Drop one: "
+                "--no-label captures under the hash, --version names it."
             )
         )
-    label = None if args.no_label else (args.label or args.version)
+    source_version = args.source_version or args.version
+    if source_version is None:
+        return fail(
+            ValueError(
+                "Nothing says which extraction to capture. Give --from (the "
+                "directory under sections/) or --version, which is used for "
+                "both when the directory is named after the build."
+            )
+        )
+
     try:
-        sha256, _ = identify(args.version, args.sections_root, label or args.version)
+        label = _capture_label(archive, args, source_version)
+    except (CannotName, CaptureError) as error:
+        return fail(error)
+
+    try:
+        sha256, _ = identify(source_version, args.sections_root, label or source_version)
     except CaptureError as error:
         return fail(error)
 
@@ -177,7 +215,7 @@ def run_capture(args: argparse.Namespace) -> int:
         result = capture(
             archive,
             label=label,
-            version=args.version,
+            version=source_version,
             sections_root=args.sections_root,
             exported_root=args.exported_root,
             inputs=_game_inputs(args),
@@ -187,6 +225,42 @@ def run_capture(args: argparse.Namespace) -> int:
         return fail(error)
     print(result.render())
     return 0
+
+
+def _capture_label(
+    archive: Archive, args: argparse.Namespace, source_version: str
+) -> str | None:
+    """What this capture goes under: given, derived, or deliberately nothing.
+
+    Derivation reads the extracted build's own `RANDOlist`, the same evidence
+    `update` uses -- but **without** the hotfix lettering `update` gets
+    (decision 175). `update` reads the *installed* build, which is by definition
+    the newest thing Steam has, so "the next unused letter" is a safe claim
+    there. Here the directory being filed may be a recovered build from any
+    point in the sequence, and a wrong letter puts it in the wrong place in
+    `versions.toml` -- whose file order **is** the build order the changelog
+    reads. So a base version that is already captured stops the command and asks
+    for a name, rather than guessing at one that cannot be taken back.
+
+    Raises:
+        CannotName: If nothing was given and nothing could be derived. The
+            message names both ways out.
+    """
+    if args.no_label:
+        return None
+    if args.version:
+        return str(args.version)
+    rows_path = args.sections_root / source_version / f"{SECTION}.json"
+    if not rows_path.is_file():
+        raise CaptureError(
+            f"No {SECTION}.json in {rows_path.parent}, so this build's own "
+            f"stated version cannot be read. Name it with --version, or file it "
+            f"under its hash with --no-label."
+        )
+    rows: object = json.loads(rows_path.read_text(encoding="utf-8"))
+    name = derive(archive, rows, letter=False)
+    print(name.render())
+    return name.label
 
 
 def _game_inputs(args: argparse.Namespace) -> GameInputs | None:
@@ -221,7 +295,7 @@ def run_relabel(args: argparse.Namespace) -> int:
 def run_forget(args: argparse.Namespace) -> int:
     archive = Archive(args.archive_root)
     try:
-        result = archive.forget(args.label, inputs=args.inputs)
+        result = archive.forget(args.version, inputs=args.inputs)
     except KeyError as error:
         return fail(error)
     print(result.render())

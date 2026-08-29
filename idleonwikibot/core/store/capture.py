@@ -156,7 +156,8 @@ def identify(version: str, sections_root: Path, label: str) -> tuple[str, str | 
         raise CaptureError(
             f"{label} was extracted without recording a bundle hash, and the "
             f"hash is what identifies a capture. Extract it again so the hash "
-            f"is written:\n    python -m idleonwikibot extract {source} --version {version}"
+            f"is written:\n    python -m idleonwikibot extract "
+            f"--bundle {source} --version {version}"
         )
     return str(sha256), manifest.get("build_id")
 

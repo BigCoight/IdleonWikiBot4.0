@@ -110,7 +110,7 @@ def _now() -> str:
 
 
 def display(argv: Sequence[str]) -> str:
-    """The argv as you would type it: ``python -m idleonwikibot update --label 1.21``.
+    """The argv as you would type it: ``python -m idleonwikibot update --version 1.21``.
 
     ``argv[0]`` is this interpreter's full path, which is how the subprocess
     finds the same virtualenv the server runs in and is not what anybody types.

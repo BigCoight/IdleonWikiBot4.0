@@ -13,32 +13,42 @@ the whole pipeline over it, files the result in the archive, and prints what
 changed since the last capture. Everything else is that flow taken apart.
 
 One module per command, and registration is an explicit list rather than another
-walk of the package. The repositories are discovered because there are 68 of them
-and they are data; there are sixteen commands and they are code, and the order
-they appear in ``--help`` is a decision rather than an alphabetisation.
+walk of the package. The repositories are discovered because there are 150 of
+them and they are data; the commands are code, and the order they appear in
+``--help`` is a decision rather than an alphabetisation.
 
 Examples::
 
-    python -m idleonwikibot update --label 1.20           # patch day, start to finish
+    python -m idleonwikibot update                        # patch day, start to finish
+    python -m idleonwikibot game                          # what is installed, and is it captured
     python -m idleonwikibot archive list                  # what has been captured
     python -m idleonwikibot changelog                     # re-read the last two captures
-    python -m idleonwikibot images --version 1.20         # the art, under readable names
+    python -m idleonwikibot images                        # the newest capture's art, readable
+    python -m idleonwikibot commands                      # every command, what it needs
     python -m idleonwikibot release                       # assign the next version number
 
-    python -m idleonwikibot game                          # what is installed
-    python -m idleonwikibot extract --version 1.19        # read from the Steam install
-    python -m idleonwikibot extract N.js --version 1.19   # or from an explicit file
-    python -m idleonwikibot export --version 1.19         # models -> exported/
+    python -m idleonwikibot extract --version 1.19        # the archived 1.19 bundle
+    python -m idleonwikibot extract --bundle N.js         # or an explicit file
+    python -m idleonwikibot export                        # newest capture -> exported/
     python -m idleonwikibot sections --version 1.19 --failed
+    python -m idleonwikibot new-repo JadeUpgrade --section JadeUpg
+
     python -m idleonwikibot sections-diff 1.18 1.19        # what the bundle gained
     python -m idleonwikibot data-diff 1.18 1.19            # which rows and fields moved
     python -m idleonwikibot logic-diff 1.18 1.19           # which rules changed
     python -m idleonwikibot assets-diff 1.18 1.19          # what art changed
+
     python -m idleonwikibot logic --version 1.19                          # what logic exists
     python -m idleonwikibot logic --version 1.19 ArbitraryCode             # its branches
     python -m idleonwikibot logic --version 1.19 ArbitraryCode CrystalSpawn
     python -m idleonwikibot logic --version 1.19 --markdown   # -> exported/1.19/logic/
-    python -m idleonwikibot app                               # the changelog, rules and data, in a browser
+    python -m idleonwikibot app                               # all of it, in a browser
+
+**One word per concept** (decision 172). ``--version`` is always which build,
+and it is always resolved through the archive; a **pair** of builds is always two
+positionals; an explicit input file is always ``--bundle`` or ``--pak`` and never
+positional. On the read side ``--version`` is optional and means the newest
+capture, and the command says which it chose.
 """
 
 from __future__ import annotations

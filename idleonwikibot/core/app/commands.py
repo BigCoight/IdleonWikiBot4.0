@@ -1,6 +1,7 @@
 """The command surface, read off the parser rather than declared a second time.
 
-Seventeen commands and 102 arguments, measured 2026-08-26. A hand-written form
+Twenty-four leaves and 137 arguments, measured 2026-08-29 -- seventeen and 102
+when this module was written, which is the drift it exists to absorb. A hand-written form
 for each is 102 chances to drift from the CLI, and every command added later
 needs remembering -- which has already happened once in this tree: the list of
 commands in ``tests/test_cli.py`` was typed out by hand and has been missing
@@ -166,7 +167,7 @@ WITHHELD: dict[str, str] = {
 #: name, so ``archive capture`` and ``archive list`` are classified apart --
 #: they share a parser group and nothing else.
 CLASSIFIED: dict[str, Classification] = {
-    "update": Classification(Tier.WRITES_ARCHIVE, Group.CAPTURE, ("label",)),
+    "update": Classification(Tier.WRITES_ARCHIVE, Group.CAPTURE, ("version",)),
     "changelog": Classification(Tier.WRITES_GENERATED, Group.CAPTURE),
     "sections-diff": Classification(Tier.READS, Group.CAPTURE),
     "assets-diff": Classification(Tier.READS, Group.CAPTURE),
@@ -181,10 +182,28 @@ CLASSIFIED: dict[str, Classification] = {
     "sections": Classification(Tier.READS, Group.INSPECT),
     "validate": Classification(Tier.READS, Group.INSPECT),
     "archive list": Classification(Tier.READS, Group.INSPECT),
+    # `version` alone, never `source_version`. Decision 153's phrase names the
+    # thing being *written*, and `--from` names an input directory under
+    # `generated/`, which is regenerable. Typing `1a45d0b87905` back would
+    # confirm the wrong noun. With no `--version` the label is derived at run
+    # time and cannot be shown on the form, so it falls through to the command
+    # name rather than to an empty box that would confirm nothing.
     "archive capture": Classification(
-        Tier.WRITES_ARCHIVE, Group.MAINTAIN, ("label", "version")
+        Tier.WRITES_ARCHIVE, Group.MAINTAIN, ("version",)
     ),
     "archive relabel": Classification(Tier.WRITES_ARCHIVE, Group.MAINTAIN, ("old",)),
+    # Both write the archive, and both were being served as *unclassified* --
+    # decision 152's fail-safe doing exactly its job, since neither was
+    # classified when it landed. Task 40 read them and says so: the tier does
+    # not change, so nothing loosens; what goes is the page telling the operator
+    # that nobody has looked, when somebody now has.
+    "recover": Classification(Tier.WRITES_ARCHIVE, Group.MAINTAIN),
+    "sweep": Classification(Tier.WRITES_ARCHIVE, Group.MAINTAIN),
+    # `commands` and `new-repo` are Task 40's. `commands --write` writes one
+    # markdown page under `docs/`; `new-repo` writes Python into the package.
+    # Neither reaches `archive/`.
+    "commands": Classification(Tier.WRITES_GENERATED, Group.INSPECT),
+    "new-repo": Classification(Tier.WRITES_GENERATED, Group.EXPORT),
 }
 
 #: A command added to `cli/` since this table was last read appears anyway -- the

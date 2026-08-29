@@ -3,6 +3,12 @@
 Reads `_manifest.json` rather than the section files themselves, because the
 manifest is the only record of the candidates that *failed*: a section that could
 not be evaluated is written down with its reason, never skipped.
+
+``--version`` is optional and defaults to the newest capture (decision 177).
+Where the extracted manifest is missing, the **archived** one is read instead:
+`archive capture` copies `_manifest.json` into every capture verbatim, so this
+is the one command of the three reading `sections/` that decision 172's rule
+holds for outright. Verified byte-identical on 1.19.
 """
 
 from __future__ import annotations
@@ -10,14 +16,17 @@ from __future__ import annotations
 import argparse
 import json
 
-from idleonwikibot.core.cli.common import add_common, fail
+from idleonwikibot.core.cli.common import add_archive_root, add_common, fail
+from idleonwikibot.core.cli.resolve import add_version, resolve
+from idleonwikibot.core.store.archive import Archive, MissingArtefact
+from idleonwikibot.core.store.entry import Artefact
 
 
 def add_parser(subcommands: argparse._SubParsersAction[argparse.ArgumentParser]) -> None:
     sections = subcommands.add_parser(
         "sections", help="List the sections extracted for a version."
     )
-    sections.add_argument("--version", required=True)
+    add_version(sections)
     sections.add_argument(
         "--failed",
         action="store_true",
@@ -25,14 +34,35 @@ def add_parser(subcommands: argparse._SubParsersAction[argparse.ArgumentParser])
     )
     sections.add_argument("--match", help="Only show names containing this substring.")
     add_common(sections)
+    add_archive_root(sections)
     sections.set_defaults(handler=run)
 
 
 def run(args: argparse.Namespace) -> int:
-    manifest_path = args.sections_root / args.version / "_manifest.json"
-    if not manifest_path.is_file():
-        return fail(f"no manifest at {manifest_path}")
-    manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
+    archive = Archive(args.archive_root)
+    try:
+        found, resolved = resolve(archive, args.version)
+    except MissingArtefact as error:
+        return fail(error)
+    resolved.report()
+
+    manifest_path = args.sections_root / resolved.label / "_manifest.json"
+    if manifest_path.is_file():
+        print(f"reading {manifest_path}")
+        manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
+    elif found is not None and found.holds(Artefact.MANIFEST):
+        # The at-the-time copy, which is what the capture kept. Said out loud
+        # rather than silently substituted: decision 90's rule is that a report
+        # must say whether it read what our code produced then or now, and a
+        # reader who cannot tell will read our own changes as the game's.
+        print(f"reading the archived manifest for {resolved.label}, as captured")
+        manifest = found.read(Artefact.MANIFEST)
+    else:
+        return fail(
+            f"No manifest for {resolved.label}: neither {manifest_path} nor an "
+            f"archived copy.\nExtract the build first:\n"
+            f"    python -m idleonwikibot extract --version {resolved.label}"
+        )
 
     wanted = "failed" if args.failed else "extracted"
     rows = [

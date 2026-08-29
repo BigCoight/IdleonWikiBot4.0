@@ -1,9 +1,13 @@
 """What a capture may be called.
 
-The game does not carry a version number -- it reads one from the server -- so
-a build's identity is its `sha256` (decision 27) and its label is an annotation
-somebody chooses. An annotation nobody has rules for drifts, and this one has
-already been written four ways in the archive's short life.
+A build's identity is its `sha256` (decision 27) and its label is an
+annotation. An annotation nobody has rules for drifts, and this one had already
+been written four ways in the archive's short life.
+
+The bundle *does* state its own base version -- 49 of 49 captures do, see
+:mod:`core.store.naming` -- so since decision 174 the label is derived rather
+than chosen. What the bundle never states is the hotfix letter, which is exactly
+the part the scheme below is about.
 
 **The scheme, stated by the maintainer on 2026-08-28:** a release is
 `<major>.<minor>`, the **first** build of that release carries no letter, and

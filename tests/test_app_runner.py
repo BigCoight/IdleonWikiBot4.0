@@ -85,9 +85,22 @@ def test_a_field_the_command_does_not_have_is_refused_rather_than_dropped() -> N
 
 
 def test_a_missing_required_argument_is_refused() -> None:
+    # `update` has no required argument any more -- `--label` is retired and
+    # `--version` is an override (decision 174) -- so the command checked here
+    # changed. `validate --reference` is now the shortest genuinely required
+    # argument in the tree, and the behaviour under test is unchanged: a field
+    # the command must have and the form did not send is refused, not dropped.
     with pytest.raises(runner.ArgumentError) as caught:
-        runner.argv_for(_spec("update"), {})
-    assert "--label" in str(caught.value)
+        runner.argv_for(_spec("validate"), {})
+    assert "--reference" in str(caught.value)
+
+
+def test_update_asks_for_nothing_at_all() -> None:
+    # The other half of the same change, pinned so it cannot quietly regress
+    # into requiring a name again. Bare `update` is the patch-day command.
+    # The interpreter is this one, whatever it is called, so only the tail is
+    # asserted -- the claim is about the arguments, not about the executable.
+    assert runner.argv_for(_spec("update"), {})[1:] == ["-m", "idleonwikibot", "update"]
 
 
 def test_a_reads_command_needs_no_confirmation() -> None:
@@ -98,7 +111,10 @@ def test_a_reads_command_needs_no_confirmation() -> None:
 def test_an_archive_command_needs_its_own_label_typed_back() -> None:
     # The capture's label, not an OK button: typing `1.21` is an act about this
     # capture, where clicking OK is an act about nothing.
-    values = {"label": "1.21"}
+    # `--label` is retired; the field that names the capture is `version`
+    # (decision 172). What is being pinned is unchanged: the capture's own name
+    # typed back, not an OK button.
+    values = {"version": "1.21"}
     assert runner.confirmation_phrase(_spec("update"), values) == "1.21"
     with pytest.raises(runner.ConfirmationError):
         runner.check_confirmation(_spec("update"), values)
@@ -107,20 +123,30 @@ def test_an_archive_command_needs_its_own_label_typed_back() -> None:
     runner.check_confirmation(_spec("update"), {**values, "confirm": "1.21"})
 
 
-def test_archive_capture_falls_back_to_the_version_when_unlabelled() -> None:
+def test_archive_capture_asks_for_the_name_it_will_file_under() -> None:
+    # `archive capture` carries two names now -- `--version` is what the capture
+    # is called and `--from` is which extracted directory to file -- so the one
+    # typed back is the first, which is the one that reaches `archive/`.
     spec = _spec("archive capture")
     assert runner.confirmation_phrase(spec, {"version": "1.20"}) == "1.20"
-    assert runner.confirmation_phrase(spec, {"version": "1.20", "label": "x"}) == "x"
+    assert (
+        runner.confirmation_phrase(spec, {"version": "1.20", "source_version": "abc"})
+        == "1.20"
+    )
+    # With no name at all, the label is derived at run time and cannot be shown
+    # here, so it falls through to the command's own name rather than to a blank
+    # box that would confirm nothing.
+    assert runner.confirmation_phrase(spec, {"source_version": "abc"}) == "archive capture"
 
 
 def test_force_pulls_a_run_up_to_typed_confirmation() -> None:
     # `--force` is never a box ticked in passing. It is the difference between
     # rebuilding a capture and overwriting one.
     spec = _spec("update")
-    unforced = {"label": "1.21", "confirm": "1.21"}
+    unforced = {"version": "1.21", "confirm": "1.21"}
     runner.check_confirmation(spec, unforced)
     with pytest.raises(runner.ConfirmationError):
-        runner.check_confirmation(_spec("update"), {"label": "1.21", "force": "on"})
+        runner.check_confirmation(_spec("update"), {"version": "1.21", "force": "on"})
 
 
 def test_a_second_run_is_refused_while_one_is_in_flight() -> None:
@@ -128,12 +154,12 @@ def test_a_second_run_is_refused_while_one_is_in_flight() -> None:
     # names what is already going, because "busy" is not something an operator
     # can act on.
     with (
-        runner.claim("python -m idleonwikibot update --label 1.21"),
+        runner.claim("python -m idleonwikibot update --version 1.21"),
         pytest.raises(runner.BusyError) as caught,
         runner.claim("python -m idleonwikibot export --version 1.20"),
     ):
         pass
-    assert "update --label 1.21" in str(caught.value)
+    assert "update --version 1.21" in str(caught.value)
     assert runner.current() is None  # the slot is free again
 
 

@@ -5,6 +5,16 @@ The two belong together because they answer the same question from opposite ends
 ``validate`` reads that output back beside a 3.0 export of the same game version
 and reports where the two disagree. Every disagreement is meant to be explained
 rather than tolerated -- see `docs/architecture.md` for the ones that stand.
+
+**Both take ``--version`` optionally now, defaulting to the newest capture**
+(decision 177), and both say which build they chose and which directory they
+read. They are the two commands where decision 172's rule bends, and the bend is
+recorded rather than hidden: their input is ``generated/sections/<v>/``, and raw
+sections are the one thing a capture does **not** hold -- everything else a
+capture keeps is derived from them. So the archive resolves the *name*, and the
+sections still come off disk. When they are not there, the message names the one
+command that rebuilds them from the archived bundle instead of spending several
+minutes doing it unasked (decision 176).
 """
 
 from __future__ import annotations
@@ -12,9 +22,16 @@ from __future__ import annotations
 import argparse
 from pathlib import Path
 
-from idleonwikibot.core.cli.common import add_common, add_exported_root, fail
+from idleonwikibot.core.cli.common import (
+    add_archive_root,
+    add_common,
+    add_exported_root,
+    fail,
+)
+from idleonwikibot.core.cli.resolve import NotExtracted, add_version, sections_for
 from idleonwikibot.core.export.run import export_all
 from idleonwikibot.core.export.validate import compare_repo, render
+from idleonwikibot.core.store.archive import Archive, MissingArtefact
 from idleonwikibot.repos.registry import all_repositories
 from idleonwikibot.repos.version import Version
 
@@ -23,7 +40,7 @@ def add_parser(subcommands: argparse._SubParsersAction[argparse.ArgumentParser])
     export = subcommands.add_parser(
         "export", help="Build every repository and write it out as JSON."
     )
-    export.add_argument("--version", required=True)
+    add_version(export)
     export.add_argument("--only", help="Export just this repository, by class name.")
     export.add_argument(
         "--strict",
@@ -37,13 +54,14 @@ def add_parser(subcommands: argparse._SubParsersAction[argparse.ArgumentParser])
     )
     add_exported_root(export)
     add_common(export)
+    add_archive_root(export)
     export.set_defaults(handler=run_export)
 
     validate = subcommands.add_parser(
         "validate",
         help="Compare the export against a 3.0 export of the same version.",
     )
-    validate.add_argument("--version", required=True)
+    add_version(validate)
     validate.add_argument(
         "--reference",
         type=Path,
@@ -55,16 +73,23 @@ def add_parser(subcommands: argparse._SubParsersAction[argparse.ArgumentParser])
         "--strict", action="store_true", help="Exit non-zero if anything differs."
     )
     add_common(validate)
+    add_archive_root(validate)
     validate.set_defaults(handler=run_validate)
 
 
 def run_export(args: argparse.Namespace) -> int:
     try:
-        version = Version(args.version, args.sections_root, strict=args.strict)
-    except FileNotFoundError as error:
+        directory, resolved = sections_for(
+            Archive(args.archive_root), args.version, args.sections_root
+        )
+        resolved.report()
+        print(f"reading {directory}")
+        version = Version(resolved.label, args.sections_root, strict=args.strict)
+    except (NotExtracted, MissingArtefact, FileNotFoundError) as error:
         return fail(error)
 
-    root = args.exported_root / args.version
+    args.version = resolved.label
+    root = args.exported_root / resolved.label
     summary = export_all(
         version, root, only=args.only, typescript=not args.no_typescript
     )
@@ -87,8 +112,16 @@ def run_export(args: argparse.Namespace) -> int:
 def run_validate(args: argparse.Namespace) -> int:
     if not args.reference.is_dir():
         return fail(f"no 3.0 export at {args.reference}")
-    version = Version(args.version)
-    new_root = args.exported_root / args.version
+    try:
+        directory, resolved = sections_for(
+            Archive(args.archive_root), args.version, args.sections_root
+        )
+        resolved.report()
+        print(f"reading {directory}")
+    except (NotExtracted, MissingArtefact) as error:
+        return fail(error)
+    version = Version(resolved.label, args.sections_root)
+    new_root = args.exported_root / resolved.label
 
     results = []
     for repo_class in all_repositories():

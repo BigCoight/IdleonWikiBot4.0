@@ -1,8 +1,7 @@
 """The hash-to-label table: what each archived bundle is called.
 
-The game carries no version number -- it reads one from the server -- so the
-label is supplied by hand, and decision 27 has always said the ``sha256`` is the
-identity and the label an annotation. The implementation did not honour that: a
+Decision 27 has always said the ``sha256`` is the identity and the label an
+annotation. The implementation did not honour that: a
 capture went to ``archive/<label>/``, which made the label a directory name and
 therefore an identity in practice. It bit the first time a label had to change,
 because there was no way to rename a capture and no way to remove one either.

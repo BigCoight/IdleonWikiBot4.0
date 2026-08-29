@@ -6,18 +6,25 @@ writes the lot to `exported/<version>/logic/`, which is also the artefact
 ``logic-diff`` compares -- old bundles cannot be re-fetched, so a version's rules
 have to be written out while its bundle is still to hand.
 
-**``--version`` names the build, and this command checks that it does.** It used
-to name only which sections supplied the annotator's names, while the bundle
-being parsed was whatever Steam had on disk -- so the morning after a patch,
+**``--version`` names the build, and now fetches it.** It used to name only
+which sections supplied the annotator's names, while the bundle being parsed was
+whatever Steam had on disk -- so the morning after a patch,
 ``logic --version 1.20 --markdown`` wrote the *new* build's rules into
 ``exported/1.20/logic/`` under the old build's name, and nothing said so. That
 artefact is what ``logic-diff`` compares and what the archive keeps, and an
-archived capture cannot be regenerated: this is decision 90's shape exactly, and
-the pipeline was the only caller safe from it because ``store/update.py`` and
-``store/rederive.py`` pass their bundle explicitly.
+archived capture cannot be regenerated: decision 90's shape exactly.
 
-So a mismatch is refused rather than reconciled, ``--bundle`` is how an older
-version is deciphered, and which bundle was read is printed either way.
+**The refusal that guarded it is gone, and this is the one command where that is
+safe** (decision 173). It refused because the label and the bundle could
+disagree; under decision 172 the label *is* how the bundle is chosen -- 
+``--version 1.19`` reads ``archive/bundles/59ac69500c88.js.gz`` -- so the two
+cannot disagree any more. The case was removed rather than the check.
+
+What survives is the reporting: which bundle was read is printed before anything
+is written, every time. And a label the archive does not hold still falls back to
+the installed build, so that path prints an unmissable block rather than a line
+(:func:`core.cli.resolve.warn`) -- a fallback nobody notices would put us back
+where we started.
 
 **``--with-proposals`` is opt-in and marks every name it shows.** Default
 output -- printed or ``--markdown`` -- is unchanged; asking for it shows
@@ -39,12 +46,13 @@ import argparse
 import json
 from pathlib import Path
 
-from idleonwikibot.core.cli.common import fail
-from idleonwikibot.core.extract.source import BundleSource, GameNotFound, load_bundle
+from idleonwikibot.core.cli.common import add_archive_root, add_exported_root, fail
+from idleonwikibot.core.cli.resolve import add_version, bundle_for
+from idleonwikibot.core.extract.source import GameNotFound
 from idleonwikibot.core.logic.markdown import write_all
 from idleonwikibot.core.logic.report import Decipherer
 from idleonwikibot.core.logic.residue import RESIDUE_FILE, counts
-from idleonwikibot.core.store.versions import VersionTable
+from idleonwikibot.core.store.archive import Archive, MissingArtefact
 from idleonwikibot.paths import EXPORTED_ROOT
 from idleonwikibot.repos.overrides import save_indexes
 
@@ -57,11 +65,10 @@ def add_parser(subcommands: argparse._SubParsersAction[argparse.ArgumentParser])
     logic.add_argument(
         "--bundle",
         type=Path,
-        help="An N.js to decipher. Omit to read it from the Steam install.",
+        help="An explicit N.js, overriding --version. Omit to read the bundle "
+        "--version names.",
     )
-    logic.add_argument(
-        "--version", required=True, help="Version to resolve ids against."
-    )
+    add_version(logic)
     logic.add_argument("function", nargs="?", help="Logic function, e.g. ArbitraryCode.")
     logic.add_argument("branch", nargs="?", help="One named branch of it.")
     logic.add_argument(
@@ -95,28 +102,25 @@ def add_parser(subcommands: argparse._SubParsersAction[argparse.ArgumentParser])
         help="Write every rule to markdown instead of printing. Defaults to "
         "exported/<version>/logic/.",
     )
+    # `--markdown` writes into EXPORTED_ROOT, so the root it writes under is
+    # nameable; and resolving `--version` through the archive needs the archive.
+    add_exported_root(logic)
+    add_archive_root(logic)
     logic.set_defaults(handler=run)
 
 
 def run(args: argparse.Namespace) -> int:
+    archive = Archive(args.archive_root)
     try:
-        # An explicit bundle is how an older version gets deciphered: its rules
-        # have to be written out while its bundle is still to hand, because
-        # `logic-diff` compares the saved rules rather than re-reading a bundle
-        # that may no longer exist.
-        if args.bundle:
-            source = args.bundle.read_bytes()
-            print(f"reading {args.bundle}")
-        else:
-            installed = load_bundle()
-            label = VersionTable().label_of(installed.sha256)
-            mismatch = _mismatch(args.version, installed, label)
-            if mismatch is not None:
-                return fail(mismatch)
-            print(f"reading the installed game: {installed.origin}")
-            source = installed.data
-        decipherer = Decipherer(args.version, source, with_proposals=args.with_proposals)
-    except (GameNotFound, FileNotFoundError, OSError) as error:
+        resolved = bundle_for(archive, args.version, args.bundle)
+        resolved.report()
+        source = resolved.source
+        assert source is not None
+        args.version = resolved.label or source.short_hash
+        decipherer = Decipherer(
+            args.version, source.data, with_proposals=args.with_proposals
+        )
+    except (GameNotFound, MissingArtefact, FileNotFoundError, OSError) as error:
         return fail(error)
 
     if hasattr(args, "markdown"):
@@ -181,32 +185,6 @@ def _report_atlas() -> None:
         f"  the atlas holds {len(atlas)} names across {len(containers)} "
         f"containers; the game's own writes reach {reached} of them "
         f"independently, {unmatched} of those sharing no word with the name"
-    )
-
-
-def _mismatch(version: str, installed: BundleSource, label: str | None) -> str | None:
-    """Why ``--version`` cannot be trusted against the installed bundle, or None.
-
-    The label is an annotation on a hash (decision 27), so the question is
-    whether *this* hash is the one carrying the name asked for. An unlabelled
-    install is refused too: it might be the named build and it might be the one
-    Steam updated an hour ago, and there is nothing to tell them apart.
-
-    The label is passed in rather than looked up so that this stays a decision
-    about two strings, testable without a bundle or a version table.
-    """
-    if label == version:
-        return None
-    named = f"is {label!r}" if label else "has no label yet"
-    return (
-        f"--version {version} does not name the installed build, which "
-        f"{named} ({installed.short_hash}).\n"
-        f"Deciphering it anyway would write one build's rules under another "
-        f"build's name, and an archived capture cannot be regenerated.\n"
-        f"Either decipher the installed build:\n"
-        f"    python -m idleonwikibot logic --version {label or '<label>'}\n"
-        f"or point at the bundle you mean:\n"
-        f"    python -m idleonwikibot logic --version {version} --bundle <N.js>"
     )
 
 

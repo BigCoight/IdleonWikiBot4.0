@@ -124,3 +124,34 @@ def _is_suffix(label: str, stated: str) -> bool:
     """
     extra = label[len(stated) :]
     return bool(extra) and extra.isalpha()
+
+
+def stated_version_of(data: bytes) -> str | None:
+    """The version a bundle states, read straight from the bundle's own bytes.
+
+    :func:`stated_version` reads a section the extractor has already written.
+    This one is for the moment *before* that: `update` has to know what to call
+    a build in order to choose the directory it extracts into, so it cannot wait
+    for the extraction it is naming.
+
+    Costs one parse of the bundle -- measured at 14 seconds on the 24 MB
+    installed build, against an `update` that runs for minutes. That is the
+    price of not typing a name, and it is paid as its own reported step rather
+    than hidden inside another one. Only `RANDOlist` is evaluated; the other
+    684 candidates are found and left alone.
+
+    Returns:
+        The version without its `v`, or None when no row states one. None is a
+        real answer -- see :func:`stated_version`.
+    """
+    # Imported here rather than at module scope: `extract` is a heavier import
+    # than this module's readers need, and everything else here works on rows
+    # somebody else has already produced.
+    from idleonwikibot.core.extract.locate import parse
+    from idleonwikibot.core.extract.sections import Extractor
+
+    extractor = Extractor(parse(data))
+    for definition in extractor.candidates():
+        if extractor.section_name(definition) == SECTION:
+            return stated_version(extractor.evaluate(definition))
+    return None

@@ -1,8 +1,7 @@
 """One captured build, as the archive's register records it.
 
-The game carries no version number -- it reads one from the server -- so a build
-is identified by the ``sha256`` of its bundle. The label (``1.19``) is supplied by
-hand, lives in :mod:`store.versions` rather than here, and is an annotation, not
+A build is identified by the ``sha256`` of its bundle. The label (``1.19``)
+lives in :mod:`core.store.versions` rather than here, and is an annotation, not
 an identity: the archive already holds ``2.28`` and ``1.19`` from two different
 numbering schemes, and the newer of those two is ``1.19``. Capture order is the
 only usable order.

@@ -236,8 +236,8 @@ accumulates nothing.
 
 ### The archive
 
-The game carries no version number and Steam overwrites the bundle in place, so
-everything a comparison reads exists only until the next patch. `archive/` keeps
+Steam overwrites the bundle in place, so everything a comparison reads exists
+only until the next patch. `archive/` keeps
 both the game's own inputs and what our code made of them:
 
 ```

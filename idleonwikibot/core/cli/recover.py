@@ -130,7 +130,7 @@ def _fetch(args: argparse.Namespace) -> int:
     print()
     print(f"It should be under {landing} in steamcmd's own directory.")
     print("Identify it before believing it -- a filename is not evidence:")
-    print("    python -m idleonwikibot extract <the app.asar> --version <a label>")
+    print("    python -m idleonwikibot extract --bundle <the app.asar> --version <a label>")
     return 0
 
 
@@ -210,7 +210,7 @@ def _print_command(args: argparse.Namespace) -> int:
     print("`resources/app.asar`.")
     print()
     print("Identify it before believing it -- a filename is not evidence:")
-    print("    python -m idleonwikibot extract <the app.asar> --version <a label>")
+    print("    python -m idleonwikibot extract --bundle <the app.asar> --version <a label>")
     print("  The hash decides which build it is, and the capture refuses a label")
     print("  the build's own data contradicts.")
     return 0

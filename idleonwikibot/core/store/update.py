@@ -8,6 +8,14 @@ The hash is checked before any work is done. Running this twice on an unchanged
 install is a few hundred milliseconds and a sentence, not a re-extraction: the
 bundle is identified by content, so an install that has not been patched is
 provably the build already in the archive.
+
+**Nothing is named by hand any more** (decision 174). A new build's name is read
+out of the build: `RANDOlist` states the base version, and where that base is
+already captured this is a hotfix of it and takes the next unused letter. Both
+the reading and the lettering are :mod:`core.store.naming`'s, and the lettering
+is sound *here specifically* because this command reads the installed build,
+which is by definition the newest thing Steam has. `label` survives as an
+override for when the inference is wrong.
 """
 
 from __future__ import annotations
@@ -26,7 +34,9 @@ from idleonwikibot.core.store.archive import Archive
 from idleonwikibot.core.store.capture import CaptureResult, GameInputs, capture
 from idleonwikibot.core.store.entry import VersionEntry
 from idleonwikibot.core.store.latest import refresh
+from idleonwikibot.core.store.naming import Name, derive
 from idleonwikibot.core.store.report import Changelog, build_changelog, write_markdown
+from idleonwikibot.core.store.stated_version import stated_version_of
 from idleonwikibot.repos.version import Version
 
 #: Called with one line of progress. The pipeline takes minutes and silence for
@@ -55,10 +65,13 @@ class UpdateResult:
     no_changelog: str | None = None
     #: Files mirrored onto the committed ``exported/latest/``.
     mirrored: int = 0
+    #: How this build got its name, when it was not given one. Reported, because
+    #: a name nobody typed is a name nobody has checked.
+    named: Name | None = None
 
 
 def run_update(
-    label: str,
+    label: str | None,
     archive: Archive,
     sections_root: Path,
     exported_root: Path,
@@ -71,8 +84,10 @@ def run_update(
     """Extract, export, decipher, archive, and compare against the last capture.
 
     Args:
-        label: The name this build goes under. Hand-supplied -- the game reads its
-            version from the server, so nothing in the bundle can supply it.
+        label: The name this build goes under, or None to read it out of the
+            build itself. The bundle *does* state its version -- 49 of 49
+            captures do -- so None is the ordinary case and a string is the
+            override for when the inference is wrong.
         archive: Where the capture is written.
         sections_root: The live ``sections/`` tree.
         exported_root: The live ``exported/`` tree.
@@ -85,14 +100,24 @@ def run_update(
     Raises:
         GameNotFound: If no bundle could be found.
         CaptureError: If the capture cannot be made.
+        CannotName: If no label was given and none could be derived.
     """
     source = load_bundle(bundle, game_dir)
     result = UpdateResult(source=source)
 
+    # Before anything: this costs a hash and answers "is there a new build?".
+    # It is the read-only question the command is most often asked, and it is
+    # why `update` is safe to run on a whim (decision 174, step 2).
     existing = archive.find(source.sha256)
     if existing is not None and not force:
         result.already = existing
         return result
+
+    if label is None:
+        progress("naming the build")
+        result.named = derive(archive, _stated_rows(source), letter=True)
+        label = result.named.label
+        progress(result.named.render())
 
     pak = _load_pak(pak_path, progress)
 
@@ -129,6 +154,18 @@ def run_update(
     progress("refreshing latest")
     result.mirrored = refresh(exported_root, label)
     return result
+
+
+def _stated_rows(source: BundleSource) -> object:
+    """`RANDOlist` off the bundle, as the naming pass wants it.
+
+    Wrapped so the naming step reads as one call. `stated_version_of` returns
+    the version rather than the rows, so this hands `derive` a single-row list
+    of the banner it found -- which is exactly what `stated_version` reads back
+    out of it, and keeps `naming` testable with a literal.
+    """
+    found = stated_version_of(source.data)
+    return [] if found is None else [[f"_v{found}"]]
 
 
 def _load_pak(pak_path: Path | None, progress: Progress) -> Pak | None:

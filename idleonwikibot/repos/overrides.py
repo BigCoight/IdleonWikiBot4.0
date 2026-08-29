@@ -358,9 +358,9 @@ def sprite_sheets() -> dict[str, str]:
 class SaveVerdict:
     """Whether a `save.<container>` attribute is real save state or a cache.
 
-    Recorded by hand once the developer has said so (`docs/questions-for-the-
-    developer.md`), so the generated question list never asks about the same
-    container twice.
+    Recorded by hand once the developer has said so
+    (`reports/questions-for-the-developer.md`), so the generated question list
+    never asks about the same container twice.
     """
 
     name: str

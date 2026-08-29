@@ -48,7 +48,7 @@ class Version:
         if not self.directory.is_dir():
             raise FileNotFoundError(
                 f"No extracted sections for version {version!r} at {self.directory}. "
-                f"Run: python -m idleonwikibot extract <bundle> --version {version}"
+                f"Run: python -m idleonwikibot extract --version {version}"
             )
         self._cache: dict[str, Any] = {}
         self._warnings: list[str] = []

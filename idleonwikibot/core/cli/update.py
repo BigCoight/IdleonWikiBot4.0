@@ -7,6 +7,13 @@ taken apart.
 
 It takes no ``--inputs`` flag, unlike ``archive capture``: it is reading the
 installed build, so the inputs it has in hand are by definition that build's.
+
+**It takes no name either.** ``--label`` is gone (decision 172: *label* is our
+word for the annotation on a hash, and it leaked implementation into the command
+line) and ``--version`` replaces it as an *override* rather than a requirement
+(decision 174). A bare ``update`` reads the installed build, hashes it, and
+either reports the capture that hash already has -- costing a hash and a
+sentence -- or names the new build out of ``RANDOlist`` and captures it.
 """
 
 from __future__ import annotations
@@ -23,6 +30,7 @@ from idleonwikibot.core.cli.common import (
 from idleonwikibot.core.extract.source import GameNotFound
 from idleonwikibot.core.store.archive import Archive, LabelConflict
 from idleonwikibot.core.store.capture import CaptureError
+from idleonwikibot.core.store.naming import CannotName
 from idleonwikibot.core.store.update import run_update
 
 
@@ -32,16 +40,15 @@ def add_parser(subcommands: argparse._SubParsersAction[argparse.ArgumentParser])
         help="Read the installed build, archive it, and report what changed.",
     )
     update.add_argument(
-        "bundle",
+        "--bundle",
         type=Path,
-        nargs="?",
-        help="Path to an N.js. Omit to read it from the Steam install.",
+        help="An explicit N.js. Omit to read it from the Steam install.",
     )
     update.add_argument(
-        "--label",
-        required=True,
-        help="What to call this build, e.g. 1.20. Must be given: the game reads "
-        "its version from the server, so nothing in the bundle supplies one.",
+        "--version",
+        help="What to call this build, e.g. 1.20. Omit it: the build states its "
+        "own version in RANDOlist and a hotfix takes the next unused letter, so "
+        "this is an override for when that inference is wrong.",
     )
     update.add_argument(
         "--game-dir",
@@ -76,7 +83,7 @@ def run(args: argparse.Namespace) -> int:
     archive = Archive(args.archive_root)
     try:
         result = run_update(
-            label=args.label,
+            label=args.version,
             archive=archive,
             sections_root=args.sections_root,
             exported_root=args.exported_root,
@@ -86,14 +93,20 @@ def run(args: argparse.Namespace) -> int:
             force=args.force,
             progress=lambda step: print(f"  {step} ...", flush=True),
         )
-    except (GameNotFound, CaptureError, LabelConflict, FileNotFoundError) as error:
+    except (
+        GameNotFound,
+        CaptureError,
+        CannotName,
+        LabelConflict,
+        FileNotFoundError,
+    ) as error:
         return fail(error)
 
     if result.already is not None:
         entry = result.already
         print(
-            f"already captured as {entry.label} ({entry.short_hash}, "
-            f"captured {entry.captured})"
+            f"the installed build is already captured as {entry.label} "
+            f"({entry.short_hash}, captured {entry.captured})"
         )
         print("Nothing was rebuilt. Pass --force to do it anyway.")
         return 0

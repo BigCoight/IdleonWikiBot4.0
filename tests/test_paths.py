@@ -94,7 +94,7 @@ def test_update_has_no_changelog_root_of_its_own() -> None:
     # The second half of the same point: one root, so the two cannot disagree.
     with pytest.raises(SystemExit):
         build_parser().parse_args(
-            ["update", "--label", "1.21", "--changelog-root", "somewhere"]
+            ["update", "--version", "1.21", "--changelog-root", "somewhere"]
         )
 
 

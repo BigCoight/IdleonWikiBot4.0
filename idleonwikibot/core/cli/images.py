@@ -11,6 +11,7 @@ import argparse
 from pathlib import Path
 
 from idleonwikibot.core.cli.common import add_archive_root, add_exported_root, fail
+from idleonwikibot.core.cli.resolve import add_version, resolve
 from idleonwikibot.core.extract.manifest import read_manifest
 from idleonwikibot.core.extract.pak import PakError, load_pak
 from idleonwikibot.core.extract.source import GameNotFound, load_bundle
@@ -25,7 +26,7 @@ def add_parser(subcommands: argparse._SubParsersAction[argparse.ArgumentParser])
         "images",
         help="Write a captured version's art out under readable names.",
     )
-    images.add_argument("--version", required=True, help="A captured label.")
+    add_version(images)
     images.add_argument(
         "--bundle",
         type=Path,
@@ -44,9 +45,17 @@ def add_parser(subcommands: argparse._SubParsersAction[argparse.ArgumentParser])
 def run(args: argparse.Namespace) -> int:
     archive = Archive(args.archive_root)
     try:
-        version = archive.by_label(args.version)
-    except KeyError as error:
+        version, resolved = resolve(archive, args.version)
+    except MissingArtefact as error:
         return fail(error)
+    resolved.report()
+    if version is None:
+        return fail(
+            f"{args.version} is not a capture, and this command reads archived "
+            f"artefacts rather than a bundle, so there is nothing to fall back "
+            f"to."
+        )
+    args.version = resolved.label
 
     pak = manifest = None
     if args.pak is not None or args.bundle is not None:

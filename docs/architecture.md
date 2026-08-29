@@ -485,9 +485,10 @@ the same rule the `save.` prefix enforces one level up.
 reached; 144 of the constant-written slots read 0 everywhere and are counted
 rather than printed as evidence.
 
-**And a build can now be dated.** The game reads its version from the server, so
-nothing in a bundle says which build it is -- but `_event_PLAY` refuses to start
-unless the server agrees, and names the numbers it will accept. Across all 49
+**And a build can now be dated.** `RANDOlist` states the build's base version
+and never its hotfix letter (see `core/store/naming.py`), so a second, entirely
+independent route is worth having -- and `_event_PLAY` refuses to start unless
+the server agrees, and names the numbers it will accept. Across all 49
 archived builds those numbers rise strictly with the hand-assigned labels, from
 111 at 1.00 to 136 at 1.20b. That is an independent check on 49 labels nothing
 else in this project could verify, and it is what ties a save to a build.
