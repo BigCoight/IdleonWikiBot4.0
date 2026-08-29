@@ -302,6 +302,43 @@ def _is_text(node: Any) -> bool:
     )
 
 
+def _guard(container: Any, key: Any) -> Any:
+    """``hasOwnProperty(container, key)`` as the question the page prints.
+
+    The compiler has one way of asking whether a map holds a key and the page
+    has two, because the question means two different things. Of the developer's
+    own cache it asks whether a value has been *worked out yet* -- decision 65's
+    `X is set` -- and of anything else it asks whether the key is *there*, which
+    is a membership test and is printed as one. `logic.guards` splits it exactly
+    here, on whether the container is the cache, and this has to split it the
+    same way or the two sides name the same guard differently.
+
+    A literal key becomes an attribute of the cache -- `cache.DNSM.AtomBonCalc1`
+    -- because that is how the lines under the guard refer to it, so the guard
+    and the body name one slot. A computed key keeps the subscript it needs,
+    which is what lets this run the 7 rules that ask about one.
+    """
+    if _rooted_at(container, ("save", "CustomLists", "CustomMaps")):
+        return ("in", key, container)
+    if key[0] == "text" and str(key[1]).isidentifier():
+        return ("probe", ("member", container, key[1]))
+    return ("probe", ("index", container, key))
+
+
+def _rooted_at(node: Any, roots: tuple[str, ...]) -> bool:
+    """Whether a converted read provably hangs off one of the page's roots.
+
+    False for a bare local, which is the shape the compiler most often parks a
+    container in and which only the statement runner's alias table can resolve.
+    A guard on one of those keeps the cache's spelling, because that is the
+    reading the alias resolves to; asking the question here would answer it
+    from a name that has not been followed yet.
+    """
+    while node[0] in ("member", "index"):
+        node = node[1]
+    return bool(node[0] == "name" and node[1] in roots)
+
+
 def _member(node: Node, source: bytes, names: Names) -> Any:
     obj, prop = _require(node, "object"), _require(node, "property")
     name = _text(prop, source)
@@ -376,20 +413,19 @@ def _call(node: Node, source: bytes, names: Names) -> Any:
         # save: `CustomLists.GodsInfo`, never `save.CustomLists.GodsInfo`.
         if attribute in _OWN_ROOT:
             return ("name", attribute)
+        # The page prints whichever of the two names the site was written
+        # with -- `cache.DNSM` at most sites, `cache.DummyNumbersStatManager`
+        # at 132 of them -- so this side does too. It costs one slot being
+        # counted as two where a rule writes it under one name and reads it
+        # under the other; both sides pay that identically, so what the
+        # comparison asks is unaffected.
         root = "cache" if attribute in _CACHE else "save"
-        held = "DNSM" if attribute in _CACHE else attribute
-        return ("member", ("name", root), held)
+        return ("member", ("name", root), attribute)
     if name == "call" and _text(callee, source).startswith(_HAS_OWN):
-        # `Object.prototype.hasOwnProperty.call(x, "Y")` asks whether the
-        # developer's cache has worked `Y` out yet, and the page renders that as
-        # `x.Y is set` (decision 65). Two spellings of one question; without
-        # this the bundle side reads it as a call to something named `call` and
-        # draws a number for it.
-        if len(given) != 2 or given[1].type != "string":
-            raise Unsupported("hasOwnProperty of a computed name")
-        return (
-            "probe",
-            ("member", convert(given[0], source, names), _text(given[1], source)[1:-1]),
+        if len(given) != 2:
+            raise Unsupported("hasOwnProperty with the wrong arguments")
+        return _guard(
+            convert(given[0], source, names), convert(given[1], source, names)
         )
     if name == "getBehavior":
         # `X.behaviors.getBehavior("ActorEvents_670")` is the page's

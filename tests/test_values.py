@@ -166,6 +166,52 @@ class TestTheTwoSidesSpellAReadTheSameWay:
         )
 
 
+class TestTheGuardTheCompilerHasOneSpellingFor:
+    """`hasOwnProperty(x, k)` asks two different questions and the page says so.
+
+    Of the developer's own cache it asks whether a value has been worked out
+    yet -- decision 65's `is set`; of anything else it asks whether the key is
+    there, which is membership. `logic.guards` splits it on the container, and
+    this side has to split it the same way or one guard gets two names.
+    """
+
+    def test_a_guard_on_the_cache_is_the_pages_cache_probe(self) -> None:
+        assert bundle_name(
+            'Object.prototype.hasOwnProperty.call('
+            'a.engine.getGameAttribute("DNSM").h, "AtomBonCalc1")'
+        ) == page_name("cache.DNSM.AtomBonCalc1 is set")
+
+    def test_a_guard_on_a_shipped_table_is_a_membership_test(self) -> None:
+        assert bundle_name(
+            'Object.prototype.hasOwnProperty.call('
+            'a.engine.getGameAttribute("CustomMaps").h.NonAFKscreens.h, "" + t)'
+        ) == page_name("str(t) in CustomMaps.NonAFKscreens")
+
+    def test_a_guard_on_a_local_keeps_the_caches_spelling(self) -> None:
+        # A bare name is the shape the compiler most often parks a container
+        # in, and only the statement runner's alias table can say what it
+        # holds. Answering the question here from a name that has not been
+        # followed yet made 21 rules disagree about which slot they meant.
+        assert "probe(" in bundle_name(
+            'Object.prototype.hasOwnProperty.call(e.h, "AtomBonCalc1")'
+        )
+
+
+class TestTheCacheKeepsTheNameTheSiteUsed:
+    def test_both_spellings_of_the_cache_survive(self) -> None:
+        # The game reads the developer's cache under two attribute names and
+        # the page prints whichever the site was written with -- 132 sites use
+        # the long one. It costs one slot being counted as two where a rule
+        # writes it under one name and reads it under the other; both sides pay
+        # that identically, so what the comparison asks is unaffected.
+        assert bundle_name(
+            'a.engine.getGameAttribute("DNSM").h.X'
+        ) == page_name("cache.DNSM.X")
+        assert bundle_name(
+            'a.engine.getGameAttribute("DummyNumbersStatManager").h.X'
+        ) == page_name("cache.DummyNumbersStatManager.X")
+
+
 class TestTheEngineClassesTheBundleNames:
     """The bundle registers each minified letter; both sides have to read it.
 

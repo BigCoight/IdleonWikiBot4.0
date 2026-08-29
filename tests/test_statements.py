@@ -169,6 +169,25 @@ def test_hasownproperty_is_the_pages_is_set() -> None:
     assert bundle(source) == 0.0
 
 
+def test_a_membership_test_names_the_slot_it_actually_reached() -> None:
+    # A membership test is a read -- the container is opaque to both sides --
+    # and a read has to name the slot the loop had reached. Spelled without
+    # resolving its subscripts it carried the loop variable's own name, so the
+    # page's `index` and the bundle's `_` were two different questions about
+    # one slot.
+    here = store()
+    run(
+        page_statements(
+            'total = 0@for index in range(2):@'
+            '    if "T" in save.Order[round(1 + index)]:@'
+            '        total += 1@return total'.replace("@", chr(10))
+        ),
+        here,
+        Budget(),
+    )
+    assert here.asked >= {'"T" in save.Order[1]', '"T" in save.Order[2]'}
+
+
 # -- the two together ----------------------------------------------
 
 
