@@ -8,12 +8,12 @@ from pathlib import Path
 
 import pytest
 
-from idleonwikibot import cli
-from idleonwikibot.store.archive import Archive, LabelConflict, MissingArtefact
-from idleonwikibot.store.blobs import BlobMismatch, BlobStore
-from idleonwikibot.store.capture import CaptureError, capture
-from idleonwikibot.store.entry import Artefact, VersionEntry
-from idleonwikibot.store.report import build_changelog
+from idleonwikibot.core import cli
+from idleonwikibot.core.store.archive import Archive, LabelConflict, MissingArtefact
+from idleonwikibot.core.store.blobs import BlobMismatch, BlobStore
+from idleonwikibot.core.store.capture import CaptureError, capture
+from idleonwikibot.core.store.entry import Artefact, VersionEntry
+from idleonwikibot.core.store.report import build_changelog
 
 # ----------------------------------------------------------------------
 # fixtures: the smallest live tree a capture can read

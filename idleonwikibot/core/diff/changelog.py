@@ -1,0 +1,733 @@
+"""A patch as pages a person reads, one per thing that changed.
+
+:mod:`diff.data` and :mod:`diff.logic` answer *what moved*; this answers *what
+changed*, which is a different question and wants a different shape. The
+reference is the wiki's own patch pages -- ``Changelog/1.19/Items`` -- a page
+per subject, a row per thing, the detail indented under the thing it belongs to,
+rather than the flat field paths a comparison naturally produces.
+
+**A page per repository and a page per logic function**, including the ones that
+arrived or vanished whole. A patch that adds a function of 63 rules or a
+repository of 400 rows is making its largest single statement, and one line on
+an index is the wrong amount of room for it.
+
+Three things happen here and nowhere else:
+
+* **Rows are named.** ``A0`` becomes *Green Mushroom Card*, with the id kept
+  beside it so it can still be looked up. Which field carries the name is the
+  model's to declare -- see ``Meta.title`` -- because thirty repositories are
+  keyed by a bare number and eight of those ship a name.
+* **Rows keep the game's order.** The comparison sorts its keys, which puts
+  ``A0, A1, A10, A11`` in that order. The export is already in the order the
+  game keeps its rows in, and that is the order a reader is following.
+* **Fields are labelled and ordered by the model**, through
+  :mod:`diff.presentation`.
+
+**A change is carried, not announced.** Three ways of announcing one without
+carrying it were found by reading the output and are fixed here:
+
+* A row a patch *added* showed an empty line -- 387 of them across 1.19 to
+  1.20. "Something appeared" is the one thing a reader could already see from
+  the count, so a new row now shows its fields, the same ones a changed row
+  would show. Fields it has no value for are left out and counted: a new card's
+  empty slots are not what a reader came for.
+* A **long value** was cut to its first 70 characters on both sides, so a list
+  that changed at element 40 printed the same prefix twice. A list now says
+  which element moved, a nested object names the field inside it that moved,
+  and a long string is windowed around the change instead of from the start.
+* A row keyed by a **number** was headed by the number, with its own name in
+  the row underneath.
+
+**A page is structure, not text.** Decision 44 says the changelog must stay
+renderable outside the app, and the way to keep that true is for the thing being
+rendered to know nothing about how. So this builds pages and three thin
+renderers read them: plain text for the terminal, markdown for the written
+document, and the app's templates for HTML. A model that declared its own
+wikitext -- 3.0's ``writeWiki``, which returned ``|key=value`` -- could not have
+served the other two, which is why that half did not come across with the rest.
+"""
+
+from __future__ import annotations
+
+import json
+from dataclasses import dataclass, field
+from difflib import SequenceMatcher
+from typing import Any
+
+from idleonwikibot.core.diff.data import MISSING, ExportDiff, RepoDiff
+from idleonwikibot.core.diff.logic import NOT_ISOLATED, LogicDiff, RuleChange
+from idleonwikibot.core.diff.presentation import RowStyle, style_for, words
+from idleonwikibot.core.diff.whole import MarkedLine
+
+#: How much of one value is shown before it is cut. A description field runs to
+#: a paragraph, and a changelog that wraps is a changelog nobody finishes.
+VALUE_LIMIT = 70
+
+#: Changed elements of one list shown before the rest become a count. Measured
+#: over every list change in the archive: they are either an edit of one or two
+#: elements or a bulk append -- 11 elements onto `dcredits_to_rank` -- and this
+#: is the line between the two. A handful of edits is worth listing; an append
+#: is worth counting.
+ELEMENT_LIMIT = 4
+
+#: Characters of run-up kept before the first difference when a long value is
+#: windowed. Enough for a word or two of context to place the change.
+AROUND = 12
+
+#: What separates a field from a field inside it. `Card data -> Display name`.
+PATH = " → "
+
+#: What a value that is not there on one side is shown as.
+ABSENT = "--"
+
+#: And what a *field* one capture does not have at all is shown as. Not the
+#: same thing as an empty value, and the difference is the point: one is the
+#: game, the other is this project's models moving between two captures.
+NO_FIELD = "(no such field)"
+
+#: Rows or rules listed on one page before the rest become a count. Generous,
+#: because the point of splitting a patch into pages is that any one of them
+#: can afford to be complete.
+PAGE_LIMIT = 400
+
+
+@dataclass(frozen=True, slots=True)
+class FieldLine:
+    """One field of one row, before and after.
+
+    ``note`` marks a line that is a remark about the field rather than a value
+    of it -- how many more elements of a list changed than are listed. It reads
+    as a sentence in every renderer instead of being pushed through the
+    before-and-after columns, which produced `7 more elements changed:  -> `.
+    """
+
+    label: str
+    before: str
+    after: str
+    note: bool = False
+
+
+@dataclass(frozen=True, slots=True)
+class RowLine:
+    """One row that a patch added, removed, or changed."""
+
+    #: ``added``, ``removed`` or ``changed``.
+    kind: str
+    #: The name the game gives this row, where it gives one.
+    title: str
+    #: The internal id, which is what the export is keyed on.
+    key: str
+    fields: tuple[FieldLine, ...] = ()
+    #: Fields the model asked a changelog to leave out, which changed anyway.
+    #: Counted rather than dropped: a change nobody can see is not a change
+    #: anyone can disagree with.
+    hidden: int = 0
+    #: True when every difference on this row is a field one capture has and
+    #: the other has not -- this project's models moving, not the game.
+    shape_only: bool = False
+
+    @property
+    def heading(self) -> str:
+        """The row, named and identified. Both, when they differ."""
+        if self.title and self.title != self.key:
+            return f"{self.title}  ({self.key})"
+        return self.key
+
+
+@dataclass(frozen=True, slots=True)
+class EditLine:
+    """One change inside one rule: what it says, and the maths behind it."""
+
+    kind: str
+    #: None when the fragment has no settled reading -- see :mod:`diff.reading`.
+    reading: str | None
+    maths: str
+    #: One line per read of the game, for a change that is a whole conditional
+    #: clause rather than a term. Filled and ``maths`` unused, because a branch
+    #: has no one-line maths: `else if t >= 70 then round(...)` is a price tier
+    #: carrying three reads, and printing it whole is the wall the one-term bar
+    #: exists to remove.
+    beneath: tuple[str, ...] = ()
+
+
+@dataclass(frozen=True, slots=True)
+class RuleLine:
+    """One rule a patch added, removed or changed."""
+
+    #: ``added``, ``removed`` or ``changed``.
+    kind: str
+    #: The rule's own name, without the function it lives in.
+    name: str
+    edits: tuple[EditLine, ...] = ()
+    #: The whole rule, marked, for a change the term matcher could not isolate.
+    #: Empty for every rule whose edits are whole terms, and when it is filled
+    #: ``edits`` is empty -- the two are alternatives, not a rule shown twice.
+    whole: tuple[MarkedLine, ...] = ()
+    #: Why the rule is shown whole. Carried on the structure rather than left to
+    #: each renderer, because it is content: it is the sentence that stops the
+    #: block reading as though the rule itself had been rewritten.
+    why: str = ""
+
+
+#: Rows one shift must cover before it is said once rather than listed. The
+#: maintainer, 2026-08-28, shown `TomeRepo` both ways: eleven rows of the same
+#: sentence is already a wall, and the one row that really changed sits in the
+#: middle of them. A shift covering nine rows is still listed.
+SHIFT_LIMIT = 10
+
+
+@dataclass(frozen=True, slots=True)
+class PageNote:
+    """Many rows saying one thing, said once and counted.
+
+    Never a row that has gone quiet: the count is on the page and the rows it
+    covers are the ones no longer listed, which is what decision 147 asks of
+    anything a changelog does not spell out.
+    """
+
+    #: The sentence, already assembled -- a page note is content, and building
+    #: it in each renderer is how two renderers come to say different things.
+    text: str
+    #: Rows it accounts for, so the arithmetic on the summary line closes.
+    rows: int
+
+
+@dataclass
+class Page:
+    """One page of a changelog, and enough of a summary to index it.
+
+    ``kind`` and ``slug`` together are the address. Rows and rules are separate
+    fields rather than one list because they are different things with different
+    columns, and a page is only ever one or the other.
+    """
+
+    kind: str
+    slug: str
+    title: str
+    category: str = ""
+    #: ``changed``, or ``added``/``removed`` when the whole thing is new or gone.
+    state: str = "changed"
+    added: int = 0
+    removed: int = 0
+    changed: int = 0
+    rows: list[RowLine] = field(default_factory=list)
+    rules: list[RuleLine] = field(default_factory=list)
+    #: Entries the page limit cut off, so the arithmetic still closes.
+    more: int = 0
+    #: Rows whose every difference is a field one capture has and the other has
+    #: not. Said out loud on the summary line, because otherwise a build that
+    #: added a field to a model reads as a patch that changed every row.
+    shape_only: int = 0
+    #: Groups of rows that all say one thing, said once above the table. The
+    #: rows they cover are not in :attr:`rows`; the note is what stands in for
+    #: them, and it carries its own count.
+    notes: tuple[PageNote, ...] = ()
+
+    @property
+    def summary(self) -> str:
+        if self.state != "changed":
+            total = self.added or self.removed
+            what = "rows" if self.kind == "data" else "rules"
+            return f"{self.state} whole, {total} {what}"
+        parts = [
+            f"{count} {word}"
+            for count, word in (
+                (self.added, "added"),
+                (self.removed, "removed"),
+                (self.changed, "changed"),
+            )
+            if count
+        ]
+        said = ", ".join(parts) or "no change"
+        if self.shape_only:
+            said += (
+                f" ({self.shape_only} of them only in fields these two captures "
+                f"did not both have)"
+            )
+        return said
+
+    @property
+    def entries(self) -> int:
+        return len(self.rows) + len(self.rules)
+
+
+@dataclass
+class PatchPages:
+    """Every page of one patch, and what the index needs to list them."""
+
+    old_version: str
+    new_version: str
+    data: list[Page] = field(default_factory=list)
+    logic: list[Page] = field(default_factory=list)
+    #: Repositories the data comparison looked at, changed or not.
+    repositories: int = 0
+    #: Rules the logic comparison found unchanged.
+    unchanged_rules: int = 0
+    #: Rule changes with a settled reading, those without, and those inside a
+    #: rule shown whole. The three add up to every term change the patch made.
+    read: int = 0
+    raw: int = 0
+    whole: int = 0
+
+    @property
+    def pages(self) -> list[Page]:
+        return self.data + self.logic
+
+    def find(self, kind: str, slug: str) -> Page | None:
+        return next(
+            (one for one in self.pages if one.kind == kind and one.slug == slug), None
+        )
+
+
+# ----------------------------------------------------------------------
+# the data side
+
+
+def _text(value: Any) -> str:
+    """One value as a line of text, at whatever length it turns out to be."""
+    if value is MISSING:
+        return NO_FIELD
+    if value is None:
+        return ABSENT
+    text = value if isinstance(value, str) else json.dumps(value, ensure_ascii=False)
+    return " ".join(text.split())
+
+
+def _short(value: Any) -> str:
+    text = _text(value)
+    return text if len(text) <= VALUE_LIMIT else text[: VALUE_LIMIT - 1] + "…"
+
+
+def _windowed(before: Any, after: Any) -> tuple[str, str]:
+    """Two long values, cut around where they differ rather than from the start.
+
+    Cutting from the start is what produced two identical 70-character prefixes
+    for a list that changed past element ten: the beginning of a forty-element
+    list is exactly the part that did not change. Here the common prefix is
+    measured first and the window opens :data:`AROUND` characters before it, so
+    the difference is on screen by construction.
+    """
+    was, now = _text(before), _text(after)
+    if len(was) <= VALUE_LIMIT and len(now) <= VALUE_LIMIT:
+        return was, now
+    common = 0
+    while common < min(len(was), len(now)) and was[common] == now[common]:
+        common += 1
+    start = max(0, common - AROUND)
+    return _cut(was, start), _cut(now, start)
+
+
+def _cut(text: str, start: int) -> str:
+    """One value from ``start``, marked at whichever end was cut off."""
+    if len(text) <= VALUE_LIMIT and not start:
+        return text
+    head = "…" if start else ""
+    body = text[start : start + VALUE_LIMIT - len(head)]
+    tail = "…" if start + len(body) < len(text) else ""
+    return f"{head}{body[: VALUE_LIMIT - len(head) - len(tail)]}{tail}"
+
+
+def _value_lines(label: str, before: Any, after: Any) -> list[FieldLine]:
+    """One changed field, as the lines it takes to say what changed inside it.
+
+    A field whose value is a container announced its own change without
+    carrying it: flattened to one string and cut, a nested object and a long
+    list both printed the same prefix on both sides. So the difference is
+    looked for *inside* the value -- the field path for an object, the index
+    for a list -- and only the leaf that moved is printed.
+    """
+    if isinstance(before, dict) and isinstance(after, dict):
+        return _inside(label, before, after)
+    if isinstance(before, list) and isinstance(after, list):
+        return _elements(label, before, after)
+    was, now = _windowed(before, after)
+    return [FieldLine(label=label, before=was, after=now)]
+
+
+def _inside(label: str, before: dict[str, Any], after: dict[str, Any]) -> list[FieldLine]:
+    """A nested object, as the paths of the fields that moved inside it."""
+    found: list[FieldLine] = []
+    for key in sorted(set(before) | set(after)):
+        was, now = before.get(key, MISSING), after.get(key, MISSING)
+        if was == now and was is not MISSING and now is not MISSING:
+            continue
+        found.extend(_value_lines(f"{label}{PATH}{words(key)}", was, now))
+    return found
+
+
+def _elements(label: str, before: list[Any], after: list[Any]) -> list[FieldLine]:
+    """A list, as the indices that moved.
+
+    Matched with :class:`SequenceMatcher` rather than position for position.
+    "The game inserts rows mid-array" is this project's oldest comparison
+    lesson and it holds one level down: a value inserted at the front would
+    otherwise report every element after it as changed.
+    """
+    was = [json.dumps(one, ensure_ascii=False, sort_keys=True) for one in before]
+    now = [json.dumps(one, ensure_ascii=False, sort_keys=True) for one in after]
+    moved: list[tuple[int, Any, Any]] = []
+    for tag, i1, i2, j1, j2 in SequenceMatcher(None, was, now, autojunk=False).get_opcodes():
+        if tag == "equal":
+            continue
+        for step in range(max(i2 - i1, j2 - j1)):
+            here = j1 + step if j1 + step < j2 else i1 + step
+            moved.append((
+                here,
+                before[i1 + step] if i1 + step < i2 else None,
+                after[j1 + step] if j1 + step < j2 else None,
+            ))
+    found = [
+        line
+        for index, old, new in moved[:ELEMENT_LIMIT]
+        for line in _value_lines(f"{label} [{index}]", old, new)
+    ]
+    if len(moved) > ELEMENT_LIMIT:
+        rest = len(moved) - ELEMENT_LIMIT
+        found.append(
+            FieldLine(
+                label=f"{rest} more of {len(after)} elements changed",
+                before="",
+                after="",
+                note=True,
+            )
+        )
+    return found
+
+
+def _new_fields(body: Any, style: RowStyle) -> tuple[list[FieldLine], int]:
+    """What a row a patch added or removed actually is, and what was left out.
+
+    Only the fields it has a value for. A new card's monster, effect, category
+    and order are what a reader came for; its empty slots are the noise that
+    made showing them at all look unaffordable -- `AssetRepo` alone brings 319
+    new rows of eleven fields to one page.
+    """
+    if not isinstance(body, dict):
+        return [], 0
+    shown = [
+        key
+        for key in sorted(body, key=style.rank)
+        if key not in style.hidden and body[key] not in (None, "", [], {})
+    ]
+    left_out = sum(1 for key in body if key in style.hidden)
+    return [
+        FieldLine(label=style.label(key), before=ABSENT, after=_short(body[key]))
+        for key in shown
+    ], left_out
+
+
+def _row_lines(repo: RepoDiff, style: RowStyle) -> list[RowLine]:
+    """One repository's rows, in the game's order.
+
+    All of them. Trimming to a page limit is the caller's, so that a count taken
+    over these -- how many rows differ only in their shape, say -- is a count
+    over the patch rather than over the first screenful of it.
+
+    Added, removed and changed rows are interleaved rather than listed in three
+    blocks, because the game's order is what a reader is following and three
+    passes down the same table is three chances to lose their place.
+    """
+    added, removed = set(repo.added), set(repo.removed)
+    changed = {row.key: row for row in repo.changed}
+    found: list[RowLine] = []
+    for key in repo.order:
+        if key in added:
+            kind = "added"
+        elif key in removed:
+            kind = "removed"
+        elif key in changed:
+            kind = "changed"
+        else:
+            continue
+        row = changed.get(key)
+        body = repo.rows.get(key)
+        if row is None:
+            # A row that arrived or vanished whole. It has no before-and-after,
+            # so what it *is* is the only thing there is to say -- and saying
+            # nothing was 387 empty rows across one patch.
+            lines, hidden = _new_fields(body, style)
+            if kind == "removed":
+                lines = [
+                    FieldLine(label=one.label, before=one.after, after=ABSENT)
+                    for one in lines
+                ]
+            shape_only = False
+        else:
+            shown = [
+                change for change in row.fields if change.field not in style.hidden
+            ]
+            hidden = len(row.fields) - len(shown)
+            # Sorted on the field's exported key, which is what the model's
+            # declaration order is in. Sorting on the label instead would order
+            # the report alphabetically by an English word, which is nobody's
+            # layout.
+            shown.sort(key=lambda change: style.rank(change.field))
+            lines = [
+                line
+                for change in shown
+                for line in _value_lines(
+                    style.label(change.field), change.before, change.after
+                )
+            ]
+            shape_only = bool(shown) and all(change.shape_only for change in shown)
+        name = style.name_of(body)
+        found.append(
+            RowLine(
+                kind=kind,
+                title=name if name != key else "",
+                key=key,
+                fields=tuple(lines),
+                hidden=hidden,
+                shape_only=shape_only,
+            )
+        )
+    return found
+
+
+def _rows(count: int) -> str:
+    return f"{count} row{'' if count == 1 else 's'}"
+
+
+def _listed(names: list[str]) -> str:
+    """`a`, `a and b`, `a, b and c` -- the way a sentence lists things."""
+    if len(names) < 2:
+        return names[0] if names else ""
+    return ", ".join(names[:-1]) + f" and {names[-1]}"
+
+
+def _reported_elsewhere(
+    rows: list[RowLine], style: RowStyle
+) -> tuple[PageNote, set[str]] | None:
+    """Rows whose every change is a field another comparison answers better.
+
+    `AssetRepo` is the case, and so far the only one: 157 of its 171 changed
+    rows on 1.19 -> 1.20 are a picture's byte length, and the assets comparison
+    holds every one of them plus 18 more, matched on content rather than on
+    length. 2,903 lines of page restating a weaker version of section four.
+
+    Declared by the model (``Meta.reported_by``), never derived: which
+    comparison answers a field better is not something the field's name says.
+    """
+    if not style.reported_by:
+        return None
+    covered = {
+        row.key
+        for row in rows
+        if row.kind == "changed"
+        and row.fields
+        and all(one.label in style.reported_labels for one in row.fields)
+    }
+    if not covered:
+        return None
+    where = sorted(set(style.reported_by.values()))[0]
+    fields = [
+        f"`{one}`"
+        for one in sorted({
+            one.label for row in rows if row.key in covered for one in row.fields
+        })
+    ]
+    return PageNote(
+        text=f"**{_rows(len(covered))} changed only in {_listed(fields)}.** "
+        f"That is reported by {where}.",
+        rows=len(covered),
+    ), covered
+
+
+def _shifted(rows: list[RowLine]) -> tuple[PageNote, set[str]] | None:
+    """Rows that moved one numeric field by a constant, said once per constant.
+
+    Fourteen items inserted into the slab order shifted every later item, and
+    `SlabItemSortRepo` reported that as **1,514 changed rows** -- this project's
+    oldest comparison lesson one level down, where the *value* is the position.
+    Said as one line per constant rather than one for the field, because five
+    constants is five places rows went in, and that is worth seeing.
+    """
+    groups: dict[tuple[str, float], set[str]] = {}
+    for row in rows:
+        if row.kind != "changed" or len(row.fields) != 1:
+            continue
+        one = row.fields[0]
+        try:
+            delta = float(one.after) - float(one.before)
+        except (TypeError, ValueError):
+            continue
+        groups.setdefault((one.label, delta), set()).add(row.key)
+    big = {key: keys for key, keys in groups.items() if len(keys) >= SHIFT_LIMIT}
+    if not big:
+        return None
+    covered = {key for keys in big.values() for key in keys}
+    fields = _listed([f"`{field}`" for field in sorted({one for one, _ in big})])
+    ordered = sorted(big.items(), key=lambda one: -len(one[1]))
+    # "rose" and "fell" rather than a signed number: a reader is being told what
+    # happened to the rows, and `+14` beside "by" reads as an operator.
+    way = "rose" if all(delta > 0 for (_, delta), _ in ordered) else "moved"
+    # One group covers every row the note counts, so naming the count again
+    # would say the same number twice in one sentence.
+    moves = _listed([
+        f"by {abs(delta):g}" if len(ordered) == 1 else f"by {abs(delta):g} on {len(keys)}"
+        for (_, delta), keys in ordered
+    ])
+    return PageNote(
+        text=f"**{_rows(len(covered))} changed only in {fields}.** It {way} "
+        f"{moves}.",
+        rows=len(covered),
+    ), covered
+
+
+def data_pages(diff: ExportDiff, limit: int = PAGE_LIMIT) -> list[Page]:
+    """A page per repository that a patch touched."""
+    found = []
+    for repo in diff.touched:
+        style = style_for(repo.name, repo.category)
+        rows = _row_lines(repo, style)
+        notes: list[PageNote] = []
+        covered: set[str] = set()
+        for collapse in (_reported_elsewhere(rows, style), _shifted(rows)):
+            if collapse is not None:
+                note, keys = collapse
+                notes.append(note)
+                covered |= keys
+        # The note stands in for the rows, so they leave the table. It carries
+        # its own count, which is what keeps the summary line's arithmetic
+        # closing over a page that no longer lists them.
+        rows = [row for row in rows if row.key not in covered]
+        state = "changed"
+        if repo.only_in:
+            state = "added" if repo.only_in == diff.new_version else "removed"
+        found.append(
+            Page(
+                kind="data",
+                slug=repo.name,
+                title=style.title,
+                category=repo.category,
+                state=state,
+                added=len(repo.added),
+                removed=len(repo.removed),
+                changed=len(repo.changed),
+                rows=rows[:limit],
+                more=max(0, len(rows) - limit),
+                shape_only=sum(1 for row in rows if row.shape_only),
+                notes=tuple(notes),
+            )
+        )
+    return found
+
+
+# ----------------------------------------------------------------------
+# the logic side
+
+
+def _rule_line(change: RuleChange) -> RuleLine:
+    """One changed rule: its term lines, or the whole rule when they broke.
+
+    A rule the term matcher cut through gets no term lines at all. Printing the
+    good ones beside the whole rule would report the same change twice, and
+    printing the broken one is what this exists to stop.
+    """
+    readable = change.readable()
+    if readable is None:
+        return RuleLine(
+            kind="changed",
+            name=change.rule,
+            whole=change.marked(),
+            why=NOT_ISOLATED,
+        )
+    return RuleLine(
+        kind="changed",
+        name=change.rule,
+        edits=tuple(
+            EditLine(
+                kind=edit.kind,
+                reading=edit.read(),
+                maths=edit.maths,
+                beneath=edit.beneath,
+            )
+            for edit in readable
+        ),
+    )
+
+
+def logic_pages(diff: LogicDiff, limit: int = PAGE_LIMIT) -> list[Page]:
+    """A page per logic function, including the ones that arrived or vanished.
+
+    A wholly new function gets a page listing its rules rather than a line on
+    the index. Its rules are named and not printed: a rule that did not exist
+    before has no before-and-after, and the rule browser is where a body is
+    read.
+    """
+    found: list[Page] = []
+    for whole, state in ((diff.added_functions, "added"),
+                         (diff.removed_functions, "removed")):
+        for entire in whole:
+            named = [
+                RuleLine(kind=state, name=name.partition(".")[2])
+                for name in entire.names[:limit]
+            ]
+            found.append(
+                Page(
+                    kind="logic",
+                    slug=entire.name,
+                    title=entire.name,
+                    state=state,
+                    added=entire.rules if state == "added" else 0,
+                    removed=entire.rules if state == "removed" else 0,
+                    rules=named,
+                    more=max(0, entire.rules - len(named)),
+                )
+            )
+
+    by_function: dict[str, list[RuleLine]] = {}
+    counts: dict[str, list[int]] = {}
+    for name in diff.added:
+        function, _, rule = name.partition(".")
+        by_function.setdefault(function, []).append(RuleLine("added", rule))
+        counts.setdefault(function, [0, 0, 0])[0] += 1
+    for name in diff.removed:
+        function, _, rule = name.partition(".")
+        by_function.setdefault(function, []).append(RuleLine("removed", rule))
+        counts.setdefault(function, [0, 0, 0])[1] += 1
+    for change in diff.changed:
+        by_function.setdefault(change.function, []).append(_rule_line(change))
+        counts.setdefault(change.function, [0, 0, 0])[2] += 1
+
+    for function in sorted(by_function):
+        rules = by_function[function]
+        added, removed, changed = counts[function]
+        found.append(
+            Page(
+                kind="logic",
+                slug=function,
+                title=function,
+                added=added,
+                removed=removed,
+                changed=changed,
+                rules=rules[:limit],
+                more=max(0, len(rules) - limit),
+            )
+        )
+    return found
+
+
+def build(
+    data: ExportDiff | None,
+    logic: LogicDiff | None,
+    old_version: str,
+    new_version: str,
+    limit: int = PAGE_LIMIT,
+) -> PatchPages:
+    """Every page of one patch.
+
+    Either comparison may be missing -- a capture that never held the artefact
+    cannot answer -- and a missing one contributes no pages rather than an empty
+    one. A page that exists says something changed.
+    """
+    pages = PatchPages(old_version=old_version, new_version=new_version)
+    if data is not None:
+        pages.data = data_pages(data, limit)
+        pages.repositories = len(data.repos)
+    if logic is not None:
+        pages.logic = logic_pages(logic, limit)
+        pages.unchanged_rules = logic.unchanged
+        tally = logic.readings()
+        pages.read, pages.raw, pages.whole = tally.read, tally.raw, tally.whole
+    return pages

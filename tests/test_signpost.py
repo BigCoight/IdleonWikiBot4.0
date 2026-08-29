@@ -10,10 +10,10 @@ from __future__ import annotations
 
 from pathlib import Path
 
-from idleonwikibot.store import signpost
-from idleonwikibot.store.archive import Archive
-from idleonwikibot.store.entry import VersionEntry
-from idleonwikibot.store.versions import VersionLabel
+from idleonwikibot.core.store import signpost
+from idleonwikibot.core.store.archive import Archive
+from idleonwikibot.core.store.entry import VersionEntry
+from idleonwikibot.core.store.versions import VersionLabel
 
 GID = "7317111908606784190"
 

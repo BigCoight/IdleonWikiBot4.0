@@ -9,10 +9,10 @@ from typing import Any
 
 import pytest
 
-from idleonwikibot.app import views
-from idleonwikibot.store.archive import Archive, MissingArtefact
-from idleonwikibot.store.blobs import ImageCache
-from idleonwikibot.store.entry import Artefact, VersionEntry
+from idleonwikibot.core.app import views
+from idleonwikibot.core.store.archive import Archive, MissingArtefact
+from idleonwikibot.core.store.blobs import ImageCache
+from idleonwikibot.core.store.entry import Artefact, VersionEntry
 
 # ----------------------------------------------------------------------
 # fixtures: write straight to disk, the way `store.capture` would have
@@ -167,7 +167,7 @@ def test_a_repository_is_linked_to_the_rules_reading_its_section(
     # A direct `Section[idx]` read needs no resolver -- fixing `_repo_class` to
     # a small fake keeps this independent of what `overrides/logic_ids.toml` or
     # the real repository registry happen to declare today.
-    from idleonwikibot.app import crossref
+    from idleonwikibot.core.app import crossref
     from idleonwikibot.models.base import Model
     from idleonwikibot.repos.base import Repository
 

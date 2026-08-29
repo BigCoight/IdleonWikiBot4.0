@@ -18,10 +18,10 @@ from urllib.request import Request, urlopen
 
 import pytest
 
-from idleonwikibot.app import commands, runner
-from idleonwikibot.app.server import ArchiveServer, Handler
-from idleonwikibot.store.archive import Archive
-from idleonwikibot.store.entry import Artefact, VersionEntry
+from idleonwikibot.core.app import commands, runner
+from idleonwikibot.core.app.server import ArchiveServer, Handler
+from idleonwikibot.core.store.archive import Archive
+from idleonwikibot.core.store.entry import Artefact, VersionEntry
 
 MANIFEST = {"version": "1.19", "sections": [{"name": "S", "status": "extracted", "entries": 1}]}
 RULES = {"Fn.R": {"formula": "return 1", "calls": [], "state": [], "params": []}}

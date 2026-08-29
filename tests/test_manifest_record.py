@@ -14,10 +14,10 @@ import json
 import tomllib
 from pathlib import Path
 
-from idleonwikibot.store.archive import Archive
-from idleonwikibot.store.capture import capture
-from idleonwikibot.store.entry import VersionEntry
-from idleonwikibot.store.versions import VersionLabel, VersionTable
+from idleonwikibot.core.store.archive import Archive
+from idleonwikibot.core.store.capture import capture
+from idleonwikibot.core.store.entry import VersionEntry
+from idleonwikibot.core.store.versions import VersionLabel, VersionTable
 
 GID = "1658369253347520411"
 

@@ -7,7 +7,7 @@ tests below pin the difference rather than the arithmetic.
 
 from __future__ import annotations
 
-from idleonwikibot.tools import unread_sections
+from idleonwikibot.core.tools.reports import unread_sections
 
 
 def test_every_declared_section_counts_as_read() -> None:

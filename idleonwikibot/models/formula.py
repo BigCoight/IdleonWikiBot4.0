@@ -21,7 +21,7 @@ import math
 from collections.abc import Callable, Sequence
 from dataclasses import dataclass
 
-from idleonwikibot.extract.errors import ExtractionError
+from idleonwikibot.core.extract.errors import ExtractionError
 
 
 class UnknownFormula(ExtractionError):

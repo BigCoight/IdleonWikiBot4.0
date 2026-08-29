@@ -16,7 +16,7 @@ from pathlib import Path
 from typing import Any
 
 from idleonwikibot import paths
-from idleonwikibot.extract.errors import SectionNotFound
+from idleonwikibot.core.extract.errors import SectionNotFound
 
 SECTIONS_ROOT = paths.SECTIONS_ROOT
 

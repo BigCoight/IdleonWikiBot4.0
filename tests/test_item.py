@@ -7,7 +7,7 @@ from pathlib import Path
 
 import pytest
 
-from idleonwikibot.extract.shims import registration_kind
+from idleonwikibot.core.extract.shims import registration_kind
 from idleonwikibot.models.base import Model
 from idleonwikibot.models.item.item_detail import ItemDetail
 from idleonwikibot.models.types import TitleText

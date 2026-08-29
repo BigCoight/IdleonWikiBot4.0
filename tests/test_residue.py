@@ -10,8 +10,8 @@ from __future__ import annotations
 
 import pytest
 
-from idleonwikibot.logic.report import Decipherer
-from idleonwikibot.logic.residue import PATTERNS, counts, residue, residue_of
+from idleonwikibot.core.logic.report import Decipherer
+from idleonwikibot.core.logic.residue import PATTERNS, counts, residue, residue_of
 
 
 class TestResidueFlags:
@@ -64,7 +64,7 @@ def rules(real_decipherer: Decipherer) -> dict[str, str]:
     already-parsed tree is cheap; re-parsing 24 MB of JavaScript five times over
     the suite was not.
     """
-    from idleonwikibot.logic.rules import rules_of
+    from idleonwikibot.core.logic.rules import rules_of
 
     return rules_of(real_decipherer)
 

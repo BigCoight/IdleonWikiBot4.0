@@ -10,14 +10,14 @@ from pathlib import Path
 
 import pytest
 
-from idleonwikibot.logic.rules import RuleRecord
-from idleonwikibot.repos.overrides import OVERRIDES_DIR, load, save_verdicts
-from idleonwikibot.tools import questions
-from idleonwikibot.tools.unnamed_columns import (
+from idleonwikibot.core.logic.rules import RuleRecord
+from idleonwikibot.core.tools.reports import questions
+from idleonwikibot.core.tools.reports.unnamed_columns import (
     field_sites,
     nested_placeholders,
     unnamed_columns,
 )
+from idleonwikibot.repos.overrides import OVERRIDES_DIR, load, save_verdicts
 
 
 @pytest.fixture
@@ -31,11 +31,13 @@ def project(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> Iterator[Path]:
     # Three roots, not one: `generated/` is a sibling of the documents, not a
     # child of them, so pointing the tool at a fixture tree has to say both.
     monkeypatch.setattr(questions, "ROOT", tmp_path)
+    monkeypatch.setattr(questions, "REPORTS", tmp_path / "reports")
     monkeypatch.setattr(questions, "SECTIONS", tmp_path / "sections")
     monkeypatch.setattr(questions, "EXPORTED", tmp_path / "exported")
     load.cache_clear()
     save_verdicts.cache_clear()
     (tmp_path / "docs").mkdir()
+    (tmp_path / "reports").mkdir()
     (tmp_path / "sections/1.19").mkdir(parents=True)
     yield tmp_path
     load.cache_clear()
@@ -138,7 +140,7 @@ def test_a_ragged_index_shows_its_row_and_width(project: Path) -> None:
         + [["Hustle", "Rizz", "Joy", "Courage", "Mindful", "Savvy"]]
         + [["y"]] * 30,
     )
-    (project / "docs/unknown-indexes.md").write_text(
+    (project / "reports/unknown-indexes.md").write_text(
         "| `Spelunky` | 8 | read, but by nothing that carries a name | 3 |\n",
         encoding="utf-8",
     )
@@ -153,7 +155,7 @@ def test_a_ragged_index_shows_its_row_and_width(project: Path) -> None:
 def test_an_index_already_bound_is_dropped_even_if_the_report_is_stale(
     project: Path,
 ) -> None:
-    # `docs/unknown-indexes.md` is only regenerated with the 3.0 fork and the
+    # `reports/unknown-indexes.md` is only regenerated with the 3.0 fork and the
     # bundle to hand, so a name added to `section_indexes.toml` since the last
     # regeneration must still take effect -- the report is not the source of
     # truth, the override is.
@@ -164,7 +166,7 @@ def test_an_index_already_bound_is_dropped_even_if_the_report_is_stale(
         'evidence = "wiki"\n',
     )
     load.cache_clear()
-    (project / "docs/unknown-indexes.md").write_text(
+    (project / "reports/unknown-indexes.md").write_text(
         "| `HolesInfo` | 54 | read, but by nothing that carries a name | 2 |\n",
         encoding="utf-8",
     )
@@ -183,7 +185,7 @@ def test_a_same_width_named_neighbour_is_proposed(project: Path) -> None:
         'evidence = "rule"\n',
     )
     load.cache_clear()
-    (project / "docs/unknown-indexes.md").write_text(
+    (project / "reports/unknown-indexes.md").write_text(
         "| `Spelunky` | 1 | read, but by nothing that carries a name | 1 |\n",
         encoding="utf-8",
     )
@@ -193,7 +195,7 @@ def test_a_same_width_named_neighbour_is_proposed(project: Path) -> None:
 
 def test_a_missing_row_is_reported_rather_than_crashing(project: Path) -> None:
     write_section(project, "WeeklySHOP", [["a"]])
-    (project / "docs/unknown-indexes.md").write_text(
+    (project / "reports/unknown-indexes.md").write_text(
         "| `WeeklySHOP` | 9 | read, but by nothing that carries a name | 1 |\n",
         encoding="utf-8",
     )
@@ -210,7 +212,8 @@ def test_a_missing_row_is_reported_rather_than_crashing(project: Path) -> None:
     "text",
     [
         "This blocks BubbaGiftRepo from being ported.",
-        "See docs/still-to-port.md for details.",
+        "See reports/still-to-port.md for details.",
+        "See docs/architecture.md for details.",
         "Recorded in overrides/section_indexes.toml.",
         "We prefix them all save. for clarity.",
         "Our proposal loop reviews twenty a round.",
@@ -232,7 +235,7 @@ def test_the_game_own_vocabulary_is_not_flagged() -> None:
 
 def test_render_public_never_contains_project_vocabulary(project: Path) -> None:
     write_section(project, "Spelunky", [["a"] * 6, ["b"] * 6])
-    (project / "docs/unknown-indexes.md").write_text(
+    (project / "reports/unknown-indexes.md").write_text(
         "| `Spelunky` | 1 | read, but by nothing that carries a name | 1 |\n",
         encoding="utf-8",
     )
@@ -250,7 +253,7 @@ def test_render_public_never_contains_project_vocabulary(project: Path) -> None:
 
 
 def test_port_sections_reads_repository_names_by_section(project: Path) -> None:
-    (project / "docs/still-to-port.md").write_text(
+    (project / "reports/still-to-port.md").write_text(
         "### Indexed into a ragged section\n\n"
         "| Repository | Area | Section | Reason |\n"
         "| --- | --- | --- | --- |\n"
@@ -258,7 +261,7 @@ def test_port_sections_reads_repository_names_by_section(project: Path) -> None:
         "**unverified** |\n",
         encoding="utf-8",
     )
-    found = questions.port_sections(project / "docs/still-to-port.md")
+    found = questions.port_sections(project / "reports/still-to-port.md")
     assert found == {"HolesInfo": ["HoleJarRepo"]}
 
 
@@ -338,9 +341,9 @@ def test_a_repository_reading_two_sections_says_which_holds_its_columns() -> Non
     # tables. Picking the first declared section would address a column of
     # whichever happened to be written first -- a plausible-looking wrong answer
     # rather than an admitted gap.
+    from idleonwikibot.core.tools.reports.unnamed_columns import _section_of
     from idleonwikibot.models.base import Model
     from idleonwikibot.repos.base import Repository
-    from idleonwikibot.tools.unnamed_columns import _section_of
 
     class Silent(Repository[Model]):
         sections = ("First", "Second")
@@ -353,9 +356,9 @@ def test_a_repository_reading_two_sections_says_which_holds_its_columns() -> Non
 
 
 def test_a_repository_cannot_name_a_section_it_does_not_read() -> None:
+    from idleonwikibot.core.tools.reports.unnamed_columns import _section_of
     from idleonwikibot.models.base import Model
     from idleonwikibot.repos.base import Repository
-    from idleonwikibot.tools.unnamed_columns import _section_of
 
     class Wrong(Repository[Model]):
         sections = ("First", "Second")
@@ -372,7 +375,7 @@ def test_a_model_repr_is_never_asked_about() -> None:
     # `row_id` falls back to the model's repr for a row whose id field it cannot
     # read. That is a defect here, not a question for anyone, and printing it
     # would send this project's own internals to someone outside it.
-    from idleonwikibot.tools.questions import _askable
+    from idleonwikibot.core.tools.reports.questions import _askable
 
     assert not _askable("PetStat(pet_id='_', x1=0.0, unlock_order=1)")
     assert not _askable("")
@@ -382,7 +385,7 @@ def test_a_model_repr_is_never_asked_about() -> None:
 def test_the_games_own_padding_is_not_asked_about() -> None:
     # `FILLER` is not a thing anybody forgot to name, and neither is the single
     # `Z` that fills 161 of the map table's 327 slots.
-    from idleonwikibot.tools.questions import _askable
+    from idleonwikibot.core.tools.reports.questions import _askable
 
     assert not _askable("FILLER")
     assert not _askable("Z")
@@ -392,7 +395,10 @@ def test_the_games_own_padding_is_not_asked_about() -> None:
 def test_the_unnamed_row_question_names_the_table_not_the_repository() -> None:
     # The public document must be readable by someone who has never seen this
     # project, so a question says which of the game's tables an id came from.
-    from idleonwikibot.tools.questions import UnnamedRow, _unnamed_row_question
+    from idleonwikibot.core.tools.reports.questions import (
+        UnnamedRow,
+        _unnamed_row_question,
+    )
 
     lines = _unnamed_row_question([UnnamedRow("monster", "BirchTree2", {"MonsterDrops"})])
     text = "\n".join(lines)

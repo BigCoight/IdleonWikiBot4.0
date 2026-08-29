@@ -44,7 +44,7 @@ class PetStatRepo(Repository[PetStat]):
                 f"PetStats holds {extra} group(s) past the {WORLD_GROUPS} worlds "
                 f"-- {sum(len(g) for g in groups[WORLD_GROUPS:])} row(s) of a "
                 f"different width, left unread. See "
-                f"docs/questions-for-the-developer.md."
+                f"reports/questions-for-the-developer.md."
             )
 
     def is_placeholder(self, key: str, value: PetStat) -> bool:

@@ -17,8 +17,8 @@ from typing import Any
 
 import pytest
 
-from idleonwikibot import cli
-from idleonwikibot.app import commands
+from idleonwikibot.core import cli
+from idleonwikibot.core.app import commands
 
 
 class _InventedCommand:
@@ -43,7 +43,7 @@ def test_every_parser_leaf_becomes_a_command() -> None:
     # Counted off the parser rather than written out. A literal here would be the
     # same hand-maintained list the forms exist to avoid, and would go stale the
     # same way.
-    from idleonwikibot.cli import build_parser
+    from idleonwikibot.core.cli import build_parser
 
     leaves = list(commands._walk(build_parser(), ()))
     assert len(commands.every_command()) == len(leaves)

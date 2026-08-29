@@ -10,12 +10,12 @@ from __future__ import annotations
 
 import pytest
 
-from idleonwikibot.extract.locate import parse
-from idleonwikibot.harness import run
-from idleonwikibot.harness.environment import _assemble
-from idleonwikibot.harness.inject import NoScope, receivers, scope_offset
-from idleonwikibot.save.state import Fragment
-from idleonwikibot.tools.oracle import unwrap
+from idleonwikibot.core.extract.locate import parse
+from idleonwikibot.core.harness import run
+from idleonwikibot.core.harness.environment import _assemble
+from idleonwikibot.core.harness.inject import NoScope, receivers, scope_offset
+from idleonwikibot.core.save.state import Fragment
+from idleonwikibot.core.tools.checks.oracle import unwrap
 
 #: A bundle the shape the real one is: an outer function that declares nothing,
 #: an inner one that declares the receiver, and a rule hung on it.
@@ -82,10 +82,10 @@ def test_a_recorded_answer_too_big_for_json_is_still_a_number() -> None:
 def test_the_installed_game_runs_outside_the_game(newest_capture_label: str) -> None:
     """The whole point, end to end: the game's own arithmetic, offline."""
     from idleonwikibot import paths
-    from idleonwikibot.extract.source import GameNotFound, load_bundle
-    from idleonwikibot.harness import environment
+    from idleonwikibot.core.extract.source import GameNotFound, load_bundle
+    from idleonwikibot.core.harness import environment
+    from idleonwikibot.core.save.evidence import newest_save
     from idleonwikibot.repos.version import Version
-    from idleonwikibot.save.evidence import newest_save
 
     try:
         run.node()

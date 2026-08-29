@@ -5,10 +5,10 @@ from __future__ import annotations
 from collections.abc import Mapping
 from typing import Any
 
-from idleonwikibot.diff import changelog, changelog_render
-from idleonwikibot.diff.data import MISSING, ExportDiff, diff_keyed
-from idleonwikibot.diff.logic import diff_rules
-from idleonwikibot.diff.presentation import (
+from idleonwikibot.core.diff import changelog, changelog_render
+from idleonwikibot.core.diff.data import MISSING, ExportDiff, diff_keyed
+from idleonwikibot.core.diff.logic import diff_rules
+from idleonwikibot.core.diff.presentation import (
     style_for,
     style_of_model,
     styles,
@@ -430,7 +430,7 @@ def _rendered(page: changelog.Page) -> str:
     only two of them are in this module. Reaching the third here rather than
     through a running server is what decision 44 keeps possible.
     """
-    from idleonwikibot.app.server import _env
+    from idleonwikibot.core.app.server import _env
 
     class _Context:
         def __init__(self, page: changelog.Page) -> None:

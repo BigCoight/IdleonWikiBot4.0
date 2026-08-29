@@ -13,7 +13,7 @@ import struct
 
 import pytest
 
-from idleonwikibot.extract.resources import (
+from idleonwikibot.core.extract.resources import (
     Kind,
     Resource,
     ResourceTableError,

@@ -6,14 +6,14 @@ from pathlib import Path
 
 import pytest
 
-from idleonwikibot.logic.layout import _fold
-from idleonwikibot.logic.markdown import (
+from idleonwikibot.core.logic.layout import _fold
+from idleonwikibot.core.logic.markdown import (
     anchor,
     function_page,
     index_page,
     rule_section,
 )
-from idleonwikibot.logic.report import Deciphered, Decipherer
+from idleonwikibot.core.logic.report import Deciphered, Decipherer
 
 KNOWN = {"ArbitraryCode": {"CrystalSpawn", "CrystalSpawnCAP"}}
 
@@ -126,7 +126,7 @@ class TestAgainstTheRealBundle:
     def test_writing_every_page(
         self, tmp_path: Path, real_decipherer: Decipherer
     ) -> None:
-        from idleonwikibot.logic.markdown import write_all
+        from idleonwikibot.core.logic.markdown import write_all
 
         written = write_all("1.19", tmp_path, real_decipherer)
         assert len(written) > 50

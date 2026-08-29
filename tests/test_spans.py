@@ -9,7 +9,7 @@ left exactly as it was.
 
 from __future__ import annotations
 
-from idleonwikibot.logic.simplify import simplify_counted
+from idleonwikibot.core.logic.simplify import simplify_counted
 
 
 def spanned(text: str) -> str:

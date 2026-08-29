@@ -11,14 +11,14 @@ from __future__ import annotations
 import datetime as dt
 from typing import Any
 
-from idleonwikibot.save.evidence import (
+from idleonwikibot.core.save.evidence import (
     Corpus,
     Reading,
     describe,
     shape_of,
     words,
 )
-from idleonwikibot.save.state import SaveState
+from idleonwikibot.core.save.state import SaveState
 
 
 def save(values: dict[str, Any]) -> SaveState:

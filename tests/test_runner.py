@@ -7,9 +7,13 @@ from pathlib import Path
 
 import pytest
 
-from idleonwikibot.diff.sections import diff_versions
-from idleonwikibot.extract.errors import SectionNotFound
-from idleonwikibot.extract.runner import ExtractionReport, extract_bundle, load_section
+from idleonwikibot.core.diff.sections import diff_versions
+from idleonwikibot.core.extract.errors import SectionNotFound
+from idleonwikibot.core.extract.runner import (
+    ExtractionReport,
+    extract_bundle,
+    load_section,
+)
 
 BUNDLE = b"""
 z["scripts.MonsterDefinitions"] = G;

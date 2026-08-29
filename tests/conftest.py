@@ -14,12 +14,12 @@ from pathlib import Path
 
 import pytest
 
-from idleonwikibot.extract.source import GameNotFound
-from idleonwikibot.logic.report import Decipherer
+from idleonwikibot.core.extract.source import GameNotFound
+from idleonwikibot.core.logic.report import Decipherer
+from idleonwikibot.core.store.archive import Archive
+from idleonwikibot.core.store.entry import VersionEntry
+from idleonwikibot.core.store.sweep import parse_list
 from idleonwikibot.paths import SECTIONS_ROOT
-from idleonwikibot.store.archive import Archive
-from idleonwikibot.store.entry import VersionEntry
-from idleonwikibot.store.sweep import parse_list
 
 
 @pytest.fixture(scope="session")

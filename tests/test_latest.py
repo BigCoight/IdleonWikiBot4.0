@@ -11,7 +11,7 @@ from pathlib import Path
 
 import pytest
 
-from idleonwikibot.store.latest import LATEST, refresh
+from idleonwikibot.core.store.latest import LATEST, refresh
 
 
 def _capture(root: Path, label: str, files: dict[str, str]) -> Path:

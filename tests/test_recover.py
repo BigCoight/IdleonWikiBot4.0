@@ -12,7 +12,7 @@ from pathlib import Path
 
 import pytest
 
-from idleonwikibot.store.recover import (
+from idleonwikibot.core.store.recover import (
     APP,
     DEPOT,
     DOWNLOAD_PATH,
@@ -116,7 +116,7 @@ class TestTheSweepOrderIsWhatNamesThings:
     def test_only_the_last_year_is_swept(self) -> None:
         from datetime import UTC, datetime, timedelta
 
-        from idleonwikibot.store.recover import CachedManifest, within_sweep
+        from idleonwikibot.core.store.recover import CachedManifest, within_sweep
 
         now = datetime(2026, 8, 28, tzinfo=UTC)
         def at(days: int) -> CachedManifest:

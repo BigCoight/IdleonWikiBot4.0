@@ -11,7 +11,7 @@ from __future__ import annotations
 from datetime import UTC, datetime
 from pathlib import Path
 
-from idleonwikibot.store.sweep import (
+from idleonwikibot.core.store.sweep import (
     Published,
     SweepReport,
     Swept,

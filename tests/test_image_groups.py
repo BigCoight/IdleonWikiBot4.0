@@ -12,9 +12,9 @@ from pathlib import Path
 
 import pytest
 
-from idleonwikibot.export import image_groups
-from idleonwikibot.export.image_groups import group_families, head_word
-from idleonwikibot.export.images import Category
+from idleonwikibot.core.export import image_groups
+from idleonwikibot.core.export.image_groups import group_families, head_word
+from idleonwikibot.core.export.images import Category
 from idleonwikibot.repos import overrides
 
 #: A one-pixel PNG. The exporter decodes what it writes rather than checking
@@ -172,7 +172,7 @@ class TestTheRepositoryDecidesTheFolder:
     def test_a_repository_category_beats_the_clustered_group(self) -> None:
         # `Copper.png` is an item's icon whatever its filename clusters with.
         # The clustering is a guess about names; the category is the game's data.
-        from idleonwikibot.export.images import _folders
+        from idleonwikibot.core.export.images import _folders
 
         assets = [
             {"id": "assets/data/CopperA0.png", "kind": "IMAGE"},
@@ -190,7 +190,7 @@ class TestTheRepositoryDecidesTheFolder:
     def test_a_categorised_image_with_no_family_is_not_loose(self) -> None:
         # `Copper.png` has no trailing number, so before this it went to
         # `_loose/` -- adrift from the items it is one of.
-        from idleonwikibot.export.images import _folders
+        from idleonwikibot.core.export.images import _folders
 
         assets = [{"id": "assets/data/Copper.png", "kind": "IMAGE"}]
         folders = _folders(assets, {"assets/data/Copper.png": Category("Item")})
@@ -198,7 +198,7 @@ class TestTheRepositoryDecidesTheFolder:
 
     def test_a_nested_category_stays_nested(self) -> None:
         # `Worlds/3` is two directories, not one called `Worlds_3`.
-        from idleonwikibot.export.images import _folders
+        from idleonwikibot.core.export.images import _folders
 
         assets = [{"id": "assets/data/Salt.png", "kind": "IMAGE"}]
         folders = _folders(assets, {"assets/data/Salt.png": Category("Worlds/3")})
@@ -211,7 +211,7 @@ class TestTheRepositoryDecidesTheFolder:
         spelling of the filename -- which is exactly what filing by repository
         was meant to stop doing.
         """
-        from idleonwikibot.export.images import _folders
+        from idleonwikibot.core.export.images import _folders
 
         assets = [
             {"id": "assets/data/CardsA0.png", "kind": "IMAGE"},
@@ -232,7 +232,7 @@ class TestTheRepositoryDecidesTheFolder:
         intended reading, so it must not trip -- and it did while the guard was
         written as "one directory, one family".
         """
-        from idleonwikibot.export.images import _folders
+        from idleonwikibot.core.export.images import _folders
 
         assets = [
             {"id": "assets/data/CardsA0.png", "kind": "IMAGE"},
@@ -248,7 +248,7 @@ class TestTheRepositoryDecidesTheFolder:
     def test_a_picture_no_repository_accounts_for_goes_under_other(self) -> None:
         """The maintainer: *"the images we really care about are tied to
         repos"*. 73% of them are not, and they keep the grouping they had."""
-        from idleonwikibot.export.images import _folders
+        from idleonwikibot.core.export.images import _folders
 
         assets = [{"id": "assets/data/Beach.png", "kind": "IMAGE"}]
         folders = _folders(assets, {})
@@ -265,7 +265,7 @@ class TestTheScaleCopies:
         patch redrew, so dropping one there would hide a redrawn 1x copy.
         Dropping it here only means nobody scrolls past a second copy.
         """
-        from idleonwikibot.export.images import export_images, from_store
+        from idleonwikibot.core.export.images import export_images, from_store
 
         assets = [
             {"id": "assets/data/Copper.png", "kind": "IMAGE", "hash": "aa"},

@@ -14,13 +14,13 @@ from typing import Any
 
 import pytest
 
-from idleonwikibot.extract.locate import parse as parse_js
-from idleonwikibot.tools.statement_bundle import read as bundle_statements
-from idleonwikibot.tools.statement_page import read as page_statements
-from idleonwikibot.tools.statements import Budget, Draws, Store, run
-from idleonwikibot.tools.value_bundle import Names
-from idleonwikibot.tools.value_eval import Undecidable
-from idleonwikibot.tools.value_page import Unsupported
+from idleonwikibot.core.extract.locate import parse as parse_js
+from idleonwikibot.core.tools.checks.statement_bundle import read as bundle_statements
+from idleonwikibot.core.tools.checks.statement_page import read as page_statements
+from idleonwikibot.core.tools.checks.statements import Budget, Draws, Store, run
+from idleonwikibot.core.tools.checks.value_bundle import Names
+from idleonwikibot.core.tools.checks.value_eval import Undecidable
+from idleonwikibot.core.tools.checks.value_page import Unsupported
 
 
 def store(seed: int = 1) -> Store:

@@ -15,9 +15,9 @@ from __future__ import annotations
 import pytest
 from tree_sitter import Node, Tree
 
-from idleonwikibot.extract.locate import find_definitions, parse
-from idleonwikibot.logic.report import Decipherer
-from idleonwikibot.logic.rewrite import Rewriter
+from idleonwikibot.core.extract.locate import find_definitions, parse
+from idleonwikibot.core.logic.report import Decipherer
+from idleonwikibot.core.logic.rewrite import Rewriter
 
 
 def rewrite(body: str) -> str:

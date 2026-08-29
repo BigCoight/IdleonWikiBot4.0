@@ -9,9 +9,9 @@ from __future__ import annotations
 
 import pytest
 
-from idleonwikibot.diff import reading
-from idleonwikibot.diff.canonical import invented
-from idleonwikibot.diff.logic import TermEdit, diff_rules
+from idleonwikibot.core.diff import reading
+from idleonwikibot.core.diff.canonical import invented
+from idleonwikibot.core.diff.logic import TermEdit, diff_rules
 
 CRYSTAL_ADDED = (
     "+ (Companions(171 = Armadillo) + CardBonus(14 = + { % Crystal Mob Spawn Chance))"

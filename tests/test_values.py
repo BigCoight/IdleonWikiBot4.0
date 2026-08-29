@@ -16,13 +16,13 @@ import random
 
 import pytest
 
-from idleonwikibot.extract.locate import parse as parse_js
-from idleonwikibot.extract.source import load_bundle
-from idleonwikibot.logic.report import RENAME, Decipherer
-from idleonwikibot.tools.against_bare_values import _LABEL, _returned, compare
-from idleonwikibot.tools.value_bundle import Names, convert, engine_classes
-from idleonwikibot.tools.value_eval import evaluate, leaves, signature
-from idleonwikibot.tools.value_page import Unsupported, parse
+from idleonwikibot.core.extract.locate import parse as parse_js
+from idleonwikibot.core.extract.source import load_bundle
+from idleonwikibot.core.logic.report import RENAME, Decipherer
+from idleonwikibot.core.tools.checks.against_bare_values import _LABEL, _returned, compare
+from idleonwikibot.core.tools.checks.value_bundle import Names, convert, engine_classes
+from idleonwikibot.core.tools.checks.value_eval import evaluate, leaves, signature
+from idleonwikibot.core.tools.checks.value_page import Unsupported, parse
 
 
 def agrees(one: str, two: str) -> bool:

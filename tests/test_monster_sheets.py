@@ -33,11 +33,11 @@ from typing import Any
 
 import pytest
 
-from idleonwikibot.extract.images import png_dimensions
-from idleonwikibot.store.archive import Archive
-from idleonwikibot.store.blobs import ImageCache
-from idleonwikibot.store.entry import Artefact
-from idleonwikibot.store.images import picture_source
+from idleonwikibot.core.extract.images import png_dimensions
+from idleonwikibot.core.store.archive import Archive
+from idleonwikibot.core.store.blobs import ImageCache
+from idleonwikibot.core.store.entry import Artefact
+from idleonwikibot.core.store.images import picture_source
 
 SHEET = re.compile(r"sprite-2-\d+$")
 FIXTURE = Path(__file__).parent / "data" / "monster_sheets.toml"

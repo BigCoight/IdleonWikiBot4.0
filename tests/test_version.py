@@ -7,7 +7,7 @@ from pathlib import Path
 
 import pytest
 
-from idleonwikibot.extract.errors import SectionNotFound
+from idleonwikibot.core.extract.errors import SectionNotFound
 from idleonwikibot.repos.version import Version
 
 

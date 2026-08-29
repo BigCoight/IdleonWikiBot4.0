@@ -7,15 +7,15 @@ from pathlib import Path
 
 import pytest
 
-from idleonwikibot.diff import changelog
-from idleonwikibot.diff.assets import diff_assets
-from idleonwikibot.diff.canonical import normalise, unbracketed
-from idleonwikibot.diff.data import diff_exports, diff_keyed, diff_repo, load_keyed
-from idleonwikibot.diff.logic import NOT_ISOLATED, TermEdit, diff_rules
-from idleonwikibot.diff.whole import mark
-from idleonwikibot.logic.annotate import Annotator
-from idleonwikibot.logic.rules import RuleRecord, load_rules, write_rules
-from idleonwikibot.logic.tokens import balanced
+from idleonwikibot.core.diff import changelog
+from idleonwikibot.core.diff.assets import diff_assets
+from idleonwikibot.core.diff.canonical import normalise, unbracketed
+from idleonwikibot.core.diff.data import diff_exports, diff_keyed, diff_repo, load_keyed
+from idleonwikibot.core.diff.logic import NOT_ISOLATED, TermEdit, diff_rules
+from idleonwikibot.core.diff.whole import mark
+from idleonwikibot.core.logic.annotate import Annotator
+from idleonwikibot.core.logic.rules import RuleRecord, load_rules, write_rules
+from idleonwikibot.core.logic.tokens import balanced
 from idleonwikibot.repos.overrides import shared_index_names
 from idleonwikibot.repos.version import Version
 
@@ -374,7 +374,7 @@ def test_the_same_edit_in_two_branches_is_reported_once() -> None:
 
 
 def test_two_character_operators_are_one_token() -> None:
-    from idleonwikibot.logic.tokens import _tokens
+    from idleonwikibot.core.logic.tokens import _tokens
 
     assert _tokens("6 == t && x >= 2") == ["6", "==", "t", "&&", "x", ">=", "2"]
 
@@ -385,7 +385,7 @@ def test_a_save_slot_is_not_named_from_a_table_that_shares_its_name(
     # `save.Research[12]` is the player's research levels. Entry 12 of the
     # `Research` table is something else entirely, and labelling one with the
     # other would be confidently wrong.
-    from idleonwikibot.logic.annotate import Annotator
+    from idleonwikibot.core.logic.annotate import Annotator
     from idleonwikibot.repos.version import Version
 
     annotator = Annotator(Version(newest_capture_label, strict=False))
@@ -660,7 +660,7 @@ class TestALabelThatNamesSeveralSlots:
 
     def test_a_label_claiming_several_slots_is_not(self, monkeypatch, newest_capture_label: str) -> None:  # type: ignore[no-untyped-def]
         monkeypatch.setattr(
-            "idleonwikibot.logic.annotate.shared_index_names",
+            "idleonwikibot.core.logic.annotate.shared_index_names",
             lambda: frozenset({("Tbl", "BusyRule")}),
         )
         annotator = Annotator(Version(newest_capture_label, strict=False))

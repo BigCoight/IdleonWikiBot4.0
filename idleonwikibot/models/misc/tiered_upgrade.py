@@ -21,7 +21,7 @@ class TieredUpgrade(Model):
     which -- including which two it had not worked out.
 
     Those two keep neutral names here and are asked about per section in
-    `docs/questions-for-the-developer.md`, so the same unknown is three separate
+    `reports/questions-for-the-developer.md`, so the same unknown is three separate
     questions about three real tables rather than one guess applied to all.
     """
 

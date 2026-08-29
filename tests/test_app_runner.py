@@ -15,7 +15,7 @@ from pathlib import Path
 
 import pytest
 
-from idleonwikibot.app import commands, runner
+from idleonwikibot.core.app import commands, runner
 
 
 def _spec(name: str) -> commands.CommandSpec:

@@ -10,9 +10,9 @@ from __future__ import annotations
 import pytest
 from tree_sitter import Node
 
-from idleonwikibot.extract.locate import parse
-from idleonwikibot.logic.inputs import assigned_names, names_for
-from idleonwikibot.logic.rewrite import Rewriter
+from idleonwikibot.core.extract.locate import parse
+from idleonwikibot.core.logic.inputs import assigned_names, names_for
+from idleonwikibot.core.logic.rewrite import Rewriter
 from idleonwikibot.repos.overrides import LogicInput, logic_inputs
 
 

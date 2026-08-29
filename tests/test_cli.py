@@ -13,9 +13,9 @@ from pathlib import Path
 
 import pytest
 
-from idleonwikibot.cli import COMMAND_MODULES, build_parser
-from idleonwikibot.cli.logic import _mismatch
-from idleonwikibot.extract.source import BundleSource
+from idleonwikibot.core.cli import COMMAND_MODULES, build_parser
+from idleonwikibot.core.cli.logic import _mismatch
+from idleonwikibot.core.extract.source import BundleSource
 from idleonwikibot.paths import EXPORTED_ROOT, SECTIONS_ROOT
 
 #: Every command, in the order `--help` lists them. The order is a decision --
@@ -192,7 +192,7 @@ class TestWithProposalsAndMarkdown:
     ) -> None:
         import shutil
 
-        from idleonwikibot.cli.logic import run
+        from idleonwikibot.core.cli.logic import run
         from idleonwikibot.repos.overrides import OVERRIDES_DIR, load
         from idleonwikibot.repos.overrides import logic_inputs as logic_inputs_table
         from idleonwikibot.repos.overrides import save_indexes as save_indexes_table

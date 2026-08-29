@@ -9,7 +9,7 @@ from pathlib import Path
 import pytest
 from pydantic import Field
 
-from idleonwikibot.export.ts_export import (
+from idleonwikibot.core.export.ts_export import (
     UnsupportedType,
     data_source,
     enum_source,

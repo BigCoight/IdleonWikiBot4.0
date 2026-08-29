@@ -8,8 +8,8 @@ the cases the pass must *decline* matter more than the ones it takes.
 
 from __future__ import annotations
 
-from idleonwikibot.logic.blocks import _parse, _render
-from idleonwikibot.logic.shorthand import shorten
+from idleonwikibot.core.logic.blocks import _parse, _render
+from idleonwikibot.core.logic.shorthand import shorten
 
 
 def short(text: str) -> str:

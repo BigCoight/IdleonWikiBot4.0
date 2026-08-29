@@ -8,6 +8,6 @@ under ``src/`` (decision 102).
 
 from __future__ import annotations
 
-from idleonwikibot.cli import main
+from idleonwikibot.core.cli import main
 
 raise SystemExit(main())

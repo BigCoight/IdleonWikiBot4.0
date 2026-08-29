@@ -9,8 +9,8 @@ from __future__ import annotations
 
 from pathlib import Path
 
-from idleonwikibot.logic.rules import RuleRecord
-from idleonwikibot.tools.logic_inputs import proposals, write_report
+from idleonwikibot.core.logic.rules import RuleRecord
+from idleonwikibot.core.tools.reports.logic_inputs import proposals, write_report
 
 
 def one(formula: str, params: list[str], rule: str = "Fn.Rule") -> dict[str, RuleRecord]:
