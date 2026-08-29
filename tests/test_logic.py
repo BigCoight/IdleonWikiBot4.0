@@ -542,6 +542,26 @@ class TestSavePrefix:
         assert text == "return save.Research[12] + CustomLists.Research[28]"
 
 
+class TestACounterStep:
+    """`e++` alone on a line is `e += 1`, and only alone on a line."""
+
+    def test_a_bare_step_is_an_augmented_assignment(self) -> None:
+        # The page's language has `+=` and no `++`, so a reader -- and anything
+        # reading the page back -- met a token neither of them knew. 17 rules
+        # carried one.
+        assert rewrite_body(b"e++;") == "e += 1"
+
+    def test_a_bare_decrement_goes_the_other_way(self) -> None:
+        assert rewrite_body(b"e--;") == "e -= 1"
+
+    def test_a_step_whose_value_is_used_keeps_the_compilers_spelling(self) -> None:
+        # This is what makes the case above safe. Which side the operator sits
+        # on decides what the *expression* is worth -- `s = e++` and `s = ++e`
+        # differ by one -- and a statement's value goes nowhere, so only a
+        # statement may be reworded. Rewording this one would change the rule.
+        assert rewrite_body(b"s = e++;") == "s = e++"
+
+
 class TestJavaScriptIdioms:
     """Idioms the compiler had no operator for, read back as what they ask.
 

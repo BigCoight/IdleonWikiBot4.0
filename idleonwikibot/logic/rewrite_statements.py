@@ -22,6 +22,12 @@ from idleonwikibot.logic.rewrite_base import NodeRenderer, _indent, _unwrap
 _LADDER = 3
 
 
+#: What a step does to the counter it steps. Which side the operator sits on
+#: decides the *expression's* value and not the effect, and only the effect
+#: survives when the step is a statement of its own.
+_STEPS = {"++": "+", "--": "-"}
+
+
 class Statements(NodeRenderer):
     """How each kind of statement node is printed."""
 
@@ -324,7 +330,34 @@ class Statements(NodeRenderer):
             rendered = self._ternary_statement(node)
             if rendered is not None:
                 return rendered
+        stepped = self._counter_step(node)
+        if stepped is not None:
+            return stepped
         return self._node(node)
+
+    def _counter_step(self, node: Node) -> str | None:
+        """``e++`` standing alone, as the ``e += 1`` the page's language spells.
+
+        Only in statement position, and that is the whole of why it is safe:
+        which side the operator sits on decides what the *expression* is worth,
+        and a statement's value goes nowhere. Inside an expression the two are a
+        step apart -- ``s = e++`` and ``s = ++e`` differ by one -- so those keep
+        the compiler's spelling and are still counted as residue.
+
+        17 rules carried a bare step; 11 of them had nothing else in the way,
+        and neither a reader nor anything reading the page back had a `++` in
+        its vocabulary.
+        """
+        if node.type != "update_expression":
+            return None
+        target = self._field(node, "argument")
+        if target is None:
+            return None
+        for child in node.children:
+            step = _STEPS.get(self.text(child))
+            if step is not None:
+                return f"{self._target(target)} {step}= 1"
+        return None
 
     def _is_dead_assignment(self, node: Node) -> bool:
         """Whether this statement only writes a name already substituted away."""
