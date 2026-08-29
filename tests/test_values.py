@@ -16,6 +16,7 @@ import random
 
 import pytest
 
+from idleonwikibot.extract.locate import parse as parse_js
 from idleonwikibot.extract.source import load_bundle
 from idleonwikibot.logic.report import RENAME, Decipherer
 from idleonwikibot.tools.against_bare_values import _LABEL, _returned, compare
@@ -26,6 +27,20 @@ from idleonwikibot.tools.value_page import Unsupported, parse
 
 def agrees(one: str, two: str) -> bool:
     return compare(parse(one), parse(two), random.Random(11)) is None
+
+
+def bundle_name(source: str) -> str:
+    """What the checker calls the read in one JavaScript expression."""
+    text = f"function f(){{return {source};}}".encode()
+    body = parse_js(text).root_node.named_children[0].child_by_field_name("body")
+    assert body is not None
+    returned = body.named_children[0].named_children[0]
+    return signature(convert(returned, text, {}))
+
+
+def page_name(text: str) -> str:
+    """What the checker calls the same read, written the page's way."""
+    return signature(parse(text))
 
 
 class TestTheCheckCatchesTheMistakesItIsFor:
@@ -71,6 +86,69 @@ class TestTheCheckAcceptsWhatIsReallyTheSame:
 
     def test_an_identity_removed(self) -> None:
         assert agrees("a * 1", "a")
+
+
+class TestTheTwoSidesSpellAReadTheSameWay:
+    """One read has to have one name, or the two sides draw two numbers for it.
+
+    Each pair here is a convention the page's renderer already declares
+    (`logic.rewrite_idioms`), taught to the bundle side so the same read gets
+    the same name. **Every one is followed by the case it must still keep
+    apart**: a convention that quietly merges two different reads would make
+    the two implementations agree about a mistake, which is the one failure
+    this whole comparison exists to prevent.
+    """
+
+    def test_an_empty_string_added_is_the_pages_str(self) -> None:
+        assert bundle_name('"" + t') == page_name("str(t)")
+
+    def test_a_concatenation_with_real_text_is_not_a_cast(self) -> None:
+        # `"StampA" + n` builds an item id and is a different read from `n`.
+        # Treating every `+` on a string as a cast would collapse the two.
+        assert bundle_name('"StampA" + t') != page_name("str(t)")
+
+    def test_a_method_call_keeps_what_it_was_called_on(self) -> None:
+        assert bundle_name(
+            'a.engine.getGameAttribute("Holes")[0].shout(1)'
+        ) == page_name("save.Holes[0].shout(1)")
+
+    def test_two_receivers_are_two_reads(self) -> None:
+        # Dropping the receiver is what made `shout(x)` on one actor and
+        # `shout(x)` on another the same read, and 25 of those the same read
+        # as every other `shout` in the corpus.
+        assert bundle_name(
+            'a.engine.getGameAttribute("Holes")[0].shout(1)'
+        ) != bundle_name('a.engine.getGameAttribute("Holes")[1].shout(1)')
+
+    def test_an_indexof_against_the_sentinel_is_a_membership_test(self) -> None:
+        assert bundle_name(
+            'a.engine.getGameAttribute("DungUpg")[2].indexOf(t) != -1'
+        ) == page_name("t in save.DungUpg[2]")
+
+    def test_the_sentinel_test_the_other_way_round_is_negated(self) -> None:
+        assert bundle_name(
+            'a.engine.getGameAttribute("DungUpg")[2].indexOf(t) == -1'
+        ) == page_name("t not in save.DungUpg[2]")
+
+    def test_an_indexof_used_as_a_position_stays_a_position(self) -> None:
+        # `x.indexOf(y) > 5` asks *where* something is, not whether it is
+        # there, and 38 of the corpus's 46 `.indexOf` sites use the answer as
+        # a subscript. Reading those as membership would compare a boolean
+        # against a slot number.
+        assert "indexOf" in bundle_name(
+            'a.engine.getGameAttribute("DungUpg")[2].indexOf(t) > 5'
+        )
+
+    def test_a_prefix_test_needs_a_receiver_that_is_provably_text(self) -> None:
+        # `== 0` is "starts with" for a string and "is the first element" for
+        # an array. Only the two shapes that prove text -- a literal and the
+        # compiler's `"" + x` cast -- may read as `startswith`.
+        assert bundle_name('("" + t).indexOf("a") == 0') == page_name(
+            'str(t).startswith("a")'
+        )
+        assert "startswith" not in bundle_name(
+            'a.engine.getGameAttribute("DungUpg")[2].indexOf(t) == 0'
+        )
 
 
 class TestThePageLanguage:

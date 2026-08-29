@@ -129,7 +129,18 @@ def _binary(node: Node, source: bytes, renames: dict[str, str]) -> Any:
             if b.type == "number" and _text(b, source) == "0":
                 return ("call", ("name", "floor"), [convert(a, source, renames)])
         raise Unsupported("bitwise or")
+    # `"" + x` is how the compiler spells a cast to text, and the page writes
+    # that back as `str(x)` (`logic.rewrite_idioms`). Left as a concatenation
+    # this side computes a string where the page draws a value for a read it
+    # calls `str(x)`, and the two never line up.
+    if operator == "+":
+        for empty, value in ((left, right), (right, left)):
+            if _is_empty_string(empty, source):
+                return ("call", ("name", "str"), [convert(value, source, renames)])
     converted = (convert(left, source, renames), convert(right, source, renames))
+    membership = _membership(operator, *converted)
+    if membership is not None:
+        return membership
     if operator in ("&&", "||"):
         return ("and" if operator == "&&" else "or", *converted)
     if operator in ("==", "===",):
@@ -141,6 +152,71 @@ def _binary(node: Node, source: bytes, renames: dict[str, str]) -> Any:
     if operator in ("+", "-", "*", "/", "%"):
         return ("arith", operator, *converted)
     raise Unsupported(f"operator {operator}")
+
+
+def _is_empty_string(node: Node, source: bytes) -> bool:
+    """Whether a node is the empty string literal the compiler coerces with."""
+    return node.type == "string" and _text(node, source) in ('""', "''")
+
+
+#: A comparison read the other way round, so an `.indexOf` sentinel test is
+#: recognised whichever side the compiler put the literal on.
+_FLIPPED = {"<": ">", ">": "<", "<=": ">=", ">=": "<=", "==": "==", "!=": "!="}
+
+
+def _membership(operator: str, left: Any, right: Any) -> Any:
+    """An `.indexOf` against a sentinel as the question it asks, or ``None``.
+
+    The compiler has no `in`, so it spells one as an index compared with `-1`
+    or `0`, and the page reads it back (`logic.rewrite_idioms`). Both spellings
+    have to be recognised here or the page's `y in x` and this side's
+    `x.indexOf(y) != -1` draw two different values for one read.
+
+    Deliberately no wider than the page's own recogniser: an `.indexOf` compared
+    with anything else is asking *where*, not *whether*, and is left as it was.
+    """
+    for call, literal, sense in (
+        (left, right, operator),
+        (right, left, _FLIPPED.get(operator, operator)),
+    ):
+        found = _index_of(call)
+        if found is None:
+            continue
+        obj, argument = found
+        if literal == ("negate", ("number", 1.0)):
+            if sense == "!=":
+                return ("in", argument, obj)
+            return ("not", ("in", argument, obj)) if sense == "==" else None
+        if literal != ("number", 0.0):
+            return None
+        if sense == ">=":
+            return ("in", argument, obj)
+        if sense == "<":
+            return ("not", ("in", argument, obj))
+        if sense in ("==", "!=") and _is_text(obj):
+            starts = ("call", ("member", obj, "startswith"), [argument])
+            return starts if sense == "==" else ("not", starts)
+        return None
+    return None
+
+
+def _index_of(node: Any) -> tuple[Any, Any] | None:
+    """The receiver and argument of a converted `X.indexOf(Y)`, else ``None``."""
+    if node[0] != "call" or node[1][0] != "member" or node[1][2] != "indexOf":
+        return None
+    return (node[1][1], node[2][0]) if len(node[2]) == 1 else None
+
+
+def _is_text(node: Any) -> bool:
+    """Whether a converted node is provably a string, as the page asks it.
+
+    A literal and the compiler's `"" + x` cast prove it; nothing else here does,
+    and `t.indexOf("Crystal") == 0` on an array is a different question from the
+    same on a string.
+    """
+    return node[0] == "text" or (
+        node[0] == "call" and node[1] == ("name", "str") and len(node[2]) == 1
+    )
 
 
 def _member(node: Node, source: bytes, renames: dict[str, str]) -> Any:
@@ -222,8 +298,18 @@ def _call(node: Node, source: bytes, renames: dict[str, str]) -> Any:
             ("name", _MATHS[name]),
             [convert(one, source, renames) for one in given],
         )
-    return (
-        "call",
-        ("name", renames.get(name, name)),
-        [convert(one, source, renames) for one in given],
-    )
+    arguments_converted = [convert(one, source, renames) for one in given]
+    # A method called on something the formula computed keeps its receiver:
+    # `save.PixelHelperActor[25].shout(x)` is a read of that actor, and named
+    # `shout(x)` it collides with every other `shout` in the corpus and with
+    # nothing the page writes. A receiver that is a bare name is left off, which
+    # is what the page does with the engine's own `c.randomInt(1, 6)`.
+    if callee.type == "member_expression":
+        holder = _field(callee, "object")
+        if holder is not None and holder.type != "identifier":
+            return (
+                "call",
+                ("member", convert(holder, source, renames), name),
+                arguments_converted,
+            )
+    return ("call", ("name", renames.get(name, name)), arguments_converted)
