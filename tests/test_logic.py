@@ -18,6 +18,7 @@ from idleonwikibot.logic.annotate import Annotator
 from idleonwikibot.logic.dispatch import branches_of, find_branch, logic_functions
 from idleonwikibot.logic.report import Decipherer
 from idleonwikibot.logic.rewrite import Rewriter
+from idleonwikibot.logic.rewrite_base import plain_number
 from idleonwikibot.repos.version import Version
 
 BUNDLE = b"""
@@ -806,3 +807,37 @@ class TestAnAssignmentUsedAsAReceiver:
     def test_an_ordinary_chain_is_still_a_chain(self) -> None:
         # `save.A = save.B = 0` really does write both, and must not be touched.
         assert rewrite_body(b"save.A=save.B=0;") == "save.A = save.B = 0"
+
+
+class TestAConstantIsWrittenOutExactly:
+    """A constant is the one thing on the page that has to be itself.
+
+    `f"{value:f}"` stops at six decimal places and rounds silently.
+    `FarmingStuffs.NextCropChanceDENOM` tests `6942e-8` and the page said
+    `t == 0.000069`: not a tidier spelling of the same constant but **a
+    different comparison**, which a reader checking the threshold against the
+    game would have got wrong.
+
+    The same six-place format put float noise into the other direction:
+    `Spelunk.AmberDenominator` returned `1000000000000000042420637374017961984`
+    where the game writes `1e36`.
+    """
+
+    def test_a_fraction_keeps_every_digit(self) -> None:
+        assert plain_number("6942e-8") == "0.00006942"
+        assert plain_number("5e-7") == "0.0000005"
+
+    def test_a_large_integer_has_no_float_noise(self) -> None:
+        assert plain_number("1e36") == "1" + "0" * 36
+
+    def test_a_large_integer_keeps_its_zeros(self) -> None:
+        # Stripping trailing zeros is only safe after a decimal point: this
+        # expands to a 22-digit integer, and stripping them leaves `3`.
+        assert plain_number("3e21") == "3" + "0" * 21
+
+    def test_the_readable_spellings_are_unchanged(self) -> None:
+        # What this function was written for in the first place.
+        assert plain_number("2e3") == "2000"
+        assert plain_number(".37") == "0.37"
+        assert plain_number("-.5") == "-0.5"
+        assert plain_number("0x1F") == "0x1F"

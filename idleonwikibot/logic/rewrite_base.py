@@ -16,6 +16,7 @@ them from without a cycle.
 from __future__ import annotations
 
 from collections.abc import Callable
+from decimal import Decimal, InvalidOperation
 
 from tree_sitter import Node
 
@@ -253,6 +254,14 @@ def plain_number(text: str) -> str:
     written `0.37` in one build and `.37` in the next. Restoring it is worth more
     than tidiness: without it every rule holding a fraction reads as changed when
     two differently-formatted bundles are compared.
+
+    **Written out exactly.** The expansion is taken with :class:`~decimal.Decimal`
+    rather than with `f"{value:f}"`, which stops at six decimal places and
+    silently rounds anything finer. `FarmingStuffs.NextCropChanceDENOM` tests
+    `6942e-8` and the page said `t == 0.000069`: not a tidier spelling of the
+    same constant but **a different comparison**, and one a reader checking the
+    threshold against the game would have got wrong. Exact beats short here --
+    a constant is the one thing on the page that has to be itself.
     """
     if text.lower().startswith("0x"):
         return text
@@ -266,8 +275,16 @@ def plain_number(text: str) -> str:
         value = float(text)
     except ValueError:
         return text
+    try:
+        Decimal(text)
+    except InvalidOperation:
+        return text
     if value.is_integer() and abs(value) < 1e16:
         return str(int(value))
-    # Keep small fractions readable rather than turning 1e-05 into 0.00001.
-    rendered = f"{value:f}".rstrip("0").rstrip(".")
+    # Plain decimal rather than an exponent, and every digit the literal has.
+    # Trailing zeros go only from a fraction: `3e21` expands to a 22-digit
+    # integer, and stripping its zeros would leave `3`.
+    rendered = format(Decimal(text), "f")
+    if "." in rendered:
+        rendered = rendered.rstrip("0").rstrip(".")
     return rendered or text
