@@ -1,9 +1,9 @@
-# Dispatch prompt - Task 37
+# Dispatch prompt - Task 40
 
 | | |
 | --- | --- |
-| **Task** | 37 - The app works and looks like a debug page |
-| **Brief** | [`.claude/tasks/37-the-app-should-not-look-industrial.md`](../tasks/37-the-app-should-not-look-industrial.md) |
+| **Task** | 40 - The app works and looks like a debug page |
+| **Brief** | [`.claude/tasks/40-the-app-should-not-look-industrial.md`](../tasks/40-the-app-should-not-look-industrial.md) |
 | **Model** | Sonnet |
 | **Effort** | **M** (S under an hour, M a session, L more than one session) |
 | **Status** | **Ready, queueable.** All the app's styling is 68 lines in one `<style>` block. Six concrete awkwardnesses are named; the constraints are hard. |
@@ -30,8 +30,8 @@ block below verbatim.
 You are a worker agent on IdleonWikiBot 4.0 at
 C:\Users\AJZul\Desktop\IdleonWork\IdleonWikiBot4.0
 
-TASK: 37 - The app works and looks like a debug page
-BRIEF: .claude/tasks/37-the-app-should-not-look-industrial.md
+TASK: 40 - The app works and looks like a debug page
+BRIEF: .claude/tasks/40-the-app-should-not-look-industrial.md
 
 1. READ, then the source files your brief names.
    - .claude/standards/coding_style.md
@@ -84,7 +84,7 @@ BRIEF: .claude/tasks/37-the-app-should-not-look-industrial.md
    - Busy means **queued, not blocked**. Say what you wait for, then re-check:
          while [ -n "$(git status --porcelain)$(git branch --list 'task-*' --no-merged main)" ]; do sleep 60; done
    - Branch (safe to re-run):
-         git switch -c task-37-<short-slug> 2>/dev/null || git switch task-37-<short-slug>
+         git switch -c task-40-<short-slug> 2>/dev/null || git switch task-40-<short-slug>
 
 6. EXECUTE, to the standards you read in step 1.
    - **The rule that governs this task: a value refutes on its own; it supports
@@ -111,7 +111,7 @@ BRIEF: .claude/tasks/37-the-app-should-not-look-industrial.md
 8. UPDATE `.claude/MASTER_STATE.md` -- your task's row, any new questions.
    - Measurements go to `.claude/context/state/findings.md`.
 
-9. FINISH: write `.claude/changes/37-<slug>.md`, then commit, merge and release.
+9. FINISH: write `.claude/changes/40-<slug>.md`, then commit, merge and release.
    - **Never push.** The architect pushes.
 
 Report what you could not name, and why, in the same detail as what you could.

@@ -1,4 +1,4 @@
-# Task 37 — The app works and looks like a debug page
+# Task 40 — The app works and looks like a debug page
 
 **Status: ready, queueable.** The maintainer, 2026-08-29: *"progress bars,
 buttons, anything to make it not look so industrial."*
