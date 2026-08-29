@@ -194,3 +194,69 @@ def _apply_aliases(text: str, aliases: dict[str, str]) -> str:
     for name, replacement in aliases.items():
         text = _substitute(text, name, replacement)
     return text
+
+
+def negated(condition: str) -> str:
+    """The opposite of a rendered condition, said the way the page says it.
+
+    `not X is set` is the machine's negation and `X is not set` is the one this
+    project already writes (Task 11's decision B, which is why the guard reads
+    `is not set` rather than `is not cached`). The pairs are flipped in place;
+    anything else takes a `not`, bracketed where a word operator would otherwise
+    bind it loosely.
+
+    Lives here because both layers ask for it: the rewriter turns a `||` in
+    statement position into an `if` on the negated left, and the peephole turns
+    a guard welded into a loop condition into an `if ...: break`. Two spellings
+    of "not" is how a page ends up saying `not X is set` in one place and
+    `X is not set` in another.
+    """
+    for said, opposite in ((" is not set", " is set"), (" is set", " is not set")):
+        if condition.endswith(said):
+            return condition[: -len(said)] + opposite
+    flipped = _flipped(condition)
+    if flipped is not None:
+        return flipped
+    if any(f" {word} " in condition for word in ("and", "or", "is", "in", "not")):
+        return f"not ({condition})"
+    return f"not {condition}"
+
+
+#: A comparison and its opposite. Negating one of these is flipping it, and
+#: `save.Sushi[5][index] < 0` is what a person would write where the machine's
+#: negation says `not save.Sushi[5][index] >= 0`.
+_OPPOSITE = {
+    " == ": " != ",
+    " != ": " == ",
+    " <= ": " > ",
+    " >= ": " < ",
+    " < ": " >= ",
+    " > ": " <= ",
+    " in ": " not in ",
+    " not in ": " in ",
+}
+
+
+def _flipped(condition: str) -> str | None:
+    """One whole comparison, said the other way round, or None.
+
+    Only when the condition **is** a single comparison: exactly one of these
+    operators at the top level, and no `and` or `or` above it. `a < 1 and b`
+    negated by flipping the `<` would claim something the game never says.
+    """
+    if any(len(_split_top(condition, word)) > 1 for word in (" and ", " or ")):
+        return None
+    # Longest first, so `<=` is not read as `<`.
+    for operator in sorted(_OPPOSITE, key=len, reverse=True):
+        parts = _split_top(condition, operator)
+        if len(parts) != 2 or not all(part.strip() for part in parts):
+            continue
+        # A second comparison at the top level means this is not one question.
+        if any(
+            len(_split_top(condition, other)) > 1
+            for other in _OPPOSITE
+            if other != operator and other.strip() not in operator
+        ):
+            return None
+        return f"{parts[0].strip()}{_OPPOSITE[operator]}{parts[1].strip()}"
+    return None

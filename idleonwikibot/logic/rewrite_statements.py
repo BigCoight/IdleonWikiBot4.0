@@ -13,6 +13,7 @@ from __future__ import annotations
 from tree_sitter import Node
 
 from idleonwikibot.logic.blocks import _assignment
+from idleonwikibot.logic.blocks import negated as _negated
 from idleonwikibot.logic.rewrite_base import NodeRenderer, _indent, _unwrap
 
 #: How many arms a returned ternary ladder needs before it is written as
@@ -504,20 +505,3 @@ def _writes_nothing(rendered: str) -> bool:
     """
     assignment = _assignment(rendered)
     return assignment is not None and assignment[0] == assignment[1]
-
-
-def _negated(condition: str) -> str:
-    """The opposite of a rendered condition, said the way the page says it.
-
-    `not X is set` is the machine's negation and `X is not set` is the one this
-    project already writes (Task 11's decision B, which is why the guard reads
-    `is not set` rather than `is not cached`). The pairs are flipped in place;
-    anything else takes a `not`, bracketed where a word operator would otherwise
-    bind it loosely.
-    """
-    for said, opposite in ((" is not set", " is set"), (" is set", " is not set")):
-        if condition.endswith(said):
-            return condition[: -len(said)] + opposite
-    if any(f" {word} " in condition for word in ("and", "or", "is", "in", "not")):
-        return f"not ({condition})"
-    return f"not {condition}"

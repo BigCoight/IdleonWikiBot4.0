@@ -57,6 +57,7 @@ from idleonwikibot.logic.blocks import (
     _split_top,
     _substitute,
     _uses,
+    negated,
 )
 from idleonwikibot.logic.guards import property_guards
 from idleonwikibot.logic.shorthand import shorten
@@ -212,7 +213,9 @@ def _loop_idiom(statements: list[Statement]) -> list[Statement]:
             out.append(statement)
             continue
         body = _loop_idiom(statement.body)
-        rebuilt = _as_range_loop(statement.header, body, out)
+        rebuilt = _as_range_loop(statement.header, body, out) or _as_guarded_loop(
+            statement.header, body, out
+        )
         if rebuilt is None:
             out.append(Block(statement.header, body))
         else:
@@ -339,6 +342,67 @@ def _as_range_loop(
     hoisted = _counter_init(clauses, counter)
     _adopt_preceding_init(preceding, counter)
     return hoisted, Block(f"for {loop_var} in range({bound}):", remainder)
+
+
+#: `<counter> < <bound> and (<name> = <counter>++, ..., <guard>)` -- a counted
+#: loop with a guard welded into its own condition. The compiler writes a
+#: "walk until this stops being true" loop this way, and 8 rules carry one.
+_GUARDED = re.compile(
+    r"for \((\w+) (<|<=) (.+?) and \((\w+) = (\w+)\+\+, (.+)\)\):"
+)
+
+
+def _as_guarded_loop(
+    header: str, body: list[Statement], preceding: list[Statement]
+) -> tuple[list[Statement], Block] | None:
+    """`for (i < N and (n = i++, keep_going)):` as a range loop that breaks.
+
+    The maintainer, on being shown one: *"n is literally just the i loop right?
+    It reads really weird."* It is. `n = i++` takes the old `i`, so `n` runs
+    0, 1, 2 ... and `i` is only its successor -- two names counting one thing,
+    with the loop's real question buried behind them:
+
+        for (i < round(SushiStuff("MaxTier", 0, 0) + 1)
+             and (n = i++, save.Sushi[5][n] >= 0)):
+            cache.DNSM.UNQ_sushi = n + 1
+
+    The range is what the counter does; the guard is a separate question asked
+    each pass, so it becomes the `if ... break` it always was.
+
+    **The comma list can hold statements between the increment and the guard**,
+    and they run on the stopping pass too -- `Breeding.TotalBreedChance` sets
+    `cache.DNSM.PetszzBrDN1` every pass including the one that stops it. They
+    are kept, in order, above the break. Only the last element of the list is
+    the guard; that is what the comma operator means.
+
+    Declined when the body still reads the raw counter, because then the two
+    names are not counting one thing after all.
+    """
+    found = _GUARDED.fullmatch(header.strip())
+    if found is None:
+        return None
+    counter, operator, limit, loop_var, stepped, rest = found.groups()
+    if stepped != counter or loop_var == counter:
+        return None
+    parts = [one.strip() for one in _split_top(rest, ", ")]
+    if not parts:
+        return None
+    *each_pass, guard = parts
+    if not guard:
+        return None
+    # The loop variable carries the index; a body still reading `i` is a
+    # different loop and is left alone.
+    if any(_uses_statement(one, counter) for one in body):
+        return None
+    if any(_uses(one, counter) for one in each_pass):
+        return None
+    bound = limit.strip() if operator == "<" else f"{limit.strip()} + 1"
+    stop = Block(f"if {negated(guard)}:", [Leaf("break")])
+    inner: list[Statement] = [Leaf(one) for one in each_pass if one]
+    inner.append(stop)
+    inner.extend(body)
+    _adopt_preceding_init(preceding, counter)
+    return [], Block(f"for {loop_var} in range({bound}):", inner)
 
 
 def _range_bound(clauses: list[str], counter: str) -> str | None:
@@ -848,6 +912,57 @@ def _replace_read(statements: list[Statement], path: str, name: str) -> list[Sta
         for one in statements
     ]
 
+
+#: What the compiler's scratch register is called once `_` has gone. `_` means
+#: "I am not used" to everyone who has ever written Python, and this one is
+#: used -- read on the next line, and often several lines further down. It is
+#: not named after what it holds, because it holds a different thing each time
+#: the compiler reaches for it; `temp` is what it is.
+SCRATCH = "temp"
+
+#: The compiler's scratch register as it arrives: a bare underscore, never part
+#: of a longer name and never a member.
+_SCRATCH_USE = re.compile(r"(?<![\w.])_(?![\w])")
+
+
+def _named_scratch(statements: list[Statement]) -> list[Statement]:
+    """Rename the bare `_` the compiler uses as a scratch register.
+
+    The maintainer: *"Should never use _ as a variable name ... _ is also
+    ambiguous to a human reader."* It is worse than ambiguous. Every other
+    one-letter name the compiler picks says nothing; `_` says something, and
+    the thing it says is false -- 267 lines across 43 rules read `_` after
+    assigning it.
+
+    Renamed to `temp`, and not to anything derived from what it holds, because
+    it holds a different thing each time the compiler reaches for it:
+    `Spelunk.ShopUpgBonus` gives it a cache probe, then `true`, then an empty
+    list, then a running total. One register, reused, and `temp` says exactly
+    that. Numbered only if the rule already has a `temp` of its own.
+    """
+    if not any(_SCRATCH_USE.search(one) for one in _render(statements)):
+        return statements
+    taken = {
+        name
+        for line in _render(statements)
+        for name in _NAMES.findall(line)
+    }
+    name, suffix = SCRATCH, 2
+    while name in taken:
+        name, suffix = f"{SCRATCH}{suffix}", suffix + 1
+    return _rescratched(statements, name)
+
+
+def _rescratched(statements: list[Statement], name: str) -> list[Statement]:
+    return [
+        Block(
+            _SCRATCH_USE.sub(name, one.header), _rescratched(one.body, name)
+        )
+        if isinstance(one, Block)
+        else Leaf(_SCRATCH_USE.sub(name, one.text))
+        for one in statements
+    ]
+
 def simplify_counted(text: str) -> tuple[str, Spans]:
     """:func:`simplify`, plus what the span pass wrote and what it refused.
 
@@ -876,6 +991,7 @@ def simplify_counted(text: str) -> tuple[str, Spans]:
     # values under one name. The shape is settled first; the naming is the last
     # thing that happens to it.
     statements = _named_counters(statements)
+    statements = _named_scratch(statements)
     # After the counters, so a hoisted read cannot be given a name the
     # counter pass is about to hand to a loop.
     statements = _name_repeats(statements)

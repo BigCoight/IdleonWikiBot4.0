@@ -131,11 +131,36 @@ def _walk(
             variable, bound = header.group(1), header.group(2)
             # A loop that writes its own variable is walking something other
             # than `range(N)` says, so nothing inside it can be spanned by it.
-            inner[variable] = "" if _reassigned(statement.body, variable) else bound
+            # Nor does a loop that can stop early: `range(9)` is how far it may
+            # go, not how far it goes, and `walks save.X[0..8]` on a loop that
+            # breaks at the first zero is a confident claim about eight slots
+            # it may never read.
+            stops = _reassigned(statement.body, variable) or _breaks(statement.body)
+            inner[variable] = "" if stops else bound
         _collect(statement.header, bounds, found, sink)
         body = _walk(statement.body, inner, found, sink)
         out.append(Block(_headline(statement.header, sink.pop(variable, [])), body))
     return out
+
+
+def _breaks(statements: list[Statement]) -> bool:
+    """Whether this loop's own body can stop it early.
+
+    A `break` inside a *nested* loop belongs to that loop and says nothing
+    about this one, so nested loops are not looked into.
+    """
+    for statement in statements:
+        if isinstance(statement, Leaf):
+            if statement.text.strip() == "break":
+                return True
+            continue
+        if _RANGE_HEADER.match(statement.header) or statement.header.startswith(
+            ("for ", "while ")
+        ):
+            continue
+        if _breaks(statement.body):
+            return True
+    return False
 
 
 def _headline(header: str, spans: list[str]) -> str:

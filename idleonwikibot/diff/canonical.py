@@ -31,8 +31,9 @@ from idleonwikibot.logic.tokens import _render, _tokens
 #: `index`, `index2` … are masked with them. Task 33 renames a compiler letter
 #: used as a loop counter, and every archived capture holds the letter; masking
 #: both to one thing is what stops `for _ in` against `for index in` reading as
-#: a change the game made. Decision 40, again.
-MINIFIED = re.compile(r"\b(?:[A-Za-z_]{1,2}\d*|index\d*)\b")
+#: a change the game made. Decision 40, again. `temp`, the name the scratch
+#: register `_` now carries, is masked with them for the same reason.
+MINIFIED = re.compile(r"\b(?:[A-Za-z_]{1,2}\d*|index\d*|temp\d*)\b")
 
 #: The words the rewritten output uses, which the shape above would otherwise
 #: take for temporaries -- `if`, `in`, `or`, `is` are all two letters.

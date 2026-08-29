@@ -66,12 +66,23 @@ OPERATORS = (" * ", " / ")
 #: ones join here, because inside the brackets the right-nested chain does
 #: return to its own depth: ``(1 + (A + (B + C)))`` breaks into ``1``,
 #: ``+ (A + ...)`` and so on, one bonus at a time.
-DEEP_OPERATORS = (" * ", " / ", " + ", " - ", ", ")
+#:
+#: `and` and `or` join them for a condition that is *not* a block header. A
+#: header is broken by :func:`_header`, which is careful never to put the ``:``
+#: away from the ``if``; a condition inside a ternary value has no ``:`` to
+#: strand and reads as the list of questions it is.
+DEEP_OPERATORS = (" * ", " / ", " + ", " - ", ", ", " and ", " or ")
 
 #: Where a chain of conditional clauses is broken. `return if A then X else if
 #: B then Y else Z` is a list of branches written on one line, and one branch is
 #: one mathematical object exactly as one factor of a product is.
-CLAUSES = (" else ",)
+#:
+#: `then` joins `else` because a branch has two halves and the condition is the
+#: half that grows: `RunCodeOfType.AllowUI` asks fourteen questions before its
+#: `then`, and with only `else` to break at, all fourteen stayed on one line of
+#: 728 characters. Breaking at both puts the question, the answer and the
+#: alternative on lines of their own.
+CLAUSES = (" else ", " then ")
 
 #: How many times :func:`_deepened` will go down into a line's own brackets. The
 #: right-nested sums are long -- ``ResearchStuff.ResearchEXPmulti`` chains 21
@@ -303,6 +314,16 @@ def _deepened(line: str, indent: str, depth: int = 0) -> list[str]:
     broken = _emitted(line, clauses, len(line), indent, depth)
     if broken is not None:
         return broken
+    # A condition standing in a value, broken at the questions it joins. Only
+    # here, never for a block header: `_header` owns those and is careful never
+    # to put the `:` away from its `if`. `RunCodeOfType.AllowUI` is
+    # `if <fourteen questions> then "no" else "yes"`, and every question is a
+    # read of the game, so each earns its line under the same rule as a factor.
+    if not _opens_a_block(line):
+        questions = _factors(line, CONDITIONS)
+        broken = _emitted(line, questions, len(line), indent, depth)
+        if broken is not None:
+            return broken
     inner = _group(line)
     if inner is None:
         return [line]
@@ -502,6 +523,17 @@ def _scan(line: str) -> Iterator[tuple[int, str, int]]:
     ``(`` and ``[`` count, matching :func:`logic.tokens.balanced`: an annotated
     call carries the game's own text -- ``ArcadeBonus(63 = +{% Research)`` --
     and a brace in it does not close.
+
+    **Only the double quote opens a string.** The rewriter writes every string
+    literal with ``"``; an apostrophe in this output is always the game's own
+    prose inside an annotation, and ``AchieveStatus(235 = Zero G Scorin')`` has
+    exactly one. Treating that as an opening quote swallowed the rest of the
+    line: every bracket after it went uncounted, no top-level operator could be
+    found, and `ArbitraryCode.MonsterCash` fell back to a width-only fold at
+    **992 characters** -- `SkillStats.AllSkillxpz` at 844 for the same reason.
+    It also put this scan at odds with :func:`logic.tokens.balanced`, which the
+    paragraph above claims it matches: that one counts brackets and does not
+    look at quotes at all.
     """
     depth = 0
     quote = ""
@@ -510,7 +542,7 @@ def _scan(line: str) -> Iterator[tuple[int, str, int]]:
             yield index, char, depth
             if char == quote:
                 quote = ""
-        elif char in "\"'":
+        elif char == '"':
             quote = char
             yield index, char, depth
         elif char in "([":
