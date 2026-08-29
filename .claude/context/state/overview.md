@@ -3,14 +3,14 @@
 **Measured, not estimated. Re-measure before trusting it.** Numbers move under
 you; this file keeps the newest measurement of each thing, not the series.
 
-**Last full re-measure: 2026-08-29 at 4.40.2.**
+**Last full re-measure: 2026-08-29 at 4.41.2, after Task 40.**
 
 | | |
 | --- | ---: |
 | Repositories | **150** |
 | Rows | **41,260** |
-| Tests | **2,092**, all passing |
-| `ruff` / `mypy --strict` | clean over **534** source files |
+| Tests | **2,148**, all passing |
+| `ruff` / `mypy --strict` | clean over **623** source files |
 | Captures | **49**, 1.00 to 1.20b, every one with bundle and pak |
 
 ---
@@ -34,7 +34,13 @@ claims (decision 79).
 **One package, `idleonwikibot/`, and the command is `python -m idleonwikibot`** —
 no install step, because `-m` puts the working directory on `sys.path`.
 `generated/` holds the regenerable trees; `archive/` stays a sibling of it. Root
-is 13 entries, from 26.
+is 12 entries, from 26.
+
+**Since Task 40 the package top level is the three folders a person adds to** —
+`models/`, `repos/`, `overrides/` — plus `reports/` for what the tools write and
+`core/` for all the machinery (decision 169). `docs/` is the manual and nothing
+else. `python -m idleonwikibot commands` prints every command and what it needs;
+`commands --write` regenerates `docs/commands.md` off the parser itself.
 
 ---
 
@@ -73,11 +79,21 @@ took** (decision 134).
 `http.server` + `jinja2`: the changelog, a rule browser, a data browser, and a
 command runner.
 
-The parser carries **17 top-level commands, 20 runnable leaves and 102
-arguments** — not the 87 a brief estimated — and every field is walked off
-`cli.build_parser()`, so a command added to `cli/` appears with no other change.
-**17 of the 20 are offered**; `archive forget`, `release` and `app` are withheld
-with their reasons on the page (decision 152).
+The parser carries **24 runnable leaves and 141 arguments**, and every field is
+walked off `cli.build_parser()`, so a command added to `cli/` appears with no
+other change. **21 of the 24 are offered**; `archive forget`, `release` and `app`
+are withheld with their reasons on the page (decision 152).
+
+**One word per concept** (decision 172): `--version` is always which build and is
+always resolved through the archive, a pair of builds is always two positionals,
+and an explicit input file is always `--bundle` or `--pak`. On the read side
+`--version` is optional and means the newest capture, and the command says which
+it chose. **Nothing is named by hand** — `update` reads the build's own stated
+version out of `RANDOlist` and letters a hotfix itself (decision 174).
+
+Captures render as **21 releases rather than 49 flat rows**, `export`, `images`
+and `sprites` show progress bars backed by real counts, and nothing else does
+(decision 180).
 
 Runs are real subprocesses over chunked transfer encoding, **one at a time**,
 with the capture's label typed back before anything touches `archive/`, and every

@@ -85,7 +85,7 @@ lines. This codebase does not need a sweeping restructure. Four specific places 
 | 38 | [Ask the game ourselves](tasks/done/38-our-own-oracle.md) | — | **Opus** | L | ✅ **done** — not as briefed: the game's own code runs **offline** in Node, **237 rule functions**, **130 of 353** live answers reproduced exactly | `harness/` (new), `core/tools/checks/harness_oracle.py` (new), `core/tools/checks/oracle.py` |
 | 39 | [Check the rules against the harness](tasks/done/39-check-the-rules-against-the-harness.md) | — | **Opus** | L | ✅ **done** with 38 — **1,527 agree, 14 differ** across 337 rules; two evaluator defects found | `core/tools/checks/rules_against_the_game.py` (new), `core/tools/checks/value_eval.py` |
 | 36 | [Rules against a real save](tasks/done/36-rules-against-a-real-save.md) | — | ~~Opus~~ | ~~L~~ | ➡️ **folded into 35** (decision 94) | — |
-| 40 | [One way in: layout, CLI, app](tasks/40-one-way-in.md) | [dispatch](prompts/40-one-way-in.md) | **Opus** | L | — **ready, queueable** (absorbs 41) — three parts in order: `idleonwikibot/` is 14 folders and `tools/` is 30 files; the CLI scheme is **signed off 2026-08-29**; then the page that shows it | `idleonwikibot/` (everything moves), `cli/`, `app/`, `core/app/templates/` |
+| 40 | [One way in: layout, CLI, app](tasks/done/40-one-way-in.md) | [dispatch](prompts/done/40-one-way-in.md) | **Opus** | L | ✅ **done** (absorbs 41) — machinery moved to `core/`, `tools/` into five subpackages, `docs/` split from `reports/`; the five argument rules implemented as decisions 172–177; `commands` and `new-repo` added; the page reskinned with real progress bars. **Found and fixed: both app browsers defaulted to the OLDEST build.** | `idleonwikibot/core/` (everything moved), `core/cli/`, `core/app/`, `idleonwikibot/reports/` |
 
 | 13 | [Back-fill the 93 historical bundles](tasks/done/13-historical-backfill.md) | [dispatch](prompts/done/13-historical-backfill.md) | ~~Opus~~ | ~~L~~ | ❌ **cancelled** (decision 71) | `store/`, `archive/`; reads `codefiles/` |
 | 14 | [Archived images are gzip, not PNG](tasks/done/14-blob-decompression.md) | [dispatch](prompts/done/14-blob-decompression.md) | ~~Opus~~ | ~~M~~ | ➡️ **absorbed by 16** (decision 86) | `store/blobs.py`, `store/capture.py`, `extract/pak.py`, `archive/blobs/` |
@@ -434,6 +434,28 @@ checking them, and six more during Task 01's implementation. They are recorded
 with their reasoning as decisions 25–37 and 50 in `context/decisions_log.md` and
 the briefs have been rewritten to match. Do not reopen them; a worker that wants
 to is misreading the brief.
+
+### Answered 2026-08-29, during Task 40
+
+Fifteen put to the maintainer across four rounds, all answered; the reasoning is
+decisions 169-183 in `context/decisions/app.md`. Do not reopen them. The three
+worth knowing about from outside the task:
+
+- **The machinery folder is `core/`**, chosen over `internal`, `engine`, `lib`
+  and `pipeline` with real import lines shown side by side. `internal` cost
+  twice as many wrapped lines and marks a boundary this codebase does not have.
+- **`docs/` is the manual and `idleonwikibot/reports/` is what the tools write.**
+  The maintainer overrode a proposed `docs/internal/`, and was right: a folder
+  called `reports/` cannot be mistaken for hand-maintained source, which was the
+  whole of the objection.
+- **`archive capture` keeps two names** -- `--version` for the capture and
+  `--from` for the extracted directory -- because it genuinely needs both, and
+  it **refuses to auto-letter** where `update` does it silently.
+
+**One thing left open on purpose.** `docs/architecture.md` is 556 lines written
+before this layout and was updated only where it named a path that moved. It is
+the largest hand-written document in the tree and nobody has re-read it whole
+against what the code now does. That is a task, not a gap in this one.
 
 ### Answered 2026-08-27, during Task 22
 
