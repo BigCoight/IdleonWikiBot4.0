@@ -43,6 +43,11 @@ release that made the move says so in its own entry.
 
 ---
 
+## 4.38.1 — 2026-08-29
+
+- Tasks 35 and 36 merged: one save loader, one question round, three parts.
+- Three of their open questions answered by measuring the saves.
+
 ## 4.38.0 — 2026-08-29
 
 **Format version 4 → 5.** The shape of the exported data changed, so a comparison spanning this release reports our own models as the game's until the older capture is re-derived.
