@@ -18,6 +18,7 @@ from idleonwikibot.extract.locate import parse as parse_js
 from idleonwikibot.tools.statement_bundle import read as bundle_statements
 from idleonwikibot.tools.statement_page import read as page_statements
 from idleonwikibot.tools.statements import Budget, Draws, Store, run
+from idleonwikibot.tools.value_bundle import Names
 from idleonwikibot.tools.value_eval import Undecidable
 from idleonwikibot.tools.value_page import Unsupported
 
@@ -36,7 +37,7 @@ def bundle(source: str, seed: int = 1) -> Any:
     tree = parse_js(text)
     body = tree.root_node.named_children[0].child_by_field_name("body")
     assert body is not None
-    return run(bundle_statements(body, text, {}), store(seed), Budget())
+    return run(bundle_statements(body, text, Names()), store(seed), Budget())
 
 
 # -- the page ------------------------------------------------------
@@ -184,7 +185,7 @@ def test_both_sides_see_the_same_value_for_the_same_read() -> None:
             .root_node.named_children[0]
             .child_by_field_name("body"),  # type: ignore[arg-type]
             b'function f(){return a.engine.getGameAttribute("Holes")[3];}',
-            {},
+            Names(),
         ),
         there,
         Budget(),

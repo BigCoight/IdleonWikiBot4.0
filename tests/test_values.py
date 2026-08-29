@@ -20,7 +20,7 @@ from idleonwikibot.extract.locate import parse as parse_js
 from idleonwikibot.extract.source import load_bundle
 from idleonwikibot.logic.report import RENAME, Decipherer
 from idleonwikibot.tools.against_bare_values import _LABEL, _returned, compare
-from idleonwikibot.tools.value_bundle import convert
+from idleonwikibot.tools.value_bundle import Names, convert, engine_classes
 from idleonwikibot.tools.value_eval import evaluate, leaves, signature
 from idleonwikibot.tools.value_page import Unsupported, parse
 
@@ -29,13 +29,28 @@ def agrees(one: str, two: str) -> bool:
     return compare(parse(one), parse(two), random.Random(11)) is None
 
 
-def bundle_name(source: str) -> str:
-    """What the checker calls the read in one JavaScript expression."""
-    text = f"function f(){{return {source};}}".encode()
-    body = parse_js(text).root_node.named_children[0].child_by_field_name("body")
+def bundle_name(source: str, engine: str = "") -> str:
+    """What the checker calls the read in one JavaScript expression.
+
+    ``engine`` is whatever class registration the expression's receivers need
+    -- ``u.__name__ = "FirebaseStorage";`` -- because what a minified letter
+    means is read off the bundle rather than assumed about it.
+    """
+    text = f"{engine}function f(){{return {source};}}".encode()
+    root = parse_js(text).root_node
+    body = root.named_children[-1].child_by_field_name("body")
     assert body is not None
     returned = body.named_children[0].named_children[0]
-    return signature(convert(returned, text, {}))
+    names = Names(classes=engine_classes(root, text))
+    return signature(convert(returned, text, names))
+
+
+#: The registrations the tests below need, in the shape the bundle writes them.
+ENGINE = (
+    'u.__name__ = "FirebaseStorage";'
+    'D.__name__ = "com.stencyl.utils.Utils";'
+    'c.__name__ = "com.stencyl.behavior.Script";'
+)
 
 
 def page_name(text: str) -> str:
@@ -151,6 +166,49 @@ class TestTheTwoSidesSpellAReadTheSameWay:
         )
 
 
+class TestTheEngineClassesTheBundleNames:
+    """The bundle registers each minified letter; both sides have to read it.
+
+    `logic.engine_names` reads the same `X.__name__ = "..."` lines for the
+    page. They are read again here rather than shared, so that a wrong answer
+    about what a receiver is called cannot be the *same* wrong answer on both
+    sides.
+    """
+
+    def test_a_registered_class_is_named_the_way_the_page_names_it(self) -> None:
+        assert bundle_name('u.getServerVarLoad("A_MineCost")', ENGINE) == page_name(
+            'FirebaseStorage.getServerVarLoad("A_MineCost")'
+        )
+
+    def test_the_script_helpers_receiver_comes_off(self) -> None:
+        # Its members are the game's own scripting verbs and its name is a
+        # module, so `c.randomInt(1, 6)` is `randomInt(1, 6)` on the page.
+        assert bundle_name("c.randomInt(1, 6)", ENGINE) == page_name("randomInt(1, 6)")
+
+    def test_utils_contains_is_the_pages_membership_word(self) -> None:
+        assert bundle_name(
+            'D.contains(a.engine.getGameAttribute("DungUpg")[2], t)', ENGINE
+        ) == page_name("t in save.DungUpg[2]")
+
+    def test_a_letter_the_bundle_does_not_register_keeps_its_receiver(self) -> None:
+        # The load-bearing half. `t` is a rule's own input, not a class, and
+        # dropping it made `t.indexOf("Crystal")` the same read as every other
+        # `.indexOf` in the corpus -- one value drawn for 46 different
+        # questions.
+        assert bundle_name('t.indexOf("Crystal")', ENGINE) == page_name(
+            't.indexOf("Crystal")'
+        )
+
+    def test_a_letter_registered_under_two_names_is_not_resolved(self) -> None:
+        # "This letter means two things here" is a finding, not something to
+        # pick a winner for. It has never happened; the alternative is a
+        # confident wrong name for every receiver spelled with it.
+        twice = 'u.__name__ = "FirebaseStorage";u.__name__ = "StringTools";'
+        assert bundle_name('u.getServerVarLoad("X")', twice) == page_name(
+            'u.getServerVarLoad("X")'
+        )
+
+
 class TestThePageLanguage:
     def test_a_ternary_is_a_value(self) -> None:
         assert parse("if a then 1 else 2")[0] == "if"
@@ -209,6 +267,9 @@ class TestTheInstalledCorpus:
         if real_decipherer is None:
             pytest.skip("the game is not installed")
         source = load_bundle().data
+        names = Names(
+            RENAME, engine_classes(real_decipherer.tree.root_node, source)
+        )
         rng = random.Random(20260829)
         agreed = 0
         differing = []
@@ -222,7 +283,7 @@ class TestTheInstalledCorpus:
                     continue
                 bare = _LABEL.sub(lambda one: one.group(1), rendered)
                 try:
-                    bundle = convert(expression, source, RENAME)
+                    bundle = convert(expression, source, names)
                     page = parse(bare.removeprefix("return ").strip())
                 except (Unsupported, RecursionError):
                     continue
