@@ -173,11 +173,42 @@ def _read(key: str, env: dict[str, Any]) -> Any:
 
 
 def _number(value: Any) -> float:
+    """A value as arithmetic sees it, the way the game's `asNumber` does.
+
+    The game spells most of its own table entries as strings -- `"1"`,
+    `"300000"` -- and every read of one for arithmetic goes through `asNumber`.
+    Coercing at the *read* instead looked equivalent and was not: it turned
+    `"1"` into `1.0` before a comparison, so `"1" == CustomLists.X[4]` went
+    false where the game's went true, and `Holes.BuildCost` returned 50 where
+    the game returned 6.
+    """
     if isinstance(value, bool):
         return 1.0 if value else 0.0
     if isinstance(value, (int, float)):
         return float(value)
+    if isinstance(value, str):
+        try:
+            return float(value)
+        except ValueError:
+            raise Undecidable(f"not a number: {value!r}") from None
     raise Undecidable(f"not a number: {value!r}")
+
+
+def _equal(left: Any, right: Any) -> bool:
+    """`==` as JavaScript means it, which is what the compiled game uses.
+
+    A string and a number are compared as numbers -- `"1" == 1` is true there
+    and false in Python -- and two strings are compared as strings. The game's
+    tables spell numbers as strings, so this is not an edge case: it decided
+    which branch `Holes.BuildCost` took, and the wrong one returned 50 where the
+    game returned 6.
+    """
+    if isinstance(left, str) != isinstance(right, str):
+        try:
+            return _number(left) == _number(right)
+        except Undecidable:
+            return False
+    return bool(left == right)
 
 
 def arith(operator: str, left: Any, right: Any) -> Any:
@@ -207,7 +238,7 @@ def arith(operator: str, left: Any, right: Any) -> Any:
 
 def _compare(operator: str, left: Any, right: Any) -> bool:
     if operator in ("==", "!="):
-        same = left == right
+        same = _equal(left, right)
         return same if operator == "==" else not same
     a, b = _number(left), _number(right)
     if operator == "<":

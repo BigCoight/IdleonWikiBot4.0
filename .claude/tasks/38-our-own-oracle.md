@@ -93,3 +93,38 @@ shipping a client nobody could run.
 `tools/oracle.py` for the offline half and the pairing;
 `state/findings.md` under Task 35 for the 236-against-57 measurement;
 `save/dating.py` for how a save is tied to a build.
+
+---
+
+## What landed, and where this brief was wrong
+
+**Status: done, 2026-08-29**, and not in the shape written above. The decisions
+are in `context/decisions/identification.md` under "Task 38's decisions"; the
+measurements are in `context/state/findings.md`.
+
+**The brief's whole mechanism was wrong, and it was checked rather than
+assumed.** It rests on `idleon.callFunction` reaching the game through
+`window.frames[0].__idleon_cheats__`. That global occurs **zero times in the
+shipped bundle** -- it is injected by a cheat loader into a patched client. The
+game was launched with `--remote-debugging-port` to find this out: the protocol
+answered, the page was there, and the handle was not.
+
+**The live client was the wrong target anyway.** The maintainer, mid-build:
+*"Can we not create our own dummy save loader?"* A live client needs the account
+logged in, claims its idle time on every run, cannot go in the suite, and is not
+reproducible. The CDP client and the debugger scope-walk that solved the closure
+problem were both working, and both were deleted.
+
+**What replaced it is better than what was asked for.** `N.js` runs in Node in
+under 300 ms with stub DOM; one spliced accessor makes the module scope
+reachable; a stub engine answers from a real save and the extracted sections.
+237 rule functions, offline, reproducible, in the suite.
+
+**The 180 uncovered functions this brief was written for are now reachable** --
+but reaching them and *checking our rules against them* are two jobs, and only
+the first is done. The second is Task 39.
+
+**The prize table in this brief is superseded.** 130 of 353 recorded answers are
+reproduced exactly, not 89, and the pairing problem it worries about is smaller
+than it looks: a difference in this comparison is never about one of our rules,
+because no rule of ours takes part.

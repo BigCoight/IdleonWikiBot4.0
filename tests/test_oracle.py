@@ -9,8 +9,11 @@ from __future__ import annotations
 
 import math
 
+import pytest
+
 from idleonwikibot.tools.absurdity import _arguments, judge
-from idleonwikibot.tools.oracle import _literal, _number, _parse, _split, compare
+from idleonwikibot.tools.oracle import _literal, _parse, _split, compare
+from idleonwikibot.tools.value_eval import Undecidable, _number
 
 
 def test_a_recorded_call_is_read_as_a_function_a_branch_and_its_arguments() -> None:
@@ -32,12 +35,15 @@ def test_arguments_split_at_the_top_level_only() -> None:
     assert _split('"a,b", 1') == ['"a,b"', "1"]
 
 
-def test_a_shipped_number_spelled_as_text_is_read_as_a_number() -> None:
+def test_a_shipped_number_spelled_as_text_is_a_number_to_arithmetic() -> None:
     # The game spells most of its own numbers as strings and reads them back
-    # through `asNumber`, which the bundle converter strips as a wrapper. 42
-    # recorded answers were unrunnable until this coercion existed.
+    # through `asNumber`, which the bundle converter strips as a wrapper. The
+    # coercion belongs in the arithmetic and not in the read: coercing at the
+    # read turned `"1"` into 1.0 before a comparison, and `Holes.BuildCost` took
+    # the wrong branch and returned 50 where the game returned 6.
     assert _number("300000") == 300000.0
-    assert _number("Bravery") == "Bravery"
+    with pytest.raises(Undecidable):
+        _number("Bravery")
 
 
 def test_two_answers_are_the_same_within_float_drift() -> None:

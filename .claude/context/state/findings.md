@@ -556,3 +556,129 @@ right.** `sorted(saves.glob("*.json"))[-1]` puts `latest.json` *first* and
 still a real save, with real numbers, seven months stale. Both now sort on
 `TimeAway.GlobalTime`, which is also why no code in this task reads a filename
 for anything.
+
+## Task 38 — the game's own code, run without the game, 2026-08-29
+
+**`N.js` loads outside a browser.** 24 MB, evaluated by Node in **under 300 ms**
+with permissive stubs for the DOM, no error. It registers one entry point on
+`lime.$scripts` and defers everything; calling that entry point defines every
+rule function, still with no error and no canvas, audio, or network.
+
+**237 rule functions, on seven objects.** `v` 46, `k` 42, `m` 41, `p` 40, `q` 33,
+`x` 33, `Xe` 2 -- names the compiler reassigns every build, so they are
+discovered rather than written down. **The deciphered corpus covers 57 of them.**
+
+**The debug tool the brief rested on assumes a modded client.**
+`__idleon_cheats__` occurs **zero** times in the shipped bundle. Confirmed live
+before it was measured: the game was launched with `--remote-debugging-port`,
+CDP answered, the page was reachable, and `window.frames[0].__idleon_cheats__`
+was undefined. The whole bundle assigns to `window` fourteen times, every one of
+them `requestAnimationFrame` or Howler audio.
+
+**A closure cannot be read from inside the page**, which is why the CDP route
+needed the debugger and why the offline route needs a splice. Both were built;
+the offline one won.
+
+### What the validation against a live client's answers found
+
+Four defects, each of which looked like the game disagreeing with us:
+
+- **One engine holder was set instead of all seven.** Each module has its own
+  alias for the same Stencyl class, and 308 of 353 calls threw
+  `Cannot read properties of undefined (reading 'getGameAttribute')`.
+- **Attributes the save holds in pieces were dropped.** `Cards` is four keys and
+  `EquipmentMap` two; taking only the fragment that *is* the whole attribute
+  left them invented, and the rules reading them computed from an empty map and
+  disagreed for no reason.
+- **Three recorded files each hold a `global_bonus_1`.** Keyed by the bare name,
+  one file's answer was matched to another file's call. The names are now
+  qualified by their file.
+- **34 large numbers were recorded wrapped** as
+  `{"type": "large_number", "value": "2.76e+30"}` -- the recording tool's
+  packaging, not the game's answer, and every one of them read as a difference.
+
+### Where it stands, and what it cannot do
+
+| Of 353 recorded calls | |
+| --- | ---: |
+| **Reproduce a live client's answer exactly** | **130** |
+| Threw | 105 |
+| Read a cache the game fills during its load sequence | 50 |
+| Needed a read nothing can supply | 26 |
+| Differ | 42 |
+
+**A difference here is never about one of our rules**, because no rule of ours
+takes part. It says the environment given to the harness is not the environment
+the client had -- and two causes are established: the recordings run 2026-08-24
+to 08-25 against a save taken 2026-08-25 00:32, so up to sixteen hours of play
+separates them; and the environment may still be missing something.
+
+**Warming the caches with the game's own rules is worth 8 agreements.** Running
+the batch twice and discarding the first pass lets a memoising rule fill the
+cache from the save with its own code: agreements 122 -> 130, cold-cache answers
+59 -> 50. Nothing writes a cache but the game.
+
+**What the harness cannot reach, and why.** `DNSM.CompanionBon` is written
+inside a scene `init` handler. That is the game's load sequence, needing actors
+and a scene nothing here can credibly stub, so `Companions` answers 0 -- which is
+what the game answers on a cold cache, and is a real answer to a different
+question. The bonuses that multiply by it come out **exactly three times small**,
+which is how the cause was found. The four attributes nothing can supply are
+`PixelHelperActor` (live actor state), `SkillLevels`, `ItemDefinitionsGET` and
+`Number2Letter`.
+
+**A red herring worth recording so nobody chases it twice.** The game exited
+twice during the live experiments, once with the debugger attached and once with
+nothing attached. Windows logged no Application Error either time -- only
+`RADAR_PRE_LEAK_64`, its memory-*growth* diagnostic, on a machine with 36 GB
+free. The second exit was the maintainer closing it, and the first was never
+explained. Neither was the debugging port.
+
+## Task 39 — our rules against the game's own functions, 2026-08-29
+
+The question this project had never been able to ask. Every check before it put
+two of *our* readings of the bundle against each other, so a mistake shared by
+both was invisible to all of them. This puts our deciphered rule on one side and
+the game's own compiled function on the other, over one real save.
+
+`python -m idleonwikibot.tools.rules_against_the_game`, at 1.20b:
+
+| Of 4,964 questions put to both sides | |
+| --- | ---: |
+| **Agree** | **1,527** |
+| **Differ** | **14**, across 5 rules |
+| The game's own code threw | 2,225 |
+| The game read a cache it fills at load | 536 |
+| Our answer needed an invented read | 460 |
+| The game needed a read nothing can supply | 128 |
+| Our evaluator could not run it | 67 |
+| The game has no function of that name | 7 |
+
+**337 distinct rules compared at least once.** The five that disagree --
+`FarmingStuffs.MarketCostType`, `FishingToolkit.POW` and `.SPEED`,
+`Holes.LampWishCost`, `Holes2.Cost_FountainUPG`, `PetStuff.TotalTrekkingREQ` --
+are the first candidate defects in the corpus that anything has ever been able to
+point at, and are for a person to read rather than for a tool to decide.
+
+**Two real fidelity defects were found on the way, both ours and both in the
+evaluator rather than in a rule.**
+
+- **`asNumber` belongs in the arithmetic, not in the read.** The game spells
+  most of its table entries as strings, and coercing at the point of reading
+  looked equivalent. It is not: it turned `"1"` into `1.0` *before* a
+  comparison, so `"1" == CustomLists.HolesBuildings[...][4]` went false where
+  the game's went true, and `Holes.BuildCost` returned **50 where the game
+  returned 6**.
+- **`==` is JavaScript's, not Python's.** `"1" == 1` is true in the compiled
+  game and false in Python. Fixing the first defect surfaced 67 differences that
+  were all `10` against `"10"`.
+
+Neither changed the page-against-bundle check: **865 of 1,070 rules, still zero
+disagreements**, before and after.
+
+**Two artefacts of the comparison itself, found and removed.** Warming the
+harness's caches while our evaluator answers a cache read with 0 made
+`FishingToolkit.POW` differ 10 against 0 with nothing wrong on either side, so
+both sides now run cold. And within one batch an earlier call filled a cache that
+a later one then read warm, so the same rule answered differently depending on
+what had been asked before it; the caches are reset per call.

@@ -1,0 +1,119 @@
+# Dispatch prompt - Task 37
+
+| | |
+| --- | --- |
+| **Task** | 37 - The app works and looks like a debug page |
+| **Brief** | [`.claude/tasks/37-the-app-should-not-look-industrial.md`](../tasks/37-the-app-should-not-look-industrial.md) |
+| **Model** | Sonnet |
+| **Effort** | **M** (S under an hour, M a session, L more than one session) |
+| **Status** | **Ready, queueable.** All the app's styling is 68 lines in one `<style>` block. Six concrete awkwardnesses are named; the constraints are hard. |
+
+**Why this model.** The work is hand-written CSS and template structure against
+tight, stated constraints -- no dependency, no build step, nothing fetched from a
+network, four views that must keep working. The brief names what is wrong rather
+than leaving it to taste, so the judgement left is narrow and the risk is
+specific: the obvious way to make a long command *feel* better is a progress bar
+that fills at a made-up rate, and that is a lie about the one thing the reader is
+watching. A bar only where a real denominator exists; a named step everywhere
+else. A worker that ships a smooth fake bar has made the page worse while making
+it prettier.
+
+**Why this effort.** A session. Styling, two regroupings that use data already
+computed, and emitting a count from the three commands that have one.
+
+Everything above is dispatch metadata and is not part of the prompt. Paste the
+block below verbatim.
+
+---
+
+```
+You are a worker agent on IdleonWikiBot 4.0 at
+C:\Users\AJZul\Desktop\IdleonWork\IdleonWikiBot4.0
+
+TASK: 37 - The app works and looks like a debug page
+BRIEF: .claude/tasks/37-the-app-should-not-look-industrial.md
+
+1. READ, then the source files your brief names.
+   - .claude/standards/coding_style.md
+   - .claude/standards/architecture_patterns.md
+   - .claude/context/decisions/foundations.md
+   - .claude/context/decisions/app.md
+   - .claude/context/state/overview.md
+   - .claude/context/state/findings.md
+   - .claude/context/state/structural.md
+   - .claude/tasks/done/24-save-slots-from-writes.md, which is the method this
+     extends and the ceiling this lifts. Read its foot: three things its own
+     brief had wrong, all measured rather than argued.
+   - docs/save-slots.md and docs/unknown-indexes.md, which are the two reports
+     this task changes.
+   - That list is complete. `decisions_log.md` and `current_state.md` are indexes.
+   - Measure before you believe anything. Plausible assumptions about this
+     game's data have been wrong repeatedly, and confidently.
+   - Read narrowly: `grep -n` to locate, `sed -n` for the span. Whole files only
+     when you will rewrite them; `grep "def test_"` beats reading test bodies.
+     The source is ~293,000 tokens and will not fit.
+
+2. THE SAVE IS THE ACCOUNT'S OWN DATA.
+   - Read it from a path the maintainer gives you, outside the repository.
+   - Do not commit it, do not copy it into the tree, do not paste its contents
+     into a report. It carries the account's usernames.
+   - If a report needs an example value, use one that is not a name.
+
+3. ASK BEFORE WRITING CODE.
+   - The maintainer guides architecture and expects a question round first.
+   - Ask your brief's open questions, plus anything it did not anticipate.
+   - **Show every option; do not describe it.** A question is one real input and
+     what each option would produce from it, side by side. Take the input from
+     the actual save and the actual corpus, never an invented one -- a made-up
+     example hides exactly the awkward cases the question is about.
+   - **Say which you would choose and why**, then let it be overruled.
+   - Never default past a decision that is theirs. Nothing open? Say so, carry on.
+
+4. RECORD THE ANSWERS.
+   - Decisions -> `.claude/context/decisions/identification.md`, **with the
+     reasoning**; that is what stops a question being reopened. Amend your brief.
+   - Another worker live? Report decisions, do not number them -- 46 was claimed
+     twice.
+   - What the save cannot settle -> `docs/questions-for-the-developer.md`.
+
+5. WAIT YOUR TURN, THEN BRANCH.
+   - **One working tree**, so a second worker waits rather than running beside
+     you. Clear only when both print nothing:
+         git status --porcelain
+         git branch --list 'task-*' --no-merged main
+   - Busy means **queued, not blocked**. Say what you wait for, then re-check:
+         while [ -n "$(git status --porcelain)$(git branch --list 'task-*' --no-merged main)" ]; do sleep 60; done
+   - Branch (safe to re-run):
+         git switch -c task-37-<short-slug> 2>/dev/null || git switch task-37-<short-slug>
+
+6. EXECUTE, to the standards you read in step 1.
+   - **The rule that governs this task: a value refutes on its own; it supports
+     only alongside something the code already said.** A slot whose only
+     evidence is a save value goes to the report, not to a name. Report the
+     refutations first -- they are the half that cannot be a confident wrong
+     name.
+   - **One save is one account.** A slot that is 0 in it may be content this
+     player has not reached. Say so wherever a zero is used as evidence.
+   - Nothing is promoted to `confirmed`. That is the maintainer's edit.
+   - A test that must change, changes deliberately, and you say what the new
+     expectation is.
+   - **Commit to your branch as you go**, whenever a piece is green.
+   - **Files in the tree that are not yours: leave them exactly alone.** Say in
+     your report that they were there.
+
+7. VERIFY. All three pass, and you paste the output:
+         .venv/Scripts/python.exe -m pytest -q
+         .venv/Scripts/python.exe -m ruff check .
+         .venv/Scripts/python.exe -m mypy
+   - Regenerate `docs/save-slots.md` and `docs/unknown-indexes.md` and report
+     the before and after counts, including what is still unreachable.
+
+8. UPDATE `.claude/MASTER_STATE.md` -- your task's row, any new questions.
+   - Measurements go to `.claude/context/state/findings.md`.
+
+9. FINISH: write `.claude/changes/37-<slug>.md`, then commit, merge and release.
+   - **Never push.** The architect pushes.
+
+Report what you could not name, and why, in the same detail as what you could.
+The ceiling is the deliverable as much as the atlas is.
+```

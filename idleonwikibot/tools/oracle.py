@@ -66,7 +66,13 @@ AMBIGUOUS = frozenset({"RoyalG.MarbleDrop", "Thingies.Filterslots"})
 class Recorded:
     """One call the running game was asked, and what it answered."""
 
+    #: Unique across the whole corpus, which the key alone is not: three
+    #: separate files each record a `global_bonus_1`, for three different
+    #: functions. Keyed by the bare name, a comparison matches one file's answer
+    #: to another file's call and reports a difference that is nobody's defect.
     name: str
+    #: The file it was recorded in.
+    source: str
     function: str
     #: The branch key, when the call named one. Empty for a function that takes
     #: its arguments straight.
@@ -81,7 +87,8 @@ def read_answers(root: Path) -> list[Recorded]:
     found: list[Recorded] = []
     for path in sorted(root.glob("*.json")):
         payload = json.loads(path.read_text(encoding="utf-8"))
-        for name, entry in payload.get("extractions", {}).items():
+        for key, entry in payload.get("extractions", {}).items():
+            name = f"{path.stem}:{key}"
             parsed = _parse(str(entry.get("expression", "")))
             if parsed is None:
                 continue
@@ -92,6 +99,7 @@ def read_answers(root: Path) -> list[Recorded]:
             found.append(
                 Recorded(
                     name=name,
+                    source=path.stem,
                     function=function,
                     branch=branch,
                     arguments=arguments,
@@ -298,29 +306,7 @@ class _Sections:
             if current is None:
                 return None
             rest = rest[1:] if rest.startswith("[") else rest
-        return _number(current)
-
-
-def _number(value: Any) -> Any:
-    """A shipped value as the game reads it.
-
-    The extracted sections keep the game's own spelling, and the game spells
-    most of its numbers as strings -- `"1"`, `"300000"`. Every read of one goes
-    through `asNumber`, which the bundle converter strips as a wrapper, so the
-    coercion has to happen here or a table lookup comes back as text and the
-    arithmetic around it refuses to run. 42 recorded answers were unrunnable for
-    exactly that.
-    """
-    if isinstance(value, bool):
-        return float(value)
-    if isinstance(value, (int, float)):
-        return float(value)
-    if isinstance(value, str):
-        try:
-            return float(value)
-        except ValueError:
-            return value
-    return value
+        return current
 
 
 def _step(current: Any, head: str) -> Any:
@@ -335,16 +321,54 @@ def _step(current: Any, head: str) -> Any:
     return None
 
 
+def unwrap(value: Any) -> Any:
+    """A recorded answer as a number, undoing the extractor's own packaging.
+
+    A value past what JSON handles comfortably was recorded as
+    ``{"type": "large_number", "value": "2.76e+30", "original": 2.76e+30}``.
+    That is the recording tool's wrapper and not the game's answer, and left
+    wrapped it makes every large number look like a disagreement -- 34 of them,
+    on the first run that got far enough to notice.
+    """
+    if isinstance(value, dict):
+        for key in ("original", "value"):
+            if key in value:
+                inside = value[key]
+                try:
+                    return float(inside)
+                except (TypeError, ValueError):
+                    return inside
+    return value
+
+
 def compare(expected: Any, got: Any) -> bool:
-    """Whether our answer is the game's, allowing for float drift."""
+    """Whether our answer is the game's, allowing for float drift.
+
+    Numeric strings count as numbers, because the game's own tables spell them
+    that way and its own `==` compares them as numbers. Insisting on the type
+    reported 67 differences that were `10` against `"10"`.
+    """
+    expected, got = unwrap(expected), unwrap(got)
     if isinstance(expected, bool) or isinstance(got, bool):
         return bool(expected) == bool(got)
-    if isinstance(expected, (int, float)) and isinstance(got, (int, float)):
-        left, right = float(expected), float(got)
+    left, right = _numeric(expected), _numeric(got)
+    if left is not None and right is not None:
         if math.isnan(left) and math.isnan(right):
             return True
         return abs(left - right) <= 1e-6 * max(1.0, abs(left), abs(right))
     return bool(expected == got)
+
+
+def _numeric(value: Any) -> float | None:
+    """A value as a number, or ``None`` when it is not one at all."""
+    if isinstance(value, (int, float)) and not isinstance(value, bool):
+        return float(value)
+    if isinstance(value, str):
+        try:
+            return float(value)
+        except ValueError:
+            return None
+    return None
 
 
 @dataclasses.dataclass

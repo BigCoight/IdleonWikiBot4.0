@@ -1191,3 +1191,60 @@ cannot be verified, without the maintainer starting the game under a debugging
 port.
 
 **Nothing was promoted to `confirmed`.** That stays the maintainer's edit.
+
+## Task 38's decisions, awaiting numbers
+
+Task 38, 2026-08-29. The task the maintainer asked for, and it changed shape
+twice while being built.
+
+**The live client is not the oracle. The game's own code, run offline, is.**
+The maintainer, mid-build: *"Can we not create our own dummy save loader?"* The
+CDP route had been built by then -- a WebSocket client and a debugger scope-walk
+-- and was deleted rather than kept, because it loses on every axis that matters:
+it needs the account logged in, it claims the player's idle time on every run, it
+cannot go in the suite, and two runs of it are not the same experiment.
+
+`websocket-client` was added for it and removed with it. The dependency set is
+four again.
+
+**`__idleon_cheats__` does not exist, and the brief rested on it.** Measured:
+zero occurrences in the shipped bundle. It is injected by a cheat loader into a
+patched client, so `idleon-efficiency`'s debug tool -- and the brief written
+around it -- assumed a modded game. The vanilla bundle assigns to `window`
+fourteen times, all `requestAnimationFrame` and audio.
+
+**Exactly one line is added to the game's source, and it is an accessor rather
+than a change.** `function (n) { return eval(n) }`, spliced into the module
+scope, makes every closed-over variable reachable by name. Nothing else is
+touched, so what runs is the shipped code.
+
+**Where it goes is found by the parser, and the rule is not "the nearest
+enclosing function".** From any `X._customBlock_Y = function`, it is the nearest
+enclosing function that *declares X*. Two functions enclose the assignment and
+only the inner one declares the receiver; injecting into the outer one puts the
+accessor where it can see nothing, and every lookup then returns `undefined`,
+which reads as an empty game rather than as a bad offset.
+
+**A stub engine could manufacture agreement, so the harness is validated before
+it is used.** Against the 431 answers recorded from a live client:
+**130 of 353 reproduce one exactly.** The rest are classified and not hidden --
+105 threw, 50 read a cache the game fills during its load sequence, 26 needed a
+read nothing can supply, 42 differ. A difference here is never about one of our
+rules, because no rule of ours takes part; it says the environment is not the
+one the client had.
+
+**The caches are warmed by the game and never by us.** The maintainer:
+*"Can we not create our own DNSM and populate it ourselves?"* Populating it
+would make the harness agree with whatever was put in, which checks nothing. So
+the batch is run twice and the first pass discarded: a rule that memoises fills
+the cache itself, from the save, with its own code. Measured, that is worth
+**eight more agreements and nine fewer cold-cache answers**.
+
+What it cannot reach is stated rather than worked around. `DNSM.CompanionBon` is
+written inside a scene `init` handler, which needs the game's load sequence and
+actors nothing here can credibly stub; `Companions` therefore answers 0, exactly
+as the game does on a cold cache, and the bonuses multiplying by it come out
+three times small. Those are counted, not compared.
+
+**A call that had to invent a read is not a check**, unchanged from Task 35's
+rule and applied the same way.
