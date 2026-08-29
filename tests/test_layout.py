@@ -363,3 +363,46 @@ class TestAnApostropheInTheGamesOwnProse:
         assert '"a)b"' in out
         assert "* B(2)" in out
         assert "* C(3)" in out
+
+
+class TestATernaryValueBreaksAtItsOwnJoins:
+    """The maintainer: *"We need to split long lines into readable chunks."*
+
+    A ternary written as a value has three parts and the condition is the one
+    that grows. `RunCodeOfType.AllowUI` asks fourteen questions before its
+    `then`, and with only `else` to break at they all stayed on one line of
+    **728 characters**.
+
+    A block header is a different case and is left to `_header`, which is
+    careful never to put the `:` away from its `if`. A condition inside a value
+    has no `:` to strand.
+    """
+
+    def test_the_three_parts_get_their_own_lines(self) -> None:
+        out = wrap(
+            "return if save.A == 1 then save.B[0] else save.C[0]",
+            deep=True,
+            width=20,
+        )
+        lines = [line.strip() for line in out.split(chr(10))]
+        assert any(line.startswith("then ") for line in lines)
+        assert any(line.startswith("else ") for line in lines)
+
+    def test_a_long_condition_breaks_at_its_questions(self) -> None:
+        out = wrap(
+            "return if save.A == 1 or save.B == 2 or save.C == 3 then 1 else 0",
+            deep=True,
+            width=30,
+        )
+        assert out.count(" or ") == 2
+        # Each question on its own line: no line carries two of them.
+        assert all(line.count(" or ") <= 1 for line in out.split(chr(10)))
+        assert len(out.split(chr(10))) >= 3
+
+    def test_a_block_header_still_keeps_its_colon(self) -> None:
+        # The rule `_header` exists for: 60 rules once had the `:` three lines
+        # below the `if`.
+        out = wrap(
+            "if save.A == 1 and save.B == 2 and save.C == 3:", deep=True, width=20
+        )
+        assert out.rstrip().endswith(":")
