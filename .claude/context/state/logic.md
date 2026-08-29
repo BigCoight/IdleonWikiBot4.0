@@ -1,962 +1,359 @@
 # The logic output, measured
 
-Measured, not estimated. Re-measure before trusting it.
+**Measured, not estimated. Re-measure before trusting it.**
 
-## Logic output after Task 06, measured 2026-08-25
+Nine successive per-task snapshots were deleted from this file — residue tables
+at five dates, three "the export is untouched" sections, and four one-term-bar
+tables. Only the latest of each stands. Where a number moved, the **reason** it
+moved is kept.
 
-Task 06 landed. The loop idioms, container aliases, chained assignments and yoda
-comparisons are gone, and `_residue.json` now records what survived: **264 of 997
-rules** across six categories.
+**Current: 1,070 rules on 1.20b.**
 
-| Residue category | Rules |
+---
+
+## What checks the corpus, and how strongly
+
+| Check | Result |
+| --- | --- |
+| page against bundle (`against_bare_values`) | **973 of 1,070 run, 0 disagreements** |
+| our rules against the game's own functions (`rules_against_the_game`) | **1,530 agree, 14 differ across 5 rules**, 337 rules compared |
+| nothing dropped (`against_bare`) | **0 missing** of each kind, all 1,070 rules |
+| recorded live answers (`oracle`) | 87 agree, 2 disagree — both resting on save state 16 hours older |
+| absurdity sweep | 1,661 judged, 2 flagged |
+
+**`against_bare` is the one that proves nothing is lost.** It takes every
+`_customBlock_` call, every `getGameAttribute` read and every string literal off
+the parse tree of *each branch* and looks for it in *that branch's* rendered
+text, **so nothing is excused by another rule happening to mention it.**
+
+**`rules_against_the_game` is the only check where a mistake shared by both sides
+is visible**, because every other check puts two of *our* readings against each
+other.
+
+---
+
+## The ceiling: 97 rules the value check cannot run
+
+| Why | Rules |
 | --- | ---: |
-| `engine-cast` — `__cast(...)` | 134 |
-| `engine-behavior` — `.getBehavior(`, `PixelHelperActor` | 132 |
-| `uncounted-loop` | 128 |
-| `post-increment` | 122 |
-| `has-own-property` | 65 |
-| `index-search` — `.indexOf(` | 29 |
+| **a read is spelled differently on each side** | **32** |
+| the bundle builds an object and pushes onto it | 20 |
+| an assignment or a comma effect inside a condition | 21 |
+| the page builds an object — `new StringMap()` | 12 |
+| the rule never returns — it only has effects | 5 |
+| the runner spends its statement budget | 4 |
+| a string where a number was wanted, and a real division by zero | 3 |
 
-Expression noise the residue detector does not track:
+**The 32 are the interesting ones**, because a read spelled differently is where
+a real disagreement would be hiding. They are four different problems:
 
-| Pattern | Rules | Sites |
-| --- | ---: | ---: |
-| Inline `if X then Y else Z` | 350 | 789 |
-| `pow(x, n)` | 189 | 422 |
-| `("" + x)` | 85 | 335 |
-| `.length` | 125 | 284 |
-| Brackets wrapping the whole RHS | 116 | 264 |
-| `x = (x + 1)` → `x += 1` | 95 | 195 |
-| Arithmetic identities `* 1`, `+ 0` | 50 | ~74 |
-| `Object.keys(x)` | 9 | 31 |
-| `else:` + lone `if` → `elif` | 19 | 22 |
+- **The two sides genuinely read different slots** — 17 rules including
+  `Holes.CosmoPtsLeft`, `Breeding.TotalBreedChance`, `WeeklyBoss.TaskQTY`,
+  `Sailing.ArtifactChance`. **Each deserves reading by hand**; some are the page
+  inlining a local the bundle keeps, and some may be the page saying something the
+  game does not.
+- **One side names a local the other keeps** — 8 rules.
+- **A guard on a container parked in a local**, which only the runner's alias
+  table can resolve — 7 rules.
+- **The dumb class scan misfiring, exactly as its docstring forecasts** — one
+  rule, where its own input `t` resolves to the class `Easing`. Reported loudly.
 
-The identity count is approximate — the probe also matches `* 1.5`. The rest are
-exact. Tasks 11 and 12 are scoped from this table.
+**The object-constructing rules are two halves of one problem, and both are out
+of scope.** Both need the interpreter to have **real mutable containers with
+reference semantics**, which it deliberately does not: a value is a number drawn
+once per key. **Converting the bundle half alone would be easy and useless** — the
+rule would run and disagree about a list neither side can hold.
 
-**Input names are entirely unnamed.** 902 of 997 rules declare inputs, 1,802
-names in total, and **every one is one or two characters**: `t` in 902 rules, `i`
-in 826, `s` in 71, `n` twice, `r` once. Task 12.
+**The 5 that never return are a third outcome, not a failure.** They set
+attributes, spawn actors and switch scenes; there is no value to compare.
+Checking them means comparing the **effects** — and the runner already records
+exactly that in `Store`, so it is a real task and a small one, but a different
+check.
 
-## Logic simplification, done -- measured 2026-08-25
+**The 21 conditions with effects inside are a rendering job, and a harder one
+than the `while` was**: the effects run as part of the test, so hoisting them
+above the loop **would change when they happen.**
 
-Task 06 landed. The survey above is the before; this is the after, over the same
-`exported/1.19/logic/_rules.json` re-generated through the new pipeline.
+**The 3 that fail on a real value are the runner refusing to invent an answer**,
+which is the behaviour wanted — including a division by a zero the save really
+holds.
 
-- **Notation** (rewriter, on the AST): the literal moves to the right of a
-  comparison (`9 > i` → `i < 9`, both `<=`/`>=` directions pinned by tests),
-  `&&`/`||` become `and`/`or`, `-1 != x.indexOf(y)` becomes `y in x`. This alone
-  changed 492 rules, including single-line ones nobody thought were broken.
-- **Statement structure** (rewriter): a `&&` or `?:` in statement position becomes
-  `if` / `if…elif…else`; a comma-operator sequence used as a condition or a
-  `return` has its side effects hoisted out ahead. No `&&`/`||` survives anywhere.
-- **Peephole** (`logic/simplify.py`, on the rendered text): de-alias
-  (`e = save.DNSM` … `e.Field = s` → `save.DNSM.Field = s`), loop idiom
-  (`for (i = 0; i < 9): / s = i++` → `for s in range(9):`), chained-assignment
-  split, adjacent-intermediate collapse, and a drop of the `X = X` no-ops the old
-  inliner leaves.
+---
 
-Residue, by pattern, over 997 rules (`logic/residue.py`):
+## Residue
 
-| | Rules |
+| Category | Rules |
 | --- | ---: |
-| Clean of all recognised engine garbage | **733** |
-| Still carrying residue | **264** |
+| `engine-cast` (`__cast`) | 136 |
+| `engine-behavior` | 134 |
+| `uncounted-loop` | 77 |
+| `post-increment` | 66 |
+| `index-search` | 27 |
+| `engine-namespace` | 4 |
+| `has-own-property`, `engine-constructor` | **0** |
+| **any residue** | **215 of 1,070** |
 
-| Residue pattern | Rules |
-| --- | ---: |
-| engine-cast (`__cast`) | 134 |
-| engine-behavior (`getBehavior`, `_GenINFO`, `PixelHelperActor`) | 132 |
-| uncounted-loop (a `for (…)` the range idiom did not reach) | ~131 |
-| post-increment (`i++` in an unconverted loop) | ~125 |
-| has-own-property | 65 |
-| index-search (`.indexOf(` not turned into `in`) | 29 |
-
-The acceptance rule `AtomCollider.AtomBonuses` now reads as pseudocode -- loop
-idiom, alias and chained assignment all gone. Pinned in `tests/test_residue.py`.
-
-**The diff normalisation (decision 40) reaches notation but not structure.** Of
-the 514 rules the reformat rewrote, the canonicaliser (`diff/canonical.py` since
-Task 03's move) converges 254 -- every single-line rule -- so a build captured
-before the reformat and one after compare equal on those. The other 260 are
-multi-statement and their reformat is structural, which cannot be reproduced
-from an archived text without the old bundle. Those show as changed only across
-the one-time pre/post boundary; every future capture is new-format and compares
-cleanly (new-vs-new identical → 0 changed, verified). `exported/1.19/logic/`
-was regenerated in the new form, but the *archive's* copy of 1.19 (what the
-changelog reads) is still old-format from Task 01 -- re-capturing it is a
-`store` follow-up noted in decision 52.
-
-**That boundary is now visible in a live command, not only in the archive.**
-Measured 2026-08-25 while verifying Task 03: `logic-diff 1.18 1.19` (which reads
-`exported/<v>/logic/`, not the archive) reports **278 changed rules**, because
-1.19's `exported/` tree was regenerated by Task 06 and 1.18's was not. 1.18's
-bundle is not one of the 93 fully-gone historical ones -- `idleon1.18.txt`
-survives in the 3.0 fork's `codefiles/` -- so re-capturing it, not only 1.19,
-is possible if wanted.
-
-
-## Task 11, measured 2026-08-26
-
-Re-measured on the **installed 1.20a build, 1,070 rules**, not 1.19's 997. Where
-the brief's figure is 1.19's it is given beside the new one.
-
-### Phase 0 -- the split, byte-identical
-
-`logic/rewrite.py` was 729 lines and one class with 54 methods. It is now five
-modules, and `simplify.py` gave its statement tree to `logic/blocks.py`:
-
-| | Lines |
-| --- | ---: |
-| `rewrite.py` -- `Rewritten`, `_Uses`, `Rewriter` | 164 |
-| `rewrite_base.py` -- shared state, dispatch, tables | 184 |
-| `rewrite_expressions.py` | 219 |
-| `rewrite_statements.py` | 210 |
-| `rewrite_idioms.py` -- the JavaScript idiom recognisers | 67 |
-| `blocks.py` -- the peephole's statement tree | 191 |
-| `guards.py` -- `hasOwnProperty` read as membership or cache probe | 114 |
-| `shorthand.py` -- `+=`, redundant brackets, `elif` | 187 |
-| `simplify.py` | 337 |
-
-Every rule of the installed bundle deciphered before and after -- formula,
-calls, state and params -- came out **byte-identical**, three times: for the
-rewriter split, for the peephole split, and for `guards.py`, which came out of
-`simplify.py` after phase 1 had pushed it back over 400 lines. Nothing in
-`logic/` exceeds 400 now; the largest is `simplify.py` at 337, from 729 and 478.
-
-### Phase 1 -- what the transforms moved
-
-380 of 1,070 rules changed. 690 came through byte-identical.
-
-**The brief's "no game changes" check, done on one bundle rather than two.**
-Comparing 1.20 against 1.20a would mix the reformat with a real patch, so the
-installed bundle was deciphered with the old code and the new and the two run
-through `diff_rules`: 0 added, 0 removed, 0 functions moved, 380 changed, 690
-unchanged -- and **0 term edits that turn one number into another**. A reformat
-is exactly what it should look like. (The 380 are the decision 52 boundary again:
-notation the canonicaliser can reproduce converges, structural reformatting
-cannot, so captures either side of this report them once.)
-
-| Pattern | Before | After |
-| --- | ---: | ---: |
-| `hasOwnProperty` | 99 sites, 71 rules | **0** |
-| `.length` | 284 sites | **0** |
-| `("" + x)` and bare `"" + x` | 470 sites | **0** |
-| `Object.keys(` | 31 sites | **0** |
-| `save.DNSM` / `save.DummyNumbersStatManager` | 2,549 sites | **0** (now `cache.`) |
-| `.indexOf(` | 46 sites, 29 rules | 38 sites, 27 rules |
-
-Produced: 240 augmented assignments (`+=` 145, `*=` 84, `/=` 8, `-=` 3), 310
-bracket removals and augmentations between them, 34 `elif` collapses, 78 cache
-probes (54 `is not set`, 24 `is set`), 4 `startswith`.
-
-**The arithmetic identities are ten sites, not 74.** The survey's ~74 was a text
-probe that also matched `* 1.5` and the `1` ending `AFKgetDN1`. Exact, on the
-literal node: `* 1` 4 sites, `/ 1` 4, `1 *` 3 (one overlapping), and **`+ 0`,
-`- 0` and `0 +` are all zero** -- that half of decision 64 was already a no-op.
-
-**The augmented-assignment traps are real but not in this corpus.** Zero
-instances of `X = (expr - X)` and zero of a non-commuting multi-operator `-`/`/`
-that a naive rule would take. The *prefix* trap is live: 13 lines like
-`r = r[("" + x)] + 1` and
-`cache.DNSM.ResearchExpIndi = cache.DNSM.ResearchExpIndi2 * 4`, each of which a
-prefix match would rewrite into a different rule. All three are pinned by tests
-in `tests/test_shorthand.py`.
-
-Every one of the 310 shorthand sites was verified by **reconstruction**: the
-corpus was run again with the shorthand pass switched off, and each short form
-rebuilt into its long form by string concatenation and compared. All 310 match.
-
-### Residue, before and after, over 1,070 rules
-
-| Category | Before | After |
-| --- | ---: | ---: |
-| engine-behavior | 134 | 134 |
-| engine-cast | 136 | 136 |
-| uncounted-loop | 137 | 137 |
-| post-increment | 127 | 127 |
-| has-own-property | 71 | **0** |
-| index-search | 29 | 27 |
-| **any residue** | 276 | **257** |
-| **clean** | 794 | **813** |
-
-`logic --markdown` now prints every category, zeros included, so a closed one is
+**`logic --markdown` prints every category, zeros included**, so a closed one is
 visibly closed rather than merely absent.
 
-**The 27 `index-search` rules that remain, per rule:** 33 sites across 23 rules
-use the position as a value (a subscript, a call argument, arithmetic on it); 4
-sites across 4 rules compare it against something that is not a sentinel
-(`Divinity.DivPerHr`, `Labb.BonusLineWidth`, `Ninja.Stealth`, `Ninja.coin`); 1
-site is `Breeding.crystalmob_DropMulti`'s `t.indexOf("Crystal") == 0`, where the
-receiver's type cannot be established and `== 0` would mean two different things.
+**Two new categories cost 49 rules before they gained any.** Counting them took
+"rules with any residue" from 257 to 306 before a line of fix was written —
+**five categories had been reporting a corpus cleaner than it was.**
 
-### Phase 2 -- the diff adds up
+**`index-search`'s remaining 27 are a real question, not unfinished work.** 33
+sites use the position as a *value*; 4 compare against something that is not a
+sentinel; 1 is `t.indexOf("Crystal") == 0` where the receiver's type cannot be
+established and `== 0` would mean two different things.
 
-`logic-diff 1.19 1.20` now reads `RoyalG  (63 rules)` under NEW functions and
-`NEW rules (10)  -- in functions that already existed`. 63 + 10 = 73, which is
-what the patch moved. `REMOVED functions` carries the same shape; it was checked
-rather than assumed.
+**`engine-cast` is left deliberately** (decision 61) — `__cast` collapses only if
+the cast never changes the value, **and that is a thing to prove.**
 
-### Phase 3 -- the inputs, measured on 1.20a
+---
 
-**1,947 inputs across 975 rules**, every one of them a single character (1.19's
-figures were 1,802 across 902). Evidence:
+## The rendering, and what each pass was worth
 
-| | Inputs |
+**`logic/rewrite.py` was 729 lines and one class with 54 methods.** Now five
+modules plus `blocks.py`, `guards.py`, `shorthand.py`. **Nothing in `logic/`
+exceeds 400 lines.** Every split was verified **byte-identical** across the whole
+corpus — formula, calls, state and params — three times.
+
+**Every shorthand site was verified by reconstruction**: the corpus was run again
+with the pass off and each short form rebuilt into its long form by string
+concatenation. All 310 match.
+
+### Measurements that corrected a brief
+
+- **The arithmetic identities are ten sites, not ~74.** The survey's number was a
+  text probe that also matched `* 1.5` and the `1` ending `AFKgetDN1`. **`+ 0`,
+  `- 0` and `0 +` are all zero** — that half of decision 64 was already a no-op.
+- **The augmented-assignment traps are real but not in this corpus.** Zero
+  instances of `X = (expr - X)`. **The prefix trap is live**: 13 lines like
+  `cache.DNSM.ResearchExpIndi = cache.DNSM.ResearchExpIndi2 * 4`, which a prefix
+  match would rewrite into a different rule. Pinned by tests.
+- **280 `for` statements, 179 with a comma initialiser, and none with an
+  increment clause at all** — the compiler folds the step into the body. So
+  hoisting the initialiser is the whole structural change and is unconditionally
+  meaning-preserving. **No `while` has a comma condition either**, so decision 47's
+  hoist is not currently wrong, though it would be if one appeared.
+- **1,075 classes register themselves through `X.__name__`, and no minified letter
+  is bound to two.** That is proof rather than the assumption the brief asked to
+  be checked. **94 rules stop listing engine machinery in their Uses line** —
+  `randomFloat` in 20, `contains` in 15 — as though it were a piece of Idleon.
+
+### What the value-check conventions were each worth
+
+Measured one at a time, each on top of the last, so they add. **865 → 973.**
+
+| Convention | Rules |
 | --- | ---: |
-| index exactly one named container | 130 |
-| only literals or call sites behind them | 683 |
-| nothing at all | **1,134** |
-
-The 1,134 keep their minified names, and that is the reported result rather than
-a backlog: an input nothing in the game explains cannot be named by looking
-harder at the game. Twenty proposals are in `docs/logic-inputs.md`, all of them
-rank 1. `overrides/logic_inputs.toml` holds none.
-
-Requiring a `save.`/`cache.`/`CustomLists.`/`CustomMaps.` prefix on the indexed
-container costs 11 of 141 candidates -- and all 11 were an input "indexing" a
-minified temporary, which is decision 22's failure exactly.
-
-### The export is untouched
-
-68 repositories, 27,913 rows, 27,647 keyed, 19 problems on 1.20a -- the same
-shape as before, since nothing in `models/` or `repos/` was touched. The saved
-rule record still has keys `formula`, `calls`, `state`, `params`, and
-`_residue.json` still `{name: [pattern]}`, so the exported *shape* is unchanged.
-
-## Task 19, measured 2026-08-26
-
-### The term diff, before and after masking compiler temporaries
-
-Measured on `logic-diff 1.19 1.20`, the one pair either side of a real patch
-rather than of a reformat.
-
-| | Term edits |
-| --- | ---: |
-| Before | 75 |
-| After | **67** |
-
-The eight that went are exactly the temporary renames: `pb -> qb` five times
-(the minified type argument of `__cast`), `o -> _`, `u -> o`, `_ -> r`. Three
-badly-restructured rules realign differently under masking and come out no worse.
-
-The other two pairs are both reformat boundaries (decision 52) and are not
-comparators: `1.18 -> 1.19` is 278 rules / 3,124 edits and `1.20 -> 1.20a` is
-382 / 1,507, dominated by Task 06's and Task 11's own rewrites.
-
-### How much of a patch reads as prose
-
-`logic-diff 1.19 1.20`, 37 changed rules, 67 term edits:
-
-| | Edits |
-| --- | ---: |
-| Read as a sentence | **32** |
-| Kept raw | **35** |
-
-The 35 are broken slices out of restructured rules (`Spelunk.ShopUpgBonus`,
-`TowerStats.damage`, `Summoning.AllMasterclassCostRedux`) and statement-shaped
-fragments -- `if t >= 52 : ...`, `return`, `then floor`. None of them is a term.
-
-Recognised shapes, all proved on the parse tree: `+ X`, `* X`, `- X`, `/ X`,
-`+ N * X`, `+ min(N, X)`, `+ max(N, X)`, `* max(1, X)`, `* (1 + X / 100)`,
-`* (1 + N * X)`, `* (1 + X)`, `* (1 / (1 + X / 100))`, `* (1 / (1 + X))`, a
-chain of any of the multiplicative ones, and a retuned constant.
-
-The acceptance rule reads:
-
-```
-    ArbitraryCode.CrystalSpawn
-        Added    Companions 171 (Armadillo) and CardBonus 14 (+{% Crystal Mob
-                 Spawn Chance), additive
-                   + (Companions(171 = Armadillo) + CardBonus(14 = +{% Crystal Mob Spawn Chance))
-        Removed  CardBonus 14 (+{% Crystal Mob Spawn Chance), as a percentage bonus
-                   * (1 + CardBonus(14 = +{% Crystal Mob Spawn Chance) / 100)
-```
-
-Note it names **both** references in the added fragment. The brief's worked
-example named only the companion, which would have dropped the card bonus the
-same fragment carries.
-
-## Task 22, measured 2026-08-27
-
-### A rule shown whole, wrapped one read of the game per line
-
-The corpus, on 1.20a's 1,070 rules and 4,404 lines: median line 53 characters,
-90th percentile 197, longest 4,025. **1,989 top-level factors across 549 lines**,
-median factor 48 characters and mean 80.
-
-Decision 163's rule -- a line carries one read of the game's data or the
-player's save -- splits **395 of the 4,404 lines**. Joining a wrapped line's
-pieces back with one space rebuilds it word for word, asserted over every rule
-rather than over an example, and `_rules.json` is byte-identical before and
-after.
-
-The ten rules `1.19 -> 1.20` shows whole, longest line and marked lines:
-
-| Rule | before | after |
-| --- | --- | --- |
-| `ArbitraryCode.KillPerKill` | 1,828 chars, 2 marked | **437 chars, 2 marked** |
-| `Spelunk.POW_multi` | 1,417, 2 | **123, 3** |
-| `Summoning.RooCatchFishQTY` | 633, 2 | **194, 1** |
-| `Spelunk.SpelunkingEfficiency` | 468, 2 | **197, 3** |
-| `DamageDealed.Max` | 3,539, 17 | 842, 17 |
-| `Spelunk.ShopUpgBonus` | 135, 53 | 135, **62** |
-| `ResearchStuff.ResearchEXPmulti` | 1,433, 2 | unchanged |
-| `Spelunk.AmberGain` | 1,629, 10 | 1,507, 11 |
-
-The three that barely move are nested additive chains inside one bracket, which
-never return to depth zero. Recursing into the bracket to reach them was
-measured and **made `KillPerKill` worse** -- 2 marked lines became 5 -- so it was
-dropped rather than carried.
-
-**Only 1 of those 10 is the repeated-ternary shape** that made `KillPerKill` fall
-back at all, so the slicer was not taught about repeated subexpressions
-(decision 164).
-
-### The changelog carries its changes now
-
-Measured on the two pairs the archive can compare:
-
-| | 1.19 -> 1.20 | 1.20 -> 1.20a |
-| --- | ---: | ---: |
-| rows that said `**new**` and nothing else | **387** | -- |
-| changed fields whose two columns printed the same prefix | 1 | **312** |
-
-The 387 are 319 assets plus a new card the repository could already name. The
-312 are `SpecificItemRepo.cardData`, a nested object flattened to one string and
-cut at 70 characters; they now read
-`cardData -> Display name | Green Mushroom | Green Mushroom Card`. The one on
-the other pair is `RandoListRepo.dcredits_to_rank`, 76 elements to 87, which
-now names the four that appeared and counts the other seven.
-
-**30 repositories are keyed by a bare number and 8 ship a name**;
-`SteamAchievementRepo` already worked because it calls the field `displayName`,
-and seven models gained `Meta.title = "name"`. Reading any field called `name`
-instead would have titled 14,995 more rows, **13,059 of them `AssetRepo` rows
-headed by a file stem**, disagreeing with their own `display_name` on 5,252.
-
-### The export is untouched
-
-`export --version 1.20a`: 150 repositories, 42,071 rows, 41,260 keyed, 32
-problems -- and `repo/` and `ts/` are **byte-identical** to the same capture
-exported with the pre-task code. Nothing this task did changes the shape of the
-exported data, so the release is `format: false`.
-
-## `--with-proposals`, Task 25, 2026-08-27
-
-`logic --with-proposals` shows a save-slot name from `overrides/save_indexes.toml`
-whether it is `confirmed` or only `proposed`, marking the latter `?` instead of
-`=` -- `save.OptionsListAccount[71 ?Dungeon XP]` against the confirmed shape's
-`[71 = Dungeon XP]`. Verified against the installed 1.20a build: default
-`logic --markdown` output (60 pages, `_rules.json`, `_residue.json`) is
-byte-identical before and after this change, since none of the 136 recorded
-slots are `confirmed` yet -- `annotate_save_indexes` was already a no-op for
-every one of them and stays one unless the flag is passed.
-
-Combinable with `--markdown`, on the maintainer's word after the first cut
-refused it -- run against the installed 1.20a build directly:
-`generated/exported/1.20a/logic/` now carries 526 `?`-marked proposals, 0
-confirmed, and the run prints a `WARNING` naming the destination, since
-`archive capture` reads that same directory verbatim into a capture that can
-never be regenerated. Regenerate without the flag before capturing.
-
-**`save.TowerInfo[9 + s]` (`AtomCollider.md`) cannot carry a proposal, ever, by
-construction.** `extract/writes.py`'s `find_slot_writes`/`find_slot_reads`
-only recognise a subscript that is a tree-sitter `number` node -- a variable
-index such as `9 + s` is invisible to both, so no write or read under this
-loop is counted at all, and `annotate_save_indexes`'s regex
-(`\bsave\.(\w+)\[(\d+)\]`) only matches a literal digit string besides. `docs/
-save-slots.md`'s single `TowerInfo` slot is an unrelated literal elsewhere in
-the bundle. Naming what this loop walks over needs tracking `s`'s range, which
-is a different piece of analysis than either tool does.
-
-## Task 27, measured 2026-08-27 on the installed 1.20a build, 1,070 rules
-
-Five parts, landed in the order C, B, D, E, A -- the brief's order with E moved
-ahead of A, because A's span pass only reaches loops the range idiom converted
-and E converts 179 more headers.
-
-### The corpus, before and after
-
-| | before | after |
-| --- | ---: | ---: |
-| rules with any residue | 257 | **215** |
-| `uncounted-loop` | 137 | **77** |
-| `post-increment` | 127 | **66** |
-| `engine-namespace` (new) | 95 | **4** |
-| `engine-constructor` (new) | 14 | **0** |
-| `engine-cast` | 136 | 136 |
-| `engine-behavior` | 134 | 134 |
-| `index-search` | 27 | 27 |
-| `has-own-property` | 0 | 0 |
-| `for (` headers not closing on their own line | 183 | **11** |
-| rules changed | -- | **215 of 1,070** |
-
-**The two new categories cost 49 rules before they gained any.** Counting them
-took "rules with any residue" from 257 to 306 before a line of the fix was
-written, which is the brief's point exactly: five categories had been reporting
-a corpus cleaner than it was.
-
-`logic-diff` over the same bundle deciphered with the old code and the new:
-0 added, 0 removed, 0 functions moved, 855 unchanged, 889 term edits -- and the
-only two with a number on either side are `0 -> r` and `0 -> e`, which are the
-false loop conditions below being repaired.
-
-### Part A -- what an indexed save read actually walks
-
-**The brief's premise did not survive re-derivation.** It scoped 378 of 539
-computed indices as loop variables wanting a span. Measured over the rendered
-statement tree with scope, of **698** `save.` subscripts whose index has that
-shape:
-
-| where the variable comes from | sites |
-| --- | ---: |
-| **the rule's own input** (`t` 447, `i` 51, `s` 6) | **504 (72%)** |
-| assigned earlier in the rule | 109 |
-| **a loop variable with a derivable bound** | **62 (9%)** |
-| free variable, no source in the rule | 18 |
-| counter of a loop the range idiom never converted | 5 |
-
-The brief's regular expression also could not see the second bracket of a
-two-dimensional read, so `save.Holes[11][28]` counted once. The corpus holds
-**3,744** subscripts on a `save.` path, 2,538 of them a bare literal.
-
-**25 spans written across 10 rules**, of 65 provable. Written:
-`CogOrder[228..251]` (5 sites), `FarmUpg[20..99]` (4), `Divinity[12..23]` (3),
-`Ninja[60..99]` (3), `TowerInfo[9..17]` (2), `Ninja[12..99]` (2),
-`Dream[2..15]`, `Number2Letter[0..9]`, and two cross-container spans --
-`Ninja[0..len(save.GetPlayersUsernames) - 1]` (one slot per player) and
-`Arcane[0..len(CustomLists.ArcaneUpg) - 1]`. Every one checked by hand against
-the bundle's source.
-
-Refused and counted, printed by `logic --markdown`: **322** not a loop variable,
-**55** arithmetic a span cannot describe, **40** the whole container, **10** a
-loop that reassigns its own variable.
-
-### Part B -- a slot is a path
-
-**1,051 two-dimensional reads across 486 distinct paths and 45 containers** --
-1,009 two deep, 35 three, 7 four. Walking the chain in `find_slot_writes` and
-`find_slot_reads` finds **8,867 writes across 1,420 distinct slots**, from 8,077
-across 949; **471 of the new ones are deep**, and there are 2,687 deep reads
-across 711 distinct slots. `docs/save-slots.md` regenerated: **813 proposals**,
-from 595.
-
-`Holes[11]` alone has 40+ deep slots written, which is the row with no honest
-name at depth 1 turning out to be nameable one level down. Nine of its slots are
-now recorded, and one of them -- `[11][37]`, jar types owned -- is reached
-independently by a write in `_event_caverns617`.
-
-Two of the brief's stated reasons were wrong and both conclusions survive:
-`GemItemsPurchased` is written at **39 indices, not 0-7**, though not at 125;
-`Breeding` does have deep writes -- `(0,0) (0,1) (1,0) (1,1) (1,2) (1,3) (3,8)`
--- but not at `(2,4)`, so `save.Breeding[2][4]` becomes expressible without
-becoming known.
-
-### Part C -- the input names
-
-**20 input names shown under `--with-proposals`, 0 confirmed, 0 refused for
-shadowing.** Default output over all 1,070 rules is byte-identical. The
-save-slot proposal count falls from 263 marked sites to **205**, because
-`Holes[11]`'s wrong row name stopped being printed.
-
-### Part D -- the engine's own names
-
-**1,075 classes register themselves through `X.__name__`, and no minified letter
-is bound to two.** That is the proof the brief asked for before treating `c` as
-one namespace.
-
-| letter | is | sites |
-| --- | --- | ---: |
-| `n` | `js.Boot` | 415, left alone (decision 61) |
-| `c` | `com.stencyl.behavior.Script` | 211 |
-| `u` | `FirebaseStorage` | 36 of 47; 11 are locals |
-| `D` | `com.stencyl.utils.Utils` | **35, uncounted by the brief** |
-| `l` | `haxe.ds.StringMap` | 24 |
-| `y` | `StringTools` | 4 |
-| `V`, `ph`, `Jb`, `Q`, `ja`, `M`, `cb`, `ca`, `me` | B2Vec2, B2EdgeShape, IntMap, ItemDefinitions4/5/6, GameModel, HxOverrides, ShapeReader | 3, 3, 3 |
-
-The brief's "dangerous twelve", each accounted for: `y.replace` x4 and
-`a.toPhysicalUnits` x2 are module bindings and are named; `t.getAnimation` x2,
-`t.getX`, `t.getCurrentFrame`, `t.indexOf` and `s.push` are **methods on values
-the rule computed** and are left alone. Those, plus `_.push`, are the seven
-sites across 4 rules that `engine-namespace` still counts.
-
-**94 rules stop listing engine machinery in their Uses line** -- `randomFloat`
-in 20, `contains` in 15, `getServerVarLoad` in 14, `getCurrentSceneName` in 14 --
-as though it were a piece of Idleon.
-
-### Part E -- the loop headers, and two false renderings
-
-**280 `for` statements, 179 with a comma initialiser across 118 rules, and none
-with an increment clause at all** -- the compiler folds the step into the body.
-So hoisting the initialiser is the whole structural change, and it is
-unconditionally meaning-preserving. **No `while` has a comma condition either**,
-so the hoist decision 47 put in `_n_while_statement` is not currently wrong,
-though it would be if one appeared.
-
-The eleven headers left are a different shape: an assignment welded into the
-**condition** (`e < 10 and (t = e++, cond)`), which runs every pass.
-
-Two renderings were **saying something false** and the correct parse exposed
-both:
-
-- The three-line header hid the counter's own initialiser from the range idiom,
-  and the adjacent collapse folded it into the header tail. `ShinyBonusS`
-  printed **`0 < t`** -- a loop condition that never changes.
-- The collapse checked only the *next* statement for a use, so it dropped the
-  line that set a name while something later still read it: **71 rules**,
-  including `Divinity.Bonus_MAJOR` (`r = str(...)` gone while the body read
-  `r`) and `Spelunk.ShopUpgBonus` (`_ = []` folded away while the next line
-  stored `_` into a cache field). It now refuses on a later *read* and allows a
-  later *overwrite*, which is what keeps `range(len(CustomLists.SpelunkUpg))`
-  rather than `range(o)`.
-
-The maintainer's specimen now reads:
-
-```
-if ("Tutorial" not in getCurrentSceneName()):
-    if cache.DNSM.ShinyBonusS is not set:
-        cache.DNSM.ShinyBonusS = new StringMap()
-        for t in range(4):
-            cache.DNSM.PetszzBrDNq = t
-            for o in range(len(CustomLists.PetStats[floor(cache.DNSM.PetszzBrDNq)])):
-```
-
-### The per-run counts were doubled, and the comment said they were not
-
-`logic --markdown` deciphered the whole corpus **twice** -- once for the pages,
-then again inside `records_of` for `_rules.json` -- while the comment above that
-call read *"Deciphered once, then written three ways"*. Every per-run count a
-decipherer carries came out at exactly double: the span counts this task added,
-and Task 25's save-slot count, which is why `state/logic.md` recorded 526 marked
-proposals in `exported/1.20a/logic/` where the file holds 263.
-
-Fixed by building the records from the rules the page loop already deciphered.
-The 60 pages, `_rules.json` and `_residue.json` are **byte-identical** before and
-after, and the reported counts halve to the true ones: 25 spans written, 320 not
-a loop variable, 40 the whole container, 55 arithmetic, 10 reassigned.
-
-### The export is untouched
-
-`export --version 1.20a` with the new code: **150 repositories, 42,071 rows,
-41,260 keyed, 32 problems, 652 files**, and `repo/` and `ts/` are
-**byte-identical** to the trees the pre-task code wrote. So the release is
-`format: false`. `repos/overrides.py` changed but `save_indexes()` has two
-callers and neither is a repository; `extract/writes.py` changed but its one
-caller is `tools/save_slots.py`, which is not on the extract-to-export path.
-
-### Known and not fixed
-
-- **The rewriter carries one rule's temporaries into the next, and the fix is
-  not one line.** Found 2026-08-27 while checking why a refusal count differed
-  by 2 between two iteration orders, and diagnosed properly after a first
-  reading blamed tree-sitter. It does not: a *fresh* `Rewriter` renders the
-  stable answer, and a fresh *parse tree* with the same `Rewriter` does not, so
-  the state is this codebase's own.
-
-  **`rewrite()` clears `_inlined` with the assignment that fills it:**
-
-  ```python
-  self._inlined = self._collect_inlinable(node) if self.inline else {}
-  ```
-
-  `_collect_inlinable` renders every candidate value through `_node`, and
-  `_node` substitutes whatever `_inlined` holds -- which, on the right-hand side
-  of that assignment, is still the *previous rule's* map. So one rule's
-  temporaries are spliced into the next rule's collected values, and the
-  corruption compounds, because a value collected through a stale map is itself
-  stale for the rule after that. Caught in the act:
-
-  ```
-  r.rewrite(circle);  r.rewrite(polygon)
-  r._inlined -> {'r': 'me.getHeight(e[r].getXCenter())', ...}   # two rules spliced
-  ```
-
-  Measured over the 57 logic functions, each in a fresh `Decipherer`:
-  **19 of them change what a later rule renders as.** The visible damage on the
-  installed build is 2 rules -- `playerfitsinshape.circle` comes out reading
-  `save.OtherPlayers[me.getHeight(e[r].getXCenter())]`, half of it from
-  `createPolygon.MbsWireframe` -- because the corpus is deciphered in one fixed
-  order and most splices land where nothing survives to the page.
-
-  **Both candidate fixes were built and measured, and neither is safe alone.**
-
-  | | effect |
-  | --- | --- |
-  | clear `_inlined` *before* collecting (one line) | corpus becomes order-independent -- 0 rules differ between the two orders, span counts agree at 324 -- but **4 rules render worse**, gaining a dead `<expr> = <expr>` line |
-  | also drop an assignment whose target is inlined | those 4 come out clean and 24 rules change in total, but it returns `""` from `_n_assignment_expression`, which is used in **expression** position too: `Divinity.BlesssBonus` ends a line on a bare `or`, and `FarmingStuffs.BeanTradeQTY` loses `h = t[u++]` while the next line still reads `h` |
-
-  The second fix is right in statement position and wrong in expression
-  position, which is the same seam decision 46 draws and a design call rather
-  than a repair. Left for its own task with both measurements taken; the code
-  was reverted, and `4.28.1`'s output is unchanged by any of this.
-- `deletet[r]` and `deletet.NJbonusPerms` in `Ninja.NinjaBonus`: the rewriter
-  prints a `delete` expression without the space. Two sites, unchanged by this
-  task, and out of its scope.
-- `Spelunk.ShopUpgBonus` opens `if (save.PlayerDATABASE == 1)` where the bundle
-  says `if (1 == i)` -- the rewriter's inliner substituting an input. Also
-  pre-existing and unchanged here.
-
-## Task 29, measured 2026-08-28 on the installed 1.20a build, 1,070 rules
-
-Three things Task 27 and Task 24 left behind, landed B, C, A.
-
-| | before | after |
-| --- | ---: | ---: |
-| rules whose text depends on decipher order | 2 | **0** |
-| logic functions that change a later rule | 19 | **0** |
-| lines assigning to a computed expression | 21 | **19** |
-| span sites written onto a read | 24 | **0** |
-| loop headers noting what they walk | 0 | **11** |
-| transcribed slots recording the other route's agreement | 0 | **117** |
-| rules changed | -- | **65 of 1,070** (B 10, A 55) |
-
-### Part B -- a span belongs to the loop
-
-**24 span sites on 18 lines across 10 rules, every one inside a loop body and
-none outside.** A span is derived from a loop, so the read was the only place it
-could appear and the only place it was false; that was checked rather than
-assumed, because a span outside a loop would have been correct. Deduplicated per
-loop, 24 sites become 11 notes.
-
-### Part C -- the atlas records both routes
-
-Of the write inference's **813** proposals (595 was Task 24's, before a slot was
-a path): **508 have no name at all**, and of the 305 that do, the 117 English
-phrases all come from the transcription. The write route's own 162 names are the
-container the value was read from -- `UserInfo[0]`, the player's username, comes
-out "OptionsList". So nothing new was named.
-
-What was recorded instead: of 143 transcribed slots, **106 reached independently
-by a write**, 26 never written, **11 sharing no word** with what the write says.
-
-### Part A -- the inline map
-
-**19 of 57 logic functions changed what a later rule rendered as.** Fixed by
-clearing `_inlined` before collecting, never substituting a value into an
-assignment's target, dropping the dead line only in statement position, and
-refusing to inline a value carrying `++`.
-
-**The exported half was the dangerous one.** `Summoning.GrimoireUpgTotal`
-rendered `cache.DNSM.GrimoireTotLV + save.Grimoire[r] = …` from the CLI --
-visible nonsense -- and `cache.DNSM.GrimoireTotLV += save.Grimoire[e++]` in
-`_rules.json`, which reads perfectly and says the loop counter steps a second
-time every iteration. It now reads
-`for r in range(len(CustomLists.GrimoireUpg)):` with `+= save.Grimoire[r]`.
-
-`logic-diff` over the same bundle, before the task and after: 0 added, 0
-removed, 0 functions moved, and no edit with a number on either side.
-
-## The `inputs:` header, measured 2026-08-28 on 1.20a
-
-Raised by the maintainer reading `Breeding.ShinyBonusS`, where `t` was listed as
-an input and used as `for t in range(4)`.
-
-| of 1,947 declared inputs across 975 rules | |
-| --- | ---: |
-| never appear in their rule at all | **1,303 (67%)** |
-| read and never written -- a genuine input | 561 |
-| written before ever being read -- the parameter slot recycled | 50 |
-| read as the input, then reused | 33 |
-
-Of the reuse, **41 letters are visibly written** in the rendered text and **15
-are visibly both**; the peephole folds the other 27 away, so a reader never
-meets them.
-
-The header now lists **594**, and **493 of the 975 rules print no `inputs:`
-line**. `Deciphered.reused` carries the flag for the two renderers and is not
-written to `_rules.json`.
-
-### The suite was annotating today's bundle with last version's tables
-
-`tests/conftest.py:real_decipherer` was pinned to `Decipherer("1.19")` while the
-bundle it reads is always the installed build. Task 31 moved thirty tests onto
-the archive's newest capture and missed this one. It surfaced as **17 tests
-skipping with "game bundle not available"** once `generated/sections/1.19` was
-destroyed -- a message untrue in both halves.
-
-Measured before repointing: **all 17 pass against `1.20a` and none asserts a
-1.19 value.** 1,681 passed / 17 skipped becomes **1,698 passed / 0 skipped**.
-
-## Task 26, measured 2026-08-28 on the whole archive
-
-### The one-term bar, 1.19 -> 1.20
-
-Terms on one rendered change line, counted the way decision 163 counts a line:
-on the maths only, with the assignment target excluded, and a move or a retune
-scored on its heavier side.
-
-| Terms | Before | After |
-| --- | ---: | ---: |
-| 0 | 13 | 39 |
-| 1 -- correct | 53 | 84 |
-| 2 | 15 | 5 |
-| 3 | 2 | 1 |
-| 4 | 4 | -- |
-| 5 | 2 | -- |
-| 6 or more | **7** | **--** |
-| **more than one** | **30 of 96 (31%)** | **6 of 129 (5%)** |
-
-The worst two lines were 22 terms and 953 characters -- whole `return`
-statements from `ResearchStuff` and `DamageDealed`. Neither survives.
-
-**The six that remain, named rather than hidden.** One `Summoning` condition
-holding two reads and a nested `if`; three `Spelunk` lines where
-`save.PlayerDATABASE[str(save.GetPlayersUsernames[0])]` is one read written
-inside another's subscript; one `TowerStats` clause testing and returning the
-same read; and one term bullet,
-`* 1 / (1 + save.RoyalG[3][2] * RoyalG("ArmoryUpgBonus", 79, 0) / 100)`, which
-is genuinely one percentage reduction over two reads and already reads as a
-single sentence.
-
-### Rules shown whole
-
-| | |
-| --- | ---: |
-| changed rules, 1.19 -> 1.20 | 36 |
-| shown whole before | 9 |
-| shown whole after | **7** |
-
-Six left the fallback by the line-diff route (`KillPerKill`, `RooCatchFishQTY`,
-`POW_multi`, `AmberGain`, `SpelunkingEfficiency`, `DamageDealed.Max`) and four
-joined it because a balanced half-statement is no longer counted as a term.
-
-Changed `+` lines across the rules shown whole fell **34 -> 23** on masking
-alone, and the 11 that went are exactly the compiler renames.
-
-### Why a changed fragment gets no sentence
-
-Over the archive's **48 adjacent pairs**, 466 term edits:
-
-| | |
-| --- | ---: |
-| reads as prose | 208 |
-| unbalanced -- a cut through an expression | 126 |
-| **balanced, holds one of the rewriter's own words** | **70** |
-| parses, no settled reading for its arithmetic | 62 |
-| balanced, no word, still will not parse | 20 |
-
-And the 70 split **13 whole clauses to 52 slices through one**, with 5 more that
-parsed only because a bare keyword was accepted as a name.
-
-### Near-identical line pairs
-
-18 of the 34 changed `+` lines across the whole-shown rules were more than 80%
-identical to a `-` line before masking; 7 of 23 after. Those are what the pair
-matcher reads inside, and `DamageDealed.Max`'s appended
-`* (1 + Companions(170 = Magician Grub))` is the shape.
-
-## Task 33, measured 2026-08-28
-
-### The rule pages, once every renderer became one
-
-Longest line per rule, over 1.20b's 1,070 rules.
-
-| | `_fold` alone | the read pass alone | the read pass, then `_fold` |
+| `"" + x` on the bundle side is the page's `str(x)` | 24 |
+| a method call on a *value* keeps its receiver | 24 |
+| the engine's class registrations, read off the bundle | 22 |
+| `x.indexOf(y) != -1` is `y in x` | 14 |
+| the cache's two names, `hasOwnProperty`, `!`, a label comma, a resolved membership test | 11 |
+| a loop the range idiom cannot count says `while cond:` | 6 |
+| a counted loop's `# walks …` note comes off before parsing | 6 |
+| `e++` alone on a line is `e += 1` | 1 |
+
+**The last two contradict what was expected.** The brief counted 41 non-range
+loops as one group; **they are two.** Ten were counted loops the page had
+annotated, and the note stopped the header ending in the colon the reader finds
+it by — **a checker fix, not a rendering one.** Of the 31 real ones, `while`
+unlocked 6; the rest carry an effect inside the condition. And `e++` moved 11
+rules past the page and **straight into the object-constructing group on the
+bundle side**, so it bought 1.
+
+---
+
+## Two false renderings the correct parse exposed
+
+**A loop condition that never changes.** The three-line header hid the counter's
+own initialiser from the range idiom, and the adjacent collapse folded it into
+the header tail — `ShinyBonusS` printed **`0 < t`**.
+
+**The collapse checked only the *next* statement for a use**, so it dropped a
+line that set a name while something *later* still read it: **71 rules**. It now
+refuses on a later **read** and allows a later **overwrite**, which is what keeps
+`range(len(CustomLists.SpelunkUpg))` rather than `range(o)`.
+
+## The inline map carried one rule's temporaries into the next
+
+**19 of 57 logic functions changed what a later rule rendered as**, and it
+compounded. Diagnosed properly after a first reading blamed tree-sitter: **a
+fresh `Rewriter` renders the stable answer and a fresh parse tree with the same
+`Rewriter` does not**, so the state is this codebase's own.
+
+**The exported half was the dangerous one.** The same rule rendered two ways
+depending on how it was asked for: visible nonsense from the CLI, and something
+that **reads perfectly** in `_rules.json` while saying the loop counter steps a
+second time every iteration.
+
+**Both candidate fixes were built and measured, and neither was safe alone** —
+clearing before collecting made 4 rules gain a dead line; also dropping the
+assignment emptied an operand in expression position, leaving a rule ending on a
+bare `or`. The fix is four rules together, and it is decision 46's seam.
+
+After: **0 rules differ between two decipher orders**, from 2.
+
+## The per-run counts were doubled, and the comment said they were not
+
+`logic --markdown` deciphered the whole corpus **twice** — once for the pages,
+then again inside `records_of` — while the comment above that call read *"Deciphered
+once, then written three ways."* **Every per-run count came out at exactly
+double**, which is why this file once recorded 526 marked proposals where the
+file held 263. The pages are byte-identical after the fix.
+
+---
+
+## Layout and readability
+
+| Longest line per rule | `_fold` alone | read pass alone | both |
 | --- | ---: | ---: | ---: |
 | worst rule | 3,552 | 1,454 | **1,040** |
 | median | 76 | 73 | **65** |
 | rules with a line over 120 | 329 | 281 | **155** |
 
-`SkillStats.AllSkillxpz` is the 1,040: a sum the compiler did *not* right-nest,
-so the chain flattener has nothing to take and the width does the work.
+The 1,040 is a sum the compiler did **not** right-nest, so the chain flattener
+has nothing to take.
 
-### Nothing the layout does changes what a rule says
+**Nothing the layout does changes what a rule says.** Of 1,070 rules, **653 are a
+single expression and all 653 parse to the same expression after layout** —
+compared as values, with sums flattened carrying the signs their addends actually
+have, **so the bracket a divisor divides would show as a difference if it were
+dropped.** The other 417 are procedures where every token survives in order.
 
-Of the 1,070 rules, **653 are a single expression and all 653 parse to the same
-expression after layout** -- compared as values, with sums flattened carrying
-the signs their addends actually have, so the bracket a divisor divides would
-show as a difference if it were dropped. The other 417 are procedures, where
-every token survives in order and only a bracket may go.
+**Read against the bundle by hand, twice**, including the two addends the
+compiler wrote at the same nesting level rather than one deeper.
 
-**Read against the bundle, twice.** `ResearchStuff.ResearchEXPmulti`: 22 addends
-in the game's order -- including the two the compiler wrote at the same nesting
-level rather than one deeper -- `/100` closing the sum and not its last term,
-and eight multipliers ending `Math.max(1, RoyalG("OutpostROGbon",1,0))`.
-`Minehead.CurrencyGain`: eleven factors, the `max(1, min(2, Companions(143)) +
-CompLV2(143))` argument split at its comma after the first reading left where
-the `+` attached ambiguous. The only differences from the bundle are this
-project's own: the `save.`/`cache.` prefixes, `.15` read as `0.15`, `Math.max`
-as `max`, and the annotator's `ArcadeBonus(63 = +{% Research XP)`.
-
-### The one-term bar, after
-
-| Terms on one rendered change line | Task 26 | Task 33 |
-| --- | ---: | ---: |
-| 1 -- correct | 84 | 74 |
-| 2 | 5 | 3 |
-| 3 | 1 | 1 |
-| **more than one** | **6 of 129 (5%)** | **4 of 144 (3%)** |
-
-The four: a `Summoning` condition holding two reads and a nested `if`; a
-`Spelunk` line where `save.PlayerDATABASE[str(save.GetPlayersUsernames[0])]` is
-one read written inside another's subscript; a `TowerStats` clause testing and
-returning the same read; and one bullet,
-`* 1 / (1 + save.RoyalG[3][2] * RoyalG("ArmoryUpgBonus", 79, 0) / 100)`, which
-is genuinely one percentage reduction over two reads.
-
-## Task 33, second half, measured 2026-08-29
-
-The maintainer's instruction was *"critically look at every single output logic
-file and tell me if you think its human readable"*, and then *"validate the good
-output against the bare, make sure they read identical and nothing important is
-dropped"*. What follows is the second, measured.
-
-### Nothing the rewriting drops
-
-`tools/against_bare.py` takes every `_customBlock_` call, every
-`getGameAttribute` read and every string literal off the parse tree of *each
-branch* and looks for it in *that branch's* rendered text, so nothing is
-excused by another rule happening to mention it. After every change in this
-task, across all **1,070 rules**:
-
-| Kind | Missing from the page |
-| --- | ---: |
-| a bonus function the rule calls | 0 |
-| a read of the save or a shipped table | 0 |
-| a string the game keys on | 0 |
-
-### Shapes a reader stumbled on, before and after
-
-| | Before | After |
+| Shapes a reader stumbled on | Before | After |
 | --- | ---: | ---: |
 | lines whose brackets do not balance | 34 | **0** |
 | lines chaining three or more `then` arms | 90 | **2** |
-| conditions bracketed where the next one is not | 172 | **0** |
+| conditions bracketed where the next is not | 172 | **0** |
 | `or` chains of four or more equality tests | 8 | **3** |
 | labels naming several slots of one section | 41 | **0** |
 | rules using a bare compiler letter as a counter | 163 | **34** |
-| lines over 120 characters after layout | 171 | **129** |
 
-The residues are refusals rather than misses. The 2 remaining ladders are in
-value position, where there is no `return` to hang branches from. The 3
-remaining `or` chains each have an arm asking something else -- a call, a range
-test, a compound -- and folding the rest would hide that arm inside a list. The
-34 counters are read after their loop ends, so renaming only the header would
-leave that read pointing at nothing.
+**The residues are refusals rather than misses.** The 2 ladders are in value
+position with no `return` to hang branches from; the 3 `or` chains each have an
+arm asking something else, and folding the rest **would hide that arm inside a
+list**; the 34 counters are read after their loop ends.
 
-### The rename changes names and nothing else
+**The rename changes names and nothing else**: **0 of 1,070 differ once names are
+blanked.** The check earned its keep — it caught a rule coming out with two
+different values under one name, because renaming before the collapse changed
+what the collapse would fold.
 
-Every rule was rendered by both pipelines and compared under the project's own
-canonical form, which blanks compiler temporaries and now blanks `index` with
-them: **0 of 1,070 differ once names are blanked**. The check earned its keep --
-it is what caught `Breeding.ShinyBonusS` coming out with two different values
-under one name, because renaming before the collapse changed what the collapse
-would fold.
+---
 
-### A bug the bracket work exposed
+## The changelog's one-term bar
 
-`diff.canonical.unbracketed` deleted the bracket character rather than dropping
-it as a token, welding its neighbours together: `elif (t == 1):` reduced to
-`elif~ == 1:` where the bare spelling gave `elif ~ == 1:`. **Ten rules**
-differing by exactly one bracket compared unequal, inside the function whose
-whole purpose is that they compare equal (decision 40). It also reduced
-`floor(x)` to `floorx`, which another rule could spell for real.
+Terms on one rendered change line, counted on the maths with the assignment
+target excluded.
 
-## Task 37, measured 2026-08-29 on the installed 1.20b build, 1,070 rules
+| Terms | Task 22 | Task 26 | Task 33 |
+| --- | ---: | ---: | ---: |
+| 1 — correct | 53 | 84 | 74 |
+| 2 | 15 | 5 | 3 |
+| 4 or more | 13 | 0 | 0 |
+| **more than one** | **30 of 96 (31%)** | 6 of 129 | **4 of 144 (3%)** |
 
-`python -m idleonwikibot.tools.against_bare_values`, with the real cloud save
-supplying list bounds. **865 rules run on both sides -> 973**, and every one of
-the 973 agrees; **0 disagreed at any point**, before or after. The
-question this task is really answering is the other one: what the remaining 97
-are, and the list below is the deliverable as much as the count is.
+The worst two lines were **22 terms and 953 characters** — whole `return`
+statements. Neither survives.
 
-### What each convention was worth
+**The four that remain are named rather than hidden**, and one of them is
+genuinely one percentage reduction over two reads that already reads as a single
+sentence.
 
-Measured one at a time, each on top of the last, so the numbers add.
+**Rules shown whole: 9 → 7.** Six left by the line-diff route and four joined
+because a balanced half-statement is no longer counted as a term.
 
-| Convention | Rules |
+**Changed `+` lines across whole-shown rules fell 34 → 23 on masking alone**, and
+the 11 that went are exactly the compiler renames.
+
+### Why a changed fragment gets no sentence
+
+Over the archive's **48 adjacent pairs, 466 term edits**:
+
+| | |
 | --- | ---: |
-| `"" + x` on the bundle side is the page's `str(x)` | **24** |
-| a method call on a *value* keeps its receiver | **24** |
-| `x.indexOf(y) != -1` is the page's `y in x` | **14** |
-| the engine's class registrations, read off the bundle | **22** |
-| the cache's two names, `hasOwnProperty`, `!`, a comma in a label, and a membership test naming its resolved slot | **11** |
-| a loop the range idiom cannot count says `while cond:` | **6** |
-| a counted loop's `# walks …` span note comes off before parsing | **6** |
-| `e++` alone on a line is `e += 1` | **1** |
+| reads as prose | 208 |
+| unbalanced — a cut through an expression | 126 |
+| **balanced, holds one of the rewriter's own words** | **70** (13 whole clauses, 52 slices) |
+| parses, no settled reading for its arithmetic | 62 |
+| balanced, no word, still will not parse | 20 |
 
-The last two are worth saying out loud because they contradict what was
-expected. The brief counted 41 non-range loops as one group; they are two. Ten
-were counted loops the page had annotated with a span note, and the note stopped
-the header ending in the colon the reader finds it by -- a checker fix, not a
-rendering one. Of the 31 real ones, `while` unlocked 6: the rest carry an
-assignment or a comma effect *inside the condition* and are unreadable in any
-spelling. And `e++` moved 11 rules past the page and straight into the
-object-constructing group on the bundle side, so it bought 1.
+**5 more parsed only because a bare keyword was accepted as a name.**
 
-`tools.rules_against_the_game` moved the right way over the same changes:
-**1,527 agree / 14 differ -> 1,530 agree / 14 differ.**
+---
 
-### The ceiling: 97 rules, and what each would need
+## Inputs
 
-| Why it cannot be run | Rules |
+| of 1,947 declared inputs across 975 rules | |
 | --- | ---: |
-| a read is spelled differently on each side | **32** |
-| the bundle builds an object and pushes onto it | **20** |
-| the page builds an object -- `new StringMap()` | **12** |
-| an assignment or a comma effect inside a condition | **21** |
-| the rule never returns -- it only has effects | **5** |
-| the runner spends its statement budget | **4** |
-| a string where a number was wanted, and a real division by zero | **3** |
+| never appear in their rule at all | **1,303 (67%)** |
+| read and never written — a genuine input | 561 |
+| written before ever being read — the slot recycled | 50 |
+| read as the input, then reused | 33 |
 
-**The 32 are the interesting ones and are named**, because a read spelled
-differently is where a real disagreement would be hiding if there is one. They
-are not one problem:
+The header lists **594**, and **493 of 975 rules print no `inputs:` line**.
 
-- *The two sides genuinely read different slots* -- `Holes.CosmoPtsLeft`,
-  `Summoning.RooShinyMulti`, `ResearchStuff.Grid_CanWeSelect`,
-  `Ninja.ActionDisp`, `Breeding.TotalBreedChance`, `CauldronStats.CauldronCosts`,
-  `HourlyKillRate.Mining`, `HourlyKillRate.SurvivabilityPCT`,
-  `PostOfficeINFO.SpecificBonus`, `Stuff2.CardsCollected`, `WeeklyBoss.TaskQTY`,
-  `ArbitraryCode.PctMPperSec`, `Breeding.BaseBreedChance`,
-  `RunCodeOfTypeXforThingY.SellPrice`, `RunCodeOfTypeXforThingY.OverkillStuffs`,
-  `Sailing.ArtifactChance`, `DamageDealed.RNG`. **Each of these deserves reading
-  by hand**; some are the page inlining a local the bundle keeps, and some may
-  be the page saying something the game does not.
-- *The page names a local the bundle keeps, or the reverse* --
-  `Minehead.WepPowDmgPCT`, `Minehead.Glimbo_CanAfford`, `Ninja.coin`,
-  `Ninja.door`, `Labb.ChipRepoCHIP`, `Labb.ChipRepoJEWEL`, `Holes.LampBonuses`,
-  `Thingies.SumStoneType`.
-- *A guard on a container parked in a local*, which only the runner's alias
-  table can resolve and the guard split decides before it --
-  `RoyalG.HasOutpost`, `RoyalG.OutpostKillsReq`, `Thingies.SumStoneTrialz`,
-  `RandomEvent.FractalIslandBonus`, `ArbitraryCode.InitializeNewAwayTime`,
-  `ArbitraryCode.AddNewPlayer`, `CauldronStats.ResearchSpeed`.
-- *The dumb class scan misfiring*, exactly as its docstring forecasts --
-  `Breeding.crystalmob_DropMulti`, where the rule's own input `t` is resolved to
-  the class `Easing`. One rule, reported loudly.
+**Naming them is not a backlog.** Evidence per input: 130 index exactly one named
+container, 683 have only literals behind them, **1,134 have nothing at all** — and
+**an input nothing in the game explains cannot be named by looking harder at the
+game.**
 
-**The object-constructing rules are two halves of one problem -- 20 and 12 --
-and both halves are out of scope.** 12 stop on the page at `new StringMap()`; 20 stop on the bundle
-at `(e = getGameAttribute("DNSM")).h.X = []` followed by `.push(…)`. Both need
-the interpreter to have real mutable containers with reference semantics, which
-it deliberately does not: a value is a number drawn once per key, and a list
-that two names can both reach and one can grow is a different object model. That
-is a bigger build than the statement runner was. Converting the bundle half
-alone would be easy and useless -- the rule would then run and disagree about a
-list neither side can hold.
+**Requiring a container prefix cost 11 of 141 candidates, and all 11 were decision
+22's failure exactly** — an input "indexing" a minified temporary.
 
-**The 5 that never return are a third outcome, not a failure.**
-`KilledMonsterType.branch`, `DoActionOnActor.Mining`,
-`performETCaction.DisableAutoMove`, `DungAction.ChopTree`,
-`ItemUsed.DungCredits1` set game attributes, spawn actors and switch scenes.
-They are not rules that agree and they are not rules that fail: there is no
-value for a value check to compare. Checking one would mean comparing the
-*effects* -- which slots each side wrote and what it wrote there -- and the
-runner already records exactly that in `Store`, so it is a real task and a small
-one, but it is a different check from this.
+## Spans
 
-**21 rules render an assignment or a comma effect inside a condition** --
-`while e < 100 and (e++, save.Cooking[…] >= …):`, `for (i < len(s = keys(e))):`,
-`if cond and (s = save.OtherPlayers, temp = str(…), temp in s):`. These are a
-rendering job like the `while` was, and a harder one: the effects run as part of
-the test, so hoisting them above the loop would change when they happen.
+**698 `save.` subscripts have a computed index.** **504 (72%) are the rule's own
+input** and **62 (9%) a loop variable with a derivable bound** — the brief had
+scoped 378 as loop variables.
 
-**4 spend the 20,000-statement budget** (`SushiStuff.UniqueSushi`,
-`WorkbenchStuff.CogBuildClaims`, `CauldronStats.NumBubblesUnlocked`,
-`PostOfficeINFO.SpecificBonus`) and **3 fail on a real value**: `Ninja.xp` and
-`Ninja.DetectionDEC` reach an item id where a number was wanted, and
-`Refinery.FuelCalc` divides by a zero the save really holds. All three are the
-runner refusing to invent an answer, which is the behaviour wanted.
+**25 spans written across 10 rules**, of 65 provable, every one checked by hand
+against the bundle. Refused and counted: 322 not a loop variable, 55 arithmetic a
+span cannot describe, 40 the whole container, 10 a loop reassigning its own
+variable.
+
+**Every derivable span sits inside a loop body** — 24 sites, none outside — so the
+read was the only place it could appear **and the only place it was false.** 24
+sites deduplicate to **11 notes**.
+
+## Save slots as paths
+
+**1,051 two-dimensional reads across 486 paths and 45 containers.** Walking the
+chain finds **8,867 writes across 1,420 slots**, from 8,077 across 949; **471 of
+the new ones are deep**. `Holes[11]` alone has 40+ deep slots written — **the row
+with no honest name at depth 1 turning out to be nameable one level down.**
+
+**`save.TowerInfo[9 + s]` cannot carry a proposal, ever, by construction.**
+`find_slot_writes`/`find_slot_reads` only recognise a subscript that is a
+tree-sitter `number` node, and the annotator's regex matches only a literal digit
+string. Naming what that loop walks needs tracking `s`'s range — **a different
+piece of analysis than either tool does.**
+
+---
+
+## Two bugs the work exposed
+
+**`diff.canonical.unbracketed` deleted the bracket character rather than dropping
+it as a token**, welding neighbours: `elif (t == 1):` reduced to `elif~ == 1:`.
+**Ten rules differing by exactly one bracket compared unequal, inside the function
+whose whole purpose is that they compare equal.** It also reduced `floor(x)` to
+`floorx`, which another rule could spell for real.
+
+**The suite was annotating today's bundle with last version's tables.**
+`conftest.real_decipherer` was pinned to `Decipherer("1.19")` while the bundle it
+reads is always the installed build — **the exact mismatch `cli/logic.py` refuses
+at the command line, running unremarked inside the suite.** It surfaced as **17
+tests skipping with "game bundle not available"**, a message untrue in both
+halves. All 17 pass against the newer build and **none asserts a 1.19 value.**
+
+## Known and not fixed
+
+- `deletet[r]` in `Ninja.NinjaBonus` — the rewriter prints a `delete` expression
+  without the space. Two sites.
+- `Spelunk.ShopUpgBonus` opens `if (save.PlayerDATABASE == 1)` where the bundle
+  says `if (1 == i)` — the inliner substituting an input.
