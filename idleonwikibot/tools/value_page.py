@@ -34,13 +34,46 @@ _TOKEN = re.compile(
 MATHS: dict[str, Any] = {
     "max": max,
     "min": min,
-    "floor": lambda x: float(math.floor(x)),
-    "ceil": lambda x: float(math.ceil(x)),
-    "round": lambda x: float(math.floor(x + 0.5)),
+    "floor": lambda x: _whole(x, math.floor),
+    "ceil": lambda x: _whole(x, math.ceil),
+    "round": lambda x: _whole(x + 0.5, math.floor),
     "abs": abs,
-    "pow": lambda a, b: float(a) ** float(b),
+    "pow": lambda a, b: _power(a, b),
     "sqrt": math.sqrt,
 }
+
+def _whole(value: Any, how: Any) -> float:
+    """`Math.floor` and friends, which pass `NaN` and `Infinity` through.
+
+    Python's raise on both. The game does not, and the rules that overflow
+    reach a `floor` with the overflow still in their hands.
+    """
+    found = float(value)
+    if math.isnan(found) or math.isinf(found):
+        return found
+    return float(how(found))
+
+
+def _power(base: Any, exponent: Any) -> float:
+    """`Math.pow`, which gives a number for every pair of numbers.
+
+    Python does not. A negative base with a fractional exponent returns a
+    *complex*, and a large one raises `OverflowError`; JavaScript gives `NaN`
+    and `Infinity`. Following Python here made 20 real rules unrunnable, and the
+    comparison is against the game rather than against Python.
+    """
+    try:
+        found = float(base) ** float(exponent)
+    except OverflowError:
+        return math.inf
+    except (TypeError, ValueError, ZeroDivisionError):
+        return math.nan
+    return found if isinstance(found, float) else math.nan
+
+
+#: The page writes a boolean out; the bundle's `true` becomes 1. Both sides
+#: have to spell it the same way or the read looks like two different reads.
+_BOOLEANS = {"true": 1.0, "false": 0.0}
 
 _COMPARISONS = frozenset({"==", "!=", "<", "<=", ">", ">="})
 _SUM = frozenset({"+", "-"})
@@ -202,6 +235,12 @@ class Parser:
             return ("text", token[1:-1])
         if re.fullmatch(r"\d+(?:\.\d+)?", token):
             return ("number", float(token))
+        # The page spells a boolean out and the bundle's converter turns `true`
+        # into 1. Left as a name they are two different reads of the same thing,
+        # and the checker reports the rule as spelled differently on each side
+        # rather than comparing it.
+        if token in _BOOLEANS:
+            return ("number", _BOOLEANS[token])
         if re.fullmatch(r"[A-Za-z_]\w*", token):
             return ("name", token)
         raise Unsupported(f"token {token!r}")

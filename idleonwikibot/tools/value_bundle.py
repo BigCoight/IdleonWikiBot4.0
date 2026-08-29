@@ -42,6 +42,9 @@ _CACHE = frozenset({"DNSM", "DummyNumbersStatManager"})
 #: Shipped tables the page writes as their own root.
 _OWN_ROOT = frozenset({"CustomLists", "CustomMaps"})
 
+#: How the compiler asks whether a map holds a key. The page writes `is set`.
+_HAS_OWN = "Object.prototype.hasOwnProperty."
+
 
 def _text(node: Node, source: bytes) -> str:
     return source[node.start_byte : node.end_byte].decode("utf-8", "replace")
@@ -175,6 +178,18 @@ def _call(node: Node, source: bytes, renames: dict[str, str]) -> Any:
         root = "cache" if attribute in _CACHE else "save"
         held = "DNSM" if attribute in _CACHE else attribute
         return ("member", ("name", root), held)
+    if name == "call" and _text(callee, source).startswith(_HAS_OWN):
+        # `Object.prototype.hasOwnProperty.call(x, "Y")` asks whether the
+        # developer's cache has worked `Y` out yet, and the page renders that as
+        # `x.Y is set` (decision 65). Two spellings of one question; without
+        # this the bundle side reads it as a call to something named `call` and
+        # draws a number for it.
+        if len(given) != 2 or given[1].type != "string":
+            raise Unsupported("hasOwnProperty of a computed name")
+        return (
+            "probe",
+            ("member", convert(given[0], source, renames), _text(given[1], source)[1:-1]),
+        )
     if name == "getBehavior":
         # `X.behaviors.getBehavior("ActorEvents_670")` is the page's
         # `X.ActorEvents_670`. A convention, declared, and not the arithmetic

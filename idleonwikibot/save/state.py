@@ -280,7 +280,11 @@ def _walk(value: Any, path: tuple[int, ...]) -> Reach:
     current = value
     for step in path:
         if isinstance(current, list):
-            if step >= len(current):
+            # Negative as well as too large. Python would read `[-3]` from the
+            # end of the list and hand back a real value for a slot the game
+            # would have found empty, which is the invented value that costs
+            # more than an error.
+            if not 0 <= step < len(current):
                 return Reach(False, None, "index past the end of the list")
             current = current[step]
         elif isinstance(current, dict):
