@@ -309,6 +309,27 @@ def load_corpus(saves_root: Path, version: Version) -> Corpus:
     return Corpus(found, _row_counts(version))
 
 
+def newest_save(saves_root: Path, version: Version) -> SaveState | None:
+    """The most recently taken save in a directory, or ``None`` if there is none.
+
+    By the save's own clock, never by its filename. Sorted by name,
+    ``latest.json`` comes *first* and ``live-game-2026-01-11.json`` last, so
+    taking the last file gives the oldest-but-one -- which is exactly the sort
+    of wrong answer that looks right, since it is still a real save with real
+    numbers in it.
+    """
+    found = [
+        (taken_at(state.raw), state)
+        for state in (
+            load_save(path, version) for path in sorted(saves_root.glob("*.json"))
+        )
+    ]
+    if not found:
+        return None
+    found.sort(key=lambda pair: pair[0] or dt.datetime.min.replace(tzinfo=dt.UTC))
+    return found[-1][1]
+
+
 def _row_counts(version: Version) -> dict[str, int]:
     """How many rows each shipped section has, for the length correlation.
 

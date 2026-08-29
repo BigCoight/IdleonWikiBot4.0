@@ -1116,3 +1116,78 @@ masks the tool this replaces composites; it did not, because our sixth step
 *was* the empty frame. Rat's death now reads 693, 564, 470, 349, 218, 125, 0
 across seven appended frames rather than six, which is what the comment always
 said it did.
+
+## Task 35's decisions, awaiting numbers
+
+Recorded under a heading rather than claimed as numbers, per the hazard note in
+`MASTER_STATE.md`. Task 35, 2026-08-29, absorbing Task 36 (decision 94).
+
+**The saves and the game's recorded answers are committed, in `outside_data/`.**
+The maintainer's answer, given the consequence in full: git keeps the account's
+eleven character names, and other players' names inside a leaderboard record,
+for good. The dispatch said not to commit them and was overruled on the
+maintainer's own data. What it buys is a fixed path every tool and the suite can
+read with no argument, and a clone that behaves the same as this one.
+
+The reports are unaffected by that choice, because of the separate one below.
+
+**A save value refutes on its own. It supports only beside something the code
+already said.** The brief's recommendation, confirmed. Measured on both halves:
+the saves refute **148** slots -- 138 the write-inference calls flags that hold
+something else, and 10 it calls counters that hold text -- and they name
+**none**. A value cannot name anything; only the code that put it there can.
+
+The refutations are printed **first**, before the ceiling and before the
+proposals, because they are the half that cannot turn into a confident wrong
+name (decision 22).
+
+**A refutation is judged on the newest save alone.** Not asked; found while
+counting. The oldest save was served `GameVERSION` 111 against the newest's 136,
+so a slot that held something else in 2025 may not have been the same slot.
+**19 slots** differ between that reading and the all-four-saves one, and the
+cautious reading is taken. The older three are printed beside each row and are
+not allowed to refute anything by themselves.
+
+**The 493 constant-written flags get refutations and flips printed, and their
+zeros counted.** The maintainer's answer, against the brief's narrower question
+of whether "0 for this account" was worth printing at all. 138 refuted, 41
+moving between 0 and 1 as corroboration, 144 always 0 and 134 always 1 counted
+without a row apiece, 36 unreachable. A zero says nothing: one account that has
+never reached the content behind a slot reads 0 exactly as one that has reached
+it and left it off does.
+
+**A length correlation prints only where the container's name and the section's
+share a word.** The maintainer's answer. The test is doing the work rather than
+tidying the output: **96** save slots hold a list, **78** of them are the same
+size as some shipped section, and **six** share a word with one. `save.Spelunk[6]`
+holds 82 entries and so does `SummonUPG`, which is what the other 72 look like.
+
+`docs/unknown-indexes.md` gains the same column from the other direction and it
+fills **3 rows of 46**. A word shorter than four letters is dropped and so are
+`info`, `list`, `data`, `stuff` and `bonus`: without that, `BugInfo` matched
+`RefineryInfo` on being information.
+
+**A report prints a number in full and a string only by its shape.** Raised by
+this task, not anticipated by the brief, and answered by the maintainer.
+`save.OptionsListAccount[476]` holds a leaderboard record carrying five other
+players' account names, and nothing tells a string like that apart from the
+other 69 by looking. `text, 109 characters` costs nothing -- a name cannot be
+read off a string value anyway.
+
+**The page's statement language stops at assignment, `if`/`elif`/`else`,
+`for … in range`, `break` and `return`, and the rest is its own task.** The
+maintainer's answer. That set covers 185 of the 279 multi-statement rules; the
+39 whose loop the renderer could not put in the counted shape, and the rules
+that construct objects or push onto lists, are Task 37.
+
+**The recorded answers are checked offline first, and a live oracle is its own
+task.** The maintainer's answer to "recorded, live, or both" was *both, offline
+first*. The offline half is built and reports **87 agreements with the game's own
+answers and 2 disagreements**, both of which rest on save state recorded 16
+hours before the save was taken. The live half -- attaching to the running client
+over the Chrome DevTools Protocol and calling `_customBlock_*` directly -- is
+specified in Task 38 and deliberately not built here: it cannot be run, and so
+cannot be verified, without the maintainer starting the game under a debugging
+port.
+
+**Nothing was promoted to `confirmed`.** That stays the maintainer's edit.

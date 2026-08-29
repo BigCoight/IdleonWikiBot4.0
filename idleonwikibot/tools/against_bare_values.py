@@ -46,7 +46,8 @@ from idleonwikibot import paths
 from idleonwikibot.extract.source import load_bundle
 from idleonwikibot.logic.report import RENAME, Decipherer
 from idleonwikibot.repos.version import Version
-from idleonwikibot.save.state import SaveState, load_save
+from idleonwikibot.save.evidence import newest_save
+from idleonwikibot.save.state import SaveState
 from idleonwikibot.tools.statement_bundle import read as bundle_statements
 from idleonwikibot.tools.statement_page import read as page_statements
 from idleonwikibot.tools.statements import Budget, Draws, Store, run
@@ -235,8 +236,7 @@ def _load_save(saves: Path, version: str) -> SaveState | None:
     existed and still does. What changes is how many loops terminate, and the
     report says which run it was.
     """
-    found = sorted(saves.glob("*.json")) if saves.is_dir() else []
-    return load_save(found[-1], Version(version)) if found else None
+    return newest_save(saves, Version(version)) if saves.is_dir() else None
 
 
 def main() -> int:

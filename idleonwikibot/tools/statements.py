@@ -88,10 +88,37 @@ class Draws:
     lazily into a shared table gives the same guarantee without the enumeration.
     """
 
-    def __init__(self, rng: random.Random, save: SaveState | None = None) -> None:
+    def __init__(
+        self,
+        rng: random.Random,
+        save: SaveState | None = None,
+        answer: Callable[[str], Any] | None = None,
+    ) -> None:
+        """
+        Args:
+            rng: Where a value comes from when nothing can answer for it.
+            save: A real cloud save, which answers every ``save.`` read it holds.
+            answer: Anything else that can answer a key rather than have one
+                invented -- the shipped tables, and other rules. Returns
+                ``None`` for a key it cannot speak to. :mod:`tools.oracle` uses
+                it; the page-against-bundle check does not, because there both
+                sides only have to see the *same* number.
+        """
         self.rng = rng
         self.save = save
+        self.answer = answer
         self.values: dict[str, Any] = {}
+        #: Keys nothing could answer, so a number was made up. Kept apart from
+        #: `Store.asked`, which is every key that was not computed in the run:
+        #: for the page-against-bundle check what matters is that both sides ask
+        #: the same questions, and for :mod:`tools.oracle` what matters is that
+        #: nothing was invented at all.
+        self.invented: set[str] = set()
+        #: Keys the real save answered. A rule that read none of these computes
+        #: the same number whenever it is run; one that read some computes a
+        #: number about an account at a moment, and two such numbers taken
+        #: hours apart may differ without either being wrong.
+        self.from_save: set[str] = set()
 
     def value(self, key: str) -> Any:
         if key not in self.values:
@@ -103,7 +130,13 @@ class Draws:
             return 0.0
         found = _from_save(self.save, key)
         if found is not None:
+            self.from_save.add(key)
             return found
+        if self.answer is not None:
+            found = self.answer(key)
+            if found is not None:
+                return found
+        self.invented.add(key)
         if key.startswith("len("):
             return float(self.rng.randint(0, MAX_LENGTH))
         return self.rng.choice(
@@ -259,11 +292,21 @@ def _rooted(base: str, store: Store) -> str:
 
 
 def _spell(value: Any) -> str:
-    """A value as part of a key. Integral floats lose the `.0`."""
+    """A value as part of a key. Integral floats lose the `.0`.
+
+    A container is spelled by its kind and size rather than its contents. It
+    only ever appears as an argument to something neither side can compute
+    anyway, and spelling one out puts a thousand numbers in a key that is then
+    printed in a report.
+    """
     if isinstance(value, bool):
         return "1" if value else "0"
     if isinstance(value, float) and value.is_integer():
         return str(int(value))
+    if isinstance(value, list):
+        return f"list[{len(value)}]"
+    if isinstance(value, dict):
+        return f"map[{len(value)}]"
     return str(value)
 
 
