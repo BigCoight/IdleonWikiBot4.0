@@ -1,0 +1,163 @@
+"""Tests for evaluating a rule both ways and comparing the answers.
+
+The three checkers before this one ask whether the page still *says* what the
+game says. None of them can see a precedence error: ``a + b * c`` and
+``(a + b) * c`` hold the same names, the same numbers and the same operators.
+
+Most of this file is the proof that the check has teeth. A checker that passes
+everything is worth nothing, so each kind of mistake it exists to find is made
+on purpose here and the check has to catch it -- and the two rewrites that are
+*not* mistakes have to come back clean.
+"""
+
+from __future__ import annotations
+
+import random
+
+import pytest
+
+from idleonwikibot.extract.source import load_bundle
+from idleonwikibot.logic.report import RENAME, Decipherer
+from idleonwikibot.tools.against_bare_values import _LABEL, _returned, compare
+from idleonwikibot.tools.value_bundle import convert
+from idleonwikibot.tools.value_eval import evaluate, leaves, signature
+from idleonwikibot.tools.value_page import Unsupported, parse
+
+
+def agrees(one: str, two: str) -> bool:
+    return compare(parse(one), parse(two), random.Random(11)) is None
+
+
+class TestTheCheckCatchesTheMistakesItIsFor:
+    """Each of these is a rewrite that keeps every name, number and operator."""
+
+    def test_a_precedence_error(self) -> None:
+        assert not agrees("a + b * c", "(a + b) * c")
+
+    def test_a_comparison_the_wrong_way_round(self) -> None:
+        # The de-yoda pass flips `9 > i` to `i < 9`. Flipping it without
+        # turning the operator round is the mistake that pass could make.
+        assert not agrees("x < 9", "9 < x")
+
+    def test_an_operator_swapped(self) -> None:
+        assert not agrees("a * b", "a + b")
+
+    def test_a_factor_dropped(self) -> None:
+        assert not agrees("a * b * c", "a * b")
+
+    def test_a_divisor_that_moved(self) -> None:
+        # The bracket-flattening decision turns on exactly this: `1 + (A + B)
+        # / 100` is not `1 + A + B / 100`, and the sum's own bracket stays.
+        assert not agrees("1 + (a + b) / 100", "1 + a + b / 100")
+
+    def test_a_branch_swapped(self) -> None:
+        assert not agrees("if c then a else b", "if c then b else a")
+
+    def test_a_negation_dropped(self) -> None:
+        assert not agrees("if not c then a else b", "if c then a else b")
+
+
+class TestTheCheckAcceptsWhatIsReallyTheSame:
+    """The other half: a checker that fails everything is worth as little."""
+
+    def test_a_reordered_sum(self) -> None:
+        assert agrees("1 + (a + b) / 100", "1 + (b + a) / 100")
+
+    def test_a_bracket_that_changes_nothing(self) -> None:
+        assert agrees("a * (b * c)", "(a * b) * c")
+
+    def test_a_comparison_flipped_properly(self) -> None:
+        assert agrees("9 > x", "x < 9")
+
+    def test_an_identity_removed(self) -> None:
+        assert agrees("a * 1", "a")
+
+
+class TestThePageLanguage:
+    def test_a_ternary_is_a_value(self) -> None:
+        assert parse("if a then 1 else 2")[0] == "if"
+
+    def test_a_membership_list_is_not_one_bracketed_value(self) -> None:
+        # `t in (9, 11, 26)` is the membership fold's spelling.
+        node = parse("t in (9, 11, 26)")
+        assert node[0] == "in"
+        assert node[2][0] == "list"
+        assert len(node[2][1]) == 3
+
+    def test_a_cache_probe_parses_both_ways(self) -> None:
+        assert parse("cache.DNSM.K is set")[0] == "probe"
+        assert parse("cache.DNSM.K is not set")[0] == "not"
+
+    def test_a_read_is_named_by_its_whole_path(self) -> None:
+        assert signature(parse("save.Spelunk[5][floor(t)]")) == (
+            "save.Spelunk[5][floor(t)]"
+        )
+
+    def test_arithmetic_is_computed_rather_than_read(self) -> None:
+        # `floor` is the page's own arithmetic; `save.X` is the game's.
+        found: set[str] = set()
+        leaves(parse("floor(save.X[0] / 2)"), found)
+        assert found == {"save.X[0]"}
+
+    def test_something_it_was_not_taught_says_so(self) -> None:
+        with pytest.raises(Unsupported):
+            parse("a ?? b")
+
+
+class TestEvaluation:
+    def test_a_read_takes_its_value_from_the_environment(self) -> None:
+        assert evaluate(parse("save.X[0] * 2"), {"save.X[0]": 3.0}) == 6.0
+
+    def test_round_goes_the_way_the_game_rounds(self) -> None:
+        # JavaScript's `Math.round` takes .5 upwards, which Python's `round`
+        # does not: it takes .5 to the even number.
+        assert evaluate(parse("round(2.5)"), {}) == 3.0
+        assert evaluate(parse("round(3.5)"), {}) == 4.0
+
+
+class TestTheInstalledCorpus:
+    @pytest.mark.slow
+    def test_no_rule_computes_something_different(
+        self, real_decipherer: Decipherer | None
+    ) -> None:
+        """Every rule that is one returned expression, evaluated both ways.
+
+        The examples above prove the check can catch a mistake; this is the
+        check actually being run. A rule it cannot evaluate -- because the page
+        shows several statements, or because a read is spelled one way here and
+        another there -- is *not* counted as agreeing, which is why the count
+        is asserted as well as the disagreements.
+        """
+        if real_decipherer is None:
+            pytest.skip("the game is not installed")
+        source = load_bundle().data
+        rng = random.Random(20260829)
+        agreed = 0
+        differing = []
+        for function, _count in real_decipherer.names():
+            for branch in real_decipherer.keys(function):
+                expression = _returned(branch.body)
+                if expression is None:
+                    continue
+                rendered = real_decipherer.decipher(function, branch.key).formula
+                if not rendered.startswith("return ") or "\n" in rendered.strip():
+                    continue
+                bare = _LABEL.sub(lambda one: one.group(1), rendered)
+                try:
+                    bundle = convert(expression, source, RENAME)
+                    page = parse(bare.removeprefix("return ").strip())
+                except (Unsupported, RecursionError):
+                    continue
+                here: set[str] = set()
+                there: set[str] = set()
+                leaves(page, here)
+                leaves(bundle, there)
+                if here != there:
+                    continue
+                found = compare(page, bundle, rng)
+                if found is None:
+                    agreed += 1
+                else:
+                    differing.append(f"{function}.{branch.key}: {found}")
+        assert not differing, differing[:10]
+        assert agreed > 600, f"only {agreed} rules could be checked at all"
