@@ -160,6 +160,58 @@ That is the coverage this buys — an interpreter over the page's statement
 language (assignment, `if`/`elif`/`else`, `for … in range`, `break`, `return`)
 and the same for the bundle's. A bigger build than the expression evaluator was.
 
+## The oracle exists, and it is the game's own answers
+
+The maintainer, 2026-08-29, pointing at `sludgadin.idleonefficiency.com` — the
+same account whose saves these are. The page renders client-side and carries no
+numbers in its HTML, but **the repository already on disk does**:
+
+```
+Downloads/idleon-efficiency-main/idleon-efficiency-main/tests/results/*.json
+```
+
+29 files, **431 extracted values**, each recording the call and its answer:
+
+```json
+"arcane_upgrade_45_bonus": {
+  "expression": "idleon.callFunction(\"ArcaneType\", \"ArcaneUpgBonus\", 45, 0)",
+  "result": 6,
+  "description": "Arcane (tesseract) upgrade 45 bonus"
+}
+```
+
+**These are not another tool's computations.** `idleon.callFunction` is the
+game's own function, called on a live instance. So a disagreement means our rule
+is wrong, or the extraction is stale — not that two implementations differ. That
+is a genuinely stronger oracle than the in-game tooltips this brief asked for,
+because it is machine-readable and carries the exact call.
+
+Measured against our corpus:
+
+| | |
+| --- | ---: |
+| Values with a parseable call | 364 across 42 functions |
+| **Functions we have rules for** | **26 → 283 values checkable** |
+| No rule for — `ArcadeBonus`, `Companions`, `MainframeBonus`, `StampBonusOfTypeX`, 12 more | 16 → 81 values |
+
+The 81 are their own finding: either functions the decipherer never reached, or
+ones we name differently. **Say which before assuming the first.**
+
+### The pairing problem, which decides whether any of this works
+
+`ArcaneUpgBonus(45, 0) = 6` is true **of one account at one moment**. To
+reproduce it we must evaluate our rule against *that* save and *that* build:
+
+- The results are stamped `2026-08-24`. Which of the four saves was live then?
+  `latest.json` is the candidate and it is not proven — **check before pairing**.
+- Which of the 49 archived builds was installed on that date? A rule from a
+  different build may legitimately compute a different number.
+
+**A mismatched pair produces a disagreement that means nothing**, and it will
+look exactly like a defect. Establish the pairing first and state it; if it
+cannot be established for a value, that value is not usable and should be
+counted, not guessed at.
+
 ## And a cheaper check: does the answer look possible
 
 `nan`, `inf`, a negative where the rule computes a bonus or a count, a
@@ -178,7 +230,9 @@ on the page.
   run is not a rule that agrees; the existing tool is careful about this and so
   must this one be.
 - An absurdity sweep over the real saves, per rule.
-- If an oracle table arrives (below), a comparison against it.
+- **The oracle comparison**: our rule evaluated against the paired save, against
+  the game's recorded answer, for as many of the 283 as pair cleanly. Report
+  agreements, disagreements, and values that could not be paired — separately.
 
 ---
 
@@ -192,12 +246,12 @@ on the page.
 
 ## Still open — ask these, with worked examples
 
-- **Can observed in-game values be supplied?** A handful of bonus tooltips
-  screenshotted from this account would make an oracle table: the bot computes a
-  bonus from the save, the game says what it is, and a disagreement is a defect
-  found end to end. **Twenty such values would be worth more than the whole
-  absurdity sweep**, and the answer decides whether Part C is *"find impossible
-  answers"* or *"check answers against the game"*.
+- ~~Can observed in-game values be supplied?~~ **Answered 2026-08-29 and better
+  than asked for**: 431 of the game's own `callFunction` answers already sit in
+  `tests/results/`, 283 of them against functions we have rules for. Part C is
+  now *"check answers against the game"*. What remains open is whether a
+  **fresh** extraction against today's build is worth taking, which would remove
+  the pairing problem entirely.
 - **Does a save value ever promote a proposal on its own?** The brief says no.
   That is a recommendation, not a decision.
 - **Do the 493 constant-written flags get a save column at all,** or is "0 for

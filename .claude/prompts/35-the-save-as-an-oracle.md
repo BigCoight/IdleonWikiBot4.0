@@ -6,7 +6,7 @@
 | **Brief** | [`.claude/tasks/35-the-save-as-an-oracle.md`](../tasks/35-the-save-as-an-oracle.md) |
 | **Model** | **Opus** |
 | **Effort** | **L** (S under an hour, M a session, L more than one session) |
-| **Status** | **READY. Absorbs Task 36.** Four saves exist, one account, five months apart. Three parts: the loader, naming slots, running rules. |
+| **Status** | **READY. Absorbs Task 36.** Four saves and **431 of the game's own answers** already on disk; 283 checkable against rules we have. Three parts. |
 
 **Why this model.** A real value is the most persuasive evidence this project
 has ever had and the easiest to over-read. Four saves are **one account**, so a
@@ -14,10 +14,11 @@ slot at 0 may be content this player never reached -- and a name derived from
 that will look *more* convincing than anything the code produced, because it has
 a real number behind it. The brief's rule is that a value may refute a proposal
 alone but may support one only alongside code evidence; a worker that finds it
-too cautious will quietly produce a confident atlas nobody can trust. Part C
-carries a second trap: a save is one environment and a zeroed one, so treating
-it as a stronger fidelity check than 30 random draws would weaken the check
-while appearing to strengthen it.
+too cautious will quietly produce a confident atlas nobody can trust. Part C carries two more. A save is one environment and a zeroed one, so treating
+it as a stronger fidelity check than 30 random draws would weaken the check while
+appearing to strengthen it. And the oracle values are true of one account at one
+moment: pairing a 2026-08-24 answer with the wrong save or the wrong build
+produces a disagreement that means nothing and looks exactly like a defect.
 
 
 **Why this effort.** More than one session. A loader, an evidence pass over
