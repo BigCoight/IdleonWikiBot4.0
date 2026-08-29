@@ -1,18 +1,18 @@
 # Images the data does not name
 
-Generated from `1.20a` by `python -m idleonwikibot.tools.unnamed_images`. Nothing here is a binding: it is what the data says is missing, ranked by size.
+Generated from `1.20a` by `python -m idleonwikibot.core.tools.assets.unnamed_images`. Nothing here is a binding: it is what the data says is missing, ranked by size.
 
-**10,716 pictures have no name**, in 777 groups. The 1x copies are left out -- they are unnamed on purpose.
+**10,716 pictures have no name**, in 780 groups. The 1x copies are left out -- they are unnamed on purpose.
 
 | Verdict | Pictures | What it means |
 | --- | ---: | --- |
 | `bound` | 312 | a binding covers the family, and the table it counts through has fewer rows than the family has pictures |
-| `keyed` | 14 | the filename is an exact key in a repository, and no naming route asks it |
+| `keyed` | 50 | the filename is an exact key in a repository, and no naming route asks it |
 | `resource` | 17 | the game's own resource table holds this entry, and its name is blank |
-| `family` | 6,964 | a family of 8+ with no binding -- ranked in `asset-families.md` |
-| `none` | 3,409 | no family to count through, or one too small to be one |
+| `family` | 6,931 | a family of 8+ with no binding -- ranked in `asset-families.md` |
+| `none` | 3,406 | no family to count through, or one too small to be one |
 
-**3,409 pictures have nothing to count through** -- no family, or a family too small to be one -- so no binding can reach them and no route ever will. That is the honest ceiling. The other 7,307 are work: mostly the 6,964 in 8+ families that nobody has bound, which usually means the table they count through is one of the repositories still to port.
+**3,406 pictures have nothing to count through** -- no family, or a family too small to be one -- so no binding can reach them and no route ever will. That is the honest ceiling. The other 7,310 are work: mostly the 6,931 in 8+ families that nobody has bound, which usually means the table they count through is one of the repositories still to port.
 
 ## The 40 largest groups
 

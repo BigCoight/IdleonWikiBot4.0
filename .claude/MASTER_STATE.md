@@ -58,18 +58,18 @@ lines. This codebase does not need a sweeping restructure. Four specific places 
 | 04 | [Split `extract/runner.py`](tasks/done/04-runner-split.md) | [dispatch](prompts/done/04-runner-split.md) | Sonnet | M | ✅ **done** | `extract/runner.py`, `extract/sections.py`, `extract/report.py`, `extract/assets_pass.py`, `extract/resource_pass.py`, `extract/scene_pass.py` (all new except `runner.py`) |
 | 05 | [The changelog document](tasks/done/05-gui.md) | [dispatch](prompts/done/05-changelog-page.md) | Sonnet | M | ✅ **done** (absorbed by 01) | `docs/changelog/`, a jinja2 template |
 | 06 | [Simplify the logic output](tasks/done/06-logic-simplification.md) | [dispatch](prompts/done/06-logic-simplification.md) | **Opus** | L | ✅ **done** | `logic/rewrite.py`, `logic/simplify.py` (new), `logic/residue.py` (new), `logic/diff.py`, `logic/report.py`, `logic/markdown.py`, `cli.py` |
-| 07 | [The local app](tasks/done/07-local-app.md) | [dispatch](prompts/done/07-local-app.md) | Sonnet | L | ✅ **done** | `app/` (new), `templates/app/` (new), `cli.py`, `store/archive.py`, `diff/assets.py`, `logic/rules.py`, `logic/markdown.py`, `diff/logic.py`, `store/report.py`, `pyproject.toml` |
-| 08 | [Split `cli.py`, collapse the root, clean the codebase](tasks/done/08-codebase-cleanup.md) | [dispatch](prompts/done/08-codebase-cleanup.md) | **Opus** | L | ✅ **done** 2026-08-26 (absorbed 02) | `idleonwikibot/` (everything moved), `cli/` (new, 12 modules), `paths.py` (new), `tools/asset_family_report.py` (new), five doubled-up model/repo files split, `tests/test_cli.py` `test_paths.py` `test_imports.py` `test_asset_families.py` (new) |
+| 07 | [The local app](tasks/done/07-local-app.md) | [dispatch](prompts/done/07-local-app.md) | Sonnet | L | ✅ **done** | `app/` (new), `core/app/templates/` (new), `cli.py`, `store/archive.py`, `diff/assets.py`, `logic/rules.py`, `logic/markdown.py`, `diff/logic.py`, `store/report.py`, `pyproject.toml` |
+| 08 | [Split `cli.py`, collapse the root, clean the codebase](tasks/done/08-codebase-cleanup.md) | [dispatch](prompts/done/08-codebase-cleanup.md) | **Opus** | L | ✅ **done** 2026-08-26 (absorbed 02) | `idleonwikibot/` (everything moved), `cli/` (new, 12 modules), `paths.py` (new), `core/tools/assets/asset_family_report.py` (new), five doubled-up model/repo files split, `tests/test_cli.py` `test_paths.py` `test_imports.py` `test_asset_families.py` (new) |
 | 09 | [The coverage loops](tasks/09-port-gap.md) | [dispatch](prompts/09-port-gap.md) | **Opus** | L | 🔁 **open loop** — porting **130/159**, families **36/305**, atlas **5/28 keys** | `repos/`, `models/`, `tools/`, `overrides/` |
 | 10 | [The identification backlog](tasks/done/10-identification-backlog.md) | — | ~~Opus~~ | ~~L~~ | ➡️ **folded into 09** (decision 94) | — |
 | 11 | [Logic quality: expressions, names, honest diffs](tasks/done/11-expression-simplify.md) | [dispatch](prompts/done/11-expression-simplify.md) | **Opus** | L | ✅ **done** — 4.2.0, four phases | `logic/`, `diff/logic.py` |
 | 18 | [Link every name; file images by repository](tasks/done/18-name-everything.md) | [dispatch](prompts/done/18-name-everything.md) | **Opus** | L | ✅ **done** — 4.7.0, six branches, phases 1–5 | `export/images.py`, `repos/names.py`, `extract/resources.py`, `tools/` |
-| 19 | [Output a human can read](tasks/done/19-readable-output.md) | [dispatch](prompts/done/19-readable-output.md) | **Opus** | L | ✅ **done** — decisions 143–150 | `tools/questions.py`, `diff/`, `models/` |
+| 19 | [Output a human can read](tasks/done/19-readable-output.md) | [dispatch](prompts/done/19-readable-output.md) | **Opus** | L | ✅ **done** — decisions 143–150 | `core/tools/reports/questions.py`, `diff/`, `models/` |
 | 20 | [Run every command from the app](tasks/done/20-command-gui.md) | [dispatch](prompts/done/20-command-gui.md) | **Opus** | L | ✅ **done** — decisions 151–153, 20 runnable leaves | `app/`, `cli/` |
 | 21 | [One edit per line, and no broken slices](tasks/done/21-changelog-honesty.md) | [dispatch](prompts/done/21-changelog-honesty.md) | **Opus** | M | ✅ **done** | `diff/logic.py` |
 | 22 | [Three fixes: the idle frame, and two changelogs that hide the change](tasks/done/22-idle-off-by-one.md) | [dispatch](prompts/done/22-idle-off-by-one.md) | Sonnet | L | ✅ **done** — 4.25.9, all five criteria | `sprites/animate.py`, `diff/` |
 | 23 | [Wrap a whole rule so the change is findable](tasks/done/23-wrap-whole-rules.md) | — | ~~Sonnet~~ | ~~S~~ | ➡️ **folded into 22**, done with it | — |
-| 24 | [Infer the save slots from what the game writes](tasks/done/24-save-slots-from-writes.md) | [dispatch](prompts/done/24-save-slots-from-writes.md) | **Opus** | L | ✅ **done** — 4.26.0, **595 of 949** proposed, none bound | `tools/save_slots.py`, `overrides/save_indexes.toml` |
+| 24 | [Infer the save slots from what the game writes](tasks/done/24-save-slots-from-writes.md) | [dispatch](prompts/done/24-save-slots-from-writes.md) | **Opus** | L | ✅ **done** — 4.26.0, **595 of 949** proposed, none bound | `core/tools/saves/save_slots.py`, `overrides/save_indexes.toml` |
 | 25 | [Proposals you can see, and a suite you can run](tasks/done/25-proposals-and-suite.md) | [dispatch](prompts/done/25-proposals-and-suite.md) | Sonnet | M | ✅ **done** — 4.27.0; suite 63s → 29s | `logic/annotate.py`, `tests/conftest.py` |
 | 26 | [A death frame, a changelog that stays put, a diff that reports noise](tasks/done/26-walk-death-boundary.md) | [dispatch](prompts/done/26-walk-death-boundary.md) | Sonnet | L | ✅ **done** — all five parts | `sprites/`, `diff/`, `cli/` |
 | 27 | [The logic overhaul](tasks/done/27-computed-indices.md) | [dispatch](prompts/done/27-computed-indices.md) | **Opus** | L | ✅ **done** — 4.28.2, five parts (absorbed 28) | `logic/` |
@@ -80,16 +80,16 @@ lines. This codebase does not need a sweeping restructure. Four specific places 
 | 33 | [The changelog and the rule pages read](tasks/done/33-changelog-reads.md) | — | **Opus** | M | ✅ **done** 2026-08-28 — raised from a question, not dispatched; one layout for every rule this project shows, and a data page says a repeated finding once | `logic/layout.py` (moved), `logic/tokens.py` (moved), `diff/changelog.py`, `models/misc/asset.py` |
 | 32 | [Get the lost builds back from Steam](tasks/done/32-recover-old-builds.md) | [dispatch](prompts/done/32-recover-old-builds.md) | **Opus** | M | ✅ **done** — 4.35.0; **49 builds recovered, 1.00 to 1.20b**, all with pak | `extract/`, `archive/` |
 | 34 | Readable loops | — | **Opus** | M | ✅ **done** — merged; branch deleted 2026-08-29 | `logic/` |
-| 35 | [What a real save is worth](tasks/done/35-the-save-as-an-oracle.md) | [dispatch](prompts/done/35-the-save-as-an-oracle.md) | **Opus** | L | ✅ **done** (absorbed 36) — 148 refutations, value check 668 → **865 of 1,070**, **87 agreements with the game's own answers** | `outside_data/` (new), `save/` (new), `tools/statements.py` `statement_page.py` `statement_bundle.py` `oracle.py` `absurdity.py` (new), `tools/save_slots.py`, `tools/index_atlas.py`, `tools/questions.py`, `docs/` |
-| 37 | [The rest of the statement language](tasks/done/37-the-rest-of-the-statement-language.md) | [dispatch](prompts/done/37-the-rest-of-the-statement-language.md) | **Opus** | M | ✅ **done** — value check **865 → 973 of 1,070**, still **0 disagreements**; the remaining **97** are named and grouped, and **17 of them look like the two sides reading different slots** | `tools/value_bundle.py`, `tools/statement_bundle.py`, `tools/statement_page.py`, `tools/statements.py`, `logic/simplify.py`, `logic/rewrite_statements.py`, `logic/rewrite_expressions.py`, `logic/annotate.py`, `logic/residue.py` |
-| 38 | [Ask the game ourselves](tasks/done/38-our-own-oracle.md) | — | **Opus** | L | ✅ **done** — not as briefed: the game's own code runs **offline** in Node, **237 rule functions**, **130 of 353** live answers reproduced exactly | `harness/` (new), `tools/harness_oracle.py` (new), `tools/oracle.py` |
-| 39 | [Check the rules against the harness](tasks/done/39-check-the-rules-against-the-harness.md) | — | **Opus** | L | ✅ **done** with 38 — **1,527 agree, 14 differ** across 337 rules; two evaluator defects found | `tools/rules_against_the_game.py` (new), `tools/value_eval.py` |
+| 35 | [What a real save is worth](tasks/done/35-the-save-as-an-oracle.md) | [dispatch](prompts/done/35-the-save-as-an-oracle.md) | **Opus** | L | ✅ **done** (absorbed 36) — 148 refutations, value check 668 → **865 of 1,070**, **87 agreements with the game's own answers** | `outside_data/` (new), `save/` (new), `core/tools/checks/statements.py` `statement_page.py` `statement_bundle.py` `oracle.py` `absurdity.py` (new), `core/tools/saves/save_slots.py`, `core/tools/reports/index_atlas.py`, `core/tools/reports/questions.py`, `docs/` |
+| 37 | [The rest of the statement language](tasks/done/37-the-rest-of-the-statement-language.md) | [dispatch](prompts/done/37-the-rest-of-the-statement-language.md) | **Opus** | M | ✅ **done** — value check **865 → 973 of 1,070**, still **0 disagreements**; the remaining **97** are named and grouped, and **17 of them look like the two sides reading different slots** | `core/tools/checks/value_bundle.py`, `core/tools/checks/statement_bundle.py`, `core/tools/checks/statement_page.py`, `core/tools/checks/statements.py`, `logic/simplify.py`, `logic/rewrite_statements.py`, `logic/rewrite_expressions.py`, `logic/annotate.py`, `logic/residue.py` |
+| 38 | [Ask the game ourselves](tasks/done/38-our-own-oracle.md) | — | **Opus** | L | ✅ **done** — not as briefed: the game's own code runs **offline** in Node, **237 rule functions**, **130 of 353** live answers reproduced exactly | `harness/` (new), `core/tools/checks/harness_oracle.py` (new), `core/tools/checks/oracle.py` |
+| 39 | [Check the rules against the harness](tasks/done/39-check-the-rules-against-the-harness.md) | — | **Opus** | L | ✅ **done** with 38 — **1,527 agree, 14 differ** across 337 rules; two evaluator defects found | `core/tools/checks/rules_against_the_game.py` (new), `core/tools/checks/value_eval.py` |
 | 36 | [Rules against a real save](tasks/done/36-rules-against-a-real-save.md) | — | ~~Opus~~ | ~~L~~ | ➡️ **folded into 35** (decision 94) | — |
-| 40 | [One way in: layout, CLI, app](tasks/40-one-way-in.md) | [dispatch](prompts/40-one-way-in.md) | **Opus** | L | — **ready, queueable** (absorbs 41) — three parts in order: `idleonwikibot/` is 14 folders and `tools/` is 30 files; the CLI scheme is **signed off 2026-08-29**; then the page that shows it | `idleonwikibot/` (everything moves), `cli/`, `app/`, `templates/app/` |
+| 40 | [One way in: layout, CLI, app](tasks/40-one-way-in.md) | [dispatch](prompts/40-one-way-in.md) | **Opus** | L | — **ready, queueable** (absorbs 41) — three parts in order: `idleonwikibot/` is 14 folders and `tools/` is 30 files; the CLI scheme is **signed off 2026-08-29**; then the page that shows it | `idleonwikibot/` (everything moves), `cli/`, `app/`, `core/app/templates/` |
 
 | 13 | [Back-fill the 93 historical bundles](tasks/done/13-historical-backfill.md) | [dispatch](prompts/done/13-historical-backfill.md) | ~~Opus~~ | ~~L~~ | ❌ **cancelled** (decision 71) | `store/`, `archive/`; reads `codefiles/` |
 | 14 | [Archived images are gzip, not PNG](tasks/done/14-blob-decompression.md) | [dispatch](prompts/done/14-blob-decompression.md) | ~~Opus~~ | ~~M~~ | ➡️ **absorbed by 16** (decision 86) | `store/blobs.py`, `store/capture.py`, `extract/pak.py`, `archive/blobs/` |
-| 15 | [Generate the developer question list](tasks/done/15-developer-questions.md) | [dispatch](prompts/done/15-developer-questions.md) | Sonnet | M | ✅ **done** | `tools/questions.py` (new), `docs/questions-for-the-developer.md`, `docs/questions-internal.md` (new), `overrides/save_containers.toml` (new), `repos/overrides.py` |
+| 15 | [Generate the developer question list](tasks/done/15-developer-questions.md) | [dispatch](prompts/done/15-developer-questions.md) | Sonnet | M | ✅ **done** | `core/tools/reports/questions.py` (new), `reports/questions-for-the-developer.md`, `reports/questions-internal.md` (new), `overrides/save_containers.toml` (new), `repos/overrides.py` |
 | 16 | [Archive the game's inputs; build `release`](tasks/done/16-archive-the-bundle.md) | [dispatch](prompts/done/16-archive-the-bundle.md) | **Opus** | L | ✅ **done** 2026-08-26 (absorbed 14; `release` now exists, so step 7 works) | `store/` (new: `versions.py`, `release.py`, `rederive.py`, `images.py`), `extract/images.py` (new), `export/images.py` (new), `cli.py`, `app/`, `diff/assets.py`, `overrides/versions.toml` (new), `changes/` |
 
 Effort: S under an hour, M a session, L more than one session.
@@ -102,7 +102,7 @@ is now done.
 ### Task 07 is done
 
 Built `app/` (a stdlib `http.server` app: `build_status.py`, `crossref.py`,
-`views.py`, `server.py`) and `templates/app/` (jinja2), wired in as
+`views.py`, `server.py`) and `core/app/templates/` (jinja2), wired in as
 `python -m idleonwikibot app`. Verified live against the real archive and the installed
 1.19 build in a browser -- changelog (1.18→1.19 matches the CLI's own 278
 changed rules, 5/61 repositories), rule browser (997 rules, residue filter
@@ -207,7 +207,7 @@ there is one working tree, so a long-held branch blocks every other task).
 **There are two 3.0 trees on disk.** `Desktop/IdleonWork/IdleonWikiBot3.0` is the maintainer's
 own, 120 repositories, stopped at the 2.28 era.
 `Desktop/IdleonWork/IdleonWikiBot3.0-master` is the fork, 165 repositories, current, and a **strict
-superset** -- `set(own) - set(fork)` is empty. `docs/still-to-port.md` was always
+superset** -- `set(own) - set(fork)` is empty. `reports/still-to-port.md` was always
 generated from the fork; the earlier gap analysis used the maintainer's tree. Decision 53 makes
 the fork the source and the denominator.
 
@@ -241,7 +241,7 @@ after load and 3.0 carried 22 of them, four attached to the wrong monster;
 3.0 discarded **19 of 122 boss attack damage values** to name collisions; and six
 monsters were published linking to `Blank`, a monster that does not exist.
 
-**Why the tracker missed them.** `docs/still-to-port.md` recorded what the
+**Why the tracker missed them.** `reports/still-to-port.md` recorded what the
 auto-generator *tried and could not prove*, not what is missing. Measured by
 instrumenting `survey`: of 165 candidates it recorded 38 and dropped **127 before
 any record** -- 51 already ported, 34 with dependencies, 12 reading two sections,
@@ -288,7 +288,7 @@ identified it and said explicitly it was its own task rather than a clause in 01
 
 **One finding folded into 08 rather than spawned.** Five files break
 one-repository-per-file and one-model-per-file. It is five files, so it does not
-deserve a board row, but it is not only style: `tools/port.py` matched on model
+deserve a board row, but it is not only style: `core/tools/port/port.py` matched on model
 module stems and those doubled-up files made it report three ported repositories
 as outstanding.
 
@@ -330,7 +330,7 @@ while `logic/markdown.py` writes the file as part of the pipeline's own output.
 
 | Alongside 06 | Verdict |
 | --- | --- |
-| **09** port gap | **Safe.** Nothing in `repos/`, `models/`, `tools/port.py` imports `logic/`. |
+| **09** port gap | **Safe.** Nothing in `repos/`, `models/`, `core/tools/port/port.py` imports `logic/`. |
 | **10** identification | **`scenes.mbs` is done and 06 has landed**, so the hold on the evidence-mining rounds is lifted. What 10 touched in `extract/` is `pak.py` and a new `scenes.py`, which is the seam with 04 — see below. |
 | **04** runner split | ✅ **done**. |
 | **02** cli package | **Now safe** — 06 landed and added its CLI surface. |
@@ -406,7 +406,7 @@ clearly marked heading rather than claiming a number.
 - `extract/evaluate.py` (512 lines) and most of `logic/rewrite.py` (480). One
   method per syntax node — long because the grammar is, cohesive, readable top to
   bottom. Splitting them spreads one subject across files for no gain.
-- ~~`tools/port.py`~~ — **no longer out of scope, and `survey` is no longer the
+- ~~`core/tools/port/port.py`~~ — **no longer out of scope, and `survey` is no longer the
   worst function in the tree.** Task 09 split it into `candidates` / `_spec` /
   `_only_section` / `_model_of` / `_mapping` / `_key`: **104 lines and 37 branches
   became 52 and 7**, and decision 55 answers Task 08's first open question — it is
@@ -461,7 +461,7 @@ Four put to the maintainer, all answered; the reasoning is in
 | Twenty a round, per decision 75? | **No cap this round.** 595 proposals, grouped by evidence kind rather than listed flat |
 
 **Now open, and it is a review rather than a question.** 595 save-slot proposals
-in `docs/save-slots.md` and 135 transcribed names in
+in `reports/save-slots.md` and 135 transcribed names in
 `overrides/save_indexes.toml`, none confirmed. Setting `verdict = "confirmed"` on
 an entry is what puts the name into the deciphered logic. 15 of the
 transcriptions name something the write-inference does not, and those are listed
@@ -596,14 +596,14 @@ Still open, and none of them blocking.
   `Spelunky[37] = CharismaBonus`, `HolesInfo[52] = MeasurementBonusTOTAL` keep
   their bindings meanwhile. One conversation, not a task.
 - **The first round of twenty asset-family proposals is waiting for review** in
-  `docs/asset-families.md`, under "This round". Only 53 of the 325 have evidence
+  `reports/asset-families.md`, under "This round". Only 53 of the 325 have evidence
   beyond their size, so this loop runs out of proposals after about three rounds
   and the remaining 272 need a different kind of evidence entirely.
 - **Where should the 3.0 fork live?** Decision 53 makes
   `IdleonWork/IdleonWikiBot3.0-master` the port source and
   the denominator of the coverage number, and `Downloads/` is not a place things
   are kept. If it is cleared, `tools/port_coverage` cannot run and the only record
-  of what is left to port is the last rendered `docs/still-to-port.md`. Moving it
+  of what is left to port is the last rendered `reports/still-to-port.md`. Moving it
   beside `IdleonWikiBot3.0` would settle it. Related: the local 3.0 tree is 45
   repositories behind the fork — is it still wanted for anything besides
   `NpcHead`'s three fields?
@@ -878,7 +878,7 @@ BRIEF: .claude/tasks/<NN>-<slug>.md
      that is what stops a question being reopened. Amend your brief to match.
    - Another worker live? Report decisions, do not number them -- 46 was claimed
      twice.
-   - What the game's data cannot settle -> `docs/questions-for-the-developer.md`.
+   - What the game's data cannot settle -> `reports/questions-for-the-developer.md`.
 
 4. WAIT YOUR TURN, THEN BRANCH.
    - **One working tree**, so a second worker waits rather than running beside
@@ -950,7 +950,7 @@ anything the maintainer should know.
 ## Working agreements
 
 - **Anything the bundle cannot settle goes to
-  `docs/questions-for-the-developer.md`**, with its evidence, rather than being
+  `reports/questions-for-the-developer.md`**, with its evidence, rather than being
   guessed or dropped (decision 67). The developer holds the master
   documentation; the list is asked in one go, not a question at a time.
 - Measure, do not assume. Every number in these documents came from running

@@ -27,7 +27,7 @@ global across this directory.
 hardcodes the path — `survey` and the coverage report take it as an argument.
 
 **54. The tracker measures coverage over every fork repository; the triage is hand-maintained in `overrides/port_map.toml` and machine-verified on every run.**
-- `docs/still-to-port.md` answered *"what did the generator choke on"*, which is a
+- `reports/still-to-port.md` answered *"what did the generator choke on"*, which is a
   different and much smaller question than *"what is missing"*. Measured: of 165
   fork repositories the generator recorded 38 and **dropped 127 before any
   record** — 51 as already ported and 76 through six unrecorded `continue`s.
@@ -39,7 +39,7 @@ hardcodes the path — `survey` and the coverage report take it as an argument.
   `DungEnhanceRepo → DungeonEnhancementRepo`, `EnemyDetailsRepo → MonsterRepo`,
   `TalentNameRepo → TalentRepo`.
 
-**55. `tools/port.py` is no longer throwaway.** It is the instrument the coverage
+**55. `core/tools/port/port.py` is no longer throwaway.** It is the instrument the coverage
 number is measured with, so it has to be readable. **Its silent `continue`s are
 the defect, not its length.**
 

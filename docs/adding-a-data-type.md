@@ -45,9 +45,9 @@ evaluator needs a new rule. See [architecture.md](architecture.md).
 Most sections are rows of `"a b c".split(" ")`. Bind each field to its column.
 
 ```python
-# models/world6.py
-from models.base import Model, column
-from models.types import Count, DisplayText
+# idleonwikibot/models/world6.py
+from idleonwikibot.models.base import Model, column
+from idleonwikibot.models.types import Count, DisplayText
 
 
 class JadeUpgrade(Model):
@@ -98,9 +98,9 @@ Points worth knowing:
 ## 3. Positional data — write the repository
 
 ```python
-# repos/world6.py
-from models.world6 import JadeUpgrade
-from repos.base import Repository
+# idleonwikibot/repos/world6.py
+from idleonwikibot.models.world6 import JadeUpgrade
+from idleonwikibot.repos.base import Repository
 
 
 class JadeUpgradeRepo(Repository[JadeUpgrade]):
@@ -130,8 +130,8 @@ class JadeUpgradeRepo(Repository[JadeUpgrade]):
 That is the whole thing. Use it:
 
 ```python
-from repos.version import Version
-from repos.world6 import JadeUpgradeRepo
+from idleonwikibot.repos.version import Version
+from idleonwikibot.repos.world6 import JadeUpgradeRepo
 
 version = Version("2.35")
 upgrades = JadeUpgradeRepo.load(version)
@@ -165,10 +165,10 @@ No `column()`. Name the fields, and add an alias wherever the game's spelling is
 not what `to_camel` would produce:
 
 ```python
-# models/item.py
+# idleonwikibot/models/item.py
 from pydantic import Field
-from models.base import Model
-from models.types import Count, DisplayText, TitleText
+from idleonwikibot.models.base import Model
+from idleonwikibot.models.types import Count, DisplayText, TitleText
 
 
 class ItemDetail(Model):
@@ -187,7 +187,7 @@ class ItemDetail(Model):
 Build with `from_entry`, which also takes values that are not in the entry itself:
 
 ```python
-# repos/item.py
+# idleonwikibot/repos/item.py
 class ItemDetailRepo(Repository[ItemDetail]):
     sections = ITEM_SECTIONS
     category = "Item"

@@ -41,7 +41,7 @@ is 13 entries, from 26.
 ## Names, images and sprites
 
 **Shipped display names** reach 15 repositories (decision 109). Rows the game
-names nothing are listed in `docs/shipped-names.md` rather than hidden.
+names nothing are listed in `reports/shipped-names.md` rather than hidden.
 
 **Assets are catalogued and named through six routes** — item, family binding,
 the Stencyl resource table, the scene table, the sprite sheet's own animation
@@ -61,7 +61,7 @@ reconcile by file** (decision 127).
 walking, dying — beside the sheets themselves. Which sheet belongs to which
 monster comes out of `resources.mbs`; **the frame grid is the one thing the game
 does not ship**, so it is detected and audited against the envelope of twenty
-known-good cuts. `docs/sprite-grids.md` ranks them and
+known-good cuts. `reports/sprite-grids.md` ranks them and
 `overrides/sprite_grids.toml` always wins. **Pillow is the only dependency this
 took** (decision 134).
 
@@ -145,18 +145,18 @@ check on 49 labels nothing else could verify.
 
 ## Open loops — none of these finish
 
-**Porting: 130 of 159 (82%).** Tracked in `docs/still-to-port.md`; regenerate
-with `tools.port_coverage --source <fork>`. Blocked rows are counted by *why*.
+**Porting: 130 of 159 (82%).** Tracked in `reports/still-to-port.md`; regenerate
+with `core.tools.port.port_coverage --source <fork>`. Blocked rows are counted by *why*.
 
 **Asset families: 36 of 304 identified**, ranked with evidence in
-`docs/asset-families.md`. Some are excluded because another naming route already
-covers every file (decision 122). `docs/unnamed-images.md` goes at it from the
+`reports/asset-families.md`. Some are excluded because another naming route already
+covers every file (decision 122). `reports/unnamed-images.md` goes at it from the
 other end, with a measured verdict per group; **3,409 pictures have no family to
 count through at all, and that is the ceiling no binding moves.**
 
-**Ragged-section indices**, in `docs/unknown-indexes.md`.
+**Ragged-section indices**, in `reports/unknown-indexes.md`.
 
-**Save slots: proposed, none confirmed**, in `docs/save-slots.md`. The atlas
+**Save slots: proposed, none confirmed**, in `reports/save-slots.md`. The atlas
 holds 145 names across **5 of 28 keys** — the transcription stopped early, and
 ~53 names across 23 keys are still reachable. Four real saves **refute 148**
 proposals and **name none**. **1,420 slots are written somewhere in the bundle

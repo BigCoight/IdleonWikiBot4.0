@@ -201,7 +201,7 @@ than assumed.** The oldest save read with 1.00's table and with 1.20b's places t
 written by the **server** — the file-level form of the same fact that makes 848
 slots unnameable from code.
 
-**`docs/unknown-indexes.md` was 12 rows stale.** Regenerating gives 46 at 1.19
+**`reports/unknown-indexes.md` was 12 rows stale.** Regenerating gives 46 at 1.19
 *and* at 1.20b, **so the extra twelve are not a change in the game.**
 
 **Every disagreement the statement checker reported was its own defect**, found,

@@ -96,7 +96,7 @@ is overwhelming."*
 - Twelve modules each spelled `Path(__file__).resolve().parent.parent`. After the
   collapse **that expression means two different things** — from `app/server.py`
   the package, from `store/archive.py` the checkout — and **at a call site the
-  difference is invisible**. `tools/port.py` proved it: one `NEW` carried both.
+  difference is invisible**. `core/tools/port/port.py` proved it: one `NEW` carried both.
 - `tests/test_paths.py` pins each, including that `ARCHIVE_ROOT` is **not** under
   `GENERATED_ROOT`.
 

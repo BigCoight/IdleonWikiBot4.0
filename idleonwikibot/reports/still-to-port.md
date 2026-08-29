@@ -20,7 +20,7 @@ checked to read, and the report raises rather than renders if it does not.
 Regenerate with:
 
 ```bash
-python -m idleonwikibot.tools.port_coverage --source C:/Users/AJZul/Desktop/IdleonWork/IdleonWikiBot3.0-master --version 1.19
+python -m idleonwikibot.core.tools.port.port_coverage --source C:/Users/AJZul/Desktop/IdleonWork/IdleonWikiBot3.0-master --version 1.19
 ```
 
 | Bucket | Count |
@@ -272,6 +272,23 @@ port and are not counted above.
 
 | Repository |
 | --- |
+| `AccountWideQuestRepo` |
+| `ArmoryUpgradeRepo` |
 | `AssetRepo` |
+| `ExoticMarketRepo` |
+| `GameClassRepo` |
 | `GuildIconRepo` |
+| `GuildTaskRepo` |
+| `MainQuestRepo` |
+| `MapSceneRepo` |
+| `MineheadUpgradeRepo` |
+| `OccurrenceRepo` |
+| `OrbletMarketRepo` |
+| `RoyalResourceRepo` |
+| `SkillRepo` |
+| `SteamAchieveRepo` |
+| `SteamAchievementRepo` |
 | `TitanRepo` |
+| `TowerTraitRepo` |
+| `VialRepo` |
+| `WorshipRepo` |

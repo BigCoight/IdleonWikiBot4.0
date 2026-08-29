@@ -1,28 +1,27 @@
 # Save-slot and ragged-index questions -- internal notes
 
-What the public question list at `docs/questions-for-the-developer.md`
+What the public question list at `reports/questions-for-the-developer.md`
 deliberately leaves out: which outstanding repositories an answer would
 affect. Computed from the same pass over the deciphered logic, so the two
 documents cannot drift apart. Not for the developer -- this names this
 project's own repositories.
 
-Build `1.20a`. **2** save containers already answered (DNSM=cache, DummyNumbersStatManager=cache).
+Build `1.19`. **2** save containers already answered (DNSM=cache, DummyNumbersStatManager=cache).
 
 ## Save containers still open
 
-- `PixelHelperActor`: 329 sites, 18 slots
+- `PixelHelperActor`: 326 sites, 18 slots
 - `OptionsListAccount`: 242 sites, 120 slots
 - `Holes`: 229 sites, 23 slots
 - `UserInfo`: 105 sites, 1 slots
 - `DummyList`: 105 sites, 2 slots
-- `Spelunk`: 85 sites, 20 slots
-- `Lv0`: 81 sites, 15 slots
+- `Lv0`: 80 sites, 15 slots
+- `Spelunk`: 75 sites, 19 slots
 - `Sailing`: 51 sites, 3 slots
 - `GemItemsPurchased`: 48 sites, 24 slots
 - `Ninja`: 38 sites, 6 slots
 - `AnvilPAstats`: 32 sites, 5 slots
 - `Sushi`: 29 sites, 7 slots
-- `RoyalG`: 29 sites, 7 slots
 - `DungUpg`: 28 sites, 5 slots
 - `Tasks`: 27 sites, 4 slots
 - `GamingSprout`: 27 sites, 4 slots
@@ -162,11 +161,8 @@ The sampled values live here rather than in the public document. The person that
 ### `ArmoryUpg`
 
 - `ArmoryUpg` column 3 -- TieredUpgrade.x1 (ArmoryUpgradeRepo)
-  - `0`, `0`, `0`, `0`, `0`, `0`
 - `ArmoryUpg` column 7 -- TieredUpgrade.x2 (ArmoryUpgradeRepo)
-  - `0`, `0`, `0`, `0`, `0`, `0`
 - `ArmoryUpg` column 8 -- TieredUpgrade.x3 (ArmoryUpgradeRepo)
-  - `0`, `0`, `0`, `0`, `0`, `0`
 
 ### `BubbaUpg`
 
@@ -232,7 +228,7 @@ The sampled values live here rather than in the public document. The person that
 ### `CompanionDB`
 
 - `CompanionDB` column 3 -- Companion.x1 (CompanionRepo)
-  - `-66`, `-31`, `-26`, `-19`, `-6`, `0`
+  - `-53`, `-31`, `-26`, `-19`, `-6`, `0`
 - `CompanionDB` column 4 -- Companion.x2 (CompanionRepo)
   - `-22`, `6`, `16`, `20`, `0`, `0`
 - `CompanionDB` column 5 -- Companion.x3 (CompanionRepo)
@@ -401,15 +397,10 @@ The sampled values live here rather than in the public document. The person that
 ### `OrbletMarket`
 
 - `OrbletMarket` column 1 -- OrbletMarketUpgrade.x1 (OrbletMarketRepo)
-  - `2`, `3`, `5`, `10`, `25`, `20`
 - `OrbletMarket` column 2 -- OrbletMarketUpgrade.x2 (OrbletMarketRepo)
-  - `50`, `1.08`, `1.120`, `1.250`, `1.250`, `1.125`
 - `OrbletMarket` column 3 -- OrbletMarketUpgrade.x3 (OrbletMarketRepo)
-  - `5`, `200`, `100`, `50`, `50`, `100`
 - `OrbletMarket` column 4 -- OrbletMarketUpgrade.x4 (OrbletMarketRepo)
-  - `1`, `5`, `1`, `1`, `4`, `1`
 - `OrbletMarket` column 5 -- OrbletMarketUpgrade.x5 (OrbletMarketRepo)
-  - `1`, `1`, `1`, `4`, `1`, `1`
 
 ### `Owlz`
 
@@ -459,13 +450,9 @@ The sampled values live here rather than in the public document. The person that
 ### `RoyalResources`
 
 - `RoyalResources` column 0 -- RoyalResource.x1 (RoyalResourceRepo)
-  - `93`, `197`, `327`, `343`, `467`, `395`
 - `RoyalResources` column 1 -- RoyalResource.x2 (RoyalResourceRepo)
-  - `361`, `151`, `115`, `281`, `403`, `198`
 - `RoyalResources` column 2 -- RoyalResource.x3 (RoyalResourceRepo)
-  - `1000000`, `15000`, `1500`, `50000`, `50000`, `30000`
 - `RoyalResources` column 3 -- RoyalResource.x4 (RoyalResourceRepo)
-  - `5`, `3`, `3`, `3`, `5`, `0`
 
 ### `SigilDesc`
 
