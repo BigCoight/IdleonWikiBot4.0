@@ -3,8 +3,43 @@
 The whole workflow is: **write a model, write a repository, done.** Extraction has
 already turned the game bundle into JSON, so you never touch JavaScript.
 
-This walks through both shapes the game data comes in. Read the positional one
-first even if yours is keyed; it explains the parts they share.
+## The three folders you write in
+
+```
+idleonwikibot/
+  models/       <- one model per file: a row, validated
+  repos/        <- one repository per file: a table
+  overrides/    <- anything a human worked out, as TOML
+  core/         <- the machinery. You do not need to open this.
+  reports/      what the tools write for you to read
+  paths.py
+```
+
+That is the whole map. Everything under `core/` -- extraction, export, the
+logic rewriter, the archive, the app, the CLI -- runs without you touching it.
+Repositories are **discovered** by walking `repos/`, so nothing is registered by
+hand and adding a file is the whole of adding a data type.
+
+## Or let the command write the first draft
+
+```bash
+python -m idleonwikibot new-repo JadeUpgrade --section JadeUpg --area world6
+```
+
+It reads the real section, takes row 0, and writes the model, the repository and
+a test with **one `column(n)` per cell, carrying that cell's actual value beside
+it as a comment**. The three files pass `pytest`, `ruff` and `mypy` as generated.
+
+What it deliberately does *not* do is guess types. Every field comes out as
+`DisplayText` with a `TODO`, because a column of `"500"` looks like a `Count`
+and a column of `"0"` looks like a `Flag` and both readings are wrong often
+enough to matter -- see section 4's `lvReqToCraft`, where 3.0 guessed and
+recorded a crafting level of -1 for 82 items. Naming the columns and choosing
+their types is the part only a person can do; the rest is typing.
+
+The sections below are what you are filling in, and are worth reading once
+whether or not you use the command. Read the positional shape first even if
+yours is keyed; it explains the parts they share.
 
 ---
 
@@ -14,7 +49,7 @@ Extraction discovers sections rather than being told about them, so the odds are
 yours is already sitting in `generated/sections/<version>/`.
 
 ```bash
-python -m idleonwikibot sections --version 2.35 --match jade
+python -m idleonwikibot sections --match jade
 ```
 
 ```
@@ -31,7 +66,7 @@ Open `generated/sections/2.35/JadeUpg.json` and look at a row:
 If it is *not* there, check whether the extractor saw it but could not evaluate it:
 
 ```bash
-python -m idleonwikibot sections --version 2.35 --failed | grep -i jade
+python -m idleonwikibot sections --failed | grep -i jade
 ```
 
 A failure names the JavaScript construct and the byte offset in the bundle. Most
@@ -306,9 +341,14 @@ Then run the gate:
 
 ## Checklist
 
-1. Find the section: `python -m idleonwikibot sections --version <v> --match <name>`
-2. Model in `idleonwikibot/models/`, with `column()` for rows or aliases for keyed entries
-3. Repository in `idleonwikibot/repos/`, with `sections` and `build()`
+1. Find the section: `python -m idleonwikibot sections --match <name>`
+   (no `--version` needed -- it uses the newest capture and says which)
+2. Draft the three files: `python -m idleonwikibot new-repo <Name> --section <Section>`
+3. Name the columns and pick their types, reading the values the draft left
+   beside each one
 4. Dependencies as annotated attributes
-5. A test with a fixture section
+5. Make the test say something -- the generated one only checks the row parsed
 6. `pytest`, `ruff check .`, `mypy`
+
+Every command is listed in [commands.md](commands.md), which is generated from
+the parser itself by `python -m idleonwikibot commands --write`.
