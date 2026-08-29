@@ -436,7 +436,7 @@ question instead refused 14 of the 15 reads worth naming.**
 **A comma list is one value in a value position and several statements in a statement position.** 17 rules were rendered with a newline inside a bracket, so **neither line balanced and neither was anything a later pass could read either.**
 
 **Nothing in this task drops anything the game does, and that is measured.**
-`tools/against_bare.py` takes every `_customBlock_` call, every `getGameAttribute`
+`core/tools/checks/against_bare.py` takes every `_customBlock_` call, every `getGameAttribute`
 read and every string literal off the parse tree of each branch and looks for it
 in that branch's own rendered text: **0 missing of each, across all 1,070 rules.**
 
@@ -480,7 +480,7 @@ The question means two things: of the cache it asks whether a value has been
 - **The limit is measured: deciding from the unfollowed name cost 21 rules.**
   Hence "provable root or nothing" rather than "not the cache". Four rules stay
   unchecked, and the maintainer chose that over moving the split into
-  `tools/statements.py`, which both sides share.
+  `core/tools/checks/statements.py`, which both sides share.
 
 **An index annotation is stripped of the characters that end an argument.**
 `Talent(1, 289 = WOAH, THAT WAS FAST!)` — the comma splits the argument the

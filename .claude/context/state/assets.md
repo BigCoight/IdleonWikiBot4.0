@@ -79,7 +79,7 @@ names Stencyl's table gives them —
 
 ## The unnamed sweep
 
-`docs/unnamed-images.md`. **The ceiling is 3,409** — pictures with no family to
+`reports/unnamed-images.md`. **The ceiling is 3,409** — pictures with no family to
 count through at all. Naming work does not move it; only porting does.
 
 ---
@@ -89,7 +89,7 @@ count through at all. Naming work does not move it; only porting does.
 **219 sheets cut, 610 animations written, 0 withheld, 0 unresolved.**
 
 The maintainer worked through all 76 uncertain grids by hand with
-`tools/grid_check.py`. **The detector was right about 75 of the 76** — the one it
+`core/tools/assets/grid_check.py`. **The detector was right about 75 of the 76** — the one it
 had wrong is `Dreadnaught Captain`, 5×6 where the sheet is 7×6.
 
 ### The grid is not in the game

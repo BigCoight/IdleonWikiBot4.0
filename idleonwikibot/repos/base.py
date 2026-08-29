@@ -31,7 +31,7 @@ import typing
 from abc import ABC, abstractmethod
 from typing import Any, get_type_hints
 
-from idleonwikibot.extract.errors import SectionNotFound
+from idleonwikibot.core.extract.errors import SectionNotFound
 from idleonwikibot.models.base import Model
 from idleonwikibot.repos.names import NameSource, ShippedNames
 from idleonwikibot.repos.overrides import is_placeholder

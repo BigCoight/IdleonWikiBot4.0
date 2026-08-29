@@ -11,9 +11,9 @@ import math
 
 import pytest
 
-from idleonwikibot.tools.absurdity import _arguments, judge
-from idleonwikibot.tools.oracle import _literal, _parse, _split, compare
-from idleonwikibot.tools.value_eval import Undecidable, _number
+from idleonwikibot.core.tools.checks.absurdity import _arguments, judge
+from idleonwikibot.core.tools.checks.oracle import _literal, _parse, _split, compare
+from idleonwikibot.core.tools.checks.value_eval import Undecidable, _number
 
 
 def test_a_recorded_call_is_read_as_a_function_a_branch_and_its_arguments() -> None:

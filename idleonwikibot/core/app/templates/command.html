@@ -1,0 +1,243 @@
+{% extends "base.html" %}
+{% block title %}{{ spec.name }}{% endblock %}
+{% block content %}
+<p class="dim"><a href="/commands">&larr; Commands</a></p>
+<h1><code>{{ spec.name }}</code></h1>
+{% if spec.help %}<p>{{ spec.help }}</p>{% endif %}
+
+{% if spec.unclassified %}
+<div class="destructive">
+  <p><strong>This command has not been classified.</strong></p>
+  <p>Nothing has recorded what it writes, so it is treated as though it reaches
+     the archive and needs typed confirmation. That is deliberate: refusing to
+     serve it would make adding a command break the app, and treating it as
+     harmless would let a new <code>forget</code> arrive as a one-click button.</p>
+  <p class="dim">Classify it in <code>core/app/commands.py</code>.</p>
+</div>
+{% elif spec.tier.value == "writes-archive" %}
+<div class="destructive">
+  <p><strong>This writes to <code>archive/</code>.</strong></p>
+  <p>That is the one directory in this repository with no second copy. Steam
+     overwrites the game bundle in place, so a build whose inputs were not kept
+     on the day cannot be fetched again -- and 49 captures were destroyed once
+     already, by a junction followed by <code>git worktree remove --force</code>.</p>
+  <p>You will be asked to type back the name of what this touches before it
+     runs. Not an OK button: typing <code>1.21</code> is an act about that
+     capture, where clicking OK is an act about nothing.</p>
+</div>
+{% elif spec.tier.value == "writes-generated" %}
+<p class="note">Writes under <code>generated/</code>, which two commands rebuild
+   from the installed game. Nothing here is lost for good.</p>
+{% else %}
+<p class="note">Reads and prints. Nothing is written.</p>
+{% endif %}
+
+{% if versions %}
+<datalist id="archived-versions">
+  {% for choice in versions %}
+  <option value="{{ choice.label }}" label="{{ choice.summary }}{% if choice.newest %} -- newest{% endif %}"></option>
+  {% endfor %}
+</datalist>
+{% endif %}
+
+<form id="form">
+<input type="hidden" name="command" value="{{ spec.name }}">
+<table>
+{% for arg in spec.args %}
+{% if arg.dest != "force" %}
+<tr>
+  <td style="white-space: nowrap">
+    {% if arg.positional %}<code>{{ arg.dest }}</code>{% else %}<code>{{ arg.flag }}</code>{% endif %}
+    {% if arg.required %}<span class="warn">*</span>{% endif %}
+  </td>
+  <td>
+    {% if arg.kind.value == "flag" %}
+      <label><input type="checkbox" name="{{ arg.dest }}" value="on"> yes</label>
+    {% elif arg.kind.value == "optional-value" %}
+      <label><input type="radio" name="{{ arg.dest }}__mode" value="omit" checked> do not pass</label>
+      <label><input type="radio" name="{{ arg.dest }}__mode" value="bare"> pass on its own</label>
+      <label><input type="radio" name="{{ arg.dest }}__mode" value="value"> pass with</label>
+      <input type="text" name="{{ arg.dest }}" size="28" placeholder="a path">
+    {% elif arg.dest == "version" and versions %}
+      {# Not a free text box. `--version` names an archived build (decision 172),
+         so the archive's own labels are offered, each with what its capture can
+         serve. A `datalist` rather than a `<select>`: a build that is not
+         captured yet still has to be typeable, because `archive capture
+         --version 1.21` names one that by definition is not there. #}
+      {# `--version` means two different things by tier, and the hint has to
+         say which. On the read side it selects a build and empty means the
+         newest capture (Rule 4). On `update` and `archive capture` it NAMES a
+         build that by definition is not captured yet, and empty means the name
+         is derived from the build's own RANDOlist (Rule 3). Telling a person
+         that leaving `update --version` empty gets them 1.20b would be telling
+         them the opposite of what happens. #}
+      {% set names_a_build = spec.tier.value == "writes-archive" %}
+      <input type="text" name="{{ arg.dest }}" size="34" list="archived-versions"
+             autocomplete="off"
+             placeholder="{% if names_a_build %}leave empty -- read from the build{% else %}newest capture: {{ versions[0].label }}{% endif %}">
+      <div class="dim" style="font-size: 0.85em">
+        {% if names_a_build %}
+          Leave it empty. The build states its own version in
+          <code>RANDOlist</code> and a hotfix takes the next unused letter, so
+          this is an override for when that inference is wrong.
+        {% else %}
+          Leave it empty for the newest capture, <code>{{ versions[0].label }}</code>.
+        {% endif %}
+        The {{ versions|length }} archived labels are offered as you type.
+      </div>
+    {% else %}
+      <input type="text" name="{{ arg.dest }}" size="34"
+             {% if arg.value_type == "int" %}inputmode="numeric"{% endif %}
+             placeholder="{{ arg.value_type }}{% if arg.default %} -- default {{ arg.default }}{% endif %}">
+    {% endif %}
+  </td>
+  <td class="dim">{{ arg.help }}</td>
+</tr>
+{% endif %}
+{% endfor %}
+</table>
+
+{% for arg in spec.args %}{% if arg.dest == "force" %}
+<p class="warn" style="border: 1px solid var(--warn); border-radius: 4px; padding: 0.6rem">
+  <label><input type="checkbox" name="force" value="on" id="force"> <code>--force</code></label><br>
+  {{ arg.help }}<br>
+  <span class="dim">Ticking this makes the run ask for typed confirmation whatever
+  else is set. It is not a box to tick in passing.</span>
+</p>
+{% endif %}{% endfor %}
+
+<p id="confirm-block" style="display: none">
+  <label>Type <code id="confirm-what"></code> to confirm:
+    <input type="text" name="confirm" id="confirm" size="20" autocomplete="off"></label>
+</p>
+
+<p>
+  <button type="submit" id="go"
+          class="{{ 'danger' if spec.tier.value == 'writes-archive' or spec.unclassified else '' }}">
+    Run {{ spec.name }}</button>
+  <span id="line" class="mono dim"></span>
+</p>
+</form>
+
+<pre id="output" class="stream" style="display: none; max-height: 60vh; overflow-y: auto"></pre>
+<p id="after" style="display: none"></p>
+
+<script>
+const NAME = {{ spec.name|tojson }};
+const CONFIRM_BY = {{ spec.confirm_by|list|tojson }};
+const NEEDS_CONFIRM = {{ (spec.tier.value == "writes-archive")|tojson }};
+
+const form = document.getElementById("form");
+const output = document.getElementById("output");
+const after = document.getElementById("after");
+
+// An error and a progress line read the same before this. Classified from the
+// text the subprocess actually wrote -- the CLI's own conventions, not a
+// protocol invented for the page: `error:` is what `cli.common.fail` prints,
+// `!!!!` is the unmissable fallback block, `[###` is a real progress bar.
+function classOf(line) {
+  if (line.startsWith("[exit ")) {
+    return line.startsWith("[exit 0") ? "line-exit-ok" : "line-exit-bad";
+  }
+  if (/^\s*error:/.test(line) || line.startsWith("Traceback")) return "line-error";
+  if (line.startsWith("!")) return "line-warn";
+  if (/^\s*WARNING/.test(line)) return "line-warn";
+  if (/^\s*\[[#-]+\]/.test(line)) return "line-bar";
+  return "";
+}
+
+function append(line) {
+  const span = document.createElement("span");
+  const kind = classOf(line);
+  if (kind) span.className = kind;
+  span.textContent = line + "\n";
+  output.appendChild(span);
+}
+
+function values() {
+  return new URLSearchParams(new FormData(form));
+}
+
+// What must be typed back. Mirrors `runner.confirmation_phrase`: the capture's
+// own label if a field carries one, the command's name otherwise. The server
+// checks this again -- this only decides whether to show the box.
+function phrase() {
+  const forced = (document.getElementById("force") || {}).checked;
+  if (!NEEDS_CONFIRM && !forced) return null;
+  const data = new FormData(form);
+  for (const dest of CONFIRM_BY) {
+    const typed = (data.get(dest) || "").trim();
+    if (typed) return typed;
+  }
+  return NAME;
+}
+
+function refresh() {
+  const wanted = phrase();
+  document.getElementById("confirm-block").style.display = wanted ? "" : "none";
+  document.getElementById("confirm-what").textContent = wanted || "";
+}
+
+form.addEventListener("input", refresh);
+refresh();
+
+form.addEventListener("submit", async (event) => {
+  event.preventDefault();
+  const button = document.getElementById("go");
+  button.disabled = true;
+  output.style.display = "";
+  output.textContent = "";
+  after.style.display = "none";
+
+  let response;
+  try {
+    response = await fetch("/run", {
+      method: "POST",
+      headers: {"Content-Type": "application/x-www-form-urlencoded"},
+      body: values(),
+    });
+  } catch (err) {
+    output.textContent = "Could not reach the server: " + err;
+    button.disabled = false;
+    return;
+  }
+
+  if (!response.ok) {
+    output.textContent = await response.text();
+    button.disabled = false;
+    return;
+  }
+
+  // Read as it arrives rather than awaiting response.text(): `update` takes
+  // minutes, and a page that shows nothing until it finishes cannot be told
+  // from one that has hung.
+  const reader = response.body.getReader();
+  const decoder = new TextDecoder();
+  let pending = "";
+  for (;;) {
+    const {done, value} = await reader.read();
+    if (done) break;
+    // stream: true so a multi-byte character split across two chunks is held
+    // back rather than decoded as two replacement characters.
+    pending += decoder.decode(value, {stream: true});
+    // Whole lines only. A line is classified by what it says, and half a line
+    // says the wrong thing -- "error" arriving in one chunk and the rest in the
+    // next would colour a line that is not one yet.
+    const lines = pending.split("\n");
+    pending = lines.pop();
+    for (const line of lines) append(line);
+    output.scrollTop = output.scrollHeight;
+  }
+  if (pending) append(pending);
+  button.disabled = false;
+
+  // `update` writes a changelog and the two halves have been separate until
+  // now: offer the page it just wrote. No arguments -- the changelog view
+  // defaults to the newest pair, which after a capture is the one just made.
+  if (NAME === "update" && output.textContent.includes("[exit 0")) {
+    after.style.display = "";
+    after.innerHTML = '<a href="/changelog">Open the changelog this run wrote</a>';
+  }
+});
+</script>
+{% endblock %}

@@ -7,7 +7,7 @@ from pathlib import Path
 
 import pytest
 
-from idleonwikibot.extract.errors import SectionNotFound
+from idleonwikibot.core.extract.errors import SectionNotFound
 from idleonwikibot.models.base import Model, column
 from idleonwikibot.models.types import Count, DisplayText
 from idleonwikibot.repos.base import DependencyCycle, Loader, Repository

@@ -1,0 +1,100 @@
+{% extends "base.html" %}
+{% block title %}Rules {{ label }}{% endblock %}
+{% block content %}
+<h1>Rules -- {{ label }}</h1>
+
+<form method="get" action="/rules">
+  <label>version <select name="version" onchange="this.form.submit()">
+    {% for v in versions %}<option value="{{ v.label }}" {% if v.label == label %}selected{% endif %}>{{ v.label }}</option>{% endfor %}
+  </select></label>
+</form>
+
+<p>
+  <input type="search" id="q" placeholder="search name, formula, calls, reads..." size="40">
+  <label><input type="checkbox" id="residue-only"> residue only</label>
+  <span id="count" class="dim"></span>
+</p>
+
+<div id="notice"></div>
+<div id="results" class="empty"><p>Reading {{ label }}&rsquo;s rules&hellip;</p></div>
+
+<script>
+const LABEL = {{ label|tojson }};
+let ALL = [];
+
+function esc(s) {
+  return String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+}
+
+function tag(cls, text) {
+  return `<span class="tag ${cls}">${esc(text)}</span>`;
+}
+
+function render(rows) {
+  const results = document.getElementById("results");
+  document.getElementById("count").textContent = rows.length + " of " + ALL.length + " rules";
+  // An empty region that says nothing reads as broken rather than as empty
+  // (awkwardness 6). The two ways of being empty are different questions --
+  // "this build has no rules archived" and "your search matched none" -- so
+  // they get different answers rather than one blank box.
+  if (!rows.length) {
+    results.className = "empty";
+    results.innerHTML = ALL.length
+      ? `<p><strong>No rule matches that.</strong></p>
+         <p>${ALL.length} rules are loaded for this build.
+            Clear the search, or untick "residue only".</p>`
+      : `<p><strong>This capture has no rules archived.</strong></p>
+         <p>They are written by
+            <code>python -m idleonwikibot logic --version ${LABEL} --markdown</code>,
+            and a capture taken before that ran has none.</p>`;
+    return;
+  }
+  results.className = "";
+  results.innerHTML = rows.map(r => `
+    <section id="${esc(r.name)}">
+      <h3>${esc(r.name)}${r.residue.length ? " " + r.residue.map(f => tag("residue", f)).join("") : ""}</h3>
+      ${r.params.length ? `<p class="dim">inputs: ${r.params.map(esc).join(", ")}</p>` : ""}
+      <pre>${esc(r.formula)}</pre>
+      ${r.calls.length ? `<p><strong>Uses:</strong> ${r.calls.map(c => tag("", c)).join("")}</p>` : ""}
+      ${r.state.length ? `<p><strong>Reads:</strong> ${r.state.map(c => tag("", c)).join("")}</p>` : ""}
+      ${r.follows_on_to.length ? `<p><strong>Follows on to:</strong> ${r.follows_on_to.map(n => `<a href="#${esc(n)}">${esc(n)}</a>`).join(", ")}</p>` : ""}
+    </section>
+  `).join("<hr>");
+}
+
+function apply() {
+  const q = document.getElementById("q").value.trim().toLowerCase();
+  const residueOnly = document.getElementById("residue-only").checked;
+  const rows = ALL.filter(r => {
+    if (residueOnly && !r.residue.length) return false;
+    if (!q) return true;
+    return r.name.toLowerCase().includes(q)
+      // The formula is laid out one read of the game to a line, so a phrase
+      // the reader can see whole may sit across a break. Searched with its
+      // whitespace collapsed, which is how it was searched when it was one line.
+      || r.formula.replace(/\s+/g, " ").toLowerCase().includes(q)
+      || r.calls.some(c => c.toLowerCase().includes(q))
+      || r.state.some(c => c.toLowerCase().includes(q));
+  });
+  render(rows);
+}
+
+let timer = null;
+function debounced() { clearTimeout(timer); timer = setTimeout(apply, 120); }
+document.getElementById("q").addEventListener("input", debounced);
+document.getElementById("residue-only").addEventListener("change", apply);
+
+fetch(`/api/rules/${encodeURIComponent(LABEL)}`)
+  .then(r => r.json())
+  .then(payload => {
+    ALL = payload.rules;
+    if (!payload.detailed) {
+      document.getElementById("notice").innerHTML =
+        '<p class="warn">This capture predates Uses/Reads/Inputs -- re-run '
+        + '<code>logic --markdown</code> and re-capture to see them.</p>';
+    }
+    apply();
+  })
+  .catch(err => { document.getElementById("results").textContent = "Failed to load: " + err; });
+</script>
+{% endblock %}

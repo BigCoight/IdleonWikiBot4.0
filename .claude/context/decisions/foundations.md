@@ -96,7 +96,7 @@ is overwhelming."*
 - Twelve modules each spelled `Path(__file__).resolve().parent.parent`. After the
   collapse **that expression means two different things** — from `app/server.py`
   the package, from `store/archive.py` the checkout — and **at a call site the
-  difference is invisible**. `tools/port.py` proved it: one `NEW` carried both.
+  difference is invisible**. `core/tools/port/port.py` proved it: one `NEW` carried both.
 - `tests/test_paths.py` pins each, including that `ARCHIVE_ROOT` is **not** under
   `GENERATED_ROOT`.
 
@@ -117,6 +117,13 @@ is overwhelming."*
 - `overrides/` being hand-edited was the argument for the root, and it loses to a
   package's own data belonging in the package. (`versions.toml` is written by
   `capture` anyway, so it was never purely hand-maintained.)
+
+**169-171 took the same move one level down**, and are recorded in
+`decisions/app.md` with the rest of Task 40. The short version: the machinery is
+in `idleonwikibot/core/` and only `models/`, `repos/` and `overrides/` -- the
+three folders a person adds to -- stay at the top. `tools/` groups into five
+subpackages. The generated reports leave `docs/` for `idleonwikibot/reports/`,
+so `docs/` is the manual and nothing else.
 
 **104. Command modules export `add_parser` and nothing else.**
 - Five of twelve carry more than one command, so a single `run` could never have

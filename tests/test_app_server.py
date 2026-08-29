@@ -18,10 +18,10 @@ from urllib.request import Request, urlopen
 
 import pytest
 
-from idleonwikibot.app import commands, runner
-from idleonwikibot.app.server import ArchiveServer, Handler
-from idleonwikibot.store.archive import Archive
-from idleonwikibot.store.entry import Artefact, VersionEntry
+from idleonwikibot.core.app import commands, runner
+from idleonwikibot.core.app.server import ArchiveServer, Handler
+from idleonwikibot.core.store.archive import Archive
+from idleonwikibot.core.store.entry import Artefact, VersionEntry
 
 MANIFEST = {"version": "1.19", "sections": [{"name": "S", "status": "extracted", "entries": 1}]}
 RULES = {"Fn.R": {"formula": "return 1", "calls": [], "state": [], "params": []}}
@@ -156,7 +156,10 @@ def test_an_archive_command_without_its_typed_confirmation_does_not_run(
     running_server: str, quiet_run_log: Path
 ) -> None:
     with pytest.raises(HTTPError) as caught:
-        _post(running_server, {"command": "update", "label": "9.99"})
+        # `version`, not `label`: the field is renamed (decision 172) and the
+        # behaviour is not. Posting an unknown field would now be refused as an
+        # unknown field, which would pass this test for the wrong reason.
+        _post(running_server, {"command": "update", "version": "9.99"})
     assert caught.value.code == 403
     assert "9.99" in caught.value.read().decode("utf-8")
     # Nothing ran, so nothing was logged. A refusal that still started the
@@ -172,12 +175,12 @@ def test_a_field_the_command_does_not_have_is_refused(running_server: str) -> No
 
 def test_a_second_run_while_one_is_in_flight_is_refused(running_server: str) -> None:
     with (
-        runner.claim("python -m idleonwikibot update --label 1.21"),
+        runner.claim("python -m idleonwikibot update --version 1.21"),
         pytest.raises(HTTPError) as caught,
     ):
         _post(running_server, {"command": "game"})
     assert caught.value.code == 409
-    assert "update --label 1.21" in caught.value.read().decode("utf-8")
+    assert "update --version 1.21" in caught.value.read().decode("utf-8")
 
 
 def test_only_the_run_route_answers_a_post(running_server: str) -> None:

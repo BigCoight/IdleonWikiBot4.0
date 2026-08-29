@@ -201,7 +201,7 @@ than assumed.** The oldest save read with 1.00's table and with 1.20b's places t
 written by the **server** — the file-level form of the same fact that makes 848
 slots unnameable from code.
 
-**`docs/unknown-indexes.md` was 12 rows stale.** Regenerating gives 46 at 1.19
+**`reports/unknown-indexes.md` was 12 rows stale.** Regenerating gives 46 at 1.19
 *and* at 1.20b, **so the extra twelve are not a change in the game.**
 
 **Every disagreement the statement checker reported was its own defect**, found,
@@ -309,3 +309,52 @@ second, riskier change bundled into a moves-not-rewrites task.
 that calls the writers. **Leaving them in `diff/` would make `logic/` reach into
 the comparison package for its own artefact** — backwards from every other
 dependency in the tree.
+
+---
+
+## Task 40, 2026-08-29
+
+**The bundle states its own version, in every capture there is.** `RANDOlist`
+carries the release banner and the banner names the version. Re-measured across
+the whole archive before anything was automated on it:
+
+```
+49 captures: 21 exact, 28 agree via hotfix suffix, 0 state nothing, 0 ambiguous
+```
+
+No bundle has two rows matching the pattern, so the single answer is never a coin
+toss. **The CLI's standing claim -- that the game reads its version from the
+server and so a name must be supplied -- was therefore false**, and it was
+repeated in nine places including `standards/architecture_patterns.md`. All
+corrected. What the bundle never states is the **hotfix letter**: `1.20b`'s
+bundle says `1.20` exactly as `1.20`'s does.
+
+**The app's browsers had been opening on the oldest build in the archive.**
+`views._default_version` read `reversed(archive.entries())`, which is capture
+order -- and since Task 32 re-captured 48 builds in one afternoon, capture order
+runs newest-first, so `reversed()` yielded `1.00`. Both browsers defaulted to
+1.00 while the picker beside them listed 1.20b at the top. `in_build_order`
+existed for exactly this and the changelog already used it; the app was missed.
+**Found by opening the page, not by reading it.**
+
+**The brief's second app awkwardness was wrong.** It said 22 commands rendered as
+a flat list ignoring their tiers. Measured in a browser: the page already carried
+four purpose headings and already showed each tier. The real weakness was that
+all three tiers were the same grey pill.
+
+**`tools/` clusters by imports, and two filename readings were wrong.**
+`where_used` reads like a report for a human and is nothing but a dependency of
+`port_coverage`; `shipped_names` is the same shape under `reports.questions`.
+
+**The four `against_bare*` modules are four different checks**, not four
+generations of one tool -- names, constants, operators, evaluated values, each
+docstring naming what the one before it cannot see. Not consolidated.
+
+**One reference was already dead before this task**, and is left alone because it
+lives in the historical record: `.claude/tasks/done/38-our-own-oracle.md` names
+`idleonwikibot.tools.live_oracle`, a module that exists nowhere in the tree.
+
+**A JavaScript syntax error that only a browser could find.** The command page's
+line classifier had its newline escapes mangled, so the whole script failed to parse
+and the form silently fell back to a GET. `pytest`, `ruff` and `mypy` were all
+green over it. Nothing in this project tests a template's JavaScript.

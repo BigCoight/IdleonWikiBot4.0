@@ -13,8 +13,8 @@ from pathlib import Path
 
 import pytest
 
-from idleonwikibot.diff.assets import diff_assets
-from idleonwikibot.export.images import (
+from idleonwikibot.core.diff.assets import diff_assets
+from idleonwikibot.core.export.images import (
     INDEX,
     LOOSE,
     OTHER,
@@ -24,20 +24,20 @@ from idleonwikibot.export.images import (
     export_images,
     from_store,
 )
-from idleonwikibot.extract.images import NotAnImage, png_dimensions, unpack
-from idleonwikibot.store.archive import Archive, ArchivedVersion, LabelConflict
-from idleonwikibot.store.blobs import BlobMismatch, ImageCache, digest_of
-from idleonwikibot.store.capture import GameInputs, capture
-from idleonwikibot.store.entry import Artefact, VersionEntry
-from idleonwikibot.store.rederive import CannotRederive, why_not
-from idleonwikibot.store.release import (
+from idleonwikibot.core.extract.images import NotAnImage, png_dimensions, unpack
+from idleonwikibot.core.store.archive import Archive, ArchivedVersion, LabelConflict
+from idleonwikibot.core.store.blobs import BlobMismatch, ImageCache, digest_of
+from idleonwikibot.core.store.capture import GameInputs, capture
+from idleonwikibot.core.store.entry import Artefact, VersionEntry
+from idleonwikibot.core.store.rederive import CannotRederive, why_not
+from idleonwikibot.core.store.release import (
     ReleaseError,
     next_version,
     read_fragment,
     read_versions,
     release,
 )
-from idleonwikibot.store.versions import LabelInUse, VersionLabel, VersionTable
+from idleonwikibot.core.store.versions import LabelInUse, VersionLabel, VersionTable
 
 #: A real 1x1 PNG. Every check in here decodes rather than sniffing eight bytes,
 #: because sniffing eight bytes is what let 16,232 unopenable files through.
@@ -471,7 +471,7 @@ def test_a_capture_with_no_bundle_says_so_rather_than_half_re_deriving(
 
 
 def test_a_report_states_which_artefacts_it_compared(tmp_path: Path) -> None:
-    from idleonwikibot.store.report import AT_THE_TIME, REDERIVED, Changelog
+    from idleonwikibot.core.store.report import AT_THE_TIME, REDERIVED, Changelog
 
     archive = archive_at(tmp_path)
     entry = VersionEntry(
@@ -488,7 +488,7 @@ def test_a_comparison_across_format_versions_warns_and_one_within_does_not(
     # Decision 96's whole payoff. Task 09 added two fields to the card model
     # after 1.19 was archived and the next report said `CardRepo: +1 ~272` when
     # the game had changed one card.
-    from idleonwikibot.store.report import Changelog
+    from idleonwikibot.core.store.report import Changelog
 
     archive = archive_at(tmp_path)
     old = archive.open(
@@ -508,7 +508,7 @@ def test_a_re_derived_comparison_does_not_warn_about_format_versions(
 ) -> None:
     # Re-derivation is the fix the warning points at, so a report that took it
     # has nothing left to warn about.
-    from idleonwikibot.store.report import REDERIVED, Changelog
+    from idleonwikibot.core.store.report import REDERIVED, Changelog
 
     archive = archive_at(tmp_path)
     old = archive.open(
@@ -726,7 +726,7 @@ def test_a_capture_is_stamped_with_the_format_version(tmp_path: Path) -> None:
 def test_rederiving_a_capture_with_no_bundle_raises(tmp_path: Path) -> None:
     archive = archive_at(tmp_path)
     entry = VersionEntry(sha256="aa" * 32, captured="", directory="a", label="1.19")
-    from idleonwikibot.store.rederive import rederive
+    from idleonwikibot.core.store.rederive import rederive
 
     with pytest.raises(CannotRederive, match="nothing to rebuild from"):
         rederive(archive, entry, tmp_path / "cache")
@@ -834,7 +834,7 @@ def test_two_families_may_not_land_in_one_directory(tmp_path: Path) -> None:
     # Cannot happen from the game's data -- these come from filenames the
     # filesystem already holds -- but putting one family's pictures in another's
     # folder is not something to find out from a wrong picture on a wiki.
-    from idleonwikibot.export import images as module
+    from idleonwikibot.core.export import images as module
 
     # Both sanitise to `A_b`: the illegal characters map to the same "_".
     assets = _png_assets("A:b0", "A:b1", "A?b0", "A?b1")

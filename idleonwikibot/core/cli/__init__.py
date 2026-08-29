@@ -1,0 +1,121 @@
+"""Command line entry point.
+
+3.0 was driven by editing ``main.py``, ``compare.py`` and ``testing.py`` by hand
+before each run, which meant the version numbers lived in source control history
+rather than in the command you typed. Here everything is an argument.
+
+The bundle is read straight out of the Steam install by default, so there is no
+copy-it-out-of-the-asar step. 3.0 needed the file extracted by hand, dropped in the
+project root, and run through prettier first.
+
+On patch day there is one command, ``update``: it reads the installed build, runs
+the whole pipeline over it, files the result in the archive, and prints what
+changed since the last capture. Everything else is that flow taken apart.
+
+One module per command, and registration is an explicit list rather than another
+walk of the package. The repositories are discovered because there are 150 of
+them and they are data; the commands are code, and the order they appear in
+``--help`` is a decision rather than an alphabetisation.
+
+Examples::
+
+    python -m idleonwikibot update                        # patch day, start to finish
+    python -m idleonwikibot game                          # what is installed, and is it captured
+    python -m idleonwikibot archive list                  # what has been captured
+    python -m idleonwikibot changelog                     # re-read the last two captures
+    python -m idleonwikibot images                        # the newest capture's art, readable
+    python -m idleonwikibot commands                      # every command, what it needs
+    python -m idleonwikibot release                       # assign the next version number
+
+    python -m idleonwikibot extract --version 1.19        # the archived 1.19 bundle
+    python -m idleonwikibot extract --bundle N.js         # or an explicit file
+    python -m idleonwikibot export                        # newest capture -> exported/
+    python -m idleonwikibot sections --version 1.19 --failed
+    python -m idleonwikibot new-repo JadeUpgrade --section JadeUpg
+
+    python -m idleonwikibot sections-diff 1.18 1.19        # what the bundle gained
+    python -m idleonwikibot data-diff 1.18 1.19            # which rows and fields moved
+    python -m idleonwikibot logic-diff 1.18 1.19           # which rules changed
+    python -m idleonwikibot assets-diff 1.18 1.19          # what art changed
+
+    python -m idleonwikibot logic --version 1.19                          # what logic exists
+    python -m idleonwikibot logic --version 1.19 ArbitraryCode             # its branches
+    python -m idleonwikibot logic --version 1.19 ArbitraryCode CrystalSpawn
+    python -m idleonwikibot logic --version 1.19 --markdown   # -> exported/1.19/logic/
+    python -m idleonwikibot app                               # all of it, in a browser
+
+**One word per concept** (decision 172). ``--version`` is always which build,
+and it is always resolved through the archive; a **pair** of builds is always two
+positionals; an explicit input file is always ``--bundle`` or ``--pak`` and never
+positional. On the read side ``--version`` is optional and means the newest
+capture, and the command says which it chose.
+"""
+
+from __future__ import annotations
+
+import argparse
+
+from idleonwikibot.core.cli import (
+    app,
+    archive,
+    changelog,
+    commands,
+    diff,
+    export,
+    extract,
+    game,
+    images,
+    logic,
+    new_repo,
+    recover,
+    release,
+    sections,
+    sprites,
+    sweep,
+    update,
+)
+from idleonwikibot.paths import EXPORTED_ROOT, SECTIONS_ROOT
+
+#: Every command module, in the order its commands should appear in ``--help``:
+#: the pipeline first, then the comparisons, then patch day. A module registers
+#: one command or a family of them, and sets its own handler, so nothing here
+#: has to know how many commands each one carries.
+COMMAND_MODULES = (
+    extract,
+    export,
+    logic,
+    sections,
+    new_repo,
+    diff,
+    game,
+    commands,
+    app,
+    update,
+    archive,
+    changelog,
+    images,
+    sprites,
+    recover,
+    sweep,
+    release,
+)
+
+__all__ = ["EXPORTED_ROOT", "SECTIONS_ROOT", "build_parser", "main"]
+
+
+def build_parser() -> argparse.ArgumentParser:
+    parser = argparse.ArgumentParser(
+        prog="idleonwikibot",
+        description="Extract Legends of Idleon game data from the shipped bundle.",
+    )
+    subcommands = parser.add_subparsers(dest="command", required=True)
+    for module in COMMAND_MODULES:
+        module.add_parser(subcommands)
+    return parser
+
+
+def main(argv: list[str] | None = None) -> int:
+    args = build_parser().parse_args(argv)
+    handler = args.handler
+    assert callable(handler)
+    return int(handler(args))

@@ -13,12 +13,12 @@ from typing import Any
 
 import pytest
 
-from idleonwikibot.extract.locate import find_definitions, parse
-from idleonwikibot.logic.annotate import Annotator
-from idleonwikibot.logic.dispatch import branches_of, find_branch, logic_functions
-from idleonwikibot.logic.report import Decipherer
-from idleonwikibot.logic.rewrite import Rewriter
-from idleonwikibot.logic.rewrite_base import plain_number
+from idleonwikibot.core.extract.locate import find_definitions, parse
+from idleonwikibot.core.logic.annotate import Annotator
+from idleonwikibot.core.logic.dispatch import branches_of, find_branch, logic_functions
+from idleonwikibot.core.logic.report import Decipherer
+from idleonwikibot.core.logic.rewrite import Rewriter
+from idleonwikibot.core.logic.rewrite_base import plain_number
 from idleonwikibot.repos.version import Version
 
 BUNDLE = b"""
@@ -367,18 +367,18 @@ class TestInlining:
 
 class TestPlainNumbers:
     def test_scientific_notation_becomes_digits(self) -> None:
-        from idleonwikibot.logic.rewrite_base import plain_number
+        from idleonwikibot.core.logic.rewrite_base import plain_number
 
         assert plain_number("2e3") == "2000"
         assert plain_number("86e3") == "86000"
 
     def test_small_fractions_stay_readable(self) -> None:
-        from idleonwikibot.logic.rewrite_base import plain_number
+        from idleonwikibot.core.logic.rewrite_base import plain_number
 
         assert plain_number("1e-5") == "0.00001"
 
     def test_ordinary_numbers_are_untouched(self) -> None:
-        from idleonwikibot.logic.rewrite_base import plain_number
+        from idleonwikibot.core.logic.rewrite_base import plain_number
 
         assert plain_number("7") == "7"
         assert plain_number("0.5") == "0.5"

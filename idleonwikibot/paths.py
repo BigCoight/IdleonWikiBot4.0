@@ -26,7 +26,13 @@ from pathlib import Path
 
 #: The `idleonwikibot` package itself. Anything shipped *as part of the code*
 #: hangs off this -- the jinja2 templates, and the model and repository files
-#: `tools/port.py` generates.
+#: `core/tools/port/port.py` generates.
+#:
+#: This module stays loose at the top of the package rather than moving under
+#: `core/` with the rest of the machinery, and that is the whole of decision
+#: 103 restated: this file exists because `parent.parent` meant two different
+#: things depending on a module's depth. Giving the module that settles depth a
+#: depth of its own is the mistake it was written to end.
 PACKAGE_ROOT = Path(__file__).resolve().parent
 
 #: The checkout. Everything a human maintains or the tools write for one --
@@ -65,8 +71,21 @@ ARCHIVE_ROOT = REPO_ROOT / "archive"
 #: `capture` as well as read, so it was never purely hand-maintained either.
 OVERRIDES_DIR = PACKAGE_ROOT / "overrides"
 
-#: Prose, plus the reports the tools write for a human to read.
+#: The manual: how to use this and how it works. Three hand-written pages and
+#: `commands.md`, which `commands --write` regenerates off the parser.
+#:
+#: The reports the tools write are deliberately *not* here -- see
+#: :data:`REPORTS_ROOT`. `docs/steam-manifests.md` is, and is the exception that
+#: shows the rule: a person pastes Steam console output into it and `sweep`
+#: reads it back, so it is an input a human maintains, not a generated one.
 DOCS_ROOT = REPO_ROOT / "docs"
+
+#: What the tools write for a human to read: a ranked proposal with its
+#: evidence, never a binding (decision 21). Inside the package rather than in
+#: `docs/`, because `docs/` is the manual and none of these are that -- a reader
+#: who wants to *use* the tool never opens one. `reports/README.md` says which
+#: tool writes which file, and that they are never hand-edited.
+REPORTS_ROOT = PACKAGE_ROOT / "reports"
 
 #: Evidence this project did not produce and cannot produce again: real cloud
 #: saves, and answers recorded from a running game. Committed for the same
@@ -97,5 +116,7 @@ ORACLE_ROOT = OUTSIDE_DATA / "oracle"
 #: writes them and nothing else reads them (decision 115).
 CHANGES_ROOT = REPO_ROOT / ".claude" / "changes"
 
-#: jinja2 templates. Part of the code, so inside the package.
-TEMPLATES_ROOT = PACKAGE_ROOT / "templates"
+#: jinja2 templates. Part of the code, so inside the package -- and inside the
+#: one package that renders them, because the app is the only thing with
+#: templates. A second consumer would move them back up; one does not.
+TEMPLATES_ROOT = PACKAGE_ROOT / "core" / "app" / "templates"

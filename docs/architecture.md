@@ -251,8 +251,8 @@ Everything else is listed with `namedBy: "Unnamed"` and no display name. There i
 real temptation to close that gap by matching family sizes against table sizes --
 127 of the 347 families match some repository exactly -- but `MineH` matching
 `StatueRepo` at 32 apiece means nothing, and a wrong name is indistinguishable from
-a right one once it reaches the wiki. `python -m idleonwikibot.tools.asset_families` writes
-`docs/asset-families.md`, which ranks the unbound families by evidence and prints a
+a right one once it reaches the wiki. `python -m idleonwikibot.core.tools.assets.asset_families` writes
+`reports/asset-families.md`, which ranks the unbound families by evidence and prints a
 paste-ready binding for the few where the game reads the repository's own section
 right where it builds the filename *and* the family is the right size to be that
 table. Both tests are needed: the summoning UI reads `SummonUPG` while drawing
@@ -345,8 +345,8 @@ plausible table.
 Two categories are still unnamed, and they are unnamed for different reasons:
 
 * **Ragged section entries** -- `CustomLists.HolesInfo[42]`. These are data tables,
-  so `tools.index_atlas` can find where the game reads them and infer a name. What
-  it cannot name is escalated to `docs/unknown-indexes.md`.
+  so `core.tools.reports.index_atlas` can find where the game reads them and infer a name. What
+  it cannot name is escalated to `reports/unknown-indexes.md`.
 * **Game-attribute slots** -- `save.Spelunk[46]`, `save.OptionsListAccount[607]`.
   These are *player save state*. Nothing in the shipped data says what slot 46
   holds; only the code that writes it does, and the atlas does not cover them at
@@ -418,8 +418,8 @@ starting from that sentence would have looked at the 22, found nothing, and clos
 the subject again.
 
 `extract/writes.py` collects them as AST nodes -- the assignment, its right-hand
-side, and the function it sits in -- and `tools/save_slots.py` ranks what that is
-worth into `docs/save-slots.md`. Measured on `f189f5ea7665`:
+side, and the function it sits in -- and `core/tools/saves/save_slots.py` ranks what that is
+worth into `reports/save-slots.md`. Measured on `f189f5ea7665`:
 
 | | Slots |
 | --- | ---: |
@@ -485,9 +485,10 @@ the same rule the `save.` prefix enforces one level up.
 reached; 144 of the constant-written slots read 0 everywhere and are counted
 rather than printed as evidence.
 
-**And a build can now be dated.** The game reads its version from the server, so
-nothing in a bundle says which build it is -- but `_event_PLAY` refuses to start
-unless the server agrees, and names the numbers it will accept. Across all 49
+**And a build can now be dated.** `RANDOlist` states the build's base version
+and never its hotfix letter (see `core/store/naming.py`), so a second, entirely
+independent route is worth having -- and `_event_PLAY` refuses to start unless
+the server agrees, and names the numbers it will accept. Across all 49
 archived builds those numbers rise strictly with the hand-assigned labels, from
 111 at 1.00 to 136 at 1.20b. That is an independent check on 49 labels nothing
 else in this project could verify, and it is what ties a save to a build.

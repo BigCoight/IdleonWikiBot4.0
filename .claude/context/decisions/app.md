@@ -249,3 +249,278 @@ them something that has gone wrong:
   file order is the build order.** `Archive.in_build_order` reads it.
 - A capture the table has never named **sorts after everything it has**, because it
   has no place in the sequence until somebody gives it one.
+
+---
+
+## One way in (Task 40, 2026-08-29)
+
+**169. The machinery lives in `idleonwikibot/core/`; only the three folders a person adds to stay at the top.**
+- Decision 102 collapsed the root from 26 entries to 12 and measured why: *"the
+  overwhelm is the nine Python packages."* The same thing had happened one level
+  down -- fourteen folders, of which three are what anybody adds to.
+- `models/`, `repos/`, `overrides/` stay. Eleven packages move. **Nothing is
+  flattened**: `logic/`, `store/`, `diff/` keep their names and contents.
+- **`core` over four alternatives, each rejected on evidence rather than feel:**
+  - `internal/` marks a boundary against outside importers, and decision 5 keeps
+    this codebase un-installable on purpose, so there are none. It also cost
+    twice as much: **15 of the 611 moving import lines break ruff's 90-column
+    limit under `internal`, against 7 under `core`.**
+  - `engine/` is already the game's own Stencyl/OpenFL runtime -- `extract/shims`
+    stubs it, `logic/residue` reports on it. One word would mean our machinery in
+    an import line and the game's runtime three lines below.
+  - `lib/` is where vendored code sits. Every line here is first-party.
+  - `pipeline/` is true of `extract/`, `export/`, `logic/` and false of `app/`,
+    `cli/`, `tools/`.
+- **The two most-typed prefixes get shorter, not longer.** `repos.base` (161
+  uses) and `models.base` (163) are untouched; the 627 moving references gain one
+  segment.
+- **`paths.py` stays loose**, and that is decision 103 restated: it exists because
+  `parent.parent` meant two different things at two depths, so giving the module
+  that settles depth a depth of its own is the mistake it ended.
+- **`templates/` moves to `core/app/templates/`.** The app is the only thing with
+  templates; a second consumer would move them back up, and there is not one.
+
+**170. `tools/` groups into five subpackages, by what each module imports.**
+- Thirty modules and 9,711 lines, the largest thing in the project. `checks/`
+  (15 modules, 4,205 lines), `assets/` (4), `saves/` (2), `port/` (3),
+  `reports/` (6).
+- **Grouped by imports, not filenames, and two filename readings were wrong.**
+  `where_used` looks like a report for a human; nothing runs it, and it exists
+  only because `port_coverage` imports it. `shipped_names` is the same shape
+  under `reports.questions`.
+- **The four `against_bare*` modules are not four generations of one tool** and
+  are explicitly not consolidated. They are one subject at four depths -- names,
+  constants, operators, evaluated values -- and each docstring names what the one
+  before it cannot see. `against_bare_values` exists precisely because the first
+  three are blind to a precedence error: `a + b * c` and `(a + b) * c` hold the
+  same names, the same numbers and the same operators.
+- The cost is honest and was weighed: every invocation gains two segments.
+- `core/tools/reports/` shares a noun with `reports/` at the package root, and
+  that is this tree's existing habit rather than a collision -- `logic/` writes
+  `exported/<v>/logic/`, `export/` writes `exported/`, `sprites/` writes
+  `.../Sprites/`. The written reports are markdown and are never imported, so no
+  import line is ambiguous.
+
+**171. `docs/` is the manual; the generated reports move to `idleonwikibot/reports/`.**
+- Measured: **11 of the 15 files in `docs/` were written by a tool**, one is a
+  hand-pasted input, three are prose. *"Look at it from the perspective of
+  another user -- they don't need to know things like questions for the dev,
+  questions internal, unknown indexes."*
+- `docs/` keeps `adding-a-data-type.md`, `architecture.md`, `steam-manifests.md`
+  and the generated `commands.md`.
+- **`steam-manifests.md` stays in `docs/` deliberately**, and it is the exception
+  that shows the rule: a person pastes Steam console output into it and `sweep`
+  reads it back, so it is an input a human maintains, not a report.
+- **`reports/` over `docs/internal/`, on the maintainer's call.** The objection
+  raised and dropped: 11 of the 12 are rewritten on every run, so they leave the
+  *package* dirty in git where they used to leave only `docs/`. That cost is real
+  and it is smaller than the name is worth -- decision 100 already had to give
+  `overrides/versions.toml` a header explaining that something writes it,
+  *"otherwise the next worker assumes the directory's convention"*, and a folder
+  called `reports/` cannot be mistaken for hand-maintained source. Its README
+  names which tool writes which file.
+
+---
+
+## The argument scheme (Task 40, the maintainer's, 2026-08-29)
+
+*"Clean up and unify the cli... we need to make all the cli arguments uniform."*
+Then: *"I actually want you to decide the CLI arguments... I want the GUI to
+follow."* Five rules, signed off before implementation.
+
+**172. Rule 1 -- one word per concept. Rule 2 -- a build resolves through the archive.**
+- **Which build is `--version`, everywhere.** A pair of builds is two
+  positionals. An explicit input file is `--bundle` or `--pak`, never positional.
+- `--version` wins because it was already the majority spelling and it is the
+  word a human uses. **`--label` is retired**: *label* is our internal term for
+  the annotation on a hash, and it leaked implementation into the command line.
+- The audit that prompted it: **`--version` was spelled one way and meant three
+  things** -- an archive label to `images`/`sprites`, a directory under
+  `sections/` to `export`/`validate`/`sections`, and a name for the annotator's
+  overrides to `extract`/`logic`, which read whatever bundle Steam had on disk.
+- **`--version 1.19` now means "the build the archive calls 1.19", and reads that
+  capture's archived bundle.** `by_label` and `read_bundle` already existed and
+  all 49 captures have their inputs; nothing routed a label to them.
+- Resolution happens in **one module**, `core/cli/resolve.py`, because a second
+  answer to "which build is 1.19" is how the original defect came back.
+- **A label the archive does not hold warns and falls back**, and the warning is
+  a bordered block on stderr, not a line. *"A warning that scrolls past is not a
+  warning"* -- replacing a refusal with a line nobody reads is strictly worse
+  than leaving the refusal alone. A test asserts the block, not the words.
+
+**173. `logic`'s refusal goes, and only `logic`'s, because the archive removes the case.**
+- It refused a mismatch because a build's rules were once written into
+  `exported/<label>/logic/` under another build's name -- an artefact
+  `logic-diff` compares and `archive capture` reads verbatim, in the one
+  directory nothing can regenerate.
+- Under 172 the label **is** how the bundle is chosen, so the label and the
+  bundle can no longer disagree. **The case was removed, not the check.**
+- Verified per command rather than assumed: `extract` and `logic` read a bundle
+  and are clean. `images` and `sprites` already resolved through `by_label`.
+  `sections` falls back to the archived `manifest.json` -- **verified
+  byte-identical to the extracted one on 1.19**, so decision 90's at-the-time
+  question does not arise, and it says which it read either way.
+
+**174. Rule 3 -- the name is derived, never typed, and the claim it replaces was false.**
+- **The measurement, re-run before automating anything.** `RANDOlist` carries the
+  release banner and the banner names the version. Across the whole archive:
+
+  ```
+  49 captures: 21 exact, 28 agree via hotfix suffix, 0 state nothing, 0 ambiguous
+  ```
+
+  No bundle has two rows matching the pattern, so the single answer is never a
+  coin toss. `store/stated_version.py` was built by Task 32 for the recovery
+  sweep and **nothing else used it.**
+- **So the CLI's standing claim was false.** `extract --version`'s help said
+  *"Not stored in the bundle -- the game reads it from the server -- so it must
+  be given"*, and `game`, `update`, `store/entry`, `store/labels`,
+  `store/versions`, `README.md`, `docs/architecture.md` and
+  `standards/architecture_patterns.md` repeated it. All corrected.
+- Bare `update`: hash the installed bundle; **already archived -> report its
+  label and stop**, which is the read-only "is there a new build?" answer and
+  costs a hash; new hash -> take the base from `RANDOlist`; base free -> capture
+  as it; **base taken -> it is a hotfix, take the next unused letter**, nothing
+  typed and nothing confirmed. `--version` remains as an override.
+- **What the bundle never states is the hotfix letter.** `1.20b`'s bundle says
+  `1.20` exactly as `1.20`'s does, and correctly -- the letter is a human
+  annotation on a base version.
+- Costs one extra parse of the bundle, **measured at 14s against a run of
+  minutes**, and it is emitted as its own named step rather than hidden.
+- **Not extended to `sweep` or `recover`.** They capture out of order and already
+  file under the hash with `--no-label`.
+
+**175. `archive capture` gets `--from`, and refuses to letter.**
+- Rule 1 gives one word and this command genuinely needs two names: which
+  extracted directory to file, and what to call the capture. `--version` names
+  the capture; **`--from` names the input directory**; the label is derived from
+  that directory's own `RANDOlist` when neither is given.
+- The case is real and on disk: `generated/sections/1a45d0b87905/` exists from
+  the sweep, and it states `2.41`.
+- **Lettering is refused here where `update` does it silently.** `update` reads
+  the *installed* build, which is by definition the newest thing Steam has, so
+  "the next unused letter" is a fact. A directory extracted out of order could
+  sit anywhere in the sequence, and `overrides/versions.toml`'s file order **is**
+  the build order `Archive.in_build_order` reads -- so a wrong letter silently
+  reorders what the changelog thinks came before what. It stops and names both
+  ways out. Naming a build is one typed argument; un-naming it is not possible.
+- A name counts as taken if **either** the register or the version table holds
+  it. Erring towards taken costs one typed argument; erring the other way files
+  two builds under one name in the directory with no second copy.
+
+**176. Rule 2 does not reach `export` and `validate`, and that is recorded rather than hidden.**
+- Their input is `generated/sections/<v>/`, and **raw sections are the one thing
+  a capture does not keep** -- everything a capture holds is derived from them.
+- So the archive resolves the *name* (catching a typo, supplying the newest
+  default) and the sections still come off disk, with the directory printed.
+- **A missing one names the command that rebuilds it rather than re-extracting.**
+  Rejected: silently extracting first. `export` already takes minutes over 150
+  repositories, and a run that quietly does a different job first is the progress
+  bar of decision 180 lying by omission. It also turns *"generated/ is
+  regenerable, two commands rebuild it"* into "one command rebuilds it,
+  sometimes, invisibly".
+
+**177. Rule 4 -- bare means the newest capture, in build order, and the command says which.**
+- `export`, `images`, `sprites`, `logic`, `sections`, `validate`.
+- **Build order, never capture order.** 48 builds were recovered and re-captured
+  in one afternoon, so `index.json` runs `1.20b, 1.20, 1.20a ... 1.00` and the
+  last row is the *oldest* build. This is the same trap the changelog already
+  fell into, and the app's browsers had fallen into it too -- see 181.
+- `archive forget --version` is the one read-side command with **no** default:
+  "forget the newest thing I captured" is not a request anybody makes by accident
+  and should not be one keystroke.
+
+**Rule 5's exceptions all stand, and are documented where the rule is.** The four
+diffs keep `<old> <new>`. **`changelog` keeps its optional pair** -- a deliberate
+convenience, and uniformity is a means here rather than the goal. `archive
+relabel <old> <new>` is a pair of names. Roots follow use: `logic` gained
+`--exported-root` for the directory `--markdown` writes into, which it had been
+writing to without being able to be pointed at.
+
+---
+
+## Two commands, and a page that regenerates itself
+
+**178. `commands` prints the whole surface, and `--write` writes `docs/commands.md`.**
+- *"I also need a cheat sheet of what commands to run and what they do, what
+  params they need."*
+- **Generated off the real parser, never written twice.** Decision 151 measured
+  this exact failure: `tests/test_cli.py` listed sixteen commands by hand and had
+  been missing `sprites` since the day it landed. 24 leaves and 141 arguments is
+  141 more chances at it.
+- Grouped by purpose, not tier -- the four headings are declared per command
+  (152) and patch day is one workflow spanning all three tiers.
+- Default paths render relative to the checkout, so the committed page does not
+  carry somebody's home directory and does not differ between machines.
+
+**179. `new-repo` writes the first draft of a data type from the section it reads.**
+- Model, repository and test, and **the columns are pre-filled from row 0 of the
+  real section with each cell's actual value beside them as a comment.** The
+  boilerplate was never the slow part; working out what column 3 means is.
+- **Types are never inferred.** Every field comes out `DisplayText` with a TODO.
+  `"500"` looks like a `Count` and `"0"` looks like a `Flag`, and 3.0 forced
+  `lvReqToCraft` through an integer type that returned `-1`, so 82 items silently
+  recorded a crafting level of -1. Decision 22: a plausible answer in the wrong
+  place is worse than a blank, because it looks like somebody decided.
+- **Nothing is overwritten**, and it names every collision rather than the first
+  -- it is reachable from a button, and a generator that can eat an afternoon's
+  work is not one to be casual about.
+- Keyed sections are refused rather than half-drafted: they take aliases, not
+  columns, and a wrong draft would cost more than none.
+- The three files pass `pytest`, `ruff` and `mypy` as generated.
+
+---
+
+## The page
+
+**180. A progress bar only where a real denominator exists.**
+- Bars: `export` (150 repositories), `images` (14,914 pictures), `sprites` (219
+  sheets). All three totals are known before the loop starts.
+- **Everything else names the step it is on.** `extract` *discovers* its
+  candidates, so the total is not known until the walk that produces it has
+  finished; a bar over that is drawn over a guess. **A bar filling at a made-up
+  rate is a lie about the one thing the reader is watching it for**, and worse
+  than silence, because silence does not claim to know.
+- The bar rewrites one line on a terminal and prints at intervals when it is not
+  one -- the app's subprocess is not a tty, and 15,000 rewritten lines in a
+  browser would be 15,000 lines.
+
+**181. The app's browsers defaulted to the oldest build, and it was found by opening them.**
+- `views._default_version` read `reversed(archive.entries())` -- capture order.
+  After the sweep that runs newest-first, so `reversed()` yielded **1.00**: both
+  browsers opened on the oldest capture in the archive while the picker beside
+  them listed 1.20b at the top.
+- `Archive.in_build_order` existed for exactly this and the changelog used it;
+  the app was missed when it landed. Rule 4 makes it this task's -- a bare
+  command means the newest capture, and a page meaning the oldest by the same
+  word is the app and the CLI disagreeing about which build you are looking at.
+- Pinned by a test whose fixture **registers out of order on purpose**. A tidy
+  fixture is how this survived.
+
+**182. The captures table groups by release, and the grouping is the game's own.**
+- 49 rows in a table designed for seven -> **21 releases**, newest open,
+  `<details>` and no JavaScript.
+- Not a presentation convenience: **every hotfix's bundle states its base
+  version**, 28 of 49 agreeing via the suffix and none disagreeing, so `1.20`,
+  `1.20a` and `1.20b` really are three builds of one release.
+- A label the scheme does not fit -- a bare hash -- groups alone rather than
+  being forced under a neighbour. Decision 22 at the level of a heading.
+
+**183. The commands page was already grouped, and the brief's second awkwardness was wrong.**
+- Measured in a browser before changing anything: the page already carried the
+  four headings and already showed each command's tier.
+- What was weak is that **all three tiers were the same grey pill**, so `reads`
+  and `archive/` looked alike at a glance -- the one distinction on that page
+  that matters. The tiers get three colours; the purpose groups stay, because 152
+  declared them and patch day spans every tier.
+- Streamed output is classified from **the CLI's own conventions** rather than a
+  protocol invented for the page: `error:` is what `cli.common.fail` prints, `!`
+  is 172's fallback block, `[###` is a real bar. Whole lines only -- half a line
+  says the wrong thing.
+- `--version` offers the archived labels as a **datalist, not a select**:
+  `archive capture --version 1.21` names a build that by definition is not
+  captured yet, so the field has to stay typeable.
+- The hint is tier-aware. On the read side empty means the newest capture; on
+  `update` and `archive capture` `--version` *names* a build and empty means the
+  name is read from `RANDOlist`. Telling somebody that leaving `update --version`
+  empty gets them 1.20b would be the opposite of what happens.

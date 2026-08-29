@@ -10,7 +10,7 @@ from __future__ import annotations
 import pytest
 from PIL import Image
 
-from idleonwikibot.tools import grid_check
+from idleonwikibot.core.tools.assets import grid_check
 
 STUBS = '''# Rat -- 350x66, 25 frames
 #   the detector chose 5 x 5

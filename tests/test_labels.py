@@ -10,7 +10,7 @@ from __future__ import annotations
 
 import pytest
 
-from idleonwikibot.store.labels import (
+from idleonwikibot.core.store.labels import (
     InvalidLabel,
     check,
     next_label,
@@ -92,7 +92,7 @@ class TestTheTableEnforcesIt:
     def test_every_label_already_recorded_fits(self) -> None:
         # The scheme was written down after the fact, so this is the check that
         # it describes the archive rather than changing it.
-        from idleonwikibot.store.versions import VersionTable
+        from idleonwikibot.core.store.versions import VersionTable
 
         for row in VersionTable().rows():
             assert check(row.label) == row.label
@@ -103,8 +103,8 @@ class TestTheTableEnforcesIt:
         # scheme was working exactly as intended and the test said otherwise.
         from string import ascii_lowercase
 
-        from idleonwikibot.store.labels import LABEL
-        from idleonwikibot.store.versions import VersionTable
+        from idleonwikibot.core.store.labels import LABEL
+        from idleonwikibot.core.store.versions import VersionTable
 
         labels = [row.label for row in VersionTable().rows()]
         releases = {match.group(1) for one in labels if (match := LABEL.match(one))}

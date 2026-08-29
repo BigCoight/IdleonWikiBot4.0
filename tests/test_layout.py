@@ -9,10 +9,10 @@ from __future__ import annotations
 
 import json
 
-from idleonwikibot.diff import reading
-from idleonwikibot.diff.whole import mark
-from idleonwikibot.logic.layout import reads_the_game, wrap
-from idleonwikibot.logic.tokens import _tokens
+from idleonwikibot.core.diff import reading
+from idleonwikibot.core.diff.whole import mark
+from idleonwikibot.core.logic.layout import reads_the_game, wrap
+from idleonwikibot.core.logic.tokens import _tokens
 from idleonwikibot.paths import EXPORTED_ROOT
 
 
@@ -270,7 +270,7 @@ def test_a_product_splits_when_one_factor_holds_both_reads() -> None:
 
 
 def _reads_of(text: str) -> int:
-    from idleonwikibot.logic.layout import CALL, LANGUAGE, MATHS, READ, _body
+    from idleonwikibot.core.logic.layout import CALL, LANGUAGE, MATHS, READ, _body
 
     body = text[_body(text) :]
     return len(READ.findall(body)) + sum(

@@ -13,7 +13,7 @@ class TaskShopEntry(Model):
     Six of the twelve columns are unnamed, and 3.0 did not name them either: its
     model reads `number1, number2, number3, text1, text2, extraStr`, which is the
     fork saying it did not know. They keep neutral names and are asked about in
-    `docs/questions-for-the-developer.md`, addressed as `TaskShopDesc` columns.
+    `reports/questions-for-the-developer.md`, addressed as `TaskShopDesc` columns.
 
     Columns 7 and 8 are the constants `bonusGiven` and `BonusPerLv` on all 48
     rows, so they say nothing about the row and are not carried.

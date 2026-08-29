@@ -4,8 +4,8 @@ from __future__ import annotations
 
 from pathlib import Path
 
-from idleonwikibot.tools import asset_families
-from idleonwikibot.tools.asset_family_report import _preamble, write_report
+from idleonwikibot.core.tools.assets import asset_families
+from idleonwikibot.core.tools.assets.asset_family_report import _preamble, write_report
 
 
 def test_tables_near_reads_both_shapes_of_attribute_access() -> None:
@@ -22,7 +22,7 @@ def test_uninformative_containers_are_not_reported_as_tables() -> None:
 
 def test_tables_are_returned_in_a_fixed_order() -> None:
     # These go into a Counter, and `most_common` breaks ties on insertion order.
-    # A set here made `docs/asset-families.md` depend on string hash
+    # A set here made `reports/asset-families.md` depend on string hash
     # randomisation: two runs of identical code over the same bundle produced
     # different documents, which is indistinguishable from the game changing.
     source = b'q.h.Zebra[0] + q.h.Alpha[1] + q.h.Mango[2]'

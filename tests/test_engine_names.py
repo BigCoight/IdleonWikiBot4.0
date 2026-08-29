@@ -11,9 +11,9 @@ from __future__ import annotations
 
 from tree_sitter import Node, Tree
 
-from idleonwikibot.extract.locate import find_definitions, parse
-from idleonwikibot.logic.engine_names import engine_classes
-from idleonwikibot.logic.rewrite import Rewriter
+from idleonwikibot.core.extract.locate import find_definitions, parse
+from idleonwikibot.core.logic.engine_names import engine_classes
+from idleonwikibot.core.logic.rewrite import Rewriter
 
 
 def rewrite(source: str, function: str = "_customBlock_Demo") -> str:

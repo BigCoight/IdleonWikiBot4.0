@@ -13,9 +13,9 @@ from pathlib import Path
 
 import pytest
 
-from idleonwikibot.store.archive import Archive
-from idleonwikibot.store.capture import CaptureError, capture, check_stated_version
-from idleonwikibot.store.stated_version import (
+from idleonwikibot.core.store.archive import Archive
+from idleonwikibot.core.store.capture import CaptureError, capture, check_stated_version
+from idleonwikibot.core.store.stated_version import (
     SECTION,
     agrees_with,
     stated_version,

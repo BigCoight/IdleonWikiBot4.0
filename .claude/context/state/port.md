@@ -62,7 +62,7 @@ one is poorer in the fork — `NpcHead`, missing the three values decision 4 kee
 
 3.0's `CodeReader` names **131** tables. **So 4.0 already reads more of the game
 than 3.0 ever could, and finishing the port finishes 3.0's coverage rather than
-the game's.** `docs/unread-sections.md` ranks the rest with a width hint;
+the game's.** `reports/unread-sections.md` ranks the rest with a width hint;
 regenerate with `tools/unread_sections`.
 
 **Twenty-two tables nothing had read were ported in two batches** (133 → 150 →

@@ -2,35 +2,86 @@
 
 **Measured, not estimated. Re-measure before trusting it.**
 
-## The layout, since decision 102
+## The layout, since decisions 102 and 169
 
-All the code is under `idleonwikibot/`; this file names packages without the
+All the code is under `idleonwikibot/`; **the machinery is one level further
+down, in `core/`** (decision 169). This file names packages without either
 prefix, because the stage is what matters and the prefix is on all of them
-equally.
+equally -- `extract/` means `idleonwikibot/core/extract/`.
 
 ```
-idleonwikibot/  app cli diff export extract harness logic models repos save
-                store tools  paths.py templates/ __main__.py
+idleonwikibot/  models/ repos/ overrides/   <- the three a person adds to
+                reports/                    <- what the tools write, for reading
+                core/                       <- the machinery
+                paths.py __init__.py __main__.py
+   core/        app cli diff export extract harness logic save sprites
+                store tools
 generated/      sections/ exported/ cache/   -- deletable, two commands rebuild it
 archive/        NOT regenerable, the only copy there will ever be
 outside_data/   saves and recorded answers -- evidence we cannot produce again
 tests/ docs/
 ```
 
-The root holds **13** entries, from 26. Decision 102 predicted 12; it counted
-`requirements.txt` and `requirements-dev.txt` as one line of a table.
+**Measured 2026-08-29, after Task 40:**
 
-The command is `python -m idleonwikibot`, with **no install step**: `-m` puts the
-working directory on `sys.path` by itself.
+| | Files | Lines | |
+| --- | ---: | ---: | --- |
+| `models/` | 206 | 7,818 | ← a person adds here |
+| `repos/` | 179 | 9,205 | ← a person adds here |
+| `overrides/` | — | TOML | ← a person adds here |
+| `reports/` | — | markdown | generated, never hand-edited |
+| **`core/`** | **157** | **38,066** | the machinery, in eleven packages |
+
+Inside `core/`: `tools` 35/9,768, `logic` 21/6,011, `store` 19/5,440, `diff`
+11/4,033, `extract` 21/3,732, `cli` 21/3,552, `app` 7/1,743, `export` 7/1,486,
+`sprites` 6/853, `save` 4/836, `harness` 4/590.
+
+**`tools/` is five subpackages** (decision 170), grouped by what each module
+imports rather than by filename: `checks/` (15 modules -- the four
+`against_bare*`, the `value_*` and `statement*` families, `oracle`,
+`harness_oracle`, `absurdity`, `rules_against_the_game`), `assets/` (4),
+`saves/` (2), `port/` (3), `reports/` (6).
+
+**The four `against_bare*` modules are four different checks, not four
+generations of one tool**, and must not be consolidated: names, then constants,
+then operators, then evaluated values, each docstring naming what the one before
+it cannot see.
+
+The root holds **12** entries. The command is `python -m idleonwikibot`, with
+**no install step**: `-m` puts the working directory on `sys.path` by itself.
+
+**The move cost 627 import references and nothing else.** A missed one is an
+`ImportError`, caught by mypy and 2,148 tests. **The risk was the documents** --
+57 lines across 11 live files, plus six generated reports that were regenerated
+rather than hand-edited. The pattern, for the next mover:
+
+```bash
+grep -rn "idleonwikibot[./](app|cli|diff|export|extract|harness|logic|save|sprites|store|tools|templates)" docs/ .claude/context/ .claude/standards/ .claude/MASTER_STATE.md README.md idleonwikibot/reports/ | grep -v "idleonwikibot[./]core[./]"
+```
+
+**`.claude/tasks/done/` and `.claude/prompts/done/` are deliberately not
+rewritten.** A finished task says what a worker was told at the time; editing it
+to name paths that did not exist then makes the record lie about its own date.
+So that grep needs its scope, and the scope is the argument.
+
+**Two things nothing type-checks caught the move out**, and both are worth
+remembering because neither would have failed a test:
+
+- `harness/runner.js`, reached through `PACKAGE_ROOT / "harness"`. The old
+  spelling still *resolved* -- to a path that no longer existed. Now anchored on
+  `__file__`, so the file travels with the module that runs it.
+- `docs/adding-a-data-type.md`'s import examples had said
+  `from models.base import Model` since decision 102 invalidated it. **Nothing
+  runs a document.**
 
 ## The trend, not the series
 
-| | 2026-08-23 | 2026-08-26 | 2026-08-29 |
+| | 2026-08-23 | 2026-08-26 | 2026-08-29 (Task 40) |
 | --- | ---: | ---: | ---: |
-| Python files | 225 | 359 | **611 tracked** |
+| Python files | 225 | 359 | **623 checked** |
 | Functions over 40 lines | 20 of 530 (3.8%) | 43 of 1,661 (2.6%) | re-measure |
-| Root entries | — | 13 | 13 |
-| Tests | — | 928 | **2,092** |
+| Root entries | — | 13 | **12** |
+| Tests | — | 928 | **2,148** |
 
 **The share of long functions went 3.8% → 2.6% while the codebase grew by half
 again.** Nothing here needs tearing up. The pre-Task-01 debt table was deleted

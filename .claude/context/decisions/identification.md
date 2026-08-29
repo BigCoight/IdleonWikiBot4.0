@@ -14,7 +14,7 @@ measurement behind it, and what was tried and failed so it is not retried.
 binding; a plausible name on well-behaved data is the failure mode. Repeated
 below only where a decision turns on it.
 
-**67. What the bundle cannot settle goes to `docs/questions-for-the-developer.md`, with its evidence.**
+**67. What the bundle cannot settle goes to `reports/questions-for-the-developer.md`, with its evidence.**
 - Asked in one go, not a question at a time. The bar is `overrides/`: a question
   carries what is known, so the answer is a confirmation, not an explanation.
 
@@ -158,7 +158,7 @@ so for a fortnight after Task 25 made it untrue.
 
 **A length correlation prints only where the container's and section's names share a word.**
 - **96** slots hold a list, **78** match some shipped section's size, **six**
-  share a word. `docs/unknown-indexes.md` gains the column and it fills 3 of 46.
+  share a word. `reports/unknown-indexes.md` gains the column and it fills 3 of 46.
 - Words under four letters dropped, plus `info`, `list`, `data`, `stuff`,
   `bonus` — without that, `BugInfo` matched `RefineryInfo` on being information.
 
@@ -245,7 +245,7 @@ so for a fortnight after Task 25 made it untrue.
 - Settled by precedent: `ItemDetail.display_name` and `Monster.name` already
   store `DisplayText`. A second convention makes the same name compare unequal.
 - A row the game names nothing is `None`, never the id repeated back. 260 rows
-  are `None` and `tools/shipped_names.py` lists every one.
+  are `None` and `core/tools/reports/shipped_names.py` lists every one.
 
 **120. `Companion.id` is an internal id, not display text.**
 - Typed `DisplayText`, which despaces, so `fm_frog` was keyed as `fm frog` and
@@ -328,7 +328,7 @@ so for a fortnight after Task 25 made it untrue.
 - The first draft merged the last two and called it "the game ships no data about
   these", which was 10,373 and **overclaimed**: a family of 330 `FarmCrop`
   pictures is unnamed because its table is one of the 85 still to port.
-- `WORTH_BINDING` is `tools.asset_families.MIN_MEMBERS`, so this report cannot
+- `WORTH_BINDING` is `core.tools.assets.asset_families.MIN_MEMBERS`, so this report cannot
   call a family bindable that the proposer never offers.
 
 ---
@@ -449,7 +449,7 @@ decision rather than necessity.
   on the monster made the second read as a duplicate.
 - **`0 x 0` means nobody has looked yet.** Stubs are skipped on read, so the file
   loads exactly as if absent, and an empty file becomes a worklist with a count.
-- `tools/grid_check.py` draws the grid over the sheet, shows the cells past the
+- `core/tools/assets/grid_check.py` draws the grid over the sheet, shows the cells past the
   last frame in a second colour, refuses a grid that cannot hold the frames, and
   writes the entry. The file is edited **as text** so the detector's comments
   survive.
@@ -532,7 +532,7 @@ dying:   setCurrentFrame(0 | this._DeathFrame)
   `overrides/section_indexes.toml`, read live rather than trusting a report.
 - **A shared section name never silently resolves a save container** (76) — it is
   reported as a caveat, never used to drop a question.
-- `docs/questions-internal.md` shares the same pass, so the two cannot drift.
+- `reports/questions-internal.md` shares the same pass, so the two cannot drift.
 - The public document is checked for this project's vocabulary **at generation,
   and the check is a test.**
 

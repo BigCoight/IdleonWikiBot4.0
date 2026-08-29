@@ -17,7 +17,7 @@ from typing import cast
 import pytest
 
 from idleonwikibot import paths
-from idleonwikibot.cli import build_parser
+from idleonwikibot.core.cli import build_parser
 
 
 def test_the_package_root_is_the_package() -> None:
@@ -37,7 +37,8 @@ def test_the_committed_directories_are_where_they_are_said_to_be() -> None:
     assert (paths.OVERRIDES_DIR / "versions.toml").is_file()
     assert paths.DOCS_ROOT.is_dir()
     assert paths.CHANGES_ROOT.is_dir()
-    assert (paths.TEMPLATES_ROOT / "app" / "base.html").is_file()
+    assert (paths.TEMPLATES_ROOT / "base.html").is_file()
+    assert (paths.REPORTS_ROOT / "README.md").is_file()
 
 
 def test_the_overrides_are_inside_the_package() -> None:
@@ -69,8 +70,8 @@ def test_the_changelog_page_is_written_beside_that_builds_other_output(
     by construction -- with two roots the page can be written somewhere the
     export is not, and a report nobody finds is decision 28 undone quietly.
     """
-    from idleonwikibot.diff.changelog import PatchPages
-    from idleonwikibot.store.report import Changelog, write_markdown
+    from idleonwikibot.core.diff.changelog import PatchPages
+    from idleonwikibot.core.store.report import Changelog, write_markdown
 
     # A stand-in rather than a real Changelog: `write_markdown` reads the new
     # label, calls `markdown()` and asks for its pages, and building a real one
@@ -93,14 +94,31 @@ def test_update_has_no_changelog_root_of_its_own() -> None:
     # The second half of the same point: one root, so the two cannot disagree.
     with pytest.raises(SystemExit):
         build_parser().parse_args(
-            ["update", "--label", "1.21", "--changelog-root", "somewhere"]
+            ["update", "--version", "1.21", "--changelog-root", "somewhere"]
         )
 
 
 def test_templates_are_inside_the_package_and_not_beside_it() -> None:
     # They are shipped with the code, so they move with it. If this ever became
     # `REPO_ROOT / "templates"` the app would serve nothing from a fresh clone.
-    assert paths.TEMPLATES_ROOT.parent == paths.PACKAGE_ROOT
+    #
+    # Task 40 moved them from `PACKAGE_ROOT / "templates" / "app"` down beside
+    # the one package that renders them, so this asks for containment rather
+    # than for a direct parent -- the claim being pinned is "shipped with the
+    # code", and that is what containment says. The depth is app/'s business.
+    assert paths.PACKAGE_ROOT in paths.TEMPLATES_ROOT.parents
+    assert paths.TEMPLATES_ROOT.parent.name == "app"
+
+
+def test_the_reports_are_inside_the_package_and_the_manual_is_not() -> None:
+    # Task 40 split the two. `docs/` is the manual -- how to use this and how it
+    # works -- and a reader who wants that never needs `unknown-indexes.md`.
+    # Asserting both sides, because the split only means something if the
+    # generated reports stay out of the manual: a tool re-pointed at DOCS_ROOT
+    # would rebuild the pile this separated, and every file exists either way.
+    assert paths.REPORTS_ROOT.parent == paths.PACKAGE_ROOT
+    assert paths.DOCS_ROOT.parent == paths.REPO_ROOT
+    assert paths.REPORTS_ROOT.parent != paths.DOCS_ROOT.parent
 
 
 def test_every_regenerable_directory_is_under_one_parent() -> None:

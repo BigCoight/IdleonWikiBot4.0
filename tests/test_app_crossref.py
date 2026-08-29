@@ -4,9 +4,9 @@ from __future__ import annotations
 
 import pytest
 
-from idleonwikibot.app import crossref
-from idleonwikibot.logic.annotate import Resolver
-from idleonwikibot.logic.rules import RuleRecord
+from idleonwikibot.core.app import crossref
+from idleonwikibot.core.logic.annotate import Resolver
+from idleonwikibot.core.logic.rules import RuleRecord
 from idleonwikibot.models.base import Model
 from idleonwikibot.repos.base import Repository
 

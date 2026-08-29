@@ -10,13 +10,12 @@ from __future__ import annotations
 
 import argparse
 from pathlib import Path
+from typing import Any
 
 import pytest
 
-from idleonwikibot.cli import COMMAND_MODULES, build_parser
-from idleonwikibot.cli.logic import _mismatch
-from idleonwikibot.extract.source import BundleSource
-from idleonwikibot.paths import EXPORTED_ROOT, SECTIONS_ROOT
+from idleonwikibot.core.cli import COMMAND_MODULES, build_parser
+from idleonwikibot.paths import ARCHIVE_ROOT, EXPORTED_ROOT, SECTIONS_ROOT
 
 #: Every command, in the order `--help` lists them. The order is a decision --
 #: pipeline, then comparisons, then patch day -- not an alphabetisation, so it is
@@ -27,11 +26,13 @@ COMMANDS = (
     "validate",
     "logic",
     "sections",
+    "new-repo",
     "sections-diff",
     "assets-diff",
     "logic-diff",
     "data-diff",
     "game",
+    "commands",
     "app",
     "update",
     "archive",
@@ -50,6 +51,10 @@ COMMANDS = (
 READS_THE_EXPORT = (
     "export",
     "validate",
+    # `logic --markdown` writes into `exported/<version>/logic/` and had no
+    # `--exported-root` to say so -- a root it wrote under but could not be
+    # pointed at. Rule 5: roots follow use (decision 172).
+    "logic",
     "assets-diff",
     "logic-diff",
     "data-diff",
@@ -192,7 +197,7 @@ class TestWithProposalsAndMarkdown:
     ) -> None:
         import shutil
 
-        from idleonwikibot.cli.logic import run
+        from idleonwikibot.core.cli.logic import run
         from idleonwikibot.repos.overrides import OVERRIDES_DIR, load
         from idleonwikibot.repos.overrides import logic_inputs as logic_inputs_table
         from idleonwikibot.repos.overrides import save_indexes as save_indexes_table
@@ -232,6 +237,9 @@ class TestWithProposalsAndMarkdown:
             version=newest_capture_label,
             with_proposals=True,
             markdown=destination,
+            # `logic` resolves `--version` through the archive now, so it needs
+            # to be told which archive even when `--bundle` wins outright.
+            archive_root=ARCHIVE_ROOT,
         )
 
         try:
@@ -266,17 +274,24 @@ def _minimal_invocations() -> dict[str, list[str]]:
         "validate": ["validate", *version, "--reference", "somewhere"],
         "logic": ["logic", *version],
         "sections": ["sections", *version],
+        "new-repo": ["new-repo", "Thing", "--section", "Stuff"],
+        "commands": ["commands"],
         "sections-diff": ["sections-diff", *pair],
         "assets-diff": ["assets-diff", *pair],
         "logic-diff": ["logic-diff", *pair],
         "data-diff": ["data-diff", *pair],
         "game": ["game"],
         "app": ["app"],
-        "update": ["update", "--label", "1.20"],
+        # `--label` is retired (decision 172) and `--version` is an override,
+        # so the shortest `update` is now the bare word: it reads the installed
+        # build and names it out of RANDOlist.
+        "update": ["update"],
         "archive list": ["archive", "list"],
+        # `--from` names the extracted directory and `--version` the capture;
+        # with only `--version` the directory is assumed to share the name.
         "archive capture": ["archive", "capture", *version],
         "archive relabel": ["archive", "relabel", "1.19", "1.19a"],
-        "archive forget": ["archive", "forget", "1.19"],
+        "archive forget": ["archive", "forget", *version],
         "changelog": ["changelog"],
         "images": ["images", *version],
         "release": ["release"],
@@ -290,8 +305,8 @@ def test_the_parser_is_built_fresh_each_time() -> None:
     assert isinstance(build_parser(), argparse.ArgumentParser)
 
 
-class TestLogicRefusesAMismatchedVersion:
-    """`--version` names the build, and the command checks that it does.
+class TestLogicResolvesTheVersionThroughTheArchive:
+    """`--version` names the build, and now *fetches* it.
 
     It used to name only which sections supplied the annotator's names, while
     the bundle parsed was whatever Steam had on disk. The morning after a patch,
@@ -299,25 +314,118 @@ class TestLogicRefusesAMismatchedVersion:
     into `exported/1.20/logic/` under the old build's name, silently -- and that
     artefact is what `logic-diff` compares and what the archive keeps, in the one
     directory that cannot be rebuilt from anything.
+
+    That was guarded by refusing a mismatch. **Task 40 removed the refusal by
+    removing the case** (decision 173): the label is now how the bundle is
+    chosen, so the label and the bundle cannot disagree. These tests pin the
+    replacement rather than the guard, because the guarantee is the same one --
+    a build's rules are never written under another build's name -- and only the
+    mechanism changed.
     """
 
-    def installed(self) -> BundleSource:
-        return BundleSource(data=b"", origin="app.asar", sha256="abc123def456")
+    def archive(self, tmp_path: Path) -> Any:
+        """An archive holding exactly one capture, 1.19, with its bundle.
 
-    def test_the_installed_build_is_accepted(self) -> None:
-        assert _mismatch("1.20a", self.installed(), "1.20a") is None
+        The label goes through `versions.toml` rather than onto the entry,
+        because that is where a label lives (decision 88) -- an entry's `label`
+        is resolved from the table when the register is read, and falls back to
+        the short hash. Setting it directly would build a fixture the real code
+        never produces.
+        """
+        from idleonwikibot.core.store.archive import Archive
+        from idleonwikibot.core.store.entry import VersionEntry
+        from idleonwikibot.core.store.versions import VersionLabel
 
-    def test_another_version_is_refused_and_told_what_is_installed(self) -> None:
-        message = _mismatch("1.19", self.installed(), "1.20a")
-        assert message is not None
-        assert "1.19 does not name the installed build" in message
-        assert "'1.20a'" in message
-        assert "abc123def456" in message
-        assert "--bundle" in message
+        archive = Archive(tmp_path / "archive")
+        archive.versions.record(VersionLabel(sha256="a" * 64, label="1.19"))
+        archive.register(
+            VersionEntry(
+                sha256="a" * 64,
+                label="1.19",
+                captured="2026-01-01",
+                directory="a" * 12,
+            )
+        )
+        archive.store_bundle("a" * 64, b"// 1.19's bundle")
+        return archive
 
-    def test_an_unlabelled_install_is_refused_too(self) -> None:
-        # It might be the named build and it might be the one Steam updated an
-        # hour ago. Nothing tells them apart, so nothing may assume one.
-        message = _mismatch("1.19", self.installed(), None)
-        assert message is not None
-        assert "has no label yet" in message
+    def test_a_captured_label_reads_that_capture_s_own_bundle(
+        self, tmp_path: Path
+    ) -> None:
+        # The whole point. `--version 1.19` used to mean "call the output 1.19";
+        # it now means "read 1.19", so the two can no longer come apart.
+        from idleonwikibot.core.cli.resolve import bundle_for
+
+        resolved = bundle_for(self.archive(tmp_path), "1.19")
+        assert resolved.label == "1.19"
+        assert resolved.source is not None
+        assert resolved.source.data == b"// 1.19's bundle"
+        assert "1.19" in resolved.source.origin
+        assert not resolved.fell_back
+
+    def test_an_uncaptured_label_warns_rather_than_refusing(
+        self, tmp_path: Path
+    ) -> None:
+        # Rule 2: warn and fall back. The refusal is gone, so the *warning* is
+        # now the only thing standing between a reader and a wrong assumption --
+        # which is why the next test pins how loudly it is said.
+        from idleonwikibot.core.cli.resolve import resolve
+
+        found, resolution = resolve(self.archive(tmp_path), "9.99")
+        assert found is None
+        assert "9.99" in resolution.fell_back
+        assert "1.19" in resolution.fell_back  # says what it does hold
+
+    def test_the_fallback_warning_cannot_be_scrolled_past(
+        self, tmp_path: Path, capsys: pytest.CaptureFixture[str]
+    ) -> None:
+        # "A warning that scrolls past is not a warning." Replacing a refusal
+        # with one more line in a command that prints two hundred would be
+        # strictly worse than leaving the refusal alone, so this asserts the
+        # shape of the block and that it goes to stderr -- where it survives a
+        # run whose stdout is piped into a file.
+        from idleonwikibot.core.cli.resolve import RULE, resolve
+
+        _, resolution = resolve(self.archive(tmp_path), "9.99")
+        resolution.report()
+        err = capsys.readouterr().err
+        assert "!" * RULE in err
+        assert err.count("!" * RULE) == 2  # opened and closed
+        assert "9.99" in err
+
+    def test_a_bare_version_takes_the_newest_capture_in_build_order(
+        self, tmp_path: Path
+    ) -> None:
+        # Build order, not capture order. 48 builds were recovered and
+        # re-captured in one afternoon, so the register runs newest-CAPTURE
+        # first and its last row is the OLDEST build. Registered here in that
+        # same wrong-looking order on purpose: a tidy fixture would let a
+        # `reversed(entries())` implementation pass, and that implementation is
+        # exactly the defect this found in the app's rule browser.
+        from idleonwikibot.core.cli.resolve import resolve
+        from idleonwikibot.core.store.archive import Archive
+        from idleonwikibot.core.store.entry import VersionEntry
+        from idleonwikibot.core.store.versions import VersionLabel
+
+        archive = Archive(tmp_path / "archive")
+
+        shas = {"1.19": "2" * 64, "1.20": "1" * 64, "1.20b": "0" * 64}
+        # The table is written oldest build first, which is what makes its file
+        # order the build order.
+        for label in ("1.19", "1.20", "1.20b"):
+            archive.versions.record(VersionLabel(sha256=shas[label], label=label))
+        # The register is written newest capture first, as the real one is.
+        for day, label in enumerate(("1.20b", "1.20", "1.19"), start=1):
+            archive.register(
+                VersionEntry(
+                    sha256=shas[label],
+                    label=label,
+                    captured=f"2026-01-0{day}",
+                    directory=shas[label][:12],
+                )
+            )
+
+        found, resolution = resolve(archive, None)
+        assert resolution.defaulted
+        assert found is not None
+        assert found.label == "1.20b", "took the last row rather than the newest build"

@@ -8,12 +8,12 @@ from pathlib import Path
 
 import pytest
 
-from idleonwikibot import cli
-from idleonwikibot.store.archive import Archive, LabelConflict, MissingArtefact
-from idleonwikibot.store.blobs import BlobMismatch, BlobStore
-from idleonwikibot.store.capture import CaptureError, capture
-from idleonwikibot.store.entry import Artefact, VersionEntry
-from idleonwikibot.store.report import build_changelog
+from idleonwikibot.core import cli
+from idleonwikibot.core.store.archive import Archive, LabelConflict, MissingArtefact
+from idleonwikibot.core.store.blobs import BlobMismatch, BlobStore
+from idleonwikibot.core.store.capture import CaptureError, capture
+from idleonwikibot.core.store.entry import Artefact, VersionEntry
+from idleonwikibot.core.store.report import build_changelog
 
 # ----------------------------------------------------------------------
 # fixtures: the smallest live tree a capture can read
@@ -414,7 +414,12 @@ def test_update_on_an_unchanged_bundle_rebuilds_nothing(
         )
     )
 
-    assert run(tmp_path, "update", str(bundle), "--label", "1.20") == 0
+    # No name and no positional bundle: `--label` is retired and `--bundle` is
+    # a flag (decision 172). The point of the test is unchanged -- an unchanged
+    # bundle is recognised by its hash and nothing is rebuilt -- and it is
+    # stronger now, because the run is told nothing at all and still gets the
+    # right answer.
+    assert run(tmp_path, "update", "--bundle", str(bundle)) == 0
     assert "already captured as 1.19" in capsys.readouterr().out
     assert [entry.label for entry in archive.entries()] == ["1.19"]
 

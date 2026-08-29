@@ -14,8 +14,8 @@ from __future__ import annotations
 
 from tree_sitter import Node, Tree
 
-from idleonwikibot.extract.locate import find_definitions, parse
-from idleonwikibot.logic.rewrite import Rewriter
+from idleonwikibot.core.extract.locate import find_definitions, parse
+from idleonwikibot.core.logic.rewrite import Rewriter
 
 
 def rewrite(body: str, function: str = "_customBlock_Demo") -> str:

@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from idleonwikibot.extract.shims import REGISTERED_BY
+from idleonwikibot.core.extract.shims import REGISTERED_BY
 from idleonwikibot.models.item.item_detail import ItemDetail
 from idleonwikibot.repos.base import Repository
 

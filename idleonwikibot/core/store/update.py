@@ -1,0 +1,212 @@
+"""One command: read the installed build, and say what changed since the last.
+
+This is the flow the maintainer asked for -- "get the N from the latest, compare to the last"
+-- with the archive underneath it so that "the last" still exists after Steam has
+overwritten it.
+
+The hash is checked before any work is done. Running this twice on an unchanged
+install is a few hundred milliseconds and a sentence, not a re-extraction: the
+bundle is identified by content, so an install that has not been patched is
+provably the build already in the archive.
+
+**Nothing is named by hand any more** (decision 174). A new build's name is read
+out of the build: `RANDOlist` states the base version, and where that base is
+already captured this is a hotfix of it and takes the next unused letter. Both
+the reading and the lettering are :mod:`core.store.naming`'s, and the lettering
+is sound *here specifically* because this command reads the installed build,
+which is by definition the newest thing Steam has. `label` survives as an
+override for when the inference is wrong.
+"""
+
+from __future__ import annotations
+
+from collections.abc import Callable
+from dataclasses import dataclass
+from pathlib import Path
+
+from idleonwikibot.core.export.run import ExportSummary, export_all
+from idleonwikibot.core.extract.pak import Pak, PakError, load_pak
+from idleonwikibot.core.extract.runner import ExtractionReport, extract_bundle
+from idleonwikibot.core.extract.source import BundleSource, GameNotFound, load_bundle
+from idleonwikibot.core.logic.markdown import write_all
+from idleonwikibot.core.logic.report import Decipherer
+from idleonwikibot.core.store.archive import Archive
+from idleonwikibot.core.store.capture import CaptureResult, GameInputs, capture
+from idleonwikibot.core.store.entry import VersionEntry
+from idleonwikibot.core.store.latest import refresh
+from idleonwikibot.core.store.naming import Name, derive
+from idleonwikibot.core.store.report import Changelog, build_changelog, write_markdown
+from idleonwikibot.core.store.stated_version import stated_version_of
+from idleonwikibot.repos.version import Version
+
+#: Called with one line of progress. The pipeline takes minutes and silence for
+#: minutes reads as a hang.
+Progress = Callable[[str], None]
+
+
+def _quiet(_: str) -> None:
+    return None
+
+
+@dataclass
+class UpdateResult:
+    """What `update` did."""
+
+    source: BundleSource
+    #: Set when this exact bundle was already captured and nothing was rebuilt.
+    already: VersionEntry | None = None
+    report: ExtractionReport | None = None
+    export: ExportSummary | None = None
+    rules: int = 0
+    captured: CaptureResult | None = None
+    changelog: Changelog | None = None
+    page: Path | None = None
+    #: Why no changelog was produced, when there is none.
+    no_changelog: str | None = None
+    #: Files mirrored onto the committed ``exported/latest/``.
+    mirrored: int = 0
+    #: How this build got its name, when it was not given one. Reported, because
+    #: a name nobody typed is a name nobody has checked.
+    named: Name | None = None
+
+
+def run_update(
+    label: str | None,
+    archive: Archive,
+    sections_root: Path,
+    exported_root: Path,
+    bundle: Path | None = None,
+    game_dir: Path | None = None,
+    pak_path: Path | None = None,
+    force: bool = False,
+    progress: Progress = _quiet,
+) -> UpdateResult:
+    """Extract, export, decipher, archive, and compare against the last capture.
+
+    Args:
+        label: The name this build goes under, or None to read it out of the
+            build itself. The bundle *does* state its version -- 49 of 49
+            captures do -- so None is the ordinary case and a string is the
+            override for when the inference is wrong.
+        archive: Where the capture is written.
+        sections_root: The live ``sections/`` tree.
+        exported_root: The live ``exported/`` tree.
+        bundle: An explicit ``N.js``. Omit to read the Steam install.
+        game_dir: The install directory, skipping Steam discovery.
+        pak_path: An explicit ``default.pak``.
+        force: Rebuild and re-capture a bundle already in the archive.
+        progress: Called with each step as it starts.
+
+    Raises:
+        GameNotFound: If no bundle could be found.
+        CaptureError: If the capture cannot be made.
+        CannotName: If no label was given and none could be derived.
+    """
+    source = load_bundle(bundle, game_dir)
+    result = UpdateResult(source=source)
+
+    # Before anything: this costs a hash and answers "is there a new build?".
+    # It is the read-only question the command is most often asked, and it is
+    # why `update` is safe to run on a whim (decision 174, step 2).
+    existing = archive.find(source.sha256)
+    if existing is not None and not force:
+        result.already = existing
+        return result
+
+    if label is None:
+        progress("naming the build")
+        result.named = derive(archive, _stated_rows(source), letter=True)
+        label = result.named.label
+        progress(result.named.render())
+
+    pak = _load_pak(pak_path, progress)
+
+    progress("extracting")
+    result.report = extract_bundle(source, label, sections_root, pak=pak)
+
+    progress("exporting")
+    result.export = export_all(
+        Version(label, sections_root), exported_root / label
+    )
+
+    progress("deciphering logic")
+    decipherer = Decipherer(label, source.data)
+    written = write_all(label, exported_root / label / "logic", decipherer)
+    result.rules = len(written)
+
+    progress("archiving")
+    # The inputs go in on every run, with no flag to remember. An N.js not kept
+    # on the day is gone -- Steam overwrites it in place -- and the cost of
+    # keeping one that turns out not to be needed is disk.
+    result.captured = capture(
+        archive,
+        label=label,
+        version=label,
+        sections_root=sections_root,
+        exported_root=exported_root,
+        inputs=GameInputs(bundle=source.data, pak=pak),
+    )
+
+    _compare(archive, label, exported_root, result, progress)
+
+    # After the comparison, so the committed folder carries this build's own
+    # changelog beside its data and one `git diff` is the whole patch.
+    progress("refreshing latest")
+    result.mirrored = refresh(exported_root, label)
+    return result
+
+
+def _stated_rows(source: BundleSource) -> object:
+    """`RANDOlist` off the bundle, as the naming pass wants it.
+
+    Wrapped so the naming step reads as one call. `stated_version_of` returns
+    the version rather than the rows, so this hands `derive` a single-row list
+    of the banner it found -- which is exactly what `stated_version` reads back
+    out of it, and keeps `naming` testable with a literal.
+    """
+    found = stated_version_of(source.data)
+    return [] if found is None else [[f"_v{found}"]]
+
+
+def _load_pak(pak_path: Path | None, progress: Progress) -> Pak | None:
+    """The packed asset blob, or nothing.
+
+    Its absence costs the numbered asset names and every content hash, which
+    means no image blobs and no redrawn-art report -- but it does not cost the
+    data, and a bundle handed over on its own has no pak beside it.
+    """
+    try:
+        return load_pak(path=pak_path)
+    except (PakError, GameNotFound) as error:
+        progress(f"no packed asset blob ({error}); assets will not be hashed")
+        return None
+
+
+def _compare(
+    archive: Archive,
+    label: str,
+    exported_root: Path,
+    result: UpdateResult,
+    progress: Progress,
+) -> None:
+    """Compare the new capture against the build before it.
+
+    Build order, which is neither capture order nor label order -- see
+    :meth:`store.archive.Archive.in_build_order`. Capture order stood in for it
+    until 48 builds were recovered from Steam in one afternoon and re-captured
+    newest first; it then named ``1.00`` as the last build, so the next patch
+    would have been reported against the oldest capture in the archive.
+    """
+    entries = archive.in_build_order()
+    position = next(i for i, entry in enumerate(entries) if entry.label == label)
+    if position == 0:
+        result.no_changelog = (
+            f"{label} is the earliest build in the archive, so there is nothing "
+            f"to compare it against."
+        )
+        return
+
+    progress("comparing")
+    previous = archive.by_label(entries[position - 1].label)
+    result.changelog = build_changelog(previous, archive.by_label(label))
+    result.page = write_markdown(result.changelog, exported_root)

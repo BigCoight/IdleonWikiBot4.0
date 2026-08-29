@@ -14,15 +14,15 @@ from typing import Any
 import pytest
 from PIL import Image
 
-from idleonwikibot.export.images import Category
+from idleonwikibot.core.export.images import Category
+from idleonwikibot.core.sprites import animate
+from idleonwikibot.core.sprites.audit import Verdict, audit, choose
+from idleonwikibot.core.sprites.grid import Grid, candidates
+from idleonwikibot.core.sprites.grouping import sprite_folder
+from idleonwikibot.core.store.archive import ArchivedVersion
+from idleonwikibot.core.store.entry import Artefact, VersionEntry
+from idleonwikibot.core.store.sprites import SpriteExport, write_report
 from idleonwikibot.repos import overrides
-from idleonwikibot.sprites import animate
-from idleonwikibot.sprites.audit import Verdict, audit, choose
-from idleonwikibot.sprites.grid import Grid, candidates
-from idleonwikibot.sprites.grouping import sprite_folder
-from idleonwikibot.store.archive import ArchivedVersion
-from idleonwikibot.store.entry import Artefact, VersionEntry
-from idleonwikibot.store.sprites import SpriteExport, write_report
 
 
 def sheet(columns: int, rows: int, frames: int, cell: tuple[int, int] = (10, 12)) -> Image.Image:

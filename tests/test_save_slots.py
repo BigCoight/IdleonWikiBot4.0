@@ -6,24 +6,17 @@ from pathlib import Path
 
 import pytest
 
-from idleonwikibot.extract.locate import parse
-from idleonwikibot.extract.save_keys import find_save_entries
-from idleonwikibot.extract.writes import (
+from idleonwikibot.core.extract.locate import parse
+from idleonwikibot.core.extract.save_keys import find_save_entries
+from idleonwikibot.core.extract.writes import (
     find_slot_reads,
     find_slot_writes,
     writes_by_slot,
     written_together,
 )
-from idleonwikibot.logic.annotate import Annotator
-from idleonwikibot.repos.overrides import (
-    SaveIndex,
-    _slot_path,
-    confirmed_save_indexes,
-    save_indexes,
-)
-from idleonwikibot.repos.version import Version
-from idleonwikibot.tools.save_slot_report import write_report
-from idleonwikibot.tools.save_slots import (
+from idleonwikibot.core.logic.annotate import Annotator
+from idleonwikibot.core.tools.saves.save_slot_report import write_report
+from idleonwikibot.core.tools.saves.save_slots import (
     COUNTER,
     HARVEST,
     VALUE,
@@ -32,6 +25,13 @@ from idleonwikibot.tools.save_slots import (
     _words,
     propose,
 )
+from idleonwikibot.repos.overrides import (
+    SaveIndex,
+    _slot_path,
+    confirmed_save_indexes,
+    save_indexes,
+)
+from idleonwikibot.repos.version import Version
 
 # ----------------------------------------------------------------------
 # Finding the writes

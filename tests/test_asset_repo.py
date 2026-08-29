@@ -86,7 +86,7 @@ def test_spare_artwork_past_the_end_of_a_table_stays_unnamed(
     # three upgrades `UNDER CONSTRUCTION`, which decision 129's guard refuses
     # the same way it refuses `DONTFILL`. That is a different thing from
     # running off the end of the table, and the catalogue says so by leaving
-    # both `None` -- the distinction lives in `docs/unnamed-images.md`.
+    # both `None` -- the distinction lives in `reports/unnamed-images.md`.
     assert by_name(assets, "NjJupg47").display_name is None
 
 

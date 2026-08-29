@@ -7,7 +7,7 @@ from urllib.parse import quote
 
 import pytest
 
-from idleonwikibot.extract.manifest import ManifestError, Unserializer, read_manifest
+from idleonwikibot.core.extract.manifest import ManifestError, Unserializer, read_manifest
 
 
 def s(text: str) -> str:

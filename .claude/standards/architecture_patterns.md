@@ -5,6 +5,13 @@ written without that prefix throughout -- `extract/`, `repos/`, `logic/`. The
 paths written in full are `generated/` and `archive/`, which are siblings of the
 code rather than part of it.
 
+**Since decision 169 the machinery sits one level further down, in
+`idleonwikibot/core/`**, and the bare names above still mean what they meant:
+`extract/` is `idleonwikibot/core/extract/`. Only three packages stay at the top
+of `idleonwikibot/`, and they are the three a person adds to -- `models/`,
+`repos/`, `overrides/`. That is the whole rule, and it is what an `ls` is meant
+to say without being read.
+
 ## The pipeline
 
 Four stages, each of which writes files the next stage reads. Nothing downstream
@@ -147,9 +154,9 @@ lessons are hard-won and must not be regressed:
 Hand-maintained TOML. The pattern is *cyclical*: a tool proposes, a human confirms,
 and the confirmed answer feeds back in to make the next proposal better.
 
-- `tools/index_atlas.py` → `section_indexes.toml` → better logic annotations →
+- `core/tools/reports/index_atlas.py` → `section_indexes.toml` → better logic annotations →
   better atlas evidence.
-- `tools/asset_families.py` → `asset_families.toml` → named assets → better diffs.
+- `core/tools/assets/asset_families.py` → `asset_families.toml` → named assets → better diffs.
 
 A generated report never writes a binding. It writes a **ranked proposal with its
 evidence** to `docs/*.md` for a human. Size coincidences are explicitly not
@@ -158,10 +165,19 @@ those matches are meaningless.
 
 ## Provenance and identity
 
-The game **does not carry a version number** — it reads it from the server. So a
-build is identified by its bundle `sha256` and Steam `buildid`, and the friendly
-label (`1.19`) is supplied by hand. Any storage scheme must key on the hash and
-treat the label as an annotation, not an identity.
+A build is identified by its bundle `sha256` and Steam `buildid`. Any storage
+scheme must key on the hash and treat the label as an annotation, not an
+identity (decisions 27 and 88).
+
+**The bundle does state its own version, and this document said otherwise until
+Task 40 measured it.** `RANDOlist` carries the release banner and the banner
+names the version — `Summer_Event_v1.19`. Across the whole archive, **49 of 49
+captures state one: 21 match their label exactly, 28 agree via a hotfix suffix,
+none state nothing, and none are ambiguous.** What the bundle does *not* carry is
+the hotfix letter: `1.20b`'s bundle says `1.20`, exactly as `1.20`'s does. So the
+label is still an annotation and still not an identity — but it is now *derived*
+rather than typed (decision 174), and no help text may claim the version has to
+be supplied because the game does not know it.
 
 Old bundles cannot be re-fetched. Anything needed to compare against a past version
 must be captured **at the time**, or it is gone. This is the single most important

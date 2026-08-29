@@ -17,7 +17,7 @@ depicts. Two routes do that, and neither of them guesses:
   ``overrides/asset_families.toml`` records which table that index counts
   through, along with the evidence for saying so.
 
-Everything else is listed as ``Unnamed``. ``python -m idleonwikibot.tools.asset_families``
+Everything else is listed as ``Unnamed``. ``python -m idleonwikibot.core.tools.assets.asset_families``
 writes the shortlist of families still to identify.
 """
 

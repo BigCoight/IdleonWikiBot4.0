@@ -7,7 +7,7 @@ from pathlib import Path
 
 import pytest
 
-from idleonwikibot.export.json_export import compact, export_repository
+from idleonwikibot.core.export.json_export import compact, export_repository
 from idleonwikibot.models.base import Model, column
 from idleonwikibot.models.types import Count, DisplayText
 from idleonwikibot.repos.base import Repository
@@ -121,8 +121,8 @@ def _archived_labels() -> list[str]:
     by itself the day a second capture lands, rather than someone
     remembering to edit this string.
     """
+    from idleonwikibot.core.store.archive import Archive
     from idleonwikibot.paths import SECTIONS_ROOT
-    from idleonwikibot.store.archive import Archive
 
     # By the name `sections/` holds, which is the label for a capture made by
     # `update` and the short hash for one made by the depot sweep -- a swept

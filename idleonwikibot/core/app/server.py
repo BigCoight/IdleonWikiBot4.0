@@ -1,0 +1,363 @@
+"""Serve the app: stdlib ``http.server``, jinja2 templates, one process.
+
+Four things. Three HTML pages -- the changelog, the rule browser, the data
+browser -- each backed by a small JSON API the page's own script fetches and
+searches client-side (decision 42: a served page can hand a browser its own
+data; a ``file://`` one cannot). Every route calls straight into
+:mod:`app.views`, which calls straight into the same modules the CLI does;
+nothing here computes game data of its own.
+
+The fourth is the command runner: a generated form per command and a streaming
+run view. It computes nothing either -- :mod:`app.commands` reads the parser and
+:mod:`app.runner` starts a subprocess, so what the app runs is the command line
+it shows you.
+
+Binds to localhost only. This is a single-user tool over a developer's own
+archive, not a service anyone else reaches, so there is no authentication and
+no option to bind wider. That was a small claim while the app only read; it is
+the load-bearing one now that a POST to it can run ``update``.
+"""
+
+from __future__ import annotations
+
+import json
+import mimetypes
+import webbrowser
+from collections.abc import Iterable
+from dataclasses import asdict
+from http import HTTPStatus
+from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
+from pathlib import Path
+from typing import Any
+from urllib.parse import parse_qs, unquote, urlsplit
+
+from jinja2 import Environment, FileSystemLoader, select_autoescape
+
+from idleonwikibot import paths
+from idleonwikibot.core.app import build_status, commands, runner, views
+from idleonwikibot.core.extract.images import NotAnImage
+from idleonwikibot.core.store.archive import ARCHIVE_ROOT, Archive, MissingArtefact
+from idleonwikibot.core.store.entry import Artefact
+from idleonwikibot.core.store.images import picture_bytes
+
+TEMPLATES_ROOT = paths.TEMPLATES_ROOT
+
+_env = Environment(
+    loader=FileSystemLoader(TEMPLATES_ROOT),
+    autoescape=select_autoescape(["html"]),
+)
+
+
+def _html(name: str, **context: Any) -> bytes:
+    return _env.get_template(name).render(**context).encode("utf-8")
+
+
+def _json(payload: Any) -> bytes:
+    """A dataclass, a list of them, or plain JSON data, as UTF-8 bytes.
+
+    The archive's own JSON (``data.json``) is passed straight through; the
+    dataclasses `app.views` builds are not JSON-serialisable on their own, so
+    those get `dataclasses.asdict` first.
+    """
+    if hasattr(payload, "__dataclass_fields__"):
+        payload = asdict(payload)
+    elif isinstance(payload, list):
+        payload = [asdict(item) if hasattr(item, "__dataclass_fields__") else item for item in payload]
+    return json.dumps(payload).encode("utf-8")
+
+
+def _text(error: object) -> bytes:
+    return str(error).encode("utf-8")
+
+
+class ArchiveServer(ThreadingHTTPServer):
+    """A `ThreadingHTTPServer` carrying the one thing every route needs."""
+
+    def __init__(
+        self, address: tuple[str, int], handler: type[BaseHTTPRequestHandler], archive: Archive
+    ) -> None:
+        super().__init__(address, handler)
+        self.archive = archive
+
+
+class Handler(BaseHTTPRequestHandler):
+    #: Narrows the base class's more general `socketserver.BaseServer` type --
+    #: an `ArchiveServer` is the only kind this handler is ever attached to.
+    server: ArchiveServer
+
+    #: Chunked transfer encoding is an HTTP/1.1 feature, and the run view needs
+    #: it: a ten-minute `update` has to appear while it runs, not at the end.
+    #: The base class defaults to 1.0. Every other response goes through `_send`,
+    #: which has always set an accurate `Content-Length`, so nothing else has to
+    #: change for the connection to stay in sync.
+    protocol_version = "HTTP/1.1"
+
+    def log_message(self, format: str, *args: Any) -> None:
+        pass  # noqa: A002 - stdlib's signature; a developer tool needs no access log
+
+    def do_GET(self) -> None:
+        """Serve one request, turning a missing thing into a 404 with its reason.
+
+        The three caught exceptions are all "you asked for something that is not
+        there" -- an unknown label, a bad query value, a capture that never held
+        the artefact. Anything else propagates and reaches the terminal, because
+        a local read-only app hiding its own bugs behind a 404 helps nobody.
+        """
+        split = urlsplit(self.path)
+        query = {k: v[0] for k, v in parse_qs(split.query).items()}
+        try:
+            self._route(split.path, query)
+        except (KeyError, ValueError, MissingArtefact) as error:
+            self._send(HTTPStatus.NOT_FOUND, "text/plain; charset=utf-8", str(error).encode("utf-8"))
+
+    def _route(self, path: str, query: dict[str, str]) -> None:
+        archive = self.server.archive
+        parts = [p for p in path.split("/") if p]
+
+        if not parts:
+            self._index(archive)
+        elif parts[0] == "changelog" and len(parts) == 3:
+            self._changelog_page(
+                archive, query.get("old"), query.get("new"), parts[1], parts[2]
+            )
+        elif parts[0] == "changelog":
+            self._changelog(archive, query.get("old"), query.get("new"))
+        elif parts[0] == "rules" and len(parts) == 1:
+            self._rules_page(archive, query.get("version"))
+        elif parts[0] == "data" and len(parts) == 1:
+            self._data_page(archive, query.get("version"), query.get("repo"))
+        elif parts[0] == "api" and len(parts) >= 3 and parts[1] == "rules":
+            self._api_rules(archive, parts[2])
+        elif parts[0] == "api" and len(parts) == 4 and parts[1] == "data" and parts[3] == "links":
+            self._api_data_links(archive, parts[2])
+        elif parts[0] == "api" and len(parts) >= 3 and parts[1] == "data":
+            self._api_data(archive, parts[2])
+        elif parts[0] == "commands" and len(parts) == 1:
+            self._commands_page()
+        elif parts[0] == "commands":
+            self._command_page(archive, [unquote(p) for p in parts[1:]])
+        elif parts[0] == "blob" and len(parts) == 2:
+            self._blob(archive, parts[1])
+        else:
+            self._send(HTTPStatus.NOT_FOUND, "text/plain; charset=utf-8", b"Not found.")
+
+    # ------------------------------------------------------------------
+    # pages
+    # ------------------------------------------------------------------
+
+    def _index(self, archive: Archive) -> None:
+        status = build_status.check(archive)
+        body = _html(
+            "index.html",
+            status=status,
+            releases=views.releases(archive),
+            total=len(archive.entries()),
+        )
+        self._send(HTTPStatus.OK, "text/html; charset=utf-8", body)
+
+    def _changelog(self, archive: Archive, old: str | None, new: str | None) -> None:
+        context = views.changelog_context(archive, old, new)
+        body = _html("changelog.html", context=context)
+        self._send(HTTPStatus.OK, "text/html; charset=utf-8", body)
+
+    def _changelog_page(
+        self, archive: Archive, old: str | None, new: str | None, kind: str, slug: str
+    ) -> None:
+        """One repository's or one function's page of a patch.
+
+        The pair travels in the query string exactly as it does on the index, so
+        a link out of one page keeps the comparison it belongs to. A page for a
+        pair that has none is a 404 through the `KeyError` the route already
+        catches -- a page exists when something changed, so asking for one that
+        does not is asking about something this patch did not touch.
+        """
+        context = views.changelog_page_context(archive, old, new, kind, slug)
+        body = _html("changelog_page.html", context=context)
+        self._send(HTTPStatus.OK, "text/html; charset=utf-8", body)
+
+    def _rules_page(self, archive: Archive, version: str | None) -> None:
+        label = views.resolve_label(archive, version, Artefact.RULES)
+        body = _html("rules.html", label=label, versions=archive.entries())
+        self._send(HTTPStatus.OK, "text/html; charset=utf-8", body)
+
+    def _data_page(self, archive: Archive, version: str | None, repo: str | None) -> None:
+        label = views.resolve_label(archive, version, Artefact.DATA)
+        body = _html("data.html", label=label, repo=repo, versions=archive.entries())
+        self._send(HTTPStatus.OK, "text/html; charset=utf-8", body)
+
+    # ------------------------------------------------------------------
+    # JSON APIs the page scripts search client-side
+    # ------------------------------------------------------------------
+
+    def _api_rules(self, archive: Archive, label: str) -> None:
+        context = views.rule_browser_context(archive, label)
+        payload = {"detailed": context.detailed, "rules": [asdict(r) for r in context.rules]}
+        self._send(HTTPStatus.OK, "application/json", _json(payload))
+
+    def _api_data(self, archive: Archive, label: str) -> None:
+        data = archive.by_label(label).read(Artefact.DATA)
+        self._send(HTTPStatus.OK, "application/json", _json(data))
+
+    def _api_data_links(self, archive: Archive, label: str) -> None:
+        links = views.linked_rules_by_repo(archive, label)
+        self._send(HTTPStatus.OK, "application/json", _json(links))
+
+    # ------------------------------------------------------------------
+    # commands
+    # ------------------------------------------------------------------
+
+    def _commands_page(self) -> None:
+        body = _html(
+            "commands.html",
+            groups=commands.by_group(),
+            withheld=commands.WITHHELD,
+            running=runner.current(),
+            runs=runner.recent_runs(),
+        )
+        self._send(HTTPStatus.OK, "text/html; charset=utf-8", body)
+
+    def _command_page(self, archive: Archive, parts: list[str]) -> None:
+        """One command's generated form.
+
+        An unknown name is the `KeyError` `do_GET` already turns into a 404, and
+        a withheld command reports the reason it is withheld rather than reading
+        as a typo.
+        """
+        spec = commands.find(" ".join(parts))
+        # `--version` names an archived build under decision 172, so the form
+        # offers the labels rather than a free text box (awkwardness 7). What
+        # each capture can actually serve goes with them: a label whose capture
+        # holds no rules is a real answer to "why did that not work", and
+        # showing it here is cheaper than finding out from a failed run.
+        body = _html(
+            "command.html",
+            spec=spec,
+            running=runner.current(),
+            versions=views.version_choices(archive),
+        )
+        self._send(HTTPStatus.OK, "text/html; charset=utf-8", body)
+
+    def do_POST(self) -> None:
+        """Run a command. The only POST this app answers.
+
+        GET is every other route because the rest of the app reads. This one
+        starts a subprocess, so it is a POST and it is the one place in the
+        server where the request can change something on disk.
+        """
+        split = urlsplit(self.path)
+        if split.path.rstrip("/") != "/run":
+            self._send(HTTPStatus.NOT_FOUND, "text/plain; charset=utf-8", b"Not found.")
+            return
+        length = int(self.headers.get("Content-Length") or 0)
+        body = self.rfile.read(length).decode("utf-8")
+        values = {k: v[0] for k, v in parse_qs(body, keep_blank_values=True).items()}
+        self._run(values)
+
+    def _run(self, values: dict[str, str]) -> None:
+        """Check, claim the one run slot, and stream.
+
+        The order matters. Everything that can refuse does so before a single
+        byte of the response is written, because once the stream is open the
+        status line is already sent and a refusal can only be prose in the
+        output. So an unknown command is a 400, an unconfirmed one a 403, and a
+        second concurrent run a 409 -- all of them before `execute` starts.
+        """
+        try:
+            spec = commands.find(values.get("command", ""))
+            runner.check_confirmation(spec, values)
+            argv = runner.argv_for(spec, values)
+        except (KeyError, runner.ArgumentError) as error:
+            self._send(
+                HTTPStatus.BAD_REQUEST, "text/plain; charset=utf-8", _text(error)
+            )
+            return
+        except runner.ConfirmationError as error:
+            self._send(HTTPStatus.FORBIDDEN, "text/plain; charset=utf-8", _text(error))
+            return
+
+        try:
+            with runner.claim(runner.display(argv)):
+                self._stream(runner.execute(argv))
+        except runner.BusyError as error:
+            self._send(HTTPStatus.CONFLICT, "text/plain; charset=utf-8", _text(error))
+
+    def _stream(self, lines: Iterable[str]) -> None:
+        """Send lines as they arrive, chunked.
+
+        Buffering the whole run and sending it at the end would need no chunking
+        and would defeat the point: `update` takes minutes, and a page that
+        shows nothing until it finishes cannot be told from one that has hung.
+        """
+        self.send_response(HTTPStatus.OK)
+        self.send_header("Content-Type", "text/plain; charset=utf-8")
+        self.send_header("Transfer-Encoding", "chunked")
+        self.send_header("Cache-Control", "no-store")
+        self.end_headers()
+        for line in lines:
+            self._chunk(f"{line}\n".encode())
+        self.wfile.write(b"0\r\n\r\n")
+        self.wfile.flush()
+
+    def _chunk(self, payload: bytes) -> None:
+        self.wfile.write(f"{len(payload):x}\r\n".encode("ascii"))
+        self.wfile.write(payload)
+        self.wfile.write(b"\r\n")
+        self.wfile.flush()
+
+    # ------------------------------------------------------------------
+    # blobs
+    # ------------------------------------------------------------------
+
+    def _blob(self, archive: Archive, filename: str) -> None:
+        """One stored image, as a picture rather than as the pak stored it.
+
+        The pak keeps its contents compressed, so a blob read straight off disk
+        is a gzip stream under a `.png` name -- all 16,232 of them (decision 66),
+        which is why no preview in this app has ever rendered. `picture_bytes`
+        unpacks and caches, so the second request for the same image is a file
+        read.
+        """
+        digest, _, suffix = filename.partition(".")
+        try:
+            data = picture_bytes(
+                archive, views.image_cache(), digest, f".{suffix}" if suffix else ""
+            )
+        except (FileNotFoundError, ValueError, NotAnImage):
+            self._send(HTTPStatus.NOT_FOUND, "text/plain; charset=utf-8", b"No such blob.")
+            return
+        content_type = mimetypes.guess_type(filename)[0] or "application/octet-stream"
+        self._send(HTTPStatus.OK, content_type, data)
+
+    # ------------------------------------------------------------------
+
+    def _send(self, status: HTTPStatus, content_type: str, body: bytes) -> None:
+        self.send_response(status)
+        self.send_header("Content-Type", content_type)
+        self.send_header("Content-Length", str(len(body)))
+        self.end_headers()
+        self.wfile.write(body)
+
+
+def serve(
+    port: int = 8000, archive_root: Path = ARCHIVE_ROOT, open_browser: bool = True
+) -> None:
+    """Run the app until interrupted.
+
+    Args:
+        port: Where to listen, on localhost only.
+        archive_root: The archive to serve.
+        open_browser: Whether to open the index page once the server is up.
+    """
+    archive = Archive(archive_root)
+    server = ArchiveServer(("127.0.0.1", port), Handler, archive)
+    url = f"http://127.0.0.1:{port}/"
+    print(f"Serving the archive at {archive_root} on {url}")
+    print("Ctrl+C to stop.")
+    if open_browser:
+        webbrowser.open(url)
+    try:
+        server.serve_forever()
+    except KeyboardInterrupt:
+        print()
+    finally:
+        server.server_close()

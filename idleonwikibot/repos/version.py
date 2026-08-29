@@ -16,7 +16,7 @@ from pathlib import Path
 from typing import Any
 
 from idleonwikibot import paths
-from idleonwikibot.extract.errors import SectionNotFound
+from idleonwikibot.core.extract.errors import SectionNotFound
 
 SECTIONS_ROOT = paths.SECTIONS_ROOT
 
@@ -48,7 +48,7 @@ class Version:
         if not self.directory.is_dir():
             raise FileNotFoundError(
                 f"No extracted sections for version {version!r} at {self.directory}. "
-                f"Run: python -m idleonwikibot extract <bundle> --version {version}"
+                f"Run: python -m idleonwikibot extract --version {version}"
             )
         self._cache: dict[str, Any] = {}
         self._warnings: list[str] = []

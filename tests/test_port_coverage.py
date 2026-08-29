@@ -10,8 +10,8 @@ from typing import Any
 
 import pytest
 
-from idleonwikibot.tools import port
-from idleonwikibot.tools.port_coverage import TriageError, load_map, verify
+from idleonwikibot.core.tools.port import port
+from idleonwikibot.core.tools.port.port_coverage import TriageError, load_map, verify
 
 
 def tree(root: Path, repos: dict[str, str], sections: str = "", models: str = "") -> Path:
