@@ -43,6 +43,12 @@ release that made the move says so in its own entry.
 
 ---
 
+## 4.41.2 — 2026-08-29
+
+- The last three context files compacted, held back while Task 37 was writing to
+  them. `context/` is **443,405 -> 217,734 bytes**, 51% off, roughly 56,000
+  tokens a worker no longer reads.
+
 ## 4.41.1 — 2026-08-29
 
 - **Task 41 folds into Task 40** (decision 94). Both are cleanup and both move or
