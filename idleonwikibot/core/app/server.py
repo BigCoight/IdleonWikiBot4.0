@@ -135,7 +135,7 @@ class Handler(BaseHTTPRequestHandler):
         elif parts[0] == "commands" and len(parts) == 1:
             self._commands_page()
         elif parts[0] == "commands":
-            self._command_page([unquote(p) for p in parts[1:]])
+            self._command_page(archive, [unquote(p) for p in parts[1:]])
         elif parts[0] == "blob" and len(parts) == 2:
             self._blob(archive, parts[1])
         else:
@@ -147,7 +147,12 @@ class Handler(BaseHTTPRequestHandler):
 
     def _index(self, archive: Archive) -> None:
         status = build_status.check(archive)
-        body = _html("index.html", status=status, versions=archive.entries())
+        body = _html(
+            "index.html",
+            status=status,
+            releases=views.releases(archive),
+            total=len(archive.entries()),
+        )
         self._send(HTTPStatus.OK, "text/html; charset=utf-8", body)
 
     def _changelog(self, archive: Archive, old: str | None, new: str | None) -> None:
@@ -211,7 +216,7 @@ class Handler(BaseHTTPRequestHandler):
         )
         self._send(HTTPStatus.OK, "text/html; charset=utf-8", body)
 
-    def _command_page(self, parts: list[str]) -> None:
+    def _command_page(self, archive: Archive, parts: list[str]) -> None:
         """One command's generated form.
 
         An unknown name is the `KeyError` `do_GET` already turns into a 404, and
@@ -219,7 +224,17 @@ class Handler(BaseHTTPRequestHandler):
         as a typo.
         """
         spec = commands.find(" ".join(parts))
-        body = _html("command.html", spec=spec, running=runner.current())
+        # `--version` names an archived build under decision 172, so the form
+        # offers the labels rather than a free text box (awkwardness 7). What
+        # each capture can actually serve goes with them: a label whose capture
+        # holds no rules is a real answer to "why did that not work", and
+        # showing it here is cheaper than finding out from a failed run.
+        body = _html(
+            "command.html",
+            spec=spec,
+            running=runner.current(),
+            versions=views.version_choices(archive),
+        )
         self._send(HTTPStatus.OK, "text/html; charset=utf-8", body)
 
     def do_POST(self) -> None:

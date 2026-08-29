@@ -26,6 +26,7 @@ from typing import Any
 from idleonwikibot.core.export.images import (
     Category,
     ImageExport,
+    Progress,
     Source,
     export_images,
     from_pak,
@@ -126,15 +127,27 @@ def export_version_images(
     pak: Pak | None = None,
     manifest: list[Asset] | None = None,
     entry_categories: dict[str, Category] | None = None,
+    progress: Progress | None = None,
 ) -> ImageExport:
     """Write one version's art out under readable names.
+
+    Args:
+        progress: Called with ``(done, total, "")`` per picture written. The
+            total is the catalogue's own length, so the bar is backed by a real
+            count -- see `core.cli.progress`.
 
     Raises:
         NoPictures: If nothing on this machine holds the bytes.
     """
     source = picture_source(archive, entry, assets, cache, pak, manifest)
     return export_images(
-        assets, names, source.read, destination, entry_categories, entry.label
+        assets,
+        names,
+        source.read,
+        destination,
+        entry_categories,
+        entry.label,
+        progress=progress,
     )
 
 

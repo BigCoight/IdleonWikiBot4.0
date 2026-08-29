@@ -11,6 +11,7 @@ import argparse
 from pathlib import Path
 
 from idleonwikibot.core.cli.common import add_archive_root, add_exported_root, fail
+from idleonwikibot.core.cli.progress import Bar
 from idleonwikibot.core.cli.resolve import add_version, resolve
 from idleonwikibot.core.extract.manifest import read_manifest
 from idleonwikibot.core.extract.pak import PakError, load_pak
@@ -67,6 +68,7 @@ def run(args: argparse.Namespace) -> int:
         manifest = read_manifest(source.data)
 
     try:
+        bar = Bar("pictures", total=0)
         result = export_version_images(
             archive,
             version.entry,
@@ -77,8 +79,20 @@ def run(args: argparse.Namespace) -> int:
             pak=pak,
             manifest=manifest,
             entry_categories=version.asset_categories(),
+            progress=lambda done, total, what: _tick(bar, done, total, what),
         )
+        bar.finish()
     except (MissingArtefact, NoPictures, ValueError) as error:
         return fail(error)
     print(result.render())
     return 0
+
+
+def _tick(bar: Bar, done: int, total: int, name: str) -> None:
+    """Advance the bar, taking the total from the first call.
+
+    A real count: the catalogue's own length.
+    """
+    bar.total = total
+    bar.done = done - 1
+    bar.step(name)

@@ -13,6 +13,24 @@
     --accent: #2b6cb0;
     --warn: #b0552b;
     --mono: ui-monospace, "Cascadia Code", Consolas, monospace;
+
+    /* Added by Task 40. The eight above are kept and built on rather than
+       replaced -- every view already uses them, and a reskin that renames a
+       token is a rewrite of eight templates dressed as a stylesheet. */
+
+    /* The three run tiers, so `reads` and `archive` cannot be told apart only
+       by reading the word. This is the one distinction on the commands page
+       that matters, and all three were the same grey pill before. */
+    --safe: #2f7a4f;
+    --safe-bg: #eef7f1;
+    --generated: #6b5ea8;
+    --generated-bg: #f1effa;
+    --danger: #a32b2b;
+    --danger-bg: #fbeeee;
+
+    --ok: #2f7a4f;
+    --radius: 5px;
+    --shadow: 0 1px 2px rgba(27, 31, 36, 0.06);
   }
   * { box-sizing: border-box; }
   body {
@@ -70,6 +88,99 @@
   .side-by-side figure { margin: 0; text-align: center; }
   .side-by-side img { max-width: 220px; max-height: 220px; background: var(--panel); border: 1px solid var(--border); }
   .side-by-side figcaption { font-size: 0.8em; color: var(--dim); }
+
+  /* --- Buttons look like buttons ------------------------------------- */
+  /* They looked like links, which is awkwardness 3: on the command page the
+     one control that STARTS something was indistinguishable from the ones
+     that navigate. */
+  button, .button {
+    font: inherit;
+    font-weight: 600;
+    color: #fff;
+    background: var(--accent);
+    border: 1px solid var(--accent);
+    border-radius: var(--radius);
+    padding: 0.45rem 1.1rem;
+    cursor: pointer;
+    box-shadow: var(--shadow);
+  }
+  button:hover { filter: brightness(1.08); }
+  button:disabled { background: var(--dim); border-color: var(--dim); cursor: default; filter: none; }
+  button.danger { background: var(--danger); border-color: var(--danger); }
+
+  /* --- Tiers -------------------------------------------------------- */
+  .tier { display: inline-block; font-size: 0.78em; font-weight: 600; font-family: var(--mono);
+          padding: 0.05rem 0.45rem; border-radius: 3px; border: 1px solid; white-space: nowrap; }
+  .tier-reads { color: var(--safe); background: var(--safe-bg); border-color: var(--safe); }
+  .tier-generated { color: var(--generated); background: var(--generated-bg); border-color: var(--generated); }
+  .tier-archive { color: var(--danger); background: var(--danger-bg); border-color: var(--danger); }
+
+  /* --- The destructive path feels destructive before the typing ------ */
+  /* Awkwardness 4. A left bar and a tinted ground, so the page has changed
+     character by the time the confirmation box is reached. */
+  .destructive {
+    border: 1px solid var(--danger);
+    border-left: 5px solid var(--danger);
+    background: var(--danger-bg);
+    border-radius: var(--radius);
+    padding: 0.8rem 1rem;
+    margin: 1rem 0;
+  }
+  .destructive strong { color: var(--danger); }
+  .note {
+    border: 1px solid var(--border);
+    border-left: 5px solid var(--dim);
+    background: var(--panel);
+    border-radius: var(--radius);
+    padding: 0.7rem 1rem;
+    margin: 1rem 0;
+  }
+
+  /* --- Streamed output, differentiated ------------------------------- */
+  /* Awkwardness 5: an error and a progress line read the same. Classed by
+     what the line is, in JS, from the text the subprocess actually wrote. */
+  pre.stream .line-error { color: var(--danger); font-weight: 600; }
+  pre.stream .line-warn { color: var(--warn); }
+  pre.stream .line-bar { color: var(--accent); }
+  pre.stream .line-exit-ok { color: var(--ok); font-weight: 600; }
+  pre.stream .line-exit-bad { color: var(--danger); font-weight: 600; }
+
+  /* --- Empty states -------------------------------------------------- */
+  /* Awkwardness 6. An empty region said nothing, so it read as broken. */
+  .empty {
+    border: 1px dashed var(--border);
+    border-radius: var(--radius);
+    padding: 1.25rem;
+    text-align: center;
+    color: var(--dim);
+    background: var(--panel);
+  }
+  .empty p { margin: 0.35rem 0; }
+  .empty code { color: var(--ink); }
+
+  /* --- Grouped captures ---------------------------------------------- */
+  /* Awkwardness 1: 49 rows in a table designed for seven. <details>, so it
+     works with no JavaScript at all. */
+  details.release { border-bottom: 1px solid var(--border); }
+  details.release > summary {
+    cursor: pointer;
+    padding: 0.4rem 0.6rem;
+    display: flex;
+    gap: 0.75rem;
+    align-items: baseline;
+  }
+  details.release > summary:hover { background: var(--panel); }
+  details.release > summary .label { font-family: var(--mono); font-weight: 600; min-width: 5rem; }
+  details.release[open] > summary { background: var(--panel); }
+  details.release table { margin: 0 0 0.5rem 1.5rem; width: calc(100% - 1.5rem); }
+
+  .count { color: var(--dim); font-size: 0.9em; }
+  .card {
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 0.8rem 1rem;
+    background: var(--panel);
+  }
 </style>
 {% block head %}{% endblock %}
 </head>

@@ -9,6 +9,7 @@ straight into the same modules the CLI does; nothing recomputes game data.
 from __future__ import annotations
 
 import re
+import string
 from collections import defaultdict
 from dataclasses import dataclass, field
 from pathlib import Path
@@ -32,12 +33,25 @@ from idleonwikibot.repos.registry import by_name
 
 
 def _default_version(archive: Archive, artefact: Artefact) -> ArchivedVersion:
-    """The most recently captured version that actually holds this artefact.
+    """The newest **build** that actually holds this artefact.
+
+    Build order, not capture order, and the difference is not academic: 48
+    builds were recovered from Steam and re-captured in one afternoon, so the
+    register now runs ``1.20b, 1.20, 1.20a, 1.19b ... 1.00`` and the last row of
+    it is the *oldest* build. This read ``reversed(archive.entries())`` and
+    therefore defaulted both browsers to **1.00** while the picker beside them
+    listed 1.20b first.
+
+    The archive already knew better -- ``in_build_order`` exists for exactly
+    this and the changelog uses it -- and the app's browsers were missed when it
+    landed. Rule 4 makes it this task's: a bare command means the newest
+    capture, so a page that means the oldest by the same word is the app and the
+    CLI disagreeing about which build you are looking at.
 
     Raises:
         MissingArtefact: If nothing in the archive holds it.
     """
-    for entry in reversed(archive.entries()):
+    for entry in reversed(archive.in_build_order()):
         version = archive.by_label(entry.label)
         if version.holds(artefact):
             return version
@@ -408,3 +422,102 @@ def data_browser_context(
         rows=data.get(selected) if selected else None,
         linked_rules=linked_rules(version, selected) if selected else [],
     )
+
+
+@dataclass(frozen=True, slots=True)
+class Release:
+    """One base version and every capture of it, newest build first.
+
+    The front page listed 49 flat rows in a table designed for seven. Grouping
+    them is not a presentation convenience: the groups are the game's own. Every
+    hotfix's bundle states its base version -- measured across the whole
+    archive, 28 of 49 labels agree with their bundle via the suffix and none
+    disagree -- so `1.20`, `1.20a` and `1.20b` really are three builds of one
+    release, and saying so is saying what the data says.
+    """
+
+    #: `1.20`, the base the labels share.
+    base: str
+    #: Its captures, newest build first.
+    captures: list[VersionEntry]
+
+    @property
+    def newest(self) -> VersionEntry:
+        return self.captures[0]
+
+    @property
+    def count(self) -> int:
+        return len(self.captures)
+
+
+def _base_of(label: str) -> str:
+    """`1.20b` -> `1.20`; anything else is its own base.
+
+    The trailing letters only. A label the scheme does not fit -- a bare hash,
+    from a capture nobody has named -- groups alone rather than being forced
+    under a neighbour, which is decision 22 at the level of a heading: a wrong
+    grouping would claim two builds are one release.
+    """
+    stripped = label.rstrip(string.ascii_lowercase)
+    return stripped if stripped and stripped != label else label
+
+
+def releases(archive: Archive) -> list[Release]:
+    """Every capture, grouped by release, newest release first.
+
+    Build order throughout (`in_build_order`), never capture order: 48 builds
+    were recovered and re-captured in one afternoon, so capture order runs
+    newest-first and reading it as build order puts 1.00 at the top.
+    """
+    ordered = list(reversed(archive.in_build_order()))
+    grouped: dict[str, list[VersionEntry]] = {}
+    for entry in ordered:
+        grouped.setdefault(_base_of(entry.label), []).append(entry)
+    return [Release(base=base, captures=rows) for base, rows in grouped.items()]
+
+
+@dataclass(frozen=True, slots=True)
+class VersionChoice:
+    """One archived label, and what its capture can actually serve.
+
+    `--version` was a free text box, and under decision 172 it names an
+    archived build -- so the form offers the labels. What each one *holds* goes
+    with them, because "1.19 has no rules.json" is a real answer to "why did
+    that run fail", and reading it off the form is cheaper than finding out from
+    a run that took four minutes to say so.
+    """
+
+    label: str
+    #: `bundle+pak`, or `-`. The inputs a capture kept.
+    inputs: str
+    #: Which of the four derived artefacts it holds, by name.
+    holds: tuple[str, ...]
+    #: True for the one a bare command would pick.
+    newest: bool = False
+
+    @property
+    def summary(self) -> str:
+        held = ", ".join(self.holds) or "no artefacts"
+        return f"{self.inputs}; {held}"
+
+
+def version_choices(archive: Archive) -> list[VersionChoice]:
+    """Every archived label, newest build first, with what it can serve.
+
+    Newest **first** and flagged, because Rule 4 makes the newest capture what a
+    bare command means -- so the list and the default have to agree, or the form
+    says one thing and the command it builds does another.
+    """
+    ordered = list(reversed(archive.in_build_order()))
+    out: list[VersionChoice] = []
+    for index, entry in enumerate(ordered):
+        version = archive.open(entry)
+        out.append(
+            VersionChoice(
+                label=entry.label,
+                inputs=version.inputs(),
+                holds=tuple(a.value for a in Artefact if version.holds(a)),
+                newest=index == 0,
+            )
+        )
+    return out

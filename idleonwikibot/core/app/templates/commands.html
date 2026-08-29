@@ -8,8 +8,13 @@ added to <code>cli/</code> appears here with no other change, carrying the same
 help text <code>--help</code> prints.</p>
 
 {% if running %}
-<p class="warn"><strong>Running now:</strong> <code>{{ running.command_line }}</code>
-   since {{ running.started }}. One run at a time.</p>
+<div class="destructive">
+  <p><strong>Running now:</strong> <code>{{ running.command_line }}</code>, since
+     {{ running.started }}.</p>
+  <p>One run at a time. A second one is refused rather than queued: a queued
+     <code>update</code> starting twenty minutes later, against a Steam install
+     that has since changed, is worse than one that never started.</p>
+</div>
 {% endif %}
 
 {% for group, specs in groups %}
@@ -20,10 +25,12 @@ help text <code>--help</code> prints.</p>
 <tr>
   <td style="white-space: nowrap"><a href="/commands/{{ spec.slug }}"><code>{{ spec.name }}</code></a></td>
   <td>
-    {% if spec.tier.value == "writes-archive" %}<span class="tag residue">archive</span>
-    {% elif spec.tier.value == "writes-generated" %}<span class="tag">generated/</span>
-    {% else %}<span class="tag">reads</span>{% endif %}
-    {% if spec.unclassified %}<span class="tag residue">unclassified</span>{% endif %}
+{# All three tiers were the same grey pill, so `reads` and `archive` looked
+   alike at a glance -- the one distinction on this page that matters. #}
+    {% if spec.tier.value == "writes-archive" %}<span class="tier tier-archive" title="Reaches archive/, which has no second copy. Asks for the capture's name typed back.">archive/</span>
+    {% elif spec.tier.value == "writes-generated" %}<span class="tier tier-generated" title="Writes under generated/, which two commands rebuild.">generated/</span>
+    {% else %}<span class="tier tier-reads" title="Reads and prints. Safe to run on a whim.">reads</span>{% endif %}
+    {% if spec.unclassified %}<span class="tier tier-archive" title="Nothing has recorded what this writes, so it is treated as the most dangerous kind.">unclassified</span>{% endif %}
   </td>
   <td class="dim">{{ spec.args|length }} argument{{ "" if spec.args|length == 1 else "s" }}</td>
 </tr>
@@ -42,7 +49,12 @@ help text <code>--help</code> prints.</p>
 
 <h2>Recent runs</h2>
 {% if not runs %}
-<p class="dim">Nothing has been run from the app yet.</p>
+<div class="empty">
+  <p><strong>Nothing has been run from here yet.</strong></p>
+  <p>Every run is appended to <code>generated/runs.jsonl</code> as it happens.
+     A terminal has scrollback; a page that puts these actions one click away
+     has nothing unless it keeps a record.</p>
+</div>
 {% else %}
 <table>
 <tr><th>Started</th><th>Command</th><th>Exit</th><th>Elapsed</th></tr>

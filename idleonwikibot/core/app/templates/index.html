@@ -4,37 +4,62 @@
 <h1>IdleonWikiBot</h1>
 
 {% if not status.found %}
-<p class="warn">No Steam install found: {{ status.error }}</p>
+<p class="destructive"><strong>No Steam install found.</strong><br>{{ status.error }}</p>
 {% elif status.up_to_date %}
-<p>Installed build <code>{{ status.sha256[:12] }}</code> is captured as
+<p class="card">Installed build <code>{{ status.sha256[:12] }}</code> is captured as
    <strong>{{ status.captured.label }}</strong>.</p>
 {% else %}
-<p class="warn">Installed build <code>{{ status.sha256[:12] }}</code> is not yet
-   captured. Run:</p>
-<pre>python -m idleonwikibot update --label &lt;n&gt;</pre>
+{# Nothing to name any more: `update` reads the build's own stated version and
+   letters a hotfix itself, so the whole action is one word (decision 174). #}
+<div class="destructive">
+  <p><strong>Installed build <code>{{ status.sha256[:12] }}</code> is not yet captured.</strong></p>
+  <p>Run the whole of patch day, which names the build itself:</p>
+  <pre>python -m idleonwikibot update</pre>
+  <p><a href="/commands/update">Or run it from here</a>.</p>
+</div>
 {% endif %}
 
-<h2>Captures</h2>
-{% if not versions %}
-<p class="dim">Nothing captured yet. See <code>python -m idleonwikibot archive capture --help</code>.</p>
+<h2>Captures <span class="count">{{ total }} of them, in {{ releases|length }} releases</span></h2>
+
+{% if not releases %}
+<div class="empty">
+  <p><strong>Nothing is captured yet.</strong></p>
+  <p>The archive is the only copy there will ever be of an old build --
+     Steam overwrites the bundle in place -- so the first capture is the
+     one that makes every later comparison possible.</p>
+  <p><code>python -m idleonwikibot update</code></p>
+</div>
 {% else %}
-<table>
-<tr><th>Label</th><th>Bundle</th><th>Steam build</th><th>Captured</th><th>Holds</th></tr>
-{% for entry in versions %}
-<tr>
-  <td>{{ entry.label }}</td>
-  <td class="mono">{{ entry.short_hash }}</td>
-  <td>{{ entry.steam_build or "--" }}</td>
-  <td>{{ entry.captured }}</td>
-  <td class="dim mono">{{ entry.sections }} sections, {{ entry.repositories or "--" }} repos, {{ entry.rules or "--" }} rules, {{ entry.assets or "--" }} assets</td>
-</tr>
+{# Grouped rather than 49 flat rows, and grouped by the game's own releases: a
+   hotfix's bundle states its base version, so `1.20`, `1.20a` and `1.20b` are
+   three builds of one release. <details>, so it works with JavaScript off. #}
+{% for release in releases %}
+<details class="release" {% if loop.first %}open{% endif %}>
+  <summary>
+    <span class="label">{{ release.base }}</span>
+    <span class="count">{{ release.count }} capture{{ "" if release.count == 1 else "s" }}</span>
+    <span class="count">newest is {{ release.newest.label }}, {{ release.newest.captured }}</span>
+  </summary>
+  <table>
+  <tr><th>Label</th><th>Bundle</th><th>Steam build</th><th>Captured</th><th>Holds</th></tr>
+  {% for entry in release.captures %}
+  <tr>
+    <td class="mono">{{ entry.label }}</td>
+    <td class="mono dim">{{ entry.short_hash }}</td>
+    <td>{{ entry.steam_build or "--" }}</td>
+    <td class="dim">{{ entry.captured }}</td>
+    <td class="dim mono">{{ entry.sections }} sections, {{ entry.repositories or "--" }} repos, {{ entry.rules or "--" }} rules, {{ entry.assets or "--" }} assets</td>
+  </tr>
+  {% endfor %}
+  </table>
+</details>
 {% endfor %}
-</table>
 {% endif %}
 
 <p>
 <a href="/changelog">Open the changelog</a> &middot;
 <a href="/rules">Browse rules</a> &middot;
-<a href="/data">Browse data</a>
+<a href="/data">Browse data</a> &middot;
+<a href="/commands">Run a command</a>
 </p>
 {% endblock %}

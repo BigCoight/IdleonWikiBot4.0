@@ -13,6 +13,7 @@ from idleonwikibot.core.app import views
 from idleonwikibot.core.store.archive import Archive, MissingArtefact
 from idleonwikibot.core.store.blobs import ImageCache
 from idleonwikibot.core.store.entry import Artefact, VersionEntry
+from idleonwikibot.core.store.versions import VersionLabel
 
 # ----------------------------------------------------------------------
 # fixtures: write straight to disk, the way `store.capture` would have
@@ -251,3 +252,57 @@ def test_a_blob_that_is_not_an_image_at_all_is_not_viewable(
 def test_a_missing_blob_is_not_viewable_and_does_not_raise(tmp_path: Path) -> None:
     archive = Archive(tmp_path / "archive")
     assert views._viewable(archive, "cc33", ".png") is False
+
+
+class TestTheBrowsersDefaultToTheNewestBuild:
+    """Not the newest *capture*, and the two came apart.
+
+    48 builds were recovered from Steam and re-captured in one afternoon, so
+    `archive/index.json` runs `1.20b, 1.20, 1.20a, 1.19b ... 1.00` -- capture
+    order, newest first. `reversed(entries())` therefore yielded 1.00, and both
+    browsers opened on the oldest build in the archive while the picker beside
+    them listed 1.20b at the top.
+
+    The fixture registers out of order on purpose. A tidy one would pass with
+    the defect still in place, which is exactly how it survived.
+    """
+
+    def _archive(self, tmp_path: Path) -> Archive:
+        archive = Archive(tmp_path / "archive")
+        order = ("1.19", "1.20", "1.20b")  # build order, oldest first
+        shas = {label: str(index) * 64 for index, label in enumerate(order)}
+        for label in order:
+            archive.versions.record(VersionLabel(sha256=shas[label], label=label))
+        # Captured newest-first, as the real register is.
+        for day, label in enumerate(reversed(order), start=1):
+            entry = VersionEntry(
+                sha256=shas[label],
+                label=label,
+                captured=f"2026-01-0{day}",
+                directory=shas[label][:12],
+            )
+            archive.register(entry)
+            directory = archive.directory(entry)
+            directory.mkdir(parents=True, exist_ok=True)
+            (directory / Artefact.RULES.filename).write_text("{}", encoding="utf-8")
+        return archive
+
+    def test_a_bare_request_opens_on_the_newest_build(self, tmp_path: Path) -> None:
+        archive = self._archive(tmp_path)
+        assert views.resolve_label(archive, None, Artefact.RULES) == "1.20b"
+
+    def test_the_picker_lists_the_newest_build_first(self, tmp_path: Path) -> None:
+        # The list and the default have to agree. A form offering 1.00 at the
+        # top while a bare run means 1.20b says one thing and does another.
+        choices = views.version_choices(self._archive(tmp_path))
+        assert [c.label for c in choices] == ["1.20b", "1.20", "1.19"]
+        assert choices[0].newest
+
+    def test_releases_group_by_the_base_the_bundles_state(
+        self, tmp_path: Path
+    ) -> None:
+        # Not a presentation convenience: every hotfix's bundle states its base
+        # version, so 1.20 and 1.20b really are two builds of one release.
+        found = views.releases(self._archive(tmp_path))
+        assert [(r.base, r.count) for r in found] == [("1.20", 2), ("1.19", 1)]
+        assert found[0].newest.label == "1.20b"

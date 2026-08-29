@@ -28,6 +28,7 @@ from idleonwikibot.core.cli.common import (
     add_exported_root,
     fail,
 )
+from idleonwikibot.core.cli.progress import Bar
 from idleonwikibot.core.cli.resolve import NotExtracted, add_version, sections_for
 from idleonwikibot.core.export.run import export_all
 from idleonwikibot.core.export.validate import compare_repo, render
@@ -90,12 +91,17 @@ def run_export(args: argparse.Namespace) -> int:
 
     args.version = resolved.label
     root = args.exported_root / resolved.label
+    # A real denominator: `all_repositories()` is a list, so the total is known
+    # before the first one is built (decision 180).
+    bar = Bar("repositories", total=0)
     summary = export_all(
-        version, root, only=args.only, typescript=not args.no_typescript
+        version,
+        root,
+        only=args.only,
+        typescript=not args.no_typescript,
+        progress=lambda done, total, name: _tick(bar, done, total, name),
     )
-    for repo in summary.built:
-        print(f"  {repo.name:26} {repo.rows:5} rows  {repo.keyed:5} keyed")
-
+    bar.finish()
     print()
     print(f"{len(summary.built)} repositories -> {root}  ({summary.files} files)")
     if summary.absent:
@@ -107,6 +113,18 @@ def run_export(args: argparse.Namespace) -> int:
         print()
         print(version.warning_summary())
     return 0
+
+
+def _tick(bar: Bar, done: int, total: int, name: str) -> None:
+    """Advance the bar, taking the total from the first call.
+
+    The bar is built before the total is known because the caller owns the
+    iteration; the first callback supplies it. Set rather than guessed -- a bar
+    that invented its own total is the thing decision 180 forbids.
+    """
+    bar.total = total
+    bar.done = done - 1
+    bar.step(name)
 
 
 def run_validate(args: argparse.Namespace) -> int:

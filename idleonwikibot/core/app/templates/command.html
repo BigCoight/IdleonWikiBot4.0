@@ -6,15 +6,38 @@
 {% if spec.help %}<p>{{ spec.help }}</p>{% endif %}
 
 {% if spec.unclassified %}
-<p class="warn"><strong>This command has not been classified.</strong> Nothing has
-   recorded what it writes, so it is treated as though it reaches the archive and
-   needs typed confirmation. Classify it in <code>app/commands.py</code>.</p>
+<div class="destructive">
+  <p><strong>This command has not been classified.</strong></p>
+  <p>Nothing has recorded what it writes, so it is treated as though it reaches
+     the archive and needs typed confirmation. That is deliberate: refusing to
+     serve it would make adding a command break the app, and treating it as
+     harmless would let a new <code>forget</code> arrive as a one-click button.</p>
+  <p class="dim">Classify it in <code>core/app/commands.py</code>.</p>
+</div>
 {% elif spec.tier.value == "writes-archive" %}
-<p class="warn"><strong>This writes to <code>archive/</code></strong>, the one
-   directory with no second copy. It asks you to type back what it is about to
-   touch.</p>
+<div class="destructive">
+  <p><strong>This writes to <code>archive/</code>.</strong></p>
+  <p>That is the one directory in this repository with no second copy. Steam
+     overwrites the game bundle in place, so a build whose inputs were not kept
+     on the day cannot be fetched again -- and 49 captures were destroyed once
+     already, by a junction followed by <code>git worktree remove --force</code>.</p>
+  <p>You will be asked to type back the name of what this touches before it
+     runs. Not an OK button: typing <code>1.21</code> is an act about that
+     capture, where clicking OK is an act about nothing.</p>
+</div>
 {% elif spec.tier.value == "writes-generated" %}
-<p class="dim">Writes under <code>generated/</code>, which two commands rebuild.</p>
+<p class="note">Writes under <code>generated/</code>, which two commands rebuild
+   from the installed game. Nothing here is lost for good.</p>
+{% else %}
+<p class="note">Reads and prints. Nothing is written.</p>
+{% endif %}
+
+{% if versions %}
+<datalist id="archived-versions">
+  {% for choice in versions %}
+  <option value="{{ choice.label }}" label="{{ choice.summary }}{% if choice.newest %} -- newest{% endif %}"></option>
+  {% endfor %}
+</datalist>
 {% endif %}
 
 <form id="form">
@@ -35,6 +58,33 @@
       <label><input type="radio" name="{{ arg.dest }}__mode" value="bare"> pass on its own</label>
       <label><input type="radio" name="{{ arg.dest }}__mode" value="value"> pass with</label>
       <input type="text" name="{{ arg.dest }}" size="28" placeholder="a path">
+    {% elif arg.dest == "version" and versions %}
+      {# Not a free text box. `--version` names an archived build (decision 172),
+         so the archive's own labels are offered, each with what its capture can
+         serve. A `datalist` rather than a `<select>`: a build that is not
+         captured yet still has to be typeable, because `archive capture
+         --version 1.21` names one that by definition is not there. #}
+      {# `--version` means two different things by tier, and the hint has to
+         say which. On the read side it selects a build and empty means the
+         newest capture (Rule 4). On `update` and `archive capture` it NAMES a
+         build that by definition is not captured yet, and empty means the name
+         is derived from the build's own RANDOlist (Rule 3). Telling a person
+         that leaving `update --version` empty gets them 1.20b would be telling
+         them the opposite of what happens. #}
+      {% set names_a_build = spec.tier.value == "writes-archive" %}
+      <input type="text" name="{{ arg.dest }}" size="34" list="archived-versions"
+             autocomplete="off"
+             placeholder="{% if names_a_build %}leave empty -- read from the build{% else %}newest capture: {{ versions[0].label }}{% endif %}">
+      <div class="dim" style="font-size: 0.85em">
+        {% if names_a_build %}
+          Leave it empty. The build states its own version in
+          <code>RANDOlist</code> and a hotfix takes the next unused letter, so
+          this is an override for when that inference is wrong.
+        {% else %}
+          Leave it empty for the newest capture, <code>{{ versions[0].label }}</code>.
+        {% endif %}
+        The {{ versions|length }} archived labels are offered as you type.
+      </div>
     {% else %}
       <input type="text" name="{{ arg.dest }}" size="34"
              {% if arg.value_type == "int" %}inputmode="numeric"{% endif %}
@@ -62,12 +112,14 @@
 </p>
 
 <p>
-  <button type="submit" id="go">Run</button>
+  <button type="submit" id="go"
+          class="{{ 'danger' if spec.tier.value == 'writes-archive' or spec.unclassified else '' }}">
+    Run {{ spec.name }}</button>
   <span id="line" class="mono dim"></span>
 </p>
 </form>
 
-<pre id="output" style="display: none; max-height: 60vh; overflow-y: auto"></pre>
+<pre id="output" class="stream" style="display: none; max-height: 60vh; overflow-y: auto"></pre>
 <p id="after" style="display: none"></p>
 
 <script>
@@ -78,6 +130,29 @@ const NEEDS_CONFIRM = {{ (spec.tier.value == "writes-archive")|tojson }};
 const form = document.getElementById("form");
 const output = document.getElementById("output");
 const after = document.getElementById("after");
+
+// An error and a progress line read the same before this. Classified from the
+// text the subprocess actually wrote -- the CLI's own conventions, not a
+// protocol invented for the page: `error:` is what `cli.common.fail` prints,
+// `!!!!` is the unmissable fallback block, `[###` is a real progress bar.
+function classOf(line) {
+  if (line.startsWith("[exit ")) {
+    return line.startsWith("[exit 0") ? "line-exit-ok" : "line-exit-bad";
+  }
+  if (/^\s*error:/.test(line) || line.startsWith("Traceback")) return "line-error";
+  if (line.startsWith("!")) return "line-warn";
+  if (/^\s*WARNING/.test(line)) return "line-warn";
+  if (/^\s*\[[#-]+\]/.test(line)) return "line-bar";
+  return "";
+}
+
+function append(line) {
+  const span = document.createElement("span");
+  const kind = classOf(line);
+  if (kind) span.className = kind;
+  span.textContent = line + "\n";
+  output.appendChild(span);
+}
 
 function values() {
   return new URLSearchParams(new FormData(form));
@@ -138,14 +213,22 @@ form.addEventListener("submit", async (event) => {
   // from one that has hung.
   const reader = response.body.getReader();
   const decoder = new TextDecoder();
+  let pending = "";
   for (;;) {
     const {done, value} = await reader.read();
     if (done) break;
     // stream: true so a multi-byte character split across two chunks is held
     // back rather than decoded as two replacement characters.
-    output.textContent += decoder.decode(value, {stream: true});
+    pending += decoder.decode(value, {stream: true});
+    // Whole lines only. A line is classified by what it says, and half a line
+    // says the wrong thing -- "error" arriving in one chunk and the rest in the
+    // next would colour a line that is not one yet.
+    const lines = pending.split("\n");
+    pending = lines.pop();
+    for (const line of lines) append(line);
     output.scrollTop = output.scrollHeight;
   }
+  if (pending) append(pending);
   button.disabled = false;
 
   // `update` writes a changelog and the two halves have been separate until

@@ -315,6 +315,11 @@ def from_store(
     return read
 
 
+#: Called with how many pictures are written, how many there are, and a name.
+#: The total is the catalogue's own length, taken before the loop.
+Progress = Callable[[int, int, str], None]
+
+
 def export_images(
     assets: list[dict[str, Any]],
     names: dict[str, str],
@@ -322,6 +327,7 @@ def export_images(
     destination: Path,
     categories: dict[str, Category] | None = None,
     version: str = "",
+    progress: Progress | None = None,
 ) -> ImageExport:
     """Write every image out under the name a person would call it.
 
@@ -364,8 +370,16 @@ def export_images(
     filenames = _filenames(images, names)
     folders = _folders(images, categories or {})
     made: set[Path] = set()
+    # The denominator is real and is known here: `images` is the catalogue with
+    # the scale copies already removed, so it is exactly what the loop will
+    # write. Counted before the loop rather than guessed at during it.
+    total = len(images)
+    written_so_far = 0
     for row in images:
+        written_so_far += 1
         identifier = str(row["id"])
+        if progress is not None:
+            progress(written_so_far, total, "")
         filename = filenames[identifier]
         if filename.endswith(f"({_stem(identifier)})"):
             result.disambiguated += 1

@@ -15,7 +15,7 @@
   <span id="count" class="dim"></span>
 </p>
 <div id="links"></div>
-<div id="results">Loading...</div>
+<div id="results" class="empty"><p>Reading {{ label }}'s data...</p></div>
 
 <script>
 const LABEL = {{ label|tojson }};
@@ -55,6 +55,21 @@ function renderRows() {
     : ROWS;
   document.getElementById("count").textContent = `${filtered.length} of ${ROWS.length} rows`
     + (filtered.length > DISPLAY_CAP ? ` (showing first ${DISPLAY_CAP} -- refine your search)` : "");
+  const results = document.getElementById("results");
+  // Two ways of being empty and two different answers -- a repository this
+  // build does not ship is not the same finding as a search that matched
+  // nothing, and one blank box for both is awkwardness 6.
+  if (!filtered.length) {
+    results.className = "empty";
+    results.innerHTML = ROWS.length
+      ? `<p><strong>No row matches that.</strong></p>
+         <p>${ROWS.length} rows in this repository. Clear the search.</p>`
+      : `<p><strong>This repository is empty in ${esc(LABEL)}.</strong></p>
+         <p>An older build simply has no world 7. Pick another capture, or
+            another repository.</p>`;
+    return;
+  }
+  results.className = "";
   const shown = filtered.slice(0, DISPLAY_CAP);
   const cols = columnsOf(shown);
   const head = `<tr><th>key</th>${cols.map(c => `<th>${esc(c)}</th>`).join("")}</tr>`;

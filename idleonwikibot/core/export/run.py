@@ -11,6 +11,7 @@ it is going to standard output or into a capture's index entry.
 
 from __future__ import annotations
 
+from collections.abc import Callable
 from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Any
@@ -29,6 +30,11 @@ class RepoExport:
     name: str
     rows: int
     keyed: int
+
+
+#: Called with how many repositories are done, how many there are, and the name
+#: of the one just finished.
+Progress = Callable[[int, int, str], None]
 
 
 @dataclass
@@ -52,6 +58,7 @@ def export_all(
     root: Path,
     only: str | None = None,
     typescript: bool = True,
+    progress: Progress | None = None,
 ) -> ExportSummary:
     """Build and write every repository this version has the sections for.
 
@@ -60,8 +67,13 @@ def export_all(
         root: Where the ``repo/``, ``list/`` and ``ts/`` trees go.
         only: Build just this repository, by class name.
         typescript: Whether to write the TypeScript interfaces and data.
+        progress: Called with ``(done, total, name)`` as each repository
+            finishes. The total is real and known before the loop starts --
+            `all_repositories()` is a list -- which is why this command gets a
+            bar and `extract`, whose candidates are discovered, does not.
     """
     classes = [by_name(only)] if only else list(all_repositories())
+    total = len(classes)
     summary = ExportSummary(root=root)
     built: list[Repository[Any]] = []
 
@@ -75,6 +87,8 @@ def export_all(
         summary.built.append(
             RepoExport(repo_class.__name__, len(repo), len(repo.by_key))
         )
+        if progress is not None:
+            progress(len(summary.built) + len(summary.absent), total, repo_class.__name__)
 
     if typescript:
         summary.files += len(export_typescript(built, root))

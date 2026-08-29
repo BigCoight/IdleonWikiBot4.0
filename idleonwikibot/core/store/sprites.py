@@ -34,7 +34,7 @@ from urllib.parse import quote
 from PIL import Image
 
 from idleonwikibot import paths
-from idleonwikibot.core.export.images import IMAGES_DIR, INDEX
+from idleonwikibot.core.export.images import IMAGES_DIR, INDEX, Progress
 from idleonwikibot.core.extract.images import NotAnImage
 from idleonwikibot.core.extract.manifest import Asset
 from idleonwikibot.core.extract.pak import Pak
@@ -243,6 +243,7 @@ def export_version_sprites(
     pak: Pak | None = None,
     manifest: list[Asset] | None = None,
     include_suspect: bool = False,
+    progress: Progress | None = None,
 ) -> SpriteExport:
     """Cut every monster sheet in a capture into its animations.
 
@@ -281,7 +282,12 @@ def export_version_sprites(
     names = _names(found)
     claimed: dict[Path, str] = {}
 
-    for sheet in found:
+    # `found` is the sheet list, enumerated before anything is cut, so the
+    # denominator is real -- 219 on the current build.
+    total = len(found)
+    for index, sheet in enumerate(found, start=1):
+        if progress is not None:
+            progress(index, total, sheet.monster)
         result.named[sheet.path] = names[sheet.path]
         result.keys[sheet.path] = sheet.monster
         try:
