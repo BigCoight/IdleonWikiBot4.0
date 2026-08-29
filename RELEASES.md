@@ -43,6 +43,11 @@ release that made the move says so in its own entry.
 
 ---
 
+## 4.39.1 — 2026-08-29
+
+- Added Task 37: the app's whole styling is 68 lines and it shows. Progress bars
+  only where a real count exists, and six named awkwardnesses.
+
 ## 4.39.0 — 2026-08-29
 
 - Four real cloud saves and 431 of the game's own recorded answers are committed
