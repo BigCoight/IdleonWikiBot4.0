@@ -178,3 +178,17 @@ def test_a_loop_bound_that_is_not_real_spends_the_budget() -> None:
             store(),
             Budget(50),
         )
+
+
+def test_a_number_spelled_as_text_is_a_number_to_arithmetic() -> None:
+    # The game's own tables spell most numbers as strings and every read for
+    # arithmetic goes through `asNumber`, which the bundle converter strips.
+    assert page('return 2 * "3"') == 6.0
+
+
+def test_a_number_spelled_as_text_is_equal_to_the_number() -> None:
+    # `"1" == 1` is true in JavaScript and false in Python, and the compiled
+    # game uses `==`. Getting this wrong sent `Holes.BuildCost` down the wrong
+    # branch: it returned 50 where the game returned 6.
+    assert page('return if "1" == 1 then 1 else 0') == 1.0
+    assert page('return if "x" == 1 then 1 else 0') == 0.0

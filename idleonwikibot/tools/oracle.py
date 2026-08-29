@@ -306,29 +306,7 @@ class _Sections:
             if current is None:
                 return None
             rest = rest[1:] if rest.startswith("[") else rest
-        return _number(current)
-
-
-def _number(value: Any) -> Any:
-    """A shipped value as the game reads it.
-
-    The extracted sections keep the game's own spelling, and the game spells
-    most of its numbers as strings -- `"1"`, `"300000"`. Every read of one goes
-    through `asNumber`, which the bundle converter strips as a wrapper, so the
-    coercion has to happen here or a table lookup comes back as text and the
-    arithmetic around it refuses to run. 42 recorded answers were unrunnable for
-    exactly that.
-    """
-    if isinstance(value, bool):
-        return float(value)
-    if isinstance(value, (int, float)):
-        return float(value)
-    if isinstance(value, str):
-        try:
-            return float(value)
-        except ValueError:
-            return value
-    return value
+        return current
 
 
 def _step(current: Any, head: str) -> Any:
@@ -364,16 +342,33 @@ def unwrap(value: Any) -> Any:
 
 
 def compare(expected: Any, got: Any) -> bool:
-    """Whether our answer is the game's, allowing for float drift."""
+    """Whether our answer is the game's, allowing for float drift.
+
+    Numeric strings count as numbers, because the game's own tables spell them
+    that way and its own `==` compares them as numbers. Insisting on the type
+    reported 67 differences that were `10` against `"10"`.
+    """
     expected, got = unwrap(expected), unwrap(got)
     if isinstance(expected, bool) or isinstance(got, bool):
         return bool(expected) == bool(got)
-    if isinstance(expected, (int, float)) and isinstance(got, (int, float)):
-        left, right = float(expected), float(got)
+    left, right = _numeric(expected), _numeric(got)
+    if left is not None and right is not None:
         if math.isnan(left) and math.isnan(right):
             return True
         return abs(left - right) <= 1e-6 * max(1.0, abs(left), abs(right))
     return bool(expected == got)
+
+
+def _numeric(value: Any) -> float | None:
+    """A value as a number, or ``None`` when it is not one at all."""
+    if isinstance(value, (int, float)) and not isinstance(value, bool):
+        return float(value)
+    if isinstance(value, str):
+        try:
+            return float(value)
+        except ValueError:
+            return None
+    return None
 
 
 @dataclasses.dataclass

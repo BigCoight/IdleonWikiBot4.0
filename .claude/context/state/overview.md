@@ -131,6 +131,13 @@ Measured, not estimated. Re-measure before trusting it.
   `tools/absurdity.py` judges 1,661 answers over the real save and flags 2.
   **The bundle defines 236 `_customBlock_` functions and the corpus covers 57**,
   which is a bigger ceiling than the 205; Task 38 is the only route to it.
+- **The game's own functions run without the game** (Task 38). `harness/`
+  evaluates `N.js` in Node with stub DOM, splices one `eval` accessor into the
+  module scope, and answers `getGameAttribute` from a real save and the
+  extracted sections. **237 rule functions reachable**, against the 57 the
+  corpus covers; `python -m idleonwikibot.tools.harness_oracle` reproduces
+  **130 of 353** answers recorded from a live client exactly, and counts the
+  rest rather than hiding them. Node is needed for this and for nothing else.
 - **813 save slots proposed and none confirmed**, in `docs/save-slots.md`.
   Four real saves **refute 148** of them -- 138 the writes call flags that hold
   something else, 10 they call counters that hold text -- and name none. 742 of

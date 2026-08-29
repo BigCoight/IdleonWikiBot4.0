@@ -15,6 +15,8 @@ rewrite of 3.0 — same data, new architecture, AST-based rather than regex-base
 
 Counters: porting **130 of 159 (82%)**; asset families **36 of 304**; save-slot atlas **145 entries across 5 of 28 keys**; the page-against-bundle value check **865 of 1,070 rules, 0 disagreements**.
 
+**The game's own code now runs offline** (Task 38). `harness/` evaluates `N.js` in Node over a real save -- **237 rule functions**, against the 57 the deciphered corpus covers -- and reproduces **130 of 353** answers recorded from a live client exactly. Task 39 then put our deciphered rules against those functions: **1,527 agree and 14 differ**, across 337 rules, which is the first real test the corpus has ever had.
+
 **Four real cloud saves are committed** under `outside_data/`, months apart, with 431 of the game's own recorded answers beside them. Task 35 turned on them and is done.
 
 **The archive was destroyed and is now larger than it ever was.** A junction into it was followed by `git worktree remove --force`; seven captures went. Task 32 then recovered **49 builds from Steam, 1.00 to 1.20b**, every one with its bundle *and* its pak — 2.8 GB on disk, tracked in git (decision 140). 1.19, which could never have come back any other way, is among them.
@@ -80,7 +82,8 @@ lines. This codebase does not need a sweeping restructure. Four specific places 
 | 34 | Readable loops | — | **Opus** | M | ✅ **done** — merged; branch deleted 2026-08-29 | `logic/` |
 | 35 | [What a real save is worth](tasks/35-the-save-as-an-oracle.md) | [dispatch](prompts/35-the-save-as-an-oracle.md) | **Opus** | L | ✅ **done** (absorbed 36) — 148 refutations, value check 668 → **865 of 1,070**, **87 agreements with the game's own answers** | `outside_data/` (new), `save/` (new), `tools/statements.py` `statement_page.py` `statement_bundle.py` `oracle.py` `absurdity.py` (new), `tools/save_slots.py`, `tools/index_atlas.py`, `tools/questions.py`, `docs/` |
 | 37 | [The rest of the statement language](tasks/37-the-rest-of-the-statement-language.md) | — | **Opus** | M | — **READY** — raised by 35 on the maintainer's answer; 205 rules the value check still cannot run | `tools/value_bundle.py`, `tools/value_page.py`, `logic/` |
-| 38 | [Ask the game ourselves](tasks/38-our-own-oracle.md) | — | **Opus** | L | — **READY** — the maintainer's own idea, 2026-08-29; needs the game launched with a debugging port | `tools/live_oracle.py` (new), `outside_data/oracle/` |
+| 38 | [Ask the game ourselves](tasks/38-our-own-oracle.md) | — | **Opus** | L | ✅ **done** — not as briefed: the game's own code runs **offline** in Node, **237 rule functions**, **130 of 353** live answers reproduced exactly | `harness/` (new), `tools/harness_oracle.py` (new), `tools/oracle.py` |
+| 39 | [Check the rules against the harness](tasks/39-check-the-rules-against-the-harness.md) | — | **Opus** | L | ✅ **done** with 38 — **1,527 agree, 14 differ** across 337 rules; two evaluator defects found | `tools/rules_against_the_game.py` (new), `tools/value_eval.py` |
 | 36 | [Rules against a real save](tasks/36-rules-against-a-real-save.md) | — | ~~Opus~~ | ~~L~~ | ➡️ **folded into 35** (decision 94) | — |
 | 37 | [The app should not look industrial](tasks/37-the-app-should-not-look-industrial.md) | [dispatch](prompts/37-the-app-should-not-look-industrial.md) | Sonnet | M | — **ready, queueable** | `app/`, `templates/app/` |
 
