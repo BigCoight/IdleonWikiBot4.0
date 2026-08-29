@@ -27,6 +27,13 @@ from idleonwikibot.tools.value_page import Unsupported, parse, tokenise
 #: the bundle has nothing matching it, so it comes off before parsing.
 LABEL = re.compile(r'(?<=[\[(,])\s*(-?\d+(?:\.\d+)?|"[^"]*")\s*=\s*[^,)\]]*')
 
+#: The span note Task 29 writes after a loop header -- ``# walks
+#: save.ChestOrder[9..17]``. It says which slots the loop reaches, which is a
+#: reader's question and not part of the statement; left on, it stops the
+#: header ending in the colon this reads it by. `#` occurs nowhere else in the
+#: 1,070 rendered rules, so finding one is unambiguous.
+NOTE = " # "
+
 #: How many spaces one block is indented by, in every page this renders.
 INDENT = 4
 
@@ -48,7 +55,7 @@ def read(formula: str) -> Block:
             comparison's name on something that was never compared.
     """
     lines = [
-        (len(line) - len(line.lstrip(" ")), line.strip())
+        (len(line) - len(line.lstrip(" ")), line.partition(NOTE)[0].strip())
         for line in strip_labels(formula).splitlines()
         if line.strip()
     ]
@@ -79,6 +86,8 @@ def _one(
         return ("if", [(parse(_condition(text, "if")), body)], []), lines
     if text.startswith("for "):
         return _for(text, lines, depth)
+    if text.startswith("while "):
+        return _while(text, lines, depth)
     if text == "break":
         return ("break",), lines
     if text.startswith("return"):
@@ -127,6 +136,21 @@ def _for(
     condition = ("compare", "<", variable, count)
     step = [("assign", variable, "=", ("arith", "+", variable, ("number", 1.0)))]
     return ("loop", setup, condition, step, body), lines
+
+
+def _while(
+    text: str, lines: list[tuple[int, str]], depth: int
+) -> tuple[Statement, list[tuple[int, str]]]:
+    """``while cond:`` as the same setup/condition/step/body the bundle gives.
+
+    The counted loop is sugar over this one; a loop the renderer could not
+    count states its bound as a condition instead. **No construct is added to
+    the runner** -- ``("loop", …)`` is what a ``for … in range`` already
+    becomes, with nothing to set up and nothing to step.
+    """
+    condition = parse(_condition(text, "while"))
+    body, lines = _block(lines, depth + INDENT)
+    return ("loop", [], condition, [], body), lines
 
 
 def _assignment(text: str) -> Statement:

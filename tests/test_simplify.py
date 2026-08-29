@@ -86,6 +86,20 @@ class TestLoopIdiom:
             "    save.X[index] = 1"
         )
 
+    def test_an_uncounted_loop_states_its_bound_as_a_condition(self) -> None:
+        # `for (cond):` names no variable and walks no sequence, and the page
+        # it ends up on claims to be Python-shaped. What the compiler wrote is
+        # a loop that runs while a condition holds, so that is what it says.
+        assert "while save.X > 0:" in simplify("for (save.X > 0):\n    save.X = 1")
+
+    def test_a_header_with_a_clause_left_in_it_is_not_called_a_while(self) -> None:
+        # The initialiser hoist takes every one in this corpus, so nothing
+        # reaches the rename carrying a `;`. One that did would be a loop with
+        # work in its header, and `while` would be a claim about it this cannot
+        # make -- so it keeps the compiler's spelling, where it is visible.
+        text = "for (i = 0; i < 9):\n    s = i++\n    save.X = i"
+        assert simplify(text).startswith("for (")
+
     def test_a_counter_still_read_in_the_body_is_not_a_plain_loop(self) -> None:
         # Turning this into a range would drop the `i` the body needs, so it is
         # left as it was rather than quietly changed.
@@ -549,7 +563,9 @@ class TestAGuardWeldedIntoALoopCondition:
             "for (i < 9 and (n = i++, save.X[n] >= 0)):",
             "    save.Y = i",
         )
-        assert simplify(text).count("for (") == 1
+        # It survives as a loop with a condition and no count -- `while` --
+        # rather than being turned into a range that drops the `i`.
+        assert simplify(text).count("while i < 9 and") == 1
 
     def test_an_inclusive_bound_adds_one_here_too(self) -> None:
         text = _lines(

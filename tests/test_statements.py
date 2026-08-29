@@ -66,6 +66,31 @@ def test_a_loop_over_something_other_than_a_range_is_refused() -> None:
         page_statements("for x in save.Holes:\n    y = 1\nreturn y")
 
 
+def test_a_while_runs_until_its_condition_stops_holding() -> None:
+    # The 31 loops the range idiom could not count state their bound as a
+    # condition. No construct is added to the runner: this becomes the same
+    # `loop` a `for ... in range` does, with nothing to set up and no step.
+    assert page("i = 0\nwhile i < 4:\n    i += 1\nreturn i") == 4.0
+
+
+def test_a_while_that_never_stops_spends_the_budget() -> None:
+    # The point of the guard above. A `while` whose condition nothing in the
+    # body moves has no bound, and the honest answer is that the rule could not
+    # be run -- not a number reached by giving up part way.
+    with pytest.raises(Undecidable, match="statements"):
+        page("i = 0\nwhile i < 4:\n    x = 1\nreturn i")
+
+
+def test_a_span_note_is_not_part_of_the_bound() -> None:
+    # Task 29 writes `# walks save.X[0..2]` after a loop header to say which
+    # slots it reaches. It is a reader's annotation, like `33 = Bravery`, and
+    # left on it stopped 10 rules being read at all.
+    assert page(
+        "total = 0\nfor i in range(3): # walks save.X[0..2]\n"
+        "    total += 2\nreturn total"
+    ) == 6.0
+
+
 def test_a_rule_that_never_returns_is_undecidable_and_not_zero() -> None:
     with pytest.raises(Undecidable, match="without returning"):
         page("x = 1")
