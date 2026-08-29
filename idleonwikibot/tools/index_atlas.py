@@ -25,10 +25,13 @@ from dataclasses import dataclass, field
 from pathlib import Path
 
 from idleonwikibot import paths
+from idleonwikibot.extract.errors import SectionNotFound
 from idleonwikibot.extract.locate import Definition, find_definitions, parse
 from idleonwikibot.extract.source import load_bundle
 from idleonwikibot.logic.dispatch import branches_of
 from idleonwikibot.repos.overrides import shared_index_names
+from idleonwikibot.repos.version import Version
+from idleonwikibot.save.evidence import Corpus, load_corpus
 
 ROOT = paths.REPO_ROOT
 
@@ -291,8 +294,51 @@ def _existing(path: Path) -> dict[tuple[str, int], tuple[str, str, str]]:
     }
 
 
+#: How many same-sized save slots to name before saying "and N more". Four is
+#: enough to see the shape of a match; twenty is a column nobody reads.
+CORRELATION_LIMIT = 4
+
+
+def _correlation(
+    section: str, index: int, version: Version, corpus: Corpus | None
+) -> str:
+    """A real save's row of the same size, inside a container of the same name.
+
+    The question this file asks is *what indexes a row*, and a save row of the
+    same length in a similarly named container is a candidate answer to it. It
+    is a candidate and never more: decision 24 says a size coincidence is not
+    evidence, and this is a size coincidence with a name test bolted on.
+
+    Measured on the current build: of the 34 unknown indexes, 20 match twenty or
+    more save slots by size alone. Three match anything once the container has to
+    share a word with the section, which is why the column is filtered rather
+    than complete.
+    """
+    if corpus is None:
+        return ""
+    try:
+        rows = version.section(section)
+    except SectionNotFound:
+        return ""
+    if not isinstance(rows, list) or index >= len(rows):
+        return ""
+    row = rows[index]
+    if not isinstance(row, list):
+        return ""
+    found = corpus.slots_of_length(len(row), section)
+    if not found:
+        return ""
+    shown = ", ".join(f"`save.{one}`" for one in found[:CORRELATION_LIMIT])
+    extra = len(found) - CORRELATION_LIMIT
+    return f"{len(row)} entries; {shown}" + (f", and {extra} more" if extra > 0 else "")
+
+
 def write_unknowns(
-    entries: dict[tuple[str, int], Entry], wanted: dict[str, set[int]], path: Path
+    entries: dict[tuple[str, int], Entry],
+    wanted: dict[str, set[int]],
+    path: Path,
+    version: Version,
+    corpus: Corpus | None = None,
 ) -> int:
     """Escalate the entries a repository needs but nothing in the game names."""
     rows = []
@@ -338,14 +384,43 @@ def write_unknowns(
         "",
         f"**{len(rows)} to identify.**",
         "",
-        "| Section | Index | Why | References in bundle |",
-        "| --- | ---: | --- | ---: |",
+    ]
+    found = {
+        (section, index): _correlation(section, index, version, corpus)
+        for section, index, _why, _hits in rows
+    }
+    filled = sum(1 for one in found.values() if one)
+    lines += [
+        "The last column is the only thing a real cloud save can offer here, and",
+        "it is weaker than it looks. It says a player's save holds a row of the",
+        "same size, in a container whose name shares a word with this section --",
+        "which is a candidate for *what indexes the row* and never a name for it.",
+        f"Empty for {len(rows) - filled} of these, because a size match with no name"
+        " test is twenty candidates apiece and says nothing at all.",
+        "",
+        "| Section | Index | Why | References in bundle | A save row of the same size |",
+        "| --- | ---: | --- | ---: | --- |",
     ]
     for section, index, why, hits in rows:
-        lines.append(f"| `{section}` | {index} | {why} | {hits} |")
+        correlation = found[(section, index)] or "--"
+        lines.append(f"| `{section}` | {index} | {why} | {hits} | {correlation} |")
     lines.append("")
     path.write_text("\n".join(lines), encoding="utf-8")
     return len(rows)
+
+
+def _corpus(saves: Path, version: Version) -> Corpus | None:
+    """The real saves, or nothing when they are not there.
+
+    A missing save directory is not an error here: the atlas is about the game's
+    own tables and worked before any save existed. The column goes empty and the
+    report says so, rather than the run failing over a file this analysis does
+    not depend on.
+    """
+    try:
+        return load_corpus(saves, version)
+    except (FileNotFoundError, NotADirectoryError):
+        return None
 
 
 def main() -> None:
@@ -353,16 +428,29 @@ def main() -> None:
     parser.add_argument("--source", type=Path, required=True, help="A 3.0 tree.")
     parser.add_argument("--version", default="1.19")
     parser.add_argument("--bundle", type=Path)
+    parser.add_argument(
+        "--saves",
+        type=Path,
+        default=paths.SAVES_ROOT,
+        help="Real cloud saves, for the length-correlation column.",
+    )
     args = parser.parse_args()
 
     data = args.bundle.read_bytes() if args.bundle else load_bundle().data
+    version = Version(args.version)
     sections = {p.stem for p in (paths.SECTIONS_ROOT / args.version).glob("*.json")}
     entries = build(data, sections)
 
     wanted = used_indexes(args.source, ragged_sections(args.version, sections))
 
     named = write_overrides(entries, paths.OVERRIDES_DIR / "section_indexes.toml")
-    unknown = write_unknowns(entries, wanted, ROOT / "docs/unknown-indexes.md")
+    unknown = write_unknowns(
+        entries,
+        wanted,
+        ROOT / "docs/unknown-indexes.md",
+        version,
+        _corpus(args.saves, version),
+    )
 
     by_rule = sum(1 for e in entries.values() if e.confidence == "rule")
     by_function = sum(1 for e in entries.values() if e.confidence == "function")

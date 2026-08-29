@@ -68,6 +68,20 @@ OVERRIDES_DIR = PACKAGE_ROOT / "overrides"
 #: Prose, plus the reports the tools write for a human to read.
 DOCS_ROOT = REPO_ROOT / "docs"
 
+#: Evidence this project did not produce and cannot produce again: real cloud
+#: saves, and answers recorded from a running game. Committed for the same
+#: reason :data:`ARCHIVE_ROOT` is, and separate from it because these are not
+#: the game's own files -- losing them would cost evidence rather than the
+#: ability to compare builds. See `outside_data/README.md` for what each set can
+#: and cannot prove, which is the part that gets forgotten.
+OUTSIDE_DATA = REPO_ROOT / "outside_data"
+
+#: Four cloud saves of one account, five months apart (Task 35).
+SAVES_ROOT = OUTSIDE_DATA / "saves"
+
+#: 431 answers the running game gave to calls on its own functions.
+ORACLE_ROOT = OUTSIDE_DATA / "oracle"
+
 # The *game's* patch notes have no root of their own. `update` writes one page
 # per build to `EXPORTED_ROOT / <label> / "changelog.md"`, beside that build's
 # repo, list, ts and logic output, so everything one capture produced sits in one

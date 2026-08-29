@@ -457,6 +457,41 @@ appending the character index (`"OptL" + DummyText3`). One key, `PldTraps`, is
 serialised from two attributes and keeps both rows, because that is what the game
 does.
 
+#### What a real save added, and what it did not
+
+Task 35, 2026-08-29. Four cloud saves of one account and 431 answers recorded
+from a running client are committed under `outside_data/`, and the section above
+had already said what they could be worth: the 848 slots the game reads and never
+writes are beyond the code entirely, because the value arrived from the server.
+
+**742 of those 848 now have a real value beside them.** That is the ceiling
+reached rather than lifted. A value does not name anything, and none of them
+named anything:
+
+| | Slots |
+| --- | ---: |
+| Refuted by a real value | **148** |
+| -- written only as 0 or 1, and holding something else | 138 |
+| -- stepped up from their own value, and holding text | 10 |
+| Named by a real value | **0** |
+
+`save.OptionsListAccount[106]` reads 30, 33, 35, 45 across the four saves and the
+code writes only 0 and 1 into it. That is a refutation, which a value can settle
+on its own, and it is the only kind of thing a value can settle. **A slot whose
+only evidence is a save value goes to the report and not to a name**, which is
+the same rule the `save.` prefix enforces one level up.
+
+**One account.** A slot at 0 in all four may be content this player has never
+reached; 144 of the constant-written slots read 0 everywhere and are counted
+rather than printed as evidence.
+
+**And a build can now be dated.** The game reads its version from the server, so
+nothing in a bundle says which build it is -- but `_event_PLAY` refuses to start
+unless the server agrees, and names the numbers it will accept. Across all 49
+archived builds those numbers rise strictly with the hand-assigned labels, from
+111 at 1.00 to 136 at 1.20b. That is an independent check on 49 labels nothing
+else in this project could verify, and it is what ties a save to a build.
+
 ## Conventions
 
 ### Fail loudly, fail fast

@@ -57,6 +57,8 @@ from typing import Any
 from idleonwikibot import paths
 from idleonwikibot.logic.rules import RuleRecord, load_rules
 from idleonwikibot.repos.overrides import load, placeholder_names, save_verdicts
+from idleonwikibot.repos.version import Version
+from idleonwikibot.save.evidence import describe, newest_save
 from idleonwikibot.tools.shipped_names import row_id
 from idleonwikibot.tools.unnamed_columns import (
     SectionColumns,
@@ -79,7 +81,12 @@ SAVE_SLOT = re.compile(r"save\.(\w+)\[(\d+)\]")
 #: One row of `docs/unknown-indexes.md`'s table -- itself generated text, so
 #: reading it back with a pattern is the regex-over-our-own-output the coding
 #: standard allows.
-UNKNOWN_ROW = re.compile(r"^\| `(\w+)` \| (\d+) \| ([^|]+?) \| (\d+) \|\s*$")
+#:
+#: Deliberately unanchored at the end. Task 35 added a save-correlation column
+#: after the hit count, and a pattern that insisted the row ended there would
+#: have read *no* rows and reported the list as empty -- which looks like every
+#: index having been identified.
+UNKNOWN_ROW = re.compile(r"^\| `(\w+)` \| (\d+) \| ([^|]+?) \| (\d+) \|")
 
 #: A row of `docs/still-to-port.md`'s tables: repository, area, section, and
 #: whatever detail column that bucket carries.
@@ -423,12 +430,60 @@ def _unnamed_row_question(rows: list[UnnamedRow]) -> list[str]:
     return lines
 
 
+def unwritten_keys(version: str, saves: Path) -> list[tuple[str, str]]:
+    """Keys a real cloud save carries that the game's own save routine never writes.
+
+    The game ships its serialiser, and every entry it writes names both the key
+    and the attribute behind it. A key in the file that no entry accounts for
+    was put there by something else -- and eleven of them appear nowhere in the
+    game's code at all, so nothing that can be read says what they hold.
+
+    Returns nothing when no save is available, which is not an error: this
+    document was four questions before any save existed.
+    """
+    state = newest_save(saves, Version(version)) if saves.is_dir() else None
+    if state is None:
+        return []
+    # The per-character marker is left out. The game writes it as a bare number
+    # with no attribute behind it, so it is unaccounted for by construction
+    # rather than by anything worth asking about.
+    return [
+        (key, describe(state.raw[key]))
+        for key in state.unplaced
+        if not key.startswith("CharSAVED")
+    ]
+
+
+def _unwritten_key_question(keys: list[tuple[str, str]]) -> list[str]:
+    """The keys nothing in the game writes -- so nothing in the game can name."""
+    if not keys:
+        return []
+    return [
+        "---",
+        "",
+        "## 5. What are these cloud-save keys for?",
+        "",
+        f"A real cloud save carries **{len(keys)}** keys that the game's own save "
+        "routine never writes, and that appear nowhere in the game's code. Every "
+        "other key in the file is written by an `addSaveEntry` call that names "
+        "the attribute behind it, so its meaning can be worked out; these cannot "
+        "be, by anybody reading the game.",
+        "",
+        "They look like they are written by the server rather than by the client. "
+        "A sentence each would settle all of them:",
+        "",
+        *[f"- `{key}` -- holds {shape}" for key, shape in keys],
+        "",
+    ]
+
+
 def render_public(
     containers: dict[str, SaveContainer],
     ragged: list[RaggedIndex],
     columns: list[SectionColumns],
     rows: list[UnnamedRow],
     version: str,
+    unwritten: list[tuple[str, str]] | None = None,
 ) -> str:
     """The document sent to the game's developer.
 
@@ -448,6 +503,7 @@ def render_public(
         *_ragged_index_question(ragged),
         *_unnamed_column_question(columns),
         *_unnamed_row_question(rows),
+        *_unwritten_key_question(unwritten or []),
     ]
     text = "\n".join(lines)
     bad = check_vocabulary(text)
@@ -751,6 +807,12 @@ def _internal_columns(columns: list[SectionColumns]) -> list[str]:
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--version", default="1.19")
+    parser.add_argument(
+        "--saves",
+        type=Path,
+        default=paths.SAVES_ROOT,
+        help="Real cloud saves, for the keys nothing in the game writes.",
+    )
     args = parser.parse_args()
 
     rules = load_rules(args.version, EXPORTED)
@@ -758,8 +820,11 @@ def main() -> None:
     ragged = ragged_indexes(args.version)
     columns = unnamed_columns(args.version, SECTIONS)
     rows = unnamed_rows(args.version)
+    unwritten = unwritten_keys(args.version, args.saves)
 
-    public = render_public(containers, ragged, columns, rows, args.version)
+    public = render_public(
+        containers, ragged, columns, rows, args.version, unwritten
+    )
     internal = render_internal(containers, ragged, columns, args.version)
 
     (ROOT / "docs/questions-for-the-developer.md").write_text(public, encoding="utf-8")
@@ -774,6 +839,7 @@ def main() -> None:
     print(f"  not a shipped section, still open   : {unshipped}")
     print(f"  answered                            : {len(verdicts)}")
     print(f"ragged indices still unidentified     : {len(ragged)}")
+    print(f"save keys the game never writes       : {len(unwritten)}")
     fields = sum(len(c.sites) for s in columns for c in s.columns)
     print(
         f"unnamed columns                       : "

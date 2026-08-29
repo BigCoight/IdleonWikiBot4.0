@@ -15,6 +15,7 @@ reduce to ``save.Spelunk[5]`` and so draw the same number.
 from __future__ import annotations
 
 import math
+from collections.abc import Callable
 from typing import Any
 
 from idleonwikibot.tools.value_page import MATHS
@@ -105,49 +106,70 @@ def truthy(value: Any) -> bool:
     return bool(value)
 
 
-def evaluate(node: Any, env: dict[str, Any]) -> Any:
-    """One tree's value under one environment."""
+def evaluate(
+    node: Any,
+    env: dict[str, Any],
+    resolve: Callable[[Any], str] = signature,
+) -> Any:
+    """One tree's value under one environment.
+
+    Args:
+        node: The expression.
+        env: What each leaf reads. A plain dict raises for a key it does not
+            hold; :class:`tools.statements.Store` draws one instead.
+        resolve: How a leaf is turned into its key. The default spells the
+            subtree; the statement runner passes one that evaluates subscripts
+            first, so ``save.X[r]`` is a different slot on every turn of a loop.
+    """
     kind = node[0]
     if kind == "number":
         return float(node[1])
     if kind == "text":
         return str(node[1])
     if kind == "list":
-        return tuple(evaluate(one, env) for one in node[1])
+        return tuple(evaluate(one, env, resolve) for one in node[1])
     if kind == "call" and node[1][0] == "name" and node[1][1] in MATHS:
-        arguments = [evaluate(one, env) for one in node[2]]
+        arguments = [evaluate(one, env, resolve) for one in node[2]]
         try:
             return float(MATHS[node[1][1]](*arguments))
         except (TypeError, ValueError, OverflowError, ZeroDivisionError) as problem:
             raise Undecidable(str(problem)) from problem
     if kind in ("name", "member", "index", "call", "probe"):
-        return _read(signature(node), env)
+        return _read(resolve(node), env)
     if kind == "in":
         if node[2][0] != "list":
-            return _read(signature(node), env)
-        return evaluate(node[1], env) in evaluate(node[2], env)
+            return _read(resolve(node), env)
+        return evaluate(node[1], env, resolve) in evaluate(node[2], env, resolve)
     if kind == "negate":
-        return -_number(evaluate(node[1], env))
+        return -_number(evaluate(node[1], env, resolve))
     if kind == "not":
-        return not truthy(evaluate(node[1], env))
+        return not truthy(evaluate(node[1], env, resolve))
     if kind == "and":
-        return truthy(evaluate(node[1], env)) and truthy(evaluate(node[2], env))
+        return truthy(evaluate(node[1], env, resolve)) and truthy(evaluate(node[2], env, resolve))
     if kind == "or":
-        return truthy(evaluate(node[1], env)) or truthy(evaluate(node[2], env))
+        return truthy(evaluate(node[1], env, resolve)) or truthy(evaluate(node[2], env, resolve))
     if kind == "if":
-        chosen = node[2] if truthy(evaluate(node[1], env)) else node[3]
-        return evaluate(chosen, env)
+        chosen = node[2] if truthy(evaluate(node[1], env, resolve)) else node[3]
+        return evaluate(chosen, env, resolve)
     if kind == "arith":
-        return _arith(node[1], evaluate(node[2], env), evaluate(node[3], env))
+        return arith(node[1], evaluate(node[2], env, resolve), evaluate(node[3], env, resolve))
     if kind == "compare":
-        return _compare(node[1], evaluate(node[2], env), evaluate(node[3], env))
+        return _compare(node[1], evaluate(node[2], env, resolve), evaluate(node[3], env, resolve))
     raise Undecidable(f"cannot evaluate {kind}")
 
 
 def _read(key: str, env: dict[str, Any]) -> Any:
-    if key not in env:
-        raise Undecidable(f"no value for {key}")
-    return env[key]
+    """The environment's value for a key.
+
+    Asked for rather than tested for. A plain dict raises `KeyError` for a key
+    it has not got, which is the old behaviour; a store that draws values
+    lazily answers through `__missing__`, which a `key not in env` test would
+    have skipped past.
+    """
+    try:
+        return env[key]
+    except KeyError as missing:
+        raise Undecidable(f"no value for {key}") from missing
 
 
 def _number(value: Any) -> float:
@@ -158,7 +180,13 @@ def _number(value: Any) -> float:
     raise Undecidable(f"not a number: {value!r}")
 
 
-def _arith(operator: str, left: Any, right: Any) -> Any:
+def arith(operator: str, left: Any, right: Any) -> Any:
+    """One binary operator, the game's way.
+
+    Public because the statement runner needs it too: `x += 1` has to add
+    exactly as `x = x + 1` does, and a second implementation of `+` is a second
+    chance to get string concatenation wrong.
+    """
     # The game concatenates with `+` as well as adding with it, and the two
     # sides agree on which is which only when both operands are the same kind.
     if operator == "+" and (isinstance(left, str) or isinstance(right, str)):

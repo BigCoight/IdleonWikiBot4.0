@@ -10,30 +10,30 @@ Build `1.20a`. **2** save containers already answered (DNSM=cache, DummyNumbersS
 
 ## Save containers still open
 
-- `PixelHelperActor`: 328 sites, 18 slots
-- `OptionsListAccount`: 246 sites, 120 slots
-- `Holes`: 235 sites, 23 slots
+- `PixelHelperActor`: 329 sites, 18 slots
+- `OptionsListAccount`: 242 sites, 120 slots
+- `Holes`: 229 sites, 23 slots
+- `UserInfo`: 105 sites, 1 slots
 - `DummyList`: 105 sites, 2 slots
-- `UserInfo`: 103 sites, 1 slots
-- `Spelunk`: 91 sites, 20 slots
+- `Spelunk`: 85 sites, 20 slots
 - `Lv0`: 81 sites, 15 slots
 - `Sailing`: 51 sites, 3 slots
 - `GemItemsPurchased`: 48 sites, 24 slots
 - `Ninja`: 38 sites, 6 slots
 - `AnvilPAstats`: 32 sites, 5 slots
-- `Tasks`: 31 sites, 4 slots
 - `Sushi`: 29 sites, 7 slots
 - `RoyalG`: 29 sites, 7 slots
 - `DungUpg`: 28 sites, 5 slots
+- `Tasks`: 27 sites, 4 slots
 - `GamingSprout`: 27 sites, 4 slots
 - `Bubba`: 25 sites, 6 slots
 - `SailChests`: 25 sites, 1 slots
 - `Gaming`: 24 sites, 7 slots
 - `NONdummies`: 23 sites, 14 slots
-- `Compass`: 22 sites, 4 slots
 - `Rift`: 20 sites, 2 slots
-- `CookMaster`: 17 sites, 3 slots
+- `Compass`: 16 sites, 4 slots
 - `CauldronInfo`: 13 sites, 6 slots
+- `CookMaster`: 13 sites, 3 slots
 - `EquipmentOrder`: 12 sites, 2 slots
 - `FarmRank`: 12 sites, 2 slots
 - `PlayerMoveMaps`: 11 sites, 3 slots
@@ -46,11 +46,11 @@ Build `1.20a`. **2** save containers already answered (DNSM=cache, DummyNumbersS
 - `Lab`: 7 sites, 2 slots
 - `StatueLevels`: 7 sites, 7 slots
 - `CauldronJobs`: 6 sites, 2 slots
-- `PostOfficeInfo`: 6 sites, 1 slots
 - `Meals`: 5 sites, 2 slots
 - `Breeding`: 5 sites, 3 slots
 - `KillsLeft2Advance`: 5 sites, 3 slots
 - `FarmUpg`: 4 sites, 2 slots
+- `PostOfficeInfo`: 4 sites, 1 slots
 - `MapMonstersList`: 3 sites, 1 slots
 - `EquipmentMap`: 3 sites, 1 slots
 - `EquipmentQuantity`: 2 sites, 1 slots

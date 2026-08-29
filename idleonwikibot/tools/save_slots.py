@@ -46,6 +46,9 @@ from idleonwikibot.extract.writes import (
     written_together,
 )
 from idleonwikibot.repos.overrides import SaveIndex, save_indexes
+from idleonwikibot.repos.version import Version
+from idleonwikibot.save.evidence import Corpus, SlotEvidence, describe, load_corpus
+from idleonwikibot.store.archive import Archive
 
 #: How close two writes must be, in bytes, to count as written together. The
 #: bundle is one line, so there are no statements to count; 400 characters is
@@ -122,6 +125,48 @@ class Ceiling:
     unmatched: list[Proposal] = field(default_factory=list)
     #: How many constant-only slots each container holds, worst first.
     constant_by_container: dict[str, int] = field(default_factory=dict)
+    #: What the real saves refute. Reported before anything they support,
+    #: because a refutation is the half that cannot become a confident wrong
+    #: name.
+    refutations: list[Refutation] = field(default_factory=list)
+    #: How the saves answer the slots this method cannot name. Every count here
+    #: is of one account, so a zero is content nobody has reached rather than a
+    #: flag that is off.
+    save: SaveReach = field(default_factory=lambda: SaveReach())
+
+
+@dataclass
+class SaveReach:
+    """How much of the ceiling four real saves can see, and what they found."""
+
+    #: Slots read but never written that the saves hold a value for. The whole
+    #: point of the exercise: no code decided what these hold.
+    unwritten_reached: int = 0
+    unwritten_total: int = 0
+    #: Why the rest could not be reached, one reason each.
+    unreachable: dict[str, int] = field(default_factory=dict)
+    #: Constant-only 0/1 slots, by what the saves actually hold there.
+    flags_refuted: int = 0
+    flags_flipping: int = 0
+    flags_always_one: int = 0
+    flags_always_zero: int = 0
+    flags_unreachable: int = 0
+    #: Slots whose list length matches a shipped section that shares a word with
+    #: the container's name. Six of these, against 14 before the name test.
+    correlations: list[tuple[str, int, tuple[str, ...]]] = field(default_factory=list)
+
+
+@dataclass(frozen=True, slots=True)
+class Refutation:
+    """A claim the code-reading method made that a real save contradicts."""
+
+    slot: str
+    #: What the code said, in the code's own terms.
+    claim: str
+    #: What the saves hold, oldest first, printed by `evidence.describe`.
+    found: tuple[str, ...]
+    #: Why the two cannot both be true.
+    because: str
 
 
 def _self_referential(write: SlotWrite, container: str) -> bool:
@@ -265,9 +310,115 @@ def _agreement(kind: str, sources: tuple[str, ...], harvested: SaveIndex | None)
     return "both"
 
 
+#: Value shapes a slot the game only ever counts up cannot hold. A count that
+#: is text is not a count, however the write is spelled.
+NOT_A_NUMBER = frozenset({"text", "list", "map"})
+
+
+def _refute(
+    slot: str, sites: list[SlotWrite], container: str, found: SlotEvidence
+) -> Refutation | None:
+    """What a real save says the writes cannot be right about.
+
+    Only two claims are checkable this way, and both are claims about *shape*
+    rather than meaning -- which is exactly why a save can settle them. A slot
+    the code only ever assigns 0 or 1 cannot be holding 45; a slot the code only
+    ever steps up from its own value cannot be holding a string.
+
+    Nothing is refuted from a slot the saves could not reach, and nothing from a
+    zero. This is one account, and both of those are silence.
+    """
+    if not found.newest.reached:
+        return None
+    shape = found.shape
+    values = tuple(
+        describe(one.value) if one.reached else one.why for one in found.readings
+    )
+    if _flag_shaped(sites) and shape not in ("0 or 1", "flag"):
+        return Refutation(
+            slot,
+            "written only as 0 or 1, so read as a flag",
+            values,
+            f"the save holds a {shape}",
+        )
+    if _counter_shaped(sites, container) and shape in NOT_A_NUMBER:
+        return Refutation(
+            slot,
+            "stepped up from its own value, so read as a count",
+            values,
+            f"the save holds a {shape}, which nothing counts up",
+        )
+    return None
+
+
+def _flag_verdict(found: SlotEvidence, reach: SaveReach) -> None:
+    """Count one constant-only 0/1 slot by what the saves actually hold.
+
+    Refutation is judged on the **newest** save alone, and the other three are
+    only allowed to say whether the value moves. The oldest save was served
+    ``GameVERSION`` 111 against the newest's 136, so a slot holding 5 in 2025 and
+    1 today has not been shown to be anything -- the slot may not have been the
+    same slot. 19 slots differ between the two readings and the cautious one is
+    the one taken.
+    """
+    if not found.newest.reached:
+        reach.flags_unreachable += 1
+        return
+    if found.newest.value not in (0, 1):
+        reach.flags_refuted += 1
+        return
+    seen = {one.value for one in found.readings if one.reached and one.value in (0, 1)}
+    if seen == {0}:
+        reach.flags_always_zero += 1
+    elif seen == {1}:
+        reach.flags_always_one += 1
+    else:
+        reach.flags_flipping += 1
+
+
+def _save_pass(
+    corpus: Corpus,
+    grouped: dict[tuple[str, tuple[int, ...]], list[SlotWrite]],
+    reads: dict[tuple[str, tuple[int, ...]], int],
+    ceiling: Ceiling,
+) -> None:
+    """Everything the real saves add, refutations first.
+
+    Walked separately from the proposal loop because the two look at different
+    slots. The proposal loop never sees a constant-only slot -- it is counted and
+    skipped -- and the constant-only 0/1 slots are where most of the refutations
+    are. It also never sees a slot that is only ever read, and those are the
+    whole reason a save is worth having.
+    """
+    reach = ceiling.save
+    for key in sorted(set(grouped) | set(reads)):
+        container, path = key
+        found = corpus.evidence(container, path)
+        sites = grouped.get(key, [])
+        slot = slot_text(container, path)
+        if sites:
+            refuted = _refute(slot, sites, container, found)
+            if refuted is not None:
+                ceiling.refutations.append(refuted)
+            if _flag_shaped(sites):
+                _flag_verdict(found, reach)
+        else:
+            reach.unwritten_total += 1
+            if found.newest.reached:
+                reach.unwritten_reached += 1
+            else:
+                why = found.newest.why
+                reach.unreachable[why] = reach.unreachable.get(why, 0) + 1
+        if found.matches and found.newest.reached:
+            reach.correlations.append(
+                (slot, len(found.newest.value), found.matches)
+            )
+
+
 def propose(
     bundle: bytes,
     recorded: dict[tuple[str, tuple[int, ...]], SaveIndex] | None = None,
+    corpus: Corpus | None = None,
 ) -> tuple[list[Proposal], Ceiling, list[SaveEntry]]:
     """Every slot with evidence behind it, ranked, with the ceiling beside it.
 
@@ -277,6 +428,9 @@ def propose(
             Passed in rather than read here so a test can state its own atlas:
             asserting on the real one makes every unit test in this module change
             whenever somebody adds a name to it.
+        corpus: Real saves to check the writes against. Optional, and the tool
+            always supplies it -- but a unit test about write-inference should
+            not need four save files on disk to run.
     """
     tree = parse(bundle)
     writes = find_slot_writes(tree)
@@ -340,7 +494,35 @@ def propose(
 
     ceiling.proposed = len(proposals)
     proposals.sort(key=lambda p: (KINDS.index(p.kind), -p.reads, p.container, p.path))
+    if corpus is not None:
+        _save_pass(corpus, grouped, reads, ceiling)
     return proposals, ceiling, find_save_entries(tree)
+
+
+def _sections_for(sha256: str) -> str:
+    """Which extracted version belongs to the bundle in hand.
+
+    The length correlation sizes a save's list against the *shipped* tables, and
+    against a different build's tables it would be comparing this save to some
+    other patch's row counts. So the version is looked up from the bundle's own
+    hash rather than defaulted, and a bundle nothing has captured is an error
+    naming the command that fixes it.
+
+    Raises:
+        SystemExit: If the archive does not know this bundle, or its sections
+            have been cleaned away.
+    """
+    for entry in Archive().entries():
+        if entry.sha256 != sha256:
+            continue
+        for name in (entry.label, entry.directory):
+            if (paths.SECTIONS_ROOT / name).is_dir():
+                return name
+    raise SystemExit(
+        f"No extracted sections for bundle {sha256[:12]}. Run "
+        f"`python -m idleonwikibot extract --version <label>` first, or pass "
+        f"--version to size lists against another build's tables."
+    )
 
 
 def main() -> None:
@@ -354,10 +536,25 @@ def main() -> None:
         default=paths.DOCS_ROOT / "save-slots.md",
         help="Where to write the report.",
     )
+    parser.add_argument(
+        "--saves",
+        type=Path,
+        default=paths.SAVES_ROOT,
+        help="Real cloud saves to check the writes against.",
+    )
+    parser.add_argument(
+        "--version",
+        default="",
+        help="Which build's tables to size a list against; defaults to the newest.",
+    )
     arguments = parser.parse_args()
 
     source = load_bundle(arguments.bundle)
-    proposals, ceiling, keys = propose(source.data)
+    corpus = load_corpus(
+        arguments.saves,
+        Version(arguments.version or _sections_for(source.sha256)),
+    )
+    proposals, ceiling, keys = propose(source.data, corpus=corpus)
 
     # Imported here rather than at the top: the report module reads this
     # one's evidence kinds, so a module-level import would be a cycle.
@@ -365,7 +562,8 @@ def main() -> None:
 
     write_report(arguments.output, proposals, ceiling, keys, source.short_hash)
     print(
-        f"{ceiling.proposed} proposals from {ceiling.written} written slots "
+        f"{ceiling.proposed} proposals from {ceiling.written} written slots, "
+        f"{len(ceiling.refutations)} refuted by {len(corpus.saves)} real saves "
         f"-> {arguments.output}"
     )
 

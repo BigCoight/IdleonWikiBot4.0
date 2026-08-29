@@ -436,3 +436,123 @@ results this task produced and they are still proposals.
 -- 150 repositories, 652 files, 32 problems either side. Nothing downstream reads
 `_savekeys`, and no save-slot name is confirmed, so no formula changed either.
 `format: false`.
+
+## Task 35 — what four real saves and the game's own answers measured, 2026-08-29
+
+Not numbered: numbering in this file is the architect's to assign. The decisions
+are in `decisions/identification.md` under "Task 35's decisions".
+
+**The build a save belongs to is stated by both of them, and nobody had looked.**
+The game reads its version from the server (decision 27), so nothing in a bundle
+says which build it is -- but `_event_PLAY` refuses to start unless the server
+agrees, and it names the numbers it will accept: `136 == GameVERSION || 137 ==
+GameVERSION`. The save keeps the server's whole variable table, `GameVERSION`
+among it. Scanned across all 49 archived builds, the accepted numbers rise
+**strictly with the hand-assigned labels**, 1.00 accepting 111 and 1.20b
+accepting 136. That is an independent check on 49 labels that could not
+otherwise be verified at all.
+
+**The pairing the brief called unproven is proven.** `latest.json` was served
+`GameVERSION` 136, which exactly three archived builds accept, and those three
+**differ from each other in 2 of 1,070 rules**. Both are named
+(`RoyalG.MarbleDrop`, `Thingies.Filterslots`) and excluded from the oracle
+comparison rather than compared quietly.
+
+**A save dates itself and two of the four filenames are wrong.**
+`TimeAway.GlobalTime` gives 2025-08-30, 2025-10-26, 2026-01-11 and 2026-08-25;
+the file called `live-game-2025-08-23.json` was taken a week after its name. No
+code reads a filename for anything.
+
+**The game's own serialiser explains 775 of the newest save's 797 keys.** Of the
+22 it does not: 11 are `CharSAVED_n`, which the game writes as a bare `5` with no
+attribute behind it, so the extractor recorded no entry; the other 11 --
+`servervars`, `playerNames`, `companions`, `CSver`, `ServerGems` and six `bun_*`
+-- appear **nowhere in the bundle**. Those eleven are written by the server, and
+that is the file-level form of the same fact that makes 848 slots unnameable
+from code.
+
+**Which build's key table is used barely matters, and that was measured rather
+than assumed.** Loading the oldest save with build 1.00's table and with 1.20b's
+places the *same* 711 keys identically. A newer table places more keys and never
+different ones, so all four saves are read with the newest.
+
+**742 of the 848 read-never-written slots have a real value.** 100 of the rest
+are scratch state the game never saves (`DummyList`, `MonsterHP`, `Player`); 5
+are past the end of this account's own lists, which is content one player has not
+reached rather than a slot that does not exist.
+
+**148 refutations, and no names.** 138 slots the write-inference calls flags hold
+something other than 0 or 1 in the newest save -- `save.OptionsListAccount[106]`
+reads 30, 33, 35, 45 across the four -- and 10 it calls counters hold text.
+Nothing in a save named anything, which is the rule working rather than the
+method failing.
+
+**The length correlation is 78 coincidences and 6 candidates.** 96 save slots
+hold a list; 78 are the same size as some shipped section; six share a word with
+one. Against the shipped side, `docs/unknown-indexes.md` fills 3 rows of 46.
+
+**`docs/unknown-indexes.md` was 12 rows stale.** The committed copy held 34
+entries and regenerating gives 46 at 1.19 *and* at 1.20b, so the extra twelve are
+not a change in the game. They are the `read by X, which reads several slots
+here` rows, which the file has been able to produce since Task 29.
+
+### Running the rules, and what the save was actually worth
+
+**865 of 1,070 rules now run on both sides and every one agrees**, from 668. The
+brief's estimate of 183 extra was met almost exactly: 193 statement rules run
+where none did.
+
+**Every disagreement the statement checker reported was its own defect**, found
+and fixed, and each is now a test. The five that mattered:
+
+- `return a, b, c` runs `a` and `b`. Converting it as an expression drops every
+  assignment before the last comma, and 61 of 148 runnable rules "disagreed"
+  over a cache the page had filled in and the bundle side never had.
+- `s = (x = 0)` is worth 0, not a re-read of `x`. Returning the target made the
+  two names alias, so a loop counter and the total it was accumulating shared one
+  slot and the rule came out short.
+- `e = getGameAttribute("DNSM"), e.h.X = 5` is the page's `cache.DNSM.X = 5` and
+  needs the local to name the container; `e.h.X = t` is a copy and must not.
+- `Object.prototype.hasOwnProperty.call(e.h, "X")` is the page's `X is set`.
+- `Math.pow(-8, 0.37)` is NaN and `Math.floor(Infinity)` is Infinity. Python
+  returns a complex and raises; following Python made 20 real rules unrunnable,
+  and the comparison is against the game rather than against Python.
+
+**The save does not buy the coverage the brief expected, and the brief's reason
+was wrong.** It says a random environment cannot run a loop because "a made-up
+length walks slots that do not exist". Measured: 868 rules run with a small drawn
+`len()` and **865** with the real save. A bound only has to be *small* to
+terminate, not real; the real lists occasionally spend the statement budget
+instead. What a real save is for is the values being real, which is the
+absurdity sweep's business and the oracle's, not this comparison's.
+
+### The game's own answers
+
+**87 of the recorded answers agree with our rules; 2 disagree, and both rest on
+save state.** The recordings run 2026-08-24 08:02 to 2026-08-25 05:39 and the
+save is 2026-08-25 00:32, so an answer about this account's progress can differ
+by 16 hours of play without either side being wrong. The report says, per
+disagreement, whether it read the save at all -- which is the difference between
+"our rule is wrong" and "the account moved".
+
+**94 more ran only by inventing a read**, and are counted rather than reported.
+An answer resting on a number this checker made up is not a check.
+
+**The 129 unmatched values are not functions we name differently, which the brief
+said to establish before assuming.** They are `_customBlock_` functions taking
+their arguments straight, with no string key to dispatch on, so `logic.dispatch`
+never sees them. Measured: **the bundle defines 236 `_customBlock_` functions and
+our corpus covers 57.** 180 are untouched, and that is a larger ceiling than the
+205 rules the value check still cannot run.
+
+**The absurdity sweep finds almost nothing, which is the result.** 1,661 runs
+judged over the real save, 3,014 thrown away for having invented a read, and
+**2** answers a game value could not be -- both `GamingStatType.FertilizerUpgCosts`
+at 10^84, where the game's own cost curve may genuinely go.
+
+**Two tools were reading the wrong save, and it was the sort of wrong that looks
+right.** `sorted(saves.glob("*.json"))[-1]` puts `latest.json` *first* and
+`live-game-2026-01-11.json` last, so "the newest save" was the second-oldest --
+still a real save, with real numbers, seven months stale. Both now sort on
+`TimeAway.GlobalTime`, which is also why no code in this task reads a filename
+for anything.

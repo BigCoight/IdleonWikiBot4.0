@@ -11,32 +11,32 @@ Section and index names are the game's own. All measurements are from build
 
 ## 1. What does each numbered save slot hold?
 
-**56** attributes are read at a literal slot number somewhere in the game's own formulas, **53** of them not the name of any table the game ships -- nothing can name their slots but the person who wrote the save format. Listed slots are the ones actually used, not the attribute's full width. **1819** call sites in total.
+**56** attributes are read at a literal slot number somewhere in the game's own formulas, **53** of them not the name of any table the game ships -- nothing can name their slots but the person who wrote the save format. Listed slots are the ones actually used, not the attribute's full width. **1790** call sites in total.
 
 - `PixelHelperActor` -- 0-9, 11, 21-27
 - `OptionsListAccount` -- 120 slots between 26 and 607
 - `Holes` -- 0-1, 3, 5, 7-9, 11-19, 21-24, 26, 28, 31
-- `DummyList` -- 1-2
 - `UserInfo` -- 0
+- `DummyList` -- 1-2
 - `Spelunk` -- 0-2, 4-9, 11, 13-18, 44-47
 - `Lv0` -- 0-4, 11-20
 - `Sailing` -- 1-3
 - `GemItemsPurchased` -- 2, 4, 8-11, 40-44, 58, 104, 106, 110, 116, 119-120, 123, 125, 129, 133, 135, 139
 - `Ninja` -- 100, 102-103, 105-107
 - `AnvilPAstats` -- 1-5
-- `Tasks` -- 0, 2-4
 - `Sushi` -- 0-5, 7
 - `RoyalG` -- 0-3, 5, 22-23
 - `DungUpg` -- 0-2, 4-5
+- `Tasks` -- 0, 2-4
 - `GamingSprout` -- 28-29, 32-33
 - `Bubba` -- 0-5
 - `SailChests` -- 0
 - `Gaming` -- 0-3, 7-8, 12
 - `NONdummies` -- 8, 14-21, 42, 46, 60, 67-68
-- `Compass` -- 0-1, 3-4
 - `Rift` -- 0-1
-- `CookMaster` -- 0-2
+- `Compass` -- 0-1, 3-4
 - `CauldronInfo` -- 0-2, 4, 8, 10
+- `CookMaster` -- 0-2
 - `EquipmentOrder` -- 0, 2
 - `FarmRank` -- 0, 2
 - `PlayerMoveMaps` -- 0-2
@@ -49,11 +49,11 @@ Section and index names are the game's own. All measurements are from build
 - `Lab` -- 0, 14
 - `StatueLevels` -- 2, 6, 8-9, 15-16, 29
 - `CauldronJobs` -- 0-1
-- `PostOfficeInfo` -- 3
 - `Meals` -- 0, 2
 - `Breeding` -- 0-2
 - `KillsLeft2Advance` -- 50, 101, 250
 - `FarmUpg` -- 2, 10
+- `PostOfficeInfo` -- 3
 - `MapMonstersList` -- 0
 - `EquipmentMap` -- 0
 - `EquipmentQuantity` -- 2
@@ -243,3 +243,23 @@ the number of values in that entry.
 - `slimmer` -- in `CompanionDB`
 - `w7b8zzz` -- in `CompanionDB`
 - `w7b9zzz` -- in `CompanionDB`
+
+---
+
+## 5. What are these cloud-save keys for?
+
+A real cloud save carries **11** keys that the game's own save routine never writes, and that appear nowhere in the game's code. Every other key in the file is written by an `addSaveEntry` call that names the attribute behind it, so its meaning can be worked out; these cannot be, by anybody reading the game.
+
+They look like they are written by the server rather than by the client. A sentence each would settle all of them:
+
+- `CSver` -- holds 32.05
+- `ServerGems` -- holds 14371
+- `bun_a` -- holds 1
+- `bun_c` -- holds 1
+- `bun_d` -- holds 1
+- `bun_e` -- holds 1
+- `bun_h` -- holds 1
+- `bun_i` -- holds 1
+- `companions` -- holds list, 79 entries
+- `playerNames` -- holds list, 11 entries
+- `servervars` -- holds map, 78 keys

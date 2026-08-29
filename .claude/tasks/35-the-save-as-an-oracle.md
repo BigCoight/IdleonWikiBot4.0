@@ -267,3 +267,62 @@ on the page.
 Decisions 22 and 24 for why a wrong name costs more than none; 76b and 76c for
 the ceiling and the reference project; `docs/save-slots.md` and
 `docs/unknown-indexes.md` for the current counts.
+
+---
+
+## What landed, and where the brief was wrong
+
+**Status: done, 2026-08-29.** The decisions are in
+`context/decisions/identification.md` under "Task 35's decisions"; the
+measurements are in `context/state/findings.md`.
+
+**Done.** `outside_data/` holds the four saves and the 431 recorded answers,
+committed on the maintainer's decision. `save/state.py` reads a save through the
+game's own key table and `save/dating.py` ties one to a build. `save/evidence.py`
+and `tools/save_slots.py` produce **148 refutations, printed first**.
+`tools/statements.py`, `statement_page.py` and `statement_bundle.py` take the
+value check from **668 rules to 865**, all agreeing. `tools/oracle.py` gets **87
+agreements with the game's own answers**; `tools/absurdity.py` judges 1,661
+answers and flags 2. Nothing is promoted to `confirmed`.
+
+**Seven questions were put to the maintainer and answered**, and one of them was
+theirs rather than the brief's: *make our own oracle*. Task 38 carries it.
+
+**Six things the brief had wrong, all measured rather than argued.**
+
+1. **The pairing problem is solvable and is solved.** The brief said to check
+   before pairing and to count what could not be paired. Both halves state it:
+   a build names the `GameVERSION` it will start against, a save carries the one
+   its server was serving. `latest.json` pairs to three builds that differ in
+   **2 of 1,070 rules**, and those two are named and excluded.
+2. **A real save does not buy the statement coverage.** The brief: *"a made-up
+   length walks slots that do not exist"*. Measured, 868 rules run with a small
+   drawn `len()` and **865** with the real save. A bound only has to be small to
+   terminate. A save is for the values being real, which is what the absurdity
+   sweep and the oracle need and this comparison does not.
+3. **283 values were not checkable; 224 were, and 89 actually compared.** The
+   brief counted at function level, so `Bubbastuff.BubbaRoG_Bonuses` and
+   `SushiStuff.RoG_BonusQTY` -- functions we have, branches we do not -- were
+   counted in.
+4. **The 129 unmatched values are functions the decipherer never reached, not
+   ones we name differently.** The brief said to say which before assuming.
+   They are `_customBlock_` functions with no string key to dispatch on: the
+   bundle defines **236** and the corpus covers **57**.
+5. **Signal 4 was already answered by the game.** The brief calls per-character
+   against account-wide "currently guessed". `_savekeys.json` states it: 118
+   literal keys, 52 per-character prefixes, 5 member-expanded.
+6. **The length correlation speaks to `unknown-indexes.md` far more weakly than
+   the brief hoped.** 96 save slots hold a list, 78 match some shipped section's
+   size, and 6 share a word with one. On the shipped side it fills 3 rows of 46.
+
+**Also found, and not this task's subject.** `docs/unknown-indexes.md` was 12
+rows stale in the tree -- the same count comes out at 1.19 and at 1.20b, so it
+predates the shared-index rows rather than reflecting a change in the game. And
+two tools took `sorted(glob)[-1]` as the newest save, which puts `latest.json`
+first and picked one seven months old.
+
+**Deliberately not done.** The live oracle -- attaching to the running client
+over the Chrome DevTools Protocol -- is specified as Task 38 and not built:
+it cannot be run, and therefore cannot be verified, without the maintainer
+launching the game under a debugging port. The maintainer's answer was *both,
+offline first*; the offline half is here and the live half is a brief.
