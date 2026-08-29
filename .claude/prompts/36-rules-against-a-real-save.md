@@ -1,9 +1,15 @@
 # Dispatch prompt - Task 36
 
+> **FOLDED INTO TASK 35 (decision 94). Do not dispatch this.**
+> Dispatch [`35`](./35-the-save-as-an-oracle.md) -- it carries all three parts.
+
+---
+
+
 | | |
 | --- | --- |
 | **Task** | 36 - Run every rule against a real save |
-| **Brief** | [`.claude/tasks/36-rules-against-a-real-save.md`](../tasks/36-rules-against-a-real-save.md) |
+| **Brief** | [`.claude/tasks/36-rules-against-a-real-save.md`](../tasks/35-the-save-as-an-oracle.md) |
 | **Model** | **Opus** |
 | **Effort** | **L** (S under an hour, M a session, L more than one session) |
 | **Status** | **Blocked on the save arriving.** Independent of Task 35 -- neither needs the other's output, and they touch different files. |
@@ -33,7 +39,7 @@ You are a worker agent on IdleonWikiBot 4.0 at
 C:\Users\AJZul\Desktop\IdleonWork\IdleonWikiBot4.0
 
 TASK: 36 - Run every rule against a real save
-BRIEF: .claude/tasks/36-rules-against-a-real-save.md
+BRIEF: .claude/tasks/35-the-save-as-an-oracle.md
 
 1. READ, then the source files your brief names.
    - .claude/standards/coding_style.md

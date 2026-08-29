@@ -1,5 +1,11 @@
 # Task 36 — Run every rule against a real save
 
+> **FOLDED INTO TASK 35, 2026-08-29 (decision 94). Do not dispatch.**
+> Unchanged and still wanted; it is Part C of the save work, which carries the
+> loader both halves need and asks the maintainer one set of questions instead
+> of two. The live spec is [`35`](./35-the-save-as-an-oracle.md).
+
+
 **Status: proposed, 2026-08-29.** Raised from the same question as Task 35:
 *"can we make the tester more explicit and cover more?"*
 

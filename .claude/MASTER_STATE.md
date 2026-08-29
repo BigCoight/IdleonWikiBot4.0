@@ -78,8 +78,8 @@ lines. This codebase does not need a sweeping restructure. Four specific places 
 | 33 | [The changelog and the rule pages read](tasks/done/33-changelog-reads.md) | — | **Opus** | M | ✅ **done** 2026-08-28 — raised from a question, not dispatched; one layout for every rule this project shows, and a data page says a repeated finding once | `logic/layout.py` (moved), `logic/tokens.py` (moved), `diff/changelog.py`, `models/misc/asset.py` |
 | 32 | [Get the lost builds back from Steam](tasks/done/32-recover-old-builds.md) | [dispatch](prompts/done/32-recover-old-builds.md) | **Opus** | M | ✅ **done** — 4.35.0; **49 builds recovered, 1.00 to 1.20b**, all with pak | `extract/`, `archive/` |
 | 34 | Readable loops | — | **Opus** | M | ✅ **done** — merged; branch deleted 2026-08-29 | `logic/` |
-| 35 | [What a real save can name that the code cannot](tasks/35-the-save-as-an-oracle.md) | [dispatch](prompts/35-the-save-as-an-oracle.md) | **Opus** | L | — **READY** — four saves arrived 2026-08-29 | `tools/save_slots.py`, `overrides/` |
-| 36 | [Rules against a real save](tasks/36-rules-against-a-real-save.md) | [dispatch](prompts/36-rules-against-a-real-save.md) | **Opus** | L | — **READY** — four saves arrived 2026-08-29 | `logic/`, `tests/` |
+| 35 | [What a real save is worth](tasks/35-the-save-as-an-oracle.md) | [dispatch](prompts/35-the-save-as-an-oracle.md) | **Opus** | L | — **READY** (absorbs 36) — four saves, one account | `tools/save_slots.py`, `logic/`, `docs/` |
+| 36 | [Rules against a real save](tasks/36-rules-against-a-real-save.md) | — | ~~Opus~~ | ~~L~~ | ➡️ **folded into 35** (decision 94) | — |
 
 | 13 | [Back-fill the 93 historical bundles](tasks/done/13-historical-backfill.md) | [dispatch](prompts/done/13-historical-backfill.md) | ~~Opus~~ | ~~L~~ | ❌ **cancelled** (decision 71) | `store/`, `archive/`; reads `codefiles/` |
 | 14 | [Archived images are gzip, not PNG](tasks/done/14-blob-decompression.md) | [dispatch](prompts/done/14-blob-decompression.md) | ~~Opus~~ | ~~M~~ | ➡️ **absorbed by 16** (decision 86) | `store/blobs.py`, `store/capture.py`, `extract/pak.py`, `archive/blobs/` |

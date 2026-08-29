@@ -2,27 +2,27 @@
 
 | | |
 | --- | --- |
-| **Task** | 35 - What a real save can name that the code cannot |
+| **Task** | 35 - What a real save is worth |
 | **Brief** | [`.claude/tasks/35-the-save-as-an-oracle.md`](../tasks/35-the-save-as-an-oracle.md) |
 | **Model** | **Opus** |
 | **Effort** | **L** (S under an hour, M a session, L more than one session) |
-| **Status** | **Blocked on the save arriving.** Reopens the ceiling Task 24 declared, on the one ground that reopens it: that task said there is no save file, and now there is. |
+| **Status** | **READY. Absorbs Task 36.** Four saves exist, one account, five months apart. Three parts: the loader, naming slots, running rules. |
 
-**Why this model.** Same reason Task 24 took Opus, and more so. The failure mode
-is a name that reads perfectly and is wrong, which decision 22 calls worse than
-leaving the slot as a number and which no test can catch -- and this time the
-wrong name will have a *real measured value* behind it, so it will be more
-convincing than anything the code-reading method ever produced. A worker that
-treats one account's save as ground truth will produce a confident, useless
-atlas faster than Task 24 could have. Holding "this value refutes, it does not
-confirm" for 848 slots is the whole job.
+**Why this model.** A real value is the most persuasive evidence this project
+has ever had and the easiest to over-read. Four saves are **one account**, so a
+slot at 0 may be content this player never reached -- and a name derived from
+that will look *more* convincing than anything the code produced, because it has
+a real number behind it. The brief's rule is that a value may refute a proposal
+alone but may support one only alongside code evidence; a worker that finds it
+too cautious will quietly produce a confident atlas nobody can trust. Part C
+carries a second trap: a save is one environment and a zeroed one, so treating
+it as a stronger fidelity check than 30 random draws would weaken the check
+while appearing to strengthen it.
 
-**Why this effort.** More than a session. A loader, a correlation pass over
-2,268 slots against 122 containers and the shipped sections, a refutation pass
-over 813 existing proposals, and a report that states its own ceiling.
 
-**Blocked, not queueable.** It needs the save file. Nothing to start before it
-arrives; the question round can happen first.
+**Why this effort.** More than one session. A loader, an evidence pass over
+2,268 slots, and a statement interpreter that is a bigger build than the
+expression evaluator was.
 
 Everything above is dispatch metadata and is not part of the prompt. Paste the
 block below verbatim.
@@ -33,7 +33,7 @@ block below verbatim.
 You are a worker agent on IdleonWikiBot 4.0 at
 C:\Users\AJZul\Desktop\IdleonWork\IdleonWikiBot4.0
 
-TASK: 35 - What a real save can name that the code cannot
+TASK: 35 - What a real save is worth
 BRIEF: .claude/tasks/35-the-save-as-an-oracle.md
 
 1. READ, then the source files your brief names.

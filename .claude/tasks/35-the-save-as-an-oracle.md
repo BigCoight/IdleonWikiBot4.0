@@ -1,135 +1,215 @@
-# Task 35 — What a real save can name that the code cannot
+# Task 35 — What a real save is worth
 
-**Status: proposed, 2026-08-29.** Raised from a question by the maintainer:
-*"if I get you a cloud save, can we make the tester more explicit and cover
-more? would it help find what each index is?"*
+**Absorbs Task 36** (decision 94). Both turn on the same four files, need the
+same loader, and would ask the maintainer the same questions. One worker, one
+read-in.
 
-**This reopens the ceiling Task 24 declared, on the one ground that reopens
-it.** That task's brief says it outright:
+**Order: A, then B, then C.** A is shared and small. B produces evidence. C is a
+larger build than the expression evaluator was, and is the only route to a third
+of the corpus that no check reaches.
 
-> There is **no save file** — the save is in the cloud and nothing local holds
-> a sample — so real values are not available. Everything below is read off the
-> code.
+| | Part | Buys |
+| --- | --- | --- |
+| **A** | the save loader | both halves; ~20 lines |
+| **B** | naming slots from values | the **848** slots read but never written |
+| **C** | running rules against real state | the **402** rules no check can evaluate |
 
-Every number in `docs/save-slots.md` is a consequence of that sentence. A save
-does not make the inference cleverer; it supplies the thing the inference never
-had.
+---
 
-## The saves exist, and here they are
+## The saves
 
-The maintainer, 2026-08-29. Four real saves, in `idleon-efficiency`'s own test
-fixtures:
+Four, in `idleon-efficiency`'s own fixtures:
 
 ```
 Downloads/idleon-efficiency-main/idleon-efficiency-main/tests/fixtures/saves/
-    latest.json                    590 KB, 797 keys
-    live-game-2026-01-11.json      644 KB
-    live-game-2025-10-26.json      608 KB
-    live-game-2025-08-23.json      604 KB, 732 keys
+    latest.json                797 keys   11 characters
+    live-game-2026-01-11.json  734 keys   10
+    live-game-2025-10-26.json  732 keys   10
+    live-game-2025-08-23.json  732 keys   10
 ```
 
-**Four saves months apart is worth more than one**, and it is the thing this
-task could not have anticipated. A slot's value names it weakly; how a slot
-*moves between saves* names it far better:
+**One account** — `Sludgadin` and nine or ten alts — snapshotted across five
+months. That shape decides what they can prove:
 
-| | |
+| Signal | Available? |
 | --- | --- |
-| changes across the four | player progress — a counter, a level, a timestamp |
-| never moves in five months | static, or unused, or not what we think it is |
+| Change over time | **yes** — four snapshots, five months apart |
+| Per-character vs account-wide | **yes** — 10–11 characters in each |
+| A second account | **no** — every file is the same player |
 
-Measured on `OptLacc`: **501 slots, 258 change between the oldest and newest
-save, 243 never move.** That halves the problem before a single name is guessed.
+Measured on `OptLacc`: **501 slots, 258 change between the oldest and newest,
+243 never move.** That halves the problem before a name is guessed. The newest
+save also carries **65 more keys** than the oldest, which is itself evidence:
+a key that appears mid-window arrived with a feature.
 
-**Cross-check before trusting them.** These are that project's fixtures, so they
-carry its assumptions: the keys are save keys (`OptLacc`, `Tower`), not engine
-attributes, and the serialiser table maps between them. And a save from
-2025-08-23 predates most of the 49 archived builds, so a slot may have meant
-something else then — **date each save against the archive** rather than
-treating the four as interchangeable.
+---
 
-Some keys are nested rather than flat. `Tower` is not a flat list of levels, and
-a naive slice through it returns nonsense. Establish each container's shape
-before indexing it.
+# Part A — The loader
 
-## What the ceiling actually is
+Read from a path **outside the repository**, taken as an argument, never
+assumed and never committed. The saves carry the account's real usernames, and
+`save.GetPlayersUsernames` is read by 25 rules.
 
-From `docs/save-slots.md`, on the current build:
+Shared by B and C. Build it once.
+
+**Not every container is flat.** `Tower` is not a list of levels, and a naive
+slice through it returns nonsense — the architect did exactly that before
+catching it. Establish each container's shape before indexing it.
+
+**The keys are save keys, not engine attributes** — `OptLacc`, not
+`OptionsListAccount`. The serialiser table `capture` already writes maps between
+them; use it rather than guessing.
+
+**Date each save against the archive.** The oldest predates most of the 49
+captured builds, so a slot may have meant something else then. Four saves are
+not interchangeable.
+
+---
+
+# Part B — Naming slots from values
+
+## The ceiling this reopens
 
 | | Slots |
 | --- | ---: |
-| Distinct slots seen at all | 2,268 |
-| Written somewhere in the bundle | 1,420 |
+| Distinct slots seen | 2,268 |
+| Written in the bundle | 1,420 |
 | — proposed from what is written | 813 |
-| — written only with constants, unnameable this way | 623 |
-| —— of those, only ever 0 or 1, so flags | 493 |
-| **Read but never written — untouchable by this method** | **848** |
+| — written only with constants | 623 |
+| **Read but never written — no code can name these** | **848** |
 
-And `docs/unknown-indexes.md` holds **34 ragged indexes** a repository needs
+Plus **34 ragged indexes** in `docs/unknown-indexes.md` that a repository needs
 and nothing in the game names.
 
-The 848 are the point. They are read by the game and written by the server, so
-no amount of reading the bundle will ever say what they hold. A save holds
-their values.
+The 848 are the point: the game reads them, the server writes them, so no
+amount of reading the bundle will ever say what they hold.
 
-## What a value is evidence of, and what it is not
-
-Four signals, strongest first. Each is a **proposal**, never a binding — the
-existing rule holds: a proposal is printed in the deciphered logic only once
-somebody sets `verdict = "confirmed"`.
+## Four signals, strongest first
 
 1. **A list's length against a shipped table.** A slot holding 68 entries where
    `CustomLists.SpelunkUpg` has 68 is almost certainly indexed by spelunk
-   upgrade. This is the strongest signal a save carries and it is the one that
-   speaks directly to `docs/unknown-indexes.md`, which is a question about
-   *what indexes a row*, not about what the row holds.
-2. **Shape.** A slot that is always 0 or 1 is a flag; one that only rises is a
-   counter; one holding a string that matches a known item id is an item
-   reference. This mostly *refutes*: a proposal saying slot 42 is a purchase
-   count, against a save holding `"Blank"` there, is wrong and cheap to
-   discard. **Refutation is worth more than confirmation here** — it is the
-   half that cannot be a confident wrong name.
-3. **Agreement across the account's characters.** A per-character slot that
-   differs between characters is per-character; one that is identical in all of
-   them is account-wide. That distinction is currently guessed.
-4. **Change over time.** A slot that moves when the player does a known thing
-   is that thing. Needs two saves.
+   upgrade. Strongest signal a save carries, and the one that speaks directly to
+   `unknown-indexes.md`, which asks *what indexes a row*.
+2. **Shape.** Always 0 or 1 is a flag; only rising is a counter; a string
+   matching a known item id is an item reference. This mostly **refutes** — and
+   refutation is worth more here than confirmation, being the half that cannot
+   become a confident wrong name.
+3. **Change across the four saves.** A slot that moves when the player does a
+   known thing is that thing. 258 of `OptLacc`'s 501 move.
+4. **Agreement across the account's characters.** Differs between them:
+   per-character. Identical in all: account-wide. That distinction is currently
+   guessed.
 
-## The trap, stated before the work starts
+## The trap, before the work starts
 
-**One save is one account.** A slot that is 0 in it is not thereby a flag — it
-may be content this player has not reached, a feature not yet unlocked, or a
-list the server has not grown. Naming from a single observation is exactly the
-confidently-wrong failure decision 22 exists to stop, and it will look more
-convincing than anything the code-reading method produced, because it will have
-a real number behind it.
+**Four saves are one account.** A slot at 0 is not thereby a flag — it may be
+content this player has not reached. Naming from that is exactly the
+confidently-wrong failure decision 22 exists to stop, and it will look *more*
+convincing than anything the code-reading method produced, because it has a real
+number behind it.
 
-The rule this task should hold: **a value can refute a proposal on its own; it
-can support one only alongside something the code already said.** Evidence kind
-`save` ranks below `rule` and `function`, and a slot whose *only* evidence is a
-save value goes to the report, not to a name.
+**A value can refute a proposal on its own; it can support one only alongside
+something the code already said.** Evidence kind `save` ranks below `rule` and
+`function`, and a slot whose only evidence is a save value goes to the report,
+not to a name.
 
 ## Deliverables
 
-1. A loader for the save, reading it from a path **outside the repository**.
-   The save carries the account's usernames (`save.GetPlayersUsernames` is read
-   by 25 rules), so it must not be committed, and the tool should take a path
-   rather than assume one.
-2. A save-evidence pass in `tools/save_slots.py`: length correlation against
-   the shipped sections, shape classification, per-character versus account-wide.
-3. Refutations reported separately and first, because they are the sound half.
-4. `docs/unknown-indexes.md` gaining a length-correlation column where a save
-   offers one.
-5. No entry promoted to `confirmed`. That stays the maintainer's edit.
+- A save-evidence pass in `tools/save_slots.py`: length correlation against the
+  shipped sections, shape classification, change-over-time, per-character versus
+  account-wide.
+- **Refutations reported separately and first.**
+- `docs/unknown-indexes.md` gains a length-correlation column where a save
+  offers one.
+- Nothing promoted to `confirmed`. That stays the maintainer's edit.
 
-## Open questions for the round
+---
 
-- **How many saves, and can they be taken twice?** One save gives shape; two
-  taken a week apart give change, which is the only signal that identifies a
-  counter by what it counts. Worth asking before the method is fixed around one.
-- **What form does the save arrive in** — the raw cloud JSON, or something
-  already decoded? This decides whether step 1 is a loader or a decoder.
-- **Does a save value ever get to promote a proposal on its own?** The brief
-  above says no. That is a recommendation, not a decision, and it is the one
-  the maintainer should overrule if they disagree.
-- **Do the 493 constant-written flags get a save column at all,** or is
-  "0 for this account" so weak it should not be printed next to real evidence?
+# Part C — Running rules against real state
+
+## A save does not make the fidelity check stronger
+
+`tools/against_bare_values.py` evaluates a rule from the page and from the
+bundle under the *same* random values. Its power is **variety**: `a + b * c` and
+`(a + b) * c` agree whenever `a` is 0, so it runs 30 environments from a spread.
+A real save is **one** environment and a heavily zeroed one — every feature this
+account has not reached reads 0, and 0 is exactly where a wrong operator hides.
+
+So a save joins the 30 as a 31st at most, worth having only because real data
+reaches combinations random draws do not: a divisor that is 0 in practice, a
+list whose real length breaks a bound.
+
+## What it does unlock
+
+| | Rules |
+| --- | ---: |
+| Checked both ways, agreed | 668 |
+| Disagreed | 0 |
+| **Cannot be evaluated at all** | **402** |
+| — the rule runs statements | 202 |
+| — the page renders more than one statement | 155 |
+| — a read spelled differently on each side | 43 |
+| — the page parser has not been taught it | 2 |
+
+The statement-running rules are unchecked because they **loop**, and a loop needs
+a real bound. `for index in range(len(save.Compass[3]))` cannot run on a random
+value: a made-up length walks slots that do not exist. **A save has the real
+lists, so the loops terminate where the game's do.**
+
+That is the coverage this buys — an interpreter over the page's statement
+language (assignment, `if`/`elif`/`else`, `for … in range`, `break`, `return`)
+and the same for the bundle's. A bigger build than the expression evaluator was.
+
+## And a cheaper check: does the answer look possible
+
+`nan`, `inf`, a negative where the rule computes a bonus or a count, a
+multiplier below zero, a magnitude no game value takes.
+
+None of that proves a rule right. All of it finds rules wrong in a way no
+comparison against the bundle can see, **because the bundle computes the same
+nonsense** — a rule reading the wrong slot is faithful to the code and useless
+on the page.
+
+## Deliverables
+
+- A statement interpreter for the page's language and one for the bundle's,
+  sharing the existing evaluator.
+- **Coverage reported honestly against the table above.** A rule that cannot be
+  run is not a rule that agrees; the existing tool is careful about this and so
+  must this one be.
+- An absurdity sweep over the real saves, per rule.
+- If an oracle table arrives (below), a comparison against it.
+
+---
+
+## Answered by the saves arriving
+
+| Was asked | Answer |
+| --- | --- |
+| How many saves, and can they be taken twice? | **Four**, five months apart |
+| What form do they arrive in? | Raw cloud JSON, 732–797 keys |
+| One account or several? | **One** — so no second-account coverage |
+
+## Still open — ask these, with worked examples
+
+- **Can observed in-game values be supplied?** A handful of bonus tooltips
+  screenshotted from this account would make an oracle table: the bot computes a
+  bonus from the save, the game says what it is, and a disagreement is a defect
+  found end to end. **Twenty such values would be worth more than the whole
+  absurdity sweep**, and the answer decides whether Part C is *"find impossible
+  answers"* or *"check answers against the game"*.
+- **Does a save value ever promote a proposal on its own?** The brief says no.
+  That is a recommendation, not a decision.
+- **Do the 493 constant-written flags get a save column at all,** or is "0 for
+  this account" too weak to print beside real evidence?
+- **How much of the statement language is worth interpreting?** `break` and
+  `return` are cheap; the 40 `for (` loops the range idiom could not read are
+  not. Stopping at what converts cleanly may be right.
+- **Should the absurdity sweep run in the suite?** It depends on a file outside
+  the repository, so probably a tool — but that is the maintainer's call.
+
+## If you need more
+
+Decisions 22 and 24 for why a wrong name costs more than none; 76b and 76c for
+the ceiling and the reference project; `docs/save-slots.md` and
+`docs/unknown-indexes.md` for the current counts.
