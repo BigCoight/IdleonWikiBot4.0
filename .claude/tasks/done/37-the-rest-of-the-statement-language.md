@@ -77,3 +77,61 @@ them as a third thing.
 `state/findings.md` under Task 35 for what each fix was worth;
 `tools/statements.py` for the runner and why the environment is keyed the way it
 is; `tools/statement_page.py` and `tools/statement_bundle.py` for the two sides.
+
+---
+
+## What landed, and where the brief was wrong
+
+**Status: done, 2026-08-29.** The decisions are in
+`context/decisions/logic.md` under "Task 37's decisions"; the measurements are
+in `context/state/logic.md` and what the work found is in
+`context/state/findings.md`.
+
+**865 rules run on both sides -> 973, and 0 disagreed at any point.** The
+read-spelling safeguard is intact and no construct was added to the statement
+language: `while` becomes the same `("loop", …)` a `for … in range` already
+becomes, and the bundle's own `for` already became.
+
+What each convention was worth, most-common first: the `str(x)` cast **24**,
+keeping a method call's receiver **24**, the engine's class registrations
+**22**, `x.indexOf(y) != -1` as `y in x` **14**, five smaller spellings together
+**11**, `while cond:` **6**, a counted loop's span note **6**, `e++` **1**.
+`tools.rules_against_the_game` moved 1,527 -> **1,530 agree**, 14 differ
+unchanged.
+
+**Five things the brief had wrong or did not anticipate.**
+
+1. **The 41 non-range loops are two groups, not one.** Ten are counted loops
+   whose header carries Task 29's `# walks …` note, which stopped the reader
+   finding the colon -- a checker fix. Of the 31 real ones, `while` unlocked
+   **6**; the other 25 carry an assignment or a comma effect *inside* the
+   condition and are unreadable in any spelling. "Fix `logic/` and the checker
+   follows for free" was right about the shape and wrong about the size.
+2. **The 73 read-spelling rules were 116 and are now 32.** The brief's example
+   -- a method call's dropped receiver -- was the second largest convention, not
+   the first. The largest was `"" + x` against `str(x)`, which the brief does
+   not mention.
+3. **The biggest single win needed a decision the brief did not raise**: how the
+   bundle side learns what `u`, `D` and `c` are. It reads the registrations
+   itself rather than importing `logic.engine_names`, on the maintainer's
+   choice, and is deliberately dumber for it.
+4. **Deciding a convention too early cost 21 rules.** The `hasOwnProperty`
+   split, made at conversion time on an unfollowed local, took 972 to 951. Each
+   convention has to be measured on its own.
+5. **`e++` bought 1 rule, not 11.** All 11 it let past the page then stopped on
+   the bundle at the object-constructing group.
+
+**Out of scope, counted and named, as the brief asked.** The object-constructing
+rules are **20 + 12**, not 12: 12 stop on the page at `new StringMap()` and 20
+on the bundle at `(e = getGameAttribute("DNSM")).h.X = []` with pushes after it.
+Both halves need real mutable containers with reference semantics. The **5 that
+never return** are reported as a third outcome; checking one means comparing
+*effects*, and `Store` already records which slots each side wrote, so it is a
+real and small task -- and a different check from this one.
+
+**The ceiling, in full:** 32 spelled differently, 32 object-constructing,
+21 an assignment or comma effect inside a condition, 5 never returning, 4
+spending the budget, 3 failing on a real value. The 32 spelling mismatches are
+named and grouped in `state/logic.md`; **17 of them look like the two sides
+reading genuinely different slots**, which is where a real defect would be
+hiding, and reading them by hand is a task of its own.

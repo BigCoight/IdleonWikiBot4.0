@@ -853,3 +853,110 @@ it as a token, welding its neighbours together: `elif (t == 1):` reduced to
 differing by exactly one bracket compared unequal, inside the function whose
 whole purpose is that they compare equal (decision 40). It also reduced
 `floor(x)` to `floorx`, which another rule could spell for real.
+
+## Task 37, measured 2026-08-29 on the installed 1.20b build, 1,070 rules
+
+`python -m idleonwikibot.tools.against_bare_values`, with the real cloud save
+supplying list bounds. **865 rules run on both sides -> 973**, and every one of
+the 973 agrees; **0 disagreed at any point**, before or after. The
+question this task is really answering is the other one: what the remaining 97
+are, and the list below is the deliverable as much as the count is.
+
+### What each convention was worth
+
+Measured one at a time, each on top of the last, so the numbers add.
+
+| Convention | Rules |
+| --- | ---: |
+| `"" + x` on the bundle side is the page's `str(x)` | **24** |
+| a method call on a *value* keeps its receiver | **24** |
+| `x.indexOf(y) != -1` is the page's `y in x` | **14** |
+| the engine's class registrations, read off the bundle | **22** |
+| the cache's two names, `hasOwnProperty`, `!`, a comma in a label, and a membership test naming its resolved slot | **11** |
+| a loop the range idiom cannot count says `while cond:` | **6** |
+| a counted loop's `# walks …` span note comes off before parsing | **6** |
+| `e++` alone on a line is `e += 1` | **1** |
+
+The last two are worth saying out loud because they contradict what was
+expected. The brief counted 41 non-range loops as one group; they are two. Ten
+were counted loops the page had annotated with a span note, and the note stopped
+the header ending in the colon the reader finds it by -- a checker fix, not a
+rendering one. Of the 31 real ones, `while` unlocked 6: the rest carry an
+assignment or a comma effect *inside the condition* and are unreadable in any
+spelling. And `e++` moved 11 rules past the page and straight into the
+object-constructing group on the bundle side, so it bought 1.
+
+`tools.rules_against_the_game` moved the right way over the same changes:
+**1,527 agree / 14 differ -> 1,530 agree / 14 differ.**
+
+### The ceiling: 97 rules, and what each would need
+
+| Why it cannot be run | Rules |
+| --- | ---: |
+| a read is spelled differently on each side | **32** |
+| the bundle builds an object and pushes onto it | **20** |
+| the page builds an object -- `new StringMap()` | **12** |
+| an assignment or a comma effect inside a condition | **21** |
+| the rule never returns -- it only has effects | **5** |
+| the runner spends its statement budget | **4** |
+| a string where a number was wanted, and a real division by zero | **3** |
+
+**The 32 are the interesting ones and are named**, because a read spelled
+differently is where a real disagreement would be hiding if there is one. They
+are not one problem:
+
+- *The two sides genuinely read different slots* -- `Holes.CosmoPtsLeft`,
+  `Summoning.RooShinyMulti`, `ResearchStuff.Grid_CanWeSelect`,
+  `Ninja.ActionDisp`, `Breeding.TotalBreedChance`, `CauldronStats.CauldronCosts`,
+  `HourlyKillRate.Mining`, `HourlyKillRate.SurvivabilityPCT`,
+  `PostOfficeINFO.SpecificBonus`, `Stuff2.CardsCollected`, `WeeklyBoss.TaskQTY`,
+  `ArbitraryCode.PctMPperSec`, `Breeding.BaseBreedChance`,
+  `RunCodeOfTypeXforThingY.SellPrice`, `RunCodeOfTypeXforThingY.OverkillStuffs`,
+  `Sailing.ArtifactChance`, `DamageDealed.RNG`. **Each of these deserves reading
+  by hand**; some are the page inlining a local the bundle keeps, and some may
+  be the page saying something the game does not.
+- *The page names a local the bundle keeps, or the reverse* --
+  `Minehead.WepPowDmgPCT`, `Minehead.Glimbo_CanAfford`, `Ninja.coin`,
+  `Ninja.door`, `Labb.ChipRepoCHIP`, `Labb.ChipRepoJEWEL`, `Holes.LampBonuses`,
+  `Thingies.SumStoneType`.
+- *A guard on a container parked in a local*, which only the runner's alias
+  table can resolve and the guard split decides before it --
+  `RoyalG.HasOutpost`, `RoyalG.OutpostKillsReq`, `Thingies.SumStoneTrialz`,
+  `RandomEvent.FractalIslandBonus`, `ArbitraryCode.InitializeNewAwayTime`,
+  `ArbitraryCode.AddNewPlayer`, `CauldronStats.ResearchSpeed`.
+- *The dumb class scan misfiring*, exactly as its docstring forecasts --
+  `Breeding.crystalmob_DropMulti`, where the rule's own input `t` is resolved to
+  the class `Easing`. One rule, reported loudly.
+
+**The object-constructing rules are two halves of one problem -- 20 and 12 --
+and both halves are out of scope.** 12 stop on the page at `new StringMap()`; 20 stop on the bundle
+at `(e = getGameAttribute("DNSM")).h.X = []` followed by `.push(…)`. Both need
+the interpreter to have real mutable containers with reference semantics, which
+it deliberately does not: a value is a number drawn once per key, and a list
+that two names can both reach and one can grow is a different object model. That
+is a bigger build than the statement runner was. Converting the bundle half
+alone would be easy and useless -- the rule would then run and disagree about a
+list neither side can hold.
+
+**The 5 that never return are a third outcome, not a failure.**
+`KilledMonsterType.branch`, `DoActionOnActor.Mining`,
+`performETCaction.DisableAutoMove`, `DungAction.ChopTree`,
+`ItemUsed.DungCredits1` set game attributes, spawn actors and switch scenes.
+They are not rules that agree and they are not rules that fail: there is no
+value for a value check to compare. Checking one would mean comparing the
+*effects* -- which slots each side wrote and what it wrote there -- and the
+runner already records exactly that in `Store`, so it is a real task and a small
+one, but it is a different check from this.
+
+**21 rules render an assignment or a comma effect inside a condition** --
+`while e < 100 and (e++, save.Cooking[…] >= …):`, `for (i < len(s = keys(e))):`,
+`if cond and (s = save.OtherPlayers, temp = str(…), temp in s):`. These are a
+rendering job like the `while` was, and a harder one: the effects run as part of
+the test, so hoisting them above the loop would change when they happen.
+
+**4 spend the 20,000-statement budget** (`SushiStuff.UniqueSushi`,
+`WorkbenchStuff.CogBuildClaims`, `CauldronStats.NumBubblesUnlocked`,
+`PostOfficeINFO.SpecificBonus`) and **3 fail on a real value**: `Ninja.xp` and
+`Ninja.DetectionDEC` reach an item id where a number was wanted, and
+`Refinery.FuelCalc` divides by a zero the save really holds. All three are the
+runner refusing to invent an answer, which is the behaviour wanted.

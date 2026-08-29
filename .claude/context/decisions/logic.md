@@ -994,3 +994,94 @@ rather than argued.** `tools/against_bare.py` takes every `_customBlock_` call,
 every `getGameAttribute` read and every string literal off the parse tree of
 each branch and looks for it in that branch's own rendered text. Across all
 1,070 rules it reports **0 missing** of each, after every change above.
+
+## Task 37's decisions, awaiting numbers
+
+Six decisions, five of them the maintainer's on 2026-08-29 and one of them the
+maintainer overruling the brief's recommendation. All six are about **one read
+having one name**: the page-against-bundle check draws a random value per read,
+so a read spelled one way on the page and another in the bundle draws two
+numbers and the rule cannot be compared at all. That safeguard is Task 35's and
+is not weakened anywhere here -- every change below makes the two sides *agree
+about a spelling*, never makes the check quieter about a difference.
+
+**A convention is only unified alongside the case it must still keep apart.**
+Every one below has a test making a read that is genuinely different, and
+asserting the two do not collapse into one. A convention that merged two
+different reads would let the two implementations agree about a mistake, which
+is the single failure the whole comparison exists to prevent, and it would look
+exactly like progress in the count.
+
+**The bundle side reads the engine's class registrations itself rather than
+importing `logic.engine_names`.** The maintainer, choosing this over the import
+and over leaving 25 rules unchecked. The page names `u.getServerVarLoad("X")`
+as `FirebaseStorage.getServerVarLoad("X")` by resolving `u` against the
+bundle's own `X.__name__ = "..."` lines; `tools/value_bundle.py` dropped every
+receiver and so named the read `getServerVarLoad("X")`. Importing the page's
+resolver would have been shorter and exactly right per site -- and would have
+put the one decision about what a receiver is called on both sides of a
+comparison whose whole basis is that they were worked out apart. So it is read
+again, and **deliberately dumber**: a flat scan with no scope walk, so where a
+local shadows a class letter this side says `FirebaseStorage` and the page says
+`u`. That is one rule, `Breeding.crystalmob_DropMulti`, where the dumb scan
+resolves the rule's own input `t` to `Easing` -- and it is reported as spelled
+differently on each side, which is loud, rather than quietly agreed about. The
+cost is visible and bounded; a shared mistake would be neither.
+
+**A loop the range idiom cannot count says `while cond:`.** The maintainer,
+choosing this over teaching the checker to read the compiler's own spelling and
+over leaving 31 rules alone. `for (cond):` names no variable, walks no
+sequence, and leaves a reader to work out that the bound is the condition --
+on a page that claims to be Python-shaped. The compiler wrote `for(setup; cond;
+)` and `logic.rewrite_statements` hoists the initialiser above the loop long
+before this, so what is left really is a while loop. **No construct is added to
+the statement runner**: a `while` becomes the same `("loop", …)` a
+`for … in range` already becomes, which is also what the bundle's own `for`
+already becomes. The rename runs last, after every pass that reads a `for (`
+header, and refuses a header still carrying a `;` -- one with work left in it
+is a loop `while` cannot describe, and it keeps the compiler's spelling where
+it is visible.
+
+**The developer's cache keeps whichever of its two names the site used.** The
+maintainer, overruling the brief's recommendation to render both as
+`cache.DNSM`. The game reads the cache under `DNSM` and under
+`DummyNumbersStatManager`, and the page prints the site's own spelling -- 132
+sites in 7 rules use the long one. The cost, stated so it is not rediscovered:
+where a rule writes the cache under one name and reads it under the other, one
+slot is counted as two. **Both sides pay that identically**, so what the
+comparison asks is unaffected; what is preserved is that the page says what the
+bundle said at that site.
+
+**`hasOwnProperty` is split the way `logic.guards` splits it, but only where
+the container's root is provable.** The compiler has one way of asking whether a
+map holds a key and the page has two, because the question means two things: of
+the developer's cache it asks whether a value has been *worked out yet*
+(decision 65's `is set`), and of anything else it asks whether the key is
+*there*, which is membership. Mirroring the split is also what lets the check
+run the 7 rules whose key is computed, which it used to refuse outright. The
+limit is measured: a guard on a bare local keeps the cache's spelling, because
+a local is where the compiler parks a container and only the runner's alias
+table can say what it holds. Deciding from the unfollowed name cost **21 rules**
+before it was measured, which is why the rule is "provable root or nothing"
+rather than "not the cache". `RoyalG.HasOutpost` and three others stay
+unchecked for it, and the maintainer chose that over moving the split into
+`tools/statements.py`, which both sides share.
+
+**An index annotation is stripped of the characters that end an argument.** The
+maintainer, choosing the annotator over widening the checker's label pattern.
+`Talent(1, 289 = WOAH, THAT WAS FAST!)` is the game's own name for talent 289
+and the comma splits the argument the annotation sits inside, so anything
+reading the page back sees three arguments where the rule has two. Widening the
+pattern would have made it guess where an argument ends, which can eat a real
+one. `,`, `)` and `]` all come off in `_tidy`, which is the single place a name
+is made fit to sit inside a formula.
+
+**`!x` is rendered `not x`, and `e++` alone on a line is rendered `e += 1`.**
+Both are the compiler's spelling of something the page's own language already
+has a word for: `not` appears in `not in`, `is not set` and `if not c then`, and
+`+=` in every other counter. Four sites kept `!` and 17 kept `++`, and a reader
+who met one had to know two spellings for one idea. The step is reworded **only
+in statement position**, and that is the whole of why it is safe: which side the
+operator sits on decides what the *expression* is worth, so `s = e++` and
+`s = ++e` differ by one and both keep the compiler's spelling. `logic.residue`
+still counts those, and its `uncounted-loop` flag now looks for `while`.
