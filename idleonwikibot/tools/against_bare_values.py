@@ -51,7 +51,7 @@ from idleonwikibot.save.state import SaveState
 from idleonwikibot.tools.statement_bundle import read as bundle_statements
 from idleonwikibot.tools.statement_page import read as page_statements
 from idleonwikibot.tools.statements import Budget, Draws, Store, run
-from idleonwikibot.tools.value_bundle import convert
+from idleonwikibot.tools.value_bundle import Names, convert, engine_classes
 from idleonwikibot.tools.value_eval import Undecidable, evaluate, leaves
 from idleonwikibot.tools.value_page import Unsupported, parse
 
@@ -207,6 +207,7 @@ def _statement_rule(
     rendered: str,
     rng: random.Random,
     save: SaveState | None,
+    names: Names,
     tally: Tally,
 ) -> None:
     key = f"{function}.{branch.key}"
@@ -216,7 +217,7 @@ def _statement_rule(
         tally.cannot(f"page: {problem}", key)
         return
     try:
-        bundle = bundle_statements(branch.body, source, RENAME)
+        bundle = bundle_statements(branch.body, source, names)
     except (Unsupported, RecursionError) as problem:
         tally.cannot(f"bundle: {problem}", key)
         return
@@ -258,6 +259,7 @@ def main() -> int:
     source = load_bundle().data
     decipherer = Decipherer(arguments.version, source)
     save = None if arguments.no_save else _load_save(arguments.saves, arguments.version)
+    names = Names(RENAME, engine_classes(decipherer.tree.root_node, source))
     rng = random.Random(20260829)
     expressions, statements = Tally(), Tally()
     agreed = 0
@@ -275,11 +277,11 @@ def main() -> int:
             one_line = rendered.startswith("return ") and "\n" not in rendered.strip()
             if expression is None or not one_line:
                 _statement_rule(
-                    source, function, branch, rendered, rng, save, statements
+                    source, function, branch, rendered, rng, save, names, statements
                 )
                 continue
             try:
-                bundle = convert(expression, source, RENAME)
+                bundle = convert(expression, source, names)
             except (Unsupported, RecursionError) as problem:
                 unchecked[f"bundle: {problem}"] += 1
                 examples.setdefault(f"bundle: {problem}", key)

@@ -34,9 +34,17 @@ _SAVE_READ = re.compile(r"\bsave\.(\w+)((?:\[\d+\])+)")
 _INDEX = re.compile(r"\[(\d+)\]")
 
 
+#: Characters that end an argument. An annotation sits *inside* one --
+#: `Talent(1, 289 = WOAH THAT WAS FAST!)` -- so a name carrying one of these
+#: splits the argument it is annotating. `Talent(1, 289 = WOAH, THAT WAS
+#: FAST!)` is the game's own name for talent 289 and it made the rule
+#: unreadable to anything that parses the page back.
+_ENDS_AN_ARGUMENT = str.maketrans("", "", ",)]")
+
+
 def _tidy(text: str) -> str | None:
     """A name fit to sit inside a formula."""
-    name = text.replace("_", " ").strip()
+    name = " ".join(text.replace("_", " ").translate(_ENDS_AN_ARGUMENT).split())
     if not name:
         return None
     if len(name) > NAME_LIMIT:

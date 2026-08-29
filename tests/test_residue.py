@@ -32,7 +32,10 @@ class TestResidueFlags:
         assert sorted(found) == sorted(PATTERNS)
 
     def test_a_surviving_loop_and_counter_are_flagged(self) -> None:
-        flags = residue("for (Cond):\n    s = i++")
+        # A loop the range idiom could not count now reaches the page as
+        # `while cond:` rather than the compiler's own `for (cond):`, so
+        # that is the spelling the flag looks for.
+        flags = residue("while Cond:\n    s = i++")
         assert flags == ["post-increment", "uncounted-loop"]
 
     def test_a_range_loop_is_not_flagged_as_uncounted(self) -> None:

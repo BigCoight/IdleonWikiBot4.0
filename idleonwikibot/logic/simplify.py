@@ -963,6 +963,51 @@ def _rescratched(statements: list[Statement], name: str) -> list[Statement]:
         for one in statements
     ]
 
+#: A loop the range idiom could not count, as the rewriter spells it. The
+#: compiler's own header survives every pass that might have turned it into a
+#: `range`, and what is left over runs while a condition holds.
+_UNCOUNTED_LOOP = re.compile(r"^for \((.*)\):$")
+
+
+def _while_loops(statements: list[Statement]) -> list[Statement]:
+    """`for (cond):` as `while cond:`, once nothing can count it any more.
+
+    Runs after every pass that reads a `for (` header, because those passes are
+    what turn the countable ones into `for x in range(n):`. What reaches here is
+    a loop with a condition and no counter -- the compiler writes
+    `for(setup; cond; )` and the initialiser was hoisted above the loop long
+    before this -- so `while cond:` is what it does.
+
+    The page claims to be Python-shaped and `for (cond):` is not: it names no
+    variable, walks no sequence, and leaves a reader to work out that the
+    bound is the condition. It also could not be read back. 31 rules on 1.20b
+    carry one, and the page-against-bundle check could run none of them.
+    """
+    out: list[Statement] = []
+    for statement in statements:
+        if isinstance(statement, Leaf):
+            out.append(statement)
+            continue
+        body = _while_loops(statement.body)
+        out.append(Block(_while_header(statement.header), body))
+    return out
+
+
+def _while_header(header: str) -> str:
+    """One loop header, as a `while` when that is all it is.
+
+    A header still carrying a `;` holds a clause the initialiser hoist could
+    not lift, and a `while` cannot say what it does. Nothing in this corpus
+    reaches here with one -- the hoist takes every initialiser -- and a header
+    that did would be left in the compiler's own spelling, where it is visible,
+    rather than reworded into a claim about a loop this cannot make.
+    """
+    found = _UNCOUNTED_LOOP.fullmatch(header)
+    if found is None or len(_split_top(found.group(1), ";")) != 1:
+        return header
+    return f"while {found.group(1)}:"
+
+
 def simplify_counted(text: str) -> tuple[str, Spans]:
     """:func:`simplify`, plus what the span pass wrote and what it refused.
 
@@ -999,6 +1044,9 @@ def simplify_counted(text: str) -> tuple[str, Spans]:
     # the `range(...)` header -- before it the bound is often still a temporary,
     # and `range(o)` says nothing a reader can use.
     statements, spans = resolve_spans(statements)
+    # After every pass that reads a `for (` header, and after the span pass,
+    # which asks the same question of the same spelling.
+    statements = _while_loops(statements)
     # Last, because a shorthand is only safe once the statement is final: the
     # collapse above brackets what it folds in, and those brackets are exactly
     # what the bracket pass then has grounds to remove.

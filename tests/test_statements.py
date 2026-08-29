@@ -18,6 +18,7 @@ from idleonwikibot.extract.locate import parse as parse_js
 from idleonwikibot.tools.statement_bundle import read as bundle_statements
 from idleonwikibot.tools.statement_page import read as page_statements
 from idleonwikibot.tools.statements import Budget, Draws, Store, run
+from idleonwikibot.tools.value_bundle import Names
 from idleonwikibot.tools.value_eval import Undecidable
 from idleonwikibot.tools.value_page import Unsupported
 
@@ -36,7 +37,7 @@ def bundle(source: str, seed: int = 1) -> Any:
     tree = parse_js(text)
     body = tree.root_node.named_children[0].child_by_field_name("body")
     assert body is not None
-    return run(bundle_statements(body, text, {}), store(seed), Budget())
+    return run(bundle_statements(body, text, Names()), store(seed), Budget())
 
 
 # -- the page ------------------------------------------------------
@@ -64,6 +65,31 @@ def test_a_loop_over_something_other_than_a_range_is_refused() -> None:
     # bound, which is the one thing a loop must not have invented.
     with pytest.raises(Unsupported, match="not over a range"):
         page_statements("for x in save.Holes:\n    y = 1\nreturn y")
+
+
+def test_a_while_runs_until_its_condition_stops_holding() -> None:
+    # The 31 loops the range idiom could not count state their bound as a
+    # condition. No construct is added to the runner: this becomes the same
+    # `loop` a `for ... in range` does, with nothing to set up and no step.
+    assert page("i = 0\nwhile i < 4:\n    i += 1\nreturn i") == 4.0
+
+
+def test_a_while_that_never_stops_spends_the_budget() -> None:
+    # The point of the guard above. A `while` whose condition nothing in the
+    # body moves has no bound, and the honest answer is that the rule could not
+    # be run -- not a number reached by giving up part way.
+    with pytest.raises(Undecidable, match="statements"):
+        page("i = 0\nwhile i < 4:\n    x = 1\nreturn i")
+
+
+def test_a_span_note_is_not_part_of_the_bound() -> None:
+    # Task 29 writes `# walks save.X[0..2]` after a loop header to say which
+    # slots it reaches. It is a reader's annotation, like `33 = Bravery`, and
+    # left on it stopped 10 rules being read at all.
+    assert page(
+        "total = 0\nfor i in range(3): # walks save.X[0..2]\n"
+        "    total += 2\nreturn total"
+    ) == 6.0
 
 
 def test_a_rule_that_never_returns_is_undecidable_and_not_zero() -> None:
@@ -143,6 +169,25 @@ def test_hasownproperty_is_the_pages_is_set() -> None:
     assert bundle(source) == 0.0
 
 
+def test_a_membership_test_names_the_slot_it_actually_reached() -> None:
+    # A membership test is a read -- the container is opaque to both sides --
+    # and a read has to name the slot the loop had reached. Spelled without
+    # resolving its subscripts it carried the loop variable's own name, so the
+    # page's `index` and the bundle's `_` were two different questions about
+    # one slot.
+    here = store()
+    run(
+        page_statements(
+            'total = 0@for index in range(2):@'
+            '    if "T" in save.Order[round(1 + index)]:@'
+            '        total += 1@return total'.replace("@", chr(10))
+        ),
+        here,
+        Budget(),
+    )
+    assert here.asked >= {'"T" in save.Order[1]', '"T" in save.Order[2]'}
+
+
 # -- the two together ----------------------------------------------
 
 
@@ -159,7 +204,7 @@ def test_both_sides_see_the_same_value_for_the_same_read() -> None:
             .root_node.named_children[0]
             .child_by_field_name("body"),  # type: ignore[arg-type]
             b'function f(){return a.engine.getGameAttribute("Holes")[3];}',
-            {},
+            Names(),
         ),
         there,
         Budget(),

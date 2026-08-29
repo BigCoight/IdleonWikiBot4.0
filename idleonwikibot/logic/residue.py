@@ -51,8 +51,9 @@ PATTERNS: dict[str, re.Pattern[str]] = {
     "index-search": re.compile(r"\.indexOf\("),
     #: A counter the loop idiom could not absorb, so `i++` survives.
     "post-increment": re.compile(r"\w\+\+|\w--"),
-    #: A loop the range idiom did not recognise, still spelled `for (cond):`.
-    "uncounted-loop": re.compile(r"(?m)^\s*for \("),
+    #: A loop the range idiom did not recognise, so the page states its bound
+    #: as a condition -- `while cond:` -- rather than a count.
+    "uncounted-loop": re.compile(r"(?m)^\s*while "),
     #: A method called on a one-or-two-character receiver. Either the engine
     #: leaking a minified namespace through -- `c.getCurrentSceneName()` inside
     #: a rule whose inputs are `t`, `i`, `s`, where `c` is scoped to nothing --

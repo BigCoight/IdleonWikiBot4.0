@@ -227,6 +227,21 @@ class TestAnnotate:
         out = Annotator(version).annotate("GetTalentNumber(1, 2) / 100")
         assert out == "GetTalentNumber(1, 2 = CMON OUT CRYSTALS) / 100"
 
+    def test_a_name_with_a_comma_stays_inside_its_argument(
+        self, tmp_path: Path
+    ) -> None:
+        # `Talent(1, 289 = WOAH, THAT WAS FAST!)` is the game's own name for
+        # talent 289, and the comma splits the argument the annotation sits
+        # inside: anything reading the page back sees three arguments where the
+        # rule has two, and 2 rules could not be parsed at all.
+        directory = tmp_path / "1.19"
+        directory.mkdir(parents=True)
+        (directory / "TalentIconNames.json").write_text(
+            json.dumps(["ZERO", "ONE", "WOAH,_THAT_WAS_FAST!"]), encoding="utf-8"
+        )
+        out = Annotator(Version("1.19", tmp_path)).annotate("GetTalentNumber(1, 2)")
+        assert out == "GetTalentNumber(1, 2 = WOAH THAT WAS FAST!)"
+
     def test_a_row_id_uses_the_named_column(self, version: Version) -> None:
         assert Annotator(version).annotate("Shrine(1)") == "Shrine(1 = Crescent Shrine)"
 
@@ -527,6 +542,26 @@ class TestSavePrefix:
         assert text == "return save.Research[12] + CustomLists.Research[28]"
 
 
+class TestACounterStep:
+    """`e++` alone on a line is `e += 1`, and only alone on a line."""
+
+    def test_a_bare_step_is_an_augmented_assignment(self) -> None:
+        # The page's language has `+=` and no `++`, so a reader -- and anything
+        # reading the page back -- met a token neither of them knew. 17 rules
+        # carried one.
+        assert rewrite_body(b"e++;") == "e += 1"
+
+    def test_a_bare_decrement_goes_the_other_way(self) -> None:
+        assert rewrite_body(b"e--;") == "e -= 1"
+
+    def test_a_step_whose_value_is_used_keeps_the_compilers_spelling(self) -> None:
+        # This is what makes the case above safe. Which side the operator sits
+        # on decides what the *expression* is worth -- `s = e++` and `s = ++e`
+        # differ by one -- and a statement's value goes nowhere, so only a
+        # statement may be reworded. Rewording this one would change the rule.
+        assert rewrite_body(b"s = e++;") == "s = e++"
+
+
 class TestJavaScriptIdioms:
     """Idioms the compiler had no operator for, read back as what they ask.
 
@@ -545,6 +580,15 @@ class TestJavaScriptIdioms:
 
     def test_a_real_concatenation_is_left_alone(self) -> None:
         assert rewrite_expr(b'"Kick_" + t') == 'return "Kick_" + t'
+
+    def test_a_negation_is_the_word_the_page_uses(self) -> None:
+        # `not` is what the page writes everywhere else -- `not in`, `is not
+        # set`, `if not c then`. Four sites kept the compiler's `!`, and a
+        # reader who met one had to know two negations for one idea.
+        assert rewrite_expr(b"!(t < 4)") == "return not (t < 4)"
+
+    def test_a_negated_name_needs_no_brackets(self) -> None:
+        assert rewrite_expr(b"!t") == "return not t"
 
     def test_length_becomes_len(self) -> None:
         assert rewrite_expr(b"save.Meals[0].length") == "return len(save.Meals[0])"

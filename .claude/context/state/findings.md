@@ -682,3 +682,55 @@ harness's caches while our evaluator answers a cache read with 0 made
 both sides now run cold. And within one batch an earlier call filled a cache that
 a later one then read warm, so the same rule answered differently depending on
 what had been asked before it; the caches are reset per call.
+
+## Task 37 — the rest of the statement language, 2026-08-29
+
+**865 of 1,070 rules run on both sides -> 973, and 0 disagreed at any point.**
+That is the headline and it is also the disappointment: no defect fell out of
+the 108 rules this opened up. Every measurement is in `state/logic.md`; what
+belongs here is what the work found that the brief did not expect.
+
+**The brief's largest group was two groups.** It counted 41 rules whose loop is
+"not over a range" and called them a rendering job. Ten of them are counted
+loops the page had already put in the right shape and then annotated -- Task
+29's `# walks save.Grimoire[0..len(…) - 1]` -- and the annotation stopped the
+header ending in the colon the reader finds it by. A checker fix, worth 10. Of
+the 31 that really are uncounted, rendering them `while cond:` unlocked **6**;
+the other 25 carry an assignment or a comma effect inside the condition and are
+unreadable in any spelling. The brief's "fix `logic/` and the checker follows
+for free" was right about the shape and wrong about the size.
+
+**The bundle's `e++` was worth 1 rule, not 11.** Rendering a bare counter step
+as `e += 1` let the page be read for 11 more rules, and all 11 then stopped on
+the *bundle* side at `(e = getGameAttribute("DNSM")).h.X = []` followed by
+pushes. The two halves of the object-constructing group are further apart than
+they look: 12 rules stop on the page at `new StringMap()` and 20 stop on the
+bundle at the assignment-as-receiver, and they are almost disjoint.
+
+**Deciding a convention too early cost 21 rules, and it was only visible
+because the count went down.** `hasOwnProperty(x, k)` is `x.k is set` when `x`
+is the developer's cache and `k in x` otherwise, and the obvious reading of
+that -- "probe if rooted at cache, membership otherwise" -- took 972 rules to
+951. The compiler parks a container in a bare local more often than it names it,
+and only the statement runner's alias table can say what a local holds; at
+conversion time the honest answer is "not known", and the right rule is
+"membership only where the root is *provable*". A count that falls is the
+cheapest possible way to learn that, and it is an argument for measuring each
+convention on its own rather than in a batch.
+
+**The dumb class scan misfires exactly once, and says so.** `value_bundle`
+reads the bundle's `X.__name__ = "..."` registrations itself rather than
+importing the page's resolver, and without the page's per-site scope walk it
+resolves `Breeding.crystalmob_DropMulti`'s own input `t` to the class `Easing`.
+One rule of 1,070, reported as spelled differently on each side rather than
+quietly agreed about. That is the shape a second implementation is supposed to
+fail in.
+
+**32 rules still name different reads on the two sides, and 17 of them look
+like the two sides reading genuinely different slots.** They are listed in
+`state/logic.md` and they are the most valuable thing left in this corpus: the
+read-spelling check is what stops them being reported as disagreements, so a
+real defect would be sitting in exactly this group. `Stuff2.CardsCollected` is
+the shape to expect -- the compiler reuses one letter as a loop counter and then
+as a string key within the same iteration, and the page inlines the string while
+the bundle side keeps the letter. Reading them by hand is a task of its own.

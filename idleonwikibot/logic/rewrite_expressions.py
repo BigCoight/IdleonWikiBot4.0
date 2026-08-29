@@ -226,6 +226,15 @@ class Expressions(Idioms):
                 # thing. The same shape `.indexOf` already had (decision 61's
                 # sibling in `rewrite_idioms._index_test`), one call along.
                 return negated
+        if operator == "!":
+            # `not` is the word the page uses everywhere else -- `not in`,
+            # `is not set`, `if not c then` -- and `!` is the compiler's. Four
+            # sites kept the compiler's, and a reader who met one had to know
+            # two negations. Bracketed unless the operand needs no brackets,
+            # because `not a == b` reads as `not (a == b)` and the JavaScript
+            # it stands for is `(!a) == b`.
+            inside = rendered if _is_atomic(rendered) else f"({rendered})"
+            return f"not {inside}"
         return f"{operator}{rendered}"
 
     def _n_ternary_expression(self, node: Node) -> str:

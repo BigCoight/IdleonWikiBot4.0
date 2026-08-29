@@ -45,6 +45,7 @@ from idleonwikibot.save.dating import served_version, taken_at
 from idleonwikibot.save.state import SaveState, load_save
 from idleonwikibot.tools.statement_bundle import read as bundle_statements
 from idleonwikibot.tools.statements import Budget, Draws, Store, run
+from idleonwikibot.tools.value_bundle import Names, engine_classes
 from idleonwikibot.tools.value_eval import Undecidable
 from idleonwikibot.tools.value_page import Unsupported
 
@@ -176,6 +177,8 @@ class Game:
         self.save = save
         self.version = version
         self.converted: dict[str, Any] = {}
+        #: What the bundle's minified letters are, read off the bundle once.
+        self.names = Names(RENAME, engine_classes(decipherer.tree.root_node, decipherer.source))
         self.sections = _Sections(version)
         self._branches: dict[str, Branch] = {}
         for function, _count in decipherer.names():
@@ -195,7 +198,7 @@ class Game:
         if name not in self.converted:
             found = self._branches[name]
             self.converted[name] = bundle_statements(
-                found.body, self.decipherer.source, RENAME
+                found.body, self.decipherer.source, self.names
             )
         return self.converted[name]
 

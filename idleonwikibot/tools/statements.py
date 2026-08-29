@@ -256,6 +256,14 @@ def resolver(store: Store) -> Callable[[Any], str]:
             return _rooted(str(node[1]), store)
         if kind == "probe":
             return f"probe({resolve(node[1])})"
+        if kind == "in":
+            # Neither side can compute a membership test -- the container is
+            # opaque -- so it is a read, and a read has to name the slot it
+            # actually reached. Spelled by `signature` it kept the loop
+            # variable's own name, so the page's `"Tempest" in
+            # save.EquipmentOrder[0][round(5 + 2 * index)]` and the bundle's
+            # same read through `_` were two different questions.
+            return f"{resolve(node[1])} in {resolve(node[2])}"
         if kind == "call":
             inside = ", ".join(
                 _spell(evaluate(one, store, resolve)) for one in node[2]
