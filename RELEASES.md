@@ -43,6 +43,11 @@ release that made the move says so in its own entry.
 
 ---
 
+## 4.38.2 — 2026-08-29
+
+- Task 35 Part C gains the oracle: 431 of the game's own `callFunction` answers
+  already on disk, 283 checkable against rules we have.
+
 ## 4.38.1 — 2026-08-29
 
 - Tasks 35 and 36 merged: one save loader, one question round, three parts.
