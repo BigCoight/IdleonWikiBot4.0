@@ -15,6 +15,42 @@ Every number in `docs/save-slots.md` is a consequence of that sentence. A save
 does not make the inference cleverer; it supplies the thing the inference never
 had.
 
+## The saves exist, and here they are
+
+The maintainer, 2026-08-29. Four real saves, in `idleon-efficiency`'s own test
+fixtures:
+
+```
+Downloads/idleon-efficiency-main/idleon-efficiency-main/tests/fixtures/saves/
+    latest.json                    590 KB, 797 keys
+    live-game-2026-01-11.json      644 KB
+    live-game-2025-10-26.json      608 KB
+    live-game-2025-08-23.json      604 KB, 732 keys
+```
+
+**Four saves months apart is worth more than one**, and it is the thing this
+task could not have anticipated. A slot's value names it weakly; how a slot
+*moves between saves* names it far better:
+
+| | |
+| --- | --- |
+| changes across the four | player progress — a counter, a level, a timestamp |
+| never moves in five months | static, or unused, or not what we think it is |
+
+Measured on `OptLacc`: **501 slots, 258 change between the oldest and newest
+save, 243 never move.** That halves the problem before a single name is guessed.
+
+**Cross-check before trusting them.** These are that project's fixtures, so they
+carry its assumptions: the keys are save keys (`OptLacc`, `Tower`), not engine
+attributes, and the serialiser table maps between them. And a save from
+2025-08-23 predates most of the 49 archived builds, so a slot may have meant
+something else then — **date each save against the archive** rather than
+treating the four as interchangeable.
+
+Some keys are nested rather than flat. `Tower` is not a flat list of levels, and
+a naive slice through it returns nonsense. Establish each container's shape
+before indexing it.
+
 ## What the ceiling actually is
 
 From `docs/save-slots.md`, on the current build:

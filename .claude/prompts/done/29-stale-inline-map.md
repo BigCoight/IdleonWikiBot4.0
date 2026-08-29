@@ -3,7 +3,7 @@
 | | |
 | --- | --- |
 | **Task** | 29 - Three things left behind: a false span, a hidden atlas, a leaking map |
-| **Brief** | [`.claude/tasks/29-stale-inline-map.md`](../tasks/29-stale-inline-map.md) |
+| **Brief** | [`.claude/tasks/done/29-stale-inline-map.md`](../../tasks/done/29-stale-inline-map.md) |
 | **Model** | **Opus** |
 | **Effort** | **M** (S under an hour, M a session, L more than one session) |
 | **Status** | **Ready, queueable.** Order is **B, C, A** — B prints something false, C leaves four fifths of an atlas invisible, A is the design call. |
@@ -34,7 +34,7 @@ You are a worker agent on IdleonWikiBot 4.0 at
 C:\Users\AJZul\Desktop\IdleonWork\IdleonWikiBot4.0
 
 TASK: 29 - Three things left behind: a false span, a hidden atlas, a leaking map
-BRIEF: .claude/tasks/29-stale-inline-map.md
+BRIEF: .claude/tasks/done/29-stale-inline-map.md
 
 1. READ, then the source files your brief names.
    - .claude/standards/coding_style.md

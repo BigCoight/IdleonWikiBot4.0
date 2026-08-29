@@ -3,7 +3,7 @@
 | | |
 | --- | --- |
 | **Task** | 26 - A death frame, a changelog that stays put, and a diff that reports noise |
-| **Brief** | [`.claude/tasks/26-walk-death-boundary.md`](../tasks/26-walk-death-boundary.md) |
+| **Brief** | [`.claude/tasks/done/26-walk-death-boundary.md`](../../tasks/done/26-walk-death-boundary.md) |
 | **Model** | Sonnet |
 | **Effort** | **L** (S under an hour, M a session, L more than one session) |
 | **Status** | **Ready, queueable.** **One bar**: every logic change reads as one term per line — 49 of 112 lines fail it. Five parts, plus `update` maintaining the committed `exported/latest/`. |
@@ -31,7 +31,7 @@ You are a worker agent on IdleonWikiBot 4.0 at
 C:\Users\AJZul\Desktop\IdleonWork\IdleonWikiBot4.0
 
 TASK: 26 - A death frame, a changelog that stays put, and a diff that reports noise
-BRIEF: .claude/tasks/26-walk-death-boundary.md
+BRIEF: .claude/tasks/done/26-walk-death-boundary.md
 
 1. READ, then the source files your brief names.
    - .claude/standards/coding_style.md
