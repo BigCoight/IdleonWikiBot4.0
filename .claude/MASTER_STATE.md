@@ -82,6 +82,7 @@ lines. This codebase does not need a sweeping restructure. Four specific places 
 | 37 | [The rest of the statement language](tasks/37-the-rest-of-the-statement-language.md) | — | **Opus** | M | — **READY** — raised by 35 on the maintainer's answer; 205 rules the value check still cannot run | `tools/value_bundle.py`, `tools/value_page.py`, `logic/` |
 | 38 | [Ask the game ourselves](tasks/38-our-own-oracle.md) | — | **Opus** | L | — **READY** — the maintainer's own idea, 2026-08-29; needs the game launched with a debugging port | `tools/live_oracle.py` (new), `outside_data/oracle/` |
 | 36 | [Rules against a real save](tasks/36-rules-against-a-real-save.md) | — | ~~Opus~~ | ~~L~~ | ➡️ **folded into 35** (decision 94) | — |
+| 37 | [The app should not look industrial](tasks/37-the-app-should-not-look-industrial.md) | [dispatch](prompts/37-the-app-should-not-look-industrial.md) | Sonnet | M | — **ready, queueable** | `app/`, `templates/app/` |
 
 | 13 | [Back-fill the 93 historical bundles](tasks/done/13-historical-backfill.md) | [dispatch](prompts/done/13-historical-backfill.md) | ~~Opus~~ | ~~L~~ | ❌ **cancelled** (decision 71) | `store/`, `archive/`; reads `codefiles/` |
 | 14 | [Archived images are gzip, not PNG](tasks/done/14-blob-decompression.md) | [dispatch](prompts/done/14-blob-decompression.md) | ~~Opus~~ | ~~M~~ | ➡️ **absorbed by 16** (decision 86) | `store/blobs.py`, `store/capture.py`, `extract/pak.py`, `archive/blobs/` |
