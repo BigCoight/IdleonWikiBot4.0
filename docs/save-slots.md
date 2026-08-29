@@ -32,6 +32,173 @@ A read is counted where it *ends*. `Holes[11][37]` is a read of
 would say a row was read every time any one of its slots was, which is
 true of the array and useless about the slot.
 
+## What the real saves refute
+
+148 slots whose *shape*, read off the game's own
+writes, is contradicted by what four real saves hold there. A value can
+settle a question like this on its own, and settle no other kind: it says
+a count is not a count, and it never says what a slot is called.
+
+Judged on the newest save only. The oldest was served `GameVERSION` 111
+against the newest's 136, so a slot that held something else in 2025 may
+not have been the same slot; the older three are printed and are not
+allowed to refute anything by themselves.
+
+Values run oldest first. A number is printed in full; a string is printed
+by its shape, because some of these carry other players' account names
+and nothing tells those apart by looking.
+
+| Slot | The writes say | The saves hold | 2025-08 / 2025-10 / 2026-01 / 2026-08 |
+| --- | --- | --- | --- |
+| `save.Breeding[0][0]` | written only as 0 or 1, so read as a flag | the save holds a number | 10 / 5 / 8 / 4 |
+| `save.Breeding[1][3]` | written only as 0 or 1, so read as a flag | the save holds a number | 16 / 16 / 16 / 16 |
+| `save.Bubba[1][12]` | written only as 0 or 1, so read as a flag | the save holds a number | no such attribute in this save / no such attribute in this save / 1 / 5 |
+| `save.Bubba[3][0]` | written only as 0 or 1, so read as a flag | the save holds a number | no such attribute in this save / no such attribute in this save / 83 / 33 |
+| `save.Bubba[3][1]` | written only as 0 or 1, so read as a flag | the save holds a number | no such attribute in this save / no such attribute in this save / 100 / 28 |
+| `save.Bubba[3][2]` | written only as 0 or 1, so read as a flag | the save holds a number | no such attribute in this save / no such attribute in this save / 0 / 126 |
+| `save.Bubba[3][4]` | written only as 0 or 1, so read as a flag | the save holds a number | no such attribute in this save / no such attribute in this save / 0 / 124 |
+| `save.Bubba[5][0]` | written only as 0 or 1, so read as a flag | the save holds a number | no such attribute in this save / no such attribute in this save / 0 / 18 |
+| `save.Bubba[5][1]` | written only as 0 or 1, so read as a flag | the save holds a number | no such attribute in this save / no such attribute in this save / 0 / 2 |
+| `save.CauldronInfo[5][0]` | written only as 0 or 1, so read as a flag | the save holds a number | text, 20 characters / text, 20 characters / 2.13323e+12 / 7.48612e+08 |
+| `save.CauldronInfo[5][1]` | written only as 0 or 1, so read as a flag | the save holds a number | text, 20 characters / text, 20 characters / 9.81567e+11 / 8.36385e+11 |
+| `save.CauldronInfo[5][2]` | written only as 0 or 1, so read as a flag | the save holds a number | text, 20 characters / text, 20 characters / 7.32046e+10 / 7.26606e+10 |
+| `save.CauldronInfo[5][3]` | written only as 0 or 1, so read as a flag | the save holds a text | 9.95742e+06 / 9.95742e+06 / 6.40081e+11 / text, 20 characters |
+| `save.Divinity[0]` | written only as 0 or 1, so read as a flag | the save holds a number | 5 / 5 / 5 / 5 |
+| `save.Divinity[1]` | written only as 0 or 1, so read as a flag | the save holds a number | 5 / 5 / 5 / 7 |
+| `save.Divinity[2]` | written only as 0 or 1, so read as a flag | the save holds a number | 5 / 5 / 5 / 7 |
+| `save.Divinity[3]` | written only as 0 or 1, so read as a flag | the save holds a number | 5 / 5 / 5 / 5 |
+| `save.Divinity[4]` | written only as 0 or 1, so read as a flag | the save holds a number | 5 / 5 / 5 / 7 |
+| `save.Divinity[5]` | written only as 0 or 1, so read as a flag | the save holds a number | 5 / 7 / 7 / 7 |
+| `save.Divinity[6]` | written only as 0 or 1, so read as a flag | the save holds a number | 5 / 5 / 5 / 5 |
+| `save.Divinity[7]` | written only as 0 or 1, so read as a flag | the save holds a number | 5 / 5 / 5 / 7 |
+| `save.Divinity[8]` | written only as 0 or 1, so read as a flag | the save holds a number | 5 / 7 / 7 / 7 |
+| `save.Divinity[9]` | written only as 0 or 1, so read as a flag | the save holds a number | 5 / 5 / 5 / 7 |
+| `save.DummyList2[1]` | written only as 0 or 1, so read as a flag | the save holds a number | 170 / 170 / 170 / 170 |
+| `save.Gaming[6]` | stepped up from its own value, so read as a count | the save holds a text, which nothing counts up | text, 10 characters / text, 10 characters / text, 10 characters / text, 10 characters |
+| `save.Gaming[11]` | stepped up from its own value, so read as a count | the save holds a text, which nothing counts up | text, 9 characters / text, 9 characters / text, 9 characters / text, 10 characters |
+| `save.GamingSprout[0][1]` | written only as 0 or 1, so read as a flag | the save holds a number | 1 / 2 / 9 / 5 |
+| `save.GamingSprout[0][3]` | written only as 0 or 1, so read as a flag | the save holds a number | 6 / 5 / 5 / 3 |
+| `save.GamingSprout[1][1]` | written only as 0 or 1, so read as a flag | the save holds a number | 2 / 4 / 3 / 9 |
+| `save.GamingSprout[1][3]` | written only as 0 or 1, so read as a flag | the save holds a number | 6 / 5 / 2 / 5 |
+| `save.GamingSprout[25][1]` | written only as 0 or 1, so read as a flag | the save holds a number | 1.14875e+08 / 1.75192e+07 / 1.19065e+07 / 350848 |
+| `save.GamingSprout[27][1]` | written only as 0 or 1, so read as a flag | the save holds a number | 4.1527e+07 / 696962 / 4307.65 / 2020 |
+| `save.GamingSprout[30][1]` | written only as 0 or 1, so read as a flag | the save holds a number | 2.23054e+08 / 2.56035e+08 / 2.87972e+08 / 3.66885e+07 |
+| `save.GamingSprout[33][0]` | written only as 0 or 1, so read as a flag | the save holds a number | 0 / 0 / 56 / 209 |
+| `save.GamingSprout[33][1]` | written only as 0 or 1, so read as a flag | the save holds a number | 1.56977e+07 / 1.56977e+07 / 1.56977e+07 / 62 |
+| `save.GamingSprout[33][2]` | written only as 0 or 1, so read as a flag | the save holds a number | 0 / 0 / 0 / 67 |
+| `save.GamingSprout[33][3]` | written only as 0 or 1, so read as a flag | the save holds a number | 0 / 0 / 0 / 60 |
+| `save.GemItemsPurchased[1]` | written only as 0 or 1, so read as a flag | the save holds a number | 5 / 5 / 5 / 5 |
+| `save.GemItemsPurchased[2]` | written only as 0 or 1, so read as a flag | the save holds a number | 0 / 10 / 10 / 10 |
+| `save.GemItemsPurchased[4]` | written only as 0 or 1, so read as a flag | the save holds a number | 12 / 12 / 12 / 12 |
+| `save.GemItemsPurchased[5]` | written only as 0 or 1, so read as a flag | the save holds a number | 2 / 14 / 18 / 18 |
+| `save.GemItemsPurchased[126]` | written only as 0 or 1, so read as a flag | the save holds a number | 0 / 0 / 4 / 4 |
+| `save.Holes[2][0]` | written only as 0 or 1, so read as a flag | the save holds a number | 1.26484e+11 / 1.09328e+12 / 1.01176e+13 / 2.92022e+15 |
+| `save.Holes[3][0]` | written only as 0 or 1, so read as a flag | the save holds a number | 114 / 114 / 114 / 114 |
+| `save.Holes[3][1]` | written only as 0 or 1, so read as a flag | the save holds a number | 22 / 30 / 30 / 30 |
+| `save.Holes[3][2]` | written only as 0 or 1, so read as a flag | the save holds a number | 24 / 50 / 50 / 50 |
+| `save.Holes[3][3]` | written only as 0 or 1, so read as a flag | the save holds a number | 20 / 30 / 30 / 30 |
+| `save.Holes[3][4]` | written only as 0 or 1, so read as a flag | the save holds a number | 10 / 30 / 30 / 30 |
+| `save.Holes[9][20]` | written only as 0 or 1, so read as a flag | the save holds a number | 7.20231e+07 / 1.36567e+06 / 1.36567e+06 / 1.36567e+06 |
+| `save.Holes[9][21]` | written only as 0 or 1, so read as a flag | the save holds a number | 1.8722e+06 / 4.05625e+06 / 4.05625e+06 / 4.05625e+06 |
+| `save.Holes[9][22]` | written only as 0 or 1, so read as a flag | the save holds a number | 4.31304e+07 / 6.80151e+07 / 6.80151e+07 / 6.80151e+07 |
+| `save.Holes[9][23]` | written only as 0 or 1, so read as a flag | the save holds a number | 768722 / 9.46467e+09 / 6.95606e+12 / 2.1272e+12 |
+| `save.Holes[9][24]` | written only as 0 or 1, so read as a flag | the save holds a number | 418443 / 1.52844e+09 / 1.04105e+13 / 4.29567e+12 |
+| `save.Holes[9][26]` | written only as 0 or 1, so read as a flag | the save holds a number | 5.09203e+10 / 4.26975e+09 / 2.86334e+12 / 1.36253e+12 |
+| `save.Holes[9][27]` | written only as 0 or 1, so read as a flag | the save holds a number | 1.98461e+11 / 1.98498e+11 / 3.35853e+12 / 2.01425e+13 |
+| `save.Holes[9][28]` | written only as 0 or 1, so read as a flag | the save holds a number | 1.3496e+11 / 1.35503e+11 / 4.23944e+12 / 1.16722e+13 |
+| `save.Holes[9][29]` | written only as 0 or 1, so read as a flag | the save holds a number | 9.91464e+08 / 7.20535e+08 / 7.20535e+08 / 1.40511e+13 |
+| `save.Holes[11][57]` | written only as 0 or 1, so read as a flag | the save holds a number | 1 / 137 / 137 / 135 |
+| `save.Holes[11][65]` | written only as 0 or 1, so read as a flag | the save holds a number | 170.5 / 649.1 / 649.1 / 649.1 |
+| `save.Holes[11][66]` | written only as 0 or 1, so read as a flag | the save holds a number | 163.8 / 454.6 / 454.6 / 454.6 |
+| `save.Holes[11][67]` | written only as 0 or 1, so read as a flag | the save holds a number | 149.6 / 149.6 / 149.6 / 149.6 |
+| `save.Holes[11][68]` | written only as 0 or 1, so read as a flag | the save holds a number | 162.8 / 162.8 / 162.8 / 988.2 |
+| `save.Holes[11][69]` | written only as 0 or 1, so read as a flag | the save holds a number | 0 / 541.4 / 541.4 / 541.4 |
+| `save.Holes[11][70]` | written only as 0 or 1, so read as a flag | the save holds a number | 0 / 514.6 / 514.6 / 514.6 |
+| `save.Holes[17][0]` | written only as 0 or 1, so read as a flag | the save holds a number | 149 / 357 / 361 / 971 |
+| `save.Holes[17][1]` | written only as 0 or 1, so read as a flag | the save holds a number | 120 / 120 / 131 / 2229 |
+| `save.Holes[17][2]` | written only as 0 or 1, so read as a flag | the save holds a number | 118 / 120 / 125 / 950 |
+| `save.Holes[17][3]` | written only as 0 or 1, so read as a flag | the save holds a number | 184 / 190 / 190 / 136 |
+| `save.Holes[17][4]` | written only as 0 or 1, so read as a flag | the save holds a number | 147 / 147 / 161 / 1387 |
+| `save.Holes[17][5]` | written only as 0 or 1, so read as a flag | the save holds a number | 162 / 174 / 174 / 3487 |
+| `save.Holes[17][6]` | written only as 0 or 1, so read as a flag | the save holds a number | 0 / 0 / 0 / 950 |
+| `save.Holes[18][0]` | written only as 0 or 1, so read as a flag | the save holds a number | 1.20422e+10 / 1.76662e+10 / 6.12502e+10 / 6.46279e+12 |
+| `save.Holes[18][1]` | written only as 0 or 1, so read as a flag | the save holds a number | 311 / 322 / 334 / 380 |
+| `save.Holes[22][10]` | written only as 0 or 1, so read as a flag | the save holds a number | 16 / 65 / 65 / 65 |
+| `save.Holes[22][11]` | written only as 0 or 1, so read as a flag | the save holds a number | 55 / 58 / 58 / 58 |
+| `save.Holes[22][12]` | written only as 0 or 1, so read as a flag | the save holds a number | 36 / 124 / 124 / 179 |
+| `save.Holes[22][13]` | written only as 0 or 1, so read as a flag | the save holds a number | 31 / 116 / 116 / 177 |
+| `save.Holes[22][14]` | written only as 0 or 1, so read as a flag | the save holds a number | 42 / 105 / 105 / 161 |
+| `save.Holes[22][15]` | written only as 0 or 1, so read as a flag | the save holds a number | 0 / 96 / 96 / 204 |
+| `save.Holes[27][15]` | written only as 0 or 1, so read as a flag | the save holds a number | 0 / 0 / 0 / 1.53797e+08 |
+| `save.Holes[27][16]` | written only as 0 or 1, so read as a flag | the save holds a number | 0 / 0 / 0 / 1.53797e+08 |
+| `save.ItemQuantity[15]` | written only as 0 or 1, so read as a flag | the save holds a number | 0 / 3 / 0 / 3 |
+| `save.Lv0[19]` | written only as 0 or 1, so read as a flag | the save holds a number | -1 / -1 / 44 / 165 |
+| `save.Lv0[20]` | written only as 0 or 1, so read as a flag | the save holds a number | -1 / -1 / -1 / 67 |
+| `save.Ninja[105][0]` | written only as 0 or 1, so read as a flag | the save holds a number | 10 / 10 / 10 / 15 |
+| `save.OptionsListAccount[19]` | stepped up from its own value, so read as a count | the save holds a text, which nothing counts up | text, 38 characters / text, 38 characters / text, 38 characters / text, 38 characters |
+| `save.OptionsListAccount[20]` | written only as 0 or 1, so read as a flag | the save holds a number | 10 / 10 / 10 / 10 |
+| `save.OptionsListAccount[32]` | stepped up from its own value, so read as a count | the save holds a text, which nothing counts up | text, 4 characters / text, 4 characters / text, 4 characters / text, 4 characters |
+| `save.OptionsListAccount[106]` | written only as 0 or 1, so read as a flag | the save holds a number | 30 / 33 / 35 / 45 |
+| `save.OptionsListAccount[107]` | written only as 0 or 1, so read as a flag | the save holds a number | 3 / 3 / 3 / 3 |
+| `save.OptionsListAccount[109]` | written only as 0 or 1, so read as a flag | the save holds a number | 0 / 2 / 2 / 10 |
+| `save.OptionsListAccount[123]` | written only as 0 or 1, so read as a flag | the save holds a number | 4 / 4 / 4 / 4 |
+| `save.OptionsListAccount[155]` | stepped up from its own value, so read as a count | the save holds a text, which nothing counts up | text, 191 characters / text, 198 characters / text, 198 characters / text, 231 characters |
+| `save.OptionsListAccount[254]` | written only as 0 or 1, so read as a flag | the save holds a number | 163 / 753 / 825 / 971 |
+| `save.OptionsListAccount[256]` | written only as 0 or 1, so read as a flag | the save holds a number | 109 / 542 / 580 / 693 |
+| `save.OptionsListAccount[257]` | written only as 0 or 1, so read as a flag | the save holds a number | 71 / 356 / 411 / 477 |
+| `save.OptionsListAccount[258]` | written only as 0 or 1, so read as a flag | the save holds a number | 3 / 20 / 22 / 27 |
+| `save.OptionsListAccount[259]` | written only as 0 or 1, so read as a flag | the save holds a number | 38 / 429 / 473 / 567 |
+| `save.OptionsListAccount[260]` | written only as 0 or 1, so read as a flag | the save holds a number | 14 / 145 / 159 / 192 |
+| `save.OptionsListAccount[261]` | written only as 0 or 1, so read as a flag | the save holds a number | 0 / 190 / 215 / 259 |
+| `save.OptionsListAccount[268]` | written only as 0 or 1, so read as a flag | the save holds a number | 37 / 201 / 636 / 788 |
+| `save.OptionsListAccount[269]` | written only as 0 or 1, so read as a flag | the save holds a number | 44 / 68 / 209 / 274 |
+| `save.OptionsListAccount[270]` | written only as 0 or 1, so read as a flag | the save holds a number | 7 / 9 / 31 / 40 |
+| `save.OptionsListAccount[272]` | written only as 0 or 1, so read as a flag | the save holds a number | 40 / 78 / 257 / 369 |
+| `save.OptionsListAccount[273]` | written only as 0 or 1, so read as a flag | the save holds a number | 82 / 103 / 419 / 634 |
+| `save.OptionsListAccount[274]` | written only as 0 or 1, so read as a flag | the save holds a number | 4 / 4 / 11 / 15 |
+| `save.OptionsListAccount[275]` | written only as 0 or 1, so read as a flag | the save holds a number | 0 / 0 / 13 / 19 |
+| `save.OptionsListAccount[276]` | written only as 0 or 1, so read as a flag | the save holds a number | 0 / 0 / 224 / 306 |
+| `save.OptionsListAccount[277]` | written only as 0 or 1, so read as a flag | the save holds a number | 0 / 0 / 42 / 66 |
+| `save.OptionsListAccount[278]` | written only as 0 or 1, so read as a flag | the save holds a number | 0 / 0 / 193 / 295 |
+| `save.OptionsListAccount[281]` | written only as 0 or 1, so read as a flag | the save holds a number | 0 / 0 / 234137 / 9.64231e+06 |
+| `save.OptionsListAccount[282]` | written only as 0 or 1, so read as a flag | the save holds a number | 0 / 0 / 183872 / 4.12388e+06 |
+| `save.OptionsListAccount[283]` | written only as 0 or 1, so read as a flag | the save holds a number | 0 / 0 / 16986.8 / 1.15588e+06 |
+| `save.OptionsListAccount[284]` | written only as 0 or 1, so read as a flag | the save holds a number | 0 / 0 / 124273 / 3.31447e+06 |
+| `save.OptionsListAccount[285]` | written only as 0 or 1, so read as a flag | the save holds a number | 0 / 0 / 0 / 34798.7 |
+| `save.OptionsListAccount[291]` | written only as 0 or 1, so read as a flag | the save holds a number | 16 / 21 / 145 / 273 |
+| `save.OptionsListAccount[292]` | written only as 0 or 1, so read as a flag | the save holds a number | 12 / 20 / 151 / 274 |
+| `save.OptionsListAccount[293]` | written only as 0 or 1, so read as a flag | the save holds a number | 12 / 24 / 150 / 282 |
+| `save.OptionsListAccount[294]` | written only as 0 or 1, so read as a flag | the save holds a number | 0 / 20 / 150 / 282 |
+| `save.OptionsListAccount[295]` | written only as 0 or 1, so read as a flag | the save holds a number | 0 / 15 / 150 / 280 |
+| `save.OptionsListAccount[297]` | written only as 0 or 1, so read as a flag | the save holds a number | 0 / 0 / 3 / 5 |
+| `save.OptionsListAccount[298]` | written only as 0 or 1, so read as a flag | the save holds a number | 0 / 0 / 3 / 5 |
+| `save.OptionsListAccount[299]` | written only as 0 or 1, so read as a flag | the save holds a number | 0 / 0 / 19 / 8 |
+| `save.OptionsListAccount[300]` | written only as 0 or 1, so read as a flag | the save holds a number | 0 / 0 / 41 / 5 |
+| `save.OptionsListAccount[301]` | written only as 0 or 1, so read as a flag | the save holds a number | 0 / 0 / 5 / 4 |
+| `save.OptionsListAccount[302]` | written only as 0 or 1, so read as a flag | the save holds a number | 0 / 0 / 2 / 2 |
+| `save.OptionsListAccount[303]` | written only as 0 or 1, so read as a flag | the save holds a number | 0 / 0 / 3 / 26 |
+| `save.OptionsListAccount[304]` | written only as 0 or 1, so read as a flag | the save holds a number | 0 / 0 / 44 / 6 |
+| `save.OptionsListAccount[311]` | stepped up from its own value, so read as a count | the save holds a text, which nothing counts up | text, 3 characters / text, 3 characters / text, 6 characters / text, 11 characters |
+| `save.OptionsListAccount[379]` | stepped up from its own value, so read as a count | the save holds a text, which nothing counts up | text, 91 characters / text, 175 characters / text, 175 characters / text, 211 characters |
+| `save.OptionsListAccount[455]` | written only as 0 or 1, so read as a flag | the save holds a number | 0 / 0 / 28 / 123 |
+| `save.OptionsListAccount[456]` | written only as 0 or 1, so read as a flag | the save holds a number | 0 / 0 / 3 / 15 |
+| `save.OptionsListAccount[457]` | written only as 0 or 1, so read as a flag | the save holds a number | 0 / 0 / 5 / 45 |
+| `save.OptionsListAccount[458]` | written only as 0 or 1, so read as a flag | the save holds a number | 0 / 0 / 1 / 44 |
+| `save.OptionsListAccount[459]` | written only as 0 or 1, so read as a flag | the save holds a number | 0 / 0 / 0 / 83 |
+| `save.OptionsListAccount[460]` | written only as 0 or 1, so read as a flag | the save holds a number | 0 / 0 / 0 / 20 |
+| `save.OptionsListAccount[461]` | written only as 0 or 1, so read as a flag | the save holds a number | 0 / 0 / 0 / 18 |
+| `save.OptionsListAccount[462]` | written only as 0 or 1, so read as a flag | the save holds a number | 0 / 0 / 0 / 15 |
+| `save.OptionsListAccount[476]` | stepped up from its own value, so read as a count | the save holds a text, which nothing counts up | 0 / 0 / text, 109 characters / text, 109 characters |
+| `save.OptionsListAccount[477]` | stepped up from its own value, so read as a count | the save holds a text, which nothing counts up | 0 / 0 / text, 21 characters / text, 147 characters |
+| `save.OptionsListAccount[606]` | stepped up from its own value, so read as a count | the save holds a text, which nothing counts up | index past the end of the list / index past the end of the list / index past the end of the list / text, 0 characters |
+| `save.ShopStock[2][20]` | written only as 0 or 1, so read as a flag | the save holds a number | 2 / 2 / 2 / 2 |
+| `save.Spelunk[15][1]` | written only as 0 or 1, so read as a flag | the save holds a number | no such attribute in this save / no such attribute in this save / 307 / 7407 |
+| `save.Spelunk[15][2]` | written only as 0 or 1, so read as a flag | the save holds a number | no such attribute in this save / no such attribute in this save / 63 / 12188 |
+| `save.SteamAchieve[12]` | written only as 0 or 1, so read as a flag | the save holds a number | -1 / -1 / -1 / -1 |
+| `save.SteamAchieve[13]` | written only as 0 or 1, so read as a flag | the save holds a number | -1 / -1 / -1 / -1 |
+| `save.SteamAchieve[50]` | written only as 0 or 1, so read as a flag | the save holds a number | 6481 / 15188 / -1 / -1 |
+| `save.Tasks[2][1][5]` | written only as 0 or 1, so read as a flag | the save holds a number | 5 / 5 / 5 / 5 |
+
 ## The ceiling
 
 What this method reaches and what it cannot, in numbers that add up.
@@ -52,6 +219,63 @@ however obvious the constant looks: `x[47] = 10` says a ten went in and
 nothing about what a ten means there. A slot that is only ever read is
 beyond this method entirely -- the value arrived from the save file, and no
 code in the bundle ever decided what it was.
+
+## What the real saves reach
+
+The 848 slots the game reads and never writes are the ceiling no code
+moves. A save holds their values, which is the only reason this section
+exists -- and a value still names nothing, so nothing below is a proposal.
+
+|  | Slots |
+| --- | --- |
+| Read but never written | 848 |
+| -- a real save holds a value | **742** |
+| -- index past the end of the list | 5 |
+| -- no key holds that part of the attribute | 1 |
+| -- no such attribute in this save | 100 |
+
+`no such attribute in this save` is mostly scratch state -- `DummyList`,
+`MonsterHP`, `Player` -- which the game keeps in memory and never saves.
+`index past the end of the list` is the one to read carefully: this is one
+account, and a slot past the end of its list is content nobody here has
+reached rather than a slot that does not exist.
+
+### Slots written only as 0 or 1, against what the saves hold
+
+The write-inference calls these flags. Measured against real values:
+
+|  | Slots |
+| --- | --- |
+| **Not 0 or 1 in the newest save -- not a flag** | **138** |
+| 1 in every save that reached it | 134 |
+| 0 in every save that reached it | 144 |
+| Moves between 0 and 1 | 41 |
+| Not reachable from these saves | 36 |
+
+A zero says nothing. One account that has never reached the content
+behind a slot reads 0 there, exactly as an account that has reached it and
+left it off does, so those are counted and never printed as evidence.
+
+### A list whose length matches a shipped table
+
+The strongest thing a save offers short of a refutation, and still not
+a name. A length alone is a coincidence -- decision 24 -- so a row
+appears only when the container's name and the section's share a word
+as well.
+
+That test is doing the work. 96 slots hold a list in the newest save;
+**78** of them are the same size as some shipped section, and six
+share a word with one. `save.Spelunk[6]` holds 82 entries and so does
+`SummonUPG`, which is what the other 72 look like.
+
+| Slot | Entries | Shipped sections of that size sharing a word |
+| --- | --- | --- |
+| `save.Compass[0]` | 173 | `CompassUpg` |
+| `save.GuildTasks[0]` | 18 | `GuildBonuses`, `GuildIcons` |
+| `save.PostOfficeInfo[0]` | 6 | `PostOfficePossibleOrders` |
+| `save.PostOfficeInfo[1]` | 6 | `PostOfficePossibleOrders` |
+| `save.PostOfficeInfo[2]` | 6 | `PostOfficePossibleOrders` |
+| `save.Summon[0]` | 82 | `SummonUPG` |
 
 ## Agreement with `idleon-efficiency`
 

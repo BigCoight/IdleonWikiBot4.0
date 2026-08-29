@@ -21,6 +21,7 @@ from idleonwikibot.tools.save_slots import (
     KINDS,
     Ceiling,
     Proposal,
+    SaveReach,
 )
 
 #: A heading and a sentence for each evidence kind, in ranking order. The
@@ -299,6 +300,120 @@ def _constants_section(ceiling: Ceiling) -> list[str]:
     ]
 
 
+def _refutation_section(ceiling: Ceiling) -> list[str]:
+    """What the saves take away, before anything they add.
+
+    First in the document on purpose. A refutation is the only thing a save value
+    can establish by itself, and it is the half that cannot turn into a confident
+    wrong name -- so it is the half a reader should meet first, before the
+    correlations further down invite one.
+    """
+    if not ceiling.refutations:
+        return []
+    return [
+        "## What the real saves refute",
+        "",
+        f"{len(ceiling.refutations)} slots whose *shape*, read off the game's own",
+        "writes, is contradicted by what four real saves hold there. A value can",
+        "settle a question like this on its own, and settle no other kind: it says",
+        "a count is not a count, and it never says what a slot is called.",
+        "",
+        "Judged on the newest save only. The oldest was served `GameVERSION` 111",
+        "against the newest's 136, so a slot that held something else in 2025 may",
+        "not have been the same slot; the older three are printed and are not",
+        "allowed to refute anything by themselves.",
+        "",
+        "Values run oldest first. A number is printed in full; a string is printed",
+        "by its shape, because some of these carry other players' account names",
+        "and nothing tells those apart by looking.",
+        "",
+        *_table(
+            ["Slot", "The writes say", "The saves hold", "2025-08 / 2025-10 / 2026-01 / 2026-08"],
+            [
+                [
+                    f"`save.{one.slot}`",
+                    one.claim,
+                    one.because,
+                    " / ".join(one.found),
+                ]
+                for one in ceiling.refutations
+            ],
+        ),
+    ]
+
+
+def _save_section(reach: SaveReach) -> list[str]:
+    """What the saves reach, and the correlations they offer without settling."""
+    if not reach.unwritten_total:
+        return []
+    lines = [
+        "## What the real saves reach",
+        "",
+        "The 848 slots the game reads and never writes are the ceiling no code",
+        "moves. A save holds their values, which is the only reason this section",
+        "exists -- and a value still names nothing, so nothing below is a proposal.",
+        "",
+        *_table(
+            ["", "Slots"],
+            [
+                ["Read but never written", str(reach.unwritten_total)],
+                ["-- a real save holds a value", f"**{reach.unwritten_reached}**"],
+                *[
+                    [f"-- {why}", str(count)]
+                    for why, count in sorted(reach.unreachable.items())
+                ],
+            ],
+        ),
+        "`no such attribute in this save` is mostly scratch state -- `DummyList`,",
+        "`MonsterHP`, `Player` -- which the game keeps in memory and never saves.",
+        "`index past the end of the list` is the one to read carefully: this is one",
+        "account, and a slot past the end of its list is content nobody here has",
+        "reached rather than a slot that does not exist.",
+        "",
+        "### Slots written only as 0 or 1, against what the saves hold",
+        "",
+        "The write-inference calls these flags. Measured against real values:",
+        "",
+        *_table(
+            ["", "Slots"],
+            [
+                ["**Not 0 or 1 in the newest save -- not a flag**", f"**{reach.flags_refuted}**"],
+                ["1 in every save that reached it", str(reach.flags_always_one)],
+                ["0 in every save that reached it", str(reach.flags_always_zero)],
+                ["Moves between 0 and 1", str(reach.flags_flipping)],
+                ["Not reachable from these saves", str(reach.flags_unreachable)],
+            ],
+        ),
+        "A zero says nothing. One account that has never reached the content",
+        "behind a slot reads 0 there, exactly as an account that has reached it and",
+        "left it off does, so those are counted and never printed as evidence.",
+        "",
+    ]
+    if reach.correlations:
+        lines += [
+            "### A list whose length matches a shipped table",
+            "",
+            "The strongest thing a save offers short of a refutation, and still not",
+            "a name. A length alone is a coincidence -- decision 24 -- so a row",
+            "appears only when the container's name and the section's share a word",
+            "as well.",
+            "",
+            "That test is doing the work. 96 slots hold a list in the newest save;",
+            "**78** of them are the same size as some shipped section, and six",
+            "share a word with one. `save.Spelunk[6]` holds 82 entries and so does",
+            "`SummonUPG`, which is what the other 72 look like.",
+            "",
+            *_table(
+                ["Slot", "Entries", "Shipped sections of that size sharing a word"],
+                [
+                    [f"`save.{slot}`", str(length), ", ".join(f"`{m}`" for m in matches)]
+                    for slot, length, matches in reach.correlations
+                ],
+            ),
+        ]
+    return lines
+
+
 def write_report(
     path: Path,
     proposals: list[Proposal],
@@ -308,7 +423,9 @@ def write_report(
 ) -> None:
     """Write the whole document."""
     lines = _preamble(digest, ceiling)
+    lines += _refutation_section(ceiling)
     lines += _ceiling_section(ceiling)
+    lines += _save_section(ceiling.save)
     lines += _agreement_section(ceiling)
     lines += _proposal_section(proposals)
     lines += _constants_section(ceiling)

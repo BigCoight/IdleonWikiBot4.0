@@ -79,7 +79,12 @@ SAVE_SLOT = re.compile(r"save\.(\w+)\[(\d+)\]")
 #: One row of `docs/unknown-indexes.md`'s table -- itself generated text, so
 #: reading it back with a pattern is the regex-over-our-own-output the coding
 #: standard allows.
-UNKNOWN_ROW = re.compile(r"^\| `(\w+)` \| (\d+) \| ([^|]+?) \| (\d+) \|\s*$")
+#:
+#: Deliberately unanchored at the end. Task 35 added a save-correlation column
+#: after the hit count, and a pattern that insisted the row ended there would
+#: have read *no* rows and reported the list as empty -- which looks like every
+#: index having been identified.
+UNKNOWN_ROW = re.compile(r"^\| `(\w+)` \| (\d+) \| ([^|]+?) \| (\d+) \|")
 
 #: A row of `docs/still-to-port.md`'s tables: repository, area, section, and
 #: whatever detail column that bucket carries.
