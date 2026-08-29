@@ -13,9 +13,9 @@ rewrite of 3.0 — same data, new architecture, AST-based rather than regex-base
 
 **49 captures**, 1.00 to 1.20b, every one with its bundle and its pak. The archive was destroyed on 2026-08-28 and Task 32 recovered more than was lost by asking Steam for old manifests. It is tracked in git (decision 140), with the paks in LFS.
 
-Counters: porting **130 of 159 (82%)**; asset families **36 of 304**; save-slot atlas **145 entries across 5 of 28 keys**.
+Counters: porting **130 of 159 (82%)**; asset families **36 of 304**; save-slot atlas **145 entries across 5 of 28 keys**; the page-against-bundle value check **865 of 1,070 rules, 0 disagreements**.
 
-**Four real cloud saves now exist** in `idleon-efficiency`'s fixtures, months apart — Tasks 35 and 36 turn on them.
+**Four real cloud saves are committed** under `outside_data/`, months apart, with 431 of the game's own recorded answers beside them. Task 35 turned on them and is done.
 
 **The archive was destroyed and is now larger than it ever was.** A junction into it was followed by `git worktree remove --force`; seven captures went. Task 32 then recovered **49 builds from Steam, 1.00 to 1.20b**, every one with its bundle *and* its pak — 2.8 GB on disk, tracked in git (decision 140). 1.19, which could never have come back any other way, is among them.
 
@@ -78,7 +78,9 @@ lines. This codebase does not need a sweeping restructure. Four specific places 
 | 33 | [The changelog and the rule pages read](tasks/done/33-changelog-reads.md) | — | **Opus** | M | ✅ **done** 2026-08-28 — raised from a question, not dispatched; one layout for every rule this project shows, and a data page says a repeated finding once | `logic/layout.py` (moved), `logic/tokens.py` (moved), `diff/changelog.py`, `models/misc/asset.py` |
 | 32 | [Get the lost builds back from Steam](tasks/done/32-recover-old-builds.md) | [dispatch](prompts/done/32-recover-old-builds.md) | **Opus** | M | ✅ **done** — 4.35.0; **49 builds recovered, 1.00 to 1.20b**, all with pak | `extract/`, `archive/` |
 | 34 | Readable loops | — | **Opus** | M | ✅ **done** — merged; branch deleted 2026-08-29 | `logic/` |
-| 35 | [What a real save is worth](tasks/35-the-save-as-an-oracle.md) | [dispatch](prompts/35-the-save-as-an-oracle.md) | **Opus** | L | — **READY** (absorbs 36) — four saves, one account | `tools/save_slots.py`, `logic/`, `docs/` |
+| 35 | [What a real save is worth](tasks/35-the-save-as-an-oracle.md) | [dispatch](prompts/35-the-save-as-an-oracle.md) | **Opus** | L | ✅ **done** (absorbed 36) — 148 refutations, value check 668 → **865 of 1,070**, **87 agreements with the game's own answers** | `outside_data/` (new), `save/` (new), `tools/statements.py` `statement_page.py` `statement_bundle.py` `oracle.py` `absurdity.py` (new), `tools/save_slots.py`, `tools/index_atlas.py`, `tools/questions.py`, `docs/` |
+| 37 | [The rest of the statement language](tasks/37-the-rest-of-the-statement-language.md) | — | **Opus** | M | — **READY** — raised by 35 on the maintainer's answer; 205 rules the value check still cannot run | `tools/value_bundle.py`, `tools/value_page.py`, `logic/` |
+| 38 | [Ask the game ourselves](tasks/38-our-own-oracle.md) | — | **Opus** | L | — **READY** — the maintainer's own idea, 2026-08-29; needs the game launched with a debugging port | `tools/live_oracle.py` (new), `outside_data/oracle/` |
 | 36 | [Rules against a real save](tasks/36-rules-against-a-real-save.md) | — | ~~Opus~~ | ~~L~~ | ➡️ **folded into 35** (decision 94) | — |
 
 | 13 | [Back-fill the 93 historical bundles](tasks/done/13-historical-backfill.md) | [dispatch](prompts/done/13-historical-backfill.md) | ~~Opus~~ | ~~L~~ | ❌ **cancelled** (decision 71) | `store/`, `archive/`; reads `codefiles/` |

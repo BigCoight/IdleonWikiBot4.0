@@ -116,7 +116,25 @@ Measured, not estimated. Re-measure before trusting it.
   `Spelunky[34]`, `Spelunky[37]`, `HolesInfo[52]`. The maintainer deferred these on
   2026-08-25 — "leave them for now" — so the bindings stand and the item is open
   on purpose.
+- **A fifth input: four real cloud saves and 431 of the game's own answers**,
+  committed under `outside_data/` (Task 35). A save is read through the game's
+  own key table -- 775 of the newest one's 797 keys placed -- and tied to a build
+  by the `GameVERSION` that build refuses to start against, which across all 49
+  archived builds rises strictly with the hand-assigned labels.
+- **The value check runs 865 of 1,070 rules and every one agrees**, from 668.
+  The 202 that ran statements now run: `tools/statements.py` interprets
+  assignment, `if`/`elif`/`else`, a counted loop, `break` and `return` on both
+  sides. What is left is 205 rules and Task 37.
+  `python -m idleonwikibot.tools.oracle` goes further and checks our rules
+  against the game's own recorded answers -- **87 agree, 2 disagree**, and both
+  disagreements rest on save state recorded 16 hours before the save was taken.
+  `tools/absurdity.py` judges 1,661 answers over the real save and flags 2.
+  **The bundle defines 236 `_customBlock_` functions and the corpus covers 57**,
+  which is a bigger ceiling than the 205; Task 38 is the only route to it.
 - **813 save slots proposed and none confirmed**, in `docs/save-slots.md`.
+  Four real saves **refute 148** of them -- 138 the writes call flags that hold
+  something else, 10 they call counters that hold text -- and name none. 742 of
+  the 848 read-never-written slots now have a real value beside them.
   Task 24 reopened the dead end below; Task 27 made a slot a **path**, so
   `save.Holes[11][37]` is expressible and the write finder can see it. **1,420
   slots are written somewhere in the bundle**, from 949 -- 471 of the new ones
