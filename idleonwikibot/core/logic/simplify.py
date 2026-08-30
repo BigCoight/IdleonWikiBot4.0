@@ -62,6 +62,7 @@ from idleonwikibot.core.logic.blocks import (
 from idleonwikibot.core.logic.guards import property_guards
 from idleonwikibot.core.logic.shorthand import shorten
 from idleonwikibot.core.logic.spans import Spans, resolve_spans
+from idleonwikibot.core.logic.values import name_repeated_values
 
 # -- pass 1: de-alias --------------------------------------------------------
 
@@ -1282,6 +1283,10 @@ def simplify_counted(text: str) -> tuple[str, Spans]:
     # After the counters, so a hoisted read cannot be given a name the
     # counter pass is about to hand to a loop.
     statements = _name_repeats(statements)
+    # After the reads, because naming a read shortens the value a repeated
+    # computation is spelled in, and two passes competing for the same text
+    # would each take half of it.
+    statements = name_repeated_values(statements)
     # After the collapse, because that is what puts the loop's real bound into
     # the `range(...)` header -- before it the bound is often still a temporary,
     # and `range(o)` says nothing a reader can use.
