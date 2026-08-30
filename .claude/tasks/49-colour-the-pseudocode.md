@@ -139,11 +139,18 @@ would be invisible.**
 
 Measured on a prototype run over `AtomCollider.AtomBonuses`:
 
+**Three were put up as defects and one of them was.** The other two were the
+architect's taste rather than errors, and the maintainer settled all three.
+
 | | Decision |
 | --- | --- |
-| **`is not set` splits into keyword, keyword, ours** | **Fix it.** One idea — decision 65's cache-miss probe — so one phrase in one colour. |
-| **A comment's inner span is the same grey as its words** | **Leave it.** The maintainer: *"the comment lines are fine as they are."* |
-| **`[134 ?Days since…]` renders in three pieces** — number, punctuation, annotation | **Open.** Not settled either way; ask, with the real token stream in front of them. |
+| **`is not set` splits into keyword, keyword, ours** | **Fix it.** One idea — decision 65's cache-miss probe — so one phrase in one colour. **This is the only real defect of the three.** |
+| **A comment's inner span is the same grey as its words** | **Leave it.** *"The comment lines are fine as they are."* |
+| **`[134 ?Days since…]` renders as number, marker, words** | **Leave it — it is correct.** *"I actually like the ?blah colour."* The slot number, the unconfirmed marker and the proposed name **are** three different things, and rendering them as one would say less. |
+
+**A `cache.` read and a `cache.` write are the same colour.** Offered and
+declined: *"leave the cache colours."* Colouring by position rather than by kind
+is a different idea and does not enter here.
 
 ### What to get right
 

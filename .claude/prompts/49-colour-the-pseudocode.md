@@ -11,8 +11,10 @@
 **Four things are settled** (maintainer, 2026-08-30): the engine is ours and
 **there is no `python` fence anywhere**, because these pages are read locally;
 **`save.`, `cache.` and the shipped tables are three colours**; **`is not set`
-is fixed into one phrase**; and **the comment lines stay as they are**. One
-defect is still open -- the index annotation rendering in three pieces -- and one
+is fixed into one phrase**; and **the comment lines and the index annotation both
+stay as they are** -- the annotation renders as number, marker and words because
+those are three different things, and that reads correctly. **Nothing else about
+the palette is open**: a cache read and a cache write are the same colour. One
 new surface is asked for: **table reads are clickable in the app**.
 
 **The colour engine is ours.** It
@@ -98,6 +100,9 @@ BRIEF: .claude/tasks/49-colour-the-pseudocode.md
    - Say what a hand-written tokeniser would cost, and **whether one piece of
      work answers both the changelog and the app**. If it does, that changes the
      arithmetic and the maintainer should see it.
+   - **The palette is closed.** Three data roots, `is not set` as one phrase,
+     comments and annotations as they are, no read/write distinction on the
+     cache. **The destination of a click is the open question**, not the colours.
    - **Say which you would choose and why**, then let it be overruled.
    - Never default past a decision that is theirs.
 
