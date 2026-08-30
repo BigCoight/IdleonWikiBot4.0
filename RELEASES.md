@@ -42,6 +42,62 @@ release that made the move says so in its own entry.
 
 ---
 
+## 4.47.0 — 2026-08-30
+
+- The rewritten logic is drawn in its kinds on every surface that shows it -- the
+  written pages, the changelog, the app's rule browser and the terminal -- from
+  **one classifier**, so none of them can disagree with another about what a token
+  is. Measured on 1.20c, **94.4% of identifier tokens get a kind**; the rest are
+  the game's own parameter letters and engine residue, and they render plain
+  rather than guessed at.
+- It colours the things a Python highlighter cannot: `then` on 394 lines, `is not
+  set` as one phrase on 80, an index annotation split into its slot number, its
+  `=` or `?` and the name, on 313. **The player's save, the developer's cache and
+  a shipped table are three colours**, so a rule says what it is made of before a
+  line of it is read.
+- **Nothing depends on the colour.** Every kind is redundant with the words
+  underneath it, two are drawn by weight and slant rather than hue, and the
+  changelog's marking is untouched: stripped of every `style`, a marked rule is
+  character for character what it printed before.
+- The changelog now shows a change **and** what the change is made of in one
+  block. The mark carries three ways -- everything unmarked steps back, the
+  changed run takes a faint wash, and the line takes a coloured gutter -- because
+  bold alone stops being findable once every other token has a colour.
+- **A table read in the app is a link.** 591 of 609 reads across 84 names go to a
+  section view listing the repositories built from that section. Ten sections have
+  two or three, covering 158 reads, so the destination is the section and never
+  one of its repositories; the eight names no repository is built from get no
+  link, and the page says so.
+- The rule pages leave the ` ``` ` fence for a `<pre>`, which is what lets a rule
+  be code and highlighted at once.
+- A read a rule spells over and over is named more often and in more places.
+  Hoists **23 -> 62**, units still repeated three times or more **200 -> 160**,
+  characters spent on repetition **30,714 -> 23,265**, across 43 of 1,069 rules.
+  `AFKcode.AnvilPA` spelled `floor(save.AnvilPAselect[index])` sixteen times and
+  now spells it twice.
+- The threshold is **characters saved, not how long the read is**: 17-character
+  `save.UserInfo[0]` spent 799 characters and was refused, while
+  `save.AnvilPAstats[2]` at 25 sites clears nine characters and still is.
+- A name is lifted to the top of the scope where the read is **one value**, which
+  inside a loop is the body and not above it -- both guards intact, the second now
+  asked about the body it lands in.
+- A hoisted local takes a name its own read states: `BaseBreedChance_entry` where
+  the atlas confirmed the slot, `?WishCounts_entry` where it is only proposed, and
+  the container's name where the read offers nothing.
+**five hoists the old pass made are now refused**, each clearing fewer characters
+than its own name is long.
+- Added Task 50, the largest on the board. It **inverts the naming default**:
+  every unknown row gets a proposal weighted by evidence, instead of nothing
+  being named until proven. **Decision 22 is untouched** — it governs what
+  *binds*, and only `confirmed` still does.
+- Measured: **1,693 bare numeric subscripts with no name at all**, against **124**
+  confirmed index names today. Plus 572 input-parameter sites across five
+  letters, 268 asset families, 48 ragged indices, and **179 of 236
+  `_customBlock_` functions the corpus does not cover**.
+- **`unreachable` is a verdict**, the maintainer's call: `save.TowerInfo[9..17]`
+  has one indexed write in the whole bundle and the reference names no `Tower`
+  index. Coverage is measured over rows with a *verdict*, not rows with a name.
+
 ## 4.46.5 — 2026-08-30
 
 - Task 49 gains a kind: **a name this project invented.** `RANDOlist_entry` and
