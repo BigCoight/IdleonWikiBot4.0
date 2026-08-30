@@ -37,16 +37,13 @@ from PIL import Image
 from idleonwikibot import paths
 from idleonwikibot.core.export.images import IMAGES_DIR, INDEX, Progress
 from idleonwikibot.core.extract.images import NotAnImage
-from idleonwikibot.core.extract.manifest import Asset
-from idleonwikibot.core.extract.pak import Pak
 from idleonwikibot.core.sprites import animate
 from idleonwikibot.core.sprites.audit import Audit, Verdict, audit, choose
 from idleonwikibot.core.sprites.grid import Grid, candidates
 from idleonwikibot.core.sprites.grouping import sprite_folder
-from idleonwikibot.core.store.archive import Archive, ArchivedVersion
-from idleonwikibot.core.store.blobs import ImageCache
+from idleonwikibot.core.store.archive import ArchivedVersion
 from idleonwikibot.core.store.entry import Artefact
-from idleonwikibot.core.store.images import picture_source
+from idleonwikibot.core.store.images import Pictures, picture_source
 from idleonwikibot.repos.overrides import sprite_grids, unfilled_grids
 
 #: ``sprite-2-158`` -- a sprite id and the sheet's place among that sprite's
@@ -294,24 +291,19 @@ def _claim(written: Iterable[Path], claimed: dict[Path, str], sheet: Sheet) -> N
 
 
 def export_version_sprites(
-    archive: Archive,
+    pictures: Pictures,
     version: ArchivedVersion,
     destination: Path,
-    cache: ImageCache,
-    pak: Pak | None = None,
-    manifest: list[Asset] | None = None,
     include_suspect: bool = False,
     progress: Progress | None = None,
 ) -> SpriteExport:
     """Cut every monster sheet in a capture into its animations.
 
     Args:
-        archive: Where the pictures and the archived export live.
+        pictures: Where art can be found on this machine. Its cache is warmed on
+            the way past, as the image export does.
         version: The capture to cut.
         destination: The version's ``exported/<v>/`` root.
-        cache: Warmed on the way past, as the image export does.
-        pak: An explicit pak, for a build not yet captured.
-        manifest: The packed layout that goes with ``pak``.
         include_suspect: Write the cuts that do not look like the ones known to
             be right, as well as the ones that do. Off by default: a monster
             sliced down the middle is a plausible-looking file in place of a
@@ -326,7 +318,7 @@ def export_version_sprites(
     """
     entry = version.entry
     assets = version.read(Artefact.ASSETS)
-    source = picture_source(archive, entry, assets, cache, pak, manifest)
+    source = picture_source(pictures, entry, assets)
     overrides = sprite_grids()
     root = destination / IMAGES_DIR
     result = SpriteExport(root=root)

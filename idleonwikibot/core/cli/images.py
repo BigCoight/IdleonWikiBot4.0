@@ -19,7 +19,11 @@ from idleonwikibot.core.extract.source import GameNotFound, load_bundle
 from idleonwikibot.core.store.archive import Archive, MissingArtefact
 from idleonwikibot.core.store.blobs import ImageCache
 from idleonwikibot.core.store.entry import Artefact
-from idleonwikibot.core.store.images import NoPictures, export_version_images
+from idleonwikibot.core.store.images import (
+    NoPictures,
+    Pictures,
+    export_version_images,
+)
 
 
 def add_parser(subcommands: argparse._SubParsersAction[argparse.ArgumentParser]) -> None:
@@ -70,14 +74,11 @@ def run(args: argparse.Namespace) -> int:
     try:
         bar = Bar("pictures", total=0)
         result = export_version_images(
-            archive,
+            Pictures(archive, ImageCache(), pak, manifest),
             version.entry,
             version.read(Artefact.ASSETS),
             version.asset_names(),
             args.exported_root / args.version,
-            ImageCache(),
-            pak=pak,
-            manifest=manifest,
             entry_categories=version.asset_categories(),
             progress=lambda done, total, what: _tick(bar, done, total, what),
         )

@@ -23,7 +23,7 @@ from idleonwikibot.core.extract.pak import PakError, load_pak
 from idleonwikibot.core.extract.source import GameNotFound, load_bundle
 from idleonwikibot.core.store.archive import Archive, MissingArtefact
 from idleonwikibot.core.store.blobs import ImageCache
-from idleonwikibot.core.store.images import NoPictures
+from idleonwikibot.core.store.images import NoPictures, Pictures
 from idleonwikibot.core.store.sprites import export_version_sprites, write_report
 
 
@@ -92,12 +92,9 @@ def run(args: argparse.Namespace) -> int:
     try:
         bar = Bar("sheets", total=0)
         result = export_version_sprites(
-            archive,
+            Pictures(archive, ImageCache(), pak, manifest),
             version,
             args.exported_root / args.version,
-            ImageCache(),
-            pak=pak,
-            manifest=manifest,
             include_suspect=args.include_suspect,
             progress=lambda done, total, what: _tick(bar, done, total, what),
         )

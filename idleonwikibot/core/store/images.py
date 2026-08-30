@@ -64,27 +64,43 @@ def image_hashes(assets: list[dict[str, Any]]) -> dict[str, str]:
     }
 
 
+@dataclass(frozen=True)
+class Pictures:
+    """Where art can be read from on this machine, as one thing.
+
+    The four travel together because :func:`picture_source` needs all four to
+    choose between them, and both exports ask it the same question before doing
+    anything else. Passed as four separate arguments they were five-sixths of
+    one signature and two-thirds of another, and a caller reading either had to
+    work out from the names which of them were about *where the bytes are* and
+    which were about what to write.
+
+    ``pak`` and ``manifest`` are the override, for a build not yet captured, and
+    are only meaningful together: the asset list records each image's hash but
+    not where in the pak it starts, so a pak on its own says nothing about where
+    anything is.
+    """
+
+    #: Holds the archived paks and the frozen blob store.
+    archive: Archive
+    #: Warmed as a side effect whenever a pak is unpacked.
+    cache: ImageCache
+    #: An explicit pak -- the installed game's, usually -- taking priority over
+    #: the archived one, so a fresh build can be exported before it is captured.
+    pak: Pak | None = None
+    #: The packed layout that goes with ``pak``. Required alongside it.
+    manifest: list[Asset] | None = None
+
+
 def picture_source(
-    archive: Archive,
-    entry: VersionEntry,
-    assets: list[dict[str, Any]],
-    cache: ImageCache,
-    pak: Pak | None = None,
-    manifest: list[Asset] | None = None,
+    pictures: Pictures, entry: VersionEntry, assets: list[dict[str, Any]]
 ) -> PictureSource:
     """Decide where this version's pictures are read from.
 
     Args:
-        archive: Holds the archived paks and the frozen blob store.
+        pictures: Where art can be found on this machine.
         entry: Which capture.
         assets: That capture's ``assets.json`` rows, for the content hashes.
-        cache: Warmed as a side effect when a pak is used.
-        pak: An explicit pak -- the installed game's, usually -- taking priority
-            over the archived one so that a fresh build can be exported before it
-            has been captured.
-        manifest: The packed layout that goes with ``pak``. Required alongside it:
-            ``assets.json`` records each image's hash but not where in the pak it
-            starts, so the pak on its own says nothing about where anything is.
 
     Raises:
         NoPictures: If neither a pak nor a stored blob can supply the bytes. Said
@@ -92,14 +108,18 @@ def picture_source(
             as a version that ships no art.
         ValueError: If a pak is given without its manifest.
     """
+    archive, cache = pictures.archive, pictures.cache
     hashes = image_hashes(assets)
-    if pak is not None:
-        if manifest is None:
+    if pictures.pak is not None:
+        if pictures.manifest is None:
             raise ValueError(
                 "A pak needs the manifest that goes with it: the asset list "
                 "records each image's hash but not its offset."
             )
-        return PictureSource(_warming(pak, manifest, hashes, cache), pak.origin)
+        return PictureSource(
+            _warming(pictures.pak, pictures.manifest, hashes, cache),
+            pictures.pak.origin,
+        )
 
     archived = _archived_pak(archive, entry)
     if archived is not None:
@@ -118,20 +138,23 @@ def picture_source(
 
 
 def export_version_images(
-    archive: Archive,
+    pictures: Pictures,
     entry: VersionEntry,
     assets: list[dict[str, Any]],
     names: dict[str, str],
     destination: Path,
-    cache: ImageCache,
-    pak: Pak | None = None,
-    manifest: list[Asset] | None = None,
     entry_categories: dict[str, Category] | None = None,
     progress: Progress | None = None,
 ) -> ImageExport:
     """Write one version's art out under readable names.
 
     Args:
+        pictures: Where art can be found on this machine.
+        entry: Which capture.
+        assets: That capture's ``assets.json`` rows.
+        names: ``asset path -> display name``, from ``AssetRepo``.
+        destination: The version's ``exported/<v>/`` root.
+        entry_categories: ``asset path -> Category``, deciding the folder.
         progress: Called with ``(done, total, "")`` per picture written. The
             total is the catalogue's own length, so the bar is backed by a real
             count -- see `core.cli.progress`.
@@ -139,7 +162,7 @@ def export_version_images(
     Raises:
         NoPictures: If nothing on this machine holds the bytes.
     """
-    source = picture_source(archive, entry, assets, cache, pak, manifest)
+    source = picture_source(pictures, entry, assets)
     return export_images(
         assets,
         names,
