@@ -11,6 +11,7 @@ from __future__ import annotations
 import re
 from pathlib import Path
 
+from idleonwikibot.core.logic.highlight import classify, to_document
 from idleonwikibot.core.logic.layout import wrap as lay_out
 from idleonwikibot.core.logic.report import Deciphered, Decipherer
 from idleonwikibot.core.logic.residue import residue, residue_of, write_residue
@@ -24,6 +25,27 @@ def anchor(text: str) -> str:
     """A GitHub-style heading anchor."""
     slug = re.sub(r"[^\w\s-]", "", text.lower()).strip().replace(" ", "-")
     return re.sub(r"-+", "-", slug)
+
+
+def painted(formula: str) -> list[str]:
+    """A laid-out formula as a coloured `<pre>` block.
+
+    **A `<pre>` and not a fence.** A fence renders nothing inside it, so a
+    fenced rule can be code or it can be coloured and it cannot be both -- and
+    the same choice on the changelog would cost the marking, which is the
+    content there. Using the one container on both surfaces is also what keeps
+    them agreeing about what a token is.
+
+    `<pre>` escapes `<`, `>` and `&` and leaves the rest of the build's own
+    text alone, so nothing here reopens the escaping the fence was avoiding:
+    outside a `<pre>`, `Have_ban_i` and `save.OptionsListAccount[484]` are both
+    markdown syntax. Inside one they are what the build wrote.
+    """
+    return [
+        "<pre>",
+        *(to_document(classify(line)) for line in formula.splitlines()),
+        "</pre>",
+    ]
 
 
 def rule_section(
@@ -51,7 +73,7 @@ def rule_section(
     # A width-only folder here instead would put one rule on a single line of
     # 3,552 characters, and would disagree with the changelog about the rest.
     formula = item.formula.removeprefix("return ").strip()
-    lines += ["```", *lay_out(formula, deep=True, width=wrap).splitlines(), "```", ""]
+    lines += [*painted(lay_out(formula, deep=True, width=wrap)), ""]
 
     if item.calls or item.state:
         if item.calls:
