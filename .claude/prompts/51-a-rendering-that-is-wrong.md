@@ -121,8 +121,13 @@ BRIEF: .claude/tasks/51-a-rendering-that-is-wrong.md
      not exist**, the reason is wrong, and "yet" promises a fix that is not
      coming. Worse, it loses news: `scene-3.mbs` and `scene-78.mbs` changed, and
      two maps changing rendered as two broken image slots. **A non-image is a
-     changed file, not a failed preview**, and where a picture genuinely cannot
-     be shown the message names the remedy rather than a task number.
+     changed file, not a failed preview**, and each kind has an answer the
+     project already holds: **a font renders as its `.png` companion** and says
+     whether the glyphs moved or only the spacing (measured: 2 of 5 redrawn, 3
+     respaced only); **a scene is named** -- `_scenes.json` says `scene-3` is
+     `GrasslandaTown` and `scene-78` is `xSpaceaaTown`; **a table points at the
+     report that would show what moved.** Where a picture genuinely cannot be
+     shown the message names the remedy, never a task number.
    - **Part F: a redrawn image opens large on click, in the app.** No lightbox
      library -- stdlib, jinja2 and the tokens and focus states Task 42 added.
      Both halves, keyboard closes it.

@@ -227,8 +227,48 @@ slots. Same for `resources.mbs`, `behaviors.mbs` and `scenes.mbs`: **a change in
 `resources.mbs` is how a monster's sheet mapping moves**, shown as a failed
 picture.
 
-**A non-image asset is not a failed preview. It is a changed file** — say which,
-what kind, and how its size moved. Only an IMAGE gets a side-by-side.
+### What to show instead, and the answer is different for each kind
+
+**The maintainer, 2026-08-30: *"Fonts can be rendered as images, but how should
+we render that a scene has changed?"*** Measured, and each kind already has an
+answer this project holds and is not using.
+
+**A font has a picture, and whether it moved is the news.** Every changed `.fnt`
+has a `.png` beside it, and on 1.20b → 1.20c the two do not always move together:
+
+| | metrics `.fnt` | glyphs `.png` | what happened |
+| --- | --- | --- | --- |
+| `font-101`, `font-107` | changed | **changed** | the letters were redrawn |
+| `font-106`, `font-109`, `font-259` | changed | **unchanged** | **only the spacing moved** |
+
+So a font renders **as its companion picture**, and says which of the two
+changed. *"The font was redrawn"* and *"the font was respaced"* are different
+patch facts, and both currently render as a broken image slot.
+
+**A scene has a name, and we already parsed it.** `_scenes.json` holds 161
+`id → name` entries, verified three ways (decision 74). So:
+
+| Shown today | Known |
+| --- | --- |
+| `scene-3.mbs` | **`GrasslandaTown`** |
+| `scene-78.mbs` | **`xSpaceaaTown`** |
+
+**That is the whole answer to the maintainer's question.** A scene cannot be
+rendered — 26 to 1,591 bytes of binary, and no parser — but *"`xSpaceaaTown`
+changed"* is news a reader can act on, and `scene-78.mbs` is not. **The changelog
+is printing a raw filename while the project holds the name**, which is decision
+167's `TalentRepo` printing `**225**` over a row that said `Castle Convene`
+underneath.
+
+**A table says which report would show what moved.** `resources.mbs`,
+`scenes.mbs` and `behaviors.mbs` are the tables the sprite and scene names come
+out of. A change in `resources.mbs` is how a monster's sheet mapping moves —
+point at the sprite report rather than showing a failed picture.
+
+**So the rule: a non-image is a changed file, and the report says everything
+already known about it** — its name where we have one, its kind, and what
+changed that can be established without parsing it. **Only an IMAGE gets a
+side-by-side.**
 
 **Where a picture genuinely cannot be shown**, give the true reason and the
 remedy: no decodable copy on this machine, and `images --version <label>` unpacks
