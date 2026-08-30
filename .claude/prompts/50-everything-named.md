@@ -1,0 +1,173 @@
+# Dispatch prompt - Task 50
+
+| | |
+| --- | --- |
+| **Task** | 50 - Everything named, and a way to judge it |
+| **Brief** | [`.claude/tasks/50-everything-named.md`](../tasks/50-everything-named.md) |
+| **Model** | **Opus** |
+| **Effort** | **L** (S under an hour, M a session, L more than one session) -- and the largest L on this board by a distance |
+| **Status** | **Ready.** Ordered after 48 and 49 if either is running. |
+
+**This task inverts the project's default and the worker must understand that
+before it starts.** Until now nothing is named unless the evidence proves it;
+from here everything carries a proposed name and the evidence is what you sort
+by. **That is not a repeal of decision 22** -- 22 is about what *binds*, and
+nothing about binding moves. A worker that reads this as "22 is over" will
+publish guesses.
+
+**Why this model.** Three different hard things in one task. The naming is
+inference at a scale this project has never attempted -- 1,693 bare subscripts
+against 124 confirmed names today, so the corpus is about to gain twenty
+proposals for every confirmed fact it holds. The confidence model is where that
+either becomes useful or becomes noise with a decimal point. And the review
+surface removes friction that has been doing real safety work.
+
+**Why this effort.** Several sessions. The store must be settled before a name is
+proposed, the naming rounds are open-ended, and the surface cannot be judged
+until there are real proposals in it.
+
+**The four risks worth naming at dispatch.**
+
+1. **A fabricated name where no route reaches.** The maintainer settled this:
+   **`unreachable` is a verdict**, recorded with the routes tried.
+   `save.TowerInfo[9..17]` is the worked example -- one indexed write in the
+   whole bundle, and the reference names no `Tower` index.
+2. **A confidence score nobody can define.** It must be a written function of
+   which routes agree, and **agreement only counts between routes proven
+   independent** -- Task 24 checked that for `idleon-efficiency` and any new
+   route needs the same check.
+3. **Bulk accept.** The numbers will invite it and it must not exist. Slowness
+   has been stopping bad names; **evidence in front of the eye replaces it, not a
+   threshold.**
+4. **A proposal leaking into default output.** The check is that
+   `logic --markdown` without `--with-proposals` comes out byte-identical.
+
+Everything above is dispatch metadata and is not part of the prompt. Paste the
+block below verbatim.
+
+---
+
+```
+You are a worker agent on IdleonWikiBot 4.0 at
+C:\Users\AJZul\Desktop\IdleonWork\IdleonWikiBot4.0
+
+TASK: 50 - Everything named, and a way to judge it
+BRIEF: .claude/tasks/50-everything-named.md
+
+1. READ, then the source files your brief names.
+   - .claude/standards/coding_style.md
+   - .claude/context/decisions/foundations.md -- **decisions 22 and 24 first.**
+     This task runs under them, not around them. 22 is about what binds; nothing
+     about binding changes here.
+   - .claude/context/decisions/identification.md -- every naming route, what
+     `idleon-efficiency` is and is not (76c), why the transcription stopped, and
+     the proposed/confirmed scheme this generalises.
+   - .claude/context/decisions/app.md -- 151 to 153: what the app may do, and how
+     a destructive act is confirmed.
+   - .claude/context/state/logic.md -- the span, input and corpus measurements.
+   - idleonwikibot/reports/ -- unread-sections, save-slots, unknown-indexes,
+     asset-families, logic-inputs. The live backlogs.
+   - idleonwikibot/overrides/save_indexes.toml and section_indexes.toml -- the
+     two files that become folders. Read their headers; they say what they are.
+   - That list is complete. `decisions_log.md` and `current_state.md` are indexes.
+   - Measure before you believe anything. Plausible assumptions about this
+     game's data have been wrong repeatedly, and confidently.
+   - Read narrowly: `grep -n` to locate, `sed -n` for the span.
+
+2. MEASURE FIRST, every subject, and keep the baseline.
+   - Re-count each backlog; the brief's figures are 1.20c and move.
+   - **Export the default logic markdown and keep it.** It is the only proof at
+     the end that no proposal leaked into output.
+   - **Count what is confirmed today**, per subject. That is the denominator the
+     proposals will dwarf, and the report must state both.
+
+3. ASK BEFORE WRITING CODE. There are three real questions here.
+   - **The confidence function.** Bring it as a written rule with **a worked
+     example from the real corpus for each band**, not a description. A score
+     nobody can define is decision 22 with a decimal point.
+   - **What the review view orders by.** Impact times uncertainty is the obvious
+     axis; show the first screen under each candidate ordering, with real rows.
+   - **The folder layout for the split overrides.** Show a real file, before and
+     after.
+   - **Show every option; do not describe it.** Take the input from the actual
+     corpus, never an invented one.
+   - **Say which you would choose and why**, then let it be overruled.
+   - Never default past a decision that is theirs.
+
+4. RECORD THE ANSWERS.
+   - Decisions -> `.claude/context/decisions/identification.md`, with the
+     reasoning. This changes the naming posture, so say plainly what moved and
+     what did not.
+   - Another worker live? Report decisions, do not number them.
+
+5. WAIT YOUR TURN, THEN BRANCH.
+   - **One working tree.** Clear only when both print nothing:
+         git status --porcelain
+         git branch --list 'task-*' --no-merged main
+   - Busy means **queued, not blocked**. Say what you wait for, then re-check:
+         while [ -n "$(git status --porcelain)$(git branch --list 'task-*' --no-merged main)" ]; do sleep 60; done
+   - Branch (safe to re-run). Never `git switch main` holding uncommitted work:
+         git switch -c task-50-<short-slug> 2>/dev/null || git switch task-50-<short-slug>
+
+6. EXECUTE, in the brief's order: the store, then the naming, then the surface.
+   The store comes first because everything writes into it.
+
+   THE RULE OVER ALL OF IT: a proposal is not a name. Only `confirmed` binds,
+   confirming stays the maintainer's act, and the default output must not change.
+
+   - **`unreachable` is a verdict and it is the answer where no route reaches.**
+     Record which routes were tried. **Do not invent a name to reach 100%** --
+     coverage is measured over rows with a verdict, not rows with a name, and a
+     run reporting 100% named while fabricating has failed.
+   - **Confidence is derived, never assigned**, and **agreement only counts
+     between independent routes.** Check independence before letting a new route
+     raise a score, the way Task 24 checked it for `idleon-efficiency`.
+   - **A size or shape match is not a proposal** (decision 24). 127 asset
+     families match some table's row count exactly and nearly all of it meant
+     nothing.
+   - **`idleon-efficiency` is a second opinion, never a source.** A name from it
+     alone stays a proposal; disagreement with our own inference is a finding to
+     report, not a tie broken in their favour.
+   - **A rejected proposal is never proposed again.** Without that state the
+     review queue only grows.
+   - **Build no bulk-accept control**, and reject must be as easy as accept.
+   - **An edit from the app writes the file a human would edit**, in the same
+     format, so the text route keeps working.
+   - **A hand edit survives regeneration.** The folder split is what makes that
+     possible; prove it by regenerating twice.
+   - **Do not promote anything to `confirmed`.**
+   - **Commit as you go**, by part and by subject.
+   - **Files in the tree that are not yours: leave them exactly alone.**
+
+7. VERIFY. All three pass, and you paste the output:
+         .venv/Scripts/python.exe -m pytest -q
+         .venv/Scripts/python.exe -m ruff check .
+         .venv/Scripts/python.exe -m mypy
+   - **`logic --markdown` without `--with-proposals` is byte-identical** against
+     the tree kept in step 2. Paste it. This is the check that the inversion did
+     not leak.
+   - **The verdict split per subject**: confirmed, proposed, rejected,
+     unreachable -- and the unreachable ones with their `tried` lists.
+   - The confidence function, written down, with a worked example per band.
+   - Regenerate twice; show a hand edit surviving.
+   - The review view's first screen, and what it ordered by.
+   - **Show that there is no way to accept in bulk**, and what one accept looks
+     like end to end.
+   - The archived `_rules.json` untouched.
+
+8. UPDATE `.claude/MASTER_STATE.md` -- your row, the counters, any new questions.
+   - Measurements go to `.claude/context/state/` -- the file whose subject they
+     are, replacing the number they supersede.
+
+9. FINISH: write `.claude/changes/50-<slug>.md`, then commit, merge and release.
+   - `bump: minor` -- the store and the review surface are new capabilities.
+     **`format: false`** if nothing confirmed changed, which it should not have;
+     measure rather than judge.
+   - **Never edit `RELEASES.md`.** You declare a level; the merge assigns a number.
+         git switch main && git merge --no-ff task-50-<short-slug>
+         python -m idleonwikibot release
+   - **Never push.** The architect pushes. **Never merge a red branch.**
+
+Report what no route reaches, and why, in the same detail as what you named. The
+ceiling is the deliverable as much as the coverage is.
+```
