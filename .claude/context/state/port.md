@@ -53,21 +53,33 @@ one is poorer in the fork — `NpcHead`, missing the three values decision 4 kee
 
 **82% ported is 82% of what 3.0 could see.**
 
+Measured on 1.20c, 2026-08-30.
+
 | | Count |
 | --- | ---: |
 | Tables the extractor writes | **310** |
-| Tables a repository reads (after the two catch-up batches) | **161** |
-| Tables nothing reads | 149 |
-| Of the original 177 unread, never within 3.0's reach either | **168** |
+| Tables a repository reads (after the three catch-up batches) | **174** |
+| Tables nothing reads | 136 |
+| Of those, never within 3.0's reach either | **131** |
 
 3.0's `CodeReader` names **131** tables. **So 4.0 already reads more of the game
 than 3.0 ever could, and finishing the port finishes 3.0's coverage rather than
 the game's.** `reports/unread-sections.md` ranks the rest with a width hint;
-regenerate with `tools/unread_sections`.
+regenerate with `core/tools/reports/unread_sections`.
 
-**Twenty-two tables nothing had read were ported in two batches** (133 → 150 →
-161), including the class tree, the vials, the worship system, three markets, the
-skill list, the quest ordering and the Steam achievement mapping.
+**Thirty-five tables nothing had read were ported in three batches** (133 → 150 →
+161 → 174). The first two took the class tree, the vials, the worship system,
+three markets, the skill list, the quest ordering and the Steam achievement
+mapping. The third took ninja equipment, the Fountain and Cosmo upgrades, the
+Emperor's bonuses, the Rift's tasks, rewards and monster ladder, the Death Note,
+the talent enhancements, the arcade reward tables, the stamp bonus vocabulary,
+the carry-capacity bags, the obol enums and seven items' extra descriptions --
+**13 sections, 15 repositories, 576 rows.**
+
+**The unread count is not a backlog.** Of the 136, **19 are translations of
+tables already published** -- 6 `NPCdialogue*` and 13 `*LANG` -- and the rest is
+dominated by OpenFL runtime scaffolding (`get_platformName`, `isAccessible`,
+`onMainThread`) and UI geometry with no names in it at all.
 
 **`ExpType` is now checked rather than trusted.** Copied out of 3.0 by hand and
 never compared with anything. `SkillNames` is where those names come from, and
@@ -179,6 +191,20 @@ developer can be checked against what somebody else concluded.
 | `IslandInfo` col 6 | `cloudsUnlocked`, typed numeric | `x1`, a string — two of 17 rows read `4.6.3` and `9.11` |
 | `PetStats`, five unnamed | `petId`, `x1`–`x4`, `unlockOrder` | the same neutral names |
 | `DropTable`'s own key | `subTable` | `name` — the relationship, not the thing |
+
+**A second reader's names, recorded on the same footing** (2026-08-30, Task 47).
+`idleon-efficiency` ships generated repositories for four of the tables ported in
+the third batch. It is decision 76c's second opinion, and about a *shipped
+table's columns* it has no more of the game's word behind it than the fork does,
+so what 4.0 publishes is the neutral name and the question goes to the developer.
+
+| Section, column | That project's name | What 4.0 publishes |
+| --- | --- | --- |
+| `NjEQ` col 1 | `itemId` | `x1` — it is 0..14 on hats and 0/1 on the hand slots |
+| `NjEQ` cols 3, 4, 5 | `desc`, `filler`, and per-kind fields | `x2`–`x4` |
+| `HoleFountUPG` col 2 | `uiPosition` | `x1`, two comma-separated numbers |
+| `CosmoUpgrades` col 1 | `zero` | not carried — the literal `0` on all 33 rows |
+| `EmperorBon`'s third list | `levelMappings` | `awardedAt`, and the two agree row for row |
 
 **Two class names went with them and are not lost**: `FishingTKItem` and
 `ACItem` are in `overrides/port_map.toml`'s rename table with the rest.
