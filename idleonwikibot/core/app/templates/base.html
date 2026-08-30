@@ -449,6 +449,29 @@
     border-radius: var(--radius-sm);
   }
   .side-by-side figcaption { font-size: var(--step--1); color: var(--dim); }
+
+  /* A rule with its changed parts marked in place. The three states carry
+     themselves on the emphasis alone -- the written page has to survive
+     GitHub stripping `style` -- so the colour here is the same extra it is
+     there, drawn from the tokens the app already has rather than from the
+     hexes the markdown renderer spells out. */
+  .marked-rule { margin: 0; overflow-x: auto; }
+  .marked-rule .added {
+    font-weight: 600;
+    color: var(--safe);
+    background: var(--safe-bg);
+    border-radius: var(--radius-sm);
+  }
+  .marked-rule .changed {
+    font-style: italic;
+    color: var(--danger);
+    background: var(--danger-bg);
+    border-radius: var(--radius-sm);
+  }
+  /* No colour. Strikethrough says "removed" on its own in every renderer,
+     and that is what frees the other two. */
+  .marked-rule .removed { text-decoration: line-through; opacity: 0.8; }
+  .marked-rule .elided { color: var(--dim); font-style: italic; }
 </style>
 {% block head %}{% endblock %}
 </head>

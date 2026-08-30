@@ -42,22 +42,31 @@
 {% endif %}
 {% endfor %}
 
-{% for rule in context.page.rules if rule.edits or rule.whole %}
+{% for rule in context.page.rules if rule.edits or rule.rule %}
 <h3 class="mono">{{ rule.name }}</h3>
 {% if rule.edits %}
 <ul>
   {% for edit in rule.edits %}
   <li>
     <strong>{{ edit.kind|title }}</strong>
-    {% if edit.reading %}{{ edit.reading }}<br><code>{{ edit.maths }}</code>
-    {% else %}<code>{{ edit.maths }}</code>{% endif %}
+    {% if edit.reading %}{{ edit.said }}
+      {%- if edit.beneath %}
+      {# A branch, so the reads go one to a line. There is no single-line
+         maths to print, and this template used to print neither -- so the
+         app said "a branch for t >= 70" and dropped the three reads the
+         other two renderers showed underneath it. #}
+      <ul>{% for line in edit.beneath %}<li class="mono">{{ line }}</li>{% endfor %}</ul>
+      {%- else %}<br><code>{{ edit.maths }}</code>{% endif %}
+    {% else %}<code>{{ edit.said }}</code>{% endif %}
   </li>
   {% endfor %}
 </ul>
 {% endif %}
-{% if rule.whole %}
-<p class="dim">{{ rule.why }}.</p>
-<pre class="mono">{% for row in rule.whole %}{{ row.mark }} {{ row.text }}
+{% if rule.why %}<p class="dim">{{ rule.why }}.</p>{% endif %}
+{% if rule.rule %}
+{# Open, not folded. The written page folds because it is read in a viewer
+   with no room to spare; here the rule is the thing you came to look at. #}
+<pre class="mono marked-rule">{% for row in rule.rule %}{% if row.elided %}<span class="elided">… {{ row.elided }} unchanged lines</span>{% else %}{% for span in row.spans %}{% if span.changed %}<span class="{{ span.state }}">{{ span.text }}</span>{% else %}{{ span.text }}{% endif %}{% endfor %}{% endif %}
 {% endfor %}</pre>
 {% endif %}
 {% endfor %}

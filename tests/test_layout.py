@@ -10,7 +10,7 @@ from __future__ import annotations
 import json
 
 from idleonwikibot.core.diff import reading
-from idleonwikibot.core.diff.whole import mark
+from idleonwikibot.core.diff.whole import SAME, marked
 from idleonwikibot.core.logic.layout import reads_the_game, wrap
 from idleonwikibot.core.logic.tokens import _tokens
 from idleonwikibot.paths import EXPORTED_ROOT
@@ -112,12 +112,12 @@ def test_the_stored_rules_are_not_reformatted() -> None:
     before = path.read_bytes()
     rules = json.loads(before.decode("utf-8"))
     for rule in rules.values():
-        mark(rule["formula"], rule["formula"])
+        marked(rule["formula"], rule["formula"])
         wrap(rule["formula"])
     assert path.read_bytes() == before
 
 
-def test_the_inserted_factor_is_the_only_line_marked() -> None:
+def test_the_inserted_factor_is_the_only_text_marked() -> None:
     # The acceptance case, in miniature. `KillPerKill` gained one factor in
     # each branch of a ternary that repeats the whole product, and the
     # character diff answered with two fragments that are not expressions.
@@ -129,13 +129,16 @@ def test_the_inserted_factor_is_the_only_line_marked() -> None:
     inserted = '* (1 + RoyalG("StatueBon", 2, 0) / 100)'
     before = "return max(1, Mainframe(4)) " + " ".join(factors)
     after = f"return max(1, Mainframe(4)) {factors[0]} {inserted} " + " ".join(factors[1:])
-    rows = mark(before, after)
-    changed = [row for row in rows if row.mark != " "]
-    assert [row.mark for row in changed] == ["+"]
+    changed = [
+        span for row in marked(before, after) for span in row.spans if span.changed
+    ]
+    # One span, not one line. The marks are on the text now, so the answer is
+    # the factor itself rather than the line it happens to sit on.
+    assert [span.state for span in changed] == ["added"]
     assert changed[0].text.strip() == inserted
 
 
-def test_a_compiler_rename_marks_no_line_at_all() -> None:
+def test_a_compiler_rename_marks_nothing_at_all() -> None:
     # `o` became `_` between 1.19 and 1.20 and the game did nothing. Decision
     # 150 masked these for the term matcher; this path was built afterwards and
     # marked four lines of `DamageDealed.Max` for it -- 11 of the 34 changed
@@ -146,7 +149,8 @@ def test_a_compiler_rename_marks_no_line_at_all() -> None:
         "        cache.DNSM.DDoTmap = save.ItemDefinitionsGET[str(save.EquipmentOrder[2][o])]"
     )
     after = before.replace("[o]", "[_]").replace("for o in", "for _ in")
-    assert [row.mark for row in mark(before, after)] == [" ", " ", " "]
+    rows = marked(before, after)
+    assert not [span for row in rows for span in row.spans if span.changed]
 
 
 def test_a_real_change_on_a_renamed_line_is_still_shown() -> None:
@@ -155,7 +159,14 @@ def test_a_real_change_on_a_renamed_line_is_still_shown() -> None:
     # the line to compare equal.
     before = "cache.DNSM.X = 10 * n.__cast(save.PixelHelperActor[26], pb)._GenINFO[107]"
     after = "cache.DNSM.X = 20 * n.__cast(save.PixelHelperActor[26], qb)._GenINFO[107]"
-    assert [row.mark for row in mark(before, after)] == ["-", "+"]
+    # One row, and the two real differences marked inside it. The old gutter
+    # answered "the whole line went and another came"; the reader wanted the
+    # `10` and had to find it themselves.
+    (row,) = marked(before, after)
+    assert [(span.state, span.text) for span in row.spans if span.changed] == [
+        ("changed", "20"),
+        ("changed", "qb"),
+    ]
 
 
 def test_a_line_shown_as_unchanged_is_the_new_builds_own_text() -> None:
@@ -164,9 +175,9 @@ def test_a_line_shown_as_unchanged_is_the_new_builds_own_text() -> None:
     # reader can look up against the bundle on their disk.
     before = "return max(1, o) * (1 + StampBonus('a') / 100)"
     after = "return max(1, _) * (1 + StampBonus('a') / 100)"
-    rows = mark(before, after)
-    assert [row.mark for row in rows] == [" "]
-    assert "max(1, _)" in rows[0].text
+    (row,) = marked(before, after)
+    assert [span.state for span in row.spans] == [SAME]
+    assert "max(1, _)" in row.text
 
 
 def _bare(text: str) -> list[str]:

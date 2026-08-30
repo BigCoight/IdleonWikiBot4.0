@@ -55,9 +55,14 @@ from difflib import SequenceMatcher
 from typing import Any
 
 from idleonwikibot.core.diff.data import MISSING, ExportDiff, RepoDiff
-from idleonwikibot.core.diff.logic import NOT_ISOLATED, LogicDiff, RuleChange
+from idleonwikibot.core.diff.logic import (
+    NOT_ISOLATED,
+    LogicDiff,
+    RuleChange,
+    said,
+)
 from idleonwikibot.core.diff.presentation import RowStyle, style_for, words
-from idleonwikibot.core.diff.whole import MarkedLine
+from idleonwikibot.core.diff.whole import MarkedRow, flatten
 
 #: How much of one value is shown before it is cut. A description field runs to
 #: a paragraph, and a changelog that wraps is a changelog nobody finishes.
@@ -148,6 +153,25 @@ class EditLine:
     #: carrying three reads, and printing it whole is the wall the one-term bar
     #: exists to remove.
     beneath: tuple[str, ...] = ()
+    #: How many places in the rule this fragment sits in, **counted off the
+    #: marked rule underneath**. 0 where the marking decomposed the change
+    #: differently and no run is this fragment, and then no count is printed at
+    #: all: a number a reader cannot check against the marks below it is the
+    #: thing this replaced.
+    places: int = 0
+
+    @property
+    def said(self) -> str:
+        """The reading with its place count, or the maths where there is none.
+
+        Assembled here and not in a renderer, through the same
+        :func:`logic.said` the terminal rendering of ``logic-diff`` uses. A
+        count is content -- it says something about the game -- and three
+        renderers each appending their own wording is how they come to
+        disagree.
+        """
+        head = self.reading if self.reading is not None else self.maths
+        return said(head, self.places)
 
 
 @dataclass(frozen=True, slots=True)
@@ -159,13 +183,15 @@ class RuleLine:
     #: The rule's own name, without the function it lives in.
     name: str
     edits: tuple[EditLine, ...] = ()
-    #: The whole rule, marked, for a change the term matcher could not isolate.
-    #: Empty for every rule whose edits are whole terms, and when it is filled
-    #: ``edits`` is empty -- the two are alternatives, not a rule shown twice.
-    whole: tuple[MarkedLine, ...] = ()
-    #: Why the rule is shown whole. Carried on the structure rather than left to
-    #: each renderer, because it is content: it is the sentence that stops the
-    #: block reading as though the rule itself had been rewritten.
+    #: The whole rule with every changed part marked where it sits. Filled for
+    #: **every** changed rule, because it is the address: a bullet cannot say
+    #: where without inventing a place, and this means none has to. Empty only
+    #: for a rule a patch brought or took away whole, which has no pair to mark.
+    rule: tuple[MarkedRow, ...] = ()
+    #: Why there are no edit bullets above the rule, when there are none.
+    #: Carried on the structure rather than left to each renderer, because it is
+    #: content: it is the sentence that stops the block reading as though the
+    #: rule itself had been rewritten.
     why: str = ""
 
 
@@ -618,29 +644,40 @@ def data_pages(diff: ExportDiff, limit: int = PAGE_LIMIT) -> list[Page]:
 
 
 def _rule_line(change: RuleChange) -> RuleLine:
-    """One changed rule: its term lines, or the whole rule when they broke.
+    """One changed rule: the marked rule, and the term lines where there are any.
 
-    A rule the term matcher cut through gets no term lines at all. Printing the
-    good ones beside the whole rule would report the same change twice, and
-    printing the broken one is what this exists to stop.
+    **The rule is printed either way**, which is the one thing that changed
+    here. Before, a rule the term matcher cut through was shown whole *instead*
+    of its bullets and every other rule was shown as bullets alone -- so the
+    reader who most needed to see where a change sat, on a rule with a clean
+    bullet saying it happened nine times, was the one who never got the rule.
+    Two paths for one thing, and the second fired zero times on 1.20b to 1.20c.
+
+    A rule the term matcher cut through still gets no bullets. Printing the good
+    ones beside a broken one would report the same change twice, and printing
+    the broken one is what the bracket-balance gate exists to stop.
     """
+    rows = change.marked()
     readable = change.readable()
     if readable is None:
-        return RuleLine(
-            kind="changed",
-            name=change.rule,
-            whole=change.marked(),
-            why=NOT_ISOLATED,
-        )
+        return RuleLine(kind="changed", name=change.rule, rule=rows, why=NOT_ISOLATED)
+    places = change.occurrences()
     return RuleLine(
         kind="changed",
         name=change.rule,
+        rule=rows,
         edits=tuple(
             EditLine(
                 kind=edit.kind,
                 reading=edit.read(),
                 maths=edit.maths,
                 beneath=edit.beneath,
+                # 0 where the marking has no run that is this fragment. Left at
+                # 0 rather than filled from `TermEdit.repeats`: the two are
+                # different decompositions of one change, and a count taken from
+                # the one a reader cannot see under a rule they can is exactly
+                # the number this task removed.
+                places=places.get(flatten(edit.after or edit.before), 0),
             )
             for edit in readable
         ),
