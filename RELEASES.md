@@ -42,6 +42,18 @@ release that made the move says so in its own entry.
 
 ---
 
+## 4.48.3 — 2026-08-30
+
+- Task 50 gains the rule browser's dropdown. **The unit is the logic function,
+  not the rule**: 57 functions against the 1,069 rules, and against the **165**
+  repositories the data browser's dropdown already carries — so the shape is
+  proven at more than twice the size.
+- **The dropdown and the search compose.** Narrow to a function, filter within
+  it, with `residue only` working alongside both, and an **all functions** entry
+  that keeps today's whole-corpus search reachable.
+- `docs/commands.md` regenerated: it recorded 141 arguments and the parser now
+  carries 143.
+
 ## 4.48.2 — 2026-08-30
 
 - **Task 48 runs last and alone**, and not only for ordering. Its check is that
