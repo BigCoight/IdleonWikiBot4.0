@@ -125,6 +125,102 @@ already checked this for `idleon-efficiency` — 3.0 never named a save index, s
 nothing we hold shares an origin with their atlas. **Any new route must be
 checked the same way before its agreement is allowed to raise a score.**
 
+
+## Organise the overrides folder
+
+**The maintainer, 2026-08-30: *"I want them to be in their own folders. Organise
+might be the word I was looking for."*** 30 flat TOML files, and the flatness
+hides that they are five different kinds of claim.
+
+**A proposed layout, with every one of the 30 placed and nothing left over:**
+
+| Folder | Files | Entries | What a file in it claims |
+| --- | ---: | ---: | --- |
+| **`names/`** | 8 | 3,128 | *this unnamed thing is called X* — inference, governed by decision 22 |
+| **`tables/`** | 15 | 1,780 | *the game ships no data for this, so a person wrote it* |
+| **`sprites/`** | 3 | 702 | which sheet is which monster, and how it is cut |
+| **`layout/`** | 3 | 74 | *you would rather look for these in one place* |
+| **`archive/`** | 1 | 262 | what a build is called |
+
+```
+names/    save_indexes/ section_indexes/ (folders, per Part 1)
+          asset_families · logic_inputs · logic_ids · logic_names
+          save_containers · port_map
+tables/   npc_heads · randolist · custom_sources · drop_inserts · enemy_tables
+          item_tables · dungeon_traits · hole_tables · gem_shop · sailing_islands
+          spelunking_chapters · colosseums · cauldrons · post_offices · worlds
+sprites/  sprite_grids · sprite_sheets · sprite_groups
+layout/   scale_families · placeholders · asset_groups
+archive/  versions
+```
+
+**The `names/` against `layout/` split is the one that carries information**, and
+it is already recorded rather than invented here. Decision 124 says
+`asset_groups.toml` is *"the one override here that needs no evidence"* —
+
+> *"a family binding claims the game's data says something and can be wrong about
+> the game; a group claims only that you would rather look for these pictures in
+> one place, and can only be wrong about what is useful."*
+
+**Putting those in different folders makes that visible in the tree** instead of
+only in a decision file nobody opens. A worker adding to `names/` knows it needs
+evidence; a worker adding to `layout/` knows it does not.
+
+**`port_map.toml` is the one placement worth arguing about.** It is in `names/`
+here because a rename is a claim about correspondence that must be evidenced — a
+claimed rename must name a 4.0 repository that exists and reads a section the
+fork's did, or the report raises. **If you think it belongs elsewhere, say so.**
+
+**Every import path and every reader changes.** That is the same shape as
+decision 102's move and the same risk: the code fails loudly, and **nothing tests
+a document.** Grep the briefs, prompts, decisions and reports for the old paths.
+
+## The one real defect in there
+
+**Otherwise the folder is healthier than "cleanup" suggests**, so nothing else
+here is a sweep. All 30 files open with a header, the field vocabulary is
+consistent (`evidence` 481, `verdict` 249, `source` 227, `note` 201), and no key
+names a section or repository that no longer exists.
+
+**A header that lies.** `versions.toml` says
+
+> *"**Unlike every other file in this directory, this one is written as well as
+> read** … Everything else here is hand-written only."*
+
+**Two files are written by code, not one.** `section_indexes.toml` is written by
+`core/tools/reports/index_atlas.py:write_overrides` — and that function's own
+docstring records why it matters:
+
+> *"Before this, a run replaced the file outright. **Five hand-worked entries
+> were lost that way** the first time it was run after they were added,
+> silently, which makes 'edit freely' a trap rather than an invitation."*
+
+So a worker reading `versions.toml`'s header believes `section_indexes.toml` is
+safe to regenerate wholesale. **It is not, and the incident has already
+happened.**
+
+**The rule to leave behind: every override file's header states whether code
+writes it, and what a regeneration does to a hand edit.** That is a property of
+the file, and it is exactly what a person needs before typing in one.
+
+**Two smaller things:**
+
+- **`reason` against `note`.** 6 sites in `port_map.toml` against 201 uses of
+  `note` elsewhere. It may be legitimate — a rename's justification is not a note
+  about a name — so **decide and record which, rather than unifying on sight.**
+- **Ten files hold under twenty entries.** Consolidating them is *not* wanted:
+  each is a distinct subject and decision 73's rule holds here too — a thing
+  filed by convenience is a thing nobody finds. **Say you considered it and
+  left it.**
+
+**This part is bounded and does not grow.** If the folder split in Part 1 turns up
+more, report it rather than absorbing it.
+
+**Above all: `write_overrides`' merge behaviour survives the split.** A
+regeneration keeps every entry already present, including ones this run cannot
+name and ones it can. **Prove it by regenerating twice with a hand edit in
+place** — the verification already asks for this and it is the same guarantee.
+
 ---
 
 # Part 2 — the naming rounds
@@ -263,7 +359,10 @@ given.
   their `tried` lists.
 - The confidence function is written down and **a worked example is given for
   each band**, from the real corpus.
-- Regenerate twice and show a hand edit surviving.
+- Regenerate twice and show a hand edit surviving — in the split
+  `section_indexes` **and** in `save_indexes`.
+- Every override file's header says whether code writes it. `versions.toml` no
+  longer claims to be the only one.
 - The review view orders rather than lists; say what it orders by and show the
   first screen.
 - **There is no way to accept in bulk.** Say so, and show what the accept path

@@ -91,8 +91,12 @@ BRIEF: .claude/tasks/50-everything-named.md
      nobody can define is decision 22 with a decimal point.
    - **What the review view orders by.** Impact times uncertainty is the obvious
      axis; show the first screen under each candidate ordering, with real rows.
-   - **The folder layout for the split overrides.** Show a real file, before and
-     after.
+   - **The folder layout for the whole of `overrides/`.** The brief proposes five
+     -- `names/`, `tables/`, `sprites/`, `layout/`, `archive/` -- with all 30
+     files placed. Show the real tree, and say where you disagree. `port_map.toml`
+     is the placement worth arguing about.
+   - **The split of `save_indexes` and `section_indexes` into per-table files.**
+     Show a real file, before and after.
    - **Show every option; do not describe it.** Take the input from the actual
      corpus, never an invented one.
    - **Say which you would choose and why**, then let it be overruled.
@@ -143,7 +147,17 @@ BRIEF: .claude/tasks/50-everything-named.md
    - **An edit from the app writes the file a human would edit**, in the same
      format, so the text route keeps working.
    - **A hand edit survives regeneration.** The folder split is what makes that
-     possible; prove it by regenerating twice.
+     possible; prove it by regenerating twice. **`index_atlas.write_overrides`
+     already merges rather than replaces, and its docstring records why: five
+     hand-worked entries were lost the first time a run replaced the file
+     outright. Do not lose that behaviour in the move.**
+   - **Moving `overrides/` changes every import path and every reader.** Same
+     shape as decision 102's move, same risk: the code fails loudly and **nothing
+     tests a document.** Grep the briefs, prompts, decisions and reports.
+   - **Every override file's header states whether code writes it**, and what a
+     regeneration does to a hand edit. `versions.toml` currently claims to be the
+     only written one and **that is false** -- `section_indexes.toml` is written
+     too.
    - **Do not promote anything to `confirmed`.**
    - **Keep the three layers that stop a proposal reaching a capture**: the flag
      opt-in, `core/store/` never passing it, and the warning on a hand-run
