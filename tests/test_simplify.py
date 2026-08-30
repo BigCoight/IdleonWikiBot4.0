@@ -922,3 +922,17 @@ class TestAnAliasReachesOnlyWhatComesAfterIt:
         # there -- four rules read worse for it.
         text = "if save.X > 0:\n    e = save.DNSM\n    e.A = 1\ne.B = 2"
         assert simplify(text) == "if save.X > 0:\n    save.DNSM.A = 1\nsave.DNSM.B = 2"
+
+    def test_an_alias_set_in_a_block_that_returns_stops_there(self) -> None:
+        # `Divinity.Bonus_Minor` puts `t = cache.DNSM` inside an `if` that ends
+        # in a `return`, so the lines below it run only when that branch did
+        # not -- and `t` there is still the rule's own input. Six rules read a
+        # whole container compared to a number for this.
+        text = (
+            "if save.X == -1:\n"
+            "    t = cache.DNSM\n"
+            "    t.A = 1\n"
+            "    return 0\n"
+            "return save.Divinity[floor(t + 12)]"
+        )
+        assert simplify(text).endswith("return save.Divinity[floor(t + 12)]")

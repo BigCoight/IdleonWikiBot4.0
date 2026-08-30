@@ -102,7 +102,16 @@ def _dealiased(
     for statement in statements:
         if isinstance(statement, Block):
             header = _apply_aliases(statement.header, aliases)
-            out.append(Block(header, _dealiased(statement.body, aliases, settled)))
+            # An alias set inside a block is still set after it -- `var` is
+            # function-scoped -- **unless the block leaves the rule.**
+            # `Divinity.Bonus_Minor` puts `t = DNSM` inside an `if` that ends
+            # in a `return`, so the lines below it run only when that branch
+            # did not, and `t` there is still the rule's own input.
+            inner = dict(aliases)
+            out.append(Block(header, _dealiased(statement.body, inner, settled)))
+            if not _returns(statement.body):
+                aliases.clear()
+                aliases.update(inner)
             continue
         assignment = _assignment(statement.text)
         if assignment is not None and _is_temp(assignment[0]):
@@ -163,6 +172,18 @@ def _assignments(statements: list[Statement]) -> Iterator[tuple[str, str]]:
             yield from _assignments(statement.body)
             continue
         yield from _chained(statement.text)
+
+
+def _returns(statements: list[Statement]) -> bool:
+    """Whether anything in this block can leave the rule."""
+    for one in statements:
+        if isinstance(one, Block):
+            if _returns(one.body):
+                return True
+            continue
+        if one.text.strip().startswith("return"):
+            return True
+    return False
 
 
 def _clause_assignments(header: str) -> Iterator[tuple[str, str]]:
