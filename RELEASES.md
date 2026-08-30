@@ -43,6 +43,51 @@ release that made the move says so in its own entry.
 
 ---
 
+## 4.44.0 — 2026-08-30
+
+- **1.20c captured, and named by the code rather than by hand.** `update` with no
+  `--version` printed *"named 1.20c: the build states 1.20, which is already
+  captured, so this is the next hotfix of it"* -- decision 174's first live
+  firing. 50 captures now, 1.00 to 1.20c, every one with its bundle and its pak.
+- **Decision 96's format warning fired on a pair that mattered**, for the first
+  time since it was built: 1.20b at `formatVersion 3` against 1.20c at `5`. Both
+  readings were run and compared block by block. **The logic diff reported 247
+  changed rules; re-derived it reports 20.** Data and assets came out
+  byte-identical between the two readings, so the whole contamination was Tasks
+  33 and 37's rendering changes and none of it touched a model's shape.
+- **What the game actually changed:** 0 new sections, 0 removed, 0 newly failing;
+  6 sections resized; 16 of 150 repositories moved; 1 rule added, 2 removed, 20
+  changed; 79 new assets, 30 redrawn, 0 removed. A new event -- High Low for
+  Buried Treasure, Baskets for Coolers -- a new companion, **Verminous**, and
+  **Ricecake** promoted out of *"not officially in the game and may never be"*.
+- **Rule 4's first live test found a defect in half of it.** Bare `export`,
+  `validate`, `images` and `sprites` all pick the newest capture and say so; bare
+  `logic` exits 2, because `resolve.bundle_for` never asks the archive when no
+  label is given. **Reported, not fixed.**
+- **`sections-diff` prints a build nobody typed** -- `1.20b 1.20c` answers
+  `Sections: 1.20a -> 1.20c`, off the manifest's provenance string rather than the
+  label. **Reported, not fixed.**
+- Counters re-measured on 1.20c: **41,354 rows** across 150 repositories, 314
+  sections, 18,390 assets (5,258 named), 1,069 rules across 57 logic functions,
+  32 export problems, `_customBlock_` 57 of 237 covered, 2,165 tests passing.
+- Added Task 44: the package narrates its own history where it should state its
+  own behaviour. 6,808 comment lines carry 292 `decision N` references, 51 task
+  numbers, 40 dates and 34 mentions of the maintainer.
+- The constraint that makes it safe: **nothing is deleted until it exists
+  somewhere else.** Several tried-and-failed facts live only in a docstring, and
+  those are the highest-value lines in the codebase.
+- `standards/coding_style.md` changes in the same task. Its current wording --
+  *"a comment that records a rejected option is worth its lines"* -- is what
+  wrote all 292, and leaving it means the narrative regrows.
+- Added Task 45. On 1.20b -> 1.20c the changelog produced 12 edit bullets across
+  8 logic pages and **not one** of them says where the change is; the diff-fence
+  colour path, which already works, fired **0 times**.
+- `Sailing.BoatUpgCostQty` reports an edit *"9 times"* where the game made
+  **three** changes -- three cost branches, each a ternary the compiler writes
+  three times. A number true about the rendering and false about the game.
+- Also scoped: `exported/<version>/new/`, somewhere to go and look at what a
+  patch brought -- 79 new assets on this one.
+
 ## 4.43.1 — 2026-08-30
 
 - Added Task 43: the first patch since the layout move, the CLI rules and the
