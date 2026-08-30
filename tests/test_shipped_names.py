@@ -200,6 +200,9 @@ class TestEveryOptInIsCoherent:
             "PetStatRepo": NameSource.MONSTER,
             # The aggregator over five monster-keyed repositories.
             "EnemyRepo": NameSource.MONSTER,
+            # Both are lists of monsters the game names by registration key.
+            "DeathNoteRepo": NameSource.MONSTER,
+            "RiftMonsterRepo": NameSource.MONSTER,
         }
         for repo_cls in all_repositories():
             if repo_cls.names_from is None:

@@ -207,7 +207,7 @@ What this method reaches and what it cannot, in numbers that add up.
 | --- | --- |
 | Containers with a numbered slot | 122 |
 | **Written somewhere in the bundle** | **1421** |
-| -- of those, proposed here | 814 |
+| -- of those, proposed here | 871 |
 | -- of those, written only with constants and unnameable this way | 623 |
 | ---- of those, only ever 0 or 1, so flags | 492 |
 | -- written but never read back | 382 |
@@ -284,10 +284,10 @@ many does the write-inference reach on its own?
 
 |  | Slots |
 | --- | --- |
-| Transcribed by hand from that project | 143 |
-| -- also reached by a write here | 117 |
-| -- no write reaches them, so transcription is the only evidence | 26 |
-| -- naming nothing the other names | 11 |
+| Transcribed by hand from that project | 227 |
+| -- also reached by a write here | 144 |
+| -- no write reaches them, so transcription is the only evidence | 83 |
+| -- naming nothing the other names | 13 |
 | Confirmed by a person so far | 0 |
 
 Where they read as different things, that is a finding and not a
@@ -298,6 +298,8 @@ the system a slot belongs to rather than the slot's own meaning.
 
 | Slot | Transcribed as | The game writes |
 | --- | --- | --- |
+| `save.Gaming[12]` | Superbits unlocked, as letters | `Number2Letter` |
+| `save.Ninja[102][9]` | Jade upgrades bought, as letters | `CustomLists`, `NinjaInfo`, `Number2Letter` |
 | `save.OptionsListAccount[172]` | Best W2 dummy DPS | `PixelHelperActor` |
 | `save.OptionsListAccount[210]` | Highest snail level | `GamingSprout` |
 | `save.OptionsListAccount[211]` | Largest Oak Log sample | `DNSM` |
@@ -322,7 +324,7 @@ strongest evidence.
 | [Counters](#counters) | 419 |
 | [From the enclosing function](#from-the-enclosing-function) | 148 |
 | [From their neighbours](#from-their-neighbours) | 27 |
-| [Reached only by transcription](#reached-only-by-transcription) | 26 |
+| [Reached only by transcription](#reached-only-by-transcription) | 83 |
 
 ### From what is written
 
@@ -362,11 +364,11 @@ The game puts something named into the slot. The strongest evidence there is, an
 | `save.NodeX[13]` | SceneEvents_n | reads `SceneEvents_n` | 39 | 12 |
 | `save.OptionsList[11]` | CSdummyL | reads `DNSM`, `CSdummyL`; written in `_customBlock_LoadPlayerInfo`, `_customBlock_CloudSAVE` | 4 | 12 |
 | `save.OptionsListAccount[38]` | GuildIcons | reads `CustomLists`, `GuildIcons`; written in `_customBlock_WhenUPressPlayButton`, `_event_5`, `_event_MultiplayerCheck` | 4 | 12 |
-| `save.Gaming[12]` | Number2Letter | reads `Number2Letter`; written in `_customBlock_OnPlayStart2`, `_event_release2` | 2 | 11 |
+| `save.Gaming[12]` | Superbits unlocked, as letters | reads `Number2Letter`; written in `_customBlock_OnPlayStart2`, `_event_release2`; idleon-efficiency: Superbits unlocked, as letters | 2 | 11 |
 | `save.NodeX[2]` | SceneEvents_n | reads `SceneEvents_n` | 156 | 11 |
 | `save.NodeY[9]` | SceneEvents_n | reads `SceneEvents_n` | 86 | 11 |
 | `save.OptionsList[10]` | NONdummies | reads `NONdummies`; written in `_event_Drawing`, `_event_QuestDesc`, `_customEvent_scrollio` | 3 | 11 |
-| `save.Ninja[102][9]` | Number2Letter | reads `CustomLists`, `NinjaInfo`, `Number2Letter`; written in `_event_9` | 1 | 10 |
+| `save.Ninja[102][9]` | Jade upgrades bought, as letters | reads `CustomLists`, `NinjaInfo`, `Number2Letter`; written in `_event_9`; idleon-efficiency: Jade upgrades bought, as letters | 1 | 10 |
 | `save.NodeX[14]` | SceneEvents_n | reads `SceneEvents_n` | 31 | 10 |
 | `save.NodeLength[9]` | NodeX | reads `NodeX` | 86 | 9 |
 | `save.NodeX[15]` | SceneEvents_n | reads `SceneEvents_n` | 25 | 9 |
@@ -553,7 +555,7 @@ The slot is stepped up or down from its own value, so it counts something. What 
 | `save.OptionsListAccount[32]` | -- | written in `_event_PLAY`, `_customEvent_MakePurchase` | 9 | 31 |
 | `save.OptionsListAccount[74]` | Arcade balls | written in `_event_Click2`, `_customBlock_initialize1`, `_customBlock_WhenUPressPlayButton`; idleon-efficiency: Arcade balls | 25 | 30 |
 | `save.OptionsListAccount[311]` | Event shop bonuses owned | reads `Number2Letter`; written in `_event_`, `_event_4`; idleon-efficiency: Event shop bonuses owned | 2 | 29 |
-| `save.Gaming[0]` | -- | written in `_customBlock_removeitems`, `_customBlock_OnPlayStart2`, `_event_release2` | 10 | 28 |
+| `save.Gaming[0]` | Bits owned | written in `_customBlock_removeitems`, `_customBlock_OnPlayStart2`, `_event_release2`; idleon-efficiency: Bits owned | 10 | 28 |
 | `save.GamingSprout[32][1]` | -- | written in `_customBlock_OnPlayStart2`, `_event_release2` | 5 | 28 |
 | `save.OptionsListAccount[369]` | Emperor kills | written in `_customEvent_EmperorDed`, `_event_3`; idleon-efficiency: Emperor kills | 2 | 28 |
 | `save.OptionsListAccount[231]` | Current sneaking mastery | written in `_event_RiftETC`; idleon-efficiency: Current sneaking mastery | 3 | 27 |
@@ -569,12 +571,12 @@ The slot is stepped up or down from its own value, so it counts something. What 
 | `save.OptionsListAccount[75]` | Arcade gold balls | reads `DummyNumber5`; written in `_event_InvItem6custom`, `_customEvent_PachiStuff`, `_customEvent_PachiStuff2`; idleon-efficiency: Arcade gold balls | 17 | 20 |
 | `save.OptionsListAccount[87]` | Time until next egg | reads `ItemQuantity`; written in `_event_InvItem4custom`, `_event_AFKTime`, `_event_007sec`; idleon-efficiency: Time until next egg | 6 | 20 |
 | `save.OptionsList[19]` | -- | written in `_event_MenuButtons1st` | 2 | 19 |
-| `save.Refinery[0][0]` | -- | written in `_event_8` | 1 | 19 |
-| `save.Ninja[102][1]` | -- | written in `_customBlock_removeitems`, `_event_8`, `_event_9` | 6 | 18 |
+| `save.Refinery[0][0]` | Salts unlocked | written in `_event_8`; idleon-efficiency: Salts unlocked | 1 | 19 |
+| `save.Ninja[102][1]` | Jade owned | written in `_customBlock_removeitems`, `_event_8`, `_event_9`; idleon-efficiency: Jade owned | 6 | 18 |
 | `save.OptionsListAccount[383]` | -- | written in `_event_CAULDRON`, `_event_released`, `_event_InvItem6custom` | 12 | 18 |
-| `save.Spelunk[4][6]` | -- | written in `_event_10` | 2 | 18 |
+| `save.Spelunk[4][6]` | Dancing Coral bonuses purchased | written in `_event_10`; idleon-efficiency: Dancing Coral bonuses purchased | 2 | 18 |
 | `save.Divinity[24]` | Current divinity points | written in `_customBlock_OnPlayStart2`, `_customBlock_OnPlayStart3`, `_event_4`; idleon-efficiency: Current divinity points | 8 | 17 |
-| `save.Dream[0]` | -- | written in `_customBlock_AFKcode`, `_customBlock_OnPlayStart3`, `_event_3` | 7 | 17 |
+| `save.Dream[0]` | Equinox bar fill | written in `_customBlock_AFKcode`, `_customBlock_OnPlayStart3`, `_event_3`; idleon-efficiency: Equinox bar fill | 7 | 17 |
 | `save.OptionsListAccount[72]` | Dungeon credits | written in `_customBlock_WhenUPressPlayButton`, `_customBlock_ItemUsed`, `_customEvent_ItemPickupInTheFirstPlace`; idleon-efficiency: Dungeon credits | 7 | 17 |
 | `save.OptionsListAccount[102]` | -- | written in `_customBlock_ArbitraryCode`, `_event_Every1sec` | 15 | 17 |
 | `save.OptionsListAccount[195]` | -- | written in `_event_BossDoor2`, `_event_Every1sec` | 6 | 17 |
@@ -592,7 +594,7 @@ The slot is stepped up or down from its own value, so it counts something. What 
 | `save.OptionsListAccount[324]` | Arcade cosmic balls | written in `_event_InvItem6custom`, `_event_Release`, `_event_Events`; idleon-efficiency: Arcade cosmic balls | 13 | 15 |
 | `save.OptionsListAccount[477]` | -- | reads `DummyList`; written in `_event_Quests2`, `_event_MultiplayerCheck` | 5 | 15 |
 | `save.PlayerStuff[0]` | -- | reads `DNSM`, `TimeAway`, `Player`, `GlobalTime`, `CurrentMap`, `CustomLists`, `WorshipBASEinfos`; written in `_customBlock_CastAttack2`, `_customBlock_AFKgains`, `_event_3` | 7 | 15 |
-| `save.Bubba[0][0]` | -- | written in `_customBlock_AFKcode`, `_customEvent_OpenEventBox2`, `_event_HatsBubba` | 7 | 14 |
+| `save.Bubba[0][0]` | Flesh owned | written in `_customBlock_AFKcode`, `_customEvent_OpenEventBox2`, `_event_HatsBubba`; idleon-efficiency: Flesh owned | 7 | 14 |
 | `save.CookMaster[1][0]` | -- | written in `_customBlock_OnPlayStart4` | 3 | 14 |
 | `save.Divinity[39]` | Collider particles | written in `_customEvent_BubbleHoldDown`, `_customBlock_OnPlayStart3`, `_customBlock_ActionBlock`; idleon-efficiency: Collider particles | 6 | 14 |
 | `save.OptionsListAccount[71]` | Dungeon XP | written in `_customBlock_WhenUPressPlayButton`, `_customBlock_ItemUsed`, `_customEvent_ItemPickupInTheFirstPlace`; idleon-efficiency: Dungeon XP | 3 | 14 |
@@ -600,7 +602,7 @@ The slot is stepped up or down from its own value, so it counts something. What 
 | `save.Sushi[4][0]` | -- | reads `Research`; written in `_customBlock_OnPlayStart4`, `_event_12`, `_event_SushiandRG` | 6 | 14 |
 | `save.DungUpg[4][3]` | -- | written in `_event_4` | 1 | 13 |
 | `save.OptionsListAccount[594]` | -- | written in `_event_11` | 2 | 13 |
-| `save.Bubba[0][1]` | -- | written in `_customBlock_AFKcode`, `_customEvent_OpenEventBox2`, `_event_12` | 8 | 12 |
+| `save.Bubba[0][1]` | Bubba happiness | written in `_customBlock_AFKcode`, `_customEvent_OpenEventBox2`, `_event_12`; idleon-efficiency: Bubba happiness | 8 | 12 |
 | `save.GamingSprout[27][5]` | -- | written in `_event_Gaming` | 2 | 12 |
 | `save.GamingSprout[32][2]` | -- | written in `_event_release2` | 3 | 12 |
 | `save.OptionsListAccount[44]` | -- | written in `_event_MultiplayerCheck`, `_event_Updating` | 9 | 12 |
@@ -609,7 +611,7 @@ The slot is stepped up or down from its own value, so it counts something. What 
 | `save.OptionsListAccount[394]` | -- | written in `_customEvent_DungeonPickup` | 6 | 12 |
 | `save.OptionsListAccount[425]` | -- | written in `_event_Divchange` | 3 | 12 |
 | `save.Research[7][3]` | -- | written in `_customBlock_AFKcode`, `_event_InvItem6custom`, `_event_8` | 6 | 12 |
-| `save.Summon[3][0]` | -- | written in `_event_5`, `_event_12`, `_customEvent_SummonStuff` | 9 | 12 |
+| `save.Summon[3][0]` | Summoning battle current health | written in `_event_5`, `_event_12`, `_customEvent_SummonStuff`; idleon-efficiency: Summoning battle current health | 9 | 12 |
 | `save.GamingSprout[28][2]` | -- | written in `_event_2` | 1 | 11 |
 | `save.Holes[11][37]` | Jar types owned | written in `_event_caverns617`; idleon-efficiency: Jar types owned | 1 | 11 |
 | `save.NONdummies[26]` | -- | written in `_event_PARTYACTIONS`, `_customEvent_DungeonStuffsZ`, `_customEvent_Dungeon2Event` | 6 | 11 |
@@ -643,7 +645,7 @@ The slot is stepped up or down from its own value, so it counts something. What 
 | `save.Rift[1]` | Rift task progress | written in `_customBlock_OnPlayStart2`, `_customBlock_ActionBlock`, `_event_01secsailing`; idleon-efficiency: Rift task progress | 6 | 10 |
 | `save.SuperDL[1]` | -- | reads `CustomLists`, `StarQuests` | 2 | 10 |
 | `save.Sushi[4][3]` | -- | reads `Research`; written in `_event_SushiandRG`, `_customEvent_ResearchStuffs`, `_customEvent_sushistuff` | 5 | 10 |
-| `save.Bubba[0][4]` | -- | written in `_customBlock_AFKcode`, `_customEvent_OpenEventBox2`, `_customEvent_Bubbathings` | 6 | 9 |
+| `save.Bubba[0][4]` | Flesh produced in total | written in `_customBlock_AFKcode`, `_customEvent_OpenEventBox2`, `_customEvent_Bubbathings`; idleon-efficiency: Flesh produced in total | 6 | 9 |
 | `save.Gaming[5]` | -- | written in `_event_release2`, `_customEvent_GardenETC` | 2 | 9 |
 | `save.Gaming[13]` | -- | reads `GamingSprout`; written in `_customBlock_OnPlayStart4`, `_event_release2`, `_customEvent_SpelunkStuff` | 4 | 9 |
 | `save.GamingSprout[28][1]` | -- | written in `_event_Gaming` | 3 | 9 |
@@ -661,9 +663,9 @@ The slot is stepped up or down from its own value, so it counts something. What 
 | `save.OptionsListAccount[447]` | -- | written in `_event_MinigamesRELEASE`, `_event_Tome` | 2 | 9 |
 | `save.Research[7][4]` | -- | written in `_customEvent_MineheadStuff` | 1 | 9 |
 | `save.SkillLevels[505]` | -- | written in `_event_EveryNsecs` | 1 | 9 |
-| `save.Spelunk[4][0]` | -- | written in `_customBlock_ActionBlock`, `_event_Spelunking`, `_event_7` | 5 | 9 |
+| `save.Spelunk[4][0]` | Amber owned | written in `_customBlock_ActionBlock`, `_event_Spelunking`, `_event_7`; idleon-efficiency: Amber owned | 5 | 9 |
 | `save.Spelunk[4][8]` | -- | written in `_event_Spelunking` | 1 | 9 |
-| `save.Summon[3][2]` | -- | beside `Lab[14][18]`, `Lab[14][19]`, `Lab[14][20]` | 8 | 9 |
+| `save.Summon[3][2]` | Summoning battle maximum health | beside `Lab[14][18]`, `Lab[14][19]`, `Lab[14][20]`; idleon-efficiency: Summoning battle maximum health | 8 | 9 |
 | `save.AnvilPAstats[1]` | -- | written in `_event_AnvilTab` | 2 | 8 |
 | `save.CookMaster[1][1]` | -- | written in `_customBlock_OnPlayStart4` | 5 | 8 |
 | `save.GamingSprout[27][4]` | -- | written in `_event_Gaming` | 2 | 8 |
@@ -676,7 +678,7 @@ The slot is stepped up or down from its own value, so it counts something. What 
 | `save.RoyalG[3][0]` | -- | written in `_customBlock_AFKcode`, `_customEvent_CollectAll` | 3 | 8 |
 | `save.RoyalG[3][7]` | -- | written in `_event_SushiandRG` | 2 | 8 |
 | `save.Spelunk[4][2]` | -- | written in `_event_Spelunking`, `_customEvent_SpelunkStuff2` | 2 | 8 |
-| `save.Spelunk[4][5]` | -- | written in `_event_10` | 3 | 8 |
+| `save.Spelunk[4][5]` | Coral owned | written in `_event_10`; idleon-efficiency: Coral owned | 3 | 8 |
 | `save.Spelunk[4][9]` | -- | reads `CustomLists`, `Spelunky`; written in `_event_Spelunking`, `_customEvent_SpelunkStuff2` | 2 | 8 |
 | `save.Tasks[4][0]` | -- | written in `_event_` | 1 | 8 |
 | `save.Breeding[3][8]` | -- | written in `_customBlock_ActionBlock`, `_event_release` | 5 | 7 |
@@ -729,7 +731,7 @@ The slot is stepped up or down from its own value, so it counts something. What 
 | `save.Divinity[38]` | -- | written in `_event_4` | 3 | 5 |
 | `save.DungUpg[3][8]` | -- | written in `_customBlock_OnPlayStart2` | 1 | 5 |
 | `save.Exp0[11]` | -- | reads `DummyNumber4`; written in `_customBlock_giveEXP` | 2 | 5 |
-| `save.FarmUpg[19]` | -- | reads `GemItemsPurchased`; written in `_event_5`, `_event_Every1sec`, `_customEvent_MakePurchase` | 3 | 5 |
+| `save.FarmUpg[19]` | Insta-grow tools left | reads `GemItemsPurchased`; written in `_event_5`, `_event_Every1sec`, `_customEvent_MakePurchase`; idleon-efficiency: Insta-grow tools left | 3 | 5 |
 | `save.Gaming[14]` | -- | written in `_event_Gaming`, `_event_release2` | 2 | 5 |
 | `save.Holes[11][24]` | -- | written in `_event_caverns617` | 1 | 5 |
 | `save.Holes[11][25]` | -- | written in `_event_caverns617`, `_event_Every1sec` | 3 | 5 |
@@ -750,7 +752,7 @@ The slot is stepped up or down from its own value, so it counts something. What 
 | `save.OptionsListAccount[358]` | Compass moondust | written in `_customBlock_OnPlayStart4`, `_customEvent_DungeonPickup`; idleon-efficiency: Compass moondust | 2 | 5 |
 | `save.OptionsListAccount[486]` | Zenith clusters deposited | reads `ItemQuantity`; written in `_event_Reef`, `_event_10`; idleon-efficiency: Zenith clusters deposited | 2 | 5 |
 | `save.Research[7][5]` | -- | written in `_customEvent_ResearchStuffs`, `_customEvent_MineheadStuff` | 2 | 5 |
-| `save.Sailing[2][0]` | -- | written in `_event_release` | 1 | 5 |
+| `save.Sailing[2][0]` | Highest captain slot unlocked | written in `_event_release`; idleon-efficiency: Highest captain slot unlocked | 1 | 5 |
 | `save.dummyActor[1]` | -- | written in `_customBlock_CastAttackofID1` | 1 | 5 |
 | `save.Bubba[0][8]` | -- | written in `_event_HatsBubba`, `_customEvent_Bubbathings` | 3 | 4 |
 | `save.Bubba[0][13]` | -- | written in `_customBlock_AFKcode`, `_event_HatsBubba` | 3 | 4 |
@@ -789,13 +791,13 @@ The slot is stepped up or down from its own value, so it counts something. What 
 | `save.OptionsListAccount[473]` | -- | written in `_event_clicknotice` | 1 | 4 |
 | `save.OptionsListAccount[485]` | -- | written in `_customBlock_OnPlayStart4`, `_event_5`, `_event_Every1sec` | 3 | 4 |
 | `save.OptionsListAccount[601]` | -- | written in `_event_12` | 1 | 4 |
-| `save.Sailing[2][1]` | -- | written in `_event_release` | 1 | 4 |
+| `save.Sailing[2][1]` | Highest boat slot unlocked | written in `_event_release`; idleon-efficiency: Highest boat slot unlocked | 1 | 4 |
 | `save.Spelunk[4][1]` | -- | written in `_event_Spelunking`, `_customEvent_SpelunkStuff` | 2 | 4 |
 | `save.Spelunk[4][3]` | -- | written in `_customEvent_SpelunkStuff` | 1 | 4 |
 | `save.StatueG[0]` | -- | written in `_customBlock_QuestComplete`, `_customBlock_OnPlayStart4` | 4 | 4 |
 | `save.Sushi[4][1]` | -- | written in `_event_12` | 1 | 4 |
 | `save.Bubba[0][5]` | -- | written in `_event_HatsBubba`, `_event_12`, `_customEvent_Bubbathings` | 4 | 3 |
-| `save.FarmUpg[1]` | -- | written in `_event_5` | 2 | 3 |
+| `save.FarmUpg[1]` | Magic beans owned | written in `_event_5`; idleon-efficiency: Magic beans owned | 2 | 3 |
 | `save.GamingSprout[25][0]` | -- | written in `_customBlock_OnPlayStart2`, `_customEvent_MakePurchase` | 2 | 3 |
 | `save.Holes[7][3]` | -- | written in `_customBlock_OnPlayStart3` | 2 | 3 |
 | `save.Holes[7][5]` | -- | written in `_customEvent_CavernStuffz` | 1 | 3 |
@@ -856,10 +858,10 @@ The slot is stepped up or down from its own value, so it counts something. What 
 | `save.Summon[2][0]` | -- | written in `_customBlock_removeitems` | 1 | 3 |
 | `save.Summon[3][1]` | -- | written in `_customEvent_SummonStuff` | 2 | 3 |
 | `save.Summon[3][3]` | -- | written in `_event_Every1sec` | 2 | 3 |
-| `save.Bubba[0][9]` | -- | written in `_customBlock_Bubbastuff`, `_customEvent_Bubbathings` | 2 | 2 |
-| `save.Bubba[0][10]` | -- | written in `_customBlock_Bubbastuff`, `_customEvent_Bubbathings` | 2 | 2 |
-| `save.Bubba[0][11]` | -- | written in `_customBlock_Bubbastuff`, `_customEvent_Bubbathings` | 2 | 2 |
-| `save.Bubba[0][12]` | -- | written in `_customBlock_Bubbastuff`, `_customEvent_Bubbathings` | 2 | 2 |
+| `save.Bubba[0][9]` | Spare coins 1 | written in `_customBlock_Bubbastuff`, `_customEvent_Bubbathings`; idleon-efficiency: Spare coins 1 | 2 | 2 |
+| `save.Bubba[0][10]` | Spare coins 2 | written in `_customBlock_Bubbastuff`, `_customEvent_Bubbathings`; idleon-efficiency: Spare coins 2 | 2 | 2 |
+| `save.Bubba[0][11]` | Spare coins 3 | written in `_customBlock_Bubbastuff`, `_customEvent_Bubbathings`; idleon-efficiency: Spare coins 3 | 2 | 2 |
+| `save.Bubba[0][12]` | Spare coins 4 | written in `_customBlock_Bubbastuff`, `_customEvent_Bubbathings`; idleon-efficiency: Spare coins 4 | 2 | 2 |
 | `save.CloudSaveCD[0]` | -- | written in `_customBlock_contributeGP`, `_event_InvItem5custom`, `_event_InvItem6custom` | 9 | 2 |
 | `save.DungUpg[3][5]` | -- | written in `_customBlock_OnPlayStart2` | 1 | 2 |
 | `save.DungUpg[3][6]` | -- | written in `_customBlock_OnPlayStart2` | 1 | 2 |
@@ -925,7 +927,7 @@ The slot is stepped up or down from its own value, so it counts something. What 
 | `save.CauldronInfo[1][2]` | -- | written in `_event_Every1sec` | 1 | 1 |
 | `save.CauldronInfo[3][8]` | -- | written in `_event_Every1sec` | 1 | 1 |
 | `save.CauldronInfo[3][9]` | -- | written in `_event_Every1sec` | 1 | 1 |
-| `save.CauldronP2W[2][1]` | -- | written in `_customBlock_OnPlayStart2` | 1 | 1 |
+| `save.CauldronP2W[2][1]` | Vial RNG | written in `_customBlock_OnPlayStart2`; idleon-efficiency: Vial RNG | 1 | 1 |
 | `save.DungUpg[3][0]` | -- | written in `_event_4` | 1 | 1 |
 | `save.DungUpg[3][1]` | -- | written in `_event_4` | 1 | 1 |
 | `save.DungUpg[3][2]` | -- | written in `_event_4` | 1 | 1 |
@@ -969,16 +971,16 @@ The write sits in a function the developer named. That says which system the slo
 | `save.OptionsListAccount[153]` | -- | written in `_event_swappages`, `_event_Click` | 2 | 16 |
 | `save.Bubba[0][6]` | -- | written in `_event_12`, `_customEvent_Bubbathings` | 2 | 15 |
 | `save.ObolEquippedMap[2][0]` | -- | written in `_event_ObolUpgrades` | 2 | 13 |
-| `save.Bubba[0][2]` | -- | written in `_event_12`, `_customEvent_Bubbathings` | 2 | 12 |
+| `save.Bubba[0][2]` | Equipped gift 1 | written in `_event_12`, `_customEvent_Bubbathings`; idleon-efficiency: Equipped gift 1 | 2 | 12 |
 | `save.Holes[11][61]` | -- | written in `_event_villagers` | 1 | 12 |
-| `save.Bubba[0][3]` | -- | written in `_event_12`, `_customEvent_Bubbathings` | 2 | 10 |
+| `save.Bubba[0][3]` | Equipped gift 2 | written in `_event_12`, `_customEvent_Bubbathings`; idleon-efficiency: Equipped gift 2 | 2 | 10 |
 | `save.NONdummies[34]` | -- | written in `_customBlock_initialize2`, `_customEvent_DungeonStuffsZ` | 4 | 10 |
 | `save.NONdummies[62]` | -- | written in `_customBlock_initialize2` | 1 | 9 |
 | `save.OptionsListAccount[7]` | -- | written in `_event_EveryNsecs` | 3 | 9 |
 | `save.OptionsListAccount[308]` | -- | written in `_event_`, `_event_4` | 3 | 9 |
 | `save.OptionsListAccount[450]` | -- | written in `_event_2`, `_event_4` | 3 | 9 |
 | `save.CauldronJobs[1]` | -- | written in `_customEvent_LoadAllData` | 1 | 8 |
-| `save.Gaming[8]` | -- | written in `_event_3`, `_event_DivinitySlab` | 3 | 8 |
+| `save.Gaming[8]` | Biggest gold nugget | written in `_event_3`, `_event_DivinitySlab`; idleon-efficiency: Biggest gold nugget | 3 | 8 |
 | `save.NonCloudsave[0][2]` | -- | written in `_event_Quests2` | 5 | 8 |
 | `save.OptionsListAccount[99]` | -- | written in `_customEvent_TrappinMG` | 1 | 8 |
 | `save.PixelHelperActor[18]` | -- | written in `_event_Updating2` | 5 | 8 |
@@ -993,7 +995,7 @@ The write sits in a function the developer named. That says which system the slo
 | `save.NONdummies[23]` | -- | written in `_customEvent_DungeonStuffsZ` | 2 | 5 |
 | `save.OptionsListAccount[120]` | -- | written in `_customBlock_OnPlayStart2`, `_customBlock_ActionBlock` | 2 | 5 |
 | `save.PostOfficeInfo[2]` | -- | written in `_customEvent_LoadAllData` | 1 | 5 |
-| `save.Bubba[0][15]` | -- | written in `_event_12`, `_customEvent_Bubbathings` | 2 | 4 |
+| `save.Bubba[0][15]` | Emulsified charisma | written in `_event_12`, `_customEvent_Bubbathings`; idleon-efficiency: Emulsified charisma | 2 | 4 |
 | `save.FarmUpg[0]` | -- | written in `_event_5` | 2 | 4 |
 | `save.NONdummies[33]` | -- | written in `_customEvent_DungeonStuffs` | 2 | 4 |
 | `save.ObolEquippedOrder[1]` | -- | written in `_customEvent_LoadAllData` | 1 | 4 |
@@ -1147,20 +1149,67 @@ No literal write touches these, so `idleon-efficiency` is the whole of the evide
 | Slot | Transcribed name | Reads |
 | --- | --- | --- |
 | `save.OptionsListAccount[279]` | Poppy megafish owned | 31 |
+| `save.Spelunk[6]` | Discoveries made | 19 |
+| `save.Summon[0]` | Summoning upgrade levels | 18 |
 | `save.OptionsListAccount[262]` | Orion megafeathers owned | 14 |
+| `save.Sailing[3]` | Artifact status | 11 |
+| `save.Meals[0]` | Meal levels | 9 |
+| `save.Ninja[105]` | Miniboss kills | 7 |
+| `save.Spelunk[13][2]` | Tome epilogue bonuses unlocked | 7 |
+| `save.Breeding[0]` | Eggs | 5 |
+| `save.Ninja[104]` | Beanstalking bonuses | 5 |
 | `save.OptionsListAccount[437]` | Vault cost reduction from darts | 5 |
+| `save.Spelunk[1]` | Best depth per tunnel | 5 |
 | `save.Holes[11][29]` | Pocket upgrade linked god 1 | 4 |
 | `save.Holes[11][30]` | Pocket upgrade linked god 2 | 4 |
+| `save.Ninja[103]` | Sneaking upgrade levels | 4 |
+| `save.Refinery[1]` | Stored salt names | 4 |
+| `save.Sailing[1]` | Sailing loot | 4 |
+| `save.Spelunk[2]` | Biggest haul per tunnel | 4 |
+| `save.Summon[1]` | Summoning battles won | 4 |
+| `save.DungUpg[2]` | Dungeon traits active | 3 |
+| `save.Meals[2]` | Meals owned | 3 |
+| `save.Ninja[107]` | Pristine charm unlocks | 3 |
 | `save.OptionsListAccount[353]` | Best Dawg Den round | 3 |
+| `save.Sailing[0]` | Island discovery progress | 3 |
+| `save.TotemInfo[0]` | Best wave per totem | 3 |
+| `save.CookMaster[0]` | Cook-master levels per meal | 2 |
 | `save.Holes[1]` | Villager levels | 2 |
 | `save.Holes[26]` | Study levels | 2 |
+| `save.Lab[14]` | Jewel availability | 2 |
+| `save.Meals[3]` | Spices owned | 2 |
 | `save.OptionsListAccount[218]` | Fastest 200 Tremor Wurm kills | 2 |
 | `save.OptionsListAccount[382]` | Maximum emperor attempts | 2 |
+| `save.Spelunk[3]` | Spelunking stamina | 2 |
+| `save.Spelunk[12]` | Coral Reef upgrade unlocks | 2 |
+| `save.Breeding[2]` | Breeding upgrade levels | 1 |
+| `save.CauldronP2W[4]` | Sigil progress and boost levels | 1 |
+| `save.FarmRank[0]` | Land rank level per plot | 1 |
 | `save.Holes[9]` | Well sediment (slots 0-9) | 1 |
 | `save.Holes[13]` | Schematics unlocked | 1 |
 | `save.Holes[16]` | Bell improvement methods | 1 |
 | `save.Holes[22]` | Measurement levels | 1 |
+| `save.Lab[15]` | Chips owned | 1 |
+| `save.Ninja[100]` | Door damage done | 1 |
+| `save.Spelunk[5]` | Spelunking upgrade levels | 1 |
 | `save.Spelunk[9]` | Palette levels | 1 |
+| `save.Summon[2]` | Summoning essences | 1 |
+| `save.Summon[4]` | Summoning familiar | 1 |
+| `save.Breeding[1]` | Pet species unlocks | 0 |
+| `save.Breeding[3]` | World genes | 0 |
+| `save.Bubba[1]` | Bubba upgrade levels, first track | 0 |
+| `save.Bubba[2]` | Bubba upgrade levels, second track | 0 |
+| `save.Bubba[3]` | Charisma bonus levels | 0 |
+| `save.Bubba[4]` | Dice | 0 |
+| `save.Bubba[5]` | Smoked meat | 0 |
+| `save.CauldronP2W[0]` | Cauldron pay-to-win levels | 0 |
+| `save.CauldronP2W[1]` | Liquid pay-to-win levels | 0 |
+| `save.CauldronP2W[2][0]` | Vial attempts | 0 |
+| `save.DungUpg[0]` | Dungeon item levels | 0 |
+| `save.DungUpg[1]` | Dungeon passive levels | 0 |
+| `save.DungUpg[5]` | Flurbo passive levels | 0 |
+| `save.FarmRank[1]` | Land rank experience per plot | 0 |
+| `save.FarmRank[2]` | Land rank upgrade levels | 0 |
 | `save.Holes[0]` | Player location data | 0 |
 | `save.Holes[2]` | Villager experience | 0 |
 | `save.Holes[3]` | Villager opals | 0 |
@@ -1170,8 +1219,18 @@ No literal write touches these, so `idleon-efficiency` is the whole of the evide
 | `save.Holes[8]` | Sediment multipliers | 0 |
 | `save.Holes[21]` | Wish counts | 0 |
 | `save.Holes[23]` | Villager gem-shop upgrades | 0 |
+| `save.Lab[0]` | Player coordinates in the lab | 0 |
+| `save.Refinery[0][1]` | Combustion cycle time elapsed | 0 |
+| `save.Refinery[0][2]` | Synthesis cycle time elapsed | 0 |
+| `save.Refinery[0][3]` | Polymerization cycle time elapsed | 0 |
+| `save.Refinery[2]` | Stored salt quantities | 0 |
+| `save.Spelunk[0]` | Spelunking tunnel unlocks | 0 |
+| `save.Spelunk[4]` | Spelunking currencies | 0 |
 | `save.Spelunk[11]` | Big fish levels | 0 |
-| `save.Spelunk[13]` | Epilogue unlocks | 0 |
+| `save.Spelunk[13]` | Coral Reef upgrade levels | 0 |
+| `save.Spelunk[18]` | Legend talent levels | 0 |
+| `save.Spelunk[45]` | Zenith Market bonus levels | 0 |
+| `save.Sushi[5]` | Sushi unlocks | 0 |
 
 ## Written only with constants
 
