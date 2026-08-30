@@ -256,3 +256,49 @@ lookups read by one repository.
 - Every such entry carries a `note` saying what the contents are, so the reasoning
   is on the row rather than in a commit message. **Weaker than `rule` and recorded
   as such** — stronger evidence replaces it if the game's logic ever reads one.
+
+---
+
+## Tables the game ships that 3.0 never saw
+
+**199. A table is worth porting when the game's own rules name its columns, and the neutral names go to the developer.**
+- The rules that settled four of this round's tables, quoted because they are the
+  evidence and not a summary of it::
+
+      Fountain_UpgUnlocked  HoleFountUPG[g][i][1] == -1
+                            || Holes[31][g][ HoleFountUPG[g][i][1] ] >= 10
+      Cost_FountainUPG      HoleFountUPG[g][i][4] * pow(...[5], Holes[31][g][i])
+      CanWeAfford           Holes[9][30 + HoleFountUPG[g][i][3]] >= cost
+      Task                  RiftStuff[4][ Rift[0] % 100 ]
+      RiftCompleted         Rift[1] >= RiftStuff[5][Task]
+      EmperorBon            DNSM.EmperorBon[e] += EmperorBon[1][e],
+                            e = EmperorBon[2][n]
+
+- **A column whose meaning changes between rows gets no name at all.** `NjEQ`
+  column 3 is a sentence on a hat and a number on a charm, and column 5 is a
+  number on a gemstone and the bonus text on a pristine charm. Four of its six
+  columns keep `x1`-`x4` and reach
+  `reports/questions-for-the-developer.md`, which is where they now appear.
+- **A constant column is not carried.** `CosmoUpgrades` column 1 is the literal
+  `0` on all 33 rows and nothing reads it — the same answer `IslandInfo`'s
+  `Sahara` column got, for the same reason: repeating it would look like data.
+- `where_used` answers this question in one command and answered it for all 13:
+  only `EmperorBon` is read by the deciphered corpus, so the rest were read out
+  of the bundle at the offsets `grep -b` gave.
+
+**200. Most of these sections are parallel lists, not tables of rows.**
+- `EmperorBon` is text, value and order; `RiftStuff` is seven unrelated lists;
+  `HoleFountUPG` and `CosmoUpgrades` are one list per group. A model with
+  `column()` fields cannot express any of them, so the repository assembles a row
+  from the *n*th entry of each -- the shape `FishPoolRepo` already had.
+- **The transposition is carried, not dropped.** `EmperorBonus.awarded_at` and
+  `RiftTask.levels` are the order list read the other way round, which loses
+  nothing and is the only statement of when a bonus is granted or a task set.
+  Verified against the reference's independent reading of `EmperorBon`: its
+  `levelMappings` for bonus 0 is `[0, 2, 6, 11, 15, 19, 25, 32, 44]`, ours is the
+  same list.
+- **A neutral name needs a `column()` or the sweep refuses it.** `field_sites()`
+  raises `UnaddressableColumn` for an `x<n>` field with no column, so a
+  parallel-list model cannot carry one: the honest option is to leave that list
+  unread and say so. `RiftStuff`'s seventh list -- 14 hues indexed by
+  `floor(Rift[0] / 5)` -- is left for that reason.

@@ -6,42 +6,41 @@ affect. Computed from the same pass over the deciphered logic, so the two
 documents cannot drift apart. Not for the developer -- this names this
 project's own repositories.
 
-Build `1.19`. **2** save containers already answered (DNSM=cache, DummyNumbersStatManager=cache).
+Build `1.20c`. **2** save containers already answered (DNSM=cache, DummyNumbersStatManager=cache).
 
 ## Save containers still open
 
-- `PixelHelperActor`: 326 sites, 18 slots
-- `OptionsListAccount`: 242 sites, 120 slots
-- `Holes`: 229 sites, 23 slots
-- `UserInfo`: 105 sites, 1 slots
-- `DummyList`: 105 sites, 2 slots
-- `Lv0`: 80 sites, 15 slots
-- `Spelunk`: 75 sites, 19 slots
+- `PixelHelperActor`: 318 sites, 18 slots
+- `OptionsListAccount`: 166 sites, 83 slots
+- `Holes`: 145 sites, 11 slots
+- `DummyList`: 110 sites, 2 slots
+- `UserInfo`: 104 sites, 1 slots
+- `Lv0`: 81 sites, 15 slots
+- `Spelunk`: 72 sites, 17 slots
 - `Sailing`: 51 sites, 3 slots
 - `GemItemsPurchased`: 48 sites, 24 slots
 - `Ninja`: 38 sites, 6 slots
 - `AnvilPAstats`: 32 sites, 5 slots
 - `Sushi`: 29 sites, 7 slots
-- `DungUpg`: 28 sites, 5 slots
+- `RoyalG`: 29 sites, 7 slots
 - `Tasks`: 27 sites, 4 slots
 - `GamingSprout`: 27 sites, 4 slots
 - `Bubba`: 25 sites, 6 slots
 - `SailChests`: 25 sites, 1 slots
 - `Gaming`: 24 sites, 7 slots
 - `NONdummies`: 23 sites, 14 slots
-- `Rift`: 20 sites, 2 slots
+- `DungUpg`: 21 sites, 5 slots
 - `Compass`: 16 sites, 4 slots
 - `CauldronInfo`: 13 sites, 6 slots
 - `CookMaster`: 13 sites, 3 slots
 - `EquipmentOrder`: 12 sites, 2 slots
 - `FarmRank`: 12 sites, 2 slots
 - `PlayerMoveMaps`: 11 sites, 3 slots
-- `Cards`: 10 sites, 2 slots
+- `Cards`: 11 sites, 2 slots
 - `UpgVault`: 9 sites, 1 slots
 - `TotemInfo`: 8 sites, 1 slots
 - `Summon`: 7 sites, 4 slots
 - `Dream`: 7 sites, 6 slots
-- `Divinity`: 7 sites, 3 slots
 - `Lab`: 7 sites, 2 slots
 - `StatueLevels`: 7 sites, 7 slots
 - `CauldronJobs`: 6 sites, 2 slots
@@ -90,7 +89,7 @@ Build `1.19`. **2** save containers already answered (DNSM=cache, DummyNumbersSt
 - `NinjaInfo[37]` -- unblocks EventShopBonusRepo, MeritocratyBonusRepo, VoteBonusRepo
   - w20: `1, 5, 20, 30, 60, 80, …`
 - `NinjaInfo[39]` -- unblocks EventShopBonusRepo, MeritocratyBonusRepo, VoteBonusRepo
-  - w102: `Golden_Tome_@_Adds_a_new_DMG_Multi_bonu…, 35, Stamp_Stack_@_Get_+3_Stamp_LVs_every_da…, 30, Bubble_Broth_@_Get_+5_LVs_for_a_random_…, 20, …`
+  - w112: `Golden_Tome_@_Adds_a_new_DMG_Multi_bonu…, 35, Stamp_Stack_@_Get_+3_Stamp_LVs_every_da…, 30, Bubble_Broth_@_Get_+5_LVs_for_a_random_…, 20, …`
 - `PlayerCapacities[0]` -- unblocks StorageOrderRepo
   - w40: `["0", "1", "InvBag1"], ["1", "1", "InvBag2"], ["2", "1", "InvBag3"], ["3", "1", "InvBag4"], ["4", "1", "InvBag5"], ["5", "1", "InvBag6"], …`
 - `PlayerCapacities[1]` -- unblocks StorageOrderRepo
@@ -98,7 +97,7 @@ Build `1.19`. **2** save containers already answered (DNSM=cache, DummyNumbersSt
 - `Spelunky[16]` -- unblocks BigFishBonusRepo, BubbaCharismaBonusRepo, BubbaGiftRepo, BubbaMegafleshRepo, ClamworksBonusRepo, DancingCoralBonusRepo, ElixirRepo, TomeEpilogueBonusRepo, TunnelRepo
   - w12: `For_the_current_player,_{%_of_all_stami…, Highlights_an_area_on_the_floor._@_The_…, Gives_the_current_player_a_50%_chance_t…, Boosts_your_amber_gain_by_+{%_per_10_st…, Boosts_POW_to_5x_your_normal_amount._@_…, For_the_next_2_depths,_whenever_an_obje…, …`
 - `Spelunky[23]` -- unblocks BigFishBonusRepo, BubbaCharismaBonusRepo, BubbaGiftRepo, BubbaMegafleshRepo, ClamworksBonusRepo, DancingCoralBonusRepo, ElixirRepo, TomeEpilogueBonusRepo, TunnelRepo
-  - w9: `+{%_Daily_Reef_Coral, +{%_Spelunking_POW, +{%_Spelunking_Amber_gain, }x_Class_EXP_gain, +{%_Research_EXP, +{%_who_knows, …`
+  - w9: `+{%_Daily_Reef_Coral, +{%_Spelunking_POW, +{%_Spelunking_Amber_gain, }x_Class_EXP_gain, +{%_Research_EXP, +{%_Minehead_DMG潤Money, …`
 - `Spelunky[27]` -- unblocks BigFishBonusRepo, BubbaCharismaBonusRepo, BubbaGiftRepo, BubbaMegafleshRepo, ClamworksBonusRepo, DancingCoralBonusRepo, ElixirRepo, TomeEpilogueBonusRepo, TunnelRepo
   - w9: `Pearls_you_find_are_worth_$_instead_of_…, Increases_the_total_number_of_clams_on_…, Pearls_have_a_$%_chance_to_be_worth_10x…, Boosts_pearl_value_based_on_your_Multik…, All_upgrades_are_$%_cheaper, Clams_now_drop_pure_pearls!_These_are_w…, …`
 - `Spelunky[35]` -- unblocks BigFishBonusRepo, BubbaCharismaBonusRepo, BubbaGiftRepo, BubbaMegafleshRepo, ClamworksBonusRepo, DancingCoralBonusRepo, ElixirRepo, TomeEpilogueBonusRepo, TunnelRepo
@@ -126,7 +125,7 @@ Build `1.19`. **2** save containers already answered (DNSM=cache, DummyNumbersSt
 
 ## Unnamed columns still open
 
-**188** placeholder fields across **53** repositories, on **182** distinct columns of **51** sections. Asked per column, because a column two models both read is one question and not two.
+**193** placeholder fields across **55** repositories, on **187** distinct columns of **53** sections. Asked per column, because a column two models both read is one question and not two.
 
 The sampled values live here rather than in the public document. The person that one is written for wrote the tables, so naming a table and pointing at a position is the whole question; the person reading this one is trying to work out what the column is, and needs to see it.
 
@@ -161,8 +160,11 @@ The sampled values live here rather than in the public document. The person that
 ### `ArmoryUpg`
 
 - `ArmoryUpg` column 3 -- TieredUpgrade.x1 (ArmoryUpgradeRepo)
+  - `0`, `0`, `0`, `0`, `0`, `0`
 - `ArmoryUpg` column 7 -- TieredUpgrade.x2 (ArmoryUpgradeRepo)
+  - `0`, `0`, `0`, `0`, `0`, `0`
 - `ArmoryUpg` column 8 -- TieredUpgrade.x3 (ArmoryUpgradeRepo)
+  - `0`, `0`, `0`, `0`, `0`, `0`
 
 ### `BubbaUpg`
 
@@ -228,7 +230,7 @@ The sampled values live here rather than in the public document. The person that
 ### `CompanionDB`
 
 - `CompanionDB` column 3 -- Companion.x1 (CompanionRepo)
-  - `-53`, `-31`, `-26`, `-19`, `-6`, `0`
+  - `-66`, `-31`, `-26`, `-19`, `-6`, `0`
 - `CompanionDB` column 4 -- Companion.x2 (CompanionRepo)
   - `-22`, `6`, `16`, `20`, `0`, `0`
 - `CompanionDB` column 5 -- Companion.x3 (CompanionRepo)
@@ -324,6 +326,11 @@ The sampled values live here rather than in the public document. The person that
 - `GuildBonuses` column 5 -- GuildBonus.x2 (GuildBonusRepo)
   - `100`, `50`, `50`, `50`, `50`, `50`
 
+### `HoleFountUPG`
+
+- `HoleFountUPG` column 2 -- FountainUpgrade.x1 (FountainUpgradeRepo)
+  - `85,169`, `171,145`, `390,86`, `301,161`, `229,171`, `326,223`
+
 ### `HolesBuildings`
 
 - `HolesBuildings` column 1 -- HoleBuilding.x1 (HoleBuildingRepo)
@@ -379,6 +386,13 @@ The sampled values live here rather than in the public document. The person that
 - `MineheadUPG` column 4 -- SushiStationUpgrade.x1 (MineheadUpgradeRepo)
   - `0`, `0`, `0`, `0`, `0`, `0`
 
+### `NjEQ`
+
+- `NjEQ` column 1 -- NinjaItem.x1 (NinjaItemRepo)
+- `NjEQ` column 3 -- NinjaItem.x2 (NinjaItemRepo)
+- `NjEQ` column 4 -- NinjaItem.x3 (NinjaItemRepo)
+- `NjEQ` column 5 -- NinjaItem.x4 (NinjaItemRepo)
+
 ### `Occurrences`
 
 - `Occurrences` column 1 -- Occurrence.x1 (OccurrenceRepo)
@@ -397,10 +411,15 @@ The sampled values live here rather than in the public document. The person that
 ### `OrbletMarket`
 
 - `OrbletMarket` column 1 -- OrbletMarketUpgrade.x1 (OrbletMarketRepo)
+  - `2`, `3`, `5`, `10`, `25`, `20`
 - `OrbletMarket` column 2 -- OrbletMarketUpgrade.x2 (OrbletMarketRepo)
+  - `50`, `1.08`, `1.120`, `1.250`, `1.250`, `1.125`
 - `OrbletMarket` column 3 -- OrbletMarketUpgrade.x3 (OrbletMarketRepo)
+  - `5`, `200`, `100`, `50`, `50`, `100`
 - `OrbletMarket` column 4 -- OrbletMarketUpgrade.x4 (OrbletMarketRepo)
+  - `1`, `5`, `1`, `1`, `4`, `1`
 - `OrbletMarket` column 5 -- OrbletMarketUpgrade.x5 (OrbletMarketRepo)
+  - `1`, `1`, `1`, `4`, `1`, `1`
 
 ### `Owlz`
 
@@ -450,9 +469,13 @@ The sampled values live here rather than in the public document. The person that
 ### `RoyalResources`
 
 - `RoyalResources` column 0 -- RoyalResource.x1 (RoyalResourceRepo)
+  - `93`, `197`, `327`, `343`, `467`, `395`
 - `RoyalResources` column 1 -- RoyalResource.x2 (RoyalResourceRepo)
+  - `361`, `151`, `115`, `281`, `403`, `198`
 - `RoyalResources` column 2 -- RoyalResource.x3 (RoyalResourceRepo)
+  - `1000000`, `15000`, `1500`, `50000`, `50000`, `30000`
 - `RoyalResources` column 3 -- RoyalResource.x4 (RoyalResourceRepo)
+  - `5`, `3`, `3`, `3`, `5`, `0`
 
 ### `SigilDesc`
 

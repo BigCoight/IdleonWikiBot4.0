@@ -487,20 +487,29 @@ class TestCorroboration:
             assert entry.source in {"write", "idleon-efficiency", "developer"}
 
     def test_a_disagreement_is_kept_rather_than_resolved(self) -> None:
-        # 11 of the 143. Neither side is quietly preferred -- the transcription
-        # keeps the name, and what the write says sits beside it.
+        # Neither side is quietly preferred -- the transcription keeps the name,
+        # and what the write says sits beside it. The count is not pinned: the
+        # report recomputes agreement against the bundle on every run, so these
+        # three fields are a snapshot a round happened to record, and a later
+        # round that records none of them has not made a disagreement go away.
         unmatched = [e for e in save_indexes().values() if e.unmatched]
-        assert len(unmatched) == 11
+        assert unmatched
         for entry in unmatched:
             assert entry.corroborated_by == "write"
             assert entry.name and entry.write_evidence
 
     def test_a_slot_no_write_reaches_claims_no_corroboration(self) -> None:
-        # 26 are read but never written, which is where write-inference
-        # stops.
-        quiet = [e for e in save_indexes().values() if not e.corroborated_by]
-        assert len(quiet) == 26
-        assert not any(e.unmatched for e in quiet)
+        # The invariant, not the census: an entry that says a write reaches it
+        # has to show which write, and one that says nothing does must not also
+        # claim the two disagree. Without this an entry could carry
+        # `unmatched = true` with nothing to be unmatched against, which reads
+        # as a finding and is an empty field.
+        for entry in save_indexes().values():
+            if entry.corroborated_by:
+                assert entry.write_evidence
+            else:
+                assert not entry.unmatched
+                assert not entry.write_evidence
 
     def test_nothing_was_promoted_on_the_way_through(self) -> None:
         # Recording evidence is not agreeing with it. Confirmation stays the

@@ -5,7 +5,13 @@ from __future__ import annotations
 from pathlib import Path
 
 from idleonwikibot.core.tools.assets import asset_families
-from idleonwikibot.core.tools.assets.asset_family_report import _preamble, write_report
+from idleonwikibot.core.tools.assets.asset_family_report import (
+    _claim,
+    _preamble,
+    _toml,
+    answered_outright,
+    write_report,
+)
 
 
 def test_tables_near_reads_both_shapes_of_attribute_access() -> None:
@@ -89,3 +95,34 @@ def test_no_exclusion_is_claimed_when_there_is_none() -> None:
     # noise that trains the reader to skip the paragraph that matters.
     text = "\n".join(_preamble(confirmed=set(), pending=[], covered=0, settled={}))
     assert "already named some other way" not in text
+
+
+def test_a_family_larger_than_its_table_is_a_question_not_an_answer() -> None:
+    # `_covers` lets a family run four files past its table, which on a six-row
+    # table is two thirds too many. Calling that "the game's own answer, wants
+    # only a sanity check" is how a size coincidence gets confirmed by a reader
+    # who trusted the wording.
+    family = asset_families.Family(
+        prefix="ChestB",
+        indexes=set(range(1, 11)),
+        by_section=["Colosseum"],
+        by_section_rows={"Colosseum": 6},
+    )
+
+    assert not answered_outright(family)
+    assert "What are the extra 4 pictures?" in _claim(family)[0]
+    assert 'repo = "?"' in _toml(family)
+
+
+def test_one_file_per_row_is_still_offered_outright() -> None:
+    # The surplus test must not demote the candidates the game really has
+    # answered, or a round of four becomes a round of none.
+    family = asset_families.Family(
+        prefix="Sushi",
+        indexes=set(range(63)),
+        by_section=["Sushi"],
+        by_section_rows={"Sushi": 63},
+    )
+
+    assert answered_outright(family)
+    assert 'repo = "SushiRepo"' in _toml(family)

@@ -168,21 +168,46 @@ def _toml(family: Family) -> list[str]:
         "```toml",
         "[[family]]",
         f'prefix = "{family.prefix}"',
-        f'repo = "{family.by_section[0]}Repo"' if family.by_section else 'repo = "?"',
+        f'repo = "{family.by_section[0]}Repo"' if answered_outright(family) else 'repo = "?"',
         f"offset = {family.offset}" if family.offset is not None else "offset = ?",
-        'evidence = "code"' if family.by_section else 'evidence = "?"',
+        'evidence = "code"' if answered_outright(family) else 'evidence = "?"',
         "```",
         "",
     ]
 
 
+def answered_outright(family: Family) -> bool:
+    """Whether the game has answered this one outright.
+
+    It has when a repository whose section is read beside the filename holds
+    exactly as many rows as the family has files. A surplus means the family is
+    not one picture per row, and what the extras are is a question a person has
+    to answer -- so the entry to paste keeps its `?` rather than naming a
+    repository the counts do not agree with.
+    """
+    candidate = family.by_section[0] if family.by_section else None
+    return candidate is not None and family.by_section_rows.get(candidate) == (
+        family.members
+    )
+
+
 def _claim(family: Family) -> list[str]:
     """The one sentence that says how strong this proposal actually is."""
     if family.by_section:
+        candidate = family.by_section[0]
+        rows = family.by_section_rows.get(candidate)
+        if rows == family.members:
+            return [
+                f"The game reads **{candidate}**'s own section where it builds "
+                f"this filename, and there is one file for each of its {rows} "
+                "rows. This is the game's own answer and wants only a sanity "
+                "check."
+            ]
         return [
-            f"The game reads **{family.by_section[0]}**'s own section where it builds "
-            "this filename, and the family is the right size for it. This is the "
-            "game's own answer and wants only a sanity check."
+            f"The game reads **{candidate}**'s own section where it builds this "
+            f"filename, but the family has {family.members} files for its "
+            f"{rows} rows. What are the extra "
+            f"{(family.members - rows) if rows is not None else 0} pictures?"
         ]
     if family.reads:
         reads = ", ".join(f"`{r}`" for r, _ in family.reads.most_common(2))

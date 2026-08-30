@@ -566,3 +566,60 @@ dying:   setCurrentFrame(0 | this._DeathFrame)
 - `str(False)` is a five-character truthy string that reads as a real build id
   right up to the moment something uses it. Both optional fields go through one
   reader now.
+
+---
+
+## The size test, and the sweep that finished
+
+**196. A family with more files than its table is a question, not an answer.**
+- `_covers` admits a family up to `max(4, rows // 10)` files past its table, and
+  the report then called any survivor *"the game's own answer and wants only a
+  sanity check"*. On a six-row table that floor admits ten files.
+- Measured on 1.20c: `ChestB` is 10 files for `ColosseumRepo`'s **6** rows,
+  offered in the same words as `Sushi`'s 63 for 63.
+- **The threshold is not moved.** It also decides which repositories are listed
+  as candidates at all, so changing it changes 269 families' evidence at once.
+  What changed is that both counts are printed, and the settled wording, the
+  pasteable entry and the ready-to-confirm list are reserved for one file per
+  row. A surplus keeps its `?`, which is the marker for a field nothing proved.
+- Four stand as answered outright on 1.20c: `Sushi` 63/63, `SushiUpg` 45/45,
+  `RGres` 80/80, `HoleUIbuildUpg` 107/107.
+
+**197. The reference is swept per key, and a slot is named at the depth it is read.**
+- Measured on 1.20c: **23** of `idleon-efficiency`'s raw save keys carry a
+  literal-index read, and **all 23 map one-to-one onto an engine attribute** in
+  `_savekeys.json`. Five had been transcribed and `Spelunk` was 3 sites of 17.
+  The atlas goes **143 entries across 5 containers to 227 across 22**.
+- **Reading rather than parsing caught the correction.** `Spelunk[13]` was
+  recorded as *"Epilogue unlocks"* from `spelunk[13][2]` in `tome.tsx:279` — one
+  cell of a row, named over the whole row. `coralReef.tsx:67` reads `Spelunk[13]`
+  as the Coral Reef upgrade levels. Both are kept, at the depths they are true
+  of. This is `Holes[11]` a second time and the same rule catches it.
+- **A container read only through a variable index cannot be written down.**
+  `Territory` is read as `territory[0]` and `[1]` inside a `forEach` over its
+  rows, so the slots are a column of *every* row and a literal path cannot say
+  that. It is the twenty-third key, and it is recorded in the override file
+  rather than left as a gap nobody would notice.
+- Agreement with the write inference: **144 of 227 reached independently, 83
+  never written at all, 13 disagreeing** — 63% against the first sweep's 82%,
+  because the new containers are read far more than they are written. Three of
+  the 13 are a slot the game stores as letters against a write from
+  `Number2Letter`, which agrees in substance and fails only the word test.
+- **A slot read two ways in one file is still left out.** `Dream[2]` is
+  `numberOfActiveChallenges` at `equinox.tsx:269` and upgrade 0's level at
+  `:260`; the two agree in substance -- that upgrade's own text says its level is
+  the cloud count -- and it is still not proposed, because the rule that catches
+  `OptLacc[230]` has to hold where the reading looks harmless. `Dream[0]` is
+  proposed; the conflict is reported, not resolved.
+
+**198. A row key that is also a picture's filename is the strongest family evidence there is, and `AssetRepo` has no route for it.**
+- Measured: **all 87 keys of `NjEQ` are asset filename stems** — `NjItem0` beside
+  `NjItem0.png`. Five open families (`NjItem` 15, `NjTr` 25, `NjTrP` 23, `NjWep`
+  9, `NjGem` 8) are exactly its key-prefix groups.
+- A family binding cannot use it: a binding maps `family + index` to a row **by
+  position**, and one repository holds all 87 rows, so only the first prefix
+  would line up. The routes `AssetRepo` has are the item table, the monster
+  table, `resources.mbs`, the sprite sheet, the scene table and a confirmed
+  family binding. **None of them is "a repository whose key is this stem".**
+- Recorded rather than built: a seventh naming route is a decision, and the four
+  earlier ones each carry a rule about which beats which.
