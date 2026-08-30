@@ -9,11 +9,8 @@ from __future__ import annotations
 
 from idleonwikibot.core.logic.blocks import _parse, _render, negated
 from idleonwikibot.core.logic.guards import property_guards
-from idleonwikibot.core.logic.simplify import (
-    _overwritten_path,
-    rename_hoists,
-    simplify,
-)
+from idleonwikibot.core.logic.simplify import rename_hoists, simplify
+from idleonwikibot.core.logic.simplify_hoists import _overwritten_path
 
 
 class TestContainerAlias:
