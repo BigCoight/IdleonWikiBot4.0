@@ -39,6 +39,27 @@ nobody can define is a plausible name with a decimal point on it.
 | 0.4 | two routes, and they disagree | 14 |
 | 0.2 | one weak route, which names no name | 1671 |
 
+### One row from each band
+
+What the routes actually saw, on a real row. A band explained only in
+the abstract is a number nobody can check.
+
+**0.9 -- two independent routes agree.** `save.OptionsListAccount[464]` is proposed as **Clamworks promotion level**, from `idleon-efficiency`, naming 5 (save slot).
+
+> `clamWork.promoLevel = optionList[464]`, data/domain/world-7/clamworks.tsx:72. · the game writes this slot; the slot is stepped from its own contents, so it is a running count · written in `_customBlock_OnPlayStart4`, `_event_10`
+
+**0.7 -- one strong route.** `HoleUIbuildUpg` is proposed as **HoleBuilding**, from `filename`, naming 107 (asset family).
+
+> the game reads `HoleBuilding`'s section where it builds this filename; one file for each of its rows
+
+**0.4 -- two routes, and they disagree.** `save.Rift[0]` is proposed as **Rift level**, from `idleon-efficiency`, naming 13 (save slot).
+
+> `rift.level = riftData[0]`, data/domain/world-4/rift.tsx:336. · the game writes this slot from `PixelHelperActor` · written in `_customBlock_OnPlayStart2`, `_event_01secsailing`
+
+**0.2 -- one weak route, which names no name.** `FarmCrop` carries no name, from `sites`, naming 330 (asset family).
+
+> the bundle builds this filename in `removeitems`, `FarmingStuffs.CropSCbonus`, `CloudSAVE`, reading `FarmCrop`, `FarmUpg`, `AchieveReg` nearby
+
 ## save slot
 
 1191 to review, 1079 nothing reaches.

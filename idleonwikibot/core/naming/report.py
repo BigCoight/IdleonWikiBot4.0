@@ -94,10 +94,53 @@ def render(table: Table) -> str:
     for score in sorted(bands, reverse=True):
         out.append(f"| {score:.1f} | {_band(score)} | {bands[score]} |")
 
+    out += _worked_examples(table)
+
     for subject in table.subjects:
         rows = table.of(subject)
         out += _subject(subject, rows)
     return "\n".join(out) + "\n"
+
+
+def _worked_examples(table: Table) -> list[str]:
+    """One real row from each band, with what its routes actually saw.
+
+    A band explained only in the abstract is a number nobody can check. These
+    are the highest-scoring row of each band -- so the example is one somebody
+    would actually meet at the top of the queue -- and between them they say
+    what each band is worth better than the definition does.
+
+    The strongest band would otherwise appear nowhere: an agreed row scores
+    *low* by construction, so it sits past the end of every listing.
+    """
+    best: dict[float, Row] = {}
+    for row in table.rows:
+        if row.verdict is not Verdict.PROPOSED:
+            continue
+        held = best.get(row.confidence)
+        if held is None or row.score > held.score:
+            best[row.confidence] = row
+    if not best:
+        return []
+    out = [
+        "",
+        "### One row from each band",
+        "",
+        "What the routes actually saw, on a real row. A band explained only in",
+        "the abstract is a number nobody can check.",
+    ]
+    for score in sorted(best, reverse=True):
+        row = best[score]
+        out += [
+            "",
+            f"**{score:.1f} -- {_band(score)}.** `{row.key}` "
+            + (f"is proposed as **{row.name}**" if row.name else "carries no name")
+            + f", from `{row.source or 'nothing'}`, naming {row.impact}"
+            + f" ({row.subject}).",
+            "",
+            f"> {row.evidence or row.note or 'no evidence recorded'}",
+        ]
+    return out
 
 
 def _subject(subject: str, rows: list[Row]) -> list[str]:
