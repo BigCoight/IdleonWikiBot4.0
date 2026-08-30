@@ -43,6 +43,15 @@ release that made the move says so in its own entry.
 
 ---
 
+## 4.44.1 — 2026-08-30
+
+- Task 45 absorbs the two defects Task 43 found and was told not to fix: bare
+  `logic` resolves the installed build by hash instead of the newest capture, so
+  Rule 4 is implemented in five commands of six; and `sections-diff 1.20b 1.20c`
+  prints `1.20a -> 1.20c`, the right comparison under the wrong name.
+- Board tidied: the value check reads **973 of 1,070**, not the 865 it carried
+  from before Task 37; a duplicated counters line removed; Task 44 unblocked.
+
 ## 4.44.0 — 2026-08-30
 
 - **1.20c captured, and named by the code rather than by hand.** `update` with no
