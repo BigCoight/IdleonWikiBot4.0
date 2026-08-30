@@ -1,15 +1,14 @@
 """``recover`` -- find a lost build's manifest id, and state the command for it.
 
-The archive holds one capture. Decision 85 said a lost bundle cannot be
-re-fetched, and this command exists to test that: Steam serves a depot by
-manifest id to an account that owns the game, and Steam's own cache on this
-machine already knows some of those ids.
+A lost bundle can sometimes be re-fetched: Steam serves a depot by manifest id
+to an account that owns the game, and Steam's own cache on the machine already
+knows some of those ids. This finds them.
 
 **It never downloads anything.** The fetch is `download_depot` in the Steam
 client's own console, against the session already logged in there -- nothing
 installed, no credential typed anywhere new. This states the command and prints
-where the result lands. Decision 153's shape, applied where the risk is
-somebody else's account rather than the archive.
+where the result lands: **it states the command and a person runs it**, because
+the risk here is somebody's account rather than the archive.
 """
 
 from __future__ import annotations

@@ -1,7 +1,7 @@
 """``archive`` -- inspect and fill the version archive.
 
-Four subcommands over the one directory that cannot be rebuilt from anything
-(decision 50). ``list`` says what is held, ``capture`` files a version that has
+Four subcommands over the one directory that cannot be rebuilt from anything.
+``list`` says what is held, ``capture`` files a version that has
 already been extracted and exported, ``relabel`` renames one and ``forget``
 removes it from the register.
 
@@ -52,9 +52,9 @@ def _add_capture(inner: argparse._SubParsersAction[argparse.ArgumentParser]) -> 
     )
     # `--version` is the name the capture goes under; `--from` is which
     # extracted directory to file. They are two different things and this is the
-    # one command that needs both (decision 175). `--label` is retired: the
-    # archive's identity is the hash, so the only thing a person names is the
-    # build, and that word is `--version` everywhere.
+    # one command that needs both. There is no `--label`: the archive's
+    # identity is the hash, so the only thing a person names is the build, and
+    # that word is `--version` everywhere.
     grab.add_argument(
         "--version",
         help="What to call this capture, e.g. 1.21. Omit it: the extracted "
@@ -233,8 +233,8 @@ def _capture_label(
     """What this capture goes under: given, derived, or deliberately nothing.
 
     Derivation reads the extracted build's own `RANDOlist`, the same evidence
-    `update` uses -- but **without** the hotfix lettering `update` gets
-    (decision 175). `update` reads the *installed* build, which is by definition
+    `update` uses -- but **without** the hotfix lettering `update` gets.
+    `update` reads the *installed* build, which is by definition
     the newest thing Steam has, so "the next unused letter" is a safe claim
     there. Here the directory being filed may be a recovered build from any
     point in the sequence, and a wrong letter puts it in the wrong place in

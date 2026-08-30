@@ -4,7 +4,7 @@ Not a data function, so it is not one of the section pass's candidates -- but it
 is a table the game ships, and treating it as a section means it appears in the
 manifest and in the patch-day diff like everything else.
 
-**Each image carries two hashes** (decision 91). ``hash`` is the hash of the bytes
+**Each image carries two hashes.** ``hash`` is the hash of the bytes
 as the pak stores them, which is the identity and is what every archived manifest
 and every blob filename already keys on. ``imageHash`` is the hash of the picture
 those bytes decompress to. Neither answers on its own the question a reader
@@ -98,7 +98,7 @@ def _digests(asset: Asset, pak: Pak) -> dict[str, str | None]:
 
     ``imageHash`` is written only for assets that are actually stored compressed.
     Writing it equal to ``hash`` for the rest would look like a checked fact and
-    be a restatement of the same one, which decision 22 is precisely about.
+    be a restatement of the same one.
     """
     if asset.position is None:
         return {"hash": None}

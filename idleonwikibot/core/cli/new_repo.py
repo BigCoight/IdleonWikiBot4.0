@@ -2,7 +2,7 @@
 
 `docs/adding-a-data-type.md` says the whole workflow is *write a model, write a
 repository, done*. This writes the first draft of both, plus the test, from the
-game's own data (decision 179).
+game's own data.
 
 **The boilerplate was never the slow part.** Reading row 0 and working out what
 column 3 means is. So this does not emit a blank skeleton: it reads the real
@@ -15,8 +15,8 @@ looks like a `Count` and a column of `"0"` looks like a `Flag`, and both
 readings are wrong often enough to matter -- `lvReqToCraft` is an integer for
 craftable items and the string `DUNGEON` for 82 others, and 3.0 forced the whole
 field through an integer type that returned `-1`, so all 82 silently recorded a
-crafting level of -1. Decision 22 is the rule: a plausible answer in the wrong
-place is worse than a blank, because it looks like somebody decided.
+crafting level of -1. **A plausible answer in the wrong place is worse than a
+blank**, because it looks like somebody decided.
 
 So every generated field carries `DisplayText` and a `TODO` naming what the game
 actually had there. The file does not pretend to be finished.

@@ -3,11 +3,10 @@
 Two roots, and the distinction between them is the point. :data:`PACKAGE_ROOT` is
 this package; :data:`REPO_ROOT` is the checkout that contains it. They differ by
 one level, and at a call site that difference is invisible -- which is exactly how
-a root comes to resolve somewhere plausible and wrong. Before the collapse into
-one package (decision 102) twelve modules each spelled out their own
-``Path(__file__).resolve().parent.parent / ...``; the same expression now means
-two different things depending on where the module sits, so it is written here
-instead of by feel.
+a root comes to resolve somewhere plausible and wrong.
+``Path(__file__).resolve().parent.parent / ...`` means two different things
+depending on how deep the module sits, so every root is written here once instead
+of spelled out by feel in twelve places.
 
 The second distinction is the one the layout exists to teach.
 :data:`GENERATED_ROOT` can be deleted at any moment and rebuilt from the installed
@@ -65,9 +64,9 @@ RUN_LOG = GENERATED_ROOT / "runs.jsonl"
 ARCHIVE_ROOT = REPO_ROOT / "archive"
 
 #: Hand-maintained TOML: anything a human worked out and confirmed. Inside the
-#: package, not beside it (decision 115): being hand-edited was the argument for
-#: keeping it at the root, and it loses to these being data the package needs in
-#: order to run at all, exactly as `templates/` is. `versions.toml` is written by
+#: package, not beside it: being hand-edited is an argument for keeping it at
+#: the root, and it loses to these being data the package needs in order to run
+#: at all, exactly as `templates/` is. `versions.toml` is written by
 #: `capture` as well as read, so it was never purely hand-maintained either.
 OVERRIDES_DIR = PACKAGE_ROOT / "overrides"
 
@@ -81,7 +80,7 @@ OVERRIDES_DIR = PACKAGE_ROOT / "overrides"
 DOCS_ROOT = REPO_ROOT / "docs"
 
 #: What the tools write for a human to read: a ranked proposal with its
-#: evidence, never a binding (decision 21). Inside the package rather than in
+#: evidence, never a binding. Inside the package rather than in
 #: `docs/`, because `docs/` is the manual and none of these are that -- a reader
 #: who wants to *use* the tool never opens one. `reports/README.md` says which
 #: tool writes which file, and that they are never hand-edited.
@@ -95,7 +94,7 @@ REPORTS_ROOT = PACKAGE_ROOT / "reports"
 #: and cannot prove, which is the part that gets forgotten.
 OUTSIDE_DATA = REPO_ROOT / "outside_data"
 
-#: Four cloud saves of one account, five months apart (Task 35).
+#: Four cloud saves of one account, five months apart.
 SAVES_ROOT = OUTSIDE_DATA / "saves"
 
 #: 431 answers the running game gave to calls on its own functions.
@@ -104,16 +103,16 @@ ORACLE_ROOT = OUTSIDE_DATA / "oracle"
 # The *game's* patch notes have no root of their own. `update` writes one page
 # per build to `EXPORTED_ROOT / <label> / "changelog.md"`, beside that build's
 # repo, list, ts and logic output, so everything one capture produced sits in one
-# directory. They were committed at `docs/changelog/` until decision 115; they
-# are output like the rest of this tree now, and the comparison can be run again
-# from the archive whenever a page is wanted back.
+# directory. They are output like the rest of this tree rather than committed
+# documentation, and the comparison can be run again from the archive whenever a
+# page is wanted back.
 #
 # Not `RELEASES.md`, which is this project's own history -- two things called
 # changelog in one repository is a trap every future reader walks into once.
 
 #: Unreleased change fragments, one per task, which `release` folds into
 #: `RELEASES.md` on `main` after a merge. Under `.claude/` because a task worker
-#: writes them and nothing else reads them (decision 115).
+#: writes them and nothing else reads them.
 CHANGES_ROOT = REPO_ROOT / ".claude" / "changes"
 
 #: jinja2 templates. Part of the code, so inside the package -- and inside the

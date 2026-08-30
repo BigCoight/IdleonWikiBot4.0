@@ -2,8 +2,8 @@
 
 Four things. Three HTML pages -- the changelog, the rule browser, the data
 browser -- each backed by a small JSON API the page's own script fetches and
-searches client-side (decision 42: a served page can hand a browser its own
-data; a ``file://`` one cannot). Every route calls straight into
+searches client-side -- a served page can hand a browser its own data and a
+``file://`` one cannot. Every route calls straight into
 :mod:`app.views`, which calls straight into the same modules the CLI does;
 nothing here computes game data of its own.
 
@@ -258,8 +258,8 @@ class Handler(BaseHTTPRequestHandler):
         as a typo.
         """
         spec = commands.find(" ".join(parts))
-        # `--version` names an archived build under decision 172, so the form
-        # offers the labels rather than a free text box (awkwardness 7). What
+        # `--version` names an archived build, so the form offers the labels
+        # rather than a free text box. What
         # each capture can actually serve goes with them: a label whose capture
         # holds no rules is a real answer to "why did that not work", and
         # showing it here is cheaper than finding out from a failed run.
@@ -346,8 +346,8 @@ class Handler(BaseHTTPRequestHandler):
         """One stored image, as a picture rather than as the pak stored it.
 
         The pak keeps its contents compressed, so a blob read straight off disk
-        is a gzip stream under a `.png` name -- all 16,232 of them (decision 66),
-        which is why no preview in this app has ever rendered. `picture_bytes`
+        is a gzip stream under a `.png` name -- all 16,232 of them, which is
+        why a preview reading one directly renders nothing. `picture_bytes`
         unpacks and caches, so the second request for the same image is a file
         read.
         """

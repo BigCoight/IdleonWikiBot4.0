@@ -227,10 +227,9 @@ def load_bundle(
             # An `app.asar` handed over as the bundle. Read what is in it rather
             # than the container: hashing the container produces a sha256 that
             # is not the build's identity, and since the identity is what the
-            # archive keys on (decision 27), the capture files a real build
-            # under a name nothing else will ever agree with. Two recovered
-            # builds were extracted this way on 2026-08-28 and one of them was
-            # reported as an unrecorded build when it was 1.20 all along.
+            # archive keys on, the capture files a real build under a name
+            # nothing else will ever agree with -- and the build is then
+            # reported as unrecorded when it is already held.
             return BundleSource(
                 data=inside,
                 origin=f"{bundle}!/{'/'.join(BUNDLE_PATH)}",

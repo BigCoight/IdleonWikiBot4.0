@@ -44,7 +44,7 @@ Examples::
     python -m idleonwikibot logic --version 1.19 --markdown   # -> exported/1.19/logic/
     python -m idleonwikibot app                               # all of it, in a browser
 
-**One word per concept** (decision 172). ``--version`` is always which build,
+**One word per concept.** ``--version`` is always which build,
 and it is always resolved through the archive; a **pair** of builds is always two
 positionals; an explicit input file is always ``--bundle`` or ``--pak`` and never
 positional. On the read side ``--version`` is optional and means the newest

@@ -3,9 +3,9 @@
 Not a data function either, so it does not appear among the section pass's
 candidates -- but decoding it needs the same asset manifest and packed blob
 that :mod:`extract.assets_pass` reads. This pass re-reads the manifest itself
-rather than being handed the other pass's parsed result: the two used to be one
-bolted-together function returning a two-element list, one asset result and one
-resource result tucked inside it, which is the shape Task 04 exists to remove.
+rather than being handed the other pass's parsed result. The alternative is one
+bolted-together function returning a two-element list with an asset result and a
+resource result tucked inside it.
 Reading the manifest twice costs a few thousand cheap dict lookups against an
 extraction that also parses a 36 MB bundle, so nothing measurable is lost, and
 each pass can now report its own failure instead of one hiding behind the other.
@@ -82,7 +82,8 @@ def resource_pass(
                     # How many of them can be matched to a file by position.
                     # Written beside the list rather than inferred from it:
                     # the list carries no mark of where the scan lost count,
-                    # and naming a sheet past this is decision 139.
+                    # and a sheet named past that point is named off a list
+                    # that has slipped.
                     "aligned": resource.aligned,
                 }
                 if resource.animations

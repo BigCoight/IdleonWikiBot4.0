@@ -206,8 +206,8 @@ def _one(
     Returns:
         False when the run should stop. That is one case only: a build whose
         `RANDOlist` states no version. Walking backwards, that is the edge of
-        the era the version banner exists in, and the maintainer's call on
-        2026-08-28 is to stop at the first one rather than probe past it.
+        the era the version banner exists in, and the run stops at the first
+        one rather than probing past it.
     """
     started = time.monotonic()
     depot = _fetch(steamcmd, username, published.gid)
@@ -419,7 +419,7 @@ def _name(archive: Archive, args: argparse.Namespace, gaps: int) -> int:
 
 #: Never renamed and never treated as a build's directory. `exported/latest/` is
 #: the newest capture's data, committed and overwritten in place, and a `git
-#: diff` on it is exactly what a patch changed (decision 141).
+#: diff` on it is exactly what a patch changed.
 KEPT = frozenset({"latest"})
 
 

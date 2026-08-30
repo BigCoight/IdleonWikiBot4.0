@@ -172,8 +172,8 @@ def _render(steps: list[str]) -> str:
 def _named_step(step: str) -> bool:
     """True for a step that is a name somebody chose, not machinery.
 
-    Decision 22: a one- or two-letter step is the minifier's, and Haxe's `.h` and
-    `.length` are the language showing through rather than anything of the game's.
+    A one- or two-letter step is the minifier's, and Haxe's `.h` and `.length`
+    are the language showing through rather than anything of the game's.
     """
     return step not in (HAXE_FIELDS, LENGTH) and len(step) > 2 and step.isidentifier()
 

@@ -5,10 +5,9 @@ archive label to ``images`` and ``sprites``, a directory under
 ``generated/sections/`` to ``export`` and ``validate``, and a label for the
 annotator's overrides to ``extract`` and ``logic`` -- which read whatever bundle
 Steam happened to have on disk. The third of those wrote one build's rules into
-another build's directory once, and that is decision 90's shape in the one
-directory nothing can regenerate.
+another build's directory once, in the one directory nothing can regenerate.
 
-So it means one thing now (decision 172): **the build the archive calls that**.
+So it means one thing: **the build the archive calls that**.
 This module is where that resolution happens, and it is deliberately the only
 place, because a second answer to "which build is 1.19" is how the first defect
 came back.
@@ -25,7 +24,7 @@ That is why :func:`bundle_for` and :func:`sections_for` are separate functions
 rather than one. `bundle_for` can always deliver, from the archive, for all 49
 captures. `sections_for` cannot, and it says exactly which command rebuilds what
 is missing rather than silently spending minutes re-extracting behind a progress
-bar that claims to be doing something else (decision 176).
+bar that claims to be doing something else.
 
 ## Bare means the newest capture, and the command says which
 
@@ -96,8 +95,8 @@ class Resolution:
     """Which build a command resolved to, and how it got there.
 
     The `how` is not decoration. A reader who cannot tell an archived bundle
-    from the installed one cannot tell our own model changes from the game's,
-    which is the mistake decision 90 came from.
+    from the installed one cannot tell this project's own model changes from
+    the game's.
     """
 
     #: The label this run is operating under.
@@ -253,10 +252,9 @@ def sections_for(
     The archive resolves the *name* -- so a typo is caught and a bare command
     gets the newest capture -- but the *input* is still
     ``generated/sections/<label>/``, because raw sections are the one thing a
-    capture does not hold. Re-extracting silently was the alternative and it was
-    rejected (decision 176): `export` already takes minutes over 150
-    repositories, and a run that quietly does a different job first is a
-    progress bar lying by omission.
+    capture does not hold. **Re-extracting silently is not the alternative**:
+    `export` already takes minutes over 150 repositories, and a run that quietly
+    does a different job first is a progress bar lying by omission.
 
     Raises:
         NotExtracted: If the directory is not there. The message names the

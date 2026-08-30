@@ -1,7 +1,7 @@
 """``images`` -- write a captured version's art out under names a person can read.
 
 The archive stores every picture content-addressed, which is what lets a redrawn
-icon be spotted (decision 30) but leaves the files named by their hash. This
+icon be spotted but leaves the files named by their hash. This
 command reverses that for one capture, using the asset catalogue's names.
 """
 

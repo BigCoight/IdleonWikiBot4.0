@@ -59,8 +59,8 @@ def union_name(model: type[Model]) -> str:
 def row_models(repo: Repository[Any]) -> list[type[Model]]:
     """The distinct model classes a repository actually produced, base first.
 
-    Usually one. `SpecificItemRepo` builds twenty, chosen per row by ``typeGen``
-    (decision 57), and every one of them has fields the base does not -- so the
+    Usually one. `SpecificItemRepo` builds twenty, chosen per row by
+    ``typeGen``, and every one of them has fields the base does not -- so the
     export has to describe all twenty rather than assert them all as the base
     and hand `tsc` excess properties.
     """

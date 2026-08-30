@@ -5,7 +5,7 @@ commands get a bar: ``export`` over ~150 repositories, ``images`` over ~15,000
 files, ``sprites`` over 219 sheets. Everything else prints the **name of the
 step it is on** and no bar at all.
 
-**That distinction is the whole module** (decision 180). A bar filling at a
+**That distinction is the whole module.** A bar filling at a
 made-up rate is a lie about the one thing the reader is watching it for, and it
 is a worse lie than silence, because silence does not claim to know. `extract`
 is the clearest case: it *discovers* candidates rather than being told about

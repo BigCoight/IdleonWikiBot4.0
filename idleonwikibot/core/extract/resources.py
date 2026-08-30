@@ -212,8 +212,8 @@ def _animations(record: bytes) -> tuple[tuple[Animation, ...], int]:
     **The order is the whole value of this list**, because the caller matches
     the *k*th animation to the *k*th sheet that ships. So an animation walked
     past is not one name missing. It is every name after it moved along by one,
-    and each of those is a real monster's name on another monster's picture --
-    decision 22's failure with a plausible answer in front of it.
+    and each of those is a real monster's name on another monster's picture:
+    a wrong answer with a plausible one in front of it.
 
     That is not a worry, it is what happened. Some records carry **two names in
     a row** and the signature cannot hold them::

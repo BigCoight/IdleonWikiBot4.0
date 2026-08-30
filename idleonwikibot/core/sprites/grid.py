@@ -31,8 +31,8 @@ worth the second interpretation of every sheet.
 
 Some sheets have no possible division at all: 21 of 231 on 1.20a. They get no
 GIF. Picking the least-bad grid instead produces an animation of a monster cut
-down the middle, which is decision 22's failure with pictures instead of names --
-it looks like an answer.
+down the middle: a wrong answer that looks like an answer, in pictures instead
+of names.
 """
 
 from __future__ import annotations

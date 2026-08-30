@@ -1,13 +1,13 @@
 """What four real saves can say about a numbered slot, and what they cannot.
 
-The write-inference of Task 24 stops at 848 slots the game reads and never
-writes. Nothing in the bundle decided what those hold -- the value arrived from
-the server -- so no amount of reading code will name them. A save has the values.
+Write-inference stops at 848 slots the game reads and never writes. Nothing in
+the bundle decided what those hold -- the value arrived from the server -- so no
+amount of reading code will name them. A save has the values.
 
 **A value refutes on its own. It supports only beside something the code already
 said.** That is the rule this module is built around and it is not a style
 preference: a number looks like proof, and a wrong name backed by a real number
-is more convincing and worse than a wrong name backed by nothing (decision 22).
+is more convincing and worse than a wrong name backed by nothing.
 So the strongest thing produced here is a *refutation* -- the code says this slot
 is a flag, and the save holds 45 -- and the weakest is a correlation nobody
 should bind on.
@@ -87,8 +87,7 @@ class SlotEvidence:
     per_character: str = ""
     #: Shipped sections whose row count equals this slot's list length *and*
     #: which share a word with the container's name. The length alone is a
-    #: coincidence 33 times in 34 (decision 24); the name is what makes it worth
-    #: printing.
+    #: coincidence 33 times in 34; the name is what makes it worth printing.
     matches: tuple[str, ...] = ()
 
     @property
@@ -313,7 +312,7 @@ def newest_save(saves_root: Path, version: Version) -> SaveState | None:
     """The most recently taken save in a directory, or ``None`` if there is none.
 
     By the save's own clock, never by its filename. Sorted by name,
-    ``latest.json`` comes *first* and ``live-game-2026-01-11.json`` last, so
+    ``latest.json`` comes *first* and a dated one last, so
     taking the last file gives the oldest-but-one -- which is exactly the sort
     of wrong answer that looks right, since it is still a real save with real
     numbers in it.

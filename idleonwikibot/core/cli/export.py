@@ -6,15 +6,16 @@ The two belong together because they answer the same question from opposite ends
 and reports where the two disagree. Every disagreement is meant to be explained
 rather than tolerated -- see `docs/architecture.md` for the ones that stand.
 
-**Both take ``--version`` optionally now, defaulting to the newest capture**
-(decision 177), and both say which build they chose and which directory they
-read. They are the two commands where decision 172's rule bends, and the bend is
-recorded rather than hidden: their input is ``generated/sections/<v>/``, and raw
+**Both take ``--version`` optionally, defaulting to the newest capture**, and
+both say which build they chose and which directory they read. They are the two
+commands where "``--version`` names a build the archive holds" bends, and the
+bend is recorded rather than hidden: their input is ``generated/sections/<v>/``,
+and raw
 sections are the one thing a capture does **not** hold -- everything else a
 capture keeps is derived from them. So the archive resolves the *name*, and the
 sections still come off disk. When they are not there, the message names the one
 command that rebuilds them from the archived bundle instead of spending several
-minutes doing it unasked (decision 176).
+minutes doing it unasked.
 """
 
 from __future__ import annotations
@@ -92,7 +93,7 @@ def run_export(args: argparse.Namespace) -> int:
     args.version = resolved.label
     root = args.exported_root / resolved.label
     # A real denominator: `all_repositories()` is a list, so the total is known
-    # before the first one is built (decision 180).
+    # before the first one is built.
     bar = Bar("repositories", total=0)
     summary = export_all(
         version,
@@ -120,7 +121,8 @@ def _tick(bar: Bar, done: int, total: int, name: str) -> None:
 
     The bar is built before the total is known because the caller owns the
     iteration; the first callback supplies it. Set rather than guessed -- a bar
-    that invented its own total is the thing decision 180 forbids.
+    that invented its own total would be a lie about the one thing a reader is
+    watching it for.
     """
     bar.total = total
     bar.done = done - 1
