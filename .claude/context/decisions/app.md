@@ -750,3 +750,97 @@ functions, new images, new sprites, whatever is new in the patch."*
   because the sixth took a different route to the same question.
 - The fallback to the installed build stays, for a label the archive does not
   hold. What goes is reaching it *by default*.
+
+---
+
+## The pseudocode is drawn in its kinds (Task 49, 2026-08-30)
+
+**201. One classifier, three renderers.** `logic/highlight.py` answers *what is
+this token* and nothing about how it is drawn; the written pages, the changelog
+and the app's rule browser all consume the same :class:`Kind` values, and the
+terminal consumes them as ANSI.
+- **A borrowed highlighter could not have done it.** Pygments and highlight.js
+  lex a language; this corpus is not one. `then` is on 394 lines by decision 62,
+  `is not set` on 80 by decision 65, and an index annotation on 118. A Python
+  lexer colours none of them and would have to be told to leave them alone.
+- **It starts from `logic/tokens.py`, which already existed** and which six
+  modules import. The work was a kind per token, not a tokeniser -- a dotted
+  path already came out as one token, a quoted string already came out whole.
+- **Two classifiers would disagree and nothing would fail.** Decision 150 learned
+  this on `canonical.mask`; the app's page script is where a second one would
+  have gone, so the payload carries `formula_html` built on the server instead.
+- Measured on 1.20c: **94.4% of identifier tokens get a kind.** The rest are the
+  game's own parameter letters (`t` 1,907 sites, `i`, `s`) and engine residue
+  (`ActorEvents_20`, `gameAttributes`, `_GenINFO`), and **a kind it cannot name
+  renders plain** -- decision 22 applied to a colour.
+
+**202. No fence anywhere, on any surface.** The rule pages moved from a
+` ``` ` fence to a `<pre>`, which is what the changelog already used.
+- A fence renders nothing inside it, so a fenced rule can be code or it can be
+  highlighted and **not both** -- and making the same choice on the changelog
+  would have cost Task 45's marking, which is the content there.
+- `<pre>` escapes `<`, `>` and `&` and leaves the build's own text alone, so
+  nothing reopens the escaping the fence was avoiding.
+- The maintainer reads these locally, so the one argument for a fence -- that
+  GitHub highlights one server-side while stripping `style` -- does not apply.
+
+**203. The changelog draws the change and what the change is made of, in one
+block.** Shown as three rendered options on the real `Sailing.md`; the maintainer
+chose both-in-one-block and then **"bold is not enough to distinguish it here"**,
+which was right: bold stops being findable the moment every other token has a
+colour.
+- **Three devices, chosen after seeing five rendered:** everything unmarked steps
+  back to 55% *across the whole block*, a marked run takes a translucent wash,
+  and a line holding a mark takes a coloured gutter. The maintainer's own
+  wording: *"The rest recedes, a tint and stripe. Make the tint much less
+  opaque."*
+- **The wash is `rgba` and not a flat tint.** The file carries no media query and
+  cannot know whether it will be opened on a white ground or a dark one; an alpha
+  over the reader's own background is right on both.
+- **The gutter is `inline-block`, not `block`.** Inside a `<pre>` a block-level
+  line takes its break from the box *and* from the newline after it in the file,
+  and the rule comes out double-spaced. Inline-block draws the border full height
+  and lets the file keep one source line per line of rule.
+- **The marking is untouched underneath all of it.** `<b>`, `<s>` and `<i>` still
+  carry added, removed and changed; stripped of every `style`, the block is
+  character for character what it said before. That was rendered and checked, not
+  asserted.
+- **The line is classified whole and then cut at the marks.** A mark covers a
+  slice and does not respect a token -- half of `cache.DNSM.SailzCR` can sit
+  inside a changed run -- so a run classified on its own would see
+  `cache.DNSM.Sai` and call it nothing.
+- **The wash carries no text colour.** Painting a marked run's unnamed pieces --
+  the game's own `t` and `i` -- the mark's colour would say they were a kind they
+  are not.
+
+**204. Nothing depends on hue.** Every kind is redundant with the text it covers:
+`save.`, `cache.` and `CustomLists.` are spelled out on every read (decision 65 B
+rejected dropping the prefix, and this is a second reason it was right), a string
+carries its quotes, `then` is the word *then*. Two kinds take no hue at all --
+an annotation is drawn by weight, `ours` by slant -- and the marking is emphasis
+before it is colour. **Three data roots in three hues makes this sharper rather
+than looser**: with colour removed the three are still three words.
+
+**205. A clicked table read lands on its section, never on a repository.**
+`/data?version=<label>&section=<name>` lists the repositories built from that
+section.
+- **A section is not always one repository.** Measured on 1.20c: 84 distinct
+  `CustomLists`/`CustomMaps` names over 609 reads, 76 reaching a repository and
+  **591 reads becoming links**; of those, **ten sections have two or three
+  repositories and cover 158 reads**. `Research` is `ButtonTaskRepo`, `SushiRepo`
+  and `SushiStationUpgradeRepo`. Picking one is decision 22 wearing a hyperlink.
+- It degrades rather than branching: one repository is a list of one, and the
+  page opens on it.
+- **The mapping is `crossref.repository_sections` read backwards**, not a second
+  one, so a repository that appears on one side appears on the other.
+- **The eight sections nothing is built from get no link.** The page says which of
+  *"nothing reads this"* and *"you did not ask"* it is showing, because they are
+  different answers.
+- `save.` and `cache.` are deliberately not linked: a save slot's destination is
+  the atlas, where almost nothing is confirmed, and the cache has no destination.
+
+**206. The code kinds live beside the app's own tokens, not in a palette of
+their own.** Ten `--tok-*` values in `base.html`'s existing block, so one theme
+switch still moves everything. Eight hues were needed and the app's existing
+eight held six that are free of meaning inside a block of code -- `--danger`
+says *this command destroys something*, not *this is a string*.
