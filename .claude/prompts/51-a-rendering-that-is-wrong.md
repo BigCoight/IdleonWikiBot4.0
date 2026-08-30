@@ -1,0 +1,143 @@
+# Dispatch prompt - Task 51
+
+| | |
+| --- | --- |
+| **Task** | 51 - A rendering that is wrong, and the check that cannot see it |
+| **Brief** | [`.claude/tasks/51-a-rendering-that-is-wrong.md`](../tasks/51-a-rendering-that-is-wrong.md) |
+| **Model** | **Opus** |
+| **Effort** | **M** (S under an hour, M a session, L more than one session) |
+| **Status** | **Ready.** Touches `core/logic/rewrite.py` and `core/tools/checks/`. Not beside Task 49, which is in `core/logic/`. |
+
+**Why this matters more than its size.** `ArbitraryCode.CardChanceDaily` renders
+a loop whose bound changes every iteration where the game's is fixed -- the
+inliner substituted `t = s.h[_]` into a loop whose body reassigns `s`. **The page
+says something the game does not do**, and it is published.
+
+**Why no check caught it, and why that is the real finding.** Every check this
+project has is a *drop* check or a *value* check. `against_bare` proves nothing
+was lost -- and losing a compiler temporary loses nothing it counts. The value
+check cannot run this rule at all, since it has effects in a condition. And
+`rules_against_the_game` needs a `_customBlock_` counterpart, which this rule has
+not got: its `calls` list is empty. **So "0 missing of each kind across all 1,070
+rules", the strongest guarantee in the project, is silent here by construction.**
+
+**Why this model.** The fix is small; knowing where to stop is not. The inliner
+must **refuse** rather than rewrite, and a worker that makes it cleverer instead
+of more careful will produce prettier output carrying the same class of defect
+further in. Part C has to be scoped to what is decidable on the parse tree -- a
+general "does this mean the same thing" check is the value check, which exists
+and already cannot run these rules.
+
+**The three risks worth naming at dispatch.**
+
+1. **Tidying instead of refusing.** A left-behind temporary is the correct answer
+   where the inliner cannot keep a value true. **A wrong loop is not.**
+2. **Widening into the comma-condition rendering.** Those 21 rules are a
+   separate, counted subject. Mixing them in makes the report unreadable.
+3. **Reporting the blind spot as an estimate.** Cross the real lists.
+
+Everything above is dispatch metadata and is not part of the prompt. Paste the
+block below verbatim.
+
+---
+
+```
+You are a worker agent on IdleonWikiBot 4.0 at
+C:\Users\AJZul\Desktop\IdleonWork\IdleonWikiBot4.0
+
+TASK: 51 - A rendering that is wrong, and the check that cannot see it
+BRIEF: .claude/tasks/51-a-rendering-that-is-wrong.md
+
+1. READ, then the source files your brief names.
+   - .claude/standards/coding_style.md
+   - .claude/context/decisions/logic.md -- the inline-map entry for what Task 29
+     fixed, and **why it stopped at statement position**. That boundary is why
+     this defect survived, and decision 46 is the seam it stopped at.
+   - .claude/context/state/logic.md -- the 97 rules the value check cannot run,
+     and the current numbers for all four checks.
+   - core/logic/rewrite.py -- the inliner.
+   - core/tools/checks/against_bare.py -- the shape a structural check takes
+     here, and the reason it cannot see this one.
+   - That list is complete.
+   - Measure before you believe anything. Plausible assumptions about this
+     game's data have been wrong repeatedly, and confidently.
+   - Read narrowly: `grep -n` to locate, `sed -n` for the span.
+
+2. MEASURE FIRST, and the first measurement is the blind spot.
+   - **How many rules are checked by nothing?** Cross the 97 the value check
+     cannot run against the rules `rules_against_the_game` compared. A rule in
+     neither has no check of any kind. **Report that number before anything
+     else** -- it reframes the task.
+   - Read `ArbitraryCode.CardChanceDaily` in the bundle yourself and satisfy
+     yourself the brief's reading is right. If it is not, say so.
+   - Count the self-assignment sites corpus-wide.
+
+3. ASK BEFORE WRITING CODE.
+   - The maintainer guides architecture and expects a question round first.
+   - **Show every option; do not describe it.** For the inliner's refusal, show
+     `CardChanceDaily` rendered under each candidate rule, in full.
+   - **Say what the refusal costs elsewhere** -- how many rules gain a
+     left-behind temporary, with two or three shown.
+   - **Say which you would choose and why**, then let it be overruled.
+   - Never default past a decision that is theirs.
+
+4. RECORD THE ANSWERS.
+   - Decisions -> `.claude/context/decisions/logic.md`, with the reasoning.
+   - Another worker live? Report decisions, do not number them.
+
+5. WAIT YOUR TURN, THEN BRANCH.
+   - **One working tree.** Clear only when both print nothing:
+         git status --porcelain
+         git branch --list 'task-*' --no-merged main
+   - Busy means **queued, not blocked**. Say what you wait for, then re-check:
+         while [ -n "$(git status --porcelain)$(git branch --list 'task-*' --no-merged main)" ]; do sleep 60; done
+   - Branch (safe to re-run). Never `git switch main` holding uncommitted work:
+         git switch -c task-51-<short-slug> 2>/dev/null || git switch task-51-<short-slug>
+
+6. EXECUTE, to the standards you read in step 1.
+   - **The rule that governs this task: the inliner refuses, it does not
+     rewrite.** Do not substitute a value whose base is reassigned within the
+     scope the substitution lands in. Where it cannot keep the value true it
+     leaves the temporary alone, and the rule reads `t = ...` above the loop --
+     which is what the game wrote. **A left-behind temporary is not a defect; a
+     wrong loop is.**
+   - **Extend Task 29's target rule to expression position**, but measure the
+     cost first: 29 found that *dropping* the assignment there emptied an operand
+     and left a rule ending on a bare `or`. The fix is **do not substitute into
+     the target**, not **drop the assignment**.
+   - **Part C is scoped to what is decidable on the tree** -- a loop's bound, and
+     a name substituted into a scope that reassigns its base. **Do not attempt a
+     general meaning check**; that is the value check, it exists, and it already
+     cannot run these rules.
+   - **Do not touch the 21 comma-effect conditions.** Separate subject.
+   - **Say how many rules `_rules.json` gains or loses.** It is archived and
+     `logic-diff` compares it.
+   - **Commit as you go**, by part.
+   - **Files in the tree that are not yours: leave them exactly alone.**
+
+7. VERIFY. All three pass, and you paste the output:
+         .venv/Scripts/python.exe -m pytest -q
+         .venv/Scripts/python.exe -m ruff check .
+         .venv/Scripts/python.exe -m mypy
+   - **The blind-spot count**, stated first, with how it was derived.
+   - `CardChanceDaily` rendered beside the bundle's source, with a fixed bound.
+   - The self-assignment gone corpus-wide; how many sites.
+   - The new check run over all 1,070 rules, **reporting what it found including
+     zero**, which is a real result.
+   - How many rules changed in `_rules.json`, and `against_bare` still **0
+     missing** of each kind.
+
+8. UPDATE `.claude/MASTER_STATE.md` -- your row, any new questions.
+   - Measurements go to `.claude/context/state/logic.md`.
+
+9. FINISH: write `.claude/changes/51-<slug>.md`, then commit, merge and release.
+   - `bump: patch` for the fix; **`format: false`** -- this is rendering, and
+     `_rules.json`'s shape does not change even though its content may.
+   - **Never edit `RELEASES.md`.** You declare a level; the merge assigns a number.
+         git switch main && git merge --no-ff task-51-<short-slug>
+         python -m idleonwikibot release
+   - **Never push.** The architect pushes. **Never merge a red branch.**
+
+Report what the new check found, including nothing, in the same detail as what
+you fixed. A page that does not lie about a loop is the deliverable.
+```
