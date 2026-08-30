@@ -14,11 +14,17 @@ from collections import defaultdict
 from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Any
+from urllib.parse import quote
 
-from idleonwikibot.core.app.crossref import rules_reading, section_index
+from idleonwikibot.core.app.crossref import (
+    repositories_by_section,
+    rules_reading,
+    section_index,
+)
 from idleonwikibot.core.diff.assets import AssetChange, AssetDiff, diff_assets
 from idleonwikibot.core.diff.changelog import Page, PatchPages
 from idleonwikibot.core.extract.images import NotAnImage, png_dimensions
+from idleonwikibot.core.logic.highlight import Destination, classify, to_app
 from idleonwikibot.core.logic.layout import wrap as lay_out
 from idleonwikibot.core.logic.markdown import WRAP
 from idleonwikibot.core.logic.residue import residue
@@ -268,6 +274,11 @@ class RuleView:
     params: list[str]
     residue: list[str] = field(default_factory=list)
     follows_on_to: list[str] = field(default_factory=list)
+    #: The same formula, highlighted, with every table read that has a
+    #: destination turned into a link. Built here rather than in the page's
+    #: script: a second classifier written in JavaScript would disagree with
+    #: this one about what a token is, and nothing would fail when it did.
+    formula_html: str = ""
 
 
 @dataclass(frozen=True, slots=True)
@@ -301,6 +312,48 @@ def _follows_on_to(formula: str, known: dict[str, set[str]]) -> list[str]:
     return sorted(found)
 
 
+def repositories_for_section(
+    archive: Archive, label: str, section: str | None
+) -> list[str]:
+    """Every repository built from one section, for the page a click lands on.
+
+    Empty for no section asked about, and empty for a section nothing is built
+    from -- the page says which of the two it is, because *"nothing reads
+    this"* and *"you did not ask"* are different answers.
+    """
+    if not section:
+        return []
+    version = archive.by_label(label)
+    if not version.holds(Artefact.MANIFEST):
+        return []
+    return repositories_by_section(_all_sections(version)).get(section, [])
+
+
+def _section_destination(version: ArchivedVersion) -> Destination | None:
+    """Where a table read in this capture's rules points, or nothing.
+
+    The destination is the **section**, never one of its repositories.
+    ``CustomLists.Research`` is built into three, and sending a click at one of
+    them would be a confident wrong answer in the one form a reader goes and
+    checks. ``/data?section=Research`` lists the three, and lists one where
+    there is one.
+
+    A section no repository is built from gets no link at all -- eight of the
+    84 the rules read -- because a dead link is worse than none.
+    """
+    if not version.holds(Artefact.MANIFEST):
+        return None
+    known = repositories_by_section(_all_sections(version))
+    label = quote(version.label)
+
+    def where(section: str) -> str | None:
+        if section not in known:
+            return None
+        return f"/data?version={label}&section={quote(section)}"
+
+    return where
+
+
 def rule_browser_context(archive: Archive, label: str | None) -> RuleBrowserContext:
     """Every rule of one capture, ready for client-side search and filtering.
 
@@ -312,20 +365,26 @@ def rule_browser_context(archive: Archive, label: str | None) -> RuleBrowserCont
     version = archive.by_label(resolve_label(archive, label, Artefact.RULES))
     records, detailed = _load_records(version)
     known = _known_rules(records)
-    rules = [
-        RuleView(
-            name=name,
-            function=name.partition(".")[0],
-            key=name.partition(".")[2],
-            formula=lay_out(record.formula, deep=True, width=WRAP),
-            calls=record.calls,
-            state=record.state,
-            params=record.params,
-            residue=residue(record.formula),
-            follows_on_to=_follows_on_to(record.formula, known),
+    where = _section_destination(version)
+    rules = []
+    for name, record in sorted(records.items()):
+        formula = lay_out(record.formula, deep=True, width=WRAP)
+        rules.append(
+            RuleView(
+                name=name,
+                function=name.partition(".")[0],
+                key=name.partition(".")[2],
+                formula=formula,
+                calls=record.calls,
+                state=record.state,
+                params=record.params,
+                residue=residue(record.formula),
+                follows_on_to=_follows_on_to(record.formula, known),
+                formula_html="\n".join(
+                    to_app(classify(line), where) for line in formula.splitlines()
+                ),
+            )
         )
-        for name, record in sorted(records.items())
-    ]
     return RuleBrowserContext(
         label=version.label, versions=archive.entries(), rules=rules, detailed=detailed
     )

@@ -493,3 +493,83 @@ compiler's spelling of something the page's language already has a word for.
 **Reworded only in statement position, and that is the whole of why it is safe**:
 which side the operator sits on decides what the *expression* is worth, so
 `s = e++` and `s = ++e` differ by one and both keep the compiler's spelling.
+
+---
+
+## Naming a read the rule spells over and over (Task 49, 2026-08-30)
+
+**207. The threshold is characters saved, and it is scaled to the name.**
+*(Revises Task 33's `_LONG_READ = 40`.)*
+- A length threshold is **true of one occurrence and false of forty-seven**:
+  `save.UserInfo[0]` is 17 characters and `ArbitraryCode.AddChatMessage` spends
+  799 of them on it. **197 of the repeated reads in the corpus sat below 40**, and
+  that is where the repetition actually was.
+- It is wrong the other way too, which the brief did not say and the measurement
+  did: `save.AnvilPAstats[2]` is spelled **25 times** and `AnvilPAstats_entry` is
+  nearly as long as the read, so naming it clears **nine characters** and costs a
+  reader a name. `save.DummyList[2]` at 23 sites clears eleven. Both are refused;
+  `save.DummyList[2]` at **39** sites clears 43 and is taken.
+- **The bar is the name, never the read.** Scaling it with the read's length asks
+  a hundred-character read for more repeats than a forty-character one -- and the
+  long read spelled three times is the case the pass exists for. `WeeklyBoss.TaskQTY`
+  was refused outright by a bar that scaled with the read.
+
+**208. A name goes to the top of the scope where the read is the same read.**
+*(Extends Task 33's refusal, which was right and too narrow.)*
+- Lifting `save.Sailing[3][floor(cache.DNSM.SailzDN + index)]` **above** the loop
+  really would be one value standing for many. **Inside the body it is one
+  value**: `index` is fixed for the iteration and the read is the same read every
+  time it is spelled. The pass had only ever been asked about the top of the rule.
+- **Outermost scope first, then inwards.** A read the top of the rule can take, it
+  should take, or the same read is named once per branch that spells it. What is
+  left for the body pass is exactly what the outer one had to refuse.
+- **Both guards stay, and the second is asked about the body it lands in.**
+  Nothing is lifted across a write to its container (asked about the whole rule --
+  a write after the loop still makes the read before it and the read after it two
+  different values), and nothing across an assignment to any name it mentions.
+
+**209. The unit is the read plus one pure call.** `AFKcode.AnvilPA` spells
+`floor(save.AnvilPAselect[index])` **sixteen times**; naming the read alone
+hoisted the inner 24 characters and left `floor(...)` written out sixteen times
+over. Only `PURE_CALLS` -- one of those returns a value and touches nothing,
+where a `_customBlock_` writes to the game's cache and a name standing for one
+would stand for a write. **Exactly one call deep**, because two would be a rule
+about how much of an expression counts as a read.
+
+**210. A hoisted local takes a name its own read states.**
+- `CustomLists.RANDOlist[54 = BaseBreedChance]` **says** what slot 54 is, so the
+  local is `BaseBreedChance_entry` and not `RANDOlist_entry`, which names the
+  container and throws the better name away. Using a name already written in the
+  line being hoisted is reading, not guessing.
+- **A proposed slot keeps its `?`** -- `?WishCounts_entry` -- the maintainer's
+  call, overruling the brief's refusal. A local spelled `WishCounts_entry` is
+  indistinguishable from one the atlas confirmed, and the `?` is the whole of what
+  says nobody has agreed to the name. It is not a valid identifier, and neither is
+  `?ninja`, which `--with-proposals` already writes in the same rules.
+- **Never a bare `?name`.** `floor(?ninja)` proposes a name for the rule's
+  *input*, not for the slot: it is the subscript, and naming a read after its
+  subscript is naming it after the container the subscript consults on the way.
+  It is also the same word for every read in the rule -- `Ninja.ItemStat` has four
+  -- so it tells none of them apart where `NjEQ` and `Ninja` do. Measured, it
+  produced `?ninja_entry`, `?ninja_entry2`, `?ninja_entry3` **and
+  `?ninja_entry3_entry`**, a local named after another local.
+- **A container this pass already named is not a container**, for the same reason.
+- **Renamed after annotating, in `simplify.rename_hoists`.** The slot names do not
+  exist when `simplify` runs -- `Annotator.annotate` puts them in afterwards -- so
+  the choice is made again with the annotated read in hand. That is the only
+  reason it is a separate step.
+
+**211. Nested hoists are defined innermost first.** Two reads can be one inside
+the other, and the pass takes the outer first because it works longest-first.
+Written in that order the outer definition spells out a read the line below it
+names, and **uses a name before it exists**.
+
+**Measured on 1.20c.** 43 of 1,069 rules change; hoists **23 -> 62**, four of them
+inside a loop or branch body; units repeated three times or more **200 -> 160**;
+characters spent on repetition **30,714 -> 23,265**. Six locals take a confirmed
+slot name and seven a proposed one. `tools/checks/against_bare` reports **0
+missing** of each of its three kinds across all 1,069 rules.
+
+**Five hoists the old pass made are now refused**, each clearing less than its own
+name is long: `Holes2.Cost_FountainUPG` (two), `Holes2.Fountain_UpgUnlocked`,
+`Ninja.ItemStat` and `RunCodeOfTypeXforThingY.OverkillStuffs`.

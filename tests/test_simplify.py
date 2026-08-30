@@ -9,7 +9,7 @@ from __future__ import annotations
 
 from idleonwikibot.core.logic.blocks import _parse, _render, negated
 from idleonwikibot.core.logic.guards import property_guards
-from idleonwikibot.core.logic.simplify import simplify
+from idleonwikibot.core.logic.simplify import rename_hoists, simplify
 
 
 class TestContainerAlias:
@@ -414,16 +414,60 @@ class TestALongReadSpelledOverAndOver:
         )
         assert out.startswith("PlayerDATABASE_entry = ")
 
-    def test_a_read_that_changes_each_time_round_is_left_alone(self) -> None:
-        # `Sailing.ArtifactChance` reads a different slot every iteration. A
-        # name lifted above the loop would be one value standing for many.
+    def test_a_read_that_changes_each_time_round_is_never_named_above_the_loop(
+        self,
+    ) -> None:
+        # `Sailing.ArtifactChance` reads a different slot every iteration, so a
+        # name at the top of the rule would be one value standing for many.
         text = _lines(
             "for index in range(4):",
-            "    a = save.Sailing[3][floor(cache.DNSM.SailzDNzzzz + index)]",
-            "    b = save.Sailing[3][floor(cache.DNSM.SailzDNzzzz + index)]",
-            "    c = save.Sailing[3][floor(cache.DNSM.SailzDNzzzz + index)]",
+            "    save.Out[0] = save.Sailing[3][floor(cache.DNSM.SailzDNzzzz + index)]",
+            "    save.Out[1] = save.Sailing[3][floor(cache.DNSM.SailzDNzzzz + index)]",
+            "    save.Out[2] = save.Sailing[3][floor(cache.DNSM.SailzDNzzzz + index)]",
+        )
+        assert not simplify(text).startswith("Sailing_entry")
+
+    def test_but_it_is_named_inside_the_loop_body(self) -> None:
+        # Within one iteration `index` is fixed and the read is the same read
+        # every time it is spelled, so the name belongs at the top of the body.
+        # Refusing it there as well was a guard answering a question nobody
+        # had asked it.
+        text = _lines(
+            "for index in range(4):",
+            "    save.Out[0] = save.Sailing[3][floor(cache.DNSM.SailzDNzzzz + index)]",
+            "    save.Out[1] = save.Sailing[3][floor(cache.DNSM.SailzDNzzzz + index)]",
+            "    save.Out[2] = save.Sailing[3][floor(cache.DNSM.SailzDNzzzz + index)]",
+        )
+        lines = simplify(text).splitlines()
+        assert lines[0].startswith("for index in range")
+        assert lines[1].strip().startswith("Sailing_entry = save.Sailing[3]")
+        assert lines[1].startswith("    ")
+
+    def test_a_body_that_assigns_a_name_the_read_mentions_is_refused_too(self) -> None:
+        # The second guard, asked in the scope the hoist would land in. The
+        # body steps `index` itself, so the read is not one value even within
+        # a single iteration.
+        text = _lines(
+            "for i in range(4):",
+            "    save.Out[0] = save.Sailing[3][floor(cache.DNSM.SailzDNzzzz + index)]",
+            "    index = index + 1",
+            "    save.Out[1] = save.Sailing[3][floor(cache.DNSM.SailzDNzzzz + index)]",
+            "    save.Out[2] = save.Sailing[3][floor(cache.DNSM.SailzDNzzzz + index)]",
         )
         assert "_entry" not in simplify(text)
+
+    def test_a_write_to_the_container_still_refuses_a_hoist_inside_a_loop(self) -> None:
+        # The container guard is asked about the whole rule, not the body: a
+        # write after the loop still makes the read before it and the read
+        # after it two different values.
+        text = _lines(
+            "for index in range(4):",
+            "    save.Out[0] = save.Sailing[3][floor(cache.DNSM.SailzDNzzzz + index)]",
+            "    save.Out[1] = save.Sailing[3][floor(cache.DNSM.SailzDNzzzz + index)]",
+            "    save.Out[2] = save.Sailing[3][floor(cache.DNSM.SailzDNzzzz + index)]",
+            "save.Sailing = 1",
+        )
+        assert "Sailing_entry" not in simplify(text)
 
     def test_a_read_whose_container_the_rule_writes_is_left_alone(self) -> None:
         # If the rule assigns into `save.Thing`, the read before the write and
@@ -443,6 +487,131 @@ class TestALongReadSpelledOverAndOver:
     def test_a_short_read_is_shorter_than_a_name_for_it(self) -> None:
         text = _lines("a = save.X[0]", "b = save.X[0]", "c = save.X[0]")
         assert "_entry" not in simplify(text)
+
+
+class TestWhatANameHasToBuyBack:
+    """The threshold is characters saved, not how long the read is.
+
+    A length threshold is true of one occurrence and false of forty-seven, and
+    wrong the other way too: `save.AnvilPAstats[2]` is spelled 25 times and
+    `AnvilPAstats_entry` is nearly as long as the read, so naming it saves nine
+    characters and costs a reader a name to hold.
+    """
+
+    def test_a_read_barely_longer_than_its_name_is_refused_however_often_it_appears(
+        self,
+    ) -> None:
+        # 20 characters against an 18-character name. Twenty-five of them save
+        # nine characters between them.
+        text = _lines(*[f"save.Out[{i}] = save.AnvilPAstats[2]" for i in range(25)])
+        assert "_entry" not in simplify(text)
+
+    def test_a_long_read_spelled_three_times_is_taken(self) -> None:
+        # The case the pass exists for, and the one a threshold that scaled
+        # with the read's length would refuse.
+        text = _lines(
+            *[
+                f"save.Out[{i}] = save.PlayerDATABASE[str(save.GetPlayersUsernames[floor(save.OptionsListAccount[185])])]"
+                for i in range(3)
+            ]
+        )
+        assert simplify(text).startswith("PlayerDATABASE_entry = ")
+
+    def test_a_short_read_spelled_often_enough_is_taken(self) -> None:
+        # `ArbitraryCode.ChangeExistingPlayer` spells `save.DummyList[2]` 39
+        # times. Seventeen characters, and it is worth naming at that count.
+        text = _lines(*[f"save.Out[{i}] = save.DummyList[2]" for i in range(39)])
+        assert simplify(text).startswith("DummyList_entry = save.DummyList[2]")
+
+
+class TestTheUnitIsTheReadAndItsPureCall:
+    def test_a_pure_call_around_the_read_comes_with_it(self) -> None:
+        # `AFKcode.AnvilPA` spells `floor(save.AnvilPAselect[index])` sixteen
+        # times. Naming the read alone hoists the inner characters and leaves
+        # `floor(...)` written out sixteen times over.
+        read = "floor(save.Anvil[floor(save.Chosen[2])])"
+        text = _lines(*[f"save.Out[{i}] = {read}" for i in range(4)])
+        out = simplify(text)
+        assert out.startswith(f"Anvil_entry = {read}")
+        assert "floor(" not in out.split("\n", 1)[1]
+
+    def test_a_call_that_is_not_pure_is_left_outside(self) -> None:
+        # A `_customBlock_` writes to the game's cache, so a name standing for
+        # one of those would stand for a write.
+        read = "save.Anvil[floor(save.Chosen[2])]"
+        text = _lines(*[f"save.Out[{i}] = Summoning({read})" for i in range(4)])
+        out = simplify(text)
+        assert out.startswith(f"Anvil_entry = {read}")
+        assert out.count("Summoning(") == 4
+
+    def test_nested_reads_are_defined_innermost_first(self) -> None:
+        # Two reads, one inside the other, and both spelled often enough on
+        # their own. Written outermost first, the top line spells out a read
+        # the line below it names, and uses a name before it exists.
+        inner = "floor(save.AnvilSelect[floor(save.Chosen[2])])"
+        outer = f"CustomLists.Prod[{inner}][1]"
+        text = _lines(
+            *[f"save.Out[{i}] = {outer}" for i in range(4)],
+            *[f"save.Other[{i}] = {inner}" for i in range(4)],
+        )
+        lines = simplify(text).splitlines()
+        assert lines[0] == f"AnvilSelect_entry = {inner}"
+        assert lines[1] == "Prod_entry = CustomLists.Prod[AnvilSelect_entry][1]"
+
+
+class TestANameTheReadItselfOffers:
+    """A name written in the line being hoisted is read, not guessed at.
+
+    `rename_hoists` runs after annotation because that is when the slot names
+    exist: `simplify` sees `CustomLists.RANDOlist[54]` and the annotator turns
+    it into `[54 = BaseBreedChance]` afterwards.
+    """
+
+    def test_a_confirmed_slot_name_beats_the_container(self) -> None:
+        text = "RANDOlist_entry = CustomLists.RANDOlist[54 = BaseBreedChance][2]\nreturn RANDOlist_entry"
+        out = rename_hoists(text)
+        assert out.startswith("BaseBreedChance_entry = ")
+        assert out.endswith("return BaseBreedChance_entry")
+
+    def test_a_proposed_slot_name_keeps_its_question_mark(self) -> None:
+        # A local called `WishCounts_entry` is indistinguishable from one the
+        # atlas confirmed. The `?` is the whole of what says nobody has agreed
+        # to the name, and a variable has nowhere else to put it.
+        text = "Holes_entry = save.Holes[21 ?Wish counts][floor(t)]\nreturn Holes_entry"
+        assert rename_hoists(text).startswith("?WishCounts_entry = ")
+
+    def test_a_multi_word_slot_name_is_raised_rather_than_run_together(self) -> None:
+        text = "x_entry = save.DungUpg[0 ?Dungeon item levels][floor(t)]\nreturn x_entry"
+        assert rename_hoists(text).startswith("?DungeonItemLevels_entry = ")
+
+    def test_a_proposed_input_name_is_not_a_slot_name(self) -> None:
+        # `floor(?ninja)` proposes a name for the rule's *input*, not for the
+        # slot. It is the subscript, and it is the same word for every read in
+        # the rule -- `Ninja.ItemStat` has four, and `NjEQ` and `Ninja` are
+        # what tell them apart.
+        text = "NjEQ_entry = CustomMaps.NjEQ[str(save.Ninja[floor(?ninja)][0])][3]\nreturn NjEQ_entry"
+        assert rename_hoists(text).startswith("NjEQ_entry = ")
+
+    def test_a_local_is_never_named_after_another_local(self) -> None:
+        text = "x_entry = CustomMaps.NjEQ[Ninja_entry][5]\nreturn x_entry"
+        assert rename_hoists(text).startswith("NjEQ_entry = ")
+
+    def test_a_read_with_no_name_to_offer_keeps_its_container(self) -> None:
+        text = "x_entry = save.PlayerDATABASE[str(save.Names[2])]\nreturn x_entry"
+        assert rename_hoists(text).startswith("PlayerDATABASE_entry = ")
+
+    def test_two_reads_wanting_one_name_do_not_both_take_it(self) -> None:
+        # Two slots of two containers carrying the same confirmed name. The
+        # first takes it; the second keeps the name it had, because one name
+        # standing for two different reads is worse than a dull name.
+        text = (
+            "HolesInfo_entry = CustomLists.HolesInfo[40 = BuildCost][2]\n"
+            "Other_entry = CustomLists.Other[40 = BuildCost][3]\n"
+            "return HolesInfo_entry + Other_entry"
+        )
+        out = rename_hoists(text)
+        assert out.count("BuildCost_entry") == 2  # one definition, one use
+        assert "Other_entry = CustomLists.Other[40 = BuildCost][3]" in out
 
 
 class TestAGuardOnATemporary:

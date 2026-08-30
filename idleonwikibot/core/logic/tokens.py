@@ -12,9 +12,13 @@ from __future__ import annotations
 
 import re
 
-#: One token of a formula: a quoted string, a name, a number, or a symbol.
+#: One token of a formula: a quoted string, a span, a name, a number, or a
+#: symbol. **The span alternative comes before the number one**, or `9..17`
+#: lexes as `9`, `.`, `.`, `17` -- four tokens for one thing a reader reads as
+#: one, and a retuned span then reports as three separate edits.
 TOKEN = re.compile(
     r'"[^"]*"'          # a quoted string
+    r'|\d+\.\.\d+'       # a resolved span of slots
     r'|[A-Za-z_][A-Za-z0-9_.]*'   # a name, dotted paths included
     r'|\d+(?:\.\d+)?'    # a number
     r'|==|!=|<=|>=|&&|\|\||\*\*'  # operators that are two characters

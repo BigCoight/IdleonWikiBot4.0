@@ -13,8 +13,6 @@ to strip them out again.
 
 from __future__ import annotations
 
-from html import escape
-
 from idleonwikibot.core.diff.changelog import Page, PatchPages
 from idleonwikibot.core.diff.whole import (
     ADDED,
@@ -24,6 +22,7 @@ from idleonwikibot.core.diff.whole import (
     MarkedSpan,
     plain,
 )
+from idleonwikibot.core.logic.highlight import Piece, classify, cut, to_document
 
 #: What each kind of entry is marked with in the terminal.
 MARKS = {"added": "+", "removed": "-", "changed": "~"}
@@ -40,11 +39,34 @@ WORDS = {"added": "**new**", "removed": "**gone**", "changed": ""}
 #: renders inside one.
 TAGS = {ADDED: ("<b>", "</b>"), REMOVED: ("<s>", "</s>"), CHANGED: ("<i>", "</i>")}
 
-#: Green for new, red for changed. Removed needs none: strikethrough says it
-#: everywhere, and that is what frees the two colours. **GitHub strips `style`**,
-#: and these pages are pushed there, so the colour is an extra a local viewer
+#: Green for new, red for changed, grey for removed. **GitHub strips `style`**,
+#: and these pages are pushed there, so all of this is an extra a local viewer
 #: gets and the emphasis is what always lands.
-COLOURS = {ADDED: "#2da44e", CHANGED: "#cf222e"}
+#:
+#: Removed used to take no colour, on the reasoning that strikethrough says it
+#: on its own. It still does -- this is the stripe's colour, and a line has to
+#: have one.
+COLOURS = {ADDED: "#2da44e", CHANGED: "#cf222e", REMOVED: "#6e7781"}
+
+#: The wash behind a marked run. **Translucent rather than a flat tint**: the
+#: file cannot know whether it will be opened on a white ground or a dark one
+#: and carries no media query, and an alpha over the reader's own background
+#: is right on both. Low, because the run underneath is the thing being read.
+WASH = {ADDED: "rgba(45,164,78,0.13)", CHANGED: "rgba(207,34,46,0.13)",
+        REMOVED: "rgba(110,119,129,0.16)"}
+
+#: The gutter a line carrying a mark gets, so a change is findable down a
+#: 76-line rule without reading a character of it.
+#:
+#: `inline-block` and not `block`: inside a `<pre>` a block-level line would
+#: take its break from the box *and* from the newline after it in the file,
+#: and the rule would come out double-spaced. Inline-block draws the border
+#: full height and lets the file keep one source line per line of rule, which
+#: is what keeps the raw `.md` readable.
+STRIPE = "display:inline-block;border-left:3px solid {colour};padding-left:6px"
+
+#: The same box on a line with nothing marked, so the code stays in one column.
+NO_STRIPE = STRIPE.format(colour="transparent")
 
 #: What the fold above a printed rule says. Folded because `BoatUpgCostQty` is
 #: 76 lines and eight rules changed on this patch: open, the page is a wall.
@@ -235,27 +257,66 @@ def _marked_rule(rows: tuple[MarkedRow, ...]) -> list[str]:
         if row.elided:
             lines.append(f"… {row.elided} unchanged lines")
             continue
-        lines.append("".join(_span_markdown(span) for span in row.spans))
+        lines.append(_marked_line(row))
     lines += ["</pre>", "", "</details>"]
     return lines
 
 
-def _span_markdown(span: MarkedSpan) -> str:
-    """One span, escaped for HTML and marked for its state.
+def _marked_line(row: MarkedRow) -> str:
+    """One line of a rule: highlighted, marked, and striped if it changed.
+
+    **The line is classified whole and then divided at the marks**, never the
+    other way round. A mark covers a slice of the line and does not respect a
+    token -- half of `cache.DNSM.SailzCR` can sit inside a changed run -- so a
+    run classified on its own would see `cache.DNSM.Sai` and call it nothing.
+    Each half keeps the kind the whole token earned.
+
+    Three devices carry the marking, and only one of them is colour: the
+    changed run keeps its `<b>`/`<i>`/`<s>`, everything unmarked steps back,
+    and the line takes a gutter. Stripped of `style`, what is left is exactly
+    what the page said before any of this -- the emphasis, and nothing else.
+    """
+    pieces = classify(row.text)
+    runs = cut(pieces, [len(span.text) for span in row.spans])
+    body = "".join(
+        _span_markdown(span, run)
+        for span, run in zip(row.spans, runs, strict=True)
+    )
+    marked_here = [span.state for span in row.spans if span.changed]
+    if not marked_here:
+        return f'<span style="{NO_STRIPE}">{body}</span>'
+    return f'<span style="{STRIPE.format(colour=COLOURS[marked_here[0]])}">{body}</span>'
+
+
+def _span_markdown(span: MarkedSpan, pieces: list[Piece]) -> str:
+    """One span, highlighted, and marked for its state.
+
+    **Everything unmarked steps back, across the whole block and not only on a
+    line that changed.** The block exists because the rule changed; every line
+    of it that did not is context, and context at full strength is what made
+    bold stop working once the rest of the page gained colour.
 
     The leading whitespace is kept outside the emphasis: a bold run that starts
     with eight spaces draws a bar across the indent, and the indent is the
     rule's shape rather than part of what changed.
+
+    The wash carries no text colour of its own. A marked run holds the same
+    kinds as any other, and painting its unnamed pieces -- the game's own `t`
+    and `i` -- the mark's colour would say they were a kind they are not.
     """
     state, text = span.state, span.text
     if state not in TAGS:
-        return escape(text)
-    indent = " " * (len(text) - len(text.lstrip()))
+        return to_document(pieces, muted=True)
+    before = len(text) - len(text.lstrip())
+    after = len(text) - len(text.rstrip())
+    head, inside, tail = cut(pieces, [before, len(text) - before - after, after])
     opened, closed = TAGS[state]
-    body = f"{opened}{escape(text.strip())}{closed}"
-    if state in COLOURS:
-        body = f'<span style="color:{COLOURS[state]}">{body}</span>'
-    return indent + body
+    body = f"{opened}{to_document(inside)}{closed}"
+    return (
+        to_document(head)
+        + f'<span style="background:{WASH[state]}">{body}</span>'
+        + to_document(tail)
+    )
 
 
 def index_markdown(pages: PatchPages, kind: str, link: str) -> list[str]:

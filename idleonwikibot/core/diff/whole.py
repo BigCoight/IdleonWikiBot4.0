@@ -58,6 +58,7 @@ from dataclasses import dataclass
 from difflib import SequenceMatcher
 
 from idleonwikibot.core.diff.canonical import masked_line
+from idleonwikibot.core.logic.highlight import classify, cut, to_ansi
 from idleonwikibot.core.logic.layout import wrap
 from idleonwikibot.core.logic.tokens import PUNCTUATION, TOKEN, balanced
 
@@ -217,14 +218,19 @@ def plain(rows: tuple[MarkedRow, ...], colour: bool) -> list[str]:
         if not colour:
             found.append(row.text)
             continue
+        # The same kinds the pages and the app draw, from the same classifier.
+        # The mark's own escape opens around the run, so a changed term reads
+        # as changed *and* still says what it is made of.
+        runs = cut(classify(row.text), [len(span.text) for span in row.spans])
         line = ""
-        for span in row.spans:
+        for span, pieces in zip(row.spans, runs, strict=True):
             if not span.changed:
-                line += span.text
+                line += to_ansi(pieces)
                 continue
-            indent = " " * (len(span.text) - len(span.text.lstrip()))
+            indent = len(span.text) - len(span.text.lstrip())
+            head, inside = cut(pieces, [indent, len(span.text) - indent])
             opened, closed = ANSI[span.state]
-            line += f"{indent}{opened}{span.text.strip()}{closed}"
+            line += f"{to_ansi(head)}{opened}{to_ansi(inside)}{closed}"
         found.append(line)
     return found
 

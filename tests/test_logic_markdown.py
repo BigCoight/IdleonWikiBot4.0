@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import re
 from pathlib import Path
 
 import pytest
@@ -16,6 +17,15 @@ from idleonwikibot.core.logic.markdown import (
 from idleonwikibot.core.logic.report import Deciphered, Decipherer
 
 KNOWN = {"ArbitraryCode": {"CrystalSpawn", "CrystalSpawnCAP"}}
+
+#: A page's own text, with the highlighting taken back off. What a reader sees
+#: where `style` is stripped, and what these tests are about: the colour is an
+#: extra, so a test that had to know about it would be testing the wrong thing.
+_SPAN = re.compile(r"</?span[^>]*>")
+
+
+def bare(page: str) -> str:
+    return _SPAN.sub("", page).replace("&gt;", ">").replace("&lt;", "<")
 
 
 def rule(key: str, formula: str, **kwargs: object) -> Deciphered:
@@ -69,8 +79,8 @@ class TestFolding:
 class TestRuleSection:
     def test_the_return_keyword_is_dropped(self) -> None:
         out = rule_section(rule("QuestEXP", "return 1 + StampBonus()"), KNOWN)
-        assert "return" not in out
-        assert "1 + StampBonus()" in out
+        assert "return" not in bare(out)
+        assert "1 + StampBonus()" in bare(out)
 
     def test_calls_and_state_are_listed(self) -> None:
         out = rule_section(
@@ -90,8 +100,19 @@ class TestRuleSection:
         out = rule_section(rule("X", 'return StampBonus("NotARule")'), KNOWN)
         assert "**Follows on to:**" not in out
 
-    def test_the_formula_is_fenced(self) -> None:
-        assert rule_section(rule("X", "return 1"), KNOWN).count("```") == 2
+    def test_the_formula_is_a_pre_block_and_never_a_fence(self) -> None:
+        # A fence renders no emphasis and no colour, so a fenced rule can be
+        # code or it can be highlighted and not both. Putting the fence back
+        # would silently drop every span this page writes, and the changelog
+        # would then draw the same rule a different way.
+        out = rule_section(rule("X", "return 1"), KNOWN)
+        assert "```" not in out
+        assert out.count("<pre>") == 1 and out.count("</pre>") == 1
+
+    def test_a_rules_own_text_is_escaped_but_not_otherwise_touched(self) -> None:
+        out = rule_section(rule("X", "return a < b and c > d"), KNOWN)
+        assert "&lt;" in out and "&gt;" in out
+        assert "a < b and c > d" in bare(out)
 
     def test_inputs_are_listed_when_the_rule_has_them(self) -> None:
         out = rule_section(rule("X", "return t + i", params=["t", "i"]), KNOWN)

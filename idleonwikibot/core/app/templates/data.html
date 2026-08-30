@@ -10,6 +10,19 @@
   </select></label>
 </form>
 
+{% if section %}
+<div class="note">
+  {% if reading_section %}
+  <p><strong>{{ section }}</strong> is read into
+    {{ reading_section|length }} repositor{{ "y" if reading_section|length == 1 else "ies" }}:
+    {% for name in reading_section %}<code>{{ name }}</code>{{ ", " if not loop.last }}{% endfor %}.</p>
+  {% else %}
+  <p>Nothing is built from <strong>{{ section }}</strong> in this capture. The
+    game ships the table and no repository reads it yet.</p>
+  {% endif %}
+</div>
+{% endif %}
+
 <div class="toolbar">
   <label class="dim">repository <select id="repo" style="width:auto"></select></label>
   <input type="search" id="q" placeholder="search rows...">
@@ -21,6 +34,7 @@
 <script>
 const LABEL = {{ label|tojson }};
 const INITIAL_REPO = {{ repo|tojson }};
+const SECTION_REPOS = {{ reading_section|tojson }};
 const DISPLAY_CAP = 500;
 let DATA = {};
 let LINKS = {};
@@ -98,7 +112,16 @@ Promise.all([
   const repos = Object.keys(data).sort();
   select.innerHTML = repos.map(r => `<option value="${esc(r)}">${esc(r)} (${Object.keys(data[r]).length})</option>`).join("");
   select.addEventListener("change", () => selectRepo(select.value));
-  const initial = (INITIAL_REPO && repos.includes(INITIAL_REPO)) ? INITIAL_REPO : repos[0];
+  // Arriving from a table read in a rule: the link named a section, and the
+  // page opens on the first repository built from it. The picker still holds
+  // the others -- naming one as *the* answer is what the section link exists
+  // to avoid, and the note above says how many there are.
+  const fromSection = SECTION_REPOS
+    .map(name => repos.find(key => key.endsWith("/" + name)))
+    .find(key => key !== undefined);
+  const initial = (INITIAL_REPO && repos.includes(INITIAL_REPO))
+    ? INITIAL_REPO
+    : (fromSection || repos[0]);
   select.value = initial;
   selectRepo(initial);
 }).catch(err => {

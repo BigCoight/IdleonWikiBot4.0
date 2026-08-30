@@ -12,7 +12,7 @@ from idleonwikibot.core.logic.dispatch import Branch, logic_functions
 from idleonwikibot.core.logic.engine_names import engine_classes
 from idleonwikibot.core.logic.inputs import names_for, shown_inputs
 from idleonwikibot.core.logic.rewrite import Rewriter
-from idleonwikibot.core.logic.simplify import simplify_counted
+from idleonwikibot.core.logic.simplify import rename_hoists, simplify_counted
 from idleonwikibot.core.logic.spans import Spans
 from idleonwikibot.repos.overrides import load
 from idleonwikibot.repos.version import Version
@@ -215,7 +215,10 @@ class Decipherer:
             return Deciphered(
                 function=branch.function,
                 key=branch.key,
-                formula=self.annotator.annotate(simplified),
+                # Renamed after annotating, not before: the slot names the
+                # hoisted locals are named from do not exist until the
+                # annotator has put them there.
+                formula=rename_hoists(self.annotator.annotate(simplified)),
                 calls=sorted(rewritten.calls),
                 state=sorted(rewritten.state),
                 size=branch.size,

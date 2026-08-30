@@ -9,6 +9,7 @@ modules happen to do.
 from __future__ import annotations
 
 import argparse
+import re
 from pathlib import Path
 from typing import Any
 
@@ -254,7 +255,12 @@ class TestWithProposalsAndMarkdown:
         # The warning has to name both kinds of proposal, or a reader who only
         # turned the flag on for input names will not know what else went in.
         assert "save slots and rule inputs" in out
-        page = (destination / "Demo.md").read_text(encoding="utf-8")
+        # Read with the highlighting taken back off: the proposal is split
+        # into a slot number, its `?` and the proposed name, each its own kind,
+        # and what this test is about is that the mark reached the page at all.
+        page = re.sub(
+            r"</?span[^>]*>", "", (destination / "Demo.md").read_text(encoding="utf-8")
+        )
         assert "42 ?Some guess" in page
 
 

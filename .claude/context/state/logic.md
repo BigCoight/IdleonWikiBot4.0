@@ -418,3 +418,61 @@ halves. All 17 pass against the newer build and **none asserts a 1.19 value.**
   without the space. Two sites.
 - `Spelunk.ShopUpgBonus` opens `if (save.PlayerDATABASE == 1)` where the bundle
   says `if (1 == i)` — the inliner substituting an input.
+
+## Colour and repeated reads (Task 49, measured on 1.20c)
+
+**The corpus the highlighter sees.** 1,069 rules, **13,744 rendered lines** at the
+88-column per-read layout -- not the 5,971 the brief carried, which predates that
+layout. Constructs no Python lexer can colour, by lines:
+
+| | brief | measured |
+| --- | ---: | ---: |
+| `then` (decision 62) | 354 | **394** |
+| `[N ?name]`, a proposal | 151 | **195** |
+| `[N = Name]`, confirmed | 93 | **118** |
+| `is set` / `is not set` (decision 65) | 80 | **80** |
+| `[9..17]`, a resolved span | 12 | **7** |
+| a collapsed run | 7 | **9** |
+| lines carrying at least one | ~530 | **763** |
+
+**Kinds over the corpus**, 101,394 pieces, **94.4% of identifier tokens named**:
+punctuation 34,092 · number 19,044 · operator 16,859 · call 8,339 · keyword 4,574
+· string 3,656 · save 2,902 · cache 2,535 · invented 1,038 · table 606 · ours 489
+· annotation 486 · marker 470 · comment 12.
+
+**Names this project invented: 1,132 sites**, not the 691 the brief counted --
+`index` 560, `temp` 301 (Task 33's scratch rename, uncounted), `index2..4` 120,
+and `*_entry` 151.
+
+**What renders plain**, and should: `t` 1,907 sites, `i` 604, `s` 592, `r` 297,
+`_GenINFO` 274, then `Engine`, `gameAttributes` and the `ActorEvents_*` numbers.
+
+**Table reads and where they point.** On the archived capture: **609 reads, 84
+distinct names, 76 reaching a repository, 591 reads becoming links.** Ten sections
+have more than one repository and cover **158 of those reads** -- `Research` three
+(`ButtonTaskRepo`, `SushiRepo`, `SushiStationUpgradeRepo`), `Owlz` three,
+`RiftStuff` three, and `HolesInfo`, `RANDOlist`, `Spelunky`, `NinjaInfo`,
+`AlchemyDescription`, `FishPools`, `MonsterDrops` two each. Eight names reach no
+repository: `AchBallzBonuses`, `ClassStatTypes`, `FlagReqs`, `NonAFKscreens`,
+`RG_KillReq`, `RandoListo2`, `RandoMap`, `SummonEnemies`.
+
+**Repeated reads, before and after.** Units spelled three times or more in one
+rule **200 -> 160**; characters spent on repetition **30,714 -> 23,265**; hoisted
+locals **23 -> 62**, four inside a body. 43 rules change. The brief's 250 units /
+39,500 characters were counted without widening the unit over its pure call and on
+an older corpus.
+
+## Known and not fixed (Task 49)
+
+- **The `SPAN` kind never fires on real output.** All seven span lines sit inside
+  a comment, and decision 29 is why -- a span goes on the loop's header, which is
+  a comment, and the maintainer's call is that a comment is one colour throughout.
+  The kind and the `TOKEN` change that makes `9..17` one token are still right for
+  the diff, where a retuned span now reports as one edit rather than three.
+- **`generated/exported/1.20c/` was written with `--with-proposals`** and its
+  `_rules.json` differs from the archived capture's on **117 formulas**. The
+  archived copy is the one the app and the diff read, and it is the no-proposals
+  output; `cli/logic.py` already warns about exactly this.
+- **`Refinery.FuelCalc` disagrees with the bundle** in the value check
+  (-10.169174 against 0.0), on 1.20c and before this task. Its text is byte
+  identical either side of Task 49.
