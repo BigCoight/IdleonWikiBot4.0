@@ -30,6 +30,7 @@ byte-identical across it.
 
 from __future__ import annotations
 
+from collections.abc import Callable, Iterator
 from dataclasses import dataclass, field
 
 from tree_sitter import Node
@@ -129,9 +130,77 @@ class Rewriter(Expressions, Statements):
                 # it would be evaluated twice and step twice. The peephole's
                 # own collapse refuses this for the same reason.
                 continue
+            if self._moves(root, variable, uses.values[variable]):
+                continue
             if len(rendered) <= MAX_INLINED and "\n" not in rendered:
                 out[variable] = rendered
         return out
+
+    def _moves(self, root: Node, variable: str, value: Node) -> bool:
+        """Whether substituting this value would land it where it is no longer true.
+
+        `t = __cast(s.h[_], Array)` in a loop's initialiser is the array, bound
+        once. Substituted into `e < t.length` it becomes `len(s[_])`, and the
+        loop body's first act is `s = t[e]` -- so from the second iteration the
+        page indexes an item where the game indexes the map. Every token
+        survives and the loop means something else, which is why no drop check
+        can see it.
+
+        **A value is refused only where the substitution crosses a write to one
+        of the names it reads.** A value defined and used in the same pass
+        through a loop body, with nothing between them touching its bases, is
+        as true at the use as at the definition and is inlined as before.
+        Refusing those as well is the tempting wider rule and it costs four
+        rules a temporary that buys nothing -- `o = o[str(...)] + 1` followed
+        by `s[r] = o`.
+
+        Where this does refuse, the temporary stays and the rule reads
+        `t = ...` above the loop, which is what the game wrote. **A
+        left-behind temporary is not a defect; a wrong loop is.**
+        """
+        bases = {self.text(one) for one in _walk(value) if one.type == "identifier"}
+        definition = value.parent
+        if definition is None:
+            return False
+        for use in _uses_of(root, variable, self.text):
+            scope = use.parent
+            while scope is not None:
+                if scope.type in LOOPS and self._crosses(scope, use, definition, bases):
+                    return True
+                scope = scope.parent
+        return False
+
+    def _crosses(
+        self, loop: Node, use: Node, definition: Node, bases: set[str]
+    ) -> bool:
+        """Whether this loop writes a base between the definition and the use.
+
+        The body and the increment clause are what run again; the initialiser
+        runs once, before the first test, so a write there is already behind
+        the value by the time it is read.
+        """
+        for region in (
+            loop.child_by_field_name("body"),
+            loop.child_by_field_name("increment"),
+        ):
+            if region is None:
+                continue
+            for name, written in _writes(region, self.text):
+                if name not in bases:
+                    continue
+                if not _inside(definition, region):
+                    # Fixed before the loop, and the loop moves what it was
+                    # read from.
+                    return True
+                if not _inside(use, region):
+                    # Read in the header, so every iteration but the first
+                    # reads it after the body has written.
+                    return True
+                if definition.end_byte <= written.start_byte <= use.start_byte:
+                    return True
+        return False
+
+
 
     def _uses(self, root: Node) -> _Uses:
         """How often each name in the subtree is written and read.
@@ -182,3 +251,56 @@ class Rewriter(Expressions, Statements):
         variable = self.text(name)
         uses.writes[variable] = uses.writes.get(variable, 0) + 1
         uses.values.setdefault(variable, value)
+
+
+#: The statements whose body runs more than once. A substitution that is true
+#: where it was made can be false one line later only inside one of these.
+LOOPS = frozenset(
+    {"for_statement", "for_in_statement", "while_statement", "do_statement"}
+)
+
+
+def _walk(node: Node) -> Iterator[Node]:
+    yield node
+    for child in node.children:
+        yield from _walk(child)
+
+
+def _inside(node: Node, container: Node) -> bool:
+    """Whether one node lies within another's span."""
+    return (
+        container.start_byte <= node.start_byte and node.end_byte <= container.end_byte
+    )
+
+
+def _writes(root: Node, text: Callable[[Node], str]) -> Iterator[tuple[str, Node]]:
+    """Every write to a bare name here, as the name and the node that writes it."""
+    for node in _walk(root):
+        if node.type in ("variable_declarator", "assignment_expression"):
+            slot = node.child_by_field_name("name") or node.child_by_field_name("left")
+            if slot is not None and slot.type == "identifier":
+                yield text(slot), node
+        elif node.type in ("update_expression", "augmented_assignment_expression"):
+            for child in node.named_children:
+                if child.type == "identifier":
+                    yield text(child), node
+
+
+def _uses_of(root: Node, variable: str, text: Callable[[Node], str]) -> list[Node]:
+    """Every read of ``variable``, which is every mention but its own target."""
+    found: list[Node] = []
+    for node in _walk(root):
+        if node.type != "identifier" or text(node) != variable:
+            continue
+        parent = node.parent
+        if parent is not None and parent.type in (
+            "variable_declarator",
+            "assignment_expression",
+        ):
+            slot = parent.child_by_field_name("name") or parent.child_by_field_name(
+                "left"
+            )
+            if slot is not None and slot.id == node.id:
+                continue
+        found.append(node)
+    return found

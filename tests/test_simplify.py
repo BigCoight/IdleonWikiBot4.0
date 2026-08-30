@@ -183,6 +183,27 @@ class TestSelfAssignment:
         text = "save.DNSM = save.DNSM\nsave.DNSM.Field = 5"
         assert simplify(text) == "save.DNSM.Field = 5"
 
+    def test_an_alias_in_a_condition_keeps_its_own_name_on_the_left(self) -> None:
+        # `ArbitraryCode.CardChanceDaily`. A comma sequence inside a block
+        # header carries an assignment along with the reads, and the header is
+        # de-aliased whole -- so the alias went into its own target and the page
+        # said `save.AFKtarget = save.AFKtarget`. A target is a place; the reads
+        # around it still resolve.
+        text = (
+            "if _ = save.AFKtarget, _ in save.Map:\n"
+            "    _ = save.AFKtarget\n"
+            "    return save.Map[_]"
+        )
+        assert simplify(text) == (
+            "if temp = save.AFKtarget, save.AFKtarget in save.Map:\n"
+            "    return save.Map[save.AFKtarget]"
+        )
+
+    def test_a_path_target_is_still_de_aliased(self) -> None:
+        # Only a *bare* name being written is protected. `e.Field = 5` is the
+        # case the whole pass exists for, and guarding it too would undo it.
+        assert simplify("e = save.DNSM\ne.Field = 5") == "save.DNSM.Field = 5"
+
 
 class TestPassThrough:
     def test_a_clean_single_line_rule_is_returned_unchanged(self) -> None:

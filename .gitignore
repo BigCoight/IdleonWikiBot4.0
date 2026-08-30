@@ -9,6 +9,12 @@ __pycache__/
 *.js
 codefiles/
 
+# The harness's own runner is code, not a game bundle. Without this the blanket
+# `*.js` above leaves it untracked, and a fresh clone or a worktree cannot run
+# `rules_against_the_game` or the oracle at all -- the check that puts our rules
+# against the game's own functions is the one that goes missing.
+!idleonwikibot/core/harness/runner.js
+
 # Everything under `generated/` is regenerable from the installed game, and the
 # directory exists to say so at a glance:
 #
