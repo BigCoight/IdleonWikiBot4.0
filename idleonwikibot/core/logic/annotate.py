@@ -94,9 +94,8 @@ class Annotator:
         rename: The same rename map the rewriter used, so a call renamed there
             can still be matched here.
         with_proposals: Show a save-slot name nobody has confirmed, marked with
-            a `?` so it cannot be mistaken for one that has (decision 22). Off
-            by default, which is what keeps every caller that does not ask for
-            this byte-identical to before it existed.
+            a `?` so it cannot be mistaken for one that has. Off by default,
+            so a caller that does not ask for it sees only confirmed names.
     """
 
     def __init__(
@@ -236,10 +235,10 @@ class Annotator:
 
         The other half of what :meth:`annotate_indexes` deliberately refuses.
         That method skips ``save.`` reads because a shipped table of the same
-        name would put its own row's meaning on a slot of the player's file --
-        decision 76, which measured that going wrong 13 times in 14. This one
-        does not consult a table at all: it reads names worked out from what the
-        game *writes* into the slot, which is the only thing that knows.
+        name would put its own row's meaning on a slot of the player's file,
+        which is wrong 13 times in 14. This one does not consult a table at all:
+        it reads names worked out from what the game *writes* into the slot,
+        which is the only thing that knows.
         """
         if self._save_indexes is None:
             try:
@@ -254,9 +253,9 @@ class Annotator:
         A confirmed slot reads ``[369 = Emperor kills]``, the same shape
         :meth:`annotate_indexes` uses for a shipped table. A proposed one is
         never printed unless ``with_proposals`` was asked for, and even then it
-        is marked ``[369 ?Emperor kills]`` rather than ``=`` -- a person has not
-        agreed to it, and decision 22 is that a good-looking wrong name is worse
-        than an admitted guess. The mark is plain text so it survives a
+        is marked ``[369 ?Emperor kills]`` rather than ``=``: a person has not
+        agreed to it, and a good-looking wrong name is worse than an admitted
+        guess. The mark is plain text so it survives a
         copy-paste; styling alone would not.
         """
         known = self.save_indexes()

@@ -1,14 +1,15 @@
 """Show a whole rule with the parts that changed marked where they sit.
 
 **The rule is the address.** A changelog bullet can say what changed and cannot
-say where without inventing a place, which is decision 22 in the one form where
-a reader will go and look and find nothing. Printing the rule underneath the
+say where without inventing a place -- a plausible wrong answer in the one form
+where a reader will go and look and find nothing. Printing the rule underneath
+the
 bullets, with the changed parts marked in place, means no bullet has to: *"9
 times"* stops being a claim a reader has to take on trust and becomes nine marks
 they can count.
 
-**The marks go on the text, not down a gutter.** The maintainer, 2026-08-30,
-explicitly: not git's ``+``/``-``. A run only the old build has is **removed**, a
+**The marks go on the text, not down a gutter**, and not git's ``+``/``-``.
+A run only the old build has is **removed**, a
 run only the new build has is **added**, and a run each build writes differently
 is **changed** -- which is `difflib`'s own three non-equal opcodes, one to one,
 rather than a fourth category invented here. Drawn as strikethrough, bold and
@@ -27,10 +28,9 @@ those says only that the line moved. Both sides are wrapped one read of the game
 per line before they are compared, so the diff lands on the bonus that changed.
 The wrapping is display only -- ``_rules.json`` is never touched.
 
-**And the lines are matched with compiler-invented names masked.** Decision 150
-did this for the term matcher; this path was built afterwards and did not
-inherit it, so a temporary the compiler renumbered read as a changed line. `o`
-became `_` between 1.19 and 1.20 and that alone marked four lines of
+**And the lines are matched with compiler-invented names masked.** Without it a
+temporary the compiler renumbered reads as a changed line: `o` became `_` between
+1.19 and 1.20 and that alone marked four lines of
 ``DamageDealed.Max``. The masking is :func:`diff.canonical.masked_line`, the same
 one both other paths use: a rename falling between two maskers that disagree
 would be invisible.
@@ -205,10 +205,9 @@ def plain(rows: tuple[MarkedRow, ...], colour: bool) -> list[str]:
     """A marked rule as lines of text, with ANSI where there is colour to use.
 
     Without colour the marks are dropped rather than replaced by a ``+``/``-``
-    gutter. The maintainer refused the gutter, and a piped or redirected run is
-    one whose output is going into a file where escape codes are noise -- so the
-    caller decides, and what it decides is whether the terminal it is writing to
-    can show them.
+    gutter. A piped or redirected run is one whose output is going into a file
+    where escape codes are noise, so the caller decides, and what it decides is
+    whether the terminal it is writing to can show them.
     """
     found: list[str] = []
     for row in rows:

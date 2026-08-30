@@ -7,8 +7,8 @@ faithful and useless -- the reader is left to translate an idiom back into the
 question it stands for, which is the job this module does instead.
 
 Every recogniser here answers from the parse tree rather than from rendered
-text, and that is the point of the split (decision 46): the operator, which side
-the literal sits on, and what type the receiver is are all questions the tree can
+text, and that is the point of keeping them apart: the operator, which side the
+literal sits on, and what type the receiver is are all questions the tree can
 answer and a line of text cannot.
 
 Nothing here widens to fit an awkward case. Where the tree does not settle the

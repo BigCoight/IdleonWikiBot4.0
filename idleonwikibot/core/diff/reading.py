@@ -734,9 +734,9 @@ def _branch(node: Branch) -> str | None:
 
     The condition is named and the body is not: `t >= 70` is which branch this
     is, and that is what a reader needs to place it. What the body *does* goes
-    one read per line under it -- see :func:`beneath` -- because decision 149
-    names four arithmetic shapes and all four are bonuses, so a price tier has
-    no settled reading and inventing one here is decision 22 in a new place.
+    one read per line under it -- see :func:`beneath`. The four arithmetic
+    shapes that have settled readings are all bonuses, so a price tier has none,
+    and inventing one here would be a plausible wrong answer.
 
     None when the body reads nothing at all. `if i == 0 then floor` is the
     matcher's cut with a call's brackets missing, and "a branch that reads

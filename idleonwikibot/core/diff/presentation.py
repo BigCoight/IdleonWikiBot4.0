@@ -52,9 +52,9 @@ PLACEHOLDER = re.compile(r"[xi]\d+")
 #: Where one word ends and the next begins in a camelCase name.
 _WORDS = re.compile(r"(?<=[a-z0-9])(?=[A-Z])|(?<=[A-Z])(?=[A-Z][a-z])")
 
-#: The field a row is named by unless its model says otherwise. Decision 119
-#: settled that a shipped name is stored spaced in ``display_name``, so this is
-#: the derivation and ``Meta.title`` is the exception -- and it is also what an
+#: The field a row is named by unless its model says otherwise. A shipped name
+#: is stored spaced in ``display_name``, so this is the derivation and
+#: ``Meta.title`` is the exception -- and it is also what an
 #: archived export of a repository this build no longer has falls back to.
 DISPLAY_NAME = "displayName"
 
@@ -85,10 +85,8 @@ class RowStyle:
     def name_of(self, row: Any) -> str:
         """The name the game gives one row, or empty when it gives none.
 
-        A name that is the key spelled back is not a name -- decision 22, and
-        decision 129 for the sweep that applied it to the asset catalogue. A
-        heading that repeats the id says nothing and hides that nothing is
-        known.
+        **A name that is the key spelled back is not a name.** A heading that
+        repeats the id says nothing, and hides that nothing is known.
         """
         if not isinstance(row, dict):
             return ""

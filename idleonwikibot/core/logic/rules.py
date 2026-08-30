@@ -6,9 +6,7 @@ beside the pages, once per version, and everything downstream reads that file
 rather than the bundle: the logic diff (:mod:`diff.logic`) and the archive
 (``store/capture.py``).
 
-Split out of ``logic/diff.py`` while gathering the four comparisons into
-``diff/`` (Task 03). The brief that moved guessed these were archive concerns
-that might belong in ``store/`` instead; measured, they are not -- ``store/``
+**These live in ``logic/`` and not in ``store/`` or ``diff/``.** ``store/``
 only ever wants the ``RULES_FILE`` name for a path and the comparison itself
 (``diff_rules``), while ``logic/markdown.py`` calls :func:`rules_of` and
 :func:`write_rules` as part of writing the pipeline's own output. Putting them
@@ -16,9 +14,9 @@ in ``diff/`` would have made ``logic/`` reach into the comparison package for
 its own artefact -- backwards from every other dependency in the codebase, and
 the opposite of what moving code into its own package is for.
 
-Each rule used to be saved as its rendered formula alone, because that is all
-the notation/structural diff ever compares. Task 07's rule browser wants to
-show ``Uses``, ``Reads`` and ``Inputs`` too, and those live only on
+A saved rule keeps more than its rendered formula, which is all the notation
+and structural diff compares. The rule browser shows ``Uses``, ``Reads`` and
+``Inputs`` as well, and those live only on
 :class:`~logic.report.Deciphered` during the decipher pass -- once a bundle is
 gone they cannot be recovered, least of all by pattern-matching the rendered
 text back apart, which is exactly the plausible-looking value the project's

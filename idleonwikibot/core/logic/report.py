@@ -55,7 +55,7 @@ class Deciphered:
     #: Of those, the ones the rule reads and then reuses for something else.
     #: Carried so the header can say so, and not written to `_rules.json`: it is
     #: a fact about the rendering, and the saved record's shape is what the
-    #: archive and the logic diff already depend on (decision 48).
+    #: archive and the logic diff already depend on.
     reused: list[str] = field(default_factory=list)
 
     def input_line(self) -> str:

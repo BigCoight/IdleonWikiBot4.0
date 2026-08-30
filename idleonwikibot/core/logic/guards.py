@@ -4,9 +4,9 @@ The compiler has no `in` operator, so "does this object have this key" is
 spelled `Object.prototype.hasOwnProperty.call(X, "K")`. On an ordinary container
 that is a membership test and reads as one. On the developer's cache it asks
 something else entirely -- *has this been worked out yet* -- and 55 of the
-corpus's 65 guarded rules are on the cache (decision 65). Rendering those as a
-membership test is technically correct and tells the reader the wrong thing,
-which is the failure this project cares about most.
+corpus's 65 guarded rules are on the cache. Rendering those as a membership test
+is technically correct and tells the reader the wrong thing, which is the failure
+this project cares about most.
 
 **This is the one notation transform that is not done at the parse tree**, and
 the reason is measured rather than aesthetic. The compiler parks the container
@@ -67,9 +67,9 @@ def property_guards(statements: list[Statement]) -> list[Statement]:
     On an ordinary container the call asks whether a key is present, and `"K" in
     X` says that. On the developer's cache it asks something else entirely -- *has
     this been worked out yet* -- and 55 of the corpus's 65 guarded rules are on
-    the cache (decision 65). Rendering those as a membership test is technically
-    correct and tells the reader the wrong thing, which is the failure this
-    project cares about most.
+    the cache. Rendering those as a membership test is technically correct and
+    tells the reader the wrong thing, which is the failure this project cares
+    about most.
 
     This runs **after** de-aliasing, and that is why it is here rather than at the
     parse tree with the other notation transforms. The compiler parks the
@@ -90,9 +90,9 @@ def _guarded(
     the cache and then a loop bound -- and that refusal is what stopped twelve
     branches being emptied, so it stays. But it left the guard reading
     `hasOwnProperty(e, "UNQ_sushi")`, with nothing here able to tell a cache
-    from a save attribute, and 9 cache probes came out as membership tests: the
-    wording decision 65 exists to avoid, because it says *does this key exist*
-    where the game is asking *has this been worked out yet*.
+    from a save attribute, and 9 cache probes came out as membership tests --
+    saying *does this key exist* where the game is asking *has this been worked
+    out yet*.
 
     So the guard looks up what the name is holding, which is what a reader does
     with the line above. Still one decision in one place -- this pass is the
@@ -130,8 +130,8 @@ def _read_guards(line: str, bindings: dict[str, str] | None = None) -> str:
         # `!` is how the bundle writes it; `not ` is how this project's own
         # `||`-in-statement-position handler writes it, and both are the same
         # negation. Without the second, a memoisation guard came out
-        # `if not cache.DNSM.TotKngdSt is set:` -- the machine's negation rather
-        # than the `is not set` Task 11's decision B settled on.
+        # `if not cache.DNSM.TotKngdSt is set:` -- the machine's negation
+        # rather than the `is not set` the pages are written in.
         before = line[:start]
         negated = before.endswith("!")
         worded = not negated and before.endswith("not ")

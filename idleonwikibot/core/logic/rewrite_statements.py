@@ -4,8 +4,8 @@ Half of this module is ordinary printing -- an `if` is an `if`, a `for` is a
 `for`. The other half is the interesting part: the compiler writes control flow
 as expressions, so a `&&` in statement position is a guarded block and a `?:` in
 statement position is an if/else, and only the tree says which of those a given
-node is (decision 51). :meth:`Statements._statement` is where that is decided,
-and it is why these handlers cannot be done over rendered text.
+node is. :meth:`Statements._statement` is where that is decided, and it is why
+these handlers cannot be done over rendered text.
 """
 
 from __future__ import annotations
@@ -311,11 +311,11 @@ class Statements(NodeRenderer):
             ):
                 return f"if {self._node(left)}:\n{_indent(self._block_body(right))}"
             # `a || b` in statement position is the same guard negated: the game
-            # runs the right side only when the left is *false*. Decision 51 took
-            # `&&` and left this, so `cache.DNSM.TotKngdSt is set or (e = ..., ...)`
-            # printed as a line ending on a bare `or` with its block below it --
-            # four rules on 1.20b, and the memoisation guard is exactly the shape
-            # a reader most needs to see as a guard.
+            # runs the right side only when the left is *false*. Handling `&&`
+            # and not this prints `cache.DNSM.TotKngdSt is set or (e = ..., ...)`
+            # as a line ending on a bare `or` with its block below it -- four
+            # rules on 1.20b, and a memoisation guard is exactly the shape a
+            # reader most needs to see as a guard.
             if (
                 op is not None
                 and left is not None

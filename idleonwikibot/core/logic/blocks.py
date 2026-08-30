@@ -11,10 +11,10 @@ Alongside the tree are the text primitives every pass needs: splitting on a
 separator that sits outside all brackets, counting standalone uses of a name,
 and recognising an assignment or a bare container path. All of them work on text
 this project generated itself, which is what makes ordinary string tools the
-right tool here rather than the parse tree (decision 46).
+right tool here rather than the parse tree.
 
-Split out of ``simplify.py`` so that the passes and the machinery they stand on
-are separately readable; nothing about either changed in the move.
+Kept apart from ``simplify.py`` so that the passes and the machinery they stand
+on are separately readable.
 """
 
 from __future__ import annotations
@@ -199,9 +199,9 @@ def _apply_aliases(text: str, aliases: dict[str, str]) -> str:
 def negated(condition: str) -> str:
     """The opposite of a rendered condition, said the way the page says it.
 
-    `not X is set` is the machine's negation and `X is not set` is the one this
-    project already writes (Task 11's decision B, which is why the guard reads
-    `is not set` rather than `is not cached`). The pairs are flipped in place;
+    `not X is set` is the machine's negation and `X is not set` is the one the
+    pages are written in, which is also why the guard reads `is not set` rather
+    than `is not cached`. The pairs are flipped in place;
     anything else takes a `not`, bracketed where a word operator would otherwise
     bind it loosely.
 

@@ -26,8 +26,8 @@ one.
 top level. ``X = (expr - X)`` never fires at all. Neither shape occurs in 1.19,
 which is why both are pinned by tests rather than trusted to the corpus.
 
-**Only a bracket that provably wraps the whole right-hand side is removed**
-(decision 60). Nothing here reasons about precedence to drop a bracket, because
+**Only a bracket that provably wraps the whole right-hand side is removed.**
+Nothing here reasons about precedence to drop a bracket, because
 ``(a+b)*c`` and ``a+b*c`` are different sums and this project already learned
 what happens when brackets are treated as noise: 421 false diffs hiding 13 real
 ones.
@@ -131,10 +131,10 @@ def _shorten(text: str) -> str:
 def _shorten_header(header: str) -> str:
     """A condition with a bracket round the whole of it loses the bracket.
 
-    Decision 60's rule, applied to the one place it had never reached. The
-    header was left alone because this pass only ever rewrote assignments, and
-    the result was that `WeeklyBoss.TaskQTY` asked the same question 26 times
-    and bracketed it for the first 17 -- `if (WeeklyBoss("BossTask", 0) == 0):`
+    The same rule the right-hand side gets, and it has to reach the header too.
+    A pass that rewrites only assignments leaves `WeeklyBoss.TaskQTY` asking the
+    same question 26 times and bracketing it for the first 17 --
+    `if (WeeklyBoss("BossTask", 0) == 0):`
     above `elif WeeklyBoss("BossTask", 0) == 18:`. Whether a branch came from a
     real `if` or from a ternary is not something a reader should be able to
     tell, and it is not something they should have to.

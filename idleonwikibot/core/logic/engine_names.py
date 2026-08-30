@@ -9,10 +9,10 @@ showing through the formula.
 **Nothing here is inferred.** The Haxe compiler writes a registration line for
 every class it emits -- ``c.__name__ = "com.stencyl.behavior.Script"`` -- so the
 bundle states what each letter is. Measured on 1.20a: **1,075 classes name
-themselves, and not one minified letter is bound to two of them.** That is the
-proof the brief asked for before treating ``c`` as one namespace, and it is why
-decision 22 does not bite: ``new l()`` is a ``haxe.ds.StringMap`` because the
-bundle says so, not because the constructor looks like one.
+themselves, and not one minified letter is bound to two of them.** That is what
+makes treating ``c`` as one namespace a reading rather than a guess: ``new l()``
+is a ``haxe.ds.StringMap`` because the bundle says so, not because the
+constructor looks like one.
 
 | letter | is | sites in the corpus |
 | --- | --- | ---: |
@@ -51,10 +51,9 @@ SCOPES = frozenset(
     }
 )
 
-#: The Haxe runtime, whose ``__cast`` is 415 sites of deliberate residue
-#: (decision 61). Naming its receiver would rewrite every one of them for a
-#: category this project has decided not to touch until somebody proves the cast
-#: never changes a value.
+#: The Haxe runtime, whose ``__cast`` is 415 sites of deliberate residue.
+#: Naming its receiver would rewrite every one of them for a category left alone
+#: until somebody proves the cast never changes a value.
 LEFT_ALONE = frozenset({"js.Boot"})
 
 #: Stencyl's script helper class. Its members are the game's own scripting

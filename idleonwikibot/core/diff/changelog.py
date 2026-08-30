@@ -38,9 +38,9 @@ carrying it were found by reading the output and are fixed here:
 * A row keyed by a **number** was headed by the number, with its own name in
   the row underneath.
 
-**A page is structure, not text.** Decision 44 says the changelog must stay
-renderable outside the app, and the way to keep that true is for the thing being
-rendered to know nothing about how. So this builds pages and three thin
+**A page is structure, not text.** The changelog stays renderable outside the
+app, and the way to keep that true is for the thing being rendered to know
+nothing about how. So this builds pages and three thin
 renderers read them: plain text for the terminal, markdown for the written
 document, and the app's templates for HTML. A model that declared its own
 wikitext -- 3.0's ``writeWiki``, which returned ``|key=value`` -- could not have
@@ -195,10 +195,10 @@ class RuleLine:
     why: str = ""
 
 
-#: Rows one shift must cover before it is said once rather than listed. The
-#: maintainer, 2026-08-28, shown `TomeRepo` both ways: eleven rows of the same
-#: sentence is already a wall, and the one row that really changed sits in the
-#: middle of them. A shift covering nine rows is still listed.
+#: Rows one shift must cover before it is said once rather than listed. Eleven
+#: rows of the same sentence is already a wall, and the one row that really
+#: changed sits in the middle of them. A shift covering nine rows is still
+#: listed.
 SHIFT_LIMIT = 10
 
 
@@ -207,8 +207,8 @@ class PageNote:
     """Many rows saying one thing, said once and counted.
 
     Never a row that has gone quiet: the count is on the page and the rows it
-    covers are the ones no longer listed, which is what decision 147 asks of
-    anything a changelog does not spell out.
+    covers are the ones no longer listed. **Anything a changelog does not spell
+    out, it says the size of.**
     """
 
     #: The sentence, already assembled -- a page note is content, and building
