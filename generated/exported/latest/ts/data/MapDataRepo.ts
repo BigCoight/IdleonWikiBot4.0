@@ -4236,7 +4236,7 @@ export const initMapDataRepo = () => {
             "map": {
                 "id": 323,
                 "internalName": "uAquaB9",
-                "name": "fillername"
+                "name": "Ancient Fissure"
             },
             "portalRequirements": [
                 750000000

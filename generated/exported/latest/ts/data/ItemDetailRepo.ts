@@ -18207,7 +18207,7 @@ export const initItemDetailRepo = () => {
             "sellPrice": 100,
             "typeGen": TypeGenEnum.dQuest,
             "ID": 0,
-            "Type": "Amazing Item",
+            "Type": "Pet Token",
             "kind": "Quest",
             "levelReqToCraft": 15,
             "craftCategory": undefined
@@ -22601,6 +22601,17 @@ export const initItemDetailRepo = () => {
             "levelReqToCraft": 55,
             "craftCategory": undefined
         }),
+        new ItemDetailBase("EquipmentNametag42", <ItemDetailModel>{
+            "internalName": "EquipmentNametag42",
+            "displayName": "Singed Nametag",
+            "sellPrice": 1,
+            "typeGen": TypeGenEnum.aNametag,
+            "ID": 42,
+            "Type": "Nametag",
+            "kind": "Equip",
+            "levelReqToCraft": 55,
+            "craftCategory": undefined
+        }),
         new ItemDetailBase("EquipmentNametagReplica0", <ItemDetailModel>{
             "internalName": "EquipmentNametagReplica0",
             "displayName": "Replica Nametag",
@@ -23058,6 +23069,17 @@ export const initItemDetailRepo = () => {
             "sellPrice": 1,
             "typeGen": TypeGenEnum.aNametag,
             "ID": 41,
+            "Type": "Replica Nametag",
+            "kind": "Equip",
+            "levelReqToCraft": 55,
+            "craftCategory": undefined
+        }),
+        new ItemDetailBase("EquipmentNametagReplica42", <ItemDetailModel>{
+            "internalName": "EquipmentNametagReplica42",
+            "displayName": "Singed Nametag",
+            "sellPrice": 1,
+            "typeGen": TypeGenEnum.aNametag,
+            "ID": 42,
             "Type": "Replica Nametag",
             "kind": "Equip",
             "levelReqToCraft": 55,
@@ -23850,6 +23872,17 @@ export const initItemDetailRepo = () => {
             "sellPrice": 1,
             "typeGen": TypeGenEnum.aHelmetMTX,
             "ID": 147,
+            "Type": "Premium Helmet",
+            "kind": "Equip",
+            "levelReqToCraft": 5,
+            "craftCategory": undefined
+        }),
+        new ItemDetailBase("EquipmentHats141", <ItemDetailModel>{
+            "internalName": "EquipmentHats141",
+            "displayName": "Fudd Hat",
+            "sellPrice": 1,
+            "typeGen": TypeGenEnum.aHelmetMTX,
+            "ID": 148,
             "Type": "Premium Helmet",
             "kind": "Equip",
             "levelReqToCraft": 5,

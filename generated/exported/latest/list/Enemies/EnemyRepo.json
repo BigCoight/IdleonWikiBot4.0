@@ -8588,10 +8588,10 @@
       "movingFrame": 6,
       "deathFrame": 14,
       "respawnTime": 45,
-      "monsterHpTotal": 1999999999999999891150461974085632,
+      "monsterHpTotal": 299999999999999990590098323753926656,
       "type": "Monster",
       "specialType": "_",
-      "expGiven": 1,
+      "expGiven": 28000000000000,
       "expType": 0,
       "defence": 2500000,
       "moveSpeed": 4,
@@ -8603,6 +8603,7 @@
         {"item": "COIN", "chance": 0.5, "quantity": 3500000000, "kind": "Coin", "questLink": null},
         {"item": "w7B9", "chance": 0.0002, "quantity": 1, "kind": "Item", "questLink": null},
         {"item": "CardsJ21", "chance": 1.5e-07, "quantity": 1, "kind": "Card", "questLink": null},
+        {"item": "Coral5", "chance": 2e-09, "quantity": 1, "kind": "Item", "questLink": null},
         {
           "item": "SmithingRecipes7",
           "chance": 8e-07,
@@ -8617,7 +8618,7 @@
     "mapData": {
       "enemy": "w7b9",
       "world": "Shimmerfin Deep",
-      "map": {"id": 323, "internalName": "uAquaB9", "name": "fillername"},
+      "map": {"id": 323, "internalName": "uAquaB9", "name": "Ancient Fissure"},
       "portalRequirements": [750000000],
       "displayName": "Ancientfish"
     },
@@ -11575,7 +11576,7 @@
         {"item": "CardsY2", "chance": 0, "quantity": 1, "kind": "Card", "questLink": null},
         {"item": "PremiumGem", "chance": 0.2, "quantity": 1, "kind": "Item", "questLink": null},
         {"item": "Gfoodcoupon", "chance": 0.5, "quantity": 1, "kind": "Item", "questLink": null},
-        {"item": "EquipmentHats86", "chance": 0.001, "quantity": 1, "kind": "Item", "questLink": null},
+        {"item": "EquipmentHats141", "chance": 0.001, "quantity": 1, "kind": "Item", "questLink": null},
         {"item": "EquipmentHats117", "chance": 0.001, "quantity": 1, "kind": "Item", "questLink": null},
         {
           "item": "EquipmentNametag12",
@@ -11584,7 +11585,7 @@
           "kind": "Item",
           "questLink": null
         },
-        {"item": "EquipmentNametag9", "chance": 0.001, "quantity": 1, "kind": "Item", "questLink": null},
+        {"item": "EquipmentHats46", "chance": 0.001, "quantity": 1, "kind": "Item", "questLink": null},
         {"item": "EquipmentHats73", "chance": 0.001, "quantity": 1, "kind": "Item", "questLink": null}
       ],
       "displayName": "Bort The Cornhusk"

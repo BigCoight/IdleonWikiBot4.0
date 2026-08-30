@@ -49,38 +49,47 @@
 **Inputs:** `t`
 
 ```
-if t == 0 then (
-    1
-    + 3 * save.Gaming[1]
-    + pow(save.Gaming[1], 2)
-)
-    * pow(
-        min(1.25, max(1.13, 1 + FirebaseStorage.getServerVarLoad("GamingFertCostExpA")
-          / 1000))
-        + max(
-            0,
-            min(
-                0.15, 0.18
-                * (save.Gaming[1] - 50)
-                / (save.Gaming[1] + 100)
-            )
-        ),
-        save.Gaming[1]
+if t == 0:
+    return (
+        1
+        + 3 * save.Gaming[1]
+        + pow(save.Gaming[1], 2)
     )
-    else if t == 1 then (
+        * pow(
+            min(1.25, max(1.13, 1 + FirebaseStorage.getServerVarLoad("GamingFertCostExpA")
+              / 1000))
+            + max(
+                0,
+                min(
+                    0.15, 0.18
+                    * (save.Gaming[1] - 50)
+                    / (save.Gaming[1] + 100)
+                )
+            ),
+            save.Gaming[1]
+        )
+elif t == 1:
+    return (
         2
         + 5 * save.Gaming[2]
         + pow(save.Gaming[2], 2)
     )
-    * pow(1.22, save.Gaming[2])
-    else if t == 2 then if save.Gaming[3] < 11 then (25
-      * (save.Gaming[3] + 1) + pow(save.Gaming[3] + 1, 3))
-    * pow(
-        5 + 3.7
-        * save.Gaming[3],
-        save.Gaming[3]
-    ) else 9999
-    * pow(10, 39 + 2 * save.Gaming[3]) else 69420
+        * pow(1.22, save.Gaming[2])
+elif t == 2:
+    return if save.Gaming[3] < 11
+        then (
+            25
+            * (save.Gaming[3] + 1)
+            + pow(save.Gaming[3] + 1, 3)
+        )
+        * pow(
+            5 + 3.7
+            * save.Gaming[3],
+            save.Gaming[3]
+        ) else 9999
+        * pow(10, 39 + 2 * save.Gaming[3])
+else:
+    return 69420
 ```
 
 **Reads:** `Gaming`  
@@ -111,11 +120,14 @@ max(1, pow(1.08, t) + cache.DNSM.AlchBubbles.Y3 * t / 100)
 **Inputs:** `t`, `i`
 
 ```
-if t > 98 then round(45 + 44.55
-  * (i - 15 * floor(i / 15))) else if t > 84 or t > 72 then round(45
-  + 47.92 * (i - 14 * floor(i / 14))) else if t > 66 then round(45
-  + 56.7 * (i - 12 * floor(i / 12))) else round(53
-  + 60 * (i - 11 * floor(i / 11)))
+if t > 98:
+    return round(45 + 44.55 * (i - 15 * floor(i / 15)))
+elif t > 84 or t > 72:
+    return round(45 + 47.92 * (i - 14 * floor(i / 14)))
+elif t > 66:
+    return round(45 + 56.7 * (i - 12 * floor(i / 12)))
+else:
+    return round(53 + 60 * (i - 11 * floor(i / 11)))
 ```
 
 ### LogCoordY
@@ -123,11 +135,16 @@ if t > 98 then round(45 + 44.55
 **Inputs:** `t`, `i`
 
 ```
-if t > 98 then round(92 + 50 * floor(i / 15)) else if t > 84 then round(92
-  + 50 * floor(i / 14)) else if t > 72 then round(92
-  + 60 * floor(i / 14)) else if t > 66 then round(92
-  + 60 * floor(i / 12)) else round(92
-  + 60 * floor(i / 11))
+if t > 98:
+    return round(92 + 50 * floor(i / 15))
+elif t > 84:
+    return round(92 + 50 * floor(i / 14))
+elif t > 72:
+    return round(92 + 60 * floor(i / 14))
+elif t > 66:
+    return round(92 + 60 * floor(i / 12))
+else:
+    return round(92 + 60 * floor(i / 11))
 ```
 
 ### LogGameMulti
@@ -164,49 +181,40 @@ GamingStatType("PaletteLuck", 0, 0)
 **Inputs:** `t`
 
 ```
-if (len(n.__cast(save.PixelHelperActor[8].behaviors.getBehavior("ActorEvents_481"), na)._GenINFO) > 114):
-    if (t == 0 and GamingStatType("SuperBitType", 7, 0) == 1):
-        return floor(n.__cast(save.PixelHelperActor[8].behaviors.getBehavior("ActorEvents_481"), na)._GenINFO[114]
-          / 10)
-    if (t == 1 and GamingStatType("SuperBitType", 13, 0) == 1):
-        return 13 * floor(n.__cast(save.PixelHelperActor[8].behaviors.getBehavior("ActorEvents_481"), na)._GenINFO[114]
-          / 10)
-    if (t == 2 and GamingStatType("SuperBitType", 3, 0) == 1):
-        return floor(n.__cast(save.PixelHelperActor[8].behaviors.getBehavior("ActorEvents_481"), na)._GenINFO[114]
-          / 10)
-    if (t == 3 and GamingStatType("SuperBitType", 20, 0) == 1):
-        return 50 * floor(n.__cast(save.PixelHelperActor[8].behaviors.getBehavior("ActorEvents_481"), na)._GenINFO[114]
-          / 10)
-    if (t == 4 and GamingStatType("SuperBitType", 11, 0) == 1):
-        return 1.12 * floor(n.__cast(save.PixelHelperActor[8].behaviors.getBehavior("ActorEvents_481"), na)._GenINFO[114]
-          / 10)
-    if (t == 5 and GamingStatType("SuperBitType", 16, 0) == 1):
-        return floor(n.__cast(save.PixelHelperActor[8].behaviors.getBehavior("ActorEvents_481"), na)._GenINFO[114]
-          / 10)
-    if (t == 6 and Ninja("EmporiumBonus", 12, 0) == 1):
-        return 1.75 * floor(n.__cast(save.PixelHelperActor[8].behaviors.getBehavior("ActorEvents_481"), na)._GenINFO[114]
-          / 10)
-    if (t == 7 and Ninja("EmporiumBonus", 13, 0) == 1):
-        return 2 * floor(n.__cast(save.PixelHelperActor[8].behaviors.getBehavior("ActorEvents_481"), na)._GenINFO[114]
-          / 10)
-    if (t == 8 and Ninja("EmporiumBonus", 14, 0) == 1):
-        return 1.5 * floor(n.__cast(save.PixelHelperActor[8].behaviors.getBehavior("ActorEvents_481"), na)._GenINFO[114]
-          / 10)
-    if (t == 9 and GamingStatType("SuperBitType", 27, 0) == 1):
-        return 2.5 * max(0, floor((n.__cast(save.PixelHelperActor[8].behaviors.getBehavior("ActorEvents_481"), na)._GenINFO[114]
+if len(save.PixelHelperActor[8].ActorEvents_481._GenINFO) > 114:
+    if t == 0 and GamingStatType("SuperBitType", 7, 0) == 1:
+        return floor(save.PixelHelperActor[8].ActorEvents_481._GenINFO[114] / 10)
+    if t == 1 and GamingStatType("SuperBitType", 13, 0) == 1:
+        return 13 * floor(save.PixelHelperActor[8].ActorEvents_481._GenINFO[114] / 10)
+    if t == 2 and GamingStatType("SuperBitType", 3, 0) == 1:
+        return floor(save.PixelHelperActor[8].ActorEvents_481._GenINFO[114] / 10)
+    if t == 3 and GamingStatType("SuperBitType", 20, 0) == 1:
+        return 50 * floor(save.PixelHelperActor[8].ActorEvents_481._GenINFO[114] / 10)
+    if t == 4 and GamingStatType("SuperBitType", 11, 0) == 1:
+        return 1.12 * floor(save.PixelHelperActor[8].ActorEvents_481._GenINFO[114] / 10)
+    if t == 5 and GamingStatType("SuperBitType", 16, 0) == 1:
+        return floor(save.PixelHelperActor[8].ActorEvents_481._GenINFO[114] / 10)
+    if t == 6 and Ninja("EmporiumBonus", 12, 0) == 1:
+        return 1.75 * floor(save.PixelHelperActor[8].ActorEvents_481._GenINFO[114] / 10)
+    if t == 7 and Ninja("EmporiumBonus", 13, 0) == 1:
+        return 2 * floor(save.PixelHelperActor[8].ActorEvents_481._GenINFO[114] / 10)
+    if t == 8 and Ninja("EmporiumBonus", 14, 0) == 1:
+        return 1.5 * floor(save.PixelHelperActor[8].ActorEvents_481._GenINFO[114] / 10)
+    if t == 9 and GamingStatType("SuperBitType", 27, 0) == 1:
+        return 2.5 * max(0, floor((save.PixelHelperActor[8].ActorEvents_481._GenINFO[114]
           - 300) / 10))
-    if (t == 10 and GamingStatType("SuperBitType", 44, 0) == 1):
-        return 0.3 * max(0, floor((n.__cast(save.PixelHelperActor[8].behaviors.getBehavior("ActorEvents_481"), na)._GenINFO[114]
+    if t == 10 and GamingStatType("SuperBitType", 44, 0) == 1:
+        return 0.3 * max(0, floor((save.PixelHelperActor[8].ActorEvents_481._GenINFO[114]
           - 300) / 10))
     if t == 11:
         GamingStatType("SuperBitType", 46, 0)
 return 0
 ```
 
-**Uses:** `GamingStatType`, `Ninja`, `__cast`, `getBehavior`  
+**Uses:** `GamingStatType`, `Ninja`  
 **Reads:** `PixelHelperActor`  
 
-**Engine residue:** `engine-behavior`, `engine-cast`
+**Engine residue:** `engine-behavior`
 
 ### MutateUpgCosts
 
@@ -227,27 +235,36 @@ return 0
 
 ```
 if cache.DNSM.PaletteBonz is not set or t == -1:
-    i = []
-    cache.DNSM = i
-    cache.DNSM.PaletteBonz = i
+    cache.DNSM.PaletteBonz = []
     cache.DNSM.PaletteDNz = 0
-    for r in range(37):
-        if CustomLists.GamingPalette[r][5] == 1:
+    for index in range(37):
+        if CustomLists.GamingPalette[index][5] == 1:
             cache.DNSM.PaletteBonz.push(
-                save.Spelunk[9][r]
-                / (save.Spelunk[9][r] + 25)
-                * CustomLists.GamingPalette[r][4]
+                save.Spelunk[9][index]
+                / (save.Spelunk[9][index] + 25)
+                * CustomLists.GamingPalette[index][4]
             )
         else:
             cache.DNSM.PaletteBonz.push(
-                save.Spelunk[9][r]
-                * CustomLists.GamingPalette[r][4]
+                save.Spelunk[9][index]
+                * CustomLists.GamingPalette[index][4]
             )
-        cache.DNSM.PaletteDNz += save.Spelunk[9][r]
-        if (GamingStatType("SuperBitType", 49, 0) == 1 and r == 25 or GamingStatType("SuperBitType", 51, 0) == 1 and r == 13 or GamingStatType("SuperBitType", 52, 0) == 1 and r == 31 or GamingStatType("SuperBitType", 54, 0) == 1 and r == 18 or GamingStatType("SuperBitType", 58, 0) == 1 and r == 3 or GamingStatType("SuperBitType", 61, 0) == 1 and r == 12):
-            cache.DNSM.PaletteBonz[r] *= (2
+        cache.DNSM.PaletteDNz += save.Spelunk[9][index]
+        if GamingStatType("SuperBitType", 49, 0) == 1
+            and index == 25
+            or GamingStatType("SuperBitType", 51, 0) == 1
+            and index == 13
+            or GamingStatType("SuperBitType", 52, 0) == 1
+            and index == 31
+            or GamingStatType("SuperBitType", 54, 0) == 1
+            and index == 18
+            or GamingStatType("SuperBitType", 58, 0) == 1
+            and index == 3
+            or GamingStatType("SuperBitType", 61, 0) == 1
+            and index == 12:
+            cache.DNSM.PaletteBonz[index] *= (2
               + 0.5 * GamingStatType("SuperBitType", 59, 0))
-        cache.DNSM.PaletteBonz[r] *= (1 + Thingies("LegendPTS_bonus", 10, 0) / 100)
+        cache.DNSM.PaletteBonz[index] *= (1 + Thingies("LegendPTS_bonus", 10, 0) / 100)
             * (1 + 0.5 * Spelunk("DoWeHaveLoreN1", 8, 0))
     cache.DNSM.PaletteBonz.push(round(cache.DNSM.PaletteDNz))
     if cache.DNSM.PaletteDNz is set:
@@ -390,39 +407,57 @@ if t == 0 then 5
 **Inputs:** `t`, `i`
 
 ```
-if t == 0 then if save.GamingSprout[32][1] > 24 then min(1, (1
-  - 0.6 * pow(save.GamingSprout[32][1] - 24, 0.16))
-  * (1 + Holes("B_UPG", 53, 0) / 100)
-  * (1 + 50 * save.GamingSprout[32][2]
-  / (3 + save.GamingSprout[32][2])
-  / 100))
-    else min(
-        1,
-        (1 - 0.1 * pow(save.GamingSprout[32][1], 0.71))
-        * (1 + Holes("B_UPG", 53, 0) / 100)
-        * (
-            1 + 110
-            * save.GamingSprout[32][2]
-            / (25 + save.GamingSprout[32][2]) / 100
+if t == 0:
+    return if save.GamingSprout[32][1] > 24
+        then min(
+            1,
+            (1 - 0.6 * pow(save.GamingSprout[32][1] - 24, 0.16))
+            * (1 + Holes("B_UPG", 53, 0) / 100)
+            * (
+                1 + 50
+                * save.GamingSprout[32][2]
+                / (3 + save.GamingSprout[32][2]) / 100
+            )
         )
-    )
-    else if t == 1 then if save.GamingSprout[32][1] > 24 then max(0, (pow(save.GamingSprout[32][1]
-      + -24, 0.19) - 0.9) / (1 + 60
-      * save.GamingSprout[32][2] / (3
-      + save.GamingSprout[32][2]) / 100))
-    else max(
-        0,
-        (pow(save.GamingSprout[32][1] + 1, 0.07) - 1)
-        / (
-            1 + 300
-            * save.GamingSprout[32][2]
-            / (100 + save.GamingSprout[32][2]) / 100
+        else min(
+            1,
+            (1 - 0.1 * pow(save.GamingSprout[32][1], 0.71))
+            * (1 + Holes("B_UPG", 53, 0) / 100)
+            * (
+                1 + 110
+                * save.GamingSprout[32][2]
+                / (25 + save.GamingSprout[32][2]) / 100
+            )
         )
-    )
-    else if t == 2 then pow(2, max(0, min(25, save.GamingSprout[32][1])))
-    * pow(1.5, max(0, min(25, save.GamingSprout[32][1] - 25)))
-    else if t == 3 then if save.GamingSprout[32][1] < 25 or GamingStatType("MaxSnailLV", 0, 0) == 25 then round(3
-      - 2 * i) else round(5 + 25 * i) else 0
+elif t == 1:
+    return if save.GamingSprout[32][1] > 24
+        then max(
+            0,
+            (pow(save.GamingSprout[32][1] + -24, 0.19) - 0.9)
+            / (
+                1 + 60
+                * save.GamingSprout[32][2]
+                / (3 + save.GamingSprout[32][2]) / 100
+            )
+        )
+        else max(
+            0,
+            (pow(save.GamingSprout[32][1] + 1, 0.07) - 1)
+            / (
+                1 + 300
+                * save.GamingSprout[32][2]
+                / (100 + save.GamingSprout[32][2]) / 100
+            )
+        )
+elif t == 2:
+    return pow(2, max(0, min(25, save.GamingSprout[32][1])))
+        * pow(1.5, max(0, min(25, save.GamingSprout[32][1] - 25)))
+elif t == 3:
+    return if save.GamingSprout[32][1] < 25
+        or GamingStatType("MaxSnailLV", 0, 0) == 25 then round(3
+          - 2 * i) else round(5 + 25 * i)
+else:
+    return 0
 ```
 
 **Uses:** `GamingStatType`, `Holes`  
@@ -469,7 +504,7 @@ round(min(24, 3 + save.Gaming[3] + save.GemItemsPurchased[133]))
     )
     * max(
         1,
-        n.__cast(save.PixelHelperActor[23].behaviors.getBehavior("ActorEvents_577"), Ba)._GenINFO[73]
+        save.PixelHelperActor[23].ActorEvents_577._GenINFO[73]
         * GamingStatType("LogGameMulti", 0, 0)
         * GamingStatType("RatBitMulti", 0, 0)
     )
@@ -503,10 +538,10 @@ round(min(24, 3 + save.Gaming[3] + save.GemItemsPurchased[133]))
     * (1 + Summoning("VaultUpgBonus", 68, 0) / 100)
 ```
 
-**Uses:** `AchieveStatus`, `Companions`, `FarmingStuffs`, `GamingStatType`, `Holes`, `MealBonus`, `ResearchStuff`, `RiftStuff`, `RunCodeOfTypeXforThingY`, `Sailing`, `Summoning`, `Summoning2`, `SushiStuff`, `Thingies`, `__cast`, `getBehavior`, `getbonus2`  
+**Uses:** `AchieveStatus`, `Companions`, `FarmingStuffs`, `GamingStatType`, `Holes`, `MealBonus`, `ResearchStuff`, `RiftStuff`, `RunCodeOfTypeXforThingY`, `Sailing`, `Summoning`, `Summoning2`, `SushiStuff`, `Thingies`, `getbonus2`  
 **Reads:** `DNSM`, `Gaming`, `GamingSprout`, `Lv0`, `OptionsListAccount`, `PixelHelperActor`  
 
-**Engine residue:** `engine-behavior`, `engine-cast`
+**Engine residue:** `engine-behavior`
 
 ### SproutValueTOTAL
 
@@ -519,19 +554,20 @@ if save.GamingSprout[floor(t)][1] == 3:
     cache.DNSM.SproutzEvo += 1
 if save.GamingSprout[floor(t)][1] == 2:
     cache.DNSM.SproutzVal = 3
-elif (save.GamingSprout[floor(t)][1] == 5):
+elif save.GamingSprout[floor(t)][1] == 5:
     cache.DNSM.SproutzVal = 2
-elif (save.GamingSprout[floor(t)][1] == 7):
+elif save.GamingSprout[floor(t)][1] == 7:
     cache.DNSM.SproutzVal = 7
-elif (save.GamingSprout[floor(t)][1] == 8):
+elif save.GamingSprout[floor(t)][1] == 8:
     cache.DNSM.SproutzVal = 1
-    s = 0
-    for (s < 7 and (r = s++
-    randomFloat() < 0.7 - 0.08 * r)):
-        cache.DNSM.SproutzVal = pow(2, r + 1)
+    for index in range(7):
+        if randomFloat() >= 0.7 - 0.08 * index:
+            break
+        cache.DNSM.SproutzVal = pow(2, index + 1)
 cache.DNSM.SproutzDNz = 1
-if len(n.__cast(save.PixelHelperActor[23].behaviors.getBehavior("ActorEvents_577"), Ba)._GenINFO) > 131 and GamingStatType("SuperBitType", 0, 0) == 1:
-    cache.DNSM.SproutzDNz = pow(1.03, n.__cast(save.PixelHelperActor[23].behaviors.getBehavior("ActorEvents_577"), Ba)._GenINFO[131])
+if len(save.PixelHelperActor[23].ActorEvents_577._GenINFO) > 131
+    and GamingStatType("SuperBitType", 0, 0) == 1:
+    cache.DNSM.SproutzDNz = pow(1.03, save.PixelHelperActor[23].ActorEvents_577._GenINFO[131])
 return GamingStatType("SproutValueBase", 0, 0)
     * GamingStatType("SproutValueNonPlantMulti", 0, 0)
     * cache.DNSM.SproutzVal
@@ -543,10 +579,10 @@ return GamingStatType("SproutValueBase", 0, 0)
     * cache.DNSM.SproutzDNz
 ```
 
-**Uses:** `GamingStatType`, `__cast`, `getBehavior`  
+**Uses:** `GamingStatType`  
 **Reads:** `DNSM`, `GamingSprout`, `PixelHelperActor`  
 
-**Engine residue:** `engine-behavior`, `engine-cast`, `post-increment`, `uncounted-loop`
+**Engine residue:** `engine-behavior`
 
 ### SuperBitType
 

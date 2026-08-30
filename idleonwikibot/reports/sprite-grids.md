@@ -1,8 +1,8 @@
 # How each sprite sheet is cut
 
-Generated from `1.20a` by `python -m idleonwikibot sprites --report`.
+Generated from `1.20c` by `python -m idleonwikibot sprites --report`.
 
-**219 sheets have a grid** -- 143 worked out from the picture, 76 written down by hand in `overrides/sprite_grids.toml`. **0 do not**, and those are cut into nothing rather than cut wrongly.
+**219 sheets have a grid** -- 143 worked out from the picture, 76 written down by hand in `overrides/sprite_grids.toml`. **3 do not**, and those are cut into nothing rather than cut wrongly.
 
 Of the ones that were cut, **143 came out clean** and **76 did not look like the cuts known to be right**. Those are listed below, worst first.
 
@@ -16,7 +16,13 @@ A monster is tied to its sheet by *position* -- the kth animation in the game's 
 
 ## Still to work out
 
-Nothing. Every sheet has a grid.
+Open the sheet, count the frames across and down, and add an entry to `overrides/sprite_grids.toml` under the **key** -- that is what an override is written against, and it survives the renames a display name goes through. An entry always wins.
+
+| Monster | Key | Sheet | Why not |
+| --- | --- | --- | --- |
+| Marble | `Marble` | `sprite-2-157.png` | the sheet cuts into no frames |
+| Motherlode | `Motherlode` | `sprite-2-176.png` | the sheet cuts into no frames |
+| Prehistrium | `Prehistrium` | `sprite-2-202.png` | the sheet cuts into no frames |
 
 ## Cuts that do not look like the ones known to be right
 
@@ -30,82 +36,82 @@ Most of the time there is nothing to choose. Of these 76, **44 have exactly one 
 
 | Monster | Key | Sheet | Size | Grid | Frames | Other grids that fit | What is odd |
 | --- | --- | --- | --- | --- | ---: | --- | --- |
-| Fallen Meteor | `Meteor` | [open](../generated/exported/1.20a/images/Enemies/Sprites/_other/Fallen%20Meteor.png) | 95x43 | **1 x 1** | 1 | none -- no other grid divides it | art runs off 3.00 cell edges per frame; a frame is 2.21 times as wide as it is tall |
-| Lazlo | `totem` | [open](../generated/exported/1.20a/images/Enemies/Sprites/_other/Lazlo.png) | 124x300 | **4 x 4** | 14 | none -- no other grid divides it | art runs off 2.21 cell edges per frame; a frame is 0.41 times as wide as it is tall |
-| Grandfrogger | `frogGR` | [open](../generated/exported/1.20a/images/Enemies/Sprites/_other/Grandfrogger.png) | 584x321 | **4 x 3** | 11 | none -- no other grid divides it | art runs off 2.36 cell edges per frame |
-| Valenslime | `slimeR` | [open](../generated/exported/1.20a/images/Enemies/Sprites/Companion/Valenslime.png) | 300x160 | **6 x 5** | 27 | none -- no other grid divides it | the largest frame is 3.6x the median |
-| Penguin | `penguin` | [open](../generated/exported/1.20a/images/Enemies/Sprites/Frostbite%20Tundra/Penguin.png) | 665x288 | **7 x 6** | 42 | none -- no other grid divides it | 2% of the frames are empty; a frame is 1.98 times as wide as it is tall; the largest frame is 3.0x the median |
-| Motherlode | `Motherlode` | [open](../generated/exported/1.20a/images/Enemies/Sprites/_other/Motherlode.png) | 125x104 | **1 x 1** | 1 | 5x1, 25x1 | 100% of the frames are empty |
-| Dilapidated Slush | `mini3a` | [open](../generated/exported/1.20a/images/Enemies/Sprites/Miniboss/Dilapidated%20Slush.png) | 324x204 | **4 x 3** | 12 | 1x12, 2x6, 3x4, 6x2, 12x1 | art runs off 1.00 cell edges per frame |
-| Frog Nest | `frogNest` | [open](../generated/exported/1.20a/images/Enemies/Sprites/_other/Frog%20Nest.png) | 180x132 | **3 x 3** | 8 | 2x4, 4x2 | art runs off 1.00 cell edges per frame |
-| Rat | `ratB` | [open](../generated/exported/1.20a/images/Enemies/Sprites/Blunder%20Hills/Rat.png) | 450x160 | **5 x 5** | 25 | 25x1 | a frame is 2.81 times as wide as it is tall |
-| Large Fish | `FishBig` | [open](../generated/exported/1.20a/images/Enemies/Sprites/_other/Large%20Fish%20%28sprite-2-156%29.png) | 186x74 | **3 x 2** | 6 | 6x1 | art runs off 0.83 cell edges per frame |
-| Lava Slimer | `frogR` | [open](../generated/exported/1.20a/images/Enemies/Sprites/Companion/Lava%20Slimer.png) | 540x200 | **5 x 5** | 24 | 3x8, 6x4, 12x2 | a frame is 2.70 times as wide as it is tall |
-| Gigafrog | `frogBIG` | [open](../generated/exported/1.20a/images/Enemies/Sprites/Blunder%20Hills/Gigafrog.png) | 660x320 | **6 x 5** | 27 | none -- no other grid divides it | the largest frame is 2.5x the median |
-| Crawler | `w5c1` | [open](../generated/exported/1.20a/images/Enemies/Sprites/Smolderin%27%20Plateau/Crawler.png) | 350x175 | **5 x 5** | 22 | none -- no other grid divides it | a frame is 2.00 times as wide as it is tall; the largest frame is 2.1x the median |
-| Ghost (sprite-2-132) | `ghost` | [open](../generated/exported/1.20a/images/Enemies/Sprites/_other/Ghost%20%28sprite-2-132%29.png) | 240x196 | **5 x 4** | 19 | none -- no other grid divides it | art runs off 0.68 cell edges per frame |
-| Octodar | `w4c2` | [open](../generated/exported/1.20a/images/Enemies/Sprites/Hyperion%20Nebula/Octodar.png) | 540x216 | **6 x 6** | 31 | 4x8 | a frame is 2.50 times as wide as it is tall |
-| Suggma | `w5a1` | [open](../generated/exported/1.20a/images/Enemies/Sprites/Smolderin%27%20Plateau/Suggma.png) | 350x145 | **5 x 5** | 22 | none -- no other grid divides it | a frame is 2.41 times as wide as it is tall; the largest frame is 1.6x the median |
-| Chromatium Frog | `frogW` | [open](../generated/exported/1.20a/images/Enemies/Sprites/_other/Chromatium%20Frog.png) | 600x200 | **5 x 4** | 17 | none -- no other grid divides it | a frame is 2.40 times as wide as it is tall |
-| Wood Mushroom | `mushW` | [open](../generated/exported/1.20a/images/Enemies/Sprites/Blunder%20Hills/Wood%20Mushroom.png) | 300x250 | **5 x 5** | 24 | 12x2, 25x1 | the largest frame is 2.2x the median |
-| Axolotl | `Pet12` | [open](../generated/exported/1.20a/images/Enemies/Sprites/Companion/Axolotl.png) | 475x200 | **5 x 5** | 21 | none -- no other grid divides it | a frame is 2.38 times as wide as it is tall |
-| Purp Mushroom | `mushP` | [open](../generated/exported/1.20a/images/Enemies/Sprites/Hyperion%20Nebula/Purp%20Mushroom.png) | 408x250 | **6 x 5** | 26 | none -- no other grid divides it | the largest frame is 2.1x the median |
-| Healing Rune | `rockG` | [open](../generated/exported/1.20a/images/Enemies/Sprites/_other/Healing%20Rune.png) | 156x84 | **3 x 2** | 6 | 1x6, 2x3, 6x1 | art runs off 0.50 cell edges per frame |
-| Shielding Rune | `rockB` | [open](../generated/exported/1.20a/images/Enemies/Sprites/_other/Shielding%20Rune.png) | 156x84 | **3 x 2** | 6 | 1x6, 2x3, 6x1 | art runs off 0.50 cell edges per frame |
-| Skeleton Rune | `rockS` | [open](../generated/exported/1.20a/images/Enemies/Sprites/_other/Skeleton%20Rune.png) | 156x84 | **3 x 2** | 6 | 1x6, 2x3, 6x1 | art runs off 0.50 cell edges per frame |
-| Whallamus | `w7e1` | [open](../generated/exported/1.20a/images/Enemies/Sprites/Companion/Whallamus.png) | 660x250 | **6 x 5** | 26 | none -- no other grid divides it | a frame is 2.20 times as wide as it is tall |
-| Poppy | `poppy` | [open](../generated/exported/1.20a/images/Enemies/Sprites/Companion/Poppy.png) | 672x630 | **7 x 7** | 43 | 3x15 | the largest frame is 2.0x the median |
-| Mafioso | `coconut` | [open](../generated/exported/1.20a/images/Enemies/Sprites/Yum-Yum%20Desert/Mafioso.png) | 564x264 | **6 x 6** | 36 | 3x12, 12x3 | a frame is 2.14 times as wide as it is tall |
-| Sand Giant | `sandgiant` | [open](../generated/exported/1.20a/images/Enemies/Sprites/Yum-Yum%20Desert/Sand%20Giant.png) | 600x288 | **6 x 6** | 35 | 3x12, 4x9 | 3% of the frames are empty; a frame is 2.08 times as wide as it is tall |
-| Pipsqueak | `r0d` | [open](../generated/exported/1.20a/images/Enemies/Sprites/Companion/Pipsqueak.png) | 1008x876 | **6 x 6** | 36 | 3x12, 9x4, 12x3, 18x2, 36x1 | the largest frame is 1.9x the median |
-| Sir Stache | `stache` | [open](../generated/exported/1.20a/images/Enemies/Sprites/Frostbite%20Tundra/Sir%20Stache.png) | 360x220 | **6 x 5** | 26 | none -- no other grid divides it | the largest frame is 1.9x the median |
-| Purgatory Stalker | `w5b2` | [open](../generated/exported/1.20a/images/Enemies/Sprites/Smolderin%27%20Plateau/Purgatory%20Stalker.png) | 200x184 | **5 x 4** | 19 | none -- no other grid divides it | the largest frame is 1.8x the median |
-| Soda Can | `w4b2` | [open](../generated/exported/1.20a/images/Enemies/Sprites/Hyperion%20Nebula/Soda%20Can.png) | 300x250 | **6 x 5** | 28 | none -- no other grid divides it | the largest frame is 1.8x the median |
-| Slime | `slimeG` | [open](../generated/exported/1.20a/images/Enemies/Sprites/Blunder%20Hills/Slime.png) | 250x100 | **5 x 4** | 19 | none -- no other grid divides it | a frame is 2.00 times as wide as it is tall |
-| Mamooth | `mamoth` | [open](../generated/exported/1.20a/images/Enemies/Sprites/Frostbite%20Tundra/Mamooth.png) | 480x200 | **6 x 5** | 26 | none -- no other grid divides it | a frame is 2.00 times as wide as it is tall |
-| Quenchie | `glass` | [open](../generated/exported/1.20a/images/Enemies/Sprites/Frostbite%20Tundra/Quenchie.png) | 434x264 | **7 x 6** | 40 | none -- no other grid divides it | the largest frame is 1.8x the median |
-| Mashed Potato | `potato` | [open](../generated/exported/1.20a/images/Enemies/Sprites/Yum-Yum%20Desert/Mashed%20Potato.png) | 582x534 | **6 x 6** | 31 | none -- no other grid divides it | the largest frame is 1.8x the median |
-| Dreadnaught Captain | `w7b12` | [open](../generated/exported/1.20a/images/Enemies/Sprites/Shimmerfin%20Deep/Dreadnaught%20Captain.png) | 560x360 | **7 x 6** | 29 | 5x6 | the largest frame is 1.8x the median |
-| Ice Ball | `Iceball` | [open](../generated/exported/1.20a/images/Enemies/Sprites/_other/Ice%20Ball.png) | 250x280 | **5 x 4** | 20 | 1x20, 2x10, 10x2 | a frame is 0.71 times as wide as it is tall; the largest frame is 1.7x the median |
-| Pincermin | `pincermin` | [open](../generated/exported/1.20a/images/Enemies/Sprites/Yum-Yum%20Desert/Pincermin.png) | 300x410 | **5 x 5** | 21 | none -- no other grid divides it | a frame is 0.73 times as wide as it is tall; the largest frame is 1.7x the median |
-| Poisonic Frog | `frogP` | [open](../generated/exported/1.20a/images/Enemies/Sprites/Companion/Poisonic%20Frog.png) | 280x160 | **5 x 5** | 21 | none -- no other grid divides it | the largest frame is 1.8x the median |
-| Cryosnake | `snakeB` | [open](../generated/exported/1.20a/images/Enemies/Sprites/Frostbite%20Tundra/Cryosnake.png) | 350x180 | **5 x 5** | 23 | none -- no other grid divides it | a frame is 1.94 times as wide as it is tall |
-| Stiltmole | `w5a5` | [open](../generated/exported/1.20a/images/Enemies/Sprites/Smolderin%27%20Plateau/Stiltmole.png) | 215x325 | **5 x 5** | 22 | none -- no other grid divides it | a frame is 0.66 times as wide as it is tall |
-| Crystal Capybara | `Crystal4` | [open](../generated/exported/1.20a/images/Enemies/Sprites/Companion/Crystal%20Capybara.png) | 215x325 | **5 x 5** | 22 | none -- no other grid divides it | a frame is 0.66 times as wide as it is tall |
-| Dog | `Pet9` | [open](../generated/exported/1.20a/images/Enemies/Sprites/_other/Dog.png) | 280x176 | **4 x 4** | 15 | none -- no other grid divides it | the largest frame is 1.8x the median |
-| Bloque | `bloque` | [open](../generated/exported/1.20a/images/Enemies/Sprites/Frostbite%20Tundra/Bloque.png) | 480x210 | **6 x 5** | 26 | 4x7 | a frame is 1.90 times as wide as it is tall |
-| Bop Box | `speaker` | [open](../generated/exported/1.20a/images/Enemies/Sprites/Frostbite%20Tundra/Bop%20Box.png) | 420x396 | **6 x 6** | 32 | 3x11 | the largest frame is 1.7x the median |
-| King Frog | `frogY` | [open](../generated/exported/1.20a/images/Enemies/Sprites/Companion/King%20Frog.png) | 685x288 | **5 x 4** | 20 | none -- no other grid divides it | a frame is 1.90 times as wide as it is tall |
-| Sand Castle | `sandcastle` | [open](../generated/exported/1.20a/images/Enemies/Sprites/Yum-Yum%20Desert/Sand%20Castle.png) | 384x170 | **6 x 5** | 26 | none -- no other grid divides it | a frame is 1.88 times as wide as it is tall |
-| Frog | `frogG` | [open](../generated/exported/1.20a/images/Enemies/Sprites/Blunder%20Hills/Frog.png) | 280x120 | **5 x 4** | 20 | 1x20, 2x10, 4x5, 10x2, 20x1 | a frame is 1.87 times as wide as it is tall |
-| Lampar | `w5b4` | [open](../generated/exported/1.20a/images/Enemies/Sprites/Smolderin%27%20Plateau/Lampar.png) | 200x275 | **5 x 5** | 24 | none -- no other grid divides it | a frame is 0.73 times as wide as it is tall |
-| Snakenhotep | `snakeZ` | [open](../generated/exported/1.20a/images/Enemies/Sprites/_other/Snakenhotep.png) | 540x592 | **5 x 4** | 17 | none -- no other grid divides it | a frame is 0.73 times as wide as it is tall |
-| Cactopunk | `cactus` | [open](../generated/exported/1.20a/images/Enemies/Sprites/_other/Cactopunk.png) | 225x305 | **5 x 5** | 22 | none -- no other grid divides it | a frame is 0.74 times as wide as it is tall |
-| Baby Boa | `snakeG` | [open](../generated/exported/1.20a/images/Enemies/Sprites/Blunder%20Hills/Baby%20Boa.png) | 350x190 | **5 x 5** | 21 | none -- no other grid divides it | a frame is 1.84 times as wide as it is tall |
-| Santa Snake | `snakeR` | [open](../generated/exported/1.20a/images/Enemies/Sprites/Companion/Santa%20Snake.png) | 350x190 | **5 x 5** | 21 | none -- no other grid divides it | a frame is 1.84 times as wide as it is tall |
-| Shell Snake | `snakeY` | [open](../generated/exported/1.20a/images/Enemies/Sprites/Companion/Shell%20Snake.png) | 350x190 | **5 x 5** | 22 | none -- no other grid divides it | a frame is 1.84 times as wide as it is tall |
-| Bored Bean | `beanG` | [open](../generated/exported/1.20a/images/Enemies/Sprites/Blunder%20Hills/Bored%20Bean.png) | 460x250 | **5 x 5** | 25 | 1x25 | a frame is 1.84 times as wide as it is tall |
-| RIP Tide | `w7d1` | [open](../generated/exported/1.20a/images/Enemies/Sprites/Companion/RIP%20Tide.png) | 924x528 | **7 x 6** | 38 | none -- no other grid divides it | art runs off 0.29 cell edges per frame |
-| Wickerlight Spirit | `w6b2b` | [open](../generated/exported/1.20a/images/Enemies/Sprites/Companion/Wickerlight%20Spirit.png) | 300x330 | **6 x 5** | 30 | 1x30, 2x15, 3x10, 5x6, 10x3, 15x2, 30x1 | a frame is 0.76 times as wide as it is tall |
-| Ghost (sprite-2-63) | `ghost` | [open](../generated/exported/1.20a/images/Enemies/Sprites/_other/Ghost%20%28sprite-2-63%29.png) | 350x260 | **5 x 5** | 25 | 2x13, 25x1 | 4% of the frames are empty |
-| Nutto | `acorn` | [open](../generated/exported/1.20a/images/Enemies/Sprites/Blunder%20Hills/Nutto.png) | 400x220 | **5 x 5** | 21 | 2x11 | a frame is 1.82 times as wide as it is tall |
-| Crescent Spud | `potatoB` | [open](../generated/exported/1.20a/images/Enemies/Sprites/Companion/Crescent%20Spud.png) | 582x534 | **6 x 6** | 31 | none -- no other grid divides it | the largest frame is 1.7x the median |
-| Pufferblob | `w7a8` | [open](../generated/exported/1.20a/images/Enemies/Sprites/Shimmerfin%20Deep/Pufferblob.png) | 360x360 | **6 x 6** | 32 | 4x8, 8x4 | 3% of the frames are empty |
-| Balloonfish | `w7a5` | [open](../generated/exported/1.20a/images/Enemies/Sprites/Shimmerfin%20Deep/Balloonfish.png) | 564x624 | **6 x 6** | 32 | 2x16, 4x8 | 3% of the frames are empty |
-| Shellslug | `w7a4` | [open](../generated/exported/1.20a/images/Enemies/Sprites/Shimmerfin%20Deep/Shellslug.png) | 540x250 | **6 x 5** | 30 | 3x10, 15x2, 30x1 | a frame is 1.80 times as wide as it is tall |
-| Domeo Magmus | `mini5a` | [open](../generated/exported/1.20a/images/Enemies/Sprites/Miniboss/Domeo%20Magmus.png) | 400x340 | **4 x 4** | 15 | none -- no other grid divides it | art runs off 0.27 cell edges per frame |
-| Demented Spiritlord | `mini6a` | [open](../generated/exported/1.20a/images/Enemies/Sprites/Miniboss/Demented%20Spiritlord.png) | 400x332 | **4 x 4** | 15 | none -- no other grid divides it | art runs off 0.27 cell edges per frame |
-| Stilted Seeker | `w4c4` | [open](../generated/exported/1.20a/images/Enemies/Sprites/Hyperion%20Nebula/Stilted%20Seeker.png) | 784x432 | **7 x 6** | 37 | none -- no other grid divides it | the largest frame is 1.6x the median |
-| Demon Hound | `caveA` | [open](../generated/exported/1.20a/images/Enemies/Sprites/Companion/Demon%20Hound.png) | 651x450 | **7 x 6** | 37 | none -- no other grid divides it | the largest frame is 1.6x the median |
-| Bin Goosey | `fm_goose` | [open](../generated/exported/1.20a/images/Enemies/Sprites/Companion/Bin%20Goosey.png) | 480x600 | **6 x 6** | 34 | none -- no other grid divides it | a frame is 0.80 times as wide as it is tall |
-| Squirrel | `Pet0` | [open](../generated/exported/1.20a/images/Enemies/Sprites/Companion/Squirrel.png) | 320x180 | **5 x 5** | 21 | 4x6 | a frame is 1.78 times as wide as it is tall |
-| Whale | `Pet4` | [open](../generated/exported/1.20a/images/Enemies/Sprites/Companion/Whale.png) | 400x180 | **5 x 4** | 20 | 1x20, 2x10, 4x5, 10x2, 20x1 | a frame is 1.78 times as wide as it is tall |
-| Litterfish | `w7a7` | [open](../generated/exported/1.20a/images/Enemies/Sprites/Shimmerfin%20Deep/Litterfish.png) | 560x270 | **7 x 6** | 40 | 4x10, 8x5, 20x2, 40x1 | a frame is 1.78 times as wide as it is tall |
-| Thermister | `thermostat` | [open](../generated/exported/1.20a/images/Enemies/Sprites/Frostbite%20Tundra/Thermister.png) | 408x408 | **6 x 6** | 36 | 3x12, 12x3 | the largest frame is 1.6x the median |
-| Ice Guard | `iceknight` | [open](../generated/exported/1.20a/images/Enemies/Sprites/_other/Ice%20Guard.png) | 288x320 | **4 x 4** | 16 | 1x16, 2x8, 8x2, 16x1 | art runs off 0.25 cell edges per frame |
-| Mutated Mush | `mini4a` | [open](../generated/exported/1.20a/images/Enemies/Sprites/Miniboss/Mutated%20Mush.png) | 484x312 | **4 x 4** | 16 | 2x8 | art runs off 0.25 cell edges per frame |
-| Abacus Frog | `fm_frog` | [open](../generated/exported/1.20a/images/Enemies/Sprites/Companion/Abacus%20Frog.png) | 636x300 | **6 x 5** | 27 | none -- no other grid divides it | a frame is 1.77 times as wide as it is tall |
-| Tremor Wurm | `w5c2` | [open](../generated/exported/1.20a/images/Enemies/Sprites/Smolderin%27%20Plateau/Tremor%20Wurm.png) | 440x200 | **5 x 4** | 18 | none -- no other grid divides it | a frame is 1.76 times as wide as it is tall |
+| Fallen Meteor | `Meteor` | [open](../../generated/exported/1.20c/images/Enemies/Sprites/_other/Fallen%20Meteor.png) | 95x43 | **1 x 1** | 1 | none -- no other grid divides it | art runs off 3.00 cell edges per frame; a frame is 2.21 times as wide as it is tall |
+| Lazlo | `totem` | [open](../../generated/exported/1.20c/images/Enemies/Sprites/_other/Lazlo.png) | 124x300 | **4 x 4** | 14 | none -- no other grid divides it | art runs off 2.21 cell edges per frame; a frame is 0.41 times as wide as it is tall |
+| Grandfrogger | `frogGR` | [open](../../generated/exported/1.20c/images/Enemies/Sprites/_other/Grandfrogger.png) | 584x321 | **4 x 3** | 11 | none -- no other grid divides it | art runs off 2.36 cell edges per frame |
+| Valenslime | `slimeR` | [open](../../generated/exported/1.20c/images/Enemies/Sprites/Companion/Valenslime.png) | 300x160 | **6 x 5** | 27 | none -- no other grid divides it | the largest frame is 3.6x the median |
+| Penguin | `penguin` | [open](../../generated/exported/1.20c/images/Enemies/Sprites/Frostbite%20Tundra/Penguin.png) | 665x288 | **7 x 6** | 42 | none -- no other grid divides it | 2% of the frames are empty; a frame is 1.98 times as wide as it is tall; the largest frame is 3.0x the median |
+| Motherlode | `Motherlode` | [open](../../generated/exported/1.20c/images/Enemies/Sprites/_other/Motherlode.png) | 125x104 | **1 x 1** | 1 | 5x1, 25x1 | 100% of the frames are empty |
+| Dilapidated Slush | `mini3a` | [open](../../generated/exported/1.20c/images/Enemies/Sprites/Miniboss/Dilapidated%20Slush.png) | 324x204 | **4 x 3** | 12 | 1x12, 2x6, 3x4, 6x2, 12x1 | art runs off 1.00 cell edges per frame |
+| Frog Nest | `frogNest` | [open](../../generated/exported/1.20c/images/Enemies/Sprites/_other/Frog%20Nest.png) | 180x132 | **3 x 3** | 8 | 2x4, 4x2 | art runs off 1.00 cell edges per frame |
+| Rat | `ratB` | [open](../../generated/exported/1.20c/images/Enemies/Sprites/Blunder%20Hills/Rat.png) | 450x160 | **5 x 5** | 25 | 25x1 | a frame is 2.81 times as wide as it is tall |
+| Large Fish | `FishBig` | [open](../../generated/exported/1.20c/images/Enemies/Sprites/_other/Large%20Fish%20%28sprite-2-156%29.png) | 186x74 | **3 x 2** | 6 | 6x1 | art runs off 0.83 cell edges per frame |
+| Lava Slimer | `frogR` | [open](../../generated/exported/1.20c/images/Enemies/Sprites/Companion/Lava%20Slimer.png) | 540x200 | **5 x 5** | 24 | 3x8, 6x4, 12x2 | a frame is 2.70 times as wide as it is tall |
+| Gigafrog | `frogBIG` | [open](../../generated/exported/1.20c/images/Enemies/Sprites/Blunder%20Hills/Gigafrog.png) | 660x320 | **6 x 5** | 27 | none -- no other grid divides it | the largest frame is 2.5x the median |
+| Crawler | `w5c1` | [open](../../generated/exported/1.20c/images/Enemies/Sprites/Smolderin%27%20Plateau/Crawler.png) | 350x175 | **5 x 5** | 22 | none -- no other grid divides it | a frame is 2.00 times as wide as it is tall; the largest frame is 2.1x the median |
+| Ghost (sprite-2-132) | `ghost` | [open](../../generated/exported/1.20c/images/Enemies/Sprites/_other/Ghost%20%28sprite-2-132%29.png) | 240x196 | **5 x 4** | 19 | none -- no other grid divides it | art runs off 0.68 cell edges per frame |
+| Octodar | `w4c2` | [open](../../generated/exported/1.20c/images/Enemies/Sprites/Hyperion%20Nebula/Octodar.png) | 540x216 | **6 x 6** | 31 | 4x8 | a frame is 2.50 times as wide as it is tall |
+| Suggma | `w5a1` | [open](../../generated/exported/1.20c/images/Enemies/Sprites/Smolderin%27%20Plateau/Suggma.png) | 350x145 | **5 x 5** | 22 | none -- no other grid divides it | a frame is 2.41 times as wide as it is tall; the largest frame is 1.6x the median |
+| Chromatium Frog | `frogW` | [open](../../generated/exported/1.20c/images/Enemies/Sprites/_other/Chromatium%20Frog.png) | 600x200 | **5 x 4** | 17 | none -- no other grid divides it | a frame is 2.40 times as wide as it is tall |
+| Wood Mushroom | `mushW` | [open](../../generated/exported/1.20c/images/Enemies/Sprites/Blunder%20Hills/Wood%20Mushroom.png) | 300x250 | **5 x 5** | 24 | 12x2, 25x1 | the largest frame is 2.2x the median |
+| Axolotl | `Pet12` | [open](../../generated/exported/1.20c/images/Enemies/Sprites/Companion/Axolotl.png) | 475x200 | **5 x 5** | 21 | none -- no other grid divides it | a frame is 2.38 times as wide as it is tall |
+| Purp Mushroom | `mushP` | [open](../../generated/exported/1.20c/images/Enemies/Sprites/Hyperion%20Nebula/Purp%20Mushroom.png) | 408x250 | **6 x 5** | 26 | none -- no other grid divides it | the largest frame is 2.1x the median |
+| Healing Rune | `rockG` | [open](../../generated/exported/1.20c/images/Enemies/Sprites/_other/Healing%20Rune.png) | 156x84 | **3 x 2** | 6 | 1x6, 2x3, 6x1 | art runs off 0.50 cell edges per frame |
+| Shielding Rune | `rockB` | [open](../../generated/exported/1.20c/images/Enemies/Sprites/_other/Shielding%20Rune.png) | 156x84 | **3 x 2** | 6 | 1x6, 2x3, 6x1 | art runs off 0.50 cell edges per frame |
+| Skeleton Rune | `rockS` | [open](../../generated/exported/1.20c/images/Enemies/Sprites/_other/Skeleton%20Rune.png) | 156x84 | **3 x 2** | 6 | 1x6, 2x3, 6x1 | art runs off 0.50 cell edges per frame |
+| Whallamus | `w7e1` | [open](../../generated/exported/1.20c/images/Enemies/Sprites/Companion/Whallamus.png) | 660x250 | **6 x 5** | 26 | none -- no other grid divides it | a frame is 2.20 times as wide as it is tall |
+| Poppy | `poppy` | [open](../../generated/exported/1.20c/images/Enemies/Sprites/Companion/Poppy.png) | 672x630 | **7 x 7** | 43 | 3x15 | the largest frame is 2.0x the median |
+| Mafioso | `coconut` | [open](../../generated/exported/1.20c/images/Enemies/Sprites/Yum-Yum%20Desert/Mafioso.png) | 564x264 | **6 x 6** | 36 | 3x12, 12x3 | a frame is 2.14 times as wide as it is tall |
+| Sand Giant | `sandgiant` | [open](../../generated/exported/1.20c/images/Enemies/Sprites/Yum-Yum%20Desert/Sand%20Giant.png) | 600x288 | **6 x 6** | 35 | 3x12, 4x9 | 3% of the frames are empty; a frame is 2.08 times as wide as it is tall |
+| Pipsqueak | `r0d` | [open](../../generated/exported/1.20c/images/Enemies/Sprites/Companion/Pipsqueak.png) | 1008x876 | **6 x 6** | 36 | 3x12, 9x4, 12x3, 18x2, 36x1 | the largest frame is 1.9x the median |
+| Sir Stache | `stache` | [open](../../generated/exported/1.20c/images/Enemies/Sprites/Frostbite%20Tundra/Sir%20Stache.png) | 360x220 | **6 x 5** | 26 | none -- no other grid divides it | the largest frame is 1.9x the median |
+| Purgatory Stalker | `w5b2` | [open](../../generated/exported/1.20c/images/Enemies/Sprites/Smolderin%27%20Plateau/Purgatory%20Stalker.png) | 200x184 | **5 x 4** | 19 | none -- no other grid divides it | the largest frame is 1.8x the median |
+| Soda Can | `w4b2` | [open](../../generated/exported/1.20c/images/Enemies/Sprites/Hyperion%20Nebula/Soda%20Can.png) | 300x250 | **6 x 5** | 28 | none -- no other grid divides it | the largest frame is 1.8x the median |
+| Slime | `slimeG` | [open](../../generated/exported/1.20c/images/Enemies/Sprites/Blunder%20Hills/Slime.png) | 250x100 | **5 x 4** | 19 | none -- no other grid divides it | a frame is 2.00 times as wide as it is tall |
+| Mamooth | `mamoth` | [open](../../generated/exported/1.20c/images/Enemies/Sprites/Frostbite%20Tundra/Mamooth.png) | 480x200 | **6 x 5** | 26 | none -- no other grid divides it | a frame is 2.00 times as wide as it is tall |
+| Quenchie | `glass` | [open](../../generated/exported/1.20c/images/Enemies/Sprites/Frostbite%20Tundra/Quenchie.png) | 434x264 | **7 x 6** | 40 | none -- no other grid divides it | the largest frame is 1.8x the median |
+| Mashed Potato | `potato` | [open](../../generated/exported/1.20c/images/Enemies/Sprites/Yum-Yum%20Desert/Mashed%20Potato.png) | 582x534 | **6 x 6** | 31 | none -- no other grid divides it | the largest frame is 1.8x the median |
+| Dreadnaught Captain | `w7b12` | [open](../../generated/exported/1.20c/images/Enemies/Sprites/Shimmerfin%20Deep/Dreadnaught%20Captain.png) | 560x360 | **7 x 6** | 29 | 5x6 | the largest frame is 1.8x the median |
+| Ice Ball | `Iceball` | [open](../../generated/exported/1.20c/images/Enemies/Sprites/_other/Ice%20Ball.png) | 250x280 | **5 x 4** | 20 | 1x20, 2x10, 10x2 | a frame is 0.71 times as wide as it is tall; the largest frame is 1.7x the median |
+| Pincermin | `pincermin` | [open](../../generated/exported/1.20c/images/Enemies/Sprites/Yum-Yum%20Desert/Pincermin.png) | 300x410 | **5 x 5** | 21 | none -- no other grid divides it | a frame is 0.73 times as wide as it is tall; the largest frame is 1.7x the median |
+| Poisonic Frog | `frogP` | [open](../../generated/exported/1.20c/images/Enemies/Sprites/Companion/Poisonic%20Frog.png) | 280x160 | **5 x 5** | 21 | none -- no other grid divides it | the largest frame is 1.8x the median |
+| Cryosnake | `snakeB` | [open](../../generated/exported/1.20c/images/Enemies/Sprites/Frostbite%20Tundra/Cryosnake.png) | 350x180 | **5 x 5** | 23 | none -- no other grid divides it | a frame is 1.94 times as wide as it is tall |
+| Stiltmole | `w5a5` | [open](../../generated/exported/1.20c/images/Enemies/Sprites/Smolderin%27%20Plateau/Stiltmole.png) | 215x325 | **5 x 5** | 22 | none -- no other grid divides it | a frame is 0.66 times as wide as it is tall |
+| Crystal Capybara | `Crystal4` | [open](../../generated/exported/1.20c/images/Enemies/Sprites/Companion/Crystal%20Capybara.png) | 215x325 | **5 x 5** | 22 | none -- no other grid divides it | a frame is 0.66 times as wide as it is tall |
+| Dog | `Pet9` | [open](../../generated/exported/1.20c/images/Enemies/Sprites/_other/Dog.png) | 280x176 | **4 x 4** | 15 | none -- no other grid divides it | the largest frame is 1.8x the median |
+| Bloque | `bloque` | [open](../../generated/exported/1.20c/images/Enemies/Sprites/Frostbite%20Tundra/Bloque.png) | 480x210 | **6 x 5** | 26 | 4x7 | a frame is 1.90 times as wide as it is tall |
+| Bop Box | `speaker` | [open](../../generated/exported/1.20c/images/Enemies/Sprites/Frostbite%20Tundra/Bop%20Box.png) | 420x396 | **6 x 6** | 32 | 3x11 | the largest frame is 1.7x the median |
+| King Frog | `frogY` | [open](../../generated/exported/1.20c/images/Enemies/Sprites/Companion/King%20Frog.png) | 685x288 | **5 x 4** | 20 | none -- no other grid divides it | a frame is 1.90 times as wide as it is tall |
+| Sand Castle | `sandcastle` | [open](../../generated/exported/1.20c/images/Enemies/Sprites/Yum-Yum%20Desert/Sand%20Castle.png) | 384x170 | **6 x 5** | 26 | none -- no other grid divides it | a frame is 1.88 times as wide as it is tall |
+| Frog | `frogG` | [open](../../generated/exported/1.20c/images/Enemies/Sprites/Blunder%20Hills/Frog.png) | 280x120 | **5 x 4** | 20 | 1x20, 2x10, 4x5, 10x2, 20x1 | a frame is 1.87 times as wide as it is tall |
+| Lampar | `w5b4` | [open](../../generated/exported/1.20c/images/Enemies/Sprites/Smolderin%27%20Plateau/Lampar.png) | 200x275 | **5 x 5** | 24 | none -- no other grid divides it | a frame is 0.73 times as wide as it is tall |
+| Snakenhotep | `snakeZ` | [open](../../generated/exported/1.20c/images/Enemies/Sprites/_other/Snakenhotep.png) | 540x592 | **5 x 4** | 17 | none -- no other grid divides it | a frame is 0.73 times as wide as it is tall |
+| Cactopunk | `cactus` | [open](../../generated/exported/1.20c/images/Enemies/Sprites/_other/Cactopunk.png) | 225x305 | **5 x 5** | 22 | none -- no other grid divides it | a frame is 0.74 times as wide as it is tall |
+| Baby Boa | `snakeG` | [open](../../generated/exported/1.20c/images/Enemies/Sprites/Blunder%20Hills/Baby%20Boa.png) | 350x190 | **5 x 5** | 21 | none -- no other grid divides it | a frame is 1.84 times as wide as it is tall |
+| Santa Snake | `snakeR` | [open](../../generated/exported/1.20c/images/Enemies/Sprites/Companion/Santa%20Snake.png) | 350x190 | **5 x 5** | 21 | none -- no other grid divides it | a frame is 1.84 times as wide as it is tall |
+| Shell Snake | `snakeY` | [open](../../generated/exported/1.20c/images/Enemies/Sprites/Companion/Shell%20Snake.png) | 350x190 | **5 x 5** | 22 | none -- no other grid divides it | a frame is 1.84 times as wide as it is tall |
+| Bored Bean | `beanG` | [open](../../generated/exported/1.20c/images/Enemies/Sprites/Blunder%20Hills/Bored%20Bean.png) | 460x250 | **5 x 5** | 25 | 1x25 | a frame is 1.84 times as wide as it is tall |
+| RIP Tide | `w7d1` | [open](../../generated/exported/1.20c/images/Enemies/Sprites/Companion/RIP%20Tide.png) | 924x528 | **7 x 6** | 38 | none -- no other grid divides it | art runs off 0.29 cell edges per frame |
+| Wickerlight Spirit | `w6b2b` | [open](../../generated/exported/1.20c/images/Enemies/Sprites/Companion/Wickerlight%20Spirit.png) | 300x330 | **6 x 5** | 30 | 1x30, 2x15, 3x10, 5x6, 10x3, 15x2, 30x1 | a frame is 0.76 times as wide as it is tall |
+| Ghost (sprite-2-63) | `ghost` | [open](../../generated/exported/1.20c/images/Enemies/Sprites/_other/Ghost%20%28sprite-2-63%29.png) | 350x260 | **5 x 5** | 25 | 2x13, 25x1 | 4% of the frames are empty |
+| Nutto | `acorn` | [open](../../generated/exported/1.20c/images/Enemies/Sprites/Blunder%20Hills/Nutto.png) | 400x220 | **5 x 5** | 21 | 2x11 | a frame is 1.82 times as wide as it is tall |
+| Crescent Spud | `potatoB` | [open](../../generated/exported/1.20c/images/Enemies/Sprites/Companion/Crescent%20Spud.png) | 582x534 | **6 x 6** | 31 | none -- no other grid divides it | the largest frame is 1.7x the median |
+| Pufferblob | `w7a8` | [open](../../generated/exported/1.20c/images/Enemies/Sprites/Shimmerfin%20Deep/Pufferblob.png) | 360x360 | **6 x 6** | 32 | 4x8, 8x4 | 3% of the frames are empty |
+| Balloonfish | `w7a5` | [open](../../generated/exported/1.20c/images/Enemies/Sprites/Shimmerfin%20Deep/Balloonfish.png) | 564x624 | **6 x 6** | 32 | 2x16, 4x8 | 3% of the frames are empty |
+| Shellslug | `w7a4` | [open](../../generated/exported/1.20c/images/Enemies/Sprites/Shimmerfin%20Deep/Shellslug.png) | 540x250 | **6 x 5** | 30 | 3x10, 15x2, 30x1 | a frame is 1.80 times as wide as it is tall |
+| Domeo Magmus | `mini5a` | [open](../../generated/exported/1.20c/images/Enemies/Sprites/Miniboss/Domeo%20Magmus.png) | 400x340 | **4 x 4** | 15 | none -- no other grid divides it | art runs off 0.27 cell edges per frame |
+| Demented Spiritlord | `mini6a` | [open](../../generated/exported/1.20c/images/Enemies/Sprites/Miniboss/Demented%20Spiritlord.png) | 400x332 | **4 x 4** | 15 | none -- no other grid divides it | art runs off 0.27 cell edges per frame |
+| Stilted Seeker | `w4c4` | [open](../../generated/exported/1.20c/images/Enemies/Sprites/Hyperion%20Nebula/Stilted%20Seeker.png) | 784x432 | **7 x 6** | 37 | none -- no other grid divides it | the largest frame is 1.6x the median |
+| Demon Hound | `caveA` | [open](../../generated/exported/1.20c/images/Enemies/Sprites/Companion/Demon%20Hound.png) | 651x450 | **7 x 6** | 37 | none -- no other grid divides it | the largest frame is 1.6x the median |
+| Bin Goosey | `fm_goose` | [open](../../generated/exported/1.20c/images/Enemies/Sprites/Companion/Bin%20Goosey.png) | 480x600 | **6 x 6** | 34 | none -- no other grid divides it | a frame is 0.80 times as wide as it is tall |
+| Squirrel | `Pet0` | [open](../../generated/exported/1.20c/images/Enemies/Sprites/Companion/Squirrel.png) | 320x180 | **5 x 5** | 21 | 4x6 | a frame is 1.78 times as wide as it is tall |
+| Whale | `Pet4` | [open](../../generated/exported/1.20c/images/Enemies/Sprites/Companion/Whale.png) | 400x180 | **5 x 4** | 20 | 1x20, 2x10, 4x5, 10x2, 20x1 | a frame is 1.78 times as wide as it is tall |
+| Litterfish | `w7a7` | [open](../../generated/exported/1.20c/images/Enemies/Sprites/Shimmerfin%20Deep/Litterfish.png) | 560x270 | **7 x 6** | 40 | 4x10, 8x5, 20x2, 40x1 | a frame is 1.78 times as wide as it is tall |
+| Thermister | `thermostat` | [open](../../generated/exported/1.20c/images/Enemies/Sprites/Frostbite%20Tundra/Thermister.png) | 408x408 | **6 x 6** | 36 | 3x12, 12x3 | the largest frame is 1.6x the median |
+| Ice Guard | `iceknight` | [open](../../generated/exported/1.20c/images/Enemies/Sprites/_other/Ice%20Guard.png) | 288x320 | **4 x 4** | 16 | 1x16, 2x8, 8x2, 16x1 | art runs off 0.25 cell edges per frame |
+| Mutated Mush | `mini4a` | [open](../../generated/exported/1.20c/images/Enemies/Sprites/Miniboss/Mutated%20Mush.png) | 484x312 | **4 x 4** | 16 | 2x8 | art runs off 0.25 cell edges per frame |
+| Abacus Frog | `fm_frog` | [open](../../generated/exported/1.20c/images/Enemies/Sprites/Companion/Abacus%20Frog.png) | 636x300 | **6 x 5** | 27 | none -- no other grid divides it | a frame is 1.77 times as wide as it is tall |
+| Tremor Wurm | `w5c2` | [open](../../generated/exported/1.20c/images/Enemies/Sprites/Smolderin%27%20Plateau/Tremor%20Wurm.png) | 440x200 | **5 x 4** | 18 | none -- no other grid divides it | a frame is 1.76 times as wide as it is tall |
 
 ## Every withheld sheet, in order
 
@@ -113,307 +119,307 @@ The same list again as pictures, so checking one is scrolling rather than openin
 
 **Fallen Meteor** `Meteor` -- 95x43, 1 frames, detector chose **1 x 1**
 
-![Fallen Meteor](../generated/exported/1.20a/images/Enemies/Sprites/_other/Fallen%20Meteor.png)
+![Fallen Meteor](../../generated/exported/1.20c/images/Enemies/Sprites/_other/Fallen%20Meteor.png)
 
 **Lazlo** `totem` -- 124x300, 14 frames, detector chose **4 x 4**
 
-![Lazlo](../generated/exported/1.20a/images/Enemies/Sprites/_other/Lazlo.png)
+![Lazlo](../../generated/exported/1.20c/images/Enemies/Sprites/_other/Lazlo.png)
 
 **Grandfrogger** `frogGR` -- 584x321, 11 frames, detector chose **4 x 3**
 
-![Grandfrogger](../generated/exported/1.20a/images/Enemies/Sprites/_other/Grandfrogger.png)
+![Grandfrogger](../../generated/exported/1.20c/images/Enemies/Sprites/_other/Grandfrogger.png)
 
 **Valenslime** `slimeR` -- 300x160, 27 frames, detector chose **6 x 5**
 
-![Valenslime](../generated/exported/1.20a/images/Enemies/Sprites/Companion/Valenslime.png)
+![Valenslime](../../generated/exported/1.20c/images/Enemies/Sprites/Companion/Valenslime.png)
 
 **Penguin** `penguin` -- 665x288, 42 frames, detector chose **7 x 6**
 
-![Penguin](../generated/exported/1.20a/images/Enemies/Sprites/Frostbite%20Tundra/Penguin.png)
+![Penguin](../../generated/exported/1.20c/images/Enemies/Sprites/Frostbite%20Tundra/Penguin.png)
 
 **Motherlode** `Motherlode` -- 125x104, 1 frames, detector chose **1 x 1**, also fits 5x1, 25x1
 
-![Motherlode](../generated/exported/1.20a/images/Enemies/Sprites/_other/Motherlode.png)
+![Motherlode](../../generated/exported/1.20c/images/Enemies/Sprites/_other/Motherlode.png)
 
 **Dilapidated Slush** `mini3a` -- 324x204, 12 frames, detector chose **4 x 3**, also fits 1x12, 2x6, 3x4, 6x2, 12x1
 
-![Dilapidated Slush](../generated/exported/1.20a/images/Enemies/Sprites/Miniboss/Dilapidated%20Slush.png)
+![Dilapidated Slush](../../generated/exported/1.20c/images/Enemies/Sprites/Miniboss/Dilapidated%20Slush.png)
 
 **Frog Nest** `frogNest` -- 180x132, 8 frames, detector chose **3 x 3**, also fits 2x4, 4x2
 
-![Frog Nest](../generated/exported/1.20a/images/Enemies/Sprites/_other/Frog%20Nest.png)
+![Frog Nest](../../generated/exported/1.20c/images/Enemies/Sprites/_other/Frog%20Nest.png)
 
 **Rat** `ratB` -- 450x160, 25 frames, detector chose **5 x 5**, also fits 25x1
 
-![Rat](../generated/exported/1.20a/images/Enemies/Sprites/Blunder%20Hills/Rat.png)
+![Rat](../../generated/exported/1.20c/images/Enemies/Sprites/Blunder%20Hills/Rat.png)
 
 **Large Fish** `FishBig` -- 186x74, 6 frames, detector chose **3 x 2**, also fits 6x1
 
-![Large Fish](../generated/exported/1.20a/images/Enemies/Sprites/_other/Large%20Fish%20%28sprite-2-156%29.png)
+![Large Fish](../../generated/exported/1.20c/images/Enemies/Sprites/_other/Large%20Fish%20%28sprite-2-156%29.png)
 
 **Lava Slimer** `frogR` -- 540x200, 24 frames, detector chose **5 x 5**, also fits 3x8, 6x4, 12x2
 
-![Lava Slimer](../generated/exported/1.20a/images/Enemies/Sprites/Companion/Lava%20Slimer.png)
+![Lava Slimer](../../generated/exported/1.20c/images/Enemies/Sprites/Companion/Lava%20Slimer.png)
 
 **Gigafrog** `frogBIG` -- 660x320, 27 frames, detector chose **6 x 5**
 
-![Gigafrog](../generated/exported/1.20a/images/Enemies/Sprites/Blunder%20Hills/Gigafrog.png)
+![Gigafrog](../../generated/exported/1.20c/images/Enemies/Sprites/Blunder%20Hills/Gigafrog.png)
 
 **Crawler** `w5c1` -- 350x175, 22 frames, detector chose **5 x 5**
 
-![Crawler](../generated/exported/1.20a/images/Enemies/Sprites/Smolderin%27%20Plateau/Crawler.png)
+![Crawler](../../generated/exported/1.20c/images/Enemies/Sprites/Smolderin%27%20Plateau/Crawler.png)
 
 **Ghost (sprite-2-132)** `ghost` -- 240x196, 19 frames, detector chose **5 x 4**
 
-![Ghost (sprite-2-132)](../generated/exported/1.20a/images/Enemies/Sprites/_other/Ghost%20%28sprite-2-132%29.png)
+![Ghost (sprite-2-132)](../../generated/exported/1.20c/images/Enemies/Sprites/_other/Ghost%20%28sprite-2-132%29.png)
 
 **Octodar** `w4c2` -- 540x216, 31 frames, detector chose **6 x 6**, also fits 4x8
 
-![Octodar](../generated/exported/1.20a/images/Enemies/Sprites/Hyperion%20Nebula/Octodar.png)
+![Octodar](../../generated/exported/1.20c/images/Enemies/Sprites/Hyperion%20Nebula/Octodar.png)
 
 **Suggma** `w5a1` -- 350x145, 22 frames, detector chose **5 x 5**
 
-![Suggma](../generated/exported/1.20a/images/Enemies/Sprites/Smolderin%27%20Plateau/Suggma.png)
+![Suggma](../../generated/exported/1.20c/images/Enemies/Sprites/Smolderin%27%20Plateau/Suggma.png)
 
 **Chromatium Frog** `frogW` -- 600x200, 17 frames, detector chose **5 x 4**
 
-![Chromatium Frog](../generated/exported/1.20a/images/Enemies/Sprites/_other/Chromatium%20Frog.png)
+![Chromatium Frog](../../generated/exported/1.20c/images/Enemies/Sprites/_other/Chromatium%20Frog.png)
 
 **Wood Mushroom** `mushW` -- 300x250, 24 frames, detector chose **5 x 5**, also fits 12x2, 25x1
 
-![Wood Mushroom](../generated/exported/1.20a/images/Enemies/Sprites/Blunder%20Hills/Wood%20Mushroom.png)
+![Wood Mushroom](../../generated/exported/1.20c/images/Enemies/Sprites/Blunder%20Hills/Wood%20Mushroom.png)
 
 **Axolotl** `Pet12` -- 475x200, 21 frames, detector chose **5 x 5**
 
-![Axolotl](../generated/exported/1.20a/images/Enemies/Sprites/Companion/Axolotl.png)
+![Axolotl](../../generated/exported/1.20c/images/Enemies/Sprites/Companion/Axolotl.png)
 
 **Purp Mushroom** `mushP` -- 408x250, 26 frames, detector chose **6 x 5**
 
-![Purp Mushroom](../generated/exported/1.20a/images/Enemies/Sprites/Hyperion%20Nebula/Purp%20Mushroom.png)
+![Purp Mushroom](../../generated/exported/1.20c/images/Enemies/Sprites/Hyperion%20Nebula/Purp%20Mushroom.png)
 
 **Healing Rune** `rockG` -- 156x84, 6 frames, detector chose **3 x 2**, also fits 1x6, 2x3, 6x1
 
-![Healing Rune](../generated/exported/1.20a/images/Enemies/Sprites/_other/Healing%20Rune.png)
+![Healing Rune](../../generated/exported/1.20c/images/Enemies/Sprites/_other/Healing%20Rune.png)
 
 **Shielding Rune** `rockB` -- 156x84, 6 frames, detector chose **3 x 2**, also fits 1x6, 2x3, 6x1
 
-![Shielding Rune](../generated/exported/1.20a/images/Enemies/Sprites/_other/Shielding%20Rune.png)
+![Shielding Rune](../../generated/exported/1.20c/images/Enemies/Sprites/_other/Shielding%20Rune.png)
 
 **Skeleton Rune** `rockS` -- 156x84, 6 frames, detector chose **3 x 2**, also fits 1x6, 2x3, 6x1
 
-![Skeleton Rune](../generated/exported/1.20a/images/Enemies/Sprites/_other/Skeleton%20Rune.png)
+![Skeleton Rune](../../generated/exported/1.20c/images/Enemies/Sprites/_other/Skeleton%20Rune.png)
 
 **Whallamus** `w7e1` -- 660x250, 26 frames, detector chose **6 x 5**
 
-![Whallamus](../generated/exported/1.20a/images/Enemies/Sprites/Companion/Whallamus.png)
+![Whallamus](../../generated/exported/1.20c/images/Enemies/Sprites/Companion/Whallamus.png)
 
 **Poppy** `poppy` -- 672x630, 43 frames, detector chose **7 x 7**, also fits 3x15
 
-![Poppy](../generated/exported/1.20a/images/Enemies/Sprites/Companion/Poppy.png)
+![Poppy](../../generated/exported/1.20c/images/Enemies/Sprites/Companion/Poppy.png)
 
 **Mafioso** `coconut` -- 564x264, 36 frames, detector chose **6 x 6**, also fits 3x12, 12x3
 
-![Mafioso](../generated/exported/1.20a/images/Enemies/Sprites/Yum-Yum%20Desert/Mafioso.png)
+![Mafioso](../../generated/exported/1.20c/images/Enemies/Sprites/Yum-Yum%20Desert/Mafioso.png)
 
 **Sand Giant** `sandgiant` -- 600x288, 35 frames, detector chose **6 x 6**, also fits 3x12, 4x9
 
-![Sand Giant](../generated/exported/1.20a/images/Enemies/Sprites/Yum-Yum%20Desert/Sand%20Giant.png)
+![Sand Giant](../../generated/exported/1.20c/images/Enemies/Sprites/Yum-Yum%20Desert/Sand%20Giant.png)
 
 **Pipsqueak** `r0d` -- 1008x876, 36 frames, detector chose **6 x 6**, also fits 3x12, 9x4, 12x3, 18x2, 36x1
 
-![Pipsqueak](../generated/exported/1.20a/images/Enemies/Sprites/Companion/Pipsqueak.png)
+![Pipsqueak](../../generated/exported/1.20c/images/Enemies/Sprites/Companion/Pipsqueak.png)
 
 **Sir Stache** `stache` -- 360x220, 26 frames, detector chose **6 x 5**
 
-![Sir Stache](../generated/exported/1.20a/images/Enemies/Sprites/Frostbite%20Tundra/Sir%20Stache.png)
+![Sir Stache](../../generated/exported/1.20c/images/Enemies/Sprites/Frostbite%20Tundra/Sir%20Stache.png)
 
 **Purgatory Stalker** `w5b2` -- 200x184, 19 frames, detector chose **5 x 4**
 
-![Purgatory Stalker](../generated/exported/1.20a/images/Enemies/Sprites/Smolderin%27%20Plateau/Purgatory%20Stalker.png)
+![Purgatory Stalker](../../generated/exported/1.20c/images/Enemies/Sprites/Smolderin%27%20Plateau/Purgatory%20Stalker.png)
 
 **Soda Can** `w4b2` -- 300x250, 28 frames, detector chose **6 x 5**
 
-![Soda Can](../generated/exported/1.20a/images/Enemies/Sprites/Hyperion%20Nebula/Soda%20Can.png)
+![Soda Can](../../generated/exported/1.20c/images/Enemies/Sprites/Hyperion%20Nebula/Soda%20Can.png)
 
 **Slime** `slimeG` -- 250x100, 19 frames, detector chose **5 x 4**
 
-![Slime](../generated/exported/1.20a/images/Enemies/Sprites/Blunder%20Hills/Slime.png)
+![Slime](../../generated/exported/1.20c/images/Enemies/Sprites/Blunder%20Hills/Slime.png)
 
 **Mamooth** `mamoth` -- 480x200, 26 frames, detector chose **6 x 5**
 
-![Mamooth](../generated/exported/1.20a/images/Enemies/Sprites/Frostbite%20Tundra/Mamooth.png)
+![Mamooth](../../generated/exported/1.20c/images/Enemies/Sprites/Frostbite%20Tundra/Mamooth.png)
 
 **Quenchie** `glass` -- 434x264, 40 frames, detector chose **7 x 6**
 
-![Quenchie](../generated/exported/1.20a/images/Enemies/Sprites/Frostbite%20Tundra/Quenchie.png)
+![Quenchie](../../generated/exported/1.20c/images/Enemies/Sprites/Frostbite%20Tundra/Quenchie.png)
 
 **Mashed Potato** `potato` -- 582x534, 31 frames, detector chose **6 x 6**
 
-![Mashed Potato](../generated/exported/1.20a/images/Enemies/Sprites/Yum-Yum%20Desert/Mashed%20Potato.png)
+![Mashed Potato](../../generated/exported/1.20c/images/Enemies/Sprites/Yum-Yum%20Desert/Mashed%20Potato.png)
 
 **Dreadnaught Captain** `w7b12` -- 560x360, 29 frames, detector chose **7 x 6**, also fits 5x6
 
-![Dreadnaught Captain](../generated/exported/1.20a/images/Enemies/Sprites/Shimmerfin%20Deep/Dreadnaught%20Captain.png)
+![Dreadnaught Captain](../../generated/exported/1.20c/images/Enemies/Sprites/Shimmerfin%20Deep/Dreadnaught%20Captain.png)
 
 **Ice Ball** `Iceball` -- 250x280, 20 frames, detector chose **5 x 4**, also fits 1x20, 2x10, 10x2
 
-![Ice Ball](../generated/exported/1.20a/images/Enemies/Sprites/_other/Ice%20Ball.png)
+![Ice Ball](../../generated/exported/1.20c/images/Enemies/Sprites/_other/Ice%20Ball.png)
 
 **Pincermin** `pincermin` -- 300x410, 21 frames, detector chose **5 x 5**
 
-![Pincermin](../generated/exported/1.20a/images/Enemies/Sprites/Yum-Yum%20Desert/Pincermin.png)
+![Pincermin](../../generated/exported/1.20c/images/Enemies/Sprites/Yum-Yum%20Desert/Pincermin.png)
 
 **Poisonic Frog** `frogP` -- 280x160, 21 frames, detector chose **5 x 5**
 
-![Poisonic Frog](../generated/exported/1.20a/images/Enemies/Sprites/Companion/Poisonic%20Frog.png)
+![Poisonic Frog](../../generated/exported/1.20c/images/Enemies/Sprites/Companion/Poisonic%20Frog.png)
 
 **Cryosnake** `snakeB` -- 350x180, 23 frames, detector chose **5 x 5**
 
-![Cryosnake](../generated/exported/1.20a/images/Enemies/Sprites/Frostbite%20Tundra/Cryosnake.png)
+![Cryosnake](../../generated/exported/1.20c/images/Enemies/Sprites/Frostbite%20Tundra/Cryosnake.png)
 
 **Stiltmole** `w5a5` -- 215x325, 22 frames, detector chose **5 x 5**
 
-![Stiltmole](../generated/exported/1.20a/images/Enemies/Sprites/Smolderin%27%20Plateau/Stiltmole.png)
+![Stiltmole](../../generated/exported/1.20c/images/Enemies/Sprites/Smolderin%27%20Plateau/Stiltmole.png)
 
 **Crystal Capybara** `Crystal4` -- 215x325, 22 frames, detector chose **5 x 5**
 
-![Crystal Capybara](../generated/exported/1.20a/images/Enemies/Sprites/Companion/Crystal%20Capybara.png)
+![Crystal Capybara](../../generated/exported/1.20c/images/Enemies/Sprites/Companion/Crystal%20Capybara.png)
 
 **Dog** `Pet9` -- 280x176, 15 frames, detector chose **4 x 4**
 
-![Dog](../generated/exported/1.20a/images/Enemies/Sprites/_other/Dog.png)
+![Dog](../../generated/exported/1.20c/images/Enemies/Sprites/_other/Dog.png)
 
 **Bloque** `bloque` -- 480x210, 26 frames, detector chose **6 x 5**, also fits 4x7
 
-![Bloque](../generated/exported/1.20a/images/Enemies/Sprites/Frostbite%20Tundra/Bloque.png)
+![Bloque](../../generated/exported/1.20c/images/Enemies/Sprites/Frostbite%20Tundra/Bloque.png)
 
 **Bop Box** `speaker` -- 420x396, 32 frames, detector chose **6 x 6**, also fits 3x11
 
-![Bop Box](../generated/exported/1.20a/images/Enemies/Sprites/Frostbite%20Tundra/Bop%20Box.png)
+![Bop Box](../../generated/exported/1.20c/images/Enemies/Sprites/Frostbite%20Tundra/Bop%20Box.png)
 
 **King Frog** `frogY` -- 685x288, 20 frames, detector chose **5 x 4**
 
-![King Frog](../generated/exported/1.20a/images/Enemies/Sprites/Companion/King%20Frog.png)
+![King Frog](../../generated/exported/1.20c/images/Enemies/Sprites/Companion/King%20Frog.png)
 
 **Sand Castle** `sandcastle` -- 384x170, 26 frames, detector chose **6 x 5**
 
-![Sand Castle](../generated/exported/1.20a/images/Enemies/Sprites/Yum-Yum%20Desert/Sand%20Castle.png)
+![Sand Castle](../../generated/exported/1.20c/images/Enemies/Sprites/Yum-Yum%20Desert/Sand%20Castle.png)
 
 **Frog** `frogG` -- 280x120, 20 frames, detector chose **5 x 4**, also fits 1x20, 2x10, 4x5, 10x2, 20x1
 
-![Frog](../generated/exported/1.20a/images/Enemies/Sprites/Blunder%20Hills/Frog.png)
+![Frog](../../generated/exported/1.20c/images/Enemies/Sprites/Blunder%20Hills/Frog.png)
 
 **Lampar** `w5b4` -- 200x275, 24 frames, detector chose **5 x 5**
 
-![Lampar](../generated/exported/1.20a/images/Enemies/Sprites/Smolderin%27%20Plateau/Lampar.png)
+![Lampar](../../generated/exported/1.20c/images/Enemies/Sprites/Smolderin%27%20Plateau/Lampar.png)
 
 **Snakenhotep** `snakeZ` -- 540x592, 17 frames, detector chose **5 x 4**
 
-![Snakenhotep](../generated/exported/1.20a/images/Enemies/Sprites/_other/Snakenhotep.png)
+![Snakenhotep](../../generated/exported/1.20c/images/Enemies/Sprites/_other/Snakenhotep.png)
 
 **Cactopunk** `cactus` -- 225x305, 22 frames, detector chose **5 x 5**
 
-![Cactopunk](../generated/exported/1.20a/images/Enemies/Sprites/_other/Cactopunk.png)
+![Cactopunk](../../generated/exported/1.20c/images/Enemies/Sprites/_other/Cactopunk.png)
 
 **Baby Boa** `snakeG` -- 350x190, 21 frames, detector chose **5 x 5**
 
-![Baby Boa](../generated/exported/1.20a/images/Enemies/Sprites/Blunder%20Hills/Baby%20Boa.png)
+![Baby Boa](../../generated/exported/1.20c/images/Enemies/Sprites/Blunder%20Hills/Baby%20Boa.png)
 
 **Santa Snake** `snakeR` -- 350x190, 21 frames, detector chose **5 x 5**
 
-![Santa Snake](../generated/exported/1.20a/images/Enemies/Sprites/Companion/Santa%20Snake.png)
+![Santa Snake](../../generated/exported/1.20c/images/Enemies/Sprites/Companion/Santa%20Snake.png)
 
 **Shell Snake** `snakeY` -- 350x190, 22 frames, detector chose **5 x 5**
 
-![Shell Snake](../generated/exported/1.20a/images/Enemies/Sprites/Companion/Shell%20Snake.png)
+![Shell Snake](../../generated/exported/1.20c/images/Enemies/Sprites/Companion/Shell%20Snake.png)
 
 **Bored Bean** `beanG` -- 460x250, 25 frames, detector chose **5 x 5**, also fits 1x25
 
-![Bored Bean](../generated/exported/1.20a/images/Enemies/Sprites/Blunder%20Hills/Bored%20Bean.png)
+![Bored Bean](../../generated/exported/1.20c/images/Enemies/Sprites/Blunder%20Hills/Bored%20Bean.png)
 
 **RIP Tide** `w7d1` -- 924x528, 38 frames, detector chose **7 x 6**
 
-![RIP Tide](../generated/exported/1.20a/images/Enemies/Sprites/Companion/RIP%20Tide.png)
+![RIP Tide](../../generated/exported/1.20c/images/Enemies/Sprites/Companion/RIP%20Tide.png)
 
 **Wickerlight Spirit** `w6b2b` -- 300x330, 30 frames, detector chose **6 x 5**, also fits 1x30, 2x15, 3x10, 5x6, 10x3, 15x2, 30x1
 
-![Wickerlight Spirit](../generated/exported/1.20a/images/Enemies/Sprites/Companion/Wickerlight%20Spirit.png)
+![Wickerlight Spirit](../../generated/exported/1.20c/images/Enemies/Sprites/Companion/Wickerlight%20Spirit.png)
 
 **Ghost (sprite-2-63)** `ghost` -- 350x260, 25 frames, detector chose **5 x 5**, also fits 2x13, 25x1
 
-![Ghost (sprite-2-63)](../generated/exported/1.20a/images/Enemies/Sprites/_other/Ghost%20%28sprite-2-63%29.png)
+![Ghost (sprite-2-63)](../../generated/exported/1.20c/images/Enemies/Sprites/_other/Ghost%20%28sprite-2-63%29.png)
 
 **Nutto** `acorn` -- 400x220, 21 frames, detector chose **5 x 5**, also fits 2x11
 
-![Nutto](../generated/exported/1.20a/images/Enemies/Sprites/Blunder%20Hills/Nutto.png)
+![Nutto](../../generated/exported/1.20c/images/Enemies/Sprites/Blunder%20Hills/Nutto.png)
 
 **Crescent Spud** `potatoB` -- 582x534, 31 frames, detector chose **6 x 6**
 
-![Crescent Spud](../generated/exported/1.20a/images/Enemies/Sprites/Companion/Crescent%20Spud.png)
+![Crescent Spud](../../generated/exported/1.20c/images/Enemies/Sprites/Companion/Crescent%20Spud.png)
 
 **Pufferblob** `w7a8` -- 360x360, 32 frames, detector chose **6 x 6**, also fits 4x8, 8x4
 
-![Pufferblob](../generated/exported/1.20a/images/Enemies/Sprites/Shimmerfin%20Deep/Pufferblob.png)
+![Pufferblob](../../generated/exported/1.20c/images/Enemies/Sprites/Shimmerfin%20Deep/Pufferblob.png)
 
 **Balloonfish** `w7a5` -- 564x624, 32 frames, detector chose **6 x 6**, also fits 2x16, 4x8
 
-![Balloonfish](../generated/exported/1.20a/images/Enemies/Sprites/Shimmerfin%20Deep/Balloonfish.png)
+![Balloonfish](../../generated/exported/1.20c/images/Enemies/Sprites/Shimmerfin%20Deep/Balloonfish.png)
 
 **Shellslug** `w7a4` -- 540x250, 30 frames, detector chose **6 x 5**, also fits 3x10, 15x2, 30x1
 
-![Shellslug](../generated/exported/1.20a/images/Enemies/Sprites/Shimmerfin%20Deep/Shellslug.png)
+![Shellslug](../../generated/exported/1.20c/images/Enemies/Sprites/Shimmerfin%20Deep/Shellslug.png)
 
 **Domeo Magmus** `mini5a` -- 400x340, 15 frames, detector chose **4 x 4**
 
-![Domeo Magmus](../generated/exported/1.20a/images/Enemies/Sprites/Miniboss/Domeo%20Magmus.png)
+![Domeo Magmus](../../generated/exported/1.20c/images/Enemies/Sprites/Miniboss/Domeo%20Magmus.png)
 
 **Demented Spiritlord** `mini6a` -- 400x332, 15 frames, detector chose **4 x 4**
 
-![Demented Spiritlord](../generated/exported/1.20a/images/Enemies/Sprites/Miniboss/Demented%20Spiritlord.png)
+![Demented Spiritlord](../../generated/exported/1.20c/images/Enemies/Sprites/Miniboss/Demented%20Spiritlord.png)
 
 **Stilted Seeker** `w4c4` -- 784x432, 37 frames, detector chose **7 x 6**
 
-![Stilted Seeker](../generated/exported/1.20a/images/Enemies/Sprites/Hyperion%20Nebula/Stilted%20Seeker.png)
+![Stilted Seeker](../../generated/exported/1.20c/images/Enemies/Sprites/Hyperion%20Nebula/Stilted%20Seeker.png)
 
 **Demon Hound** `caveA` -- 651x450, 37 frames, detector chose **7 x 6**
 
-![Demon Hound](../generated/exported/1.20a/images/Enemies/Sprites/Companion/Demon%20Hound.png)
+![Demon Hound](../../generated/exported/1.20c/images/Enemies/Sprites/Companion/Demon%20Hound.png)
 
 **Bin Goosey** `fm_goose` -- 480x600, 34 frames, detector chose **6 x 6**
 
-![Bin Goosey](../generated/exported/1.20a/images/Enemies/Sprites/Companion/Bin%20Goosey.png)
+![Bin Goosey](../../generated/exported/1.20c/images/Enemies/Sprites/Companion/Bin%20Goosey.png)
 
 **Squirrel** `Pet0` -- 320x180, 21 frames, detector chose **5 x 5**, also fits 4x6
 
-![Squirrel](../generated/exported/1.20a/images/Enemies/Sprites/Companion/Squirrel.png)
+![Squirrel](../../generated/exported/1.20c/images/Enemies/Sprites/Companion/Squirrel.png)
 
 **Whale** `Pet4` -- 400x180, 20 frames, detector chose **5 x 4**, also fits 1x20, 2x10, 4x5, 10x2, 20x1
 
-![Whale](../generated/exported/1.20a/images/Enemies/Sprites/Companion/Whale.png)
+![Whale](../../generated/exported/1.20c/images/Enemies/Sprites/Companion/Whale.png)
 
 **Litterfish** `w7a7` -- 560x270, 40 frames, detector chose **7 x 6**, also fits 4x10, 8x5, 20x2, 40x1
 
-![Litterfish](../generated/exported/1.20a/images/Enemies/Sprites/Shimmerfin%20Deep/Litterfish.png)
+![Litterfish](../../generated/exported/1.20c/images/Enemies/Sprites/Shimmerfin%20Deep/Litterfish.png)
 
 **Thermister** `thermostat` -- 408x408, 36 frames, detector chose **6 x 6**, also fits 3x12, 12x3
 
-![Thermister](../generated/exported/1.20a/images/Enemies/Sprites/Frostbite%20Tundra/Thermister.png)
+![Thermister](../../generated/exported/1.20c/images/Enemies/Sprites/Frostbite%20Tundra/Thermister.png)
 
 **Ice Guard** `iceknight` -- 288x320, 16 frames, detector chose **4 x 4**, also fits 1x16, 2x8, 8x2, 16x1
 
-![Ice Guard](../generated/exported/1.20a/images/Enemies/Sprites/_other/Ice%20Guard.png)
+![Ice Guard](../../generated/exported/1.20c/images/Enemies/Sprites/_other/Ice%20Guard.png)
 
 **Mutated Mush** `mini4a` -- 484x312, 16 frames, detector chose **4 x 4**, also fits 2x8
 
-![Mutated Mush](../generated/exported/1.20a/images/Enemies/Sprites/Miniboss/Mutated%20Mush.png)
+![Mutated Mush](../../generated/exported/1.20c/images/Enemies/Sprites/Miniboss/Mutated%20Mush.png)
 
 **Abacus Frog** `fm_frog` -- 636x300, 27 frames, detector chose **6 x 5**
 
-![Abacus Frog](../generated/exported/1.20a/images/Enemies/Sprites/Companion/Abacus%20Frog.png)
+![Abacus Frog](../../generated/exported/1.20c/images/Enemies/Sprites/Companion/Abacus%20Frog.png)
 
 **Tremor Wurm** `w5c2` -- 440x200, 18 frames, detector chose **5 x 4**
 
-![Tremor Wurm](../generated/exported/1.20a/images/Enemies/Sprites/Smolderin%27%20Plateau/Tremor%20Wurm.png)
+![Tremor Wurm](../../generated/exported/1.20c/images/Enemies/Sprites/Smolderin%27%20Plateau/Tremor%20Wurm.png)
 
 
 ## Cut by hand

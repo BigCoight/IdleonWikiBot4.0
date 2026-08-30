@@ -117,10 +117,16 @@ Spelunk("ShopUpgBonus", 13, 0) / 100
 ### AmberDenominator
 
 ```
-if Spelunk("ShopUpgBonus", 66, 0) >= 1 then 1000000000000000042420637374017961984
-    else if Spelunk("ShopUpgBonus", 51, 0) >= 1 then 1000000000000000000000
-    else if Spelunk("ShopUpgBonus", 41, 0) >= 1 then 1000000000
-    else if Spelunk("ShopUpgBonus", 20, 0) >= 1 then 1000 else 1
+if Spelunk("ShopUpgBonus", 66, 0) >= 1:
+    return 1000000000000000000000000000000000000
+elif Spelunk("ShopUpgBonus", 51, 0) >= 1:
+    return 1000000000000000000000
+elif Spelunk("ShopUpgBonus", 41, 0) >= 1:
+    return 1000000000
+elif Spelunk("ShopUpgBonus", 20, 0) >= 1:
+    return 1000
+else:
+    return 1
 ```
 
 **Uses:** `Spelunk`  
@@ -152,28 +158,28 @@ min(
             5
             + Spelunk("ShopUpgBonus", 42, 0)
             + Spelunk("ElixirEffectQTY", 6, 0)
-              * n.__cast(save.PixelHelperActor[26].behaviors.getBehavior("ActorEvents_713"), qb)._GenINFO[107][6]
+              * save.PixelHelperActor[26].ActorEvents_713._GenINFO[107][6]
         ) / 100
     )
 ```
 
-**Uses:** `Spelunk`, `__cast`, `getBehavior`  
+**Uses:** `Spelunk`  
 **Reads:** `PixelHelperActor`  
 
-**Engine residue:** `engine-behavior`, `engine-cast`
+**Engine residue:** `engine-behavior`
 
 ### AmberGain
 
 ```
 cache.DNSM.SpelunkyDNamb = 0
-if n.__cast(save.PixelHelperActor[26].behaviors.getBehavior("ActorEvents_713"), qb)._GenINFO[107][3] > 0.5:
+if save.PixelHelperActor[26].ActorEvents_713._GenINFO[107][3] > 0.5:
     cache.DNSM.SpelunkyDNamb = 0.1
         * Spelunk("ElixirEffectQTY", 3, 0)
-        * n.__cast(save.PixelHelperActor[26].behaviors.getBehavior("ActorEvents_713"), qb)._GenINFO[107][3]
+        * save.PixelHelperActor[26].ActorEvents_713._GenINFO[107][3]
 cache.DNSM.SpelunkyDNamb2 = 0
-if n.__cast(save.PixelHelperActor[26].behaviors.getBehavior("ActorEvents_713"), qb)._GenINFO[107][12] > 0.5:
+if save.PixelHelperActor[26].ActorEvents_713._GenINFO[107][12] > 0.5:
     cache.DNSM.SpelunkyDNamb2 = 10
-      * n.__cast(save.PixelHelperActor[26].behaviors.getBehavior("ActorEvents_713"), qb)._GenINFO[107][12]
+      * save.PixelHelperActor[26].ActorEvents_713._GenINFO[107][12]
 return (1 + cache.DNSM.SpelunkyDNamb / 100)
     * (1 + cache.DNSM.SpelunkyDNamb2 / 100)
     * (1 + 24 * Spelunk("ShopUpgBonus", 67, 0))
@@ -226,29 +232,33 @@ return (1 + cache.DNSM.SpelunkyDNamb / 100)
     * (
         1
         + Spelunk("ShopUpgBonus", 21, 0)
-        * (n.__cast(save.PixelHelperActor[26].behaviors.getBehavior("ActorEvents_713"), qb)._GenINFO[70]
-          + 1) / 150
+        * (save.PixelHelperActor[26].ActorEvents_713._GenINFO[70] + 1) / 150
     )
     * (
         1
         + Spelunk("ShopUpgBonus", 35, 0)
-        * n.__cast(save.PixelHelperActor[26].behaviors.getBehavior("ActorEvents_713"), qb)._GenINFO[90]
-          / 100
+        * save.PixelHelperActor[26].ActorEvents_713._GenINFO[90] / 100
     )
 ```
 
-**Uses:** `ArcadeBonus`, `FarmingStuffs`, `Holes`, `RiftStuff`, `RunCodeOfTypeXforThingY`, `Spelunk`, `StampBonus`, `Summoning`, `SushiStuff`, `Thingies`, `__cast`, `getBehavior`  
+**Uses:** `ArcadeBonus`, `FarmingStuffs`, `Holes`, `RiftStuff`, `RunCodeOfTypeXforThingY`, `Spelunk`, `StampBonus`, `Summoning`, `SushiStuff`, `Thingies`  
 **Reads:** `DNSM`, `PixelHelperActor`  
 
-**Engine residue:** `engine-behavior`, `engine-cast`
+**Engine residue:** `engine-behavior`
 
 ### AmberIndex
 
 ```
-if Spelunk("AmberDenominator", 0, 0) == 1000000000000000042420637374017961984 then 4
-    else if Spelunk("AmberDenominator", 0, 0) == 1000000000000000000000 then 3
-    else if Spelunk("AmberDenominator", 0, 0) == 1000000000 then 2
-    else if Spelunk("AmberDenominator", 0, 0) == 1000 then 1 else 0
+if Spelunk("AmberDenominator", 0, 0) == 1000000000000000000000000000000000000:
+    return 4
+elif Spelunk("AmberDenominator", 0, 0) == 1000000000000000000000:
+    return 3
+elif Spelunk("AmberDenominator", 0, 0) == 1000000000:
+    return 2
+elif Spelunk("AmberDenominator", 0, 0) == 1000:
+    return 1
+else:
+    return 0
 ```
 
 **Uses:** `Spelunk`  
@@ -265,9 +275,9 @@ if save.OptionsListAccount[538] == 1 then 1 else 0
 
 ```
 cache.DNSM.SpelunkyDN = 0
-for r in range(5):
-    if Spelunk("ToolUnlocked", round(5 - r), 0) == 1:
-        cache.DNSM.SpelunkyDN = round(5 - r)
+for index in range(5):
+    if Spelunk("ToolUnlocked", round(5 - index), 0) == 1:
+        cache.DNSM.SpelunkyDN = round(5 - index)
         break
 return round(cache.DNSM.SpelunkyDN)
 ```
@@ -281,18 +291,16 @@ return round(cache.DNSM.SpelunkyDN)
 
 ```
 if t != -1:
-    _ = cache.DNSM.BigFishBon is not set
+    temp = cache.DNSM.BigFishBon is not set
 else:
-    _ = true
-if _:
-    _ = []
-    e = _
-    cache.DNSM.BigFishBon = _
-    for r in range(len(CustomLists.Spelunky[18 = BigFishCost])):
+    temp = true
+if temp:
+    cache.DNSM.BigFishBon = []
+    for index in range(len(CustomLists.Spelunky[18 = BigFishCost])):
         cache.DNSM.BigFishBon.push(
-            save.Spelunk[11][r]
-            / (100 + save.Spelunk[11][r])
-            * str(CustomLists.Spelunky[18 = BigFishCost][r]).split(",")[2]
+            save.Spelunk[11][index]
+            / (100 + save.Spelunk[11][index])
+            * str(CustomLists.Spelunky[18 = BigFishCost][index]).split(",")[2]
         )
 return cache.DNSM.BigFishBon[floor(max(0, t))]
 ```
@@ -350,7 +358,11 @@ if GamingStatType("SuperBitType", 36, 0) == 1 then 1 else 0
 ### CanWeUseAUTO
 
 ```
-if (Spelunk("ShopUpgBonus", 12, 0) == 1 or save.GemItemsPurchased[43] >= 1) and save.OptionsListAccount[478] >= 15 then 1 else 0
+if (
+    Spelunk("ShopUpgBonus", 12, 0) == 1
+    or save.GemItemsPurchased[43] >= 1
+)
+    and save.OptionsListAccount[478] >= 15 then 1 else 0
 ```
 
 **Uses:** `Spelunk`  
@@ -361,21 +373,22 @@ if (Spelunk("ShopUpgBonus", 12, 0) == 1 or save.GemItemsPurchased[43] >= 1) and 
 **Inputs:** `t`
 
 ```
-if t == 0 and n.__cast(save.PixelHelperActor[26].behaviors.getBehavior("ActorEvents_713"), qb)._GenINFO[107][floor(t)] >= 1 or t == 2 and n.__cast(save.PixelHelperActor[26].behaviors.getBehavior("ActorEvents_713"), qb)._GenINFO[107][floor(t)] >= 1 then 0 else 1
+if t == 0
+    and save.PixelHelperActor[26].ActorEvents_713._GenINFO[107][floor(t)] >= 1 or t == 2
+    and save.PixelHelperActor[26].ActorEvents_713._GenINFO[107][floor(t)] >= 1 then 0 else 1
 ```
 
-**Uses:** `__cast`, `getBehavior`  
 **Reads:** `PixelHelperActor`  
 
-**Engine residue:** `engine-behavior`, `engine-cast`
+**Engine residue:** `engine-behavior`
 
 ### CavesUnlocked
 
 ```
 cache.DNSM.SpelunkyDN = 1
-for r in range(9):
-    if save.Spelunk[0][r] >= 1:
-        cache.DNSM.SpelunkyDN = 2 + r
+for index in range(9):
+    if save.Spelunk[0][index] >= 1:
+        cache.DNSM.SpelunkyDN = 2 + index
 return cache.DNSM.SpelunkyDN
 ```
 
@@ -517,16 +530,16 @@ if Spelunk("ShopUpgBonus", 23, 0) >= 1 then 1 else 0
         * pow(
             8,
             save.Spelunk[4][3]
-            + n.__cast(save.PixelHelperActor[26].behaviors.getBehavior("ActorEvents_713"), qb)._GenINFO[88]
+            + save.PixelHelperActor[26].ActorEvents_713._GenINFO[88]
         )
     )
     * (1 + Spelunk("ShopUpgBonus", 27, 0) / 100)
 ```
 
-**Uses:** `Spelunk`, `__cast`, `getBehavior`  
+**Uses:** `Spelunk`  
 **Reads:** `PixelHelperActor`, `Spelunk`  
 
-**Engine residue:** `engine-behavior`, `engine-cast`
+**Engine residue:** `engine-behavior`
 
 ### GoldPieceDropChance
 
@@ -560,7 +573,7 @@ if i == 999 then 0.00004
     * (1 + Thingies("ZenithMarketBonus", 6, 0) / 100)
     * (1 + Spelunk("ChapterBonus", 4, 0) / 100)
     * (1 / pow(2, save.Spelunk[44][floor(t)]))
-    * (1 + min(4, 4 * n.__cast(save.PixelHelperActor[26].behaviors.getBehavior("ActorEvents_713"), qb)._GenINFO[107][9]))
+    * (1 + min(4, 4 * save.PixelHelperActor[26].ActorEvents_713._GenINFO[107][9]))
     * (
         1
         + save.Lv0[19]
@@ -574,19 +587,19 @@ if i == 999 then 0.00004
     * (1 + Spelunk("ShopUpgBonus", 55, 0) / 100)
 ```
 
-**Uses:** `Holes2`, `Minehead`, `Spelunk`, `SushiStuff`, `Thingies`, `__cast`, `getBehavior`, `getbonus2`  
+**Uses:** `Holes2`, `Minehead`, `Spelunk`, `SushiStuff`, `Thingies`, `getbonus2`  
 **Reads:** `Lv0`, `PixelHelperActor`, `Spelunk`  
 
-**Engine residue:** `engine-behavior`, `engine-cast`
+**Engine residue:** `engine-behavior`
 
 ### GrandDiscoveries_Total
 
 ```
 cache.DNSM.SpelunkyGrD = 0
-for r in range(len(CustomLists.SpelunkRocks)):
+for index in range(len(CustomLists.SpelunkRocks)):
     cache.DNSM.SpelunkyGrD = round(
         cache.DNSM.SpelunkyGrD
-        + save.Spelunk[44][r]
+        + save.Spelunk[44][index]
     )
 return cache.DNSM.SpelunkyGrD
 ```
@@ -621,10 +634,12 @@ floor(min(3, 1 + (randomFloat()
 
 ```
 cache.DNSM.SpelunkyDN = 0
+e = save.PlayerDATABASE
 i = 0
-for (i < len(s = keys(save.PlayerDATABASE))):
-    _ = keys(save.PlayerDATABASE)[i++]
-    cache.DNSM.SpelunkyDN += save.PlayerDATABASE[str(_)].Lv0[0]
+while i < len(s = keys(e)):
+    temp = keys(e)[i++]
+    e = cache.DNSM
+    e.SpelunkyDN = cache.DNSM.SpelunkyDN + save.PlayerDATABASE[str(temp)].Lv0[0]
 return if cache.DNSM.SpelunkyDN > Spelunk(
     "BigFishUpgLVREQ", t, 0
 ) or t == 0 then 1 else 0
@@ -690,12 +705,17 @@ Spelunk("OverstimBonus_PerLV", 0, 0)
 **Inputs:** `t`
 
 ```
-if t == 0 then Spelunk("ShopUpgBonus", 59, 1)
-    * save.Spelunk[4][8]
-    else if t == 1 then Spelunk("ShopUpgBonus", 60, 1)
-    * save.Spelunk[4][8]
-    else if t == 2 then Spelunk("ShopUpgBonus", 61, 1)
-    * save.Spelunk[4][8] else 0
+if t == 0:
+    return Spelunk("ShopUpgBonus", 59, 1)
+        * save.Spelunk[4][8]
+elif t == 1:
+    return Spelunk("ShopUpgBonus", 60, 1)
+        * save.Spelunk[4][8]
+elif t == 2:
+    return Spelunk("ShopUpgBonus", 61, 1)
+        * save.Spelunk[4][8]
+else:
+    return 0
 ```
 
 **Uses:** `Spelunk`  
@@ -766,13 +786,12 @@ CustomLists.Spelunky[0 = PlayerSelectSlots][floor(t)]
 
 ```
 cache.DNSM.SpelunkyDNpow = 1
-if n.__cast(save.PixelHelperActor[26].behaviors.getBehavior("ActorEvents_713"), qb)._GenINFO[107][4] > 0.5:
+if save.PixelHelperActor[26].ActorEvents_713._GenINFO[107][4] > 0.5:
     cache.DNSM.SpelunkyDNpow = 5
         / pow(
             1
             + Spelunk("ElixirEffectQTY", 4, 0) / 100,
-            n.__cast(save.PixelHelperActor[26].behaviors.getBehavior("ActorEvents_713"), qb)._GenINFO[107][4]
-              - 1
+            save.PixelHelperActor[26].ActorEvents_713._GenINFO[107][4] - 1
         )
 return if save.OptionsListAccount[478] < 8 then 2
     else Spelunk("POW_base", 0, 0)
@@ -780,10 +799,10 @@ return if save.OptionsListAccount[478] < 8 then 2
     * cache.DNSM.SpelunkyDNpow
 ```
 
-**Uses:** `Spelunk`, `__cast`, `getBehavior`  
+**Uses:** `Spelunk`  
 **Reads:** `DNSM`, `OptionsListAccount`, `PixelHelperActor`  
 
-**Engine residue:** `engine-behavior`, `engine-cast`
+**Engine residue:** `engine-behavior`
 
 ### POW_base
 
@@ -805,8 +824,8 @@ return if save.OptionsListAccount[478] < 8 then 2
         * max(1, Spelunk("ChapterBonus", 5, 0))
         * max(1, Spelunk("ChapterBonus", 4, 2))
         * max(1, Companions(143 = Boomy Mine))
-        * max(1, 100 * n.__cast(save.PixelHelperActor[26].behaviors.getBehavior("ActorEvents_713"), qb)._GenINFO[107][10])
-        / (1 + min(99, 99 * n.__cast(save.PixelHelperActor[26].behaviors.getBehavior("ActorEvents_713"), qb)._GenINFO[107][9]))
+        * max(1, 100 * save.PixelHelperActor[26].ActorEvents_713._GenINFO[107][10])
+        / (1 + min(99, 99 * save.PixelHelperActor[26].ActorEvents_713._GenINFO[107][9]))
     )
     * (1 + Spelunk("ShopUpgBonus", 1, 0) / 100)
     * (1 + Thingies("DancingCoralBonus", 1, 0) / 100)
@@ -844,10 +863,10 @@ return if save.OptionsListAccount[478] < 8 then 2
     )
 ```
 
-**Uses:** `Companions`, `FarmingStuffs`, `GamingStatType`, `Minehead`, `RunCodeOfTypeXforThingY`, `Sailing`, `Spelunk`, `Summoning`, `SushiStuff`, `Thingies`, `__cast`, `getBehavior`  
+**Uses:** `Companions`, `FarmingStuffs`, `GamingStatType`, `Minehead`, `RunCodeOfTypeXforThingY`, `Sailing`, `Spelunk`, `Summoning`, `SushiStuff`, `Thingies`  
 **Reads:** `DNSM`, `GemItemsPurchased`, `OptionsListAccount`, `PixelHelperActor`  
 
-**Engine residue:** `engine-behavior`, `engine-cast`
+**Engine residue:** `engine-behavior`
 
 ### PrismaDropChance
 
@@ -858,16 +877,16 @@ return if save.OptionsListAccount[478] < 8 then 2
         * pow(
             1.5,
             save.Spelunk[4][4]
-            + n.__cast(save.PixelHelperActor[26].behaviors.getBehavior("ActorEvents_713"), qb)._GenINFO[89]
+            + save.PixelHelperActor[26].ActorEvents_713._GenINFO[89]
         )
     )
     * (1 + Spelunk("ShopUpgBonus", 28, 0) / 100)
 ```
 
-**Uses:** `Spelunk`, `__cast`, `getBehavior`  
+**Uses:** `Spelunk`  
 **Reads:** `PixelHelperActor`, `Spelunk`  
 
-**Engine residue:** `engine-behavior`, `engine-cast`
+**Engine residue:** `engine-behavior`
 
 ### QuickRefUnlocked
 
@@ -885,56 +904,59 @@ if save.KillsLeft2Advance[250][0] <= 0 then 1 else 0
 if CustomLists.SpelunkRocks[floor(i)][floor(t)][4] == 1 then max(1, 2 * min(2, i))
     * CustomLists.SpelunkRocks[floor(i)][floor(t)][3]
     * (1 + 0.25 * (CustomLists.SpelunkRocks[floor(i)][floor(t)][5]
-      - 1) * (n.__cast(save.PixelHelperActor[26].behaviors.getBehavior("ActorEvents_713"), qb)._GenINFO[70]
+      - 1) * (save.PixelHelperActor[26].ActorEvents_713._GenINFO[70]
       - CustomLists.SpelunkRocks[floor(i)][floor(t)][6])) else max(1, 2
       * min(2, i))
     * CustomLists.SpelunkRocks[floor(i)][floor(t)][3]
 ```
 
-**Uses:** `__cast`, `getBehavior`  
 **Reads:** `CustomLists`, `PixelHelperActor`  
 
-**Engine residue:** `engine-behavior`, `engine-cast`
+**Engine residue:** `engine-behavior`
 
 ### RockHP
 
 **Inputs:** `t`, `i`
 
 ```
-if CustomLists.SpelunkRocks[floor(i)][floor(t)][4] == 1 then floor(CustomLists.SpelunkRocks[floor(i)][floor(t)][2]
-  + (CustomLists.SpelunkRocks[floor(i)][floor(t)][5]
-  - 1) * (n.__cast(save.PixelHelperActor[26].behaviors.getBehavior("ActorEvents_713"), qb)._GenINFO[70]
-  - CustomLists.SpelunkRocks[floor(i)][floor(t)][6]))
+if CustomLists.SpelunkRocks[floor(i)][floor(t)][4] == 1
+    then floor(
+        CustomLists.SpelunkRocks[floor(i)][floor(t)][2]
+        + (CustomLists.SpelunkRocks[floor(i)][floor(t)][5] - 1)
+        * (
+            save.PixelHelperActor[26].ActorEvents_713._GenINFO[70]
+            - CustomLists.SpelunkRocks[floor(i)][floor(t)][6]
+        )
+    )
     else round(CustomLists.SpelunkRocks[floor(i)][floor(t)][2])
 ```
 
-**Uses:** `__cast`, `getBehavior`  
 **Reads:** `CustomLists`, `PixelHelperActor`  
 
-**Engine residue:** `engine-behavior`, `engine-cast`
+**Engine residue:** `engine-behavior`
 
 ### RockPOWreq
 
 **Inputs:** `t`, `i`
 
 ```
-if n.__cast(save.PixelHelperActor[26].behaviors.getBehavior("ActorEvents_713"), qb)._GenINFO[70] >= 3 and save.OptionsListAccount[478] < 10 then 100000000
+if save.PixelHelperActor[26].ActorEvents_713._GenINFO[70] >= 3
+    and save.OptionsListAccount[478] < 10 then 100000000
     else if CustomLists.SpelunkRocks[floor(i)][floor(t)][4] == 1 then 100
     * CustomLists.SpelunkRocks[floor(i)][0][7]
     * CustomLists.SpelunkRocks[floor(i)][floor(t)][1]
     * pow(
         CustomLists.SpelunkRocks[floor(i)][floor(t)][5],
-        round(max(0, n.__cast(save.PixelHelperActor[26].behaviors.getBehavior("ActorEvents_713"), qb)._GenINFO[70]
+        round(max(0, save.PixelHelperActor[26].ActorEvents_713._GenINFO[70]
           - CustomLists.SpelunkRocks[floor(i)][floor(t)][6]))
     ) else 100
     * CustomLists.SpelunkRocks[floor(i)][0][7]
     * CustomLists.SpelunkRocks[floor(i)][floor(t)][1]
 ```
 
-**Uses:** `__cast`, `getBehavior`  
 **Reads:** `CustomLists`, `OptionsListAccount`, `PixelHelperActor`  
 
-**Engine residue:** `engine-behavior`, `engine-cast`
+**Engine residue:** `engine-behavior`
 
 ### RockTypeCreated
 
@@ -942,18 +964,11 @@ if n.__cast(save.PixelHelperActor[26].behaviors.getBehavior("ActorEvents_713"), 
 
 ```
 cache.DNSM.SpelunkyDN = 0
-for r in range(floor(max(0, round(len(CustomLists.SpelunkRocks[floor(i)]) - 2)))):
-    if t >= CustomLists.SpelunkRocks[floor(i)][round(r + 1)][6]:
-        if !(
-            randomFloat() < (t - CustomLists.SpelunkRocks[floor(i)][round(r + 1)][6])
-            / max(
-                1, t
-                - CustomLists.SpelunkRocks[floor(i)][round(r + 1)][6] + 2
-                * CustomLists.SpelunkRocks[floor(i)][round(r + 1)][6]
-            ) * 1.5
-        ):
+for index in range(floor(max(0, round(len(CustomLists.SpelunkRocks[floor(i)]) - 2)))):
+    if t >= CustomLists.SpelunkRocks[floor(i)][round(index + 1)][6]:
+        if not (randomFloat() < (t - CustomLists.SpelunkRocks[floor(i)][round(index + 1)][6]) / max(1, t - CustomLists.SpelunkRocks[floor(i)][round(index + 1)][6] + 2 * CustomLists.SpelunkRocks[floor(i)][round(index + 1)][6]) * 1.5):
             break
-        cache.DNSM.SpelunkyDN = round(r + 1)
+        cache.DNSM.SpelunkyDN = round(index + 1)
 return round(cache.DNSM.SpelunkyDN)
 ```
 
@@ -963,14 +978,13 @@ return round(cache.DNSM.SpelunkyDN)
 
 ```
 Spelunk("ShopUpgBonus", 31, 0)
-    * (1 + min(0.5, n.__cast(save.PixelHelperActor[26].behaviors.getBehavior("ActorEvents_713"), qb)._GenINFO[107][7]))
-      / 100
+    * (1 + min(0.5, save.PixelHelperActor[26].ActorEvents_713._GenINFO[107][7])) / 100
 ```
 
-**Uses:** `Spelunk`, `__cast`, `getBehavior`  
+**Uses:** `Spelunk`  
 **Reads:** `PixelHelperActor`  
 
-**Engine residue:** `engine-behavior`, `engine-cast`
+**Engine residue:** `engine-behavior`
 
 ### ShadowStrikeQTY
 
@@ -980,40 +994,38 @@ floor(
     + (
         Spelunk("ShopUpgBonus", 32, 0)
         + Spelunk("ElixirEffectQTY", 7, 0)
-        * n.__cast(save.PixelHelperActor[26].behaviors.getBehavior("ActorEvents_713"), qb)._GenINFO[107][7]
+        * save.PixelHelperActor[26].ActorEvents_713._GenINFO[107][7]
     ) / 100 + randomFloat()
 )
 ```
 
-**Uses:** `Spelunk`, `__cast`, `getBehavior`  
+**Uses:** `Spelunk`  
 **Reads:** `PixelHelperActor`  
 
-**Engine residue:** `engine-behavior`, `engine-cast`
+**Engine residue:** `engine-behavior`
 
 ### ShopUpgBonus
 
 **Inputs:** `t`, `i` (read, then reused as a counter)
 
 ```
-if (save.PlayerDATABASE == 1):
+if save.PlayerDATABASE == 1:
     return CustomLists.SpelunkUpg[floor(t)][4]
         * max(0, save.Spelunk[5][floor(t)])
 if t != -1:
-    _ = cache.DNSM.SpelunkyUpgTOT is not set
+    temp = cache.DNSM.SpelunkyUpgTOT is not set
 else:
-    _ = true
-if _:
-    _ = []
-    e = _
-    cache.DNSM.SpelunkyUpgTOT = _
+    temp = true
+if temp:
+    temp = []
+    cache.DNSM.SpelunkyUpgTOT = temp
     for r in range(len(CustomLists.SpelunkUpg)):
         cache.DNSM.SpelunkyUpgTOT.push(Spelunk("ShopUpgBonus", r, 1))
     cache.DNSM.SpelunkyUpgDN = 0
     for r in range(len(save.GetPlayersUsernames)):
-        cache.DNSM.SpelunkyUpgDN = round(
-            cache.DNSM.SpelunkyUpgDN
-            + max(0, i[str(save.GetPlayersUsernames[r])].Lv0[19])
-        )
+        temp = cache.DNSM.SpelunkyUpgDN
+        cache.DNSM.SpelunkyUpgDN = round(temp
+          + max(0, i[str(save.GetPlayersUsernames[r])].Lv0[19]))
     cache.DNSM.SpelunkyUpgTOT[0] *= cache.DNSM.SpelunkyUpgDN
     cache.DNSM.SpelunkyUpgTOT[8] *= (1 + cache.DNSM.SpelunkyUpgDN / 100)
     cache.DNSM.SpelunkyUpgTOT[1] *= (1 + 5 * len(save.Spelunk[6]) / 100)
@@ -1053,7 +1065,8 @@ if _:
     cache.DNSM.SpelunkyUpgTOT[59] *= save.Spelunk[4][8]
     cache.DNSM.SpelunkyUpgTOT[60] *= save.Spelunk[4][8]
     cache.DNSM.SpelunkyUpgTOT[61] *= save.Spelunk[4][8]
-return if cache.DNSM.SpelunkyUpgTOT is set then cache.DNSM.SpelunkyUpgTOT[floor(max(0, t))] else 0
+return if cache.DNSM.SpelunkyUpgTOT is set
+    then cache.DNSM.SpelunkyUpgTOT[floor(max(0, t))] else 0
 ```
 
 **Uses:** `Spelunk`, `getLOG`, `push`  
@@ -1064,7 +1077,9 @@ return if cache.DNSM.SpelunkyUpgTOT is set then cache.DNSM.SpelunkyUpgTOT[floor(
 **Inputs:** `t`
 
 ```
-if save.Spelunk[4][0] >= Spelunk("ShopUpgCost", t, 0) and save.Spelunk[5][floor(t)] < Spelunk("ShopUpgMaxLV", t, 0) and Spelunk("ShopUpgVisible", t, 0) == 1 then 1 else 0
+if save.Spelunk[4][0] >= Spelunk("ShopUpgCost", t, 0)
+    and save.Spelunk[5][floor(t)] < Spelunk("ShopUpgMaxLV", t, 0)
+    and Spelunk("ShopUpgVisible", t, 0) == 1 then 1 else 0
 ```
 
 **Uses:** `Spelunk`  
@@ -1075,7 +1090,7 @@ if save.Spelunk[4][0] >= Spelunk("ShopUpgCost", t, 0) and save.Spelunk[5][floor(
 **Inputs:** `t`
 
 ```
-_ = 1
+temp = 1
     / (
         1
         + max(
@@ -1084,7 +1099,7 @@ _ = 1
             * cache.DNSM.CalcTalentMAP[235]
         ) / 100
     )
-cache.DNSM.SpelunkyDN = _
+cache.DNSM.SpelunkyDN = temp
     * (
         1
         / (
@@ -1117,7 +1132,8 @@ if t >= 52:
     cache.DNSM.SpelunkyDN = 10000000 * cache.DNSM.SpelunkyDN
 if t >= 66:
     cache.DNSM.SpelunkyDN = 1000000000 * cache.DNSM.SpelunkyDN
-return if save.Spelunk[5][floor(t)] == -1 then cache.DNSM.SpelunkyDN else 0.25
+return if save.Spelunk[5][floor(t)] == -1
+    then cache.DNSM.SpelunkyDN else 0.25
     * cache.DNSM.SpelunkyDN
     * pow(CustomLists.SpelunkUpg[floor(t)][2], save.Spelunk[5][floor(t)])
       + (pow(save.Spelunk[5][floor(t)], 2) + 5 * save.Spelunk[5][floor(t)])
@@ -1131,7 +1147,8 @@ return if save.Spelunk[5][floor(t)] == -1 then cache.DNSM.SpelunkyDN else 0.25
 **Inputs:** `t`
 
 ```
-if CustomLists.SpelunkUpg[floor(t)][9] == 1 then CustomLists.SpelunkUpg[floor(t)][3]
+if CustomLists.SpelunkUpg[floor(t)][9] == 1
+    then CustomLists.SpelunkUpg[floor(t)][3]
     else round(CustomLists.SpelunkUpg[floor(t)][3])
 ```
 
@@ -1142,7 +1159,8 @@ if CustomLists.SpelunkUpg[floor(t)][9] == 1 then CustomLists.SpelunkUpg[floor(t)
 **Inputs:** `t`
 
 ```
-if t == 0 or save.Spelunk[5][floor(CustomLists.SpelunkUpg[floor(t)][6])] >= 0 then 1 else 0
+if t == 0
+    or save.Spelunk[5][floor(CustomLists.SpelunkUpg[floor(t)][6])] >= 0 then 1 else 0
 ```
 
 **Reads:** `CustomLists`, `Spelunk`  
@@ -1160,10 +1178,15 @@ if t == 0 or save.Spelunk[5][floor(CustomLists.SpelunkUpg[floor(t)][6])] >= 0 th
     * (1 + Spelunk("ShopUpgBonus", 56, 0) / 100)
     * (1 + Spelunk("ChapterBonus", 0, 1) / 100)
     * max(1, Talent(1, 237 = PIT O' PAGES))
-      * (1 + (StampBonus("spelunkeff")
-      + (CardBonus(98 = +{% Spelunking Efficiency)
-      + (cache.DNSM.AlchVials["7spelunkeff"] + cache.DNSM.AlchBubbles.A11)))
-      / 100)
+    * (
+        1
+        + (
+            StampBonus("spelunkeff")
+            + CardBonus(98 = +{% Spelunking Efficiency)
+            + cache.DNSM.AlchVials["7spelunkeff"]
+            + cache.DNSM.AlchBubbles.A11
+        ) / 100
+    )
 ```
 
 **Uses:** `CardBonus`, `RiftStuff`, `SkillStats`, `Spelunk`, `StampBonus`, `Talent`  
@@ -1228,10 +1251,12 @@ min(99, 2 + cache.DNSM.AlchBubbles.W11)
 ### SpelunkingOreValue
 
 ```
-if "SPELUNKING" == save.MonsterDefinitionsGET[save.AFKtarget].AFKtype then save.MonsterDefinitionsGET = save.MonsterDefinitionsGET
-floor(max(pow(Spelunk("SpelunkingEfficiency", 0, 0)
-  / (10 * save.MonsterDefinitionsGET[save.AFKtarget].Defence), 0.25
-  + ArbitraryCode("SpelunkingProwess")), 1)) else 1
+if "SPELUNKING" == save.MonsterDefinitionsGET[save.AFKtarget].AFKtype:
+    return floor(max(pow(Spelunk("SpelunkingEfficiency", 0, 0)
+      / (10 * save.MonsterDefinitionsGET[save.AFKtarget].Defence), 0.25
+      + ArbitraryCode("SpelunkingProwess")), 1))
+else:
+    return 1
 ```
 
 **Uses:** `ArbitraryCode`, `Spelunk`  
@@ -1240,9 +1265,20 @@ floor(max(pow(Spelunk("SpelunkingEfficiency", 0, 0)
 ### SpelunkingSpeed
 
 ```
-max(2, 40 / (1 + (Talent(1, 637 = ACTION FRENZY)
-  + (EtcBonus("61" = % ALL SKILL SPEED) + (round(MainframeBonus(112) / 20) + (cache.DNSM.AlchVials["7spelunkspd"] + (Spelunk("ChapterBonus", 0, 2) + Talent(2, 237 = PIT O' PAGES))))))
-  / 100))
+max(
+    2, 40
+    / (
+        1
+        + (
+            Talent(1, 637 = ACTION FRENZY)
+            + EtcBonus("61" = % ALL SKILL SPEED)
+            + round(MainframeBonus(112) / 20)
+            + cache.DNSM.AlchVials["7spelunkspd"]
+            + Spelunk("ChapterBonus", 0, 2)
+            + Talent(2, 237 = PIT O' PAGES)
+        ) / 100
+    )
+)
 ```
 
 **Uses:** `EtcBonus`, `MainframeBonus`, `Spelunk`, `Talent`  
@@ -1261,15 +1297,14 @@ min(364, ceil(75 + (5 * Log2(t) + (10 * getLOG(t) + min(20, t / 8)))))
 ### StaminaCostMulti
 
 ```
-(1 + min(2, 2 * n.__cast(save.PixelHelperActor[26].behaviors.getBehavior("ActorEvents_713"), qb)._GenINFO[107][9]))
-    * max(1, 4 * n.__cast(save.PixelHelperActor[26].behaviors.getBehavior("ActorEvents_713"), qb)._GenINFO[107][10])
+(1 + min(2, 2 * save.PixelHelperActor[26].ActorEvents_713._GenINFO[107][9]))
+    * max(1, 4 * save.PixelHelperActor[26].ActorEvents_713._GenINFO[107][10])
     * (1 + 29 * save.Spelunk[4][10])
 ```
 
-**Uses:** `__cast`, `getBehavior`  
 **Reads:** `PixelHelperActor`, `Spelunk`  
 
-**Engine residue:** `engine-behavior`, `engine-cast`
+**Engine residue:** `engine-behavior`
 
 ### StaminaMax
 
@@ -1280,13 +1315,13 @@ if t >= len(save.GetPlayersUsernames):
     cache.DNSM.SpelunkyDN = 25
 else:
     if save.GetPlayersUsernames[floor(t)] == save.UserInfo[0]:
-        _ = max(0, save.Lv0[19])
+        temp = max(0, save.Lv0[19])
     else:
-        _ = max(
+        temp = max(
             0,
             save.PlayerDATABASE[str(save.GetPlayersUsernames[floor(t)])].Lv0[19]
         )
-    e.SpelunkyDN = _
+    cache.DNSM.SpelunkyDN = temp
 return floor(
     Spelunk("ShopUpgBonus", 61, 0)
     + (
@@ -1351,7 +1386,11 @@ if Spelunk("ShopUpgBonus", 14, 0) >= 1 then 1 else 0
 **Inputs:** `t`
 
 ```
-if t == 0 or t == 1 and Spelunk("ShopUpgBonus", 14, 0) >= 1 or t == 2 and Spelunk("ShopUpgBonus", 15, 0) >= 1 or t == 3 and Spelunk("ShopUpgBonus", 16, 0) >= 1 or t == 4 and Spelunk("ShopUpgBonus", 17, 0) >= 1 then 1 else 0
+if t == 0 or t == 1
+    and Spelunk("ShopUpgBonus", 14, 0) >= 1 or t == 2
+    and Spelunk("ShopUpgBonus", 15, 0) >= 1 or t == 3
+    and Spelunk("ShopUpgBonus", 16, 0) >= 1 or t == 4
+    and Spelunk("ShopUpgBonus", 17, 0) >= 1 then 1 else 0
 ```
 
 **Uses:** `Spelunk`  

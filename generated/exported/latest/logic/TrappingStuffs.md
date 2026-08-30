@@ -17,9 +17,9 @@
 
 ```
 cache.DNSM.TrappoLotHdn = 0
-for i in range(10):
+for index in range(10):
     cache.DNSM.TrappoLotHdn += max(0, save.QuestComplete["Lord_of_the_Hunt"
-      + round(i + 2)])
+      + round(index + 2)])
 return floor(
     10
     + (
@@ -58,12 +58,12 @@ if Talent(1, 310 = EAGLE EYE) > 0:
         + GetSetBonus("DEMENTIA_SET", "Bonus", 0, 0)
         + GamingStatType("PaletteBonus", 12, 0)
     )
-for i in range(len(save.GetPlayersUsernames)):
+for index in range(len(save.GetPlayersUsernames)):
     cache.DNSM.TrappingDNcm = max(
         50,
         max(
             cache.DNSM.TrappingDNcm, getbonus2(
-                1, 310, i
+                1, 310, index
             )
             + cache.DNSM.AlchVials.TrapOvision
             + Windwalker("CompassBonus", 42, 0)
@@ -84,12 +84,12 @@ return cache.DNSM.TrappingDNcm
 cache.DNSM.TrappingDNcm = 0
 if min(Talent(2, 310 = EAGLE EYE), 99) > 0:
     return max(40, min(Talent(2, 310 = EAGLE EYE), 99))
-for i in range(len(save.GetPlayersUsernames)):
+for index in range(len(save.GetPlayersUsernames)):
     cache.DNSM.TrappingDNcm = max(
         40,
         max(
             cache.DNSM.TrappingDNcm,
-            min(getbonus2(2, 310, i), 99)
+            min(getbonus2(2, 310, index), 99)
         )
     )
 return cache.DNSM.TrappingDNcm
@@ -104,9 +104,9 @@ return cache.DNSM.TrappingDNcm
 
 ```
 cache.DNSM.TrappingDNcm = 0
-for i in range(len(CustomLists.TrappingInfo)):
-    if t == CustomLists.TrappingInfo[i][0]:
-        cache.DNSM.TrappingDNcm = i
+for index in range(len(CustomLists.TrappingInfo)):
+    if t == CustomLists.TrappingInfo[index][0]:
+        cache.DNSM.TrappingDNcm = index
         break
 return floor(cache.DNSM.TrappingDNcm)
 ```

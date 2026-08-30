@@ -18221,7 +18221,7 @@
     "sellPrice": 100,
     "typeGen": "dQuest",
     "ID": 0,
-    "Type": "Amazing Item",
+    "Type": "Pet Token",
     "kind": "Quest",
     "levelReqToCraft": 15,
     "craftCategory": null
@@ -22616,6 +22616,17 @@
     "craftCategory": null
   },
   {
+    "internalName": "EquipmentNametag42",
+    "displayName": "Singed Nametag",
+    "sellPrice": 1,
+    "typeGen": "aNametag",
+    "ID": 42,
+    "Type": "Nametag",
+    "kind": "Equip",
+    "levelReqToCraft": 55,
+    "craftCategory": null
+  },
+  {
     "internalName": "EquipmentNametagReplica0",
     "displayName": "Replica Nametag",
     "sellPrice": 500000000000,
@@ -23072,6 +23083,17 @@
     "sellPrice": 1,
     "typeGen": "aNametag",
     "ID": 41,
+    "Type": "Replica Nametag",
+    "kind": "Equip",
+    "levelReqToCraft": 55,
+    "craftCategory": null
+  },
+  {
+    "internalName": "EquipmentNametagReplica42",
+    "displayName": "Singed Nametag",
+    "sellPrice": 1,
+    "typeGen": "aNametag",
+    "ID": 42,
     "Type": "Replica Nametag",
     "kind": "Equip",
     "levelReqToCraft": 55,
@@ -23864,6 +23886,17 @@
     "sellPrice": 1,
     "typeGen": "aHelmetMTX",
     "ID": 147,
+    "Type": "Premium Helmet",
+    "kind": "Equip",
+    "levelReqToCraft": 5,
+    "craftCategory": null
+  },
+  {
+    "internalName": "EquipmentHats141",
+    "displayName": "Fudd Hat",
+    "sellPrice": 1,
+    "typeGen": "aHelmetMTX",
+    "ID": 148,
     "Type": "Premium Helmet",
     "kind": "Equip",
     "levelReqToCraft": 5,

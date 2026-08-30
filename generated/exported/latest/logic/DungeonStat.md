@@ -23,11 +23,11 @@
 ```
 if cache.DNSM.Arcade_BallBonus is not set:
     cache.DNSM.Arcade_BallBonus = 0
-    for i in range(len(CustomLists.AchBallzBonuses)):
-        if AchieveStatus(CustomLists.AchBallzBonuses[i][0]) == 1:
+    for index in range(len(CustomLists.AchBallzBonuses)):
+        if AchieveStatus(CustomLists.AchBallzBonuses[index][0]) == 1:
             cache.DNSM.Arcade_BallBonus = round(
                 cache.DNSM.Arcade_BallBonus
-                + CustomLists.AchBallzBonuses[i][1]
+                + CustomLists.AchBallzBonuses[index][1]
             )
     cache.DNSM.Arcade_BallBonus += (
         cache.DNSM.AlchVials.arcadeBALLZ
@@ -102,9 +102,7 @@ cache.DummyNumbersStatManager.PlayerHPmaxDN = 10
     * DungeonCalc("TraitBonus", 0)
       + TotalStats("WIS") + (cache.DNSM.DungeonStats.maxHp
       + cache.DNSM.DungeonStats.hpMpBloU)
-i = []
-cache.DummyNumbersStatManager = i
-cache.DummyNumbersStatManager.PlayerHPmaxLIST = i
+cache.DummyNumbersStatManager.PlayerHPmaxLIST = []
 cache.DummyNumbersStatManager.PlayerHPmaxLIST.push(
     1
     + EtcBonus("37" = % TOTAL HP) / 100
@@ -124,33 +122,25 @@ return if DungeonCalc("TraitBonus", 24) == 1 then 2
 ### PartySize
 
 ```
-len(n.__cast(save.PixelHelperActor[21].behaviors.getBehavior("ActorEvents_510"), cc)._GenINFO[56])
+len(save.PixelHelperActor[21].ActorEvents_510._GenINFO[56])
 ```
 
-**Uses:** `__cast`, `getBehavior`  
 **Reads:** `PixelHelperActor`  
 
-**Engine residue:** `engine-behavior`, `engine-cast`
+**Engine residue:** `engine-behavior`
 
 ### TimeToEndOfNextHappyHour
 
 ```
 cache.DNSM.TimeHappyHourDN1 = 0
-for i in range(len(FirebaseStorage.getServerVarLoadList("HappyHours"))):
-    if FirebaseStorage.getServerVarLoadList("HappyHours")[i] == 0:
+for index in range(len(FirebaseStorage.getServerVarLoadList("HappyHours"))):
+    if FirebaseStorage.getServerVarLoadList("HappyHours")[index] == 0:
         FirebaseStorage.makeRandom(floor(save.TimeAway.GlobalTime / 604800))
         cache.DNSM.TimeHappyHourDN1 = floor(381600 + 1000 * FirebaseStorage.getRandom())
-        if save.TimeAway.GlobalTime - 604800
-            * floor(
-                save.TimeAway.GlobalTime / 604800
-            ) < cache.DNSM.TimeHappyHourDN1:
+        if save.TimeAway.GlobalTime - 604800 * floor(save.TimeAway.GlobalTime / 604800) < cache.DNSM.TimeHappyHourDN1:
             break
-    elif (
-        save.TimeAway.GlobalTime - 604800
-        * floor(save.TimeAway.GlobalTime
-          / 604800) < FirebaseStorage.getServerVarLoadList("HappyHours")[i]
-    ):
-        cache.DNSM.TimeHappyHourDN1 = FirebaseStorage.getServerVarLoadList("HappyHours")[i]
+    elif save.TimeAway.GlobalTime - 604800 * floor(save.TimeAway.GlobalTime / 604800) < FirebaseStorage.getServerVarLoadList("HappyHours")[index]:
+        cache.DNSM.TimeHappyHourDN1 = FirebaseStorage.getServerVarLoadList("HappyHours")[index]
         break
 return cache.DNSM.TimeHappyHourDN1
 ```

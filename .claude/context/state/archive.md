@@ -40,6 +40,21 @@ defeats delta compression and costs its full size forever.
 
 ## Per-patch churn
 
+**1.20b → 1.20c** (2026-08-30, the first patch taken live since Task 32):
+
+| | |
+| --- | ---: |
+| asset rows 1.20b / 1.20c | 18,311 / 18,390 |
+| distinct blobs | 16,833 / 16,910 |
+| new distinct blobs the patch introduced | **104** |
+| what they cost | **0.9 MB** |
+| blobs no longer referenced | 27 |
+
+**A tenth of 1.19 → 1.20's 4.6 MB, and a hotfix is why.** The 79 new asset rows
+are 52 `CardPlaying` faces plus fonts and event-shop art; nothing structural
+moved. So the ~55 MB a year below is a per-*release* figure and a hotfix does not
+pay it -- the series needs both kinds in it before that rate means anything.
+
 Decision 30 asked for this at the second capture. 1.19 → 1.20:
 
 | | |
@@ -91,6 +106,38 @@ version does not catch an overrides edit.** It is bumped when a model's *shape*
 changes, and this changed no shape — but a 1.20 → 1.21 report will show 35 assets
 gaining names **as though the game named them**. Re-derivation fixes it; the
 warning that points at re-derivation will not fire.
+
+## The format warning fired, and what it was right and wrong about
+
+**2026-08-30, 1.20b (fmt 3) → 1.20c (fmt 5): decision 96's warning fired for the
+first time on a pair that mattered.** Task 19 had found it stuck at 0 on both
+sides; Task 43 is the first comparison to cross a real boundary. Quoted:
+
+> These two captures were written by different shapes of exported data -- format
+> version 3 against 5. Fields our own models gained or lost between them will be
+> reported below as though the game changed them.
+
+**Both readings were run and compared block by block, and the result is sharper
+than the warning's own wording:**
+
+| Block | Plain vs re-derived |
+| --- | --- |
+| DATA | **byte-identical** |
+| ASSETS | **byte-identical** |
+| SECTIONS | identical but for the heading line |
+| LOGIC | **247 changed rules → 20** |
+
+**The whole contamination was in the logic and none of it was in the data.**
+Formats 4 and 5 were Tasks 33 and 37 changing how the logic *renders* -- `s` to
+`index`, `for (b < d)` to `while b < d`, `n.__cast(...)` unwrapped -- and no
+model's shape moved. **227 of the 247 changed rules were ours.**
+
+So the warning's text over-claims: it names *fields our own models gained or
+lost* as the risk, and this crossing had none. **The mechanism is right and the
+sentence is wrong for the case that finally fired it.** A format bump means "the
+shape of *something* moved", and which artefact it moved in is exactly what a
+reader needs and is not told. Reported, not fixed -- see decision 137's rule that
+a patch day does not also change the code.
 
 ## `format` decided by measurement, not judgement
 

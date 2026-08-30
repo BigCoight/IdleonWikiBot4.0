@@ -3696,7 +3696,7 @@ export const initMapSceneRepo = () => {
                 },
                 {
                     "toMap": 10,
-                    "scene": "uAquaB8"
+                    "scene": "uAquaB9"
                 }
             ],
             "npcNodes": []
@@ -3707,12 +3707,12 @@ export const initMapSceneRepo = () => {
             "afkTargetSide": "",
             "transitions": [
                 {
-                    "toMap": 15,
+                    "toMap": 12,
                     "scene": "uAquaB8"
                 },
                 {
-                    "toMap": 16,
-                    "scene": "uAquaB10"
+                    "toMap": 13,
+                    "scene": "uAquaB9"
                 }
             ],
             "npcNodes": []

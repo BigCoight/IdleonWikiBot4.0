@@ -17,9 +17,9 @@
 ```
 if cache.DNSM.ArcaneTotLV is not set:
     cache.DNSM.ArcaneTotLV = 0
-    for i in range(len(CustomLists.ArcaneUpg)): # walks save.Arcane[0..len(CustomLists.ArcaneUpg)
+    for index in range(len(CustomLists.ArcaneUpg)): # walks save.Arcane[0..len(CustomLists.ArcaneUpg)
       - 1]
-        cache.DNSM.ArcaneTotLV += save.Arcane[i]
+        cache.DNSM.ArcaneTotLV += save.Arcane[index]
 return cache.DNSM.ArcaneTotLV
 ```
 
@@ -29,8 +29,8 @@ return cache.DNSM.ArcaneTotLV
 
 ```
 cache.DNSM.ArcaneDN = 0
-for i in range(len(CustomLists.ArcaneUpg)):
-    if ArcaneType("ArcaneUpgTotal", 0, 0) >= CustomLists.ArcaneUpg[i][6]:
+for index in range(len(CustomLists.ArcaneUpg)):
+    if ArcaneType("ArcaneUpgTotal", 0, 0) >= CustomLists.ArcaneUpg[index][6]:
         cache.DNSM.ArcaneDN += 1
 return cache.DNSM.ArcaneDN
 ```
@@ -41,10 +41,12 @@ return cache.DNSM.ArcaneDN
 ### TesseractArcanist
 
 ```
-if GetBuffBonuses(585, 1) >= 0.1 and save.NONdummies[68] == 1 and save.BuffsActive[n.__cast(save.PixelHelperActor[2].behaviors.getBehavior("ActorEvents_167"), Ab)._BuffIDsOn.indexOf(585)][1] > 100 then 1 else 0
+if GetBuffBonuses(585, 1) >= 0.1
+    and save.NONdummies[68] == 1
+    and save.BuffsActive[save.PixelHelperActor[2].ActorEvents_167._BuffIDsOn.indexOf(585)][1] > 100 then 1 else 0
 ```
 
-**Uses:** `GetBuffBonuses`, `__cast`, `getBehavior`, `indexOf`  
+**Uses:** `GetBuffBonuses`, `indexOf`  
 **Reads:** `BuffsActive`, `NONdummies`, `PixelHelperActor`  
 
-**Engine residue:** `engine-behavior`, `engine-cast`, `index-search`
+**Engine residue:** `engine-behavior`, `index-search`

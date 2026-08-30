@@ -9170,6 +9170,13 @@
     "displayName": "DONTFILL"
   },
   {
+    "item": "Coral5",
+    "sources": [
+      {"source": "w7b9", "chance": 2e-09, "quantity": 1}
+    ],
+    "displayName": "Aegean Coral"
+  },
+  {
     "item": "w7B10",
     "sources": [
       {"source": "w7b10", "chance": 0.0001, "quantity": 1}
@@ -10161,8 +10168,7 @@
   {
     "item": "EquipmentHats86",
     "sources": [
-      {"source": "fallEvent1", "chance": 0.001, "quantity": 1},
-      {"source": "cropfallEvent1", "chance": 0.001, "quantity": 1}
+      {"source": "fallEvent1", "chance": 0.001, "quantity": 1}
     ],
     "displayName": "Carrotman Mask"
   },
@@ -10220,6 +10226,13 @@
     "displayName": "Orange Beanie"
   },
   {
+    "item": "EquipmentHats141",
+    "sources": [
+      {"source": "cropfallEvent1", "chance": 0.001, "quantity": 1}
+    ],
+    "displayName": "Fudd Hat"
+  },
+  {
     "item": "EquipmentNametag12",
     "sources": [
       {"source": "cropfallEvent1", "chance": 0.001, "quantity": 1}
@@ -10227,11 +10240,11 @@
     "displayName": "Megafeather Nametag"
   },
   {
-    "item": "EquipmentNametag9",
+    "item": "EquipmentHats46",
     "sources": [
       {"source": "cropfallEvent1", "chance": 0.001, "quantity": 1}
     ],
-    "displayName": "Falloween Nametag"
+    "displayName": "Strawbiggy"
   },
   {
     "item": "EquipmentHats73",

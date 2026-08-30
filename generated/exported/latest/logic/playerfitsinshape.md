@@ -16,7 +16,6 @@
 
 ```
 r = str(save.UserInfo[0])
-r = str(save.UserInfo[0])
 return if DistanceEqn(
     t, n,
     save.OtherPlayers[r].getXCenter(),

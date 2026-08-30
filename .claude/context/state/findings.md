@@ -25,6 +25,51 @@ Numbers a subject file already holds are not repeated here — see
 
 ---
 
+## Patch day the second time (1.20c, 2026-08-30)
+
+**The naming scheme named the build with nothing typed, and got it right.**
+`update` printed *"named 1.20c: the build states 1.20, which is already
+captured, so this is the next hotfix of it"*. Decision 174's first live firing.
+
+**The teasers the brief feared are not in the section the naming reads.** The
+brief placed `_back_to_work_on_v1.22` and `_Mobs_coming_next_update_in_v1.60` in
+`RANDOlist`, where they would be exactly the strings to produce a confident wrong
+`1.22`. **Measured: both live in `PatchNotesInfo`, and `RANDOlist`'s 115 rows
+hold one match.** So the scheme is guarded twice over -- by the section it reads
+and by the shape it matches -- and `stated_version.py`'s "`PatchNotesInfo` is the
+obvious place and the wrong one" is load-bearing, not decorative. Pattern 3: the
+brief's premise was wrong and its conclusion survived.
+
+**Two defects, both found only because a bare command was run on a real patch.**
+
+1. **`logic` does not implement Rule 4 and `export` does.** Bare `export` prints
+   *"no --version given; using the newest capture: 1.20c"*; bare `logic` exits 2
+   looking for `generated/sections/9772dd7f002f`. `resolve.bundle_for` short-
+   circuits the bare case -- `resolve(...) if label is not None else (None, ...)`
+   -- so it never asks the archive for the newest capture, returns an empty
+   label, and `cli/logic.py` falls back to the bundle's short hash. `sections_for`
+   (which `export` and `validate` use) does it properly. **It failed loudly and
+   read nothing wrong**, and on this machine the installed build *was* the newest
+   capture, so the only symptom was the name. On a machine where they differ it
+   would read a different build than the one it names.
+2. **`sections-diff` prints the manifest's provenance string, not the label it
+   was given.** `sections-diff 1.20b 1.20c` answers `Sections: 1.20a -> 1.20c`,
+   because `archive/f189f5ea7665/manifest.json` records `version: 1.20a`. The
+   other three diffs pass `old.label`; `diff/sections.py:111` passes
+   `old["version"]`. Re-derived it degrades further, to a pair of bare hashes.
+   **Two typed labels in, a third name out** -- the one place in a patch report a
+   reader can read the wrong pair of builds.
+
+**Three numbers on the board were stale and this patch did not move them.**
+Sprites were recorded as *219 cut, 610 written, 0 unresolved*; measured today
+1.20c gives *216 cut, 590 written, 3 unresolved* -- **and so does 1.20b.** Always
+run the previous build before calling a number a regression.
+
+**Nothing that a new build stresses actually broke.** 0 new sections, 0 removed,
+**0 newly failing**; `typeGen` problems identical between the builds (32 either
+side, and the two lists diff empty); no new `_customBlock_` (237 on both, 57
+covered); no sprite sheet arrived without a grid.
+
 ## Patch day, and the four diffs
 
 **The diffs work.** Their first live patch: 25 new sections, 0 removed, **0 newly

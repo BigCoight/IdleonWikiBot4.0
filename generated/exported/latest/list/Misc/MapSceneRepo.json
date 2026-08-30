@@ -2727,7 +2727,7 @@
     "afkTargetSide": "",
     "transitions": [
       {"toMap": 9, "scene": "uAquaB7"},
-      {"toMap": 10, "scene": "uAquaB8"}
+      {"toMap": 10, "scene": "uAquaB9"}
     ],
     "npcNodes": []
   },
@@ -2736,8 +2736,8 @@
     "mainNpc": "",
     "afkTargetSide": "",
     "transitions": [
-      {"toMap": 15, "scene": "uAquaB8"},
-      {"toMap": 16, "scene": "uAquaB10"}
+      {"toMap": 12, "scene": "uAquaB8"},
+      {"toMap": 13, "scene": "uAquaB9"}
     ],
     "npcNodes": []
   },

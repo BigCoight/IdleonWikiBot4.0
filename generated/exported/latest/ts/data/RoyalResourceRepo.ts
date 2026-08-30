@@ -171,7 +171,7 @@ export const initRoyalResourceRepo = () => {
             "index": 23,
             "x1": 271,
             "x2": 185,
-            "x3": 1000,
+            "x3": 6000,
             "x4": 10
         }),
         new RoyalResourceBase(24, <RoyalResourceModel>{
@@ -192,7 +192,7 @@ export const initRoyalResourceRepo = () => {
             "index": 26,
             "x1": 353,
             "x2": 228,
-            "x3": 500,
+            "x3": 1000,
             "x4": 10
         }),
         new RoyalResourceBase(27, <RoyalResourceModel>{

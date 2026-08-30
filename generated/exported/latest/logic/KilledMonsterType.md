@@ -13,10 +13,10 @@
 ### branch
 
 ```
-if (save.QuestComplete.Sprout2 == 0):
+if save.QuestComplete.Sprout2 == 0:
     Engine.engine.gameAttributes.DummyNumber = 0
-    for s in range(8):
-        if "Blank" != save.EquipmentOrder[0][s] and s != 1:
+    for index in range(8):
+        if "Blank" != save.EquipmentOrder[0][index] and index != 1:
             Engine.engine.gameAttributes.DummyNumber = 1
     if save.DummyNumber == 0:
         save.QuestStatus.Sprout2[0] += 1

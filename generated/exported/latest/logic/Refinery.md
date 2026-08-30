@@ -35,7 +35,8 @@ ceil(
 **Inputs:** `t`
 
 ```
-if "SaltySpitoon" in save.DummyText2 and save.Tasks[2][2][6] >= round(StringTools.replace(save.DummyText2, "SaltySpitoon_", "")) then floor(pow(t, 1.3)) else floor(pow(t, 1.5))
+if "SaltySpitoon" in save.DummyText2
+    and save.Tasks[2][2][6] >= round(StringTools.replace(save.DummyText2, "SaltySpitoon_", "")) then floor(pow(t, 1.3)) else floor(pow(t, 1.5))
 ```
 
 **Reads:** `DummyText2`, `Tasks`  
@@ -85,33 +86,33 @@ return ceil(
 ```
 cache.DNSM.RefineDN0 = 0
 cache.DNSM.RefineDN1 = 0
-for r in range(6):
-    if ("Blank" != CustomLists.RefineryInfo[floor(t)][r]):
-        if "Refinery" in str(CustomLists.RefineryInfo[floor(t)][r]):
+for index in range(6):
+    if "Blank" != CustomLists.RefineryInfo[floor(t)][index]:
+        if "Refinery" in str(CustomLists.RefineryInfo[floor(t)][index]):
             Engine.engine.gameAttributes.DummyText2 = "SaltySpitoon_" + round(t)
-        s = n.__cast(save.PixelHelperActor[5].behaviors.getBehavior("ActorEvents_232"), Pa)._JustStorageOWNED
+        s = save.PixelHelperActor[5].ActorEvents_232._JustStorageOWNED
         cache.DNSM.RefineDN1 = floor(
-            s[str(CustomLists.RefineryInfo[floor(t)][r])]
+            s[str(CustomLists.RefineryInfo[floor(t)][index])]
             / max(
                 0,
                 Refinery(
                     "CostsMulti",
                     save.Refinery[floor(3 + t)][1]
                 )
-                * CustomLists.RefineryInfo[floor(t)][r + 6]
+                * CustomLists.RefineryInfo[floor(t)][index + 6]
             )
         )
         Engine.engine.gameAttributes.DummyText2 = "no"
-        if (cache.DNSM.RefineDN1 < cache.DNSM.RefineDN0 or r == 0):
+        if cache.DNSM.RefineDN1 < cache.DNSM.RefineDN0 or index == 0:
             cache.DNSM.RefineDN0 = cache.DNSM.RefineDN1
 return cache.DNSM.RefineDN0
     * Refinery("CycleInitialTime", floor(t / 3))
 ```
 
-**Uses:** `Refinery`, `__cast`, `getBehavior`  
+**Uses:** `Refinery`  
 **Reads:** `CustomLists`, `DNSM`, `PixelHelperActor`, `Refinery`  
 
-**Engine residue:** `engine-behavior`, `engine-cast`
+**Engine residue:** `engine-behavior`
 
 ### PowerCAP
 

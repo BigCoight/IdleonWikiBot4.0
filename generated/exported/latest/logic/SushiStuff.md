@@ -58,7 +58,14 @@ SushiStuff("UpgradeQTY", 7, 0) + SushiStuff("KnowledgeBonusTOT", 2, 0)
 **Inputs:** `t`
 
 ```
-if (save.Sushi[2][floor(CustomLists.Research[32 = UpgCost][floor(max(0, round(t - 1)))])] >= 1 or t == 0) and save.Sushi[4][3] >= SushiStuff("UpgCost", t, 0) and (save.Sushi[2][floor(CustomLists.Research[32 = UpgCost][floor(t)])] < CustomLists.SushiUPG[floor(CustomLists.Research[32 = UpgCost][floor(t)])][1] or CustomLists.SushiUPG[floor(CustomLists.Research[32 = UpgCost][floor(t)])][1] > 998) then 1 else 0
+if (
+    save.Sushi[2][floor(CustomLists.Research[32 = UpgCost][floor(max(0, round(t - 1)))])] >= 1 or t == 0
+)
+    and save.Sushi[4][3] >= SushiStuff("UpgCost", t, 0)
+    and (
+        save.Sushi[2][floor(CustomLists.Research[32 = UpgCost][floor(t)])] < CustomLists.SushiUPG[floor(CustomLists.Research[32 = UpgCost][floor(t)])][1]
+        or CustomLists.SushiUPG[floor(CustomLists.Research[32 = UpgCost][floor(t)])][1] > 998
+    ) then 1 else 0
 ```
 
 **Uses:** `SushiStuff`  
@@ -117,9 +124,9 @@ SushiStuff("CurrencyperHR", 0, 0)
 ```
 if cache.DNSM.TotBuckzGen is not set or t == -1:
     cache.DNSM.TotBuckzGen = 0
-    for n in range(120):
-        if save.Sushi[0][n] >= 0:
-            cache.DNSM.TotBuckzGen += SushiStuff("CurrencyPerSlot", n, 0)
+    for index in range(120):
+        if save.Sushi[0][index] >= 0:
+            cache.DNSM.TotBuckzGen += SushiStuff("CurrencyPerSlot", index, 0)
 return cache.DNSM.TotBuckzGen
 ```
 
@@ -163,12 +170,19 @@ if t < 10 then "1 3 8 20 50 115 250 560 1220 2650 2650".split(" ")[floor(t)] els
 **Inputs:** `t`
 
 ```
-if t == 0 then SushiStuff("FireplaceEffect", 99, 0) else if t == 1 then 150
-    * SushiStuff("FireplaceEffect", 99, 0) else if t == 2 then 20
-    * SushiStuff("FireplaceEffect", 99, 0) else if t == 3 then 100
-    * SushiStuff("FireplaceEffect", 99, 0)
-    else if t == 99 then (1 + SushiStuff("KnowledgeBonusTOT", 9, 0) / 100)
-    * (1 + SushiStuff("FireplaceSparkMulti", 0, 0) / 100) else 0
+if t == 0:
+    return SushiStuff("FireplaceEffect", 99, 0)
+elif t == 1:
+    return 150 * SushiStuff("FireplaceEffect", 99, 0)
+elif t == 2:
+    return 20 * SushiStuff("FireplaceEffect", 99, 0)
+elif t == 3:
+    return 100 * SushiStuff("FireplaceEffect", 99, 0)
+elif t == 99:
+    return (1 + SushiStuff("KnowledgeBonusTOT", 9, 0) / 100)
+        * (1 + SushiStuff("FireplaceSparkMulti", 0, 0) / 100)
+else:
+    return 0
 ```
 
 **Uses:** `SushiStuff`  
@@ -277,10 +291,16 @@ if t == 5 then 176 else 10 * pow(1.83, t) - pow(t, 2)
 **Inputs:** `t`
 
 ```
-if t == 0 then if SushiStuff("UpgradeQTY", 42, 0) > 0 then 1 else 0
-    else if t == 1 then if SushiStuff("UpgradeQTY", 17, 0) > 0 then 1 else 0
-    else if t == 2 then if SushiStuff("UpgradeQTY", 18, 0) > 0 then 1 else 0
-    else if SushiStuff("UpgradeQTY", 19, 0) > 0 then 1 else 0
+if t == 0:
+    return if SushiStuff("UpgradeQTY", 42, 0) > 0 then 1 else 0
+elif t == 1:
+    return if SushiStuff("UpgradeQTY", 17, 0) > 0 then 1 else 0
+elif t == 2:
+    return if SushiStuff("UpgradeQTY", 18, 0) > 0 then 1 else 0
+elif SushiStuff("UpgradeQTY", 19, 0) > 0:
+    return 1
+else:
+    return 0
 ```
 
 **Uses:** `SushiStuff`  
@@ -292,7 +312,7 @@ if t == 0 then if SushiStuff("UpgradeQTY", 42, 0) > 0 then 1 else 0
 ```
 max(
     0,
-    CustomLists.Research[35 = KnowledgeBonusSpecific][floor(CustomLists.Research[33 = KnowledgeBonusTOT][floor(t)])]
+    CustomLists.Research[35 = KnowledgeBonusSpecific][floor(CustomLists.Research[33][floor(t)])]
     * save.Sushi[7][floor(t)]
     * min(2, 1 + save.Sushi[5][floor(t)]) * (1 + t / 30)
 )
@@ -305,23 +325,23 @@ max(
 **Inputs:** `t`, `i` (read, then reused as a counter)
 
 ```
+e = cache.DNSM
 if cache.DNSM.KNWLG_sushtot is not set or i == -1:
     n = []
-    cache.DNSM = n
     cache.DNSM.KNWLG_sushtot = n
     i = 0
-    for (i < len(CustomLists.Research[34 = KnowledgeBonusTOT])):
-        i++
+    while i < len(CustomLists.Research[34]):
+        i += 1
         cache.DNSM.KNWLG_sushtot.push(0)
     for n in range(round(SushiStuff("MaxTier", 0, 0) + 1)):
-        cache.DNSM.KNWLG_sushtot[floor(CustomLists.Research[33 = KnowledgeBonusTOT][n])] += SushiStuff("KnowledgeBonusSpecific", n, 0)
+        cache.DNSM.KNWLG_sushtot[floor(CustomLists.Research[33][n])] += SushiStuff("KnowledgeBonusSpecific", n, 0)
 return cache.DNSM.KNWLG_sushtot[floor(t)]
 ```
 
 **Uses:** `SushiStuff`, `push`  
 **Reads:** `CustomLists`, `DNSM`  
 
-**Engine residue:** `post-increment`, `uncounted-loop`
+**Engine residue:** `uncounted-loop`
 
 ### KnowledgeLVunlocked
 
@@ -400,9 +420,9 @@ round(SushiStuff("UpgradeQTY", 22, 0) / 60)
 ```
 if cache.DNSM.OrngSushSumz is not set or t == -1:
     cache.DNSM.OrngSushSumz = 0
-    for n in range(120):
-        if save.Sushi[0][n] >= 0 and save.Sushi[3][n % 15] == 0:
-            cache.DNSM.OrngSushSumz += (save.Sushi[0][n] + 1)
+    for index in range(120):
+        if save.Sushi[0][index] >= 0 and save.Sushi[3][index % 15] == 0:
+            cache.DNSM.OrngSushSumz += (save.Sushi[0][index] + 1)
                 * SushiStuff("FireplaceEffect", 0, 0)
 return cache.DNSM.OrngSushSumz
 ```
@@ -444,11 +464,16 @@ round(1 + SushiStuff("UpgradeQTY", 22, 0))
 **Inputs:** `t`
 
 ```
-if t == 1 then 50
-    * SushiStuff("SlotEffect", 99, 0) else if t == 2 then 0.2
-    * SushiStuff("SlotEffect", 99, 0)
-    else if t == 3 then SushiStuff("SlotEffect", 99, 0)
-    else if t == 99 then 1 + SushiStuff("KnowledgeBonusTOT", 8, 0) / 100 else 0
+if t == 1:
+    return 50 * SushiStuff("SlotEffect", 99, 0)
+elif t == 2:
+    return 0.2 * SushiStuff("SlotEffect", 99, 0)
+elif t == 3:
+    return SushiStuff("SlotEffect", 99, 0)
+elif t == 99:
+    return 1 + SushiStuff("KnowledgeBonusTOT", 8, 0) / 100
+else:
+    return 0
 ```
 
 **Uses:** `SushiStuff`  
@@ -458,12 +483,13 @@ if t == 1 then 50
 **Inputs:** `t`, `i`
 
 ```
-if i == 99 then min(
-    120, SushiStuff("SlotsOwned", 0, 0)
-    + SushiStuff("SlotsOwned", 1, 0)
-    + SushiStuff("SlotsOwned", 2, 0)
-    + SushiStuff("SlotsOwned", 3, 0)
-) else if t == 0 then 10 else 0
+if i == 99
+    then min(
+        120, SushiStuff("SlotsOwned", 0, 0)
+        + SushiStuff("SlotsOwned", 1, 0)
+        + SushiStuff("SlotsOwned", 2, 0)
+        + SushiStuff("SlotsOwned", 3, 0)
+    ) else if t == 0 then 10 else 0
 ```
 
 **Uses:** `SushiStuff`  
@@ -473,19 +499,18 @@ if i == 99 then min(
 **Inputs:** `t`
 
 ```
+e = cache.DNSM
 if cache.DNSM.UNQ_sushi is not set or t == -1:
-    i = 0
     cache.DNSM.UNQ_sushi = 0
-    for (i < round(SushiStuff("MaxTier", 0, 0) + 1) and (n = i++
-    save.Sushi[5][n] >= 0)):
-        cache.DNSM.UNQ_sushi = n + 1
+    for index in range(round(SushiStuff("MaxTier", 0, 0) + 1)):
+        if save.Sushi[5][index] < 0:
+            break
+        cache.DNSM.UNQ_sushi = index + 1
 return round(cache.DNSM.UNQ_sushi)
 ```
 
 **Uses:** `SushiStuff`  
 **Reads:** `DNSM`, `Sushi`  
-
-**Engine residue:** `post-increment`, `uncounted-loop`
 
 ### UpgCost
 

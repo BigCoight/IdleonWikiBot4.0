@@ -100,7 +100,8 @@ if ResearchStuff("Grid_Bonus", 88, 0) >= 1 then 1 else 0
 ### GreenSigilsUnlocked
 
 ```
-if ResearchStuff("Grid_Bonus", 128, 0) >= 1 and Spelunk("DoWeHaveLoreN1", 6, 0) == 1 then 1 else 0
+if ResearchStuff("Grid_Bonus", 128, 0) >= 1
+    and Spelunk("DoWeHaveLoreN1", 6, 0) == 1 then 1 else 0
 ```
 
 **Uses:** `ResearchStuff`, `Spelunk`  
@@ -108,8 +109,8 @@ if ResearchStuff("Grid_Bonus", 128, 0) >= 1 and Spelunk("DoWeHaveLoreN1", 6, 0) 
 ### GreenSigilTrueDMG
 
 ```
-if ResearchStuff("GreenSigilsUnlocked", 0, 0) == 1 then 1
-  + ResearchStuff("Grid_Bonus", 127, 0)
+if ResearchStuff("GreenSigilsUnlocked", 0, 0) == 1
+    then 1 + ResearchStuff("Grid_Bonus", 127, 0)
     * Labb("TotalGreenSigils", "no", 0, 0) / 100 else 1
 ```
 
@@ -120,28 +121,40 @@ if ResearchStuff("GreenSigilsUnlocked", 0, 0) == 1 then 1
 **Inputs:** `t`, `i`
 
 ```
-if i == 1 then round(save.Research[0][floor(t)]) else if i == 2 then if t == 31 then 25
-    * save.Research[0][floor(t)]
-    else if t == 67 or t == 68 or t == 107 then ResearchStuff("Grid_Bonus", t, 0)
-    * len(save.Research[11])
-    else if t == 94 then ResearchStuff("Grid_Bonus", t, 0)
-    * ResearchStuff("TotalObsLVs", 0, 0)
-    else if t == 112 then ResearchStuff("Grid_Bonus", t, 0)
-    * ResearchStuff("TotalOccurrencesFound", 0, 0)
-    else if t == 151 then save.OptionsListAccount[500]
-    else if t == 168 then ResearchStuff("Grid_Bonus", t, 0)
-    * floor(Minehead("GlimboTotalTrades", 0, 0) / 100)
-    else ResearchStuff("Grid_Bonus", t, 0)
-    else if save.Research[1][floor(t)] == -1 then CustomLists.ResGridSquares[floor(t)][2]
-    * save.Research[0][floor(t)]
-    * max(1, ResearchStuff("Grid_Bonus_Allmulti", 0, 0))
-    else CustomLists.ResGridSquares[floor(t)][2]
-    * save.Research[0][floor(t)]
-    * (
-        1
-        + CustomLists.Research[5 = Grid_Bonus][floor(save.Research[1][floor(t)])] / 100
-    )
-    * max(1, ResearchStuff("Grid_Bonus_Allmulti", 0, 0))
+if i == 1:
+    return round(save.Research[0][floor(t)])
+elif i == 2:
+    if t == 31:
+        return 25 * save.Research[0][floor(t)]
+    elif t == 67 or t == 68 or t == 107:
+        return ResearchStuff("Grid_Bonus", t, 0)
+            * len(save.Research[11])
+    elif t == 94:
+        return ResearchStuff("Grid_Bonus", t, 0)
+            * ResearchStuff("TotalObsLVs", 0, 0)
+    elif t == 112:
+        return ResearchStuff("Grid_Bonus", t, 0)
+            * ResearchStuff("TotalOccurrencesFound", 0, 0)
+    elif t == 151:
+        return save.OptionsListAccount[500]
+    elif t == 168:
+        return ResearchStuff("Grid_Bonus", t, 0)
+            * floor(Minehead("GlimboTotalTrades", 0, 0) / 100)
+    else:
+        return ResearchStuff("Grid_Bonus", t, 0)
+elif save.Research[1][floor(t)] == -1:
+    return CustomLists.ResGridSquares[floor(t)][2]
+        * save.Research[0][floor(t)]
+        * max(1, ResearchStuff("Grid_Bonus_Allmulti", 0, 0))
+else:
+    return CustomLists.ResGridSquares[floor(t)][2]
+        * save.Research[0][floor(t)]
+        * (
+            1
+            + CustomLists.Research[5 = Grid_Bonus][floor(save.Research[1][floor(t)])]
+              / 100
+        )
+        * max(1, ResearchStuff("Grid_Bonus_Allmulti", 0, 0))
 ```
 
 **Uses:** `Minehead`, `ResearchStuff`  
@@ -172,17 +185,29 @@ if i == 1 then round(save.Research[0][floor(t)]) else if i == 2 then if t == 31 
 **Inputs:** `t`
 
 ```
-if t < 0 then 0 else if t % 20 >= 9 and t % 20 <= 10 and t >= 100 and t <= 140 or save.Research[0][floor(t)] >= 1 then 1 else if "Name" == CustomLists.ResGridSquares[floor(t)][0] then 0 else (cache.DNSM.Res_SqSel = 0
-t < 20 or save.Research[0][floor(max(0, min(239, round(t - 20))))] >= 1 and cache.DNSM.Res_SqSel = 1
-if t % 20 != 0 and save.Research[0][floor(max(0, min(239, round(t - 1))))] >= 1:
-    cache.DNSM.Res_SqSel = 1
-if t % 20 != 19 and save.Research[0][floor(max(0, min(239, round(t + 1))))] >= 1:
-    cache.DNSM.Res_SqSel = 1
-t >= 220 or save.Research[0][floor(max(0, min(239, round(t + 20))))] >= 1 and cache.DNSM.Res_SqSel = 1
-if cache.DNSM.Res_SqSel == 1:
-    1
+if t < 0:
+    return 0
+elif t % 20 >= 9
+    and t % 20 <= 10
+    and t >= 100
+    and t <= 140
+    or save.Research[0][floor(t)] >= 1:
+    return 1
+elif "Name" == CustomLists.ResGridSquares[floor(t)][0]:
+    return 0
 else:
-    0)
+    cache.DNSM.Res_SqSel = 0
+    if t >= 20:
+        if save.Research[0][floor(max(0, min(239, round(t - 20))))] >= 1:
+            cache.DNSM.Res_SqSel = 1
+    if t % 20 != 0 and save.Research[0][floor(max(0, min(239, round(t - 1))))] >= 1:
+        cache.DNSM.Res_SqSel = 1
+    if t % 20 != 19 and save.Research[0][floor(max(0, min(239, round(t + 1))))] >= 1:
+        cache.DNSM.Res_SqSel = 1
+    if t < 220:
+        if save.Research[0][floor(max(0, min(239, round(t + 20))))] >= 1:
+            cache.DNSM.Res_SqSel = 1
+    return if cache.DNSM.Res_SqSel == 1 then 1 else 0
 ```
 
 **Reads:** `CustomLists`, `DNSM`, `Research`  
@@ -193,7 +218,8 @@ else:
 
 ```
 if t < 0 then 0
-    else if save.Research[0][floor(t)] < ResearchStuff("Grid_MaxLV", t, 0) and ResearchStuff("Grid_PTSavailable", 0, 0) > 0 then 1 else 0
+    else if save.Research[0][floor(t)] < ResearchStuff("Grid_MaxLV", t, 0)
+    and ResearchStuff("Grid_PTSavailable", 0, 0) > 0 then 1 else 0
 ```
 
 **Uses:** `ResearchStuff`  
@@ -204,8 +230,12 @@ if t < 0 then 0
 **Inputs:** `t`
 
 ```
-if t == 0 then if save.Lv0[20] >= 10 then 1 else 0
-    else if t == 1 and (save.Lv0[20] >= 20 or ResearchStuff("ShapesOwned", 0, 0) >= 1) then 1 else 0
+if t == 0:
+    return if save.Lv0[20] >= 10 then 1 else 0
+elif t == 1 and (save.Lv0[20] >= 20 or ResearchStuff("ShapesOwned", 0, 0) >= 1):
+    return 1
+else:
+    return 0
 ```
 
 **Uses:** `ResearchStuff`  
@@ -259,10 +289,10 @@ floor(
 ```
 if cache.DNSM.Grid_PTSspent is not set or t == -1:
     cache.DNSM.Grid_PTSspent = 0
-    for s in range(len(save.Research[0])):
+    for index in range(len(save.Research[0])):
         cache.DNSM.Grid_PTSspent = round(
             cache.DNSM.Grid_PTSspent
-            + save.Research[0][s]
+            + save.Research[0][index]
         )
 return round(cache.DNSM.Grid_PTSspent)
 ```
@@ -287,29 +317,38 @@ return round(cache.DNSM.Grid_PTSspent)
 **Inputs:** `t`, `i` (read, then reused as a counter)
 
 ```
+n = cache.DNSM
 if cache.DNSM.ResearchKalMap is not set or i == 999:
+    n = cache.DNSM
     r = new StringMap()
-    cache.DNSM.ResearchKalMap = r
-    for s in range(round(len(save.Research[5]) / 4)):
-        if save.Research[5][round(4
-          * s + 3)] == 2 and save.Research[5][round(4
-          * s + 2)] >= 0:
-            if (save.Research[5][round(4 * s + 2)] % 8 != 7):
-                _ = str((save.Research[5][round(4 * s + 2)] + 1))
-                r = r[str((save.Research[5][round(4 * s + 2)] + 1))] + 1
-                cache.DNSM.ResearchKalMap[_] = r
-            if save.Research[5][round(4 * s + 2)] % 8 != 0:
-                _ = str((save.Research[5][round(4 * s + 2)] + -1))
-                r = r[str((save.Research[5][round(4 * s + 2)] + -1))] + 1
-                cache.DNSM.ResearchKalMap[_] = r
-            if save.Research[5][round(4 * s + 2)] > 7:
-                _ = str((save.Research[5][round(4 * s + 2)] + -8))
-                r = r[str((save.Research[5][round(4 * s + 2)] + -8))] + 1
-                cache.DNSM.ResearchKalMap[_] = r
-            if save.Research[5][round(4 * s + 2)] < 72:
-                _ = str((save.Research[5][round(4 * s + 2)] + 8))
-                s = str((save.Research[5][round(4 * s + 2)] + 8))
-                cache.DNSM.ResearchKalMap[_] = cache.DNSM.ResearchKalMap[s] + 1
+    n.ResearchKalMap = r
+    for index in range(round(len(save.Research[5]) / 4)):
+        if save.Research[5][round(4 * index + 3)] == 2
+            and save.Research[5][round(4 * index + 2)] >= 0:
+            if save.Research[5][round(4 * index + 2)] % 8 != 7:
+                n = cache.DNSM.ResearchKalMap
+                temp = str((save.Research[5][round(4 * index + 2)] + 1))
+                r = cache.DNSM.ResearchKalMap
+                r = r[str((save.Research[5][round(4 * index + 2)] + 1))] + 1
+                n[temp] = r
+            if save.Research[5][round(4 * index + 2)] % 8 != 0:
+                n = cache.DNSM.ResearchKalMap
+                temp = str((save.Research[5][round(4 * index + 2)] + -1))
+                r = cache.DNSM.ResearchKalMap
+                r = r[str((save.Research[5][round(4 * index + 2)] + -1))] + 1
+                n[temp] = r
+            if save.Research[5][round(4 * index + 2)] > 7:
+                n = cache.DNSM.ResearchKalMap
+                temp = str((save.Research[5][round(4 * index + 2)] + -8))
+                r = cache.DNSM.ResearchKalMap
+                r = r[str((save.Research[5][round(4 * index + 2)] + -8))] + 1
+                n[temp] = r
+            if save.Research[5][round(4 * index + 2)] < 72:
+                n = cache.DNSM.ResearchKalMap
+                temp = str((save.Research[5][round(4 * index + 2)] + 8))
+                r = cache.DNSM.ResearchKalMap
+                index = str((save.Research[5][round(4 * index + 2)] + 8))
+                n[temp] = r[index] + 1
 return 1 + cache.DNSM.ResearchKalMap[str(t)]
     * ResearchStuff("Kalei_MultiBase", 0, 0)
 ```
@@ -413,9 +452,9 @@ floor(
 ### MSA_BonusRewards
 
 ```
-if ResearchStuff("Grid_Bonus", 170, 0) >= 1 and save.OptionsListAccount[501] == 0 then 1
-  + ResearchStuff("Grid_Bonus", 170, 0)
-  / 100 else 1
+if ResearchStuff("Grid_Bonus", 170, 0) >= 1
+    and save.OptionsListAccount[501] == 0
+    then 1 + ResearchStuff("Grid_Bonus", 170, 0) / 100 else 1
 ```
 
 **Uses:** `ResearchStuff`  
@@ -427,10 +466,9 @@ if ResearchStuff("Grid_Bonus", 170, 0) >= 1 and save.OptionsListAccount[501] == 
 
 ```
 cache.DNSM.ResearchInsightDN = 0
-for s in range(round(len(save.Research[5]) / 4)):
-    if save.Research[5][round(4 * s
-      + 3)] == 1 and save.Research[5][round(4
-      * s + 2)] == t:
+for index in range(round(len(save.Research[5]) / 4)):
+    if save.Research[5][round(4 * index + 3)] == 1
+        and save.Research[5][round(4 * index + 2)] == t:
         cache.DNSM.ResearchInsightDN += 1
 cache.DNSM.ResearchInsightDN = 3
     * cache.DNSM.ResearchInsightDN
@@ -577,10 +615,9 @@ round(2 + ResearchStuff("RefineryTab3Unlocked", 0, 0))
 
 ```
 cache.DNSM.ResearchExpIndi2 = 0
-for s in range(round(len(save.Research[5]) / 4)):
-    if save.Research[5][round(4 * s
-      + 3)] == 0 and save.Research[5][round(4
-      * s + 2)] == t:
+for index in range(round(len(save.Research[5]) / 4)):
+    if save.Research[5][round(4 * index + 3)] == 0
+        and save.Research[5][round(4 * index + 2)] == t:
         cache.DNSM.ResearchExpIndi2 += 1
 cache.DNSM.ResearchExpIndi = cache.DNSM.ResearchExpIndi2
   * ((4 + (t / 2 + floor(t / 4)))
@@ -602,8 +639,8 @@ return cache.DNSM.ResearchExpIndi
 
 ```
 cache.DNSM.ResearchExpTOT = 0
-for s in range(floor(ResearchStuff("OccurrencesToBeFound", 0, 0))):
-    cache.DNSM.ResearchExpTOT += ResearchStuff("ResearchEXPrateObj", s, 99)
+for index in range(floor(ResearchStuff("OccurrencesToBeFound", 0, 0))):
+    cache.DNSM.ResearchExpTOT += ResearchStuff("ResearchEXPrateObj", index, 99)
 return cache.DNSM.ResearchExpTOT
     * ResearchStuff("ResearchEXPmulti", 0, 0)
 ```
@@ -673,15 +710,14 @@ if t == 0 then round(2 * (25 + 25 * pow(i, 2))
 
 ```
 if cache.DNSM.SCBcogTot is not set or t == -1:
-    cache.DNSM = []
     cache.DNSM.SCBcogTot = []
     cache.DNSM.SCBcogTot.push(0)
     cache.DNSM.SCBcogTot.push(0)
     cache.DNSM.SCBcogTot.push(0)
-    for s in range(24): # walks save.CogOrder[228..251]
-        if "CogSm" in str(save.CogOrder[round(228 + s)]):
+    for index in range(24): # walks save.CogOrder[228..251]
+        if "CogSm" in str(save.CogOrder[round(228 + index)]):
             cache.DNSM.SCBcogTot[save.Number2Letter.indexOf(str(save.CogOrder[round(228
-              + s)]).charAt(5))] += ResearchStuff("SmallCogBonus", save.Number2Letter.indexOf(str(save.CogOrder[round(228 + s)]).charAt(5)), round(str(save.CogOrder[round(228 + s)]).substring(6, len(str(save.CogOrder[round(228 + s)])))))
+              + index)]).charAt(5))] += ResearchStuff("SmallCogBonus", save.Number2Letter.indexOf(str(save.CogOrder[round(228 + index)]).charAt(5)), round(str(save.CogOrder[round(228 + index)]).substring(6, len(str(save.CogOrder[round(228 + index)])))))
 return if t == -1 then 0 else round(cache.DNSM.SCBcogTot[floor(t)])
 ```
 
@@ -735,9 +771,9 @@ if ResearchStuff("Grid_Bonus", 89, 0) >= 1 then 1 else 0
 ```
 if cache.DNSM.TotOccLVz is not set or t == -1:
     cache.DNSM.TotOccLVz = 0
-    for s in range(floor(ResearchStuff("OccurrencesToBeFound", 0, 0))):
-        if save.Research[4][s] >= 1:
-            cache.DNSM.TotOccLVz += save.Research[4][s]
+    for index in range(floor(ResearchStuff("OccurrencesToBeFound", 0, 0))):
+        if save.Research[4][index] >= 1:
+            cache.DNSM.TotOccLVz += save.Research[4][index]
 return cache.DNSM.TotOccLVz
 ```
 
@@ -749,10 +785,10 @@ return cache.DNSM.TotOccLVz
 **Inputs:** `t`
 
 ```
-if (cache.DNSM.TotOccFnd is not set or t == -1):
+if cache.DNSM.TotOccFnd is not set or t == -1:
     cache.DNSM.TotOccFnd = 0
-    for s in range(floor(ResearchStuff("OccurrencesToBeFound", 0, 0))):
-        if (save.Research[2][s] >= 1):
+    for index in range(floor(ResearchStuff("OccurrencesToBeFound", 0, 0))):
+        if save.Research[2][index] >= 1:
             cache.DNSM.TotOccFnd += 1
 return cache.DNSM.TotOccFnd
 ```
