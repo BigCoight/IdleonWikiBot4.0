@@ -167,3 +167,46 @@ def test_last_runs_copies_are_cleared(tmp_path: Path) -> None:
 
     write_new(report, tmp_path / "exported")
     assert not stale.exists()
+
+
+def test_sections_are_answered_even_when_there_are_none(tmp_path: Path) -> None:
+    # A new section is the largest thing a patch can bring. Left out when
+    # empty, a reader cannot tell a patch that added none from a page that does
+    # not track them -- and this page tracks them.
+    report = _pair(
+        tmp_path,
+        [image("assets/data/Old.png", "aaaa")],
+        [image("assets/data/Old.png", "aaaa"), image("assets/data/Fresh.png", "bbbb")],
+        {"Fn.Kept": "return 1"},
+        {"Fn.Kept": "return 1"},
+    )
+    page = markdown(gather(report, tmp_path / "exported"))
+
+    assert "## Sections the bundle gained" in page
+    assert "this patch added none" in page
+
+
+def test_a_function_that_arrived_whole_is_one_arrival(tmp_path: Path) -> None:
+    # `RoyalG` arrived with 63 rules on 1.19 -> 1.20. A flat list renders that
+    # as 63 bullets with nothing saying they are one event, which buries the
+    # few rules that arrived in code that already existed.
+    report = _pair(
+        tmp_path,
+        [],
+        [],
+        {"Fn.Kept": "return 1"},
+        {
+            "Fn.Kept": "return 1",
+            "Fn.Added": "return 2",
+            "Fresh.One": "return 3",
+            "Fresh.Two": "return 4",
+        },
+    )
+    found = gather(report, tmp_path / "exported")
+
+    assert found.functions == [("Fresh", 2)]
+    assert found.rules == ["Fn.Added"]
+    page = markdown(found)
+    assert "| `Fresh` | 2 |" in page
+    assert "- `Fn.Added`" in page
+    assert "Fresh.One" not in page

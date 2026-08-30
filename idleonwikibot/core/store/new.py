@@ -51,6 +51,7 @@ from pathlib import Path
 from typing import Any
 
 from idleonwikibot.core.diff.assets import AssetDiff
+from idleonwikibot.core.diff.logic import LogicDiff
 from idleonwikibot.core.diff.sections import SectionDiff
 from idleonwikibot.core.store.entry import Artefact
 from idleonwikibot.core.store.report import Changelog
@@ -118,8 +119,12 @@ class Arrivals:
     new_label: str
     art: list[Arrival] = field(default_factory=list)
     sheets: list[Sheet] = field(default_factory=list)
-    #: New rules, as `Function.Rule`.
+    #: New rules **in a function that already existed**, as `Function.Rule`.
+    #: The rules of a function that arrived whole are counted under
+    #: :attr:`functions` instead -- see :func:`markdown`.
     rules: list[str] = field(default_factory=list)
+    #: Logic functions that arrived whole, with how many rules each brought.
+    functions: list[tuple[str, int]] = field(default_factory=list)
     #: Repository title, then the rows it gained.
     rows: list[tuple[str, list[Arrival]]] = field(default_factory=list)
     sections: list[str] = field(default_factory=list)
@@ -132,6 +137,7 @@ class Arrivals:
         return (
             len(self.art)
             + len(self.rules)
+            + len(self.functions)
             + len(self.sections)
             + sum(len(rows) for _, rows in self.rows)
         )
@@ -212,7 +218,20 @@ def gather(report: Changelog, exported_root: Path) -> Arrivals:
     else:
         found.absent.append("sections")
 
+    rules = report.result(Artefact.RULES)
+    arrived = (
+        {one.name: one.rules for one in rules.added_functions}
+        if isinstance(rules, LogicDiff)
+        else {}
+    )
+    found.functions = sorted(arrived.items())
+    # A function that arrived whole is one arrival, not sixty-three. The
+    # changelog already computed which functions those are and this reads its
+    # answer: `new/` is a view over the comparisons, and deriving the split a
+    # second time is how the two come to disagree.
     for page in pages.logic:
+        if page.title in arrived:
+            continue
         found.rules += [
             f"{page.title}.{rule.name}" for rule in page.rules if rule.kind == "added"
         ]
@@ -296,6 +315,9 @@ def payload(found: Arrivals) -> str:
                 for one in found.sheets
             ],
             "rules": found.rules,
+            "functions": [
+                {"name": name, "rules": count} for name, count in found.functions
+            ],
             "rows": {title: [one.heading for one in rows] for title, rows in found.rows},
             "sections": found.sections,
             "not_comparable": found.absent,
@@ -328,28 +350,74 @@ def markdown(found: Arrivals) -> str:
     lines += _summary(found)
     lines += _art(found)
     lines += _sheets(found)
+    lines += _logic(found)
+    for title, rows in found.rows:
+        lines += [f"## {title}", "", *(f"- {one.heading}" for one in rows), ""]
+    lines += _sections(found)
+    return "\n".join(lines)
+
+
+def _logic(found: Arrivals) -> list[str]:
+    """New logic, with a whole function kept apart from a rule added to one.
+
+    **A function that arrived whole is one arrival and not sixty-three.**
+    `RoyalG` came with 63 rules, and a flat list renders that as 63 bullets
+    with nothing saying they are one event -- which buries whatever few rules
+    arrived in code that already existed, and those are what a reader who
+    already knows the function is here for.
+    """
+    if not found.functions and not found.rules:
+        return []
+    lines = ["## Logic", ""]
+    if found.functions:
+        brought = sum(count for _name, count in found.functions)
+        many = len(found.functions) > 1
+        lines += [
+            f"**{len(found.functions)} whole function{'s' if many else ''}** "
+            f"arrived, bringing {brought} rules "
+            f"{'between them' if many else 'with it'}.",
+            "",
+            "| Function | Rules |",
+            "| --- | ---: |",
+            *(f"| `{name}` | {count} |" for name, count in found.functions),
+            "",
+        ]
     if found.rules:
         lines += [
-            "## Logic rules",
+            f"**{len(found.rules)} rule{'s' if len(found.rules) > 1 else ''}** "
+            f"added to a function that already existed.",
             "",
             *(f"- `{one}`" for one in found.rules),
             "",
         ]
-    for title, rows in found.rows:
-        lines += [f"## {title}", "", *(f"- {one.heading}" for one in rows), ""]
-    if found.sections:
-        lines += [
-            "## Sections the bundle gained",
-            "",
-            *(f"- `{one}`" for one in found.sections),
+    return lines
+
+
+def _sections(found: Arrivals) -> list[str]:
+    """Sections the bundle gained, printed even when there are none.
+
+    **A new section is the largest thing a patch can bring** -- a table the
+    game did not ship before, and what `sections-diff` leads with. Left out
+    when empty, a reader has no way to tell a patch that added none from a page
+    that does not track them, and this page tracks them.
+    """
+    lines = ["## Sections the bundle gained", ""]
+    if not found.sections:
+        return lines + [
+            "None. A section is a table the game's own bundle carries; "
+            "`sections-diff` is what finds them, and this patch added none.",
             "",
         ]
-    return "\n".join(lines)
+    return lines + [f"- `{one}`" for one in found.sections] + [""]
 
 
 def _summary(found: Arrivals) -> list[str]:
     """The counts, first, so the size of a patch is one glance."""
-    counts = [("art", len(found.art)), ("logic rules", len(found.rules))]
+    counts = [
+        ("art", len(found.art)),
+        ("whole logic functions", len(found.functions)),
+        ("logic rules", len(found.rules)),
+    ]
     counts += [(title.lower(), len(rows)) for title, rows in found.rows]
     counts.append(("sections", len(found.sections)))
     return [
