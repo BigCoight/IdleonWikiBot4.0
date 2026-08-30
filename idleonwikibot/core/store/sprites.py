@@ -26,6 +26,7 @@ import json
 import os
 import re
 from collections import Counter
+from collections.abc import Iterable
 from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Any
@@ -235,6 +236,63 @@ def sheets(version: ArchivedVersion) -> list[Sheet]:
     return found
 
 
+def _record_cut(
+    result: SpriteExport, sheet: Sheet, picture: Image.Image, grid: Grid, how: str
+) -> Audit:
+    """Put everything the report wants to say about one cut into the result.
+
+    Recorded before the cut is judged, so a sheet that is withheld is still
+    fully described: the report's whole purpose is that a withheld sheet can be
+    checked without opening anything.
+    """
+    result.grids[sheet.path] = (grid.columns, grid.rows, how)
+    result.audits[sheet.path] = audit(picture, grid, sheet.frames)
+    result.frames[sheet.path] = sheet.frames
+    result.sizes[sheet.path] = picture.size
+    result.options[sheet.path] = candidates(picture, sheet.frames)
+    result.detected += how == DETECTED
+    result.overridden += how == OVERRIDDEN
+    return result.audits[sheet.path]
+
+
+def _withhold(measured: Audit, how: str, include_suspect: bool) -> bool:
+    """Whether a cut is kept back rather than written.
+
+    A grid somebody wrote down is not re-judged. The envelope is measured from
+    twenty samples and a genuinely long monster falls outside it, so holding a
+    hand-counted grid to it withheld the very cuts an override exists to rescue
+    -- the entry is the vouching. Still audited, and still listed in the report,
+    so an entry that has gone stale is visible rather than silent.
+    """
+    return (
+        measured.verdict is Verdict.Suspect
+        and how != OVERRIDDEN
+        and not include_suspect
+    )
+
+
+def _claim(written: Iterable[Path], claimed: dict[Path, str], sheet: Sheet) -> None:
+    """Record which sheet each written file belongs to, refusing a collision.
+
+    Raises:
+        Overwritten: If two sheets still want one filename after
+            disambiguation. It cannot happen from the data -- the sheet's
+            internal name is unique -- so it would mean the disambiguation
+            itself is broken, and writing one monster's animation over
+            another's is not something to find out from a wrong picture on a
+            wiki.
+    """
+    for target in written:
+        if target in claimed:
+            raise Overwritten(
+                f"{claimed[target]} and {sheet.path} both want "
+                f"{target.name!r}. One animation would silently replace the "
+                f"other, and a monster missing from the output looks exactly "
+                f"like a monster the game ships no sprites for."
+            )
+        claimed[target] = sheet.path
+
+
 def export_version_sprites(
     archive: Archive,
     version: ArchivedVersion,
@@ -264,11 +322,7 @@ def export_version_sprites(
     Raises:
         NoPictures: If nothing on this machine holds this version's art.
         Overwritten: If two sheets still want one filename after
-            disambiguation. It cannot happen from the data -- the sheet's
-            internal name is unique -- so it would mean the disambiguation
-            itself is broken, and writing one monster's animation over
-            another's is not something to find out from a wrong picture on a
-            wiki.
+            disambiguation. See `_claim`.
     """
     entry = version.entry
     assets = version.read(Artefact.ASSETS)
@@ -302,25 +356,8 @@ def export_version_sprites(
                 f"no grid divides {width}x{height} into {sheet.frames} frames"
             )
             continue
-        result.grids[sheet.path] = (grid.columns, grid.rows, how)
-        result.audits[sheet.path] = audit(picture, grid, sheet.frames)
-        result.frames[sheet.path] = sheet.frames
-        result.sizes[sheet.path] = picture.size
-        result.options[sheet.path] = candidates(picture, sheet.frames)
-        result.detected += how == DETECTED
-        result.overridden += how == OVERRIDDEN
-        measured = result.audits[sheet.path]
-        # A grid somebody wrote down is not re-judged. The envelope is measured
-        # from twenty samples and a genuinely long monster falls outside it, so
-        # holding a hand-counted grid to it withheld the very cuts the file
-        # exists to rescue -- the entry is the vouching. Still audited, and
-        # still listed in the report, so an entry that has gone stale is
-        # visible rather than silent.
-        if (
-            measured.verdict is Verdict.Suspect
-            and how != OVERRIDDEN
-            and not include_suspect
-        ):
+        measured = _record_cut(result, sheet, picture, grid, how)
+        if _withhold(measured, how, include_suspect):
             result.withheld += 1
             continue
         parts = animate.split(
@@ -331,18 +368,8 @@ def export_version_sprites(
         if not parts:
             result.unresolved[sheet.path] = "the sheet cuts into no frames"
             continue
-        folder = _folder(root, sheet)
-        name = names[sheet.path]
-        written = animate.write(parts, folder, name)
-        for target in written.written:
-            if target in claimed:
-                raise Overwritten(
-                    f"{claimed[target]} and {sheet.path} both want "
-                    f"{target.name!r}. One animation would silently replace the "
-                    f"other, and a monster missing from the output looks exactly "
-                    f"like a monster the game ships no sprites for."
-                )
-            claimed[target] = sheet.path
+        written = animate.write(parts, _folder(root, sheet), names[sheet.path])
+        _claim(written.written, claimed, sheet)
         result.written += len(written.written)
         result.monsters += 1
     return result
@@ -566,26 +593,11 @@ def _others(result: SpriteExport, sheet_path: str) -> str:
     return ", ".join(rest) if rest else "none -- no other grid divides it"
 
 
-def write_report(version: str, result: SpriteExport, path: Path | None = None) -> Path:
-    """Write the grid report: what was cut on what, and what could not be.
-
-    The unresolved half is the half that matters. Those sheets need a human to
-    count the grid off the picture and write it into
-    ``overrides/sprites/sprite_grids.toml``, and a report that only listed successes
-    would leave them invisible -- which is the whole reason the export refuses
-    to guess at them rather than cutting them badly.
-
-    The sheets that are not named at all are counted too, and separately. They
-    are a different kind of missing -- nobody can write their grid down, because
-    what is missing is the monster -- and a report that let them blend into the
-    worklist would send somebody counting frames on a picture that no override
-    can help.
-    """
-    target = path or REPORT
-    detected = sorted(p for p, (_c, _r, how) in result.grids.items() if how == DETECTED)
-    by_hand = sorted(p for p, (_c, _r, how) in result.grids.items() if how == OVERRIDDEN)
-    name_of = result.named
-    lines = [
+def _header(
+    version: str, result: SpriteExport, detected: list[str], by_hand: list[str]
+) -> list[str]:
+    """The counts the rest of the page is a breakdown of."""
+    return [
         "# How each sprite sheet is cut",
         "",
         f"Generated from `{version}` by "
@@ -608,45 +620,65 @@ def write_report(version: str, result: SpriteExport, path: Path | None = None) -
         "hand for these same sheets -- 20 of 20.",
         "",
     ]
+
+
+def _sheets_not_here(result: SpriteExport) -> list[str]:
+    """The sheets nothing can name, which are a different worklist.
+
+    Empty where every shipped sheet is named. What is missing for these is the
+    monster rather than the grid, so no entry in
+    ``overrides/sprites/sprite_grids.toml`` will help, and letting them blend
+    into the worklist above would send somebody counting frames on a picture no
+    override can rescue.
+    """
     missing = result.shipped - len(result.named)
-    if missing > 0:
-        lines += [
-            "## Sheets that are not here",
-            "",
-            f"**{missing:,} of {result.shipped:,}.** Those sprites ship the "
-            "picture and nothing can say whose it is, so they are not cut and "
-            "not listed below. **They are a different worklist**: what is "
-            "missing is the monster, not the grid, so no entry in "
-            "`overrides/sprites/sprite_grids.toml` will help.",
-            "",
-            "A monster is tied to its sheet by *position* -- the kth animation "
-            "in the game's resource table belongs to the kth sheet that ships. "
-            "`extract.resources` reads every animation but stops vouching for "
-            "the positions at the first record whose shape it cannot hold, "
-            "because from there it cannot say which sheet it is against. "
-            "Past that point a sheet is named only where "
-            "somebody has written the pairing into "
-            "`overrides/sprites/sprite_sheets.toml`, and these are the ones nobody "
-            "has. Some never will be: a few are plain copies of the sheet "
-            "next door, and that file's header names the ones already "
-            "identified.",
-            "",
-        ]
-    lines += [
-        "## Still to work out",
+    if missing <= 0:
+        return []
+    return [
+        "## Sheets that are not here",
+        "",
+        f"**{missing:,} of {result.shipped:,}.** Those sprites ship the "
+        "picture and nothing can say whose it is, so they are not cut and "
+        "not listed below. **They are a different worklist**: what is "
+        "missing is the monster, not the grid, so no entry in "
+        "`overrides/sprites/sprite_grids.toml` will help.",
+        "",
+        "A monster is tied to its sheet by *position* -- the kth animation "
+        "in the game's resource table belongs to the kth sheet that ships. "
+        "`extract.resources` reads every animation but stops vouching for "
+        "the positions at the first record whose shape it cannot hold, "
+        "because from there it cannot say which sheet it is against. "
+        "Past that point a sheet is named only where "
+        "somebody has written the pairing into "
+        "`overrides/sprites/sprite_sheets.toml`, and these are the ones nobody "
+        "has. Some never will be: a few are plain copies of the sheet "
+        "next door, and that file's header names the ones already "
+        "identified.",
         "",
     ]
-    if result.unresolved:
-        lines += [
-            "Open the sheet, count the frames across and down, and add an entry "
-            "to `overrides/sprites/sprite_grids.toml` under the **key** -- that is what "
-            "an override is written against, and it survives the renames a "
-            "display name goes through. An entry always wins.",
-            "",
-            "| Monster | Key | Sheet | Why not |",
-            "| --- | --- | --- | --- |",
-        ]
-        lines += [
+
+
+def _still_to_work_out(result: SpriteExport) -> list[str]:
+    """The sheets with no grid: the half of the page that is a worklist.
+
+    This is the half that matters. A report that only listed successes would
+    leave these invisible, which is the whole reason the export refuses to guess
+    at a grid rather than cutting a sheet badly.
+    """
+    heading = ["## Still to work out", ""]
+    if not result.unresolved:
+        return [*heading, "Nothing. Every sheet has a grid."]
+    name_of = result.named
+    return [
+        *heading,
+        "Open the sheet, count the frames across and down, and add an entry "
+        "to `overrides/sprites/sprite_grids.toml` under the **key** -- that is what "
+        "an override is written against, and it survives the renames a "
+        "display name goes through. An entry always wins.",
+        "",
+        "| Monster | Key | Sheet | Why not |",
+        "| --- | --- | --- | --- |",
+        *(
             f"| {name_of.get(sheet_path, '--')} | "
             f"`{result.keys.get(sheet_path, '?')}` | "
             f"`{sheet_path.rsplit('/', 1)[-1]}` | {reason} |"
@@ -654,10 +686,19 @@ def write_report(version: str, result: SpriteExport, path: Path | None = None) -
                 result.unresolved.items(),
                 key=lambda pair: name_of.get(pair[0], ""),
             )
-        ]
-    else:
-        lines.append("Nothing. Every sheet has a grid.")
-    lines += [
+        ),
+    ]
+
+
+def _suspect_cuts(result: SpriteExport, target: Path) -> list[str]:
+    """The cuts outside the envelope the twenty hand-counted grids describe.
+
+    Being outside it is worth looking at and is **not** proof the cut is wrong:
+    twenty samples are a narrow base, and a genuinely long monster sits outside
+    the shape band while being cut perfectly.
+    """
+    name_of = result.named
+    lines = [
         "",
         "## Cuts that do not look like the ones known to be right",
         "",
@@ -693,53 +734,96 @@ def write_report(version: str, result: SpriteExport, path: Path | None = None) -
             f"{_others(result, sheet_path)} | "
             f"{'; '.join(result.audits[sheet_path].reasons)} |"
         )
-    if result.suspect:
+    return lines
+
+
+def _withheld_gallery(result: SpriteExport, target: Path) -> list[str]:
+    """The same suspect list again as pictures, so checking one is scrolling."""
+    if not result.suspect:
+        return []
+    name_of = result.named
+    lines = [
+        "",
+        "## Every withheld sheet, in order",
+        "",
+        "The same list again as pictures, so checking one is scrolling "
+        "rather than opening. Each is captioned with what the detector "
+        "chose and what else would fit.",
+        "",
+    ]
+    for sheet_path in result.suspect:
+        columns, rows, _how = result.grids[sheet_path]
+        width, height = result.sizes.get(sheet_path, (0, 0))
+        others = _others(result, sheet_path)
         lines += [
+            f"**{name_of.get(sheet_path, sheet_path)}** "
+            f"`{result.keys.get(sheet_path, '?')}` -- {width}x{height}, "
+            f"{result.frames.get(sheet_path, 0)} frames, detector chose "
+            f"**{columns} x {rows}**"
+            + (f", also fits {others}" if "none" not in others else ""),
             "",
-            "## Every withheld sheet, in order",
-            "",
-            "The same list again as pictures, so checking one is scrolling "
-            "rather than opening. Each is captioned with what the detector "
-            "chose and what else would fit.",
+            _embed(result, sheet_path, target),
             "",
         ]
-        for sheet_path in result.suspect:
-            columns, rows, _how = result.grids[sheet_path]
-            width, height = result.sizes.get(sheet_path, (0, 0))
-            others = _others(result, sheet_path)
-            lines += [
-                f"**{name_of.get(sheet_path, sheet_path)}** "
-                f"`{result.keys.get(sheet_path, '?')}` -- {width}x{height}, "
-                f"{result.frames.get(sheet_path, 0)} frames, detector chose "
-                f"**{columns} x {rows}**"
-                + (f", also fits {others}" if "none" not in others else ""),
-                "",
-                _embed(result, sheet_path, target),
-                "",
-            ]
-    lines += ["", "## Cut by hand", ""]
-    if by_hand:
-        lines += ["| Monster | Key | Grid |", "| --- | --- | --- |"]
-        lines += [
+    return lines
+
+
+def _cut_by_hand(result: SpriteExport, by_hand: list[str]) -> list[str]:
+    """The grids somebody counted off the picture and wrote down."""
+    name_of = result.named
+    heading = ["", "## Cut by hand", ""]
+    if not by_hand:
+        return [*heading, "Nothing yet -- every grid so far came out of the picture."]
+    return [
+        *heading,
+        "| Monster | Key | Grid |",
+        "| --- | --- | --- |",
+        *(
             f"| {name_of.get(q, q)} | `{result.keys.get(q, '?')}` | "
             f"{result.grids[q][0]} x {result.grids[q][1]} |"
             for q in by_hand
-        ]
-    else:
-        lines.append("Nothing yet -- every grid so far came out of the picture.")
-    lines += [
+        ),
+    ]
+
+
+def _cut_automatically(result: SpriteExport, detected: list[str]) -> list[str]:
+    """The grids worked out from the picture, which is most of them."""
+    name_of = result.named
+    return [
         "",
         f"## Cut automatically ({len(detected):,})",
         "",
         "| Monster | Key | Grid |",
         "| --- | --- | --- |",
+        *(
+            f"| {name_of.get(q, q)} | `{result.keys.get(q, '?')}` | "
+            f"{result.grids[q][0]} x {result.grids[q][1]} |"
+            for q in sorted(detected, key=lambda q: name_of.get(q, ""))
+        ),
+        "",
     ]
-    lines += [
-        f"| {name_of.get(q, q)} | `{result.keys.get(q, '?')}` | "
-        f"{result.grids[q][0]} x {result.grids[q][1]} |"
-        for q in sorted(detected, key=lambda q: name_of.get(q, ""))
+
+
+def write_report(version: str, result: SpriteExport, path: Path | None = None) -> Path:
+    """Write the grid report: what was cut on what, and what could not be.
+
+    The page is these sections in this order, and each says in its own docstring
+    what it is for and what it refuses. The unresolved half is the half that
+    matters: those sheets need a human to count the grid off the picture and
+    write it into ``overrides/sprites/sprite_grids.toml``.
+    """
+    target = path or REPORT
+    detected = sorted(p for p, (_c, _r, how) in result.grids.items() if how == DETECTED)
+    by_hand = sorted(p for p, (_c, _r, how) in result.grids.items() if how == OVERRIDDEN)
+    lines = [
+        *_header(version, result, detected, by_hand),
+        *_sheets_not_here(result),
+        *_still_to_work_out(result),
+        *_suspect_cuts(result, target),
+        *_withheld_gallery(result, target),
+        *_cut_by_hand(result, by_hand),
+        *_cut_automatically(result, detected),
     ]
-    lines.append("")
     target.parent.mkdir(parents=True, exist_ok=True)
     target.write_text("\n".join(lines) + "\n", encoding="utf-8")
     return target
