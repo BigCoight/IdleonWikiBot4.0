@@ -34,6 +34,7 @@ COMMANDS = (
     "data-diff",
     "game",
     "commands",
+    "naming",
     "app",
     "update",
     "archive",
@@ -56,6 +57,10 @@ READS_THE_EXPORT = (
     # `--exported-root` to say so -- a root it wrote under but could not be
     # pointed at. Rule 5: roots follow use.
     "logic",
+    # `naming` reads the deciphered corpus out of `exported/<version>/logic/`
+    # to count how many rules a name would appear in, so it is pointable at the
+    # same root the corpus was written under.
+    "naming",
     "assets-diff",
     "logic-diff",
     "data-diff",
