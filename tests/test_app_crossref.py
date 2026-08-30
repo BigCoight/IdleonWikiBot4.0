@@ -9,6 +9,7 @@ from idleonwikibot.core.logic.annotate import Resolver
 from idleonwikibot.core.logic.rules import RuleRecord
 from idleonwikibot.models.base import Model
 from idleonwikibot.repos.base import Repository
+from idleonwikibot.repos.registry import all_repositories
 
 
 class FakeRepo(Repository[Model]):
@@ -85,3 +86,44 @@ def test_section_index_groups_rules_by_the_section_they_read(fake_resolvers: Non
 def test_rules_reading_follows_the_repository_to_its_sections(fake_resolvers: None) -> None:
     by_section = {"TalentIconNames": {"A.One"}, "Other": {"Z.Nine"}}
     assert crossref.rules_reading(FakeRepo, by_section, frozenset()) == {"A.One"}
+
+
+class TestWhereATableReadPoints:
+    """The mapping backwards: which repositories are built from a section.
+
+    A click on `CustomLists.Research` in a rule has to land somewhere always
+    correct, and `Research` is three repositories. So the destination is the
+    section and the page lists what it found -- picking one would be a
+    confident wrong answer in the form a reader goes and checks.
+    """
+
+    def test_a_section_names_every_repository_built_from_it(self) -> None:
+        found = crossref.repositories_by_section(frozenset({"Research"}))
+        assert found["Research"] == [
+            "ButtonTaskRepo",
+            "SushiRepo",
+            "SushiStationUpgradeRepo",
+        ]
+
+    def test_a_section_with_one_repository_is_a_list_of_one(self) -> None:
+        # The many-repository case degrading, not a second code path.
+        found = crossref.repositories_by_section(frozenset({"BribeDescriptions"}))
+        assert len(found["BribeDescriptions"]) == 1
+
+    def test_a_section_nothing_is_built_from_is_absent(self) -> None:
+        # Eight of the 84 tables the rules read. Absent rather than empty, so
+        # a caller cannot accidentally render a link to nothing.
+        found = crossref.repositories_by_section(frozenset({"RandoMap", "Research"}))
+        assert "RandoMap" not in found
+
+    def test_it_agrees_with_the_forward_mapping(self) -> None:
+        # The same function read the other way round. If these ever disagree,
+        # a repository's page and the rules pointing at it disagree too.
+        sections = frozenset({"scripts.ItemDefinitions", "Research", "RANDOlist"})
+        backwards = crossref.repositories_by_section(sections)
+        for section, names in backwards.items():
+            for name in names:
+                repo = next(
+                    r for r in all_repositories() if r.__name__ == name
+                )
+                assert section in crossref.repository_sections(repo, sections)

@@ -128,11 +128,16 @@ def test_a_capture_from_before_ruleecord_reads_back_as_body_only(tmp_path: Path)
     archive = seed(tmp_path, "1.19", manifest=MANIFEST, rules={"Fn.R": "return 1"})
     context = views.rule_browser_context(archive, "1.19")
     assert context.detailed is False
-    assert context.rules == [
-        views.RuleView(
-            name="Fn.R", function="Fn", key="R", formula="return 1", calls=[], state=[], params=[]
-        )
-    ]
+    # Field by field rather than whole: `formula_html` is the highlighting,
+    # and what this test is about is what an old capture can say about itself.
+    (only,) = context.rules
+    assert (only.name, only.function, only.key, only.formula) == (
+        "Fn.R",
+        "Fn",
+        "R",
+        "return 1",
+    )
+    assert (only.calls, only.state, only.params) == ([], [], [])
 
 
 def test_rule_browser_needs_a_rule_set(tmp_path: Path) -> None:

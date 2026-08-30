@@ -28,6 +28,7 @@ from typing import Any
 from idleonwikibot.core.logic.annotate import resolvers
 from idleonwikibot.core.logic.rules import RuleRecord
 from idleonwikibot.repos.base import Repository
+from idleonwikibot.repos.registry import all_repositories
 
 #: ``Section[42]``, but not ``save.Section[42]``.
 _INDEX_READ = re.compile(r"(?<!save\.)\b(\w+)\[")
@@ -79,3 +80,30 @@ def rules_reading(
     for section in repository_sections(repo, all_sections):
         found |= by_section.get(section, set())
     return found
+
+
+def repositories_by_section(all_sections: frozenset[str]) -> dict[str, list[str]]:
+    """``section name -> the repositories built from it``, for one version.
+
+    :func:`repository_sections` read the other way round, and nothing more:
+    the same prefix handling, the same version's manifest, so a repository
+    that appears here appears there. This is what a table read in a rule
+    points at.
+
+    **A section is not always one repository.** Ten of the sections the rules
+    read are built into two or three -- ``Research`` into ``ButtonTaskRepo``,
+    ``SushiRepo`` and ``SushiStationUpgradeRepo`` -- covering 158 of the 553
+    linkable reads. A destination that picked one of those would be a
+    confident wrong answer in the form a reader goes and checks, so the
+    destination is the section and the repositories are what it lists.
+
+    Returns:
+        Only sections some repository is built from. The eight the rules read
+        and nothing is built from are absent, which is how a caller knows not
+        to link them.
+    """
+    found: dict[str, list[str]] = defaultdict(list)
+    for repo in all_repositories():
+        for section in repository_sections(repo, all_sections):
+            found[section].append(repo.__name__)
+    return {section: sorted(names) for section, names in found.items()}

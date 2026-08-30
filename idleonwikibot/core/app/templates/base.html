@@ -61,6 +61,30 @@
        see the rule beside `.side-by-side img`. */
     --art-plate: #f4f6f8;
     --art-plate-border: #d7dde3;
+
+    /* The kinds a rule is drawn in. `logic.highlight` decides what a token
+       IS; these decide what that looks like, and only here.
+
+       Eight hues, because the kinds need eight and the eight above hold
+       six that are free of meaning inside a block of code -- `--danger`
+       says "this command destroys something", not "this is a string".
+       Built beside them rather than in a file of their own so one theme
+       switch still moves everything.
+
+       NOTHING DEPENDS ON THE HUE. Every kind is redundant with the text
+       under it: `save.` and `cache.` are spelled out on every read, a
+       string carries its quotes, `then` is the word then. Two kinds are
+       drawn with no hue at all, which is the same point made twice. */
+    --tok-keyword: #a4225f;
+    --tok-invented: #6b3fa0;
+    --tok-save: #1f5fa8;
+    --tok-cache: #1e7a5a;
+    --tok-table: #9a5518;
+    --tok-call: #0f6d78;
+    --tok-string: #726400;
+    --tok-number: #3d4d63;
+    --tok-marker: #b3261e;
+    --tok-quiet: #7c8794;
   }
 
   /* Dark follows the OS. Only the tokens change; nothing below this
@@ -86,6 +110,17 @@
 
       --shadow: 0 1px 2px rgba(1, 4, 9, 0.5);
       --shadow-lift: 0 2px 8px rgba(1, 4, 9, 0.6);
+
+      --tok-keyword: #ff86b0;
+      --tok-invented: #c9a6ff;
+      --tok-save: #6cb6ff;
+      --tok-cache: #4fd6a0;
+      --tok-table: #e8a33d;
+      --tok-call: #5cc9d6;
+      --tok-string: #cbbb55;
+      --tok-number: #b4c2d6;
+      --tok-marker: #ff8a80;
+      --tok-quiet: #6e7681;
     }
   }
 
@@ -165,6 +200,36 @@
     font-size: var(--step--1);
     line-height: 1.5;
   }
+
+  /* --- A rule, drawn in its kinds ------------------------------------- */
+  /* One class per `logic.highlight.Kind`, and no rule below decides what a
+     token is -- if a kind is missing here it renders as ordinary code,
+     which is what an unnamed one is meant to do anyway. */
+  pre.rule { white-space: pre; line-height: 1.6; }
+
+  .tok-keyword    { color: var(--tok-keyword); }
+  .tok-ours       { color: var(--tok-keyword); font-style: italic; }
+  .tok-invented   { color: var(--tok-invented); }
+  .tok-save       { color: var(--tok-save); }
+  .tok-cache      { color: var(--tok-cache); }
+  .tok-table      { color: var(--tok-table); }
+  .tok-call       { color: var(--tok-call); }
+  .tok-string     { color: var(--tok-string); }
+  .tok-number     { color: var(--tok-number); }
+  .tok-span       { color: var(--tok-number); font-weight: 600; }
+  .tok-marker     { color: var(--tok-marker); font-weight: 600; }
+  .tok-comment    { color: var(--tok-quiet); font-style: italic; }
+  .tok-operator, .tok-punctuation { color: var(--tok-quiet); }
+  /* Two kinds drawn with no hue at all. An annotation is a name in prose
+     sitting inside code and reads as itself; weight is enough, and it is
+     the same emphasis a reader with no colour still gets. */
+  .tok-annotation { color: var(--ink); font-weight: 600; }
+
+  /* A table read that has somewhere correct to go. Underlined on hover
+     only: 553 links in a page of code, all underlined, is a page of
+     underlines. */
+  a.tok-link { text-decoration: none; }
+  a.tok-link:hover, a.tok-link:focus-visible { text-decoration: underline; }
 
   /* --- Tables: deliberately dense ------------------------------------ */
   /* The data browser renders up to 500 rows at a time, from repositories

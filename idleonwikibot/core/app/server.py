@@ -140,7 +140,12 @@ class Handler(BaseHTTPRequestHandler):
         elif parts[0] == "rules" and len(parts) == 1:
             self._rules_page(archive, query.get("version"))
         elif parts[0] == "data" and len(parts) == 1:
-            self._data_page(archive, query.get("version"), query.get("repo"))
+            self._data_page(
+                archive,
+                query.get("version"),
+                query.get("repo"),
+                query.get("section"),
+            )
         elif parts[0] == "api" and len(parts) >= 3 and parts[1] == "rules":
             self._api_rules(archive, parts[2])
         elif parts[0] == "api" and len(parts) == 4 and parts[1] == "data" and parts[3] == "links":
@@ -197,9 +202,29 @@ class Handler(BaseHTTPRequestHandler):
         body = _html("rules.html", label=label, versions=archive.entries())
         self._send(HTTPStatus.OK, "text/html; charset=utf-8", body)
 
-    def _data_page(self, archive: Archive, version: str | None, repo: str | None) -> None:
+    def _data_page(
+        self,
+        archive: Archive,
+        version: str | None,
+        repo: str | None,
+        section: str | None = None,
+    ) -> None:
+        """The data browser, optionally opened on one repository or one section.
+
+        ``section`` is where a table read in a rule lands. It names a section
+        rather than a repository because a section is not always one
+        repository -- ``Research`` is built into three -- and the page lists
+        what it found rather than choosing between them.
+        """
         label = views.resolve_label(archive, version, Artefact.DATA)
-        body = _html("data.html", label=label, repo=repo, versions=archive.entries())
+        body = _html(
+            "data.html",
+            label=label,
+            repo=repo,
+            section=section,
+            reading_section=views.repositories_for_section(archive, label, section),
+            versions=archive.entries(),
+        )
         self._send(HTTPStatus.OK, "text/html; charset=utf-8", body)
 
     # ------------------------------------------------------------------

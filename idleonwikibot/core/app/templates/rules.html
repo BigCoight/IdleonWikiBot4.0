@@ -32,6 +32,11 @@ function tag(cls, text) {
   return `<span class="tag ${cls}">${esc(text)}</span>`;
 }
 
+// `formula_html` goes in unescaped, and that is deliberate: it is built by
+// logic.highlight on the server, which escapes every character of the rule
+// itself and adds only spans and links. Classifying here instead would be a
+// second highlighter, and two of those disagree about what a token is without
+// anything failing. `formula` is the fallback for a payload built before this.
 function render(rows) {
   const results = document.getElementById("results");
   document.getElementById("count").textContent = rows.length + " of " + ALL.length + " rules";
@@ -56,7 +61,7 @@ function render(rows) {
     <section id="${esc(r.name)}">
       <h3>${esc(r.name)}${r.residue.length ? " " + r.residue.map(f => tag("residue", f)).join("") : ""}</h3>
       ${r.params.length ? `<p class="dim">inputs: ${r.params.map(esc).join(", ")}</p>` : ""}
-      <pre>${esc(r.formula)}</pre>
+      <pre class="rule">${r.formula_html || esc(r.formula)}</pre>
       ${r.calls.length ? `<p><strong>Uses:</strong> ${r.calls.map(c => tag("", c)).join("")}</p>` : ""}
       ${r.state.length ? `<p><strong>Reads:</strong> ${r.state.map(c => tag("", c)).join("")}</p>` : ""}
       ${r.follows_on_to.length ? `<p><strong>Follows on to:</strong> ${r.follows_on_to.map(n => `<a href="#${esc(n)}">${esc(n)}</a>`).join(", ")}</p>` : ""}
