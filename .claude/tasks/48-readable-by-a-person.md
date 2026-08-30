@@ -1,12 +1,31 @@
 # Task 48 — Readable by a person
 
-**Status: ready.** Independent of 47, which touches `repos/`, `models/` and
-`overrides/`; this touches the machinery under `core/`.
+**Status: ready, and it runs LAST and ALONE.** The maintainer, 2026-08-30:
+*"shouldn't the code cleanup run by itself after everything else, considering it
+is going to clean up everyone's code?"*
+
+**Two reasons, and the second is the one that forces it.**
+
+It cleans up whatever the other tasks wrote, so running it first means passing
+over code that has not been written yet — Tasks 50 and 51 add a store, a review
+view, a classifier and a check, and every one of those is new code this task
+exists to judge.
+
+**And its verification cannot survive company.** The check here is not the suite,
+which moves with the code; it is that **the export comes out byte-identical**
+against a tree kept from before. **Any other task merging mid-flight moves that
+baseline**, and the one guarantee this task rests on stops meaning anything.
+
+So: no worktree, no parallel run. **The shared tree, with nothing else in
+flight**, and `git status --porcelain` and `git branch --list 'task-*'
+--no-merged main` both empty before it starts *and* still empty when it
+verifies.
 
 The maintainer, 2026-08-30: *"I want the code as humanly readable as possible. I
 want complex code split into many sub functions, the works."*
 
-**Worktree: yes** (decision 190). This task writes nothing to `archive/`, so take one and skip the queue. Commit and stop -- you cannot merge from a worktree and must not try.
+**Worktree: no.** Not because it writes to `archive/` -- it does not -- but because
+it must be the only thing in flight. See the status note above.
 
 ---
 

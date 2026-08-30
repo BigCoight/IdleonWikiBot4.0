@@ -115,6 +115,12 @@ BRIEF: .claude/tasks/51-a-rendering-that-is-wrong.md
      general meaning check**; that is the value check, it exists, and it already
      cannot run these rules.
    - **Do not touch the 21 comma-effect conditions.** Separate subject.
+   - **Part D: `new/` collects sections and never prints them**, while sprite
+     sheets -- also empty -- answers in full. **Every group answers, including
+     with "none".** And a **logic function that arrived whole** is not the same
+     statement as rules added to an existing one: `RoyalG` came with 63. **Read
+     that split off the changelog rather than deriving it again** -- `new/` is a
+     view, and its own page says the changelog wins.
    - **Say how many rules `_rules.json` gains or loses.** It is archived and
      `logic-diff` compares it.
    - **Commit as you go**, by part.

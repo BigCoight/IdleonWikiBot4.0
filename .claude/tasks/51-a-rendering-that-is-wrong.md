@@ -144,6 +144,53 @@ scope that reassigns its base, are both decidable on the tree. **Do not attempt 
 general "does the rendering mean the same thing" check** — that is the value
 check, and it already exists and already cannot run these.
 
+---
+
+## Part D — two things `new/` collects and does not say
+
+The maintainer, 2026-08-30: *"does the new part also list the new sections and or
+logic blocks that patch?"* **It collects both and shows neither properly.** Same
+family as the rest of this task: **output that misleads by omission rather than
+by error.**
+
+### Sections are gathered and never printed
+
+`new.json` carries `sections: []`. `index.md` has **no Sections heading at all** —
+while sprite sheets, also empty, is answered in full:
+
+> *"**None.** A sheet is one the image export placed under `Enemies/Sprites/`; any
+> other new `sprite-*` picture is scenery or furniture and is in the table above."*
+
+**One empty group explains itself and the other is silent.** A reader cannot tell
+whether 1.20c added no sections or whether `new/` does not track them — and it
+does. That is decision 41's principle exactly: silence leaves no way to tell a
+finished pass from one the next patch outgrew.
+
+**A new section is the largest thing a patch can bring** — a table the game did
+not ship before, and what `sections-diff` leads with. Print it, and print "none"
+when there is none.
+
+### A new logic function is not a list of new rules
+
+`rules: ['Thingies.Have_ban_i']` is flat, and on this patch that is fine because
+one rule arrived. **On 1.19 → 1.20 it would not have been:** `RoyalG` arrived as
+a whole new function carrying **63 rules**, and a flat list renders that as 63
+bullets with nothing saying they are one arrival.
+
+Decision 146 settled this for the changelog and the reasoning transfers:
+
+> *"A repository or function that arrived or vanished whole gets a page too.
+> **That is a patch's largest single statement and it was its least informative
+> line**."*
+
+So `new/` distinguishes **a function that arrived whole** from **rules added to a
+function that already existed**. The changelog already computes that split;
+**read it rather than deriving it again** — `new/` is a view over the
+comparisons, and its own page says *"if it disagrees with the changelog, the
+changelog is right."*
+
+**Every group in `new/` answers, including with "none".**
+
 ## Do not
 
 - **Do not fix the condition rendering.** The 21 comma-effect conditions are a

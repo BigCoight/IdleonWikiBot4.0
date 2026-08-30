@@ -6,7 +6,15 @@
 | **Brief** | [`.claude/tasks/48-readable-by-a-person.md`](../tasks/48-readable-by-a-person.md) |
 | **Model** | **Opus** |
 | **Effort** | **L** (S under an hour, M a session, L more than one session) |
-| **Status** | **Ready.** Independent of Task 47, which touches `repos/`, `models/` and `overrides/`; this touches the machinery under `core/`.  **Worktree: yes** (decision 190) -- writes nothing to `archive/`.|
+| **Status** | **Ready, and it runs LAST and ALONE.** No worktree, nothing else in flight -- see below. |
+
+**Why it runs last and alone.** It cleans up whatever the other tasks wrote, so
+running it early means passing over code not yet written -- 50 and 51 add a
+store, a review view, a classifier and a check, all of which this task exists to
+judge. **And its verification cannot survive company:** the check is not the
+suite, which moves with the code, but that **the export comes out byte-identical**
+against a tree kept from before. Any other task merging mid-flight moves that
+baseline and the one guarantee this task rests on stops meaning anything.
 
 **Why this model.** Splitting a function is mechanical; **knowing which functions
 should not be split is not.** This project has already refused one split with a
@@ -86,18 +94,14 @@ BRIEF: .claude/tasks/48-readable-by-a-person.md
      the way decision 106 sits on `run_update`.
    - Another worker live? Report decisions, do not number them.
 
-5. TAKE A WORKTREE (decision 190). Your brief allows one, so do not queue.
-         git worktree add -b task-48-<short-slug> ../wt-48 HEAD
-         cd ../wt-48
-   - It checks out its own `archive/`, `exported/latest/`, package and `.claude`
-     in about 11 seconds, so you need nothing from the shared tree.
-   - **Never link anything into or out of it.** A junction out of a worktree,
-     followed by `--force`, is what destroyed the archive once. The tool was
-     never the problem.
-   - **Never remove it, and never use `--force` on one.** You commit and stop;
-     the architect sweeps it.
-   - If the worktree cannot be created, fall back to the shared tree and wait:
+5. WAIT FOR AN EMPTY TREE. **No worktree for this task** -- it must be the only
+   thing in flight, so that the byte-identical export check means something.
+   - Clear only when both print nothing, and **check again before step 7**:
+         git status --porcelain
+         git branch --list 'task-*' --no-merged main
+   - Busy means **queued, not blocked**. Say what you wait for, then re-check:
          while [ -n "$(git status --porcelain)$(git branch --list 'task-*' --no-merged main)" ]; do sleep 60; done
+   - Branch (safe to re-run). Never `git switch main` holding uncommitted work:
          git switch -c task-48-<short-slug> 2>/dev/null || git switch task-48-<short-slug>
 
 6. EXECUTE, to the standards you read in step 1.
@@ -148,12 +152,11 @@ BRIEF: .claude/tasks/48-readable-by-a-person.md
      **`format: false`**, and the byte-identical check proves it.
    - **Never edit `RELEASES.md`.** You declare a level; the architect's
      merge assigns the number.
-   - **You cannot merge from a worktree and must not try.** git refuses --
-     `fatal: 'main' is already checked out` -- because the primary tree holds it.
-     **Commit, write the fragment, report, and stop.** The architect merges with
-     `--no-ff` and runs `release` from `main`. That is decision 95's queue-of-one
-     enforced by git rather than remembered.
-   - **Never push.** The architect pushes. **Never leave a red branch to merge.**
+   - Merge, then release. If `main` moved while you ran, **something else was in
+     flight and your byte-identical check is void** -- say so and re-run it.
+         git switch main && git merge --no-ff task-48-<short-slug>
+         python -m idleonwikibot release
+   - **Never push.** The architect pushes. **Never merge a red branch.**
 
 Report what you left long and why, in the same detail as what you split. A file a
 stranger can read top to bottom is the deliverable, not a smaller number.
