@@ -67,23 +67,71 @@ comparisons could not be made -- see below for what each needs.</p>
 {% elif not context.asset_previews %}
 <p class="dim">Nothing redrawn between these two captures.</p>
 {% else %}
-<p>{{ context.asset_previews|length }} redrawn image(s).</p>
+{% set pictures = context.asset_previews|selectattr("is_image")|list %}
+<p>{{ context.asset_previews|length }} redrawn file(s), of which
+  {{ pictures|length }} {{ "is a picture" if pictures|length == 1 else "are pictures" }}.
+  A file that is not a picture says what changed instead of showing a slot that cannot fill.</p>
 {% for preview in context.asset_previews %}
 <div class="side-by-side">
+  {% if preview.is_image or preview.shows_companion %}
   <figure>
-    {% if preview.old_viewable %}<img src="{{ preview.old_src }}" alt="{{ preview.change.id }} ({{ context.changelog.old.label }})">
-    {% else %}<p class="warn mono">not decodable yet (archived as gzip -- Task 14)</p>{% endif %}
+    {% if preview.old_viewable %}
+    <button type="button" class="zoom" data-src="{{ preview.old_src }}"
+            data-label="{{ preview.change.id }} -- {{ context.changelog.old.label }}">
+      <img src="{{ preview.old_src }}" alt="{{ preview.change.id }} ({{ context.changelog.old.label }})">
+    </button>
+    {% else %}<p class="dim mono">no copy of the older one here</p>{% endif %}
     <figcaption>{{ context.changelog.old.label }}</figcaption>
   </figure>
   <figure>
-    {% if preview.new_viewable %}<img src="{{ preview.new_src }}" alt="{{ preview.change.id }} ({{ context.changelog.new.label }})">
-    {% else %}<p class="warn mono">not decodable yet (archived as gzip -- Task 14)</p>{% endif %}
+    {% if preview.new_viewable %}
+    <button type="button" class="zoom" data-src="{{ preview.new_src }}"
+            data-label="{{ preview.change.id }} -- {{ context.changelog.new.label }}">
+      <img src="{{ preview.new_src }}" alt="{{ preview.change.id }} ({{ context.changelog.new.label }})">
+    </button>
+    {% else %}<p class="dim mono">no copy of the newer one here</p>{% endif %}
     <figcaption>{{ context.changelog.new.label }}</figcaption>
   </figure>
+  {% endif %}
   <figure>
     <p class="mono">{{ preview.change.describe() }}</p>
+    {% if not preview.is_image %}<p class="tag">{{ preview.kind }}</p>{% endif %}
+    {% if preview.note %}<p class="{{ 'warn' if preview.is_image else 'dim' }}">{{ preview.note }}</p>{% endif %}
+    {% if preview.report %}<p><a href="{{ preview.report[1] }}">{{ preview.report[0] }}</a></p>{% endif %}
   </figure>
 </div>
 {% endfor %}
+
+<dialog id="zoom">
+  <form method="dialog"><button type="submit" autofocus>Close</button></form>
+  <img id="zoom-img" alt="">
+  <p class="mono dim" id="zoom-label"></p>
+</dialog>
+<script>
+// The side-by-side is small by design -- the art is often a few dozen pixels --
+// so either half opens large. `<dialog>` is the browser's own: it traps focus,
+// closes on Escape and needs nothing loaded.
+const zoom = document.getElementById("zoom");
+for (const button of document.querySelectorAll("button.zoom")) {
+  button.addEventListener("click", () => {
+    document.getElementById("zoom-img").src = button.dataset.src;
+    document.getElementById("zoom-img").alt = button.dataset.label;
+    document.getElementById("zoom-label").textContent = button.dataset.label;
+    zoom.showModal();
+  });
+}
+// Clicking the backdrop is the dialog element itself; anything inside it is a
+// child, so this closes on the backdrop and not on the picture.
+zoom.addEventListener("click", (event) => {
+  if (event.target === zoom) zoom.close();
+});
+// Escape as well as the browser's own. A modal dialog closes on Escape by
+// itself, but that is the user agent acting rather than the page, so nothing
+// driving the page can see it happen -- and a close nobody can test is one
+// nobody can keep working.
+zoom.addEventListener("keydown", (event) => {
+  if (event.key === "Escape") zoom.close();
+});
+</script>
 {% endif %}
 {% endblock %}

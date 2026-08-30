@@ -311,3 +311,90 @@ class TestTheBrowsersDefaultToTheNewestBuild:
         found = views.releases(self._archive(tmp_path))
         assert [(r.base, r.count) for r in found] == [("1.20", 2), ("1.19", 1)]
         assert found[0].newest.label == "1.20b"
+
+
+def _asset(path: str, kind: str, digest: str, size: int = 100) -> dict[str, Any]:
+    return {"id": path, "kind": kind, "bytes": size, "hash": digest}
+
+
+def test_a_font_is_previewed_as_the_glyphs_its_metrics_measure(tmp_path: Path) -> None:
+    # A `.fnt` has no picture in it. An `<img>` for one renders as a broken
+    # slot, and the news -- whether the letters moved or only the spacing --
+    # is lost with it.
+    old = [
+        _asset("assets/graphics/1x/font-1.fnt", "TEXT", "m1"),
+        _asset("assets/graphics/1x/font-1.png", "IMAGE", "g1"),
+    ]
+    new = [
+        _asset("assets/graphics/1x/font-1.fnt", "TEXT", "m2"),
+        _asset("assets/graphics/1x/font-1.png", "IMAGE", "g1"),
+    ]
+    seed(tmp_path, "1.18", manifest=MANIFEST, assets=old)
+    archive = seed(tmp_path, "1.19", manifest=MANIFEST, assets=new)
+    context = views.changelog_context(archive, "1.18", "1.19")
+
+    preview = next(one for one in context.asset_previews if one.change.id.endswith(".fnt"))
+    assert preview.kind == "TEXT"
+    assert not preview.is_image
+    assert preview.old_src == "/blob/g1.png"
+    assert "respaced" in preview.note
+
+
+def test_a_redrawn_font_says_its_glyphs_moved_too(tmp_path: Path) -> None:
+    old = [
+        _asset("assets/graphics/1x/font-1.fnt", "TEXT", "m1"),
+        _asset("assets/graphics/1x/font-1.png", "IMAGE", "g1"),
+    ]
+    new = [
+        _asset("assets/graphics/1x/font-1.fnt", "TEXT", "m2"),
+        _asset("assets/graphics/1x/font-1.png", "IMAGE", "g2"),
+    ]
+    seed(tmp_path, "1.18", manifest=MANIFEST, assets=old)
+    archive = seed(tmp_path, "1.19", manifest=MANIFEST, assets=new)
+    context = views.changelog_context(archive, "1.18", "1.19")
+
+    preview = next(one for one in context.asset_previews if one.change.id.endswith(".fnt"))
+    assert "redrawn" in preview.note
+
+
+def test_a_scene_is_named_rather_than_shown(tmp_path: Path) -> None:
+    # `_scenes.json` knows what map a scene is, and the changelog was printing
+    # the raw filename over a broken image slot while the project held the name.
+    old = [_asset("assets/data/scene-78.mbs", "BINARY", "s1", size=1253)]
+    new = [_asset("assets/data/scene-78.mbs", "BINARY", "s2", size=1271)]
+    data = {"Misc/AssetRepo": {"assets/data/scene-78.mbs": {"displayName": "xSpaceaaTown"}}}
+    seed(tmp_path, "1.18", manifest=MANIFEST, assets=old, data=data)
+    archive = seed(tmp_path, "1.19", manifest=MANIFEST, assets=new, data=data)
+    context = views.changelog_context(archive, "1.18", "1.19")
+
+    preview = context.asset_previews[0]
+    assert preview.kind == "BINARY"
+    assert not preview.is_image
+    assert not preview.shows_companion
+    assert preview.note.startswith("xSpaceaaTown changed")
+    assert "1,253 bytes before and 1,271 after" in preview.note
+
+
+def test_a_table_points_at_the_report_that_would_show_what_moved(tmp_path: Path) -> None:
+    # A change in `resources.mbs` is how a monster's sheet mapping moves.
+    old = [_asset("assets/data/resources.mbs", "BINARY", "r1")]
+    new = [_asset("assets/data/resources.mbs", "BINARY", "r2")]
+    seed(tmp_path, "1.18", manifest=MANIFEST, assets=old)
+    archive = seed(tmp_path, "1.19", manifest=MANIFEST, assets=new)
+    context = views.changelog_context(archive, "1.18", "1.19")
+
+    assert context.asset_previews[0].report == ("the sprite report", "/sprites")
+
+
+def test_a_picture_that_cannot_be_unpacked_names_the_remedy(tmp_path: Path) -> None:
+    # The true reason and the command that fixes it. Never a task number: a
+    # reader cannot act on one, and the one this used to name never existed.
+    old = [_asset("assets/data/Thing.png", "IMAGE", "p1")]
+    new = [_asset("assets/data/Thing.png", "IMAGE", "p2")]
+    seed(tmp_path, "1.18", manifest=MANIFEST, assets=old)
+    archive = seed(tmp_path, "1.19", manifest=MANIFEST, assets=new)
+    context = views.changelog_context(archive, "1.18", "1.19")
+
+    note = context.asset_previews[0].note
+    assert "images --version 1.19" in note
+    assert "Task" not in note

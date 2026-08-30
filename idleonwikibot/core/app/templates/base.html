@@ -519,6 +519,45 @@
   }
   .side-by-side figcaption { font-size: var(--step--1); color: var(--dim); }
 
+  /* The picture is the button. Nothing is drawn around it, so the plate and
+     the border below are still the whole of what a reader sees -- but it is a
+     real `button`, so it is in the tab order and takes the focus ring every
+     other control here takes. */
+  button.zoom {
+    padding: 0;
+    border: 0;
+    background: none;
+    width: auto;
+    max-width: none;
+    cursor: zoom-in;
+    line-height: 0;
+  }
+  /* The browser's own dialog: focus is trapped and Escape closes it without a
+     line of script. The art is often a few dozen pixels, so it is scaled up
+     with whole pixels rather than smoothed into a blur. */
+  dialog#zoom {
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    background: var(--panel);
+    color: var(--ink);
+    max-width: 90vw;
+    max-height: 90vh;
+    padding: var(--s-4);
+  }
+  dialog#zoom::backdrop { background: rgb(0 0 0 / 0.6); }
+  dialog#zoom img {
+    display: block;
+    margin: var(--s-3) auto 0;
+    max-width: 80vw;
+    max-height: 70vh;
+    image-rendering: pixelated;
+    background: var(--art-plate);
+    border: 1px solid var(--art-plate-border);
+    border-radius: var(--radius-sm);
+  }
+  dialog#zoom form { margin: 0; text-align: right; }
+  dialog#zoom button { width: auto; }
+
   /* A rule with its changed parts marked in place. The three states carry
      themselves on the emphasis alone -- the written page has to survive
      GitHub stripping `style` -- so the colour here is the same extra it is

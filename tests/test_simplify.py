@@ -9,7 +9,11 @@ from __future__ import annotations
 
 from idleonwikibot.core.logic.blocks import _parse, _render, negated
 from idleonwikibot.core.logic.guards import property_guards
-from idleonwikibot.core.logic.simplify import rename_hoists, simplify
+from idleonwikibot.core.logic.simplify import (
+    _overwritten_path,
+    rename_hoists,
+    simplify,
+)
 
 
 class TestContainerAlias:
@@ -27,8 +31,11 @@ class TestContainerAlias:
         text = "e = save.DNSM\ne = Talent(3) + 1\nsave.Y = e + e"
         assert simplify(text) == "e = Talent(3) + 1\nsave.Y = e + e"
 
-    def test_an_alias_does_not_leak_out_of_its_block(self) -> None:
-        # Set inside the `if`, `e` must not be substituted after it.
+    def test_an_alias_reassigned_after_its_block_ends_there(self) -> None:
+        # Set inside the `if`, `e` is still the cache after it -- `var` is
+        # function-scoped. What stops the substitution below is the `e = 5`:
+        # the name has been given a value that is not a container, so the alias
+        # ends there and the line stays.
         text = "if save.X > 0:\n    e = save.DNSM\n    e.A = 1\ne = 5"
         assert simplify(text) == "if save.X > 0:\n    save.DNSM.A = 1\ne = 5"
 
@@ -114,9 +121,11 @@ class TestACounterIsNamed:
     Everywhere else, inventing a name would be claiming to know what a value
     means. Here the meaning is exhaustive and comes from the `for` itself: a
     counter over `range(N)` is an index into whatever the body subscripts, and
-    `index` says so. 129 rules read better for it; the letters `s`, `r`, `i`
-    and `t` carried no information at all. The other 34 keep their letter,
-    because something after the loop still reads it.
+    `index` says so. 182 of the corpus's 227 range loops read better for it;
+    the letters `s`, `r`, `i` and `t` carried no information at all. The other
+    45 keep their letter, because something after the loop still reads it or
+    the body writes it -- and where the body writes it, `index` would be a
+    promise about what the name holds that the rule itself breaks.
     """
 
     def test_a_counter_reads_as_an_index(self) -> None:
@@ -182,6 +191,27 @@ class TestSelfAssignment:
     def test_a_self_assignment_is_dropped(self) -> None:
         text = "save.DNSM = save.DNSM\nsave.DNSM.Field = 5"
         assert simplify(text) == "save.DNSM.Field = 5"
+
+    def test_an_alias_in_a_condition_keeps_its_own_name_on_the_left(self) -> None:
+        # `ArbitraryCode.CardChanceDaily`. A comma sequence inside a block
+        # header carries an assignment along with the reads, and the header is
+        # de-aliased whole -- so the alias went into its own target and the page
+        # said `save.AFKtarget = save.AFKtarget`. A target is a place; the reads
+        # around it still resolve.
+        text = (
+            "if _ = save.AFKtarget, _ in save.Map:\n"
+            "    _ = save.AFKtarget\n"
+            "    return save.Map[_]"
+        )
+        assert simplify(text) == (
+            "if temp = save.AFKtarget, temp in save.Map:\n"
+            "    return save.Map[save.AFKtarget]"
+        )
+
+    def test_a_path_target_is_still_de_aliased(self) -> None:
+        # Only a *bare* name being written is protected. `e.Field = 5` is the
+        # case the whole pass exists for, and guarding it too would undo it.
+        assert simplify("e = save.DNSM\ne.Field = 5") == "save.DNSM.Field = 5"
 
 
 class TestPassThrough:
@@ -825,3 +855,115 @@ class TestTheScratchRegisterIsNamed:
         ) == _lines(
             "temp = str(save.X[1])", "return save.A[temp] + save.B[temp]"
         )
+
+
+class TestAnAliasThatIsAlsoACounter:
+    def test_a_chained_initialiser_stops_a_name_being_an_alias(self) -> None:
+        # `Labb.Dist`. `s = cache.DNSM.D = 0` is the counter's initialiser and a
+        # cache write in one line, and a walk that reads only simple assignments
+        # never sees the `0` -- so `s` looked settled to the one container path
+        # it is also given, and the alias went into the counter. The page said
+        # `while save.PlayerDATABASE < 7` and `e = save.PlayerDATABASE++`.
+        text = (
+            "s = save.PlayerDATABASE\n"
+            "save.Q = s[t].Lv0[0]\n"
+            "s = cache.DNSM.D = 0\n"
+            "for (s < 7):\n"
+            "    e = s++"
+        )
+        assert "save.PlayerDATABASE++" not in simplify(text)
+        assert "while save.PlayerDATABASE" not in simplify(text)
+
+    def test_a_counter_the_body_writes_keeps_its_letter(self) -> None:
+        # `index` is a promise about what the name holds. The compiler reuses a
+        # letter inside one loop -- the counter, then the cache four lines on --
+        # and renaming there produces `index = cache.DNSM`, which reads as a
+        # defect because it says one name means two things under a name that
+        # says it means one.
+        text = (
+            "for s in range(4):\n"
+            "    save.X[s] = 1\n"
+            "    s = save.Y[0] + 1\n"
+            "    save.Z = s + s"
+        )
+        assert "index" not in simplify(text)
+
+    def test_a_counter_the_body_leaves_alone_is_still_named(self) -> None:
+        text = "for s in range(4):\n    save.X[s] = 1"
+        assert "for index in range(4):" in simplify(text)
+
+
+class TestANestedLoopOverTheSameLetter:
+    def test_the_inner_loop_gets_its_own_name(self) -> None:
+        # The compiler reuses one letter for both loops of a nested pair.
+        # Renaming straight through made the inner header read `for index`
+        # inside a loop already called `index` -- two counters under one name --
+        # and the inner then looked as though it had been named already, so
+        # nothing renamed it and the collision stood.
+        text = (
+            "for s in range(4):\n"
+            "    save.A[s] = 1\n"
+            "    for s in range(3):\n"
+            "        save.B[s] = 2"
+        )
+        rendered = simplify(text)
+        assert "for index in range(4):" in rendered
+        assert "for index2 in range(3):" in rendered
+
+
+class TestAnAliasReachesOnlyWhatComesAfterIt:
+    def test_a_use_above_the_assignment_keeps_its_name(self) -> None:
+        # `Divinity.Bonus_Minor` read `if cache.DNSM == -1` where the game
+        # tests its own input: the compiler reuses `t` as scratch further down,
+        # and seeding the map with every name the rule ever aliases put the
+        # path at every use, including the ones above the assignment.
+        text = "if t == -1:\n    return 0\nt = cache.DNSM\nt.Field = 1"
+        assert simplify(text) == "if t == -1:\n    return 0\ncache.DNSM.Field = 1"
+
+    def test_an_alias_set_inside_a_block_still_reaches_after_it(self) -> None:
+        # `var` is function-scoped. `e = save.DNSM` set inside an `if` is still
+        # the cache below it, and a map copied per block would leave `e` bare
+        # there -- four rules read worse for it.
+        text = "if save.X > 0:\n    e = save.DNSM\n    e.A = 1\ne.B = 2"
+        assert simplify(text) == "if save.X > 0:\n    save.DNSM.A = 1\nsave.DNSM.B = 2"
+
+    def test_an_alias_set_in_a_block_that_returns_stops_there(self) -> None:
+        # `Divinity.Bonus_Minor` puts `t = cache.DNSM` inside an `if` that ends
+        # in a `return`, so the lines below it run only when that branch did
+        # not -- and `t` there is still the rule's own input. Six rules read a
+        # whole container compared to a number for this.
+        text = (
+            "if save.X == -1:\n"
+            "    t = cache.DNSM\n"
+            "    t.A = 1\n"
+            "    return 0\n"
+            "return save.Divinity[floor(t + 12)]"
+        )
+        assert simplify(text).endswith("return save.Divinity[floor(t + 12)]")
+
+
+class TestWhatAReadIsMadeOf:
+    def test_a_read_whose_subscript_the_rule_writes_is_not_named(self) -> None:
+        # `save.DungUpg[0][floor(cache.DNSM.RNGdropIDdn2)]` is a different slot
+        # every time the rule writes `RNGdropIDdn2`, and `DungeonCalc.RNGdropID`
+        # writes it eleven times. Named and lifted to the top, the page said
+        # `while DungUpg_entry == -1` -- a loop whose test can never change,
+        # where the game re-reads a fresh slot on every pass.
+        text = (
+            "cache.DNSM.N = 1\n"
+            "save.A = save.DungUpg[0][floor(cache.DNSM.N)]\n"
+            "save.B = save.DungUpg[0][floor(cache.DNSM.N)]\n"
+            "cache.DNSM.N = 2\n"
+            "return save.DungUpg[0][floor(cache.DNSM.N)]"
+        )
+        assert "_entry" not in simplify(text)
+
+    def test_two_containers_sharing_a_prefix_are_two_containers(self) -> None:
+        # `save.AnvilPA` and `save.AnvilPAselect` are different things, and one
+        # is not inside the other -- but the first is a prefix of the second as
+        # a string. `AFKcode.AnvilPA` writes one and reads the other, so a text
+        # comparison refused a name it should have taken.
+        assert not _overwritten_path(
+            "floor(save.AnvilPAselect[3])", {"save.AnvilPA"}
+        )
+        assert _overwritten_path("save.AnvilPA[0][1]", {"save.AnvilPA"})

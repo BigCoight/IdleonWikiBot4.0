@@ -86,3 +86,62 @@ class TestACounterIsEvaluatedOnce:
 
     def test_an_ordinary_value_is_still_inlined(self) -> None:
         assert rewrite("h = t.getX(); return h;") == "return t.getX()"
+
+
+class TestAValueIsRefusedWhereItWouldStopBeingTrue:
+    def test_a_bound_read_before_the_loop_is_not_inlined_into_it(self) -> None:
+        # `ArbitraryCode.CardChanceDaily`. The game binds the array once, in the
+        # loop's initialiser, and the body's first act rebinds `s`. Substituting
+        # the bound makes the page index an item where the game indexes the map
+        # from the second iteration on -- every token kept and the loop changed,
+        # which is why no drop check can see it.
+        rendered = rewrite("for (e = 0, s = t.h, u = s[i]; e < u.length;) { s = u[e]; ++e; }")
+        assert "u = s[i]" in rendered
+        assert "len(u)" in rendered
+        assert "len(s[i])" not in rendered
+
+    def test_a_value_used_in_the_same_pass_is_still_inlined(self) -> None:
+        # The tempting wider rule -- refuse whenever the loop writes a base --
+        # costs four rules a temporary that buys nothing, because the definition
+        # and the use are one after the other and nothing between them touches
+        # `s`. `o = o[str(...)] + 1` followed by `s[r] = o` is what that reads
+        # like.
+        rendered = rewrite("for (e = 0; e < 9; ++e) { s = t.h; u = s.y; q.z = u; }")
+        assert "q.z = s.y" in rendered
+
+    def test_a_value_read_before_its_assignment_is_not_inlined(self) -> None:
+        # `createPolygon.MbsWireframe` walks `t` in one loop and sets
+        # `t = getWidth(s)` in the initialiser of the next. Substituting put
+        # the second loop's value into the first loop's bound -- a value
+        # carried backwards in time, and every token still there.
+        rendered = rewrite("for (e = 0; e < r;) { q.z = t[e]; ++e; } t = s.getX(); u = t;")
+        assert "q.z = t[e]" in rendered
+        assert "t = s.getX()" in rendered
+
+    def test_a_use_above_the_assignment_inside_one_loop_is_still_inlined(self) -> None:
+        # Inside a loop the order on the page is not the order in time: every
+        # pass but the first reads what the pass before wrote.
+        rendered = rewrite("for (e = 0; e < 9; ++e) { q.z = u; u = s.getX(); }")
+        assert "q.z = s.getX()" in rendered
+
+    def test_a_value_read_after_its_base_moves_is_not_inlined(self) -> None:
+        # Definition and use are both in the body, but the body rebinds the base
+        # between them, so the substitution is false by the time it is read.
+        rendered = rewrite(
+            "s = i.h; for (e = 0; e < 9; ++e) { u = s.y; s = t.h; q.z = u; }"
+        )
+        assert "u = s.y" in rendered
+        assert "q.z = u" in rendered
+
+
+class TestAnInlinedValueKeepsItsArithmetic:
+    def test_a_value_with_a_top_level_operator_is_bracketed(self) -> None:
+        # `Ninja.door`. `o = 1 + Ninja(…) / 100` dropped into `i * o * (…)`
+        # read `i * 1 + Ninja(…) / 100 * (…)` -- every token kept and a
+        # different sum. The value check could not run this rule at all until
+        # Task 51, and found it the moment it could.
+        rendered = rewrite("o = 1 + t.getX() / 100; return i * o * 2;")
+        assert rendered == "return i * (1 + t.getX() / 100) * 2"
+
+    def test_a_value_that_cannot_rebind_is_not_bracketed(self) -> None:
+        assert rewrite("h = t.getX(); return h * 2;") == "return t.getX() * 2"

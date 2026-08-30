@@ -62,23 +62,26 @@ from idleonwikibot.core.logic.blocks import (
 from idleonwikibot.core.logic.guards import property_guards
 from idleonwikibot.core.logic.shorthand import shorten
 from idleonwikibot.core.logic.spans import Spans, resolve_spans
+from idleonwikibot.core.logic.values import name_repeated_values
 
 # -- pass 1: de-alias --------------------------------------------------------
 
 
-def _dealias(
-    statements: list[Statement],
-    inherited: dict[str, str],
-    unreachable: dict[str, str] | None = None,
-) -> list[Statement]:
-    """Substitute container aliases away, block by block.
+def _dealias(statements: list[Statement]) -> list[Statement]:
+    """Substitute container aliases away, in the order the rule runs.
 
-    ``aliases`` is copied per block so an alias set inside a loop does not leak
-    out of it, while an alias set outside is still visible within -- which is how
-    the compiler's own scoping works.
+    **An alias reaches a use only once it has been assigned.** The map starts
+    empty and fills as the walk goes, and it is threaded through a block rather
+    than copied into one: `var` is function-scoped, so `e = save.DNSM` set
+    inside an `if` is still the cache after it, and an alias set inside a loop
+    holds the same path on the pass after. Seeding it with every name the rule
+    ever aliases instead put the path at uses *above* the assignment, where the
+    name still held whatever it held before -- `Divinity.Bonus_Minor` read
+    `if cache.DNSM == -1` where the game tests its own input, and
+    `Labb.ChipRepoCHIP` read `"QTYowned" == CustomLists.ChipDesc[floor(i)]`.
 
     **A name whose value is read where the substitution cannot reach is left
-    alone** (:func:`_out_of_reach`). Dropping such a line loses game logic
+    alone** (:func:`_settled`). Dropping such a line loses game logic
     rather than tidying it: `Ninja.ActionREQ` sets `r` in both arms of a
     ternary, and `save.Ninja[floor(t)][0]` is a bare container path, so the
     `else` arm's assignment was recorded as an alias and dropped -- while the
@@ -86,18 +89,29 @@ def _dealias(
     with nothing under it. **12 rules on 1.20b**, and the only defect found all
     session where the page silently omits what the game does.
     """
-    settled = _settled(statements) if unreachable is None else unreachable
+    return _dealiased(statements, {}, _settled(statements))
 
-    aliases = dict(inherited) if inherited else dict(settled)
+
+def _dealiased(
+    statements: list[Statement],
+    aliases: dict[str, str],
+    settled: dict[str, str],
+) -> list[Statement]:
+    """One block's statements, with ``aliases`` carried through and updated."""
     out: list[Statement] = []
     for statement in statements:
         if isinstance(statement, Block):
-            out.append(
-                Block(
-                    _apply_aliases(statement.header, aliases),
-                    _dealias(statement.body, aliases, settled),
-                )
-            )
+            header = _apply_aliases(statement.header, aliases)
+            # An alias set inside a block is still set after it -- `var` is
+            # function-scoped -- **unless the block leaves the rule.**
+            # `Divinity.Bonus_Minor` puts `t = DNSM` inside an `if` that ends
+            # in a `return`, so the lines below it run only when that branch
+            # did not, and `t` there is still the rule's own input.
+            inner = dict(aliases)
+            out.append(Block(header, _dealiased(statement.body, inner, settled)))
+            if not _returns(statement.body):
+                aliases.clear()
+                aliases.update(inner)
             continue
         assignment = _assignment(statement.text)
         if assignment is not None and _is_temp(assignment[0]):
@@ -142,14 +156,53 @@ def _settled(statements: list[Statement]) -> dict[str, str]:
 
 
 def _assignments(statements: list[Statement]) -> Iterator[tuple[str, str]]:
-    """Every assignment in a rule, blocks included, as target and value."""
+    """Every assignment in a rule, blocks, headers and chains included.
+
+    **A chain writes every name in it, and a header assigns.**
+    `s = cache.DNSM.LabzzDist2 = 0` is the counter's initialiser and a cache
+    write in one line, and `for (s = 0; 7 > s;)` puts the same thing in a place
+    a walk over statement bodies never reaches. Either way a name whose only
+    *seen* assignment is a container path looks settled when it is really the
+    loop's counter, and the alias goes into the counter: `Labb.Dist` read
+    `while save.PlayerDATABASE < 7` and `e = save.PlayerDATABASE++`.
+    """
     for statement in statements:
         if isinstance(statement, Block):
+            yield from _clause_assignments(statement.header.rstrip(":"))
             yield from _assignments(statement.body)
             continue
-        found = _assignment(statement.text)
-        if found is not None:
-            yield found
+        yield from _chained(statement.text)
+
+
+def _returns(statements: list[Statement]) -> bool:
+    """Whether anything in this block can leave the rule."""
+    for one in statements:
+        if isinstance(one, Block):
+            if _returns(one.body):
+                return True
+            continue
+        if one.text.strip().startswith("return"):
+            return True
+    return False
+
+
+def _clause_assignments(header: str) -> Iterator[tuple[str, str]]:
+    """Every assignment carried in a block header, one comma clause at a time."""
+    text = header.strip()
+    for keyword in ("for (", "while ", "elif ", "if ", "for "):
+        text = text.removeprefix(keyword)
+    for clause in _split_top(text, ", "):
+        yield from _chained(clause.strip())
+
+
+def _chained(text: str) -> Iterator[tuple[str, str]]:
+    """``a = b = c`` as a write to ``a`` and a write to ``b``, both of ``c``."""
+    parts = [one.strip() for one in _split_top(text, " = ")]
+    if len(parts) < 2:
+        return
+    value = parts[-1]
+    for target in parts[:-1]:
+        yield target, value
 
 
 def _drop_dead_stores(statements: list[Statement]) -> list[Statement]:
@@ -239,12 +292,18 @@ def _named_counters(statements: list[Statement], taken: set[str] | None = None) 
 
     `for _ in range(5)` then reads `_` inside the body, and `_` means "I am not
     used" to everyone who has ever written Python -- while `for s` and `for r`
-    say nothing at all. **129 rules on 1.20b** are renamed.
+    say nothing at all. **182 of the corpus's 227 range loops** are renamed.
 
     Renamed only where the name is not used outside the loop, because that is
     the extent of what this can rewrite: the body is the block, and a counter
     read after the loop would be left pointing at a name that no longer exists.
     34 rules keep a letter for that reason.
+
+    **And only where the body does not write it.** The compiler reuses a letter
+    within one loop -- `Labb.Dist` takes the counter into `e` and then puts the
+    cache in `e` four lines later -- and `index` is a promise about what the
+    name holds that the second line breaks. The letter stays there, which says
+    the true thing: one name, two uses, exactly as the game wrote it.
     """
     taken = set() if taken is None else taken
     out: list[Statement] = []
@@ -254,7 +313,11 @@ def _named_counters(statements: list[Statement], taken: set[str] | None = None) 
             continue
         counter = _range_counter(statement.header)
         rest = statements[:position] + statements[position + 1 :]
-        if counter is None or _mentions(rest, counter):
+        if (
+            counter is None
+            or _mentions(rest, counter)
+            or _written_in(statement.body, counter)
+        ):
             out.append(Block(statement.header, _named_counters(statement.body, taken)))
             continue
         fresh = _fresh_counter(taken)
@@ -273,6 +336,13 @@ def _named_counters(statements: list[Statement], taken: set[str] | None = None) 
     return out
 
 
+def _written_in(statements: list[Statement], name: str) -> bool:
+    """Whether these statements assign to this bare name."""
+    return any(
+        target == name for target, _value in _assignments(statements)
+    )
+
+
 def _fresh_counter(taken: set[str]) -> str:
     name = COUNTER
     suffix = 2
@@ -288,12 +358,25 @@ def _range_counter(header: str) -> str | None:
 
 
 def _renamed(statements: list[Statement], old: str, new: str) -> list[Statement]:
-    return [
-        Block(_rename(one.header, old, new), _renamed(one.body, old, new))
-        if isinstance(one, Block)
-        else Leaf(_rename(one.text, old, new))
-        for one in statements
-    ]
+    """Rename one counter through a body, stopping where the name is redeclared.
+
+    **A nested loop over the same letter is a different variable.** The
+    compiler reuses one letter for both loops of a nested pair, and renaming
+    straight through made the inner header read `for index in range(3)` inside
+    a loop already called `index` -- two counters, one name. Worse, the inner
+    then looked as though it had been named already, so nothing renamed it and
+    the collision stood: `PostOfficeINFO.SpecificBonus` had it.
+    """
+    out: list[Statement] = []
+    for one in statements:
+        if isinstance(one, Block):
+            if _range_counter(one.header) == old:
+                out.append(one)
+                continue
+            out.append(Block(_rename(one.header, old, new), _renamed(one.body, old, new)))
+            continue
+        out.append(Leaf(_rename(one.text, old, new)))
+    return out
 
 
 def _rename(text: str, old: str, new: str) -> str:
@@ -975,11 +1058,44 @@ def _overwritten_path(path: str, written: set[str]) -> bool:
     and `save.Thing[0].x` both make the read before the write and the read
     after it two different values.
     """
-    container = _prefix(path)
     return any(
-        container.startswith(target) or target.startswith(container)
+        _same_branch(container, target)
+        for container in _containers(path)
         for target in written
     )
+
+
+def _same_branch(read: str, target: str) -> bool:
+    """Whether writing ``target`` changes what ``read`` reads.
+
+    **Compared segment by segment, never as raw text.** `save.AnvilPA` and
+    `save.AnvilPAselect` are two containers and one is not inside the other,
+    but the first is a prefix of the second as a string -- and `AFKcode.AnvilPA`
+    writes one and reads the other, so a text comparison refused a name it
+    should have taken.
+    """
+    here, there = read.split("."), target.split(".")
+    shorter = min(len(here), len(there))
+    return here[:shorter] == there[:shorter]
+
+
+#: Every path into one of the game's four containers, wherever it sits in a
+#: read -- the head of it and everything its subscripts consult on the way.
+_CONTAINERS = re.compile(
+    r"(?<![\w.])(?:save|cache|CustomLists|CustomMaps)(?:\.\w+)+"
+)
+
+
+def _containers(path: str) -> list[str]:
+    """Every container this read consults, subscripts included.
+
+    **A read is not only its head.** `save.DungUpg[0][floor(cache.DNSM.RNGdropIDdn2)]`
+    is a different slot every time the rule writes `RNGdropIDdn2`, and
+    `DungeonCalc.RNGdropID` writes it eleven times -- so a name for it, lifted
+    to the top, gave the page `while DungUpg_entry == -1`, a loop whose test
+    can never change where the game's re-reads a fresh slot each pass.
+    """
+    return [_prefix(path), *_CONTAINERS.findall(path)]
 
 
 def _varies(path: str, statements: list[Statement]) -> bool:
@@ -1259,7 +1375,7 @@ def simplify_counted(text: str) -> tuple[str, Spans]:
     lines = text.split("\n")
     statements, _ = _parse(lines, 0, 0)
     statements = _drop_dead_stores(statements)
-    statements = _dealias(statements, {})
+    statements = _dealias(statements)
     statements = property_guards(statements)
     # Again, because the guard pass resolves a temporary into the container
     # it holds and the binding above it is then read by nothing. The first
@@ -1282,6 +1398,10 @@ def simplify_counted(text: str) -> tuple[str, Spans]:
     # After the counters, so a hoisted read cannot be given a name the
     # counter pass is about to hand to a loop.
     statements = _name_repeats(statements)
+    # After the reads, because naming a read shortens the value a repeated
+    # computation is spelled in, and two passes competing for the same text
+    # would each take half of it.
+    statements = name_repeated_values(statements)
     # After the collapse, because that is what puts the loop's real bound into
     # the `range(...)` header -- before it the bound is often still a temporary,
     # and `range(o)` says nothing a reader can use.

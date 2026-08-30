@@ -51,6 +51,7 @@ from __future__ import annotations
 import re
 from collections.abc import Iterator
 
+from idleonwikibot.core.logic.spans import COMMENT
 from idleonwikibot.core.logic.tokens import balanced
 
 #: The operators a product is broken at. Only the multiplicative ones: a sum
@@ -186,12 +187,17 @@ def _without_note(line: str) -> tuple[str, str]:
     """A line and its span note, kept apart so the note is never broken.
 
     A span note is written after a loop header -- ``# walks
-    save.ChestOrder[9..17]``. Wrap it like anything else and a reader gets ``# walks save.ChestOrder[0..floor(``
-    with ``- 1]`` on the line below -- a comment cut in half, which is worse than
-    a long one. ``#`` occurs nowhere in the 1,070 rendered rules, so finding one
-    is unambiguous.
+    save.ChestOrder[9..17]``. Wrap it like anything else and a reader gets
+    ``# walks save.ChestOrder[0..floor(`` with ``- 1]`` on the line below -- a
+    comment cut in half, which is worse than a long one. ``#`` occurs nowhere
+    in the corpus's rendered rules, so finding one is unambiguous.
+
+    **The separator is :data:`logic.spans.COMMENT` and never a copy of it.**
+    Spelled out here as two spaces where the span pass writes one, this found
+    nothing at all and five span notes wrapped -- the defect the docstring
+    above describes, in the code that describes it.
     """
-    at = line.find("  # ")
+    at = line.find(COMMENT)
     return (line[:at], line[at:]) if at >= 0 else (line, "")
 
 

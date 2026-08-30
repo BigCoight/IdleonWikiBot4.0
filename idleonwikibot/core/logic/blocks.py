@@ -189,11 +189,38 @@ def _is_container_path(text: str) -> bool:
     return bool(_CONTAINER.match(text)) and not _has_top_operator(text)
 
 
+#: A bare name being written: the name, then a spaced ``=`` that is not part of
+#: ``==``, ``>=`` or the rest. A *path* target -- ``e.Field``, ``s[r]`` -- does
+#: not match, because the name there is followed by ``.`` or ``[``, and that
+#: kind of target is exactly what de-aliasing exists to rewrite.
+_WRITTEN = " = "
+
+
 def _apply_aliases(text: str, aliases: dict[str, str]) -> str:
-    """Substitute every recorded alias into one line of text."""
+    """Substitute every recorded alias into one line of text.
+
+    **A value goes where a value is wanted, and never into an assignment's
+    target.** A target is a place, and substituting there produces
+    ``save.AFKtarget = save.AFKtarget``, which is not something the game ever
+    meant.
+
+    In statement position this cannot arise: an aliased name's own line is
+    dropped rather than rewritten. It arises in *expression* position, where a
+    comma sequence inside a condition carries an assignment along with the
+    reads -- ``if ... and (s = Map, _ = AFKtarget, _ in s)`` -- and the header
+    is rewritten whole. Only a **bare** name being written is protected;
+    ``e.Field = x`` still becomes ``save.DNSM.Field = x``, which is the whole
+    point of the pass.
+    """
     for name, replacement in aliases.items():
-        text = _substitute(text, name, replacement)
+        text = _substitute_reads(text, name, replacement)
     return text
+
+
+def _substitute_reads(text: str, name: str, replacement: str) -> str:
+    """``_substitute``, but leaving alone a bare ``name`` that is being written."""
+    pattern = rf"(?<![\w.]){re.escape(name)}(?![\w])(?!{re.escape(_WRITTEN)}(?!=))"
+    return re.sub(pattern, lambda _m: replacement, text)
 
 
 def negated(condition: str) -> str:

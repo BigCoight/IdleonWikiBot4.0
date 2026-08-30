@@ -112,9 +112,41 @@ def _load_records(version: ArchivedVersion) -> tuple[dict[str, RuleRecord], bool
 # ----------------------------------------------------------------------
 
 
+#: The suffix of a font's metrics. Its glyphs are the `.png` beside it, and
+#: whether the two moved together is the news.
+FONT_METRICS = ".fnt"
+
+#: The `.mbs` tables the game's own names come out of. A change in one of these
+#: is how a monster's sheet mapping or a map's contents move.
+TABLE_REPORTS = {
+    "resources": ("the sprite report", "/sprites"),
+    "scenes": ("the asset report", "/assets"),
+    "behaviors": ("the asset report", "/assets"),
+}
+
+
 @dataclass(frozen=True, slots=True)
 class AssetPreview:
-    """One redrawn asset, with what the blob store can show for it."""
+    """One redrawn asset, and what can honestly be shown for it.
+
+    **Only an IMAGE gets a side-by-side of itself.** Eleven of one patch's
+    thirty redrawn assets were not pictures -- six font metric files and five
+    ``.mbs`` tables -- and an ``<img>`` for one of those renders as a broken
+    slot that loses the news. Each kind has an answer this project already
+    holds:
+
+    * a **font** is shown as its companion ``.png``, and says whether the
+      glyphs moved or only the spacing did. Both are patch facts and they are
+      different ones;
+    * a **scene** is named. ``_scenes.json`` knows ``scene-78`` is
+      ``xSpaceaaTown``, which is news a reader can act on where the filename is
+      not. It cannot be rendered -- a scene is a few hundred bytes of binary
+      and there is no parser for it;
+    * a **table** points at the report that would show what moved.
+
+    Where a picture genuinely cannot be shown, :attr:`note` gives the true
+    reason and the remedy. **Never a task number**: a reader cannot act on one.
+    """
 
     change: AssetChange
     old_src: str | None
@@ -122,6 +154,23 @@ class AssetPreview:
     #: False when nothing on this machine holds a decodable picture for it.
     old_viewable: bool
     new_viewable: bool
+    #: The game's own kind for this file: IMAGE, TEXT, BINARY, SOUND, MUSIC.
+    kind: str = "IMAGE"
+    #: What to say for a file that is not a picture, or for a picture this
+    #: machine cannot unpack. Empty for an image that shows.
+    note: str = ""
+    #: Where a reader goes to see what moved, as label and path.
+    report: tuple[str, str] | None = None
+
+    @property
+    def is_image(self) -> bool:
+        """Whether the side-by-side is of the changed file itself."""
+        return self.kind == "IMAGE"
+
+    @property
+    def shows_companion(self) -> bool:
+        """Whether the side-by-side is of something beside the changed file."""
+        return self.kind != "IMAGE" and (self.old_viewable or self.new_viewable)
 
 
 @dataclass(frozen=True, slots=True)
@@ -179,20 +228,138 @@ def _viewable(archive: Archive, digest: str | None, suffix: str) -> bool:
     return True
 
 
-def _asset_previews(archive: Archive, redrawn: list[AssetChange]) -> list[AssetPreview]:
+def _asset_previews(
+    archive: Archive,
+    redrawn: list[AssetChange],
+    old_rows: dict[str, dict[str, Any]],
+    new_rows: dict[str, dict[str, Any]],
+    label: str,
+) -> list[AssetPreview]:
+    """One preview per redrawn asset, answered according to what it is.
+
+    Args:
+        old_rows: The previous capture's manifest rows, by path. Needed to say
+            whether a font's glyphs moved as well as its metrics.
+        new_rows: This capture's, which also carry the kind.
+        label: The new capture's label, so the remedy for a picture this
+            machine has not unpacked names the command that unpacks it.
+    """
     previews = []
     for change in redrawn:
-        suffix = Path(change.id).suffix
-        previews.append(
-            AssetPreview(
-                change=change,
-                old_src=_blob_url(change.old_hash, suffix),
-                new_src=_blob_url(change.new_hash, suffix),
-                old_viewable=_viewable(archive, change.old_hash, suffix),
-                new_viewable=_viewable(archive, change.new_hash, suffix),
-            )
-        )
+        kind = str(new_rows.get(change.id, {}).get("kind", "IMAGE"))
+        if kind == "IMAGE":
+            previews.append(_image_preview(archive, change, label))
+        elif Path(change.id).suffix == FONT_METRICS:
+            previews.append(_font_preview(archive, change, kind, old_rows, new_rows))
+        else:
+            previews.append(_unrenderable_preview(change, kind))
     return previews
+
+
+def _image_preview(archive: Archive, change: AssetChange, label: str) -> AssetPreview:
+    """A picture, shown beside its old self."""
+    suffix = Path(change.id).suffix
+    old_viewable = _viewable(archive, change.old_hash, suffix)
+    new_viewable = _viewable(archive, change.new_hash, suffix)
+    note = ""
+    if not (old_viewable and new_viewable):
+        note = (
+            "No decodable copy of this picture on this machine. "
+            f"`images --version {label}` unpacks it from the archived pak."
+        )
+    return AssetPreview(
+        change=change,
+        old_src=_blob_url(change.old_hash, suffix),
+        new_src=_blob_url(change.new_hash, suffix),
+        old_viewable=old_viewable,
+        new_viewable=new_viewable,
+        note=note,
+    )
+
+
+def _font_preview(
+    archive: Archive,
+    change: AssetChange,
+    kind: str,
+    old_rows: dict[str, dict[str, Any]],
+    new_rows: dict[str, dict[str, Any]],
+) -> AssetPreview:
+    """A font's metrics, shown as the glyphs they measure.
+
+    **Whether the two moved together is the news.** On one patch three of the
+    six changed fonts were redrawn and three were only respaced, and both used
+    to render as the same broken image slot.
+    """
+    companion = str(Path(change.id).with_suffix(".png")).replace("\\", "/")
+    old_hash = old_rows.get(companion, {}).get("hash")
+    new_hash = new_rows.get(companion, {}).get("hash")
+    if new_hash is None:
+        note = "The font's metrics changed. No glyph sheet is archived beside it."
+    elif old_hash != new_hash:
+        note = "The font was redrawn: its metrics and its glyphs both moved."
+    else:
+        note = (
+            "The font was respaced: its metrics moved and its glyphs did not, "
+            "so the letters below are the same picture either side."
+        )
+    return AssetPreview(
+        change=change,
+        old_src=_blob_url(old_hash, ".png"),
+        new_src=_blob_url(new_hash, ".png"),
+        old_viewable=_viewable(archive, old_hash, ".png"),
+        new_viewable=_viewable(archive, new_hash, ".png"),
+        kind=kind,
+        note=note,
+    )
+
+
+def _unrenderable_preview(change: AssetChange, kind: str) -> AssetPreview:
+    """A file with no picture in it: say what it is and what changed."""
+    stem = Path(change.id).stem
+    if stem in TABLE_REPORTS:
+        return AssetPreview(
+            change=change,
+            old_src=None,
+            new_src=None,
+            old_viewable=False,
+            new_viewable=False,
+            kind=kind,
+            note=(
+                f"`{stem}.mbs` is one of the tables the game's own names come "
+                f"out of. There is no parser for it, so what moved inside is "
+                f"read from the report below."
+            ),
+            report=TABLE_REPORTS[stem],
+        )
+    named = change.name or stem
+    return AssetPreview(
+        change=change,
+        old_src=None,
+        new_src=None,
+        old_viewable=False,
+        new_viewable=False,
+        kind=kind,
+        note=(
+            f"{named} changed: {kind.lower()} data with no parser, "
+            f"{change.old_bytes:,} bytes before and {change.new_bytes:,} after. "
+            f"What moved inside it cannot be shown."
+        ),
+    )
+
+
+def _manifest_rows(version: ArchivedVersion) -> dict[str, dict[str, Any]]:
+    """One capture's asset manifest, by path.
+
+    The manifest and not the exported `AssetRepo`: it is what `diff_assets`
+    already reads, it carries the kind and the content hash, and it is there
+    for every capture the archive holds.
+    """
+    rows = version.read(Artefact.ASSETS)
+    if not isinstance(rows, list):
+        return {}
+    return {
+        str(row["id"]): row for row in rows if isinstance(row, dict) and row.get("id")
+    }
 
 
 def changelog_context(
@@ -221,7 +388,11 @@ def changelog_context(
             old_version=old.label,
             new_version=new.label,
         )
-        previews = _asset_previews(archive, asset_diff.redrawn)
+        old_rows = _manifest_rows(old)
+        new_rows = _manifest_rows(new)
+        previews = _asset_previews(
+            archive, asset_diff.redrawn, old_rows, new_rows, new.label
+        )
     except MissingArtefact:
         pass
 
