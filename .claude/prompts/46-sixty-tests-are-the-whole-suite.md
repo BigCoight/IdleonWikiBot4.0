@@ -24,11 +24,20 @@ three of the four causes are shape rather than substance.
 its own docstring calls that growth a feature -- it was written when the archive
 held one capture.
 
+**Two things are settled** (maintainer, 2026-08-30): **`pytest-xdist` is
+approved**, and `test_monster_sheets` and the all-captures `test_export` **do not
+need to run often**. That removes the largest question this task would have had
+and replaces it with an ordering rule: **parallelism is lossless and sampling is
+lossy, so parallelise first, re-measure, and only sample what is still slow.** At
+24 cores the 50-capture export may cost three seconds and need no sampling at
+all.
+
 **The three risks worth naming at dispatch.**
 
 1. **Making the suite fast by making it test less.** The brief's hard constraint,
    and the verification step demands a broken repository still fail the sampled
-   run.
+   run. **"Runs less often" must be a schedule, not a deletion** -- a check that
+   runs on no occasion is a deleted check with extra steps.
 2. **Marking a test `slow` because it is inconvenient.** The marker means *needs
    real game data*. A marker meaning "I did not want to wait" is worthless within
    a month.
@@ -80,10 +89,17 @@ BRIEF: .claude/tasks/46-sixty-tests-are-the-whole-suite.md
      parametrisation, show the actual sampling rules under consideration, the
      seconds each costs, and **what each one stops catching**. For the marker
      vocabulary, show the real commands and their real times.
-   - **Part C is a dependency question and therefore the maintainer's.** Measure
-     `-n auto --dist loadfile` and bring a number, not an opinion. Note that the
-     earlier refusal reasoned about one 14-second parse, and the cost is now
-     spread across pictures, Node and 50 captures.
+   - **xdist is approved, so the open question is the distribution mode.**
+     `--dist loadfile` protects the 14-second session fixtures by keeping a
+     file's tests on one worker -- **and pins all 50 export cases to one worker
+     too, so that file becomes the critical path.** The two wants collide on
+     exactly that file, and the export cases do not need the decipherer.
+     **Measure `load`, `loadfile` and `loadscope` rather than reasoning about
+     them.**
+   - **Ask how "runs when its subject moves" should be expressed** -- a marker
+     the patch-day step selects, a command the template names, or both -- and
+     say what a person has to remember. **A rule nobody has to remember beats
+     one they do.**
    - **Say which you would choose and why**, then let it be overruled.
    - Never default past a decision that is theirs.
 
@@ -101,6 +117,9 @@ BRIEF: .claude/tasks/46-sixty-tests-are-the-whole-suite.md
          git switch -c task-46-<short-slug> 2>/dev/null || git switch task-46-<short-slug>
 
 6. EXECUTE, to the standards you read in step 1.
+   - **Parallelise before you sample.** Sampling loses coverage and xdist does
+     not; measure what is still slow after `-n auto` before writing any sampling
+     rule. If nothing needs sampling, that is the result.
    - **The rule that governs this task: no test may be deleted, weakened, or made
      to assert less in order to be faster.** Speed comes from how often a check
      runs and how much data it runs over, never from what it asserts. If a check

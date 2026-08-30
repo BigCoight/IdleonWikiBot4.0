@@ -92,16 +92,76 @@ is fine; a check that stops testing the thing is not.
 runnable by one documented command**, and the report must say which command that
 is.
 
+
+---
+
+## Settled with the maintainer, 2026-08-30
+
+**`pytest-xdist` is approved.** This machine has **24 cores**.
+
+**`test_monster_sheets` and the all-captures `test_export` do not need to run
+often.** *"I doubt we'll ever need to run the monster sheets and text export very
+often. the others are more understandable."*
+
+### That changes the order of the work, and the order matters
+
+**Parallelism is lossless. Sampling is lossy. So parallelise first, re-measure,
+and only sample what is still slow.**
+
+At 24 cores the 50-capture export is ~57 seconds of work that spreads across
+workers almost perfectly — **it may cost about three seconds and need no sampling
+at all**, which is strictly better than any sampling rule, because nothing stops
+being checked. **Do not write a sampling rule before measuring what is left after
+xdist.** If sampling turns out to be unnecessary, that is the result.
+
+### The distribution mode is the whole question, and the two goals conflict
+
+`--dist loadfile` keeps a file's tests on one worker, which is what protects the
+expensive session fixtures — `real_decipherer` costs 14 seconds and must not be
+paid 24 times.
+
+**But `loadfile` also pins all 50 export cases to a single worker**, so that file
+becomes the critical path and the 57 seconds do not move.
+
+The two wants collide on exactly this file. Note that **the export cases do not
+need the decipherer** — they build repositories from extracted sections — so they
+are cheap to spread, while `test_logic`'s and `test_values`' cases are not.
+**Measure the modes rather than reasoning about them**: `load`, `loadfile`,
+`loadscope`, and whether marking the two heavy files for a different mode is
+worth its complexity.
+
+### "Not often" is a schedule, not a deletion
+
+Neither check may simply stop running. **A check that runs on no occasion is a
+deleted check with extra steps**, and `test_monster_sheets` is the one decision
+140 credits with catching 58 sheets named after the wrong monster — **on a patch
+day, which is exactly when sheets change.**
+
+So they run **when the thing they guard moves**:
+
+| Check | Runs when |
+| --- | --- |
+| `test_monster_sheets` | a capture is taken, or `sprites/`, `AssetRepo` or the resource parse changes |
+| all-captures `test_export` | a capture is taken, or a model or repository changes |
+
+**Patch day is the occasion for both**, and Task 43's shape already runs the
+suite green-before and green-after. Propose how that is expressed — a marker the
+patch-day step selects, a separate command the template names, or both — and say
+what a person has to remember. **A rule nobody has to remember beats one they
+do.**
+
 ---
 
 ## Part A — the four expensive shapes
 
 **Fix the shape, not the assertion.**
 
-- **The 50-capture parametrisation.** A sample that always includes the newest
-  and the oldest catches a repository that stops building; the other 48 catch a
-  capture-specific quirk, which is rarer. Propose a sampling rule, say what it
-  stops catching, and keep the full sweep one command away.
+- **The 50-capture parametrisation.** **Measure it under xdist before proposing
+  a sample.** If parallelism is enough, nothing is sampled and nothing stops
+  being checked. If it is not, a sample that always includes the newest and the
+  oldest catches a repository that stops building; the other 48 catch a
+  capture-specific quirk, which is rarer. Say what any sample stops catching, and
+  keep the full sweep one command away.
 - **The image cache.** A session fixture rather than three constructions is the
   obvious move and it changes no assertion. Measure it before and after.
 - **The real-bundle and Node work.** These belong behind a marker that actually
@@ -129,20 +189,18 @@ What is wanted:
 **Change the dispatch template in `MASTER_STATE.md` in the same task**, or every
 future worker keeps running the full suite ten times. The template is the cause.
 
-## Part C — parallelism, as a question rather than a decision
+## Part C — parallelism, now approved
 
 `pytest-xdist` was measured and rejected once, on the grounds that *"a worker
 process re-parsing the bundle once each would still cost more than the one parse
-the session fixture now pays"*.
+the session fixture now pays"*. **That reasoning was about one 14-second parse**,
+and the cost is now spread across pictures, Node and 50 captures.
 
-**That reasoning was about one 14-second parse. The cost is now spread across
-pictures, Node and 50 captures, which parallelise well**, and `--dist loadfile`
-keeps a file's tests on one worker so only the files that need the decipherer
-pay for it.
+**The maintainer has approved the dependency.** What is left is the distribution
+mode, above, and a measured wall time against the current 213s on 24 cores.
 
-**Measure it, do not assume either way.** It is a new dependency, so it is the
-maintainer's call, and it needs a number: wall time with `-n auto --dist
-loadfile` against the current 213s, on this machine.
+**It is the fifth dependency and the second taken by decision rather than
+necessity** (Pillow was the first, decision 134). Record it as such.
 
 ---
 
@@ -152,7 +210,7 @@ loadfile` against the current 213s, on this machine.
   is a finding to report, not a change to make.
 - Do not remove the full sweep. Reduce what runs by default; keep the full run a
   documented command.
-- Do not add a dependency without asking, including `pytest-xdist`.
+- Do not add any dependency beyond `pytest-xdist`, which is approved.
 - Do not mark a test `slow` because it is inconvenient. The marker means *needs
   real game data or a real archive*, and a marker that means "I did not want to
   wait" is worthless within a month.
@@ -163,6 +221,10 @@ loadfile` against the current 213s, on this machine.
 - **The full suite still passes, and still contains every test it does now.**
   Paste the count before and after; it must not fall.
 - The fast loop command is named, documented in the template, and timed.
+- Wall time with xdist, and the distribution mode chosen, with the numbers that
+  chose it.
+- **`test_monster_sheets` and the all-captures export still run on a stated
+  occasion**, and you say which command runs them and when.
 - The full sweep over every capture is one command and you paste it running.
 - `test_monster_sheets` timed before and after the session fixture.
 - The `slow` marker covers the expensive set; say how many tests carry it now
