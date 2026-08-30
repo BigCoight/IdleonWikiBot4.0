@@ -31,6 +31,7 @@ from pathlib import Path
 
 from idleonwikibot.core.cli.common import add_archive_root, add_exported_root, fail
 from idleonwikibot.core.store.archive import Archive
+from idleonwikibot.core.store.new import write_new
 from idleonwikibot.core.store.rederive import CannotRederive, rederive_pair
 from idleonwikibot.core.store.report import (
     AT_THE_TIME,
@@ -105,4 +106,9 @@ def run(args: argparse.Namespace) -> int:
     if not args.no_markdown:
         destination = args.markdown or args.exported_root
         print(f"written to {write_markdown(changelog, destination)}")
+        # `new/` is written here because this is the only command holding two
+        # captures, and it is written beside the pages for the same reason they
+        # are keyed to the new capture: it is that build's own report of what it
+        # brought. It says which pair it is a diff of, on the page.
+        print(f"what arrived  {write_new(changelog, args.exported_root)}")
     return 1 if args.strict and changelog.needs_attention else 0

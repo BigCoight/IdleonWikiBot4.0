@@ -35,6 +35,7 @@ from idleonwikibot.core.store.capture import CaptureResult, GameInputs, capture
 from idleonwikibot.core.store.entry import VersionEntry
 from idleonwikibot.core.store.latest import refresh
 from idleonwikibot.core.store.naming import Name, derive
+from idleonwikibot.core.store.new import write_new
 from idleonwikibot.core.store.report import Changelog, build_changelog, write_markdown
 from idleonwikibot.core.store.stated_version import stated_version_of
 from idleonwikibot.repos.version import Version
@@ -210,3 +211,4 @@ def _compare(
     previous = archive.by_label(entries[position - 1].label)
     result.changelog = build_changelog(previous, archive.by_label(label))
     result.page = write_markdown(result.changelog, exported_root)
+    write_new(result.changelog, exported_root)

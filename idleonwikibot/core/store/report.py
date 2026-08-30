@@ -25,10 +25,10 @@ from pathlib import Path
 from typing import Any
 
 from idleonwikibot.core.diff import changelog, changelog_render
-from idleonwikibot.core.diff.assets import diff_assets
+from idleonwikibot.core.diff.assets import AssetDiff, diff_assets
 from idleonwikibot.core.diff.data import ExportDiff, diff_keyed
 from idleonwikibot.core.diff.logic import LogicDiff, diff_rules
-from idleonwikibot.core.diff.sections import diff_manifests
+from idleonwikibot.core.diff.sections import SectionDiff, diff_manifests
 from idleonwikibot.core.logic.rules import RuleRecord
 from idleonwikibot.core.store.archive import ArchivedVersion, MissingArtefact
 from idleonwikibot.core.store.entry import Artefact
@@ -63,10 +63,12 @@ class Comparison:
     #: False when the capture did not hold what this comparison reads.
     made: bool = True
     needs_attention: bool = False
-    #: The comparison itself, for the two that split into pages. Kept rather
-    #: than recomputed: reading an archived artefact twice is the slow half of
-    #: a changelog, and two computations of one thing can disagree.
-    result: ExportDiff | LogicDiff | None = None
+    #: The comparison itself. Kept rather than recomputed: reading an archived
+    #: artefact twice is the slow half of a changelog, and two computations of
+    #: one thing can disagree. All four carry it now -- the two that split into
+    #: pages always did, and `new/` is a second *view* over the other two rather
+    #: than a second answer to what they were asked.
+    result: ExportDiff | LogicDiff | SectionDiff | AssetDiff | None = None
 
 
 @dataclass
@@ -164,8 +166,8 @@ class Changelog:
         could not answer for its data contributes no data pages rather than an
         empty index -- a page that exists says something changed.
         """
-        data = self._result(Artefact.DATA)
-        logic = self._result(Artefact.RULES)
+        data = self.result(Artefact.DATA)
+        logic = self.result(Artefact.RULES)
         return changelog.build(
             data if isinstance(data, ExportDiff) else None,
             logic if isinstance(logic, LogicDiff) else None,
@@ -173,7 +175,15 @@ class Changelog:
             self.new.label,
         )
 
-    def _result(self, artefact: Artefact) -> ExportDiff | LogicDiff | None:
+    def result(
+        self, artefact: Artefact
+    ) -> ExportDiff | LogicDiff | SectionDiff | AssetDiff | None:
+        """One of the four comparisons, or None where it could not be made.
+
+        Public because ``new/`` reads the same four rather than running them
+        again: it is a second view over these answers, and if it ever disagrees
+        with the changelog the changelog is right and that is a defect.
+        """
         for one in self.comparisons:
             if one.artefact is artefact and one.made:
                 return one.result
@@ -271,6 +281,7 @@ def _sections(old: ArchivedVersion, new: ArchivedVersion) -> Comparison:
         title=title,
         body=result.render(),
         needs_attention=result.needs_attention,
+        result=result,
     )
 
 
@@ -351,6 +362,7 @@ def _assets(old: ArchivedVersion, new: ArchivedVersion, limit: int) -> Compariso
         title=title,
         body=result.render(limit),
         needs_attention=result.needs_attention,
+        result=result,
     )
 
 
