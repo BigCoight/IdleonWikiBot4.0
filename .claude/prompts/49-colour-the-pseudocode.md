@@ -8,7 +8,14 @@
 | **Effort** | **L** (S under an hour, M a session, L more than one session) |
 | **Status** | **Ready.** Overlaps Task 48 only in living under `core/`; not at once, either order. |
 
-**The colour engine is ours, and that is settled** (maintainer, 2026-08-30). It
+**Four things are settled** (maintainer, 2026-08-30): the engine is ours and
+**there is no `python` fence anywhere**, because these pages are read locally;
+**`save.`, `cache.` and the shipped tables are three colours**; **`is not set`
+is fixed into one phrase**; and **the comment lines stay as they are**. One
+defect is still open -- the index annotation rendering in three pieces -- and one
+new surface is asked for: **table reads are clickable in the app**.
+
+**The colour engine is ours.** It
 is smaller than it sounds: `core/logic/tokens.py` already tokenises a rendered
 rule, six modules import it, and its docstring says it was left self-contained so
 that *"a term-level view of a single rule, in a rule browser"* could use it. The
@@ -75,11 +82,11 @@ BRIEF: .claude/tasks/49-colour-the-pseudocode.md
 
 2. MEASURE FIRST, on the real output.
    - Re-run the construct counts; the brief's are from 1.20c and move.
-   - **Establish what a Python lexer actually does to the four odd constructs**
-     -- `then`, `[71 = Dungeon XP]`, `save.TowerInfo[9..17]`, `is not set` --
-     rather than predicting it. Render a page and look.
-   - Confirm for yourself that a fence renders no emphasis, so you are deciding
-     the changelog question from evidence rather than from the brief's word.
+   - Re-measure the link coverage: distinct `CustomLists`/`CustomMaps` names,
+     how many reach a repository, and how many reference sites that is. The
+     brief has 84, 76 and 553 of 571 on 1.20c.
+   - **List every section read by more than one repository.** That set is the
+     size of the destination question, and `Research` and `RANDOlist` are in it.
 
 3. ASK BEFORE WRITING CODE.
    - The maintainer guides architecture and expects a question round first.
@@ -126,8 +133,17 @@ BRIEF: .claude/tasks/49-colour-the-pseudocode.md
      invisible. **Do not write a highlighter per surface.**
    - **A kind it cannot name renders plain, never guessed at** -- decision 22
      applied to a colour.
-   - **Nothing may depend on hue alone.** The `<span style>` dies on GitHub and a
-     colour-blind reader never had it; the emphasis carries the meaning.
+   - **Nothing may depend on hue alone.** A colour-blind reader never had it, and
+     the emphasis has to carry the meaning without it. **Three data roots in
+     three hues makes this sharper, not looser** -- check that save, cache and
+     table are still tellable apart with colour removed, and say how.
+   - **A clicked token must land somewhere always correct.** A section read by
+     three repositories has no single destination, and picking one is decision 22
+     wearing a hyperlink. **Read the mapping off `app/crossref.py`** -- it already
+     links a repository to the rules that read its section, and this is that
+     mapping backwards. Do not build a second one.
+   - **The 8 names no repository reads get no link.** A dead link is worse than
+     none.
    - **The rule that governs Part One: the marking is not negotiable.** Colour
      is an improvement; the marks are the content. If an option costs the marks,
      it loses whatever it gains.

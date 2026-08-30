@@ -58,33 +58,13 @@ programmers**.
 
 ## Three surfaces, three different answers
 
-### 1. The rule pages, and the one place our own engine is worse
+### 1. Every surface uses our engine — the fence question is closed
 
-`exported/<v>/logic/*.md` fences its rules with a bare ` ``` ` and **no language
-tag**. Making it ` ```python ` gives highlighting for free — and on GitHub it
-gives **real colour**, because GitHub highlights fences server-side.
-
-**Our own engine does not, on GitHub.** It emits `<span style>`, and GitHub
-strips `style` attributes. So on the one surface where a borrowed lexer is
-strongest, ours produces no colour at all.
-
-That is a genuine trade and it is worth being explicit about rather than
-assuming the engine wins everywhere:
-
-| | ` ```python ` fence | our engine |
-| --- | --- | --- |
-| GitHub | **real colour**, `then` uncoloured | **no colour**, structure intact |
-| local viewer, Obsidian, wiki | real colour, `then` uncoloured | **real colour, `then` coloured** |
-| carries Task 45's marking | **no — a fence renders no emphasis** | **yes** |
-
-**The changelog has no choice: it must be ours, because it carries marks.** The
-rule pages carry none, so they *could* take the fence.
-
-**Establish where these pages are actually read before deciding.**
-`exported/latest/logic/` is tracked and pushed, so GitHub is a real reader. If
-the answer is "both", the honest option is the fence on the rule pages and the
-engine on the changelog — two mechanisms, each on the surface it is better at,
-and no inconsistency because only one of them carries marks.
+**The maintainer reads these locally**, so the one argument for a
+` ```python ` fence — that GitHub highlights fences server-side while it strips
+the `<span style>` our engine emits — does not apply. **No fence anywhere.** One
+engine across the rule pages, the changelog and the app, one set of kinds, and
+nothing that can drift.
 
 ### 2. Our own colour engine — settled, and smaller than it sounds
 
@@ -129,11 +109,20 @@ unlike a Python lexer this can colour it.
 **So the work is a `kind` per token, not a tokeniser.** The kinds this project
 actually has:
 
+**The three data roots are three colours, not one** (maintainer, 2026-08-30).
+That is decision 65 made visible: it exists because calling the cache `save.` was
+*"technically correct and actually wrong"*, and one colour would put the player's
+state, the developer's scratch and the game's shipped tables in the same bucket.
+Measured on `AtomCollider.AtomBonuses`: **14 cache, 6 save, 1 table** — which says
+what the rule *is* before a line of it is read.
+
 | Kind | Examples |
 | --- | --- |
 | keyword | `if` `elif` `else` `for` `in` `range` `return` `and` `or` `not` `while` `break` |
 | **this project's own** | `then`, and `is set` / `is not set` as a phrase |
-| container root | `save.` `cache.` `CustomLists.` `CustomMaps.` — the four roots |
+| **the player's save** | `save.` |
+| **the developer's cache** | `cache.` |
+| **a shipped table** | `CustomLists.` `CustomMaps.` |
 | call | a name immediately before `(` |
 | number, string, operator, punctuation | already separated |
 | **annotation** | `[71 = Dungeon XP]`, `[71 ?Dungeon XP]` — inside a subscript |
@@ -145,6 +134,16 @@ hard way — `canonical.mask` is one function reached by three paths, and *"the
 whole-rule path proved it by being built afterwards and inheriting nothing."*
 **Two classifiers would disagree about what a token is, and the disagreement
 would be invisible.**
+
+### The three defects, and what was decided about each
+
+Measured on a prototype run over `AtomCollider.AtomBonuses`:
+
+| | Decision |
+| --- | --- |
+| **`is not set` splits into keyword, keyword, ours** | **Fix it.** One idea — decision 65's cache-miss probe — so one phrase in one colour. |
+| **A comment's inner span is the same grey as its words** | **Leave it.** The maintainer: *"the comment lines are fine as they are."* |
+| **`[134 ?Days since…]` renders in three pieces** — number, punctuation, annotation | **Open.** Not settled either way; ask, with the real token stream in front of them. |
 
 ### What to get right
 
@@ -164,7 +163,48 @@ would be invisible.**
   exists as colour is invisible to a colour-blind reader too**, so nothing may
   depend on hue alone to be understood.
 
-### 3. The app — the same kinds, drawn in HTML
+### 3. The app — the same kinds, drawn in HTML, and the only one that links
+
+`templates/rules.html` renders `<pre>${esc(r.formula)}</pre>`: escaped plain
+text. It consumes the same classifier and can carry highlighting and marking at
+once.
+
+**And it is the only surface where a token can be clicked.** The maintainer:
+*"I'd like these clickable, at least the custom lists, and then it takes us to
+that repo. That might have to be on the app only."* It does — a markdown link
+could only point at a `.json` file, which is not a page anybody wants to land on.
+
+Measured, and it is worth doing:
+
+| | |
+| --- | ---: |
+| distinct `CustomLists`/`CustomMaps` names in the corpus | **84** |
+| reference sites | 571 |
+| names that reach a repository | **76 of 84** |
+| **sites that would become links** | **553 of 571 — 96%** |
+
+**Read the mapping off `app/crossref.py`, do not rebuild it.** That module
+already links a repository to the rules that read its section, and this is the
+same mapping in the other direction. Its own docstring is the rule:
+
+> *"Nothing here re-derives that mapping; it is read straight off data the
+> pipeline already produces, so this stays a cross-reference rather than a second
+> implementation of either side."*
+
+**A section is not always one repository, and that is the design question.**
+`CustomLists.Research` is read by three (`ButtonTaskRepo`, `SushiRepo`,
+`SushiStationUpgradeRepo`) and `RANDOlist` by two. **Picking one arbitrarily is
+decision 22 wearing a hyperlink.** Propose a destination that is always correct —
+a section-filtered data view listing the repositories that read it is the obvious
+candidate, and it degrades to a single row where there is only one.
+
+**The 8 names no repository reads get no link**, and that is the honest answer
+rather than a dead one. They are Task 47's subject.
+
+**`save.` and `cache.` are deliberately not linked in this task.** A save slot's
+destination would be the atlas, where almost nothing is confirmed; the cache has
+no destination at all. *"At least the custom lists"* is the scope, and widening
+it is a separate ask.
 
 `templates/rules.html` renders `<pre>${esc(r.formula)}</pre>`: escaped plain
 text. It consumes the same classifier and can carry highlighting and marking at
