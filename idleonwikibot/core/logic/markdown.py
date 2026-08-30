@@ -39,8 +39,14 @@ def painted(formula: str, colour: bool = False) -> list[str]:
 
     So the rule pages take a fence unless colour is asked for. The fence
     renders nothing inside it -- that is the whole trade -- but a fenced page
-    is small, greppable, and highlighted by GitHub's own lexer, which strips
-    the `style` a `<pre>` would carry anyway.
+    is small, greppable, and **tagged `python`, so GitHub's own lexer colours
+    it server-side** where the `style` a `<pre>` carries would be stripped.
+
+    A Python lexer is wrong about this language in the places decisions 62, 65
+    and 21 made it deliberately not Python: `then` reads as a name,
+    `is not set` as three, `[71 = Dungeon XP]` as arithmetic and `?name` as a
+    stray operator. That is **763 of 13,744 lines**. Wrong on 6% and right on
+    the rest beats plain grey, and it costs the file nothing.
 
     `<pre>` escapes `<`, `>` and `&` and leaves the rest of the build's own
     text alone, so the coloured form does not reopen the escaping the fence
@@ -49,7 +55,7 @@ def painted(formula: str, colour: bool = False) -> list[str]:
     are what the build wrote.
     """
     if not colour:
-        return ["```", *formula.splitlines(), "```"]
+        return ["```python", *formula.splitlines(), "```"]
     return [
         "<pre>",
         *(to_document(classify(line)) for line in formula.splitlines()),

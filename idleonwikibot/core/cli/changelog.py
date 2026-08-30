@@ -68,6 +68,15 @@ def add_parser(subcommands: argparse._SubParsersAction[argparse.ArgumentParser])
         help="Print the report and write nothing.",
     )
     changelog.add_argument(
+        "--colour",
+        action="store_true",
+        help="Draw each changed rule in its kinds as well as its marks. Off by "
+        "default: the marks are what the page is for and they land either way, "
+        "while the colour is a `<span style>` per token that GitHub strips and "
+        "a person reading the source cannot. The app colours these pages "
+        "whatever this says.",
+    )
+    changelog.add_argument(
         "--rederive",
         action="store_true",
         help="Rebuild both captures' artefacts from their archived bundles with "
@@ -105,7 +114,7 @@ def run(args: argparse.Namespace) -> int:
     print(changelog.render())
     if not args.no_markdown:
         destination = args.markdown or args.exported_root
-        print(f"written to {write_markdown(changelog, destination)}")
+        print(f"written to {write_markdown(changelog, destination, args.colour)}")
         # `new/` is written here because this is the only command holding two
         # captures, and it is written beside the pages for the same reason they
         # are keyed to the new capture: it is that build's own report of what it

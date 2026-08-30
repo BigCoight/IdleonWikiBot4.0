@@ -107,6 +107,12 @@ class TestRuleSection:
         assert out.count("```") == 2
         assert "<span" not in out
 
+    def test_the_fence_is_tagged_python_so_github_colours_it(self) -> None:
+        # GitHub strips the `style` a `<pre>` would carry but highlights a
+        # tagged fence server-side. A Python lexer is wrong about `then` and
+        # `is not set`, and right about the other 94% of lines, for free.
+        assert "```python" in rule_section(rule("X", "return 1"), KNOWN)
+
     def test_colour_swaps_the_fence_for_a_pre_block(self) -> None:
         # A fence renders nothing inside it, so colour and a fence cannot both
         # be had. `<pre>` is the container that can carry spans.

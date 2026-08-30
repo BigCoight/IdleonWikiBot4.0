@@ -397,7 +397,9 @@ def build_changelog(
     )
 
 
-def write_markdown(report: Changelog, exported_root: Path) -> Path:
+def write_markdown(
+    report: Changelog, exported_root: Path, colour: bool = False
+) -> Path:
     """Write the report to ``<exported_root>/<new label>/``: an index and pages.
 
     The comparison can always be run again from the archive, but a report that
@@ -410,6 +412,11 @@ def write_markdown(report: Changelog, exported_root: Path) -> Path:
     capture's output is still one directory. Taking the export root rather than
     a changelog root is what keeps that true by construction: the pages cannot
     be written somewhere the export is not.
+
+    ``colour`` draws each rule in its kinds as well as its marks. Off by
+    default: the marking is what this page is for and it lands either way,
+    while the colour is a `<span style>` per token that a viewer may strip and
+    a person reading the source cannot.
 
     Returns the index, which is what a caller announces.
     """
@@ -428,6 +435,6 @@ def write_markdown(report: Changelog, exported_root: Path) -> Path:
         folder = directory / page.kind
         folder.mkdir(parents=True, exist_ok=True)
         (folder / f"{page.slug}.md").write_text(
-            changelog_render.page_markdown(page, pages), encoding="utf-8"
+            changelog_render.page_markdown(page, pages, colour), encoding="utf-8"
         )
     return index

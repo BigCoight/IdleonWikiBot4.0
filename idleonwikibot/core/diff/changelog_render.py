@@ -13,6 +13,8 @@ to strip them out again.
 
 from __future__ import annotations
 
+from html import escape
+
 from idleonwikibot.core.diff.changelog import Page, PatchPages
 from idleonwikibot.core.diff.whole import (
     ADDED,
@@ -147,7 +149,7 @@ def render_index(pages: PatchPages, kind: str) -> str:
 # markdown
 
 
-def page_markdown(page: Page, pages: PatchPages) -> str:
+def page_markdown(page: Page, pages: PatchPages, colour: bool = False) -> str:
     """One page as a document, standing on its own.
 
     It names the two builds it compares, because a page split out of a patch is
@@ -167,7 +169,7 @@ def page_markdown(page: Page, pages: PatchPages) -> str:
     if page.rows:
         lines += _row_table(page)
     if page.rules:
-        lines += _rule_list(page)
+        lines += _rule_list(page, colour)
     if page.more:
         lines += [f"…and {page.more} more, not listed.", ""]
     return "\n".join(lines)
@@ -197,7 +199,7 @@ def _row_table(page: Page) -> list[str]:
     return lines
 
 
-def _rule_list(page: Page) -> list[str]:
+def _rule_list(page: Page, colour: bool = False) -> list[str]:
     """A function's rules: a heading each, then what changed inside it.
 
     Not a table. A rule's change is a sentence and the maths under it, and
@@ -235,12 +237,12 @@ def _rule_list(page: Page) -> list[str]:
         if rule.why:
             lines += [f"*{rule.why}.*", ""]
         if rule.rule:
-            lines += _marked_rule(rule.rule)
+            lines += _marked_rule(rule.rule, colour)
         lines.append("")
     return lines
 
 
-def _marked_rule(rows: tuple[MarkedRow, ...]) -> list[str]:
+def _marked_rule(rows: tuple[MarkedRow, ...], colour: bool = False) -> list[str]:
     """The rule itself, folded, with every changed part marked where it sits.
 
     A `<pre>` block and not a fence: a fence renders no emphasis at all, and the
@@ -257,12 +259,12 @@ def _marked_rule(rows: tuple[MarkedRow, ...]) -> list[str]:
         if row.elided:
             lines.append(f"… {row.elided} unchanged lines")
             continue
-        lines.append(_marked_line(row))
+        lines.append(_marked_line(row, colour))
     lines += ["</pre>", "", "</details>"]
     return lines
 
 
-def _marked_line(row: MarkedRow) -> str:
+def _marked_line(row: MarkedRow, colour: bool = False) -> str:
     """One line of a rule: highlighted, marked, and striped if it changed.
 
     **The line is classified whole and then divided at the marks**, never the
@@ -275,20 +277,30 @@ def _marked_line(row: MarkedRow) -> str:
     changed run keeps its `<b>`/`<i>`/`<s>`, everything unmarked steps back,
     and the line takes a gutter. Stripped of `style`, what is left is exactly
     what the page said before any of this -- the emphasis, and nothing else.
+
+    **Without ``colour`` the emphasis is all that is written**, which is the
+    same thing by a shorter route: no spans, no gutter, no wash, and a source
+    file a person can read. The block stays a `<pre>` either way -- a fence
+    renders no `<b>`, `<s>` or `<i>`, so fencing this surface would not make
+    it plainer, it would delete what the page is for.
     """
     pieces = classify(row.text)
     runs = cut(pieces, [len(span.text) for span in row.spans])
     body = "".join(
-        _span_markdown(span, run)
+        _span_markdown(span, run, colour)
         for span, run in zip(row.spans, runs, strict=True)
     )
+    if not colour:
+        return body
     marked_here = [span.state for span in row.spans if span.changed]
     if not marked_here:
         return f'<span style="{NO_STRIPE}">{body}</span>'
     return f'<span style="{STRIPE.format(colour=COLOURS[marked_here[0]])}">{body}</span>'
 
 
-def _span_markdown(span: MarkedSpan, pieces: list[Piece]) -> str:
+def _span_markdown(
+    span: MarkedSpan, pieces: list[Piece], colour: bool = False
+) -> str:
     """One span, highlighted, and marked for its state.
 
     **Everything unmarked steps back, across the whole block and not only on a
@@ -306,11 +318,17 @@ def _span_markdown(span: MarkedSpan, pieces: list[Piece]) -> str:
     """
     state, text = span.state, span.text
     if state not in TAGS:
-        return to_document(pieces, muted=True)
+        return to_document(pieces, muted=colour) if colour else escape(text)
     before = len(text) - len(text.lstrip())
     after = len(text) - len(text.rstrip())
     head, inside, tail = cut(pieces, [before, len(text) - before - after, after])
     opened, closed = TAGS[state]
+    if not colour:
+        return (
+            escape(text[:before])
+            + f"{opened}{escape(text[before : len(text) - after])}{closed}"
+            + escape(text[len(text) - after :])
+        )
     body = f"{opened}{to_document(inside)}{closed}"
     return (
         to_document(head)

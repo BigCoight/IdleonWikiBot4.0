@@ -9,6 +9,8 @@ from __future__ import annotations
 
 import re
 
+import pytest
+
 from idleonwikibot.core.diff.changelog_render import _marked_rule
 from idleonwikibot.core.diff.whole import (
     ADDED,
@@ -53,7 +55,8 @@ class TestTheMarkingSurvives:
         assert "<s>n.__cast(</s>" in out
         assert "<i>25</i>" in out
 
-    def test_stripping_the_colour_leaves_the_rules_own_text(self) -> None:
+    @pytest.mark.parametrize("colour", [False, True])
+    def test_stripping_the_colour_leaves_the_rules_own_text(self, colour: bool) -> None:
         # The highlighting adds spans and nothing else. If a span ever carried
         # a character of its own, this is where it would show up.
         out = stripped("\n".join(_marked_rule(ALL_THREE)))
@@ -70,49 +73,49 @@ class TestTheMarkingSurvives:
 
 class TestTheThreeDevices:
     def test_a_line_that_changed_gets_a_coloured_gutter(self) -> None:
-        out = "\n".join(_marked_rule(rows((ADDED, "x = 1"))))
+        out = "\n".join(_marked_rule(rows((ADDED, "x = 1")), colour=True))
         assert "border-left:3px solid #2da44e" in out
 
     def test_a_line_that_did_not_keeps_the_gutters_width(self) -> None:
         # Without it the unchanged lines sit six pixels to the left of the
         # changed ones and the whole block looks ragged.
-        out = "\n".join(_marked_rule(rows((SAME, "x = 1"))))
+        out = "\n".join(_marked_rule(rows((SAME, "x = 1")), colour=True))
         assert "border-left:3px solid transparent" in out
 
     def test_a_marked_run_gets_a_wash_behind_it(self) -> None:
-        out = "\n".join(_marked_rule(rows((CHANGED, "25"))))
+        out = "\n".join(_marked_rule(rows((CHANGED, "25")), colour=True))
         assert "background:rgba(207,34,46,0.13)" in out
 
     def test_everything_unmarked_steps_back_even_on_an_unchanged_line(self) -> None:
         # The block exists because the rule changed, so every line of it that
         # did not is context. Muting only the changed lines' neighbours is
         # what left bold competing with the colour.
-        out = "\n".join(_marked_rule(rows((SAME, "return cache.DNSM.X"))))
+        out = "\n".join(_marked_rule(rows((SAME, "return cache.DNSM.X")), colour=True))
         assert "opacity:0.55" in out
 
     def test_a_marked_run_does_not_step_back(self) -> None:
-        marked_only = "\n".join(_marked_rule(rows((ADDED, "cache.DNSM.X"))))
+        marked_only = "\n".join(_marked_rule(rows((ADDED, "cache.DNSM.X")), colour=True))
         body = marked_only.split("<b>")[1].split("</b>")[0]
         assert "opacity" not in body
 
     def test_the_wash_does_not_repaint_the_games_own_names(self) -> None:
         # `t` and `i` are the game's parameter slots and have no kind. Painting
         # them the mark's colour would say they were one.
-        out = "\n".join(_marked_rule(rows((ADDED, "floor(t)"))))
+        out = "\n".join(_marked_rule(rows((ADDED, "floor(t)")), colour=True))
         assert "background:rgba(45,164,78,0.13)" in out
         assert "color:#2da44e" not in out
 
 
 class TestHighlightingInsideAMark:
     def test_a_changed_run_still_says_what_it_is_made_of(self) -> None:
-        out = "\n".join(_marked_rule(rows((ADDED, "cache.DNSM.X"))))
+        out = "\n".join(_marked_rule(rows((ADDED, "cache.DNSM.X")), colour=True))
         assert "<b>" in out and "color:#1f8a5f" in out
 
     def test_a_mark_that_cuts_a_token_in_half_keeps_the_tokens_kind(self) -> None:
         # The line is classified whole and then divided at the marks. Split
         # first, `cache.DNS` and `M.X` are two names this would call nothing.
         out = "\n".join(
-            _marked_rule(rows((SAME, "cache.DNS"), (CHANGED, "M.X + 1")))
+            _marked_rule(rows((SAME, "cache.DNS"), (CHANGED, "M.X + 1")), colour=True)
         )
         assert out.count("color:#1f8a5f") == 2
 
