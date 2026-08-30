@@ -116,3 +116,22 @@ class TestWhatItDeclinesToName:
             "return randomInt(0, floor(save.LongNameHere[0] / 10) + 1)"
         )
         assert "= 0, floor" not in simplify(text)
+
+
+def test_the_name_goes_under_the_write_even_past_a_block() -> None:
+    # `CauldronStats.LiquidCap` sets `cache.DNSM.CauldStatDNh20` below two
+    # `if`s and reads it in every branch after that. Stopping the search at the
+    # first block put the name above the write, where it stood for a value the
+    # rule had not yet worked out.
+    text = (
+        "if save.X > 0:\n"
+        "    save.Y = 1\n"
+        "cache.DNSM.A = save.Boats[0]\n"
+        "save.P = (5 + 4 * cache.DNSM.A) * pow(1.1, cache.DNSM.A)\n"
+        "save.Q = (5 + 4 * cache.DNSM.A) * pow(1.1, cache.DNSM.A)\n"
+        "return (5 + 4 * cache.DNSM.A) * pow(1.1, cache.DNSM.A)"
+    )
+    lines = simplify(text).split("\n")
+    assert lines.index("cache.DNSM.A = save.Boats[0]") < next(
+        at for at, line in enumerate(lines) if line.startswith("A_value = ")
+    )

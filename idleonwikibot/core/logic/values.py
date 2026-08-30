@@ -391,8 +391,13 @@ def _after_writes(statements: list[Statement], value: str) -> int:
     containers = set(_CONTAINER.findall(value))
     at = 0
     for index, statement in enumerate(statements):
+        # Past a block, not stopping at one. `CauldronStats.LiquidCap` sets
+        # `cache.DNSM.CauldStatDNh20` below two `if`s and reads it in every
+        # branch after that; stopping at the first block put the name above
+        # the write, where it stood for the value the rule had not yet
+        # computed.
         if not isinstance(statement, Leaf):
-            break
+            continue
         parts = _split_top(statement.text, " = ")
         if len(parts) < 2:
             continue
