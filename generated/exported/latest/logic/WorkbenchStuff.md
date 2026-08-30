@@ -33,7 +33,7 @@
 
 **Inputs:** `t`
 
-```
+```python
 cache.DNSM.ConstructDN1 = 0
 for index in range(100):
     if save.TowerInfo[floor(62 + t)] < WorkbenchStuff("CogBuildReq", t, index):
@@ -49,7 +49,7 @@ return cache.DNSM.ConstructDN1
 
 **Inputs:** `t`, `i`
 
-```
+```python
 if i < 0 then 0 else CustomLists.RANDOlist[12 = CogBuildReq][floor(t)] * pow(2 + t, i)
 ```
 
@@ -57,7 +57,7 @@ if i < 0 then 0 else CustomLists.RANDOlist[12 = CogBuildReq][floor(t)] * pow(2 +
 
 ### CogBuildSpdBonus
 
-```
+```python
 if save.OptionsListAccount[406] == 5
     and save.TowerInfo[62] < 120 then 900
     else 1 + (
@@ -72,7 +72,7 @@ if save.OptionsListAccount[406] == 5
 
 ### CogSlots
 
-```
+```python
 round(min(120, 23 + GetBribeBonus("16" = Taxidermied Cog Pouches)
   + (cache.DNSM.AlchVials.CogInv + 4 * save.GemItemsPurchased[116])))
 ```
@@ -84,7 +84,7 @@ round(min(120, 23 + GetBribeBonus("16" = Taxidermied Cog Pouches)
 
 **Inputs:** `t`
 
-```
+```python
 if save.Rift[0] < 40 or len(save.PixelHelperActor[8].ActorEvents_481._GenINFO) < 113:
     return 0
 elif t == 0:
@@ -132,7 +132,7 @@ else:
 
 **Inputs:** `t`, `i`
 
-```
+```python
 if i == 7842:
     if t < 100:
         return 0
@@ -174,7 +174,7 @@ else:
 
 ### ExtraBuildSPDmulti
 
-```
+```python
 (1 + ResearchStuff("SmallCogBonusTOTAL", 1, 0) / 100)
     * (1 + Companions(157 = Mechanical Mouse) / 100)
     * max(1, RoyalG("OutpostROGbon", 0, 0))
@@ -184,7 +184,7 @@ else:
 
 ### ExtraFlaggyRatemulti
 
-```
+```python
 (1 + ResearchStuff("SmallCogBonusTOTAL", 0, 0) / 100)
     * (1 + ResearchStuff("Grid_Bonus", 89, 0) / 100)
     * (1 + 10 * RunCodeOfTypeXforThingY("CardLv", "w7b3") / 100)
@@ -196,7 +196,7 @@ else:
 
 **Inputs:** `t`, `i`
 
-```
+```python
 if t == 50:
     return round(
         2 * save.Atoms[5]
@@ -228,7 +228,7 @@ else:
 
 **Inputs:** `t`
 
-```
+```python
 if t < 96 then 25 * CustomLists.FlagReqs[floor(t)] else 5000000
   * (1 + min(9, 9 * round(t - 96)) + max(0, 10 * round(t - 97)))
   * pow(4, round(t - 96))
@@ -238,7 +238,7 @@ if t < 96 then 25 * CustomLists.FlagReqs[floor(t)] else 5000000
 
 ### FlagSpeed
 
-```
+```python
 if null != save.PixelHelperActor[8].ActorEvents_481._GenINFO[12]
     then save.PixelHelperActor[8].ActorEvents_481._GenINFO[12][2] else 0
 ```
@@ -249,7 +249,7 @@ if null != save.PixelHelperActor[8].ActorEvents_481._GenINFO[12]
 
 ### MultiKill_base
 
-```
+```python
 cache.DNSM.MKtzioDN2 = cache.DNSM.StarSigns.MultiKill
   + SaltLick(8 = +{% Multikill Rate for all worlds. All of…)
   + (StampBonus("Overkill") + 2 * save.TowerInfo[2])
@@ -287,7 +287,7 @@ return cache.DNSM.MKtzioDN2
 
 **Inputs:** `i`
 
-```
+```python
 cache.DNSM.MKtzioDN = WorkbenchStuff("OverkillQTY", floor(save.CurrentMap
   / 50), 0) + (WorkbenchStuff("OverkillQTY", 7, 0)
   + (cache.DNSM.AlchVials.Overkill
@@ -323,7 +323,7 @@ return cache.DNSM.MKtzioDN
 
 ### MultiKillTOTAL
 
-```
+```python
 floor(
     WorkbenchStuff("MultiKill_base", 0, 0)
     + RunCodeOfTypeXforThingY("OverkillStuffs", "2")
@@ -337,7 +337,7 @@ floor(
 
 **Inputs:** `t` (read, then reused as a counter)
 
-```
+```python
 cache.DNSM.OKqtyZZdn1 = 0
 e = cache.DNSM
 if cache.DNSM.OKqtyZZ is set and t != -1:
@@ -348,20 +348,20 @@ e = 0
 while e < 8:
     if i = e++ == 7:
         Engine.engine.gameAttributes.DummyNumber5 = 0
-        for index in range(len(CustomLists.NinjaInfo[30 = OverkillQTY])):
+        for s in range(len(CustomLists.NinjaInfo[30 = OverkillQTY])):
             r = Engine.engine
-            r.gameAttributes.DummyNumber4 = save.Ninja[105][index]
-            index = Engine.engine
-            index.gameAttributes.DummyNumber5 = save.DummyNumber5 + WorkbenchStuff(
+            r.gameAttributes.DummyNumber4 = save.Ninja[105][s]
+            s = Engine.engine
+            s.gameAttributes.DummyNumber5 = save.DummyNumber5 + WorkbenchStuff(
                 "DeathNoteRank",
                 save.DummyNumber4, 7842
             )
     else:
         cache.DNSM.OKqtyZZdn1 = i
         Engine.engine.gameAttributes.DummyNumber5 = 0
-        for index2 in range(len(CustomLists.DeathNoteMobs[floor(cache.DNSM.OKqtyZZdn1)])):
+        for index in range(len(CustomLists.DeathNoteMobs[floor(cache.DNSM.OKqtyZZdn1)])):
             s = Engine.engine
-            temp = CustomLists.MapAFKtarget.indexOf(CustomLists.DeathNoteMobs[floor(cache.DNSM.OKqtyZZdn1)][index2])
+            temp = CustomLists.MapAFKtarget.indexOf(CustomLists.DeathNoteMobs[floor(cache.DNSM.OKqtyZZdn1)][index])
             s.gameAttributes.DummyNumber3 = temp
             Engine.engine.gameAttributes.DummyNumber4 = 0
             if save.DummyNumber3 >= 0:
@@ -369,10 +369,10 @@ while e < 8:
                 s.gameAttributes.DummyNumber4 = CustomLists.MapDetails[floor(save.DummyNumber3)][0][0]
                   - save.KillsLeft2Advance[floor(save.DummyNumber3)][0]
                 s = save.PlayerDATABASE
-                temp = len(index2 = keys(s))
+                temp = len(index = keys(s))
                 o = 0
                 while o < temp:
-                    s = index2[o++]
+                    s = index[o++]
                     if save.UserInfo[0] != s:
                         Engine.engine.gameAttributes.DummyNumber4 = save.DummyNumber4
                           + (
@@ -397,20 +397,15 @@ return 0
 
 **Inputs:** `t`
 
-```
+```python
+PlayerDATABASE_entry = save.PlayerDATABASE[str(save.GetPlayersUsernames[floor(t)])]
 if t >= 0:
     if null != save.PixelHelperActor[5].ActorEvents_232._ItemsAndStorageOWNED:
-        s = 3
-            * pow(
-                save.PlayerDATABASE[str(save.GetPlayersUsernames[floor(t)])].Lv0[8]
-                  / 2 + 0.7, 1.6
-            )
-        r = 1 + save.PlayerDATABASE[str(save.GetPlayersUsernames[floor(t)])].Lv0[8]
-            * cache.DNSM.AlchBubbles.Construction / 100
+        s = 3 * pow(PlayerDATABASE_entry.Lv0[8] / 2 + 0.7, 1.6)
+        r = 1 + PlayerDATABASE_entry.Lv0[8] * cache.DNSM.AlchBubbles.Construction / 100
         temp = StampBonus("BuildProd")
         o = 1 + (
-            temp
-            + 0.25 * save.PlayerDATABASE[str(save.GetPlayersUsernames[floor(t)])].PostOfficeInfo[17][0]
+            temp + 0.25 * PlayerDATABASE_entry.PostOfficeInfo[17][0]
             + GuildBonuses(5 = Make or Break)
             + EtcBonus("30" = % BUILD SPD)
             + min(5, 5 * AchieveStatus(153 = Cog in the System))
@@ -430,28 +425,21 @@ if t >= 0:
                 + ArbitraryCode5Inputs(
                     str(CustomLists.TalentDescriptions[131 = PlayerBuildSpd][1][2]),
                     CustomLists.TalentDescriptions[131 = PlayerBuildSpd][1][0],
-                    CustomLists.TalentDescriptions[131 = PlayerBuildSpd][1][1],
-                    save.PlayerDATABASE[str(save.GetPlayersUsernames[floor(t)])].SkillLevels[131], 0, 0
+                    CustomLists.TalentDescriptions[131 = PlayerBuildSpd][1][1], PlayerDATABASE_entry.SkillLevels[131], 0, 0
                 )
                 * (
                     AtomCollider("AtomBonuses", 1, 0)
                     + getLOG(save.PixelHelperActor[5].ActorEvents_232._ItemsAndStorageOWNED.Refinery1)
                 ) / 100
             )
-    s = 3
-        * pow(
-            save.PlayerDATABASE[str(save.GetPlayersUsernames[floor(t)])].Lv0[8]
-              / 2 + 0.7, 1.6
-        )
-    r = 1 + save.PlayerDATABASE[str(save.GetPlayersUsernames[floor(t)])].Lv0[8]
-        * cache.DNSM.AlchBubbles.Construction / 100
+    s = 3 * pow(PlayerDATABASE_entry.Lv0[8] / 2 + 0.7, 1.6)
+    r = 1 + PlayerDATABASE_entry.Lv0[8] * cache.DNSM.AlchBubbles.Construction / 100
     temp = StampBonus("BuildProd")
     return s * r
         * (
             1
             + (
-                temp
-                + 0.25 * save.PlayerDATABASE[str(save.GetPlayersUsernames[floor(t)])].PostOfficeInfo[17][0]
+                temp + 0.25 * PlayerDATABASE_entry.PostOfficeInfo[17][0]
                 + GuildBonuses(5 = Make or Break)
                 + EtcBonus("30" = % BUILD SPD)
                 + min(5, 5 * AchieveStatus(153 = Cog in the System))
@@ -472,7 +460,7 @@ return 1
 
 **Inputs:** `t`
 
-```
+```python
 CustomLists.PrayerInfo[floor(t)][9]
 ```
 
@@ -480,13 +468,13 @@ CustomLists.PrayerInfo[floor(t)][9]
 
 ### TotalFlags
 
-```
+```python
 4
 ```
 
 ### TotalGildedBoostio
 
-```
+```python
 (3 + AtomCollider("AtomBonuses", 6, 0) / 100)
     * (1 + Thingies("LegendPTS_bonus", 33, 0) / 100)
 ```
@@ -495,7 +483,7 @@ CustomLists.PrayerInfo[floor(t)][9]
 
 ### TotalGildedSlots
 
-```
+```python
 round(min(8, min(1, Minehead("BonusQTY", 18, 0))
   + (ceil(MainframeBonus(103) / 5)
   + (min(save.Atoms[6], 1) + min(1, Thingies("LegendPTS_bonus", 33, 0)) + (Holes("GambitBonuses", 9, 0) + Summoning("EventShopOwned", 14, 0))))))

@@ -1,0 +1,233 @@
+{
+  "0:0": {
+    "group": 0,
+    "index": 0,
+    "bonusPerLevel": 25,
+    "name": "Monumental Vibes",
+    "description": "All of your Monument Bonuses are }x higher! 9 out of 10 monument enjoyers recommend this bonus!"
+  },
+  "0:1": {
+    "group": 0,
+    "index": 1,
+    "bonusPerLevel": 1,
+    "name": "String is Strung",
+    "description": "Adds { more string to your harp, cluck it with pride! Err, pluck it. I'm not a chicken that was just a typo!!"
+  },
+  "0:2": {
+    "group": 0,
+    "index": 2,
+    "bonusPerLevel": 30,
+    "name": "Wishy Washy",
+    "description": "+{% chance to get an additional Wish every day at the Lamp!"
+  },
+  "0:3": {
+    "group": 0,
+    "index": 3,
+    "bonusPerLevel": 35,
+    "name": "Rupies Everywhere",
+    "description": "Increases the chance for jars to have multiple rupies by +{%"
+  },
+  "0:4": {
+    "group": 0,
+    "index": 4,
+    "bonusPerLevel": 1,
+    "name": "Profoun-tain",
+    "description": "Each level gives +1 Max Coin Stack size, 1.25x all coins value, and 1.10x Marble rate for The Fountain cave!"
+  },
+  "0:5": {
+    "group": 0,
+    "index": 5,
+    "bonusPerLevel": 10,
+    "name": "Confused Bonus",
+    "description": "Who am I to tell you what bonus I give?"
+  },
+  "0:6": {
+    "group": 0,
+    "index": 6,
+    "bonusPerLevel": 10,
+    "name": "Confused Bonus",
+    "description": "Who am I to tell you what bonus I give?"
+  },
+  "0:7": {
+    "group": 0,
+    "index": 7,
+    "bonusPerLevel": 10,
+    "name": "Confused Bonus",
+    "description": "Who am I to tell you what bonus I give?"
+  },
+  "0:8": {
+    "group": 0,
+    "index": 8,
+    "bonusPerLevel": 10,
+    "name": "Confused Bonus",
+    "description": "Who am I to tell you what bonus I give?"
+  },
+  "1:0": {
+    "group": 1,
+    "index": 0,
+    "bonusPerLevel": 30,
+    "name": "Opal Enthusiasm",
+    "description": "Every 10th opal invested in a villager boosts their own exp gain by +{%"
+  },
+  "1:1": {
+    "group": 1,
+    "index": 1,
+    "bonusPerLevel": 1,
+    "name": "Contented Creator",
+    "description": "+{% villager exp gain per schematic created. @ Total Bonus: + %"
+  },
+  "1:2": {
+    "group": 1,
+    "index": 2,
+    "bonusPerLevel": 10,
+    "name": "Cosmo, Enhance!",
+    "description": "You can now enhance conjuror bonuses! Also, uh, +{% villager exp gain, why not?"
+  },
+  "1:3": {
+    "group": 1,
+    "index": 3,
+    "bonusPerLevel": 25,
+    "name": "Lengthmeister",
+    "description": "All measurement bonuses are }x higher! Inchredible! Meterrific! Footastic! Yards!!!!"
+  },
+  "1:4": {
+    "group": 1,
+    "index": 4,
+    "bonusPerLevel": 20,
+    "name": "Study All Nighter",
+    "description": "+{% Study Rate for Bolaia!"
+  },
+  "1:5": {
+    "group": 1,
+    "index": 5,
+    "bonusPerLevel": 2,
+    "name": "Equal Spread",
+    "description": "+{% villager exp per 5 opals invested in the villager with the LEAST opals! @ Total Bonus: +$%"
+  },
+  "1:6": {
+    "group": 1,
+    "index": 6,
+    "bonusPerLevel": 10,
+    "name": "Confused Bonus",
+    "description": "Don't conjure this... it does nothing yet! Wait for future updates, where this bonus and more will be added!"
+  },
+  "1:7": {
+    "group": 1,
+    "index": 7,
+    "bonusPerLevel": 10,
+    "name": "Confused Bonus",
+    "description": "Who am I to tell you what bonus I give?"
+  },
+  "1:8": {
+    "group": 1,
+    "index": 8,
+    "bonusPerLevel": 10,
+    "name": "Confused Bonus",
+    "description": "Who am I to tell you what bonus I give?"
+  },
+  "1:9": {
+    "group": 1,
+    "index": 9,
+    "bonusPerLevel": 10,
+    "name": "Confused Bonus",
+    "description": "Who am I to tell you what bonus I give?"
+  },
+  "1:10": {
+    "group": 1,
+    "index": 10,
+    "bonusPerLevel": 10,
+    "name": "Confused Bonus",
+    "description": "Who am I to tell you what bonus I give?"
+  },
+  "1:11": {
+    "group": 1,
+    "index": 11,
+    "bonusPerLevel": 10,
+    "name": "Confused Bonus",
+    "description": "Who am I to tell you what bonus I give?"
+  },
+  "2:0": {
+    "group": 2,
+    "index": 0,
+    "bonusPerLevel": 1,
+    "name": "Pocket Divinity",
+    "description": "Get the link bonuses from this god: @ Y @ Z"
+  },
+  "2:1": {
+    "group": 2,
+    "index": 1,
+    "bonusPerLevel": 2,
+    "name": "Beeg Beeg Forge",
+    "description": "Increase the forge capacity by {x"
+  },
+  "2:2": {
+    "group": 2,
+    "index": 2,
+    "bonusPerLevel": 100,
+    "name": "Resource Bursting",
+    "description": "Increase the max Multi-Ore by {% but not just for ore... for ALL resources! Multi-fish, Multi-everything!"
+  },
+  "2:3": {
+    "group": 2,
+    "index": 3,
+    "bonusPerLevel": 6,
+    "name": "Voter Integrity",
+    "description": "Get +{% Ballot Box bonus multiplier! This way you can be even MORE emotionally invested in the vote outcome!"
+  },
+  "2:4": {
+    "group": 2,
+    "index": 4,
+    "bonusPerLevel": 75,
+    "name": "Weapon Relevancy",
+    "description": "The effect Weapon Power has on DMG is {% higher."
+  },
+  "2:5": {
+    "group": 2,
+    "index": 5,
+    "bonusPerLevel": 12,
+    "name": "Equinox Maxim",
+    "description": "Increases the Equinox Bar Fill Rate by a multiplicative +{%"
+  },
+  "2:6": {
+    "group": 2,
+    "index": 6,
+    "bonusPerLevel": 10,
+    "name": "Confused Bonus",
+    "description": "Don't conjure this... it does nothing yet! Wait for future updates, where this bonus and more will be added!"
+  },
+  "2:7": {
+    "group": 2,
+    "index": 7,
+    "bonusPerLevel": 10,
+    "name": "Confused Bonus",
+    "description": "Who am I to tell you what bonus I give?"
+  },
+  "2:8": {
+    "group": 2,
+    "index": 8,
+    "bonusPerLevel": 10,
+    "name": "Confused Bonus",
+    "description": "Who am I to tell you what bonus I give?"
+  },
+  "2:9": {
+    "group": 2,
+    "index": 9,
+    "bonusPerLevel": 10,
+    "name": "Confused Bonus",
+    "description": "Who am I to tell you what bonus I give?"
+  },
+  "2:10": {
+    "group": 2,
+    "index": 10,
+    "bonusPerLevel": 10,
+    "name": "Confused Bonus",
+    "description": "Who am I to tell you what bonus I give?"
+  },
+  "2:11": {
+    "group": 2,
+    "index": 11,
+    "bonusPerLevel": 10,
+    "name": "Confused Bonus",
+    "description": "Who am I to tell you what bonus I give?"
+  }
+}

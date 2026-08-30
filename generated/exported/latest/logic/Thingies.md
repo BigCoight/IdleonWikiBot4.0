@@ -77,12 +77,13 @@
 
 ### AccountLV
 
-```
+```python
 cache.DNSM.StuffioDN = 0
 e = save.PlayerDATABASE
+s = len(i = keys(e))
 t = 0
-while t < len(i = keys(e)):
-    r = keys(e)[t++]
+while t < s:
+    r = i[t++]
     e = cache.DNSM
     e.StuffioDN = cache.DNSM.StuffioDN + save.PlayerDATABASE[str(r)].Lv0[0]
 return cache.DNSM.StuffioDN
@@ -94,7 +95,7 @@ return cache.DNSM.StuffioDN
 
 ### Boss6HP
 
-```
+```python
 135000000000000 * pow(1.52, save.OptionsListAccount[369])
 ```
 
@@ -102,7 +103,7 @@ return cache.DNSM.StuffioDN
 
 ### CAN_create_EventMob
 
-```
+```python
 if ArcaneType("TesseractArcanist", 0, 0) == 1 then 0 else 1
 ```
 
@@ -110,7 +111,7 @@ if ArcaneType("TesseractArcanist", 0, 0) == 1 then 0 else 1
 
 ### Clam_BlackPearlValue
 
-```
+```python
 50 + Thingies("ClamBonuses", 5, 0)
 ```
 
@@ -120,27 +121,21 @@ if ArcaneType("TesseractArcanist", 0, 0) == 1 then 0 else 1
 
 **Inputs:** `t`
 
-```
-if t == 9 then 100000
+```python
+OptionsListAccount_entry = save.OptionsListAccount[round(t + 455)]
+return if t == 9 then 100000
     * pow(10, save.OptionsListAccount[464]) else if t == 0 then 1
     / (1 + Thingies("ClamBonuses", 4, 0) / 100)
     * (1 / (1 + Thingies("ClamBonuses", 8, 0) / 100))
-    * (
-        pow(
-            CustomLists.Spelunky[29 = Clam_Cost][floor(t)],
-            save.OptionsListAccount[round(t + 455)]
-        )
-        + 3 * save.OptionsListAccount[round(t + 455)]
-        + pow(save.OptionsListAccount[round(t + 455)], 2.5)
-    ) else 1
+    * (pow(CustomLists.Spelunky[29 = Clam_Cost][floor(t)], OptionsListAccount_entry)
+      + (3 * OptionsListAccount_entry + pow(OptionsListAccount_entry, 2.5))) else 1
     / (1 + Thingies("ClamBonuses", 4, 0) / 100)
     * (1 / (1 + Thingies("ClamBonuses", 8, 0) / 100))
     * (
         Thingies("Clam_PearlUpgReq", t, 0)
-          / 5 * pow(CustomLists.Spelunky[29 = Clam_Cost][floor(t)], save.OptionsListAccount[round(t
-          + 455)])
-        + 2 * save.OptionsListAccount[round(t + 455)]
-        + pow(save.OptionsListAccount[round(t + 455)], 1.5)
+          / 5 * pow(CustomLists.Spelunky[29 = Clam_Cost][floor(t)], OptionsListAccount_entry)
+          + 2 * OptionsListAccount_entry
+          + pow(OptionsListAccount_entry, 1.5)
     )
 ```
 
@@ -149,7 +144,7 @@ if t == 9 then 100000
 
 ### Clam_Mobs
 
-```
+```python
 min(25, 2 + save.OptionsListAccount[456])
 ```
 
@@ -159,7 +154,7 @@ min(25, 2 + save.OptionsListAccount[456])
 
 **Inputs:** `t`
 
-```
+```python
 20 * pow(10 + 3 * save.OptionsListAccount[464], t - 1)
 ```
 
@@ -167,7 +162,7 @@ min(25, 2 + save.OptionsListAccount[456])
 
 ### Clam_Respawn
 
-```
+```python
 60
 ```
 
@@ -175,7 +170,7 @@ min(25, 2 + save.OptionsListAccount[456])
 
 **Inputs:** `t`
 
-```
+```python
 if t == 999 then 1 else if t == 3 then WorkbenchStuff("MultiKillTOTAL", 0, 0) / 1000
     * CustomLists.Spelunky[28 = ClamBonuses][floor(t)]
     * save.OptionsListAccount[round(t + 455)]
@@ -188,7 +183,7 @@ if t == 999 then 1 else if t == 3 then WorkbenchStuff("MultiKillTOTAL", 0, 0) / 
 
 ### ClamPearl10x
 
-```
+```python
 if randomFloat() < 1 - 1 / (1 + Thingies("ClamBonuses", 2, 0) / 100) then 10 else 1
 ```
 
@@ -196,7 +191,7 @@ if randomFloat() < 1 - 1 / (1 + Thingies("ClamBonuses", 2, 0) / 100) then 10 els
 
 ### ClamPearlValue
 
-```
+```python
 (1 + Thingies("ClamBonuses", 0, 0))
     * (1 + Thingies("ClamBonuses", 3, 0) / 100)
     * (1 + Thingies("ClamBonuses", 7, 0) / 100)
@@ -206,7 +201,7 @@ if randomFloat() < 1 - 1 / (1 + Thingies("ClamBonuses", 2, 0) / 100) then 10 els
 
 ### ClamPromochance
 
-```
+```python
 0.5 / (2 + save.OptionsListAccount[464])
 ```
 
@@ -216,7 +211,7 @@ if randomFloat() < 1 - 1 / (1 + Thingies("ClamBonuses", 2, 0) / 100) then 10 els
 
 **Inputs:** `t`
 
-```
+```python
 if save.OptionsListAccount[464] > t then 1 else 0
 ```
 
@@ -224,7 +219,7 @@ if save.OptionsListAccount[464] > t then 1 else 0
 
 ### Clamz_HP
 
-```
+```python
 10000000000000000 * pow(30, save.OptionsListAccount[464])
 ```
 
@@ -234,21 +229,20 @@ if save.OptionsListAccount[464] > t then 1 else 0
 
 **Inputs:** `t`
 
-```
+```python
+OptionsListAccount_entry = save.OptionsListAccount[round(427 + t)]
 if t == 0:
-    return 10 * save.OptionsListAccount[round(427 + t)]
+    return 10 * OptionsListAccount_entry
 elif t == 1:
-    return round(2 * save.OptionsListAccount[round(427 + t)])
+    return round(2 * OptionsListAccount_entry)
 elif t == 2:
-    return save.OptionsListAccount[round(427 + t)]
-        / (25 + save.OptionsListAccount[round(427 + t)]) * 20
+    return OptionsListAccount_entry / (25 + OptionsListAccount_entry) * 20
 elif t == 3:
-    return round(save.OptionsListAccount[round(427 + t)])
+    return round(OptionsListAccount_entry)
 elif t == 4:
-    return round(2 * save.OptionsListAccount[round(427 + t)])
+    return round(2 * OptionsListAccount_entry)
 else:
-    return save.OptionsListAccount[round(427 + t)]
-        / (40 + save.OptionsListAccount[round(427 + t)]) * 100
+    return OptionsListAccount_entry / (40 + OptionsListAccount_entry) * 100
 ```
 
 **Reads:** `OptionsListAccount`  
@@ -257,7 +251,7 @@ else:
 
 **Inputs:** `t`
 
-```
+```python
 if t == 1 then 10000000 * pow(6, t)
     * pow(1.25, save.OptionsListAccount[round(427 + t)]) else 10000000 * pow(6, t)
     * pow(1.1, save.OptionsListAccount[round(427 + t)])
@@ -267,7 +261,7 @@ if t == 1 then 10000000 * pow(6, t)
 
 ### DailyEmperorTries
 
-```
+```python
 round(1 + save.OptionsListAccount[382])
 ```
 
@@ -275,7 +269,7 @@ round(1 + save.OptionsListAccount[382])
 
 ### DailyPOboxes
 
-```
+```python
 5 * Summoning("EventShopOwned", 21, 0)
 ```
 
@@ -285,7 +279,7 @@ round(1 + save.OptionsListAccount[382])
 
 **Inputs:** `t`, `i`
 
-```
+```python
 if i == 999
     then CustomLists.Spelunky[24 = DancingCoralBonus][floor(t)]
     else Thingies("DancingCoralBonus", t, 999)
@@ -299,7 +293,7 @@ if i == 999
 
 **Inputs:** `t`
 
-```
+```python
 CustomLists.Spelunky[22 = DancingCoralCOST][floor(t)]
     / (
         1
@@ -317,7 +311,7 @@ CustomLists.Spelunky[22 = DancingCoralCOST][floor(t)]
 
 **Inputs:** `t`
 
-```
+```python
 if t == 1
     then floor(3 + save.OptionsListAccount[round(435 + t)] / 0.25) else if t == 3
     then floor(5 + save.OptionsListAccount[round(435 + t)] / 0.05)
@@ -330,8 +324,7 @@ if t == 1
 
 **Inputs:** `t`
 
-```
-EmperorBon_entry = CustomLists.EmperorBon[2][floor(cache.DNSM.Stuff6q)]
+```python
 if cache.DNSM.EmperorBon is not set or t == -1:
     r = []
     cache.DNSM.EmperorBon = r
@@ -349,7 +342,7 @@ if cache.DNSM.EmperorBon is not set or t == -1:
     cache.DNSM.EmperorBon.push(0)
     for r in range(floor(save.OptionsListAccount[369])):
         cache.DNSM.Stuff6q = r - 48 * floor(r / 48)
-        cache.DNSM.EmperorBon[floor(EmperorBon_entry)] += CustomLists.EmperorBon[1][floor(EmperorBon_entry)]
+        cache.DNSM.EmperorBon[floor(CustomLists.EmperorBon[2][floor(cache.DNSM.Stuff6q)])] += CustomLists.EmperorBon[1][floor(CustomLists.EmperorBon[2][floor(cache.DNSM.Stuff6q)])]
 return floor(
     cache.DNSM.EmperorBon[floor(t)]
     * (
@@ -367,7 +360,7 @@ return floor(
 
 ### EventTimeToNextFreeClaimio
 
-```
+```python
 if save.OptionsListAccount[484] < 5
     then (1200 + 600 * pow(save.OptionsListAccount[484], 2))
     * pow(1.5, save.OptionsListAccount[484]) else 86400
@@ -379,7 +372,7 @@ if save.OptionsListAccount[484] < 5
 
 ### ExtraInventory
 
-```
+```python
 round(
     3
     * Summoning("EventShopOwned", 12, 0) + 8
@@ -391,7 +384,7 @@ round(
 
 ### ExtraStorage
 
-```
+```python
 round(
     12 * Summoning("EventShopOwned", 10, 0)
     + 16 * Summoning("EventShopOwned", 11, 0)
@@ -403,7 +396,7 @@ round(
 
 ### Filterslots
 
-```
+```python
 min(
     144,
     round(
@@ -420,42 +413,29 @@ min(
 
 **Inputs:** `t`, `i`
 
-```
+```python
+value = min(1.5, 0.25 + min(30000, max(0, i)) / (min(30000, max(0, i)) + 12000) * 1.5)
 if t == 0:
-    return 100 * min(1.5, 0.25 + min(30000, max(0, i))
-      / (min(30000, max(0, i)) + 12000)
-      * 1.5)
+    return 100 * value
 elif t == 1:
-    return 30 * min(1.5, 0.25 + min(30000, max(0, i))
-      / (min(30000, max(0, i)) + 12000)
-      * 1.5)
+    return 30 * value
 elif t == 2:
-    return 50 * min(1.5, 0.25 + min(30000, max(0, i))
-      / (min(30000, max(0, i)) + 12000)
-      * 1.5)
+    return 50 * value
 elif t == 3:
-    return 25 * min(1.5, 0.25 + min(30000, max(0, i))
-      / (min(30000, max(0, i)) + 12000)
-      * 1.5)
+    return 25 * value
 elif t == 4:
-    return 30 * min(1.5, 0.25 + min(30000, max(0, i))
-      / (min(30000, max(0, i)) + 12000)
-      * 1.5)
+    return 30 * value
 elif t == 5:
-    return 40 * min(1.5, 0.25 + min(30000, max(0, i))
-      / (min(30000, max(0, i)) + 12000)
-      * 1.5)
+    return 40 * value
 elif t == 6:
-    return 10 * min(1.5, 0.25 + min(30000, max(0, i))
-      / (min(30000, max(0, i)) + 12000)
-      * 1.5)
+    return 10 * value
 else:
     return 0
 ```
 
 ### FriendBonusSlots
 
-```
+```python
 round(min(20, 2 + (Companions(44 = Spearfish)
   + (2 * Companions(30 = Mr Pig) + Summoning("EventShopOwned", 22, 0)))))
 ```
@@ -466,7 +446,7 @@ round(min(20, 2 + (Companions(44 = Spearfish)
 
 **Inputs:** `t`
 
-```
+```python
 if t != -1:
     e = cache.DNSM.FrendBonzStatz is not set
 else:
@@ -495,7 +475,7 @@ return cache.DNSM.FrendBonzStatz[floor(max(0, t))]
 
 ### FriendBonusXtraMulti
 
-```
+```python
 1 + (
     100
     * Companions(30 = Mr Pig) + 25
@@ -509,7 +489,7 @@ return cache.DNSM.FrendBonzStatz[floor(max(0, t))]
 
 **Inputs:** `t`
 
-```
+```python
 save.Spelunk[15][floor(t)]
     * Ninja("NLbonuses", 21, 0)
 ```
@@ -519,7 +499,7 @@ save.Spelunk[15][floor(t)]
 
 ### GrindTimeDaily
 
-```
+```python
 floor(
     (
         10 * save.Spelunk[13][0]
@@ -535,7 +515,7 @@ floor(
 
 ### GuaranteedCrystalMobs
 
-```
+```python
 ceil(
     (1 + Summoning2("MeritocBonusz", 15, 0) / 100)
     * (1 + Thingies("LegendPTS_bonus", 37, 0) / 100)
@@ -554,7 +534,7 @@ ceil(
 
 **Inputs:** `t`
 
-```
+```python
 cache.DNSM.Stuff6q = 0
 for index in range(len(save.GetPlayersUsernames)):
     if save.PlayerDATABASE[str(save.GetPlayersUsernames[index])].CharacterClass == t:
@@ -566,7 +546,7 @@ return if cache.DNSM.Stuff6q == 1 then 1 else 0
 
 ### Have_ban_i
 
-```
+```python
 if save.BundlesReceived.ban_i == 1 then 1 else 0
 ```
 
@@ -574,7 +554,7 @@ if save.BundlesReceived.ban_i == 1 then 1 else 0
 
 ### Have_bon_f
 
-```
+```python
 if save.BundlesReceived.bon_f == 1 then 1 else 0
 ```
 
@@ -582,7 +562,7 @@ if save.BundlesReceived.bon_f == 1 then 1 else 0
 
 ### HaveW6Trophy
 
-```
+```python
 if not Utils.mapContainsValue(cache.DNSM, "STw6tr"):
     if "Trophy23" in save.Cards[1]:
         cache.DNSM.STw6tr = 1
@@ -597,7 +577,7 @@ return if cache.DNSM.STw6tr == 1 then 10 else 0
 
 **Inputs:** `t`
 
-```
+```python
 if t == 2
     then floor(3 + save.OptionsListAccount[round(419 + t)] / 8)
     else floor(1 + save.OptionsListAccount[round(419 + t)] / 20)
@@ -609,13 +589,13 @@ if t == 2
 
 **Inputs:** `t`
 
-```
+```python
 if t < 60 then round(t - 14) - 2 * floor((t - 14) / 4) else round(t - 36)
 ```
 
 ### KrukBubblesDaily
 
-```
+```python
 floor(
     Minehead("BonusQTY", 15, 0)
     + (
@@ -642,7 +622,7 @@ floor(
 
 ### KrukLottoBubble
 
-```
+```python
 0
 ```
 
@@ -650,7 +630,7 @@ floor(
 
 **Inputs:** `t`
 
-```
+```python
 round(
     save.Spelunk[18][floor(t)]
     * CustomLists.LegendTalents[floor(t)][2]
@@ -661,7 +641,7 @@ round(
 
 ### LegendPTS_owned
 
-```
+```python
 cache.DNSM.StuffingDN = 0
 for index in range(len(save.GetPlayersUsernames)):
     if save.GetPlayersUsernames[index] == save.UserInfo[0]:
@@ -693,7 +673,7 @@ return round(
 
 ### LegendPTS_spent
 
-```
+```python
 cache.DNSM.StuffingDN = 0
 for index in range(50):
     cache.DNSM.StuffingDN = round(
@@ -709,29 +689,18 @@ return cache.DNSM.StuffingDN
 
 **Inputs:** `t`
 
-```
+```python
+LegendTalents_entry = CustomLists.LegendTalents[floor(t)][1]
 if str(t) in ["2", "13", "3", "18", "5"]:
-    return floor(
-        ResearchStuff("Grid_Bonus", 130, 1)
-        + CustomLists.LegendTalents[floor(t)][1]
-    )
+    return floor(ResearchStuff("Grid_Bonus", 130, 1) + LegendTalents_entry)
 elif str(t) in ["9", "23", "33", "1", "16"]:
-    return floor(
-        ResearchStuff("Grid_Bonus", 131, 1)
-        + CustomLists.LegendTalents[floor(t)][1]
-    )
+    return floor(ResearchStuff("Grid_Bonus", 131, 1) + LegendTalents_entry)
 elif str(t) in ["20", "31", "19", "27", "8"]:
-    return floor(
-        ResearchStuff("Grid_Bonus", 132, 1)
-        + CustomLists.LegendTalents[floor(t)][1]
-    )
+    return floor(ResearchStuff("Grid_Bonus", 132, 1) + LegendTalents_entry)
 elif str(t) in ["34", "30", "29", "6", "26"]:
-    return floor(
-        ResearchStuff("Grid_Bonus", 152, 1)
-        + CustomLists.LegendTalents[floor(t)][1]
-    )
+    return floor(ResearchStuff("Grid_Bonus", 152, 1) + LegendTalents_entry)
 else:
-    return CustomLists.LegendTalents[floor(t)][1]
+    return LegendTalents_entry
 ```
 
 **Uses:** `ResearchStuff`  
@@ -741,7 +710,7 @@ else:
 
 **Inputs:** `t`
 
-```
+```python
 if t != -1:
     e = cache.DNSM.LoreEpiBon is not set
 else:
@@ -800,7 +769,7 @@ return if cache.DNSM.LoreEpiBon is set
 
 ### MaxEmperorAttemptStack
 
-```
+```python
 round(
     5 * Ninja("EmporiumBonus", 39, 0)
     + 6 * save.OptionsListAccount[382] + 5
@@ -814,7 +783,7 @@ round(
 
 **Inputs:** `t`
 
-```
+```python
 floor(
     CustomLists.OrbletMarket[floor(t)][4]
     * save.RoyalG[23][floor(t)]
@@ -827,7 +796,7 @@ floor(
 
 **Inputs:** `t`
 
-```
+```python
 cache.DNSM.Orbletcost = save.RoyalG[23][floor(t)]
   + CustomLists.OrbletMarket[floor(t)][1]
     * pow(
@@ -845,7 +814,7 @@ return if cache.DNSM.Orbletcost < 1000000
 
 **Inputs:** `t`
 
-```
+```python
 CustomLists.CoralReef[floor(t)][2]
     * pow(
         CustomLists.CoralReef[floor(t)][3],
@@ -857,7 +826,7 @@ CustomLists.CoralReef[floor(t)][2]
 
 ### ReefDayGains
 
-```
+```python
 10
     * (1 + Companions(40 = Shellslug))
     * (1 + 0.3 * Summoning("EventShopOwned", 25, 0))
@@ -887,7 +856,7 @@ CustomLists.CoralReef[floor(t)][2]
 
 **Inputs:** `t`
 
-```
+```python
 if not (cache.DNSM.RelqPoz is set and t != -1):
     cache.DNSM.RelqPoz = 0
     if "Quest105" in save.InventoryOrder:
@@ -901,7 +870,7 @@ return cache.DNSM.RelqPoz
 
 **Inputs:** `t`, `i`
 
-```
+```python
 if i == 999 then 50
     * (save.Spelunk[14][floor(t)] + 1) else 50
     * save.Spelunk[14][floor(t)]
@@ -913,7 +882,7 @@ if i == 999 then 50
 
 **Inputs:** `t`
 
-```
+```python
 if t < 24 then 0.03 * max(1, 2 - t % 2)
     * pow(0.15, save.Spelunk[14][floor(t)])
     * (1 + Ninja("NLbonuses", 17, 0) / 100)
@@ -932,7 +901,7 @@ if t < 24 then 0.03 * max(1, 2 - t % 2)
 
 **Inputs:** `t`
 
-```
+```python
 if "SummzTrz" + t in save.KRbest
     then save.KRbest["SummzTrz" + t] else 0
 ```
@@ -941,7 +910,7 @@ if "SummzTrz" + t in save.KRbest
 
 ### SumStoneType
 
-```
+```python
 cache.DNSM.Stuff6r = -1
 i = 0
 while i < len(getActorsOfType(getActorType(672))):
@@ -959,7 +928,7 @@ return cache.DNSM.Stuff6r
 
 ### SuperTalentPTS_lefttospend
 
-```
+```python
 r = Thingies("SuperTalentPTS_totaltospend", 0, 0)
 cache.DNSM.StuffingDNsup = r
 for r in range(20):
@@ -975,7 +944,7 @@ return round(cache.DNSM.StuffingDNsup)
 
 ### SuperTalentPTS_LVgiven
 
-```
+```python
 round(
     50
     + Thingies("LegendPTS_bonus", 7, 0)
@@ -987,7 +956,7 @@ round(
 
 ### SuperTalentPTS_totaltospend
 
-```
+```python
 min(
     20,
     floor(max(0, save.Lv0[0] - 400) / 100)
@@ -1000,7 +969,7 @@ min(
 
 ### SuperTalentPTS_unlockedstatus
 
-```
+```python
 if Thingies("LegendPTS_bonus", 39, 0) >= 1 then 1 else 0
 ```
 
@@ -1008,7 +977,7 @@ if Thingies("LegendPTS_bonus", 39, 0) >= 1 then 1 else 0
 
 ### TomeWish_chance
 
-```
+```python
 if save.PixelHelperActor[4].ActorEvents_229._GenInfo[86] < 0:
     return 0.008333333333333333
 elif save.PixelHelperActor[4].ActorEvents_229._GenInfo[86] == 6:
@@ -1033,13 +1002,13 @@ else:
 
 ### W7sumfightsunlocked
 
-```
+```python
 18
 ```
 
 ### XdivideforInventoryTabs
 
-```
+```python
 if save.InventorySlotsOwned < 81 then 63
     else if save.InventorySlotsOwned < 97 then 52 else 45
 ```
@@ -1048,7 +1017,7 @@ if save.InventorySlotsOwned < 81 then 63
 
 ### ZenithAutoEXPchance
 
-```
+```python
 Thingies("OrbletMarketBonus", 0, 0)
 ```
 
@@ -1058,7 +1027,7 @@ Thingies("OrbletMarketBonus", 0, 0)
 
 **Inputs:** `t`
 
-```
+```python
 floor(
     CustomLists.ZenithMarket[floor(t)][4]
     * save.Spelunk[45][floor(t)]
@@ -1071,7 +1040,7 @@ floor(
 
 **Inputs:** `t`
 
-```
+```python
 cache.DNSM.Zenithcost = save.Spelunk[45][floor(t)]
   + CustomLists.ZenithMarket[floor(t)][1]
     * pow(

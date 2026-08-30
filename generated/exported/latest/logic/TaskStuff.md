@@ -17,7 +17,7 @@
 
 ### AvailableUnlocks
 
-```
+```python
 cache.DNSM.taskppNum2 = 0
 for index in range(7):
     cache.DNSM.taskppNum = index
@@ -38,13 +38,13 @@ return round(
 
 **Inputs:** `t`
 
-```
+```python
 round(1 + floor(t / 5))
 ```
 
 ### RecipesUnlockedNUM
 
-```
+```python
 cache.DNSM.taskppNum2 = 0
 for index in range(7):
     cache.DNSM.taskppNum = index
@@ -60,7 +60,7 @@ return round(cache.DNSM.taskppNum2)
 
 **Inputs:** `t`
 
-```
+```python
 if t == 1
     then round(TaskStuff("UnlockPtsFORMULA", save.PixelHelperActor[6].ActorEvents_312._GenINFO[18], "0"))
     else round(TaskStuff("UnlockPtsFORMULA", round(save.PixelHelperActor[6].ActorEvents_312._GenINFO[18]
@@ -74,7 +74,7 @@ if t == 1
 
 ### UnlockColumnsOpened
 
-```
+```python
 cache.DNSM.taskppNum3 = 1
 for index in range(6):
     if round(save.PixelHelperActor[6].ActorEvents_312._GenINFO[20][index] - TaskStuff("RecipesUnlockedNUM", 0, "0")) <= 0
@@ -90,7 +90,7 @@ return round(cache.DNSM.taskppNum3)
 
 ### UnlockPtsOwned
 
-```
+```python
 if TaskStuff("UnlockPtsFORMULA", 1, "0") > save.Tasks[4][0]:
     return 0
 for index in range(150):

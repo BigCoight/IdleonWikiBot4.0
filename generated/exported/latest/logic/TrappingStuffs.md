@@ -15,7 +15,7 @@
 
 ### BaseQTY
 
-```
+```python
 cache.DNSM.TrappoLotHdn = 0
 for index in range(10):
     cache.DNSM.TrappoLotHdn += max(0, save.QuestComplete["Lord_of_the_Hunt"
@@ -47,7 +47,7 @@ return floor(
 
 ### CollectAllPCT
 
-```
+```python
 cache.DNSM.TrappingDNcm = 0
 if Talent(1, 310 = EAGLE EYE) > 0:
     return max(
@@ -80,7 +80,7 @@ return cache.DNSM.TrappingDNcm
 
 ### CollectAllPCTexp
 
-```
+```python
 cache.DNSM.TrappingDNcm = 0
 if min(Talent(2, 310 = EAGLE EYE), 99) > 0:
     return max(40, min(Talent(2, 310 = EAGLE EYE), 99))
@@ -102,7 +102,7 @@ return cache.DNSM.TrappingDNcm
 
 **Inputs:** `t`
 
-```
+```python
 cache.DNSM.TrappingDNcm = 0
 for index in range(len(CustomLists.TrappingInfo)):
     if t == CustomLists.TrappingInfo[index][0]:

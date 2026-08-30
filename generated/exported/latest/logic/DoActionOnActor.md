@@ -14,7 +14,7 @@
 
 **Inputs:** `t`, `i` (read, then reused as a counter), `r`
 
-```
+```python
 if "BigPick" == r:
     cache.DNSM.ExtraMinEff = 1 + i / 100
 if randomFloatBetween(0, 1) < RunCodeOfTypeXforThingY("ChanceToHarvest", "Mining")

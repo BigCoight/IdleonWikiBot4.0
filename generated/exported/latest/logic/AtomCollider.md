@@ -18,7 +18,7 @@
 
 **Inputs:** `t`
 
-```
+```python
 if "Tutorial" in getCurrentSceneName():
     return 0
 if cache.DNSM.AtomBonCalc1 is not set:
@@ -55,13 +55,13 @@ return cache.DNSM.AtomBonDN
 
 **Inputs:** `t`, `i`
 
-```
+```python
 floor(i / 1000000000 * (t + 1) * pow(1.04, t) * 100)
 ```
 
 ### AtomMaxLv
 
-```
+```python
 round(
     20
     + 10 * GamingStatType("SuperBitType", 23, 0)
@@ -74,7 +74,7 @@ round(
 
 ### AtomsAvailableAtAll
 
-```
+```python
 round(
     11
     + min(1, Windwalker("CompassBonus", 47, 0))
@@ -88,7 +88,7 @@ round(
 
 ### AtomsUnlocked
 
-```
+```python
 if "Tutorial" in getCurrentSceneName() then 0
     else save.PixelHelperActor[23].ActorEvents_577._GenINFO[112]
 ```

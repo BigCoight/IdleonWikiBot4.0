@@ -23,7 +23,7 @@
 
 **Inputs:** `t`, `i`
 
-```
+```python
 if "zFishingD" != getCurrentSceneName():
     save.OptionsListAccount[137] = 1
 cache.DNSM.RandomEventqDNz = 1
@@ -109,7 +109,7 @@ while e < floor(cache.DNSM.RandomEventqDNz):
 
 ### BottleIslandBonus
 
-```
+```python
 if save.BundlesReceived.bun_p == 1
     then GetBribeBonus("31" = Bottle Service)
       + (10 * save.OptionsListAccount[164]
@@ -129,7 +129,7 @@ if save.BundlesReceived.bun_p == 1
 
 ### EventType
 
-```
+```python
 FirebaseStorage.makeRandom(round(floor(save.TimeAway.GlobalTime / 3600)
   + FirebaseStorage.getServerVarLoad("RandEvntHr")))
 cache.DNSM.RandomEventqDN = FirebaseStorage.getRandom()
@@ -153,7 +153,7 @@ else:
 
 **Inputs:** `t`
 
-```
+```python
 if cache.DNSM.FracIsBn is set
     then cache.DNSM.FracIsBn[floor(t)] else 0
 ```
@@ -162,7 +162,7 @@ if cache.DNSM.FracIsBn is set
 
 ### KillReqForPTYspawn
 
-```
+```python
 round(
     (10 + save.CurrentMap / 2)
     * ceil(save.CurrentMap / 50)
@@ -175,7 +175,7 @@ round(
 
 **Inputs:** `t`
 
-```
+```python
 if t == 0:
     return 1 + save.OptionsListAccount[228]
         / (300 + save.OptionsListAccount[228])
@@ -210,7 +210,7 @@ else:
 
 **Inputs:** `t`
 
-```
+```python
 cache.DNSM.RandomEventqDL = []
 cache.DNSM.RandomEventqDT = []
 if t in (0, 1, 3, 4):
@@ -255,7 +255,7 @@ else:
 
 **Inputs:** `t`
 
-```
+```python
 if t >= len(save.GetPlayersUsernames):
     return 0
 if save.GetPlayersUsernames[floor(t)] == save.UserInfo[0]:
@@ -304,7 +304,7 @@ else:
 
 **Inputs:** `t`
 
-```
+```python
 if "zFishingD" == getCurrentSceneName() then floor(100 * pow(1, 1.5))
   / 100 else floor(100 * pow(max(1, t), 1.5))
   / 100
@@ -314,7 +314,7 @@ if "zFishingD" == getCurrentSceneName() then floor(100 * pow(1, 1.5))
 
 **Inputs:** `t`
 
-```
+```python
 floor(
     100 * pow(max(1, t), 0.177)
     + 5 * save.OptionsListAccount[166]

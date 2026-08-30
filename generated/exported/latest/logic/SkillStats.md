@@ -16,7 +16,7 @@
 
 ### AllBaseSkillEff
 
-```
+```python
 Breeding("ShinyBonusS", "Nah", 22, -1)
   + StampBonus("BaseAllEff") + Divinity("BlesssBonus", 2, 0)
   + cache.DNSM.BoxRewards["20b"]
@@ -28,7 +28,7 @@ Breeding("ShinyBonusS", "Nah", 22, -1)
 
 ### AllEfficiencies
 
-```
+```python
 (
     1
     + (
@@ -95,7 +95,7 @@ Breeding("ShinyBonusS", "Nah", 22, -1)
 
 ### AllSkillxpMULTI
 
-```
+```python
 (1 + Summoning2("MeritocBonusz", 10, 0) / 100)
     * (1 + Thingies("LegendPTS_bonus", 20, 0) / 100)
     * (1 + Companions(32 = Whale))
@@ -105,7 +105,7 @@ Breeding("ShinyBonusS", "Nah", 22, -1)
 
 ### AllSkillxpz
 
-```
+```python
 cache.DNSM.StarSigns.SkillEXP + (
     2 * RunCodeOfTypeXforThingY("CardLv", "springEvent2")
     + (
@@ -158,7 +158,7 @@ cache.DNSM.StarSigns.SkillEXP + (
 
 ### TownProdSpeedPCT
 
-```
+```python
 Talent(
     1, 269 = BROKEN TIME
 ) + cache.DNSM.StarSigns.TownSkillSpd

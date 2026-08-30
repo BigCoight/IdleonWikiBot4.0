@@ -15,7 +15,7 @@
 
 **Inputs:** `t` (read, then reused as a counter)
 
-```
+```python
 n = cache.DNSM
 if cache.DNSM.UnqCardzCol is not set or t == -1:
     cache.DNSM.UnqCardzCol = 0
@@ -36,7 +36,7 @@ return cache.DNSM.UnqCardzCol
 
 ### UniqueCardsInGame
 
-```
+```python
 if cache.DNSM.UnqCardzInGame is not set:
     cache.DNSM.UnqCardzInGame = 0
     for index in range(len(CustomLists.CardStuff)):

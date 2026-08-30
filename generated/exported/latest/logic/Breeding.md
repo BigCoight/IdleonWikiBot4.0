@@ -31,16 +31,16 @@
 
 **Inputs:** `i`, `s`
 
-```
-RANDOlist_entry = CustomLists.RANDOlist[54 = BaseBreedChance][floor(CustomLists.PetStats[floor(i)][floor(s)][5])]
+```python
+BaseBreedChance_entry = CustomLists.RANDOlist[54 = BaseBreedChance][floor(CustomLists.PetStats[floor(i)][floor(s)][5])]
 if save.PixelHelperActor[22].ActorEvents_548._GenINFO[49] == 1:
     return if i > 1 then (1 + save.OptionsListAccount[126] / 100)
       * pow(0.92, s + 8 * (i - 1))
-        * (0.000001 + 0.002 / max(1, RANDOlist_entry)) else (1
+        * (0.000001 + 0.002 / max(1, BaseBreedChance_entry)) else (1
           + save.OptionsListAccount[126]
-          / 100) * (0.000001 + 0.002 / max(1, RANDOlist_entry))
+          / 100) * (0.000001 + 0.002 / max(1, BaseBreedChance_entry))
 elif s + 2 > save.Breeding[1][floor(i)]:
-    return 1 / max(1, RANDOlist_entry)
+    return 1 / max(1, BaseBreedChance_entry)
 else:
     return 1
 ```
@@ -53,7 +53,7 @@ else:
 
 **Inputs:** `i`, `s`
 
-```
+```python
 if i == 0 and s == 0:
     return if save.Exp0[11] == 0
         and save.Lv0[11] == 1 then 1
@@ -69,7 +69,7 @@ else:
 
 ### BreedabilitySpdMulti
 
-```
+```python
 (
     1
     + (
@@ -91,7 +91,7 @@ else:
 
 **Inputs:** `t`
 
-```
+```python
 if t.indexOf("Crystal") == 0 then ArbitraryCode("CrystalEmbiggener") else 1
 ```
 
@@ -103,7 +103,7 @@ if t.indexOf("Crystal") == 0 then ArbitraryCode("CrystalEmbiggener") else 1
 
 ### FenceYardSlots
 
-```
+```python
 round(
     5
     + save.Breeding[2][4]
@@ -117,15 +117,12 @@ round(
 
 **Inputs:** `i`, `s`
 
-```
-(10 + (5 + s + save.Breeding[floor(i + 4)][floor(s)]) + pow(max(s - 3, 1), 1.7))
+```python
+Breeding_entry = save.Breeding[floor(i + 4)][floor(s)]
+return (10 + (5 + s + Breeding_entry) + pow(max(s - 3, 1), 1.7))
   * pow(max(s + 1 - 6, 1), 1.12)
-    * pow(
-        1.052 + 0.01
-        * floor(save.Breeding[floor(i + 4)][floor(s)] / 10),
-        save.Breeding[floor(i + 4)][floor(s)]
-    )
-    * max(0.01, 1 - Breeding("PetUpgBONUS", "0", 1, 0) / 100)
+  * pow(1.052 + 0.01 * floor(Breeding_entry / 10), Breeding_entry)
+  * max(0.01, 1 - Breeding("PetUpgBONUS", "0", 1, 0) / 100)
 ```
 
 **Uses:** `Breeding`  
@@ -133,7 +130,7 @@ round(
 
 ### maxTerritoryScroll
 
-```
+```python
 min(
     20
     + save.Summon[3][2],
@@ -147,7 +144,7 @@ min(
 
 **Inputs:** `i`
 
-```
+```python
 if cache.DNSM.CalcTalentMAP.arena > i then 1 else 0
 ```
 
@@ -155,7 +152,7 @@ if cache.DNSM.CalcTalentMAP.arena > i then 1 else 0
 
 ### PetBattleSlots
 
-```
+```python
 round(
     2
     + Breeding("PetArenaBonus", "0", 0, 0)
@@ -171,7 +168,7 @@ round(
 
 **Inputs:** `i`
 
-```
+```python
 cache.DNSM.PetszzBrDN1 = pow(
     4
     * save.Lv0[11]
@@ -192,7 +189,7 @@ return cache.DNSM.PetszzBrDN1
 
 **Inputs:** `i`
 
-```
+```python
 if "Tutorial" not in getCurrentSceneName():
     r = cache.DNSM
     if cache.DNSM.ShinyBonusS is not set:
@@ -200,15 +197,15 @@ if "Tutorial" not in getCurrentSceneName():
         r.ShinyBonusS = new StringMap()
         for index in range(4):
             cache.DNSM.PetszzBrDNq = index
-            for index2 in range(len(CustomLists.PetStats[floor(cache.DNSM.PetszzBrDNq)])):
-                if save.Breeding[floor(22 + cache.DNSM.PetszzBrDNq)][index2] > 0:
+            for o in range(len(CustomLists.PetStats[floor(cache.DNSM.PetszzBrDNq)])):
+                if save.Breeding[floor(22 + cache.DNSM.PetszzBrDNq)][o] > 0:
                     r = cache.DNSM
-                    r.PetszzBrDN2 = CustomLists.RANDOlist[90][floor(CustomLists.PetStats[floor(cache.DNSM.PetszzBrDNq)][index2][5])]
+                    r.PetszzBrDN2 = CustomLists.RANDOlist[90][floor(CustomLists.PetStats[floor(cache.DNSM.PetszzBrDNq)][o][5])]
                     r = cache.DNSM.ShinyBonusS
-                    index2 = cache.DNSM.ShinyBonusS[str(cache.DNSM.PetszzBrDN2)]
-                      + round(Breeding("SpecialPassives", "Lv", cache.DNSM.PetszzBrDNq, index2)
+                    o = cache.DNSM.ShinyBonusS[str(cache.DNSM.PetszzBrDN2)]
+                      + round(Breeding("SpecialPassives", "Lv", cache.DNSM.PetszzBrDNq, o)
                       * CustomLists.RANDOlist[92][floor(cache.DNSM.PetszzBrDN2)])
-                    r[str(cache.DNSM.PetszzBrDN2)] = index2
+                    r[str(cache.DNSM.PetszzBrDN2)] = o
     return cache.DNSM.ShinyBonusS[str(i)]
 return 0
 ```
@@ -218,7 +215,7 @@ return 0
 
 ### ShinySpdMulti
 
-```
+```python
 (
     1
     + (
@@ -240,7 +237,7 @@ return 0
 
 **Inputs:** `t` (read, then reused as a counter), `i`, `s`
 
-```
+```python
 if "Lv" == t:
     cache.DNSM.PetszzBrDN1 = 1
     for index in range(19):
@@ -264,7 +261,7 @@ else:
 
 **Inputs:** `i`, `s`
 
-```
+```python
 if s == 42 then i else if save.PixelHelperActor[22].ActorEvents_548._GenINFO[10] == 14.5 and i == 14.5 then 14 else round(i
   + floor((i + 86.1) / 100))
 ```
@@ -277,7 +274,7 @@ if s == 42 then i else if save.PixelHelperActor[22].ActorEvents_548._GenINFO[10]
 
 **Inputs:** `i`, `s`
 
-```
+```python
 if cache.DNSM.PetszzBrTOTALKITCHEN is not set:
     for index in range(10):
         cache.DNSM.PetszzBrDN1 = index
@@ -318,20 +315,20 @@ return (1 + 10 * save.GemItemsPurchased[119] / 100)
 
 **Inputs:** `t` (read, then reused as a counter)
 
-```
-if "UsingEggInv" == t:
-    cache.DNSM.PetszzBrDN1 = 0
-    for index in range(floor(3 + (Breeding("PetUpgBONUS", "0", 2, 0) + (save.GemItemsPurchased[119] + save.Tasks[2][3][2])))):
-        if save.Breeding[0][index] == 0
-            or save.Breeding[0][round(3 + (Breeding("PetUpgBONUS", "0", 2, 0) + (save.GemItemsPurchased[119] + save.Tasks[2][3][2])) - 1)] != 0:
-            cache.DNSM.PetszzBrDN1 = round(cache.DNSM.PetszzBrDN1 + 1)
-    return cache.DNSM.PetszzBrDN1
-return round(
-    3
-    + Breeding("PetUpgBONUS", "0", 2, 0)
+```python
+GemItemsPurchased_value = 3 + (
+    Breeding("PetUpgBONUS", "0", 2, 0)
     + save.GemItemsPurchased[119]
     + save.Tasks[2][3][2]
 )
+if "UsingEggInv" == t:
+    cache.DNSM.PetszzBrDN1 = 0
+    for index in range(floor(GemItemsPurchased_value)):
+        if save.Breeding[0][index] == 0
+            or save.Breeding[0][round(GemItemsPurchased_value - 1)] != 0:
+            cache.DNSM.PetszzBrDN1 = round(cache.DNSM.PetszzBrDN1 + 1)
+    return cache.DNSM.PetszzBrDN1
+return round(GemItemsPurchased_value)
 ```
 
 **Uses:** `Breeding`  
@@ -339,7 +336,7 @@ return round(
 
 ### TotalTimeForEgg
 
-```
+```python
 7200
     / (
         1
@@ -359,7 +356,7 @@ return round(
 
 ### TotPetsFound
 
-```
+```python
 save.PixelHelperActor[22].ActorEvents_548._GenINFO[110]
 ```
 

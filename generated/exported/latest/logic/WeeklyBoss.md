@@ -15,7 +15,7 @@
 
 ### BossHPmax
 
-```
+```python
 CustomLists.WeeklyBOSS[floor(WeeklyBoss("BossID", 0))][4]
     * pow(
         CustomLists.WeeklyBOSS[floor(WeeklyBoss("BossID", 0))][5],
@@ -28,7 +28,7 @@ CustomLists.WeeklyBOSS[floor(WeeklyBoss("BossID", 0))][4]
 
 ### BossID
 
-```
+```python
 max(
     0,
     min(
@@ -47,7 +47,7 @@ max(
 
 ### BossTask
 
-```
+```python
 save.PixelHelperActor[24].ActorEvents_623._GenINFO[38][floor(save.OptionsListAccount[185])]
 ```
 
@@ -57,7 +57,7 @@ save.PixelHelperActor[24].ActorEvents_623._GenINFO[38][floor(save.OptionsListAcc
 
 ### TaskQTY
 
-```
+```python
 PlayerDATABASE_entry = save.PlayerDATABASE[str(save.GetPlayersUsernames[floor(save.OptionsListAccount[185])])]
 if save.OptionsListAccount[185] >= len(save.GetPlayersUsernames):
     return 0

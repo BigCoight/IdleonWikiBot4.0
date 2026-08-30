@@ -14,21 +14,19 @@
 
 **Inputs:** `t` (read, then reused as a counter), `i` (read, then reused as a counter)
 
-```
+```python
+UserInfo_entry = str(save.UserInfo[0])
 if t == 0:
     if i >= 14:
         if randomInt(1, 1) == 1:
             e = save.OtherPlayers
-            i = e[str(save.UserInfo[0])].ActorEvents_20._PlayerNode
+            i = e[UserInfo_entry].ActorEvents_20._PlayerNode
             e = save.OtherPlayers
-            s = e[str(save.UserInfo[0])].getXCenter() - 16
+            s = e[UserInfo_entry].getXCenter() - 16
             e = save.OtherPlayers
-            s += 45 * (2 * e[str(save.UserInfo[0])].ActorEvents_20._PlayerDirection - 1)
+            s += 45 * (2 * e[UserInfo_entry].ActorEvents_20._PlayerDirection - 1)
             e = save.OtherPlayers
-            DropSomething(
-                "PalmTreeD", 1, 0, 0, 0, i, 0, s,
-                e[str(save.UserInfo[0])].ActorEvents_20._PlayerNode
-            )
+            DropSomething("PalmTreeD", 1, 0, 0, 0, i, 0, s, e[UserInfo_entry].ActorEvents_20._PlayerNode)
     else:
         Engine.engine.gameAttributes.DummyText = "etcPixelDropLol"
         Engine.engine.gameAttributes.dummyDamageDealt = 0
@@ -81,16 +79,13 @@ elif t == 2:
     if i >= 17:
         if 0.8 + (i - 17) / 50 > randomFloat():
             e = save.OtherPlayers
-            i = e[str(save.UserInfo[0])].ActorEvents_20._PlayerNode
+            i = e[UserInfo_entry].ActorEvents_20._PlayerNode
             e = save.OtherPlayers
-            s = e[str(save.UserInfo[0])].getXCenter() - 16
+            s = e[UserInfo_entry].getXCenter() - 16
             e = save.OtherPlayers
-            s += 45 * (2 * e[str(save.UserInfo[0])].ActorEvents_20._PlayerDirection - 1)
+            s += 45 * (2 * e[UserInfo_entry].ActorEvents_20._PlayerDirection - 1)
             e = save.OtherPlayers
-            DropSomething(
-                "Tree7D", 1, 0, 0, 0, i, 0, s,
-                e[str(save.UserInfo[0])].ActorEvents_20._PlayerNode
-            )
+            DropSomething("Tree7D", 1, 0, 0, 0, i, 0, s, e[UserInfo_entry].ActorEvents_20._PlayerNode)
     else:
         Engine.engine.gameAttributes.DummyText = "etcPixelDropLol"
         Engine.engine.gameAttributes.dummyDamageDealt = 0

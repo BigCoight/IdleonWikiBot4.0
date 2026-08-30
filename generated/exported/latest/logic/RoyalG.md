@@ -74,7 +74,7 @@
 
 ### ActiveKillClear
 
-```
+```python
 if RoyalG("ArmoryUpgBonus", 58, 0) >= 1
     then (1 + RoyalG("ArmoryUpgBonus", 58, 0) / 100)
     * RoyalG("XtraClearKillz", 0, 0) else 0
@@ -86,7 +86,7 @@ if RoyalG("ArmoryUpgBonus", 58, 0) >= 1
 
 **Inputs:** `t`
 
-```
+```python
 save.RoyalG[2][floor(t)]
     * CustomLists.ArmoryUpg[floor(t)][5]
 ```
@@ -97,7 +97,7 @@ save.RoyalG[2][floor(t)]
 
 **Inputs:** `t`
 
-```
+```python
 if save.RoyalG[2][46] < 3
     and CustomLists.Research[43 = ArmoryUpgCost][floor(t)] == 46
     or save.RoyalG[2][58] < 1
@@ -116,7 +116,7 @@ if save.RoyalG[2][46] < 3
 
 ### ArmoryUpgTotal
 
-```
+```python
 if cache.DNSM.rArmoryTotLV is not set:
     cache.DNSM.rArmoryTotLV = 0
     for index in range(len(CustomLists.ArmoryUpg)):
@@ -128,7 +128,7 @@ return cache.DNSM.rArmoryTotLV
 
 ### ArmoryUpgUNLOCKED
 
-```
+```python
 cache.DNSM.rArmoryDN = 0
 for index in range(len(CustomLists.ArmoryUpg)):
     if RoyalG("ArmoryUpgTotal", 0, 0) >= CustomLists.ArmoryUpg[index][6]:
@@ -143,7 +143,7 @@ return round(min(cache.DNSM.rArmoryDN, len(CustomLists.Research[43 = ArmoryUpgCo
 
 **Inputs:** `t`, `i`
 
-```
+```python
 cache.DNSM.rBarXPdn2 = 1
 if len(save.RoyalMaps[floor(i)]) > 3 and save.RoyalMaps[floor(i)][12] >= 1:
     cache.DNSM.rBarXPdn2 = 2 * cache.DNSM.rBarXPdn2
@@ -169,7 +169,7 @@ return RoyalG("BarExpRate_Base", t, 1)
 
 **Inputs:** `t`
 
-```
+```python
 cache.DNSM.rBarXPdn = 1 + Thingies("OrbletMarketBonus", 6, 0) / 100
 if t == 4:
     cache.DNSM.rBarXPdn *= (1 + Spelunk("ShopUpgBonus", 65, 0) / 100)
@@ -184,13 +184,13 @@ return (1 + RoyalG("UnitSpecEffect", ["1", "3", "5", "6", "7"][floor(t)], 0) / 1
 
 ### CanWeDoubleConnect
 
-```
+```python
 1
 ```
 
 ### GEDunlocked
 
-```
+```python
 if RoyalG("ArmoryUpgBonus", 57, 0) >= 1 then 1 else 0
 ```
 
@@ -198,7 +198,7 @@ if RoyalG("ArmoryUpgBonus", 57, 0) >= 1 then 1 else 0
 
 ### GuardianRoyalRadius
 
-```
+```python
 180
 ```
 
@@ -206,7 +206,7 @@ if RoyalG("ArmoryUpgBonus", 57, 0) >= 1 then 1 else 0
 
 **Inputs:** `t` (read, then reused as a counter)
 
-```
+```python
 if t != 120
     and t != 216
     and t != 306
@@ -229,7 +229,7 @@ return if t then 0 else 1
 
 **Inputs:** `t`
 
-```
+```python
 if len(save.RoyalMaps[floor(t)]) < 2 then 0
     else min(RoyalG("OutpostEXPrank", t, 4), 1)
 ```
@@ -239,7 +239,7 @@ if len(save.RoyalMaps[floor(t)]) < 2 then 0
 
 ### KingdomEnabled
 
-```
+```python
 if save.CharacterClass == 16 then 1 else 0
 ```
 
@@ -249,7 +249,7 @@ if save.CharacterClass == 16 then 1 else 0
 
 **Inputs:** `t`
 
-```
+```python
 if t == 0
     and RoyalG("ArmoryUpgBonus", 30, 0) == 1 or t == 1
     and RoyalG("ArmoryUpgBonus", 31, 0) == 1 or t == 2
@@ -262,7 +262,7 @@ if t == 0
 
 **Inputs:** `t`
 
-```
+```python
 if t == 0:
     return if save.RoyalG[2][27] >= 1 then 1 else 0
 elif t == 1:
@@ -281,7 +281,7 @@ else:
 
 ### MapOutpostBarUnlockedTot
 
-```
+```python
 cache.DNSM.rArmoryDN = 0
 for index in range(10):
     cache.DNSM.rArmoryDN = round(
@@ -296,7 +296,7 @@ return cache.DNSM.rArmoryDN
 
 ### MapWorldsUnlocked
 
-```
+```python
 round(
     1
     + RoyalG("ArmoryUpgBonus", 2, 0)
@@ -315,7 +315,7 @@ round(
 
 **Inputs:** `t`
 
-```
+```python
 1 / (1000 + 300 * pow(t, 2))
     * max(1, getbonus2(1, 232, -1))
     * (
@@ -335,7 +335,7 @@ round(
 
 ### OrbletMultiDrop
 
-```
+```python
 Talent(1, 234 = LIL' ORBLETS) + SushiStuff("RoG_BonusQTY", 59, 0)
 ```
 
@@ -345,7 +345,7 @@ Talent(1, 234 = LIL' ORBLETS) + SushiStuff("RoG_BonusQTY", 59, 0)
 
 **Inputs:** `i`
 
-```
+```python
 if i == 0 then 12 else if i == 1 then 2 else 1
 ```
 
@@ -353,7 +353,7 @@ if i == 0 then 12 else if i == 1 then 2 else 1
 
 **Inputs:** `t`, `i`
 
-```
+```python
 if i == 4 then 100000 * pow(10, t) else if i == 2 then (50 + 50 * t)
   * pow(1.6, t) else (10 + 5 * t)
   * pow(1.3, t)
@@ -363,7 +363,7 @@ if i == 4 then 100000 * pow(10, t) else if i == 2 then (50 + 50 * t)
 
 **Inputs:** `t`, `i`
 
-```
+```python
 cache.DNSM.rArmoryDN = 0
 while save.RoyalMaps[floor(t)][round(3 + i)] >= RoyalG("OutpostEXPformula", cache.DNSM.rArmoryDN, i):
     cache.DNSM.rArmoryDN = round(cache.DNSM.rArmoryDN + 1)
@@ -379,7 +379,7 @@ return cache.DNSM.rArmoryDN
 
 **Inputs:** `t`, `i`
 
-```
+```python
 cache.DNSM.rArmoryDN = 0
 while save.RoyalMaps[floor(t)][round(3 + i)] >= RoyalG("OutpostEXPformula", cache.DNSM.rArmoryDN, i):
     cache.DNSM.rArmoryDN = round(cache.DNSM.rArmoryDN + 1)
@@ -398,7 +398,7 @@ return RoyalG(
 
 **Inputs:** `t`, `i`
 
-```
+```python
 cache.DNSM.rArmoryDN = 0
 while save.RoyalMaps[floor(t)][round(3 + i)] >= RoyalG("OutpostEXPformula", cache.DNSM.rArmoryDN, i):
     cache.DNSM.rArmoryDN = round(cache.DNSM.rArmoryDN + 1)
@@ -418,7 +418,7 @@ return if cache.DNSM.rArmoryDN == 0 then 0
 
 **Inputs:** `t`
 
-```
+```python
 if str(t) in CustomMaps.RG_KillReq
     then CustomMaps.RG_KillReq[str(t)] else 3
     * (25 + 5 * t + CustomLists.MapDetails[floor(t)][0][0]
@@ -432,7 +432,7 @@ if str(t) in CustomMaps.RG_KillReq
 
 **Inputs:** `t`, `i`
 
-```
+```python
 if t == 0:
     return 1
 elif t == 1:
@@ -447,7 +447,7 @@ else:
 
 **Inputs:** `t`
 
-```
+```python
 cache.DNSM.rArmoryPTS = 0
 if len(save.RoyalMaps[floor(t)]) > 3:
     cache.DNSM.rArmoryPTS = 2 + (
@@ -484,7 +484,7 @@ return cache.DNSM.rArmoryPTS
 
 ### OutpostPurifyBonus
 
-```
+```python
 200 + RoyalG("ArmoryUpgBonus", 1, 0)
 ```
 
@@ -494,7 +494,7 @@ return cache.DNSM.rArmoryPTS
 
 **Inputs:** `t`
 
-```
+```python
 floor(min(999, 80 + Thingies("OrbletMarketBonus", 8, 0)
   + (RoyalG("OutpostLV_Bonuses", 1, 1)
   * (save.RoyalMaps[floor(t)][1] / (save.RoyalMaps[floor(t)][1] + 100))
@@ -508,7 +508,7 @@ floor(min(999, 80 + Thingies("OrbletMarketBonus", 8, 0)
 
 **Inputs:** `t`
 
-```
+```python
 125
     * (1 + Companions(141 = Coralcave Guardian))
     * (
@@ -590,20 +590,18 @@ floor(min(999, 80 + Thingies("OrbletMarketBonus", 8, 0)
 
 **Inputs:** `t`
 
-```
+```python
 if save.RoyalG[3][2] == t:
+    RoyalG_value = 1 + max(1, RoyalG("TotalStatz", 4, 0) - 6)
+        / (40 + max(1, RoyalG("TotalStatz", 4, 0) - 6))
     if t == 0:
-        return 1 + max(1, RoyalG("TotalStatz", 4, 0) - 6)
-            / (40 + max(1, RoyalG("TotalStatz", 4, 0) - 6)) * 10
+        return RoyalG_value * 10
     elif t == 1:
-        return 1 + max(1, RoyalG("TotalStatz", 4, 0) - 6)
-            / (40 + max(1, RoyalG("TotalStatz", 4, 0) - 6)) * 2
+        return RoyalG_value * 2
     elif t == 2:
-        return 1 + max(1, RoyalG("TotalStatz", 4, 0) - 6)
-            / (40 + max(1, RoyalG("TotalStatz", 4, 0) - 6))
+        return RoyalG_value
     elif t == 3:
-        return 1 + max(1, RoyalG("TotalStatz", 4, 0) - 6)
-            / (40 + max(1, RoyalG("TotalStatz", 4, 0) - 6)) * 4
+        return RoyalG_value * 4
     else:
         return 1
 else:
@@ -617,7 +615,7 @@ else:
 
 **Inputs:** `t`
 
-```
+```python
 if t == 1
     then round(RoyalG("ArmoryUpgBonus", 42, 0)) else if t == 2
     then round(RoyalG("ArmoryUpgBonus", 44, 0)) else 999
@@ -627,7 +625,7 @@ if t == 1
 
 ### OutpostTypesUnlocked
 
-```
+```python
 round(
     1
     + min(1, RoyalG("ArmoryUpgBonus", 42, 0))
@@ -641,7 +639,7 @@ round(
 
 **Inputs:** `t`
 
-```
+```python
 min(9, min(6, 1 + save.RoyalMaps[floor(t)][0]))
 ```
 
@@ -649,7 +647,7 @@ min(9, min(6, 1 + save.RoyalMaps[floor(t)][0]))
 
 ### ParchmentDouble
 
-```
+```python
 RoyalG("ArmoryUpgBonus", 39, 0) / 100
 ```
 
@@ -657,7 +655,7 @@ RoyalG("ArmoryUpgBonus", 39, 0) / 100
 
 ### ParchmentDrop
 
-```
+```python
 if RoyalG("ArmoryUpgBonus", 37, 0) >= 1 then 0.001
     * (
         1
@@ -673,7 +671,7 @@ if RoyalG("ArmoryUpgBonus", 37, 0) >= 1 then 0.001
 
 ### ParchmentRecycle
 
-```
+```python
 min(0.75, RoyalG("ArmoryUpgBonus", 40, 0) / 100)
 ```
 
@@ -683,7 +681,7 @@ min(0.75, RoyalG("ArmoryUpgBonus", 40, 0) / 100)
 
 **Inputs:** `t`, `i`
 
-```
+```python
 if i == 0:
     return floor(max(0, RoyalG("OutpostEXPrank", t, 2)) / 4)
       + min(1, save.RoyalMaps[floor(t)][12])
@@ -702,7 +700,7 @@ else:
 
 ### RatDMG
 
-```
+```python
 (10 + RoyalG("ArmoryUpgBonus", 35, 0))
     * (1 + RoyalG("ArmoryUpgBonus", 36, 0) / 100)
 ```
@@ -711,7 +709,7 @@ else:
 
 ### RatResp
 
-```
+```python
 max(
     5, 60
     / (
@@ -730,7 +728,7 @@ max(
 
 **Inputs:** `t`
 
-```
+```python
 5
     * CustomLists.RoyalResources[floor(t)][2]
     * pow(1.5, save.RoyalG[5][floor(t)]) * pow(5, floor(t / 20))
@@ -740,7 +738,7 @@ max(
 
 ### ResNodes_LVUP
 
-```
+```python
 if RoyalG("ArmoryUpgBonus", 0, 0) >= 1 then 1 else 0
 ```
 
@@ -748,13 +746,13 @@ if RoyalG("ArmoryUpgBonus", 0, 0) >= 1 then 1 else 0
 
 ### ResNodes_LVUPbon
 
-```
+```python
 25
 ```
 
 ### RI_chance
 
-```
+```python
 Talent(1, 229 = REGAL INTERVENTION) / 100
     * (1 + Thingies("OrbletMarketBonus", 5, 0) / 100)
 ```
@@ -763,7 +761,7 @@ Talent(1, 229 = REGAL INTERVENTION) / 100
 
 ### RI_mobs
 
-```
+```python
 floor(
     Talent(2, 229 = REGAL INTERVENTION)
     + 10 * RoyalG(
@@ -779,7 +777,7 @@ floor(
 
 ### SavageCollection
 
-```
+```python
 5 * (1 + RoyalG("ArmoryUpgBonus", 69, 0) / 100)
 ```
 
@@ -789,7 +787,7 @@ floor(
 
 **Inputs:** `t`
 
-```
+```python
 2
     * (
         300 * save.RoyalG[22][floor(t)]
@@ -804,7 +802,7 @@ floor(
 
 **Inputs:** `t`
 
-```
+```python
 10 * (t + 1) * pow(5, save.RoyalG[22][floor(t)])
 ```
 
@@ -812,13 +810,13 @@ floor(
 
 ### SF_maxLV
 
-```
+```python
 3
 ```
 
 ### SF_unlocked
 
-```
+```python
 if RoyalG("ArmoryUpgBonus", 78, 0) >= 1 then 1 else 0
 ```
 
@@ -828,9 +826,9 @@ if RoyalG("ArmoryUpgBonus", 78, 0) >= 1 then 1 else 0
 
 **Inputs:** `t`
 
-```
-save.PixelHelperActor[5].ActorEvents_232._ItemsAndStorageOWNED["RGshard"
-  + CustomLists.StatueInfo[floor(t)][4]]
+```python
+save.PixelHelperActor[5].ActorEvents_232._ItemsAndStorageOWNED[("RGshard"
+  + CustomLists.StatueInfo[floor(t)][4])]
 ```
 
 **Reads:** `CustomLists`, `PixelHelperActor`  
@@ -841,7 +839,7 @@ save.PixelHelperActor[5].ActorEvents_232._ItemsAndStorageOWNED["RGshard"
 
 **Inputs:** `t`
 
-```
+```python
 if save.RoyalG[0][floor(t)] == 0:
     return if save.PixelHelperActor[5].ActorEvents_232._ItemsAndStorageOWNED["RGshard"
       + t] >= RoyalG("Statue_Cost", 0, 0) then 1 else 0
@@ -858,7 +856,7 @@ else:
 
 ### Statue_Cost
 
-```
+```python
 1
 ```
 
@@ -866,7 +864,7 @@ else:
 
 **Inputs:** `t`
 
-```
+```python
 if save.RoyalG[0][floor(t)] == 0 then 0
     else (1 + RoyalG("ArmoryUpgBonus", 45, 0) / 100)
     * (
@@ -883,7 +881,7 @@ if save.RoyalG[0][floor(t)] == 0 then 0
 
 **Inputs:** `t`
 
-```
+```python
 1 + RoyalG("SF_bonus", t, 0) / 100
 ```
 
@@ -893,7 +891,7 @@ if save.RoyalG[0][floor(t)] == 0 then 0
 
 **Inputs:** `t`
 
-```
+```python
 if save.RoyalG[0][floor(t)] == 0 then 1
   / "25 50 100 250 500 1000 2500 10000".split(" ")[floor(t)] else 1
     / (10 * ceil((25 + 15 * pow(t, 2))
@@ -908,7 +906,7 @@ if save.RoyalG[0][floor(t)] == 0 then 1
 
 **Inputs:** `t`
 
-```
+```python
 s = cache.DNSM
 if cache.DNSM.TotKngdSt is not set:
     s = cache.DNSM
@@ -956,23 +954,23 @@ return cache.DNSM.TotKngdSt[str(t)]
 
 **Inputs:** `t`
 
-```
+```python
 s = cache.DNSM
 if cache.DNSM.RG_suppo is not set:
     s = cache.DNSM
     o = new StringMap()
     s.RG_suppo = o
-    for index in range(len(save.RoyalMaps)):
-        if len(save.RoyalMaps[index]) >= 3 and save.RoyalMaps[index][10] == 1:
+    for temp in range(len(save.RoyalMaps)):
+        if len(save.RoyalMaps[temp]) >= 3 and save.RoyalMaps[temp][10] == 1:
             s = cache.DNSM.RG_suppo
-            r = str(round(save.RoyalMaps[index][8] - 1000))
+            r = str(round(save.RoyalMaps[temp][8] - 1000))
             o = cache.DNSM.RG_suppo
-            s[r] = o[str(round(save.RoyalMaps[index][8] - 1000))] + 1
+            s[r] = o[str(round(save.RoyalMaps[temp][8] - 1000))] + 1
             s = cache.DNSM.RG_suppo
-            r = str(round(save.RoyalMaps[index][9] - 1000))
+            r = str(round(save.RoyalMaps[temp][9] - 1000))
             o = cache.DNSM.RG_suppo
-            index = str(round(save.RoyalMaps[index][9] - 1000))
-            s[r] = o[index] + 1
+            temp = str(round(save.RoyalMaps[temp][9] - 1000))
+            s[r] = o[temp] + 1
 s = cache.DNSM.RG_suppo
 return if cache.DNSM.RG_suppo[str(t)] is set
     then cache.DNSM.RG_suppo[str(t)] else 0
@@ -984,7 +982,7 @@ return if cache.DNSM.RG_suppo[str(t)] is set
 
 **Inputs:** `t`, `i`
 
-```
+```python
 s = cache.DNSM
 if cache.DNSM.TotUnitzAllMapz is not set:
     s = cache.DNSM
@@ -1019,7 +1017,7 @@ return cache.DNSM.TotUnitzAllMapz[str(t)][floor(i)]
 
 **Inputs:** `t`
 
-```
+```python
 if t == 0:
     return 50 + RoyalG("ArmoryUpgBonus", 19, 0)
 elif t == 1:
@@ -1048,7 +1046,7 @@ else:
 
 **Inputs:** `t`
 
-```
+```python
 if t == 0
     then round(min(4, 1 + (min(1, RoyalG("ArmoryUpgBonus", 27, 0))
       + min(1, RoyalG("ArmoryUpgBonus", 28, 0))
@@ -1059,7 +1057,7 @@ if t == 0
 
 ### XtraClearKillz
 
-```
+```python
 max(1, getbonus2(1, 231, -1))
     * (
         1
@@ -1074,7 +1072,7 @@ max(1, getbonus2(1, 231, -1))
 
 ### Yi_OutpostInfo
 
-```
+```python
 round(68 - 6 * RoyalG("MapOutpostBarUnlockedTot", 0, 0))
 ```
 

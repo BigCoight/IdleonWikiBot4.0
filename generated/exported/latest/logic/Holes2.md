@@ -52,7 +52,7 @@
 
 ### CanWeAfford_Fountain
 
-```
+```python
 if save.Holes[9][round(30 + min(9, floor(save.Holes[7][15]
   / 5)))] >= Holes("Fountain_OpalCost", 0, 0) then 1 else 0
 ```
@@ -64,7 +64,7 @@ if save.Holes[9][round(30 + min(9, floor(save.Holes[7][15]
 
 **Inputs:** `t`, `i`
 
-```
+```python
 if save.Holes[9][round(30 + CustomLists.HoleFountUPG[floor(t)][floor(i)][3])] >= Holes2("Cost_FountainUPG", t, i) then 1 else 0
 ```
 
@@ -75,7 +75,7 @@ if save.Holes[9][round(30 + CustomLists.HoleFountUPG[floor(t)][floor(i)][3])] >=
 
 **Inputs:** `t`
 
-```
+```python
 if save.Holes[11][56] >= Holes("TempleTorchCost", t, 0) then 1 else 0
 ```
 
@@ -84,7 +84,7 @@ if save.Holes[11][56] >= Holes("TempleTorchCost", t, 0) then 1 else 0
 
 ### CanWeBreakAll
 
-```
+```python
 if Holes("B_UPG", 69, 1) == 1 then 1 else 0
 ```
 
@@ -94,25 +94,19 @@ if Holes("B_UPG", 69, 1) == 1 then 1 else 0
 
 **Inputs:** `t`, `i`
 
-```
+```python
+Holes_entry = save.Holes[31][floor(t)][floor(i)]
 HoleFountUPG_entry = CustomLists.HoleFountUPG[floor(t)][floor(i)][4]
-return if HoleFountUPG_entry == 1 then (save.Holes[31][floor(t)][floor(i)]
-  + HoleFountUPG_entry)
-    * pow(
-        CustomLists.HoleFountUPG[floor(t)][floor(i)][5],
-        save.Holes[31][floor(t)][floor(i)]
-    ) else HoleFountUPG_entry
-    * pow(
-        CustomLists.HoleFountUPG[floor(t)][floor(i)][5],
-        save.Holes[31][floor(t)][floor(i)]
-    )
+return if HoleFountUPG_entry == 1 then (Holes_entry + HoleFountUPG_entry)
+    * pow(CustomLists.HoleFountUPG[floor(t)][floor(i)][5], Holes_entry) else HoleFountUPG_entry
+    * pow(CustomLists.HoleFountUPG[floor(t)][floor(i)][5], Holes_entry)
 ```
 
 **Reads:** `CustomLists`, `Holes`  
 
 ### Fount_CurrencyKEEP
 
-```
+```python
 0.1 + Holes2("Fountain_BonTOT", 0, 8)
     / (100 + Holes2("Fountain_BonTOT", 0, 8)) * 0.5
 ```
@@ -121,7 +115,7 @@ return if HoleFountUPG_entry == 1 then (save.Holes[31][floor(t)][floor(i)]
 
 ### Fount_GenerateCoin
 
-```
+```python
 r = []
 cache.DNSM.FountDL1 = r
 cache.DNSM.FountDL1.push(0)
@@ -157,7 +151,7 @@ return if len(cache.DNSM.FountDL1) > 0
 
 **Inputs:** `t`, `i`
 
-```
+```python
 if i == 0:
     if t < 4:
         return 131 + 69 * round(t)
@@ -181,7 +175,7 @@ else:
 
 **Inputs:** `t`, `i`
 
-```
+```python
 temp = cache.DNSM
 if cache.DNSM.FountBonT is not set or t == -1:
     r = []
@@ -206,7 +200,7 @@ return if t == -1 then 0 else round(cache.DNSM.FountBonT[floor(t)][floor(i)])
 
 ### Fountain_OpalCost
 
-```
+```python
 100
     * pow(1 + save.Holes[7][15], 1.5)
     * pow(4.8, save.Holes[7][15])
@@ -218,18 +212,17 @@ return if t == -1 then 0 else round(cache.DNSM.FountBonT[floor(t)][floor(i)])
 
 **Inputs:** `t`, `i`
 
-```
-HoleFountUPG_entry = CustomLists.HoleFountUPG[floor(t)][floor(i)][1]
-return if HoleFountUPG_entry == -1
-    or save.Holes[31][floor(t)][floor(HoleFountUPG_entry)] >= 10 or t == 0 and (i == 14 or i == 2)
-    and save.Holes[31][floor(t)][floor(HoleFountUPG_entry)] >= 1 then 1 else 0
+```python
+if CustomLists.HoleFountUPG[floor(t)][floor(i)][1] == -1
+    or save.Holes[31][floor(t)][floor(CustomLists.HoleFountUPG[floor(t)][floor(i)][1])] >= 10 or t == 0 and (i == 14 or i == 2)
+    and save.Holes[31][floor(t)][floor(CustomLists.HoleFountUPG[floor(t)][floor(i)][1])] >= 1 then 1 else 0
 ```
 
 **Reads:** `CustomLists`, `Holes`  
 
 ### Fountain_WatersOwned
 
-```
+```python
 min(
     2, min(1, save.Holes[31][0][0])
     + min(1, save.Holes[31][1][0])
@@ -241,7 +234,7 @@ min(
 
 ### FountainBar_ActiveSpdMulti
 
-```
+```python
 1 + min(4, 4 * Holes2("Fountain_BonTOT", 0, 12))
   + Holes2("Fountain_BonTOT", 0, 12)
   / 100
@@ -253,7 +246,7 @@ min(
 
 **Inputs:** `t`
 
-```
+```python
 if t == 0:
     return if Holes("CavernsOwned", 0, 0) >= 15 then 1 else 0
 elif t == 1:
@@ -270,7 +263,7 @@ else:
 
 **Inputs:** `t`
 
-```
+```python
 if t == 0 then 7200 else if t == 1 then 36000 else 90000
 ```
 
@@ -278,7 +271,7 @@ if t == 0 then 7200 else if t == 1 then 36000 else 90000
 
 **Inputs:** `t`
 
-```
+```python
 if t == 0 then (1 + Holes2("Fountain_BonTOT", 0, 9) / 100)
     * (1 + ArcadeBonus(68 = +{% Fountain Speed) / 100) else 1
 ```
@@ -287,7 +280,7 @@ if t == 0 then (1 + Holes2("Fountain_BonTOT", 0, 9) / 100)
 
 ### Gambit_SummoningDoublersLeft
 
-```
+```python
 cache.DNSM.HoleozDNSumDumb = 0
 for index in range(len(save.Holes[28])):
     if save.Holes[28][index] != -1:
@@ -309,7 +302,8 @@ return max(
 
 **Inputs:** `t`
 
-```
+```python
+GambitBonuses_entry = str(CustomLists.HolesInfo[71 = GambitBonuses][floor(t)])
 if "Tutorial" in getCurrentSceneName()
     or Holes("GambitPts", 777, 0) < Holes("GambitPtsREQ", t, 0):
     return 0
@@ -321,11 +315,10 @@ elif t == 0:
             + (getLOG(Holes("GambitPts", 777, 0)) - 1)
         )
     )
-elif str(CustomLists.HolesInfo[71 = GambitBonuses][floor(t)]).split("|")[1] == 1:
-    return str(CustomLists.HolesInfo[71 = GambitBonuses][floor(t)]).split("|")[0]
-        * getLOG(Holes("GambitPts", 777, 0))
+elif GambitBonuses_entry.split("|")[1] == 1:
+    return GambitBonuses_entry.split("|")[0] * getLOG(Holes("GambitPts", 777, 0))
 else:
-    return str(CustomLists.HolesInfo[71 = GambitBonuses][floor(t)]).split("|")[0]
+    return GambitBonuses_entry.split("|")[0]
 ```
 
 **Uses:** `Holes`, `Log2`, `getLOG`, `split`  
@@ -335,7 +328,7 @@ else:
 
 **Inputs:** `t`
 
-```
+```python
 if t == 0 or Holes("B_UPG", round(88 + t), 1) == 1 then 1 else 0
 ```
 
@@ -345,7 +338,8 @@ if t == 0 or Holes("B_UPG", round(88 + t), 1) == 1 then 1 else 0
 
 **Inputs:** `t`
 
-```
+```python
+Holes_entry = save.Holes[11][round(t + 65)]
 if t == 99:
     return Holes("GambitPts", 0, 0)
       + (Holes("GambitPts", 1, 0) + (Holes("GambitPts", 2, 0)
@@ -354,19 +348,13 @@ elif t == 777:
     return Holes("GambitPts", 99, 0)
         * Holes("GambitPTSmulti", 0, 0)
 elif t == 0:
-    return 100
-        * (
-            save.Holes[11][round(t + 65)]
-            + 3 * floor(save.Holes[11][round(t + 65)] / 10)
-            + 10 * floor(save.Holes[11][round(t + 65)] / 60)
-        )
+    return 100 * (Holes_entry + (3
+      * floor(Holes_entry / 10) + 10
+      * floor(Holes_entry / 60)))
 else:
-    return 200
-        * (
-            save.Holes[11][round(t + 65)]
-            + 3 * floor(save.Holes[11][round(t + 65)] / 10)
-            + 10 * floor(save.Holes[11][round(t + 65)] / 60)
-        )
+    return 200 * (Holes_entry + (3
+      * floor(Holes_entry / 10) + 10
+      * floor(Holes_entry / 60)))
 ```
 
 **Uses:** `Holes`  
@@ -374,7 +362,7 @@ else:
 
 ### GambitPTSmulti
 
-```
+```python
 1 + (
     Holes("MeasurementBonusTOTAL", 13, 0)
     + Holes("StudyBolaiaBonuses", 13, 0)
@@ -392,13 +380,13 @@ else:
 
 **Inputs:** `t`
 
-```
+```python
 2000 + 1000 * (t + 1) * (1 + t / 5) * pow(1.26, t)
 ```
 
 ### HolezBucketGoldMult
 
-```
+```python
 1 + Holes2("Fountain_BonTOT", 0, 15) / 100
 ```
 
@@ -406,7 +394,7 @@ else:
 
 ### HolezBucketGoldOwned
 
-```
+```python
 round(
     max(0, min(1, Holes2("Fountain_BonTOT", 0, 15)))
     + min(Holes("B_UPG", 104, 1), 1)
@@ -419,7 +407,7 @@ round(
 
 **Inputs:** `t`
 
-```
+```python
 save.Holes[24][floor(t)]
     * str(CustomLists.HolesInfo[67 = JarCollectibleBonus][floor(t)]).split("|")[1]
     * (1 + Thingies("LegendPTS_bonus", 29, 0) / 100)
@@ -432,7 +420,7 @@ save.Holes[24][floor(t)]
 
 **Inputs:** `t`
 
-```
+```python
 if t == 0:
     return if save.Holes[9][21] >= 1000 then randomInt(0, 2)
         else if save.Holes[9][20] >= 100 then randomInt(0, 1) else 0
@@ -454,7 +442,7 @@ else:
 
 ### LeastOpalsInVillager
 
-```
+```python
 r = save.Holes[3][0]
 cache.DNSM.holzLestOpz = r
 for r in range(len(save.Holes[1])):
@@ -467,7 +455,7 @@ return cache.DNSM.holzLestOpz
 
 ### MaxCoinz
 
-```
+```python
 round(
     Holes2("SpacesOwned", 0, 0)
     * Holes2("MaxStackSize", 0, 0)
@@ -478,7 +466,7 @@ round(
 
 ### MaxStackSize
 
-```
+```python
 min(
     50, 3
     + Holes("B_UPG", 97, 3)
@@ -491,7 +479,7 @@ min(
 
 ### SpacesOwned
 
-```
+```python
 min(16, 1 + Holes2("Fountain_BonTOT", 0, 10))
 ```
 
@@ -501,25 +489,20 @@ min(16, 1 + Holes2("Fountain_BonTOT", 0, 10))
 
 **Inputs:** `t`, `i`
 
-```
+```python
+Holes_entry = save.Holes[26][floor(t)]
 if "Tutorial" in getCurrentSceneName():
     return 0
 elif i == 99:
-    return if save.Holes[26][floor(t)] >= 1 then 1 else 0
+    return if Holes_entry >= 1 then 1 else 0
 elif t == 9:
-    return if save.Holes[26][floor(t)] >= 1
-        then 50 + save.Holes[26][floor(t)]
-        * CustomLists.HolesInfo[70 = StudyBolaiaBonuses][floor(t)] else 0
+    return if Holes_entry >= 1 then 50
+      + Holes_entry * CustomLists.HolesInfo[70 = StudyBolaiaBonuses][floor(t)] else 0
 elif t == 3:
-    return if save.Holes[26][floor(t)] >= 1
-        then min(
-            32, 12
-            + save.Holes[26][floor(t)]
-            * CustomLists.HolesInfo[70 = StudyBolaiaBonuses][floor(t)]
-        ) else 0
+    return if Holes_entry >= 1 then min(32, 12
+      + Holes_entry * CustomLists.HolesInfo[70 = StudyBolaiaBonuses][floor(t)]) else 0
 else:
-    return save.Holes[26][floor(t)]
-        * CustomLists.HolesInfo[70 = StudyBolaiaBonuses][floor(t)]
+    return Holes_entry * CustomLists.HolesInfo[70 = StudyBolaiaBonuses][floor(t)]
 ```
 
 **Reads:** `CustomLists`, `Holes`  
@@ -528,7 +511,7 @@ else:
 
 **Inputs:** `t`
 
-```
+```python
 4000 * pow(1.25, save.Holes[26][floor(t)]) * pow(1.5, floor(t / 5))
 ```
 
@@ -536,7 +519,7 @@ else:
 
 ### TempleExtraTorches
 
-```
+```python
 Holes("BellBonuss", 5, 0) + (Holes("StudyBolaiaBonuses", 14, 0)
   + Holes("B_UPG", 77, 25))
 ```
@@ -547,7 +530,7 @@ Holes("BellBonuss", 5, 0) + (Holes("StudyBolaiaBonuses", 14, 0)
 
 **Inputs:** `t`
 
-```
+```python
 if t == 0 then 1 + 10
     * save.Holes[11][57] / 100 else if t == 1 then 0.05
     * Holes("TempleTorchBonuses", 0, 0)
@@ -563,7 +546,7 @@ if t == 0 then 1 + 10
 
 **Inputs:** `t`
 
-```
+```python
 if t == 0 then 3
     * pow(1.075, save.Holes[11][57]) + save.Holes[11][57] else if t == 1
     then max(5, save.Holes[11][56] / 4) else 10
@@ -575,7 +558,7 @@ if t == 0 then 3
 
 ### W_attempts
 
-```
+```python
 if save.PixelHelperActor[25].ActorEvents_670._GenINFO[210] == 1 then 30
     else round(
         5
@@ -592,7 +575,7 @@ if save.PixelHelperActor[25].ActorEvents_670._GenINFO[210] == 1 then 30
 
 ### W_attemptsGainPerRound
 
-```
+```python
 if save.PixelHelperActor[25].ActorEvents_670._GenINFO[210] == 1 then 0
     else round(
         2
@@ -608,7 +591,7 @@ if save.PixelHelperActor[25].ActorEvents_670._GenINFO[210] == 1 then 0
 
 ### W_instamatches
 
-```
+```python
 if save.PixelHelperActor[25].ActorEvents_670._GenINFO[210] == 1 then 0
     else round(
         4
@@ -624,7 +607,7 @@ if save.PixelHelperActor[25].ActorEvents_670._GenINFO[210] == 1 then 0
 
 ### W_timePerMatch
 
-```
+```python
 if save.PixelHelperActor[25].ActorEvents_670._GenINFO[210] == 1 then 1000 else 12.6
 ```
 
@@ -634,7 +617,7 @@ if save.PixelHelperActor[25].ActorEvents_670._GenINFO[210] == 1 then 1000 else 1
 
 ### Wisdom_OpalRewardChanceDEC
 
-```
+```python
 min(
     0.5,
     pow(0.5, save.Holes[7][12])
@@ -647,7 +630,7 @@ min(
 
 ### XtraMushKillz
 
-```
+```python
 1 + Holes("StudyBolaiaBonuses", 8, 0) / 100
 ```
 

@@ -25,7 +25,7 @@
 
 **Inputs:** `t`, `i` (read, then reused as a counter)
 
-```
+```python
 if i == 99:
     if t == 0:
         return getLOG(save.CookMaster[1][3])
@@ -65,7 +65,7 @@ return CustomLists.RandoListo2[8 = BonusAmountcook][floor(t)]
 
 **Inputs:** `t`
 
-```
+```python
 1 + 100
     * save.CookMaster[0][floor(t)]
     / (save.CookMaster[0][floor(t)] + 5) / 100
@@ -75,7 +75,7 @@ return CustomLists.RandoListo2[8 = BonusAmountcook][floor(t)]
 
 ### ExpRateCook
 
-```
+```python
 2
     * (1 + Summoning2("BonusAmountcook", 0, 99) / 100)
     * (1 + Summoning2("BonusAmountcook", 1, 99) / 100)
@@ -101,7 +101,7 @@ return CustomLists.RandoListo2[8 = BonusAmountcook][floor(t)]
 
 ### ExpReqCook
 
-```
+```python
 100
     * pow(2.5, save.CookMaster[1][0])
     * pow(5, max(0, save.CookMaster[1][0] - 40))
@@ -111,13 +111,13 @@ return CustomLists.RandoListo2[8 = BonusAmountcook][floor(t)]
 
 ### fillerio
 
-```
+```python
 0
 ```
 
 ### isMasteryUnlocked
 
-```
+```python
 if save.Rift[0] > 58
     or Companions(87 = Rift Spooker) > 0.1 then 1 else 0
 ```
@@ -129,7 +129,7 @@ if save.Rift[0] > 58
 
 **Inputs:** `t`
 
-```
+```python
 if "GemShop" == getCurrentSceneName()
     or "Tutorial" in getCurrentSceneName()
     or "PlayerSelect" == getCurrentSceneName() then 0
@@ -143,7 +143,7 @@ if "GemShop" == getCurrentSceneName()
 
 ### MeritocBonuszMulti
 
-```
+```python
 if save.KillsLeft2Advance[250][0] <= 0
     then (1 + Companions(161 = Poppy) / 100)
     * (
@@ -164,7 +164,7 @@ if save.KillsLeft2Advance[250][0] <= 0
 
 ### MeritocCanVote
 
-```
+```python
 if save.OptionsListAccount[472] == 1 then 1 else 0
 ```
 
@@ -172,7 +172,7 @@ if save.OptionsListAccount[472] == 1 then 1 else 0
 
 ### PtsLeftCook_P
 
-```
+```python
 cache.DNSM.CookMastDN = 0
 for index in range(len(save.CookMaster[2])):
     cache.DNSM.CookMastDN = round(
@@ -198,7 +198,7 @@ return max(
 
 ### PtsLeftCook_Y
 
-```
+```python
 cache.DNSM.CookMastDN = 0
 for index in range(len(save.CookMaster[0])):
     cache.DNSM.CookMastDN = round(
@@ -228,7 +228,7 @@ return max(
 
 **Inputs:** `t`
 
-```
+```python
 "0 1 5 10 25 100 150 250 500".split(" ")[floor(t)]
 ```
 

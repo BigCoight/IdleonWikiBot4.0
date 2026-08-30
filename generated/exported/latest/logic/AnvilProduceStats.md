@@ -21,7 +21,7 @@
 
 ### Cap
 
-```
+```python
 round(min(2000000000, MaxCapacity("bCraft") * (2 + 0.1 * save.AnvilPAstats[5])))
 ```
 
@@ -32,7 +32,7 @@ round(min(2000000000, MaxCapacity("bCraft") * (2 + 0.1 * save.AnvilPAstats[5])))
 
 ### Costs1
 
-```
+```python
 round(
     (pow(save.AnvilPAstats[1], 3) + 50)
     * (1 + save.AnvilPAstats[1] / 100)
@@ -44,7 +44,7 @@ round(
 
 ### Costs2
 
-```
+```python
 round(
     (
         pow(save.AnvilPAstats[2] + 1, 1.5)
@@ -58,13 +58,13 @@ round(
 
 ### LvUps
 
-```
+```python
 1
 ```
 
 ### ProdExpBonus
 
-```
+```python
 cache.DNSM.AnvilPAxpDN = (1 + 3 * save.AnvilPAstats[3] / 100)
     * SkillStats("SmithingEXPmulti")
 return if cache.DNSM.AnvilPAxpDN < 20
@@ -81,7 +81,7 @@ return if cache.DNSM.AnvilPAxpDN < 20
 
 ### ProdSpdBonus
 
-```
+```python
 (
     1
     + (
@@ -108,7 +108,7 @@ return if cache.DNSM.AnvilPAxpDN < 20
 
 ### ProdSpdBonusFromAGI
 
-```
+```python
 if TotalStats("AGI") < 1000:
     t = (pow(TotalStats("AGI") + 1, 0.37) - 1) / 40
 else:
@@ -124,7 +124,7 @@ return 1 + cache.DNSM.ProdAGIspd
 
 ### ProductionSpeed
 
-```
+```python
 AnvilProduceStats("ProdSpdBonus")
     * (1 + SkillStats("TownProdSpeedPCT") / 100)
 ```
@@ -135,7 +135,7 @@ AnvilProduceStats("ProdSpdBonus")
 
 ### QuickDespositALL
 
-```
+```python
 cache.DNSM.AnvilPAqd = 0
 for index in range(len(save.AnvilPA)):
     cache.DNSM.AnvilPAqd2 = -1
@@ -173,12 +173,12 @@ return round(cache.DNSM.AnvilPAqd)
 
 ### QuickDespositALLautoALL
 
-```
+```python
 cache.DNSM.AnvilPAqd = 0
-e = save.PlayerDATABASE
+u = keys(save.PlayerDATABASE)
 g = 0
 while g < len(u):
-    l = keys(e)[g++]
+    l = u[g++]
     for index in range(len(save.PlayerDATABASE[str(l)].AnvilPA)):
         cache.DNSM.AnvilPAqd2 = -1
         cache.DNSM.AnvilPAqd3 = index

@@ -14,11 +14,10 @@
 
 ### ArcaneUpgTotal
 
-```
+```python
 if cache.DNSM.ArcaneTotLV is not set:
     cache.DNSM.ArcaneTotLV = 0
-    for index in range(len(CustomLists.ArcaneUpg)): # walks save.Arcane[0..len(CustomLists.ArcaneUpg)
-      - 1]
+    for index in range(len(CustomLists.ArcaneUpg)): # walks save.Arcane[0..len(CustomLists.ArcaneUpg) - 1]
         cache.DNSM.ArcaneTotLV += save.Arcane[index]
 return cache.DNSM.ArcaneTotLV
 ```
@@ -27,7 +26,7 @@ return cache.DNSM.ArcaneTotLV
 
 ### ArcaneUpgUNLOCKED
 
-```
+```python
 cache.DNSM.ArcaneDN = 0
 for index in range(len(CustomLists.ArcaneUpg)):
     if ArcaneType("ArcaneUpgTotal", 0, 0) >= CustomLists.ArcaneUpg[index][6]:
@@ -40,7 +39,7 @@ return cache.DNSM.ArcaneDN
 
 ### TesseractArcanist
 
-```
+```python
 if GetBuffBonuses(585, 1) >= 0.1
     and save.NONdummies[68] == 1
     and save.BuffsActive[save.PixelHelperActor[2].ActorEvents_167._BuffIDsOn.indexOf(585)][1] > 100 then 1 else 0

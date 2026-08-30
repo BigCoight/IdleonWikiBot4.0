@@ -26,7 +26,7 @@
 
 ### GalleryBonusMulti
 
-```
+```python
 1 + (
     3 * save.Spelunk[13][4]
     + 10 * chipBonuses("troph")
@@ -44,7 +44,7 @@
 
 ### GalleryBonusSystemON
 
-```
+```python
 if save.KillsLeft2Advance[250][0] <= 0 then 1 else 0
 ```
 
@@ -52,7 +52,7 @@ if save.KillsLeft2Advance[250][0] <= 0 then 1 else 0
 
 ### HatrackBonusMulti
 
-```
+```python
 1 + (
     len(save.Spelunk[46])
     + Companions(31 = Wild Boar)
@@ -69,7 +69,7 @@ if save.KillsLeft2Advance[250][0] <= 0 then 1 else 0
 
 **Inputs:** `t` (read, then reused as a counter)
 
-```
+```python
 if t != -1:
     n = cache.DNSM
     i = cache.DNSM.GalleryNametagBonTOT is not set
@@ -79,35 +79,35 @@ if i:
     n = cache.DNSM
     s = new StringMap()
     n.GalleryNametagBonTOT = s
-    for index in range(len(save.Spelunk[17])):
-        if save.Spelunk[17][index] >= 1:
-            cache.DNSM.GalleryDN1 = index
+    for temp in range(len(save.Spelunk[17])):
+        if save.Spelunk[17][temp] >= 1:
+            cache.DNSM.GalleryDN1 = temp
             cache.DNSM.GalleryDT = "1,1.6,2,2.3,2.5"
             n = cache.DNSM
-            n.GalleryDN2 = str(cache.DNSM.GalleryDT).split(",")[floor(min(4, round(save.Spelunk[17][index]
+            n.GalleryDN2 = str(cache.DNSM.GalleryDT).split(",")[floor(min(4, round(save.Spelunk[17][temp]
               - 1)))]
             s = cache.DNSM
             n = cache.DNSM.GalleryDN2
                 * Gallery("GalleryBonusMulti", 0, 0)
             s.GalleryDN2 = n
-            cache.DNSM.GalleryDT2 = if index == 6 then "EquipmentNametag6b" else "EquipmentNametag"
-              + index
-            for index2 in range(2):
-                index = save.ItemDefinitionsGET
+            cache.DNSM.GalleryDT2 = if temp == 6 then "EquipmentNametag6b" else "EquipmentNametag"
+              + temp
+            for index in range(2):
+                temp = save.ItemDefinitionsGET
                 n = str(cache.DNSM.GalleryDT2)
-                if "0" != index[n]["UQ" + round(index2 + 1) + "txt"]:
+                if "0" != temp[n]["UQ" + round(index + 1) + "txt"]:
                     n = cache.DNSM.GalleryNametagBonTOT
                     o = save.ItemDefinitionsGET
                     s = str(cache.DNSM.GalleryDT2)
-                    s = str(o[s]["UQ" + round(index2 + 1) + "txt"])
+                    s = str(o[s]["UQ" + round(index + 1) + "txt"])
                     u = cache.DNSM.GalleryNametagBonTOT
                     d = save.ItemDefinitionsGET
                     o = u[str(d[str(cache.DNSM.GalleryDT2)]["UQ"
-                      + round(index2 + 1) + "txt"])]
+                      + round(index + 1) + "txt"])]
                     d = cache.DNSM.GalleryDN2
-                    index = save.ItemDefinitionsGET
-                    d = o + d * index[str(cache.DNSM.GalleryDT2)]["UQ"
-                      + round(index2 + 1) + "val"]
+                    temp = save.ItemDefinitionsGET
+                    d = o + d * temp[str(cache.DNSM.GalleryDT2)]["UQ"
+                      + round(index + 1) + "val"]
                     n[s] = d
             cache.DNSM.GalleryDT = "Weapon_Power,STR,AGI,WIS,LUK,Defence"
             for o in range(len(str(cache.DNSM.GalleryDT).split(","))):
@@ -117,9 +117,9 @@ if i:
                 u = b[str(str(cache.DNSM.GalleryDT).split(",")[o])]
                 d = cache.DNSM.GalleryDN2
                 b = save.ItemDefinitionsGET
-                index = b[str(cache.DNSM.GalleryDT2)]
-                index = u + d * index[str(str(cache.DNSM.GalleryDT).split(",")[o])]
-                s[n] = index
+                temp = b[str(cache.DNSM.GalleryDT2)]
+                temp = u + d * temp[str(str(cache.DNSM.GalleryDT).split(",")[o])]
+                s[n] = temp
 return 1
 ```
 
@@ -130,7 +130,7 @@ return 1
 
 **Inputs:** `t` (read, then reused as a counter)
 
-```
+```python
 if t != -1:
     n = cache.DNSM
     i = cache.DNSM.PremHatBonTOT is not set
@@ -140,30 +140,30 @@ if i:
     n = cache.DNSM
     s = new StringMap()
     n.PremHatBonTOT = s
-    for index in range(len(save.Spelunk[46])):
+    for temp in range(len(save.Spelunk[46])):
         n = cache.DNSM
-        s = save.Spelunk[46][index]
+        s = save.Spelunk[46][temp]
         n.GalleryDT2 = s
-        for index2 in range(2):
+        for index in range(2):
             s = save.ItemDefinitionsGET
             n = str(cache.DNSM.GalleryDT2)
-            if "0" != s[n]["UQ" + round(index2 + 1) + "txt"]:
-                index = cache.DNSM.PremHatBonTOT
+            if "0" != s[n]["UQ" + round(index + 1) + "txt"]:
+                temp = cache.DNSM.PremHatBonTOT
                 n = save.ItemDefinitionsGET
                 s = str(cache.DNSM.GalleryDT2)
-                s = str(n[s]["UQ" + round(index2 + 1) + "txt"])
+                s = str(n[s]["UQ" + round(index + 1) + "txt"])
                 o = cache.DNSM.PremHatBonTOT
                 u = save.ItemDefinitionsGET
                 n = o[str(u[str(cache.DNSM.GalleryDT2)]["UQ"
-                  + round(index2 + 1) + "txt"])]
+                  + round(index + 1) + "txt"])]
                 o = Gallery("HatrackBonusMulti", 0, 0)
                 d = save.ItemDefinitionsGET
                 d = n + o * d[str(cache.DNSM.GalleryDT2)]["UQ"
-                  + round(index2 + 1) + "val"]
-                index[s] = d
+                  + round(index + 1) + "val"]
+                temp[s] = d
         cache.DNSM.GalleryDT = "Weapon_Power,STR,AGI,WIS,LUK,Defence"
         for o in range(len(str(cache.DNSM.GalleryDT).split(","))):
-            index = cache.DNSM.PremHatBonTOT
+            temp = cache.DNSM.PremHatBonTOT
             n = str(str(cache.DNSM.GalleryDT).split(",")[o])
             s = cache.DNSM.PremHatBonTOT
             d = str(str(cache.DNSM.GalleryDT).split(",")[o])
@@ -172,7 +172,7 @@ if i:
             b = save.ItemDefinitionsGET
             b = b[str(cache.DNSM.GalleryDT2)]
             d += u * b[str(str(cache.DNSM.GalleryDT).split(",")[o])]
-            index[n] = d
+            temp[n] = d
 return 1
 ```
 
@@ -183,7 +183,7 @@ return 1
 
 **Inputs:** `t` (read, then reused as a counter)
 
-```
+```python
 if t != -1:
     n = cache.DNSM
     i = cache.DNSM.GalleryTrophyBonTOT is not set
@@ -193,8 +193,8 @@ if i:
     n = cache.DNSM
     s = new StringMap()
     n.GalleryTrophyBonTOT = s
-    for index in range(len(save.Spelunk[16])):
-        cache.DNSM.GalleryDN1 = index
+    for temp in range(len(save.Spelunk[16])):
+        cache.DNSM.GalleryDN1 = temp
         cache.DNSM.GalleryDN2 = 0.3
         if cache.DNSM.GalleryDN1 >= 48:
             if Gallery("PodiumsOwned_Lv4", 0, 0) > cache.DNSM.GalleryDN1 - 48:
@@ -210,27 +210,27 @@ if i:
             * Gallery("GalleryBonusMulti", 0, 0)
         n.GalleryDN2 = s
         if save.Spelunk[16][floor(cache.DNSM.GalleryDN1)] >= 1:
-            for index2 in range(2):
+            for index in range(2):
                 s = save.ItemDefinitionsGET
                 n = "Trophy" + round(save.Spelunk[16][floor(cache.DNSM.GalleryDN1)])
-                if "0" != s[n]["UQ" + round(index2 + 1) + "txt"]:
-                    index = cache.DNSM.GalleryTrophyBonTOT
+                if "0" != s[n]["UQ" + round(index + 1) + "txt"]:
+                    temp = cache.DNSM.GalleryTrophyBonTOT
                     n = save.ItemDefinitionsGET
                     s = "Trophy" + round(save.Spelunk[16][floor(cache.DNSM.GalleryDN1)])
-                    s = str(n[s]["UQ" + round(index2 + 1) + "txt"])
+                    s = str(n[s]["UQ" + round(index + 1) + "txt"])
                     o = cache.DNSM.GalleryTrophyBonTOT
                     u = save.ItemDefinitionsGET
                     n = o[str(u[("Trophy" + round(save.Spelunk[16][floor(cache.DNSM.GalleryDN1)]))]["UQ"
-                      + round(index2 + 1) + "txt"])]
+                      + round(index + 1) + "txt"])]
                     o = cache.DNSM.GalleryDN2
                     d = save.ItemDefinitionsGET
                     d = n + o
                         * d[("Trophy" + round(save.Spelunk[16][floor(cache.DNSM.GalleryDN1)]))]["UQ"
-                          + round(index2 + 1) + "val"]
-                    index[s] = d
+                          + round(index + 1) + "val"]
+                    temp[s] = d
             cache.DNSM.GalleryDT = "Weapon_Power,STR,AGI,WIS,LUK,Defence"
             for o in range(len(str(cache.DNSM.GalleryDT).split(","))):
-                index = cache.DNSM.GalleryTrophyBonTOT
+                temp = cache.DNSM.GalleryTrophyBonTOT
                 n = str(str(cache.DNSM.GalleryDT).split(",")[o])
                 s = cache.DNSM.GalleryTrophyBonTOT
                 d = str(str(cache.DNSM.GalleryDT).split(",")[o])
@@ -239,7 +239,7 @@ if i:
                 b = save.ItemDefinitionsGET
                 b = b[("Trophy" + round(save.Spelunk[16][floor(cache.DNSM.GalleryDN1)]))]
                 d += u * b[str(str(cache.DNSM.GalleryDT).split(",")[o])]
-                index[n] = d
+                temp[n] = d
 return 1
 ```
 
@@ -248,7 +248,7 @@ return 1
 
 ### PodiumsOwned
 
-```
+```python
 min(
     19, 1
     + ceil(save.Spelunk[13][4] / 4)
@@ -265,7 +265,7 @@ min(
 
 ### PodiumsOwned_Lv2
 
-```
+```python
 round(
     2 * Thingies("ClamWorkBonus", 0, 0)
     + min(2, RandomEvent("KillroyBonuses", 3, 0))
@@ -286,7 +286,7 @@ round(
 
 ### PodiumsOwned_Lv3
 
-```
+```python
 round(
     floor(save.GemItemsPurchased[40] / 3)
     + min(1, floor(save.Sailing[3][33] / 5))
@@ -299,7 +299,7 @@ round(
 
 ### PodiumsOwned_Lv4
 
-```
+```python
 round(
     min(1, Companions(28 = RIP Tide))
     + min(1, CompLV2(28))
@@ -315,7 +315,7 @@ round(
 
 **Inputs:** `t`
 
-```
+```python
 if max(0, t - 1) % 2 == 1
     then round(49 * floor(max(0, t - 1) / 2)
       - 24.5 * floor(max(0, Gallery("PodiumsOwned", 0, 0) - 3) / 2)
@@ -331,7 +331,7 @@ if max(0, t - 1) % 2 == 1
 
 **Inputs:** `t`
 
-```
+```python
 if max(0, t - 1) % 2 == 1
     then round(1855 + round(33 - floor(Gallery("PodiumsOwned", 0, 0) / 8))
       * floor(max(0, t - 1) / 2))
@@ -345,7 +345,7 @@ if max(0, t - 1) % 2 == 1
 
 **Inputs:** `t`
 
-```
+```python
 if max(0, t - 1) % 2 == 1 then 81 else 133
 ```
 
@@ -353,13 +353,13 @@ if max(0, t - 1) % 2 == 1 then 81 else 133
 
 **Inputs:** `t`
 
-```
+```python
 if max(0, t - 1) % 2 == 1 then 816 else 846
 ```
 
 ### PremHatBonusesSystemON
 
-```
+```python
 if save.KillsLeft2Advance[50][0] <= 0 then 1 else 0
 ```
 

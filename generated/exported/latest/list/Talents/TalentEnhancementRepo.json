@@ -1,0 +1,40 @@
+[
+  {
+    "talent": 35,
+    "description": "Lucky Charms also gives you Skill EXP equal to the Class EXP that LUK gives you, which is }%"
+  },
+  {
+    "talent": 42,
+    "description": "Left Hand of Learning also applies for you, and gives double its bonus to you specifically."
+  },
+  {
+    "talent": 43,
+    "description": "Right Hand of Action also applies for you, and gives double its bonus to you specifically."
+  },
+  {"talent": 49, "description": ">"},
+  {
+    "talent": 79,
+    "description": "Sleepin on the Job also counts for Skilling AFK Gains rate, as opposed to just Fighting AFK Gains."
+  },
+  {
+    "talent": 146,
+    "description": "Apocalypse Chow now has 'Super Chows' at 100M Blood Berserker kills. Each one gives 1.1x cooking spd on all characters. {"
+  },
+  {"talent": 165, "description": "Knightly Disciple lasts 20 sec longer than normal."},
+  {
+    "talent": 318,
+    "description": "Plunderous mobs spawn twice as often. Also, if your flag has more than 100 coins, you get a guaranteed Plunder Mob at the cost of 25 coins."
+  },
+  {
+    "talent": 362,
+    "description": "+25 Max to whale summons, and +500px range. Also, all Beast Master kills have a 50% chance to reduce incubator time by 3 sec."
+  },
+  {
+    "talent": 497,
+    "description": "Radiant Chainbolt loses less dmg every bounce. More specifically, it does 15% less dmg per bounce instead of 25% less per bounce."
+  },
+  {
+    "talent": 536,
+    "description": "Green Tube now boosts 'All Skill Exp' instead of just Lab Exp for all players to the left."
+  }
+]

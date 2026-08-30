@@ -14,7 +14,7 @@
 
 **Inputs:** `t`, `i`, `n`
 
-```
+```python
 r = str(save.UserInfo[0])
 return if DistanceEqn(
     t, n,

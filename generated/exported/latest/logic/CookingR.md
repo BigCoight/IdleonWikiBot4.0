@@ -24,7 +24,7 @@
 
 **Inputs:** `t`
 
-```
+```python
 cache.DNSM.CookinzzDN1 = 0
 if save.GemItemsPurchased[120] > t:
     cache.DNSM.CookinzzDN1 = 1
@@ -59,7 +59,7 @@ return 5
 
 **Inputs:** `t`
 
-```
+```python
 cache.DNSM.CookinPossibleRecps = CookingR("PossibleRecipes2", t, 0)
 cache.DNSM.CookinPossibleRecps = cache.DNSM.CookinPossibleRecps2
 cache.DNSM.CookinPossibleRecpsDN1 = cache.DNSM.CookinPossibleRecps[
@@ -77,7 +77,7 @@ return 2
 
 **Inputs:** `t`
 
-```
+```python
 s = cache.DNSM
 s.CookinPossibleRecpsDN1 = CookingR("CookingFireREQ", t, 0)
 e = 0
@@ -100,7 +100,7 @@ return cache.DNSM.CookinPossibleRecpsDN2
 
 **Inputs:** `t`
 
-```
+```python
 1 + pow(5 * save.Cooking[floor(t)][8], 0.85) / 100
 ```
 
@@ -108,7 +108,7 @@ return cache.DNSM.CookinPossibleRecpsDN2
 
 ### CookingMealBonusMultioo
 
-```
+```python
 (
     1
     + (
@@ -126,7 +126,7 @@ return cache.DNSM.CookinPossibleRecpsDN2
 
 **Inputs:** `t`
 
-```
+```python
 CustomLists.MealINFO[floor(t)][1]
 ```
 
@@ -136,7 +136,7 @@ CustomLists.MealINFO[floor(t)][1]
 
 **Inputs:** `t`
 
-```
+```python
 cache.DNSM.CookinzzDN1 = 0
 if save.GemItemsPurchased[120] > t:
     cache.DNSM.CookinzzDN1 = 2
@@ -210,30 +210,20 @@ return 10
 
 **Inputs:** `t`, `i`
 
-```
+```python
+Cooking_entry = save.Cooking[floor(t)][floor(6 + i)]
 cache.DNSM.CookinzzDN1 = 0
 if save.GemItemsPurchased[120] > t:
     cache.DNSM.CookinzzDN1 = 40
 return 1 + 1
-    / (
-        (
-            1
-            + (
-                cache.DNSM.AlchVials.Kcosts
-                + Labb("SigilBonus", "Blank", 18, 0)
-            ) / 100
-        )
-        * (1 + 30 * RandomEvent("FractalIslandBonus", 2, 999) / 100)
-        * (1 + MealBonus("KitchC") / 100)
-        * (1 + cache.DNSM.CookinzzDN1 / 100)
-        * (1 + 0.5 * Breeding("PetArenaBonus", "0", 7, 0))
-    )
-    * (
-        save.Cooking[floor(t)][floor(6 + i)] + 1
-        + floor(max(0, save.Cooking[floor(t)][floor(6 + i)] - 10) / 2)
-        + pow(max(0, save.Cooking[floor(t)][floor(6 + i)] - 30), 1.2)
-    )
-    * pow(1.02, max(0, save.Cooking[floor(t)][floor(6 + i)] - 60))
+    / ((1 + (cache.DNSM.AlchVials.Kcosts + Labb("SigilBonus", "Blank", 18, 0)) / 100)
+      * (1 + 30 * RandomEvent("FractalIslandBonus", 2, 999) / 100)
+      * (1 + MealBonus("KitchC") / 100)
+      * (1 + cache.DNSM.CookinzzDN1 / 100)
+      * (1 + 0.5 * Breeding("PetArenaBonus", "0", 7, 0)))
+      * (Cooking_entry + 1 + floor(max(0, Cooking_entry - 10) / 2)
+      + pow(max(0, Cooking_entry - 30), 1.2))
+      * pow(1.02, max(0, Cooking_entry - 60))
 ```
 
 **Uses:** `Breeding`, `Labb`, `MealBonus`, `RandomEvent`  
@@ -243,13 +233,13 @@ return 1 + 1
 
 **Inputs:** `t`, `i`
 
-```
+```python
 floor(2 * t + i)
 ```
 
 ### PossibleRecipes
 
-```
+```python
 CookingR(
     "PossibleRecipes2",
     save.PixelHelperActor[21].ActorEvents_510._GenINFO[62], 0
@@ -265,7 +255,7 @@ CookingR(
 
 **Inputs:** `t` (read, then reused as a counter)
 
-```
+```python
 s = cache.DNSM
 r = []
 s.CookinPossibleRecps = r

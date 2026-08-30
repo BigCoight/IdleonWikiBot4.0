@@ -14,7 +14,7 @@
 
 **Inputs:** `t`
 
-```
+```python
 e = cache.DNSM
 i = 1 + round(ForgeStats(4)) / 100
 e.ForgeETCdn = i

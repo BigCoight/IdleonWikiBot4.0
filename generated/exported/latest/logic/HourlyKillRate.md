@@ -17,7 +17,7 @@
 
 ### Catching
 
-```
+```python
 round(
     3600
     / (SkillStats("CatchingSpeed") + 0.4)
@@ -29,7 +29,7 @@ round(
 
 ### Choppin
 
-```
+```python
 round(
     3600
     / (SkillStats("ChoppinSpeed") + 0.4)
@@ -41,7 +41,7 @@ round(
 
 ### Fishing
 
-```
+```python
 round(
     3600
     / (SkillStats("FishingSpeed") + 0.4)
@@ -53,9 +53,9 @@ round(
 
 ### Mining
 
-```
+```python
 if RunCodeOfTypeXforThingY("ChanceToHarvest", "Mining") > 0.05:
-    cache.DummyNumbersStatManager.HourlyKillsMAP.MaxOres = save.MonsterDefinitionsGET[save.MapMonstersList[0].ActorEvents_1._MonsterType].MonsterHPTotal
+    cache.DNSM.HourlyKillsMAP.MaxOres = save.MonsterDefinitionsGET[save.MapMonstersList[0].ActorEvents_1._MonsterType].MonsterHPTotal
         * CustomLists.MapDetails[floor(save.CurrentMap)][1][0]
         * (3600 / save.MapMonstersList[0].ActorEvents_1._RespawnTime)
     return round(
@@ -73,7 +73,7 @@ else:
 
 ### Spelunking
 
-```
+```python
 round(
     3600
     / Spelunk("SpelunkingSpeed", 0, 0)
@@ -85,7 +85,7 @@ round(
 
 ### SurvivabilityPCT
 
-```
+```python
 t = save.MonsterDefinitionsGET
 if "MINING" == t[save.AFKtarget].AFKtype:
     return 100
@@ -110,36 +110,36 @@ if "SPELUNKING" == t[save.AFKtarget].AFKtype:
 t = save.MonsterDefinitionsGET
 if "Nothing" == t[save.AFKtarget].AFKtype:
     return 100
-t = cache.DummyNumbersStatManager.HourlyKillsMAP
+t = cache.DNSM.HourlyKillsMAP
 i = PlayerHPmax()
 t.H = i
 t = save.MonsterDefinitionsGET
 if "FISHING" == t[save.AFKtarget].AFKtype:
-    cache.DummyNumbersStatManager.HourlyKillsMAP.D = 0
+    cache.DNSM.HourlyKillsMAP.D = 0
     for index in range(4):
-        t = cache.DummyNumbersStatManager.HourlyKillsMAP
-        i = cache.DummyNumbersStatManager.HourlyKillsMAP.D
+        t = cache.DNSM.HourlyKillsMAP
+        i = cache.DNSM.HourlyKillsMAP.D
         s = CustomMaps.FishPools
         i += MonsterDamage(
             s[save.AFKtarget][2][index]
             * (FishingToolkit("Pct" + round(index + 1)) / 100)
         )
         t.D = i
-    t = cache.DummyNumbersStatManager.HourlyKillsMAP
+    t = cache.DNSM.HourlyKillsMAP
     i = 3600 / (SkillStats("FishingSpeed") + 0.4)
 else:
     if len(save.MapMonstersList) != 0:
-        t = cache.DummyNumbersStatManager.HourlyKillsMAP
+        t = cache.DNSM.HourlyKillsMAP
         s = save.MonsterDefinitionsGET
         i = MonsterDamage(s[save.MapMonstersList[0].ActorEvents_1._MonsterType].Damages[0])
         t.D = i
     else:
-        cache.DummyNumbersStatManager.HourlyKillsMAP.D = 0
+        cache.DNSM.HourlyKillsMAP.D = 0
     if Talent(1, 469 = MANA IS LIFE) > 0:
-        t = cache.DummyNumbersStatManager.HourlyKillsMAP
-        t.D = cache.DummyNumbersStatManager.HourlyKillsMAP.D
+        t = cache.DNSM.HourlyKillsMAP
+        t.D = cache.DNSM.HourlyKillsMAP.D
             / (1 + Talent(1, 469 = MANA IS LIFE) / 100)
-    t = cache.DummyNumbersStatManager.HourlyKillsMAP
+    t = cache.DNSM.HourlyKillsMAP
     i = CustomLists.MapDetails[floor(save.CurrentMap)][1][2]
 t.r = i
 for temp in range(floor(save.FoodSlotsOwned)):
@@ -163,23 +163,24 @@ t.HourlyKillsHealsHRdn = cache.DNSM.HourlyKillsHealsHRdn
   + cache.DNSM.HourlyKillsHealsHRdn2
     * (Talent(1, 627 = GOBLET OF HEMOGLOBIN) / 100)
     * PlayerHPmax()
-t = cache.DummyNumbersStatManager.HourlyKillsMAP
-t.q = cache.DummyNumbersStatManager.HourlyKillsMAP.D
-    * cache.DummyNumbersStatManager.HourlyKillsMAP.r
-      - cache.DummyNumbersStatManager.HourlyKillsMAP
-if cache.DummyNumbersStatManager.HourlyKillsMAP.q > 0:
-    t = cache.DummyNumbersStatManager.HourlyKillsMAP
-    t.Q = cache.DummyNumbersStatManager.HourlyKillsMAP.H
-        / cache.DummyNumbersStatManager.HourlyKillsMAP.q
-    t = cache.DummyNumbersStatManager.HourlyKillsMAP
-    t.S = cache.DummyNumbersStatManager.HourlyKillsMAP.Q
+t = cache.DNSM.HourlyKillsMAP
+t.h = cache.DNSM.HourlyKillsHealsHRdn
+t = cache.DNSM.HourlyKillsMAP
+t.q = cache.DNSM.HourlyKillsMAP.D
+    * cache.DNSM.HourlyKillsMAP.r - cache.DNSM.HourlyKillsMAP.h
+if cache.DNSM.HourlyKillsMAP.q > 0:
+    t = cache.DNSM.HourlyKillsMAP
+    t.Q = cache.DNSM.HourlyKillsMAP.H
+        / cache.DNSM.HourlyKillsMAP.q
+    t = cache.DNSM.HourlyKillsMAP
+    t.S = cache.DNSM.HourlyKillsMAP.Q
         / (
-            cache.DummyNumbersStatManager.HourlyKillsMAP.Q
+            cache.DNSM.HourlyKillsMAP.Q
             + AutoRespawnTime() / 3600
         )
     if Dungon() != -1:
-        cache.DummyNumbersStatManager.HourlyKillsMAP.S = 1
-    return min(round(100 * cache.DummyNumbersStatManager.HourlyKillsMAP.S), 100)
+        cache.DNSM.HourlyKillsMAP.S = 1
+    return min(round(100 * cache.DNSM.HourlyKillsMAP.S), 100)
 else:
     return 100
 ```

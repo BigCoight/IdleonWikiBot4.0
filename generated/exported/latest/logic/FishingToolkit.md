@@ -17,7 +17,7 @@
 
 ### D1
 
-```
+```python
 max(
     0, cache.DNSM.FishTKdl[1]
     + EtcBonus("12" = YELLOW DEPTH)
@@ -30,7 +30,7 @@ max(
 
 ### D2
 
-```
+```python
 max(
     0, cache.DNSM.FishTKdl[2]
     + EtcBonus("13" = RED DEPTH)
@@ -43,7 +43,7 @@ max(
 
 ### D3
 
-```
+```python
 max(
     0, cache.DNSM.FishTKdl[3]
     + EtcBonus("14" = PURPLE DEPTH)
@@ -56,7 +56,7 @@ max(
 
 ### EXP
 
-```
+```python
 cache.DNSM.FishTKdl[4]
 ```
 
@@ -64,7 +64,7 @@ cache.DNSM.FishTKdl[4]
 
 ### POW
 
-```
+```python
 cache.DNSM.FishTKdl[6]
 ```
 
@@ -72,7 +72,7 @@ cache.DNSM.FishTKdl[6]
 
 ### SPEED
 
-```
+```python
 cache.DNSM.FishTKdl[5]
 ```
 

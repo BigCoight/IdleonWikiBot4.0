@@ -47,7 +47,7 @@
 
 ### BonusCookTierPCT
 
-```
+```python
 SushiStuff("UpgradeQTY", 7, 0) + SushiStuff("KnowledgeBonusTOT", 2, 0)
 ```
 
@@ -57,14 +57,15 @@ SushiStuff("UpgradeQTY", 7, 0) + SushiStuff("KnowledgeBonusTOT", 2, 0)
 
 **Inputs:** `t`
 
-```
-if (
+```python
+UpgCost_entry = floor(CustomLists.Research[32 = UpgCost][floor(t)])
+return if (
     save.Sushi[2][floor(CustomLists.Research[32 = UpgCost][floor(max(0, round(t - 1)))])] >= 1 or t == 0
 )
     and save.Sushi[4][3] >= SushiStuff("UpgCost", t, 0)
     and (
-        save.Sushi[2][floor(CustomLists.Research[32 = UpgCost][floor(t)])] < CustomLists.SushiUPG[floor(CustomLists.Research[32 = UpgCost][floor(t)])][1]
-        or CustomLists.SushiUPG[floor(CustomLists.Research[32 = UpgCost][floor(t)])][1] > 998
+        save.Sushi[2][UpgCost_entry] < CustomLists.SushiUPG[UpgCost_entry][1]
+        or CustomLists.SushiUPG[UpgCost_entry][1] > 998
     ) then 1 else 0
 ```
 
@@ -73,7 +74,7 @@ if (
 
 ### CurrencyGain
 
-```
+```python
 SushiStuff("CurrencyperHR", 0, 0)
 ```
 
@@ -81,7 +82,7 @@ SushiStuff("CurrencyperHR", 0, 0)
 
 ### CurrencyMulti
 
-```
+```python
 (1 + ArcadeBonus(67 = +{% Sushi Bucks) / 100)
     * (1 + 100 * Summoning("EventShopOwned", 45, 0) / 100)
     * pow(1.1, SushiStuff("UniqueSushi", 0, 0))
@@ -121,7 +122,7 @@ SushiStuff("CurrencyperHR", 0, 0)
 
 **Inputs:** `t`
 
-```
+```python
 if cache.DNSM.TotBuckzGen is not set or t == -1:
     cache.DNSM.TotBuckzGen = 0
     for index in range(120):
@@ -137,7 +138,7 @@ return cache.DNSM.TotBuckzGen
 
 **Inputs:** `t`
 
-```
+```python
 cache.DNSM.Sushi7zDN = 1
 if save.Sushi[1][floor(t)] == 1:
     cache.DNSM.Sushi7zDN *= (1 + SushiStuff("SlotEffect", 1, 0) / 100)
@@ -158,7 +159,7 @@ return cache.DNSM.Sushi7zDN
 
 **Inputs:** `t`
 
-```
+```python
 if t < 10 then "1 3 8 20 50 115 250 560 1220 2650 2650".split(" ")[floor(t)] else if t < 16 then pow(2.46
   - t / 100, t) + (5 * t + pow(t, 2)) else pow(2.31, t)
 ```
@@ -169,7 +170,7 @@ if t < 10 then "1 3 8 20 50 115 250 560 1220 2650 2650".split(" ")[floor(t)] els
 
 **Inputs:** `t`
 
-```
+```python
 if t == 0:
     return SushiStuff("FireplaceEffect", 99, 0)
 elif t == 1:
@@ -189,7 +190,7 @@ else:
 
 ### FireplaceSparkMulti
 
-```
+```python
 0.2
     * Log2(save.Sushi[4][2]) + getLOG(save.Sushi[4][2])
 ```
@@ -199,7 +200,7 @@ else:
 
 ### FireTypesUnlocked
 
-```
+```python
 round(
     min(1, SushiStuff("UpgradeQTY", 24, 0))
     + min(1, SushiStuff("UpgradeQTY", 25, 0))
@@ -212,7 +213,7 @@ round(
 
 ### FreeShaker
 
-```
+```python
 min(
     0.6,
     (
@@ -227,7 +228,7 @@ min(
 
 ### FuelCap
 
-```
+```python
 (200 + SushiStuff("KnowledgeBonusTOT", 3, 0))
     * (1 + min(1, save.BundlesReceived.bon_v))
     * (
@@ -253,13 +254,13 @@ min(
 
 **Inputs:** `t`
 
-```
+```python
 if t == 5 then 176 else 10 * pow(1.83, t) - pow(t, 2)
 ```
 
 ### FuelGen
 
-```
+```python
 50
     * (1 + min(1, save.BundlesReceived.bon_v))
     * (
@@ -290,7 +291,7 @@ if t == 5 then 176 else 10 * pow(1.83, t) - pow(t, 2)
 
 **Inputs:** `t`
 
-```
+```python
 if t == 0:
     return if SushiStuff("UpgradeQTY", 42, 0) > 0 then 1 else 0
 elif t == 1:
@@ -309,7 +310,7 @@ else:
 
 **Inputs:** `t`
 
-```
+```python
 max(
     0,
     CustomLists.Research[35 = KnowledgeBonusSpecific][floor(CustomLists.Research[33][floor(t)])]
@@ -324,7 +325,7 @@ max(
 
 **Inputs:** `t`, `i` (read, then reused as a counter)
 
-```
+```python
 e = cache.DNSM
 if cache.DNSM.KNWLG_sushtot is not set or i == -1:
     n = []
@@ -345,7 +346,7 @@ return cache.DNSM.KNWLG_sushtot[floor(t)]
 
 ### KnowledgeLVunlocked
 
-```
+```python
 if SushiStuff("UpgradeQTY", 13, 0) > 0 then 1 else 0
 ```
 
@@ -353,7 +354,7 @@ if SushiStuff("UpgradeQTY", 13, 0) > 0 then 1 else 0
 
 ### KnowledgeXP_base
 
-```
+```python
 1 + SushiStuff("UpgradeQTY", 37, 0) / 10
 ```
 
@@ -363,7 +364,7 @@ if SushiStuff("UpgradeQTY", 13, 0) > 0 then 1 else 0
 
 **Inputs:** `t`
 
-```
+```python
 cache.DNSM.Sushi7zDN = 0
 if save.Sushi[3][floor(t % 15)] == 3:
     cache.DNSM.Sushi7zDN = SushiStuff("FireplaceEffect", 3, 0)
@@ -379,13 +380,13 @@ return (1 + SushiStuff("UpgradeQTY", 38, 0) / 100)
 
 **Inputs:** `t`
 
-```
+```python
 (3 + (t + pow(t, 1.5))) * pow(1.5, max(0, t - 2))
 ```
 
 ### MaxCookTier
 
-```
+```python
 round(SushiStuff("UpgradeQTY", 6, 0))
 ```
 
@@ -393,13 +394,13 @@ round(SushiStuff("UpgradeQTY", 6, 0))
 
 ### MaxTier
 
-```
+```python
 62
 ```
 
 ### MoneyHRdispUnlocked
 
-```
+```python
 if SushiStuff("UpgradeQTY", 41, 0) > 0 then 1 else 0
 ```
 
@@ -407,7 +408,7 @@ if SushiStuff("UpgradeQTY", 41, 0) > 0 then 1 else 0
 
 ### NewSushiInstaMoney
 
-```
+```python
 round(SushiStuff("UpgradeQTY", 22, 0) / 60)
 ```
 
@@ -417,7 +418,7 @@ round(SushiStuff("UpgradeQTY", 22, 0) / 60)
 
 **Inputs:** `t`
 
-```
+```python
 if cache.DNSM.OrngSushSumz is not set or t == -1:
     cache.DNSM.OrngSushSumz = 0
     for index in range(120):
@@ -432,7 +433,7 @@ return cache.DNSM.OrngSushSumz
 
 ### OvertunedMulti
 
-```
+```python
 5
     * Log2(save.Sushi[4][1] / 1000000) + 10
     * getLOG(save.Sushi[4][1] / 1000000)
@@ -445,7 +446,7 @@ return cache.DNSM.OrngSushSumz
 
 **Inputs:** `t`
 
-```
+```python
 0.6 * pow(0.81, t) / (1 + t / 8) * (1 + SushiStuff("KnowledgeBonusTOT", 10, 0) / 100)
 ```
 
@@ -453,7 +454,7 @@ return cache.DNSM.OrngSushSumz
 
 ### SaffronHRS
 
-```
+```python
 round(1 + SushiStuff("UpgradeQTY", 22, 0))
 ```
 
@@ -463,7 +464,7 @@ round(1 + SushiStuff("UpgradeQTY", 22, 0))
 
 **Inputs:** `t`
 
-```
+```python
 if t == 1:
     return 50 * SushiStuff("SlotEffect", 99, 0)
 elif t == 2:
@@ -482,7 +483,7 @@ else:
 
 **Inputs:** `t`, `i`
 
-```
+```python
 if i == 99
     then min(
         120, SushiStuff("SlotsOwned", 0, 0)
@@ -498,7 +499,7 @@ if i == 99
 
 **Inputs:** `t`
 
-```
+```python
 e = cache.DNSM
 if cache.DNSM.UNQ_sushi is not set or t == -1:
     cache.DNSM.UNQ_sushi = 0
@@ -516,10 +517,11 @@ return round(cache.DNSM.UNQ_sushi)
 
 **Inputs:** `t`
 
-```
+```python
+UpgCost_entry = floor(CustomLists.Research[32 = UpgCost][floor(t)])
 cache.DNSM.Sushi7zUpgCostDN = 1
-if CustomLists.SushiUPG[floor(CustomLists.Research[32 = UpgCost][floor(t)])][4] != 0:
-    cache.DNSM.Sushi7zUpgCostDN = CustomLists.SushiUPG[floor(CustomLists.Research[32 = UpgCost][floor(t)])][4]
+if CustomLists.SushiUPG[UpgCost_entry][4] != 0:
+    cache.DNSM.Sushi7zUpgCostDN = CustomLists.SushiUPG[UpgCost_entry][4]
 return max(0.1, cache.DNSM.Sushi7zUpgCostDN)
   * (5 + t + pow(max(0, t - 1), 2))
   * pow(1.5 + max(0, t - 3) / 16, max(0, t - 4))
@@ -534,8 +536,8 @@ return max(0.1, cache.DNSM.Sushi7zUpgCostDN)
     )
     * (1 / (1 + SushiStuff("KnowledgeBonusTOT", 6, 0) / 100))
     * pow(
-        CustomLists.SushiUPG[floor(CustomLists.Research[32 = UpgCost][floor(t)])][2],
-        save.Sushi[2][floor(CustomLists.Research[32 = UpgCost][floor(t)])]
+        CustomLists.SushiUPG[UpgCost_entry][2],
+        save.Sushi[2][UpgCost_entry]
     )
 ```
 
@@ -546,7 +548,7 @@ return max(0.1, cache.DNSM.Sushi7zUpgCostDN)
 
 **Inputs:** `t`
 
-```
+```python
 floor(1 + (min(2, t) + min(4, t)
   + (3 * t - max(0, t - 4) - max(0, t - 8) + (floor(t / 6) + floor(t / 17)))))
 ```
@@ -555,7 +557,7 @@ floor(1 + (min(2, t) + min(4, t)
 
 **Inputs:** `t`
 
-```
+```python
 CustomLists.SushiUPG[floor(t)][3]
     * save.Sushi[2][floor(t)]
 ```
@@ -564,7 +566,7 @@ CustomLists.SushiUPG[floor(t)][3]
 
 ### ViewTiersUnlocked
 
-```
+```python
 if SushiStuff("UpgradeQTY", 43, 0) > 0 then 1 else 0
 ```
 

@@ -38,7 +38,7 @@
 
 **Inputs:** `t`
 
-```
+```python
 "1 1.5 2 3 5 10 25 100".split(" ")[floor(min(7, max(0, t)))]
 ```
 
@@ -48,7 +48,7 @@
 
 **Inputs:** `t`
 
-```
+```python
 if t == 0:
     return (
         1
@@ -96,7 +96,7 @@ else:
 
 ### GamingExpPCT
 
-```
+```python
 StampBonus("GamingExp") + (MealBonus("GamingExp")
   + (cache.DNSM.AlchVials.GameXP
   + (getbonus2(1, 176, -1) + (Talent(1, 104 = TEMPESTUOUS EMOTIONS) + (10 * save.Tasks[2][4][4] + (25 * RiftStuff("RiftSkillBonus,14", 0) + (GuildBonuses(14 = Skilley Skillet) + Summoning("VaultUpgBonus", 69, 0))))))))
@@ -109,7 +109,7 @@ StampBonus("GamingExp") + (MealBonus("GamingExp")
 
 **Inputs:** `t`
 
-```
+```python
 max(1, pow(1.08, t) + cache.DNSM.AlchBubbles.Y3 * t / 100)
 ```
 
@@ -119,7 +119,7 @@ max(1, pow(1.08, t) + cache.DNSM.AlchBubbles.Y3 * t / 100)
 
 **Inputs:** `t`, `i`
 
-```
+```python
 if t > 98:
     return round(45 + 44.55 * (i - 15 * floor(i / 15)))
 elif t > 84 or t > 72:
@@ -134,7 +134,7 @@ else:
 
 **Inputs:** `t`, `i`
 
-```
+```python
 if t > 98:
     return round(92 + 50 * floor(i / 15))
 elif t > 84:
@@ -149,7 +149,7 @@ else:
 
 ### LogGameMulti
 
-```
+```python
 max(1, pow(1.2, save.OptionsListAccount[497] - 1))
 ```
 
@@ -159,7 +159,7 @@ max(1, pow(1.2, save.OptionsListAccount[497] - 1))
 
 **Inputs:** `t`
 
-```
+```python
 GamingStatType("PaletteLuck", 0, 0)
     * (
         1
@@ -180,26 +180,28 @@ GamingStatType("PaletteLuck", 0, 0)
 
 **Inputs:** `t`
 
-```
+```python
 if len(save.PixelHelperActor[8].ActorEvents_481._GenINFO) > 114:
+    PixelHelperActor_value = floor(save.PixelHelperActor[8].ActorEvents_481._GenINFO[114]
+      / 10)
     if t == 0 and GamingStatType("SuperBitType", 7, 0) == 1:
-        return floor(save.PixelHelperActor[8].ActorEvents_481._GenINFO[114] / 10)
+        return PixelHelperActor_value
     if t == 1 and GamingStatType("SuperBitType", 13, 0) == 1:
-        return 13 * floor(save.PixelHelperActor[8].ActorEvents_481._GenINFO[114] / 10)
+        return 13 * PixelHelperActor_value
     if t == 2 and GamingStatType("SuperBitType", 3, 0) == 1:
-        return floor(save.PixelHelperActor[8].ActorEvents_481._GenINFO[114] / 10)
+        return PixelHelperActor_value
     if t == 3 and GamingStatType("SuperBitType", 20, 0) == 1:
-        return 50 * floor(save.PixelHelperActor[8].ActorEvents_481._GenINFO[114] / 10)
+        return 50 * PixelHelperActor_value
     if t == 4 and GamingStatType("SuperBitType", 11, 0) == 1:
-        return 1.12 * floor(save.PixelHelperActor[8].ActorEvents_481._GenINFO[114] / 10)
+        return 1.12 * PixelHelperActor_value
     if t == 5 and GamingStatType("SuperBitType", 16, 0) == 1:
-        return floor(save.PixelHelperActor[8].ActorEvents_481._GenINFO[114] / 10)
+        return PixelHelperActor_value
     if t == 6 and Ninja("EmporiumBonus", 12, 0) == 1:
-        return 1.75 * floor(save.PixelHelperActor[8].ActorEvents_481._GenINFO[114] / 10)
+        return 1.75 * PixelHelperActor_value
     if t == 7 and Ninja("EmporiumBonus", 13, 0) == 1:
-        return 2 * floor(save.PixelHelperActor[8].ActorEvents_481._GenINFO[114] / 10)
+        return 2 * PixelHelperActor_value
     if t == 8 and Ninja("EmporiumBonus", 14, 0) == 1:
-        return 1.5 * floor(save.PixelHelperActor[8].ActorEvents_481._GenINFO[114] / 10)
+        return 1.5 * PixelHelperActor_value
     if t == 9 and GamingStatType("SuperBitType", 27, 0) == 1:
         return 2.5 * max(0, floor((save.PixelHelperActor[8].ActorEvents_481._GenINFO[114]
           - 300) / 10))
@@ -218,7 +220,7 @@ return 0
 
 ### MutateUpgCosts
 
-```
+```python
 (
     25
     + 10 * (save.Gaming[7] + 1)
@@ -233,7 +235,7 @@ return 0
 
 **Inputs:** `t`
 
-```
+```python
 if cache.DNSM.PaletteBonz is not set or t == -1:
     cache.DNSM.PaletteBonz = []
     cache.DNSM.PaletteDNz = 0
@@ -277,7 +279,7 @@ return if t == -1 then 0 else cache.DNSM.PaletteBonz[floor(t)]
 
 ### PaletteLuck
 
-```
+```python
 (1 + GamingStatType("SuperBitType", 42, 0))
     * (1 + SushiStuff("RoG_BonusQTY", 42, 0) / 100)
     * (1 + Summoning2("MeritocBonusz", 8, 0) / 100)
@@ -314,7 +316,7 @@ return if t == -1 then 0 else cache.DNSM.PaletteBonz[floor(t)]
 
 **Inputs:** `t`
 
-```
+```python
 GamingStatType("PaletteLuck", 0, 0)
     * (1 / CustomLists.GamingPalette[floor(t)][8])
 ```
@@ -324,7 +326,7 @@ GamingStatType("PaletteLuck", 0, 0)
 
 ### RatBitMulti
 
-```
+```python
 max(
     1,
     pow(1.13, len(save.Research[11]))
@@ -342,7 +344,7 @@ max(
 
 **Inputs:** `t`
 
-```
+```python
 min(
     1, 0.05
     * (1 + 0.5 * GamingStatType("SuperBitType", 60, 0))
@@ -358,7 +360,7 @@ min(
 
 ### RatCurrencyGain
 
-```
+```python
 if ResearchStuff("KingRatUnlocked", 0, 0) == 0 then 0
     else (1 + 0.5 * GamingStatType("SuperBitType", 50, 0))
     * (
@@ -379,7 +381,7 @@ if ResearchStuff("KingRatUnlocked", 0, 0) == 0 then 0
 
 **Inputs:** `t`
 
-```
+```python
 if t == 0 then 5
     * save.GamingSprout[33][round(t + 1)] else if t == 1 then 3
     * save.GamingSprout[33][round(t + 1)] else 2
@@ -392,7 +394,7 @@ if t == 0 then 5
 
 **Inputs:** `t`
 
-```
+```python
 2
     * (
         pow(1.15, save.GamingSprout[33][round(t + 1)])
@@ -406,7 +408,7 @@ if t == 0 then 5
 
 **Inputs:** `t`, `i`
 
-```
+```python
 if t == 0:
     return if save.GamingSprout[32][1] > 24
         then min(
@@ -465,7 +467,7 @@ else:
 
 ### SproutCapacity
 
-```
+```python
 round(min(24, 3 + save.Gaming[3] + save.GemItemsPurchased[133]))
 ```
 
@@ -473,7 +475,7 @@ round(min(24, 3 + save.Gaming[3] + save.GemItemsPurchased[133]))
 
 ### SproutValueBase
 
-```
+```python
 (1 + 4 * save.Gaming[1])
     * pow(1.065, save.Gaming[1])
 ```
@@ -482,7 +484,7 @@ round(min(24, 3 + save.Gaming[3] + save.GemItemsPurchased[133]))
 
 ### SproutValueNonPlantMulti
 
-```
+```python
 (1 + 99 * save.OptionsListAccount[411])
     * (1 + ResearchStuff("Grid_Bonus", 87, 0) / 100)
     * (1 + SushiStuff("RoG_BonusQTY", 29, 0) / 100)
@@ -547,7 +549,7 @@ round(min(24, 3 + save.Gaming[3] + save.GemItemsPurchased[133]))
 
 **Inputs:** `t`
 
-```
+```python
 cache.DNSM.SproutzEvo = 3
 cache.DNSM.SproutzVal = 1
 if save.GamingSprout[floor(t)][1] == 3:
@@ -588,7 +590,7 @@ return GamingStatType("SproutValueBase", 0, 0)
 
 **Inputs:** `t`
 
-```
+```python
 if str(save.Number2Letter[floor(t)]) in str(save.Gaming[12]) then 1 else 0
 ```
 
@@ -596,7 +598,7 @@ if str(save.Number2Letter[floor(t)]) in str(save.Gaming[12]) then 1 else 0
 
 ### TotalSelectorSlots
 
-```
+```python
 round(
     2
     + GamingStatType("SuperBitType", 42, 0)

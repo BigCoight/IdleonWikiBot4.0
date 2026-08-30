@@ -1,0 +1,25 @@
+{
+  "Trophy2": {"item": "Trophy2", "note": "You're truly one in a million!", "displayName": "Lucky Lad"},
+  "Trophy3": {"item": "Trophy3", "note": "Remember, it's a secret!", "displayName": "Club Member"},
+  "EquipmentShirts16": {
+    "item": "EquipmentShirts16",
+    "note": "Only Green Spores drop this! Every monster has a unique drop too!",
+    "displayName": "Spore Tee"
+  },
+  "Trophy13": {"item": "Trophy13", "note": "Shh, it's still a secret!", "displayName": "Club Maestro"},
+  "EquipmentHats76": {
+    "item": "EquipmentHats76",
+    "note": "Oh hey I remember this!! Its from Idle Skilling, loved that game!",
+    "displayName": "Funny Hat"
+  },
+  "Timecandy1": {
+    "item": "Timecandy1",
+    "note": "This candy will expire soon, so use it!",
+    "displayName": "1 HR Time Candy"
+  },
+  "Trophy23": {
+    "item": "Trophy23",
+    "note": "Prisma Bubbles now give 10% higher multipliers, always!",
+    "displayName": "Heroic Spirit"
+  }
+}

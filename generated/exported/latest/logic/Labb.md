@@ -27,7 +27,7 @@
 
 **Inputs:** `i`
 
-```
+```python
 if i in save.PixelHelperActor[22].ActorEvents_548._GenINFO[114]:
     return if save.PixelHelperActor[22].ActorEvents_548._GenINFO[114].indexOf(i) < 2
         * save.GemItemsPurchased[123] then 30 else 0
@@ -46,7 +46,7 @@ else:
 
 **Inputs:** `i`
 
-```
+```python
 if save.Lab[0][floor(2 * i)] <= save.Lab[0][floor(2
   * save.PixelHelperActor[22].ActorEvents_548._GenINFO[121])]
     then save.PixelHelperActor[22].ActorEvents_548._GenINFO[120] else 0
@@ -60,7 +60,7 @@ if save.Lab[0][floor(2 * i)] <= save.Lab[0][floor(2
 
 **Inputs:** `i`
 
-```
+```python
 if save.Lab[0][floor(2 * i)] >= save.Lab[0][floor(2
   * save.PixelHelperActor[22].ActorEvents_548._GenINFO[121])]
     then save.PixelHelperActor[22].ActorEvents_548._GenINFO[119] else 0
@@ -72,13 +72,13 @@ if save.Lab[0][floor(2 * i)] >= save.Lab[0][floor(2
 
 ### ChipRepoCHIP
 
-**Inputs:** `i`, `s`
+**Inputs:** `t` (read, then reused as a counter), `i`, `s`
 
-```
-if "QTYowned" == CustomLists.ChipDesc[floor(i)]:
+```python
+if "QTYowned" == t:
     return save.PixelHelperActor[5].ActorEvents_232._ItemsAndStorageOWNED[str(CustomLists.ChipDesc[floor(i)][round(3
       + 2 * s)])]
-elif "Cost" == CustomLists.ChipDesc[floor(i)]:
+elif "Cost" == t:
     return CustomLists.ChipDesc[floor(i)][round(4 + 2 * s)]
 else:
     return 1
@@ -90,13 +90,13 @@ else:
 
 ### ChipRepoJEWEL
 
-**Inputs:** `i`, `s`
+**Inputs:** `t` (read, then reused as a counter), `i`, `s`
 
-```
-if "QTYowned" == CustomLists.JewelDesc[floor(i)]:
+```python
+if "QTYowned" == t:
     return save.PixelHelperActor[5].ActorEvents_232._ItemsAndStorageOWNED[str(CustomLists.JewelDesc[floor(i)][round(5
       + 2 * s)])]
-elif "Cost" == CustomLists.JewelDesc[floor(i)]:
+elif "Cost" == t:
     return CustomLists.JewelDesc[floor(i)][round(6 + 2 * s)]
 else:
     return 1
@@ -110,7 +110,11 @@ else:
 
 **Inputs:** `t` (read, then reused as a counter), `i`
 
-```
+```python
+Labb_value = Labb("BonusLineWidth", "0", i, 0) + Breeding("ShinyBonusS", "Nah", 19, -1)
+MealBonus_value = MealBonus("PxLine")
+  + min(2 * RunCodeOfTypeXforThingY("CardLv", "Crystal3"), 50)
+Breeding_value = 20 * Breeding("PetArenaBonus", "0", 13, 0) + Labb_value
 if "Gem" == t:
     return if i == 9 or i == 19 then 80 else if i == 21 or i == 22 or i == 23 then 100
         else floor(
@@ -144,8 +148,9 @@ if save.UserInfo[0] == save.GetPlayersUsernames[floor(i)]:
     t = 50 + 2 * save.Lv0[12]
 else:
     e = cache.DNSM
+    s = save.PlayerDATABASE
     t = str(save.GetPlayersUsernames[floor(i)])
-    t = 50 + 2 * save.PlayerDATABASE[t].Lv0[12]
+    t = 50 + 2 * s[t].Lv0[12]
 e.LabzzDist = t
 if save.Lab[14][5] == 1
     and DistanceEqn(Labb("Player", "X", i, 0), Labb("Player", "Y", i, 0), CustomLists.JewelDesc[5 = Dist][0], CustomLists.JewelDesc[5 = Dist][1]) < 150:
@@ -153,63 +158,41 @@ if save.Lab[14][5] == 1
     e.LabzzDist = 1.25 * cache.DNSM.LabzzDist
 if save.UserInfo[0] == save.GetPlayersUsernames[floor(i)]:
     return floor(
-        (
-            cache.DNSM.LabzzDist
-            + MealBonus("PxLine")
-            + min(2 * RunCodeOfTypeXforThingY("CardLv", "Crystal3"), 50)
-        )
+        (cache.DNSM.LabzzDist + MealBonus_value)
         * (
             1
             + (
                 Labb("BubonicPurple", "0", i, 0)
                 + MealBonus("LinePct")
-                + chipBonuses("linewidth")
-                + 20 * Breeding("PetArenaBonus", "0", 13, 0)
-                + Labb("BonusLineWidth", "0", i, 0)
-                + Breeding("ShinyBonusS", "Nah", 19, -1)
+                + chipBonuses("linewidth") + Breeding_value
             ) / 100
         )
     )
 if 6 in save.Lab[floor(1 + i)]:
-    save.PlayerDATABASE = 0
     cache.DNSM.LabzzDist2 = 0
-    while save.PlayerDATABASE < 7:
-        e = save.PlayerDATABASE++
+    for e in range(7):
         if save.Lab[floor(1 + i)][e] == 6:
             e = cache.DNSM
             e.LabzzDist2 = cache.DNSM.LabzzDist2 + 1
     return floor(
-        (
-            cache.DNSM.LabzzDist
-            + MealBonus("PxLine")
-            + min(2 * RunCodeOfTypeXforThingY("CardLv", "Crystal3"), 50)
-        )
+        (cache.DNSM.LabzzDist + MealBonus_value)
         * (
             1
             + (
                 Labb("BubonicPurple", "0", i, 0)
                 + MealBonus("LinePct")
                 + cache.DNSM.LabzzDist2 * CustomLists.ChipDesc[6 = Dist][11]
-                + 20 * Breeding("PetArenaBonus", "0", 13, 0)
-                + Labb("BonusLineWidth", "0", i, 0)
-                + Breeding("ShinyBonusS", "Nah", 19, -1)
+                  + Breeding_value
             ) / 100
         )
     )
 return floor(
-    (
-        cache.DNSM.LabzzDist
-        + MealBonus("PxLine")
-        + min(2 * RunCodeOfTypeXforThingY("CardLv", "Crystal3"), 50)
-    )
+    (cache.DNSM.LabzzDist + MealBonus_value)
     * (
         1
         + (
             Labb("BubonicPurple", "0", i, 0)
-            + MealBonus("LinePct")
-            + 20 * Breeding("PetArenaBonus", "0", 13, 0)
-            + Labb("BonusLineWidth", "0", i, 0)
-            + Breeding("ShinyBonusS", "Nah", 19, -1)
+            + MealBonus("LinePct") + Breeding_value
         ) / 100
     )
 )
@@ -218,11 +201,9 @@ return floor(
 **Uses:** `Breeding`, `DistanceEqn`, `Labb`, `MainframeBonus`, `MealBonus`, `RunCodeOfTypeXforThingY`, `Summoning`, `chipBonuses`  
 **Reads:** `CustomLists`, `DNSM`, `Dream`, `GetPlayersUsernames`, `Lab`, `Lv0`, `PlayerDATABASE`, `Tasks`, `UserInfo`  
 
-**Engine residue:** `post-increment`, `uncounted-loop`
-
 ### filler
 
-```
+```python
 80
 ```
 
@@ -230,7 +211,7 @@ return floor(
 
 **Inputs:** `i`
 
-```
+```python
 ceil(pow(i, 0.6) * (1 + StampBonus("DNAsplice") / 100))
 ```
 
@@ -240,7 +221,7 @@ ceil(pow(i, 0.6) * (1 + StampBonus("DNAsplice") / 100))
 
 **Inputs:** `t`, `i`
 
-```
+```python
 if "X" == t
     then save.Lab[0][floor(2 * i)] else if "Y" == t
     then save.Lab[0][floor(1 + 2 * i)] else 35
@@ -250,7 +231,7 @@ if "X" == t
 
 ### SigilBonusSpeed
 
-```
+```python
 (
     1
     + (
@@ -275,7 +256,7 @@ if "X" == t
 
 ### TotalGreenSigils
 
-```
+```python
 e = cache.DNSM
 if cache.DNSM.SigTotPup2 is not set:
     cache.DNSM.SigTotPup2 = 0
@@ -289,7 +270,7 @@ return round(cache.DNSM.SigTotPup2)
 
 ### TotalPurpleSigils
 
-```
+```python
 e = cache.DNSM
 if cache.DNSM.SigTotPup is not set:
     cache.DNSM.SigTotPup = 0
@@ -303,7 +284,7 @@ return round(cache.DNSM.SigTotPup)
 
 ### VIPlibbooksowned
 
-```
+```python
 cache.DNSM.LabzzDist2 = 0
 for index in range(floor(min(7, len(CustomLists.RANDOlist[57 = VIPlibbooksowned])))):
     if Labb("VIPmembership", "0", 0, 0) >= CustomLists.RANDOlist[57 = VIPlibbooksowned][index]:
@@ -316,7 +297,7 @@ return cache.DNSM.LabzzDist2
 
 ### VIPmembership
 
-```
+```python
 MealBonus("VIP") + (25 * Breeding("PetArenaBonus", "0", 1, 0)
   + (60 * Breeding("PetArenaBonus", "0", 10, 0) + Labb("SigilBonus", "Blank", 15, 0)))
 ```

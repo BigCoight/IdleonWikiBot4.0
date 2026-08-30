@@ -1,0 +1,84 @@
+[
+  {
+    "id": 0,
+    "bonus": "}x Ninja Stealth",
+    "value": 30,
+    "awardedAt": [
+      0,
+      2,
+      6,
+      11,
+      15,
+      19,
+      25,
+      32,
+      44
+    ]
+  },
+  {
+    "id": 1,
+    "bonus": "}x Deathbringer Extra Bones",
+    "value": 5,
+    "awardedAt": [1, 4, 10, 16, 26, 37, 47]
+  },
+  {
+    "id": 2,
+    "bonus": "$% cheaper Farming Upgrades",
+    "value": 20,
+    "awardedAt": [3, 7, 12, 17, 23, 36, 45]
+  },
+  {
+    "id": 3,
+    "bonus": "+{ Opals",
+    "value": 1,
+    "awardedAt": [9, 27]
+  },
+  {
+    "id": 4,
+    "bonus": "}x Windwalker Extra Dust",
+    "value": 5,
+    "awardedAt": [5, 8, 13, 18, 22, 29, 40]
+  },
+  {
+    "id": 5,
+    "bonus": "+{% Equinox Bar Fill Rate",
+    "value": 15,
+    "awardedAt": [14, 21, 28, 41]
+  },
+  {
+    "id": 6,
+    "bonus": "}x Arcane Cultist Extra Tachyons",
+    "value": 5,
+    "awardedAt": [20, 34, 43]
+  },
+  {
+    "id": 7,
+    "bonus": "}x Gaming Bit gain",
+    "value": 50,
+    "awardedAt": [24, 33, 38, 42]
+  },
+  {
+    "id": 8,
+    "bonus": "}x Summoning Winner Bonuses",
+    "value": 1,
+    "awardedAt": [31]
+  },
+  {
+    "id": 9,
+    "bonus": "+{% something World 7ish",
+    "value": 5,
+    "awardedAt": [35]
+  },
+  {
+    "id": 10,
+    "bonus": "+{% something World 7ish",
+    "value": 5,
+    "awardedAt": [39]
+  },
+  {
+    "id": 11,
+    "bonus": "+{% Drop Rate",
+    "value": 10,
+    "awardedAt": [30, 46]
+  }
+]

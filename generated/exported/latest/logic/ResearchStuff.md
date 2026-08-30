@@ -59,7 +59,7 @@
 
 ### AFKgainsRatePCT
 
-```
+```python
 100 * AFKgainrates("Research")
 ```
 
@@ -67,7 +67,7 @@
 
 ### CanRotateShapes
 
-```
+```python
 if save.Lv0[20] >= 90 then 1 else 0
 ```
 
@@ -75,7 +75,7 @@ if save.Lv0[20] >= 90 then 1 else 0
 
 ### CanWeLevelUpObservations
 
-```
+```python
 if ResearchStuff("Grid_Bonus", 91, 1) >= 1 then 1 else 0
 ```
 
@@ -83,7 +83,7 @@ if ResearchStuff("Grid_Bonus", 91, 1) >= 1 then 1 else 0
 
 ### FarmingStickerDMG_unlocked
 
-```
+```python
 if ResearchStuff("Grid_Bonus", 47, 0) >= 1 then 1 else 0
 ```
 
@@ -91,7 +91,7 @@ if ResearchStuff("Grid_Bonus", 47, 0) >= 1 then 1 else 0
 
 ### FarmingStickersUnlocked
 
-```
+```python
 if ResearchStuff("Grid_Bonus", 88, 0) >= 1 then 1 else 0
 ```
 
@@ -99,7 +99,7 @@ if ResearchStuff("Grid_Bonus", 88, 0) >= 1 then 1 else 0
 
 ### GreenSigilsUnlocked
 
-```
+```python
 if ResearchStuff("Grid_Bonus", 128, 0) >= 1
     and Spelunk("DoWeHaveLoreN1", 6, 0) == 1 then 1 else 0
 ```
@@ -108,7 +108,7 @@ if ResearchStuff("Grid_Bonus", 128, 0) >= 1
 
 ### GreenSigilTrueDMG
 
-```
+```python
 if ResearchStuff("GreenSigilsUnlocked", 0, 0) == 1
     then 1 + ResearchStuff("Grid_Bonus", 127, 0)
     * Labb("TotalGreenSigils", "no", 0, 0) / 100 else 1
@@ -120,7 +120,7 @@ if ResearchStuff("GreenSigilsUnlocked", 0, 0) == 1
 
 **Inputs:** `t`, `i`
 
-```
+```python
 if i == 1:
     return round(save.Research[0][floor(t)])
 elif i == 2:
@@ -162,7 +162,7 @@ else:
 
 ### Grid_Bonus_Allmulti
 
-```
+```python
 1 + (
     Companions(55 = Pirate Deckhand)
     + 5 * min(
@@ -184,7 +184,7 @@ else:
 
 **Inputs:** `t`
 
-```
+```python
 if t < 0:
     return 0
 elif t % 20 >= 9
@@ -216,7 +216,7 @@ else:
 
 **Inputs:** `t`
 
-```
+```python
 if t < 0 then 0
     else if save.Research[0][floor(t)] < ResearchStuff("Grid_MaxLV", t, 0)
     and ResearchStuff("Grid_PTSavailable", 0, 0) > 0 then 1 else 0
@@ -229,7 +229,7 @@ if t < 0 then 0
 
 **Inputs:** `t`
 
-```
+```python
 if t == 0:
     return if save.Lv0[20] >= 10 then 1 else 0
 elif t == 1 and (save.Lv0[20] >= 20 or ResearchStuff("ShapesOwned", 0, 0) >= 1):
@@ -245,7 +245,7 @@ else:
 
 **Inputs:** `t`
 
-```
+```python
 round(CustomLists.ResGridSquares[floor(t)][1])
 ```
 
@@ -253,7 +253,7 @@ round(CustomLists.ResGridSquares[floor(t)][1])
 
 ### Grid_PTSavailable
 
-```
+```python
 round(
     ResearchStuff("Grid_PTSearned", 0, 0)
     - ResearchStuff("Grid_PTSspent", 0, 0)
@@ -264,7 +264,7 @@ round(
 
 ### Grid_PTSearned
 
-```
+```python
 floor(
     save.Lv0[20]
     + 10 * Companions(153 = Rift Stalker)
@@ -286,7 +286,7 @@ floor(
 
 **Inputs:** `t`
 
-```
+```python
 if cache.DNSM.Grid_PTSspent is not set or t == -1:
     cache.DNSM.Grid_PTSspent = 0
     for index in range(len(save.Research[0])):
@@ -301,7 +301,7 @@ return round(cache.DNSM.Grid_PTSspent)
 
 ### Kalei_MultiBase
 
-```
+```python
 (
     30
     + ResearchStuff("Grid_Bonus", 52, 0)
@@ -316,39 +316,39 @@ return round(cache.DNSM.Grid_PTSspent)
 
 **Inputs:** `t`, `i` (read, then reused as a counter)
 
-```
+```python
 n = cache.DNSM
 if cache.DNSM.ResearchKalMap is not set or i == 999:
     n = cache.DNSM
     r = new StringMap()
     n.ResearchKalMap = r
-    for index in range(round(len(save.Research[5]) / 4)):
-        if save.Research[5][round(4 * index + 3)] == 2
-            and save.Research[5][round(4 * index + 2)] >= 0:
-            if save.Research[5][round(4 * index + 2)] % 8 != 7:
+    for s in range(round(len(save.Research[5]) / 4)):
+        if save.Research[5][round(4 * s + 3)] == 2
+            and save.Research[5][round(4 * s + 2)] >= 0:
+            if save.Research[5][round(4 * s + 2)] % 8 != 7:
                 n = cache.DNSM.ResearchKalMap
-                temp = str((save.Research[5][round(4 * index + 2)] + 1))
+                temp = str((save.Research[5][round(4 * s + 2)] + 1))
                 r = cache.DNSM.ResearchKalMap
-                r = r[str((save.Research[5][round(4 * index + 2)] + 1))] + 1
+                r = r[str((save.Research[5][round(4 * s + 2)] + 1))] + 1
                 n[temp] = r
-            if save.Research[5][round(4 * index + 2)] % 8 != 0:
+            if save.Research[5][round(4 * s + 2)] % 8 != 0:
                 n = cache.DNSM.ResearchKalMap
-                temp = str((save.Research[5][round(4 * index + 2)] + -1))
+                temp = str((save.Research[5][round(4 * s + 2)] + -1))
                 r = cache.DNSM.ResearchKalMap
-                r = r[str((save.Research[5][round(4 * index + 2)] + -1))] + 1
+                r = r[str((save.Research[5][round(4 * s + 2)] + -1))] + 1
                 n[temp] = r
-            if save.Research[5][round(4 * index + 2)] > 7:
+            if save.Research[5][round(4 * s + 2)] > 7:
                 n = cache.DNSM.ResearchKalMap
-                temp = str((save.Research[5][round(4 * index + 2)] + -8))
+                temp = str((save.Research[5][round(4 * s + 2)] + -8))
                 r = cache.DNSM.ResearchKalMap
-                r = r[str((save.Research[5][round(4 * index + 2)] + -8))] + 1
+                r = r[str((save.Research[5][round(4 * s + 2)] + -8))] + 1
                 n[temp] = r
-            if save.Research[5][round(4 * index + 2)] < 72:
+            if save.Research[5][round(4 * s + 2)] < 72:
                 n = cache.DNSM.ResearchKalMap
-                temp = str((save.Research[5][round(4 * index + 2)] + 8))
+                temp = str((save.Research[5][round(4 * s + 2)] + 8))
                 r = cache.DNSM.ResearchKalMap
-                index = str((save.Research[5][round(4 * index + 2)] + 8))
-                n[temp] = r[index] + 1
+                s = str((save.Research[5][round(4 * s + 2)] + 8))
+                n[temp] = r[s] + 1
 return 1 + cache.DNSM.ResearchKalMap[str(t)]
     * ResearchStuff("Kalei_MultiBase", 0, 0)
 ```
@@ -358,7 +358,7 @@ return 1 + cache.DNSM.ResearchKalMap[str(t)]
 
 ### KaleidoscopeOwned
 
-```
+```python
 round(
     ResearchStuff("Grid_Bonus", 72, 1)
     + Summoning("EventShopOwned", 33, 0)
@@ -369,7 +369,7 @@ round(
 
 ### KingRatUnlocked
 
-```
+```python
 if ResearchStuff("Grid_Bonus", 108, 0) >= 1 then 1 else 0
 ```
 
@@ -377,7 +377,7 @@ if ResearchStuff("Grid_Bonus", 108, 0) >= 1 then 1 else 0
 
 ### MagnifiersOwned
 
-```
+```python
 min(
     80,
     round(
@@ -407,7 +407,7 @@ min(
 
 ### MagnifiersPerSlot
 
-```
+```python
 min(
     4,
     round(
@@ -423,7 +423,7 @@ min(
 
 ### MaxRoll
 
-```
+```python
 floor(
     100
     + ResearchStuff("Grid_Bonus", 51, 1)
@@ -435,7 +435,7 @@ floor(
 
 ### MinRoll
 
-```
+```python
 floor(
     1
     + min(
@@ -451,7 +451,7 @@ floor(
 
 ### MSA_BonusRewards
 
-```
+```python
 if ResearchStuff("Grid_Bonus", 170, 0) >= 1
     and save.OptionsListAccount[501] == 0
     then 1 + ResearchStuff("Grid_Bonus", 170, 0) / 100 else 1
@@ -464,7 +464,7 @@ if ResearchStuff("Grid_Bonus", 170, 0) >= 1
 
 **Inputs:** `t`
 
-```
+```python
 cache.DNSM.ResearchInsightDN = 0
 for index in range(round(len(save.Research[5]) / 4)):
     if save.Research[5][round(4 * index + 3)] == 1
@@ -491,7 +491,7 @@ return cache.DNSM.ResearchInsightDN
 
 **Inputs:** `t`
 
-```
+```python
 (2 + 0.7 * t)
     * pow(1.75 + t / 200, save.Research[4][floor(t)])
     * (1 + pow(t, 2) / 100) + save.Research[4][floor(t)]
@@ -501,7 +501,7 @@ return cache.DNSM.ResearchInsightDN
 
 ### OccurrencesToBeFound
 
-```
+```python
 if save.Lv0[20] < 1 then 0
     else if save.Research[2][0] == 0 then 1
     else min(
@@ -517,7 +517,7 @@ if save.Lv0[20] < 1 then 0
 
 ### OccurrenceYspacing
 
-```
+```python
 if ResearchStuff("OccurrencesToBeFound", 0, 0) < 65 then 40
     else if ResearchStuff("OccurrencesToBeFound", 0, 0) < 73 then 37 else 33
 ```
@@ -526,7 +526,7 @@ if ResearchStuff("OccurrencesToBeFound", 0, 0) < 65 then 40
 
 ### OpticalMonocleOwned
 
-```
+```python
 round(ResearchStuff("Grid_Bonus", 91, 1))
 ```
 
@@ -534,7 +534,7 @@ round(ResearchStuff("Grid_Bonus", 91, 1))
 
 ### PostyNotesOwned
 
-```
+```python
 min(14, floor(save.Lv0[20] / 10))
 ```
 
@@ -542,7 +542,7 @@ min(14, floor(save.Lv0[20] / 10))
 
 ### RefineryTab3Unlocked
 
-```
+```python
 if ResearchStuff("Grid_Bonus", 49, 0) >= 1 then 1 else 0
 ```
 
@@ -550,7 +550,7 @@ if ResearchStuff("Grid_Bonus", 49, 0) >= 1 then 1 else 0
 
 ### RefineryTabsOwned
 
-```
+```python
 round(2 + ResearchStuff("RefineryTab3Unlocked", 0, 0))
 ```
 
@@ -558,7 +558,7 @@ round(2 + ResearchStuff("RefineryTab3Unlocked", 0, 0))
 
 ### ResearchEXPmulti
 
-```
+```python
 (
     1
     + (
@@ -613,7 +613,7 @@ round(2 + ResearchStuff("RefineryTab3Unlocked", 0, 0))
 
 **Inputs:** `t`
 
-```
+```python
 cache.DNSM.ResearchExpIndi2 = 0
 for index in range(round(len(save.Research[5]) / 4)):
     if save.Research[5][round(4 * index + 3)] == 0
@@ -637,7 +637,7 @@ return cache.DNSM.ResearchExpIndi
 
 ### ResearchEXPrateTOT
 
-```
+```python
 cache.DNSM.ResearchExpTOT = 0
 for index in range(floor(ResearchStuff("OccurrencesToBeFound", 0, 0))):
     cache.DNSM.ResearchExpTOT += ResearchStuff("ResearchEXPrateObj", index, 99)
@@ -650,7 +650,7 @@ return cache.DNSM.ResearchExpTOT
 
 ### RollsPerDay
 
-```
+```python
 round(
     3
     + ResearchStuff("Grid_Bonus", 90, 1)
@@ -663,7 +663,7 @@ round(
 
 ### ShapesOwned
 
-```
+```python
 min(
     10,
     round(
@@ -697,7 +697,7 @@ min(
 
 **Inputs:** `t`, `i`
 
-```
+```python
 if t == 0 then round(2 * (25 + 25 * pow(i, 2))
   * (1 + i / 5)) else if t == 1 then round(4
   * (25 + 25 * pow(i, 2)) * (1 + i / 5)) else round((25 + 25 * pow(i, 2))
@@ -708,16 +708,16 @@ if t == 0 then round(2 * (25 + 25 * pow(i, 2))
 
 **Inputs:** `t`
 
-```
+```python
 if cache.DNSM.SCBcogTot is not set or t == -1:
     cache.DNSM.SCBcogTot = []
     cache.DNSM.SCBcogTot.push(0)
     cache.DNSM.SCBcogTot.push(0)
     cache.DNSM.SCBcogTot.push(0)
     for index in range(24): # walks save.CogOrder[228..251]
-        if "CogSm" in str(save.CogOrder[round(228 + index)]):
-            cache.DNSM.SCBcogTot[save.Number2Letter.indexOf(str(save.CogOrder[round(228
-              + index)]).charAt(5))] += ResearchStuff("SmallCogBonus", save.Number2Letter.indexOf(str(save.CogOrder[round(228 + index)]).charAt(5)), round(str(save.CogOrder[round(228 + index)]).substring(6, len(str(save.CogOrder[round(228 + index)])))))
+        CogOrder_entry = str(save.CogOrder[round(228 + index)])
+        if "CogSm" in CogOrder_entry:
+            cache.DNSM.SCBcogTot[save.Number2Letter.indexOf(CogOrder_entry.charAt(5))] += ResearchStuff("SmallCogBonus", save.Number2Letter.indexOf(CogOrder_entry.charAt(5)), round(CogOrder_entry.substring(6, len(CogOrder_entry))))
 return if t == -1 then 0 else round(cache.DNSM.SCBcogTot[floor(t)])
 ```
 
@@ -728,7 +728,7 @@ return if t == -1 then 0 else round(cache.DNSM.SCBcogTot[floor(t)])
 
 ### SmallCogSlotsUnlocked
 
-```
+```python
 if ResearchStuff("TinyCogsUnlocked", 0, 0) == 1 then 1 else 0
 ```
 
@@ -736,7 +736,7 @@ if ResearchStuff("TinyCogsUnlocked", 0, 0) == 1 then 1 else 0
 
 ### TheMawIslandUnlocked
 
-```
+```python
 if ResearchStuff("Grid_Bonus", 106, 0) >= 1 then 1 else 0
 ```
 
@@ -744,7 +744,7 @@ if ResearchStuff("Grid_Bonus", 106, 0) >= 1 then 1 else 0
 
 ### TinyCogsPerDay
 
-```
+```python
 round(
     (
         ResearchStuff("TinyCogsUnlocked", 0, 0)
@@ -758,7 +758,7 @@ round(
 
 ### TinyCogsUnlocked
 
-```
+```python
 if ResearchStuff("Grid_Bonus", 89, 0) >= 1 then 1 else 0
 ```
 
@@ -768,7 +768,7 @@ if ResearchStuff("Grid_Bonus", 89, 0) >= 1 then 1 else 0
 
 **Inputs:** `t`
 
-```
+```python
 if cache.DNSM.TotOccLVz is not set or t == -1:
     cache.DNSM.TotOccLVz = 0
     for index in range(floor(ResearchStuff("OccurrencesToBeFound", 0, 0))):
@@ -784,7 +784,7 @@ return cache.DNSM.TotOccLVz
 
 **Inputs:** `t`
 
-```
+```python
 if cache.DNSM.TotOccFnd is not set or t == -1:
     cache.DNSM.TotOccFnd = 0
     for index in range(floor(ResearchStuff("OccurrencesToBeFound", 0, 0))):
@@ -798,7 +798,7 @@ return cache.DNSM.TotOccFnd
 
 ### TranscendentArtifactsUnlocked
 
-```
+```python
 if ResearchStuff("Grid_Bonus", 109, 0) >= 1 then 1 else 0
 ```
 
@@ -806,7 +806,7 @@ if ResearchStuff("Grid_Bonus", 109, 0) >= 1 then 1 else 0
 
 ### ZuperBitsUnlocked
 
-```
+```python
 if ResearchStuff("Grid_Bonus", 87, 0) >= 1 then 1 else 0
 ```
 

@@ -30,7 +30,7 @@
 
 **Inputs:** `t`
 
-```
+```python
 if t >= 0 then 360 + -1 * t else -1 * t
 ```
 
@@ -38,7 +38,7 @@ if t >= 0 then 360 + -1 * t else -1 * t
 
 **Inputs:** `t`
 
-```
+```python
 4
     * save.ItemDefinitionsGET[t].sellPrice
     * (1 - GetBribeBonus("2" = Mandatory Fire Sale) / 100)
@@ -51,7 +51,7 @@ if t >= 0 then 360 + -1 * t else -1 * t
 
 **Inputs:** `t`
 
-```
+```python
 cache.DNSM.cardLvCalco = 0
 if save.Cards[0][t] > 0:
     cache.DNSM.cardLvCalco = 1
@@ -79,7 +79,7 @@ return if t in str(save.OptionsListAccount[603]).split(",")
 
 **Inputs:** `t`
 
-```
+```python
 cache.DNSM.cardLvCalco2 = save.PixelHelperActor[6].ActorEvents_312._GenINFO[45][t][2]
     * pow(RunCodeOfTypeXforThingY("CardLv", t)
       + (floor(RunCodeOfTypeXforThingY("CardLv", t)
@@ -100,65 +100,65 @@ return if cache.DNSM.cardLvCalco2 < 1000000
 
 **Inputs:** `t`
 
-```
+```python
 r = save.OtherPlayers
 if null != r[str(save.UserInfo[0])].ActorEvents_20._TargetEnemy:
-    r = cache.DummyNumbersStatManager
+    r = cache.DNSM
     temp = save.OtherPlayers
     s = temp[str(save.UserInfo[0])].ActorEvents_20._TargetEnemy.ActorEvents_1._MonsterType
 else:
-    r = cache.DummyNumbersStatManager
+    r = cache.DNSM
     s = save.AFKtarget
 r.Chnc2HarvTxt = s
 if "Mining" == t:
-    r = cache.DummyNumbersStatManager
+    r = cache.DNSM
     s = SkillStats("MiningEfficiency")
     temp = save.MonsterDefinitionsGET
-    s /= temp[str(cache.DummyNumbersStatManager.Chnc2HarvTxt)].Defence
+    s /= temp[str(cache.DNSM.Chnc2HarvTxt)].Defence
     r.Chnc2HarvDN = s
 elif "Choppin" == t:
-    r = cache.DummyNumbersStatManager
+    r = cache.DNSM
     s = SkillStats("ChoppinEfficiency")
     temp = save.MonsterDefinitionsGET
-    s /= temp[str(cache.DummyNumbersStatManager.Chnc2HarvTxt)].Defence
+    s /= temp[str(cache.DNSM.Chnc2HarvTxt)].Defence
     r.Chnc2HarvDN = s
 elif "Catching" == t:
-    r = cache.DummyNumbersStatManager
+    r = cache.DNSM
     s = SkillStats("CatchingEfficiency")
     temp = save.MonsterDefinitionsGET
-    s /= temp[str(cache.DummyNumbersStatManager.Chnc2HarvTxt)].Defence
+    s /= temp[str(cache.DNSM.Chnc2HarvTxt)].Defence
     r.Chnc2HarvDN = s
 elif "Fishing" == t:
-    r = cache.DummyNumbersStatManager
+    r = cache.DNSM
     s = SkillStats("FishingEfficiency")
     temp = save.MonsterDefinitionsGET
-    s /= temp[str(cache.DummyNumbersStatManager.Chnc2HarvTxt)].Defence
+    s /= temp[str(cache.DNSM.Chnc2HarvTxt)].Defence
     r.Chnc2HarvDN = s
 elif "Cooking" == t:
-    r = cache.DummyNumbersStatManager
+    r = cache.DNSM
     s = SkillStats("CookingEfficiency")
     temp = save.MonsterDefinitionsGET
-    s /= temp[str(cache.DummyNumbersStatManager.Chnc2HarvTxt)].Defence
+    s /= temp[str(cache.DNSM.Chnc2HarvTxt)].Defence
     r.Chnc2HarvDN = s
 elif "Laboratory" == t:
-    r = cache.DummyNumbersStatManager
+    r = cache.DNSM
     s = SkillStats("LaboratoryEfficiency")
     temp = save.MonsterDefinitionsGET
-    s /= temp[str(cache.DummyNumbersStatManager.Chnc2HarvTxt)].Defence
+    s /= temp[str(cache.DNSM.Chnc2HarvTxt)].Defence
     r.Chnc2HarvDN = s
 elif "Spelunking" == t:
-    r = cache.DummyNumbersStatManager
+    r = cache.DNSM
     s = Spelunk("SpelunkingEfficiency", 0, 0)
     temp = save.MonsterDefinitionsGET
-    s /= temp[str(cache.DummyNumbersStatManager.Chnc2HarvTxt)].Defence
+    s /= temp[str(cache.DNSM.Chnc2HarvTxt)].Defence
     r.Chnc2HarvDN = s
 else:
-    cache.DummyNumbersStatManager.Chnc2HarvDN = 0
-return if cache.DummyNumbersStatManager.Chnc2HarvDN >= 0.25
+    cache.DNSM.Chnc2HarvDN = 0
+return if cache.DNSM.Chnc2HarvDN >= 0.25
     then min(
         1.512
-        * (cache.DummyNumbersStatManager.Chnc2HarvDN - 0.0763)
-        / (cache.DummyNumbersStatManager.Chnc2HarvDN + 5), 1
+        * (cache.DNSM.Chnc2HarvDN - 0.0763)
+        / (cache.DNSM.Chnc2HarvDN + 5), 1
     ) else 0
 ```
 
@@ -167,7 +167,7 @@ return if cache.DummyNumbersStatManager.Chnc2HarvDN >= 0.25
 
 ### IsRGsuperAllowed
 
-```
+```python
 if RoyalG("ArmoryUpgBonus", 56, 0) >= 1 then 1 else 0
 ```
 
@@ -177,14 +177,14 @@ if RoyalG("ArmoryUpgBonus", 56, 0) >= 1 then 1 else 0
 
 **Inputs:** `t`
 
-```
-HolesInfo_entry = CustomLists.HolesInfo[62][floor(save.PixelHelperActor[25].ActorEvents_670._GenINFO[141])]
-if t in str(str(HolesInfo_entry).split("|")[2]):
+```python
+HolesInfo_entry = str(CustomLists.HolesInfo[62][floor(save.PixelHelperActor[25].ActorEvents_670._GenINFO[141])])
+if t in str(HolesInfo_entry.split("|")[2]):
     cache.DNSM.JusticeAcceptzDN = 0
-    for index in range(len(str(str(HolesInfo_entry).split("|")[2]).split("."))):
-        if t in str(str(str(HolesInfo_entry).split("|")[2]).split(".")[index]):
-            cache.DNSM.JusticeAcceptzDN = StringTools.replace(str(str(str(HolesInfo_entry).split("|")[2]).split(".")[index]), t, "")
-            if t in str(str(HolesInfo_entry).split("|")[4]):
+    for index in range(len(str(HolesInfo_entry.split("|")[2]).split("."))):
+        if t in str(str(HolesInfo_entry.split("|")[2]).split(".")[index]):
+            cache.DNSM.JusticeAcceptzDN = StringTools.replace(str(str(HolesInfo_entry.split("|")[2]).split(".")[index]), t, "")
+            if t in str(HolesInfo_entry.split("|")[4]):
                 cache.DNSM.JusticeAcceptzDN = round(
                     cache.DNSM.JusticeAcceptzDN
                     * ceil((save.PixelHelperActor[25].ActorEvents_670._GenINFO[131] + 1)
@@ -211,14 +211,14 @@ return 0
 
 **Inputs:** `t`
 
-```
-HolesInfo_entry = CustomLists.HolesInfo[62][floor(save.PixelHelperActor[25].ActorEvents_670._GenINFO[141])]
-if t in str(str(HolesInfo_entry).split("|")[3]):
+```python
+HolesInfo_entry = str(CustomLists.HolesInfo[62][floor(save.PixelHelperActor[25].ActorEvents_670._GenINFO[141])])
+if t in str(HolesInfo_entry.split("|")[3]):
     cache.DNSM.JusticeAcceptzDN = 0
-    for index in range(len(str(str(HolesInfo_entry).split("|")[3]).split("."))):
-        if t in str(str(str(HolesInfo_entry).split("|")[3]).split(".")[index]):
-            cache.DNSM.JusticeAcceptzDN = StringTools.replace(str(str(str(HolesInfo_entry).split("|")[3]).split(".")[index]), t, "")
-            if t in str(str(HolesInfo_entry).split("|")[4]):
+    for index in range(len(str(HolesInfo_entry.split("|")[3]).split("."))):
+        if t in str(str(HolesInfo_entry.split("|")[3]).split(".")[index]):
+            cache.DNSM.JusticeAcceptzDN = StringTools.replace(str(str(HolesInfo_entry.split("|")[3]).split(".")[index]), t, "")
+            if t in str(HolesInfo_entry.split("|")[4]):
                 cache.DNSM.JusticeAcceptzDN = round(
                     cache.DNSM.JusticeAcceptzDN
                     * ceil((save.PixelHelperActor[25].ActorEvents_670._GenINFO[131] + 1)
@@ -235,7 +235,7 @@ return 0
 
 ### KillroyRoom
 
-```
+```python
 if save.NONdummies[46] > 0 then 1 else 0
 ```
 
@@ -245,7 +245,7 @@ if save.NONdummies[46] > 0 then 1 else 0
 
 **Inputs:** `t`
 
-```
+```python
 ceil(0.8 * save.ItemDefinitionsGET[t].sellPrice)
 ```
 
@@ -255,7 +255,7 @@ ceil(0.8 * save.ItemDefinitionsGET[t].sellPrice)
 
 **Inputs:** `t`
 
-```
+```python
 round(2 * pow(50 * pow(save.ItemDefinitionsGET[t].sellPrice, 1.5), 1.5))
 ```
 
@@ -265,24 +265,23 @@ round(2 * pow(50 * pow(save.ItemDefinitionsGET[t].sellPrice, 1.5), 1.5))
 
 **Inputs:** `t` (read, then reused as a counter)
 
-```
-MonsterDefinitionsGET_entry = save.MonsterDefinitionsGET[save.AFKtarget]
+```python
 if save.CurrentMap >= 300:
     cache.DNSM.OverkillEXPONENT = 5
 else:
     cache.DNSM.OverkillEXPONENT = 2
 if t == 0:
     if RunCodeOfTypeXforThingY("OverkillStuffs", "2") == 1:
-        return MonsterDefinitionsGET_entry.MonsterHPTotal
+        return save.MonsterDefinitionsGET[save.AFKtarget].MonsterHPTotal
     else:
-        return MonsterDefinitionsGET_entry.MonsterHPTotal
+        return save.MonsterDefinitionsGET[save.AFKtarget].MonsterHPTotal
             * cache.DNSM.OverkillEXPONENT
             * pow(
                 cache.DNSM.OverkillEXPONENT,
                 RunCodeOfTypeXforThingY("OverkillStuffs", "2") - 1
             )
 if t == 1:
-    return MonsterDefinitionsGET_entry.MonsterHPTotal
+    return save.MonsterDefinitionsGET[save.AFKtarget].MonsterHPTotal
         * cache.DNSM.OverkillEXPONENT
         * pow(
             cache.DNSM.OverkillEXPONENT,
@@ -292,16 +291,18 @@ if t == 2:
     cache.DNSM.S2Nz4 = 1
     for index in range(50):
         t = DamageDealed("Max")
-        if t < MonsterDefinitionsGET_entry.MonsterHPTotal * cache.DNSM.OverkillEXPONENT * pow(cache.DNSM.OverkillEXPONENT, index + 1):
+        r = save.MonsterDefinitionsGET
+        if t < r[save.AFKtarget].MonsterHPTotal * cache.DNSM.OverkillEXPONENT * pow(cache.DNSM.OverkillEXPONENT, index + 1):
             break
         cache.DNSM.S2Nz4 = index + 2
     return cache.DNSM.S2Nz4
 if t == 3:
     t = DamageDealed("Max")
-    if t >= MonsterDefinitionsGET_entry.MonsterHPTotal * cache.DNSM.OverkillEXPONENT
+    if t >= save.MonsterDefinitionsGET[save.AFKtarget].MonsterHPTotal * cache.DNSM.OverkillEXPONENT
         and save.TowerInfo[2] > 0.5:
         t = PlayerAccTot()
-        t = t > 1.5 * MonsterDefinitionsGET_entry.Defence
+        t = t > 1.5
+            * save.MonsterDefinitionsGET[save.AFKtarget].Defence
     else:
         t = false
     return if t then 1 else 0
@@ -318,7 +319,7 @@ else:
 
 **Inputs:** `t`
 
-```
+```python
 cache.DNSM.RevProwCalcDN = 1
 r = save.MonsterDefinitionsGET
 if "FIGHTING" == r[save.AFKtarget].AFKtype:
@@ -374,7 +375,7 @@ else:
 
 **Inputs:** `t`
 
-```
+```python
 r = cache.DNSM.ItemzzSellPricesz
 if cache.DNSM.ItemzzSellPricesz[t] is set:
     return cache.DNSM.ItemzzSellPricesz[t]
@@ -398,7 +399,7 @@ else:
 
 ### ShopQtyBonus
 
-```
+```python
 1 + (
     25 * AchieveStatus(306 = Sneaky Stealing)
     + GetBribeBonus("6" = Overstock Regulations)
@@ -412,7 +413,7 @@ else:
 
 **Inputs:** `t`
 
-```
+```python
 s = t
 cache.DNSM.S2Nz3 = s
 if cache.DNSM.S2Nz3 < 1000:
@@ -430,6 +431,6 @@ return cache.DNSM.S2Nz3
 
 **Inputs:** `t`
 
-```
+```python
 if t >= 49 and t <= 59 or t == 149 or t == 374 or t == 539 or t == 505 or t > 614 then 1 else 0
 ```

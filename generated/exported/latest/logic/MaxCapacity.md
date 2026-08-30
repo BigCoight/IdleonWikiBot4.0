@@ -22,7 +22,7 @@
 
 ### AllCapBASE
 
-```
+```python
 Summoning("VaultUpgBonus", 11, 0) + 1000
     * (
         save.BundlesReceived.bon_w
@@ -36,7 +36,7 @@ Summoning("VaultUpgBonus", 11, 0) + 1000
 
 ### AllCapBonuses
 
-```
+```python
 (
     1
     + (
@@ -61,7 +61,7 @@ Summoning("VaultUpgBonus", 11, 0) + 1000
 
 ### bCraft
 
-```
+```python
 floor(min(MaxCapacity("HardCappy"), (MaxCapacity("AllCapBASE")
   + save.MaxCarryCap.bCraft) * (1
   + StampBonus("MatCap") / 100) * (1
@@ -78,7 +78,7 @@ floor(min(MaxCapacity("HardCappy"), (MaxCapacity("AllCapBASE")
 
 ### bCraftOtherPlayer
 
-```
+```python
 floor(min(MaxCapacity("HardCappy"), save.PlayerDATABASE[str(save.GetPlayersUsernames[floor(save.OptionsListAccount[185])])].MaxCarryCap.bCraft
   * (1 + StampBonus("MatCap") / 100)
   * (1 + 25 * save.GemItemsPurchased[58] / 100)
@@ -94,7 +94,7 @@ floor(min(MaxCapacity("HardCappy"), save.PlayerDATABASE[str(save.GetPlayersUsern
 
 ### cFood
 
-```
+```python
 floor(min(MaxCapacity("HardCappy"), (MaxCapacity("AllCapBASE") + save.MaxCarryCap.Foods)
   * (1 + 25 * save.GemItemsPurchased[58] / 100)
   * (1 + (StampBonus("AllCarryCap") + cache.DNSM.StarSigns.CarryCap) / 100)
@@ -108,7 +108,7 @@ floor(min(MaxCapacity("HardCappy"), (MaxCapacity("AllCapBASE") + save.MaxCarryCa
 
 ### dBugs
 
-```
+```python
 floor(min(MaxCapacity("HardCappy"), (MaxCapacity("AllCapBASE") + save.MaxCarryCap.Bugs)
   * (1 + 25 * save.GemItemsPurchased[58] / 100)
   * (1 + StampBonus("CatchCap") / 100)
@@ -123,7 +123,7 @@ floor(min(MaxCapacity("HardCappy"), (MaxCapacity("AllCapBASE") + save.MaxCarryCa
 
 ### dCritters
 
-```
+```python
 floor(min(MaxCapacity("HardCappy"), (MaxCapacity("AllCapBASE")
   + save.MaxCarryCap.Critters) * (1
   + 25 * save.GemItemsPurchased[58]
@@ -138,7 +138,7 @@ floor(min(MaxCapacity("HardCappy"), (MaxCapacity("AllCapBASE")
 
 ### dFish
 
-```
+```python
 floor(min(MaxCapacity("HardCappy"), (MaxCapacity("AllCapBASE")
   + save.MaxCarryCap.Fishing) * (1
   + 25 * save.GemItemsPurchased[58]
@@ -154,7 +154,7 @@ floor(min(MaxCapacity("HardCappy"), (MaxCapacity("AllCapBASE")
 
 ### dSouls
 
-```
+```python
 floor(min(MaxCapacity("HardCappy"), (MaxCapacity("AllCapBASE") + save.MaxCarryCap.Souls)
   * (1 + 25 * save.GemItemsPurchased[58] / 100)
   * (1 + (StampBonus("AllCarryCap") + cache.DNSM.StarSigns.CarryCap) / 100)
@@ -168,12 +168,12 @@ floor(min(MaxCapacity("HardCappy"), (MaxCapacity("AllCapBASE") + save.MaxCarryCa
 
 ### dStatueStone
 
-```
+```python
 999999999
 ```
 
 ### HardCappy
 
-```
+```python
 2050000000
 ```

@@ -27,7 +27,7 @@
 
 ### 5starCards
 
-```
+```python
 if save.Rift[0] < 45 then 0 else 1
 ```
 
@@ -35,15 +35,15 @@ if save.Rift[0] < 45 then 0 else 1
 
 ### eclipseSkulls
 
-```
+```python
 i = cache.DNSM
 if cache.DNSM.EclipseSk is not set:
     cache.DNSM.EclipseSk = 0
     for index in range(6):
         cache.DNSM["5secDN"] = index
-        for index2 in range(len(CustomLists.DeathNoteMobs[floor(cache.DNSM["5secDN"])])):
+        for temp in range(len(CustomLists.DeathNoteMobs[floor(cache.DNSM["5secDN"])])):
             i = Engine.engine
-            o = CustomLists.MapAFKtarget.indexOf(CustomLists.DeathNoteMobs[floor(cache.DNSM["5secDN"])][index2])
+            o = CustomLists.MapAFKtarget.indexOf(CustomLists.DeathNoteMobs[floor(cache.DNSM["5secDN"])][temp])
             i.gameAttributes.DummyNumber3 = o
             Engine.engine.gameAttributes.DummyNumber4 = 0
             if save.DummyNumber3 >= 0:
@@ -52,12 +52,13 @@ if cache.DNSM.EclipseSk is not set:
                   - save.KillsLeft2Advance[floor(save.DummyNumber3)][0]
                 i.gameAttributes.DummyNumber4 = o
                 i = save.PlayerDATABASE
+                u = len(o = keys(i))
                 r = 0
-                while r < len(o = keys(i)):
+                while r < u:
                     i = o[r++]
                     if save.UserInfo[0] != i:
-                        index2 = Engine.engine
-                        index2.gameAttributes.DummyNumber4 = save.DummyNumber4 + (
+                        temp = Engine.engine
+                        temp.gameAttributes.DummyNumber4 = save.DummyNumber4 + (
                             CustomLists.MapDetails[floor(save.DummyNumber3)][0][0]
                             - save.PlayerDATABASE[str(i)].KillsLeft2Advance[floor(save.DummyNumber3)][0]
                         )
@@ -74,7 +75,7 @@ return 5 * cache.DNSM.EclipseSk
 
 ### enabledStarSigns
 
-```
+```python
 if save.Rift[0] < 10 then 0
     else 5 + Breeding("ShinyBonusS", "Nah", 3, -1)
 ```
@@ -84,7 +85,7 @@ if save.Rift[0] < 10 then 0
 
 ### gildedStampChance
 
-```
+```python
 if save.Rift[0] < 25 then 0
     else save.PixelHelperActor[8].ActorEvents_481._GenINFO[106] / 10000
 ```
@@ -95,7 +96,7 @@ if save.Rift[0] < 25 then 0
 
 ### HoopsRewardType
 
-```
+```python
 if save.PixelHelperActor[21].ActorEvents_510._GenINFO[99] < 40 then 0 else 6
 ```
 
@@ -105,7 +106,7 @@ if save.PixelHelperActor[21].ActorEvents_510._GenINFO[99] < 40 then 0 else 6
 
 ### KillroyDMG
 
-```
+```python
 if cache.DNSM.KilRoDmg is not set:
     cache.DNSM.KilRoDmg = 0
     for index in range(len(CustomLists.DeathNoteMobs)):
@@ -122,7 +123,7 @@ return cache.DNSM.KilRoDmg
 
 ### KillroyXtra
 
-```
+```python
 if save.Rift[0] < 50 then 0 else 1
 ```
 
@@ -130,7 +131,7 @@ if save.Rift[0] < 50 then 0 else 1
 
 ### KillroyXtra2
 
-```
+```python
 if RiftStuff("KillroyXtra", 0) == 1
     and save.OptionsListAccount[466] >= 3 then 1 else 0
 ```
@@ -140,7 +141,7 @@ if RiftStuff("KillroyXtra", 0) == 1
 
 ### Mob
 
-```
+```python
 save.Rift[0] - 70
     * floor(save.Rift[0] / 70)
 ```
@@ -149,7 +150,7 @@ save.Rift[0] - 70
 
 ### mobHP
 
-```
+```python
 5000000
     * pow(
         1.11
@@ -163,7 +164,7 @@ save.Rift[0] - 70
 
 ### mobRespBase
 
-```
+```python
 45
 ```
 
@@ -171,7 +172,7 @@ save.Rift[0] - 70
 
 **Inputs:** `t`
 
-```
+```python
 if save.Rift[0] >= 5 * (t + 1) then 1 else 0
 ```
 
@@ -179,7 +180,7 @@ if save.Rift[0] >= 5 * (t + 1) then 1 else 0
 
 ### RiftCompleted
 
-```
+```python
 if save.Rift[1] >= CustomLists.RiftStuff[5 = RiftCompleted][floor(RiftStuff("Task", 0))] then 1 else 0
 ```
 
@@ -190,7 +191,7 @@ if save.Rift[1] >= CustomLists.RiftStuff[5 = RiftCompleted][floor(RiftStuff("Tas
 
 **Inputs:** `t`
 
-```
+```python
 cache.DNSM.skillLvRanksDN2 = 7
 for index in range(18):
     if t == 1:
@@ -221,7 +222,7 @@ return cache.DNSM.skillLvRanksDN2
 
 ### skillLvRanks
 
-```
+```python
 cache.DNSM.skillLvTotals = []
 o = []
 cache.DNSM.skillLvRanks = o
@@ -259,7 +260,7 @@ return 0
 
 ### Task
 
-```
+```python
 CustomLists.RiftStuff[4 = Task][floor(save.Rift[0] - 100 * floor(save.Rift[0] / 100))]
 ```
 

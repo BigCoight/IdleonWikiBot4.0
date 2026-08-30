@@ -20,7 +20,7 @@
 
 ### Arcade_BallBonus
 
-```
+```python
 if cache.DNSM.Arcade_BallBonus is not set:
     cache.DNSM.Arcade_BallBonus = 0
     for index in range(len(CustomLists.AchBallzBonuses)):
@@ -42,7 +42,7 @@ return cache.DNSM.Arcade_BallBonus
 
 ### Arcade_MaxClaimTime
 
-```
+```python
 ceil(3600 * (48 + min(10, StampBonus("ArcadeTimeMax"))))
 ```
 
@@ -50,7 +50,7 @@ ceil(3600 * (48 + min(10, StampBonus("ArcadeTimeMax"))))
 
 ### Arcade_SecPerBall
 
-```
+```python
 4000
     / (
         1
@@ -67,7 +67,7 @@ ceil(3600 * (48 + min(10, StampBonus("ArcadeTimeMax"))))
 
 ### BossHP_Adjust
 
-```
+```python
 pow(max(DungeonStat("PartySize") / 0.88, 1), 0.58)
 ```
 
@@ -77,7 +77,7 @@ pow(max(DungeonStat("PartySize") / 0.88, 1), 0.58)
 
 ### DropRate_Adjust
 
-```
+```python
 pow(1 / max(DungeonStat("PartySize"), 1), 0.5)
 ```
 
@@ -87,7 +87,7 @@ pow(1 / max(DungeonStat("PartySize"), 1), 0.5)
 
 ### DungeonPassesUsedAtOnce
 
-```
+```python
 if prayersReal(14, 0) > 0.5 then 2 else 1
 ```
 
@@ -95,25 +95,21 @@ if prayersReal(14, 0) > 0.5 then 2 else 1
 
 ### HP
 
-```
-cache.DummyNumbersStatManager.PlayerHPmaxDN = 10
-  + CardBonus(68 = +{ Base Dungeon HP)
-  + 5
+```python
+cache.DNSM.PlayerHPmaxDN = 10 + CardBonus(68 = +{ Base Dungeon HP) + 5
     * DungeonCalc("TraitBonus", 0)
       + TotalStats("WIS") + (cache.DNSM.DungeonStats.maxHp
       + cache.DNSM.DungeonStats.hpMpBloU)
-cache.DummyNumbersStatManager.PlayerHPmaxLIST = []
-cache.DummyNumbersStatManager.PlayerHPmaxLIST.push(
+cache.DNSM.PlayerHPmaxLIST = []
+cache.DNSM.PlayerHPmaxLIST.push(
     1
     + EtcBonus("37" = % TOTAL HP) / 100
 )
-cache.DummyNumbersStatManager.PlayerHPmaxLIST.push(max(0.05, 1
-  - cache.DNSM.DungeonStats.DRandHP
-  / 100))
+cache.DNSM.PlayerHPmaxLIST.push(max(0.05, 1 - cache.DNSM.DungeonStats.DRandHP / 100))
 return if DungeonCalc("TraitBonus", 24) == 1 then 2
-    else cache.DummyNumbersStatManager.PlayerHPmaxDN
-    * cache.DummyNumbersStatManager.PlayerHPmaxLIST[0]
-    * cache.DummyNumbersStatManager.PlayerHPmaxLIST[1]
+    else cache.DNSM.PlayerHPmaxDN
+    * cache.DNSM.PlayerHPmaxLIST[0]
+    * cache.DNSM.PlayerHPmaxLIST[1]
 ```
 
 **Uses:** `CardBonus`, `DungeonCalc`, `EtcBonus`, `TotalStats`, `push`  
@@ -121,7 +117,7 @@ return if DungeonCalc("TraitBonus", 24) == 1 then 2
 
 ### PartySize
 
-```
+```python
 len(save.PixelHelperActor[21].ActorEvents_510._GenINFO[56])
 ```
 
@@ -131,7 +127,7 @@ len(save.PixelHelperActor[21].ActorEvents_510._GenINFO[56])
 
 ### TimeToEndOfNextHappyHour
 
-```
+```python
 cache.DNSM.TimeHappyHourDN1 = 0
 for index in range(len(FirebaseStorage.getServerVarLoadList("HappyHours"))):
     if FirebaseStorage.getServerVarLoadList("HappyHours")[index] == 0:

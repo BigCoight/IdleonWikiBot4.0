@@ -1,16 +1,16 @@
 # Game logic
 
-Rewritten from the game bundle, version **1.20c**.
+Rewritten from the game bundle, version **1.20d**.
 
 The game keeps its rules in large functions that dispatch on a string.
 Each of those is a page here, and each named rule inside it a section.
 
 These are a faithful rewrite, not an evaluation: nothing is computed or
 guessed, and anything that could not be simplified is shown as it was.
-Numeric ids are resolved to names where `overrides/logic_ids.toml` knows
+Numeric ids are resolved to names where `overrides/names/logic_ids.toml` knows
 how — so `Talent(1, 26)` reads `Talent(1, 26 = CMON OUT CRYSTALS)`.
 
-**168 of 1069 rules still carry engine residue**, flagged in place and listed in `_residue.json`.
+**167 of 1069 rules still carry engine residue**, flagged in place and listed in `_residue.json`.
 
 | Function | Rules |
 | --- | ---: |

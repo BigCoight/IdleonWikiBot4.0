@@ -53,7 +53,7 @@
 
 ### Compass_ACC
 
-```
+```python
 (
     3
     + Windwalker("CompassBonus", 17, 0)
@@ -100,7 +100,7 @@
 
 ### Compass_AttackSpdPCT
 
-```
+```python
 Windwalker("CompassBonus", 21, 0)
   + (Windwalker("CompassBonus", 69, 0) + EtcBonus("89" = % TEMPEST ATK SPD))
 ```
@@ -109,7 +109,7 @@ Windwalker("CompassBonus", 21, 0)
 
 ### Compass_CRITDMG
 
-```
+```python
 1 + (
     20
     + (
@@ -125,7 +125,7 @@ Windwalker("CompassBonus", 21, 0)
 
 ### Compass_CRITPCT
 
-```
+```python
 5 + (Windwalker("CompassBonus", 16, 0)
   + Talent(1, 427 = PUMPIN' POWER)
   * floor(Windwalker("TotBreedzWWz", 0, 0) / 25))
@@ -136,7 +136,7 @@ Windwalker("CompassBonus", 21, 0)
 
 ### Compass_DEF
 
-```
+```python
 (
     1
     + Windwalker("CompassBonus", 29, 0)
@@ -173,7 +173,7 @@ Windwalker("CompassBonus", 21, 0)
 
 ### Compass_DMG
 
-```
+```python
 cache.DNSM.WWzWepAtk = 0
 if "Tempest" in str(save.EquipmentOrder[0][1]):
     i = save.ItemDefinitionsGET[str(save.EquipmentOrder[0][1])].Weapon_Power
@@ -239,7 +239,7 @@ return 5 + (
 
 ### Compass_HP
 
-```
+```python
 (
     10
     + Windwalker("CompassBonus", 28, 0)
@@ -259,7 +259,7 @@ return 5 + (
 
 ### Compass_InvulnSec
 
-```
+```python
 2.1 + (
     Windwalker("CompassBonus", 37, 0)
     + Windwalker("CompassBonus", 88, 0)
@@ -270,7 +270,7 @@ return 5 + (
 
 ### Compass_MASTERY
 
-```
+```python
 min(0.7, 0.2 + Windwalker("CompassBonus", 70, 0) / 100)
 ```
 
@@ -278,7 +278,7 @@ min(0.7, 0.2 + Windwalker("CompassBonus", 70, 0) / 100)
 
 ### Compass_MoveSpeed
 
-```
+```python
 Windwalker("CompassBonus", 35, 0)
   + (Windwalker("CompassBonus", 141, 0) + Windwalker("CompassBonus", 62, 0))
 ```
@@ -287,7 +287,7 @@ Windwalker("CompassBonus", 35, 0)
 
 ### Compass_Range
 
-```
+```python
 Windwalker("CompassBonus", 32, 0) + Windwalker("CompassBonus", 65, 0)
 ```
 
@@ -297,7 +297,7 @@ Windwalker("CompassBonus", 32, 0) + Windwalker("CompassBonus", 65, 0)
 
 **Inputs:** `t`
 
-```
+```python
 if CustomLists.CompassUpg[floor(t)][9] == 1
     then (
         1
@@ -322,7 +322,7 @@ if CustomLists.CompassUpg[floor(t)][9] == 1
 
 **Inputs:** `t`
 
-```
+```python
 if Windwalker("CompassDustType", t, 0) >= 3:
     return pow(max(1, t - 4999) / 3, 0.9)
 elif Windwalker("CompassDustType", t, 0) >= 2:
@@ -339,7 +339,7 @@ else:
 
 **Inputs:** `t`
 
-```
+```python
 if floor(t) in (145000, 72000, 2700, -1):
     return 0
 elif floor(t) in (310, 770, 1500, 29000):
@@ -360,7 +360,7 @@ else:
 
 ### CompassTempest
 
-```
+```python
 if GetBuffBonuses(420, 1) >= 0.1
     and save.NONdummies[67] == 1
     and save.BuffsActive[save.PixelHelperActor[2].ActorEvents_167._BuffIDsOn.indexOf(420)][1] > 100 then 1 else 0
@@ -375,7 +375,7 @@ if GetBuffBonuses(420, 1) >= 0.1
 
 **Inputs:** `t`
 
-```
+```python
 cache.DNSM.WWzCostRed = 1
 cache.DNSM.WWzCostSurplus = 0
 if t == 45:
@@ -463,7 +463,7 @@ return Summoning("First3MC_CostRedux", 0, 0)
 
 ### CompassUpgTotal
 
-```
+```python
 if cache.DNSM.CompassTotLV is not set:
     cache.DNSM.CompassTotLV = 0
     for index in range(len(CustomLists.CompassUpg)):
@@ -477,7 +477,7 @@ return cache.DNSM.CompassTotLV
 
 **Inputs:** `t`, `i`
 
-```
+```python
 if i == 0
     then if t in save.PixelHelperActor[26].ActorEvents_713._GenINFO[14]
     then round(
@@ -500,7 +500,7 @@ if i == 0
 
 ### CurrentEffect
 
-```
+```python
 if Windwalker("EffectAmount", 1, 0) >= Windwalker("EffectAmount", 0, 0)
     and Windwalker("EffectAmount", 1, 0) >= Windwalker("EffectAmount", 2, 0)
     and Windwalker("EffectAmount", 1, 0) >= Windwalker("EffectAmount", 3, 0)
@@ -531,7 +531,7 @@ else:
 
 **Inputs:** `t`
 
-```
+```python
 if t == -1 then 0 else EtcBonus(str(round(80 + t)))
     * (
         1
@@ -548,7 +548,7 @@ if t == -1 then 0 else EtcBonus(str(round(80 + t)))
 
 ### ExtraDust
 
-```
+```python
 (
     1
     + (
@@ -607,7 +607,7 @@ if t == -1 then 0 else EtcBonus(str(round(80 + t)))
 
 ### InitializeTitanHP
 
-```
+```python
 for index in range(len(CustomLists.Titans)):
     CustomLists.Titans[index][1] = str((400
       + (123 + 2 * pow(index, 3.5) + 50 * pow(index, 2))
@@ -621,7 +621,7 @@ return 4
 
 **Inputs:** `t`
 
-```
+```python
 round(t / 17) % 4
 ```
 
@@ -629,7 +629,7 @@ round(t / 17) % 4
 
 **Inputs:** `t`
 
-```
+```python
 cache.DNSM.WWzDN2 = 3
     * (
         25
@@ -648,7 +648,7 @@ return if save.CurrentMap == 1 then 50
 
 ### PortalCostType
 
-```
+```python
 min(
     floor(save.CurrentMap / 100)
     + floor(save.CurrentMap / 249), 3
@@ -659,7 +659,7 @@ min(
 
 ### StampDoubler
 
-```
+```python
 100 + (
     AtomCollider("AtomBonuses", 12, 0)
     + (
@@ -683,7 +683,7 @@ min(
 
 **Inputs:** `t`
 
-```
+```python
 if t == 999
     then Windwalker("CompassBonus", 44, 0)
       + (save.OptionsListAccount[366] + Summoning("EventShopOwned", 18, 0))
@@ -700,7 +700,7 @@ if t == 999
 
 **Inputs:** `t`
 
-```
+```python
 if t == 1 then 0
     else GuildBonuses(13 = Bestone) + Holes("GambitBonuses", 4, 0)
 ```
@@ -709,7 +709,7 @@ if t == 1 then 0
 
 ### TempestAllDropBonus
 
-```
+```python
 if save.OptionsListAccount[365] > 0 then 200
     * (
         1
@@ -733,7 +733,7 @@ if save.OptionsListAccount[365] > 0 then 200
 
 ### TempestMedallionDropChance
 
-```
+```python
 Windwalker("TempestAllDropBonus", 0, 0)
     * (1 / (5000 * pow(1 + floor(save.CurrentMap / 50), 3)))
     * (
@@ -751,7 +751,7 @@ Windwalker("TempestAllDropBonus", 0, 0)
 
 ### TempestMultishotPCT
 
-```
+```python
 Windwalker("CompassBonus", 18, 0)
   + (Windwalker("CompassBonus", 125, 0)
   + Windwalker("CompassBonus", 73, 0)
@@ -763,7 +763,7 @@ Windwalker("CompassBonus", 18, 0)
 
 ### TempestNovadustChance
 
-```
+```python
 0.0001
     * (
         1
@@ -780,7 +780,7 @@ Windwalker("CompassBonus", 18, 0)
 
 **Inputs:** `t`
 
-```
+```python
 if floor(t / 2) % 42 < 9:
     return if Windwalker("CompassBonus", 12, 0) >= 1 then floor(t / 2) % 42 else -1
 elif t in (460, 1260, 2300, 8500, 80000):
@@ -793,7 +793,7 @@ else:
 
 ### TempestRingDropChance
 
-```
+```python
 0.0005
     * Windwalker("TempestAllDropBonus", 0, 0)
     * (
@@ -809,7 +809,7 @@ else:
 
 ### TempestStoneDropChance
 
-```
+```python
 0.0025
     * Windwalker("TempestAllDropBonus", 0, 0)
     * (
@@ -828,7 +828,7 @@ else:
 
 **Inputs:** `t`
 
-```
+```python
 if t == 0:
     return 0
 elif t == 1:
@@ -847,7 +847,7 @@ else:
 
 **Inputs:** `t`
 
-```
+```python
 if floor(t / 3) % 16 < 5:
     return if Windwalker("CompassBonus", 3, 0) >= 1 then floor(t / 3) % 16 else -1
 elif t == 670 or t == 2500 or t == 130000:
@@ -862,7 +862,7 @@ else:
 
 ### TempestWepDropChance
 
-```
+```python
 0.000625
     * Windwalker("TempestAllDropBonus", 0, 0)
     * (1 + Windwalker("CompassBonus", 106, 0) / 100)
@@ -874,14 +874,15 @@ else:
 
 **Inputs:** `t`
 
-```
-if CustomLists.Titans[floor(t)][2] < 50:
+```python
+Titans_entry = CustomLists.Titans[floor(t)][2]
+if Titans_entry < 50:
     return 0
-elif CustomLists.Titans[floor(t)][2] < 100:
+elif Titans_entry < 100:
     return 3
-elif CustomLists.Titans[floor(t)][2] < 150:
+elif Titans_entry < 150:
     return 2
-elif CustomLists.Titans[floor(t)][2] < 200:
+elif Titans_entry < 200:
     return 1
 else:
     return CustomLists.Titans[floor(t)][11] % 4
@@ -891,7 +892,7 @@ else:
 
 ### TotalTitanKills
 
-```
+```python
 if cache.DNSM.TotalTitanKills is not set:
     cache.DNSM.TotalTitanKills = 0
     for index in range(len(save.Compass[1])):
@@ -904,7 +905,7 @@ return cache.DNSM.TotalTitanKills
 
 ### TotalTitansKilled
 
-```
+```python
 cache.DNSM.WWzDN1 = 0
 for index in range(len(save.Compass[1])):
     if save.Compass[1][index] == 1:
@@ -916,7 +917,7 @@ return cache.DNSM.WWzDN1
 
 ### TotBreedzWWz
 
-```
+```python
 if cache.DNSM.TotBreedzWWz is not set:
     cache.DNSM.TotBreedzWWzDN2 = 0
     for index in range(4):

@@ -47,7 +47,7 @@
 
 ### BaseDMG
 
-```
+```python
 (
     1
     + Minehead("UpgradeQTY", 0, 0)
@@ -72,7 +72,7 @@
 
 ### BlocksTotal
 
-```
+```python
 Minehead("UpgradeQTY", 10, 0)
 ```
 
@@ -80,7 +80,7 @@ Minehead("UpgradeQTY", 10, 0)
 
 ### BluecrownMulti
 
-```
+```python
 1.5 + Minehead("UpgradeQTY", 14, 0) / 100
 ```
 
@@ -88,7 +88,7 @@ Minehead("UpgradeQTY", 10, 0)
 
 ### BluecrownOdds
 
-```
+```python
 if Minehead("UpgradeQTY", 14, 0) == 0 then 0
     else min(0.1, 0.06666666666666667 * (1 + Minehead("UpgradeQTY", 15, 0) / 100))
 ```
@@ -97,7 +97,7 @@ if Minehead("UpgradeQTY", 14, 0) == 0 then 0
 
 ### BonusDMGperTilePCT
 
-```
+```python
 Minehead("UpgradeQTY", 9, 0) + ResearchStuff("Grid_Bonus", 146, 0)
 ```
 
@@ -107,7 +107,7 @@ Minehead("UpgradeQTY", 9, 0) + ResearchStuff("Grid_Bonus", 146, 0)
 
 **Inputs:** `t`, `i`
 
-```
+```python
 if save.Research[7][4] > t or i == 99
     then CustomLists.Research[20 = BonusQTY][floor(t)] else 0
 ```
@@ -118,7 +118,7 @@ if save.Research[7][4] > t or i == 99
 
 **Inputs:** `t`, `i` (read, then reused as a counter)
 
-```
+```python
 if cache.DNSM.Button_Bonsuz is not set or i == -1:
     s = []
     cache.DNSM.Button_Bonsuz = s
@@ -146,7 +146,7 @@ return cache.DNSM.Button_Bonsuz[floor(t)]
 
 ### Button_BonusMULTI
 
-```
+```python
 (1 + Companions(147 = Mantaray) / 100)
     * (1 + ResearchStuff("Grid_Bonus", 125, 0) / 100)
 ```
@@ -157,7 +157,7 @@ return cache.DNSM.Button_Bonsuz[floor(t)]
 
 **Inputs:** `t`
 
-```
+```python
 "2 3 2 2 4 5 4 25 5".split(" ")[floor(t)]
 ```
 
@@ -165,9 +165,9 @@ return cache.DNSM.Button_Bonsuz[floor(t)]
 
 ### Button_REQ
 
-```
-ButtonTasks_entry = CustomLists.ButtonTasks[floor(Minehead("Button_Task", 0, 0))][1]
+```python
 ButtonTasks_entry2 = CustomLists.ButtonTasks[floor(Minehead("Button_Task", 0, 0))][3]
+ButtonTasks_entry = CustomLists.ButtonTasks[floor(Minehead("Button_Task", 0, 0))][1]
 return if "linear" == CustomLists.ButtonTasks[floor(Minehead("Button_Task", 0, 0))][2]
     then ceil(ButtonTasks_entry + save.OptionsListAccount[594] * ButtonTasks_entry2)
     else if "step" == CustomLists.ButtonTasks[floor(Minehead("Button_Task", 0, 0))][2]
@@ -181,7 +181,7 @@ return if "linear" == CustomLists.ButtonTasks[floor(Minehead("Button_Task", 0, 0
 
 ### Button_Task
 
-```
+```python
 round(
     CustomLists.Research[39 = Button_Task][round(save.OptionsListAccount[594]
       - 100 * floor(save.OptionsListAccount[594] / 100))]
@@ -200,7 +200,7 @@ round(
 
 **Inputs:** `t`
 
-```
+```python
 if t == 0:
     return TotalStats("STR")
 elif t == 1:
@@ -336,7 +336,7 @@ else:
 
 **Inputs:** `t`
 
-```
+```python
 if save.Research[7][5] >= Minehead("UpgCost", t, 0)
     and (
         save.Research[8][floor(t)] < CustomLists.MineheadUPG[floor(t)][1]
@@ -349,7 +349,7 @@ if save.Research[7][5] >= Minehead("UpgCost", t, 0)
 
 ### CurrencyGain
 
-```
+```python
 ResearchStuff("Grid_Bonus", 129, 0)
     * (1 + 100 * Summoning("EventShopOwned", 44, 0) / 100)
     * (1 + ResearchStuff("Grid_Bonus", 148, 0) / 100)
@@ -388,7 +388,7 @@ ResearchStuff("Grid_Bonus", 129, 0)
 
 ### CurrentOutgoingDMG
 
-```
+```python
 cache.DNSM.Mine_DMG_DN1 = 0
 cache.DNSM.Mine_DMG_DN2 = 1
 cache.DNSM.Mine_DMG_DN3 = 0
@@ -446,7 +446,7 @@ return cache.DNSM.Mine_DMG_DN1
 
 ### DailyTries
 
-```
+```python
 round(3 + ResearchStuff("Grid_Bonus", 147, 1))
 ```
 
@@ -454,7 +454,7 @@ round(3 + ResearchStuff("Grid_Bonus", 147, 1))
 
 ### FlagsTotal
 
-```
+```python
 round(Minehead("UpgradeQTY", 20, 0))
 ```
 
@@ -464,7 +464,7 @@ round(Minehead("UpgradeQTY", 20, 0))
 
 **Inputs:** `t`
 
-```
+```python
 if save.PixelHelperActor[5].ActorEvents_232._ItemsAndStorageOWNED[str(CustomLists.Research[27 = Glimbo_CanAfford][floor(t)])] >= Minehead("Glimbo_Cost", t, 0) then 1 else 0
 ```
 
@@ -477,33 +477,18 @@ if save.PixelHelperActor[5].ActorEvents_232._ItemsAndStorageOWNED[str(CustomList
 
 **Inputs:** `t`
 
-```
-if (
-    1
-    + save.Research[12][floor(t)]
-    + 1.5 * save.Research[12][floor(t)]
-)
-    * pow(
-        CustomLists.Research[28 = Glimbo_Cost][floor(t)],
-        save.Research[12][floor(t)]
-    )
-    * max(0.1, 1 - 25 * Summoning("EventShopOwned", 38, 0) / 100) < 1000000000
-    then floor(max(1, (1 + save.Research[12][floor(t)]
-      + 1.5 * save.Research[12][floor(t)])
-      * pow(CustomLists.Research[28 = Glimbo_Cost][floor(t)], save.Research[12][floor(t)])
-      * max(0.1, 1 - 25 * Summoning("EventShopOwned", 38, 0)
-      / 100) * max(0.2, 1 - Companions(57 = Dreadnaught Captain)
-      / 100)))
-    else (
-        1
-        + save.Research[12][floor(t)]
-        + 1.5 * save.Research[12][floor(t)]
-    )
-    * pow(
-        CustomLists.Research[28 = Glimbo_Cost][floor(t)],
-        save.Research[12][floor(t)]
-    )
-    * max(0.1, 1 - 25 * Summoning("EventShopOwned", 38, 0) / 100)
+```python
+Summoning_value = max(0.1, 1 - 25 * Summoning("EventShopOwned", 38, 0) / 100)
+Research_entry = save.Research[12][floor(t)]
+return if (1 + Research_entry + 1.5 * Research_entry)
+    * pow(CustomLists.Research[28 = Glimbo_Cost][floor(t)], Research_entry)
+    * Summoning_value < 1000000000
+    then floor(max(1, (1 + Research_entry + 1.5 * Research_entry)
+      * pow(CustomLists.Research[28 = Glimbo_Cost][floor(t)], Research_entry)
+      * Summoning_value * max(0.2, 1 - Companions(57 = Dreadnaught Captain) / 100))) else (1
+      + Research_entry + 1.5 * Research_entry)
+    * pow(CustomLists.Research[28 = Glimbo_Cost][floor(t)], Research_entry)
+      * Summoning_value
     * max(0.01, 1 - Companions(57 = Dreadnaught Captain) / 100)
 ```
 
@@ -512,7 +497,7 @@ if (
 
 ### GlimboDRmulti
 
-```
+```python
 if ResearchStuff("Grid_Bonus", 168, 0) >= 1
     then 1 + ResearchStuff("Grid_Bonus", 168, 2) / 100 else 1
 ```
@@ -523,7 +508,7 @@ if ResearchStuff("Grid_Bonus", 168, 0) >= 1
 
 **Inputs:** `t`
 
-```
+```python
 if cache.DNSM.GlimboTOT is not set or t == -1:
     cache.DNSM.GlimboTOT = 0
     for index in range(len(save.Research[12])):
@@ -538,7 +523,7 @@ return round(cache.DNSM.GlimboTOT)
 
 ### GoldTilesTotal
 
-```
+```python
 Minehead("UpgradeQTY", 8, 0)
 ```
 
@@ -546,7 +531,7 @@ Minehead("UpgradeQTY", 8, 0)
 
 ### InstaRevealsTotal
 
-```
+```python
 round(Minehead("UpgradeQTY", 16, 0))
 ```
 
@@ -554,7 +539,7 @@ round(Minehead("UpgradeQTY", 16, 0))
 
 ### JackpotOdds
 
-```
+```python
 if Minehead("UpgradeQTY", 23, 0) == 0 then 0 else 0.01
     * (1 + Minehead("UpgradeQTY", 23, 0) / 100)
 ```
@@ -563,7 +548,7 @@ if Minehead("UpgradeQTY", 23, 0) == 0 then 0 else 0.01
 
 ### JackpotTiles
 
-```
+```python
 round(3 + Minehead("UpgradeQTY", 24, 0))
 ```
 
@@ -573,7 +558,7 @@ round(3 + Minehead("UpgradeQTY", 24, 0))
 
 **Inputs:** `t`
 
-```
+```python
 (5 + (2 * t + pow(t, 2))) * pow(1.8, t)
   * pow(1.85, floor(max(0, t - 4) / 3))
   * pow(4, floor(max(0, t - 5) / 7))
@@ -582,7 +567,7 @@ round(3 + Minehead("UpgradeQTY", 24, 0))
 
 ### MaxHP_You
 
-```
+```python
 round(3 + Minehead("UpgradeQTY", 6, 0))
 ```
 
@@ -592,7 +577,7 @@ round(3 + Minehead("UpgradeQTY", 6, 0))
 
 **Inputs:** `t`
 
-```
+```python
 CustomLists.Research[10 = MineheadID][floor(t)]
 ```
 
@@ -602,7 +587,7 @@ CustomLists.Research[10 = MineheadID][floor(t)]
 
 **Inputs:** `t`
 
-```
+```python
 round(min(40, max(1, 1 - (min(1, GamingStatType("SuperBitType", 66, 0)) + (min(1, Dreamstuff("CloudBonus", 41)) + Ninja("EmporiumBonus", 45, 0)))
   + (floor(t / 3) + (floor(t / 7) + (floor(t / 13) + min(1, floor(t / 15)) + floor(t / 17)))))))
 ```
@@ -613,7 +598,7 @@ round(min(40, max(1, 1 - (min(1, GamingStatType("SuperBitType", 66, 0)) + (min(1
 
 **Inputs:** `t`
 
-```
+```python
 str(CustomLists.Research[9 = TotalTiles][floor(save.Research[8][2])]).split(",")[floor(t)]
 ```
 
@@ -624,7 +609,7 @@ str(CustomLists.Research[9 = TotalTiles][floor(save.Research[8][2])]).split(",")
 
 **Inputs:** `t`, `i`
 
-```
+```python
 if i == 0
     then round(
         483 - 29
@@ -646,7 +631,7 @@ if i == 0
 
 ### TotalTiles
 
-```
+```python
 str(CustomLists.Research[9 = TotalTiles][floor(save.Research[8][2])]).split(",")[0]
     * str(CustomLists.Research[9 = TotalTiles][floor(save.Research[8][2])]).split(",")[1]
 ```
@@ -658,7 +643,7 @@ str(CustomLists.Research[9 = TotalTiles][floor(save.Research[8][2])]).split(",")
 
 **Inputs:** `t`
 
-```
+```python
 (5 + t + pow(max(0, t - 2), 1.3)) * pow(2, max(0, t - 4))
     * pow(max(1, FirebaseStorage.getServerVarLoad("A_MineCost")), max(0, t - 9))
     * (1 / (1 + Minehead("UpgradeQTY", 26, 0) / 100))
@@ -682,7 +667,7 @@ str(CustomLists.Research[9 = TotalTiles][floor(save.Research[8][2])]).split(",")
 
 **Inputs:** `t`
 
-```
+```python
 1 + (3 * t + (floor(t / 3) + floor(t / 11)))
 ```
 
@@ -690,7 +675,7 @@ str(CustomLists.Research[9 = TotalTiles][floor(save.Research[8][2])]).split(",")
 
 **Inputs:** `t`
 
-```
+```python
 CustomLists.MineheadUPG[floor(t)][3]
     * save.Research[8][floor(t)]
 ```
@@ -699,7 +684,7 @@ CustomLists.MineheadUPG[floor(t)][3]
 
 ### WepPowDmgPCT
 
-```
+```python
 Minehead("BonusQTY", 4, 0)
     * (
         save.ItemDefinitionsGET[str(save.EquipmentOrder[0][1])].Weapon_Power

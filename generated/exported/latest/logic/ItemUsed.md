@@ -14,7 +14,7 @@
 
 **Inputs:** `t`
 
-```
+```python
 save.OptionsListAccount[71] = round(save.OptionsListAccount[71] + t)
 save.OptionsListAccount[72] = round(save.OptionsListAccount[72] + t)
 ```

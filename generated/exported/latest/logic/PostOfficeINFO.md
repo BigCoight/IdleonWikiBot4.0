@@ -14,7 +14,7 @@
 
 ### AvailablePoints
 
-```
+```python
 cache.DNSM.PostOffInfoDN1 = 0
 for index in range(len(save.PostOfficeInfo[3])):
     e = cache.DNSM
@@ -37,7 +37,7 @@ return round(
 
 **Inputs:** `t`, `i`
 
-```
+```python
 cache.DNSM.PostOffInfoDN1 = save.PostOfficeInfo[3][floor(t)][0]
 if i == 1:
     cache.DNSM.PostOffInfoDN1 -= CustomLists.PostOffUpgradeInfo[floor(t)][13]
@@ -60,15 +60,15 @@ return if cache.DNSM.PostOffInfoDN1 > 0
 
 **Inputs:** `i`
 
-```
+```python
 cache.DNSM.PostOffInfoDN4 = 0
 for index in range(len(save.PostOfficeInfo[3])):
     cache.DNSM.PostOffInfoDRI = index
-    for index in range(3):
-        if CustomLists.PostOffUpgradeInfo[floor(cache.DNSM.PostOffInfoDRI)][16 + index] == i:
+    for index2 in range(3):
+        if CustomLists.PostOffUpgradeInfo[floor(cache.DNSM.PostOffInfoDRI)][16 + index2] == i:
             cache.DNSM.PostOffInfoDN4 += PostOfficeINFO(
                 "BonusAmount",
-                cache.DNSM.PostOffInfoDRI, str(index)
+                cache.DNSM.PostOffInfoDRI, str(index2)
             )
 return cache.DNSM.PostOffInfoDN4
 ```

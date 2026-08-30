@@ -12,7 +12,7 @@
 
 ### InitItemDefinitions
 
-```
+```python
 r = Engine.engine
 r.gameAttributes.DummyMap = FirebaseStorage.deepCopyMap(ItemDefinitions4.get())
 g = keys(save.DummyMap)

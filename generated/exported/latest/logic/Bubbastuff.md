@@ -40,7 +40,7 @@
 
 **Inputs:** `t`
 
-```
+```python
 if round(t + 1) == save.Bubba[0][15] then 3
     * save.Bubba[3][floor(t)]
     * CustomLists.Spelunky[37 = CharismaBonus][floor(t)]
@@ -55,7 +55,7 @@ if round(t + 1) == save.Bubba[0][15] then 3
 
 ### CharismaTraitREQ
 
-```
+```python
 cache.DNSM.Bubba_CharismaTot = 0
 for index in range(6):
     cache.DNSM.Bubba_CharismaTot = round(
@@ -71,7 +71,7 @@ return 20
 
 ### CharismaTraitSPD
 
-```
+```python
 (1 + Bubbastuff("TotUpgBonus", 6, 0) / 100)
     * (1 + Bubbastuff("GiftPassiveBonus", 2, 999) / 100)
 ```
@@ -80,7 +80,7 @@ return 20
 
 ### DailyPet_HappinessFromUpg
 
-```
+```python
 (
     min(1, Bubbastuff("TotUpgBonus", 5, 0))
     + Bubbastuff("TotUpgBonus", 5, 0)
@@ -100,7 +100,7 @@ return 20
 
 ### DailyPet_HappinessQTY
 
-```
+```python
 Bubbastuff("TotUpgBonus", 1, 0)
     * (
         1
@@ -116,7 +116,7 @@ Bubbastuff("TotUpgBonus", 1, 0)
 
 ### DailyPetting
 
-```
+```python
 ceil(
     Log2(Bubbastuff("RealLV", 1, 0))
     + min(Bubbastuff("RealLV", 1, 0), 3)
@@ -127,7 +127,7 @@ ceil(
 
 ### Dice_Luck
 
-```
+```python
 Bubbastuff("CharismaBonus", 3, 0)
   + (Bubbastuff("TotUpgBonus", 22, 0) + Bubbastuff("GiftPassiveBonus", 3, 999))
 ```
@@ -136,7 +136,7 @@ Bubbastuff("CharismaBonus", 3, 0)
 
 ### Dice_MaxSides
 
-```
+```python
 round(min(20, 6 + Bubbastuff("TotUpgBonus", 16, 0)
   + 5 * Bubbastuff("MegafleshOwned", 4, 0)))
 ```
@@ -147,7 +147,7 @@ round(min(20, 6 + Bubbastuff("TotUpgBonus", 16, 0)
 
 **Inputs:** `i` (read, then reused as a counter)
 
-```
+```python
 cache.DNSM.Bubba_Dice = 0
 if i == 99:
     for index in range(8):
@@ -175,7 +175,7 @@ return 1 + cache.DNSM.Bubba_Dice / 100
 
 ### Dice_Result
 
-```
+```python
 max(
     1,
     min(
@@ -199,7 +199,7 @@ max(
 
 ### Dice_Rolled
 
-```
+```python
 round(min(8, max(1, 1 + (Bubbastuff("TotUpgBonus", 14, 0) + Bubbastuff("MegafleshOwned", 4, 0)))))
 ```
 
@@ -207,7 +207,7 @@ round(min(8, max(1, 1 + (Bubbastuff("TotUpgBonus", 14, 0) + Bubbastuff("Megafles
 
 ### DoubleLVchancePCT
 
-```
+```python
 Bubbastuff("GiftPassiveBonus", 5, 999) + Bubbastuff("CharismaBonus", 4, 0)
 ```
 
@@ -215,7 +215,7 @@ Bubbastuff("GiftPassiveBonus", 5, 999) + Bubbastuff("CharismaBonus", 4, 0)
 
 ### DoWeNeedToSelectGift
 
-```
+```python
 if Bubbastuff("GiftSelectionOptions", 0, 0) >= 1
     and save.Bubba[0][2] == 0
     or Bubbastuff("GiftSelectionOptions", 0, 0) >= 2
@@ -230,7 +230,7 @@ if Bubbastuff("GiftSelectionOptions", 0, 0) >= 1
 
 **Inputs:** `t`, `i`
 
-```
+```python
 if i == 999
     and save.Bubba[0][2] != round(t + 1)
     and save.Bubba[0][3] != round(t + 1) then 0
@@ -243,7 +243,7 @@ if i == 999
 
 ### GiftSelectionOptions
 
-```
+```python
 min(6, round(Bubbastuff("TotUpgBonus", 9, 0)))
 ```
 
@@ -251,7 +251,7 @@ min(6, round(Bubbastuff("TotUpgBonus", 9, 0)))
 
 ### HappinessBonus
 
-```
+```python
 1 + 10
     * (
         Log2(save.Bubba[0][1])
@@ -265,7 +265,7 @@ min(6, round(Bubbastuff("TotUpgBonus", 9, 0)))
 
 ### HappinessLoss
 
-```
+```python
 max(1, save.Bubba[0][1] / 13)
 ```
 
@@ -273,7 +273,7 @@ max(1, save.Bubba[0][1] / 13)
 
 ### HappinessRank
 
-```
+```python
 min(4, getLOG(pow(max(1, save.Bubba[0][1] / 30 + 1), 1.5)))
 ```
 
@@ -284,13 +284,13 @@ min(4, getLOG(pow(max(1, save.Bubba[0][1] / 30 + 1), 1.5)))
 
 **Inputs:** `t`
 
-```
+```python
 if t == 0 then 0 else 50 * pow(2.8 + t / 3.55, t - min(1, floor(t / 4)))
 ```
 
 ### MeatsliceRate
 
-```
+```python
 (
     Bubbastuff("TotUpgBonus", 0, 0)
     + Bubbastuff("TotUpgBonus", 7, 0)
@@ -328,7 +328,7 @@ if t == 0 then 0 else 50 * pow(2.8 + t / 3.55, t - min(1, floor(t / 4)))
 
 **Inputs:** `t`
 
-```
+```python
 round(
     save.Bubba[1][floor(t)]
     + save.Bubba[2][floor(t)]
@@ -339,7 +339,7 @@ round(
 
 ### SmokeMeat_Multi
 
-```
+```python
 cache.DNSM.Bubba_SM = 1
 for index in range(5):
     if save.Bubba[5][index] > 0:
@@ -357,7 +357,7 @@ return cache.DNSM.Bubba_SM
 
 **Inputs:** `i` (read, then reused as a counter)
 
-```
+```python
 if cache.DNSM.Bubba_LVzAll is not set or i == 99:
     cache.DNSM.Bubba_LVzAll = 0
     for index in range(28):
@@ -373,7 +373,7 @@ return cache.DNSM.Bubba_LVzAll
 
 ### TotalUpgTypesAvailable
 
-```
+```python
 round(save.PixelHelperActor[26].ActorEvents_713._GenINFO[150])
 ```
 
@@ -385,7 +385,7 @@ round(save.PixelHelperActor[26].ActorEvents_713._GenINFO[150])
 
 **Inputs:** `t`
 
-```
+```python
 1
     / (1 + Minehead("BonusQTY", 5, 0) / 100)
     * (1 / (1 + Bubbastuff("TotUpgBonus", 4, 0) / 100))
@@ -410,7 +410,7 @@ round(save.PixelHelperActor[26].ActorEvents_713._GenINFO[150])
 
 **Inputs:** `t`
 
-```
+```python
 299 - 47.5 * min(6, Bubbastuff("TotalUpgTypesAvailable", 0, 0) - 1 - 7 * floor(t / 7))
   + 95 * (t - 7 * floor(t / 7))
 ```
@@ -421,7 +421,7 @@ round(save.PixelHelperActor[26].ActorEvents_713._GenINFO[150])
 
 **Inputs:** `t`
 
-```
+```python
 212 - 36 * floor(max(0, Bubbastuff("TotalUpgTypesAvailable", 0, 0) - 1) / 7)
   + 72 * floor(t / 7)
 ```

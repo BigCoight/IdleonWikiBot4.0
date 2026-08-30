@@ -196,10 +196,6 @@
  "Labb.ChipRepoJEWEL": [
   "engine-behavior"
  ],
- "Labb.Dist": [
-  "post-increment",
-  "uncounted-loop"
- ],
  "Minehead.Button_uHave": [
   "engine-behavior",
   "index-search"

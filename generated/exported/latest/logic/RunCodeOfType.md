@@ -27,7 +27,7 @@
 
 ### AllowUI
 
-```
+```python
 if save.MenuType2 == 70
     or Holes("PreventUI", 0, 0) == 1
     or save.MenuType2 == 59
@@ -53,7 +53,7 @@ if save.MenuType2 == 70
 
 ### Bravery_EnemyName
 
-```
+```python
 if save.PixelHelperActor[25].ActorEvents_670._GenINFO[76] < len(CustomLists.HolesInfo[33 = Bravery_EnemyName]) then CustomLists.HolesInfo[33 = Bravery_EnemyName][floor(save.PixelHelperActor[25].ActorEvents_670._GenINFO[76])] else ";]_BORED_GAMER_"
   + round(save.PixelHelperActor[25].ActorEvents_670._GenINFO[76] + 1 - len(CustomLists.HolesInfo[33 = Bravery_EnemyName]))
 ```
@@ -64,7 +64,7 @@ if save.PixelHelperActor[25].ActorEvents_670._GenINFO[76] < len(CustomLists.Hole
 
 ### COMP_foodCost
 
-```
+```python
 if round(save.OptionsListAccount[351]) == 1:
     if save.PixelHelperActor[23].ActorEvents_577._GenINFO[160] == 4:
         return "250"
@@ -94,7 +94,7 @@ else:
 
 ### COMP_foodtypeOdds
 
-```
+```python
 if round(save.OptionsListAccount[351]) == 1:
     if save.PixelHelperActor[23].ActorEvents_577._GenINFO[160] == 4:
         return "3"
@@ -124,7 +124,7 @@ else:
 
 ### Costs2TypeAnvilPA
 
-```
+```python
 if save.AnvilPAstats[2] < 5:
     return "Grasslands1"
 elif save.AnvilPAstats[2] < 15:
@@ -183,49 +183,49 @@ else:
 
 ### Event_BigPetName
 
-```
+```python
 "Verminous"
 ```
 
 ### Event_BoxDrop
 
-```
+```python
 "Quest109"
 ```
 
 ### Event_BoxDropNAME
 
-```
+```python
 "Baskets"
 ```
 
 ### Event_Game_Name
 
-```
+```python
 "Singed_Cards"
 ```
 
 ### Event_InProgSentence
 
-```
+```python
 "Get_Event_Points_by_playing_High_Low!_Collect_50_Baskets"
 ```
 
 ### Event_SpectacularPetCost
 
-```
+```python
 "375"
 ```
 
 ### Event_SpectacularPetType
 
-```
+```python
 "174"
 ```
 
 ### Justice_EnemyName
 
-```
+```python
 str(CustomLists.HolesInfo[63][floor(str(CustomLists.HolesInfo[62][floor(save.PixelHelperActor[25].ActorEvents_670._GenINFO[141])]).split("|")[0])]).toUpperCase()
 ```
 
@@ -236,7 +236,7 @@ str(CustomLists.HolesInfo[63][floor(str(CustomLists.HolesInfo[62][floor(save.Pix
 
 ### KillTempMonsters
 
-```
+```python
 for index in range(len(save.MapMonstersList)):
     cache.DNSM.KTMdznn3 = len(save.MapMonstersList)
     if save.MapMonstersList[round(cache.DNSM.KTMdznn3 - (index + 1))].ActorEvents_1._TempMonster == 1:
@@ -248,22 +248,17 @@ return "NONE"
 
 ### StampNames
 
-```
-if floor(cache.DummyNumbersStatManager.NAME_OF_STAMP / 1000) == 0:
-    i = "StampA" + round(
-        cache.DummyNumbersStatManager.NAME_OF_STAMP - 1000
-        * floor(cache.DummyNumbersStatManager.NAME_OF_STAMP / 1000) + 1
-    )
-elif floor(cache.DummyNumbersStatManager.NAME_OF_STAMP / 1000) == 1:
-    i = "StampB" + round(
-        cache.DummyNumbersStatManager.NAME_OF_STAMP - 1000
-        * floor(cache.DummyNumbersStatManager.NAME_OF_STAMP / 1000) + 1
-    )
+```python
+NAME_OF_STAMP_value = round(
+    cache.DNSM.NAME_OF_STAMP - 1000
+    * floor(cache.DNSM.NAME_OF_STAMP / 1000) + 1
+)
+if floor(cache.DNSM.NAME_OF_STAMP / 1000) == 0:
+    i = "StampA" + NAME_OF_STAMP_value
+elif floor(cache.DNSM.NAME_OF_STAMP / 1000) == 1:
+    i = "StampB" + NAME_OF_STAMP_value
 else:
-    i = "StampC" + round(
-        cache.DummyNumbersStatManager.NAME_OF_STAMP - 1000
-        * floor(cache.DummyNumbersStatManager.NAME_OF_STAMP / 1000) + 1
-    )
+    i = "StampC" + NAME_OF_STAMP_value
 return save.ItemDefinitionsGET[i].displayName
 ```
 
@@ -271,7 +266,7 @@ return save.ItemDefinitionsGET[i].displayName
 
 ### YourClass
 
-```
+```python
 if save.CharacterClass < 5 or save.CharacterClass < 6:
     return "BEGINNER"
 elif save.CharacterClass < 18:

@@ -41,7 +41,7 @@
 
 **Inputs:** `t`, `i`
 
-```
+```python
 if i == -1:
     s = cache.DNSM
     r = round(
@@ -85,7 +85,7 @@ else:
 
 **Inputs:** `t`, `i`
 
-```
+```python
 if i == -1:
     r = round(
         3
@@ -104,7 +104,7 @@ return 3600
 
 **Inputs:** `t`, `i`
 
-```
+```python
 if i == -1:
     r = round(
         3
@@ -127,16 +127,16 @@ return 1 + (
 
 ### AvailableEmporiumPurchases
 
-```
+```python
 47
 ```
 
 ### coin
 
-**Inputs:** `t`
+**Inputs:** `t`, `i` (read, then reused as a counter)
 
-```
-if CustomLists.NinjaInfo[10 = coin][floor(cache.DNSM.NjaDN1)] == -1:
+```python
+if i == -1:
     s = cache.DNSM
     r = round(
         3
@@ -212,10 +212,13 @@ y = (1 + Ninja("GemstoneBonus", 1, 0) / 100)
     * (1 + FarmingStuffs("ExoticBonusQTY", 58, 0) / 100)
 s = save.PlayerDATABASE
 return CustomLists.NinjaInfo[10 = coin][floor(cache.DNSM.NjaDN1)]
-    * 1 + Ninja("NLbonuses", 8, 0)
-    * cache.DNSM.NjaDN3 / 100 * temp * e * u
-    * 1 + FarmingStuffs("CropSCbonus", 2, 0) / 100
-    * 1 + Summoning("WinBonus", 1, 0) / 100 * b * N * R * y
+    * (
+        1
+        + Ninja("NLbonuses", 8, 0)
+        * cache.DNSM.NjaDN3 / 100
+    ) * temp * e * u
+    * (1 + FarmingStuffs("CropSCbonus", 2, 0) / 100)
+    * (1 + Summoning("WinBonus", 1, 0) / 100) * b * N * R * y
     * (
         1
         + Ninja("NinjaBonus", 23, -1)
@@ -232,7 +235,7 @@ return CustomLists.NinjaInfo[10 = coin][floor(cache.DNSM.NjaDN1)]
 
 **Inputs:** `t`, `i`
 
-```
+```python
 if i == -1:
     r = round(
         3
@@ -261,10 +264,10 @@ return max(
 
 ### door
 
-**Inputs:** `t`
+**Inputs:** `t`, `i` (read, then reused as a counter)
 
-```
-if Ninja("ItemStat", round(13 + 4 * t), 0) == -1:
+```python
+if i == -1:
     s = cache.DNSM
     r = round(
         3
@@ -275,9 +278,10 @@ else:
     s = cache.DNSM
     r = save.Ninja[floor(t)][0]
 s.NjaDN1 = r
+i = Ninja("ItemStat", round(13 + 4 * t), 0)
 s = save.PlayerDATABASE
-return Ninja("ItemStat", round(13 + 4 * t), 0)
-    * 1 + Ninja("NLbonuses", 5, 0) / 100
+return i
+    * (1 + Ninja("NLbonuses", 5, 0) / 100)
     * (
         1
         + Ninja("NinjaBonus", 22, -1)
@@ -296,7 +300,7 @@ return Ninja("ItemStat", round(13 + 4 * t), 0)
 
 **Inputs:** `t`
 
-```
+```python
 if save.OptionsListAccount[231] < save.OptionsListAccount[232] then 0
     else CustomLists.NinjaInfo[3 = DoorMaxHP][floor(t)]
 ```
@@ -307,7 +311,7 @@ if save.OptionsListAccount[231] < save.OptionsListAccount[232] then 0
 
 **Inputs:** `t`
 
-```
+```python
 if str(save.Number2Letter[floor(t)]) in str(save.Ninja[102][9]) then 1 else 0
 ```
 
@@ -317,14 +321,14 @@ if str(save.Number2Letter[floor(t)]) in str(save.Ninja[102][9]) then 1 else 0
 
 **Inputs:** `t`
 
-```
+```python
 (300 + 500 * t + pow(t, 3)) * pow(2.52, t)
   * pow(3.07, max(0, t - 28)) * pow(160, max(0, t - 38))
 ```
 
 ### EmporiumOptions
 
-```
+```python
 min(
     round(len(CustomLists.JadeUpg) - 1),
     save.PixelHelperActor[24].ActorEvents_623._GenINFO[110]
@@ -337,7 +341,7 @@ min(
 
 ### FloorsUnlocked
 
-```
+```python
 min(12, save.PixelHelperActor[24].ActorEvents_623._GenINFO[87])
 ```
 
@@ -349,7 +353,7 @@ min(12, save.PixelHelperActor[24].ActorEvents_623._GenINFO[87])
 
 **Inputs:** `t`
 
-```
+```python
 if save.OptionsListAccount[round(233 + t)] > 0.5 then if t == 5
     then CustomMaps.NjEQ["NjGem" + t][3] + CustomMaps.NjEQ["NjGem" + t][5]
     * (
@@ -375,7 +379,7 @@ if save.OptionsListAccount[round(233 + t)] > 0.5 then if t == 5
 
 **Inputs:** `t` (read, then reused as a counter)
 
-```
+```python
 o = 0
 u = floor(Ninja("InvSpace", 0, 0))
 while o < u:
@@ -496,7 +500,7 @@ return 1
 
 **Inputs:** `t`
 
-```
+```python
 if CustomMaps.NjEQ[str(save.Ninja[floor(13 + 4 * t)][0])][1] == 0:
     i = CustomMaps.NjEQ[str(save.Ninja[floor(13 + 4 * t)][0])][0] == 1
 else:
@@ -509,7 +513,7 @@ return if i then Ninja("ItemStat", round(13 + 4 * t), 0) else 0
 
 ### InvSpace
 
-```
+```python
 39
 ```
 
@@ -517,7 +521,7 @@ return if i then Ninja("ItemStat", round(13 + 4 * t), 0) else 0
 
 **Inputs:** `t`, `i`
 
-```
+```python
 if save.Ninja[102][10] == 0 then 1
     else if save.Ninja[102][10] == 1 then randomFloatBetween(0.3, 0.5) else 3
       * i / (i + 50)
@@ -538,37 +542,25 @@ if save.Ninja[102][10] == 0 then 1
 
 **Inputs:** `t`
 
-```
-NjEQ_entry = CustomMaps.NjEQ[str(save.Ninja[floor(t)][0])][3]
+```python
+Ninja_entry = save.Ninja[floor(t)][1]
 NjEQ_entry2 = CustomMaps.NjEQ[str(save.Ninja[floor(t)][0])][5]
+NjEQ_entry = CustomMaps.NjEQ[str(save.Ninja[floor(t)][0])][3]
 if CustomMaps.NjEQ[str(save.Ninja[floor(t)][0])][0] == 1:
     if CustomMaps.NjEQ[str(save.Ninja[floor(t)][0])][1] == 0:
-        return 10 * NjEQ_entry
-            * (
-                (save.Ninja[floor(t)][1] + 10)
-                / (save.Ninja[floor(t)][1] + 40)
-            )
-    elif save.Ninja[floor(t)][1] < 111:
-        return NjEQ_entry
-            * pow(1.23, save.Ninja[floor(t)][1])
-            * pow(0.92, max(0, save.Ninja[floor(t)][1] - 80))
-            * pow(0.94, max(0, save.Ninja[floor(t)][1] - 110))
+        return 10 * NjEQ_entry * ((Ninja_entry + 10) / (Ninja_entry + 40))
+    elif Ninja_entry < 111:
+        return NjEQ_entry * pow(1.23, Ninja_entry)
+          * pow(0.92, max(0, Ninja_entry - 80))
+          * pow(0.94, max(0, Ninja_entry - 110))
     else:
         return NjEQ_entry * pow(1.23, 110)
-          * pow(0.92, 30) * pow(1.063704, max(0, save.Ninja[floor(t)][1] - 110))
+          * pow(0.92, 30) * pow(1.063704, max(0, Ninja_entry - 110))
 elif CustomMaps.NjEQ[str(save.Ninja[floor(t)][0])][0] == 2:
     i = NjEQ_entry
-    o = i + NjEQ_entry2
-        * (
-            save.Ninja[floor(t)][1]
-            / (save.Ninja[floor(t)][1] + 50)
-        )
+    o = i + NjEQ_entry2 * (Ninja_entry / (Ninja_entry + 50))
     i = min(o, NjEQ_entry2)
-    o = NjEQ_entry2
-        * (
-            save.Ninja[floor(t)][1]
-            / (save.Ninja[floor(t)][1] + 900)
-        )
+    o = NjEQ_entry2 * (Ninja_entry / (Ninja_entry + 900))
     return i + min(o, NjEQ_entry2)
 else:
     return 0
@@ -580,138 +572,57 @@ else:
 
 **Inputs:** `t`
 
-```
-cache.DNSM.NjaDN3 = 1
-    / pow(
-        1
-        + Ninja("NLbonuses", 0, 0) / 100,
-        floor(save.Ninja[103][floor(t)] / 100)
+```python
+Ninja_value = 1
+    / (1 + Ninja("NinjaBonus", 11, -1) / 100)
+    / (
+        (1 + Ninja("NLbonuses", 1, 0) / 100)
+        * (1 + Ninja("GemstoneBonus", 6, 0) / 100)
+        * (1 + TalentCalc(430 = PRICE RECESSION) / 100)
     )
+Ninja_entry = save.Ninja[103][floor(t)]
+NinjaUpg_entry2 = CustomLists.NinjaUpg[floor(t)][8]
+NinjaUpg_entry = CustomLists.NinjaUpg[floor(t)][7]
+cache.DNSM.NjaDN3 = 1 / pow(1 + Ninja("NLbonuses", 0, 0)
+  / 100, floor(Ninja_entry / 100))
 if t > 16:
     return pow(10, floor(2 * (t - 15)))
-        * (
-            1
-            / (1 + Ninja("NinjaBonus", 11, -1) / 100)
-            / (
-                (1 + Ninja("NLbonuses", 1, 0) / 100)
-                * (1 + Ninja("GemstoneBonus", 6, 0) / 100)
-                * (1 + TalentCalc(430 = PRICE RECESSION) / 100)
-            )
-        )
-        * CustomLists.NinjaUpg[floor(t)][7]
-        * pow(
-            CustomLists.NinjaUpg[floor(t)][8],
-            save.Ninja[103][floor(t)]
-        )
-        * cache.DNSM.NjaDN3
+      * Ninja_value * NinjaUpg_entry
+      * pow(NinjaUpg_entry2, Ninja_entry)
+      * cache.DNSM.NjaDN3
 elif t == 8:
-    return 1
-        / (1 + Ninja("NinjaBonus", 11, -1) / 100)
-        / (
-            (1 + Ninja("NLbonuses", 1, 0) / 100)
-            * (1 + Ninja("GemstoneBonus", 6, 0) / 100)
-            * (1 + TalentCalc(430 = PRICE RECESSION) / 100)
-        )
+    return Ninja_value
         * (1 / (1 + cache.DNSM.AlchBubbles.Y10 / 100))
-        * CustomLists.NinjaUpg[floor(t)][7]
-        * pow(
-            CustomLists.NinjaUpg[floor(t)][8],
-            save.Ninja[103][floor(t)]
-        )
+          * NinjaUpg_entry * pow(NinjaUpg_entry2, Ninja_entry)
         * cache.DNSM.NjaDN3
 elif t == 0:
-    return pow(10, 45)
-        * (
-            1
-            / (1 + Ninja("NinjaBonus", 11, -1) / 100)
-            / (
-                (1 + Ninja("NLbonuses", 1, 0) / 100)
-                * (1 + Ninja("GemstoneBonus", 6, 0) / 100)
-                * (1 + TalentCalc(430 = PRICE RECESSION) / 100)
-            )
-        )
-        * CustomLists.NinjaUpg[floor(t)][7]
-        * pow(
-            CustomLists.NinjaUpg[floor(t)][8],
-            save.Ninja[103][floor(t)]
-        )
-        * cache.DNSM.NjaDN3
+    return pow(10, 45) * Ninja_value
+      * NinjaUpg_entry * pow(NinjaUpg_entry2, Ninja_entry)
+      * cache.DNSM.NjaDN3
 elif t == 13:
-    return 1
-        / (1 + Ninja("NinjaBonus", 11, -1) / 100)
-        / (
-            (1 + Ninja("NLbonuses", 1, 0) / 100)
-            * (1 + Ninja("GemstoneBonus", 6, 0) / 100)
-            * (1 + TalentCalc(430 = PRICE RECESSION) / 100)
-        )
-        * CustomLists.NinjaUpg[floor(t)][7]
-        * pow(
-            1
-            + (CustomLists.NinjaUpg[floor(t)][8] - 1)
-            / (1 + Ninja("NLbonuses", 18, 0) / 1500),
-            save.Ninja[103][floor(t)]
-        )
+    return Ninja_value * NinjaUpg_entry
+        * pow(1 + (NinjaUpg_entry2 - 1)
+          / (1 + Ninja("NLbonuses", 18, 0) / 1500), Ninja_entry)
         * cache.DNSM.NjaDN3
 elif t == 1:
-    return 1
-        / (1 + Ninja("NinjaBonus", 11, -1) / 100)
-        / (
-            (1 + Ninja("NLbonuses", 1, 0) / 100)
-            * (1 + Ninja("GemstoneBonus", 6, 0) / 100)
-            * (1 + TalentCalc(430 = PRICE RECESSION) / 100)
-        )
-        * CustomLists.NinjaUpg[floor(t)][7]
-        * pow(
-            1
-            + (CustomLists.NinjaUpg[floor(t)][8] - 1)
-            / (1 + Ninja("NLbonuses", 26, 0) / 1500),
-            save.Ninja[103][floor(t)]
-        )
+    return Ninja_value * NinjaUpg_entry
+        * pow(1 + (NinjaUpg_entry2 - 1)
+          / (1 + Ninja("NLbonuses", 26, 0) / 1500), Ninja_entry)
         * cache.DNSM.NjaDN3
 elif t == 3:
-    return 1
-        / (1 + Ninja("NinjaBonus", 11, -1) / 100)
-        / (
-            (1 + Ninja("NLbonuses", 1, 0) / 100)
-            * (1 + Ninja("GemstoneBonus", 6, 0) / 100)
-            * (1 + TalentCalc(430 = PRICE RECESSION) / 100)
-        )
+    return Ninja_value
         * (1 / (1 + Ninja("NLbonuses", 24, 0) / 100))
-        * CustomLists.NinjaUpg[floor(t)][7]
-        * pow(
-            CustomLists.NinjaUpg[floor(t)][8],
-            save.Ninja[103][floor(t)]
-        )
+          * NinjaUpg_entry * pow(NinjaUpg_entry2, Ninja_entry)
         * cache.DNSM.NjaDN3
 elif t == 4:
-    return 1
-        / (1 + Ninja("NinjaBonus", 11, -1) / 100)
-        / (
-            (1 + Ninja("NLbonuses", 1, 0) / 100)
-            * (1 + Ninja("GemstoneBonus", 6, 0) / 100)
-            * (1 + TalentCalc(430 = PRICE RECESSION) / 100)
-        )
+    return Ninja_value
         * (1 / (1 + Ninja("NLbonuses", 25, 0) / 100))
-        * CustomLists.NinjaUpg[floor(t)][7]
-        * pow(
-            CustomLists.NinjaUpg[floor(t)][8],
-            save.Ninja[103][floor(t)]
-        )
+          * NinjaUpg_entry * pow(NinjaUpg_entry2, Ninja_entry)
         * cache.DNSM.NjaDN3
 else:
-    return 1
-        / (1 + Ninja("NinjaBonus", 11, -1) / 100)
-        / (
-            (1 + Ninja("NLbonuses", 1, 0) / 100)
-            * (1 + Ninja("GemstoneBonus", 6, 0) / 100)
-            * (1 + TalentCalc(430 = PRICE RECESSION) / 100)
-        )
-        * CustomLists.NinjaUpg[floor(t)][7]
-        * pow(
-            CustomLists.NinjaUpg[floor(t)][8],
-            save.Ninja[103][floor(t)]
-        )
-        * cache.DNSM.NjaDN3
+    return Ninja_value * NinjaUpg_entry
+      * pow(NinjaUpg_entry2, Ninja_entry)
+      * cache.DNSM.NjaDN3
 ```
 
 **Uses:** `Ninja`, `TalentCalc`  
@@ -721,7 +632,7 @@ else:
 
 **Inputs:** `t`, `i`
 
-```
+```python
 if i == -1:
     r = round(
         3
@@ -748,7 +659,7 @@ return 7200
 
 **Inputs:** `t`
 
-```
+```python
 if t < 5:
     return 0
 elif t < 10:
@@ -765,10 +676,10 @@ else:
 
 ### NinjaBonus
 
-**Inputs:** `i` (read, then reused as a counter)
+**Inputs:** `t` (read, then reused as a counter), `i` (read, then reused as a counter)
 
-```
-if cache.DNSM == -1:
+```python
+if t == -1:
     for index in range(12):
         s = cache.DNSM
         if cache.DNSM["NJbonusMap" + index] is set:
@@ -786,15 +697,16 @@ if i == -1:
         s = cache.DNSM
         s.NJbonusPerms = new StringMap()
         for index2 in range(40): # walks save.Ninja[60..99]
+            Ninja_entry = str(save.Ninja[round(60 + index2)][0])
             s = CustomMaps.NjEQ
-            if "Gold_" in str(s[str(save.Ninja[round(60 + index2)][0])][2]):
+            if "Gold_" in str(s[Ninja_entry][2]):
                 i = Ninja("ItemStat", round(60 + index2), 0)
                 temp = cache.DNSM.NJbonusPerms
                 u = CustomMaps.NjEQ
-                if i > temp[str(u[str(save.Ninja[round(60 + index2)][0])][1])]:
+                if i > temp[str(u[Ninja_entry][1])]:
                     temp = cache.DNSM.NJbonusPerms
                     s = CustomMaps.NjEQ
-                    s = str(s[str(save.Ninja[round(60 + index2)][0])][1])
+                    s = str(s[Ninja_entry][1])
                     temp[s] = Ninja("ItemStat", round(60 + index2), 0)
                         * (1 + Ninja("GemstoneBonus", 3, 0) / 100)
                         * (1 + Thingies("LegendPTS_bonus", 6, 0) / 100)
@@ -805,62 +717,44 @@ if i == -1:
                                 Thingies("ItemIDtoSymbolLVID", round(60 + index2), 0), 0
                             ) / 100
                         )
-    return cache.DNSM.NJbonusPerms[str(cache.DNSM)]
+    return cache.DNSM.NJbonusPerms[str(t)]
 s = cache.DNSM
-if cache.DNSM["NJbonusMap" + cache.DNSM] is not set:
+if cache.DNSM["NJbonusMap" + t] is not set:
     s = cache.DNSM
     r = new StringMap()
-    s["NJbonusMap" + cache.DNSM] = r
+    s["NJbonusMap" + t] = r
     for index3 in range(2):
-        if "Blank" != save.Ninja[round(14 + (index3 + 4 * cache.DNSM))][0]:
-            s = cache.DNSM[
-                "NJbonusMap"
-                + cache.DNSM
-            ]
+        if "Blank" != save.Ninja[round(14 + (index3 + 4 * t))][0]:
+            s = cache.DNSM["NJbonusMap" + t]
             temp = CustomMaps.NjEQ
-            g = str(temp[str(save.Ninja[round(14 + (index3 + 4 * cache.DNSM))][0])][1])
-            u = cache.DNSM[
-                "NJbonusMap"
-                + cache.DNSM
-            ]
+            g = str(temp[str(save.Ninja[round(14 + (index3 + 4 * t))][0])][1])
+            u = cache.DNSM["NJbonusMap" + t]
             temp = CustomMaps.NjEQ
             r = save.Ninja
-            s[g] = u[str(temp[str(r[round(14 + (index3 + 4 * cache.DNSM))][0])][1])]
-              + Ninja("ItemStat", round(14 + index3 + 4 * cache.DNSM), 0)
+            s[g] = u[str(temp[str(r[round(14 + (index3 + 4 * t))][0])][1])]
+              + Ninja("ItemStat", round(14 + index3 + 4 * t), 0)
                 * (1 + Ninja("NinjaBonus", 12, -1) / 100)
                 * (
                     1
                     + Thingies(
                         "SneakSymbolBon",
-                        Thingies(
-                            "ItemIDtoSymbolLVID",
-                            round(14 + index3 + 4 * cache.DNSM), 0
-                        ), 0
+                        Thingies("ItemIDtoSymbolLVID", round(14 + index3 + 4 * t), 0), 0
                     ) / 100
                 )
-s = cache.DNSM[
-    "NJbonusMap"
-    + cache.DNSM
-]
-if cache.DNSM["NJbonusMap" + cache.DNSM][str(i)] is set:
+s = cache.DNSM["NJbonusMap" + t]
+if cache.DNSM["NJbonusMap" + t][str(i)] is set:
     if i in (2, 13, 14, 19):
         cache.DNSM.Njsolo = 1
-        for index4 in range(len(save.GetPlayersUsernames)): # walks save.Ninja[0..len(save.GetPlayersUsernames)
-          - 1]
-            if cache.DNSM.NjaDN1 == save.Ninja[index4][0] and index4 != cache.DNSM:
+        for index4 in range(len(save.GetPlayersUsernames)): # walks save.Ninja[0..len(save.GetPlayersUsernames) - 1]
+            if cache.DNSM.NjaDN1 == save.Ninja[index4][0] and index4 != t:
                 cache.DNSM.Njsolo = 0
         return if cache.DNSM.Njsolo == 1
-            then cache.DNSM["NJbonusMap" + cache.DNSM][str(i)]
-            * round(2 + floor(i / 13))
-            else cache.DNSM["NJbonusMap" + cache.DNSM][str(i)]
-    return if i == 6
-        then if Ninja(
-            "DetectionDEC",
-            cache.DNSM, -1
-        ) == 0 then 2
-        * cache.DNSM["NJbonusMap" + cache.DNSM][str(i)]
-        else cache.DNSM["NJbonusMap" + cache.DNSM][str(i)]
-        else cache.DNSM["NJbonusMap" + cache.DNSM][str(i)]
+            then cache.DNSM["NJbonusMap" + t][str(i)]
+            * round(2 + floor(i / 13)) else cache.DNSM["NJbonusMap" + t][str(i)]
+    return if i == 6 then if Ninja("DetectionDEC", t, -1) == 0 then 2
+        * cache.DNSM["NJbonusMap" + t][str(i)]
+        else cache.DNSM["NJbonusMap" + t][str(i)]
+        else cache.DNSM["NJbonusMap" + t][str(i)]
 return 0
 ```
 
@@ -871,12 +765,14 @@ return 0
 
 **Inputs:** `t`
 
-```
+```python
+Ninja_value = save.Ninja[103][floor(t)]
+    * CustomLists.NinjaUpg[floor(t)][5]
 if t == 99:
     return 1
 elif t == 11:
     return round(
-        save.Ninja[103][floor(t)] * CustomLists.NinjaUpg[floor(t)][5]
+        Ninja_value
         + save.Ninja[103][3] * save.OptionsListAccount[231]
         + Ninja("NinjaBonus", 21, -1)
         + ceil(Ninja("GemstoneBonus", 7, 0))
@@ -887,12 +783,10 @@ elif t == 11:
         )
     )
 elif t in (6, 7, 10, 12):
-    return save.Ninja[103][floor(t)]
-        * CustomLists.NinjaUpg[floor(t)][5] + save.Ninja[103][3]
+    return Ninja_value + save.Ninja[103][3]
         * save.OptionsListAccount[231]
 else:
-    return save.Ninja[103][floor(t)]
-        * CustomLists.NinjaUpg[floor(t)][5]
+    return Ninja_value
 ```
 
 **Uses:** `Dreamstuff`, `GamingStatType`, `Ninja`, `Summoning`  
@@ -902,7 +796,7 @@ else:
 
 **Inputs:** `t`
 
-```
+```python
 if save.Ninja[floor(t)][3] >= CustomLists.NinjaInfo[8 = ActionDisp][floor(t)] then 1 else 0
 ```
 
@@ -912,7 +806,7 @@ if save.Ninja[floor(t)][3] >= CustomLists.NinjaInfo[8 = ActionDisp][floor(t)] th
 
 **Inputs:** `t`
 
-```
+```python
 if save.Ninja[107][floor(t)] == 1
     then CustomMaps.NjEQ["NjTrP" + t][3] else 0
 ```
@@ -923,7 +817,7 @@ if save.Ninja[107][floor(t)] == 1
 
 **Inputs:** `t`, `i`
 
-```
+```python
 if i == -1:
     s = cache.DNSM
     r = round(
@@ -943,8 +837,7 @@ else:
     temp = save.PlayerDATABASE
     s.NjaDN3 = temp[str(save.GetPlayersUsernames[floor(t)])].Lv0[17]
 cache.DNSM.NjaDN4 = 1
-for index in range(len(save.GetPlayersUsernames)): # walks save.Ninja[0..len(save.GetPlayersUsernames)
-  - 1]
+for index in range(len(save.GetPlayersUsernames)): # walks save.Ninja[0..len(save.GetPlayersUsernames) - 1]
     if cache.DNSM.NjaDN1 == save.Ninja[index][0] and index != t:
         s = cache.DNSM
         s.NjaDN4 = cache.DNSM.NjaDN4 + Ninja(
@@ -1014,7 +907,7 @@ return (
 
 **Inputs:** `t`, `i`
 
-```
+```python
 if i == -1:
     r = round(
         3
@@ -1036,7 +929,7 @@ return Ninja("ItemStat", round(13 + 4 * t), 0)
 
 **Inputs:** `t`, `i`
 
-```
+```python
 if i == -1:
     r = round(
         3

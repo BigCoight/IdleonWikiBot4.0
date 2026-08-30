@@ -50,7 +50,7 @@
 
 **Inputs:** `t`, `i`
 
-```
+```python
 if ResearchStuff("FarmingStickersUnlocked", 0, 0) == 1
     and randomFloat() < FarmingStuffs("StickerOdds", t, 0) * max(1, i) then 1 else 0
 ```
@@ -59,12 +59,13 @@ if ResearchStuff("FarmingStickersUnlocked", 0, 0) == 1
 
 ### BeanTradeQTY
 
-```
+```python
 cache.DNSM.FarmiBeanDN = 0
 e = save.FarmCrop
+o = len(t = keys(e))
 u = 0
-while u < len(t = keys(e)):
-    h = keys(e)[u++]
+while u < o:
+    h = t[u++]
     e = cache.DNSM
     e.FarmiBeanDN2 = h
     for index in range(len(CustomLists.SeedInfo)):
@@ -104,7 +105,7 @@ return pow(cache.DNSM.FarmiBeanDN, 0.5)
 
 **Inputs:** `t`, `i`
 
-```
+```python
 if i == 69420
     then min(
         10000
@@ -170,7 +171,7 @@ if i == 69420
 
 ### CropSCbonMulti
 
-```
+```python
 (1 + MainframeBonus(17) / 100)
     * (
         1
@@ -188,7 +189,7 @@ if i == 69420
 
 **Inputs:** `t`
 
-```
+```python
 if t == 0 and Ninja("EmporiumBonus", 27, 0) == 1:
     return 20
         * round(len(save.FarmCrop))
@@ -234,7 +235,7 @@ else:
 
 ### CropsOnVine
 
-```
+```python
 floor(
     1 + randomFloat()
     + (
@@ -254,7 +255,7 @@ floor(
 
 **Inputs:** `t`
 
-```
+```python
 round(
     CustomLists.SeedInfo[floor(max(0, save.FarmPlot[floor(t)][0]))][2]
     + save.FarmPlot[floor(t)][2]
@@ -267,7 +268,7 @@ round(
 
 **Inputs:** `t`
 
-```
+```python
 if cache.DNSM.ExoticFarmBon is not set or t == -1:
     cache.DNSM.ExoticFarmBon = []
     cache.DNSM.ExoticFarmDN = 0
@@ -301,7 +302,7 @@ return if t == -1 then 0 else if t == 99
 
 **Inputs:** `t`
 
-```
+```python
 ceil(
     (Log2(t) / 2 + getLOG(t))
     * (1 + FarmingStuffs("ExoticBonusQTY", 38, 0) / 100)
@@ -313,7 +314,7 @@ ceil(
 
 ### ExoticPurchasesAllowed
 
-```
+```python
 round(
     4
     + Minehead("BonusQTY", 8, 0)
@@ -327,7 +328,7 @@ round(
 
 ### FarmingEXP
 
-```
+```python
 max(1, FarmingStuffs("BasketUpgQTY", 99, 4))
     * SkillStats("AllSkillxpMULTI")
     * (
@@ -379,7 +380,7 @@ max(1, FarmingStuffs("BasketUpgQTY", 99, 4))
 
 ### GrowthRate
 
-```
+```python
 max(1, FarmingStuffs("BasketUpgQTY", 99, 2))
     * (
         1
@@ -399,7 +400,7 @@ max(1, FarmingStuffs("BasketUpgQTY", 99, 2))
 
 **Inputs:** `t`
 
-```
+```python
 if save.FarmPlot[floor(t)][0] == 6 then 25200
     * FarmingStuffs("GrowthRate", 0, 0) else 14400
     * pow(1.5, save.FarmPlot[floor(t)][0])
@@ -410,7 +411,7 @@ if save.FarmPlot[floor(t)][0] == 6 then 25200
 
 ### LandRank5thColumnMaxLV
 
-```
+```python
 round(
     1
     + (
@@ -427,7 +428,7 @@ round(
 
 **Inputs:** `t`
 
-```
+```python
 if t == 0:
     return (1 + FarmingStuffs("LankRankUpgBonus", 3, 0) / 100)
         * (1 + FarmingStuffs("LankRankUpgBonus", 10, 0) / 100)
@@ -456,7 +457,7 @@ else:
 
 **Inputs:** `t`
 
-```
+```python
 (
     7 * save.FarmRank[0][floor(t)]
     + 25 * floor(save.FarmRank[0][floor(t)] / 5) + 10
@@ -468,7 +469,7 @@ else:
 
 ### LankRankPTSleft
 
-```
+```python
 cache.DNSM.FarmiDNm = 0
 for i in range(36):
     cache.DNSM.FarmiDNm = round(
@@ -489,7 +490,7 @@ return cache.DNSM.FarmiDNm
 
 **Inputs:** `t`
 
-```
+```python
 if t in (4, 9, 14, 19) then max(1, getbonus2(1, 207, -1))
     * (1 + FarmingStuffs("ExoticBonusQTY", 14, 0) / 100)
     * CustomLists.NinjaInfo[36 = LankRankUpgBonus][floor(t)]
@@ -511,7 +512,7 @@ if t in (4, 9, 14, 19) then max(1, getbonus2(1, 207, -1))
 
 **Inputs:** `t`, `i`
 
-```
+```python
 cache.DNSM.FarmiDNmcqty = max(
     0.001, 1
     - Thingies("EmperorBon", 2, 0)
@@ -544,7 +545,7 @@ return if cache.DNSM.FarmiDNmcqty < 100000000
 
 **Inputs:** `t`, `i`
 
-```
+```python
 if i == 0 and t == 0:
     temp = CustomLists.MarketInfo[0 = MarketCostType][2]
       + CustomLists.MarketInfo[0 = MarketCostType][3]
@@ -573,7 +574,7 @@ return if cache.DNSM.FarmiDNmct < 100000000
 
 **Inputs:** `t`, `i`
 
-```
+```python
 if i == 0 or t == 1 and i == 5
     then floor(CustomLists.MarketInfo[round(i + 8 * t)][7])
     else floor(
@@ -589,7 +590,7 @@ if i == 0 or t == 1 and i == 5
 
 **Inputs:** `t`
 
-```
+```python
 if t == 3:
     return 8
 cache.DNSM.FarmiDN = 8
@@ -605,7 +606,7 @@ return cache.DNSM.FarmiDN
 
 ### MedalSeedsAvailable
 
-```
+```python
 min(50, Spelunk("DoWeHaveLoreN1", 3, 0))
 ```
 
@@ -615,8 +616,9 @@ min(50, Spelunk("DoWeHaveLoreN1", 3, 0))
 
 **Inputs:** `t`
 
-```
-if save.Lv0[16] < 2:
+```python
+Lv0_entry = save.Lv0[16]
+if Lv0_entry < 2:
     return 0
 elif t == 99:
     return (1 + FarmingStuffs("BasketUpgQTY", 0, 4) / 100)
@@ -641,11 +643,7 @@ elif t == 99:
         * max(1, RandomEvent("KillroyBonuses", 1, 0))
         * max(1, FarmingStuffs("BasketUpgQTY", 99, 1))
         * (1 + 15 * RiftStuff("RiftSkillBonus,15", 1) / 100)
-        * (
-            1
-            + cache.DNSM.StarSigns[65]
-            * save.Lv0[16] / 100
-        )
+        * (1 + cache.DNSM.StarSigns[65] * Lv0_entry / 100)
         * max(1, FarmingStuffs("LandRankUpgBonusTOTAL", 0, 0))
         * max(1, getbonus2(1, 205, -1))
         * (
@@ -665,11 +663,11 @@ elif t == 99:
         * (
             1
             + (
-                max(0, save.Lv0[16] - 50) * FarmingStuffs("ExoticBonusQTY", 4, 0)
-                + max(0, save.Lv0[16] - 100) * FarmingStuffs("ExoticBonusQTY", 5, 0)
-                + max(0, save.Lv0[16] - 150) * FarmingStuffs("ExoticBonusQTY", 6, 0)
-                + max(0, save.Lv0[16] - 200) * FarmingStuffs("ExoticBonusQTY", 7, 0)
-                + max(0, save.Lv0[16] - 250) * FarmingStuffs("ExoticBonusQTY", 8, 0)
+                max(0, Lv0_entry - 50) * FarmingStuffs("ExoticBonusQTY", 4, 0)
+                + max(0, Lv0_entry - 100) * FarmingStuffs("ExoticBonusQTY", 5, 0)
+                + max(0, Lv0_entry - 150) * FarmingStuffs("ExoticBonusQTY", 6, 0)
+                + max(0, Lv0_entry - 200) * FarmingStuffs("ExoticBonusQTY", 7, 0)
+                + max(0, Lv0_entry - 250) * FarmingStuffs("ExoticBonusQTY", 8, 0)
             ) / 100
         )
 elif FarmingStuffs("CropType", t, 0) == CustomLists.SeedInfo[floor(save.FarmPlot[floor(t)][0])][3]:
@@ -697,11 +695,7 @@ else:
         * max(1, RandomEvent("KillroyBonuses", 1, 0))
         * max(1, FarmingStuffs("BasketUpgQTY", 99, 1))
         * (1 + 15 * RiftStuff("RiftSkillBonus,15", 1) / 100)
-        * (
-            1
-            + cache.DNSM.StarSigns[65]
-            * save.Lv0[16] / 100
-        )
+        * (1 + cache.DNSM.StarSigns[65] * Lv0_entry / 100)
         * max(1, FarmingStuffs("LandRankUpgBonusTOTAL", 0, 0))
         * max(1, getbonus2(1, 205, -1))
         * (
@@ -721,11 +715,11 @@ else:
         * (
             1
             + (
-                max(0, save.Lv0[16] - 50) * FarmingStuffs("ExoticBonusQTY", 4, 0)
-                + max(0, save.Lv0[16] - 100) * FarmingStuffs("ExoticBonusQTY", 5, 0)
-                + max(0, save.Lv0[16] - 150) * FarmingStuffs("ExoticBonusQTY", 6, 0)
-                + max(0, save.Lv0[16] - 200) * FarmingStuffs("ExoticBonusQTY", 7, 0)
-                + max(0, save.Lv0[16] - 250) * FarmingStuffs("ExoticBonusQTY", 8, 0)
+                max(0, Lv0_entry - 50) * FarmingStuffs("ExoticBonusQTY", 4, 0)
+                + max(0, Lv0_entry - 100) * FarmingStuffs("ExoticBonusQTY", 5, 0)
+                + max(0, Lv0_entry - 150) * FarmingStuffs("ExoticBonusQTY", 6, 0)
+                + max(0, Lv0_entry - 200) * FarmingStuffs("ExoticBonusQTY", 7, 0)
+                + max(0, Lv0_entry - 250) * FarmingStuffs("ExoticBonusQTY", 8, 0)
             ) / 100
         )
         * save.PixelHelperActor[24].ActorEvents_623._GenINFO[68][floor(save.FarmPlot[floor(t)][0])]
@@ -747,7 +741,7 @@ else:
 
 **Inputs:** `t`
 
-```
+```python
 if t == 0.00006942 then 1 / pow(10, 110) else t
 ```
 
@@ -755,7 +749,7 @@ if t == 0.00006942 then 1 / pow(10, 110) else t
 
 **Inputs:** `t`
 
-```
+```python
 pow(0.4, save.FarmPlot[floor(t)][5] + 1)
     * max(1, FarmingStuffs("BasketUpgQTY", 1, 3))
     * (1 + Ninja("PristineBon", 11, 0) / 100)
@@ -772,7 +766,7 @@ pow(0.4, save.FarmPlot[floor(t)][5] + 1)
 
 ### NumberOfBigStickers
 
-```
+```python
 7
 ```
 
@@ -780,7 +774,7 @@ pow(0.4, save.FarmPlot[floor(t)][5] + 1)
 
 **Inputs:** `t`
 
-```
+```python
 min(1000000000, max(1, pow(2, save.FarmPlot[floor(t)][5])))
 ```
 
@@ -788,7 +782,7 @@ min(1000000000, max(1, pow(2, save.FarmPlot[floor(t)][5])))
 
 ### OGunlocked
 
-```
+```python
 if save.FarmUpg[10] >= 1 then 1 else 0
 ```
 
@@ -796,7 +790,7 @@ if save.FarmUpg[10] >= 1 then 1 else 0
 
 ### PCTofExoticPurchasesFREE
 
-```
+```python
 min(80, 30 * Summoning("EventShopOwned", 43, 0))
   + min(25, 25 * Minehead("BonusQTY", 8, 0))
 ```
@@ -805,7 +799,7 @@ min(80, 30 * Summoning("EventShopOwned", 43, 0))
 
 ### PlotOwned
 
-```
+```python
 round(min(36, 1 + (FarmingStuffs("BasketUpgQTY", 0, 0)
   + (save.GemItemsPurchased[135] + min(3, save.Tasks[2][5][2])))))
 ```
@@ -817,7 +811,7 @@ round(min(36, 1 + (FarmingStuffs("BasketUpgQTY", 0, 0)
 
 **Inputs:** `t`
 
-```
+```python
 (
     1
     + (
@@ -835,7 +829,7 @@ round(min(36, 1 + (FarmingStuffs("BasketUpgQTY", 0, 0)
 
 ### StickerDMGmulti
 
-```
+```python
 if ResearchStuff("FarmingStickerDMG_unlocked", 0, 0) == 1
     then 1 + ResearchStuff("Grid_Bonus", 47, 0)
     * FarmingStuffs("TotalStickers", 0, 0) / 100 else 1
@@ -847,7 +841,7 @@ if ResearchStuff("FarmingStickerDMG_unlocked", 0, 0) == 1
 
 **Inputs:** `t`
 
-```
+```python
 FarmingStuffs("StickerOddsMulti", 0, 0)
     / (
         5000 * pow(7, t)
@@ -863,7 +857,7 @@ FarmingStuffs("StickerOddsMulti", 0, 0)
 
 ### StickerOddsMulti
 
-```
+```python
 max(
     1,
     pow(2, min(12, save.OptionsListAccount[607])) + 1500
@@ -886,7 +880,7 @@ max(
 
 ### StickersPerRow
 
-```
+```python
 cache.DNSM.StickerDN = 18
 while FarmingStuffs("TotalStickers", 0, 0) > 4 * cache.DNSM.StickerDN:
     cache.DNSM.StickerDN = floor(2.25 * cache.DNSM.StickerDN)
@@ -900,7 +894,7 @@ return cache.DNSM.StickerDN
 
 ### TotalStickers
 
-```
+```python
 if cache.DNSM.TotStickrz is not set:
     cache.DNSM.TotStickrz = 0
     for index in range(len(save.Research[9])):

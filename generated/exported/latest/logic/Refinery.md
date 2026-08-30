@@ -19,7 +19,7 @@
 
 **Inputs:** `t`
 
-```
+```python
 ceil(
     max(
         CustomLists.RANDOlist[18 = CapMulti][floor(min(t, len(CustomLists.RANDOlist[18 = CapMulti])
@@ -34,7 +34,7 @@ ceil(
 
 **Inputs:** `t`
 
-```
+```python
 if "SaltySpitoon" in save.DummyText2
     and save.Tasks[2][2][6] >= round(StringTools.replace(save.DummyText2, "SaltySpitoon_", "")) then floor(pow(t, 1.3)) else floor(pow(t, 1.5))
 ```
@@ -45,7 +45,7 @@ if "SaltySpitoon" in save.DummyText2
 
 **Inputs:** `t`
 
-```
+```python
 cache.DNSM.RefineSpdPCTdn = 0
 if t == 2:
     cache.DNSM.RefineSpdPCTdn = cache.DNSM.MealBonusesS.PolyRefSpd + ResearchStuff(
@@ -83,7 +83,7 @@ return ceil(
 
 **Inputs:** `t`
 
-```
+```python
 cache.DNSM.RefineDN0 = 0
 cache.DNSM.RefineDN1 = 0
 for index in range(6):
@@ -118,7 +118,7 @@ return cache.DNSM.RefineDN0
 
 **Inputs:** `t`
 
-```
+```python
 max(
     CustomLists.RANDOlist[18 = CapMulti][floor(min(t, len(CustomLists.RANDOlist[18 = CapMulti])
       - 2))], 25
@@ -131,7 +131,7 @@ max(
 
 **Inputs:** `t`
 
-```
+```python
 floor(min(250000, pow(t, 1.3) * (1 + Companions(35 = Panda))))
 ```
 

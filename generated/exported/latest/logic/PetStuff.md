@@ -33,7 +33,7 @@
 
 ### BasicAttackCDreq
 
-```
+```python
 cache.DNSM.PetszzDN1 = 8
 for index in range(6):
     if save.PixelHelperActor[22].ActorEvents_548._GenINFO[22][index] != -1
@@ -48,7 +48,7 @@ return cache.DNSM.PetszzDN1
 
 ### BlockChance
 
-```
+```python
 temp = PetStuff("TotalFriendlyEffect", "l", 0, 0) + 20
     * min(1, PetStuff("TotalFriendlyEffect", "o", 0, 0))
 cache.DNSM.PetszzDN1 = temp
@@ -68,7 +68,7 @@ return min(90, cache.DNSM.PetszzDN1)
 
 **Inputs:** `t`, `i`
 
-```
+```python
 temp = 5 + PetStuff("TotalFriendlyEffect", "c", 0, 0)
 cache.DNSM.PetszzDN1 = temp
 for temp in range(6):
@@ -98,7 +98,7 @@ return cache.DNSM.PetszzDN1
 
 **Inputs:** `t`, `i`
 
-```
+```python
 temp = 1.5 + 5 * PetStuff("TotalFriendlyEffect", "c", 0, 0) / 100
 cache.DNSM.PetszzDN1 = temp
 for temp in range(6):
@@ -120,7 +120,7 @@ return cache.DNSM.PetszzDN1
 
 **Inputs:** `i`
 
-```
+```python
 cache.DNSM.PetszzDN2 = 0
 for index in range(4):
     if save.Pets[floor(index + (27 + 4 * Breeding("TerritoryID", "0", i, 42)))][1] == 27:
@@ -139,7 +139,7 @@ return cache.DNSM.PetszzDN2
 
 **Inputs:** `i`
 
-```
+```python
 cache.DNSM.PetszzDN1 = 1
 cache.DNSM.PetszzDT1 = ""
 for temp in range(len(save.PixelHelperActor[22].ActorEvents_548._GenINFO[38])):
@@ -164,13 +164,13 @@ return cache.DNSM.PetszzDN1
 
 ### non
 
-```
+```python
 0
 ```
 
 ### PetBonusDMG
 
-```
+```python
 (1 + Breeding("PetUpgBONUS", "0", 6, 0) / 100)
     * (1 + GamingStatType("PaletteBonus", 26, 0) / 100)
     * (1 + SushiStuff("RoG_BonusQTY", 10, 0) / 100)
@@ -199,7 +199,7 @@ return cache.DNSM.PetszzDN1
 
 **Inputs:** `i`
 
-```
+```python
 cache.DNSM.PetszzDN1 = 0
 for index in range(6):
     if save.PixelHelperActor[22].ActorEvents_548._GenINFO[22][index] != -1
@@ -218,7 +218,7 @@ return cache.DNSM.PetszzDN1
 
 **Inputs:** `t`, `i`
 
-```
+```python
 r = cache.DNSM
 temp = save.PetsStored[floor(save.PixelHelperActor[22].ActorEvents_548._GenINFO[22][floor(i)])][2]
 r.PetszzDN1 = temp
@@ -257,7 +257,7 @@ return cache.DNSM.PetszzDN1
 
 ### TotalEnemyHP
 
-```
+```python
 cache.DNSM.PetszzDN1 = 0
 if save.PixelHelperActor[22].ActorEvents_548._GenINFO[10] == 14.5:
     for index in range(5):
@@ -279,7 +279,7 @@ return cache.DNSM.PetszzDN1
 
 ### TotalEnemyHPcurrent
 
-```
+```python
 cache.DNSM.PetszzDN1 = 0
 for index in range(5):
     if not str(CustomLists.TerritoryInfo[floor(Breeding("TerritoryID", "0", save.PixelHelperActor[22].ActorEvents_548._GenINFO[10], 0))][8 + 4 * index]).startswith("Mob"):
@@ -297,7 +297,7 @@ return cache.DNSM.PetszzDN1
 
 **Inputs:** `t`
 
-```
+```python
 cache.DNSM.PetszzDT2 = ""
 for index in range(len(save.PixelHelperActor[22].ActorEvents_548._GenINFO[38])):
     cache.DNSM.PetszzDT2 += str(save.PixelHelperActor[22].ActorEvents_548._GenINFO[38][index][0])
@@ -328,7 +328,7 @@ else:
 
 **Inputs:** `i`
 
-```
+```python
 temp = pow(
     5
     * save.PetsStored[floor(save.PixelHelperActor[22].ActorEvents_548._GenINFO[22][floor(i)])][2], 0.8
@@ -352,7 +352,7 @@ return cache.DNSM.PetszzDN1
 
 ### TotalPetHP
 
-```
+```python
 cache.DNSM.PetszzDN1 = 0
 for index in range(6):
     if save.PixelHelperActor[22].ActorEvents_548._GenINFO[22][index] != -1:
@@ -366,7 +366,7 @@ return cache.DNSM.PetszzDN1
 
 ### TotalPetHPcurrent
 
-```
+```python
 cache.DNSM.PetszzDN1 = 0
 for index in range(6):
     if save.PixelHelperActor[22].ActorEvents_548._GenINFO[22][index] != -1:
@@ -382,7 +382,7 @@ return cache.DNSM.PetszzDN1
 
 **Inputs:** `i`
 
-```
+```python
 cache.DNSM.PetszzDN3 = 0
 if save.Breeding[2][6] > 0:
     cache.DNSM.PetszzDN3 += PetStuff(
@@ -425,7 +425,7 @@ return cache.DNSM.PetszzDN3
 
 **Inputs:** `i`
 
-```
+```python
 cache.DNSM.PetszzDN2 = CustomLists.TerritoryInfo[floor(Breeding("TerritoryID", "0", i, 0))][2]
 return cache.DNSM.PetszzDN2
 ```
@@ -437,7 +437,7 @@ return cache.DNSM.PetszzDN2
 
 **Inputs:** `i`
 
-```
+```python
 cache.DNSM.PetszzDN2 = 0
 for temp in range(4):
     if "none" != save.Pets[floor(temp + (27 + 4 * Breeding("TerritoryID", "0", i, 42)))]:
@@ -453,13 +453,16 @@ for temp in range(4):
         r.PetszzDN2 = 1.3 * cache.DNSM.PetszzDN2
 e = 0
 while e < 12:
-    if temp = e++ + 4 * (Breeding("TerritoryID", "0", i, 42) - 1) >= 0
-        and save.Pets[floor(27 + (temp + 4 * (Breeding("TerritoryID", "0", i, 42) - 1)))] != -1
-        and save.Pets[floor(temp + (27 + 4 * (Breeding("TerritoryID", "0", i, 42) - 1)))][1] == 18:
+    Breeding_value = 4 * (Breeding("TerritoryID", "0", i, 42) - 1)
+    if temp = e++ + Breeding_value >= 0
+        and save.Pets[floor(27 + (temp + Breeding_value))] != -1
+        and save.Pets[floor(temp + (27 + Breeding_value))][1] == 18:
         r = cache.DNSM
         r.PetszzDN2 = 1.2 * cache.DNSM.PetszzDN2
 for temp in range(4):
-    if save.Pets[floor(temp + (27 + 4 * Breeding("TerritoryID", "0", i, 42)))][1] == 14:
+    Pets_entry = save.Pets[floor(temp
+      + (27 + 4 * Breeding("TerritoryID", "0", i, 42)))][1]
+    if Pets_entry == 14:
         cache.DNSM.PetszzDN3 = 1
         for index in range(4):
             if "none" != save.Pets[floor(index + (27 + 4 * Breeding("TerritoryID", "0", i, 42)))][0]
@@ -469,7 +472,7 @@ for temp in range(4):
         if cache.DNSM.PetszzDN3 == 1:
             r = cache.DNSM
             r.PetszzDN2 = 1.5 * cache.DNSM.PetszzDN2
-    elif save.Pets[floor(temp + (27 + 4 * Breeding("TerritoryID", "0", i, 42)))][1] == 13:
+    elif Pets_entry == 13:
         cache.DNSM.PetszzDN3 = 0
         for s in range(4):
             if "none" != save.Pets[floor(s + (27 + 4 * Breeding("TerritoryID", "0", i, 42)))][0]
@@ -479,16 +482,16 @@ for temp in range(4):
         if cache.DNSM.PetszzDN3 == 1:
             s = cache.DNSM
             s.PetszzDN2 = 1.5 * cache.DNSM.PetszzDN2
-    elif save.Pets[floor(temp + (27 + 4 * Breeding("TerritoryID", "0", i, 42)))][1] == 26:
+    elif Pets_entry == 26:
         cache.DNSM.PetszzDLz = []
-        for index2 in range(4):
-            if save.Pets[floor(index2 + (27 + 4 * Breeding("TerritoryID", "0", i, 42)))][1] in cache.DNSM.PetszzDLz:
+        for s in range(4):
+            if save.Pets[floor(s + (27 + 4 * Breeding("TerritoryID", "0", i, 42)))][1] in cache.DNSM.PetszzDLz:
                 break
-            if index2 == 3:
-                index2 = cache.DNSM
-                index2.PetszzDN2 = 4 * cache.DNSM.PetszzDN2
+            if s == 3:
+                s = cache.DNSM
+                s.PetszzDN2 = 4 * cache.DNSM.PetszzDN2
             else:
-                cache.DNSM.PetszzDLz.push(save.Pets[floor(index2
+                cache.DNSM.PetszzDLz.push(save.Pets[floor(s
                   + (27 + 4 * Breeding("TerritoryID", "0", i, 42)))][1])
 return cache.DNSM.PetszzDN2
 ```
@@ -502,7 +505,7 @@ return cache.DNSM.PetszzDN2
 
 **Inputs:** `i`
 
-```
+```python
 cache.DNSM.PetszzDN1 = 0
 for index in range(4):
     if save.Pets[floor(index + (27 + 4 * Breeding("TerritoryID", "0", i, 42)))][1] == 16:
@@ -526,7 +529,7 @@ return cache.DNSM.PetszzDN1
 
 **Inputs:** `i`, `s`
 
-```
+```python
 cache.DNSM.PetszzDN1 = 0
 if CustomLists.PetGenes[floor(save.Pets[floor(i + (27 + 4 * Breeding("TerritoryID", "0", s, 42)))][1])][1] == 0:
     cache.DNSM.PetszzDN1 = save.Pets[floor(i
@@ -543,7 +546,7 @@ return cache.DNSM.PetszzDN1
 
 **Inputs:** `i`, `s`
 
-```
+```python
 Pets_entry = save.Pets[floor(i + (27 + 4 * Breeding("TerritoryID", "0", s, 42)))][1]
 cache.DNSM.PetszzDN1 = 0
 if CustomLists.PetGenes[floor(Pets_entry)][1] == 1:

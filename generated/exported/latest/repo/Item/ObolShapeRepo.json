@@ -1,0 +1,6 @@
+{
+  "Circle": {"index": 0, "name": "Circle"},
+  "Square": {"index": 1, "name": "Square"},
+  "Hexagon": {"index": 2, "name": "Hexagon"},
+  "Sparkle": {"index": 3, "name": "Sparkle"}
+}

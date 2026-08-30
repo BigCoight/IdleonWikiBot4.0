@@ -79,7 +79,7 @@
 
 ### AllMasterclassCostRedux
 
-```
+```python
 Summoning("AllMasterclassCostReduxPrefix", 0, 0)
     * (1 / (1 + Thingies("OrbletMarketBonus", 7, 0) / 100))
 ```
@@ -88,7 +88,7 @@ Summoning("AllMasterclassCostReduxPrefix", 0, 0)
 
 ### AllMasterclassCostReduxPrefix
 
-```
+```python
 if save.OptionsListAccount[480] < Thingies("LegendPTS_bonus", 23, 0):
     return if save.BundlesReceived.bon_p == 1 then 0.05 else 0.2
 elif save.BundlesReceived.bon_p == 1:
@@ -102,7 +102,7 @@ else:
 
 ### AllMasterclassDropz
 
-```
+```python
 (1 + RandomEvent("KillroyBonuses", 4, 0) / 100)
     * (1 + Spelunk("ShopUpgBonus", 49, 0) / 100)
     * (1 + cache.DNSM.AlchVials["7masta"] / 100)
@@ -118,7 +118,7 @@ else:
 
 ### ArcadeGballsExtraPCT
 
-```
+```python
 GamingStatType("PaletteBonus", 15, 0)
   + (ArcadeBonus(39 = +{% Gold Ball Gain)
   + (ArcaneType("ArcaneUpgBonus", 16, 0)
@@ -133,7 +133,7 @@ GamingStatType("PaletteBonus", 15, 0)
 
 **Inputs:** `t`, `i`
 
-```
+```python
 if i == 99
     then if t == Summoning("EndlessModifierID", 0, 0)
     and save.PixelHelperActor[24].ActorEvents_623._GenINFO[146] == 9 then 1 else 0
@@ -148,7 +148,7 @@ if i == 99
 
 ### EndlessUnlocked
 
-```
+```python
 if Summoning("SummUpgBonus", 70, 0) == 1 then 1 else 0
 ```
 
@@ -158,7 +158,7 @@ if Summoning("SummUpgBonus", 70, 0) == 1 then 1 else 0
 
 **Inputs:** `t`
 
-```
+```python
 if str(save.Number2Letter[floor(t)]) in str(save.OptionsListAccount[311]) then 1 else 0
 ```
 
@@ -166,7 +166,7 @@ if str(save.Number2Letter[floor(t)]) in str(save.OptionsListAccount[311]) then 1
 
 ### First3MC_CostRedux
 
-```
+```python
 1
     / (1 + save.OptionsListAccount[499] / 100)
     * (
@@ -184,7 +184,7 @@ if str(save.Number2Letter[floor(t)]) in str(save.OptionsListAccount[311]) then 1
 
 ### Grimoire_ACC
 
-```
+```python
 (
     2
     + Summoning("GrimoireUpgBonus", 1, 0)
@@ -217,7 +217,7 @@ if str(save.Number2Letter[floor(t)]) in str(save.OptionsListAccount[311]) then 1
 
 ### Grimoire_CRITDMG
 
-```
+```python
 1 + (
     25
     + Summoning("GrimoireUpgBonus", 20, 0)
@@ -229,7 +229,7 @@ if str(save.Number2Letter[floor(t)]) in str(save.OptionsListAccount[311]) then 1
 
 ### Grimoire_CRITPCT
 
-```
+```python
 10 + (
     Summoning("GrimoireUpgBonus", 10, 0)
     + Talent(1, 202 = FAMINE O' FISH)
@@ -241,7 +241,7 @@ if str(save.Number2Letter[floor(t)]) in str(save.OptionsListAccount[311]) then 1
 
 ### Grimoire_DEF
 
-```
+```python
 (
     Summoning("GrimoireUpgBonus", 2, 0)
     + Summoning("GrimoireUpgBonus", 15, 0)
@@ -273,7 +273,7 @@ if str(save.Number2Letter[floor(t)]) in str(save.OptionsListAccount[311]) then 1
 
 ### Grimoire_DMG
 
-```
+```python
 (
     5
     + Summoning("GrimoireUpgBonus", 0, 0)
@@ -317,7 +317,7 @@ if str(save.Number2Letter[floor(t)]) in str(save.OptionsListAccount[311]) then 1
 
 ### Grimoire_HP
 
-```
+```python
 (
     10
     + Summoning("GrimoireUpgBonus", 3, 0)
@@ -343,7 +343,7 @@ if str(save.Number2Letter[floor(t)]) in str(save.OptionsListAccount[311]) then 1
 
 ### Grimoire_MASTERY
 
-```
+```python
 0.2
 ```
 
@@ -351,7 +351,7 @@ if str(save.Number2Letter[floor(t)]) in str(save.OptionsListAccount[311]) then 1
 
 **Inputs:** `t`
 
-```
+```python
 if Summoning("GrimoireBoneType", t, 0) >= 3:
     return pow(max(1, t - 3699), 0.9)
 elif Summoning("GrimoireBoneType", t, 0) >= 2:
@@ -366,7 +366,7 @@ else:
 
 ### GrimoireBonesDropDEC
 
-```
+```python
 (1 + Ninja("PristineBon", 18, 0) / 100)
     * (1 + Thingies("LoreEpiBon", 0, 0) / 100)
     * Summoning("AllMasterclassDropz", 0, 0)
@@ -409,7 +409,7 @@ else:
 
 **Inputs:** `t`
 
-```
+```python
 if floor(t) in (6000, 12500, 22000, 350000):
     return 0
 elif floor(t) == 400000:
@@ -428,7 +428,7 @@ else:
 
 **Inputs:** `t`
 
-```
+```python
 if t in (9, 11, 26, 36, 39, 17, 32, 45) then save.Grimoire[round(t)]
     * CustomLists.GrimoireUpg[floor(t)][5]
     else save.Grimoire[round(t)]
@@ -443,7 +443,7 @@ if t in (9, 11, 26, 36, 39, 17, 32, 45) then save.Grimoire[round(t)]
 
 **Inputs:** `t`
 
-```
+```python
 3 * pow(1.05, t)
     * Summoning("First3MC_CostRedux", 0, 0)
     * Summoning("AllMasterclassCostRedux", 0, 0)
@@ -465,11 +465,10 @@ if t in (9, 11, 26, 36, 39, 17, 32, 45) then save.Grimoire[round(t)]
 
 ### GrimoireUpgTotal
 
-```
+```python
 if cache.DNSM.GrimoireTotLV is not set:
     cache.DNSM.GrimoireTotLV = 0
-    for index in range(len(CustomLists.GrimoireUpg)): # walks save.Grimoire[0..len(CustomLists.GrimoireUpg)
-      - 1]
+    for index in range(len(CustomLists.GrimoireUpg)): # walks save.Grimoire[0..len(CustomLists.GrimoireUpg) - 1]
         cache.DNSM.GrimoireTotLV += save.Grimoire[index]
 return cache.DNSM.GrimoireTotLV
 ```
@@ -478,7 +477,7 @@ return cache.DNSM.GrimoireTotLV
 
 ### GrimoireUpgUNLOCKED
 
-```
+```python
 cache.DNSM.GrimoireDN = 0
 for index in range(len(CustomLists.GrimoireUpg)):
     if Summoning("GrimoireUpgTotal", 0, 0) >= CustomLists.GrimoireUpg[index][6]:
@@ -491,7 +490,7 @@ return cache.DNSM.GrimoireDN
 
 ### GrimoireWraith
 
-```
+```python
 if GetBuffBonuses(195, 1) >= 1
     and save.BuffsActive[save.PixelHelperActor[2].ActorEvents_167._BuffIDsOn.indexOf(195)][1] > 100 then 1 else 0
 ```
@@ -503,7 +502,7 @@ if GetBuffBonuses(195, 1) >= 1
 
 ### HighestLvPlayer
 
-```
+```python
 temp = save.Lv0[0]
 cache.DNSM.HiLvPl_qyxw = temp
 for index in range(len(save.GetPlayersUsernames)):
@@ -522,7 +521,7 @@ return cache.DNSM.HiLvPl_qyxw
 
 **Inputs:** `t`
 
-```
+```python
 if save.PixelHelperActor[4].ActorEvents_229._GenInfo[83] >= Summoning("TomeLvReq", CustomLists.NinjaInfo[32 = isTomeUnlocked].indexOf(str(t)), 0) then 1 else 0
 ```
 
@@ -533,7 +532,7 @@ if save.PixelHelperActor[4].ActorEvents_229._GenInfo[83] >= Summoning("TomeLvReq
 
 ### ManaRegen
 
-```
+```python
 0.8
     * (
         1
@@ -557,7 +556,7 @@ if save.PixelHelperActor[4].ActorEvents_229._GenInfo[83] >= Summoning("TomeLvReq
 
 ### ManaStart
 
-```
+```python
 Summoning("SummUpgBonus", 16, 0)
 ```
 
@@ -565,7 +564,7 @@ Summoning("SummUpgBonus", 16, 0)
 
 ### MaxMana
 
-```
+```python
 20 * pow(1.5, save.PixelHelperActor[24].ActorEvents_623._GenINFO[118])
 ```
 
@@ -577,7 +576,7 @@ Summoning("SummUpgBonus", 16, 0)
 
 **Inputs:** `t`
 
-```
+```python
 if t == 0 then 1
     / (1 + 10 * save.OptionsListAccount[257] / 100)
     * (1 / (1 + 20 * save.OptionsListAccount[261] / 100))
@@ -623,7 +622,7 @@ if t == 0 then 1
 
 **Inputs:** `t`
 
-```
+```python
 cache.DNSM.RLMultzDN = 0
 for index in range(len(save.GetPlayersUsernames)):
     if save.UserInfo[0] == save.GetPlayersUsernames[index]:
@@ -638,7 +637,7 @@ return cache.DNSM.RLMultzDN
 
 ### RerollCost
 
-```
+```python
 floor(
     5
     * max(
@@ -663,7 +662,7 @@ floor(
 
 **Inputs:** `t`
 
-```
+```python
 1 + (
     floor(5 * t + floor(t / 2) * (4 + 6.5 * floor(t / 5)))
     + floor(t / 4) * (GetSetBonus("EMPEROR_SET", "Bonus", 0, 0) / 4)
@@ -675,7 +674,7 @@ floor(
 
 ### RibbonShelfUnlocked
 
-```
+```python
 if Summoning("GrimoireUpgBonus", 4, 0) >= 1
     or save.BundlesReceived.bun_v == 1
     or save.OptionsListAccount[337] == 1 then 1 else 0
@@ -688,12 +687,13 @@ if Summoning("GrimoireUpgBonus", 4, 0) >= 1
 
 **Inputs:** `t`
 
-```
+```python
 if t != -1:
     e = cache.DNSM.RooBonus is not set
 else:
     e = true
 if e:
+    Thingies_value = 1 + Thingies("LegendPTS_bonus", 26, 0) / 100
     cache.DNSM.RooBonus = []
     cache.DNSM.RooBonus.push(0)
     cache.DNSM.RooBonus.push(0)
@@ -708,38 +708,31 @@ if e:
           + (50 * Summoning("RooMegafeather", 6, 0)
           + (50 * Summoning("RooMegafeather", 8, 0)
           + (50 * min(1, Summoning("RooMegafeather", 11, 0)) + 25 * max(0, Summoning("RooMegafeather", 11, 0) - 1)))))
-    cache.DNSM.RooBonus[0] = 3
-        * (1 + Thingies("LegendPTS_bonus", 26, 0) / 100)
+    cache.DNSM.RooBonus[0] = 3 * Thingies_value
         * (1 + Companions(51 = Santas Little Helper))
         * (1 + cache.DNSM.RooBonusAll / 100)
         * max(0, ceil(save.OptionsListAccount[271] / 7))
-    cache.DNSM.RooBonus[1] = 3
-        * (1 + Thingies("LegendPTS_bonus", 26, 0) / 100)
+    cache.DNSM.RooBonus[1] = 3 * Thingies_value
         * (1 + Companions(51 = Santas Little Helper))
         * (1 + cache.DNSM.RooBonusAll / 100)
         * max(0, ceil((save.OptionsListAccount[271] - 1) / 7))
-    cache.DNSM.RooBonus[2] = 5
-        * (1 + Thingies("LegendPTS_bonus", 26, 0) / 100)
+    cache.DNSM.RooBonus[2] = 5 * Thingies_value
         * (1 + Companions(51 = Santas Little Helper))
         * (1 + cache.DNSM.RooBonusAll / 100)
         * max(0, ceil((save.OptionsListAccount[271] - 2) / 7))
-    cache.DNSM.RooBonus[3] = 2
-        * (1 + Thingies("LegendPTS_bonus", 26, 0) / 100)
+    cache.DNSM.RooBonus[3] = 2 * Thingies_value
         * (1 + Companions(51 = Santas Little Helper))
         * (1 + cache.DNSM.RooBonusAll / 100)
         * max(0, ceil((save.OptionsListAccount[271] - 3) / 7))
-    cache.DNSM.RooBonus[4] = 2
-        * (1 + Thingies("LegendPTS_bonus", 26, 0) / 100)
+    cache.DNSM.RooBonus[4] = 2 * Thingies_value
         * (1 + Companions(51 = Santas Little Helper))
         * (1 + cache.DNSM.RooBonusAll / 100)
         * max(0, ceil((save.OptionsListAccount[271] - 4) / 7))
-    cache.DNSM.RooBonus[5] = 0.5
-        * (1 + Thingies("LegendPTS_bonus", 26, 0) / 100)
+    cache.DNSM.RooBonus[5] = 0.5 * Thingies_value
         * (1 + Companions(51 = Santas Little Helper))
         * (1 + cache.DNSM.RooBonusAll / 100)
         * max(0, ceil((save.OptionsListAccount[271] - 5) / 7))
-    cache.DNSM.RooBonus[6] = 3
-        * (1 + Thingies("LegendPTS_bonus", 26, 0) / 100)
+    cache.DNSM.RooBonus[6] = 3 * Thingies_value
         * (1 + Companions(51 = Santas Little Helper))
         * (1 + cache.DNSM.RooBonusAll / 100)
         * max(0, ceil((save.OptionsListAccount[271] - 6) / 7))
@@ -751,7 +744,7 @@ return if t == -1 then 0 else cache.DNSM.RooBonus[floor(t)]
 
 ### RooCatchFishQTY
 
-```
+```python
 (1 + min(5, save.OptionsListAccount[275]))
     * max(
         1, 1 + 0.5
@@ -783,13 +776,13 @@ return if t == -1 then 0 else cache.DNSM.RooBonus[floor(t)]
 
 ### RooCatchRate
 
-```
+```python
 1
 ```
 
 ### RooCatchRate_S
 
-```
+```python
 Summoning("RooRESETbon", 1, 0)
     * save.OptionsListAccount[270]
     * (
@@ -809,13 +802,13 @@ Summoning("RooRESETbon", 1, 0)
 
 ### RooCatchRate_T
 
-```
+```python
 1
 ```
 
 ### RooCatchREQ
 
-```
+```python
 30 / (1 + 5 * save.OptionsListAccount[269] / 100)
 ```
 
@@ -823,7 +816,7 @@ Summoning("RooRESETbon", 1, 0)
 
 ### RooCatchREQ_S
 
-```
+```python
 7200 / (1 + 4 * save.OptionsListAccount[276] / 100)
 ```
 
@@ -831,7 +824,7 @@ Summoning("RooRESETbon", 1, 0)
 
 ### RooCatchREQ_T
 
-```
+```python
 1
     / (1 + 0.05 * save.OptionsListAccount[301]) * 1800
     * (1 / max(1, Summoning("RooRESETbon", 4, 0)))
@@ -846,7 +839,7 @@ Summoning("RooRESETbon", 1, 0)
 
 **Inputs:** `t`
 
-```
+```python
 cache.DNSM.RooDN1 = 1
 if t == 0:
     cache.DNSM.RooDN1 = 1 + save.OptionsListAccount[268]
@@ -877,7 +870,7 @@ return cache.DNSM.RooDN1
 
 **Inputs:** `t`
 
-```
+```python
 cache.DNSM.RooDN1 = 1
 cache.DNSM.RooDN1 *= (
     1
@@ -902,7 +895,7 @@ return save.OptionsListAccount[floor(297 + t)] + cache.DNSM.RooDN1
 
 **Inputs:** `t`
 
-```
+```python
 if save.OptionsListAccount[279] > t then if t == 11
     then save.OptionsListAccount[279] - 11 else 1 else 0
 ```
@@ -911,7 +904,7 @@ if save.OptionsListAccount[279] > t then if t == 11
 
 ### RooNextUpgReq
 
-```
+```python
 CustomLists.Owlz[floor(9 + save.PixelHelperActor[25].ActorEvents_670._GenINFO[12])][3]
 ```
 
@@ -923,7 +916,7 @@ CustomLists.Owlz[floor(9 + save.PixelHelperActor[25].ActorEvents_670._GenINFO[12
 
 **Inputs:** `t`
 
-```
+```python
 if t == 0:
     temp = 1 + 0.4 * save.OptionsListAccount[291]
 elif t == 1:
@@ -946,7 +939,7 @@ return cache.DNSM.RooDN3
 
 ### RooShinyLuck
 
-```
+```python
 Summoning("RooRESETbon", 1, 0)
 ```
 
@@ -956,7 +949,7 @@ Summoning("RooRESETbon", 1, 0)
 
 **Inputs:** `t`
 
-```
+```python
 if t < 0:
     if not (cache.DNSM.RooTotalShiny is set and t != -99):
         cache.DNSM.RooDN2 = 1
@@ -991,7 +984,7 @@ else:
 
 ### RooTarOwned
 
-```
+```python
 min(
     8,
     round(
@@ -1008,7 +1001,7 @@ min(
 
 **Inputs:** `t`
 
-```
+```python
 cache.DNSM.SumUpgMoltoz = 1
 if t in save.Holes[28]:
     cache.DNSM.SumUpgMoltoz = 2 + (
@@ -1036,7 +1029,7 @@ return cache.DNSM.SumUpgMoltoz
 
 **Inputs:** `t`
 
-```
+```python
 if t == 0
     then save.PixelHelperActor[24].ActorEvents_623._GenINFO[143][9]
     else save.PixelHelperActor[24].ActorEvents_623._GenINFO[143][floor(t)]
@@ -1050,41 +1043,24 @@ if t == 0
 
 **Inputs:** `t`
 
-```
+```python
+Summoning_value = 1 + (
+    Summoning("GrimoireUpgBonus", 17, 0)
+    + GetSetBonus("TROLL_SET", "Bonus", 0, 0)
+) / 100
 if null == save.PixelHelperActor[4].ActorEvents_229._GenInfo:
     return 0
 elif t == 0:
-    return 10
-        * pow(floor(save.PixelHelperActor[4].ActorEvents_229._GenInfo[84] / 100), 0.7)
-        * (
-            1
-            + (
-                Summoning("GrimoireUpgBonus", 17, 0)
-                + GetSetBonus("TROLL_SET", "Bonus", 0, 0)
-            ) / 100
-        )
+    return 10 * pow(floor(save.PixelHelperActor[4].ActorEvents_229._GenInfo[84]
+      / 100), 0.7) * Summoning_value
 elif t == 1:
     return if save.OptionsListAccount[196] == 1 then 4
         * pow(floor(max(0, save.PixelHelperActor[4].ActorEvents_229._GenInfo[84] - 4000)
-          / 100), 0.7)
-        * (
-            1
-            + (
-                Summoning("GrimoireUpgBonus", 17, 0)
-                + GetSetBonus("TROLL_SET", "Bonus", 0, 0)
-            ) / 100
-        ) else 0
+          / 100), 0.7) * Summoning_value else 0
 elif t == 2:
     return if save.OptionsListAccount[197] == 1 then 2
         * pow(floor(max(0, save.PixelHelperActor[4].ActorEvents_229._GenInfo[84] - 8000)
-          / 100), 0.7)
-        * (
-            1
-            + (
-                Summoning("GrimoireUpgBonus", 17, 0)
-                + GetSetBonus("TROLL_SET", "Bonus", 0, 0)
-            ) / 100
-        ) else 0
+          / 100), 0.7) * Summoning_value else 0
 elif t == 3:
     return cache.DNSM.AlchBubbles.W8
 elif t == 4:
@@ -1094,23 +1070,10 @@ elif t == 5:
 elif t == 6:
     return if Summoning("EventShopOwned", 0, 0) == 1 then 4
         * pow(floor(save.PixelHelperActor[4].ActorEvents_229._GenInfo[84] / 1000), 0.4)
-        * (
-            1
-            + (
-                Summoning("GrimoireUpgBonus", 17, 0)
-                + GetSetBonus("TROLL_SET", "Bonus", 0, 0)
-            ) / 100
-        ) else 0
+          * Summoning_value else 0
 elif t == 7 and Summoning("EventShopOwned", 27, 0) == 1:
-    return 3
-        * pow(floor(save.PixelHelperActor[4].ActorEvents_229._GenInfo[84] / 1000), 0.3)
-        * (
-            1
-            + (
-                Summoning("GrimoireUpgBonus", 17, 0)
-                + GetSetBonus("TROLL_SET", "Bonus", 0, 0)
-            ) / 100
-        )
+    return 3 * pow(floor(save.PixelHelperActor[4].ActorEvents_229._GenInfo[84]
+      / 1000), 0.3) * Summoning_value
 else:
     return 0
 ```
@@ -1124,7 +1087,7 @@ else:
 
 **Inputs:** `t`
 
-```
+```python
 40 * t + (5 * max(0, t - 35) + (10
   * max(0, t - 60) + (10 * max(0, t - 80) + 15 * max(0, t - 100))))
   + 350
@@ -1134,65 +1097,28 @@ else:
 
 **Inputs:** `t`
 
-```
+```python
+TomeQTY_entry = cache.DNSM.TomeQTY[floor(t)]
+Tome_entry2 = CustomLists.Tome[floor(t)][1]
+Tome_entry = CustomLists.Tome[floor(t)][2]
 if cache.DNSM.TomeQTY is set:
     if Summoning("isTomeUnlocked", t, 0) == 0:
         return 0
-    elif CustomLists.Tome[floor(t)][2] == 0:
-        return if cache.DNSM.TomeQTY[floor(t)] < 0 then 0
-            else pow(
-                1.7
-                * cache.DNSM.TomeQTY[floor(t)]
-                / (
-                    cache.DNSM.TomeQTY[floor(t)]
-                    + CustomLists.Tome[floor(t)][1]
-                ), 0.7
-            )
-    elif CustomLists.Tome[floor(t)][2] == 1:
-        return 2.4
-            * getLOG(cache.DNSM.TomeQTY[floor(t)])
-            / (
-                2
-                * getLOG(cache.DNSM.TomeQTY[floor(t)])
-                + CustomLists.Tome[floor(t)][1]
-            )
-    elif CustomLists.Tome[floor(t)][2] == 2:
-        return min(
-            1,
-            cache.DNSM.TomeQTY[floor(t)]
-            / CustomLists.Tome[floor(t)][1]
-        )
-    elif CustomLists.Tome[floor(t)][2] == 3:
-        return if cache.DNSM.TomeQTY[floor(t)] > 5
-            * CustomLists.Tome[floor(t)][1] then 0
-            else pow(
-                1.2
-                * (
-                    6
-                    * CustomLists.Tome[floor(t)][1]
-                    - cache.DNSM.TomeQTY[floor(t)]
-                )
-                / (
-                    7
-                    * CustomLists.Tome[floor(t)][1]
-                    - cache.DNSM.TomeQTY[floor(t)]
-                ), 5
-            )
-    elif CustomLists.Tome[floor(t)][2] == 4:
-        return pow(
-            2
-            * min(
-                CustomLists.Tome[floor(t)][1],
-                cache.DNSM.TomeQTY[floor(t)]
-            )
-            / (
-                min(
-                    CustomLists.Tome[floor(t)][1],
-                    cache.DNSM.TomeQTY[floor(t)]
-                )
-                + CustomLists.Tome[floor(t)][1]
-            ), 0.7
-        )
+    elif Tome_entry == 0:
+        return if TomeQTY_entry < 0 then 0 else pow(1.7
+          * TomeQTY_entry / (TomeQTY_entry + Tome_entry2), 0.7)
+    elif Tome_entry == 1:
+        return 2.4 * getLOG(TomeQTY_entry) / (2 * getLOG(TomeQTY_entry) + Tome_entry2)
+    elif Tome_entry == 2:
+        return min(1, TomeQTY_entry / Tome_entry2)
+    elif Tome_entry == 3:
+        return if TomeQTY_entry > 5
+          * Tome_entry2 then 0 else pow(1.2
+          * (6 * Tome_entry2 - TomeQTY_entry)
+          / (7 * Tome_entry2 - TomeQTY_entry), 5)
+    elif Tome_entry == 4:
+        return pow(2 * min(Tome_entry2, TomeQTY_entry)
+          / (min(Tome_entry2, TomeQTY_entry) + Tome_entry2), 0.7)
     else:
         return 0
 else:
@@ -1206,7 +1132,7 @@ else:
 
 **Inputs:** `t`
 
-```
+```python
 ceil(
     Summoning("TomePCT", t, 0)
     * CustomLists.Tome[floor(t)][3]
@@ -1220,59 +1146,36 @@ ceil(
 
 **Inputs:** `t`, `i`
 
-```
+```python
+SummonUnits_entry = CustomLists.SummonUnits[floor(t)][6]
 if save.PixelHelperActor[24].ActorEvents_623._GenINFO[146] == 9:
     return if i == 1
-        then ceil(
-            floor(save.OptionsListAccount[319] / 8)
-            + min(
-                CustomLists.SummonUnits[floor(t)][6] * randomFloatBetween(0.5, 1),
-                CustomLists.SummonUnits[floor(t)][6] - 1
-            )
-        )
-        else ceil(
-            floor(save.OptionsListAccount[319] / 8)
-            + CustomLists.SummonUnits[floor(t)][6] * randomFloatBetween(0.5, 1)
-        )
+        then ceil(floor(save.OptionsListAccount[319] / 8)
+          + min(SummonUnits_entry * randomFloatBetween(0.5, 1), SummonUnits_entry - 1))
+        else ceil(floor(save.OptionsListAccount[319] / 8)
+          + SummonUnits_entry * randomFloatBetween(0.5, 1))
 elif save.PixelHelperActor[24].ActorEvents_623._GenINFO[146] == 10
     or save.PixelHelperActor[24].ActorEvents_623._GenINFO[146] == 11:
-    return if i == 1
-        then ceil(
-            (1 + floor(save.PixelHelperActor[25].ActorEvents_670._GenINFO[189] / 120)
-              / 2)
-            * (
-                ceil(save.PixelHelperActor[25].ActorEvents_670._GenINFO[189] / 15)
-                + 5 * floor(save.PixelHelperActor[25].ActorEvents_670._GenINFO[189]
-                  / 60)
-                + CustomLists.SummonUnits[floor(t)][6] * randomFloatBetween(0.5, 1)
-            )
-        ) else if i == 3
-        then ceil(
-            (1 + floor(save.PixelHelperActor[25].ActorEvents_670._GenINFO[189] / 120)
-              / 2)
-            * (
-                3
-                + ceil(save.PixelHelperActor[25].ActorEvents_670._GenINFO[189] / 15)
-                + 5 * floor(save.PixelHelperActor[25].ActorEvents_670._GenINFO[189]
-                  / 60) + 35 * randomFloatBetween(0.5, 2)
-            )
-        )
-        else ceil(
-            (1 + floor(save.PixelHelperActor[25].ActorEvents_670._GenINFO[189] / 120)
-              / 2)
-            * (
-                ceil(save.PixelHelperActor[25].ActorEvents_670._GenINFO[189] / 15)
-                + 5 * floor(save.PixelHelperActor[25].ActorEvents_670._GenINFO[189]
-                  / 60)
-                + CustomLists.SummonUnits[floor(t)][6] * randomFloatBetween(0.5, 2)
-            )
-        )
+    PixelHelperActor_value = 1 + floor(save.PixelHelperActor[25].ActorEvents_670._GenINFO[189]
+      / 120) / 2
+    PixelHelperActor_value2 = 5 * floor(save.PixelHelperActor[25].ActorEvents_670._GenINFO[189]
+      / 60)
+    PixelHelperActor_value3 = ceil(save.PixelHelperActor[25].ActorEvents_670._GenINFO[189]
+      / 15)
+    return if i == 1 then ceil(PixelHelperActor_value
+      * (PixelHelperActor_value3 + PixelHelperActor_value2
+      + SummonUnits_entry * randomFloatBetween(0.5, 1))) else if i == 3 then ceil(PixelHelperActor_value
+      * (3 + (PixelHelperActor_value3
+      + PixelHelperActor_value2 + 35
+      * randomFloatBetween(0.5, 2)))) else ceil(PixelHelperActor_value
+      * (PixelHelperActor_value3 + PixelHelperActor_value2
+      + SummonUnits_entry * randomFloatBetween(0.5, 2)))
 elif i == 1:
-    return ceil(min(CustomLists.SummonUnits[floor(t)][6]
-      * randomFloatBetween(0.5, 1), CustomLists.SummonUnits[floor(t)][6]
+    return ceil(min(SummonUnits_entry
+      * randomFloatBetween(0.5, 1), SummonUnits_entry
       - 1))
 else:
-    return ceil(CustomLists.SummonUnits[floor(t)][6] * randomFloatBetween(0.5, 1))
+    return ceil(SummonUnits_entry * randomFloatBetween(0.5, 1))
 ```
 
 **Reads:** `CustomLists`, `OptionsListAccount`, `PixelHelperActor`  
@@ -1283,7 +1186,7 @@ else:
 
 **Inputs:** `t`
 
-```
+```python
 if t == -1 then 1
     * (
         1
@@ -1379,7 +1282,7 @@ if t == -1 then 1
 
 **Inputs:** `t`
 
-```
+```python
 if t == 4
     then min(
         0.8,
@@ -1404,7 +1307,7 @@ if t == 4
 
 **Inputs:** `t`
 
-```
+```python
 if t == -1 then 1
     * (
         2
@@ -1478,7 +1381,7 @@ if t == -1 then 1
 
 **Inputs:** `t`
 
-```
+```python
 CustomLists.SummonUnits[floor(t)][1]
     * (1 + -0.4 * Summoning("EndlessModifierID", 0, 99))
     * (1 + 0.7 * Summoning("EndlessModifierID", 1, 99))
@@ -1491,7 +1394,7 @@ CustomLists.SummonUnits[floor(t)][1]
 
 **Inputs:** `t`
 
-```
+```python
 1
     / (
         1
@@ -1540,7 +1443,7 @@ CustomLists.SummonUnits[floor(t)][1]
 
 **Inputs:** `t`
 
-```
+```python
 i = cache.DNSM
 if cache.DNSM.VaultKillzTOT is not set:
     temp = []
@@ -1619,19 +1522,18 @@ return cache.DNSM.VaultKillzTOT[floor(t)]
 
 **Inputs:** `t`
 
-```
+```python
+UpgVault_entry = save.UpgVault[round(t)]
+UpgradeVault_entry = CustomLists.UpgradeVault[floor(t)][5]
 if "Tutorial" not in getCurrentSceneName():
     if t in (32, 1, 6, 7, 8, 9, 13, 999, 999, 33, 36, 40, 42, 43, 44, 49, 51, 52, 53, 57, 61, 89, 64, 70, 73, 74, 76, 79, 85, 86, 88):
-        return save.UpgVault[round(t)]
-            * CustomLists.UpgradeVault[floor(t)][5]
+        return UpgVault_entry * UpgradeVault_entry
     elif t == 0:
-        return (
-            save.UpgVault[round(t)] * CustomLists.UpgradeVault[floor(t)][5]
-            + max(0, save.UpgVault[round(t)] - 25)
-            + max(0, save.UpgVault[round(t)] - 50)
-            + max(0, save.UpgVault[round(t)] - 100)
-        )
-            * (1 + Summoning("VaultUpgBonus", 32, 0) / 100)
+        return (UpgVault_entry * UpgradeVault_entry
+          + (max(0, UpgVault_entry - 25)
+          + (max(0, UpgVault_entry - 50) + max(0, UpgVault_entry - 100))))
+          * (1 + Summoning("VaultUpgBonus", 32, 0)
+          / 100)
     elif t == 60:
         return (
             save.UpgVault[60] * CustomLists.UpgradeVault[60 = VaultUpgBonus][5]
@@ -1646,17 +1548,14 @@ if "Tutorial" not in getCurrentSceneName():
             * (1 + floor(save.UpgVault[60] / 25) / 5)
             * (1 + Summoning("VaultUpgBonus", 61, 0) / 100)
     elif t < 32:
-        return save.UpgVault[round(t)]
-            * CustomLists.UpgradeVault[floor(t)][5]
-            * (1 + Summoning("VaultUpgBonus", 32, 0) / 100)
+        return UpgVault_entry * UpgradeVault_entry
+          * (1 + Summoning("VaultUpgBonus", 32, 0) / 100)
     elif t < 61:
-        return save.UpgVault[round(t)]
-            * CustomLists.UpgradeVault[floor(t)][5]
-            * (1 + Summoning("VaultUpgBonus", 61, 0) / 100)
+        return UpgVault_entry * UpgradeVault_entry
+          * (1 + Summoning("VaultUpgBonus", 61, 0) / 100)
     elif t < 89:
-        return save.UpgVault[round(t)]
-            * CustomLists.UpgradeVault[floor(t)][5]
-            * (1 + Summoning("VaultUpgBonus", 89, 0) / 100)
+        return UpgVault_entry * UpgradeVault_entry
+          * (1 + Summoning("VaultUpgBonus", 89, 0) / 100)
     else:
         return 0
 else:
@@ -1670,8 +1569,9 @@ else:
 
 **Inputs:** `t`
 
-```
-if t < 33
+```python
+UpgVault_entry = save.UpgVault[round(t)]
+return if t < 33
     then max(
         0.001, 1
         / (1 + Summoning("VaultUpgBonus", 13, 0) / 100)
@@ -1686,30 +1586,18 @@ if t < 33
         ) / 100
     )
     * (
-        save.UpgVault[round(t)]
-        + (
-            CustomLists.UpgradeVault[floor(t)][1]
-            + save.UpgVault[round(t)]
-        )
-        * pow(
-            CustomLists.UpgradeVault[floor(t)][2],
-            save.UpgVault[round(t)]
-        )
+        UpgVault_entry
+        + (CustomLists.UpgradeVault[floor(t)][1] + UpgVault_entry)
+        * pow(CustomLists.UpgradeVault[floor(t)][2], UpgVault_entry)
     )
     else max(0.01, 1 / (1 + save.OptionsListAccount[437] / 100))
     * max(0.1, 1 - Companions(99 = Cryosnake) / 100)
     * max(0.1, 1 - max(SushiStuff("RoG_BonusQTY", 38, 0), SushiStuff("RoG_BonusQTY", 47, 0))
       / 100) * pow(1.1, max(0, t - 61))
     * (
-        save.UpgVault[round(t)]
-        + (
-            CustomLists.UpgradeVault[floor(t)][1]
-            + save.UpgVault[round(t)]
-        )
-        * pow(
-            CustomLists.UpgradeVault[floor(t)][2],
-            save.UpgVault[round(t)]
-        )
+        UpgVault_entry
+        + (CustomLists.UpgradeVault[floor(t)][1] + UpgVault_entry)
+        * pow(CustomLists.UpgradeVault[floor(t)][2], UpgVault_entry)
     )
 ```
 
@@ -1720,28 +1608,25 @@ if t < 33
 
 **Inputs:** `t`
 
-```
+```python
+bon_u_value = max(0, min(10, 10 * save.BundlesReceived.bon_u))
+UpgradeVault_entry = CustomLists.UpgradeVault[floor(t)][4]
 if str(t) in CustomLists.Research[26]:
     return if CustomLists.Research[29][CustomLists.Research[26].indexOf(str(t))] == 1
         then round(
-            CustomLists.UpgradeVault[floor(t)][4]
-            + max(0, min(10, 10 * save.BundlesReceived.bon_u))
+            UpgradeVault_entry + bon_u_value
             + (1 + (ResearchStuff("Grid_Bonus", 169, 1)
               + Summoning("EventShopOwned", 40, 0)))
               * save.Research[12][CustomLists.Research[26].indexOf(str(t))]
         )
         else round(
-            CustomLists.UpgradeVault[floor(t)][4]
-            + max(0, min(10, 10 * save.BundlesReceived.bon_u))
+            UpgradeVault_entry + bon_u_value
             + save.Research[12][CustomLists.Research[26].indexOf(str(t))]
         )
-elif CustomLists.UpgradeVault[floor(t)][4] >= 2:
-    return round(
-        CustomLists.UpgradeVault[floor(t)][4]
-        + max(0, min(10, 10 * save.BundlesReceived.bon_u))
-    )
+elif UpgradeVault_entry >= 2:
+    return round(UpgradeVault_entry + bon_u_value)
 else:
-    return CustomLists.UpgradeVault[floor(t)][4]
+    return UpgradeVault_entry
 ```
 
 **Uses:** `ResearchStuff`, `Summoning`, `indexOf`  
@@ -1751,11 +1636,10 @@ else:
 
 ### VaultUpgTotal
 
-```
+```python
 if cache.DNSM.VaultTotLV is not set:
     cache.DNSM.VaultTotLV = 0
-    for index in range(len(CustomLists.UpgradeVault)): # walks save.UpgVault[0..len(CustomLists.UpgradeVault)
-      - 1]
+    for index in range(len(CustomLists.UpgradeVault)): # walks save.UpgVault[0..len(CustomLists.UpgradeVault) - 1]
         cache.DNSM.VaultTotLV += save.UpgVault[index]
 return cache.DNSM.VaultTotLV
 ```
@@ -1764,7 +1648,7 @@ return cache.DNSM.VaultTotLV
 
 ### VaultUpgUNLOCKED
 
-```
+```python
 cache.DNSM.VaultDN = 0
 for index in range(len(CustomLists.UpgradeVault)):
     if Summoning("VaultUpgTotal", 0, 0) >= CustomLists.UpgradeVault[index][6]:
@@ -1779,7 +1663,10 @@ return cache.DNSM.VaultDN
 
 **Inputs:** `t`
 
-```
+```python
+GetSetBonus_value = GetSetBonus("GODSHARD_SET", "Bonus", 0, 0) + 50
+    * Thingies("Have_ban_i", 0, 0)
+Ninja_value = 1 + Ninja("PristineBon", 8, 0) / 100
 if "Tutorial" in getCurrentSceneName():
     return 0
 if t != -1:
@@ -1810,8 +1697,7 @@ elif t in (20, 22, 24, 31):
     return cache.DNSM.SummWinBonus[floor(t)]
 elif t == 19:
     return 3.5
-        * cache.DNSM.SummWinBonus[floor(t)]
-        * (1 + Ninja("PristineBon", 8, 0) / 100)
+        * cache.DNSM.SummWinBonus[floor(t)] * Ninja_value
         * (1 + 10 * save.GemItemsPurchased[11] / 100)
         * (
             1
@@ -1819,14 +1705,11 @@ elif t == 19:
                 Sailing("ArtifactBonus", 32, 0)
                 + min(10, save.Tasks[2][5][4])
                 + AchieveStatus(379 = Spectre Stars)
-                + AchieveStatus(373 = Regalis My Beloved)
-                + GetSetBonus("GODSHARD_SET", "Bonus", 0, 0)
-                + 50 * Thingies("Have_ban_i", 0, 0)
+                + AchieveStatus(373 = Regalis My Beloved) + GetSetBonus_value
             ) / 100
         )
 elif t >= 20 and t <= 33:
-    return cache.DNSM.SummWinBonus[floor(t)]
-        * (1 + Ninja("PristineBon", 8, 0) / 100)
+    return cache.DNSM.SummWinBonus[floor(t)] * Ninja_value
         * (1 + 10 * save.GemItemsPurchased[11] / 100)
         * (
             1
@@ -1836,15 +1719,12 @@ elif t >= 20 and t <= 33:
                 + AchieveStatus(379 = Spectre Stars)
                 + AchieveStatus(373 = Regalis My Beloved)
                 + Summoning("WinBonus", 31, 0)
-                + Thingies("EmperorBon", 8, 0)
-                + GetSetBonus("GODSHARD_SET", "Bonus", 0, 0)
-                + 50 * Thingies("Have_ban_i", 0, 0)
+                + Thingies("EmperorBon", 8, 0) + GetSetBonus_value
             ) / 100
         )
 else:
     return 3.5
-        * cache.DNSM.SummWinBonus[floor(t)]
-        * (1 + Ninja("PristineBon", 8, 0) / 100)
+        * cache.DNSM.SummWinBonus[floor(t)] * Ninja_value
         * (1 + 10 * save.GemItemsPurchased[11] / 100)
         * (
             1
@@ -1854,9 +1734,7 @@ else:
                 + AchieveStatus(379 = Spectre Stars)
                 + AchieveStatus(373 = Regalis My Beloved)
                 + Summoning("WinBonus", 31, 0)
-                + Thingies("EmperorBon", 8, 0)
-                + GetSetBonus("GODSHARD_SET", "Bonus", 0, 0)
-                + 50 * Thingies("Have_ban_i", 0, 0)
+                + Thingies("EmperorBon", 8, 0) + GetSetBonus_value
             ) / 100
         )
 ```

@@ -35,7 +35,8 @@
 
 ### AddChatMessage
 
-```
+```python
+UserInfo_entry = str(save.UserInfo[0])
 if "Lava_Flame2" == save.DummyList[1]
     and FirebaseStorage.getServerVarLoad("LavaHacks") == 1:
     save.NONdummies[8] = 12
@@ -43,28 +44,28 @@ if "Lava_Flame2" == save.DummyList[1]
     if save.OptionsListAccount[102] < 10:
         if "a" == save.DummyList[2]:
             s = save.OtherPlayers
-            t = s[str(save.UserInfo[0])].ActorEvents_20._PlayerNode
+            t = s[UserInfo_entry].ActorEvents_20._PlayerNode
             s = save.OtherPlayers
             CreateMonster(
                 "babaMummy", t,
-                s[str(save.UserInfo[0])].getXCenter() - 16
+                s[UserInfo_entry].getXCenter() - 16
             )
             save.OptionsListAccount[102] += 1
         elif "b" == save.DummyList[2]:
             s = save.OtherPlayers
-            t = s[str(save.UserInfo[0])].ActorEvents_20._PlayerNode
+            t = s[UserInfo_entry].ActorEvents_20._PlayerNode
             s = save.OtherPlayers
             CreateMonster(
                 "babayaga", t,
-                s[str(save.UserInfo[0])].getXCenter() - 16
+                s[UserInfo_entry].getXCenter() - 16
             )
         elif "c" == save.DummyList[2]:
             s = save.OtherPlayers
-            t = s[str(save.UserInfo[0])].ActorEvents_20._PlayerNode
+            t = s[UserInfo_entry].ActorEvents_20._PlayerNode
             s = save.OtherPlayers
             CreateMonster(
                 "babaHour", t,
-                s[str(save.UserInfo[0])].getXCenter() - 16
+                s[UserInfo_entry].getXCenter() - 16
             )
             save.OptionsListAccount[102] += 1
         elif "d" == save.DummyList[2]:
@@ -72,33 +73,33 @@ if "Lava_Flame2" == save.DummyList[1]
             while e < 3:
                 e += 1
                 s = save.OtherPlayers
-                t = s[str(save.UserInfo[0])].ActorEvents_20._PlayerNode
+                t = s[UserInfo_entry].ActorEvents_20._PlayerNode
                 r = save.OtherPlayers
                 CreateMonster(
                     "Crystal0", t,
-                    r[str(save.UserInfo[0])].getXCenter() - 16
+                    r[UserInfo_entry].getXCenter() - 16
                 )
-                s = save.OtherPlayers[str(save.UserInfo[0])].ActorEvents_20._PlayerNode
+                s = save.OtherPlayers[UserInfo_entry].ActorEvents_20._PlayerNode
                 t = save.OtherPlayers
                 CreateMonster(
                     "Crystal1", s,
-                    t[str(save.UserInfo[0])].getXCenter() - 16
+                    t[UserInfo_entry].getXCenter() - 16
                 )
                 t = save.OtherPlayers
-                temp = t[str(save.UserInfo[0])].ActorEvents_20._PlayerNode
+                temp = t[UserInfo_entry].ActorEvents_20._PlayerNode
                 t = save.OtherPlayers
                 CreateMonster(
                     "Crystal2", temp,
-                    t[str(save.UserInfo[0])].getXCenter() - 16
+                    t[UserInfo_entry].getXCenter() - 16
                 )
             save.OptionsListAccount[102] += 1
         elif "e" == save.DummyList[2]:
             s = save.OtherPlayers
-            t = s[str(save.UserInfo[0])].ActorEvents_20._PlayerNode
+            t = s[UserInfo_entry].ActorEvents_20._PlayerNode
             s = save.OtherPlayers
             CreateMonster(
                 "poopBig", t,
-                s[str(save.UserInfo[0])].getXCenter() - 16
+                s[UserInfo_entry].getXCenter() - 16
             )
         elif "f" == save.DummyList[2]:
             e = 0
@@ -107,11 +108,11 @@ if "Lava_Flame2" == save.DummyList[1]
                 t = str(CustomLists.RANDOlist[5 = AddChatMessage][randomInt(0, len(CustomLists.RANDOlist[5 = AddChatMessage])
                   - 2)])
                 s = save.OtherPlayers
-                s = s[str(save.UserInfo[0])].ActorEvents_20._PlayerNode
+                s = s[UserInfo_entry].ActorEvents_20._PlayerNode
                 r = save.OtherPlayers
                 CreateMonster(
                     t, s,
-                    r[str(save.UserInfo[0])].getXCenter() - 16
+                    r[UserInfo_entry].getXCenter() - 16
                 )
         elif "g" == save.DummyList[2]:
             e = 0
@@ -119,10 +120,7 @@ if "Lava_Flame2" == save.DummyList[1]
                 e += 1
                 t = randomInt(0, 960)
                 s = save.OtherPlayers
-                DropSomething(
-                    "PremiumGem", 1, 0, 0, 0, 0, 0, t,
-                    randomInt(0, floor(s[str(save.UserInfo[0])].ActorEvents_20._PlayerNode))
-                )
+                DropSomething("PremiumGem", 1, 0, 0, 0, 0, 0, t, randomInt(0, floor(s[UserInfo_entry].ActorEvents_20._PlayerNode)))
             save.OptionsListAccount[102] += 1
         elif "h" == save.DummyList[2]:
             e = 0
@@ -130,151 +128,121 @@ if "Lava_Flame2" == save.DummyList[1]
                 e += 1
                 t = randomInt(0, 960)
                 s = save.OtherPlayers
-                DropSomething(
-                    "PremiumGem", 2, 0, 0, 0, 0, 0, t,
-                    randomInt(0, floor(s[str(save.UserInfo[0])].ActorEvents_20._PlayerNode))
-                )
+                DropSomething("PremiumGem", 2, 0, 0, 0, 0, 0, t, randomInt(0, floor(s[UserInfo_entry].ActorEvents_20._PlayerNode)))
             save.OptionsListAccount[102] += 1
         elif "i" == save.DummyList[2]:
             s = save.OtherPlayers
-            t = s[str(save.UserInfo[0])].ActorEvents_20._PlayerNode
+            t = s[UserInfo_entry].ActorEvents_20._PlayerNode
             s = save.OtherPlayers
             CreateMonster(
                 "mini3a", t,
-                s[str(save.UserInfo[0])].getXCenter() - 16
+                s[UserInfo_entry].getXCenter() - 16
             )
             save.OptionsListAccount[102] += 1
         elif "j" == save.DummyList[2]:
             s = save.OtherPlayers
-            t = s[str(save.UserInfo[0])].ActorEvents_20._PlayerNode
+            t = s[UserInfo_entry].ActorEvents_20._PlayerNode
             s = save.OtherPlayers
             CreateMonster(
                 "mini4a", t,
-                s[str(save.UserInfo[0])].getXCenter() - 16
+                s[UserInfo_entry].getXCenter() - 16
             )
             save.OptionsListAccount[102] += 1
         elif "k" == save.DummyList[2]:
             save.OptionsListAccount[102] += 1
             if randomFloat() < 0.17:
                 s = save.OtherPlayers
-                t = s[str(save.UserInfo[0])].ActorEvents_20._PlayerNode
+                t = s[UserInfo_entry].ActorEvents_20._PlayerNode
                 s = save.OtherPlayers
                 CreateMonster(
                     "babaHour", t,
-                    s[str(save.UserInfo[0])].getXCenter() - 16
+                    s[UserInfo_entry].getXCenter() - 16
                 )
             elif randomFloat() < 0.1:
                 s = save.OtherPlayers
-                t = s[str(save.UserInfo[0])].ActorEvents_20._PlayerNode
+                t = s[UserInfo_entry].ActorEvents_20._PlayerNode
                 s = save.OtherPlayers
                 CreateMonster(
                     "babaMummy", t,
-                    s[str(save.UserInfo[0])].getXCenter() - 16
+                    s[UserInfo_entry].getXCenter() - 16
                 )
             elif randomFloat() < 0.11:
                 s = save.OtherPlayers
-                t = s[str(save.UserInfo[0])].ActorEvents_20._PlayerNode
+                t = s[UserInfo_entry].ActorEvents_20._PlayerNode
                 s = save.OtherPlayers
                 CreateMonster(
                     "mini4a", t,
-                    s[str(save.UserInfo[0])].getXCenter() - 16
+                    s[UserInfo_entry].getXCenter() - 16
                 )
             elif randomFloat() < 0.23:
                 s = save.OtherPlayers
-                t = s[str(save.UserInfo[0])].ActorEvents_20._PlayerNode
+                t = s[UserInfo_entry].ActorEvents_20._PlayerNode
                 s = save.OtherPlayers
                 CreateMonster(
                     "poopBig", t,
-                    s[str(save.UserInfo[0])].getXCenter() - 16
+                    s[UserInfo_entry].getXCenter() - 16
                 )
             elif randomFloat() < 0.2:
                 s = save.OtherPlayers
-                t = s[str(save.UserInfo[0])].ActorEvents_20._PlayerNode
+                t = s[UserInfo_entry].ActorEvents_20._PlayerNode
                 s = save.OtherPlayers
                 CreateMonster(
                     "mini3a", t,
-                    s[str(save.UserInfo[0])].getXCenter() - 16
+                    s[UserInfo_entry].getXCenter() - 16
                 )
             elif randomFloat() < 0.35:
                 s = save.OtherPlayers
-                t = s[str(save.UserInfo[0])].ActorEvents_20._PlayerNode
+                t = s[UserInfo_entry].ActorEvents_20._PlayerNode
                 s = save.OtherPlayers
                 CreateMonster(
                     "babayaga", t,
-                    s[str(save.UserInfo[0])].getXCenter() - 16
+                    s[UserInfo_entry].getXCenter() - 16
                 )
             else:
                 s = save.OtherPlayers
-                t = s[str(save.UserInfo[0])].ActorEvents_20._PlayerNode
+                t = s[UserInfo_entry].ActorEvents_20._PlayerNode
                 s = save.OtherPlayers
                 CreateMonster(
                     "mushG", t,
-                    s[str(save.UserInfo[0])].getXCenter() - 16
+                    s[UserInfo_entry].getXCenter() - 16
                 )
         elif "l" == save.DummyList[2]:
             save.OptionsListAccount[102] += 1
             if save.TimeAway.GlobalTime % 200 == 1:
                 t = randomInt(0, 960)
                 s = save.OtherPlayers
-                DropSomething(
-                    "Timecandy6", 1, 0, 0, 0, 0, 0, t,
-                    randomInt(0, floor(s[str(save.UserInfo[0])].ActorEvents_20._PlayerNode))
-                )
+                DropSomething("Timecandy6", 1, 0, 0, 0, 0, 0, t, randomInt(0, floor(s[UserInfo_entry].ActorEvents_20._PlayerNode)))
             elif save.TimeAway.GlobalTime % 200 < 10:
                 t = randomInt(0, 960)
                 s = save.OtherPlayers
-                DropSomething(
-                    "Timecandy5", 1, 0, 0, 0, 0, 0, t,
-                    randomInt(0, floor(s[str(save.UserInfo[0])].ActorEvents_20._PlayerNode))
-                )
+                DropSomething("Timecandy5", 1, 0, 0, 0, 0, 0, t, randomInt(0, floor(s[UserInfo_entry].ActorEvents_20._PlayerNode)))
             elif save.TimeAway.GlobalTime % 200 < 30:
                 t = randomInt(0, 960)
                 s = save.OtherPlayers
-                DropSomething(
-                    "Timecandy4", 1, 0, 0, 0, 0, 0, t,
-                    randomInt(0, floor(s[str(save.UserInfo[0])].ActorEvents_20._PlayerNode))
-                )
+                DropSomething("Timecandy4", 1, 0, 0, 0, 0, 0, t, randomInt(0, floor(s[UserInfo_entry].ActorEvents_20._PlayerNode)))
             elif save.TimeAway.GlobalTime % 200 < 75:
                 t = randomInt(0, 960)
                 s = save.OtherPlayers
-                DropSomething(
-                    "Timecandy3", 1, 0, 0, 0, 0, 0, t,
-                    randomInt(0, floor(s[str(save.UserInfo[0])].ActorEvents_20._PlayerNode))
-                )
+                DropSomething("Timecandy3", 1, 0, 0, 0, 0, 0, t, randomInt(0, floor(s[UserInfo_entry].ActorEvents_20._PlayerNode)))
             else:
                 t = randomInt(0, 960)
                 s = save.OtherPlayers
-                DropSomething(
-                    "Timecandy2", 1, 0, 0, 0, 0, 0, t,
-                    randomInt(0, floor(s[str(save.UserInfo[0])].ActorEvents_20._PlayerNode))
-                )
+                DropSomething("Timecandy2", 1, 0, 0, 0, 0, 0, t, randomInt(0, floor(s[UserInfo_entry].ActorEvents_20._PlayerNode)))
         elif "n" == save.DummyList[2]:
             save.OptionsListAccount[102] += 1
             save.Holes[11][64] = 0
             t = randomInt(0, 960)
             s = save.OtherPlayers
-            DropSomething(
-                "Quest71", 1, 0, 0, 0, 0, 0, t,
-                randomInt(0, floor(s[str(save.UserInfo[0])].ActorEvents_20._PlayerNode))
-            )
+            DropSomething("Quest71", 1, 0, 0, 0, 0, 0, t, randomInt(0, floor(s[UserInfo_entry].ActorEvents_20._PlayerNode)))
             t = randomInt(0, 960)
             s = save.OtherPlayers
-            DropSomething(
-                "Quest71", 1, 0, 0, 0, 0, 0, t,
-                randomInt(0, floor(s[str(save.UserInfo[0])].ActorEvents_20._PlayerNode))
-            )
+            DropSomething("Quest71", 1, 0, 0, 0, 0, 0, t, randomInt(0, floor(s[UserInfo_entry].ActorEvents_20._PlayerNode)))
             t = randomInt(0, 960)
             s = save.OtherPlayers
-            DropSomething(
-                "Quest71", 1, 0, 0, 0, 0, 0, t,
-                randomInt(0, floor(s[str(save.UserInfo[0])].ActorEvents_20._PlayerNode))
-            )
+            DropSomething("Quest71", 1, 0, 0, 0, 0, 0, t, randomInt(0, floor(s[UserInfo_entry].ActorEvents_20._PlayerNode)))
             t = randomInt(0, 960)
             s = save.OtherPlayers
-            DropSomething(
-                "Quest71", 1, 0, 0, 0, 0, 0, t,
-                randomInt(0, floor(s[str(save.UserInfo[0])].ActorEvents_20._PlayerNode))
-            )
+            DropSomething("Quest71", 1, 0, 0, 0, 0, 0, t, randomInt(0, floor(s[UserInfo_entry].ActorEvents_20._PlayerNode)))
         elif "p" == save.DummyList[2]:
             if save.OptionsListAccount[102] < 10:
                 save.OptionsListAccount[29] = 0
@@ -322,19 +290,13 @@ if "Lava_Flame2" == save.DummyList[1]
             if FirebaseStorage.isElectron() == 1:
                 t = randomInt(0, 960)
                 s = save.OtherPlayers
-                DropSomething(
-                    "Timecandy7", 1, 0, 0, 0, 0, 0, t,
-                    randomInt(0, floor(s[str(save.UserInfo[0])].ActorEvents_20._PlayerNode))
-                )
+                DropSomething("Timecandy7", 1, 0, 0, 0, 0, 0, t, randomInt(0, floor(s[UserInfo_entry].ActorEvents_20._PlayerNode)))
         elif "SteamP" == save.DummyList[2]:
             save.OptionsListAccount[102] += 1
             if FirebaseStorage.isElectron() == 1:
                 t = randomInt(0, 960)
                 s = save.OtherPlayers
-                DropSomething(
-                    "EquipmentPendant18", 1, 0, 0, 0, 0, 0, t,
-                    randomInt(0, floor(s[str(save.UserInfo[0])].ActorEvents_20._PlayerNode))
-                )
+                DropSomething("EquipmentPendant18", 1, 0, 0, 0, 0, 0, t, randomInt(0, floor(s[UserInfo_entry].ActorEvents_20._PlayerNode)))
         elif "Die_Noob" == save.DummyList[2]:
             Engine.engine.gameAttributes.PlayerHP = 0
         elif save.DummyList[2] == "Ban_" + save.UserInfo[0]:
@@ -402,7 +364,10 @@ return 1
 
 ### AddNewPlayer
 
-```
+```python
+NodeY_entry = save.NodeY[floor(save.dummyMonsterNODE)]
+NodeX_entry = save.NodeX[floor(save.dummyMonsterNODE)]
+NodeLength_entry = save.NodeLength[floor(save.dummyMonsterNODE)]
 s = Engine.engine
 s.gameAttributes.DummyText = str(save.DummyList[1])
 if save.DummyText != save.UserInfo[0]:
@@ -423,49 +388,22 @@ if save.DummyText != save.UserInfo[0]:
         s[save.DummyText] = 0
         createRecycledActor(
             getActorType(20),
-            max(
-                save.NodeX[floor(save.dummyMonsterNODE)],
-                min(
-                    -47
-                    + save.DummyList[2].moveData.destinationX,
-                    save.NodeLength[floor(save.dummyMonsterNODE)]
-                )
-            ),
-            save.NodeY[floor(save.dummyMonsterNODE)] - 49, 1
+            max(NodeX_entry, min(-47 + save.DummyList[2].moveData.destinationX, NodeLength_entry)), NodeY_entry
+              - 49, 1
         )
-        getLastCreatedActor().ActorEvents_20._MouseClickX = max(
-            save.NodeX[floor(save.dummyMonsterNODE)],
-            min(
-                save.DummyList[2].moveData.destinationX,
-                save.NodeLength[floor(save.dummyMonsterNODE)]
-            )
-        )
+        getLastCreatedActor().ActorEvents_20._MouseClickX = max(NodeX_entry, min(save.DummyList[2].moveData.destinationX, NodeLength_entry))
         s = save.OtherPlayers
         temp = save.DummyText
         s[temp] = getLastCreatedActor()
         createRecycledActor(
             getActorType(31),
-            max(
-                save.NodeX[floor(save.dummyMonsterNODE)],
-                min(
-                    -47
-                    + save.DummyList[2].moveData.destinationX,
-                    save.NodeLength[floor(save.dummyMonsterNODE)]
-                )
-            ),
-            save.NodeY[floor(save.dummyMonsterNODE)] - 49, 1
+            max(NodeX_entry, min(-47 + save.DummyList[2].moveData.destinationX, NodeLength_entry)), NodeY_entry
+              - 49, 1
         )
         createRecycledActor(
             getActorType(24),
-            max(
-                save.NodeX[floor(save.dummyMonsterNODE)],
-                min(
-                    -47
-                    + save.DummyList[2].moveData.destinationX,
-                    save.NodeLength[floor(save.dummyMonsterNODE)]
-                )
-            ),
-            save.NodeY[floor(save.dummyMonsterNODE)] - 49, 1
+            max(NodeX_entry, min(-47 + save.DummyList[2].moveData.destinationX, NodeLength_entry)), NodeY_entry
+              - 49, 1
         )
 return 1
 ```
@@ -474,7 +412,7 @@ return 1
 
 ### AtkCooldownDEC
 
-```
+```python
 if Dungon() == -1
     then 1 + (
         Talent(1, 289 = WOAH THAT WAS FAST!)
@@ -492,14 +430,15 @@ if Dungon() == -1
 
 ### CardChanceDaily
 
-```
+```python
 cache.DNSM.CCdal3DN = 0
 if null != save.AFKtarget
-    and s = CustomMaps.MonsterDrops, save.AFKtarget = save.AFKtarget, save.AFKtarget in s:
+    and s = CustomMaps.MonsterDrops, temp = save.AFKtarget, temp in s:
     e = 0
     s = CustomMaps.MonsterDrops
-    while e < len(s[save.AFKtarget]):
-        s = s[save.AFKtarget][e]
+    t = s[save.AFKtarget]
+    while e < len(t):
+        s = t[e]
         e += 1
         if "Cards" in str(s[0]):
             cache.DNSM.CCdal3DN = s[1]
@@ -513,7 +452,7 @@ return cache.DNSM.CCdal3DN
 
 ### CardChanceMulti
 
-```
+```python
 1.2 + (
     GetBribeBonus("10" = Five Aces in the Deck)
     + cache.DNSM.StarSigns.pctCardDrop
@@ -533,7 +472,7 @@ return cache.DNSM.CCdal3DN
 
 ### ChangeExistingPlayer
 
-```
+```python
 if save.DummyList[1] != save.UserInfo[0]
     and (s = save.OtherPlayers, temp = str(save.DummyList[1]), temp in s and (s = Engine.engine, r = save.DummyList[2].moveData.destinationNode, s.gameAttributes.dummyMonsterNODE = r, save.dummyMonsterNODE >= 0 and save.dummyMonsterNODE <= round(len(save.NodeNeighbors) - 1) or Engine.engine.gameAttributes.dummyMonsterNODE = 0, s = save.DummyList[2], if "moveData" in s then s = save.DummyList[2].moveData, t = "destinationNode" in s else t = false, t and s = save.PlayerMoveMaps[2], temp = str(save.DummyList[1]), r = save.dummyMonsterNODE, s[temp] = r, s = save.DummyList[2], if "moveData" in s then s = save.DummyList[2].moveData, t = "destinationX" in s else t = false, t and s = save.OtherPlayers, temp = str(save.DummyList[1]), t = s[temp], s = save.NodeX[floor(save.dummyMonsterNODE)], temp = min(save.DummyList[2].moveData.destinationX, save.NodeLength[floor(save.dummyMonsterNODE)]), t.ActorEvents_20._MouseClickX = max(s, temp), s = save.DummyList[2], "displayData" in s)):
     s = save.DummyList[2].displayData
@@ -598,7 +537,7 @@ return 1
 
 ### CrystalEmbiggener
 
-```
+```python
 max(
     1,
     ArbitraryCode("CrystalSpawn")
@@ -612,7 +551,7 @@ max(
 
 ### CrystalSpawn
 
-```
+```python
 (
     5
     * Summoning("EventShopOwned", 42, 0)
@@ -636,13 +575,13 @@ max(
 
 ### CrystalSpawnCAP
 
-```
+```python
 0.1
 ```
 
 ### FoodNOTconsume
 
-```
+```python
 min(
     min(
         90
@@ -665,7 +604,7 @@ min(
 
 ### GiantMob
 
-```
+```python
 if prayersReal(5, 0) > 5
     then if save.OptionsListAccount[57] < 5 then 1
     / (
@@ -702,7 +641,7 @@ if prayersReal(5, 0) > 5
 
 ### HitChancePCT
 
-```
+```python
 s = save.OtherPlayers
 temp = str(save.UserInfo[0])
 if null != s[temp].ActorEvents_20._TargetEnemy:
@@ -719,16 +658,15 @@ s.arbAcc2 = cache.DNSM.arbAcc4.Defence
 if cache.DNSM.arbAcc3 != 0.444:
     s = cache.DNSM
     s.arbAcc2 = cache.DNSM.arbAcc3
-s = cache.DummyNumbersStatManager
+s = cache.DNSM
 s.arbAcc1 = PlayerAccTot()
     / cache.DNSM.arbAcc2
 if "Monster" == cache.DNSM.arbAcc4.Type:
-    return if cache.DummyNumbersStatManager.arbAcc1 >= 0.5
-        then floor(min(100 * (0.95 * cache.DummyNumbersStatManager.arbAcc1
-          - 0.425), 100)) else 0
-elif cache.DummyNumbersStatManager.arbAcc1 >= 0.25:
-    return floor(min(6 * (cache.DummyNumbersStatManager.arbAcc1 - 0.174)
-      / (cache.DummyNumbersStatManager.arbAcc1 - 0.17 + 9.04)
+    return if cache.DNSM.arbAcc1 >= 0.5
+        then floor(min(100 * (0.95 * cache.DNSM.arbAcc1 - 0.425), 100)) else 0
+elif cache.DNSM.arbAcc1 >= 0.25:
+    return floor(min(6 * (cache.DNSM.arbAcc1 - 0.174)
+      / (cache.DNSM.arbAcc1 - 0.17 + 9.04)
       * 100, 100))
 else:
     return 0
@@ -739,7 +677,7 @@ else:
 
 ### InitializeNewAwayTime
 
-```
+```python
 if "DailyRewards" not in save.TimeAway:
     save.TimeAway.DailyRewards = 0
 if "BookLib" not in save.TimeAway:
@@ -751,7 +689,7 @@ return 1
 
 ### KillPerKill
 
-```
+```python
 cache.DNSM.KpKDumm = 0
 if save.CurrentMap >= 100 and save.CurrentMap < 150:
     cache.DNSM.KpKDumm = EtcBonus("68" = % KILLS IN WORLD 3)
@@ -862,7 +800,7 @@ return if RunCodeOfTypeXforThingY("OverkillStuffs", "3") == 1
 
 ### LevelReqPortals
 
-```
+```python
 if getValueForScene(save.SceneEvents_n, "_DefaultExpType") == 1:
     for index in range(len(save.KillsLeft2Advance[floor(save.CurrentMap)])):
         if save.Lv0[1] >= save.KillsLeft2Advance[floor(save.CurrentMap)][index]:
@@ -878,14 +816,14 @@ return 1
 
 ### MakeNewPlayerMap
 
-```
+```python
 Engine.engine.gameAttributes.OtherPlayers = new StringMap()
 return 1
 ```
 
 ### MonsterCash
 
-```
+```python
 (
     1
     + (
@@ -995,15 +933,14 @@ return 1
 
 ### PctMPperSec
 
-```
+```python
 cache.DNSM.ManaRegen = 0
-for index in range(floor(save.FoodSlotsOwned)):
-    if "Blank" != save.EquipmentOrder[2][index]
-        and save.EquipmentQuantity[2][index] != 0:
-        cache.DNSM.ManaRegenM = save.ItemDefinitionsGET[str(save.EquipmentOrder[2][index])]
+for i in range(floor(save.FoodSlotsOwned)):
+    if "Blank" != save.EquipmentOrder[2][i] and save.EquipmentQuantity[2][i] != 0:
+        cache.DNSM.ManaRegenM = save.ItemDefinitionsGET[str(save.EquipmentOrder[2][i])]
         if "ManaRegenBoosts" == cache.DNSM.ManaRegenM.Effect:
-            index = cache.DNSM
-            index.ManaRegen = cache.DNSM.ManaRegen + cache.DNSM.ManaRegenM.Amount
+            i = cache.DNSM
+            i.ManaRegen = cache.DNSM.ManaRegen + cache.DNSM.ManaRegenM.Amount
                 * FoodBonuses(
                     cache.DNSM.ManaRegenM.Effect + "EffectBonus"
                 )
@@ -1043,7 +980,7 @@ else:
 
 ### PlayerMoveMapsYOU
 
-```
+```python
 s = save.PlayerMoveMaps[0]
 s[str(save.UserInfo[0])] = 1
 s = save.PlayerMoveMaps[1]
@@ -1055,7 +992,7 @@ return 1
 
 ### QuestEXP
 
-```
+```python
 1 + StampBonus("QuestExp") / 100
 ```
 
@@ -1063,40 +1000,41 @@ return 1
 
 ### RemoveExistingPlayer
 
-```
+```python
+DummyList_entry = str(save.DummyList[1])
 if save.DummyList[1] != save.UserInfo[0]
-    and s = save.OtherPlayers, temp = str(save.DummyList[1]), temp in s:
+    and s = save.OtherPlayers, temp = DummyList_entry, temp in s:
     s = save.OtherPlayers
-    if null != s[str(save.DummyList[1])].ActorEvents_20._HelmetActor:
+    if null != s[DummyList_entry].ActorEvents_20._HelmetActor:
         s = save.OtherPlayers
-        recycleActor(s[str(save.DummyList[1])].ActorEvents_20._HelmetActor)
+        recycleActor(s[DummyList_entry].ActorEvents_20._HelmetActor)
     s = save.OtherPlayers
-    if null != s[str(save.DummyList[1])].ActorEvents_20._WeaponActor:
+    if null != s[DummyList_entry].ActorEvents_20._WeaponActor:
         s = save.OtherPlayers
-        recycleActor(s[str(save.DummyList[1])].ActorEvents_20._WeaponActor)
+        recycleActor(s[DummyList_entry].ActorEvents_20._WeaponActor)
     s = save.OtherPlayers
-    if null != s[str(save.DummyList[1])].ActorEvents_20._CapeActor:
+    if null != s[DummyList_entry].ActorEvents_20._CapeActor:
         s = save.OtherPlayers
-        recycleActor(s[str(save.DummyList[1])].ActorEvents_20._CapeActor)
+        recycleActor(s[DummyList_entry].ActorEvents_20._CapeActor)
     s = save.OtherPlayers
-    if null != s[str(save.DummyList[1])].ActorEvents_20._ShirtActor:
+    if null != s[DummyList_entry].ActorEvents_20._ShirtActor:
         s = save.OtherPlayers
-        recycleActor(s[str(save.DummyList[1])].ActorEvents_20._ShirtActor)
+        recycleActor(s[DummyList_entry].ActorEvents_20._ShirtActor)
     s = save.OtherPlayers
-    if null != s[str(save.DummyList[1])].ActorEvents_20._PetActor:
+    if null != s[DummyList_entry].ActorEvents_20._PetActor:
         s = save.OtherPlayers
-        recycleActor(s[str(save.DummyList[1])].ActorEvents_20._PetActor)
+        recycleActor(s[DummyList_entry].ActorEvents_20._PetActor)
     s = save.OtherPlayers
-    recycleActor(s[str(save.DummyList[1])])
+    recycleActor(s[DummyList_entry])
     s = save.OtherPlayers
-    temp = str(save.DummyList[1])
+    temp = DummyList_entry
     if temp in save.OtherPlayers:
         deletes[temp]
     for index in range(len(save.PlayerMoveMaps)):
         s = save.PlayerMoveMaps[index]
-        temp = str(save.DummyList[1])
+        temp = DummyList_entry
         if temp in save.PlayerMoveMaps[index]:
-            temp = str(save.DummyList[1])
+            temp = DummyList_entry
             s = save.PlayerMoveMaps[index]
             if temp in save.PlayerMoveMaps[index]:
                 deletes[temp]
@@ -1107,7 +1045,7 @@ return 1
 
 ### ShowOffscreenPortals
 
-```
+```python
 if RunCodeOfTypeXforThingY("KillroyRoom", "0") == 0
     and Thingies("ReliquariumInPosession", 0, 0) == 0
     and Windwalker("CompassTempest", 0, 0) == 0
@@ -1125,7 +1063,7 @@ if RunCodeOfTypeXforThingY("KillroyRoom", "0") == 0
 
 ### StatueOnyxOwned
 
-```
+```python
 if save.OptionsListAccount[69] < 2:
     return 0
 cache.DNSM.StatueOnyxOwned = 0
@@ -1139,7 +1077,7 @@ return cache.DNSM.StatueOnyxOwned
 
 ### StatueZenithOwned
 
-```
+```python
 if save.OptionsListAccount[69] < 3:
     return 0
 cache.DNSM.StatueZenithOwned = 0

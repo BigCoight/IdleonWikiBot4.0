@@ -15,7 +15,7 @@
 
 ### Mastery
 
-```
+```python
 min(
     0.8, 0.35
     - Talent(2, 113 = BLIND ADRENALINE) / 100
@@ -33,10 +33,10 @@ min(
 
 ### Max
 
-```
+```python
 t = cache.DNSM.TotStatMAP
 if cache.DNSM.TotStatMAP.MaxDmg812 is not set:
-    t = cache.DummyNumbersStatManager
+    t = cache.DNSM
     i = CustomMaps.ClassStatTypes
     i = TotalStats(str(i[str(ReturnClasses(save.CharacterClass)[0])][0]))
         * (
@@ -54,9 +54,9 @@ if cache.DNSM.TotStatMAP.MaxDmg812 is not set:
         )
     t.DamageDealtSTATtype = i
     i = []
-    t = cache.DummyNumbersStatManager
-    cache.DummyNumbersStatManager.DamageDealtLIST = i
-    cache.DummyNumbersStatManager.DamageDealtLIST.push(
+    t = cache.DNSM
+    cache.DNSM.DamageDealtLIST = i
+    cache.DNSM.DamageDealtLIST.push(
         pow(
             (
                 TotalStats("Weapon_Power")
@@ -73,12 +73,12 @@ if cache.DNSM.TotStatMAP.MaxDmg812 is not set:
             ) / 3, 2
         )
         + (
-            cache.DummyNumbersStatManager.DamageDealtSTATtype
+            cache.DNSM.DamageDealtSTATtype
             + GoldFoodBonuses("BaseDamage")
             + min(
                 150, 2
                 * TotalStats("Weapon_Power")
-                + cache.DummyNumbersStatManager.DamageDealtSTATtype
+                + cache.DNSM.DamageDealtSTATtype
             )
         )
         + ArcadeBonus(0 = +{ Base Damage)
@@ -86,7 +86,7 @@ if cache.DNSM.TotStatMAP.MaxDmg812 is not set:
         + Summoning("VaultUpgBonus", 0, 0)
         + Summoning("VaultUpgBonus", 20, 0) * Summoning("VaultKillzTotal", 5, 0)
     )
-    cache.DummyNumbersStatManager.DamageDealtLIST[0] += (StampBonus("BaseDmg")
+    cache.DNSM.DamageDealtLIST[0] += (StampBonus("BaseDmg")
       + EtcBonus("16" = BASE DAMAGE)
       + ArbitraryCode("StatueBonusGiven0")
       + (cache.DNSM.BoxRewards.basedmg
@@ -95,15 +95,14 @@ if cache.DNSM.TotStatMAP.MaxDmg812 is not set:
       + cache.DNSM.AlchBubbles.bdmgSPD
       * (Log2(max(PlayerSpeedBonus() - 0.1, 0)) / 0.25)
       + (cache.DNSM.AlchBubbles.bdmgMP * getLOG(max(PlayerMPmax() - 150, 1)) + (CardBonus(4 = +{ Base Damage) + Labb("SigilBonus", "Blank", 4, 0))))))
-    if cache.DummyNumbersStatManager.DamageDealtLIST[0] > 4000:
-        cache.DummyNumbersStatManager.DamageDealtLIST[0] = 4000
-          + max(pow(cache.DummyNumbersStatManager.DamageDealtLIST[0] - 4000, 0.91), 0)
-        if cache.DummyNumbersStatManager.DamageDealtLIST[0] > 15000:
-            cache.DummyNumbersStatManager.DamageDealtLIST[0] = 15000
-              + max(pow(cache.DummyNumbersStatManager.DamageDealtLIST[0]
-              - 15000, 0.84), 0)
-    cache.DummyNumbersStatManager.DDoTdn = 0
-    t = cache.DummyNumbersStatManager
+    if cache.DNSM.DamageDealtLIST[0] > 4000:
+        cache.DNSM.DamageDealtLIST[0] = 4000
+          + max(pow(cache.DNSM.DamageDealtLIST[0] - 4000, 0.91), 0)
+        if cache.DNSM.DamageDealtLIST[0] > 15000:
+            cache.DNSM.DamageDealtLIST[0] = 15000
+              + max(pow(cache.DNSM.DamageDealtLIST[0] - 15000, 0.84), 0)
+    cache.DNSM.DDoTdn = 0
+    t = cache.DNSM
     i = new StringMap()
     t.DDoTmap = i
     for index in range(floor(save.FoodSlotsOwned)):
@@ -111,20 +110,19 @@ if cache.DNSM.TotStatMAP.MaxDmg812 is not set:
             and save.EquipmentQuantity[2][index] != 0:
             t = save.ItemDefinitionsGET
             if "BaseDmgBoosts" == t[str(save.EquipmentOrder[2][index])].Effect:
-                i = cache.DummyNumbersStatManager
+                i = cache.DNSM
                 t = save.ItemDefinitionsGET
                 i.DDoTmap = t[str(save.EquipmentOrder[2][index])]
-                t = cache.DummyNumbersStatManager
-                t.DDoTdn = cache.DummyNumbersStatManager.DDoTdn
-                  + cache.DummyNumbersStatManager.DDoTmap.Amount
+                t = cache.DNSM
+                t.DDoTdn = cache.DNSM.DDoTdn + cache.DNSM.DDoTmap.Amount
                     * FoodBonuses(
-                        cache.DummyNumbersStatManager.DDoTmap.Effect + "EffectBonus"
+                        cache.DNSM.DDoTmap.Effect + "EffectBonus"
                     )
-    cache.DummyNumbersStatManager.DamageDealtLIST[0] += cache.DummyNumbersStatManager.DDoTdn
-    cache.DummyNumbersStatManager.DamageDealtLIST.push(
+    cache.DNSM.DamageDealtLIST[0] += cache.DNSM.DDoTdn
+    cache.DNSM.DamageDealtLIST.push(
         1
         + (
-            pow(cache.DummyNumbersStatManager.DamageDealtSTATtype, 0.7)
+            pow(cache.DNSM.DamageDealtSTATtype, 0.7)
             + Summoning("VaultUpgBonus", 27, 0) * Summoning("VaultKillzTotal", 6, 0)
             + Summoning("VaultUpgBonus", 15, 0) * save.OptionsListAccount[338]
             + (
@@ -148,7 +146,7 @@ if cache.DNSM.TotStatMAP.MaxDmg812 is not set:
             + Spelunk("ShopUpgBonus", 64, 0)
         ) / 100
     )
-    cache.DummyNumbersStatManager.DamageDealtLIST[1] *= (1
+    cache.DNSM.DamageDealtLIST[1] *= (1
       + Talent(1, 284 = VEINS OF THE INFERNAL)
       * (min(100, save.Lv0[2]) / 10)
       / 100)
@@ -192,7 +190,7 @@ if cache.DNSM.TotStatMAP.MaxDmg812 is not set:
             ) / 100
         )
         * GoldFoodBonuses("Damage")
-    cache.DummyNumbersStatManager.DamageDealtLIST.push(
+    cache.DNSM.DamageDealtLIST.push(
         WorkbenchStuff("AdditionExtraDMG", 0, 0)
         * (1 + cache.DNSM.AlchVials["7dmg"] / 100)
         * (1 + RiftStuff("eclipseSkulls", 0) / 100)
@@ -344,50 +342,44 @@ if cache.DNSM.TotStatMAP.MaxDmg812 is not set:
             ), 0.05
         )
     )
-    cache.DummyNumbersStatManager.DamageDealtLIST[2] *= (1
-      + Minehead("BonusQTY", 0, 0) / 100)
+    cache.DNSM.DamageDealtLIST[2] *= (1 + Minehead("BonusQTY", 0, 0) / 100)
         * (1 + Minehead("WepPowDmgPCT", 0, 0) / 100)
         * (1 + RoyalG("StatueBon", 0, 0) / 100)
     t = save.WeeklyBoss
     if "g" in save.WeeklyBoss:
-        cache.DummyNumbersStatManager.DamageDealtLIST[2] *= (1
-          + min(150, save.WeeklyBoss.g)
-          / 100)
+        cache.DNSM.DamageDealtLIST[2] *= (1 + min(150, save.WeeklyBoss.g) / 100)
     if save.QuestComplete.Cactolyte3 == 0
         and save.CharacterClass == 2
         and save.PixelHelperActor[0].ActorEvents_29._ItemsOwnedMap.Quest47 >= 1:
-        cache.DummyNumbersStatManager.DamageDealtLIST[2] = 0.5
-          * cache.DummyNumbersStatManager.DamageDealtLIST[2]
-    if cache.DummyNumbersStatManager.DamageDealtLIST[1] > 100:
-        cache.DummyNumbersStatManager.DamageDealtLIST[1] = 100
-          + max(pow(cache.DummyNumbersStatManager.DamageDealtLIST[1] - 100, 0.86), 0)
-    if cache.DummyNumbersStatManager.DamageDealtLIST[1] > 2000000:
-        cache.DummyNumbersStatManager.DamageDealtLIST[1] = 2000000
-          * pow(cache.DummyNumbersStatManager.DamageDealtLIST[1] / 2000000, 0.5)
-    if cache.DummyNumbersStatManager.DamageDealtLIST[1] > 100000000:
-        cache.DummyNumbersStatManager.DamageDealtLIST[1] = 100000000
-          * pow(cache.DummyNumbersStatManager.DamageDealtLIST[1] / 100000000, 0.3)
-    if cache.DummyNumbersStatManager.DamageDealtLIST[2] > 100:
-        cache.DummyNumbersStatManager.DamageDealtLIST[2] = 100
-          + max(pow(cache.DummyNumbersStatManager.DamageDealtLIST[2] - 100, 0.86), 0)
-    if cache.DummyNumbersStatManager.DamageDealtLIST[2] > 20000000:
-        cache.DummyNumbersStatManager.DamageDealtLIST[2] = 20000000
-          * pow(cache.DummyNumbersStatManager.DamageDealtLIST[2] / 20000000, 0.8)
-    if cache.DummyNumbersStatManager.DamageDealtLIST[2] > 500000000:
-        cache.DummyNumbersStatManager.DamageDealtLIST[2] = 500000000
-          * pow(cache.DummyNumbersStatManager.DamageDealtLIST[2] / 500000000, 0.6)
-    if cache.DummyNumbersStatManager.DamageDealtLIST[2] > 2000000000:
-        cache.DummyNumbersStatManager.DamageDealtLIST[2] = 2000000000
-          * pow(cache.DummyNumbersStatManager.DamageDealtLIST[2] / 2000000000, 0.45)
-    if cache.DummyNumbersStatManager.DamageDealtLIST[2] > 15000000000:
-        cache.DummyNumbersStatManager.DamageDealtLIST[2] = 15000000000
-          * pow(cache.DummyNumbersStatManager.DamageDealtLIST[2] / 15000000000, 0.36)
-    if cache.DummyNumbersStatManager.DamageDealtLIST[2] > 60000000000:
-        cache.DummyNumbersStatManager.DamageDealtLIST[2] = 60000000000
-          * pow(cache.DummyNumbersStatManager.DamageDealtLIST[2] / 60000000000, 0.28)
-    cache.DummyNumbersStatManager.DamageDealtLIST[2] *= (1
-      + EtcBonus("72" = % DAMAGE MULTI)
-      / 100)
+        cache.DNSM.DamageDealtLIST[2] = 0.5 * cache.DNSM.DamageDealtLIST[2]
+    if cache.DNSM.DamageDealtLIST[1] > 100:
+        cache.DNSM.DamageDealtLIST[1] = 100
+          + max(pow(cache.DNSM.DamageDealtLIST[1] - 100, 0.86), 0)
+    if cache.DNSM.DamageDealtLIST[1] > 2000000:
+        cache.DNSM.DamageDealtLIST[1] = 2000000
+          * pow(cache.DNSM.DamageDealtLIST[1] / 2000000, 0.5)
+    if cache.DNSM.DamageDealtLIST[1] > 100000000:
+        cache.DNSM.DamageDealtLIST[1] = 100000000
+          * pow(cache.DNSM.DamageDealtLIST[1] / 100000000, 0.3)
+    if cache.DNSM.DamageDealtLIST[2] > 100:
+        cache.DNSM.DamageDealtLIST[2] = 100
+          + max(pow(cache.DNSM.DamageDealtLIST[2] - 100, 0.86), 0)
+    if cache.DNSM.DamageDealtLIST[2] > 20000000:
+        cache.DNSM.DamageDealtLIST[2] = 20000000
+          * pow(cache.DNSM.DamageDealtLIST[2] / 20000000, 0.8)
+    if cache.DNSM.DamageDealtLIST[2] > 500000000:
+        cache.DNSM.DamageDealtLIST[2] = 500000000
+          * pow(cache.DNSM.DamageDealtLIST[2] / 500000000, 0.6)
+    if cache.DNSM.DamageDealtLIST[2] > 2000000000:
+        cache.DNSM.DamageDealtLIST[2] = 2000000000
+          * pow(cache.DNSM.DamageDealtLIST[2] / 2000000000, 0.45)
+    if cache.DNSM.DamageDealtLIST[2] > 15000000000:
+        cache.DNSM.DamageDealtLIST[2] = 15000000000
+          * pow(cache.DNSM.DamageDealtLIST[2] / 15000000000, 0.36)
+    if cache.DNSM.DamageDealtLIST[2] > 60000000000:
+        cache.DNSM.DamageDealtLIST[2] = 60000000000
+          * pow(cache.DNSM.DamageDealtLIST[2] / 60000000000, 0.28)
+    cache.DNSM.DamageDealtLIST[2] *= (1 + EtcBonus("72" = % DAMAGE MULTI) / 100)
         * (1 + EtcBonus("75" = % DAMAGE BONUS) / 100)
         * (1 + EtcBonus("104" = % BIGGER DAMAGE) / 100)
         * (1 + Summoning("VotingBonusz", 1, 0) / 100)
@@ -406,8 +398,7 @@ if cache.DNSM.TotStatMAP.MaxDmg812 is not set:
             ) / 100
         )
         * (1 + max(0, min(2, RiftStuff("KillroyDMG", 0) / 100)))
-    cache.DummyNumbersStatManager.DamageDealtLIST[2] *= max(1, (1
-      + Companions(12 = Ancient Golem))
+    cache.DNSM.DamageDealtLIST[2] *= max(1, (1 + Companions(12 = Ancient Golem))
       * (1 + Companions(33 = Chippy))
       * (1 + 2 * Companions(160 = Glunko The Massive))
       * (1 + 0.5 * Companions(168 = Crystal Glunko))
@@ -415,18 +406,15 @@ if cache.DNSM.TotStatMAP.MaxDmg812 is not set:
         * (1 + min(1.5 * RunCodeOfTypeXforThingY("CardLv", "Crystal6"), 15) / 100)
         * (1 + Summoning2("MeritocBonusz", 5, 0) / 100)
     if save.BundlesReceived.bon_a == 1:
-        cache.DummyNumbersStatManager.DamageDealtLIST[2] = 1.5
-          * cache.DummyNumbersStatManager.DamageDealtLIST[2]
-    cache.DummyNumbersStatManager.DamageDealtLIST[2] *= (1
-      + cache.DNSM.FamBonusQTYs[80]
-      / 100)
+        cache.DNSM.DamageDealtLIST[2] = 1.5 * cache.DNSM.DamageDealtLIST[2]
+    cache.DNSM.DamageDealtLIST[2] *= (1 + cache.DNSM.FamBonusQTYs[80] / 100)
     if Thingies("ReliquariumInPosession", 0, 0) == 1:
-        cache.DummyNumbersStatManager.DamageDealtLIST[2] = pow(cache.DummyNumbersStatManager.DamageDealtLIST[2], 4
+        cache.DNSM.DamageDealtLIST[2] = pow(cache.DNSM.DamageDealtLIST[2], 4
           / (5 + save.OptionsListAccount[473]))
     t = cache.DNSM.TotStatMAP
-    t.MaxDmg812 = cache.DummyNumbersStatManager.DamageDealtLIST[0]
-        * cache.DummyNumbersStatManager.DamageDealtLIST[1]
-        * cache.DummyNumbersStatManager.DamageDealtLIST[2]
+    t.MaxDmg812 = cache.DNSM.DamageDealtLIST[0]
+        * cache.DNSM.DamageDealtLIST[1]
+        * cache.DNSM.DamageDealtLIST[2]
 return cache.DNSM.TotStatMAP.MaxDmg812
 ```
 
@@ -437,7 +425,7 @@ return cache.DNSM.TotStatMAP.MaxDmg812
 
 ### Min
 
-```
+```python
 DamageDealed("Max")
     * DamageDealed("Mastery")
 ```
@@ -448,7 +436,7 @@ DamageDealed("Max")
 
 ### RNG
 
-```
+```python
 cache.DNSM.DamageDealtMAX = DamageDealed("Max")
 if cache.DNSM.DamageDealtMAX < 1000000000:
     cache.DNSM.DamageDealtMAX = ceil(cache.DNSM.DamageDealtMAX)

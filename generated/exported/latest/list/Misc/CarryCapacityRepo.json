@@ -1,0 +1,38 @@
+[
+  {
+    "index": 0,
+    "carries": ["Ores", "Bars", "Barrels"]
+  },
+  {
+    "index": 1,
+    "carries": ["Logs", "Leaves"]
+  },
+  {
+    "index": 2,
+    "carries": ["Health Food", "Boost Food", "Golden Food"]
+  },
+  {
+    "index": 3,
+    "carries": ["Monster Parts", "Smithing Production Items"]
+  },
+  {
+    "index": 4,
+    "carries": ["Fish"]
+  },
+  {
+    "index": 5,
+    "carries": ["Bugs"]
+  },
+  {
+    "index": 6,
+    "carries": ["Critters", "Shiny Critters"]
+  },
+  {
+    "index": 7,
+    "carries": ["Souls"]
+  },
+  {
+    "index": 8,
+    "carries": ["Monster Parts", "Smithing Production Items"]
+  }
+]
