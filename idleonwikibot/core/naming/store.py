@@ -1,0 +1,230 @@
+"""Write one decision into the file a person would have edited.
+
+**One row at a time, and the file is edited as text.** Rewriting it from parsed
+entries would drop every comment between them, and those comments are what a
+hand-maintained file is for -- the sprite grids learned this already, and their
+writer edits text for the same reason.
+
+So an entry that already exists has its ``verdict`` and ``name`` lines rewritten
+where they sit, and one that does not is appended in the shape the file's own
+header tells a person to type. Either way the text route keeps working: the app
+and a text editor produce the same file, and neither can tell which made the
+last change.
+
+**There is no bulk path here and there is not going to be one.** Every function
+in this module takes one key. The friction that hand-editing a 2,228-line TOML
+used to provide was doing safety work -- it was slow, and slow was stopping bad
+names -- and what replaces it is the evidence in front of the eye at the moment
+of the decision. An "accept everything above 0.8" would remove both.
+"""
+
+from __future__ import annotations
+
+import re
+from dataclasses import dataclass
+from pathlib import Path
+
+from idleonwikibot.repos import overrides
+from idleonwikibot.repos.overrides import CONFIRMED, REJECTED, VERDICTS
+
+
+class NotStorable(Exception):
+    """This subject has no hand-maintained file, so nothing can be written.
+
+    Raised rather than quietly ignored. A review view that showed an accept
+    button doing nothing would be worse than one that says why there is none.
+    """
+
+
+@dataclass(frozen=True, slots=True)
+class Target:
+    """Where one row's decision belongs, and how the entry is keyed there."""
+
+    #: The override file. For a split stem this is one file inside its folder.
+    path: Path
+    #: The lines that identify the entry, e.g. ``('container = "Holes"',
+    #: "index = 1")``. An entry is the one whose block holds all of them.
+    keyed_by: tuple[str, ...]
+    #: The array-of-tables name, ``entry`` / ``input`` / ``family``.
+    table: str
+    #: Which field carries the name. An asset family binds by ``repo`` because
+    #: what it names is a repository rather than a thing; everything else uses
+    #: ``name``. Writing the wrong field would produce an entry the loader
+    #: refuses, which is loud, and one it accepted would be worse.
+    names: str = "name"
+
+
+#: The subjects with a hand-maintained file behind them. The other three --
+#: slot spans, dispatch functions and unread tables -- have a verdict and their
+#: evidence and nowhere to put a name, and the review view says so rather than
+#: showing a button that does nothing.
+STORABLE = frozenset({"save slot", "section index", "rule input", "asset family"})
+
+#: ``save.Holes[11][37]`` and ``save.OptionsListAccount[369]``.
+_SLOT = re.compile(r"^save\.(\w+)((?:\[\d+\])+)$")
+_INDEX = re.compile(r"\[(\d+)\]")
+
+#: ``HolesInfo[42]``.
+_SECTION = re.compile(r"^(\w+)\[(\d+)\]$")
+
+#: ``Sailing.BoatSpeed:t``.
+_INPUT = re.compile(r"^([\w.]+):(\w+)$")
+
+
+def target_for(subject: str, key: str) -> Target:
+    """Where a decision about this row is written down.
+
+    Args:
+        subject: The row's subject, as `verdicts.Row.subject` spells it.
+        key: The row's key, in the game's own terms.
+
+    Raises:
+        NotStorable: If the subject keeps no hand file, or the key is not in the
+            shape that subject uses. Both are refusals rather than guesses: a
+            decision written to the wrong file is a name nobody can find again.
+    """
+    if subject == "save slot":
+        match = _SLOT.match(key)
+        if not match:
+            raise NotStorable(f"{key!r} is not a save slot")
+        container = match.group(1)
+        path = [int(step) for step in _INDEX.findall(match.group(2))]
+        keyed = [f'container = "{container}"']
+        keyed.append(
+            f"index = {path[0]}"
+            if len(path) == 1
+            else "path = [" + ", ".join(str(step) for step in path) + "]"
+        )
+        return Target(
+            overrides.path_of("save_indexes") / f"{container}.toml",
+            tuple(keyed),
+            "entry",
+        )
+
+    if subject == "section index":
+        match = _SECTION.match(key)
+        if not match:
+            raise NotStorable(f"{key!r} is not a section index")
+        section, index = match.group(1), int(match.group(2))
+        return Target(
+            overrides.path_of("section_indexes") / f"{section}.toml",
+            (f'section = "{section}"', f"index = {index}"),
+            "entry",
+        )
+
+    if subject == "rule input":
+        match = _INPUT.match(key)
+        if not match:
+            raise NotStorable(f"{key!r} is not a rule input")
+        return Target(
+            overrides.path_of("logic_inputs"),
+            (f'rule = "{match.group(1)}"', f'input = "{match.group(2)}"'),
+            "input",
+        )
+
+    if subject == "asset family":
+        return Target(
+            overrides.path_of("asset_families"),
+            (f'prefix = "{key}"',),
+            "family",
+            names="repo",
+        )
+
+    raise NotStorable(
+        f"{subject!r} keeps no hand-maintained file, so a name for it cannot be "
+        "written down yet. What it has is a verdict and its evidence."
+    )
+
+
+def storable(subject: str) -> bool:
+    """Whether this subject has somewhere to write a decision."""
+    return subject in STORABLE
+
+
+def _blocks(text: str, table: str) -> list[tuple[int, int]]:
+    """``(start, end)`` character offsets of every ``[[table]]`` block."""
+    opener = f"[[{table}]]"
+    found: list[tuple[int, int]] = []
+    at = text.find(opener)
+    while at != -1:
+        following = text.find(opener, at + 1)
+        found.append((at, len(text) if following == -1 else following))
+        at = following
+    return found
+
+
+def _rewrite_field(block: str, field: str, value: str) -> str:
+    """Set one field of one block, adding the line if it is not there."""
+    pattern = re.compile(rf"^{field} = .*$", re.M)
+    if pattern.search(block):
+        return pattern.sub(f"{field} = {value}", block, count=1)
+    return block.rstrip("\n") + f"\n{field} = {value}\n\n"
+
+
+def _quote(text: str) -> str:
+    """A TOML basic string, the way the rest of these files are written."""
+    escaped = text.replace("\\", "\\\\").replace('"', '\\"')
+    return f'"{escaped}"'
+
+
+def decide(
+    subject: str,
+    key: str,
+    verdict: str,
+    name: str,
+    *,
+    source: str = "",
+    evidence: str = "",
+) -> Path:
+    """Record one decision about one row.
+
+    Args:
+        subject: The row's subject.
+        key: The row's key.
+        verdict: ``confirmed`` or ``rejected``. Nothing else is a decision a
+            person makes: ``proposed`` is what a route produced and
+            ``unreachable`` is what it failed to.
+        name: The name being confirmed, or the one being turned down --
+            **a rejection keeps the name**, which is the whole reason the verdict
+            exists. Without it the next regeneration proposes the same thing
+            again and the queue never shrinks.
+        source: Which route the name came from. Never blended.
+        evidence: What that route saw. Written only when the entry is new; an
+            existing entry's evidence is somebody's own words and is left alone.
+
+    Returns:
+        The file that was written.
+
+    Raises:
+        NotStorable: If this subject keeps no file.
+        ValueError: If the verdict is not one a person can make.
+    """
+    if verdict not in (CONFIRMED, REJECTED):
+        raise ValueError(
+            f"{verdict!r} is not a decision. A person confirms or rejects; "
+            f"{'/'.join(VERDICTS)} is the whole vocabulary and the other two "
+            "are what the routes produced."
+        )
+    target = target_for(subject, key)
+    text = target.path.read_text(encoding="utf-8") if target.path.is_file() else ""
+
+    for start, end in _blocks(text, target.table):
+        block = text[start:end]
+        if all(line in block for line in target.keyed_by):
+            block = _rewrite_field(block, "verdict", _quote(verdict))
+            block = _rewrite_field(block, target.names, _quote(name))
+            target.path.write_text(text[:start] + block + text[end:], encoding="utf-8")
+            overrides.load.cache_clear()
+            return target.path
+
+    lines = [f"[[{target.table}]]", *target.keyed_by, f"{target.names} = {_quote(name)}"]
+    lines.append(f"verdict = {_quote(verdict)}")
+    if source and target.table != "family":
+        lines.append(f"source = {_quote(source)}")
+    lines.append(f"evidence = {_quote(evidence or 'reviewed in the app')}")
+    addition = "\n".join(lines) + "\n"
+    joined = text.rstrip("\n") + "\n\n" + addition if text.strip() else addition
+    target.path.parent.mkdir(parents=True, exist_ok=True)
+    target.path.write_text(joined, encoding="utf-8")
+    overrides.load.cache_clear()
+    return target.path

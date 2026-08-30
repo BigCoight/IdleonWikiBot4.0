@@ -87,6 +87,28 @@ FOLDER_OF: dict[str, str] = {
 #: whole thing put five hand-worked entries at risk once already.
 SPLIT_STEMS = frozenset({"save_indexes", "section_indexes"})
 
+#: A name that has been checked by a person and may be printed in the
+#: deciphered logic. Anything else is written down and shown in the report only.
+CONFIRMED = "confirmed"
+
+#: A name that has evidence behind it and nobody's word for it yet.
+PROPOSED = "proposed"
+
+#: A name a person looked at and turned down. It keeps the name that was
+#: rejected, which is the whole point: without it every regeneration re-proposes
+#: what was already declined and the review queue only ever grows.
+REJECTED = "rejected"
+
+#: Written where a person has established that no route reaches the thing at
+#: all. Rare by hand -- the derived table works this out every run -- and
+#: accepted here so somebody who has done the looking can say so.
+UNREACHABLE = "unreachable"
+
+#: Every verdict an entry may carry. A name is printed in the logic only when it
+#: is CONFIRMED, and offered behind `--with-proposals` only when it is PROPOSED:
+#: a rejected name reaching a page under a `?` would be the queue growing back.
+VERDICTS = (CONFIRMED, PROPOSED, REJECTED, UNREACHABLE)
+
 
 def path_of(name: str) -> Path:
     """Where the override file or directory with this stem lives.
@@ -181,10 +203,70 @@ def shared_index_names() -> frozenset[tuple[str, str]]:
     page prints and the report calls unknown is worse than either alone.
     """
     claimed: dict[tuple[str, str], int] = {}
-    for entry in load("section_indexes").get("entry", []):
-        key = (str(entry["section"]), str(entry["name"]))
+    for entry in section_index_names():
+        key = (entry.section, entry.name)
         claimed[key] = claimed.get(key, 0) + 1
     return frozenset(key for key, count in claimed.items() if count > 1)
+
+
+@dataclass(frozen=True, slots=True)
+class SectionIndex:
+    """What one entry of a ragged shipped section holds.
+
+    A section with rows of differing widths has no header, so `HolesInfo[42]`
+    is a bare number. What names it is the game reading the same entry
+    somewhere that carries a name.
+    """
+
+    section: str
+    index: int
+    name: str
+    #: `rule` -- a named rule inside a dispatching function reads it, which is
+    #: the game's own word for the slot. `function` -- only the enclosing
+    #: function does, which says which system it belongs to. `content` -- the
+    #: entry names itself, and a `note` says how.
+    evidence: str
+    #: `confirmed` by default: an entry being written down at all was a person's
+    #: act until the review view existed. A `rejected` one keeps the name that
+    #: was turned down so nothing proposes it again, and does not bind.
+    verdict: str = CONFIRMED
+    note: str = ""
+
+    @property
+    def is_confirmed(self) -> bool:
+        return self.verdict == CONFIRMED
+
+
+@lru_cache(maxsize=1)
+def section_index_names() -> tuple[SectionIndex, ...]:
+    """Every recorded ragged-section name that still binds, in file order.
+
+    A `rejected` entry is dropped here rather than filtered by every caller:
+    the annotator, the question list and the review queue all ask this one
+    question, and a name that binds in one of them and not the others is the
+    kind of disagreement nobody notices.
+
+    Raises:
+        ValueError: If an entry carries an unknown verdict.
+    """
+    found: list[SectionIndex] = []
+    for entry in load("section_indexes").get("entry", []):
+        recorded = SectionIndex(
+            section=str(entry["section"]),
+            index=int(entry["index"]),
+            name=str(entry["name"]),
+            evidence=str(entry.get("evidence", "")),
+            verdict=str(entry.get("verdict", CONFIRMED)),
+            note=str(entry.get("note", "")),
+        )
+        if recorded.verdict not in VERDICTS:
+            raise ValueError(
+                f"{recorded.section}[{recorded.index}] has verdict "
+                f"{recorded.verdict!r}, not one of {'/'.join(VERDICTS)}."
+            )
+        if recorded.is_confirmed:
+            found.append(recorded)
+    return tuple(found)
 
 
 @dataclass(frozen=True, slots=True)
@@ -208,7 +290,16 @@ class FamilyBinding:
     #: the right way in. ``2CardsA7.png`` is the card keyed ``A7``, so the card
     #: families bind with ``key = "A{index}"``. Empty means index by position.
     key: str = ""
+    #: `confirmed` by default: writing a binding down was a person's act until
+    #: the review view existed. A `rejected` one keeps the repository that was
+    #: turned down, so the next round does not offer the same binding again, and
+    #: it does not name a single picture.
+    verdict: str = CONFIRMED
     note: str = ""
+
+    @property
+    def is_confirmed(self) -> bool:
+        return self.verdict == CONFIRMED
 
 
 @lru_cache(maxsize=1)
@@ -228,16 +319,37 @@ def asset_families() -> dict[str, FamilyBinding]:
                 offset=int(entry.get("offset", 0)),
                 key=str(entry.get("key", "")),
                 evidence=str(entry["evidence"]),
+                verdict=str(entry.get("verdict", CONFIRMED)),
                 note=str(entry.get("note", "")),
             )
         except KeyError as missing:
             raise ValueError(
                 f"An asset family binding has no {missing} field: {entry}"
             ) from None
+        if binding.verdict not in VERDICTS:
+            raise ValueError(
+                f"The {binding.prefix!r} binding has verdict "
+                f"{binding.verdict!r}, not one of {'/'.join(VERDICTS)}."
+            )
         if binding.prefix in bindings:
             raise ValueError(f"Two bindings for the asset family {binding.prefix!r}.")
         bindings[binding.prefix] = binding
     return bindings
+
+
+@lru_cache(maxsize=1)
+def bound_asset_families() -> dict[str, FamilyBinding]:
+    """The bindings that actually name pictures -- the confirmed ones.
+
+    `asset_families` is every entry in the file, rejections included, because
+    the review queue needs to see what was turned down. Anything that *names*
+    a picture reads this instead.
+    """
+    return {
+        prefix: binding
+        for prefix, binding in asset_families().items()
+        if binding.is_confirmed
+    }
 
 
 @lru_cache(maxsize=1)
@@ -509,29 +621,6 @@ def save_verdicts() -> dict[str, SaveVerdict]:
             )
         verdicts[verdict.name] = verdict
     return verdicts
-
-
-#: A name that has been checked by a person and may be printed in the
-#: deciphered logic. Anything else is written down and shown in the report only.
-CONFIRMED = "confirmed"
-
-#: A name that has evidence behind it and nobody's word for it yet.
-PROPOSED = "proposed"
-
-#: A name a person looked at and turned down. It keeps the name that was
-#: rejected, which is the whole point: without it every regeneration re-proposes
-#: what was already declined and the review queue only ever grows.
-REJECTED = "rejected"
-
-#: Written where a person has established that no route reaches the thing at
-#: all. Rare by hand -- the derived table works this out every run -- and
-#: accepted here so somebody who has done the looking can say so.
-UNREACHABLE = "unreachable"
-
-#: Every verdict an entry may carry. A name is printed in the logic only when it
-#: is CONFIRMED, and offered behind `--with-proposals` only when it is PROPOSED:
-#: a rejected name reaching a page under a `?` would be the queue growing back.
-VERDICTS = (CONFIRMED, PROPOSED, REJECTED, UNREACHABLE)
 
 
 @dataclass(frozen=True, slots=True)

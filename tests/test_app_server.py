@@ -183,9 +183,10 @@ def test_a_second_run_while_one_is_in_flight_is_refused(running_server: str) -> 
     assert "update --version 1.21" in caught.value.read().decode("utf-8")
 
 
-def test_only_the_run_route_answers_a_post(running_server: str) -> None:
-    # Every other route reads. `/run` is the one place a request can change
-    # something on disk, and it should stay the only one.
+def test_only_the_two_writing_routes_answer_a_post(running_server: str) -> None:
+    # Every other route reads. `/run` starts a subprocess and `/review/decide`
+    # writes one override entry; those two are the only places a request can
+    # change something on disk, and it should stay that way.
     request = Request(
         running_server + "/commands",
         data=urlencode({"command": "game"}).encode("utf-8"),
@@ -194,3 +195,35 @@ def test_only_the_run_route_answers_a_post(running_server: str) -> None:
     with pytest.raises(HTTPError) as caught:
         urlopen(request)
     assert caught.value.code == 404
+
+
+def test_a_decision_takes_one_key_and_there_is_no_route_that_takes_a_list(
+    running_server: str,
+) -> None:
+    # The "no bulk accept" rule, as a shape of request that does not exist
+    # rather than a check somebody has to remember. A page cannot grow a button
+    # the server will not answer.
+    request = Request(
+        running_server + "/review/decide",
+        data=urlencode(
+            {"version": "1.19", "subject": "save slot", "key": "save.X[0]",
+             "verdict": "confirmed"}
+        ).encode("utf-8"),
+        headers={"Content-Type": "application/x-www-form-urlencoded"},
+    )
+    with pytest.raises(HTTPError) as caught:
+        urlopen(request)
+    # 400 rather than 404: the route is there and this capture has no bundle to
+    # judge anything from, which is a different answer from "no such route".
+    assert caught.value.code == 400
+
+    for route in ("/review/decide/all", "/review/accept", "/review"):
+        with pytest.raises(HTTPError) as refused:
+            urlopen(
+                Request(
+                    running_server + route,
+                    data=b"verdict=confirmed",
+                    headers={"Content-Type": "application/x-www-form-urlencoded"},
+                )
+            )
+        assert refused.value.code == 404, route

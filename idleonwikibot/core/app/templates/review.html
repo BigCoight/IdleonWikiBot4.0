@@ -1,0 +1,158 @@
+{% extends "base.html" %}
+{% block title %}Review {{ context.label }}{% endblock %}
+{% block content %}
+<h1>Review -- {{ context.label }}</h1>
+
+<form method="get" action="/review" class="toolbar">
+  <label class="dim">version <select name="version" style="width:auto"
+    onchange="this.form.submit()">
+    {% for v in context.versions %}<option value="{{ v.label }}" {% if v.label == context.label %}selected{% endif %}>{{ v.label }}</option>{% endfor %}
+  </select></label>
+</form>
+
+<table>
+  <tr><th>Subject</th><th>Rows</th><th>Confirmed</th><th>Proposed</th>
+      <th>Rejected</th><th>Nothing reaches</th></tr>
+  {% for t in context.tallies %}
+  <tr><td>{{ t.subject }}</td><td class="mono">{{ t.total }}</td>
+      <td class="mono">{{ t.confirmed }}</td><td class="mono">{{ t.proposed }}</td>
+      <td class="mono">{{ t.rejected }}</td><td class="mono">{{ t.unreachable }}</td></tr>
+  {% endfor %}
+</table>
+
+<p class="dim">Ordered worst first: how many things the name would name, times how
+unsure it is. <strong>Only <code>confirmed</code> binds</strong> -- a proposal is
+shown in a formula only behind <code>logic --with-proposals</code>, marked
+<code>?</code>. Confirming is one row at a time, on the evidence beside it;
+there is no way to accept a page, a band or a subject at once, and that is
+deliberate.</p>
+
+<div class="toolbar">
+  <label class="dim">subject <select id="subject" style="width:auto">
+    <option value="">all subjects</option>
+    {% for s in context.subjects %}<option value="{{ s }}">{{ s }}</option>{% endfor %}
+  </select></label>
+  <input type="search" id="q" placeholder="search row, name, evidence...">
+  <label class="dim"><input type="checkbox" id="contested" style="width:auto">
+    disagreements only</label>
+  <span id="count" class="count"></span>
+</div>
+
+<div id="notice"></div>
+<div id="results" class="empty"><p>Reading {{ context.label }}&rsquo;s proposals&hellip;</p></div>
+
+<script>
+const LABEL = {{ context.label|tojson }};
+const ALL = {{ context.rows_json|tojson }};
+const PAGE = 50;
+let shown = PAGE;
+
+function esc(s) {
+  return String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+}
+
+// One row, one decision, and the evidence above the buttons rather than behind
+// a click. The score is a summary; what a person judges on is what the routes
+// actually saw, so it is never the thing that is hidden to save space.
+function card(row) {
+  const decide = row.storable
+    ? `<button class="accept" data-key="${esc(row.key)}" data-subject="${esc(row.subject)}"
+               data-verdict="confirmed">Confirm this name</button>
+       <button data-key="${esc(row.key)}" data-subject="${esc(row.subject)}"
+               data-verdict="rejected">Reject it</button>`
+    : `<span class="dim">${row.name
+        ? "No hand-maintained file holds this subject yet, so there is nowhere to write a decision."
+        : "Evidence, and no name in it. Somewhere to start rather than something to accept."}</span>`;
+  return `
+    <section data-row="${esc(row.subject)}|${esc(row.key)}">
+      <h3><code>${esc(row.key)}</code>
+        ${row.name ? "&rarr; <strong>" + esc(row.name) + "</strong>" : "<span class='dim'>&mdash; no name</span>"}
+        ${row.contested ? '<span class="tag residue">routes disagree</span>' : ""}
+      </h3>
+      <p class="dim">${esc(row.subject)} &middot; ${row.confidence.toFixed(1)}
+         ${esc(row.band)} &middot; names ${row.impact}
+         &middot; score ${row.score}
+         ${row.source ? "&middot; from " + esc(row.source) : ""}</p>
+      <p>${esc(row.evidence) || "<span class='dim'>no evidence recorded</span>"}</p>
+      <p class="decide">${decide}</p>
+      <p class="outcome dim"></p>
+    </section>`;
+}
+
+function matching() {
+  const q = document.getElementById("q").value.trim().toLowerCase();
+  const subject = document.getElementById("subject").value;
+  const contestedOnly = document.getElementById("contested").checked;
+  return ALL.filter(r => {
+    if (subject && r.subject !== subject) return false;
+    if (contestedOnly && !r.contested) return false;
+    if (!q) return true;
+    return (r.key + " " + r.name + " " + r.evidence).toLowerCase().includes(q);
+  });
+}
+
+function render() {
+  const rows = matching();
+  const results = document.getElementById("results");
+  document.getElementById("count").textContent =
+    rows.length + " of " + ALL.length + " proposals";
+  // Two ways of being empty and two different answers: a queue with nothing in
+  // it is good news, and a search that matched none is not.
+  if (!rows.length) {
+    results.className = "empty";
+    results.innerHTML = ALL.length
+      ? `<p><strong>Nothing matches that.</strong></p>
+         <p>${ALL.length} proposals are loaded. Clear the search, or pick
+            &ldquo;all subjects&rdquo;.</p>`
+      : `<p><strong>Nothing is waiting to be judged.</strong></p>
+         <p>Every row in this capture is confirmed, rejected, or reached by no
+            route at all.</p>`;
+    return;
+  }
+  results.className = "";
+  const page = rows.slice(0, shown);
+  results.innerHTML = page.map(card).join("<hr>")
+    + (rows.length > page.length
+       ? `<p style="margin-top:1rem"><button id="more">Show ${Math.min(PAGE, rows.length - page.length)} more</button>
+          <span class="dim">${rows.length - page.length} below this</span></p>`
+       : "");
+  const more = document.getElementById("more");
+  if (more) more.addEventListener("click", () => { shown += PAGE; render(); });
+  for (const button of results.querySelectorAll("button[data-verdict]")) {
+    button.addEventListener("click", () => decide(button));
+  }
+}
+
+// One POST per decision, carrying one key. There is no endpoint that takes a
+// list, so no page can grow a button that accepts several.
+function decide(button) {
+  const section = button.closest("section");
+  const outcome = section.querySelector(".outcome");
+  for (const other of section.querySelectorAll("button")) other.disabled = true;
+  outcome.textContent = "writing...";
+  const body = new URLSearchParams({
+    version: LABEL,
+    subject: button.dataset.subject,
+    key: button.dataset.key,
+    verdict: button.dataset.verdict,
+  });
+  fetch("/review/decide", { method: "POST", body })
+    .then(r => r.text().then(text => {
+      if (!r.ok) throw new Error(text);
+      section.querySelector(".decide").remove();
+      outcome.textContent = button.dataset.verdict === "confirmed"
+        ? "Confirmed, written to " + text
+        : "Rejected, written to " + text + " -- it will not be proposed again";
+    }))
+    .catch(err => {
+      outcome.textContent = "Failed: " + err.message;
+      for (const other of section.querySelectorAll("button")) other.disabled = false;
+    });
+}
+
+for (const id of ["q", "subject", "contested"]) {
+  document.getElementById(id).addEventListener("input", () => { shown = PAGE; render(); });
+}
+render();
+</script>
+{% endblock %}

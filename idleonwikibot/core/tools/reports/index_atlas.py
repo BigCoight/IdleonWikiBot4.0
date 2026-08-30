@@ -30,7 +30,7 @@ from idleonwikibot.core.extract.locate import Definition, find_definitions, pars
 from idleonwikibot.core.extract.source import load_bundle
 from idleonwikibot.core.logic.dispatch import branches_of
 from idleonwikibot.core.save.evidence import Corpus, load_corpus
-from idleonwikibot.repos.overrides import path_of, shared_index_names
+from idleonwikibot.repos.overrides import CONFIRMED, path_of, shared_index_names
 from idleonwikibot.repos.version import Version
 
 ROOT = paths.REPO_ROOT
@@ -248,13 +248,13 @@ def write_overrides(entries: dict[tuple[str, int], Entry], directory: Path) -> i
         How many entries were written, across every file.
     """
     written = {
-        key: (str(e.name), e.confidence, "")
+        key: (str(e.name), e.confidence, "", CONFIRMED)
         for key, e in entries.items()
         if e.name
     }
     written.update(_existing(directory))
     directory.mkdir(parents=True, exist_ok=True)
-    by_section: dict[str, list[tuple[int, tuple[str, str, str]]]] = defaultdict(list)
+    by_section: dict[str, list[tuple[int, tuple[str, str, str, str]]]] = defaultdict(list)
     for (section, index), value in written.items():
         by_section[section].append((index, value))
     for path in sorted(directory.glob("*.toml")):
@@ -262,12 +262,18 @@ def write_overrides(entries: dict[tuple[str, int], Entry], directory: Path) -> i
             path.unlink()
     for section, rows in by_section.items():
         lines = _section_header(section)
-        for index, (name, evidence, note) in sorted(rows):
+        for index, (name, evidence, note, verdict) in sorted(rows):
             lines.append("[[entry]]")
             lines.append(f'section = "{section}"')
             lines.append(f"index = {index}")
             lines.append(f"name = {json.dumps(name)}")
             lines.append(f"evidence = {json.dumps(evidence)}")
+            # A verdict a person set is carried through the merge. Dropping it
+            # would resurrect a rejected name on the next run, which is exactly
+            # the failure `rejected` exists to prevent, arriving by the one
+            # route nobody would look at.
+            if verdict != CONFIRMED:
+                lines.append(f"verdict = {json.dumps(verdict)}")
             if note:
                 lines.append(f"note = {json.dumps(note)}")
             lines.append("")
@@ -304,15 +310,16 @@ def _section_header(section: str) -> list[str]:
     ]
 
 
-def _existing(directory: Path) -> dict[tuple[str, int], tuple[str, str, str]]:
+def _existing(directory: Path) -> dict[tuple[str, int], tuple[str, str, str, str]]:
     """What the override files already say, so a regeneration does not lose it.
 
     Returns:
-        ``(section, index)`` to ``(name, evidence, note)``, exactly as written.
+        ``(section, index)`` to ``(name, evidence, note, verdict)``, exactly as
+        written.
     """
     if not directory.is_dir():
         return {}
-    found: dict[tuple[str, int], tuple[str, str, str]] = {}
+    found: dict[tuple[str, int], tuple[str, str, str, str]] = {}
     for path in sorted(directory.glob("*.toml")):
         with path.open("rb") as handle:
             data = tomllib.load(handle)
@@ -321,6 +328,7 @@ def _existing(directory: Path) -> dict[tuple[str, int], tuple[str, str, str]]:
                 str(one["name"]),
                 str(one.get("evidence", "")),
                 str(one.get("note", "")),
+                str(one.get("verdict", CONFIRMED)),
             )
     return found
 

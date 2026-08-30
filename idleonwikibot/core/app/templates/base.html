@@ -549,7 +549,8 @@
   <a class="brand" href="/">IdleonWikiBot</a>
   <nav>
     {% for href, name in [("/changelog", "Changelog"), ("/rules", "Rules"),
-                          ("/data", "Data"), ("/commands", "Commands")] %}
+                          ("/data", "Data"), ("/review", "Review"),
+                          ("/commands", "Commands")] %}
     <a href="{{ href }}"
        {% if nav_section == href %}aria-current="page"{% endif %}>{{ name }}</a>
     {% endfor %}

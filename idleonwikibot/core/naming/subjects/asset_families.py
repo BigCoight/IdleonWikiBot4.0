@@ -70,12 +70,13 @@ def _section_route(family: Family) -> Route | None:
         else f"{family.members} files against {rows} rows, so the fit is a question"
     )
     sites = ", ".join(f"`{name}`" for name, _ in family.sites.most_common(2))
+    where = f" in {sites}" if sites else ""
     return Route(
         origin="filename",
         strength=Strength.STRONG if exact else Strength.WEAK,
         name=repo if exact else None,
         evidence=f"the game reads `{repo}`'s section where it builds this "
-        f"filename ({sites}); {settled}",
+        f"filename{where}; {settled}",
     )
 
 
@@ -93,13 +94,15 @@ def collect(found: dict[str, Family], already: dict[str, int]) -> list[Row]:
     for prefix, family in sorted(found.items()):
         binding = bound.get(prefix)
         if binding is not None:
+            # A rejected binding keeps the repository that was turned down, and
+            # is why the next round does not offer the same one again.
             rows.append(
                 Row(
                     subject=SUBJECT,
                     key=prefix,
                     name=binding.repo,
-                    verdict=Verdict.CONFIRMED,
-                    confidence=1.0,
+                    verdict=Verdict(binding.verdict),
+                    confidence=1.0 if binding.is_confirmed else 0.0,
                     source="hand",
                     impact=family.members,
                 )

@@ -35,7 +35,7 @@ from idleonwikibot.repos.enemy.monster_repo import MonsterRepo
 from idleonwikibot.repos.item.item_detail_repo import ItemDetailRepo
 from idleonwikibot.repos.overrides import (
     FamilyBinding,
-    asset_families,
+    bound_asset_families,
     is_placeholder,
     sprite_sheets,
 )
@@ -185,7 +185,7 @@ class AssetRepo(Repository[Asset]):
             sheets=sheets,
             sheet_frames=sheet_frames,
             scenes=self._scene_names(),
-            bindings=asset_families(),
+            bindings=bound_asset_families(),
             # Family bindings name repositories at runtime rather than through an
             # annotation, so they are fetched from the shared loader. It is the
             # same loader that built this repository, so ordering and cycle

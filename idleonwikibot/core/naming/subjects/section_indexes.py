@@ -29,7 +29,7 @@ from idleonwikibot.core.naming.verdicts import (
     judge,
 )
 from idleonwikibot.core.tools.reports.index_atlas import Entry
-from idleonwikibot.repos.overrides import load, shared_index_names
+from idleonwikibot.repos.overrides import CONFIRMED, load, shared_index_names
 
 SUBJECT = "section index"
 
@@ -52,13 +52,19 @@ def corpus_reads(formulas: Iterable[str]) -> dict[tuple[str, int], int]:
 
 
 def _recorded() -> dict[tuple[str, int], dict[str, str]]:
-    """What the hand store already says, keyed by section and index."""
+    """What the hand store already says, keyed by section and index.
+
+    Read straight off the file rather than through `section_index_names`, which
+    drops anything a person turned down. A rejected entry has to reach this
+    table as a `rejected` row: that is what stops the next round proposing the
+    same name again.
+    """
     found: dict[tuple[str, int], dict[str, str]] = {}
     for entry in load("section_indexes").get("entry", []):
         found[(str(entry["section"]), int(entry["index"]))] = {
             "name": str(entry["name"]),
             "evidence": str(entry.get("evidence", "")),
-            "verdict": str(entry.get("verdict", "confirmed")),
+            "verdict": str(entry.get("verdict", CONFIRMED)),
         }
     return found
 
@@ -121,9 +127,7 @@ def collect(entries: dict[tuple[str, int], Entry], formulas: Iterable[str]) -> l
                     evidence=f"written down by hand, evidence `{stored['evidence']}`",
                 ),
             )
-            verdict = Verdict(
-                stored["verdict"] if stored["verdict"] in list(Verdict) else "confirmed"
-            )
+            verdict = Verdict(stored["verdict"])
             if (section, stored["name"]) in shared:
                 # The name is on the row and it names five rows, so it names
                 # none of them. Not printed, and not counted as coverage.

@@ -39,7 +39,7 @@ from idleonwikibot.core.extract.source import load_bundle
 from idleonwikibot.core.logic.dispatch import branches_of
 from idleonwikibot.models.misc.asset import split_family
 from idleonwikibot.repos.base import Loader, Repository
-from idleonwikibot.repos.overrides import asset_families
+from idleonwikibot.repos.overrides import bound_asset_families
 from idleonwikibot.repos.registry import all_repositories
 from idleonwikibot.repos.version import Version
 
@@ -361,7 +361,7 @@ def main() -> None:
     # folder and every size, so counting its 258 against a document that only
     # covers 353 would report an exclusion most of which was never in scope.
     settled = {p: n for p, n in already_named(version).items() if p in found}
-    confirmed = set(asset_families())
+    confirmed = set(bound_asset_families())
     left = write_report(
         found, confirmed, paths.REPORTS_ROOT / "asset-families.md", settled
     )

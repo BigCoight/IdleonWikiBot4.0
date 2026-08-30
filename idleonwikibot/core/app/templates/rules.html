@@ -11,6 +11,7 @@
 </form>
 
 <div class="toolbar">
+  <label class="dim">function <select id="function" style="width:auto"></select></label>
   <input type="search" id="q" placeholder="search name, formula, calls, reads...">
   <label class="dim"><input type="checkbox" id="residue-only" style="width:auto">
     residue only</label>
@@ -49,7 +50,8 @@ function render(rows) {
     results.innerHTML = ALL.length
       ? `<p><strong>No rule matches that.</strong></p>
          <p>${ALL.length} rules are loaded for this build.
-            Clear the search, or untick "residue only".</p>`
+            Clear the search, pick "all functions", or untick "residue
+            only".</p>`
       : `<p><strong>This capture has no rules archived.</strong></p>
          <p>They are written by
             <code>python -m idleonwikibot logic --version ${LABEL} --markdown</code>,
@@ -69,10 +71,21 @@ function render(rows) {
   `).join("<hr>");
 }
 
+// The dropdown and the search compose rather than being two modes. The
+// dropdown answers "I know where I am going" and the search answers "I do not",
+// and searching inside `Holes`' 102 rules is the question a reader actually has
+// -- "the one in Holes about wells". `residue only` narrows either.
+//
+// The unit is the function and not the rule: 57 against 1,069, and a flat
+// dropdown of every rule would be a list nobody could use. Picking `Holes`
+// still gives a page of 102, which is exactly what picking `ItemRepo` does in
+// the data browser next door.
 function apply() {
   const q = document.getElementById("q").value.trim().toLowerCase();
   const residueOnly = document.getElementById("residue-only").checked;
+  const chosen = document.getElementById("function").value;
   const rows = ALL.filter(r => {
+    if (chosen && r.function !== chosen) return false;
     if (residueOnly && !r.residue.length) return false;
     if (!q) return true;
     return r.name.toLowerCase().includes(q)
@@ -90,11 +103,25 @@ let timer = null;
 function debounced() { clearTimeout(timer); timer = setTimeout(apply, 120); }
 document.getElementById("q").addEventListener("input", debounced);
 document.getElementById("residue-only").addEventListener("change", apply);
+document.getElementById("function").addEventListener("change", apply);
+
+// "All functions" is today's behaviour and stays reachable: searching the whole
+// corpus is how a reader finds a rule when they do not know which function
+// holds it.
+function fillFunctions() {
+  const counts = new Map();
+  for (const rule of ALL) counts.set(rule.function, (counts.get(rule.function) || 0) + 1);
+  const names = Array.from(counts.keys()).sort();
+  document.getElementById("function").innerHTML =
+    `<option value="">all functions (${ALL.length})</option>`
+    + names.map(n => `<option value="${esc(n)}">${esc(n)} (${counts.get(n)})</option>`).join("");
+}
 
 fetch(`/api/rules/${encodeURIComponent(LABEL)}`)
   .then(r => r.json())
   .then(payload => {
     ALL = payload.rules;
+    fillFunctions();
     if (!payload.detailed) {
       document.getElementById("notice").innerHTML =
         '<p class="warn">This capture predates Uses/Reads/Inputs -- re-run '

@@ -727,22 +727,22 @@ for an asset family, and branches for a dispatch function.
 | `GemP` | -- | 0.2 | 55 | sites | the bundle builds this filename in `TalentCalc`, `Labb.Dist`, reading `CalcTalentDL1` nearby |
 | `StampA` | -- | 0.2 | 46 | sites | the bundle builds this filename in `RunCodeOfType.StampNames`, `StampDetails`, reading `DummyNumbersStatManager` nearby |
 | `NPCtoken` | -- | 0.2 | 41 | sites | the bundle builds this filename in `OnPlayStart3`, reading `Cards` nearby |
-| `HoleUIbuildUpg` | HoleBuilding | 0.7 | 107 | filename | the game reads `HoleBuilding`'s section where it builds this filename (); one file for each of its rows |
+| `HoleUIbuildUpg` | HoleBuilding | 0.7 | 107 | filename | the game reads `HoleBuilding`'s section where it builds this filename; one file for each of its rows |
 | `StatueG` | -- | 0.2 | 33 | sites | the bundle builds this filename in `QuestComplete`, `initialize2`, `ArbitraryCode`, reading `StatueG`, `ItemDefinitionsGET`, `PixelHelperActor` nearby |
-| `RGres` | RoyalResource | 0.7 | 80 | filename | the game reads `RoyalResource`'s section where it builds this filename (); one file for each of its rows |
+| `RGres` | RoyalResource | 0.7 | 80 | filename | the game reads `RoyalResource`'s section where it builds this filename; one file for each of its rows |
 | `StampC` | -- | 0.2 | 29 | sites | the bundle builds this filename in `RunCodeOfType.StampNames`, `StampDetails`, reading `DummyNumbersStatManager`, `StampLevel` nearby |
 | `Ribbon` | -- | 0.2 | 28 | sites | the bundle builds this filename in `initialize3`, `ActionBlock`, `OnPlayStart4`, reading `Ribbon`, `Meals`, `UpgVault` nearby |
 | `NjTrP` | -- | 0.2 | 23 | sites | the bundle builds this filename in `Ninja.PristineBon`, `Ninja.GenerateItem`, reading `Ninja`, `DummyList2` nearby |
-| `Sushi` | Sushi | 0.7 | 63 | filename | the game reads `Sushi`'s section where it builds this filename (`initialize3`, `SushiStuff.FuelGen`); one file for each of its rows · the bundle builds this filename in `initialize3`, `SushiStuff.FuelGen`, `SushiStuff.FuelCap`, reading `Sushi`, `Research`, `DummyList2` nearby |
+| `Sushi` | Sushi | 0.7 | 63 | filename | the game reads `Sushi`'s section where it builds this filename in `initialize3`, `SushiStuff.FuelGen`; one file for each of its rows · the bundle builds this filename in `initialize3`, `SushiStuff.FuelGen`, `SushiStuff.FuelCap`, reading `Sushi`, `Research`, `DummyList2` nearby |
 | `GemQ` | -- | 0.2 | 19 | sites | the bundle builds this filename in `TalentCalc`, `Labb.Dist`, reading `CalcTalentDL1` nearby |
 | `StatusSkull` | -- | 0.2 | 17 | sites | the bundle builds this filename in `MonsterKill`, `dungeonKill`, reading `PixelHelperActor`, `Holes`, `dummyActor` nearby |
-| `SushiUpg` | SushiStationUpgrade | 0.7 | 45 | filename | the game reads `SushiStationUpgrade`'s section where it builds this filename (); one file for each of its rows |
+| `SushiUpg` | SushiStationUpgrade | 0.7 | 45 | filename | the game reads `SushiStationUpgrade`'s section where it builds this filename; one file for each of its rows |
 | `Line` | -- | 0.2 | 15 | sites | the bundle builds this filename in `CreateDmgPixel`, reading `DummyListDMGpixel`, `FamilyValuesMap`, `FishingToolkitOwned` nearby |
 | `NjItem` | -- | 0.2 | 15 | sites | the bundle builds this filename in `performETCaction`, `Ninja.GenerateItem`, reading `Ninja` nearby |
 | `MaxCapBagF` | -- | 0.2 | 13 | sites | the bundle builds this filename in `DamageDealed`, `RunCodeOfTypeXforThingY.OverkillStuffs`, `DamageDealed.RNG`, reading `AFKtarget`, `MonsterDefinitionsGET`, `CurrentMap` nearby |
 | `MaxCapBagT` | -- | 0.2 | 13 | sites | the bundle builds this filename in `DamageDealed`, `RunCodeOfTypeXforThingY.OverkillStuffs`, `DamageDealed.RNG`, reading `AFKtarget`, `MonsterDefinitionsGET`, `CurrentMap` nearby |
 | `PetEgg` | -- | 0.2 | 11 | sites | the bundle builds this filename in `SkullShopDesc`, `MonsterDrops`, reading `Breeding`, `ItemQuantity`, `NodeX` nearby |
-| `ChestB` | -- | 0.2 | 10 | filename | the game reads `Colosseum`'s section where it builds this filename (); 10 files against 6 rows, so the fit is a question |
+| `ChestB` | -- | 0.2 | 10 | filename | the game reads `Colosseum`'s section where it builds this filename; 10 files against 6 rows, so the fit is a question |
 | `CogSma` | -- | 0.2 | 10 | sites | the bundle builds this filename in `ResearchStuff.SmallCogBonusTOTAL`, reading `CogOrder`, `Number2Letter`, `OptionsListAccount` nearby |
 | `CogSmb` | -- | 0.2 | 10 | sites | the bundle builds this filename in `ResearchStuff.SmallCogBonusTOTAL`, reading `CogOrder`, `Number2Letter`, `OptionsListAccount` nearby |
 | `ChatPopup` | -- | 0.2 | 9 | sites | the bundle builds this filename in `initialize1`, `FriendsListREALz`, reading `Chat`, `DummyList2`, `Server` nearby |

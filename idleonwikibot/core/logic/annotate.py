@@ -18,6 +18,7 @@ from idleonwikibot.repos.overrides import (
     SaveIndex,
     load,
     save_indexes,
+    section_index_names,
     shared_index_names,
 )
 from idleonwikibot.repos.version import Version
@@ -194,12 +195,13 @@ class Annotator:
         """
         if self._indexes is None:
             try:
-                entries = load("section_indexes").get("entry", [])
+                entries = section_index_names()
             except FileNotFoundError:
-                entries = []
-            self._indexes = {
-                (str(e["section"]), int(e["index"])): str(e["name"]) for e in entries
-            }
+                entries = ()
+            # `section_index_names` has already dropped anything a person turned
+            # down. A rejected name printed with `=` would bind a name somebody
+            # said no to, which is the queue growing back inside a formula.
+            self._indexes = {(e.section, e.index): e.name for e in entries}
         return self._indexes
 
     def annotate_indexes(self, text: str) -> str:

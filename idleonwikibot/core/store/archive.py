@@ -185,7 +185,7 @@ class ArchivedVersion:
             for, which is 73% of them: the game ships far more pictures than it
             ships data about, and a category invented for those would be a guess.
         """
-        from idleonwikibot.repos.overrides import asset_families
+        from idleonwikibot.repos.overrides import bound_asset_families
         from idleonwikibot.repos.registry import by_name
 
         if not self.holds(Artefact.DATA):
@@ -199,7 +199,7 @@ class ArchivedVersion:
         worlds = _worlds(data)
         keys = _monster_keys(data)
         companions = set(data.get("Misc/CompanionRepo", {}))
-        bindings = asset_families()
+        bindings = bound_asset_families()
         bound = {
             prefix: _category_of(binding.repo, by_name)
             for prefix, binding in bindings.items()
