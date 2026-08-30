@@ -261,6 +261,67 @@ target excluded.
 The worst two lines were **22 terms and 953 characters** — whole `return`
 statements. Neither survives.
 
+### After Task 45, on 1.20b -> 1.20c re-derived
+
+The bar is unchanged; what changed is that the rule now prints under the bullets,
+so a count is checkable rather than asserted.
+
+| | |
+| --- | ---: |
+| logic changelog pages | 8 |
+| edit bullets across them | **23** (11 read as prose, 12 kept raw) |
+| **bullets carrying an address -- a marked rule underneath** | **23 of 23** |
+| bullets saying "in N places", N > 1 | 3 |
+| bullets whose one marked place needs no count | 17 |
+| bullets with no count, because none is checkable | 3 |
+| marked runs across the patch | 22 added, 12 changed, 0 removed |
+| rules shown whole in a ```diff fence | 0, and the path is gone |
+
+**The brief's "12 edit bullets" was the raw half.** 11 read + 12 raw = 23, which
+`changelog.md`'s own index line already printed as *"11 of 23 changes read as
+prose"*. Two bullets carried a repeat count before this task and both counted
+occurrences: `BoatUpgCostQty` 9 and `Summoning.WinBonus` 3.
+
+**Three bullets have no count and none of them shows a gap**, because each has
+exactly one marked run and a count of one is not printed either way. They are
+`Summoning.RooCost` and `Summoning2.PtsLeftCook_P`/`_Y`, where the marking and
+the term matcher bracket the same change differently.
+
+### Counting places off the marking rather than off the term matcher
+
+Two mechanisms, measured against each other over four adjacent pairs, 267 rules:
+
+| | rules where the two counts agree |
+| --- | ---: |
+| every marked run counted | 239 of 267 |
+| runs separated only by whitespace merged | 239 of 267 |
+| **and runs made only of brackets dropped** | **255 of 267** |
+
+The bracket rule is parity with what the term matcher has always done, and
+`tokens.PUNCTUATION` was written for exactly it. On the two corpora that are
+actually written: **at-the-time 125 of 143 bullets** match a marked run exactly
+(18 do not, and **1** of those printed a count before); **re-derived 20 of 23**
+(3 do not, and **none** printed a count).
+
+### What the whole patch costs as marked blocks (Part C, measured only)
+
+| | |
+| --- | ---: |
+| rules printed whole and marked | 20 |
+| lines of rule added across the 8 pages | 461 |
+| characters | 17,539 |
+| median rule | 17 lines |
+| longest -- `Summoning.WinBonus` | 78 lines |
+| shortest -- the seven `RunCodeOfType` string retunes | 1 line each |
+
+For scale, decisions 163 and 164 chose the term path against **3,580 characters
+to find 80** on one rule. Seven of the twenty rules here are a single line,
+because a string retune's whole rule *is* the change; thirteen would lose the
+sentence saying what the change does if the bullet went. **The threshold was not
+touched.**
+
+---
+
 **The four that remain are named rather than hidden**, and one of them is
 genuinely one percentage reduction over two reads that already reads as a single
 sentence.
