@@ -861,3 +861,26 @@ says *this command destroys something*, not *this is a string*.
 - **It survives stripping now, and did not before.** With `style` gone the
   confirmed and proposed names had been identical; the confirmed/proposed
   distinction is now carried twice, by the `=`/`?` marker and by weight.
+
+**213. Colour on the written rule pages is opt-in, and the source is why.**
+*(Revises 202, which took the fence off every surface.)* The maintainer, after
+reading the regenerated export: *"the source markdown is essentially
+unreadable"*.
+- **These pages are read as text as well as rendered** -- grepped, opened in an
+  editor, read in a diff -- and a `<span style>` per token takes the 57 of them
+  from **644,135 characters to 4,037,577**, longest line **984 to 6,921**.
+  Measured both ways on 1.20c.
+- So `logic --markdown` writes a fence, and `--colour` asks for the `<pre>`.
+  Opt-in matches `--with-proposals`: default output is unchanged, and the flag
+  says what it costs.
+- **202's reasoning was right about the changelog and wrong to generalise.** A
+  fence renders no emphasis, and the changelog's marking *is* its content -- so
+  it keeps `<pre>` unconditionally. A rule page has no marking to protect, so
+  the trade there is colour against a readable source, and that is a different
+  trade.
+- **Nothing else moves.** The app draws these rules in their kinds whatever the
+  flag says: it has a stylesheet, so it pays none of this cost. `_rules.json` is
+  byte-identical between the two modes -- checked, not assumed -- so the flag
+  cannot reach the archive or the diff.
+- Every pipeline caller (`store/update.py`, `store/rederive.py`, `cli/sweep.py`)
+  takes the default, so a capture is never affected by it.

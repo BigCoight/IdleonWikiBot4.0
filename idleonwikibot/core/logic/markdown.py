@@ -27,20 +27,29 @@ def anchor(text: str) -> str:
     return re.sub(r"-+", "-", slug)
 
 
-def painted(formula: str) -> list[str]:
-    """A laid-out formula as a coloured `<pre>` block.
+def painted(formula: str, colour: bool = False) -> list[str]:
+    """A laid-out formula as a code block, coloured or plain.
 
-    **A `<pre>` and not a fence.** A fence renders nothing inside it, so a
-    fenced rule can be code or it can be coloured and it cannot be both -- and
-    the same choice on the changelog would cost the marking, which is the
-    content there. Using the one container on both surfaces is also what keeps
-    them agreeing about what a token is.
+    **Colour costs the source, and the source is read too.** A `<pre>` of
+    spans is the only way to have colour and marking in one block, and it is
+    what the changelog needs -- but on a rule page there is no marking to
+    protect, and every token becomes forty characters of `<span style>`. The
+    57 logic pages go from **645,117 characters to 4,030,882**, and the longest
+    line from 984 to 6,921, which is a file nobody can read raw or grep.
+
+    So the rule pages take a fence unless colour is asked for. The fence
+    renders nothing inside it -- that is the whole trade -- but a fenced page
+    is small, greppable, and highlighted by GitHub's own lexer, which strips
+    the `style` a `<pre>` would carry anyway.
 
     `<pre>` escapes `<`, `>` and `&` and leaves the rest of the build's own
-    text alone, so nothing here reopens the escaping the fence was avoiding:
-    outside a `<pre>`, `Have_ban_i` and `save.OptionsListAccount[484]` are both
-    markdown syntax. Inside one they are what the build wrote.
+    text alone, so the coloured form does not reopen the escaping the fence
+    was avoiding: outside a `<pre>`, `Have_ban_i` and
+    `save.OptionsListAccount[484]` are both markdown syntax. Inside one they
+    are what the build wrote.
     """
+    if not colour:
+        return ["```", *formula.splitlines(), "```"]
     return [
         "<pre>",
         *(to_document(classify(line)) for line in formula.splitlines()),
@@ -49,7 +58,10 @@ def painted(formula: str) -> list[str]:
 
 
 def rule_section(
-    item: Deciphered, known: dict[str, set[str]], wrap: int = WRAP
+    item: Deciphered,
+    known: dict[str, set[str]],
+    wrap: int = WRAP,
+    colour: bool = False,
 ) -> str:
     """One rule, as a markdown section."""
     lines = [f"### {item.key}", ""]
@@ -73,7 +85,7 @@ def rule_section(
     # A width-only folder here instead would put one rule on a single line of
     # 3,552 characters, and would disagree with the changelog about the rest.
     formula = item.formula.removeprefix("return ").strip()
-    lines += [*painted(lay_out(formula, deep=True, width=wrap)), ""]
+    lines += [*painted(lay_out(formula, deep=True, width=wrap), colour), ""]
 
     if item.calls or item.state:
         if item.calls:
@@ -107,7 +119,10 @@ def _cross_links(formula: str, known: dict[str, set[str]], current: str) -> list
 
 
 def function_page(
-    function: str, rules: list[Deciphered], known: dict[str, set[str]]
+    function: str,
+    rules: list[Deciphered],
+    known: dict[str, set[str]],
+    colour: bool = False,
 ) -> str:
     """A page documenting one logic function."""
     lines = [
@@ -123,7 +138,7 @@ def function_page(
     lines += [f"- [{r.key}](#{anchor(r.key)})" for r in rules]
     lines += ["", "---", ""]
     for rule in rules:
-        lines.append(rule_section(rule, known))
+        lines.append(rule_section(rule, known, colour=colour))
     return "\n".join(lines)
 
 
@@ -167,8 +182,18 @@ def index_page(
     return "\n".join(lines)
 
 
-def write_all(version: str, destination: Path, decipherer: Decipherer) -> list[Path]:
+def write_all(
+    version: str,
+    destination: Path,
+    decipherer: Decipherer,
+    colour: bool = False,
+) -> list[Path]:
     """Write the index and one page per logic function.
+
+    ``colour`` draws every rule in its kinds, at the cost of a source file six
+    times the size whose longest line runs to 6,900 characters. Off by
+    default, so what lands in the export stays readable as text; see
+    :func:`painted`.
 
     The decipherer is required rather than defaulted. It used to fall back to
     ``Decipherer(version)``, which reads whatever Steam has installed -- so a
@@ -193,7 +218,7 @@ def write_all(version: str, destination: Path, decipherer: Decipherer) -> list[P
     for name, _ in decipherer.names():
         rules = sorted(decipherer.decipher_all(name), key=lambda r: r.key.lower())
         page = destination / f"{name}.md"
-        page.write_text(function_page(name, rules, known), encoding="utf-8")
+        page.write_text(function_page(name, rules, known, colour), encoding="utf-8")
         written.append(page)
         counts.append((name, len(rules)))
         records.update(records_from(name, rules))

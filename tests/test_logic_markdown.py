@@ -100,19 +100,32 @@ class TestRuleSection:
         out = rule_section(rule("X", 'return StampBonus("NotARule")'), KNOWN)
         assert "**Follows on to:**" not in out
 
-    def test_the_formula_is_a_pre_block_and_never_a_fence(self) -> None:
-        # A fence renders no emphasis and no colour, so a fenced rule can be
-        # code or it can be highlighted and not both. Putting the fence back
-        # would silently drop every span this page writes, and the changelog
-        # would then draw the same rule a different way.
+    def test_the_formula_is_fenced_unless_colour_is_asked_for(self) -> None:
+        # The source is read as text as well as rendered, and a span per token
+        # makes the 57 pages six times the size with lines of 6,900 characters.
         out = rule_section(rule("X", "return 1"), KNOWN)
+        assert out.count("```") == 2
+        assert "<span" not in out
+
+    def test_colour_swaps_the_fence_for_a_pre_block(self) -> None:
+        # A fence renders nothing inside it, so colour and a fence cannot both
+        # be had. `<pre>` is the container that can carry spans.
+        out = rule_section(rule("X", "return 1"), KNOWN, colour=True)
         assert "```" not in out
         assert out.count("<pre>") == 1 and out.count("</pre>") == 1
+        assert "<span" in out
 
-    def test_a_rules_own_text_is_escaped_but_not_otherwise_touched(self) -> None:
-        out = rule_section(rule("X", "return a < b and c > d"), KNOWN)
+    def test_a_coloured_rules_own_text_is_escaped_but_not_otherwise_touched(self) -> None:
+        out = rule_section(rule("X", "return a < b and c > d"), KNOWN, colour=True)
         assert "&lt;" in out and "&gt;" in out
         assert "a < b and c > d" in bare(out)
+
+    def test_a_fenced_rule_is_the_build_own_text_with_nothing_escaped(self) -> None:
+        # Inside a fence the rule's own characters mean nothing to a markdown
+        # parser, which is the whole reason a fence needs no escaping.
+        out = rule_section(rule("X", "return a < b and c > d"), KNOWN)
+        assert "a < b and c > d" in out
+        assert "&lt;" not in out
 
     def test_inputs_are_listed_when_the_rule_has_them(self) -> None:
         out = rule_section(rule("X", "return t + i", params=["t", "i"]), KNOWN)
