@@ -100,8 +100,12 @@ class TestWhatIsLeftAsItWas:
         # The span it looks like it walks is not the span it walks.
         # The reassignment sits after the read so the adjacent collapse, which
         # runs first, does not fold the seven in and answer a different question.
+        #
+        # The counter keeps its letter here for the same reason it gets no
+        # span: the body writes it, so `index` would be a promise about what
+        # the name holds that the next line breaks.
         text = "for s in range(4):\n    save.X[s] = 1\n    s = save.Y[0] + 1"
-        assert "save.X[index]" in spanned(text)
+        assert "save.X[s]" in spanned(text)
         assert simplify_counted(text)[1].reassigned == 1
 
     def test_a_multiplied_index_is_not_a_span(self) -> None:

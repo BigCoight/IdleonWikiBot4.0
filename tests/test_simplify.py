@@ -114,9 +114,11 @@ class TestACounterIsNamed:
     Everywhere else, inventing a name would be claiming to know what a value
     means. Here the meaning is exhaustive and comes from the `for` itself: a
     counter over `range(N)` is an index into whatever the body subscripts, and
-    `index` says so. 129 rules read better for it; the letters `s`, `r`, `i`
-    and `t` carried no information at all. The other 34 keep their letter,
-    because something after the loop still reads it.
+    `index` says so. 182 of the corpus's 227 range loops read better for it;
+    the letters `s`, `r`, `i` and `t` carried no information at all. The other
+    45 keep their letter, because something after the loop still reads it or
+    the body writes it -- and where the body writes it, `index` would be a
+    promise about what the name holds that the rule itself breaks.
     """
 
     def test_a_counter_reads_as_an_index(self) -> None:
@@ -846,3 +848,34 @@ class TestTheScratchRegisterIsNamed:
         ) == _lines(
             "temp = str(save.X[1])", "return save.A[temp] + save.B[temp]"
         )
+
+
+class TestAnAliasThatIsAlsoACounter:
+    def test_a_chained_initialiser_stops_a_name_being_an_alias(self) -> None:
+        # `Labb.Dist`. `s = cache.DNSM.D = 0` is the counter's initialiser and a
+        # cache write in one line, and a walk that reads only simple assignments
+        # never sees the `0` -- so `s` looked settled to the one container path
+        # it is also given, and the alias went into the counter. The page said
+        # `while save.PlayerDATABASE < 7` and `e = save.PlayerDATABASE++`.
+        text = (
+            "s = save.PlayerDATABASE\n"
+            "save.Q = s[t].Lv0[0]\n"
+            "s = cache.DNSM.D = 0\n"
+            "for (s < 7):\n"
+            "    e = s++"
+        )
+        assert "save.PlayerDATABASE++" not in simplify(text)
+        assert "while save.PlayerDATABASE" not in simplify(text)
+
+    def test_a_counter_the_body_writes_keeps_its_letter(self) -> None:
+        # `index` is a promise about what the name holds. The compiler reuses a
+        # letter inside one loop -- the counter, then the cache four lines on --
+        # and renaming there produces `index = cache.DNSM`, which reads as a
+        # defect because it says one name means two things under a name that
+        # says it means one.
+        text = "for s in range(4):\n    save.X[s] = 1\n    s = cache.DNSM\n    s.Y = 1"
+        assert "index" not in simplify(text)
+
+    def test_a_counter_the_body_leaves_alone_is_still_named(self) -> None:
+        text = "for s in range(4):\n    save.X[s] = 1"
+        assert "for index in range(4):" in simplify(text)

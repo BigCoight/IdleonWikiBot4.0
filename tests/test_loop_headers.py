@@ -100,7 +100,11 @@ class TestTheSpecimen:
         # is 77 rules that still show a one-letter alias, and recovering those
         # wants a scope *and order* analysis rather than this one.
         assert "ShinyBonusS = new StringMap()" in body
-        assert "for index2 in range(len(CustomLists.PetStats[" in body
+        # The inner loop keeps the compiler's letter. Its body writes the
+        # counter four lines in -- the game reuses `o` to hold a bonus it is
+        # about to store -- and `index2` there would be a promise about what
+        # the name holds that the rule itself breaks.
+        assert "for o in range(len(CustomLists.PetStats[" in body
         # And nothing left spelling a loop the old way.
         assert "for (" not in body
         assert "++" not in body

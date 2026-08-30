@@ -143,14 +143,41 @@ def _settled(statements: list[Statement]) -> dict[str, str]:
 
 
 def _assignments(statements: list[Statement]) -> Iterator[tuple[str, str]]:
-    """Every assignment in a rule, blocks included, as target and value."""
+    """Every assignment in a rule, blocks, headers and chains included.
+
+    **A chain writes every name in it, and a header assigns.**
+    `s = cache.DNSM.LabzzDist2 = 0` is the counter's initialiser and a cache
+    write in one line, and `for (s = 0; 7 > s;)` puts the same thing in a place
+    a walk over statement bodies never reaches. Either way a name whose only
+    *seen* assignment is a container path looks settled when it is really the
+    loop's counter, and the alias goes into the counter: `Labb.Dist` read
+    `while save.PlayerDATABASE < 7` and `e = save.PlayerDATABASE++`.
+    """
     for statement in statements:
         if isinstance(statement, Block):
+            yield from _clause_assignments(statement.header.rstrip(":"))
             yield from _assignments(statement.body)
             continue
-        found = _assignment(statement.text)
-        if found is not None:
-            yield found
+        yield from _chained(statement.text)
+
+
+def _clause_assignments(header: str) -> Iterator[tuple[str, str]]:
+    """Every assignment carried in a block header, one comma clause at a time."""
+    text = header.strip()
+    for keyword in ("for (", "while ", "elif ", "if ", "for "):
+        text = text.removeprefix(keyword)
+    for clause in _split_top(text, ", "):
+        yield from _chained(clause.strip())
+
+
+def _chained(text: str) -> Iterator[tuple[str, str]]:
+    """``a = b = c`` as a write to ``a`` and a write to ``b``, both of ``c``."""
+    parts = [one.strip() for one in _split_top(text, " = ")]
+    if len(parts) < 2:
+        return
+    value = parts[-1]
+    for target in parts[:-1]:
+        yield target, value
 
 
 def _drop_dead_stores(statements: list[Statement]) -> list[Statement]:
@@ -240,12 +267,18 @@ def _named_counters(statements: list[Statement], taken: set[str] | None = None) 
 
     `for _ in range(5)` then reads `_` inside the body, and `_` means "I am not
     used" to everyone who has ever written Python -- while `for s` and `for r`
-    say nothing at all. **129 rules on 1.20b** are renamed.
+    say nothing at all. **182 of the corpus's 227 range loops** are renamed.
 
     Renamed only where the name is not used outside the loop, because that is
     the extent of what this can rewrite: the body is the block, and a counter
     read after the loop would be left pointing at a name that no longer exists.
     34 rules keep a letter for that reason.
+
+    **And only where the body does not write it.** The compiler reuses a letter
+    within one loop -- `Labb.Dist` takes the counter into `e` and then puts the
+    cache in `e` four lines later -- and `index` is a promise about what the
+    name holds that the second line breaks. The letter stays there, which says
+    the true thing: one name, two uses, exactly as the game wrote it.
     """
     taken = set() if taken is None else taken
     out: list[Statement] = []
@@ -255,7 +288,11 @@ def _named_counters(statements: list[Statement], taken: set[str] | None = None) 
             continue
         counter = _range_counter(statement.header)
         rest = statements[:position] + statements[position + 1 :]
-        if counter is None or _mentions(rest, counter):
+        if (
+            counter is None
+            or _mentions(rest, counter)
+            or _written_in(statement.body, counter)
+        ):
             out.append(Block(statement.header, _named_counters(statement.body, taken)))
             continue
         fresh = _fresh_counter(taken)
@@ -272,6 +309,13 @@ def _named_counters(statements: list[Statement], taken: set[str] | None = None) 
         )
         out.append(renamed)
     return out
+
+
+def _written_in(statements: list[Statement], name: str) -> bool:
+    """Whether these statements assign to this bare name."""
+    return any(
+        target == name for target, _value in _assignments(statements)
+    )
 
 
 def _fresh_counter(taken: set[str]) -> str:
