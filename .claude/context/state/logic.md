@@ -509,3 +509,92 @@ the 1.20a rebuild. **No capture's manifest says `1.20b` at all.** Either the
 table's label is wrong or the manifest's is, and nothing here says which; a
 changelog headed `1.20b -> 1.20c` is comparing against a capture that calls
 itself something else.
+
+---
+
+## How many rules are checked by nothing (Task 51, 2026-08-31, on 1.20c)
+
+**98 of 1,069.** Every figure below is 1.20c, read off the installed bundle;
+the 1.20b numbers above it are the ones this file already carried.
+
+| | rules |
+| --- | ---: |
+| corpus | 1,069 |
+| `against_bare_values` runs | 967 |
+| `against_bare_values` **cannot** run | **102** |
+| `rules_against_the_game` compared | 334 |
+| of those, the value check already runs | 330 |
+| of those, it cannot | 4 |
+| **in neither -- no check of any kind** | **98** |
+| the same, counting a recorded oracle answer as a check | 83 |
+
+`against_bare` reaches all 1,069 and is a **drop** check: it cannot see a
+rendering that keeps every token. The absurdity sweep judges values these rules
+do not produce. **"0 missing of each kind across all 1,070 rules" is silent
+about these by construction.**
+
+**After the task: 103.** The named-value pass costs four rules of coverage --
+measured with it off (99) and on (103) -- because naming a value changes which
+reads each side draws. Five rules that nothing checked are now checked
+(`Labb.Dist`, `Ninja.door`, `PostOfficeINFO.SpecificBonus`,
+`Sailing.ArtifactChance`, `SushiStuff.CanWeBuyUpg`).
+
+**The statement half wobbles by four rules on its seed alone**, so every figure
+from it is plus or minus four. Changing only the seed moved 967 to 963, and two
+rules changed status in a run where their text did not change at all.
+
+**The checks read the installed bundle while defaulting to `--version 1.20b`.**
+The installed build is 1.20c (`9772dd7f002f`), so `--version` selects the
+section names and the bundle comes from Steam regardless. Anything comparing a
+figure here with an older one has to check which bundle produced it.
+
+## What checks the corpus, re-measured on 1.20c
+
+| Check | Result |
+| --- | --- |
+| page against bundle (`against_bare_values`) | **963 of 1,069 run, 1 disagreement** |
+| our rules against the game's own functions (`rules_against_the_game`) | **1,519 agree, 14 differ**, 334 rules compared |
+| nothing dropped (`against_bare`) | **0 missing** of each kind, all 1,069 rules |
+| a rendering that keeps every token and moves (`distortion`) | **0** of each kind, all 1,069 rules |
+
+**The one disagreement is `Refinery.FuelCalc`, and it is new only in the sense
+that the rule can now be run at all** -- it was among the 98. Its formula divides
+by `max(0, ...)`, so on most draws both sides raise and the run is abandoned;
+where the draws dodge the zero the two answers differ (-10.17 against 0.0).
+Unresolved, and worth a rule of its own to read.
+
+## What this task changed in the corpus
+
+**63 of 1,069 rules** render differently: **57 shorter or level, 6 longer**, and
+**9,063 characters removed** overall.
+
+`generated/exported/latest/logic/_rules.json` was **already 46 rules stale**
+before this task -- it is written on patch day and the naming pass has moved
+since -- and is **98 rules** behind now. It is not regenerated here; the next
+capture writes it.
+
+| What the corpus carried | Rules |
+| --- | ---: |
+| a loop whose bound the body moves | 6 |
+| a whole container compared to a number | 6 |
+| a name assigned to itself | 1 |
+| a claim that the game writes where it does not | 2 |
+| a value carried backwards in time | 3 |
+| a value substituted without its brackets | 4 |
+| a counter renamed to `index` and then reassigned | 12 |
+| two nested loops under one counter name | 1 |
+| a named read whose subscript the rule rewrites | 3 |
+| a name refused by a text-prefix collision | 12 |
+| a dropped map key called `h` | 1 |
+| the cache spelled two ways | 7 |
+| a span note wrapped onto a line of code | 5 |
+
+## Named values, and the loops that keep their letter
+
+**21 rules gain a named value**, clearing **5,061 characters** of repetition,
+and no rule gets longer. `Sailing.BoatUpgCostQty` spelled one 155-character
+product three times in each of three branches.
+
+**182 of the corpus's 227 range loops are renamed to `index`; 45 keep the
+compiler's letter**, up from 34 -- a counter the body writes keeps its letter,
+because `index` is a promise the next line breaks.

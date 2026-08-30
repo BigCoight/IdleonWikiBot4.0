@@ -573,3 +573,174 @@ missing** of each of its three kinds across all 1,069 rules.
 **Five hoists the old pass made are now refused**, each clearing less than its own
 name is long: `Holes2.Cost_FountainUPG` (two), `Holes2.Fountain_UpgUnlocked`,
 `Ninja.ItemStat` and `RunCodeOfTypeXforThingY.OverkillStuffs`.
+
+---
+
+## A rendering that keeps every token and means something else (Task 51, 2026-08-31)
+
+*(Unnumbered: another worker was live in the tree. The architect assigns the
+numbers.)*
+
+**How many rules are checked by nothing: 98 of 1,069.** Crossing the rules
+`against_bare_values` cannot run against the rules `rules_against_the_game`
+compared -- 102 and 334 on 1.20c, overlapping in four. **83** if a recorded
+oracle answer counts as a check; 93 rules have one and 15 of those are in the 98.
+`against_bare` reaches all 1,069 and is a *drop* check: it cannot see a rendering
+that loses nothing. **"0 missing of each kind" is silent about these by
+construction**, which is why the corpus carried a dozen distortions no check
+could have found.
+
+**The measured numbers are 1.20c's.** The recorded 1,070 / 973 / 337 are 1.20b's,
+and the checks default to `--version 1.20b` while reading the *installed* bundle,
+which is 1.20c. Read the label off `load_bundle()` before comparing with an older
+figure.
+
+**The value check's statement half wobbles by four rules on its seed.** Its
+"a read is spelled differently on each side" verdict depends on how far a loop
+got, so the draws decide it; changing the seed alone moves 967 to 963. Any
+coverage figure from it is plus or minus four, and two rules changed status in a
+run where their text did not change at all.
+
+### The inliner refuses; it does not rewrite
+
+**A value is not substituted where the substitution would stop being true.**
+Three conditions, all decidable on the tree, each measured before it was taken:
+
+- **the substitution crosses a write to a name the value reads.**
+  `t = __cast(s.h[_], Array)` bound in a loop's initialiser, read in the loop's
+  condition, with the body's first act `s = t[e]`: from the second iteration the
+  page indexed an item where the game indexed the map. Six rules, five of them
+  the `while r < len(o = keys(i))` shape nobody had noticed.
+  **The wider rule -- refuse whenever the loop writes a base -- was measured and
+  refused**: it costs four rules a temporary that buys nothing, because the
+  definition and the use are one after the other with nothing between them
+  touching the base. `o = o[str(...)] + 1` followed by `s[r] = o` is what that
+  reads like.
+- **the use runs before the assignment.** `createPolygon.MbsWireframe` walks `t`
+  in one loop and sets `t = getWidth(s)` in the initialiser of the next;
+  `Ninja.door` tests its own input `i` against -1 and is reassigned four clauses
+  on. Allowed where a loop encloses both, since every pass but the first reads
+  what the pass before wrote.
+- **the value could rebind at the use.** `o = 1 + Ninja(...) / 100` dropped into
+  `i * o * (...)` read `i * 1 + Ninja(...) / 100 * (...)`. Bracketed, and
+  `shorten` takes back what proves unnecessary.
+
+**A left-behind temporary is not a defect; a wrong loop is.** Where the inliner
+refuses, the rule reads `t = ...` above the loop, which is what the game wrote.
+
+### An alias is a place in time
+
+**A value goes where a value is wanted, never into an assignment's target.**
+Task 29 established that in statement position; in *expression* position the
+de-aliaser rewrites a whole block header, and a comma sequence there carries an
+assignment along with the reads. That produced `save.AFKtarget = save.AFKtarget`,
+and also `save.PlayerDATABASE = 0` in `Labb.Dist` and
+`CustomLists.GodsInfo = ...` in `Divinity.Bonus_Minor` -- two claims that the
+game writes where it does not. Only a **bare** name being written is protected;
+`e.Field = x` still becomes `save.DNSM.Field = x`, which is the pass's purpose.
+
+**An alias reaches only what comes after it.** The map was seeded with every name
+the rule ever aliases, so the path went in above the assignment as well as below.
+Six rules compared a whole container to a number -- `if cache.DNSM == -1`,
+`"QTYowned" == CustomLists.ChipDesc[floor(i)]` -- where the game tests its own
+input and the compiler reuses that letter as scratch further down.
+
+**It is threaded through a block, not copied into one**, because `var` is
+function-scoped: `e = save.DNSM` set inside an `if` is still the cache after it,
+and copying per block costs four rules a bare letter. **Except where the block
+leaves the rule**: a branch ending in `return` runs only when the lines below it
+do not.
+
+**A chain writes every name in it, and a header assigns.**
+`s = cache.DNSM.LabzzDist2 = 0` is the counter's initialiser and a cache write in
+one line; a walk over simple statement assignments saw neither, so `s` looked
+settled to the one container path it is *also* given and the alias went into the
+counter. `Labb.Dist` read `while save.PlayerDATABASE < 7` and
+`e = save.PlayerDATABASE++`.
+
+### A name is a promise
+
+**A counter the body writes keeps the compiler's letter.** `index` says the name
+holds the loop's index, and the compiler reuses one letter inside a loop -- the
+counter, then the cache four lines on -- so the rename produced
+`index = cache.DNSM` in twelve rules. **182 of the corpus's 227 range loops are
+renamed; 45 keep their letter**, up from 34.
+
+**A nested loop over the same letter is a different variable.** Renaming straight
+through gave `PostOfficeINFO.SpecificBonus` an inner `for index in range(3)`
+inside a loop already called `index`, and the inner then looked as though it had
+been named, so nothing renamed it and the collision stood.
+`Holes.CosmoPtsLeft` still nests two loops over `s`, and that one is the game's:
+`s` is read before the loops, so neither may be renamed at all.
+
+**The cache has one name.** The game reads its scratch under `DNSM` and under
+`DummyNumbersStatManager`; the page repeated whichever the rule reached for, 126
+sites across seven rules, and four spelled it both ways within themselves.
+`DungeonStat.HP` set `cache.DummyNumbersStatManager.PlayerHPmaxDN` and added
+`cache.DNSM.DungeonStats.maxHp` two lines later.
+
+### A read is not only its head
+
+**A read's subscripts are containers too.**
+`save.DungUpg[0][floor(cache.DNSM.RNGdropIDdn2)]` is a different slot every time
+the rule writes `RNGdropIDdn2`, and `DungeonCalc.RNGdropID` writes it eleven
+times -- so a name for it, lifted to the top, gave the page
+`while DungUpg_entry == -1`, a loop whose test can never change. Three rules lose
+a name that was not true.
+
+**Container paths are compared segment by segment, never as raw text.**
+`save.AnvilPA` is a prefix of `save.AnvilPAselect` as a string and neither is
+inside the other; `AFKcode.AnvilPA` writes one and reads the other, so the text
+comparison refused a name it should have taken. Twelve rules gain one.
+
+**A map key called `h` is not the accessor.** `.h.` is the Haxe map's backing
+object and comes off; `HourlyKillsMAP.h.h` is the accessor and then a key, and
+taking both left `HourlyKillRate.SurvivabilityPCT` subtracting the whole map
+instead of one number. No drop check sees it -- the attribute the read starts
+from is still there and only the key went.
+
+**A span note is never wrapped.** `layout._without_note` exists to keep one
+whole, and looked for two spaces before the `#` where `spans.COMMENT` writes one
+-- so it found nothing and five notes wrapped, leaving `- 1]` under the loop as
+though it were code. The separator is the span pass's own constant now.
+
+### The check that can see a distortion
+
+**`core/tools/checks/distortion`.** Two questions, both decidable on the tree and
+neither needing an environment: **a loop bound the body moves**, and **a name
+assigned to itself**. It finds **0 of each over all 1,069 rules** now, and **6 on
+the corpus as it stood before this task** -- five moving bounds and one
+self-assignment.
+
+**Both sides are asked about the bound.** `Ninja.GenerateItem` really does rebind
+its counter and its bound inside the loop, so a page repeating that is faithful;
+asking only the page would report it. **A counter step is not a rebinding**, or
+every loop in the corpus is a finding.
+
+### Naming a value the rule works out over and over
+
+*(The maintainer's request, 2026-08-30, pointing at `Sailing.BoatUpgCostQty`.)*
+
+**Every candidate is a complete operand at some level of the expression**, never
+a run inside one -- which is the whole of why it cannot change a sum: `a - b - c`
+has no sub-run that could be lifted. Bracket groups are opened and each level
+split at its loosest operator in turn.
+
+**Refused where the value could change between its spellings**: any name the rule
+assigns, or a container written anywhere but by a plain statement above the first
+spelling. **The definition goes past every write it reads, blocks included** --
+`CauldronStats.LiquidCap` sets `cache.DNSM.CauldStatDNh20` below two `if`s.
+
+**A rule that is one returned expression is left alone.** A definition line moves
+it from the value check's expression half to its statement half, and a tidier
+page is not worth a rule joining the set nothing checks.
+
+**21 rules, 5,061 characters of repetition, and no rule gets longer.**
+`Sailing.BoatUpgCostQty` spelled one 155-character product three times in each of
+three branches and now reads `if cost < 1000000 then floor(cost) else cost`.
+
+**It costs four rules of value-check coverage**, measured with the pass on and
+off: the blind spot is 99 without it and 103 with it. Naming a value changes
+which reads each side draws, and the statement runner compares those. The
+maintainer asked for the pass knowing the page is the deliverable; the number is
+here so the trade can be taken back.
