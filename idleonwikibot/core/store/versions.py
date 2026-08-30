@@ -1,10 +1,9 @@
 """The hash-to-label table: what each archived bundle is called.
 
-Decision 27 has always said the ``sha256`` is the identity and the label an
-annotation. The implementation did not honour that: a
-capture went to ``archive/<label>/``, which made the label a directory name and
-therefore an identity in practice. It bit the first time a label had to change,
-because there was no way to rename a capture and no way to remove one either.
+The ``sha256`` is the identity and the label is an annotation, so the label lives
+here rather than in a directory name. A capture stored at ``archive/<label>/``
+makes the label an identity in practice, and there is then no way to rename a
+capture and no way to remove one.
 
 So the label lives here instead, keyed by hash, and nothing in ``archive/`` is
 named after it. Relabelling edits one line and touches no archived byte.
@@ -34,7 +33,7 @@ from idleonwikibot.core.store.labels import check
 
 #: Where the table lives. Under ``overrides/`` with the other hand-maintained
 #: data, and so committed -- which makes it the *safer* home for a label than
-#: ``archive/index.json``, since ``archive/`` is gitignored (decision 50).
+#: ``archive/index.json``, since ``archive/`` is gitignored.
 VERSIONS_FILE = paths.OVERRIDES_DIR / "versions.toml"
 
 #: The array-of-tables key. One row per captured bundle.
@@ -50,9 +49,9 @@ _HEADER = """\
 # What each archived bundle is called, keyed by the hash that identifies it.
 #
 # The game reads its version number from the server, so nothing in the bundle
-# says what build it is. The `sha256` is the identity (decision 27); the label is
-# an annotation, and this file is where it lives so that renaming one touches no
-# archived byte (decision 88).
+# says what build it is. The `sha256` is the identity; the label is an
+# annotation, and this file is where it lives so that renaming one touches no
+# archived byte.
 #
 # Unlike every other file in this directory, this one is written as well as read:
 # `python -m idleonwikibot archive capture` appends a row for a hash it has not seen, and
@@ -80,7 +79,7 @@ class VersionLabel:
     steam_build: str | None = None
     #: The Steam depot manifest this build came from, so it can be fetched
     #: again. The hash says which build this is; the manifest says where to get
-    #: it. Six captures were destroyed on 2026-08-28 with only the first.
+    #: it. A capture recorded with only the hash cannot be fetched again.
     manifest: str | None = None
 
     @property
@@ -210,9 +209,8 @@ class VersionTable:
         That caller is the sweep. A label is a fact about a whole ordered run --
         the first build stating `v1.20` is `1.20` and the next is `1.20a` -- and
         the rows already in the table were assigned one build at a time, with no
-        view of what came before. A complete sweep knows better and wins
-        (the maintainer, 2026-08-28). Rows for hashes it never fetched are not
-        touched.
+        view of what came before. **A complete sweep knows better and wins.**
+        Rows for hashes it never fetched are not touched.
 
         Returns:
             The short hashes this took a name away from, for the run to report.

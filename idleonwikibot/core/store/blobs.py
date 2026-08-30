@@ -7,10 +7,10 @@ Two stores live here, and the difference between them is the whole of decisions
 bytes it was given. It backs ``archive/blobs/``, which is now **frozen**. Nothing
 writes to it again and nothing is removed from it, because it is still the only
 surviving copy of some pictures -- measured, **76 blobs totalling 2,531,807
-bytes** belong to 1.19 and to nothing else, and 1.19's pak was overwritten by
-Steam before its inputs were ever archived. Decision 86 demoted the store to a
-cache on the grounds that the paks make it recoverable; for every capture from
-1.21 that is true, and for 1.19 it is not.
+bytes** belong to one capture and to nothing else, because that build's pak was overwritten by
+Steam before its inputs were ever archived. **An archived pak makes a blob
+recoverable and the absence of one does not**, so the store is frozen rather
+than treated as a cache.
 
 :class:`ImageCache` is what replaces it: the same layout under ``cache/``, but
 holding **decompressed** bytes, so a file called ``.png`` is a PNG. It is a cache
@@ -41,8 +41,8 @@ from idleonwikibot.core.extract.images import NotAnImage, unpack
 SHARD = 2
 
 #: Derived data that may be deleted at any time. Deliberately outside
-#: ``archive/``: putting regenerable bytes into the one directory with no second
-#: copy is exactly what decision 50 avoided.
+#: ``archive/``: the one directory with no second copy holds nothing that can be
+#: regenerated.
 CACHE_ROOT = paths.CACHE_ROOT
 
 #: The unpacked image cache, under :data:`CACHE_ROOT`.
@@ -136,9 +136,9 @@ class ImageCache:
 
     Keyed on the *packed* hash rather than on the picture's own, because that is
     what ``_assets.json`` records for every asset and therefore the only key a
-    manifest can look an image up by. Decision 91 puts the image hash in the
-    manifest as well, beside it -- but as a fact about the asset, not as the key
-    to this store, so no archived manifest has to change.
+    manifest can look an image up by. The image's own hash sits in the manifest
+    beside it, as a fact about the asset rather than as the key to this store, so
+    no archived manifest has to change.
     """
 
     root: Path = field(default_factory=lambda: CACHE_ROOT / IMAGES)
@@ -164,8 +164,7 @@ class ImageCache:
         The packed bytes are hashed *before* being decompressed, because the
         digest names the packed form. A caller that had the wrong pak open would
         otherwise fill the cache with plausible-looking pictures under someone
-        else's hashes, which is precisely the failure decision 30 was written to
-        avoid.
+        else's hashes.
 
         Returns:
             True if this call wrote the file, False if it was already cached.

@@ -1,9 +1,9 @@
 """Get a lost build back from Steam, or say why it cannot be had.
 
-The archive was destroyed on 2026-08-28 and holds one capture. Decision 85 said
-a lost bundle cannot be re-fetched; this is the module that tests that
-assumption, because Steam still serves a depot by manifest id to an account
-that owns the game.
+A lost bundle is not necessarily gone. Steam serves a depot by manifest id to an
+account that owns the game, so a build whose manifest was recorded can be fetched
+back; a build whose manifest was not recorded cannot, which is what makes the
+manifest the field worth having.
 
 ## Two halves, and only one of them is ours
 
@@ -22,8 +22,9 @@ them is who types the password:
   already logged in there. It is a tab inside a GUI window, so it is typed by a
   person and cannot be driven from here.
 - `steamcmd`, Valve's own command-line client, authenticates once
-  interactively and caches the session. **The maintainer performs that login**;
-  afterwards this can invoke it, and no credential is ever seen or typed here.
+  interactively and caches the session. **A person performs that login, outside
+  this code**; afterwards this can invoke it, and no credential is ever seen or
+  typed here.
 
 So a password never reaches this code, `--run` refuses unless `steamcmd` is
 already installed and a username is given, and the argv is built rather than
@@ -32,8 +33,8 @@ described -- what runs is what is printed.
 ## What a recovered build has to prove
 
 Three names, and a recovered one must answer to at least two. The `sha256` is
-the identity (decision 27), so a hash already in `versions.toml` is proof rather
-than resemblance. `RANDOlist` states the version independently
+the identity, so a hash already in `versions.toml` is proof rather than
+resemblance. `RANDOlist` states the version independently
 (:mod:`store.stated_version`). A filename is not evidence: `minif/1.21.js` is
 somebody's note.
 """
@@ -60,7 +61,7 @@ DEPOT_CACHE = Path(r"C:/Program Files (x86)/Steam/depotcache")
 APP = "1476970"
 DEPOT = "1476971"
 
-#: How far back a sweep goes. The maintainer, 2026-08-28: about a year. Older
+#: How far back a sweep goes: about a year. Older
 #: builds are a different game -- the developer renumbered after 2.52 -- and the
 #: changelog has nothing to say across that boundary anyway.
 SWEEP_DAYS = 365
@@ -249,10 +250,10 @@ STEAMCMD_PATHS = (
 
 
 #: Where the Steam account name is read from when it is not on the command line.
-#: The maintainer, 2026-08-28: the username is not to be in the package
-#: anywhere. It is not a secret the way a password is, but it is theirs and not
-#: the project's, and a default baked into a file is a value somebody else picks
-#: up by cloning. An environment variable belongs to the machine.
+#: **The username is not in the package anywhere.** It is not a secret the way a
+#: password is, but it belongs to a person rather than to the project, and a
+#: default baked into a file is a value somebody else picks up by cloning. An
+#: environment variable belongs to the machine.
 STEAM_USER_VAR = "IDLEON_STEAM_USER"
 
 
@@ -270,8 +271,8 @@ def find_steamcmd(extra: str | None = None) -> str | None:
     r"""Where `steamcmd` is, or None when it cannot be found.
 
     Not installed by this project. It is Valve's own tool, it needs an
-    interactive login the first time, and both of those are the maintainer's to
-    do -- see this module's docstring for the split.
+    interactive login the first time, and both of those are a person's to do --
+    see this module's docstring for the split.
 
     `PATH` is asked first and is usually the wrong place to look: steamcmd ships
     as a zip with no installer, so unzipping it leaves nothing on `PATH` and

@@ -1,23 +1,24 @@
 """Rebuild an old capture's artefacts from its archived bundle, with today's code.
 
-An archived artefact is what our code produced *at the time*, and it is never
-rewritten (decision 90). That is the honest arrangement, and it has one cost: when
-our own models change, an old capture goes stale against a new one and the diff
-reports our change as the game's. Measured, that is not hypothetical -- 1.19 to
-1.20 came back ``CardRepo: +1 ~272`` with ``category: null -> Blunder Hills``,
-because Task 09 added the field after 1.19 was archived. The game changed one card.
+An archived artefact is what this code produced *at the time*, and it is never
+rewritten. That is the honest arrangement and it has one cost: when the models
+change, an old capture goes stale against a new one and the diff reports the
+model change as the game's. It is not hypothetical -- a field added to the card
+model after a capture was archived makes the comparison come back ``CardRepo: +1
+~272`` with ``category: null -> Blunder Hills``, where the game changed one card.
 
-The fix is re-derivation, not rewriting: run the pipeline again over the archived
-bundle and pak, into a cache **outside** ``archive/``, and compare that. The
-archive keeps its record of what we saw; the reader gets an answer about the game.
+The answer is re-derivation, not rewriting: run the pipeline again over the
+archived bundle and pak, into a cache **outside** ``archive/``, and compare that.
+The archive keeps its record of what was seen; the reader gets an answer about
+the game.
 
 Two things this deliberately does not do:
 
 * **It never fires by itself.** A report that silently changes what it means is
   how the defect above went unnoticed for a whole patch cycle. Re-derivation is
   asked for, and the report says it happened.
-* **It never writes into ``archive/``.** Regenerable bytes in the one directory
-  with no second copy is exactly what decision 50 avoided.
+* **It never writes into ``archive/``.** The one directory with no second copy
+  holds nothing that can be regenerated.
 
 Re-deriving is not cheap -- it is the whole pipeline over 23.5 MB of JavaScript --
 so the result is cached under its bundle hash and the second run is a directory

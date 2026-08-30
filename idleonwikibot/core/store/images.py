@@ -5,10 +5,10 @@ know where the bytes live, because that answer differs per capture and is the
 messy half:
 
 * the **installed** game, for the build currently on disk;
-* the **archived pak**, for anything captured since decision 85 -- which is 1.20
-  onwards, and is the ordinary case from now on;
-* the **frozen blob store**, for 1.18 through 1.20, whose paks mostly no longer
-  exist. ``archive/blobs/`` is the only surviving copy of 76 of 1.19's pictures;
+* the **archived pak**, for any capture that archived its inputs, which is the
+  ordinary case;
+* the **frozen blob store**, for older captures whose paks no longer exist.
+  ``archive/blobs/`` is the only surviving copy of 76 pictures;
 * the **cache**, which is any of the above, already unpacked.
 
 Fetching from a pak warms the cache on the way past. That is worth doing here
@@ -185,12 +185,12 @@ def picture_bytes(
 
     The one way anything should read an archived image. Going to
     :attr:`store.archive.Archive.blobs` directly returns what the pak stored,
-    which for every image is a gzip stream -- and a `.png` that is a gzip stream
-    is what decision 66 found after 16,232 of them had been written.
+    which for every image is a gzip stream. **A `.png` that is a gzip stream
+    looks like a picture to everything except the thing that opens it**, and
+    16,232 were written that way before anybody noticed.
 
-    The frozen store holds packed bytes -- that was the bug -- so what comes out
-    of it is unpacked here and written into the cache, which is the seeding
-    decision 98 describes. It is lossless and fully checked: the archived
+    The frozen store holds packed bytes, so what comes out of it is unpacked here
+    and written into the cache. It is lossless and fully checked: the archived
     filename *is* the packed hash, so the bytes verify before they are touched.
 
     Raises:

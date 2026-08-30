@@ -17,18 +17,17 @@ in a second pass, once every hash and every stated version is known. A pass that
 named as it went would have to guess at a build it had not fetched yet, and the
 guess would be wrong exactly when the run turned out to be incomplete.
 
-The second pass is authoritative and rewrites rows that disagree with it
-(the maintainer, 2026-08-28). The version table's existing names were assigned
-one at a time as builds arrived, with no view of what came before; a complete
-ordered sweep knows better, and letting it win is the only way the scheme stays
-consistent. Rows for hashes the sweep never sees are left alone.
+**The second pass is authoritative and rewrites rows that disagree with it.**
+The version table's existing names are assigned one at a time as builds arrive,
+with no view of what came before; a complete ordered sweep knows better, and
+letting it win is the only way the scheme stays consistent. Rows for hashes the
+sweep never sees are left alone.
 
 ## Gaps
 
 A pruned manifest breaks the counting: the build after it takes the missing
-one's letter. The run labels anyway and records the gap
-(the maintainer, 2026-08-28), so a name assigned after a gap is a name to check
-rather than a name to trust. :class:`SweepReport` carries the gaps so the report
+one's letter. **The run labels anyway and records the gap**, so a name assigned
+after a gap is a name to check rather than a name to trust. :class:`SweepReport` carries the gaps so the report
 can say where the counting stopped being sound.
 """
 
@@ -42,9 +41,9 @@ from idleonwikibot.core.store.labels import next_label
 
 #: An optional bound on how far back a sweep goes, in years. `None` -- the
 #: default -- means the run is bounded by the data instead: it walks back until
-#: it reaches a build whose `RANDOlist` states no version, and stops there
-#: (the maintainer, 2026-08-28). A date is a guess about where the version
-#: banner starts; the banner itself is not.
+#: it reaches a build whose `RANDOlist` states no version, and stops there.
+#: A date is a guess about where the version banner starts; the banner itself is
+#: not.
 SWEEP_YEARS: int | None = None
 
 #: One row of the hand-transcribed manifest list: a date, a time, an id, and
