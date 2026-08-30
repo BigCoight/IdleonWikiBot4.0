@@ -3,17 +3,19 @@
 {% block content %}
 <h1>Rules -- {{ label }}</h1>
 
-<form method="get" action="/rules">
-  <label>version <select name="version" onchange="this.form.submit()">
+<form method="get" action="/rules" class="toolbar">
+  <label class="dim">version <select name="version" style="width:auto"
+    onchange="this.form.submit()">
     {% for v in versions %}<option value="{{ v.label }}" {% if v.label == label %}selected{% endif %}>{{ v.label }}</option>{% endfor %}
   </select></label>
 </form>
 
-<p>
-  <input type="search" id="q" placeholder="search name, formula, calls, reads..." size="40">
-  <label><input type="checkbox" id="residue-only"> residue only</label>
-  <span id="count" class="dim"></span>
-</p>
+<div class="toolbar">
+  <input type="search" id="q" placeholder="search name, formula, calls, reads...">
+  <label class="dim"><input type="checkbox" id="residue-only" style="width:auto">
+    residue only</label>
+  <span id="count" class="count"></span>
+</div>
 
 <div id="notice"></div>
 <div id="results" class="empty"><p>Reading {{ label }}&rsquo;s rules&hellip;</p></div>

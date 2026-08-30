@@ -524,3 +524,94 @@ writing to without being able to be pointed at.
   `update` and `archive capture` `--version` *names* a build and empty means the
   name is read from `RANDOlist`. Telling somebody that leaving `update --version`
   empty gets them 1.20b would be the opposite of what happens.
+
+---
+
+## The visual pass (Task 42, 2026-08-30)
+
+Task 40 fixed the seven awkwardnesses its brief listed and stopped there. Asked
+whether the result looked like a modern application, the honest answer was no:
+the structure was right and the styling was thin. This is the design pass, and
+six things were settled before any of it was written.
+
+**184. The progress bar is driven by parsing the command's own output.**
+- The counts were already real and already streaming to the page as text. The
+  only question was how the page turned them into a bar.
+- **Parsed, not replaced by a machine-readable line.** The CLI prints exactly
+  what it printed before, and the page reads what a person reads. The rejected
+  alternative -- a `##progress 61 150` sentinel -- would either show that line to
+  a terminal user or make the CLI behave differently when watched, and decision
+  153 put `PYTHONUNBUFFERED` in the child's *environment* rather than `-u` in its
+  argv precisely so that what is shown stays what a person would type.
+- **The cost is a coupling and `tests/test_app_progress.py` pays it in full.**
+  The pattern is lifted **out of the template** rather than restated, and fed
+  **real `Bar` output** rather than a lookalike fixture -- a copied pattern
+  drifts, and a hand-written sample proves only that the pattern matches itself.
+  Ten of the sixteen cases are ordinary lines that must **not** match: a matched
+  line is swallowed to keep 150 of them out of the log, so a false positive
+  silently eats output rather than merely looking wrong.
+- Without this, a change to the bar's rendering would leave the page showing no
+  progress at all -- no error, no failed request, just a form sitting there for
+  four minutes looking hung, with `pytest`, `ruff` and `mypy` all green.
+
+**185. A restrained refresh, not an app shell.**
+- Rejected: a left sidebar. It reads more like an application, and the data
+  browser needs the full width for tables up to 18,311 rows -- a sidebar takes
+  240px of it permanently. It was also the option most likely to break a view,
+  and a view that stops working is a failure however good it looks.
+- Also rejected for now: turning the front page into a dashboard. It would
+  invent numbers to display, and every one is another thing to keep true.
+- **The eight original tokens are kept and built on.** Renaming one is a rewrite
+  of eight templates dressed as a stylesheet.
+
+**186. A dark theme, and the game's art keeps a light plate in it.**
+- Dark follows `prefers-color-scheme` and is **one `@media` block redefining
+  tokens**. Nothing below that block knows which theme it is in, which is what
+  the token discipline bought.
+- **`--art-plate` is deliberately not themed.** The game's sprites are drawn for
+  a light game canvas and many are dark line art on transparency. The
+  side-by-side view exists to decide whether a picture was redrawn (decision 30),
+  and a sprite that vanishes into a dark page is a comparison that cannot be
+  made. A light rectangle on a dark page is the smaller cost and is what diff
+  tools do. Verified on a real `<img>` in dark mode: `rgb(244, 246, 248)`.
+- Rejected: theming the plate with everything else. That is choosing consistency
+  over the thing the view exists to do -- a view that stops working, dressed as
+  a view that looks right.
+
+**187. Forms are stacked fields; tables stay dense.**
+- Name, control, help, one field per block. The control becomes the widest thing
+  on its row instead of the narrowest, which is what the three-column table got
+  backwards, and a focused field is distinguishable from an unfocused one -- it
+  was not.
+- Rejected: collapsing the three `--*-root` arguments into an "Advanced" block.
+  They appear on 11, 11 and 13 commands and are changed about never, so hiding
+  them would tidy every form -- but a hidden argument is one somebody does not
+  know exists, which is the objection this project raises everywhere else.
+- **The spacing rhythm applies to page furniture and not to the big tables.**
+  The data browser renders up to 500 rows at a time from repositories as large as
+  `AssetRepo`'s 18,311. A comfortable table you scroll twice as far through is
+  not more usable. They gain sticky headers instead, so a 500-row view still says
+  which column you are reading.
+
+**188. The run strip polls on every page, always.**
+- `GET /api/running` is new and is the first polling this app does: every page
+  asks on load and then every two seconds.
+- **Because the lock is global.** One run at a time holds across every tab and
+  the terminal alike, so a run started anywhere blocks a run started anywhere
+  else. A strip that only knew about runs *this tab* started would leave you
+  clicking Run and getting a 409 you could not have predicted -- it would add the
+  most where you already have the most, and nothing at all in the case it was
+  for.
+- Rejected: polling only while a run is known to be live. Cheaper on an idle app,
+  but a run started in another tab while you sit on an already-loaded page would
+  never appear.
+- The cost, measured rather than waved at: about 100 bytes every two seconds
+  against a local stdlib `ThreadingHTTPServer`. Not free, not close to mattering.
+- `{}` when nothing is running rather than a 404 -- "nothing is running" is an
+  answer, and a 404 in the console every two seconds on an idle app is noise
+  nobody can act on.
+
+**189. The nav's current section is declared per template, not derived from the URL.**
+- `/commands/update` and `/changelog/data/ItemRepo` are both sub-pages. A nav
+  that lit up only on an exact path would go dark exactly when you had navigated
+  somewhere, which is when you most want to know where you are.

@@ -2,8 +2,17 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{% block title %}IdleonWikiBot{% endblock %}</title>
 <style>
+  /* ------------------------------------------------------------------ *
+   * Tokens.
+   *
+   * The eight the app started with -- --ink --dim --bg --panel --border
+   * --accent --warn --mono -- are kept and built on. Every view already
+   * uses them, so renaming one is a rewrite of eight templates dressed
+   * as a stylesheet.
+   * ------------------------------------------------------------------ */
   :root {
     --ink: #1b1f24;
     --dim: #5b6570;
@@ -14,67 +23,399 @@
     --warn: #b0552b;
     --mono: ui-monospace, "Cascadia Code", Consolas, monospace;
 
-    /* Added by Task 40. The eight above are kept and built on rather than
-       replaced -- every view already uses them, and a reskin that renames a
-       token is a rewrite of eight templates dressed as a stylesheet. */
-
-    /* The three run tiers, so `reads` and `archive` cannot be told apart only
-       by reading the word. This is the one distinction on the commands page
-       that matters, and all three were the same grey pill before. */
+    /* The three run tiers, so `reads` and `archive/` cannot be told
+       apart only by reading the word. */
     --safe: #2f7a4f;
     --safe-bg: #eef7f1;
     --generated: #6b5ea8;
     --generated-bg: #f1effa;
     --danger: #a32b2b;
     --danger-bg: #fbeeee;
-
     --ok: #2f7a4f;
-    --radius: 5px;
+
+    /* A type scale, rather than "bigger and bolder". 1.25 from a 1rem
+       base: small enough that a heading is not an event, spaced enough
+       that three levels of heading are three levels. */
+    --step--1: 0.82rem;
+    --step-0: 1rem;
+    --step-1: 1.15rem;
+    --step-2: 1.42rem;
+    --step-3: 1.78rem;
+
+    /* Spacing, on a 4px grid. Named by size rather than by use, because
+       the same gap means different things in a form and in a table. */
+    --s-1: 0.25rem;
+    --s-2: 0.5rem;
+    --s-3: 0.75rem;
+    --s-4: 1rem;
+    --s-5: 1.5rem;
+    --s-6: 2rem;
+    --s-7: 3rem;
+
+    --radius: 6px;
+    --radius-sm: 4px;
     --shadow: 0 1px 2px rgba(27, 31, 36, 0.06);
+    --shadow-lift: 0 2px 8px rgba(27, 31, 36, 0.10);
+
+    /* The plate the game's own art sits on. Deliberately NOT themed --
+       see the rule beside `.side-by-side img`. */
+    --art-plate: #f4f6f8;
+    --art-plate-border: #d7dde3;
   }
+
+  /* Dark follows the OS. Only the tokens change; nothing below this
+     block knows which theme it is in, which is what the token
+     discipline was for. */
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --ink: #e6edf3;
+      --dim: #8b949e;
+      --bg: #0d1117;
+      --panel: #161b22;
+      --border: #30363d;
+      --accent: #58a6ff;
+      --warn: #d29922;
+
+      --safe: #3fb950;
+      --safe-bg: #12261a;
+      --generated: #a78bfa;
+      --generated-bg: #1c1a2e;
+      --danger: #f85149;
+      --danger-bg: #2b1416;
+      --ok: #3fb950;
+
+      --shadow: 0 1px 2px rgba(1, 4, 9, 0.5);
+      --shadow-lift: 0 2px 8px rgba(1, 4, 9, 0.6);
+    }
+  }
+
   * { box-sizing: border-box; }
+
   body {
     margin: 0;
-    font-family: system-ui, sans-serif;
+    font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+    font-size: var(--step-0);
+    line-height: 1.55;
     color: var(--ink);
     background: var(--bg);
+    -webkit-font-smoothing: antialiased;
   }
+
+  /* --- The shell ----------------------------------------------------- */
+
   header {
     display: flex;
-    align-items: baseline;
-    gap: 1.5rem;
-    padding: 0.75rem 1.25rem;
+    align-items: center;
+    gap: var(--s-6);
+    padding: 0 var(--s-5);
+    height: 52px;
     background: var(--panel);
     border-bottom: 1px solid var(--border);
+    position: sticky;
+    top: 0;
+    z-index: 20;
   }
-  header a { color: var(--ink); text-decoration: none; font-weight: 600; }
-  header nav a { font-weight: 400; color: var(--accent); margin-right: 1rem; }
-  header nav a:hover { text-decoration: underline; }
-  main { padding: 1.25rem; max-width: 1100px; margin: 0 auto; }
-  h1, h2, h3 { line-height: 1.25; }
+  header .brand {
+    color: var(--ink);
+    text-decoration: none;
+    font-weight: 650;
+    letter-spacing: -0.01em;
+  }
+  header nav { display: flex; gap: var(--s-1); }
+  header nav a {
+    color: var(--dim);
+    text-decoration: none;
+    font-size: var(--step--1);
+    font-weight: 550;
+    padding: var(--s-1) var(--s-3);
+    border-radius: var(--radius-sm);
+    line-height: 1.9;
+  }
+  header nav a:hover { color: var(--ink); background: var(--bg); }
+  /* Which page you are on, which the plain link list never said. */
+  header nav a[aria-current="page"] {
+    color: var(--accent);
+    background: var(--bg);
+    box-shadow: inset 0 0 0 1px var(--border);
+  }
+
+  main {
+    padding: var(--s-6) var(--s-5) var(--s-7);
+    max-width: 1100px;
+    margin: 0 auto;
+  }
+
+  h1, h2, h3 { line-height: 1.25; letter-spacing: -0.015em; margin: 0 0 var(--s-3); }
+  h1 { font-size: var(--step-3); }
+  h2 { font-size: var(--step-2); margin-top: var(--s-6); }
+  h3 { font-size: var(--step-1); margin-top: var(--s-5); }
+  p { margin: 0 0 var(--s-3); }
+  a { color: var(--accent); }
+
   code, pre, .mono { font-family: var(--mono); }
+  code { font-size: 0.92em; }
   pre {
     background: var(--panel);
     border: 1px solid var(--border);
-    border-radius: 4px;
-    padding: 0.75rem;
+    border-radius: var(--radius);
+    padding: var(--s-3);
     overflow-x: auto;
     white-space: pre-wrap;
     word-break: break-word;
+    font-size: var(--step--1);
+    line-height: 1.5;
   }
-  table { border-collapse: collapse; width: 100%; }
-  th, td { text-align: left; padding: 0.3rem 0.6rem; border-bottom: 1px solid var(--border); vertical-align: top; }
-  th { color: var(--dim); font-weight: 600; }
-  input[type="search"], select {
+
+  /* --- Tables: deliberately dense ------------------------------------ */
+  /* The data browser renders up to 500 rows at a time, from repositories
+     as large as AssetRepo's 18,311. The page furniture gets the spacing
+     rhythm; these do not. A comfortable table you have to scroll twice
+     as far through is not more usable. */
+  table { border-collapse: collapse; width: 100%; font-size: var(--step--1); }
+  th, td {
+    text-align: left;
+    padding: 0.3rem 0.6rem;
+    border-bottom: 1px solid var(--border);
+    vertical-align: top;
+  }
+  th {
+    color: var(--dim);
+    font-weight: 600;
+    font-size: var(--step--1);
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    /* Sticky, so a 500-row table still says which column you are in.
+       `background` is required or rows show through as they pass. */
+    position: sticky;
+    top: 52px;
+    background: var(--bg);
+    z-index: 1;
+    box-shadow: inset 0 -1px 0 var(--border);
+    border-bottom: none;
+  }
+  tbody tr:hover { background: var(--panel); }
+
+  /* --- Forms --------------------------------------------------------- */
+
+  input[type="text"], input[type="search"], select, textarea {
     font: inherit;
-    padding: 0.4rem 0.6rem;
+    font-size: var(--step-0);
+    color: var(--ink);
+    background: var(--bg);
+    padding: 0.45rem 0.65rem;
     border: 1px solid var(--border);
-    border-radius: 4px;
+    border-radius: var(--radius-sm);
+    width: 100%;
+    max-width: 34rem;
   }
+  input[type="search"] { max-width: 26rem; }
+  input:focus-visible, select:focus-visible, textarea:focus-visible,
+  button:focus-visible, summary:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 1px;
+  }
+  input::placeholder { color: var(--dim); opacity: 0.75; }
+
+  /* One field per block: name, then the control, then the help. The
+     control is the widest thing on its row instead of the narrowest,
+     which is what the three-column table got backwards. */
+  .field { margin: 0 0 var(--s-5); }
+  .field > .name {
+    display: block;
+    font-family: var(--mono);
+    font-size: var(--step--1);
+    font-weight: 600;
+    margin-bottom: var(--s-2);
+  }
+  .field > .name .req { color: var(--danger); margin-left: 0.15rem; }
+  .field > .help {
+    color: var(--dim);
+    font-size: var(--step--1);
+    margin: var(--s-2) 0 0;
+    max-width: 46rem;
+  }
+  .field .choice { display: flex; align-items: flex-start; gap: var(--s-2); }
+  .field .choice input { width: auto; margin-top: 0.3rem; }
+
+  /* --- Buttons ------------------------------------------------------- */
+  /* They looked like links: on the command page the one control that
+     STARTS something was indistinguishable from the ones that navigate. */
+  button, .button {
+    font: inherit;
+    font-size: var(--step-0);
+    font-weight: 600;
+    color: #fff;
+    background: var(--accent);
+    border: 1px solid transparent;
+    border-radius: var(--radius-sm);
+    padding: 0.5rem 1.15rem;
+    cursor: pointer;
+    box-shadow: var(--shadow);
+  }
+  button:hover { filter: brightness(1.08); box-shadow: var(--shadow-lift); }
+  button:active { transform: translateY(1px); }
+  button:disabled {
+    background: var(--dim);
+    cursor: default;
+    filter: none;
+    box-shadow: none;
+    transform: none;
+  }
+  button.danger { background: var(--danger); }
+
+  /* --- Tiers --------------------------------------------------------- */
+  .tier {
+    display: inline-block;
+    font-size: var(--step--1);
+    font-weight: 650;
+    font-family: var(--mono);
+    padding: 0.05rem 0.45rem;
+    border-radius: 3px;
+    border: 1px solid;
+    white-space: nowrap;
+  }
+  .tier-reads { color: var(--safe); background: var(--safe-bg); border-color: var(--safe); }
+  .tier-generated { color: var(--generated); background: var(--generated-bg); border-color: var(--generated); }
+  .tier-archive { color: var(--danger); background: var(--danger-bg); border-color: var(--danger); }
+
+  /* --- Callouts ------------------------------------------------------ */
+  .destructive, .note {
+    border: 1px solid var(--border);
+    border-left: 4px solid var(--dim);
+    background: var(--panel);
+    border-radius: var(--radius);
+    padding: var(--s-4);
+    margin: var(--s-4) 0 var(--s-5);
+  }
+  .destructive {
+    border-color: var(--danger);
+    border-left-color: var(--danger);
+    background: var(--danger-bg);
+  }
+  .destructive strong { color: var(--danger); }
+  .destructive p:last-child, .note p:last-child { margin-bottom: 0; }
+
+  .card {
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: var(--s-4);
+    background: var(--panel);
+    margin: 0 0 var(--s-4);
+  }
+  .card p:last-child { margin-bottom: 0; }
+
+  /* --- Progress ------------------------------------------------------ */
+  /* Shown only where a real denominator backs it. The count is parsed
+     out of the command's own streamed output, so the terminal and the
+     page are reading the same number. */
+  .progress { margin: var(--s-4) 0; display: none; }
+  .progress-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: var(--s-4);
+    font-size: var(--step--1);
+    margin-bottom: var(--s-2);
+  }
+  .progress-head .what { font-weight: 600; }
+  .progress-head .count { color: var(--dim); font-family: var(--mono); }
+  .progress-track {
+    height: 8px;
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    overflow: hidden;
+  }
+  .progress-fill {
+    height: 100%;
+    width: 0%;
+    background: var(--accent);
+    border-radius: 999px;
+    transition: width 160ms linear;
+  }
+  .progress-now {
+    font-size: var(--step--1);
+    color: var(--dim);
+    font-family: var(--mono);
+    margin-top: var(--s-2);
+    min-height: 1.2em;
+  }
+
+  /* --- The run strip ------------------------------------------------- */
+  /* One run at a time is enforced globally, across tabs and the
+     terminal alike, so a run started anywhere blocks a run started
+     anywhere else. This says so on every page rather than letting you
+     find out from a 409 you could not have predicted. */
+  #run-strip {
+    position: fixed;
+    left: 0; right: 0; bottom: 0;
+    display: none;
+    align-items: center;
+    gap: var(--s-4);
+    padding: var(--s-3) var(--s-5);
+    background: var(--panel);
+    border-top: 1px solid var(--border);
+    box-shadow: 0 -2px 8px rgba(27, 31, 36, 0.08);
+    z-index: 30;
+    font-size: var(--step--1);
+  }
+  #run-strip .spinner {
+    width: 10px; height: 10px; border-radius: 50%;
+    background: var(--accent);
+    animation: pulse 1.4s ease-in-out infinite;
+    flex: none;
+  }
+  @keyframes pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.25; } }
+  @media (prefers-reduced-motion: reduce) {
+    #run-strip .spinner { animation: none; }
+    .progress-fill { transition: none; }
+  }
+  #run-strip .what { font-family: var(--mono); font-weight: 600; }
+  #run-strip .since { color: var(--dim); margin-left: auto; }
+
+  /* --- Streamed output ----------------------------------------------- */
+  pre.stream .line-error { color: var(--danger); font-weight: 600; }
+  pre.stream .line-warn { color: var(--warn); }
+  pre.stream .line-bar { color: var(--accent); }
+  pre.stream .line-exit-ok { color: var(--ok); font-weight: 600; }
+  pre.stream .line-exit-bad { color: var(--danger); font-weight: 600; }
+
+  /* --- Empty states -------------------------------------------------- */
+  .empty {
+    border: 1px dashed var(--border);
+    border-radius: var(--radius);
+    padding: var(--s-6) var(--s-4);
+    text-align: center;
+    color: var(--dim);
+    background: var(--panel);
+  }
+  .empty p { margin: var(--s-1) 0; }
+  .empty code { color: var(--ink); }
+
+  /* --- Grouped captures ---------------------------------------------- */
+  details.release { border-bottom: 1px solid var(--border); }
+  details.release > summary {
+    cursor: pointer;
+    padding: var(--s-2) var(--s-3);
+    display: flex;
+    gap: var(--s-4);
+    align-items: baseline;
+  }
+  details.release > summary:hover { background: var(--panel); }
+  details.release > summary .label {
+    font-family: var(--mono);
+    font-weight: 650;
+    min-width: 5rem;
+  }
+  details.release[open] > summary { background: var(--panel); }
+  details.release table { margin: 0 0 var(--s-3) var(--s-5); width: calc(100% - 1.5rem); }
+  details.release th { position: static; }
+
+  /* --- Odds and ends -------------------------------------------------- */
   .tag {
     display: inline-block;
     font-family: var(--mono);
-    font-size: 0.8em;
+    font-size: var(--step--1);
     padding: 0.05rem 0.4rem;
     border-radius: 3px;
     background: var(--panel);
@@ -84,118 +425,84 @@
   .tag.residue { color: var(--warn); border-color: var(--warn); }
   .dim { color: var(--dim); }
   .warn { color: var(--warn); }
-  .side-by-side { display: flex; gap: 1rem; align-items: flex-start; flex-wrap: wrap; }
-  .side-by-side figure { margin: 0; text-align: center; }
-  .side-by-side img { max-width: 220px; max-height: 220px; background: var(--panel); border: 1px solid var(--border); }
-  .side-by-side figcaption { font-size: 0.8em; color: var(--dim); }
-
-  /* --- Buttons look like buttons ------------------------------------- */
-  /* They looked like links, which is awkwardness 3: on the command page the
-     one control that STARTS something was indistinguishable from the ones
-     that navigate. */
-  button, .button {
-    font: inherit;
-    font-weight: 600;
-    color: #fff;
-    background: var(--accent);
-    border: 1px solid var(--accent);
-    border-radius: var(--radius);
-    padding: 0.45rem 1.1rem;
-    cursor: pointer;
-    box-shadow: var(--shadow);
-  }
-  button:hover { filter: brightness(1.08); }
-  button:disabled { background: var(--dim); border-color: var(--dim); cursor: default; filter: none; }
-  button.danger { background: var(--danger); border-color: var(--danger); }
-
-  /* --- Tiers -------------------------------------------------------- */
-  .tier { display: inline-block; font-size: 0.78em; font-weight: 600; font-family: var(--mono);
-          padding: 0.05rem 0.45rem; border-radius: 3px; border: 1px solid; white-space: nowrap; }
-  .tier-reads { color: var(--safe); background: var(--safe-bg); border-color: var(--safe); }
-  .tier-generated { color: var(--generated); background: var(--generated-bg); border-color: var(--generated); }
-  .tier-archive { color: var(--danger); background: var(--danger-bg); border-color: var(--danger); }
-
-  /* --- The destructive path feels destructive before the typing ------ */
-  /* Awkwardness 4. A left bar and a tinted ground, so the page has changed
-     character by the time the confirmation box is reached. */
-  .destructive {
-    border: 1px solid var(--danger);
-    border-left: 5px solid var(--danger);
-    background: var(--danger-bg);
-    border-radius: var(--radius);
-    padding: 0.8rem 1rem;
-    margin: 1rem 0;
-  }
-  .destructive strong { color: var(--danger); }
-  .note {
-    border: 1px solid var(--border);
-    border-left: 5px solid var(--dim);
-    background: var(--panel);
-    border-radius: var(--radius);
-    padding: 0.7rem 1rem;
-    margin: 1rem 0;
-  }
-
-  /* --- Streamed output, differentiated ------------------------------- */
-  /* Awkwardness 5: an error and a progress line read the same. Classed by
-     what the line is, in JS, from the text the subprocess actually wrote. */
-  pre.stream .line-error { color: var(--danger); font-weight: 600; }
-  pre.stream .line-warn { color: var(--warn); }
-  pre.stream .line-bar { color: var(--accent); }
-  pre.stream .line-exit-ok { color: var(--ok); font-weight: 600; }
-  pre.stream .line-exit-bad { color: var(--danger); font-weight: 600; }
-
-  /* --- Empty states -------------------------------------------------- */
-  /* Awkwardness 6. An empty region said nothing, so it read as broken. */
-  .empty {
-    border: 1px dashed var(--border);
-    border-radius: var(--radius);
-    padding: 1.25rem;
-    text-align: center;
-    color: var(--dim);
-    background: var(--panel);
-  }
-  .empty p { margin: 0.35rem 0; }
-  .empty code { color: var(--ink); }
-
-  /* --- Grouped captures ---------------------------------------------- */
-  /* Awkwardness 1: 49 rows in a table designed for seven. <details>, so it
-     works with no JavaScript at all. */
-  details.release { border-bottom: 1px solid var(--border); }
-  details.release > summary {
-    cursor: pointer;
-    padding: 0.4rem 0.6rem;
+  .count { color: var(--dim); font-size: var(--step--1); font-weight: 400; }
+  .toolbar {
     display: flex;
-    gap: 0.75rem;
-    align-items: baseline;
+    gap: var(--s-3);
+    align-items: center;
+    flex-wrap: wrap;
+    margin-bottom: var(--s-4);
   }
-  details.release > summary:hover { background: var(--panel); }
-  details.release > summary .label { font-family: var(--mono); font-weight: 600; min-width: 5rem; }
-  details.release[open] > summary { background: var(--panel); }
-  details.release table { margin: 0 0 0.5rem 1.5rem; width: calc(100% - 1.5rem); }
-
-  .count { color: var(--dim); font-size: 0.9em; }
-  .card {
-    border: 1px solid var(--border);
-    border-radius: var(--radius);
-    padding: 0.8rem 1rem;
-    background: var(--panel);
+  .side-by-side { display: flex; gap: var(--s-4); align-items: flex-start; flex-wrap: wrap; }
+  .side-by-side figure { margin: 0; text-align: center; }
+  /* The plate stays light in both themes, on purpose. The game's
+     sprites are drawn for a light canvas and many are dark line art on
+     transparency; this view exists to decide whether a picture was
+     redrawn, and a sprite that vanishes into a dark page is a
+     comparison that cannot be made. A light rectangle on a dark page is
+     the smaller cost, and it is what diff tools do. */
+  .side-by-side img {
+    max-width: 220px;
+    max-height: 220px;
+    background: var(--art-plate);
+    border: 1px solid var(--art-plate-border);
+    border-radius: var(--radius-sm);
   }
+  .side-by-side figcaption { font-size: var(--step--1); color: var(--dim); }
 </style>
 {% block head %}{% endblock %}
 </head>
 <body>
 <header>
-  <a href="/">IdleonWikiBot</a>
+  <a class="brand" href="/">IdleonWikiBot</a>
   <nav>
-    <a href="/changelog">Changelog</a>
-    <a href="/rules">Rules</a>
-    <a href="/data">Data</a>
-    <a href="/commands">Commands</a>
+    {% for href, name in [("/changelog", "Changelog"), ("/rules", "Rules"),
+                          ("/data", "Data"), ("/commands", "Commands")] %}
+    <a href="{{ href }}"
+       {% if nav_section == href %}aria-current="page"{% endif %}>{{ name }}</a>
+    {% endfor %}
   </nav>
 </header>
 <main>
 {% block content %}{% endblock %}
 </main>
+
+<div id="run-strip">
+  <span class="spinner"></span>
+  <span class="what" id="run-what"></span>
+  <span class="progress-track" style="flex: 1; max-width: 22rem; display: none"
+        id="run-track"><span class="progress-fill" id="run-fill"></span></span>
+  <span class="since" id="run-since"></span>
+</div>
+
+<script>
+// One run at a time is enforced across every tab and the terminal, so a run
+// started anywhere blocks one started anywhere else. Polling rather than
+// waiting to be told: there is no push channel here, and 100 bytes every two
+// seconds against a local stdlib server is not close to mattering.
+const RUN_POLL_MS = 2000;
+
+async function pollRun() {
+  const strip = document.getElementById("run-strip");
+  try {
+    const response = await fetch("/api/running", {cache: "no-store"});
+    if (!response.ok) return;
+    const running = await response.json();
+    if (!running.command) {
+      strip.style.display = "none";
+      return;
+    }
+    strip.style.display = "flex";
+    document.getElementById("run-what").textContent = running.command;
+    document.getElementById("run-since").textContent = "since " + running.started;
+  } catch (err) {
+    // The server going away is the ordinary end of a local session, not
+    // something to shout about on every page.
+    strip.style.display = "none";
+  }
+}
+pollRun();
+setInterval(pollRun, RUN_POLL_MS);
+</script>
 </body>
 </html>

@@ -3,17 +3,18 @@
 {% block content %}
 <h1>Data -- {{ label }}</h1>
 
-<form method="get" action="/data">
-  <label>version <select name="version" onchange="this.form.submit()">
+<form method="get" action="/data" class="toolbar">
+  <label class="dim">version <select name="version" style="width:auto"
+    onchange="this.form.submit()">
     {% for v in versions %}<option value="{{ v.label }}" {% if v.label == label %}selected{% endif %}>{{ v.label }}</option>{% endfor %}
   </select></label>
 </form>
 
-<p>
-  <label>repository <select id="repo"></select></label>
-  <input type="search" id="q" placeholder="search rows..." size="30">
-  <span id="count" class="dim"></span>
-</p>
+<div class="toolbar">
+  <label class="dim">repository <select id="repo" style="width:auto"></select></label>
+  <input type="search" id="q" placeholder="search rows...">
+  <span id="count" class="count"></span>
+</div>
 <div id="links"></div>
 <div id="results" class="empty"><p>Reading {{ label }}'s data...</p></div>
 

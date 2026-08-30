@@ -48,7 +48,22 @@ _env = Environment(
 )
 
 
+#: Which top-level section each template belongs to, so the header can mark the
+#: current one. Declared rather than derived from the URL: `/commands/update` and
+#: `/changelog/data/ItemRepo` are both sub-pages, and a nav that lit up only on
+#: the exact path would go dark exactly when you had navigated somewhere.
+NAV_SECTION = {
+    "changelog.html": "/changelog",
+    "changelog_page.html": "/changelog",
+    "rules.html": "/rules",
+    "data.html": "/data",
+    "commands.html": "/commands",
+    "command.html": "/commands",
+}
+
+
 def _html(name: str, **context: Any) -> bytes:
+    context.setdefault("nav_section", NAV_SECTION.get(name))
     return _env.get_template(name).render(**context).encode("utf-8")
 
 
@@ -132,6 +147,8 @@ class Handler(BaseHTTPRequestHandler):
             self._api_data_links(archive, parts[2])
         elif parts[0] == "api" and len(parts) >= 3 and parts[1] == "data":
             self._api_data(archive, parts[2])
+        elif parts[0] == "api" and len(parts) == 2 and parts[1] == "running":
+            self._api_running()
         elif parts[0] == "commands" and len(parts) == 1:
             self._commands_page()
         elif parts[0] == "commands":
@@ -205,6 +222,23 @@ class Handler(BaseHTTPRequestHandler):
     # ------------------------------------------------------------------
     # commands
     # ------------------------------------------------------------------
+
+    def _api_running(self) -> None:
+        """What is running, for the strip every page shows.
+
+        Deliberately tiny and deliberately uncached: it is polled every two
+        seconds by every open tab, and the whole answer is a command line and a
+        timestamp. `{}` when nothing is running, rather than a 404 -- "nothing
+        is running" is an answer, and a 404 in the console every two seconds on
+        an idle app is noise nobody can act on.
+        """
+        running = runner.current()
+        payload = (
+            {}
+            if running is None
+            else {"command": running.command_line, "started": running.started}
+        )
+        self._send(HTTPStatus.OK, "application/json", _json(payload))
 
     def _commands_page(self) -> None:
         body = _html(
