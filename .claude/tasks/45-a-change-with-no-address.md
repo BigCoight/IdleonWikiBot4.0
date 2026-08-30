@@ -216,6 +216,53 @@ cut cleanly.
 
 ---
 
+## Part E — two defects Task 43 found and was told not to fix
+
+Both are small, both sit in the code this task is already in, and both are the
+kind of thing that misleads rather than crashes.
+
+### Bare `logic` resolves the installed build, not the newest capture
+
+```
+$ python -m idleonwikibot logic
+error: No extracted sections for version '9772dd7f002f' at generated\sections\9772dd7f002f
+reading …app.asar!/distBuild/static/game/N.js  (9772dd7f002f)
+```
+
+Bare `export` gets it right — *"no --version given; using the newest capture:
+1.20c"* — and so do `validate`, `images` and `sprites`. **`logic` alone takes a
+different route**: `resolve.bundle_for` never asks the archive when no label is
+given, so it names the build by its hash and then looks for
+`generated/sections/<hash>`, which nothing writes.
+
+**Task 40's Rule 4 is implemented in five commands of six.** Make it six.
+
+**Note what it prints, not only that it fails**: the error names a version
+`9772dd7f002f` that no part of this project uses as a label, and then suggests
+`extract --version 9772dd7f002f`, which would create a sections directory under
+a hash and make the mess permanent. **The suggestion is worse than the error.**
+
+### `sections-diff` reports a pair nobody typed
+
+```
+$ python -m idleonwikibot sections-diff 1.20b 1.20c
+Sections: 1.20a -> 1.20c
+```
+
+It read the label out of the manifest's **provenance string** rather than using
+the label it was given. The comparison itself is right — the counts match the
+changelog's — **so it compares the correct pair and names the wrong one**, which
+is the more dangerous of the two failures: a reader has no way to tell.
+
+**A report names what it was asked about.** Provenance is a property of an
+artefact and belongs in the provenance column, which the changelog index already
+has; it is not the report's title.
+
+**Check the other three diffs for the same thing** before assuming it is only
+this one.
+
+---
+
 ## Do not
 
 - **Do not invent an address.** A wrong location is worse than a count, because a
@@ -233,6 +280,9 @@ cut cleanly.
 - Re-run `changelog 1.20b 1.20c` and paste `Sailing.md` before and after.
 - `new/` exists for 1.20c and holds the 79 assets, the new rule, the new item
   definitions and the new companion, and its counts match the changelog's.
+- Bare `logic` picks the newest capture and says so, like the other five.
+- `sections-diff 1.20b 1.20c` says `1.20b -> 1.20c`, and you report whether the
+  other three diffs had the same defect.
 - The `BoatUpgCostQty` bullet names **three branches**, or states plainly that it
   is counting occurrences.
 - Every edit bullet either carries an address or says why it has none. Report the

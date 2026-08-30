@@ -133,6 +133,13 @@ BRIEF: .claude/tasks/45-a-change-with-no-address.md
      only the ones that cut cleanly hides it.
    - **Part C is measurement only.** Report what the 12 edits would look like as
      marked blocks; **do not change the threshold.**
+   - **Part E is two small defects Task 43 found.** Bare `logic` resolves the
+     installed build by hash instead of the newest capture, and its error then
+     suggests a command that would make the mess permanent -- Rule 4 is
+     implemented in five commands of six. And `sections-diff 1.20b 1.20c` prints
+     `1.20a -> 1.20c`, reading the label out of the manifest's provenance rather
+     than using the one it was given: **the right comparison under the wrong
+     name, which a reader cannot detect.** Check the other three diffs too.
    - **Do not change what a rule says.** This is presentation; `_rules.json` is
      archived and comparing it is what the diff does.
    - **Commit as you go**, a part at a time.
