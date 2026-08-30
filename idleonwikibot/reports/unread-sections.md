@@ -1,4 +1,4 @@
-# Tables nothing reads, 1.20a
+# Tables nothing reads, 1.20c
 
 The port tracker answers how much of 3.0 is done. This answers a larger
 question: how much of the *game* is modelled at all.
@@ -32,7 +32,7 @@ table's row count exactly, and nearly all of it meant nothing.
 | `NonAFKmonsters` | 74 | values, not rows | `frogNest` |
 | `CompassIconz` | 67 | values, not rows | `0` |
 | `ImgInstCards` | 67 | 3 wide, as `AccountWideQuest`, `CardSet`, `DungeonEnhancement` and 3 more | `776`, `6`, `0` |
-| `GemPopupBundleMessages` | 56 | values, not rows | `..._wait,_whats_going_on?_What_am_I_meant_t…` |
+| `GemPopupBundleMessages` | 57 | values, not rows | `..._wait,_whats_going_on?_What_am_I_meant_t…` |
 | `TalentMultiDisp` | 56 | values, not rows | `_AAAAA` |
 | `BGselectOrder` | 48 | values, not rows | `0` |
 | `ClassSpecializeSkills` | 48 | values, not rows | `0` |
