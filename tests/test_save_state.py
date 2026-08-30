@@ -2,7 +2,7 @@
 
 The fixtures here are hand-written key tables and hand-written save fragments,
 not the real files: a test that asserted on the real account's numbers would
-change whenever the maintainer played the game. Three tests at the foot do read
+change whenever somebody plays the game. Three tests at the foot do read
 the committed saves, because the shapes they pin -- a JSON-encoded container, an
 attribute split across two keys -- are only real in a real file.
 """

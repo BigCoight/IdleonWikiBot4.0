@@ -57,7 +57,7 @@ def rules(real_decipherer: Decipherer) -> dict[str, str]:
     move when the game patches, and an assertion on an exact count is an
     assertion about today's build rather than about this code.
 
-    Pinning it properly needs an archived bundle to decipher instead -- Task 16.
+    Pinning it properly needs an archived bundle to decipher instead.
 
     Built from the shared ``real_decipherer`` session fixture, which is the one
     place the bundle is actually parsed -- rewriting every rule from the same
@@ -99,8 +99,8 @@ class TestTheRealCorpus:
         assert not [name for name, body in rules.items() if "&&" in body or "||" in body]
 
     def test_the_atom_bonuses_rule_reads_as_pseudocode(self, rules: dict[str, str]) -> None:
-        # The rule the maintainer quoted, and the acceptance criterion for this task: the loop
-        # idiom, the container alias and the chained assignment are all gone.
+        # The loop idiom, the container alias and the chained assignment are
+        # all gone.
         body = rules["AtomCollider.AtomBonuses"]
         assert "for s in range(9):" in body
         assert "for s in range(len(save.Meals[0])):" in body
@@ -110,9 +110,8 @@ class TestTheRealCorpus:
         assert "&&" not in body
 
     def test_the_atom_bonuses_rule_carries_task_11s_shorthands(self, rules: dict[str, str]) -> None:
-        # The three the maintainer named as this task's acceptance: the guard says
-        # what it is asking, the accumulator is augmented, and the bracket that
-        # wrapped a whole right-hand side is gone.
+        # The guard says what it is asking, the accumulator is augmented, and
+        # the bracket that wrapped a whole right-hand side is gone.
         body = rules["AtomCollider.AtomBonuses"]
         assert "if cache.DNSM.AtomBonCalc1 is not set:" in body
         assert "cache.DNSM.AtomBonCalc2 += 1" in body
@@ -124,8 +123,8 @@ class TestTheRealCorpus:
         # detector stopped looking" have to be told apart after a game patch.
         found = counts(residue_of(rules))
         assert found["has-own-property"] == 0
-        # Task 27 closed the constructors: every `new l()` is now `new
-        # StringMap()`, because the bundle registers the class under that name.
+        # The constructors are closed: every `new l()` reads `new StringMap()`,
+        # because the bundle registers the class under that name.
         assert found["engine-constructor"] == 0
         assert set(found) == set(PATTERNS)
 
@@ -140,9 +139,9 @@ class TestTheRealCorpus:
 
     def test_no_haxe_cast_reaches_a_page(self, rules: dict[str, str]) -> None:
         # It used to reach 414 sites across 136 rules, every one of them
-        # `n.__cast(x, Pa)` -- decision 61 left `js.Boot` unnamed and the cast
-        # with it. Task 33 dropped the cast instead: it is the compiler proving
-        # a type to itself, and 38 characters of every read of an actor.
+        # `n.__cast(x, Pa)` -- the cast is dropped rather than qualified: it is
+        # the compiler proving a type to itself, and 38 characters of every read
+        # of an actor.
         assert sum(body.count("__cast(") for body in rules.values()) == 0
 
     def test_no_behaviour_is_fetched_on_a_page(self, rules: dict[str, str]) -> None:
@@ -155,6 +154,6 @@ class TestTheRealCorpus:
         self, rules: dict[str, str]
     ) -> None:
         # 136 rules before. Residue is what the pass could not turn into game
-        # logic (decision 41); this one it can, so the category empties rather
+        # logic; this one it can, so the category empties rather
         # than the count being adjusted.
         assert counts(residue_of(rules))["engine-cast"] == 0

@@ -302,7 +302,7 @@ def test_the_comparisons_run_from_the_archive_with_no_live_tree(
     changelog = build_changelog(old, new)
     assert changelog.needs_attention
     # `Cost`, not `cost`: the changelog labels a field the way a reader says
-    # it, from the model's own field name (decision 145).
+    # it, from the model's own field name.
     assert "Cost: 1 -> 2" in changelog.render()
     # A retuned constant now reads as a sentence with its maths under it, so
     # the old `retuned  1  ->  2` line is two lines. Both halves are asserted:
@@ -373,7 +373,7 @@ def run(tmp_path: Path, *args: str) -> int:
 def test_capturing_the_same_bundle_twice_writes_nothing(
     tmp_path: Path, capsys: pytest.CaptureFixture[str]
 ) -> None:
-    # A new capture's directory is its short hash, not its label (decision 88).
+    # A new capture's directory is its short hash, not its label.
     # The label is data now, so nothing on disk is named after it and relabelling
     # cannot leave a directory behind under the old name.
     extract(tmp_path / "sections", "1.19")
@@ -415,7 +415,7 @@ def test_update_on_an_unchanged_bundle_rebuilds_nothing(
     )
 
     # No name and no positional bundle: `--label` is retired and `--bundle` is
-    # a flag (decision 172). The point of the test is unchanged -- an unchanged
+    # a flag. The point of the test is unchanged -- an unchanged
     # bundle is recognised by its hash and nothing is rebuilt -- and it is
     # stronger now, because the run is told nothing at all and still gets the
     # right answer.

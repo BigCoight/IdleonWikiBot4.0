@@ -1,8 +1,7 @@
 """Tests for the NPC group.
 
-3.0 reached the dialogue with regular expressions over the section's text and
-kept everything else in a wiki scrape its repository could not regenerate. Both
-halves are gone: the extractor evaluates the game's own `addLine_` calls, and
+Neither half of this is read from text. The extractor evaluates the game's own
+`addLine_` calls, and
 what the wiki knew is written down in an override anyone can edit.
 """
 
@@ -49,8 +48,8 @@ class TestQuestNames:
     def test_a_two_digit_difficulty_is_not_truncated(
         self, build: BuildVersion
     ) -> None:
-        # 3.0 read `diff[0]` -- the first *character* -- so the three quests at
-        # difficulty 10 were published as difficulty 1.
+        # Reading `diff[0]` -- the first *character* -- publishes the three
+        # quests at difficulty 10 as difficulty 1.
         version = build(
             SceneNPCquestInfo=[["Royal_Bidding", "Royal_Worm", "10", "32"]],
             SceneNPCquestOrder=["Royal_Worm3"],
@@ -103,9 +102,9 @@ class TestNpcs:
     def test_a_quest_is_identified_by_its_line_not_its_title(
         self, build: BuildVersion
     ) -> None:
-        # 3.0 keyed quests on the title and fell back to the word `Filler` when
-        # a line had none, so two unnamed quests on one NPC collided. Decision
-        # 113 settled the same question for boss attacks the same way.
+        # Keying quests on the title and falling back to the word `Filler`
+        # when a line has none makes two unnamed quests on one NPC collide.
+        # A boss attack is identified the same way, by its number.
         version = build(
             scripts__DialogueDefinitions={
                 "Woodsman": [
@@ -200,8 +199,8 @@ class TestNpcHeads:
     def test_the_joke_is_rolled_from_the_name_and_is_stable(
         self, build: BuildVersion
     ) -> None:
-        # 3.0 rolled these once with an unseeded global generator, which is why
-        # its values survive only in what it published. An NPC with no entry
+        # Rolled once with an unseeded generator, values survive only in
+        # whatever was published from them. An NPC with no entry
         # gets one seeded on its own name, so every run agrees.
         version = build(RANDOlist=[])
         first = NpcHeadRepo.load(version)

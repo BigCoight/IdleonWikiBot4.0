@@ -74,8 +74,8 @@ class TestWhatARunFetches:
         assert [one.gid for one in plan(rows, now=NOW)] == ["c", "b", "a"]
 
     def test_nothing_is_ruled_out_by_date_unless_asked(self) -> None:
-        # The maintainer, 2026-08-28: go as far back as RANDOlist versions. A
-        # date is a guess about where the banner starts; the banner is not.
+        # A sweep goes as far back as the version banner exists. A date is a
+        # guess about where the banner starts; the banner is not.
         old, recent = at(2021, 4, 2, "old"), at(2026, 6, 22, "recent")
         assert len(plan([old, recent], now=NOW)) == 2
 
@@ -159,8 +159,8 @@ class TestNamingHappensOnTheWholeRun:
         assert [one.label for one in named] == ["1.20", None, "1.20a"]
 
     def test_a_gap_marks_every_name_as_worth_checking(self) -> None:
-        # The maintainer's call, 2026-08-28: label anyway and record the gap.
-        # A missing manifest shifts letters after it and the run cannot know
+        # Label anyway and record the gap. A missing manifest shifts letters
+        # after it and the run cannot know
         # which release it fell in, so the doubt is on all of them.
         named = assign_labels([Swept("g1", "aa" * 32, "1.20")], gaps=1)
         assert named[0].after_gap is True
@@ -178,8 +178,8 @@ class TestTheEdgeOfTheBanner:
         assert "states no version" in report.render()
 
     def test_the_edge_build_is_not_among_the_fetched(self) -> None:
-        # The maintainer, 2026-08-28: if RANDOlist carries nothing, ignore it.
-        # A build that cannot say what it is has nothing to be named by.
+        # A build whose `RANDOlist` carries nothing has nothing to be named
+        # by, so it is passed over.
         report = SweepReport(edge="g9")
         assert report.fetched == []
 

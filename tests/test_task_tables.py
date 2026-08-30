@@ -2,9 +2,9 @@
 
 The game groups these tables -- by world, by tunnel, by shop, by chapter -- and
 the group's *position* is the only thing that says which group a row belongs to.
-3.0 reached most of them by splitting section text on hand-written patterns and
-threw away whatever did not fit the shape it expected. The tests below pin what
-the grouping means, and what happens to the rows that do not fit.
+Splitting section text on hand-written patterns throws away whatever does not fit
+the expected shape. The tests below pin what the grouping means, and what happens
+to the rows that do not fit.
 """
 
 from __future__ import annotations
@@ -129,9 +129,9 @@ class TestPostOffice:
     def test_the_one_wide_row_is_kept_rather_than_dropped(
         self, build: BuildVersion
     ) -> None:
-        # 3.0 discarded any row that was not three wide, with the comment "Lava
-        # needs to fix this". Measured on 1.20a that is exactly one five-wide row
-        # per rewards group -- six real rows lost to a shape nobody looked at.
+        # Discarding any row that is not three wide loses exactly one five-wide
+        # row per rewards group, measured on 1.20a -- six real rows lost to a
+        # shape nobody looked at.
         version = build(
             PostOfficePossibleOrders=[
                 [
@@ -171,8 +171,8 @@ class TestTaskShop:
         self, build: BuildVersion
     ) -> None:
         # Column 10 looks like an id and is not: 48 rows hold 42 distinct values,
-        # because it is what the purchase gives. 3.0 keyed by the group index
-        # alone, so five of every six rows never reached the export.
+        # because it is what the purchase gives. Keying by the group index
+        # alone loses five of every six rows.
         version = build(TaskShopDesc=[[SHOP_ROW, SHOP_ROW], [SHOP_ROW]])
         shop = TaskShopDescRepo.load(version)
         assert set(shop.by_key) == {"0:0", "0:1", "1:0"}
@@ -200,9 +200,8 @@ class TestTaskUnlocks:
     def test_an_unreadable_row_does_not_abandon_the_build(
         self, build: BuildVersion
     ) -> None:
-        # 3.0 had a bare `return` in the middle of this loop, so one row it did
-        # not like would have lost every world after it as well as the rest of
-        # its own.
+        # A bare `return` in the middle of this loop loses every world after
+        # the one it fires in, as well as the rest of that one.
         version = build(
             TaskUnlocks=[[[["Good", "0", "1"], ["Bad"]]], [[["Later", "0", "2"]]]]
         )

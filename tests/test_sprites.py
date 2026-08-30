@@ -419,9 +419,9 @@ class TestWhereASheetGoes:
         assert sprite_folder("mini3a", "") == "Miniboss"
 
     def test_the_world_beats_the_companion_table(self) -> None:
-        # 94 of 219 sheets are both. The maintainer's call, 2026-08-26: a
-        # Blunder Hills monster belongs under Blunder Hills even though you can
-        # also own one.
+        # 94 of 219 sheets are both, and the world wins: a Blunder Hills
+        # monster belongs under Blunder Hills even though you can also own
+        # one.
         assert sprite_folder("mushG", "Blunder Hills", companion=True) == "Blunder Hills"
 
     def test_a_companion_with_no_world_is_a_companion(self) -> None:
@@ -430,7 +430,8 @@ class TestWhereASheetGoes:
 
     def test_everything_else_says_so_rather_than_being_grouped(self) -> None:
         # 30 sheets: healing runes, ore nodes, event drops. Naming a folder for
-        # them out of the shape of their ids would be decision 22 in a new place.
+        # them out of the shape of their ids would be a folder nobody can look
+        # up.
         assert sprite_folder("rockG", "") == "_other"
 
     def test_a_key_that_merely_starts_the_same_is_not_swept_up(self) -> None:
@@ -577,7 +578,7 @@ class TestTheSheetsBoundByHand:
     """`overrides/sprite_sheets.toml`: which picture a monster is drawn on.
 
     The game says this only by position, and the reader that counts those
-    positions has already lost its place once (decision 139). This file is where
+    positions has already lost its place once. This file is where
     the answers worked out by hand live.
     """
 
@@ -588,7 +589,7 @@ class TestTheSheetsBoundByHand:
         assert all(monster and sheet for monster, sheet in bound.items())
 
     def test_it_puts_armadillo_back_on_its_own_sheet(self) -> None:
-        # The row the maintainer looked at: `sprite-2-239` is the Gold Champion
+        # `sprite-2-239` is the Gold Champion
         # Troll and shipped as Armadillo, whose own sheet is seven along.
         overrides.sprite_sheets.cache_clear()
         bound = overrides.sprite_sheets()

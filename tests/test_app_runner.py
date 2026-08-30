@@ -86,7 +86,7 @@ def test_a_field_the_command_does_not_have_is_refused_rather_than_dropped() -> N
 
 def test_a_missing_required_argument_is_refused() -> None:
     # `update` has no required argument any more -- `--label` is retired and
-    # `--version` is an override (decision 174) -- so the command checked here
+    # `--version` is an override -- so the command checked here
     # changed. `validate --reference` is now the shortest genuinely required
     # argument in the tree, and the behaviour under test is unchanged: a field
     # the command must have and the form did not send is refused, not dropped.
@@ -112,7 +112,7 @@ def test_an_archive_command_needs_its_own_label_typed_back() -> None:
     # The capture's label, not an OK button: typing `1.21` is an act about this
     # capture, where clicking OK is an act about nothing.
     # `--label` is retired; the field that names the capture is `version`
-    # (decision 172). What is being pinned is unchanged: the capture's own name
+    #. What is being pinned is unchanged: the capture's own name
     # typed back, not an OK button.
     values = {"version": "1.21"}
     assert runner.confirmation_phrase(_spec("update"), values) == "1.21"

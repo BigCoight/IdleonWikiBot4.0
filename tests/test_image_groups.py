@@ -84,8 +84,8 @@ class TestClustering:
         self, no_overrides: None
     ) -> None:
         # `2CardsA`..`2CardsZ` cluster under `2`; `UIbar` and `UIboxUpg` under
-        # `U`. A folder called `2` is decision 22 in a new place -- worse than no
-        # folder, because it looks like an answer. Twelve of the hundred
+        # `U`. A folder called `2` is worse than no folder, because it looks
+        # like an answer. Twelve of the hundred
         # clusters measured on 1.20a go this way.
         assert group_families(["2CardsA", "2CardsB", "2CardsC"]) == {}
         assert group_families(["UIbar", "UIboxUpg"]) == {}
@@ -167,7 +167,7 @@ class TestAGroupThatIsAlsoAFamily:
 
 
 class TestTheRepositoryDecidesTheFolder:
-    """The maintainer, 2026-08-26: *"use the repo to determine the folders"*."""
+    """The repository decides the folder."""
 
     def test_a_repository_category_beats_the_clustered_group(self) -> None:
         # `Copper.png` is an item's icon whatever its filename clusters with.
@@ -184,7 +184,7 @@ class TestTheRepositoryDecidesTheFolder:
         folders = _folders(assets, categories)
         assert folders["assets/data/CopperA0.png"] == Path("Item/CopperA")
         # ...and a sibling with no category still clusters, under `_other/`
-        # since decision 128 -- nothing accounts for it.
+        # -- nothing accounts for it.
         assert folders["assets/data/CopperB0.png"] == Path("_other/Copper/CopperB")
 
     def test_a_categorised_image_with_no_family_is_not_loose(self) -> None:
@@ -205,7 +205,7 @@ class TestTheRepositoryDecidesTheFolder:
         assert folders["assets/data/Salt.png"] == Path("Worlds/3")
 
     def test_a_rows_own_category_replaces_the_family_directory(self) -> None:
-        """Decision 128. The card set is the grouping a reader wants.
+        """The card set is the grouping a reader wants.
 
         Without this, `Cards/Blunder Hills/CardsA/` subdivides a set by the
         spelling of the filename -- which is exactly what filing by repository
@@ -246,8 +246,8 @@ class TestTheRepositoryDecidesTheFolder:
         assert folders["assets/data/2CardsA0.png"] == Path("Cards/Blunder Hills")
 
     def test_a_picture_no_repository_accounts_for_goes_under_other(self) -> None:
-        """The maintainer: *"the images we really care about are tied to
-        repos"*. 73% of them are not, and they keep the grouping they had."""
+        """The pictures worth filing are the ones tied to a repository. 73% of
+        them are not, and they keep the grouping they had."""
         from idleonwikibot.core.export.images import _folders
 
         assets = [{"id": "assets/data/Beach.png", "kind": "IMAGE"}]
@@ -257,8 +257,8 @@ class TestTheRepositoryDecidesTheFolder:
 
 class TestTheScaleCopies:
     def test_the_1x_copies_are_left_out_of_the_export(self, tmp_path: Path) -> None:
-        """The maintainer: *"we can ignore the 1x, we only care about the
-        standard"*. 2,244 images carry the suffix.
+        """Only the standard scale is exported. 2,244 images carry the 1x
+        suffix.
 
         They stay in the catalogue, and the difference matters: `_assets.json`
         and `AssetRepo` are the inventory the asset diff reads to say what a

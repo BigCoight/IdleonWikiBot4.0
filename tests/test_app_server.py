@@ -156,7 +156,7 @@ def test_an_archive_command_without_its_typed_confirmation_does_not_run(
     running_server: str, quiet_run_log: Path
 ) -> None:
     with pytest.raises(HTTPError) as caught:
-        # `version`, not `label`: the field is renamed (decision 172) and the
+        # `version`, not `label`: the field is renamed and the
         # behaviour is not. Posting an unknown field would now be refused as an
         # unknown field, which would pass this test for the wrong reason.
         _post(running_server, {"command": "update", "version": "9.99"})

@@ -80,7 +80,7 @@ class TestACounterIsEvaluatedOnce:
     def test_a_value_that_steps_a_counter_is_not_inlined(self) -> None:
         # `h = t[u++]` then a use of `h`: substituting would step `u` at the use
         # instead, and where two temporaries chain onto one increment it would
-        # step twice. The peephole's own collapse has refused this since Task 06.
+        # step twice. The peephole's own collapse refuses this too.
         rendered = rewrite("h = t[u++]; return h;")
         assert rendered == "h = t[u++]\nreturn h"
 

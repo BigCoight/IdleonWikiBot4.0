@@ -101,8 +101,8 @@ class TestContents:
     def test_require_raises_naming_the_repository_and_version(
         self, version: Version
     ) -> None:
-        # 3.0 printed a warning and returned "", so a broken reference became
-        # empty text on the wiki.
+        # A warning and an empty string put a broken reference on the wiki as
+        # empty text.
         repo = UpgradeRepo.load(version)
         with pytest.raises(KeyError, match="UpgradeRepo"):
             repo.require("Nope")
@@ -173,8 +173,8 @@ class TestDependencies:
 
 class TestVersionIndependence:
     def test_two_versions_produce_separate_repositories(self, tmp_path: Path) -> None:
-        """3.0 could not do this: its repositories held data in class state, so
-        comparing meant overwriting one version's parse with the other's."""
+        """Repositories holding data in class state cannot do this: comparing
+        means overwriting one version's parse with the other's."""
         for name, cost in (("1.00", "500"), ("1.01", "900")):
             directory = tmp_path / name
             directory.mkdir()

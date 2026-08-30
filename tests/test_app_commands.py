@@ -22,7 +22,7 @@ from idleonwikibot.core.app import commands
 
 
 class _InventedCommand:
-    """A command module, exactly as `cli/` writes one (decision 104)."""
+    """A command module, exactly as `cli/` writes one."""
 
     @staticmethod
     def add_parser(subcommands: argparse._SubParsersAction[Any]) -> None:

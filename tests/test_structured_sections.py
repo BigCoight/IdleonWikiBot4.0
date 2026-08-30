@@ -1,13 +1,11 @@
 """Tests for six repositories whose sections the extractor already structures.
 
-3.0 reached all six with regular expressions over section *text*, because its
-reader handed sections over as strings. 4.0's extractor hands over a dict or a
-list of rows, so the interesting part of each port is no longer the parsing --
-it is what the key should be, and which of 3.0's transformations were readings
-of the data rather than presentation applied to it.
+The extractor hands each of these over as a dict or a list of rows, so nothing
+here parses text. The interesting part of each is what the key should be, and
+which transformations are readings of the data rather than presentation applied
+to it.
 
-Each test below pins one of those, and four pin a defect in 3.0 that the reading
-was chosen to avoid.
+Each test below pins one of those, and four pin the failure the reading avoids.
 """
 
 from __future__ import annotations
@@ -103,8 +101,8 @@ class TestSlabItemSort:
     def test_a_repeat_is_reported_rather_than_absorbed(
         self, build: BuildVersion
     ) -> None:
-        # 3.0 guarded this insert with `if cls.contains(line[0])`, which tests
-        # the item's first *character* -- so it asked whether any item beginning
+        # A guard written `if contains(line[0])` tests the item's first
+        # *character* -- so it asks whether any item beginning
         # with "C" had been seen. It never mattered because the list has no
         # repeats; if the game introduces one, it should be visible.
         version = build(SlabItemSort=["Copper", "Copper"])
@@ -115,8 +113,8 @@ class TestSlabItemSort:
 
 class TestArenaBonus:
     def test_the_games_capitals_are_kept(self, build: BuildVersion) -> None:
-        # 3.0 called `.title()` on each description, which capitalises the first
-        # *character* of every word: `UNLOCKS_3RD_MOB` was published as
+        # `.title()` capitalises the first *character* of every word, so
+        # `UNLOCKS_3RD_MOB` comes out
         # `Unlocks 3Rd Mob`. Casing is presentation and belongs to the renderer.
         version = build(LabMainBonusDESC=["UNLOCKS_3RD_MOB|BATTLE_SLOT"])
         assert (

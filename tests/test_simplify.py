@@ -36,15 +36,15 @@ class TestContainerAlias:
 class TestLoopIdiom:
     """The `range` conversion.
 
-    Each of these ends in an indexed save read, and Task 27's span pass now
-    resolves those to the slots the loop walks -- `save.X[s]` under
-    `range(9)` is `save.X[0..8]`. The expectations were updated on purpose: the
-    body is what these say about the conversion, and the span is a statement
+    Each of these ends in an indexed save read, and the span pass resolves those
+    to the slots the loop walks -- `save.X[s]` under `range(9)` is
+    `save.X[0..8]`. The body is what these say about the conversion, and the span
+    is a statement
     about the same loop from `tests/test_spans.py`.
 
-    They were updated on purpose a second time, in Task 33. The counter is no
-    longer whichever letter the compiler happened to number its locals with:
-    it reads `index`. What these tests say about the conversion -- the bound,
+    The counter is not whichever letter the compiler happened to number its
+    locals with: it reads `index`. What these tests say about the conversion --
+    the bound,
     the hoisted initialiser, the counter that is still read and so blocks it --
     is unchanged, and only the counter's spelling moved. The rename has its own
     tests below.
@@ -108,7 +108,7 @@ class TestLoopIdiom:
 
 
 class TestACounterIsNamed:
-    """A compiler letter is not a name (decision 22), and a loop counter is the
+    """A compiler letter is not a name, and a loop counter is the
     one place this package can supply a real one without guessing.
 
     Everywhere else, inventing a name would be claiming to know what a value
@@ -200,7 +200,7 @@ class TestPropertyGuards:
     On an ordinary container it asks whether a key is there. On the developer's
     cache it asks whether a value has been worked out yet -- 55 of the corpus's
     65 guarded rules -- and rendering that as a membership test is technically
-    correct and tells the reader the wrong thing (decision 65).
+    correct and tells the reader the wrong thing.
     """
 
     def test_a_guard_on_a_save_container_is_a_membership_test(self) -> None:
@@ -263,9 +263,9 @@ class TestPropertyGuards:
 
 
 class TestAnInitialiserHoistedOutOfAHeader:
-    """Task 27 Part E, on the peephole's side of the hoist.
+    """The peephole's side of the hoist.
 
-    The rewriter now lifts a `for`'s initialisers above the loop, so what
+    The rewriter lifts a `for`'s initialisers above the loop, so what
     arrives here is several ordinary statements followed by a one-line header.
     What the peephole had to learn is that the counter's own initialiser is no
     longer the line immediately above the loop.
@@ -386,7 +386,7 @@ class TestALongReadSpelledOverAndOver:
 
     Named after what it is made of -- an entry of `PlayerDATABASE` -- and
     nothing else. `chosen` or `this_player` would be a guess about meaning of
-    exactly the kind decision 22 refuses.
+    exactly the kind of guess a name should not make.
 
     The refusals matter more than the fold, because a name lifted above a loop
     is one value standing for many.
@@ -453,8 +453,8 @@ class TestAGuardOnATemporary:
     twelve branches being emptied, so it stays. But it left the guard reading
     `hasOwnProperty(e, "K")` with nothing able to tell a cache from a save
     attribute, and **9 cache probes came out as membership tests**: the wording
-    decision 65 exists to avoid, because it says *does this key exist* where the
-    game is asking *has this been worked out yet*.
+    the wrong reading, because it says *does this key exist* where the game is
+    asking *has this been worked out yet*.
 
     So the guard looks up what the name is holding, which is what a reader does
     with the line above.
@@ -474,8 +474,8 @@ class TestAGuardOnATemporary:
         assert "if cache.DNSM.K is not set:" in out
 
     def test_a_guard_on_a_bound_save_attribute_reads_as_membership(self) -> None:
-        # The other half of decision 65: on an ordinary container the call
-        # really is asking whether a key is present.
+        # The other half: on an ordinary container the call really is asking
+        # whether a key is present.
         statements, _ = _parse(
             [
                 "e = save.Thing",
@@ -517,8 +517,8 @@ class TestAGuardOnATemporary:
 class TestAGuardWeldedIntoALoopCondition:
     """`for (i < N and (n = i++, keep_going)):` is a counted loop that stops.
 
-    The maintainer, on being shown one: *"n is literally just the i loop right?
-    It reads really weird."* It is. `n = i++` takes the old `i`, so `n` runs
+    `n` is the `i` loop under a second name. `n = i++` takes the old `i`, so `n`
+    runs
     0, 1, 2 … and `i` is only its successor -- two names counting one thing,
     with the loop's real question buried behind them. 8 rules carried one.
 
@@ -597,7 +597,7 @@ class TestNegatingACondition:
         assert negated('"a" not in save.X') == '"a" in save.X'
 
     def test_the_cache_wording_is_still_the_projects_own(self) -> None:
-        # Task 11's decision B: `X is not set`, never `not X is set`.
+        # `X is not set`, never `not X is set`.
         assert negated("cache.DNSM.K is set") == "cache.DNSM.K is not set"
         assert negated("cache.DNSM.K is not set") == "cache.DNSM.K is set"
 
@@ -611,10 +611,9 @@ class TestNegatingACondition:
 
 
 class TestTheScratchRegisterIsNamed:
-    """The maintainer: *"Should never use _ as a variable name ... _ is also
-    ambiguous to a human reader."*
+    """`_` is worse than ambiguous as a name.
 
-    It is worse than ambiguous. Every other one-letter name the compiler picks
+    Every other one-letter name the compiler picks
     says nothing; `_` says something, and the thing it says is false -- **267
     lines across 43 rules** read `_` after assigning it.
 

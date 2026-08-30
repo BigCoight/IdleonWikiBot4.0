@@ -98,7 +98,7 @@ class TestNamespaces:
 
     def test_an_id_the_game_never_named_resolves_to_none(self, both: Version) -> None:
         # Not to the id itself. Repeating it back would hide a real gap behind
-        # something that reads like an answer -- decision 22, in a new place.
+        # something that reads like an answer.
         assert ShippedNames.for_version(both).get(NameSource.ITEM, "shovel") is None
 
     def test_a_version_with_no_definition_tables_names_nothing(

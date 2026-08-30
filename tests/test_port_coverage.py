@@ -271,7 +271,7 @@ def test_generated_files_import_from_the_package(
 ) -> None:
     # The generator builds its imports out of string literals, so nothing type
     # checks them and no test that only reads field lines would notice. The
-    # collapse into one package (decision 102) moved every one of these and left
+    # collapse into one package moved every one of these and left
     # the generator emitting `from models.base import Model` -- code that has not
     # been importable since. Every import it writes is checked against what the
     # process can actually import.

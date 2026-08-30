@@ -37,10 +37,10 @@ class TestAnchors:
 
 
 class TestFolding:
-    """The width backstop, which lives in `logic.layout` since Task 33.
+    """The width backstop, which lives in `logic.layout`.
 
-    It stopped being the rule for a rule page when the read pass went in front
-    of it: `wrap(deep=True, width=WRAP)` breaks where a line holds two reads
+    It is the backstop and not the rule, because the read pass goes in front of
+    it: `wrap(deep=True, width=WRAP)` breaks where a line holds two reads
     and this catches whatever is still too wide.
     """
 

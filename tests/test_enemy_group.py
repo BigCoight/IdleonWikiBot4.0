@@ -4,8 +4,7 @@ What they have in common is that the game does not state the thing the wiki
 needs. A monster's drops are one section and a shared table's sources are the
 same data read backwards; a map's world is arithmetic on its index; the drops
 the engine splices in at run time are in no section at all. Each test below
-pins one of those readings, and several pin a defect in 3.0 that the reading
-was chosen to avoid.
+pins one of those readings, and several pin the failure the reading avoids.
 """
 
 from __future__ import annotations
@@ -94,8 +93,8 @@ class TestDrop:
         assert Drop.of(item=item, chance=1, quantity=1).kind is kind
 
     def test_a_card_pack_is_not_a_card(self) -> None:
-        # 3.0 tested the first four characters, so `CardPack6` matched `Card`
-        # and was given a card's drop-chance row that nothing ever read.
+        # Testing the first four characters matches `CardPack6` too, and gives
+        # a pack of cards a card's drop-chance row that nothing ever reads.
         assert Drop.of(item="CardPack6", chance=1, quantity=1).kind is DropKind.Item
 
     def test_the_games_n_a_becomes_no_quest(self) -> None:
@@ -151,8 +150,9 @@ class TestEnemyTables:
         assert [drop.item for drop in table.drops] == ["Crystal1", "COIN"]
 
     def test_the_crystal_drops_at_every_difficulty(self, build: BuildVersion) -> None:
-        # 3.0 attached it to `wolfA` alone. The engine picks the monster by
-        # difficulty first and splices afterwards, so B and C drop it too.
+        # The engine picks the monster by difficulty first and splices
+        # afterwards, so B and C drop it too; attaching it to `wolfA` alone
+        # carries half the drops.
         version = build(
             MonsterDrops={
                 "wolfA": [["COIN", "0.5", "10", "N/A"]],
@@ -251,9 +251,9 @@ class TestBossDetails:
         assert (repo.require("wolfB").health, repo.require("wolfB").defence) == (2, 5)
 
     def test_an_unnamed_attack_keeps_its_damage(self, build: BuildVersion) -> None:
-        # 3.0 keyed attacks by a hand-written name and padded the unknowns with
-        # the word "filler", so the duplicates collided and 19 of the game's 122
-        # damage values were discarded. `Boss4A` published two of its seven.
+        # Keying attacks by a hand-written name and padding the unknowns with
+        # the word "filler" makes the duplicates collide and discards 19 of the
+        # game's 122 damage values -- `Boss4A` publishing two of its seven.
         version = build(
             BossDetails=[
                 [[1, 1, 1], [1, 1, 1], [1, 1, 1], [1, 1, 1], [1], [1], [1]],
@@ -307,8 +307,9 @@ class TestMaps:
     def test_a_single_portal_map_reads_like_a_multi_portal_one(
         self, build: BuildVersion
     ) -> None:
-        # 3.0's parser flattened the two shapes differently and needed a comment
-        # apologising for it. The extracted section is the real structure.
+        # The extracted section is the real structure, so both shapes read the
+        # same way. A parser that flattens them differently needs a comment
+        # explaining itself.
         version = build(MapDetails=[[[21], [15, 273, 143], [603, 190, 0]], [[1, 0], [0, 100, 100], [562, 167, 0]]])
         repo = MapPortalsRepo.load(version)
         assert repo.require("0").portal_requirements == [21]
@@ -374,9 +375,9 @@ class TestEnemyNav:
         assert (repo.require("mushR").prev, repo.require("mushR").next) == ("mushG", None)
 
     def test_the_walk_does_not_end_on_a_padding_card(self, build: BuildVersion) -> None:
-        # 3.0 asked for the card at `order + 1` and got the set's padding, so
-        # six monsters were published with `next` pointing at "Blank" -- a
-        # monster that does not exist.
+        # Asking for the card at `order + 1` gets the set's padding, so six
+        # monsters come out with `next` pointing at "Blank" -- a monster that
+        # does not exist.
         version = build(
             CardStuff=[
                 [

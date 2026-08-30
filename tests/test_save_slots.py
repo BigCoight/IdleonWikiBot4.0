@@ -197,7 +197,7 @@ def test_a_slot_written_only_with_constants_is_not_proposed() -> None:
 
 
 def test_scratch_state_is_never_offered_as_a_name() -> None:
-    # `DNSM` is the developer's cache of calculated values (decision 65). That a
+    # `DNSM` is the developer's cache of calculated values. That a
     # value was computed before being stored is worth knowing and is not a name.
     assert _suggested(("DNSM",)) is None
     assert _suggested(("FamilyValuesMap", "MinigameHiscores")) == "MinigameHiscores"
@@ -314,9 +314,9 @@ def annotator(tmp_path: Path) -> Annotator:
 
 
 def test_a_confirmed_name_is_printed_inside_the_formula(annotator: Annotator) -> None:
-    # `_save_indexes` now holds the whole entry, not just its name -- Task 25
-    # added a proposed verdict that annotates differently, and telling the two
-    # apart needs the verdict, which only the entry carries.
+    # `_save_indexes` holds the whole entry, not just its name: a proposed
+    # verdict annotates differently, and telling the two apart needs the
+    # verdict, which only the entry carries.
     annotator._save_indexes = {
         ("OptionsListAccount", (369,)): SaveIndex(
             container="OptionsListAccount",
@@ -343,7 +343,7 @@ def test_a_slot_nobody_confirmed_keeps_its_bare_number(annotator: Annotator) -> 
 
 
 def test_a_shipped_table_never_names_a_save_slot(annotator: Annotator) -> None:
-    # Decision 76's finding, kept as a test. `save.Research[12]` is the player's
+    # `save.Research[12]` is the player's
     # research levels; entry 12 of the shipped `Research` table is a different
     # thing, and matching them by name mislabelled 13 slots out of 14.
     annotator._indexes = {("Research", 12): "Glimbo Cost"}
@@ -353,7 +353,7 @@ def test_a_shipped_table_never_names_a_save_slot(annotator: Annotator) -> None:
 
 
 # ----------------------------------------------------------------------
-# A slot is a path (Task 27)
+# A slot is a path
 # ----------------------------------------------------------------------
 
 
@@ -451,7 +451,7 @@ def _entry(container: str, path: tuple[int, ...], name: str) -> SaveIndex:
 
 
 def test_the_grab_bag_row_carries_no_name() -> None:
-    # Task 27's audit of the sixteen transcribed `Holes` entries. Fourteen name
+    # The sixteen transcribed `Holes` entries. Fourteen name
     # a row that means one thing; `Holes[11]` is read as owned jars, gloomie
     # kills, golem kills, a best score and three monument rounds, so it has no
     # name at that depth and its slots carry theirs instead.
@@ -461,7 +461,7 @@ def test_the_grab_bag_row_carries_no_name() -> None:
 
 
 # ----------------------------------------------------------------------
-# What the other route independently found (Task 29)
+# What the other route independently found
 # ----------------------------------------------------------------------
 
 
@@ -496,7 +496,8 @@ class TestCorroboration:
             assert entry.name and entry.write_evidence
 
     def test_a_slot_no_write_reaches_claims_no_corroboration(self) -> None:
-        # 26 are read but never written, which is Task 24's stated ceiling.
+        # 26 are read but never written, which is where write-inference
+        # stops.
         quiet = [e for e in save_indexes().values() if not e.corroborated_by]
         assert len(quiet) == 26
         assert not any(e.unmatched for e in quiet)

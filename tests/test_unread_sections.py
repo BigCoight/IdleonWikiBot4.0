@@ -56,14 +56,13 @@ def test_a_width_is_only_reported_when_every_row_shares_it() -> None:
 
 
 def test_the_skill_names_the_game_ships_agree_with_the_enum() -> None:
-    # `ExpType` was copied out of 3.0 by hand and had never been checked against
-    # anything. `SkillNames` is where those names actually come from, so the two
-    # are pinned together rather than one being trusted.
+    # `ExpType` is hand-written. `SkillNames` is where those names actually come
+    # from, so the two are pinned together rather than one being trusted.
     #
     # The enum is offset by one: the game's skill 0 is Mining, and `ExpType`
     # reserves 0 for the class level, which is not a skill. And `Choppin` is the
     # game's word in its skill panels where `Chopping` is its word in this list
-    # -- both are the game's, so the enum keeps the one 3.0 used.
+    # -- both are the game's, so the enum keeps the one it already has.
     from idleonwikibot.models.enums.exp_type import ExpType
     from idleonwikibot.repos.misc.skill_repo import SkillRepo
     from idleonwikibot.repos.version import Version

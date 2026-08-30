@@ -186,9 +186,8 @@ def test_the_maths_is_printed_whether_or_not_there_is_a_reading() -> None:
 
 
 def test_a_fragment_holding_two_bonuses_is_split_into_two_terms() -> None:
-    # This is the fix everything else in Task 21 rests on. While the companion
-    # and the card bonus shared a line, the line could not say that only one of
-    # them was new and the other had merely moved.
+    # While the companion and the card bonus share a line, the line cannot say
+    # that only one of them is new and the other has merely moved.
     assert reading.terms(CRYSTAL_ADDED) == [
         "+ Companions(171 = Armadillo)",
         "+ CardBonus(14 = + { % Crystal Mob Spawn Chance)",

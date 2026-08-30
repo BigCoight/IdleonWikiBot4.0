@@ -67,7 +67,7 @@ def test_a_field_is_labelled_the_way_the_model_names_it() -> None:
 
 def test_a_placeholder_field_keeps_its_own_name() -> None:
     # `x1` says nobody knows what the column holds. "X 1" would make that
-    # admission look like a name, which is decision 22's failure exactly.
+    # admission look like a name.
     assert style_for("CardRepo").label("x1") == "x1"
 
 
@@ -126,8 +126,9 @@ def test_a_model_may_rename_a_field_and_leave_one_out() -> None:
 
 
 def test_a_model_that_hides_a_field_hides_it_and_says_so() -> None:
-    # 3.0's intToWiki filtered, so a field nobody had listed changing was
-    # invisible. Here the declaration decides naming and order, never whether a
+    # A declaration that lists which fields render makes a change to a field
+    # nobody listed invisible. Here the declaration decides naming and order,
+    # never whether a
     # change is shown -- what it leaves out is counted in its place.
     style = style_of_model(_Labelled, "Labelled")
     assert style.hidden == frozenset({"internal"})
@@ -152,9 +153,9 @@ def test_nothing_is_hidden_unless_a_model_says_so() -> None:
 
 
 def test_a_field_one_capture_does_not_have_is_reported_as_such() -> None:
-    # Task 18 added `frames` to the asset model. Comparing a capture from
-    # before it against one from after read `None != None` as equal, so 18,311
-    # rows reported themselves changed with nothing underneath.
+    # A field added to the asset model makes a comparison across the change
+    # read `None != None` as equal, so 18,311 rows report themselves changed
+    # with nothing underneath.
     diff = diff_keyed(
         cards({"A0": {"x1": 1}}), cards({"A0": {"x1": 1, "frames": None}})
     )
@@ -166,7 +167,7 @@ def test_a_field_one_capture_does_not_have_is_reported_as_such() -> None:
 
 def test_rows_that_differ_only_in_shape_are_counted_on_the_summary() -> None:
     # Otherwise a build that added a field to a model reads as a patch that
-    # changed every row of it -- which is decision 96's whole subject.
+    # changed every row of it, which is what a format version exists to say.
     rows = {f"A{n}": {"x1": 1} for n in range(5)}
     diff = diff_keyed(
         cards(rows), cards({key: {**row, "frames": None} for key, row in rows.items()})
@@ -224,8 +225,8 @@ def test_a_rule_with_no_before_and_after_is_listed_rather_than_given_a_heading()
 
 
 def test_the_page_carries_no_format_of_its_own() -> None:
-    # Decision 44: the changelog must stay renderable without a server. The way
-    # that is kept true is that a page holds no pipes, no angle brackets and no
+    # The changelog stays renderable without a server. The way that is kept
+    # true is that a page holds no pipes, no angle brackets and no
     # wiki markup -- so the same page serves the terminal, the document and the
     # app.
     diff = diff_keyed(
@@ -393,7 +394,7 @@ def test_a_row_keyed_by_a_number_is_headed_by_its_name() -> None:
 
 def test_a_model_that_declares_no_title_still_uses_the_shipped_name() -> None:
     # Derived by default, declared by exception. `display_name` is where a
-    # shipped name is stored (decision 119), so nothing had to be declared for
+    # shipped name is stored, so nothing had to be declared for
     # the seventy-one repositories that already worked.
     assert style_for("CardRepo").title_field == "displayName"
     assert style_for("AssetRepo").title_field == "displayName"
@@ -402,7 +403,7 @@ def test_a_model_that_declares_no_title_still_uses_the_shipped_name() -> None:
 def test_only_the_models_that_need_it_declare_a_title() -> None:
     # `Asset.name` is the file's stem on 13,059 rows and disagrees with its own
     # `display_name` on 5,252, so a derivation that read any field called
-    # `name` would head thousands of rows with a filename -- decision 22.
+    # `name` would head thousands of rows with a filename.
     declared = sorted(
         name for name, style in styles().items() if style.title_field != "displayName"
     )
@@ -428,7 +429,7 @@ def _rendered(page: changelog.Page) -> str:
 
     The page structure carries no format of its own, so it has three readers and
     only two of them are in this module. Reaching the third here rather than
-    through a running server is what decision 44 keeps possible.
+    through a running server is what that keeps possible.
     """
     from idleonwikibot.core.app.server import _env
 
@@ -553,7 +554,7 @@ def test_a_field_another_comparison_answers_is_counted_and_pointed_at() -> None:
     # comparison holds every one of them and 18 more, matched on content -- so
     # the page was a weaker restatement of section four, 2,903 lines long.
     # Declared by the model, never derived, and counted rather than hidden
-    # (decision 147).
+    #.
     style = style_of_model(_Sized, "Sized")
     assert style.reported_by == {"size": "somewhere better"}
     rows = [

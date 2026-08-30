@@ -1,8 +1,8 @@
 """Tests for the six item repositories `SpecificItemRepo` is built on.
 
-Each one is small. What they have in common is that 3.0 read them in a way that
-depended on the order it happened to read things in, or that turned a value it
-could not parse into a number, and the tests here pin the readings that replace
+Each one is small. What they have in common is a reading that would otherwise
+depend on the order things are read in, or turn a value that cannot be parsed into
+a number. The tests here pin the readings that replace
 that.
 """
 
@@ -51,8 +51,8 @@ def build(tmp_path: Path) -> BuildVersion:
 class TestStorageOrder:
     def test_only_the_two_ordering_groups_are_read(self, build: BuildVersion) -> None:
         # The section's third group is the material-bag capacity ladder: rows of
-        # sixteen numbers with no bag name in them. 3.0 read groups 0 and 1 by
-        # index and never said why.
+        # sixteen numbers with no bag name in them. The two wanted groups are
+        # named, not read by bare index.
         version = build(
             PlayerCapacities=[
                 [["0", "1", "InvBag1"]],
@@ -134,9 +134,9 @@ class TestRecipes:
         ]
 
     def test_a_recipe_loop_is_reported_not_followed(self, build: BuildVersion) -> None:
-        # 3.0 had no guard and stopped only on a recipe literally named
-        # "FillerMaterial", which 1.19 no longer ships. A genuine loop would
-        # have recursed until the interpreter gave up.
+        # Stopping on a recipe literally named "FillerMaterial" stops on a name
+        # the game no longer ships, and a genuine loop then recurses until the
+        # interpreter gives up.
         version = build(
             ItemToCraftNAME=[["A", "B"]],
             ItemToCraftCostTYPE=[[[["B", "1"]], [["A", "1"]]]],
@@ -161,9 +161,9 @@ class TestCardDropChance:
         return version
 
     def test_the_highest_chance_across_sources_wins(self, build: BuildVersion) -> None:
-        # 3.0 kept whichever it read last, which was the dungeon pass. 20 cards
-        # were published at 0 that way, because a dungeon entry of 0 overwrote
-        # the overworld monster that really does drop them.
+        # Keeping whichever is read last publishes 20 cards at 0, because the
+        # dungeon pass comes last and a dungeon entry of 0 overwrites the
+        # overworld monster that really does drop them.
         version = self.make(
             build,
             MonsterDrops={"frogG": [["CardsA2", "0.01", "1", "N/A"]]},
@@ -172,8 +172,8 @@ class TestCardDropChance:
         assert CardDropChanceRepo.load(version).require("CardsA2").drop_chance == 0.01
 
     def test_a_card_pack_is_not_a_card(self, build: BuildVersion) -> None:
-        # 3.0 tested the first four characters, so `CardPack6` -- a pack, not a
-        # card -- got a drop-chance row nothing ever looked up.
+        # Testing the first four characters gives `CardPack6` -- a pack, not a
+        # card -- a drop-chance row nothing ever looks up.
         version = self.make(
             build, MonsterDrops={"springEvent1": [["CardPack6", "1", "1", "N/A"]]}
         )
@@ -238,9 +238,9 @@ class TestCards:
     def test_a_resource_node_card_is_named_after_what_it_yields(
         self, build: BuildVersion
     ) -> None:
-        """The maintainer, 2026-08-26: *"the enemies that are technically ore
-        piles"*. The copper vein registers as a monster called `Copper` and its
-        card is the `Copper Ore` card.
+        """The enemies that are technically ore piles. The copper vein
+        registers as a monster called `Copper` and its card is the `Copper Ore`
+        card.
 
         The game says which is which in the registration's own `Type`, so this
         is a lookup rather than a preference. Asking the item table first got

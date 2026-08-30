@@ -83,7 +83,7 @@ def test_spare_artwork_past_the_end_of_a_table_stays_unnamed(
     assert by_name(assets, "NjJupg46").display_name == "Optimal Optometry"
     assert by_name(assets, "NjJupg50").display_name is None
     # 47 to 49 are inside the table and still unnamed: the game calls those
-    # three upgrades `UNDER CONSTRUCTION`, which decision 129's guard refuses
+    # three upgrades `UNDER CONSTRUCTION`, which the placeholder guard refuses
     # the same way it refuses `DONTFILL`. That is a different thing from
     # running off the end of the table, and the catalogue says so by leaving
     # both `None` -- the distinction lives in `reports/unnamed-images.md`.
@@ -123,7 +123,7 @@ def test_a_display_name_that_is_the_id_spelled_back_is_not_a_name(
 ) -> None:
     # `CardsA0`'s row in the item table is called `CardsA0`. Taking it left the
     # picture named after itself and stopped the card families ever being asked
-    # -- decision 22 in the one place it had not reached (decision 129).
+    # -- the id spelled back is not a name.
     asset = by_name(assets, "CardsA0")
     assert asset.named_by is NamedBy.Family
     assert asset.display_name == "Green Mushroom Card"

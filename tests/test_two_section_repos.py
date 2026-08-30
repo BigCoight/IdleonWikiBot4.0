@@ -89,8 +89,8 @@ class TestIslands:
     def test_the_column_that_is_not_a_number_keeps_its_text(
         self, build: BuildVersion
     ) -> None:
-        # Two of the 17 rows read `4.6.3` and `9.11`. 3.0 typed this numeric and
-        # its own numeric type swallowed both as -1.
+        # Two of the 17 rows read `4.6.3` and `9.11`, so a numeric type
+        # swallows both.
         version = build(IslandInfo=[island(clouds="4.6.3")], IslandInfobox=[[0, 0, 0]])
         assert IslandInfoRepo.load(version).require("Safari Island").x1 == "4.6.3"
 
@@ -112,8 +112,8 @@ class TestStarSigns:
     def test_a_sign_with_no_interface_row_is_reported_not_raised(
         self, build: BuildVersion
     ) -> None:
-        # 3.0 searched the second section with `next(filter(...))`, which raises
-        # StopIteration and takes the whole build down.
+        # A `next(filter(...))` over the second section raises StopIteration
+        # and takes the whole build down.
         version = build(
             StarSigns=[["Lonely", "+1%_Damage", "_", "_"]], SSignInfoUI=[]
         )
@@ -122,7 +122,7 @@ class TestStarSigns:
         assert any("no SSignInfoUI row" in problem for problem in version.warnings)
 
     def test_the_bonus_lines_stay_a_list(self, build: BuildVersion) -> None:
-        # 3.0 joined them with spaces into one string that cannot be split again.
+        # Joined with spaces they are one string that cannot be split again.
         # The game's blank `_` pads the unused slots and is left out.
         version = build(
             StarSigns=[["Two", "+1%_Damage", "+3_STR", "_"]],

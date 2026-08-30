@@ -42,8 +42,8 @@ def test_the_committed_directories_are_where_they_are_said_to_be() -> None:
 
 
 def test_the_overrides_are_inside_the_package() -> None:
-    # Decision 115. Being hand-edited was the argument for the root, and it loses
-    # to these being data the package needs in order to run -- like `templates/`,
+    # Being hand-edited is an argument for the root, and it loses to these
+    # being data the package needs in order to run -- like `templates/`,
     # which the test below pins for the same reason. Asserting existence alone
     # would not have caught the move: the files exist either way.
     assert paths.OVERRIDES_DIR.parent == paths.PACKAGE_ROOT
@@ -60,15 +60,15 @@ def test_the_release_fragments_live_with_the_task_material() -> None:
 def test_the_changelog_page_is_written_beside_that_builds_other_output(
     tmp_path: Path,
 ) -> None:
-    """The maintainer's call, amending decision 115.
+    """Where the patch notes go.
 
-    The patch notes are output like everything else ``update`` writes, so they
+    They are output like everything else ``update`` writes, so they
     are neither committed nor given a directory of their own; each page sits with
     the ``repo/``, ``list/``, ``ts/`` and ``logic/`` of the same build.
 
     Taking the export root rather than a changelog root is what makes that true
     by construction -- with two roots the page can be written somewhere the
-    export is not, and a report nobody finds is decision 28 undone quietly.
+    export is not, and a report nobody finds accumulates nothing.
     """
     from idleonwikibot.core.diff.changelog import PatchPages
     from idleonwikibot.core.store.report import Changelog, write_markdown
@@ -102,8 +102,8 @@ def test_templates_are_inside_the_package_and_not_beside_it() -> None:
     # They are shipped with the code, so they move with it. If this ever became
     # `REPO_ROOT / "templates"` the app would serve nothing from a fresh clone.
     #
-    # Task 40 moved them from `PACKAGE_ROOT / "templates" / "app"` down beside
-    # the one package that renders them, so this asks for containment rather
+    # They sit beside the one package that renders them, so this asks for
+    # containment rather
     # than for a direct parent -- the claim being pinned is "shipped with the
     # code", and that is what containment says. The depth is app/'s business.
     assert paths.PACKAGE_ROOT in paths.TEMPLATES_ROOT.parents
@@ -111,8 +111,8 @@ def test_templates_are_inside_the_package_and_not_beside_it() -> None:
 
 
 def test_the_reports_are_inside_the_package_and_the_manual_is_not() -> None:
-    # Task 40 split the two. `docs/` is the manual -- how to use this and how it
-    # works -- and a reader who wants that never needs `unknown-indexes.md`.
+    # `docs/` is the manual -- how to use this and how it works -- and a reader
+    # who wants that never needs `unknown-indexes.md`.
     # Asserting both sides, because the split only means something if the
     # generated reports stay out of the manual: a tool re-pointed at DOCS_ROOT
     # would rebuild the pile this separated, and every file exists either way.
