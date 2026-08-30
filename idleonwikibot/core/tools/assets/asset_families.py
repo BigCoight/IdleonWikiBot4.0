@@ -74,6 +74,12 @@ class Family:
     #: is the game saying which table the index counts through, so it is the one
     #: candidate worth acting on without a human check.
     by_section: list[str] = field(default_factory=list)
+    #: How many rows each of those repositories holds. **A surplus is a
+    #: question, not a rounding error.** The size test admits a family up to
+    #: four files larger than its table, which on a six-row table is a family
+    #: two thirds too big -- so the report prints both numbers and only calls a
+    #: candidate settled where they are equal.
+    by_section_rows: dict[str, int] = field(default_factory=dict)
     #: Repositories holding exactly as many rows as the family has members.
     same_size: list[str] = field(default_factory=list)
     #: Repositories whose name reads like the prefix, as (name, score).
@@ -307,6 +313,7 @@ def match_repositories(found: dict[str, Family], version: Version) -> None:
         for name, tokens, size, sections in profiles:
             if sections & set(family.reads) and _covers(family.members, size):
                 family.by_section.append(name)
+                family.by_section_rows[name] = size
             if size == family.members:
                 family.same_size.append(name)
             score = SequenceMatcher(None, family.prefix.lower(), name.lower()).ratio()
@@ -326,7 +333,10 @@ def main() -> None:
     # Imported here, not at module level: the report reads `Family` from this
     # module, so a module-level import back the other way is a cycle. The
     # dependency runs reporter -> gatherer, and only the entry point needs both.
-    from idleonwikibot.core.tools.assets.asset_family_report import write_report
+    from idleonwikibot.core.tools.assets.asset_family_report import (
+        answered_outright,
+        write_report,
+    )
 
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--version", default="1.19")
@@ -356,12 +366,14 @@ def main() -> None:
         found, confirmed, paths.REPORTS_ROOT / "asset-families.md", settled
     )
 
+    # The same test the report applies: a family with more files than its
+    # table has rows is a question, not an entry to paste.
     ready = [
         f
         for f in found.values()
         if f.prefix not in confirmed
         and f.prefix not in settled
-        and f.by_section
+        and answered_outright(f)
         and f.offset is not None
     ]
     if ready:
