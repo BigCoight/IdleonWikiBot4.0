@@ -53,6 +53,6 @@ class PetStatRepo(Repository[PetStat]):
         Worlds 5 to 8 are one padding row each and nothing else. Kept in the
         ordered view because the game indexes these groups by position, and out
         of the keyed one because several rows sharing the key `_` would collide
-        (decision 9).
+       .
         """
         return key == "_"

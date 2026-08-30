@@ -14,9 +14,9 @@ class EnemyTableRepo(Repository[EnemyTable]):
     """``MonsterDrops``, plus the eight drops the engine splices onto monsters.
 
     Those eight are the two boss crystals at all three difficulties and the two
-    DNA guns. 3.0 carried four of them, attaching each crystal to the easiest
-    difficulty only; the engine picks the monster by difficulty first and
-    splices afterwards, so all three drop it. Decision 112.
+    DNA guns. **All three difficulties drop the crystal**: the engine picks the
+    monster by difficulty first and splices afterwards, so attaching each
+    crystal to the easiest difficulty alone carries four of the eight.
     """
 
     sections = ("MonsterDrops",)

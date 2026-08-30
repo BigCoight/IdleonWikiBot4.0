@@ -12,9 +12,8 @@ point for a person, not a verdict -- plenty of what it lists is interface
 scaffolding that no wiki would ever show.
 
 **The shape hint is a hint.** Where a section's rows are all the same width, the
-report says which existing models read rows of that width. Decision 24 is the
-standing warning here: a width match is a coincidence until somebody reads the
-contents. It is offered because it costs nothing and occasionally saves an hour
+report says which existing models read rows of that width. **A width match is a
+coincidence until somebody reads the contents.** It is offered because it costs nothing and occasionally saves an hour
 -- `ArmoryUpg` is ten columns wide, and so are the three levelled-upgrade tables
 already ported -- and never as a reason to bind anything.
 """
@@ -175,7 +174,7 @@ def render(found: list[Unread], version: str) -> str:
         "**A width match is a hint and nothing more.** Where every row of a table",
         "is the same width, the models that read rows of that width are named --",
         "it costs nothing and occasionally saves an hour. It is not a reason to",
-        "bind anything: decision 24 counted 127 asset families matching some",
+        "bind anything: 127 asset families match some",
         "table's row count exactly, and nearly all of it meant nothing.",
         "",
         "| Table | Rows | Shape | First row |",

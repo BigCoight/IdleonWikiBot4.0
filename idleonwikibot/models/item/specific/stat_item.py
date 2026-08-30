@@ -20,7 +20,7 @@ class StatItem(BaseItem):
 
     The stat names are 4.0's rather than the game's shouted ``STR``/``AGI``:
     the game's spelling is kept where the field is *parsed* (`EquipBlock`) and
-    dropped where it is *published*, which is decision 15's rule.
+    dropped where it is *published*.
     """
 
     level_req_to_craft: Count | None = None

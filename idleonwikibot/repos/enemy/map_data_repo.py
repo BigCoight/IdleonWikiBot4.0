@@ -20,8 +20,8 @@ class MapDataRepo(Repository[MapData]):
 
     A monster on several maps goes through ``append`` rather than ``add`` for the
     repeats, so the base class does not report ~200 duplicate keys. An enemy with
-    two maps is ordinary; drowning the problem list would hide the ones that are
-    not. Decision 114.
+    two maps is ordinary; drowning the problem list would hide the ones that
+    are not.
     """
 
     sections = ("MapAFKtarget",)
@@ -46,9 +46,9 @@ class MapDataRepo(Repository[MapData]):
             if index >= len(self.maps):
                 # The same guard as the one above, for the other table this
                 # reads by position. `MapAFKtarget` outruns `MapName` on builds
-                # older than about 1.05, and reaching past the end raised
-                # IndexError -- which killed an unattended sweep of the depot's
-                # history on 2026-08-28 rather than costing it one row.
+                # older than about 1.05, and reaching past the end raises
+                # IndexError -- which kills an unattended sweep of the depot's
+                # history rather than costing it one row.
                 self.version.problem(
                     f"MapAFKtarget[{index}] has no map: MapName holds "
                     f"{len(self.maps)}"

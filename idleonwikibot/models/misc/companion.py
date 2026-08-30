@@ -9,11 +9,10 @@ from idleonwikibot.models.types import Count, DisplayText, Numeric, ShippedName
 class Companion(Model):
     """One row of the game's CompanionDB data.
 
-    ``id`` is the monster's registration key, not text a player ever sees. It was
-    typed as display text until Task 10, which despaces -- so ``fm_frog`` was
-    stored and keyed as ``fm frog`` and matched nothing in the monster table.
-    Two companions were reported as having no shipped name on that basis; they
-    are `Abacus Frog` and `Bin Goosey`.
+    ``id`` is the monster's registration key, **not text a player ever sees**.
+    Typing it as display text despaces it, so ``fm_frog`` is stored and keyed as
+    ``fm frog`` and matches nothing in the monster table -- which reports
+    `Abacus Frog` and `Bin Goosey` as having no shipped name.
     """
 
     id: str = column(0)

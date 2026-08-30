@@ -166,9 +166,8 @@ def scale_families() -> frozenset[str]:
 
     2,244 files say so in their own name by ending ``_x1``. These do not: the
     developer spelled the same idea differently, so ``CardsA0.png`` is the 1x
-    copy of ``2CardsA0.png`` and nothing in either filename says so. The
-    maintainer, 2026-08-26, on the whole ``Cards*`` half: *"just bad naming on
-    the developer"*.
+    copy of ``2CardsA0.png`` and nothing in either filename says so. The whole
+    ``Cards*`` half is that: a naming the game is simply inconsistent about.
 
     Listed as exact prefixes rather than a pattern. A wildcard over ``Cards``
     would take ``CardsBorder`` and ``CardsBlank`` with it, and pictures missing
@@ -197,8 +196,8 @@ def sprite_groups() -> dict[str, str]:
     the automatic clustering, and for the same reason: the entries worth writing
     are the ones the automatic answer gets wrong.
 
-    Needs no evidence, for decision 124's reason: a grouping cannot be wrong
-    about the game, only about what is useful. And it has to be hand-written --
+    Needs no evidence, because a grouping cannot be wrong about the game, only
+    about what is useful. And it has to be hand-written --
     `CompanionRepo` lists 73 ordinary monsters that happen to be available as
     companions, so keying on it would file every rift monster under Companion.
 
@@ -237,8 +236,8 @@ def _grid_entries() -> list[tuple[tuple[str, str], int, int]]:
 
     Keyed by ``(monster, sheet)``, where ``sheet`` is the optional file stem and
     ``""`` means "whichever sheet this monster has". **A monster can have more
-    than one** -- `ghost` ships two on 1.20a, which decision 99 already handles
-    for the filenames -- so an entry without a stem covers a monster with one
+    than one** -- `ghost` ships two on 1.20a, and the filenames already handle
+    that -- so an entry without a stem covers a monster with one
     sheet and would be ambiguous for a monster with two.
 
     Raises:
@@ -316,10 +315,10 @@ def sprite_sheets() -> dict[str, str]:
     The game does not say this anywhere. It ships a list of animations and a
     pile of numbered pictures, and the only thing joining them is **position**
     -- so the derived answer is only as good as the reader's ability to walk the
-    animation list without missing an entry. It could not: decision 139 is the
-    58 sheets that carried another monster's name because of it, and
-    `extract.resources` now stops rather than guessing on. This file is how the
-    ones past that stop get their names back.
+    animation list without missing an entry. **A list that slips by one puts 58
+    sheets under other monsters' names**, so `extract.resources` stops where it
+    loses count rather than guessing on, and this file is how the ones past that
+    stop get their names back.
 
     **An entry always wins**, the same rule as `sprite_grids` beside it. The
     entries worth writing are the ones the derived answer gets wrong, and a file
@@ -435,14 +434,14 @@ class SaveIndex:
     evidence: str
     #: The *other* route, where it independently reached this same slot. The
     #: name still comes from :attr:`source` alone; this says who else got here.
-    #: Two routes agreeing is the strongest evidence this atlas has, and until
-    #: 2026-08-28 it was computed on every report run and written down nowhere.
+    #: Two routes agreeing is the strongest evidence this atlas has, so it is
+    #: written down rather than recomputed on every report run and discarded.
     corroborated_by: str = ""
     #: What that other route found, in its own words, so a reader can weigh it.
     write_evidence: str = ""
     #: True when the corroborating route's evidence shares no word with
-    #: :attr:`name`. Deliberately a weak test -- Task 24 measured that most of
-    #: what it raises is compatible, because the container a value came from is
+    #: :attr:`name`. Deliberately a weak test: most of what it raises is
+    #: compatible, because the container a value came from is
     #: often the *system* a slot belongs to rather than the slot's own meaning.
     #: It is a prompt to look, never a contradiction, and neither side of one is
     #: quietly preferred.
@@ -702,8 +701,8 @@ def boss_attacks() -> dict[str, tuple[str, ...]]:
     """Boss prefix -> the identified attack names, by position.
 
     Short lists are normal and are not padded. The game ships damage numbers
-    with no names, so an attack nobody has identified simply has no entry --
-    decision 113 keeps its damage and leaves the name off.
+    with no names, so an attack nobody has identified simply has no entry: the
+    damage is kept and the name is left off.
     """
     table = load("enemy_tables")["boss_attacks"]
     return {str(k): tuple(str(v) for v in names) for k, names in table.items()}

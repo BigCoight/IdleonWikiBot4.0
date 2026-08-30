@@ -20,14 +20,13 @@ class UsesRepo(Repository[ItemUses]):
     """Every item, with every place that asks for it, keyed by internal name.
 
     The inverse of `SourceRepo`: where that says what gives an item out, this
-    says what takes it in. A fourth aggregator, which decision 56 does not name
-    because 3.0's version added no knowledge -- it is a pure inversion of data
-    already exported.
+    says what takes it in. A fourth aggregator, and the only one that adds no
+    knowledge: it is a pure inversion of data already exported.
 
-    It is ported anyway for decision 56's reason: the join belongs where it can
-    fail loudly. But it carries **references only** -- which repository, which
-    row, how many -- and not the rendered names 3.0 stored beside them, because
-    a display name copied here is a second copy to keep right.
+    It exists anyway because the join belongs where it can fail loudly. But it
+    carries **references only** -- which repository, which row, how many -- and
+    not the rendered names, because a display name copied here is a second copy
+    to keep right.
 
     **Only components that name an item are indexed.** A recipe or a bubble can
     ask for a meal, a liquid, a spice or a quantity of jade, and

@@ -31,7 +31,7 @@ class PetStat(Model):
 
     #: Which world's group the row sits in.
     world: Count
-    #: The monster's shipped name (decision 109).
+    #: The monster's shipped name.
     display_name: ShippedName = None
 
     class Meta:

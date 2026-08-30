@@ -24,7 +24,7 @@ UNNAMED_CARD = "FILLER"
 #: hand-written table of three crystal ids, which had gone stale -- `Crystal4`,
 #: `Crystal5` and `Crystal6` arrived later and were published as `Magma Geode`,
 #: `Spirit Diamond` and `Gem to W7`, gemstones that merely share an id with
-#: them. That is decision 117's collision, live in the export.
+#: them -- the game's two id namespaces colliding, live in the export.
 RESOURCE_TYPES = frozenset({"Ore", "Tree", "Fish", "Bug"})
 
 
@@ -35,7 +35,7 @@ class CardRepo(Repository[Card]):
     already carried by the first letter of its id -- ``A0`` is the first card of
     set A -- so the sets are flattened and the id kept as the key.
 
-    **This is where a card's name is worked out** (decision 130). It used to sit
+    **This is where a card's name is worked out**. It used to sit
     in `SpecificItemRepo`, which is one of three places that want it: the item
     export, the card export, and `AssetRepo`'s family route, which reaches a card
     through `2CardsA7.png`. A rule with this many exceptions -- crystals, ore
@@ -91,7 +91,7 @@ class CardRepo(Repository[Card]):
         The card's own display name is a placeholder in the item table, so the
         name comes from whatever the card depicts -- and **which namespace that
         is comes from the game, not from trying one and then the other**. 58 of
-        273 card subjects exist in both namespaces (decision 117's collision),
+        273 card subjects exist in both namespaces,
         and asking the item table first got 52 of them right and six wrong. The
         registration's own `Type` says which is which.
 

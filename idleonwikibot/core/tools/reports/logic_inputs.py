@@ -7,11 +7,11 @@ nothing of them but ``t`` and ``i``. Measured over 1.20a: **1,947 inputs across
 ``save.Atoms[floor(t)]`` has to work out what ``t`` is before anything else on
 the page can be read.
 
-This tool proposes. It never binds. Decision 22 is why: a minified name is not a
-name, and a confidently wrong *good-looking* name is worse than ``t``, because
-``t`` at least admits it is unidentified. So the output is a ranked list with the
-evidence beside it in ``reports/logic-inputs.md``, and the maintainer confirms what
-survives into ``overrides/logic_inputs.toml``. Same cycle as the index atlas and
+This tool proposes. It never binds. A minified name is not a name, and a
+confidently wrong *good-looking* name is worse than ``t``, because ``t`` at least
+admits it is unidentified. So the output is a ranked list with the evidence beside
+it in ``reports/logic-inputs.md``, and a person confirms what survives into
+``overrides/logic_inputs.toml``. Same cycle as the index atlas and
 the asset families: a tool proposes, a human confirms, and the confirmed answer
 makes the next round's evidence better.
 
@@ -56,8 +56,8 @@ REPORT = paths.REPORTS_ROOT / "logic-inputs.md"
 #: Where confirmed names live. Written by hand, never by this tool.
 OVERRIDE = paths.OVERRIDES_DIR / "logic_inputs.toml"
 
-#: How many proposals one round puts in front of the maintainer. Twenty is the
-#: figure the asset families settled on, and a short round is the right outcome
+#: How many proposals one round puts in front of a reviewer. The same figure the
+#: asset families use, and a short round is the right outcome
 #: when the evidence runs out rather than a reason to loosen the evidence.
 ROUND = 20
 
@@ -70,7 +70,7 @@ _PREFIXES = ("save.", "cache.", "CustomLists.", "CustomMaps.")
 #:
 #: The prefix is **required**, not optional. Without it `e[t]` reads as evidence
 #: that `t` indexes a container called `e`, and `e` is whatever the compiler last
-#: parked there -- a minified name is not a name (decision 22). The four
+#: parked there -- a minified name is not a name. The four
 #: containers below are the only ones the logic reads out of.
 _INDEXED = r"((?:save|cache|CustomLists|CustomMaps)\.[A-Za-z_]\w*)\[(?:floor\(|round\()?{name}\)?\]"
 
@@ -118,7 +118,7 @@ class Proposal:
 
     @property
     def proposed(self) -> str | None:
-        """A name to put in front of the maintainer, or None with nothing to go on."""
+        """A name to put in front of a reviewer, or None with nothing to go on."""
         container = self.container
         if container is None:
             return None
@@ -167,8 +167,8 @@ def _call_arguments(rules: dict[str, RuleRecord]) -> dict[tuple[str, int], list[
 
     A call reads ``Function("Key", t, i)``: the first argument selects the branch
     and the rest are the inputs, in order, so argument *n + 1* is input *n*. That
-    is the same off-by-one decision 59 records for why the dispatch key is not
-    counted among a rule's inputs.
+    is the same off-by-one that keeps the dispatch key out of a rule's
+    inputs.
     """
     out: dict[tuple[str, int], list[str]] = {}
     for record in rules.values():
@@ -295,7 +295,7 @@ def main() -> None:
 
 
 def _confirmed() -> int:
-    """How many names the maintainer has confirmed so far."""
+    """How many names have been confirmed so far."""
     if not OVERRIDE.is_file():
         return 0
     import tomllib

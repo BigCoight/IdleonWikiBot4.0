@@ -14,8 +14,8 @@ from idleonwikibot.models.types import ShippedName
 class Enemy(Model):
     """A monster, joined to everything keyed by its registration name.
 
-    An aggregator in decision 56's sense: the join lives where it can fail
-    loudly rather than being left to whatever reads the export. Every part is
+    An aggregator: the join lives where it can fail loudly rather than being
+    left to whatever reads the export. Every part is
     optional because not every monster has one -- only 18 are bosses, and a
     monster with no map is a real thing the tables disagree about.
     """

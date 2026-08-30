@@ -22,7 +22,7 @@ class StampData(Model):
     Packed into the stamp's first description line as thirteen comma-separated
     values. Five of them are named -- the rest are curve coefficients nothing in
     the bundle reads by a name, so they keep their positions rather than being
-    given invented meanings (decision 22).
+    given invented meanings.
     """
 
     effect: str

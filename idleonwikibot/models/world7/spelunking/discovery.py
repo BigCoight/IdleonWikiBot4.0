@@ -17,7 +17,7 @@ class SpelunkingDiscovery(Model):
     Four of the eight columns are unnamed. Nothing in the bundle labels them and
     3.0 did not name them either, so they keep neutral names and are asked about
     in `reports/questions-for-the-developer.md` -- a minified position is not a name
-    and a confident wrong one is worse (decision 22).
+    and a confident wrong one is worse.
     """
 
     #: Which tunnel turns this rock up. The group's position in the section.

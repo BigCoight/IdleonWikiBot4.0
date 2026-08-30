@@ -12,8 +12,8 @@ class Source(Model):
 
     3.0 had seven near-identical `Source` subclasses whose only difference was
     the wikitext each rendered. Rendering is not a model's job here, so this is
-    one model with a `kind` -- the same answer decision 111 gave for drops, and
-    for the same reason.
+    one model with a `kind`, the same as the drop tables and for the same
+    reason: identical fields do not earn separate classes.
 
     ``reference`` is whatever identifies the source within its kind: a monster's
     name for a drop, a shop's map index for a purchase, an NPC's name for a

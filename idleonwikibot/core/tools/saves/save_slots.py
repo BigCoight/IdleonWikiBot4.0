@@ -22,8 +22,8 @@ on:
 
 Nothing here binds anything. Proposals go to ``reports/save-slots.md`` for a person
 to confirm into ``overrides/save_indexes.toml``, and only a confirmed name is
-ever printed inside a formula -- decision 22, because ``OptionsListAccount[42]``
-admits it is unidentified and ``dailyResetHour`` does not.
+ever printed inside a formula, because ``OptionsListAccount[42]`` admits it is
+unidentified and ``dailyResetHour`` does not.
 """
 
 from __future__ import annotations
@@ -79,7 +79,7 @@ class Proposal:
     kind: str
     #: A suggested name, or ``None``. Only a value-write or a transcription
     #: suggests one; a counter says something is counted and not what, and
-    #: inventing a name from that is decision 24's failure in a new place.
+    #: inventing a name from that is a coincidence dressed as a finding.
     name: str | None
     #: The named things the writes read, e.g. ``("FamilyValuesMap",
     #: "MinigameHiscores")``.
@@ -200,7 +200,7 @@ def _foreign_sources(writes: list[SlotWrite], container: str) -> tuple[str, ...]
 
 
 #: The developer's scratch state. `DNSM` is a cache of calculated values, not
-#: save data (decision 65), and `Dummy` is this codebase's word for a temporary.
+#: save data, and `Dummy` is this codebase's word for a temporary.
 #: A slot filled from one of these is filled from something with no name of its
 #: own, so the write is evidence of where to look and not a name to take.
 SCRATCH = ("DNSM", "DummyNumbersStatManager", "Dummy")
@@ -220,7 +220,7 @@ def _suggested(sources: tuple[str, ...]) -> str | None:
     Nothing is suggested when that last source is scratch state. ``x[211] =
     DNSM.something`` says the value was computed and cached before being stored,
     which is worth knowing and is not a name -- offering "DNSM" as one would be
-    decision 22 in a new costume.
+    a wrong answer that looks like one.
     """
     if not sources:
         return None

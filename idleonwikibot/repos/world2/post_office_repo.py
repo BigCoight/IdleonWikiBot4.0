@@ -70,10 +70,10 @@ class PostOfficeRepo(Repository[PostOffice]):
         """Split a group into its three-wide lines and the one that is not.
 
         Returns:
-            The lines, and the single wider row if the group has one. 3.0 discarded anything that was not three wide; measured on
-            1.20a that is exactly one five-wide row per rewards group, and losing
-            six real rows to a shape nobody had looked at is the silent kind of
-            loss decision 6 exists to prevent.
+            The lines, and the single wider row if the group has one.
+            Discarding anything that is not three wide loses one five-wide row
+            per rewards group, measured on 1.20a -- six real rows lost to a
+            shape nobody had looked at, and lost silently.
         """
         parts: list[PostOfficePart] = []
         wide: PostOfficeExtra | None = None

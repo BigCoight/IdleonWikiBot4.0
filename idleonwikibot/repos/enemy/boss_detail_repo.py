@@ -24,10 +24,9 @@ class BossDetailRepo(Repository[BossDetails]):
     The section is six bosses; an entry here is a boss *and* a difficulty, so
     six rows become eighteen -- `wolfA` through `Boss6C`.
 
-    Attacks keep their damage whether or not anyone knows the attack's name.
-    3.0 keyed them by a hand-written name and padded the unknowns with the word
-    `filler`, so the duplicates collided and 19 of the 122 values were lost.
-    Decision 113.
+    **Attacks keep their damage whether or not anyone knows the attack's
+    name.** Keying them by a hand-written name and padding the unknowns with the
+    word `filler` makes the duplicates collide and loses 19 of the 122 values.
     """
 
     sections = ("BossDetails",)

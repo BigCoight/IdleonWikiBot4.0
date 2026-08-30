@@ -10,8 +10,8 @@ class SourceKind(StrEnum):
 
     3.0 modelled each as its own `Source` subclass, seven classes differing only
     in the wikitext they rendered. One enum says the same thing and gives the
-    site a real type instead of seven interfaces -- decision 111's answer, for
-    the same reason.
+    site a real type instead of seven interfaces. Identical fields do not earn
+    separate classes.
     """
 
     #: Dropped by a monster.

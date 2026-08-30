@@ -37,7 +37,7 @@ from idleonwikibot import paths
 
 ROOT = paths.REPO_ROOT
 
-#: Where the generated reports live, since Task 40 split them from the manual.
+#: Where the generated reports live, kept apart from the hand-written docs.
 REPORTS = paths.REPORTS_ROOT
 PORT_MAP = paths.OVERRIDES_DIR / "port_map.toml"
 
@@ -58,7 +58,7 @@ GROUPS: list[tuple[str, tuple[str, ...], str]] = [
         "Depends on other repositories",
         ("depends on",),
         "Joins tables the loader must build first. Port the dependencies, then "
-        "these fall out. The three aggregators live here (decision 56).",
+        "these fall out. The three aggregators live here.",
     ),
     (
         "Indexed into a ragged section",

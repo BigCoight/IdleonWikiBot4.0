@@ -30,7 +30,7 @@ class Critter(Model):
     #: As the game writes it -- a percentage point, not a fraction.
     base_shiny_rate: Numeric = at(6)
 
-    #: The critter's shipped name -- `Critter1` is `Fly` (decision 109).
+    #: The critter's shipped name -- `Critter1` is `Fly`.
     display_name: ShippedName = None
 
     class Meta:

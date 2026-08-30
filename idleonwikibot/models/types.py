@@ -159,7 +159,7 @@ TitleText = Annotated[str, BeforeValidator(_titlecase)]
 
 #: The name the game itself shows for a row whose key is an internal id, filled
 #: in by the repository from ``scripts.MonsterDefinitions`` or
-#: ``scripts.ItemDefinitions*`` (decision 109). Spaced, like every other name the
+#: ``scripts.ItemDefinitions*``. Spaced, like every other name the
 #: wiki publishes -- the two repositories that already resolved theirs store it
 #: that way, and a second convention would make the same name compare unequal
 #: depending on which repository it came from.

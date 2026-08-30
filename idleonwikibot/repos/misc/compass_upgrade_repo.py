@@ -23,7 +23,7 @@ class CompassUpgradeRepo(Repository[CompassUpgrade]):
 
     An upgrade in no group keeps an empty one rather than the word `Unknown`,
     which 3.0 used: eight of the 173 are in none, and a label that reads like an
-    answer is worse than an admitted blank (decision 22).
+    answer is worse than an admitted blank.
     """
 
     sections = ("CompassUpg",)

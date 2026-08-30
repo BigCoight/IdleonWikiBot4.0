@@ -31,8 +31,7 @@ class DropKind(StrEnum):
     Every row of every drop table is the same four columns -- measured, 2,087 of
     2,087 in 1.19 -- so this is not a shape, it is a reading. 3.0 expressed the
     same six cases as six classes carrying identical fields, which bought
-    nothing here and would have emitted six identical TypeScript interfaces.
-    Decision 111.
+    nothing here and would emit six identical TypeScript interfaces.
 
     The distinction is not cosmetic: a `Recipe` row's quantity is an index into
     an anvil tab, a `Talent` row's quantity encodes a talent index, and a

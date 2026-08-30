@@ -34,7 +34,7 @@ than what is done with it:
     declared rather than derived because ``name`` is not reliably a name:
     ``Asset.name`` is the file's stem on 13,059 rows and disagrees with its own
     ``display_name`` on 5,252 of them, so a repository that guessed would head
-    thousands of rows with a filename (decision 22).
+    thousands of rows with a filename.
 
 Together they replace 3.0's ``shouldCompare``, ``compareKey``,
 ``useCompareKeyName`` and the dead ``_overrideDict``. ``shouldCompare`` was

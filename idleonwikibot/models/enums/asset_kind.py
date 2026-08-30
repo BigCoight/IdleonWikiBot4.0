@@ -42,7 +42,7 @@ class NamedBy(StrEnum):
     Scene = "Scene"
     #: The filename *is* a monster's registration key, so the monster's display
     #: name is unarguably the asset's subject. Exactly the claim :attr:`Item`
-    #: makes, over the other of the game's two id namespaces (decision 117).
+    #: makes, over the other of the game's two id namespaces.
     Monster = "Monster"
     #: The filename is a sprite sheet, and the sprite's own animation for it is
     #: named after a monster. One hop further than :attr:`Resource`: that route

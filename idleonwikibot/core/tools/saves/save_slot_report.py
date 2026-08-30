@@ -394,7 +394,7 @@ def _save_section(reach: SaveReach) -> list[str]:
             "### A list whose length matches a shipped table",
             "",
             "The strongest thing a save offers short of a refutation, and still not",
-            "a name. A length alone is a coincidence -- decision 24 -- so a row",
+            "a name. A length alone is a coincidence, so a row",
             "appears only when the container's name and the section's share a word",
             "as well.",
             "",

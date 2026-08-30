@@ -20,7 +20,7 @@ class CardItem(BaseItem):
     ``dropChance`` is optional and means what it says. 3.0 published 1 -- a
     hundred per cent -- for the 51 cards no table gives a chance for, which
     reads as "guaranteed" rather than "nobody has established where this comes
-    from" (decision 84).
+    from".
     """
 
     card_data: Card | None = None

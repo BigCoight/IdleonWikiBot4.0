@@ -47,10 +47,9 @@ class Version:
         self.directory = self.sections_root / version
         if not self.directory.is_dir():
             # `<label>` rather than the version this was handed. A caller that
-            # reached here holding a bundle hash -- which is what bare `logic`
-            # did before decision 191 -- would otherwise be told to run a
-            # command that creates `sections/<hash>/` and makes the mess
-            # permanent. The suggestion was worse than the error.
+            # reaches here holding a bundle hash would otherwise be told to run
+            # a command that creates `sections/<hash>/` and makes the mess
+            # permanent: a suggestion worse than the error it follows.
             raise FileNotFoundError(
                 f"No extracted sections for version {version!r} at "
                 f"{self.directory}.\n"

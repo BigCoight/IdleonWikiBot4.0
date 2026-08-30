@@ -14,10 +14,10 @@ class NpcHead(Model):
     `overrides/npc_heads.toml`: `location` and `kind` from the wiki, and the
     three joke fields from 3.0's published table, which is the only record of
     them -- they were rolled once with an unseeded generator and cannot be
-    reproduced from its code (decision 72).
+    reproduced from its code.
 
     An NPC with no entry gets the three joke fields rolled from the same lists,
-    seeded on its own name so the answer is stable (decision 4).
+    seeded on its own name so the answer is stable.
     """
 
     #: The world the NPC belongs to, or empty where no list names it.

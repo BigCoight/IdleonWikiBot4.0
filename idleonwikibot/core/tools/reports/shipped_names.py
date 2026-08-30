@@ -3,10 +3,10 @@
 The other tools in this package are the cyclical half of the project: they
 propose, a human confirms, and the confirmed answer makes the next proposal
 better. **This one proposes nothing.** Naming an internal id from the game's own
-definition tables is a lookup (decision 109), applied directly, so there is
-nothing here for anybody to confirm.
+definition tables is a lookup, applied directly, so there is nothing here for
+anybody to confirm.
 
-It exists for the other half of that decision: *report what it cannot name*. A
+It exists for the other half of that: *report what it cannot name*. A
 resolver that quietly returns nothing for 260 rows turns a gap you could see into
 one you cannot, and those rows are the interesting ones -- the nine storage bags
 the game ships but has not released, the four companions with no monster behind
@@ -119,7 +119,7 @@ def render(version: Version, census: Iterable[Census]) -> str:
         "already extracts. This is what reading them reached.",
         "",
         "**Nothing here is a proposal.** The join is the game's own, so it is",
-        "applied directly rather than confirmed by hand -- see decision 109. The",
+        "applied directly rather than confirmed by hand. The",
         "list of unnamed rows is the point of the document: a gap you can see is",
         "worth more than one hidden behind a plausible-looking id.",
         "",

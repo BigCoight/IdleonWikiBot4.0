@@ -16,9 +16,8 @@ The verdicts are deliberately few, and each is a fact rather than a judgement:
 
 ``keyed``
     The filename is an exact key in a repository that already builds, and no
-    route asks it. This is the seam decision 126 closed for monsters; it is
-    re-measured every run rather than assumed closed, because a newly ported
-    repository opens it again.
+    route asks it. **Re-measured every run rather than assumed closed**: a
+    newly ported repository opens this seam again.
 
 ``resource``
     The filename carries a Stencyl resource id the game's own table holds -- and
@@ -40,7 +39,7 @@ The verdicts are deliberately few, and each is a fact rather than a judgement:
 
 Nothing here writes a binding. It keeps the same firewall the family report
 does: a tool proposes with its evidence, a human confirms into ``overrides/``,
-and a size coincidence is not evidence (decision 24).
+and a size coincidence is not evidence.
 """
 
 from __future__ import annotations
@@ -106,8 +105,8 @@ class Group:
 def unnamed_images(repo: AssetRepo) -> list[Asset]:
     """Every picture with no name, leaving out the 1x copies.
 
-    The 1x copies are unnamed on purpose (decision 126) and there are 2,244 of
-    them, so counting them here would put the ceiling a seventh too high.
+    The 1x copies are unnamed on purpose and there are 2,244 of them, so
+    counting them here would put the ceiling a seventh too high.
     """
     return [
         asset
@@ -121,8 +120,8 @@ def unnamed_images(repo: AssetRepo) -> list[Asset]:
 def repository_keys(version: Version) -> dict[str, str]:
     """``key -> repository`` across every repository that builds.
 
-    Read through the repositories rather than the sections, for decision 117's
-    reason: a key this says exists is one the data layer agrees exists.
+    Read through the repositories rather than the sections, so that a key this
+    says exists is one the data layer agrees exists.
     """
     loader = Loader.for_version(version)
     keys: dict[str, str] = {}

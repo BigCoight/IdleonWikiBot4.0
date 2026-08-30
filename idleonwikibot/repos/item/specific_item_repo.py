@@ -105,7 +105,7 @@ class SpecificItemRepo(Repository[BaseItem]):
     this is the items.
 
     An item whose ``typeGen`` no model claims is exported as a plain `BaseItem`
-    and the type is recorded as a problem (decision 79). 3.0 collected those in
+    and the type is recorded as a problem. 3.0 collected those in
     a local set and printed it, which lost 41 items in 1.19 without a trace.
     """
 
@@ -248,8 +248,8 @@ class SpecificItemRepo(Repository[BaseItem]):
         """A card, named by the repository that owns the naming rule.
 
         The rule -- crystals, the ore collision, the two Ghosts -- lives in
-        `CardRepo` since decision 130, because `AssetRepo` reaches a card
-        through its artwork and needed the same answer.
+        `CardRepo` and not here, because `AssetRepo` reaches a card through its
+        artwork and needs the same answer.
         """
         internal_name = definition.detail.internal_name
         card = self.cards.get(internal_name.removeprefix("Cards"))

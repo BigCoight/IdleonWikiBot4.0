@@ -3,7 +3,7 @@
 Every model that reads a positional row declares which column each of its fields
 comes from. Where the column's meaning was never worked out the field keeps a
 neutral name -- ``x1``, ``x7`` -- rather than an invented one, because a minified
-name is not a name and a confident wrong one is worse (decision 22). This module
+name is not a name and a confident wrong one is worse. This module
 sweeps for those and turns them into a question the game's own developer can
 answer without translation.
 

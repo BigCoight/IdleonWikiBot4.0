@@ -39,6 +39,6 @@ class TaskShopDescRepo(Repository[TaskShopEntry]):
         Five of the 48 read `IDK_YET` / `Descline2` / `cost` / `Blank` -- the
         developer's own placeholder words, not a bonus anybody can buy. Kept in
         the ordered view because the shop indexes its lines by position, and out
-        of the keyed one because they describe nothing (decision 9).
+        of the keyed one because they describe nothing.
         """
         return str(value.description_1) == "IDK YET"

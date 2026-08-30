@@ -73,7 +73,7 @@ class Repository[T: Model](ABC):
 
     #: Which of the game's two id namespaces this repository's keys live in, for
     #: repositories whose key is an internal id the game elsewhere gives a display
-    #: name to (decision 109). Setting it fills in the model's ``display_name``
+    #: name to. Setting it fills in the model's ``display_name``
     #: field as each row is recorded.
     #:
     #: Stated rather than guessed, because 52 ids are in *both* namespaces and

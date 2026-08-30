@@ -20,7 +20,7 @@ class SlabItem(Model):
 
     order: Count
     internal_name: str
-    #: The item's shipped name -- `Copper` is `Copper Ore` (decision 109).
+    #: The item's shipped name -- `Copper` is `Copper Ore`.
     display_name: ShippedName = None
 
     class Meta:

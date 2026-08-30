@@ -44,7 +44,6 @@ class DropTableRepo(Repository[DropTable]):
     table, which is where the table's own sub-table row sits. They are carried
     in `overrides/drop_inserts.toml` with the engine's own code cited, and
     without them the exported tables disagree with the game by 18 rows.
-    Decision 112.
     """
 
     sections = ("DropTables",)
