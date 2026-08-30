@@ -208,6 +208,12 @@ def _one(
         `RANDOlist` states no version. Walking backwards, that is the edge of
         the era the version banner exists in, and the run stops at the first
         one rather than probing past it.
+
+    Long because it is the whole of what a sweep does to one build, in order,
+    inside the one `try/finally` that exists so any stage may fail without
+    ending the run. Splitting the middle out would put half a sweep in another
+    function and leave the reader unable to see which stages that `except`
+    covers, which is the only thing making an unattended run safe.
     """
     started = time.monotonic()
     depot = _fetch(steamcmd, username, published.gid)

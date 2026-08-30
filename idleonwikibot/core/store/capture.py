@@ -243,6 +243,11 @@ def capture(
         CaptureError: If there is nothing to capture, if the manifest records no
             bundle hash, or if the inputs given belong to a different build.
         LabelConflict: If a different bundle already holds this label.
+
+    Long because filing a capture is a sequence and the sequence is what a
+    reader is here for: identify, check the stated version, copy, register,
+    label. Extracting the middle would hide the order in which an archive that
+    cannot be regenerated is written to.
     """
     sha256, build_id = identify(version, sections_root, label or version)
     stated = check_stated_version(version, sections_root, label)
@@ -310,6 +315,12 @@ def _entry(
     the run that produced it. A capture that recorded what it *meant* to write
     would be the one artefact in the tree whose own account of itself could not
     be checked against it.
+
+    **Ten parameters, and they stay ten.** Seven of them are keyword-only and
+    are named at the one call site, which is what a group would have bought;
+    and they are not a group -- they are what identifies a build, which is
+    exactly the set `VersionEntry` records and would be a second name for the
+    same thing.
     """
     manifest = json.loads(
         (destination / Artefact.MANIFEST.filename).read_text(encoding="utf-8")

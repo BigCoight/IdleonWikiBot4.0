@@ -1,7 +1,12 @@
 # Coding style
 
-These are not aspirations. They are what the existing 14,800 lines already do, and
-new code is expected to match so the codebase reads as one voice.
+These are not aspirations. They are what the existing code already does, and new
+code is expected to match so the codebase reads as one voice.
+
+**Re-measured 2026-08-31 at 4.49.0**, which is what a standard has to be if it is
+going to be checked against anything. The package is **596 files and 62,799
+lines**, `tests/` another **87 and 20,562**. Where a figure below has a date, it
+is measured on that date and not carried forward from an earlier one.
 
 ## The pillar
 
@@ -22,8 +27,8 @@ outranks convenience everywhere.
 
 - `snake_case` modules, one module per concept. `models/world4/meal.py`,
   `repos/world4/meal_repo.py`.
-- One model per file, one repository per file. 92 model files and 82 repo files is
-  the intended shape, not sprawl.
+- One model per file, one repository per file. **197 model files and 173 repo
+  files** is the intended shape, not sprawl.
 - Model fields are `snake_case`; the pydantic `alias_generator=to_camel` produces
   the camelCase the exports need. Do not hand-write aliases.
 - A repository is `<Thing>Repo`; its model is `<Thing>`.
@@ -89,9 +94,56 @@ Rules:
 - Write `--` for an em dash. The codebase is consistent about this.
 - British-ish plain English. No exclamation marks, no "simply", no "just".
 
+## Length and depth
+
+**Measured 2026-08-31 over the package.** Both numbers are counted a particular
+way, and the way is the point: a cap measured wrongly moves code for nothing.
+
+- **Function length is counted in lines of code** -- the docstring and the blank
+  lines are not part of it. Counting them punishes the docstring rules above,
+  and it produces answers nobody should act on: `sprites/animate.py:split` is 59
+  lines and **11 of code**, under a 45-line docstring that is the most useful
+  thing in the file. **60 functions of 2,285 exceed 40 lines of code (2.6%)**;
+  counting the docstring instead gives 142, and the difference is 82 functions
+  that are documented rather than long.
+- **Depth is counted with `elif` chains flattened.** In Python's syntax tree an
+  `elif` is an `if` inside the previous `else`, so a twelve-way dispatch chain
+  measures twelve deep while being flat to a reader. `app/server.py:_route` is
+  exactly that and measures **13 naively and 1 in fact**. Counted properly,
+  **30 functions nest four or more deep and nothing in the tree reaches six**;
+  23 of the 30 are 10-27 line methods in `repos/` whose nesting is a loop over
+  rows containing a loop over columns, which is the shape the game's data has.
+
+**Over the cap is allowed, and the reason is stated.** Six kinds account for
+every one of the 60, and a function of one of these kinds does not repeat the
+reason in its own docstring:
+
+| Kind | Why the length is the clearest form |
+| --- | --- |
+| **argparse builders** -- `add_parser`, `_add_capture` | One block per flag, four lines each because the help text is a sentence. The function is exactly as long as the command has options, and half a command's interface in another function is worse. |
+| **grammar dispatch** -- `logic/rewrite*.py`, `extract/evaluate.py` | One method per syntax node. Long because the grammar is. |
+| **pipelines** -- `run_update`, `capture`, `release`, `cli/*.py:run`, `sweep.py:_one` | A named sequence of stages against one thing, where the order *is* the specification and a reader is there to see it start to finish. |
+| **repository `build` methods** | One loop over the game's rows with a branch per column layout the section has. The shape is the data's, and a reader checks it against the section side by side. |
+| **single-table renderers** -- most `render`, `markdown`, `_preamble` | A document with one heading and one table. There is no internal boundary to name, so extracting anything makes a helper called once, ten lines above its only caller. |
+| **multi-section documents** -- `store/sprites.py:write_report` | *Not* exempt. Where the page has headings, each section is a function and the top-level function is the page's order. This is the one kind that gets split. |
+
+**A function outside those six that exceeds the cap says why, in its own
+docstring**, in the register decision 106 set on `run_update`: what would be
+hidden by splitting it, not that it is long.
+
+**Do not split to move the number.** A helper called once, ten lines above its
+only caller, with no name of its own, has made the file longer and the reader's
+job harder. The test is whether the extracted part has a name -- and a block
+with a comment saying what it does usually does, in which case the comment is
+the name and can go.
+
+**Files: 400 lines.** Where a file is over it and its functions are not, the
+file is what wants splitting and the split follows what the file already groups.
+
 ## Types
 
-- `mypy --strict` must pass. It currently does, over 626 files.
+- `mypy --strict` must pass. It currently does, over **683 source files** --
+  the package and `tests/` together.
 - PEP 695 generics: `class Repository[T: Model]`.
 - `StrEnum` for anything that reaches TypeScript; `IntEnum` where the game uses
   numbers.
@@ -100,13 +152,14 @@ Rules:
 
 ## Tests
 
-- `pytest`, 2,182 tests, all passing. A change that breaks a test is a change that
-  needs the test updated **deliberately**, with the expectation change explained --
-  not silenced.
-- **Bare `pytest` runs every test across every core, in about a minute.** Nothing
+- `pytest`, **2,409 tests**, all passing. A change that breaks a test is a change
+  that needs the test updated **deliberately**, with the expectation change
+  explained -- not silenced.
+- **Bare `pytest` runs every test across every core, in 41 seconds.** Nothing
   is deselected by default: the command a person forgets to type has to be the one
   that checks everything. Two markers subtract, and only when asked --
-  `-m "not archive and not slow"` is the ~15-second development loop.
+  `-m "not archive and not slow"` is **2,336 of the 2,409 in 16 seconds**, the
+  development loop.
   - `slow` needs the installed game's bundle.
   - `archive` runs over every capture the archive holds, so its cost grows with
     the archive rather than with the code.

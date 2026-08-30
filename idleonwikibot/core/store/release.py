@@ -266,6 +266,12 @@ def release(
 ) -> ReleaseResult:
     """Consume every fragment, assign the number, and write the history.
 
+    Long because a release is a sequence that must not be half-done, and the
+    order is the specification: read the fragments, decide the level, bump,
+    write the history, then delete what was consumed. A reader checking whether
+    a failure could leave a number assigned but unrecorded is reading for the
+    order, and it has to be in one place.
+
     Args:
         root: The repository, for the cleanliness check and the commit.
         changes: Where the fragments are.
