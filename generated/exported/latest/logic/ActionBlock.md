@@ -18,7 +18,7 @@ r.gameAttributes.DummyMap = FirebaseStorage.deepCopyMap(ItemDefinitions4.get())
 g = keys(save.DummyMap)
 d = len(g)
 b = 0
-for (b < d):
+while b < d:
     N = g[b++]
     save.ItemDefinitionsGET[str(N)] = save.DummyMap[str(N)]
 r = Engine.engine
@@ -27,7 +27,7 @@ r = Engine.engine
 r.gameAttributes.DummyMap = FirebaseStorage.deepCopyMap(ItemDefinitions5.get())
 d = len(g = keys(save.DummyMap))
 b = 0
-for (b < d):
+while b < d:
     N = g[b++]
     save.ItemDefinitionsGET[str(N)] = save.DummyMap[str(N)]
 r = Engine.engine
@@ -36,7 +36,7 @@ r = Engine.engine
 r.gameAttributes.DummyMap = FirebaseStorage.deepCopyMap(ItemDefinitions6.get())
 d = len(g = keys(save.DummyMap))
 b = 0
-for (b < d):
+while b < d:
     N = g[b++]
     save.ItemDefinitionsGET[str(N)] = save.DummyMap[str(N)]
 r = Engine.engine

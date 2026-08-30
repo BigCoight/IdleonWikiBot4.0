@@ -30,8 +30,8 @@ max(1, min(4, 1 + 100 * Sailing("ArtifactBonus", 31, 0) / 100))
 
 ```
 cache.DNSM.DreamDN1 = 0
-for n in range(14): # walks save.Dream[2..15]
-    cache.DNSM.DreamDN1 += save.Dream[round(2 + n)]
+for index in range(14): # walks save.Dream[2..15]
+    cache.DNSM.DreamDN1 += save.Dream[round(2 + index)]
 return (120 + 40 * cache.DNSM.DreamDN1)
     * pow(1.02, cache.DNSM.DreamDN1)
 ```
@@ -61,12 +61,18 @@ round(min(5, save.Dream[2]))
 **Inputs:** `t`
 
 ```
+i = cache.DNSM
 n = []
-cache.DNSM.DreamDL = n
+i.DreamDL = n
 for n in range(len(CustomLists.DreamChallenge)):
     if save.WeeklyBoss["d_" + n] != -1:
         cache.DNSM.DreamDL.push(n)
-return if t < len(cache.DNSM.DreamDL) and (cache.DNSM.DreamDL[floor(t)] < 36 or ResearchStuff("Grid_Bonus", 86, 1) >= 1) then round(cache.DNSM.DreamDL[floor(t)]) else -1
+return if t < len(cache.DNSM.DreamDL)
+    and (
+        cache.DNSM.DreamDL[floor(t)] < 36
+        or ResearchStuff("Grid_Bonus", 86, 1) >= 1
+    )
+    then round(cache.DNSM.DreamDL[floor(t)]) else -1
 ```
 
 **Uses:** `ResearchStuff`, `push`  
@@ -93,12 +99,14 @@ return if t < len(cache.DNSM.DreamDL) and (cache.DNSM.DreamDL[floor(t)] < 36 or 
 **Inputs:** `t`
 
 ```
-if t == 3 then round(
-    CustomLists.DreamUpg[floor(t)][2]
-    + 3 * Dreamstuff("CloudBonus", 6)
-    + 4 * Dreamstuff("CloudBonus", 15)
-)
-    else if t == 4 then round(
+if t == 3:
+    return round(
+        CustomLists.DreamUpg[floor(t)][2]
+        + 3 * Dreamstuff("CloudBonus", 6)
+        + 4 * Dreamstuff("CloudBonus", 15)
+    )
+elif t == 4:
+    return round(
         CustomLists.DreamUpg[floor(t)][2]
         + Summoning("WinBonus", 24, 0)
         + 10 * GamingStatType("SuperBitType", 35, 0)
@@ -107,43 +115,50 @@ if t == 3 then round(
         + 10 * Dreamstuff("CloudBonus", 34)
         + 10 * Dreamstuff("CloudBonus", 39)
     )
-    else if t == 5 then round(
+elif t == 5:
+    return round(
         CustomLists.DreamUpg[floor(t)][2]
         + Summoning("WinBonus", 24, 0)
         + 10 * GamingStatType("SuperBitType", 35, 0)
         + 6 * Dreamstuff("CloudBonus", 32)
     )
-    else if t == 8 then round(
+elif t == 8:
+    return round(
         CustomLists.DreamUpg[floor(t)][2]
         + Summoning("WinBonus", 24, 0)
         + 10 * GamingStatType("SuperBitType", 35, 0)
         + 5 * Dreamstuff("CloudBonus", 21)
         + 10 * Dreamstuff("CloudBonus", 26)
     )
-    else if t == 9 then round(
+elif t == 9:
+    return round(
         CustomLists.DreamUpg[floor(t)][2]
         + Summoning("WinBonus", 24, 0)
         + 10 * GamingStatType("SuperBitType", 35, 0)
         + 4 * Dreamstuff("CloudBonus", 25)
     )
-    else if t == 10 then round(
+elif t == 10:
+    return round(
         CustomLists.DreamUpg[floor(t)][2]
         + Summoning("WinBonus", 24, 0)
         + 10 * GamingStatType("SuperBitType", 35, 0)
         + 4 * Dreamstuff("CloudBonus", 30)
     )
-    else if t == 11 then round(
+elif t == 11:
+    return round(
         CustomLists.DreamUpg[floor(t)][2]
         + Summoning("WinBonus", 24, 0)
         + 10 * GamingStatType("SuperBitType", 35, 0)
         + 15 * Dreamstuff("CloudBonus", 35)
     )
-    else if t == 7 then round(
+elif t == 7:
+    return round(
         CustomLists.DreamUpg[floor(t)][2]
         + Summoning("WinBonus", 24, 0)
         + 10 * GamingStatType("SuperBitType", 35, 0)
     )
-    else if t == 12 then round(
+elif t == 12:
+    return round(
         CustomLists.DreamUpg[floor(t)][2]
         + Summoning("WinBonus", 24, 0)
         + 5 * Dreamstuff("CloudBonus", 37)
@@ -157,7 +172,8 @@ if t == 3 then round(
         + 7 * Dreamstuff("CloudBonus", 64)
         + 8 * Dreamstuff("CloudBonus", 75)
     )
-    else round(CustomLists.DreamUpg[floor(t)][2])
+else:
+    return round(CustomLists.DreamUpg[floor(t)][2])
 ```
 
 **Uses:** `Dreamstuff`, `GamingStatType`, `Summoning`  

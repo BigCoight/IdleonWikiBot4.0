@@ -32,44 +32,36 @@
 **Inputs:** `i`, `s`
 
 ```
-if n.__cast(save.PixelHelperActor[22].behaviors.getBehavior("ActorEvents_548"), kb)._GenINFO[49] == 1 then if i > 1 then (1
-  + save.OptionsListAccount[126]
-  / 100) * pow(0.92, s + 8 * (i - 1))
-    * (
-        0.000001 + 0.002
-        / max(
-            1,
-            CustomLists.RANDOlist[54 = BaseBreedChance][floor(CustomLists.PetStats[floor(i)][floor(s)][5])]
-        )
-    )
-    else (1 + save.OptionsListAccount[126] / 100)
-    * (
-        0.000001 + 0.002
-        / max(
-            1,
-            CustomLists.RANDOlist[54 = BaseBreedChance][floor(CustomLists.PetStats[floor(i)][floor(s)][5])]
-        )
-    )
-    else if s + 2 > save.Breeding[1][floor(i)] then 1
-    / max(
-        1,
-        CustomLists.RANDOlist[54 = BaseBreedChance][floor(CustomLists.PetStats[floor(i)][floor(s)][5])]
-    ) else 1
+RANDOlist_entry = CustomLists.RANDOlist[54 = BaseBreedChance][floor(CustomLists.PetStats[floor(i)][floor(s)][5])]
+if save.PixelHelperActor[22].ActorEvents_548._GenINFO[49] == 1:
+    return if i > 1 then (1 + save.OptionsListAccount[126] / 100)
+      * pow(0.92, s + 8 * (i - 1))
+        * (0.000001 + 0.002 / max(1, RANDOlist_entry)) else (1
+          + save.OptionsListAccount[126]
+          / 100) * (0.000001 + 0.002 / max(1, RANDOlist_entry))
+elif s + 2 > save.Breeding[1][floor(i)]:
+    return 1 / max(1, RANDOlist_entry)
+else:
+    return 1
 ```
 
-**Uses:** `__cast`, `getBehavior`  
 **Reads:** `Breeding`, `CustomLists`, `OptionsListAccount`, `PixelHelperActor`  
 
-**Engine residue:** `engine-behavior`, `engine-cast`
+**Engine residue:** `engine-behavior`
 
 ### BREED_RIG
 
 **Inputs:** `i`, `s`
 
 ```
-if i == 0 and s == 0 then if save.Exp0[11] == 0 and save.Lv0[11] == 1 then 1
-    else if save.Exp0[11] < 5
-    * SkillStats("BreedingEXPmulti") and save.Lv0[11] == 1 then 2 else 0 else 0
+if i == 0 and s == 0:
+    return if save.Exp0[11] == 0
+        and save.Lv0[11] == 1 then 1
+        else if save.Exp0[11] < 5
+        * SkillStats("BreedingEXPmulti")
+        and save.Lv0[11] == 1 then 2 else 0
+else:
+    return 0
 ```
 
 **Uses:** `SkillStats`  
@@ -201,16 +193,22 @@ return cache.DNSM.PetszzBrDN1
 **Inputs:** `i`
 
 ```
-if ("Tutorial" not in getCurrentSceneName()):
+if "Tutorial" not in getCurrentSceneName():
+    r = cache.DNSM
     if cache.DNSM.ShinyBonusS is not set:
-        cache.DNSM.ShinyBonusS = new StringMap()
-        for t in range(4):
-            cache.DNSM.PetszzBrDNq = t
-            for o in range(len(CustomLists.PetStats[floor(cache.DNSM.PetszzBrDNq)])):
-                if (save.Breeding[floor(22 + cache.DNSM.PetszzBrDNq)][o] > 0):
-                    cache.DNSM.PetszzBrDN2 = CustomLists.RANDOlist[90 = ShinyBonusS][floor(CustomLists.PetStats[floor(cache.DNSM.PetszzBrDNq)][o][5])]
-                    cache.DNSM.ShinyBonusS[str(cache.DNSM.PetszzBrDN2)] += round(Breeding("SpecialPassives", "Lv", cache.DNSM.PetszzBrDNq, o)
-                      * CustomLists.RANDOlist[92 = ShinyBonusS][floor(cache.DNSM.PetszzBrDN2)])
+        r = cache.DNSM
+        r.ShinyBonusS = new StringMap()
+        for index in range(4):
+            cache.DNSM.PetszzBrDNq = index
+            for index2 in range(len(CustomLists.PetStats[floor(cache.DNSM.PetszzBrDNq)])):
+                if save.Breeding[floor(22 + cache.DNSM.PetszzBrDNq)][index2] > 0:
+                    r = cache.DNSM
+                    r.PetszzBrDN2 = CustomLists.RANDOlist[90][floor(CustomLists.PetStats[floor(cache.DNSM.PetszzBrDNq)][index2][5])]
+                    r = cache.DNSM.ShinyBonusS
+                    index2 = cache.DNSM.ShinyBonusS[str(cache.DNSM.PetszzBrDN2)]
+                      + round(Breeding("SpecialPassives", "Lv", cache.DNSM.PetszzBrDNq, index2)
+                      * CustomLists.RANDOlist[92][floor(cache.DNSM.PetszzBrDN2)])
+                    r[str(cache.DNSM.PetszzBrDN2)] = index2
     return cache.DNSM.ShinyBonusS[str(i)]
 return 0
 ```
@@ -243,18 +241,20 @@ return 0
 **Inputs:** `t` (read, then reused as a counter), `i`, `s`
 
 ```
-if ("Lv" == t):
+if "Lv" == t:
     cache.DNSM.PetszzBrDN1 = 1
-    for t in range(19):
-        if save.Breeding[floor(i + 22)][floor(s)] > floor((1 + pow(t + 1, 1.6))
-          * pow(1.7, t + 1)):
-            cache.DNSM.PetszzBrDN1 = t + 2
+    for index in range(19):
+        if save.Breeding[floor(i + 22)][floor(s)] > floor((1 + pow(index + 1, 1.6)) * pow(1.7, index + 1)):
+            cache.DNSM.PetszzBrDN1 = index + 2
     return cache.DNSM.PetszzBrDN1
-return if "REQ" == t then cache.DNSM.PetszzBrDN2 = Breeding("SpecialPassives", "Lv", i, s)
-floor(
-    (1 + pow(cache.DNSM.PetszzBrDN2, 1.6))
-    * pow(1.7, cache.DNSM.PetszzBrDN2)
-) else 1
+if "REQ" == t:
+    cache.DNSM.PetszzBrDN2 = Breeding("SpecialPassives", "Lv", i, s)
+    return floor(
+        (1 + pow(cache.DNSM.PetszzBrDN2, 1.6))
+        * pow(1.7, cache.DNSM.PetszzBrDN2)
+    )
+else:
+    return 1
 ```
 
 **Uses:** `Breeding`  
@@ -265,14 +265,13 @@ floor(
 **Inputs:** `i`, `s`
 
 ```
-if s == 42 then i else if n.__cast(save.PixelHelperActor[22].behaviors.getBehavior("ActorEvents_548"), kb)._GenINFO[10] == 14.5 and i == 14.5 then 14 else round(i
+if s == 42 then i else if save.PixelHelperActor[22].ActorEvents_548._GenINFO[10] == 14.5 and i == 14.5 then 14 else round(i
   + floor((i + 86.1) / 100))
 ```
 
-**Uses:** `__cast`, `getBehavior`  
 **Reads:** `PixelHelperActor`  
 
-**Engine residue:** `engine-behavior`, `engine-cast`
+**Engine residue:** `engine-behavior`
 
 ### TotalBreedChance
 
@@ -280,13 +279,15 @@ if s == 42 then i else if n.__cast(save.PixelHelperActor[22].behaviors.getBehavi
 
 ```
 if cache.DNSM.PetszzBrTOTALKITCHEN is not set:
-    e = 0
-    for (e < 10 and (t = e++
-    cache.DNSM.PetszzBrDN1 = t
-    save.Cooking[t][0] != 0)):
+    for index in range(10):
+        cache.DNSM.PetszzBrDN1 = index
+        if save.Cooking[index][0] == 0:
+            break
         cache.DNSM.PetszzBrTOTALKITCHEN += save.Cooking[floor(cache.DNSM.PetszzBrDN1)][6]
         cache.DNSM.PetszzBrTOTALKITCHEN += save.Cooking[floor(cache.DNSM.PetszzBrDN1)][7]
-        cache.DNSM.PetszzBrTOTALKITCHEN += save.Cooking[floor(cache.DNSM.PetszzBrDN1)][8]
+        temp = cache.DNSM
+        temp.PetszzBrTOTALKITCHEN = cache.DNSM.PetszzBrTOTALKITCHEN
+          + save.Cooking[floor(cache.DNSM.PetszzBrDN1)][8]
 return (1 + 10 * save.GemItemsPurchased[119] / 100)
     * (
         1
@@ -313,21 +314,16 @@ return (1 + 10 * save.GemItemsPurchased[119] / 100)
 **Uses:** `Breeding`, `MealBonus`, `StampBonus`  
 **Reads:** `Cooking`, `DNSM`, `GemItemsPurchased`, `Rift`  
 
-**Engine residue:** `post-increment`, `uncounted-loop`
-
 ### TotalEggCapacity
 
 **Inputs:** `t` (read, then reused as a counter)
 
 ```
-if ("UsingEggInv" == t):
+if "UsingEggInv" == t:
     cache.DNSM.PetszzBrDN1 = 0
-    for t in range(floor(3 + (Breeding("PetUpgBONUS", "0", 2, 0)
-      + (save.GemItemsPurchased[119] + save.Tasks[2][3][2])))):
-        if save.Breeding[0][t] == 0 or save.Breeding[0][round(3
-          + (Breeding("PetUpgBONUS", "0", 2, 0)
-          + (save.GemItemsPurchased[119] + save.Tasks[2][3][2]))
-          - 1)] != 0:
+    for index in range(floor(3 + (Breeding("PetUpgBONUS", "0", 2, 0) + (save.GemItemsPurchased[119] + save.Tasks[2][3][2])))):
+        if save.Breeding[0][index] == 0
+            or save.Breeding[0][round(3 + (Breeding("PetUpgBONUS", "0", 2, 0) + (save.GemItemsPurchased[119] + save.Tasks[2][3][2])) - 1)] != 0:
             cache.DNSM.PetszzBrDN1 = round(cache.DNSM.PetszzBrDN1 + 1)
     return cache.DNSM.PetszzBrDN1
 return round(
@@ -364,10 +360,9 @@ return round(
 ### TotPetsFound
 
 ```
-n.__cast(save.PixelHelperActor[22].behaviors.getBehavior("ActorEvents_548"), kb)._GenINFO[110]
+save.PixelHelperActor[22].ActorEvents_548._GenINFO[110]
 ```
 
-**Uses:** `__cast`, `getBehavior`  
 **Reads:** `PixelHelperActor`  
 
-**Engine residue:** `engine-behavior`, `engine-cast`
+**Engine residue:** `engine-behavior`

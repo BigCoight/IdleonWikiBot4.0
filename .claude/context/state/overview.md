@@ -3,15 +3,22 @@
 **Measured, not estimated. Re-measure before trusting it.** Numbers move under
 you; this file keeps the newest measurement of each thing, not the series.
 
-**Last full re-measure: 2026-08-29 at 4.41.2, after Task 40.**
+**Last full re-measure: 2026-08-30 at 4.43.1, on 1.20c's patch day (Task 43).**
 
 | | |
 | --- | ---: |
 | Repositories | **150** |
-| Rows | **41,260** |
-| Tests | **2,148**, all passing |
-| `ruff` / `mypy --strict` | clean over **623** source files |
-| Captures | **49**, 1.00 to 1.20b, every one with bundle and pak |
+| Rows | **41,354** |
+| Tests | **2,165**, all passing |
+| `ruff` / `mypy --strict` | clean over **624** source files |
+| Captures | **50**, 1.00 to 1.20c, every one with bundle and pak |
+
+**Rows are counted off `archive/<hash>/data.json`**, which is what reproduced the
+41,260 this replaces. Summing `generated/exported/<label>/list/*.json` instead
+gives 42,071 and 42,165 for the same two builds -- the same +94 delta off a
+different base, because the export directory holds files the capture does not.
+**Say which denominator a row count came from**; two are in use and they differ
+by about 800.
 
 ---
 
@@ -57,8 +64,11 @@ reach `CardRepo`.
 
 **`images --version <v>` writes PNGs under readable names**, and the repository
 decides the folder (decisions 123–128). **8 top-level entries, from 309** —
-`Item/Helmet/`, `Cards/Blunder Hills/`, `Enemies/`, and `_other/` for the **75%
-no repository accounts for**. Second copies (`_x1` and the `Cards*` 1x spellings)
+`Item/Helmet/`, `Cards/Blunder Hills/`, `Enemies/`, and `_other/` for the **74%
+no repository accounts for**. Measured on 1.20c: **17,517 catalogued, 14,988
+written**, 1,266 disambiguated, 878 directories, and **11,106 to `_other/`** --
+which is the 74%, *of what is written*. Against the catalogued total it is 63%,
+so the denominator has to be said. Second copies (`_x1` and the `Cards*` 1x spellings)
 are catalogued and not exported. `images/_index.json` says where every catalogued
 image went or why it did not, and the export **refuses to finish unless those
 reconcile by file** (decision 127).
@@ -91,7 +101,7 @@ and an explicit input file is always `--bundle` or `--pak`. On the read side
 it chose. **Nothing is named by hand** — `update` reads the build's own stated
 version out of `RANDOlist` and letters a hotfix itself (decision 174).
 
-Captures render as **21 releases rather than 49 flat rows**, `export`, `images`
+Captures render as **21 releases rather than 50 flat rows**, `export`, `images`
 and `sprites` show progress bars backed by real counts, and nothing else does
 (decision 180).
 
@@ -103,7 +113,7 @@ run appended to `generated/runs.jsonl`.
 
 ## The logic corpus, and what checks it
 
-**~1,070 rules rewritten** with nothing unhandled, published as markdown pages.
+**1,069 rules rewritten** on 1.20c (1,070 on 1.20b) with nothing unhandled, published as markdown pages.
 Rules still carrying engine residue are flagged in place and in `_residue.json`.
 
 Four independent checks, in increasing strength:
@@ -130,8 +140,13 @@ the rest rather than hiding them. **Node is needed for this and nothing else.**
 
 ## The archive
 
-**49 captures**, 1.00 to 1.20b, **every one with its `N.js` and its
+**50 captures**, 1.00 to 1.20c, **every one with its `N.js` and its
 `default.pak`.** Tracked in git (decision 140), paks in LFS.
+
+**1.20c is the first capture stamped `formatVersion 5`**; the other 49 are all
+`3`. So it is also the first pair a comparison has crossed a real format
+boundary on -- see `state/archive.md` for what that reading cost and what it did
+not.
 
 The archive was destroyed on 2026-08-28 — a junction into it was followed by
 `git worktree remove --force`, taking seven captures, both bundles, both paks and

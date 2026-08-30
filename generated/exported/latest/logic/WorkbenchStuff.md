@@ -34,18 +34,16 @@
 **Inputs:** `t`
 
 ```
-e = 0
 cache.DNSM.ConstructDN1 = 0
-for (e < 100 and (i = e++
-save.TowerInfo[floor(62 + t)] >= WorkbenchStuff("CogBuildReq", t, i))):
-    cache.DNSM.ConstructDN1 = i + 1
+for index in range(100):
+    if save.TowerInfo[floor(62 + t)] < WorkbenchStuff("CogBuildReq", t, index):
+        break
+    cache.DNSM.ConstructDN1 = index + 1
 return cache.DNSM.ConstructDN1
 ```
 
 **Uses:** `WorkbenchStuff`  
 **Reads:** `DNSM`, `TowerInfo`  
-
-**Engine residue:** `post-increment`, `uncounted-loop`
 
 ### CogBuildReq
 
@@ -60,7 +58,8 @@ if i < 0 then 0 else CustomLists.RANDOlist[12 = CogBuildReq][floor(t)] * pow(2 +
 ### CogBuildSpdBonus
 
 ```
-if save.OptionsListAccount[406] == 5 and save.TowerInfo[62] < 120 then 900
+if save.OptionsListAccount[406] == 5
+    and save.TowerInfo[62] < 120 then 900
     else 1 + (
         cache.DNSM.AlchBubbles.CogMakeSpd
         + cache.DNSM.AlchVials.CogSpd
@@ -86,43 +85,89 @@ round(min(120, 23 + GetBribeBonus("16" = Taxidermied Cog Pouches)
 **Inputs:** `t`
 
 ```
-if save.Rift[0] < 40 or len(n.__cast(save.PixelHelperActor[8].behaviors.getBehavior("ActorEvents_481"), na)._GenINFO) < 113 then 0
-    else if t == 0 then max(0, floor(n.__cast(save.PixelHelperActor[8].behaviors.getBehavior("ActorEvents_481"), na)._GenINFO[111]
-      / 10))
-    else if t == 1 then max(
+if save.Rift[0] < 40 or len(save.PixelHelperActor[8].ActorEvents_481._GenINFO) < 113:
+    return 0
+elif t == 0:
+    return max(0, floor(save.PixelHelperActor[8].ActorEvents_481._GenINFO[111] / 10))
+elif t == 1:
+    return max(
         0, 2
         * floor(
             (
-                n.__cast(save.PixelHelperActor[8].behaviors.getBehavior("ActorEvents_481"), na)._GenINFO[111]
-                - n.__cast(save.PixelHelperActor[8].behaviors.getBehavior("ActorEvents_481"), na)._GenINFO[112][2]
+                save.PixelHelperActor[8].ActorEvents_481._GenINFO[111]
+                - save.PixelHelperActor[8].ActorEvents_481._GenINFO[112][2]
             ) / 10
         )
     )
-    else if t == 2 then max(
+elif t == 2:
+    return max(
         0, 5
         * floor(
             (
-                n.__cast(save.PixelHelperActor[8].behaviors.getBehavior("ActorEvents_481"), na)._GenINFO[111]
-                - n.__cast(save.PixelHelperActor[8].behaviors.getBehavior("ActorEvents_481"), na)._GenINFO[112][4]
+                save.PixelHelperActor[8].ActorEvents_481._GenINFO[111]
+                - save.PixelHelperActor[8].ActorEvents_481._GenINFO[112][4]
             ) / 10
         )
     )
-    else if t == 3 and n.__cast(save.PixelHelperActor[8].behaviors.getBehavior("ActorEvents_481"), na)._GenINFO[111] >= n.__cast(save.PixelHelperActor[8].behaviors.getBehavior("ActorEvents_481"), na)._GenINFO[112][1] then 35
-    else if t == 4 and n.__cast(save.PixelHelperActor[8].behaviors.getBehavior("ActorEvents_481"), na)._GenINFO[111] >= n.__cast(save.PixelHelperActor[8].behaviors.getBehavior("ActorEvents_481"), na)._GenINFO[112][3] or t == 5 and n.__cast(save.PixelHelperActor[8].behaviors.getBehavior("ActorEvents_481"), na)._GenINFO[111] >= n.__cast(save.PixelHelperActor[8].behaviors.getBehavior("ActorEvents_481"), na)._GenINFO[112][5] then 100
-    else if t == 6 and n.__cast(save.PixelHelperActor[8].behaviors.getBehavior("ActorEvents_481"), na)._GenINFO[111] >= n.__cast(save.PixelHelperActor[8].behaviors.getBehavior("ActorEvents_481"), na)._GenINFO[112][6] then 30 else 0
+elif t == 3
+    and save.PixelHelperActor[8].ActorEvents_481._GenINFO[111] >= save.PixelHelperActor[8].ActorEvents_481._GenINFO[112][1]:
+    return 35
+elif t == 4
+    and save.PixelHelperActor[8].ActorEvents_481._GenINFO[111] >= save.PixelHelperActor[8].ActorEvents_481._GenINFO[112][3]
+    or t == 5
+    and save.PixelHelperActor[8].ActorEvents_481._GenINFO[111] >= save.PixelHelperActor[8].ActorEvents_481._GenINFO[112][5]:
+    return 100
+elif t == 6
+    and save.PixelHelperActor[8].ActorEvents_481._GenINFO[111] >= save.PixelHelperActor[8].ActorEvents_481._GenINFO[112][6]:
+    return 30
+else:
+    return 0
 ```
 
-**Uses:** `__cast`, `getBehavior`  
 **Reads:** `PixelHelperActor`, `Rift`  
 
-**Engine residue:** `engine-behavior`, `engine-cast`
+**Engine residue:** `engine-behavior`
 
 ### DeathNoteRank
 
 **Inputs:** `t`, `i`
 
 ```
-if i == 7842 then if t < 100 then 0 else if t < 250 then 1 else if t < 1000 then 2 else if t < 5000 then 3 else if t < 25000 then 4 else if t < 100000 then 5 else if t < 1000000 then 7 else 10 else if t < 25000 then 0 else if t < 100000 then 1 else if t < 250000 then 2 else if t < 500000 then 3 else if t < 1000000 then 4 else if t < 5000000 then 5 else if t < 100000000 then 7 else if t > 1000000000 and RiftStuff("riftBonus", 3) == 1 then 20 else 10
+if i == 7842:
+    if t < 100:
+        return 0
+    elif t < 250:
+        return 1
+    elif t < 1000:
+        return 2
+    elif t < 5000:
+        return 3
+    elif t < 25000:
+        return 4
+    elif t < 100000:
+        return 5
+    elif t < 1000000:
+        return 7
+    else:
+        return 10
+elif t < 25000:
+    return 0
+elif t < 100000:
+    return 1
+elif t < 250000:
+    return 2
+elif t < 500000:
+    return 3
+elif t < 1000000:
+    return 4
+elif t < 5000000:
+    return 5
+elif t < 100000000:
+    return 7
+elif t > 1000000000 and RiftStuff("riftBonus", 3) == 1:
+    return 20
+else:
+    return 10
 ```
 
 **Uses:** `RiftStuff`  
@@ -152,20 +197,28 @@ if i == 7842 then if t < 100 then 0 else if t < 250 then 1 else if t < 1000 then
 **Inputs:** `t`, `i`
 
 ```
-if t == 50 then round(
-    2 * save.Atoms[5]
-    + WorkbenchStuff("ConstMasteryBonus", 6, 0)
-    + 100 * Holes("GambitBonuses", 9, 0)
-)
-    else if t == 101 then WorkbenchStuff("ConstMasteryBonus", 4, 0)
-    else if t == 100 then if i >= 18 and save.Spelunk[4][6] > i
-      - 18 then round(WorkbenchStuff("ConstMasteryBonus", 5, 0)
-      + 100 + SushiStuff("RoG_BonusQTY", 58, 0))
-    else round(
-        WorkbenchStuff("ConstMasteryBonus", 5, 0)
-        + SushiStuff("RoG_BonusQTY", 58, 0)
+if t == 50:
+    return round(
+        2 * save.Atoms[5]
+        + WorkbenchStuff("ConstMasteryBonus", 6, 0)
+        + 100 * Holes("GambitBonuses", 9, 0)
     )
-    else if t == 15 then WorkbenchStuff("ConstMasteryBonus", 3, 0) else 0
+elif t == 101:
+    return WorkbenchStuff("ConstMasteryBonus", 4, 0)
+elif t == 100:
+    return if i >= 18 and save.Spelunk[4][6] > i - 18
+        then round(
+            WorkbenchStuff("ConstMasteryBonus", 5, 0) + 100
+            + SushiStuff("RoG_BonusQTY", 58, 0)
+        )
+        else round(
+            WorkbenchStuff("ConstMasteryBonus", 5, 0)
+            + SushiStuff("RoG_BonusQTY", 58, 0)
+        )
+elif t == 15:
+    return WorkbenchStuff("ConstMasteryBonus", 3, 0)
+else:
+    return 0
 ```
 
 **Uses:** `Holes`, `SushiStuff`, `WorkbenchStuff`  
@@ -186,13 +239,13 @@ if t < 96 then 25 * CustomLists.FlagReqs[floor(t)] else 5000000
 ### FlagSpeed
 
 ```
-if null != n.__cast(save.PixelHelperActor[8].behaviors.getBehavior("ActorEvents_481"), na)._GenINFO[12] then n.__cast(save.PixelHelperActor[8].behaviors.getBehavior("ActorEvents_481"), na)._GenINFO[12][2] else 0
+if null != save.PixelHelperActor[8].ActorEvents_481._GenINFO[12]
+    then save.PixelHelperActor[8].ActorEvents_481._GenINFO[12][2] else 0
 ```
 
-**Uses:** `__cast`, `getBehavior`  
 **Reads:** `PixelHelperActor`  
 
-**Engine residue:** `engine-behavior`, `engine-cast`
+**Engine residue:** `engine-behavior`
 
 ### MultiKill_base
 
@@ -217,7 +270,8 @@ if save.CurrentMap >= 300:
         cache.DNSM.MKtzioDN2 = 47.3 + (cache.DNSM.MKtzioDN2 - 50) / 1.5
     elif cache.DNSM.MKtzioDN2 >= 20:
         cache.DNSM.MKtzioDN2 = 20 + (cache.DNSM.MKtzioDN2 - 20) / 1.1
-if save.CurrentMap == 216 and save.Holes[0][save.GetPlayersUsernames.indexOf(save.UserInfo[0])] == 17:
+if save.CurrentMap == 216
+    and save.Holes[0][save.GetPlayersUsernames.indexOf(save.UserInfo[0])] == 17:
     cache.DNSM.MKtzioDN2 = Holes2("Cglunko_MKbase", 0, 0)
 return cache.DNSM.MKtzioDN2
 ```
@@ -256,7 +310,8 @@ if save.CurrentMap >= 300 and i != 8675309:
         cache.DNSM.MKtzioDN = 47.3 + (cache.DNSM.MKtzioDN - 50) / 1.5
     elif cache.DNSM.MKtzioDN >= 20:
         cache.DNSM.MKtzioDN = 20 + (cache.DNSM.MKtzioDN - 20) / 1.1
-if save.CurrentMap == 216 and save.Holes[0][save.GetPlayersUsernames.indexOf(save.UserInfo[0])] == 17:
+if save.CurrentMap == 216
+    and save.Holes[0][save.GetPlayersUsernames.indexOf(save.UserInfo[0])] == 17:
     cache.DNSM.MKtzioDN = Holes2("Cglunko_MKtier", 0, 0)
 return cache.DNSM.MKtzioDN
 ```
@@ -284,37 +339,40 @@ floor(
 
 ```
 cache.DNSM.OKqtyZZdn1 = 0
+e = cache.DNSM
 if cache.DNSM.OKqtyZZ is set and t != -1:
     return cache.DNSM.OKqtyZZ[floor(t)]
 s = []
-cache.DNSM = s
 cache.DNSM.OKqtyZZ = s
 e = 0
-for (e < 8):
-    if (i = e++ == 7):
+while e < 8:
+    if i = e++ == 7:
         Engine.engine.gameAttributes.DummyNumber5 = 0
-        for s in range(len(CustomLists.NinjaInfo[30 = OverkillQTY])):
-            Engine.engine.gameAttributes.DummyNumber4 = save.Ninja[105][s]
-            s = Engine.engine
-            s.gameAttributes.DummyNumber5 = save.DummyNumber5 + WorkbenchStuff(
+        for index in range(len(CustomLists.NinjaInfo[30 = OverkillQTY])):
+            r = Engine.engine
+            r.gameAttributes.DummyNumber4 = save.Ninja[105][index]
+            index = Engine.engine
+            index.gameAttributes.DummyNumber5 = save.DummyNumber5 + WorkbenchStuff(
                 "DeathNoteRank",
                 save.DummyNumber4, 7842
             )
     else:
         cache.DNSM.OKqtyZZdn1 = i
         Engine.engine.gameAttributes.DummyNumber5 = 0
-        for r in range(len(CustomLists.DeathNoteMobs[floor(cache.DNSM.OKqtyZZdn1)])):
+        for index2 in range(len(CustomLists.DeathNoteMobs[floor(cache.DNSM.OKqtyZZdn1)])):
             s = Engine.engine
-            s.gameAttributes.DummyNumber3 = CustomLists.MapAFKtarget.indexOf(CustomLists.DeathNoteMobs[floor(cache.DNSM.OKqtyZZdn1)][r])
+            temp = CustomLists.MapAFKtarget.indexOf(CustomLists.DeathNoteMobs[floor(cache.DNSM.OKqtyZZdn1)][index2])
+            s.gameAttributes.DummyNumber3 = temp
             Engine.engine.gameAttributes.DummyNumber4 = 0
             if save.DummyNumber3 >= 0:
                 s = Engine.engine
                 s.gameAttributes.DummyNumber4 = CustomLists.MapDetails[floor(save.DummyNumber3)][0][0]
                   - save.KillsLeft2Advance[floor(save.DummyNumber3)][0]
-                _ = len(r = keys(save.PlayerDATABASE))
+                s = save.PlayerDATABASE
+                temp = len(index2 = keys(s))
                 o = 0
-                for (o < _):
-                    s = r[o++]
+                while o < temp:
+                    s = index2[o++]
                     if save.UserInfo[0] != s:
                         Engine.engine.gameAttributes.DummyNumber4 = save.DummyNumber4
                           + (
@@ -340,8 +398,8 @@ return 0
 **Inputs:** `t`
 
 ```
-if (t >= 0):
-    if (null != n.__cast(save.PixelHelperActor[5].behaviors.getBehavior("ActorEvents_232"), Pa)._ItemsAndStorageOWNED):
+if t >= 0:
+    if null != save.PixelHelperActor[5].ActorEvents_232._ItemsAndStorageOWNED:
         s = 3
             * pow(
                 save.PlayerDATABASE[str(save.GetPlayersUsernames[floor(t)])].Lv0[8]
@@ -349,9 +407,9 @@ if (t >= 0):
             )
         r = 1 + save.PlayerDATABASE[str(save.GetPlayersUsernames[floor(t)])].Lv0[8]
             * cache.DNSM.AlchBubbles.Construction / 100
-        _ = StampBonus("BuildProd")
+        temp = StampBonus("BuildProd")
         o = 1 + (
-            _
+            temp
             + 0.25 * save.PlayerDATABASE[str(save.GetPlayersUsernames[floor(t)])].PostOfficeInfo[17][0]
             + GuildBonuses(5 = Make or Break)
             + EtcBonus("30" = % BUILD SPD)
@@ -363,10 +421,10 @@ if (t >= 0):
             + Summoning("VaultUpgBonus", 48, 0) * Summoning("VaultKillzTotal", 11, 0)
             + Bubbastuff("BubbaRoG_Bonuses", 1, 0)
         ) / 100
-        _ = (1 + Summoning("WinBonus", 13, 0) / 100)
+        temp = (1 + Summoning("WinBonus", 13, 0) / 100)
             * (1 + GamingStatType("PaletteBonus", 25, 0) / 100)
             * (1 + cache.DNSM.AlchVials["6turtle"] / 100)
-        return s * r * o * _
+        return s * r * o * temp
             * (
                 1
                 + ArbitraryCode5Inputs(
@@ -377,7 +435,7 @@ if (t >= 0):
                 )
                 * (
                     AtomCollider("AtomBonuses", 1, 0)
-                    + getLOG(n.__cast(save.PixelHelperActor[5].behaviors.getBehavior("ActorEvents_232"), Pa)._ItemsAndStorageOWNED.Refinery1)
+                    + getLOG(save.PixelHelperActor[5].ActorEvents_232._ItemsAndStorageOWNED.Refinery1)
                 ) / 100
             )
     s = 3
@@ -387,12 +445,12 @@ if (t >= 0):
         )
     r = 1 + save.PlayerDATABASE[str(save.GetPlayersUsernames[floor(t)])].Lv0[8]
         * cache.DNSM.AlchBubbles.Construction / 100
-    _ = StampBonus("BuildProd")
+    temp = StampBonus("BuildProd")
     return s * r
         * (
             1
             + (
-                _
+                temp
                 + 0.25 * save.PlayerDATABASE[str(save.GetPlayersUsernames[floor(t)])].PostOfficeInfo[17][0]
                 + GuildBonuses(5 = Make or Break)
                 + EtcBonus("30" = % BUILD SPD)
@@ -405,10 +463,10 @@ if (t >= 0):
 return 1
 ```
 
-**Uses:** `AchieveStatus`, `ArbitraryCode5Inputs`, `ArcadeBonus`, `AtomCollider`, `Bubbastuff`, `EtcBonus`, `GamingStatType`, `GuildBonuses`, `StampBonus`, `Summoning`, `WorkbenchStuff`, `__cast`, `getBehavior`, `getLOG`  
+**Uses:** `AchieveStatus`, `ArbitraryCode5Inputs`, `ArcadeBonus`, `AtomCollider`, `Bubbastuff`, `EtcBonus`, `GamingStatType`, `GuildBonuses`, `StampBonus`, `Summoning`, `WorkbenchStuff`, `getLOG`  
 **Reads:** `CustomLists`, `DNSM`, `GetPlayersUsernames`, `PixelHelperActor`, `PlayerDATABASE`  
 
-**Engine residue:** `engine-behavior`, `engine-cast`
+**Engine residue:** `engine-behavior`
 
 ### PrayerMaxLv
 

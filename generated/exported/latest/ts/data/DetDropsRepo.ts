@@ -31241,6 +31241,17 @@ export const initDetDropsRepo = () => {
             ],
             "displayName": "DONTFILL"
         }),
+        new DetDropsBase("Coral5", <DetDropsModel>{
+            "item": "Coral5",
+            "sources": [
+                {
+                    "source": "w7b9",
+                    "chance": 2e-09,
+                    "quantity": 1
+                }
+            ],
+            "displayName": "Aegean Coral"
+        }),
         new DetDropsBase("w7B10", <DetDropsModel>{
             "item": "w7B10",
             "sources": [
@@ -33025,11 +33036,6 @@ export const initDetDropsRepo = () => {
                     "source": "fallEvent1",
                     "chance": 0.001,
                     "quantity": 1
-                },
-                {
-                    "source": "cropfallEvent1",
-                    "chance": 0.001,
-                    "quantity": 1
                 }
             ],
             "displayName": "Carrotman Mask"
@@ -33131,6 +33137,17 @@ export const initDetDropsRepo = () => {
             ],
             "displayName": "Orange Beanie"
         }),
+        new DetDropsBase("EquipmentHats141", <DetDropsModel>{
+            "item": "EquipmentHats141",
+            "sources": [
+                {
+                    "source": "cropfallEvent1",
+                    "chance": 0.001,
+                    "quantity": 1
+                }
+            ],
+            "displayName": "Fudd Hat"
+        }),
         new DetDropsBase("EquipmentNametag12", <DetDropsModel>{
             "item": "EquipmentNametag12",
             "sources": [
@@ -33142,8 +33159,8 @@ export const initDetDropsRepo = () => {
             ],
             "displayName": "Megafeather Nametag"
         }),
-        new DetDropsBase("EquipmentNametag9", <DetDropsModel>{
-            "item": "EquipmentNametag9",
+        new DetDropsBase("EquipmentHats46", <DetDropsModel>{
+            "item": "EquipmentHats46",
             "sources": [
                 {
                     "source": "cropfallEvent1",
@@ -33151,7 +33168,7 @@ export const initDetDropsRepo = () => {
                     "quantity": 1
                 }
             ],
-            "displayName": "Falloween Nametag"
+            "displayName": "Strawbiggy"
         }),
         new DetDropsBase("EquipmentHats73", <DetDropsModel>{
             "item": "EquipmentHats73",

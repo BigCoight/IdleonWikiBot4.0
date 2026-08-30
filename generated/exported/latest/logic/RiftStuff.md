@@ -36,33 +36,34 @@ if save.Rift[0] < 45 then 0 else 1
 ### eclipseSkulls
 
 ```
+i = cache.DNSM
 if cache.DNSM.EclipseSk is not set:
     cache.DNSM.EclipseSk = 0
-    for s in range(6):
-        cache.DNSM["5secDN"] = s
-        for _ in range(len(CustomLists.DeathNoteMobs[floor(cache.DNSM["5secDN"])])):
+    for index in range(6):
+        cache.DNSM["5secDN"] = index
+        for index2 in range(len(CustomLists.DeathNoteMobs[floor(cache.DNSM["5secDN"])])):
             i = Engine.engine
-            i.gameAttributes.DummyNumber3 = CustomLists.MapAFKtarget.indexOf(CustomLists.DeathNoteMobs[floor(cache.DNSM["5secDN"])][_])
+            o = CustomLists.MapAFKtarget.indexOf(CustomLists.DeathNoteMobs[floor(cache.DNSM["5secDN"])][index2])
+            i.gameAttributes.DummyNumber3 = o
             Engine.engine.gameAttributes.DummyNumber4 = 0
             if save.DummyNumber3 >= 0:
                 i = Engine.engine
                 o = CustomLists.MapDetails[floor(save.DummyNumber3)][0][0]
                   - save.KillsLeft2Advance[floor(save.DummyNumber3)][0]
                 i.gameAttributes.DummyNumber4 = o
+                i = save.PlayerDATABASE
                 r = 0
-                for (r < len(o = keys(save.PlayerDATABASE))):
+                while r < len(o = keys(i)):
                     i = o[r++]
                     if save.UserInfo[0] != i:
-                        _ = Engine.engine
-                        _.gameAttributes.DummyNumber4 = save.DummyNumber4 + (
+                        index2 = Engine.engine
+                        index2.gameAttributes.DummyNumber4 = save.DummyNumber4 + (
                             CustomLists.MapDetails[floor(save.DummyNumber3)][0][0]
                             - save.PlayerDATABASE[str(i)].KillsLeft2Advance[floor(save.DummyNumber3)][0]
                         )
-            if WorkbenchStuff(
-                "DeathNoteRank",
-                save.DummyNumber4, 0
-            ) >= 15:
-                cache.DNSM.EclipseSk = round(cache.DNSM.EclipseSk + 1)
+            if WorkbenchStuff("DeathNoteRank", save.DummyNumber4, 0) >= 15:
+                i = cache.DNSM
+                i.EclipseSk = round(cache.DNSM.EclipseSk + 1)
 return 5 * cache.DNSM.EclipseSk
 ```
 
@@ -85,35 +86,34 @@ if save.Rift[0] < 10 then 0
 
 ```
 if save.Rift[0] < 25 then 0
-    else n.__cast(save.PixelHelperActor[8].behaviors.getBehavior("ActorEvents_481"), na)._GenINFO[106]
-      / 10000
+    else save.PixelHelperActor[8].ActorEvents_481._GenINFO[106] / 10000
 ```
 
-**Uses:** `__cast`, `getBehavior`  
 **Reads:** `PixelHelperActor`, `Rift`  
 
-**Engine residue:** `engine-behavior`, `engine-cast`
+**Engine residue:** `engine-behavior`
 
 ### HoopsRewardType
 
 ```
-if n.__cast(save.PixelHelperActor[21].behaviors.getBehavior("ActorEvents_510"), cc)._GenINFO[99] < 40 then 0 else 6
+if save.PixelHelperActor[21].ActorEvents_510._GenINFO[99] < 40 then 0 else 6
 ```
 
-**Uses:** `__cast`, `getBehavior`  
 **Reads:** `PixelHelperActor`  
 
-**Engine residue:** `engine-behavior`, `engine-cast`
+**Engine residue:** `engine-behavior`
 
 ### KillroyDMG
 
 ```
 if cache.DNSM.KilRoDmg is not set:
     cache.DNSM.KilRoDmg = 0
-    for s in range(len(CustomLists.DeathNoteMobs)):
-        Engine.engine.gameAttributes.DummyNumber3 = s
-        for _ in range(len(CustomLists.DeathNoteMobs[floor(save.DummyNumber3)])):
-            cache.DNSM.KilRoDmg += save.KRbest[str(CustomLists.DeathNoteMobs[floor(save.DummyNumber3)][_])]
+    for index in range(len(CustomLists.DeathNoteMobs)):
+        Engine.engine.gameAttributes.DummyNumber3 = index
+        for index2 in range(len(CustomLists.DeathNoteMobs[floor(save.DummyNumber3)])):
+            o = cache.DNSM.KilRoDmg
+            o += save.KRbest[str(CustomLists.DeathNoteMobs[floor(save.DummyNumber3)][index2])]
+            cache.DNSM.KilRoDmg = o
     cache.DNSM.KilRoDmg = floor(pow(cache.DNSM.KilRoDmg, 0.4))
 return cache.DNSM.KilRoDmg
 ```
@@ -131,7 +131,8 @@ if save.Rift[0] < 50 then 0 else 1
 ### KillroyXtra2
 
 ```
-if RiftStuff("KillroyXtra", 0) == 1 and save.OptionsListAccount[466] >= 3 then 1 else 0
+if RiftStuff("KillroyXtra", 0) == 1
+    and save.OptionsListAccount[466] >= 3 then 1 else 0
 ```
 
 **Uses:** `RiftStuff`  
@@ -191,17 +192,27 @@ if save.Rift[1] >= CustomLists.RiftStuff[5 = RiftCompleted][floor(RiftStuff("Tas
 
 ```
 cache.DNSM.skillLvRanksDN2 = 7
-for s in range(18):
+for index in range(18):
     if t == 1:
-        cache.DNSM.skillLvRanksDN2 += 10
-          * RiftStuff("RiftSkillBonus," + s, round(t + 2))
+        i = cache.DNSM
+        i.skillLvRanksDN2 = cache.DNSM.skillLvRanksDN2 + 10
+            * RiftStuff("RiftSkillBonus," + index, round(t + 2))
     elif t == 3:
-        cache.DNSM.skillLvRanksDN2 += RiftStuff("RiftSkillBonus," + s, round(t + 2))
+        cache.DNSM.skillLvRanksDN2 += RiftStuff("RiftSkillBonus," + index, round(t + 2))
     elif t == 4:
-        cache.DNSM.skillLvRanksDN2 += 25
-          * RiftStuff("RiftSkillBonus," + s, round(t + 2))
-    elif s != 0 and s != 2 and s != 3 and s != 5 and s != 6 and s != 8 and s != 8:
-        cache.DNSM.skillLvRanksDN2 += 5 * RiftStuff("RiftSkillBonus," + s, round(t + 2))
+        o = cache.DNSM
+        o.skillLvRanksDN2 = cache.DNSM.skillLvRanksDN2 + 25
+            * RiftStuff("RiftSkillBonus," + index, round(t + 2))
+    elif index != 0
+        and index != 2
+        and index != 3
+        and index != 5
+        and index != 6
+        and index != 8
+        and index != 8:
+        i = cache.DNSM
+        i.skillLvRanksDN2 = cache.DNSM.skillLvRanksDN2 + 5
+            * RiftStuff("RiftSkillBonus," + index, round(t + 2))
 return cache.DNSM.skillLvRanksDN2
 ```
 
@@ -211,18 +222,17 @@ return cache.DNSM.skillLvRanksDN2
 ### skillLvRanks
 
 ```
+cache.DNSM.skillLvTotals = []
 o = []
-i = o
-cache.DNSM.skillLvTotals = o
-o = []
-i = o
 cache.DNSM.skillLvRanks = o
-for s in range(24):
+for index in range(24):
     cache.DNSM.skillLvRanksDN = 0
-    cache.DNSM.skillLvRanksDN2 = s
-    for _ in range(len(save.GetPlayersUsernames)):
-        cache.DNSM.skillLvRanksDN += save.PlayerDATABASE[str(save.GetPlayersUsernames[_])].Lv0[floor(cache.DNSM.skillLvRanksDN2
+    cache.DNSM.skillLvRanksDN2 = index
+    for index2 in range(len(save.GetPlayersUsernames)):
+        o = cache.DNSM.skillLvRanksDN
+        o += save.PlayerDATABASE[str(save.GetPlayersUsernames[index2])].Lv0[floor(cache.DNSM.skillLvRanksDN2
           + 1)]
+        cache.DNSM.skillLvRanksDN = o
     cache.DNSM.skillLvTotals.push(cache.DNSM.skillLvRanksDN)
     if cache.DNSM.skillLvRanksDN < 150:
         cache.DNSM.skillLvRanksDN2 = 0

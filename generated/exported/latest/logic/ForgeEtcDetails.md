@@ -15,17 +15,23 @@
 **Inputs:** `t`
 
 ```
-cache.DNSM.ForgeETCdn = 1 + round(ForgeStats(4)) / 100
+e = cache.DNSM
+i = 1 + round(ForgeStats(4)) / 100
+e.ForgeETCdn = i
+e = save.ItemDefinitionsGET
 n = str(save.ForgeItemOrder[floor(3 * t + 1)])
-if ("DoubleBarsForge" == save.ItemDefinitionsGET[n].Effect):
+if "DoubleBarsForge" == e[n].Effect:
+    e = cache.DNSM
+    i = cache.DNSM.ForgeETCdn
     n = str(save.ForgeItemOrder[floor(3 * t + 1)])
-    n = str(save.ForgeItemOrder[floor(3 * t + 1)])
-    cache.DNSM.ForgeETCdn *= 1 + save.ItemDefinitionsGET[n].Amount
+    i *= 1 + save.ItemDefinitionsGET[n].Amount
         * FoodBonuses(
             save.ItemDefinitionsGET[n].Effect + "EffectBonus"
         ) / 100
+    e.ForgeETCdn = i
 if save.GemItemsPurchased[104] > t:
-    cache.DNSM.ForgeETCdn = 1.5 * cache.DNSM.ForgeETCdn
+    e = cache.DNSM
+    e.ForgeETCdn = 1.5 * cache.DNSM.ForgeETCdn
 return cache.DNSM.ForgeETCdn
 ```
 

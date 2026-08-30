@@ -9,11 +9,13 @@ IdleonWikiBot 4.0 extracts Legends of Idleon's game data from the shipped
 JavaScript bundle and publishes it to idleon.info and a wiki. It is a complete
 rewrite of 3.0 — same data, new architecture, AST-based rather than regex-based.
 
-**Build state: working and clean.** Re-measured 2026-08-29 at **4.40.0**: **150 repositories**, **41,260 rows**, **2,092 tests** all passing, `ruff` clean and `mypy --strict` clean over **534 source files**. The repository and row counts are carried from 4.37.0 -- Tasks 38 and 39 added a harness and two tools, no repository.
+**Build state: working and clean.** Re-measured 2026-08-30 at **4.43.1**, on 1.20c's patch day: **150 repositories**, **41,354 rows**, **2,165 tests** all passing, `ruff` clean and `mypy --strict` clean over **624 source files**. Green before the capture and green after it. Rows are counted off `archive/<hash>/data.json`; the tests gained exactly one because `test_export.py` parametrises over archived labels.
 
-**49 captures**, 1.00 to 1.20b, every one with its bundle and its pak. The archive was destroyed on 2026-08-28 and Task 32 recovered more than was lost by asking Steam for old manifests. It is tracked in git (decision 140), with the paks in LFS.
+**50 captures**, 1.00 to **1.20c**, every one with its bundle and its pak. The archive was destroyed on 2026-08-28 and Task 32 recovered more than was lost by asking Steam for old manifests. It is tracked in git (decision 140), with the paks in LFS. **1.20c is the first capture at `formatVersion 5`**; the other 49 are `3`.
 
 Counters: porting **130 of 159 (82%)**; asset families **36 of 304**; save-slot atlas **145 entries across 5 of 28 keys**; the page-against-bundle value check **865 of 1,070 rules, 0 disagreements**.
+
+On 1.20c: **314 sections**, **18,390 assets** (5,258 named), **1,069 rules** across 57 logic functions, **32 export problems** (the same 32 as 1.20b, list-identical), **`_customBlock_` 57 of 237 covered**, images **17,517 catalogued / 14,988 written** into 8 top-level folders, sprites **216 of 219 sheets cut, 590 GIFs, 3 unresolved** -- the three unresolved are *not* new, 1.20b measures the same.
 
 **The game's own code now runs offline** (Task 38). `harness/` evaluates `N.js` in Node over a real save -- **237 rule functions**, against the 57 the deciphered corpus covers -- and reproduces **130 of 353** answers recorded from a live client exactly. Task 39 then put our deciphered rules against those functions: **1,527 agree and 14 differ**, across 337 rules, which is the first real test the corpus has ever had.
 
@@ -87,7 +89,7 @@ lines. This codebase does not need a sweeping restructure. Four specific places 
 | 36 | [Rules against a real save](tasks/done/36-rules-against-a-real-save.md) | — | ~~Opus~~ | ~~L~~ | ➡️ **folded into 35** (decision 94) | — |
 | 40 | [One way in: layout, CLI, app](tasks/done/40-one-way-in.md) | [dispatch](prompts/done/40-one-way-in.md) | **Opus** | L | ✅ **done** (absorbs 41) — machinery moved to `core/`, `tools/` into five subpackages, `docs/` split from `reports/`; the five argument rules implemented as decisions 172–177; `commands` and `new-repo` added; the page reskinned with real progress bars. **Found and fixed: both app browsers defaulted to the OLDEST build.** | `idleonwikibot/core/` (everything moved), `core/cli/`, `core/app/`, `idleonwikibot/reports/` |
 | 42 | The visual pass | — | **Opus** | M | ✅ **done** — 4.43.0; raised and run without a brief, so this row is the only record it happened. A real progress bar driven by the command's own streamed output, a design system on the eight existing tokens, an OS-following dark theme, and a run strip on every page. Decisions 184–189 | `core/app/`, `core/app/templates/` |
-| 43 | [Patch day, and the naming scheme's first test](tasks/43-the-first-patch-since-everything-changed.md) | [dispatch](prompts/43-the-first-patch-since-everything-changed.md) | **Opus** | M | — **READY** — 42 merged, tree clear; build `9772dd7f002f` installed, states `v1.20`, so Rule 3 should name it **`1.20c`**. Captures are `formatVersion 3` and the code is `5`, so this is decision 96's first real firing | `archive/`, `generated/` |
+| 43 | [Patch day, and the naming scheme's first test](tasks/done/43-the-first-patch-since-everything-changed.md) | [dispatch](prompts/done/43-the-first-patch-since-everything-changed.md) | **Opus** | M | ✅ **done** — `update` named **`1.20c`** with nothing typed; captured, 50 in the archive. Decision 96's warning fired for real: **247 changed rules plain → 20 re-derived**, and data and assets came out byte-identical, so the whole format contamination was in the logic. **Two defects found and left for scoping: bare `logic` does not implement Rule 4 (`resolve.bundle_for` skips the archive), and `sections-diff` prints the manifest's provenance string instead of the label.** New companion **Verminous**; Ricecake went live | `archive/`, `generated/` |
 | 44 | [The code tells its own history](tasks/44-the-code-tells-its-own-history.md) | [dispatch](prompts/44-the-code-tells-its-own-history.md) | **Opus** | L | — **ready, after 43** — 6,808 comment lines carry **292 `decision N`**, 51 `Task N`, 40 dates, 34 "the maintainer". Move the facts to `context/`, then delete the story — and change the standard that wrote them | every `*.py`, `standards/coding_style.md` |
 | 45 | [A change with no address](tasks/45-a-change-with-no-address.md) | [dispatch](prompts/45-a-change-with-no-address.md) | **Opus** | M | — **ready** — 1.20c's 12 edit bullets say *what* and never *where*, and the diff-fence colour path fired **0 times**. Plus `exported/<v>/new/`, somewhere to go and look at the 79 new assets | `core/diff/`, `core/app/views.py`, `core/export/` |
 
@@ -429,6 +431,29 @@ clearly marked heading rather than claiming a number.
 - 325 unidentified asset families, 24 unknown ragged indices, ~~`scenes.mbs`~~
   (done, 318 files named) and the three suspected fork off-by-ones (deferred by
   the maintainer, still open) — **Task 10**.
+
+## Found on patch day, not fixed -- two defects wanting a task
+
+Task 43 turned these up and left them, because a patch day that also changes the
+code cannot say which of the two moved a number. Both are reproducible on `main`.
+
+**Bare `logic` does not honour Rule 4.** `python -m idleonwikibot logic` exits 2
+hunting `generated/sections/<hash>`, where bare `export` correctly says *"no
+--version given; using the newest capture: 1.20c"*. `core/cli/resolve.py`'s
+`bundle_for` skips its own resolver when no label is given -- `resolve(archive,
+label) if label is not None else (None, Resolution(label=""))` -- so the newest
+capture is never asked for and the label comes back empty; `cli/logic.py:119`
+then falls back to the bundle's short hash. `sections_for` on the same module
+does it right. **`extract` shares `bundle_for` but is not on Rule 4's list**, so
+whether it should change is part of the question, not a given.
+
+**`sections-diff` names a build the caller did not type.** `sections-diff 1.20b
+1.20c` prints `Sections: 1.20a -> 1.20c`: `core/diff/sections.py:111` passes the
+manifest's own `version` provenance string, where `store/report.py` passes
+`old.label` for the other three diffs. 1.20b's archived manifest records `1.20a`.
+Under `--rederive` it degrades to a pair of bare hashes. **The fix is one field
+and the interesting half is the manifest**: whether a provenance string that
+disagrees with its capture's label is worth reporting somewhere on its own.
 
 ## Questions outstanding
 

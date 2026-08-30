@@ -19,7 +19,7 @@
 **Inputs:** `t`
 
 ```
-if ("Tutorial" in getCurrentSceneName()):
+if "Tutorial" in getCurrentSceneName():
     return 0
 if cache.DNSM.AtomBonCalc1 is not set:
     cache.DNSM.AtomBonCalc1 = 0
@@ -90,10 +90,9 @@ round(
 
 ```
 if "Tutorial" in getCurrentSceneName() then 0
-    else n.__cast(save.PixelHelperActor[23].behaviors.getBehavior("ActorEvents_577"), Ba)._GenINFO[112]
+    else save.PixelHelperActor[23].ActorEvents_577._GenINFO[112]
 ```
 
-**Uses:** `__cast`, `getBehavior`  
 **Reads:** `PixelHelperActor`  
 
-**Engine residue:** `engine-behavior`, `engine-cast`
+**Engine residue:** `engine-behavior`

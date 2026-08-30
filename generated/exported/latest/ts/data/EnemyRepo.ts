@@ -14263,10 +14263,10 @@ export const initEnemyRepo = () => {
                 "movingFrame": 6,
                 "deathFrame": 14,
                 "respawnTime": 45,
-                "monsterHpTotal": 1999999999999999891150461974085632,
+                "monsterHpTotal": 299999999999999990590098323753926656,
                 "type": "Monster",
                 "specialType": "_",
-                "expGiven": 1,
+                "expGiven": 28000000000000,
                 "expType": 0,
                 "defence": 2500000,
                 "moveSpeed": 4,
@@ -14300,6 +14300,13 @@ export const initEnemyRepo = () => {
                         "questLink": undefined
                     },
                     {
+                        "item": "Coral5",
+                        "chance": 2e-09,
+                        "quantity": 1,
+                        "kind": DropKindEnum.Item,
+                        "questLink": undefined
+                    },
+                    {
                         "item": "SmithingRecipes7",
                         "chance": 8e-07,
                         "quantity": 0,
@@ -14322,7 +14329,7 @@ export const initEnemyRepo = () => {
                 "map": {
                     "id": 323,
                     "internalName": "uAquaB9",
-                    "name": "fillername"
+                    "name": "Ancient Fissure"
                 },
                 "portalRequirements": [
                     750000000
@@ -20175,7 +20182,7 @@ export const initEnemyRepo = () => {
                         "questLink": undefined
                     },
                     {
-                        "item": "EquipmentHats86",
+                        "item": "EquipmentHats141",
                         "chance": 0.001,
                         "quantity": 1,
                         "kind": DropKindEnum.Item,
@@ -20196,7 +20203,7 @@ export const initEnemyRepo = () => {
                         "questLink": undefined
                     },
                     {
-                        "item": "EquipmentNametag9",
+                        "item": "EquipmentHats46",
                         "chance": 0.001,
                         "quantity": 1,
                         "kind": DropKindEnum.Item,

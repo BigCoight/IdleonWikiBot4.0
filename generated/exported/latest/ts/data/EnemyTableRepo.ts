@@ -8565,6 +8565,13 @@ export const initEnemyTableRepo = () => {
                     "questLink": undefined
                 },
                 {
+                    "item": "Coral5",
+                    "chance": 2e-09,
+                    "quantity": 1,
+                    "kind": DropKindEnum.Item,
+                    "questLink": undefined
+                },
+                {
                     "item": "SmithingRecipes7",
                     "chance": 8e-07,
                     "quantity": 0,
@@ -11454,7 +11461,7 @@ export const initEnemyTableRepo = () => {
                     "questLink": undefined
                 },
                 {
-                    "item": "EquipmentHats86",
+                    "item": "EquipmentHats141",
                     "chance": 0.001,
                     "quantity": 1,
                     "kind": DropKindEnum.Item,
@@ -11475,7 +11482,7 @@ export const initEnemyTableRepo = () => {
                     "questLink": undefined
                 },
                 {
-                    "item": "EquipmentNametag9",
+                    "item": "EquipmentHats46",
                     "chance": 0.001,
                     "quantity": 1,
                     "kind": DropKindEnum.Item,

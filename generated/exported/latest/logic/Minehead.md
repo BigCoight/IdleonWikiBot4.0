@@ -53,6 +53,7 @@
     + Minehead("UpgradeQTY", 0, 0)
     + Minehead("UpgradeQTY", 7, 0)
     + Minehead("UpgradeQTY", 25, 0)
+    + Thingies("DancingCoralBonus", 5, 0)
 )
     * (
         1
@@ -66,7 +67,7 @@
     * (1 + 50 * save.Sailing[3][38] / 100)
 ```
 
-**Uses:** `Minehead`, `ResearchStuff`  
+**Uses:** `Minehead`, `ResearchStuff`, `Thingies`  
 **Reads:** `Sailing`  
 
 ### BlocksTotal
@@ -107,7 +108,8 @@ Minehead("UpgradeQTY", 9, 0) + ResearchStuff("Grid_Bonus", 146, 0)
 **Inputs:** `t`, `i`
 
 ```
-if save.Research[7][4] > t or i == 99 then CustomLists.Research[20 = BonusQTY][floor(t)] else 0
+if save.Research[7][4] > t or i == 99
+    then CustomLists.Research[20 = BonusQTY][floor(t)] else 0
 ```
 
 **Reads:** `CustomLists`, `Research`  
@@ -119,7 +121,6 @@ if save.Research[7][4] > t or i == 99 then CustomLists.Research[20 = BonusQTY][f
 ```
 if cache.DNSM.Button_Bonsuz is not set or i == -1:
     s = []
-    cache.DNSM = s
     cache.DNSM.Button_Bonsuz = s
     cache.DNSM.Button_Bonsuz.push(0)
     cache.DNSM.Button_Bonsuz.push(0)
@@ -165,17 +166,14 @@ return cache.DNSM.Button_Bonsuz[floor(t)]
 ### Button_REQ
 
 ```
-if "linear" == CustomLists.ButtonTasks[floor(Minehead("Button_Task", 0, 0))][2] then ceil(CustomLists.ButtonTasks[floor(Minehead("Button_Task", 0, 0))][1]
-  + save.OptionsListAccount[594]
-  * CustomLists.ButtonTasks[floor(Minehead("Button_Task", 0, 0))][3])
-    else if "step" == CustomLists.ButtonTasks[floor(Minehead("Button_Task", 0, 0))][2] then ceil(CustomLists.ButtonTasks[floor(Minehead("Button_Task", 0, 0))][1]
-      + save.OptionsListAccount[594]
-      / CustomLists.ButtonTasks[floor(Minehead("Button_Task", 0, 0))][3])
-    else CustomLists.ButtonTasks[floor(Minehead("Button_Task", 0, 0))][1]
-    * pow(
-        CustomLists.ButtonTasks[floor(Minehead("Button_Task", 0, 0))][3],
-        save.OptionsListAccount[594]
-    )
+ButtonTasks_entry = CustomLists.ButtonTasks[floor(Minehead("Button_Task", 0, 0))][1]
+ButtonTasks_entry2 = CustomLists.ButtonTasks[floor(Minehead("Button_Task", 0, 0))][3]
+return if "linear" == CustomLists.ButtonTasks[floor(Minehead("Button_Task", 0, 0))][2]
+    then ceil(ButtonTasks_entry + save.OptionsListAccount[594] * ButtonTasks_entry2)
+    else if "step" == CustomLists.ButtonTasks[floor(Minehead("Button_Task", 0, 0))][2]
+    then ceil(ButtonTasks_entry + save.OptionsListAccount[594]
+      / ButtonTasks_entry2) else ButtonTasks_entry
+    * pow(ButtonTasks_entry2, save.OptionsListAccount[594])
 ```
 
 **Uses:** `Minehead`  
@@ -203,82 +201,147 @@ round(
 **Inputs:** `t`
 
 ```
-if t == 0 then TotalStats("STR")
-    else if t == 1 then TotalStats("AGI")
-    else if t == 2 then TotalStats("WIS")
-    else if t == 3 then TotalStats("LUK")
-    else if t == 4 then save.OptionsListAccount[330]
-    else if t == 5 then save.OptionsListAccount[358]
-    else if t == 6 then save.OptionsListAccount[390]
-    else if t == 7 then save.OptionsListAccount[391]
-    else if t == 8 then save.StatueLevels[29][0]
-    else if t == 9 then save.StatueLevels[2][0]
-    else if t == 10 then save.StatueLevels[6][0]
-    else if t == 11 then save.StatueLevels[8][0]
-    else if t == 12 then save.StatueLevels[9][0]
-    else if t == 13 then save.StatueLevels[15][0]
-    else if t == 14 then save.StatueLevels[16][0]
-    else if t == 15 then ExpMulti(0)
-    else if t == 16 then TotalStats("Drop_Rarity")
-    else if t == 17 then save.StampLevel[2][2]
-    else if t == 18 then save.CauldronInfo[0][0]
-    else if t == 19 then save.CauldronInfo[1][0]
-    else if t == 20 then save.CauldronInfo[2][0]
-    else if t == 21 then n.__cast(save.PixelHelperActor[8].behaviors.getBehavior("ActorEvents_481"), na)._GenINFO[12][0]
-    else if t == 22 then if "Copper" in save.Printer then save.Printer[round(save.Printer.indexOf("Copper")
-      + 1)] else 0
-    else if t == 23 then save.OptionsListAccount[253]
-    else if t == 24 then save.TotemInfo[0][0]
-      + (save.TotemInfo[0][1] + (save.TotemInfo[0][2]
-      + (save.TotemInfo[0][3] + (save.TotemInfo[0][4] + (save.TotemInfo[0][5] + (save.TotemInfo[0][6] + save.TotemInfo[0][7]))))))
-    else if t == 25 then save.PetsStored[0][2]
-    else if t == 26 then PetStuff("TotalTrekkingHR", "0", 5, 0)
-    else if t == 27 then save.Ribbon[92]
-    else if t == 28 then save.Meals[0][56]
-    else if t == 29 then n.__cast(save.PixelHelperActor[4].behaviors.getBehavior("ActorEvents_229"), ob)._GenInfo[84]
-    else if t == 30 then save.Lv0[12]
-    else if t == 31 then save.Lv0[17]
-    else if t == 32 then save.Lv0[19]
-    else if t == 33 then save.Lv0[1]
-    else if t == 34 then save.Lv0[3]
-    else if t == 35 then save.Lv0[14]
-    else if t == 36 then save.Divinity[24]
-    else if t == 37 then save.Sailing[1][0]
-    else if t == 38 then Sailing("BoatArtiMulti", 0, 0)
-    else if t == 39 then save.Gaming[0]
-    else if t == 40 then save.GamingSprout[28][1]
-    else if t == 41 then GamingStatType("PaletteLuck", 0, 0)
-    else if t == 42 then len(save.Cards[1])
-    else if t == 43 then save.Summon[2][0]
-    else if t == 44 then n.__cast(save.PixelHelperActor[24].behaviors.getBehavior("ActorEvents_623"), xa)._GenINFO[143][9]
-    else if t == 45 then FarmingStuffs("BeanTradeQTY", 0, 0)
-    else if t == 46 then save.Ninja[102][1]
-    else if t == 47 then max(0, 100 * (cache.DNSM.GfoodBonusMULTI - 1))
-    else if t == 48 then round(len(save.FarmCrop))
-    else if t == 49 then DamageDealed("Max")
-    else if t == 50 then Spelunk("POW_base", 0, 0)
-    * Spelunk("POW_multi", 0, 0)
-    else if t == 51 then save.Spelunk[1][4]
-    else if t == 52 then save.Money
-    else if t == 53 then save.OptionsListAccount[369] + 1
-    else if t == 54 then save.Sushi[4][3]
-    else if t == 55 then save.OptionsListAccount[267]
-    else if t == 56 then save.Bubba[0][0] else if t == 57 or t == 58 or t == 59 then 1 else 0
+if t == 0:
+    return TotalStats("STR")
+elif t == 1:
+    return TotalStats("AGI")
+elif t == 2:
+    return TotalStats("WIS")
+elif t == 3:
+    return TotalStats("LUK")
+elif t == 4:
+    return save.OptionsListAccount[330]
+elif t == 5:
+    return save.OptionsListAccount[358]
+elif t == 6:
+    return save.OptionsListAccount[390]
+elif t == 7:
+    return save.OptionsListAccount[391]
+elif t == 8:
+    return save.StatueLevels[29][0]
+elif t == 9:
+    return save.StatueLevels[2][0]
+elif t == 10:
+    return save.StatueLevels[6][0]
+elif t == 11:
+    return save.StatueLevels[8][0]
+elif t == 12:
+    return save.StatueLevels[9][0]
+elif t == 13:
+    return save.StatueLevels[15][0]
+elif t == 14:
+    return save.StatueLevels[16][0]
+elif t == 15:
+    return ExpMulti(0)
+elif t == 16:
+    return TotalStats("Drop_Rarity")
+elif t == 17:
+    return save.StampLevel[2][2]
+elif t == 18:
+    return save.CauldronInfo[0][0]
+elif t == 19:
+    return save.CauldronInfo[1][0]
+elif t == 20:
+    return save.CauldronInfo[2][0]
+elif t == 21:
+    return save.PixelHelperActor[8].ActorEvents_481._GenINFO[12][0]
+elif t == 22:
+    return if "Copper" in save.Printer
+        then save.Printer[round(save.Printer.indexOf("Copper") + 1)] else 0
+elif t == 23:
+    return save.OptionsListAccount[253]
+elif t == 24:
+    return save.TotemInfo[0][0] + (save.TotemInfo[0][1]
+      + (save.TotemInfo[0][2] + (save.TotemInfo[0][3]
+      + (save.TotemInfo[0][4] + (save.TotemInfo[0][5] + (save.TotemInfo[0][6] + save.TotemInfo[0][7]))))))
+elif t == 25:
+    return save.PetsStored[0][2]
+elif t == 26:
+    return PetStuff("TotalTrekkingHR", "0", 5, 0)
+elif t == 27:
+    return save.Ribbon[92]
+elif t == 28:
+    return save.Meals[0][56]
+elif t == 29:
+    return save.PixelHelperActor[4].ActorEvents_229._GenInfo[84]
+elif t == 30:
+    return save.Lv0[12]
+elif t == 31:
+    return save.Lv0[17]
+elif t == 32:
+    return save.Lv0[19]
+elif t == 33:
+    return save.Lv0[1]
+elif t == 34:
+    return save.Lv0[3]
+elif t == 35:
+    return save.Lv0[14]
+elif t == 36:
+    return save.Divinity[24]
+elif t == 37:
+    return save.Sailing[1][0]
+elif t == 38:
+    return Sailing("BoatArtiMulti", 0, 0)
+elif t == 39:
+    return save.Gaming[0]
+elif t == 40:
+    return save.GamingSprout[28][1]
+elif t == 41:
+    return GamingStatType("PaletteLuck", 0, 0)
+elif t == 42:
+    return len(save.Cards[1])
+elif t == 43:
+    return save.Summon[2][0]
+elif t == 44:
+    return save.PixelHelperActor[24].ActorEvents_623._GenINFO[143][9]
+elif t == 45:
+    return FarmingStuffs("BeanTradeQTY", 0, 0)
+elif t == 46:
+    return save.Ninja[102][1]
+elif t == 47:
+    return max(0, 100 * (cache.DNSM.GfoodBonusMULTI - 1))
+elif t == 48:
+    return round(len(save.FarmCrop))
+elif t == 49:
+    return DamageDealed("Max")
+elif t == 50:
+    return Spelunk("POW_base", 0, 0)
+        * Spelunk("POW_multi", 0, 0)
+elif t == 51:
+    return save.Spelunk[1][4]
+elif t == 52:
+    return save.Money
+elif t == 53:
+    return save.OptionsListAccount[369] + 1
+elif t == 54:
+    return save.Sushi[4][3]
+elif t == 55:
+    return save.OptionsListAccount[267]
+elif t == 56:
+    return save.Bubba[0][0]
+elif t == 57 or t == 58 or t == 59:
+    return 1
+else:
+    return 0
 ```
 
-**Uses:** `DamageDealed`, `ExpMulti`, `FarmingStuffs`, `GamingStatType`, `PetStuff`, `Sailing`, `Spelunk`, `TotalStats`, `__cast`, `getBehavior`, `indexOf`  
+**Uses:** `DamageDealed`, `ExpMulti`, `FarmingStuffs`, `GamingStatType`, `PetStuff`, `Sailing`, `Spelunk`, `TotalStats`, `indexOf`  
 **Reads:** `Bubba`, `Cards`, `CauldronInfo`, `DNSM`, `Divinity`, `FarmCrop`, `Gaming`, `GamingSprout`, `Lv0`, `Meals`, `Money`, `Ninja`, `OptionsListAccount`, `PetsStored`, `PixelHelperActor`, `Printer`, `Ribbon`, `Sailing`, `Spelunk`, `StampLevel`, `StatueLevels`, `Summon`, `Sushi`, `TotemInfo`  
 
 **Follows on to:** [Max](DamageDealed.md#max)
 
-**Engine residue:** `engine-behavior`, `engine-cast`, `index-search`
+**Engine residue:** `engine-behavior`, `index-search`
 
 ### CanWeBuyUpg
 
 **Inputs:** `t`
 
 ```
-if save.Research[7][5] >= Minehead("UpgCost", t, 0) and (save.Research[8][floor(t)] < CustomLists.MineheadUPG[floor(t)][1] or CustomLists.MineheadUPG[floor(t)][1] > 998) then 1 else 0
+if save.Research[7][5] >= Minehead("UpgCost", t, 0)
+    and (
+        save.Research[8][floor(t)] < CustomLists.MineheadUPG[floor(t)][1]
+        or CustomLists.MineheadUPG[floor(t)][1] > 998
+    ) then 1 else 0
 ```
 
 **Uses:** `Minehead`  
@@ -305,6 +368,7 @@ ResearchStuff("Grid_Bonus", 129, 0)
             + Minehead("UpgradeQTY", 22, 0)
             + Minehead("UpgradeQTY", 28, 0) * getLOG(save.Research[7][6])
             + ArcadeBonus(62 = +{% Minehead Currency)
+            + Thingies("DancingCoralBonus", 5, 0)
         ) / 100
     )
     * (1 + Minehead("Button_Bonuses", 1, 0) / 100)
@@ -319,7 +383,7 @@ ResearchStuff("Grid_Bonus", 129, 0)
     )
 ```
 
-**Uses:** `ArcadeBonus`, `AtomCollider`, `CompLV2`, `Companions`, `Minehead`, `ResearchStuff`, `RoyalG`, `Summoning`, `SushiStuff`, `getLOG`  
+**Uses:** `ArcadeBonus`, `AtomCollider`, `CompLV2`, `Companions`, `Minehead`, `ResearchStuff`, `RoyalG`, `Summoning`, `SushiStuff`, `Thingies`, `getLOG`  
 **Reads:** `DNSM`, `Research`  
 
 ### CurrentOutgoingDMG
@@ -328,41 +392,57 @@ ResearchStuff("Grid_Bonus", 129, 0)
 cache.DNSM.Mine_DMG_DN1 = 0
 cache.DNSM.Mine_DMG_DN2 = 1
 cache.DNSM.Mine_DMG_DN3 = 0
-for s in range(72):
-    if n.__cast(save.PixelHelperActor[27].behaviors.getBehavior("ActorEvents_741"), we)._GenINFO[33][s] == 1:
-        if n.__cast(save.PixelHelperActor[27].behaviors.getBehavior("ActorEvents_741"), we)._GenINFO[32][s] >= 1 and n.__cast(save.PixelHelperActor[27].behaviors.getBehavior("ActorEvents_741"), we)._GenINFO[32][s] < 10:
-            cache.DNSM.Mine_DMG_DN1 += n.__cast(save.PixelHelperActor[27].behaviors.getBehavior("ActorEvents_741"), we)._GenINFO[32][s]
-        elif n.__cast(save.PixelHelperActor[27].behaviors.getBehavior("ActorEvents_741"), we)._GenINFO[32][s] >= 10 and n.__cast(save.PixelHelperActor[27].behaviors.getBehavior("ActorEvents_741"), we)._GenINFO[32][s] < 19:
-            cache.DNSM.Mine_DMG_DN1 += (n.__cast(save.PixelHelperActor[27].behaviors.getBehavior("ActorEvents_741"), we)._GenINFO[32][s]
+for index in range(72):
+    if save.PixelHelperActor[27].ActorEvents_741._GenINFO[33][index] == 1:
+        if save.PixelHelperActor[27].ActorEvents_741._GenINFO[32][index] >= 1
+            and save.PixelHelperActor[27].ActorEvents_741._GenINFO[32][index] < 10:
+            e = cache.DNSM
+            e.Mine_DMG_DN1 = cache.DNSM.Mine_DMG_DN1
+              + save.PixelHelperActor[27].ActorEvents_741._GenINFO[32][index]
+        elif save.PixelHelperActor[27].ActorEvents_741._GenINFO[32][index] >= 10
+            and save.PixelHelperActor[27].ActorEvents_741._GenINFO[32][index] < 19:
+            cache.DNSM.Mine_DMG_DN1 += (save.PixelHelperActor[27].ActorEvents_741._GenINFO[32][index]
               + 1)
-        elif n.__cast(save.PixelHelperActor[27].behaviors.getBehavior("ActorEvents_741"), we)._GenINFO[32][s] == 19:
+        elif save.PixelHelperActor[27].ActorEvents_741._GenINFO[32][index] == 19:
             cache.DNSM.Mine_DMG_DN1 += -1
-        elif n.__cast(save.PixelHelperActor[27].behaviors.getBehavior("ActorEvents_741"), we)._GenINFO[32][s] >= 20 and n.__cast(save.PixelHelperActor[27].behaviors.getBehavior("ActorEvents_741"), we)._GenINFO[32][s] < 29:
-            cache.DNSM.Mine_DMG_DN2 *= "1.2 1.4 1.6 2.0 3 4 5 6 7 8 1 1 1 1".split(" ")[round(n.__cast(save.PixelHelperActor[27].behaviors.getBehavior("ActorEvents_741"), we)._GenINFO[32][s]
+        elif save.PixelHelperActor[27].ActorEvents_741._GenINFO[32][index] >= 20
+            and save.PixelHelperActor[27].ActorEvents_741._GenINFO[32][index] < 29:
+            cache.DNSM.Mine_DMG_DN2 *= "1.2 1.4 1.6 2.0 3 4 5 6 7 8 1 1 1 1".split(" ")[round(save.PixelHelperActor[27].ActorEvents_741._GenINFO[32][index]
               - 20)]
         cache.DNSM.Mine_DMG_DN3 += 1
-cache.DNSM.Mine_DMG_DN1 *= Minehead("BaseDMG", 0, 0)
-cache.DNSM.Mine_DMG_DN1 *= cache.DNSM.Mine_DMG_DN2
-cache.DNSM.Mine_DMG_DN1 *= (1 + n.__cast(save.PixelHelperActor[27].behaviors.getBehavior("ActorEvents_741"), we)._GenINFO[39]
-  / 100)
-cache.DNSM.Mine_DMG_DN1 *= (
-    1
-    + cache.DNSM.Mine_DMG_DN3
-    * Minehead("BonusDMGperTilePCT", 0, 0) / 100
-)
-cache.DNSM.Mine_DMG_DN1 *= pow(
-    Minehead("BluecrownMulti", 0, 0),
-    n.__cast(save.PixelHelperActor[27].behaviors.getBehavior("ActorEvents_741"), we)._GenINFO[50]
-)
-if n.__cast(save.PixelHelperActor[27].behaviors.getBehavior("ActorEvents_741"), we)._GenINFO[30] <= 1:
-    cache.DNSM.Mine_DMG_DN1 *= (1 + Minehead("UpgradeQTY", 11, 0) / 100)
+e = cache.DNSM
+e.Mine_DMG_DN1 = cache.DNSM.Mine_DMG_DN1
+    * Minehead("BaseDMG", 0, 0)
+e = cache.DNSM
+e.Mine_DMG_DN1 = cache.DNSM.Mine_DMG_DN1
+    * cache.DNSM.Mine_DMG_DN2
+e = cache.DNSM
+e.Mine_DMG_DN1 = cache.DNSM.Mine_DMG_DN1
+    * (1 + save.PixelHelperActor[27].ActorEvents_741._GenINFO[39] / 100)
+e = cache.DNSM
+e.Mine_DMG_DN1 = cache.DNSM.Mine_DMG_DN1
+    * (
+        1
+        + cache.DNSM.Mine_DMG_DN3
+        * Minehead("BonusDMGperTilePCT", 0, 0) / 100
+    )
+e = cache.DNSM
+e.Mine_DMG_DN1 = cache.DNSM.Mine_DMG_DN1
+    * pow(
+        Minehead("BluecrownMulti", 0, 0),
+        save.PixelHelperActor[27].ActorEvents_741._GenINFO[50]
+    )
+if save.PixelHelperActor[27].ActorEvents_741._GenINFO[30] <= 1:
+    e = cache.DNSM
+    e.Mine_DMG_DN1 = cache.DNSM.Mine_DMG_DN1
+        * (1 + Minehead("UpgradeQTY", 11, 0) / 100)
 return cache.DNSM.Mine_DMG_DN1
 ```
 
-**Uses:** `Minehead`, `__cast`, `getBehavior`, `split`  
+**Uses:** `Minehead`, `split`  
 **Reads:** `DNSM`, `PixelHelperActor`  
 
-**Engine residue:** `engine-behavior`, `engine-cast`
+**Engine residue:** `engine-behavior`
 
 ### DailyTries
 
@@ -385,13 +465,13 @@ round(Minehead("UpgradeQTY", 20, 0))
 **Inputs:** `t`
 
 ```
-if n.__cast(save.PixelHelperActor[5].behaviors.getBehavior("ActorEvents_232"), Pa)._ItemsAndStorageOWNED[str(CustomLists.Research[27 = Glimbo_CanAfford][floor(t)])] >= Minehead("Glimbo_Cost", t, 0) then 1 else 0
+if save.PixelHelperActor[5].ActorEvents_232._ItemsAndStorageOWNED[str(CustomLists.Research[27 = Glimbo_CanAfford][floor(t)])] >= Minehead("Glimbo_Cost", t, 0) then 1 else 0
 ```
 
-**Uses:** `Minehead`, `__cast`, `getBehavior`  
+**Uses:** `Minehead`  
 **Reads:** `CustomLists`, `PixelHelperActor`  
 
-**Engine residue:** `engine-behavior`, `engine-cast`
+**Engine residue:** `engine-behavior`
 
 ### Glimbo_Cost
 
@@ -407,9 +487,8 @@ if (
         CustomLists.Research[28 = Glimbo_Cost][floor(t)],
         save.Research[12][floor(t)]
     )
-    * max(0.1, 1 - 25 * Summoning("EventShopOwned", 38, 0)
-      / 100) < 1000000000 then floor(max(1, (1
-      + save.Research[12][floor(t)]
+    * max(0.1, 1 - 25 * Summoning("EventShopOwned", 38, 0) / 100) < 1000000000
+    then floor(max(1, (1 + save.Research[12][floor(t)]
       + 1.5 * save.Research[12][floor(t)])
       * pow(CustomLists.Research[28 = Glimbo_Cost][floor(t)], save.Research[12][floor(t)])
       * max(0.1, 1 - 25 * Summoning("EventShopOwned", 38, 0)
@@ -434,9 +513,8 @@ if (
 ### GlimboDRmulti
 
 ```
-if ResearchStuff("Grid_Bonus", 168, 0) >= 1 then 1
-  + ResearchStuff("Grid_Bonus", 168, 2)
-  / 100 else 1
+if ResearchStuff("Grid_Bonus", 168, 0) >= 1
+    then 1 + ResearchStuff("Grid_Bonus", 168, 2) / 100 else 1
 ```
 
 **Uses:** `ResearchStuff`  
@@ -448,10 +526,10 @@ if ResearchStuff("Grid_Bonus", 168, 0) >= 1 then 1
 ```
 if cache.DNSM.GlimboTOT is not set or t == -1:
     cache.DNSM.GlimboTOT = 0
-    for s in range(len(save.Research[12])):
+    for index in range(len(save.Research[12])):
         cache.DNSM.GlimboTOT = round(
             cache.DNSM.GlimboTOT
-            + save.Research[12][s]
+            + save.Research[12][index]
         )
 return round(cache.DNSM.GlimboTOT)
 ```
@@ -547,15 +625,16 @@ str(CustomLists.Research[9 = TotalTiles][floor(save.Research[8][2])]).split(",")
 **Inputs:** `t`, `i`
 
 ```
-if i == 0 then round(
-    483 - 29
-    * Minehead("Tiles_RowCol", i, 0) + 58
-    * (
-        t
-        - floor(t / Minehead("Tiles_RowCol", 0, 0))
-        * Minehead("Tiles_RowCol", 0, 0)
+if i == 0
+    then round(
+        483 - 29
+        * Minehead("Tiles_RowCol", i, 0) + 58
+        * (
+            t
+            - floor(t / Minehead("Tiles_RowCol", 0, 0))
+            * Minehead("Tiles_RowCol", 0, 0)
+        )
     )
-)
     else round(
         271 - 30
         * Minehead("Tiles_RowCol", i, 0) + 60

@@ -1,7 +1,6 @@
 {
  "AFKcode.AnvilPA": [
-  "engine-behavior",
-  "engine-cast"
+  "engine-behavior"
  ],
  "ActionBlock.InitItemDefinitions": [
   "post-increment",
@@ -12,121 +11,75 @@
   "uncounted-loop"
  ],
  "ArbitraryCode.AddChatMessage": [
-  "engine-behavior",
-  "engine-cast",
-  "post-increment",
   "uncounted-loop"
- ],
- "ArbitraryCode.AddNewPlayer": [
-  "engine-behavior",
-  "engine-cast"
  ],
  "ArbitraryCode.CardChanceDaily": [
-  "engine-cast",
   "uncounted-loop"
- ],
- "ArbitraryCode.ChangeExistingPlayer": [
-  "engine-behavior",
-  "engine-cast"
- ],
- "ArbitraryCode.HitChancePCT": [
-  "engine-behavior",
-  "engine-cast"
  ],
  "ArbitraryCode.KillPerKill": [
   "index-search"
  ],
- "ArbitraryCode.RemoveExistingPlayer": [
-  "engine-behavior",
-  "engine-cast"
- ],
  "ArbitraryCode.ShowOffscreenPortals": [
-  "engine-behavior",
-  "engine-cast"
+  "engine-behavior"
  ],
  "ArcaneType.TesseractArcanist": [
   "engine-behavior",
-  "engine-cast",
   "index-search"
  ],
  "AtomCollider.AtomsUnlocked": [
-  "engine-behavior",
-  "engine-cast"
+  "engine-behavior"
  ],
  "Breeding.BaseBreedChance": [
-  "engine-behavior",
-  "engine-cast"
+  "engine-behavior"
  ],
  "Breeding.TerritoryID": [
-  "engine-behavior",
-  "engine-cast"
+  "engine-behavior"
  ],
  "Breeding.TotPetsFound": [
-  "engine-behavior",
-  "engine-cast"
- ],
- "Breeding.TotalBreedChance": [
-  "post-increment",
-  "uncounted-loop"
+  "engine-behavior"
  ],
  "Breeding.crystalmob_DropMulti": [
   "engine-namespace",
   "index-search"
  ],
  "Bubbastuff.Dice_Multi": [
-  "engine-behavior",
-  "engine-cast"
+  "engine-behavior"
  ],
  "Bubbastuff.TotalUpgTypesAvailable": [
-  "engine-behavior",
-  "engine-cast"
+  "engine-behavior"
  ],
  "CauldronStats.CauldronCosts": [
-  "engine-behavior",
-  "engine-cast"
+  "engine-behavior"
  ],
  "CauldronStats.LiquidCap": [
-  "engine-behavior",
-  "engine-cast"
+  "engine-behavior"
  ],
  "CauldronStats.LiquidHRrate": [
-  "engine-behavior",
-  "engine-cast"
- ],
- "CauldronStats.NumBubblesUnlocked": [
-  "post-increment",
-  "uncounted-loop"
+  "engine-behavior"
  ],
  "CauldronStats.ResearchSpeed": [
-  "engine-behavior",
-  "engine-cast"
+  "engine-behavior"
  ],
  "CauldronStats.VialBonus": [
-  "engine-behavior",
-  "engine-cast"
+  "engine-behavior"
  ],
  "CookingR.CookingFireREQlv": [
   "post-increment",
   "uncounted-loop"
  ],
  "CookingR.PossibleRecipes": [
-  "engine-behavior",
-  "engine-cast"
+  "engine-behavior"
  ],
  "CookingR.PossibleRecipes2": [
   "engine-behavior",
-  "engine-cast",
-  "post-increment",
   "uncounted-loop"
  ],
  "DamageDealed.Max": [
   "engine-behavior",
-  "engine-cast",
   "index-search"
  ],
  "Divinity.Bonus_MAJOR": [
-  "engine-behavior",
-  "engine-cast"
+  "engine-behavior"
  ],
  "Divinity.Bonus_Minor": [
   "index-search"
@@ -135,84 +88,67 @@
   "index-search"
  ],
  "DoActionOnActor.Mining": [
-  "engine-behavior",
-  "engine-cast",
-  "engine-namespace",
-  "post-increment",
-  "uncounted-loop"
+  "engine-namespace"
  ],
  "DungAction.ChopTree": [
-  "engine-behavior",
-  "engine-cast"
+  "engine-behavior"
  ],
  "DungeonCalc.BonusCalcs": [
   "post-increment",
   "uncounted-loop"
  ],
  "DungeonCalc.DungeonCredit_Bonus": [
-  "engine-behavior",
-  "engine-cast"
+  "engine-behavior"
  ],
  "DungeonCalc.DungeonCredit_Bonus2": [
-  "engine-behavior",
-  "engine-cast"
+  "engine-behavior"
  ],
  "DungeonCalc.RNGdropID": [
   "post-increment",
   "uncounted-loop"
  ],
  "DungeonStat.PartySize": [
-  "engine-behavior",
-  "engine-cast"
+  "engine-behavior"
  ],
  "FarmingStuffs.BeanTradeQTY": [
   "post-increment",
   "uncounted-loop"
  ],
+ "FarmingStuffs.MarketCostType": [
+  "engine-behavior"
+ ],
  "FarmingStuffs.NextCropChance": [
-  "engine-behavior",
-  "engine-cast"
+  "engine-behavior"
  ],
  "FarmingStuffs.StickersPerRow": [
   "uncounted-loop"
  ],
  "GamingStatType.MSA_Bonus": [
-  "engine-behavior",
-  "engine-cast"
+  "engine-behavior"
  ],
  "GamingStatType.SproutValueNonPlantMulti": [
-  "engine-behavior",
-  "engine-cast"
+  "engine-behavior"
  ],
  "GamingStatType.SproutValueTOTAL": [
-  "engine-behavior",
-  "engine-cast",
-  "post-increment",
-  "uncounted-loop"
+  "engine-behavior"
  ],
  "Holes.Bravery_MaxDMG": [
-  "engine-behavior",
-  "engine-cast"
+  "engine-behavior"
  ],
  "Holes.Bravery_MonsterHP": [
-  "engine-behavior",
-  "engine-cast"
+  "engine-behavior"
  ],
  "Holes.HarpEXPgain": [
-  "engine-behavior",
-  "engine-cast"
+  "engine-behavior"
  ],
  "Holes.HarpNoteProduced": [
-  "engine-behavior",
-  "engine-cast"
+  "engine-behavior"
  ],
  "Holes.HarpOpalOdds": [
-  "engine-behavior",
-  "engine-cast"
+  "engine-behavior"
  ],
  "Holes.HarpStringAllBonus": [
-  "engine-behavior",
-  "engine-cast"
+  "engine-behavior"
  ],
  "Holes.JarPosition": [
   "uncounted-loop"
@@ -221,90 +157,67 @@
   "index-search"
  ],
  "Holes.MeasurementQTYfound": [
-  "engine-behavior",
-  "engine-cast"
+  "engine-behavior"
  ],
  "Holes.OpalsOwnedToInvest": [
-  "engine-behavior",
-  "engine-cast"
+  "engine-behavior"
  ],
  "Holes.PreventUI": [
-  "engine-behavior",
-  "engine-cast"
+  "engine-behavior"
  ],
  "Holes.createOpal": [
-  "engine-behavior",
-  "engine-cast"
+  "engine-behavior"
  ],
  "Holes2.W_attempts": [
-  "engine-behavior",
-  "engine-cast"
+  "engine-behavior"
  ],
  "Holes2.W_attemptsGainPerRound": [
-  "engine-behavior",
-  "engine-cast"
+  "engine-behavior"
  ],
  "Holes2.W_instamatches": [
-  "engine-behavior",
-  "engine-cast"
+  "engine-behavior"
  ],
  "Holes2.W_timePerMatch": [
-  "engine-behavior",
-  "engine-cast"
- ],
- "HourlyKillRate.Mining": [
-  "engine-behavior",
-  "engine-cast"
- ],
- "HourlyKillRate.SurvivabilityPCT": [
-  "engine-behavior",
-  "engine-cast"
+  "engine-behavior"
  ],
  "Labb.BonusLineWidth": [
   "engine-behavior",
-  "engine-cast",
   "index-search"
  ],
  "Labb.BubonicGreen": [
-  "engine-behavior",
-  "engine-cast"
+  "engine-behavior"
  ],
  "Labb.BubonicPurple": [
-  "engine-behavior",
-  "engine-cast"
+  "engine-behavior"
  ],
  "Labb.ChipRepoCHIP": [
-  "engine-behavior",
-  "engine-cast"
+  "engine-behavior"
  ],
  "Labb.ChipRepoJEWEL": [
-  "engine-behavior",
-  "engine-cast"
+  "engine-behavior"
+ ],
+ "Labb.Dist": [
+  "post-increment",
+  "uncounted-loop"
  ],
  "Minehead.Button_uHave": [
   "engine-behavior",
-  "engine-cast",
   "index-search"
  ],
  "Minehead.CurrentOutgoingDMG": [
-  "engine-behavior",
-  "engine-cast"
+  "engine-behavior"
  ],
  "Minehead.Glimbo_CanAfford": [
-  "engine-behavior",
-  "engine-cast"
+  "engine-behavior"
  ],
  "Ninja.ActionDisp": [
-  "engine-behavior",
-  "engine-cast"
+  "engine-behavior"
  ],
  "Ninja.EmporiumOptions": [
-  "engine-behavior",
-  "engine-cast"
+  "engine-behavior"
  ],
  "Ninja.FloorsUnlocked": [
-  "engine-behavior",
-  "engine-cast"
+  "engine-behavior"
  ],
  "Ninja.GenerateItem": [
   "post-increment",
@@ -317,96 +230,72 @@
   "index-search"
  ],
  "PetStuff.BasicAttackCDreq": [
-  "engine-behavior",
-  "engine-cast"
+  "engine-behavior"
  ],
  "PetStuff.BlockChance": [
-  "engine-behavior",
-  "engine-cast"
+  "engine-behavior"
  ],
  "PetStuff.CritChance": [
   "engine-behavior",
-  "engine-cast",
-  "post-increment",
   "uncounted-loop"
  ],
  "PetStuff.CritDMG": [
-  "engine-behavior",
-  "engine-cast"
+  "engine-behavior"
  ],
  "PetStuff.GeneFillRate": [
   "engine-behavior",
-  "engine-cast",
   "index-search"
  ],
  "PetStuff.PetBonusDMG": [
-  "engine-behavior",
-  "engine-cast"
+  "engine-behavior"
  ],
  "PetStuff.StartingGeneFill": [
-  "engine-behavior",
-  "engine-cast"
+  "engine-behavior"
  ],
  "PetStuff.TotalDMG": [
   "engine-behavior",
-  "engine-cast",
   "post-increment",
   "uncounted-loop"
  ],
  "PetStuff.TotalEnemyHP": [
-  "engine-behavior",
-  "engine-cast"
+  "engine-behavior"
  ],
  "PetStuff.TotalEnemyHPcurrent": [
-  "engine-behavior",
-  "engine-cast"
+  "engine-behavior"
  ],
  "PetStuff.TotalFriendlyEffect": [
   "engine-behavior",
-  "engine-cast",
   "index-search"
  ],
  "PetStuff.TotalHP": [
-  "engine-behavior",
-  "engine-cast"
+  "engine-behavior"
  ],
  "PetStuff.TotalPetHP": [
-  "engine-behavior",
-  "engine-cast"
+  "engine-behavior"
  ],
  "PetStuff.TotalPetHPcurrent": [
-  "engine-behavior",
-  "engine-cast"
+  "engine-behavior"
  ],
  "PetStuff.TotalTrekkingHR": [
   "post-increment",
   "uncounted-loop"
  ],
- "PetStuff.Trekking": [
-  "post-increment",
-  "uncounted-loop"
- ],
  "RandomEvent.BossKilledNice": [
   "engine-behavior",
-  "engine-cast",
-  "post-increment",
   "uncounted-loop"
  ],
  "RandomEvent.MapOfEvent": [
-  "engine-cast",
   "index-search",
   "uncounted-loop"
  ],
  "Refinery.FuelCalc": [
-  "engine-behavior",
-  "engine-cast"
+  "engine-behavior"
  ],
  "ResearchStuff.SmallCogBonusTOTAL": [
   "index-search"
  ],
  "RiftStuff.HoopsRewardType": [
-  "engine-behavior",
-  "engine-cast"
+  "engine-behavior"
  ],
  "RiftStuff.eclipseSkulls": [
   "index-search",
@@ -414,8 +303,7 @@
   "uncounted-loop"
  ],
  "RiftStuff.gildedStampChance": [
-  "engine-behavior",
-  "engine-cast"
+  "engine-behavior"
  ],
  "RoyalG.OutpostEXPrank": [
   "uncounted-loop"
@@ -427,184 +315,132 @@
   "uncounted-loop"
  ],
  "RoyalG.SF_weOwn": [
-  "engine-behavior",
-  "engine-cast"
+  "engine-behavior"
  ],
  "RoyalG.Statue_CanAfford": [
-  "engine-behavior",
-  "engine-cast"
+  "engine-behavior"
  ],
  "RunCodeOfType.AllowUI": [
-  "engine-behavior",
-  "engine-cast"
+  "engine-behavior"
  ],
  "RunCodeOfType.Bravery_EnemyName": [
-  "engine-behavior",
-  "engine-cast"
+  "engine-behavior"
  ],
  "RunCodeOfType.COMP_foodCost": [
-  "engine-behavior",
-  "engine-cast"
+  "engine-behavior"
  ],
  "RunCodeOfType.COMP_foodtypeOdds": [
-  "engine-behavior",
-  "engine-cast"
+  "engine-behavior"
  ],
  "RunCodeOfType.Justice_EnemyName": [
-  "engine-behavior",
-  "engine-cast"
- ],
- "RunCodeOfType.KillTempMonsters": [
-  "engine-behavior",
-  "engine-cast"
+  "engine-behavior"
  ],
  "RunCodeOfTypeXforThingY.CardLv": [
-  "engine-behavior",
-  "engine-cast"
+  "engine-behavior"
  ],
  "RunCodeOfTypeXforThingY.CardsTillNextLV": [
-  "engine-behavior",
-  "engine-cast"
- ],
- "RunCodeOfTypeXforThingY.ChanceToHarvest": [
-  "engine-behavior",
-  "engine-cast"
+  "engine-behavior"
  ],
  "RunCodeOfTypeXforThingY.JusticeAccept": [
-  "engine-behavior",
-  "engine-cast"
+  "engine-behavior"
  ],
  "RunCodeOfTypeXforThingY.JusticeReject": [
-  "engine-behavior",
-  "engine-cast"
- ],
- "RunCodeOfTypeXforThingY.OverkillStuffs": [
-  "post-increment",
-  "uncounted-loop"
+  "engine-behavior"
  ],
  "Sailing.ArtifactBonus": [
-  "post-increment",
   "uncounted-loop"
  ],
  "Sailing.BuyCaptainCost": [
-  "engine-behavior",
-  "engine-cast"
+  "engine-behavior"
  ],
  "SkillStats.AllSkillxpz": [
   "index-search"
  ],
  "Spelunk.AmberDropChance2nd": [
-  "engine-behavior",
-  "engine-cast"
+  "engine-behavior"
  ],
  "Spelunk.AmberGain": [
-  "engine-behavior",
-  "engine-cast"
+  "engine-behavior"
  ],
  "Spelunk.CanWeUseElixir": [
-  "engine-behavior",
-  "engine-cast"
+  "engine-behavior"
  ],
  "Spelunk.ExaltDropChance": [
-  "engine-behavior",
-  "engine-cast"
+  "engine-behavior"
  ],
  "Spelunk.GrandDiscoveries_FindChance": [
-  "engine-behavior",
-  "engine-cast"
+  "engine-behavior"
  ],
  "Spelunk.POW": [
-  "engine-behavior",
-  "engine-cast"
+  "engine-behavior"
  ],
  "Spelunk.POW_multi": [
-  "engine-behavior",
-  "engine-cast"
+  "engine-behavior"
  ],
  "Spelunk.PrismaDropChance": [
-  "engine-behavior",
-  "engine-cast"
+  "engine-behavior"
  ],
  "Spelunk.RockAmber": [
-  "engine-behavior",
-  "engine-cast"
+  "engine-behavior"
  ],
  "Spelunk.RockHP": [
-  "engine-behavior",
-  "engine-cast"
+  "engine-behavior"
  ],
  "Spelunk.RockPOWreq": [
-  "engine-behavior",
-  "engine-cast"
+  "engine-behavior"
  ],
  "Spelunk.ShadowStrikeChance": [
-  "engine-behavior",
-  "engine-cast"
+  "engine-behavior"
  ],
  "Spelunk.ShadowStrikeQTY": [
-  "engine-behavior",
-  "engine-cast"
+  "engine-behavior"
  ],
  "Spelunk.StaminaCostMulti": [
-  "engine-behavior",
-  "engine-cast"
+  "engine-behavior"
  ],
  "Spelunk.isBigFishUpgUnlocked": [
   "post-increment",
   "uncounted-loop"
  ],
  "Summoning.EndlessModifierID": [
-  "engine-behavior",
-  "engine-cast"
+  "engine-behavior"
  ],
  "Summoning.GrimoireBonesDropDEC": [
-  "engine-behavior",
-  "engine-cast"
+  "engine-behavior"
  ],
  "Summoning.GrimoireWraith": [
   "engine-behavior",
-  "engine-cast",
   "index-search"
  ],
  "Summoning.ManaRegen": [
-  "engine-behavior",
-  "engine-cast"
+  "engine-behavior"
  ],
  "Summoning.MaxMana": [
-  "engine-behavior",
-  "engine-cast"
+  "engine-behavior"
  ],
  "Summoning.RerollCost": [
-  "engine-behavior",
-  "engine-cast"
+  "engine-behavior"
  ],
  "Summoning.RooNextUpgReq": [
-  "engine-behavior",
-  "engine-cast"
+  "engine-behavior"
  ],
  "Summoning.SummVictories": [
-  "engine-behavior",
-  "engine-cast"
+  "engine-behavior"
  ],
  "Summoning.TomeBonus": [
-  "engine-behavior",
-  "engine-cast"
+  "engine-behavior"
  ],
  "Summoning.UnitCost": [
-  "engine-behavior",
-  "engine-cast"
+  "engine-behavior"
  ],
  "Summoning.UnitDMG": [
-  "engine-behavior",
-  "engine-cast"
+  "engine-behavior"
  ],
  "Summoning.UnitHP": [
-  "engine-behavior",
-  "engine-cast"
+  "engine-behavior"
  ],
  "Summoning.UpgCost": [
-  "engine-behavior",
-  "engine-cast"
+  "engine-behavior"
  ],
  "Summoning.VaultKillzTotal": [
   "post-increment",
@@ -615,45 +451,33 @@
  ],
  "Summoning.WinBonus": [
   "index-search",
-  "post-increment",
   "uncounted-loop"
  ],
  "Summoning.isTomeUnlocked": [
   "engine-behavior",
-  "engine-cast",
   "index-search"
  ],
  "SushiStuff.KnowledgeBonusTOT": [
-  "post-increment",
-  "uncounted-loop"
- ],
- "SushiStuff.UniqueSushi": [
-  "post-increment",
   "uncounted-loop"
  ],
  "TaskStuff.AvailableUnlocks": [
-  "engine-behavior",
-  "engine-cast"
+  "engine-behavior"
  ],
  "TaskStuff.TaskPointREQ": [
-  "engine-behavior",
-  "engine-cast"
+  "engine-behavior"
  ],
  "TaskStuff.UnlockColumnsOpened": [
-  "engine-behavior",
-  "engine-cast"
+  "engine-behavior"
  ],
  "Thingies.AccountLV": [
   "post-increment",
   "uncounted-loop"
  ],
  "Thingies.FriendBonusStatz": [
-  "post-increment",
   "uncounted-loop"
  ],
  "Thingies.LoreEpiBon": [
-  "engine-behavior",
-  "engine-cast"
+  "engine-behavior"
  ],
  "Thingies.SumStoneType": [
   "engine-namespace",
@@ -663,48 +487,35 @@
   "index-search"
  ],
  "Thingies.TomeWish_chance": [
-  "engine-behavior",
-  "engine-cast"
+  "engine-behavior"
  ],
  "TowerStats.damage": [
-  "engine-behavior",
-  "engine-cast"
+  "engine-behavior"
  ],
  "WeeklyBoss.BossID": [
-  "engine-behavior",
-  "engine-cast"
+  "engine-behavior"
  ],
  "WeeklyBoss.BossTask": [
-  "engine-behavior",
-  "engine-cast"
+  "engine-behavior"
  ],
  "Windwalker.CompassTempest": [
   "engine-behavior",
-  "engine-cast",
   "index-search"
  ],
  "Windwalker.CompassUpgCost": [
   "index-search"
  ],
  "Windwalker.CompassUpgXY": [
-  "engine-behavior",
-  "engine-cast"
+  "engine-behavior"
  ],
  "Windwalker.ExtraDust": [
-  "engine-behavior",
-  "engine-cast"
- ],
- "WorkbenchStuff.CogBuildClaims": [
-  "post-increment",
-  "uncounted-loop"
+  "engine-behavior"
  ],
  "WorkbenchStuff.ConstMasteryBonus": [
-  "engine-behavior",
-  "engine-cast"
+  "engine-behavior"
  ],
  "WorkbenchStuff.FlagSpeed": [
-  "engine-behavior",
-  "engine-cast"
+  "engine-behavior"
  ],
  "WorkbenchStuff.MultiKill_base": [
   "index-search"
@@ -718,15 +529,13 @@
   "uncounted-loop"
  ],
  "WorkbenchStuff.PlayerBuildSpd": [
-  "engine-behavior",
-  "engine-cast"
+  "engine-behavior"
  ],
  "createPolygon.MbsWireframe": [
   "engine-namespace",
   "uncounted-loop"
  ],
  "performETCaction.DisableAutoMove": [
-  "engine-behavior",
-  "engine-cast"
+  "engine-behavior"
  ]
 }

@@ -814,7 +814,7 @@ export const initMapNameRepo = () => {
         new MapNameBase("uAquaB9", <MapNameModel>{
             "id": 323,
             "internalName": "uAquaB9",
-            "name": "fillername"
+            "name": "Ancient Fissure"
         }),
         new MapNameBase("uAquaB10", <MapNameModel>{
             "id": 324,

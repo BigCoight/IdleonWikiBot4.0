@@ -1394,13 +1394,13 @@ export const initCompanionRepo = () => {
         }),
         new CompanionBase(126, <CompanionModel>{
             "id": "w6a2",
-            "desc": "Not officially in the game and may never be",
-            "bonus": 1,
-            "x1": 0,
+            "desc": "4x Summoning EXP gain",
+            "bonus": 3,
+            "x1": -13,
             "x2": 0,
-            "x3": 0,
+            "x3": -3,
             "x4": 1,
-            "x5": 100,
+            "x5": 160,
             "displayName": "Ricecake"
         }),
         new CompanionBase(127, <CompanionModel>{
@@ -1919,6 +1919,17 @@ export const initCompanionRepo = () => {
             "x4": 1,
             "x5": 480,
             "displayName": "Pipsqueak"
+        }),
+        new CompanionBase(174, <CompanionModel>{
+            "id": "fm_rat",
+            "desc": "+10000% additive Gold Food bonus effect and 1.50x multiplier to Gold Food",
+            "bonus": 1,
+            "x1": -56,
+            "x2": 0,
+            "x3": -43,
+            "x4": 1,
+            "x5": 280,
+            "displayName": "Verminous"
         })    
 ]
 }

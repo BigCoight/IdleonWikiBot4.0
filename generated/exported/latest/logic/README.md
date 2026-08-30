@@ -1,6 +1,6 @@
 # Game logic
 
-Rewritten from the game bundle, version **1.20b**.
+Rewritten from the game bundle, version **1.20c**.
 
 The game keeps its rules in large functions that dispatch on a string.
 Each of those is a page here, and each named rule inside it a section.
@@ -10,14 +10,14 @@ guessed, and anything that could not be simplified is shown as it was.
 Numeric ids are resolved to names where `overrides/logic_ids.toml` knows
 how — so `Talent(1, 26)` reads `Talent(1, 26 = CMON OUT CRYSTALS)`.
 
-**180 of 1070 rules still carry engine residue**, flagged in place and listed in `_residue.json`.
+**168 of 1069 rules still carry engine residue**, flagged in place and listed in `_residue.json`.
 
 | Function | Rules |
 | --- | ---: |
 | [Holes](Holes.md) | 102 |
 | [Spelunk](Spelunk.md) | 82 |
 | [Summoning](Summoning.md) | 68 |
-| [Thingies](Thingies.md) | 65 |
+| [Thingies](Thingies.md) | 66 |
 | [RoyalG](RoyalG.md) | 63 |
 | [ResearchStuff](ResearchStuff.md) | 48 |
 | [Windwalker](Windwalker.md) | 42 |
@@ -32,10 +32,10 @@ how — so `Talent(1, 26)` reads `Talent(1, 26 = CMON OUT CRYSTALS)`.
 | [ArbitraryCode](ArbitraryCode.md) | 24 |
 | [PetStuff](PetStuff.md) | 22 |
 | [WorkbenchStuff](WorkbenchStuff.md) | 20 |
-| [RunCodeOfType](RunCodeOfType.md) | 18 |
 | [DungeonCalc](DungeonCalc.md) | 18 |
 | [Breeding](Breeding.md) | 18 |
 | [RunCodeOfTypeXforThingY](RunCodeOfTypeXforThingY.md) | 17 |
+| [RunCodeOfType](RunCodeOfType.md) | 16 |
 | [RiftStuff](RiftStuff.md) | 16 |
 | [Gallery](Gallery.md) | 15 |
 | [CauldronStats](CauldronStats.md) | 14 |
@@ -72,4 +72,4 @@ how — so `Talent(1, 26)` reads `Talent(1, 26 = CMON OUT CRYSTALS)`.
 | [ItemUsed](ItemUsed.md) | 1 |
 | [ActionBlock](ActionBlock.md) | 1 |
 
-**1070 rules across 57 functions.**
+**1069 rules across 57 functions.**

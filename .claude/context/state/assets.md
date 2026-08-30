@@ -86,7 +86,12 @@ count through at all. Naming work does not move it; only porting does.
 
 ## Sprites
 
-**219 sheets cut, 610 animations written, 0 withheld, 0 unresolved.**
+**216 of 219 sheets cut, 590 GIFs written, 0 withheld, 3 unresolved.**
+Re-measured on 1.20c, 2026-08-30. **This supersedes "219 cut, 610 written, 0
+unresolved" and the patch did not cause it** -- the same run against 1.20b gives
+the identical figures, so the three moved at some earlier, unrecorded point.
+The three are `Marble`, `Motherlode` and `Prehistrium`, each *the sheet cuts into
+no frames*, and a sheet with no grid is cut into nothing rather than guessed at.
 
 The maintainer worked through all 76 uncertain grids by hand with
 `core/tools/assets/grid_check.py`. **The detector was right about 75 of the 76** — the one it

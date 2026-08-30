@@ -34,7 +34,10 @@ min(
 ### Max
 
 ```
+t = cache.DNSM.TotStatMAP
 if cache.DNSM.TotStatMAP.MaxDmg812 is not set:
+    t = cache.DummyNumbersStatManager
+    i = CustomMaps.ClassStatTypes
     i = TotalStats(str(i[str(ReturnClasses(save.CharacterClass)[0])][0]))
         * (
             1
@@ -49,9 +52,9 @@ if cache.DNSM.TotStatMAP.MaxDmg812 is not set:
                 + cache.DNSM.AlchBubbles.M6
             ) / 100
         )
-    cache.DummyNumbersStatManager.DamageDealtSTATtype = i
+    t.DamageDealtSTATtype = i
     i = []
-    cache.DummyNumbersStatManager = i
+    t = cache.DummyNumbersStatManager
     cache.DummyNumbersStatManager.DamageDealtLIST = i
     cache.DummyNumbersStatManager.DamageDealtLIST.push(
         pow(
@@ -100,12 +103,20 @@ if cache.DNSM.TotStatMAP.MaxDmg812 is not set:
               + max(pow(cache.DummyNumbersStatManager.DamageDealtLIST[0]
               - 15000, 0.84), 0)
     cache.DummyNumbersStatManager.DDoTdn = 0
-    cache.DummyNumbersStatManager.DDoTmap = new StringMap()
-    for _ in range(floor(save.FoodSlotsOwned)):
-        if "Blank" != save.EquipmentOrder[2][_] and save.EquipmentQuantity[2][_] != 0:
-            if "BaseDmgBoosts" == save.ItemDefinitionsGET[str(save.EquipmentOrder[2][_])].Effect:
-                cache.DummyNumbersStatManager.DDoTmap = save.ItemDefinitionsGET[str(save.EquipmentOrder[2][_])]
-                cache.DummyNumbersStatManager.DDoTdn += cache.DummyNumbersStatManager.DDoTmap.Amount
+    t = cache.DummyNumbersStatManager
+    i = new StringMap()
+    t.DDoTmap = i
+    for index in range(floor(save.FoodSlotsOwned)):
+        if "Blank" != save.EquipmentOrder[2][index]
+            and save.EquipmentQuantity[2][index] != 0:
+            t = save.ItemDefinitionsGET
+            if "BaseDmgBoosts" == t[str(save.EquipmentOrder[2][index])].Effect:
+                i = cache.DummyNumbersStatManager
+                t = save.ItemDefinitionsGET
+                i.DDoTmap = t[str(save.EquipmentOrder[2][index])]
+                t = cache.DummyNumbersStatManager
+                t.DDoTdn = cache.DummyNumbersStatManager.DDoTdn
+                  + cache.DummyNumbersStatManager.DDoTmap.Amount
                     * FoodBonuses(
                         cache.DummyNumbersStatManager.DDoTmap.Effect + "EffectBonus"
                     )
@@ -158,7 +169,7 @@ if cache.DNSM.TotStatMAP.MaxDmg812 is not set:
                 + TalentCalc(485 = VIRILE VIALS)
                 + (
                     TalentCalc(305 = LOOTY MC SHOOTY) / 50
-                    + TalentCalc(470 = PAPERWORK, GREAT...) / 10
+                    + TalentCalc(470 = PAPERWORK GREAT...) / 10
                     + Holes("B_UPG", 57, 0)
                 )
                 + Talent(1, 290 = SPEEDNA)
@@ -337,13 +348,14 @@ if cache.DNSM.TotStatMAP.MaxDmg812 is not set:
       + Minehead("BonusQTY", 0, 0) / 100)
         * (1 + Minehead("WepPowDmgPCT", 0, 0) / 100)
         * (1 + RoyalG("StatueBon", 0, 0) / 100)
+    t = save.WeeklyBoss
     if "g" in save.WeeklyBoss:
         cache.DummyNumbersStatManager.DamageDealtLIST[2] *= (1
           + min(150, save.WeeklyBoss.g)
           / 100)
-    if save.QuestComplete.Cactolyte3 == 0 and save.CharacterClass == 2 and n.__cast(
-        save.PixelHelperActor[0].behaviors.getBehavior("ActorEvents_29"), B
-    )._ItemsOwnedMap.Quest47 >= 1:
+    if save.QuestComplete.Cactolyte3 == 0
+        and save.CharacterClass == 2
+        and save.PixelHelperActor[0].ActorEvents_29._ItemsOwnedMap.Quest47 >= 1:
         cache.DummyNumbersStatManager.DamageDealtLIST[2] = 0.5
           * cache.DummyNumbersStatManager.DamageDealtLIST[2]
     if cache.DummyNumbersStatManager.DamageDealtLIST[1] > 100:
@@ -411,16 +423,17 @@ if cache.DNSM.TotStatMAP.MaxDmg812 is not set:
     if Thingies("ReliquariumInPosession", 0, 0) == 1:
         cache.DummyNumbersStatManager.DamageDealtLIST[2] = pow(cache.DummyNumbersStatManager.DamageDealtLIST[2], 4
           / (5 + save.OptionsListAccount[473]))
-    cache.DNSM.TotStatMAP.MaxDmg812 = cache.DummyNumbersStatManager.DamageDealtLIST[0]
+    t = cache.DNSM.TotStatMAP
+    t.MaxDmg812 = cache.DummyNumbersStatManager.DamageDealtLIST[0]
         * cache.DummyNumbersStatManager.DamageDealtLIST[1]
         * cache.DummyNumbersStatManager.DamageDealtLIST[2]
 return cache.DNSM.TotStatMAP.MaxDmg812
 ```
 
-**Uses:** `AchieveStatus`, `ArbitraryCode`, `ArcadeBonus`, `AtomCollider`, `Breeding`, `Bubbastuff`, `CardBonus`, `CardSetBonuses`, `Companions`, `Divinity`, `Dreamstuff`, `EtcBonus`, `FarmingStuffs`, `FoodBonuses`, `GamingStatType`, `GetBribeBonus`, `GetBuffBonuses`, `GetSetBonus`, `GoldFoodBonuses`, `Holes`, `Holes2`, `Labb`, `Log2`, `MainframeBonus`, `MealBonus`, `Minehead`, `Ninja`, `PlayerHPmax`, `PlayerMPmax`, `PlayerSpeedBonus`, `ReturnClasses`, `RiftStuff`, `RoyalG`, `RunCodeOfTypeXforThingY`, `Sailing`, `SaltLick`, `Shrine`, `Spelunk`, `StampBonus`, `Summoning`, `Summoning2`, `SushiStuff`, `Talent`, `TalentCalc`, `Thingies`, `TotalStats`, `Windwalker`, `WorkbenchStuff`, `__cast`, `chipBonuses`, `getBehavior`, `getLOG`, `getbonus2`, `indexOf`, `prayersReal`, `push`  
+**Uses:** `AchieveStatus`, `ArbitraryCode`, `ArcadeBonus`, `AtomCollider`, `Breeding`, `Bubbastuff`, `CardBonus`, `CardSetBonuses`, `Companions`, `Divinity`, `Dreamstuff`, `EtcBonus`, `FarmingStuffs`, `FoodBonuses`, `GamingStatType`, `GetBribeBonus`, `GetBuffBonuses`, `GetSetBonus`, `GoldFoodBonuses`, `Holes`, `Holes2`, `Labb`, `Log2`, `MainframeBonus`, `MealBonus`, `Minehead`, `Ninja`, `PlayerHPmax`, `PlayerMPmax`, `PlayerSpeedBonus`, `ReturnClasses`, `RiftStuff`, `RoyalG`, `RunCodeOfTypeXforThingY`, `Sailing`, `SaltLick`, `Shrine`, `Spelunk`, `StampBonus`, `Summoning`, `Summoning2`, `SushiStuff`, `Talent`, `TalentCalc`, `Thingies`, `TotalStats`, `Windwalker`, `WorkbenchStuff`, `chipBonuses`, `getLOG`, `getbonus2`, `indexOf`, `prayersReal`, `push`  
 **Reads:** `BundlesReceived`, `CharacterClass`, `CustomMaps`, `DNSM`, `Divinity`, `Dream`, `DummyNumbersStatManager`, `EquipmentOrder`, `EquipmentQuantity`, `FamilyValuesMap`, `FoodSlotsOwned`, `GetPlayersUsernames`, `ItemDefinitionsGET`, `Lv0`, `OptionsListAccount`, `PixelHelperActor`, `QuestComplete`, `UserInfo`, `WeeklyBoss`  
 
-**Engine residue:** `engine-behavior`, `engine-cast`, `index-search`
+**Engine residue:** `engine-behavior`, `index-search`
 
 ### Min
 
@@ -437,22 +450,30 @@ DamageDealed("Max")
 
 ```
 cache.DNSM.DamageDealtMAX = DamageDealed("Max")
-return if cache.DNSM.DamageDealtMAX < 1000000000 then (cache.DNSM = cache.DNSM
-cache.DNSM.DamageDealtMAX = ceil(cache.DNSM.DamageDealtMAX)
-if save.dummyCritDmgMulti == 1:
-    max(
-        randomInt(
-            ceil(
-                cache.DNSM.DamageDealtMAX
-                * DamageDealed("Mastery")
-            ),
-            ceil(cache.DNSM.DamageDealtMAX)
-        ), 1
-    )
+if cache.DNSM.DamageDealtMAX < 1000000000:
+    cache.DNSM.DamageDealtMAX = ceil(cache.DNSM.DamageDealtMAX)
+    return if save.dummyCritDmgMulti == 1
+        then max(
+            randomInt(
+                ceil(
+                    cache.DNSM.DamageDealtMAX
+                    * DamageDealed("Mastery")
+                ),
+                ceil(cache.DNSM.DamageDealtMAX)
+            ), 1
+        )
+        else max(
+            randomInt(
+                floor(
+                    cache.DNSM.DamageDealtMAX
+                    * min(DamageDealed("Mastery") + 0.35, 1)
+                ),
+                floor(cache.DNSM.DamageDealtMAX)
+            ), 1
+        )
 else:
-    max(randomInt(floor(cache.DNSM.DamageDealtMAX
-      * min(DamageDealed("Mastery") + 0.35, 1)), floor(cache.DNSM.DamageDealtMAX)), 1)) else cache.DNSM.DamageDealtMAX
-      * randomFloatBetween(DamageDealed("Mastery"), 1)
+    return cache.DNSM.DamageDealtMAX
+        * randomFloatBetween(DamageDealed("Mastery"), 1)
 ```
 
 **Uses:** `DamageDealed`  

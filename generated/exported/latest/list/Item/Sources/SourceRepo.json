@@ -3227,6 +3227,13 @@
     ]
   },
   {
+    "item": "Coral5",
+    "displayName": "Aegean Coral",
+    "sources": [
+      {"kind": "Drop", "reference": "w7b9", "name": "", "page": "", "quantity": 1, "chance": 2e-09}
+    ]
+  },
+  {
     "item": "CraftMat1",
     "displayName": "Thread",
     "sources": [
@@ -5010,6 +5017,20 @@
     ]
   },
   {
+    "item": "EquipmentHats141",
+    "displayName": "Fudd Hat",
+    "sources": [
+      {
+        "kind": "Drop",
+        "reference": "cropfallEvent1",
+        "name": "",
+        "page": "",
+        "quantity": 1,
+        "chance": 0.001
+      }
+    ]
+  },
+  {
     "item": "EquipmentHats15",
     "displayName": "Leather Cap",
     "sources": [
@@ -5466,6 +5487,14 @@
       {
         "kind": "Drop",
         "reference": "SummerEvent2",
+        "name": "",
+        "page": "",
+        "quantity": 1,
+        "chance": 0.001
+      },
+      {
+        "kind": "Drop",
+        "reference": "cropfallEvent1",
         "name": "",
         "page": "",
         "quantity": 1,
@@ -5987,14 +6016,6 @@
         "page": "",
         "quantity": 1,
         "chance": 0.001
-      },
-      {
-        "kind": "Drop",
-        "reference": "cropfallEvent1",
-        "name": "",
-        "page": "",
-        "quantity": 1,
-        "chance": 0.001
       }
     ]
   },
@@ -6214,20 +6235,6 @@
         "page": "",
         "quantity": 1,
         "chance": 0.0002
-      }
-    ]
-  },
-  {
-    "item": "EquipmentNametag9",
-    "displayName": "Falloween Nametag",
-    "sources": [
-      {
-        "kind": "Drop",
-        "reference": "cropfallEvent1",
-        "name": "",
-        "page": "",
-        "quantity": 1,
-        "chance": 0.001
       }
     ]
   },

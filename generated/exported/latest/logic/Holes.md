@@ -124,18 +124,26 @@ max(1, 1 + Companions(135 = Royal Egg) / 100)
 **Inputs:** `t`
 
 ```
-if t == 0 then (5000 + 800 * save.Holes[12][0])
-    * pow(1.25, save.Holes[12][0])
-    else if t == 1 then (6000 + 4000 * save.Holes[12][1])
-    * pow(1.3, save.Holes[12][1]) else if t == 2 then 5
-    * save.Holes[12][2]
-    else if t == 3 then (1 + save.Holes[12][3])
-    * pow(1.05, save.Holes[12][3])
-    else if t == 4 then (1 + save.Holes[12][4])
-    * pow(1.07, save.Holes[12][4])
-    else if t == 5 then 1 + save.Holes[12][5] else if t == 6 then 4
-    * save.Holes[12][6]
-    else save.Holes[12][7] / 10
+if t == 0:
+    return (5000 + 800 * save.Holes[12][0])
+        * pow(1.25, save.Holes[12][0])
+elif t == 1:
+    return (6000 + 4000 * save.Holes[12][1])
+        * pow(1.3, save.Holes[12][1])
+elif t == 2:
+    return 5 * save.Holes[12][2]
+elif t == 3:
+    return (1 + save.Holes[12][3])
+        * pow(1.05, save.Holes[12][3])
+elif t == 4:
+    return (1 + save.Holes[12][4])
+        * pow(1.07, save.Holes[12][4])
+elif t == 5:
+    return 1 + save.Holes[12][5]
+elif t == 6:
+    return 4 * save.Holes[12][6]
+else:
+    return save.Holes[12][7] / 10
 ```
 
 **Reads:** `Holes`  
@@ -144,8 +152,8 @@ if t == 0 then (5000 + 800 * save.Holes[12][0])
 
 ```
 cache.DNSM.HoleozDNamptot = 0
-for s in range(8):
-    cache.DNSM.HoleozDNamptot += save.Holes[12][s]
+for index in range(8):
+    cache.DNSM.HoleozDNamptot += save.Holes[12][index]
 return 0.5
     * Holes("B_UPG", 23, 1)
     * floor(cache.DNSM.HoleozDNamptot
@@ -163,7 +171,18 @@ return 0.5
 **Inputs:** `t`
 
 ```
-if t == 2 then 20 else if t == 4 then 30 else if t == 5 then 20 else if t == 6 then 24 else if t == 7 then 40 else 100
+if t == 2:
+    return 20
+elif t == 4:
+    return 30
+elif t == 5:
+    return 20
+elif t == 6:
+    return 24
+elif t == 7:
+    return 40
+else:
+    return 100
 ```
 
 ### AmpStonesOwned
@@ -188,45 +207,60 @@ round(
 **Inputs:** `t` (read, then reused as a counter), `i`
 
 ```
-if (len(save.Holes) == 0 or save.Holes[13][floor(t)] == 0):
+if len(save.Holes) == 0 or save.Holes[13][floor(t)] == 0:
     return 0
-if (t == 14):
+if t == 14:
     if cache.DNSM.HoleozDNb14 is not set:
         cache.DNSM.HoleozDNb14 = 0
-        for s in range(10):
-            cache.DNSM.HoleozDNb14 += save.Holes[8][s]
+        for index in range(10):
+            cache.DNSM.HoleozDNb14 += save.Holes[8][index]
         cache.DNSM.HoleozDNb14 *= (20 + Holes("StudyBolaiaBonuses", 0, 0))
     return cache.DNSM.HoleozDNb14
-if (t == 45):
+if t == 45:
     if cache.DNSM.HoleozDNb45 is not set:
         cache.DNSM.HoleozDNb45 = 0
-        for s in range(len(save.Holes[16])):
-            cache.DNSM.HoleozDNb45 += save.Holes[16][s]
+        for index2 in range(len(save.Holes[16])):
+            cache.DNSM.HoleozDNb45 += save.Holes[16][index2]
     return max(1, pow(1.1, floor(cache.DNSM.HoleozDNb45 / 25)))
-return if t == 46 then 5
-    * save.Holes[11][26] else if t == 47 then 25
-    * save.Holes[11][26] else if t == 48 then 10
-    * save.Holes[11][26] else if t == 49 then i
-    * (
-        save.Holes[11][1]
-        + save.Holes[11][3] * Holes("B_UPG", 50, 1)
-        + save.Holes[11][5] * Holes("B_UPG", 79, 1)
-        + save.Holes[11][7] * Holes("B_UPG", 98, 1)
-    ) else if t == 52 then 60
-    * floor(getLOG(save.Holes[9][0])) else if t == 53 then 4
-    * floor(getLOG(save.Holes[9][13]))
-    else if t == 54 then pow(1.2, floor(getLOG(save.Holes[9][15]))) else if t == 55 then 10
-    * floor(getLOG(save.Holes[9][11]))
-    else if t == 56 then pow(1.3, floor(getLOG(save.Holes[9][2]))) else if t == 57 then 20
-    * floor(getLOG(save.Holes[9][1])) else if t == 58 then 5
-    * getLOG(save.Holes[11][32])
-    else if t == 59 then (
+if t == 46:
+    return 5 * save.Holes[11][26]
+elif t == 47:
+    return 25 * save.Holes[11][26]
+elif t == 48:
+    return 10 * save.Holes[11][26]
+elif t == 49:
+    return i
+        * (
+            save.Holes[11][1]
+            + save.Holes[11][3] * Holes("B_UPG", 50, 1)
+            + save.Holes[11][5] * Holes("B_UPG", 79, 1)
+            + save.Holes[11][7] * Holes("B_UPG", 98, 1)
+        )
+elif t == 52:
+    return 60 * floor(getLOG(save.Holes[9][0]))
+elif t == 53:
+    return 4 * floor(getLOG(save.Holes[9][13]))
+elif t == 54:
+    return pow(1.2, floor(getLOG(save.Holes[9][15])))
+elif t == 55:
+    return 10 * floor(getLOG(save.Holes[9][11]))
+elif t == 56:
+    return pow(1.3, floor(getLOG(save.Holes[9][2])))
+elif t == 57:
+    return 20 * floor(getLOG(save.Holes[9][1]))
+elif t == 58:
+    return 5 * getLOG(save.Holes[11][32])
+elif t == 59:
+    return (
         save.Holes[11][33]
         + save.Holes[11][34]
         + save.Holes[11][35]
         + save.Holes[11][36]
-    ) / 100 * 10 else if t == 82 or t == 83 or t == 84 then i
-    * save.Holes[11][55] else i
+    ) / 100 * 10
+elif t == 82 or t == 83 or t == 84:
+    return i * save.Holes[11][55]
+else:
+    return i
 ```
 
 **Uses:** `Holes`, `getLOG`  
@@ -249,8 +283,8 @@ save.Holes[17][floor(t)]
 
 ```
 if t == 0 then CustomLists.HolesInfo[42 = BellCosts][floor(t)]
-    * pow(1.25, save.Holes[16][floor(t)])
-    else if t == 2 then CustomLists.HolesInfo[42 = BellCosts][floor(t)]
+    * pow(1.25, save.Holes[16][floor(t)]) else if t == 2
+    then CustomLists.HolesInfo[42 = BellCosts][floor(t)]
     * pow(1.5, save.Holes[16][floor(t)])
     else CustomLists.HolesInfo[42 = BellCosts][floor(t)]
     * pow(1.1, save.Holes[16][floor(t)])
@@ -263,24 +297,30 @@ if t == 0 then CustomLists.HolesInfo[42 = BellCosts][floor(t)]
 **Inputs:** `t`
 
 ```
-if t == 0 then 10
-    * (1 + Holes("MonumentROGbonuses", 0, 7) / 100)
-    * (1 + Holes("MeasurementBonusTOTAL", 2, 0) / 100)
-    * (
-        1
-        + (
-            Holes("BellMethodsQTY", 0, 0)
-            + Holes("BellMethodsQTY", 2, 0)
-            + Holes("BellMethodsQTY", 4, 0)
-            + Holes("BellMethodsQTY", 5, 0)
-        ) / 100
-    )
-    * (1 + Holes("JarCollectibleBonus", 11, 0) / 100)
-    * (1 + Holes("JarCollectibleBonus", 36, 0) / 100) else if t == 1 then 10
-    * (1 + Holes("MonumentROGbonuses", 0, 7) / 100)
-    * (1 + Holes("MeasurementBonusTOTAL", 2, 0) / 100)
-    * (1 + Holes("BellMethodsQTY", 3, 0) / 100) else if t == 2 then 10
-    * (1 + Holes("BellMethodsQTY", 1, 0) / 100) else 10
+if t == 0:
+    return 10
+        * (1 + Holes("MonumentROGbonuses", 0, 7) / 100)
+        * (1 + Holes("MeasurementBonusTOTAL", 2, 0) / 100)
+        * (
+            1
+            + (
+                Holes("BellMethodsQTY", 0, 0)
+                + Holes("BellMethodsQTY", 2, 0)
+                + Holes("BellMethodsQTY", 4, 0)
+                + Holes("BellMethodsQTY", 5, 0)
+            ) / 100
+        )
+        * (1 + Holes("JarCollectibleBonus", 11, 0) / 100)
+        * (1 + Holes("JarCollectibleBonus", 36, 0) / 100)
+elif t == 1:
+    return 10
+        * (1 + Holes("MonumentROGbonuses", 0, 7) / 100)
+        * (1 + Holes("MeasurementBonusTOTAL", 2, 0) / 100)
+        * (1 + Holes("BellMethodsQTY", 3, 0) / 100)
+elif t == 2:
+    return 10 * (1 + Holes("BellMethodsQTY", 1, 0) / 100)
+else:
+    return 10
 ```
 
 **Uses:** `Holes`  
@@ -290,15 +330,20 @@ if t == 0 then 10
 **Inputs:** `t`
 
 ```
-if t == 0 then (5 + 3 * save.Holes[18][1])
-    * pow(1.05, save.Holes[18][1])
-    else if t == 1 then (
+if t == 0:
+    return (5 + 3 * save.Holes[18][1])
+        * pow(1.05, save.Holes[18][1])
+elif t == 1:
+    return (
         10
         + 10 * save.Holes[18][3]
         + pow(save.Holes[18][3], 2.5)
     )
-    * pow(1.75, save.Holes[18][3]) else if t == 2 then 100
-    * pow(3, save.Holes[18][5]) else 25
+        * pow(1.75, save.Holes[18][3])
+elif t == 2:
+    return 100 * pow(3, save.Holes[18][5])
+else:
+    return 25
 ```
 
 **Reads:** `Holes`  
@@ -424,17 +469,15 @@ return if cache.DNSM.HoleozDN >= Holes(
     * (
         1
         + Holes("B_UPG", 40, 10)
-        * n.__cast(save.PixelHelperActor[25].behaviors.getBehavior("ActorEvents_670"), Ha)._GenINFO[89]
-          / 100
+        * save.PixelHelperActor[25].ActorEvents_670._GenINFO[89] / 100
     )
-    * (1 + 10 * n.__cast(save.PixelHelperActor[25].behaviors.getBehavior("ActorEvents_670"), Ha)._GenINFO[127]
-      / 100)
+    * (1 + 10 * save.PixelHelperActor[25].ActorEvents_670._GenINFO[127] / 100)
 ```
 
-**Uses:** `Holes`, `__cast`, `getBehavior`  
+**Uses:** `Holes`  
 **Reads:** `Holes`, `PixelHelperActor`  
 
-**Engine residue:** `engine-behavior`, `engine-cast`
+**Engine residue:** `engine-behavior`
 
 ### Bravery_MinDMG
 
@@ -450,14 +493,13 @@ return if cache.DNSM.HoleozDN >= Holes(
 ### Bravery_MonsterHP
 
 ```
-(10 + 15 * n.__cast(save.PixelHelperActor[25].behaviors.getBehavior("ActorEvents_670"), Ha)._GenINFO[76])
-    * pow(1.3, n.__cast(save.PixelHelperActor[25].behaviors.getBehavior("ActorEvents_670"), Ha)._GenINFO[76])
+(10 + 15 * save.PixelHelperActor[25].ActorEvents_670._GenINFO[76])
+    * pow(1.3, save.PixelHelperActor[25].ActorEvents_670._GenINFO[76])
 ```
 
-**Uses:** `__cast`, `getBehavior`  
 **Reads:** `PixelHelperActor`  
 
-**Engine residue:** `engine-behavior`, `engine-cast`
+**Engine residue:** `engine-behavior`
 
 ### Bravery_OpalRewardChanceDEC
 
@@ -535,16 +577,17 @@ round(
 **Inputs:** `t`
 
 ```
-if "1" == CustomLists.HolesBuildings[floor(CustomLists.HolesInfo[40 = BuildCost][floor(t)])][4] then max(0.01, pow(0.85, save.Holes[21][5]))
-    * CustomLists.HolesBuildings[floor(CustomLists.HolesInfo[40 = BuildCost][floor(t)])][3]
-    else if CustomLists.HolesBuildings[floor(CustomLists.HolesInfo[40 = BuildCost][floor(t)])][2] < 10 then 50
-    * max(0.01, pow(0.85, save.Holes[21][5]))
-    * pow(1.28, t + floor(t / 2.7))
-    else if CustomLists.HolesBuildings[floor(CustomLists.HolesInfo[40 = BuildCost][floor(t)])][2] < 20 then 50
-    * max(0.01, pow(0.85, save.Holes[21][5]))
+if "1" == CustomLists.HolesBuildings[floor(CustomLists.HolesInfo[40 = BuildCost][floor(t)])][4]:
+    return max(0.01, pow(0.85, save.Holes[21][5]))
+        * CustomLists.HolesBuildings[floor(CustomLists.HolesInfo[40 = BuildCost][floor(t)])][3]
+elif CustomLists.HolesBuildings[floor(CustomLists.HolesInfo[40 = BuildCost][floor(t)])][2] < 10:
+    return 50 * max(0.01, pow(0.85, save.Holes[21][5])) * pow(1.28, t + floor(t / 2.7))
+elif CustomLists.HolesBuildings[floor(CustomLists.HolesInfo[40 = BuildCost][floor(t)])][2] < 20:
+    return 50 * max(0.01, pow(0.85, save.Holes[21][5]))
       * pow(1.28, t - 16 + floor((t - 16) / 2.7))
-      * pow(1.23, min(max(0, (t - 16) / 2), 14)) else 40
-    * max(0.01, pow(0.85, save.Holes[21][5]))
+      * pow(1.23, min(max(0, (t - 16) / 2), 14))
+else:
+    return 40 * max(0.01, pow(0.85, save.Holes[21][5]))
       * pow(1.34, t - 54 + floor((t - 54) / 2.7))
       * pow(1.26, min(max(0, (t - 54) / 2), 14))
 ```
@@ -562,8 +605,8 @@ if Holes("MushKillsLeft", 0, 0) <= 0 then 1 else 0
 ### CanWeAfford_Harp
 
 ```
-if save.Holes[11][20] < 9 and save.Holes[9][round(10
-  + save.Holes[11][20])] >= Holes("HarpNewNote_Cost", 0, 0) then 1 else 0
+if save.Holes[11][20] < 9
+    and save.Holes[9][round(10 + save.Holes[11][20])] >= Holes("HarpNewNote_Cost", 0, 0) then 1 else 0
 ```
 
 **Uses:** `Holes`  
@@ -572,8 +615,8 @@ if save.Holes[11][20] < 9 and save.Holes[9][round(10
 ### CanWeAfford_Jar
 
 ```
-if save.Holes[11][37] < 9 and save.Holes[9][round(20
-  + save.Holes[11][37])] >= Holes("JarNewJar_Cost", 0, 0) then 1 else 0
+if save.Holes[11][37] < 9
+    and save.Holes[9][round(20 + save.Holes[11][37])] >= Holes("JarNewJar_Cost", 0, 0) then 1 else 0
 ```
 
 **Uses:** `Holes`  
@@ -593,7 +636,8 @@ if save.Holes[9][0] >= Holes("WellOpal_cost", 0, 0) then 1 else 0
 **Inputs:** `t`
 
 ```
-if t == -1 or save.Holes[13][floor(CustomLists.HolesInfo[40 = BuildCost][floor(t)])] == 1 then 0
+if t == -1
+    or save.Holes[13][floor(CustomLists.HolesInfo[40 = BuildCost][floor(t)])] == 1 then 0
     else if save.Holes[9][floor(CustomLists.HolesBuildings[floor(CustomLists.HolesInfo[40 = BuildCost][floor(t)])][2])] >= Holes("BuildCost", t, 0) then 1 else 0
 ```
 
@@ -632,7 +676,8 @@ min(18, Holes("VillagerLV", 0, 0))
 **Inputs:** `t`, `i`
 
 ```
-if t == 2 and i == 1 then floor(max(1, pow(3, save.Holes[round(4 + t)][floor(i)])))
+if t == 2 and i == 1
+    then floor(max(1, pow(3, save.Holes[round(4 + t)][floor(i)])))
     else floor(
         CustomLists.CosmoUpgrades[floor(t)][floor(i)][0]
         * save.Holes[round(4 + t)][floor(i)]
@@ -674,8 +719,8 @@ if t == 0 then 5 else 7
 ```
 if cache.DNSM.CosSchBlt is not set or t == -1:
     cache.DNSM.CosSchBlt = 0
-    for s in range(len(save.Holes[13])):
-        if save.Holes[13][s] == 1:
+    for index in range(len(save.Holes[13])):
+        if save.Holes[13][index] == 1:
             cache.DNSM.CosSchBlt = round(cache.DNSM.CosSchBlt + 1)
 return cache.DNSM.CosSchBlt
 ```
@@ -687,7 +732,7 @@ return cache.DNSM.CosSchBlt
 **Inputs:** `t`, `i`
 
 ```
-n.__cast(save.PixelHelperActor[25].behaviors.getBehavior("ActorEvents_670"), Ha)._TRIGGEREDtext = "d"
+save.PixelHelperActor[25].ActorEvents_670._TRIGGEREDtext = "d"
 save.PixelHelperActor[25].shout("_customEvent_CavernStuffz")
 Engine.engine.gameAttributes.PopupType = 0
 Engine.engine.gameAttributes.DummyText2 = "OpalFound"
@@ -698,10 +743,10 @@ createRecycledActor(
 return 0
 ```
 
-**Uses:** `__cast`, `getBehavior`, `shout`  
+**Uses:** `shout`  
 **Reads:** `PixelHelperActor`  
 
-**Engine residue:** `engine-behavior`, `engine-cast`
+**Engine residue:** `engine-behavior`
 
 ### EnhanceMaxLV
 
@@ -722,19 +767,17 @@ CustomLists.HolesInfo[round(56 + t)][floor(i)]
 ### HarpEXPgain
 
 ```
-if randomFloat() < 0.01 and Holes("StudyBolaiaBonuses", 5, 99) == 1 then (1
-  + Holes("StudyBolaiaBonuses", 5, 0))
+if randomFloat() < 0.01 and Holes("StudyBolaiaBonuses", 5, 99) == 1
+    then (1 + Holes("StudyBolaiaBonuses", 5, 0))
     * (1 + Holes("StudyBolaiaBonuses", 5, 99))
-    * (n.__cast(save.PixelHelperActor[25].behaviors.getBehavior("ActorEvents_670"), Ha)._GenINFO[112]
-      / 100)
+    * (save.PixelHelperActor[25].ActorEvents_670._GenINFO[112] / 100)
     * Holes("HarpStringAllBonus", 0, 0)
     * (1 + Holes("HarpStringLVbonus", 4, 0) / 100)
     * (1 + Holes("MeasurementBonusTOTAL", 6, 0) / 100)
     * (1 + save.GemItemsPurchased[2] / 2)
     * (1 + Holes2("Fountain_BonTOT", 1, 15) / 100)
     else (1 + Holes("StudyBolaiaBonuses", 5, 99))
-    * (n.__cast(save.PixelHelperActor[25].behaviors.getBehavior("ActorEvents_670"), Ha)._GenINFO[112]
-      / 100)
+    * (save.PixelHelperActor[25].ActorEvents_670._GenINFO[112] / 100)
     * Holes("HarpStringAllBonus", 0, 0)
     * (1 + Holes("HarpStringLVbonus", 4, 0) / 100)
     * (1 + Holes("MeasurementBonusTOTAL", 6, 0) / 100)
@@ -742,10 +785,10 @@ if randomFloat() < 0.01 and Holes("StudyBolaiaBonuses", 5, 99) == 1 then (1
     * (1 + Holes2("Fountain_BonTOT", 1, 15) / 100)
 ```
 
-**Uses:** `Holes`, `Holes2`, `__cast`, `getBehavior`  
+**Uses:** `Holes`, `Holes2`  
 **Reads:** `GemItemsPurchased`, `PixelHelperActor`  
 
-**Engine residue:** `engine-behavior`, `engine-cast`
+**Engine residue:** `engine-behavior`
 
 ### HarpNewNote_Cost
 
@@ -762,8 +805,7 @@ if randomFloat() < 0.01 and Holes("StudyBolaiaBonuses", 5, 99) == 1 then (1
 **Inputs:** `t`
 
 ```
-n.__cast(save.PixelHelperActor[25].behaviors.getBehavior("ActorEvents_670"), Ha)._GenINFO[112]
-  / 100
+save.PixelHelperActor[25].ActorEvents_670._GenINFO[112] / 100
     * Holes("HarpStringAllBonus", 0, 0)
     * max(
         1,
@@ -791,10 +833,10 @@ n.__cast(save.PixelHelperActor[25].behaviors.getBehavior("ActorEvents_670"), Ha)
     * (1 + Holes2("Cglunko_upgBon", 14, 0) / 100) / pow(4, t)
 ```
 
-**Uses:** `Holes`, `Holes2`, `StampBonus`, `__cast`, `getBehavior`  
+**Uses:** `Holes`, `Holes2`, `StampBonus`  
 **Reads:** `GemItemsPurchased`, `Holes`, `PixelHelperActor`  
 
-**Engine residue:** `engine-behavior`, `engine-cast`
+**Engine residue:** `engine-behavior`
 
 ### HarpOpalOdds
 
@@ -807,17 +849,16 @@ min(
         - pow(
             1
             - pow(0.2, save.Holes[7][5] + 1),
-            max(1, n.__cast(save.PixelHelperActor[25].behaviors.getBehavior("ActorEvents_670"), Ha)._GenINFO[112]
-              / 100)
+            max(1, save.PixelHelperActor[25].ActorEvents_670._GenINFO[112] / 100)
         )
     )
 )
 ```
 
-**Uses:** `Holes`, `__cast`, `getBehavior`  
+**Uses:** `Holes`  
 **Reads:** `Holes`, `PixelHelperActor`  
 
-**Engine residue:** `engine-behavior`, `engine-cast`
+**Engine residue:** `engine-behavior`
 
 ### HarpPOWperHR
 
@@ -832,15 +873,15 @@ min(
 ```
 1 + (
     Holes("B_UPG", 39, 15)
-    + Holes("B_UPG", 37, 20) * n.__cast(save.PixelHelperActor[25].behaviors.getBehavior("ActorEvents_670"), Ha)._GenINFO[128]
-    + Holes("B_UPG", 38, 30) * n.__cast(save.PixelHelperActor[25].behaviors.getBehavior("ActorEvents_670"), Ha)._GenINFO[129]
+    + Holes("B_UPG", 37, 20) * save.PixelHelperActor[25].ActorEvents_670._GenINFO[128]
+    + Holes("B_UPG", 38, 30) * save.PixelHelperActor[25].ActorEvents_670._GenINFO[129]
 ) / 100
 ```
 
-**Uses:** `Holes`, `__cast`, `getBehavior`  
+**Uses:** `Holes`  
 **Reads:** `PixelHelperActor`  
 
-**Engine residue:** `engine-behavior`, `engine-cast`
+**Engine residue:** `engine-behavior`
 
 ### HarpStringExpREQ
 
@@ -949,9 +990,9 @@ round(min(Holes("B_UPG", 62, 1)
 
 ```
 cache.DNSM.HoleozDN = 0
-for s in range(40):
-    if save.Holes[24][s] >= 2:
-        cache.DNSM.HoleozDN += (save.Holes[24][s] - 1)
+for index in range(40):
+    if save.Holes[24][index] >= 2:
+        cache.DNSM.HoleozDN += (save.Holes[24][index] - 1)
 return 0.35
     / (
         1
@@ -979,8 +1020,12 @@ return 0.35
 **Inputs:** `t`
 
 ```
-if t == 1 then if save.Holes[11][37] >= 2 then 1 else 0
-    else if t == 2 and Holes("B_UPG", 75, 1) >= 1 then 1 else 0
+if t == 1:
+    return if save.Holes[11][37] >= 2 then 1 else 0
+elif t == 2 and Holes("B_UPG", 75, 1) >= 1:
+    return 1
+else:
+    return 0
 ```
 
 **Uses:** `Holes`  
@@ -1050,12 +1095,17 @@ return if cache.DNSM.HoleozDN == 0 then 0.25
 **Inputs:** `t`, `i`
 
 ```
-if (t == 0):
+if t == 0:
     cache.DNSM.HoleozDN = randomInt(90, 810)
-    for (cache.DNSM.HoleozDN > 492 and cache.DNSM.HoleozDN < 607):
+    while cache.DNSM.HoleozDN > 492 and cache.DNSM.HoleozDN < 607:
         cache.DNSM.HoleozDN = randomInt(90, 810)
     return cache.DNSM.HoleozDN
-return if t == 1 then if i > 366 and i < 537 then randomInt(323, 330) else randomInt(312, 330) else if t == 2 then 484 else 0
+if t == 1:
+    return if i > 366 and i < 537 then randomInt(323, 330) else randomInt(312, 330)
+elif t == 2:
+    return 484
+else:
+    return 0
 ```
 
 **Reads:** `DNSM`  
@@ -1125,12 +1175,15 @@ min(
 **Inputs:** `t`, `i`
 
 ```
-if t == 99 then 25 * save.Holes[21][7]
-  * (1 + Thingies("ZenithMarketBonus", 2, 0)
-  / 100) else (cache.DNSM.HoleozDT = "25,10,8;15,40,10;20,35,12;5,1,1;2,2,2"
-str(str(cache.DNSM.HoleozDT).split(";")[floor(t)]).split(",")[floor(i)]
-  * save.Holes[21][floor(min(11, round(4 + 2 * t)))]
-  * (1 + Thingies("ZenithMarketBonus", 2, 0) / 100))
+if t == 99:
+    return 25
+        * save.Holes[21][7]
+        * (1 + Thingies("ZenithMarketBonus", 2, 0) / 100)
+else:
+    cache.DNSM.HoleozDT = "25,10,8;15,40,10;20,35,12;5,1,1;2,2,2"
+    return str(str(cache.DNSM.HoleozDT).split(";")[floor(t)]).split(",")[floor(i)]
+        * save.Holes[21][floor(min(11, round(4 + 2 * t)))]
+        * (1 + Thingies("ZenithMarketBonus", 2, 0) / 100)
 ```
 
 **Uses:** `Thingies`, `split`  
@@ -1141,14 +1194,21 @@ str(str(cache.DNSM.HoleozDT).split(";")[floor(t)]).split(",")[floor(i)]
 **Inputs:** `t`
 
 ```
-if t == 0 then if save.Holes[21][floor(t)] < 11 then floor(1
-  + (2 * save.Holes[21][floor(t)] + pow(save.Holes[21][floor(t)], 2))) else 999999
-    else if t == 2 then floor(
+if t == 0:
+    return if save.Holes[21][floor(t)] < 11
+        then floor(
+            1
+            + 2 * save.Holes[21][floor(t)]
+            + pow(save.Holes[21][floor(t)], 2)
+        ) else 999999
+elif t == 2:
+    return floor(
         1
         + 2 * save.Holes[21][floor(t)]
         + pow(save.Holes[21][floor(t)], 1.7)
     )
-    else floor(
+else:
+    return floor(
         save.Holes[21][floor(t)]
         * CustomLists.LampWishes[floor(t)][2]
         + CustomLists.LampWishes[floor(t)][1]
@@ -1197,9 +1257,8 @@ Holes("MonumentHRbonuses", 0, 4)
 **Inputs:** `t`
 
 ```
-if "TOT" in str(CustomLists.HolesInfo[55 = MeasurementBaseBonus][floor(t)]) then (1
-  + Holes("CosmoBonusQTY", 1, 3)
-  / 100)
+if "TOT" in str(CustomLists.HolesInfo[55 = MeasurementBaseBonus][floor(t)])
+    then (1 + Holes("CosmoBonusQTY", 1, 3) / 100)
     * (
         StringTools.replace(str(CustomLists.HolesInfo[55 = MeasurementBaseBonus][floor(t)]), "TOT", "")
         * save.Holes[22][floor(t)]
@@ -1264,36 +1323,37 @@ if Holes("MeasurementQTYfound", t, 99) < 5 then 1 + 18
 **Inputs:** `t` (read, then reused as a counter), `i`
 
 ```
-if (t == 0):
+if t == 0:
     cache.DNSM.HoleozDNm = save.Holes[11][28]
-    return if i == 99 then getLOG(cache.DNSM.HoleozDNm)
+    return if i == 99
+        then getLOG(cache.DNSM.HoleozDNm)
         else cache.DNSM.HoleozDNm
-if (t == 1):
+if t == 1:
     cache.DNSM.HoleozDNm = len(save.FarmCrop)
     return if i == 99 then cache.DNSM.HoleozDNm
         / 14 else cache.DNSM.HoleozDNm
-if (t == 2):
-    return if cache.DNSM.TomeQTY is set then (cache.DNSM = cache.DNSM
-    cache.DNSM.HoleozDNm = cache.DNSM.TomeQTY[5]
-    if i == 99:
-        cache.DNSM.HoleozDNm / 500
+if t == 2:
+    if cache.DNSM.TomeQTY is set:
+        cache.DNSM.HoleozDNm = cache.DNSM.TomeQTY[5]
+        return if i == 99 then cache.DNSM.HoleozDNm
+            / 500 else cache.DNSM.HoleozDNm
     else:
-        cache.DNSM.HoleozDNm) else 0
-if (t == 3):
-    cache.DNSM.HoleozDNm = n.__cast(save.PixelHelperActor[4].behaviors.getBehavior("ActorEvents_229"), ob)._GenInfo[84]
+        return 0
+if t == 3:
+    cache.DNSM.HoleozDNm = save.PixelHelperActor[4].ActorEvents_229._GenInfo[84]
     return if i == 99 then cache.DNSM.HoleozDNm
         / 2500 else cache.DNSM.HoleozDNm
-if (t == 4):
-    return if cache.DNSM.TomeQTY is set then (cache.DNSM = cache.DNSM
-    cache.DNSM.HoleozDNm = cache.DNSM.TomeQTY[11]
-    if i == 99:
-        cache.DNSM.HoleozDNm
-            / 5000 + max(0, cache.DNSM.HoleozDNm - 18000) / 1500
+if t == 4:
+    if cache.DNSM.TomeQTY is set:
+        cache.DNSM.HoleozDNm = cache.DNSM.TomeQTY[11]
+        return if i == 99 then cache.DNSM.HoleozDNm
+            / 5000 + max(0, cache.DNSM.HoleozDNm - 18000)
+            / 1500 else cache.DNSM.HoleozDNm
     else:
-        cache.DNSM.HoleozDNm) else 0
-if (t == 5):
+        return 0
+if t == 5:
     return 0
-if (t == 6):
+if t == 6:
     cache.DNSM.HoleozDNm = WorkbenchStuff("OverkillQTY", 0, 0)
       + (WorkbenchStuff("OverkillQTY", 1, 0)
       + (WorkbenchStuff("OverkillQTY", 2, 0)
@@ -1301,32 +1361,33 @@ if (t == 6):
       + (WorkbenchStuff("OverkillQTY", 4, 0) + (WorkbenchStuff("OverkillQTY", 5, 0) + WorkbenchStuff("OverkillQTY", 6, 0))))))
     return if i == 99 then cache.DNSM.HoleozDNm
         / 125 else cache.DNSM.HoleozDNm
-if (t == 7):
+if t == 7:
     cache.DNSM.HoleozDNm = save.Tasks[0][1][0]
     return if i == 99 then getLOG(cache.DNSM.HoleozDNm)
         / 2 else cache.DNSM.HoleozDNm
-if (t == 8):
+if t == 8:
     cache.DNSM.HoleozDNm = len(save.Cards[1])
     return if i == 99 then cache.DNSM.HoleozDNm
         / 150 else cache.DNSM.HoleozDNm
-if (t == 9):
+if t == 9:
     cache.DNSM.HoleozDNm = 0
-    for s in range(len(save.Holes[26])):
-        cache.DNSM.HoleozDNm += save.Holes[26][s]
+    for index in range(len(save.Holes[26])):
+        cache.DNSM.HoleozDNm += save.Holes[26][index]
     return if i == 99 then cache.DNSM.HoleozDNm
         / 6 else cache.DNSM.HoleozDNm
-return if t == 10 then (e = cache.DNSM
-e.HoleozDNm = save.Holes[11][63]
-if i == 99:
-    max(0, getLOG(cache.DNSM.HoleozDNm) - 2)
+if t == 10:
+    cache.DNSM.HoleozDNm = save.Holes[11][63]
+    return if i == 99
+        then max(0, getLOG(cache.DNSM.HoleozDNm) - 2)
+        else cache.DNSM.HoleozDNm
 else:
-    cache.DNSM.HoleozDNm) else 0
+    return 0
 ```
 
-**Uses:** `WorkbenchStuff`, `__cast`, `getBehavior`, `getLOG`  
+**Uses:** `WorkbenchStuff`, `getLOG`  
 **Reads:** `Cards`, `DNSM`, `FarmCrop`, `Holes`, `PixelHelperActor`, `Tasks`  
 
-**Engine residue:** `engine-behavior`, `engine-cast`
+**Engine residue:** `engine-behavior`
 
 ### MeasurementsOwned
 
@@ -1435,6 +1496,7 @@ if t == 1 then 86400
 **Inputs:** `t`, `i`
 
 ```
+HolesInfo_entry = CustomLists.HolesInfo[37 = MonumentROGbonuses][round(10 * t + i)]
 cache.DNSM.HoleozDN = 1
 if i != 9:
     cache.DNSM.HoleozDN = 1 + Holes("MonumentROGbonuses", t, 9) / 100
@@ -1445,15 +1507,11 @@ if t == 1:
     cache.DNSM.HoleozDN *= (1 + Holes2("Fountain_BonTOT", 1, 13) / 100)
 if t == 2:
     cache.DNSM.HoleozDN *= (1 + Holes2("Fountain_BonTOT", 2, 13) / 100)
-return if CustomLists.HolesInfo[37 = MonumentROGbonuses][round(10
-  * t + i)] < 30 then save.Holes[15][round(10
-  * t + i)]
-    * CustomLists.HolesInfo[37 = MonumentROGbonuses][round(10 * t + i)]
+return if HolesInfo_entry < 30 then save.Holes[15][round(10 * t + i)] * HolesInfo_entry
     * max(1, cache.DNSM.HoleozDN) else 0.1
     * ceil(
         save.Holes[15][round(10 * t + i)]
-        / (250 + save.Holes[15][round(10 * t + i)]) * 10
-        * CustomLists.HolesInfo[37 = MonumentROGbonuses][round(10 * t + i)]
+        / (250 + save.Holes[15][round(10 * t + i)]) * 10 * HolesInfo_entry
         * max(1, cache.DNSM.HoleozDN)
     )
 ```
@@ -1474,7 +1532,9 @@ return if CustomLists.HolesInfo[37 = MonumentROGbonuses][round(10
 ### MPcostboost
 
 ```
-if save.CurrentMap == 216 and save.Holes[0][save.GetPlayersUsernames.indexOf(save.UserInfo[0])] == 2 then Holes("AmpDebuff", 4, 0) else 1
+if save.CurrentMap == 216
+    and save.Holes[0][save.GetPlayersUsernames.indexOf(save.UserInfo[0])] == 2
+    then Holes("AmpDebuff", 4, 0) else 1
 ```
 
 **Uses:** `Holes`, `indexOf`  
@@ -1497,20 +1557,22 @@ max(
 ### OpalsOwnedToInvest
 
 ```
-n.__cast(save.PixelHelperActor[25].behaviors.getBehavior("ActorEvents_670"), Ha)._GenINFO[69]
+save.PixelHelperActor[25].ActorEvents_670._GenINFO[69]
 ```
 
-**Uses:** `__cast`, `getBehavior`  
 **Reads:** `PixelHelperActor`  
 
-**Engine residue:** `engine-behavior`, `engine-cast`
+**Engine residue:** `engine-behavior`
 
 ### PocketDivOwned
 
 **Inputs:** `t`
 
 ```
-if CustomLists.GodsInfo[floor(save.Holes[11][29])][13] == t and Holes("CosmoBonusQTY", 2, 0) > 0 or CustomLists.GodsInfo[floor(save.Holes[11][30])][13] == t and Holes("CosmoBonusQTY", 2, 0) > 1 then 1 else 0
+if CustomLists.GodsInfo[floor(save.Holes[11][29])][13] == t
+    and Holes("CosmoBonusQTY", 2, 0) > 0
+    or CustomLists.GodsInfo[floor(save.Holes[11][30])][13] == t
+    and Holes("CosmoBonusQTY", 2, 0) > 1 then 1 else 0
 ```
 
 **Uses:** `Holes`  
@@ -1519,13 +1581,17 @@ if CustomLists.GodsInfo[floor(save.Holes[11][29])][13] == t and Holes("CosmoBonu
 ### PreventUI
 
 ```
-if save.CurrentMap == 216 and (n.__cast(save.PixelHelperActor[25].behaviors.getBehavior("ActorEvents_670"), Ha)._GenINFO[79] != 0 or n.__cast(save.PixelHelperActor[25].behaviors.getBehavior("ActorEvents_670"), Ha)._GenINFO[139] != 0 or save.Holes[11][18] < 1.6) then 1 else 0
+if save.CurrentMap == 216
+    and (
+        save.PixelHelperActor[25].ActorEvents_670._GenINFO[79] != 0
+        or save.PixelHelperActor[25].ActorEvents_670._GenINFO[139] != 0
+        or save.Holes[11][18] < 1.6
+    ) then 1 else 0
 ```
 
-**Uses:** `__cast`, `getBehavior`  
 **Reads:** `CurrentMap`, `Holes`, `PixelHelperActor`  
 
-**Engine residue:** `engine-behavior`, `engine-cast`
+**Engine residue:** `engine-behavior`
 
 ### RingExtraLVdec
 
@@ -1603,12 +1669,10 @@ round(min(7, min(1, save.Holes[19][0])
 **Inputs:** `t`
 
 ```
-if Holes("StringSlots", 0, 0) < 8 then round(496
-  - 26 * (Holes("StringSlots", 0, 0) - 1)
-  + 52 * t)
-    else if Holes("StringSlots", 0, 0) < 12 then round(496
-      - 22 * (Holes("StringSlots", 0, 0) - 1)
-      + 44 * t)
+if Holes("StringSlots", 0, 0) < 8
+    then round(496 - 26 * (Holes("StringSlots", 0, 0) - 1) + 52 * t)
+    else if Holes("StringSlots", 0, 0) < 12
+    then round(496 - 22 * (Holes("StringSlots", 0, 0) - 1) + 44 * t)
     else round(496 - 18 * (Holes("StringSlots", 0, 0) - 1) + 36 * t)
 ```
 
@@ -1644,7 +1708,7 @@ if Holes("StringSlots", 0, 0) < 8 then round(496
 **Inputs:** `t`
 
 ```
-if (t == 0 and Holes("CavernsOwned", 0, 0) < 13):
+if t == 0 and Holes("CavernsOwned", 0, 0) < 13:
     cache.DNSM.HoleozDxp = pow(1.5, save.OptionsListAccount[355])
 else:
     cache.DNSM.HoleozDxp = 1
@@ -1713,25 +1777,38 @@ return max(1, cache.DNSM.HoleozDxp)
 **Inputs:** `t`
 
 ```
-if Holes("VillagerLV", t, 0) == 1 and t == 0 then 5 else if t == 0 then 10
-    * (
-        (10 + 7 * pow(Holes("VillagerLV", t, 0), 2.1))
-        * pow(2.1, Holes("VillagerLV", t, 0))
-        * (1 + 0.75 * max(0, Holes("VillagerLV", t, 0) - 4))
-        * pow(
-            3.4,
-            min(1, max(0, floor((100000 + save.DoOnceREAL) / 100247.3)))
-            * max(0, Holes("VillagerLV", t, 0) - 12)
-        ) - 1.5
-    ) else if t == 1 then 30
-    * (10 + 6 * pow(Holes("VillagerLV", t, 0), 1.8))
-    * pow(1.57, Holes("VillagerLV", t, 0)) else if t == 2 then 50
-    * (10 + 5 * pow(Holes("VillagerLV", t, 0), 1.7))
-    * pow(1.4, Holes("VillagerLV", t, 0)) else if t == 3 then 120
-    * (30 + 10 * pow(Holes("VillagerLV", t, 0), 2))
-    * pow(2, Holes("VillagerLV", t, 0)) else if t == 4 then 500
-    * (10 + 5 * pow(Holes("VillagerLV", t, 0), 1.3))
-    * pow(1.13, Holes("VillagerLV", t, 0)) else 10 * pow(10, 20)
+if Holes("VillagerLV", t, 0) == 1 and t == 0:
+    return 5
+elif t == 0:
+    return 10
+        * (
+            (10 + 7 * pow(Holes("VillagerLV", t, 0), 2.1))
+            * pow(2.1, Holes("VillagerLV", t, 0))
+            * (1 + 0.75 * max(0, Holes("VillagerLV", t, 0) - 4))
+            * pow(
+                3.4,
+                min(1, max(0, floor((100000 + save.DoOnceREAL) / 100247.3)))
+                * max(0, Holes("VillagerLV", t, 0) - 12)
+            ) - 1.5
+        )
+elif t == 1:
+    return 30
+        * (10 + 6 * pow(Holes("VillagerLV", t, 0), 1.8))
+        * pow(1.57, Holes("VillagerLV", t, 0))
+elif t == 2:
+    return 50
+        * (10 + 5 * pow(Holes("VillagerLV", t, 0), 1.7))
+        * pow(1.4, Holes("VillagerLV", t, 0))
+elif t == 3:
+    return 120
+        * (30 + 10 * pow(Holes("VillagerLV", t, 0), 2))
+        * pow(2, Holes("VillagerLV", t, 0))
+elif t == 4:
+    return 500
+        * (10 + 5 * pow(Holes("VillagerLV", t, 0), 1.3))
+        * pow(1.13, Holes("VillagerLV", t, 0))
+else:
+    return 10 * pow(10, 20)
 ```
 
 **Uses:** `Holes`  
@@ -1779,10 +1856,12 @@ cache.DNSM.HoleozWellOpz = (
         + save.Holes[11][9] / 10,
         save.Holes[11][9]
     )
-return if cache.DNSM.HoleozWellOpz < 1000000000 then if save.Holes[11][9] == 1 then 6
-    else if save.Holes[11][9] == 2 then 60
-    else floor(cache.DNSM.HoleozWellOpz)
-    else cache.DNSM.HoleozWellOpz
+if cache.DNSM.HoleozWellOpz < 1000000000:
+    return if save.Holes[11][9] == 1 then 6
+        else if save.Holes[11][9] == 2 then 60
+        else floor(cache.DNSM.HoleozWellOpz)
+else:
+    return cache.DNSM.HoleozWellOpz
 ```
 
 **Reads:** `DNSM`, `Holes`  

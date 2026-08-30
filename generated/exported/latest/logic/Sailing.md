@@ -54,106 +54,137 @@ if t < 3 then 850 else (1000 + (t - 3)
 **Inputs:** `t`, `i` (read, then reused as a counter)
 
 ```
-if (i == 1):
-    return if save.Sailing[3][floor(t)] == 2 then CustomLists.ArtifactInfo[floor(t)][6]
-        else if save.Sailing[3][floor(t)] == 3 then CustomLists.ArtifactInfo[floor(t)][8]
-        else if save.Sailing[3][floor(t)] == 4 then CustomLists.ArtifactInfo[floor(t)][10]
-        else if save.Sailing[3][floor(t)] == 5 then CustomLists.ArtifactInfo[floor(t)][12]
-        else if save.Sailing[3][floor(t)] == 6 then CustomLists.ArtifactInfo[floor(t)][14] else 0
-if (t == -1):
+if i == 1:
+    if save.Sailing[3][floor(t)] == 2:
+        return CustomLists.ArtifactInfo[floor(t)][6]
+    elif save.Sailing[3][floor(t)] == 3:
+        return CustomLists.ArtifactInfo[floor(t)][8]
+    elif save.Sailing[3][floor(t)] == 4:
+        return CustomLists.ArtifactInfo[floor(t)][10]
+    elif save.Sailing[3][floor(t)] == 5:
+        return CustomLists.ArtifactInfo[floor(t)][12]
+    elif save.Sailing[3][floor(t)] == 6:
+        return CustomLists.ArtifactInfo[floor(t)][14]
+    else:
+        return 0
+if t == -1:
     r = []
-    s = r
+    s = cache.DNSM
     cache.DNSM.SailzArtiBonusL = r
     i = 0
     cache.DNSM.SailzArtiBonusDN = 0
-    for (i < len(CustomLists.ArtifactInfo)):
-        i++
+    while i < len(CustomLists.ArtifactInfo):
+        i += 1
         cache.DNSM.SailzArtiBonusL.push(0)
-    for _ in range(len(CustomLists.ArtifactInfo)):
-        if save.Sailing[3][_] == 0:
-            cache.DNSM.SailzArtiBonusL[_] = 0
+    for index in range(len(CustomLists.ArtifactInfo)):
+        if save.Sailing[3][index] == 0:
+            cache.DNSM.SailzArtiBonusL[index] = 0
         else:
-            cache.DNSM.SailzArtiBonusL[_] = CustomLists.ArtifactInfo[_][3]
-        if _ == 2 or _ == 10 or _ == 18 or _ == 20 or _ == 999:
-            cache.DNSM.SailzArtiBonusL[_] *= (1 + MainframeBonus(15) / 100)
+            cache.DNSM.SailzArtiBonusL[index] = CustomLists.ArtifactInfo[index][3]
+        if index in (2, 10, 18, 20, 999):
+            cache.DNSM.SailzArtiBonusL[index] *= (1 + MainframeBonus(15) / 100)
                 * Sailing("SlabboBonus_AllMulti", 0, 0)
                 * floor(max(0, len(save.Cards[1]) - 500) / 10)
-        elif (_ == 1):
-            cache.DNSM.SailzArtiBonusL[_] *= cache.DNSM.CalcTalentMAP[620]
-        elif (_ == 11):
-            cache.DNSM.SailzArtiBonusL[_] *= min(cache.DNSM.CalcTalentMAP[620], 200
+        elif index == 1:
+            cache.DNSM.SailzArtiBonusL[index] *= cache.DNSM.CalcTalentMAP[620]
+        elif index == 11:
+            cache.DNSM.SailzArtiBonusL[index] *= min(cache.DNSM.CalcTalentMAP[620], 200
               + 200 * (save.Sailing[3][11] - 1))
-        elif (_ == 3):
-            cache.DNSM.SailzArtiBonusL[_] *= save.Lv0[13]
-        elif (_ == 23):
-            cache.DNSM.SailzArtiBonusL[_] *= save.Lv0[15]
-        elif (_ == 5):
-            cache.DNSM.SailzArtiBonusL[_] *= save.Lv0[13]
-        elif (_ == 25):
-            cache.DNSM.SailzArtiBonusL[_] *= floor(TotalStats(str(CustomMaps.ClassStatTypes[str(ReturnClasses(save.CharacterClass)[0])][0]))
-              / 100)
-        elif (_ == 8):
+        elif index == 3:
+            cache.DNSM.SailzArtiBonusL[index] *= save.Lv0[13]
+        elif index == 23:
+            cache.DNSM.SailzArtiBonusL[index] *= save.Lv0[15]
+        elif index == 5:
+            cache.DNSM.SailzArtiBonusL[index] *= save.Lv0[13]
+        elif index == 25:
+            r = cache.DNSM.SailzArtiBonusL
+            o = cache.DNSM.SailzArtiBonusL[index]
+            s = CustomMaps.ClassStatTypes
+            r[index] = o
+                * floor(
+                    TotalStats(str(s[str(ReturnClasses(save.CharacterClass)[0])][0]))
+                      / 100
+                )
+        elif index == 8:
             cache.DNSM.SailzArtiBonusDN = 0
-            for r in range(len(save.GetPlayersUsernames)):
-                cache.DNSM.SailzArtiBonusDN += WorkbenchStuff("PlayerBuildSpd", r, 0)
-            cache.DNSM.SailzArtiBonusL[_] *= getLOG(cache.DNSM.SailzArtiBonusDN)
-        elif _ == 13:
-            cache.DNSM.SailzArtiBonusL[_] *= getLOG(save.Meals[2][0])
-        elif _ == 27:
-            cache.DNSM.SailzArtiBonusL[_] *= getLOG(save.Sailing[1][0])
-        elif _ == 29:
-            cache.DNSM.SailzArtiBonusL[_] *= getLOG(save.Divinity[39])
-        if "The_artifact's_main_bonus_is_doubled!" == CustomLists.ArtifactInfo[_][5] and save.Sailing[3][_] == 2:
-            cache.DNSM.SailzArtiBonusL[_] = 2 * cache.DNSM.SailzArtiBonusL[_]
-        elif "The_artifact's_main_bonus_is_tripled!" == CustomLists.ArtifactInfo[_][7] and save.Sailing[3][_] == 3:
-            cache.DNSM.SailzArtiBonusL[_] = 3 * cache.DNSM.SailzArtiBonusL[_]
-        elif "The_artifact's_main_bonus_is_quadrupled!" == CustomLists.ArtifactInfo[_][9] and save.Sailing[3][_] == 4:
-            cache.DNSM.SailzArtiBonusL[_] = 4 * cache.DNSM.SailzArtiBonusL[_]
-        elif "The_artifact's_main_bonus_is_quintupled!" == CustomLists.ArtifactInfo[_][11] and save.Sailing[3][_] == 5:
-            cache.DNSM.SailzArtiBonusL[_] = 5 * cache.DNSM.SailzArtiBonusL[_]
-        elif "The_artifact's_main_bonus_is_sixtupled!" == CustomLists.ArtifactInfo[_][13] and save.Sailing[3][_] == 6:
-            cache.DNSM.SailzArtiBonusL[_] = 6 * cache.DNSM.SailzArtiBonusL[_]
+            for index2 in range(len(save.GetPlayersUsernames)):
+                s = cache.DNSM
+                s.SailzArtiBonusDN = cache.DNSM.SailzArtiBonusDN + WorkbenchStuff(
+                    "PlayerBuildSpd", index2, 0
+                )
+            cache.DNSM.SailzArtiBonusL[index] *= getLOG(cache.DNSM.SailzArtiBonusDN)
+        elif index == 13:
+            cache.DNSM.SailzArtiBonusL[index] *= getLOG(save.Meals[2][0])
+        elif index == 27:
+            cache.DNSM.SailzArtiBonusL[index] *= getLOG(save.Sailing[1][0])
+        elif index == 29:
+            cache.DNSM.SailzArtiBonusL[index] *= getLOG(save.Divinity[39])
+        if "The_artifact's_main_bonus_is_doubled!" == CustomLists.ArtifactInfo[index][5]
+            and save.Sailing[3][index] == 2:
+            cache.DNSM.SailzArtiBonusL[index] = 2 * cache.DNSM.SailzArtiBonusL[index]
+        elif "The_artifact's_main_bonus_is_tripled!" == CustomLists.ArtifactInfo[index][7]
+            and save.Sailing[3][index] == 3:
+            cache.DNSM.SailzArtiBonusL[index] = 3 * cache.DNSM.SailzArtiBonusL[index]
+        elif "The_artifact's_main_bonus_is_quadrupled!" == CustomLists.ArtifactInfo[index][9]
+            and save.Sailing[3][index] == 4:
+            cache.DNSM.SailzArtiBonusL[index] = 4 * cache.DNSM.SailzArtiBonusL[index]
+        elif "The_artifact's_main_bonus_is_quintupled!" == CustomLists.ArtifactInfo[index][11]
+            and save.Sailing[3][index] == 5:
+            cache.DNSM.SailzArtiBonusL[index] = 5 * cache.DNSM.SailzArtiBonusL[index]
+        elif "The_artifact's_main_bonus_is_sixtupled!" == CustomLists.ArtifactInfo[index][13]
+            and save.Sailing[3][index] == 6:
+            cache.DNSM.SailzArtiBonusL[index] = 6 * cache.DNSM.SailzArtiBonusL[index]
 if t == 25 and save.Sailing[3][25] != 0:
     cache.DNSM.SailzArtiBonusL[25] = CustomLists.ArtifactInfo[25 = ArtifactBonus][3]
-    cache.DNSM.SailzArtiBonusL[25] *= floor(TotalStats(str(CustomMaps.ClassStatTypes[str(ReturnClasses(save.CharacterClass)[0])][0]))
-      / 100)
-    if "The_artifact's_main_bonus_is_doubled!" == CustomLists.ArtifactInfo[25 = ArtifactBonus][5] and save.Sailing[3][25] == 2:
+    r = cache.DNSM.SailzArtiBonusL
+    o = cache.DNSM.SailzArtiBonusL[25]
+    s = CustomMaps.ClassStatTypes
+    r[25] = o
+        * floor(
+            TotalStats(str(s[str(ReturnClasses(save.CharacterClass)[0])][0])) / 100
+        )
+    if "The_artifact's_main_bonus_is_doubled!" == CustomLists.ArtifactInfo[25 = ArtifactBonus][5]
+        and save.Sailing[3][25] == 2:
         cache.DNSM.SailzArtiBonusL[25] = 2 * cache.DNSM.SailzArtiBonusL[25]
-    if "The_artifact's_main_bonus_is_tripled!" == CustomLists.ArtifactInfo[25 = ArtifactBonus][7] and save.Sailing[3][25] == 3:
+    if "The_artifact's_main_bonus_is_tripled!" == CustomLists.ArtifactInfo[25 = ArtifactBonus][7]
+        and save.Sailing[3][25] == 3:
         cache.DNSM.SailzArtiBonusL[25] = 3 * cache.DNSM.SailzArtiBonusL[25]
-    if "The_artifact's_main_bonus_is_quadrupled!" == CustomLists.ArtifactInfo[25 = ArtifactBonus][9] and save.Sailing[3][25] == 4:
+    if "The_artifact's_main_bonus_is_quadrupled!" == CustomLists.ArtifactInfo[25 = ArtifactBonus][9]
+        and save.Sailing[3][25] == 4:
         cache.DNSM.SailzArtiBonusL[25] = 4 * cache.DNSM.SailzArtiBonusL[25]
-    if "The_artifact's_main_bonus_is_quintupled!" == CustomLists.ArtifactInfo[25 = ArtifactBonus][11] and save.Sailing[3][25] == 5:
+    if "The_artifact's_main_bonus_is_quintupled!" == CustomLists.ArtifactInfo[25 = ArtifactBonus][11]
+        and save.Sailing[3][25] == 5:
         cache.DNSM.SailzArtiBonusL[25] = 5 * cache.DNSM.SailzArtiBonusL[25]
-    if "The_artifact's_main_bonus_is_sixtupled!" == CustomLists.ArtifactInfo[25 = ArtifactBonus][13] and save.Sailing[3][25] == 6:
+    if "The_artifact's_main_bonus_is_sixtupled!" == CustomLists.ArtifactInfo[25 = ArtifactBonus][13]
+        and save.Sailing[3][25] == 6:
         cache.DNSM.SailzArtiBonusL[25] = 6 * cache.DNSM.SailzArtiBonusL[25]
-return if cache.DNSM.SailzArtiBonusL is set then cache.DNSM.SailzArtiBonusL[floor(max(0, t))] else 0
+s = cache.DNSM
+return if cache.DNSM.SailzArtiBonusL is set
+    then cache.DNSM.SailzArtiBonusL[floor(max(0, t))] else 0
 ```
 
 **Uses:** `MainframeBonus`, `ReturnClasses`, `Sailing`, `TotalStats`, `WorkbenchStuff`, `getLOG`, `push`  
 **Reads:** `Cards`, `CharacterClass`, `CustomLists`, `CustomMaps`, `DNSM`, `Divinity`, `GetPlayersUsernames`, `Lv0`, `Meals`, `Sailing`  
 
-**Engine residue:** `post-increment`, `uncounted-loop`
+**Engine residue:** `uncounted-loop`
 
 ### ArtifactChance
 
-**Inputs:** `t` (read, then reused as a counter)
-
 ```
-if (len(save.SailChests) > 0):
+if len(save.SailChests) > 0:
     cache.DNSM.SailzDN = 0
-    for _ in range(floor(save.SailChests[0][1])):
-        cache.DNSM.SailzDN += CustomLists.IslandInfobox[_][2]
-    if (t == 1):
+    for temp in range(floor(save.SailChests[0][1])):
+        cache.DNSM.SailzDN += CustomLists.IslandInfobox[temp][2]
+    if cache.DNSM == 1:
         cache.DNSM.SailzDN2 = 1
-        for _ in range(floor(CustomLists.IslandInfobox[floor(save.SailChests[0][1])][2])):
-            if save.Sailing[3][floor(cache.DNSM.SailzDN + _)] == 0:
+        for index in range(floor(CustomLists.IslandInfobox[floor(save.SailChests[0][1])][2])):
+            if save.Sailing[3][floor(cache.DNSM.SailzDN + index)] == 0:
                 cache.DNSM.SailzDN2 *= (
                     1
                     - save.SailChests[0][2]
-                    / CustomLists.ArtifactInfo[floor(cache.DNSM.SailzDN + _)][2]
+                    / CustomLists.ArtifactInfo[floor(cache.DNSM.SailzDN + index)][2]
                 )
-            elif save.Sailing[3][floor(cache.DNSM.SailzDN + _)] == 1:
+            elif save.Sailing[3][floor(cache.DNSM.SailzDN + index)] == 1:
                 cache.DNSM.SailzDN2 *= (
                     1
                     - save.SailChests[0][2]
@@ -162,8 +193,8 @@ if (len(save.SailChests) > 0):
                         save.SailChests[0][1], 0
                     )
                 )
-            elif save.Sailing[3][floor(cache.DNSM.SailzDN
-              + _)] == 2 and save.Rift[0] > 29:
+            elif save.Sailing[3][floor(cache.DNSM.SailzDN + index)] == 2
+                and save.Rift[0] > 29:
                 cache.DNSM.SailzDN2 *= (
                     1
                     - save.SailChests[0][2]
@@ -172,8 +203,8 @@ if (len(save.SailChests) > 0):
                         save.SailChests[0][1], 0
                     )
                 )
-            elif save.Sailing[3][floor(cache.DNSM.SailzDN
-              + _)] == 3 and Ninja("EmporiumBonus", 35, 0) == 1:
+            elif save.Sailing[3][floor(cache.DNSM.SailzDN + index)] == 3
+                and Ninja("EmporiumBonus", 35, 0) == 1:
                 cache.DNSM.SailzDN2 *= (
                     1
                     - save.SailChests[0][2]
@@ -182,8 +213,8 @@ if (len(save.SailChests) > 0):
                         save.SailChests[0][1], 0
                     )
                 )
-            elif save.Sailing[3][floor(cache.DNSM.SailzDN
-              + _)] == 4 and Spelunk("OmnipotentArtifactsUnlocked", 0, 0) == 1:
+            elif save.Sailing[3][floor(cache.DNSM.SailzDN + index)] == 4
+                and Spelunk("OmnipotentArtifactsUnlocked", 0, 0) == 1:
                 cache.DNSM.SailzDN2 *= (
                     1
                     - save.SailChests[0][2]
@@ -192,8 +223,8 @@ if (len(save.SailChests) > 0):
                         save.SailChests[0][1], 0
                     )
                 )
-            elif save.Sailing[3][floor(cache.DNSM.SailzDN
-              + _)] == 5 and ResearchStuff("TranscendentArtifactsUnlocked", 0, 0) == 1:
+            elif save.Sailing[3][floor(cache.DNSM.SailzDN + index)] == 5
+                and ResearchStuff("TranscendentArtifactsUnlocked", 0, 0) == 1:
                 cache.DNSM.SailzDN2 *= (
                     1
                     - save.SailChests[0][2]
@@ -205,72 +236,40 @@ if (len(save.SailChests) > 0):
         return if cache.DNSM.SailzDN2 > 1 then 100 else 100
             * min(1, 1 - cache.DNSM.SailzDN2)
     cache.DNSM.SailzDN2 = -1
-    for _ in range(floor(CustomLists.IslandInfobox[floor(save.SailChests[0][1])][2])):
-        if save.Sailing[3][floor(cache.DNSM.SailzDN + _)] == 0:
-            if (
-                randomFloat() < save.SailChests[0][2]
-                / CustomLists.ArtifactInfo[floor(cache.DNSM.SailzDN + _)][2]
-            ):
-                save.Sailing[3][floor(cache.DNSM.SailzDN + _)] = 1
-                cache.DNSM.SailzDN2 = cache.DNSM.SailzDN + _
+    for temp in range(floor(CustomLists.IslandInfobox[floor(save.SailChests[0][1])][2])):
+        if save.Sailing[3][floor(cache.DNSM.SailzDN + temp)] == 0:
+            if randomFloat() < save.SailChests[0][2] / CustomLists.ArtifactInfo[floor(cache.DNSM.SailzDN + temp)][2]:
+                save.Sailing[3][floor(cache.DNSM.SailzDN + temp)] = 1
+                cache.DNSM.SailzDN2 = cache.DNSM.SailzDN + temp
                 break
-        elif (save.Sailing[3][floor(cache.DNSM.SailzDN + _)] == 1):
-            if (
-                randomFloat() < save.SailChests[0][2]
-                / Sailing(
-                    "AncientChances",
-                    save.SailChests[0][1], 0
-                )
-            ):
-                save.Sailing[3][floor(cache.DNSM.SailzDN + _)] = 2
-                cache.DNSM.SailzDN2 = 100 * (cache.DNSM.SailzDN + _)
+        elif save.Sailing[3][floor(cache.DNSM.SailzDN + temp)] == 1:
+            if randomFloat() < save.SailChests[0][2] / Sailing("AncientChances", save.SailChests[0][1], 0):
+                save.Sailing[3][floor(cache.DNSM.SailzDN + temp)] = 2
+                cache.DNSM.SailzDN2 = 100 * (cache.DNSM.SailzDN + temp)
                 break
-        elif (save.Sailing[3][floor(cache.DNSM.SailzDN
-          + _)] == 2 and save.Rift[0] > 29):
-            if (
-                randomFloat() < save.SailChests[0][2]
-                / Sailing(
-                    "EldritchChances",
-                    save.SailChests[0][1], 0
-                )
-            ):
-                save.Sailing[3][floor(cache.DNSM.SailzDN + _)] = 3
-                cache.DNSM.SailzDN2 = 10000 * (cache.DNSM.SailzDN + _)
+        elif save.Sailing[3][floor(cache.DNSM.SailzDN + temp)] == 2
+            and save.Rift[0] > 29:
+            if randomFloat() < save.SailChests[0][2] / Sailing("EldritchChances", save.SailChests[0][1], 0):
+                save.Sailing[3][floor(cache.DNSM.SailzDN + temp)] = 3
+                cache.DNSM.SailzDN2 = 10000 * (cache.DNSM.SailzDN + temp)
                 break
-        elif (save.Sailing[3][floor(cache.DNSM.SailzDN
-          + _)] == 3 and Ninja("EmporiumBonus", 35, 0) == 1):
-            if (
-                randomFloat() < save.SailChests[0][2]
-                / Sailing(
-                    "SovereignChances",
-                    save.SailChests[0][1], 0
-                )
-            ):
-                save.Sailing[3][floor(cache.DNSM.SailzDN + _)] = 4
-                cache.DNSM.SailzDN2 = 1000000 * (cache.DNSM.SailzDN + _)
+        elif save.Sailing[3][floor(cache.DNSM.SailzDN + temp)] == 3
+            and Ninja("EmporiumBonus", 35, 0) == 1:
+            if randomFloat() < save.SailChests[0][2] / Sailing("SovereignChances", save.SailChests[0][1], 0):
+                save.Sailing[3][floor(cache.DNSM.SailzDN + temp)] = 4
+                cache.DNSM.SailzDN2 = 1000000 * (cache.DNSM.SailzDN + temp)
                 break
-        elif (save.Sailing[3][floor(cache.DNSM.SailzDN
-          + _)] == 4 and Spelunk("OmnipotentArtifactsUnlocked", 0, 0) == 1):
-            if (
-                randomFloat() < save.SailChests[0][2]
-                / Sailing(
-                    "OmnipotentChances",
-                    save.SailChests[0][1], 0
-                )
-            ):
-                save.Sailing[3][floor(cache.DNSM.SailzDN + _)] = 5
-                cache.DNSM.SailzDN2 = 100000000 * (cache.DNSM.SailzDN + _)
+        elif save.Sailing[3][floor(cache.DNSM.SailzDN + temp)] == 4
+            and Spelunk("OmnipotentArtifactsUnlocked", 0, 0) == 1:
+            if randomFloat() < save.SailChests[0][2] / Sailing("OmnipotentChances", save.SailChests[0][1], 0):
+                save.Sailing[3][floor(cache.DNSM.SailzDN + temp)] = 5
+                cache.DNSM.SailzDN2 = 100000000 * (cache.DNSM.SailzDN + temp)
                 break
-        elif (
-            save.Sailing[3][floor(cache.DNSM.SailzDN
-              + _)] == 5 and ResearchStuff("TranscendentArtifactsUnlocked", 0, 0) == 1 and randomFloat() < save.SailChests[0][2]
-            / Sailing(
-                "TranscendentChances",
-                save.SailChests[0][1], 0
-            )
-        ):
-            save.Sailing[3][floor(cache.DNSM.SailzDN + _)] = 6
-            cache.DNSM.SailzDN2 = 10000000000 * (cache.DNSM.SailzDN + _)
+        elif save.Sailing[3][floor(cache.DNSM.SailzDN + temp)] == 5
+            and ResearchStuff("TranscendentArtifactsUnlocked", 0, 0) == 1
+            and randomFloat() < save.SailChests[0][2] / Sailing("TranscendentChances", save.SailChests[0][1], 0):
+            save.Sailing[3][floor(cache.DNSM.SailzDN + temp)] = 6
+            cache.DNSM.SailzDN2 = 10000000000 * (cache.DNSM.SailzDN + temp)
             break
     return cache.DNSM.SailzDN2
 return 0
@@ -345,14 +344,20 @@ max(
 
 ```
 cache.DNSM.SailzDN = save.Boats[floor(t)][3] + save.Boats[floor(t)][5]
-return if cache.DNSM.SailzDN < 25 then 0
-    else if cache.DNSM.SailzDN < 50 then 1
-    else if cache.DNSM.SailzDN < 100 then 2
-    else if cache.DNSM.SailzDN < 200 then 3
-    else if cache.DNSM.SailzDN < 300 then 4
-    else if cache.DNSM.SailzDN < 400 or ResearchStuff(
-        "Grid_Bonus", 105, 1
-    ) == 0 then 5 else 6
+if cache.DNSM.SailzDN < 25:
+    return 0
+elif cache.DNSM.SailzDN < 50:
+    return 1
+elif cache.DNSM.SailzDN < 100:
+    return 2
+elif cache.DNSM.SailzDN < 200:
+    return 3
+elif cache.DNSM.SailzDN < 300:
+    return 4
+elif cache.DNSM.SailzDN < 400 or ResearchStuff("Grid_Bonus", 105, 1) == 0:
+    return 5
+else:
+    return 6
 ```
 
 **Uses:** `ResearchStuff`  
@@ -399,52 +404,66 @@ cache.DNSM.SailzDN3 = (
             + Summoning("VaultUpgBonus", 62, 0)
         ) / 125
     )
-return if i == 6 then (
-    10
-    + (5 + pow(floor((save.Boats[floor(t)][5] + 1) / 7), 2))
-    * (save.Boats[floor(t)][5] + 1)
-)
-    * (
-        1
-        + CaptBonusCalc(
-            0,
-            save.Boats[floor(t)][0]
-        ) / 100
+if i == 6:
+    return (
+        10
+        + (5 + pow(floor((save.Boats[floor(t)][5] + 1) / 7), 2))
+        * (save.Boats[floor(t)][5] + 1)
     )
-    * cache.DNSM.SailzDN3
-    else if i == 4 then (
+        * (
+            1
+            + CaptBonusCalc(
+                0,
+                save.Boats[floor(t)][0]
+            ) / 100
+        )
+        * cache.DNSM.SailzDN3
+elif i == 4:
+    return (
         10
         + (5 + pow(floor(save.Boats[floor(t)][5] / 7), 2))
         * save.Boats[floor(t)][5]
     )
-    * (
-        1
-        + CaptBonusCalc(
-            0,
-            save.Boats[floor(t)][0]
-        ) / 100
+        * (
+            1
+            + CaptBonusCalc(
+                0,
+                save.Boats[floor(t)][0]
+            ) / 100
+        )
+        * cache.DNSM.SailzDN3
+elif save.Boats[floor(t)][1] >= 0 and save.Boats[floor(t)][2] == 0:
+    return min(
+        (
+            10
+            + (5 + pow(floor(save.Boats[floor(t)][5] / 7), 2))
+            * save.Boats[floor(t)][5]
+        )
+        * (
+            1
+            + CaptBonusCalc(
+                0,
+                save.Boats[floor(t)][0]
+            ) / 100
+        )
+        * cache.DNSM.SailzDN3, 60
+        * CustomLists.IslandInfo[floor(save.Boats[floor(t)][1])][1]
+        / Sailing("Minimumtraveltime", 0, 0)
     )
-    * cache.DNSM.SailzDN3
-    else if save.Boats[floor(t)][1] >= 0 and save.Boats[floor(t)][2] == 0 then min((10
-      + (5 + pow(floor(save.Boats[floor(t)][5] / 7), 2))
-      * save.Boats[floor(t)][5]) * (1
-      + CaptBonusCalc(0, save.Boats[floor(t)][0])
-      / 100) * cache.DNSM.SailzDN3, 60
-      * CustomLists.IslandInfo[floor(save.Boats[floor(t)][1])][1]
-      / Sailing("Minimumtraveltime", 0, 0))
-    else (
+else:
+    return (
         10
         + (5 + pow(floor(save.Boats[floor(t)][5] / 7), 2))
         * save.Boats[floor(t)][5]
     )
-    * (
-        1
-        + CaptBonusCalc(
-            0,
-            save.Boats[floor(t)][0]
-        ) / 100
-    )
-    * cache.DNSM.SailzDN3
+        * (
+            1
+            + CaptBonusCalc(
+                0,
+                save.Boats[floor(t)][0]
+            ) / 100
+        )
+        * cache.DNSM.SailzDN3
 ```
 
 **Uses:** `ArbitraryCode`, `CaptBonusCalc`, `Divinity`, `GamingStatType`, `MealBonus`, `RiftStuff`, `RunCodeOfTypeXforThingY`, `Sailing`, `StampBonus`, `Summoning`  
@@ -456,46 +475,84 @@ return if i == 6 then (
 
 ```
 cache.DNSM.SailzDN2 = save.Boats[floor(t)][round(3 + 2 * i)]
-return if Sailing("BoatUpgCostType", t, i) == 0 then if (5 + 4 * cache.DNSM.SailzDN2)
-    * pow(1.17 - 0.12 * cache.DNSM.SailzDN2
-      / (cache.DNSM.SailzDN2 + 200), cache.DNSM.SailzDN2) < 1000000 then floor((5
-      + 4 * cache.DNSM.SailzDN2) * pow(1.17
-      - 0.12 * cache.DNSM.SailzDN2 / (cache.DNSM.SailzDN2 + 200), cache.DNSM.SailzDN2))
-    else (5 + 4 * cache.DNSM.SailzDN2)
-    * pow(
-        1.17 - 0.12
-        * cache.DNSM.SailzDN2
-        / (cache.DNSM.SailzDN2 + 200),
-        cache.DNSM.SailzDN2
+cache.DNSM.SailzCR = 1 / (1 + max(0, 0.43 * Summoning("EventShopOwned", 55, 0)))
+if Sailing("BoatUpgCostType", t, i) == 0:
+    return if (5 + 4 * cache.DNSM.SailzDN2)
+        * pow(
+            1.17 - 0.12
+            * cache.DNSM.SailzDN2
+            / (cache.DNSM.SailzDN2 + 200),
+            cache.DNSM.SailzDN2
+        )
+        * cache.DNSM.SailzCR < 1000000
+        then floor(
+            (5 + 4 * cache.DNSM.SailzDN2)
+            * pow(
+                1.17 - 0.12
+                * cache.DNSM.SailzDN2
+                / (cache.DNSM.SailzDN2 + 200),
+                cache.DNSM.SailzDN2
+            )
+            * cache.DNSM.SailzCR
+        )
+        else (5 + 4 * cache.DNSM.SailzDN2)
+        * pow(
+            1.17 - 0.12
+            * cache.DNSM.SailzDN2
+            / (cache.DNSM.SailzDN2 + 200),
+            cache.DNSM.SailzDN2
+        )
+        * cache.DNSM.SailzCR
+elif Sailing("BoatUpgCostType", t, i) % 2 == 1:
+    return if (5 + 2 * cache.DNSM.SailzDN2)
+        * pow(
+            1.15 - 0.1
+            * cache.DNSM.SailzDN2
+            / (cache.DNSM.SailzDN2 + 200),
+            cache.DNSM.SailzDN2
+        )
+        * cache.DNSM.SailzCR < 1000000
+        then floor(
+            (5 + 2 * cache.DNSM.SailzDN2)
+            * pow(
+                1.15 - 0.1
+                * cache.DNSM.SailzDN2
+                / (cache.DNSM.SailzDN2 + 200),
+                cache.DNSM.SailzDN2
+            )
+            * cache.DNSM.SailzCR
+        )
+        else (5 + 2 * cache.DNSM.SailzDN2)
+        * pow(
+            1.15 - 0.1
+            * cache.DNSM.SailzDN2
+            / (cache.DNSM.SailzDN2 + 200),
+            cache.DNSM.SailzDN2
+        )
+        * cache.DNSM.SailzCR
+elif (2 + cache.DNSM.SailzDN2) * pow(1.12 - 0.07 * cache.DNSM.SailzDN2 / (cache.DNSM.SailzDN2 + 200), cache.DNSM.SailzDN2) * cache.DNSM.SailzCR < 1000000:
+    return floor(
+        (2 + cache.DNSM.SailzDN2)
+        * pow(
+            1.12 - 0.07
+            * cache.DNSM.SailzDN2
+            / (cache.DNSM.SailzDN2 + 200),
+            cache.DNSM.SailzDN2
+        )
+        * cache.DNSM.SailzCR
     )
-    else if Sailing("BoatUpgCostType", t, i) % 2 == 1 then if (5
-      + 2 * cache.DNSM.SailzDN2)
-    * pow(1.15 - 0.1 * cache.DNSM.SailzDN2
-      / (cache.DNSM.SailzDN2 + 200), cache.DNSM.SailzDN2) < 1000000 then floor((5
-      + 2 * cache.DNSM.SailzDN2) * pow(1.15
-      - 0.1 * cache.DNSM.SailzDN2 / (cache.DNSM.SailzDN2 + 200), cache.DNSM.SailzDN2))
-    else (5 + 2 * cache.DNSM.SailzDN2)
-    * pow(
-        1.15 - 0.1
-        * cache.DNSM.SailzDN2
-        / (cache.DNSM.SailzDN2 + 200),
-        cache.DNSM.SailzDN2
-    )
-    else if (2 + cache.DNSM.SailzDN2)
-    * pow(1.12 - 0.07 * cache.DNSM.SailzDN2
-      / (cache.DNSM.SailzDN2 + 200), cache.DNSM.SailzDN2) < 1000000 then floor((2
-      + cache.DNSM.SailzDN2) * pow(1.12
-      - 0.07 * cache.DNSM.SailzDN2 / (cache.DNSM.SailzDN2 + 200), cache.DNSM.SailzDN2))
-    else (2 + cache.DNSM.SailzDN2)
-    * pow(
-        1.12 - 0.07
-        * cache.DNSM.SailzDN2
-        / (cache.DNSM.SailzDN2 + 200),
-        cache.DNSM.SailzDN2
-    )
+else:
+    return (2 + cache.DNSM.SailzDN2)
+        * pow(
+            1.12 - 0.07
+            * cache.DNSM.SailzDN2
+            / (cache.DNSM.SailzDN2 + 200),
+            cache.DNSM.SailzDN2
+        )
+        * cache.DNSM.SailzCR
 ```
 
-**Uses:** `Sailing`  
+**Uses:** `Sailing`, `Summoning`  
 **Reads:** `Boats`, `DNSM`  
 
 ### BoatUpgCostType
@@ -503,9 +560,14 @@ return if Sailing("BoatUpgCostType", t, i) == 0 then if (5 + 4 * cache.DNSM.Sail
 **Inputs:** `t`, `i`
 
 ```
-if i == 0 then if t < 4 then 0 else min(30, 1
-  + 2 * (t - 4)) else if t < 2 then t else if t < 5 then 1
-  + 2 * (t - 2) else min(30, 2 * (t - 4))
+if i == 0:
+    return if t < 4 then 0 else min(30, 1 + 2 * (t - 4))
+elif t < 2:
+    return t
+elif t < 5:
+    return 1 + 2 * (t - 2)
+else:
+    return min(30, 2 * (t - 4))
 ```
 
 ### BoatValue
@@ -513,11 +575,12 @@ if i == 0 then if t < 4 then 0 else min(30, 1
 **Inputs:** `t`, `i`
 
 ```
-if i == 6 then (
-    5
-    + (2 + pow(floor((save.Boats[floor(t)][3] + 1) / 8), 2))
-    * (save.Boats[floor(t)][3] + 1)
-)
+if i == 6
+    then (
+        5
+        + (2 + pow(floor((save.Boats[floor(t)][3] + 1) / 8), 2))
+        * (save.Boats[floor(t)][3] + 1)
+    )
     * (
         1
         + (
@@ -570,7 +633,7 @@ if i == 6 then (
 
 ```
 cache.DNSM.SailzDL = save.Captains[floor(30
-  + n.__cast(save.PixelHelperActor[23].behaviors.getBehavior("ActorEvents_577"), Ba)._GenINFO[30])]
+  + save.PixelHelperActor[23].ActorEvents_577._GenINFO[30])]
 cache.DNSM.SailzDN = 2
     * cache.DNSM.SailzDL[1] + (2 * cache.DNSM.SailzDL[2]
       + (cache.DNSM.SailzDL[5] + cache.DNSM.SailzDL[6]))
@@ -578,10 +641,9 @@ return pow(8, 1 + cache.DNSM.SailzDL[0])
     * (1 + pow(cache.DNSM.SailzDN, 2) / 100)
 ```
 
-**Uses:** `__cast`, `getBehavior`  
 **Reads:** `Captains`, `DNSM`, `PixelHelperActor`  
 
-**Engine residue:** `engine-behavior`, `engine-cast`
+**Engine residue:** `engine-behavior`
 
 ### BuyCaptainCostType
 
@@ -640,13 +702,16 @@ if i == 0 or randomFloat() > 0.05
 **Inputs:** `t`, `i`
 
 ```
-if t >= 0 then if i == 6 then floor(
-    0.15
-    * randomInt(
-        floor(floor((0.5 + 0.8 * i) * CustomLists.CaptainBonuses[floor(t)][1] * 0.65)),
-        floor((0.5 + 0.8 * i) * CustomLists.CaptainBonuses[floor(t)][1])
+if t >= 0 then if i == 6
+    then floor(
+        0.15
+        * randomInt(
+            floor(floor((0.5 + 0.8 * i)
+              * CustomLists.CaptainBonuses[floor(t)][1]
+              * 0.65)),
+            floor((0.5 + 0.8 * i) * CustomLists.CaptainBonuses[floor(t)][1])
+        )
     )
-)
     else floor(
         0.15
         * randomInt(
@@ -662,11 +727,10 @@ if t >= 0 then if i == 6 then floor(
 
 ```
 cache.DNSM.SailzDN4 = 0
-for _ in range(5):
-    if save.Lv0[13] >= 10 * (_ + 1) and randomFloat() > 0.25
-        * save.Lv0[13]
-        / (save.Lv0[13] + 50) + 0.5 / pow(1.6, _):
-        cache.DNSM.SailzDN4 = _ + 1
+for index in range(5):
+    if save.Lv0[13] >= 10 * (index + 1)
+        and randomFloat() > 0.25 * save.Lv0[13] / (save.Lv0[13] + 50) + 0.5 / pow(1.6, index):
+        cache.DNSM.SailzDN4 = index + 1
         break
 if save.Lv0[13] >= 50 and Ninja("EmporiumBonus", 32, 0) == 1 and randomFloat() < 0.025:
     cache.DNSM.SailzDN4 = 6

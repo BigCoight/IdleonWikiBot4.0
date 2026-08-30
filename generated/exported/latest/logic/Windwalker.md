@@ -179,11 +179,14 @@ if "Tempest" in str(save.EquipmentOrder[0][1]):
     i = save.ItemDefinitionsGET[str(save.EquipmentOrder[0][1])].Weapon_Power
       + save.EquipmentMap[0][1].Weapon_Power
     cache.DNSM.WWzWepAtk = i
-for _ in range(2):
-    if "Tempest" in str(save.EquipmentOrder[0][round(5 + 2 * _)]):
-        cache.DNSM.WWzWepAtk += save.ItemDefinitionsGET[str(save.EquipmentOrder[0][round(5
-          + 2 * _)])].Weapon_Power + save.EquipmentMap[0][round(5
-          + 2 * _)].Weapon_Power
+for index in range(2):
+    if "Tempest" in str(save.EquipmentOrder[0][round(5 + 2 * index)]):
+        i = cache.DNSM.WWzWepAtk
+        i += save.ItemDefinitionsGET[str(save.EquipmentOrder[0][round(5
+          + 2 * index)])].Weapon_Power
+          + save.EquipmentMap[0][round(5
+          + 2 * index)].Weapon_Power
+        cache.DNSM.WWzWepAtk = i
 return 5 + (
     Windwalker("CompassBonus", 14, 0)
     + Windwalker("CompassBonus", 15, 0)
@@ -295,12 +298,17 @@ Windwalker("CompassBonus", 32, 0) + Windwalker("CompassBonus", 65, 0)
 **Inputs:** `t`
 
 ```
-if CustomLists.CompassUpg[floor(t)][9] == 1 then (1
-  + (Windwalker("CompassBonus", 39, 0) + Windwalker("CompassBonus", 80, 0))
-  / 100)
+if CustomLists.CompassUpg[floor(t)][9] == 1
+    then (
+        1
+        + (
+            Windwalker("CompassBonus", 39, 0)
+            + Windwalker("CompassBonus", 80, 0)
+        ) / 100
+    )
     * save.Compass[0][round(t)]
-    * CustomLists.CompassUpg[floor(t)][5]
-    else if t == 45 then save.Compass[0][round(t)]
+    * CustomLists.CompassUpg[floor(t)][5] else if t == 45
+    then save.Compass[0][round(t)]
     * CustomLists.CompassUpg[floor(t)][5]
     * pow(2, floor(save.Compass[0][round(t)] / 50))
     else save.Compass[0][round(t)]
@@ -315,10 +323,14 @@ if CustomLists.CompassUpg[floor(t)][9] == 1 then (1
 **Inputs:** `t`
 
 ```
-if Windwalker("CompassDustType", t, 0) >= 3 then pow(max(1, t - 4999) / 3, 0.9)
-    else if Windwalker("CompassDustType", t, 0) >= 2 then pow(max(1, t - 999) / 3, 0.9)
-    else if Windwalker("CompassDustType", t, 0) >= 1 then pow(max(1, t - 349)
-      / 2, 0.9) else pow(max(1, t) / 2, 0.9)
+if Windwalker("CompassDustType", t, 0) >= 3:
+    return pow(max(1, t - 4999) / 3, 0.9)
+elif Windwalker("CompassDustType", t, 0) >= 2:
+    return pow(max(1, t - 999) / 3, 0.9)
+elif Windwalker("CompassDustType", t, 0) >= 1:
+    return pow(max(1, t - 349) / 2, 0.9)
+else:
+    return pow(max(1, t) / 2, 0.9)
 ```
 
 **Uses:** `Windwalker`  
@@ -328,22 +340,36 @@ if Windwalker("CompassDustType", t, 0) >= 3 then pow(max(1, t - 4999) / 3, 0.9)
 **Inputs:** `t`
 
 ```
-if floor(t) == 145000 or floor(t) == 72000 or floor(t) == 2700 or floor(t) == -1 then 0 else if floor(t) == 310 or floor(t) == 770 or floor(t) == 1500 or floor(t) == 29000 then 1 else if floor(t) == 400000 or floor(t) == 98500 or floor(t) == 865 or floor(t) == -1 then 2 else if floor(t) == 89000 or floor(t) == 12500 or floor(t) == 50000 or floor(t) == -1 then 3 else if t >= 5000 then min(floor(t
-  / 35) % 4, 3) else if t >= 1000 then min(floor(t
-  / 35) % 3, 2) else if t >= 350 then min(floor(t
-  / 35) % 2, 1) else 0
+if floor(t) in (145000, 72000, 2700, -1):
+    return 0
+elif floor(t) in (310, 770, 1500, 29000):
+    return 1
+elif floor(t) in (400000, 98500, 865, -1):
+    return 2
+elif floor(t) in (89000, 12500, 50000, -1):
+    return 3
+elif t >= 5000:
+    return min(floor(t / 35) % 4, 3)
+elif t >= 1000:
+    return min(floor(t / 35) % 3, 2)
+elif t >= 350:
+    return min(floor(t / 35) % 2, 1)
+else:
+    return 0
 ```
 
 ### CompassTempest
 
 ```
-if GetBuffBonuses(420, 1) >= 0.1 and save.NONdummies[67] == 1 and save.BuffsActive[n.__cast(save.PixelHelperActor[2].behaviors.getBehavior("ActorEvents_167"), Ab)._BuffIDsOn.indexOf(420)][1] > 100 then 1 else 0
+if GetBuffBonuses(420, 1) >= 0.1
+    and save.NONdummies[67] == 1
+    and save.BuffsActive[save.PixelHelperActor[2].ActorEvents_167._BuffIDsOn.indexOf(420)][1] > 100 then 1 else 0
 ```
 
-**Uses:** `GetBuffBonuses`, `__cast`, `getBehavior`, `indexOf`  
+**Uses:** `GetBuffBonuses`, `indexOf`  
 **Reads:** `BuffsActive`, `NONdummies`, `PixelHelperActor`  
 
-**Engine residue:** `engine-behavior`, `engine-cast`, `index-search`
+**Engine residue:** `engine-behavior`, `index-search`
 
 ### CompassUpgCost
 
@@ -440,8 +466,8 @@ return Summoning("First3MC_CostRedux", 0, 0)
 ```
 if cache.DNSM.CompassTotLV is not set:
     cache.DNSM.CompassTotLV = 0
-    for _ in range(len(CustomLists.CompassUpg)):
-        cache.DNSM.CompassTotLV += save.Compass[0][_]
+    for index in range(len(CustomLists.CompassUpg)):
+        cache.DNSM.CompassTotLV += save.Compass[0][index]
 return cache.DNSM.CompassTotLV
 ```
 
@@ -452,30 +478,51 @@ return cache.DNSM.CompassTotLV
 **Inputs:** `t`, `i`
 
 ```
-if i == 0 then if t in n.__cast(save.PixelHelperActor[26].behaviors.getBehavior("ActorEvents_713"), qb)._GenINFO[14] then round(n.__cast(save.PixelHelperActor[26].behaviors.getBehavior("ActorEvents_713"), qb)._GenINFO[5][0]
-  + n.__cast(save.PixelHelperActor[26].behaviors.getBehavior("ActorEvents_713"), qb)._GenINFO[4][0]
-  + CustomLists.CompassUpg[floor(t)][7]
-  * n.__cast(save.PixelHelperActor[26].behaviors.getBehavior("ActorEvents_713"), qb)._GenINFO[1]) else 9999
+if i == 0
+    then if t in save.PixelHelperActor[26].ActorEvents_713._GenINFO[14]
+    then round(
+        save.PixelHelperActor[26].ActorEvents_713._GenINFO[5][0]
+        + save.PixelHelperActor[26].ActorEvents_713._GenINFO[4][0]
+        + CustomLists.CompassUpg[floor(t)][7]
+          * save.PixelHelperActor[26].ActorEvents_713._GenINFO[1]
+    ) else 9999
     else round(
-        n.__cast(save.PixelHelperActor[26].behaviors.getBehavior("ActorEvents_713"), qb)._GenINFO[5][1]
-        + n.__cast(save.PixelHelperActor[26].behaviors.getBehavior("ActorEvents_713"), qb)._GenINFO[4][1]
+        save.PixelHelperActor[26].ActorEvents_713._GenINFO[5][1]
+        + save.PixelHelperActor[26].ActorEvents_713._GenINFO[4][1]
         + CustomLists.CompassUpg[floor(t)][8]
-          * n.__cast(save.PixelHelperActor[26].behaviors.getBehavior("ActorEvents_713"), qb)._GenINFO[1]
+          * save.PixelHelperActor[26].ActorEvents_713._GenINFO[1]
     )
 ```
 
-**Uses:** `__cast`, `getBehavior`  
 **Reads:** `CustomLists`, `PixelHelperActor`  
 
-**Engine residue:** `engine-behavior`, `engine-cast`
+**Engine residue:** `engine-behavior`
 
 ### CurrentEffect
 
 ```
-if Windwalker("EffectAmount", 1, 0) >= Windwalker("EffectAmount", 0, 0) and Windwalker("EffectAmount", 1, 0) >= Windwalker("EffectAmount", 2, 0) and Windwalker("EffectAmount", 1, 0) >= Windwalker("EffectAmount", 3, 0) and Windwalker("EffectAmount", 1, 0) > 0 then 1
-    else if Windwalker("EffectAmount", 0, 0) >= Windwalker("EffectAmount", 1, 0) and Windwalker("EffectAmount", 0, 0) >= Windwalker("EffectAmount", 2, 0) and Windwalker("EffectAmount", 0, 0) >= Windwalker("EffectAmount", 3, 0) and Windwalker("EffectAmount", 0, 0) > 0 then 0
-    else if Windwalker("EffectAmount", 2, 0) >= Windwalker("EffectAmount", 0, 0) and Windwalker("EffectAmount", 2, 0) >= Windwalker("EffectAmount", 1, 0) and Windwalker("EffectAmount", 2, 0) >= Windwalker("EffectAmount", 3, 0) and Windwalker("EffectAmount", 2, 0) > 0 then 2
-    else if Windwalker("EffectAmount", 3, 0) >= Windwalker("EffectAmount", 0, 0) and Windwalker("EffectAmount", 3, 0) >= Windwalker("EffectAmount", 1, 0) and Windwalker("EffectAmount", 3, 0) >= Windwalker("EffectAmount", 2, 0) and Windwalker("EffectAmount", 3, 0) > 0 then 3 else -1
+if Windwalker("EffectAmount", 1, 0) >= Windwalker("EffectAmount", 0, 0)
+    and Windwalker("EffectAmount", 1, 0) >= Windwalker("EffectAmount", 2, 0)
+    and Windwalker("EffectAmount", 1, 0) >= Windwalker("EffectAmount", 3, 0)
+    and Windwalker("EffectAmount", 1, 0) > 0:
+    return 1
+elif Windwalker("EffectAmount", 0, 0) >= Windwalker("EffectAmount", 1, 0)
+    and Windwalker("EffectAmount", 0, 0) >= Windwalker("EffectAmount", 2, 0)
+    and Windwalker("EffectAmount", 0, 0) >= Windwalker("EffectAmount", 3, 0)
+    and Windwalker("EffectAmount", 0, 0) > 0:
+    return 0
+elif Windwalker("EffectAmount", 2, 0) >= Windwalker("EffectAmount", 0, 0)
+    and Windwalker("EffectAmount", 2, 0) >= Windwalker("EffectAmount", 1, 0)
+    and Windwalker("EffectAmount", 2, 0) >= Windwalker("EffectAmount", 3, 0)
+    and Windwalker("EffectAmount", 2, 0) > 0:
+    return 2
+elif Windwalker("EffectAmount", 3, 0) >= Windwalker("EffectAmount", 0, 0)
+    and Windwalker("EffectAmount", 3, 0) >= Windwalker("EffectAmount", 1, 0)
+    and Windwalker("EffectAmount", 3, 0) >= Windwalker("EffectAmount", 2, 0)
+    and Windwalker("EffectAmount", 3, 0) > 0:
+    return 3
+else:
+    return -1
 ```
 
 **Uses:** `Windwalker`  
@@ -531,7 +578,7 @@ if t == -1 then 0 else EtcBonus(str(round(80 + t)))
     )
     * (
         1
-        + n.__cast(save.PixelHelperActor[8].behaviors.getBehavior("ActorEvents_481"), na)._GenINFO[132]
+        + save.PixelHelperActor[8].ActorEvents_481._GenINFO[132]
         * Talent(1, 423 = ETERNAL HUNT) / 100
     )
     * (
@@ -553,18 +600,18 @@ if t == -1 then 0 else EtcBonus(str(round(80 + t)))
     )
 ```
 
-**Uses:** `ArcadeBonus`, `EtcBonus`, `FarmingStuffs`, `GamingStatType`, `MainframeBonus`, `Ninja`, `Summoning`, `Summoning2`, `Talent`, `Thingies`, `Windwalker`, `__cast`, `getBehavior`, `getLOG`  
+**Uses:** `ArcadeBonus`, `EtcBonus`, `FarmingStuffs`, `GamingStatType`, `MainframeBonus`, `Ninja`, `Summoning`, `Summoning2`, `Talent`, `Thingies`, `Windwalker`, `getLOG`  
 **Reads:** `DNSM`, `OptionsListAccount`, `PixelHelperActor`  
 
-**Engine residue:** `engine-behavior`, `engine-cast`
+**Engine residue:** `engine-behavior`
 
 ### InitializeTitanHP
 
 ```
-for _ in range(len(CustomLists.Titans)):
-    CustomLists.Titans[_][1] = str((400
-      + (123 + 2 * pow(_, 3.5) + 50 * pow(_, 2))
-      * pow(2.4, _)))
+for index in range(len(CustomLists.Titans)):
+    CustomLists.Titans[index][1] = str((400
+      + (123 + 2 * pow(index, 3.5) + 50 * pow(index, 2))
+      * pow(2.4, index)))
 return 4
 ```
 
@@ -593,7 +640,8 @@ cache.DNSM.WWzDN2 = 3
           * pow(4, floor(save.CurrentMap / 50))
     )
 return if save.CurrentMap == 1 then 50
-    else if cache.DNSM.WWzDN2 < 2000000000 then ceil(cache.DNSM.WWzDN2) else 2000000000
+    else if cache.DNSM.WWzDN2 < 2000000000
+    then ceil(cache.DNSM.WWzDN2) else 2000000000
 ```
 
 **Reads:** `CurrentMap`, `CustomLists`, `DNSM`  
@@ -636,8 +684,9 @@ min(
 **Inputs:** `t`
 
 ```
-if t == 999 then Windwalker("CompassBonus", 44, 0)
-  + (save.OptionsListAccount[366] + Summoning("EventShopOwned", 18, 0))
+if t == 999
+    then Windwalker("CompassBonus", 44, 0)
+      + (save.OptionsListAccount[366] + Summoning("EventShopOwned", 18, 0))
     else round(
         Windwalker("StampDoublersLeft", 999, 0)
         - len(save.Compass[4])
@@ -732,8 +781,12 @@ Windwalker("CompassBonus", 18, 0)
 **Inputs:** `t`
 
 ```
-if floor(t / 2) % 42 < 9 then if Windwalker("CompassBonus", 12, 0) >= 1 then floor(t
-  / 2) % 42 else -1 else if t == 460 or t == 1260 or t == 2300 or t == 8500 or t == 80000 then 3 else -1
+if floor(t / 2) % 42 < 9:
+    return if Windwalker("CompassBonus", 12, 0) >= 1 then floor(t / 2) % 42 else -1
+elif t in (460, 1260, 2300, 8500, 80000):
+    return 3
+else:
+    return -1
 ```
 
 **Uses:** `Windwalker`  
@@ -776,11 +829,16 @@ if floor(t / 2) % 42 < 9 then if Windwalker("CompassBonus", 12, 0) >= 1 then flo
 **Inputs:** `t`
 
 ```
-if t == 0 then 0
-    else if t == 1 then Windwalker("CompassBonus", 117, 0)
-    else if t == 2 then Windwalker("CompassBonus", 109, 0)
-    else if t == 3 then Windwalker("CompassBonus", 114, 0)
-    else Windwalker("CompassBonus", 108, 0)
+if t == 0:
+    return 0
+elif t == 1:
+    return Windwalker("CompassBonus", 117, 0)
+elif t == 2:
+    return Windwalker("CompassBonus", 109, 0)
+elif t == 3:
+    return Windwalker("CompassBonus", 114, 0)
+else:
+    return Windwalker("CompassBonus", 108, 0)
 ```
 
 **Uses:** `Windwalker`  
@@ -790,8 +848,14 @@ if t == 0 then 0
 **Inputs:** `t`
 
 ```
-if floor(t / 3) % 16 < 5 then if Windwalker("CompassBonus", 3, 0) >= 1 then floor(t
-  / 3) % 16 else -1 else if t == 670 or t == 2500 or t == 130000 then 4 else if t == 1850 or t == 7000 or t == 19000 or t == 160000 then 3 else -1
+if floor(t / 3) % 16 < 5:
+    return if Windwalker("CompassBonus", 3, 0) >= 1 then floor(t / 3) % 16 else -1
+elif t == 670 or t == 2500 or t == 130000:
+    return 4
+elif t in (1850, 7000, 19000, 160000):
+    return 3
+else:
+    return -1
 ```
 
 **Uses:** `Windwalker`  
@@ -811,11 +875,16 @@ if floor(t / 3) % 16 < 5 then if Windwalker("CompassBonus", 3, 0) >= 1 then floo
 **Inputs:** `t`
 
 ```
-if CustomLists.Titans[floor(t)][2] < 50 then 0
-    else if CustomLists.Titans[floor(t)][2] < 100 then 3
-    else if CustomLists.Titans[floor(t)][2] < 150 then 2
-    else if CustomLists.Titans[floor(t)][2] < 200 then 1
-    else CustomLists.Titans[floor(t)][11] % 4
+if CustomLists.Titans[floor(t)][2] < 50:
+    return 0
+elif CustomLists.Titans[floor(t)][2] < 100:
+    return 3
+elif CustomLists.Titans[floor(t)][2] < 150:
+    return 2
+elif CustomLists.Titans[floor(t)][2] < 200:
+    return 1
+else:
+    return CustomLists.Titans[floor(t)][11] % 4
 ```
 
 **Reads:** `CustomLists`  
@@ -825,8 +894,8 @@ if CustomLists.Titans[floor(t)][2] < 50 then 0
 ```
 if cache.DNSM.TotalTitanKills is not set:
     cache.DNSM.TotalTitanKills = 0
-    for _ in range(len(save.Compass[1])):
-        if save.Compass[1][_] == 1:
+    for index in range(len(save.Compass[1])):
+        if save.Compass[1][index] == 1:
             cache.DNSM.TotalTitanKills += 1
 return cache.DNSM.TotalTitanKills
 ```
@@ -837,8 +906,8 @@ return cache.DNSM.TotalTitanKills
 
 ```
 cache.DNSM.WWzDN1 = 0
-for _ in range(len(save.Compass[1])):
-    if save.Compass[1][_] == 1:
+for index in range(len(save.Compass[1])):
+    if save.Compass[1][index] == 1:
         cache.DNSM.WWzDN1 = round(cache.DNSM.WWzDN1 + 1)
 return cache.DNSM.WWzDN1
 ```
@@ -850,13 +919,13 @@ return cache.DNSM.WWzDN1
 ```
 if cache.DNSM.TotBreedzWWz is not set:
     cache.DNSM.TotBreedzWWzDN2 = 0
-    for _ in range(4):
-        cache.DNSM.TotBreedzWWzDN1 = _
-        for i in range(len(save.Breeding[floor(13 + cache.DNSM.TotBreedzWWzDN1)])):
-            if save.Breeding[floor(cache.DNSM.TotBreedzWWzDN1 + 13)][i] > 0.5:
+    for index in range(4):
+        cache.DNSM.TotBreedzWWzDN1 = index
+        for index2 in range(len(save.Breeding[floor(13 + cache.DNSM.TotBreedzWWzDN1)])):
+            if save.Breeding[floor(cache.DNSM.TotBreedzWWzDN1 + 13)][index2] > 0.5:
                 cache.DNSM.TotBreedzWWzDN2 += min(
                     9,
-                    floor(pow(Breeding("2ndMulti", "0", cache.DNSM.TotBreedzWWzDN1, i)
+                    floor(pow(Breeding("2ndMulti", "0", cache.DNSM.TotBreedzWWzDN1, index2)
                       - 1, 0.8)) + 1
                 )
             else:

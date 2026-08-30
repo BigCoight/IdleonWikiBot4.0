@@ -57,10 +57,10 @@ if round(t + 1) == save.Bubba[0][15] then 3
 
 ```
 cache.DNSM.Bubba_CharismaTot = 0
-for i in range(6):
+for index in range(6):
     cache.DNSM.Bubba_CharismaTot = round(
         cache.DNSM.Bubba_CharismaTot
-        + save.Bubba[3][i]
+        + save.Bubba[3][index]
     )
 return 20
     * (1 + cache.DNSM.Bubba_CharismaTot / 20)
@@ -150,29 +150,28 @@ round(min(20, 6 + Bubbastuff("TotUpgBonus", 16, 0)
 ```
 cache.DNSM.Bubba_Dice = 0
 if i == 99:
-    for i in range(8):
-        if n.__cast(save.PixelHelperActor[26].behaviors.getBehavior("ActorEvents_713"), qb)._GenINFO[152][i] > 0:
+    for index in range(8):
+        if save.PixelHelperActor[26].ActorEvents_713._GenINFO[152][index] > 0:
             cache.DNSM.Bubba_Dice = max(1, cache.DNSM.Bubba_Dice)
                 * (
-                    min(n.__cast(save.PixelHelperActor[26].behaviors.getBehavior("ActorEvents_713"), qb)._GenINFO[152][i], 6)
-                    + max(n.__cast(save.PixelHelperActor[26].behaviors.getBehavior("ActorEvents_713"), qb)._GenINFO[152][i]
+                    min(save.PixelHelperActor[26].ActorEvents_713._GenINFO[152][index], 6)
+                    + max(save.PixelHelperActor[26].ActorEvents_713._GenINFO[152][index]
                       - 6, 0) / 2.5
                 )
 else:
-    for i in range(8):
-        if save.Bubba[4][i] > 0:
+    for index2 in range(8):
+        if save.Bubba[4][index2] > 0:
             cache.DNSM.Bubba_Dice = max(1, cache.DNSM.Bubba_Dice)
                 * (
-                    min(save.Bubba[4][i], 6)
-                    + max(save.Bubba[4][i] - 6, 0) / 2.5
+                    min(save.Bubba[4][index2], 6)
+                    + max(save.Bubba[4][index2] - 6, 0) / 2.5
                 )
 return 1 + cache.DNSM.Bubba_Dice / 100
 ```
 
-**Uses:** `__cast`, `getBehavior`  
 **Reads:** `Bubba`, `DNSM`, `PixelHelperActor`  
 
-**Engine residue:** `engine-behavior`, `engine-cast`
+**Engine residue:** `engine-behavior`
 
 ### Dice_Result
 
@@ -217,7 +216,11 @@ Bubbastuff("GiftPassiveBonus", 5, 999) + Bubbastuff("CharismaBonus", 4, 0)
 ### DoWeNeedToSelectGift
 
 ```
-if Bubbastuff("GiftSelectionOptions", 0, 0) >= 1 and save.Bubba[0][2] == 0 or Bubbastuff("GiftSelectionOptions", 0, 0) >= 2 and Bubbastuff("MegafleshOwned", 2, 0) == 1 and save.Bubba[0][3] == 0 then 1 else 0
+if Bubbastuff("GiftSelectionOptions", 0, 0) >= 1
+    and save.Bubba[0][2] == 0
+    or Bubbastuff("GiftSelectionOptions", 0, 0) >= 2
+    and Bubbastuff("MegafleshOwned", 2, 0) == 1
+    and save.Bubba[0][3] == 0 then 1 else 0
 ```
 
 **Uses:** `Bubbastuff`  
@@ -228,9 +231,9 @@ if Bubbastuff("GiftSelectionOptions", 0, 0) >= 1 and save.Bubba[0][2] == 0 or Bu
 **Inputs:** `t`, `i`
 
 ```
-if i == 999 and save.Bubba[0][2] != round(t
-  + 1) and save.Bubba[0][3] != round(t
-  + 1) then 0
+if i == 999
+    and save.Bubba[0][2] != round(t + 1)
+    and save.Bubba[0][3] != round(t + 1) then 0
     else CustomLists.Spelunky[41 = GiftPassiveBonus][floor(t)]
     * min(5, 1 + Bubbastuff("TotUpgBonus", 17, 0) / 100)
 ```
@@ -338,12 +341,12 @@ round(
 
 ```
 cache.DNSM.Bubba_SM = 1
-for i in range(5):
-    if save.Bubba[5][i] > 0:
+for index in range(5):
+    if save.Bubba[5][index] > 0:
         cache.DNSM.Bubba_SM *= (
             1
-            + save.Bubba[5][i]
-            * CustomLists.Spelunky[34 = SmokeMeat_Multi][i] / 100
+            + save.Bubba[5][index]
+            * CustomLists.Spelunky[34 = SmokeMeat_Multi][index] / 100
         )
 return cache.DNSM.Bubba_SM
 ```
@@ -357,11 +360,11 @@ return cache.DNSM.Bubba_SM
 ```
 if cache.DNSM.Bubba_LVzAll is not set or i == 99:
     cache.DNSM.Bubba_LVzAll = 0
-    for i in range(28):
+    for index in range(28):
         cache.DNSM.Bubba_LVzAll = round(
             cache.DNSM.Bubba_LVzAll
-            + save.Bubba[1][i]
-            + save.Bubba[2][i]
+            + save.Bubba[1][index]
+            + save.Bubba[2][index]
         )
 return cache.DNSM.Bubba_LVzAll
 ```
@@ -371,13 +374,12 @@ return cache.DNSM.Bubba_LVzAll
 ### TotalUpgTypesAvailable
 
 ```
-round(n.__cast(save.PixelHelperActor[26].behaviors.getBehavior("ActorEvents_713"), qb)._GenINFO[150])
+round(save.PixelHelperActor[26].ActorEvents_713._GenINFO[150])
 ```
 
-**Uses:** `__cast`, `getBehavior`  
 **Reads:** `PixelHelperActor`  
 
-**Engine residue:** `engine-behavior`, `engine-cast`
+**Engine residue:** `engine-behavior`
 
 ### UpgCost
 

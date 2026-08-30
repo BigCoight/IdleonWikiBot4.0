@@ -26,28 +26,30 @@
 **Inputs:** `t`, `i` (read, then reused as a counter)
 
 ```
-if (i == 99):
-    if (t == 0):
+if i == 99:
+    if t == 0:
         return getLOG(save.CookMaster[1][3])
             * Summoning2("BonusAmountcook", t, 0)
-    if (t == 1):
+    if t == 1:
         if cache.DNSM.CkMst_AcLvT is not set:
             cache.DNSM.CkMst_AcLvT = 0
-            for s in range(len(save.GetPlayersUsernames)):
-                cache.DNSM.CkMst_AcLvT += save.PlayerDATABASE[str(save.GetPlayersUsernames[s])].Lv0[10]
+            for index in range(len(save.GetPlayersUsernames)):
+                temp = cache.DNSM.CkMst_AcLvT
+                temp += save.PlayerDATABASE[str(save.GetPlayersUsernames[index])].Lv0[10]
+                cache.DNSM.CkMst_AcLvT = temp
         return max(0, cache.DNSM.CkMst_AcLvT - 1000)
             * Summoning2("BonusAmountcook", t, 0)
-    if (t == 2):
+    if t == 2:
         return max(0, save.Meals[0][73] - 75)
             * Summoning2("BonusAmountcook", t, 0)
-    if (t == 3):
+    if t == 3:
         return Summoning2("BonusAmountcook", t, 0)
             / (25 + Summoning2("BonusAmountcook", t, 0)) * 250
-    if (t == 4):
+    if t == 4:
         if cache.DNSM.CkMst_RbLvT is not set:
             cache.DNSM.CkMst_RbLvT = 0
-            for s in range((len(save.Ribbon) - 28)):
-                cache.DNSM.CkMst_RbLvT += save.Ribbon[28 + s]
+            for index2 in range((len(save.Ribbon) - 28)):
+                cache.DNSM.CkMst_RbLvT += save.Ribbon[28 + index2]
         return cache.DNSM.CkMst_RbLvT
             * Summoning2("BonusAmountcook", t, 0)
     return (save.CookMaster[1][0] + 1)
@@ -89,7 +91,7 @@ return CustomLists.RandoListo2[8 = BonusAmountcook][floor(t)]
         + (
             cache.DNSM.AlchVials["7cookmastery"]
             + ArcadeBonus(69 = +{% Cook Mastery EXP)
-            + SaltLick(10 = +{% Cooking Mastery EXP gain, a feature u…)
+            + SaltLick(10 = +{% Cooking Mastery EXP gain a feature un…)
         ) / 100
     )
 ```
@@ -116,7 +118,8 @@ return CustomLists.RandoListo2[8 = BonusAmountcook][floor(t)]
 ### isMasteryUnlocked
 
 ```
-if save.Rift[0] > 58 or Companions(87 = Rift Spooker) > 0.1 then 1 else 0
+if save.Rift[0] > 58
+    or Companions(87 = Rift Spooker) > 0.1 then 1 else 0
 ```
 
 **Uses:** `Companions`  
@@ -127,9 +130,11 @@ if save.Rift[0] > 58 or Companions(87 = Rift Spooker) > 0.1 then 1 else 0
 **Inputs:** `t`
 
 ```
-if "GemShop" == getCurrentSceneName() or "Tutorial" in getCurrentSceneName() or "PlayerSelect" == getCurrentSceneName() then 0
-    else if t == save.OptionsListAccount[453] then CustomLists.NinjaInfo[41 = MeritocBonusz][round(1
-      + 3 * t)]
+if "GemShop" == getCurrentSceneName()
+    or "Tutorial" in getCurrentSceneName()
+    or "PlayerSelect" == getCurrentSceneName() then 0
+    else if t == save.OptionsListAccount[453]
+    then CustomLists.NinjaInfo[41 = MeritocBonusz][round(1 + 3 * t)]
     * Summoning("MeritocBonuszMulti", 0, 0) else 0
 ```
 
@@ -139,7 +144,8 @@ if "GemShop" == getCurrentSceneName() or "Tutorial" in getCurrentSceneName() or 
 ### MeritocBonuszMulti
 
 ```
-if save.KillsLeft2Advance[250][0] <= 0 then (1 + Companions(161 = Poppy) / 100)
+if save.KillsLeft2Advance[250][0] <= 0
+    then (1 + Companions(161 = Poppy) / 100)
     * (
         min(1, max(0.25, 0.25 + Summoning2("MeritocCanVote", 0, 0)))
         + (
@@ -168,38 +174,46 @@ if save.OptionsListAccount[472] == 1 then 1 else 0
 
 ```
 cache.DNSM.CookMastDN = 0
-for s in range(len(save.CookMaster[2])):
+for index in range(len(save.CookMaster[2])):
     cache.DNSM.CookMastDN = round(
         cache.DNSM.CookMastDN
-        + save.CookMaster[2][s]
+        + save.CookMaster[2][index]
     )
 return max(
     0,
     round(
         save.CookMaster[1][0]
-        + (1 + 5 * Companions(87 = Rift Spooker))
+        + (
+            1
+            + 5 * Summoning("EventShopOwned", 54, 0)
+            + 5 * Companions(87 = Rift Spooker)
+        )
         - cache.DNSM.CookMastDN
     )
 )
 ```
 
-**Uses:** `Companions`  
+**Uses:** `Companions`, `Summoning`  
 **Reads:** `CookMaster`, `DNSM`  
 
 ### PtsLeftCook_Y
 
 ```
 cache.DNSM.CookMastDN = 0
-for s in range(len(save.CookMaster[0])):
+for index in range(len(save.CookMaster[0])):
     cache.DNSM.CookMastDN = round(
         cache.DNSM.CookMastDN
-        + save.CookMaster[0][s]
+        + save.CookMaster[0][index]
     )
 return max(
     0,
     round(
         save.CookMaster[1][0]
-        + (1 + 5 * Companions(87 = Rift Spooker))
+        + (
+            1
+            + 5 * Summoning("EventShopOwned", 54, 0)
+            + 5 * Companions(87 = Rift Spooker)
+        )
         + ResearchStuff(
             "Grid_Bonus", 190, 1
         ) - cache.DNSM.CookMastDN
@@ -207,7 +221,7 @@ return max(
 )
 ```
 
-**Uses:** `Companions`, `ResearchStuff`  
+**Uses:** `Companions`, `ResearchStuff`, `Summoning`  
 **Reads:** `CookMaster`, `DNSM`  
 
 ### RankREQcook

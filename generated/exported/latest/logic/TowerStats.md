@@ -21,12 +21,10 @@ cache.DNSM.TBtowDMGe = (1 + AtomCollider("AtomBonuses", 5, 0) / 100)
         + max(
             0,
             save.Dream[7]
-            * n.__cast(save.PixelHelperActor[7].behaviors.getBehavior("ActorEvents_340"), ma)._GenINFO[85]
-              / 100
+            * save.PixelHelperActor[7].ActorEvents_340._GenINFO[85] / 100
         )
     )
-    * (1 + n.__cast(save.PixelHelperActor[7].behaviors.getBehavior("ActorEvents_340"), ma)._GenINFO[56][0][10][9]
-      / 100)
+    * (1 + save.PixelHelperActor[7].ActorEvents_340._GenINFO[56][0][10][9] / 100)
 if t == 0:
     cache.DNSM.TBtowDMGe *= i * pow(1.2 - 0.193 * i / (15 + i), i)
         * (
@@ -77,11 +75,12 @@ elif t == 7:
         )
 elif t == 8:
     cache.DNSM.TBtowDMGe *= (8 + 2 * i) * pow(1.2 - 0.193 * i / (20 + i), i)
-return if cache.DNSM.TBtowDMGe < 1000000000 then floor(cache.DNSM.TBtowDMGe)
+return if cache.DNSM.TBtowDMGe < 1000000000
+    then floor(cache.DNSM.TBtowDMGe)
     else cache.DNSM.TBtowDMGe
 ```
 
-**Uses:** `AtomCollider`, `__cast`, `getBehavior`  
+**Uses:** `AtomCollider`  
 **Reads:** `CustomLists`, `DNSM`, `Dream`, `PixelHelperActor`, `TowerInfo`  
 
-**Engine residue:** `engine-behavior`, `engine-cast`
+**Engine residue:** `engine-behavior`
