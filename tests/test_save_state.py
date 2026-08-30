@@ -163,6 +163,7 @@ def test_every_committed_save_names_the_version_its_server_was_serving() -> None
     }
 
 
+@pytest.mark.slow
 def test_the_installed_build_states_which_versions_it_will_run_against() -> None:
     # The pairing rests on this. If it ever returns nothing, the idiom moved and
     # every claim about which build a save belongs to is unfounded rather than

@@ -114,12 +114,11 @@ class TestExport:
 def _archived_labels() -> list[str]:
     """Every capture the archive currently holds, oldest first.
 
-    Not a hard-coded pair: Task 31 found this test pinned to ``["1.19",
-    "1.20a"]``, and when 1.19 was destroyed (decision 140) the parametrized
-    case for it failed with nothing to test. Asking the archive means the
-    case list follows what actually exists -- one entry today, and it grows
-    by itself the day a second capture lands, rather than someone
-    remembering to edit this string.
+    Asked of the archive rather than written down. A label in a test file is
+    lost the same day the capture is: a pinned pair fails with nothing to test
+    when one half of it is gone, where an asked-for list simply gets shorter.
+    The case list therefore follows what exists, and grows by one every capture,
+    which is why these carry the ``archive`` marker.
     """
     from idleonwikibot.core.store.archive import Archive
     from idleonwikibot.paths import SECTIONS_ROOT
@@ -138,6 +137,7 @@ def _archived_labels() -> list[str]:
 
 
 class TestRegistry:
+    @pytest.mark.archive
     @pytest.mark.parametrize("label", _archived_labels())
     def test_every_registered_repository_builds(self, label: str) -> None:
         """A repository in the registry that cannot build is a broken export.

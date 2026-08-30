@@ -401,7 +401,10 @@ class TestSectionIndexAnnotation:
             '[[entry]]\nsection = "HolesInfo"\nindex = 42\nname = "BellCosts"\n',
             encoding="utf-8",
         )
-        for name in ("logic_ids", "placeholders"):
+        # Every override file `annotate()` reads, not only the two the save-index
+        # path reads: a fake directory missing one makes this class pass only
+        # when something earlier in the session has already warmed the cache.
+        for name in ("logic_ids", "placeholders", "section_indexes"):
             shutil.copy(OVERRIDES_DIR / f"{name}.toml", fake / f"{name}.toml")
         monkeypatch.setattr("idleonwikibot.repos.overrides.OVERRIDES_DIR", fake)
         load.cache_clear()
@@ -462,7 +465,10 @@ class TestSaveIndexAnnotation:
             'evidence = "test"\n',
             encoding="utf-8",
         )
-        for name in ("logic_ids", "placeholders"):
+        # Every override file `annotate()` reads, not only the two the save-index
+        # path reads: a fake directory missing one makes this class pass only
+        # when something earlier in the session has already warmed the cache.
+        for name in ("logic_ids", "placeholders", "section_indexes"):
             shutil.copy(OVERRIDES_DIR / f"{name}.toml", fake / f"{name}.toml")
         monkeypatch.setattr("idleonwikibot.repos.overrides.OVERRIDES_DIR", fake)
         load.cache_clear()
