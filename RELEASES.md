@@ -42,6 +42,29 @@ release that made the move says so in its own entry.
 
 ---
 
+## 4.47.1 — 2026-08-30
+
+- A slot name nobody has confirmed now renders in the comment grey rather than
+  bold ink. Drawn as the loudest thing in the read, `?Meal levels` said the
+  opposite of what it means; a confirmed `= Dungeon XP` keeps its weight, because
+  that one is the fact the atlas paid for.
+- The same grey covers a proposed input name, `floor(?ninja)`, which is the same
+  claim. With `style` stripped the two used to be identical; the
+  confirmed-against-proposed distinction is now carried twice, by the `=`/`?`
+  marker and by the weight of the name after it.
+- **A published rule says something the game does not do.**
+  `ArbitraryCode.CardChanceDaily` renders `while e < len(s[save.AFKtarget])` and
+  then reassigns `s` on the next line, so the bound changes every iteration. The
+  game binds `t` once before the loop and the bound is fixed.
+- The inliner substituted a value whose base is reassigned inside the scope it
+  landed in — Task 29's family, and a member of it that survived because 29's
+  fix was scoped to statement position.
+- **Nothing in the project can see this.** Every check is a *drop* check or a
+  *value* check: `against_bare` counts calls, reads and strings and a compiler
+  temporary is none of them; the value check cannot run the rule; and
+  `rules_against_the_game` needs a `_customBlock_` counterpart it has not got.
+  Task 51's first deliverable is **how many rules are checked by nothing.**
+
 ## 4.47.0 — 2026-08-30
 
 - The rewritten logic is drawn in its kinds on every surface that shows it -- the
