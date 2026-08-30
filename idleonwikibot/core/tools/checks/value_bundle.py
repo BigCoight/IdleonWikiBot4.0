@@ -395,65 +395,125 @@ def _object_keys(node: Node, source: bytes, names: Names) -> Any:
     return convert(given[0], source, names)
 
 
+def _wrapped(name: str, given: list[Node], source: bytes, names: Names) -> Any:
+    """The value inside one of the engine's casts. The cast is not part of it."""
+    if not given:
+        raise Unsupported(f"{name} with no argument")
+    return convert(given[0], source, names)
+
+
+def _game_attribute(given: list[Node], source: bytes) -> Any:
+    """``getGameAttribute("X")``, under the root the page reads it from."""
+    if len(given) != 1 or given[0].type != "string":
+        raise Unsupported("getGameAttribute of a computed name")
+    attribute = _text(given[0], source)[1:-1]
+    # The shipped tables are their own root on the page, not fields of the
+    # save: `CustomLists.GodsInfo`, never `save.CustomLists.GodsInfo`.
+    if attribute in _OWN_ROOT:
+        return ("name", attribute)
+    # The page prints whichever of the two names the site was written
+    # with -- `cache.DNSM` at most sites, `cache.DummyNumbersStatManager`
+    # at 132 of them -- so this side does too. It costs one slot being
+    # counted as two where a rule writes it under one name and reads it
+    # under the other; both sides pay that identically, so what the
+    # comparison asks is unaffected.
+    root = "cache" if attribute in _CACHE else "save"
+    return ("member", ("name", root), attribute)
+
+
+def _has_own(given: list[Node], source: bytes, names: Names) -> Any:
+    """``Object.prototype.hasOwnProperty.call(x, k)``, as the page's guard."""
+    if len(given) != 2:
+        raise Unsupported("hasOwnProperty with the wrong arguments")
+    return _guard(convert(given[0], source, names), convert(given[1], source, names))
+
+
+def _behavior(callee: Node, given: list[Node], source: bytes, names: Names) -> Any:
+    """``X.behaviors.getBehavior("A")``, which the page writes as ``X.A``.
+
+    A convention, declared, and not the arithmetic this module exists to check
+    -- but the two sides have to spell the read the same way or they draw
+    different numbers for it.
+    """
+    if len(given) != 1 or given[0].type != "string":
+        raise Unsupported("getBehavior of a computed name")
+    holder = _field(callee, "object")
+    if holder is None:
+        raise Unsupported("getBehavior with no receiver")
+    if holder.type == "member_expression":
+        inner = _field(holder, "property")
+        if inner is not None and _text(inner, source) == "behaviors":
+            holder = _require(holder, "object")
+    return ("member", convert(holder, source, names), _text(given[0], source)[1:-1])
+
+
+def _custom_block(name: str, given: list[Node], source: bytes, names: Names) -> Any:
+    """``_customBlock_F(...)``, under the rule name ``F`` is known by."""
+    bare = name.removeprefix("_customBlock_")
+    return (
+        "call",
+        ("name", names.rules.get(bare, bare)),
+        [convert(one, source, names) for one in given],
+    )
+
+
+def _method(callee: Node, name: str, given: list[Any], source: bytes, names: Names) -> Any:
+    """A call on a receiver, or ``None`` where the receiver is not one this knows.
+
+    Returns:
+        ``None`` when the receiver is a bare name the class table does not
+        recognise, which is the caller's signal to treat the whole thing as a
+        plain call rather than a method on something.
+    """
+    holder = _require(callee, "object")
+    engine = _engine_receiver(holder, source, names)
+    # Read in the bundle rather than guessed from the name: `contains` is a
+    # loop comparing each element and returning a boolean, and `mapCount`
+    # counts an object's keys. The page has a word for each question and
+    # writes it, so this side has to as well.
+    if engine == UTILS.rsplit(".", 1)[-1]:
+        if name == "contains" and len(given) == 2:
+            return ("in", given[1], given[0])
+        if name == "mapCount" and len(given) == 1:
+            return ("call", ("name", "len"), given)
+    if engine:
+        return ("call", ("member", ("name", engine), name), given)
+    # A method called on something the formula computed keeps its receiver:
+    # `save.PixelHelperActor[25].shout(x)` is a read of that actor, and
+    # named `shout(x)` it collides with every other `shout` in the corpus
+    # and with nothing the page writes. The one receiver that comes off is
+    # the script helper's, whose members are the game's own scripting verbs
+    # and whose name is a module -- `c.randomInt(1, 6)` is `randomInt(1, 6)`
+    # on the page too.
+    if engine is None:
+        return ("call", ("member", convert(holder, source, names), name), given)
+    return None
+
+
 def _call(node: Node, source: bytes, names: Names) -> Any:
+    """One call, in the notation the page writes it in.
+
+    Every form the engine has a convention for is recognised by the callee's
+    last segment; anything none of them claims is a plain call under whatever
+    name the rule table gives it.
+    """
     callee = _require(node, "function")
     arguments = _field(node, "arguments")
     given = [] if arguments is None else list(arguments.named_children)
     name = _text(callee, source).rsplit(".", 1)[-1]
+    qualified = _text(callee, source)
 
     if name in _WRAPPERS:
-        if not given:
-            raise Unsupported(f"{name} with no argument")
-        return convert(given[0], source, names)
+        return _wrapped(name, given, source, names)
     if name == "getGameAttribute":
-        if len(given) != 1 or given[0].type != "string":
-            raise Unsupported("getGameAttribute of a computed name")
-        attribute = _text(given[0], source)[1:-1]
-        # The shipped tables are their own root on the page, not fields of the
-        # save: `CustomLists.GodsInfo`, never `save.CustomLists.GodsInfo`.
-        if attribute in _OWN_ROOT:
-            return ("name", attribute)
-        # The page prints whichever of the two names the site was written
-        # with -- `cache.DNSM` at most sites, `cache.DummyNumbersStatManager`
-        # at 132 of them -- so this side does too. It costs one slot being
-        # counted as two where a rule writes it under one name and reads it
-        # under the other; both sides pay that identically, so what the
-        # comparison asks is unaffected.
-        root = "cache" if attribute in _CACHE else "save"
-        return ("member", ("name", root), attribute)
-    if name == "call" and _text(callee, source).startswith(_HAS_OWN):
-        if len(given) != 2:
-            raise Unsupported("hasOwnProperty with the wrong arguments")
-        return _guard(
-            convert(given[0], source, names), convert(given[1], source, names)
-        )
+        return _game_attribute(given, source)
+    if name == "call" and qualified.startswith(_HAS_OWN):
+        return _has_own(given, source, names)
     if name == "getBehavior":
-        # `X.behaviors.getBehavior("ActorEvents_670")` is the page's
-        # `X.ActorEvents_670`. A convention, declared, and not the arithmetic
-        # this module exists to check -- but the two sides have to spell the
-        # read the same way or they draw different numbers for it.
-        if len(given) != 1 or given[0].type != "string":
-            raise Unsupported("getBehavior of a computed name")
-        holder = _field(callee, "object")
-        if holder is None:
-            raise Unsupported("getBehavior with no receiver")
-        if holder.type == "member_expression":
-            inner = _field(holder, "property")
-            if inner is not None and _text(inner, source) == "behaviors":
-                holder = _require(holder, "object")
-        return (
-            "member",
-            convert(holder, source, names),
-            _text(given[0], source)[1:-1],
-        )
+        return _behavior(callee, given, source, names)
     if name.startswith("_customBlock_"):
-        bare = name.removeprefix("_customBlock_")
-        return (
-            "call",
-            ("name", names.rules.get(bare, bare)),
-            [convert(one, source, names) for one in given],
-        )
-    if name in _MATHS and _text(callee, source).startswith("Math."):
+        return _custom_block(name, given, source, names)
+    if name in _MATHS and qualified.startswith("Math."):
         return (
             "call",
             ("name", _MATHS[name]),
@@ -463,32 +523,10 @@ def _call(node: Node, source: bytes, names: Names) -> Any:
     if keys is not None:
         # `Object.keys(x)` is the page's `keys(x)`.
         return ("call", ("name", "keys"), [keys])
-    arguments_converted = [convert(one, source, names) for one in given]
+
+    converted = [convert(one, source, names) for one in given]
     if callee.type == "member_expression":
-        holder = _require(callee, "object")
-        engine = _engine_receiver(holder, source, names)
-        # Read in the bundle rather than guessed from the name: `contains` is a
-        # loop comparing each element and returning a boolean, and `mapCount`
-        # counts an object's keys. The page has a word for each question and
-        # writes it, so this side has to as well.
-        if engine == UTILS.rsplit(".", 1)[-1]:
-            if name == "contains" and len(arguments_converted) == 2:
-                return ("in", arguments_converted[1], arguments_converted[0])
-            if name == "mapCount" and len(arguments_converted) == 1:
-                return ("call", ("name", "len"), arguments_converted)
-        if engine:
-            return ("call", ("member", ("name", engine), name), arguments_converted)
-        # A method called on something the formula computed keeps its receiver:
-        # `save.PixelHelperActor[25].shout(x)` is a read of that actor, and
-        # named `shout(x)` it collides with every other `shout` in the corpus
-        # and with nothing the page writes. The one receiver that comes off is
-        # the script helper's, whose members are the game's own scripting verbs
-        # and whose name is a module -- `c.randomInt(1, 6)` is `randomInt(1, 6)`
-        # on the page too.
-        if engine is None:
-            return (
-                "call",
-                ("member", convert(holder, source, names), name),
-                arguments_converted,
-            )
-    return ("call", ("name", names.rules.get(name, name)), arguments_converted)
+        method = _method(callee, name, converted, source, names)
+        if method is not None:
+            return method
+    return ("call", ("name", names.rules.get(name, name)), converted)
