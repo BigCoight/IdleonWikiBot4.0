@@ -20,16 +20,32 @@ evidence proves it. From here, **everything carries a proposed name and the
 evidence is what you sort by.**
 
 That is not a repeal of decision 22. **Decision 22 is about what *binds*** — what
-reaches the export, the pages and the wiki — and that does not move:
+reaches the export, the pages and the wiki — and that does not move.
+
+**The maintainer, 2026-08-30: *"We still have `--with-proposals`… If we dont want
+proposals we do not have to have it."* Verified, and it holds in three layers:**
+
+1. **Opt-in.** `--with-proposals` is off by default; nothing proposed appears
+   unless it is asked for, and each one is marked `?` rather than `=`.
+2. **Structurally unreachable from the pipeline.** `core/store/` never passes the
+   flag — so `update` and `rederive`, the patch-day path that fills the archive,
+   **cannot write a proposal into a capture even by mistake.** That is better
+   than a warning: there is no code path.
+3. **A warning where a person can still do it.** `logic --markdown
+   --with-proposals` run by hand prints a loud warning naming the destination,
+   because `_rules.json` is what `archive capture` reads verbatim into a capture
+   that can never be regenerated. It survived Task 40's move and Task 44's
+   docstring sweep with its reasoning comment intact.
+
+So the leak path is closed, and the check stays as the proof: **`logic
+--markdown` without `--with-proposals` must be byte-identical** before and after
+this task.
 
 - **Only `confirmed` binds.** A proposal is read by the reports and refused by
   the annotator, exactly as today.
-- **The default output stays clean.** `logic --markdown` without
-  `--with-proposals` must be **byte-identical** before and after this task. That
-  is the check that the inversion did not leak.
 - **Confirming stays a human act.** Nothing in this task promotes anything.
 
-**What genuinely does get more dangerous is confirmation at scale.** Hand-editing
+**So the remaining risk is not leakage — it is confirmation at scale.** Hand-editing
 a 2,228-line TOML is doing safety work right now: it is slow, and slowness has
 been stopping bad names. A review view with an edit button removes that friction
 deliberately, so the friction has to be replaced by something better —

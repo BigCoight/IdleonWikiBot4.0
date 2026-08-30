@@ -39,8 +39,12 @@ until there are real proposals in it.
 3. **Bulk accept.** The numbers will invite it and it must not exist. Slowness
    has been stopping bad names; **evidence in front of the eye replaces it, not a
    threshold.**
-4. **A proposal leaking into default output.** The check is that
-   `logic --markdown` without `--with-proposals` comes out byte-identical.
+4. **A proposal leaking into default output.** Verified closed in three layers
+   -- the flag is opt-in, `core/store/` never passes it so the patch-day path
+   *cannot* write one into a capture, and a hand run of
+   `logic --markdown --with-proposals` prints a loud warning. **Keep all three.**
+   The check remains that `logic --markdown` without the flag comes out
+   byte-identical.
 
 Everything above is dispatch metadata and is not part of the prompt. Paste the
 block below verbatim.
@@ -136,6 +140,11 @@ BRIEF: .claude/tasks/50-everything-named.md
    - **A hand edit survives regeneration.** The folder split is what makes that
      possible; prove it by regenerating twice.
    - **Do not promote anything to `confirmed`.**
+   - **Keep the three layers that stop a proposal reaching a capture**: the flag
+     opt-in, `core/store/` never passing it, and the warning on a hand-run
+     `--markdown`. The second is the strongest -- it is an absent code path
+     rather than a remembered check -- so do not add a way for the pipeline to
+     pass the flag "for completeness".
    - **Commit as you go**, by part and by subject.
    - **Files in the tree that are not yours: leave them exactly alone.**
 
