@@ -199,20 +199,29 @@ def bundle_for(
 
     1. ``--bundle`` names a file. Always exact, always available, and the escape
        hatch for a build the archive never saw.
-    2. ``--version`` names a capture. Its archived ``N.js`` is read -- all 49
-       captures have one -- so the rules written out belong to the build named.
-    3. Nothing, or a label the archive does not hold. The installed build, with
-       the fallback said out loud in the second case.
+    2. ``--version`` names a capture, **or nothing does**. Its archived ``N.js``
+       is read -- all 49 captures have one -- so the rules written out belong to
+       the build named. With no label that is the newest capture, which is Rule
+       4 and what the other five commands already do.
+    3. A label the archive does not hold. The installed build, with the fallback
+       said out loud.
+
+    **Route 2 used to be skipped entirely when no label was given**, so bare
+    ``logic`` read whatever Steam had installed, named the build by its bundle
+    hash, and then looked for ``generated/sections/<hash>`` -- which nothing
+    writes. Its error then suggested ``extract --version <hash>``, which would
+    have created that directory and made the mess permanent.
 
     Raises:
         GameNotFound: If route 3 is taken and there is no Steam install.
-        MissingArtefact: If a capture is somehow missing its own bundle.
+        MissingArtefact: If the archive holds no captures at all, or a capture is
+            somehow missing its own bundle.
     """
     if explicit is not None:
         source = load_bundle(explicit, game_dir)
         return Resolution(label=label or "", source=source)
 
-    found, resolution = resolve(archive, label) if label is not None else (None, Resolution(label=""))
+    found, resolution = resolve(archive, label)
     if found is not None:
         data = archive.read_bundle(found.entry.sha256)
         source = BundleSource(

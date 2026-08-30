@@ -259,7 +259,10 @@ def _sections(old: ArchivedVersion, new: ArchivedVersion) -> Comparison:
     title = "1. SECTIONS -- what the bundle gained or lost"
     try:
         result = diff_manifests(
-            _read(old, Artefact.MANIFEST), _read(new, Artefact.MANIFEST)
+            _read(old, Artefact.MANIFEST),
+            _read(new, Artefact.MANIFEST),
+            old_version=old.label,
+            new_version=new.label,
         )
     except MissingArtefact as error:
         return _absent(Artefact.MANIFEST, title, error)
