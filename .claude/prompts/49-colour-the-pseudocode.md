@@ -2,10 +2,10 @@
 
 | | |
 | --- | --- |
-| **Task** | 49 - Colour the pseudocode |
+| **Task** | 49 - Make the logic output easier to read |
 | **Brief** | [`.claude/tasks/49-colour-the-pseudocode.md`](../tasks/49-colour-the-pseudocode.md) |
 | **Model** | **Opus** |
-| **Effort** | **M** (S under an hour, M a session, L more than one session) |
+| **Effort** | **L** (S under an hour, M a session, L more than one session) |
 | **Status** | **Ready.** Overlaps Task 48 only in living under `core/`; not at once, either order. |
 
 **Why this model.** One surface is a one-word change. The other two turn on a
@@ -16,8 +16,9 @@ just built. A worker who has not read why that `<pre>` is there will "add syntax
 highlighting", the page will look better, and the thing the page exists to show
 will be gone.
 
-**Why this effort.** A session. The rule pages are a word; the app is a template;
-the changelog is the decision.
+**Why this effort.** Two halves. Part One: the rule pages are a word, the app is
+a template, the changelog is the decision. Part Two is a pass in `simplify.py`
+with two guards that must survive it, and it moves `_rules.json`.
 
 **The measurement that scopes it.** 541 of 1,069 rules parse as Python -- **and
 that is not the bar**, because highlighters are lexers and none of them needs the
@@ -43,7 +44,7 @@ block below verbatim.
 You are a worker agent on IdleonWikiBot 4.0 at
 C:\Users\AJZul\Desktop\IdleonWork\IdleonWikiBot4.0
 
-TASK: 49 - Colour the pseudocode
+TASK: 49 - Make the logic output easier to read
 BRIEF: .claude/tasks/49-colour-the-pseudocode.md
 
 1. READ, then the source files your brief names.
@@ -55,7 +56,11 @@ BRIEF: .claude/tasks/49-colour-the-pseudocode.md
    - .claude/context/decisions/app.md -- Task 45's marking, and **why the
      changelog uses a `<pre>` and not a fence.** Read that before touching it.
    - core/logic/markdown.py, core/diff/changelog_render.py,
-     core/app/templates/rules.html -- the three surfaces.
+     core/app/templates/rules.html -- Part One's three surfaces.
+   - core/logic/simplify.py:_name_repeats, _repeated_reads, _repeatable and
+     _LONG_READ -- Part Two's mechanism. **Read its docstring before changing
+     anything**: it already explains why it refuses a read inside a loop, and
+     that reasoning is correct about lifting *above* a loop.
    - That list is complete. `decisions_log.md` and `current_state.md` are indexes.
    - Measure before you believe anything.
    - Read narrowly: `grep -n` to locate, `sed -n` for the span.
@@ -96,7 +101,18 @@ BRIEF: .claude/tasks/49-colour-the-pseudocode.md
          git switch -c task-49-<short-slug> 2>/dev/null || git switch task-49-<short-slug>
 
 6. EXECUTE, to the standards you read in step 1.
-   - **The rule that governs this task: the marking is not negotiable.** Colour
+   - **Part Two: hoist into the loop body, never above it.** The existing
+     refusal is right that a name lifted above a loop is one value standing for
+     many; inside the body `index` is fixed and the read is the same read. **The
+     two guards stay** -- no lift across a write to the read's container, and
+     none across an assignment to any name it mentions, tested in the scope the
+     hoist lands in.
+   - **Part Two's threshold is characters saved, not read length.**
+     `save.UserInfo[0]` is 17 characters and spends 799 of them. The existing 40
+     was measured against one occurrence.
+   - **Name a read after what it is made of, never what it means** -- decision 22,
+     and Task 33 settled the wording.
+   - **The rule that governs Part One: the marking is not negotiable.** Colour
      is an improvement; the marks are the content. If an option costs the marks,
      it loses whatever it gains.
    - **Do not change the rendered pseudocode to make it valid Python.** `then` is
