@@ -884,3 +884,20 @@ unreadable"*.
   cannot reach the archive or the diff.
 - Every pipeline caller (`store/update.py`, `store/rederive.py`, `cli/sweep.py`)
   takes the default, so a capture is never affected by it.
+
+**214. The plain fence is tagged `python`, and the changelog gets the same
+toggle but keeps its `<pre>`.** *(Extends 213.)*
+- **A rule page's fence says `python`.** GitHub strips the `style` a `<pre>`
+  carries and highlights a tagged fence server-side, so tagging it buys colour
+  on the one surface where the `<pre>` bought none, and costs the file nothing.
+  A Python lexer is wrong exactly where decisions 62, 65 and 21 made this
+  deliberately not Python -- `then` as a name, `is not set` as three words,
+  `[71 = Dungeon XP]` as arithmetic, `?name` as a stray operator -- which is
+  **763 of 13,744 lines**. Right on 94% for free beats grey.
+- **The changelog takes `--colour` too, and its plain form is still a `<pre>`.**
+  A fence renders no `<b>`, `<s>` or `<i>`, so fencing that surface would not
+  make it plainer -- it would delete the marking, which is the only thing the
+  page exists to show. Decision 45 is not reopened by a source-size argument.
+- What the flag drops there is the spans, the gutter and the wash. Measured on
+  1.20c: the changelog pages go from **155,946 characters to 48,278**, longest
+  line **1,617 to 164**, with all three marks intact.
