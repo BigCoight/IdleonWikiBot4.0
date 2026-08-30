@@ -50,8 +50,15 @@ class Kind(StrEnum):
     CALL = "call"
     NUMBER = "number"
     STRING = "string"
-    #: The name behind a slot annotation -- `Dungeon XP` of `[71 = Dungeon XP]`.
+    #: The name behind a **confirmed** slot -- `Dungeon XP` of
+    #: `[71 = Dungeon XP]`. The atlas agreed to it, so it is worth reading and
+    #: is drawn to be read.
     ANNOTATION = "annotation"
+    #: A name **nobody has confirmed** -- `Meal levels` of `[0 ?Meal levels]`,
+    #: and the `ninja` of `floor(?ninja)`. Drawn like a note in the margin,
+    #: because that is what it is: not the game's own text, and not yet a fact.
+    #: Rendering it as the loudest thing in the read said the opposite.
+    PROPOSAL = "proposal"
     #: The `=` or `?` of an annotation. Its own kind because the difference
     #: between a slot the atlas confirmed and a name nobody has agreed to is
     #: the single most important thing on the line, and it is one character.
@@ -181,17 +188,18 @@ def _kinds(tokens: list[str]) -> list[Kind]:
     """A kind per token, from the token and its neighbours."""
     kinds = [_alone(tok, _next(tokens, i)) for i, tok in enumerate(tokens)]
     for start, stop in _annotations(tokens):
+        named = Kind.ANNOTATION if tokens[start] == "=" else Kind.PROPOSAL
         for i in range(start, stop):
             if tokens[i] in "=?":
                 kinds[i] = Kind.MARKER
             elif tokens[i][:1].isalpha() or tokens[i].startswith("_"):
-                kinds[i] = Kind.ANNOTATION
+                kinds[i] = named
     for i, token in enumerate(tokens):
-        # A proposed name for a rule's own input -- `floor(?ninja)`. The same
-        # two kinds as a proposed slot, because it is the same claim.
+        # A proposed name for a rule's own input -- `floor(?ninja)`. Nobody has
+        # agreed to it either, so it recedes the same way.
         if token == "?" and _is_name(_next(tokens, i)):
             kinds[i] = Kind.MARKER
-            kinds[i + 1] = Kind.ANNOTATION
+            kinds[i + 1] = Kind.PROPOSAL
     for i in _phrases(tokens):
         kinds[i] = Kind.OURS
     return kinds
@@ -286,7 +294,7 @@ def _merge(pieces: list[Piece]) -> list[Piece]:
     would come out as one word.
     """
     out: list[Piece] = []
-    phrasing = {Kind.OURS, Kind.ANNOTATION}
+    phrasing = {Kind.OURS, Kind.ANNOTATION, Kind.PROPOSAL}
     for piece in pieces:
         if out and out[-1].kind == piece.kind:
             out[-1] = Piece(piece.kind, out[-1].text + piece.text)
@@ -326,6 +334,7 @@ INK = {
     Kind.NUMBER: "#5a6b85",
     Kind.SPAN: "#5a6b85",
     Kind.MARKER: "#d13438",
+    Kind.PROPOSAL: "#6e7781",
     Kind.COMMENT: "#6e7781",
     Kind.OPERATOR: "#8b949e",
     Kind.PUNCTUATION: "#8b949e",

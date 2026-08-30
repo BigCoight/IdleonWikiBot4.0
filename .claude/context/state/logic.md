@@ -476,3 +476,36 @@ an older corpus.
 - **`Refinery.FuelCalc` disagrees with the bundle** in the value check
   (-10.169174 against 0.0), on 1.20c and before this task. Its text is byte
   identical either side of Task 49.
+
+## Two things found while checking the changelog (Task 49 follow-up)
+
+**The changelog needs `--rederive` for any pair spanning our own renderer
+changes, and 1.20b -> 1.20c is one.** The two captures are 2026-08-28 and
+2026-08-30, with Tasks 33, 45 and 48 in between, and **the archive stores
+rendered text** -- so our own reformatting reads as the game changing.
+Measured both ways on the same two captures:
+
+| | changed rules | Sailing |
+| --- | ---: | ---: |
+| default | **247** | 6 |
+| `--rederive` | **20** | 1 |
+
+Five of Sailing's six are `if (len(x) > 0):` losing a bracket and
+`return if X then A else B` unfolding into `if`/`else` -- both ours. The flag's
+own help already says this is what it is for and that it is never automatic;
+what is new here is the size of the distortion when it is skipped.
+
+**The archive's version table and three manifests disagree about labels.**
+
+| table label | directory | manifest says |
+| --- | --- | --- |
+| `1.20b` | `f189f5ea7665` | **`1.20a`** |
+| `1.20` | `399de2ced67d` | the directory hash |
+| `1.20a` | `25daf0ee63c5` | the directory hash |
+| `1.20c` | `9772dd7f002f` | `1.20c` |
+
+Pre-existing and untouched by Task 49 -- `f189f5ea7665` was last committed by
+the 1.20a rebuild. **No capture's manifest says `1.20b` at all.** Either the
+table's label is wrong or the manifest's is, and nothing here says which; a
+changelog headed `1.20b -> 1.20c` is comparing against a capture that calls
+itself something else.
