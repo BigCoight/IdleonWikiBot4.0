@@ -100,6 +100,12 @@ BRIEF: .claude/tasks/49-colour-the-pseudocode.md
    - Say what a hand-written tokeniser would cost, and **whether one piece of
      work answers both the changelog and the app**. If it does, that changes the
      arithmetic and the maintainer should see it.
+   - **A name this project invented is its own kind** -- `*_entry` and `index`,
+     691 sites, currently the same colour as the game's own `i` and `s`.
+   - **A hoisted local may take a confirmed `[N = Name]` from the read it
+     replaces, and never a `?proposal`.** 2 of 20 qualify. Naming a local after
+     a proposal launders it into something that looks confirmed, and the `?` has
+     nowhere to go -- decision 22 in a new place.
    - **The palette is closed.** Three data roots, `is not set` as one phrase,
      comments and annotations as they are, no read/write distinction on the
      cache. **The destination of a click is the open question**, not the colours.

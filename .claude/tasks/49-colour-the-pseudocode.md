@@ -120,6 +120,7 @@ what the rule *is* before a line of it is read.
 | --- | --- |
 | keyword | `if` `elif` `else` `for` `in` `range` `return` `and` `or` `not` `while` `break` |
 | **this project's own** | `then`, and `is set` / `is not set` as a phrase |
+| **a name this project invented** | `RANDOlist_entry` · `index` |
 | **the player's save** | `save.` |
 | **the developer's cache** | `cache.` |
 | **a shipped table** | `CustomLists.` `CustomMaps.` |
@@ -134,6 +135,54 @@ hard way — `canonical.mask` is one function reached by three paths, and *"the
 whole-rule path proved it by being built afterwards and inheriting nothing."*
 **Two classifiers would disagree about what a token is, and the disagreement
 would be invisible.**
+
+### A colour for the names we invent
+
+**The maintainer, 2026-08-30, reading `Breeding.BaseBreedChance`.** Its first
+line is
+
+```
+RANDOlist_entry = CustomLists.RANDOlist[54 = BaseBreedChance][floor(CustomLists.PetStats[floor(i)][floor(s)][5])]
+```
+
+and `RANDOlist_entry` currently renders in the same colour as `i` and `s` — **but
+those are the game's own parameter slots and this one is ours.** It is the same
+distinction `then` and `is not set` already get, and it is not small:
+
+| Name this project invents | Sites |
+| --- | ---: |
+| hoisted locals, `*_entry` (Task 33) | **131** |
+| loop counters renamed to `index` (Task 33) | **560** |
+
+**691 sites currently indistinguishable from the game's own names.**
+
+## Can the invented name be better? For 2 of 20, without inferring anything.
+
+The maintainer asked, and suspected it might be doing too much. Measured over
+every hoisted local in the corpus:
+
+| Of the 20 hoists | |
+| --- | ---: |
+| the read carries a **confirmed** `[N = Name]` | **2** |
+| the read carries only a **proposal** `[… ?name]` | **9** |
+| the read carries no name at all | 9 |
+
+**The 2 are free, and not inference at all.** `BaseBreedChance`'s read *says*
+`[54 = BaseBreedChance]` — the atlas confirmed that slot, and the hoist throws
+the name away and falls back to the container. Using a name already written in
+the line it is hoisting is reading, not guessing. (`Holes.MonumentROGbonuses` is
+the other.)
+
+**The 9 proposals must not be used, and this is the trap.** Turning
+`CustomLists.DreamUpg[floor(?dreamUpg)][2]` into a local called `dreamUpg`
+**launders a proposal into something that looks confirmed.** The `?` is the
+entire marking that says nobody has agreed to this name, and a variable name has
+nowhere to put it. That is decision 22 exactly, in a new place.
+
+**The last 9 have nothing better available**, and the container name stands.
+
+**So: yes for 2, no for 18** — and the rule is *"a confirmed name may be
+borrowed; a proposed one may not."*
 
 ### The three defects, and what was decided about each
 
