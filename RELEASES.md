@@ -43,6 +43,16 @@ release that made the move says so in its own entry.
 
 ---
 
+## 4.45.1 — 2026-08-30
+
+- The whole suite now runs across every core, and it is the default: **2,182 tests in ~41 seconds** where it was 180. Nothing is sampled and no test asserts less than it did.
+- Two markers name occasions rather than costs. `slow` needs the installed game's bundle; `archive` runs over every capture the archive holds, so its cost grows with the archive rather than with the code. `pytest -m "not archive and not slow"` is **2,108 tests in 15 seconds** for the development loop, and is opt-in -- the command you forget to type is still the one that checks everything.
+- `test_monster_sheets` fell from **62.5s to 14.5s** with all 9,976 of its sheet checks intact, by deleting three duplicate reads: every capture's `data.json` read once per test, a second full re-read inside one test's own loop, and 9,976 picture reads of 226 distinct pictures.
+- `pytest-xdist` added, at `--dist load`, measured against `loadfile` and `loadscope` over three passes each.
+- **The narrative is out of the package.** 411 marker occurrences across 159 files, and 221 references to the 3.0 fork across 138 more, are down to four -- all of them data rather than history. Every rule, trap and measurement they carried is kept, restated in present tense. The export is byte-identical across all 305 files touched.
+- `tests/test_logic.py::TestSaveIndexAnnotation::test_it_runs_as_part_of_annotate` passed only in company: its fake overrides directory was missing a file `annotate()` reads. Fixed; the class now passes alone.
+- `standards/coding_style.md` and `MASTER_STATE.md`'s dispatch template both changed, since they are what produced the weight in the first place.
+
 ## 4.45.0 — 2026-08-30
 
 - **The rule is the address.** Every changed rule now prints under its edit
