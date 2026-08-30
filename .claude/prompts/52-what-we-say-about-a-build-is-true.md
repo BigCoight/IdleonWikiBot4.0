@@ -6,24 +6,26 @@
 | **Brief** | [`.claude/tasks/52-what-we-say-about-a-build-is-true.md`](../tasks/52-what-we-say-about-a-build-is-true.md) |
 | **Model** | **Opus** |
 | **Effort** | **L** (S under an hour, M a session, L more than one session) |
-| **Status** | **Ready.** May take a worktree. Absorbs 53 and the README rewrite (decision 94). |
+| **Status** | **Ready.** May take a worktree. Absorbs 53, the README rewrite and the slot spans (decision 94). |
 
 **Why these are one task.** Not because they touch the same files -- they barely
-do -- but because they are the same defect wearing three costumes: **the project
-asserts things about itself that are not true.** Labels that name the wrong
-build, an art export that differs from itself, and a README describing a
-codebase that no longer exists. A worker who has just established what the
+do -- but because they are the same defect wearing four costumes: **the project
+asserts things about itself that are not true, or declines to say anything at
+all.** Labels that name the wrong build, an art export that differs from itself,
+a README describing a codebase that no longer exists, and seven slot spans the
+renderer detects and cannot name. A worker who has just established what the
 archive actually guarantees is the right one to write the README section about
 it, and is the wrong one to spawn twice.
 
-**Why this model.** Three of the four phases end in a judgement, not code:
+**Why this model.** Four of the five phases end in a judgement, not code:
 whether a label is backfilled or the field deleted, what a renderer's identity
-*is*, and what the README is for. The standing temptation is exactly the one
+*is*, what the README is for, and which evidence is allowed to name a span. The standing temptation is exactly the one
 decision 22 refuses -- 48 captures have no label, and inventing plausible ones
 makes every report look complete and be wrong.
 
-**Why L.** Four phases, four question rounds, a data change across 48 tracked
-captures, and a 378-line document re-derived line by line.
+**Why L.** Five phases, five question rounds, a data change across 48 tracked
+captures, a 378-line document re-derived line by line, and a schema widened
+under 4,095 existing entries.
 
 **Why now.** `archive capture` is filing sprite exports that cannot be
 regenerated, every changelog across a renderer change blames the game for our
@@ -43,6 +45,11 @@ git.
    number is exactly the kind that has been wrong since 1.19.
 4. **Phase 4 runs last and that is not negotiable.** Written first, it documents
    a state the earlier phases are about to change.
+5. **Idleon Efficiency's `*Repo.ts` files are built from THIS bot.** Naming a
+   span from one is our own data handed back to us as though it were
+   corroboration. Only `data/domain/world-*/**.tsx`, where IE reads the save
+   itself, is evidence. **The scoping pass for phase 5 fell into exactly this
+   and had to withdraw a name it had called confirmed.**
 
 Everything above is dispatch metadata and is not part of the prompt. Paste the
 block below verbatim.
@@ -56,8 +63,8 @@ C:\Users\AJZul\Desktop\IdleonWork\IdleonWikiBot4.0
 TASK: 52 - What we say about a build is true
 BRIEF: .claude/tasks/52-what-we-say-about-a-build-is-true.md
 
-This task has four phases. Do them in order. Phase 4 depends on the first three
-having settled.
+This task has five phases. Do 1-4 in order; phase 4 depends on the first three
+having settled. Phase 5 is independent and may be done at any point.
 
 1. READ, then the source your brief names.
    - .claude/standards/coding_style.md
@@ -71,6 +78,9 @@ having settled.
    - core/sprites/transparent_gif.py -- whole file, before Phase 3. It is 181
      lines and you are changing its algorithm; its docstring argues against you.
    - idleonwikibot/overrides/README.md -- current, and the house tone for Phase 4.
+   - idleonwikibot/overrides/names/save_indexes/README.md -- what evidence an
+     entry needs, before Phase 5.
+   - repos/overrides.py:210-236 -- the entry model Phase 5 has to widen.
    - Read narrowly elsewhere: `grep -n` to locate, `sed -n` for the span.
 
 2. MEASURE FIRST, per phase. Do not trust the brief's numbers; re-take them.
@@ -95,6 +105,8 @@ having settled.
    - Phase 4: a full tour, or a front door pointing at `docs/commands.md`? Bring
      **both as real drafts of the same two sections.** Bring the list of commands
      you would leave out, with a reason each.
+   - Phase 5: how a span is spelled in an override and how it reads in the
+     rendered logic. Show both against a real rule, not described.
    - Say which you would choose and why, then let it be overruled.
 
 4. RECORD THE ANSWERS.
@@ -129,6 +141,13 @@ having settled.
    - Phase 4: every sample output block is pasted from a run you did, on the
      current build. Adapting an old block is how the stale ones got there. Do not
      restate `docs/` in the README -- one subject, one home.
+   - **Phase 5: only IE's own save-data readings are evidence.**
+     `data/domain/world-*/**.tsx` interprets the save and counts.
+     `data/domain/data/*Repo.ts` is generated from THIS bot and is circular --
+     a name taken from there is our own data handed back to us. Commented-out
+     lines do not count either. **The scoping pass for this phase was fooled by
+     exactly this and had to withdraw a confirmed name.** An unnamed span is a
+     pass; a guessed one is a fail.
    - **A commit per phase**, reviewable on its own.
    - Files in the tree that are not yours: leave them exactly alone.
 
@@ -145,6 +164,10 @@ having settled.
      twice, into two roots. Paste the count.
    - **The picture is unchanged**: your 20+ kept GIFs match frame for frame.
      `reports/sprite-grids.md` and the console summary diff clean.
+   - **Every one of the 7 slot spans has a verdict**, with the source that settled
+     it named. Spans with no save-data evidence are `unreachable` and listed in
+     the developer question list. **No name traces to a `*Repo.ts`** -- say how
+     you checked. The 4,095 single-index entries still load and still bind.
    - Every README command line runs -- paste the transcript. Every number, with
      how it was checked, as a table. Every `--help` command documented or
      omitted with a reason. Every `docs/` file linked.

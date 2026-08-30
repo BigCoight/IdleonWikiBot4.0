@@ -97,6 +97,79 @@ must be rewritten by every task, so no task does. The alternative is a front doo
 pointing at `docs/commands.md`. Bring both as real drafts of the same two
 sections.
 
+## Phase 5 — The seven slot spans get their names
+
+Task 50 built the span as a first-class subject and shipped it empty:
+`naming --version 1.20d` reports **`slot span  7 rows  confirmed 0  proposed 0
+unreachable 7`**. The renderer already detects and annotates them — that is where
+`# walks save.TowerInfo[9..17]` comes from. **What is missing is only the name.**
+
+**Why no route reaches them, which is the finding this phase rests on.** Every
+naming route keys on a slot being read *individually* somewhere the game attaches
+a word to it. A span is by definition read only in bulk inside a loop. Measured:
+in every container that has a span, the indices that *are* named sit outside it —
+Divinity names 24,25,26,27,39 against a span of 12..23; Ninja names 100+ against
+60..99; **FarmUpg names 1 and 19 against a span starting at 20.** So this is a
+structural blind spot, not an oversight, and no amount of re-running the existing
+routes will fill it.
+
+### Where the evidence may come from, and the trap that is already caught one reader
+
+Idleon Efficiency is on disk at
+`C:/Users/AJZul/Downloads/idleon-efficiency-main/idleon-efficiency-main`.
+
+**Only IE's own reading of save data counts.** Its `data/domain/world-*/**.tsx`
+files interpret the save — `divinityData[...]`, `dreamData[...]`,
+`upgradesData.slice(...)` — and that is real, independent evidence.
+
+**`data/domain/data/*Repo.ts` is generated from this bot's own output and is
+circular.** A name taken from `BuildingRepo.ts` is our data returning to us
+wearing a different hat, and confirms nothing. The maintainer, 2026-08-31:
+*"Dont look at the repos, those are built from our bot. Only look at the
+data/save data sections."* **This trap has already fooled one reader** — the
+scoping pass for this phase "confirmed" `TowerInfo[9..17]` out of `BuildingRepo.ts`
+and had to withdraw it. Commented-out lines in IE do not count either; several
+files carry pasted game source behind `//`.
+
+### Leads found while scoping — verify, do not adopt
+
+Each is a genuine save-data read. **Confirm each against the bundle before
+recording it**, and give it a verdict like any other name:
+
+| Span | Lead | Where |
+| --- | --- | --- |
+| `save.Divinity[12..23]` | the god each character is linked to | `world-5/divinity.tsx:161` `divinityData[playerIndex + 12]`, over 12 characters; `:178` *"24 is … after 12 characters worth of god/mantra info"* |
+| `save.Dream[2..15]` | Equinox upgrade levels | `world-3/equinox.tsx:260` `dreamData[upgrade.index + 2]`. **`:269` also reads `[2]` as the active-challenge count** — resolve which, or record both |
+| `save.FarmUpg[20..99]` | Exotic Market levels | `world-6/farming.tsx` `upgradesData.slice(20, 100)` — same offset, same extent |
+| `save.Number2Letter[0..9]` | the ten digits' letter forms | The container names itself; no external source needed |
+
+**`save.TowerInfo[9..17]` has no valid IE evidence.** IE never reads it outside a
+`*Repo.ts` or a comment. The loop compares `> 50` and sums the excess, so the
+slots are levels of *something* — that much is the bundle's own word. What they
+are levels of is open.
+
+**`save.Ninja[60..99]` and `save.CogOrder[228..251]` are not covered at all** — IE
+reads `ninjaData` only at 100 and above, and never reads `CogOrder`.
+
+**Decision 22 governs every gap above: an unnamed span goes to
+`reports/questions-for-the-developer.md`, named with its container. Do not invent
+a plausible name for any of them.**
+
+**One cross-check worth repeating on whatever you confirm.** IE gives
+`FarmUpg[1]` as `magicBeansOwned` and `[19]` as `instaGrowToolLeft`; our
+overrides independently say "Magic beans owned" and "Insta-grow tools left". Two
+sources agreeing where they overlap is what makes a lead into evidence.
+
+### What to build
+
+- **The schema takes a span.** Today `SectionIndex.index` is a single `int`
+  (`repos/overrides.py:222`). A span needs a first and last, and it must not
+  break the 4,095 single-index entries that exist.
+- **A span name reaches the rendered logic** the way an index name does —
+  `# walks save.TowerInfo[9..17 = the nine towers' levels]` or better. Confirmed
+  binds; proposed shows only behind `--with-proposals`, marked `?`.
+- **`naming` reports the spans as confirmed**, and the review view can edit them.
+
 ## Already decided
 
 Decisions 22, 96, 102, 140 stand and are not reopened. **Decision 22 governs all
@@ -118,6 +191,13 @@ gap.** 48 unknown labels reported honestly is a pass; 48 guesses is a fail.
 - **Every command line in the README runs** — paste the transcript. **Every
   number, with how it was checked**, as a table. Every `--help` command is
   documented or deliberately omitted with a reason. Every `docs/` file linked.
+- **Every one of the 7 spans has a verdict**, and `naming` reports it. A span
+  with no save-data evidence is `unreachable` and appears in
+  `reports/questions-for-the-developer.md` — **that is a pass, not a failure.**
+  Paste the count and say which source settled each name.
+- **No name in the result traces to a `*Repo.ts`.** State how you checked.
+- **The rendered logic shows a span's name**, and the 4,095 single-index entries
+  still load and still bind.
 - Tests, `ruff`, `mypy --strict` clean; test count has not fallen.
 - `archive/` is not rewritten in place without the maintainer approving the diff
   for one capture first — it is tracked, and this touches 48 captures.
