@@ -333,12 +333,25 @@ def _range_counter(header: str) -> str | None:
 
 
 def _renamed(statements: list[Statement], old: str, new: str) -> list[Statement]:
-    return [
-        Block(_rename(one.header, old, new), _renamed(one.body, old, new))
-        if isinstance(one, Block)
-        else Leaf(_rename(one.text, old, new))
-        for one in statements
-    ]
+    """Rename one counter through a body, stopping where the name is redeclared.
+
+    **A nested loop over the same letter is a different variable.** The
+    compiler reuses one letter for both loops of a nested pair, and renaming
+    straight through made the inner header read `for index in range(3)` inside
+    a loop already called `index` -- two counters, one name. Worse, the inner
+    then looked as though it had been named already, so nothing renamed it and
+    the collision stood: `PostOfficeINFO.SpecificBonus` had it.
+    """
+    out: list[Statement] = []
+    for one in statements:
+        if isinstance(one, Block):
+            if _range_counter(one.header) == old:
+                out.append(one)
+                continue
+            out.append(Block(_rename(one.header, old, new), _renamed(one.body, old, new)))
+            continue
+        out.append(Leaf(_rename(one.text, old, new)))
+    return out
 
 
 def _rename(text: str, old: str, new: str) -> str:

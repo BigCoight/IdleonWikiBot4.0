@@ -417,3 +417,14 @@ class TestATernaryValueBreaksAtItsOwnJoins:
             "if save.A == 1 and save.B == 2 and save.C == 3:", deep=True, width=20
         )
         assert out.rstrip().endswith(":")
+
+
+def test_a_span_note_is_never_wrapped_onto_a_line_of_its_own() -> None:
+    # The note is written with `spans.COMMENT`, one space before the `#`.
+    # Looking for two spaces here found nothing at all, so five span notes
+    # wrapped and left `- 1]` sitting under the loop as though it were code.
+    line = (
+        "    for index in range(len(CustomLists.ArcaneUpg)):"
+        " # walks save.Arcane[0..len(CustomLists.ArcaneUpg) - 1]"
+    )
+    assert wrap(line, width=88) == line

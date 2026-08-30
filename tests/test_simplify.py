@@ -879,3 +879,21 @@ class TestAnAliasThatIsAlsoACounter:
     def test_a_counter_the_body_leaves_alone_is_still_named(self) -> None:
         text = "for s in range(4):\n    save.X[s] = 1"
         assert "for index in range(4):" in simplify(text)
+
+
+class TestANestedLoopOverTheSameLetter:
+    def test_the_inner_loop_gets_its_own_name(self) -> None:
+        # The compiler reuses one letter for both loops of a nested pair.
+        # Renaming straight through made the inner header read `for index`
+        # inside a loop already called `index` -- two counters under one name --
+        # and the inner then looked as though it had been named already, so
+        # nothing renamed it and the collision stood.
+        text = (
+            "for s in range(4):\n"
+            "    save.A[s] = 1\n"
+            "    for s in range(3):\n"
+            "        save.B[s] = 2"
+        )
+        rendered = simplify(text)
+        assert "for index in range(4):" in rendered
+        assert "for index2 in range(3):" in rendered
