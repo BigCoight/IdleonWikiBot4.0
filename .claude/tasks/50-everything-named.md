@@ -221,6 +221,48 @@ regeneration keeps every entry already present, including ones this run cannot
 name and ones it can. **Prove it by regenerating twice with a hand edit in
 place** — the verification already asks for this and it is the same guarantee.
 
+
+## And the rule browser gets a dropdown, like the data browser has
+
+The maintainer, 2026-08-30: *"I also want the app to have a dropdown for the
+rules as is for the repos."*
+
+**The asymmetry is real: the data browser lets you pick, the rule browser makes
+you type.** `data.html` has `<select id="repo">`; `rules.html` has a search box
+and a "residue only" checkbox and nothing to choose from.
+
+**The unit is the logic function, not the rule** — measured:
+
+| | |
+| --- | ---: |
+| repositories in the data browser's dropdown today | **165** |
+| **logic functions** | **57** |
+| rules | 1,069 |
+| rules per function | median **11**, max **102** (`Holes`), 11 functions have exactly 1 |
+
+**A logic function is the rule browser's repository.** `Sailing` holds 23 rules
+the way `ItemRepo` holds 2,458 rows, and **57 is less than the 165 the existing
+dropdown already carries**, so the shape is proven at larger scale. A flat
+dropdown of 1,069 rules is not the ask and would not work.
+
+Picking `Holes` still gives a page of 102 rules — which is exactly what picking
+`ItemRepo` does, and the data browser already lives with it.
+
+**Keep the search box** — the maintainer, immediately after: *"But I also want
+the search, may be useful."* A dropdown serves *"I know where I am going"*;
+search serves *"I do not"*. They answer different questions and neither replaces
+the other.
+
+**And they compose rather than being two modes.** The dropdown narrows to a
+function; the search filters what is shown. Searching inside `Holes`' 102 rules
+is more useful than either alone, and it is the case a reader actually has —
+*"the one in Holes about wells"*.
+
+**The dropdown carries an "all functions" entry**, which is today's behaviour and
+must stay reachable: searching the whole corpus is how you find a rule when you
+do not know which function it lives in. **`residue only` keeps working with
+both.**
+
 ---
 
 # Part 2 — the naming rounds
@@ -365,6 +407,8 @@ given.
   longer claims to be the only one.
 - The review view orders rather than lists; say what it orders by and show the
   first screen.
+- The rule browser has a **function** dropdown of 57, the search box still works,
+  and picking one shows that function's rules.
 - **There is no way to accept in bulk.** Say so, and show what the accept path
   looks like.
 - Tests, `ruff`, `mypy --strict` clean; the archived `_rules.json` untouched.

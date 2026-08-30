@@ -146,6 +146,14 @@ BRIEF: .claude/tasks/50-everything-named.md
    - **Build no bulk-accept control**, and reject must be as easy as accept.
    - **An edit from the app writes the file a human would edit**, in the same
      format, so the text route keeps working.
+   - **The rule browser gains a dropdown of the 57 logic functions**, mirroring
+     the data browser's 165-repository one. **The function is the unit, not the
+     rule** -- 1,069 in a flat list is not the ask. **Keep the search box**: a
+     dropdown serves "I know where I am going" and search serves "I do not".
+     **They compose** -- the dropdown narrows to a function, the search filters
+     what is shown, and `residue only` works with both. The dropdown carries an
+     **"all functions"** entry, which is today's behaviour and is how a reader
+     finds a rule when they do not know which function holds it.
    - **A hand edit survives regeneration.** The folder split is what makes that
      possible; prove it by regenerating twice. **`index_atlas.write_overrides`
      already merges rather than replaces, and its docstring records why: five
