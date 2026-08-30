@@ -45,7 +45,7 @@ What is left, hardest last.
 
 ### Depends on other repositories
 
-Joins tables the loader must build first. Port the dependencies, then these fall out. The three aggregators live here (decision 56).
+Joins tables the loader must build first. Port the dependencies, then these fall out. The three aggregators live here.
 
 | Repository | Area | Section | Reason |
 | --- | --- | --- | --- |
