@@ -35,6 +35,7 @@ from dataclasses import dataclass, field
 
 from tree_sitter import Node
 
+from idleonwikibot.core.logic.blocks import _has_top_operator
 from idleonwikibot.core.logic.rewrite_base import (
     MAX_INLINED,
     MAX_READS,
@@ -133,7 +134,15 @@ class Rewriter(Expressions, Statements):
             if self._moves(root, variable, uses.values[variable]):
                 continue
             if len(rendered) <= MAX_INLINED and "\n" not in rendered:
-                out[variable] = rendered
+                # **Bracketed where it could rebind.** `o = 1 + Ninja(…) / 100`
+                # dropped into `i * o * (…)` reads
+                # `i * 1 + Ninja(…) / 100 * (…)`, which is a different sum --
+                # every token kept and the arithmetic changed. The peephole's
+                # own collapse brackets what it folds in for the same reason,
+                # and `shorten` takes back the brackets that prove unnecessary.
+                out[variable] = (
+                    f"({rendered})" if _has_top_operator(rendered) else rendered
+                )
         return out
 
     def _moves(self, root: Node, variable: str, value: Node) -> bool:

@@ -132,3 +132,16 @@ class TestAValueIsRefusedWhereItWouldStopBeingTrue:
         )
         assert "u = s.y" in rendered
         assert "q.z = u" in rendered
+
+
+class TestAnInlinedValueKeepsItsArithmetic:
+    def test_a_value_with_a_top_level_operator_is_bracketed(self) -> None:
+        # `Ninja.door`. `o = 1 + Ninja(…) / 100` dropped into `i * o * (…)`
+        # read `i * 1 + Ninja(…) / 100 * (…)` -- every token kept and a
+        # different sum. The value check could not run this rule at all until
+        # Task 51, and found it the moment it could.
+        rendered = rewrite("o = 1 + t.getX() / 100; return i * o * 2;")
+        assert rendered == "return i * (1 + t.getX() / 100) * 2"
+
+    def test_a_value_that_cannot_rebind_is_not_bracketed(self) -> None:
+        assert rewrite("h = t.getX(); return h * 2;") == "return t.getX() * 2"
