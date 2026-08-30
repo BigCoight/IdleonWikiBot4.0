@@ -37,6 +37,15 @@ into
 ``exported/<version>/logic/``, which ``archive capture`` reads verbatim: a
 version captured before it is regenerated *without* the flag would bake
 marked proposals into an archived capture that can never be regenerated.
+
+**``--colour`` is opt-in, and the reason is the source.** The pages are read
+rendered *and* as text -- grepped, opened in an editor, reviewed in a diff --
+and a `<span style>` per token takes the 57 of them from 645,117 characters to
+4,030,882 with a longest line of 6,921. So the export gets a fence unless
+colour is asked for. Nothing else is affected: the app draws these rules in
+their kinds whatever this flag says, because it has a stylesheet and pays no
+such cost, and the changelog keeps its own spans because the marking is the
+content there.
 """
 
 from __future__ import annotations
@@ -84,6 +93,18 @@ def add_parser(subcommands: argparse._SubParsersAction[argparse.ArgumentParser])
         "marked proposals into the exported pages and _rules.json -- regenerate "
         "without this flag before `archive capture`, or a proposal is baked into "
         "a capture that can never be regenerated.",
+    )
+    logic.add_argument(
+        "--colour",
+        action="store_true",
+        help="Draw each rule in its kinds -- keywords, the three data roots, "
+        "calls, strings, a confirmed slot name against a proposed one. Needs a "
+        "viewer that renders inline HTML; GitHub strips it. Off by default "
+        "because it is written into the page as a `<span style>` per token, "
+        "which takes the 57 logic pages from 645,117 characters to 4,030,882 "
+        "and the longest line from 984 to 6,921 -- unreadable and ungreppable "
+        "as text, which the source is also read as. The app colours these "
+        "rules whatever this says.",
     )
     # `--markdown` on its own means "the default directory", and `--markdown DIR`
     # means DIR, so the flag's presence cannot be read off its value: both give
@@ -189,7 +210,7 @@ def _report_atlas() -> None:
 
 def _write_markdown(args: argparse.Namespace, decipherer: Decipherer) -> int:
     destination = args.markdown or (EXPORTED_ROOT / args.version / "logic")
-    written = write_all(args.version, destination, decipherer)
+    written = write_all(args.version, destination, decipherer, args.colour)
     if decipherer.annotator.with_proposals:
         # `_rules.json` is what `archive capture` reads verbatim, and a capture
         # cannot be regenerated once taken -- so a marked proposal that ends up

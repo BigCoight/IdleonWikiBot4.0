@@ -236,6 +236,7 @@ class TestWithProposalsAndMarkdown:
             bundle=bundle,
             version=newest_capture_label,
             with_proposals=True,
+            colour=False,
             markdown=destination,
             # `logic` resolves `--version` through the archive now, so it needs
             # to be told which archive even when `--bundle` wins outright.
