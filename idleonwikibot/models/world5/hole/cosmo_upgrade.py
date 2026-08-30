@@ -1,0 +1,36 @@
+"""One Cosmo upgrade."""
+
+from __future__ import annotations
+
+from idleonwikibot.models.base import Model, column
+from idleonwikibot.models.types import Count, DisplayText, Numeric
+
+
+class CosmoUpgrade(Model):
+    """A Cosmo upgrade, and what one level of it gives.
+
+    Named by the game's own rules rather than inferred: it multiplies
+    ``CosmoUpgrades[g][i][0]`` by ``save.Holes[4 + g][i]``, which is the level,
+    and draws ``[2]`` as the heading and ``[3]`` as the body.
+
+    **Column 1 is the literal ``0`` on all 33 rows and nothing reads it**, so it
+    is not carried. Repeating a constant into the export would look like data.
+    """
+
+    #: Which of the section's three lists this came from. The game reads this
+    #: upgrade's level from ``save.Holes[4 + group]``.
+    group: Count
+    #: Position within the group, and the number the level array is indexed by.
+    index: Count
+
+    #: What one level gives. The bonus is the level times this.
+    bonus_per_level: Numeric = column(0)
+    name: DisplayText = column(2)
+    description: DisplayText = column(3)
+
+    class Meta:
+        width = 4
+        match_on = "name"
+
+    def render(self) -> str:
+        return f"{self.group}.{self.index} {self.name}"
