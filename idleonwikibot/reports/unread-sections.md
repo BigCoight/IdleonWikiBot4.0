@@ -15,7 +15,7 @@ starting point for a person, not a verdict.
 **A width match is a hint and nothing more.** Where every row of a table
 is the same width, the models that read rows of that width are named --
 it costs nothing and occasionally saves an hour. It is not a reason to
-bind anything: decision 24 counted 127 asset families matching some
+bind anything: 127 asset families match some
 table's row count exactly, and nearly all of it meant nothing.
 
 | Table | Rows | Shape | First row |

@@ -4,7 +4,7 @@ The game ships a display name for most internal ids, in seven tables it
 already extracts. This is what reading them reached.
 
 **Nothing here is a proposal.** The join is the game's own, so it is
-applied directly rather than confirmed by hand -- see decision 109. The
+applied directly rather than confirmed by hand. The
 list of unnamed rows is the point of the document: a gap you can see is
 worth more than one hidden behind a plausible-looking id.
 
@@ -75,7 +75,7 @@ repeats, and both of those are rows the resolver had to decide about.
 
 ### `PetStatRepo` -- 4 row(s), 1 distinct id(s)
 
-`PetStat(pet_id='_', x1=0.0, x2=2.0, x3=10.0, x4=3.0, unlock_`
+`_`
 
 ### `DungeonEnemyRepo` -- 1 row(s), 1 distinct id(s)
 

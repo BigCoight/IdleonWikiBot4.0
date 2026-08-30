@@ -402,8 +402,8 @@ python -m idleonwikibot sweep
 
 ## Not offered in the app
 
-These run from the terminal only, each for its own reason (decision 152). They are listed rather than hidden.
+These run from the terminal only, each for its own reason. They are listed rather than hidden.
 
 - **`archive forget`** -- archive/ is the only directory with no second copy, and --inputs deletes an N.js that Steam overwrites in place and cannot serve again. A button is far easier to press by accident than this is to type.
-- **`release`** -- It commits to git on main, and merging into main is the queue of one that decision 95 relies on being a queue. A button collides with a worker mid-merge in a way a typed command does not.
+- **`release`** -- It commits to git on main, and merging into main has to stay a queue of one. A button collides with a worker mid-merge in a way a typed command does not.
 - **`app`** -- It is this server. A form for it is a second process on a bound port and a page nobody wants.
