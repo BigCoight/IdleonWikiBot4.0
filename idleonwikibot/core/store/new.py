@@ -480,7 +480,7 @@ def _sheets(found: Arrivals) -> list[str]:
     lines += [
         f"**{len(found.sheets)}**, of which **{len(unresolved)}** produced no "
         f"animations -- no grid divides them yet, and an entry in "
-        f"`overrides/sprite_grids.toml` is what releases the cut.",
+        f"`overrides/sprites/sprite_grids.toml` is what releases the cut.",
         "",
         "| Monster | Internal name | Animations |",
         "| --- | --- | ---: |",

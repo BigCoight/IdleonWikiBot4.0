@@ -94,7 +94,7 @@ class VersionEntry:
     #: Those are not renamed: nothing that already exists is moved to match a
     #: later convention.
     directory: str
-    #: What this build is called. Resolved from ``overrides/versions.toml`` when
+    #: What this build is called. Resolved from ``overrides/archive/versions.toml`` when
     #: the register is read, and falls back to the short hash -- an unlabelled
     #: capture shows its hash rather than borrowing a name.
     label: str

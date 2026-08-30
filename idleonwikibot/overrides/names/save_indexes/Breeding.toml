@@ -1,0 +1,42 @@
+# What each numbered slot of `save.Breeding` holds.
+#
+# WRITTEN BY CODE: no. Nothing in this project writes this file, so a
+# regeneration cannot touch what you type here. Only `confirmed` binds; a
+# `proposed` entry reaches the deciphered logic only behind
+# `logic --with-proposals`, marked `?` rather than `=`.
+#
+# What evidence an entry needs, how a slot deeper than one bracket is spelled,
+# and why a container never takes its names from a shipped section of the same
+# name: README.md, beside this file.
+
+[[entry]]
+container = "Breeding"
+index = 0
+name = "Eggs"
+verdict = "proposed"
+source = "idleon-efficiency"
+evidence = "`breedingData[0].forEach(egg => breeding.eggs.push(new Egg(egg)))`, data/domain/world-4/breeding.tsx:502."
+
+[[entry]]
+container = "Breeding"
+index = 1
+name = "Pet species unlocks"
+verdict = "proposed"
+source = "idleon-efficiency"
+evidence = "`breeding.speciesUnlocks = breedingData[1]`, data/domain/world-4/breeding.tsx:506."
+
+[[entry]]
+container = "Breeding"
+index = 2
+name = "Breeding upgrade levels"
+verdict = "proposed"
+source = "idleon-efficiency"
+evidence = "`breedingData[2].forEach((upgrade, index) => breeding.upgrade[index].level = upgrade)`, data/domain/world-4/breeding.tsx:508."
+
+[[entry]]
+container = "Breeding"
+index = 3
+name = "World genes"
+verdict = "proposed"
+source = "idleon-efficiency"
+evidence = "`breeding.worldGenes = breedingData[3]`, data/domain/world-4/breeding.tsx:576."

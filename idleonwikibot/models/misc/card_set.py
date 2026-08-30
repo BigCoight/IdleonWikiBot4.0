@@ -12,7 +12,7 @@ class CardSet(Model):
 
     The set's name is not in `CardSets` -- the section is bonus, scaling and an
     image filename -- so it comes from `card_sets` in
-    `overrides/item_tables.toml`, which `CardRepo` already uses to group cards
+    `overrides/tables/item_tables.toml`, which `CardRepo` already uses to group cards
     into the same thirteen sets. One list, so the two cannot disagree.
     """
 

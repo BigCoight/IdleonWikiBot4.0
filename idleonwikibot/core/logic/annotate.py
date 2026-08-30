@@ -3,7 +3,7 @@
 ``Talent(1, 26)`` tells a reader nothing. ``Talent(1, 26 = CMON_OUT_CRYSTALS)``
 tells them the formula is about crystal spawning. The numbers index into data the
 extractor already has, so the lookup is just a matter of knowing which section --
-which is what ``overrides/logic_ids.toml`` records.
+which is what ``overrides/names/logic_ids.toml`` records.
 """
 
 from __future__ import annotations
@@ -14,9 +14,11 @@ from typing import Any
 
 from idleonwikibot.core.extract.errors import SectionNotFound
 from idleonwikibot.repos.overrides import (
+    PROPOSED,
     SaveIndex,
     load,
     save_indexes,
+    section_index_names,
     shared_index_names,
 )
 from idleonwikibot.repos.version import Version
@@ -193,12 +195,13 @@ class Annotator:
         """
         if self._indexes is None:
             try:
-                entries = load("section_indexes").get("entry", [])
+                entries = section_index_names()
             except FileNotFoundError:
-                entries = []
-            self._indexes = {
-                (str(e["section"]), int(e["index"])): str(e["name"]) for e in entries
-            }
+                entries = ()
+            # `section_index_names` has already dropped anything a person turned
+            # down. A rejected name printed with `=` would bind a name somebody
+            # said no to, which is the queue growing back inside a formula.
+            self._indexes = {(e.section, e.index): e.name for e in entries}
         return self._indexes
 
     def annotate_indexes(self, text: str) -> str:
@@ -289,7 +292,10 @@ class Annotator:
         if entry.is_confirmed:
             self.confirmed_save_names += 1
             return f"[{index} = {entry.name}]"
-        if not self.with_proposals:
+        # Only a live proposal is offered behind the flag. A name a person has
+        # turned down keeps its `rejected` entry so nothing proposes it again,
+        # and a `?` on a page is exactly the queue growing back.
+        if entry.verdict != PROPOSED or not self.with_proposals:
             return f"[{index}]"
         self.proposed_save_names += 1
         return f"[{index} ?{entry.name}]"

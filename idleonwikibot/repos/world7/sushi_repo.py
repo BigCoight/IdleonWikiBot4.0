@@ -6,7 +6,7 @@ from idleonwikibot.models.world7.sushi import Sushi
 from idleonwikibot.repos.base import Repository
 
 #: The six rows of `Research` that describe the sushi between them. Named in
-#: `overrides/section_indexes.toml`; two of the six on content alone.
+#: `overrides/names/section_indexes/`; two of the six on content alone.
 NAMES, CATEGORY, LABEL, BASE, DESCRIPTION, BONUS = 30, 33, 34, 35, 36, 37
 
 

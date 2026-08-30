@@ -1,0 +1,222 @@
+# What each numbered slot of `save.Holes` holds.
+#
+# Save key `Holes`. The player's own progress in the Hole, and
+# nothing to do with the shipped `HolesInfo` table of bonus definitions:
+# decision 76 closed this subject the first time on exactly that confusion.
+# Not one of these slots is ever written with a literal index, so the
+# transcription is the only evidence any of them has.
+#
+# WRITTEN BY CODE: no. Nothing in this project writes this file, so a
+# regeneration cannot touch what you type here. Only `confirmed` binds; a
+# `proposed` entry reaches the deciphered logic only behind
+# `logic --with-proposals`, marked `?` rather than `=`.
+#
+# What evidence an entry needs, how a slot deeper than one bracket is spelled,
+# and why a container never takes its names from a shipped section of the same
+# name: README.md, beside this file.
+
+[[entry]]
+container = "Holes"
+index = 0
+name = "Player location data"
+verdict = "proposed"
+source = "idleon-efficiency"
+evidence = "`hole.playerLocationData = holeData[0]`, data/domain/world-5/hole/hole.tsx:776."
+
+[[entry]]
+container = "Holes"
+index = 1
+name = "Villager levels"
+verdict = "proposed"
+source = "idleon-efficiency"
+evidence = "`villager.level = holeData[1][villager.index]`, data/domain/world-5/hole/hole.tsx:778. A per-villager array, so the slot is the whole column."
+
+[[entry]]
+container = "Holes"
+index = 2
+name = "Villager experience"
+verdict = "proposed"
+source = "idleon-efficiency"
+evidence = "`villager.currentExp = holeData[2][villager.index]`, data/domain/world-5/hole/hole.tsx:779."
+
+[[entry]]
+container = "Holes"
+index = 3
+name = "Villager opals"
+verdict = "proposed"
+source = "idleon-efficiency"
+evidence = "`villager.opals = holeData[3][villager.index]`, data/domain/world-5/hole/hole.tsx:780."
+
+[[entry]]
+container = "Holes"
+index = 4
+name = "Hole majik levels"
+verdict = "proposed"
+source = "idleon-efficiency"
+evidence = "`hole.majiks.HoleUpgrades.forEach(... holeData[4][index])`, data/domain/world-5/hole/hole.tsx:786. One of three majik groups, 4/5/6."
+
+[[entry]]
+container = "Holes"
+index = 5
+name = "Village majik levels"
+verdict = "proposed"
+source = "idleon-efficiency"
+evidence = "`hole.majiks.VillageUpgrades.forEach(... holeData[5][index])`, data/domain/world-5/hole/hole.tsx:791."
+
+[[entry]]
+container = "Holes"
+index = 6
+name = "Idleon majik levels"
+verdict = "proposed"
+source = "idleon-efficiency"
+evidence = "`hole.majiks.IdleonUpgrades.forEach(... holeData[6][index])`, data/domain/world-5/hole/hole.tsx:796."
+
+[[entry]]
+container = "Holes"
+index = 8
+name = "Sediment multipliers"
+verdict = "proposed"
+source = "idleon-efficiency"
+evidence = "`schematic.sedimentMulti = holeData[8]`, data/domain/world-5/hole/hole.tsx:824."
+
+[[entry]]
+container = "Holes"
+index = 9
+name = "Well sediment (slots 0-9)"
+verdict = "proposed"
+source = "idleon-efficiency"
+evidence = "`schematic.wellSediment = holeData[9]`, hole.tsx:825 -- but the same file reads `holeData[9].slice(10, 20)` as note data at hole.tsx:649, so the row holds two blocks and the name is true only of the first."
+
+[[entry]]
+container = "Holes"
+path = [11, 8]
+name = "Dawg den best score"
+verdict = "proposed"
+source = "idleon-efficiency"
+corroborated_by = "write"
+write_evidence = "written in `_event_12`; written only in named functions"
+evidence = "`hole.dawgDen.bestScore = holeData[11][8]`, data/domain/world-5/hole/hole.tsx:890."
+
+[[entry]]
+container = "Holes"
+path = [11, 28]
+name = "Gloomie kills"
+verdict = "proposed"
+source = "idleon-efficiency"
+corroborated_by = "write"
+write_evidence = "written in `_customBlock_MonsterKill`, `_customBlock_killmonsterQuest`; the slot is stepped from its own contents, so it is a running count"
+evidence = "`measurement.gloomieKills = holeData[11][28]`, data/domain/world-5/hole/hole.tsx:837."
+
+[[entry]]
+container = "Holes"
+path = [11, 29]
+name = "Pocket upgrade linked god 1"
+verdict = "proposed"
+source = "idleon-efficiency"
+evidence = "`pocketUpgrade.linkedGods.push(holeData[11][29])`, data/domain/world-5/hole/hole.tsx:802."
+
+[[entry]]
+container = "Holes"
+path = [11, 30]
+name = "Pocket upgrade linked god 2"
+verdict = "proposed"
+source = "idleon-efficiency"
+evidence = "`pocketUpgrade.linkedGods.push(holeData[11][30])`, data/domain/world-5/hole/hole.tsx:805."
+
+[[entry]]
+container = "Holes"
+path = [11, 37]
+name = "Jar types owned"
+verdict = "proposed"
+source = "idleon-efficiency"
+corroborated_by = "write"
+write_evidence = "written in `_event_caverns617`; the slot is stepped from its own contents, so it is a running count"
+evidence = "`const ownedJars = holeData[11][37]`, data/domain/world-5/hole/hole.tsx:900."
+
+[[entry]]
+container = "Holes"
+path = [11, 63]
+name = "Golem kills"
+verdict = "proposed"
+source = "idleon-efficiency"
+corroborated_by = "write"
+write_evidence = "written in `_customBlock_MonsterKill`, `_customBlock_killmonsterQuest`; the slot is stepped from its own contents, so it is a running count"
+evidence = "`measurement.golemKills = holeData[11][63]`, data/domain/world-5/hole/hole.tsx:838."
+
+[[entry]]
+container = "Holes"
+path = [11, 73]
+name = "Bravery monument highest round"
+verdict = "proposed"
+source = "idleon-efficiency"
+corroborated_by = "write"
+write_evidence = "written in `_event_10`; the slot is stepped from its own contents, so it is a running count"
+evidence = "`braveryMonument.highestRound = holeData[11][73]`, data/domain/world-5/hole/hole.tsx:848."
+
+[[entry]]
+container = "Holes"
+path = [11, 74]
+name = "Justice monument highest round"
+verdict = "proposed"
+source = "idleon-efficiency"
+corroborated_by = "write"
+write_evidence = "written in `_event_10`; the slot is stepped from its own contents, so it is a running count"
+evidence = "`justiceMonument.highestRound = holeData[11][74]`, data/domain/world-5/hole/hole.tsx:852."
+
+[[entry]]
+container = "Holes"
+path = [11, 75]
+name = "Wisdom monument highest round"
+verdict = "proposed"
+source = "idleon-efficiency"
+corroborated_by = "write"
+write_evidence = "written in `_event_11`; the slot is stepped from its own contents, so it is a running count"
+evidence = "`wisdomMonument.highestRound = holeData[11][75]`, data/domain/world-5/hole/hole.tsx:856."
+
+[[entry]]
+container = "Holes"
+index = 13
+name = "Schematics unlocked"
+verdict = "proposed"
+source = "idleon-efficiency"
+evidence = "`schematic.unlocked = holeData[13][schematic.index] == 1`, data/domain/world-5/hole/hole.tsx:821."
+
+[[entry]]
+container = "Holes"
+index = 16
+name = "Bell improvement methods"
+verdict = "proposed"
+source = "idleon-efficiency"
+evidence = "`schematic.bellImprovementMethods = holeData[16]`, data/domain/world-5/hole/hole.tsx:827."
+
+[[entry]]
+container = "Holes"
+index = 21
+name = "Wish counts"
+verdict = "proposed"
+source = "idleon-efficiency"
+evidence = "`wish.wishCount = holeData[21][wish.index]`, data/domain/world-5/hole/hole.tsx:811."
+
+[[entry]]
+container = "Holes"
+index = 22
+name = "Measurement levels"
+verdict = "proposed"
+source = "idleon-efficiency"
+evidence = "`measurement.level = holeData[22][measurement.index]`, data/domain/world-5/hole/hole.tsx:834."
+
+[[entry]]
+container = "Holes"
+index = 23
+name = "Villager gem-shop upgrades"
+verdict = "proposed"
+source = "idleon-efficiency"
+evidence = "`villager.gemshopUpgrade = holeData[23][villager.index] == 1`, data/domain/world-5/hole/hole.tsx:781."
+
+[[entry]]
+container = "Holes"
+index = 26
+name = "Study levels"
+verdict = "proposed"
+source = "idleon-efficiency"
+evidence = "`study.level = holeData[26][study.index]`, data/domain/world-5/hole/hole.tsx:816."

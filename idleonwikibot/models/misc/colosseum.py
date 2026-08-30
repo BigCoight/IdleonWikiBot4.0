@@ -35,7 +35,7 @@ class Colosseum(Model):
 
     `ColosseumInfo` and `ColosseumWaves` are joined by position -- the *n*th row
     of each is the same colosseum -- and neither carries a name, so the name
-    comes from `overrides/colosseums.toml`.
+    comes from `overrides/tables/colosseums.toml`.
 
     Eleven of the fifteen statistics are unnamed and nothing in the bundle names
     them. They are asked about as columns of `ColosseumInfo`.

@@ -11,7 +11,7 @@ of thing that happens when one rule is written twice.
 Blunder Hills monster you can also own -- and all five Rift monsters are
 companions too. Each sheet is written once, so:
 
-1. a group in ``overrides/sprite_groups.toml`` -- ``Rift``, ``Miniboss``. First
+1. a group in ``overrides/sprites/sprite_groups.toml`` -- ``Rift``, ``Miniboss``. First
    because these are the cases where the derived answer is true and unhelpful:
    every Rift monster is in the companion table, and the Rift is still where you
    would look for one.

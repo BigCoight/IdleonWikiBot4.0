@@ -19,7 +19,7 @@ from idleonwikibot.repos.version import Version
 
 
 def readable_names() -> dict[str, str]:
-    """Identifier renames from ``overrides/logic_names.toml``."""
+    """Identifier renames from ``overrides/names/logic_names.toml``."""
     try:
         table = load("logic_names").get("names", {})
     except FileNotFoundError:

@@ -1,0 +1,71 @@
+# The dungeon trait sets: their names, the rank that unlocks them, and how many
+# traits each holds.
+#
+# `TraitDescriptions` is a flat list of 28 trait descriptions and nothing else.
+# The grouping into nine sets, the name of each set and the rank requirement are
+# all the game's UI, not its data -- 3.0 carried them as nine hand-written blocks
+# of Python, which is exactly the pattern `repos/overrides.py` exists to end.
+#
+# ## Adding or changing a set
+#
+# Order is significant. Sets are cut from the section in the order written here,
+# each taking `traits` entries from where the previous one stopped, so inserting
+# a set in the middle re-cuts every set after it. `DungeonTraitRepo` checks the
+# total against the section's length on every run and reports a mismatch rather
+# than publishing a short or overlapping set -- if the game adds a trait, this
+# file is what needs the edit.
+#
+#   name      what the game calls the set.
+#   rank      the dungeon rank that unlocks it.
+#   traits    how many of the section's entries belong to it.
+#
+# Evidence: the wiki, and 3.0's slice boundaries, which agree. Nothing in the
+# bundle names these sets.
+#
+# WRITTEN BY CODE: no. Nothing in this project writes this file; a
+# regeneration cannot touch what you type here.
+
+[[set]]
+name = "Beginner Traits"
+rank = 5
+traits = 3
+
+[[set]]
+name = "Kinda Cool Traits"
+rank = 10
+traits = 3
+
+[[set]]
+name = "Strategery Traits"
+rank = 15
+traits = 4
+
+[[set]]
+name = "Da Cred Traits"
+rank = 20
+traits = 2
+
+[[set]]
+name = "Drop Drip Traits"
+rank = 25
+traits = 4
+
+[[set]]
+name = "Cash Money Traits"
+rank = 30
+traits = 3
+
+[[set]]
+name = "ChOiIiCe Traits"
+rank = 35
+traits = 3
+
+[[set]]
+name = "Royale Traits"
+rank = 40
+traits = 2
+
+[[set]]
+name = "Endothelium Traits"
+rank = 50
+traits = 4

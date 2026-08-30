@@ -163,7 +163,7 @@ answer in front of it.** Refusing only sheets whose count admits no grid catches
 
 ### The 60 bound by hand
 
-`overrides/sprite_sheets.toml` (decision 140). **The `IdleonSprite` hand map is
+`overrides/sprites/sprite_sheets.toml` (decision 140). **The `IdleonSprite` hand map is
 not in the override** — the derived route already gets all 135 of its pairings
 right, so it lives in `tests/data/monster_sheets.toml` as the fixture the route is
 held to. The override carries only the 60 the route cannot reach.
@@ -263,7 +263,7 @@ Asked in this order, each sheet written **once**:
 
 | Source | Sheets |
 | --- | ---: |
-| `overrides/sprite_groups.toml` — `Rift` 5, `Miniboss` 4 | 9 |
+| `overrides/sprites/sprite_groups.toml` — `Rift` 5, `Miniboss` 4 | 9 |
 | the world `MapDataRepo` gives | 112 |
 | `Companion`, from `CompanionRepo` | 68 |
 | `_other` | 30 |

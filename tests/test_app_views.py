@@ -171,7 +171,7 @@ def test_a_repository_is_linked_to_the_rules_reading_its_section(
     tmp_path: Path, monkeypatch: pytest.MonkeyPatch
 ) -> None:
     # A direct `Section[idx]` read needs no resolver -- fixing `_repo_class` to
-    # a small fake keeps this independent of what `overrides/logic_ids.toml` or
+    # a small fake keeps this independent of what `overrides/names/logic_ids.toml` or
     # the real repository registry happen to declare today.
     from idleonwikibot.core.app import crossref
     from idleonwikibot.models.base import Model
@@ -398,3 +398,72 @@ def test_a_picture_that_cannot_be_unpacked_names_the_remedy(tmp_path: Path) -> N
     note = context.asset_previews[0].note
     assert "images --version 1.19" in note
     assert "Task" not in note
+class TestTheReviewView:
+    """Ordering rather than listing, and one decision at a time."""
+
+    def test_the_first_screen_is_the_worst_row_rather_than_the_first(self) -> None:
+        # A list of two thousand proposals is unusable, so the view earns its
+        # place by deciding what to show first: how many things the name would
+        # name, times how unsure it is.
+        from idleonwikibot.core.naming.collect import Table
+        from idleonwikibot.core.naming.verdicts import Row, Verdict
+
+        table = Table(version="1.20c")
+        table.rows = [
+            Row("save slot", "a", "x", Verdict.PROPOSED, 0.9, "w", impact=1),
+            Row("save slot", "b", "y", Verdict.PROPOSED, 0.4, "w", impact=13),
+            Row("save slot", "c", "z", Verdict.PROPOSED, 0.7, "w", impact=2),
+            Row("save slot", "d", None, Verdict.UNREACHABLE, 0.0, "", tried=("w",)),
+            Row("save slot", "e", "q", Verdict.CONFIRMED, 1.0, "hand"),
+        ]
+        queue = table.queue()
+        # Only what a person can act on: a confirmed row is answered, and an
+        # unreachable one has nothing to answer.
+        assert [row.key for row in queue] == ["b", "c", "a"]
+
+    def test_a_row_with_no_name_offers_nothing_to_accept(self) -> None:
+        # Band 0.2 is evidence with no name in it. Showing a confirm button for
+        # one would be a button that could only write a blank.
+        from idleonwikibot.core.naming.verdicts import Row, Verdict
+
+        row = Row("save slot", "save.Tasks[2]", None, Verdict.PROPOSED, 0.2, "function")
+        assert not views._review_row(row).storable
+
+    def test_a_subject_with_no_file_offers_nothing_to_accept(self) -> None:
+        from idleonwikibot.core.naming.verdicts import Row, Verdict
+
+        row = Row("dispatch function", "AFKgains", "AFKgains", Verdict.PROPOSED, 0.7, "x")
+        assert not views._review_row(row).storable
+
+    def test_a_band_is_shown_in_words_as_well_as_a_number(self) -> None:
+        # 0.4 on its own says "less than 0.7". What it means is that two routes
+        # reached the row and read it differently, which is the thing a person
+        # is being asked to look at.
+        from idleonwikibot.core.naming.verdicts import Row, Verdict
+
+        row = Row("save slot", "k", "n", Verdict.PROPOSED, 0.4, "x", contested=True)
+        shown = views._review_row(row)
+        assert shown.band == "two routes, and they disagree"
+        assert shown.contested
+
+
+def test_the_rule_browser_carries_each_rules_function(tmp_path: Path) -> None:
+    # The rule browser's dropdown is built from this field, and the unit is the
+    # function rather than the rule: 57 against 1,069, and a flat list of every
+    # rule is not a picker, it is the search box with extra steps.
+    archive = seed(
+        tmp_path,
+        "1.19",
+        rules={
+            "Holes.BellCosts": {"formula": "1", "calls": [], "state": [], "params": []},
+            "Holes.WellCost": {"formula": "2", "calls": [], "state": [], "params": []},
+            "Sailing.BoatSpeed": {"formula": "3", "calls": [], "state": [], "params": []},
+        },
+    )
+    context = views.rule_browser_context(archive, "1.19")
+    functions = {rule.function for rule in context.rules}
+    assert functions == {"Holes", "Sailing"}
+    assert [r.name for r in context.rules if r.function == "Holes"] == [
+        "Holes.BellCosts",
+        "Holes.WellCost",
+    ]

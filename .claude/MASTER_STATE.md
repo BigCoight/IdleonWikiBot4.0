@@ -17,6 +17,8 @@ rewrite of 3.0 — same data, new architecture, AST-based rather than regex-base
 
 Counters, re-measured on 1.20c: porting **130 of 159 (82%)**; **tables the game ships that nothing reads 136 of 310**, from 149; asset families **36 of 305**, with **4 answered outright** and awaiting confirmation; save-slot atlas **227 entries across 22 of the reference's 23 literal-index keys**, from 143 across 5; the page-against-bundle value check **973 of 1,070 rules, 0 disagreements** (Task 37 took it from 865).
 
+**Everything the game does not name now carries a verdict** (Task 50, 1.20c): **4,095 rows** across save slots, section indexes, slot spans, rule inputs, asset families, dispatch functions and unread tables — **176 confirmed, 1,996 proposed, 0 rejected, 1,923 reached by no route at all**, and the last of those is the ceiling rather than a silence. Confidence is derived from which independent routes agree: **0.9 x 132, 0.7 x 175, 0.4 x 14, 0.2 x 1,675**. `python -m idleonwikibot naming --report`.
+
 On 1.20c: **314 sections**, **18,390 assets** (5,258 named), **1,069 rules** across 57 logic functions, **32 export problems** (the same 32 as 1.20b, list-identical, and the same 32 after Task 47's 15 new repositories), **`_customBlock_` 57 of 237 covered**, images **17,517 catalogued / 14,988 written** into 8 top-level folders, sprites **216 of 219 sheets cut, 590 GIFs, 3 unresolved** -- the three unresolved are *not* new, 1.20b measures the same.
 
 **The game's own code now runs offline** (Task 38). `harness/` evaluates `N.js` in Node over a real save -- **237 rule functions**, against the 57 the deciphered corpus covers -- and reproduces **130 of 353** answers recorded from a live client exactly. Task 39 then put our deciphered rules against those functions: **1,527 agree and 14 differ**, across 337 rules, which is the first real test the corpus has ever had.
@@ -66,8 +68,8 @@ lines. This codebase does not need a sweeping restructure. Four specific places 
 | 47 | [Three loops that are not blocked](tasks/done/47-three-loops-that-are-not-blocked.md) | [dispatch](prompts/done/47-three-loops-that-are-not-blocked.md) | **Opus** | L | ✅ **one round of each, and none of them finishes** — unread tables **149 → 136** (13 sections, 15 repositories, 576 rows); save atlas **143 → 227** entries across **5 → 22** containers, agreement 144/227; families **36/305** with **4 answered outright** for the maintainer to confirm, ChestB held back at 10 files for 6 rows; `questions-for-the-developer.md` regenerated against 1.20c | `repos/`, `models/`, `overrides/`, `reports/` |
 | 48 | [Readable by a person](tasks/48-readable-by-a-person.md) | [dispatch](prompts/48-readable-by-a-person.md) | **Opus** | L | — **READY, RUNS LAST AND ALONE** — functions over 40 lines went **2.6% → 6.4%** (43 of 1,661 → **133 of 2,065**); `simplify.py` 337 → **1,048** past a written cap; `write_report` at **177 lines** is the longest ever measured here; `_route` nests **12 deep**. Export must come out byte-identical | `core/`, `standards/coding_style.md` |
 | 49 | [Make the logic output easier to read](tasks/done/49-colour-the-pseudocode.md) | [dispatch](prompts/done/49-colour-the-pseudocode.md) | **Opus** | L | ✅ **one classifier, three renderers, and a read named where it is one value** — colour on every surface from one `Kind` per token, **94.4% of identifier tokens named** over 13,744 lines; the changelog keeps all three marks with every `style` stripped; **591 of 609 table reads become links** to a section view (10 sections have 2–3 repositories, 158 reads, so a repository is never the destination); hoists **23 → 62**, repeated units **200 → 160**, characters spent **30,714 → 23,265**, 43 of 1,069 rules changed, `against_bare` still **0 missing** of each kind | `core/logic/highlight.py`, `core/logic/simplify.py`, `core/diff/`, `core/app/` |
-| 50 | [Everything named, and a way to judge it](tasks/50-everything-named.md) | [dispatch](prompts/50-everything-named.md) | **Opus** | L | — **READY** — **inverts the naming default**: every row gets a verdict, weighted by evidence. **1,693 bare subscripts** against 124 confirmed names today; 572 param sites; 268 families; 179 of 236 `_customBlock_` uncovered. Overrides split to a folder per table, plus a review view and app editing. **Only `confirmed` still binds** | `overrides/`, `core/tools/`, `core/logic/`, `core/app/` |
-| 51 | [A rendering that is wrong](tasks/51-a-rendering-that-is-wrong.md) | [dispatch](prompts/51-a-rendering-that-is-wrong.md) | **Opus** | L | ✅ **98 of 1,069 rules are checked by nothing** — the first time that number is known; `against_bare` reaches all 1,069 and is a drop check, the value check cannot run 102, the game comparison reaches 334, and a rule in neither of the last two has no check at all. New `distortion` check (moving loop bound, self-assignment): **0 of each over 1,069 now, 6 before**. Thirteen rendering defects fixed — six loops the game does not run, six containers compared to a number, `save.PlayerDATABASE = 0`, a dropped map key, a wrapped span comment, twelve counters promised as `index` and then reassigned. A repeated **value** is named now, not only a repeated read: **21 rules, 5,061 characters**. `new/` answers every group including with "none"; the changelog stops previewing 11 non-pictures as images and names the scene instead; click-to-zoom on both halves. **63 of 1,069 rules render differently**, 9,063 characters shorter, `against_bare` still **0 missing** of each kind | `core/logic/`, `core/tools/checks/distortion.py`, `core/store/new.py`, `core/app/` |
+| 50 | [Everything named, and a way to judge it](tasks/done/50-everything-named.md) | [dispatch](prompts/done/50-everything-named.md) | **Opus** | L | ✅ **the default is inverted and decision 22 has not moved** — **4,095 rows carry a verdict** across seven subjects: **176 confirmed** (all of them before this ran), **1,996 proposed**, **1,923 nothing reaches**, each with the routes it tried. Confidence derived from which *independent* routes agree, four bands with worked examples; the write inference corroborates and never names. `overrides/` is five folders, `save_indexes` 22 files and `section_indexes` 28. Review view orders by (corpus reads + 1) × (1 − confidence); **no bulk accept exists as a shape of request**; reject is one click and survives regeneration. Rule browser gains the 57-function dropdown. `logic --markdown` unchanged: 59 of 60 files byte-identical, the 60th an index README naming a moved file | `overrides/`, `core/naming/` (new), `core/app/`, `core/cli/naming.py` |
+| 51 | [A rendering that is wrong](tasks/done/51-a-rendering-that-is-wrong.md) | [dispatch](prompts/done/51-a-rendering-that-is-wrong.md) | **Opus** | L | ✅ **98 of 1,069 rules are checked by nothing** — the first time that number is known; `against_bare` reaches all 1,069 and is a drop check, the value check cannot run 102, the game comparison reaches 334, and a rule in neither of the last two has no check at all. New `distortion` check (moving loop bound, self-assignment): **0 of each over 1,069 now, 6 before**. Thirteen rendering defects fixed — six loops the game does not run, six containers compared to a number, `save.PlayerDATABASE = 0`, a dropped map key, a wrapped span comment, twelve counters promised as `index` and then reassigned. A repeated **value** is named now, not only a repeated read: **21 rules, 5,061 characters**. `new/` answers every group including with "none"; the changelog stops previewing 11 non-pictures as images and names the scene instead; click-to-zoom on both halves. **63 of 1,069 rules render differently**, 9,063 characters shorter, `against_bare` still **0 missing** of each kind | `core/logic/`, `core/tools/checks/distortion.py`, `core/store/new.py`, `core/app/` |
 | 10 | [The identification backlog](tasks/done/10-identification-backlog.md) | — | ~~Opus~~ | ~~L~~ | ➡️ **folded into 09** (decision 94) | — |
 | 11 | [Logic quality: expressions, names, honest diffs](tasks/done/11-expression-simplify.md) | [dispatch](prompts/done/11-expression-simplify.md) | **Opus** | L | ✅ **done** — 4.2.0, four phases | `logic/`, `diff/logic.py` |
 | 18 | [Link every name; file images by repository](tasks/done/18-name-everything.md) | [dispatch](prompts/done/18-name-everything.md) | **Opus** | L | ✅ **done** — 4.7.0, six branches, phases 1–5 | `export/images.py`, `repos/names.py`, `extract/resources.py`, `tools/` |
@@ -76,7 +78,7 @@ lines. This codebase does not need a sweeping restructure. Four specific places 
 | 21 | [One edit per line, and no broken slices](tasks/done/21-changelog-honesty.md) | [dispatch](prompts/done/21-changelog-honesty.md) | **Opus** | M | ✅ **done** | `diff/logic.py` |
 | 22 | [Three fixes: the idle frame, and two changelogs that hide the change](tasks/done/22-idle-off-by-one.md) | [dispatch](prompts/done/22-idle-off-by-one.md) | Sonnet | L | ✅ **done** — 4.25.9, all five criteria | `sprites/animate.py`, `diff/` |
 | 23 | [Wrap a whole rule so the change is findable](tasks/done/23-wrap-whole-rules.md) | — | ~~Sonnet~~ | ~~S~~ | ➡️ **folded into 22**, done with it | — |
-| 24 | [Infer the save slots from what the game writes](tasks/done/24-save-slots-from-writes.md) | [dispatch](prompts/done/24-save-slots-from-writes.md) | **Opus** | L | ✅ **done** — 4.26.0, **595 of 949** proposed, none bound | `core/tools/saves/save_slots.py`, `overrides/save_indexes.toml` |
+| 24 | [Infer the save slots from what the game writes](tasks/done/24-save-slots-from-writes.md) | [dispatch](prompts/done/24-save-slots-from-writes.md) | **Opus** | L | ✅ **done** — 4.26.0, **595 of 949** proposed, none bound | `core/tools/saves/save_slots.py`, `overrides/names/save_indexes/` |
 | 25 | [Proposals you can see, and a suite you can run](tasks/done/25-proposals-and-suite.md) | [dispatch](prompts/done/25-proposals-and-suite.md) | Sonnet | M | ✅ **done** — 4.27.0; suite 63s → 29s | `logic/annotate.py`, `tests/conftest.py` |
 | 26 | [A death frame, a changelog that stays put, a diff that reports noise](tasks/done/26-walk-death-boundary.md) | [dispatch](prompts/done/26-walk-death-boundary.md) | Sonnet | L | ✅ **done** — all five parts | `sprites/`, `diff/`, `cli/` |
 | 27 | [The logic overhaul](tasks/done/27-computed-indices.md) | [dispatch](prompts/done/27-computed-indices.md) | **Opus** | L | ✅ **done** — 4.28.2, five parts (absorbed 28) | `logic/` |
@@ -100,8 +102,8 @@ lines. This codebase does not need a sweeping restructure. Four specific places 
 
 | 13 | [Back-fill the 93 historical bundles](tasks/done/13-historical-backfill.md) | [dispatch](prompts/done/13-historical-backfill.md) | ~~Opus~~ | ~~L~~ | ❌ **cancelled** (decision 71) | `store/`, `archive/`; reads `codefiles/` |
 | 14 | [Archived images are gzip, not PNG](tasks/done/14-blob-decompression.md) | [dispatch](prompts/done/14-blob-decompression.md) | ~~Opus~~ | ~~M~~ | ➡️ **absorbed by 16** (decision 86) | `store/blobs.py`, `store/capture.py`, `extract/pak.py`, `archive/blobs/` |
-| 15 | [Generate the developer question list](tasks/done/15-developer-questions.md) | [dispatch](prompts/done/15-developer-questions.md) | Sonnet | M | ✅ **done** | `core/tools/reports/questions.py` (new), `reports/questions-for-the-developer.md`, `reports/questions-internal.md` (new), `overrides/save_containers.toml` (new), `repos/overrides.py` |
-| 16 | [Archive the game's inputs; build `release`](tasks/done/16-archive-the-bundle.md) | [dispatch](prompts/done/16-archive-the-bundle.md) | **Opus** | L | ✅ **done** 2026-08-26 (absorbed 14; `release` now exists, so step 7 works) | `store/` (new: `versions.py`, `release.py`, `rederive.py`, `images.py`), `extract/images.py` (new), `export/images.py` (new), `cli.py`, `app/`, `diff/assets.py`, `overrides/versions.toml` (new), `changes/` |
+| 15 | [Generate the developer question list](tasks/done/15-developer-questions.md) | [dispatch](prompts/done/15-developer-questions.md) | Sonnet | M | ✅ **done** | `core/tools/reports/questions.py` (new), `reports/questions-for-the-developer.md`, `reports/questions-internal.md` (new), `overrides/names/save_containers.toml` (new), `repos/overrides.py` |
+| 16 | [Archive the game's inputs; build `release`](tasks/done/16-archive-the-bundle.md) | [dispatch](prompts/done/16-archive-the-bundle.md) | **Opus** | L | ✅ **done** 2026-08-26 (absorbed 14; `release` now exists, so step 7 works) | `store/` (new: `versions.py`, `release.py`, `rederive.py`, `images.py`), `extract/images.py` (new), `export/images.py` (new), `cli.py`, `app/`, `diff/assets.py`, `overrides/archive/versions.toml` (new), `changes/` |
 
 Effort: S under an hour, M a session, L more than one session.
 
@@ -469,6 +471,30 @@ with their reasoning as decisions 25–37 and 50 in `context/decisions_log.md` a
 the briefs have been rewritten to match. Do not reopen them; a worker that wants
 to is misreading the brief.
 
+### Answered 2026-08-30, during Task 50
+
+Four put to the maintainer with every option shown as real rows from the corpus;
+the reasoning is in `context/decisions/identification.md`. Do not reopen them.
+
+- **The confidence function is four bands and a floor**, and the fifth band the
+  question offered was taken: a row with real evidence and no readable name is
+  `proposed` at **0.2 with `name` absent**, not `unreachable`. 1,675 rows are in
+  it -- somewhere to start rather than something to accept.
+- **The review queue orders by `(corpus reads + 1) x (1 - confidence)`.** The
+  plus one is the fix for a measured degeneracy: 98 of 191 proposals are read by
+  the corpus zero times, and the bare product buries them at score nought.
+- **`port_map.toml` stays in `names/`**, with the folder's line reworded to "this
+  thing is identified as X" rather than "this thing the game ships".
+- **`unreachable` and machine-`proposed` rows are derived every run**, never
+  written into the hand store. 21 of the 22 save-index files are written by no
+  code path at all.
+
+**Left for the cleanup task, on the maintainer's call:** `overrides/archive/`
+collides with the root `archive/`, which is 2.9 GB and the one directory with no
+second copy. `builds/` reads as builds of the package, so `idleon_builds/` was
+the maintainer's suggestion. **Both names are the cleanup task's to settle** --
+this one and the root directory -- rather than half of the rename landing here.
+
 ### Answered 2026-08-29, during Task 40
 
 Fifteen put to the maintainer across four rounds, all answered; the reasoning is
@@ -518,7 +544,7 @@ Four put to the maintainer, all answered; the reasoning is in
 
 **Now open, and it is a review rather than a question.** 595 save-slot proposals
 in `reports/save-slots.md` and 135 transcribed names in
-`overrides/save_indexes.toml`, none confirmed. Setting `verdict = "confirmed"` on
+`overrides/names/save_indexes/`, none confirmed. Setting `verdict = "confirmed"` on
 an entry is what puts the name into the deciphered logic. 15 of the
 transcriptions name something the write-inference does not, and those are listed
 for a person rather than resolved.
@@ -539,7 +565,7 @@ Five put to the maintainer, all answered; the reasoning is in
 **Still open, and not this task's to close.** Which of the other 120
 `save.<container>` names are caches rather than save state. DNSM and
 `DummyNumbersStatManager` are now recorded as settled in
-`overrides/save_containers.toml`, which is what dropped them off the generated
+`overrides/names/save_containers.toml`, which is what dropped them off the generated
 question list; the remaining 52 are still there.
 
 ### Answered 2026-08-26

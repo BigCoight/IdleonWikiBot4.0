@@ -357,7 +357,7 @@ independent of previous code unless its important."*
   nobody has named, and they were the only record of themselves -- see
   `state/port.md`'s *"What the fork called the columns nobody has named"*. The
   five class renames that went with them were checked first and are already in
-  `overrides/port_map.toml`.
+  `overrides/names/port_map.toml`.
 - Measured: **411 marker occurrences in 159 files** (`decision N` 295, `2026-` 44,
   `Task N` 52, `the maintainer` 39), plus **221 references to the 3.0 fork across
   138 files** which the brief's grep did not see and which were the larger half.

@@ -72,7 +72,7 @@ def _text(entry: VersionEntry, label: str) -> str:
         "",
         f"This directory is `{entry.directory}` -- the first twelve characters of",
         "the bundle's sha256, which is what identifies a build. The name above is",
-        "an annotation and lives in `idleonwikibot/overrides/versions.toml`; this",
+        "an annotation and lives in `idleonwikibot/overrides/archive/versions.toml`; this",
         "file carries it here so a directory listing answers the question.",
         "",
         "| | |",

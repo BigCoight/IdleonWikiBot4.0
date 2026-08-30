@@ -4,13 +4,23 @@ It lives in TOML under ``overrides/``, editable by anyone maintaining the wiki
 without touching Python. Kept in a Python class mixed in with real logic instead,
 correcting a name means editing code.
 
-Seven files so far: the placeholder list, the asset-family bindings, the item
-tables the item definitions index into without ever naming, the confirmed
-verdicts on which ``save.`` attributes are real save state, what each numbered
-slot of one of those attributes holds, the enemy-side lookups the map and boss
-tables need, and the drops the engine splices in after load. ``Constants``'s
-remaining tables -- island and post-office names -- move here as the repositories
-that need them are ported.
+**The directory is five folders, and which one a file is in says what kind of
+claim it makes.** ``names/`` says *this thing is identified as X*, and every
+entry there has to carry the evidence for it; ``layout/`` says only *you would
+rather look for these in one place*, which cannot be wrong about the game and so
+needs none. ``tables/`` is data the game ships nothing for, ``sprites/`` is which
+sheet is which monster, and ``archive/`` is what a build is called.
+
+**A file is addressed by its stem, never by its path.** :data:`FOLDER_OF` is the
+one place that says where each lives, so moving a file between folders is one
+edit rather than fifty, and a stem nobody has declared fails loudly instead of
+being looked for in five places and found in none.
+
+Two stems name a *directory* of files rather than one file -- ``save_indexes``
+and ``section_indexes``, one file per container or section. The entries read
+back as one list, so nothing above this module can tell the difference; what it
+buys is that a regeneration touching ``HolesInfo`` cannot rewrite the file
+holding ``RANDOlist``.
 """
 
 from __future__ import annotations
@@ -18,6 +28,7 @@ from __future__ import annotations
 import tomllib
 from dataclasses import dataclass
 from functools import cache, lru_cache
+from pathlib import Path
 from typing import Any
 
 from idleonwikibot import paths
@@ -25,24 +36,149 @@ from idleonwikibot import paths
 OVERRIDES_DIR = paths.OVERRIDES_DIR
 
 
+#: Which folder under ``overrides/`` holds each file, by stem. The only place
+#: that says so: a reader passes a stem and never a path, so a file moves
+#: between folders here and nowhere else.
+#:
+#: A stem missing from this map is refused rather than searched for. The folders
+#: mean different things -- an entry in ``names/`` needs evidence and one in
+#: ``layout/`` does not -- so a file that could be in any of them is a file
+#: nobody has decided about.
+FOLDER_OF: dict[str, str] = {
+    # names/ -- this thing is identified as X, and the identification needs evidence.
+    "asset_families": "names",
+    "logic_ids": "names",
+    "logic_inputs": "names",
+    "logic_names": "names",
+    "port_map": "names",
+    "save_containers": "names",
+    "save_indexes": "names",
+    "section_indexes": "names",
+    # tables/ -- the game ships no data for this, so a person wrote it down.
+    "cauldrons": "tables",
+    "colosseums": "tables",
+    "custom_sources": "tables",
+    "drop_inserts": "tables",
+    "dungeon_traits": "tables",
+    "enemy_tables": "tables",
+    "gem_shop": "tables",
+    "hole_tables": "tables",
+    "item_tables": "tables",
+    "npc_heads": "tables",
+    "post_offices": "tables",
+    "randolist": "tables",
+    "sailing_islands": "tables",
+    "spelunking_chapters": "tables",
+    "worlds": "tables",
+    # sprites/ -- which sheet is which monster, and how it is cut.
+    "sprite_grids": "sprites",
+    "sprite_groups": "sprites",
+    "sprite_sheets": "sprites",
+    # layout/ -- you would rather look for these in one place. No evidence needed.
+    "asset_groups": "layout",
+    "placeholders": "layout",
+    "scale_families": "layout",
+    # archive/ -- what a build is called.
+    "versions": "archive",
+}
+
+#: Stems held as a directory of files, one per container or section, rather than
+#: as a single file. Both are large enough that a regeneration rewriting the
+#: whole thing put five hand-worked entries at risk once already.
+SPLIT_STEMS = frozenset({"save_indexes", "section_indexes"})
+
+#: A name that has been checked by a person and may be printed in the
+#: deciphered logic. Anything else is written down and shown in the report only.
+CONFIRMED = "confirmed"
+
+#: A name that has evidence behind it and nobody's word for it yet.
+PROPOSED = "proposed"
+
+#: A name a person looked at and turned down. It keeps the name that was
+#: rejected, which is the whole point: without it every regeneration re-proposes
+#: what was already declined and the review queue only ever grows.
+REJECTED = "rejected"
+
+#: Written where a person has established that no route reaches the thing at
+#: all. Rare by hand -- the derived table works this out every run -- and
+#: accepted here so somebody who has done the looking can say so.
+UNREACHABLE = "unreachable"
+
+#: Every verdict an entry may carry. A name is printed in the logic only when it
+#: is CONFIRMED, and offered behind `--with-proposals` only when it is PROPOSED:
+#: a rejected name reaching a page under a `?` would be the queue growing back.
+VERDICTS = (CONFIRMED, PROPOSED, REJECTED, UNREACHABLE)
+
+
+def path_of(name: str) -> Path:
+    """Where the override file or directory with this stem lives.
+
+    Args:
+        name: File stem, e.g. ``"placeholders"``.
+
+    Raises:
+        KeyError: If the stem is not in :data:`FOLDER_OF`. A new override file
+            is declared there, in the folder whose kind of claim it makes; being
+            searched for instead would let a file land anywhere and still load.
+    """
+    folder = FOLDER_OF[name]
+    if name in SPLIT_STEMS:
+        return OVERRIDES_DIR / folder / name
+    return OVERRIDES_DIR / folder / f"{name}.toml"
+
+
 @cache
 def load(name: str) -> dict[str, Any]:
-    """Read one override file.
+    """Read one override file, or one directory of them as if it were a file.
+
+    A split stem's files are read in sorted order and their lists joined, so a
+    caller sees the same single list it saw when they were one file. Keys that
+    are not lists are taken from whichever file holds them, and two files
+    holding the same non-list key is an error rather than a precedence rule --
+    nothing in these directories is shaped that way, and inventing a winner
+    would hide the day one is.
 
     Args:
         name: File stem under ``overrides/``, e.g. ``"placeholders"``.
 
     Raises:
-        FileNotFoundError: If the file is absent. These are part of the source
-            tree, so a missing one is a broken checkout rather than a soft
-            condition to work around.
+        FileNotFoundError: If the file or directory is absent. These are part of
+            the source tree, so a missing one is a broken checkout rather than a
+            soft condition to work around.
+        KeyError: If the stem is not declared in :data:`FOLDER_OF`.
+        ValueError: If two files of a split stem hold the same non-list key.
     """
-    path = OVERRIDES_DIR / f"{name}.toml"
+    path = path_of(name)
+    if name in SPLIT_STEMS:
+        return _load_directory(name, path)
     if not path.is_file():
         raise FileNotFoundError(f"No override file at {path}")
     with path.open("rb") as handle:
         data: dict[str, Any] = tomllib.load(handle)
     return data
+
+
+def _load_directory(name: str, path: Path) -> dict[str, Any]:
+    """Every ``.toml`` in one split stem's directory, joined into one mapping."""
+    if not path.is_dir():
+        raise FileNotFoundError(f"No override directory at {path}")
+    joined: dict[str, Any] = {}
+    seen: dict[str, Path] = {}
+    for part in sorted(path.glob("*.toml")):
+        with part.open("rb") as handle:
+            data = tomllib.load(handle)
+        for key, value in data.items():
+            if isinstance(value, list):
+                joined.setdefault(key, []).extend(value)
+                continue
+            if key in seen:
+                raise ValueError(
+                    f"{name}: `{key}` is given in both {seen[key].name} and "
+                    f"{part.name}, and neither wins"
+                )
+            seen[key] = part
+            joined[key] = value
+    return joined
 
 
 @lru_cache(maxsize=1)
@@ -67,10 +203,70 @@ def shared_index_names() -> frozenset[tuple[str, str]]:
     page prints and the report calls unknown is worse than either alone.
     """
     claimed: dict[tuple[str, str], int] = {}
-    for entry in load("section_indexes").get("entry", []):
-        key = (str(entry["section"]), str(entry["name"]))
+    for entry in section_index_names():
+        key = (entry.section, entry.name)
         claimed[key] = claimed.get(key, 0) + 1
     return frozenset(key for key, count in claimed.items() if count > 1)
+
+
+@dataclass(frozen=True, slots=True)
+class SectionIndex:
+    """What one entry of a ragged shipped section holds.
+
+    A section with rows of differing widths has no header, so `HolesInfo[42]`
+    is a bare number. What names it is the game reading the same entry
+    somewhere that carries a name.
+    """
+
+    section: str
+    index: int
+    name: str
+    #: `rule` -- a named rule inside a dispatching function reads it, which is
+    #: the game's own word for the slot. `function` -- only the enclosing
+    #: function does, which says which system it belongs to. `content` -- the
+    #: entry names itself, and a `note` says how.
+    evidence: str
+    #: `confirmed` by default: an entry being written down at all was a person's
+    #: act until the review view existed. A `rejected` one keeps the name that
+    #: was turned down so nothing proposes it again, and does not bind.
+    verdict: str = CONFIRMED
+    note: str = ""
+
+    @property
+    def is_confirmed(self) -> bool:
+        return self.verdict == CONFIRMED
+
+
+@lru_cache(maxsize=1)
+def section_index_names() -> tuple[SectionIndex, ...]:
+    """Every recorded ragged-section name that still binds, in file order.
+
+    A `rejected` entry is dropped here rather than filtered by every caller:
+    the annotator, the question list and the review queue all ask this one
+    question, and a name that binds in one of them and not the others is the
+    kind of disagreement nobody notices.
+
+    Raises:
+        ValueError: If an entry carries an unknown verdict.
+    """
+    found: list[SectionIndex] = []
+    for entry in load("section_indexes").get("entry", []):
+        recorded = SectionIndex(
+            section=str(entry["section"]),
+            index=int(entry["index"]),
+            name=str(entry["name"]),
+            evidence=str(entry.get("evidence", "")),
+            verdict=str(entry.get("verdict", CONFIRMED)),
+            note=str(entry.get("note", "")),
+        )
+        if recorded.verdict not in VERDICTS:
+            raise ValueError(
+                f"{recorded.section}[{recorded.index}] has verdict "
+                f"{recorded.verdict!r}, not one of {'/'.join(VERDICTS)}."
+            )
+        if recorded.is_confirmed:
+            found.append(recorded)
+    return tuple(found)
 
 
 @dataclass(frozen=True, slots=True)
@@ -94,7 +290,16 @@ class FamilyBinding:
     #: the right way in. ``2CardsA7.png`` is the card keyed ``A7``, so the card
     #: families bind with ``key = "A{index}"``. Empty means index by position.
     key: str = ""
+    #: `confirmed` by default: writing a binding down was a person's act until
+    #: the review view existed. A `rejected` one keeps the repository that was
+    #: turned down, so the next round does not offer the same binding again, and
+    #: it does not name a single picture.
+    verdict: str = CONFIRMED
     note: str = ""
+
+    @property
+    def is_confirmed(self) -> bool:
+        return self.verdict == CONFIRMED
 
 
 @lru_cache(maxsize=1)
@@ -114,16 +319,37 @@ def asset_families() -> dict[str, FamilyBinding]:
                 offset=int(entry.get("offset", 0)),
                 key=str(entry.get("key", "")),
                 evidence=str(entry["evidence"]),
+                verdict=str(entry.get("verdict", CONFIRMED)),
                 note=str(entry.get("note", "")),
             )
         except KeyError as missing:
             raise ValueError(
                 f"An asset family binding has no {missing} field: {entry}"
             ) from None
+        if binding.verdict not in VERDICTS:
+            raise ValueError(
+                f"The {binding.prefix!r} binding has verdict "
+                f"{binding.verdict!r}, not one of {'/'.join(VERDICTS)}."
+            )
         if binding.prefix in bindings:
             raise ValueError(f"Two bindings for the asset family {binding.prefix!r}.")
         bindings[binding.prefix] = binding
     return bindings
+
+
+@lru_cache(maxsize=1)
+def bound_asset_families() -> dict[str, FamilyBinding]:
+    """The bindings that actually name pictures -- the confirmed ones.
+
+    `asset_families` is every entry in the file, rejections included, because
+    the review queue needs to see what was turned down. Anything that *names*
+    a picture reads this instead.
+    """
+    return {
+        prefix: binding
+        for prefix, binding in asset_families().items()
+        if binding.is_confirmed
+    }
 
 
 @lru_cache(maxsize=1)
@@ -397,14 +623,6 @@ def save_verdicts() -> dict[str, SaveVerdict]:
     return verdicts
 
 
-#: A save-slot name that has been checked by a person and may be printed in the
-#: deciphered logic. Anything else is written down and shown in the report only.
-CONFIRMED = "confirmed"
-
-#: A save-slot name that has evidence behind it and nobody's word for it yet.
-PROPOSED = "proposed"
-
-
 @dataclass(frozen=True, slots=True)
 class SaveIndex:
     """What one numbered slot of a `save.<attribute>` holds.
@@ -509,10 +727,10 @@ def save_indexes() -> dict[tuple[str, tuple[int, ...]], SaveIndex]:
             raise ValueError(
                 f"A save-index entry has no {missing} field: {entry}"
             ) from None
-        if recorded.verdict not in (CONFIRMED, PROPOSED):
+        if recorded.verdict not in VERDICTS:
             raise ValueError(
-                f"{recorded.slot} has verdict "
-                f"{recorded.verdict!r}, not {CONFIRMED}/{PROPOSED}."
+                f"{recorded.slot} has verdict {recorded.verdict!r}, "
+                f"not one of {'/'.join(VERDICTS)}."
             )
         found[(recorded.container, recorded.path)] = recorded
     return found
@@ -567,10 +785,10 @@ def logic_inputs() -> dict[tuple[str, str], LogicInput]:
             raise ValueError(
                 f"A logic-input entry has no {missing} field: {entry}"
             ) from None
-        if recorded.verdict not in (CONFIRMED, PROPOSED):
+        if recorded.verdict not in VERDICTS:
             raise ValueError(
                 f"{recorded.rule} input {recorded.input!r} has verdict "
-                f"{recorded.verdict!r}, not {CONFIRMED}/{PROPOSED}."
+                f"{recorded.verdict!r}, not one of {'/'.join(VERDICTS)}."
             )
         found[(recorded.rule, recorded.input)] = recorded
     return found

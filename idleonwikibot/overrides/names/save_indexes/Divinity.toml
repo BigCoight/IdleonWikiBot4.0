@@ -1,0 +1,62 @@
+# What each numbered slot of `save.Divinity` holds.
+#
+# Save key `Divinity`.
+#
+# WRITTEN BY CODE: no. Nothing in this project writes this file, so a
+# regeneration cannot touch what you type here. Only `confirmed` binds; a
+# `proposed` entry reaches the deciphered logic only behind
+# `logic --with-proposals`, marked `?` rather than `=`.
+#
+# What evidence an entry needs, how a slot deeper than one bracket is spelled,
+# and why a container never takes its names from a shipped section of the same
+# name: README.md, beside this file.
+
+[[entry]]
+container = "Divinity"
+index = 24
+name = "Current divinity points"
+verdict = "proposed"
+source = "idleon-efficiency"
+corroborated_by = "write"
+write_evidence = "written in `_customBlock_OnPlayStart2`, `_customBlock_OnPlayStart3` and 2 more; the slot is stepped from its own contents, so it is a running count"
+evidence = "`divinity.currentDivinity = divinityData[24]`, data/domain/world-5/divinity.tsx:177."
+
+[[entry]]
+container = "Divinity"
+index = 25
+name = "Gods unlocked"
+verdict = "proposed"
+source = "idleon-efficiency"
+corroborated_by = "write"
+write_evidence = "written in `_customBlock_OnPlayStart2`; the slot is stepped from its own contents, so it is a running count"
+evidence = "`const numberOfUnlockedGods = divinityData[25]`, data/domain/world-5/divinity.tsx:145."
+
+[[entry]]
+container = "Divinity"
+index = 26
+name = "God offering 1"
+verdict = "proposed"
+source = "idleon-efficiency"
+corroborated_by = "write"
+write_evidence = "written in `_event_4`; written only in named functions"
+evidence = "`divinity.offerings.push(new GodOffering(0, divinityData[26]))`, data/domain/world-5/divinity.tsx:181."
+
+[[entry]]
+container = "Divinity"
+index = 27
+name = "God offering 2"
+verdict = "proposed"
+source = "idleon-efficiency"
+corroborated_by = "write"
+write_evidence = "written in `_event_4`; written only in named functions"
+evidence = "`divinity.offerings.push(new GodOffering(1, divinityData[27]))`, data/domain/world-5/divinity.tsx:182."
+
+[[entry]]
+container = "Divinity"
+index = 39
+name = "Collider particles"
+verdict = "proposed"
+source = "idleon-efficiency"
+corroborated_by = "write"
+write_evidence = "written in `_customEvent_BubbleHoldDown`, `_customBlock_OnPlayStart3` and 4 more; the slot is stepped from its own contents, so it is a running count"
+evidence = "`collider.particles = divinityData[39]`, data/domain/world-3/construction/atomCollider.tsx:176. Read out of the divinity save entry despite belonging to the atom collider."

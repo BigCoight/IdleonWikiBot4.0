@@ -10,7 +10,7 @@ class HarpNote(Model):
     """One harp note.
 
     The game ships the harp's mechanics and never a note's name, so the name
-    comes from `overrides/hole_tables.toml` and the note *is* its position.
+    comes from `overrides/tables/hole_tables.toml` and the note *is* its position.
     """
 
     index: Count

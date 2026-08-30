@@ -11,7 +11,7 @@ This tool proposes. It never binds. A minified name is not a name, and a
 confidently wrong *good-looking* name is worse than ``t``, because ``t`` at least
 admits it is unidentified. So the output is a ranked list with the evidence beside
 it in ``reports/logic-inputs.md``, and a person confirms what survives into
-``overrides/logic_inputs.toml``. Same cycle as the index atlas and
+``overrides/names/logic_inputs.toml``. Same cycle as the index atlas and
 the asset families: a tool proposes, a human confirms, and the confirmed answer
 makes the next round's evidence better.
 
@@ -54,7 +54,7 @@ from idleonwikibot.core.logic.rules import RuleRecord, load_rules
 REPORT = paths.REPORTS_ROOT / "logic-inputs.md"
 
 #: Where confirmed names live. Written by hand, never by this tool.
-OVERRIDE = paths.OVERRIDES_DIR / "logic_inputs.toml"
+OVERRIDE = paths.OVERRIDES_DIR / "names" / "logic_inputs.toml"
 
 #: How many proposals one round puts in front of a reviewer. The same figure the
 #: asset families use, and a short round is the right outcome
@@ -235,7 +235,7 @@ def write_report(found: list[Proposal], path: Path, version: str) -> int:
         "out. A wrong name that looks right is worse than `t`, which at least admits",
         "it is unidentified.",
         "",
-        "Confirm one by adding it to `overrides/logic_inputs.toml`:",
+        "Confirm one by adding it to `overrides/names/logic_inputs.toml`:",
         "",
         "```toml",
         "[[input]]",

@@ -11,7 +11,7 @@ class DungeonTraitRepo(Repository[DungeonTraitSet]):
     """`TraitDescriptions`, cut into the nine sets the game shows.
 
     The section is 28 descriptions in one flat list; the sets, their names and
-    their rank requirements are in `overrides/dungeon_traits.toml`. The cut is
+    their rank requirements are in `overrides/tables/dungeon_traits.toml`. The cut is
     made from consecutive counts rather than from written-down slice boundaries,
     so a set that grows by one only needs its own number changed instead of every
     later pair.
@@ -34,7 +34,7 @@ class DungeonTraitRepo(Repository[DungeonTraitSet]):
             # contents have all shifted by one is the silent failure this guards.
             self.version.problem(
                 f"TraitDescriptions holds {len(descriptions)} trait(s) but "
-                f"overrides/dungeon_traits.toml accounts for {wanted}. The sets "
+                f"overrides/tables/dungeon_traits.toml accounts for {wanted}. The sets "
                 f"are cut in order, so every set after the change is wrong."
             )
             return

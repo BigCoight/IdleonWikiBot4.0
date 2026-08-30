@@ -8,7 +8,7 @@ anything else on the page can be read -- and measured on 1.20a, **504 of the 698
 a loop variable at all. Naming them is what makes those readable; a span would
 be a confident wrong claim about a slot the caller chose.
 
-``overrides/logic_inputs.toml`` records the names, each with a verdict. Only a
+``overrides/names/logic_inputs.toml`` records the names, each with a verdict. Only a
 ``confirmed`` one is printed by default; a ``proposed`` one needs
 ``--with-proposals`` and is marked ``?ninja``, the same mark and the same reason
 as a proposed save slot: a proposal that looked confirmed would be worse than the
@@ -27,7 +27,7 @@ from dataclasses import dataclass, field
 
 from tree_sitter import Node
 
-from idleonwikibot.repos.overrides import LogicInput, logic_inputs
+from idleonwikibot.repos.overrides import PROPOSED, LogicInput, logic_inputs
 
 #: Marks a name nobody has confirmed. Plain text, so it survives a copy-paste
 #: out of a wiki page; colour alone would not.
@@ -215,7 +215,10 @@ def names_for(
         if entry.is_confirmed:
             shown[param] = entry.name
             confirmed += 1
-        elif with_proposals:
+        # Only a live proposal is offered behind the flag. A name a person has
+        # turned down keeps its `rejected` entry so nothing proposes it again,
+        # and printing it under a `?` is the queue growing back.
+        elif with_proposals and entry.verdict == PROPOSED:
             shown[param] = f"{PROPOSAL_MARK}{entry.name}"
             proposed += 1
     return InputNames(shown, confirmed, proposed, tuple(shadowed))

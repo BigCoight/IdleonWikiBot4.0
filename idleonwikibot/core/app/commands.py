@@ -199,6 +199,11 @@ CLASSIFIED: dict[str, Classification] = {
     # `commands --write` writes one markdown page under `docs/`; `new-repo`
     # writes Python into the package. Neither reaches `archive/`.
     "commands": Classification(Tier.WRITES_GENERATED, Group.INSPECT),
+    # `naming` reads the bundle and the corpus and prints. `--report` writes one
+    # markdown page under `reports/`, which is regenerable from the archive, and
+    # nothing it does reaches `overrides/` or `archive/`: confirming a proposal
+    # is the review view's job and it writes one entry at a time.
+    "naming": Classification(Tier.WRITES_GENERATED, Group.INSPECT),
     "new-repo": Classification(Tier.WRITES_GENERATED, Group.EXPORT),
 }
 

@@ -6,7 +6,7 @@ from idleonwikibot.models.world2.vial import Vial
 from idleonwikibot.repos.base import Repository
 
 #: The group of `AlchemyDescription` holding the vials' names and text. The
-#: cauldrons come first; see `overrides/cauldrons.toml` for the order.
+#: cauldrons come first; see `overrides/tables/cauldrons.toml` for the order.
 VIALS = 4
 
 #: Which column of a vial's row carries its name.

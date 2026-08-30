@@ -42,7 +42,7 @@ class DropTableRepo(Repository[DropTable]):
     The obols are in no section: the game adds them to
     ``CustomMaps.DropTables`` at run time, one place before the end of each
     table, which is where the table's own sub-table row sits. They are carried
-    in `overrides/drop_inserts.toml` with the engine's own code cited, and
+    in `overrides/tables/drop_inserts.toml` with the engine's own code cited, and
     without them the exported tables disagree with the game by 18 rows.
     """
 
@@ -76,7 +76,7 @@ class DropTableRepo(Repository[DropTable]):
             table = tables.get(insert.table)
             if table is None:
                 self.version.problem(
-                    f"overrides/drop_inserts.toml adds {insert.item!r} to "
+                    f"overrides/tables/drop_inserts.toml adds {insert.item!r} to "
                     f"{insert.table!r}, which DropTables does not have"
                 )
                 continue

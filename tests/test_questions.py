@@ -4,11 +4,11 @@ own vocabulary -- the one rule the document exists to enforce."""
 from __future__ import annotations
 
 import json
-import shutil
 from collections.abc import Iterator
 from pathlib import Path
 
 import pytest
+from conftest import fake_overrides as build_overrides
 
 from idleonwikibot.core.logic.rules import RuleRecord
 from idleonwikibot.core.tools.reports import questions
@@ -17,16 +17,15 @@ from idleonwikibot.core.tools.reports.unnamed_columns import (
     nested_placeholders,
     unnamed_columns,
 )
-from idleonwikibot.repos.overrides import OVERRIDES_DIR, load, save_verdicts
+from idleonwikibot.repos.overrides import load, save_verdicts
 
 
 @pytest.fixture
 def project(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> Iterator[Path]:
     """An isolated project tree: overrides, a version's sections, and its docs."""
-    fake_overrides = tmp_path / "overrides"
-    fake_overrides.mkdir()
-    for name in ("section_indexes", "save_containers"):
-        shutil.copy(OVERRIDES_DIR / f"{name}.toml", fake_overrides / f"{name}.toml")
+    fake_overrides = build_overrides(
+        tmp_path, copy=("section_indexes", "save_containers")
+    )
     monkeypatch.setattr("idleonwikibot.repos.overrides.OVERRIDES_DIR", fake_overrides)
     # Three roots, not one: `generated/` is a sibling of the documents, not a
     # child of them, so pointing the tool at a fixture tree has to say both.
@@ -45,6 +44,7 @@ def project(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> Iterator[Path]:
 
 
 def write_toml(path: Path, text: str) -> None:
+    path.parent.mkdir(parents=True, exist_ok=True)
     path.write_text(text, encoding="utf-8")
 
 
@@ -111,7 +111,7 @@ def test_an_answered_container_is_dropped_from_the_public_document(
     project: Path,
 ) -> None:
     write_toml(
-        project / "overrides/save_containers.toml",
+        project / "overrides/names/save_containers.toml",
         '[[container]]\nname = "DNSM"\nverdict = "cache"\n'
         'evidence = "developer: a scratch cache"\n',
     )
@@ -131,7 +131,7 @@ def test_an_answered_container_is_dropped_from_the_public_document(
 
 def test_a_ragged_index_shows_its_row_and_width(project: Path) -> None:
     # Index 8, not 6: `Spelunky[6]` is the tunnel-name list and is named in
-    # `overrides/section_indexes.toml` now, so an entry for it is dropped
+    # `overrides/names/section_indexes/` now, so an entry for it is dropped
     # rather than asked about -- which is what the next test pins.
     write_section(
         project,
@@ -161,7 +161,7 @@ def test_an_index_already_bound_is_dropped_even_if_the_report_is_stale(
     # truth, the override is.
     write_section(project, "HolesInfo", [["a"]] * 60)
     write_toml(
-        project / "overrides/section_indexes.toml",
+        project / "overrides/names/section_indexes/HolesInfo.toml",
         '[[entry]]\nsection = "HolesInfo"\nindex = 54\nname = "JarBonuses"\n'
         'evidence = "wiki"\n',
     )
@@ -180,7 +180,7 @@ def test_a_same_width_named_neighbour_is_proposed(project: Path) -> None:
         [["a"] * 6, ["b"] * 6, ["c"] * 6],
     )
     write_toml(
-        project / "overrides/section_indexes.toml",
+        project / "overrides/names/section_indexes/HolesInfo.toml",
         '[[entry]]\nsection = "Spelunky"\nindex = 0\nname = "PlayerSelectSlots"\n'
         'evidence = "rule"\n',
     )
@@ -214,7 +214,7 @@ def test_a_missing_row_is_reported_rather_than_crashing(project: Path) -> None:
         "This blocks BubbaGiftRepo from being ported.",
         "See reports/still-to-port.md for details.",
         "See docs/architecture.md for details.",
-        "Recorded in overrides/section_indexes.toml.",
+        "Recorded in overrides/names/section_indexes/HolesInfo.toml.",
         "We prefix them all save. for clarity.",
         "Our proposal loop reviews twenty a round.",
         "Fixed by decision 65 of this project.",

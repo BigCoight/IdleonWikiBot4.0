@@ -1,0 +1,26 @@
+# What each numbered slot of `save.FarmUpg` holds.
+#
+# WRITTEN BY CODE: no. Nothing in this project writes this file, so a
+# regeneration cannot touch what you type here. Only `confirmed` binds; a
+# `proposed` entry reaches the deciphered logic only behind
+# `logic --with-proposals`, marked `?` rather than `=`.
+#
+# What evidence an entry needs, how a slot deeper than one bracket is spelled,
+# and why a container never takes its names from a shipped section of the same
+# name: README.md, beside this file.
+
+[[entry]]
+container = "FarmUpg"
+index = 1
+name = "Magic beans owned"
+verdict = "proposed"
+source = "idleon-efficiency"
+evidence = "`farming.magicBeansOwned = upgradesData[1]`, data/domain/world-6/farming.tsx:573."
+
+[[entry]]
+container = "FarmUpg"
+index = 19
+name = "Insta-grow tools left"
+verdict = "proposed"
+source = "idleon-efficiency"
+evidence = "`farming.instaGrowToolLeft = upgradesData[19]`, data/domain/world-6/farming.tsx:574."

@@ -234,7 +234,7 @@ def _animations(record: bytes) -> tuple[tuple[Animation, ...], int]:
     want them by name; what it will not do is go on claiming it knows which
     sheet they are against. :attr:`Resource.aligned` says how far the
     positions can be trusted, and everything past it has to be named some
-    other way -- ``overrides/sprite_sheets.toml`` is where the answers worked
+    other way -- ``overrides/sprites/sprite_sheets.toml`` is where the answers worked
     out by hand live.
 
     Stopping is deliberately narrow. Binary that happens to read as a name

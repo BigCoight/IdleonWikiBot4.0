@@ -57,6 +57,7 @@ NAV_SECTION = {
     "changelog_page.html": "/changelog",
     "rules.html": "/rules",
     "data.html": "/data",
+    "review.html": "/review",
     "commands.html": "/commands",
     "command.html": "/commands",
 }
@@ -139,6 +140,8 @@ class Handler(BaseHTTPRequestHandler):
             self._changelog(archive, query.get("old"), query.get("new"))
         elif parts[0] == "rules" and len(parts) == 1:
             self._rules_page(archive, query.get("version"))
+        elif parts[0] == "review" and len(parts) == 1:
+            self._review_page(archive, query.get("version"))
         elif parts[0] == "data" and len(parts) == 1:
             self._data_page(
                 archive,
@@ -195,6 +198,18 @@ class Handler(BaseHTTPRequestHandler):
         """
         context = views.changelog_page_context(archive, old, new, kind, slug)
         body = _html("changelog_page.html", context=context)
+        self._send(HTTPStatus.OK, "text/html; charset=utf-8", body)
+
+    def _review_page(self, archive: Archive, version: str | None) -> None:
+        """Every proposal for one capture, worst first.
+
+        Building the table parses the whole bundle, so the first request for a
+        label is slow and the rest are not: the archive's bundle for a label
+        cannot change, so keeping the built table is keeping a fact rather than
+        caching a guess.
+        """
+        context = views.review_context(archive, version)
+        body = _html("review.html", context=context)
         self._send(HTTPStatus.OK, "text/html; charset=utf-8", body)
 
     def _rules_page(self, archive: Archive, version: str | None) -> None:
@@ -304,13 +319,48 @@ class Handler(BaseHTTPRequestHandler):
         server where the request can change something on disk.
         """
         split = urlsplit(self.path)
-        if split.path.rstrip("/") != "/run":
+        path = split.path.rstrip("/")
+        if path not in ("/run", "/review/decide"):
             self._send(HTTPStatus.NOT_FOUND, "text/plain; charset=utf-8", b"Not found.")
             return
         length = int(self.headers.get("Content-Length") or 0)
         body = self.rfile.read(length).decode("utf-8")
         values = {k: v[0] for k, v in parse_qs(body, keep_blank_values=True).items()}
+        if path == "/review/decide":
+            self._decide(values)
+            return
         self._run(values)
+
+    def _decide(self, values: dict[str, str]) -> None:
+        """Confirm or reject **one** proposal.
+
+        One key per request, and there is no shape of request that carries
+        several. That is the "no bulk accept" rule as an absent code path rather
+        than a remembered check: a page cannot grow a button the server will not
+        answer.
+
+        No typed confirmation, and the reason is decision 153's own: typing a
+        label back is an act about *that capture*, and what is being asked here
+        is already an act about one named thing with its evidence beside it. It
+        writes one entry into a file under `overrides/`, which is in git and has
+        a second copy; nothing here reaches `archive/`.
+        """
+        from idleonwikibot.core.naming.store import NotStorable
+
+        try:
+            written = views.record_decision(
+                self.server.archive,
+                values.get("version") or None,
+                values.get("subject", ""),
+                values.get("key", ""),
+                values.get("verdict", ""),
+            )
+        except (KeyError, ValueError, NotStorable, MissingArtefact) as error:
+            self._send(
+                HTTPStatus.BAD_REQUEST, "text/plain; charset=utf-8", _text(error)
+            )
+            return
+        self._send(HTTPStatus.OK, "text/plain; charset=utf-8", _text(written))
 
     def _run(self, values: dict[str, str]) -> None:
         """Check, claim the one run slot, and stream.

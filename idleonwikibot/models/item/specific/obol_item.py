@@ -16,7 +16,7 @@ class ObolItem(StatItem):
 
     Neither is written down. The family is the internal name's last camel-case
     part -- ``ObolBronzeCons`` is a Construction obol -- translated through
-    `overrides/item_tables.toml`; the rarity is the first word of the display
+    `overrides/tables/item_tables.toml`; the rarity is the first word of the display
     name, ``Bronze Obol of the Beginner``.
 
     **The craft level, equip level and upgrade slots are the game's own values**

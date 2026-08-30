@@ -50,7 +50,7 @@ class EnemyTableRepo(Repository[EnemyTable]):
             table = tables.get(insert.monster)
             if table is None:
                 self.version.problem(
-                    f"overrides/drop_inserts.toml adds {insert.item!r} to "
+                    f"overrides/tables/drop_inserts.toml adds {insert.item!r} to "
                     f"{insert.monster!r}, which MonsterDrops does not have"
                 )
                 continue

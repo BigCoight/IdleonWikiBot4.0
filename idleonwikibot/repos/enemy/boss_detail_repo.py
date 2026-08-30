@@ -40,7 +40,7 @@ class BossDetailRepo(Repository[BossDetails]):
         if len(rows) != len(names):
             self.version.problem(
                 f"BossDetails holds {len(rows)} boss/bosses but "
-                f"overrides/enemy_tables.toml names {len(names)}"
+                f"overrides/tables/enemy_tables.toml names {len(names)}"
             )
         for index, row in enumerate(rows):
             if index >= len(names):

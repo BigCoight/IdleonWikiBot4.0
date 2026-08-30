@@ -14,7 +14,7 @@ depicts. Two routes do that, and neither of them guesses:
 * the filename is a **sprite sheet** -- ``sprite-2-158.png`` -- and the sprite's
   own animation list says which monster that sheet is of;
 * the filename is a prefix plus an index, and a binding in
-  ``overrides/asset_families.toml`` records which table that index counts
+  ``overrides/names/asset_families.toml`` records which table that index counts
   through, along with the evidence for saying so.
 
 Everything else is listed as ``Unnamed``. ``python -m idleonwikibot.core.tools.assets.asset_families``
@@ -35,7 +35,7 @@ from idleonwikibot.repos.enemy.monster_repo import MonsterRepo
 from idleonwikibot.repos.item.item_detail_repo import ItemDetailRepo
 from idleonwikibot.repos.overrides import (
     FamilyBinding,
-    asset_families,
+    bound_asset_families,
     is_placeholder,
     sprite_sheets,
 )
@@ -185,7 +185,7 @@ class AssetRepo(Repository[Asset]):
             sheets=sheets,
             sheet_frames=sheet_frames,
             scenes=self._scene_names(),
-            bindings=asset_families(),
+            bindings=bound_asset_families(),
             # Family bindings name repositories at runtime rather than through an
             # annotation, so they are fetched from the shared loader. It is the
             # same loader that built this repository, so ordering and cycle
@@ -342,7 +342,7 @@ def _is_a_name(display: str, internal: str) -> bool:
 def _bind_by_hand(
     sheets: dict[str, str], counts: dict[str, int], frames: dict[str, int]
 ) -> None:
-    """Apply ``overrides/sprite_sheets.toml``, in place.
+    """Apply ``overrides/sprites/sprite_sheets.toml``, in place.
 
     **An entry always wins**, the rule `sprite_grids.toml` already uses: the
     bindings worth writing down are the ones the derived answer gets wrong, and

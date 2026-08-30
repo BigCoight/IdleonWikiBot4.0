@@ -1,0 +1,42 @@
+# What each numbered slot of `save.DungUpg` holds.
+#
+# WRITTEN BY CODE: no. Nothing in this project writes this file, so a
+# regeneration cannot touch what you type here. Only `confirmed` binds; a
+# `proposed` entry reaches the deciphered logic only behind
+# `logic --with-proposals`, marked `?` rather than `=`.
+#
+# What evidence an entry needs, how a slot deeper than one bracket is spelled,
+# and why a container never takes its names from a shipped section of the same
+# name: README.md, beside this file.
+
+[[entry]]
+container = "DungUpg"
+index = 0
+name = "Dungeon item levels"
+verdict = "proposed"
+source = "idleon-efficiency"
+evidence = "`item.level = upgrades[0][index]` over the dungeon items, data/domain/dungeons.tsx:250."
+
+[[entry]]
+container = "DungUpg"
+index = 1
+name = "Dungeon passive levels"
+verdict = "proposed"
+source = "idleon-efficiency"
+evidence = "`passive.level = upgrades[1][passive.index]` for `PassiveType.Dungeon`, data/domain/dungeons.tsx:255."
+
+[[entry]]
+container = "DungUpg"
+index = 2
+name = "Dungeon traits active"
+verdict = "proposed"
+source = "idleon-efficiency"
+evidence = "`upgrades[2].forEach(index => trait.active = true)`, data/domain/dungeons.tsx:262-267."
+
+[[entry]]
+container = "DungUpg"
+index = 5
+name = "Flurbo passive levels"
+verdict = "proposed"
+source = "idleon-efficiency"
+evidence = "`passive.level = upgrades[5][passive.index]` for `PassiveType.Flurbo`, data/domain/dungeons.tsx:259."

@@ -1,0 +1,112 @@
+# What each entry of the ragged section `NinjaInfo` holds.
+#
+# WRITTEN BY CODE: yes. `core.tools.reports.index_atlas` writes this file, and
+# it MERGES -- every entry already here is kept exactly as written, including
+# ones the run could have named itself. Comments between entries are not: the
+# writer rebuilds the file from this header and the entries, so a note you want
+# kept goes in the header or in `note = "..."` on the entry.
+#
+# What evidence an entry needs, and what `rule`, `function` and `content` mean:
+# README.md, beside this file.
+
+[[entry]]
+section = "NinjaInfo"
+index = 3
+name = "DoorMaxHP"
+evidence = "rule"
+
+[[entry]]
+section = "NinjaInfo"
+index = 8
+name = "ActionDisp"
+evidence = "rule"
+
+[[entry]]
+section = "NinjaInfo"
+index = 9
+name = "DetectionDEC"
+evidence = "rule"
+
+[[entry]]
+section = "NinjaInfo"
+index = 10
+name = "coin"
+evidence = "rule"
+
+[[entry]]
+section = "NinjaInfo"
+index = 11
+name = "xp"
+evidence = "rule"
+
+[[entry]]
+section = "NinjaInfo"
+index = 13
+name = "changemonsterDEF"
+evidence = "function"
+
+[[entry]]
+section = "NinjaInfo"
+index = 14
+name = "changemonsterDEF"
+evidence = "function"
+
+[[entry]]
+section = "NinjaInfo"
+index = 15
+name = "changemonsterDEF"
+evidence = "function"
+
+[[entry]]
+section = "NinjaInfo"
+index = 16
+name = "changemonsterDEF"
+evidence = "function"
+
+[[entry]]
+section = "NinjaInfo"
+index = 17
+name = "changemonsterDEF"
+evidence = "function"
+
+[[entry]]
+section = "NinjaInfo"
+index = 18
+name = "changemonsterDEF"
+evidence = "function"
+
+[[entry]]
+section = "NinjaInfo"
+index = 20
+name = "changemonsterDEF"
+evidence = "function"
+
+[[entry]]
+section = "NinjaInfo"
+index = 21
+name = "changemonsterDEF"
+evidence = "function"
+
+[[entry]]
+section = "NinjaInfo"
+index = 30
+name = "OverkillQTY"
+evidence = "rule"
+
+[[entry]]
+section = "NinjaInfo"
+index = 32
+name = "isTomeUnlocked"
+evidence = "rule"
+
+[[entry]]
+section = "NinjaInfo"
+index = 36
+name = "LankRankUpgBonus"
+evidence = "rule"
+
+[[entry]]
+section = "NinjaInfo"
+index = 41
+name = "MeritocBonusz"
+evidence = "rule"

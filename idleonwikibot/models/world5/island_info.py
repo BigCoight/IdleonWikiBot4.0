@@ -13,7 +13,7 @@ class IslandInfo(Model):
     The name is not in `IslandInfo` at all: **all 17 rows carry the same first
     column, the literal `Sahara`**, so that column is not read -- it identifies
     nothing and repeating it on every row would look like data. The names come
-    from `overrides/sailing_islands.toml` rather than a list in code.
+    from `overrides/tables/sailing_islands.toml` rather than a list in code.
 
     ``artifacts`` is read from the parallel `IslandInfobox` section at the same
     position, which is the only place the count appears.

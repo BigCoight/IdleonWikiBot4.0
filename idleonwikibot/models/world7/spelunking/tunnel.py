@@ -10,7 +10,7 @@ class SpelunkingTunnel(Model):
     """A tunnel: its name, its boss depth, and what finishing it unlocks.
 
     Three entries of `Spelunky` describe the tunnels between them, none read by
-    any logic rule. All three are named in `overrides/section_indexes.toml` on
+    any logic rule. All three are named in `overrides/names/section_indexes/` on
     the strength of their contents -- 15 place names, 15 ascending depths, 15
     unlock sentences, in step.
     """

@@ -21,7 +21,7 @@ on:
    Corroboration where it agrees with a write, and a finding where it does not.
 
 Nothing here binds anything. Proposals go to ``reports/save-slots.md`` for a person
-to confirm into ``overrides/save_indexes.toml``, and only a confirmed name is
+to confirm into ``overrides/names/save_indexes/``, and only a confirmed name is
 ever printed inside a formula, because ``OptionsListAccount[42]`` admits it is
 unidentified and ``dailyResetHour`` does not.
 """
@@ -424,7 +424,7 @@ def propose(
 
     Args:
         bundle: The game's ``N.js``.
-        recorded: What is already written down in ``overrides/save_indexes.toml``.
+        recorded: What is already written down in ``overrides/names/save_indexes/``.
             Passed in rather than read here so a test can state its own atlas:
             asserting on the real one makes every unit test in this module change
             whenever somebody adds a name to it.

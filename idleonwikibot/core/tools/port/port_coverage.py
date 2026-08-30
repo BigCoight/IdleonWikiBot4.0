@@ -12,7 +12,7 @@ repository in it lands in exactly one bucket:
 * **ported** -- 4.0 has a repository of the same name. Measured, by importing the
   registry, not by guessing at file names.
 * **renamed** -- 4.0 has it under another name. Declared in
-  `overrides/port_map.toml` and **verified**: the named 4.0 repository must exist
+  `overrides/names/port_map.toml` and **verified**: the named 4.0 repository must exist
   and must read a section the source repository read.
 * **dropped** -- deliberately never ported. Declared in the same file, with the
   decision that drops it.
@@ -39,7 +39,7 @@ ROOT = paths.REPO_ROOT
 
 #: Where the generated reports live, kept apart from the hand-written docs.
 REPORTS = paths.REPORTS_ROOT
-PORT_MAP = paths.OVERRIDES_DIR / "port_map.toml"
+PORT_MAP = paths.OVERRIDES_DIR / "names" / "port_map.toml"
 
 PORTED, RENAMED, DROPPED, OUTSTANDING = "Ported", "Renamed", "Dropped", "Outstanding"
 
@@ -400,7 +400,7 @@ def render(rows: list[Row], fresh: list[str], version: str, source: Path) -> str
             "## Renamed",
             "",
             "Present in 4.0 under another name. The evidence is a shared section and",
-            "a field comparison, checked on every run — see `overrides/port_map.toml`.",
+            "a field comparison, checked on every run — see `overrides/names/port_map.toml`.",
             "",
             *_table([r for r in rows if r.bucket == RENAMED], "4.0 name and evidence"),
             "## Dropped",

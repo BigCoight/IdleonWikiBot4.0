@@ -78,7 +78,7 @@ walking, dying — beside the sheets themselves. Which sheet belongs to which
 monster comes out of `resources.mbs`; **the frame grid is the one thing the game
 does not ship**, so it is detected and audited against the envelope of twenty
 known-good cuts. `reports/sprite-grids.md` ranks them and
-`overrides/sprite_grids.toml` always wins. **Pillow is the only dependency this
+`overrides/sprites/sprite_grids.toml` always wins. **Pillow is the only dependency this
 took** (decision 134).
 
 ---

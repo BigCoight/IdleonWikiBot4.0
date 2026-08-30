@@ -168,7 +168,7 @@ def index_page(
         "",
         "These are a faithful rewrite, not an evaluation: nothing is computed or",
         "guessed, and anything that could not be simplified is shown as it was.",
-        "Numeric ids are resolved to names where `overrides/logic_ids.toml` knows",
+        "Numeric ids are resolved to names where `overrides/names/logic_ids.toml` knows",
         "how — so `Talent(1, 26)` reads `Talent(1, 26 = CMON OUT CRYSTALS)`.",
         "",
     ]

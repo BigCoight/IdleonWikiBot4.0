@@ -29,7 +29,7 @@ are still guesses. A reader who wants to *use* the tool never needs one.
 
 Two of them are also **read back**, so deleting one costs more than a re-run:
 `unknown-indexes.md` feeds `core.tools.reports.questions`, and the confirmed end
-of that loop is `overrides/section_indexes.toml`.
+of that loop is `overrides/names/section_indexes/`.
 
 `docs/steam-manifests.md` is the mirror image and is deliberately *not* here: a
 person pastes Steam console output into it and `sweep` reads it back. It is an

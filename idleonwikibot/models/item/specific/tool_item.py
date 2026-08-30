@@ -15,7 +15,7 @@ class ToolItem(StatItem):
 
     Which skill comes from the item's ``typeGen`` rather than from its name, as
     armour's does: a pick is a mining tool whatever it is called. The mapping is
-    in `overrides/item_tables.toml` because the game never states it.
+    in `overrides/tables/item_tables.toml` because the game never states it.
     """
 
     skill: str

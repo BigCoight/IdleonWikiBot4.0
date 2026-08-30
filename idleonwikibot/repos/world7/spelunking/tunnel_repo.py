@@ -7,7 +7,7 @@ from idleonwikibot.repos.base import Repository
 from idleonwikibot.repos.world7.spelunking.discovery_repo import DiscoveryRepo
 
 #: The three entries of `Spelunky` describing the tunnels. Named in
-#: `overrides/section_indexes.toml` on content evidence -- no logic rule reads
+#: `overrides/names/section_indexes/` on content evidence -- no logic rule reads
 #: any of them.
 NAMES, BOSS_DEPTHS, LORE = 6, 7, 14
 

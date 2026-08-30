@@ -10,7 +10,7 @@ from idleonwikibot.repos.overrides import load
 class HarpNotesRepo(Repository[HarpNote]):
     """The ten harp notes, keyed by position.
 
-    Names only, from `overrides/hole_tables.toml`. The game ships the harp's
+    Names only, from `overrides/tables/hole_tables.toml`. The game ships the harp's
     mechanics and never a note's name, so there is nothing here to read from a
     section, and no section is declared.
     """

@@ -57,7 +57,7 @@ from idleonwikibot.models.enums.asset_kind import AssetKind, NamedBy
 from idleonwikibot.models.misc.asset import Asset
 from idleonwikibot.repos.base import Loader
 from idleonwikibot.repos.misc.asset_repo import RESOURCE_NAMED, AssetRepo
-from idleonwikibot.repos.overrides import asset_families
+from idleonwikibot.repos.overrides import bound_asset_families
 from idleonwikibot.repos.registry import all_repositories
 from idleonwikibot.repos.version import Version
 
@@ -158,7 +158,7 @@ def blank_resources(version: Version) -> set[str]:
 
 def gather(repo: AssetRepo, version: Version) -> list[Group]:
     """Group the unnamed pictures and give each group its verdict."""
-    bindings = asset_families()
+    bindings = bound_asset_families()
     keys = repository_keys(version)
     blank = blank_resources(version)
     sizes: Counter[str] = Counter(

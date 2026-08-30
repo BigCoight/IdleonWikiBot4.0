@@ -27,7 +27,7 @@ one shape.
 Order in ``index.json`` is capture order and nothing sorts it. **Capture order is
 when a build was looked at, not when it shipped** -- a recovery run can add fifty
 older builds in one afternoon. Which build came before which
-is :meth:`Archive.in_build_order`, and it comes off ``overrides/versions.toml``:
+is :meth:`Archive.in_build_order`, and it comes off ``overrides/archive/versions.toml``:
 the labels do not sort -- ``1.19`` is newer than ``2.35``, because the game was
 renumbered -- but that file is written oldest first and appended to, so its file
 order is the sequence.
@@ -185,7 +185,7 @@ class ArchivedVersion:
             for, which is 73% of them: the game ships far more pictures than it
             ships data about, and a category invented for those would be a guess.
         """
-        from idleonwikibot.repos.overrides import asset_families
+        from idleonwikibot.repos.overrides import bound_asset_families
         from idleonwikibot.repos.registry import by_name
 
         if not self.holds(Artefact.DATA):
@@ -199,7 +199,7 @@ class ArchivedVersion:
         worlds = _worlds(data)
         keys = _monster_keys(data)
         companions = set(data.get("Misc/CompanionRepo", {}))
-        bindings = asset_families()
+        bindings = bound_asset_families()
         bound = {
             prefix: _category_of(binding.repo, by_name)
             for prefix, binding in bindings.items()
@@ -406,7 +406,7 @@ class Archive:
         ``changelog`` compares ``1.00a`` against ``1.00``.
 
         The labels are not the order either -- ``1.19`` is newer than ``2.35``,
-        because the game was renumbered. But ``overrides/versions.toml`` is
+        because the game was renumbered. But ``overrides/archive/versions.toml`` is
         written oldest first and ``record`` appends, so **its file order is the
         build order**, hand-maintained, in the one file that already says what a
         build is called. A capture the table has never named sorts after

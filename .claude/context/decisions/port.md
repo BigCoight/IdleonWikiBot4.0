@@ -26,7 +26,7 @@ global across this directory.
 **69. The fork lives beside this project**, not in `Downloads/`. No Python
 hardcodes the path — `survey` and the coverage report take it as an argument.
 
-**54. The tracker measures coverage over every fork repository; the triage is hand-maintained in `overrides/port_map.toml` and machine-verified on every run.**
+**54. The tracker measures coverage over every fork repository; the triage is hand-maintained in `overrides/names/port_map.toml` and machine-verified on every run.**
 - `reports/still-to-port.md` answered *"what did the generator choke on"*, which is a
   different and much smaller question than *"what is missing"*. Measured: of 165
   fork repositories the generator recorded 38 and **dropped 127 before any
@@ -180,7 +180,7 @@ NPC group does not: `MonsterRepo` is already ported and all eight key off it.
 - **Keeping 3.0 byte-identical was rejected:** it means publishing `3Rd` forever to
   avoid a diff explained in one line.
 
-**112. The 26 drops the game splices in at runtime are carried, in `overrides/drop_inserts.toml`.**
+**112. The 26 drops the game splices in at runtime are carried, in `overrides/tables/drop_inserts.toml`.**
 - They are in no extracted section — the game adds them to `CustomMaps.DropTables`
   after load. Each entry cites the byte offset in the 1.20 bundle where the engine
   does it. Leaving them out publishes drop tables that disagree with the game by 26
@@ -206,7 +206,7 @@ and kept neither. `CardRepo` already iterates the sets, so both are free where i
 stands; **computing them again inside `SpecificItemRepo` was rejected** — the same
 derivation in two places drifts.
 
-**83. The five hand-authored item tables live in one `overrides/item_tables.toml`.**
+**83. The five hand-authored item tables live in one `overrides/tables/item_tables.toml`.**
 `skillNames`, `toolSkills`, `pouches`, `stampTypes`, `cardNames` — out of 3.0's
 `helpers/Constants.py`, **exactly the Python-holds-hand-data pattern
 `repos/overrides.py` was written to end.** One file, because all five are item-side

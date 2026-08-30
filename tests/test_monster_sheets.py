@@ -13,7 +13,7 @@ So the checks here are both against something outside the route:
 * **the hand-worked map** -- 135 pairings a person wrote down one at a time. Its
   highest sheet is `sprite-2-172`, so it pins the head of the list, which is the
   half the route derives; everything past that is pinned by
-  `overrides/sprite_sheets.toml` instead. A slide beginning past 180 is invisible
+  `overrides/sprites/sprite_sheets.toml` instead. A slide beginning past 180 is invisible
   to this half.
 * **the pictures** -- every named sheet's frame count has to divide its own
   picture into a grid. This is the half that catches a slide: 21 sheets that

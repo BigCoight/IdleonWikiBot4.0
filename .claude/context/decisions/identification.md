@@ -72,7 +72,7 @@ below only where a decision turns on it.
 - Reading by hand caught what a harvester would swallow: `OptLacc[230]` is read
   as a podium count *and* a boolean unlock in one file, so it was left out.
 
-**A slot's name lives in `overrides/save_indexes.toml` with a verdict, and only `confirmed` binds.**
+**A slot's name lives in `overrides/names/save_indexes/` with a verdict, and only `confirmed` binds.**
 - A generated document cannot hold hand-transcribed data without being
   overwritten; a second file would split one subject in two.
 - `tests/test_save_slots.py` asserts the confirmed set is empty, so a bulk
@@ -312,7 +312,7 @@ so for a fortnight after Task 25 made it untrue.
 **131. The `Cards*` families are 1x copies and are left out of the export.**
 - Maintainer: *"only keep the 2Cards… just bad naming on the developer."*
   Nothing in either filename says so, so it is written down in
-  `overrides/scale_families.toml` — the one override file whose evidence is a
+  `overrides/layout/scale_families.toml` — the one override file whose evidence is a
   person rather than the bundle.
 - They stay in the **catalogue** and are named (same split as the 2,244 `_x1`
   files, decision 126): the asset diff reads the catalogue to say what a patch
@@ -370,7 +370,7 @@ decision rather than necessity.
   thresholds drift, and the pair that disagreed would be the one nobody noticed.
 - A verdict is not proof: all twenty samples are world-6 and rift monsters, so a
   long monster falls outside the shape band while cut perfectly — 25 of 97 flagged
-  on shape alone. `overrides/sprite_grids.toml` always wins.
+  on shape alone. `overrides/sprites/sprite_grids.toml` always wins.
 - **A suspect cut is not written.** A monster sliced down the middle is a
   plausible-looking file in place of a real one. `--include-suspect` writes them.
 - **Tried and dropped, do not retry:** column-major frame order (explains 1 sheet
@@ -385,7 +385,7 @@ decision rather than necessity.
 
   | | Rule | on 1.20a |
   | --- | --- | ---: |
-  | 1 | a group in `overrides/sprite_groups.toml` (`Rift`, `Miniboss`) | 9 |
+  | 1 | a group in `overrides/sprites/sprite_groups.toml` (`Rift`, `Miniboss`) | 9 |
   | 2 | the world `MapDataRepo` gives | 112 |
   | 3 | `Companion`, where `CompanionRepo` has the monster | 68 |
   | 4 | `_other` | 30 |
@@ -420,7 +420,7 @@ decision rather than necessity.
   wrong count often still fits).
 
 **140. The sheet a monster is drawn on can be written down, and an entry always wins.**
-- `overrides/sprite_sheets.toml`: `monster` (registration key), `sheet` (stem),
+- `overrides/sprites/sprite_sheets.toml`: `monster` (registration key), `sheet` (stem),
   `note` (evidence). An entry always wins, because the bindings worth writing are
   the ones the derived answer gets wrong — a gap-fill-only file could never have
   corrected the 58.
@@ -528,8 +528,8 @@ dying:   setCurrentFrame(0 | this._DeathFrame)
 
 **Task 15's rules that outlived the build:**
 - Generates the save-slot and ragged-index sections only.
-- Verdicts persist in `overrides/save_containers.toml` and
-  `overrides/section_indexes.toml`, read live rather than trusting a report.
+- Verdicts persist in `overrides/names/save_containers.toml` and
+  `overrides/names/section_indexes/`, read live rather than trusting a report.
 - **A shared section name never silently resolves a save container** (76) — it is
   reported as a caveat, never used to drop a question.
 - `reports/questions-internal.md` shares the same pass, so the two cannot drift.
@@ -623,3 +623,220 @@ dying:   setCurrentFrame(0 | this._DeathFrame)
   family binding. **None of them is "a repository whose key is this stem".**
 - Recorded rather than built: a seventh naming route is a decision, and the four
   earlier ones each carry a rule about which beats which.
+
+---
+
+## Everything carries a verdict (Task 50)
+
+**These are unnumbered on purpose: a second worktree was open while they were
+written, so the architect assigns the numbers at merge.**
+
+### What moved, and what did not
+
+**The default is inverted and decision 22 is untouched.** Until now nothing was
+named unless the evidence proved it; from here **every row carries a verdict and
+the evidence is what you sort by**. What decision 22 governs is what *binds* --
+what reaches the export, the pages and the wiki -- and that has not moved a
+line: only `confirmed` binds, confirming is still the maintainer's act, and
+`logic --markdown` without `--with-proposals` writes the same 57 pages and the
+same `_rules.json` byte for byte.
+
+**Nothing was promoted.** 176 rows are confirmed across the whole project and
+every one of them was confirmed before this task ran.
+
+### One schema, seven subjects, and the numbers on 1.20c
+
+| Subject | Rows | Confirmed | Proposed | Rejected | Nothing reaches |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| save slot | 2,270 | 0 | 1,191 | 0 | 1,079 |
+| section index | 500 | 84 | 347 | 0 | 69 |
+| slot span | 7 | 0 | 0 | 0 | 7 |
+| rule input | 592 | 0 | 426 | 0 | 166 |
+| asset family | 354 | 36 | 28 | 0 | 290 |
+| dispatch function | 236 | 56 | 0 | 0 | 180 |
+| unread table | 136 | 0 | 4 | 0 | 132 |
+| **all** | **4,095** | **176** | **1,996** | **0** | **1,923** |
+
+**Coverage is measured over rows with a verdict, not rows with a name.** 47% of
+this game's unnamed things are reached by nothing at all, and that is the
+deliverable as much as the 1,996 are.
+
+**84 of the 153 stored section-index names bind; the other 69 do not**, because
+their label claims more than one entry of its section. A name that names five
+rows names none of them, so those are `unreachable` with `shared-label`
+recorded rather than counted as coverage.
+
+### Confidence is derived, and the function is written down
+
+Four bands and a floor. Every one has a worked example in `reports/naming.md`;
+the rule lives in `core/naming/verdicts.py` and nowhere else.
+
+| | | 1.20c |
+| ---: | --- | ---: |
+| **0.9** | two independent routes agree, sharing a word of four letters | 132 |
+| **0.7** | one strong route, nothing against it | 175 |
+| **0.4** | two routes reach it and read it differently | 14 |
+| **0.2** | one weak route -- it names the system, so the row carries **no name** | 1,675 |
+| -- | no route at all: `unreachable`, with the routes tried recorded | 1,923 |
+
+- **Pairs are formed on *reaching* the row, not on naming it.** The game
+  stepping a counter up from its own contents reaches a slot another way and
+  contradicts nothing, so it corroborates. This is the rule `save_slots.py`
+  already used, kept in one place rather than two.
+- **Agreement counts only between routes declared independent**, and the
+  declaration is a list of pairs in the module. A new route corroborates nothing
+  by arriving; somebody checks it first, the way `idleon-efficiency` was checked.
+- **The write inference reaches slots and never names one.** What it names is
+  the container the value came out of -- `save.UserInfo[0]` out of
+  `OptionsList`, on a slot holding the username. It carries a name for the word
+  test and can never propose one.
+- **The word test splits camel case**, the same way the save-slot report does.
+  Without that `Dungeon XP` and `DungeonXP` are two different answers and the
+  pair is reported as contradicting itself.
+- **A size or shape match is not a route at all** and scores nothing.
+
+### `unreachable` is the answer where no route reaches, and it is recorded
+
+Every one carries its `tried` list, so the next round does not run the same
+routes again. `save.TowerInfo[9..17]` is the worked example the maintainer gave
+and the tool produces it: **nine slots, none of them named, and no route.**
+
+**The dispatch-function shortfall is two different things and only one is a
+gap.** Of 236 `_customBlock_` functions, 56 dispatch on a string key and are the
+corpus; **149 take their arguments straight**, so the compiler left no key and
+the body is one anonymous rule; and **32 take no arguments at all and every one
+is a data function** -- they ship tables the extractor already reads as
+sections. So "179 of 236 uncovered" is true and misleading: a third of it is not
+logic, and modelling it as a naming gap puts 32 tables in a queue with nothing
+to ask about them.
+
+### The review queue is ordered, and what it orders by
+
+**(corpus reads + 1) x (1 - confidence)**, and the plus one is load-bearing.
+Measured: **no save slot is read by forty rules** -- `save.UserInfo[0]` at 30 is
+the most, 14 slots reach ten, and 383 of 596 are read exactly once. Multiplying
+by the bare count sends a third of the queue to score nought, where the ordering
+says nothing at all.
+
+**Corpus reads and not bundle reads.** The bundle's most-read slots are
+`PlayerMoveMaps[0]` at 1,989 and `PixelHelperActor[0]` at 1,484 -- engine
+plumbing, drawn on screen and never printed on a page. What a name changes is
+what the pages say.
+
+**Impact is "how many things this name would name"**, in each subject's own
+unit: rules for a slot, an index or an input; pictures for an asset family;
+branches for a dispatch function. The units differ because the artefacts do and
+the question does not.
+
+### Confirming stays a person's act, one row at a time
+
+- **There is no bulk path and there is no shape of request that could carry
+  one.** `/review/decide` takes one key; `store.decide` takes one key; sending
+  two `key` values decides the first and leaves the second alone. The rule is an
+  absent code path rather than a remembered check.
+- **An edit from the app writes the file a person would have edited**, as text,
+  so comments between entries survive and the two routes cannot disagree about
+  the result.
+- **Rejecting is the same shape of request as accepting.** A rejection keeps the
+  name that was turned down -- that is the whole reason the verdict exists --
+  and it is carried through the atlas merge, so a regeneration cannot resurrect
+  it. Verified: rejected, regenerated twice, still rejected, and it reaches no
+  page even behind `--with-proposals`.
+- **A row with evidence and no name offers nothing to accept**, and the view
+  says so rather than showing a button that could only write a blank.
+- **No typed confirmation, and decision 153's own reasoning is why.** Typing a
+  label back is an act about *that capture*; this is already an act about one
+  named thing with its evidence beside it, it writes one entry into a file that
+  is in git, and nothing about it reaches `archive/`.
+
+### The store is five folders, and two of them are folders of files
+
+Which folder a file is in says what kind of claim it makes: `names/` needs
+evidence, `layout/` cannot have any, `tables/` is data the game ships nothing
+for, `sprites/` is which sheet is which monster, `archive/` is what a build is
+called. **`port_map.toml` is in `names/`** -- a rename is an identification and
+`port_coverage` raises without a section both repositories read; what it
+identifies is one of our own classes rather than something in the game, so the
+folder's line reads "this thing is identified as X" and not "this thing the game
+ships".
+
+**A file is addressed by its stem and never by its path.** One declared map in
+`repos/overrides.py` says where each lives; a stem nobody declared is refused
+rather than searched for in five places, because a file that could be in any of
+them is a file nobody has decided about.
+
+**`save_indexes` is 22 files and `section_indexes` is 28**, one per container or
+section. They read back as one list. What the split buys is proved: a
+regeneration touching `HolesInfo` rewrites `HolesInfo.toml` and leaves the other
+27 files untouched, twice over, with a hand-worked entry surviving both.
+
+**`unreachable` and machine-`proposed` rows are derived every run and never
+written down.** The hand store holds what a person wrote and nothing else, so
+**21 of the 22 save-index files are written by no code path at all** -- a
+stronger guarantee than a careful merge. Writing 2,079 unreachable rows into
+files a person is invited to edit would have put a machine's output where a
+person's belongs.
+
+**The folder counts the brief carried are TOML key lines, not entries.** The 30
+files hold **1,339 entries** -- names 480, tables 624, sprites 138, layout 44,
+archive 53 -- against the brief's 5,946, which is what you get counting
+`name = "..."` lines.
+
+**`overrides/archive/` is a name to reconsider**, and the cleanup task has it:
+`archive/` at the repository root is 2.9 GB and the one directory with no second
+copy, so `overrides/archive/` reads as part of it and is not. `builds/` or
+`idleon_builds/` were the suggestions; the maintainer's call is that the rename
+belongs with the other one, not here.
+
+### What a header must say, and the one that lied
+
+**Every override file's header states whether code writes it and what a
+regeneration does to a hand edit.** `versions.toml` claimed to be the only
+written file under `overrides/`; **there are three** -- itself,
+`names/section_indexes/`, and `sprites/sprite_grids.toml` -- and a worker who
+believed it would have regenerated the second wholesale, which is the incident
+that already happened.
+
+Three smaller things found while looking:
+
+- **`section_indexes.toml`'s header carried a dead command path** since decision
+  102's move, and a regeneration silently corrected it. Nothing tests a
+  document, and nobody had regenerated it.
+- **`reason` against `note` in `port_map.toml`: `reason` stays.** A drop's
+  justification names the decision that drops it and is not a note about a name;
+  the field is doing different work from the 201 uses of `note` elsewhere, and
+  unifying them on sight would lose that.
+- **Ten files hold under twenty entries. Considered, and left.** Decision 73: a
+  thing filed by convenience is a thing nobody finds.
+
+### The rule browser's dropdown
+
+**The unit is the logic function, not the rule.** 57 against 1,069, median 11
+rules apiece, `Holes` at 102, 11 functions with exactly one. A flat dropdown of
+1,069 rules would be the search box with extra steps.
+
+**It composes with the search rather than replacing it**, because the two answer
+different questions -- "I know where I am going" and "I do not". Verified:
+`Holes` gives 102 of 1,069, then `well` inside it gives 2, first
+`Holes.CanWeAfford_Well`. `residue only` narrows either: `Holes` and residue
+gives 12, all functions and residue gives 168, which is the count
+`logic --markdown` prints.
+
+**"All functions" is today's behaviour and stays reachable**: searching the
+whole corpus is how a reader finds a rule when they do not know which function
+holds it.
+
+### Found while measuring, and not fixed here
+
+- **`idleonwikibot/core/harness/runner.js` was never committed.** A blanket
+  `*.js` written for the game bundles swallowed the harness's own source, so
+  `test_harness.py` failed in every fresh checkout with `MODULE_NOT_FOUND`. The
+  ignore now carries an exception by exact path and the file is in git. Fixed,
+  because a red suite cannot verify anything else.
+- **`reports/logic-inputs.md` and `reports/still-to-port.md` are measured
+  against 1.20a and 1.19**, not 1.20c. Regenerating either moves counters that
+  belong to another subject's round, so both were left and are recorded here
+  instead.
+- **36 of the 227 transcribed save slots name a slot neither a read nor a write
+  in the bundle reaches.** Our own analysis has never seen them, so they carry a
+  verdict from one route and can never gain a second.

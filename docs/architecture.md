@@ -245,7 +245,7 @@ routes, neither of which guesses:
 * the filename **is** an item's internal name -- `EquipmentHats1.png` -- which
   settles it, and covers 2,393 files;
 * the filename is a prefix plus an index (`ConTower4.png`), and a binding in
-  `overrides/asset_families.toml` records which table that index counts through.
+  `overrides/names/asset_families.toml` records which table that index counts through.
 
 Everything else is listed with `namedBy: "Unnamed"` and no display name. There is a
 real temptation to close that gap by matching family sizes against table sizes --
@@ -326,7 +326,7 @@ bonus cap raised from 10 to 15, a new `Companions(57)` discount on Glimbo cost.
 ### Naming the numbers in a formula
 
 `Companions(31)` says nothing; `Companions(31 = Wild Boar)` says what the formula
-is about. `overrides/logic_ids.toml` records which table a call's argument indexes
+is about. `overrides/names/logic_ids.toml` records which table a call's argument indexes
 into, and there are two shapes:
 
 * a **direct** index -- `ArcadeBonus(64)` is row 64 of `ArcadeShopInfo`;
@@ -436,7 +436,7 @@ stepped by one in `_event_Attacks`, and is a counter rather than the container i
 is also seeded from.
 
 **The `save.` prefix is unchanged and is still the protection.** A slot takes a
-name only when a person confirms one into `overrides/save_indexes.toml`; nothing
+name only when a person confirms one into `overrides/names/save_indexes/`; nothing
 in the table above binds anything, and the shipped-table route this section warns
 about is still refused outright.
 

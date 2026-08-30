@@ -23,7 +23,7 @@ class AchievementRepo(Repository[Achievement]):
             self.version.problem(
                 f"RegAchieves has {len(rows)} rows, more than the "
                 f"{len(worlds)} known worlds account for ({expected}). A world "
-                f"may need adding to overrides/worlds.toml."
+                f"may need adding to overrides/tables/worlds.toml."
             )
 
         for index, row in enumerate(rows):

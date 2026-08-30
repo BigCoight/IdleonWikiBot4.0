@@ -1,0 +1,130 @@
+# What each numbered slot of `save.Bubba` holds.
+#
+# WRITTEN BY CODE: no. Nothing in this project writes this file, so a
+# regeneration cannot touch what you type here. Only `confirmed` binds; a
+# `proposed` entry reaches the deciphered logic only behind
+# `logic --with-proposals`, marked `?` rather than `=`.
+#
+# What evidence an entry needs, how a slot deeper than one bracket is spelled,
+# and why a container never takes its names from a shipped section of the same
+# name: README.md, beside this file.
+
+[[entry]]
+container = "Bubba"
+path = [0, 0]
+name = "Flesh owned"
+verdict = "proposed"
+source = "idleon-efficiency"
+evidence = "`bubba.ownedFlesh = bubbaData[0][0]`, data/domain/world-3/bubba.tsx:128."
+
+[[entry]]
+container = "Bubba"
+path = [0, 1]
+name = "Bubba happiness"
+verdict = "proposed"
+source = "idleon-efficiency"
+evidence = "`bubba.happiness = bubbaData[0][1]`, data/domain/world-3/bubba.tsx:129."
+
+[[entry]]
+container = "Bubba"
+path = [0, 2]
+name = "Equipped gift 1"
+verdict = "proposed"
+source = "idleon-efficiency"
+evidence = "`bubba.equipedGift1 = bubbaData[0][2]`, data/domain/world-3/bubba.tsx:130."
+
+[[entry]]
+container = "Bubba"
+path = [0, 3]
+name = "Equipped gift 2"
+verdict = "proposed"
+source = "idleon-efficiency"
+evidence = "`bubba.equipedGift2 = bubbaData[0][3]`, data/domain/world-3/bubba.tsx:131."
+
+[[entry]]
+container = "Bubba"
+path = [0, 4]
+name = "Flesh produced in total"
+verdict = "proposed"
+source = "idleon-efficiency"
+evidence = "`bubba.totalProducedFlesh = bubbaData[0][4]`, data/domain/world-3/bubba.tsx:132."
+
+[[entry]]
+container = "Bubba"
+path = [0, 9]
+name = "Spare coins 1"
+verdict = "proposed"
+source = "idleon-efficiency"
+evidence = "`bubba.spareCoins[0] = bubbaData[0][9]`, data/domain/world-3/bubba.tsx:134."
+
+[[entry]]
+container = "Bubba"
+path = [0, 10]
+name = "Spare coins 2"
+verdict = "proposed"
+source = "idleon-efficiency"
+evidence = "`bubba.spareCoins[1] = bubbaData[0][10]`, data/domain/world-3/bubba.tsx:135."
+
+[[entry]]
+container = "Bubba"
+path = [0, 11]
+name = "Spare coins 3"
+verdict = "proposed"
+source = "idleon-efficiency"
+evidence = "`bubba.spareCoins[2] = bubbaData[0][11]`, data/domain/world-3/bubba.tsx:136."
+
+[[entry]]
+container = "Bubba"
+path = [0, 12]
+name = "Spare coins 4"
+verdict = "proposed"
+source = "idleon-efficiency"
+evidence = "`bubba.spareCoins[3] = bubbaData[0][12]`, data/domain/world-3/bubba.tsx:137."
+
+[[entry]]
+container = "Bubba"
+path = [0, 15]
+name = "Emulsified charisma"
+verdict = "proposed"
+source = "idleon-efficiency"
+evidence = "`bubba.emulsifiedCharisma = bubbaData[0][15]`, data/domain/world-3/bubba.tsx:139."
+
+[[entry]]
+container = "Bubba"
+index = 1
+name = "Bubba upgrade levels, first track"
+verdict = "proposed"
+source = "idleon-efficiency"
+evidence = "`upgrade.level1 = bubbaData[1][upgrade.index]`, data/domain/world-3/bubba.tsx:149."
+
+[[entry]]
+container = "Bubba"
+index = 2
+name = "Bubba upgrade levels, second track"
+verdict = "proposed"
+source = "idleon-efficiency"
+evidence = "`upgrade.level2 = bubbaData[2][upgrade.index]`, data/domain/world-3/bubba.tsx:150."
+
+[[entry]]
+container = "Bubba"
+index = 3
+name = "Charisma bonus levels"
+verdict = "proposed"
+source = "idleon-efficiency"
+evidence = "`bonus.level = bubbaData[3][bonus.index]` over `bubba.charismaBonuses`, data/domain/world-3/bubba.tsx:141."
+
+[[entry]]
+container = "Bubba"
+index = 4
+name = "Dice"
+verdict = "proposed"
+source = "idleon-efficiency"
+evidence = "`bubba.dices = bubbaData[4]`, data/domain/world-3/bubba.tsx:144."
+
+[[entry]]
+container = "Bubba"
+index = 5
+name = "Smoked meat"
+verdict = "proposed"
+source = "idleon-efficiency"
+evidence = "`bubba.smokedMeat = bubbaData[5]`, data/domain/world-3/bubba.tsx:145."

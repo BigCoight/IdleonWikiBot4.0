@@ -18,7 +18,7 @@ class Sushi(Model):
     the five sushi past the end of the category list have none.
 
     None of the six is named by a logic rule; two are named in
-    `overrides/section_indexes.toml` on the strength of their contents.
+    `overrides/names/section_indexes/` on the strength of their contents.
     """
 
     index: Count

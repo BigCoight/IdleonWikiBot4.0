@@ -148,7 +148,7 @@ def test_rows_are_matched_by_key_not_position() -> None:
 Anything a human works out by hand goes in `overrides/*.toml`, never in Python.
 Each override file opens with a comment explaining what it is for, how to add an
 entry, and — critically — what evidence a new entry needs. See
-`overrides/asset_families.toml` for the standard to match.
+`overrides/names/asset_families.toml` for the standard to match.
 
 ## What not to do
 

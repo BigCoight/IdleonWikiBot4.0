@@ -10,7 +10,7 @@ Three sources of evidence, in descending order of usefulness:
 2. the enclosing function alone, where the reference is not inside a named rule,
 3. nothing at all, which is what gets escalated for a human to identify.
 
-The result is written to ``overrides/section_indexes.toml``, which then feeds back
+The result is written to ``overrides/names/section_indexes/``, which then feeds back
 into the deciphered logic so ``HolesInfo[42]`` reads ``HolesInfo[42 = BellCosts]``.
 """
 
@@ -30,7 +30,7 @@ from idleonwikibot.core.extract.locate import Definition, find_definitions, pars
 from idleonwikibot.core.extract.source import load_bundle
 from idleonwikibot.core.logic.dispatch import branches_of
 from idleonwikibot.core.save.evidence import Corpus, load_corpus
-from idleonwikibot.repos.overrides import shared_index_names
+from idleonwikibot.repos.overrides import CONFIRMED, path_of, shared_index_names
 from idleonwikibot.repos.version import Version
 
 ROOT = paths.REPO_ROOT
@@ -226,10 +226,16 @@ def ragged_sections(version: str, sections: set[str]) -> set[str]:
     return ragged
 
 
-def write_overrides(entries: dict[tuple[str, int], Entry], path: Path) -> int:
+def write_overrides(entries: dict[tuple[str, int], Entry], directory: Path) -> int:
     """Record every index that could be named, keeping the hand-worked ones.
 
-    The file invites editing, so it must survive a regeneration: an entry it
+    One file per section, so a run that learns something about ``HolesInfo``
+    rewrites ``HolesInfo.toml`` and leaves the other twenty-seven alone. A
+    section with no entries left has its file removed rather than left holding
+    a header and nothing, which would read as "nobody has looked" when the truth
+    is that nothing was found.
+
+    The files invite editing, so they must survive a regeneration: an entry one
     holds that this run cannot name is kept exactly as written, and one it holds
     that this run *can* name is still kept, because a person who wrote a name
     down knew more than a rule reference does.
@@ -237,64 +243,94 @@ def write_overrides(entries: dict[tuple[str, int], Entry], path: Path) -> int:
     Before this, a run replaced the file outright. Five hand-worked entries were
     lost that way the first time it was run after they were added, silently,
     which makes "edit freely" a trap rather than an invitation.
+
+    Returns:
+        How many entries were written, across every file.
     """
     written = {
-        key: (str(e.name), e.confidence, "")
+        key: (str(e.name), e.confidence, "", CONFIRMED)
         for key, e in entries.items()
         if e.name
     }
-    written.update(_existing(path))
-    lines = [
-        "# What each entry of a ragged section holds.",
-        "#",
-        "# Worked out by finding where the game itself reads the entry: a named rule",
-        "# inside a dispatching function is strong evidence, the enclosing function",
-        "# alone is weaker. Regenerate with:",
-        "#",
-        "#   python -m idleonwikibot.core.tools.reports.index_atlas --source <3.0 tree> --version <n>",
-        "#",
-        "# Edit freely -- a name you work out by hand is better than one inferred.",
-        "# A regeneration keeps every entry already here, including ones it could",
-        "# have named itself, and adds the ones it found that were missing.",
-        "#",
-        "# `evidence = \"content\"` means the entry names itself: a list of 15 place",
-        "# names beside a list of 15 depths, read by a repository about tunnels, is",
-        "# not a guess in the way a size coincidence is. Weaker than \"rule\" and",
-        "# stronger than nothing, and always written with a `note` saying what the",
-        "# contents are.",
-        "",
-    ]
-    for (section, index), (name, evidence, note) in sorted(written.items()):
-        lines.append("[[entry]]")
-        lines.append(f'section = "{section}"')
-        lines.append(f"index = {index}")
-        lines.append(f"name = {json.dumps(name)}")
-        lines.append(f"evidence = {json.dumps(evidence)}")
-        if note:
-            lines.append(f"note = {json.dumps(note)}")
-        lines.append("")
-    path.write_text("\n".join(lines), encoding="utf-8")
+    written.update(_existing(directory))
+    directory.mkdir(parents=True, exist_ok=True)
+    by_section: dict[str, list[tuple[int, tuple[str, str, str, str]]]] = defaultdict(list)
+    for (section, index), value in written.items():
+        by_section[section].append((index, value))
+    for path in sorted(directory.glob("*.toml")):
+        if path.stem not in by_section:
+            path.unlink()
+    for section, rows in by_section.items():
+        lines = _section_header(section)
+        for index, (name, evidence, note, verdict) in sorted(rows):
+            lines.append("[[entry]]")
+            lines.append(f'section = "{section}"')
+            lines.append(f"index = {index}")
+            lines.append(f"name = {json.dumps(name)}")
+            lines.append(f"evidence = {json.dumps(evidence)}")
+            # A verdict a person set is carried through the merge. Dropping it
+            # would resurrect a rejected name on the next run, which is exactly
+            # the failure `rejected` exists to prevent, arriving by the one
+            # route nobody would look at.
+            if verdict != CONFIRMED:
+                lines.append(f"verdict = {json.dumps(verdict)}")
+            if note:
+                lines.append(f"note = {json.dumps(note)}")
+            lines.append("")
+        (directory / f"{section}.toml").write_text(
+            "\n".join(lines).rstrip() + "\n", encoding="utf-8"
+        )
     return len(written)
 
 
-def _existing(path: Path) -> dict[tuple[str, int], tuple[str, str, str]]:
-    """What the override already says, so a regeneration does not lose it.
+def _section_header(section: str) -> list[str]:
+    """The comment every one of these files opens with.
+
+    It says out loud that code writes the file and that the write merges,
+    because that is what a person needs to know before typing in it -- and it
+    says what the write does *not* keep, which is comments between entries.
+    """
+    return [
+        f"# What each entry of the ragged section `{section}` holds.",
+        "#",
+        "# WRITTEN BY CODE: yes. `core.tools.reports.index_atlas` writes this "
+        "file, and",
+        "# it MERGES -- every entry already here is kept exactly as written, "
+        "including",
+        "# ones the run could have named itself. Comments between entries are "
+        "not: the",
+        "# writer rebuilds the file from this header and the entries, so a note "
+        "you want",
+        '# kept goes in the header or in `note = "..."` on the entry.',
+        "#",
+        "# What evidence an entry needs, and what `rule`, `function` and "
+        "`content` mean:",
+        "# README.md, beside this file.",
+        "",
+    ]
+
+
+def _existing(directory: Path) -> dict[tuple[str, int], tuple[str, str, str, str]]:
+    """What the override files already say, so a regeneration does not lose it.
 
     Returns:
-        ``(section, index)`` to ``(name, evidence, note)``, exactly as written.
+        ``(section, index)`` to ``(name, evidence, note, verdict)``, exactly as
+        written.
     """
-    if not path.is_file():
+    if not directory.is_dir():
         return {}
-    with path.open("rb") as handle:
-        data = tomllib.load(handle)
-    return {
-        (str(one["section"]), int(one["index"])): (
-            str(one["name"]),
-            str(one.get("evidence", "")),
-            str(one.get("note", "")),
-        )
-        for one in data.get("entry", [])
-    }
+    found: dict[tuple[str, int], tuple[str, str, str, str]] = {}
+    for path in sorted(directory.glob("*.toml")):
+        with path.open("rb") as handle:
+            data = tomllib.load(handle)
+        for one in data.get("entry", []):
+            found[(str(one["section"]), int(one["index"]))] = (
+                str(one["name"]),
+                str(one.get("evidence", "")),
+                str(one.get("note", "")),
+                str(one.get("verdict", CONFIRMED)),
+            )
+    return found
 
 
 #: How many same-sized save slots to name before saying "and N more". Four is
@@ -374,7 +410,7 @@ def write_unknowns(
         "so I cannot check the index is the right one. Copying it on faith is exactly",
         "how wrong-but-plausible data reaches the wiki.",
         "",
-        "If you know what any of these hold, add it to `overrides/section_indexes.toml`",
+        "If you know what any of these hold, add it to `overrides/names/section_indexes/`",
         "and the port becomes verifiable:",
         "",
         "```toml",
@@ -446,7 +482,7 @@ def main() -> None:
 
     wanted = used_indexes(args.source, ragged_sections(args.version, sections))
 
-    named = write_overrides(entries, paths.OVERRIDES_DIR / "section_indexes.toml")
+    named = write_overrides(entries, path_of("section_indexes"))
     unknown = write_unknowns(
         entries,
         wanted,

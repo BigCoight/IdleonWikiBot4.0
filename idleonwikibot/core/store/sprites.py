@@ -176,10 +176,10 @@ class SpriteExport:
             "  a sheet with no grid is cut into nothing rather than guessed at"
             + (
                 "; every cut that fell outside the envelope has an entry "
-                "vouching for it in overrides/sprite_grids.toml"
+                "vouching for it in overrides/sprites/sprite_grids.toml"
                 if not self.withheld
                 else ", and a cut that does not look like the ones known to be "
-                "right is not written -- an entry in overrides/sprite_grids.toml "
+                "right is not written -- an entry in overrides/sprites/sprite_grids.toml "
                 "is the vouching that releases it, or pass --include-suspect to "
                 "look at what the detector did"
             )
@@ -510,7 +510,7 @@ def _vouching(result: SpriteExport) -> list[str]:
     if not result.withheld:
         return [
             "**All of these are written.** Every one has an entry in "
-            "`overrides/sprite_grids.toml`, which is a vouching as well as a "
+            "`overrides/sprites/sprite_grids.toml`, which is a vouching as well as a "
             "grid: somebody looked at the sheet and said how it divides, so the "
             "envelope no longer gets a say.",
             "",
@@ -523,7 +523,7 @@ def _vouching(result: SpriteExport) -> list[str]:
         "down the middle looks exactly like a good animation until somebody "
         "opens it, so the GIFs are withheld until the cut is vouched for.",
         "",
-        f"**Every one is already written out in `overrides/sprite_grids.toml` "
+        f"**Every one is already written out in `overrides/sprites/sprite_grids.toml` "
         f"as a stub**, grid left at `0 x 0`, in this order. Filling one in is "
         f"typing two numbers over the zeros, and the entry releases the GIFs. "
         f"{_still_blank(result)}",
@@ -571,7 +571,7 @@ def write_report(version: str, result: SpriteExport, path: Path | None = None) -
 
     The unresolved half is the half that matters. Those sheets need a human to
     count the grid off the picture and write it into
-    ``overrides/sprite_grids.toml``, and a report that only listed successes
+    ``overrides/sprites/sprite_grids.toml``, and a report that only listed successes
     would leave them invisible -- which is the whole reason the export refuses
     to guess at them rather than cutting them badly.
 
@@ -593,7 +593,7 @@ def write_report(version: str, result: SpriteExport, path: Path | None = None) -
         "",
         f"**{len(result.grids):,} sheets have a grid** -- {len(detected):,} worked "
         f"out from the picture, {len(by_hand):,} written down by hand in "
-        "`overrides/sprite_grids.toml`. **"
+        "`overrides/sprites/sprite_grids.toml`. **"
         f"{len(result.unresolved):,} do not**, and those are cut into nothing "
         "rather than cut wrongly.",
         "",
@@ -617,7 +617,7 @@ def write_report(version: str, result: SpriteExport, path: Path | None = None) -
             "picture and nothing can say whose it is, so they are not cut and "
             "not listed below. **They are a different worklist**: what is "
             "missing is the monster, not the grid, so no entry in "
-            "`overrides/sprite_grids.toml` will help.",
+            "`overrides/sprites/sprite_grids.toml` will help.",
             "",
             "A monster is tied to its sheet by *position* -- the kth animation "
             "in the game's resource table belongs to the kth sheet that ships. "
@@ -626,7 +626,7 @@ def write_report(version: str, result: SpriteExport, path: Path | None = None) -
             "because from there it cannot say which sheet it is against. "
             "Past that point a sheet is named only where "
             "somebody has written the pairing into "
-            "`overrides/sprite_sheets.toml`, and these are the ones nobody "
+            "`overrides/sprites/sprite_sheets.toml`, and these are the ones nobody "
             "has. Some never will be: a few are plain copies of the sheet "
             "next door, and that file's header names the ones already "
             "identified.",
@@ -639,7 +639,7 @@ def write_report(version: str, result: SpriteExport, path: Path | None = None) -
     if result.unresolved:
         lines += [
             "Open the sheet, count the frames across and down, and add an entry "
-            "to `overrides/sprite_grids.toml` under the **key** -- that is what "
+            "to `overrides/sprites/sprite_grids.toml` under the **key** -- that is what "
             "an override is written against, and it survives the renames a "
             "display name goes through. An entry always wins.",
             "",

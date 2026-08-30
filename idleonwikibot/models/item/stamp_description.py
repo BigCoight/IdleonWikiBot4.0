@@ -12,7 +12,7 @@ class StampDescription(Model):
     The game keeps these apart from the stamps themselves: `StampDescriptions`
     is three bare lists of text and nothing in it says which book is which or
     which stamp a line belongs to. Both are worked out from the stamp's id --
-    see `overrides/item_tables.toml` and `StampItem`.
+    see `overrides/tables/item_tables.toml` and `StampItem`.
 
     The `{` in a line is where the stamp's current value is substituted at
     display time. It is left in place: replacing it here would mean picking a

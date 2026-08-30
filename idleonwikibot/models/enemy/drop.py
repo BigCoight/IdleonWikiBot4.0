@@ -31,7 +31,7 @@ class Drop(Model):
     ``quest_link`` is what the drop is gated on, and is ``None`` rather than the
     game's ``"N/A"`` for the 2,011 rows of 2,087 that are gated on nothing. It
     usually names a quest; where the engine wraps a spliced drop in a condition
-    instead, `overrides/drop_inserts.toml` puts the condition here, which is
+    instead, `overrides/tables/drop_inserts.toml` puts the condition here, which is
     what the game's own column does.
     """
 

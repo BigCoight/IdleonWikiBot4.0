@@ -1,0 +1,66 @@
+# What each numbered slot of `save.Ninja` holds.
+#
+# WRITTEN BY CODE: no. Nothing in this project writes this file, so a
+# regeneration cannot touch what you type here. Only `confirmed` binds; a
+# `proposed` entry reaches the deciphered logic only behind
+# `logic --with-proposals`, marked `?` rather than `=`.
+#
+# What evidence an entry needs, how a slot deeper than one bracket is spelled,
+# and why a container never takes its names from a shipped section of the same
+# name: README.md, beside this file.
+
+[[entry]]
+container = "Ninja"
+index = 100
+name = "Door damage done"
+verdict = "proposed"
+source = "idleon-efficiency"
+evidence = "`const doorsDamage = ninjaData[100]`, then a `damageDone` per door, data/domain/world-6/sneaking.tsx:481-484."
+
+[[entry]]
+container = "Ninja"
+path = [102, 1]
+name = "Jade owned"
+verdict = "proposed"
+source = "idleon-efficiency"
+evidence = "`sneaking.jade = ninjaData[102][1]`, data/domain/world-6/sneaking.tsx:422."
+
+[[entry]]
+container = "Ninja"
+path = [102, 9]
+name = "Jade upgrades bought, as letters"
+verdict = "proposed"
+source = "idleon-efficiency"
+evidence = "`const lettersOfEnabledUpgrades = ninjaData[102][9]`, each letter converted to an upgrade index, data/domain/world-6/sneaking.tsx:470-476."
+
+[[entry]]
+container = "Ninja"
+index = 103
+name = "Sneaking upgrade levels"
+verdict = "proposed"
+source = "idleon-efficiency"
+evidence = "`const sneakingUpgradesLevels = ninjaData[103]`, then `upgrade.level = sneakingUpgradesLevels[upgrade.index]`, data/domain/world-6/sneaking.tsx:449-452."
+
+[[entry]]
+container = "Ninja"
+index = 104
+name = "Beanstalking bonuses"
+verdict = "proposed"
+source = "idleon-efficiency"
+evidence = "`const beanStalkingData = ninjaData[104]`, walked against `BeanstalkingBonusType`, data/domain/world-6/sneaking.tsx:490."
+
+[[entry]]
+container = "Ninja"
+index = 105
+name = "Miniboss kills"
+verdict = "proposed"
+source = "idleon-efficiency"
+evidence = "`sneaking.minibossKills = ninjaData[105]`, data/domain/world-6/sneaking.tsx:487."
+
+[[entry]]
+container = "Ninja"
+index = 107
+name = "Pristine charm unlocks"
+verdict = "proposed"
+source = "idleon-efficiency"
+evidence = "`const pristineCharmUnlocking = ninjaData[107]`, then `unlocked = pristineCharmUnlocking[item.data.itemId] == 1`, data/domain/world-6/sneaking.tsx:457-464."

@@ -16,7 +16,7 @@ class IslandInfoRepo(Repository[IslandInfo]):
     Two sections read side by side and joined by position: the *n*th row of each
     is the same island. The name is in neither -- `IslandInfo`'s first column is
     an internal label, `Sahara` for `Safari Island` -- so it comes from
-    `overrides/sailing_islands.toml`.
+    `overrides/tables/sailing_islands.toml`.
 
     A row past the end of that list is named by its position rather than being
     dropped: the game ships one spare row, and its first column is the same

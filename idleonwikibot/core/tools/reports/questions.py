@@ -7,7 +7,7 @@ Three kinds of question, all about things nothing in the shipped data can name:
   can name what slot ``N`` holds. Only the person who wrote the save format can.
 * **Ragged section indices** -- entries of a section whose rows differ in width,
   where a repository needs a particular entry and nothing in the game names it.
-  ``overrides/section_indexes.toml`` and ``reports/unknown-indexes.md`` already do
+  ``overrides/names/section_indexes/`` and ``reports/unknown-indexes.md`` already do
   the finding; this shows the actual row at each one, with its width and its
   already-named neighbours, so the question is answerable at a glance.
 * **Unnamed columns** -- a column of a section that is read but that nothing
@@ -29,9 +29,9 @@ Answers persist across regeneration two ways, both reusing an existing
 mechanism rather than inventing a new one for this task alone:
 
 * a ragged index dropped from ``reports/unknown-indexes.md`` once
-  ``overrides/section_indexes.toml`` names it -- the loop ``core.tools.reports.index_atlas``
+  ``overrides/names/section_indexes/`` names it -- the loop ``core.tools.reports.index_atlas``
   already closes;
-* a save container recorded in ``overrides/save_containers.toml`` -- new for
+* a save container recorded in ``overrides/names/save_containers.toml`` -- new for
   this task, same shape as the other override files.
 
 The three shipped-name containers (``Research``, ``TowerInfo``, ``DungItems``)
@@ -261,7 +261,7 @@ def unknown_indexes(path: Path) -> list[tuple[str, int, str, int]]:
 def ragged_indexes(version: str) -> list[RaggedIndex]:
     """Unidentified ragged indices, with the row at each and its named neighbours.
 
-    Filters live against `overrides/section_indexes.toml` rather than trusting
+    Filters live against `overrides/names/section_indexes/` rather than trusting
     `reports/unknown-indexes.md` to be freshly regenerated -- that file needs the
     fork's source and the bundle to rebuild, neither of which this generator
     has.

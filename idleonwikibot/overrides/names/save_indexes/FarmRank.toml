@@ -1,0 +1,34 @@
+# What each numbered slot of `save.FarmRank` holds.
+#
+# WRITTEN BY CODE: no. Nothing in this project writes this file, so a
+# regeneration cannot touch what you type here. Only `confirmed` binds; a
+# `proposed` entry reaches the deciphered logic only behind
+# `logic --with-proposals`, marked `?` rather than `=`.
+#
+# What evidence an entry needs, how a slot deeper than one bracket is spelled,
+# and why a container never takes its names from a shipped section of the same
+# name: README.md, beside this file.
+
+[[entry]]
+container = "FarmRank"
+index = 0
+name = "Land rank level per plot"
+verdict = "proposed"
+source = "idleon-efficiency"
+evidence = "`plot.landRank = landRankData[0][index]`, data/domain/world-6/farming.tsx:627; summed as the total land rank points at :603."
+
+[[entry]]
+container = "FarmRank"
+index = 1
+name = "Land rank experience per plot"
+verdict = "proposed"
+source = "idleon-efficiency"
+evidence = "`plot.landExp = landRankData[1][index]`, data/domain/world-6/farming.tsx:630."
+
+[[entry]]
+container = "FarmRank"
+index = 2
+name = "Land rank upgrade levels"
+verdict = "proposed"
+source = "idleon-efficiency"
+evidence = "`upgrade.level = landRankData[2][upgrade.index]`, data/domain/world-6/farming.tsx:609; summed as the points spent at :605."
