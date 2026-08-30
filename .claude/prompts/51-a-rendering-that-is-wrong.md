@@ -5,7 +5,7 @@
 | **Task** | 51 - A rendering that is wrong, and the check that cannot see it |
 | **Brief** | [`.claude/tasks/51-a-rendering-that-is-wrong.md`](../tasks/51-a-rendering-that-is-wrong.md) |
 | **Model** | **Opus** |
-| **Effort** | **M** (S under an hour, M a session, L more than one session) |
+| **Effort** | **L** (S under an hour, M a session, L more than one session) -- six parts now |
 | **Status** | **Ready.** Touches `core/logic/rewrite.py` and `core/tools/checks/`. Not beside Task 49, which is in `core/logic/`.  **Worktree: yes** (decision 190) -- writes nothing to `archive/`.|
 
 **Why this matters more than its size.** `ArbitraryCode.CardChanceDaily` renders
@@ -115,6 +115,17 @@ BRIEF: .claude/tasks/51-a-rendering-that-is-wrong.md
      general meaning check**; that is the value check, it exists, and it already
      cannot run these rules.
    - **Do not touch the 21 comma-effect conditions.** Separate subject.
+   - **Part E: 11 of 30 redrawn assets on 1.20b -> 1.20c are not pictures** --
+     6 fonts and 5 `.mbs` -- and all 11 are queued for an `<img>` preview that
+     renders *"not decodable yet (archived as gzip -- Task 14)"*. **Task 14 does
+     not exist**, the reason is wrong, and "yet" promises a fix that is not
+     coming. Worse, it loses news: `scene-3.mbs` and `scene-78.mbs` changed, and
+     two maps changing rendered as two broken image slots. **A non-image is a
+     changed file, not a failed preview**, and where a picture genuinely cannot
+     be shown the message names the remedy rather than a task number.
+   - **Part F: a redrawn image opens large on click, in the app.** No lightbox
+     library -- stdlib, jinja2 and the tokens and focus states Task 42 added.
+     Both halves, keyboard closes it.
    - **Part D: `new/` collects sections and never prints them**, while sprite
      sheets -- also empty -- answers in full. **Every group answers, including
      with "none".** And a **logic function that arrived whole** is not the same

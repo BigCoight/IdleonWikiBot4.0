@@ -191,6 +191,63 @@ changelog is right."*
 
 **Every group in `new/` answers, including with "none".**
 
+---
+
+## Part E — the changelog previews things that are not pictures
+
+The maintainer, 2026-08-30, on what the app shows for 1.20b: *"not decodable yet
+(archived as gzip -- Task 14)"* — *"that is for the scenes, its the same
+thing."*
+
+**Measured on 1.20b → 1.20c.** Of 30 redrawn assets:
+
+| Kind | Count | Queued for an `<img>` preview? |
+| --- | ---: | --- |
+| IMAGE | 19 | correctly |
+| TEXT — `.fnt` fonts | 6 | **yes, and it fails** |
+| BINARY — `.mbs` | 5 | **yes, and it fails** |
+
+**Eleven of thirty are not pictures, and all eleven render that message.**
+
+### It is wrong three times over
+
+- **Task 14 does not exist.** Absorbed into Task 16 (decision 86), and the gzip
+  problem it names was fixed: decision 66 found every blob was a gzip stream
+  under a `.png` name, and 98 seeded `cache/blobs/` with decompressed bytes.
+- **The stated reason is not the reason.** `_viewable` decodes the blob and
+  returns False when nothing holds a decodable picture. For these eleven it
+  returns False because **they are not pictures at all.**
+- **"yet" promises a fix that is not coming.** A `.mbs` will never be an image.
+
+### And it is losing real news
+
+**`scene-3.mbs` and `scene-78.mbs` changed in 1.20c** — two maps changed, which
+is a patch fact worth reading, and the changelog rendered it as two broken image
+slots. Same for `resources.mbs`, `behaviors.mbs` and `scenes.mbs`: **a change in
+`resources.mbs` is how a monster's sheet mapping moves**, shown as a failed
+picture.
+
+**A non-image asset is not a failed preview. It is a changed file** — say which,
+what kind, and how its size moved. Only an IMAGE gets a side-by-side.
+
+**Where a picture genuinely cannot be shown**, give the true reason and the
+remedy: no decodable copy on this machine, and `images --version <label>` unpacks
+it from the archived pak. **Never a task number.**
+
+## Part F — click a redrawn image to see it large
+
+*"I want to click on the images to see them zoomed in"* — **on the app.**
+
+The side-by-side is small by design; the art is often a few dozen pixels.
+Clicking either half opens it large.
+
+**No lightbox library.** stdlib and jinja2, and the tokens and focus states are
+already there from Task 42. **Both halves reachable**, since the point is old
+against new, and **the keyboard closes it.**
+
+Same template as Part E, which is why it is here: **one worker in
+`changelog.html`.**
+
 ## Do not
 
 - **Do not fix the condition rendering.** The 21 comma-effect conditions are a
@@ -200,6 +257,9 @@ changelog is right."*
 - **Do not change `_rules.json` without saying by how many rules.** It is
   archived, `logic-diff` compares it, and this moves the baseline.
 - Do not report the blind-spot count as an estimate. Cross the real lists.
+- **Do not preview a non-image as an image**, and never blame a task number for
+  a failure. Say what changed and what kind it is.
+- Do not add a dependency for Part F.
 
 ## Verification
 
