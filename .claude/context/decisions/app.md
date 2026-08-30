@@ -844,3 +844,20 @@ their own.** Ten `--tok-*` values in `base.html`'s existing block, so one theme
 switch still moves everything. Eight hues were needed and the app's existing
 eight held six that are free of meaning inside a block of code -- `--danger`
 says *this command destroys something*, not *this is a string*.
+
+**212. A name nobody has confirmed recedes; a confirmed one does not.**
+*(Corrects 201's single `annotation` kind.)* The maintainer, reading
+`save.Meals[0 ?Meal levels]`: *"was meant to be grey, like the # comments"*.
+- Drawn as bold full ink, **the least certain thing in a read was the loudest
+  thing on the line**, which says the opposite of what it means. `?Meal levels`
+  now takes the comment grey, because a note in the margin is what it is.
+- **Two kinds, not one greyed.** A confirmed `[71 = Dungeon XP]` is the payoff of
+  decision 21's whole annotation system and stays drawn to be read; greying it
+  would bury the fact the atlas paid for. `PROPOSAL` covers the proposed slot and
+  the proposed input name `floor(?ninja)` alike -- the same claim, so the same
+  weight.
+- The proposal keeps the grey but **not the comment's italic**: a name inside a
+  subscript is part of the expression, where a `#` note is a trailing clause.
+- **It survives stripping now, and did not before.** With `style` gone the
+  confirmed and proposed names had been identical; the confirmed/proposed
+  distinction is now carried twice, by the `=`/`?` marker and by weight.

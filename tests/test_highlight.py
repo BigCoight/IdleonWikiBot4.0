@@ -120,7 +120,19 @@ class TestAnnotations:
         # name. Folding it into the name would say the opposite.
         line = "save.OptionsListAccount[134 ?Days since]"
         assert kind_of(line, "?") is Kind.MARKER
-        assert kind_of(line, "Days since") is Kind.ANNOTATION
+        assert kind_of(line, "Days since") is Kind.PROPOSAL
+
+    def test_a_confirmed_name_and_a_proposed_one_are_not_one_kind(self) -> None:
+        # A confirmed name is the payoff of the whole annotation system and is
+        # drawn to be read. A proposal is a note in the margin. Drawing both
+        # the same way made the least certain thing in a read the loudest.
+        assert kind_of("save.X[71 = Dungeon XP]", "Dungeon XP") is Kind.ANNOTATION
+        assert kind_of("save.X[71 ?Dungeon XP]", "Dungeon XP") is Kind.PROPOSAL
+
+    def test_a_proposal_is_drawn_like_a_note_and_not_like_a_fact(self) -> None:
+        quiet = to_document(classify("save.X[0 ?Meal levels]"))
+        assert "font-weight:600\">Meal levels" not in quiet
+        assert "#6e7781\">Meal levels" in quiet
 
     def test_an_annotation_inside_a_call_is_found_too(self) -> None:
         # 270 of the 667 annotations open with `(` and 76 with `,`. Matching
@@ -133,7 +145,7 @@ class TestAnnotations:
     def test_a_proposed_input_name_is_marked_the_same_way(self) -> None:
         line = "str(save.GetPlayersUsernames[floor(?player)])"
         assert kind_of(line, "?") is Kind.MARKER
-        assert kind_of(line, "player") is Kind.ANNOTATION
+        assert kind_of(line, "player") is Kind.PROPOSAL
 
 
 class TestSpans:
