@@ -1058,11 +1058,44 @@ def _overwritten_path(path: str, written: set[str]) -> bool:
     and `save.Thing[0].x` both make the read before the write and the read
     after it two different values.
     """
-    container = _prefix(path)
     return any(
-        container.startswith(target) or target.startswith(container)
+        _same_branch(container, target)
+        for container in _containers(path)
         for target in written
     )
+
+
+def _same_branch(read: str, target: str) -> bool:
+    """Whether writing ``target`` changes what ``read`` reads.
+
+    **Compared segment by segment, never as raw text.** `save.AnvilPA` and
+    `save.AnvilPAselect` are two containers and one is not inside the other,
+    but the first is a prefix of the second as a string -- and `AFKcode.AnvilPA`
+    writes one and reads the other, so a text comparison refused a name it
+    should have taken.
+    """
+    here, there = read.split("."), target.split(".")
+    shorter = min(len(here), len(there))
+    return here[:shorter] == there[:shorter]
+
+
+#: Every path into one of the game's four containers, wherever it sits in a
+#: read -- the head of it and everything its subscripts consult on the way.
+_CONTAINERS = re.compile(
+    r"(?<![\w.])(?:save|cache|CustomLists|CustomMaps)(?:\.\w+)+"
+)
+
+
+def _containers(path: str) -> list[str]:
+    """Every container this read consults, subscripts included.
+
+    **A read is not only its head.** `save.DungUpg[0][floor(cache.DNSM.RNGdropIDdn2)]`
+    is a different slot every time the rule writes `RNGdropIDdn2`, and
+    `DungeonCalc.RNGdropID` writes it eleven times -- so a name for it, lifted
+    to the top, gave the page `while DungUpg_entry == -1`, a loop whose test
+    can never change where the game's re-reads a fresh slot each pass.
+    """
+    return [_prefix(path), *_CONTAINERS.findall(path)]
 
 
 def _varies(path: str, statements: list[Statement]) -> bool:

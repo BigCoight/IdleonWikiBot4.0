@@ -9,7 +9,11 @@ from __future__ import annotations
 
 from idleonwikibot.core.logic.blocks import _parse, _render, negated
 from idleonwikibot.core.logic.guards import property_guards
-from idleonwikibot.core.logic.simplify import rename_hoists, simplify
+from idleonwikibot.core.logic.simplify import (
+    _overwritten_path,
+    rename_hoists,
+    simplify,
+)
 
 
 class TestContainerAlias:
@@ -936,3 +940,30 @@ class TestAnAliasReachesOnlyWhatComesAfterIt:
             "return save.Divinity[floor(t + 12)]"
         )
         assert simplify(text).endswith("return save.Divinity[floor(t + 12)]")
+
+
+class TestWhatAReadIsMadeOf:
+    def test_a_read_whose_subscript_the_rule_writes_is_not_named(self) -> None:
+        # `save.DungUpg[0][floor(cache.DNSM.RNGdropIDdn2)]` is a different slot
+        # every time the rule writes `RNGdropIDdn2`, and `DungeonCalc.RNGdropID`
+        # writes it eleven times. Named and lifted to the top, the page said
+        # `while DungUpg_entry == -1` -- a loop whose test can never change,
+        # where the game re-reads a fresh slot on every pass.
+        text = (
+            "cache.DNSM.N = 1\n"
+            "save.A = save.DungUpg[0][floor(cache.DNSM.N)]\n"
+            "save.B = save.DungUpg[0][floor(cache.DNSM.N)]\n"
+            "cache.DNSM.N = 2\n"
+            "return save.DungUpg[0][floor(cache.DNSM.N)]"
+        )
+        assert "_entry" not in simplify(text)
+
+    def test_two_containers_sharing_a_prefix_are_two_containers(self) -> None:
+        # `save.AnvilPA` and `save.AnvilPAselect` are different things, and one
+        # is not inside the other -- but the first is a prefix of the second as
+        # a string. `AFKcode.AnvilPA` writes one and reads the other, so a text
+        # comparison refused a name it should have taken.
+        assert not _overwritten_path(
+            "floor(save.AnvilPAselect[3])", {"save.AnvilPA"}
+        )
+        assert _overwritten_path("save.AnvilPA[0][1]", {"save.AnvilPA"})
