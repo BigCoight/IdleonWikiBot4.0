@@ -18,6 +18,7 @@ from tree_sitter import Node
 from idleonwikibot.core.logic.engine_names import SCRIPT
 from idleonwikibot.core.logic.rewrite_base import (
     CACHE_CONTAINERS,
+    CACHE_NAME,
     CACHE_PREFIX,
     DATA_CONTAINERS,
     ENGINE_CALLS,
@@ -343,7 +344,7 @@ class Expressions(Idioms):
             if attribute in DATA_CONTAINERS:
                 return shown
             if attribute in CACHE_CONTAINERS:
-                return f"{CACHE_PREFIX}{shown}"
+                return f"{CACHE_PREFIX}{CACHE_NAME}"
             return f"{STATE_PREFIX}{shown}"
 
         if name.startswith("_customBlock_"):

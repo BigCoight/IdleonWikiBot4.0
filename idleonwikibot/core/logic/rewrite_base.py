@@ -57,6 +57,13 @@ DATA_CONTAINERS = frozenset({"CustomLists", "CustomMaps"})
 #: `DummyNumbersStatManager` and the game reads it under both names.
 CACHE_CONTAINERS = frozenset({"DNSM", "DummyNumbersStatManager"})
 
+#: What the cache is called on the page, whichever name the game reached for.
+#: **One thing gets one name.** Four rules read it both ways within themselves
+#: -- `DungeonStat.HP` sets `cache.DummyNumbersStatManager.PlayerHPmaxDN` and
+#: adds `cache.DNSM.DungeonStats.maxHp` two lines later -- and a reader has no
+#: way to know those are the same container.
+CACHE_NAME = "DNSM"
+
 #: JavaScript's own machinery, showing through as though it were a game rule.
 #: `f.call(this, x)` is how JavaScript invokes a function, and `Object.keys` is
 #: how it lists an object's keys; neither is a piece of Idleon. They were being

@@ -890,3 +890,24 @@ class TestAConstantIsWrittenOutExactly:
         assert plain_number(".37") == "0.37"
         assert plain_number("-.5") == "-0.5"
         assert plain_number("0x1F") == "0x1F"
+
+
+def test_the_cache_has_one_name_whichever_the_game_reached_for() -> None:
+    # The game reads its scratch cache under `DNSM` and under
+    # `DummyNumbersStatManager`. Four rules read it both ways within
+    # themselves -- `DungeonStat.HP` sets
+    # `cache.DummyNumbersStatManager.PlayerHPmaxDN` and adds
+    # `cache.DNSM.DungeonStats.maxHp` two lines later -- and a reader has no
+    # way to tell those are one container.
+    raw = (
+        b'r._customBlock_Demo = function (e, t, i) {'
+        b' a.engine.getGameAttribute("DummyNumbersStatManager").h.X = 1;'
+        b' return a.engine.getGameAttribute("DNSM").h.X; };'
+    )
+    tree = parse(raw)
+    for definition in find_definitions(tree):
+        if definition.name == "_customBlock_Demo":
+            rendered = Rewriter(raw).rewrite(definition.body).text
+            assert rendered == "cache.DNSM.X = 1\nreturn cache.DNSM.X"
+            return
+    raise AssertionError("no definition named _customBlock_Demo")
