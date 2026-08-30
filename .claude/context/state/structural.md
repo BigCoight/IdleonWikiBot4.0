@@ -162,13 +162,25 @@ repositories cannot disagree about it.
 **A module named `base.py` is skipped by the registry**, which is how an abstract
 repository stays out of discovery.
 
-## Two bugs worth not repeating
+## Three bugs worth not repeating
 
 **The asset-family report was not reproducible.** `_tables_near` returned a `set`
 feeding a `Counter`, and `most_common` breaks ties on insertion order — so
 **string hash randomisation reordered the report between runs of identical code
 over the same bundle.** Two runs produced different documents, which is
 indistinguishable from the game having changed. Now sorted and verified stable.
+
+**The sprite GIFs are not reproducible either, and it is a different cause.**
+Measured 2026-08-31 on 1.20c: two runs of unmodified code produce **590 GIFs of
+which 0 are byte-identical**, same sizes, first differing byte inside the global
+colour table. **`PYTHONHASHSEED=0` does not fix it** -- this is not the string-hash
+class above. `sprites/transparent_gif.py:98` invents the transparency colour with
+**unseeded `randrange`**, and `_adjust_palette` fills every unused slot of the
+256-entry table with it. Confirmed by measurement, not inference: seeding makes
+the same frames encode identically twice; unseeded they do not. **It is the only
+unseeded RNG in the codebase** -- every other use is `random.Random(20260829)` or
+seeded by name. Task 53 owns the fix; the two bugs share a symptom and nothing
+else, which is why the first one's fix did not catch it.
 
 **A narrowed `except` is the point of an `except`.** `Annotate._section` caught
 `Exception`: a resolver naming a section this build does not ship is not fatal
