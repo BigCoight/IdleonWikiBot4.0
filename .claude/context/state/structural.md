@@ -2,6 +2,59 @@
 
 **Measured, not estimated. Re-measure before trusting it.**
 
+## The narrative, removed 2026-08-30 (Task 44)
+
+**Measured before:** 411 marker occurrences across 159 of 546 package files --
+`decision N` 295, `Task N` 52, `2026-` 44, `the maintainer` 39 -- plus **221
+references to the 3.0 fork across 138 files**, which the brief's grep did not
+count and which was the larger half. `tests/` carried another 232 across 54 of
+its 80 files.
+
+**After:** four in the package and three in `tests/`, every one of them data
+rather than narrative:
+
+| Survivor | Why |
+| --- | ---: |
+| `checks/harness_oracle.py` x2, `checks/oracle.py` | the oracle recordings' own timestamps, which are what says how far apart the recordings and the save are |
+| `saves/save_slot_report.py` | a table heading naming the four saves by their dates |
+| `tests/test_port_coverage.py`, `tests/test_questions.py` x2 | literal strings inside test fixtures |
+
+**45 references to 3.0 survive and all are live**: `validate --reference` points
+at a real 3.0 export on disk, `port/` and `port_coverage` read a real 3.0 tree,
+`unread_sections` measures against it deliberately, and the JSON and TypeScript
+layouts mirror it so the two can be diffed.
+
+**The sweep: 305 files, 1,582 insertions against 1,691 deletions.** Formal is the
+target rather than short, so it is close to a wash -- what left was the story, not
+the specification.
+
+**The export is byte-identical across it.** 652 export files and 60 logic pages,
+exported from 1.20c before the first edit and again after the last, diff empty.
+That is the check that says Part One moved no behaviour.
+
+## The suite, 2026-08-30 (Task 44)
+
+| Run | Wall | Tests |
+| --- | ---: | ---: |
+| before, serial | 180s | 2,182 |
+| before, `-m "not slow"` | 134s | 2,162 |
+| `-n auto`, nothing else changed | 78s | 2,182 |
+| **now, the default** | **41s** | **2,182** |
+| **the fast loop**, `-m "not archive and not slow"` | **15s** | **2,108** |
+
+**86 tests are the entire cost.** The other 2,096 run in 15 seconds, which is why
+nothing is sampled.
+
+`test_monster_sheets` **62.5s -> 14.5s**, every one of its 9,976 sheet checks
+intact. `ImageCache()` was not the cause -- constructing one is 0.00s. The cost
+was three duplicate reads: `held()` reading all 50 captures' `data.json` once per
+test, a second full re-read inside one test's own loop, and 9,976 picture reads of
+226 distinct pictures.
+
+Distribution modes, three passes each on 24 cores: `load` **41/41/37s**,
+`loadfile` 57/57/58s, `loadscope` 60-74s.
+
+
 ## The layout, since decisions 102 and 169
 
 All the code is under `idleonwikibot/`; **the machinery is one level further

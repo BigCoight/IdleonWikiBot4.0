@@ -162,6 +162,27 @@ numeric type swallowed both as -1**.
 **A tome line's scaling number outside the five shapes 3.0 named is refused**,
 because the shape decides how the score is computed.
 
+## What the fork called the columns nobody has named
+
+**Moved here from the model docstrings, 2026-08-30 (Task 44).** These were the
+only record of them. A fork's field name is **weak evidence** — it is one reader's
+guess, made from the same data and with no more of the game's own word behind it
+than ours — but it is evidence, and the columns it names are the ones on
+`reports/questions-for-the-developer.md`. Kept so that a name arriving from the
+developer can be checked against what somebody else concluded.
+
+| Section, column | The fork's name | What 4.0 publishes |
+| --- | --- | --- |
+| `TaskDescriptions` col 2 | `extraStr` | `x1` |
+| `TaskDescriptions` col 4 | `descLine2` | `second_line` |
+| `TaskShopDesc`, six unnamed | `number1`, `number2`, `number3`, `text1`, `text2`, `extraStr` | `x1`–`x6` |
+| `IslandInfo` col 6 | `cloudsUnlocked`, typed numeric | `x1`, a string — two of 17 rows read `4.6.3` and `9.11` |
+| `PetStats`, five unnamed | `petId`, `x1`–`x4`, `unlockOrder` | the same neutral names |
+| `DropTable`'s own key | `subTable` | `name` — the relationship, not the thing |
+
+**Two class names went with them and are not lost**: `FishingTKItem` and
+`ACItem` are in `overrides/port_map.toml`'s rename table with the rest.
+
 ---
 
 ## Two findings about the tracker itself
