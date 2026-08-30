@@ -615,3 +615,138 @@ six things were settled before any of it was written.
 - `/commands/update` and `/changelog/data/ItemRepo` are both sub-pages. A nav
   that lit up only on an exact path would go dark exactly when you had navigated
   somewhere, which is when you most want to know where you are.
+
+---
+
+## The rule is the address (Task 45, 2026-08-30)
+
+**The rule itself is printed under the edit bullets, marked in place.** The
+maintainer, reading `exported/1.20c/changelog/logic/Sailing.md`: *"This changelog
+fails to show where these things changed, it just states that they do."*
+- **This dissolves the location problem rather than solving it.** A bullet cannot
+  say *where* without inventing a place -- decision 22 in the one form where the
+  reader will go and look and find nothing. Printing the rule with the changed
+  parts marked where they sit means no bullet has to.
+- **Once per rule, not once per edit**, inside a `<details>` that starts folded.
+  `BoatUpgCostQty` is 76 lines and eight rules changed on this patch; open, the
+  page is a wall.
+- Marking: **removed struck through, new bold, changed italic**, with colour
+  added on top as a `<span style>` the emphasis survives without. Strikethrough
+  carries "removed" on its own, which is what frees the two colours -- and what
+  makes the scheme work in a renderer with no colour at all. **Not git's `+`/`-`**,
+  the maintainer explicitly: the marks go on the text, so the rule still reads as
+  the rule.
+
+**The marked rule is a `<pre>` block with HTML emphasis, not markdown emphasis.**
+- A fenced code block renders no emphasis, so the fence has to go. **And the
+  moment it goes, the rule's own characters are markdown syntax**: `Have_ban_i`,
+  `"GODSHARD_SET"` and `save.OptionsListAccount[484]` all mean something to a
+  parser. Escaping the build's own text reopens a promise this project has
+  already narrowed once -- *the tokens are the build's own and in order, and only
+  a bracket can go*.
+- `<pre>` escapes `<`, `>` and `&` alone, and is the only container that keeps a
+  wrapped rule's alignment in a proportional-font renderer. GitHub strips `style`
+  and keeps `<b>`, `<i>` and `<s>`, so the three states survive there on the
+  emphasis alone.
+- Rejected: markdown `**`/`~~`/`_` with `&nbsp;` indentation inside `<code>`.
+  Renders acceptably and matches the settled spelling literally, but the raw
+  `.md` stops being readable and every underscore in the game's own names needs a
+  backslash.
+
+**The marking lives on the structure; how it is drawn is each renderer's business.**
+`MarkedRun` carries a state -- `same`, `added`, `removed`, `changed` -- and the
+text it covers. Markdown draws `<pre>` and tags, the terminal draws ANSI, the app
+draws its own tokens. Two renderers assembling the same sentence is how they come
+to disagree, and they already had: the app's template renders no `edit.beneath`
+at all, so a branch edit shows its reading and loses its reads.
+
+**A repeat count is counted off the marking, not off the term matcher.**
+- *"9 times"* on `BoatUpgCostQty` was true about the rendering and false about the
+  game -- three cost branches, each a ternary the compiler writes three times.
+  **The three branches do not have the same shape** (the compiler hoisted the
+  third's condition into its `elif`), so nine cannot be collapsed to three by
+  counting anything structural, and *"in all three cost branches"* would be a
+  derivation from one sample.
+- So the number is reported as **places**, not times, and the marked rule below it
+  shows every one. *Places* is a count of positions in the text, which is what the
+  number is; *times* reads as a count of events, which it is not.
+- **One computation, not two.** Counting marked runs -- merging runs separated
+  only by whitespace, since the display wrap splits one contiguous insertion
+  across lines -- gives **20 of 20 agreement on 1.20b -> 1.20c**, and 255 of 267
+  across four adjacent pairs.
+- **A run made only of brackets is not a change**, which is parity with what the
+  term matcher already does and what `tokens.PUNCTUATION` was written for.
+  Agreement without it is 239 of 267; with it, 255.
+- `TermEdit.repeats` **stays and is cross-checked** rather than deleted. The two
+  mechanisms agreeing is a real invariant, and a test over the archive makes the
+  day they stop loud rather than invisible.
+
+**A marked run is snapped out to bracket balance.**
+- Measured on the four rules where the marking and the term matcher land
+  differently: one produced `) + 86400 * max(0, save.OptionsListAccount[484] - 9`
+  -- **half an expression, which is exactly what `isolated` refuses in a bullet**
+  and had no business being highlighted as a finding either.
+- The bullet keeps the term matcher's fragment. The other two divergences are
+  balanced on both sides and merely anchored differently; one of them
+  (`RooCost`) is the marking's and is the better of the two, but neither is
+  wrong, and a rule that switched sources per case is a rule nobody can predict.
+
+**The terminal prints the marked rule under `--full`, not by default.**
+461 lines of rule for eight pages. The markdown page is where a reader goes to
+look; the terminal is where they scan, and `LogicDiff.render` already had the
+flag.
+
+**`exported/<version>/new/` is what a patch brought, and it is a view.**
+*"We should have a new folder, somewhere in generated that gives me the new logic
+functions, new images, new sprites, whatever is new in the patch."*
+- Beside that build's `repo/`, `list/`, `ts/`, `logic/`, `images/` and
+  `changelog/`, which is decision 116's shape. Written by `changelog`, because it
+  is the only command holding two captures -- and it therefore says which pair it
+  is a diff of, on the page, the way the changelog states its own.
+- **Every count is read from the comparisons that already ran.** Not a second
+  implementation: if it disagrees with the changelog, the changelog is right and
+  that is a defect.
+- **A picture with no name is still new.** 73 of this patch's 79 new assets have
+  no repository behind them, so a `new/` listing only named things would hide 92%
+  of a patch's art. The internal name is shown where there is no display name --
+  it is unique, and it is what the game's own code calls the file.
+- **A directory of copies, not a manifest of links.** 74 pictures, 269,110 bytes,
+  replaced whole each capture. A manifest is cheaper and needs something to open
+  it; copies are what "go and look" means.
+- **`new/images/` is gitignored.** The maintainer, 2026-08-30: *"I dont think its
+  fine to have the images freely accessable on github."* `index.md` and
+  `new.json` are tracked and carry every name, count and size; the links into
+  `new/images/` work on a checkout and are said on the page to be local. A dead
+  link nobody was warned about is the failure; a stated one is not.
+- **Sprites are reported as an answer, not as an empty list.** 1.20c brought one
+  new `sprite-*` asset and it is `Scenery3`; monster sheets are the `sprite-2-*`
+  family and this patch brought none. Listing only the sheets that cut cleanly
+  would hide a monster sitting one override line away, so the section says how
+  many arrived, how many produced animations, and how many did not.
+
+**190. A report names the pair it was asked about, not the one its inputs remember.**
+- `sections-diff 1.20b 1.20c` printed `Sections: 1.20a -> 1.20c`. `diff_manifests`
+  built its result from `old["version"]` inside each manifest -- the provenance
+  string -- where the other three comparisons all take `old_version=` and
+  `new_version=` arguments. **The comparison was right and the name was wrong**,
+  which is the more dangerous half: a reader has no way to detect it.
+- Checked all four; it was the only one.
+- **And the wrong label is not always another label.**
+  `generated/sections/1.20a/_manifest.json` records its version as
+  `25daf0ee63c5`, a bundle hash, so the same defect reached `changelog.md`'s
+  section 1 as `Sections: f189f5ea7665 -> 9772dd7f002f` under a page headed
+  `1.20b -> 1.20c`. Two names for one comparison, on one page.
+- Provenance is a property of an artefact and stays available as one. The
+  changelog index already has a column for it; it is not the report's title.
+
+**191. `bundle_for` asks the archive even when nothing was named.**
+- Bare `logic` resolved the *installed* build, named it by its hash, and then
+  looked for `generated/sections/9772dd7f002f`, which nothing writes. Its error
+  then suggested `extract --version 9772dd7f002f`, **which would have created
+  that directory and made the mess permanent** -- the suggestion was worse than
+  the failure.
+- One clause: `resolve(archive, label) if label is not None else (None, ...)`
+  never asked. Decision 172's Rule 4 was implemented in five commands of six
+  because the sixth took a different route to the same question.
+- The fallback to the installed build stays, for a label the archive does not
+  hold. What goes is reaching it *by default*.
