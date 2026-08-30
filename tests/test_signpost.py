@@ -1,7 +1,7 @@
 """Tests for the file whose name says which build a capture holds.
 
 A capture's directory is its hash, because the hash identifies a build and the
-label is an annotation (decisions 27 and 88). That makes renaming free and the
+label is an annotation. That makes renaming free and the
 archive unbrowsable, and the sweep is turning one hash-named directory into a
 hundred and fifty. The signpost buys the browsing back for a few hundred bytes.
 """
@@ -99,8 +99,8 @@ class TestTheArchiveKeepsItCurrent:
     def test_relabelling_renames_it_and_moves_nothing_else(
         self, tmp_path: Path
     ) -> None:
-        # Decision 88's property, checked rather than assumed: the artefacts do
-        # not move when a build is renamed. Only this file does.
+        # Checked rather than assumed: the artefacts do not move when a build
+        # is renamed. Only this file does.
         archive = Archive(tmp_path)
         directory = tmp_path / "399de2ced67d"
         directory.mkdir(parents=True)

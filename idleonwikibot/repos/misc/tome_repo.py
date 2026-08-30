@@ -19,8 +19,8 @@ class TomeRepo(Repository[Tome]):
 
     121 lines, and `NinjaInfo[32]` is a 121-long permutation saying where each
     one appears in the interface. A line missing from that list is placed after
-    every listed one rather than at zero, which is what 3.0 did and is the only
-    part of its handling worth keeping verbatim.
+    every listed one rather than at zero: placing it at zero would put an
+    unlisted line ahead of every listed one.
     """
 
     sections = ("Tome", "NinjaInfo")

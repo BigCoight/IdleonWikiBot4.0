@@ -2,18 +2,16 @@
 
 **Every rule this project shows goes through here**: the 1,070 pages
 `logic.markdown` writes, the rule browser the app serves, and the block
-`diff.whole` prints when a changed rule is shown whole. There were three
-renderers of one thing until Task 33 -- a width-based folder on the pages, this
-on the changelog, and the app printing the formula raw -- and the pages had the
-worst of it, one rule running to a single line of 3,552 characters.
+`diff.whole` prints when a changed rule is shown whole. **One renderer, not
+three**: a width-based folder on the pages, a second on the changelog and the app
+printing the formula raw is how one rule comes to run to a single line of 3,552
+characters in one place and read properly in another.
 
-**A line carries one read of the game's data or the player's save.** That is
-the maintainer's own rule. A formula in this game is a product of bonuses;
-giving each bonus its own line means a reader sees the bonuses, and it means an
-ordinary line diff can isolate an inserted one.
+**A line carries one read of the game's data or the player's save.** A formula in
+this game is a product of bonuses; giving each bonus its own line means a reader
+sees the bonuses, and it means an ordinary line diff can isolate an inserted one.
 
-What rides along and what gets its own line, from the maintainer's three
-worked cases:
+What rides along and what gets its own line:
 
 ===============================================================  ===========
 ``cache.DNSM.SailzArtiBonusL[25] = 2 * cache.DNSM.SailzArtiBonusL[25]``  one line
@@ -43,9 +41,9 @@ one line is the machine's grouping shown instead of the game's sum. See
 
 **``_rules.json`` is never touched.** It is what the logic diff compares and it
 is archived; reformatting it would make every capture taken before differ from
-every one after. Decision 52 describes that boundary, it cost 260 rules once,
-and a capture whose bundle Steam has overwritten cannot be re-derived to undo
-it.
+every one after, on every rule it touched -- a boundary that has cost 260 rules
+once already -- and a capture whose bundle Steam has overwritten cannot be
+re-derived to undo it.
 """
 
 from __future__ import annotations
@@ -158,8 +156,7 @@ def wrap(text: str, deep: bool = False, width: int = 0) -> str:
     wall broken down; a rule whose changed lines are being *paired* wants the
     two sides to break at the same places. Deepening the pairing cost
     `DamageDealed.Max` and `Spelunk.SpelunkingEfficiency` their term readings,
-    because the two builds' lines then split differently -- decision 163's
-    warning, in the place where it really applies.
+    because the two builds' lines then split differently.
 
     ``width`` folds anything still wider than that afterwards -- see
     :func:`_fold`. It is the backstop and not the rule: a line holding one read
@@ -188,8 +185,8 @@ def wrap(text: str, deep: bool = False, width: int = 0) -> str:
 def _without_note(line: str) -> tuple[str, str]:
     """A line and its span note, kept apart so the note is never broken.
 
-    Task 29 writes ``# walks save.ChestOrder[9..17]`` after a loop header. Wrap
-    it like anything else and a reader gets ``# walks save.ChestOrder[0..floor(``
+    A span note is written after a loop header -- ``# walks
+    save.ChestOrder[9..17]``. Wrap it like anything else and a reader gets ``# walks save.ChestOrder[0..floor(``
     with ``- 1]`` on the line below -- a comment cut in half, which is worse than
     a long one. ``#`` occurs nowhere in the 1,070 rendered rules, so finding one
     is unambiguous.
@@ -290,9 +287,8 @@ def _wrapped(line: str, deep: bool = False) -> list[str]:
 def _deepened(line: str, indent: str, depth: int = 0) -> list[str]:
     """One line broken inside its own brackets, if it still holds two reads.
 
-    **Conditional, not blanket**, and that is the whole of the difference from
-    what decision 163 measured and rejected. Recursing into every factor made
-    `KillPerKill` worse -- 2 marked lines became 5 -- because the two sides then
+    **Conditional, not blanket.** Recursing into every factor makes
+    `KillPerKill` worse -- 2 marked lines become 5 -- because the two sides then
     split differently and the compiler's right-nested sums never return to depth
     zero at the top level. Inside a bracket group they do, and the only lines
     that reach here are the ones the top-level pass left carrying two reads, so

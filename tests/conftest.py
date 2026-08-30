@@ -26,10 +26,9 @@ from idleonwikibot.paths import SECTIONS_ROOT
 def newest_capture_label() -> str:
     """The label of the archive's most recent capture -- not a pinned string.
 
-    Task 31: the corpus used to be named directly (``Version("1.19")``) in
-    over a dozen tests, and when 1.19 was destroyed (decision 140) every one
-    of them broke at once, because a lost capture and a lost *label* were the
-    same event. Asking the archive instead means the suite always exercises
+    **No test names a capture.** A label written into a test file over a dozen
+    times means a lost capture and a lost *label* are the same event, and every
+    one of those tests breaks at once. Asking the archive instead means the suite always exercises
     whatever is actually there, and a future loss or relabel costs one
     capture's worth of test data, not thirty tests.
 
@@ -95,9 +94,8 @@ def real_decipherer(newest_capture_label: str) -> Decipherer:
 
     Measured before repointing it: all 17 pass against ``1.20a`` and not one
     asserts a 1.19 value, which is what it means to say the argument never chose
-    the corpus. Task 31 moved thirty other tests onto
-    :func:`newest_capture_label` for the same reason and this fixture was the one
-    it missed.
+    the corpus. Every other test that needs a real build asks
+    :func:`newest_capture_label` for the same reason.
 
     Shared read-only -- nothing a test does to the returned ``Decipherer`` should
     carry meaning between tests, since every other test in the session sees the

@@ -3,13 +3,11 @@
 The one command that answers "is the tooling pointed at anything?" before any of
 the others is run, and now also "is this build already captured?".
 
-It used to end by saying the game carries no version number of its own and every
-other command therefore needs one given. **That was false**, and correcting it is
-part of decision 174: `RANDOlist` carries the release banner and the banner names
-the version. Measured across the whole archive -- 49 of 49 captures state one, 21
-matching their label exactly and 28 agreeing via a hotfix suffix, none silent and
-none ambiguous. So this reads it and prints it, beside the hash that is the real
-identity (decision 27).
+**The game does carry a version number of its own.** `RANDOlist` carries the
+release banner and the banner names the version. Measured across the whole
+archive -- 49 of 49 captures state one, 21 matching their label exactly and 28
+agreeing via a hotfix suffix, none silent and none ambiguous. So this reads it
+and prints it, beside the hash that is the real identity.
 
 What the bundle does not carry is the hotfix letter: `1.20b`'s bundle says
 `1.20`, exactly as `1.20`'s does, and correctly -- the letter is a human
@@ -75,8 +73,8 @@ def run(args: argparse.Namespace) -> int:
         print(f"captured     : yes, as {captured.label} ({captured.captured})")
     else:
         # The one thing worth acting on, so it is the last line and it says the
-        # whole command rather than a shape to fill in. Nothing needs naming any
-        # more -- `update` reads the build's own stated version (decision 174).
+        # whole command rather than a shape to fill in. Nothing needs naming:
+        # `update` reads the build's own stated version.
         print("captured     : NO -- this build is not in the archive")
         print()
         print("Capture it, and see what the patch changed:")

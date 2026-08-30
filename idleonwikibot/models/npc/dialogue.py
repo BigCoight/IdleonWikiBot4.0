@@ -33,10 +33,10 @@ class Quest(Model):
     """One of an NPC's quests.
 
     Identified by ``index`` -- which of the NPC's dialogue lines it is -- rather
-    than by its title. 3.0 keyed quests on the title and fell back to the word
-    `Filler` when a line had none, so two unnamed quests on one NPC collided.
-    Decision 113 settled the same question for boss attacks the same way: the
-    number is the identity the game gives, the name is an annotation.
+    than by its title. Keying quests on the title and falling back to the word
+    `Filler` when a line has none makes two unnamed quests on one NPC collide.
+    **The number is the identity the game gives; the name is an annotation** --
+    the same reading a boss attack gets.
     """
 
     index: Count

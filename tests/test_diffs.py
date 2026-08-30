@@ -68,8 +68,8 @@ def test_names_are_used_where_the_catalogue_has_one() -> None:
 
 
 def test_redrawn_art_keeps_both_hashes_for_the_app_to_fetch_by() -> None:
-    # Task 07's changelog view pulls the actual bytes through BlobStore.read, by
-    # digest -- render()/describe() never needed the hash, but the app does.
+    # The changelog's redrawn-art view pulls the actual bytes through
+    # BlobStore.read, by digest. render() and describe() never need the hash.
     result = diff_assets(
         [asset("a.png", "aaaa")], [asset("a.png", "bbbb")]
     )
@@ -167,7 +167,7 @@ def test_normalise_leaves_real_names_alone() -> None:
 
 
 class TestNotationCanonicalisation:
-    """Decision 40: a rule only reworded between builds must compare equal.
+    """A rule only reworded between builds must compare equal.
 
     The rewriter's notation changes -- flipping `9 > i` to `i < 9`, `&&` to `and`,
     `indexOf` to `in` -- would otherwise report a version captured before the
@@ -479,8 +479,8 @@ def test_a_fragment_whose_brackets_do_not_close_is_not_a_term() -> None:
 
 
 def test_a_rule_the_matcher_cut_through_is_read_off_its_line_diff() -> None:
-    # This shape fell back to the whole rule until Task 26. The token matcher
-    # does cut through it -- a `return` repeating a product gives back
+    # This shape falls back to the whole rule without the line diff. The token
+    # matcher does cut through it -- a `return` repeating a product gives back
     # `Royal(9) / 100) * (1 +` -- but the *wrapped line* diff lands on the whole
     # factor, and within one line pair the run has one place to go rather than
     # several. `KillPerKill` and `RooCatchFishQTY` are the two real cases, and
@@ -605,8 +605,8 @@ def test_the_same_term_added_in_two_places_is_one_finding_that_counts_them() -> 
 
 
 def test_a_count_the_marking_cannot_confirm_is_not_printed() -> None:
-    # Decision 22 in the place this task was about. Where the marked rule
-    # decomposes a change differently -- one run covering what the term matcher
+    # Where the marked rule decomposes a change differently -- one run
+    # covering what the term matcher
     # split into several fragments -- there is no number a reader could check
     # against the marks, so none is printed rather than one taken from the
     # matcher they cannot see.
@@ -644,7 +644,7 @@ class TestDroppingABracketLeavesAWordBoundary:
     `elif (t == 1):` reduced to `elif~ == 1:` while the same branch written
     without the bracket gave `elif ~ == 1:`, so two rules differing by exactly
     one bracket compared unequal -- in the function whose whole purpose is to
-    make them compare equal (decision 40). Substituting a space fails the other
+    make them compare equal. Substituting a space fails the other
     way, splitting `x):` into `x :`. The brackets are dropped as tokens and the
     line re-rendered, so both spellings reduce to one.
     """
@@ -707,8 +707,8 @@ class TestALabelThatNamesSeveralSlots:
 
 
 def test_the_marking_and_the_term_matcher_agree_on_how_many_places() -> None:
-    # The cross-check the maintainer asked for, 2026-08-30. `repeats` is the
-    # term matcher's count and the pages print the marking's; they are two
+    # The cross-check between the two counts. `repeats` is the term matcher's
+    # and the pages print the marking's; they are two
     # decompositions of one change and they agree wherever the marking has a run
     # that is the matcher's fragment. Where they stop agreeing, that is a defect
     # to look at rather than something to find out from a wrong number on a page.

@@ -14,10 +14,9 @@ class PetRepo(Repository[Pet]):
     No section of its own: this joins `PetStatRepo` to three `RANDOlist` entries
     that hold the shiny bonuses, and to the gene order.
 
-    Every hop is checked. 3.0 indexed all four lists by a pet's unlock order --
-    and the gene list by `unlockOrder - 1` -- with no bounds test at all, so a
-    pet added past the end of any of them would have taken another pet's bonus
-    or raised.
+    **Every hop is checked.** Indexing all four lists by a pet's unlock order --
+    and the gene list by `unlockOrder - 1` -- with no bounds test means a pet
+    added past the end of any of them takes another pet's bonus, or raises.
     """
 
     sections = ()

@@ -38,7 +38,8 @@ class TestColumns:
         assert upgrade.bonus == "Adds the Sneaking skill!"
 
     def test_undeclared_columns_are_simply_dropped(self) -> None:
-        # 3.0 carried these as filler1/filler2 fields into the exported JSON.
+        # Declaring them as filler1/filler2 carries them into the exported
+        # JSON.
         assert set(Upgrade.model_fields) == {"name", "cost", "bonus"}
 
     def test_columns_are_harvested_onto_the_class(self) -> None:
@@ -154,8 +155,8 @@ class TestFieldTypes:
         assert M.model_validate({"value": "0"}).value == 0
 
     def test_bad_number_raises_rather_than_becoming_minus_one(self) -> None:
-        # 3.0's Integer.validate returned -1 for anything unparseable, so bad
-        # data silently became a plausible-looking value.
+        # A numeric type returning -1 for anything unparseable turns bad data
+        # into a plausible-looking value, silently.
         class M(Model):
             value: Count
 
@@ -170,7 +171,8 @@ class TestFieldTypes:
         assert M.model_validate({"on": "0"}).on is False
 
     def test_unrecognised_flag_raises(self) -> None:
-        # 3.0 treated anything other than "1" as False.
+        # Treating anything other than "1" as False swallows a malformed
+        # value.
         class M(Model):
             on: Flag
 

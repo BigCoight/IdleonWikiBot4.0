@@ -18,7 +18,7 @@ class BaseItem(Model):
     Items that are only ever a name and a price -- bars, logs, leaves -- are
     exported as this and nothing more. Everything else is a subclass adding what
     its kind of item actually has, which is why there are twenty of them rather
-    than one model with sixty optional fields (decision 57).
+    than one model with sixty optional fields.
 
     ``typeGen`` is the discriminator: it is what the repository dispatched on to
     choose the subclass, so it is also what tells the TypeScript union which

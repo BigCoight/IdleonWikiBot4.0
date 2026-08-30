@@ -16,8 +16,8 @@ class FishPoolRepo(Repository[FishPoolEntry]):
 
     Keyed by pool and slot. `FishEquinox` lists `Fish13` in all four of its
     slots and `MotherlodeFISH` lists `Fish14` in all four of its, differing only
-    in what each slot requires -- so the fish is not an identity. 3.0 keyed on it
-    and lost six of its twenty rows to the collision without saying so.
+    in what each slot requires -- **so the fish is not an identity.** Keying on
+    it loses six of the twenty rows to the collision, silently.
 
     A fish keeps its internal name and no display name: `ItemDetailRepo` already
     resolves those, and a second copy is a second copy to drift.

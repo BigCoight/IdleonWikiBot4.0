@@ -10,8 +10,8 @@ class ActiveTalent(Model):
     """An attack move: its multipliers, its cost, and how it behaves while AFK.
 
     The game's own field names are kept for the four whose meaning nobody has
-    worked out -- `K`, `D`, `s` and `inputReq`. 3.0 kept them too. They are
-    single letters rather than positions, so the unnamed-column sweep cannot
+    worked out -- `K`, `D`, `s` and `inputReq`. They are single letters rather
+    than positions, so the unnamed-column sweep cannot
     address them: the section is a mapping, not rows.
     """
 

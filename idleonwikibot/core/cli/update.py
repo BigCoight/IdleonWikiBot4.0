@@ -8,10 +8,10 @@ taken apart.
 It takes no ``--inputs`` flag, unlike ``archive capture``: it is reading the
 installed build, so the inputs it has in hand are by definition that build's.
 
-**It takes no name either.** ``--label`` is gone (decision 172: *label* is our
-word for the annotation on a hash, and it leaked implementation into the command
-line) and ``--version`` replaces it as an *override* rather than a requirement
-(decision 174). A bare ``update`` reads the installed build, hashes it, and
+**It takes no name either.** There is no ``--label`` -- *label* is this
+project's word for the annotation on a hash, and it leaked implementation into
+the command line -- and ``--version`` is an *override* rather than a requirement.
+A bare ``update`` reads the installed build, hashes it, and
 either reports the capture that hash already has -- costing a hash and a
 sentence -- or names the new build out of ``RANDOlist`` and captures it.
 """

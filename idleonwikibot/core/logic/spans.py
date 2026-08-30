@@ -26,7 +26,7 @@ subscripts whose index has the loop-variable shape:
 Seven tenths of what looks like a loop variable is the argument the caller
 passed. ``save.Ninja[floor(t)]`` is one slot chosen by that argument, not a
 range, and a span there would be a confident wrong claim about what the rule
-reads -- decision 22's failure with arithmetic in front of it. Naming the input
+reads: a plausible wrong answer with arithmetic in front of it. Naming the input
 is what makes those readable, which is `logic.inputs`' job, not this one.
 
 So a span is written only where the tree proves it: the index holds exactly one
@@ -55,13 +55,12 @@ _SAVE_READ = re.compile(r"\bsave\.(\w+)\[")
 
 #: What separates a loop header from the note after it. `#` occurs nowhere in
 #: the 1,070 rendered rules, so it cannot be mistaken for anything the game
-#: wrote, and it is what a Python-like pseudocode reader expects (decision 39).
+#: wrote, and it is what a Python-like pseudocode reader expects.
 #:
-#: **One space, not four.** Decision 163 asserts that joining a wrapped line's
-#: pieces with a single space rebuilds it word for word, over every rule of the
-#: installed build -- which is what makes the wrapping a rewrapping rather than
-#: an edit. Any run of two or more spaces breaks that, wrapped or not. Four
-#: spaces read better and cost the invariant, so they went.
+#: **One space, not four.** Joining a wrapped line's pieces with a single space
+#: has to rebuild it word for word, which is what makes the wrapping a rewrapping
+#: rather than an edit. Any run of two or more spaces breaks that, wrapped or
+#: not. Four spaces read better and cost the invariant.
 COMMENT = " # "
 
 #: An index that is one variable, optionally offset by a literal and optionally

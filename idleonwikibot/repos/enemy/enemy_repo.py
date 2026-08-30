@@ -15,13 +15,14 @@ from idleonwikibot.repos.names import NameSource
 class EnemyRepo(Repository[Enemy]):
     """One entry per monster, keyed by its registration name.
 
-    An aggregator (decision 56): five repositories key off the same monster
+    An aggregator: five repositories key off the same monster
     name, and joining them here puts the decision about what a monster *is* in
     a place that can fail loudly, rather than leaving it to whoever reads the
     export.
 
-    3.0's version also carried the wiki note, which decision 3 drops. Every part
-    is optional and a missing one is not reported: only 18 monsters are bosses,
+    There is no wiki note: it comes from a repository this project does not
+    port. Every part is optional and a missing one is not reported -- only 18
+    monsters are bosses,
     145 have a navigation entry of 366, and a monster on no map is something the
     game's own tables disagree about rather than a fault in reading them.
     """

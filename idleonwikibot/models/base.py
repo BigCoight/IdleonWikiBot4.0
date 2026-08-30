@@ -1,8 +1,7 @@
 """The base model.
 
-3.0's ``IdleonModel`` did five jobs: parsing, diffing, JSON shaping, TypeScript
-code generation, and wiki rendering. Here the model is only data. Diffing,
-serialising and rendering live in their own modules and operate *on* models.
+**The model is only data.** Diffing, serialising and rendering live in their own
+modules and operate *on* models, rather than being five jobs on one class.
 
 Two behaviours remain on the model because they describe the data itself rather
 than what is done with it:
@@ -21,9 +20,9 @@ than what is done with it:
     What a reader should call my fields, and which of them a changelog leaves
     out. Both are exceptions rather than declarations: a label is only written
     where the field's own name reads badly, and nothing is hidden unless
-    somebody says so. 3.0's ``intToWiki`` listed every field a model rendered,
-    which meant a field nobody had listed changing was invisible; here the
-    declaration decides naming and order, never whether a change is shown, and
+    somebody says so. A declaration that lists every field a model renders makes
+    a change to a field nobody listed invisible; here the declaration decides
+    naming and order, never whether a change is shown, and
     what ``hide`` leaves out is counted in the report rather than vanishing.
 
 ``Meta.title``
@@ -34,11 +33,11 @@ than what is done with it:
     declared rather than derived because ``name`` is not reliably a name:
     ``Asset.name`` is the file's stem on 13,059 rows and disagrees with its own
     ``display_name`` on 5,252 of them, so a repository that guessed would head
-    thousands of rows with a filename (decision 22).
+    thousands of rows with a filename.
 
-Together they replace 3.0's ``shouldCompare``, ``compareKey``,
-``useCompareKeyName`` and the dead ``_overrideDict``. ``shouldCompare`` was
-misnamed: returning ``False`` meant "do not decompose me", not "do not compare me".
+Together they are the whole of what a model declares about itself. Nothing here
+is named for what it is not: a flag called ``shouldCompare`` whose ``False`` means
+"do not decompose me" is read as "do not compare me" by everybody.
 """
 
 from __future__ import annotations
@@ -206,9 +205,9 @@ class Model(BaseModel):
     def from_row(cls, row: list[Any], **extra: Any) -> Self:
         """Build from a positional game row.
 
-        3.0 mapped rows onto fields by declaration order, silently, so a column
-        inserted by a patch quietly shifted every later value into the wrong field.
-        Here the mapping is explicit and a short row is an error.
+        **The mapping is explicit and a short row is an error.** Mapping rows
+        onto fields by declaration order means a column inserted by a patch
+        shifts every later value into the wrong field, silently.
 
         Args:
             row: The split game row.

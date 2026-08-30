@@ -105,8 +105,8 @@ class SpecificItemRepo(Repository[BaseItem]):
     this is the items.
 
     An item whose ``typeGen`` no model claims is exported as a plain `BaseItem`
-    and the type is recorded as a problem (decision 79). 3.0 collected those in
-    a local set and printed it, which lost 41 items in 1.19 without a trace.
+    and the type is recorded as a problem. Collecting them in a local set and
+    printing it loses 41 items on 1.19 without a trace.
     """
 
     section_prefix = ITEM_SECTION_PREFIX
@@ -158,7 +158,7 @@ class SpecificItemRepo(Repository[BaseItem]):
 
         A table rather than a chain of twenty ``elif``s, so that adding a type
         is one line and a type appearing twice is a syntax error rather than an
-        unreachable branch. 3.0's chain had both problems.
+        unreachable branch. A chain of ``elif``s has both problems.
 
         Built per instance rather than at module level because half the entries
         are bound methods: the types that need a lookup in another repository.
@@ -248,8 +248,8 @@ class SpecificItemRepo(Repository[BaseItem]):
         """A card, named by the repository that owns the naming rule.
 
         The rule -- crystals, the ore collision, the two Ghosts -- lives in
-        `CardRepo` since decision 130, because `AssetRepo` reaches a card
-        through its artwork and needed the same answer.
+        `CardRepo` and not here, because `AssetRepo` reaches a card through its
+        artwork and needs the same answer.
         """
         internal_name = definition.detail.internal_name
         card = self.cards.get(internal_name.removeprefix("Cards"))

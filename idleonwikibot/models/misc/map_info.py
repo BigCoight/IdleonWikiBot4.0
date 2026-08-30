@@ -16,9 +16,9 @@ class MapInfo(Model):
     which nothing on the wiki reads and which are left undeclared rather than
     exported under invented names.
 
-    3.0's parser flattened a single-portal row differently from a multi-portal
-    one and needed a comment explaining the inconsistency. Here the section is
-    already the real nested structure, so both shapes read the same way.
+    The section arrives as the real nested structure, so a single-portal row and
+    a multi-portal one read the same way. A parser that flattens them differently
+    needs a comment explaining the inconsistency.
     """
 
     id: Count

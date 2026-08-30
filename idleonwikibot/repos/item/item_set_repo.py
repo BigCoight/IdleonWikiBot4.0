@@ -9,12 +9,12 @@ from idleonwikibot.repos.base import Repository
 from idleonwikibot.repos.item.specific_item_repo import SpecificItemRepo
 
 #: How many items must share a first word before it is a set rather than a
-#: coincidence. 3.0's number, kept: at three, ordinary adjectives start winning.
+#: coincidence. At three, ordinary adjectives start winning.
 MINIMUM_MEMBERS = 4
 
 #: First words that are never a set. `The` clears the threshold easily -- 19
 #: items begin with it on 1.20a -- and "the The set" is exactly the invented
-#: label decision 22 exists to refuse. 3.0 published it. English, not game data,
+#: label to refuse -- a set nobody named, named anyway. English, not game data,
 #: which is why it is here and not in an override.
 NOT_A_SET = frozenset({"the", "a", "an"})
 
@@ -59,7 +59,7 @@ class ItemSetRepo(Repository[ItemSet]):
 
         Asked of the item's own model rather than of its `typeGen` string: the
         20 subtypes are what decide this, and `SpecificItemRepo` has already
-        classified every row (decision 57).
+        classified every row.
         """
         return type(item).__name__ in {
             "ArmourItem",

@@ -10,11 +10,11 @@ They are stored under the bundle's short hash, never under a label, so renaming 
 capture touches no archived byte.
 
 The **derived artefacts** are what our code made of that bundle at the time.
-They are archived too (decision 97), which reverses decision 70's storage clause:
-an inputs-only capture has no at-the-time record at all, so every comparison
-touching it would silently be re-derived by whatever code happened to be current
--- the normalised mode decision 90 rejected. Measured, keeping them costs 25.7%
-on top of a capture already accepted at 45.6 MB.
+They are archived too. An inputs-only capture has no at-the-time record at all,
+so every comparison touching it is silently re-derived by whatever code happens
+to be current, and can no longer answer "what changed between these builds as we
+saw them". Measured, keeping them costs 25.7% on top of a capture already
+accepted at 45.6 MB.
 
 Capture reads what the pipeline has already written -- ``sections/<v>/`` and
 ``exported/<v>/`` -- rather than re-deriving any of it. That is deliberate: the
@@ -74,7 +74,7 @@ class GameInputs:
     """The two files the game ships, as read from the install.
 
     Both are wanted and only the bundle is required. A bundle handed over on its
-    own -- a prettified copy out of 3.0's ``codefiles/``, say -- has no pak beside
+    own -- a prettified copy of the bundle, say -- has no pak beside
     it, and that costs the art and nothing else.
     """
 
@@ -174,10 +174,9 @@ def check_stated_version(
     Steam, where the alternative evidence is a filename and a store page, that
     is the only route that can contradict the name somebody typed.
 
-    A disagreement stops the capture. The archive is the one place with no
-    second copy and it is committed now (decision 140), so a bundle filed under
-    the wrong label is a mistake that outlives every comparison made against it
-    -- decision 22's failure with a 43 MB payload.
+    A disagreement stops the capture. The archive is the one place with no second
+    copy, so a bundle filed under the wrong label is a mistake that outlives every
+    comparison made against it: a plausible wrong answer with a 43 MB payload.
 
     A version nobody can read does **not** stop it. That is not a
     disagreement, it is an absence, and the two are different findings: the
@@ -249,9 +248,9 @@ def capture(
     stated = check_stated_version(version, sections_root, label)
     roots = {"sections": sections_root / version, "exported": exported_root / version}
 
-    # A re-capture keeps whatever directory it already had. Six captures predate
-    # decision 88 and sit under their label; moving them would be renaming inside
-    # the one place with no second copy, for cosmetics.
+    # A re-capture keeps whatever directory it already had. A few early captures
+    # sit under their label rather than their hash; moving them would be renaming
+    # inside the one place with no second copy, for cosmetics.
     existing = archive.find(sha256)
     directory_name = existing.directory if existing is not None else sha256[:SHORT]
     destination = archive.root / directory_name
@@ -432,7 +431,7 @@ def _write_data(
 
     Written with the export's own encoder rather than minified: a capture is read
     as a diff, and 4.8 MB on one line is not a diff. Measured, the readable form
-    costs 11 KB more per version than minified -- see decision 33.
+    costs 11 KB more per version than minified.
     """
     try:
         merged = load_keyed(version, exported_root)

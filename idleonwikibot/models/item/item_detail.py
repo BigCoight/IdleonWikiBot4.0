@@ -26,9 +26,10 @@ class ItemDetail(Model):
             "registeredBy": "Consumable"
         }
 
-    3.0 could not see that structure. Its regex flattened every ``b.h.X = Y``
-    assignment in the function into one dictionary regardless of which sub-map it
-    belonged to, so ``common`` and ``consumable`` fields landed side by side.
+    **That structure has to be read, not flattened.** Taking every
+    ``b.h.X = Y`` assignment in the function into one dictionary regardless of
+    which sub-map it belongs to lands ``common`` and ``consumable`` fields side
+    by side.
     """
 
     internal_name: str
@@ -54,9 +55,9 @@ class ItemDetail(Model):
     #: labels are not validated against that list: a new one is a new source of
     #: items, not a bad row, and the coercion below tells them apart by whether
     #: the value is a number. A category label such as
-    #: ``"DUNGEON"`` or ``"TalentPoints"`` otherwise. 3.0 forced the whole field
-    #: through an integer type that returned -1 on failure, so all 82 items with a
-    #: label silently recorded a crafting level of -1.
+    #: ``"DUNGEON"`` or ``"TalentPoints"`` otherwise. Forcing the whole field
+    #: through an integer type that returns -1 on failure records a crafting
+    #: level of -1 on all 82 items with a label, silently.
     craft_category: str | None = None
 
     class Meta:

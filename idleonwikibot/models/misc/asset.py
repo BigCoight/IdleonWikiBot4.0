@@ -70,7 +70,7 @@ class Asset(Model):
         #: it catches art repainted at the same size. Measured on 1.19 -> 1.20,
         #: all 157 rows this page would show are among its 175 redrawn, and it
         #: finds 18 more. Declared rather than hidden -- the rows are counted
-        #: and the reader is told where they are (decision 147).
+        #: and the reader is told where they are.
         reported_by = {
             "size": "the assets comparison, which matches on content rather"
             " than on length"

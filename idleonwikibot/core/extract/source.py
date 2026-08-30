@@ -1,6 +1,7 @@
 """Read the game bundle straight out of the Steam install.
 
-3.0's workflow was manual: copy ``N.js`` out of the ``.asar`` by hand, drop it in
+The manual alternative is to copy ``N.js`` out of the ``.asar`` by hand, drop it
+in
 the project root, edit the version in ``pre_parsing.py``, run prettier over it, and
 only then parse. Here the bundle is read in place.
 
@@ -15,7 +16,7 @@ then, 4-byte aligned the file contents, at ``8 + header_size + offset``
 ===================  =========================================================
 
 Note that the shipped ``N.js`` is fully minified, unlike the prettified copies in
-3.0's ``codefiles/``. That makes no difference: the parser does not care about
+a prettifier. That makes no difference: the parser does not care about
 whitespace.
 """
 
@@ -227,10 +228,9 @@ def load_bundle(
             # An `app.asar` handed over as the bundle. Read what is in it rather
             # than the container: hashing the container produces a sha256 that
             # is not the build's identity, and since the identity is what the
-            # archive keys on (decision 27), the capture files a real build
-            # under a name nothing else will ever agree with. Two recovered
-            # builds were extracted this way on 2026-08-28 and one of them was
-            # reported as an unrecorded build when it was 1.20 all along.
+            # archive keys on, the capture files a real build under a name
+            # nothing else will ever agree with -- and the build is then
+            # reported as unrecorded when it is already held.
             return BundleSource(
                 data=inside,
                 origin=f"{bundle}!/{'/'.join(BUNDLE_PATH)}",

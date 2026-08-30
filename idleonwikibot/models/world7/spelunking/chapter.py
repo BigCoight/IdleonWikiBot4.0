@@ -34,7 +34,7 @@ class SpelunkingChapter(Model):
 
     `SpelunkChapters` is seven groups of bonus rows and nothing else -- the
     chapter names are not in the bundle. They come from
-    `overrides/spelunking_chapters.toml`, where 3.0 held them as a list in code.
+    `overrides/spelunking_chapters.toml` rather than a list in code.
     """
 
     index: Count

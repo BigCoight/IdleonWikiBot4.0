@@ -6,19 +6,18 @@ writes the lot to `exported/<version>/logic/`, which is also the artefact
 ``logic-diff`` compares -- old bundles cannot be re-fetched, so a version's rules
 have to be written out while its bundle is still to hand.
 
-**``--version`` names the build, and now fetches it.** It used to name only
-which sections supplied the annotator's names, while the bundle being parsed was
-whatever Steam had on disk -- so the morning after a patch,
-``logic --version 1.20 --markdown`` wrote the *new* build's rules into
-``exported/1.20/logic/`` under the old build's name, and nothing said so. That
-artefact is what ``logic-diff`` compares and what the archive keeps, and an
-archived capture cannot be regenerated: decision 90's shape exactly.
+**``--version`` names the build, and fetches it.** Naming only which sections
+supply the annotator's names, while the bundle being parsed is whatever Steam has
+on disk, is how ``logic --version 1.20 --markdown`` the morning after a patch
+writes the *new* build's rules into ``exported/1.20/logic/`` under the old
+build's name with nothing saying so. That artefact is what ``logic-diff``
+compares and what the archive keeps, and an archived capture cannot be
+regenerated.
 
-**The refusal that guarded it is gone, and this is the one command where that is
-safe** (decision 173). It refused because the label and the bundle could
-disagree; under decision 172 the label *is* how the bundle is chosen -- 
-``--version 1.19`` reads ``archive/bundles/59ac69500c88.js.gz`` -- so the two
-cannot disagree any more. The case was removed rather than the check.
+**There is no refusal guarding it, and this is the one command where that is
+safe.** A refusal is needed where the label and the bundle can disagree; here the
+label *is* how the bundle is chosen -- ``--version 1.19`` reads
+``archive/bundles/59ac69500c88.js.gz`` -- so the two cannot.
 
 What survives is the reporting: which bundle was read is printed before anything
 is written, every time. And a label the archive does not hold still falls back to
@@ -31,10 +30,10 @@ output -- printed or ``--markdown`` -- is unchanged; asking for it shows
 **two** kinds of name nobody has confirmed: a save slot, marked
 ``save.Holes[11 ?Bell extra calculations]`` rather than ``=``, and a rule's
 own input, marked ``save.Ninja[floor(?ninja)]`` rather than left as ``t``
-(decision 22: a proposal that looked confirmed would be worse than the bare
-letter or number it replaces). It can be combined with ``--markdown``, on the
-maintainer's explicit call, 2026-08-27 -- so ``_write_markdown`` prints a
-loud warning whenever it does, because that writes into
+-- a proposal that looked confirmed would be worse than the bare letter or
+number it replaces. It can be combined with ``--markdown``, so
+``_write_markdown`` prints a loud warning whenever it does, because that writes
+into
 ``exported/<version>/logic/``, which ``archive capture`` reads verbatim: a
 version captured before it is regenerated *without* the flag would bake
 marked proposals into an archived capture that can never be regenerated.
@@ -205,7 +204,7 @@ def _write_markdown(args: argparse.Namespace, decipherer: Decipherer) -> int:
     print(f"  index: {written[0]}")
     flagged = json.loads((destination / RESIDUE_FILE).read_text(encoding="utf-8"))
     # Reported like the extraction run reports its problems: a bad row does not
-    # sink the build, but the count is never left silent (decision 41). Every
+    # sink the build, but the count is never left silent. Every
     # category is printed, including the ones at zero -- a closed category has to
     # be visibly closed rather than merely absent.
     print(f"  engine residue    : {len(flagged)} rules still carry it")
@@ -218,9 +217,8 @@ def _write_markdown(args: argparse.Namespace, decipherer: Decipherer) -> int:
 def _report_spans(decipherer: Decipherer) -> None:
     """What the span pass wrote, and every way it declined to.
 
-    Decision 41's shape applied to a different pass: the refusals are the
-    honest ceiling, and a reader has to be able to tell "nothing here could be
-    resolved" from "the resolver stopped looking". Seven tenths of what looks
+    **The refusals are the honest ceiling.** A reader has to be able to tell
+    "nothing here could be resolved" from "the resolver stopped looking". Seven tenths of what looks
     like a loop variable is the rule's own input, so most of what is printed
     here is a pointer at `--with-proposals` rather than at a gap.
     """

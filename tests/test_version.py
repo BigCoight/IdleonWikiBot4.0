@@ -34,7 +34,7 @@ class TestLoading:
         assert version.section("JadeUpg") is version.section("JadeUpg")
 
     def test_missing_section_raises(self, sections_root: Path) -> None:
-        # 3.0 returned "" here, so a renamed section produced no data silently.
+        # Returning "" here makes a renamed section produce no data, silently.
         version = Version("2.35", sections_root)
         with pytest.raises(SectionNotFound, match="Nope"):
             version.section("Nope")
@@ -76,8 +76,9 @@ class TestIndependence:
     def test_two_versions_coexist(self, tmp_path: Path) -> None:
         """The whole point of Version being a value rather than class state.
 
-        3.0 could not do this: comparing meant parsing one version, deep copying
-        the result out, then overwriting the shared state with the other.
+        Shared class state cannot do this: comparing means parsing one version,
+        deep copying the result out, then overwriting the shared state with the
+        other.
         """
         for name, payload in (("2.34", [["old"]]), ("2.35", [["new"]])):
             directory = tmp_path / name

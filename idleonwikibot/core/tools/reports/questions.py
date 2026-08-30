@@ -69,7 +69,7 @@ from idleonwikibot.repos.version import Version
 #: The checkout, for the documents this tool reads and the two it writes.
 ROOT = paths.REPO_ROOT
 
-#: Where the generated reports live, since Task 40 split them from the manual.
+#: Where the generated reports live, kept apart from the hand-written docs.
 REPORTS = paths.REPORTS_ROOT
 
 #: The generated trees, named separately because they are not under :data:`ROOT`
@@ -85,10 +85,10 @@ SAVE_SLOT = re.compile(r"save\.(\w+)\[(\d+)\]")
 #: reading it back with a pattern is the regex-over-our-own-output the coding
 #: standard allows.
 #:
-#: Deliberately unanchored at the end. Task 35 added a save-correlation column
-#: after the hit count, and a pattern that insisted the row ended there would
-#: have read *no* rows and reported the list as empty -- which looks like every
-#: index having been identified.
+#: Deliberately unanchored at the end. A column added after the hit count would
+#: make a pattern that insisted the row ended there read *no* rows and report the
+#: list as empty -- which looks exactly like every index having been
+#: identified.
 UNKNOWN_ROW = re.compile(r"^\| `(\w+)` \| (\d+) \| ([^|]+?) \| (\d+) \|")
 
 #: A row of `reports/still-to-port.md`'s tables: repository, area, section, and
@@ -110,7 +110,7 @@ VALUE_LIMIT = 40
 FORBIDDEN = (
     re.compile(r"\b[A-Z]\w*Repo\b"),
     re.compile(r"\bdocs/"),
-    # Task 40 moved the generated reports out of `docs/` and into `reports/`.
+    # The generated reports live under `reports/`, not `docs/`.
     # Both spellings are refused and the old one is not dropped: `docs/` is
     # still a directory here, so a question naming it still names a file the
     # person being asked has no way to open.
@@ -263,7 +263,8 @@ def ragged_indexes(version: str) -> list[RaggedIndex]:
 
     Filters live against `overrides/section_indexes.toml` rather than trusting
     `reports/unknown-indexes.md` to be freshly regenerated -- that file needs the
-    3.0 fork and the bundle to rebuild, neither of which this generator has.
+    fork's source and the bundle to rebuild, neither of which this generator
+    has.
     """
     known = {
         (str(e["section"]), int(e["index"])): str(e["name"])

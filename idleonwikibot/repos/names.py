@@ -6,7 +6,7 @@ a human confirms or refuses it. **This is not that.** The game ships the name --
 ``babaMummy`` is ``King Doot``, ``slimeB`` is ``Glunko The Massive`` -- in seven
 tables it already extracts, and most repositories simply never read them. So this
 half is applied directly rather than proposed, and the firewall between the two
-halves is deliberate (decision 109).
+halves is deliberate.
 
 Two namespaces, and keeping them apart is the whole design
 ------------------------------------------------------------------
@@ -26,8 +26,8 @@ Internal id      As a monster                As an item
 
 That is not hypothetical. Six of the 52 are live in ``CompanionRepo`` today, so a
 flat map built items-first names six companions after gemstones -- confidently,
-on data that looks perfectly well behaved. It is decision 24's failure in a new
-place, and the fix is the same: say which namespace you are asking about.
+on data that looks perfectly well behaved. **Say which namespace you are asking
+about.**
 
 A repository declares that with :attr:`Repository.names_from`, and there is no
 "try one, fall back to the other" mode. A fallback is exactly how the wrong

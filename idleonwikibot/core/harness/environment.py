@@ -10,8 +10,8 @@ is a dictionary and a rule about what to do when it has no answer.
 they are deliberately not one:
 
 - The developer's cache (``DNSM``). Empty is *correct*: the game tests it with
-  ``hasOwnProperty`` before reading, which is the engine saying so itself
-  (decision 65), and every memoising rule starts by filling it in.
+  ``hasOwnProperty`` before reading, which is the engine saying so itself, and
+  every memoising rule starts by filling it in.
 - An attribute the save does not carry, such as the engine's own scratch --
   ``DummyList``, ``MonsterHP``, ``Player``. Nothing can supply these, an empty
   map is a guess, and an answer resting on one is **not a check**. The harness

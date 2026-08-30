@@ -8,10 +8,9 @@ ours.
 
 It came out of a wrong turn worth recording. The obvious route is to attach to
 the running client over the Chrome DevTools Protocol, which is what
-`idleon-efficiency`'s debug tool does. That was built and abandoned in the same
-session: it needs the maintainer's account logged in, it claims their idle time
-every run, it cannot go in the suite, and it is not reproducible. The maintainer
-asked whether the game's code could be isolated instead. It can.
+`idleon-efficiency`'s debug tool does. **That route is not taken**: it needs a
+person's account logged in, it claims their idle time every run, it cannot go in
+the suite, and it is not reproducible. The game's code can be isolated instead.
 
 ## How it works, and why each step is what it is
 

@@ -2,16 +2,13 @@
 
 The first stage of the pipeline, and the only one that reads JavaScript. It takes
 the bundle from the Steam install unless told otherwise, so there is no
-copy-it-out-of-the-asar step; 3.0 needed the file extracted by hand and run
-through prettier first.
+copy-it-out-of-the-asar step and nothing has to be run through prettier first.
 
 ``--version`` names **a build the archive holds**, and its archived ``N.js`` is
-what gets parsed (decision 172). That is new: it used to name only the directory
-the output went into, while the bundle read was whatever Steam had on disk -- so
-``extract --version 1.19`` the morning after a patch wrote the *new* build's
-sections under the old build's name, and nothing said so. ``logic`` had a guard
-against exactly that and this command had none, while being upstream of
-``export`` and all four diffs.
+what gets parsed. Naming only the output directory while reading whatever Steam
+has on disk is how ``extract --version 1.19`` the morning after a patch writes
+the *new* build's sections under the old build's name with nothing saying so --
+and this command is upstream of ``export`` and all four diffs.
 
 Resolving the label through the archive is what removes the case rather than
 refusing it: all 49 captures have their bundle, so naming one now gets one.

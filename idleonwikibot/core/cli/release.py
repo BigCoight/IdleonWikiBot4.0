@@ -3,7 +3,7 @@
 A worker never picks a number: it declares a level in a fragment, and the number
 is assigned here, on `main`, after the merge. That is collision-proof by
 construction rather than by locking -- work happens in parallel, but merging into
-`main` is a queue of one (decision 95).
+`main` is a queue of one.
 """
 
 from __future__ import annotations

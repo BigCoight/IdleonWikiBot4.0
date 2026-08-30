@@ -15,19 +15,18 @@
 
 **The inputs are the half that cannot be replaced.** Steam overwrites the bundle
 in place and a pak only exists for the build currently installed, so an input not
-archived on the day is gone. The derived directory beside it is kept as well
-(decision 97), because it is the record of what our code produced *at the time* --
-re-deriving it later from the bundle answers a different question, and a report
-that cannot tell the two apart is how a patch came to look like it changed 272
-cards when it changed one.
+archived on the day is gone. The derived directory beside it is kept as well,
+because it is the record of what this code produced *at the time*: re-deriving it
+later from the bundle answers a different question, and a report that cannot tell
+the two apart reports a patch that changed one card as having changed 272.
 
-Six captures predate decision 88 and live under their label rather than their
-hash. They are not moved: decision 71 keeps everything that already exists, and a
-register that records where each capture is does not need them all in one shape.
+A few captures live under their label rather than their hash. Nothing is moved to
+match: a register that records where each capture is does not need them all in
+one shape.
 
-Order in ``index.json`` is capture order and nothing sorts it. That is *when we
-looked*, and it stopped being *when the game shipped* on 2026-08-28, when 48
-builds were recovered from Steam in one afternoon. Which build came before which
+Order in ``index.json`` is capture order and nothing sorts it. **Capture order is
+when a build was looked at, not when it shipped** -- a recovery run can add fifty
+older builds in one afternoon. Which build came before which
 is :meth:`Archive.in_build_order`, and it comes off ``overrides/versions.toml``:
 the labels do not sort -- ``1.19`` is newer than ``2.35``, because the game was
 renumbered -- but that file is written oldest first and appended to, so its file
@@ -61,8 +60,7 @@ ITEM_CATEGORY = "Item"
 ENEMY_CATEGORY = "Enemies"
 
 #: Where a monster's sprite sheet and the animations cut from it live, under
-#: `Enemies/`. The maintainer, 2026-08-26: *"Enemies/Sprites/World, so
-#: Sprites/Category"*.
+#: `Enemies/`. The layout is ``Sprites/<category>``, one level under the world.
 SPRITES = "Sprites"
 
 #: Re-exported so callers that already import this module for `SPRITES` get the
@@ -74,11 +72,12 @@ ARCHIVE_ROOT = paths.ARCHIVE_ROOT
 #: The register.
 INDEX = "index.json"
 
-#: Where the content-addressed images live, relative to the archive root. Frozen
-#: since decision 98 -- read from, never written to.
+#: Where the content-addressed images live, relative to the archive root. Frozen:
+#: read from, never written to.
 BLOBS = "blobs"
 
-#: The game's own inputs, named by short hash (decision 88).
+#: The game's own inputs, named by short hash rather than by label -- a label
+#: is an annotation somebody applies, and can be changed or lost.
 BUNDLES = "bundles"
 PAKS = "paks"
 
@@ -153,8 +152,8 @@ class ArchivedVersion:
     def asset_categories(self) -> dict[str, Category]:
         """Which repository's subject each asset is a picture of, where one is.
 
-        The maintainer, 2026-08-26: *"use the repo to determine the folders"*.
-        Three routes, all from the archived export rather than a live build, so
+        The repository decides the folder. Three routes, all read from the
+        archived export rather than a live build, so
         this answers for a capture whose sections are long gone:
 
         * the filename **is** an item's internal name -- 2,412 images -- so it is
@@ -169,10 +168,10 @@ class ArchivedVersion:
 
         Item beats monster where both apply, which is not a tiebreak but the
         order `AssetRepo` already names in: 73 filenames are both an item id and
-        a monster id (decision 117's 52 ids, plus their scale variants), and the
-        picture the item route named is the item's icon.
+        a monster id -- 52 ids and their scale variants -- and the picture the
+        item route named is the item's icon.
 
-        **A bound row's own category is part of the answer** (decision 128), so
+        **A bound row's own category is part of the answer**, so
         `CardsA0.png` reads `Cards/Blunder Hills` rather than `Cards`. Only a
         binding with a `key` template contributes one: an offset binding indexes
         the *ordered* export, which keeps the placeholders the keyed export drops,
@@ -268,9 +267,10 @@ class Archive:
     def versions(self) -> VersionTable:
         """Where this archive's labels live.
 
-        The real archive uses the committed table under ``overrides/``, which is
-        decision 88's whole point: the labels are then held somewhere git can
-        protect, while ``archive/`` is gitignored.
+        The real archive uses the committed table under ``overrides/``, so the
+        labels are held somewhere git can protect while ``archive/`` is
+        gitignored. That is the point of naming captures by hash: the identity is
+        in the archive, the names are in the repository.
 
         **A scratch archive gets a table of its own, beside it.** A test or a
         throwaway root that shared the project's table could rename a real
@@ -289,7 +289,7 @@ class Archive:
 
     @property
     def blobs(self) -> BlobStore:
-        """The frozen image store. Read from; never added to (decision 98).
+        """The frozen image store. Read from; never added to.
 
         Its contents are the bytes the pak stored, which are compressed. Read one
         through :func:`store.images.picture_bytes` rather than directly, or the
@@ -303,8 +303,8 @@ class Archive:
     def signpost(self, sha256: str) -> Path | None:
         """Refresh the file whose *name* says which build a directory holds.
 
-        A capture's directory is its hash and stays that way (decision 88), so
-        this is what makes the archive browsable: `1.20.md` beside the
+        A capture's directory is its hash and stays that way, so this is what
+        makes the archive browsable: `1.20.md` beside the
         artefacts, renamed when the build is renamed. See :mod:`store.signpost`.
 
         Returns the file written, or None when the build has no name or no
@@ -399,12 +399,11 @@ class Archive:
     def in_build_order(self) -> list[VersionEntry]:
         """Every capture, oldest build first, and not in capture order.
 
-        Capture order was "the only usable order" while every capture was made
-        the day its build shipped. It stopped being one on 2026-08-28, when 48
-        builds were recovered from Steam and re-captured in an afternoon: the
-        register now runs ``1.20b, 1.20, 1.20a, 1.19b ... 1.00``, so "the one
-        before" named ``1.00`` and a bare ``changelog`` reported ``1.00a`` next
-        to ``1.00``.
+        **Capture order is not build order.** It reads as one only while every
+        capture is made the day its build ships; a recovery run re-captures fifty
+        builds in an afternoon and the register then runs ``1.20b, 1.20, 1.20a,
+        1.19b ... 1.00``, where "the one before" is ``1.00`` and a bare
+        ``changelog`` compares ``1.00a`` against ``1.00``.
 
         The labels are not the order either -- ``1.19`` is newer than ``2.35``,
         because the game was renumbered. But ``overrides/versions.toml`` is
@@ -542,12 +541,11 @@ class Archive:
     def register(self, entry: VersionEntry) -> None:
         """Put a capture in the register, named or not.
 
-        Split out of :meth:`record` because a capture with no label used to skip
-        that method entirely and so never reached the register at all: it wrote
-        every one of its artefacts, its bundle and its pak, and left no row
-        saying they were there. Two builds recovered from Steam on 2026-08-28
-        landed that way -- 19 MB each on disk and invisible to `archive list`,
-        to the sweep's resume, and to the naming pass that reads the register.
+        Separate from :meth:`record` so that **a capture with no label still
+        reaches the register.** One that does not is 19 MB of artefacts, bundle
+        and pak on disk with no row saying they are there -- invisible to
+        `archive list`, to the sweep's resume, and to the naming pass that reads
+        the register.
 
         Being in the register is a fact about what the archive holds. Having a
         name is a fact about what somebody has decided to call it, and the
@@ -583,7 +581,7 @@ class Archive:
         """Remove one capture from the register, without a hand-edit.
 
         The register row and the derived directory both regenerate from the
-        archived bundle, which is what decision 97 keeps them alongside. The
+        archived bundle, which is why they are kept alongside it. The
         bundle and the pak regenerate from nothing at all, so they are left where
         they are and reported, unless ``inputs`` explicitly asks otherwise.
 
@@ -709,10 +707,9 @@ def _worlds(data: dict[str, Any]) -> dict[str, str]:
 def _item_type(items: Any, internal_name: str) -> str:
     """The item's own ``Type`` -- ``Helmet``, ``Monster Drop``, ``Boost Food``.
 
-    The maintainer, 2026-08-26: *"item categories should be by their nice type
-    field, if it exists"*. It is nice: 2,458 items carry it, already title-cased
-    and already the words a player would use, so `Item/` becomes a hundred-odd
-    readable folders instead of 2,119 files in one.
+    The item's own type field is the category where it has one: 2,458 items carry
+    it, already title-cased and already the words a player would use, so `Item/`
+    becomes a hundred-odd readable folders instead of 2,119 files in one.
 
     Empty where the item has none, and the picture then sits in `Item/` itself.
     Inventing a folder for it would be a claim the data does not make.

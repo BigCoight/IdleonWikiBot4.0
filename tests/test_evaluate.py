@@ -144,8 +144,8 @@ class TestBundleFormats:
     """The bundle's formatting changed between 2.28 and 2.35.
 
     Older builds emit one comma-expression of parenthesised assignments where newer
-    ones emit separate statements. 3.0's regex required the older shape's trailing
-    `)` and crashed outright on the newer bundles. Both must parse to the same data.
+    ones emit separate statements. A pattern requiring the older shape's trailing
+    `)` crashes outright on the newer bundles. Both must parse to the same data.
     """
 
     def test_comma_expression_of_parenthesised_assignments(self) -> None:

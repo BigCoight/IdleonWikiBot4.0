@@ -35,7 +35,7 @@ from idleonwikibot.repos.version import Version
 
 ROOT = paths.REPO_ROOT
 
-#: Where the generated reports live, since Task 40 split them from the manual.
+#: Where the generated reports live, kept apart from the hand-written docs.
 REPORTS = paths.REPORTS_ROOT
 
 #: `getGameAttribute("CustomLists").h.HolesInfo[42]` survives minification as a
@@ -56,7 +56,7 @@ class Entry:
     #: the evidence this tool is actually looking for.
     rules: set[str] = field(default_factory=set)
     #: Enclosing functions, which the compiler may have renamed. Weaker evidence
-    #: than :attr:`rules`, and filtered accordingly -- decision 22.
+    #: than :attr:`rules`, and filtered accordingly.
     functions: set[str] = field(default_factory=set)
     #: How many times it is read anywhere. Read once is usually not a table.
     hits: int = 0
@@ -309,7 +309,7 @@ def _correlation(
 
     The question this file asks is *what indexes a row*, and a save row of the
     same length in a similarly named container is a candidate answer to it. It
-    is a candidate and never more: decision 24 says a size coincidence is not
+    is a candidate and never more, because a size coincidence is not
     evidence, and this is a size coincidence with a name test bolted on.
 
     Measured on the current build: of the 34 unknown indexes, 20 match twenty or

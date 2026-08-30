@@ -1,7 +1,8 @@
 """Render an expression node: literals, operators, member access, calls.
 
-Split out of one 729-line class by node category (decision 110's read-in
-argument). The handlers are found by name -- :meth:`NodeRenderer._node` looks up
+One class per node category rather than one of 729 lines, so a reader opens the
+file for the kind of node they are chasing. The handlers are found by name --
+:meth:`NodeRenderer._node` looks up
 ``_n_<node type>`` on ``self`` -- so which module a handler lives in is invisible
 at the call site, and the grouping is free to follow what a person would look for.
 
@@ -109,8 +110,7 @@ class Expressions(Idioms):
         engine = self._receiver(constructor)
         if engine:
             # `new l()` is a `haxe.ds.StringMap` because the bundle registers it
-            # as one, so this is a reading rather than a guess -- which is what
-            # takes it out of decision 22's reach.
+            # as one, so this is a reading rather than a guess.
             return f"new {engine}({args})"
         name = self._node(constructor) if constructor is not None else "?"
         return f"new {name}({args})"
@@ -223,8 +223,8 @@ class Expressions(Idioms):
                 # `!Utils.contains(x, y)` is `y not in x`. Printed here rather
                 # than as `!y in x`, which is a different claim: `!` binds to
                 # the left operand and the sentence comes out saying the wrong
-                # thing. The same shape `.indexOf` already had (decision 61's
-                # sibling in `rewrite_idioms._index_test`), one call along.
+                # thing. The same shape `.indexOf` already has in
+                # `rewrite_idioms._index_test`, one call along.
                 return negated
         if operator == "!":
             # `not` is the word the page uses everywhere else -- `not in`,
@@ -408,7 +408,7 @@ class Expressions(Idioms):
         """A call on a class the bundle names, printed as what it is.
 
         Two of Stencyl's utilities have a settled reading and are given it, on
-        the same proof Task 11 used for `.indexOf`: the bundle's own
+        the same proof `.indexOf` is given one: the bundle's own
         ``Utils.contains`` is a loop comparing each element and returning a
         boolean, and ``Utils.mapCount`` counts ``Object.keys(x.h)``. Read in the
         bundle rather than guessed from the name.

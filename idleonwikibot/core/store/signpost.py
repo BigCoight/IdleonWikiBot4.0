@@ -1,10 +1,10 @@
 """The one file in a capture that says, in its name, which build this is.
 
 A capture's directory is the first twelve characters of its bundle's sha256,
-because the hash is what identifies a build (decision 27) and the label is an
-annotation that lives in `versions.toml` (decision 88). That is right and stays:
-renaming a build touches no archived byte, and a re-capture under a corrected
-name cannot leave two directories for one bundle.
+because the hash identifies a build and the label is an annotation that lives in
+`versions.toml`. That is what makes renaming a build touch no archived byte, and
+what stops a re-capture under a corrected name leaving two directories for one
+bundle.
 
 It is also unbrowsable. `archive/399de2ced67d/` says nothing to a person
 scrolling the repository, and the depot sweep is turning one such directory into
@@ -14,12 +14,8 @@ So each capture carries a signpost: an otherwise empty markdown file **named
 after the label**, `1.20.md`, sitting beside the artefacts. The name is the
 whole point -- a directory listing answers the question without opening
 anything. Renaming a build renames this file and nothing else, which costs a few
-hundred bytes rather than the nineteen megabytes a directory move would, so
-decision 88's property survives intact.
-
-The maintainer's design, 2026-08-28, offered three ways to make the archive
-browsable and taking none of them: keep the hash, and leave a stub in the
-directory that says the version.
+hundred bytes rather than the nineteen megabytes a directory move would, so the
+hash stays the directory name.
 """
 
 from __future__ import annotations
@@ -60,9 +56,9 @@ def _text(entry: VersionEntry, label: str) -> str:
     """What the signpost says once somebody opens it.
 
     The re-fetch command is the reason this has a body at all. A capture holds
-    the bundle and the pak, but if those ever go the way the archive went on
-    2026-08-28, the manifest id is what gets them back -- and it should be
-    readable from inside the thing it would restore.
+    the bundle and the pak, but if those are ever lost the manifest id is what
+    gets them back -- and it should be readable from inside the thing it would
+    restore.
     """
     rows = [
         ("bundle sha256", entry.sha256),

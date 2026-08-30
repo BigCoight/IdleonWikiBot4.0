@@ -4,7 +4,7 @@ The CLI's standing claim was that the game reads its version from the server and
 so a name must be supplied. Measured across the whole archive on 2026-08-29, that
 is false: **49 of 49 captures state a version in `RANDOlist` -- 21 matching their
 label exactly, 28 agreeing via a hotfix suffix, none silent, none ambiguous.**
-Decision 174 rests on that measurement and these tests pin what it turns on.
+Deriving a build's name rests on that measurement, and these tests pin it.
 
 The dangerous half is the lettering, so most of this file is about when it is
 *refused*. A wrong letter is a claim about where a build sits in the sequence,
@@ -73,7 +73,7 @@ class TestTheLetterIsInferred:
 
 
 class TestTheLetterIsRefusedWhereOrderIsNotKnown:
-    """`letter=False` is the whole of decision 175, and it is the safe default.
+    """`letter=False` is the safe default and the whole of the refusal.
 
     `update` reads the *installed* build, which is by definition the newest
     thing Steam has, so "the next unused letter" is a fact there. Everywhere
@@ -101,8 +101,8 @@ class TestTheLetterIsRefusedWhereOrderIsNotKnown:
 
 class TestABuildThatSaysNothing:
     def test_it_is_refused_rather_than_guessed_at(self, tmp_path: Path) -> None:
-        # Decision 22 at the level of a whole build: a plausible label on a
-        # capture is worse than no label, because the archive is committed and
+        # A plausible label on a capture is worse than no label, because the
+        # archive is committed and
         # every comparison made afterwards inherits it.
         with pytest.raises(CannotName) as caught:
             derive(_archive(tmp_path, "1.19"), [["PatchNotesInfo"], ["V1.00"]], letter=True)

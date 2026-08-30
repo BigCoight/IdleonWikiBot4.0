@@ -6,9 +6,9 @@ package finds the zero-argument functions that return data tables, evaluates the
 narrow subset of JavaScript they use, and writes one file per section under
 `generated/sections/<version>/`.
 
-Two properties are load-bearing. **Sections are discovered, never listed**: 3.0
-carried a hand-maintained registry and silently lost 481 items when
-`ItemDefinitions6` appeared. And **a candidate that cannot be evaluated is
+Two properties are load-bearing. **Sections are discovered, never listed** -- a
+hand-maintained registry loses 481 items silently the day `ItemDefinitions6`
+appears. And **a candidate that cannot be evaluated is
 recorded as failed with its reason**, never skipped, so a section a patch breaks
 shows up in the report instead of quietly becoming absent.
 

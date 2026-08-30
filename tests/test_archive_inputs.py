@@ -1,8 +1,8 @@
 """The archive's inputs, the version table, and the release counter.
 
-Task 16's half of the archive: what a capture keeps of the game's own files, why
-the label is data rather than a directory name, and how a version number gets
-assigned without two branches ever fighting over one.
+The archive's inputs half: what a capture keeps of the game's own files, why the
+label is data rather than a directory name, and how a version number gets assigned
+without two branches ever fighting over one.
 """
 
 from __future__ import annotations
@@ -130,9 +130,8 @@ def test_an_archived_input_is_never_overwritten(tmp_path: Path) -> None:
 
 
 def test_a_capture_keeps_its_derived_artefacts_as_well(tmp_path: Path) -> None:
-    # Decision 97. An inputs-only capture has no at-the-time record at all, so
-    # every comparison touching it would be re-derived by whatever code is
-    # current -- which is the normalised mode decision 90 rejected.
+    # An inputs-only capture has no at-the-time record at all, so every
+    # comparison touching it is re-derived by whatever code is current.
     bundle = b"var N = 1;"
     extract(tmp_path / "sections", "1.21", sha256=digest_of(bundle, 64))
     archive = archive_at(tmp_path)
@@ -200,8 +199,8 @@ def test_a_recapture_does_not_undo_a_hand_corrected_label(tmp_path: Path) -> Non
     # the same bundle must not quietly rename it back.
     #
     # The correction is `1.21a` rather than the `1.21-hotfix` this used: the
-    # labelling scheme the maintainer set on 2026-08-28 gives the first build of
-    # a release no letter and every one after it a single letter, and
+    # labelling scheme gives the first build of a release no letter and every
+    # one after it a single letter, and
     # `VersionTable` now refuses anything else. The label here is incidental to
     # what the test asserts, so it moved to a valid one.
     table = VersionTable(tmp_path / "versions.toml")
@@ -374,8 +373,8 @@ def test_a_shared_display_name_is_disambiguated_by_the_internal_name(
 
 def test_an_unnamed_image_falls_back_to_its_internal_name(tmp_path: Path) -> None:
     # 76.1% of images have no display name. The internal name is unique across
-    # all 17,440, it is what the game's own code calls the file, and decision 22
-    # forbids inventing something that reads better.
+    # all 17,440, and it is what the game's own code calls the file. Inventing
+    # something that reads better is a name nobody can look up.
     assets = [{"id": "assets/data/Ccards27.png", "kind": "IMAGE", "hash": "aa"}]
     result = export_images(
         assets,
@@ -485,9 +484,9 @@ def test_a_report_states_which_artefacts_it_compared(tmp_path: Path) -> None:
 def test_a_comparison_across_format_versions_warns_and_one_within_does_not(
     tmp_path: Path,
 ) -> None:
-    # Decision 96's whole payoff. Task 09 added two fields to the card model
-    # after 1.19 was archived and the next report said `CardRepo: +1 ~272` when
-    # the game had changed one card.
+    # The format version's whole payoff. Two fields added to the card model
+    # after a capture is archived make the next report say `CardRepo: +1 ~272`
+    # when the game changed one card.
     from idleonwikibot.core.store.report import Changelog
 
     archive = archive_at(tmp_path)
@@ -733,7 +732,7 @@ def test_rederiving_a_capture_with_no_bundle_raises(tmp_path: Path) -> None:
 
 
 def test_a_legacy_register_row_still_reads(tmp_path: Path) -> None:
-    # An index written before decision 88 names its directory by label and
+    # An older index names its directory by label and
     # carries no `directory` key. Reading that shape rather than migrating it is
     # what lets an older archive still answer.
     archive = archive_at(tmp_path)
@@ -843,7 +842,7 @@ def test_two_families_may_not_land_in_one_directory(tmp_path: Path) -> None:
 
 
 # ----------------------------------------------------------------------
-# the reconciliation (decision 127)
+# the reconciliation
 # ----------------------------------------------------------------------
 
 
@@ -911,8 +910,8 @@ def test_a_catalogued_image_in_none_of_the_three_lists_is_refused() -> None:
 def test_a_second_copy_the_game_spells_differently_is_left_out(
     tmp_path: Path,
 ) -> None:
-    """The maintainer, 2026-08-26: the `Cards*` families are the 1x version of
-    `2Cards*` -- *"just bad naming on the developer"*.
+    """The `Cards*` families are the 1x version of `2Cards*`, and the game is
+    simply inconsistent about saying so.
 
     Nothing in either filename says so, so this cannot be a rule over the
     names. It is written down, and the index says which of the two spellings
@@ -929,8 +928,7 @@ def test_a_second_copy_the_game_spells_differently_is_left_out(
 
 
 def test_an_item_picture_is_filed_under_the_items_own_type(tmp_path: Path) -> None:
-    """The maintainer, 2026-08-26: *"item categories should be by their nice
-    type field, if it exists"*.
+    """An item's category is its own type field, where it has one.
 
     It is nice -- already title-cased and already the words a player uses -- so
     `Item/` becomes a hundred readable folders rather than 2,119 files in one.

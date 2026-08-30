@@ -1,12 +1,11 @@
 """Evaluate the JavaScript subset the game bundle uses for its data.
 
-This replaces the string-slicing helpers of 3.0 (``getFromSplitArray``,
+This replaces string-slicing helpers (``getFromSplitArray``,
 ``getFromArrayArray``, ``getFrom4dArray``, ``strToArray`` and the placeholder-swap
 hacks inside them). Rather than guessing at structure with regular expressions, we
 walk the tree-sitter parse tree and evaluate it.
 
-The subset is deliberately small. A survey of the 115 data functions registered by
-3.0 found:
+The subset is deliberately small. Measured over 115 data functions:
 
 ===========================================  =====
 ``return [ ...literals... ]``                   97

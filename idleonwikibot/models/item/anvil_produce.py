@@ -18,7 +18,7 @@ class AnvilProduce(Model):
 
     #: Position in the section, from 1, as the interface numbers them.
     slot: Count = 0
-    #: The produced item's shipped name (decision 109).
+    #: The produced item's shipped name.
     display_name: ShippedName = None
 
     class Meta:

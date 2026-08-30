@@ -14,10 +14,10 @@ class TrapBoxTime(Model):
         [3600, 2, 4, 1]
 
     The third column is a multiplier and the fourth says which one it is: 0 for
-    experience, 1 for shiny chance. 3.0 spread it across two fields and left the
-    other at zero, which reads as "no shiny bonus" rather than "this row is not
-    about shininess". That shape is kept -- it is what the wiki template
-    consumes -- but the flag is validated rather than assumed, because a third
+    experience, 1 for shiny chance. Spread across two fields with the other left
+    at zero, that reads as "no shiny bonus" rather than "this row is not about
+    shininess". The two-field shape is what the wiki template consumes and is
+    kept, but the flag is validated rather than assumed, because a third
     kind of multiplier would otherwise silently become a row of zeroes.
     """
 

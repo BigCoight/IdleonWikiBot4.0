@@ -17,10 +17,9 @@ class CardItem(BaseItem):
     monster's or item's name with " Card" after it, which is why the name is
     supplied by the repository rather than read from the entry.
 
-    ``dropChance`` is optional and means what it says. 3.0 published 1 -- a
-    hundred per cent -- for the 51 cards no table gives a chance for, which
-    reads as "guaranteed" rather than "nobody has established where this comes
-    from" (decision 84).
+    ``dropChance`` is optional and means what it says. Publishing 1 -- a hundred
+    per cent -- for the 51 cards no table gives a chance for reads as
+    "guaranteed" rather than "nobody has established where this comes from".
     """
 
     card_data: Card | None = None

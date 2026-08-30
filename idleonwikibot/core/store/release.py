@@ -8,19 +8,18 @@ That is collision-proof by construction rather than by locking. Work happens on
 parallel branches, but merging into ``main`` is a queue of one, so version
 assignment sits at the only point in the workflow that is already serialised.
 Reserving a number up front fails instead: merge order is not work order, and an
-abandoned branch would burn a number forever. It is the same shape as this
-project's decision numbering, and for the same reason -- two workers once both
-claimed decision 46.
+abandoned branch would burn a number forever. Merging into ``main`` is a queue
+of one, so assigning at merge cannot collide and reserving up front can.
 
 One file per task, so git never has to merge anything. Distinct filenames merge
 cleanly every time; a worker that edits ``RELEASES.md`` from a branch reintroduces
 exactly the conflict this avoids.
 
-The **format version** is a second, independent counter (decision 96). It answers
-the one question a commit hash cannot: did the *shape* of the exported data
-change. Most commits do not touch a model, so a commit hash would raise a false
-alarm nearly every time; a format version raises one only when a comparison
-across it would report our own models as the game's.
+The **format version** is a second, independent counter. It answers the one
+question a commit hash cannot: did the *shape* of the exported data change. Most
+commits do not touch a model, so a commit hash would raise a false alarm nearly
+every time; a format version raises one only when a comparison across it would
+report this project's own models as the game's.
 """
 
 from __future__ import annotations
@@ -86,7 +85,7 @@ class ReleaseResult:
     previous: str
     #: The shape counter, bumped only when the exported data's keys change. Two
     #: captures with different values cannot be honestly compared until the older
-    #: one is re-derived (decision 96).
+    #: one is re-derived.
     format_version: int
     previous_format: int
     #: The fragments folded into this release, in the order they are written out.

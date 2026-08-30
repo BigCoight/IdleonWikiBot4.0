@@ -156,7 +156,7 @@ class Parser:
             self.take()
             return ("not", ("in", left, self.sum()))
         # `X is set` / `X is not set` -- the cache probe, a question about
-        # whether a value has been worked out yet (decision 65).
+        # whether a value has been worked out yet.
         if token == "is":
             self.take()
             negated = self.peek() == "not"

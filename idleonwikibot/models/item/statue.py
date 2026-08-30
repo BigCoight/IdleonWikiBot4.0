@@ -19,8 +19,8 @@ def _marked_title(value: Any) -> Any:
 
     ``capwords`` capitalises the first *character* of each word, so
     ``@base_damage`` came out as ``@base Damage`` -- the ``@`` took the
-    capitalisation and the word it was stuck to stayed lowercase. 3.0 read this
-    correctly and 4.0 did not, on all 32 statues.
+    capitalisation and the word it is stuck to stays lowercase, on all 32
+    statues.
 
     Fixing :func:`titlecase` itself was rejected: capitalising the first letter
     instead would turn ``4th Anniversary`` into ``4Th Anniversary`` in 324 other

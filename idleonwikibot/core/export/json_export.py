@@ -9,8 +9,8 @@ Both views are written for every repository. The keyed one leaves out placeholde
 rows; the ordered one keeps them, because the game indexes into these arrays and a
 missing entry would shift everything after it.
 
-The encoder puts short containers on one line, as 3.0's did. That is not
-decoration: it keeps a version-to-version diff readable, which is the whole point
+The encoder puts short containers on one line. That is not decoration: it keeps
+a version-to-version diff readable, which is the whole point
 of committing this output.
 """
 

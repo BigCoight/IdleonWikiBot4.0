@@ -10,9 +10,9 @@ game last wrote it. Two of the four files under ``outside_data/saves/`` are name
 for a different day than their own clock gives, so the filename is not used for
 anything.
 
-**The save says what the server was serving.** The game has no version number of
-its own -- it reads one from the server (decision 27) -- and the save keeps the
-server's whole variable table, ``GameVERSION`` among it.
+**The save says what the server was serving.** The number the client shows comes
+from the server, and the save keeps the server's whole variable table,
+``GameVERSION`` among it.
 
 **The bundle says which of those it will run against.** ``_event_PLAY`` refuses
 to start unless the server agrees::

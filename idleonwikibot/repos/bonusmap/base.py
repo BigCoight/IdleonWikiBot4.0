@@ -1,10 +1,8 @@
 """The shared build for the three id-to-bonus tables.
 
-3.0 had three repositories whose `generateRepo` bodies were byte-identical apart
-from the section name, each running the same regular expression over the section
-text. 4.0's extractor hands the table over as a dict already, so what is left is
-one loop -- and one loop written once is the difference between fixing a bug here
-and fixing it three times.
+The extractor hands the table over as a dict already, so what is left is one
+loop. Three repositories with byte-identical bodies apart from the section name is
+the difference between fixing a bug here and fixing it three times.
 """
 
 from __future__ import annotations

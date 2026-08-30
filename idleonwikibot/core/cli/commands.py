@@ -1,20 +1,20 @@
 """``commands`` -- every command, what it does, and what it needs.
 
-The cheat sheet the maintainer asked for: *"what commands to run and what they
-do, what params they need"*. ``--help`` answers that one command at a time and
-argparse's top-level listing gives only a name and a sentence, so the thing
-nobody had was the whole surface in one place, grouped.
+The cheat sheet: what commands there are, what they do, and what each one needs.
+``--help`` answers that one command at a time and argparse's top-level listing
+gives only a name and a sentence, so what this adds is the whole surface in one
+place, grouped.
 
-**Generated, never written twice** (decision 178). It walks the same parser
+**Generated, never written twice.** It walks the same parser
 :mod:`core.app.commands` walks -- the real one, through
 :func:`core.app.commands.every_command` -- so a command added to ``cli/``
 appears here the day it lands, carrying the help text the terminal prints.
 
-That is not a preference, it is a measured failure this project has already had.
-Decision 151 found `tests/test_cli.py` listing sixteen commands by hand and
-missing ``sprites`` since the day it landed, because the test only checked that
-the names it already knew appeared in order. Twenty-four leaves and 137
-arguments is 137 more chances at the same mistake.
+That is not a preference, it is a measured failure this project has already had:
+a hand-written list of sixteen commands in `tests/test_cli.py` was missing
+``sprites`` from the day it landed, because it only checked that the names it
+already knew appeared in order. Twenty-four leaves and 137 arguments is 137 more
+chances at the same mistake.
 
 Three uses, one renderer:
 
@@ -23,9 +23,8 @@ Three uses, one renderer:
 * with ``--write``, it writes ``docs/commands.md``.
 
 The tier comes from :data:`core.app.commands.CLASSIFIED` rather than from
-argparse, for the reason decision 152 gives: argparse knows ``--force`` is a
-boolean and not that it overwrites a capture in the one directory with no second
-copy.
+argparse: argparse knows ``--force`` is a boolean and not that it overwrites a
+capture in the one directory with no second copy.
 """
 
 from __future__ import annotations
@@ -102,9 +101,9 @@ def render() -> str:
     """The whole cheat sheet, as markdown.
 
     Grouped the way the app groups them -- Capture and compare, Extract and
-    export, Inspect, Maintain -- because those headings are declared per command
-    (decision 152) and patch day is one workflow that spans every tier. Grouping
-    by tier instead would scatter it across three tables.
+    export, Inspect, Maintain -- because those headings are declared per
+    command and patch day is one workflow that spans every tier. Grouping by
+    tier instead would scatter it across three tables.
     """
     from idleonwikibot.core.app.commands import (
         GROUP_ORDER,
@@ -149,8 +148,8 @@ def render() -> str:
     out.append("## Not offered in the app")
     out.append("")
     out.append(
-        "These run from the terminal only, each for its own reason "
-        "(decision 152). They are listed rather than hidden."
+        "These run from the terminal only, each for its own reason. "
+        "They are listed rather than hidden."
     )
     out.append("")
     for name, reason in WITHHELD.items():

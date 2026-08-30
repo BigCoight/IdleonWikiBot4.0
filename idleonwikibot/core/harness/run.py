@@ -31,10 +31,10 @@ from idleonwikibot.core.harness.environment import Environment
 from idleonwikibot.core.harness.inject import ACCESSOR, BLOCK, receivers, scope_offset
 
 #: The runner, which ships with the package the way the jinja2 templates do.
-#: Beside this module rather than spelled out from `PACKAGE_ROOT`. Task 40
-#: moved `harness/` under `core/` and the old spelling still resolved -- to a
-#: path that no longer existed -- because nothing type-checks a `.js`. Anchoring
-#: on `__file__` means the file travels with the module that runs it.
+#: Beside this module rather than spelled out from `PACKAGE_ROOT`. Nothing type
+#: checks a `.js` path, so a spelled-out one still resolves after the package
+#: moves -- to somewhere that does not exist. Anchoring on `__file__` means the
+#: file travels with the module that runs it.
 RUNNER = Path(__file__).resolve().parent / "runner.js"
 
 #: How long the whole run may take. Loading the bundle is about a second and

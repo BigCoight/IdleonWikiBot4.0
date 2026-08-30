@@ -6,7 +6,7 @@ server, so nothing in the bundle supplies one"*. **That was false and this
 module is the measurement that disproved it.**
 
 `RANDOlist` carries the release banner and the banner names the version:
-`Summer_Event_v1.19`. Measured across the whole archive, 2026-08-29:
+`Summer_Event_v1.19`. Measured across the whole archive:
 
 ```
 49 captures: 21 exact, 28 agree via hotfix suffix, 0 state nothing, 0 ambiguous
@@ -14,9 +14,9 @@ module is the measurement that disproved it.**
 
 Every capture states a version; not one states a wrong one; and no bundle has
 two rows matching the pattern, so the single answer is never a coin toss.
-:mod:`core.store.stated_version` does the reading, and Task 32 built it for the
-recovery sweep where it was the only evidence a filename could be checked
-against. Nothing else used it. This is what it turns on (decision 174).
+:mod:`core.store.stated_version` does the reading. This is what turns it on for
+every capture rather than only for a recovered build, where it is the only
+evidence a filename can be checked against.
 
 ## What the bundle cannot tell us, and what follows from that
 
@@ -33,8 +33,8 @@ is assigned with nothing typed and nothing confirmed.
 
 It does **not** hold for a build extracted out of order -- a recovered one. So
 `sweep` and `recover` keep capturing under the hash with `--no-label`, and
-`archive capture` **refuses to letter** rather than guessing (decision 175):
-a wrong letter puts a build in the wrong place in `versions.toml`, whose file
+`archive capture` **refuses to letter** rather than guessing: a wrong letter
+puts a build in the wrong place in `versions.toml`, whose file
 order is the build order the changelog reads, so it silently reorders what came
 before what. Naming it is one typed argument; un-naming it is not possible.
 """
@@ -89,10 +89,10 @@ class Name:
 def existing_labels(archive: Archive) -> set[str]:
     """Every name anything in the archive knows about.
 
-    The **union** of the register and the version table, not either alone.
-    Decision 93 says the table lists only captures that have a hash, so the two
-    normally agree -- but they are written by different acts (`record` appends a
-    row, `register` writes the index), and a name is "taken" if *either* has it.
+    The **union** of the register and the version table, not either alone. The
+    table lists only captures that have a hash, so the two normally agree -- but
+    they are written by different acts (`record` appends a row, `register` writes
+    the index), and a name is "taken" if *either* has it.
 
     Erring towards taken is the safe direction here and the asymmetry is the
     point: refusing to hand out a name that turns out to be free costs one typed

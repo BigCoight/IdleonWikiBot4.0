@@ -19,7 +19,7 @@ class TrapBoxRepo(Repository[TrapBox]):
 
     The section carries no names, and the items that grant traps are matched to
     it by their id rather than by any key here, so the keys are invented --
-    `TrapBoxSet1` upward, as 3.0 named them. They exist so the keyed export has
+    `TrapBoxSet1` upward. They exist so the keyed export has
     something to file each set under, not because the game uses them.
     """
 

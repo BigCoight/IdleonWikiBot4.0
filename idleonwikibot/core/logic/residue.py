@@ -8,8 +8,8 @@ recognise. Those are left exactly as they were rather than bent into a
 plausible-looking form, which is the first principle; this module names what was
 left so it can be counted and looked at.
 
-Two reasons it is worth counting, both from decision 41. It tells a reader whether
-a rule is finished or still carries residue, without their having to eyeball 234
+Two reasons it is worth counting. It tells a reader whether a rule is finished
+or still carries residue, without their having to eyeball 234
 lines. And a jump in the count after a game patch is the signal that the patch
 introduced a shape nothing here handles yet -- the pass is not failed by that (a
 new pattern is nobody's fault and patch day is the worst time to be blocked), but
@@ -41,9 +41,9 @@ PATTERNS: dict[str, re.Pattern[str]] = {
     "engine-cast": re.compile(r"__cast\("),
     #: Reads into an actor's behaviour state -- engine internals with no data name.
     "engine-behavior": re.compile(r"\.getBehavior\(|_GenINFO|PixelHelperActor"),
-    #: A property-existence guard left unread. Closed by Task 11 -- every guard
-    #: is now either a membership test or a cache probe -- and kept here so that
-    #: a patch reintroducing the shape is flagged rather than passing in silence.
+    #: A property-existence guard left unread. Closed -- every guard is either
+    #: a membership test or a cache probe -- and kept here so that a patch
+    #: reintroducing the shape is flagged rather than passing in silence.
     "has-own-property": re.compile(r"hasOwnProperty"),
     #: A substring search left as an index test rather than a membership. What
     #: survives is `.indexOf` asking *where* something is rather than whether it
@@ -59,8 +59,8 @@ PATTERNS: dict[str, re.Pattern[str]] = {
     #: a rule whose inputs are `t`, `i`, `s`, where `c` is scoped to nothing --
     #: or a method on a value the formula computed, which has no name either.
     #: `n.__cast` is excluded because it has its own category and is
-    #: deliberately out of scope (decision 61); counting it twice would make
-    #: this one's before and after unreadable.
+    #: deliberately out of scope; counting it twice would make this one's before
+    #: and after unreadable.
     "engine-namespace": re.compile(r"(?<![\w.])(?!n\.__cast)[A-Za-z_]{1,2}\d?\.\w+\("),
     #: `new l()` -- a class the compiler minified to a letter. A reader is told
     #: an object was made and nothing about what kind.

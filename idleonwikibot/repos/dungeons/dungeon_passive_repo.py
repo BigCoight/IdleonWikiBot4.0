@@ -21,8 +21,8 @@ class DungeonPassiveRepo(Repository[DungeonPassiveSet]):
     than a column repeated on every row.
 
     Named `Dungeon` in full, as `DungeonItemRepo`, `DungeonEnemyRepo`,
-    `DungeonEnhancementRepo` and `DungeonTraitRepo` were, for 3.0's
-    `DungPassivesRepo`. Singular, because an entry is one source's set.
+    `DungeonEnhancementRepo` and `DungeonTraitRepo` are. Singular, because an
+    entry is one source's set.
     """
 
     sections = ("DungPassiveStats", "DungPassiveStats2")

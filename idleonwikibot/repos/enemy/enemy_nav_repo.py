@@ -23,10 +23,10 @@ class EnemyNavRepo(Repository[EnemyNav]):
     also why a monster with no card is not in it, and why the resource, dungeon
     and event sets are excluded: they are collections, not places.
 
-    3.0 built the neighbours by asking `CardRepo` for the card at
-    ``order +/- 1``. Here the set is gathered once into a list and walked, so a
-    gap in a set's numbering shifts nobody: the neighbours are the cards either
-    side, not the cards whose numbers happen to be adjacent.
+    The set is gathered once into a list and walked, so a gap in a set's
+    numbering shifts nobody: **the neighbours are the cards either side, not the
+    cards whose numbers happen to be adjacent.** Asking for the card at
+    ``order +/- 1`` gets those two confused.
     """
 
     category = "Enemies"

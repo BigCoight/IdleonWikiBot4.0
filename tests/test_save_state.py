@@ -2,7 +2,7 @@
 
 The fixtures here are hand-written key tables and hand-written save fragments,
 not the real files: a test that asserted on the real account's numbers would
-change whenever the maintainer played the game. Three tests at the foot do read
+change whenever somebody plays the game. Three tests at the foot do read
 the committed saves, because the shapes they pin -- a JSON-encoded container, an
 attribute split across two keys -- are only real in a real file.
 """
@@ -163,6 +163,7 @@ def test_every_committed_save_names_the_version_its_server_was_serving() -> None
     }
 
 
+@pytest.mark.slow
 def test_the_installed_build_states_which_versions_it_will_run_against() -> None:
     # The pairing rests on this. If it ever returns nothing, the idiom moved and
     # every claim about which build a save belongs to is unfounded rather than

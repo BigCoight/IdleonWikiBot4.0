@@ -1,8 +1,8 @@
 """Tests for RANDOlist naming and drift detection.
 
-The failure this guards against is the one that made RandoList painful in 3.0: the
-game inserts a list, every later name silently points one entry to the left, and
-wrong data gets published under the right label.
+The failure this guards against: the game inserts a list, every later name
+silently points one entry to the left, and wrong data gets published under the
+right label.
 """
 
 from __future__ import annotations
@@ -103,7 +103,7 @@ class TestDriftDetection:
     def test_an_inserted_list_is_caught_and_located(
         self, tmp_path: Path, fake_overrides: Path
     ) -> None:
-        """The exact failure 3.0 could not see."""
+        """The exact failure a positional name list cannot see."""
         shifted = [ROWS[0], ["brand", "new", "list"], *ROWS[1:]]
         version = make_version(tmp_path / "v", shifted)
         RandoListRepo.load(version)

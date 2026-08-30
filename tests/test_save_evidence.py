@@ -89,7 +89,7 @@ def test_the_shape_comes_from_the_newest_save() -> None:
 
 
 def test_a_length_match_needs_the_names_to_agree_as_well() -> None:
-    # Decision 24: a size coincidence is not evidence. 78 of the 96 save slots
+    # A size coincidence is not evidence. 78 of the 96 save slots
     # holding a list are the same size as some shipped section, and six share a
     # word with one.
     found = corpus({"Summon": [list(range(82))]}, rows={"SummonUPG": 82}).evidence(

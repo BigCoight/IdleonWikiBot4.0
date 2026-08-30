@@ -7,15 +7,15 @@ The rewriter flips `9 > i` to `i < 9`, writes `and` for `&&`, turns
 `-1 != x.indexOf(y)` into `y in x`. That touched 254 of 997 rules in 1.19;
 comparing two builds raw would report all 254 as changed, the "510 of 994
 changed, 13 really did" failure this project has been bitten by before. So
-both sides are canonicalised first (decision 40): a comparison's literal
-always lands on the right, `&&`/`||` become words, `indexOf` becomes
-membership -- whichever way a build wrote it, the two reduce to one form.
+both sides are canonicalised first: a comparison's literal always lands on the
+right, `&&`/`||` become words, `indexOf` becomes membership -- whichever way a
+build wrote it, the two reduce to one form.
 
 Reaches every single-line rule, not the multi-statement ones -- their reformat
 is structural (a loop rewritten as a range, an alias folded away) and needs the
 parse tree the rewriter had, which archived text no longer carries. Of 514
 reformatted rules on 1.19, 254 converge here, 260 only once both sides are
-captured by the current pipeline (decision 52).
+captured by the current pipeline.
 """
 
 from __future__ import annotations
@@ -28,11 +28,11 @@ from idleonwikibot.core.logic.tokens import _render, _tokens
 #: temporary is `A` in one and `R` in the next -- so comparing them reports half
 #: the rules as changed and hides the few that are. Masked for the comparison
 #: only; the bodies shown in the diff keep whatever the build called them.
-#: `index`, `index2` … are masked with them. Task 33 renames a compiler letter
-#: used as a loop counter, and every archived capture holds the letter; masking
+#: `index`, `index2` … are masked with them: the rewriter names a compiler
+#: letter used as a loop counter, archived captures hold the letter, and masking
 #: both to one thing is what stops `for _ in` against `for index in` reading as
-#: a change the game made. Decision 40, again. `temp`, the name the scratch
-#: register `_` now carries, is masked with them for the same reason.
+#: a change the game made. `temp`, the name the scratch register `_` carries, is
+#: masked with them for the same reason.
 MINIFIED = re.compile(r"\b(?:[A-Za-z_]{1,2}\d*|index\d*|temp\d*)\b")
 
 #: The words the rewritten output uses, which the shape above would otherwise
@@ -65,11 +65,10 @@ def invented(token: str) -> bool:
 def mask(token: str) -> str:
     """One token as any comparison here sees it: an invented name blanked.
 
-    The single place a compiler temporary is masked, and deliberately so.
-    Decision 150 masked them for the term matcher after the rule-level
-    comparison had done it for years; the whole-rule path arrived later and did
-    neither. Three maskers that could disagree is a worse bug than one path
-    missing it, because a rename falling between two of them is invisible.
+    **The single place a compiler temporary is masked**, and every comparison
+    here goes through it. Three maskers that could disagree is a worse bug than
+    one path missing it, because a rename falling between two of them is
+    invisible.
     """
     return "~" if invented(token) else token
 
@@ -107,8 +106,8 @@ def unbracketed(body: str) -> str:
     deleted from the text. Deleting it welded the tokens on each side together:
     `elif (t == 1):` reduced to `elif~ == 1:` while the unbracketed spelling of
     the same branch gave `elif ~ == 1:`, so two rules differing by exactly one
-    bracket were reported as a real change -- decision 40's failure, in the
-    function written to prevent it. It also let `floor(x)` reduce to `floorx`,
+    bracket read as a real change -- in the function written to prevent exactly
+    that. It also let `floor(x)` reduce to `floorx`,
     which a different rule could spell for real. Substituting a space instead
     fails the other way, splitting `x):` into `x :` where the bracketless side
     has `x:`. Only re-rendering gives both sides the one spelling.
@@ -189,16 +188,14 @@ def _fuse_signs(tokens: list[str]) -> list[str]:
 
 
 def _engine_noise(tokens: list[str]) -> list[str]:
-    """Drop the Haxe cast and fold a behaviour fetch, as the rewriter now does.
+    """Drop the Haxe cast and fold a behaviour fetch, as the rewriter does.
 
-    **The archive is why this is here.** Task 33 taught the rewriter that
-    `js.Boot.__cast(x, Pa)` is `x` and that
-    `x.behaviors.getBehavior("ActorEvents_713")` is `x.ActorEvents_713`. Every
-    one of the archive's 49 captures holds the *old* spelling, so without this a
-    comparison across the change reports **136 rules changed and nothing the
-    game did** -- decision 40's failure exactly, which is why decision 40 says
-    the diff normalises both sides rather than the reformat being staged behind
-    a capture.
+    Archived captures hold the spellings the rewriter no longer produces --
+    `js.Boot.__cast(x, Pa)` for `x`, `x.behaviors.getBehavior("ActorEvents_713")`
+    for `x.ActorEvents_713`. **Both sides of a comparison are normalised here**,
+    so a change to the rewriter cannot report itself as a change the game made:
+    without this, a comparison across such a change reports 136 rules changed and
+    nothing the game did.
 
     Applied to text, so it reaches an archived capture that no parse tree
     survives for.

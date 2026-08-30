@@ -156,7 +156,7 @@ class TestSteamcmdIsInvokedNotAuthenticated:
         ]
 
     def test_no_password_ever_reaches_the_command_line(self) -> None:
-        # steamcmd caches the session from the maintainer's own first login.
+        # steamcmd caches the session from a person's own first login.
         # There is no password argument here and there is not meant to be: one
         # on a command line is one in the shell history.
         argv = steamcmd_argv("1", "someone")
@@ -200,10 +200,10 @@ class TestTheAccountNameStaysOutOfTheTree:
     def test_the_environment_supplies_it_when_nobody_typed_one(
         self, monkeypatch: pytest.MonkeyPatch
     ) -> None:
-        # The maintainer, 2026-08-28: the username is not to be in the package
-        # anywhere. It is not a secret the way a password is, but it is theirs
-        # and not the project's, and a value baked into a file is one somebody
-        # else picks up by cloning. An environment variable is the machine's.
+        # The username is not in the package anywhere. It is not a secret the
+        # way a password is, but it belongs to a person rather than to the
+        # project, and a value baked into a file is one somebody else picks up
+        # by cloning. An environment variable is the machine's.
         monkeypatch.setenv(STEAM_USER_VAR, "someone")
         assert steam_username(None) == "someone"
 

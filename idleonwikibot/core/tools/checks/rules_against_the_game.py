@@ -9,10 +9,10 @@ compiled function** on the other, over the same real save.
     ours   : core.tools.checks.oracle.Game    -- our rules, our evaluator, the real save
     theirs : harness.run.ask      -- the game's own code, in Node, the same save
 
-**A difference here is ours.** In Task 38's validation neither side was our code,
-so a difference was about the environment. Here one side is our reading of the
-bundle, and a difference is a defect in the corpus until something else explains
-it.
+**A difference here is this project's.** Where neither side is this code, a
+difference is about the environment. Here one side is this project's reading of
+the bundle, so a difference is a defect in the corpus until something else
+explains it.
 
 Which is why the bar for comparing at all is high, and both sides have to clear
 it:

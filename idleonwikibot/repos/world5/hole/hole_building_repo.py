@@ -14,9 +14,9 @@ class HoleBuildingRepo(Repository[HoleBuilding]):
     """`HolesBuildings` and `HolesInfo[40]`, keyed by the building's name.
 
     The two are joined by position. They do not have the same length -- the
-    section holds one more building than the order does -- and 3.0 zipped them,
-    which silently dropped the building with no order. Here the extra keeps its
-    row and is reported, because a building the interface has not been told where
+    section holds one more building than the order does -- so zipping them drops
+    the building with no order, silently. Here the extra keeps its row and is
+    reported, because a building the interface has not been told where
     to draw is a fact about the game rather than a row to lose.
     """
 

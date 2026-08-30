@@ -77,7 +77,7 @@ class _Naming:
 
     Anything none of the four names is left `Unnamed`, never guessed at. A
     minified name is worse than admitting the file is unidentified, because it
-    looks like an answer (decision 22).
+    looks like an answer.
 
     **Every route that reads a name out of another table is guarded**, because
     every one of them can come back with something that is not a name. The item
@@ -85,7 +85,7 @@ class _Naming:
     `MonsterRepo` calls seven of its registrations `Error`, `Filler` or
     `behemoth`'s blank; a family binding can land on a row reading `UNDER
     CONSTRUCTION`. A refused name falls through to the next route, and if
-    nothing else answers the file is honestly `Unnamed` (decision 129).
+    nothing else answers the file is honestly `Unnamed`.
     """
 
     by_internal: dict[str, ItemDetail]
@@ -164,8 +164,8 @@ class AssetRepo(Repository[Asset]):
 
     item_details: ItemDetailRepo
     #: The other of the game's two id namespaces. 77 image filenames are a
-    #: monster's registration key -- `Boss2A`, `Bug10`, `Bandit_Bob` -- and had
-    #: no route to a name at all until Task 10.
+    #: monster's registration key -- `Boss2A`, `Bug10`, `Bandit_Bob` -- and the
+    #: item tables have no route to a name for any of them.
     monsters: MonsterRepo
 
     def build(self) -> None:
@@ -265,8 +265,8 @@ class AssetRepo(Repository[Asset]):
         `extract.resources._animations` now stops where it loses count, so the
         list is short rather than shifted, and a sheet past the stop keeps its
         internal name. Short is recoverable by reading the record properly.
-        Shifted is a real name on the wrong picture, which is decision 22's
-        failure with a plausible answer in front of it.
+        Shifted is a real name on the wrong picture: a wrong answer with a
+        plausible one in front of it.
         """
         if not self.version.has_section(RESOURCES_SECTION):
             return {}, {}
@@ -321,8 +321,8 @@ def _is_a_name(display: str, internal: str) -> bool:
     """Whether a name a table handed back says anything worth recording.
 
     Two ways it does not, both measured on 1.20a. **The id spelled back**: ten
-    items, `CardsA0` among them, whose table entry is their own internal name --
-    decision 22's rule, in the one place it had not reached. And **the game's own
+    items, `CardsA0` among them, whose table entry is their own internal name,
+    which is the id spelled back and not a name. And **the game's own
     placeholder vocabulary**: 278 item slots are named `DONTFILL`, seven monsters
     are named `Error` or `Filler`, and three family rows read `UNDER
     CONSTRUCTION`. All of those say the entry is unused; none says what the
@@ -346,8 +346,8 @@ def _bind_by_hand(
 
     **An entry always wins**, the rule `sprite_grids.toml` already uses: the
     bindings worth writing down are the ones the derived answer gets wrong, and
-    a file that could only fill gaps could never have corrected the 58 sheets of
-    decision 139. So a monster named here gives up whichever sheet the ordinal
+    a file that could only fill gaps could never correct the 58 sheets a slipped
+    list misnames. So a monster named here gives up whichever sheet the ordinal
     handed it, and a sheet claimed here gives up whichever monster it had.
 
     The frame count comes from the animation's **own record entry**, looked up

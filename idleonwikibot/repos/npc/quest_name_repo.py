@@ -19,10 +19,9 @@ LEADING_DIGITS = re.compile(r"\d+")
 class QuestNameRepo(Repository[QuestName]):
     """`SceneNPCquestInfo`, keyed by the NPC and the dialogue line.
 
-    3.0 read the difficulty as `diff[0]` -- the first *character* -- so the three
-    quests at difficulty 10 were published as difficulty 1, and the one row
-    reading `4f` came out as 4 by luck rather than by reading. The leading digits
-    are parsed here, which gets both right.
+    **The difficulty is the row's leading digits, not `diff[0]`.** Taking the
+    first *character* publishes the three quests at difficulty 10 as difficulty
+    1, and gets the one row reading `4f` right by luck rather than by reading.
 
     Two tables beside it had never been read. `SceneNPCquestOrder` is 349 long,
     the same as this one, and its *n*th entry is the internal name of the quest

@@ -19,9 +19,9 @@ from pathlib import Path
 
 from idleonwikibot.core.tools.assets.asset_families import Family
 
-#: How many proposals one review round carries. The maintainer's, on 2026-08-25:
-#: a document of 300-odd candidates is not reviewable, and reviewing them all at
-#: once would mean none of them benefited from the ones confirmed earlier. Each
+#: How many proposals one review round carries. A document of 300-odd
+#: candidates is not reviewable, and reviewing them all at once means none of
+#: them benefits from the ones confirmed earlier. Each
 #: confirmed binding sharpens the next round's evidence, so the count falls
 #: faster later.
 ROUND = 20

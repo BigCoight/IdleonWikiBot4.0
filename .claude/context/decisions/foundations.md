@@ -284,6 +284,90 @@ requested, not assumed. Done briefs and prompts live in `done/`.
 
 ---
 
+**192. A docstring says what the code does, guarantees and refuses. The history goes.**
+*"remove the narrative from the package. I think it should be formal and
+independent of previous code unless its important."*
+- Present tense, about the code as it is. **The test is a reader who has never
+  seen this project's history**: they must be able to read the module and use it
+  correctly.
+- **The rule that still binds stays; the story of how it was found goes.** *"`PatchNotesInfo`
+  is a historical list, not updated per patch, and is not the source"* is
+  specification -- it is the trap the next reader walks into. *"A build has three
+  names, and until now only two of them were used (decision 27)"* is a diary entry.
+- Out: who asked and when, a decision or task number, what the code used to do,
+  what a previous version got wrong. A citation is a second place to look that
+  tells the reader nothing on its own.
+- **In: `Args:`/`Returns:`/`Raises:`, `#:` field docs, a test comment saying what
+  would go wrong if the assertion changed, and the `overrides/*.toml` headers**,
+  which are written for a person editing the file by hand.
+- **A fact that exists only in a docstring is moved to `.claude/context/` before
+  the docstring loses it.** Measured over the whole sweep: **6 facts moved and
+  nothing deleted outright.** They are the fork's own field names for columns
+  nobody has named, and they were the only record of themselves -- see
+  `state/port.md`'s *"What the fork called the columns nobody has named"*. The
+  five class renames that went with them were checked first and are already in
+  `overrides/port_map.toml`.
+- Measured: **411 marker occurrences in 159 files** (`decision N` 295, `2026-` 44,
+  `Task N` 52, `the maintainer` 39), plus **221 references to the 3.0 fork across
+  138 files** which the brief's grep did not see and which were the larger half.
+  Four survive in the package, all data: three oracle timestamps and a table
+  heading naming four saves by date.
+- **`standards/coding_style.md` changed in the same task.** The old wording --
+  *"a comment that records a rejected option is worth its lines"* -- is what wrote
+  all 411, and leaving it means the next worker puts them back.
+
+**193. The suite runs everything by default, and the markers subtract only when asked.**
+*"we spend the majority of development running tests and things are taking
+forever… no point running the full suite 10s of times."*
+- **The command a person forgets to type has to be the one that checks
+  everything.** `pytest` is all 2,182 tests in ~41s; `-m "not archive and not
+  slow"` is 2,108 in ~15s and is opt-in. Nothing is deselected by default, so a
+  forgotten flag never means a check silently did not run.
+- **A marker names an occasion, not a cost.** `slow` needs the installed game's
+  bundle; `archive` runs over every capture the archive holds, so its cost grows
+  with the archive rather than with the code -- which makes *a capture being
+  taken* its occasion, and patch day already runs the full suite twice.
+- **Measured: the old `slow` marker covered 20 tests, not three, and `-m "not
+  slow"` still took 134s** because the three most expensive tests did not carry
+  it. A marker is worthless the moment it stops matching its own definition.
+- **Nothing is sampled and nothing asserts less.** 86 tests are the entire cost;
+  the other 2,096 run in 15 seconds, so there was nothing a sampling rule would
+  buy that parallelism did not.
+- **`MASTER_STATE.md`'s prompt template changed in the same task.** It named only
+  the full-suite command, which is why workers ran it ten times; it now names the
+  file-scoped run and the fast loop for iterating, and keeps the full suite as
+  the step-6 gate.
+
+**194. `pytest-xdist`, at `--dist load`. The fifth dependency, and the second taken by decision.**
+- Pillow was the first taken by decision rather than necessity. **Parallelism is
+  lossless where sampling is not**: it makes the same 2,182 assertions.
+- **Measured on 24 cores, three passes each: `load` 41/41/37s, `loadfile`
+  57/57/58s, `loadscope` 60-74s.** `loadfile` keeps a file's tests together, so a
+  session fixture costs one construction per file rather than one per worker --
+  but it makes the slowest *file* the floor, and queueing behind one file costs
+  more than re-parsing the bundle in parallel. `loadscope` also fails a test that
+  passes only in company.
+- **The earlier refusal was right about its own numbers and wrong about the
+  shape.** *"a worker process re-parsing the bundle once each would still cost
+  more than the one parse the session fixture now pays"* was reasoning about one
+  14-second parse; the cost is now spread across pictures, Node and 50 captures.
+- `-n0` turns the workers off for a single file: they cost ~3s to start, which is
+  more than a small file takes to run.
+
+**195. Speed comes from how often a check runs and how much data it reads, never from what it asserts.**
+- **Duplicate reads are waste and go; a check that stops testing the thing is not
+  a speed-up.** `test_monster_sheets` fell **62.5s to 14.5s** with every one of
+  its 9,976 sheet checks intact: `held()` read all 50 captures' `data.json` once
+  per test (9.7s each) and a second time inside one test's own loop, and the
+  pictures check read 9,976 sheets that are **226 distinct pictures** -- the same
+  bytes forty-four times.
+- **Measure the cause before accepting the diagnosis.** The brief named
+  `ImageCache()` as the cost; constructing one measures **0.00s**. The earlier
+  *"arithmetic only, 219 sheets in half a second"* was true -- for one capture,
+  and the archive now holds fifty.
+
+---
+
 ## The test suite
 
 **A session-scoped fixture parses the real bundle once.** Five tests reparsed the
@@ -296,13 +380,14 @@ the test caught nothing for a while. The fixture catches
 `(GameNotFound, FileNotFoundError, OSError)` only, so a real bug fails loudly for
 the whole session rather than being silently skipped.
 
-**The `slow` marker is registered in `pytest.ini`, not `pyproject.toml`.** Pytest's
-config lives there (`[pytest]`, `testpaths`, `pythonpath`) and `pyproject.toml`
-carries no `[tool.pytest.ini_options]` table at all — **registering it in a file
-pytest does not read leaves it exactly as unregistered, just quietly.**
+**Markers and `addopts` are registered in `pytest.ini`, not `pyproject.toml`.**
+Pytest's config lives there (`[pytest]`, `testpaths`, `pythonpath`) and
+`pyproject.toml` carries no `[tool.pytest.ini_options]` table at all —
+**registering a marker in a file pytest does not read leaves it exactly as
+unregistered, just quietly.**
 
-**No test was deleted, weakened, or skipped by default.** The marker only changes
-what `-m "not slow"` chooses, which is an opt-in filter, not the default step-6 run.
+**No test has been deleted, weakened, or skipped by default.** The markers only
+change what `-m` chooses, which is an opt-in filter, not the default run.
 
-**`pytest-xdist` was not added.** A worker process re-parsing the bundle once each
-would still cost more than the one parse the session fixture pays.
+**`pytest-xdist` is in, at `--dist load`** — decision 194, which supersedes the
+refusal recorded here.

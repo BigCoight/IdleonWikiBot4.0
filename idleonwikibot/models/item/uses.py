@@ -11,8 +11,8 @@ class Use(Model):
 
     ``repository`` names which table wants it and ``key`` which row of that
     table, so a consumer can look the row up rather than being handed a copy of
-    it. 3.0 stored a rendered display name here as well -- `"Boxing Gloves
-    Recipe"` -- which is a second copy of a name that can drift from the first.
+    it. **No rendered display name is stored here** -- `"Boxing Gloves Recipe"`
+    would be a second copy of a name that can drift from the first.
     """
 
     repository: str

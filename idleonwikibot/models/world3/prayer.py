@@ -16,7 +16,7 @@ class Prayer(Model):
     a row of constants in the repository and as a field list here, and two
     statements of one layout are two chances to disagree.
 
-    Field order is the exported order and is not the column order (decision 16),
+    Field order is the exported order and is not the column order,
     which is why the columns are worth declaring rather than inferring from the
     order they are written in.
     """

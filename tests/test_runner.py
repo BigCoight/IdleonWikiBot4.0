@@ -112,8 +112,8 @@ class TestExtraction:
     def test_missing_section_raises_rather_than_returning_empty(
         self, extracted: Extracted
     ) -> None:
-        # 3.0 returned "" for a section it could not find, so a renamed section
-        # silently produced no data. This must fail instead.
+        # Returning "" for a section that cannot be found makes a renamed
+        # section produce no data, silently. This must fail instead.
         _, root = extracted
         with pytest.raises(SectionNotFound, match="NopeNotHere"):
             load_section("NopeNotHere", "1.00", root)

@@ -83,9 +83,9 @@ def test_a_while_that_never_stops_spends_the_budget() -> None:
 
 
 def test_a_span_note_is_not_part_of_the_bound() -> None:
-    # Task 29 writes `# walks save.X[0..2]` after a loop header to say which
+    # A span note reads `# walks save.X[0..2]` after a loop header, to say which
     # slots it reaches. It is a reader's annotation, like `33 = Bravery`, and
-    # left on it stopped 10 rules being read at all.
+    # left on it stops 10 rules being read at all.
     assert page(
         "total = 0\nfor i in range(3): # walks save.X[0..2]\n"
         "    total += 2\nreturn total"

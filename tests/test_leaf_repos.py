@@ -85,8 +85,8 @@ class TestTheGamesBlank:
     def test_a_building_with_no_order_keeps_its_row(
         self, build: BuildVersion
     ) -> None:
-        # The section holds one more building than the order does. 3.0 zipped
-        # the two, which dropped the odd one out without saying so.
+        # The section holds one more building than the order does, so zipping
+        # the two drops the odd one out without saying so.
         version = build(
             HolesBuildings=[
                 ["First", "1", "2", "3", "4", "d"],
@@ -106,7 +106,7 @@ class TestFishPools:
     ) -> None:
         # `FishEquinox` lists Fish13 in all four slots and `MotherlodeFISH`
         # lists Fish14 in all four of its, differing only in what each slot
-        # requires. 3.0 keyed on the fish and lost six of its twenty rows.
+        # requires, so keying on the fish loses six of the twenty rows.
         version = build(
             FishPools={"FishEquinox": pool(fish=["F13"] * 4, efficiency=["1", "2", "3"])}
         )
@@ -130,9 +130,9 @@ class TestGods:
     def test_the_bonus_pointer_is_kept_not_followed(
         self, build: BuildVersion
     ) -> None:
-        # 3.0 followed each row's bonusIndex into another row and copied that
-        # row's three bonus fields over the god's own, so what it published for
-        # a god was three fields from somewhere else with no record of where.
+        # Following each row's bonusIndex into another row and copying that
+        # row's three bonus fields over the god's own publishes three fields
+        # from somewhere else with no record of where.
         row = ["A", "major", "passive", "1", "2", "3", "b", "msg"] + ["0"] * 4 + ["0", "1", "5"]
         other = ["B", "other major", "other passive", "9", "2", "3", "b", "msg"] + ["0"] * 4 + ["0", "0", "5"]
         version = build(GodsInfo=[row, other])
@@ -151,9 +151,9 @@ class TestGods:
 
 class TestConstellations:
     def test_the_world_comes_from_the_map_index(self, build: BuildVersion) -> None:
-        # 3.0 named these from a running row count corrected by hand -- 1 + n
-        # - 12, - 23, - 34, - 44, - 54 -- which is a table of row positions
-        # written as arithmetic, and skips the letter F.
+        # Naming these from a running row count corrected by hand -- 1 + n
+        # - 12, - 23, - 34, - 44, - 54 -- is a table of row positions written as
+        # arithmetic, and it skips the letter F.
         version = build(
             StarQuests=[
                 ["10", "1", "2", "3", "4", "5", "6", "do a thing", "1"],

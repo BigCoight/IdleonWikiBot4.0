@@ -10,9 +10,9 @@ class VendorRepo(Repository[Vendor]):
     """`ShopNames`, `ShopQTY` and `ShopLocations`, keyed by the map index.
 
     Three sections read in step, each nine entries long: the *n*th shop's items,
-    its quantities and its map. 3.0 reached all three with a regular expression
-    over section text and resolved the map index to a name here, which made this
-    depend on `MapNameRepo` to produce a label; the index is carried instead.
+    its quantities and its map. **The map index is carried, not resolved to a
+    name**: resolving it here would make this repository wait on `MapNameRepo`
+    to produce a label its own reader can look up.
     """
 
     sections = ("ShopNames", "ShopQTY", "ShopLocations")

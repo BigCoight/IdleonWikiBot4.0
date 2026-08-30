@@ -53,7 +53,7 @@ READS_THE_EXPORT = (
     "validate",
     # `logic --markdown` writes into `exported/<version>/logic/` and had no
     # `--exported-root` to say so -- a root it wrote under but could not be
-    # pointed at. Rule 5: roots follow use (decision 172).
+    # pointed at. Rule 5: roots follow use.
     "logic",
     "assets-diff",
     "logic-diff",
@@ -86,9 +86,9 @@ def test_help_lists_the_seventeen_commands_in_order(
 
 def test_the_stated_commands_are_all_of_them() -> None:
     # Ordering alone is not enough, and this test is why the tuple above gained
-    # `sprites` in Task 20: a command that is registered but unlisted satisfied
-    # every assertion here, because `index` only looks up the names it was
-    # given. `sprites` had been missing since it landed and nothing said so.
+    # A command that is registered but unlisted satisfies an assertion that
+    # only looks up the names it was given -- which is how `sprites` stayed
+    # missing from the list from the day it landed, with nothing saying so.
     parser = build_parser()
     registered = {
         name
@@ -164,10 +164,9 @@ def test_a_bare_markdown_flag_is_distinguishable_from_no_flag_at_all() -> None:
 
 
 def test_a_changelog_writes_its_pages_into_the_export_by_default() -> None:
-    # Off by default until Task 26, so `changelog 1.19 1.20` touched no pages at
-    # all. The guard was written when a page was a flat file named for the
-    # label; keyed to the capture, re-reading a comparison writes exactly the
-    # page it should.
+    # A guard against overwriting is written for pages that are flat files
+    # named for the label. Keyed to the capture, re-reading a comparison writes
+    # exactly the page it should, so writing is the default.
     args = build_parser().parse_args(["changelog", "1.19", "1.20"])
     assert args.markdown is None
     assert not args.no_markdown
@@ -184,8 +183,8 @@ def test_with_proposals_defaults_off_and_parses() -> None:
 
 
 class TestWithProposalsAndMarkdown:
-    """Task 25 Part A, reversed 2026-08-27: the maintainer chose to allow this
-    combination rather than refuse it, so a proposal can be exported to disk.
+    """The combination is allowed rather than refused, so a proposal can be
+    exported to disk. The warning is what carries the risk.
     """
 
     def test_a_written_proposal_is_marked_and_warned_about(
@@ -214,8 +213,8 @@ class TestWithProposalsAndMarkdown:
             'evidence = "test"\n',
             encoding="utf-8",
         )
-        # `logic_inputs` joined the files a decipher reads when Task 27 gave
-        # `--with-proposals` its second kind of name.
+        # `logic_inputs` is the second kind of name `--with-proposals` shows,
+        # so a decipher reads it too.
         for name in ("logic_ids", "placeholders", "section_indexes", "logic_inputs"):
             source_file = OVERRIDES_DIR / f"{name}.toml"
             if source_file.exists():
@@ -282,7 +281,7 @@ def _minimal_invocations() -> dict[str, list[str]]:
         "data-diff": ["data-diff", *pair],
         "game": ["game"],
         "app": ["app"],
-        # `--label` is retired (decision 172) and `--version` is an override,
+        # `--label` is retired and `--version` is an override,
         # so the shortest `update` is now the bare word: it reads the installed
         # build and names it out of RANDOlist.
         "update": ["update"],
@@ -315,10 +314,10 @@ class TestLogicResolvesTheVersionThroughTheArchive:
     artefact is what `logic-diff` compares and what the archive keeps, in the one
     directory that cannot be rebuilt from anything.
 
-    That was guarded by refusing a mismatch. **Task 40 removed the refusal by
-    removing the case** (decision 173): the label is now how the bundle is
-    chosen, so the label and the bundle cannot disagree. These tests pin the
-    replacement rather than the guard, because the guarantee is the same one --
+    **There is no refusal, because there is no case to refuse**: the label is
+    how the bundle is chosen, so the label and the bundle cannot disagree. These
+    tests pin the replacement rather than a guard, because the guarantee is the
+    same one --
     a build's rules are never written under another build's name -- and only the
     mechanism changed.
     """
@@ -327,7 +326,7 @@ class TestLogicResolvesTheVersionThroughTheArchive:
         """An archive holding exactly one capture, 1.19, with its bundle.
 
         The label goes through `versions.toml` rather than onto the entry,
-        because that is where a label lives (decision 88) -- an entry's `label`
+        because that is where a label lives -- an entry's `label`
         is resolved from the table when the register is read, and falls back to
         the short hash. Setting it directly would build a fixture the real code
         never produces.

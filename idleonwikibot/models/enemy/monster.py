@@ -14,10 +14,10 @@ class Monster(Model):
     registration key -- ``ForgeA`` -- and is what the rest of the data refers to
     a monster by; ``name`` is what a player sees.
 
-    ``name`` is display text, not title text. It was title-cased until Task 09,
-    which damaged 34 of the 398 names: ``TV`` became ``Tv``, ``IdleOn 4th
-    Anniversary`` became ``Idleon``, ``RIP Tide`` became ``Rip Tide``, and every
-    chest's ``Chest(W1)`` became ``Chest(w1)``. Title-casing is for short
+    ``name`` is display text, **not title text**. Title-casing damages 34 of
+    the 398 names: ``TV`` becomes ``Tv``, ``IdleOn 4th Anniversary`` becomes
+    ``Idleon``, ``RIP Tide`` becomes ``Rip Tide``, and every chest's
+    ``Chest(W1)`` becomes ``Chest(w1)``. Title-casing is for short
     category labels -- :data:`TitleText` says so itself -- and a monster's name
     is a proper noun the developer has already capitalised.
     """

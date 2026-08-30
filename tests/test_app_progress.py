@@ -2,8 +2,8 @@
 
 The app shows a real bar by parsing the line `core.cli.progress.Bar` already
 prints. Nothing was added to the CLI to feed the browser: the terminal and the
-page read the same number, which is decision 153's point that the app provably
-runs -- and shows -- what you would have typed.
+page read the same number, so the app provably runs -- and shows -- what you
+would have typed.
 
 **The cost of that choice is a coupling, and this file is the whole of paying
 it.** The page holds a regular expression against a format the CLI owns. If the

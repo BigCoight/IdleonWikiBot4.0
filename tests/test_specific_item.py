@@ -3,7 +3,7 @@
 The interesting behaviour here is almost all about *not* publishing a plausible
 number: a bonus slot the game marked unused, a card whose source nobody has
 established, an item type no model claims. Each of those has a test because each
-of them was got wrong in 3.0 and shipped to the wiki.
+of them is easy to get wrong and ship to the wiki.
 """
 
 from __future__ import annotations
@@ -60,17 +60,17 @@ def equipment(internal_name: str = "EquipmentHats1", **overrides: object) -> Ite
 
 
 class TestBonusSlots:
-    """The two free-text bonus slots, and the pair of bugs 3.0 shipped."""
+    """The two free-text bonus slots, and the pair of bugs they invite."""
 
     def test_an_unused_slot_is_empty(self) -> None:
-        # 3.0's guard for the second slot had its `not` on the wrong operand, so
-        # 744 rows of its published export carried miscUp2 "00" -- items with no
-        # second bonus at all.
+        # A guard with its `not` on the wrong operand publishes miscUp2 "00" on
+        # 744 rows -- items with no second bonus at all.
         item = ArmourItem.from_definition(equipment())
         assert item.misc_2 == ""
 
     def test_a_value_without_text_is_still_empty(self) -> None:
-        # EquipmentShirts12 has UQ1val 5 and UQ1txt "0". 3.0 published "50".
+        # EquipmentShirts12 has UQ1val 5 and UQ1txt "0". Requiring both columns
+        # to be zero publishes "50".
         item = ArmourItem.from_definition(equipment(UQ1val=5))
         assert item.misc_1 == ""
 
@@ -117,8 +117,8 @@ class TestObol:
         assert obol.family == "STR"
 
     def test_the_games_own_levels_are_published(self) -> None:
-        # 3.0 wrote 0 into an obol's craft and equip levels. The game says 1 for
-        # all 110 of them, so two of those three zeroes were invented.
+        # The game says 1 for an obol's craft and equip levels, on all 110 of
+        # them, so publishing 0 for all three invents two of them.
         obol = ObolItem.from_definition(
             equipment("ObolSilver0", typeGen="aObolCircle", lvReqToCraft="1")
         )
@@ -169,8 +169,8 @@ class TestStoneEffects:
             },
         )
         # The effect column is underscore-separated, so the comparison has to
-        # happen after the underscores come out -- 3.0 compared against the
-        # readable form because it de-underscored the whole section on read.
+        # happen after the underscores come out. De-underscoring the whole
+        # section on read means comparing against the readable form instead.
         assert "Tool Skill Power" in StoneItem.from_definition(definition).description
 
 
@@ -209,8 +209,8 @@ class TestDispatch:
         return Version("1.00", tmp_path)
 
     def test_an_unclaimed_type_is_still_exported(self, version: Version) -> None:
-        # 3.0 collected these in a local set and printed it, which lost 41 items
-        # in 1.19 without leaving a trace anywhere in the output.
+        # Collecting these in a local set and printing it loses 41 items on
+        # 1.19 without leaving a trace anywhere in the output.
         repo = SpecificItemRepo.load(version)
         assert repo.contains("TalentBook1")
         assert type(repo.require("TalentBook1")) is BaseItem
@@ -228,9 +228,10 @@ class TestMonsterNames:
     """A monster's name is a proper noun, not a category label."""
 
     def test_a_name_the_developer_capitalised_is_left_alone(self) -> None:
-        # `name` was TitleText until Task 09, which damaged 34 of the 398 names:
-        # TV became Tv, IdleOn became Idleon, RIP Tide became Rip Tide, and
-        # every chest's Chest(W1) became Chest(w1). TitleText's own docstring
+        # `name` is display text, not title text: title-casing damages 34 of
+        # the 398 names -- TV becomes Tv, IdleOn becomes Idleon, RIP Tide
+        # becomes Rip Tide, every chest's Chest(W1) becomes Chest(w1).
+        # TitleText's own docstring
         # says it is for short category labels and never for prose.
         from idleonwikibot.models.enemy.monster import Monster
 

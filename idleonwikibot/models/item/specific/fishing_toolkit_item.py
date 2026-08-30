@@ -16,8 +16,6 @@ class FishingToolkitItem(DescItem):
     The tackle is keyed by the item's own internal name -- ``Weight3`` is the
     item and the tackle both -- so unlike statues and traps there is no offset
     to get wrong.
-
-    3.0 called this ``FishingTKItem``.
     """
 
     fishing_toolkit: FishingToolkit

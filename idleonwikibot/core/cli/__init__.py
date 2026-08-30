@@ -1,12 +1,12 @@
 """Command line entry point.
 
-3.0 was driven by editing ``main.py``, ``compare.py`` and ``testing.py`` by hand
-before each run, which meant the version numbers lived in source control history
-rather than in the command you typed. Here everything is an argument.
+**Everything is an argument.** A pipeline driven by editing source before each
+run keeps the version numbers in the commit history rather than in the command
+somebody typed.
 
 The bundle is read straight out of the Steam install by default, so there is no
-copy-it-out-of-the-asar step. 3.0 needed the file extracted by hand, dropped in the
-project root, and run through prettier first.
+copy-it-out-of-the-asar step: nothing has to be extracted by hand, dropped in the
+project root, or run through prettier first.
 
 On patch day there is one command, ``update``: it reads the installed build, runs
 the whole pipeline over it, files the result in the archive, and prints what
@@ -44,7 +44,7 @@ Examples::
     python -m idleonwikibot logic --version 1.19 --markdown   # -> exported/1.19/logic/
     python -m idleonwikibot app                               # all of it, in a browser
 
-**One word per concept** (decision 172). ``--version`` is always which build,
+**One word per concept.** ``--version`` is always which build,
 and it is always resolved through the archive; a **pair** of builds is always two
 positionals; an explicit input file is always ``--bundle`` or ``--pak`` and never
 positional. On the read side ``--version`` is optional and means the newest

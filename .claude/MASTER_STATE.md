@@ -9,7 +9,9 @@ IdleonWikiBot 4.0 extracts Legends of Idleon's game data from the shipped
 JavaScript bundle and publishes it to idleon.info and a wiki. It is a complete
 rewrite of 3.0 — same data, new architecture, AST-based rather than regex-based.
 
-**Build state: working and clean.** Re-measured 2026-08-30 at **4.43.1**, on 1.20c's patch day: **150 repositories**, **41,354 rows**, **2,165 tests** all passing, `ruff` clean and `mypy --strict` clean over **624 source files**. Green before the capture and green after it. Rows are counted off `archive/<hash>/data.json`; the tests gained exactly one because `test_export.py` parametrises over archived labels.
+**Build state: working and clean.** Re-measured 2026-08-30 after Task 44: **150 repositories**, **41,354 rows**, **2,182 tests** all passing in **41 seconds**, `ruff` clean and `mypy --strict` clean over **626 source files**. Rows are counted off `archive/<hash>/data.json`; the test count grows by one per capture because `test_export.py` parametrises over archived labels.
+
+**Running the tests.** Bare `pytest` is everything, across every core, and it is the merge gate. While iterating: `pytest tests/test_<what you touched>.py -n0` for one file, or `pytest -m "not archive and not slow"` for 2,108 of the 2,182 in ~15 seconds. Nothing is deselected by default.
 
 **50 captures**, 1.00 to **1.20c**, every one with its bundle and its pak. The archive was destroyed on 2026-08-28 and Task 32 recovered more than was lost by asking Steam for old manifests. It is tracked in git (decision 140), with the paks in LFS. **1.20c is the first capture at `formatVersion 5`**; the other 49 are `3`.
 
@@ -88,7 +90,7 @@ lines. This codebase does not need a sweeping restructure. Four specific places 
 | 40 | [One way in: layout, CLI, app](tasks/done/40-one-way-in.md) | [dispatch](prompts/done/40-one-way-in.md) | **Opus** | L | ✅ **done** (absorbs 41) — machinery moved to `core/`, `tools/` into five subpackages, `docs/` split from `reports/`; the five argument rules implemented as decisions 172–177; `commands` and `new-repo` added; the page reskinned with real progress bars. **Found and fixed: both app browsers defaulted to the OLDEST build.** | `idleonwikibot/core/` (everything moved), `core/cli/`, `core/app/`, `idleonwikibot/reports/` |
 | 42 | The visual pass | — | **Opus** | M | ✅ **done** — 4.43.0; raised and run without a brief, so this row is the only record it happened. A real progress bar driven by the command's own streamed output, a design system on the eight existing tokens, an OS-following dark theme, and a run strip on every page. Decisions 184–189 | `core/app/`, `core/app/templates/` |
 | 43 | [Patch day, and the naming scheme's first test](tasks/done/43-the-first-patch-since-everything-changed.md) | [dispatch](prompts/done/43-the-first-patch-since-everything-changed.md) | **Opus** | M | ✅ **done** — `update` named **`1.20c`** with nothing typed; captured, 50 in the archive. Decision 96's warning fired for real: **247 changed rules plain → 20 re-derived**, and data and assets came out byte-identical, so the whole format contamination was in the logic. **Two defects found and left for scoping: bare `logic` does not implement Rule 4 (`resolve.bundle_for` skips the archive), and `sections-diff` prints the manifest's provenance string instead of the label.** New companion **Verminous**; Ricecake went live | `archive/`, `generated/` |
-| 44 | [Remove the weight, keep what it carried](tasks/44-remove-the-weight-keep-what-it-carried.md) | [dispatch](prompts/44-remove-the-weight-keep-what-it-carried.md) | **Opus** | L | — **ready, after 45** (absorbs 46) — the narrative (292 `decision N` refs in 6,808 comment lines) and the suite (2,173 tests in 213s, **1,931 of them in 34s**). **They collide on 49 of 80 test files.** `pytest-xdist` approved | every `*.py`, `tests/`, `pytest.ini`, both standards |
+| 44 | [Remove the weight, keep what it carried](tasks/done/44-remove-the-weight-keep-what-it-carried.md) | [dispatch](prompts/done/44-remove-the-weight-keep-what-it-carried.md) | **Opus** | L | ✅ **done** (absorbs 46) — **411 markers across 159 files to four**, and the four survivors are data. **The brief's grep missed the larger half: 221 references to the 3.0 fork across 138 files**, swept where narrative and kept where live. **The export is byte-identical across all 305 files touched** — 652 export files and 60 logic pages, diff empty. The suite **180s → 41s with every assertion intact**, and nothing sampled: `test_monster_sheets` 62.5s → 14.5s by deleting three duplicate reads, all 9,976 of its checks still made. **The brief's two premises were both wrong** — `slow` covered 20 tests not three, and `ImageCache()` costs 0.00s. Decisions 192–195 | every `*.py`, `tests/`, `pytest.ini`, both standards |
 | 45 | [A change with no address](tasks/done/45-a-change-with-no-address.md) | [dispatch](prompts/done/45-a-change-with-no-address.md) | **Opus** | M | ✅ **done** — every changed rule now prints under its bullets with the changed parts marked in place, folded in a `<details>`; **23 of 23 edit bullets carry an address** where none did. The repeat count is counted off the marking, so `9 times` became **`in 9 places`** and the marks a reader counts are the number. **The brief's "12 bullets" was the raw half — there are 23.** Plus `exported/<v>/new/` (79 art, 73 unnamed, 0 monster sheets) and both Task 43 defects. Decisions 190–191 | `core/diff/whole.py`, `core/diff/changelog*.py`, `core/store/new.py`, `core/cli/resolve.py`, `core/diff/sections.py` |
 
 | 13 | [Back-fill the 93 historical bundles](tasks/done/13-historical-backfill.md) | [dispatch](prompts/done/13-historical-backfill.md) | ~~Opus~~ | ~~L~~ | ❌ **cancelled** (decision 71) | `store/`, `archive/`; reads `codefiles/` |
@@ -959,6 +961,20 @@ BRIEF: .claude/tasks/<NN>-<slug>.md
          .venv/Scripts/python.exe -m pytest -q
          .venv/Scripts/python.exe -m ruff check .
          .venv/Scripts/python.exe -m mypy
+   - **Step 6 is the gate and the only place the whole suite is wanted.** Bare
+     `pytest` runs every test across every core in about a minute; nothing is
+     deselected by default, so the command you forget to type is the one that
+     checks everything.
+   - **While you iterate, run one of these instead** -- not the full suite:
+         pytest tests/test_<what you touched>.py -n0    one file, in this process
+         pytest -m "not archive and not slow"           2,108 of 2,182, ~15 seconds
+     `tests/` is named after what it covers, so "the tests for what you touched"
+     is a filename. `-n0` turns the workers off: they cost ~3s to start, which is
+     more than a single file takes to run.
+   - **`archive` marks the checks whose cost grows with the archive** rather than
+     with the code -- every capture's export, every capture's sprite sheets. Their
+     occasion is a capture being taken, and the default run covers it: the marker
+     only ever subtracts, and only when you ask it to.
    - Touching extraction or export? Run the real pipeline and report its row and
      problem counts.
 

@@ -1,11 +1,10 @@
 """What a patch brought, in one directory somebody can open.
 
-The changelog says what *changed*. Nothing collected what *arrived*. The
-maintainer, 2026-08-30: *"We should have a new folder, somewhere in generated
-that gives me the new logic functions, new images, new sprites, whatever is new
-in the patch."*
+The changelog says what *changed*; this says what *arrived* -- the new logic
+functions, images, sprites and rows a patch brought, gathered in one place.
 
-To look at the 79 pictures 1.20c brought, a reader read a list of names in the
+Without it, to look at the 79 pictures a patch brought a reader reads a list of
+names in the
 assets comparison and then went hunting through ``images/``, which holds ~15,000
 files under a repository-derived layout. **Every one of those facts was already
 computed and none of them was in one place.**
@@ -36,11 +35,11 @@ an empty section.
 **The pictures are copies and they are not published.** A directory of copies is
 what "go and look" means; a manifest of links into ``images/`` would be cheaper
 and every one of those links is dead on GitHub, where ``images/`` is
-deliberately untracked. The copies are untracked for the same reason the maintainer
-gave on 2026-08-30 -- *"I dont think its fine to have the images freely
-accessable on github"* -- so ``index.md`` and ``new.json`` are what travel, and
-they carry every name, count and size. The page says the pictures are local, because
-a dead link nobody was warned about is the failure and a stated one is not.
+deliberately untracked. The copies are untracked for the same reason: **the
+game's art is not published.** So ``index.md`` and ``new.json`` are what travel,
+and they carry every name, count and size. The page says the pictures are local,
+because a dead link nobody was warned about is the failure and a stated one is
+not.
 """
 
 from __future__ import annotations
@@ -57,8 +56,7 @@ from idleonwikibot.core.store.entry import Artefact
 from idleonwikibot.core.store.report import Changelog
 
 #: Where this goes: beside that build's `repo/`, `list/`, `ts/`, `logic/`,
-#: `images/` and `changelog/`, which is decision 116's shape -- one capture's
-#: output in one directory.
+#: `images/` and `changelog/`: one capture's output in one directory.
 NEW_DIR = "new"
 
 #: The copies, inside it.

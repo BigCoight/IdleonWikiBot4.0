@@ -15,9 +15,9 @@ class StarSignRepo(Repository[StarSign]):
     """`StarSigns` and `SSignInfoUI`, keyed by the sign's name.
 
     The two sections are joined on the index `SSignInfoUI` writes in its first
-    column. 3.0 searched that section linearly for each sign and would have
-    raised `StopIteration` on a sign with no interface row; here a missing row
-    is reported and the sign keeps its bonuses.
+    column. A linear search for each sign raises `StopIteration` on a sign with
+    no interface row; here a missing row is reported and the sign keeps its
+    bonuses.
     """
 
     sections = ("StarSigns", "SSignInfoUI")

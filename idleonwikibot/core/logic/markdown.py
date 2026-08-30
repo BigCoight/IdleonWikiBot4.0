@@ -48,8 +48,8 @@ def rule_section(
 
     # One read of the game to a line, with the width as a backstop -- the same
     # layout the changelog shows, from the same module (`logic.layout`). This
-    # page had its own width-only folder until Task 33, and the worst rule was
-    # a single line of 3,552 characters.
+    # A width-only folder here instead would put one rule on a single line of
+    # 3,552 characters, and would disagree with the changelog about the rest.
     formula = item.formula.removeprefix("return ").strip()
     lines += ["```", *lay_out(formula, deep=True, width=wrap).splitlines(), "```", ""]
 

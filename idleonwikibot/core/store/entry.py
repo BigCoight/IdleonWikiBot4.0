@@ -8,15 +8,15 @@ only usable order.
 
 Two things a register row carries that a reader cannot work out for itself:
 
-* the **format version** (decision 96) -- which shape of exported data the code
-  that produced this capture was writing. A comparison across two different ones
-  is comparing our own model changes as if they were the game's, and saying so is
+* the **format version** -- which shape of exported data the code that produced
+  this capture was writing. A comparison across two different ones is comparing
+  this project's own model changes as if they were the game's, and saying so is
   the whole payoff;
 * the **provenance** of each artefact -- whether it is what our code produced at
   the time, or was re-derived later from the archived bundle. Two at-the-time
   artefacts answer "what changed between these builds as we saw them"; two
   re-derived ones answer "what changed in the game", and a reader who cannot tell
-  which they hold makes exactly the mistake decision 90 came from.
+  which they hold reads the one as the other.
 
 Whether a capture holds its **inputs** is deliberately *not* recorded here. It is
 answerable by looking at ``archive/bundles/`` and ``archive/paks/``, and a
@@ -76,9 +76,8 @@ COUNTS = {
     Artefact.DATA: "repositories",
 }
 
-#: What a capture's ``formatVersion`` reads when nothing stamped it. Every capture
-#: taken before decision 96 is this: *provenance unknown, re-derive before
-#: comparing across the boundary*.
+#: What a capture's ``formatVersion`` reads when nothing stamped it, which means
+#: *provenance unknown: re-derive before comparing across the boundary*.
 UNSTAMPED = 0
 
 
@@ -91,9 +90,9 @@ class VersionEntry:
     #: When the capture happened, ISO-8601 to the second.
     captured: str
     #: The directory under ``archive/`` holding this capture's derived JSON. The
-    #: short hash for anything captured since decision 88; the label for the six
-    #: taken before it, whose directories are not renamed because decision 71
-    #: moves nothing that already exists.
+    #: short hash, except for a few early captures whose directory is their label.
+    #: Those are not renamed: nothing that already exists is moved to match a
+    #: later convention.
     directory: str
     #: What this build is called. Resolved from ``overrides/versions.toml`` when
     #: the register is read, and falls back to the short hash -- an unlabelled
@@ -102,8 +101,8 @@ class VersionEntry:
     #: The Steam depot manifest this build came from. **This is what makes a
     #: build re-fetchable**: `download_depot 1476970 1476971 <manifest>` gets
     #: exactly these bytes back, and without it a lost capture can only be found
-    #: again by matching dates on a web page. Recorded from 2026-08-28, after the
-    #: archive was destroyed and six captures had no way home.
+    #: again by matching dates on a web page. A capture recorded without one has
+    #: no way home if it is ever lost.
     manifest: str | None = None
     #: The release the build's own data states, from `RANDOlist`. Kept on the
     #: entry because a capture stores four files and that section is not one of
@@ -186,8 +185,8 @@ class VersionEntry:
         if not payload.get("sha256"):
             raise KeyError(f"An entry in the archive index has no 'sha256': {payload}")
         sha256 = str(payload["sha256"])
-        # A register written before decision 88 names its directory by label and
-        # carries no `directory` key. Reading that shape rather than migrating it
+        # An older register names its directory by label and carries no
+        # `directory` key. Reading that shape rather than migrating it
         # is what lets an older archive still answer -- the same tolerance the
         # mixed-shape captures need everywhere else.
         stored_label = payload.get("label")

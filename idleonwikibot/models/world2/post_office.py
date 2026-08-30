@@ -31,8 +31,8 @@ class PostOfficeExtra(Model):
     """The one row in each box's reward group that is five wide, not three.
 
     Not a reward line -- it has two values too many and its first is always 1.
-    3.0 called the whole row `coinRewards` and nothing in the bundle says so, so
-    the five values keep neutral names and are asked about as columns of
+    Nothing in the bundle says what it is, so the five values keep neutral names
+    and are asked about as columns of
     `PostOfficePossibleOrders`.
     """
 

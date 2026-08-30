@@ -130,8 +130,8 @@ def _named_sources(value: Node) -> tuple[str, ...]:
     container says which system, and the member says which part of it, and it is
     the member that usually carries the meaning.
 
-    Minified members are dropped -- decision 22, a name the compiler invented is
-    not a name -- as are Haxe's ``.h`` and ``.length``, which are the language
+    Minified members are dropped -- a name the compiler invented is not a name
+    -- as are Haxe's ``.h`` and ``.length``, which are the language
     showing through rather than anything the game chose.
     """
     found: list[str] = []

@@ -9,7 +9,7 @@ moved.
 Names come from the catalogue where there is one, because "``2CardsF12`` changed"
 is a worse report than "the Owlio card changed".
 
-**Two hashes, two different questions** (decision 91). ``hash`` covers the bytes
+**Two hashes, two different questions.** ``hash`` covers the bytes
 as ``default.pak`` stores them, which is the file; ``imageHash`` covers the
 picture they decompress to. A build that recompresses an untouched image at a
 different setting moves the first and not the second, and reporting that as a
@@ -43,14 +43,14 @@ class AssetChange:
     old_bytes: int = 0
     new_bytes: int = 0
     #: Content hash either side, where the source recorded one. Neither
-    #: `describe()` nor `render()` ever needed these, so they were not kept
-    #: before -- Task 07's changelog view does, to pull the actual bytes through
-    #: `store.blobs.BlobStore.read` for a side-by-side redrawn-art comparison.
+    #: `describe()` nor `render()` needs these; the changelog's redrawn-art view
+    #: does, to pull the actual bytes through `store.blobs.BlobStore.read` for a
+    #: side-by-side comparison.
     old_hash: str | None = None
     new_hash: str | None = None
     #: The picture's own hash either side, where the extraction recorded one. An
-    #: archived manifest written before decision 91 has none, so both stay
-    #: ``None`` and the comparison falls back to the packed hash alone.
+    #: older archived manifest has none, so both stay ``None`` and the
+    #: comparison falls back to the packed hash alone.
     old_image: str | None = None
     new_image: str | None = None
 
@@ -84,8 +84,9 @@ class AssetDiff:
     #: True when neither version recorded content hashes.
     hashed: bool = True
     #: True when both sides recorded picture hashes as well as packed ones. False
-    #: for any comparison touching a capture taken before decision 91, where a
-    #: repack is indistinguishable from a redraw and is reported as a redraw --
+    #: for any comparison touching a capture whose manifest records no picture
+    #: hash, where a repack is indistinguishable from a redraw and is reported
+    #: as a redraw --
     #: which is the honest answer, since nothing available can separate them.
     image_hashed: bool = False
 
@@ -263,8 +264,8 @@ def _bucket(
     * **Equal packed hashes mean unchanged**, even when the size moved.
     * **A changed packed hash with an unchanged image hash is a repack**, not a
       redraw. The pak's compression is not stable between builds, so this bucket
-      is what stops a patch reporting thousands of identical pictures as new art
-      (decision 91 keeps both hashes for exactly this).
+      is what stops a patch reporting thousands of identical pictures as new
+      art, and is why both hashes are kept.
     * **Size only when there are no hashes at all**, which is the older captures.
       It is the weakest test available and is used only when nothing better is.
     """

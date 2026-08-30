@@ -91,9 +91,9 @@ def _all_sections(version: ArchivedVersion) -> frozenset[str]:
 def _load_records(version: ArchivedVersion) -> tuple[dict[str, RuleRecord], bool]:
     """A capture's rules, and whether it carries Uses/Reads/Inputs.
 
-    ``detailed`` is False for a capture made before Task 07 -- the archive's own
-    1.18 and 1.19 both predate it -- so the page can say why those fields are
-    empty instead of leaving a reader to wonder if the rule truly calls nothing.
+    ``detailed`` is False for an older capture, whose saved rules are bare
+    formulas, so the page can say why those fields are empty instead of leaving
+    a reader to wonder whether the rule truly calls nothing.
     """
     raw: dict[str, Any] = version.read(Artefact.RULES)
     detailed = any(isinstance(value, dict) for value in raw.values())
@@ -160,7 +160,7 @@ def _viewable(archive: Archive, digest: str | None, suffix: str) -> bool:
     """Whether this blob can actually be shown, established by decoding it.
 
     Decoding rather than checking the signature. Every blob in the frozen store
-    is a gzip stream saved under a `.png` name (decision 66), so a signature test
+    is a gzip stream saved under a `.png` name, so a signature test
     on the stored bytes answers "no" for all 16,232 of them and a signature test
     on the unpacked bytes proves only that the first eight are right.
     """
@@ -200,10 +200,10 @@ def changelog_context(
     old, new = archive.resolve_pair(old_label, new_label)
     changelog = build_changelog(old, new)
 
-    # `build_changelog` already ran this same comparison as one of its four --
-    # decision 9 wants the actual bytes for a side-by-side, which its flattened
-    # text body cannot carry, so this reruns `diff_assets` itself for the
-    # structured result rather than inventing an image view from parsed text.
+    # `build_changelog` already ran this same comparison as one of its four.
+    # A side-by-side needs the actual bytes, which its flattened text body
+    # cannot carry, so this reruns `diff_assets` itself for the structured
+    # result rather than inventing an image view from parsed text.
     asset_diff: AssetDiff | None = None
     previews: list[AssetPreview] = []
     try:
@@ -275,7 +275,7 @@ class RuleBrowserContext:
     label: str
     versions: list[VersionEntry]
     rules: list[RuleView]
-    #: False when this capture predates Task 07 -- see `_load_records`.
+    #: False when this capture saved bare formulas -- see `_load_records`.
     detailed: bool
 
 
@@ -455,8 +455,8 @@ def _base_of(label: str) -> str:
 
     The trailing letters only. A label the scheme does not fit -- a bare hash,
     from a capture nobody has named -- groups alone rather than being forced
-    under a neighbour, which is decision 22 at the level of a heading: a wrong
-    grouping would claim two builds are one release.
+    under a neighbour: a wrong grouping would claim two builds are one
+    release.
     """
     stripped = label.rstrip(string.ascii_lowercase)
     return stripped if stripped and stripped != label else label
@@ -480,8 +480,8 @@ def releases(archive: Archive) -> list[Release]:
 class VersionChoice:
     """One archived label, and what its capture can actually serve.
 
-    `--version` was a free text box, and under decision 172 it names an
-    archived build -- so the form offers the labels. What each one *holds* goes
+    `--version` names an archived build, so the form offers the labels rather
+    than a free text box. What each one *holds* goes
     with them, because "1.19 has no rules.json" is a real answer to "why did
     that run fail", and reading it off the form is cheaper than finding out from
     a run that took four minutes to say so.

@@ -17,8 +17,8 @@ The reads are matched by a canonical spelling of the subtree, which is the one
 place the two sides have to meet: ``getGameAttribute("Spelunk")[5]`` and
 ``save.Spelunk[5]`` both reduce to ``save.Spelunk[5]``.
 
-A rule that *runs statements* is checked too, since Task 35: both sides are
-converted to the small statement language of :mod:`core.tools.checks.statements` and run.
+A rule that *runs statements* is checked too: both sides are converted to the
+small statement language of :mod:`core.tools.checks.statements` and run.
 That needs three things an expression did not -- an order of execution, a place
 to put an assignment, and a bound a loop terminates on -- and the last is why a
 real cloud save can be handed in with ``--saves``. A loop over

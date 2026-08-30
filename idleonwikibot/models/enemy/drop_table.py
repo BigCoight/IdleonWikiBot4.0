@@ -15,8 +15,8 @@ class DropTable(Model):
 
     ``name`` is the table's own key, carried on the row because the wiki needs
     to know whether a table is rare or mega-rare and the only thing that says so
-    is the ``Super`` in the name. 3.0 called this field ``subTable``, which
-    named the relationship rather than the thing.
+    is the ``Super`` in the name. Called ``name`` and not ``subTable``, which
+    would name the relationship rather than the thing.
     """
 
     name: str

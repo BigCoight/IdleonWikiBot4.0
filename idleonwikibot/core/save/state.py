@@ -5,7 +5,7 @@ shapes either. ``OptLacc`` is ``OptionsListAccount``; ``CardEquip_3`` is
 character 3's ``Cards[2]``; ``FamValMinigameHiscores`` is one member of the
 account's ``FamilyValuesMap``. Reading ``save.Cards[2][5]`` off the file means
 undoing all three, and the only trustworthy description of how is the game's own
-serialiser, extracted as ``_savekeys.json`` (Task 24).
+serialiser, extracted as ``_savekeys.json``.
 
 **Nothing here guesses a mapping.** Every placement comes from an
 ``addSaveEntry*`` call the game makes, so a key that moves in a patch moves in

@@ -5,10 +5,10 @@ compiled logic, but the compiler's scaffolding survives it. A container is parke
 in a one-or-two-letter alias (``e = save.DNSM`` … ``e.AtomBonCalc1 = s``); a value
 is parked in a temporary and read on the very next line; a counted loop is spelled
 ``for (i = 0; i < 9)`` with ``s = i++`` as its first act. None of that is game
-logic -- all of it is the shape minified JavaScript takes -- and it is what the maintainer
-meant by "a bunch of intermediate maths to get a final value".
+logic; all of it is the shape minified JavaScript takes, and all of it is
+intermediate maths on the way to a final value.
 
-This module is a *positional peephole*, per decision 46. It reads the rewriter's
+This module is a *positional peephole*. It reads the rewriter's
 rendered text -- its own output, which the standards let it work on with ordinary
 string tools rather than the parse tree -- parses it back into a tree of
 statements by indentation, and rewrites each block by looking at a statement and
@@ -357,10 +357,9 @@ def _as_guarded_loop(
 ) -> tuple[list[Statement], Block] | None:
     """`for (i < N and (n = i++, keep_going)):` as a range loop that breaks.
 
-    The maintainer, on being shown one: *"n is literally just the i loop right?
-    It reads really weird."* It is. `n = i++` takes the old `i`, so `n` runs
-    0, 1, 2 ... and `i` is only its successor -- two names counting one thing,
-    with the loop's real question buried behind them:
+    `n` is the `i` loop under a second name. `n = i++` takes the old `i`, so
+    `n` runs 0, 1, 2 ... and `i` is only its successor -- two names counting one
+    thing, with the loop's real question buried behind them:
 
         for (i < round(SushiStuff("MaxTier", 0, 0) + 1)
              and (n = i++, save.Sushi[5][n] >= 0)):
@@ -512,13 +511,11 @@ def _collapse(statements: list[Statement]) -> list[Statement]:
     that set the name, so a later reader would be left with a name nothing
     defines, holding whatever the letter meant before.
 
-    That second condition used to be assumed rather than checked, and it held
-    only because the reader was usually out of reach: a `for` header flattened
-    across three lines did not parse as an assignment, so the fold could not
-    fire beside one. Task 27's hoist fixed the parse and the latent case
-    arrived -- `Spelunk.ShopUpgBonus` folded ``_ = []`` into ``e = _`` while the
-    next line still assigned ``_`` into a cache field, which would have stored
-    the boolean from four lines earlier.
+    **That second condition is checked, not assumed.** Assuming it holds only
+    while the reader is out of reach, and a `for` header that parses properly
+    puts one back within it: `Spelunk.ShopUpgBonus` folds ``_ = []`` into
+    ``e = _`` while the next line still assigns ``_`` into a cache field, which
+    stores the boolean from four lines earlier.
 
     A value read more than once on the next line, or one carrying a side effect
     (``i++``), is left alone as before.
@@ -649,9 +646,9 @@ def _drop_repeats(statements: list[Statement]) -> list[Statement]:
 
     The compiler writes a comma expression that sets the same scratch name twice
     in a row -- `_ = str(save.UserInfo[0])` and then `_ = str(save.UserInfo[0])`
-    -- and once the Haxe cast around the use is gone (Task 33) the second is left
-    standing where the inliner used to swallow it. Measured on 1.20b: **23 such
-    lines across the corpus, every one of them `name = str(<a save path>)`.**
+    -- and with the Haxe cast around the use folded away, the second is left
+    standing where the inliner would otherwise swallow it. Measured on 1.20b:
+    **23 such lines across the corpus, every one `name = str(<a save path>)`.**
 
     Only where the value can be read twice for the same answer. `str(save.X)` can;
     a `_customBlock_` call writes to the game's cache, and dropping a second one
@@ -736,8 +733,7 @@ def _name_repeats(statements: list[Statement]) -> list[Statement]:
 
     Named after what it is made of and nothing else. The path really is an
     entry of `PlayerDATABASE`, and that is all this knows -- calling it
-    `chosen` or `this_player` would be a guess about meaning of exactly the
-    kind decision 22 refuses.
+    `chosen` or `this_player` would be a guess about what it means.
 
     **Only a read that cannot change between its uses.** Two of the rules that
     look like candidates are inside loops --
@@ -928,11 +924,10 @@ _SCRATCH_USE = re.compile(r"(?<![\w.])_(?![\w])")
 def _named_scratch(statements: list[Statement]) -> list[Statement]:
     """Rename the bare `_` the compiler uses as a scratch register.
 
-    The maintainer: *"Should never use _ as a variable name ... _ is also
-    ambiguous to a human reader."* It is worse than ambiguous. Every other
-    one-letter name the compiler picks says nothing; `_` says something, and
-    the thing it says is false -- 267 lines across 43 rules read `_` after
-    assigning it.
+    **`_` is worse than ambiguous as a name.** Every other one-letter name the
+    compiler picks says nothing; `_` says *this value is discarded*, and the
+    thing it says is false -- 267 lines across 43 rules read `_` after assigning
+    it.
 
     Renamed to `temp`, and not to anything derived from what it holds, because
     it holds a different thing each time the compiler reaches for it:

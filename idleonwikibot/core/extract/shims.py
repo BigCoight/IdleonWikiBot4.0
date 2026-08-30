@@ -14,7 +14,8 @@ and the dialogue modules build theirs through a fluent chain::
         .addLine_None({ DialogueText: "Hey_you!...", NextIndex: 1 })
         .addLine_LevelReq({ ... });
 
-3.0 read both with regular expressions over the function's source text. Here the
+Reading both with regular expressions over the function's source text is the
+alternative and is not taken. Here the
 calls dispatch to collectors, so values arrive already typed and a change to a
 call's shape is a loud failure rather than silently missing items.
 """
@@ -80,7 +81,7 @@ def registration_kind(method: str) -> str:
     The method that registers a definition is the only thing distinguishing some
     item kinds: quests and consumables produce structurally identical blocks
     (``common`` + ``consumable``), so without this the two cannot be told apart.
-    3.0 relied on the method name for exactly this and picked a different model
+    Relying on the method name for exactly this picks a different model
     from it.
     """
     for prefix in ("addNew", "add"):

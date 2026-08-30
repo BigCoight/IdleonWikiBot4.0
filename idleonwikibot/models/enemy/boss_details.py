@@ -14,10 +14,10 @@ class BossAttack(Model):
     is filled in from `overrides/enemy_tables.toml` where somebody has worked
     out what the attack is called, and is left off where nobody has.
 
-    3.0 keyed attacks by name and padded the unknowns with the word ``filler``,
-    so the duplicates collided and **19 of the game's 122 damage values were
-    discarded** -- `Boss4A` published two attacks where the game ships seven.
-    Decision 113.
+    **The number is the identity the game gives; the name is an annotation.**
+    Keying attacks by name and padding the unknowns with the word ``filler``
+    makes the duplicates collide and discards **19 of the game's 122 damage
+    values** -- `Boss4A` publishing two attacks where the game ships seven.
     """
 
     index: Count

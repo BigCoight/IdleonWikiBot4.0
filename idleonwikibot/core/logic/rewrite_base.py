@@ -73,8 +73,7 @@ STATE_PREFIX = "save."
 #: Marks a read of the developer's cache. A third category, and it earns its own
 #: mark for the same reason `save.` does: unprefixed, `DNSM` reads like a shipped
 #: table and sends a reader hunting for data that does not exist; prefixed
-#: `save.`, it claims to be the player's own progress, which decision 65
-#: established it is not. The maintainer settled the choice on 2026-08-26.
+#: `save.`, it claims to be the player's own progress, which it is not.
 CACHE_PREFIX = "cache."
 
 #: Comparisons an `.indexOf` sentinel test can be spelled with. Both orientations
@@ -220,7 +219,7 @@ _OPERATORS = frozenset(
 #: wrong, which is why every entry here is pinned by a boundary test.
 FLIPPED = {"<": ">", ">": "<", "<=": ">=", ">=": "<=", "==": "==", "!=": "!="}
 
-#: JavaScript's boolean operators, written the way decision 39 asks for.
+#: JavaScript's boolean operators, written as the words the pages use.
 WORD_OPERATORS = {"&&": "and", "||": "or"}
 
 

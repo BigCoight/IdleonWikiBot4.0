@@ -11,11 +11,11 @@ commands cannot: a capture that never held what a comparison needs renders as
 and last run's pages are cleared rather than left behind. ``--markdown DIR``
 sends it elsewhere and ``--no-markdown`` suppresses it.
 
-This was off by default until Task 26, on the reasoning that *"re-reading an old
-comparison cannot overwrite a patch's own report"*. That was written when the
-pages were flat files named for the label; Task 10's amendment keyed them to the
-capture, and the guard outlived what it guarded. Nobody noticed because `update`
-still wrote one, so a plain ``changelog`` quietly touched no pages at all.
+**Writing is the default, and a guard against it would be one that outlived
+what it guarded.** "Re-reading an old comparison cannot overwrite a patch's own
+report" holds only while the pages are flat files named for the label; keyed to
+the capture, re-reading 1.19 against 1.20 rewrites 1.20's own page, which is the
+page it should write.
 
 ``--rederive`` is the switch between the two honest answers. Without it the report
 says what changed *between these builds as we saw them at the time*; with it both

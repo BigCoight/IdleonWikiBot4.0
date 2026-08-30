@@ -40,8 +40,8 @@ class TestCraftRequirement:
         assert item.is_craftable
 
     def test_a_label_becomes_a_category(self) -> None:
-        # 3.0 forced this through an integer type that returned -1 on failure, so
-        # all 82 such items silently recorded a crafting level of -1.
+        # Forcing this through an integer type that returns -1 on failure
+        # records a crafting level of -1 on all 82 such items, silently.
         item = build(lvReqToCraft="DUNGEON")
         assert item.craft_category == "DUNGEON"
         assert item.level_req_to_craft is None
@@ -56,7 +56,7 @@ class TestCraftRequirement:
 
 class TestTypeCasing:
     def test_type_is_title_cased_to_match_the_wiki(self) -> None:
-        # 3.0 ran string.capwords on this one field, exporting "Ore" not "ORE".
+        # `string.capwords` on this one field exports "Ore", not "ORE".
         assert build().type == "Ore"
 
     def test_title_text_does_not_touch_prose(self) -> None:
@@ -133,7 +133,7 @@ class TestRepository:
         assert repo.require("Sword").kind == "Equip"
 
     def test_display_name_raises_for_an_unknown_item(self, version: Version) -> None:
-        # 3.0 printed a warning and returned "", so the wiki got empty text.
+        # A warning and an empty string put empty text on the wiki.
         with pytest.raises(KeyError):
             ItemDetailRepo.load(version).display_name("NotAnItem")
 

@@ -12,8 +12,7 @@ class BellActionRepo(Repository[BellAction]):
 
     Every value comes from `overrides/hole_tables.toml`: the bundle drives these
     by index and names none of them. A repository with no section at all rather
-    than one pretending to read `HolesInfo`, which is what 3.0 declared while
-    reading nothing from it.
+    than one declaring `HolesInfo` and reading nothing from it.
     """
 
     sections = ()

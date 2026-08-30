@@ -1,7 +1,7 @@
 """The folder above a family, when there is one.
 
-Decision 123 put each asset family in its own directory and left 907 of them
-side by side. Several obviously belong together -- ``aBrewBar``, ``aBrewBox``,
+Each asset family has its own directory, which leaves 907 of them side by side.
+Several obviously belong together -- ``aBrewBar``, ``aBrewBox``,
 ``aBrewButton`` are one brewing screen; ``HoleBellFill`` and ``HoleBraveryChoice``
 are one world. This works out which, so the export reads
 ``images/<group>/<family>/<file>.png``.
@@ -19,8 +19,8 @@ ceiling it cannot pass. The cards are ``CardsA``-``CardsZ``, ``2CardsA``-``2Card
 and ``Ccards``, and *nothing in those names says they belong together* -- the
 leading ``2`` makes them a different word, and no rule that groups them would
 avoid grouping things that merely start with a digit. Same for a semantic group
-like "enemies", which is not a naming fact at all. Those need the maintainer,
-which is what `overrides/asset_groups.toml` is for. Same shape as every other
+like "enemies", which is not a naming fact at all. Those need a person, which is
+what `overrides/asset_groups.toml` is for. Same shape as every other
 override here: a tool proposes, a human confirms, and the confirmed answer wins.
 
 A group and a family may share a directory
@@ -42,8 +42,7 @@ What is deliberately *not* grouped
 A group whose name comes out one or two characters long is discarded and its
 families stay at the top level. ``2CardsA``-``2CardsZ`` cluster under ``2``;
 ``UIbar`` and ``UIboxUpg`` cluster under ``U``. **A folder called ``2`` is not a
-name** -- decision 22, in a new place -- and it is worse than no folder, because
-it looks like an answer. Twelve of the hundred clusters go this way, which is
+name**, and it is worse than no folder, because it looks like an answer. Twelve of the hundred clusters go this way, which is
 also a fair measure of how much of this genuinely needs a human.
 """
 

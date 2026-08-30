@@ -1,10 +1,9 @@
 """The version the game states about itself, read out of its own data.
 
-A build has three names, and until now only two of them were used. The bundle's
-`sha256` is its identity (decision 27) and the Steam build id is how it is found
-in the store; both come from outside the game. The third comes from inside it:
-`RANDOlist` carries the event banner for the release, and the banner names the
-version.
+A build has three names and two of them come from outside the game: the bundle's
+`sha256` is its identity, and the Steam build id is how it is found in the store.
+The third comes from inside it -- `RANDOlist` carries the event banner for the
+release, and the banner names the version.
 
 ```
 1.19   Summer_Event_v1.19

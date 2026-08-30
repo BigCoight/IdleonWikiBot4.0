@@ -11,10 +11,10 @@ class CardDropChance(Model):
 
     A card is often in more than one table -- the overworld monster's drop list,
     the dungeon version of the same monster, a fishing pool -- and the tables do
-    not agree: 38 cards in 1.19 carry two or more different chances. 3.0 kept
-    whichever it happened to read last, which was the dungeon pass, and 20 cards
-    were published at 0 because their dungeon entry is 0 while the monster they
-    actually come from drops them normally.
+    not agree: 38 cards in 1.19 carry two or more different chances. **Keeping
+    whichever is read last** publishes 20 cards at 0, because the dungeon pass
+    comes last and a dungeon entry of 0 sits beside a monster that drops the
+    card normally.
 
     So this is the highest chance any source gives, which is both what a player
     wants to know and independent of the order the sections are read in.

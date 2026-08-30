@@ -25,14 +25,14 @@ class Drop(Model):
     ``quantity`` is a count for an ordinary item, an index into an anvil tab for
     a recipe, and an encoded talent index for a talent book -- so :attr:`kind`
     is carried rather than left for the consumer to re-derive from the item
-    name. All six kinds share these four columns exactly; decision 111 says why
-    that makes them one model rather than six.
+    name. All six kinds share these four columns exactly, and identical fields
+    do not earn separate classes, so they are one model rather than six.
 
     ``quest_link`` is what the drop is gated on, and is ``None`` rather than the
     game's ``"N/A"`` for the 2,011 rows of 2,087 that are gated on nothing. It
     usually names a quest; where the engine wraps a spliced drop in a condition
     instead, `overrides/drop_inserts.toml` puts the condition here, which is
-    what the game's own column does and what 3.0 published.
+    what the game's own column does.
     """
 
     item: str

@@ -230,7 +230,7 @@ def test_a_gzipped_png_is_viewable_because_it_is_unpacked_first(
 ) -> None:
     # Every blob in the frozen store is this shape -- the pak keeps its contents
     # compressed and `Pak.read` returned what was stored, so all 16,232 are gzip
-    # streams under a `.png` name (decision 66). Before the unpack every one of
+    # streams under a `.png` name. Before the unpack every one of
     # them was reported unviewable, which is why no preview ever rendered.
     monkeypatch.setattr(views, "image_cache", lambda: ImageCache(tmp_path / "cache"))
     archive = Archive(tmp_path / "archive")

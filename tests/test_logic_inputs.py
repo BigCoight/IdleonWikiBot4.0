@@ -2,7 +2,7 @@
 
 The tool proposes and never binds, so what matters most is what it *declines* to
 propose. A name that looks right and is wrong is worse than `t`, which at least
-admits it is unidentified (decision 22).
+admits it is unidentified.
 """
 
 from __future__ import annotations
@@ -63,7 +63,7 @@ class TestOtherEvidence:
 
     def test_a_call_site_argument_is_recorded_against_the_right_input(self) -> None:
         # `Fn("Rule", a, b)`: the first argument selects the branch, so argument
-        # two is input one. Same off-by-one as decision 59.
+        # two is input one: the first argument selects the branch.
         rules = {
             "Fn.Rule": RuleRecord(formula="return t + i", params=["t", "i"]),
             "Other.Caller": RuleRecord(formula='return Fn("Rule", save.UserInfo[0], 7)'),

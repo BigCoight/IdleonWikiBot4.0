@@ -1,7 +1,7 @@
 """Which logic rules read which repository's section(s).
 
-The maintainer picked this up in Task 07's question round: the data browser can
-link a row's repository to the rules that read its section, because the
+The data browser links a row's repository to the rules that read its section,
+because the
 annotation resolvers (``overrides/logic_ids.toml``) already carry a
 call -> section mapping, and a rule's declared calls already say which calls it
 makes (:class:`logic.rules.RuleRecord`.calls). Nothing here re-derives that
@@ -16,7 +16,7 @@ A rule reads a section two ways, and both are visible without the bundle:
 * Directly, as ``Section[42]`` -- the same shape
   :meth:`logic.annotate.Annotator.annotate_indexes` matches, reused here (with
   its ``save.`` exclusion, since a save-state slot sharing a table's name is not
-  a read of the table -- decision 23) so a direct read is not missed.
+  a read of the table) so a direct read is not missed.
 """
 
 from __future__ import annotations

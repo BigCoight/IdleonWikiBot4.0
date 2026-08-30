@@ -21,9 +21,9 @@ GROUPS = (
 class CompassUpgradeRepo(Repository[CompassUpgrade]):
     """`CompassUpg`, keyed by the upgrade's name.
 
-    An upgrade in no group keeps an empty one rather than the word `Unknown`,
-    which 3.0 used: eight of the 173 are in none, and a label that reads like an
-    answer is worse than an admitted blank (decision 22).
+    An upgrade in no group keeps an empty one rather than the word `Unknown`.
+    Eight of the 173 are in none, and a label that reads like an answer is worse
+    than an admitted blank.
     """
 
     sections = ("CompassUpg",)

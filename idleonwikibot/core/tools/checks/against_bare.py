@@ -26,15 +26,15 @@ from idleonwikibot.core.extract.source import load_bundle
 from idleonwikibot.core.logic.report import RENAME, Decipherer
 
 #: What the rewriter is meant to remove, so its absence is the point rather than
-#: a loss. `__cast` and `getBehavior` are Task 33's; the rest are compiler
-#: conversions the rewriter has always dropped.
+#: a loss. All of them are engine noise or compiler conversions the rewriter
+#: drops.
 REMOVED = frozenset({
     "__cast", "getBehavior", "asNumber", "asInt", "asBool", "string",
     "parseNum", "toString", "hasOwnProperty", "indexOf", "behaviors",
 })
 
 #: Attributes the rewriter renders under another name, by decision rather than
-#: by accident. `DNSM` is `cache.DNSM` (decision 65) and reads as its keys.
+#: by accident. `DNSM` is `cache.DNSM` and reads as its keys.
 RENAMED = {"DNSM": "cache.", "DummyNumbersStatManager": "cache."}
 
 

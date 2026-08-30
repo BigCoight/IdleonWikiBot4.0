@@ -27,7 +27,7 @@ from idleonwikibot.core.tools.checks.value_page import Unsupported, parse, token
 #: the bundle has nothing matching it, so it comes off before parsing.
 LABEL = re.compile(r'(?<=[\[(,])\s*(-?\d+(?:\.\d+)?|"[^"]*")\s*=\s*[^,)\]]*')
 
-#: The span note Task 29 writes after a loop header -- ``# walks
+#: The span note written after a loop header -- ``# walks
 #: save.ChestOrder[9..17]``. It says which slots the loop reaches, which is a
 #: reader's question and not part of the statement; left on, it stops the
 #: header ending in the colon this reads it by. `#` occurs nowhere else in the

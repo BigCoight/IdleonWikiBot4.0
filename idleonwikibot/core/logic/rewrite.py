@@ -127,9 +127,7 @@ class Rewriter(Expressions, Statements):
                 # Substituting it at the use moves the increment, and where two
                 # temporaries chain onto the same one (`h = t[u++]`, `_ = h`)
                 # it would be evaluated twice and step twice. The peephole's
-                # own collapse has refused this since Task 06; the inliner
-                # never did, and got away with it only because the name it
-                # would have carried was usually left behind by the stale map.
+                # own collapse refuses this for the same reason.
                 continue
             if len(rendered) <= MAX_INLINED and "\n" not in rendered:
                 out[variable] = rendered

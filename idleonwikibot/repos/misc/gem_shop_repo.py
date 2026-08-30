@@ -13,8 +13,8 @@ class GemShopRepo(Repository[GemShopItem]):
     Three groups of six lists. Which section a purchase belongs to is its place
     in that grid, so the names are positional and live in
     `overrides/gem_shop.toml`; a slot the game ships but the interface does not
-    name leaves the section empty rather than reading `Blank`, which is what 3.0
-    published for the four unused slots of the first group.
+    name leaves the section empty rather than reading `Blank`, which is what
+    the four unused slots of the first group hold.
     """
 
     sections = ("MTXinfo",)

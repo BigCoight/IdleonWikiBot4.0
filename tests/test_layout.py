@@ -17,7 +17,7 @@ from idleonwikibot.paths import EXPORTED_ROOT
 
 
 class TestWhatCountsAsOneThing:
-    """The maintainer's three worked cases, which is what pins the rule."""
+    """The three worked cases that pin the rule."""
 
     def test_a_bonus_scaled_by_a_number_is_one_thing(self) -> None:
         line = "cache.DNSM.SailzArtiBonusL[25] = 2 * cache.DNSM.SailzArtiBonusL[25]"
@@ -104,7 +104,7 @@ def test_wrapping_a_line_rebuilds_it_word_for_word() -> None:
 
 
 def test_the_stored_rules_are_not_reformatted() -> None:
-    # Decision 52. `_rules.json` is what the logic diff compares and it is
+    # `_rules.json` is what the logic diff compares and it is
     # archived: reformatting it would make every capture taken before differ
     # from every one after, on every rule it touched, and a capture whose
     # bundle Steam has overwritten cannot be re-derived to undo it.
@@ -223,8 +223,8 @@ class TestGoingDeeper:
         assert all(one.startswith("    ") for one in shown[1:-1])
 
     def test_it_is_off_unless_asked_for(self) -> None:
-        # Decision 163 measured blanket recursion and rejected it: the two sides
-        # then split differently. It is a display step for the block a reader is
+        # Blanket recursion makes the two sides split differently. This is a
+        # display step for the block a reader is
         # shown, never the thing the line pairing matches on.
         line = "return (1 + (Talent(1, 9) + (Companions(4) + save.Thing)))"
         assert wrap(line) == line
@@ -377,7 +377,7 @@ class TestAnApostropheInTheGamesOwnProse:
 
 
 class TestATernaryValueBreaksAtItsOwnJoins:
-    """The maintainer: *"We need to split long lines into readable chunks."*
+    """A long line is split into readable chunks.
 
     A ternary written as a value has three parts and the condition is the one
     that grows. `RunCodeOfType.AllowUI` asks fourteen questions before its

@@ -11,8 +11,8 @@ class BonusMap(Model):
 
     Three sections share this shape exactly -- `IDforCardBonus`,
     `IDforCardSETbonus` and `IDforETCbonus` -- so they share one model rather
-    than three identical ones. Same reasoning as decision 111: identical fields
-    do not earn separate classes, and three copies would emit three identical
+    than three identical ones: identical fields do not earn separate classes,
+    and three copies would emit three identical
     TypeScript interfaces. Which table an entry came from is the repository, not
     the row.
 

@@ -7,10 +7,10 @@ from idleonwikibot.models.item.item_detail import ItemDetail
 from idleonwikibot.repos.base import Repository
 
 #: Item definitions are split across numbered modules, and the game keeps adding
-#: them: there is no `ItemDefinitions1`, and 1.19 introduced a sixth. 3.0 hardcoded
-#: `numItemSections = 6` over suffixes "" and 1-5, so it always read one empty
-#: section and would have missed the new module entirely. Discovering them by
-#: prefix means the count is never wrong.
+#: them: there is no `ItemDefinitions1`, and 1.19 introduced a sixth. A
+#: hardcoded count over suffixes "" and 1-5 reads one empty section and misses
+#: the new module entirely. **Discovered by prefix**, so the count is never
+#: wrong.
 ITEM_SECTION_PREFIX = "scripts.ItemDefinitions"
 
 
@@ -49,7 +49,7 @@ class ItemDetailRepo(Repository[ItemDetail]):
     def display_name(self, internal_name: str) -> str:
         """The name the wiki shows for an item.
 
-        3.0 printed a warning and returned ``""`` when an item was missing, so a
-        broken reference became empty text on the page. This raises.
+        Raises rather than returning ``""`` for a missing item: a warning and an
+        empty string put a broken reference on the page as blank text.
         """
         return self.require(internal_name).display_name

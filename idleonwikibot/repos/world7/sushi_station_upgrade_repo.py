@@ -14,9 +14,9 @@ class SushiStationUpgradeRepo(Repository[SushiStationUpgrade]):
     """`SushiUPG` and `Research[32]`, keyed by the upgrade's name.
 
     `Research[32]` is a permutation of the upgrades: its *n*th entry is the
-    upgrade shown *n*th. 3.0 raised outright if the two lengths differed or the
-    permutation was not complete; a mismatch is reported here and the upgrades
-    are still published, because an interface order nobody can read is a smaller
+    upgrade shown *n*th. A mismatch is reported rather than raised and the
+    upgrades are still published, because an interface order nobody can read is
+    a smaller
     loss than 45 upgrades.
     """
 

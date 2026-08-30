@@ -161,8 +161,8 @@ class TestACaptureWithNoName:
     def test_a_hash_only_capture_writes_no_row_in_the_version_table(
         self, tmp_path: Path
     ) -> None:
-        # The maintainer, 2026-08-28: a build nobody can name with certainty is
-        # stored by hash. The table then means one thing -- a person has said
+        # A build nobody can name with certainty is stored by hash. The table
+        # then means one thing -- a person has said
         # what this build is called -- and a hash is not a person saying
         # anything.
         extracted(tmp_path / "sections", "recovered")

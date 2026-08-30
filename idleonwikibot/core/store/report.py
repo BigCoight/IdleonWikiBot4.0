@@ -13,8 +13,8 @@ of them is good news.
 
 The four ``render()`` signatures genuinely differ -- one takes a context width,
 one takes a field switch -- so they are called out one at a time here rather than
-funnelled through a common ``**kwargs``. Task 03 gathers the diffs into one
-package and is where a shared shape belongs, if one is wanted.
+funnelled through a common ``**kwargs``. A shared shape belongs in the diff
+package, where the comparisons themselves live, if one is wanted.
 """
 
 from __future__ import annotations
@@ -37,8 +37,8 @@ from idleonwikibot.core.store.rederive import read_or_rederive
 #: What produced the artefacts a report compared. Printed in every header,
 #: because the two answer different questions: at-the-time is "what changed
 #: between these builds as we saw them", re-derived is "what changed in the
-#: game". A reader who cannot tell which they hold reads our own model changes as
-#: the game's, which is the mistake decision 90 came from.
+#: game". A reader who cannot tell which they hold reads this project's own model
+#: changes as the game's.
 AT_THE_TIME = "at-the-time artefacts, as each capture recorded them"
 REDERIVED = "re-derived from the archived bundles with today's code"
 
@@ -99,10 +99,10 @@ class Changelog:
     def format_warning(self) -> str | None:
         """Whether the two captures were written by code of different shapes.
 
-        This is decision 96's entire payoff. Task 09 added two fields to the card
-        model after 1.19 was archived, and the next report said ``CardRepo: +1
-        ~272`` when the game had changed one card. A format version says the
-        shape moved; nothing else here can.
+        This is the format version's entire payoff. Two fields added to the card
+        model after a capture was archived make the next report say ``CardRepo:
+        +1 ~272`` when the game changed one card. A format version says the shape
+        moved; nothing else here can.
         """
         old, new = self.old.entry.format_version, self.new.entry.format_version
         if old == new or self.rederived:
@@ -317,9 +317,9 @@ def _data(old: ArchivedVersion, new: ArchivedVersion, limit: int) -> Comparison:
 def _formulas(raw: dict[str, Any]) -> dict[str, str]:
     """An archived RULES payload, reduced to plain bodies for the notation diff.
 
-    ``RuleRecord.from_json`` also accepts the bare-string form the archive wrote
-    before Task 07, so 1.18 and 1.19's existing captures compare exactly as they
-    did before -- they just cannot supply Uses/Reads/Inputs until re-captured.
+    ``RuleRecord.from_json`` also accepts the bare-string form older captures
+    wrote, so those compare exactly as the richer ones do -- they just cannot
+    supply Uses/Reads/Inputs until re-captured.
     """
     return {name: RuleRecord.from_json(value).formula for name, value in raw.items()}
 
@@ -400,8 +400,8 @@ def build_changelog(
 def write_markdown(report: Changelog, exported_root: Path) -> Path:
     """Write the report to ``<exported_root>/<new label>/``: an index and pages.
 
-    Decision 28: the comparison can always be run again from the archive, but a
-    report that only ever reaches the scrollback accumulates nothing.
+    The comparison can always be run again from the archive, but a report that
+    only ever reaches the scrollback accumulates nothing.
 
     ``changelog.md`` is the index and ``changelog/`` holds a page per repository
     and per logic function, which is the shape the wiki's own patch pages take

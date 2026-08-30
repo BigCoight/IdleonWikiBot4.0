@@ -307,8 +307,8 @@ def _guard(container: Any, key: Any) -> Any:
 
     The compiler has one way of asking whether a map holds a key and the page
     has two, because the question means two different things. Of the developer's
-    own cache it asks whether a value has been *worked out yet* -- decision 65's
-    `X is set` -- and of anything else it asks whether the key is *there*, which
+    own cache it asks whether a value has been *worked out yet*, printed
+    `X is set`; of anything else it asks whether the key is *there*, which
     is a membership test and is printed as one. `logic.guards` splits it exactly
     here, on whether the container is the cache, and this has to split it the
     same way or the two sides name the same guard differently.

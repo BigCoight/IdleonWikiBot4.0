@@ -1,10 +1,10 @@
 """Whether the installed build is already in the archive.
 
-Decision 31 rejected an ``update`` button in the app: background execution,
-progress streaming and a run that dies halfway are most of the work and none of
-the value. What removes most of the reason to want one anyway is simply saying
-when the install has moved on -- "new build, not yet captured" -- and naming the
-command that captures it, which is all this module does.
+**There is no ``update`` button in the app**: background execution, progress
+streaming and a run that dies halfway are most of the work and none of the value.
+What removes most of the reason to want one is simply saying when the install has
+moved on -- "new build, not yet captured" -- and naming the command that captures
+it, which is all this module does.
 """
 
 from __future__ import annotations

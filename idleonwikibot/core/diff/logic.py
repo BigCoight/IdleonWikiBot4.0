@@ -48,9 +48,8 @@ def said(reading: str, places: int) -> str:
 
     **"in 9 places", never "9 times".** The number counts positions in the rule,
     and the rule printed under the bullet shows every one of them; *times* reads
-    as a count of things the game did, which is what made `BoatUpgCostQty` say
-    nine when the game had changed three cost branches. Task 26's `, twice` said
-    the same thing less plainly and is superseded.
+    as a count of things the game did, which is what makes `BoatUpgCostQty` say
+    nine when the game changed three cost branches.
 
     Assembled in one place because a count is content. Three renderers each
     appending their own wording is how they come to disagree, and the terminal
@@ -351,9 +350,8 @@ class TermEdit:
             said = reading.moved(self.before, self.after)
         else:
             said = reading.read(self.after or self.before)
-        # No count here any more. Task 26 appended `, twice` because the
-        # fragment does not know its neighbours -- true, and the rule printed
-        # under the bullet does know them. The number is counted off the marking
+        # No count here. A fragment does not know its neighbours; the rule
+        # printed under the bullet does. The number is counted off the marking
         # in `changelog._rule_line`, so it and the marks a reader counts are one
         # computation.
         return said
@@ -371,8 +369,8 @@ class TermEdit:
         """This edit as it is printed: the reading, then the maths under it.
 
         The maths is printed either way. A reading is a way into the fragment
-        and not a replacement for it -- a reader checking the page against the
-        bundle needs the expression, and the maintainer asked for it to stay.
+        and not a replacement for it: a reader checking the page against the
+        bundle needs the expression.
 
         Args:
             places: How many places in the rule this fragment sits in, counted
@@ -444,16 +442,16 @@ class RuleChange:
     def line_edits(self) -> list[TermEdit]:
         """The same question asked of the wrapped line diff, line pair by pair.
 
-        The fallback from the fallback, and it is Parts C and E of Task 26 in
-        one mechanism. A rule shown whole is one the token matcher cut through,
+        The fallback from the fallback. A rule shown whole is one the token
+        matcher cut through,
         and it cuts because the compiler repeats a whole product in both
         branches of a ternary -- but the *line* diff over the wrapped rule lands
         on whole factors, and within one line pair the matcher has one place to
         put the run rather than several.
 
-        `ArbitraryCode.KillPerKill` and `Summoning.RooCatchFishQTY` are the two
-        the maintainer named: a single added factor each, and each of them was
-        opening its page with "the change could not be isolated to a term".
+        `ArbitraryCode.KillPerKill` and `Summoning.RooCatchFishQTY` are the
+        shape: a single added factor each, and each of them otherwise opens its
+        page with "the change could not be isolated to a term".
         """
         found: list[TermEdit] = []
         for was, now in changes(self.before, self.after):
@@ -577,12 +575,10 @@ class LogicDiff:
         Reported beside the count of changed rules, because the other two
         numbers are the honest half of the first: a fragment with no reading is
         one this cannot say anything about, and silence there would leave no way
-        to tell a finished pass from one the next patch has outgrown. Same
-        reasoning as decision 41, applied to the diff rather than to the
-        rewriter.
+        to tell a finished pass from one the next patch has outgrown.
 
-        Three buckets and not two since Task 21. A rule the term matcher cut
-        through has its term lines dropped in favour of the whole rule, and
+        **Three buckets and not two.** A rule the term matcher cut through has
+        its term lines dropped in favour of the whole rule, and
         those changes are neither read nor printed as maths -- counting them in
         either would stop the arithmetic closing.
         """
@@ -728,8 +724,8 @@ def diff_logic_versions(
 ) -> LogicDiff:
     """Load both versions' saved rules and compare them.
 
-    Only the formula is compared -- Uses/Reads/Inputs are Task 07's rule
-    browser's concern, not this notation/structural diff's.
+    Only the formula is compared. Uses/Reads/Inputs are the rule browser's
+    concern, not this notation and structural diff's.
     """
     old = {name: r.formula for name, r in load_rules(old_version, exported_root).items()}
     new = {name: r.formula for name, r in load_rules(new_version, exported_root).items()}

@@ -10,9 +10,9 @@ from idleonwikibot.models.types import Count, MaybeNumeric, Numeric, ShippedName
 class PetStat(Model):
     """A pet, and the world whose group holds it.
 
-    Five of the six columns are unnamed and 3.0 did not name them either -- its
-    model reads `petId, x1, x2, x3, x4, unlockOrder`. They keep neutral names
-    here and are asked about in `reports/questions-for-the-developer.md`.
+    Five of the six columns are unnamed and nothing in the bundle names them.
+    They keep neutral names here and are asked about in
+    `reports/questions-for-the-developer.md`.
 
     `world` is filled in by the repository: `PetStats` groups its rows by world
     and the group's position is the only thing that says which.
@@ -31,7 +31,7 @@ class PetStat(Model):
 
     #: Which world's group the row sits in.
     world: Count
-    #: The monster's shipped name (decision 109).
+    #: The monster's shipped name.
     display_name: ShippedName = None
 
     class Meta:

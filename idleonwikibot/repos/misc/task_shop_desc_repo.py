@@ -14,8 +14,9 @@ class TaskShopDescRepo(Repository[TaskShopEntry]):
     `Blank` six times and `TalentBook1` twice -- because it is what the purchase
     *gives*, not what the purchase is.
 
-    3.0 keyed by the group index alone and passed the whole group of eight rows
-    to a twelve-field model, so five of every six rows never reached the export.
+    **Keyed by the row, not by the group.** Keying by the group index alone and
+    passing all eight of its rows to a twelve-field model loses five of every
+    six.
     """
 
     sections = ("TaskShopDesc",)
@@ -39,6 +40,6 @@ class TaskShopDescRepo(Repository[TaskShopEntry]):
         Five of the 48 read `IDK_YET` / `Descline2` / `cost` / `Blank` -- the
         developer's own placeholder words, not a bonus anybody can buy. Kept in
         the ordered view because the shop indexes its lines by position, and out
-        of the keyed one because they describe nothing (decision 9).
+        of the keyed one because they describe nothing.
         """
         return str(value.description_1) == "IDK YET"

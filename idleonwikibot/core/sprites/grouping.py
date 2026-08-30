@@ -23,10 +23,10 @@ companions too. Each sheet is written once, so:
    first two have taken theirs. **That table is the roster**: checked against
    the wiki's list of 65 companions, every one of them is in it. The 104 it
    holds beyond the wiki are ones the wiki, last updated four months ago, has
-   not caught up on -- and one is the unreleased row decision 121 describes.
+   not caught up on -- and one is an unreleased row.
 4. :data:`NO_WORLD` for the 30 that are none of those: healing runes, ore nodes,
    event drops and the spawned-only enemies. Naming a folder for them out of the
-   shape of their ids would be decision 22 in a new place.
+   shape of their ids would be a folder name nobody can look up.
 """
 
 from __future__ import annotations

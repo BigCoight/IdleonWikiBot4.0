@@ -45,8 +45,8 @@ def test_a_direct_index_read_names_its_section(fake_resolvers: None) -> None:
 
 
 def test_a_save_prefixed_read_is_not_a_section_read(fake_resolvers: None) -> None:
-    # decision 23: a save-state slot sharing a table's name is not a read of the
-    # table -- `Research` is both.
+    # A save-state slot sharing a table's name is not a read of the table --
+    # `Research` is both.
     record = RuleRecord(formula="return save.Research[12] + 1")
     assert crossref.sections_of(record, frozenset({"Research"})) == set()
 

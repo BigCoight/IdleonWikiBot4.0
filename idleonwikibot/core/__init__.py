@@ -8,10 +8,10 @@ short. Everything else is the pipeline that reads them, and it lives here.
 Named `core` rather than `internal`, `engine`, `lib` or `pipeline`, and each of
 those was rejected for a reason:
 
-* `internal` marks a boundary against outside importers, and there are none --
-  decision 5 keeps this codebase un-installable on purpose. It also cost twice
-  as many wrapped import lines: 15 of the 611 imports that move break the
-  90-column limit under `internal`, against 7 under `core`.
+* `internal` marks a boundary against outside importers, and there are none:
+  this codebase is un-installable on purpose. It also costs twice as many
+  wrapped import lines -- 15 of 611 imports break the 90-column limit under
+  `internal`, against 7 under `core`.
 * `engine` is already taken by the game's own Stencyl/OpenFL runtime, which
   `extract/shims.py` stubs and `logic/residue.py` reports on. One word would
   mean our machinery in an import line and the game's runtime three lines below.

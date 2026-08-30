@@ -86,8 +86,9 @@ class TestWhatEachReceiverBecomes:
         assert rule("return new l();") == "return new StringMap()"
 
     def test_the_haxe_cast_goes_and_its_value_stays(self) -> None:
-        # Decision 61 left `js.Boot` unnamed and, with it, 415 sites of
-        # `n.__cast(x, T)`. Naming the receiver was the wrong question: the cast
+        # `js.Boot` is left unnamed and, with it, 415 sites of
+        # `n.__cast(x, T)`. Naming the receiver is the wrong question: the
+        # cast
         # is the compiler proving a type to itself and its value is the whole of
         # what it means, so it is dropped rather than qualified. `js.Boot` is
         # still not named -- there is nothing left of it to name.
@@ -180,9 +181,9 @@ class TestAValueTheCompilerWroteAsStatements:
         ]
 
     def test_an_or_in_statement_position_is_the_guard_it_is(self) -> None:
-        # Decision 51 turned `a && b` in statement position into `if a:` and left
-        # its negation, so a memoisation guard printed a line ending on a bare
-        # `or` with its block below it -- four rules on 1.20b.
+        # Handling `a && b` in statement position without its negation prints a
+        # memoisation guard as a line ending on a bare `or` with its block
+        # below it -- four rules on 1.20b.
         out = rule("t.b || (t.b = 1);")
         assert out.startswith("if not ")
         assert not out.rstrip().endswith(" or")

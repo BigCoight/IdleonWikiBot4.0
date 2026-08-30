@@ -6,8 +6,8 @@ meaning-preserving whatever it holds. The tests that matter most say what does
 *not* move: the increment clause runs per iteration, and an assignment welded
 into the *condition* runs per iteration too.
 
-The maintainer's specimen, ``Breeding.ShinyBonusS``, is pinned at the bottom
-against the real bundle: it is what the whole part was written for.
+The specimen, ``Breeding.ShinyBonusS``, is pinned at the bottom against the real
+bundle.
 """
 
 from __future__ import annotations

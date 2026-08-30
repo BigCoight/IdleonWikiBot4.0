@@ -45,8 +45,8 @@ class TestWhichNamesAreShown:
         assert (found.confirmed, found.proposed) == (1, 0)
 
     def test_a_proposal_is_absent_until_it_is_asked_for(self) -> None:
-        # The property Task 25 established for save slots and this inherits:
-        # default output is what it was before any of this existed.
+        # The same property a proposed save slot has: default output shows only
+        # confirmed names.
         node, _ = body("return t;")
         assert names_for("Fn.Rule", ("t",), node, False, entry()).shown == {}
 
@@ -67,7 +67,7 @@ class TestTheShadowingRefusal:
     def test_a_letter_the_rule_reassigns_gets_no_name(self) -> None:
         # `for (t = e++, ...)` -- the compiler reuses its letters, so here `t`
         # is the parameter until the loop and a counter afterwards. One name on
-        # two values is decision 22's failure with the maintainer's own word on it.
+        # two values would be a name that is confidently wrong.
         node, _ = body("t = 0; return t;")
         found = names_for("Fn.Rule", ("t",), node, True, entry())
         assert found.shown == {}

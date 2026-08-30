@@ -15,10 +15,10 @@ class TieredUpgrade(Model):
     """One upgrade: what it costs, how far it goes, and what it gives.
 
     `GrimoireUpg`, `ArcaneUpg` and `UpgradeVault` are the same ten columns, with
-    `UpgradeVault` carrying an eleventh for a second description line. 3.0 had
-    three repositories whose bodies were the same code with the field names
-    changed, and each carried the same block of comments saying which column was
-    which -- including which two it had not worked out.
+    `UpgradeVault` carrying an eleventh for a second description line. One model
+    rather than three whose bodies are the same code with the field names
+    changed, each repeating the same block of column comments -- including which
+    two nobody has worked out.
 
     Those two keep neutral names here and are asked about per section in
     `reports/questions-for-the-developer.md`, so the same unknown is three separate

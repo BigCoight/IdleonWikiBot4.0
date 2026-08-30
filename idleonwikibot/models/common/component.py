@@ -9,7 +9,7 @@ from idleonwikibot.models.enums.component_kind import ComponentKind
 from idleonwikibot.models.types import Count
 
 #: Components the game refers to by a name that says nothing on its own. Taken
-#: from the game's own `_customBlock_removeitems`, via 3.0's ComponentFactory.
+#: from the game's own `_customBlock_removeitems`.
 HARDCODED: dict[str, tuple[ComponentKind, str]] = {
     "W6item0": (ComponentKind.Jade, ""),
     "W6item1": (ComponentKind.Crop, "4"),
@@ -42,9 +42,9 @@ class Component(Model):
     by reference rather than by position, so inserting one at the front does not
     report every later slot as changed.
 
-    3.0 modelled each kind as its own class -- seven near-identical models that
-    differed only in what their id pointed at. One model with a ``kind`` says the
-    same thing, and gives the site a real enum instead of seven interfaces.
+    One model with a ``kind`` rather than seven near-identical ones differing
+    only in what their id points at: it says the same thing and gives the site a
+    real enum instead of seven interfaces.
     """
 
     item: str

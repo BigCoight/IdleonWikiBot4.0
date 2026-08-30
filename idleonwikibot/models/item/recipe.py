@@ -52,11 +52,10 @@ class Recipe(Model):
     they are the only identity a recipe has beyond the item it produces, and the
     wiki lays the anvil out by them.
 
-    3.0 also carried a ``recipeFrom`` list of sources, which was empty in every
-    row of `RecipeRepo.json` because only `ItemRepo` ever filled it in. It is
-    left out rather than exported empty: an always-blank field reads as "this
-    recipe has no source" instead of "nobody has looked yet". It comes back with
-    `SourceRepo` (decision 78).
+    **No ``recipeFrom`` list of sources.** Only `ItemRepo` can fill one in, so
+    on a recipe it is empty in every row -- and an always-blank field reads as
+    "this recipe has no source" instead of "nobody has looked yet". Sources come
+    from `SourceRepo`.
     """
 
     internal_name: str

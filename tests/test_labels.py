@@ -1,9 +1,7 @@
 """Tests for what a capture may be called.
 
-The maintainer's scheme, 2026-08-28: a release is `<major>.<minor>`, the first
-build of it carries no letter, and every build after takes the next -- `a`, `b`,
-`c`. All seven labels the table already held fit it, so this writes down what
-was being done rather than changing it.
+The scheme: a release is `<major>.<minor>`, the first build of it carries no
+letter, and every build after takes the next -- `a`, `b`, `c`.
 """
 
 from __future__ import annotations

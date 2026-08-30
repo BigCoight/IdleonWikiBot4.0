@@ -90,10 +90,11 @@ class RecipeRepo(Repository[Recipe]):
     def _expand(self, recipe: Recipe, chain: tuple[str, ...]) -> DetailedRecipe:
         """Expand one recipe through every sub-recipe, memoised on the row.
 
-        ``chain`` is the path taken to get here. 3.0 had no such guard and
-        stopped only on a recipe literally named ``FillerMaterial``, which 1.19
-        no longer ships; a genuine loop would have recursed until the interpreter
-        gave up. Recording it as a problem says which recipes are involved.
+        ``chain`` is the path taken to get here, and it is what stops a cycle.
+        Stopping instead on a recipe named ``FillerMaterial`` stops on a name the
+        game no longer ships, and a genuine loop then recurses until the
+        interpreter gives up. Recording the chain as a problem says which
+        recipes are involved.
         """
         if recipe.detailed_recipe is not None:
             return recipe.detailed_recipe

@@ -11,13 +11,13 @@ from idleonwikibot.models.types import Count, ShippedName
 class Item(Model):
     """An item, with its recipe, its sources and the set it belongs to.
 
-    Decision 56 ports this as a real repository rather than leaving the join to
-    whoever reads the export, so the decision about what an item *is* sits where
-    it can fail loudly.
+    An aggregator, built as a real repository rather than leaving the join to
+    whoever reads the export, so what an item *is* is decided where it can fail
+    loudly.
 
     It is built **without `notes` and without the wiki `itemSet`**, because both
-    come from repositories decision 3 drops. The absence is on the row -- there
-    is no field for them -- rather than filled with an empty value.
+    come from repositories this project does not port. The absence is on the row
+    -- there is no field for them -- rather than filled with an empty value.
     """
 
     internal_name: str

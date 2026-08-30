@@ -1,21 +1,19 @@
 """Keeping ``exported/latest/`` the newest capture, so git holds one diff of it.
 
 ``generated/`` is regenerable and ignored, with one exception: ``latest/`` is
-committed (decision 141). One capture's data lives there under a fixed name, so
-``git diff`` on it is exactly what a patch changed and history holds every
-previous state without a directory per build. JSON and TypeScript delta well
-between builds.
+committed. One capture's data lives there under a fixed name, so ``git diff`` on
+it is exactly what a patch changed and history holds every previous state without
+a directory per build. JSON and TypeScript delta well between builds.
 
-Nothing kept it current. It was copied in by hand on 2026-08-28 and would have
-gone stale at the next capture, which is the failure mode of every folder whose
-freshness is somebody's habit rather than a step.
+**It is refreshed as a step of the capture, never by hand.** A folder whose
+freshness is somebody's habit is stale by the next capture.
 
-Three rules, and each one is a thing that went wrong somewhere:
+Three rules, and each one is a thing that goes wrong otherwise:
 
-* **A real copy. Not a junction, not a symlink.** On 2026-08-28 a junction into
-  ``archive/`` was followed by ``git worktree remove --force``, which deleted
-  seven captures, both archived bundles and both paks through it. Nothing in
-  this repository links to anything, ever.
+* **A real copy. Not a junction, not a symlink.** Tools delete through a link:
+  a junction into ``archive/`` followed by ``git worktree remove --force``
+  deleted seven captures, both archived bundles and both paks through it.
+  Nothing in this repository links to anything, ever.
 * **Replace, do not merge.** A file the last capture had and this one does not
   must disappear, or the folder becomes the union of every build that has ever
   been captured and its diff stops meaning anything.
@@ -25,8 +23,8 @@ Three rules, and each one is a thing that went wrong somewhere:
 
   The pattern matches a directory of that name at any depth, so it also catches
   ``new/images/`` -- the copies of a patch's own new art. That is wanted rather
-  than incidental: the maintainer, 2026-08-30, *"I dont think its fine to have
-  the images freely accessable on github."* ``new/index.md`` and ``new.json``
+  than incidental: **the game's art is not published to GitHub.**
+  ``new/index.md`` and ``new.json``
   come across and carry every name, count and size; the pictures stay on the
   machine that took the capture, and the page says so.
 
@@ -74,8 +72,8 @@ def refresh(exported_root: Path, label: str) -> int:
         )
     destination = exported_root / LATEST
     if destination.is_symlink():
-        # A link here is the 2026-08-28 hazard exactly, and unlinking it is the
-        # one safe thing to do with it: `rmtree` would follow it.
+        # Unlinking is the one safe thing to do with a link here: `rmtree`
+        # would follow it into whatever it points at.
         destination.unlink()
     elif destination.exists():
         shutil.rmtree(destination)

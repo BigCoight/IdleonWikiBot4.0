@@ -30,7 +30,7 @@ class Card(Model):
 
     #: What the card is called: the thing it is a card *of*, plus " Card" --
     #: `Green Mushroom Card`. Worked out by `CardRepo`, which is the one place
-    #: that knows the exceptions (decision 130); the monster's own name is not
+    #: that knows the exceptions; the monster's own name is not
     #: stored, because `monster` keys `MonsterRepo` directly.
     display_name: str = ""
 

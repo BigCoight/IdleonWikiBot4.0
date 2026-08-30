@@ -1,10 +1,9 @@
 """A single game version: the sections it contains and how strictly to read them.
 
-3.0 had no such object. A ``CodeReader`` was built at module import, stored on every
-repository as class state, and ``compareVersions`` had to parse one version, deep
-copy the result out, then overwrite that shared state with the other version. Two
-versions could never be in memory at once, and two tests in one process fought over
-the same globals.
+**A version is an ordinary value, not shared class state.** A reader built at
+module import and stored on every repository has to parse one version, deep copy
+the result out, then overwrite itself with the other -- so two versions can never
+be in memory at once, and two tests in one process fight over the same globals.
 
 Here a ``Version`` is an ordinary value. Hold two, pass them around, compare them.
 """
@@ -47,10 +46,9 @@ class Version:
         self.directory = self.sections_root / version
         if not self.directory.is_dir():
             # `<label>` rather than the version this was handed. A caller that
-            # reached here holding a bundle hash -- which is what bare `logic`
-            # did before decision 191 -- would otherwise be told to run a
-            # command that creates `sections/<hash>/` and makes the mess
-            # permanent. The suggestion was worse than the error.
+            # reaches here holding a bundle hash would otherwise be told to run
+            # a command that creates `sections/<hash>/` and makes the mess
+            # permanent: a suggestion worse than the error it follows.
             raise FileNotFoundError(
                 f"No extracted sections for version {version!r} at "
                 f"{self.directory}.\n"
@@ -69,8 +67,9 @@ class Version:
         """Load one extracted section.
 
         Raises:
-            SectionNotFound: If the section is absent. 3.0 returned an empty string
-                here, so a section renamed by a patch silently produced no data.
+            SectionNotFound: If the section is absent. Returning an empty
+                string here makes a section renamed by a patch produce no data,
+                silently.
         """
         if name not in self._cache:
             path = self.directory / f"{name}.json"

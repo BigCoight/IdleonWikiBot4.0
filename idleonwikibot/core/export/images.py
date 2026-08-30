@@ -1,7 +1,7 @@
 """The game's art, written out under names a person can read.
 
-Decision 92 asks for two different things and the difference between them is the
-reason neither replaces the other:
+The archive and the export want two different things, and the difference between
+them is the reason neither replaces the other:
 
 ============  ================  ==============  ====================================
               keyed by          deduplicated    for
@@ -14,7 +14,7 @@ the export    the asset's name  no, one per     looking at, and the wiki
 A hash-named file is unusable by a person; a name-keyed directory cannot
 deduplicate and does not survive a rename. This module is the second one.
 
-**How a file is named** (decision 99, measured on 1.20 rather than assumed):
+**How a file is named**, measured on 1.20 rather than assumed:
 
 * a display name where the catalogue has one -- ``Owlio Card.png``;
 * **disambiguated by the internal name when the display name is shared**, because
@@ -22,12 +22,13 @@ deduplicate and does not survive a rename. This module is the second one.
   alone covers 278. So those become ``DONTFILL (Ccards27).png``;
 * the internal name alone for the 76.1% with no display name. It is unique --
   0 collisions across all 17,440 images -- it is what the game's own code calls
-  the file, and decision 22 forbids inventing something that reads better.
+  the file, and inventing something that reads better would be a name nobody
+  can look up.
 
 Mirroring the pak path was the obvious alternative and buys nothing: 16,477 of
 17,440 images live in ``assets/data``, so it is one flat directory either way.
 
-**Where a file goes** (decisions 123-125 and 128). *The repository decides*: a
+**Where a file goes.** *The repository decides*: a
 picture some repository accounts for is filed by that repository, and where the
 row it resolves to carries a category of its own -- a card set -- that is the
 leaf. Everything no repository accounts for, which is 73% of them, goes under
@@ -55,8 +56,8 @@ Everything with no family at all goes to :data:`LOOSE` inside :data:`OTHER`. The
 leading underscore is this project's existing mark for a name that is not one of
 the game's own.
 
-**Where a file went** is written down, not left to be inferred from totals
-(decision 127). :data:`INDEX` records every catalogued image against the path it
+**Where a file went** is written down, not left to be inferred from totals.
+:data:`INDEX` records every catalogued image against the path it
 was written to, the reason it was excluded, or the reason it could not be
 written, and :meth:`ImageExport.reconcile` refuses to finish unless those three
 cover the catalogue exactly once. The counts this replaces summed correctly
@@ -103,12 +104,12 @@ IMAGES_DIR = "images"
 LOOSE = "_loose"
 
 #: Everything no repository accounts for -- 73% of the pictures on 1.20a. The
-#: maintainer, 2026-08-26: *"the images we really care about are tied to repos"*.
+#: pictures worth filing are the ones tied to a repository; these are the rest.
 #: Underscored for the same reason as :data:`LOOSE`.
 OTHER = "_other"
 
 #: The reconciliation, written beside the pictures. Says where every catalogued
-#: image went, or why it did not go anywhere (decision 127).
+#: image went, or why it did not go anywhere.
 INDEX = "_index.json"
 
 #: How many members a family needs before it gets its own directory. Two: a
@@ -121,9 +122,8 @@ MIN_FOR_DIRECTORY = 2
 IMAGE_KIND = "IMAGE"
 
 #: The suffix on the game's second, 1x-scale copy of a picture it already ships.
-#: 2,244 images carry it. The maintainer, 2026-08-26: *"we can ignore the 1x, we
-#: only care about the standard"* -- so they are left out of the export, which is
-#: for looking at.
+#: 2,244 images carry it. Only the standard scale is wanted, so these are left
+#: out of the export, which is for looking at.
 #:
 #: **It is not the only spelling.** The ``Cards*`` families are the 1x copies of
 #: ``2Cards*`` and say nothing of the sort in their names, so the rest are named
@@ -161,7 +161,7 @@ Source = Callable[[str], bytes]
 
 @dataclass(frozen=True, slots=True)
 class Category:
-    """Where a repository says one picture belongs (decision 128).
+    """Where a repository says one picture belongs.
 
     Two parts rather than one string, because they mean different things to the
     layout: :attr:`repository` is the folder every picture that repository
@@ -209,7 +209,7 @@ class ImageExport:
     #: ``asset id -> where it was written``, relative to :attr:`root`. This is
     #: the answer to "where did this picture go", which no count can give: the
     #: export *renames*, so 631 pictures can be present under other names while
-    #: every total reconciles perfectly (decision 127).
+    #: every total reconciles perfectly.
     placed: dict[str, str] = field(default_factory=dict)
     #: ``asset id -> why it was left out on purpose``, as against
     #: :attr:`skipped`, which is why it could not be written at all.
@@ -351,7 +351,8 @@ def export_images(
     Raises:
         Unreconciled: If the catalogue and what was written do not agree file by
             file. Raised rather than reported, because an export that cannot say
-            where a picture went is the failure decision 127 was written for.
+            where a picture went cannot be trusted about where any of them
+            went.
     """
     root = destination / IMAGES_DIR
     root.mkdir(parents=True, exist_ok=True)

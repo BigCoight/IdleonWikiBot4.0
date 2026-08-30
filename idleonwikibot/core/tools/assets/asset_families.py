@@ -124,8 +124,8 @@ def already_named(version: Version) -> dict[str, int]:
     Measured on 1.20a before this existed: **ten of the round's twenty slots**
     were families at 100% named -- `EquipmentKeychain`, `InvStorage`, `CardsZ`,
     `NPCtoken` and six more -- so half a sitting's review was work already done.
-    That is the same waste decision 24 guards against from the other side: not a
-    wrong answer, but a slot spent where there was no question.
+    That is waste of the other kind: not a wrong answer, but a review slot
+    spent where there was no question.
 
     Asked of `AssetRepo` rather than recomputed from the item table. The rule for
     what counts as named lives there, with the resource and scene routes beside

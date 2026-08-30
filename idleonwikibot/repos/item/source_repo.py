@@ -1,7 +1,7 @@
 """Where every item comes from, gathered from every table that gives one out.
 
-This is the largest join in the project: 3.0's version was 347 lines over 16
-repositories, and it is the one `ItemRepo` waits on. Each route below reads a
+This is the largest join in the project -- sixteen repositories -- and it is the
+one `ItemRepo` waits on. Each route below reads a
 repository that is already built and turns "this table gives out that item" into
 a row on the item.
 
@@ -41,7 +41,7 @@ ITEM_DROPS = frozenset({str(DropKind.Item), str(DropKind.Card)})
 class SourceRepo(Repository[ItemSources]):
     """Every item, with every place it comes from, keyed by internal name.
 
-    An aggregator in decision 56's sense. Ten routes run: monster drops, anvil
+    An aggregator. Ten routes run: monster drops, anvil
     recipes and anvil production, four kinds of shop, quest rewards, post office
     rewards, and the hand-written table for what the game does not say.
 
@@ -89,7 +89,7 @@ class SourceRepo(Repository[ItemSources]):
         for a recipe or a talent book -- 740 of the 1,782 drops on 1.20a. None of
         those is an item id, so keying on them would file a source under
         `DropTable14` and leave it looking like an item nobody has named. The
-        drop's own `kind` says which is which (decision 111).
+        drop's own `kind` says which is which.
         """
         for table in self.enemies.as_list:
             for drop in table.drops:

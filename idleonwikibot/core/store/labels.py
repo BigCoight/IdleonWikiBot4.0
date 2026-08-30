@@ -1,15 +1,14 @@
 """What a capture may be called.
 
-A build's identity is its `sha256` (decision 27) and its label is an
-annotation. An annotation nobody has rules for drifts, and this one had already
-been written four ways in the archive's short life.
+A build's identity is its `sha256` and its label is an annotation. An annotation
+nobody has rules for drifts, and this one can be written four ways inside a week.
 
 The bundle *does* state its own base version -- 49 of 49 captures do, see
-:mod:`core.store.naming` -- so since decision 174 the label is derived rather
-than chosen. What the bundle never states is the hotfix letter, which is exactly
-the part the scheme below is about.
+:mod:`core.store.naming` -- so the label is derived rather than chosen. What the
+bundle never states is the hotfix letter, which is exactly the part the scheme
+below is about.
 
-**The scheme, stated by the maintainer on 2026-08-28:** a release is
+**The scheme:** a release is
 `<major>.<minor>`, the **first** build of that release carries no letter, and
 every build after it takes the next one -- `a`, `b`, `c`.
 
@@ -30,11 +29,11 @@ The **shape** is checked wherever a label is recorded: `1.20A`, `1.20a1` and
 build than the one they meant.
 
 The **sequence** is offered by :func:`next_label` and not enforced, and that is
-deliberate. The archive lost six of its seven captures on 2026-08-28, so
-`1.20a` is currently held while `1.20` is not. Requiring the un-lettered build
-to exist first would refuse a label for a build that really is the second of its
-release, on the grounds that the first one was destroyed -- punishing the
-archive for the loss it is recovering from.
+deliberate. **The un-lettered build of a release may be missing while a lettered
+one is held** -- a capture can be lost, or the builds can arrive out of order
+from a recovery. Requiring the un-lettered build to exist first would refuse a
+label to a build that really is the second of its release, on the grounds that
+the first one is not here.
 """
 
 from __future__ import annotations

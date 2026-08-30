@@ -59,7 +59,7 @@ def rewrite_body(js: bytes) -> str:
 
 
 class TestNotation:
-    """Decision 39: comparisons read the way a person says them, `and`/`or`, `in`."""
+    """Comparisons read the way a person says them: `and`/`or`, `in`."""
 
     def test_a_literal_on_the_left_of_a_comparison_moves_right(self) -> None:
         assert rewrite_expr(b"9 > i") == "return i < 9"
@@ -164,8 +164,7 @@ class TestRewrite:
         # asNumber(getGameAttribute("DNSM").h.BoxRewards.h.Spawn)
         # `cache.` marks the developer's scratch store of calculated values.
         # It used to read `save.`, which claimed DNSM was the player's own
-        # progress; decision 65 established it is not, and the maintainer
-        # settled the prefix on 2026-08-26. See CACHE_CONTAINERS in
+        # progress, which it is not. See CACHE_CONTAINERS in
         # logic/rewrite_base.py, and DATA_CONTAINERS for the shipped tables.
         assert demo("Plumbing") == "return cache.DNSM.BoxRewards.Spawn"
 
@@ -401,7 +400,10 @@ class TestSectionIndexAnnotation:
             '[[entry]]\nsection = "HolesInfo"\nindex = 42\nname = "BellCosts"\n',
             encoding="utf-8",
         )
-        for name in ("logic_ids", "placeholders"):
+        # Every override file `annotate()` reads, not only the two the save-index
+        # path reads: a fake directory missing one makes this class pass only
+        # when something earlier in the session has already warmed the cache.
+        for name in ("logic_ids", "placeholders", "section_indexes"):
             shutil.copy(OVERRIDES_DIR / f"{name}.toml", fake / f"{name}.toml")
         monkeypatch.setattr("idleonwikibot.repos.overrides.OVERRIDES_DIR", fake)
         load.cache_clear()
@@ -427,7 +429,7 @@ class TestSectionIndexAnnotation:
 
 
 class TestSaveIndexAnnotation:
-    """Task 25 Part A: a proposed save-slot name is opt-in and always marked."""
+    """A proposed save-slot name is opt-in and always marked."""
 
     @pytest.fixture
     def annotator_for(
@@ -462,7 +464,10 @@ class TestSaveIndexAnnotation:
             'evidence = "test"\n',
             encoding="utf-8",
         )
-        for name in ("logic_ids", "placeholders"):
+        # Every override file `annotate()` reads, not only the two the save-index
+        # path reads: a fake directory missing one makes this class pass only
+        # when something earlier in the session has already warmed the cache.
+        for name in ("logic_ids", "placeholders", "section_indexes"):
             shutil.copy(OVERRIDES_DIR / f"{name}.toml", fake / f"{name}.toml")
         monkeypatch.setattr("idleonwikibot.repos.overrides.OVERRIDES_DIR", fake)
         load.cache_clear()

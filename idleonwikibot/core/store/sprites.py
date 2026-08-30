@@ -352,9 +352,9 @@ def _pictures(root: Path) -> dict[str, str]:
     """``asset path -> where the image export wrote it``, from ``_index.json``.
 
     Read rather than recomputed. The two exports name a file the same way by
-    construction, but "by construction" is what decision 127 stopped trusting:
-    the index is the image export's own record of what it wrote, so a link
-    built from it points at a file that exists. Empty where the images have not
+    construction, and **"by construction" is not evidence that a file is there**:
+    the index is the image export's own record of what it wrote, so a link built
+    from it points at a file that exists. Empty where the images have not
     been exported, which only costs the report its links.
     """
     index = root / INDEX
@@ -393,11 +393,10 @@ def _shipped(version: ArchivedVersion, found: list[Sheet]) -> int:
 def _names(found: list[Sheet]) -> dict[str, str]:
     """What each sheet's GIFs are called, made unique before anything is written.
 
-    A monster can have more than one sheet -- two do on 1.20a, both called
-    `Ghost` -- and the game's own animation list is where that comes from, so it
-    is a fact rather than a fault. The second one takes the sheet's internal
-    name after it, which is decision 99's rule for a shared display name, in the
-    one other place a shared display name can arise.
+    A monster can have more than one sheet -- two do, both called `Ghost` -- and
+    the game's own animation list is where that comes from, so it is a fact
+    rather than a fault. The second one takes the sheet's internal name after it,
+    which is the same rule a shared display name takes everywhere else.
     """
     shared = {
         name
@@ -624,8 +623,8 @@ def write_report(version: str, result: SpriteExport, path: Path | None = None) -
             "in the game's resource table belongs to the kth sheet that ships. "
             "`extract.resources` reads every animation but stops vouching for "
             "the positions at the first record whose shape it cannot hold, "
-            "because from there it cannot say which sheet it is against "
-            "(decision 139). Past that point a sheet is named only where "
+            "because from there it cannot say which sheet it is against. "
+            "Past that point a sheet is named only where "
             "somebody has written the pairing into "
             "`overrides/sprite_sheets.toml`, and these are the ones nobody "
             "has. Some never will be: a few are plain copies of the sheet "

@@ -15,11 +15,10 @@ class EnemyNav(Model):
     why every entry here has ``has_card`` true -- it is kept as a field because
     the wiki template reads it.
 
-    ``prev`` and ``next`` are internal names, not display names. 3.0 resolved
-    them to display names inside the model by reaching into a repository, which
-    is the model-touches-repository coupling 4.0's stage boundaries exist to
-    stop; resolving a name is the consumer's job and it already has the monster
-    table.
+    ``prev`` and ``next`` are internal names, not display names. Resolving them
+    inside the model means the model reaching into a repository, which the stage
+    boundaries exist to stop; resolving a name is the consumer's job and it
+    already has the monster table.
     """
 
     internal_name: str

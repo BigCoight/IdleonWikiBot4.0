@@ -21,7 +21,7 @@ def loop(body: str, bound: str = "4", variable: str = "s") -> str:
 
 
 class TestASpanTheTreeProves:
-    """Task 29 part B moved the span from the read to the loop.
+    """The span goes on the loop, not on the read.
 
     At one iteration `save.TowerInfo[9 + s]` reads **one** slot; the loop as a
     whole reads nine. Writing the span on the read said the rule read all nine
@@ -144,10 +144,10 @@ class TestTheCounts:
 class TestALoopThatCanStopEarly:
     """range(9) is how far a loop may go, not how far it goes.
 
-    Task 33 turned a guard welded into a loop condition into an
-    if/break at the top of the body, which gave eight rules a real
-    range where they had none. The span pass then read that range as
-    the slots the loop walks -- and a loop breaking at the first zero
+    A guard welded into a loop condition becomes an if/break at the top of the
+    body, which gives eight rules a real range where they had none. The span
+    pass then reads that range as the slots the loop walks -- and a loop
+    breaking at the first zero
     may never read seven of them. Same refusal as the loop that
     rewrites its own variable, and for the same reason.
     """

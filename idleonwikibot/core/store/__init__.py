@@ -6,6 +6,6 @@ until the next update lands. This package captures them at extraction time and
 keeps them, which is what lets `changelog` answer a question about a version
 whose bundle has not existed for months.
 
-The data lives in ``archive/`` and this package is ``store/`` because the two
-cannot share a directory name -- see decision 32.
+The data lives in ``archive/`` and this package is ``store/``, because the two
+cannot share a directory name.
 """

@@ -123,19 +123,15 @@ def split(
     **So the frame at ``_DeathFrame - 1`` is shown in none of the three**, and
     it is not a frame lost: on 170 of the 219 sheets it is pixel-identical to
     the frame at ``_MovingFrame``, the strip's way of closing the walk loop.
-    Including it -- which this did until Task 26 -- played the same pose twice
-    running every time the walk repeated.
+    Including it plays the same pose twice running every time the walk repeats.
 
-    Two earlier readings each had half of this. Decision 142 called the markers
-    different kinds of number and moved the *idle* boundary; decision 161
-    measured that asymmetry away and moved it back, and read past the ``- 2`` in
-    the clause beside it. The asymmetry is real and it is at the other end.
+    **The markers are the same kind of number at both ends**; the asymmetry is
+    in the ``- 2`` in the clause beside them, not in the idle boundary.
 
-    The reference tool's counts are not evidence either way, which is the other
-    thing worth recording. Its walk is ``[movingFrame + 1:deathFrame]`` -- the
-    same length as this one and shifted by a frame -- and its death GIF carries
-    **seven** appended fade frames where this writes seven only since Task 26,
-    so comparing GIF lengths compares two off-by-ones at once.
+    The reference tool's counts are not evidence either way. Its walk is
+    ``[movingFrame + 1:deathFrame]`` -- the same length as this one and shifted
+    by a frame -- and its death GIF carries seven appended fade frames, so
+    comparing GIF lengths compares two off-by-ones at once.
 
     A marker past the end of the strip is clamped rather than raising: the
     resource table and ``MonsterDefinitions`` are two different files and a

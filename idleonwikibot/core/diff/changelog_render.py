@@ -5,8 +5,8 @@ This turns one into plain text for a terminal and into markdown for the written
 document; the app's templates are the third reader of the same structure, and
 they live with the app.
 
-Keeping the three apart is decision 44 made concrete. The changelog has to stay
-renderable without a server running, so nothing in a page may assume one -- and
+The changelog has to stay renderable without a server running, so nothing in a
+page may assume one -- and
 the moment a page carried pipes or angle brackets, one of the three would have
 to strip them out again.
 """
@@ -101,9 +101,9 @@ def render_page(page: Page, full: bool = False, colour: bool = False) -> str:
             # the written page is where a reader goes to look at a change, and
             # the terminal is where they scan for one. The marks are dropped
             # ANSI where the caller says there is colour to use, and the marks
-            # dropped where there is not: the maintainer refused a `+`/`-`
-            # gutter, and `logic-diff --full` prints the unified diff for a
-            # reader who wants both sides spelled out.
+            # dropped where there is not. There is no `+`/`-` gutter;
+            # `logic-diff --full` prints the unified diff for a reader who wants
+            # both sides spelled out.
             lines.extend(
                 f"        {line}" for line in plain(rule.rule, colour)
             )

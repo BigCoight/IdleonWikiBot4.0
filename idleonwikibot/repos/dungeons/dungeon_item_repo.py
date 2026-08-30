@@ -14,9 +14,9 @@ NAME, BONUS, INCREMENT, RARITY, DESC, LEVEL_TEXT, BASE, MAX_LEVEL = range(8)
 class DungeonItemRepo(Repository[DungeonItem]):
     """Dungeon RNG items.
 
-    3.0 also read ``UnlockRNG`` to work out which achievement unlocks each item
-    and hence which world it belongs to. That section is not in this version, so
-    neither field is invented here.
+    Which achievement unlocks each item, and hence which world it belongs to,
+    would come from ``UnlockRNG``. That section is not in this version, so
+    neither field is invented.
     """
 
     sections = ("DungItems",)

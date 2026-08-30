@@ -170,7 +170,7 @@ class TestTheGuardTheCompilerHasOneSpellingFor:
     """`hasOwnProperty(x, k)` asks two different questions and the page says so.
 
     Of the developer's own cache it asks whether a value has been worked out
-    yet -- decision 65's `is set`; of anything else it asks whether the key is
+    yet -- printed `is set`; of anything else it asks whether the key is
     there, which is membership. `logic.guards` splits it on the container, and
     this side has to split it the same way or one guard gets two names.
     """

@@ -1,7 +1,7 @@
 """One command: read the installed build, and say what changed since the last.
 
-This is the flow the maintainer asked for -- "get the N from the latest, compare to the last"
--- with the archive underneath it so that "the last" still exists after Steam has
+Read the installed bundle, compare it against the last capture, and archive it --
+with the archive underneath so that "the last" still exists after Steam has
 overwritten it.
 
 The hash is checked before any work is done. Running this twice on an unchanged
@@ -9,7 +9,7 @@ install is a few hundred milliseconds and a sentence, not a re-extraction: the
 bundle is identified by content, so an install that has not been patched is
 provably the build already in the archive.
 
-**Nothing is named by hand any more** (decision 174). A new build's name is read
+**Nothing is named by hand.** A new build's name is read
 out of the build: `RANDOlist` states the base version, and where that base is
 already captured this is a hotfix of it and takes the next unused letter. Both
 the reading and the lettering are :mod:`core.store.naming`'s, and the lettering
@@ -108,7 +108,7 @@ def run_update(
 
     # Before anything: this costs a hash and answers "is there a new build?".
     # It is the read-only question the command is most often asked, and it is
-    # why `update` is safe to run on a whim (decision 174, step 2).
+    # what makes `update` safe to run on a whim.
     existing = archive.find(source.sha256)
     if existing is not None and not force:
         result.already = existing

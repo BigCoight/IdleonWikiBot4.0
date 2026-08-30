@@ -15,17 +15,16 @@ from idleonwikibot.repos.world5.slab_item_sort_repo import SlabItemSortRepo
 class ItemRepo(Repository[Item]):
     """One entry per item the game defines, keyed by internal name.
 
-    The last aggregator and the one everything else waited on: decision 78
-    measured it as 14 repositories away through its whole closure, and this is
-    the far side of that.
+    The last aggregator and the one everything else waits on: 14 repositories
+    away through its whole closure.
 
     Every item gets a row, including the ones nothing gives out -- an item with
     no sources is the ordinary case, and a reader looking one up needs to find
     it rather than an absence. `SourceRepo` holds only the 1,736 that come from
     somewhere, which is why the join is this way round.
 
-    No `notes` and no wiki `itemSet`: both come from repositories decision 3
-    drops, and decision 56 records the absence on the row rather than filling it
+    No `notes` and no wiki `itemSet`: both come from repositories this project
+    does not port, and the absence is recorded on the row rather than filled
     with a blank.
     """
 

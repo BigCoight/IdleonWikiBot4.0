@@ -4,11 +4,11 @@ Reads `_manifest.json` rather than the section files themselves, because the
 manifest is the only record of the candidates that *failed*: a section that could
 not be evaluated is written down with its reason, never skipped.
 
-``--version`` is optional and defaults to the newest capture (decision 177).
-Where the extracted manifest is missing, the **archived** one is read instead:
-`archive capture` copies `_manifest.json` into every capture verbatim, so this
-is the one command of the three reading `sections/` that decision 172's rule
-holds for outright. Verified byte-identical on 1.19.
+``--version`` is optional and defaults to the newest capture. Where the
+extracted manifest is missing, the **archived** one is read instead: `archive
+capture` copies `_manifest.json` into every capture verbatim, so this is the one
+command of the three reading `sections/` that can still answer for a build whose
+sections have been cleaned away. Verified byte-identical on 1.19.
 """
 
 from __future__ import annotations
@@ -52,9 +52,9 @@ def run(args: argparse.Namespace) -> int:
         manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
     elif found is not None and found.holds(Artefact.MANIFEST):
         # The at-the-time copy, which is what the capture kept. Said out loud
-        # rather than silently substituted: decision 90's rule is that a report
-        # must say whether it read what our code produced then or now, and a
-        # reader who cannot tell will read our own changes as the game's.
+        # rather than silently substituted: a report must say whether it read
+        # what this code produced then or now, and a reader who cannot tell will
+        # read the project's own changes as the game's.
         print(f"reading the archived manifest for {resolved.label}, as captured")
         manifest = found.read(Artefact.MANIFEST)
     else:

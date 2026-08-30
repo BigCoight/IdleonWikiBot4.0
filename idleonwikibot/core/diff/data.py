@@ -50,8 +50,8 @@ class FieldChange:
         """Whether this says the two sides had different fields, not values.
 
         Not a change the game made: it is this project's models gaining or
-        losing a field between two captures. Counted rather than hidden --
-        decision 96 is about being able to tell the two apart.
+        losing a field between two captures. Counted rather than hidden, because
+        the whole point is being able to tell the two apart.
         """
         return self.before is MISSING or self.after is MISSING
 

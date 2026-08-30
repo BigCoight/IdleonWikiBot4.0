@@ -16,8 +16,8 @@ class SkillRepo(Repository[Skill]):
     are the numbers `21` to `24`; they are kept in the ordered view, where the
     position is what the game indexes, and out of the keyed one.
 
-    **This is where `ExpType`'s names come from.** That enum was copied out of
-    3.0 by hand and stops at ten skills; the game ships twenty. The two are
+    **This is where `ExpType`'s names come from.** That enum is hand-written and
+    stops at ten skills; the game ships twenty. The two are
     checked against each other in the tests rather than one being derived from
     the other, because the enum is offset by one -- the game's skill 0 is
     Mining, and `ExpType` reserves 0 for the class level, which is not a skill.

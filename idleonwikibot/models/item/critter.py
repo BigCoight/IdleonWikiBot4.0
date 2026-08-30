@@ -11,9 +11,9 @@ class Critter(Model):
     """A critter, its experience, and how often it comes up shiny.
 
     ``map_index`` is the position of the critter's map in the game's map list.
-    3.0 resolved it to a name here; 4.0 keeps the index and leaves the lookup to
-    whoever has `MapNameRepo` in hand, so this repository does not need to build
-    another one to describe seven values.
+    The index is kept and the lookup is left to whoever has `MapNameRepo` in
+    hand, so this repository does not have to build another one to describe seven
+    values.
 
     The shiny variant's internal name is the critter's with `A` on the end --
     the game's own convention, checked against the item tables rather than
@@ -30,7 +30,7 @@ class Critter(Model):
     #: As the game writes it -- a percentage point, not a fraction.
     base_shiny_rate: Numeric = at(6)
 
-    #: The critter's shipped name -- `Critter1` is `Fly` (decision 109).
+    #: The critter's shipped name -- `Critter1` is `Fly`.
     display_name: ShippedName = None
 
     class Meta:

@@ -26,8 +26,8 @@ class Vendor(Model):
 
     Three sections in step: what each shop stocks, how many of each, and the map
     index it is on. The name is the map's, resolved by whoever holds
-    `MapNameRepo` -- 3.0 resolved it here, which made a shop repository depend on
-    a map repository to print a label.
+    `MapNameRepo`. Resolving it here makes a shop repository depend on a map
+    repository to print a label.
     """
 
     map_index: Count

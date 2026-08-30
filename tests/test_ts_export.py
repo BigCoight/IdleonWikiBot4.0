@@ -67,7 +67,7 @@ class FancyGadget(Gadget):
 class MixedGadgetRepo(Repository[Gadget]):
     """A repository whose rows are of two different models.
 
-    `SpecificItemRepo` is the real one, with twenty (decision 57).
+    `SpecificItemRepo` is the real one, with twenty.
     """
 
     sections = ("Gadgets",)
@@ -214,7 +214,7 @@ class TestAgainstRealData:
 
 
 class TestMixedRows:
-    """A repository that builds more than one kind of row (decision 80)."""
+    """A repository that builds more than one kind of row."""
 
     def test_a_single_model_repository_gets_no_union(self, version: Version) -> None:
         assert row_models(GadgetRepo.load(version)) == [Gadget]

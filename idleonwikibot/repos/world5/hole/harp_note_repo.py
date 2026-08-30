@@ -12,7 +12,7 @@ class HarpNotesRepo(Repository[HarpNote]):
 
     Names only, from `overrides/hole_tables.toml`. The game ships the harp's
     mechanics and never a note's name, so there is nothing here to read from a
-    section -- 3.0 declared `HolesInfo` and then read nothing from it.
+    section, and no section is declared.
     """
 
     sections = ()

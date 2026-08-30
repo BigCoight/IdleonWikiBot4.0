@@ -1,8 +1,8 @@
 """Give a rule's inputs the names somebody worked out for them.
 
 A rule's arguments are the dispatch function's parameters with the first
-dropped, and the compiler left nothing of them but one letter (decision 59). A
-reader meeting ``save.Ninja[floor(t)]`` has to work out what ``t`` is before
+dropped, and the compiler leaves nothing of them but one letter. A reader
+meeting ``save.Ninja[floor(t)]`` has to work out what ``t`` is before
 anything else on the page can be read -- and measured on 1.20a, **504 of the 698
 `save.` subscripts that look like a loop variable are one of these inputs**, not
 a loop variable at all. Naming them is what makes those readable; a span would
@@ -11,8 +11,8 @@ be a confident wrong claim about a slot the caller chose.
 ``overrides/logic_inputs.toml`` records the names, each with a verdict. Only a
 ``confirmed`` one is printed by default; a ``proposed`` one needs
 ``--with-proposals`` and is marked ``?ninja``, the same mark and the same reason
-as a proposed save slot (decision 22 -- a proposal that looked confirmed would
-be worse than the letter it replaced).
+as a proposed save slot: a proposal that looked confirmed would be worse than the
+letter it replaced.
 
 The rename happens on the parse tree rather than over the rendered text, because
 only the tree can tell a parameter from a substring: ``t`` appears inside
@@ -91,9 +91,9 @@ class Shown:
 def shown_inputs(params: tuple[str, ...], body: Node, formula: str) -> Shown:
     """What a rule's `inputs:` header should say.
 
-    A rule's parameters are the *enclosing dispatch function's* signature
-    (decision 59), so every branch of `_customBlock_Breeding(e, t, i, s)`
-    inherits all of them whether it touches them or not. Measured on 1.20a, of
+    A rule's parameters are the *enclosing dispatch function's* signature, so
+    every branch of `_customBlock_Breeding(e, t, i, s)` inherits all of them
+    whether it touches them or not. Measured on 1.20a, of
     1,947 declared inputs:
 
     | | |
@@ -103,8 +103,8 @@ def shown_inputs(params: tuple[str, ...], body: Node, formula: str) -> Shown:
     | written before ever being read -- the compiler recycling the slot | 50 |
     | read as the input, then reused | 33 |
 
-    Decision 59 added this header to explain the free variables in a body. A
-    name that never appears in the body explains nothing, and a name the rule
+    The header exists to explain the free variables in a body. A name that
+    never appears in the body explains nothing, and a name the rule
     writes before reading was never the caller's argument -- in
     `Breeding.ShinyBonusS`, `t` is `for t in range(4)` and the real input is
     `i`. Both are dropped, and a rule left with none prints no header at all,

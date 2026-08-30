@@ -85,7 +85,7 @@ class TestRedundantBrackets:
         assert short("x = (a) + (b)") == "x = (a) + (b)"
 
     def test_an_inner_bracket_is_left_alone(self) -> None:
-        # Decision 60: nothing here reasons about precedence. `(a + b) * c` and
+        # Nothing here reasons about precedence. `(a + b) * c` and
         # `a + b * c` are different sums.
         assert short("x = ((a + b) * c)") == "x = (a + b) * c"
 
@@ -135,9 +135,9 @@ class TestUntouched:
 
 
 class TestABracketRoundAWholeCondition:
-    """Decision 60's rule, reaching the header it had never been applied to.
+    """The same rule reaching the header, not only the right-hand side.
 
-    This pass only ever rewrote assignments, so a condition kept whatever the
+    A pass that rewrites only assignments leaves a condition with whatever the
     branch it came from happened to give it. A real `if` arrived without a
     bracket and a ternary arrived with one, and `WeeklyBoss.TaskQTY` asked the
     same question 26 times with the first 17 bracketed and the rest not. 172
