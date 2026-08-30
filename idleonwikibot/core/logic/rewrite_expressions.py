@@ -284,7 +284,13 @@ class Expressions(Idioms):
             return " ".join(self.text(node).split())
         name = self.text(prop)
         # `.h.` is the Haxe map's backing object; it carries no meaning.
-        if name == "h":
+        #
+        # **Except where the key is itself called `h`.** `x.h.h` is the
+        # accessor and then a key the game really stores under that name, and
+        # dropping both left `HourlyKillRate.SurvivabilityPCT` subtracting the
+        # whole map instead of one number. No drop check sees that: the
+        # attribute the read starts from is still there and only the key went.
+        if name == "h" and not _accesses_a_map(obj):
             return self._node(obj)
         engine = self._receiver(obj)
         if engine is not None:
@@ -460,3 +466,11 @@ def _or_arms(node: Node) -> list[Node]:
         return []
     arms.append(current)
     return list(reversed(arms))
+
+
+def _accesses_a_map(obj: Node) -> bool:
+    """Whether this object is already a map's backing object -- ``x.h``."""
+    if obj.type != "member_expression":
+        return False
+    prop = obj.child_by_field_name("property")
+    return prop is not None and prop.text == b"h"

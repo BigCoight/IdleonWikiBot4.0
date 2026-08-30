@@ -911,3 +911,23 @@ def test_the_cache_has_one_name_whichever_the_game_reached_for() -> None:
             assert rendered == "cache.DNSM.X = 1\nreturn cache.DNSM.X"
             return
     raise AssertionError("no definition named _customBlock_Demo")
+
+
+def test_a_map_key_called_h_is_not_mistaken_for_the_accessor() -> None:
+    # `.h.` is the Haxe map's backing object and carries no meaning, so it is
+    # stripped -- but `HourlyKillsMAP.h.h` is the accessor and then a key the
+    # game really stores under that name. Stripping both left
+    # `HourlyKillRate.SurvivabilityPCT` subtracting the whole map instead of
+    # one number, and no drop check sees it: the attribute the read starts
+    # from is still there and only the key went.
+    raw = (
+        b'r._customBlock_Demo = function (e, t, i) {'
+        b' return a.engine.getGameAttribute("DNSM").h.Map.h.h; };'
+    )
+    tree = parse(raw)
+    for definition in find_definitions(tree):
+        if definition.name == "_customBlock_Demo":
+            rendered = Rewriter(raw).rewrite(definition.body).text
+            assert rendered == "return cache.DNSM.Map.h"
+            return
+    raise AssertionError("no definition named _customBlock_Demo")
