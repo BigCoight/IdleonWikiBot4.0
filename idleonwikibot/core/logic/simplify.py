@@ -67,19 +67,21 @@ from idleonwikibot.core.logic.values import name_repeated_values
 # -- pass 1: de-alias --------------------------------------------------------
 
 
-def _dealias(
-    statements: list[Statement],
-    inherited: dict[str, str],
-    unreachable: dict[str, str] | None = None,
-) -> list[Statement]:
-    """Substitute container aliases away, block by block.
+def _dealias(statements: list[Statement]) -> list[Statement]:
+    """Substitute container aliases away, in the order the rule runs.
 
-    ``aliases`` is copied per block so an alias set inside a loop does not leak
-    out of it, while an alias set outside is still visible within -- which is how
-    the compiler's own scoping works.
+    **An alias reaches a use only once it has been assigned.** The map starts
+    empty and fills as the walk goes, and it is threaded through a block rather
+    than copied into one: `var` is function-scoped, so `e = save.DNSM` set
+    inside an `if` is still the cache after it, and an alias set inside a loop
+    holds the same path on the pass after. Seeding it with every name the rule
+    ever aliases instead put the path at uses *above* the assignment, where the
+    name still held whatever it held before -- `Divinity.Bonus_Minor` read
+    `if cache.DNSM == -1` where the game tests its own input, and
+    `Labb.ChipRepoCHIP` read `"QTYowned" == CustomLists.ChipDesc[floor(i)]`.
 
     **A name whose value is read where the substitution cannot reach is left
-    alone** (:func:`_out_of_reach`). Dropping such a line loses game logic
+    alone** (:func:`_settled`). Dropping such a line loses game logic
     rather than tidying it: `Ninja.ActionREQ` sets `r` in both arms of a
     ternary, and `save.Ninja[floor(t)][0]` is a bare container path, so the
     `else` arm's assignment was recorded as an alias and dropped -- while the
@@ -87,18 +89,20 @@ def _dealias(
     with nothing under it. **12 rules on 1.20b**, and the only defect found all
     session where the page silently omits what the game does.
     """
-    settled = _settled(statements) if unreachable is None else unreachable
+    return _dealiased(statements, {}, _settled(statements))
 
-    aliases = dict(inherited) if inherited else dict(settled)
+
+def _dealiased(
+    statements: list[Statement],
+    aliases: dict[str, str],
+    settled: dict[str, str],
+) -> list[Statement]:
+    """One block's statements, with ``aliases`` carried through and updated."""
     out: list[Statement] = []
     for statement in statements:
         if isinstance(statement, Block):
-            out.append(
-                Block(
-                    _apply_aliases(statement.header, aliases),
-                    _dealias(statement.body, aliases, settled),
-                )
-            )
+            header = _apply_aliases(statement.header, aliases)
+            out.append(Block(header, _dealiased(statement.body, aliases, settled)))
             continue
         assignment = _assignment(statement.text)
         if assignment is not None and _is_temp(assignment[0]):
@@ -1317,7 +1321,7 @@ def simplify_counted(text: str) -> tuple[str, Spans]:
     lines = text.split("\n")
     statements, _ = _parse(lines, 0, 0)
     statements = _drop_dead_stores(statements)
-    statements = _dealias(statements, {})
+    statements = _dealias(statements)
     statements = property_guards(statements)
     # Again, because the guard pass resolves a temporary into the container
     # it holds and the binding above it is then read by nothing. The first

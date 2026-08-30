@@ -27,8 +27,11 @@ class TestContainerAlias:
         text = "e = save.DNSM\ne = Talent(3) + 1\nsave.Y = e + e"
         assert simplify(text) == "e = Talent(3) + 1\nsave.Y = e + e"
 
-    def test_an_alias_does_not_leak_out_of_its_block(self) -> None:
-        # Set inside the `if`, `e` must not be substituted after it.
+    def test_an_alias_reassigned_after_its_block_ends_there(self) -> None:
+        # Set inside the `if`, `e` is still the cache after it -- `var` is
+        # function-scoped. What stops the substitution below is the `e = 5`:
+        # the name has been given a value that is not a container, so the alias
+        # ends there and the line stays.
         text = "if save.X > 0:\n    e = save.DNSM\n    e.A = 1\ne = 5"
         assert simplify(text) == "if save.X > 0:\n    save.DNSM.A = 1\ne = 5"
 
@@ -197,7 +200,7 @@ class TestSelfAssignment:
             "    return save.Map[_]"
         )
         assert simplify(text) == (
-            "if temp = save.AFKtarget, save.AFKtarget in save.Map:\n"
+            "if temp = save.AFKtarget, temp in save.Map:\n"
             "    return save.Map[save.AFKtarget]"
         )
 
@@ -873,7 +876,12 @@ class TestAnAliasThatIsAlsoACounter:
         # and renaming there produces `index = cache.DNSM`, which reads as a
         # defect because it says one name means two things under a name that
         # says it means one.
-        text = "for s in range(4):\n    save.X[s] = 1\n    s = cache.DNSM\n    s.Y = 1"
+        text = (
+            "for s in range(4):\n"
+            "    save.X[s] = 1\n"
+            "    s = save.Y[0] + 1\n"
+            "    save.Z = s + s"
+        )
         assert "index" not in simplify(text)
 
     def test_a_counter_the_body_leaves_alone_is_still_named(self) -> None:
@@ -897,3 +905,20 @@ class TestANestedLoopOverTheSameLetter:
         rendered = simplify(text)
         assert "for index in range(4):" in rendered
         assert "for index2 in range(3):" in rendered
+
+
+class TestAnAliasReachesOnlyWhatComesAfterIt:
+    def test_a_use_above_the_assignment_keeps_its_name(self) -> None:
+        # `Divinity.Bonus_Minor` read `if cache.DNSM == -1` where the game
+        # tests its own input: the compiler reuses `t` as scratch further down,
+        # and seeding the map with every name the rule ever aliases put the
+        # path at every use, including the ones above the assignment.
+        text = "if t == -1:\n    return 0\nt = cache.DNSM\nt.Field = 1"
+        assert simplify(text) == "if t == -1:\n    return 0\ncache.DNSM.Field = 1"
+
+    def test_an_alias_set_inside_a_block_still_reaches_after_it(self) -> None:
+        # `var` is function-scoped. `e = save.DNSM` set inside an `if` is still
+        # the cache below it, and a map copied per block would leave `e` bare
+        # there -- four rules read worse for it.
+        text = "if save.X > 0:\n    e = save.DNSM\n    e.A = 1\ne.B = 2"
+        assert simplify(text) == "if save.X > 0:\n    save.DNSM.A = 1\nsave.DNSM.B = 2"
