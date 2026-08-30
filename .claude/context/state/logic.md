@@ -358,6 +358,8 @@ Over the archive's **48 adjacent pairs, 466 term edits**:
 | read as the input, then reused | 33 |
 
 The header lists **594**, and **493 of 975 rules print no `inputs:` line**.
+Re-measured on 1.20c off the rendered pages: **592 input sites across 481
+rules** -- `t` 450, `i` 129, `s` 11, `r` 1, `n` 1.
 
 **Naming them is not a backlog.** Evidence per input: 130 index exactly one named
 container, 683 have only literals behind them, **1,134 have nothing at all** — and
@@ -509,3 +511,72 @@ the 1.20a rebuild. **No capture's manifest says `1.20b` at all.** Either the
 table's label is wrong or the manifest's is, and nothing here says which; a
 changelog headed `1.20b -> 1.20c` is comparing against a capture that calls
 itself something else.
+
+## Everything named, and what nothing reaches (Task 50, measured on 1.20c)
+
+**One schema over seven backlogs**, so "how much of this game is named" is a
+question that can be asked. `python -m idleonwikibot naming --report`.
+
+| Subject | Rows | Confirmed | Proposed | Rejected | Nothing reaches |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| save slot | 2,270 | 0 | 1,191 | 0 | 1,079 |
+| section index | 500 | 84 | 347 | 0 | 69 |
+| slot span | 7 | 0 | 0 | 0 | 7 |
+| rule input | 592 | 0 | 426 | 0 | 166 |
+| asset family | 354 | 36 | 28 | 0 | 290 |
+| dispatch function | 236 | 56 | 0 | 0 | 180 |
+| unread table | 136 | 0 | 4 | 0 | 132 |
+| **all** | **4,095** | **176** | **1,996** | **0** | **1,923** |
+
+**176 confirmed is the denominator**, and every one of them predates this work.
+**47% of the rows are reached by no route at all**, each with the routes that
+were run recorded beside it.
+
+Proposals by band: **0.9 x 132**, **0.7 x 175**, **0.4 x 14**, **0.2 x 1,675**.
+The 1,675 carry evidence and no name -- a route that says which system a thing
+belongs to and not what it holds.
+
+### The brief's figures against the tree
+
+| brief | measured on 1.20c |
+| --- | --- |
+| 1,693 bare subscripts | 1,756 `save.X[N]` sites; **596 distinct slots** the corpus reads, **2,270** the bundle touches |
+| 197 proposed annotations | **382** `[N ?...]` marks under `--with-proposals` |
+| 124 confirmed annotations | **114** `[N = ...]` marks, over **65** distinct section+index sites, from 153 stored entries |
+| 572 input sites | **592** across 481 rules -- `t` 450, `i` 129, `s` 11, `r` 1, `n` 1 |
+| 268 of 304 families | **269 of 305** open, plus **71** excluded because another route names every file |
+| 48 ragged section indices | **46** |
+| 179 of 236 `_customBlock_` | **180 of 236**; `createPolygon` is the 57th corpus function and is not one |
+| 97 string equalities | **99**, 74 distinct |
+| 12 resolved spans | **7** rendered sites; 20 written as spans this run |
+| `overrides/` 5,946 entries | **1,339** entries across 30 files; 5,946 is the TOML key-line count |
+
+### What the impact half of the ordering is worth
+
+**No save slot is read by forty rules.** `save.UserInfo[0]` at 30 is the most,
+**14 slots reach ten**, and **383 of 596 are read exactly once** -- so impact has
+a very short head and a flat tail, and multiplying by the bare count would send a
+third of the queue to score nought.
+
+Bundle reads are a different distribution and the wrong one: 1,888 slots, 61 at
+forty or more, and the head is `PlayerMoveMaps[0]` at 1,989 and
+`PixelHelperActor[0]` at 1,484 -- engine plumbing that no page prints.
+
+### The dispatch functions, established rather than assumed
+
+**237 definitions, 236 distinct names** (one name is defined twice). Of those:
+**56 dispatch on a string key** and are the deciphered corpus; **149 take their
+arguments straight**, so the compiler left no key and the body is one anonymous
+rule; **32 take no arguments at all and every one is a data function** -- they
+ship tables the extractor already reads as sections and have no rule to name.
+
+So the shortfall is 180, not 179, and **a third of it is not a naming gap at
+all.**
+
+### The 8 tables the game's own logic reads and nothing models
+
+The corpus reads **84 distinct shipped tables**; 76 reach a repository and 8 do
+not -- `AchBallzBonuses`, `ClassStatTypes`, `FlagReqs`, `NonAFKscreens`,
+`RG_KillReq`, `RandoListo2`, `RandoMap`, `SummonEnemies`. Those are the only
+rows of the unread-table subject with anything behind them; the other 132 have a
+width match, which is not a route.

@@ -17,6 +17,8 @@ rewrite of 3.0 — same data, new architecture, AST-based rather than regex-base
 
 Counters, re-measured on 1.20c: porting **130 of 159 (82%)**; **tables the game ships that nothing reads 136 of 310**, from 149; asset families **36 of 305**, with **4 answered outright** and awaiting confirmation; save-slot atlas **227 entries across 22 of the reference's 23 literal-index keys**, from 143 across 5; the page-against-bundle value check **973 of 1,070 rules, 0 disagreements** (Task 37 took it from 865).
 
+**Everything the game does not name now carries a verdict** (Task 50, 1.20c): **4,095 rows** across save slots, section indexes, slot spans, rule inputs, asset families, dispatch functions and unread tables — **176 confirmed, 1,996 proposed, 0 rejected, 1,923 reached by no route at all**, and the last of those is the ceiling rather than a silence. Confidence is derived from which independent routes agree: **0.9 x 132, 0.7 x 175, 0.4 x 14, 0.2 x 1,675**. `python -m idleonwikibot naming --report`.
+
 On 1.20c: **314 sections**, **18,390 assets** (5,258 named), **1,069 rules** across 57 logic functions, **32 export problems** (the same 32 as 1.20b, list-identical, and the same 32 after Task 47's 15 new repositories), **`_customBlock_` 57 of 237 covered**, images **17,517 catalogued / 14,988 written** into 8 top-level folders, sprites **216 of 219 sheets cut, 590 GIFs, 3 unresolved** -- the three unresolved are *not* new, 1.20b measures the same.
 
 **The game's own code now runs offline** (Task 38). `harness/` evaluates `N.js` in Node over a real save -- **237 rule functions**, against the 57 the deciphered corpus covers -- and reproduces **130 of 353** answers recorded from a live client exactly. Task 39 then put our deciphered rules against those functions: **1,527 agree and 14 differ**, across 337 rules, which is the first real test the corpus has ever had.
@@ -66,7 +68,7 @@ lines. This codebase does not need a sweeping restructure. Four specific places 
 | 47 | [Three loops that are not blocked](tasks/done/47-three-loops-that-are-not-blocked.md) | [dispatch](prompts/done/47-three-loops-that-are-not-blocked.md) | **Opus** | L | ✅ **one round of each, and none of them finishes** — unread tables **149 → 136** (13 sections, 15 repositories, 576 rows); save atlas **143 → 227** entries across **5 → 22** containers, agreement 144/227; families **36/305** with **4 answered outright** for the maintainer to confirm, ChestB held back at 10 files for 6 rows; `questions-for-the-developer.md` regenerated against 1.20c | `repos/`, `models/`, `overrides/`, `reports/` |
 | 48 | [Readable by a person](tasks/48-readable-by-a-person.md) | [dispatch](prompts/48-readable-by-a-person.md) | **Opus** | L | — **READY, RUNS LAST AND ALONE** — functions over 40 lines went **2.6% → 6.4%** (43 of 1,661 → **133 of 2,065**); `simplify.py` 337 → **1,048** past a written cap; `write_report` at **177 lines** is the longest ever measured here; `_route` nests **12 deep**. Export must come out byte-identical | `core/`, `standards/coding_style.md` |
 | 49 | [Make the logic output easier to read](tasks/done/49-colour-the-pseudocode.md) | [dispatch](prompts/done/49-colour-the-pseudocode.md) | **Opus** | L | ✅ **one classifier, three renderers, and a read named where it is one value** — colour on every surface from one `Kind` per token, **94.4% of identifier tokens named** over 13,744 lines; the changelog keeps all three marks with every `style` stripped; **591 of 609 table reads become links** to a section view (10 sections have 2–3 repositories, 158 reads, so a repository is never the destination); hoists **23 → 62**, repeated units **200 → 160**, characters spent **30,714 → 23,265**, 43 of 1,069 rules changed, `against_bare` still **0 missing** of each kind | `core/logic/highlight.py`, `core/logic/simplify.py`, `core/diff/`, `core/app/` |
-| 50 | [Everything named, and a way to judge it](tasks/50-everything-named.md) | [dispatch](prompts/50-everything-named.md) | **Opus** | L | — **READY** — **inverts the naming default**: every row gets a verdict, weighted by evidence. **1,693 bare subscripts** against 124 confirmed names today; 572 param sites; 268 families; 179 of 236 `_customBlock_` uncovered. Overrides split to a folder per table, plus a review view and app editing. **Only `confirmed` still binds** | `overrides/`, `core/tools/`, `core/logic/`, `core/app/` |
+| 50 | [Everything named, and a way to judge it](tasks/50-everything-named.md) | [dispatch](prompts/50-everything-named.md) | **Opus** | L | ✅ **the default is inverted and decision 22 has not moved** — **4,095 rows carry a verdict** across seven subjects: **176 confirmed** (all of them before this ran), **1,996 proposed**, **1,923 nothing reaches**, each with the routes it tried. Confidence derived from which *independent* routes agree, four bands with worked examples; the write inference corroborates and never names. `overrides/` is five folders, `save_indexes` 22 files and `section_indexes` 28. Review view orders by (corpus reads + 1) × (1 − confidence); **no bulk accept exists as a shape of request**; reject is one click and survives regeneration. Rule browser gains the 57-function dropdown. `logic --markdown` unchanged: 59 of 60 files byte-identical, the 60th an index README naming a moved file | `overrides/`, `core/naming/` (new), `core/app/`, `core/cli/naming.py` |
 | 51 | [A rendering that is wrong](tasks/51-a-rendering-that-is-wrong.md) | [dispatch](prompts/51-a-rendering-that-is-wrong.md) | **Opus** | L | — **READY** — `ArbitraryCode.CardChanceDaily` renders a loop whose bound changes each iteration where the game's is fixed. **Checked by nothing**: `against_bare` is a drop check, the value check cannot run it, and it has no `_customBlock_` counterpart. First deliverable is *how many rules are checked by nothing*. Also: `new/` never prints sections, the changelog previews 11 non-pictures as images blaming a task that does not exist, and click-to-zoom | `core/logic/rewrite.py`, `core/tools/checks/` |
 | 10 | [The identification backlog](tasks/done/10-identification-backlog.md) | — | ~~Opus~~ | ~~L~~ | ➡️ **folded into 09** (decision 94) | — |
 | 11 | [Logic quality: expressions, names, honest diffs](tasks/done/11-expression-simplify.md) | [dispatch](prompts/done/11-expression-simplify.md) | **Opus** | L | ✅ **done** — 4.2.0, four phases | `logic/`, `diff/logic.py` |
@@ -468,6 +470,30 @@ checking them, and six more during Task 01's implementation. They are recorded
 with their reasoning as decisions 25–37 and 50 in `context/decisions_log.md` and
 the briefs have been rewritten to match. Do not reopen them; a worker that wants
 to is misreading the brief.
+
+### Answered 2026-08-30, during Task 50
+
+Four put to the maintainer with every option shown as real rows from the corpus;
+the reasoning is in `context/decisions/identification.md`. Do not reopen them.
+
+- **The confidence function is four bands and a floor**, and the fifth band the
+  question offered was taken: a row with real evidence and no readable name is
+  `proposed` at **0.2 with `name` absent**, not `unreachable`. 1,675 rows are in
+  it -- somewhere to start rather than something to accept.
+- **The review queue orders by `(corpus reads + 1) x (1 - confidence)`.** The
+  plus one is the fix for a measured degeneracy: 98 of 191 proposals are read by
+  the corpus zero times, and the bare product buries them at score nought.
+- **`port_map.toml` stays in `names/`**, with the folder's line reworded to "this
+  thing is identified as X" rather than "this thing the game ships".
+- **`unreachable` and machine-`proposed` rows are derived every run**, never
+  written into the hand store. 21 of the 22 save-index files are written by no
+  code path at all.
+
+**Left for the cleanup task, on the maintainer's call:** `overrides/archive/`
+collides with the root `archive/`, which is 2.9 GB and the one directory with no
+second copy. `builds/` reads as builds of the package, so `idleon_builds/` was
+the maintainer's suggestion. **Both names are the cleanup task's to settle** --
+this one and the root directory -- rather than half of the rename landing here.
 
 ### Answered 2026-08-29, during Task 40
 
