@@ -959,6 +959,20 @@ BRIEF: .claude/tasks/<NN>-<slug>.md
          .venv/Scripts/python.exe -m pytest -q
          .venv/Scripts/python.exe -m ruff check .
          .venv/Scripts/python.exe -m mypy
+   - **Step 6 is the gate and the only place the whole suite is wanted.** Bare
+     `pytest` runs every test across every core in about a minute; nothing is
+     deselected by default, so the command you forget to type is the one that
+     checks everything.
+   - **While you iterate, run one of these instead** -- not the full suite:
+         pytest tests/test_<what you touched>.py -n0    one file, in this process
+         pytest -m "not archive and not slow"           2,108 of 2,182, ~15 seconds
+     `tests/` is named after what it covers, so "the tests for what you touched"
+     is a filename. `-n0` turns the workers off: they cost ~3s to start, which is
+     more than a single file takes to run.
+   - **`archive` marks the checks whose cost grows with the archive** rather than
+     with the code -- every capture's export, every capture's sprite sheets. Their
+     occasion is a capture being taken, and the default run covers it: the marker
+     only ever subtracts, and only when you ask it to.
    - Touching extraction or export? Run the real pipeline and report its row and
      problem counts.
 

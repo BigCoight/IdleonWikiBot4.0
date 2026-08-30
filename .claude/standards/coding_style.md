@@ -33,9 +33,33 @@ outranks convenience everywhere.
 
 ## Comments and docstrings
 
-The codebase's comments explain **why**, and specifically why *this* rather than the
-obvious alternative. Match that. A comment that restates the code is noise; a
-comment that records a rejected option is worth its lines.
+A docstring answers **what this does, what it guarantees, and what it refuses**.
+Present tense, about the code as it is. **A reader who has never seen this
+project's history must be able to read the module and use it correctly**, which
+is the test the rest of this section serves.
+
+State:
+
+- what it does, and the constraint a caller must respect;
+- what it guarantees, and what it refuses to do rather than guess;
+- **the wrong answer that is still tempting today, as a rule.** *"`PatchNotesInfo`
+  is a historical list, not updated per patch, and is not the source"* stops the
+  next reader spending a day on it. That is specification, not history, and it is
+  the most valuable line in the file.
+
+Do not state:
+
+- who asked for it, or when;
+- a decision or task number;
+- what the code used to do, or what a previous version of this project got wrong;
+- what was rejected, unless the rejected option is what a reader would reach for
+  now -- and then it is written as the rule above, not as the story of rejecting it.
+
+**The rule that still binds stays; the story of how it was found goes.**
+`.claude/context/decisions/` is where a decision's rule, reasoning and measurement
+live, and the code does not cite it: a citation is a second place to look that
+tells the reader nothing on its own. **A fact that exists only in a docstring is
+moved there before the docstring loses it.**
 
 Good examples already in the tree, quoted as the target register:
 
@@ -46,22 +70,28 @@ Good examples already in the tree, quoted as the target register:
 ```
 
 ```python
-# `render()` is the model's wikitext, which for some models is every field laid
-# out end to end. A model that carries a display name means it.
+# Matched by the shape `_v<major>.<minor>`, never by row position: the row moves
+# between builds.
 ```
 
 Rules:
 
 - Module docstrings say what the module is for and what problem it solves, in prose.
-  Several are three or four paragraphs. That is fine and wanted.
-- `Raises:` sections are documented wherever a caller could reasonably be surprised.
+  Several are three or four paragraphs. **Formal is the target, not short** -- a
+  module that does something subtle keeps its paragraph, written as specification.
+- `Args:` / `Returns:` / `Raises:` blocks are the interface and always stay.
+  `Raises:` is documented wherever a caller could reasonably be surprised.
 - Use `#:` for attribute documentation on dataclass and model fields.
+- **A comment on a test saying what would go wrong if the assertion changed is a
+  live constraint, not history**, and stays.
+- **`overrides/*.toml` headers are written for a person editing the file by hand**
+  and keep whatever that person needs, evidence and dates included.
 - Write `--` for an em dash. The codebase is consistent about this.
 - British-ish plain English. No exclamation marks, no "simply", no "just".
 
 ## Types
 
-- `mypy --strict` must pass. It currently does, over 207 files.
+- `mypy --strict` must pass. It currently does, over 626 files.
 - PEP 695 generics: `class Repository[T: Model]`.
 - `StrEnum` for anything that reaches TypeScript; `IntEnum` where the game uses
   numbers.
@@ -70,9 +100,21 @@ Rules:
 
 ## Tests
 
-- `pytest`, 321 tests, all passing. A change that breaks a test is a change that
+- `pytest`, 2,182 tests, all passing. A change that breaks a test is a change that
   needs the test updated **deliberately**, with the expectation change explained --
   not silenced.
+- **Bare `pytest` runs every test across every core, in about a minute.** Nothing
+  is deselected by default: the command a person forgets to type has to be the one
+  that checks everything. Two markers subtract, and only when asked --
+  `-m "not archive and not slow"` is the ~15-second development loop.
+  - `slow` needs the installed game's bundle.
+  - `archive` runs over every capture the archive holds, so its cost grows with
+    the archive rather than with the code.
+  - **Neither means "I did not want to wait."** A marker that means that is
+    worthless within a month.
+- **Speed comes from how often a check runs and how much data it reads, never
+  from what it asserts.** Reading the same bytes forty-four times is waste and
+  goes; a check that stops testing the thing is not a speed-up.
 - Tests read as statements about behaviour, not about implementation:
   `test_compiler_renames_are_not_reported_as_changes`, not `test_normalise`.
 - A test that pins a subtle decision carries a comment saying what would go wrong
