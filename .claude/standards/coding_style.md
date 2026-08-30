@@ -110,8 +110,8 @@ way, and the way is the point: a cap measured wrongly moves code for nothing.
   `elif` is an `if` inside the previous `else`, so a twelve-way dispatch chain
   measures twelve deep while being flat to a reader. `app/server.py:_route` is
   exactly that and measures **13 naively and 1 in fact**. Counted properly,
-  **30 functions nest four or more deep and nothing in the tree reaches six**;
-  23 of the 30 are 10-27 line methods in `repos/` whose nesting is a loop over
+  **29 functions nest four or more deep and nothing in the tree reaches six**;
+  23 of the 29 are 10-27 line methods in `repos/` whose nesting is a loop over
   rows containing a loop over columns, which is the shape the game's data has.
 
 **Over the cap is allowed, and the reason is stated.** Six kinds account for
