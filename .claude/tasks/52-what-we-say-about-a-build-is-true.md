@@ -30,11 +30,25 @@ in the app — appears in no manifest at all.**
 On 1.20b→1.20c the changelog reports **247** changed rules by default and **20**
 with `--rederive`, because the archive stores rendered text.
 
+**The detection already exists and it already fired.** Decision 96's format
+warning caught this pair on 2026-08-30 and said so in as many words, naming
+`--rederive` and the exact command. Release 4.44.0 records both readings being
+run: **247 against 20.** So do not build a detector; there is one.
+
+**What it keys on is the hole.** 4.44.0's own words: *"the whole contamination
+was Tasks 33 and 37's rendering changes and none of it touched a model's
+shape."* `format_version` tracks the **shape of exported data**, declared by hand
+per release. **A pure renderer change ships `format: false` and the warning never
+fires.** It fired here only because something unrelated had bumped the counter.
+
+- **A renderer identity has to exist**, separate from `format_version`, or a
+  rendering change stays invisible. Propose one and get it agreed.
+- **The warning is advisory, and the distorted report still prints in full below
+  it.** That is the second half: 247 was printed, read, and carried forward as
+  fact by more than one reader. Refuse, warn louder, or re-derive automatically —
+  the maintainer's call.
 - `diff/sections.py:135` already records `provenance` rather than trusting the
   manifest. **Extend that stance; do not write a second guard beside it.**
-- **A renderer identity has to exist for this to be detectable at all.** There is
-  none. Propose one and get it agreed before building it.
-- Refuse, warn, or re-derive automatically — the maintainer's call. Bring 247/20.
 
 ## Phase 3 — A GIF is the same twice
 
