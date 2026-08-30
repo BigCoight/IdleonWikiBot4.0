@@ -8,13 +8,18 @@
 | **Effort** | **L** (S under an hour, M a session, L more than one session) |
 | **Status** | **Ready.** Overlaps Task 48 only in living under `core/`; not at once, either order. |
 
-**Why this model.** One surface is a one-word change. The other two turn on a
-conflict that a careless fix resolves the wrong way: **Task 45 put the changelog
-in a `<pre>` precisely because a fence renders no emphasis**, and a
-` ```python ` fence would colour the code while silently destroying every mark it
-just built. A worker who has not read why that `<pre>` is there will "add syntax
-highlighting", the page will look better, and the thing the page exists to show
-will be gone.
+**The colour engine is ours, and that is settled** (maintainer, 2026-08-30). It
+is smaller than it sounds: `core/logic/tokens.py` already tokenises a rendered
+rule, six modules import it, and its docstring says it was left self-contained so
+that *"a term-level view of a single rule, in a rule browser"* could use it. The
+work is a **kind per token**, not a tokeniser.
+
+**Why this model.** The conflict a careless fix resolves the wrong way: **Task 45
+put the changelog in a `<pre>` precisely because a fence renders no emphasis**,
+and a ` ```python ` fence would colour the code while silently destroying every
+mark it just built. A worker who has not read why that `<pre>` is there will "add
+syntax highlighting", the page will look better, and the thing the page exists to
+show will be gone.
 
 **Why this effort.** Two halves. Part One: the rule pages are a word, the app is
 a template, the changelog is the decision. Part Two is a pass in `simplify.py`
@@ -57,6 +62,9 @@ BRIEF: .claude/tasks/49-colour-the-pseudocode.md
      changelog uses a `<pre>` and not a fence.** Read that before touching it.
    - core/logic/markdown.py, core/diff/changelog_render.py,
      core/app/templates/rules.html -- Part One's three surfaces.
+   - **core/logic/tokens.py -- the tokeniser the colour engine classifies.** Six
+     modules already import it; read them before changing `TOKEN`, because a
+     change there reaches the diff, the canonicaliser and the layout.
    - core/logic/simplify.py:_name_repeats, _repeated_reads, _repeatable and
      _LONG_READ -- Part Two's mechanism. **Read its docstring before changing
      anything**: it already explains why it refuses a read inside a loop, and
@@ -112,6 +120,14 @@ BRIEF: .claude/tasks/49-colour-the-pseudocode.md
      was measured against one occurrence.
    - **Name a read after what it is made of, never what it means** -- decision 22,
      and Task 33 settled the wording.
+   - **One classifier, three renderers.** Markdown spans, the app's HTML and
+     ANSI consume the same kinds. Decision 150 learned this already: two
+     implementations of one judgement disagree, and the disagreement is
+     invisible. **Do not write a highlighter per surface.**
+   - **A kind it cannot name renders plain, never guessed at** -- decision 22
+     applied to a colour.
+   - **Nothing may depend on hue alone.** The `<span style>` dies on GitHub and a
+     colour-blind reader never had it; the emphasis carries the meaning.
    - **The rule that governs Part One: the marking is not negotiable.** Colour
      is an improvement; the marks are the content. If an option costs the marks,
      it loses whatever it gains.

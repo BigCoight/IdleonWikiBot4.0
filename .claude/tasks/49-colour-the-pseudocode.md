@@ -58,48 +58,118 @@ programmers**.
 
 ## Three surfaces, three different answers
 
-### 1. The rule pages — one word, no code
+### 1. The rule pages, and the one place our own engine is worse
 
 `exported/<v>/logic/*.md` fences its rules with a bare ` ``` ` and **no language
-tag**. Making it ` ```python ` gives syntax highlighting on GitHub and in every
-markdown viewer, for free, with no dependency and no renderer.
+tag**. Making it ` ```python ` gives highlighting for free — and on GitHub it
+gives **real colour**, because GitHub highlights fences server-side.
 
-**Check what it does to the constructs above before committing to it.** A
-highlighter meeting `[71 = Dungeon XP]` will do *something*; establish that the
-something is harmless rather than assuming it.
+**Our own engine does not, on GitHub.** It emits `<span style>`, and GitHub
+strips `style` attributes. So on the one surface where a borrowed lexer is
+strongest, ours produces no colour at all.
 
-### 2. The changelog pages — highlighting and marking are in conflict
+That is a genuine trade and it is worth being explicit about rather than
+assuming the engine wins everywhere:
 
-**This is the real question in the task.**
+| | ` ```python ` fence | our engine |
+| --- | --- | --- |
+| GitHub | **real colour**, `then` uncoloured | **no colour**, structure intact |
+| local viewer, Obsidian, wiki | real colour, `then` uncoloured | **real colour, `then` coloured** |
+| carries Task 45's marking | **no — a fence renders no emphasis** | **yes** |
 
-Task 45 moved these to `<pre>` **specifically because a fence renders no
-emphasis** — and the emphasis is the whole point there: removed struck through,
-new bold, changed italic, with colour on top. A ` ```python ` fence would colour
-the code and **silently destroy every mark**.
+**The changelog has no choice: it must be ours, because it carries marks.** The
+rule pages carry none, so they *could* take the fence.
 
-So a changelog page can have one or the other from markdown alone. Three ways
-out, and the maintainer picks with real pages in front of them:
+**Establish where these pages are actually read before deciding.**
+`exported/latest/logic/` is tracked and pushed, so GitHub is a real reader. If
+the answer is "both", the honest option is the fence on the rule pages and the
+engine on the changelog — two mechanisms, each on the surface it is better at,
+and no inconsistency because only one of them carries marks.
 
-- **Marking only, as now.** Costs the colour on the page where the code is most
-  worth reading.
-- **Both, hand-rolled**: tokenise inside the `<pre>` and emit spans that carry
-  the highlight *and* the mark. No fence, no dependency, and it is the only
-  option that gives both — at the cost of a tokeniser this project would own.
-- **Both, side by side**: the marked block as now, plus the full rule fenced and
-  highlighted below it. Simple, and it prints the rule twice.
+### 2. Our own colour engine — settled, and smaller than it sounds
 
-**Whatever wins, the marking is not negotiable.** A reader who cannot see what
-changed has lost more than a reader who cannot see that `if` is blue.
+**The maintainer, 2026-08-30: *"can we have our own custom colour engine?"* Yes,
+and it is the only option that gives colour and the marking together.**
 
-### 3. The app — it can have both, and it has neither
+Task 45 moved the changelog to a `<pre>` **because a fence renders no emphasis**,
+and the emphasis is the content: removed struck through, new bold, changed
+italic. A ` ```python ` fence would colour the code and **silently destroy every
+mark**. Spans inside a `<pre>` can carry both. A borrowed highlighter cannot,
+because it would own the markup.
+
+**And it does not start from nothing.** `core/logic/tokens.py` already exists,
+**six modules import it**, and its own docstring says what it was left room for:
+
+> *"Self-contained on purpose: a term-level view of a **single** rule (outside a
+> diff, in a rule browser) would want exactly this and nothing else in
+> `diff.logic`."*
+
+**A rule browser wanting a term-level view is a highlighter.** The module was
+written with this in mind.
+
+Tested against the awkward constructs, `TOKEN` already separates the four things
+any highlighter colours, and gets the project-specific ones right too:
+
+```
+if save.AnvilPAselect[index] != -1 and floor(x) > 50:
+  -> ['if', 'save.AnvilPAselect', '[', 'index', ']', '!=', '-', '1',
+      'and', 'floor', '(', 'x', ')', '>', '50', ':']
+
+return if t >= 70 then round(0.6) else 1
+  -> ['return', 'if', 't', '>=', '70', 'then', 'round', '(', '0.6', ')', 'else', '1']
+
+x = "GODSHARD_SET" + str(save.UserInfo[0])
+  -> ['x', '=', '"GODSHARD_SET"', '+', 'str', '(', 'save.UserInfo', '[', '0', ']', ')']
+```
+
+**A dotted container path comes out as one token**, which is exactly what wants
+colouring as a unit. A quoted string comes out whole. `then` is a token, so
+unlike a Python lexer this can colour it.
+
+**So the work is a `kind` per token, not a tokeniser.** The kinds this project
+actually has:
+
+| Kind | Examples |
+| --- | --- |
+| keyword | `if` `elif` `else` `for` `in` `range` `return` `and` `or` `not` `while` `break` |
+| **this project's own** | `then`, and `is set` / `is not set` as a phrase |
+| container root | `save.` `cache.` `CustomLists.` `CustomMaps.` — the four roots |
+| call | a name immediately before `(` |
+| number, string, operator, punctuation | already separated |
+| **annotation** | `[71 = Dungeon XP]`, `[71 ?Dungeon XP]` — inside a subscript |
+| **span** | `[9..17]` |
+
+**One classifier, three renderers.** Markdown spans, the app's HTML, and ANSI for
+the terminal all consume the same kinds. Decision 150 already learned this the
+hard way — `canonical.mask` is one function reached by three paths, and *"the
+whole-rule path proved it by being built afterwards and inheriting nothing."*
+**Two classifiers would disagree about what a token is, and the disagreement
+would be invisible.**
+
+### What to get right
+
+- **Do not re-tokenise where the renderer already knows.** The rule pages render
+  from a live decipherer that has the parse tree; the changelog renders from
+  archived text and can only tokenise. Where both routes exist, they must agree
+  — and the cheapest way to guarantee that is that both classify the same tokens.
+- **`9..17` splits into `9`, `.`, `.`, `17` today.** A span is one thing to a
+  reader; fix it in `TOKEN` or handle it in the classifier, and say which.
+- **A kind it cannot name is not coloured.** An unrecognised token renders plain,
+  never guessed at — decision 22, applied to a colour.
+- **The theme is the app's existing tokens.** `--ink --dim --accent --warn` and
+  the rest are already there and already follow the OS light/dark setting; a
+  second palette would drift from the first.
+- **Colour must survive being stripped.** In markdown the `<span style>` dies on
+  GitHub, so the emphasis carries the marking on its own. **A highlight that only
+  exists as colour is invisible to a colour-blind reader too**, so nothing may
+  depend on hue alone to be understood.
+
+### 3. The app — the same kinds, drawn in HTML
 
 `templates/rules.html` renders `<pre>${esc(r.formula)}</pre>`: escaped plain
-text. HTML can carry highlighting and marking together, so the app is where the
-answer is least constrained and currently the least done.
-
-**No dependency without asking.** If a hand-written tokeniser serves both this
-and the changelog's second option, that is one piece of work answering two
-surfaces — say so, and say what it costs.
+text. It consumes the same classifier and can carry highlighting and marking at
+once, which is what makes it the best of the three surfaces rather than the
+worst.
 
 ---
 
