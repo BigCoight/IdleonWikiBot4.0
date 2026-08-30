@@ -42,6 +42,17 @@ release that made the move says so in its own entry.
 
 ---
 
+## 4.47.3 — 2026-08-30
+
+- The plain rule page is fenced ```` ```python ````, so GitHub highlights it
+  server-side where it strips the `style` a `<pre>` would carry. A Python lexer
+  is wrong about the 763 of 13,744 lines this project deliberately made not
+  Python -- `then`, `is not set`, `[71 = Dungeon XP]`, `?name` -- and right
+  about the rest at no cost to the file.
+- The changelog gets the same `--colour` toggle. Its plain form drops the spans,
+  the gutter and the wash and keeps every mark: **155,946 characters to 48,278**,
+  longest line **1,617 to 164**.
+
 ## 4.47.2 — 2026-08-30
 
 - `logic --markdown` writes a fenced code block again, and the colour moved
