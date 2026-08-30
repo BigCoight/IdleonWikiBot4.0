@@ -107,11 +107,9 @@ UNUSED_LINE = "Filler"
 def _misc(value: float, text: str) -> str:
     """Render one of the two free-text bonus slots.
 
-    The text column alone says whether the slot is used. 3.0 required *both*
-    columns to be zero, and wrote its two slots' guards differently -- the second
-    had its ``not`` on the wrong operand. Between them that published
-    ``miscUp2: "00"`` on 744 rows and ``miscUp1: "50"`` on one, all of which are
-    items with no such bonus at all.
+    **The text column alone says whether the slot is used.** Requiring *both*
+    columns to be zero publishes ``miscUp2: "00"`` on 744 rows and
+    ``miscUp1: "50"`` on one, all of them items with no such bonus at all.
     """
     if text == NO_BONUS:
         return ""

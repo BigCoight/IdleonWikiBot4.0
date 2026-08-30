@@ -10,9 +10,9 @@ class SlabItem(Model):
     """An item and the position the slab lists it at.
 
     `SlabItemSort` is a flat list of internal names and nothing else: the whole
-    content of a row is that the item is the *n*th. 3.0 wrapped the name in a
-    quantity-less component, which put an `{item: {item: "Copper"}}` tree in the
-    export to carry one string.
+    content of a row is that the item is the *n*th. Wrapping the name in a
+    quantity-less component puts an `{item: {item: "Copper"}}` tree in the export
+    to carry one string.
 
     All 1,925 names are distinct on 1.20a, so the ordered and keyed views hold
     the same rows; a repeat introduced later is reported rather than absorbed.

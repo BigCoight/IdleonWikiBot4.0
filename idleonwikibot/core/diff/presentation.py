@@ -5,12 +5,11 @@ camelCase field keys: ``CardRepo``, ``A0``, ``displayName``. That is the right
 shape to compare and the wrong one to read. This is the layer that turns one
 into the other.
 
-**Derived by default, declared by exception.** 3.0 gave every model an
-``intToWiki`` listing which of its fields rendered and under what name, and 78
-repositories' worth of that is 78 places to keep true -- most of them saying
-nothing the field name did not already say. Here a title, a label and an order
-all come from what the model already declares, and a model overrides only where
-the derivation reads badly:
+**Derived by default, declared by exception.** A per-model list of which fields
+render and under what name is 78 places to keep true across 78 repositories, most
+of them saying nothing the field name did not already say. Here a title, a label
+and an order all come from what the model already declares, and a model overrides
+only where the derivation reads badly:
 
 ``Meta.labels``
     ``{field: "What a reader calls it"}``. The field's own name is used where

@@ -1,10 +1,10 @@
 """Find the game's data functions in the bundle.
 
-3.0 located sections by regular expression: a hand-registered start string such as
-``"JadeUpg = function ()"`` and a heuristic end pattern (``\\};`` or ``\\}\\)[,;]``,
-switched on whether the build was the Steam one). That registry of ~180 entries had
-to be edited by hand, silently produced an empty string when a name changed, and
-needed the bundle run through prettier first so the patterns would match.
+**Sections are not located by regular expression.** Doing it that way needs a
+hand-registered start string such as ``"JadeUpg = function ()"`` and a
+heuristic end pattern, switched on which build this is. A registry of ~180
+such entries is edited by hand, produces an empty string when a name changes,
+and needs the bundle run through prettier first so the patterns match.
 
 Here we parse the bundle once with tree-sitter and walk the tree for assignments of
 the shape ``<anything>.Name = function () { ... }``. Formatting is irrelevant, brace
@@ -38,7 +38,7 @@ class Definition:
     def is_data_function(self) -> bool:
         """True when this takes no arguments, and so can be evaluated as data.
 
-        Every section 3.0 read is a zero-argument function. Ones taking arguments
+        Every data section is a zero-argument function. Ones taking arguments
         are engine logic (the ``_customBlock_*`` family), which the extractor
         records but does not evaluate.
         """

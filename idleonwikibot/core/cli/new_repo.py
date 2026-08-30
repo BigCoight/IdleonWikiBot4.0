@@ -13,9 +13,9 @@ rather than guessing, which is the only part a person can do and this cannot.
 **Types are left as a marked decision, never inferred.** A column of `"500"`
 looks like a `Count` and a column of `"0"` looks like a `Flag`, and both
 readings are wrong often enough to matter -- `lvReqToCraft` is an integer for
-craftable items and the string `DUNGEON` for 82 others, and 3.0 forced the whole
-field through an integer type that returned `-1`, so all 82 silently recorded a
-crafting level of -1. **A plausible answer in the wrong place is worse than a
+craftable items and the string `DUNGEON` for 82 others, and forcing the whole
+field through an integer type that returns `-1` records a crafting level of -1
+on all 82, silently. **A plausible answer in the wrong place is worse than a
 blank**, because it looks like somebody decided.
 
 So every generated field carries `DisplayText` and a `TODO` naming what the game

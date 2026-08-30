@@ -15,10 +15,9 @@ class SlabItemSortRepo(Repository[SlabItem]):
     so a repeat the game introduces later is reported by the base class rather
     than quietly kept or quietly dropped.
 
-    3.0 guarded the same insert with `if cls.contains(line[0])`, which tests the
-    item's *first character* -- `line` is the name, not a row -- so its guard
-    asked whether some item beginning with `C` had been seen. It never mattered,
-    because the list has no repeats to guard against.
+    A guard written `if contains(line[0])` tests the item's *first character* --
+    `line` is the name, not a row -- so it asks whether some item beginning with
+    `C` has been seen. The list has no repeats to guard against anyway.
     """
 
     sections = ("SlabItemSort",)

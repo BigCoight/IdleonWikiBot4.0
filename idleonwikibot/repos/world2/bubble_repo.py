@@ -34,8 +34,8 @@ class BubbleRepo(Repository[Bubble]):
 
     Rows are 12, 16 or 17 columns wide. The wide ones pair ingredient slots 5-8
     with quantity slots 11-14; the 12-column ones are vials, which name what they
-    are made from and never how many -- their column 11 is the bonus key. 3.0
-    paired the two runs unconditionally, so a vial came out as `Copper` times
+    are made from and never how many -- their column 11 is the bonus key.
+    Pairing the two runs unconditionally makes a vial come out as `Copper` times
     `OrangeBrew`.
 
     An ingredient with no quantity is recorded with **-1**, which is this

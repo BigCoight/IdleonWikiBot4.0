@@ -12,11 +12,10 @@ class TaskUnlocksRepo(Repository[TaskUnlocks]):
     Seven worlds, each a list of merit tiers, each tier a list of three-column
     rows -- 227 unlocks in total on 1.20a.
 
-    3.0 had a bare `return` in the middle of this loop, guarded on an item name
-    of `EquipmentHats1`: hitting it would have abandoned the whole build, losing
-    every world after the one it was in as well as the rest of that one. No row
-    on 1.20a trips it, so it never fired, but nothing about the guard was
-    reported either -- it is not reproduced.
+    **Nothing returns out of the middle of this loop.** A bare `return` guarded
+    on an item name abandons the whole build, losing every world after the one it
+    is in as well as the rest of that one -- and does it silently, on whichever
+    build first ships a row that trips it.
     """
 
     sections = ("TaskUnlocks",)

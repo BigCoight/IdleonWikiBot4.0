@@ -1,10 +1,10 @@
 """Every NPC, its dialogue and its quests.
 
-3.0 reached this with three regular expressions over the section's *text*,
-because its reader handed sections over as strings: one to split the script on
-`addDialogueFor`, one to split a script on `addLine_`, and one to pick the
-key-value pairs out of each line's braces. 4.0's extractor evaluates the same
-calls, so every line arrives as a named mapping and none of that is needed.
+Reached without a single regular expression. A reader that hands sections over
+as strings needs three -- one to split the script on `addDialogueFor`, one to
+split a script on `addLine_`, one to pick the key-value pairs out of each line's
+braces. The extractor evaluates the same calls instead, so every line arrives as
+a named mapping.
 """
 
 from __future__ import annotations

@@ -19,9 +19,9 @@ class ObolItem(StatItem):
     `overrides/item_tables.toml`; the rarity is the first word of the display
     name, ``Bronze Obol of the Beginner``.
 
-    3.0 also published every obol's craft level, equip level and upgrade slots
-    as 0. The game's own values are 1, 1 and 0 for all 110 of them, so two of
-    those three were invented; what the data says is published instead.
+    **The craft level, equip level and upgrade slots are the game's own values**
+    -- 1, 1 and 0 for all 110 obols. Publishing all three as 0 invents two of
+    them.
     """
 
     family: str

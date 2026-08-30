@@ -13,9 +13,9 @@ class LabBonus(Model):
     The table is in two pieces. `LabMainBonus` holds bonuses 0 to 13 and four
     more live in `NinjaInfo`, which is a ragged section of unrelated rows. They
     are found by shape and numbering -- eight columns whose first continues the
-    main table's -- rather than by 3.0's `12 + 11 + 1 - 1` offset arithmetic,
-    whose `- 1` carried the comment "comes from the getFromSplitArray not
-    recognising the actual array".
+    main table's -- **never by offset arithmetic.** A `12 + 11 + 1 - 1` is a
+    position written as a sum, and its `- 1` is usually working around the
+    reader rather than the data.
     """
 
     number: Count = at(0)

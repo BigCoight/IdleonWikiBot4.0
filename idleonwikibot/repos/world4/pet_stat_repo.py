@@ -6,8 +6,8 @@ from idleonwikibot.models.world4.pet_stat import PetStat
 from idleonwikibot.repos.base import Repository
 from idleonwikibot.repos.names import NameSource
 
-#: Groups of `PetStats` that are worlds. 3.0 stopped at the same place with
-#: `if n > 7: break` and said nothing about why.
+#: Groups of `PetStats` that are worlds. Named rather than left as a bare
+#: `break` at group seven, which says where to stop and not why.
 WORLD_GROUPS = 8
 
 
@@ -17,8 +17,7 @@ class PetStatRepo(Repository[PetStat]):
     The section holds nine groups. The first eight are worlds, six columns wide.
     **The ninth is a different table** -- 30 rows of four columns,
     `["ghost", "0", "2", "a"]` -- and nothing in the bundle says what it is, so
-    it is left unread and asked about rather than forced into this model. 3.0
-    skipped it too, with a bare `break` and no comment.
+    it is left unread and asked about rather than forced into this model.
     """
 
     sections = ("PetStats",)

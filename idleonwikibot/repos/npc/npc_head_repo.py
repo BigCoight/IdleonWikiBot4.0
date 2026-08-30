@@ -31,9 +31,9 @@ class NpcHeadRepo(Repository[NpcHead]):
     which world, and 97 of the 122 NPCs with dialogue appear in one of them.
     Everything else is `overrides/npc_heads.toml`.
 
-    3.0's version of this could not regenerate at all -- it was a `FileRepository`
-    over a wiki scrape whose `generateRepo` raised -- so the override is what
-    makes this repository buildable from the bundle plus a table anyone can edit.
+    The override is what makes this repository buildable at all: the rest of
+    the answer is not in the bundle, and a scrape of the wiki is not something
+    this can regenerate.
     """
 
     sections = ("RANDOlist",)
@@ -84,8 +84,8 @@ class NpcHeadRepo(Repository[NpcHead]):
         """The three joke fields, lifted where the table has them and rolled where not.
 
         Rolling is seeded on the NPC's own name, so the same NPC gets the same
-        answer on every run and on every machine -- 3.0 used an unseeded global
-        generator, which is why its values survive only in what it published.
+        answer on every run and on every machine. An unseeded generator gives
+        values that survive only in whatever was published from them.
         """
         if "star_sign" in entry and "mothers_maiden_name" in entry:
             return {

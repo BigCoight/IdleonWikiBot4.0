@@ -23,12 +23,12 @@ class TalentTreeRepo(Repository[TalentTree]):
     `TalentOrder` is one flat run of talent ids: every class tab's fifteen, then
     every special tab's thirteen. The split is arithmetic, and it checks out
     exactly -- 41 classes at 15 is 615, plus 5 tabs at 13 is 680, which is the
-    section's length. 3.0 wrote the 615 down as a literal; it is derived here, so
-    a class added to the game moves the special tabs by itself.
+    section's length. **The 615 is derived, never written down**, so a class
+    added to the game moves the special tabs by itself.
 
-    A tab carries talent *ids*. 3.0 embedded a full copy of each talent -- name,
-    description, both formulas, and its attack move -- in every tab that showed
-    it, so a talent on two tabs was two copies to keep in step.
+    **A tab carries talent *ids*.** Embedding a full copy of each talent -- name,
+    description, both formulas, and its attack move -- in every tab that shows it
+    makes a talent on two tabs two copies to keep in step.
     """
 
     sections = ("TalentOrder", "ClassNames")
@@ -40,7 +40,7 @@ class TalentTreeRepo(Repository[TalentTree]):
     def build(self) -> None:
         order = self.section("TalentOrder")
         # The first entry of `ClassNames` is not a class: the game writes a `0`
-        # there and 3.0 dropped it the same way.
+        # there.
         classes = [str(name) for name in self.section("ClassNames")[1:]]
 
         wanted = len(classes) * PER_CLASS + SPECIAL_TABS * PER_SPECIAL

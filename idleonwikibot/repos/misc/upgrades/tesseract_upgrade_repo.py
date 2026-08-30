@@ -9,8 +9,7 @@ class TesseractUpgradeRepo(TieredUpgradeRepo):
     """`ArcaneUpg`, the Arcane Cultist's upgrades.
 
     The section is `ArcaneUpg` where the repository is named for the Tesseract,
-    which is what the interface calls the thing the upgrades are bought at. 3.0
-    named it the same way.
+    which is what the interface calls the thing the upgrades are bought at.
     """
 
     sections = ("ArcaneUpg",)

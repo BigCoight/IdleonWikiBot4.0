@@ -1,10 +1,9 @@
 """The RANDOlist section, with its names checked rather than assumed.
 
-``RANDOlist`` is 115 unlabelled arrays whose meaning is purely positional. 3.0
-carried the names as a 109-entry ``auto()`` enum in code, 26 of them called
-``dk1``..``dk29`` because nobody knew what they were. The failure mode was silent:
-if the game inserted a list, every later name pointed one entry to the left and
-the wrong data was published under the right label.
+``RANDOlist`` is 115 unlabelled arrays whose meaning is purely positional.
+**Names carried as a positional list in code fail silently**: the game inserts a
+list, every later name points one entry to the left, and the wrong data is
+published under the right label.
 
 Here the names live in ``overrides/randolist.toml`` alongside a sample of the
 contents they were assigned to, and every name is verified on load. When an entry

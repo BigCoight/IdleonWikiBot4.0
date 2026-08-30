@@ -14,8 +14,8 @@ class InvBagItem(DescItem):
     """A one-use item that permanently widens the inventory.
 
     Unlike a storage chest, every inventory bag has an ordering entry, so a
-    missing one is a fault rather than a gap: 3.0 indexed straight into the
-    ordering repository here and would have raised too, just less clearly.
+    missing one is a fault rather than a gap, and it is said as one: indexing
+    straight into the ordering repository raises too, just less clearly.
     """
 
     #: Position in the bag list, from 1. `StorageOrderRepo` counts from 0.

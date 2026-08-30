@@ -74,7 +74,7 @@ class GameInputs:
     """The two files the game ships, as read from the install.
 
     Both are wanted and only the bundle is required. A bundle handed over on its
-    own -- a prettified copy out of 3.0's ``codefiles/``, say -- has no pak beside
+    own -- a prettified copy of the bundle, say -- has no pak beside
     it, and that costs the art and nothing else.
     """
 

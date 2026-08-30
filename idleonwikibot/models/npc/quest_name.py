@@ -14,9 +14,9 @@ class QuestName(Model):
     `scripts.DialogueDefinitions` have a row here and every row points at a real
     line -- so nothing about this is inferred except what the third column means.
 
-    3.0 read that column as the quest's difficulty and the wiki shows it that
-    way. Nothing in the bundle confirms it: no logic rule reads the section at
-    all. The reading is kept and the column is on the developer question list.
+    The third column is read as the quest's difficulty, which is how the wiki
+    shows it. **Nothing in the bundle confirms it** -- no logic rule reads the
+    section at all -- so the column is on the developer question list.
     """
 
     npc: str

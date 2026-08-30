@@ -6,8 +6,8 @@ from idleonwikibot.models.world3.prayer import Prayer
 from idleonwikibot.repos.base import Repository
 
 #: Which Wave Arena a prayer unlocks in. The row gives an index, not a name, and
-#: the names are not in the section -- 3.0 carried the same list. Kept here
-#: rather than in an override because it is positional, not editorial: adding a
+#: the names are not in the section. Kept here rather than in an override
+#: because it is positional, not editorial: adding a
 #: zone means the game added one, and the index would already have moved.
 ZONES = (
     "Goblin Gorefest",

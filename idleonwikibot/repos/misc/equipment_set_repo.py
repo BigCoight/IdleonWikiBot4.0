@@ -22,9 +22,9 @@ NONE = "none"
 class EquipmentSetRepo(Repository[EquipmentSet]):
     r"""`EquipmentSets`, keyed by the set's internal name.
 
-    The section is a mapping already, so 3.0's regular expression over the
-    section text -- `e\.h\.(\w+) = \[(.*?)\]\),` with `DOTALL`, which had to
-    be widened once to catch the nested arrays -- has nothing left to do.
+    The section is a mapping already, so nothing here reads its text. A regular
+    expression over it -- `e\.h\.(\w+) = \[(.*?)\]\),` with `DOTALL` -- has to be
+    widened the first time a nested array appears.
 
     ``display_order`` comes from a `RANDOlist` entry naming the sets in the
     order the interface shows them; it holds all 19 and is named here for the

@@ -11,11 +11,10 @@ class GodInfo(Model):
     """A god: its two bonuses, its blessing, and where it sits on the map.
 
     ``bonus_index`` points at another row of the same section, which is where
-    the god's *major* and *passive* bonus text actually lives. 3.0 followed that
-    pointer and copied the three values onto the row, so the section's own row
-    for a god carried one god's name and another's bonuses. 4.0 keeps the
-    pointer and reports one that leads nowhere, which is the difference between
-    a link and a silent copy.
+    the god's *major* and *passive* bonus text actually lives. **The pointer is
+    kept and a broken one is reported.** Following it and copying the three
+    values onto the row makes the section's own row for a god carry one god's
+    name and another's bonuses.
     """
 
     name: DisplayText = at(0)

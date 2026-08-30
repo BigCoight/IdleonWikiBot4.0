@@ -10,9 +10,9 @@ from idleonwikibot.models.types import Count, Numeric
 class ColosseumEnemy(Model):
     """One monster in a wave: which, how many, where, and what it scores.
 
-    All four columns are named, and 3.0 named them too. The quantity is column
-    1, not column 2 -- column 2 is the platform the monster stands on, and its
-    values run 0 to 4 where the quantities run 8 to 20.
+    All four columns are named. **The quantity is column 1, not column 2** --
+    column 2 is the platform the monster stands on, and its values run 0 to 4
+    where the quantities run 8 to 20.
     """
 
     monster: str = at(0)
@@ -37,9 +37,8 @@ class Colosseum(Model):
     of each is the same colosseum -- and neither carries a name, so the name
     comes from `overrides/colosseums.toml`.
 
-    Eleven of the fifteen statistics are unnamed. 3.0 named none of them either:
-    its model read them as a positional list. They are asked about as columns of
-    `ColosseumInfo`.
+    Eleven of the fifteen statistics are unnamed and nothing in the bundle names
+    them. They are asked about as columns of `ColosseumInfo`.
     """
 
     name: str

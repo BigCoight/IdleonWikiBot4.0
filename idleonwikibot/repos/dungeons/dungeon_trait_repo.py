@@ -17,7 +17,7 @@ class DungeonTraitRepo(Repository[DungeonTraitSet]):
     later pair.
 
     Named `Dungeon` in full, as `DungeonItemRepo`, `DungeonEnemyRepo` and
-    `DungeonEnhancementRepo` were, for 3.0's `DungTraitRepo`.
+    `DungeonEnhancementRepo` are.
     """
 
     sections = ("TraitDescriptions",)

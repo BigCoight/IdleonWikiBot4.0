@@ -11,7 +11,8 @@ class TalentTree(Model):
 
     The talents themselves stay in `TalentRepo` and the attack moves in
     `ActiveTalentRepo`; this carries the *arrangement*, which exists nowhere
-    else. 3.0 embedded a whole copy of each talent in every tab that showed it.
+    else. Embedding a whole copy of each talent in every tab that shows it makes
+    a talent on two tabs two copies to keep in step.
     """
 
     name: str

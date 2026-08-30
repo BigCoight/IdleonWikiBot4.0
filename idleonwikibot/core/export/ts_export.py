@@ -6,11 +6,11 @@ Three kinds of file, matching 3.0's layout::
     exported/<version>/ts/enum/<name>Enum.ts     enums
     exported/<version>/ts/data/<RepoName>.ts     the data itself, as TS literals
 
-3.0 built the interfaces by round-tripping each pydantic model through JSON Schema
-and walking the result, which meant reconstructing types that had just been thrown
-away. Here the model's own field annotations are read directly, so ``list[str]``
-stays ``string[]`` without a detour, and an annotation the emitter does not
-understand is a loud failure rather than a silent ``any``.
+**The model's own field annotations are read directly**, so ``list[str]`` stays
+``string[]`` without a detour, and an annotation the emitter does not understand
+is a loud failure rather than a silent ``any``. Round-tripping each pydantic model
+through JSON Schema and walking the result reconstructs types that were just
+thrown away.
 """
 
 from __future__ import annotations
@@ -240,8 +240,8 @@ def data_source(repo: Repository[Any]) -> str:
     """The TypeScript data file for a repository.
 
     Emitted either keyed by name or by position, depending on the repository's
-    ``ts_keyed``. 3.0 decided this by whether a repository happened to have
-    populated its list as well as its dictionary; here it is stated.
+    ``ts_keyed``, which is stated rather than decided by whether a repository
+    happens to have populated its list as well as its dictionary.
     """
     model = repo.model_class()
     name = model.__name__

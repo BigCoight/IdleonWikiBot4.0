@@ -1,7 +1,7 @@
 """Compare two extraction manifests to see what a patch changed.
 
-This answers the patch-day question 3.0 could not: *what is in the new bundle that
-the bot does not yet read?* Because extraction discovers sections rather than being
+This answers the patch-day question *what is in the new bundle that the bot does
+not yet read?* Because extraction discovers sections rather than being
 told about them, a section that appears, vanishes, or starts failing is visible
 immediately -- instead of surfacing weeks later as quietly missing data.
 

@@ -6,10 +6,10 @@ from enum import StrEnum
 
 
 class TomeScaling(StrEnum):
-    """The scaling shapes `Tome`'s third column selects, as 3.0 named them.
+    """The scaling shapes `Tome`'s third column selects.
 
-    The game writes a number, 0 to 4. These names are 3.0's reading and nothing
-    in the bundle confirms them, so the section and column are on the developer
+    The game writes a number, 0 to 4. **These names are a reading and nothing in
+    the bundle confirms them**, so the section and column are on the developer
     question list -- but a five-value enum with names is more use to a reader
     than a bare integer, and a value outside it is reported rather than accepted.
     """

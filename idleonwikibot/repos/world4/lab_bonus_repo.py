@@ -18,9 +18,9 @@ class LabBonusRepo(Repository[LabBonus]):
     Keyed by the bonus's name. The four extras are found by shape and by their
     numbering continuing the main table's -- measured on 1.20a, `LabMainBonus`
     numbers 0 to 13 and `NinjaInfo` holds exactly four eight-column rows,
-    numbered 14 to 17. 3.0 reached them by adding three unrelated constants
-    together and subtracting one, with a comment saying the subtraction was to
-    work around its own reader.
+    numbered 14 to 17. **Found by shape, never by an arithmetic offset**: an
+    offset built from unrelated constants is a position written as a sum, and it
+    moves the day the game adds a row.
     """
 
     sections = ("LabMainBonus", "NinjaInfo")

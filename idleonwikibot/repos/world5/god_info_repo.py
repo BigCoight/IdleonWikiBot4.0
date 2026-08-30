@@ -9,10 +9,10 @@ from idleonwikibot.repos.base import Repository
 class GodInfoRepo(Repository[GodInfo]):
     """`GodsInfo`, keyed by the god's name.
 
-    Every row is read as it stands. 3.0 followed each row's `bonusIndex` into
-    another row and copied that row's major bonus, passive bonus and passive
-    maximum over the god's own, so what it published for a god was three fields
-    from somewhere else with no record of where. The pointer is kept instead.
+    **Every row is read as it stands and the `bonusIndex` pointer is kept.**
+    Following it into another row and copying that row's major bonus, passive
+    bonus and passive maximum over the god's own publishes three fields from
+    somewhere else with no record of where.
     """
 
     sections = ("GodsInfo",)

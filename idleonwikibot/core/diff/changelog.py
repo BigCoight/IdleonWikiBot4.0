@@ -43,8 +43,8 @@ app, and the way to keep that true is for the thing being rendered to know
 nothing about how. So this builds pages and three thin
 renderers read them: plain text for the terminal, markdown for the written
 document, and the app's templates for HTML. A model that declared its own
-wikitext -- 3.0's ``writeWiki``, which returned ``|key=value`` -- could not have
-served the other two, which is why that half did not come across with the rest.
+wikitext -- a ``writeWiki`` returning ``|key=value`` -- can serve only one of
+the three.
 """
 
 from __future__ import annotations

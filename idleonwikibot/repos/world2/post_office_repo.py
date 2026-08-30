@@ -27,12 +27,10 @@ class PostOfficeRepo(Repository[PostOffice]):
     already resolves display names, and a second copy of a name is a second copy
     to drift.
 
-    Six boxes, each a pair of lists. 3.0 reached this by splitting the section's
-    *text* on `],?],?],\[\[\[` and then on `,?],?],\[\[`, and dropped any
-    row that was not three wide with the comment "Lava needs to fix this". The
-    extractor hands the same data over already nested, so the shape is read
-    rather than guessed: the one wider row in each rewards group is kept on the
-    box instead of being thrown away.
+    Six boxes, each a pair of lists. The extractor hands them over already
+    nested, so the shape is read rather than guessed -- and the one wider row in
+    each rewards group is kept on the box instead of being thrown away as a row
+    that is not three wide.
     """
 
     sections = ("PostOfficePossibleOrders",)

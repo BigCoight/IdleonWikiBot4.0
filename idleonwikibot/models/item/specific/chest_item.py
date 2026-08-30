@@ -9,8 +9,8 @@ from idleonwikibot.models.item.specific.base_item import BaseItem
 from idleonwikibot.models.item.specific.desc_item import DescItem
 from idleonwikibot.models.types import Count
 
-#: What 3.0 published for a chest with no ordering entry, and what is kept: the
-#: chest is real and its slots are real, only its place in the list is unknown.
+#: What a chest with no ordering entry carries: the chest is real and its slots
+#: are real, only its place in the list is unknown.
 NO_ORDER = -1
 
 

@@ -10,8 +10,8 @@ pure function of (formula, x1, x2, level) with thirteen named branches. It is sm
 and has been stable for years, so it is ported here rather than called through a
 JavaScript engine.
 
-3.0 exported the raw coefficients and left the wiki to render them as-is. This
-module adds the two things that were missing: the actual value at a level, and a
+The raw coefficients on their own leave the wiki rendering them as-is. This
+module adds the two things a reader wants: the actual value at a level, and a
 human-readable description of the curve.
 """
 

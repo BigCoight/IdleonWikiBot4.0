@@ -15,8 +15,8 @@ class StarSign(Model):
     index out, so using it is free and using position instead would be an
     assumption.
 
-    The bonus lines are kept as a list. 3.0 joined them into one string with
-    spaces, which reads as one sentence and cannot be split again.
+    **The bonus lines are kept as a list.** Joined into one string with spaces
+    they read as one sentence and cannot be split again.
     """
 
     index: Count

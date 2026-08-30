@@ -32,7 +32,7 @@ class Drop(Model):
     game's ``"N/A"`` for the 2,011 rows of 2,087 that are gated on nothing. It
     usually names a quest; where the engine wraps a spliced drop in a condition
     instead, `overrides/drop_inserts.toml` puts the condition here, which is
-    what the game's own column does and what 3.0 published.
+    what the game's own column does.
     """
 
     item: str

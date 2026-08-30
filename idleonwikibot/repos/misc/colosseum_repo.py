@@ -11,9 +11,9 @@ class ColosseumRepo(Repository[Colosseum]):
     """`ColosseumInfo` and `ColosseumWaves`, keyed by the colosseum's name.
 
     The two sections are joined by position and neither names a colosseum, so
-    the names come from `overrides/colosseums.toml`. 3.0 carried three trailing
-    `NYI` entries in its name list for slots the game does not ship; only the
-    six real ones are written down, and a count that stops matching is reported.
+    the names come from `overrides/colosseums.toml`. Only the six real ones are
+    written down -- no trailing `NYI` entries for slots the game does not ship --
+    and a count that stops matching is reported.
     """
 
     sections = ("ColosseumInfo", "ColosseumWaves")

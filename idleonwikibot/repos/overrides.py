@@ -1,9 +1,8 @@
 """Hand-maintained data that the game does not supply.
 
-3.0 kept this kind of thing in a Python class (``helpers/Constants.py``) mixed in
-with real logic, so correcting a name meant editing code. Here it lives in TOML
-under ``overrides/``, editable by anyone maintaining the wiki without touching
-Python.
+It lives in TOML under ``overrides/``, editable by anyone maintaining the wiki
+without touching Python. Kept in a Python class mixed in with real logic instead,
+correcting a name means editing code.
 
 Seven files so far: the placeholder list, the asset-family bindings, the item
 tables the item definitions index into without ever naming, the confirmed

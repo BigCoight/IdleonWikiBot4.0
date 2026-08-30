@@ -14,8 +14,8 @@ class JadeUpgrade(Model):
         Quick_Ref_Access 500 1 0 filler filler Adds_the_Sneaking_skill_to_your_...
 
     Columns 4 and 5 are filler in every row, so they are simply not declared --
-    3.0 carried them as ``filler1`` and ``filler2`` fields that reached the
-    exported JSON.
+    carrying them as ``filler1`` and ``filler2`` puts them in the exported
+    JSON.
     """
 
     name: DisplayText = column(0)

@@ -18,8 +18,8 @@ class ConstellationRepo(Repository[Constellation]):
     `A1`, `B3`, `E2` -- the naming the wiki uses. The world comes from the map
     index divided by the game's fixed maps-per-world, and the number counts
     within it, so both are derived from the row rather than from where the row
-    happens to sit. 3.0 counted rows and subtracted a hand-written offset per
-    world, which is a table of positions written as arithmetic.
+    happens to sit. Counting rows and subtracting a hand-written offset per
+    world is a table of positions written as arithmetic.
 
     The five all-blank rows are the game's padding: kept in the ordered view,
     where position is what the star chart indexes, and out of the keyed one.

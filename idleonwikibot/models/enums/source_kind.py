@@ -8,8 +8,8 @@ from enum import StrEnum
 class SourceKind(StrEnum):
     """The routes by which an item reaches a player.
 
-    3.0 modelled each as its own `Source` subclass, seven classes differing only
-    in the wikitext they rendered. One enum says the same thing and gives the
+    One enum rather than seven `Source` subclasses differing only in the
+    wikitext they render. It says the same thing and gives the
     site a real type instead of seven interfaces. Identical fields do not earn
     separate classes.
     """

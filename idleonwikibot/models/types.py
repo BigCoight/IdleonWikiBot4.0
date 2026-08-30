@@ -1,9 +1,9 @@
 """Field types for game data.
 
-3.0 carried custom ``Integer`` and ``Boolean`` classes whose main job was stopping
-large values printing in scientific notation, and which silently returned ``-1``
-for anything they could not parse. Both are gone: pydantic v2 plus our own encoder
-handle the formatting, and bad values are now reported rather than swallowed.
+**No custom numeric or boolean type.** pydantic plus this project's own encoder
+handle the formatting, and a bad value is reported rather than swallowed -- a type
+that returns ``-1`` for anything it cannot parse turns every parse failure into a
+plausible number.
 
 What remains is the one transformation that genuinely belongs to this game's data:
 its text is underscore-separated.
@@ -20,12 +20,11 @@ from pydantic import BeforeValidator, PlainSerializer
 def despace(text: str) -> str:
     """Turn ``Quick_Ref_Access`` into ``Quick Ref Access``.
 
-    3.0 did this with ``formatStr(..., replaceUnderscores=True)`` at parse time, on
-    nearly every value, including ones where it was wrong. Making it a type means
-    it applies exactly where it is declared.
+    **A type rather than a parse-time flag**, so it applies exactly where it is
+    declared and not to nearly every value including the ones where it is wrong.
 
-    A leading pipe is preserved: some description fields use ``|`` as a line break
-    and 3.0's helper deliberately kept it when it started the string.
+    A leading pipe is preserved: some description fields use ``|`` as a line
+    break.
 
     Public because the item types assemble descriptions in Python -- joining
     eight game-wrapped lines into one paragraph -- rather than validating a
@@ -67,9 +66,9 @@ def _numeric(value: Any) -> Any:
 def _flag(value: Any) -> Any:
     """The game writes booleans as ``"0"``/``"1"``.
 
-    3.0 treated *anything* other than ``"1"`` as false, so a malformed value became
-    a silent ``False``. Here anything unrecognised falls through to pydantic and
-    fails.
+    Anything unrecognised falls through to pydantic and fails. Treating
+    *anything* other than ``"1"`` as false makes a malformed value a silent
+    ``False``.
     """
     if isinstance(value, str) and value in {"0", "1"}:
         return value == "1"
@@ -133,8 +132,8 @@ def titlecase(text: str) -> str:
 
     Deliberately a separate type from :data:`DisplayText` rather than part of it.
     Title-casing belongs on short category labels only -- applied to a description
-    it would produce "Adds The Sneaking Skill To Your QuickRef Menu". 3.0 called
-    ``string.capwords`` in exactly one place, on an item's ``Type``.
+    it would produce "Adds The Sneaking Skill To Your QuickRef Menu". The one
+    place it belongs is an item's ``Type``.
 
     ``capwords`` capitalises the first *character* of each word, which is right
     here: changing it to the first letter would turn ``4th Anniversary`` into

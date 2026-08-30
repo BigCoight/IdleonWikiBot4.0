@@ -9,7 +9,7 @@ from idleonwikibot.models.item.specific.stat_item import StatItem
 
 #: What a keychain's second bonus is. It is not a value at all: the second roll
 #: comes off a table the wiki documents, and the game's own ``UQ2`` columns are
-#: unused on keychains. 3.0 published this link and it is kept as-is.
+#: unused on keychains, so what is published is a link to the wiki's own page.
 MISC_2_TABLE = "[[Keychains#Misc 2 Rolling|Misc 2 Table]]"
 
 
@@ -31,7 +31,7 @@ class KeychainItem(StatItem):
             definition: The item's entry.
             bonus: The rolled first bonus, rendered by the repository from
                 `KeychainBonusRepo`. Empty where the keychain has no entry
-                there, which is what 3.0 published for the same case.
+                there.
         """
         return cls(**{**cls.stats(definition), "misc_1": bonus,
                       "misc_2": MISC_2_TABLE})

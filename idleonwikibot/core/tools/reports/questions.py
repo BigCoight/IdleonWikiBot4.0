@@ -263,7 +263,8 @@ def ragged_indexes(version: str) -> list[RaggedIndex]:
 
     Filters live against `overrides/section_indexes.toml` rather than trusting
     `reports/unknown-indexes.md` to be freshly regenerated -- that file needs the
-    3.0 fork and the bundle to rebuild, neither of which this generator has.
+    fork's source and the bundle to rebuild, neither of which this generator
+    has.
     """
     known = {
         (str(e["section"]), int(e["index"])): str(e["name"])

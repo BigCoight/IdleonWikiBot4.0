@@ -1,16 +1,16 @@
 """The base repository.
 
-A repository turns one or more extracted sections into models. Compared with 3.0:
+A repository turns one or more extracted sections into models. Two properties
+carry the weight:
 
-*Instances, not class state.* 3.0's repositories were namespaces of classmethods
-holding their data in class attributes, which meant only one version could exist at
-a time -- ``compareVersions`` had to parse one version, deep copy the result out,
-then overwrite the shared state with the other. Two tests in one process fought over
-the same globals. Here a repository is an object; hold as many as you like.
+*Instances, not class state.* A repository is an object; hold as many as you like.
+Namespaces of classmethods holding their data in class attributes mean only one
+version can exist at a time -- a comparison then has to parse one version, deep
+copy the result out, then overwrite the shared state with the other, and two tests
+in one process fight over the same globals.
 
-*Declared dependencies, resolved automatically.* 3.0 had a hand-written
-``initDependencies`` on each repository, called in an order that mattered and was
-maintained by hand. Here a dependency is an annotated attribute::
+*Declared dependencies, resolved automatically.* A dependency is an annotated
+attribute, not a hand-written initialiser called in an order somebody maintains::
 
     class SpecificItemRepo(Repository[BaseItem]):
         details: ItemDetailRepo          # resolved and assigned by the loader
@@ -58,17 +58,17 @@ class Repository[T: Model](ABC):
 
     #: Alternative to ``sections``: read every section whose name starts with this,
     #: in natural order. Use it where the game keeps adding numbered modules --
-    #: ``scripts.ItemDefinitions`` gained a sixth in 1.19. 3.0 hardcoded a count of
-    #: six and silently read an empty section for one of them; a fixed list has the
-    #: same failure in reverse, quietly missing the new one.
+    #: ``scripts.ItemDefinitions`` gained a sixth in 1.19. A hardcoded count
+    #: reads an empty section when it is too high; a fixed list quietly misses
+    #: the new one when it is too low.
     section_prefix: typing.ClassVar[str | None] = None
 
     #: Where the exported JSON for this repository lives, e.g. ``"Worlds/6"``.
     category: typing.ClassVar[str] = "Misc"
 
     #: Whether the TypeScript export keys entries by name rather than by position.
-    #: 3.0 decided this by whether a repository happened to have filled its list as
-    #: well as its dictionary; here it is stated per repository.
+    #: Stated per repository, rather than decided by whether one happens to have
+    #: filled its list as well as its dictionary.
     ts_keyed: typing.ClassVar[bool] = False
 
     #: Which of the game's two id namespaces this repository's keys live in, for
@@ -152,8 +152,8 @@ class Repository[T: Model](ABC):
             name: Section to load. Defaults to the first resolved one.
 
         Raises:
-            SectionNotFound: If the section is missing for this version. 3.0
-                returned an empty string here.
+            SectionNotFound: If the section is missing for this version.
+                Returning an empty string here loses the section silently.
         """
         if name is None:
             resolved = self.resolved_sections()
@@ -247,8 +247,8 @@ class Repository[T: Model](ABC):
     def require(self, key: str) -> T:
         """Fetch by key, failing loudly if absent.
 
-        3.0's equivalent printed ``"{name} not found in ItemRepo!!!"`` and returned
-        an empty string, so a missing item became empty text on the wiki.
+        Printing a warning and returning an empty string instead puts a missing
+        item on the wiki as blank text.
 
         Raises:
             KeyError: If the key is absent, naming the repository and the version.

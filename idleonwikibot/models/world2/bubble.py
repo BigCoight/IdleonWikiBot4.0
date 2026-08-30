@@ -13,8 +13,8 @@ class Bubble(Model):
 
     Rows are 12, 16 or 17 columns wide across the six cauldrons, so the
     ingredients are read by walking the pairs the row actually has rather than
-    from fixed positions. 3.0 refused any row shorter than nine and stopped at
-    the first ingredient reading `Blank`.
+    from fixed positions. Refusing any row shorter than nine, or stopping at the
+    first ingredient reading `Blank`, reads the narrow cauldrons wrong.
     """
 
     #: Which cauldron brews it, and its place within that cauldron. Neither is

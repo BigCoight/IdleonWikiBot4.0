@@ -61,9 +61,9 @@ class StoneItem(DescItem):
         """The ``Effect`` column, as readable text.
 
         Raises:
-            ValueError: If a pair is not ``name,value``. 3.0 unpacked these
-                blind, so a third comma would have raised anyway -- this says
-                which stone.
+            ValueError: If a pair is not ``name,value``, naming the stone.
+                Unpacking blind raises on a third comma anyway and says
+                nothing.
         """
         block = definition.require_consumable()
         is_tool = definition.detail.internal_name.startswith(TOOL_STONE_PREFIX)

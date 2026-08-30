@@ -9,8 +9,8 @@ from idleonwikibot.repos.enemy.monster_repo import MonsterRepo
 from idleonwikibot.repos.names import NameSource, ShippedNames
 from idleonwikibot.repos.overrides import card_sets, is_placeholder
 
-#: What a card is called when its id is in no card set. 3.0's name for the same
-#: case, kept so the placeholder rules recognise it.
+#: What a card is called when its id is in no card set. Spelled the way the
+#: placeholder rules already recognise.
 UNNAMED_CARD = "FILLER"
 
 #: The `Type` values `MonsterDefinitions` gives the things that are registered

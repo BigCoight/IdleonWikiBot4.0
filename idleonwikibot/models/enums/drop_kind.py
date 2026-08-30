@@ -12,9 +12,9 @@ RECIPE_PREFIX = "SmithingRecipes"
 #: says how many digits follow that are the index itself.
 TALENT_PREFIX = "TalentBook"
 
-#: A card drop. 3.0 tested the first *four* characters, which also matched
-#: `CardPack6` -- a pack of cards rather than a card -- and gave it a row
-#: nothing ever looked up.
+#: A card drop. Testing only the first *four* characters also matches
+#: `CardPack6` -- a pack of cards rather than a card -- and gives it a row
+#: nothing ever looks up.
 CARD_PREFIX = "Cards"
 
 #: Money. The only drop whose item name is not an item.
@@ -29,9 +29,9 @@ class DropKind(StrEnum):
     """How a drop row's `item` and `quantity` columns should be read.
 
     Every row of every drop table is the same four columns -- measured, 2,087 of
-    2,087 in 1.19 -- so this is not a shape, it is a reading. 3.0 expressed the
-    same six cases as six classes carrying identical fields, which bought
-    nothing here and would emit six identical TypeScript interfaces.
+    2,087 in 1.19 -- so this is not a shape, it is a reading. Six classes
+    carrying identical fields buy nothing and emit six identical TypeScript
+    interfaces.
 
     The distinction is not cosmetic: a `Recipe` row's quantity is an index into
     an anvil tab, a `Talent` row's quantity encodes a talent index, and a

@@ -9,16 +9,16 @@ from idleonwikibot.repos.names import NameSource
 #: Which groups of ``PlayerCapacities`` hold orderings. The section has three:
 #: 0 is the inventory bags, 1 the storage chests, and 2 is the material-bag
 #: capacity ladder -- 16- and 17-column rows of numbers that have nothing to do
-#: with ordering. 3.0 read the first two by index and never said why; naming them
-#: means the third being picked up by accident is not possible.
+#: with ordering. **Named rather than read by bare index**, so the third cannot
+#: be picked up by accident.
 ORDERED_GROUPS = (0, 1)
 
 
 class StorageOrderRepo(Repository[StorageOrder]):
     """Bag and chest ordering, keyed by the bag's internal name.
 
-    3.0 filed this under Misc. It is kept with the items because its only reader
-    is the item that grants the bag, and the key is that item's internal name.
+    Filed with the items rather than under Misc: its only reader is the item
+    that grants the bag, and the key is that item's internal name.
     """
 
     sections = ("PlayerCapacities",)

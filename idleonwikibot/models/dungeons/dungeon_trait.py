@@ -9,10 +9,10 @@ from idleonwikibot.models.types import Count, DisplayText
 class DungeonTraitSet(Model):
     """One set of dungeon traits.
 
-    3.0 wrapped each trait in a `DungTrait` model holding a single `name` field,
-    which put a `[{"name": "+5 Max HP"}]` tree in the export to carry a list of
-    strings. A trait has no other property in the game's data, so it is a string
-    here; if one ever gains a second field this becomes a model again.
+    A trait has no property in the game's data beyond its text, so it is a
+    string: wrapping each in a model holding a single `name` field puts a
+    `[{"name": "+5 Max HP"}]` tree in the export to carry a list of strings. If
+    one ever gains a second field this becomes a model again.
     """
 
     name: str

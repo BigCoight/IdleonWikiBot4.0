@@ -93,9 +93,9 @@ class StampItem(BonusItem):
         """Unpack the curve from the stamp's first description line.
 
         Raises:
-            ValueError: If the line does not hold thirteen values. 3.0 indexed
-                straight into the split and would have raised on the twelfth
-                entry, naming nothing.
+            ValueError: If the line does not hold thirteen values, naming the
+                stamp. Indexing straight into the split raises on the twelfth
+                entry and names nothing.
         """
         block = definition.require_described()
         values = block.desc_line1.split(",")
@@ -105,8 +105,8 @@ class StampItem(BonusItem):
                 f"{len(values)} data value(s), expected {STAMP_COLUMNS}"
             )
         # The numbers arrive as the strings the game wrote them as -- one of
-        # them as "\t1", which 3.0's integer type could not read and silently
-        # recorded as -1 -- so validation coerces them rather than the caller.
+        # them as "\t1", which an integer type reads as a failure and records
+        # as -1 -- so validation coerces them rather than the caller.
         return StampData.model_validate(
             {
                 "effect": values[0],

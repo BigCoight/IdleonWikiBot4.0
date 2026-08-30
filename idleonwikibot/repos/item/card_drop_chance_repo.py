@@ -18,9 +18,9 @@ DROP_ITEM, DROP_CHANCE = 0, 1
 #: -- and only position says which is which.
 POOL_CARDS, POOL_CHANCES = 4, 5
 
-#: Where a `DungMobs` row keeps its card chance. 3.0 read `[7]` with no comment;
-#: it is the last column of an eight-column row and the only one that lines up
-#: with the overworld table's card entries.
+#: Where a `DungMobs` row keeps its card chance: the last column of an
+#: eight-column row, and the only one that lines up with the overworld table's
+#: card entries.
 DUNGEON_CHANCE = 7
 
 #: Item names for cards begin with this. The drop tables list cards alongside
@@ -32,8 +32,8 @@ class CardDropChanceRepo(Repository[CardDropChance]):
     """Card drop chances, keyed by the card item's internal name.
 
     Three tables list cards and they disagree with each other, so the highest
-    chance wins -- see :class:`CardDropChance` for why, and for what 3.0's
-    read-order-dependent answer cost. Gathering into a dictionary first also
+    chance wins -- see :class:`CardDropChance` for why, and for what an answer
+    that depends on read order costs. Gathering into a dictionary first also
     keeps the base class's duplicate-key reporting quiet: a card appearing in
     several tables is ordinary, not a fault in the game's data.
     """

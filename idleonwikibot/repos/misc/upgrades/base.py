@@ -1,9 +1,9 @@
 """The shared build for the three levelled-upgrade tables.
 
 `GrimoireUpg`, `ArcaneUpg` and `UpgradeVault` hold the same ten columns in the
-same order. 3.0 had three repositories whose bodies were the same code with the
-names changed, each repeating a block of comments about which column was which.
-One loop, and each subclass declares only its section and model.
+same order, so there is one loop and each subclass declares only its section and
+its model. Three repositories with the same body and the names changed means the
+same block of column comments written out three times.
 """
 
 from __future__ import annotations

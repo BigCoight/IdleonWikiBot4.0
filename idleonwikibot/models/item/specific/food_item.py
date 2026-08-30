@@ -12,8 +12,6 @@ class FoodItem(DescItem):
     Like an ore, its description carries two blanks -- ``[`` for how much and
     ``]`` for the cooldown -- but here the cooldown is written without a unit,
     because the game's own sentence already supplies one.
-
-    3.0 called this ``ACItem``, which says nothing about what it holds.
     """
 
     @classmethod

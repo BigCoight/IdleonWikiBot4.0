@@ -9,7 +9,7 @@ from idleonwikibot.repos.base import Repository
 from idleonwikibot.repos.item.specific_item_repo import SpecificItemRepo
 
 #: How many items must share a first word before it is a set rather than a
-#: coincidence. 3.0's number, kept: at three, ordinary adjectives start winning.
+#: coincidence. At three, ordinary adjectives start winning.
 MINIMUM_MEMBERS = 4
 
 #: First words that are never a set. `The` clears the threshold easily -- 19

@@ -105,8 +105,8 @@ class SpecificItemRepo(Repository[BaseItem]):
     this is the items.
 
     An item whose ``typeGen`` no model claims is exported as a plain `BaseItem`
-    and the type is recorded as a problem. 3.0 collected those in
-    a local set and printed it, which lost 41 items in 1.19 without a trace.
+    and the type is recorded as a problem. Collecting them in a local set and
+    printing it loses 41 items on 1.19 without a trace.
     """
 
     section_prefix = ITEM_SECTION_PREFIX
@@ -158,7 +158,7 @@ class SpecificItemRepo(Repository[BaseItem]):
 
         A table rather than a chain of twenty ``elif``s, so that adding a type
         is one line and a type appearing twice is a syntax error rather than an
-        unreachable branch. 3.0's chain had both problems.
+        unreachable branch. A chain of ``elif``s has both problems.
 
         Built per instance rather than at module level because half the entries
         are bound methods: the types that need a lookup in another repository.

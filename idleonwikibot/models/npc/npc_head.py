@@ -12,9 +12,8 @@ class NpcHead(Model):
     Only ``world`` is in the game's data, worked out from the seven `RANDOlist`
     entries that group NPCs by world. Everything else comes from
     `overrides/npc_heads.toml`: `location` and `kind` from the wiki, and the
-    three joke fields from 3.0's published table, which is the only record of
-    them -- they were rolled once with an unseeded generator and cannot be
-    reproduced from its code.
+    three joke fields from a published table, which is the only record of them:
+    they were rolled once with an unseeded generator and cannot be reproduced.
 
     An NPC with no entry gets the three joke fields rolled from the same lists,
     seeded on its own name so the answer is stable.
@@ -32,8 +31,8 @@ class NpcHead(Model):
     mothers_maiden_name: str = ""
 
     #: Whether the three joke fields were rolled here rather than lifted from
-    #: 3.0's table. Recorded so a value the wiki already shows is never mistaken
-    #: for one this project invented.
+    #: the published table. Recorded so a value the wiki already shows is never
+    #: mistaken for one this project invented.
     rolled: bool = False
 
     class Meta:

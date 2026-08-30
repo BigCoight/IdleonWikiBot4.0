@@ -1,7 +1,7 @@
 """Where every item comes from, gathered from every table that gives one out.
 
-This is the largest join in the project: 3.0's version was 347 lines over 16
-repositories, and it is the one `ItemRepo` waits on. Each route below reads a
+This is the largest join in the project -- sixteen repositories -- and it is the
+one `ItemRepo` waits on. Each route below reads a
 repository that is already built and turns "this table gives out that item" into
 a row on the item.
 

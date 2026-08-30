@@ -10,10 +10,10 @@ from idleonwikibot.models.types import Count, DisplayText, Numeric
 class WeeklyBoss(Model):
     """A boss, the three tasks it can set, and its health.
 
-    The task columns hold indices into `WeeklyTASK`. 3.0 resolved them to whole
-    task models and embedded all three, so a task's text was published once per
-    boss that could set it. The indices are kept here: `WeeklyTaskRepo` holds the
-    tasks, and one copy of a task is easier to keep right than four.
+    The task columns hold indices into `WeeklyTASK`, **and the indices are what
+    is kept**. Resolving them to whole task models and embedding all three
+    publishes a task's text once per boss that can set it; `WeeklyTaskRepo` holds
+    the tasks, and one copy is easier to keep right than four.
     """
 
     name: DisplayText = at(0)

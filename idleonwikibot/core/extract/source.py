@@ -1,6 +1,7 @@
 """Read the game bundle straight out of the Steam install.
 
-3.0's workflow was manual: copy ``N.js`` out of the ``.asar`` by hand, drop it in
+The manual alternative is to copy ``N.js`` out of the ``.asar`` by hand, drop it
+in
 the project root, edit the version in ``pre_parsing.py``, run prettier over it, and
 only then parse. Here the bundle is read in place.
 
@@ -15,7 +16,7 @@ then, 4-byte aligned the file contents, at ``8 + header_size + offset``
 ===================  =========================================================
 
 Note that the shipped ``N.js`` is fully minified, unlike the prettified copies in
-3.0's ``codefiles/``. That makes no difference: the parser does not care about
+a prettifier. That makes no difference: the parser does not care about
 whitespace.
 """
 

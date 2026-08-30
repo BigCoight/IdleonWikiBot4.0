@@ -2,8 +2,7 @@
 
 The first stage of the pipeline, and the only one that reads JavaScript. It takes
 the bundle from the Steam install unless told otherwise, so there is no
-copy-it-out-of-the-asar step; 3.0 needed the file extracted by hand and run
-through prettier first.
+copy-it-out-of-the-asar step and nothing has to be run through prettier first.
 
 ``--version`` names **a build the archive holds**, and its archived ``N.js`` is
 what gets parsed. Naming only the output directory while reading whatever Steam

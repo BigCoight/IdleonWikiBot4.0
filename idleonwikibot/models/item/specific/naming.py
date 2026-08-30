@@ -15,7 +15,7 @@ from __future__ import annotations
 import re
 
 #: Split before a run of capitals, then again before a capitalised word or a
-#: digit. Two passes, matching 3.0 exactly, because the split is load-bearing:
+#: digit. Two passes, and the exact split is load-bearing:
 #: it decides an obol's family, and a different one would rename obols on the
 #: wiki. It is not a general camel-case splitter -- ``DNAgun`` comes out as
 #: ``DN`` + ``Agun`` -- but the names it is asked about are equipment and obols,

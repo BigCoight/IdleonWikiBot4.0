@@ -10,12 +10,12 @@ from idleonwikibot.models.types import Count, DisplayText, Numeric
 class Constellation(Model):
     """A constellation: where it is, what unlocks it, what it pays.
 
-    The name is not in the data. 3.0 built one from a world letter and a running
-    count corrected by hand -- `1 + n - 12`, `- 23`, `- 34`, `- 44`, `- 54` --
-    which is a table of row positions written as arithmetic, has a duplicated
-    branch that can never fire, and skips the letter `F`. 4.0 derives the world
-    from the map index instead, so a constellation added to the game renumbers
-    itself.
+    The name is not in the data, so it is derived: the world comes from the map
+    index and the number counts within it, and a constellation added to the game
+    renumbers itself. **A world letter with a running count corrected by hand**
+    -- `1 + n - 12`, `- 23`, `- 34`, `- 44`, `- 54` -- is a table of row
+    positions written as arithmetic, and one written that way has a branch that
+    can never fire and skips the letter `F`.
     """
 
     name: str

@@ -33,8 +33,8 @@ class ActiveTalentRepo(Repository[ActiveTalent]):
     extracted in 1.19" for a while; the data has been there all along under
     another name.
 
-    3.0 reached it by splitting the section's *text* on a regular expression
-    listing every punctuation character a move name might contain.
+    Read as data, not as text: splitting the section's *text* means a regular
+    expression listing every punctuation character a move name might contain.
     """
 
     sections = ("scripts.CustomMaps",)

@@ -1,10 +1,9 @@
 """Every repository, discovered by walking the package.
 
-3.0's equivalent was ``AllRepos.py``: a flat list of 70 imports kept in step with
-the repository files by hand, which was also the load order because dependencies
-were resolved by calling ``initialise`` in sequence.
-
-Here nothing is hand-maintained. Every module under ``repos/`` is imported and any
+**Nothing is hand-maintained.** A flat list of 70 imports kept in step with the
+repository files by hand is also the load order, so a dependency is resolved by
+whoever remembers to put the line in the right place.
+ Every module under ``repos/`` is imported and any
 concrete :class:`Repository` subclass is collected, so adding a data type is one
 new file and nothing else. Order does not matter either -- the loader works the
 dependency graph out for itself.

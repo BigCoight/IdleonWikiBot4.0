@@ -10,9 +10,9 @@ from idleonwikibot.models.types import Count, DisplayText, Numeric
 class TaskShopEntry(Model):
     """A purchasable task-shop bonus, described over two lines.
 
-    Six of the twelve columns are unnamed, and 3.0 did not name them either: its
-    model reads `number1, number2, number3, text1, text2, extraStr`, which is the
-    fork saying it did not know. They keep neutral names and are asked about in
+    Six of the twelve columns are unnamed and nothing in the bundle names them.
+    Names like `number1, number2, number3, text1, text2, extraStr` say the same
+    thing at more length. They keep neutral names and are asked about in
     `reports/questions-for-the-developer.md`, addressed as `TaskShopDesc` columns.
 
     Columns 7 and 8 are the constants `bonusGiven` and `BonusPerLv` on all 48
@@ -31,7 +31,7 @@ class TaskShopEntry(Model):
     #: nothing would need it in `types.BLANK_WORDS`, which every model shares.
     x5: DisplayText = at(6)
     #: `B|C|E|F|H`-style letters on some rows and the game's `Blank420q` on
-    #: others. 3.0 called it `extraStr`.
+    #: others. Nothing says what it is for.
     x6: DisplayText = at(9)
     #: What the purchase gives -- an item name, `TalentBook1`, or `Blank`.
     reward: str = at(10)

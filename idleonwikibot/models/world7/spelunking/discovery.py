@@ -14,8 +14,8 @@ class SpelunkingDiscovery(Model):
     thing that says which tunnel a rock belongs to, so `tunnel` is filled in by
     the repository rather than read from a column.
 
-    Four of the eight columns are unnamed. Nothing in the bundle labels them and
-    3.0 did not name them either, so they keep neutral names and are asked about
+    Four of the eight columns are unnamed and nothing in the bundle labels them,
+    so they keep neutral names and are asked about
     in `reports/questions-for-the-developer.md` -- a minified position is not a name
     and a confident wrong one is worse.
     """
