@@ -1,0 +1,34 @@
+# What each numbered slot of `save.Meals` holds.
+#
+# WRITTEN BY CODE: no. Nothing in this project writes this file, so a
+# regeneration cannot touch what you type here. Only `confirmed` binds; a
+# `proposed` entry reaches the deciphered logic only behind
+# `logic --with-proposals`, marked `?` rather than `=`.
+#
+# What evidence an entry needs, how a slot deeper than one bracket is spelled,
+# and why a container never takes its names from a shipped section of the same
+# name: README.md, beside this file.
+
+[[entry]]
+container = "Meals"
+index = 0
+name = "Meal levels"
+verdict = "proposed"
+source = "idleon-efficiency"
+evidence = "`mealsData[0].forEach((mealLevel, index) => cooking.meals[index].level = mealLevel)`, data/domain/world-4/cooking.tsx:560-563."
+
+[[entry]]
+container = "Meals"
+index = 2
+name = "Meals owned"
+verdict = "proposed"
+source = "idleon-efficiency"
+evidence = "`cooking.meals[index].count = mealsData[2][index]`, data/domain/world-4/cooking.tsx:564."
+
+[[entry]]
+container = "Meals"
+index = 3
+name = "Spices owned"
+verdict = "proposed"
+source = "idleon-efficiency"
+evidence = "`cooking.spices = mealsData[3]`, data/domain/world-4/cooking.tsx:571."

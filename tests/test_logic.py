@@ -384,27 +384,27 @@ class TestPlainNumbers:
 
 
 class TestSectionIndexAnnotation:
-    """Ragged-section entries get named from overrides/section_indexes.toml."""
+    """Ragged-section entries get named from overrides/names/section_indexes/."""
 
     @pytest.fixture
     def annotator(
         self, tmp_path: Path, monkeypatch: pytest.MonkeyPatch
     ) -> Iterator[Annotator]:
-        import shutil
+        from conftest import fake_overrides
 
-        from idleonwikibot.repos.overrides import OVERRIDES_DIR, load, placeholder_names
+        from idleonwikibot.repos.overrides import load, placeholder_names
 
-        fake = tmp_path / "overrides"
-        fake.mkdir()
-        (fake / "section_indexes.toml").write_text(
-            '[[entry]]\nsection = "HolesInfo"\nindex = 42\nname = "BellCosts"\n',
-            encoding="utf-8",
-        )
         # Every override file `annotate()` reads, not only the two the save-index
         # path reads: a fake directory missing one makes this class pass only
         # when something earlier in the session has already warmed the cache.
-        for name in ("logic_ids", "placeholders", "section_indexes"):
-            shutil.copy(OVERRIDES_DIR / f"{name}.toml", fake / f"{name}.toml")
+        fake = fake_overrides(
+            tmp_path,
+            copy=("logic_ids", "placeholders"),
+            write={
+                "section_indexes": '[[entry]]\nsection = "HolesInfo"\n'
+                'index = 42\nname = "BellCosts"\n'
+            },
+        )
         monkeypatch.setattr("idleonwikibot.repos.overrides.OVERRIDES_DIR", fake)
         load.cache_clear()
         placeholder_names.cache_clear()
@@ -435,40 +435,35 @@ class TestSaveIndexAnnotation:
     def annotator_for(
         self, tmp_path: Path, monkeypatch: pytest.MonkeyPatch
     ) -> Iterator[Any]:
-        import shutil
+        from conftest import fake_overrides
 
-        from idleonwikibot.repos.overrides import (
-            OVERRIDES_DIR,
-            load,
-            placeholder_names,
-        )
+        from idleonwikibot.repos.overrides import load, placeholder_names
         from idleonwikibot.repos.overrides import save_indexes as save_indexes_table
 
-        fake = tmp_path / "overrides"
-        fake.mkdir()
-        (fake / "save_indexes.toml").write_text(
-            '[[entry]]\n'
-            'container = "OptionsListAccount"\n'
-            "index = 369\n"
-            'name = "Emperor kills"\n'
-            'verdict = "confirmed"\n'
-            'source = "write"\n'
-            'evidence = "test"\n'
-            "\n"
-            "[[entry]]\n"
-            'container = "OptionsListAccount"\n'
-            "index = 42\n"
-            'name = "Some guess"\n'
-            'verdict = "proposed"\n'
-            'source = "write"\n'
-            'evidence = "test"\n',
-            encoding="utf-8",
-        )
         # Every override file `annotate()` reads, not only the two the save-index
         # path reads: a fake directory missing one makes this class pass only
         # when something earlier in the session has already warmed the cache.
-        for name in ("logic_ids", "placeholders", "section_indexes"):
-            shutil.copy(OVERRIDES_DIR / f"{name}.toml", fake / f"{name}.toml")
+        fake = fake_overrides(
+            tmp_path,
+            copy=("logic_ids", "placeholders", "section_indexes"),
+            write={
+                "save_indexes": '[[entry]]\n'
+                'container = "OptionsListAccount"\n'
+                "index = 369\n"
+                'name = "Emperor kills"\n'
+                'verdict = "confirmed"\n'
+                'source = "write"\n'
+                'evidence = "test"\n'
+                "\n"
+                "[[entry]]\n"
+                'container = "OptionsListAccount"\n'
+                "index = 42\n"
+                'name = "Some guess"\n'
+                'verdict = "proposed"\n'
+                'source = "write"\n'
+                'evidence = "test"\n'
+            },
+        )
         monkeypatch.setattr("idleonwikibot.repos.overrides.OVERRIDES_DIR", fake)
         load.cache_clear()
         placeholder_names.cache_clear()

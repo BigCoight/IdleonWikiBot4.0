@@ -3,7 +3,7 @@
 Split out of :mod:`asset_families`, which gathers the evidence. The two were one
 module and the seam between them was the interesting part: **nothing here writes
 a binding.** It writes a ranked proposal with its evidence, and a human confirms
-it into ``overrides/asset_families.toml``. Keeping the gatherer free of the
+it into ``overrides/names/asset_families.toml``. Keeping the gatherer free of the
 report is what stops that boundary eroding one convenience at a time.
 
 The document has two halves, and the difference is deliberate. *This round* is a
@@ -100,7 +100,7 @@ def _preamble(
         "which table -- and that is a judgement I should not make on a size",
         "coincidence, so these are proposals, not findings.",
         "",
-        "To confirm one, add it to `overrides/asset_families.toml`:",
+        "To confirm one, add it to `overrides/names/asset_families.toml`:",
         "",
         "```toml",
         "[[family]]",

@@ -4,7 +4,7 @@ A repository reads each of these entries, but nothing in the game names it,
 so I cannot check the index is the right one. Copying it on faith is exactly
 how wrong-but-plausible data reaches the wiki.
 
-If you know what any of these hold, add it to `overrides/section_indexes.toml`
+If you know what any of these hold, add it to `overrides/names/section_indexes/`
 and the port becomes verifiable:
 
 ```toml

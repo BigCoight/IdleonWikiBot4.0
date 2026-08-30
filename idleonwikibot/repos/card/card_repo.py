@@ -67,7 +67,7 @@ class CardRepo(Repository[Card]):
         if len(groups) != len(sets):
             self.version.problem(
                 f"CardStuff holds {len(groups)} set(s) but "
-                f"overrides/item_tables.toml names {len(sets)}"
+                f"overrides/tables/item_tables.toml names {len(sets)}"
             )
         for group, cards in enumerate(groups):
             # A set with no name still yields its cards -- the rows are real and

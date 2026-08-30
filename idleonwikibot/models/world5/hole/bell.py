@@ -11,7 +11,7 @@ class BellAction(Model):
 
     Nothing about these is in the bundle -- it drives the four actions by index
     and never names them -- so both fields come from
-    `overrides/hole_tables.toml`.
+    `overrides/tables/hole_tables.toml`.
     """
 
     index: Count

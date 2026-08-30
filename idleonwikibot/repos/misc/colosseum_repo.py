@@ -11,7 +11,7 @@ class ColosseumRepo(Repository[Colosseum]):
     """`ColosseumInfo` and `ColosseumWaves`, keyed by the colosseum's name.
 
     The two sections are joined by position and neither names a colosseum, so
-    the names come from `overrides/colosseums.toml`. Only the six real ones are
+    the names come from `overrides/tables/colosseums.toml`. Only the six real ones are
     written down -- no trailing `NYI` entries for slots the game does not ship --
     and a count that stops matching is reported.
     """
@@ -29,7 +29,7 @@ class ColosseumRepo(Repository[Colosseum]):
             self.version.problem(
                 f"The colosseums do not line up: ColosseumInfo has {len(info)} "
                 f"row(s), ColosseumWaves {len(waves)}, and "
-                f"overrides/colosseums.toml names {len(names)}"
+                f"overrides/tables/colosseums.toml names {len(names)}"
             )
 
         for index, name in enumerate(names):

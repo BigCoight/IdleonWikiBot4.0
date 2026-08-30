@@ -12,7 +12,7 @@ class GemShopItem(Model):
 
     The section is not on the row: `MTXinfo` is a grid of groups and lists, and
     a purchasable's place in that grid is the only thing that says which section
-    it is in. The names come from `overrides/gem_shop.toml`.
+    it is in. The names come from `overrides/tables/gem_shop.toml`.
     """
 
     item: str = at(0)

@@ -20,7 +20,7 @@ and ``Ccards``, and *nothing in those names says they belong together* -- the
 leading ``2`` makes them a different word, and no rule that groups them would
 avoid grouping things that merely start with a digit. Same for a semantic group
 like "enemies", which is not a naming fact at all. Those need a person, which is
-what `overrides/asset_groups.toml` is for. Same shape as every other
+what `overrides/layout/asset_groups.toml` is for. Same shape as every other
 override here: a tool proposes, a human confirms, and the confirmed answer wins.
 
 A group and a family may share a directory

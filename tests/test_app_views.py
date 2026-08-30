@@ -171,7 +171,7 @@ def test_a_repository_is_linked_to_the_rules_reading_its_section(
     tmp_path: Path, monkeypatch: pytest.MonkeyPatch
 ) -> None:
     # A direct `Section[idx]` read needs no resolver -- fixing `_repo_class` to
-    # a small fake keeps this independent of what `overrides/logic_ids.toml` or
+    # a small fake keeps this independent of what `overrides/names/logic_ids.toml` or
     # the real repository registry happen to declare today.
     from idleonwikibot.core.app import crossref
     from idleonwikibot.models.base import Model

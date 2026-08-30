@@ -34,7 +34,7 @@ def test_the_repository_root_is_one_level_above_the_package() -> None:
 
 
 def test_the_committed_directories_are_where_they_are_said_to_be() -> None:
-    assert (paths.OVERRIDES_DIR / "versions.toml").is_file()
+    assert (paths.OVERRIDES_DIR / "archive" / "versions.toml").is_file()
     assert paths.DOCS_ROOT.is_dir()
     assert paths.CHANGES_ROOT.is_dir()
     assert (paths.TEMPLATES_ROOT / "base.html").is_file()

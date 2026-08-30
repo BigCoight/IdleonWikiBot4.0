@@ -1,0 +1,109 @@
+# What each entry of the ragged section `Spelunky` holds.
+#
+# WRITTEN BY CODE: yes. `core.tools.reports.index_atlas` writes this file, and
+# it MERGES -- every entry already here is kept exactly as written, including
+# ones the run could have named itself. Comments between entries are not: the
+# writer rebuilds the file from this header and the entries, so a note you want
+# kept goes in the header or in `note = "..."` on the entry.
+#
+# What evidence an entry needs, and what `rule`, `function` and `content` mean:
+# README.md, beside this file.
+
+[[entry]]
+section = "Spelunky"
+index = 0
+name = "PlayerSelectSlots"
+evidence = "rule"
+
+[[entry]]
+section = "Spelunky"
+index = 6
+name = "TunnelNames"
+evidence = "content"
+note = "15 place names -- Pebble_Cove, Sedimeadow, Blushpit, Chucklemire -- read where the game lists tunnels. No logic rule reads it."
+
+[[entry]]
+section = "Spelunky"
+index = 7
+name = "TunnelBossDepth"
+evidence = "content"
+note = "15 ascending numbers beside the tunnel names, 6 to 129. Read as the depth at which each tunnel's boss appears."
+
+[[entry]]
+section = "Spelunky"
+index = 14
+name = "TunnelLoreBonus"
+evidence = "content"
+note = "15 sentences describing an unlock, one per tunnel. No logic rule reads it."
+
+[[entry]]
+section = "Spelunky"
+index = 17
+name = "ElixirEffectQTY"
+evidence = "rule"
+
+[[entry]]
+section = "Spelunky"
+index = 18
+name = "BigFishCost"
+evidence = "rule"
+
+[[entry]]
+section = "Spelunky"
+index = 20
+name = "LoreEpiBon"
+evidence = "rule"
+
+[[entry]]
+section = "Spelunky"
+index = 21
+name = "LoreEpiBon"
+evidence = "rule"
+
+[[entry]]
+section = "Spelunky"
+index = 22
+name = "DancingCoralCOST"
+evidence = "rule"
+
+[[entry]]
+section = "Spelunky"
+index = 24
+name = "DancingCoralBonus"
+evidence = "rule"
+
+[[entry]]
+section = "Spelunky"
+index = 28
+name = "ClamBonuses"
+evidence = "rule"
+
+[[entry]]
+section = "Spelunky"
+index = 29
+name = "Clam_Cost"
+evidence = "rule"
+
+[[entry]]
+section = "Spelunky"
+index = 33
+name = "Bubbastuff"
+evidence = "function"
+
+[[entry]]
+section = "Spelunky"
+index = 34
+name = "SmokeMeat_Multi"
+evidence = "rule"
+
+[[entry]]
+section = "Spelunky"
+index = 37
+name = "CharismaBonus"
+evidence = "rule"
+
+[[entry]]
+section = "Spelunky"
+index = 41
+name = "GiftPassiveBonus"
+evidence = "rule"

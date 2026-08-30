@@ -195,31 +195,28 @@ class TestWithProposalsAndMarkdown:
         capsys: pytest.CaptureFixture[str],
         newest_capture_label: str,
     ) -> None:
-        import shutil
+        from conftest import fake_overrides
 
         from idleonwikibot.core.cli.logic import run
-        from idleonwikibot.repos.overrides import OVERRIDES_DIR, load
+        from idleonwikibot.repos.overrides import load
         from idleonwikibot.repos.overrides import logic_inputs as logic_inputs_table
         from idleonwikibot.repos.overrides import save_indexes as save_indexes_table
 
-        fake = tmp_path / "overrides"
-        fake.mkdir()
-        (fake / "save_indexes.toml").write_text(
-            '[[entry]]\n'
-            'container = "OptionsListAccount"\n'
-            "index = 42\n"
-            'name = "Some guess"\n'
-            'verdict = "proposed"\n'
-            'source = "write"\n'
-            'evidence = "test"\n',
-            encoding="utf-8",
-        )
         # `logic_inputs` is the second kind of name `--with-proposals` shows,
         # so a decipher reads it too.
-        for name in ("logic_ids", "placeholders", "section_indexes", "logic_inputs"):
-            source_file = OVERRIDES_DIR / f"{name}.toml"
-            if source_file.exists():
-                shutil.copy(source_file, fake / f"{name}.toml")
+        fake = fake_overrides(
+            tmp_path,
+            copy=("logic_ids", "placeholders", "section_indexes", "logic_inputs"),
+            write={
+                "save_indexes": '[[entry]]\n'
+                'container = "OptionsListAccount"\n'
+                "index = 42\n"
+                'name = "Some guess"\n'
+                'verdict = "proposed"\n'
+                'source = "write"\n'
+                'evidence = "test"\n'
+            },
+        )
         monkeypatch.setattr("idleonwikibot.repos.overrides.OVERRIDES_DIR", fake)
         load.cache_clear()
         save_indexes_table.cache_clear()

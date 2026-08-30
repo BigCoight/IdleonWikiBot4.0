@@ -40,7 +40,7 @@ def test_item_icons_take_the_item_display_name(assets: AssetRepo) -> None:
 
 
 def test_family_members_take_the_row_name(assets: AssetRepo) -> None:
-    # ConTower is bound to BuildingRepo in overrides/asset_families.toml.
+    # ConTower is bound to BuildingRepo in overrides/names/asset_families.toml.
     asset = by_name(assets, "ConTower0")
     assert asset.named_by is NamedBy.Family
     assert asset.family == "ConTower"

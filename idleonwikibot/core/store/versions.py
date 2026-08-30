@@ -34,7 +34,7 @@ from idleonwikibot.core.store.labels import check
 #: Where the table lives. Under ``overrides/`` with the other hand-maintained
 #: data, and so committed -- which makes it the *safer* home for a label than
 #: ``archive/index.json``, since ``archive/`` is gitignored.
-VERSIONS_FILE = paths.OVERRIDES_DIR / "versions.toml"
+VERSIONS_FILE = paths.OVERRIDES_DIR / "archive" / "versions.toml"
 
 #: The array-of-tables key. One row per captured bundle.
 TABLE = "version"

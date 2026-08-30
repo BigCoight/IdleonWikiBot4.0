@@ -40,7 +40,7 @@ class MapDataRepo(Repository[MapData]):
             if world >= len(names):
                 self.version.problem(
                     f"MapAFKtarget[{index}] falls in world {world + 1}, past the "
-                    f"{len(names)} named in overrides/enemy_tables.toml"
+                    f"{len(names)} named in overrides/tables/enemy_tables.toml"
                 )
                 continue
             if index >= len(self.maps):

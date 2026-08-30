@@ -2,7 +2,7 @@
 
 The one thing about a sprite sheet the game does not ship is how it divides into
 frames, so somebody has to look. `sprites/audit.py` says which cuts it is unsure
-about and `overrides/sprite_grids.toml` is where the answers go, but filling that
+about and `overrides/sprites/sprite_grids.toml` is where the answers go, but filling that
 in means finding a picture, counting, and then finding the right block in a file
 of seventy-six -- three chances to put the right number in the wrong place.
 
@@ -10,7 +10,7 @@ This shows the sheet with the grid drawn on it. Type ``6x5``, watch the lines
 move, and press Enter; the entry is written for you. Nothing is inferred and
 nothing is guessed: the number that gets written is the one that was typed over
 a picture of the thing it describes, which is what
-``overrides/sprite_grids.toml`` asks for and cannot check.
+``overrides/sprites/sprite_grids.toml`` asks for and cannot check.
 
     python -m idleonwikibot.core.tools.assets.grid_check --version 1.20a
 
@@ -45,10 +45,10 @@ from idleonwikibot.core.store.blobs import ImageCache
 from idleonwikibot.core.store.entry import Artefact
 from idleonwikibot.core.store.images import picture_source
 from idleonwikibot.core.store.sprites import Sheet, sheets
-from idleonwikibot.repos.overrides import OVERRIDES_DIR
+from idleonwikibot.repos.overrides import path_of
 
 #: The file the answers go into.
-GRIDS = OVERRIDES_DIR / "sprite_grids.toml"
+GRIDS = path_of("sprite_grids")
 
 #: ``6x5``, ``6 x 5``, ``6,5``. Typing is the input method, so the parse is
 #: forgiving about everything except the two numbers.

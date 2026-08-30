@@ -1,0 +1,80 @@
+# Families that are the game's second, smaller copy of art it already ships.
+#
+# Most of these are spelled for you: 2,244 files end in `_x1`, and the export
+# skips them on that suffix alone. This file is for the ones that are not --
+# where the developer used a different spelling for the same idea, so no rule
+# over the filenames could find them.
+#
+# A family listed here stays in the **catalogue** and is left out of the
+# **export**, which is the same split `_x1` gets and for the same reason
+# (decision 126). `_assets.json` and `AssetRepo` are the complete inventory the
+# asset diff reads to say what a patch redrew, so dropping a copy there would
+# make a redrawn one invisible. Dropping it from the export only means nobody
+# scrolls past a second copy of every picture.
+#
+# WHAT AN ENTRY NEEDS
+#
+# Somebody who knows the game saying these two families are the same art at two
+# sizes. That is not something the data can settle -- both families exist, both
+# are real files, and nothing in the bundle says one is a copy of the other --
+# so the evidence is a person, recorded in `note`.
+#
+# `prefix` is an exact family prefix, as `split_family` produces it. No
+# wildcards: a pattern that swept up `CardsBorder` along with `CardsB` would
+# delete real pictures from the export, and the failure would look like art the
+# game does not ship.
+#
+# WRITTEN BY CODE: no. Nothing in this project writes this file; a
+# regeneration cannot touch what you type here.
+
+[[family]]
+prefix = "CardsA"
+note = "the maintainer, 2026-08-26: the Cards* families are the 1x version of 2Cards*"
+
+[[family]]
+prefix = "CardsB"
+note = "as CardsA"
+
+[[family]]
+prefix = "CardsC"
+note = "as CardsA"
+
+[[family]]
+prefix = "CardsD"
+note = "as CardsA"
+
+[[family]]
+prefix = "CardsE"
+note = "as CardsA"
+
+[[family]]
+prefix = "CardsF"
+note = "as CardsA"
+
+[[family]]
+prefix = "CardsG"
+note = "as CardsA"
+
+[[family]]
+prefix = "CardsH"
+note = "as CardsA"
+
+[[family]]
+prefix = "CardsI"
+note = "as CardsA"
+
+[[family]]
+prefix = "CardsJ"
+note = "as CardsA"
+
+[[family]]
+prefix = "CardsX"
+note = "as CardsA"
+
+[[family]]
+prefix = "CardsY"
+note = "as CardsA"
+
+[[family]]
+prefix = "CardsZ"
+note = "as CardsA"

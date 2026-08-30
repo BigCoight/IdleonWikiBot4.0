@@ -1,0 +1,50 @@
+# What each numbered slot of `save.CauldronP2W` holds.
+#
+# WRITTEN BY CODE: no. Nothing in this project writes this file, so a
+# regeneration cannot touch what you type here. Only `confirmed` binds; a
+# `proposed` entry reaches the deciphered logic only behind
+# `logic --with-proposals`, marked `?` rather than `=`.
+#
+# What evidence an entry needs, how a slot deeper than one bracket is spelled,
+# and why a container never takes its names from a shipped section of the same
+# name: README.md, beside this file.
+
+[[entry]]
+container = "CauldronP2W"
+index = 0
+name = "Cauldron pay-to-win levels"
+verdict = "proposed"
+source = "idleon-efficiency"
+evidence = "Read three at a time per cauldron -- speed, new bubble and boost requirement -- at `cauldronP2w[0][startIndex]`, `[startIndex + 1]` and `[startIndex + 2]` where `startIndex = index * 3`, data/domain/world-2/alchemy/alchemy.tsx:750-752."
+
+[[entry]]
+container = "CauldronP2W"
+index = 1
+name = "Liquid pay-to-win levels"
+verdict = "proposed"
+source = "idleon-efficiency"
+evidence = "Read two at a time per liquid -- regeneration and capacity -- at `cauldronP2w[1][startIndex]` and `[startIndex + 1]` where `startIndex = index * 2`, data/domain/world-2/alchemy/alchemy.tsx:759-760."
+
+[[entry]]
+container = "CauldronP2W"
+path = [2, 0]
+name = "Vial attempts"
+verdict = "proposed"
+source = "idleon-efficiency"
+evidence = "`alchemy.p2w.vialAttempts = cauldronP2w[2][0]`, data/domain/world-2/alchemy/alchemy.tsx:763."
+
+[[entry]]
+container = "CauldronP2W"
+path = [2, 1]
+name = "Vial RNG"
+verdict = "proposed"
+source = "idleon-efficiency"
+evidence = "`alchemy.p2w.vialsRng = cauldronP2w[2][1]`, data/domain/world-2/alchemy/alchemy.tsx:764."
+
+[[entry]]
+container = "CauldronP2W"
+index = 4
+name = "Sigil progress and boost levels"
+verdict = "proposed"
+source = "idleon-efficiency"
+evidence = "Two per sigil: `sigil.progress = cauldronP2w[4][2 * sigil.index]` and `sigil.boostLevel = cauldronP2w[4][1 + 2 * sigil.index]`, data/domain/world-2/alchemy/sigils.tsx:106-107."

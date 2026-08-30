@@ -3,7 +3,7 @@
 ``Talent(1, 26)`` tells a reader nothing. ``Talent(1, 26 = CMON_OUT_CRYSTALS)``
 tells them the formula is about crystal spawning. The numbers index into data the
 extractor already has, so the lookup is just a matter of knowing which section --
-which is what ``overrides/logic_ids.toml`` records.
+which is what ``overrides/names/logic_ids.toml`` records.
 """
 
 from __future__ import annotations

@@ -22,7 +22,7 @@ NAME, X1, X2, SCALING, DESCRIPTION = 0, 1, 2, 3, 9
 
 #: This table's own padding vocabulary, on top of the shared list. A bubble
 #: called `BUBBLE` is the game keeping a slot warm; the word is only a
-#: placeholder *here*, which is why it is not in `overrides/placeholders.toml`
+#: placeholder *here*, which is why it is not in `overrides/layout/placeholders.toml`
 #: where every repository would see it.
 PADDING = frozenset({"bubble", "empty space"})
 
@@ -52,7 +52,7 @@ class BubbleRepo(Repository[Bubble]):
         if len(names) != len(groups):
             self.version.problem(
                 f"AlchemyDescription holds {len(groups)} cauldron(s) but "
-                f"overrides/cauldrons.toml names {len(names)}"
+                f"overrides/tables/cauldrons.toml names {len(names)}"
             )
         for group, rows in enumerate(groups):
             cauldron = names[group] if group < len(names) else f"Cauldron {group}"

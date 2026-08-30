@@ -10,7 +10,7 @@ from idleonwikibot.repos.overrides import load
 class BellActionRepo(Repository[BellAction]):
     """The bell's four actions, keyed by name.
 
-    Every value comes from `overrides/hole_tables.toml`: the bundle drives these
+    Every value comes from `overrides/tables/hole_tables.toml`: the bundle drives these
     by index and names none of them. A repository with no section at all rather
     than one declaring `HolesInfo` and reading nothing from it.
     """

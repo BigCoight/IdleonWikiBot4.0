@@ -73,7 +73,7 @@ class Candidate:
     need the tree's own dependencies and a parsed bundle.
     """
 
-    #: The file stem, which is how this tracker and `overrides/port_map.toml`
+    #: The file stem, which is how this tracker and `overrides/names/port_map.toml`
     #: name a source repository.
     repo: str
     #: The class inside that file. Usually the same; 8 of the fork's 165 files

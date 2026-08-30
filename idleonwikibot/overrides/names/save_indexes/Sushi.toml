@@ -1,0 +1,18 @@
+# What each numbered slot of `save.Sushi` holds.
+#
+# WRITTEN BY CODE: no. Nothing in this project writes this file, so a
+# regeneration cannot touch what you type here. Only `confirmed` binds; a
+# `proposed` entry reaches the deciphered logic only behind
+# `logic --with-proposals`, marked `?` rather than `=`.
+#
+# What evidence an entry needs, how a slot deeper than one bracket is spelled,
+# and why a container never takes its names from a shipped section of the same
+# name: README.md, beside this file.
+
+[[entry]]
+container = "Sushi"
+index = 5
+name = "Sushi unlocks"
+verdict = "proposed"
+source = "idleon-efficiency"
+evidence = "`const unlockedSushi = sushiData[5]`, then `sushi.unlocked = Number(unlockedSushi[sushi.index]) >= 0`, data/domain/world-7/sushi.tsx:42-46."

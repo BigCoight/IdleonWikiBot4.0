@@ -15,7 +15,7 @@ class DungeonEnemyRepo(Repository[DungeonEnemy]):
 
     Named `DungeonEnemyRepo` rather than the fork's `DungEnemyRepo`, matching
     `DungeonItemRepo` and `DungeonEnhancementRepo`; the rename is recorded in
-    `overrides/port_map.toml` and evidenced by the shared `DungMobs` section.
+    `overrides/names/port_map.toml` and evidenced by the shared `DungMobs` section.
     """
 
     sections = ("DungMobs",)

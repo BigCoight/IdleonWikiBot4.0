@@ -1,0 +1,102 @@
+"""The shape of `overrides/`: five folders, two of them split into files."""
+
+from __future__ import annotations
+
+import tomllib
+from pathlib import Path
+
+import pytest
+
+from idleonwikibot.repos import overrides
+
+
+def test_every_override_file_is_declared() -> None:
+    # A file nobody declared in `FOLDER_OF` cannot be loaded at all, so it would
+    # sit in the tree looking like data and be read by nothing. The check runs
+    # the other way too: a stem declared with no file behind it is a typo that
+    # only shows up when whichever tool needs it next is run.
+    on_disk = {
+        path.parent.name if path.parent.parent.name != "overrides" else path.stem
+        for path in overrides.OVERRIDES_DIR.rglob("*.toml")
+    }
+    assert on_disk == set(overrides.FOLDER_OF)
+
+
+def test_a_stem_nobody_declared_is_refused_rather_than_searched_for() -> None:
+    # Falling back to a search would let a file land in any of the five folders
+    # and still load, which throws away the only thing the folders say: whether
+    # an entry there needs evidence.
+    with pytest.raises(KeyError):
+        overrides.load("no_such_override")
+
+
+@pytest.mark.parametrize("stem", sorted(overrides.FOLDER_OF))
+def test_each_file_says_whether_code_writes_it(stem: str) -> None:
+    # A person edits these by hand, and what they need to know before typing is
+    # whether a regeneration will take it away again. `versions.toml` claimed
+    # for a fortnight to be the only written file, which made regenerating
+    # `section_indexes` wholesale look safe. It was not.
+    path = overrides.path_of(stem)
+    files = sorted(path.glob("*.toml")) if path.is_dir() else [path]
+    for one in files:
+        assert "WRITTEN BY CODE:" in one.read_text(encoding="utf-8"), one
+
+
+@pytest.mark.parametrize("stem", sorted(overrides.SPLIT_STEMS))
+def test_a_split_stem_reads_back_as_one_list(stem: str) -> None:
+    directory = overrides.path_of(stem)
+    assert directory.is_dir()
+    parts = sorted(directory.glob("*.toml"))
+    assert len(parts) > 1
+    counted = 0
+    for part in parts:
+        with part.open("rb") as handle:
+            counted += len(tomllib.load(handle).get("entry", []))
+    assert len(overrides.load(stem)["entry"]) == counted
+
+
+def test_a_split_files_entries_all_belong_to_it() -> None:
+    # The filename is the key. A `Holes` entry in `Spelunk.toml` would load
+    # perfectly and be impossible to find, and a regeneration writing `Holes`
+    # would then leave a second copy behind in the file it did not touch.
+    for path in sorted(overrides.path_of("save_indexes").glob("*.toml")):
+        with path.open("rb") as handle:
+            entries = tomllib.load(handle).get("entry", [])
+        assert entries
+        assert {str(e["container"]) for e in entries} == {path.stem}
+    for path in sorted(overrides.path_of("section_indexes").glob("*.toml")):
+        with path.open("rb") as handle:
+            entries = tomllib.load(handle).get("entry", [])
+        assert entries
+        assert {str(e["section"]) for e in entries} == {path.stem}
+
+
+def test_a_split_stem_refuses_two_files_claiming_one_scalar(tmp_path: Path) -> None:
+    # Lists join; anything else cannot, and picking a winner by sort order would
+    # hide the day two files disagree about the same setting.
+    directory = tmp_path / "overrides" / "names" / "save_indexes"
+    directory.mkdir(parents=True)
+    (directory / "a.toml").write_text('note = "one"\n', encoding="utf-8")
+    (directory / "b.toml").write_text('note = "two"\n', encoding="utf-8")
+    original = overrides.OVERRIDES_DIR
+    overrides.OVERRIDES_DIR = tmp_path / "overrides"
+    overrides.load.cache_clear()
+    try:
+        with pytest.raises(ValueError, match="neither wins"):
+            overrides.load("save_indexes")
+    finally:
+        overrides.OVERRIDES_DIR = original
+        overrides.load.cache_clear()
+
+
+def test_the_folders_are_the_five_that_were_agreed() -> None:
+    # The split that carries information is `names/` against `layout/`: one
+    # needs evidence and the other cannot have any. Adding a sixth folder is a
+    # decision about what kinds of claim this project makes, not a tidy-up.
+    assert set(overrides.FOLDER_OF.values()) == {
+        "names",
+        "tables",
+        "sprites",
+        "layout",
+        "archive",
+    }

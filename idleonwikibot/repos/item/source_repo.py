@@ -200,7 +200,7 @@ class SourceRepo(Repository[ItemSources]):
         entries = load("custom_sources").get("source", [])
         if not entries:
             self.version.problem(
-                "overrides/custom_sources.toml holds no sources, so every event "
+                "overrides/tables/custom_sources.toml holds no sources, so every event "
                 "box, dungeon shop and contest prize is missing"
             )
         for entry in entries:

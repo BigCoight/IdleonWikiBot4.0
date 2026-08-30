@@ -8,7 +8,7 @@ anything else on the page can be read -- and measured on 1.20a, **504 of the 698
 a loop variable at all. Naming them is what makes those readable; a span would
 be a confident wrong claim about a slot the caller chose.
 
-``overrides/logic_inputs.toml`` records the names, each with a verdict. Only a
+``overrides/names/logic_inputs.toml`` records the names, each with a verdict. Only a
 ``confirmed`` one is printed by default; a ``proposed`` one needs
 ``--with-proposals`` and is marked ``?ninja``, the same mark and the same reason
 as a proposed save slot: a proposal that looked confirmed would be worse than the

@@ -5,7 +5,7 @@
 list, every later name points one entry to the left, and the wrong data is
 published under the right label.
 
-Here the names live in ``overrides/randolist.toml`` alongside a sample of the
+Here the names live in ``overrides/tables/randolist.toml`` alongside a sample of the
 contents they were assigned to, and every name is verified on load. When an entry
 no longer matches its sample the repository searches for where that content went
 and says so, which turns a silent mislabelling into a fixable message.
@@ -74,13 +74,13 @@ class RandoListRepo(Repository[RandoList]):
                 self.version.problem(
                     f"RANDOlist entry {name!r} (index {index}) no longer matches its "
                     f"recorded sample {sample} and was not found elsewhere. It may "
-                    f"have been removed; check overrides/randolist.toml."
+                    f"have been removed; check overrides/tables/randolist.toml."
                 )
             else:
                 self.version.problem(
                     f"RANDOlist entry {name!r} moved from index {index} to "
                     f"{moved_to}. Every name at or after {index} is now wrong. "
-                    f"Update overrides/randolist.toml."
+                    f"Update overrides/tables/randolist.toml."
                 )
 
     # ------------------------------------------------------------------

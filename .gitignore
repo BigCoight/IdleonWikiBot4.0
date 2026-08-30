@@ -7,6 +7,11 @@ __pycache__/
 
 # Game bundles are inputs, not sources: large, and read from the Steam install.
 *.js
+# -- except the harness's own runner, which is source. A blanket `*.js` written
+# for the bundles swallowed it, so it was never committed and `test_harness.py`
+# failed in every fresh checkout with `MODULE_NOT_FOUND`. The exception is
+# by exact path: a pattern would swallow the next bundle that lands beside it.
+!idleonwikibot/core/harness/runner.js
 codefiles/
 
 # Everything under `generated/` is regenerable from the installed game, and the

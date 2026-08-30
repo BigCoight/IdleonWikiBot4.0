@@ -11,7 +11,7 @@ class BossAttack(Model):
 
     ``index`` is the attack's position in the game's damage list and is the only
     identity it has: the game ships the numbers with no names attached. ``name``
-    is filled in from `overrides/enemy_tables.toml` where somebody has worked
+    is filled in from `overrides/tables/enemy_tables.toml` where somebody has worked
     out what the attack is called, and is left off where nobody has.
 
     **The number is the identity the game gives; the name is an annotation.**

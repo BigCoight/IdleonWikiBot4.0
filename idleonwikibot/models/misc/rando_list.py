@@ -10,7 +10,7 @@ class RandoList(Model):
 
     The section is a bare array of arrays. The game indexes into it by position
     and nothing in the bundle says what any entry means, so ``name`` comes from
-    ``overrides/randolist.toml`` and is empty for entries nobody has identified.
+    ``overrides/tables/randolist.toml`` and is empty for entries nobody has identified.
     """
 
     index: int

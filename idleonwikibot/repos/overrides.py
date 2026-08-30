@@ -4,13 +4,23 @@ It lives in TOML under ``overrides/``, editable by anyone maintaining the wiki
 without touching Python. Kept in a Python class mixed in with real logic instead,
 correcting a name means editing code.
 
-Seven files so far: the placeholder list, the asset-family bindings, the item
-tables the item definitions index into without ever naming, the confirmed
-verdicts on which ``save.`` attributes are real save state, what each numbered
-slot of one of those attributes holds, the enemy-side lookups the map and boss
-tables need, and the drops the engine splices in after load. ``Constants``'s
-remaining tables -- island and post-office names -- move here as the repositories
-that need them are ported.
+**The directory is five folders, and which one a file is in says what kind of
+claim it makes.** ``names/`` says *this thing is identified as X*, and every
+entry there has to carry the evidence for it; ``layout/`` says only *you would
+rather look for these in one place*, which cannot be wrong about the game and so
+needs none. ``tables/`` is data the game ships nothing for, ``sprites/`` is which
+sheet is which monster, and ``archive/`` is what a build is called.
+
+**A file is addressed by its stem, never by its path.** :data:`FOLDER_OF` is the
+one place that says where each lives, so moving a file between folders is one
+edit rather than fifty, and a stem nobody has declared fails loudly instead of
+being looked for in five places and found in none.
+
+Two stems name a *directory* of files rather than one file -- ``save_indexes``
+and ``section_indexes``, one file per container or section. The entries read
+back as one list, so nothing above this module can tell the difference; what it
+buys is that a regeneration touching ``HolesInfo`` cannot rewrite the file
+holding ``RANDOlist``.
 """
 
 from __future__ import annotations
@@ -18,6 +28,7 @@ from __future__ import annotations
 import tomllib
 from dataclasses import dataclass
 from functools import cache, lru_cache
+from pathlib import Path
 from typing import Any
 
 from idleonwikibot import paths
@@ -25,24 +36,127 @@ from idleonwikibot import paths
 OVERRIDES_DIR = paths.OVERRIDES_DIR
 
 
+#: Which folder under ``overrides/`` holds each file, by stem. The only place
+#: that says so: a reader passes a stem and never a path, so a file moves
+#: between folders here and nowhere else.
+#:
+#: A stem missing from this map is refused rather than searched for. The folders
+#: mean different things -- an entry in ``names/`` needs evidence and one in
+#: ``layout/`` does not -- so a file that could be in any of them is a file
+#: nobody has decided about.
+FOLDER_OF: dict[str, str] = {
+    # names/ -- this thing is identified as X, and the identification needs evidence.
+    "asset_families": "names",
+    "logic_ids": "names",
+    "logic_inputs": "names",
+    "logic_names": "names",
+    "port_map": "names",
+    "save_containers": "names",
+    "save_indexes": "names",
+    "section_indexes": "names",
+    # tables/ -- the game ships no data for this, so a person wrote it down.
+    "cauldrons": "tables",
+    "colosseums": "tables",
+    "custom_sources": "tables",
+    "drop_inserts": "tables",
+    "dungeon_traits": "tables",
+    "enemy_tables": "tables",
+    "gem_shop": "tables",
+    "hole_tables": "tables",
+    "item_tables": "tables",
+    "npc_heads": "tables",
+    "post_offices": "tables",
+    "randolist": "tables",
+    "sailing_islands": "tables",
+    "spelunking_chapters": "tables",
+    "worlds": "tables",
+    # sprites/ -- which sheet is which monster, and how it is cut.
+    "sprite_grids": "sprites",
+    "sprite_groups": "sprites",
+    "sprite_sheets": "sprites",
+    # layout/ -- you would rather look for these in one place. No evidence needed.
+    "asset_groups": "layout",
+    "placeholders": "layout",
+    "scale_families": "layout",
+    # archive/ -- what a build is called.
+    "versions": "archive",
+}
+
+#: Stems held as a directory of files, one per container or section, rather than
+#: as a single file. Both are large enough that a regeneration rewriting the
+#: whole thing put five hand-worked entries at risk once already.
+SPLIT_STEMS = frozenset({"save_indexes", "section_indexes"})
+
+
+def path_of(name: str) -> Path:
+    """Where the override file or directory with this stem lives.
+
+    Args:
+        name: File stem, e.g. ``"placeholders"``.
+
+    Raises:
+        KeyError: If the stem is not in :data:`FOLDER_OF`. A new override file
+            is declared there, in the folder whose kind of claim it makes; being
+            searched for instead would let a file land anywhere and still load.
+    """
+    folder = FOLDER_OF[name]
+    if name in SPLIT_STEMS:
+        return OVERRIDES_DIR / folder / name
+    return OVERRIDES_DIR / folder / f"{name}.toml"
+
+
 @cache
 def load(name: str) -> dict[str, Any]:
-    """Read one override file.
+    """Read one override file, or one directory of them as if it were a file.
+
+    A split stem's files are read in sorted order and their lists joined, so a
+    caller sees the same single list it saw when they were one file. Keys that
+    are not lists are taken from whichever file holds them, and two files
+    holding the same non-list key is an error rather than a precedence rule --
+    nothing in these directories is shaped that way, and inventing a winner
+    would hide the day one is.
 
     Args:
         name: File stem under ``overrides/``, e.g. ``"placeholders"``.
 
     Raises:
-        FileNotFoundError: If the file is absent. These are part of the source
-            tree, so a missing one is a broken checkout rather than a soft
-            condition to work around.
+        FileNotFoundError: If the file or directory is absent. These are part of
+            the source tree, so a missing one is a broken checkout rather than a
+            soft condition to work around.
+        KeyError: If the stem is not declared in :data:`FOLDER_OF`.
+        ValueError: If two files of a split stem hold the same non-list key.
     """
-    path = OVERRIDES_DIR / f"{name}.toml"
+    path = path_of(name)
+    if name in SPLIT_STEMS:
+        return _load_directory(name, path)
     if not path.is_file():
         raise FileNotFoundError(f"No override file at {path}")
     with path.open("rb") as handle:
         data: dict[str, Any] = tomllib.load(handle)
     return data
+
+
+def _load_directory(name: str, path: Path) -> dict[str, Any]:
+    """Every ``.toml`` in one split stem's directory, joined into one mapping."""
+    if not path.is_dir():
+        raise FileNotFoundError(f"No override directory at {path}")
+    joined: dict[str, Any] = {}
+    seen: dict[str, Path] = {}
+    for part in sorted(path.glob("*.toml")):
+        with part.open("rb") as handle:
+            data = tomllib.load(handle)
+        for key, value in data.items():
+            if isinstance(value, list):
+                joined.setdefault(key, []).extend(value)
+                continue
+            if key in seen:
+                raise ValueError(
+                    f"{name}: `{key}` is given in both {seen[key].name} and "
+                    f"{part.name}, and neither wins"
+                )
+            seen[key] = part
+            joined[key] = value
+    return joined
 
 
 @lru_cache(maxsize=1)

@@ -2,7 +2,7 @@
 
 The data browser links a row's repository to the rules that read its section,
 because the
-annotation resolvers (``overrides/logic_ids.toml``) already carry a
+annotation resolvers (``overrides/names/logic_ids.toml``) already carry a
 call -> section mapping, and a rule's declared calls already say which calls it
 makes (:class:`logic.rules.RuleRecord`.calls). Nothing here re-derives that
 mapping; it is read straight off data the pipeline already produces, so this
@@ -11,7 +11,7 @@ stays a cross-reference rather than a second implementation of either side.
 A rule reads a section two ways, and both are visible without the bundle:
 
 * Through a resolver call -- ``Talent(1, 26)`` reads ``TalentIconNames``,
-  because ``overrides/logic_ids.toml`` says so. ``RuleRecord.calls`` already
+  because ``overrides/names/logic_ids.toml`` says so. ``RuleRecord.calls`` already
   lists every call a rule makes, so this is a set intersection.
 * Directly, as ``Section[42]`` -- the same shape
   :meth:`logic.annotate.Annotator.annotate_indexes` matches, reused here (with

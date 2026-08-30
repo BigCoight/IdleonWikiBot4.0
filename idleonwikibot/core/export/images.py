@@ -127,7 +127,7 @@ IMAGE_KIND = "IMAGE"
 #:
 #: **It is not the only spelling.** The ``Cards*`` families are the 1x copies of
 #: ``2Cards*`` and say nothing of the sort in their names, so the rest are named
-#: in ``overrides/scale_families.toml`` and skipped the same way.
+#: in ``overrides/layout/scale_families.toml`` and skipped the same way.
 #:
 #: They stay in the **catalogue**, and that difference is the point. `_assets.json`
 #: and `AssetRepo` are the complete inventory of what the game ships, and the
@@ -139,7 +139,7 @@ SCALE_SUFFIX = "_x1"
 #: The reason recorded in :data:`INDEX` against a picture left out for being a
 #: second copy. Two spellings, one idea, so the index says which one applied.
 SCALE_REASON = f"1x copy ({SCALE_SUFFIX})"
-FAMILY_REASON = "1x copy (a family in overrides/scale_families.toml)"
+FAMILY_REASON = "1x copy (a family in overrides/layout/scale_families.toml)"
 
 #: Characters Windows will not put in a filename, plus the control range.
 #: Measured on 1.20: exactly one display name contains any of these, and it is

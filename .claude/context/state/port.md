@@ -207,7 +207,7 @@ so what 4.0 publishes is the neutral name and the question goes to the developer
 | `EmperorBon`'s third list | `levelMappings` | `awardedAt`, and the two agree row for row |
 
 **Two class names went with them and are not lost**: `FishingTKItem` and
-`ACItem` are in `overrides/port_map.toml`'s rename table with the rest.
+`ACItem` are in `overrides/names/port_map.toml`'s rename table with the rest.
 
 ---
 

@@ -1,0 +1,154 @@
+# What each entry of the ragged section `RANDOlist` holds.
+#
+# WRITTEN BY CODE: yes. `core.tools.reports.index_atlas` writes this file, and
+# it MERGES -- every entry already here is kept exactly as written, including
+# ones the run could have named itself. Comments between entries are not: the
+# writer rebuilds the file from this header and the entries, so a note you want
+# kept goes in the header or in `note = "..."` on the entry.
+#
+# What evidence an entry needs, and what `rule`, `function` and `content` mean:
+# README.md, beside this file.
+
+[[entry]]
+section = "RANDOlist"
+index = 0
+name = "performETCaction"
+evidence = "function"
+
+[[entry]]
+section = "RANDOlist"
+index = 1
+name = "performETCaction"
+evidence = "function"
+
+[[entry]]
+section = "RANDOlist"
+index = 2
+name = "WhenUPressPlayButton"
+evidence = "function"
+
+[[entry]]
+section = "RANDOlist"
+index = 3
+name = "WhenUPressPlayButton"
+evidence = "function"
+
+[[entry]]
+section = "RANDOlist"
+index = 5
+name = "AddChatMessage"
+evidence = "rule"
+
+[[entry]]
+section = "RANDOlist"
+index = 12
+name = "CogBuildReq"
+evidence = "rule"
+
+[[entry]]
+section = "RANDOlist"
+index = 13
+name = "WorkbenchStuff"
+evidence = "function"
+
+[[entry]]
+section = "RANDOlist"
+index = 15
+name = "performETCaction"
+evidence = "function"
+
+[[entry]]
+section = "RANDOlist"
+index = 18
+name = "CapMulti"
+evidence = "rule"
+
+[[entry]]
+section = "RANDOlist"
+index = 45
+name = "keychainn"
+evidence = "function"
+
+[[entry]]
+section = "RANDOlist"
+index = 46
+name = "keychainn"
+evidence = "function"
+
+[[entry]]
+section = "RANDOlist"
+index = 47
+name = "keychainn"
+evidence = "function"
+
+[[entry]]
+section = "RANDOlist"
+index = 49
+name = "PossibleRecipes2"
+evidence = "rule"
+
+[[entry]]
+section = "RANDOlist"
+index = 50
+name = "CookingR"
+evidence = "function"
+
+[[entry]]
+section = "RANDOlist"
+index = 54
+name = "BaseBreedChance"
+evidence = "rule"
+
+[[entry]]
+section = "RANDOlist"
+index = 57
+name = "VIPlibbooksowned"
+evidence = "rule"
+
+[[entry]]
+section = "RANDOlist"
+index = 59
+name = "TrappingStuffs"
+evidence = "function"
+
+[[entry]]
+section = "RANDOlist"
+index = 64
+name = "ChangeExistingPlayer"
+evidence = "rule"
+
+[[entry]]
+section = "RANDOlist"
+index = 68
+name = "MapOfEvent"
+evidence = "rule"
+
+[[entry]]
+section = "RANDOlist"
+index = 69
+name = "MapOfEvent"
+evidence = "rule"
+
+[[entry]]
+section = "RANDOlist"
+index = 70
+name = "MapOfEvent"
+evidence = "rule"
+
+[[entry]]
+section = "RANDOlist"
+index = 90
+name = "ShinyBonusS"
+evidence = "rule"
+
+[[entry]]
+section = "RANDOlist"
+index = 92
+name = "ShinyBonusS"
+evidence = "rule"
+
+[[entry]]
+section = "RANDOlist"
+index = 98
+name = "performETCaction"
+evidence = "function"

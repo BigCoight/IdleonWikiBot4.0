@@ -1,0 +1,112 @@
+# What each entry of the ragged section `HolesInfo` holds.
+#
+# WRITTEN BY CODE: yes. `core.tools.reports.index_atlas` writes this file, and
+# it MERGES -- every entry already here is kept exactly as written, including
+# ones the run could have named itself. Comments between entries are not: the
+# writer rebuilds the file from this header and the entries, so a note you want
+# kept goes in the header or in `note = "..."` on the entry.
+#
+# What evidence an entry needs, and what `rule`, `function` and `content` mean:
+# README.md, beside this file.
+
+[[entry]]
+section = "HolesInfo"
+index = 21
+name = "SedimentMax"
+evidence = "rule"
+
+[[entry]]
+section = "HolesInfo"
+index = 33
+name = "Bravery_EnemyName"
+evidence = "rule"
+
+[[entry]]
+section = "HolesInfo"
+index = 37
+name = "MonumentROGbonuses"
+evidence = "rule"
+
+[[entry]]
+section = "HolesInfo"
+index = 40
+name = "BuildCost"
+evidence = "rule"
+
+[[entry]]
+section = "HolesInfo"
+index = 42
+name = "BellCosts"
+evidence = "rule"
+
+[[entry]]
+section = "HolesInfo"
+index = 47
+name = "HarpStringLVbonus"
+evidence = "rule"
+
+[[entry]]
+section = "HolesInfo"
+index = 50
+name = "CanWeAffordMeasurement"
+evidence = "rule"
+
+[[entry]]
+section = "HolesInfo"
+index = 52
+name = "MeasurementBonusTOTAL"
+evidence = "rule"
+
+[[entry]]
+section = "HolesInfo"
+index = 55
+name = "MeasurementBaseBonus"
+evidence = "rule"
+
+[[entry]]
+section = "HolesInfo"
+index = 59
+name = "BellBonuss"
+evidence = "rule"
+
+[[entry]]
+section = "HolesInfo"
+index = 61
+name = "BellMethodsQTY"
+evidence = "rule"
+
+[[entry]]
+section = "HolesInfo"
+index = 62
+name = "Justice_EnemyName"
+evidence = "rule"
+
+[[entry]]
+section = "HolesInfo"
+index = 63
+name = "Justice_EnemyName"
+evidence = "rule"
+
+[[entry]]
+section = "HolesInfo"
+index = 67
+name = "JarCollectibleBonus"
+evidence = "rule"
+
+[[entry]]
+section = "HolesInfo"
+index = 70
+name = "StudyBolaiaBonuses"
+evidence = "rule"
+
+[[entry]]
+section = "HolesInfo"
+index = 71
+name = "GambitBonuses"
+evidence = "rule"
+
+[[entry]]
+section = "HolesInfo"
+index = 76
+name = "Holes2"
+evidence = "function"

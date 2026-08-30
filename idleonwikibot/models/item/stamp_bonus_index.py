@@ -19,7 +19,7 @@ class StampBonusIndex(Model):
     """
 
     #: Which stamp book this list belongs to, named from
-    #: ``overrides/item_tables.toml`` by position.
+    #: ``overrides/tables/item_tables.toml`` by position.
     book: str
     #: Position in the book's list. This is the number a stamp points at.
     index: Count

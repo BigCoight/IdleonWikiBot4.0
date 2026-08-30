@@ -36,7 +36,7 @@ class Card(Model):
 
     #: Which of the thirteen sets this card belongs to. Nothing in the row says
     #: so -- only the position of the list the row came out of, which is why the
-    #: set names are hand-maintained in `overrides/item_tables.toml`.
+    #: set names are hand-maintained in `overrides/tables/item_tables.toml`.
     category: str = ""
 
     #: Position within the set, from 1. The wiki lays each set out in this order

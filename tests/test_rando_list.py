@@ -8,14 +8,14 @@ right label.
 from __future__ import annotations
 
 import json
-import shutil
 from collections.abc import Iterator
 from pathlib import Path
 
 import pytest
+from conftest import fake_overrides as build_overrides
 
 from idleonwikibot.repos.misc.rando_list_repo import RandoListRepo
-from idleonwikibot.repos.overrides import OVERRIDES_DIR, load, placeholder_names
+from idleonwikibot.repos.overrides import load, path_of, placeholder_names
 from idleonwikibot.repos.version import Version
 
 ROWS = [
@@ -52,10 +52,9 @@ def fake_overrides(
     The real placeholders file is copied across too: redirecting the directory
     redirects every override, not just this one.
     """
-    fake = tmp_path / "overrides"
-    fake.mkdir()
-    (fake / "randolist.toml").write_text(NAMES, encoding="utf-8")
-    shutil.copy(OVERRIDES_DIR / "placeholders.toml", fake / "placeholders.toml")
+    fake = build_overrides(
+        tmp_path, copy=("placeholders",), write={"randolist": NAMES}
+    )
     monkeypatch.setattr("idleonwikibot.repos.overrides.OVERRIDES_DIR", fake)
     load.cache_clear()
     placeholder_names.cache_clear()
@@ -150,7 +149,7 @@ class TestDriftDetection:
 
 
 class TestShippedOverride:
-    """The real overrides/randolist.toml against the real extracted data."""
+    """The real overrides/tables/randolist.toml against the real extracted data."""
 
     def test_it_parses(self) -> None:
         entries = load("randolist")["entry"]
@@ -166,4 +165,4 @@ class TestShippedOverride:
         assert len(indices) == len(set(indices))
 
     def test_the_file_is_where_the_loader_looks(self) -> None:
-        assert (OVERRIDES_DIR / "randolist.toml").is_file()
+        assert path_of("randolist").is_file()

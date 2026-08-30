@@ -198,7 +198,7 @@ reads: DNSM
 ```
 
 The numeric ids are looked up in the extracted data, so `Talent(1, 26)` says which
-talent it is. Add a lookup for another call in `overrides/logic_ids.toml`.
+talent it is. Add a lookup for another call in `overrides/names/logic_ids.toml`.
 
 It is a **rewriter, not an evaluator**: nothing is computed or guessed, and
 anything it cannot simplify is printed unchanged rather than dropped, so the
@@ -259,7 +259,7 @@ our code produced *at the time*, kept because that is the only record of what we
 saw -- 25.7% on top of a 45.6 MB capture.
 
 A build is identified by its bundle hash. **The label is data**: it lives in
-`overrides/versions.toml`, keyed by hash, so renaming a capture edits one line and
+`overrides/archive/versions.toml`, keyed by hash, so renaming a capture edits one line and
 touches no archived byte. `archive/index.json` is in **capture** order, which is
 not label order -- the game was renumbered, so `1.19` is newer than `2.35`.
 
@@ -311,7 +311,7 @@ filename is an item's internal name go to `Item/`, the 112 that are a monster's
 go to `Enemies/`, and a family with a confirmed binding goes to that repository's
 category. The other 76% have no repository behind them, so their folder is
 clustered from the family names instead -- `aBrewBar` and `aBrewBox` under
-`aBrew/` -- and `overrides/asset_groups.toml` overrides that wherever the names
+`aBrew/` -- and `overrides/layout/asset_groups.toml` overrides that wherever the names
 do not say enough, as with the cards (decision 124).
 
 A family needs two members to earn a directory, because 2,377 of the 3,284 have

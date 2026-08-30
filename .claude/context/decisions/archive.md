@@ -95,7 +95,7 @@ any more than a pruned bundle. Measured: one patch redrew 153 files and added
 
 **27 / 88. `sha256` is the identity; the label is data, stored in a table.**
 - Files are named by short hash — `bundles/25daf0ee63c5.js.gz`,
-  `paks/<hash>.pak` — and the label lives in `overrides/versions.toml` keyed by
+  `paks/<hash>.pak` — and the label lives in `overrides/archive/versions.toml` keyed by
   `sha256`, beside the Steam build id and manifest id.
 - **27 was right and the implementation did not honour it.** A capture went to
   `archive/<label>/`, making the label identity in practice, so there was **no way
@@ -269,7 +269,7 @@ everything else under `_other/`.
   - **A group name under three characters is discarded.** Twelve of a hundred
     clusters — `2`, `U`, `M`, `B`, `S`, `R`. A folder called `2` is decision 22 in
     a new place: worse than no folder, because it looks like an answer.
-  - `overrides/asset_groups.toml` is the **one override file that needs no
+  - `overrides/layout/asset_groups.toml` is the **one override file that needs no
     evidence**: a family binding claims the game's data says something and can be
     wrong about the game; a group claims only that you would rather look in one
     place, and can only be wrong about what is useful.

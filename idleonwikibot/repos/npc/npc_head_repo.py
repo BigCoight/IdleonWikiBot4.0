@@ -29,7 +29,7 @@ class NpcHeadRepo(Repository[NpcHead]):
 
     The world is the game's: seven `RANDOlist` entries name which NPCs belong to
     which world, and 97 of the 122 NPCs with dialogue appear in one of them.
-    Everything else is `overrides/npc_heads.toml`.
+    Everything else is `overrides/tables/npc_heads.toml`.
 
     The override is what makes this repository buildable at all: the rest of
     the answer is not in the bundle, and a scrape of the wiki is not something
@@ -64,7 +64,7 @@ class NpcHeadRepo(Repository[NpcHead]):
         for index, listing in enumerate(NPCS_BY_WORLD):
             if index >= len(names):
                 self.version.problem(
-                    f"overrides/enemy_tables.toml names {len(names)} world(s) "
+                    f"overrides/tables/enemy_tables.toml names {len(names)} world(s) "
                     f"but {len(NPCS_BY_WORLD)} hold NPCs"
                 )
                 break

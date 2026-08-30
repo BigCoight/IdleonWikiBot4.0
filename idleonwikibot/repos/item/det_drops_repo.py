@@ -24,7 +24,7 @@ class DetDropsRepo(Repository[DetDrops]):
     card-only entries. Without that filter an item would list the forge and a
     cactus among the things that drop it.
 
-    The fork's name is kept. `overrides/port_map.toml` will only accept a rename
+    The fork's name is kept. `overrides/names/port_map.toml` will only accept a rename
     evidenced by a section both repositories read, and this repository has none:
     it is built entirely from other repositories.
     """

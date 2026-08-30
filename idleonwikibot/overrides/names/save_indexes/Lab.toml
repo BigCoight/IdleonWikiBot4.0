@@ -1,0 +1,34 @@
+# What each numbered slot of `save.Lab` holds.
+#
+# WRITTEN BY CODE: no. Nothing in this project writes this file, so a
+# regeneration cannot touch what you type here. Only `confirmed` binds; a
+# `proposed` entry reaches the deciphered logic only behind
+# `logic --with-proposals`, marked `?` rather than `=`.
+#
+# What evidence an entry needs, how a slot deeper than one bracket is spelled,
+# and why a container never takes its names from a shipped section of the same
+# name: README.md, beside this file.
+
+[[entry]]
+container = "Lab"
+index = 0
+name = "Player coordinates in the lab"
+verdict = "proposed"
+source = "idleon-efficiency"
+evidence = "`lab.playerCords[cordIndex / 2]` is built from `labData[0][cordIndex]` and `labData[0][cordIndex + 1]`, walked two at a time, data/domain/world-4/lab.tsx:399-403."
+
+[[entry]]
+container = "Lab"
+index = 14
+name = "Jewel availability"
+verdict = "proposed"
+source = "idleon-efficiency"
+evidence = "`labData[14].forEach((value, index) => if value == 1 then lab.jewels[index].available = true)`, data/domain/world-4/lab.tsx:405-409."
+
+[[entry]]
+container = "Lab"
+index = 15
+name = "Chips owned"
+verdict = "proposed"
+source = "idleon-efficiency"
+evidence = "`labData[15].forEach((chipCount, index) => lab.chips[index].count = chipCount)`, data/domain/world-4/lab.tsx:416-419."

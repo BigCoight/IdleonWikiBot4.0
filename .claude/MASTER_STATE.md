@@ -76,7 +76,7 @@ lines. This codebase does not need a sweeping restructure. Four specific places 
 | 21 | [One edit per line, and no broken slices](tasks/done/21-changelog-honesty.md) | [dispatch](prompts/done/21-changelog-honesty.md) | **Opus** | M | ✅ **done** | `diff/logic.py` |
 | 22 | [Three fixes: the idle frame, and two changelogs that hide the change](tasks/done/22-idle-off-by-one.md) | [dispatch](prompts/done/22-idle-off-by-one.md) | Sonnet | L | ✅ **done** — 4.25.9, all five criteria | `sprites/animate.py`, `diff/` |
 | 23 | [Wrap a whole rule so the change is findable](tasks/done/23-wrap-whole-rules.md) | — | ~~Sonnet~~ | ~~S~~ | ➡️ **folded into 22**, done with it | — |
-| 24 | [Infer the save slots from what the game writes](tasks/done/24-save-slots-from-writes.md) | [dispatch](prompts/done/24-save-slots-from-writes.md) | **Opus** | L | ✅ **done** — 4.26.0, **595 of 949** proposed, none bound | `core/tools/saves/save_slots.py`, `overrides/save_indexes.toml` |
+| 24 | [Infer the save slots from what the game writes](tasks/done/24-save-slots-from-writes.md) | [dispatch](prompts/done/24-save-slots-from-writes.md) | **Opus** | L | ✅ **done** — 4.26.0, **595 of 949** proposed, none bound | `core/tools/saves/save_slots.py`, `overrides/names/save_indexes/` |
 | 25 | [Proposals you can see, and a suite you can run](tasks/done/25-proposals-and-suite.md) | [dispatch](prompts/done/25-proposals-and-suite.md) | Sonnet | M | ✅ **done** — 4.27.0; suite 63s → 29s | `logic/annotate.py`, `tests/conftest.py` |
 | 26 | [A death frame, a changelog that stays put, a diff that reports noise](tasks/done/26-walk-death-boundary.md) | [dispatch](prompts/done/26-walk-death-boundary.md) | Sonnet | L | ✅ **done** — all five parts | `sprites/`, `diff/`, `cli/` |
 | 27 | [The logic overhaul](tasks/done/27-computed-indices.md) | [dispatch](prompts/done/27-computed-indices.md) | **Opus** | L | ✅ **done** — 4.28.2, five parts (absorbed 28) | `logic/` |
@@ -100,8 +100,8 @@ lines. This codebase does not need a sweeping restructure. Four specific places 
 
 | 13 | [Back-fill the 93 historical bundles](tasks/done/13-historical-backfill.md) | [dispatch](prompts/done/13-historical-backfill.md) | ~~Opus~~ | ~~L~~ | ❌ **cancelled** (decision 71) | `store/`, `archive/`; reads `codefiles/` |
 | 14 | [Archived images are gzip, not PNG](tasks/done/14-blob-decompression.md) | [dispatch](prompts/done/14-blob-decompression.md) | ~~Opus~~ | ~~M~~ | ➡️ **absorbed by 16** (decision 86) | `store/blobs.py`, `store/capture.py`, `extract/pak.py`, `archive/blobs/` |
-| 15 | [Generate the developer question list](tasks/done/15-developer-questions.md) | [dispatch](prompts/done/15-developer-questions.md) | Sonnet | M | ✅ **done** | `core/tools/reports/questions.py` (new), `reports/questions-for-the-developer.md`, `reports/questions-internal.md` (new), `overrides/save_containers.toml` (new), `repos/overrides.py` |
-| 16 | [Archive the game's inputs; build `release`](tasks/done/16-archive-the-bundle.md) | [dispatch](prompts/done/16-archive-the-bundle.md) | **Opus** | L | ✅ **done** 2026-08-26 (absorbed 14; `release` now exists, so step 7 works) | `store/` (new: `versions.py`, `release.py`, `rederive.py`, `images.py`), `extract/images.py` (new), `export/images.py` (new), `cli.py`, `app/`, `diff/assets.py`, `overrides/versions.toml` (new), `changes/` |
+| 15 | [Generate the developer question list](tasks/done/15-developer-questions.md) | [dispatch](prompts/done/15-developer-questions.md) | Sonnet | M | ✅ **done** | `core/tools/reports/questions.py` (new), `reports/questions-for-the-developer.md`, `reports/questions-internal.md` (new), `overrides/names/save_containers.toml` (new), `repos/overrides.py` |
+| 16 | [Archive the game's inputs; build `release`](tasks/done/16-archive-the-bundle.md) | [dispatch](prompts/done/16-archive-the-bundle.md) | **Opus** | L | ✅ **done** 2026-08-26 (absorbed 14; `release` now exists, so step 7 works) | `store/` (new: `versions.py`, `release.py`, `rederive.py`, `images.py`), `extract/images.py` (new), `export/images.py` (new), `cli.py`, `app/`, `diff/assets.py`, `overrides/archive/versions.toml` (new), `changes/` |
 
 Effort: S under an hour, M a session, L more than one session.
 
@@ -518,7 +518,7 @@ Four put to the maintainer, all answered; the reasoning is in
 
 **Now open, and it is a review rather than a question.** 595 save-slot proposals
 in `reports/save-slots.md` and 135 transcribed names in
-`overrides/save_indexes.toml`, none confirmed. Setting `verdict = "confirmed"` on
+`overrides/names/save_indexes/`, none confirmed. Setting `verdict = "confirmed"` on
 an entry is what puts the name into the deciphered logic. 15 of the
 transcriptions name something the write-inference does not, and those are listed
 for a person rather than resolved.
@@ -539,7 +539,7 @@ Five put to the maintainer, all answered; the reasoning is in
 **Still open, and not this task's to close.** Which of the other 120
 `save.<container>` names are caches rather than save state. DNSM and
 `DummyNumbersStatManager` are now recorded as settled in
-`overrides/save_containers.toml`, which is what dropped them off the generated
+`overrides/names/save_containers.toml`, which is what dropped them off the generated
 question list; the remaining 52 are still there.
 
 ### Answered 2026-08-26

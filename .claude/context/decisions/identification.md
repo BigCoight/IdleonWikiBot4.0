@@ -72,7 +72,7 @@ below only where a decision turns on it.
 - Reading by hand caught what a harvester would swallow: `OptLacc[230]` is read
   as a podium count *and* a boolean unlock in one file, so it was left out.
 
-**A slot's name lives in `overrides/save_indexes.toml` with a verdict, and only `confirmed` binds.**
+**A slot's name lives in `overrides/names/save_indexes/` with a verdict, and only `confirmed` binds.**
 - A generated document cannot hold hand-transcribed data without being
   overwritten; a second file would split one subject in two.
 - `tests/test_save_slots.py` asserts the confirmed set is empty, so a bulk
@@ -312,7 +312,7 @@ so for a fortnight after Task 25 made it untrue.
 **131. The `Cards*` families are 1x copies and are left out of the export.**
 - Maintainer: *"only keep the 2Cards… just bad naming on the developer."*
   Nothing in either filename says so, so it is written down in
-  `overrides/scale_families.toml` — the one override file whose evidence is a
+  `overrides/layout/scale_families.toml` — the one override file whose evidence is a
   person rather than the bundle.
 - They stay in the **catalogue** and are named (same split as the 2,244 `_x1`
   files, decision 126): the asset diff reads the catalogue to say what a patch
@@ -370,7 +370,7 @@ decision rather than necessity.
   thresholds drift, and the pair that disagreed would be the one nobody noticed.
 - A verdict is not proof: all twenty samples are world-6 and rift monsters, so a
   long monster falls outside the shape band while cut perfectly — 25 of 97 flagged
-  on shape alone. `overrides/sprite_grids.toml` always wins.
+  on shape alone. `overrides/sprites/sprite_grids.toml` always wins.
 - **A suspect cut is not written.** A monster sliced down the middle is a
   plausible-looking file in place of a real one. `--include-suspect` writes them.
 - **Tried and dropped, do not retry:** column-major frame order (explains 1 sheet
@@ -385,7 +385,7 @@ decision rather than necessity.
 
   | | Rule | on 1.20a |
   | --- | --- | ---: |
-  | 1 | a group in `overrides/sprite_groups.toml` (`Rift`, `Miniboss`) | 9 |
+  | 1 | a group in `overrides/sprites/sprite_groups.toml` (`Rift`, `Miniboss`) | 9 |
   | 2 | the world `MapDataRepo` gives | 112 |
   | 3 | `Companion`, where `CompanionRepo` has the monster | 68 |
   | 4 | `_other` | 30 |
@@ -420,7 +420,7 @@ decision rather than necessity.
   wrong count often still fits).
 
 **140. The sheet a monster is drawn on can be written down, and an entry always wins.**
-- `overrides/sprite_sheets.toml`: `monster` (registration key), `sheet` (stem),
+- `overrides/sprites/sprite_sheets.toml`: `monster` (registration key), `sheet` (stem),
   `note` (evidence). An entry always wins, because the bindings worth writing are
   the ones the derived answer gets wrong — a gap-fill-only file could never have
   corrected the 58.
@@ -528,8 +528,8 @@ dying:   setCurrentFrame(0 | this._DeathFrame)
 
 **Task 15's rules that outlived the build:**
 - Generates the save-slot and ragged-index sections only.
-- Verdicts persist in `overrides/save_containers.toml` and
-  `overrides/section_indexes.toml`, read live rather than trusting a report.
+- Verdicts persist in `overrides/names/save_containers.toml` and
+  `overrides/names/section_indexes/`, read live rather than trusting a report.
 - **A shared section name never silently resolves a save container** (76) — it is
   reported as a caveat, never used to drop a question.
 - `reports/questions-internal.md` shares the same pass, so the two cannot drift.

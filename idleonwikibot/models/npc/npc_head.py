@@ -11,7 +11,7 @@ class NpcHead(Model):
 
     Only ``world`` is in the game's data, worked out from the seven `RANDOlist`
     entries that group NPCs by world. Everything else comes from
-    `overrides/npc_heads.toml`: `location` and `kind` from the wiki, and the
+    `overrides/tables/npc_heads.toml`: `location` and `kind` from the wiki, and the
     three joke fields from a published table, which is the only record of them:
     they were rolled once with an unseeded generator and cannot be reproduced.
 

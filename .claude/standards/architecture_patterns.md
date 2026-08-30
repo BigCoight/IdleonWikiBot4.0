@@ -99,7 +99,7 @@ Two conventions carry a lot of weight here:
   `TowerInfo` are *both* save attributes and shipped tables, and the index
   annotator would otherwise label a player's research levels with a table's
   meaning.
-- **Annotation resolvers** (`overrides/logic_ids.toml`) turn `Companions(31)` into
+- **Annotation resolvers** (`overrides/names/logic_ids.toml`) turn `Companions(31)` into
   `Companions(31 = Wild Boar)`. Every resolver is verified two ways before being
   added: the call name matches the section, and every index the logic actually uses
   falls inside it. `MainframeBonus` passes the first and fails the second, so it is

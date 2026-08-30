@@ -1,0 +1,21 @@
+# The six colosseums, in the order `ColosseumInfo` and `ColosseumWaves` list them.
+#
+# Neither section carries a name. 3.0 held these in `helpers/Constants.py` as
+# `COLNAMES`, with three trailing `NYI` entries for slots the game does not
+# ship; only the six real ones are here, and `ColosseumRepo` reports a count
+# that no longer matches rather than leaving one unnamed.
+#
+# Order is significant -- a colosseum is its row's position -- so append, never
+# insert. From the wiki.
+#
+# WRITTEN BY CODE: no. Nothing in this project writes this file; a
+# regeneration cannot touch what you type here.
+
+names = [
+  "Dewdrop",
+  "Sandstone",
+  "Chillsnap",
+  "Astro",
+  "Molten",
+  "Whimsical",
+]

@@ -10,6 +10,8 @@ bundle. One session-scoped fixture makes it once.
 
 from __future__ import annotations
 
+import shutil
+from collections.abc import Iterable, Mapping
 from pathlib import Path
 
 import pytest
@@ -33,7 +35,7 @@ def newest_capture_label() -> str:
     capture's worth of test data, not thirty tests.
 
     Session-scoped: ``Archive().entries()`` reads and parses
-    ``archive/index.json`` plus ``overrides/versions.toml`` fresh each call,
+    ``archive/index.json`` plus ``overrides/archive/versions.toml`` fresh each call,
     and nothing a test does to the returned label should change what a later
     test sees.
 
@@ -110,3 +112,53 @@ def real_decipherer(newest_capture_label: str) -> Decipherer:
         return Decipherer(newest_capture_label)
     except (GameNotFound, FileNotFoundError, OSError):  # pragma: no cover
         pytest.skip("game bundle not available")
+
+
+def fake_overrides(
+    root: Path,
+    *,
+    copy: Iterable[str] = (),
+    write: Mapping[str, str] | None = None,
+) -> Path:
+    """Build a stand-in ``overrides/`` tree under ``root``, folders and all.
+
+    A test that fakes one override file has to put it where
+    :func:`repos.overrides.path_of` will look, which is inside the folder its
+    stem is declared in. Doing that by hand in each test means every test knows
+    the layout, and the day a file moves folders they all break at once for a
+    reason none of them is about.
+
+    Args:
+        root: Directory to build under. ``root / "overrides"`` is created.
+        copy: Stems to copy from the real tree, unchanged. A split stem copies
+            its whole directory.
+        write: Stem to file contents, for the ones a test is inventing. A split
+            stem's text is written as a single file inside its directory, which
+            reads back the same way.
+
+    Returns:
+        The fake ``overrides`` directory, ready to monkeypatch over
+        ``repos.overrides.OVERRIDES_DIR``.
+    """
+    from idleonwikibot.repos import overrides as table
+
+    fake = root / "overrides"
+    fake.mkdir(exist_ok=True)
+    for stem in copy:
+        source = table.path_of(stem)
+        target = fake / table.FOLDER_OF[stem] / source.name
+        target.parent.mkdir(parents=True, exist_ok=True)
+        if source.is_dir():
+            shutil.copytree(source, target, dirs_exist_ok=True)
+        elif source.exists():
+            shutil.copy(source, target)
+    for stem, text in (write or {}).items():
+        folder = fake / table.FOLDER_OF[stem]
+        if stem in table.SPLIT_STEMS:
+            folder = folder / stem
+            target = folder / "written.toml"
+        else:
+            target = folder / f"{stem}.toml"
+        folder.mkdir(parents=True, exist_ok=True)
+        target.write_text(text, encoding="utf-8")
+    return fake

@@ -78,7 +78,7 @@ def _flag(value: Any) -> Any:
 
 
 #: Words the game writes into a numeric cell to mean "nothing here". Distinct from
-#: the placeholder *row* names in overrides/placeholders.toml: this is about a
+#: the placeholder *row* names in overrides/layout/placeholders.toml: this is about a
 #: single empty cell, that is about a whole row being padding.
 #:
 #: ``f`` is the game's own, not an artefact of reading it: the bundle ships

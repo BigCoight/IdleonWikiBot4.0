@@ -8,7 +8,7 @@ Deriving a build's name rests on that measurement, and these tests pin it.
 
 The dangerous half is the lettering, so most of this file is about when it is
 *refused*. A wrong letter is a claim about where a build sits in the sequence,
-`overrides/versions.toml`'s file order **is** that sequence, and the changelog
+`overrides/archive/versions.toml`'s file order **is** that sequence, and the changelog
 reads it -- so a mislettered capture silently reorders what came before what, in
 the one directory nothing can regenerate.
 """

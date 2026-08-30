@@ -1,0 +1,132 @@
+# What each entry of the ragged section `Research` holds.
+#
+# WRITTEN BY CODE: yes. `core.tools.reports.index_atlas` writes this file, and
+# it MERGES -- every entry already here is kept exactly as written, including
+# ones the run could have named itself. Comments between entries are not: the
+# writer rebuilds the file from this header and the entries, so a note you want
+# kept goes in the header or in `note = "..."` on the entry.
+#
+# What evidence an entry needs, and what `rule`, `function` and `content` mean:
+# README.md, beside this file.
+
+[[entry]]
+section = "Research"
+index = 5
+name = "Grid_Bonus"
+evidence = "rule"
+
+[[entry]]
+section = "Research"
+index = 9
+name = "TotalTiles"
+evidence = "rule"
+
+[[entry]]
+section = "Research"
+index = 10
+name = "MineheadID"
+evidence = "rule"
+
+[[entry]]
+section = "Research"
+index = 20
+name = "BonusQTY"
+evidence = "rule"
+
+[[entry]]
+section = "Research"
+index = 25
+name = "StickerBonus"
+evidence = "rule"
+
+[[entry]]
+section = "Research"
+index = 26
+name = "VaultUpgMaxLV"
+evidence = "rule"
+
+[[entry]]
+section = "Research"
+index = 27
+name = "Glimbo_CanAfford"
+evidence = "rule"
+
+[[entry]]
+section = "Research"
+index = 28
+name = "Glimbo_Cost"
+evidence = "rule"
+
+[[entry]]
+section = "Research"
+index = 29
+name = "VaultUpgMaxLV"
+evidence = "rule"
+
+[[entry]]
+section = "Research"
+index = 30
+name = "SushiNames"
+evidence = "content"
+note = "63 sushi names -- Fish_Eggs, Eggroll, Egg_Maki, Sashimi -- the same length as the five other sushi rows beside it. No logic rule reads it."
+
+[[entry]]
+section = "Research"
+index = 32
+name = "UpgCost"
+evidence = "rule"
+
+[[entry]]
+section = "Research"
+index = 33
+name = "KnowledgeBonusTOT"
+evidence = "rule"
+
+[[entry]]
+section = "Research"
+index = 34
+name = "KnowledgeBonusTOT"
+evidence = "rule"
+
+[[entry]]
+section = "Research"
+index = 35
+name = "KnowledgeBonusSpecific"
+evidence = "rule"
+
+[[entry]]
+section = "Research"
+index = 36
+name = "SushiUnlockBonus"
+evidence = "content"
+note = "63 bonus descriptions, one per sushi, each naming a Research or Minehead effect. No logic rule reads it."
+
+[[entry]]
+section = "Research"
+index = 37
+name = "SushiStuff"
+evidence = "function"
+
+[[entry]]
+section = "Research"
+index = 39
+name = "Button_Task"
+evidence = "rule"
+
+[[entry]]
+section = "Research"
+index = 41
+name = "StatueBon"
+evidence = "rule"
+
+[[entry]]
+section = "Research"
+index = 42
+name = "StatueBon"
+evidence = "rule"
+
+[[entry]]
+section = "Research"
+index = 43
+name = "ArmoryUpgCost"
+evidence = "rule"

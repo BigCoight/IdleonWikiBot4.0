@@ -1,0 +1,58 @@
+# What each numbered slot of `save.Refinery` holds.
+#
+# WRITTEN BY CODE: no. Nothing in this project writes this file, so a
+# regeneration cannot touch what you type here. Only `confirmed` binds; a
+# `proposed` entry reaches the deciphered logic only behind
+# `logic --with-proposals`, marked `?` rather than `=`.
+#
+# What evidence an entry needs, how a slot deeper than one bracket is spelled,
+# and why a container never takes its names from a shipped section of the same
+# name: README.md, beside this file.
+
+[[entry]]
+container = "Refinery"
+path = [0, 0]
+name = "Salts unlocked"
+verdict = "proposed"
+source = "idleon-efficiency"
+evidence = "`const unlockedSalts = refineryData[0][0]`, then used as the loop bound over the salts, data/domain/world-3/construction/refinery.tsx:174 and :185."
+
+[[entry]]
+container = "Refinery"
+path = [0, 1]
+name = "Combustion cycle time elapsed"
+verdict = "proposed"
+source = "idleon-efficiency"
+evidence = "`refinery.cycleInfo[Combustion].timePast = refineryData[0][1]`, data/domain/world-3/construction/refinery.tsx:176."
+
+[[entry]]
+container = "Refinery"
+path = [0, 2]
+name = "Synthesis cycle time elapsed"
+verdict = "proposed"
+source = "idleon-efficiency"
+evidence = "`refinery.cycleInfo[Synthesis].timePast = refineryData[0][2]`, data/domain/world-3/construction/refinery.tsx:177."
+
+[[entry]]
+container = "Refinery"
+path = [0, 3]
+name = "Polymerization cycle time elapsed"
+verdict = "proposed"
+source = "idleon-efficiency"
+evidence = "`refinery.cycleInfo[Polymerization].timePast = refineryData[0][3]`, data/domain/world-3/construction/refinery.tsx:178."
+
+[[entry]]
+container = "Refinery"
+index = 1
+name = "Stored salt names"
+verdict = "proposed"
+source = "idleon-efficiency"
+evidence = "`refineryData[1].forEach((salt, index) => new RefineryStorage(salt, ...))`, skipping `Blank`, data/domain/world-3/construction/refinery.tsx:179-181."
+
+[[entry]]
+container = "Refinery"
+index = 2
+name = "Stored salt quantities"
+verdict = "proposed"
+source = "idleon-efficiency"
+evidence = "`new RefineryStorage(salt, refineryData[2][index])`, data/domain/world-3/construction/refinery.tsx:181."

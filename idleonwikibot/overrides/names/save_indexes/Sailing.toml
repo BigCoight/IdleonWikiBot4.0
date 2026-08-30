@@ -1,0 +1,50 @@
+# What each numbered slot of `save.Sailing` holds.
+#
+# WRITTEN BY CODE: no. Nothing in this project writes this file, so a
+# regeneration cannot touch what you type here. Only `confirmed` binds; a
+# `proposed` entry reaches the deciphered logic only behind
+# `logic --with-proposals`, marked `?` rather than `=`.
+#
+# What evidence an entry needs, how a slot deeper than one bracket is spelled,
+# and why a container never takes its names from a shipped section of the same
+# name: README.md, beside this file.
+
+[[entry]]
+container = "Sailing"
+index = 0
+name = "Island discovery progress"
+verdict = "proposed"
+source = "idleon-efficiency"
+evidence = "`island.discoverProgress = sailingData[0][island.index]`, with -1 meaning discovered, data/domain/world-5/sailing/sailing.tsx:340 and :354."
+
+[[entry]]
+container = "Sailing"
+index = 1
+name = "Sailing loot"
+verdict = "proposed"
+source = "idleon-efficiency"
+evidence = "`sailing.loot = sailingData[1]`, data/domain/world-5/sailing/sailing.tsx:330."
+
+[[entry]]
+container = "Sailing"
+path = [2, 0]
+name = "Highest captain slot unlocked"
+verdict = "proposed"
+source = "idleon-efficiency"
+evidence = "`sailing.captainsUnlocked = Math.round(sailingData[2][0] + 1)`, data/domain/world-5/sailing/sailing.tsx:358. The slot is one less than the count -- the `+ 1` is in the reader, not in the save."
+
+[[entry]]
+container = "Sailing"
+path = [2, 1]
+name = "Highest boat slot unlocked"
+verdict = "proposed"
+source = "idleon-efficiency"
+evidence = "`sailing.boatsUnlocked = Math.round(sailingData[2][1] + 1)`, data/domain/world-5/sailing/sailing.tsx:359. One less than the count, as above."
+
+[[entry]]
+container = "Sailing"
+index = 3
+name = "Artifact status"
+verdict = "proposed"
+source = "idleon-efficiency"
+evidence = "`sailingData[3].forEach((artifact, index) => sailing.artifacts[index].updateStatus(artifact))`, data/domain/world-5/sailing/sailing.tsx:333."

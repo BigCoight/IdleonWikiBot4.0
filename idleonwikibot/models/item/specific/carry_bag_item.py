@@ -17,7 +17,7 @@ class CarryBagItem(DescItem):
     The item's own description lines are empty. What a bag does is in two other
     columns -- its ``Class`` says which materials it covers, its equip level says
     the new capacity -- and the sentence a player reads is assembled from them.
-    The material lists are in `overrides/item_tables.toml`; the game only ever
+    The material lists are in `overrides/tables/item_tables.toml`; the game only ever
     names the category.
     """
 
@@ -40,7 +40,7 @@ class CarryBagItem(DescItem):
         if holds is None:
             raise ValueError(
                 f"Carry bag {definition.detail.internal_name!r} is for "
-                f"{category!r}, which overrides/item_tables.toml does not list"
+                f"{category!r}, which overrides/tables/item_tables.toml does not list"
             )
         return (
             "Hold down on this bag to increase the Carry Capacity of the "

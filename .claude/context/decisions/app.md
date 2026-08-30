@@ -245,7 +245,7 @@ them something that has gone wrong:
   therefore reported **`1.00a -> 1.00`**, and `update` would have compared the next
   patch against the oldest capture in the archive.
 - **The labels are not an order either** — `1.19` is newer than `2.35`. But
-  `overrides/versions.toml` is written oldest first and `record` appends, so **its
+  `overrides/archive/versions.toml` is written oldest first and `record` appends, so **its
   file order is the build order.** `Archive.in_build_order` reads it.
 - A capture the table has never named **sorts after everything it has**, because it
   has no place in the sequence until somebody gives it one.
@@ -315,7 +315,7 @@ them something that has gone wrong:
   raised and dropped: 11 of the 12 are rewritten on every run, so they leave the
   *package* dirty in git where they used to leave only `docs/`. That cost is real
   and it is smaller than the name is worth -- decision 100 already had to give
-  `overrides/versions.toml` a header explaining that something writes it,
+  `overrides/archive/versions.toml` a header explaining that something writes it,
   *"otherwise the next worker assumes the directory's convention"*, and a folder
   called `reports/` cannot be mistaken for hand-maintained source. Its README
   names which tool writes which file.
@@ -400,7 +400,7 @@ follow."* Five rules, signed off before implementation.
 - **Lettering is refused here where `update` does it silently.** `update` reads
   the *installed* build, which is by definition the newest thing Steam has, so
   "the next unused letter" is a fact. A directory extracted out of order could
-  sit anywhere in the sequence, and `overrides/versions.toml`'s file order **is**
+  sit anywhere in the sequence, and `overrides/archive/versions.toml`'s file order **is**
   the build order `Archive.in_build_order` reads -- so a wrong letter silently
   reorders what the changelog thinks came before what. It stops and names both
   ways out. Naming a build is one typed argument; un-naming it is not possible.

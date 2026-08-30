@@ -84,7 +84,9 @@ class TestTheOverrideFile:
         overrides.sprite_grids.cache_clear()
         overrides.unfilled_grids.cache_clear()
         overrides.load.cache_clear()
-        (tmp_path / "sprite_grids.toml").write_text(body, encoding="utf-8")
+        folder = tmp_path / overrides.FOLDER_OF["sprite_grids"]
+        folder.mkdir(parents=True, exist_ok=True)
+        (folder / "sprite_grids.toml").write_text(body, encoding="utf-8")
         original = overrides.OVERRIDES_DIR
         overrides.OVERRIDES_DIR = tmp_path
         return original
@@ -561,8 +563,8 @@ class TestTheSheetsThatAreNotNamed:
         page = write_report("1.20a", self._result(238), tmp_path / "grids.md").read_text(
             encoding="utf-8"
         )
-        assert "no entry in `overrides/sprite_grids.toml` will help" in page
-        assert "`overrides/sprite_sheets.toml`" in page
+        assert "no entry in `overrides/sprites/sprite_grids.toml` will help" in page
+        assert "`overrides/sprites/sprite_sheets.toml`" in page
 
     def test_nothing_is_said_when_every_sheet_is_named(self, tmp_path: Path) -> None:
         # The section is not a permanent fixture: once the records are read
@@ -575,7 +577,7 @@ class TestTheSheetsThatAreNotNamed:
 
 
 class TestTheSheetsBoundByHand:
-    """`overrides/sprite_sheets.toml`: which picture a monster is drawn on.
+    """`overrides/sprites/sprite_sheets.toml`: which picture a monster is drawn on.
 
     The game says this only by position, and the reader that counts those
     positions has already lost its place once. This file is where

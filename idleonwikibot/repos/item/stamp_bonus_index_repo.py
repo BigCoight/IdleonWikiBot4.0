@@ -13,7 +13,7 @@ class StampBonusIndexRepo(Repository[StampBonusIndex]):
     """`StampBonusIndex`, keyed by book and position.
 
     The section is three lists and names none of them, so the books come from
-    `overrides/item_tables.toml` by position -- the same table and the same
+    `overrides/tables/item_tables.toml` by position -- the same table and the same
     order `StampDescriptionRepo` reads, because a second list of book names is a
     second list to go stale. A fourth list appearing is reported rather than
     numbered.
@@ -32,14 +32,14 @@ class StampBonusIndexRepo(Repository[StampBonusIndex]):
         if len(groups) != len(books):
             self.version.problem(
                 f"StampBonusIndex holds {len(groups)} list(s) but "
-                f"overrides/item_tables.toml names {len(books)} stamp book(s): "
+                f"overrides/tables/item_tables.toml names {len(books)} stamp book(s): "
                 f"{', '.join(books)}"
             )
         for position, keys in enumerate(groups):
             if position >= len(books):
                 self.version.problem(
                     f"StampBonusIndex[{position}] has no book name; add one to "
-                    f"overrides/item_tables.toml"
+                    f"overrides/tables/item_tables.toml"
                 )
                 continue
             book = books[position]

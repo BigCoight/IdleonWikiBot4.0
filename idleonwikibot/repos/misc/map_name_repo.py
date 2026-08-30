@@ -6,7 +6,7 @@ from idleonwikibot.models.misc.map_name import MapName
 from idleonwikibot.repos.base import Repository
 
 #: The internal name the game pads unused map slots with. It is not in
-#: `overrides/placeholders.toml`: a single letter is too easy a match to put in
+#: `overrides/layout/placeholders.toml`: a single letter is too easy a match to put in
 #: a list applied to every repository in the tree, so it is recognised here.
 PADDING = "Z"
 

@@ -18,7 +18,7 @@ Three kinds of evidence, and the difference between them matters:
 So nothing here writes a binding. This module gathers the evidence;
 :mod:`asset_family_report` turns it into ``reports/asset-families.md``, ranked by
 how much evidence there is, for a human to confirm into
-``overrides/asset_families.toml``. Confirmed bindings are never re-proposed, and
+``overrides/names/asset_families.toml``. Confirmed bindings are never re-proposed, and
 the two halves are separate modules so that boundary stays visible.
 """
 

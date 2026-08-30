@@ -1,0 +1,58 @@
+# What each numbered slot of `save.Summon` holds.
+#
+# WRITTEN BY CODE: no. Nothing in this project writes this file, so a
+# regeneration cannot touch what you type here. Only `confirmed` binds; a
+# `proposed` entry reaches the deciphered logic only behind
+# `logic --with-proposals`, marked `?` rather than `=`.
+#
+# What evidence an entry needs, how a slot deeper than one bracket is spelled,
+# and why a container never takes its names from a shipped section of the same
+# name: README.md, beside this file.
+
+[[entry]]
+container = "Summon"
+index = 0
+name = "Summoning upgrade levels"
+verdict = "proposed"
+source = "idleon-efficiency"
+evidence = "`summoningData[0][base.index]` passed as each upgrade level, data/domain/world-6/summoning.tsx:422."
+
+[[entry]]
+container = "Summon"
+index = 1
+name = "Summoning battles won"
+verdict = "proposed"
+source = "idleon-efficiency"
+evidence = "`const wonBattles = summoningData[1] as string[]`, matched against enemy ids, data/domain/world-6/summoning.tsx:460."
+
+[[entry]]
+container = "Summon"
+index = 2
+name = "Summoning essences"
+verdict = "proposed"
+source = "idleon-efficiency"
+evidence = "`const essences = summoningData[2]`, data/domain/world-6/summoning.tsx:495."
+
+[[entry]]
+container = "Summon"
+path = [3, 0]
+name = "Summoning battle current health"
+verdict = "proposed"
+source = "idleon-efficiency"
+evidence = "`summoning.summonBattles.currentHealth = summoningData[3][0]`, data/domain/world-6/summoning.tsx:574."
+
+[[entry]]
+container = "Summon"
+path = [3, 2]
+name = "Summoning battle maximum health"
+verdict = "proposed"
+source = "idleon-efficiency"
+evidence = "`summoning.summonBattles.maxHealth = summoningData[3][2]`, data/domain/world-6/summoning.tsx:575."
+
+[[entry]]
+container = "Summon"
+index = 4
+name = "Summoning familiar"
+verdict = "proposed"
+source = "idleon-efficiency"
+evidence = "`summoning.summonFamiliarRaw = summoningData[4]`, data/domain/world-6/summoning.tsx:577."

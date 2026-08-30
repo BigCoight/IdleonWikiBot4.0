@@ -1,0 +1,149 @@
+# What each numbered slot of `save.Spelunk` holds.
+#
+# Save key `Spelunk`. The player's spelunking progress, not the
+# shipped `Spelunky` table. The same warning as `Holes` applies.
+#
+# WRITTEN BY CODE: no. Nothing in this project writes this file, so a
+# regeneration cannot touch what you type here. Only `confirmed` binds; a
+# `proposed` entry reaches the deciphered logic only behind
+# `logic --with-proposals`, marked `?` rather than `=`.
+#
+# What evidence an entry needs, how a slot deeper than one bracket is spelled,
+# and why a container never takes its names from a shipped section of the same
+# name: README.md, beside this file.
+
+[[entry]]
+container = "Spelunk"
+index = 9
+name = "Palette levels"
+verdict = "proposed"
+source = "idleon-efficiency"
+evidence = "`const paletteLevels = spelunkingData[9]`, data/domain/world-5/gaming.tsx:233."
+
+[[entry]]
+container = "Spelunk"
+index = 11
+name = "Big fish levels"
+verdict = "proposed"
+source = "idleon-efficiency"
+evidence = "`const bigFishLevels = spelunkingData[11]`, data/domain/world-7/bigFish.tsx:56."
+
+[[entry]]
+container = "Spelunk"
+index = 0
+name = "Spelunking tunnel unlocks"
+verdict = "proposed"
+source = "idleon-efficiency"
+evidence = "`tunnel.unlocked = spelunkingData[0][tunnel.index] > 0`, data/domain/world-7/spelunking.tsx:112. data/domain/world-5/gaming.tsx:239 gates a palette bonus on `spelunkingData[0]?.[8] >= 1`, which is the same row read one tunnel deep."
+
+[[entry]]
+container = "Spelunk"
+index = 1
+name = "Best depth per tunnel"
+verdict = "proposed"
+source = "idleon-efficiency"
+evidence = "`tunnel.bestDepth = spelunkingData[1][tunnel.index]`, data/domain/world-7/spelunking.tsx:113."
+
+[[entry]]
+container = "Spelunk"
+index = 2
+name = "Biggest haul per tunnel"
+verdict = "proposed"
+source = "idleon-efficiency"
+evidence = "`tunnel.biggestHaul = spelunkingData[2][tunnel.index]`, data/domain/world-7/spelunking.tsx:114."
+
+[[entry]]
+container = "Spelunk"
+index = 3
+name = "Spelunking stamina"
+verdict = "proposed"
+source = "idleon-efficiency"
+evidence = "`spelunking.stamina[index] = spelunkingData[3][index]`, data/domain/world-7/spelunking.tsx:121."
+
+[[entry]]
+container = "Spelunk"
+index = 4
+name = "Spelunking currencies"
+verdict = "proposed"
+source = "idleon-efficiency"
+evidence = "Read as a list of currencies in three files: `const spelunkCurrencies = spelunkingData[4]`, data/domain/world-7/spelunking.tsx:129, data/domain/world-7/coralReef.tsx:74 and data/domain/world-7/dancingCoral.tsx:62."
+
+[[entry]]
+container = "Spelunk"
+path = [4, 0]
+name = "Amber owned"
+verdict = "proposed"
+source = "idleon-efficiency"
+evidence = "`spelunking.ownedAmber = spelunkCurrencies[0]`, data/domain/world-7/spelunking.tsx:131."
+
+[[entry]]
+container = "Spelunk"
+path = [4, 5]
+name = "Coral owned"
+verdict = "proposed"
+source = "idleon-efficiency"
+evidence = "`coralReef.ownedCoral = spelunkCurrencies[5]`, data/domain/world-7/coralReef.tsx:76."
+
+[[entry]]
+container = "Spelunk"
+path = [4, 6]
+name = "Dancing Coral bonuses purchased"
+verdict = "proposed"
+source = "idleon-efficiency"
+evidence = "`const buyingProgress = spelunkCurrencies[6]`, then `bonus.purchased = bonus.index < buyingProgress`, data/domain/world-7/dancingCoral.tsx:64."
+
+[[entry]]
+container = "Spelunk"
+index = 5
+name = "Spelunking upgrade levels"
+verdict = "proposed"
+source = "idleon-efficiency"
+evidence = "`upgrade.level = spelunkingData[5][upgrade.index]`, data/domain/world-7/spelunking.tsx:125. The next line reads -1 as locked rather than as level -1."
+
+[[entry]]
+container = "Spelunk"
+index = 6
+name = "Discoveries made"
+verdict = "proposed"
+source = "idleon-efficiency"
+evidence = "`const discoveriesMade = spelunkingData[6] as string[]`, data/domain/world-7/spelunking.tsx:108."
+
+[[entry]]
+container = "Spelunk"
+index = 12
+name = "Coral Reef upgrade unlocks"
+verdict = "proposed"
+source = "idleon-efficiency"
+evidence = "`const coralReefUnlocked = spelunkingData[12]`, then `upgrade.unlocked = coralReefUnlocked[upgrade.index] == 1`, data/domain/world-7/coralReef.tsx:66 and :71."
+
+[[entry]]
+container = "Spelunk"
+index = 13
+name = "Coral Reef upgrade levels"
+verdict = "proposed"
+source = "idleon-efficiency"
+evidence = "`const coralReefLevels = spelunkingData[13]`, then `upgrade.level = coralReefLevels[upgrade.index]`, data/domain/world-7/coralReef.tsx:67 and :70."
+
+[[entry]]
+container = "Spelunk"
+path = [13, 2]
+name = "Tome epilogue bonuses unlocked"
+verdict = "proposed"
+source = "idleon-efficiency"
+evidence = "`const spelunkEpilogUnlocks = spelunk[13][2]`, then `bonus.unlocked = spelunkEpilogUnlocks > bonus.index`, data/domain/world-4/tome.tsx:279. This is one cell of the Coral Reef level row above, not the row."
+
+[[entry]]
+container = "Spelunk"
+index = 18
+name = "Legend talent levels"
+verdict = "proposed"
+source = "idleon-efficiency"
+evidence = "`const legendTalentsLevels = spelunkingData[18]`, data/domain/world-7/legendTalents.tsx:83."
+
+[[entry]]
+container = "Spelunk"
+index = 45
+name = "Zenith Market bonus levels"
+verdict = "proposed"
+source = "idleon-efficiency"
+evidence = "`const zenithMarketLevels = spelunkingData[45]`, data/domain/world-7/zenithShop.tsx:66."

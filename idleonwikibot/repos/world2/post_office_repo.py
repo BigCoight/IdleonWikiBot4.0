@@ -43,7 +43,7 @@ class PostOfficeRepo(Repository[PostOffice]):
         if len(names) != len(groups):
             self.version.problem(
                 f"PostOfficePossibleOrders holds {len(groups)} box(es) but "
-                f"overrides/post_offices.toml names {len(names)}"
+                f"overrides/tables/post_offices.toml names {len(names)}"
             )
 
         for index, group in enumerate(groups):

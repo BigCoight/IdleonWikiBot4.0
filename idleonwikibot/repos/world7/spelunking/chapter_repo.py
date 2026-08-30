@@ -14,7 +14,7 @@ class ChapterRepo(Repository[SpelunkingChapter]):
     """`SpelunkChapters`, one entry per chapter.
 
     The section carries no names, so a chapter is its group's position and the
-    name comes from `overrides/spelunking_chapters.toml`. The count is checked:
+    name comes from `overrides/tables/spelunking_chapters.toml`. The count is checked:
     a chapter added to the game would otherwise be published unnamed, or worse,
     under the name of the one before it.
     """
@@ -29,7 +29,7 @@ class ChapterRepo(Repository[SpelunkingChapter]):
         if len(names) != len(groups):
             self.version.problem(
                 f"SpelunkChapters holds {len(groups)} chapter(s) but "
-                f"overrides/spelunking_chapters.toml names {len(names)}"
+                f"overrides/tables/spelunking_chapters.toml names {len(names)}"
             )
 
         for index, rows in enumerate(groups):

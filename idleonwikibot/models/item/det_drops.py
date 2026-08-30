@@ -33,7 +33,7 @@ class DetDrops(Model):
     The drop tables answer "what does this monster drop"; this is the same data
     read the other way, which is what an item's wiki page shows. The name is the
     fork's and is kept because renaming a repository with no section of its own
-    cannot be evidenced the way `overrides/port_map.toml` requires.
+    cannot be evidenced the way `overrides/names/port_map.toml` requires.
     """
 
     item: str
