@@ -11,8 +11,7 @@ that possible?"* And: *"we should have a new folder, somewhere in generated that
 gives me the new logic functions, new images, new sprites, whatever is new in the
 patch."*
 
-**Yes — and half the colour already works, on a path that did not fire once on
-this patch.**
+**Yes. The marking scheme is settled below; the rule itself becomes the address.**
 
 ---
 
@@ -75,51 +74,82 @@ So the information exists. It is not reaching the page.
 
 ---
 
-## Part A — every edit carries where it happened
+## Part A and B — the rule prints below the details, marked in place
 
-**`EditLine` gains a location, and it is assembled on the structure, not in the
-renderers.** Its own module says why: *"a page note is content, and building it
-in each renderer is how two renderers come to say different things."*
+**Settled with the maintainer, 2026-08-30. Implement it; the question round is
+for what implementing it turns up.**
 
-**What "where" may say is limited by what can be proved**, and this is the whole
-judgement in the task:
+**The rule is the address.** Print the whole rule under the edit bullets with the
+changed parts marked where they sit, and no bullet needs to say "in the third
+branch" — the reader sees it. That dissolves the location problem rather than
+solving it, and it is why this is one part and not two.
 
-- **The enclosing branch, when the rule has branches** — `if …`, `elif …`, `else`
-  — is derivable from the wrapped rule and is what a reader wants.
-- **A line number is not an address.** The rule is re-wrapped for display, so a
-  line number describes our layout rather than the game's rule, and it changes
-  when the wrapping does.
-- **Do not invent a location you cannot prove.** Where the enclosing structure is
-  not derivable, say the count and say nothing else — which is exactly what the
-  page does today, and is correct in that case.
+### The marking
 
-**Collapse a count that is one edit repeated by the compiler.** Nine occurrences
-across three branches of a repeated ternary is three places, not nine. If that
-cannot be established for a given rule, report the occurrence count **and say it
-counts occurrences**, so a reader is not told three things happened when nine
-strings moved.
+**Not git's `+`/`-` gutter.** The maintainer, explicitly. The marks go on the
+text itself, in place, so the rule still reads as the rule.
 
-## Part B — colour, and what each format can actually carry
+| State | Markdown | Colour |
+| --- | --- | --- |
+| **removed** | `~~struck through~~` | none needed |
+| **new** | `**bold**` | green |
+| **changed** | `_italic_` | red |
 
-**The app**: all three colours are free. It renders HTML and already has the
-tokens.
+**Strikethrough carries "removed" on its own, everywhere, which is what frees the
+two colours.** That was the maintainer's move and it is what makes the scheme
+work in a renderer with no colour at all.
 
-**Markdown**: a ` ```diff ` fence has **two** colours — green for `+`, red for
-`-`. There is no third. A "changed" edit is a removal and an addition, which is
-how a diff fence represents it anyway, so *green and red may be the honest
-answer for markdown* and orange may be an app-only third state.
+Colour is added on top with `<span style="color:…">` wrapping the emphasis:
 
-**The terminal**: ANSI carries all three.
+```
+* <span style="color:#2da44e">**cache.DNSM.SailzCR**</span>
+```
 
-**This is a question for the maintainer, with real output in front of them**, not
-a call to make quietly. Show the same edit rendered every way being considered —
-diff fence, HTML with three colours, and whatever is proposed for a "changed"
-term in markdown.
+**Belt and braces, deliberately.** `generated/exported/latest/changelog/` is
+tracked and pushed, and **GitHub strips `style` attributes** — so on GitHub the
+span is inert and the bold still says "new". In a local viewer, Obsidian or
+MediaWiki both land. **Nothing is ever invisible in any renderer**, which is the
+property being bought.
 
-**One format must not invent a distinction another cannot show.** If markdown
-cannot say "changed", then "changed" is not a kind the structure carries; it is
-two edits the app happens to draw together. Decide that on the structure, not per
-renderer.
+### Where it goes
+
+Below the existing edit details, **inside a `<details>` block that starts
+folded**:
+
+```
+### `BoatUpgCostQty`
+
+- **Added** cache.DNSM.SailzCR, multiplicative
+
+<details><summary>the whole rule</summary>
+
+…the rule, highlights intact…
+
+</details>
+```
+
+`BoatUpgCostQty` is about 90 lines and eight rules changed on this patch, so
+printing them all open makes the page a wall. Folded, the page stays scannable
+and one click gives the whole formula. `<details>` works on GitHub, and in a
+plain-text read it is a section to scroll past.
+
+**Once per rule, not once per edit.** A rule with three edits prints once with
+all three marked.
+
+### The app and the terminal
+
+**Real colour, no `<span>`, no `<details>`.** The app has the tokens and can show
+the rule open beside the details; the terminal has ANSI. **The marking is content
+and lives on the structure; how it is drawn is each renderer's business** — which
+is what `diff/changelog.py`'s own docstring already says.
+
+### What this does not excuse
+
+**The count is still wrong and still has to be fixed.** *"9 times"* on
+`BoatUpgCostQty` is three branches × a ternary the compiler writes three times.
+Showing the rule makes the nine visible; it does not make nine true. Collapse a
+count that is one edit repeated by the compiler, or **report the number and say
+it counts occurrences.**
 
 ## Part C — should more rules be shown whole?
 
@@ -208,8 +238,9 @@ cut cleanly.
 - Every edit bullet either carries an address or says why it has none. Report the
   split across all 12.
 - The three renderers agree about what kinds exist. Paste one edit in all three.
-- The colour choice is the maintainer's, taken with rendered examples in front of
-  them, and recorded.
+- Paste `Sailing.md`'s raw markdown **and** say how it renders on GitHub, where
+  the `style` attribute is stripped — the emphasis must still carry all three
+  states.
 - Tests, `ruff`, `mypy --strict` clean.
 - **The archived `_rules.json` is byte-identical.** This task touches the report,
   not the corpus.

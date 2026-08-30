@@ -8,25 +8,29 @@
 | **Effort** | **M** (S under an hour, M a session, L more than one session) |
 | **Status** | **Ready.** Ordered after Task 43, which produced the 1.20c pages this is measured on. |
 
-**Why this model.** Three of the four parts are small. The one that is not is
-deciding **what a location may honestly say**, and it is decision 22 in a new
-place: a wrong address is worse than no address, because a reader will go and
-look. The specimen also shows why a careless fix makes it worse -- the page says
-an edit happened *"9 times"* when the game made **three** changes and the
-compiler wrote each of them three times. A worker that adds locations without
-noticing that will produce nine confident, wrong addresses.
+**The marking scheme is settled** (maintainer, 2026-08-30): the whole rule
+prints below the edit details, folded, with the changes marked in place --
+removed struck through, new bold and green, changed italic and red, **never
+git's `+`/`-` gutter**. That removes the largest question this task would have
+had.
 
-**Why this effort.** A session. The structure to hang a location on already
-exists, the colour machinery already exists and simply never fires, and Part D
-reads answers other comparisons already compute.
+**Why this model.** What is left is a judgement the specimen makes plain: the
+page reports an edit *"9 times"* where the game made **three** changes and the
+compiler wrote each three times. **Showing the rule makes the nine visible; it
+does not make nine true.** A worker that ships the marking and leaves the count
+has made the wrong number easier to see rather than fixing it.
+
+**Why this effort.** A session. The structure carries the marks already, the
+renderers are three and small, and Part D reads answers other comparisons
+already compute.
 
 **The three risks worth naming at dispatch.**
 
-1. **Inventing an address.** A line number is not one -- the rule is re-wrapped
-   for display, so a line number describes our layout and moves when the wrapping
-   does.
-2. **Reporting a compiler repetition as several edits.** True about the
+1. **Reporting a compiler repetition as several edits.** True about the
    rendering, false about the game.
+2. **A marking that vanishes in a renderer with no colour.** These pages are
+   tracked and pushed, and **GitHub strips `style` attributes** -- which is
+   exactly why the emphasis carries all three states on its own.
 3. **Part D becoming a second implementation.** Every count it shows is already
    computed. If it disagrees with the changelog, the changelog is right.
 
@@ -69,22 +73,22 @@ BRIEF: .claude/tasks/45-a-change-with-no-address.md
      yourself why the page says 9 and the game changed 3** before writing
      anything. If you get a different number, say so -- the brief's is a reading
      of one rule and it is a hypothesis like any other.
-   - Count the edit bullets across all 8 pages and classify each: does an
-     enclosing branch exist for it, or does it genuinely have no derivable
-     address? That split is the size of Part A.
-   - Confirm the diff-fence path fired zero times on this patch.
+   - Count the edit bullets across all 8 pages, and how many report a repeat
+     count. For each of those, establish whether the count is places or
+     occurrences. That split is the size of the count fix.
+   - Confirm the diff-fence path fired zero times on this patch, and say what it
+     is for once the whole rule prints under every changed rule -- it may now be
+     redundant, and that is worth reporting rather than leaving two paths.
 
 3. ASK BEFORE WRITING CODE.
    - The maintainer guides architecture and expects a question round first.
-   - **Show every option; do not describe it.** Render **the real
-     `BoatUpgCostQty` bullet** every way under consideration -- markdown diff
-     fence, HTML with three colours, whatever you propose for a "changed" term --
-     and put them side by side. A description of a colour scheme cannot be
-     judged; a rendered page can.
-   - **Part B's real question:** markdown's diff fence has two colours, not
-     three. Ask whether "changed" is a third kind at all, or two edits the app
-     happens to draw together. **One format must not invent a distinction another
-     cannot show**, so decide it on the structure.
+   - **Show every option; do not describe it.** Where something is genuinely
+     open, render **the real `BoatUpgCostQty` page** each way and put them side by
+     side. A description cannot be judged; a rendered page can.
+   - **The marking scheme is settled and is not open**: removed is struck
+     through, new is bold and green, changed is italic and red, colour added with
+     a `<span style>` the emphasis survives without. Not git's `+`/`-`. Ask about
+     what implementing it turns up, not about the scheme.
    - **Part D's real question:** a directory of copies is browsable and
      duplicates bytes; a manifest plus links is cheap and needs something to open
      it. **Show both, with the real 79 new assets in them.**
@@ -105,15 +109,18 @@ BRIEF: .claude/tasks/45-a-change-with-no-address.md
          git switch -c task-45-<short-slug> 2>/dev/null || git switch task-45-<short-slug>
 
 6. EXECUTE, to the standards you read in step 1.
-   - **The rule that governs this task: do not invent an address.** Where the
-     enclosing structure is not derivable, say the count and say nothing else --
-     which is what the page does today and is correct in that case. **A wrong
-     location is worse than a count, because a reader will go and look.**
+   - **The rule that governs this task: the rule is the address.** Print it
+     below the edit details, marked in place, folded in a `<details>` block, once
+     per rule and not once per edit. **Do not invent a location in prose** -- a
+     wrong one is worse than none, because a reader will go and look.
+   - **The marking must survive a renderer with no colour.** GitHub strips
+     `style`, and these pages are tracked and pushed there. Check it.
    - **Collapse a count that is one edit the compiler repeated.** Where you
      cannot establish that, report the number **and say it counts occurrences**,
      so nobody reads nine strings as nine changes.
-   - **A location is content, so it goes on `EditLine`**, not into a renderer.
-     Two renderers assembling the same sentence is how they come to disagree.
+   - **The marking is content, so it goes on the structure**, not into a
+     renderer. How it is drawn is each renderer's business; *what changed* is
+     not. Two renderers deciding that separately is how they come to disagree.
    - **Part D is a view, never a second implementation.** Read what the
      comparisons already computed. If it disagrees with the changelog, the
      changelog is right and you have found a defect -- report it, do not paper
