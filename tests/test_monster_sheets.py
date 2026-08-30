@@ -38,6 +38,7 @@ from idleonwikibot.core.store.archive import Archive
 from idleonwikibot.core.store.blobs import ImageCache
 from idleonwikibot.core.store.entry import Artefact
 from idleonwikibot.core.store.images import (
+    Pictures,
     PictureSource,
     image_hashes,
     picture_source,
@@ -176,7 +177,7 @@ class TestAgainstThePictures:
                 if size is None:
                     if source is None:
                         source = picture_source(
-                            archive, version.entry, assets, cache, None, None
+                            Pictures(archive, cache), version.entry, assets
                         )
                     try:
                         size = png_dimensions(source.read(str(path)))

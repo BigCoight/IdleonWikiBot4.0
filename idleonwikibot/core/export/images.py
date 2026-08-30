@@ -320,6 +320,50 @@ def from_store(
 Progress = Callable[[int, int, str], None]
 
 
+def _catalogued(
+    assets: list[dict[str, Any]], result: ImageExport
+) -> list[dict[str, Any]]:
+    """The image rows worth writing, recording why each of the rest is not.
+
+    What comes out is the real denominator for the run: every scale copy has
+    already been left out, so a progress bar counted against it is counted
+    against what will actually be written.
+    """
+    keeping = []
+    for row in assets:
+        if row.get("kind") != IMAGE_KIND:
+            continue
+        identifier = str(row["id"])
+        reason = _left_out(identifier)
+        if reason:
+            result.excluded[identifier] = reason
+        else:
+            keeping.append(row)
+    result.scale_copies = len(result.excluded)
+    return keeping
+
+
+def _readable(source: Source, identifier: str, result: ImageExport) -> bytes | None:
+    """One picture's bytes, or ``None`` with the reason recorded.
+
+    Checked by **decoding its dimensions**, not by looking at the first eight
+    bytes. The bug this replaces produced 16,232 files whose first bytes were
+    exactly the tell, and a signature check would have passed every one of them
+    once the signature was written.
+    """
+    try:
+        picture = source(identifier)
+    except (ExtractionError, KeyError, FileNotFoundError, NotAnImage) as error:
+        result.skipped[identifier] = f"{type(error).__name__}: {error}"
+        return None
+    try:
+        png_dimensions(picture)
+    except NotAnImage as error:
+        result.skipped[identifier] = str(error)
+        return None
+    return picture
+
+
 def export_images(
     assets: list[dict[str, Any]],
     names: dict[str, str],
@@ -343,10 +387,8 @@ def export_images(
             exercise the naming without building an archive.
         version: The capture's label, recorded in the index. Cosmetic.
 
-    Every file written is checked by **decoding its dimensions**, not by looking
-    at its first eight bytes. The bug this replaces produced 16,232 files whose
-    first bytes were exactly the tell, and a signature check would have passed
-    every one of them once the signature was written.
+    Every file written is checked by decoding it rather than by its signature.
+    See `_readable`, which is where that check lives.
 
     Raises:
         Unreconciled: If the catalogue and what was written do not agree file by
@@ -359,40 +401,20 @@ def export_images(
     result = ImageExport(root=root)
 
     every_image = [row for row in assets if row.get("kind") == IMAGE_KIND]
-    images = []
-    for row in every_image:
-        identifier = str(row["id"])
-        reason = _left_out(identifier)
-        if reason:
-            result.excluded[identifier] = reason
-        else:
-            images.append(row)
-    result.scale_copies = len(result.excluded)
+    images = _catalogued(assets, result)
     filenames = _filenames(images, names)
     folders = _folders(images, categories or {})
     made: set[Path] = set()
-    # The denominator is real and is known here: `images` is the catalogue with
-    # the scale copies already removed, so it is exactly what the loop will
-    # write. Counted before the loop rather than guessed at during it.
     total = len(images)
-    written_so_far = 0
-    for row in images:
-        written_so_far += 1
+    for written_so_far, row in enumerate(images, start=1):
         identifier = str(row["id"])
         if progress is not None:
             progress(written_so_far, total, "")
         filename = filenames[identifier]
         if filename.endswith(f"({_stem(identifier)})"):
             result.disambiguated += 1
-        try:
-            picture = source(identifier)
-        except (ExtractionError, KeyError, FileNotFoundError, NotAnImage) as error:
-            result.skipped[identifier] = f"{type(error).__name__}: {error}"
-            continue
-        try:
-            png_dimensions(picture)
-        except NotAnImage as error:
-            result.skipped[identifier] = str(error)
+        picture = _readable(source, identifier, result)
+        if picture is None:
             continue
         folder = folders[identifier]
         if folder == Path(OTHER) / LOOSE:
@@ -417,6 +439,43 @@ def export_images(
     return result
 
 
+def _refuse_shared_directories(
+    folders: dict[str, Path],
+    family_of: dict[str, str | None],
+    categories: dict[str, Category],
+    directoried: set[str],
+) -> None:
+    """Refuse two families landing in one leaf directory.
+
+    Only families that got a leaf directory of their own are checked. Two
+    families sharing a *category* folder is ordinary and expected -- ``Item/``
+    holds hundreds of them -- so the guard is about two leaves sanitising onto
+    one path, which would put one family's pictures among another's. A family
+    whose pictures were filed by a row category has no leaf of its own and is
+    not checked: several families legitimately land in one card set.
+
+    Raises:
+        ValueError: If two families want the same directory after sanitising.
+            The families come from filenames the filesystem already holds, so
+            this cannot happen from the data -- and putting one family's
+            pictures in another's folder is not something to discover from a
+            wrong picture on a wiki.
+    """
+    claimed: dict[str, str] = {}
+    for identifier, folder in folders.items():
+        family = family_of[identifier]
+        category = categories.get(identifier)
+        if family is None or family not in directoried:
+            continue
+        if category is not None and category.row:
+            continue
+        if claimed.setdefault(_key(str(folder)), family) != family:
+            raise ValueError(
+                f"Families {claimed[_key(str(folder))]!r} and {family!r} both "
+                f"want the directory {folder.as_posix()!r}."
+            )
+
+
 def _folders(
     images: list[dict[str, Any]], categories: dict[str, Category]
 ) -> dict[str, Path]:
@@ -433,10 +492,7 @@ def _folders(
 
     Raises:
         ValueError: If two families want the same directory after sanitising.
-            The families come from filenames the filesystem already holds, so
-            this cannot happen from the data -- and putting one family's
-            pictures in another's folder is not something to discover from a
-            wrong picture on a wiki.
+            See `_refuse_shared_directories`.
     """
     family_of = {
         str(row["id"]): split_family(_stem(str(row["id"])))[0] for row in images
@@ -478,25 +534,7 @@ def _folders(
         identifier: folder_for(identifier, family)
         for identifier, family in family_of.items()
     }
-    # Only families that got a leaf directory of their own are checked. Two
-    # families sharing a *category* folder is ordinary and expected -- `Item/`
-    # holds hundreds of them -- so the guard is about two leaves sanitising onto
-    # one path, which would put one family's pictures among another's. A family
-    # whose pictures were filed by a row category has no leaf of its own and is
-    # not checked: several families legitimately land in one card set.
-    claimed: dict[str, str] = {}
-    for identifier, folder in folders.items():
-        family = family_of[identifier]
-        category = categories.get(identifier)
-        if family is None or family not in directoried:
-            continue
-        if category is not None and category.row:
-            continue
-        if claimed.setdefault(_key(str(folder)), family) != family:
-            raise ValueError(
-                f"Families {claimed[_key(str(folder))]!r} and {family!r} both "
-                f"want the directory {folder.as_posix()!r}."
-            )
+    _refuse_shared_directories(folders, family_of, categories, directoried)
     return folders
 
 

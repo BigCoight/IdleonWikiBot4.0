@@ -51,6 +51,7 @@ from pathlib import Path
 from typing import Any
 
 from idleonwikibot.core.diff.assets import AssetDiff
+from idleonwikibot.core.diff.changelog import PatchPages
 from idleonwikibot.core.diff.logic import LogicDiff
 from idleonwikibot.core.diff.sections import SectionDiff
 from idleonwikibot.core.store.entry import Artefact
@@ -173,51 +174,66 @@ def _stem(identifier: str) -> str:
     return identifier.rsplit("/", 1)[-1]
 
 
-def gather(report: Changelog, exported_root: Path) -> Arrivals:
-    """What one patch brought, read off the comparisons the report already ran."""
-    found = Arrivals(old_label=report.old.label, new_label=report.new.label)
-    pages = report.pages()
+def _gather_art(report: Changelog, exported_root: Path, found: Arrivals) -> set[str]:
+    """The pictures the patch added, and the sheets among them.
+
+    Returns:
+        The asset ids listed here, so the data section does not list them a
+        second time under whichever repository gained a row for each.
+    """
+    assets = report.result(Artefact.ASSETS)
+    if not isinstance(assets, AssetDiff):
+        found.absent.append("assets")
+        return set()
 
     seen: set[str] = set()
-
-    assets = report.result(Artefact.ASSETS)
-    if isinstance(assets, AssetDiff):
-        written = _image_index(exported_root, report.new.label)
-        left_out = _excluded(exported_root, report.new.label)
-        for change in assets.added:
-            seen.add(change.id)
-            where = written.get(change.id, "")
-            found.art.append(
-                Arrival(
+    written = _image_index(exported_root, report.new.label)
+    left_out = _excluded(exported_root, report.new.label)
+    for change in assets.added:
+        seen.add(change.id)
+        where = written.get(change.id, "")
+        found.art.append(
+            Arrival(
+                key=_stem(change.id),
+                identifier=change.id,
+                name=change.name or "",
+                # Named by the internal name rather than by whatever the
+                # image export called it: this folder is flat and two of
+                # that export's folders can land on one display name.
+                picture=f"{PICTURES}/{_stem(change.id)}" if where else "",
+                size=change.new_bytes,
+                note="" if where else left_out.get(change.id, "not a picture"),
+            )
+        )
+        if where.startswith(SHEETS):
+            sheet = exported_root / report.new.label / "images" / where
+            found.sheets.append(
+                Sheet(
                     key=_stem(change.id),
-                    identifier=change.id,
                     name=change.name or "",
-                    # Named by the internal name rather than by whatever the
-                    # image export called it: this folder is flat and two of
-                    # that export's folders can land on one display name.
-                    picture=f"{PICTURES}/{_stem(change.id)}" if where else "",
-                    size=change.new_bytes,
-                    note="" if where else left_out.get(change.id, "not a picture"),
+                    animations=len(list(sheet.parent.glob(f"{sheet.stem} *.gif"))),
                 )
             )
-            if where.startswith(SHEETS):
-                sheet = exported_root / report.new.label / "images" / where
-                found.sheets.append(
-                    Sheet(
-                        key=_stem(change.id),
-                        name=change.name or "",
-                        animations=len(list(sheet.parent.glob(f"{sheet.stem} *.gif"))),
-                    )
-                )
-    else:
-        found.absent.append("assets")
+    return seen
 
+
+def _gather_sections(report: Changelog, found: Arrivals) -> None:
+    """The data tables the game started shipping."""
     sections = report.result(Artefact.MANIFEST)
     if isinstance(sections, SectionDiff):
         found.sections = list(sections.added)
     else:
         found.absent.append("sections")
 
+
+def _gather_logic(report: Changelog, pages: PatchPages, found: Arrivals) -> None:
+    """The rules the patch added, split into whole functions and single rules.
+
+    A function that arrived whole is one arrival, not sixty-three. The
+    changelog already computed which functions those are and this reads its
+    answer: ``new/`` is a view over the comparisons, and deriving the split a
+    second time is how the two come to disagree.
+    """
     rules = report.result(Artefact.RULES)
     arrived = (
         {one.name: one.rules for one in rules.added_functions}
@@ -225,22 +241,23 @@ def gather(report: Changelog, exported_root: Path) -> Arrivals:
         else {}
     )
     found.functions = sorted(arrived.items())
-    # A function that arrived whole is one arrival, not sixty-three. The
-    # changelog already computed which functions those are and this reads its
-    # answer: `new/` is a view over the comparisons, and deriving the split a
-    # second time is how the two come to disagree.
     for page in pages.logic:
         if page.title in arrived:
             continue
         found.rules += [
             f"{page.title}.{rule.name}" for rule in page.rules if rule.kind == "added"
         ]
+
+
+def _gather_rows(pages: PatchPages, seen: set[str], found: Arrivals) -> None:
+    """The repository rows the patch added, less the ones the art already lists.
+
+    ``AssetRepo`` gains one row per new picture -- all 79 of 1.20c's -- and they
+    are the same 79 the assets comparison found, keyed the same way. Matched on
+    the key rather than on the repository's name, so a second repository keyed
+    by asset id would be caught by the same rule.
+    """
     for page in pages.data:
-        # A row the art section already lists is not listed twice. `AssetRepo`
-        # gains one row per new picture -- all 79 of 1.20c's -- and they are the
-        # same 79 the assets comparison found, keyed the same way. Matched on
-        # the key rather than on the repository's name, so a second repository
-        # keyed by asset id would be caught by the same rule.
         gained = [
             Arrival(key=row.key, name=row.title)
             for row in page.rows
@@ -248,6 +265,24 @@ def gather(report: Changelog, exported_root: Path) -> Arrivals:
         ]
         if gained:
             found.rows.append((page.title, gained))
+
+
+def gather(report: Changelog, exported_root: Path) -> Arrivals:
+    """What one patch brought, read off the comparisons the report already ran.
+
+    Four readings of the same report, in the order the page prints them. A
+    comparison the report could not run is named in ``absent`` rather than
+    coming back as an empty list: nothing arriving and nothing being asked are
+    different answers.
+    """
+    found = Arrivals(old_label=report.old.label, new_label=report.new.label)
+    # Built once: `pages` rebuilds the whole split each call, and two builds
+    # could disagree where one is what the page prints.
+    pages = report.pages()
+    seen = _gather_art(report, exported_root, found)
+    _gather_sections(report, found)
+    _gather_logic(report, pages, found)
+    _gather_rows(pages, seen, found)
     if report.result(Artefact.DATA) is None:
         found.absent.append("data")
     if report.result(Artefact.RULES) is None:

@@ -137,10 +137,50 @@ so `docs/` is the manual and nothing else.
 - `cli/archive.py` (191) and `cli/diff.py` (155) each hold one argparse subcommand
   *group*; splitting either means two files cooperating to build one
   `add_subparsers`.
-- `run_update` stays at **69 lines**: thirty are parameters and a documented
+- `run_update` stays: thirty of its lines are parameters and a documented
   `Args`/`Raises` block, and the body is six named pipeline stages. Extracting the
   middle would hide the one thing the module exists to show — what patch day does,
   start to finish — to move a number. Every other function over 60 lines was split.
+  - **Measured 69 lines when this was written and 84 now**, of which 43 are code.
+    The exception holds and the number is dropped from it: a decision whose
+    measurement no longer matches is how an exception becomes a licence, and what
+    106 protects is the shape, not a figure.
+
+**215 / 216 / 217. Length is counted in code, depth is counted with `elif`
+flattened, and the reason for a long function is stated by kind.**
+2026-08-31, from the re-measurement Task 48 opened with.
+
+- **215. The depth problem was a measurement artefact and nothing moved for it.**
+  In Python's syntax tree an `elif` is an `if` inside the previous `else`, so a
+  twelve-way dispatch chain measures twelve deep while being flat to a reader.
+  `app/server.py:_route` — named as the worst thing in the tree, nested twelve
+  deep, unholdable in a reader's head — is a flat dispatch table and measures
+  **13 naively, 1 in fact**. Across the package: **85 functions nest four or more
+  deep by the naive count and 30 by the honest one, and nothing reaches six.**
+  23 of those 30 are 10–27 line methods in `repos/` whose nesting is a loop over
+  rows containing a loop over columns.
+  - **So nothing was flattened.** Changing 23 short repository methods to move a
+    number that was not measuring the thing it named is exactly what 106 refuses.
+  - The lesson is the one `state/structural.md` already records twice: **measure
+    it yourself before believing a number, including one this project wrote down.**
+
+- **216. Function length is lines of code; the docstring is not part of it.**
+  Counting the docstring contradicts the documentation rules — `sprites/animate.py:split`
+  is 59 lines and **11 of code** under a 45-line docstring that is the most useful
+  thing in the file. **60 of 2,285 functions exceed 40 lines of code; 142 exceed 40
+  lines total**, and the difference is 82 functions that are documented rather than
+  long. Both are recorded so the 3.8% → 2.6% series stays comparable, and the cap
+  in `standards/coding_style.md` is written against code.
+
+- **217. The reason a function is long is stated once per kind, not once per
+  function.** Six kinds account for all 60 — argparse builders, grammar dispatch,
+  pipelines, repository `build` methods, single-table renderers, and multi-section
+  documents, which is the one kind that gets split. The kinds and their reasons are
+  in `coding_style.md`; a function outside them states its own reason in its
+  docstring, in 106's register.
+  - **A hundred repetitions of "this is an argparse builder" is noise.** What makes
+    106 worth reading is that it is one specific function with one specific reason,
+    and that property does not survive being applied fifty times.
 
 ---
 

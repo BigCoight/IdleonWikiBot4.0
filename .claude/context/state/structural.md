@@ -67,8 +67,8 @@ idleonwikibot/  models/ repos/ overrides/   <- the three a person adds to
                 reports/                    <- what the tools write, for reading
                 core/                       <- the machinery
                 paths.py __init__.py __main__.py
-   core/        app cli diff export extract harness logic save sprites
-                store tools
+   core/        app cli diff export extract harness logic naming save
+                sprites store tools
 generated/      sections/ exported/ cache/   -- deletable, two commands rebuild it
 archive/        NOT regenerable, the only copy there will ever be
 outside_data/   saves and recorded answers -- evidence we cannot produce again
@@ -129,24 +129,56 @@ remembering because neither would have failed a test:
 
 ## The trend, not the series
 
-| | 2026-08-23 | 2026-08-26 | 2026-08-29 (Task 40) |
+| | 2026-08-23 | 2026-08-26 | 2026-08-31 (Task 48) |
 | --- | ---: | ---: | ---: |
-| Python files | 225 | 359 | **623 checked** |
-| Functions over 40 lines | 20 of 530 (3.8%) | 43 of 1,661 (2.6%) | re-measure |
+| Python files | 225 | 359 | **683 checked** |
+| Functions over 40 lines *of code* | 20 of 530 (3.8%) | 43 of 1,661 (2.6%) | **60 of 2,285 (2.6%)** |
+| ... counting the docstring too | — | — | 142 (6.2%) |
+| Functions nested 4+ deep | — | — | **29**, and none over five |
+| Files over 400 lines | — | — | **35**, from 34 |
 | Root entries | — | 13 | **12** |
-| Tests | — | 928 | **2,148** |
+| Tests | — | 928 | **2,409** |
 
-**The share of long functions went 3.8% → 2.6% while the codebase grew by half
-again.** Nothing here needs tearing up. The pre-Task-01 debt table was deleted
-rather than annotated: three of its seven rows named modules that no longer
-exist, and **a table of solved problems reads as a list of open ones.**
+**The share of long functions is where it was in August, over a tree that has
+grown four times.** Nothing here needs tearing up.
+
+**Two of those rows are new because the old counting was wrong, and both
+corrections matter more than the numbers** (decisions 215-217):
+
+- **Length is counted in code**, docstring excluded. The old count said 142 and
+  the honest one says 60; the 82 in between are functions that were documented
+  rather than long. `sprites/animate.py:split` is 59 lines and **11 of code**.
+- **Depth is counted with `elif` chains flattened.** Naively an `elif` is an `if`
+  inside the previous `else`, so 83 functions look four-deep and 29 are.
+  `app/server.py:_route` measures **13 naively and 1 in fact** and was for a
+  while the tree's worst-named problem while being a flat dispatch table.
+  **Nothing was changed for depth**, because there was nothing there.
+
+The pre-Task-01 debt table was deleted rather than annotated: three of its seven
+rows named modules that no longer exist, and **a table of solved problems reads
+as a list of open ones.**
 
 **Standing exclusions**, both long because the grammar is: `logic/rewrite.py` and
 `extract/evaluate.py` — one method per syntax node.
 
-**`run_update` stays at 69 lines** (decision 106) and is the only survivor over
-60. Thirty of those lines are eleven parameters and a documented `Args`/`Raises`
-block.
+**`run_update` is 84 lines and 43 of code**, having been 69 when decision 106
+was written. The exception holds; the figure came out of 106, because a decision
+whose measurement no longer matches is how an exception becomes a licence.
+
+**The six kinds that account for all 60 over the cap** are in
+`standards/coding_style.md` with the reason each is the clearest form. The
+sixth — a document with headings, of which `store/sprites.py:write_report` was
+the 162-line example — is the one kind that gets split rather than excused.
+
+**Files over 400 went up rather than down, 34 to 35, and that is the honest
+cost of the work.** A split function is longer than the one it replaces: each
+part takes a signature and a docstring saying what it is for. `store/sprites.py`
+went 745 → 821 and `export/images.py` 606 → 644 for exactly that reason. The one
+file split as a *file* -- `simplify.py`, 1,415 -- became 265, 482 and 753, so it
+also contributed one: two of the three are still over the cap, and cutting
+either further would be cutting a group of passes that call each other. **The
+file cap is the weakest of the three numbers here**, because a file's length
+says less about whether a person can read it than a function's does.
 
 **`tests/test_imports.py` is one parametrised case per module**, and exists
 because **`mypy --strict` does not execute anything and therefore cannot see a
@@ -162,13 +194,25 @@ repositories cannot disagree about it.
 **A module named `base.py` is skipped by the registry**, which is how an abstract
 repository stays out of discovery.
 
-## Two bugs worth not repeating
+## Three bugs worth not repeating
 
 **The asset-family report was not reproducible.** `_tables_near` returned a `set`
 feeding a `Counter`, and `most_common` breaks ties on insertion order — so
 **string hash randomisation reordered the report between runs of identical code
 over the same bundle.** Two runs produced different documents, which is
 indistinguishable from the game having changed. Now sorted and verified stable.
+
+**The sprite GIFs are not reproducible either, and it is a different cause.**
+Measured 2026-08-31 on 1.20c: two runs of unmodified code produce **590 GIFs of
+which 0 are byte-identical**, same sizes, first differing byte inside the global
+colour table. **`PYTHONHASHSEED=0` does not fix it** -- this is not the string-hash
+class above. `sprites/transparent_gif.py:98` invents the transparency colour with
+**unseeded `randrange`**, and `_adjust_palette` fills every unused slot of the
+256-entry table with it. Confirmed by measurement, not inference: seeding makes
+the same frames encode identically twice; unseeded they do not. **It is the only
+unseeded RNG in the codebase** -- every other use is `random.Random(20260829)` or
+seeded by name. Task 53 owns the fix; the two bugs share a symptom and nothing
+else, which is why the first one's fix did not catch it.
 
 **A narrowed `except` is the point of an `except`.** `Annotate._section` caught
 `Exception`: a resolver naming a section this build does not ship is not fatal

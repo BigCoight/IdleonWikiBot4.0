@@ -32,7 +32,7 @@ from idleonwikibot.core.naming.verdicts import (
     judge,
 )
 from idleonwikibot.core.tools.assets.asset_families import Family
-from idleonwikibot.repos.overrides import asset_families
+from idleonwikibot.repos.overrides import FamilyBinding, asset_families
 
 SUBJECT = "asset family"
 
@@ -80,6 +80,63 @@ def _section_route(family: Family) -> Route | None:
     )
 
 
+def _bound_row(prefix: str, family: Family, binding: FamilyBinding) -> Row:
+    """A family somebody has already answered for.
+
+    A rejected binding keeps the repository that was turned down, and is why
+    the next round does not offer the same one again.
+    """
+    return Row(
+        subject=SUBJECT,
+        key=prefix,
+        name=binding.repo,
+        verdict=Verdict(binding.verdict),
+        confidence=1.0 if binding.is_confirmed else 0.0,
+        source="hand",
+        impact=family.members,
+    )
+
+
+def _already_named_row(prefix: str, family: Family, files: int) -> Row:
+    """A family every file of which another route names, so it is not a question."""
+    return Row(
+        subject=SUBJECT,
+        key=prefix,
+        name=None,
+        verdict=Verdict.UNREACHABLE,
+        confidence=0.0,
+        source="",
+        tried=("already-named",),
+        impact=family.members,
+        note=f"every one of its {files} files is named "
+        "by another route, so a binding has nothing to add",
+    )
+
+
+def _judged_row(prefix: str, family: Family) -> Row:
+    """A family nobody has answered for, judged on filename and call site."""
+    route = _section_route(family)
+    sites = _sites_route(family)
+    routes = [one for one in (route, sites) if one]
+    tried = ["filename"] if route is None else []
+    # Recorded so the next round can see that a size match was looked at and
+    # refused, rather than offering the same coincidence again.
+    if family.same_size and not route:
+        tried.append("size")
+    judged = judge(routes)
+    return Row(
+        subject=SUBJECT,
+        key=prefix,
+        name=judged.name,
+        verdict=judged.verdict,
+        confidence=judged.confidence,
+        source=judged.source,
+        routes=tuple(routes),
+        tried=tuple(tried) if judged.verdict is Verdict.UNREACHABLE else (),
+        impact=family.members,
+    )
+
+
 def collect(found: dict[str, Family], already: dict[str, int]) -> list[Row]:
     """Every gathered family, judged.
 
@@ -94,57 +151,9 @@ def collect(found: dict[str, Family], already: dict[str, int]) -> list[Row]:
     for prefix, family in sorted(found.items()):
         binding = bound.get(prefix)
         if binding is not None:
-            # A rejected binding keeps the repository that was turned down, and
-            # is why the next round does not offer the same one again.
-            rows.append(
-                Row(
-                    subject=SUBJECT,
-                    key=prefix,
-                    name=binding.repo,
-                    verdict=Verdict(binding.verdict),
-                    confidence=1.0 if binding.is_confirmed else 0.0,
-                    source="hand",
-                    impact=family.members,
-                )
-            )
-            continue
-        if prefix in already:
-            rows.append(
-                Row(
-                    subject=SUBJECT,
-                    key=prefix,
-                    name=None,
-                    verdict=Verdict.UNREACHABLE,
-                    confidence=0.0,
-                    source="",
-                    tried=("already-named",),
-                    impact=family.members,
-                    note=f"every one of its {already[prefix]} files is named "
-                    "by another route, so a binding has nothing to add",
-                )
-            )
-            continue
-
-        route = _section_route(family)
-        sites = _sites_route(family)
-        routes = [one for one in (route, sites) if one]
-        tried = ["filename"] if route is None else []
-        if family.same_size and not route:
-            # Recorded so the next round can see that this was looked at and
-            # refused, rather than offering the same coincidence again.
-            tried.append("size")
-        judged = judge(routes)
-        rows.append(
-            Row(
-                subject=SUBJECT,
-                key=prefix,
-                name=judged.name,
-                verdict=judged.verdict,
-                confidence=judged.confidence,
-                source=judged.source,
-                routes=tuple(routes),
-                tried=tuple(tried) if judged.verdict is Verdict.UNREACHABLE else (),
-                impact=family.members,
-            )
-        )
+            rows.append(_bound_row(prefix, family, binding))
+        elif prefix in already:
+            rows.append(_already_named_row(prefix, family, already[prefix]))
+        else:
+            rows.append(_judged_row(prefix, family))
     return rows
