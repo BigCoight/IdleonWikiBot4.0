@@ -240,7 +240,59 @@ def _load_save(saves: Path, version: str) -> SaveState | None:
     return newest_save(saves, Version(version)) if saves.is_dir() else None
 
 
-def main() -> int:
+def _expression_rule(
+    key: str,
+    expression: Node,
+    rendered: str,
+    source: bytes,
+    names: Names,
+    rng: random.Random,
+    tally: Tally,
+    unmatched: list[tuple[str, list[str], list[str]]],
+) -> None:
+    """Run one single-expression rule on both sides and record the outcome.
+
+    The sibling of `_statement_rule`, for rules the page renders as one
+    returned value rather than a body. Both sides are parsed independently --
+    the page's rendered text and the bundle's own tree -- and then evaluated on
+    the same drawn numbers.
+    """
+    try:
+        bundle = convert(expression, source, names)
+    except (Unsupported, RecursionError) as problem:
+        tally.cannot(f"bundle: {problem}", key)
+        return
+    bare = _LABEL.sub(lambda one: one.group(1), rendered)
+    try:
+        page = parse(bare.removeprefix("return ").strip())
+    except (Unsupported, RecursionError) as problem:
+        tally.cannot(f"page: {problem}", key)
+        return
+
+    # A read spelled one way on the page and another in the bundle would draw
+    # two different random numbers and look like a disagreement. That is this
+    # checker failing to match them, not the page differing from the game, and
+    # it is reported as such.
+    here: set[str] = set()
+    there: set[str] = set()
+    leaves(page, here)
+    leaves(bundle, there)
+    if here != there:
+        tally.unchecked["a read is spelled differently on each side"] += 1
+        if "mismatch" not in tally.examples:
+            tally.examples["mismatch"] = key
+            unmatched.append((key, sorted(here - there), sorted(there - here)))
+        return
+
+    found = compare(page, bundle, rng)
+    if found is None:
+        tally.agreed += 1
+    else:
+        tally.differing.append((key, found))
+
+
+def _arguments() -> argparse.Namespace:
+    """What the run was asked for."""
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--version", default="1.20b", help="Which build's sections.")
     parser.add_argument(
@@ -254,7 +306,21 @@ def main() -> int:
         action="store_true",
         help="Run every loop on drawn bounds, as before a save existed.",
     )
-    arguments = parser.parse_args()
+    return parser.parse_args()
+
+
+def _rendered_as_one_value(rendered: str) -> bool:
+    """Whether the page renders this rule as a single ``return`` of one value.
+
+    A bundle branch that returns an expression may still be rendered as several
+    lines on the page, and the two shapes are compared by different machinery,
+    so a rule counts as an expression only where both sides agree it is one.
+    """
+    return rendered.startswith("return ") and "\n" not in rendered.strip()
+
+
+def main() -> int:
+    arguments = _arguments()
 
     source = load_bundle().data
     decipherer = Decipherer(arguments.version, source)
@@ -262,60 +328,28 @@ def main() -> int:
     names = Names(RENAME, engine_classes(decipherer.tree.root_node, source))
     rng = random.Random(20260829)
     expressions, statements = Tally(), Tally()
-    agreed = 0
-    unchecked: collections.Counter[str] = collections.Counter()
-    examples: dict[str, str] = {}
-    differing: list[tuple[str, str]] = []
     unmatched: list[tuple[str, list[str], list[str]]] = []
     total = 0
     for function, _count in decipherer.names():
         for branch in decipherer.keys(function):
             total += 1
-            key = f"{function}.{branch.key}"
             expression = _returned(branch.body)
             rendered = decipherer.decipher(function, branch.key).formula
-            one_line = rendered.startswith("return ") and "\n" not in rendered.strip()
-            if expression is None or not one_line:
+            if expression is None or not _rendered_as_one_value(rendered):
                 _statement_rule(
                     source, function, branch, rendered, rng, save, names, statements
                 )
                 continue
-            try:
-                bundle = convert(expression, source, names)
-            except (Unsupported, RecursionError) as problem:
-                unchecked[f"bundle: {problem}"] += 1
-                examples.setdefault(f"bundle: {problem}", key)
-                continue
-            bare = _LABEL.sub(lambda one: one.group(1), rendered)
-            try:
-                page = parse(bare.removeprefix("return ").strip())
-            except (Unsupported, RecursionError) as problem:
-                unchecked[f"page: {problem}"] += 1
-                examples.setdefault(f"page: {problem}", key)
-                continue
-            # A read spelled one way on the page and another in the bundle
-            # would draw two different random numbers and look like a
-            # disagreement. That is this checker failing to match them, not the
-            # page differing from the game, and it is reported as such.
-            here: set[str] = set()
-            there: set[str] = set()
-            leaves(page, here)
-            leaves(bundle, there)
-            if here != there:
-                unchecked["a read is spelled differently on each side"] += 1
-                if "mismatch" not in examples:
-                    examples["mismatch"] = key
-                    unmatched.append((key, sorted(here - there), sorted(there - here)))
-                continue
-            found = compare(page, bundle, rng)
-            if found is None:
-                agreed += 1
-            else:
-                differing.append((key, found))
-    expressions.agreed = agreed
-    expressions.differing = differing
-    expressions.unchecked = unchecked
-    expressions.examples = examples
+            _expression_rule(
+                f"{function}.{branch.key}",
+                expression,
+                rendered,
+                source,
+                names,
+                rng,
+                expressions,
+                unmatched,
+            )
 
     checked = expressions.checked + statements.checked
     print(f"{total} rules; {checked} run on both sides, "
