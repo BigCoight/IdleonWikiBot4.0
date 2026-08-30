@@ -23,6 +23,13 @@ Three rules, and each one is a thing that went wrong somewhere:
   archived pak on demand. ``.gitignore`` already excludes them, so writing them
   here would be silent waste rather than an error.
 
+  The pattern matches a directory of that name at any depth, so it also catches
+  ``new/images/`` -- the copies of a patch's own new art. That is wanted rather
+  than incidental: the maintainer, 2026-08-30, *"I dont think its fine to have
+  the images freely accessable on github."* ``new/index.md`` and ``new.json``
+  come across and carry every name, count and size; the pictures stay on the
+  machine that took the capture, and the page says so.
+
 Measured on 1.20b: 712 files and 54 MB, 0.6s to copy and 0.17s to clear -- which
 is nothing beside the minutes `update` already takes, and the reason this is not
 behind a flag.

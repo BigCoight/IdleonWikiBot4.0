@@ -88,8 +88,8 @@ lines. This codebase does not need a sweeping restructure. Four specific places 
 | 40 | [One way in: layout, CLI, app](tasks/done/40-one-way-in.md) | [dispatch](prompts/done/40-one-way-in.md) | **Opus** | L | ✅ **done** (absorbs 41) — machinery moved to `core/`, `tools/` into five subpackages, `docs/` split from `reports/`; the five argument rules implemented as decisions 172–177; `commands` and `new-repo` added; the page reskinned with real progress bars. **Found and fixed: both app browsers defaulted to the OLDEST build.** | `idleonwikibot/core/` (everything moved), `core/cli/`, `core/app/`, `idleonwikibot/reports/` |
 | 42 | The visual pass | — | **Opus** | M | ✅ **done** — 4.43.0; raised and run without a brief, so this row is the only record it happened. A real progress bar driven by the command's own streamed output, a design system on the eight existing tokens, an OS-following dark theme, and a run strip on every page. Decisions 184–189 | `core/app/`, `core/app/templates/` |
 | 43 | [Patch day, and the naming scheme's first test](tasks/done/43-the-first-patch-since-everything-changed.md) | [dispatch](prompts/done/43-the-first-patch-since-everything-changed.md) | **Opus** | M | ✅ **done** — `update` named **`1.20c`** with nothing typed; captured, 50 in the archive. Decision 96's warning fired for real: **247 changed rules plain → 20 re-derived**, and data and assets came out byte-identical, so the whole format contamination was in the logic. **Two defects found and left for scoping: bare `logic` does not implement Rule 4 (`resolve.bundle_for` skips the archive), and `sections-diff` prints the manifest's provenance string instead of the label.** New companion **Verminous**; Ricecake went live | `archive/`, `generated/` |
-| 44 | [The code tells its own history](tasks/44-the-code-tells-its-own-history.md) | [dispatch](prompts/44-the-code-tells-its-own-history.md) | **Opus** | L | — **READY** — 6,808 comment lines carry **292 `decision N`**, 51 `Task N`, 40 dates, 34 "the maintainer". Move the facts to `context/`, then delete the story — and change the standard that wrote them | every `*.py`, `standards/coding_style.md` |
-| 45 | [A change with no address](tasks/45-a-change-with-no-address.md) | [dispatch](prompts/45-a-change-with-no-address.md) | **Opus** | M | — **READY** — the rule now prints below the details, marked in place: removed struck through, new bold+green, changed italic+red, **never git's `+`/`-`**. Plus `exported/<v>/new/`, and the two defects Task 43 found and left | `core/diff/`, `core/app/views.py`, `core/export/` |
+| 44 | [Remove the weight, keep what it carried](tasks/44-remove-the-weight-keep-what-it-carried.md) | [dispatch](prompts/44-remove-the-weight-keep-what-it-carried.md) | **Opus** | L | — **ready, after 45** (absorbs 46) — the narrative (292 `decision N` refs in 6,808 comment lines) and the suite (2,173 tests in 213s, **1,931 of them in 34s**). **They collide on 49 of 80 test files.** `pytest-xdist` approved | every `*.py`, `tests/`, `pytest.ini`, both standards |
+| 45 | [A change with no address](tasks/done/45-a-change-with-no-address.md) | [dispatch](prompts/done/45-a-change-with-no-address.md) | **Opus** | M | ✅ **done** — every changed rule now prints under its bullets with the changed parts marked in place, folded in a `<details>`; **23 of 23 edit bullets carry an address** where none did. The repeat count is counted off the marking, so `9 times` became **`in 9 places`** and the marks a reader counts are the number. **The brief's "12 bullets" was the raw half — there are 23.** Plus `exported/<v>/new/` (79 art, 73 unnamed, 0 monster sheets) and both Task 43 defects. Decisions 190–191 | `core/diff/whole.py`, `core/diff/changelog*.py`, `core/store/new.py`, `core/cli/resolve.py`, `core/diff/sections.py` |
 
 | 13 | [Back-fill the 93 historical bundles](tasks/done/13-historical-backfill.md) | [dispatch](prompts/done/13-historical-backfill.md) | ~~Opus~~ | ~~L~~ | ❌ **cancelled** (decision 71) | `store/`, `archive/`; reads `codefiles/` |
 | 14 | [Archived images are gzip, not PNG](tasks/done/14-blob-decompression.md) | [dispatch](prompts/done/14-blob-decompression.md) | ~~Opus~~ | ~~M~~ | ➡️ **absorbed by 16** (decision 86) | `store/blobs.py`, `store/capture.py`, `extract/pak.py`, `archive/blobs/` |
@@ -430,28 +430,28 @@ clearly marked heading rather than claiming a number.
   (done, 318 files named) and the three suspected fork off-by-ones (deferred by
   the maintainer, still open) — **Task 10**.
 
-## Found on patch day, not fixed -- two defects wanting a task
+## Found on patch day -- both fixed by Task 45
 
 Task 43 turned these up and left them, because a patch day that also changes the
-code cannot say which of the two moved a number. Both are reproducible on `main`.
+code cannot say which of the two moved a number. Both are fixed on `main`.
 
-**Bare `logic` does not honour Rule 4.** `python -m idleonwikibot logic` exits 2
-hunting `generated/sections/<hash>`, where bare `export` correctly says *"no
---version given; using the newest capture: 1.20c"*. `core/cli/resolve.py`'s
-`bundle_for` skips its own resolver when no label is given -- `resolve(archive,
-label) if label is not None else (None, Resolution(label=""))` -- so the newest
-capture is never asked for and the label comes back empty; `cli/logic.py:119`
-then falls back to the bundle's short hash. `sections_for` on the same module
-does it right. **`extract` shares `bundle_for` but is not on Rule 4's list**, so
-whether it should change is part of the question, not a given.
+**Bare `logic` did not honour Rule 4.** `bundle_for` skipped its own resolver
+when no label was given, so the newest capture was never asked for and
+`cli/logic.py` fell back to the bundle's short hash -- then hunted
+`generated/sections/<hash>`. It now says *"no --version given; using the newest
+capture: 1.20c"* like the other five. **`extract` shares `bundle_for` and gets
+the same fix**, which is what the question about it was: it wants the newest
+capture for the same reason, and nothing in it wanted the installed build by
+default. Its error message went too -- it suggested `extract --version <hash>`,
+which would have created the directory under a hash and made the mess permanent.
+See decision 191.
 
-**`sections-diff` names a build the caller did not type.** `sections-diff 1.20b
-1.20c` prints `Sections: 1.20a -> 1.20c`: `core/diff/sections.py:111` passes the
-manifest's own `version` provenance string, where `store/report.py` passes
-`old.label` for the other three diffs. 1.20b's archived manifest records `1.20a`.
-Under `--rederive` it degrades to a pair of bare hashes. **The fix is one field
-and the interesting half is the manifest**: whether a provenance string that
-disagrees with its capture's label is worth reporting somewhere on its own.
+**`sections-diff` named a build the caller did not type.** Fixed by giving
+`diff_manifests` the labels, like the other three. **The interesting half was
+the manifest and it is reported now**: a manifest recording a version that is
+not the label it lives under says so on the report, because
+`generated/sections/1.20a/_manifest.json` records itself as `25daf0ee63c5` and
+nothing else would have told anybody. See decision 190.
 
 ## Questions outstanding
 

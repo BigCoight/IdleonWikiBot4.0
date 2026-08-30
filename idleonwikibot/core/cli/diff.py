@@ -14,6 +14,7 @@ than only by eye.
 from __future__ import annotations
 
 import argparse
+import sys
 
 from idleonwikibot.core.cli.common import add_common, add_exported_root, fail
 from idleonwikibot.core.diff.assets import diff_asset_versions
@@ -162,7 +163,14 @@ def run_logic(args: argparse.Namespace) -> int:
         return fail(error)
     print(
         result.render(
-            args.limit, args.context, bodies=not args.names_only, full=args.full
+            args.limit,
+            args.context,
+            bodies=not args.names_only,
+            full=args.full,
+            # Asked at the moment of printing, because this is the one caller
+            # that knows: piped into a file, escape codes are noise; in a
+            # terminal, they are the only way a mark can be seen at all.
+            colour=sys.stdout.isatty(),
         )
     )
     return 1 if args.strict and result.needs_attention else 0

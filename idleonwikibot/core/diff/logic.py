@@ -25,7 +25,14 @@ from pathlib import Path
 
 from idleonwikibot.core.diff import reading
 from idleonwikibot.core.diff.canonical import mask, normalise, unbracketed
-from idleonwikibot.core.diff.whole import MarkedLine, changes, mark
+from idleonwikibot.core.diff.whole import (
+    MarkedRow,
+    changes,
+    flatten,
+    marked,
+    plain,
+    runs,
+)
 from idleonwikibot.core.logic.rules import load_rules
 from idleonwikibot.core.logic.tokens import (
     PUNCTUATION,
@@ -34,6 +41,22 @@ from idleonwikibot.core.logic.tokens import (
     _tokens,
     balanced,
 )
+
+
+def said(reading: str, places: int) -> str:
+    """One reading with its place count, spelled the one way every renderer uses.
+
+    **"in 9 places", never "9 times".** The number counts positions in the rule,
+    and the rule printed under the bullet shows every one of them; *times* reads
+    as a count of things the game did, which is what made `BoatUpgCostQty` say
+    nine when the game had changed three cost branches. Task 26's `, twice` said
+    the same thing less plainly and is superseded.
+
+    Assembled in one place because a count is content. Three renderers each
+    appending their own wording is how they come to disagree, and the terminal
+    was about to say `9 times` under a page saying `in 9 places`.
+    """
+    return reading if places < 2 else f"{reading}, in {places} places"
 
 
 def _dedupe(edits: list[TermEdit]) -> list[TermEdit]:
@@ -285,7 +308,15 @@ class TermEdit:
 
     @property
     def times(self) -> str:
-        """How the repetition reads, or nothing when there is only one."""
+        """How this edit's own repeat count would read. **Nothing prints it.**
+
+        `repeats` is the term matcher's count and the pages print
+        :func:`said`'s, which is counted off the marked rule a reader can check
+        it against. The two agree wherever the marking has a run that is this
+        fragment, and ``tests/test_diffs.py`` holds them to it -- which is why
+        this is kept rather than deleted: a second opinion nobody prints is
+        exactly what a cross-check is.
+        """
         if self.repeats < 2:
             return ""
         return ", twice" if self.repeats == 2 else f", {self.repeats} times"
@@ -320,9 +351,12 @@ class TermEdit:
             said = reading.moved(self.before, self.after)
         else:
             said = reading.read(self.after or self.before)
-        # "twice" rather than "in both branches": the fragment does not know its
-        # neighbours, so where the second one sits is not something it can say.
-        return None if said is None else said + self.times
+        # No count here any more. Task 26 appended `, twice` because the
+        # fragment does not know its neighbours -- true, and the rule printed
+        # under the bullet does know them. The number is counted off the marking
+        # in `changelog._rule_line`, so it and the marks a reader counts are one
+        # computation.
+        return said
 
     @property
     def beneath(self) -> tuple[str, ...]:
@@ -333,16 +367,23 @@ class TermEdit:
         """
         return reading.beneath(self.after or self.before)
 
-    def lines(self) -> list[str]:
+    def lines(self, places: int = 0) -> list[str]:
         """This edit as it is printed: the reading, then the maths under it.
 
         The maths is printed either way. A reading is a way into the fragment
         and not a replacement for it -- a reader checking the page against the
         bundle needs the expression, and the maintainer asked for it to stay.
+
+        Args:
+            places: How many places in the rule this fragment sits in, counted
+                off the marking by :meth:`RuleChange.occurrences`. Passed in
+                rather than read off ``repeats`` so that this and a changelog
+                page cannot print two different numbers for one edit.
         """
         sentence = self.read()
         if sentence is None:
             return [f"{self.kind.title():8} {self.maths}"]
+        sentence = said(sentence, places)
         under = self.beneath
         if under:
             return [f"{self.kind.title():8} {sentence}"] + [
@@ -457,9 +498,28 @@ class RuleChange:
         """
         return self.readable() is not None
 
-    def marked(self) -> tuple[MarkedLine, ...]:
-        """The rule shown whole, before and after, with its changed lines marked."""
-        return mark(self.before, self.after)
+    def marked(self) -> tuple[MarkedRow, ...]:
+        """The rule whole, with every changed part marked where it sits.
+
+        Filled for **every** changed rule, not only the ones the term matcher
+        cut through. The rule is the address: a bullet saying an edit was found
+        in nine places is a claim, and nine marks in the rule underneath it are
+        something a reader can count.
+        """
+        return marked(self.before, self.after)
+
+    def occurrences(self) -> dict[str, int]:
+        """How many places each changed run sits in, counted off the marking.
+
+        The number a bullet prints. Counted here rather than by
+        :func:`_dedupe`, so that the count and the marks a reader counts are one
+        computation and cannot come apart -- see :func:`whole.runs`.
+        """
+        found: dict[str, int] = {}
+        for span in runs(self.marked()):
+            key = flatten(span.text)
+            found[key] = found.get(key, 0) + 1
+        return found
 
     def unified(self, context: int = 2) -> str:
         """The change as a unified diff, ready to print."""
@@ -545,7 +605,19 @@ class LogicDiff:
         context: int = 2,
         bodies: bool = True,
         full: bool = False,
+        colour: bool = False,
     ) -> str:
+        """This comparison as a terminal report.
+
+        Args:
+            limit: Rows of each block before the rest become a count.
+            context: Lines of context in the unified diff ``full`` prints.
+            bodies: Print what changed inside each rule, not only its name.
+            full: Also print the unified diff of every changed rule.
+            colour: Draw a marked rule's marks in ANSI. Off by default: this
+                body is embedded in ``changelog.md`` as well as printed, and
+                escape codes in a document are noise nobody can read.
+        """
         lines = [f"Logic: {self.old_version} -> {self.new_version}", ""]
 
         def block(title: str, rows: list[str], note: str = "") -> None:
@@ -579,12 +651,14 @@ class LogicDiff:
             lines.append(f"    {change.name}")
             readable = change.readable() if bodies else None
             if readable is not None:
+                places = change.occurrences()
                 for edit in readable:
-                    lines.extend(f"        {line}" for line in edit.lines())
+                    where = places.get(flatten(edit.after or edit.before), 0)
+                    lines.extend(f"        {line}" for line in edit.lines(where))
             elif bodies:
                 lines.append(f"        ({NOT_ISOLATED})")
                 lines.extend(
-                    f"        {row.mark} {row.text}" for row in change.marked()
+                    f"        {line}" for line in plain(change.marked(), colour)
                 )
             if full:
                 # Skip the diff's own two header lines; the name is above.

@@ -12,7 +12,7 @@ from idleonwikibot.core.diff.assets import diff_assets
 from idleonwikibot.core.diff.canonical import normalise, unbracketed
 from idleonwikibot.core.diff.data import diff_exports, diff_keyed, diff_repo, load_keyed
 from idleonwikibot.core.diff.logic import NOT_ISOLATED, TermEdit, diff_rules
-from idleonwikibot.core.diff.whole import mark
+from idleonwikibot.core.diff.whole import marked, runs
 from idleonwikibot.core.logic.annotate import Annotator
 from idleonwikibot.core.logic.rules import RuleRecord, load_rules, write_rules
 from idleonwikibot.core.logic.tokens import balanced
@@ -511,12 +511,12 @@ def test_a_rule_that_was_rewritten_is_still_shown_whole_and_says_why() -> None:
     assert not change.isolated()
     rows = change.marked()
     assert rows[0].text == "if x:"
-    assert [row.mark for row in rows[:2]] == [" ", " "]
-    assert {row.mark for row in rows[2:]} == {"-", "+"}
+    assert not any(span.changed for row in rows[:2] for span in row.spans)
+    assert any(span.changed for row in rows[2:] for span in row.spans)
     page = changelog.logic_pages(result)[0]
     assert page.rules[0].edits == ()
     assert page.rules[0].why == NOT_ISOLATED
-    assert page.rules[0].whole == rows
+    assert page.rules[0].rule == rows
 
 
 def test_a_rule_shown_whole_prints_no_broken_fragment() -> None:
@@ -537,12 +537,14 @@ def test_a_long_rule_collapses_its_unchanged_runs_and_is_still_whole() -> None:
     # cheap almost everywhere. Fourteen are over 40 lines and the largest is
     # 200; printing those in full would bury the one line that moved.
     body = "\n".join(f"    step{i} = {i}" for i in range(60))
-    rows = mark(f"a = 1\n{body}", f"a = 2\n{body}")
-    assert rows[0].mark == "-" and rows[1].mark == "+"
-    (elided,) = [row for row in rows if row.mark == "…"]
-    assert elided.text == "57 unchanged lines"
+    rows = marked(f"a = 1\n{body}", f"a = 2\n{body}")
+    assert [(one.state, one.text) for one in rows[0].spans if one.changed] == [
+        ("changed", "2")
+    ]
+    (elided,) = [row for row in rows if row.elided]
+    assert elided.elided == 57
     # The count of real lines shown plus the count collapsed is the whole rule.
-    assert sum(1 for row in rows if row.mark == " ") + 57 == 60
+    assert sum(1 for row in rows if not row.elided) + 57 == 61
 
 
 def test_the_three_buckets_account_for_every_term_change() -> None:
@@ -577,7 +579,7 @@ def test_a_factor_appended_inside_a_bracket_reads_as_the_one_term_it_is() -> Non
     assert edit.maths == "* (1 + Comp(170))"
 
 
-def test_the_same_term_added_in_two_places_is_one_finding_that_says_twice() -> None:
+def test_the_same_term_added_in_two_places_is_one_finding_that_counts_them() -> None:
     # A conditional bonus is written into both arms of a ternary, so the
     # compiler produces it twice and the two are one event. It has always been
     # collapsed; it never said it had been.
@@ -591,7 +593,30 @@ def test_the_same_term_added_in_two_places_is_one_finding_that_says_twice() -> N
     (change,) = result.changed
     (edit,) = change.readable() or []
     assert edit.repeats == 2
-    assert (edit.read() or "").endswith(", twice")
+
+    # And the page's own number is counted off the marked rule underneath it,
+    # not off `repeats`, so the count and the marks a reader counts are one
+    # thing. `read()` no longer carries it: two sources for one number is how
+    # `9 times` came to sit above a rule holding three branches.
+    assert edit.read() == "Royal(9), multiplicative"
+    (line,) = changelog.logic_pages(result)[0].rules
+    assert [one.places for one in line.edits] == [2]
+    assert line.edits[0].said == "Royal(9), multiplicative, in 2 places"
+
+
+def test_a_count_the_marking_cannot_confirm_is_not_printed() -> None:
+    # Decision 22 in the place this task was about. Where the marked rule
+    # decomposes a change differently -- one run covering what the term matcher
+    # split into several fragments -- there is no number a reader could check
+    # against the marks, so none is printed rather than one taken from the
+    # matcher they cannot see.
+    result = diff_rules(
+        {"Fn.R": "return Comp(4) * Other(2)"},
+        {"Fn.R": "return Comp(4) * Royal(9) * Other(2)"},
+    )
+    (line,) = changelog.logic_pages(result)[0].rules
+    assert [one.places for one in line.edits] == [1]
+    assert line.edits[0].said == "Royal(9), multiplicative"
 
 
 def test_a_whole_branch_is_reported_with_its_reads_one_to_a_line() -> None:
@@ -679,3 +704,59 @@ class TestALabelThatNamesSeveralSlots:
         # prints and the report calls unknown is worse than either alone.
         shared = shared_index_names()
         assert all(isinstance(one, tuple) and len(one) == 2 for one in shared)
+
+
+def test_the_marking_and_the_term_matcher_agree_on_how_many_places() -> None:
+    # The cross-check the maintainer asked for, 2026-08-30. `repeats` is the
+    # term matcher's count and the pages print the marking's; they are two
+    # decompositions of one change and they agree wherever the marking has a run
+    # that is the matcher's fragment. Where they stop agreeing, that is a defect
+    # to look at rather than something to find out from a wrong number on a page.
+    result = diff_rules(
+        {
+            "Fn.Twice": "return if x then Comp(4) * Other(2) else Comp(4) * Other(2)",
+            "Fn.Thrice": "return A(1) + B(2) + C(3)",
+            "Fn.Once": "return Comp(4) * Other(2)",
+        },
+        {
+            "Fn.Twice": "return if x then Comp(4) * Royal(9) * Other(2)"
+            " else Comp(4) * Royal(9) * Other(2)",
+            "Fn.Thrice": "return A(1) * (1 + R(9)) + B(2) * (1 + R(9))"
+            " + C(3) * (1 + R(9))",
+            "Fn.Once": "return Comp(4) * Royal(9) * Other(2)",
+        },
+    )
+    for change in result.changed:
+        places = change.occurrences()
+        for edit in change.readable() or []:
+            key = " ".join((edit.after or edit.before).split())
+            assert places[key] == edit.repeats, change.name
+
+
+def test_a_repeat_count_is_as_many_marks_as_the_rule_shows() -> None:
+    # The whole point of counting off the marking: the number above the rule and
+    # the marks inside it are one computation, so a reader who counts gets the
+    # number the page printed.
+    result = diff_rules(
+        {"Fn.R": "return if x then Comp(4) * Other(2) else Comp(4) * Other(2)"},
+        {
+            "Fn.R": "return if x then Comp(4) * Royal(9) * Other(2)"
+            " else Comp(4) * Royal(9) * Other(2)"
+        },
+    )
+    (change,) = result.changed
+    (line,) = changelog.logic_pages(result)[0].rules
+
+    assert line.edits[0].places == 2
+    assert len(runs(line.rule)) == 2
+    assert all(one.text.strip() == "* Royal(9)" for one in runs(line.rule))
+
+
+def test_bracket_only_runs_are_not_counted_as_changes() -> None:
+    # Two builds bracket the same sum differently. The term matcher has always
+    # dropped these; counting them in the marking is what made the two disagree
+    # on 28 rules of 267 rather than 12.
+    from idleonwikibot.core.diff.whole import marked as _marked
+
+    rows = _marked("return (A(1) + B(2)) * C(3)", "return (A(1) + B(2) + D(4)) * C(3)")
+    assert [one.text.strip() for one in runs(rows)] == ["+ D(4)"]

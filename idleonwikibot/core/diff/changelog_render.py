@@ -13,13 +13,42 @@ to strip them out again.
 
 from __future__ import annotations
 
+from html import escape
+
 from idleonwikibot.core.diff.changelog import Page, PatchPages
+from idleonwikibot.core.diff.whole import (
+    ADDED,
+    CHANGED,
+    REMOVED,
+    MarkedRow,
+    MarkedSpan,
+    plain,
+)
 
 #: What each kind of entry is marked with in the terminal.
 MARKS = {"added": "+", "removed": "-", "changed": "~"}
 
 #: And in a table, where a symbol has room to be a word.
 WORDS = {"added": "**new**", "removed": "**gone**", "changed": ""}
+
+#: How each state of a marked rule is drawn in a document. Strikethrough,
+#: bold and italic -- the three carry "removed", "new" and "changed" on their
+#: own, in any renderer, which is what lets the colour be an extra rather than
+#: the message. HTML tags and not markdown `~~`/`**`/`_`, because a rule is code
+#: and `Have_ban_i`, `"GODSHARD_SET"` and `save.OptionsListAccount[484]` are all
+#: markdown syntax outside a fence -- and the fence has to go, because nothing
+#: renders inside one.
+TAGS = {ADDED: ("<b>", "</b>"), REMOVED: ("<s>", "</s>"), CHANGED: ("<i>", "</i>")}
+
+#: Green for new, red for changed. Removed needs none: strikethrough says it
+#: everywhere, and that is what frees the two colours. **GitHub strips `style`**,
+#: and these pages are pushed there, so the colour is an extra a local viewer
+#: gets and the emphasis is what always lands.
+COLOURS = {ADDED: "#2da44e", CHANGED: "#cf222e"}
+
+#: What the fold above a printed rule says. Folded because `BoatUpgCostQty` is
+#: 76 lines and eight rules changed on this patch: open, the page is a wall.
+FOLD = "the whole rule"
 
 
 def _plain(text: str) -> str:
@@ -36,8 +65,15 @@ def _cell(text: str) -> str:
 # plain text
 
 
-def render_page(page: Page) -> str:
-    """One page for a terminal: indented, no table drawing."""
+def render_page(page: Page, full: bool = False, colour: bool = False) -> str:
+    """One page for a terminal: indented, no table drawing.
+
+    Args:
+        full: Also print each changed rule whole underneath its bullets. Off by
+            default -- see the note where it is used.
+        colour: Draw the marks in ANSI. The caller decides, because it is the
+            one that knows whether it is writing to a terminal or into a file.
+    """
     lines = [f"{page.title}  ({page.summary})", ""]
     for note in page.notes:
         lines += [f"    {_plain(note.text)}", ""]
@@ -53,15 +89,24 @@ def render_page(page: Page) -> str:
     for rule in page.rules:
         lines.append(f"    {MARKS[rule.kind]} {rule.name}")
         for edit in rule.edits:
-            head = edit.reading or edit.maths
-            lines.append(f"        {edit.kind.title():8} {head}")
+            lines.append(f"        {edit.kind.title():8} {edit.said}")
             if edit.beneath:
                 lines.extend(f"                   {one}" for one in edit.beneath)
             elif edit.reading is not None:
                 lines.append(f"                   {edit.maths}")
-        if rule.whole:
+        if rule.why:
             lines.append(f"        ({rule.why})")
-            lines.extend(f"        {row.mark} {row.text}" for row in rule.whole)
+        if rule.rule and full:
+            # Behind a flag. 461 lines of rule for the eight pages of one patch:
+            # the written page is where a reader goes to look at a change, and
+            # the terminal is where they scan for one. The marks are dropped
+            # ANSI where the caller says there is colour to use, and the marks
+            # dropped where there is not: the maintainer refused a `+`/`-`
+            # gutter, and `logic-diff --full` prints the unified diff for a
+            # reader who wants both sides spelled out.
+            lines.extend(
+                f"        {line}" for line in plain(rule.rule, colour)
+            )
     if page.more:
         lines.append(f"    ... and {page.more} more")
     return "\n".join(lines)
@@ -137,7 +182,7 @@ def _rule_list(page: Page) -> list[str]:
     neither belongs in a cell -- a formula in a table column wraps into
     something nobody can read.
     """
-    detailed = [rule for rule in page.rules if rule.edits or rule.whole]
+    detailed = [rule for rule in page.rules if rule.edits or rule.rule]
     lines: list[str] = []
     for kind, heading in (("added", "New rules"), ("removed", "Rules gone")):
         # A rule with no before-and-after -- one a patch brought or took away
@@ -153,27 +198,64 @@ def _rule_list(page: Page) -> list[str]:
         lines += [f"### `{rule.name}`", ""]
         for edit in rule.edits:
             if edit.reading is None:
-                lines += [f"- **{edit.kind.title()}** `{edit.maths}`"]
+                lines += [f"- **{edit.kind.title()}** `{edit.said}`"]
             elif edit.beneath:
                 # A branch, so the sentence names it and the reads go one to a
                 # line underneath. There is no single-line maths to print: the
                 # body is the thing that would be a wall.
-                lines += [f"- **{edit.kind.title()}** {edit.reading}"]
+                lines += [f"- **{edit.kind.title()}** {edit.said}"]
                 lines += [f"  - {line}" for line in edit.beneath]
             else:
                 lines += [
-                    f"- **{edit.kind.title()}** {edit.reading}",
+                    f"- **{edit.kind.title()}** {edit.said}",
                     f"  <br>`{edit.maths}`",
                 ]
-        if rule.whole:
-            # A fenced block and not a list. The rule is being shown as a rule,
-            # and the marks down its left edge are the whole point -- a list
-            # item would reflow them into the prose.
-            lines += [f"*{rule.why}.*", "", "```diff"]
-            lines += [f"{row.mark} {row.text}" for row in rule.whole]
-            lines += ["```"]
+        if rule.why:
+            lines += [f"*{rule.why}.*", ""]
+        if rule.rule:
+            lines += _marked_rule(rule.rule)
         lines.append("")
     return lines
+
+
+def _marked_rule(rows: tuple[MarkedRow, ...]) -> list[str]:
+    """The rule itself, folded, with every changed part marked where it sits.
+
+    A `<pre>` block and not a fence: a fence renders no emphasis at all, and the
+    marks are the whole point. Not markdown emphasis either -- outside a fence a
+    rule's own characters are markdown syntax, and escaping the build's own text
+    is the promise this project has already narrowed once.
+
+    `<details>` because eight rules changed on this patch and one of them is 76
+    lines. Folded, the page stays scannable and one click gives the formula;
+    both work on GitHub, and in a plain-text read it is a section to scroll past.
+    """
+    lines = ["", f"<details><summary>{FOLD}</summary>", "", "<pre>"]
+    for row in rows:
+        if row.elided:
+            lines.append(f"… {row.elided} unchanged lines")
+            continue
+        lines.append("".join(_span_markdown(span) for span in row.spans))
+    lines += ["</pre>", "", "</details>"]
+    return lines
+
+
+def _span_markdown(span: MarkedSpan) -> str:
+    """One span, escaped for HTML and marked for its state.
+
+    The leading whitespace is kept outside the emphasis: a bold run that starts
+    with eight spaces draws a bar across the indent, and the indent is the
+    rule's shape rather than part of what changed.
+    """
+    state, text = span.state, span.text
+    if state not in TAGS:
+        return escape(text)
+    indent = " " * (len(text) - len(text.lstrip()))
+    opened, closed = TAGS[state]
+    body = f"{opened}{escape(text.strip())}{closed}"
+    if state in COLOURS:
+        body = f'<span style="color:{COLOURS[state]}">{body}</span>'
+    return indent + body
 
 
 def index_markdown(pages: PatchPages, kind: str, link: str) -> list[str]:

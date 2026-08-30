@@ -363,6 +363,21 @@ class TestLogicResolvesTheVersionThroughTheArchive:
         assert "1.19" in resolved.source.origin
         assert not resolved.fell_back
 
+    def test_no_label_reads_the_newest_capture_rather_than_the_installed_build(
+        self, tmp_path: Path
+    ) -> None:
+        # Rule 4, and `bundle_for` was the one route that skipped it. Bare
+        # `logic` read whatever Steam had installed, named the build by its
+        # bundle hash, and then looked for `generated/sections/<hash>` -- which
+        # nothing writes. Five commands of six got this right.
+        from idleonwikibot.core.cli.resolve import bundle_for
+
+        resolved = bundle_for(self.archive(tmp_path), None)
+        assert resolved.label == "1.19"
+        assert resolved.defaulted
+        assert resolved.source is not None
+        assert resolved.source.data == b"// 1.19's bundle"
+
     def test_an_uncaptured_label_warns_rather_than_refusing(
         self, tmp_path: Path
     ) -> None:
