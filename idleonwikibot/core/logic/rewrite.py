@@ -154,6 +154,13 @@ class Rewriter(Expressions, Statements):
         rules a temporary that buys nothing -- `o = o[str(...)] + 1` followed
         by `s[r] = o`.
 
+        **And a use that runs before the assignment reads something else.**
+        `createPolygon.MbsWireframe` walks `t` in one loop and sets
+        `t = getWidth(s)` in the initialiser of the next, so substituting put
+        the second loop's value into the first loop's bound -- a value carried
+        backwards in time. Refused unless a loop encloses both, where the
+        assignment really does run first on every pass but the first.
+
         Where this does refuse, the temporary stays and the rule reads
         `t = ...` above the loop, which is what the game wrote. **A
         left-behind temporary is not a defect; a wrong loop is.**
@@ -163,6 +170,10 @@ class Rewriter(Expressions, Statements):
         if definition is None:
             return False
         for use in _uses_of(root, variable, self.text):
+            if use.end_byte <= definition.start_byte and not _shared_loop(
+                use, definition
+            ):
+                return True
             scope = use.parent
             while scope is not None:
                 if scope.type in LOOPS and self._crosses(scope, use, definition, bases):
@@ -304,3 +315,18 @@ def _uses_of(root: Node, variable: str, text: Callable[[Node], str]) -> list[Nod
                 continue
         found.append(node)
     return found
+
+
+def _shared_loop(use: Node, definition: Node) -> bool:
+    """Whether one loop encloses both the use and the assignment.
+
+    Inside a loop, a use textually above the assignment still reads what the
+    assignment wrote on the previous pass, so the order on the page is not the
+    order in time. Outside one, it reads whatever was there before.
+    """
+    scope = use.parent
+    while scope is not None:
+        if scope.type in LOOPS and _inside(definition, scope):
+            return True
+        scope = scope.parent
+    return False
