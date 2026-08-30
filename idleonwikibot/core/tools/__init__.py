@@ -30,13 +30,16 @@ suggests, because two of the obvious readings turned out wrong:
 | `port/` | the 3.0 fork's source, beside ours |
 | `reports/` | the corpus, to ask a question a person can answer |
 
-`checks/` is fifteen of the thirty and 4,205 of the 9,711 lines. It is one
-subject taken to four depths, not four generations of one tool: `against_bare`
-asks whether every name survives, `against_bare_numbers` every constant,
-`against_bare_arithmetic` every operator, and `against_bare_values` evaluates
-both sides because none of the first three can see a precedence error. Each
-docstring names what the one before it cannot catch. **They are not
-consolidated, and must not be.**
+`checks/` is fifteen of the thirty and 4,029 of the 10,001 lines. It is one
+subject taken to several depths, not several generations of one tool:
+`against_bare` asks whether every name survives, `against_bare_numbers` every
+constant, `against_bare_arithmetic` every operator, and `against_bare_values`
+evaluates both sides because none of the first three can see a precedence
+error. `distortion` asks the question none of those five can: a rendering that
+keeps **every** token and still means something else -- a loop bound the body
+moves, a name assigned to itself -- which a drop check cannot see and a value
+check cannot run on the rules that have it. Each docstring names what the one
+before it cannot catch. **They are not consolidated, and must not be.**
 
 `reports/` shares a word with the `reports/` directory at the top of the package.
 That is deliberate and it is this tree's existing habit: `logic/` writes
