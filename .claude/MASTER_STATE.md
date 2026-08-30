@@ -63,9 +63,9 @@ lines. This codebase does not need a sweeping restructure. Four specific places 
 | 07 | [The local app](tasks/done/07-local-app.md) | [dispatch](prompts/done/07-local-app.md) | Sonnet | L | ✅ **done** | `app/` (new), `core/app/templates/` (new), `cli.py`, `store/archive.py`, `diff/assets.py`, `logic/rules.py`, `logic/markdown.py`, `diff/logic.py`, `store/report.py`, `pyproject.toml` |
 | 08 | [Split `cli.py`, collapse the root, clean the codebase](tasks/done/08-codebase-cleanup.md) | [dispatch](prompts/done/08-codebase-cleanup.md) | **Opus** | L | ✅ **done** 2026-08-26 (absorbed 02) | `idleonwikibot/` (everything moved), `cli/` (new, 12 modules), `paths.py` (new), `core/tools/assets/asset_family_report.py` (new), five doubled-up model/repo files split, `tests/test_cli.py` `test_paths.py` `test_imports.py` `test_asset_families.py` (new) |
 | 09 | [The coverage loops](tasks/09-port-gap.md) | [dispatch](prompts/09-port-gap.md) | **Opus** | L | ⏸️ **blocked on the developer** — 130/159 ported; **24 of the 29 outstanding read a ragged index nobody has named**, and the logic cannot name them. Its unblocked halves moved to 47 | `repos/`, `models/`, `overrides/` |
-| 47 | [Three loops that are not blocked](tasks/47-three-loops-that-are-not-blocked.md) | [dispatch](prompts/47-three-loops-that-are-not-blocked.md) | **Opus** | L | ✅ **one round of each, and none of them finishes** — unread tables **149 → 136** (13 sections, 15 repositories, 576 rows); save atlas **143 → 227** entries across **5 → 22** containers, agreement 144/227; families **36/305** with **4 answered outright** for the maintainer to confirm, ChestB held back at 10 files for 6 rows; `questions-for-the-developer.md` regenerated against 1.20c | `repos/`, `models/`, `overrides/`, `reports/` |
+| 47 | [Three loops that are not blocked](tasks/done/47-three-loops-that-are-not-blocked.md) | [dispatch](prompts/done/47-three-loops-that-are-not-blocked.md) | **Opus** | L | ✅ **one round of each, and none of them finishes** — unread tables **149 → 136** (13 sections, 15 repositories, 576 rows); save atlas **143 → 227** entries across **5 → 22** containers, agreement 144/227; families **36/305** with **4 answered outright** for the maintainer to confirm, ChestB held back at 10 files for 6 rows; `questions-for-the-developer.md` regenerated against 1.20c | `repos/`, `models/`, `overrides/`, `reports/` |
 | 48 | [Readable by a person](tasks/48-readable-by-a-person.md) | [dispatch](prompts/48-readable-by-a-person.md) | **Opus** | L | — **READY** — functions over 40 lines went **2.6% → 6.4%** (43 of 1,661 → **133 of 2,065**); `simplify.py` 337 → **1,048** past a written cap; `write_report` at **177 lines** is the longest ever measured here; `_route` nests **12 deep**. Export must come out byte-identical | `core/`, `standards/coding_style.md` |
-| 49 | [Make the logic output easier to read](tasks/49-colour-the-pseudocode.md) | [dispatch](prompts/49-colour-the-pseudocode.md) | **Opus** | L | ✅ **one classifier, three renderers, and a read named where it is one value** — colour on every surface from one `Kind` per token, **94.4% of identifier tokens named** over 13,744 lines; the changelog keeps all three marks with every `style` stripped; **591 of 609 table reads become links** to a section view (10 sections have 2–3 repositories, 158 reads, so a repository is never the destination); hoists **23 → 62**, repeated units **200 → 160**, characters spent **30,714 → 23,265**, 43 of 1,069 rules changed, `against_bare` still **0 missing** of each kind | `core/logic/highlight.py`, `core/logic/simplify.py`, `core/diff/`, `core/app/` |
+| 49 | [Make the logic output easier to read](tasks/done/49-colour-the-pseudocode.md) | [dispatch](prompts/done/49-colour-the-pseudocode.md) | **Opus** | L | ✅ **one classifier, three renderers, and a read named where it is one value** — colour on every surface from one `Kind` per token, **94.4% of identifier tokens named** over 13,744 lines; the changelog keeps all three marks with every `style` stripped; **591 of 609 table reads become links** to a section view (10 sections have 2–3 repositories, 158 reads, so a repository is never the destination); hoists **23 → 62**, repeated units **200 → 160**, characters spent **30,714 → 23,265**, 43 of 1,069 rules changed, `against_bare` still **0 missing** of each kind | `core/logic/highlight.py`, `core/logic/simplify.py`, `core/diff/`, `core/app/` |
 | 50 | [Everything named, and a way to judge it](tasks/50-everything-named.md) | [dispatch](prompts/50-everything-named.md) | **Opus** | L | — **READY** — **inverts the naming default**: every row gets a verdict, weighted by evidence. **1,693 bare subscripts** against 124 confirmed names today; 572 param sites; 268 families; 179 of 236 `_customBlock_` uncovered. Overrides split to a folder per table, plus a review view and app editing. **Only `confirmed` still binds** | `overrides/`, `core/tools/`, `core/logic/`, `core/app/` |
 | 51 | [A rendering that is wrong](tasks/51-a-rendering-that-is-wrong.md) | [dispatch](prompts/51-a-rendering-that-is-wrong.md) | **Opus** | M | — **READY** — `ArbitraryCode.CardChanceDaily` renders a loop whose bound changes each iteration where the game's is fixed. **Checked by nothing**: `against_bare` is a drop check, the value check cannot run it, and it has no `_customBlock_` counterpart. First deliverable is *how many rules are checked by nothing* | `core/logic/rewrite.py`, `core/tools/checks/` |
 | 10 | [The identification backlog](tasks/done/10-identification-backlog.md) | — | ~~Opus~~ | ~~L~~ | ➡️ **folded into 09** (decision 94) | — |
@@ -936,10 +936,19 @@ BRIEF: .claude/tasks/<NN>-<slug>.md
      twice.
    - What the game's data cannot settle -> `reports/questions-for-the-developer.md`.
 
-4. WAIT YOUR TURN, THEN BRANCH.
-   - **One working tree**, so a second worker waits rather than running beside
-     you: `git switch` carries a live task's files across, and five tasks lost
-     their branch that way. Clear only when both print nothing:
+4. WAIT YOUR TURN, OR TAKE A WORKTREE (decision 190).
+
+   **If your brief says you may have a worktree**, take one and skip the wait:
+         git worktree add -b task-<NN>-<slug> ../wt-<NN> HEAD
+         cd ../wt-<NN>
+   It checks out its own `archive/`, `exported/latest/`, package and `.claude` in
+   about 11 seconds. **Never link anything into or out of it** -- that, not the
+   tool, is what destroyed the archive once. **Never remove it**, and never use
+   `--force` on one: you commit and stop, and the architect sweeps it.
+
+   **Otherwise wait**, because there is one shared tree: `git switch` carries a
+   live task's files across, and five tasks lost their branch that way. Clear
+   only when both print nothing:
          git status --porcelain
          git branch --list 'task-*' --no-merged main
    - Busy means **queued, not blocked**. Say what you wait for, then re-check on
@@ -1005,8 +1014,12 @@ BRIEF: .claude/tasks/<NN>-<slug>.md
    - **Never edit `RELEASES.md`.** You declare a level; the merge assigns a number.
    - One commit. Subject names the task; body says what changed and what you
      measured, not which files. End with `Co-Authored-By:` naming your model.
-   - Merge, then release. If `main` moved, merge it into your branch first and
-     re-run step 6:
+   - **In a worktree, you cannot merge and must not try.** git refuses --
+     `fatal: 'main' is already checked out` -- because the primary tree holds it.
+     Commit, report, stop; the architect merges and releases. That is decision
+     95's queue-of-one enforced by git rather than remembered.
+   - **In the shared tree**, merge then release. If `main` moved, merge it into
+     your branch first and re-run step 6:
          git switch main && git merge --no-ff task-<NN>-<short-slug>
          python -m idleonwikibot release
    - **Never push** -- the architect pushes and handles releases. **Never merge a

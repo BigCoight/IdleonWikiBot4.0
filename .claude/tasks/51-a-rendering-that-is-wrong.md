@@ -5,6 +5,8 @@
 
 **Something worse than ugly. The page describes a loop the game does not run.**
 
+**Worktree: yes** (decision 190). This task writes nothing to `archive/`, so take one and skip the queue. Commit and stop -- you cannot merge from a worktree and must not try.
+
 ---
 
 ## What the game wrote

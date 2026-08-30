@@ -6,7 +6,7 @@
 | **Brief** | [`.claude/tasks/50-everything-named.md`](../tasks/50-everything-named.md) |
 | **Model** | **Opus** |
 | **Effort** | **L** (S under an hour, M a session, L more than one session) -- and the largest L on this board by a distance |
-| **Status** | **Ready.** Ordered after 48 and 49 if either is running. |
+| **Status** | **Ready.** Ordered after 48 and 49 if either is running.  **Worktree: yes** (decision 190) -- writes nothing to `archive/`.|
 
 **This task inverts the project's default and the worker must understand that
 before it starts.** Until now nothing is named unless the evidence proves it;
@@ -104,13 +104,18 @@ BRIEF: .claude/tasks/50-everything-named.md
      what did not.
    - Another worker live? Report decisions, do not number them.
 
-5. WAIT YOUR TURN, THEN BRANCH.
-   - **One working tree.** Clear only when both print nothing:
-         git status --porcelain
-         git branch --list 'task-*' --no-merged main
-   - Busy means **queued, not blocked**. Say what you wait for, then re-check:
+5. TAKE A WORKTREE (decision 190). Your brief allows one, so do not queue.
+         git worktree add -b task-50-<short-slug> ../wt-50 HEAD
+         cd ../wt-50
+   - It checks out its own `archive/`, `exported/latest/`, package and `.claude`
+     in about 11 seconds, so you need nothing from the shared tree.
+   - **Never link anything into or out of it.** A junction out of a worktree,
+     followed by `--force`, is what destroyed the archive once. The tool was
+     never the problem.
+   - **Never remove it, and never use `--force` on one.** You commit and stop;
+     the architect sweeps it.
+   - If the worktree cannot be created, fall back to the shared tree and wait:
          while [ -n "$(git status --porcelain)$(git branch --list 'task-*' --no-merged main)" ]; do sleep 60; done
-   - Branch (safe to re-run). Never `git switch main` holding uncommitted work:
          git switch -c task-50-<short-slug> 2>/dev/null || git switch task-50-<short-slug>
 
 6. EXECUTE, in the brief's order: the store, then the naming, then the surface.
@@ -172,10 +177,14 @@ BRIEF: .claude/tasks/50-everything-named.md
    - `bump: minor` -- the store and the review surface are new capabilities.
      **`format: false`** if nothing confirmed changed, which it should not have;
      measure rather than judge.
-   - **Never edit `RELEASES.md`.** You declare a level; the merge assigns a number.
-         git switch main && git merge --no-ff task-50-<short-slug>
-         python -m idleonwikibot release
-   - **Never push.** The architect pushes. **Never merge a red branch.**
+   - **Never edit `RELEASES.md`.** You declare a level; the architect's
+     merge assigns the number.
+   - **You cannot merge from a worktree and must not try.** git refuses --
+     `fatal: 'main' is already checked out` -- because the primary tree holds it.
+     **Commit, write the fragment, report, and stop.** The architect merges with
+     `--no-ff` and runs `release` from `main`. That is decision 95's queue-of-one
+     enforced by git rather than remembered.
+   - **Never push.** The architect pushes. **Never leave a red branch to merge.**
 
 Report what no route reaches, and why, in the same detail as what you named. The
 ceiling is the deliverable as much as the coverage is.

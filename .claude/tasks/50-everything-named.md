@@ -11,6 +11,8 @@ name… I want everything collected and everything named. We can fix it later. I
 want a way to see what proposals are good and what are bad… Perhaps we also need
 a way in gui to edit the proposals."*
 
+**Worktree: yes** (decision 190). This task writes nothing to `archive/`, so take one and skip the queue. Commit and stop -- you cannot merge from a worktree and must not try.
+
 ---
 
 ## What this changes, and why it is still safe

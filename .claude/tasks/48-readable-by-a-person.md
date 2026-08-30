@@ -6,6 +6,8 @@
 The maintainer, 2026-08-30: *"I want the code as humanly readable as possible. I
 want complex code split into many sub functions, the works."*
 
+**Worktree: yes** (decision 190). This task writes nothing to `archive/`, so take one and skip the queue. Commit and stop -- you cannot merge from a worktree and must not try.
+
 ---
 
 ## Measured, 2026-08-30 at 4.45.2

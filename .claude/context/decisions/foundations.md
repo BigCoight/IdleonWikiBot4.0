@@ -174,9 +174,60 @@ in both halves.)*
 - Step 4 waits until `git status --porcelain` and
   `git branch --list 'task-*' --no-merged main` are both empty, polling and saying
   what it waits for. **Re-check after waking** — several may be queued and one wins.
-- **Real parallelism needs `git worktree`** and is not taken: the archive,
-  `generated/` and the installed game are shared whatever git does, so two tasks
-  exporting at once would still collide.
+- **Superseded in part by 190.** Worktrees are taken now, per task, where the
+  brief allows one. The queue stands for anything writing to `archive/`.
+
+**190. A task may have its own worktree, and the worker never removes it.**
+2026-08-30, revisiting 135's refusal and the incident behind it.
+
+- **`git worktree` did not destroy the archive; a junction did.** A throwaway
+  worktree was linked to the real `archive/` and `generated/`, and
+  `git worktree remove --force` followed the links out. The tool touches nothing
+  outside its own directory.
+- **The reason the junction existed is gone.** `archive/` was gitignored
+  (decision 50), so a fresh worktree had no archive and a worker in one could do
+  nothing. **Decision 140 committed it.** Measured 2026-08-30: a worktree checks
+  out its own copy in **11 seconds**, LFS paks materialised for real — 1.8 GB of
+  actual content, not pointers — with `archive/`, `exported/latest/`, the package
+  and `.claude` all present. Removal without `--force` took 1.2 seconds and the
+  real archive was untouched.
+
+**Three rules, and the third is structural rather than remembered:**
+
+- **Only where the brief says so.** Anything writing to `archive/` stays in the
+  shared tree: two workers capturing at once produce two `index.json` edits and
+  two `versions.toml` rows, and both merge badly — one is an appended file, the
+  other a JSON array. **Patch day stays a queue of one.**
+- **Never `--force`.** Plain `git worktree remove` refuses on a dirty tree, which
+  is the wanted behaviour. `--force` is the flag that made the incident
+  destructive and it is the one a worker reaches for when the refusal is
+  inconvenient.
+- **The worker never removes its own worktree, and never links out of it.** It
+  commits and stops; the architect sweeps from `main`. That takes the dangerous
+  command out of the worker's hands rather than trusting it not to escalate.
+
+**Merging does not change, because a worktree is not a clone.** All worktrees
+share one `.git` — one object store, one set of branches — so a branch made in
+one is an ordinary branch visible everywhere, and its commits are already in the
+primary tree's history the moment they are made.
+
+**What does change is who merges, and git enforces it.** A worktree cannot check
+out `main` while the primary tree has it:
+
+```
+$ git switch main
+fatal: 'main' is already checked out at 'C:/…/IdleonWikiBot4.0'
+```
+
+So **a worker in a worktree structurally cannot merge or release.** It commits,
+reports, and stops; the architect merges with `--no-ff` and runs `release` from
+`main`. That makes decision 95's queue-of-one — *"merging into `main` is the only
+already-serialised point in the workflow"* — a property git enforces rather than
+a convention. **The architect released on a worker's branch twice on 2026-08-30
+under the old arrangement; under this one the command would have refused.**
+
+Cost: **~2.9 GB per worktree**, and `generated/` starts with only `latest/`
+tracked, so a worker needing extracted sections runs the pipeline first.
 
 **138. Commit as you go, and never touch a file that is not yours.**
 - Task 25 found untracked files belonging to Task 26, stashed them with an honest
