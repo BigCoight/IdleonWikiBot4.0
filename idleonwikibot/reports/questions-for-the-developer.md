@@ -5,34 +5,34 @@ the data suggests an answer it is offered as a guess -- confirming or
 correcting one is quicker than explaining from scratch.
 
 Section and index names are the game's own. All measurements are from build
-`1.19`.
+`1.20c`.
 
 ---
 
 ## 1. What does each numbered save slot hold?
 
-**55** attributes are read at a literal slot number somewhere in the game's own formulas, **52** of them not the name of any table the game ships -- nothing can name their slots but the person who wrote the save format. Listed slots are the ones actually used, not the attribute's full width. **1747** call sites in total.
+**54** attributes are read at a literal slot number somewhere in the game's own formulas, **51** of them not the name of any table the game ships -- nothing can name their slots but the person who wrote the save format. Listed slots are the ones actually used, not the attribute's full width. **1577** call sites in total.
 
 - `PixelHelperActor` -- 0-9, 11, 21-27
-- `OptionsListAccount` -- 120 slots between 26 and 607
-- `Holes` -- 0-1, 3, 5, 7-9, 11-19, 21-24, 26, 28, 31
-- `UserInfo` -- 0
+- `OptionsListAccount` -- 83 slots between 26 and 607
+- `Holes` -- 7, 11-12, 14-15, 17-19, 24, 28, 31
 - `DummyList` -- 1-2
+- `UserInfo` -- 0
 - `Lv0` -- 0-4, 11-20
-- `Spelunk` -- 0-2, 4-9, 11, 13-18, 44-46
+- `Spelunk` -- 0-2, 4-8, 14-18, 44-47
 - `Sailing` -- 1-3
 - `GemItemsPurchased` -- 2, 4, 8-11, 40-44, 58, 104, 106, 110, 116, 119-120, 123, 125, 129, 133, 135, 139
 - `Ninja` -- 100, 102-103, 105-107
 - `AnvilPAstats` -- 1-5
 - `Sushi` -- 0-5, 7
-- `DungUpg` -- 0-2, 4-5
+- `RoyalG` -- 0-3, 5, 22-23
 - `Tasks` -- 0, 2-4
 - `GamingSprout` -- 28-29, 32-33
 - `Bubba` -- 0-5
 - `SailChests` -- 0
 - `Gaming` -- 0-3, 7-8, 12
 - `NONdummies` -- 8, 14-21, 42, 46, 60, 67-68
-- `Rift` -- 0-1
+- `DungUpg` -- 0-2, 4-5
 - `Compass` -- 0-1, 3-4
 - `CauldronInfo` -- 0-2, 4, 8, 10
 - `CookMaster` -- 0-2
@@ -44,7 +44,6 @@ Section and index names are the game's own. All measurements are from build
 - `TotemInfo` -- 0
 - `Summon` -- 0-3
 - `Dream` -- 2, 6-8, 11, 14
-- `Divinity` -- 24-25, 39
 - `Lab` -- 0, 14
 - `StatueLevels` -- 2, 6, 8-9, 15-16, 29
 - `CauldronJobs` -- 0-1
@@ -69,7 +68,7 @@ Section and index names are the game's own. All measurements are from build
 Three of these also happen to share a name with a table the game ships. Their slots mostly land inside that table's row count, but not always, so the table is not assumed to be the answer -- a slot number and a table row are two different kinds of thing that happen to look alike:
 
 - `DungItems` -- 46; the shipped table has 48 rows, and 1 of 1 slots land inside that count
-- `Research` -- 0-2, 4-5, 7-9, 11-12; the shipped table has 40 rows, and 10 of 10 slots land inside that count
+- `Research` -- 0-2, 4-5, 7-9, 11-12; the shipped table has 44 rows, and 10 of 10 slots land inside that count
 - `TowerInfo` -- 2, 6, 62; the shipped table has 27 rows, and 2 of 3 slots land inside that count
 
 ## 2. What is at these ragged-section indices?
@@ -89,17 +88,17 @@ the number of values in that entry.
 - `HolesInfo[68]` w20. Same width (w20) as `[70 = StudyBolaiaBonuses]` -- the same kind of table?
 - `HolesInfo[69]` w18
 - `NinjaInfo[37]` w20. Same width (w20) as `[36 = LankRankUpgBonus]` -- the same kind of table?
-- `NinjaInfo[39]` w102
+- `NinjaInfo[39]` w112
 - `PlayerCapacities[0]` w40
 - `PlayerCapacities[1]` w50
 - `Spelunky[16]` w12. Same width (w12) as `[17 = ElixirEffectQTY]` -- the same kind of table?
 - `Spelunky[23]` w9. Same width (w9) as `[22 = DancingCoralCOST]` -- the same kind of table?
 - `Spelunky[27]` w9. Same width (w9) as `[22 = DancingCoralCOST]` -- the same kind of table?
-- `Spelunky[35]` w6. Same width (w6) as `[18 = BigFishCost]` -- the same kind of table?
-- `Spelunky[36]` w6. Same width (w6) as `[18 = BigFishCost]` -- the same kind of table?
+- `Spelunky[35]` w6. Same width (w6) as `[37 = CharismaBonus]` -- the same kind of table?
+- `Spelunky[36]` w6. Same width (w6) as `[37 = CharismaBonus]` -- the same kind of table?
 - `Spelunky[38]` w12. Same width (w12) as `[17 = ElixirEffectQTY]` -- the same kind of table?
-- `Spelunky[39]` w6. Same width (w6) as `[18 = BigFishCost]` -- the same kind of table?
-- `Spelunky[40]` w6. Same width (w6) as `[18 = BigFishCost]` -- the same kind of table?
+- `Spelunky[39]` w6. Same width (w6) as `[37 = CharismaBonus]` -- the same kind of table?
+- `Spelunky[40]` w6. Same width (w6) as `[37 = CharismaBonus]` -- the same kind of table?
 - `SummonEnemies[1]` w133. Same width (w133) as `[5 = WinBonus]` -- the same kind of table?
 - `SummonEnemies[2]` w133. Same width (w133) as `[5 = WinBonus]` -- the same kind of table?
 - `SummonEnemies[3]` w133. Same width (w133) as `[5 = WinBonus]` -- the same kind of table?
@@ -110,9 +109,9 @@ the number of values in that entry.
 
 ## 3. What do these columns hold?
 
-**182** columns across **51** tables are read without anything naming them, so whatever reads them has to call them by their position. Every other column of these tables is understood; these are the leftovers. Positions count from 0.
+**187** columns across **53** tables are read without anything naming them, so whatever reads them has to call them by their position. Every other column of these tables is understood; these are the leftovers. Positions count from 0.
 
-(188 readers, 182 distinct columns -- some of these tables are read in more than one place, and the same column is not a different question for each.)
+(193 readers, 187 distinct columns -- some of these tables are read in more than one place, and the same column is not a different question for each.)
 
 - `AccountWideQuests` -- columns 1, 2
 - `AlchemyDescription` -- columns 1, 2
@@ -133,6 +132,7 @@ the number of values in that entry.
 - `GamingUpgrades` -- columns 1, 2, 3, 4
 - `GrimoireUpg` -- columns 3, 7, 8
 - `GuildBonuses` -- columns 4, 5
+- `HoleFountUPG` -- column 2
 - `HolesBuildings` -- columns 1, 2, 4
 - `IslandInfo` -- column 6
 - `LampWishes` -- columns 1, 2, 3
@@ -141,6 +141,7 @@ the number of values in that entry.
 - `MainQuests` -- columns 0, 1, 2
 - `MarketExoticInfo` -- columns 2, 3, 4, 5
 - `MineheadUPG` -- column 4
+- `NjEQ` -- columns 1, 3, 4, 5
 - `Occurrences` -- columns 1, 2, 3, 4, 5, 6
 - `OrbletMarket` -- columns 1, 2, 3, 4, 5
 - `Owlz` -- columns 1, 2, 3, 6
@@ -169,9 +170,9 @@ the number of values in that entry.
 
 ## 4. What are these called?
 
-**63** internal ids are used by the game's tables but have no display name in the item or monster definitions, so nothing in the data says what a player sees for them. Some are certainly unused slots; the ones that are not are the question.
+**66** internal ids are used by the game's tables but have no display name in the item or monster definitions, so nothing in the data says what a player sees for them. Some are certainly unused slots; the ones that are not are the question.
 
-### Used as an item -- 46 id(s)
+### Used as an item -- 49 id(s)
 
 - `Fishing Twine` -- in `FishToolkitInfo`
 - `Fly` -- in `FishToolkitInfo`
@@ -184,6 +185,7 @@ the number of values in that entry.
 - `GemP3`
 - `GemP31`
 - `GemP32`
+- `GemP39`
 - `GemP4`
 - `GemP40`
 - `GemP41`
@@ -203,6 +205,7 @@ the number of values in that entry.
 - `GemP6`
 - `GemP7`
 - `GemP8`
+- `GemQ18`
 - `GemQ19`
 - `InvBag10` -- in `PlayerCapacities`
 - `InvBag11` -- in `PlayerCapacities`
@@ -218,6 +221,7 @@ the number of values in that entry.
 - `Pdaily1`
 - `Quest116`
 - `Quest2`
+- `RibbonBig16`
 - `Timecandy#`
 
 ### Used as a monster -- 17 id(s)
