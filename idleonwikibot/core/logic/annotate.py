@@ -14,6 +14,7 @@ from typing import Any
 
 from idleonwikibot.core.extract.errors import SectionNotFound
 from idleonwikibot.repos.overrides import (
+    PROPOSED,
     SaveIndex,
     load,
     save_indexes,
@@ -289,7 +290,10 @@ class Annotator:
         if entry.is_confirmed:
             self.confirmed_save_names += 1
             return f"[{index} = {entry.name}]"
-        if not self.with_proposals:
+        # Only a live proposal is offered behind the flag. A name a person has
+        # turned down keeps its `rejected` entry so nothing proposes it again,
+        # and a `?` on a page is exactly the queue growing back.
+        if entry.verdict != PROPOSED or not self.with_proposals:
             return f"[{index}]"
         self.proposed_save_names += 1
         return f"[{index} ?{entry.name}]"

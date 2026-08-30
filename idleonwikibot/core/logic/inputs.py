@@ -27,7 +27,7 @@ from dataclasses import dataclass, field
 
 from tree_sitter import Node
 
-from idleonwikibot.repos.overrides import LogicInput, logic_inputs
+from idleonwikibot.repos.overrides import PROPOSED, LogicInput, logic_inputs
 
 #: Marks a name nobody has confirmed. Plain text, so it survives a copy-paste
 #: out of a wiki page; colour alone would not.
@@ -215,7 +215,10 @@ def names_for(
         if entry.is_confirmed:
             shown[param] = entry.name
             confirmed += 1
-        elif with_proposals:
+        # Only a live proposal is offered behind the flag. A name a person has
+        # turned down keeps its `rejected` entry so nothing proposes it again,
+        # and printing it under a `?` is the queue growing back.
+        elif with_proposals and entry.verdict == PROPOSED:
             shown[param] = f"{PROPOSAL_MARK}{entry.name}"
             proposed += 1
     return InputNames(shown, confirmed, proposed, tuple(shadowed))

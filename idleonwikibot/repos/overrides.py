@@ -511,12 +511,27 @@ def save_verdicts() -> dict[str, SaveVerdict]:
     return verdicts
 
 
-#: A save-slot name that has been checked by a person and may be printed in the
+#: A name that has been checked by a person and may be printed in the
 #: deciphered logic. Anything else is written down and shown in the report only.
 CONFIRMED = "confirmed"
 
-#: A save-slot name that has evidence behind it and nobody's word for it yet.
+#: A name that has evidence behind it and nobody's word for it yet.
 PROPOSED = "proposed"
+
+#: A name a person looked at and turned down. It keeps the name that was
+#: rejected, which is the whole point: without it every regeneration re-proposes
+#: what was already declined and the review queue only ever grows.
+REJECTED = "rejected"
+
+#: Written where a person has established that no route reaches the thing at
+#: all. Rare by hand -- the derived table works this out every run -- and
+#: accepted here so somebody who has done the looking can say so.
+UNREACHABLE = "unreachable"
+
+#: Every verdict an entry may carry. A name is printed in the logic only when it
+#: is CONFIRMED, and offered behind `--with-proposals` only when it is PROPOSED:
+#: a rejected name reaching a page under a `?` would be the queue growing back.
+VERDICTS = (CONFIRMED, PROPOSED, REJECTED, UNREACHABLE)
 
 
 @dataclass(frozen=True, slots=True)
@@ -623,10 +638,10 @@ def save_indexes() -> dict[tuple[str, tuple[int, ...]], SaveIndex]:
             raise ValueError(
                 f"A save-index entry has no {missing} field: {entry}"
             ) from None
-        if recorded.verdict not in (CONFIRMED, PROPOSED):
+        if recorded.verdict not in VERDICTS:
             raise ValueError(
-                f"{recorded.slot} has verdict "
-                f"{recorded.verdict!r}, not {CONFIRMED}/{PROPOSED}."
+                f"{recorded.slot} has verdict {recorded.verdict!r}, "
+                f"not one of {'/'.join(VERDICTS)}."
             )
         found[(recorded.container, recorded.path)] = recorded
     return found
@@ -681,10 +696,10 @@ def logic_inputs() -> dict[tuple[str, str], LogicInput]:
             raise ValueError(
                 f"A logic-input entry has no {missing} field: {entry}"
             ) from None
-        if recorded.verdict not in (CONFIRMED, PROPOSED):
+        if recorded.verdict not in VERDICTS:
             raise ValueError(
                 f"{recorded.rule} input {recorded.input!r} has verdict "
-                f"{recorded.verdict!r}, not {CONFIRMED}/{PROPOSED}."
+                f"{recorded.verdict!r}, not one of {'/'.join(VERDICTS)}."
             )
         found[(recorded.rule, recorded.input)] = recorded
     return found
