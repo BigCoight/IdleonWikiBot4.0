@@ -366,12 +366,25 @@ _RESET = "\x1b[0m"
 Destination = Callable[[str], str | None]
 
 
-def to_document(pieces: Iterable[Piece]) -> str:
+#: How far back an unmarked piece steps on a page that is marking something.
+#: Applied per piece rather than to the block, so a marked run simply does not
+#: carry it and inherits the reader's own ink -- which is what keeps this
+#: working on a light page and a dark one from the same file.
+MUTED = 0.55
+
+
+def to_document(pieces: Iterable[Piece], muted: bool = False) -> str:
     """Pieces as HTML with the colour written in, for a `.md` page.
 
     Inline `style` and not a class, because a markdown file carries no
     stylesheet. Nothing is emitted for a piece drawn in nothing, so a plain
     run stays plain text rather than an empty span.
+
+    Args:
+        muted: Step the whole run back, for text a changelog is not marking.
+            Every piece takes it, an unnamed one included: muting only the
+            coloured pieces would leave the game's own `t` and `i` at full
+            strength and invert the emphasis the page is trying to make.
     """
     out = []
     for piece in pieces:
@@ -383,6 +396,8 @@ def to_document(pieces: Iterable[Piece]) -> str:
             rules.append("font-weight:600")
         if piece.kind in ITALIC:
             rules.append("font-style:italic")
+        if muted and body.strip():
+            rules.append(f"opacity:{MUTED}")
         out.append(f'<span style="{";".join(rules)}">{body}</span>' if rules else body)
     return "".join(out)
 
