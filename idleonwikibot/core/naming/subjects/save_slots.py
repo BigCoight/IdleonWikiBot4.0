@@ -162,6 +162,74 @@ def corpus_reads(formulas: Iterable[str]) -> dict[Slot, int]:
     return counted
 
 
+def _routes(
+    entry: SaveIndex | None, container: str, slot_writes: list[SlotWrite]
+) -> tuple[list[Route], list[str]]:
+    """The evidence for one slot, and which routes found nothing.
+
+    Three routes: somebody's transcription, the constant a write assigns, and
+    the function the write sits in. A slot nothing writes has none of them.
+    """
+    routes: list[Route] = []
+    tried: list[str] = []
+    if entry is not None:
+        routes.append(_transcription_route(entry))
+    else:
+        tried.append("idleon-efficiency")
+
+    if not slot_writes:
+        tried.append("write")
+        return routes, tried
+
+    written = _write_route(slot_writes, container)
+    routes.append(written)
+    if written.name is None:
+        tried.append("constants")
+    enclosing = _function_route(slot_writes)
+    if enclosing:
+        routes.append(enclosing)
+    else:
+        tried.append("function")
+    return routes, tried
+
+
+def _spoken_row(key: str, entry: SaveIndex, routes: tuple[Route, ...], impact: int) -> Row:
+    """A slot a person has spoken about.
+
+    Their word replaces the derived judgement rather than being averaged with
+    it, and a rejected name stays in the row so nothing proposes it again.
+    """
+    return Row(
+        subject=SUBJECT,
+        key=key,
+        name=entry.name,
+        verdict=Verdict(entry.verdict),
+        confidence=1.0 if entry.verdict == "confirmed" else 0.0,
+        source=entry.source,
+        routes=routes,
+        impact=impact,
+    )
+
+
+def _judged_row(
+    key: str, routes: tuple[Route, ...], tried: list[str], impact: int
+) -> Row:
+    """A slot nobody has spoken about, judged on its routes."""
+    verdict = judge(list(routes))
+    return Row(
+        subject=SUBJECT,
+        key=key,
+        name=verdict.name,
+        verdict=verdict.verdict,
+        confidence=verdict.confidence,
+        source=verdict.source,
+        routes=routes,
+        tried=tuple(tried) if verdict.verdict is Verdict.UNREACHABLE else (),
+        impact=impact,
+        contested=verdict.contested,
+    )
+
+
 def collect(source: bytes, formulas: Iterable[str]) -> list[Row]:
     """Every save slot the bundle touches, judged.
 
@@ -183,59 +251,11 @@ def collect(source: bytes, formulas: Iterable[str]) -> list[Row]:
     for slot in sorted(set(writes) | set(reads)):
         container, path = slot
         entry = recorded.get(slot)
-        routes: list[Route] = []
-        tried: list[str] = []
-
-        if entry is not None:
-            routes.append(_transcription_route(entry))
-        else:
-            tried.append("idleon-efficiency")
-
-        slot_writes = writes.get(slot, [])
-        if slot_writes:
-            written = _write_route(slot_writes, container)
-            routes.append(written)
-            if written.name is None:
-                tried.append("constants")
-            enclosing = _function_route(slot_writes)
-            if enclosing:
-                routes.append(enclosing)
-            else:
-                tried.append("function")
-        else:
-            tried.append("write")
-
-        verdict = judge(routes)
+        routes, tried = _routes(entry, container, writes.get(slot, []))
+        key = f"save.{slot_text(container, path)}"
+        reads_of_it = impact.get(slot, 0)
         if entry is not None and entry.verdict != PROPOSED:
-            # A person has spoken. Their word replaces the derived judgement
-            # rather than being averaged with it, and a rejected name stays in
-            # the row so nothing proposes it again.
-            rows.append(
-                Row(
-                    subject=SUBJECT,
-                    key=f"save.{slot_text(container, path)}",
-                    name=entry.name,
-                    verdict=Verdict(entry.verdict),
-                    confidence=1.0 if entry.verdict == "confirmed" else 0.0,
-                    source=entry.source,
-                    routes=tuple(routes),
-                    impact=impact.get(slot, 0),
-                )
-            )
-            continue
-
-        rows.append(
-            Row(
-                subject=SUBJECT,
-                key=f"save.{slot_text(container, path)}",
-                name=verdict.name,
-                verdict=verdict.verdict,
-                confidence=verdict.confidence,
-                source=verdict.source,
-                routes=tuple(routes),
-                tried=tuple(tried) if verdict.verdict is Verdict.UNREACHABLE else (),
-                impact=impact.get(slot, 0),
-                contested=verdict.contested,
-            )
-        )
+            rows.append(_spoken_row(key, entry, tuple(routes), reads_of_it))
+        else:
+            rows.append(_judged_row(key, tuple(routes), tried, reads_of_it))
     return rows

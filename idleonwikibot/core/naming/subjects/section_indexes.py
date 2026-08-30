@@ -69,6 +69,114 @@ def _recorded() -> dict[tuple[str, int], dict[str, str]]:
     return found
 
 
+def _routes(entry: Entry) -> tuple[list[Route], list[str]]:
+    """The automatic evidence for one entry, and which routes found nothing.
+
+    The two are exclusive by construction: a rule that reads the entry names it,
+    and the functions around it are only worth listing where no rule does.
+    """
+    routes: list[Route] = []
+    tried: list[str] = []
+    if entry.rules:
+        rule = sorted(entry.rules, key=len)[0]
+        routes.append(
+            Route(
+                origin="rule",
+                strength=Strength.STRONG,
+                name=rule.split(".", 1)[-1],
+                evidence=f"read by the named rule `{rule}`",
+            )
+        )
+    else:
+        tried.append("rule")
+    if not entry.rules and entry.functions:
+        listed = ", ".join(f"`{name}`" for name in sorted(entry.functions)[:3])
+        routes.append(
+            Route(
+                origin="function",
+                strength=Strength.WEAK,
+                name=None,
+                evidence=f"read only inside {listed}",
+            )
+        )
+    elif not entry.functions:
+        tried.append("function")
+    return routes, tried
+
+
+def _hand_route(stored: dict[str, str]) -> Route:
+    """Somebody's word, whether they worked it out or accepted a proposal.
+
+    ``content`` is the third evidence kind and the only one no automatic route
+    can produce: it says the entry names itself, which needs a person to have
+    looked at it.
+    """
+    return Route(
+        origin=stored["evidence"] or "stored",
+        strength=Strength.STRONG,
+        name=stored["name"],
+        evidence=f"written down by hand, evidence `{stored['evidence']}`",
+    )
+
+
+def _stored_row(
+    key: str,
+    stored: dict[str, str],
+    routes: tuple[Route, ...],
+    *,
+    shared_label: bool,
+    impact: int,
+) -> Row:
+    """The row for an entry the hand store already answers for.
+
+    A shared label is not a name: it is on the row and it names five rows, so it
+    names none of them. Not printed, and not counted as coverage.
+    """
+    if shared_label:
+        return Row(
+            subject=SUBJECT,
+            key=key,
+            name=stored["name"],
+            verdict=Verdict.UNREACHABLE,
+            confidence=0.0,
+            source="",
+            routes=routes,
+            tried=("shared-label",),
+            impact=impact,
+            note="the label claims more than one entry of this section",
+        )
+    verdict = Verdict(stored["verdict"])
+    return Row(
+        subject=SUBJECT,
+        key=key,
+        name=stored["name"],
+        verdict=verdict,
+        confidence=1.0 if verdict is Verdict.CONFIRMED else 0.0,
+        source=stored["evidence"] or "stored",
+        routes=routes,
+        impact=impact,
+    )
+
+
+def _judged_row(
+    key: str, routes: tuple[Route, ...], tried: list[str], impact: int
+) -> Row:
+    """The row for an entry nobody has answered for, judged on its routes."""
+    judged = judge(list(routes))
+    return Row(
+        subject=SUBJECT,
+        key=key,
+        name=judged.name,
+        verdict=judged.verdict,
+        confidence=judged.confidence,
+        source=judged.source,
+        routes=routes,
+        tried=tuple(tried) if judged.verdict is Verdict.UNREACHABLE else (),
+        impact=impact,
+        contested=judged.contested,
+    )
+
+
 def collect(entries: dict[tuple[str, int], Entry], formulas: Iterable[str]) -> list[Row]:
     """Every referenced section index, judged.
 
@@ -84,95 +192,19 @@ def collect(entries: dict[tuple[str, int], Entry], formulas: Iterable[str]) -> l
 
     for (section, index), entry in sorted(entries.items()):
         key = f"{section}[{index}]"
+        reads = impact.get((section, index), 0)
+        routes, tried = _routes(entry)
         stored = recorded.get((section, index))
-        routes: list[Route] = []
-        tried: list[str] = []
-
-        if entry.rules:
-            rule = sorted(entry.rules, key=len)[0]
-            routes.append(
-                Route(
-                    origin="rule",
-                    strength=Strength.STRONG,
-                    name=rule.split(".", 1)[-1],
-                    evidence=f"read by the named rule `{rule}`",
-                )
-            )
-        else:
-            tried.append("rule")
-        if not entry.rules and entry.functions:
-            listed = ", ".join(f"`{name}`" for name in sorted(entry.functions)[:3])
-            routes.append(
-                Route(
-                    origin="function",
-                    strength=Strength.WEAK,
-                    name=None,
-                    evidence=f"read only inside {listed}",
-                )
-            )
-        elif not entry.functions:
-            tried.append("function")
-
-        if stored is not None:
-            # A stored entry is somebody's word, whether they worked it out or
-            # accepted a proposal. `content` is the third evidence kind and the
-            # only one no automatic route can produce: it says the entry names
-            # itself, which needs a person to have looked at it.
-            routes.insert(
-                0,
-                Route(
-                    origin=stored["evidence"] or "stored",
-                    strength=Strength.STRONG,
-                    name=stored["name"],
-                    evidence=f"written down by hand, evidence `{stored['evidence']}`",
-                ),
-            )
-            verdict = Verdict(stored["verdict"])
-            if (section, stored["name"]) in shared:
-                # The name is on the row and it names five rows, so it names
-                # none of them. Not printed, and not counted as coverage.
-                rows.append(
-                    Row(
-                        subject=SUBJECT,
-                        key=key,
-                        name=stored["name"],
-                        verdict=Verdict.UNREACHABLE,
-                        confidence=0.0,
-                        source="",
-                        routes=tuple(routes),
-                        tried=("shared-label",),
-                        impact=impact.get((section, index), 0),
-                        note="the label claims more than one entry of this section",
-                    )
-                )
-                continue
-            rows.append(
-                Row(
-                    subject=SUBJECT,
-                    key=key,
-                    name=stored["name"],
-                    verdict=verdict,
-                    confidence=1.0 if verdict is Verdict.CONFIRMED else 0.0,
-                    source=stored["evidence"] or "stored",
-                    routes=tuple(routes),
-                    impact=impact.get((section, index), 0),
-                )
-            )
+        if stored is None:
+            rows.append(_judged_row(key, tuple(routes), tried, reads))
             continue
-
-        judged = judge(routes)
         rows.append(
-            Row(
-                subject=SUBJECT,
-                key=key,
-                name=judged.name,
-                verdict=judged.verdict,
-                confidence=judged.confidence,
-                source=judged.source,
-                routes=tuple(routes),
-                tried=tuple(tried) if judged.verdict is Verdict.UNREACHABLE else (),
-                impact=impact.get((section, index), 0),
-                contested=judged.contested,
+            _stored_row(
+                key,
+                stored,
+                (_hand_route(stored), *routes),
+                shared_label=(section, stored["name"]) in shared,
+                impact=reads,
             )
         )
     return rows
