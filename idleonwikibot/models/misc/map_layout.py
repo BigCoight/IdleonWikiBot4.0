@@ -41,9 +41,6 @@ class PlacedActor(Model):
     scale_x: float = 1.0
     scale_y: float = 1.0
 
-    class Meta:
-        match_on = "instance"
-
     def render(self) -> str:
         drawn = self.animations[0] if self.animations else "no picture named"
         return f"{self.name} at {self.x},{self.y} ({drawn})"
@@ -69,9 +66,6 @@ class MapLayer(Model):
     #: The background resource an image layer draws, where it is one.
     resource_id: Count | None = None
 
-    class Meta:
-        match_on = "id"
-
     def render(self) -> str:
         return f"{self.name} (order {self.order})"
 
@@ -95,9 +89,6 @@ class MapRegion(Model):
     #: number even though the corners themselves are not carried.
     corners: Count = 0
 
-    class Meta:
-        match_on = "id"
-
     def render(self) -> str:
         return f"{self.name} at {self.x},{self.y} ({self.width}x{self.height})"
 
@@ -109,6 +100,13 @@ class MapLayout(Model):
     ``scene-<id>.mbs`` names the ground the map is painted on or the picture each
     actor shows; the map's own compiled behaviour names both, and they are kept
     under names that carry where they came from.
+
+    **The layers, actors and regions are keyed by their own names rather than
+    listed.** Every one of the three is unique within a map, and a comparison
+    labels a keyed entry by its key and a listed one by its position -- so
+    ``Actors -> NPCs 18 -> X`` says which thing moved where ``Actors [14] -> X``
+    says only that the fifteenth one did. The draw order is not lost with the
+    list: each actor states its layer and its place within it.
     """
 
     id: Count
@@ -122,9 +120,12 @@ class MapLayout(Model):
     #: The terrain picture the map's **code** draws it on -- ``Plat13.png``.
     #: Empty where the code names none, which is five of the maps.
     ground_from_code: str = ""
-    layers: list[MapLayer] = []
-    actors: list[PlacedActor] = []
-    regions: list[MapRegion] = []
+    #: Keyed by name -- ``Drawing``, ``test2 Copy``.
+    layers: dict[str, MapLayer] = {}
+    #: Keyed by the file's own name for the instance -- ``NPCs 18``.
+    actors: dict[str, PlacedActor] = {}
+    #: Keyed by name -- ``Region 0``.
+    regions: dict[str, MapRegion] = {}
 
     class Meta:
         match_on = "id"

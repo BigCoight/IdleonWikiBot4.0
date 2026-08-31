@@ -30,9 +30,6 @@ class BehaviourSetting(Model):
     #: The named set of choices the editor offers, where it offers any.
     dropdown: str = ""
 
-    class Meta:
-        match_on = "id"
-
     def render(self) -> str:
         return f"{self.full_name} ({self.type})"
 
@@ -87,7 +84,11 @@ class Behaviour(Model):
     scene_id: Count = 0
     description: str = ""
     draw_order: Count = 0
-    settings: list[BehaviourSetting] = []
+    #: Keyed by the name the editor showed, which is unique within a script.
+    settings: dict[str, BehaviourSetting] = {}
+    #: **A list, because a script's event names repeat.** Four handlers called
+    #: ``Created`` on one behaviour is ordinary, so keying them would drop three
+    #: of them.
     events: list[BehaviourEvent] = []
     blocks: list[BehaviourBlock] = []
 

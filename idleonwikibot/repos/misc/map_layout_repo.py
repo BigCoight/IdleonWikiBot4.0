@@ -2,7 +2,8 @@
 
 from __future__ import annotations
 
-from typing import Any
+from collections.abc import Callable
+from typing import Any, TypeVar
 
 from idleonwikibot.models.misc.map_layout import (
     MapLayer,
@@ -14,6 +15,9 @@ from idleonwikibot.repos.base import Repository
 
 #: What the map's own behaviour turns a terrain number into.
 TERRAIN = "Plat{number}.png"
+
+#: Anything a map holds that is keyed by its own name.
+Named = TypeVar("Named")
 
 
 class MapLayoutRepo(Repository[MapLayout]):
@@ -55,10 +59,34 @@ class MapLayoutRepo(Repository[MapLayout]):
             tile_width=row.get("tileWidth", 0),
             tile_height=row.get("tileHeight", 0),
             ground_from_code="" if ground is None else TERRAIN.format(number=ground),
-            layers=[_layer(one) for one in row.get("layers") or []],
-            actors=[_actor(one) for one in row.get("actors") or []],
-            regions=[_region(one) for one in row.get("regions") or []],
+            layers=self._keyed(row, "layers", _layer),
+            actors=self._keyed(row, "actors", _actor),
+            regions=self._keyed(row, "regions", _region),
         )
+
+    def _keyed(
+        self,
+        row: dict[str, Any],
+        field: str,
+        build: Callable[[dict[str, Any]], Named],
+    ) -> dict[str, Named]:
+        """One of a map's lists, keyed by each entry's own name.
+
+        A repeated name is reported and the first kept. The three this is used
+        for are unique on every map the game ships, and a build where one is not
+        would otherwise lose an entry silently -- which for actors means a thing
+        standing on the map that the export does not mention.
+        """
+        found: dict[str, Named] = {}
+        for one in row.get(field) or []:
+            name = str(one["name"])
+            if name in found:
+                self.version.problem(
+                    f"{row['name']} has two {field} called {name!r}; keeping the first"
+                )
+                continue
+            found[name] = build(one)
+        return found
 
 
 def _layer(row: dict[str, Any]) -> MapLayer:

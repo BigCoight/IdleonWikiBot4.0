@@ -35,6 +35,19 @@ class BehaviourRepo(Repository[Behaviour]):
             self.add(str(row["name"]), _behaviour(row))
 
 
+def _settings(row: dict[str, Any]) -> dict[str, BehaviourSetting]:
+    """A script's settings, keyed by the name the editor showed.
+
+    Unique within a script on every build measured. A repeat would be two
+    settings under one name, and the first is kept rather than the last so that
+    the id a map's configured value names still resolves.
+    """
+    found: dict[str, BehaviourSetting] = {}
+    for one in row.get("attributes") or []:
+        found.setdefault(str(one.get("fullName", "")), _setting(one))
+    return found
+
+
 def _behaviour(row: dict[str, Any]) -> Behaviour:
     return Behaviour(
         id=row["id"],
@@ -46,7 +59,7 @@ def _behaviour(row: dict[str, Any]) -> Behaviour:
         scene_id=row.get("sceneId", 0),
         description=row.get("description", ""),
         draw_order=row.get("drawOrder", 0),
-        settings=[_setting(one) for one in row.get("attributes") or []],
+        settings=_settings(row),
         events=[_event(one) for one in row.get("events") or []],
         blocks=[_block(one) for one in row.get("blocks") or []],
     )

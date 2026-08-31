@@ -562,6 +562,31 @@ and the manifest id makes the depot re-fetchable. Peak disk stays near one build
   containers the bundle indexes are declared here**, which is that universe
   confirmed outside the JavaScript. It names nothing inside any of them.
 
+**What a map holds is keyed by its own name, and a comparison labels it by that.**
+- A comparison labels a **keyed** entry by its key and a **listed** one by its
+  position, so a moved actor read as ``Actors [14] -> X: 273 -> 254`` -- which
+  says the fifteenth one moved and not which one. Keyed, the same change reads
+  ``Actors -> NPCs 18 -> X: 273 -> 254``.
+- So a map's layers, actors and regions are mappings rather than lists. All
+  three are **unique within every map the game ships**, measured before the
+  change; a repeat is reported and the first kept, because losing an actor
+  silently means a thing standing on the map the export never mentions.
+- **The draw order is not lost with the list**: each actor states its layer and
+  its place within it, which is what the order was carrying.
+- A behaviour's settings are keyed the same way and its **events are not**: four
+  handlers called ``Created`` on one script is ordinary, and keying them would
+  drop three of them.
+- The alternative was to label a listed entry by a field the model nominates,
+  which is the better fix and belongs in the comparison rather than in these
+  models. It is not made here: `core/diff/changelog.py` is being rewritten on
+  another branch, and this needs nothing from it.
+
+**`words()` leaves a name that already has a space in it alone.**
+- It is written for field names -- ``displayName`` and ``display_name`` have to
+  come out as one label -- and it splits on case boundaries to do that. Applied
+  to a key out of the data it turned ``NPCs 18`` into ``NP cs 18``. No field is
+  spelled with a space, so a name that has one is not a field name.
+
 **Two readers of `resources.mbs` are kept, and they disagree by a measured amount.**
 - `extract/resources.py` is what names the numbered assets in every export and
   in every archived capture. `extract/mbs_resources.py` reads the same file

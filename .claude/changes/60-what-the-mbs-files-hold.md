@@ -65,6 +65,14 @@ worker, which is why adding tests anywhere can surface it. The fix is to put the
 real tree back first and then clear *every* cached reader rather than the three
 that test knew about, which is what `forget_everything_read` is for.
 
+**What a map holds is keyed by name, so a patch report can say which thing
+moved.** A comparison labels a keyed entry by its key and a listed one by its
+position: `Actors -> NPCs 18 -> X: 273 -> 254` rather than `Actors [14] -> X`.
+Measured first -- a map's layers, actors and regions are each unique within every
+map the game ships -- and a repeat is reported rather than dropped. A behaviour's
+events stay a list, because four handlers called `Created` on one script is
+ordinary.
+
 **How the two flags were measured.** `renderer` is false and measured: 1.20d
 deciphered with `main`'s code and with this branch's, 60 files including
 `_rules.json`, byte-identical. `format` is the awkward one and is declared true
@@ -74,6 +82,14 @@ unchanged**: 1.20d exported both ways is 330 files, byte for byte identical, and
 nothing this task adds is read by any repository. If the flag is meant to warn
 only about the keyed export's shape, it should be false; the measurement is here
 either way.
+
+**And then the cache settled it.** The re-derivation cache is gated on the format
+and renderer counters, so with neither moved it served entries written before the
+three repositories existed and the changelog reported no map changes at all,
+while printing that it had re-derived. That is decision 223's distortion arriving
+through a different door, and it is the concrete case for the bump: `format` is
+true, and if the counter does not move at merge the first changelog across this
+boundary is wrong in exactly that way.
 
 **Found while measuring, and deliberately not fixed.** The two readers of
 `resources.mbs` disagree. The older one finds a record's name by scanning for its

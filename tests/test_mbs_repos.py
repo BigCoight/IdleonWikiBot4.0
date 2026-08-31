@@ -160,12 +160,32 @@ def test_a_region_keeps_its_size_and_not_its_corners(maps: MapLayoutRepo) -> Non
     # Thousands of polygon points across the maps, moving whenever a designer
     # nudges a corner. The count still moves when the shape does, so a reshape
     # is visible without burying every other change on the page.
-    region = maps.require("GrasslandaTown").regions[0]
+    region = maps.require("GrasslandaTown").regions["Region 0"]
     assert (region.width, region.height, region.corners) == (88, 120, 4)
 
 
+def test_what_a_map_holds_is_keyed_by_its_own_name(maps: MapLayoutRepo) -> None:
+    # A comparison labels a keyed entry by its key and a listed one by its
+    # position, so this is the difference between "Actors -> NPCs 18 -> X moved"
+    # and "Actors [14] -> X moved", which says only that the fifteenth one did.
+    found = maps.require("GrasslandaTown")
+    assert list(found.actors) == ["Scenery 7"]
+    assert list(found.regions) == ["Region 0"]
+    assert list(found.layers) == ["Drawing"]
+
+
+def test_two_things_on_a_map_with_one_name_is_reported(tmp_path: Path) -> None:
+    # Keying loses the second silently, and for an actor that is a thing
+    # standing on the map that the export does not mention.
+    only = list(MAP["actors"])[0] if isinstance(MAP["actors"], list) else None
+    twice = dict(MAP, actors=[only, only])
+    version = written(tmp_path, _maps={"maps": [twice], "problems": {}})
+    Loader.for_version(version).get(MapLayoutRepo)
+    assert any("two actors called" in one for one in version.warnings)
+
+
 def test_an_actor_carries_the_picture_its_code_names(maps: MapLayoutRepo) -> None:
-    actor = maps.require("GrasslandaTown").actors[0]
+    actor = maps.require("GrasslandaTown").actors["Scenery 7"]
     assert actor.animations == ["StatueMan"]
     # `typeId` is the actor type and `instanceId` the instance. Swapping them
     # gives a map full of types that do not exist and positions that all look
@@ -193,8 +213,10 @@ def test_a_behaviour_keeps_the_ids_its_settings_are_numbered_by(
     # can put a name to a value a map carries.
     version = written(tmp_path, _behaviours=[BEHAVIOUR])
     found = Loader.for_version(version).get(BehaviourRepo).require("SceneEvents_0")
-    assert [one.id for one in found.settings] == [1]
-    assert found.settings[0].full_name == "MonsterAlive"
+    assert list(found.settings) == ["MonsterAlive"]
+    assert found.settings["MonsterAlive"].id == 1
+    # The events stay a list: four handlers called `Created` on one script is
+    # ordinary, and keying them would drop three of them.
     assert [one.display_name for one in found.events] == ["Created"]
 
 
