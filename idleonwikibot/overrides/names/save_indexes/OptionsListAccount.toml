@@ -3,9 +3,10 @@
 # Save key `OptLacc`. The account-wide catch-all, and
 # by far the largest: 474 of the 1,421 written slots live here.
 #
-# WRITTEN BY CODE: no. Nothing in this project writes this file, so a
-# regeneration cannot touch what you type here. Only `confirmed` binds; a
-# `proposed` entry reaches the deciphered logic only behind
+# WRITTEN BY CODE: yes, and it APPENDS ONLY. `naming --write-proposals` adds an
+# entry for a proposal a route worked out; an entry already here is never
+# touched, so a regeneration cannot change a word you type. Only `confirmed`
+# binds; a `proposed` entry reaches the deciphered logic only behind
 # `logic --with-proposals`, marked `?` rather than `=`.
 #
 # What evidence an entry needs, how a slot deeper than one bracket is spelled,

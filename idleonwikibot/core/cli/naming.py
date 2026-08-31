@@ -24,7 +24,7 @@ from idleonwikibot.core.cli.common import add_archive_root, add_exported_root, f
 from idleonwikibot.core.cli.resolve import add_version, bundle_for
 from idleonwikibot.core.extract.source import GameNotFound
 from idleonwikibot.core.logic.rules import load_rules
-from idleonwikibot.core.naming import collect, report
+from idleonwikibot.core.naming import collect, persist, report
 from idleonwikibot.core.store.archive import Archive, MissingArtefact
 from idleonwikibot.paths import REPORTS_ROOT
 
@@ -57,6 +57,16 @@ def add_parser(subcommands: argparse._SubParsersAction[argparse.ArgumentParser])
         "were within its reach. Optional.",
     )
     naming.add_argument(
+        "--write-proposals",
+        action="store_true",
+        help="Write every proposal that carries a name into the hand-maintained "
+        "file that can print it, with its route and its confidence. Off by "
+        "default and never a decision: entries are written `proposed`, an entry "
+        "already in a file is left exactly as it is, and nothing is promoted to "
+        "`confirmed` here or anywhere else. A proposal only reaches a rendered "
+        "rule behind `logic --with-proposals`, marked `?`.",
+    )
+    naming.add_argument(
         "--report",
         action="store_true",
         help="Write the whole table to reports/naming.md instead of printing a "
@@ -82,6 +92,10 @@ def run(args: argparse.Namespace) -> int:
 
     table = collect.build(version, source.data, rules, fork=args.source)
 
+    if args.write_proposals:
+        _write_proposals(table, args.subject)
+        return 0
+
     if args.report:
         path = REPORTS_ROOT / "naming.md"
         path.write_text(report.render(table), encoding="utf-8")
@@ -90,6 +104,26 @@ def run(args: argparse.Namespace) -> int:
 
     _print_split(table, args.subject)
     return 0
+
+
+def _write_proposals(table: collect.Table, subject: str | None) -> None:
+    """Record every named proposal, and say what was passed over and why.
+
+    The refusals are printed rather than kept: a bare "wrote 110" cannot be
+    checked against the split above it, and the whole claim of this pass is that
+    the report's count and the files' count are the same number.
+    """
+    rows = [row for row in table.rows if not subject or row.subject == subject]
+    written = persist.persist(rows)
+    for named, count in sorted(written.written.items()):
+        print(f"{named:<18} {count:>5} written")
+    print(
+        f"{written.total:,} written, {written.already_there:,} already recorded, "
+        f"{written.nameless:,} proposals carry no name, "
+        f"{written.unstorable:,} have nowhere to be written down"
+    )
+    for path in sorted(written.files):
+        print(f"  {path}")
 
 
 def _print_split(table: collect.Table, subject: str | None) -> None:

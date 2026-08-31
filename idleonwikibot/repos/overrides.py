@@ -296,6 +296,10 @@ class FamilyBinding:
     #: it does not name a single picture.
     verdict: str = CONFIRMED
     note: str = ""
+    #: How sure the route that proposed this binding was, on `naming.verdicts`'
+    #: scale. ``0.0`` on an entry a person typed, for the reason
+    #: :class:`SaveIndex` gives.
+    confidence: float = 0.0
 
     @property
     def is_confirmed(self) -> bool:
@@ -321,6 +325,7 @@ def asset_families() -> dict[str, FamilyBinding]:
                 evidence=str(entry["evidence"]),
                 verdict=str(entry.get("verdict", CONFIRMED)),
                 note=str(entry.get("note", "")),
+                confidence=float(entry.get("confidence", 0.0)),
             )
         except KeyError as missing:
             raise ValueError(
@@ -672,6 +677,13 @@ class SaveIndex:
     #: It is a prompt to look, never a contradiction, and neither side of one is
     #: quietly preferred.
     unmatched: bool = False
+    #: How sure the route that produced the name was, on the scale
+    #: `naming.verdicts` defines and derives. Written down beside a proposal
+    #: rather than recomputed, because a proposal is reviewed months after the
+    #: run that made it and "how sure was this" is half of what a reviewer is
+    #: weighing. ``0.0`` on an entry a person typed: a hand-written name has a
+    #: person behind it and no band, and giving it one would invent a number.
+    confidence: float = 0.0
     #: The last slot of a span, where this entry names a run rather than one
     #: slot. ``FarmUpg`` with ``path = (20,)`` and ``last = 99`` is
     #: ``save.FarmUpg[20..99]``. ``None`` is a single slot, which is all but a
@@ -782,6 +794,7 @@ def _recorded_save_entries() -> tuple[SaveIndex, ...]:
                 corroborated_by=str(entry.get("corroborated_by", "")),
                 write_evidence=str(entry.get("write_evidence", "")),
                 unmatched=bool(entry.get("unmatched", False)),
+                confidence=float(entry.get("confidence", 0.0)),
                 last=last,
             )
         except KeyError as missing:
@@ -848,6 +861,11 @@ class LogicInput:
     #: only under ``--with-proposals``, marked.
     verdict: str
     evidence: str
+    #: How sure the route that produced the name was, on `naming.verdicts`'
+    #: scale. ``0.0`` on an entry a person typed, for the reason
+    #: :class:`SaveIndex` gives: a hand-written name has a person behind it and
+    #: no band.
+    confidence: float = 0.0
 
     @property
     def is_confirmed(self) -> bool:
@@ -873,6 +891,7 @@ def logic_inputs() -> dict[tuple[str, str], LogicInput]:
                 name=str(entry["name"]),
                 verdict=str(entry["verdict"]),
                 evidence=str(entry["evidence"]),
+                confidence=float(entry.get("confidence", 0.0)),
             )
         except KeyError as missing:
             raise ValueError(

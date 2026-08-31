@@ -52,6 +52,13 @@ class Target:
     #: ``name``. Writing the wrong field would produce an entry the loader
     #: refuses, which is loud, and one it accepted would be worse.
     names: str = "name"
+    #: The optional fields this entry shape is read back with, beyond the key,
+    #: the name, the verdict and the evidence. A field outside this list is not
+    #: refused by the loader -- it reads the keys it knows and ignores the rest
+    #: -- so writing one puts a line in a hand-maintained file that nothing will
+    #: ever read again, which is the quiet failure worth naming: it looks
+    #: recorded and is decoration.
+    records: tuple[str, ...] = ("source", "confidence")
 
 
 #: The subjects with a hand-maintained file behind them. The other three --
@@ -110,6 +117,7 @@ def target_for(subject: str, key: str) -> Target:
             overrides.path_of("section_indexes") / f"{section}.toml",
             (f'section = "{section}"', f"index = {index}"),
             "entry",
+            records=(),
         )
 
     if subject == "rule input":
@@ -120,6 +128,7 @@ def target_for(subject: str, key: str) -> Target:
             overrides.path_of("logic_inputs"),
             (f'rule = "{match.group(1)}"', f'input = "{match.group(2)}"'),
             "input",
+            records=("confidence",),
         )
 
     if subject == "asset family":
@@ -128,6 +137,7 @@ def target_for(subject: str, key: str) -> Target:
             (f'prefix = "{key}"',),
             "family",
             names="repo",
+            records=("confidence",),
         )
 
     raise NotStorable(
@@ -141,7 +151,7 @@ def storable(subject: str) -> bool:
     return subject in STORABLE
 
 
-def _blocks(text: str, table: str) -> list[tuple[int, int]]:
+def blocks(text: str, table: str) -> list[tuple[int, int]]:
     """``(start, end)`` character offsets of every ``[[table]]`` block."""
     opener = f"[[{table}]]"
     found: list[tuple[int, int]] = []
@@ -161,7 +171,7 @@ def _rewrite_field(block: str, field: str, value: str) -> str:
     return block.rstrip("\n") + f"\n{field} = {value}\n\n"
 
 
-def _quote(text: str) -> str:
+def quote(text: str) -> str:
     """A TOML basic string, the way the rest of these files are written."""
     escaped = text.replace("\\", "\\\\").replace('"', '\\"')
     return f'"{escaped}"'
@@ -208,20 +218,20 @@ def decide(
     target = target_for(subject, key)
     text = target.path.read_text(encoding="utf-8") if target.path.is_file() else ""
 
-    for start, end in _blocks(text, target.table):
+    for start, end in blocks(text, target.table):
         block = text[start:end]
         if all(line in block for line in target.keyed_by):
-            block = _rewrite_field(block, "verdict", _quote(verdict))
-            block = _rewrite_field(block, target.names, _quote(name))
+            block = _rewrite_field(block, "verdict", quote(verdict))
+            block = _rewrite_field(block, target.names, quote(name))
             target.path.write_text(text[:start] + block + text[end:], encoding="utf-8")
             overrides.load.cache_clear()
             return target.path
 
-    lines = [f"[[{target.table}]]", *target.keyed_by, f"{target.names} = {_quote(name)}"]
-    lines.append(f"verdict = {_quote(verdict)}")
+    lines = [f"[[{target.table}]]", *target.keyed_by, f"{target.names} = {quote(name)}"]
+    lines.append(f"verdict = {quote(verdict)}")
     if source and target.table != "family":
-        lines.append(f"source = {_quote(source)}")
-    lines.append(f"evidence = {_quote(evidence or 'reviewed in the app')}")
+        lines.append(f"source = {quote(source)}")
+    lines.append(f"evidence = {quote(evidence or 'reviewed in the app')}")
     addition = "\n".join(lines) + "\n"
     joined = text.rstrip("\n") + "\n\n" + addition if text.strip() else addition
     target.path.parent.mkdir(parents=True, exist_ok=True)

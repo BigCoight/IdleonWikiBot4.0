@@ -6,10 +6,14 @@ spread over two files is a name recorded twice with nothing saying which
 was meant. They are read back as one list, so nothing above
 `repos/overrides.py` can tell there is more than one file.
 
-**Nothing in this project writes any of them.** A regeneration cannot lose
-what you type here, because no code path leads to these files at all; the
-generator reads them and writes `reports/save-slots.md`. Every file says so
-in its own header, which is where a person looks before typing.
+**Code appends to these files and never edits them.** `naming
+--write-proposals` adds an entry for a proposal a route worked out and has
+nowhere else to live, written `verdict = "proposed"` with the route and the
+score behind it; the review view writes one decision at a time. **An entry
+already in a file is never touched** -- not its name, not its verdict, not its
+evidence -- so a regeneration cannot lose a word you typed, and where you and a
+route disagree what stands is what you wrote. (This paragraph said nothing in
+the project wrote these files at all, which was true until Task 55.)
 
 `save.OptionsListAccount[369]` is a number the shipped data cannot explain --
 it is a slot in the player's cloud save, not a row of a table. Two routes

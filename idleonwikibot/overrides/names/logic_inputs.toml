@@ -1,5 +1,12 @@
 # What each of a logic rule's inputs is for.
 #
+# WRITTEN BY CODE: yes, and it APPENDS ONLY. `naming --write-proposals` adds an
+# entry for a proposal a route produced and has nowhere else to live, written
+# `verdict = "proposed"` with the route and the score behind it. An entry that is
+# already here is never touched -- not its name, not its verdict, not its
+# evidence -- so anything you type wins over anything a route works out, and
+# editing this file by hand is still the way a decision is made.
+#
 # Every rule takes its arguments from the dispatch function that holds it --
 # `_customBlock_AtomCollider(e, t, i)` -- and the compiler left nothing of them
 # but one letter. A reader meeting `save.Atoms[floor(t)]` has to work out what
@@ -206,3 +213,851 @@ input = "t"
 name = "legendTalent"
 verdict = "proposed"
 evidence = "indexes `CustomLists.LegendTalents` at 5 sites and nothing else"
+
+[[input]]
+rule = "Breeding.BaseBreedChance"
+input = "i"
+name = "petStat"
+verdict = "proposed"
+confidence = 0.7
+evidence = "indexes `CustomLists.PetStats` (1 site)"
+
+[[input]]
+rule = "Bubbastuff.UpgCost"
+input = "t"
+name = "bubbaUpg"
+verdict = "proposed"
+confidence = 0.7
+evidence = "indexes `CustomLists.BubbaUpg` (2 sites)"
+
+[[input]]
+rule = "CauldronStats.NumBubblesUnlocked"
+input = "t"
+name = "cauldronInfo"
+verdict = "proposed"
+confidence = 0.7
+evidence = "indexes `save.CauldronInfo` (2 sites)"
+
+[[input]]
+rule = "CauldronStats.isBubbleSuperr"
+input = "t"
+name = "number2Letter"
+verdict = "proposed"
+confidence = 0.7
+evidence = "indexes `save.Number2Letter` (1 site)"
+
+[[input]]
+rule = "CookingR.CookingFIRE"
+input = "t"
+name = "cooking"
+verdict = "proposed"
+confidence = 0.7
+evidence = "indexes `save.Cooking` (4 sites)"
+
+[[input]]
+rule = "CookingR.CookingFireREQlv"
+input = "t"
+name = "cooking"
+verdict = "proposed"
+confidence = 0.7
+evidence = "indexes `save.Cooking` (1 site)"
+
+[[input]]
+rule = "CookingR.CookingLUCK"
+input = "t"
+name = "cooking"
+verdict = "proposed"
+confidence = 0.7
+evidence = "indexes `save.Cooking` (1 site)"
+
+[[input]]
+rule = "CookingR.CookingReqToCook"
+input = "t"
+name = "mealINFO"
+verdict = "proposed"
+confidence = 0.7
+evidence = "indexes `CustomLists.MealINFO` (1 site)"
+
+[[input]]
+rule = "CookingR.CookingSPEED"
+input = "t"
+name = "cooking"
+verdict = "proposed"
+confidence = 0.7
+evidence = "indexes `save.Cooking` (4 sites)"
+
+[[input]]
+rule = "CookingR.CookingUpgSpiceCostQty"
+input = "t"
+name = "cooking"
+verdict = "proposed"
+confidence = 0.7
+evidence = "indexes `save.Cooking` (1 site)"
+
+[[input]]
+rule = "CookingR.PossibleRecipes2"
+input = "t"
+name = "cooking"
+verdict = "proposed"
+confidence = 0.7
+evidence = "indexes `save.Cooking` (3 sites)"
+
+[[input]]
+rule = "Divinity.BlesssBonus"
+input = "t"
+name = "godsInfo"
+verdict = "proposed"
+confidence = 0.7
+evidence = "indexes `CustomLists.GodsInfo` (2 sites)"
+
+[[input]]
+rule = "Divinity.Bonus_MAJOR"
+input = "t"
+name = "player"
+verdict = "proposed"
+confidence = 0.7
+evidence = "indexes `save.GetPlayersUsernames` (1 site)"
+
+[[input]]
+rule = "Divinity.Bonus_Minor"
+input = "t"
+name = "player"
+verdict = "proposed"
+confidence = 0.7
+evidence = "indexes `save.GetPlayersUsernames` (1 site)"
+
+[[input]]
+rule = "FarmingStuffs.CropType"
+input = "t"
+name = "farmPlot"
+verdict = "proposed"
+confidence = 0.7
+evidence = "indexes `save.FarmPlot` (2 sites)"
+
+[[input]]
+rule = "FarmingStuffs.GrowthReq"
+input = "t"
+name = "farmPlot"
+verdict = "proposed"
+confidence = 0.7
+evidence = "indexes `save.FarmPlot` (2 sites)"
+
+[[input]]
+rule = "FarmingStuffs.NextCropChance"
+input = "t"
+name = "farmPlot"
+verdict = "proposed"
+confidence = 0.7
+evidence = "indexes `save.FarmPlot` (4 sites)"
+
+[[input]]
+rule = "FarmingStuffs.NextOGchance"
+input = "t"
+name = "farmPlot"
+verdict = "proposed"
+confidence = 0.7
+evidence = "indexes `save.FarmPlot` (1 site)"
+
+[[input]]
+rule = "FarmingStuffs.OGmulti"
+input = "t"
+name = "farmPlot"
+verdict = "proposed"
+confidence = 0.7
+evidence = "indexes `save.FarmPlot` (1 site)"
+
+[[input]]
+rule = "GamingStatType.LVupChance"
+input = "t"
+name = "gamingPalette"
+verdict = "proposed"
+confidence = 0.7
+evidence = "indexes `CustomLists.GamingPalette` (2 sites)"
+
+[[input]]
+rule = "GamingStatType.PalUnlockChance"
+input = "t"
+name = "gamingPalette"
+verdict = "proposed"
+confidence = 0.7
+evidence = "indexes `CustomLists.GamingPalette` (1 site)"
+
+[[input]]
+rule = "GamingStatType.SuperBitType"
+input = "t"
+name = "number2Letter"
+verdict = "proposed"
+confidence = 0.7
+evidence = "indexes `save.Number2Letter` (1 site)"
+
+[[input]]
+rule = "Holes.CosmoBonusQTY"
+input = "t"
+name = "cosmoUpgrade"
+verdict = "proposed"
+confidence = 0.7
+evidence = "indexes `CustomLists.CosmoUpgrades` (1 site)"
+
+[[input]]
+rule = "Holes.LampWishCost"
+input = "t"
+name = "lampWishe"
+verdict = "proposed"
+confidence = 0.7
+evidence = "indexes `CustomLists.LampWishes` (2 sites)"
+
+[[input]]
+rule = "Holes2.CanWeAfford_FountainUPG"
+input = "t"
+name = "holeFountUPG"
+verdict = "proposed"
+confidence = 0.7
+evidence = "indexes `CustomLists.HoleFountUPG` (1 site)"
+
+[[input]]
+rule = "Holes2.Fountain_UpgUnlocked"
+input = "t"
+name = "holeFountUPG"
+verdict = "proposed"
+confidence = 0.7
+evidence = "indexes `CustomLists.HoleFountUPG` (3 sites)"
+
+[[input]]
+rule = "Labb.ChipRepoCHIP"
+input = "i"
+name = "chipDesc"
+verdict = "proposed"
+confidence = 0.7
+evidence = "indexes `CustomLists.ChipDesc` (2 sites)"
+
+[[input]]
+rule = "Labb.ChipRepoJEWEL"
+input = "i"
+name = "jewelDesc"
+verdict = "proposed"
+confidence = 0.7
+evidence = "indexes `CustomLists.JewelDesc` (2 sites)"
+
+[[input]]
+rule = "Labb.Dist"
+input = "i"
+name = "player"
+verdict = "proposed"
+confidence = 0.7
+evidence = "indexes `save.GetPlayersUsernames` (3 sites)"
+
+[[input]]
+rule = "Minehead.CanWeBuyUpg"
+input = "t"
+name = "mineheadUPG"
+verdict = "proposed"
+confidence = 0.7
+evidence = "indexes `CustomLists.MineheadUPG` (2 sites)"
+
+[[input]]
+rule = "Minehead.UpgCost"
+input = "t"
+name = "mineheadUPG"
+verdict = "proposed"
+confidence = 0.7
+evidence = "indexes `CustomLists.MineheadUPG` (1 site)"
+
+[[input]]
+rule = "Minehead.UpgradeQTY"
+input = "t"
+name = "mineheadUPG"
+verdict = "proposed"
+confidence = 0.7
+evidence = "indexes `CustomLists.MineheadUPG` (1 site)"
+
+[[input]]
+rule = "Ninja.ActionDisp"
+input = "t"
+name = "ninja"
+verdict = "proposed"
+confidence = 0.7
+evidence = "indexes `save.Ninja` (3 sites)"
+
+[[input]]
+rule = "Ninja.ActionREQ"
+input = "t"
+name = "ninja"
+verdict = "proposed"
+confidence = 0.7
+evidence = "indexes `save.Ninja` (1 site)"
+
+[[input]]
+rule = "Ninja.ActionSpd"
+input = "t"
+name = "ninja"
+verdict = "proposed"
+confidence = 0.7
+evidence = "indexes `save.Ninja` (1 site)"
+
+[[input]]
+rule = "Ninja.DetectionDEC"
+input = "t"
+name = "ninja"
+verdict = "proposed"
+confidence = 0.7
+evidence = "indexes `save.Ninja` (1 site)"
+
+[[input]]
+rule = "Ninja.EmporiumBonus"
+input = "t"
+name = "number2Letter"
+verdict = "proposed"
+confidence = 0.7
+evidence = "indexes `save.Number2Letter` (1 site)"
+
+[[input]]
+rule = "Ninja.GenerateItem"
+input = "t"
+name = "ninja"
+verdict = "proposed"
+confidence = 0.7
+evidence = "indexes `save.Ninja` (4 sites)"
+
+[[input]]
+rule = "Ninja.KOtime"
+input = "t"
+name = "ninja"
+verdict = "proposed"
+confidence = 0.7
+evidence = "indexes `save.Ninja` (1 site)"
+
+[[input]]
+rule = "Ninja.NLbonuses"
+input = "t"
+name = "ninjaUpg"
+verdict = "proposed"
+confidence = 0.7
+evidence = "indexes `CustomLists.NinjaUpg` (1 site)"
+
+[[input]]
+rule = "Ninja.PlayerUntied"
+input = "t"
+name = "ninja"
+verdict = "proposed"
+confidence = 0.7
+evidence = "indexes `save.Ninja` (1 site)"
+
+[[input]]
+rule = "Ninja.untie"
+input = "t"
+name = "ninja"
+verdict = "proposed"
+confidence = 0.7
+evidence = "indexes `save.Ninja` (1 site)"
+
+[[input]]
+rule = "Ninja.xp"
+input = "t"
+name = "ninja"
+verdict = "proposed"
+confidence = 0.7
+evidence = "indexes `save.Ninja` (1 site)"
+
+[[input]]
+rule = "RandomEvent.PlayerSwapBG"
+input = "t"
+name = "player"
+verdict = "proposed"
+confidence = 0.7
+evidence = "indexes `save.GetPlayersUsernames` (2 sites)"
+
+[[input]]
+rule = "Refinery.FuelCalc"
+input = "t"
+name = "refineryInfo"
+verdict = "proposed"
+confidence = 0.7
+evidence = "indexes `CustomLists.RefineryInfo` (4 sites)"
+
+[[input]]
+rule = "ResearchStuff.Grid_Bonus"
+input = "t"
+name = "resGridSquare"
+verdict = "proposed"
+confidence = 0.7
+evidence = "indexes `CustomLists.ResGridSquares` (2 sites)"
+
+[[input]]
+rule = "ResearchStuff.Grid_CanWeSelect"
+input = "t"
+name = "resGridSquare"
+verdict = "proposed"
+confidence = 0.7
+evidence = "indexes `CustomLists.ResGridSquares` (1 site)"
+
+[[input]]
+rule = "ResearchStuff.Grid_MaxLV"
+input = "t"
+name = "resGridSquare"
+verdict = "proposed"
+confidence = 0.7
+evidence = "indexes `CustomLists.ResGridSquares` (1 site)"
+
+[[input]]
+rule = "RoyalG.ArmoryUpgBonus"
+input = "t"
+name = "armoryUpg"
+verdict = "proposed"
+confidence = 0.7
+evidence = "indexes `CustomLists.ArmoryUpg` (1 site)"
+
+[[input]]
+rule = "RoyalG.BarExpRate"
+input = "i"
+name = "royalMap"
+verdict = "proposed"
+confidence = 0.7
+evidence = "indexes `save.RoyalMaps` (2 sites)"
+
+[[input]]
+rule = "RoyalG.HasOutpost"
+input = "t"
+name = "mapDetail"
+verdict = "proposed"
+confidence = 0.7
+evidence = "indexes `CustomLists.MapDetails` (1 site)"
+
+[[input]]
+rule = "RoyalG.OutpostEXPrank"
+input = "t"
+name = "royalMap"
+verdict = "proposed"
+confidence = 0.7
+evidence = "indexes `save.RoyalMaps` (1 site)"
+
+[[input]]
+rule = "RoyalG.OutpostEXPreq"
+input = "t"
+name = "royalMap"
+verdict = "proposed"
+confidence = 0.7
+evidence = "indexes `save.RoyalMaps` (1 site)"
+
+[[input]]
+rule = "RoyalG.OutpostEXPreqPREV"
+input = "t"
+name = "royalMap"
+verdict = "proposed"
+confidence = 0.7
+evidence = "indexes `save.RoyalMaps` (1 site)"
+
+[[input]]
+rule = "RoyalG.OutpostKillsReq"
+input = "t"
+name = "mapDetail"
+verdict = "proposed"
+confidence = 0.7
+evidence = "indexes `CustomLists.MapDetails` (1 site)"
+
+[[input]]
+rule = "RoyalG.OutpostRange"
+input = "t"
+name = "royalMap"
+verdict = "proposed"
+confidence = 0.7
+evidence = "indexes `save.RoyalMaps` (2 sites)"
+
+[[input]]
+rule = "RoyalG.OutpostResourceRate"
+input = "t"
+name = "royalMap"
+verdict = "proposed"
+confidence = 0.7
+evidence = "indexes `save.RoyalMaps` (2 sites)"
+
+[[input]]
+rule = "RoyalG.OutpostUnitSlots"
+input = "t"
+name = "royalMap"
+verdict = "proposed"
+confidence = 0.7
+evidence = "indexes `save.RoyalMaps` (1 site)"
+
+[[input]]
+rule = "RoyalG.PassiveUnitsz"
+input = "t"
+name = "royalMap"
+verdict = "proposed"
+confidence = 0.7
+evidence = "indexes `save.RoyalMaps` (1 site)"
+
+[[input]]
+rule = "RoyalG.ResNodeQTYmax"
+input = "t"
+name = "royalResource"
+verdict = "proposed"
+confidence = 0.7
+evidence = "indexes `CustomLists.RoyalResources` (1 site)"
+
+[[input]]
+rule = "RoyalG.SF_weOwn"
+input = "t"
+name = "statueInfo"
+verdict = "proposed"
+confidence = 0.7
+evidence = "indexes `CustomLists.StatueInfo` (1 site)"
+
+[[input]]
+rule = "RoyalG.TotalUnitsz"
+input = "t"
+name = "royalMap"
+verdict = "proposed"
+confidence = 0.7
+evidence = "indexes `save.RoyalMaps` (3 sites)"
+
+[[input]]
+rule = "RoyalG.isMapPurified"
+input = "t"
+name = "royalMap"
+verdict = "proposed"
+confidence = 0.7
+evidence = "indexes `save.RoyalMaps` (1 site)"
+
+[[input]]
+rule = "RunCodeOfTypeXforThingY.BuyPrice"
+input = "t"
+name = "itemDefinitionsGET"
+verdict = "proposed"
+confidence = 0.7
+evidence = "indexes `save.ItemDefinitionsGET` (1 site)"
+
+[[input]]
+rule = "RunCodeOfTypeXforThingY.ObolRerollCostFrag"
+input = "t"
+name = "itemDefinitionsGET"
+verdict = "proposed"
+confidence = 0.7
+evidence = "indexes `save.ItemDefinitionsGET` (1 site)"
+
+[[input]]
+rule = "RunCodeOfTypeXforThingY.ObolRerollCostMoney"
+input = "t"
+name = "itemDefinitionsGET"
+verdict = "proposed"
+confidence = 0.7
+evidence = "indexes `save.ItemDefinitionsGET` (1 site)"
+
+[[input]]
+rule = "RunCodeOfTypeXforThingY.SellPrice"
+input = "t"
+name = "itemDefinitionsGET"
+verdict = "proposed"
+confidence = 0.7
+evidence = "indexes `save.ItemDefinitionsGET` (1 site)"
+
+[[input]]
+rule = "Sailing.BoatArtiMulti"
+input = "t"
+name = "boat"
+verdict = "proposed"
+confidence = 0.7
+evidence = "indexes `save.Boats` (1 site)"
+
+[[input]]
+rule = "Sailing.BoatFrame"
+input = "t"
+name = "boat"
+verdict = "proposed"
+confidence = 0.7
+evidence = "indexes `save.Boats` (2 sites)"
+
+[[input]]
+rule = "Sailing.BoatUpgCostQty"
+input = "t"
+name = "boat"
+verdict = "proposed"
+confidence = 0.7
+evidence = "indexes `save.Boats` (1 site)"
+
+[[input]]
+rule = "Sailing.CaptainEXPgain"
+input = "t"
+name = "islandInfo"
+verdict = "proposed"
+confidence = 0.7
+evidence = "indexes `CustomLists.IslandInfo` (1 site)"
+
+[[input]]
+rule = "Sailing.CaptainExpReq"
+input = "t"
+name = "captain"
+verdict = "proposed"
+confidence = 0.7
+evidence = "indexes `save.Captains` (3 sites)"
+
+[[input]]
+rule = "Sailing.CaptainPedastalBonusQTYGen"
+input = "t"
+name = "captainBonuse"
+verdict = "proposed"
+confidence = 0.7
+evidence = "indexes `CustomLists.CaptainBonuses` (4 sites)"
+
+[[input]]
+rule = "Sailing.CloudDiscoverBonus"
+input = "t"
+name = "boat"
+verdict = "proposed"
+confidence = 0.7
+evidence = "indexes `save.Boats` (1 site)"
+
+[[input]]
+rule = "Sailing.DaveyJonesBonus"
+input = "t"
+name = "boat"
+verdict = "proposed"
+confidence = 0.7
+evidence = "indexes `save.Boats` (2 sites)"
+
+[[input]]
+rule = "Sailing.IslandDistance"
+input = "t"
+name = "islandInfo"
+verdict = "proposed"
+confidence = 0.7
+evidence = "indexes `CustomLists.IslandInfo` (1 site)"
+
+[[input]]
+rule = "Spelunk.ChapterBonus"
+input = "t"
+name = "spelunkChapter"
+verdict = "proposed"
+confidence = 0.7
+evidence = "indexes `CustomLists.SpelunkChapters` (4 sites)"
+
+[[input]]
+rule = "Spelunk.RockTypeCreated"
+input = "i"
+name = "spelunkRock"
+verdict = "proposed"
+confidence = 0.7
+evidence = "indexes `CustomLists.SpelunkRocks` (2 sites)"
+
+[[input]]
+rule = "Spelunk.ShopUpgBonus"
+input = "t"
+name = "spelunkUpg"
+verdict = "proposed"
+confidence = 0.7
+evidence = "indexes `CustomLists.SpelunkUpg` (1 site)"
+
+[[input]]
+rule = "Spelunk.ShopUpgCost"
+input = "t"
+name = "spelunkUpg"
+verdict = "proposed"
+confidence = 0.7
+evidence = "indexes `CustomLists.SpelunkUpg` (4 sites)"
+
+[[input]]
+rule = "Spelunk.ShopUpgMaxLV"
+input = "t"
+name = "spelunkUpg"
+verdict = "proposed"
+confidence = 0.7
+evidence = "indexes `CustomLists.SpelunkUpg` (3 sites)"
+
+[[input]]
+rule = "Spelunk.ShopUpgVisible"
+input = "t"
+name = "spelunkUpg"
+verdict = "proposed"
+confidence = 0.7
+evidence = "indexes `CustomLists.SpelunkUpg` (1 site)"
+
+[[input]]
+rule = "Spelunk.StaminaMax"
+input = "t"
+name = "player"
+verdict = "proposed"
+confidence = 0.7
+evidence = "indexes `save.GetPlayersUsernames` (2 sites)"
+
+[[input]]
+rule = "Summoning.EventShopOwned"
+input = "t"
+name = "number2Letter"
+verdict = "proposed"
+confidence = 0.7
+evidence = "indexes `save.Number2Letter` (1 site)"
+
+[[input]]
+rule = "Summoning.OwlCost"
+input = "t"
+name = "owlz"
+verdict = "proposed"
+confidence = 0.7
+evidence = "indexes `CustomLists.Owlz` (4 sites)"
+
+[[input]]
+rule = "Summoning.RegionLockMulticharProg"
+input = "t"
+name = "killsLeft2Advance"
+verdict = "proposed"
+confidence = 0.7
+evidence = "indexes `save.KillsLeft2Advance` (1 site)"
+
+[[input]]
+rule = "Summoning.SummUpgBonus"
+input = "t"
+name = "summonUPG"
+verdict = "proposed"
+confidence = 0.7
+evidence = "indexes `CustomLists.SummonUPG` (4 sites)"
+
+[[input]]
+rule = "Summoning.TomePTS"
+input = "t"
+name = "tome"
+verdict = "proposed"
+confidence = 0.7
+evidence = "indexes `CustomLists.Tome` (1 site)"
+
+[[input]]
+rule = "Summoning.UnitDMG"
+input = "t"
+name = "summonUnit"
+verdict = "proposed"
+confidence = 0.7
+evidence = "indexes `CustomLists.SummonUnits` (1 site)"
+
+[[input]]
+rule = "Summoning.UnitHP"
+input = "t"
+name = "summonUnit"
+verdict = "proposed"
+confidence = 0.7
+evidence = "indexes `CustomLists.SummonUnits` (1 site)"
+
+[[input]]
+rule = "Summoning.UnitSpd"
+input = "t"
+name = "summonUnit"
+verdict = "proposed"
+confidence = 0.7
+evidence = "indexes `CustomLists.SummonUnits` (1 site)"
+
+[[input]]
+rule = "Summoning.UpgCost"
+input = "t"
+name = "summonUPG"
+verdict = "proposed"
+confidence = 0.7
+evidence = "indexes `CustomLists.SummonUPG` (2 sites)"
+
+[[input]]
+rule = "SushiStuff.UpgradeQTY"
+input = "t"
+name = "sushiUPG"
+verdict = "proposed"
+confidence = 0.7
+evidence = "indexes `CustomLists.SushiUPG` (1 site)"
+
+[[input]]
+rule = "Thingies.LegendPTS_bonus"
+input = "t"
+name = "legendTalent"
+verdict = "proposed"
+confidence = 0.7
+evidence = "indexes `CustomLists.LegendTalents` (1 site)"
+
+[[input]]
+rule = "Thingies.OrbletMarketBonus"
+input = "t"
+name = "orbletMarket"
+verdict = "proposed"
+confidence = 0.7
+evidence = "indexes `CustomLists.OrbletMarket` (1 site)"
+
+[[input]]
+rule = "Thingies.OrbletMarketCost"
+input = "t"
+name = "orbletMarket"
+verdict = "proposed"
+confidence = 0.7
+evidence = "indexes `CustomLists.OrbletMarket` (2 sites)"
+
+[[input]]
+rule = "Thingies.ReefCost"
+input = "t"
+name = "coralReef"
+verdict = "proposed"
+confidence = 0.7
+evidence = "indexes `CustomLists.CoralReef` (2 sites)"
+
+[[input]]
+rule = "Thingies.ZenithMarketBonus"
+input = "t"
+name = "zenithMarket"
+verdict = "proposed"
+confidence = 0.7
+evidence = "indexes `CustomLists.ZenithMarket` (1 site)"
+
+[[input]]
+rule = "Thingies.ZenithMarketCost"
+input = "t"
+name = "zenithMarket"
+verdict = "proposed"
+confidence = 0.7
+evidence = "indexes `CustomLists.ZenithMarket` (2 sites)"
+
+[[input]]
+rule = "Windwalker.CompassBonus"
+input = "t"
+name = "compassUpg"
+verdict = "proposed"
+confidence = 0.7
+evidence = "indexes `CustomLists.CompassUpg` (4 sites)"
+
+[[input]]
+rule = "Windwalker.CompassUpgCost"
+input = "t"
+name = "compassUpg"
+verdict = "proposed"
+confidence = 0.7
+evidence = "indexes `CustomLists.CompassUpg` (5 sites)"
+
+[[input]]
+rule = "Windwalker.CompassUpgXY"
+input = "t"
+name = "compassUpg"
+verdict = "proposed"
+confidence = 0.7
+evidence = "indexes `CustomLists.CompassUpg` (2 sites)"
+
+[[input]]
+rule = "Windwalker.PortalCostQTY"
+input = "t"
+name = "mapDetail"
+verdict = "proposed"
+confidence = 0.7
+evidence = "indexes `CustomLists.MapDetails` (1 site)"
+
+[[input]]
+rule = "Windwalker.TitanWeakness"
+input = "t"
+name = "titan"
+verdict = "proposed"
+confidence = 0.7
+evidence = "indexes `CustomLists.Titans` (2 sites)"
+
+[[input]]
+rule = "WorkbenchStuff.FlagReq"
+input = "t"
+name = "flagReq"
+verdict = "proposed"
+confidence = 0.7
+evidence = "indexes `CustomLists.FlagReqs` (1 site)"
+
+[[input]]
+rule = "WorkbenchStuff.PrayerMaxLv"
+input = "t"
+name = "prayerInfo"
+verdict = "proposed"
+confidence = 0.7
+evidence = "indexes `CustomLists.PrayerInfo` (1 site)"

@@ -840,3 +840,62 @@ holds it.
 - **36 of the 227 transcribed save slots name a slot neither a read nor a write
   in the bundle reaches.** Our own analysis has never seen them, so they carry a
   verdict from one route and can never gain a second.
+
+---
+
+## Every proposal is written down (Task 55)
+
+**224. A proposal that carries a name is written into the file that can print it; one that carries no name is not.**
+- The complaint was that `--with-proposals` had almost nothing to show. Measured
+  on 1.20d: `naming` reports **1,191 save-slot proposals and 191 of them carry a
+  name — and every one of those 191 is already in a file.** The 1,000-strong
+  remainder is `name = None` at confidence 0.2: a weak route naming the *system*
+  a slot belongs to, which `verdicts` already describes as "somewhere to start".
+  So the brief's 963-proposal gap is not names going unrecorded. It is a queue.
+- The cause is structural and is why nothing was missing. **The only save-slot
+  route that may name on its own is the transcription, and the transcription is
+  read out of the files** — `write` carries `names_alone = False`, `function`
+  carries no name at all. A named save-slot proposal outside a file could not
+  exist.
+- The gap is real in the two subjects nobody had looked at: **106 rule inputs and
+  4 asset families carry a name and had nowhere to live.** Those are written, and
+  `logic --with-proposals` now prints them.
+- Writing 1,000 nameless entries would have made "every proposal is recorded"
+  literally true of the TOML and buried the 227 entries that say something in a
+  file a person is invited to edit by hand. `collect`'s own reasoning about the
+  2,079 `unreachable` rows applies unchanged: deriving a queue is a stronger
+  guarantee than merging around a machine's output.
+
+**225. `naming --write-proposals` appends and never edits, and never decides.**
+- Every entry is written `verdict = "proposed"`. **An entry already in the file is
+  left exactly as it is** — name, verdict and evidence — so what a person typed
+  beats what a route worked out, and the evidence line, which is the part that
+  cannot be recomputed, is never overwritten.
+- Measured: writing the 110 entries left every subject's verdict split **byte for
+  byte identical**, which is the invariant. Recording what a route concluded must
+  not change what the routes conclude.
+- **Decision 22 is untouched.** This is supply, not binding: `proposed` binds
+  nothing, `logic` prints it only behind `--with-proposals` and only marked `?`,
+  and no flag here promotes anything. The tempting wrong answer is now in reach
+  for the first time — every high-confidence name is in one list and an "accept
+  above 0.8" is one line — and it is refused for the reason `store` already gives.
+- Off by default, and a second run writes nothing.
+
+**226. A written proposal keeps the score the route derived, so writing it down cannot demote it.**
+- `SaveIndex`, `LogicInput` and `FamilyBinding` gained `confidence`. Without it an
+  asset-family proposal came back at 0.0 the moment it was recorded, and the
+  review queue orders by `(impact + 1) x (1 - confidence)` — so writing a
+  proposal down would have sent it to the bottom of the queue for being written
+  down.
+- `source` already **is** the route, and is documented as such. A separate
+  `route` field would have been a second name for one thing, and two fields that
+  must agree eventually disagree.
+- A field is written only where that entry's loader reads it back. An asset
+  family has no `source`, so it is not given one: a line nothing will ever read
+  again looks recorded and is decoration.
+
+**Three headers said nothing in this project wrote these files. That is now false and they say so.**
+- All 23 `save_indexes/*.toml`, `logic_inputs.toml`, `asset_families.toml` and the
+  `save_indexes/README.md`. This is the third time a header in `overrides/` has
+  outlived its claim, and the correction says what a person needs before typing:
+  code appends, code never edits, what you wrote stands.
