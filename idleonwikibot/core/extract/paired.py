@@ -164,7 +164,7 @@ def find_alignments(tree: Tree) -> list[Alignment]:
         first = bisect_left(offsets, node.start_byte - WINDOW)
         last = bisect_right(offsets, node.start_byte + WINDOW)
         for _, other, table, written in tables[first:last]:
-            if written != spelled or not _one_expression(node, other):
+            if written != spelled or not one_expression(node, other):
                 continue
             alignment = found.setdefault(
                 (container, table), Alignment(container, table)
@@ -188,12 +188,17 @@ def _shipped_table(base: Node) -> str | None:
     return text_of(name) if attribute_of(call) == SHIPPED else None
 
 
-def _one_expression(left: Node, right: Node) -> bool:
+def one_expression(left: Node, right: Node) -> bool:
     """Whether these two reads sit inside one expression.
 
     The test is the *kind* of their nearest common ancestor. Sharing a statement
     block is sharing a neighbourhood; sharing a binary, a ternary or an argument
     list is being computed together, which is what the claim rests on.
+
+    Public because two routes rest on it and they have to make the same test:
+    this one pairs a save read with a shipped row, and :mod:`extract.compared`
+    pairs one with a call. A second copy of the test that drifted would let one
+    of them accept the proximity the other refuses, with nothing saying which.
     """
     seen = {(node.start_byte, node.end_byte) for node in _ancestors(left)}
     for node in _ancestors(right):
