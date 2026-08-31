@@ -47,6 +47,12 @@ GENERIC_FUNCTIONS = frozenset({"init", "<anonymous>"})
 CONSTANT_NODES = frozenset({"number", "string", "true", "false", "null", "undefined"})
 
 
+#: A container and the literal path into it: ``("Holes", (11, 37))``. Spelled
+#: once here because four modules key dictionaries on it and a respelling that
+#: drifts is a lookup that silently finds nothing.
+type Slot = tuple[str, tuple[int, ...]]
+
+
 @dataclass(frozen=True, slots=True)
 class SlotWrite:
     """One ``getGameAttribute("C")[7] = <something>`` in the bundle."""
@@ -75,6 +81,12 @@ class SlotWrite:
     sources: tuple[str, ...]
     #: Byte offset in the bundle, so a proposal can be checked by hand.
     offset: int
+    #: How the slot number was arrived at, where it was not written down.
+    #: Empty for a literal index, which is the overwhelming majority; otherwise
+    #: the loop or the binding that fixed it, in the game's own terms. A slot
+    #: number a pass worked out is a derived claim and says so, because in a
+    #: report it is otherwise indistinguishable from one the source spells.
+    reached: str = ""
 
     @property
     def is_constant(self) -> bool:
@@ -93,13 +105,18 @@ class SlotWrite:
         return self.function not in GENERIC_FUNCTIONS
 
 
-def _text(node: Node) -> str:
+def text_of(node: Node) -> str:
+    """A node's source text, with anything undecodable replaced rather than raised."""
     raw = node.text
     return raw.decode("utf-8", errors="replace") if raw is not None else ""
 
 
-def _attribute_written(node: Node) -> str | None:
-    """The attribute name, when ``node`` is a ``getGameAttribute("X")`` call."""
+def attribute_of(node: Node) -> str | None:
+    """The attribute name, when ``node`` is a ``getGameAttribute("X")`` call.
+
+    ``None`` for anything else, including a call with a computed argument: the
+    attribute has to be spelled in the source or there is no name to have.
+    """
     if node.type != "call_expression":
         return None
     function = node.child_by_field_name("function")
@@ -111,7 +128,7 @@ def _attribute_written(node: Node) -> str | None:
         if prop is None:
             return None
         name = prop
-    if _text(name) != GAME_ATTRIBUTE:
+    if text_of(name) != GAME_ATTRIBUTE:
         return None
     arguments = node.child_by_field_name("arguments")
     if arguments is None:
@@ -119,7 +136,7 @@ def _attribute_written(node: Node) -> str | None:
     given = [child for child in arguments.named_children if child.type != "comment"]
     if len(given) != 1 or given[0].type != "string":
         return None
-    return _text(given[0]).strip("\"'")
+    return text_of(given[0]).strip("\"'")
 
 
 def _named_sources(value: Node) -> tuple[str, ...]:
@@ -139,7 +156,7 @@ def _named_sources(value: Node) -> tuple[str, ...]:
     while stack:
         node = stack.pop()
         stack.extend(node.children)
-        attribute = _attribute_written(node)
+        attribute = attribute_of(node)
         if attribute is None:
             continue
         found.append(attribute)
@@ -167,7 +184,7 @@ def _reached_from(call: Node) -> list[str]:
             return steps
         prop = parent.child_by_field_name("property")
         if prop is not None:
-            name = _text(prop)
+            name = text_of(prop)
             if len(name) > 2 and name.isidentifier() and name != "length":
                 steps.append(name)
         node = parent
@@ -202,14 +219,14 @@ def _name_given_to(function: Node) -> str:
             if left.type == "member_expression":
                 prop = left.child_by_field_name("property")
                 if prop is not None:
-                    return _text(prop)
-            return _text(left)
+                    return text_of(prop)
+            return text_of(left)
     if parent is not None and parent.type in {"variable_declarator", "pair"}:
         key = parent.child_by_field_name("name") or parent.child_by_field_name("key")
         if key is not None:
-            return _text(key)
+            return text_of(key)
     named = function.child_by_field_name("name")
-    return _text(named) if named is not None else "<anonymous>"
+    return text_of(named) if named is not None else "<anonymous>"
 
 
 def slot_path(node: Node) -> tuple[str, tuple[int, ...]] | None:
@@ -227,11 +244,11 @@ def slot_path(node: Node) -> tuple[str, tuple[int, ...]] | None:
         index = current.child_by_field_name("index")
         if index is None or index.type != "number":
             return None
-        path.append(int(_text(index)))
+        path.append(int(text_of(index)))
         current = current.child_by_field_name("object")
     if current is None:
         return None
-    container = _attribute_written(current)
+    container = attribute_of(current)
     if container is None:
         return None
     return container, tuple(reversed(path))
@@ -264,20 +281,42 @@ def find_slot_writes(tree: Tree) -> list[SlotWrite]:
         if reached is None:
             continue
         container, path = reached
-        text = _text(value)
-        found.append(
-            SlotWrite(
-                container=container,
-                path=path,
-                value=text[:VALUE_LIMIT],
-                value_kind=value.type,
-                function=_function_name(node),
-                sources=_named_sources(value),
-                offset=node.start_byte,
-            )
-        )
+        found.append(write_at(node, container, path))
     found.sort(key=lambda write: write.offset)
     return found
+
+
+def write_at(
+    assignment: Node, container: str, path: tuple[int, ...], reached: str = ""
+) -> SlotWrite:
+    """One write, for an assignment already known to target this slot.
+
+    Separate from :func:`find_slot_writes` because a second finder reaches slots
+    this one refuses -- a loop's variable resolved to the numbers it takes -- and
+    what a write *is* must not depend on which finder found it. A caller that
+    built its own :class:`SlotWrite` would sooner or later fill one field
+    differently, and the naming routes would then read two kinds of write.
+
+    Args:
+        assignment: The ``assignment_expression`` node.
+        container: The attribute being written into.
+        path: The slot numbers, outermost first.
+        reached: How the slot number was worked out, where the source does not
+            spell it. Empty for a literal index.
+    """
+    value = assignment.child_by_field_name("right")
+    if value is None:  # pragma: no cover -- callers check before asking
+        raise ValueError("An assignment with no right-hand side is not a write.")
+    return SlotWrite(
+        container=container,
+        path=path,
+        value=text_of(value)[:VALUE_LIMIT],
+        value_kind=value.type,
+        function=_function_name(assignment),
+        sources=_named_sources(value),
+        offset=assignment.start_byte,
+        reached=reached,
+    )
 
 
 def find_slot_reads(tree: Tree) -> dict[tuple[str, tuple[int, ...]], int]:

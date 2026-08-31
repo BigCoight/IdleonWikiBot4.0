@@ -85,13 +85,18 @@ def _bound_row(prefix: str, family: Family, binding: FamilyBinding) -> Row:
 
     A rejected binding keeps the repository that was turned down, and is why
     the next round does not offer the same one again.
+
+    A binding a *route* proposed keeps the score that route derived. Reading it
+    back off the file rather than scoring it 0.0 is what stops a proposal
+    losing its band the moment it is written down, which would send it to the
+    bottom of a queue ordered by how unsure it is.
     """
     return Row(
         subject=SUBJECT,
         key=prefix,
         name=binding.repo,
         verdict=Verdict(binding.verdict),
-        confidence=1.0 if binding.is_confirmed else 0.0,
+        confidence=1.0 if binding.is_confirmed else binding.confidence,
         source="hand",
         impact=family.members,
     )

@@ -1,5 +1,12 @@
 # Which table an asset family's trailing number counts through.
 #
+# WRITTEN BY CODE: yes, and it APPENDS ONLY. `naming --write-proposals` adds an
+# entry for a proposal a route produced and has nowhere else to live, written
+# `verdict = "proposed"` with the route and the score behind it. An entry that is
+# already here is never touched -- not its name, not its verdict, not its
+# evidence -- so anything you type wins over anything a route works out, and
+# editing this file by hand is still the way a decision is made.
+#
 # Asset filenames are prefix + index: `SumUpgIc7.png` is a picture of something
 # that is seventh in some table. A binding says which table, so the catalogue can
 # put a real name on the file.
@@ -275,3 +282,31 @@ repo = "TitanRepo"
 offset = 0
 evidence = "code"
 note = "built beside a read of Titans in CurrentMap; the game's own answer"
+
+[[family]]
+prefix = "HoleUIbuildUpg"
+repo = "HoleBuilding"
+verdict = "proposed"
+confidence = 0.7
+evidence = "the game reads `HoleBuilding`'s section where it builds this filename; one file for each of its rows"
+
+[[family]]
+prefix = "RGres"
+repo = "RoyalResource"
+verdict = "proposed"
+confidence = 0.7
+evidence = "the game reads `RoyalResource`'s section where it builds this filename; one file for each of its rows"
+
+[[family]]
+prefix = "Sushi"
+repo = "Sushi"
+verdict = "proposed"
+confidence = 0.7
+evidence = "the game reads `Sushi`'s section where it builds this filename in `initialize3`, `SushiStuff.FuelGen`; one file for each of its rows · the bundle builds this filename in `initialize3`, `SushiStuff.FuelGen`, `SushiStuff.FuelCap`, reading `Sushi`, `Research`, `DummyList2` nearby"
+
+[[family]]
+prefix = "SushiUpg"
+repo = "SushiStationUpgrade"
+verdict = "proposed"
+confidence = 0.7
+evidence = "the game reads `SushiStationUpgrade`'s section where it builds this filename; one file for each of its rows"

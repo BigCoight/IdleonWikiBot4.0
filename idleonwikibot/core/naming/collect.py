@@ -34,6 +34,8 @@ from idleonwikibot.core.naming.subjects import (
     unread_tables,
 )
 from idleonwikibot.core.naming.verdicts import Row, Tally, tally
+from idleonwikibot.core.save.evidence import Corpus, load_corpus
+from idleonwikibot.paths import SAVES_ROOT
 from idleonwikibot.repos.version import Version
 
 
@@ -69,6 +71,20 @@ class Table:
         return sorted(proposals, key=lambda row: (-row.score, row.subject, row.key))
 
 
+def _saves(known: Version) -> Corpus | None:
+    """The real saves, where this checkout has them.
+
+    Optional on purpose. They are evidence this project did not produce and
+    cannot produce again, so a checkout without them still runs every route --
+    it only loses the corroboration a save's length gives an alignment, and says
+    so by scoring those proposals lower rather than by failing.
+    """
+    try:
+        return load_corpus(SAVES_ROOT, known)
+    except (FileNotFoundError, OSError):
+        return None
+
+
 def build(
     version: str,
     source: bytes,
@@ -93,6 +109,8 @@ def build(
         Every subject's rows in one table. Nothing is sorted: the review view
         orders, and a caller wanting a report orders differently.
     """
+    from idleonwikibot.core.extract.indexes import find_indirect_slots
+    from idleonwikibot.core.extract.locate import parse
     from idleonwikibot.core.extract.manifest import read_manifest
     from idleonwikibot.core.tools.assets.asset_families import (
         already_named,
@@ -108,12 +126,12 @@ def build(
         sections = {path.stem for path in known.sections_root.joinpath(version).glob("*.json")}
 
     table = Table(version=version)
-    table.rows += save_slots.collect(source, formulas)
+    table.rows += save_slots.collect(source, formulas, known, _saves(known))
 
     entries = index_atlas.build(source, sections)
     table.rows += section_indexes.collect(entries, formulas)
 
-    table.rows += spans.collect(formulas)
+    table.rows += spans.collect(formulas, find_indirect_slots(parse(source)).spans)
 
     table.rows += logic_inputs.collect(rules)
 

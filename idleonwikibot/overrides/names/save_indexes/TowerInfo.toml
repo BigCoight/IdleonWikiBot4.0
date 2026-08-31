@@ -1,0 +1,254 @@
+# What each numbered slot of `save.TowerInfo` holds.
+#
+# WRITTEN BY CODE: yes, and it APPENDS ONLY. `naming --write-proposals` adds an
+# entry for a proposal a route worked out; an entry already here is never
+# touched, so a regeneration cannot change a word you type. Only `confirmed`
+# binds; a `proposed` entry reaches the deciphered logic only behind
+# `logic --with-proposals`, marked `?` rather than `=`.
+#
+# What evidence an entry needs, how a slot deeper than one bracket is spelled,
+# and why a container never takes its names from a shipped section of the same
+# name: README.md, beside this file.
+
+[[entry]]
+container = "TowerInfo"
+index = 0
+name = "3D Printer"
+verdict = "proposed"
+source = "paired index"
+confidence = 0.9
+evidence = "the game reads `save.TowerInfo` and `CustomLists.TowerInfo` at the same index in one expression, 90 times, at `9+t`, `c.asNumber(this._GenINFO[17])`, `t` · the game writes this slot (the slot number is fixed by `r` over 0..26, which walks 0..26); every write puts in a literal or scratch state, which names nothing · written in `_customBlock_WhenUPressPlayButton` · a real save holds 93 entries in `TowerInfo`, which is long enough for all 27 rows of the table"
+
+[[entry]]
+container = "TowerInfo"
+index = 1
+name = "Talent Book Library"
+verdict = "proposed"
+source = "paired index"
+confidence = 0.9
+evidence = "the game reads `save.TowerInfo` and `CustomLists.TowerInfo` at the same index in one expression, 90 times, at `9+t`, `c.asNumber(this._GenINFO[17])`, `t` · the game writes this slot (the slot number is fixed by `r` over 0..26, which walks 0..26); every write puts in a literal or scratch state, which names nothing · written in `_customBlock_WhenUPressPlayButton` · a real save holds 93 entries in `TowerInfo`, which is long enough for all 27 rows of the table"
+
+[[entry]]
+container = "TowerInfo"
+index = 2
+name = "Death Note"
+verdict = "proposed"
+source = "paired index"
+confidence = 0.9
+evidence = "the game reads `save.TowerInfo` and `CustomLists.TowerInfo` at the same index in one expression, 90 times, at `9+t`, `c.asNumber(this._GenINFO[17])`, `t` · the game writes this slot (the slot number is fixed by `r` over 0..26, which walks 0..26); every write puts in a literal or scratch state, which names nothing · written in `_customBlock_WhenUPressPlayButton` · a real save holds 93 entries in `TowerInfo`, which is long enough for all 27 rows of the table"
+
+[[entry]]
+container = "TowerInfo"
+index = 3
+name = "Salt Lick"
+verdict = "proposed"
+source = "paired index"
+confidence = 0.9
+evidence = "the game reads `save.TowerInfo` and `CustomLists.TowerInfo` at the same index in one expression, 90 times, at `9+t`, `c.asNumber(this._GenINFO[17])`, `t` · the game writes this slot (the slot number is fixed by `r` over 0..26, which walks 0..26); every write puts in a literal or scratch state, which names nothing · written in `_customBlock_WhenUPressPlayButton` · a real save holds 93 entries in `TowerInfo`, which is long enough for all 27 rows of the table"
+
+[[entry]]
+container = "TowerInfo"
+index = 4
+name = "Chest Space"
+verdict = "proposed"
+source = "paired index"
+confidence = 0.9
+evidence = "the game reads `save.TowerInfo` and `CustomLists.TowerInfo` at the same index in one expression, 90 times, at `9+t`, `c.asNumber(this._GenINFO[17])`, `t` · the game writes this slot (the slot number is fixed by `r` over 0..26, which walks 0..26); every write puts in a literal or scratch state, which names nothing · written in `_customBlock_WhenUPressPlayButton` · a real save holds 93 entries in `TowerInfo`, which is long enough for all 27 rows of the table"
+
+[[entry]]
+container = "TowerInfo"
+index = 5
+name = "Cost Cruncher"
+verdict = "proposed"
+source = "paired index"
+confidence = 0.9
+evidence = "the game reads `save.TowerInfo` and `CustomLists.TowerInfo` at the same index in one expression, 90 times, at `9+t`, `c.asNumber(this._GenINFO[17])`, `t` · the game writes this slot (the slot number is fixed by `r` over 0..26, which walks 0..26); every write puts in a literal or scratch state, which names nothing · written in `_customBlock_WhenUPressPlayButton` · a real save holds 93 entries in `TowerInfo`, which is long enough for all 27 rows of the table"
+
+[[entry]]
+container = "TowerInfo"
+index = 6
+name = "Trapper Drone"
+verdict = "proposed"
+source = "paired index"
+confidence = 0.9
+evidence = "the game reads `save.TowerInfo` and `CustomLists.TowerInfo` at the same index in one expression, 90 times, at `9+t`, `c.asNumber(this._GenINFO[17])`, `t` · the game writes this slot (the slot number is fixed by `r` over 0..26, which walks 0..26); every write puts in a literal or scratch state, which names nothing · written in `_customBlock_WhenUPressPlayButton` · a real save holds 93 entries in `TowerInfo`, which is long enough for all 27 rows of the table"
+
+[[entry]]
+container = "TowerInfo"
+index = 7
+name = "Automation Arm"
+verdict = "proposed"
+source = "paired index"
+confidence = 0.9
+evidence = "the game reads `save.TowerInfo` and `CustomLists.TowerInfo` at the same index in one expression, 90 times, at `9+t`, `c.asNumber(this._GenINFO[17])`, `t` · the game writes this slot (the slot number is fixed by `r` over 0..26, which walks 0..26); every write puts in a literal or scratch state, which names nothing · written in `_customBlock_WhenUPressPlayButton` · a real save holds 93 entries in `TowerInfo`, which is long enough for all 27 rows of the table"
+
+[[entry]]
+container = "TowerInfo"
+index = 8
+name = "Atom Collider"
+verdict = "proposed"
+source = "paired index"
+confidence = 0.9
+evidence = "the game reads `save.TowerInfo` and `CustomLists.TowerInfo` at the same index in one expression, 90 times, at `9+t`, `c.asNumber(this._GenINFO[17])`, `t` · the game writes this slot (the slot number is fixed by `r` over 0..26, which walks 0..26); every write puts in a literal or scratch state, which names nothing · written in `_customBlock_WhenUPressPlayButton` · a real save holds 93 entries in `TowerInfo`, which is long enough for all 27 rows of the table"
+
+[[entry]]
+container = "TowerInfo"
+index = 9
+name = "Pulse Mage"
+verdict = "proposed"
+source = "paired index"
+confidence = 0.9
+evidence = "the game reads `save.TowerInfo` and `CustomLists.TowerInfo` at the same index in one expression, 90 times, at `9+t`, `c.asNumber(this._GenINFO[17])`, `t` · the game writes this slot (the slot number is fixed by `r` over 0..26, which walks 0..26); every write puts in a literal or scratch state, which names nothing · written in `_customBlock_WhenUPressPlayButton` · a real save holds 93 entries in `TowerInfo`, which is long enough for all 27 rows of the table"
+
+[[entry]]
+container = "TowerInfo"
+index = 10
+name = "Fireball Lobber"
+verdict = "proposed"
+source = "paired index"
+confidence = 0.9
+evidence = "the game reads `save.TowerInfo` and `CustomLists.TowerInfo` at the same index in one expression, 90 times, at `9+t`, `c.asNumber(this._GenINFO[17])`, `t` · the game writes this slot (the slot number is fixed by `r` over 0..26, which walks 0..26); every write puts in a literal or scratch state, which names nothing · written in `_customBlock_WhenUPressPlayButton` · a real save holds 93 entries in `TowerInfo`, which is long enough for all 27 rows of the table"
+
+[[entry]]
+container = "TowerInfo"
+index = 11
+name = "Boulder Roller"
+verdict = "proposed"
+source = "paired index"
+confidence = 0.9
+evidence = "the game reads `save.TowerInfo` and `CustomLists.TowerInfo` at the same index in one expression, 90 times, at `9+t`, `c.asNumber(this._GenINFO[17])`, `t` · the game writes this slot (the slot number is fixed by `r` over 0..26, which walks 0..26); every write puts in a literal or scratch state, which names nothing · written in `_customBlock_WhenUPressPlayButton` · a real save holds 93 entries in `TowerInfo`, which is long enough for all 27 rows of the table"
+
+[[entry]]
+container = "TowerInfo"
+index = 12
+name = "Frozone Malone"
+verdict = "proposed"
+source = "paired index"
+confidence = 0.9
+evidence = "the game reads `save.TowerInfo` and `CustomLists.TowerInfo` at the same index in one expression, 90 times, at `9+t`, `c.asNumber(this._GenINFO[17])`, `t` · the game writes this slot (the slot number is fixed by `r` over 0..26, which walks 0..26); every write puts in a literal or scratch state, which names nothing · written in `_customBlock_WhenUPressPlayButton` · a real save holds 93 entries in `TowerInfo`, which is long enough for all 27 rows of the table"
+
+[[entry]]
+container = "TowerInfo"
+index = 13
+name = "Stormcaller"
+verdict = "proposed"
+source = "paired index"
+confidence = 0.9
+evidence = "the game reads `save.TowerInfo` and `CustomLists.TowerInfo` at the same index in one expression, 90 times, at `9+t`, `c.asNumber(this._GenINFO[17])`, `t` · the game writes this slot (the slot number is fixed by `r` over 0..26, which walks 0..26); every write puts in a literal or scratch state, which names nothing · written in `_customBlock_WhenUPressPlayButton` · a real save holds 93 entries in `TowerInfo`, which is long enough for all 27 rows of the table"
+
+[[entry]]
+container = "TowerInfo"
+index = 14
+name = "Party Starter"
+verdict = "proposed"
+source = "paired index"
+confidence = 0.9
+evidence = "the game reads `save.TowerInfo` and `CustomLists.TowerInfo` at the same index in one expression, 90 times, at `9+t`, `c.asNumber(this._GenINFO[17])`, `t` · the game writes this slot (the slot number is fixed by `r` over 0..26, which walks 0..26); every write puts in a literal or scratch state, which names nothing · written in `_customBlock_WhenUPressPlayButton` · a real save holds 93 entries in `TowerInfo`, which is long enough for all 27 rows of the table"
+
+[[entry]]
+container = "TowerInfo"
+index = 15
+name = "Kraken Cosplayer"
+verdict = "proposed"
+source = "paired index"
+confidence = 0.9
+evidence = "the game reads `save.TowerInfo` and `CustomLists.TowerInfo` at the same index in one expression, 90 times, at `9+t`, `c.asNumber(this._GenINFO[17])`, `t` · the game writes this slot (the slot number is fixed by `r` over 0..26, which walks 0..26); every write puts in a literal or scratch state, which names nothing · written in `_customBlock_WhenUPressPlayButton` · a real save holds 93 entries in `TowerInfo`, which is long enough for all 27 rows of the table"
+
+[[entry]]
+container = "TowerInfo"
+index = 16
+name = "Poisonic Elder"
+verdict = "proposed"
+source = "paired index"
+confidence = 0.9
+evidence = "the game reads `save.TowerInfo` and `CustomLists.TowerInfo` at the same index in one expression, 90 times, at `9+t`, `c.asNumber(this._GenINFO[17])`, `t` · the game writes this slot (the slot number is fixed by `r` over 0..26, which walks 0..26); every write puts in a literal or scratch state, which names nothing · written in `_customBlock_WhenUPressPlayButton` · a real save holds 93 entries in `TowerInfo`, which is long enough for all 27 rows of the table"
+
+[[entry]]
+container = "TowerInfo"
+index = 17
+name = "Voidinator"
+verdict = "proposed"
+source = "paired index"
+confidence = 0.9
+evidence = "the game reads `save.TowerInfo` and `CustomLists.TowerInfo` at the same index in one expression, 90 times, at `9+t`, `c.asNumber(this._GenINFO[17])`, `t` · the game writes this slot (the slot number is fixed by `r` over 0..26, which walks 0..26); every write puts in a literal or scratch state, which names nothing · written in `_customBlock_WhenUPressPlayButton` · a real save holds 93 entries in `TowerInfo`, which is long enough for all 27 rows of the table"
+
+[[entry]]
+container = "TowerInfo"
+index = 18
+name = "Woodular Shrine"
+verdict = "proposed"
+source = "paired index"
+confidence = 0.9
+evidence = "the game reads `save.TowerInfo` and `CustomLists.TowerInfo` at the same index in one expression, 90 times, at `9+t`, `c.asNumber(this._GenINFO[17])`, `t` · the game writes this slot (the slot number is fixed by `r` over 0..26, which walks 0..26); every write puts in a literal or scratch state, which names nothing · written in `_customBlock_WhenUPressPlayButton` · a real save holds 93 entries in `TowerInfo`, which is long enough for all 27 rows of the table"
+
+[[entry]]
+container = "TowerInfo"
+index = 19
+name = "Isaccian Shrine"
+verdict = "proposed"
+source = "paired index"
+confidence = 0.9
+evidence = "the game reads `save.TowerInfo` and `CustomLists.TowerInfo` at the same index in one expression, 90 times, at `9+t`, `c.asNumber(this._GenINFO[17])`, `t` · the game writes this slot (the slot number is fixed by `r` over 0..26, which walks 0..26); every write puts in a literal or scratch state, which names nothing · written in `_customBlock_WhenUPressPlayButton` · a real save holds 93 entries in `TowerInfo`, which is long enough for all 27 rows of the table"
+
+[[entry]]
+container = "TowerInfo"
+index = 20
+name = "Crystal Shrine"
+verdict = "proposed"
+source = "paired index"
+confidence = 0.9
+evidence = "the game reads `save.TowerInfo` and `CustomLists.TowerInfo` at the same index in one expression, 90 times, at `9+t`, `c.asNumber(this._GenINFO[17])`, `t` · the game writes this slot (the slot number is fixed by `r` over 0..26, which walks 0..26); every write puts in a literal or scratch state, which names nothing · written in `_customBlock_WhenUPressPlayButton` · a real save holds 93 entries in `TowerInfo`, which is long enough for all 27 rows of the table"
+
+[[entry]]
+container = "TowerInfo"
+index = 21
+name = "Pantheon Shrine"
+verdict = "proposed"
+source = "paired index"
+confidence = 0.9
+evidence = "the game reads `save.TowerInfo` and `CustomLists.TowerInfo` at the same index in one expression, 90 times, at `9+t`, `c.asNumber(this._GenINFO[17])`, `t` · the game writes this slot (the slot number is fixed by `r` over 0..26, which walks 0..26); every write puts in a literal or scratch state, which names nothing · written in `_customBlock_WhenUPressPlayButton` · a real save holds 93 entries in `TowerInfo`, which is long enough for all 27 rows of the table"
+
+[[entry]]
+container = "TowerInfo"
+index = 22
+name = "Clover Shrine"
+verdict = "proposed"
+source = "paired index"
+confidence = 0.9
+evidence = "the game reads `save.TowerInfo` and `CustomLists.TowerInfo` at the same index in one expression, 90 times, at `9+t`, `c.asNumber(this._GenINFO[17])`, `t` · the game writes this slot (the slot number is fixed by `r` over 0..26, which walks 0..26); every write puts in a literal or scratch state, which names nothing · written in `_customBlock_WhenUPressPlayButton` · a real save holds 93 entries in `TowerInfo`, which is long enough for all 27 rows of the table"
+
+[[entry]]
+container = "TowerInfo"
+index = 23
+name = "Summereading Shrine"
+verdict = "proposed"
+source = "paired index"
+confidence = 0.9
+evidence = "the game reads `save.TowerInfo` and `CustomLists.TowerInfo` at the same index in one expression, 90 times, at `9+t`, `c.asNumber(this._GenINFO[17])`, `t` · the game writes this slot (the slot number is fixed by `r` over 0..26, which walks 0..26); every write puts in a literal or scratch state, which names nothing · written in `_customBlock_WhenUPressPlayButton` · a real save holds 93 entries in `TowerInfo`, which is long enough for all 27 rows of the table"
+
+[[entry]]
+container = "TowerInfo"
+index = 24
+name = "Crescent Shrine"
+verdict = "proposed"
+source = "paired index"
+confidence = 0.9
+evidence = "the game reads `save.TowerInfo` and `CustomLists.TowerInfo` at the same index in one expression, 90 times, at `9+t`, `c.asNumber(this._GenINFO[17])`, `t` · the game writes this slot (the slot number is fixed by `r` over 0..26, which walks 0..26); every write puts in a literal or scratch state, which names nothing · written in `_customBlock_WhenUPressPlayButton` · a real save holds 93 entries in `TowerInfo`, which is long enough for all 27 rows of the table"
+
+[[entry]]
+container = "TowerInfo"
+index = 25
+name = "Undead Shrine"
+verdict = "proposed"
+source = "paired index"
+confidence = 0.9
+evidence = "the game reads `save.TowerInfo` and `CustomLists.TowerInfo` at the same index in one expression, 90 times, at `9+t`, `c.asNumber(this._GenINFO[17])`, `t` · the game writes this slot (the slot number is fixed by `r` over 0..26, which walks 0..26); every write puts in a literal or scratch state, which names nothing · written in `_customBlock_WhenUPressPlayButton` · a real save holds 93 entries in `TowerInfo`, which is long enough for all 27 rows of the table"
+
+[[entry]]
+container = "TowerInfo"
+index = 26
+name = "Primordial Shrine"
+verdict = "proposed"
+source = "paired index"
+confidence = 0.9
+evidence = "the game reads `save.TowerInfo` and `CustomLists.TowerInfo` at the same index in one expression, 90 times, at `9+t`, `c.asNumber(this._GenINFO[17])`, `t` · the game writes this slot (the slot number is fixed by `r` over 0..26, which walks 0..26); every write puts in a literal or scratch state, which names nothing · written in `_customBlock_WhenUPressPlayButton` · a real save holds 93 entries in `TowerInfo`, which is long enough for all 27 rows of the table"

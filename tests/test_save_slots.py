@@ -26,6 +26,7 @@ from idleonwikibot.core.tools.saves.save_slots import (
     propose,
 )
 from idleonwikibot.repos.overrides import (
+    SOURCES,
     SaveIndex,
     _slot_path,
     confirmed_save_indexes,
@@ -274,8 +275,11 @@ def test_nothing_is_confirmed_yet_so_no_formula_changes() -> None:
 
 
 def test_every_recorded_entry_names_where_it_came_from() -> None:
+    # Against the declared vocabulary rather than a literal set: a route
+    # arriving is a decision recorded in `SOURCES`, and a test carrying its own
+    # copy of the list makes adding one look like breaking something.
     for entry in save_indexes().values():
-        assert entry.source in {"write", "idleon-efficiency", "developer"}
+        assert entry.source in SOURCES
         assert entry.evidence.strip()
 
 
@@ -503,7 +507,7 @@ class TestCorroboration:
         # transcribed from another project is a different kind of claim from one
         # read off the game's own code, and a reader has to tell them apart.
         for entry in save_indexes().values():
-            assert entry.source in {"write", "idleon-efficiency", "developer"}
+            assert entry.source in SOURCES
 
     def test_a_disagreement_is_kept_rather_than_resolved(self) -> None:
         # Neither side is quietly preferred -- the transcription keeps the name,

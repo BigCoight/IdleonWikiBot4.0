@@ -34,10 +34,13 @@ from dataclasses import dataclass, field
 from pathlib import Path
 
 from idleonwikibot import paths
+from idleonwikibot.core.extract.indexes import Indirect, Reach, find_indirect_slots
 from idleonwikibot.core.extract.locate import parse
+from idleonwikibot.core.extract.paired import Alignment, find_alignments
 from idleonwikibot.core.extract.save_keys import SaveEntry, find_save_entries
 from idleonwikibot.core.extract.source import load_bundle
 from idleonwikibot.core.extract.writes import (
+    Slot,
     SlotWrite,
     find_slot_reads,
     find_slot_writes,
@@ -115,6 +118,12 @@ class Ceiling:
     #: is worth knowing and is still not a name.
     flags: int = 0
     read_never_written: int = 0
+    #: The three answers "read and never written" turns out to hold. Until they
+    #: were split apart a slot the server fills and a slot the game writes inside
+    #: a loop were the same number, and the second is reachable.
+    written_by_a_loop: int = 0
+    container_written_elsewhere: int = 0
+    container_never_written: int = 0
     written_never_read: int = 0
     confirmed: int = 0
     transcribed: int = 0
@@ -125,6 +134,12 @@ class Ceiling:
     unmatched: list[Proposal] = field(default_factory=list)
     #: How many constant-only slots each container holds, worst first.
     constant_by_container: dict[str, int] = field(default_factory=dict)
+    #: Every subscript on a save container by shape, how many of each the
+    #: indirect finder resolved, and why the rest were left alone.
+    reach: Reach = field(default_factory=Reach)
+    #: Each save container the bundle indexes by a shipped table's rows, most
+    #: sites first.
+    alignments: list[Alignment] = field(default_factory=list)
     #: What the real saves refute. Reported before anything they support,
     #: because a refutation is the half that cannot become a confident wrong
     #: name.
@@ -167,6 +182,33 @@ class Refutation:
     found: tuple[str, ...]
     #: Why the two cannot both be true.
     because: str
+
+
+def _split_the_unwritten(
+    ceiling: Ceiling,
+    unwritten: set[Slot],
+    grouped: dict[Slot, list[SlotWrite]],
+    indirect: Indirect,
+) -> None:
+    """Say which of "read and never written" means what.
+
+    One number was covering three different answers, and only one of them is a
+    ceiling. A slot the *server* fills is beyond any amount of code reading; a
+    slot written inside a loop was always written and nothing was looking; and a
+    slot in a container the game writes elsewhere is one this method missed at
+    that index rather than one nothing decided. Reporting them as one figure
+    said "untouchable" about 650 slots that are not.
+    """
+    by_a_loop = {(write.container, write.path) for write in indirect.writes}
+    written_containers = {container for container, _ in grouped}
+    written_containers |= {write.container for write in indirect.writes}
+    for slot in unwritten:
+        if slot in by_a_loop:
+            ceiling.written_by_a_loop += 1
+        elif slot[0] in written_containers:
+            ceiling.container_written_elsewhere += 1
+        else:
+            ceiling.container_never_written += 1
 
 
 def _self_referential(write: SlotWrite, container: str) -> bool:
@@ -435,6 +477,7 @@ def propose(
     tree = parse(bundle)
     writes = find_slot_writes(tree)
     reads = find_slot_reads(tree)
+    indirect = find_indirect_slots(tree)
     grouped = writes_by_slot(writes)
     neighbours = written_together(writes, NEIGHBOUR_WINDOW)
     recorded = save_indexes() if recorded is None else recorded
@@ -446,7 +489,10 @@ def propose(
         written_never_read=len(set(grouped) - set(reads)),
         confirmed=sum(1 for entry in recorded.values() if entry.is_confirmed),
         transcribed=len(recorded),
+        reach=indirect.reach,
+        alignments=find_alignments(tree),
     )
+    _split_the_unwritten(ceiling, set(reads) - set(grouped), grouped, indirect)
 
     proposals: list[Proposal] = []
     for key in sorted(set(grouped) | set(recorded)):

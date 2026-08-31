@@ -30,9 +30,18 @@ A written-down entry is not re-judged against the derived route. It is a
 person's answer with evidence attached, and a second opinion computed beside it
 could only agree pointlessly or contradict the file that is meant to settle it.
 
-Spans are read back out of the rendered corpus rather than re-derived. That is
-where they exist: `logic.spans` writes one onto a loop header while it is
-rewriting, and the header is the only place the range is stated.
+**Two places state a range, and they see different things.** `logic.spans` writes
+one onto a loop header while rewriting a rule, so the corpus states every range a
+*deciphered rule* walks -- 7 of them, because a rule's loop bound is usually the
+caller's argument rather than a number. The bundle states far more: a `for` whose
+ends are both literals fixes its variable, and 204 runs fall out of that on 1.20d
+against the corpus's 7. Both are kept and neither is preferred: a run two rules
+render is a run readers meet, and a run only the bundle walks is one they will
+meet as soon as that code is deciphered.
+
+A derived run carries **no name**. It says which slots move together and nothing
+about what they are, which is the same shape the write inference has: reaching
+the thing is what the route is worth.
 """
 
 from __future__ import annotations
@@ -130,22 +139,49 @@ def _member_routes(
     ], []
 
 
-def collect(formulas: Iterable[str]) -> list[Row]:
-    """Every span the corpus renders, judged on whether the group has a name.
+def _walked_route(sites: int, low: int, high: int) -> Route:
+    """That the bundle's own loops walk this run, which names nothing.
+
+    Strong, because it is arithmetic over the source rather than an inference,
+    and nameless, because a run of slots moving together says they are one
+    feature and not which feature. A route that answered "TowerInfo" here would
+    be naming the run after the container it is in.
+    """
+    return Route(
+        origin="walked",
+        strength=Strength.STRONG,
+        name=None,
+        evidence=f"{sites} of the bundle's loops walk slots {low} to {high} "
+        "together, with both ends fixed by literals",
+        names_alone=False,
+    )
+
+
+def collect(
+    formulas: Iterable[str], walked: dict[tuple[str, int, int], int] | None = None
+) -> list[Row]:
+    """Every span the corpus renders or the bundle walks, judged.
 
     Args:
         formulas: The deciphered rules' text.
+        walked: Runs the bundle's own loops walk, and how many sites walk each,
+            from `extract.indexes`. Optional, so a caller with only a corpus
+            still gets the rendered ones.
     """
     seen = _rendered(formulas)
+    by_loop = walked or {}
     recorded = save_indexes()
     written_down = save_spans()
     rows: list[Row] = []
-    for container, low, high in sorted(seen):
+    for container, low, high in sorted(set(seen) | set(by_loop)):
         members = [
             recorded.get((container, (index,))) for index in range(low, high + 1)
         ]
         named = sum(1 for entry in members if entry is not None)
+        sites = by_loop.get((container, low, high), 0)
         note = f"{high - low + 1} slots, {named} of them named"
+        if sites:
+            note += f", walked by {sites} of the bundle's loops"
         entry = written_down.get((container, low, high))
         if entry is not None:
             # Somebody has written this span down, so the derived routes are not
@@ -153,9 +189,13 @@ def collect(formulas: Iterable[str]) -> list[Row]:
             # recorded entry is a person's answer with its evidence attached,
             # and re-deriving beside it would either agree pointlessly or
             # disagree with the file that is meant to be authoritative.
-            rows.append(_recorded_row(entry, seen[(container, low, high)], note))
+            rows.append(_recorded_row(entry, seen.get((container, low, high), 0), note))
             continue
         routes, tried = _member_routes(members, low, high)
+        if sites:
+            routes = [*routes, _walked_route(sites, low, high)]
+        else:
+            tried = [*tried, "walked"]
         judged = judge(routes)
         rows.append(
             Row(
@@ -167,7 +207,7 @@ def collect(formulas: Iterable[str]) -> list[Row]:
                 source=judged.source,
                 routes=tuple(routes),
                 tried=tuple(tried) if judged.verdict is Verdict.UNREACHABLE else (),
-                impact=seen[(container, low, high)],
+                impact=seen.get((container, low, high), 0),
                 note=note,
             )
         )

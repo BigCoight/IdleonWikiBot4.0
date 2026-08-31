@@ -1,8 +1,11 @@
 """What four real saves can say about a numbered slot, and what they cannot.
 
-Write-inference stops at 848 slots the game reads and never writes. Nothing in
-the bundle decided what those hold -- the value arrived from the server -- so no
-amount of reading code will name them. A save has the values.
+Write-inference stops at 849 slots the game reads and never writes at an index
+the bundle spells. **Only 199 of those are a real ceiling** -- their container is
+never written at any index at all, so the value arrived from the server and no
+amount of reading code will name it. 115 are written inside a loop and 535 are in
+a container written at some other index. A save has the values for all of them,
+which is why this module still runs over the whole 849 rather than the 199.
 
 **A value refutes on its own. It supports only beside something the code already
 said.** That is the rule this module is built around and it is not a style

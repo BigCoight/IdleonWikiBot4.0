@@ -66,6 +66,7 @@ from idleonwikibot.core.tools.reports.unnamed_columns import (
 from idleonwikibot.repos.overrides import (
     load,
     placeholder_names,
+    save_indexes,
     save_spans,
     save_verdicts,
 )
@@ -500,19 +501,27 @@ def _unwritten_key_question(keys: list[tuple[str, str]]) -> list[str]:
 def unnamed_spans(rules: dict[str, Any]) -> list[tuple[str, int, int, int]]:
     """Every run of save slots a loop walks that nobody has been able to name.
 
-    A span is a group of slots read only in bulk. That is why none of the other
-    routes reaches one: they all key on a slot being read *individually*
-    somewhere the game attaches a word to it, and these never are. So a span is
-    either written down by a person or it is open, and the open ones are worth
-    asking about precisely because no amount of further reading will close them.
+    A span is a group of slots read only in bulk, which is why the routes that
+    key on a slot being read *individually* never reach one. Two things close a
+    span, and both are answers rather than silences:
+
+    - somebody writes the run down, spelled ``span = [20, 99]``;
+    - **every slot inside it has a name.** A run whose members are all named is
+      described already, and asking what it is would be asking about something
+      the atlas states slot by slot. ``save.TowerInfo[9..17]`` left this list
+      that way: the paired-index route names all nine after the towers the
+      shipped table holds at those rows.
 
     Returns:
         ``(container, first, last, how many rules read it)``, first slot first.
     """
     recorded = save_spans()
+    slots = save_indexes()
     open_spans = []
     for (container, low, high), reads in sorted(_rendered_spans(rules).items()):
         if (container, low, high) in recorded:
+            continue
+        if all((container, (index,)) in slots for index in range(low, high + 1)):
             continue
         open_spans.append((container, low, high, reads))
     return open_spans

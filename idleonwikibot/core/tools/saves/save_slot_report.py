@@ -15,6 +15,8 @@ from __future__ import annotations
 
 from pathlib import Path
 
+from idleonwikibot.core.extract.indexes import Reach, Shape
+from idleonwikibot.core.extract.paired import Alignment
 from idleonwikibot.core.extract.save_keys import SaveEntry
 from idleonwikibot.core.tools.saves.save_slots import (
     HARVEST,
@@ -145,17 +147,122 @@ def _ceiling_section(ceiling: Ceiling) -> list[str]:
                 ["---- of those, only ever 0 or 1, so flags", str(ceiling.flags)],
                 ["-- written but never read back", str(ceiling.written_never_read)],
                 [
-                    "**Read but never written -- untouchable by this method**",
+                    "**Read but never written at a slot the bundle spells**",
                     f"**{ceiling.read_never_written}**",
+                ],
+                [
+                    "-- written after all, inside a loop or through a local",
+                    str(ceiling.written_by_a_loop),
+                ],
+                [
+                    "-- the container is written, never at an index we can name",
+                    str(ceiling.container_written_elsewhere),
+                ],
+                [
+                    "-- **the container is never written at all: the server fills it**",
+                    f"**{ceiling.container_never_written}**",
                 ],
                 ["Distinct slots seen at all", str(total)],
             ],
         ),
         "A slot written only with constants cannot be named from what is written,",
         "however obvious the constant looks: `x[47] = 10` says a ten went in and",
-        "nothing about what a ten means there. A slot that is only ever read is",
-        "beyond this method entirely -- the value arrived from the save file, and no",
-        "code in the bundle ever decided what it was.",
+        "nothing about what a ten means there.",
+        "",
+        "**\"Read but never written\" was three different answers under one",
+        "number.** Only the last line is a ceiling: those containers are filled by",
+        "the server and no amount of reading the bundle will ever say what is in",
+        "them. The first was never a limit at all -- the game writes those slots",
+        "inside a loop, and nothing was looking inside loops. The middle line is",
+        "this method missing an index rather than the game not deciding one.",
+        "",
+    ]
+
+
+def _alignment_section(alignments: list[Alignment]) -> list[str]:
+    """Which shipped table's rows each save container is indexed by."""
+    if not alignments:
+        return []
+    return [
+        "## Which shipped table indexes each container",
+        "",
+        "The game reads a save slot and a shipped row **at the same index, in",
+        "one expression**. That says the container is indexed by that table's",
+        "rows, and where the table's first column names its rows, each slot",
+        "takes the name of the row it lines up with.",
+        "",
+        *_table(
+            ["Container", "Shipped table", "Sites", "Index expressions"],
+            [
+                [
+                    f"`save.{one.container}`",
+                    f"`{one.table}`",
+                    str(len(one.sites)),
+                    ", ".join(f"`{index}`" for index in one.indexes[:2]),
+                ]
+                for one in alignments
+            ],
+        ),
+        "The index may not be a literal and the two reads must share an",
+        "expression rather than a statement. Loosened to \"nearby, any index\"",
+        "this finds `save.Research[1]` against `Research[1]` -- the shipped",
+        "namesake naming the player's slots, which is the failure that closed",
+        "this subject once already. Two arrays read at `[0]` near each other are",
+        "near each other.",
+        "",
+        "A container appearing twice is a finding rather than a tie: both tables",
+        "are indexed the same way, and which of them *names* the rows is a",
+        "question for a person.",
+        "",
+    ]
+
+
+def _reach_section(reach: Reach) -> list[str]:
+    """Which shapes of index the finders reach, and why the rest are declined."""
+    if not reach.total:
+        return []
+    rows = [
+        [
+            f"`{shape}`",
+            f"{count:,}",
+            f"{100 * count / reach.total:.1f}%",
+            f"{reach.resolved.get(shape, 0):,}" if shape != Shape.LITERAL else "all",
+        ]
+        for shape, count in sorted(reach.seen.items(), key=lambda pair: -pair[1])
+    ]
+    return [
+        "## How the game chooses a slot",
+        "",
+        "Every subscript on a save container in the bundle, by what picks the",
+        "slot. The last column is how many this project turns into slot numbers.",
+        "",
+        *_table(["Index", "Sites", "Share", "Reached"], rows),
+        f"**{reach.reached:,} of {reach.total:,} -- "
+        f"{100 * reach.reached / reach.total:.1f}%.**",
+        "",
+        "A literal is reached by reading it. Anything else is reached only where",
+        "an enclosing `for` fixes the variable with two literal ends, and every",
+        "bracket of the access folds to a whole number for every value the loop",
+        "takes. The refusals are the honest half:",
+        "",
+        *_table(
+            ["Left alone because", "Sites"],
+            [
+                [reason, f"{count:,}"]
+                for reason, count in sorted(
+                    reach.declined.items(), key=lambda pair: -pair[1]
+                )
+            ],
+        ),
+        "`getGameAttribute(\"MonsterHP\")[0 | this._MonsterID]` picks a slot that",
+        "exists only while the game runs, and no reading of the bundle says which.",
+        "That is a limit rather than a gap, and it is counted rather than left as",
+        "a silence.",
+        "",
+        "`engine.gameAttributes.h.X` is the path a reader thinks of next, and it",
+        "holds no slots: every one of its sites assigns the *whole* container --",
+        "it is `setGameAttribute` with the call inlined -- and not one is",
+        "subscripted.",
         "",
     ]
 
@@ -349,8 +456,9 @@ def _save_section(reach: SaveReach) -> list[str]:
     lines = [
         "## What the real saves reach",
         "",
-        "The 848 slots the game reads and never writes are the ceiling no code",
-        "moves. A save holds their values, which is the only reason this section",
+        "The 199 slots in a container the game never writes at all are the",
+        "ceiling no code moves, and a save holds a value for many more than that.",
+        "That is the only reason this section",
         "exists -- and a value still names nothing, so nothing below is a proposal.",
         "",
         *_table(
@@ -425,6 +533,8 @@ def write_report(
     lines = _preamble(digest, ceiling)
     lines += _refutation_section(ceiling)
     lines += _ceiling_section(ceiling)
+    lines += _reach_section(ceiling.reach)
+    lines += _alignment_section(ceiling.alignments)
     lines += _save_section(ceiling.save)
     lines += _agreement_section(ceiling)
     lines += _proposal_section(proposals)

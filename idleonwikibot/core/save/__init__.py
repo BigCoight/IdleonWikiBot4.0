@@ -2,8 +2,8 @@
 
 A fifth input, beside the bundle, the pak, the archive and the overrides. It is
 the only one that carries what a *player* holds rather than what the game ships,
-and it is therefore the only route to the 848 slots the game reads and never
-writes -- the ceiling every code-reading method stops at.
+and it is therefore the only route to the 199 slots whose container the game
+never writes at all -- the ceiling every code-reading method stops at.
 
 Two modules, and the split is the same one the pipeline uses everywhere:
 

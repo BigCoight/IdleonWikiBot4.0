@@ -1,0 +1,821 @@
+# What each numbered slot of `save.UpgVault` holds.
+#
+# WRITTEN BY CODE: yes, and it APPENDS ONLY. `naming --write-proposals` adds an
+# entry for a proposal a route worked out; an entry already here is never
+# touched, so a regeneration cannot change a word you type. Only `confirmed`
+# binds; a `proposed` entry reaches the deciphered logic only behind
+# `logic --with-proposals`, marked `?` rather than `=`.
+#
+# What evidence an entry needs, how a slot deeper than one bracket is spelled,
+# and why a container never takes its names from a shipped section of the same
+# name: README.md, beside this file.
+
+[[entry]]
+container = "UpgVault"
+index = 0
+name = "Bigger Damage"
+verdict = "proposed"
+source = "paired index"
+confidence = 0.9
+evidence = "the game reads `save.UpgVault` and `CustomLists.UpgradeVault` at the same index in one expression, 4 times, at `Math.round(n+c.asNumber(this._GenINFO[160]))`, `Math.round(s+c.asNumber(this._GenINFO[160]))` · a real save holds 100 entries in `UpgVault`, which is long enough for all 90 rows of the table"
+
+[[entry]]
+container = "UpgVault"
+index = 1
+name = "Natural Talent 製 (Tap for Info)"
+verdict = "proposed"
+source = "paired index"
+confidence = 0.9
+evidence = "the game reads `save.UpgVault` and `CustomLists.UpgradeVault` at the same index in one expression, 4 times, at `Math.round(n+c.asNumber(this._GenINFO[160]))`, `Math.round(s+c.asNumber(this._GenINFO[160]))` · a real save holds 100 entries in `UpgVault`, which is long enough for all 90 rows of the table"
+
+[[entry]]
+container = "UpgVault"
+index = 2
+name = "Monster Tax"
+verdict = "proposed"
+source = "paired index"
+confidence = 0.9
+evidence = "the game reads `save.UpgVault` and `CustomLists.UpgradeVault` at the same index in one expression, 4 times, at `Math.round(n+c.asNumber(this._GenINFO[160]))`, `Math.round(s+c.asNumber(this._GenINFO[160]))` · a real save holds 100 entries in `UpgVault`, which is long enough for all 90 rows of the table"
+
+[[entry]]
+container = "UpgVault"
+index = 3
+name = "Wicked Smart"
+verdict = "proposed"
+source = "paired index"
+confidence = 0.9
+evidence = "the game reads `save.UpgVault` and `CustomLists.UpgradeVault` at the same index in one expression, 4 times, at `Math.round(n+c.asNumber(this._GenINFO[160]))`, `Math.round(s+c.asNumber(this._GenINFO[160]))` · a real save holds 100 entries in `UpgVault`, which is long enough for all 90 rows of the table"
+
+[[entry]]
+container = "UpgVault"
+index = 4
+name = "Bullseye 製"
+verdict = "proposed"
+source = "paired index"
+confidence = 0.9
+evidence = "the game reads `save.UpgVault` and `CustomLists.UpgradeVault` at the same index in one expression, 4 times, at `Math.round(n+c.asNumber(this._GenINFO[160]))`, `Math.round(s+c.asNumber(this._GenINFO[160]))` · a real save holds 100 entries in `UpgVault`, which is long enough for all 90 rows of the table"
+
+[[entry]]
+container = "UpgVault"
+index = 5
+name = "Steel Guard"
+verdict = "proposed"
+source = "paired index"
+confidence = 0.9
+evidence = "the game reads `save.UpgVault` and `CustomLists.UpgradeVault` at the same index in one expression, 4 times, at `Math.round(n+c.asNumber(this._GenINFO[160]))`, `Math.round(s+c.asNumber(this._GenINFO[160]))` · a real save holds 100 entries in `UpgVault`, which is long enough for all 90 rows of the table"
+
+[[entry]]
+container = "UpgVault"
+index = 6
+name = "Evolving Talent 製"
+verdict = "proposed"
+source = "paired index"
+confidence = 0.9
+evidence = "the game reads `save.UpgVault` and `CustomLists.UpgradeVault` at the same index in one expression, 4 times, at `Math.round(n+c.asNumber(this._GenINFO[160]))`, `Math.round(s+c.asNumber(this._GenINFO[160]))` · a real save holds 100 entries in `UpgVault`, which is long enough for all 90 rows of the table"
+
+[[entry]]
+container = "UpgVault"
+index = 7
+name = "Massive Whirl"
+verdict = "proposed"
+source = "paired index"
+confidence = 0.9
+evidence = "the game reads `save.UpgVault` and `CustomLists.UpgradeVault` at the same index in one expression, 4 times, at `Math.round(n+c.asNumber(this._GenINFO[160]))`, `Math.round(s+c.asNumber(this._GenINFO[160]))` · a real save holds 100 entries in `UpgVault`, which is long enough for all 90 rows of the table"
+
+[[entry]]
+container = "UpgVault"
+index = 8
+name = "Rapid Arrows"
+verdict = "proposed"
+source = "paired index"
+confidence = 0.9
+evidence = "the game reads `save.UpgVault` and `CustomLists.UpgradeVault` at the same index in one expression, 4 times, at `Math.round(n+c.asNumber(this._GenINFO[160]))`, `Math.round(s+c.asNumber(this._GenINFO[160]))` · a real save holds 100 entries in `UpgVault`, which is long enough for all 90 rows of the table"
+
+[[entry]]
+container = "UpgVault"
+index = 9
+name = "Dual Fireballs"
+verdict = "proposed"
+source = "paired index"
+confidence = 0.9
+evidence = "the game reads `save.UpgVault` and `CustomLists.UpgradeVault` at the same index in one expression, 4 times, at `Math.round(n+c.asNumber(this._GenINFO[160]))`, `Math.round(s+c.asNumber(this._GenINFO[160]))` · a real save holds 100 entries in `UpgVault`, which is long enough for all 90 rows of the table"
+
+[[entry]]
+container = "UpgVault"
+index = 10
+name = "Weapon Craft 製"
+verdict = "proposed"
+source = "paired index"
+confidence = 0.9
+evidence = "the game reads `save.UpgVault` and `CustomLists.UpgradeVault` at the same index in one expression, 4 times, at `Math.round(n+c.asNumber(this._GenINFO[160]))`, `Math.round(s+c.asNumber(this._GenINFO[160]))` · a real save holds 100 entries in `UpgVault`, which is long enough for all 90 rows of the table"
+
+[[entry]]
+container = "UpgVault"
+index = 11
+name = "Carry Capacity 製"
+verdict = "proposed"
+source = "paired index"
+confidence = 0.9
+evidence = "the game reads `save.UpgVault` and `CustomLists.UpgradeVault` at the same index in one expression, 4 times, at `Math.round(n+c.asNumber(this._GenINFO[160]))`, `Math.round(s+c.asNumber(this._GenINFO[160]))` · a real save holds 100 entries in `UpgVault`, which is long enough for all 90 rows of the table"
+
+[[entry]]
+container = "UpgVault"
+index = 12
+name = "Baby on Board 製"
+verdict = "proposed"
+source = "paired index"
+confidence = 0.9
+evidence = "the game reads `save.UpgVault` and `CustomLists.UpgradeVault` at the same index in one expression, 4 times, at `Math.round(n+c.asNumber(this._GenINFO[160]))`, `Math.round(s+c.asNumber(this._GenINFO[160]))` · a real save holds 100 entries in `UpgVault`, which is long enough for all 90 rows of the table"
+
+[[entry]]
+container = "UpgVault"
+index = 13
+name = "Major Discount"
+verdict = "proposed"
+source = "paired index"
+confidence = 0.9
+evidence = "the game reads `save.UpgVault` and `CustomLists.UpgradeVault` at the same index in one expression, 4 times, at `Math.round(n+c.asNumber(this._GenINFO[160]))`, `Math.round(s+c.asNumber(this._GenINFO[160]))` · a real save holds 100 entries in `UpgVault`, which is long enough for all 90 rows of the table"
+
+[[entry]]
+container = "UpgVault"
+index = 14
+name = "Bored to Death 製"
+verdict = "proposed"
+source = "paired index"
+confidence = 0.9
+evidence = "the game reads `save.UpgVault` and `CustomLists.UpgradeVault` at the same index in one expression, 4 times, at `Math.round(n+c.asNumber(this._GenINFO[160]))`, `Math.round(s+c.asNumber(this._GenINFO[160]))` · a real save holds 100 entries in `UpgVault`, which is long enough for all 90 rows of the table"
+
+[[entry]]
+container = "UpgVault"
+index = 15
+name = "Knockout! 製"
+verdict = "proposed"
+source = "paired index"
+confidence = 0.9
+evidence = "the game reads `save.UpgVault` and `CustomLists.UpgradeVault` at the same index in one expression, 4 times, at `Math.round(n+c.asNumber(this._GenINFO[160]))`, `Math.round(s+c.asNumber(this._GenINFO[160]))` · a real save holds 100 entries in `UpgVault`, which is long enough for all 90 rows of the table"
+
+[[entry]]
+container = "UpgVault"
+index = 16
+name = "Stamp Bonanza"
+verdict = "proposed"
+source = "paired index"
+confidence = 0.9
+evidence = "the game reads `save.UpgVault` and `CustomLists.UpgradeVault` at the same index in one expression, 4 times, at `Math.round(n+c.asNumber(this._GenINFO[160]))`, `Math.round(s+c.asNumber(this._GenINFO[160]))` · a real save holds 100 entries in `UpgVault`, which is long enough for all 90 rows of the table"
+
+[[entry]]
+container = "UpgVault"
+index = 17
+name = "Mining Payday$ 製"
+verdict = "proposed"
+source = "paired index"
+confidence = 0.9
+evidence = "the game reads `save.UpgVault` and `CustomLists.UpgradeVault` at the same index in one expression, 4 times, at `Math.round(n+c.asNumber(this._GenINFO[160]))`, `Math.round(s+c.asNumber(this._GenINFO[160]))` · a real save holds 100 entries in `UpgVault`, which is long enough for all 90 rows of the table"
+
+[[entry]]
+container = "UpgVault"
+index = 18
+name = "Drops for Days"
+verdict = "proposed"
+source = "paired index"
+confidence = 0.9
+evidence = "the game reads `save.UpgVault` and `CustomLists.UpgradeVault` at the same index in one expression, 4 times, at `Math.round(n+c.asNumber(this._GenINFO[160]))`, `Math.round(s+c.asNumber(this._GenINFO[160]))` · a real save holds 100 entries in `UpgVault`, which is long enough for all 90 rows of the table"
+
+[[entry]]
+container = "UpgVault"
+index = 19
+name = "Happy Doggy 製"
+verdict = "proposed"
+source = "paired index"
+confidence = 0.9
+evidence = "the game reads `save.UpgVault` and `CustomLists.UpgradeVault` at the same index in one expression, 4 times, at `Math.round(n+c.asNumber(this._GenINFO[160]))`, `Math.round(s+c.asNumber(this._GenINFO[160]))` · a real save holds 100 entries in `UpgVault`, which is long enough for all 90 rows of the table"
+
+[[entry]]
+container = "UpgVault"
+index = 20
+name = "Slice N Dice 製"
+verdict = "proposed"
+source = "paired index"
+confidence = 0.9
+evidence = "the game reads `save.UpgVault` and `CustomLists.UpgradeVault` at the same index in one expression, 4 times, at `Math.round(n+c.asNumber(this._GenINFO[160]))`, `Math.round(s+c.asNumber(this._GenINFO[160]))` · a real save holds 100 entries in `UpgVault`, which is long enough for all 90 rows of the table"
+
+[[entry]]
+container = "UpgVault"
+index = 21
+name = "Go Go Secret Owl 製"
+verdict = "proposed"
+source = "paired index"
+confidence = 0.9
+evidence = "the game reads `save.UpgVault` and `CustomLists.UpgradeVault` at the same index in one expression, 4 times, at `Math.round(n+c.asNumber(this._GenINFO[160]))`, `Math.round(s+c.asNumber(this._GenINFO[160]))` · a real save holds 100 entries in `UpgVault`, which is long enough for all 90 rows of the table"
+
+[[entry]]
+container = "UpgVault"
+index = 22
+name = "Boss Decimation"
+verdict = "proposed"
+source = "paired index"
+confidence = 0.9
+evidence = "the game reads `save.UpgVault` and `CustomLists.UpgradeVault` at the same index in one expression, 4 times, at `Math.round(n+c.asNumber(this._GenINFO[160]))`, `Math.round(s+c.asNumber(this._GenINFO[160]))` · a real save holds 100 entries in `UpgVault`, which is long enough for all 90 rows of the table"
+
+[[entry]]
+container = "UpgVault"
+index = 23
+name = "Sleepy Time"
+verdict = "proposed"
+source = "paired index"
+confidence = 0.9
+evidence = "the game reads `save.UpgVault` and `CustomLists.UpgradeVault` at the same index in one expression, 4 times, at `Math.round(n+c.asNumber(this._GenINFO[160]))`, `Math.round(s+c.asNumber(this._GenINFO[160]))` · a real save holds 100 entries in `UpgVault`, which is long enough for all 90 rows of the table"
+
+[[entry]]
+container = "UpgVault"
+index = 24
+name = "Production Revolution 製"
+verdict = "proposed"
+source = "paired index"
+confidence = 0.9
+evidence = "the game reads `save.UpgVault` and `CustomLists.UpgradeVault` at the same index in one expression, 4 times, at `Math.round(n+c.asNumber(this._GenINFO[160]))`, `Math.round(s+c.asNumber(this._GenINFO[160]))` · a real save holds 100 entries in `UpgVault`, which is long enough for all 90 rows of the table"
+
+[[entry]]
+container = "UpgVault"
+index = 25
+name = "Statue Bonanza"
+verdict = "proposed"
+source = "paired index"
+confidence = 0.9
+evidence = "the game reads `save.UpgVault` and `CustomLists.UpgradeVault` at the same index in one expression, 4 times, at `Math.round(n+c.asNumber(this._GenINFO[160]))`, `Math.round(s+c.asNumber(this._GenINFO[160]))` · a real save holds 100 entries in `UpgVault`, which is long enough for all 90 rows of the table"
+
+[[entry]]
+container = "UpgVault"
+index = 26
+name = "Beeg Forge"
+verdict = "proposed"
+source = "paired index"
+confidence = 0.9
+evidence = "the game reads `save.UpgVault` and `CustomLists.UpgradeVault` at the same index in one expression, 4 times, at `Math.round(n+c.asNumber(this._GenINFO[160]))`, `Math.round(s+c.asNumber(this._GenINFO[160]))` · a real save holds 100 entries in `UpgVault`, which is long enough for all 90 rows of the table"
+
+[[entry]]
+container = "UpgVault"
+index = 27
+name = "Stick Snapping 製"
+verdict = "proposed"
+source = "paired index"
+confidence = 0.9
+evidence = "the game reads `save.UpgVault` and `CustomLists.UpgradeVault` at the same index in one expression, 4 times, at `Math.round(n+c.asNumber(this._GenINFO[160]))`, `Math.round(s+c.asNumber(this._GenINFO[160]))` · a real save holds 100 entries in `UpgVault`, which is long enough for all 90 rows of the table"
+
+[[entry]]
+container = "UpgVault"
+index = 28
+name = "Liquid Knowledge"
+verdict = "proposed"
+source = "paired index"
+confidence = 0.9
+evidence = "the game reads `save.UpgVault` and `CustomLists.UpgradeVault` at the same index in one expression, 4 times, at `Math.round(n+c.asNumber(this._GenINFO[160]))`, `Math.round(s+c.asNumber(this._GenINFO[160]))` · a real save holds 100 entries in `UpgVault`, which is long enough for all 90 rows of the table"
+
+[[entry]]
+container = "UpgVault"
+index = 29
+name = "Bug Knowledge"
+verdict = "proposed"
+source = "paired index"
+confidence = 0.9
+evidence = "the game reads `save.UpgVault` and `CustomLists.UpgradeVault` at the same index in one expression, 4 times, at `Math.round(n+c.asNumber(this._GenINFO[160]))`, `Math.round(s+c.asNumber(this._GenINFO[160]))` · a real save holds 100 entries in `UpgVault`, which is long enough for all 90 rows of the table"
+
+[[entry]]
+container = "UpgVault"
+index = 30
+name = "Fish Knowledge"
+verdict = "proposed"
+source = "paired index"
+confidence = 0.9
+evidence = "the game reads `save.UpgVault` and `CustomLists.UpgradeVault` at the same index in one expression, 4 times, at `Math.round(n+c.asNumber(this._GenINFO[160]))`, `Math.round(s+c.asNumber(this._GenINFO[160]))` · a real save holds 100 entries in `UpgVault`, which is long enough for all 90 rows of the table"
+
+[[entry]]
+container = "UpgVault"
+index = 31
+name = "Dirty Money 製"
+verdict = "proposed"
+source = "paired index"
+confidence = 0.9
+evidence = "the game reads `save.UpgVault` and `CustomLists.UpgradeVault` at the same index in one expression, 4 times, at `Math.round(n+c.asNumber(this._GenINFO[160]))`, `Math.round(s+c.asNumber(this._GenINFO[160]))` · a real save holds 100 entries in `UpgVault`, which is long enough for all 90 rows of the table"
+
+[[entry]]
+container = "UpgVault"
+index = 32
+name = "Vault Mastery"
+verdict = "proposed"
+source = "paired index"
+confidence = 0.9
+evidence = "the game reads `save.UpgVault` and `CustomLists.UpgradeVault` at the same index in one expression, 4 times, at `Math.round(n+c.asNumber(this._GenINFO[160]))`, `Math.round(s+c.asNumber(this._GenINFO[160]))` · a real save holds 100 entries in `UpgVault`, which is long enough for all 90 rows of the table"
+
+[[entry]]
+container = "UpgVault"
+index = 33
+name = "Storage Slots"
+verdict = "proposed"
+source = "paired index"
+confidence = 0.9
+evidence = "the game reads `save.UpgVault` and `CustomLists.UpgradeVault` at the same index in one expression, 4 times, at `Math.round(n+c.asNumber(this._GenINFO[160]))`, `Math.round(s+c.asNumber(this._GenINFO[160]))` · a real save holds 100 entries in `UpgVault`, which is long enough for all 90 rows of the table"
+
+[[entry]]
+container = "UpgVault"
+index = 34
+name = "Recipe for Profit 製"
+verdict = "proposed"
+source = "paired index"
+confidence = 0.9
+evidence = "the game reads `save.UpgVault` and `CustomLists.UpgradeVault` at the same index in one expression, 4 times, at `Math.round(n+c.asNumber(this._GenINFO[160]))`, `Math.round(s+c.asNumber(this._GenINFO[160]))` · a real save holds 100 entries in `UpgVault`, which is long enough for all 90 rows of the table"
+
+[[entry]]
+container = "UpgVault"
+index = 35
+name = "Schoolin' the Fish$ 製"
+verdict = "proposed"
+source = "paired index"
+confidence = 0.9
+evidence = "the game reads `save.UpgVault` and `CustomLists.UpgradeVault` at the same index in one expression, 4 times, at `Math.round(n+c.asNumber(this._GenINFO[160]))`, `Math.round(s+c.asNumber(this._GenINFO[160]))` · a real save holds 100 entries in `UpgVault`, which is long enough for all 90 rows of the table"
+
+[[entry]]
+container = "UpgVault"
+index = 36
+name = "Straight to Storage"
+verdict = "proposed"
+source = "paired index"
+confidence = 0.9
+evidence = "the game reads `save.UpgVault` and `CustomLists.UpgradeVault` at the same index in one expression, 4 times, at `Math.round(n+c.asNumber(this._GenINFO[160]))`, `Math.round(s+c.asNumber(this._GenINFO[160]))` · a real save holds 100 entries in `UpgVault`, which is long enough for all 90 rows of the table"
+
+[[entry]]
+container = "UpgVault"
+index = 37
+name = "Bubble Money 製"
+verdict = "proposed"
+source = "paired index"
+confidence = 0.9
+evidence = "the game reads `save.UpgVault` and `CustomLists.UpgradeVault` at the same index in one expression, 4 times, at `Math.round(n+c.asNumber(this._GenINFO[160]))`, `Math.round(s+c.asNumber(this._GenINFO[160]))` · a real save holds 100 entries in `UpgVault`, which is long enough for all 90 rows of the table"
+
+[[entry]]
+container = "UpgVault"
+index = 38
+name = "Drip Drip Drip"
+verdict = "proposed"
+source = "paired index"
+confidence = 0.9
+evidence = "the game reads `save.UpgVault` and `CustomLists.UpgradeVault` at the same index in one expression, 4 times, at `Math.round(n+c.asNumber(this._GenINFO[160]))`, `Math.round(s+c.asNumber(this._GenINFO[160]))` · a real save holds 100 entries in `UpgVault`, which is long enough for all 90 rows of the table"
+
+[[entry]]
+container = "UpgVault"
+index = 39
+name = "Active Learning"
+verdict = "proposed"
+source = "paired index"
+confidence = 0.9
+evidence = "the game reads `save.UpgVault` and `CustomLists.UpgradeVault` at the same index in one expression, 4 times, at `Math.round(n+c.asNumber(this._GenINFO[160]))`, `Math.round(s+c.asNumber(this._GenINFO[160]))` · a real save holds 100 entries in `UpgVault`, which is long enough for all 90 rows of the table"
+
+[[entry]]
+container = "UpgVault"
+index = 40
+name = "Stunning Talent"
+verdict = "proposed"
+source = "paired index"
+confidence = 0.9
+evidence = "the game reads `save.UpgVault` and `CustomLists.UpgradeVault` at the same index in one expression, 4 times, at `Math.round(n+c.asNumber(this._GenINFO[160]))`, `Math.round(s+c.asNumber(this._GenINFO[160]))` · a real save holds 100 entries in `UpgVault`, which is long enough for all 90 rows of the table"
+
+[[entry]]
+container = "UpgVault"
+index = 41
+name = "Bug Power En Masse$"
+verdict = "proposed"
+source = "paired index"
+confidence = 0.9
+evidence = "the game reads `save.UpgVault` and `CustomLists.UpgradeVault` at the same index in one expression, 4 times, at `Math.round(n+c.asNumber(this._GenINFO[160]))`, `Math.round(s+c.asNumber(this._GenINFO[160]))` · a real save holds 100 entries in `UpgVault`, which is long enough for all 90 rows of the table"
+
+[[entry]]
+container = "UpgVault"
+index = 42
+name = "Vial Overtune 製"
+verdict = "proposed"
+source = "paired index"
+confidence = 0.9
+evidence = "the game reads `save.UpgVault` and `CustomLists.UpgradeVault` at the same index in one expression, 4 times, at `Math.round(n+c.asNumber(this._GenINFO[160]))`, `Math.round(s+c.asNumber(this._GenINFO[160]))` · a real save holds 100 entries in `UpgVault`, which is long enough for all 90 rows of the table"
+
+[[entry]]
+container = "UpgVault"
+index = 43
+name = "Active Murdering"
+verdict = "proposed"
+source = "paired index"
+confidence = 0.9
+evidence = "the game reads `save.UpgVault` and `CustomLists.UpgradeVault` at the same index in one expression, 4 times, at `Math.round(n+c.asNumber(this._GenINFO[160]))`, `Math.round(s+c.asNumber(this._GenINFO[160]))` · a real save holds 100 entries in `UpgVault`, which is long enough for all 90 rows of the table"
+
+[[entry]]
+container = "UpgVault"
+index = 44
+name = "Card Retirement 製"
+verdict = "proposed"
+source = "paired index"
+confidence = 0.9
+evidence = "the game reads `save.UpgVault` and `CustomLists.UpgradeVault` at the same index in one expression, 4 times, at `Math.round(n+c.asNumber(this._GenINFO[160]))`, `Math.round(s+c.asNumber(this._GenINFO[160]))` · a real save holds 100 entries in `UpgVault`, which is long enough for all 90 rows of the table"
+
+[[entry]]
+container = "UpgVault"
+index = 45
+name = "Go Go Secret Kangaroo Mouse 製"
+verdict = "proposed"
+source = "paired index"
+confidence = 0.9
+evidence = "the game reads `save.UpgVault` and `CustomLists.UpgradeVault` at the same index in one expression, 4 times, at `Math.round(n+c.asNumber(this._GenINFO[160]))`, `Math.round(s+c.asNumber(this._GenINFO[160]))` · a real save holds 100 entries in `UpgVault`, which is long enough for all 90 rows of the table"
+
+[[entry]]
+container = "UpgVault"
+index = 46
+name = "All Armoured Up"
+verdict = "proposed"
+source = "paired index"
+confidence = 0.9
+evidence = "the game reads `save.UpgVault` and `CustomLists.UpgradeVault` at the same index in one expression, 4 times, at `Math.round(n+c.asNumber(this._GenINFO[160]))`, `Math.round(s+c.asNumber(this._GenINFO[160]))` · a real save holds 100 entries in `UpgVault`, which is long enough for all 90 rows of the table"
+
+[[entry]]
+container = "UpgVault"
+index = 47
+name = "Daily Mailbox"
+verdict = "proposed"
+source = "paired index"
+confidence = 0.9
+evidence = "the game reads `save.UpgVault` and `CustomLists.UpgradeVault` at the same index in one expression, 4 times, at `Math.round(n+c.asNumber(this._GenINFO[160]))`, `Math.round(s+c.asNumber(this._GenINFO[160]))` · a real save holds 100 entries in `UpgVault`, which is long enough for all 90 rows of the table"
+
+[[entry]]
+container = "UpgVault"
+index = 48
+name = "Buildie Sheepie 製"
+verdict = "proposed"
+source = "paired index"
+confidence = 0.9
+evidence = "the game reads `save.UpgVault` and `CustomLists.UpgradeVault` at the same index in one expression, 4 times, at `Math.round(n+c.asNumber(this._GenINFO[160]))`, `Math.round(s+c.asNumber(this._GenINFO[160]))` · a real save holds 100 entries in `UpgVault`, which is long enough for all 90 rows of the table"
+
+[[entry]]
+container = "UpgVault"
+index = 49
+name = "Quest KAPOW! 製"
+verdict = "proposed"
+source = "paired index"
+confidence = 0.9
+evidence = "the game reads `save.UpgVault` and `CustomLists.UpgradeVault` at the same index in one expression, 4 times, at `Math.round(n+c.asNumber(this._GenINFO[160]))`, `Math.round(s+c.asNumber(this._GenINFO[160]))` · a real save holds 100 entries in `UpgVault`, which is long enough for all 90 rows of the table"
+
+[[entry]]
+container = "UpgVault"
+index = 50
+name = "Critters 'n Souls 製"
+verdict = "proposed"
+source = "paired index"
+confidence = 0.9
+evidence = "the game reads `save.UpgVault` and `CustomLists.UpgradeVault` at the same index in one expression, 4 times, at `Math.round(n+c.asNumber(this._GenINFO[160]))`, `Math.round(s+c.asNumber(this._GenINFO[160]))` · a real save holds 100 entries in `UpgVault`, which is long enough for all 90 rows of the table"
+
+[[entry]]
+container = "UpgVault"
+index = 51
+name = "Slight Do-Over"
+verdict = "proposed"
+source = "paired index"
+confidence = 0.9
+evidence = "the game reads `save.UpgVault` and `CustomLists.UpgradeVault` at the same index in one expression, 4 times, at `Math.round(n+c.asNumber(this._GenINFO[160]))`, `Math.round(s+c.asNumber(this._GenINFO[160]))` · a real save holds 100 entries in `UpgVault`, which is long enough for all 90 rows of the table"
+
+[[entry]]
+container = "UpgVault"
+index = 52
+name = "Duplicate Entries"
+verdict = "proposed"
+source = "paired index"
+confidence = 0.9
+evidence = "the game reads `save.UpgVault` and `CustomLists.UpgradeVault` at the same index in one expression, 4 times, at `Math.round(n+c.asNumber(this._GenINFO[160]))`, `Math.round(s+c.asNumber(this._GenINFO[160]))` · a real save holds 100 entries in `UpgVault`, which is long enough for all 90 rows of the table"
+
+[[entry]]
+container = "UpgVault"
+index = 53
+name = "Special Talent"
+verdict = "proposed"
+source = "paired index"
+confidence = 0.9
+evidence = "the game reads `save.UpgVault` and `CustomLists.UpgradeVault` at the same index in one expression, 4 times, at `Math.round(n+c.asNumber(this._GenINFO[160]))`, `Math.round(s+c.asNumber(this._GenINFO[160]))` · a real save holds 100 entries in `UpgVault`, which is long enough for all 90 rows of the table"
+
+[[entry]]
+container = "UpgVault"
+index = 54
+name = "Kitchen Dream-mare"
+verdict = "proposed"
+source = "paired index"
+confidence = 0.9
+evidence = "the game reads `save.UpgVault` and `CustomLists.UpgradeVault` at the same index in one expression, 4 times, at `Math.round(n+c.asNumber(this._GenINFO[160]))`, `Math.round(s+c.asNumber(this._GenINFO[160]))` · a real save holds 100 entries in `UpgVault`, which is long enough for all 90 rows of the table"
+
+[[entry]]
+container = "UpgVault"
+index = 55
+name = "Lab Knowledge"
+verdict = "proposed"
+source = "paired index"
+confidence = 0.9
+evidence = "the game reads `save.UpgVault` and `CustomLists.UpgradeVault` at the same index in one expression, 4 times, at `Math.round(n+c.asNumber(this._GenINFO[160]))`, `Math.round(s+c.asNumber(this._GenINFO[160]))` · a real save holds 100 entries in `UpgVault`, which is long enough for all 90 rows of the table"
+
+[[entry]]
+container = "UpgVault"
+index = 56
+name = "Foraging Forever"
+verdict = "proposed"
+source = "paired index"
+confidence = 0.9
+evidence = "the game reads `save.UpgVault` and `CustomLists.UpgradeVault` at the same index in one expression, 4 times, at `Math.round(n+c.asNumber(this._GenINFO[160]))`, `Math.round(s+c.asNumber(this._GenINFO[160]))` · a real save holds 100 entries in `UpgVault`, which is long enough for all 90 rows of the table"
+
+[[entry]]
+container = "UpgVault"
+index = 57
+name = "Teh TOM"
+verdict = "proposed"
+source = "paired index"
+confidence = 0.9
+evidence = "the game reads `save.UpgVault` and `CustomLists.UpgradeVault` at the same index in one expression, 4 times, at `Math.round(n+c.asNumber(this._GenINFO[160]))`, `Math.round(s+c.asNumber(this._GenINFO[160]))` · a real save holds 100 entries in `UpgVault`, which is long enough for all 90 rows of the table"
+
+[[entry]]
+container = "UpgVault"
+index = 58
+name = "Pet Punchies"
+verdict = "proposed"
+source = "paired index"
+confidence = 0.9
+evidence = "the game reads `save.UpgVault` and `CustomLists.UpgradeVault` at the same index in one expression, 4 times, at `Math.round(n+c.asNumber(this._GenINFO[160]))`, `Math.round(s+c.asNumber(this._GenINFO[160]))` · a real save holds 100 entries in `UpgVault`, which is long enough for all 90 rows of the table"
+
+[[entry]]
+container = "UpgVault"
+index = 59
+name = "Breeding Knowledge"
+verdict = "proposed"
+source = "paired index"
+confidence = 0.9
+evidence = "the game reads `save.UpgVault` and `CustomLists.UpgradeVault` at the same index in one expression, 4 times, at `Math.round(n+c.asNumber(this._GenINFO[160]))`, `Math.round(s+c.asNumber(this._GenINFO[160]))` · a real save holds 100 entries in `UpgVault`, which is long enough for all 90 rows of the table"
+
+[[entry]]
+container = "UpgVault"
+index = 60
+name = "Cooking Knowledge"
+verdict = "proposed"
+source = "paired index"
+confidence = 0.9
+evidence = "the game reads `save.UpgVault` and `CustomLists.UpgradeVault` at the same index in one expression, 4 times, at `Math.round(n+c.asNumber(this._GenINFO[160]))`, `Math.round(s+c.asNumber(this._GenINFO[160]))` · a real save holds 100 entries in `UpgVault`, which is long enough for all 90 rows of the table"
+
+[[entry]]
+container = "UpgVault"
+index = 61
+name = "Vault Mastery II"
+verdict = "proposed"
+source = "paired index"
+confidence = 0.9
+evidence = "the game reads `save.UpgVault` and `CustomLists.UpgradeVault` at the same index in one expression, 4 times, at `Math.round(n+c.asNumber(this._GenINFO[160]))`, `Math.round(s+c.asNumber(this._GenINFO[160]))` · a real save holds 100 entries in `UpgVault`, which is long enough for all 90 rows of the table"
+
+[[entry]]
+container = "UpgVault"
+index = 62
+name = "Speedy Sailing"
+verdict = "proposed"
+source = "paired index"
+confidence = 0.9
+evidence = "the game reads `save.UpgVault` and `CustomLists.UpgradeVault` at the same index in one expression, 4 times, at `Math.round(n+c.asNumber(this._GenINFO[160]))`, `Math.round(s+c.asNumber(this._GenINFO[160]))` · a real save holds 100 entries in `UpgVault`, which is long enough for all 90 rows of the table"
+
+[[entry]]
+container = "UpgVault"
+index = 63
+name = "Artifact Find Chance"
+verdict = "proposed"
+source = "paired index"
+confidence = 0.9
+evidence = "the game reads `save.UpgVault` and `CustomLists.UpgradeVault` at the same index in one expression, 4 times, at `Math.round(n+c.asNumber(this._GenINFO[160]))`, `Math.round(s+c.asNumber(this._GenINFO[160]))` · a real save holds 100 entries in `UpgVault`, which is long enough for all 90 rows of the table"
+
+[[entry]]
+container = "UpgVault"
+index = 64
+name = "Skulltrick"
+verdict = "proposed"
+source = "paired index"
+confidence = 0.9
+evidence = "the game reads `save.UpgVault` and `CustomLists.UpgradeVault` at the same index in one expression, 4 times, at `Math.round(n+c.asNumber(this._GenINFO[160]))`, `Math.round(s+c.asNumber(this._GenINFO[160]))` · a real save holds 100 entries in `UpgVault`, which is long enough for all 90 rows of the table"
+
+[[entry]]
+container = "UpgVault"
+index = 65
+name = "Go Go Bubba the Seal"
+verdict = "proposed"
+source = "paired index"
+confidence = 0.9
+evidence = "the game reads `save.UpgVault` and `CustomLists.UpgradeVault` at the same index in one expression, 4 times, at `Math.round(n+c.asNumber(this._GenINFO[160]))`, `Math.round(s+c.asNumber(this._GenINFO[160]))` · a real save holds 100 entries in `UpgVault`, which is long enough for all 90 rows of the table"
+
+[[entry]]
+container = "UpgVault"
+index = 66
+name = "Ocean Knowledge"
+verdict = "proposed"
+source = "paired index"
+confidence = 0.9
+evidence = "the game reads `save.UpgVault` and `CustomLists.UpgradeVault` at the same index in one expression, 4 times, at `Math.round(n+c.asNumber(this._GenINFO[160]))`, `Math.round(s+c.asNumber(this._GenINFO[160]))` · a real save holds 100 entries in `UpgVault`, which is long enough for all 90 rows of the table"
+
+[[entry]]
+container = "UpgVault"
+index = 67
+name = "Sailing Loot"
+verdict = "proposed"
+source = "paired index"
+confidence = 0.9
+evidence = "the game reads `save.UpgVault` and `CustomLists.UpgradeVault` at the same index in one expression, 4 times, at `Math.round(n+c.asNumber(this._GenINFO[160]))`, `Math.round(s+c.asNumber(this._GenINFO[160]))` · a real save holds 100 entries in `UpgVault`, which is long enough for all 90 rows of the table"
+
+[[entry]]
+container = "UpgVault"
+index = 68
+name = "Mega Bits"
+verdict = "proposed"
+source = "paired index"
+confidence = 0.9
+evidence = "the game reads `save.UpgVault` and `CustomLists.UpgradeVault` at the same index in one expression, 4 times, at `Math.round(n+c.asNumber(this._GenINFO[160]))`, `Math.round(s+c.asNumber(this._GenINFO[160]))` · a real save holds 100 entries in `UpgVault`, which is long enough for all 90 rows of the table"
+
+[[entry]]
+container = "UpgVault"
+index = 69
+name = "Gamer Knowledge"
+verdict = "proposed"
+source = "paired index"
+confidence = 0.9
+evidence = "the game reads `save.UpgVault` and `CustomLists.UpgradeVault` at the same index in one expression, 4 times, at `Math.round(n+c.asNumber(this._GenINFO[160]))`, `Math.round(s+c.asNumber(this._GenINFO[160]))` · a real save holds 100 entries in `UpgVault`, which is long enough for all 90 rows of the table"
+
+[[entry]]
+container = "UpgVault"
+index = 70
+name = "Collection Cashout"
+verdict = "proposed"
+source = "paired index"
+confidence = 0.9
+evidence = "the game reads `save.UpgVault` and `CustomLists.UpgradeVault` at the same index in one expression, 4 times, at `Math.round(n+c.asNumber(this._GenINFO[160]))`, `Math.round(s+c.asNumber(this._GenINFO[160]))` · a real save holds 100 entries in `UpgVault`, which is long enough for all 90 rows of the table"
+
+[[entry]]
+container = "UpgVault"
+index = 71
+name = "Divinity Points"
+verdict = "proposed"
+source = "paired index"
+confidence = 0.9
+evidence = "the game reads `save.UpgVault` and `CustomLists.UpgradeVault` at the same index in one expression, 4 times, at `Math.round(n+c.asNumber(this._GenINFO[160]))`, `Math.round(s+c.asNumber(this._GenINFO[160]))` · a real save holds 100 entries in `UpgVault`, which is long enough for all 90 rows of the table"
+
+[[entry]]
+container = "UpgVault"
+index = 72
+name = "Divine Knowledge"
+verdict = "proposed"
+source = "paired index"
+confidence = 0.9
+evidence = "the game reads `save.UpgVault` and `CustomLists.UpgradeVault` at the same index in one expression, 4 times, at `Math.round(n+c.asNumber(this._GenINFO[160]))`, `Math.round(s+c.asNumber(this._GenINFO[160]))` · a real save holds 100 entries in `UpgVault`, which is long enough for all 90 rows of the table"
+
+[[entry]]
+container = "UpgVault"
+index = 73
+name = "Smarter Villagers"
+verdict = "proposed"
+source = "paired index"
+confidence = 0.9
+evidence = "the game reads `save.UpgVault` and `CustomLists.UpgradeVault` at the same index in one expression, 4 times, at `Math.round(n+c.asNumber(this._GenINFO[160]))`, `Math.round(s+c.asNumber(this._GenINFO[160]))` · a real save holds 100 entries in `UpgVault`, which is long enough for all 90 rows of the table"
+
+[[entry]]
+container = "UpgVault"
+index = 74
+name = "Super Slab"
+verdict = "proposed"
+source = "paired index"
+confidence = 0.9
+evidence = "the game reads `save.UpgVault` and `CustomLists.UpgradeVault` at the same index in one expression, 4 times, at `Math.round(n+c.asNumber(this._GenINFO[160]))`, `Math.round(s+c.asNumber(this._GenINFO[160]))` · a real save holds 100 entries in `UpgVault`, which is long enough for all 90 rows of the table"
+
+[[entry]]
+container = "UpgVault"
+index = 75
+name = "Better Captains 製"
+verdict = "proposed"
+source = "paired index"
+confidence = 0.9
+evidence = "the game reads `save.UpgVault` and `CustomLists.UpgradeVault` at the same index in one expression, 4 times, at `Math.round(n+c.asNumber(this._GenINFO[160]))`, `Math.round(s+c.asNumber(this._GenINFO[160]))` · a real save holds 100 entries in `UpgVault`, which is long enough for all 90 rows of the table"
+
+[[entry]]
+container = "UpgVault"
+index = 76
+name = "Big Blessings 製"
+verdict = "proposed"
+source = "paired index"
+confidence = 0.9
+evidence = "the game reads `save.UpgVault` and `CustomLists.UpgradeVault` at the same index in one expression, 4 times, at `Math.round(n+c.asNumber(this._GenINFO[160]))`, `Math.round(s+c.asNumber(this._GenINFO[160]))` · a real save holds 100 entries in `UpgVault`, which is long enough for all 90 rows of the table"
+
+[[entry]]
+container = "UpgVault"
+index = 77
+name = "Farming Knowledge"
+verdict = "proposed"
+source = "paired index"
+confidence = 0.9
+evidence = "the game reads `save.UpgVault` and `CustomLists.UpgradeVault` at the same index in one expression, 4 times, at `Math.round(n+c.asNumber(this._GenINFO[160]))`, `Math.round(s+c.asNumber(this._GenINFO[160]))` · a real save holds 100 entries in `UpgVault`, which is long enough for all 90 rows of the table"
+
+[[entry]]
+container = "UpgVault"
+index = 78
+name = "Croppius Evolvius 製"
+verdict = "proposed"
+source = "paired index"
+confidence = 0.9
+evidence = "the game reads `save.UpgVault` and `CustomLists.UpgradeVault` at the same index in one expression, 4 times, at `Math.round(n+c.asNumber(this._GenINFO[160]))`, `Math.round(s+c.asNumber(this._GenINFO[160]))` · a real save holds 100 entries in `UpgVault`, which is long enough for all 90 rows of the table"
+
+[[entry]]
+container = "UpgVault"
+index = 79
+name = "Properly Funded Research 製"
+verdict = "proposed"
+source = "paired index"
+confidence = 0.9
+evidence = "the game reads `save.UpgVault` and `CustomLists.UpgradeVault` at the same index in one expression, 4 times, at `Math.round(n+c.asNumber(this._GenINFO[160]))`, `Math.round(s+c.asNumber(this._GenINFO[160]))` · a real save holds 100 entries in `UpgVault`, which is long enough for all 90 rows of the table"
+
+[[entry]]
+container = "UpgVault"
+index = 80
+name = "Raw Damage"
+verdict = "proposed"
+source = "paired index"
+confidence = 0.9
+evidence = "the game reads `save.UpgVault` and `CustomLists.UpgradeVault` at the same index in one expression, 4 times, at `Math.round(n+c.asNumber(this._GenINFO[160]))`, `Math.round(s+c.asNumber(this._GenINFO[160]))` · a real save holds 100 entries in `UpgVault`, which is long enough for all 90 rows of the table"
+
+[[entry]]
+container = "UpgVault"
+index = 81
+name = "Finders Keepers"
+verdict = "proposed"
+source = "paired index"
+confidence = 0.9
+evidence = "the game reads `save.UpgVault` and `CustomLists.UpgradeVault` at the same index in one expression, 4 times, at `Math.round(n+c.asNumber(this._GenINFO[160]))`, `Math.round(s+c.asNumber(this._GenINFO[160]))` · a real save holds 100 entries in `UpgVault`, which is long enough for all 90 rows of the table"
+
+[[entry]]
+container = "UpgVault"
+index = 82
+name = "Sneaking Knowledge"
+verdict = "proposed"
+source = "paired index"
+confidence = 0.9
+evidence = "the game reads `save.UpgVault` and `CustomLists.UpgradeVault` at the same index in one expression, 4 times, at `Math.round(n+c.asNumber(this._GenINFO[160]))`, `Math.round(s+c.asNumber(this._GenINFO[160]))` · a real save holds 100 entries in `UpgVault`, which is long enough for all 90 rows of the table"
+
+[[entry]]
+container = "UpgVault"
+index = 83
+name = "White Essentials 製"
+verdict = "proposed"
+source = "paired index"
+confidence = 0.9
+evidence = "the game reads `save.UpgVault` and `CustomLists.UpgradeVault` at the same index in one expression, 4 times, at `Math.round(n+c.asNumber(this._GenINFO[160]))`, `Math.round(s+c.asNumber(this._GenINFO[160]))` · a real save holds 100 entries in `UpgVault`, which is long enough for all 90 rows of the table"
+
+[[entry]]
+container = "UpgVault"
+index = 84
+name = "Summoning Knowledge"
+verdict = "proposed"
+source = "paired index"
+confidence = 0.9
+evidence = "the game reads `save.UpgVault` and `CustomLists.UpgradeVault` at the same index in one expression, 4 times, at `Math.round(n+c.asNumber(this._GenINFO[160]))`, `Math.round(s+c.asNumber(this._GenINFO[160]))` · a real save holds 100 entries in `UpgVault`, which is long enough for all 90 rows of the table"
+
+[[entry]]
+container = "UpgVault"
+index = 85
+name = "Bigger Better Beans 製"
+verdict = "proposed"
+source = "paired index"
+confidence = 0.9
+evidence = "the game reads `save.UpgVault` and `CustomLists.UpgradeVault` at the same index in one expression, 4 times, at `Math.round(n+c.asNumber(this._GenINFO[160]))`, `Math.round(s+c.asNumber(this._GenINFO[160]))` · a real save holds 100 entries in `UpgVault`, which is long enough for all 90 rows of the table"
+
+[[entry]]
+container = "UpgVault"
+index = 86
+name = "24 Karat Foods"
+verdict = "proposed"
+source = "paired index"
+confidence = 0.9
+evidence = "the game reads `save.UpgVault` and `CustomLists.UpgradeVault` at the same index in one expression, 4 times, at `Math.round(n+c.asNumber(this._GenINFO[160]))`, `Math.round(s+c.asNumber(this._GenINFO[160]))` · a real save holds 100 entries in `UpgVault`, which is long enough for all 90 rows of the table"
+
+[[entry]]
+container = "UpgVault"
+index = 87
+name = "Rest of the Essentials"
+verdict = "proposed"
+source = "paired index"
+confidence = 0.9
+evidence = "the game reads `save.UpgVault` and `CustomLists.UpgradeVault` at the same index in one expression, 4 times, at `Math.round(n+c.asNumber(this._GenINFO[160]))`, `Math.round(s+c.asNumber(this._GenINFO[160]))` · a real save holds 100 entries in `UpgVault`, which is long enough for all 90 rows of the table"
+
+[[entry]]
+container = "UpgVault"
+index = 88
+name = "Topheavy Charms"
+verdict = "proposed"
+source = "paired index"
+confidence = 0.9
+evidence = "the game reads `save.UpgVault` and `CustomLists.UpgradeVault` at the same index in one expression, 4 times, at `Math.round(n+c.asNumber(this._GenINFO[160]))`, `Math.round(s+c.asNumber(this._GenINFO[160]))` · a real save holds 100 entries in `UpgVault`, which is long enough for all 90 rows of the table"
+
+[[entry]]
+container = "UpgVault"
+index = 89
+name = "Vault Mastery III"
+verdict = "proposed"
+source = "paired index"
+confidence = 0.9
+evidence = "the game reads `save.UpgVault` and `CustomLists.UpgradeVault` at the same index in one expression, 4 times, at `Math.round(n+c.asNumber(this._GenINFO[160]))`, `Math.round(s+c.asNumber(this._GenINFO[160]))` · a real save holds 100 entries in `UpgVault`, which is long enough for all 90 rows of the table"
