@@ -5,11 +5,12 @@ data, and write the results to ``sections/<version>/``. Nothing downstream ever
 sees JavaScript again -- repositories read plain JSON, which makes them testable
 against a fixture instead of against a 36 MB bundle.
 
-Five passes run in turn -- the game's own data functions
+Six passes run in turn -- the game's own data functions
 (:mod:`extract.sections`), the packaged-asset manifest
 (:mod:`extract.assets_pass`), Stencyl's resource table
 (:mod:`extract.resource_pass`), Stencyl's scene table
-(:mod:`extract.scene_pass`), and the cloud save's key table
+(:mod:`extract.scene_pass`), the map files and behaviour catalogue
+(:mod:`extract.mbs_pass`), and the cloud save's key table
 (:mod:`extract.save_key_pass`) -- and this module only runs them and assembles
 what they report into ``_manifest.json``, an inventory of *every* candidate
 found, including the ones that could not be evaluated and why. That inventory is
@@ -30,6 +31,11 @@ from idleonwikibot.core.extract.assets_pass import (
 )
 from idleonwikibot.core.extract.errors import SectionNotFound
 from idleonwikibot.core.extract.locate import parse
+from idleonwikibot.core.extract.mbs_pass import (
+    BEHAVIOURS_SECTION,
+    MAPS_SECTION,
+    mbs_pass,
+)
 from idleonwikibot.core.extract.pak import Pak
 from idleonwikibot.core.extract.report import ExtractionReport, SectionResult
 from idleonwikibot.core.extract.resource_pass import RESOURCES_SECTION, resource_pass
@@ -38,15 +44,17 @@ from idleonwikibot.core.extract.scene_pass import SCENES_SECTION, scene_pass
 from idleonwikibot.core.extract.sections import Extractor, safe_filename, section_pass
 from idleonwikibot.core.extract.source import BundleSource
 
-#: Re-exported so callers reach the five passes' section names and the digest
+#: Re-exported so callers reach the six passes' section names and the digest
 #: length through the one module they already import -- `store/capture.py` names
 #: sections this way, and a stable place for the constant means it does not need
 #: to know which module actually writes the file.
 __all__ = [
     "ASSETS_SECTION",
+    "BEHAVIOURS_SECTION",
     "DIGEST_LENGTH",
     "Extractor",
     "ExtractionReport",
+    "MAPS_SECTION",
     "RESOURCES_SECTION",
     "SAVE_KEYS_SECTION",
     "SCENES_SECTION",
@@ -94,6 +102,7 @@ def extract_bundle(
     results += asset_pass(bundle.data, destination, indent, pak)
     results += resource_pass(bundle.data, destination, indent, pak)
     results += scene_pass(bundle.data, destination, indent, pak)
+    results += mbs_pass(bundle.data, extractor.tree, destination, indent, pak)
     results += save_key_pass(extractor.tree, destination, indent)
 
     report = ExtractionReport(

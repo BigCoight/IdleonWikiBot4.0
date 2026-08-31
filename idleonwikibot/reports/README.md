@@ -17,6 +17,7 @@ are still guesses. A reader who wants to *use* the tool never needs one.
 | --- | --- |
 | `asset-families.md` | `core.tools.assets.asset_families` |
 | `logic-inputs.md` | `core.tools.reports.logic_inputs` |
+| `maps.md`, `maps/` | `core.tools.scenes.map_picture` |
 | `questions-for-the-developer.md` | `core.tools.reports.questions` |
 | `questions-internal.md` | `core.tools.reports.questions` |
 | `save-slots.md` | `core.tools.saves.save_slots` |

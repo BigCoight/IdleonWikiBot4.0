@@ -1,0 +1,306 @@
+"""One map's own scene file: what stands on it, and where.
+
+``scenes.mbs`` says which map ``scene-3.mbs`` is (:mod:`extract.scenes`); this
+reads the map itself. Every field below is a field the engine declares, read at
+the address it declares -- see :mod:`extract.mbs_types` -- so nothing here is a
+stride anybody measured off the bytes.
+
+**Two names in an actor record mean the opposite of what they look like.** ``id``
+is the *actor type*, the same number ``resources.mbs`` gives a name and a sprite
+to; ``aid`` is the instance's own number within the scene, and it is the number
+in the instance's name -- ``Scenery 7`` is instance 7 of type 53. Reading them
+the other way round produces a scene full of actor types that do not exist and
+positions that all look plausible.
+
+**The file does not say which animation an instance shows.** An actor instance
+carries a position, a scale, an angle, a layer and an order within that layer,
+and nothing about its appearance beyond which actor type it is. The actor type
+names one sprite and the sprite names its animations, so a map can say *what*
+stands somewhere and cannot say which frame of it. Anything that draws one has
+to say so.
+
+The engine allows joints, terrain and terrain regions in a scene and this build
+uses none of them. They are counted rather than dropped, so a build that starts
+using one is a number that changed rather than a silence.
+"""
+
+from __future__ import annotations
+
+from dataclasses import dataclass
+from typing import Any
+
+from idleonwikibot.core.extract.mbs import TYPE_KEY, MbsError, read_mbs
+from idleonwikibot.core.extract.mbs_resources import Art
+from idleonwikibot.core.extract.mbs_types import Typedefs
+
+#: The root type of a ``scene-<id>.mbs``.
+SCENE = "MbsScene"
+
+#: The two entries in a scene's layer list that are not layers: they carry no
+#: id, name or order, only the colour behind everything else.
+BACKDROPS = ("MbsColorBackground", "MbsGradientBackground")
+
+#: Lists the format allows in a scene that this does not model. Counted, so a
+#: build that starts using one shows up as a number rather than as nothing.
+UNMODELLED = ("joints", "terrain", "terrainRegions", "atlasMembers")
+
+
+@dataclass(frozen=True, slots=True)
+class Actor:
+    """One actor placed on a map."""
+
+    #: The actor type. ``resources.mbs`` names it and gives it its sprite.
+    type_id: int
+    #: The instance's own number within this scene, and the number in its name.
+    instance_id: int
+    #: ``Scenery 7`` -- the actor type's name and the instance number.
+    name: str
+    x: int
+    y: int
+    #: Which layer it is on, matching :attr:`Layer.id`. The field is called
+    #: ``z`` in the file and is a layer id, not a depth.
+    layer_id: int
+    order_in_layer: int
+    angle: float
+    scale_x: float
+    scale_y: float
+    group_id: int
+    #: Whether the editor gave this instance settings of its own.
+    customized: bool
+    #: The actor type's name, empty where the resource table has no such type.
+    type_name: str = ""
+    #: The sprite the actor type draws itself with. ``None`` where the type is
+    #: not in the resource table, which is said rather than filled in.
+    sprite_id: int | None = None
+    sprite_name: str = ""
+
+    @property
+    def resolved(self) -> bool:
+        return self.sprite_id is not None
+
+
+@dataclass(frozen=True, slots=True)
+class Layer:
+    """One drawing layer of a map.
+
+    :attr:`order` is what settles depth between layers, and it counts down: the
+    layer drawn in front has the lowest number. :attr:`id` is what an actor's
+    ``layer_id`` names and says nothing about depth.
+    """
+
+    id: int
+    name: str
+    order: int
+    opacity: int
+    blend_mode: str
+    visible: bool
+    locked: bool
+    #: ``MbsInteractiveLayer`` or ``MbsImageBackground``.
+    kind: str
+    #: The background resource an image layer draws, where it is one.
+    resource_id: int | None = None
+    #: The colour the editor tints this layer with, where it has one. Editor
+    #: furniture rather than anything the game draws.
+    colour: int | None = None
+
+
+@dataclass(frozen=True, slots=True)
+class Backdrop:
+    """What is behind every layer: one colour, or two for a gradient."""
+
+    kind: str
+    colours: tuple[int, ...]
+
+
+@dataclass(frozen=True, slots=True)
+class Region:
+    """One region: a named polygon the game can test against.
+
+    The points are relative to :attr:`x` and :attr:`y`, which is how the file
+    stores them -- every region's first point is the origin.
+    """
+
+    id: int
+    name: str
+    x: int
+    y: int
+    shape: str
+    width: int
+    height: int
+    points: tuple[tuple[float, float], ...]
+
+
+@dataclass(frozen=True, slots=True)
+class Attribute:
+    """One value a behaviour was configured with on this map."""
+
+    id: int
+    type: str
+    value: Any
+
+
+@dataclass(frozen=True, slots=True)
+class Behaviour:
+    """One behaviour attached to a map, and what it was configured with.
+
+    :attr:`id` names a definition in ``behaviors.mbs``; the attribute ids inside
+    it are that definition's own numbering, which is the only thing that gives
+    them names.
+    """
+
+    id: int
+    enabled: bool
+    properties: tuple[Attribute, ...]
+
+
+@dataclass(frozen=True, slots=True)
+class Map:
+    """One map, as its own file records it."""
+
+    id: int
+    name: str
+    width: int
+    height: int
+    tile_width: int
+    tile_height: int
+    #: The area the camera may reach beyond the map proper.
+    extended_x: int
+    extended_y: int
+    extended_width: int
+    extended_height: int
+    gravity_x: float
+    gravity_y: float
+    #: The editor's own labels -- ``standard`` and a format number such as
+    #: ``4.0.1``. Kept because they are what would change first if the layout
+    #: this reader assumes ever moved.
+    type: str
+    format: str
+    backdrop: Backdrop | None
+    layers: tuple[Layer, ...]
+    actors: tuple[Actor, ...]
+    regions: tuple[Region, ...]
+    behaviours: tuple[Behaviour, ...]
+    #: ``joints`` and the other lists this does not model, with how many the
+    #: file held. Every one is empty on the builds measured.
+    unmodelled: tuple[tuple[str, int], ...]
+
+    @property
+    def resolved(self) -> int:
+        """How many actors reach a sprite through the resource table."""
+        return sum(1 for actor in self.actors if actor.resolved)
+
+
+def read_map(blob: bytes, typedefs: Typedefs, art: dict[int, Art]) -> Map:
+    """Decode one ``scene-<id>.mbs``.
+
+    Args:
+        blob: The file's bytes, gzipped as the game packs it or already plain.
+        typedefs: The types this build declares.
+        art: What each actor type draws itself with, from
+            :meth:`extract.mbs_resources.Catalogue.art`. An actor type absent
+            from it gives an actor with no sprite, said rather than guessed.
+
+    Raises:
+        MbsError: If the file is not a scene, or cannot be read.
+    """
+    root = read_mbs(blob, typedefs).root
+    if not isinstance(root, dict) or root.get(TYPE_KEY) != SCENE:
+        raise MbsError(f"This file's root is not a {SCENE}, so it is not a map.")
+    return Map(
+        id=root["id"],
+        name=root["name"],
+        width=root["width"],
+        height=root["height"],
+        tile_width=root["tileWidth"],
+        tile_height=root["tileHeight"],
+        extended_x=root["extendedX"],
+        extended_y=root["extendedY"],
+        extended_width=root["extendedWidth"],
+        extended_height=root["extendedHeight"],
+        gravity_x=root["gravityX"],
+        gravity_y=root["gravityY"],
+        type=root["type"],
+        format=root["format"],
+        backdrop=_backdrop(root["layers"] or []),
+        layers=tuple(_layer(one) for one in root["layers"] or [] if _is_layer(one)),
+        actors=tuple(_actor(one, art) for one in root["actorInstances"] or []),
+        regions=tuple(_region(one) for one in root["regions"] or []),
+        behaviours=tuple(_behaviour(one) for one in root["snippets"] or []),
+        unmodelled=tuple((name, len(root[name] or [])) for name in UNMODELLED),
+    )
+
+
+def _is_layer(one: dict[str, Any]) -> bool:
+    return one[TYPE_KEY] not in BACKDROPS
+
+
+def _backdrop(layers: list[dict[str, Any]]) -> Backdrop | None:
+    """The colour behind everything, where the map has one."""
+    for one in layers:
+        if one[TYPE_KEY] == "MbsColorBackground":
+            return Backdrop(kind=one[TYPE_KEY], colours=(one["color"],))
+        if one[TYPE_KEY] == "MbsGradientBackground":
+            return Backdrop(kind=one[TYPE_KEY], colours=(one["color1"], one["color2"]))
+    return None
+
+
+def _layer(one: dict[str, Any]) -> Layer:
+    return Layer(
+        id=one["id"],
+        name=one["name"],
+        order=one["order"],
+        opacity=one["opacity"],
+        blend_mode=one["blendmode"],
+        visible=one["visible"],
+        locked=one["locked"],
+        kind=one[TYPE_KEY],
+        resource_id=one.get("resourceID"),
+        colour=one.get("color"),
+    )
+
+
+def _actor(one: dict[str, Any], art: dict[int, Art]) -> Actor:
+    drawn = art.get(one["id"])
+    return Actor(
+        type_id=one["id"],
+        instance_id=one["aid"],
+        name=one["name"],
+        x=one["x"],
+        y=one["y"],
+        layer_id=one["z"],
+        order_in_layer=one["orderInLayer"],
+        angle=one["angle"],
+        scale_x=one["scaleX"],
+        scale_y=one["scaleY"],
+        group_id=one["groupID"],
+        customized=one["customized"],
+        type_name="" if drawn is None else drawn.name,
+        sprite_id=None if drawn is None else drawn.sprite_id,
+        sprite_name="" if drawn is None else drawn.sprite_name,
+    )
+
+
+def _region(one: dict[str, Any]) -> Region:
+    shape = one["shape"] or {}
+    points = shape.get("points") or []
+    return Region(
+        id=one["id"],
+        name=one["name"],
+        x=one["x"],
+        y=one["y"],
+        shape=shape.get(TYPE_KEY, ""),
+        width=shape.get("width", 0),
+        height=shape.get("height", 0),
+        points=tuple((point["x"], point["y"]) for point in points),
+    )
+
+
+def _behaviour(one: dict[str, Any]) -> Behaviour:
+    return Behaviour(
+        id=one["id"],
+        enabled=one["enabled"],
+        properties=tuple(
+            Attribute(id=held["id"], type=held["type"], value=held["value"])
+            for held in one["properties"] or []
+        ),
+    )
