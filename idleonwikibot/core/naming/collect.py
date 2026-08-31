@@ -20,9 +20,14 @@ averaged with it, and where they have not, the verdict is ``proposed`` or
 
 from __future__ import annotations
 
+from collections.abc import Iterable
 from dataclasses import dataclass, field
 from pathlib import Path
 
+from tree_sitter import Tree
+
+from idleonwikibot.core.extract.compared import Comparison
+from idleonwikibot.core.extract.writes import find_slot_reads, find_slot_writes
 from idleonwikibot.core.logic.rules import RuleRecord
 from idleonwikibot.core.naming.subjects import (
     asset_families,
@@ -85,6 +90,39 @@ def _saves(known: Version) -> Corpus | None:
         return None
 
 
+def _spelled(tree: Tree) -> dict[str, set[int]]:
+    """Which slots of each container the bundle names at a literal index.
+
+    Read for the gaps and nothing else. A stretch the loops do not walk means
+    two different things -- the game reaches those slots one at a time, or
+    nothing reaches them at all -- and without this every gap would report as
+    the second, which is the ceiling overstated.
+    """
+    found: dict[str, set[int]] = {}
+    for write in find_slot_writes(tree):
+        found.setdefault(write.container, set()).add(write.path[0])
+    for container, path in find_slot_reads(tree):
+        found.setdefault(container, set()).add(path[0])
+    return found
+
+
+def _held(corpus: Corpus | None, containers: Iterable[str]) -> dict[str, int]:
+    """How many entries the newest real save holds in each of these containers.
+
+    Empty where this checkout has no saves, which costs the corroboration and
+    nothing else: a partition still says where the blocks are, and a container
+    no save reaches is neither corroborated nor refuted either way.
+    """
+    if corpus is None:
+        return {}
+    found: dict[str, int] = {}
+    for container in containers:
+        newest = corpus.evidence(container, ()).newest
+        if newest.reached and isinstance(newest.value, list):
+            found[container] = len(newest.value)
+    return found
+
+
 def build(
     version: str,
     source: bytes,
@@ -109,6 +147,8 @@ def build(
         Every subject's rows in one table. Nothing is sorted: the review view
         orders, and a caller wanting a report orders differently.
     """
+    from idleonwikibot.core.extract.blocks import partitions
+    from idleonwikibot.core.extract.compared import find_comparisons
     from idleonwikibot.core.extract.indexes import find_indirect_slots
     from idleonwikibot.core.extract.locate import parse
     from idleonwikibot.core.extract.manifest import read_manifest
@@ -131,7 +171,21 @@ def build(
     entries = index_atlas.build(source, sections)
     table.rows += section_indexes.collect(entries, formulas)
 
-    table.rows += spans.collect(formulas, find_indirect_slots(parse(source)).spans)
+    tree = parse(source)
+    runs = find_indirect_slots(tree).spans
+    against: dict[str, list[Comparison]] = {}
+    for comparison in find_comparisons(tree).found:
+        against.setdefault(comparison.container, []).append(comparison)
+    table.rows += spans.collect(
+        formulas,
+        runs,
+        against,
+        partitions(
+            runs,
+            _spelled(tree),
+            _held(_saves(known), {container for container, _, _ in runs}),
+        ),
+    )
 
     table.rows += logic_inputs.collect(rules)
 

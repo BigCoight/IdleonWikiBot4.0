@@ -59,6 +59,7 @@ from idleonwikibot.core.extract.writes import (
     Slot,
     SlotWrite,
     attribute_of,
+    function_name,
     text_of,
     write_at,
 )
@@ -168,6 +169,13 @@ class Indirect:
     #: deep only: a run of rows *and* columns at once is a grid, and neither the
     #: schema that records a span nor the loop header that prints one can say it.
     spans: dict[Span, int] = field(default_factory=dict)
+    #: Per run, the functions whose bodies walk it and how many sites each.
+    #: The developer's own word for the occasion -- `_customBlock_`
+    #: `WhenUPressPlayButton`, `_event_Forge` -- and the only thing in the
+    #: bundle that says anything about a run of slots in English. Measured on
+    #: 1.20d, 126 of the 204 runs have one and 78 sit only in `init` or an
+    #: anonymous function, which is why it is kept per run rather than assumed.
+    span_functions: dict[Span, dict[str, int]] = field(default_factory=dict)
     reach: Reach = field(default_factory=Reach)
 
 
@@ -211,6 +219,39 @@ def peel(node: Node) -> Node:
                     node = right
                     continue
         return node
+
+
+def unwrap(node: Node) -> Node:
+    """:func:`peel`, and the calls whose value is their only argument as well.
+
+    ``Math.round(455 + t)`` chooses the same slot as ``455 + t`` and the game
+    writes one round most of its indexes, so a comparison of two index
+    expressions that stops at :func:`peel` compares the wrapper. Measured on
+    1.20d, leaving ``round`` on turns 146 of the 163 index expressions that look
+    unrelated to the call beside them back into an offset from it, and every one
+    of those 146 is a pairing the route should keep.
+
+    Only the calls in :data:`TRANSPARENT`, and only with one argument: ``floor``
+    of a sum is that sum as far as a whole-numbered slot goes, and anything the
+    game defines is a value this cannot see through.
+    """
+    while True:
+        bare = peel(node)
+        if bare.type == "call_expression":
+            function = bare.child_by_field_name("function")
+            arguments = bare.child_by_field_name("arguments")
+            if function is not None and arguments is not None:
+                given = [
+                    child
+                    for child in arguments.named_children
+                    if child.type != "comment"
+                ]
+                if len(given) == 1 and text_of(function).rsplit(".", 1)[-1] in TRANSPARENT:
+                    node = given[0]
+                    continue
+        if (bare.start_byte, bare.end_byte) == (node.start_byte, node.end_byte):
+            return bare
+        node = bare
 
 
 def shape_of(index: Node) -> Shape:
@@ -554,7 +595,7 @@ def find_indirect_slots(tree: Tree) -> Indirect:
             continue
         if outermost is not None and outermost is not Shape.LITERAL:
             found.reach.resolve(outermost)
-        _note_span(found, container, paths)
+        _note_span(found, container, paths, node)
         how = _how(base, over_at(loops, node), paths)
         for path in sorted(paths):
             _record(found, node, container, path, how)
@@ -589,13 +630,23 @@ def _how(base: Node, over: list[LoopRange], paths: set[tuple[int, ...]]) -> str:
     )
 
 
-def _note_span(found: Indirect, container: str, paths: set[tuple[int, ...]]) -> None:
-    """Record the run of slots one site walks, where the run is one-dimensional."""
+def _note_span(
+    found: Indirect, container: str, paths: set[tuple[int, ...]], node: Node
+) -> None:
+    """Record the run of slots one site walks, where the run is one-dimensional.
+
+    The enclosing function is recorded with it. A run carries no name, so the
+    developer's word for the place it is walked is the whole of what a reader
+    has to go on, and recomputing it later would mean walking the tree again.
+    """
     reached = sorted(path[0] for path in paths if len(path) == 1)
     if len(reached) < 2:
         return
     span = (container, reached[0], reached[-1])
     found.spans[span] = found.spans.get(span, 0) + 1
+    where = found.span_functions.setdefault(span, {})
+    name = function_name(node)
+    where[name] = where.get(name, 0) + 1
 
 
 def _loops_by_extent(tree: Tree) -> list[tuple[int, int, LoopRange]]:

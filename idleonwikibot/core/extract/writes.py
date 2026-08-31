@@ -190,7 +190,7 @@ def _reached_from(call: Node) -> list[str]:
         node = parent
 
 
-def _function_name(node: Node) -> str:
+def function_name(node: Node) -> str:
     """The name of the nearest enclosing function.
 
     Climbs to the function and then to whatever names it. The bundle's own
@@ -312,7 +312,7 @@ def write_at(
         path=path,
         value=text_of(value)[:VALUE_LIMIT],
         value_kind=value.type,
-        function=_function_name(assignment),
+        function=function_name(assignment),
         sources=_named_sources(value),
         offset=assignment.start_byte,
         reached=reached,

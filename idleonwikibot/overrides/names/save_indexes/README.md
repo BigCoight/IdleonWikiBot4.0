@@ -84,6 +84,22 @@ that has a span, the named indices sit *outside* it — Divinity names 24, 25, 2
 starting at 20. It is a structural blind spot, so a span is written down here or
 it is `unreachable`.
 
+**Three routes reach a run and none of them names one**, which is why the code
+appends slot entries here and never span entries. The bundle's own loops walk
+the run; the run is one block of a partition those loops cut the container into;
+and the game measures the run's slots against a block it named —
+`save.TowerInfo[66 + i]` against `WorkbenchStuff("TowerBuildReq", i, 0)`. All
+three say something true about a run and none of them is a word for it: what a
+run of slots is measured against is a fact about it, exactly as what a write
+puts into a slot is. `reports/save-spans.md` prints all three per run, as
+quotes, so a person writing an entry here has the evidence in front of them.
+
+Regenerate it with:
+
+```bash
+python -m idleonwikibot.core.tools.saves.save_spans
+```
+
 **`data/domain/data/*Repo.ts` is not evidence for a span or anything else.**
 Those files are generated from this bot's own output, so a name taken from one
 is our data handed back to us wearing a different hat. Only
