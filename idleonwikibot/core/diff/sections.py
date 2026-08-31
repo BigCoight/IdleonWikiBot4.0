@@ -23,12 +23,21 @@ class SectionDiff:
 
     old_version: str
     new_version: str
-    #: What each manifest records as its own version, where that is not the
+    #: Which directory each manifest was extracted into, where that is not the
     #: label the comparison was asked about. A property of the artefact, not the
-    #: report's name -- `generated/sections/1.20a/_manifest.json` records itself
-    #: as `25daf0ee63c5`, and a report that reads that as its title says
-    #: `25daf0ee63c5 -> 1.20a` for a pair somebody spelled `1.20a 1.20b`.
+    #: report's name -- `capture`, `sweep` and re-derivation all extract under
+    #: the build's short hash, so `generated/sections/1.20a/_manifest.json`
+    #: records itself as `25daf0ee63c5`. That is not a disagreement about the
+    #: version; it is the directory saying which run wrote it, and it is
+    #: reported so a reader can tell the two apart.
     provenance: tuple[str, str] | None = None
+    #: The `sha256` both manifests carry, when it is the same one. Then the two
+    #: sides are one build and every count below is zero for a reason that has
+    #: nothing to do with the game -- the comparison read the same bytes twice.
+    #: Invisible without this: `sections/1.20a` once held the build the sweep
+    #: renamed to `1.20b`, so a pair spelled by directory name compared a build
+    #: against itself and reported no changes, correctly and uselessly.
+    same_build: str | None = None
     #: Section names present in the new manifest and not the old.
     added: list[str] = field(default_factory=list)
     removed: list[str] = field(default_factory=list)
@@ -48,13 +57,19 @@ class SectionDiff:
 
     def render(self) -> str:
         lines = [f"Sections: {self.old_version} -> {self.new_version}", ""]
+        if self.same_build is not None:
+            lines.append(
+                f"    both manifests carry sha256 {self.same_build[:12]}, so this "
+                f"compares one build against itself"
+            )
+            lines.append("")
         if self.provenance is not None:
             was, now = self.provenance
-            # Said out loud rather than dropped: a manifest recording a version
-            # that is not the label it lives under means that directory was
-            # extracted under another name, and nothing else here would say so.
+            # Said out loud rather than dropped: a manifest extracted into a
+            # directory that is not the label it lives under means the artefact
+            # came from another run, and nothing else here would say so.
             lines.append(
-                f"    (the manifests record themselves as {was} and {now})"
+                f"    (the manifests were extracted as {was} and {now})"
             )
             lines.append("")
 
@@ -114,9 +129,11 @@ def diff_manifests(
         size_threshold: Only report an entry-count change larger than this.
         old_version: What to call the earlier side. Taken as an argument, like
             the other three comparisons, because a report names the pair it was
-            asked about -- reading it out of ``old["version"]`` made
-            ``sections-diff 1.20b 1.20c`` print ``1.20a -> 1.20c``, which is the
-            right comparison under a name no reader could detect was wrong.
+            asked about. Reading it out of the manifest instead made
+            ``sections-diff 1.20b 1.20c`` print ``1.20a -> 1.20c``: the manifest
+            records the directory it was extracted into, never the label, so a
+            report titled from it is the right comparison under a name no reader
+            could detect was wrong.
         new_version: What to call the later side.
     """
     before = {section["name"]: section for section in old["sections"]}
@@ -132,11 +149,13 @@ def diff_manifests(
     old_ok = extracted(before)
     new_ok = extracted(after)
 
-    recorded = (str(old.get("version", "")), str(new.get("version", "")))
+    recorded = (str(old.get("extracted_as", "")), str(new.get("extracted_as", "")))
+    old_sha, new_sha = str(old.get("sha256", "")), str(new.get("sha256", ""))
     result = SectionDiff(
         old_version=old_version,
         new_version=new_version,
         provenance=recorded if recorded != (old_version, new_version) else None,
+        same_build=old_sha if old_sha and old_sha == new_sha else None,
         added=sorted(set(after) - set(before)),
         removed=sorted(set(before) - set(after)),
     )

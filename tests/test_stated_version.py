@@ -34,7 +34,7 @@ def extracted(sections_root: Path, version: str) -> Path:
     directory.mkdir(parents=True, exist_ok=True)
     (directory / "_manifest.json").write_text(
         json.dumps(
-            {"version": version, "source": f"{version}.js", "sha256": "aa" * 32}
+            {"extracted_as": version, "source": f"{version}.js", "sha256": "aa" * 32}
         ),
         encoding="utf-8",
     )

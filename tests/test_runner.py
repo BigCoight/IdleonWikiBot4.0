@@ -106,7 +106,12 @@ class TestExtraction:
         manifest = json.loads(
             (root / "1.00" / "_manifest.json").read_text(encoding="utf-8")
         )
-        assert manifest["version"] == "1.00"
+        # The directory the extraction was written into, not the build's
+        # version. Asserting a label here would pass for `update` and fail for
+        # every capture, sweep and re-derivation, which all extract under the
+        # short hash -- and it is why 46 archived manifests held a hash in a
+        # field named `version`.
+        assert manifest["extracted_as"] == "1.00"
         assert manifest["extracted"] >= 3
 
     def test_missing_section_raises_rather_than_returning_empty(
