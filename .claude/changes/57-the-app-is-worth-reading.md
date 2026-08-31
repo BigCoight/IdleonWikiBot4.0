@@ -1,10 +1,11 @@
-# Task 57 — The app is worth reading
-
-```yaml
+---
+task: 57
 bump: minor
 format: false
 renderer: false
-```
+---
+
+# Task 57 — The app is worth reading
 
 `format: false` and `renderer: false` are measured, not assumed. Nothing here
 touches what a capture stores or how a rule is written into it: `changelog
