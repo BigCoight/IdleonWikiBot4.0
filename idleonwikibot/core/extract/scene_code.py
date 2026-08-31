@@ -30,6 +30,9 @@ it falls short, both counted rather than smoothed over:
   picking one would be choosing a picture the game chooses at run time.
 * **Not every instance is named.** The ones that are not are left with nothing,
   which is the honest answer for an instance whose picture this cannot reach.
+  It is not a shape this reader misses: **every one of the 351
+  ``getActor(...).setAnimation`` calls in the bundle takes a string literal**,
+  so an instance with nothing here has nothing to find.
 
 **Which terrain it is drawn on.** A map is one painted image -- the earth, the
 platforms, the trees -- and the scene names it by number::

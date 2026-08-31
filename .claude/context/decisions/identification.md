@@ -1337,3 +1337,18 @@ branches append here; the numbers are the architect's to assign at merge.
   the draw order**, which is what puts it in front of the parallax sky and behind
   everything else. Every map places one, and until this it was the one actor that
   came out blank.
+- **A drawn map is the map as it loads, and not as a given player sees it.** The
+  terrain art carries each exit's level requirement painted into it, and the
+  maintainer reports that a player past that level does not see the sign.
+  Whatever hides one is **not** in the behaviour that draws the terrain -- that
+  chooses between the plain and the event picture and then only tints it -- and
+  it has not been found. Recorded rather than guessed at: a render that quietly
+  removed them would be showing one account's view of the map and calling it the
+  map.
+
+**Every animation the game puts on an actor is named by a literal.**
+- All **351** ``getActor(...).setAnimation`` calls in the bundle take a string
+  literal; none is handed a variable. So the route reaches every call of that
+  shape, and an instance it leaves with nothing has nothing to find rather than
+  something this cannot read. That is what makes the 48 unreached ``Scenery``
+  instances a question for the developer rather than a gap in the reader.

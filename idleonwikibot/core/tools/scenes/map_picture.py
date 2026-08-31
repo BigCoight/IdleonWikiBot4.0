@@ -40,6 +40,13 @@ many of each:
 
 Nothing is invented to fill a hole. An actor whose sprite ships no sheet is left
 out and counted, which is the one thing a picture cannot say for itself.
+
+**A drawn map is the map as it loads, not as a given player sees it.** The
+terrain picture carries the level requirement of each way out of the map --
+``Lv 22``, ``Lv 7`` -- painted into it, and a player past those levels does not
+see them. Whatever hides them is not in the behaviour that draws the terrain,
+which chooses between the plain and the event picture and then only tints it,
+and it has not been found. So a rendered map shows every sign the artwork has.
 """
 
 from __future__ import annotations
