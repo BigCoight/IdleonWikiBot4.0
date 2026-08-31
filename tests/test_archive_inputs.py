@@ -9,6 +9,7 @@ from __future__ import annotations
 
 import gzip
 import json
+from dataclasses import replace
 from pathlib import Path
 
 import pytest
@@ -29,7 +30,12 @@ from idleonwikibot.core.store.archive import Archive, ArchivedVersion, LabelConf
 from idleonwikibot.core.store.blobs import BlobMismatch, ImageCache, digest_of
 from idleonwikibot.core.store.capture import GameInputs, capture
 from idleonwikibot.core.store.entry import Artefact, VersionEntry
-from idleonwikibot.core.store.rederive import CannotRederive, why_not
+from idleonwikibot.core.store.rederive import (
+    STAMP,
+    CannotRederive,
+    rederive,
+    why_not,
+)
 from idleonwikibot.core.store.release import (
     ReleaseError,
     next_version,
@@ -747,6 +753,122 @@ def test_rederiving_a_capture_with_no_bundle_raises(tmp_path: Path) -> None:
 
     with pytest.raises(CannotRederive, match="nothing to rebuild from"):
         rederive(archive, entry, tmp_path / "cache")
+
+
+def with_archived_bundle(tmp_path: Path) -> tuple[Archive, VersionEntry]:
+    """An archive holding one bundle, and the entry naming it."""
+    bundle = b"var N = 1;"
+    sha = digest_of(bundle, 64)
+    archive = archive_at(tmp_path)
+    archive.store_bundle(sha, bundle)
+    return archive, VersionEntry(
+        sha256=sha, captured="2026-08-31", directory="a", label="1.21"
+    )
+
+
+def cached_rederivation(work: Path, made_by: VersionEntry | None) -> None:
+    """Four artefacts in the cache, stamped by `made_by` or by nothing.
+
+    Their contents are empty on purpose. The question the hit test answers is
+    which run wrote them, and a check that read them would be answering a
+    different one.
+    """
+    work.mkdir(parents=True, exist_ok=True)
+    for artefact in Artefact:
+        (work / artefact.filename).write_text("{}", encoding="utf-8")
+    if made_by is not None:
+        (work / STAMP).write_text(
+            json.dumps(made_by.to_json()), encoding="utf-8"
+        )
+
+
+def at_counters(monkeypatch: pytest.MonkeyPatch, shape: int, renderer: int) -> None:
+    """Pin what this code claims to write, so the check is not the release's."""
+    monkeypatch.setattr(
+        "idleonwikibot.core.store.rederive.format_version", lambda: shape
+    )
+    monkeypatch.setattr(
+        "idleonwikibot.core.store.rederive.renderer_version", lambda: renderer
+    )
+
+
+def without_the_pipeline(monkeypatch: pytest.MonkeyPatch) -> list[Path]:
+    """Record which directories the pipeline was asked to build, and build none."""
+    built: list[Path] = []
+
+    def record(
+        archive: Archive, entry: VersionEntry, work: Path, progress: object
+    ) -> None:
+        built.append(work)
+        work.mkdir(parents=True, exist_ok=True)
+
+    monkeypatch.setattr("idleonwikibot.core.store.rederive._run_pipeline", record)
+    return built
+
+
+def test_a_cache_entry_made_by_an_older_renderer_is_not_served(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    # The cache is keyed on the bundle hash, which says what went into the
+    # pipeline and nothing about what came out. Serving an older renderer's text
+    # puts back the distortion automatic re-derivation exists to remove, and says
+    # "already re-derived" while doing it.
+    at_counters(monkeypatch, shape=6, renderer=2)
+    built = without_the_pipeline(monkeypatch)
+    archive, entry = with_archived_bundle(tmp_path)
+    work = tmp_path / "cache" / entry.short_hash
+    cached_rederivation(work, replace(entry, format_version=6, renderer_version=1))
+    said: list[str] = []
+
+    result = rederive(archive, entry, tmp_path / "cache", said.append)
+
+    assert result.rebuilt
+    assert built == [work]
+    assert "renderer 1, and this is renderer 2" in " ".join(said)
+
+
+def test_a_cache_entry_that_records_nothing_is_not_served(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    # Every entry the cache held before it was stamped records nothing. Reading
+    # that as this code's costs a reader a wrong number; reading it as unknown
+    # costs one rebuild, once.
+    at_counters(monkeypatch, shape=6, renderer=2)
+    built = without_the_pipeline(monkeypatch)
+    archive, entry = with_archived_bundle(tmp_path)
+    work = tmp_path / "cache" / entry.short_hash
+    cached_rederivation(work, None)
+    said: list[str] = []
+
+    result = rederive(archive, entry, tmp_path / "cache", said.append)
+
+    assert result.rebuilt
+    assert built == [work]
+    assert "does not record what made it" in " ".join(said)
+    # Stamped on the way out, so the next run is the directory listing again.
+    stamped = json.loads((work / STAMP).read_text(encoding="utf-8"))
+    assert (stamped["formatVersion"], stamped["rendererVersion"]) == (6, 2)
+
+
+def test_a_cache_entry_this_code_made_is_served_without_rebuilding(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    # The cache is the difference between a directory listing and the whole
+    # pipeline over 23.5 MB of JavaScript. A hit test that rebuilds more than it
+    # must has made the tool slow in order to remove a wrong number, which is two
+    # defects rather than one.
+    at_counters(monkeypatch, shape=6, renderer=2)
+    built = without_the_pipeline(monkeypatch)
+    archive, entry = with_archived_bundle(tmp_path)
+    work = tmp_path / "cache" / entry.short_hash
+    cached_rederivation(work, replace(entry, format_version=6, renderer_version=2))
+    said: list[str] = []
+
+    result = rederive(archive, entry, tmp_path / "cache", said.append)
+
+    assert not result.rebuilt
+    assert built == []
+    assert "already re-derived by format 6, renderer 2" in " ".join(said)
 
 
 def test_a_legacy_register_row_still_reads(tmp_path: Path) -> None:

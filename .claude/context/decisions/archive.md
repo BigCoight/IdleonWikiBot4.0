@@ -261,6 +261,33 @@ re-derives without being asked.**
 - **Every existing capture is stamped 0** — *provenance unknown*. Including 1.19,
   because stamping it `1` would claim a wholeness it does not have.
 
+**223. The re-derivation cache is keyed on the bundle *and* on the code, and an
+entry that records neither is stale.**
+- **The hole 220 left.** `generated/cache/rederived/<hash>/` is keyed on the
+  bundle hash alone and the hit test asked only whether the four files existed,
+  so the first changelog after a renderer bump served the *old* renderer's text
+  while printing `already re-derived, reading the cache`. The distortion 220
+  removes, reintroduced inside the feature that removes it, and silent.
+- **Measured 2026-08-31 on `changelog 1.20b 1.20c`**, whose cache entry was
+  written before 4.50.0 moved the renderer counter: **31 of 165 repositories and
+  109 changed rules with the entry served, 16 and 20 after deleting it.** 20 is
+  the number 220 calls the true one for that pair.
+- The entry was already stamped with both counters and nothing read it back. It
+  is now written beside the artefacts as `rederived-by.json` and read at the hit
+  test, **after** the pipeline, so a run that dies part way leaves no stamp.
+- **Both counters gate the hit, not just the renderer.** This does not reopen
+  220's rule that a shape change only warns: that rule is about an archived
+  capture, which is a real record of what we exported. A cache entry is a record
+  of nothing — it claims to be today's code, and serving bytes that match
+  neither counter makes the entry beside them false on whichever axis moved.
+- **An unstamped entry is stale**, which is the same answer 220 gave for an
+  unstamped capture and for the same reason: nobody knows what made it. The
+  three entries on disk when this shipped are all unstamped, so each costs one
+  rebuild, once. Reading them as current costs a reader the 109 above.
+- **A rejected entry says so**, naming what made it and what this is, because
+  silence is what made the defect expensive to find. A hit names the stamp it
+  matched rather than asserting it checked.
+
 ---
 
 ## Images and blobs
