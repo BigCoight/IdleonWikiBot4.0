@@ -5,7 +5,7 @@
 | **Task** | 57 - The changelog page says what it means |
 | **Brief** | [`.claude/tasks/57-the-changelog-page-says-what-it-means.md`](../tasks/57-the-changelog-page-says-what-it-means.md) |
 | **Model** | **Opus** |
-| **Effort** | **M** (S under an hour, M a session, L more than one session) |
+| **Effort** | **L** (S under an hour, M a session, L more than one session) |
 | **Status** | **Ready.** May take a worktree. |
 
 **Why this model.** Most of this is sentences. The page is not wrong about the
@@ -17,7 +17,8 @@ highlighting half is plumbing, but the decision inside it -- how syntax colour
 and diff colour coexist without a green token reading as an added one -- is a
 design call, not a wiring one.
 
-**Why M.** Two view functions, one template, one new key, and careful wording.
+**Why L.** Four phases. Two view functions, one template, a colour key, four
+ordering fixes, and a picture diff that is new code rather than rewiring.
 
 **Why now.** The maintainer is reading this page every patch day, and reported
 both halves within a minute of each other from the rendered output.
@@ -31,10 +32,19 @@ both halves within a minute of each other from the rendered output.
 2. **Do not "fix" the facts.** The byte counts are correct; the sentence around
    them is not. A worker that starts computing a different number has
    misunderstood.
-3. **Two colour systems on one line.** Diff colour says what moved, syntax colour
-   says what a token is. Getting the extract highlighted and leaving green
-   ambiguous has made the page worse, not better.
-4. **The maintainer has already ruled on two colours** -- the `?blah` proposal
+3. **Two colour systems on one line, and phase 4 adds a third.** Diff colour says
+   what moved, syntax colour says what a token is, and a changed pixel now needs
+   a mark of its own. Getting the extract highlighted and leaving green ambiguous
+   has made the page worse, not better.
+4. **Phase 3 is four one-line changes and one tempting wrong fix.** Build order
+   is not a string or semver sort -- the developer renumbered, so `1.19` is newer
+   than `2.35`. `in_build_order` reads the recorded order. A worker that writes a
+   comparator looks right today, because no `2.x` capture exists, and is wrong the
+   moment one is recovered.
+5. **The one resized pair is the one that matters in phase 4.** 18 of 19 align
+   and will look right whatever you do. Stretching the 19th to match fabricates
+   differences across the whole picture and is the failure nobody would catch.
+6. **The maintainer has already ruled on two colours** -- the `?blah` proposal
    colour stays, and the comment lines are fine as they are. Neither is a defect
    to tidy.
 
@@ -58,6 +68,9 @@ BRIEF: .claude/tasks/57-the-changelog-page-says-what-it-means.md
      highlighting is built, and the comment saying why it is built there).
    - core/app/templates/changelog.html:74-101 -- the layout.
    - core/logic/highlight.py -- Kind, classify, to_app.
+   - core/app/views.py:40-55 -- the same ordering bug fixed for the default
+     version, naming the picker as still wrong. core/store/archive.py:399 for
+     in_build_order.
    - core/diff/changelog_render.py -- how the same marks are drawn outside the
      app, so the two do not drift apart.
    - Read narrowly elsewhere: `grep -n` to locate, `sed -n` for the span.
@@ -67,9 +80,13 @@ BRIEF: .claude/tasks/57-the-changelog-page-says-what-it-means.md
      Open the changelog for 1.20b -> 1.20d. It has all five cases live:
      behaviors.mbs, resources.mbs, scenes.mbs, scene-3.mbs (equal byte counts)
      and scene-78.mbs (different ones), plus a rule extract under CookingR.
+   - **Click the report links.** Both 404 today; that is phase 1's first item.
+   - 1.20b -> 1.20d also has the 19 redrawn pictures phase 4 needs, including the
+     one resized pair, assets/graphics/1x/font-734.png.
    - **Narrow the window until the side-by-side wraps.** That is where the
      filename falls below its own pictures, and it is the case a wide desktop
-     window hides.
+     window hides. Even unwrapped it is wrong: the name sits beside the pair as
+     a third column when it should head the entry.
    - Screenshot or describe each case before you touch it, so the after has
      something to be compared against.
 
@@ -83,6 +100,11 @@ BRIEF: .claude/tasks/57-the-changelog-page-says-what-it-means.md
      distinguishable.
    - Where the key lives -- its own page, a disclosure on the changelog, a
      panel -- is the maintainer's call. Show the options.
+   - **Phase 4 as a rendered example, not a description.** Highlighted pixels, a
+     heat overlay, old-under-new: show them on a real pair and let the
+     maintainer choose. Include what the resized pair does.
+   - Phase 1: where the three report links should point, given /assets and
+     /sprites do not exist and the reports are files under reports/.
    - Say which you would choose and why, then let it be overruled.
 
 4. RECORD THE ANSWERS.
@@ -112,10 +134,16 @@ BRIEF: .claude/tasks/57-the-changelog-page-says-what-it-means.md
          .venv/Scripts/python.exe -m mypy
    - **All five unrenderable cases, before and after, as text.** Including
      scene-3.mbs, whose two byte counts are equal.
-   - **A file's name precedes its pictures at every width you checked** -- name
-     the widths.
+   - **A file's name heads its entry, above the pictures, at every width you
+     checked** -- name the widths, and include one narrow enough to wrap.
    - **The changelog's rule extract is highlighted by the same classifier as the
      rule browser.** Paste the CookingR.CookingSPEED extract.
+   - **All four version pickers are in build order, newest first**, and a test
+     fails if a fifth appears on `archive.entries()`. Paste the dropdown order.
+   - **Every link on the page resolves.** Paste the three table links and their
+     destinations.
+   - **The third pane renders for all 18 same-size pairs**, and the resized pair
+     says it cannot be aligned. Paste both cases.
    - **The key covers every `Kind` that can appear**, and a test proves it: add a
      member to `Kind` and the key gains it, or the test fails.
    - The test count has not fallen.
