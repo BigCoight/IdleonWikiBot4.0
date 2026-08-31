@@ -36,16 +36,26 @@ is that a regeneration touching `HolesInfo` cannot rewrite the file holding
 
 ## Every file says whether code writes it
 
-Look for `WRITTEN BY CODE:` in the header before you type in one. Three places
-say yes:
+Look for `WRITTEN BY CODE:` in the header before you type in one. **All 93 files
+carry the line and 69 of them say yes**, so the header is the answer and this
+table is a summary of it -- read the file.
 
 | | Written by | What it does to a hand edit |
 | --- | --- | --- |
 | `archive/versions.toml` | `archive capture`, `archive relabel` | touches one line, leaves the rest as typed |
-| `names/section_indexes/*.toml` | `core.tools.reports.index_atlas` | merges: keeps every entry, drops comments between them |
+| `names/asset_families.toml` | `naming --write-proposals` | appends only; an entry already here is never touched |
+| `names/logic_inputs.toml` | `naming --write-proposals` | appends only; an entry already here is never touched |
+| `names/save_indexes/*.toml` (37) | `naming --write-proposals` | appends only; an entry already here is never touched |
+| `names/section_indexes/*.toml` (28) | `core.tools.reports.index_atlas` | merges: keeps every entry, drops comments between them |
 | `sprites/sprite_grids.toml` | `sprites --check-grids` | fills in the `0 x 0` stub you answered, in place |
 
 Everything else is hand-written only, and no code path leads to it.
+
+**The answer is per file and not per folder**, which is why the header is where
+it is. `sprites/` is three files and only one of them is written: `sprite_grids`
+is filled in by `sprites --check-grids`, `sprite_groups` and `sprite_sheets` are
+hand-written only. A rule about the folder would be wrong about two of its three
+files.
 
 ## Adding a file
 

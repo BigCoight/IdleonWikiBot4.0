@@ -901,3 +901,183 @@ toggle but keeps its `<pre>`.** *(Extends 213.)*
 - What the flag drops there is the spans, the gutter and the wash. Measured on
   1.20c: the changelog pages go from **155,946 characters to 48,278**, longest
   line **1,617 to 164**, with all three marks intact.
+
+---
+
+## The app is worth reading (Task 57, 2026-09-01)
+
+Six phases in one pass: two corrections that survive any layout, the
+rearrangement, two that decorate the new structure, and the page that writes it
+down. **Numbers are the merge's to assign**; these are reported unnumbered.
+
+**The page's own sentences were wrong twice, and only one way was known.**
+`resources.mbs` linked to `/sprites` and `scenes.mbs`/`behaviors.mbs` to
+`/assets`; neither is a route, so both anchors answered 404. The second way is
+the sentence itself: *"there is no parser for it"* is false for two of the
+three -- `extract.resources` decodes `resources.mbs` and `extract.scenes`
+decodes `scenes.mbs` -- and the four documents under `reports/` it would have
+pointed at are **naming worklists written from a single capture**, which cannot
+say what moved between two. No destination among them would have made the
+promise true, so there is no link at all.
+- What can say is the **section each table decodes into**, which the sections
+  comparison at the top of the same page already compares. Measured on
+  1.20b -> 1.20d: `_scenes` 160 -> 161, `_resources` 691 either side, and no
+  `_behaviors` in either manifest, because nothing reads that file.
+- **The counts are read off `SectionDiff` and never recounted**, so the note
+  cannot disagree with section 1 six inches above it.
+- Rejected: serving `idleonwikibot/reports/` as an eighth route. It would make
+  the link resolve and leave the sentence just as false.
+
+**An unchanged byte count is not evidence.** `scene-3.mbs` read *"1,324 bytes
+before and 1,324 after"* under a sentence saying it changed, and a reader who
+sees one number twice concludes the page is broken. It now reads *"Still 1,324
+bytes, so the size did not move and the change is inside"* -- the same fact the
+terminal already tells by printing the pair only `if change.size_change`.
+Chosen over suppressing it entirely: equal counts say the file was rewritten at
+the same length, which is itself news.
+
+**One answer to what order the captures are in.** Four pickers read
+`archive.entries()` -- capture order -- while `_default_version` beside them had
+already been moved to build order, so every picker listed the two newest builds
+at the bottom under `1.00`. Nothing failed, because capture order is a real
+order and a list in it looks like a list.
+- `views.picker_versions` is now the only answer, and `releases` and
+  `version_choices` call it rather than repeating the expression.
+- **A test walks the syntax tree of every module under `core/app/` and fails on
+  any call to `Archive.entries()`**, so a fifth picker is caught before anybody
+  opens it. Matched in the tree and not in the text, so `_default_version`'s
+  docstring can still quote the defect. The front page's count moved to the
+  ordered list too, which is the same number and makes the rule absolute.
+- **No version comparator.** The developer renumbered, so `1.19` is newer than
+  `2.35`; a label sort looks right only because no `2.x` capture exists.
+
+**The changelog index renders from `result`; `body` is left to the CLI.** All
+four comparisons -- `SectionDiff`, `ExportDiff` through `PatchPages`,
+`LogicDiff`, `AssetDiff`. `changelog 1.20b 1.20d` is byte-identical to the run
+captured before the task, and 16 of 165 repositories before and after.
+- **The art section and the redrawn side-by-sides are one section.** They
+  listed the same thirty files twice, once flattened and once as pictures.
+
+**A repository's page is two columns, because new and changed are different
+news.** `Changed` on the left, `New` then `Gone` on the right; each entity a
+card that folds, titled by the game's name with the id beside it; the old value
+struck through; a side a line has no value on is not drawn, so a new row reads
+`Sell price: -> 1`.
+- **The terminal and the written page keep the interleave.** There the game's
+  own row order is what a reader follows, and three passes down one column of
+  text is three chances to lose their place. `RowLine.groups` and
+  `PatchPages.by_category` are properties on the structure rather than template
+  logic: what a field is called and what it sits inside are the same fact.
+- **Open under ten in that column, folded above.** Fourteen of this pair's
+  sixteen pages open fully; `AssetRepo` (79 new) and `ArmoryUpgradeRepo` (29
+  changed) fold. A folded card carries its field count, so folding hides
+  nothing -- it leaves it unopened.
+- **Categories are tabs**, radio inputs with their labels pulled up by `order`.
+  No script, and no rule in the stylesheet knows a category's name, so seven
+  categories and a hundred cost the same.
+
+**A nested field is opened three containers deep and no further, and the limit
+was measured before it was chosen.** Over every changed field of four adjacent
+capture pairs -- **6,570 of them: 6,532 scalars, 5 one container deep, 31 two,
+and exactly 2 reach three**, both of them `EnemyRepo.drops`. So `VALUE_DEPTH = 3`
+opens everything the archive holds and refuses the level below; a container
+still unopened at the cap prints as the value it is.
+- The gap was a **list element one side only has**: `{"item": "Coral5",
+  "chance": 2e-09, "quantity": 1, "kind": "Item", "q...` -- the whole element
+  cut mid-key, because there is nothing to compare it against. Its own fields
+  travel with the line as `FieldLine.inside`, which is decision 165's argument
+  about a new row, one level down.
+- **The app draws them and the terminal does not**, which is what keeps `body`
+  byte-identical. Rejected with its cost stated: expanding for all three
+  renderers, which is truer to one-structure-three-renderers and makes
+  `changelog` stop matching the run before it.
+
+**The rule extract is highlighted by the classifier the rule browser uses, and
+the three colour systems are settled by being three languages.**
+- What moved is weight, slant, strikethrough, a wash and a gutter, and
+  **carries no text colour**; what a token is owns the colour of the text; a
+  changed pixel is on the picture. That meant taking `color: var(--safe)` off
+  `.marked-rule .added` and `color: var(--danger)` off `.changed`. With those
+  gone, *added* is not something a token could also be, so a green `cache.`
+  read cannot be misread as an added line. Decision 203 reached the same place
+  on the written page.
+- **No second classifier**, per decision 201: `views.marked_rule_html` runs on
+  the server. The line is classified whole and then cut at the marks, never the
+  other way round.
+- A table read in the extract links where the rule browser links it, through
+  the same `_section_destination`. Two surfaces drawing one rule that reached
+  different places would be two answers to where a section lives.
+
+**A key generated from `Kind`, folded, on the two pages that draw a rule.**
+Seventeen rows in the enum's own order; each swatch is its sample put through
+the same classifier, so a colour is never named twice, and `KIND_WORDS[kind]`
+raises if a member arrives undescribed -- a key listing sixteen of seventeen
+teaches a reader that the seventeenth means nothing. Rejected: a `/key` route
+(the key is then a lost scroll position away from the rule that raised the
+question) and including it from `base.html` (the data browser draws no code).
+
+**A third pane, painting every changed pixel flat.** Shown as three rendered
+options on five real pairs; highlighted pixels chosen over a heat overlay and
+old-under-new. **Shading by distance is what a reader reaches for and it is
+backwards**: it draws a one-shade change faintly, and a one-shade change is the
+one nobody can see any other way. `sprite-32-0.png` moved **134 pixels in a
+390x650 sheet**; how much moved is said in words underneath, where a number
+belongs.
+- **Both sides go onto the same fixed light plate before anything is
+  compared.** The art is RGBA cut against nothing and a PNG encoder may put
+  anything in the colour channels under a transparent pixel, so comparing them
+  raw reports thousands of differences nobody can see. A real alpha change
+  still counts, because a pixel that stopped being transparent lets a different
+  amount of plate through. **The plate is not themed** -- decision 186's reason
+  again: a themed one would make two pictures differ in light mode and agree in
+  dark.
+- **The largest of the three channels, never their luminance.** `convert("L")`
+  weights red at 0.299, so a pixel whose red moved by one rounds to nothing and
+  the change vanishes silently. Found by a test; on real data it is **2,955
+  more changed pixels on `WheelPrizes.png` alone**, 39,558 -> 42,513.
+- **A resized pair is refused.** `font-734.png`, 970x1274 -> 1024x1348, is one
+  redrawn picture in nineteen and it must not be the one that lies: stretching
+  one side draws a difference across the whole picture, and a diff wrong
+  everywhere is worse than none because it looks like an answer.
+- `/diff/<old>/<new>.png` is a new route, chosen over inline `data:` URIs --
+  eighteen pictures inside one document is about 1.5 MB of base64 that nothing
+  can cache. The comparison costs **0.24s across all 23 pairs against a 2.66s
+  page build**, so the count is computed at page build and the picture on
+  request. A resized pair asked for directly answers **409, not 404**: nothing
+  is missing, and what cannot be done is laying one over the other.
+
+**`docs/app.md`, written last so it describes what exists.** Every route the
+server answers, both directions checked **by a test** that reads the routing
+chain out of the syntax tree and the doc's table out of its rows -- the
+argument `commands --write` settles by generating its page, applied to a page
+that cannot be generated.
+- **Every command line in it was run and every sample is pasted from a run.**
+  The startup banner is described rather than pasted, because the only sample
+  of it carries a checkout path -- decision 178's rule that a committed page
+  does not hold somebody's home directory.
+- **No new README under `overrides/`.** The brief expected three;
+  `overrides/README.md` already covers all five folders in the register the
+  brief points at as the target, and its own stale table is the argument
+  against a sixth copy of a fact.
+- **`overrides/README.md`'s `WRITTEN BY CODE` table had gone stale and is
+  corrected here.** It said *"Three places say yes"*; measured 2026-09-01,
+  **93 of 93 files carry the header and 69 say yes** -- Tasks 55 and 56 added
+  `naming --write-proposals` writers to `save_indexes/` (37),
+  `section_indexes/` (28), `asset_families` and `logic_inputs` after it was
+  written.
+- **Do not generalise per folder, and the evidence is inside one folder of
+  three**: `sprites/sprite_grids.toml` says yes, `sprite_groups.toml` and
+  `sprite_sheets.toml` say no. A rule about the folder would be wrong about two
+  files in three.
+
+**What keeps `docs/app.md` true next time.** The route table is tested in both
+directions, so a route added or withdrawn fails a test rather than leaving a
+paragraph behind. Everything else in the page is a *claim about behaviour* --
+what a page says with an empty archive, which two pages write, what a folded
+card carries -- and each is held by a test one of the phases above added. The
+numbers in it are dated and sourced: 1,069 rules and the review tallies are
+1.20d's, so a reader who re-measures gets a different figure rather than a
+wrong one. **What the page deliberately does not carry is a per-folder table of
+`overrides/`**: that is `overrides/README.md`'s, and the page sends the reader
+to the file's own header instead, which is right for all 93 whatever any table
+says.
