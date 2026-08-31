@@ -1,10 +1,14 @@
-"""The two Stencyl containers nothing read before: the maps and the behaviours.
+"""The Stencyl containers nothing read before: maps, behaviours, game attributes.
 
-One pass rather than two because both need the same expensive thing -- the
-format's own type declarations, read out of the bundle by
-:mod:`extract.mbs_types` -- and reading them twice would cost a walk of a 25 MB
-tree for nothing. Each section still reports separately, so a failure in one is
-not a silence in the other.
+One pass rather than three because all of them need the same expensive thing --
+the format's own type declarations, read out of the bundle by
+:mod:`extract.mbs_types` -- and reading them again would cost a walk of a 25 MB
+tree apiece. Each section still reports separately, so a failure in one is not a
+silence in the others.
+
+The maps take one more walk of that tree, for the animation each actor instance
+is put on (:mod:`extract.scene_animations`). No map file states that, so it is
+written under a key naming where it came from.
 
 Failed rather than raised for the same reasons as the resource and scene tables:
 a bundle handed over without its ``default.pak`` should cost the maps and the
@@ -25,10 +29,12 @@ from idleonwikibot.core.extract.behaviours import Behaviour, read_behaviours
 from idleonwikibot.core.extract.errors import ExtractionError
 from idleonwikibot.core.extract.manifest import Asset, read_manifest
 from idleonwikibot.core.extract.maps import Map, read_map
+from idleonwikibot.core.extract.mbs import read_mbs
 from idleonwikibot.core.extract.mbs_resources import read_catalogue
 from idleonwikibot.core.extract.mbs_types import Typedefs, read_typedefs
 from idleonwikibot.core.extract.pak import Pak
 from idleonwikibot.core.extract.report import SectionResult
+from idleonwikibot.core.extract.scene_animations import find_scene_animations
 from idleonwikibot.core.extract.scenes import read_scenes
 
 #: Every map the game ships, decoded from its own file.
@@ -37,11 +43,15 @@ MAPS_SECTION = "_maps"
 #: The behaviour scripts and what each can be configured with.
 BEHAVIOURS_SECTION = "_behaviours"
 
+#: Every attribute the game declares, with what it starts as.
+ATTRIBUTES_SECTION = "_gameattributes"
+
 #: Where the packed containers live, and the two this pass reads.
 DATA = "assets/data"
 BEHAVIOURS_FILE = f"{DATA}/behaviors.mbs"
 RESOURCES_FILE = f"{DATA}/resources.mbs"
 SCENE_TABLE = f"{DATA}/scenes.mbs"
+GAME_FILE = f"{DATA}/game.mbs"
 MAP_PREFIX = "scene-"
 
 #: What the errors this pass turns into a failed section can be.
@@ -54,6 +64,8 @@ class _Sources:
 
     assets: list[Asset]
     typedefs: Typedefs
+    #: ``scene id -> instance id -> animation names``, from the maps' own code.
+    shown: dict[int, dict[int, tuple[str, ...]]]
 
 
 def mbs_pass(
@@ -75,6 +87,7 @@ def mbs_pass(
         for name, owner in (
             (MAPS_SECTION, "StencylMaps"),
             (BEHAVIOURS_SECTION, "StencylBehaviours"),
+            (ATTRIBUTES_SECTION, "StencylGame"),
         )
     ]
     try:
@@ -86,6 +99,7 @@ def mbs_pass(
         return results
     _write(results[0], destination, indent, lambda: _maps(gathered, pak))
     _write(results[1], destination, indent, lambda: _behaviours(gathered, pak))
+    _write(results[2], destination, indent, lambda: _attributes(gathered, pak))
     return results
 
 
@@ -104,7 +118,11 @@ def _sources(source: bytes, tree: Tree, pak: Pak | None) -> _Sources:
             "No packed asset blob matching this bundle, so the map files and "
             "the behaviour catalogue could not be read."
         )
-    return _Sources(assets=assets, typedefs=read_typedefs(tree))
+    return _Sources(
+        assets=assets,
+        typedefs=read_typedefs(tree),
+        shown=find_scene_animations(tree),
+    )
 
 
 def _write(
@@ -141,7 +159,9 @@ def _maps(gathered: _Sources, pak: Pak | None) -> tuple[dict[str, Any], int]:
     problems: dict[str, str] = {}
     for asset in sorted(_map_files(gathered.assets), key=lambda one: one.id):
         try:
-            found = read_map(pak.read(asset), gathered.typedefs, art)
+            found = read_map(
+                pak.read(asset), gathered.typedefs, art, gathered.shown
+            )
         except BROKEN as error:
             problems[asset.id] = f"{type(error).__name__}: {error}"
             continue
@@ -232,6 +252,10 @@ def _actor_payload(one: Any) -> dict[str, Any]:
         "typeName": one.type_name,
         "spriteId": one.sprite_id,
         "spriteName": one.sprite_name,
+        # Named for its source. Every other field on this row is what the map
+        # file states; this one is what the map's compiled behaviour does, and a
+        # key called `animation` would read as the file having said so.
+        "animationFromCode": list(one.animations),
     }
 
 
@@ -309,6 +333,34 @@ def _snippet_payload(one: Behaviour) -> dict[str, Any]:
             for held in one.blocks
         ],
     }
+
+
+def _attributes(gathered: _Sources, pak: Pak | None) -> tuple[list[Any], int]:
+    """Every attribute the engine declares, with what it starts as.
+
+    **A starting value is not an extent.** The game grows these while it runs --
+    ``MonsterRespawnTime`` starts 12 long and the bundle indexes slot 468 of it
+    -- so reading one as how long a container is would cut the rest off. The
+    field is called ``startingLength`` for that reason and for no other.
+    """
+    assert pak is not None
+    game = read_mbs(_read(gathered, pak, GAME_FILE), gathered.typedefs).root
+    if not isinstance(game, dict):
+        raise ExtractionError("The game file's root is not a record.")
+    payload = [
+        {
+            "key": one["key"],
+            "starts": one["value"],
+            **(
+                {"startingLength": len(one["value"])}
+                if isinstance(one["value"], list)
+                else {}
+            ),
+        }
+        for one in game["gameAttributes"] or []
+        if isinstance(one, dict)
+    ]
+    return payload, len(payload)
 
 
 def _read(gathered: _Sources, pak: Pak, path: str) -> bytes:

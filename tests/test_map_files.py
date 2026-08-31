@@ -22,6 +22,7 @@ from idleonwikibot.core.extract.maps import Map, read_map
 from idleonwikibot.core.extract.mbs_resources import Catalogue, read_catalogue
 from idleonwikibot.core.extract.mbs_types import Typedefs, read_typedefs
 from idleonwikibot.core.extract.pak import Pak
+from idleonwikibot.core.extract.scene_animations import find_scene_animations
 from idleonwikibot.core.extract.scenes import read_scenes
 from idleonwikibot.core.store.archive import Archive
 
@@ -57,16 +58,19 @@ def capture() -> Capture:
         pak = Pak(data=path.read_bytes(), origin=entry.label)
         if not pak.matches(assets):
             continue
-        typedefs = read_typedefs(parse(source))
+        tree = parse(source)
+        typedefs = read_typedefs(tree)
         catalogue = read_catalogue(_read(assets, pak, "resources.mbs"), typedefs)
         art = catalogue.art()
+        shown = find_scene_animations(tree)
         return Capture(
             label=entry.label,
             assets=assets,
             typedefs=typedefs,
             catalogue=catalogue,
             maps=[
-                read_map(pak.read(one), typedefs, art) for one in _map_files(assets)
+                read_map(pak.read(one), typedefs, art, shown)
+                for one in _map_files(assets)
             ],
             behaviours=read_behaviours(
                 _read(assets, pak, "behaviors.mbs"), typedefs
@@ -181,6 +185,45 @@ def test_a_declared_animation_id_is_the_number_in_its_filename(
         if declared - have:
             missing.append((sprite.id, sorted(declared - have)[:4]))
     assert missing == []
+
+
+def test_almost_every_animation_a_map_names_is_one_its_actor_has(
+    capture: Capture,
+) -> None:
+    # The join is on the instance number, and this is what checks it rather
+    # than assuming it. A handful do not join, and both shapes are understood:
+    # a scene can call `getActor(n)` on an actor it makes while it runs rather
+    # than one the map file placed, and one call names an animation no sprite
+    # in the game has. Neither is drawn -- the renderer falls back and counts
+    # it. What this pins is the *size*: if it grows, the join has drifted, and
+    # a drifted join puts a real name on the wrong picture.
+    wrong = []
+    named = 0
+    for found in capture.maps:
+        for actor in found.actors:
+            sprite = capture.catalogue.sprites.get(actor.sprite_id or -1)
+            if sprite is None or not actor.animations:
+                continue
+            named += 1
+            have = {one.name for one in sprite.animations}
+            wrong += [
+                (found.name, actor.name, name)
+                for name in actor.animations
+                if name not in have
+            ]
+    assert len(wrong) * 20 < named, wrong
+
+
+def test_most_things_on_a_map_are_given_a_picture_by_its_own_code(
+    capture: Capture,
+) -> None:
+    # Not a threshold anybody chose: it is the difference between a map drawn
+    # as itself and a map drawn as one repeated picture per actor type. If a
+    # build ever moves these calls somewhere this route does not look, the
+    # pictures go quietly wrong and only this says so.
+    settled = sum(one.settled for one in capture.maps)
+    total = sum(len(one.actors) for one in capture.maps)
+    assert settled > total // 3
 
 
 def test_a_behaviour_numbers_its_attributes_within_itself(capture: Capture) -> None:

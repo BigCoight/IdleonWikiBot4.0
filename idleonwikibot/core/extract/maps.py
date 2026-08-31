@@ -14,10 +14,10 @@ positions that all look plausible.
 
 **The file does not say which animation an instance shows.** An actor instance
 carries a position, a scale, an angle, a layer and an order within that layer,
-and nothing about its appearance beyond which actor type it is. The actor type
-names one sprite and the sprite names its animations, so a map can say *what*
-stands somewhere and cannot say which frame of it. Anything that draws one has
-to say so.
+and nothing about its appearance beyond which actor type it is. The map's own
+compiled behaviour does say it -- :mod:`extract.scene_animations` reads it -- and
+that is a **different source**, so it arrives on :attr:`Actor.animations` and
+never on a field that reads as something the map file states.
 
 The engine allows joints, terrain and terrain regions in a scene and this build
 uses none of them. They are counted rather than dropped, so a build that starts
@@ -73,10 +73,20 @@ class Actor:
     #: not in the resource table, which is said rather than filled in.
     sprite_id: int | None = None
     sprite_name: str = ""
+    #: Which of that sprite's animations the map's own **code** puts on this
+    #: instance -- not something the map file states. Empty where nothing names
+    #: one; more than one where the call that names it is conditional, and both
+    #: are kept because the game chooses between them while it runs.
+    animations: tuple[str, ...] = ()
 
     @property
     def resolved(self) -> bool:
         return self.sprite_id is not None
+
+    @property
+    def settled(self) -> bool:
+        """Whether exactly one animation is named for this instance."""
+        return len(self.animations) == 1
 
 
 @dataclass(frozen=True, slots=True)
@@ -189,8 +199,18 @@ class Map:
         """How many actors reach a sprite through the resource table."""
         return sum(1 for actor in self.actors if actor.resolved)
 
+    @property
+    def settled(self) -> int:
+        """How many actors have exactly one animation named by the map's code."""
+        return sum(1 for actor in self.actors if actor.settled)
 
-def read_map(blob: bytes, typedefs: Typedefs, art: dict[int, Art]) -> Map:
+
+def read_map(
+    blob: bytes,
+    typedefs: Typedefs,
+    art: dict[int, Art],
+    shown: dict[int, dict[int, tuple[str, ...]]] | None = None,
+) -> Map:
     """Decode one ``scene-<id>.mbs``.
 
     Args:
@@ -199,6 +219,12 @@ def read_map(blob: bytes, typedefs: Typedefs, art: dict[int, Art]) -> Map:
         art: What each actor type draws itself with, from
             :meth:`extract.mbs_resources.Catalogue.art`. An actor type absent
             from it gives an actor with no sprite, said rather than guessed.
+        shown: ``scene id -> instance id -> animation names``, from the maps'
+            own compiled behaviour (:mod:`extract.scene_animations`). Keyed by
+            scene rather than handed this map's share, because which scene this
+            is only becomes known once the file has been read. Omit it and every
+            actor comes back with no animation, which is what the file alone
+            says.
 
     Raises:
         MbsError: If the file is not a scene, or cannot be read.
@@ -223,7 +249,10 @@ def read_map(blob: bytes, typedefs: Typedefs, art: dict[int, Art]) -> Map:
         format=root["format"],
         backdrop=_backdrop(root["layers"] or []),
         layers=tuple(_layer(one) for one in root["layers"] or [] if _is_layer(one)),
-        actors=tuple(_actor(one, art) for one in root["actorInstances"] or []),
+        actors=tuple(
+            _actor(one, art, (shown or {}).get(root["id"], {}))
+            for one in root["actorInstances"] or []
+        ),
         regions=tuple(_region(one) for one in root["regions"] or []),
         behaviours=tuple(_behaviour(one) for one in root["snippets"] or []),
         unmodelled=tuple((name, len(root[name] or [])) for name in UNMODELLED),
@@ -259,7 +288,9 @@ def _layer(one: dict[str, Any]) -> Layer:
     )
 
 
-def _actor(one: dict[str, Any], art: dict[int, Art]) -> Actor:
+def _actor(
+    one: dict[str, Any], art: dict[int, Art], shown: dict[int, tuple[str, ...]]
+) -> Actor:
     drawn = art.get(one["id"])
     return Actor(
         type_id=one["id"],
@@ -277,6 +308,7 @@ def _actor(one: dict[str, Any], art: dict[int, Art]) -> Actor:
         type_name="" if drawn is None else drawn.name,
         sprite_id=None if drawn is None else drawn.sprite_id,
         sprite_name="" if drawn is None else drawn.sprite_name,
+        animations=shown.get(one["aid"], ()),
     )
 
 

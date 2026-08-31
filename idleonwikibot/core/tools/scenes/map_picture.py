@@ -8,15 +8,19 @@ background each layer draws and in what order; every actor's position, scale,
 angle, layer and order within that layer; every region's outline. All of it is
 read at the address the engine's own type declarations put it at.
 
-**Not from the file, and marked as such.** *Which picture an actor shows.* An
-actor instance names an actor type and nothing else, the actor type names one
-sprite, and the sprite has up to 121 animations -- so every instance of a type is
-drawn here as that sprite's declared **default animation, frame 0**, and every
-``NPCs`` on a map therefore comes out as the same NPC. The game decides the rest
-at run time from code this does not read. The count is printed with the picture:
-a map drawn from 17 actors of 4 types shows 4 different pictures, and knowing
-that is the difference between reading the render as the map and reading it as
-the map's layout.
+**From the game's code, not the file, and counted separately.** *Which picture
+an actor shows.* An actor instance names an actor type and nothing else, so the
+picture comes from the map's own compiled behaviour --
+``c.getActor(7).setAnimation("Furnace")`` -- read by
+:mod:`extract.scene_animations`. Three things can happen, and the page says how
+many of each:
+
+* the code names one animation, and that is what is drawn;
+* the code names two, because the call is conditional -- the first is drawn and
+  the other is listed, since the game chooses between them while it runs;
+* nothing names one, and the sprite's **declared default** is drawn instead. That
+  is what the engine starts an actor on and not a statement about this instance,
+  so it is counted apart from the rest.
 
 Nothing is invented to fill a hole. An actor whose sprite ships no sheet is left
 out and counted, which is the one thing a picture cannot say for itself.
@@ -30,15 +34,22 @@ from dataclasses import dataclass, field
 from pathlib import Path
 
 from PIL import Image, ImageDraw
+from tree_sitter import Tree
 
 from idleonwikibot import paths
 from idleonwikibot.core.export.images import Source, from_pak
 from idleonwikibot.core.extract.locate import parse
 from idleonwikibot.core.extract.manifest import Asset, read_manifest
 from idleonwikibot.core.extract.maps import Actor, Map, read_map
-from idleonwikibot.core.extract.mbs_resources import Catalogue, read_catalogue
+from idleonwikibot.core.extract.mbs_resources import (
+    Animation,
+    Catalogue,
+    Sprite,
+    read_catalogue,
+)
 from idleonwikibot.core.extract.mbs_types import Typedefs, read_typedefs
 from idleonwikibot.core.extract.pak import Pak
+from idleonwikibot.core.extract.scene_animations import find_scene_animations
 from idleonwikibot.core.sprites.grid import Grid
 from idleonwikibot.core.store.archive import Archive
 from idleonwikibot.core.store.entry import VersionEntry
@@ -47,9 +58,19 @@ from idleonwikibot.core.store.entry import VersionEntry
 REPORT = paths.REPORTS_ROOT / "maps.md"
 PICTURES = paths.REPORTS_ROOT / "maps"
 
-#: The map drawn by default: the one the scoping pass used, and a town, so it
-#: has more kinds of actor on it than a corridor does.
-DEFAULT_MAP = "GrasslandaTown"
+#: The maps drawn by default: one town per world. A town has more kinds of
+#: thing on it than a corridor does, and being recognisable is the point --
+#: these are what a person compares against the game to see whether the reading
+#: is right.
+DEFAULT_MAPS = (
+    "GrasslandaTown",
+    "zDesertaTown",
+    "ySnowaTown",
+    "xSpaceaaTown",
+    "wLavaaTown",
+    "vSpiritaTown",
+    "uAquaaTown",
+)
 
 #: Region outlines, drawn over everything so they can be seen at all.
 REGION_COLOUR = (255, 64, 64, 200)
@@ -62,9 +83,9 @@ LABEL_COLOUR = (16, 16, 16, 255)
 LABEL_BACKING = (255, 255, 255, 190)
 BANNER_HEIGHT = 22
 BANNER = (
-    "Positions, scales, layers and regions are the file's. Each actor is drawn "
-    "as its sprite's default animation -- the file states no picture per "
-    "instance."
+    "Positions, scales, layers and regions are the map file's. Pictures are what "
+    "the map's own code puts on each actor; where it names none, the sprite's "
+    "default is drawn instead."
 )
 
 
@@ -76,16 +97,26 @@ class Drawn:
     actors: int = 0
     #: Actors whose sprite ships no sheet for its default animation.
     missing: dict[str, str] = field(default_factory=dict)
-    #: Actor type name -> how many instances got the same picture, and which
-    #: animation that is. Every instance of a type shares one, which is the
-    #: whole of what the file cannot say.
-    repeated: dict[str, tuple[int, str]] = field(default_factory=dict)
+    #: Actors drawn as an animation the map's own code names for them.
+    from_code: int = 0
+    #: Actors drawn as their sprite's default, because nothing names one.
+    from_default: int = 0
+    #: ``actor name -> the animation named for it that its sprite has not got``.
+    #: A scene can call `getActor(n)` on an actor it makes while it runs rather
+    #: than one the map file placed, so a name can arrive for the wrong thing.
+    #: Drawn as the default, and never as a name that does not fit.
+    unmatched: dict[str, tuple[str, ...]] = field(default_factory=dict)
+    #: ``actor name -> the animations named for it``, where more than one is.
+    conditional: dict[str, tuple[str, ...]] = field(default_factory=dict)
+    #: ``actor name -> the animation it was drawn as``, for the page.
+    drawn_as: dict[str, str] = field(default_factory=dict)
     backgrounds: int = 0
     regions: int = 0
 
     @property
-    def types(self) -> int:
-        return len(self.repeated)
+    def settled(self) -> int:
+        """Actors whose picture the game's own code states outright."""
+        return self.from_code - len(self.conditional)
 
 
 def render(found: Map, catalogue: Catalogue, read: Source) -> Drawn:
@@ -157,11 +188,14 @@ def _paste_actor(
     read: Source,
     drawn: Drawn,
 ) -> None:
-    """Draw one actor as its sprite's default animation, frame 0."""
+    """Draw one actor, as its code names it or as its sprite's default."""
     sprite = catalogue.sprites.get(actor.sprite_id or -1)
-    animation = None if sprite is None else sprite.animation(sprite.default_animation)
-    if sprite is None or animation is None:
+    if sprite is None:
         drawn.missing[actor.name] = "the resource table has no sprite for this type"
+        return
+    animation = _chosen(sprite, actor, drawn)
+    if animation is None:
+        drawn.missing[actor.name] = "no animation of its sprite could be found"
         return
     stem = f"assets/graphics/1x/sprite-{sprite.id}-{animation.id}.png"
     sheet = _picture(stem, read)
@@ -180,9 +214,27 @@ def _paste_actor(
         frame = frame.rotate(-actor.angle, expand=True)
     canvas.alpha_composite(frame, (actor.x, actor.y))
     drawn.actors += 1
-    key = actor.type_name or str(actor.type_id)
-    seen, _drawn_as = drawn.repeated.get(key, (0, animation.name))
-    drawn.repeated[key] = (seen + 1, animation.name)
+    drawn.drawn_as[actor.name] = animation.name
+
+
+def _chosen(sprite: Sprite, actor: Actor, drawn: Drawn) -> Animation | None:
+    """The animation to draw, and which of the two ways it was decided.
+
+    The map's own code first. Its default only where nothing names one, and
+    counted apart -- the default is what the engine starts an actor on, not
+    something anybody said about this instance.
+    """
+    for name in actor.animations:
+        for one in sprite.animations:
+            if one.name == name:
+                drawn.from_code += 1
+                if len(actor.animations) > 1:
+                    drawn.conditional[actor.name] = actor.animations
+                return one
+    if actor.animations:
+        drawn.unmatched[actor.name] = actor.animations
+    drawn.from_default += 1
+    return sprite.animation(sprite.default_animation)
 
 
 def _outline_regions(canvas: Image.Image, found: Map, drawn: Drawn) -> None:
@@ -232,17 +284,43 @@ def _picture(identifier: str, read: Source) -> Image.Image | None:
         return None
 
 
-def note(found: Map, drawn: Drawn, picture: Path, version: str) -> str:
-    """The page beside the picture, saying what is in it and what is not."""
-    repeated = sorted(drawn.repeated.items(), key=lambda one: -one[1][0])
+def page(drawings: list[tuple[Map, Drawn, Path]], version: str) -> str:
+    """The whole page: what every drawing shares, then one section each."""
     lines = [
-        f"# {found.name}, drawn from its own file",
+        "# Maps, drawn from their own files",
         "",
-        f"`scene-{found.id}.mbs` on **{version}**, {found.width} by {found.height}.",
+        f"**{version}**, written by `core.tools.scenes.map_picture`; do not "
+        "hand-edit. Each picture below is built from the map file alone, except "
+        "for which animation each thing is drawn as -- that comes from the "
+        "map's own compiled behaviour, and every section counts how many of its "
+        "actors it reached.",
+        "",
+        "| Map | Actors | Named by its code | On a default | Regions |",
+        "| --- | ---: | ---: | ---: | ---: |",
+    ]
+    for found, drawn, _picture in drawings:
+        lines.append(
+            f"| `{found.name}` | {len(found.actors)} | {drawn.settled} | "
+            f"{drawn.from_default} | {drawn.regions} |"
+        )
+    lines.append("")
+    for found, drawn, picture in drawings:
+        lines += note(found, drawn, picture)
+    return "\n".join(lines)
+
+
+def note(found: Map, drawn: Drawn, picture: Path) -> list[str]:
+    """One map's section: the picture, then what is in it and what is not."""
+    lines = [
+        "---",
+        "",
+        f"## {found.name}",
+        "",
+        f"`scene-{found.id}.mbs`, {found.width} by {found.height}.",
         "",
         f"![{found.name}]({picture.parent.name}/{picture.name})",
         "",
-        "## Placed from the file",
+        "### Placed from the file",
         "",
         f"- **{drawn.actors} of {len(found.actors)} actors**, each at the `x` and "
         "`y` its record states, at its own scale and angle.",
@@ -252,21 +330,52 @@ def note(found: Map, drawn: Drawn, picture: Path, version: str) -> str:
         "their points put them.",
         "- the colour behind everything, from the map's own backdrop.",
         "",
-        "## Not from the file",
+        "### Not from the file: which picture each actor shows",
         "",
-        "**Which picture each actor shows.** An actor instance names an actor "
-        "type and nothing else, so every instance here is drawn as that type's "
-        "sprite's declared default animation, frame 0. That is what the engine "
-        "starts an actor on and not what the game ends up showing: "
-        f"{drawn.actors} actors on this map are {drawn.types} different "
-        "pictures.",
+        "An actor instance names an actor type and nothing else. The picture "
+        "comes from the map's own compiled behaviour -- "
+        "`c.getActor(7).setAnimation(\"Furnace\")` -- which is a different "
+        "source and is counted as one.",
         "",
-        "| Actor type | Instances | All drawn as |",
-        "| --- | ---: | --- |",
+        "| | |",
+        "| --- | ---: |",
+        f"| named outright by the map's code | {drawn.settled} |",
+        f"| named twice, because the call is conditional | "
+        f"{len(drawn.conditional)} |",
+        f"| nothing names one, so the sprite's default is drawn | "
+        f"{drawn.from_default - len(drawn.unmatched)} |",
+        f"| named something this actor's sprite has not got | "
+        f"{len(drawn.unmatched)} |",
+        "",
     ]
-    for name, (count, animation) in repeated:
-        lines.append(f"| `{name}` | {count} | `{animation}` |")
-    lines += ["", "## Left out", ""]
+    if drawn.unmatched:
+        lines += [
+            "A scene can call `getActor(n)` on an actor it makes while it runs "
+            "rather than one the map file placed, so a name can arrive for "
+            "something else. These are drawn as their default instead:",
+            "",
+            *[
+                f"- `{name}` -- named {' or '.join(f'`{one}`' for one in names)}, "
+                "which its sprite has not got"
+                for name, names in sorted(drawn.unmatched.items())
+            ],
+            "",
+        ]
+    if drawn.conditional:
+        lines += [
+            "The conditional ones are drawn as the first candidate and the "
+            "other is listed. Which it is depends on the state of the game:",
+            "",
+            *[
+                f"- `{name}` -- {' or '.join(f'`{one}`' for one in names)}"
+                for name, names in sorted(drawn.conditional.items())
+            ],
+            "",
+        ]
+    lines += ["| Actor | Drawn as |", "| --- | --- |"]
+    for name, animation in drawn.drawn_as.items():
+        lines.append(f"| `{name}` | `{animation}` |")
+    lines += ["", "### Left out", ""]
     if not drawn.missing:
         lines.append("Nothing. Every actor the file lists is in the picture.")
     else:
@@ -275,13 +384,17 @@ def note(found: Map, drawn: Drawn, picture: Path, version: str) -> str:
         for name, why in sorted(drawn.missing.items()):
             lines.append(f"| `{name}` | {why} |")
     lines.append("")
-    return "\n".join(lines) + "\n"
+    return lines
 
 
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--version", default="")
-    parser.add_argument("--map", default=DEFAULT_MAP)
+    parser.add_argument(
+        "--map",
+        default=",".join(DEFAULT_MAPS),
+        help="Comma-separated map names. Defaults to one town per world.",
+    )
     parser.add_argument("--out", type=Path, default=REPORT)
     parser.add_argument("--pictures", type=Path, default=PICTURES)
     arguments = parser.parse_args(argv)
@@ -291,20 +404,28 @@ def main(argv: list[str] | None = None) -> int:
     source = archive.read_bundle(entry.sha256)
     assets = read_manifest(source)
     pak = Pak(data=archive.pak_path(entry.sha256).read_bytes(), origin=entry.label)
-    typedefs = read_typedefs(parse(source))
+    tree = parse(source)
+    typedefs = read_typedefs(tree)
     catalogue = read_catalogue(_packed(assets, pak, "resources.mbs"), typedefs)
-    found = _map_named(assets, pak, typedefs, catalogue, arguments.map)
+    wanted = [one.strip() for one in arguments.map.split(",") if one.strip()]
+    maps = _maps_named(assets, pak, typedefs, catalogue, tree, wanted)
 
-    drawn = render(found, catalogue, from_pak(pak, assets))
+    read = from_pak(pak, assets)
     arguments.pictures.mkdir(parents=True, exist_ok=True)
-    picture = arguments.pictures / f"{found.name}.png"
-    drawn.picture.save(picture)
+    drawings = []
+    for found in maps:
+        drawn = render(found, catalogue, read)
+        picture = arguments.pictures / f"{found.name}.png"
+        drawn.picture.save(picture)
+        drawings.append((found, drawn, picture))
+        print(
+            f"{found.name}: {drawn.actors} of {len(found.actors)} actors drawn, "
+            f"{drawn.settled} named by the map's code, {drawn.from_default} on "
+            f"their sprite's default -> {picture}"
+        )
     arguments.out.parent.mkdir(parents=True, exist_ok=True)
-    arguments.out.write_text(note(found, drawn, picture, entry.label), encoding="utf-8")
-    print(
-        f"{found.name}: {drawn.actors} of {len(found.actors)} actors drawn as "
-        f"{drawn.types} pictures, {drawn.regions} regions -> {picture}"
-    )
+    arguments.out.write_text(page(drawings, entry.label), encoding="utf-8")
+    print(f"-> {arguments.out}")
     return 0
 
 
@@ -326,29 +447,40 @@ def _entry(archive: Archive, label: str) -> VersionEntry:
     return entries[-1]
 
 
-def _map_named(
+def _maps_named(
     assets: list[Asset],
     pak: Pak,
     typedefs: Typedefs,
     catalogue: Catalogue,
-    wanted: str,
-) -> Map:
-    """The map with this name, found by decoding until one answers to it.
+    tree: Tree,
+    wanted: list[str],
+) -> list[Map]:
+    """The maps with these names, in the order they were asked for.
+
+    Every map file is decoded, because a map is asked for by name and its name
+    is inside it. That is 161 files and under a second.
 
     Raises:
-        SystemExit: If no map is called that.
+        SystemExit: If any of the names is not a map in this capture.
     """
     art = catalogue.art()
+    shown = find_scene_animations(tree)
+    found: dict[str, Map] = {}
     for asset in assets:
         name = asset.name
         if not asset.id.endswith(".mbs") or not name.startswith("scene-"):
             continue
         if not name.removeprefix("scene-").isdigit():
             continue
-        found = read_map(pak.read(asset), typedefs, art)
-        if found.name == wanted:
-            return found
-    raise SystemExit(f"No map in this capture is called {wanted!r}.")
+        one = read_map(pak.read(asset), typedefs, art, shown)
+        found[one.name] = one
+    missing = [one for one in wanted if one not in found]
+    if missing:
+        raise SystemExit(
+            f"No map in this capture is called {', '.join(missing)}. "
+            f"There are {len(found)} of them."
+        )
+    return [found[one] for one in wanted]
 
 
 def _packed(assets: list[Asset], pak: Pak, name: str) -> bytes:
