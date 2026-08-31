@@ -291,7 +291,7 @@ class TestWritingTheGifs:
             wide.putpixel((x, 10), (255, 0, 0, 255))
         narrow = Image.new("RGBA", (20, 20), (0, 0, 0, 0))
         narrow.putpixel((10, 10), (255, 0, 0, 255))
-        cropped = animate._framed([wide, narrow])
+        cropped = animate.framed([wide, narrow])
         assert cropped[0].size == cropped[1].size
 
     def test_three_gifs_are_written_and_they_open(self, tmp_path: Path) -> None:
