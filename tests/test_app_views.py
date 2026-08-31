@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import ast
 import gzip
+import io
 import json
 from pathlib import Path
 from typing import Any
@@ -337,6 +338,96 @@ class TestTheBrowsersDefaultToTheNewestBuild:
         found = views.releases(self._archive(tmp_path))
         assert [(r.base, r.count) for r in found] == [("1.20", 2), ("1.19", 1)]
         assert found[0].newest.label == "1.20b"
+
+
+# ----------------------------------------------------------------------
+# the third pane
+
+
+def _real_png(size: tuple[int, int], colour: tuple[int, int, int, int]) -> bytes:
+    """A picture Pillow can actually open, unlike `PNG_BYTES`.
+
+    `PNG_BYTES` is a header and an IHDR -- enough for `png_dimensions`, which
+    is all `_viewable` needs, and not enough to decode.
+    """
+    from PIL import Image
+
+    out = io.BytesIO()
+    Image.new("RGBA", size, colour).save(out, format="PNG")
+    return out.getvalue()
+
+
+def _redrawn(
+    tmp_path: Path,
+    monkeypatch: pytest.MonkeyPatch,
+    was: bytes,
+    now: bytes,
+) -> views.AssetPreview:
+    """One redrawn picture, previewed off a temporary archive."""
+    monkeypatch.setattr(views, "image_cache", lambda: ImageCache(tmp_path / "cache"))
+    old = [_asset("assets/data/Thing.png", "IMAGE", "ee11")]
+    new = [_asset("assets/data/Thing.png", "IMAGE", "ff22")]
+    seed(tmp_path, "1.18", manifest=MANIFEST, assets=old)
+    archive = seed(tmp_path, "1.19", manifest=MANIFEST, assets=new)
+    archive.blobs.add("ee11", ".png", gzip.compress(was))
+    archive.blobs.add("ff22", ".png", gzip.compress(now))
+    return views.changelog_context(archive, "1.18", "1.19").asset_previews[0]
+
+
+def test_a_same_size_pair_gets_a_third_pane_and_a_count(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    # The two panes above say a picture was redrawn and nothing about what the
+    # artist did to it. On `sprite-32-0.png` that is 134 changed pixels in a
+    # 390x650 sheet, which nobody finds by looking at two copies of the sheet.
+    preview = _redrawn(
+        tmp_path,
+        monkeypatch,
+        _real_png((4, 4), (0, 0, 0, 255)),
+        _real_png((4, 4), (255, 255, 255, 255)),
+    )
+    assert preview.aligned
+    assert preview.diff_src == "/diff/ee11/ff22.png"
+    assert "16 of 16 pixels differ" in preview.pixels
+
+
+def test_a_resized_pair_says_it_cannot_be_aligned_and_shows_nothing(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    """The picture does not lie.
+
+    Stretching one side to match draws a difference across the whole picture,
+    and a diff that is wrong everywhere is worse than none because it looks
+    like an answer. One redrawn pair in nineteen on 1.20b -> 1.20d is resized
+    and it must not be the one that lies.
+    """
+    preview = _redrawn(
+        tmp_path,
+        monkeypatch,
+        _real_png((4, 4), (0, 0, 0, 255)),
+        _real_png((6, 6), (0, 0, 0, 255)),
+    )
+    assert not preview.aligned
+    assert preview.diff_src is None
+    assert "4x4" in preview.pixels and "6x6" in preview.pixels
+
+
+def test_a_pair_with_only_one_side_here_gets_no_pane_and_no_claim(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    # `aligned` stays True: nothing was found to be unalignable, there is
+    # simply nothing to compare. Saying "cannot be aligned" here would be a
+    # different and wrong reason.
+    monkeypatch.setattr(views, "image_cache", lambda: ImageCache(tmp_path / "cache"))
+    old = [_asset("assets/data/Thing.png", "IMAGE", "ee11")]
+    new = [_asset("assets/data/Thing.png", "IMAGE", "ff22")]
+    seed(tmp_path, "1.18", manifest=MANIFEST, assets=old)
+    archive = seed(tmp_path, "1.19", manifest=MANIFEST, assets=new)
+    archive.blobs.add("ff22", ".png", gzip.compress(_real_png((4, 4), (0, 0, 0, 255))))
+    preview = views.changelog_context(archive, "1.18", "1.19").asset_previews[0]
+    assert preview.diff_src is None
+    assert preview.pixels == ""
+    assert preview.aligned
 
 
 def test_a_files_name_heads_its_entry_and_cannot_wrap_below_its_pictures(

@@ -35,6 +35,7 @@ from jinja2 import Environment, FileSystemLoader, select_autoescape
 
 from idleonwikibot import paths
 from idleonwikibot.core.app import build_status, commands, runner, views
+from idleonwikibot.core.diff import pictures
 from idleonwikibot.core.extract.images import NotAnImage
 from idleonwikibot.core.store.archive import ARCHIVE_ROOT, Archive, MissingArtefact
 from idleonwikibot.core.store.entry import Artefact
@@ -163,6 +164,8 @@ class Handler(BaseHTTPRequestHandler):
             self._command_page(archive, [unquote(p) for p in parts[1:]])
         elif parts[0] == "blob" and len(parts) == 2:
             self._blob(archive, parts[1])
+        elif parts[0] == "diff" and len(parts) == 3:
+            self._picture_diff(archive, parts[1], parts[2])
         else:
             self._send(HTTPStatus.NOT_FOUND, "text/plain; charset=utf-8", b"Not found.")
 
@@ -447,6 +450,41 @@ class Handler(BaseHTTPRequestHandler):
             return
         content_type = mimetypes.guess_type(filename)[0] or "application/octet-stream"
         self._send(HTTPStatus.OK, content_type, data)
+
+    def _picture_diff(self, archive: Archive, old: str, filename: str) -> None:
+        """The third pane for one redrawn picture: where its pixels changed.
+
+        Computed rather than stored, so it cannot be a blob. A route rather
+        than a `data:` URI in the page: eighteen pictures inside one document
+        is about 1.5 MB of base64 that no browser can cache, built again on
+        every page load.
+
+        A pair of different sizes 409s rather than 404s. There is nothing
+        missing -- both pictures are here -- and what cannot be done is laying
+        one over the other; the page says so in words and never asks for this,
+        so reaching it at all means somebody typed the URL.
+        """
+        new, _, suffix = filename.partition(".")
+        suffix = f".{suffix}" if suffix else ""
+        try:
+            cache = views.image_cache()
+            data = pictures.render(
+                picture_bytes(archive, cache, old, suffix),
+                picture_bytes(archive, cache, new, suffix),
+            )
+        except (FileNotFoundError, ValueError, NotAnImage, OSError) as error:
+            if isinstance(error, pictures.Unalignable):
+                self._send(
+                    HTTPStatus.CONFLICT,
+                    "text/plain; charset=utf-8",
+                    str(error).encode("utf-8"),
+                )
+                return
+            self._send(
+                HTTPStatus.NOT_FOUND, "text/plain; charset=utf-8", b"No such pair."
+            )
+            return
+        self._send(HTTPStatus.OK, "image/png", data)
 
     # ------------------------------------------------------------------
 

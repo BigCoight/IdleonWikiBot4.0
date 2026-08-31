@@ -22,6 +22,7 @@ from idleonwikibot.core.app.crossref import (
     rules_reading,
     section_index,
 )
+from idleonwikibot.core.diff import pictures
 from idleonwikibot.core.diff.assets import AssetChange, AssetDiff, diff_assets
 from idleonwikibot.core.diff.changelog import Page, PatchPages
 from idleonwikibot.core.diff.presentation import words
@@ -220,6 +221,17 @@ class AssetPreview:
     #: What to say for a file that is not a picture, or for a picture this
     #: machine cannot unpack. Empty for an image that shows.
     note: str = ""
+    #: The third pane: the newer picture with every changed pixel painted.
+    #: None where there is no pair to compare, or where the two are different
+    #: sizes -- and then :attr:`aligned` is False and :attr:`pixels` says why.
+    diff_src: str | None = None
+    #: What the third pane found. Empty where there is none.
+    pixels: str = ""
+    #: False only where both sides are viewable and cannot be laid over each
+    #: other. **The picture does not lie**: stretching one side to match
+    #: fabricates a difference across the whole of it, so the pane says it
+    #: cannot be aligned instead of showing one.
+    aligned: bool = True
 
     @property
     def is_image(self) -> bool:
@@ -230,6 +242,11 @@ class AssetPreview:
     def shows_companion(self) -> bool:
         """Whether the side-by-side is of something beside the changed file."""
         return self.kind != "IMAGE" and (self.old_viewable or self.new_viewable)
+
+    @property
+    def comparable(self) -> bool:
+        """Whether there are two pictures here at all to put against each other."""
+        return self.old_viewable and self.new_viewable
 
 
 @dataclass(frozen=True, slots=True)
@@ -327,9 +344,25 @@ def _asset_previews(
     for change in redrawn:
         kind = str(new_rows.get(change.id, {}).get("kind", "IMAGE"))
         if kind == "IMAGE":
-            previews.append(_image_preview(archive, change, label))
+            previews.append(
+                _third_pane(
+                    archive,
+                    _image_preview(archive, change, label),
+                    Path(change.id).suffix,
+                )
+            )
         elif Path(change.id).suffix == FONT_METRICS:
-            previews.append(_font_preview(archive, change, kind, old_rows, new_rows))
+            # The companion glyph sheet is what is shown, so it is the pair
+            # the third pane compares -- and on the three fonts this patch
+            # only respaced it finds nothing moved, which is the note beside
+            # it said a second way.
+            previews.append(
+                _third_pane(
+                    archive,
+                    _font_preview(archive, change, kind, old_rows, new_rows),
+                    ".png",
+                )
+            )
         else:
             previews.append(_unrenderable_preview(change, kind, sections))
     return previews
@@ -496,6 +529,50 @@ def _unrenderable_preview(
             f"{named} changed: {kind.lower()} data with no parser. "
             f"{_size_sentence(change)} What moved inside it cannot be shown."
         ),
+    )
+
+
+def _third_pane(
+    archive: Archive, preview: AssetPreview, suffix: str
+) -> AssetPreview:
+    """One preview, with the third pane it can honestly carry.
+
+    The side-by-side says a picture was redrawn and nothing about what the
+    artist did to it. On `sprite-32-0.png` that is **134 changed pixels in a
+    390x650 sheet** -- a change nobody finds by looking at two copies of the
+    sheet, and the case this pane exists for.
+
+    **A pair that is not the same size gets no pane**, and says so. One case
+    in nineteen on 1.20b -> 1.20d, `font-734.png` at 970x1274 against
+    1024x1348, and it is the one that must not lie: scaling one side to match
+    would draw a difference across the whole picture.
+
+    The count is computed here and the picture is drawn by the `/diff` route,
+    which is 0.24s across all 23 pairs of one patch against a page that takes
+    2.66s to build -- and eighteen pictures inlined as `data:` URIs would be
+    1.5 MB of base64 in one document that nothing could cache.
+    """
+    if not preview.comparable:
+        return preview
+    old_digest = str(preview.old_src).rsplit("/", 1)[-1].rsplit(".", 1)[0]
+    new_digest = str(preview.new_src).rsplit("/", 1)[-1].rsplit(".", 1)[0]
+    cache = image_cache()
+    try:
+        found = pictures.compare(
+            picture_bytes(archive, cache, old_digest, suffix),
+            picture_bytes(archive, cache, new_digest, suffix),
+        )
+    except pictures.Unalignable as error:
+        return replace(preview, aligned=False, pixels=str(error))
+    except (FileNotFoundError, ValueError, NotAnImage, OSError):
+        # `_viewable` decoded both of these a moment ago, so this is a blob
+        # that went away between the two reads. No pane, and no claim about
+        # what is in a picture nothing can open.
+        return preview
+    return replace(
+        preview,
+        diff_src=f"/diff/{old_digest}/{new_digest}{suffix}",
+        pixels=found.describe(),
     )
 
 

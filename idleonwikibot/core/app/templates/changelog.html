@@ -198,7 +198,33 @@ comparisons could not be made -- see below for what each needs.</p>
         {% else %}<p class="dim mono">no copy of the newer one here</p>{% endif %}
         <figcaption>{{ context.changelog.new.label }}</figcaption>
       </figure>
+      {#
+        The third pane. The two above say a picture was redrawn and nothing
+        about what the artist did to it -- 134 changed pixels in a 390x650
+        sheet is not something anybody finds by looking at two copies of the
+        sheet. A pair that is not the same size gets no pane and says so:
+        stretching one side to match would draw a difference across the whole
+        picture, which is a wrong answer that looks like an answer.
+      #}
+      {% if preview.diff_src %}
+      <figure>
+        <button type="button" class="zoom" data-src="{{ preview.diff_src }}"
+                data-label="{{ preview.change.id }} -- what changed">
+          <img src="{{ preview.diff_src }}" alt="Changed pixels of {{ preview.change.id }}">
+        </button>
+        <figcaption>what changed</figcaption>
+      </figure>
+      {% elif not preview.aligned %}
+      <figure class="cannot-align">
+        <p class="warn">Cannot be aligned.</p>
+        <p class="dim">{{ preview.pixels }}</p>
+        <figcaption>what changed</figcaption>
+      </figure>
+      {% endif %}
     </div>
+    {% if preview.pixels and preview.aligned %}
+    <p class="dim mono">{{ preview.pixels }}</p>
+    {% endif %}
     {% endif %}
     {% if preview.note %}<p class="{{ 'warn' if preview.is_image else 'dim' }}">{{ preview.note }}</p>{% endif %}
   </figure>

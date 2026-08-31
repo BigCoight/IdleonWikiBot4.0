@@ -7,6 +7,8 @@ the errors it raises) into the right HTTP response.
 
 from __future__ import annotations
 
+import gzip
+import io
 import json
 import threading
 from collections.abc import Iterator
@@ -227,3 +229,54 @@ def test_a_decision_takes_one_key_and_there_is_no_route_that_takes_a_list(
                 )
             )
         assert refused.value.code == 404, route
+
+
+def _png(size: tuple[int, int], colour: tuple[int, int, int, int]) -> bytes:
+    from PIL import Image
+
+    out = io.BytesIO()
+    Image.new("RGBA", size, colour).save(out, format="PNG")
+    return out.getvalue()
+
+
+def test_the_diff_route_draws_a_third_pane(running_server: str, tmp_path: Path) -> None:
+    """Computed rather than stored, so it cannot be a blob.
+
+    The alternative was eighteen `data:` URIs inside the changelog page --
+    about 1.5 MB of base64 in one document that nothing can cache, rebuilt on
+    every page load.
+    """
+    archive = Archive(tmp_path / "archive")
+    archive.blobs.add("d1", ".png", gzip.compress(_png((4, 4), (0, 0, 0, 255))))
+    archive.blobs.add("d2", ".png", gzip.compress(_png((4, 4), (255, 255, 255, 255))))
+
+    with urlopen(running_server + "/diff/d1/d2.png") as response:
+        assert response.status == 200
+        assert response.headers["Content-Type"] == "image/png"
+        assert response.read().startswith(bytes.fromhex("89504e470d0a1a0a"))
+
+
+def test_the_diff_route_refuses_a_resized_pair_rather_than_stretching_it(
+    running_server: str, tmp_path: Path
+) -> None:
+    """409 and not 404. Nothing is missing -- both pictures are here.
+
+    What cannot be done is laying one over the other, and the page never asks
+    for this pair, so reaching it at all means somebody typed the URL. They
+    get the two sizes and the reason.
+    """
+    archive = Archive(tmp_path / "archive")
+    archive.blobs.add("e1", ".png", gzip.compress(_png((4, 4), (0, 0, 0, 255))))
+    archive.blobs.add("e2", ".png", gzip.compress(_png((6, 6), (0, 0, 0, 255))))
+
+    with pytest.raises(HTTPError) as raised:
+        urlopen(running_server + "/diff/e1/e2.png")
+    assert raised.value.code == 409
+    said = raised.value.read().decode("utf-8")
+    assert "4x4" in said and "6x6" in said
+
+
+def test_an_unknown_diff_pair_is_a_404(running_server: str) -> None:
+    with pytest.raises(HTTPError) as raised:
+        urlopen(running_server + "/diff/nope/alsonope.png")
+    assert raised.value.code == 404

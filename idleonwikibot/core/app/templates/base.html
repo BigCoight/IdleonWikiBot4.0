@@ -702,6 +702,17 @@
     border-radius: var(--radius-sm);
   }
   .side-by-side figcaption { font-size: var(--step--1); color: var(--dim); }
+  /* The third pane where there cannot be one. Given the same box as a
+     picture so the row keeps its shape, and the reason in words -- a reader
+     who sees two panes and a gap concludes the page is broken. */
+  .side-by-side figure.cannot-align {
+    max-width: 220px;
+    border: 1px dashed var(--border);
+    border-radius: var(--radius-sm);
+    padding: var(--s-3);
+    text-align: left;
+  }
+  .side-by-side figure.cannot-align p { font-size: var(--step--1); margin: 0 0 var(--s-2); }
 
   /* The picture is the button. Nothing is drawn around it, so the plate and
      the border below are still the whole of what a reader sees -- but it is a
