@@ -2,36 +2,99 @@
 {% block title %}{{ context.page.title }} {{ context.old_label }} to {{ context.new_label }}{% endblock %}
 {% block content %}
 {% set pair = "old=" ~ context.old_label ~ "&new=" ~ context.new_label %}
+{#
+  A patch page is one subject, the way the wiki's `Changelog/1.19/Items` is.
+  New and changed are different news, so they are two columns rather than one
+  interleaved table; the terminal and the written page keep the interleave,
+  because there the game's own row order is what a reader is following and
+  three passes down one column of text is three chances to lose their place.
+
+  Rows a patch took away are the third kind and get the third group. They sit
+  under `New` rather than beside it: what a patch removed is read after what
+  it brought, and a column of its own for the one gone row on this page would
+  be two thirds of the width saying nothing.
+#}
 <p class="dim"><a href="/changelog?{{ pair }}">&larr; {{ context.old_label }} &rarr; {{ context.new_label }}</a></p>
 
 <h1>{{ context.page.title }}</h1>
 <p class="dim">{{ context.page.category }}{% if context.page.category %} &middot; {% endif %}{{ context.page.summary }}</p>
 
-{% if context.page.rows %}
-<table>
-  <tr><th></th><th>What</th><th>Was</th><th>Is now</th></tr>
-  {% for row in context.page.rows %}
-  <tr>
-    <td class="dim">{% if row.kind != "changed" %}{{ row.kind }}{% endif %}</td>
-    <td colspan="3"><strong>{{ row.heading }}</strong></td>
-  </tr>
-  {% for field in row.fields %}
-  <tr>
-    <td></td>
-    {% if field.note %}
-    <td class="dim" colspan="3">{{ field.label }}</td>
-    {% else %}
-    <td class="dim">{{ field.label }}</td>
-    <td class="mono">{{ field.before }}</td>
-    <td class="mono">{{ field.after }}</td>
-    {% endif %}
-  </tr>
-  {% endfor %}
-  {% if row.hidden %}
-  <tr><td></td><td class="dim" colspan="3">{{ row.hidden }} more field(s), not shown</td></tr>
+{% for note in context.page.notes %}
+<p class="page-note">{{ note.text }}</p>
+{% endfor %}
+
+{% macro line(one) %}
+{#
+  One field, and only the sides it has one on. A row a patch added has no old
+  side at all -- `Sell price: → 1` -- and so does a list element that arrived
+  inside a row that merely changed, which is why this is decided per line and
+  not per row. `(no such field)` is left drawn on both sides on purpose: that
+  is this project's models moving between two captures rather than the game,
+  and it is the one difference a reader has to be able to see.
+#}
+<div class="change">
+  <span class="change-name">{{ one.label }}</span>
+  {% if one.note %}
+  <span class="change-note dim">{{ one.label }}</span>
+  {% else %}
+  <span class="was">{% if one.before != "--" %}<s>{{ one.before }}</s>{% endif %}</span>
+  <span class="arrow" aria-hidden="true">&rarr;</span>
+  <span class="now">{% if one.after != "--" %}{{ one.after }}{% endif %}</span>
+  {% endif %}
+</div>
+{% endmacro %}
+
+{% macro entry(row, open) %}
+<details class="entity"{% if open %} open{% endif %}>
+  <summary>
+    <span class="entity-name">{{ row.title or row.key }}</span>
+    {% if row.title and row.title != row.key %}<span class="entity-key mono dim">{{ row.key }}</span>{% endif %}
+    <span class="entity-count dim">{{ row.fields|length }} field{{ "" if row.fields|length == 1 else "s" }}</span>
+  </summary>
+  {% for where, lines in row.groups %}
+  {% if where %}<h4 class="inside-name">{{ where }}</h4>{% endif %}
+  {% for one in lines %}
+  {% if one.inside %}
+  {# The element is on one side only, so there is nothing to compare it
+     against and what it *is* is the whole of what there is to say. Its own
+     fields are drawn instead of the value, which cut to a line came out
+     severed mid-key. #}
+  <h5 class="inside-name">{{ one.label }}</h5>
+  {% for deeper in one.inside %}{{ line(deeper) }}{% endfor %}
+  {% else %}
+  {{ line(one) }}
   {% endif %}
   {% endfor %}
-</table>
+  {% endfor %}
+  {% if row.hidden %}
+  <p class="dim">{{ row.hidden }} more field(s), left out by the model and counted here.</p>
+  {% endif %}
+</details>
+{% endmacro %}
+
+{% set changed = context.page.rows | selectattr("kind", "equalto", "changed") | list %}
+{% set added = context.page.rows | selectattr("kind", "equalto", "added") | list %}
+{% set removed = context.page.rows | selectattr("kind", "equalto", "removed") | list %}
+
+{% if context.page.rows %}
+<div class="two-up">
+  <section>
+    <h2>Changed <span class="tally">{{ changed|length }}</span></h2>
+    {% if changed %}
+    {% for row in changed %}{{ entry(row, changed|length <= context.open_under) }}{% endfor %}
+    {% else %}<p class="dim">No row that both captures have moved.</p>{% endif %}
+  </section>
+  <section>
+    <h2>New <span class="tally">{{ added|length }}</span></h2>
+    {% if added %}
+    {% for row in added %}{{ entry(row, added|length <= context.open_under) }}{% endfor %}
+    {% else %}<p class="dim">This patch added no rows here.</p>{% endif %}
+    {% if removed %}
+    <h2>Gone <span class="tally">{{ removed|length }}</span></h2>
+    {% for row in removed %}{{ entry(row, removed|length <= context.open_under) }}{% endfor %}
+    {% endif %}
+  </section>
+</div>
 {% endif %}
 
 {% for kind, heading in [("added", "New rules"), ("removed", "Rules gone")] %}

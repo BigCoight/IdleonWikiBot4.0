@@ -236,6 +236,14 @@ class ChangelogContext:
     pages: PatchPages
 
 
+#: Entities in one column before they all start folded. A column of ten open
+#: cards is a page a reader takes in; `AssetRepo` brings 79 new rows to one
+#: column and `ArmoryUpgradeRepo` 29 changed ones, and open, either of those is
+#: a wall with no shape. A folded card still says how many fields are in it, so
+#: nothing is hidden by folding -- only unopened.
+OPEN_UNDER = 10
+
+
 @dataclass(frozen=True, slots=True)
 class PageContext:
     """One repository's or one function's own page."""
@@ -244,6 +252,9 @@ class PageContext:
     pages: PatchPages
     old_label: str
     new_label: str
+    #: See :data:`OPEN_UNDER`. On the context rather than in the template so a
+    #: test can state the rule instead of reading it out of markup.
+    open_under: int = OPEN_UNDER
 
 
 def image_cache() -> ImageCache:

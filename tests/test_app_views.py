@@ -337,6 +337,32 @@ class TestTheBrowsersDefaultToTheNewestBuild:
         assert found[0].newest.label == "1.20b"
 
 
+def test_a_files_name_heads_its_entry_and_cannot_wrap_below_its_pictures(
+    tmp_path: Path,
+) -> None:
+    """The name was a third column beside the two pictures.
+
+    `.side-by-side` wraps, so below about 754px the name dropped underneath
+    them -- where it reads as belonging to the entry above it. A title in the
+    markup above the pictures cannot land below them at any width, which is
+    why this is checked on the order of the document rather than on a
+    stylesheet: a rule can be overridden and a parent cannot follow its child.
+    """
+    from idleonwikibot.core.app.server import _env
+
+    old = [_asset("assets/data/Thing.png", "IMAGE", "p1")]
+    new = [_asset("assets/data/Thing.png", "IMAGE", "p2")]
+    seed(tmp_path, "1.18", manifest=MANIFEST, assets=old)
+    archive = seed(tmp_path, "1.19", manifest=MANIFEST, assets=new)
+    context = views.changelog_context(archive, "1.18", "1.19")
+    html = str(_env.get_template("changelog.html").render(context=context))
+
+    entry = html[html.index('<figure class="redrawn">') :]
+    name = entry.index("assets/data/Thing.png")
+    pictures = entry.index('<div class="side-by-side">')
+    assert name < pictures
+
+
 def test_no_page_in_the_app_asks_the_archive_in_capture_order() -> None:
     """The fifth picker is caught before anybody opens it.
 

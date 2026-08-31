@@ -363,6 +363,102 @@ def test_a_nested_object_names_the_field_that_moved() -> None:
     ]
 
 
+def test_an_element_one_side_only_has_shows_its_own_fields() -> None:
+    # `EnemyRepo.drops` on 1.20b -> 1.20d gained one drop, and the line for it
+    # read `{"item": "Coral5", "chance": 2e-09, "quantity": 1, "kind": "Item",
+    # "q…` -- the whole element cut mid-key, because there is nothing on the
+    # other side to compare it against. What it *is* is the only thing there
+    # is to say, which is decision 165's argument about a new row one level
+    # down.
+    drop = {"item": "Coral5", "chance": 2e-09, "quantity": 1, "kind": "Item",
+            "questLink": None}
+    row = _listed([], [drop])  # type: ignore[list-item]
+    (one,) = row.fields
+    assert one.label == "Elements [0]"
+    assert [(x.label, x.before, x.after) for x in one.inside] == [
+        ("Item", "--", "Coral5"),
+        ("Chance", "--", "2e-09"),
+        ("Quantity", "--", "1"),
+        ("Kind", "--", "Item"),
+    ]
+    # `questLink` is null on a drop nobody linked to a quest. A new row's
+    # empty slots are left out for the same reason.
+    assert "quest" not in " ".join(x.label.lower() for x in one.inside)
+
+
+def test_a_removed_element_shows_what_it_was() -> None:
+    drop = {"item": "Coral5", "chance": 2e-09}
+    row = _listed([drop], [])  # type: ignore[list-item]
+    (one,) = row.fields
+    assert [(x.label, x.before, x.after) for x in one.inside] == [
+        ("Item", "Coral5", "--"),
+        ("Chance", "2e-09", "--"),
+    ]
+
+
+def test_a_value_is_not_opened_past_the_depth_limit() -> None:
+    # Four path segments and no more. Measured over every changed field of
+    # four adjacent capture pairs: 6,532 of 6,570 are scalars and exactly two
+    # reach three containers, both of them `EnemyRepo.drops`. Recursing into
+    # arbitrary structure past that turns one changed row into a page.
+    deep = {"a": [{"b": {"c": "was"}}]}
+    diff = diff_keyed(
+        cards({"A0": {"cardData": deep}}),
+        cards({"A0": {"cardData": {"a": [{"b": {"c": "now"}}]}}}),
+    )
+    (row,) = changelog.data_pages(diff)[0].rows
+    (one,) = row.fields
+    # cardData -> A -> [0] -> B is the fourth segment, and its value is
+    # printed as it stands rather than opened a fifth time.
+    assert one.label == "cardData → A [0] → B"
+    assert one.before == '{"c": "was"}'
+    assert one.after == '{"c": "now"}'
+
+
+def test_fields_group_under_the_first_segment_of_their_path() -> None:
+    # One monster changed in `Details`, `Drops` and `Map data`, and its field
+    # lines all began with one of those three words. The word goes up once.
+    diff = diff_keyed(
+        cards({"A0": {"cardData": {"x1": 1, "displayName": "was"}, "effect": "a"}}),
+        cards({"A0": {"cardData": {"x1": 2, "displayName": "now"}, "effect": "b"}}),
+    )
+    (row,) = changelog.data_pages(diff)[0].rows
+    assert [(where, [one.label for one in lines]) for where, lines in row.groups] == [
+        # A field of the row itself, not of one of its values: no heading. It
+        # keeps the place the model's declaration order gives it.
+        ("", ["Effect"]),
+        ("cardData", ["Display name", "X1"]),
+    ]
+
+
+def test_pages_group_under_the_category_the_repository_declares() -> None:
+    # Sixteen repositories changed on 1.20b -> 1.20d across seven categories;
+    # all 165 changing is what the grouping is for.
+    diff = diff_keyed(
+        {"Cards/CardRepo": {"A0": {"x1": 1}}, "Item/ItemRepo": {"B0": {"x1": 1}}},
+        {"Cards/CardRepo": {"A0": {"x1": 2}}, "Item/ItemRepo": {"B0": {"x1": 2}}},
+    )
+    pages = changelog.build(diff, None, "1.19", "1.20")
+    assert [
+        (where, [one.title for one in group]) for where, group in pages.by_category
+    ] == [("Cards", ["Card"]), ("Item", ["Item"])]
+
+
+def test_the_terminal_rendering_does_not_print_what_is_inside_an_element() -> None:
+    # `FieldLine.inside` is content the app draws and the terminal does not.
+    # The terminal is where a patch is scanned, and a changelog run has to
+    # come out the same as the one before it or nobody can diff two reports.
+    drop = {"item": "Coral5", "chance": 2e-09}
+    row = _listed([], [drop])  # type: ignore[list-item]
+    page = changelog.Page(kind="data", slug="X", title="X", rows=[row], changed=1)
+    text = changelog_render.render_page(page)
+    assert "Elements [0]" in text
+    assert "Coral5" in text  # inside the cut value, not as its own line
+    assert not any(
+        line.strip().startswith("Item:") for line in text.splitlines()
+    )
+
+
 def test_a_long_value_is_cut_around_the_change_and_not_from_the_start() -> None:
     # The beginning of a long value is exactly the part that did not change.
     head = "the same words " * 8
@@ -431,6 +527,7 @@ def _rendered(page: changelog.Page) -> str:
     only two of them are in this module. Reaching the third here rather than
     through a running server is what that keeps possible.
     """
+    from idleonwikibot.core.app import views
     from idleonwikibot.core.app.server import _env
 
     class _Context:
@@ -438,6 +535,7 @@ def _rendered(page: changelog.Page) -> str:
             self.page = page
             self.old_label = "1.19"
             self.new_label = "1.20"
+            self.open_under = views.OPEN_UNDER
 
     return str(_env.get_template("changelog_page.html").render(context=_Context(page)))
 
@@ -453,8 +551,12 @@ def test_the_app_renders_a_new_row_and_a_note() -> None:
     after["A0"] = {**before["A0"], "monster": "mushR"}
     page = changelog.data_pages(diff_keyed(cards(before), cards(after)))[0]
     html = _rendered(page)
-    assert "<strong>Verminous  (Z27)</strong>" in html
-    assert "fm_rat" in html
+    # New and changed are different news, so they are two columns: a row the
+    # patch added is under `New` and the one that moved is under `Changed`.
+    changed, _, new = html.partition("<h2>New")
+    assert "Green Mushroom Card" in changed and "Verminous" not in changed
+    assert "Verminous" in new
+    assert "fm_rat" in new
 
 
 def test_the_app_gives_a_note_the_whole_row() -> None:
@@ -466,7 +568,7 @@ def test_the_app_gives_a_note_the_whole_row() -> None:
     )
     page = changelog.Page(kind="data", slug="CardRepo", title="Card", rows=[row])
     html = _rendered(page)
-    assert '<td class="dim" colspan="3">7 more of 87 elements changed</td>' in html
+    assert '<span class="change-note dim">7 more of 87 elements changed</span>' in html
 
 
 def test_a_branch_prints_its_reads_as_sub_bullets_and_no_maths_line() -> None:

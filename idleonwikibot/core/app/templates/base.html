@@ -144,6 +144,14 @@
     gap: var(--s-6);
     padding: 0 var(--s-5);
     height: 52px;
+    /* The nav is seven links and is what pushed every page 156px wider
+       than a 375px viewport, so every page scrolled sideways -- on a
+       browser window nobody narrows to that, and on a phone always. It
+       scrolls inside its own strip instead: the alternative is wrapping
+       it, and a 52px sticky bar that becomes 100px is the whole top of
+       a small screen spent on navigation. */
+    overflow-x: auto;
+    scrollbar-width: none;
     background: var(--panel);
     border-bottom: 1px solid var(--border);
     position: sticky;
@@ -165,6 +173,7 @@
     padding: var(--s-1) var(--s-3);
     border-radius: var(--radius-sm);
     line-height: 1.9;
+    white-space: nowrap;
   }
   header nav a:hover { color: var(--ink); background: var(--bg); }
   /* Which page you are on, which the plain link list never said. */
@@ -241,6 +250,10 @@
      rhythm; these do not. A comfortable table you have to scroll twice
      as far through is not more usable. */
   table { border-collapse: collapse; width: 100%; font-size: var(--step--1); }
+  /* A table that will not fit scrolls inside its own box. `block` is what
+     makes the box scrollable at all, and the sticky header above needs a
+     min-width or a narrow table stops filling its column. */
+  .scrolls { overflow-x: auto; }
   th, td {
     text-align: left;
     padding: 0.3rem 0.6rem;
@@ -479,6 +492,177 @@
   details.release[open] > summary { background: var(--panel); }
   details.release table { margin: 0 0 var(--s-3) var(--s-5); width: calc(100% - 1.5rem); }
   details.release th { position: static; }
+
+  /* --- A patch page --------------------------------------------------- */
+  /* Two columns, because new and changed are different news. One column
+     below 900px rather than two of 200px: the value on the right of a
+     change is the thing being read, and it is the half a narrow column
+     takes away first. */
+  /* `minmax(0, 1fr)` and not `1fr`: a grid track's minimum is its content
+     by default, so one long asset path inside a column widens the column
+     past the page and the whole page then scrolls sideways. */
+  .two-up {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: var(--s-6);
+    align-items: start;
+  }
+  @media (max-width: 900px) { .two-up { grid-template-columns: minmax(0, 1fr); } }
+  .two-up > section > h2:first-child { margin-top: 0; }
+  .tally {
+    font-family: var(--mono);
+    font-size: var(--step--1);
+    font-weight: 400;
+    color: var(--dim);
+  }
+
+  /* One entity: a card that folds. Titled by what the game calls the row,
+     with the id beside it, because a rule reading `Talent(1, 225)` has to
+     stay findable from a page headed `Castle Convene`. */
+  details.entity {
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    background: var(--bg);
+    margin: 0 0 var(--s-3);
+  }
+  details.entity > summary {
+    cursor: pointer;
+    padding: var(--s-2) var(--s-3);
+    display: flex;
+    gap: var(--s-3);
+    align-items: baseline;
+    flex-wrap: wrap;
+    border-radius: var(--radius);
+  }
+  details.entity > summary:hover { background: var(--panel); }
+  details.entity[open] > summary {
+    background: var(--panel);
+    border-radius: var(--radius) var(--radius) 0 0;
+    border-bottom: 1px solid var(--border);
+  }
+  /* `AssetRepo` keys rows by a whole path -- `assets/data/
+     EquipmentNametagReplica42_x1.png` -- and an unbroken 40-character word
+     pushes the page sideways on a narrow screen. */
+  .entity-name { font-weight: 650; overflow-wrap: anywhere; min-width: 0; }
+  .entity-key { font-size: var(--step--1); overflow-wrap: anywhere; min-width: 0; }
+  /* The field count pushed to the end, so a folded entity still says how
+     much is inside it and a column of them lines its numbers up. */
+  .entity-count { margin-left: auto; font-size: var(--step--1); }
+
+  /* A field inside one of the row's values: `Details`, `Drops`, `Map data`
+     on one monster. The heading goes up once and the lines under it keep
+     the rest of the path. */
+  .inside-name {
+    margin: var(--s-3) 0 var(--s-1);
+    padding: 0 var(--s-3);
+    font-size: var(--step--1);
+    font-weight: 650;
+    color: var(--dim);
+    letter-spacing: 0.02em;
+    text-transform: uppercase;
+  }
+  h5.inside-name { text-transform: none; letter-spacing: 0; font-family: var(--mono); }
+
+  /* One field, one line: name, old struck through, new. A grid rather than
+     a table so the arrow column stays one character wide however long the
+     values are, and the name column does not stretch to the widest name on
+     the page. */
+  .change {
+    display: grid;
+    grid-template-columns: minmax(4rem, 11rem) minmax(0, 1fr) auto minmax(0, 1fr);
+    gap: var(--s-2);
+    align-items: baseline;
+    padding: var(--s-1) var(--s-3);
+    font-size: var(--step--1);
+  }
+  .change:last-child { padding-bottom: var(--s-3); }
+  .change-name { color: var(--dim); overflow-wrap: anywhere; }
+  .change-note { grid-column: 2 / -1; }
+  .change .was, .change .now { font-family: var(--mono); overflow-wrap: anywhere; }
+  /* Strikethrough carries "this was the old value" on its own, so the
+     colour is an extra rather than the message -- the same reasoning the
+     marked rule is drawn by. */
+  .change .was s { color: var(--dim); }
+  .change .arrow { color: var(--dim); }
+  .page-note {
+    border-left: 3px solid var(--border);
+    padding-left: var(--s-3);
+    color: var(--dim);
+  }
+  .page-note strong { color: var(--ink); }
+
+  /* --- Tabs, with no script -------------------------------------------
+     Radio inputs, their labels pulled to the top row by `order`, and each
+     panel drawn only while its own input is checked. No rule here knows a
+     category's name, so seven categories and a hundred cost the same and a
+     new one needs nothing added. The input keeps its place in the tab
+     order, so the arrow keys move between tabs as in any radio group. */
+  .tabs { display: flex; flex-wrap: wrap; margin-bottom: var(--s-4); }
+  .tabs > input {
+    appearance: none;
+    position: absolute;
+    width: 0;
+    height: 0;
+    opacity: 0;
+  }
+  .tabs > label {
+    order: -1;
+    cursor: pointer;
+    padding: var(--s-2) var(--s-3);
+    border-bottom: 2px solid transparent;
+    color: var(--dim);
+    font-size: var(--step--1);
+    white-space: nowrap;
+  }
+  .tabs > label:hover { color: var(--ink); }
+  .tabs > input:checked + label {
+    color: var(--ink);
+    font-weight: 650;
+    border-bottom-color: var(--accent);
+  }
+  .tabs > input:focus-visible + label { outline: 2px solid var(--accent); outline-offset: 2px; }
+  .tabs > section { display: none; width: 100%; }
+  .tabs > input:checked + label + section { display: block; }
+  /* The bar's own rule, drawn under every label at once rather than on each
+     one, so it does not break where a label ends. */
+  .tabs::before {
+    content: "";
+    order: -1;
+    width: 100%;
+    height: 0;
+    border-bottom: 1px solid var(--border);
+    margin-top: -2px;
+    align-self: flex-end;
+  }
+
+  /* --- A list that can be four entries or seventy-nine ----------------- */
+  details.listing { margin: 0 0 var(--s-2); }
+  details.listing > summary {
+    cursor: pointer;
+    padding: var(--s-1) 0;
+    font-size: var(--step--1);
+  }
+  details.listing ul { margin: var(--s-1) 0 var(--s-3); padding-left: var(--s-5); }
+  details.listing li { font-size: var(--step--1); overflow-wrap: anywhere; }
+
+  /* --- One redrawn file ------------------------------------------------
+     The name is the entry's title and sits above the pictures. It was a
+     third column beside them and wrapped underneath at narrow widths,
+     where it reads as belonging to the entry above. */
+  figure.redrawn {
+    margin: 0 0 var(--s-5);
+    padding-bottom: var(--s-4);
+    border-bottom: 1px solid var(--border);
+  }
+  figure.redrawn > figcaption {
+    display: flex;
+    gap: var(--s-3);
+    align-items: baseline;
+    flex-wrap: wrap;
+    margin-bottom: var(--s-2);
+  }
+  .redrawn-name { font-weight: 650; overflow-wrap: anywhere; }
+  figure.redrawn > p { margin-top: var(--s-2); }
 
   /* --- Odds and ends -------------------------------------------------- */
   .tag {
