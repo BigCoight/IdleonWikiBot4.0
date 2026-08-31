@@ -141,8 +141,18 @@ def test_a_subject_with_no_file_is_refused_rather_than_ignored() -> None:
     # An accept button that quietly did nothing would be worse than no button.
     with pytest.raises(store.NotStorable):
         store.decide("dispatch function", "AFKgains", "confirmed", "x")
-    assert not store.storable("slot span")
+    assert not store.storable("unread table")
     assert store.storable("save slot")
+
+
+def test_a_run_of_slots_is_written_as_a_span_and_never_as_an_index() -> None:
+    # A span and the slot at its first index are different claims, and one file
+    # holds both kinds of entry. Keyed by `index` a run of eighty would name one
+    # slot of it and look answered.
+    target = store.target_for("slot span", "save.TowerInfo[66..92]")
+    assert target.keyed_by == ('container = "TowerInfo"', "span = [66, 92]")
+    with pytest.raises(store.NotStorable):
+        store.target_for("slot span", "save.TowerInfo[66]")
 
 
 def test_only_a_decision_a_person_makes_can_be_written() -> None:

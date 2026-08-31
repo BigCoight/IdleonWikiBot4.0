@@ -6,12 +6,12 @@ nine slots that are one feature. **A span's name and its members' names are not
 the same claim.** Calling the range "Tower upgrade levels" says nothing about
 what slot 11 holds, and naming slot 11 says nothing about the range.
 
-Two routes reach a span, and one of them is a person.
+Four routes reach a span, and **only the person names one.**
 
 **Written down.** An entry in ``overrides/names/save_indexes/`` spelled
 ``span = [20, 99]`` names the group directly, with its evidence. That is the
-route that matters, because of *why* the derived one so rarely fires: every
-other naming route in this package keys on a slot being read **individually**
+route that matters, because of *why* the derived ones cannot name: every other
+naming route in this package keys on a slot being read **individually**
 somewhere the game attaches a word to it, and a span is by definition read only
 in bulk inside a loop. Measured across the corpus, in every container that has a
 span the named indices sit outside it -- Divinity names 24, 25, 26, 27 and 39
@@ -21,10 +21,24 @@ re-running the other routes fills it.
 
 **Derived from the members.** Where every slot in the range carries a name and
 those names share a word, the shared word is what the group is. Anything less is
-``unreachable`` -- and `save.TowerInfo[9..17]` is the worked example the
-maintainer gave, because **`TowerInfo` has one indexed write in the whole bundle
-and `idleon-efficiency` names no `Tower` index.** Nine slots, no route, and the
-answer is to say so rather than to invent one.
+``unreachable``.
+
+**Walked.** That the bundle's own loops walk the run, which says which slots
+move together and not what they are.
+
+**Compared.** That the game measures the run's slots against a block it named --
+``save.TowerInfo[66 + i]`` against ``WorkbenchStuff("TowerBuildReq", i, 0)``.
+
+**A block.** That the run is one piece of a partition the container's own loops
+cut, and where the pieces tile it to exactly a real save's length, that a save
+agrees about the shape.
+
+The last three carry ``names_alone = False`` and no name at all, so a run
+reached by all three and written down by nobody is still ``unreachable`` -- with
+three routes' evidence sitting on the row. Measured on 1.20d, that is the
+outcome for every one of the 204 runs the bundle walks bar the seven a person
+has written down, and it is the answer rather than a shortfall: what the game
+does with a run of slots is not a word for it.
 
 A written-down entry is not re-judged against the derived route. It is a
 person's answer with evidence attached, and a second opinion computed beside it
@@ -47,8 +61,10 @@ the thing is what the route is worth.
 from __future__ import annotations
 
 import re
-from collections.abc import Iterable
+from collections.abc import Iterable, Mapping, Sequence
 
+from idleonwikibot.core.extract.blocks import Partition
+from idleonwikibot.core.extract.compared import Comparison
 from idleonwikibot.core.naming.verdicts import (
     Route,
     Row,
@@ -157,8 +173,70 @@ def _walked_route(sites: int, low: int, high: int) -> Route:
     )
 
 
+def _compared_route(against: Sequence[Comparison]) -> Route:
+    """That the game measures this run's slots against a block it named.
+
+    ``save.TowerInfo[66 + i]`` against ``WorkbenchStuff("TowerBuildReq", i, 0)``
+    says slot ``66 + i`` is on the same scale as the *i*-th tower's build
+    requirement. Strong, because the correspondence is arithmetic rather than
+    inference, and **nameless**, because what the run is measured against is not
+    what the run is called: the progress towards a requirement and the
+    requirement itself are both measured against ``TowerBuildReq``.
+    """
+    quoted = ", ".join(f"`{one.spelled}`" for one in against[:3])
+    more = f" and {len(against) - 3} more" if len(against) > 3 else ""
+    sites = sum(len(one.sites) for one in against)
+    return Route(
+        origin="compared",
+        strength=Strength.STRONG,
+        name=None,
+        evidence=f"the game measures these slots against {quoted}{more} at the "
+        f"same index, in one expression, {sites} times",
+        names_alone=False,
+    )
+
+
+def _block_route(found: Partition, low: int, high: int) -> Route:
+    """That this run is one block of a container its loops cut up.
+
+    What it claims is the boundary and nothing else: that the container's own
+    loops start something here and stop it at ``high``. Where the blocks tile
+    the container to exactly a real save's length that is corroboration from
+    outside the bundle, and it is said as a length rather than as a meaning.
+    """
+    place = found.blocks.index((low, high)) + 1
+    shape = (
+        f"the container's {found.runs} runs cut it into {len(found.blocks)} "
+        f"blocks, {found.shape}, and this is the {_ordinal(place)}"
+    )
+    if found.matches_a_save:
+        shape += f"; a real save holds exactly {found.held} entries in it"
+    elif found.held is not None:
+        shape += f"; a real save holds {found.held}, against {found.top + 1} walked"
+    return Route(
+        origin="block",
+        strength=Strength.STRONG,
+        name=None,
+        evidence=shape,
+        names_alone=False,
+    )
+
+
+#: Enough ordinals for the widest partition measured. `MonsterAlive` has 31
+#: blocks on 1.20d and nothing has more; past the list the number is spelled,
+#: which reads worse and is never wrong.
+_ORDINALS = ("first", "second", "third", "fourth", "fifth")
+
+
+def _ordinal(place: int) -> str:
+    return _ORDINALS[place - 1] if place <= len(_ORDINALS) else f"block {place}"
+
+
 def collect(
-    formulas: Iterable[str], walked: dict[tuple[str, int, int], int] | None = None
+    formulas: Iterable[str],
+    walked: dict[tuple[str, int, int], int] | None = None,
+    compared: Mapping[str, Sequence[Comparison]] | None = None,
+    partition: Mapping[str, Partition] | None = None,
 ) -> list[Row]:
     """Every span the corpus renders or the bundle walks, judged.
 
@@ -167,9 +245,24 @@ def collect(
         walked: Runs the bundle's own loops walk, and how many sites walk each,
             from `extract.indexes`. Optional, so a caller with only a corpus
             still gets the rendered ones.
+        compared: Per container, the calls its slots are measured against, from
+            `extract.compared`. A comparison reaches a run when its offset is
+            the run's first slot: that is what makes it a fact about this run
+            rather than about somewhere else in the container.
+        partition: Per container, how its runs cut it up, from
+            `extract.blocks`.
+
+    Returns:
+        One row per span. **Not one of the routes here carries a name**, so a
+        run nobody has written down comes back `unreachable` however much
+        evidence reached it, and the evidence is on the row. That is the honest
+        answer rather than a shortfall: a run of slots the game only ever reads
+        in bulk has nothing in the bundle attaching a word to it.
     """
     seen = _rendered(formulas)
     by_loop = walked or {}
+    against = compared or {}
+    cut = partition or {}
     recorded = save_indexes()
     written_down = save_spans()
     rows: list[Row] = []
@@ -196,6 +289,18 @@ def collect(
             routes = [*routes, _walked_route(sites, low, high)]
         else:
             tried = [*tried, "walked"]
+        anchored = [
+            one for one in against.get(container, ()) if one.offset == low
+        ]
+        if anchored:
+            routes = [*routes, _compared_route(anchored)]
+        else:
+            tried = [*tried, "compared"]
+        found = cut.get(container)
+        if found is not None and (low, high) in found.blocks:
+            routes = [*routes, _block_route(found, low, high)]
+        else:
+            tried = [*tried, "block"]
         judged = judge(routes)
         rows.append(
             Row(

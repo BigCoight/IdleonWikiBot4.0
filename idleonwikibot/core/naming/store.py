@@ -83,15 +83,30 @@ SLOT_HEADER = """# What each numbered slot of `save.{container}` holds.
 # name: README.md, beside this file.
 """
 
-#: The subjects with a hand-maintained file behind them. The other three --
-#: slot spans, dispatch functions and unread tables -- have a verdict and their
-#: evidence and nowhere to put a name, and the review view says so rather than
-#: showing a button that does nothing.
-STORABLE = frozenset({"save slot", "section index", "rule input", "asset family"})
+#: The subjects with a hand-maintained file behind them. The other two --
+#: dispatch functions and unread tables -- have a verdict and their evidence and
+#: nowhere to put a name, and the review view says so rather than showing a
+#: button that does nothing.
+#:
+#: **A slot span is storable and no code writes one.** Every route that reaches
+#: a run reaches it without a word for it -- the loops that walk it, the block
+#: partition it falls out of, the call its slots are measured against -- so
+#: `persist` finds nothing to append and a span arrives here only when a person
+#: types it or confirms one in the app. Opening the channel is what gives them
+#: the button; it is not a route.
+STORABLE = frozenset(
+    {"save slot", "section index", "rule input", "asset family", "slot span"}
+)
 
 #: ``save.Holes[11][37]`` and ``save.OptionsListAccount[369]``.
 _SLOT = re.compile(r"^save\.(\w+)((?:\[\d+\])+)$")
 _INDEX = re.compile(r"\[(\d+)\]")
+
+#: ``save.TowerInfo[66..92]``. Matched before the slot pattern, which would not
+#: match it anyway -- but the two keys live in one file and an entry written
+#: with `index` where `span` was meant names one slot of eighty and looks
+#: answered, so the two shapes are kept visibly apart.
+_SPAN = re.compile(r"^save\.(\w+)\[(\d+)\.\.(\d+)\]$")
 
 #: ``HolesInfo[42]``.
 _SECTION = re.compile(r"^(\w+)\[(\d+)\]$")
@@ -127,6 +142,18 @@ def target_for(subject: str, key: str) -> Target:
         return Target(
             overrides.path_of("save_indexes") / f"{container}.toml",
             tuple(keyed),
+            "entry",
+            header=SLOT_HEADER.format(container=container),
+        )
+
+    if subject == "slot span":
+        match = _SPAN.match(key)
+        if not match:
+            raise NotStorable(f"{key!r} is not a run of save slots")
+        container, first, last = match.group(1), match.group(2), match.group(3)
+        return Target(
+            overrides.path_of("save_indexes") / f"{container}.toml",
+            (f'container = "{container}"', f"span = [{first}, {last}]"),
             "entry",
             header=SLOT_HEADER.format(container=container),
         )

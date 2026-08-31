@@ -161,7 +161,22 @@ INDEPENDENT_PAIRS: frozenset[frozenset[str]] = frozenset(
 #: that does not bear on the question. A real save is a different matter: it was
 #: written by the server, this project did not produce it, and its length either
 #: fits the table or refutes it.
-NOT_INDEPENDENT = frozenset({frozenset({"paired index", "write"})})
+#: ``compared`` against ``paired index`` and against ``walked`` read the same
+#: bundle and, worse, often the same expression: a run is walked by the loop
+#: whose body holds the comparison, and the shipped table the container is
+#: aligned to is the one the compared block indexes. Three routes agreeing there
+#: is one fact counted three times. None of the three names anything either, so
+#: nothing turns on it -- it is written down because the next reader will look
+#: for the pair and has to find out it was refused rather than forgotten.
+NOT_INDEPENDENT = frozenset(
+    {
+        frozenset({"paired index", "write"}),
+        frozenset({"compared", "paired index"}),
+        frozenset({"compared", "walked"}),
+        frozenset({"compared", "block"}),
+        frozenset({"block", "walked"}),
+    }
+)
 
 
 #: Words, splitting camel case as well as punctuation. ``MoneyBANK`` has to come
