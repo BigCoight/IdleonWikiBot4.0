@@ -184,6 +184,36 @@ flattened, and the reason for a long function is stated by kind.**
 
 ---
 
+**222. The README is a front door, not a tour, and `docs/commands.md` is the
+manual.**
+- **Why the tour failed, measured 2026-08-31.** The old README explained every
+  command with sample output. At 22 subcommands that is a page every task has to
+  rewrite, so no task did: **6 of its numbers and 5 of its sample blocks were
+  stale**, it described a flat `extract/ models/ export/ logic/ diff/ store/ app/
+  tools/ cli/` layout that has not existed since `core/` appeared, it said
+  `archive/` was gitignored when **358 of its files are tracked**, it said the
+  version is *not in the bundle* when `store/stated_version.py` reads it, and one
+  of its command lines — `extract path/to/N.js --version 1.19` — **errors**,
+  because there is no positional argument.
+- **A tour is a second copy of the argument parser maintained by hand.**
+  `docs/commands.md` is generated from the parser by `commands --write`, so it
+  cannot drift; the README links it and restates none of it.
+- **What keeps it true next time, which is the part that just failed.** The
+  README now carries only claims that change when the *project's shape* changes,
+  never when a flag does. Its numbers are the ones a capture already reports —
+  captures, sections, repositories, rules — so `archive list` and `naming` are
+  the check. Every sample block is pasted from a run rather than adapted, which
+  is how the stale ones got there. **A new flag or a new command cannot make this
+  page wrong**, and that is the whole design.
+- Nine commands are named and the rest are not, deliberately. `recover`, `sweep`
+  (a Steam login and a ten-hour run, and `docs/steam-manifests.md` is theirs),
+  `release` (runs on `main` after a merge), `app` (its own front page explains it
+  better), `commands` (it writes the page the README links), `new-repo`
+  (`docs/adding-a-data-type.md` is its workflow) and `validate` (needs a 3.0
+  export nobody new has) are omitted. `sprites` and `naming` are kept on the
+  maintainer's call: one is the only source of animations, and the other is the
+  one command that reports what the project does **not** know.
+
 ## How work runs
 
 **89 / 68. Every task works on its own branch, commits its own work, and merges to `main` when green.**

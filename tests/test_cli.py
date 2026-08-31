@@ -17,6 +17,7 @@ import pytest
 
 from idleonwikibot.core.cli import COMMAND_MODULES, build_parser
 from idleonwikibot.paths import ARCHIVE_ROOT, EXPORTED_ROOT, SECTIONS_ROOT
+from idleonwikibot.repos import overrides
 
 #: Every command, in the order `--help` lists them. The order is a decision --
 #: pipeline, then comparisons, then patch day -- not an alphabetisation, so it is
@@ -223,9 +224,7 @@ class TestWithProposalsAndMarkdown:
             },
         )
         monkeypatch.setattr("idleonwikibot.repos.overrides.OVERRIDES_DIR", fake)
-        load.cache_clear()
-        save_indexes_table.cache_clear()
-        logic_inputs_table.cache_clear()
+        overrides.forget_everything_read()
 
         bundle = tmp_path / "N.js"
         bundle.write_bytes(

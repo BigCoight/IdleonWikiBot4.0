@@ -140,6 +140,81 @@ A table keyed by hash does not get a null key.
 - **`PatchNotesInfo` is not the source.** Twenty rows ending at V1.00, a
   historical list not updated per patch. The obvious place, and the wrong one.
 
+**218. The manifest records the directory it was extracted into, under a name
+that says so.** *(The field was `version`; it is `extracted_as`.)*
+- Measured 2026-08-31 across all 51 captures: **46 held the directory's short
+  hash** in a field called `version`, 5 held a real label. The brief read that as
+  corruption wanting a backfill. It was not.
+- `run_extraction` takes the **name of the output directory** and records it.
+  `update` extracts into a directory named for the label, so those five say
+  `1.20c`; `capture`, `sweep` and every re-derivation extract under the build's
+  short hash, so the other 46 say `05dbc6836ffc`. The field was always the
+  directory name and only its key claimed otherwise.
+- **So the fix is a rename, not a backfill**: 51 tracked files, one line each, no
+  value changed. A build's label now lives in `overrides/archive/versions.toml`
+  keyed by `sha256` and in no second place that could disagree with it, which is
+  88 finally honoured by the implementation.
+- **A backfill was rejected on two costs.** It puts a label in a second home that
+  `archive relabel` has to keep in sync forever; and it destroys what the
+  provenance guard reads, which is exactly the directory name — `sections/1.20b/`
+  having been written by a run that called it something else is a fact only this
+  field carries.
+- `1.20b` **does** resolve, and its manifest agrees. `logic.md`'s "no capture's
+  manifest says 1.20b at all" was true when written and was fixed by the 1.20
+  family's re-derivation before this task ran.
+
+**219. The provenance guard also reports one build compared against itself.**
+*(Extends the guard at `diff/sections.py`, rather than sitting beside it.)*
+- Two manifests carrying the same `sha256` is the strongest provenance failure
+  there is and was invisible: every count comes out zero, correctly and
+  uselessly, and nothing said why. `sections/1.20a` once held the build the sweep
+  renamed to `1.20b`, so a pair spelled by directory name did exactly this.
+
+**220. A renderer version is declared per release, and a changelog spanning one
+re-derives without being asked.**
+- **The hole 96 left.** `format_version` tracks the *shape of the exported data*
+  and is declared by hand. A rewrite rule alters no exported key, so Tasks 33 and
+  37 both shipped `format: false` and the warning never fired — it fired on
+  1.20b→1.20c only because something unrelated had moved the counter. The report
+  then said **247 changed rules against a true 20**, and more than one reader
+  carried the 247 forward as the game's.
+- `renderer_version` is a second counter in `pyproject.toml`, declared from a
+  fragment's `renderer:` field, stamped on every capture. The two are independent
+  and a task routinely moves one without the other.
+- **The second half is what the report does about it.** The warning was advisory
+  and the distorted count printed in full below it, which is how it was read.
+  Where the two renderers differ the changelog now re-derives both sides itself
+  and says so. *(This reopens 90's rejection of automatic re-derivation, on the
+  maintainer's call: "there's no point keeping old, worse, renders." 90's
+  archive-is-what-we-saw property is kept — the rebuild goes to `generated/`, and
+  no archived byte is touched.)*
+- **A shape change still only warns.** An old export is a real record of what we
+  exported; an old *rendering* is a record of nothing anybody can reproduce.
+- An unstamped capture never matches, because nobody knows what rendered it.
+  Where no bundle was archived the pair cannot be rebuilt, and that is not fatal:
+  the three comparisons a rendering cannot distort are still made.
+
+**221. The GIF transparency colour is searched for, and varies per frame.**
+- Two runs of unmodified code gave **590 GIFs, 0 byte-identical** — same sizes,
+  first difference inside the global colour table. `transparent_gif` invented the
+  colour with unseeded `randrange` and filled every unused palette slot with it.
+  The only unseeded RNG in the package.
+- **Three constraints, and the third was found by measuring rather than given.**
+  The colour must collide with nothing else in the palette; must be a pure
+  function of the frame (module-level `random.seed()` is not acceptable — it
+  reaches every other caller); and **must differ between two frames that are
+  otherwise identical**. Pillow drops a frame whose bytes match its predecessor
+  and does *not* give its duration to the frame it kept, so a colour derived from
+  the palette alone collapsed **16 of 590** animations, one from 24 frames to 17.
+  The unseeded draw had been satisfying that third constraint by accident.
+- A fixed RGB lattice, walked from a point decided by the frame's ordinal.
+  Measured after: **590 of 590 byte-identical**, and over 6,768 frames every
+  visible pixel and every alpha value identical to the pre-change output with no
+  frame count altered.
+- **The vendored module's docstring said the algorithm was untouched. It now says
+  what changed and why**, with the three constraints written down, so the next
+  reader does not restore the unseeded draw as a fidelity fix.
+
 **A build nobody can name with certainty is captured under its hash, with no table row.**
 - The table then means exactly one thing: **a person has said what this build is
   called**, and a hash is not a person saying anything. `archive relabel` promotes
