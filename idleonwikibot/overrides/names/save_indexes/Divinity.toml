@@ -60,3 +60,14 @@ source = "idleon-efficiency"
 corroborated_by = "write"
 write_evidence = "written in `_customEvent_BubbleHoldDown`, `_customBlock_OnPlayStart3` and 4 more; the slot is stepped from its own contents, so it is a running count"
 evidence = "`collider.particles = divinityData[39]`, data/domain/world-3/construction/atomCollider.tsx:176. Read out of the divinity save entry despite belonging to the atom collider."
+
+# A SPAN, not a slot. See README.md.
+[[entry]]
+container = "Divinity"
+span = [12, 23]
+name = "The god each character is linked to"
+verdict = "confirmed"
+source = "idleon-efficiency"
+evidence = "`const linkedGodIndex = divinityData[playerIndex + 12]`, data/domain/world-5/divinity.tsx:161, inside `range(0, charCount).forEach(...)` -- one slot per character, so twelve characters give 12..23."
+corroborated_by = "write"
+write_evidence = "`Divinity.Bonus_Minor` loops index over 12 and reads `CustomLists.GodsInfo[floor(save.Divinity[index + 12])][13]`, so the value in the slot is an index into the game's own gods table, with -1 read as not linked. Reached without idleon-efficiency."

@@ -16,3 +16,14 @@ name = "Equinox bar fill"
 verdict = "proposed"
 source = "idleon-efficiency"
 evidence = "`equinox.bar.current = dreamData[0]`, data/domain/world-3/equinox.tsx:264."
+
+# A SPAN, not a slot. See README.md.
+[[entry]]
+container = "Dream"
+span = [2, 15]
+name = "Equinox upgrade levels"
+verdict = "confirmed"
+source = "idleon-efficiency"
+evidence = "`upgrade.level = dreamData[upgrade.index + 2]`, data/domain/world-3/equinox.tsx:260."
+corroborated_by = "write"
+write_evidence = "`Dreamstuff.BarFillReq` sums the fourteen slots into DreamDN1 and returns (120 + 40 * DreamDN1) * 1.02^DreamDN1. idleon-efficiency computes equinox.bar.max from the summed upgrade levels by that identical formula (equinox.tsx:266-267), so the two reach the same arithmetic from opposite ends."

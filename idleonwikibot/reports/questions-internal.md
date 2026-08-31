@@ -10,27 +10,28 @@ Build `1.20c`. **2** save containers already answered (DNSM=cache, DummyNumbersS
 
 ## Save containers still open
 
-- `PixelHelperActor`: 318 sites, 18 slots
-- `OptionsListAccount`: 166 sites, 83 slots
-- `Holes`: 145 sites, 11 slots
-- `DummyList`: 110 sites, 2 slots
-- `UserInfo`: 104 sites, 1 slots
-- `Lv0`: 81 sites, 15 slots
-- `Spelunk`: 72 sites, 17 slots
-- `Sailing`: 51 sites, 3 slots
-- `GemItemsPurchased`: 48 sites, 24 slots
-- `Ninja`: 38 sites, 6 slots
+- `PixelHelperActor`: 304 sites, 18 slots
+- `OptionsListAccount`: 227 sites, 120 slots
+- `Holes`: 210 sites, 23 slots
+- `DummyList`: 96 sites, 2 slots
+- `Spelunk`: 81 sites, 20 slots
+- `Lv0`: 69 sites, 15 slots
+- `GemItemsPurchased`: 46 sites, 24 slots
+- `UserInfo`: 42 sites, 1 slots
+- `Sailing`: 42 sites, 3 slots
 - `AnvilPAstats`: 32 sites, 5 slots
 - `Sushi`: 29 sites, 7 slots
 - `RoyalG`: 29 sites, 7 slots
-- `Tasks`: 27 sites, 4 slots
+- `Ninja`: 28 sites, 6 slots
 - `GamingSprout`: 27 sites, 4 slots
+- `Tasks`: 25 sites, 4 slots
 - `Bubba`: 25 sites, 6 slots
-- `SailChests`: 25 sites, 1 slots
 - `Gaming`: 24 sites, 7 slots
 - `NONdummies`: 23 sites, 14 slots
-- `DungUpg`: 21 sites, 5 slots
+- `Rift`: 20 sites, 2 slots
+- `DungUpg`: 16 sites, 5 slots
 - `Compass`: 16 sites, 4 slots
+- `SailChests`: 14 sites, 1 slots
 - `CauldronInfo`: 13 sites, 6 slots
 - `CookMaster`: 13 sites, 3 slots
 - `EquipmentOrder`: 12 sites, 2 slots
@@ -41,6 +42,7 @@ Build `1.20c`. **2** save containers already answered (DNSM=cache, DummyNumbersS
 - `TotemInfo`: 8 sites, 1 slots
 - `Summon`: 7 sites, 4 slots
 - `Dream`: 7 sites, 6 slots
+- `Divinity`: 7 sites, 3 slots
 - `Lab`: 7 sites, 2 slots
 - `StatueLevels`: 7 sites, 7 slots
 - `CauldronJobs`: 6 sites, 2 slots

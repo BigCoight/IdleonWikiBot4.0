@@ -388,16 +388,35 @@ def test_a_computed_bracket_anywhere_in_the_chain_names_no_slot() -> None:
 
 class TestTheOverrideKey:
     def test_an_index_and_a_one_element_path_are_the_same_slot(self) -> None:
-        assert _slot_path({"index": 11}) == _slot_path({"path": [11]}) == (11,)
+        assert _slot_path({"index": 11}) == _slot_path({"path": [11]}) == ((11,), None)
 
     def test_a_path_may_be_any_depth(self) -> None:
-        assert _slot_path({"path": [11, 37, 2, 5]}) == (11, 37, 2, 5)
+        assert _slot_path({"path": [11, 37, 2, 5]}) == ((11, 37, 2, 5), None)
+
+    def test_a_span_carries_its_last_slot_and_a_single_slot_does_not(self) -> None:
+        # The two are told apart by `last` alone, which is what keeps a span and
+        # the slot at its first index from ever colliding on one key.
+        assert _slot_path({"span": [20, 99]}) == ((20,), 99)
+        assert _slot_path({"index": 20}) == ((20,), None)
 
     def test_an_entry_giving_both_is_an_error_not_a_precedence_rule(self) -> None:
-        # An entry that says two things about which slot it names is a mistake
+        # An entry that says two things about which slots it names is a mistake
         # to be shown, not something to resolve quietly in favour of one.
-        with pytest.raises(ValueError, match="both index and path"):
+        with pytest.raises(ValueError, match="index and path"):
             _slot_path({"index": 11, "path": [11, 37]})
+        with pytest.raises(ValueError, match="index and span"):
+            _slot_path({"index": 11, "span": [11, 37]})
+
+    def test_a_span_that_ends_where_it_starts_names_nothing_and_is_refused(
+        self,
+    ) -> None:
+        # `span = [20, 20]` is a single slot written the long way and
+        # `span = [99, 20]` is a typo; both would record a name against no
+        # slots at all and look answered in the file.
+        with pytest.raises(ValueError, match="ends at or before it starts"):
+            _slot_path({"span": [20, 20]})
+        with pytest.raises(ValueError, match="ends at or before it starts"):
+            _slot_path({"span": [99, 20]})
 
     def test_an_entry_naming_no_slot_at_all_is_refused(self) -> None:
         with pytest.raises(KeyError):

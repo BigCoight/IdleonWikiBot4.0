@@ -625,12 +625,18 @@ def save_verdicts() -> dict[str, SaveVerdict]:
 
 @dataclass(frozen=True, slots=True)
 class SaveIndex:
-    """What one numbered slot of a `save.<attribute>` holds.
+    """What one numbered slot, or one run of them, of a `save.<attribute>` holds.
 
     The player's save is not a shipped table, so nothing in the extracted data
     can say what slot 369 of `OptionsListAccount` is for. These are worked out
     from what the game writes there and from a second project that reads real
     saves, and every one names which.
+
+    **A span's name and its members' names are different claims.** "Exotic
+    Market levels" says what `FarmUpg[20..99]` is as a group and says nothing
+    about what slot 44 holds; naming slot 44 says nothing about the group. So a
+    span is one entry here rather than eighty, and it neither implies nor is
+    implied by an entry for any slot inside it.
     """
 
     container: str
@@ -639,6 +645,9 @@ class SaveIndex:
     #: A path rather than one number because the save is not flat: 1,051 of the
     #: corpus's reads go two brackets deep, 35 go three and 7 go four, and until
     #: this was a path there was no way to write any of them down.
+    #:
+    #: For a span this is the first slot alone -- ``(20,)`` for
+    #: ``FarmUpg[20..99]`` -- and :attr:`last` carries the other end.
     path: tuple[int, ...]
     name: str
     #: `confirmed` -- checked by a person, and printed in the logic.
@@ -663,45 +672,95 @@ class SaveIndex:
     #: It is a prompt to look, never a contradiction, and neither side of one is
     #: quietly preferred.
     unmatched: bool = False
+    #: The last slot of a span, where this entry names a run rather than one
+    #: slot. ``FarmUpg`` with ``path = (20,)`` and ``last = 99`` is
+    #: ``save.FarmUpg[20..99]``. ``None`` is a single slot, which is all but a
+    #: handful of entries.
+    #:
+    #: A span is only ever one bracket deep. The renderer writes one onto a loop
+    #: header, and a loop walks a range of one dimension; there is no read in the
+    #: corpus that walks a range of rows and a range of columns at once, so a
+    #: shape for it would be a guess about a thing that does not exist.
+    last: int | None = None
 
     @property
     def is_confirmed(self) -> bool:
         return self.verdict == CONFIRMED
 
     @property
+    def is_span(self) -> bool:
+        return self.last is not None
+
+    @property
     def slot(self) -> str:
-        """``Holes[11][37]``, the way the deciphered logic writes it."""
+        """``Holes[11][37]`` or ``FarmUpg[20..99]``, as the deciphered logic writes it."""
+        if self.last is not None:
+            return f"{self.container}[{self.path[0]}..{self.last}]"
         return self.container + "".join(f"[{index}]" for index in self.path)
 
 
-def _slot_path(entry: dict[str, Any]) -> tuple[int, ...]:
-    """The path an entry names, written either way.
+def _slot_path(entry: dict[str, Any]) -> tuple[tuple[int, ...], int | None]:
+    """Which slots an entry names, and where a span ends, written any of three ways.
 
-    ``index = 11`` and ``path = [11]`` mean the same thing, and both spellings
-    are kept: the flat case is the overwhelming majority and is shorter to
-    hand-write, and 135 entries were already written that way. Giving both is
-    refused rather than resolved -- an entry that says two things about which
-    slot it names is a mistake to be shown, not a precedence rule to invent.
+    ``index = 11``, ``path = [11]`` and ``span = [11, 14]`` are the three
+    spellings. The first two mean the same thing and are both kept: the flat
+    case is the overwhelming majority and is shorter to hand-write, and 135
+    entries were already written that way. The third names a run of slots as one
+    subject.
+
+    Giving more than one is refused rather than resolved -- an entry that says
+    two things about which slots it names is a mistake to be shown, not a
+    precedence rule to invent.
+
+    Returns:
+        The path, and the span's last slot or ``None`` for a single slot.
+
+    Raises:
+        ValueError: If more than one spelling is given, or a span is not two
+            ascending numbers. A span written backwards names no slots at all
+            and would silently record nothing.
+        KeyError: If none of the three is given.
     """
-    named = "index" in entry, "path" in entry
-    if named == (True, True):
+    given = [key for key in ("index", "path", "span") if key in entry]
+    if len(given) > 1:
         raise ValueError(
-            f"A save-index entry gives both index and path: {entry}. "
-            "One or the other -- `index = 11` is `path = [11]`."
+            f"A save-index entry gives {' and '.join(given)}: {entry}. "
+            "One of the three -- `index = 11` is `path = [11]`, and "
+            "`span = [11, 14]` is the four slots 11 to 14."
         )
-    if named == (False, False):
+    if not given:
         raise KeyError("path")
     if "index" in entry:
-        return (int(entry["index"]),)
+        return (int(entry["index"]),), None
+    if "span" in entry:
+        edges = entry["span"]
+        if not isinstance(edges, list) or len(edges) != 2:
+            raise ValueError(
+                f"A save-index entry's span is not a first and a last: {entry}."
+            )
+        first, last = int(edges[0]), int(edges[1])
+        if last <= first:
+            raise ValueError(
+                f"A save-index entry's span ends at or before it starts: {entry}. "
+                f"`span = [{first}, {last}]` names no slots."
+            )
+        return (first,), last
     steps = entry["path"]
     if not isinstance(steps, list) or not steps:
         raise ValueError(f"A save-index entry's path is not a list of numbers: {entry}")
-    return tuple(int(step) for step in steps)
+    return tuple(int(step) for step in steps), None
 
 
 @lru_cache(maxsize=1)
-def save_indexes() -> dict[tuple[str, tuple[int, ...]], SaveIndex]:
-    """Every recorded save-slot name, keyed by container and index.
+def _recorded_save_entries() -> tuple[SaveIndex, ...]:
+    """Every entry in ``names/save_indexes/``, slots and spans alike, in file order.
+
+    Read once and split into the two views below. They are separate because the
+    claims are: a slot entry says what one numbered slot holds, a span entry
+    says what a run of them is as a group, and neither implies the other.
+    Handing both to a caller that wanted one would put a span's name on the slot
+    at its first index -- decision 22's failure by the same route the
+    wrong-depth mistake took.
 
     Raises:
         ValueError: If an entry is missing a field or carries an unknown
@@ -709,12 +768,13 @@ def save_indexes() -> dict[tuple[str, tuple[int, ...]], SaveIndex]:
             reach the logic without anybody having agreed to it, or sit in the
             file looking answered while naming nothing.
     """
-    found: dict[tuple[str, tuple[int, ...]], SaveIndex] = {}
+    found: list[SaveIndex] = []
     for entry in load("save_indexes").get("entry", []):
         try:
+            path, last = _slot_path(entry)
             recorded = SaveIndex(
                 container=str(entry["container"]),
-                path=_slot_path(entry),
+                path=path,
                 name=str(entry["name"]),
                 verdict=str(entry["verdict"]),
                 source=str(entry["source"]),
@@ -722,6 +782,7 @@ def save_indexes() -> dict[tuple[str, tuple[int, ...]], SaveIndex]:
                 corroborated_by=str(entry.get("corroborated_by", "")),
                 write_evidence=str(entry.get("write_evidence", "")),
                 unmatched=bool(entry.get("unmatched", False)),
+                last=last,
             )
         except KeyError as missing:
             raise ValueError(
@@ -732,8 +793,40 @@ def save_indexes() -> dict[tuple[str, tuple[int, ...]], SaveIndex]:
                 f"{recorded.slot} has verdict {recorded.verdict!r}, "
                 f"not one of {'/'.join(VERDICTS)}."
             )
-        found[(recorded.container, recorded.path)] = recorded
-    return found
+        found.append(recorded)
+    return tuple(found)
+
+
+@lru_cache(maxsize=1)
+def save_indexes() -> dict[tuple[str, tuple[int, ...]], SaveIndex]:
+    """Every recorded name for a *single* save slot, keyed by container and path.
+
+    Spans are not here. ``FarmUpg[20..99]`` named "Exotic Market levels" says
+    nothing about what slot 44 holds, so returning it under the key ``("FarmUpg",
+    (20,))`` would print a group's name on one slot of it.
+    """
+    return {
+        (entry.container, entry.path): entry
+        for entry in _recorded_save_entries()
+        if not entry.is_span
+    }
+
+
+@lru_cache(maxsize=1)
+def save_spans() -> dict[tuple[str, int, int], SaveIndex]:
+    """Every recorded name for a *run* of save slots, keyed by container and ends.
+
+    A span exists because a loop walks it: the deciphered logic writes
+    ``# walks save.FarmUpg[20..99]`` onto the loop's header, and the group of
+    eighty is the subject a name can be attached to. The members are reached
+    only in bulk, which is why no naming route that keys on a slot being read
+    individually ever reaches one.
+    """
+    return {
+        (entry.container, entry.path[0], entry.last): entry
+        for entry in _recorded_save_entries()
+        if entry.last is not None
+    }
 
 
 @dataclass(frozen=True, slots=True)
@@ -981,3 +1074,24 @@ def drop_inserts() -> tuple[DropInsert, ...]:
             )
         inserts.append(insert)
     return tuple(inserts)
+
+
+def forget_everything_read() -> None:
+    """Drop every cached read of the override files.
+
+    Every reader in this module is cached, and each caches a *derived* value --
+    dataclasses built from what :func:`load` parsed. So clearing `load` alone is
+    not enough: a reader that has already run keeps its answer, and a reader
+    that has not yet run will build one from wherever :data:`OVERRIDES_DIR` is
+    pointing at that moment.
+
+    That matters to exactly one caller, and it is a test: pointing
+    `OVERRIDES_DIR` at a temporary tree, reading it, and pointing it back leaves
+    whichever readers happened to run in between holding answers from the
+    temporary tree. Clearing them one at a time is how that goes wrong, because
+    the list only grows -- so this asks every cached function in the module
+    rather than naming any of them.
+    """
+    for value in list(globals().values()):
+        if callable(value) and hasattr(value, "cache_clear"):
+            value.cache_clear()

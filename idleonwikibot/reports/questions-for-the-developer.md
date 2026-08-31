@@ -11,29 +11,30 @@ Section and index names are the game's own. All measurements are from build
 
 ## 1. What does each numbered save slot hold?
 
-**54** attributes are read at a literal slot number somewhere in the game's own formulas, **51** of them not the name of any table the game ships -- nothing can name their slots but the person who wrote the save format. Listed slots are the ones actually used, not the attribute's full width. **1577** call sites in total.
+**56** attributes are read at a literal slot number somewhere in the game's own formulas, **53** of them not the name of any table the game ships -- nothing can name their slots but the person who wrote the save format. Listed slots are the ones actually used, not the attribute's full width. **1598** call sites in total.
 
 - `PixelHelperActor` -- 0-9, 11, 21-27
-- `OptionsListAccount` -- 83 slots between 26 and 607
-- `Holes` -- 7, 11-12, 14-15, 17-19, 24, 28, 31
+- `OptionsListAccount` -- 120 slots between 26 and 607
+- `Holes` -- 0-1, 3, 5, 7-9, 11-19, 21-24, 26, 28, 31
 - `DummyList` -- 1-2
-- `UserInfo` -- 0
+- `Spelunk` -- 0-2, 4-9, 11, 13-18, 44-47
 - `Lv0` -- 0-4, 11-20
-- `Spelunk` -- 0-2, 4-8, 14-18, 44-47
-- `Sailing` -- 1-3
 - `GemItemsPurchased` -- 2, 4, 8-11, 40-44, 58, 104, 106, 110, 116, 119-120, 123, 125, 129, 133, 135, 139
-- `Ninja` -- 100, 102-103, 105-107
+- `UserInfo` -- 0
+- `Sailing` -- 1-3
 - `AnvilPAstats` -- 1-5
 - `Sushi` -- 0-5, 7
 - `RoyalG` -- 0-3, 5, 22-23
-- `Tasks` -- 0, 2-4
+- `Ninja` -- 100, 102-103, 105-107
 - `GamingSprout` -- 28-29, 32-33
+- `Tasks` -- 0, 2-4
 - `Bubba` -- 0-5
-- `SailChests` -- 0
 - `Gaming` -- 0-3, 7-8, 12
 - `NONdummies` -- 8, 14-21, 42, 46, 60, 67-68
+- `Rift` -- 0-1
 - `DungUpg` -- 0-2, 4-5
 - `Compass` -- 0-1, 3-4
+- `SailChests` -- 0
 - `CauldronInfo` -- 0-2, 4, 8, 10
 - `CookMaster` -- 0-2
 - `EquipmentOrder` -- 0, 2
@@ -44,6 +45,7 @@ Section and index names are the game's own. All measurements are from build
 - `TotemInfo` -- 0
 - `Summon` -- 0-3
 - `Dream` -- 2, 6-8, 11, 14
+- `Divinity` -- 24-25, 39
 - `Lab` -- 0, 14
 - `StatueLevels` -- 2, 6, 8-9, 15-16, 29
 - `CauldronJobs` -- 0-1
@@ -263,3 +265,15 @@ They look like they are written by the server rather than by the client. A sente
 - `companions` -- holds list, 79 entries
 - `playerNames` -- holds list, 11 entries
 - `servervars` -- holds map, 78 keys
+
+---
+
+## 6. What is each of these runs of save slots?
+
+**3** attributes have a run of consecutive slots that the game's own code only ever reads inside a loop, all together, never one at a time. Because no single slot is ever read on its own, nothing in the game attaches a word to any of them, and the run's meaning cannot be worked out from the code at all.
+
+A few words on what each run is would settle them:
+
+- `CogOrder` -- slots 228 to 251 (24 of them, read by 1 formula)
+- `Ninja` -- slots 60 to 99 (40 of them, read by 1 formula)
+- `TowerInfo` -- slots 9 to 17 (9 of them, read by 1 formula)

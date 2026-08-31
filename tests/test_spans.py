@@ -174,3 +174,59 @@ class TestALoopThatCanStopEarly:
             "        break"
         )
         assert "# walks save.X[0..3]" in spanned(text)
+
+
+class TestNamingTheGroup:
+    """A span's name belongs to the run, and never leaks onto a slot inside it."""
+
+    def test_a_span_and_the_slot_at_its_first_index_are_different_entries(self) -> None:
+        # `FarmUpg[20..99]` is "Exotic Market levels" as a group. That says
+        # nothing about what slot 20 holds on its own, so the two atlases are
+        # kept apart and neither can answer for the other.
+        from idleonwikibot.repos.overrides import _slot_path
+
+        assert _slot_path({"span": [20, 99]}) == ((20,), 99)
+        assert _slot_path({"index": 20}) == ((20,), None)
+
+    def test_no_span_reaches_the_single_slot_atlas(self) -> None:
+        from idleonwikibot.repos.overrides import save_indexes
+
+        assert [entry.slot for entry in save_indexes().values() if entry.is_span] == []
+
+    def test_every_recorded_span_is_one_bracket_deep(self) -> None:
+        # A span is written onto a loop header, and a loop walks a range of one
+        # dimension. A two-dimensional span would be a claim about a shape that
+        # does not occur in the corpus.
+        from idleonwikibot.repos.overrides import save_spans
+
+        assert all(len(entry.path) == 1 for entry in save_spans().values())
+
+
+class TestFindingASpanThatHasBeenNamed:
+    """The pattern that finds a span has to survive the annotation it causes."""
+
+    def test_a_named_span_is_still_found_by_the_pattern(self) -> None:
+        # The failure this pins: once a confirmed span is annotated the header
+        # reads `save.FarmUpg[20..99 = Exotic Market levels]`, and a pattern
+        # ending at the digits stops matching it. Every *answered* span then
+        # disappeared from `naming`, which reported them as unreachable -- the
+        # subject looking worse the more of it had been settled.
+        from idleonwikibot.core.naming.subjects.spans import _SPAN
+
+        bare = _SPAN.search("# walks save.FarmUpg[20..99]")
+        named = _SPAN.search("# walks save.FarmUpg[20..99 = Exotic Market levels]")
+        marked = _SPAN.search("# walks save.Dream[2..15 ?Equinox upgrade levels]")
+
+        assert bare is not None and named is not None and marked is not None
+        assert bare.groups() == ("FarmUpg", "20", "99")
+        assert named.groups() == ("FarmUpg", "20", "99")
+        assert marked.groups() == ("Dream", "2", "15")
+
+    def test_the_question_lists_pattern_agrees_with_the_naming_one(self) -> None:
+        # Two copies of one pattern in two modules is a thing that drifts, and
+        # the drift is silent: the report would ask about a span the naming
+        # table calls answered.
+        from idleonwikibot.core.naming.subjects.spans import _SPAN
+        from idleonwikibot.core.tools.reports.questions import _SPAN_NOTE
+
+        assert _SPAN.pattern == _SPAN_NOTE.pattern

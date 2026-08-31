@@ -80,13 +80,13 @@ def test_a_split_stem_refuses_two_files_claiming_one_scalar(tmp_path: Path) -> N
     (directory / "b.toml").write_text('note = "two"\n', encoding="utf-8")
     original = overrides.OVERRIDES_DIR
     overrides.OVERRIDES_DIR = tmp_path / "overrides"
-    overrides.load.cache_clear()
+    overrides.forget_everything_read()
     try:
         with pytest.raises(ValueError, match="neither wins"):
             overrides.load("save_indexes")
     finally:
         overrides.OVERRIDES_DIR = original
-        overrides.load.cache_clear()
+        overrides.forget_everything_read()
 
 
 def test_the_folders_are_the_five_that_were_agreed() -> None:
