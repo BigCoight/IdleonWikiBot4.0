@@ -109,6 +109,26 @@ UNREACHABLE = "unreachable"
 #: a rejected name reaching a page under a `?` would be the queue growing back.
 VERDICTS = (CONFIRMED, PROPOSED, REJECTED, UNREACHABLE)
 
+#: Every route a save-slot name may come from. **Never blended**: a name
+#: transcribed from another project is a different kind of claim from one read
+#: off the game's own code, and a reader has to be able to tell which they have.
+#:
+#: Written down once because a route arriving is a decision, not an
+#: implementation detail. A source outside this list is refused when the atlas is
+#: loaded, which is loud; one quietly accepted would put a claim of an unstated
+#: kind into a file people act on.
+SOURCES = (
+    #: The game's own code puts something named into the slot.
+    "write",
+    #: Transcribed from a project that reads real cloud saves.
+    "idleon-efficiency",
+    #: The game reads this slot and a shipped table's row at the same index in
+    #: one expression, so the container is indexed by that table's rows.
+    "paired index",
+    #: The game's author said so. None yet.
+    "developer",
+)
+
 
 def path_of(name: str) -> Path:
     """Where the override file or directory with this stem lives.
@@ -805,6 +825,13 @@ def _recorded_save_entries() -> tuple[SaveIndex, ...]:
             raise ValueError(
                 f"{recorded.slot} has verdict {recorded.verdict!r}, "
                 f"not one of {'/'.join(VERDICTS)}."
+            )
+        if recorded.source not in SOURCES:
+            raise ValueError(
+                f"{recorded.slot} says its name came from {recorded.source!r}, "
+                f"which is not one of {'/'.join(SOURCES)}. A route arriving is a "
+                "decision: add it to `SOURCES` with what it claims, so a reader "
+                "meeting the word knows what kind of claim they have."
             )
         found.append(recorded)
     return tuple(found)

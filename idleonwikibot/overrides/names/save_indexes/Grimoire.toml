@@ -1,0 +1,479 @@
+# What each numbered slot of `save.Grimoire` holds.
+#
+# WRITTEN BY CODE: yes, and it APPENDS ONLY. `naming --write-proposals` adds an
+# entry for a proposal a route worked out; an entry already here is never
+# touched, so a regeneration cannot change a word you type. Only `confirmed`
+# binds; a `proposed` entry reaches the deciphered logic only behind
+# `logic --with-proposals`, marked `?` rather than `=`.
+#
+# What evidence an entry needs, how a slot deeper than one bracket is spelled,
+# and why a container never takes its names from a shipped section of the same
+# name: README.md, beside this file.
+
+[[entry]]
+container = "Grimoire"
+index = 0
+name = "Wraith Damage 製 (Tap for more info)"
+verdict = "proposed"
+source = "paired index"
+confidence = 0.9
+evidence = "the game reads `save.Grimoire` and `CustomLists.GrimoireUpg` at the same index in one expression, 11 times, at `Math.round(n+c.asNumber(this._GenINFO[150]))`, `Math.round(s+c.asNumber(this._GenINFO[150]))` · a real save holds 100 entries in `Grimoire`, which is long enough for all 55 rows of the table"
+
+[[entry]]
+container = "Grimoire"
+index = 1
+name = "Wraith Accuracy"
+verdict = "proposed"
+source = "paired index"
+confidence = 0.9
+evidence = "the game reads `save.Grimoire` and `CustomLists.GrimoireUpg` at the same index in one expression, 11 times, at `Math.round(n+c.asNumber(this._GenINFO[150]))`, `Math.round(s+c.asNumber(this._GenINFO[150]))` · a real save holds 100 entries in `Grimoire`, which is long enough for all 55 rows of the table"
+
+[[entry]]
+container = "Grimoire"
+index = 2
+name = "Wraith Defence"
+verdict = "proposed"
+source = "paired index"
+confidence = 0.9
+evidence = "the game reads `save.Grimoire` and `CustomLists.GrimoireUpg` at the same index in one expression, 11 times, at `Math.round(n+c.asNumber(this._GenINFO[150]))`, `Math.round(s+c.asNumber(this._GenINFO[150]))` · a real save holds 100 entries in `Grimoire`, which is long enough for all 55 rows of the table"
+
+[[entry]]
+container = "Grimoire"
+index = 3
+name = "Wraith Health"
+verdict = "proposed"
+source = "paired index"
+confidence = 0.9
+evidence = "the game reads `save.Grimoire` and `CustomLists.GrimoireUpg` at the same index in one expression, 11 times, at `Math.round(n+c.asNumber(this._GenINFO[150]))`, `Math.round(s+c.asNumber(this._GenINFO[150]))` · a real save holds 100 entries in `Grimoire`, which is long enough for all 55 rows of the table"
+
+[[entry]]
+container = "Grimoire"
+index = 4
+name = "Ribbon Shelf"
+verdict = "proposed"
+source = "paired index"
+confidence = 0.9
+evidence = "the game reads `save.Grimoire` and `CustomLists.GrimoireUpg` at the same index in one expression, 11 times, at `Math.round(n+c.asNumber(this._GenINFO[150]))`, `Math.round(s+c.asNumber(this._GenINFO[150]))` · a real save holds 100 entries in `Grimoire`, which is long enough for all 55 rows of the table"
+
+[[entry]]
+container = "Grimoire"
+index = 5
+name = "Ribbon Winning 製"
+verdict = "proposed"
+source = "paired index"
+confidence = 0.9
+evidence = "the game reads `save.Grimoire` and `CustomLists.GrimoireUpg` at the same index in one expression, 11 times, at `Math.round(n+c.asNumber(this._GenINFO[150]))`, `Math.round(s+c.asNumber(this._GenINFO[150]))` · a real save holds 100 entries in `Grimoire`, which is long enough for all 55 rows of the table"
+
+[[entry]]
+container = "Grimoire"
+index = 6
+name = "Wraith Damage II"
+verdict = "proposed"
+source = "paired index"
+confidence = 0.9
+evidence = "the game reads `save.Grimoire` and `CustomLists.GrimoireUpg` at the same index in one expression, 11 times, at `Math.round(n+c.asNumber(this._GenINFO[150]))`, `Math.round(s+c.asNumber(this._GenINFO[150]))` · a real save holds 100 entries in `Grimoire`, which is long enough for all 55 rows of the table"
+
+[[entry]]
+container = "Grimoire"
+index = 7
+name = "Wraith of all Trades"
+verdict = "proposed"
+source = "paired index"
+confidence = 0.9
+evidence = "the game reads `save.Grimoire` and `CustomLists.GrimoireUpg` at the same index in one expression, 11 times, at `Math.round(n+c.asNumber(this._GenINFO[150]))`, `Math.round(s+c.asNumber(this._GenINFO[150]))` · a real save holds 100 entries in `Grimoire`, which is long enough for all 55 rows of the table"
+
+[[entry]]
+container = "Grimoire"
+index = 8
+name = "Wraith Destruction"
+verdict = "proposed"
+source = "paired index"
+confidence = 0.9
+evidence = "the game reads `save.Grimoire` and `CustomLists.GrimoireUpg` at the same index in one expression, 11 times, at `Math.round(n+c.asNumber(this._GenINFO[150]))`, `Math.round(s+c.asNumber(this._GenINFO[150]))` · a real save holds 100 entries in `Grimoire`, which is long enough for all 55 rows of the table"
+
+[[entry]]
+container = "Grimoire"
+index = 9
+name = "Land Rank Database Maxim"
+verdict = "proposed"
+source = "paired index"
+confidence = 0.9
+evidence = "the game reads `save.Grimoire` and `CustomLists.GrimoireUpg` at the same index in one expression, 11 times, at `Math.round(n+c.asNumber(this._GenINFO[150]))`, `Math.round(s+c.asNumber(this._GenINFO[150]))` · a real save holds 100 entries in `Grimoire`, which is long enough for all 55 rows of the table"
+
+[[entry]]
+container = "Grimoire"
+index = 10
+name = "Wraith Crits"
+verdict = "proposed"
+source = "paired index"
+confidence = 0.9
+evidence = "the game reads `save.Grimoire` and `CustomLists.GrimoireUpg` at the same index in one expression, 11 times, at `Math.round(n+c.asNumber(this._GenINFO[150]))`, `Math.round(s+c.asNumber(this._GenINFO[150]))` · a real save holds 100 entries in `Grimoire`, which is long enough for all 55 rows of the table"
+
+[[entry]]
+container = "Grimoire"
+index = 11
+name = "Pure Opals"
+verdict = "proposed"
+source = "paired index"
+confidence = 0.9
+evidence = "the game reads `save.Grimoire` and `CustomLists.GrimoireUpg` at the same index in one expression, 11 times, at `Math.round(n+c.asNumber(this._GenINFO[150]))`, `Math.round(s+c.asNumber(this._GenINFO[150]))` · a real save holds 100 entries in `Grimoire`, which is long enough for all 55 rows of the table"
+
+[[entry]]
+container = "Grimoire"
+index = 12
+name = "Wraith Accuracy II"
+verdict = "proposed"
+source = "paired index"
+confidence = 0.9
+evidence = "the game reads `save.Grimoire` and `CustomLists.GrimoireUpg` at the same index in one expression, 11 times, at `Math.round(n+c.asNumber(this._GenINFO[150]))`, `Math.round(s+c.asNumber(this._GenINFO[150]))` · a real save holds 100 entries in `Grimoire`, which is long enough for all 55 rows of the table"
+
+[[entry]]
+container = "Grimoire"
+index = 13
+name = "Knockout! (#) 製"
+verdict = "proposed"
+source = "paired index"
+confidence = 0.9
+evidence = "the game reads `save.Grimoire` and `CustomLists.GrimoireUpg` at the same index in one expression, 11 times, at `Math.round(n+c.asNumber(this._GenINFO[150]))`, `Math.round(s+c.asNumber(this._GenINFO[150]))` · a real save holds 100 entries in `Grimoire`, which is long enough for all 55 rows of the table"
+
+[[entry]]
+container = "Grimoire"
+index = 14
+name = "Sacrifice of Harvest"
+verdict = "proposed"
+source = "paired index"
+confidence = 0.9
+evidence = "the game reads `save.Grimoire` and `CustomLists.GrimoireUpg` at the same index in one expression, 11 times, at `Math.round(n+c.asNumber(this._GenINFO[150]))`, `Math.round(s+c.asNumber(this._GenINFO[150]))` · a real save holds 100 entries in `Grimoire`, which is long enough for all 55 rows of the table"
+
+[[entry]]
+container = "Grimoire"
+index = 15
+name = "Wraith Defence II"
+verdict = "proposed"
+source = "paired index"
+confidence = 0.9
+evidence = "the game reads `save.Grimoire` and `CustomLists.GrimoireUpg` at the same index in one expression, 11 times, at `Math.round(n+c.asNumber(this._GenINFO[150]))`, `Math.round(s+c.asNumber(this._GenINFO[150]))` · a real save holds 100 entries in `Grimoire`, which is long enough for all 55 rows of the table"
+
+[[entry]]
+container = "Grimoire"
+index = 16
+name = "Wraith Damage III"
+verdict = "proposed"
+source = "paired index"
+confidence = 0.9
+evidence = "the game reads `save.Grimoire` and `CustomLists.GrimoireUpg` at the same index in one expression, 11 times, at `Math.round(n+c.asNumber(this._GenINFO[150]))`, `Math.round(s+c.asNumber(this._GenINFO[150]))` · a real save holds 100 entries in `Grimoire`, which is long enough for all 55 rows of the table"
+
+[[entry]]
+container = "Grimoire"
+index = 17
+name = "Grey Tome Book"
+verdict = "proposed"
+source = "paired index"
+confidence = 0.9
+evidence = "the game reads `save.Grimoire` and `CustomLists.GrimoireUpg` at the same index in one expression, 11 times, at `Math.round(n+c.asNumber(this._GenINFO[150]))`, `Math.round(s+c.asNumber(this._GenINFO[150]))` · a real save holds 100 entries in `Grimoire`, which is long enough for all 55 rows of the table"
+
+[[entry]]
+container = "Grimoire"
+index = 18
+name = "Femur Hoarding"
+verdict = "proposed"
+source = "paired index"
+confidence = 0.9
+evidence = "the game reads `save.Grimoire` and `CustomLists.GrimoireUpg` at the same index in one expression, 11 times, at `Math.round(n+c.asNumber(this._GenINFO[150]))`, `Math.round(s+c.asNumber(this._GenINFO[150]))` · a real save holds 100 entries in `Grimoire`, which is long enough for all 55 rows of the table"
+
+[[entry]]
+container = "Grimoire"
+index = 19
+name = "Wraith Health II"
+verdict = "proposed"
+source = "paired index"
+confidence = 0.9
+evidence = "the game reads `save.Grimoire` and `CustomLists.GrimoireUpg` at the same index in one expression, 11 times, at `Math.round(n+c.asNumber(this._GenINFO[150]))`, `Math.round(s+c.asNumber(this._GenINFO[150]))` · a real save holds 100 entries in `Grimoire`, which is long enough for all 55 rows of the table"
+
+[[entry]]
+container = "Grimoire"
+index = 20
+name = "Wraith Strikeforce"
+verdict = "proposed"
+source = "paired index"
+confidence = 0.9
+evidence = "the game reads `save.Grimoire` and `CustomLists.GrimoireUpg` at the same index in one expression, 11 times, at `Math.round(n+c.asNumber(this._GenINFO[150]))`, `Math.round(s+c.asNumber(this._GenINFO[150]))` · a real save holds 100 entries in `Grimoire`, which is long enough for all 55 rows of the table"
+
+[[entry]]
+container = "Grimoire"
+index = 21
+name = "Elimination! (#) 製"
+verdict = "proposed"
+source = "paired index"
+confidence = 0.9
+evidence = "the game reads `save.Grimoire` and `CustomLists.GrimoireUpg` at the same index in one expression, 11 times, at `Math.round(n+c.asNumber(this._GenINFO[150]))`, `Math.round(s+c.asNumber(this._GenINFO[150]))` · a real save holds 100 entries in `Grimoire`, which is long enough for all 55 rows of the table"
+
+[[entry]]
+container = "Grimoire"
+index = 22
+name = "Superior Crop Research"
+verdict = "proposed"
+source = "paired index"
+confidence = 0.9
+evidence = "the game reads `save.Grimoire` and `CustomLists.GrimoireUpg` at the same index in one expression, 11 times, at `Math.round(n+c.asNumber(this._GenINFO[150]))`, `Math.round(s+c.asNumber(this._GenINFO[150]))` · a real save holds 100 entries in `Grimoire`, which is long enough for all 55 rows of the table"
+
+[[entry]]
+container = "Grimoire"
+index = 23
+name = "Bones o' Plenty"
+verdict = "proposed"
+source = "paired index"
+confidence = 0.9
+evidence = "the game reads `save.Grimoire` and `CustomLists.GrimoireUpg` at the same index in one expression, 11 times, at `Math.round(n+c.asNumber(this._GenINFO[150]))`, `Math.round(s+c.asNumber(this._GenINFO[150]))` · a real save holds 100 entries in `Grimoire`, which is long enough for all 55 rows of the table"
+
+[[entry]]
+container = "Grimoire"
+index = 24
+name = "Skull of Major Experience 製"
+verdict = "proposed"
+source = "paired index"
+confidence = 0.9
+evidence = "the game reads `save.Grimoire` and `CustomLists.GrimoireUpg` at the same index in one expression, 11 times, at `Math.round(n+c.asNumber(this._GenINFO[150]))`, `Math.round(s+c.asNumber(this._GenINFO[150]))` · a real save holds 100 entries in `Grimoire`, which is long enough for all 55 rows of the table"
+
+[[entry]]
+container = "Grimoire"
+index = 25
+name = "Wraith Accuracy III"
+verdict = "proposed"
+source = "paired index"
+confidence = 0.9
+evidence = "the game reads `save.Grimoire` and `CustomLists.GrimoireUpg` at the same index in one expression, 11 times, at `Math.round(n+c.asNumber(this._GenINFO[150]))`, `Math.round(s+c.asNumber(this._GenINFO[150]))` · a real save holds 100 entries in `Grimoire`, which is long enough for all 55 rows of the table"
+
+[[entry]]
+container = "Grimoire"
+index = 26
+name = "Supreme Head Chef Status"
+verdict = "proposed"
+source = "paired index"
+confidence = 0.9
+evidence = "the game reads `save.Grimoire` and `CustomLists.GrimoireUpg` at the same index in one expression, 11 times, at `Math.round(n+c.asNumber(this._GenINFO[150]))`, `Math.round(s+c.asNumber(this._GenINFO[150]))` · a real save holds 100 entries in `Grimoire`, which is long enough for all 55 rows of the table"
+
+[[entry]]
+container = "Grimoire"
+index = 27
+name = "Ribcage Hoarding"
+verdict = "proposed"
+source = "paired index"
+confidence = 0.9
+evidence = "the game reads `save.Grimoire` and `CustomLists.GrimoireUpg` at the same index in one expression, 11 times, at `Math.round(n+c.asNumber(this._GenINFO[150]))`, `Math.round(s+c.asNumber(this._GenINFO[150]))` · a real save holds 100 entries in `Grimoire`, which is long enough for all 55 rows of the table"
+
+[[entry]]
+container = "Grimoire"
+index = 28
+name = "Wraith Destruction II"
+verdict = "proposed"
+source = "paired index"
+confidence = 0.9
+evidence = "the game reads `save.Grimoire` and `CustomLists.GrimoireUpg` at the same index in one expression, 11 times, at `Math.round(n+c.asNumber(this._GenINFO[150]))`, `Math.round(s+c.asNumber(this._GenINFO[150]))` · a real save holds 100 entries in `Grimoire`, which is long enough for all 55 rows of the table"
+
+[[entry]]
+container = "Grimoire"
+index = 29
+name = "Villager Extraciricular"
+verdict = "proposed"
+source = "paired index"
+confidence = 0.9
+evidence = "the game reads `save.Grimoire` and `CustomLists.GrimoireUpg` at the same index in one expression, 11 times, at `Math.round(n+c.asNumber(this._GenINFO[150]))`, `Math.round(s+c.asNumber(this._GenINFO[150]))` · a real save holds 100 entries in `Grimoire`, which is long enough for all 55 rows of the table"
+
+[[entry]]
+container = "Grimoire"
+index = 30
+name = "Wraith Defence III"
+verdict = "proposed"
+source = "paired index"
+confidence = 0.9
+evidence = "the game reads `save.Grimoire` and `CustomLists.GrimoireUpg` at the same index in one expression, 11 times, at `Math.round(n+c.asNumber(this._GenINFO[150]))`, `Math.round(s+c.asNumber(this._GenINFO[150]))` · a real save holds 100 entries in `Grimoire`, which is long enough for all 55 rows of the table"
+
+[[entry]]
+container = "Grimoire"
+index = 31
+name = "Annihilation! (#) 製"
+verdict = "proposed"
+source = "paired index"
+confidence = 0.9
+evidence = "the game reads `save.Grimoire` and `CustomLists.GrimoireUpg` at the same index in one expression, 11 times, at `Math.round(n+c.asNumber(this._GenINFO[150]))`, `Math.round(s+c.asNumber(this._GenINFO[150]))` · a real save holds 100 entries in `Grimoire`, which is long enough for all 55 rows of the table"
+
+[[entry]]
+container = "Grimoire"
+index = 32
+name = "Talents for Me, not for Thee"
+verdict = "proposed"
+source = "paired index"
+confidence = 0.9
+evidence = "the game reads `save.Grimoire` and `CustomLists.GrimoireUpg` at the same index in one expression, 11 times, at `Math.round(n+c.asNumber(this._GenINFO[150]))`, `Math.round(s+c.asNumber(this._GenINFO[150]))` · a real save holds 100 entries in `Grimoire`, which is long enough for all 55 rows of the table"
+
+[[entry]]
+container = "Grimoire"
+index = 33
+name = "Wraith Damage IV"
+verdict = "proposed"
+source = "paired index"
+confidence = 0.9
+evidence = "the game reads `save.Grimoire` and `CustomLists.GrimoireUpg` at the same index in one expression, 11 times, at `Math.round(n+c.asNumber(this._GenINFO[150]))`, `Math.round(s+c.asNumber(this._GenINFO[150]))` · a real save holds 100 entries in `Grimoire`, which is long enough for all 55 rows of the table"
+
+[[entry]]
+container = "Grimoire"
+index = 34
+name = "Wraith Health III"
+verdict = "proposed"
+source = "paired index"
+confidence = 0.9
+evidence = "the game reads `save.Grimoire` and `CustomLists.GrimoireUpg` at the same index in one expression, 11 times, at `Math.round(n+c.asNumber(this._GenINFO[150]))`, `Math.round(s+c.asNumber(this._GenINFO[150]))` · a real save holds 100 entries in `Grimoire`, which is long enough for all 55 rows of the table"
+
+[[entry]]
+container = "Grimoire"
+index = 35
+name = "Skull of Major Damage 製"
+verdict = "proposed"
+source = "paired index"
+confidence = 0.9
+evidence = "the game reads `save.Grimoire` and `CustomLists.GrimoireUpg` at the same index in one expression, 11 times, at `Math.round(n+c.asNumber(this._GenINFO[150]))`, `Math.round(s+c.asNumber(this._GenINFO[150]))` · a real save holds 100 entries in `Grimoire`, which is long enough for all 55 rows of the table"
+
+[[entry]]
+container = "Grimoire"
+index = 36
+name = "Writhing Grimoire"
+verdict = "proposed"
+source = "paired index"
+confidence = 0.9
+evidence = "the game reads `save.Grimoire` and `CustomLists.GrimoireUpg` at the same index in one expression, 11 times, at `Math.round(n+c.asNumber(this._GenINFO[150]))`, `Math.round(s+c.asNumber(this._GenINFO[150]))` · a real save holds 100 entries in `Grimoire`, which is long enough for all 55 rows of the table"
+
+[[entry]]
+container = "Grimoire"
+index = 37
+name = "Wraith Accuracy IV"
+verdict = "proposed"
+source = "paired index"
+confidence = 0.9
+evidence = "the game reads `save.Grimoire` and `CustomLists.GrimoireUpg` at the same index in one expression, 11 times, at `Math.round(n+c.asNumber(this._GenINFO[150]))`, `Math.round(s+c.asNumber(this._GenINFO[150]))` · a real save holds 100 entries in `Grimoire`, which is long enough for all 55 rows of the table"
+
+[[entry]]
+container = "Grimoire"
+index = 38
+name = "Wraith of all Trades II"
+verdict = "proposed"
+source = "paired index"
+confidence = 0.9
+evidence = "the game reads `save.Grimoire` and `CustomLists.GrimoireUpg` at the same index in one expression, 11 times, at `Math.round(n+c.asNumber(this._GenINFO[150]))`, `Math.round(s+c.asNumber(this._GenINFO[150]))` · a real save holds 100 entries in `Grimoire`, which is long enough for all 55 rows of the table"
+
+[[entry]]
+container = "Grimoire"
+index = 39
+name = "Skull of Major Talent 製"
+verdict = "proposed"
+source = "paired index"
+confidence = 0.9
+evidence = "the game reads `save.Grimoire` and `CustomLists.GrimoireUpg` at the same index in one expression, 11 times, at `Math.round(n+c.asNumber(this._GenINFO[150]))`, `Math.round(s+c.asNumber(this._GenINFO[150]))` · a real save holds 100 entries in `Grimoire`, which is long enough for all 55 rows of the table"
+
+[[entry]]
+container = "Grimoire"
+index = 40
+name = "Wraith Defence IV"
+verdict = "proposed"
+source = "paired index"
+confidence = 0.9
+evidence = "the game reads `save.Grimoire` and `CustomLists.GrimoireUpg` at the same index in one expression, 11 times, at `Math.round(n+c.asNumber(this._GenINFO[150]))`, `Math.round(s+c.asNumber(this._GenINFO[150]))` · a real save holds 100 entries in `Grimoire`, which is long enough for all 55 rows of the table"
+
+[[entry]]
+container = "Grimoire"
+index = 41
+name = "Cranium Hoarding"
+verdict = "proposed"
+source = "paired index"
+confidence = 0.9
+evidence = "the game reads `save.Grimoire` and `CustomLists.GrimoireUpg` at the same index in one expression, 11 times, at `Math.round(n+c.asNumber(this._GenINFO[150]))`, `Math.round(s+c.asNumber(this._GenINFO[150]))` · a real save holds 100 entries in `Grimoire`, which is long enough for all 55 rows of the table"
+
+[[entry]]
+container = "Grimoire"
+index = 42
+name = "Wraith Health IV"
+verdict = "proposed"
+source = "paired index"
+confidence = 0.9
+evidence = "the game reads `save.Grimoire` and `CustomLists.GrimoireUpg` at the same index in one expression, 11 times, at `Math.round(n+c.asNumber(this._GenINFO[150]))`, `Math.round(s+c.asNumber(this._GenINFO[150]))` · a real save holds 100 entries in `Grimoire`, which is long enough for all 55 rows of the table"
+
+[[entry]]
+container = "Grimoire"
+index = 43
+name = "Wraith Destruction III"
+verdict = "proposed"
+source = "paired index"
+confidence = 0.9
+evidence = "the game reads `save.Grimoire` and `CustomLists.GrimoireUpg` at the same index in one expression, 11 times, at `Math.round(n+c.asNumber(this._GenINFO[150]))`, `Math.round(s+c.asNumber(this._GenINFO[150]))` · a real save holds 100 entries in `Grimoire`, which is long enough for all 55 rows of the table"
+
+[[entry]]
+container = "Grimoire"
+index = 44
+name = "Skull of Major Droprate 製"
+verdict = "proposed"
+source = "paired index"
+confidence = 0.9
+evidence = "the game reads `save.Grimoire` and `CustomLists.GrimoireUpg` at the same index in one expression, 11 times, at `Math.round(n+c.asNumber(this._GenINFO[150]))`, `Math.round(s+c.asNumber(this._GenINFO[150]))` · a real save holds 100 entries in `Grimoire`, which is long enough for all 55 rows of the table"
+
+[[entry]]
+container = "Grimoire"
+index = 45
+name = "Ok fine, Talents for Thee too"
+verdict = "proposed"
+source = "paired index"
+confidence = 0.9
+evidence = "the game reads `save.Grimoire` and `CustomLists.GrimoireUpg` at the same index in one expression, 11 times, at `Math.round(n+c.asNumber(this._GenINFO[150]))`, `Math.round(s+c.asNumber(this._GenINFO[150]))` · a real save holds 100 entries in `Grimoire`, which is long enough for all 55 rows of the table"
+
+[[entry]]
+container = "Grimoire"
+index = 46
+name = "Wraith Damage V"
+verdict = "proposed"
+source = "paired index"
+confidence = 0.9
+evidence = "the game reads `save.Grimoire` and `CustomLists.GrimoireUpg` at the same index in one expression, 11 times, at `Math.round(n+c.asNumber(this._GenINFO[150]))`, `Math.round(s+c.asNumber(this._GenINFO[150]))` · a real save holds 100 entries in `Grimoire`, which is long enough for all 55 rows of the table"
+
+[[entry]]
+container = "Grimoire"
+index = 47
+name = "Wraith Accuracy V"
+verdict = "proposed"
+source = "paired index"
+confidence = 0.9
+evidence = "the game reads `save.Grimoire` and `CustomLists.GrimoireUpg` at the same index in one expression, 11 times, at `Math.round(n+c.asNumber(this._GenINFO[150]))`, `Math.round(s+c.asNumber(this._GenINFO[150]))` · a real save holds 100 entries in `Grimoire`, which is long enough for all 55 rows of the table"
+
+[[entry]]
+container = "Grimoire"
+index = 48
+name = "Bovinae Hoarding"
+verdict = "proposed"
+source = "paired index"
+confidence = 0.9
+evidence = "the game reads `save.Grimoire` and `CustomLists.GrimoireUpg` at the same index in one expression, 11 times, at `Math.round(n+c.asNumber(this._GenINFO[150]))`, `Math.round(s+c.asNumber(this._GenINFO[150]))` · a real save holds 100 entries in `Grimoire`, which is long enough for all 55 rows of the table"
+
+[[entry]]
+container = "Grimoire"
+index = 49
+name = "Wraith Defence V"
+verdict = "proposed"
+source = "paired index"
+confidence = 0.9
+evidence = "the game reads `save.Grimoire` and `CustomLists.GrimoireUpg` at the same index in one expression, 11 times, at `Math.round(n+c.asNumber(this._GenINFO[150]))`, `Math.round(s+c.asNumber(this._GenINFO[150]))` · a real save holds 100 entries in `Grimoire`, which is long enough for all 55 rows of the table"
+
+[[entry]]
+container = "Grimoire"
+index = 50
+name = "Wraith Destruction IV"
+verdict = "proposed"
+source = "paired index"
+confidence = 0.9
+evidence = "the game reads `save.Grimoire` and `CustomLists.GrimoireUpg` at the same index in one expression, 11 times, at `Math.round(n+c.asNumber(this._GenINFO[150]))`, `Math.round(s+c.asNumber(this._GenINFO[150]))` · a real save holds 100 entries in `Grimoire`, which is long enough for all 55 rows of the table"
+
+[[entry]]
+container = "Grimoire"
+index = 51
+name = "Death of the Atom Price"
+verdict = "proposed"
+source = "paired index"
+confidence = 0.9
+evidence = "the game reads `save.Grimoire` and `CustomLists.GrimoireUpg` at the same index in one expression, 11 times, at `Math.round(n+c.asNumber(this._GenINFO[150]))`, `Math.round(s+c.asNumber(this._GenINFO[150]))` · a real save holds 100 entries in `Grimoire`, which is long enough for all 55 rows of the table"

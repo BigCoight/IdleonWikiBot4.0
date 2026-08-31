@@ -38,15 +38,21 @@ from __future__ import annotations
 import re
 from collections.abc import Iterable
 
+from tree_sitter import Tree
+
+from idleonwikibot.core.extract.errors import SectionNotFound
 from idleonwikibot.core.extract.indexes import find_indirect_slots
 from idleonwikibot.core.extract.locate import parse
+from idleonwikibot.core.extract.paired import find_alignments
 from idleonwikibot.core.extract.writes import (
+    Slot,
     SlotWrite,
     find_slot_reads,
     find_slot_writes,
     slot_text,
     writes_by_slot,
 )
+from idleonwikibot.core.naming.subjects import aligned
 from idleonwikibot.core.naming.verdicts import (
     Route,
     Row,
@@ -54,7 +60,9 @@ from idleonwikibot.core.naming.verdicts import (
     Verdict,
     judge,
 )
+from idleonwikibot.core.save.evidence import Corpus
 from idleonwikibot.repos.overrides import PROPOSED, SaveIndex, save_indexes
+from idleonwikibot.repos.version import Version
 
 SUBJECT = "save slot"
 
@@ -69,7 +77,6 @@ _INDEX = re.compile(r"\[(\d+)\]")
 #: a name to take.
 _SCRATCH = ("DNSM", "Dummy")
 
-Slot = tuple[str, tuple[int, ...]]
 
 
 def _is_scratch(name: str) -> bool:
@@ -253,12 +260,63 @@ def _judged_row(
     )
 
 
-def collect(source: bytes, formulas: Iterable[str]) -> list[Row]:
+def _aligned_names(
+    tree: Tree, known: Version | None, corpus: Corpus | None
+) -> dict[Slot, list[Route]]:
+    """Every slot a shipped table names, through the index the game shares.
+
+    The alignment is a fact about the whole container, and the name is a fact
+    about one row of the table it is aligned to, so this is where the two meet:
+    one route per slot, carrying the row's name and the sites behind the pairing.
+
+    A slot named here **enters the universe** even where the bundle never spells
+    its number. That is the difference between this and a run a loop walks: a run
+    is met as a run, and a slot the shipped table names is met as itself, with a
+    name a person can accept or turn down.
+    """
+    if known is None:
+        return {}
+    found: dict[Slot, list[Route]] = {}
+    for alignment in find_alignments(tree):
+        try:
+            rows = known.section(alignment.table)
+        except (SectionNotFound, FileNotFoundError, OSError):
+            continue
+        names = aligned.named_rows(rows)
+        if not names:
+            continue
+        held = len(rows) if isinstance(rows, list) else 0
+        corroborated, reaches = aligned.corroboration(corpus, alignment.container, held)
+        for index, name in names.items():
+            if reaches is not None and index >= reaches:
+                # A real save holds fewer entries than the table has rows, and a
+                # value refutes on its own. The table names a row the player's
+                # container does not reach, so this slot is not that row.
+                continue
+            routes = [aligned.route_for(alignment, name)]
+            if corroborated is not None:
+                routes.append(corroborated)
+            found.setdefault((alignment.container, (index,)), []).extend(routes)
+    return found
+
+
+def collect(
+    source: bytes,
+    formulas: Iterable[str],
+    known: Version | None = None,
+    corpus: Corpus | None = None,
+) -> list[Row]:
     """Every save slot the bundle touches, judged.
 
     Args:
         source: The game bundle, as bytes.
         formulas: The deciphered rules' text, for the impact count.
+        known: The build, for reading the shipped tables the paired-index route
+            names slots out of. Without it that route does not run: it has the
+            alignments and no rows to read names from.
+        corpus: Real saves, to check an alignment's shape against. Optional --
+            a save's length corroborates a pairing the code already made, and
+            refutes the tail of one the container is too short for.
 
     Returns:
         One row per ``(container, path)``, in no particular order. The review
@@ -279,11 +337,14 @@ def collect(source: bytes, formulas: Iterable[str]) -> list[Row]:
     # 1,683 rows here for them would bury every slot anybody can name. What the
     # loops are worth *here* is that they reach the write: a slot spelled in a
     # read and written only inside a loop used to have no route at all.
+    paired = _aligned_names(tree, known, corpus)
+
     rows: list[Row] = []
-    for slot in sorted(set(writes_by_slot(spelled)) | set(reads)):
+    for slot in sorted(set(writes_by_slot(spelled)) | set(reads) | set(paired)):
         container, path = slot
         entry = recorded.get(slot)
         routes, tried = _routes(entry, container, writes.get(slot, []))
+        routes += paired.get(slot, [])
         key = f"save.{slot_text(container, path)}"
         reads_of_it = impact.get(slot, 0)
         if entry is not None and entry.verdict != PROPOSED:

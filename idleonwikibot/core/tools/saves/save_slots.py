@@ -36,6 +36,7 @@ from pathlib import Path
 from idleonwikibot import paths
 from idleonwikibot.core.extract.indexes import Indirect, Reach, find_indirect_slots
 from idleonwikibot.core.extract.locate import parse
+from idleonwikibot.core.extract.paired import Alignment, find_alignments
 from idleonwikibot.core.extract.save_keys import SaveEntry, find_save_entries
 from idleonwikibot.core.extract.source import load_bundle
 from idleonwikibot.core.extract.writes import (
@@ -136,6 +137,9 @@ class Ceiling:
     #: Every subscript on a save container by shape, how many of each the
     #: indirect finder resolved, and why the rest were left alone.
     reach: Reach = field(default_factory=Reach)
+    #: Each save container the bundle indexes by a shipped table's rows, most
+    #: sites first.
+    alignments: list[Alignment] = field(default_factory=list)
     #: What the real saves refute. Reported before anything they support,
     #: because a refutation is the half that cannot become a confident wrong
     #: name.
@@ -486,6 +490,7 @@ def propose(
         confirmed=sum(1 for entry in recorded.values() if entry.is_confirmed),
         transcribed=len(recorded),
         reach=indirect.reach,
+        alignments=find_alignments(tree),
     )
     _split_the_unwritten(ceiling, set(reads) - set(grouped), grouped, indirect)
 

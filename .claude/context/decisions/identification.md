@@ -965,3 +965,73 @@ holds it.
   would put a write on whichever container was bound first, which is a wrong
   container on a real slot number. A use *before* every binding is attributed to
   nothing.
+
+## The paired index (Task 55)
+
+**233. A save slot the game reads beside a shipped row, at the same index in one expression, is indexed by that table's rows.** *New evidence class.*
+- **What it claims:** the container is indexed by that table's rows -- not that
+  the slot holds anything in particular. The *name* is a second step: where the
+  table's first column identifies its rows, slot n takes the name of row n.
+- **What it rests on:** `save.TowerInfo[9 + t]` read beside
+  `CustomLists.TowerInfo[9 + t][2]` **90 times on 1.20d**, and 28 alignments over
+  390 sites in all. The maintainer found it; the tooling had never looked.
+- **What would refute one:** a real save shorter than the table (which refutes
+  the tail, and does: Territory holds 26 against 29 rows); or one container
+  aligned to two tables whose rows disagree. Both are reported, never resolved.
+- It owes Idleon Efficiency nothing. The rule that a `*Repo.ts` is never evidence
+  is untouched and unrelated: this is the bundle reading itself.
+
+**234. The pairing needs a non-literal index and one shared expression, and those two tests are the whole of what keeps decision 76 out.**
+- Loosened to "nearby, any index" the route reaches **51 pairings**, and among
+  them `save.Research[1]` against `Research[1]` -- 76's own failure, arriving by
+  a route that does not look like guessing. Also `Breeding` against
+  `PetStats[1]` and `GemItemsPurchased` against `NinjaInfo[10]`.
+- Tightened: **28 alignments, 390 sites, and every false positive a reader can
+  name is gone.** Two arrays read at `[0]` near each other are near each other,
+  which is the size coincidence in another costume.
+- **The container must be one the serialiser saves.** Without that the route
+  pairs engine scratch with whatever is drawn beside it: `Number2Letter` is a
+  lookup from 0 to "a" and comes out aligned to four unrelated tables at once.
+
+**235. Decision 76 is narrowed by being restated, not overruled.**
+- 76 refuses a name **taken because the names match**. It still does, and nothing
+  in this route reads a name to find a pairing: `save.AnvilPA` lines up with
+  `AnvilProductionInfo` and `save.MapBon` with `MapAFKtarget`, sharing no word.
+  Where the two names do agree -- `save.TowerInfo` with `TowerInfo` -- that is a
+  coincidence of the developer's naming and no part of the evidence.
+- A pairing found by name alone, with no shared index expression, is not found by
+  this route at all.
+
+**236. A shipped table names its rows only where the column is a column of names.**
+- **The rows must be lists.** `MapAFKtarget` is 327 single strings; the value is
+  the row's contents, not its name, and naming `save.MapBon[n]` from it would
+  have called slot after slot "Nothing".
+- **Column 0, where it does not repeat.** `MapDispName` repeats 161 of 327, so a
+  name from it would be right about which map half the time. This is decided per
+  slot: `PrayerInfo` names 20 of its 25 rows and refuses the five that share a
+  word.
+- Result: **653 slots named across 14 containers**, from 28 alignments.
+
+**237. `paired index` corroborates with a real save's length, and with nothing else.**
+- Declared independent of `saves` and **deliberately not** of `write`. Both read
+  the same bundle, and the claims are different: a write reaching a slot says
+  something goes in it and nothing about which table indexes the container.
+  Pairing them would lift most aligned slots to 0.9 on evidence that does not
+  bear on the question. A save was written by the server, and its length either
+  fits the table or refutes it.
+- Measured over the 28: **26 consistent, 13 of them exact** -- AchieveReg 420 of
+  420, MapBon 327 of 327, StatueLevels 32 of 32 -- 3 refuted at the tail, 2 in a
+  container no save reaches. The exact matches are the strongest corroboration
+  this atlas has ever had, from a source the bundle did not produce.
+- Scores: **630 slots at 0.9, 23 at 0.7.** `NOT_INDEPENDENT` is written down
+  beside `INDEPENDENT_PAIRS`, so the next reader does not have to work out
+  whether the omission was an oversight.
+
+**`save.TowerInfo[9..17]` is named and has left the developer question list.**
+- Pulse Mage, Fireball Lobber, Boulder Roller, Frozone Malone, Stormcaller, Party
+  Starter, Kraken Cosplayer, Poisonic Elder, Voidinator -- all `proposed`, all
+  0.9, all sourced from the bundle. Question 6 went from 3 runs to 2 and nothing
+  else in that report moved.
+- **Question 1 still lists `TowerInfo` slots 2, 6 and 62**, and should: a
+  proposal is not an answer, and the question list is where what cannot be
+  settled is asked. Decision 22 is why that is right rather than an oversight.

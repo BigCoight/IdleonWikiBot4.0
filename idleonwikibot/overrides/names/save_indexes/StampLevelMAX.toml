@@ -1,0 +1,38 @@
+# What each numbered slot of `save.StampLevelMAX` holds.
+#
+# WRITTEN BY CODE: yes, and it APPENDS ONLY. `naming --write-proposals` adds an
+# entry for a proposal a route worked out; an entry already here is never
+# touched, so a regeneration cannot change a word you type. Only `confirmed`
+# binds; a `proposed` entry reaches the deciphered logic only behind
+# `logic --with-proposals`, marked `?` rather than `=`.
+#
+# What evidence an entry needs, how a slot deeper than one bracket is spelled,
+# and why a container never takes its names from a shipped section of the same
+# name: README.md, beside this file.
+
+[[entry]]
+container = "StampLevelMAX"
+index = 0
+name = "+{ Base Damage"
+verdict = "proposed"
+source = "paired index"
+confidence = 0.9
+evidence = "the game reads `save.StampLevelMAX` and `CustomLists.StampDescriptions` at the same index in one expression, 1 times, at `c.asNumber(this._GeneralINFO[36])` · a real save holds 3 entries in `StampLevelMAX`, which is long enough for all 3 rows of the table"
+
+[[entry]]
+container = "StampLevelMAX"
+index = 1
+name = "+{ Base Mining Efficiency"
+verdict = "proposed"
+source = "paired index"
+confidence = 0.9
+evidence = "the game reads `save.StampLevelMAX` and `CustomLists.StampDescriptions` at the same index in one expression, 1 times, at `c.asNumber(this._GeneralINFO[36])` · a real save holds 3 entries in `StampLevelMAX`, which is long enough for all 3 rows of the table"
+
+[[entry]]
+container = "StampLevelMAX"
+index = 2
+name = "+{% Quest Exp"
+verdict = "proposed"
+source = "paired index"
+confidence = 0.9
+evidence = "the game reads `save.StampLevelMAX` and `CustomLists.StampDescriptions` at the same index in one expression, 1 times, at `c.asNumber(this._GeneralINFO[36])` · a real save holds 3 entries in `StampLevelMAX`, which is long enough for all 3 rows of the table"

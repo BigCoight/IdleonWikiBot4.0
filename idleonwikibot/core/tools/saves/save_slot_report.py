@@ -16,6 +16,7 @@ from __future__ import annotations
 from pathlib import Path
 
 from idleonwikibot.core.extract.indexes import Reach, Shape
+from idleonwikibot.core.extract.paired import Alignment
 from idleonwikibot.core.extract.save_keys import SaveEntry
 from idleonwikibot.core.tools.saves.save_slots import (
     HARVEST,
@@ -174,6 +175,44 @@ def _ceiling_section(ceiling: Ceiling) -> list[str]:
         "them. The first was never a limit at all -- the game writes those slots",
         "inside a loop, and nothing was looking inside loops. The middle line is",
         "this method missing an index rather than the game not deciding one.",
+        "",
+    ]
+
+
+def _alignment_section(alignments: list[Alignment]) -> list[str]:
+    """Which shipped table's rows each save container is indexed by."""
+    if not alignments:
+        return []
+    return [
+        "## Which shipped table indexes each container",
+        "",
+        "The game reads a save slot and a shipped row **at the same index, in",
+        "one expression**. That says the container is indexed by that table's",
+        "rows, and where the table's first column names its rows, each slot",
+        "takes the name of the row it lines up with.",
+        "",
+        *_table(
+            ["Container", "Shipped table", "Sites", "Index expressions"],
+            [
+                [
+                    f"`save.{one.container}`",
+                    f"`{one.table}`",
+                    str(len(one.sites)),
+                    ", ".join(f"`{index}`" for index in one.indexes[:2]),
+                ]
+                for one in alignments
+            ],
+        ),
+        "The index may not be a literal and the two reads must share an",
+        "expression rather than a statement. Loosened to \"nearby, any index\"",
+        "this finds `save.Research[1]` against `Research[1]` -- the shipped",
+        "namesake naming the player's slots, which is the failure that closed",
+        "this subject once already. Two arrays read at `[0]` near each other are",
+        "near each other.",
+        "",
+        "A container appearing twice is a finding rather than a tie: both tables",
+        "are indexed the same way, and which of them *names* the rows is a",
+        "question for a person.",
         "",
     ]
 
@@ -495,6 +534,7 @@ def write_report(
     lines += _refutation_section(ceiling)
     lines += _ceiling_section(ceiling)
     lines += _reach_section(ceiling.reach)
+    lines += _alignment_section(ceiling.alignments)
     lines += _save_section(ceiling.save)
     lines += _agreement_section(ceiling)
     lines += _proposal_section(proposals)

@@ -1,0 +1,218 @@
+# What each numbered slot of `save.Territory` holds.
+#
+# WRITTEN BY CODE: yes, and it APPENDS ONLY. `naming --write-proposals` adds an
+# entry for a proposal a route worked out; an entry already here is never
+# touched, so a regeneration cannot change a word you type. Only `confirmed`
+# binds; a `proposed` entry reaches the deciphered logic only behind
+# `logic --with-proposals`, marked `?` rather than `=`.
+#
+# What evidence an entry needs, how a slot deeper than one bracket is spelled,
+# and why a container never takes its names from a shipped section of the same
+# name: README.md, beside this file.
+
+[[entry]]
+container = "Territory"
+index = 0
+name = "PetFightBG0.png"
+verdict = "proposed"
+source = "paired index"
+confidence = 0.7
+evidence = "the game reads `save.Territory` and `CustomLists.TerritoryInfo` at the same index in one expression, 2 times, at `p._customBlock_Breeding(\"TerritoryID\",\"0\",i,42)`"
+
+[[entry]]
+container = "Territory"
+index = 1
+name = "5bg.png"
+verdict = "proposed"
+source = "paired index"
+confidence = 0.7
+evidence = "the game reads `save.Territory` and `CustomLists.TerritoryInfo` at the same index in one expression, 2 times, at `p._customBlock_Breeding(\"TerritoryID\",\"0\",i,42)`"
+
+[[entry]]
+container = "Territory"
+index = 2
+name = "10bg.png"
+verdict = "proposed"
+source = "paired index"
+confidence = 0.7
+evidence = "the game reads `save.Territory` and `CustomLists.TerritoryInfo` at the same index in one expression, 2 times, at `p._customBlock_Breeding(\"TerritoryID\",\"0\",i,42)`"
+
+[[entry]]
+container = "Territory"
+index = 3
+name = "4bg.png"
+verdict = "proposed"
+source = "paired index"
+confidence = 0.7
+evidence = "the game reads `save.Territory` and `CustomLists.TerritoryInfo` at the same index in one expression, 2 times, at `p._customBlock_Breeding(\"TerritoryID\",\"0\",i,42)`"
+
+[[entry]]
+container = "Territory"
+index = 4
+name = "1bg.png"
+verdict = "proposed"
+source = "paired index"
+confidence = 0.7
+evidence = "the game reads `save.Territory` and `CustomLists.TerritoryInfo` at the same index in one expression, 2 times, at `p._customBlock_Breeding(\"TerritoryID\",\"0\",i,42)`"
+
+[[entry]]
+container = "Territory"
+index = 5
+name = "9bg.png"
+verdict = "proposed"
+source = "paired index"
+confidence = 0.7
+evidence = "the game reads `save.Territory` and `CustomLists.TerritoryInfo` at the same index in one expression, 2 times, at `p._customBlock_Breeding(\"TerritoryID\",\"0\",i,42)`"
+
+[[entry]]
+container = "Territory"
+index = 6
+name = "PetFightBG4.png"
+verdict = "proposed"
+source = "paired index"
+confidence = 0.7
+evidence = "the game reads `save.Territory` and `CustomLists.TerritoryInfo` at the same index in one expression, 2 times, at `p._customBlock_Breeding(\"TerritoryID\",\"0\",i,42)`"
+
+[[entry]]
+container = "Territory"
+index = 7
+name = "14bg.png"
+verdict = "proposed"
+source = "paired index"
+confidence = 0.7
+evidence = "the game reads `save.Territory` and `CustomLists.TerritoryInfo` at the same index in one expression, 2 times, at `p._customBlock_Breeding(\"TerritoryID\",\"0\",i,42)`"
+
+[[entry]]
+container = "Territory"
+index = 8
+name = "PetFightBG1.png"
+verdict = "proposed"
+source = "paired index"
+confidence = 0.7
+evidence = "the game reads `save.Territory` and `CustomLists.TerritoryInfo` at the same index in one expression, 2 times, at `p._customBlock_Breeding(\"TerritoryID\",\"0\",i,42)`"
+
+[[entry]]
+container = "Territory"
+index = 9
+name = "20bg.png"
+verdict = "proposed"
+source = "paired index"
+confidence = 0.7
+evidence = "the game reads `save.Territory` and `CustomLists.TerritoryInfo` at the same index in one expression, 2 times, at `p._customBlock_Breeding(\"TerritoryID\",\"0\",i,42)`"
+
+[[entry]]
+container = "Territory"
+index = 10
+name = "PetFightBG2.png"
+verdict = "proposed"
+source = "paired index"
+confidence = 0.7
+evidence = "the game reads `save.Territory` and `CustomLists.TerritoryInfo` at the same index in one expression, 2 times, at `p._customBlock_Breeding(\"TerritoryID\",\"0\",i,42)`"
+
+[[entry]]
+container = "Territory"
+index = 11
+name = "PetFightBG3.png"
+verdict = "proposed"
+source = "paired index"
+confidence = 0.7
+evidence = "the game reads `save.Territory` and `CustomLists.TerritoryInfo` at the same index in one expression, 2 times, at `p._customBlock_Breeding(\"TerritoryID\",\"0\",i,42)`"
+
+[[entry]]
+container = "Territory"
+index = 12
+name = "18bg.png"
+verdict = "proposed"
+source = "paired index"
+confidence = 0.7
+evidence = "the game reads `save.Territory` and `CustomLists.TerritoryInfo` at the same index in one expression, 2 times, at `p._customBlock_Breeding(\"TerritoryID\",\"0\",i,42)`"
+
+[[entry]]
+container = "Territory"
+index = 13
+name = "17bg.png"
+verdict = "proposed"
+source = "paired index"
+confidence = 0.7
+evidence = "the game reads `save.Territory` and `CustomLists.TerritoryInfo` at the same index in one expression, 2 times, at `p._customBlock_Breeding(\"TerritoryID\",\"0\",i,42)`"
+
+[[entry]]
+container = "Territory"
+index = 14
+name = "PetFightBGz.png"
+verdict = "proposed"
+source = "paired index"
+confidence = 0.7
+evidence = "the game reads `save.Territory` and `CustomLists.TerritoryInfo` at the same index in one expression, 2 times, at `p._customBlock_Breeding(\"TerritoryID\",\"0\",i,42)`"
+
+[[entry]]
+container = "Territory"
+index = 15
+name = "8bg.png"
+verdict = "proposed"
+source = "paired index"
+confidence = 0.7
+evidence = "the game reads `save.Territory` and `CustomLists.TerritoryInfo` at the same index in one expression, 2 times, at `p._customBlock_Breeding(\"TerritoryID\",\"0\",i,42)`"
+
+[[entry]]
+container = "Territory"
+index = 16
+name = "21bg.png"
+verdict = "proposed"
+source = "paired index"
+confidence = 0.7
+evidence = "the game reads `save.Territory` and `CustomLists.TerritoryInfo` at the same index in one expression, 2 times, at `p._customBlock_Breeding(\"TerritoryID\",\"0\",i,42)`"
+
+[[entry]]
+container = "Territory"
+index = 17
+name = "22bg.png"
+verdict = "proposed"
+source = "paired index"
+confidence = 0.7
+evidence = "the game reads `save.Territory` and `CustomLists.TerritoryInfo` at the same index in one expression, 2 times, at `p._customBlock_Breeding(\"TerritoryID\",\"0\",i,42)`"
+
+[[entry]]
+container = "Territory"
+index = 18
+name = "24bg.png"
+verdict = "proposed"
+source = "paired index"
+confidence = 0.7
+evidence = "the game reads `save.Territory` and `CustomLists.TerritoryInfo` at the same index in one expression, 2 times, at `p._customBlock_Breeding(\"TerritoryID\",\"0\",i,42)`"
+
+[[entry]]
+container = "Territory"
+index = 19
+name = "25bg.png"
+verdict = "proposed"
+source = "paired index"
+confidence = 0.7
+evidence = "the game reads `save.Territory` and `CustomLists.TerritoryInfo` at the same index in one expression, 2 times, at `p._customBlock_Breeding(\"TerritoryID\",\"0\",i,42)`"
+
+[[entry]]
+container = "Territory"
+index = 21
+name = "27bg.png"
+verdict = "proposed"
+source = "paired index"
+confidence = 0.7
+evidence = "the game reads `save.Territory` and `CustomLists.TerritoryInfo` at the same index in one expression, 2 times, at `p._customBlock_Breeding(\"TerritoryID\",\"0\",i,42)`"
+
+[[entry]]
+container = "Territory"
+index = 22
+name = "28bg.png"
+verdict = "proposed"
+source = "paired index"
+confidence = 0.7
+evidence = "the game reads `save.Territory` and `CustomLists.TerritoryInfo` at the same index in one expression, 2 times, at `p._customBlock_Breeding(\"TerritoryID\",\"0\",i,42)`"
+
+[[entry]]
+container = "Territory"
+index = 25
+name = "32bg.png"
+verdict = "proposed"
+source = "paired index"
+confidence = 0.7
+evidence = "the game reads `save.Territory` and `CustomLists.TerritoryInfo` at the same index in one expression, 2 times, at `p._customBlock_Breeding(\"TerritoryID\",\"0\",i,42)`"

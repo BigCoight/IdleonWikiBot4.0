@@ -159,6 +159,20 @@ of them are a slot the game encodes as letters against a write from
   this data professionally. They are still inferences, from the same bundle and
   with no documentation behind them, so they arrive `proposed` like everything
   else. Cite the file and line.
+- `source = "paired index"` -- the game reads this slot and a shipped table's
+  row **at the same index, inside one expression**, so the container is indexed
+  by that table's rows and the slot takes the name of the row it lines up with.
+  `save.TowerInfo[9 + t]` is read beside `CustomLists.TowerInfo[9 + t][2]`
+  ninety times, and rows 9 to 17 of that table are the nine towers. Quote the
+  index expression and say how many sites.
+
+  **A literal index is not evidence of this and never will be.** Two arrays read
+  at `[0]` near each other are near each other, and taking that as a pairing
+  finds `save.Research[1]` against `Research[1]` -- the very mistake the last
+  section of this file is about. Nor does the route ever read a *name* to find a
+  pairing: `save.AnvilPA` lines up with `AnvilProductionInfo`, which shares no
+  word with it.
+
 - `source = "developer"` -- the game's author said so. None yet: the maintainer
   established on 2026-08-27 that no documentation of the save indexes exists.
 
@@ -187,6 +201,12 @@ that is what the deciphered logic prints.
 name.** `save.Research[12]` is the player's research levels, not row 12 of the
 `Research` table -- that route put confident wrong labels on 13 of 14 slots and
 is why decision 76 closed this subject the first time.
+
+That rule is about names matching, and it still binds. `source = "paired index"`
+is a different claim and is allowed: it never looks at either name, only at the
+game reading both at one index inside one expression. Where the two happen to
+agree -- `save.TowerInfo` with `TowerInfo` -- the agreement is a coincidence of
+the developer's naming and is no part of the evidence.
 
 Regenerate the report with:
 

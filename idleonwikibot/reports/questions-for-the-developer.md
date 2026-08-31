@@ -270,10 +270,9 @@ They look like they are written by the server rather than by the client. A sente
 
 ## 6. What is each of these runs of save slots?
 
-**3** attributes have a run of consecutive slots that the game's own code only ever reads inside a loop, all together, never one at a time. Because no single slot is ever read on its own, nothing in the game attaches a word to any of them, and the run's meaning cannot be worked out from the code at all.
+**2** attributes have a run of consecutive slots that the game's own code only ever reads inside a loop, all together, never one at a time. Because no single slot is ever read on its own, nothing in the game attaches a word to any of them, and the run's meaning cannot be worked out from the code at all.
 
 A few words on what each run is would settle them:
 
 - `CogOrder` -- slots 228 to 251 (24 of them, read by 1 formula)
 - `Ninja` -- slots 60 to 99 (40 of them, read by 1 formula)
-- `TowerInfo` -- slots 9 to 17 (9 of them, read by 1 formula)

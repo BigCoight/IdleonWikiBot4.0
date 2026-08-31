@@ -1,0 +1,542 @@
+# What each numbered slot of `save.Arcane` holds.
+#
+# WRITTEN BY CODE: yes, and it APPENDS ONLY. `naming --write-proposals` adds an
+# entry for a proposal a route worked out; an entry already here is never
+# touched, so a regeneration cannot change a word you type. Only `confirmed`
+# binds; a `proposed` entry reaches the deciphered logic only behind
+# `logic --with-proposals`, marked `?` rather than `=`.
+#
+# What evidence an entry needs, how a slot deeper than one bracket is spelled,
+# and why a container never takes its names from a shipped section of the same
+# name: README.md, beside this file.
+
+[[entry]]
+container = "Arcane"
+index = 0
+name = "Arcanist Damage 製 (Tap for more info)"
+verdict = "proposed"
+source = "paired index"
+confidence = 0.9
+evidence = "the game reads `save.Arcane` and `CustomLists.ArcaneUpg` at the same index in one expression, 16 times, at `Math.round(i+c.asNumber(this._GenINFO[28]))`, `t` · a real save holds 100 entries in `Arcane`, which is long enough for all 63 rows of the table"
+
+[[entry]]
+container = "Arcane"
+index = 1
+name = "Arcanist Accuracy"
+verdict = "proposed"
+source = "paired index"
+confidence = 0.9
+evidence = "the game reads `save.Arcane` and `CustomLists.ArcaneUpg` at the same index in one expression, 16 times, at `Math.round(i+c.asNumber(this._GenINFO[28]))`, `t` · a real save holds 100 entries in `Arcane`, which is long enough for all 63 rows of the table"
+
+[[entry]]
+container = "Arcane"
+index = 2
+name = "Arcanist Defence"
+verdict = "proposed"
+source = "paired index"
+confidence = 0.9
+evidence = "the game reads `save.Arcane` and `CustomLists.ArcaneUpg` at the same index in one expression, 16 times, at `Math.round(i+c.asNumber(this._GenINFO[28]))`, `t` · a real save holds 100 entries in `Arcane`, which is long enough for all 63 rows of the table"
+
+[[entry]]
+container = "Arcane"
+index = 3
+name = "The Prisma Bubble is Real 製"
+verdict = "proposed"
+source = "paired index"
+confidence = 0.9
+evidence = "the game reads `save.Arcane` and `CustomLists.ArcaneUpg` at the same index in one expression, 16 times, at `Math.round(i+c.asNumber(this._GenINFO[28]))`, `t` · a real save holds 100 entries in `Arcane`, which is long enough for all 63 rows of the table"
+
+[[entry]]
+container = "Arcane"
+index = 4
+name = "Arcanist Cataclysm"
+verdict = "proposed"
+source = "paired index"
+confidence = 0.9
+evidence = "the game reads `save.Arcane` and `CustomLists.ArcaneUpg` at the same index in one expression, 16 times, at `Math.round(i+c.asNumber(this._GenINFO[28]))`, `t` · a real save holds 100 entries in `Arcane`, which is long enough for all 63 rows of the table"
+
+[[entry]]
+container = "Arcane"
+index = 5
+name = "Wand Drops 製"
+verdict = "proposed"
+source = "paired index"
+confidence = 0.9
+evidence = "the game reads `save.Arcane` and `CustomLists.ArcaneUpg` at the same index in one expression, 16 times, at `Math.round(i+c.asNumber(this._GenINFO[28]))`, `t` · a real save holds 100 entries in `Arcane`, which is long enough for all 63 rows of the table"
+
+[[entry]]
+container = "Arcane"
+index = 6
+name = "Arcanist Damage II"
+verdict = "proposed"
+source = "paired index"
+confidence = 0.9
+evidence = "the game reads `save.Arcane` and `CustomLists.ArcaneUpg` at the same index in one expression, 16 times, at `Math.round(i+c.asNumber(this._GenINFO[28]))`, `t` · a real save holds 100 entries in `Arcane`, which is long enough for all 63 rows of the table"
+
+[[entry]]
+container = "Arcane"
+index = 7
+name = "Tenteyecle Nostalgia"
+verdict = "proposed"
+source = "paired index"
+confidence = 0.9
+evidence = "the game reads `save.Arcane` and `CustomLists.ArcaneUpg` at the same index in one expression, 16 times, at `Math.round(i+c.asNumber(this._GenINFO[28]))`, `t` · a real save holds 100 entries in `Arcane`, which is long enough for all 63 rows of the table"
+
+[[entry]]
+container = "Arcane"
+index = 8
+name = "Arcanist Crits"
+verdict = "proposed"
+source = "paired index"
+confidence = 0.9
+evidence = "the game reads `save.Arcane` and `CustomLists.ArcaneUpg` at the same index in one expression, 16 times, at `Math.round(i+c.asNumber(this._GenINFO[28]))`, `t` · a real save holds 100 entries in `Arcane`, which is long enough for all 63 rows of the table"
+
+[[entry]]
+container = "Arcane"
+index = 9
+name = "Arcanist Accuracy II"
+verdict = "proposed"
+source = "paired index"
+confidence = 0.9
+evidence = "the game reads `save.Arcane` and `CustomLists.ArcaneUpg` at the same index in one expression, 16 times, at `Math.round(i+c.asNumber(this._GenINFO[28]))`, `t` · a real save holds 100 entries in `Arcane`, which is long enough for all 63 rows of the table"
+
+[[entry]]
+container = "Arcane"
+index = 10
+name = "World Ender"
+verdict = "proposed"
+source = "paired index"
+confidence = 0.9
+evidence = "the game reads `save.Arcane` and `CustomLists.ArcaneUpg` at the same index in one expression, 16 times, at `Math.round(i+c.asNumber(this._GenINFO[28]))`, `t` · a real save holds 100 entries in `Arcane`, which is long enough for all 63 rows of the table"
+
+[[entry]]
+container = "Arcane"
+index = 11
+name = "Arcanist Defence II"
+verdict = "proposed"
+source = "paired index"
+confidence = 0.9
+evidence = "the game reads `save.Arcane` and `CustomLists.ArcaneUpg` at the same index in one expression, 16 times, at `Math.round(i+c.asNumber(this._GenINFO[28]))`, `t` · a real save holds 100 entries in `Arcane`, which is long enough for all 63 rows of the table"
+
+[[entry]]
+container = "Arcane"
+index = 12
+name = "Singulon Hoarding"
+verdict = "proposed"
+source = "paired index"
+confidence = 0.9
+evidence = "the game reads `save.Arcane` and `CustomLists.ArcaneUpg` at the same index in one expression, 16 times, at `Math.round(i+c.asNumber(this._GenINFO[28]))`, `t` · a real save holds 100 entries in `Arcane`, which is long enough for all 63 rows of the table"
+
+[[entry]]
+container = "Arcane"
+index = 13
+name = "Arcane Charging"
+verdict = "proposed"
+source = "paired index"
+confidence = 0.9
+evidence = "the game reads `save.Arcane` and `CustomLists.ArcaneUpg` at the same index in one expression, 16 times, at `Math.round(i+c.asNumber(this._GenINFO[28]))`, `t` · a real save holds 100 entries in `Arcane`, which is long enough for all 63 rows of the table"
+
+[[entry]]
+container = "Arcane"
+index = 14
+name = "Arcanist Supercharge"
+verdict = "proposed"
+source = "paired index"
+confidence = 0.9
+evidence = "the game reads `save.Arcane` and `CustomLists.ArcaneUpg` at the same index in one expression, 16 times, at `Math.round(i+c.asNumber(this._GenINFO[28]))`, `t` · a real save holds 100 entries in `Arcane`, which is long enough for all 63 rows of the table"
+
+[[entry]]
+container = "Arcane"
+index = 15
+name = "Arcanist Damage III"
+verdict = "proposed"
+source = "paired index"
+confidence = 0.9
+evidence = "the game reads `save.Arcane` and `CustomLists.ArcaneUpg` at the same index in one expression, 16 times, at `Math.round(i+c.asNumber(this._GenINFO[28]))`, `t` · a real save holds 100 entries in `Arcane`, which is long enough for all 63 rows of the table"
+
+[[entry]]
+container = "Arcane"
+index = 16
+name = "Spheres of Gold"
+verdict = "proposed"
+source = "paired index"
+confidence = 0.9
+evidence = "the game reads `save.Arcane` and `CustomLists.ArcaneUpg` at the same index in one expression, 16 times, at `Math.round(i+c.asNumber(this._GenINFO[28]))`, `t` · a real save holds 100 entries in `Arcane`, which is long enough for all 63 rows of the table"
+
+[[entry]]
+container = "Arcane"
+index = 17
+name = "Ripple in Spacetime"
+verdict = "proposed"
+source = "paired index"
+confidence = 0.9
+evidence = "the game reads `save.Arcane` and `CustomLists.ArcaneUpg` at the same index in one expression, 16 times, at `Math.round(i+c.asNumber(this._GenINFO[28]))`, `t` · a real save holds 100 entries in `Arcane`, which is long enough for all 63 rows of the table"
+
+[[entry]]
+container = "Arcane"
+index = 18
+name = "Parallel Statues 製"
+verdict = "proposed"
+source = "paired index"
+confidence = 0.9
+evidence = "the game reads `save.Arcane` and `CustomLists.ArcaneUpg` at the same index in one expression, 16 times, at `Math.round(i+c.asNumber(this._GenINFO[28]))`, `t` · a real save holds 100 entries in `Arcane`, which is long enough for all 63 rows of the table"
+
+[[entry]]
+container = "Arcane"
+index = 19
+name = "Arcanist Accuracy III"
+verdict = "proposed"
+source = "paired index"
+confidence = 0.9
+evidence = "the game reads `save.Arcane` and `CustomLists.ArcaneUpg` at the same index in one expression, 16 times, at `Math.round(i+c.asNumber(this._GenINFO[28]))`, `t` · a real save holds 100 entries in `Arcane`, which is long enough for all 63 rows of the table"
+
+[[entry]]
+container = "Arcane"
+index = 20
+name = "Arcane Basics"
+verdict = "proposed"
+source = "paired index"
+confidence = 0.9
+evidence = "the game reads `save.Arcane` and `CustomLists.ArcaneUpg` at the same index in one expression, 16 times, at `Math.round(i+c.asNumber(this._GenINFO[28]))`, `t` · a real save holds 100 entries in `Arcane`, which is long enough for all 63 rows of the table"
+
+[[entry]]
+container = "Arcane"
+index = 21
+name = "Fastcasting"
+verdict = "proposed"
+source = "paired index"
+confidence = 0.9
+evidence = "the game reads `save.Arcane` and `CustomLists.ArcaneUpg` at the same index in one expression, 16 times, at `Math.round(i+c.asNumber(this._GenINFO[28]))`, `t` · a real save holds 100 entries in `Arcane`, which is long enough for all 63 rows of the table"
+
+[[entry]]
+container = "Arcane"
+index = 22
+name = "Arcanist of All Trades"
+verdict = "proposed"
+source = "paired index"
+confidence = 0.9
+evidence = "the game reads `save.Arcane` and `CustomLists.ArcaneUpg` at the same index in one expression, 16 times, at `Math.round(i+c.asNumber(this._GenINFO[28]))`, `t` · a real save holds 100 entries in `Arcane`, which is long enough for all 63 rows of the table"
+
+[[entry]]
+container = "Arcane"
+index = 23
+name = "Ring Drops 製"
+verdict = "proposed"
+source = "paired index"
+confidence = 0.9
+evidence = "the game reads `save.Arcane` and `CustomLists.ArcaneUpg` at the same index in one expression, 16 times, at `Math.round(i+c.asNumber(this._GenINFO[28]))`, `t` · a real save holds 100 entries in `Arcane`, which is long enough for all 63 rows of the table"
+
+[[entry]]
+container = "Arcane"
+index = 24
+name = "Arcanist Cataclysm II"
+verdict = "proposed"
+source = "paired index"
+confidence = 0.9
+evidence = "the game reads `save.Arcane` and `CustomLists.ArcaneUpg` at the same index in one expression, 16 times, at `Math.round(i+c.asNumber(this._GenINFO[28]))`, `t` · a real save holds 100 entries in `Arcane`, which is long enough for all 63 rows of the table"
+
+[[entry]]
+container = "Arcane"
+index = 25
+name = "Ethereal Opals"
+verdict = "proposed"
+source = "paired index"
+confidence = 0.9
+evidence = "the game reads `save.Arcane` and `CustomLists.ArcaneUpg` at the same index in one expression, 16 times, at `Math.round(i+c.asNumber(this._GenINFO[28]))`, `t` · a real save holds 100 entries in `Arcane`, which is long enough for all 63 rows of the table"
+
+[[entry]]
+container = "Arcane"
+index = 26
+name = "Inviting a Plus One"
+verdict = "proposed"
+source = "paired index"
+confidence = 0.9
+evidence = "the game reads `save.Arcane` and `CustomLists.ArcaneUpg` at the same index in one expression, 16 times, at `Math.round(i+c.asNumber(this._GenINFO[28]))`, `t` · a real save holds 100 entries in `Arcane`, which is long enough for all 63 rows of the table"
+
+[[entry]]
+container = "Arcane"
+index = 27
+name = "Doubulon Hoarding"
+verdict = "proposed"
+source = "paired index"
+confidence = 0.9
+evidence = "the game reads `save.Arcane` and `CustomLists.ArcaneUpg` at the same index in one expression, 16 times, at `Math.round(i+c.asNumber(this._GenINFO[28]))`, `t` · a real save holds 100 entries in `Arcane`, which is long enough for all 63 rows of the table"
+
+[[entry]]
+container = "Arcane"
+index = 28
+name = "Jewel of Deadly Wrath"
+verdict = "proposed"
+source = "paired index"
+confidence = 0.9
+evidence = "the game reads `save.Arcane` and `CustomLists.ArcaneUpg` at the same index in one expression, 16 times, at `Math.round(i+c.asNumber(this._GenINFO[28]))`, `t` · a real save holds 100 entries in `Arcane`, which is long enough for all 63 rows of the table"
+
+[[entry]]
+container = "Arcane"
+index = 29
+name = "Arcanist Defence III"
+verdict = "proposed"
+source = "paired index"
+confidence = 0.9
+evidence = "the game reads `save.Arcane` and `CustomLists.ArcaneUpg` at the same index in one expression, 16 times, at `Math.round(i+c.asNumber(this._GenINFO[28]))`, `t` · a real save holds 100 entries in `Arcane`, which is long enough for all 63 rows of the table"
+
+[[entry]]
+container = "Arcane"
+index = 30
+name = "Parallel Golden Food 製"
+verdict = "proposed"
+source = "paired index"
+confidence = 0.9
+evidence = "the game reads `save.Arcane` and `CustomLists.ArcaneUpg` at the same index in one expression, 16 times, at `Math.round(i+c.asNumber(this._GenINFO[28]))`, `t` · a real save holds 100 entries in `Arcane`, which is long enough for all 63 rows of the table"
+
+[[entry]]
+container = "Arcane"
+index = 31
+name = "Arcanist Cataclysm III"
+verdict = "proposed"
+source = "paired index"
+confidence = 0.9
+evidence = "the game reads `save.Arcane` and `CustomLists.ArcaneUpg` at the same index in one expression, 16 times, at `Math.round(i+c.asNumber(this._GenINFO[28]))`, `t` · a real save holds 100 entries in `Arcane`, which is long enough for all 63 rows of the table"
+
+[[entry]]
+container = "Arcane"
+index = 32
+name = "Villager Indoctrination"
+verdict = "proposed"
+source = "paired index"
+confidence = 0.9
+evidence = "the game reads `save.Arcane` and `CustomLists.ArcaneUpg` at the same index in one expression, 16 times, at `Math.round(i+c.asNumber(this._GenINFO[28]))`, `t` · a real save holds 100 entries in `Arcane`, which is long enough for all 63 rows of the table"
+
+[[entry]]
+container = "Arcane"
+index = 33
+name = "My Talents, and Mine Alone"
+verdict = "proposed"
+source = "paired index"
+confidence = 0.9
+evidence = "the game reads `save.Arcane` and `CustomLists.ArcaneUpg` at the same index in one expression, 16 times, at `Math.round(i+c.asNumber(this._GenINFO[28]))`, `t` · a real save holds 100 entries in `Arcane`, which is long enough for all 63 rows of the table"
+
+[[entry]]
+container = "Arcane"
+index = 34
+name = "Verdon Hoarding"
+verdict = "proposed"
+source = "paired index"
+confidence = 0.9
+evidence = "the game reads `save.Arcane` and `CustomLists.ArcaneUpg` at the same index in one expression, 16 times, at `Math.round(i+c.asNumber(this._GenINFO[28]))`, `t` · a real save holds 100 entries in `Arcane`, which is long enough for all 63 rows of the table"
+
+[[entry]]
+container = "Arcane"
+index = 35
+name = "Jewel of the North Winds"
+verdict = "proposed"
+source = "paired index"
+confidence = 0.9
+evidence = "the game reads `save.Arcane` and `CustomLists.ArcaneUpg` at the same index in one expression, 16 times, at `Math.round(i+c.asNumber(this._GenINFO[28]))`, `t` · a real save holds 100 entries in `Arcane`, which is long enough for all 63 rows of the table"
+
+[[entry]]
+container = "Arcane"
+index = 36
+name = "Arcanist Damage IV"
+verdict = "proposed"
+source = "paired index"
+confidence = 0.9
+evidence = "the game reads `save.Arcane` and `CustomLists.ArcaneUpg` at the same index in one expression, 16 times, at `Math.round(i+c.asNumber(this._GenINFO[28]))`, `t` · a real save holds 100 entries in `Arcane`, which is long enough for all 63 rows of the table"
+
+[[entry]]
+container = "Arcane"
+index = 37
+name = "Eternal Stream"
+verdict = "proposed"
+source = "paired index"
+confidence = 0.9
+evidence = "the game reads `save.Arcane` and `CustomLists.ArcaneUpg` at the same index in one expression, 16 times, at `Math.round(i+c.asNumber(this._GenINFO[28]))`, `t` · a real save holds 100 entries in `Arcane`, which is long enough for all 63 rows of the table"
+
+[[entry]]
+container = "Arcane"
+index = 38
+name = "Arcanist Accuracy IV"
+verdict = "proposed"
+source = "paired index"
+confidence = 0.9
+evidence = "the game reads `save.Arcane` and `CustomLists.ArcaneUpg` at the same index in one expression, 16 times, at `Math.round(i+c.asNumber(this._GenINFO[28]))`, `t` · a real save holds 100 entries in `Arcane`, which is long enough for all 63 rows of the table"
+
+[[entry]]
+container = "Arcane"
+index = 39
+name = "Fractal Tesseract"
+verdict = "proposed"
+source = "paired index"
+confidence = 0.9
+evidence = "the game reads `save.Arcane` and `CustomLists.ArcaneUpg` at the same index in one expression, 16 times, at `Math.round(i+c.asNumber(this._GenINFO[28]))`, `t` · a real save holds 100 entries in `Arcane`, which is long enough for all 63 rows of the table"
+
+[[entry]]
+container = "Arcane"
+index = 40
+name = "Astrology Cultism"
+verdict = "proposed"
+source = "paired index"
+confidence = 0.9
+evidence = "the game reads `save.Arcane` and `CustomLists.ArcaneUpg` at the same index in one expression, 16 times, at `Math.round(i+c.asNumber(this._GenINFO[28]))`, `t` · a real save holds 100 entries in `Arcane`, which is long enough for all 63 rows of the table"
+
+[[entry]]
+container = "Arcane"
+index = 41
+name = "Bludon Hoarding"
+verdict = "proposed"
+source = "paired index"
+confidence = 0.9
+evidence = "the game reads `save.Arcane` and `CustomLists.ArcaneUpg` at the same index in one expression, 16 times, at `Math.round(i+c.asNumber(this._GenINFO[28]))`, `t` · a real save holds 100 entries in `Arcane`, which is long enough for all 63 rows of the table"
+
+[[entry]]
+container = "Arcane"
+index = 42
+name = "Arcanist Cataclysm IV"
+verdict = "proposed"
+source = "paired index"
+confidence = 0.9
+evidence = "the game reads `save.Arcane` and `CustomLists.ArcaneUpg` at the same index in one expression, 16 times, at `Math.round(i+c.asNumber(this._GenINFO[28]))`, `t` · a real save holds 100 entries in `Arcane`, which is long enough for all 63 rows of the table"
+
+[[entry]]
+container = "Arcane"
+index = 43
+name = "Jewel of Eternal Energy"
+verdict = "proposed"
+source = "paired index"
+confidence = 0.9
+evidence = "the game reads `save.Arcane` and `CustomLists.ArcaneUpg` at the same index in one expression, 16 times, at `Math.round(i+c.asNumber(this._GenINFO[28]))`, `t` · a real save holds 100 entries in `Arcane`, which is long enough for all 63 rows of the table"
+
+[[entry]]
+container = "Arcane"
+index = 44
+name = "Arcanist of All Trades II"
+verdict = "proposed"
+source = "paired index"
+confidence = 0.9
+evidence = "the game reads `save.Arcane` and `CustomLists.ArcaneUpg` at the same index in one expression, 16 times, at `Math.round(i+c.asNumber(this._GenINFO[28]))`, `t` · a real save holds 100 entries in `Arcane`, which is long enough for all 63 rows of the table"
+
+[[entry]]
+container = "Arcane"
+index = 45
+name = "Pinnacle of Prisma"
+verdict = "proposed"
+source = "paired index"
+confidence = 0.9
+evidence = "the game reads `save.Arcane` and `CustomLists.ArcaneUpg` at the same index in one expression, 16 times, at `Math.round(i+c.asNumber(this._GenINFO[28]))`, `t` · a real save holds 100 entries in `Arcane`, which is long enough for all 63 rows of the table"
+
+[[entry]]
+container = "Arcane"
+index = 46
+name = "Arcanist Defence IV"
+verdict = "proposed"
+source = "paired index"
+confidence = 0.9
+evidence = "the game reads `save.Arcane` and `CustomLists.ArcaneUpg` at the same index in one expression, 16 times, at `Math.round(i+c.asNumber(this._GenINFO[28]))`, `t` · a real save holds 100 entries in `Arcane`, which is long enough for all 63 rows of the table"
+
+[[entry]]
+container = "Arcane"
+index = 47
+name = "Gambit Grandmaster"
+verdict = "proposed"
+source = "paired index"
+confidence = 0.9
+evidence = "the game reads `save.Arcane` and `CustomLists.ArcaneUpg` at the same index in one expression, 16 times, at `Math.round(i+c.asNumber(this._GenINFO[28]))`, `t` · a real save holds 100 entries in `Arcane`, which is long enough for all 63 rows of the table"
+
+[[entry]]
+container = "Arcane"
+index = 48
+name = "Vicar of the Emperor"
+verdict = "proposed"
+source = "paired index"
+confidence = 0.9
+evidence = "the game reads `save.Arcane` and `CustomLists.ArcaneUpg` at the same index in one expression, 16 times, at `Math.round(i+c.asNumber(this._GenINFO[28]))`, `t` · a real save holds 100 entries in `Arcane`, which is long enough for all 63 rows of the table"
+
+[[entry]]
+container = "Arcane"
+index = 49
+name = "Massivon Hoarding 製"
+verdict = "proposed"
+source = "paired index"
+confidence = 0.9
+evidence = "the game reads `save.Arcane` and `CustomLists.ArcaneUpg` at the same index in one expression, 16 times, at `Math.round(i+c.asNumber(this._GenINFO[28]))`, `t` · a real save holds 100 entries in `Arcane`, which is long enough for all 63 rows of the table"
+
+[[entry]]
+container = "Arcane"
+index = 50
+name = "Arcanist Damage V"
+verdict = "proposed"
+source = "paired index"
+confidence = 0.9
+evidence = "the game reads `save.Arcane` and `CustomLists.ArcaneUpg` at the same index in one expression, 16 times, at `Math.round(i+c.asNumber(this._GenINFO[28]))`, `t` · a real save holds 100 entries in `Arcane`, which is long enough for all 63 rows of the table"
+
+[[entry]]
+container = "Arcane"
+index = 51
+name = "Drop Rate Crossfire 製"
+verdict = "proposed"
+source = "paired index"
+confidence = 0.9
+evidence = "the game reads `save.Arcane` and `CustomLists.ArcaneUpg` at the same index in one expression, 16 times, at `Math.round(i+c.asNumber(this._GenINFO[28]))`, `t` · a real save holds 100 entries in `Arcane`, which is long enough for all 63 rows of the table"
+
+[[entry]]
+container = "Arcane"
+index = 52
+name = "Arcanist Accuracy V"
+verdict = "proposed"
+source = "paired index"
+confidence = 0.9
+evidence = "the game reads `save.Arcane` and `CustomLists.ArcaneUpg` at the same index in one expression, 16 times, at `Math.round(i+c.asNumber(this._GenINFO[28]))`, `t` · a real save holds 100 entries in `Arcane`, which is long enough for all 63 rows of the table"
+
+[[entry]]
+container = "Arcane"
+index = 53
+name = "Arcanist Cataclysm V"
+verdict = "proposed"
+source = "paired index"
+confidence = 0.9
+evidence = "the game reads `save.Arcane` and `CustomLists.ArcaneUpg` at the same index in one expression, 16 times, at `Math.round(i+c.asNumber(this._GenINFO[28]))`, `t` · a real save holds 100 entries in `Arcane`, which is long enough for all 63 rows of the table"
+
+[[entry]]
+container = "Arcane"
+index = 54
+name = "Endless Reductions 製"
+verdict = "proposed"
+source = "paired index"
+confidence = 0.9
+evidence = "the game reads `save.Arcane` and `CustomLists.ArcaneUpg` at the same index in one expression, 16 times, at `Math.round(i+c.asNumber(this._GenINFO[28]))`, `t` · a real save holds 100 entries in `Arcane`, which is long enough for all 63 rows of the table"
+
+[[entry]]
+container = "Arcane"
+index = 55
+name = "Arcanist of All Trades III"
+verdict = "proposed"
+source = "paired index"
+confidence = 0.9
+evidence = "the game reads `save.Arcane` and `CustomLists.ArcaneUpg` at the same index in one expression, 16 times, at `Math.round(i+c.asNumber(this._GenINFO[28]))`, `t` · a real save holds 100 entries in `Arcane`, which is long enough for all 63 rows of the table"
+
+[[entry]]
+container = "Arcane"
+index = 56
+name = "Aurion Hoarding"
+verdict = "proposed"
+source = "paired index"
+confidence = 0.9
+evidence = "the game reads `save.Arcane` and `CustomLists.ArcaneUpg` at the same index in one expression, 16 times, at `Math.round(i+c.asNumber(this._GenINFO[28]))`, `t` · a real save holds 100 entries in `Arcane`, which is long enough for all 63 rows of the table"
+
+[[entry]]
+container = "Arcane"
+index = 57
+name = "Universe Talent"
+verdict = "proposed"
+source = "paired index"
+confidence = 0.9
+evidence = "the game reads `save.Arcane` and `CustomLists.ArcaneUpg` at the same index in one expression, 16 times, at `Math.round(i+c.asNumber(this._GenINFO[28]))`, `t` · a real save holds 100 entries in `Arcane`, which is long enough for all 63 rows of the table"
+
+[[entry]]
+container = "Arcane"
+index = 58
+name = "Beyond All Limits 製"
+verdict = "proposed"
+source = "paired index"
+confidence = 0.9
+evidence = "the game reads `save.Arcane` and `CustomLists.ArcaneUpg` at the same index in one expression, 16 times, at `Math.round(i+c.asNumber(this._GenINFO[28]))`, `t` · a real save holds 100 entries in `Arcane`, which is long enough for all 63 rows of the table"

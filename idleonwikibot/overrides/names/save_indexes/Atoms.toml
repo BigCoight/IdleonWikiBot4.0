@@ -1,0 +1,146 @@
+# What each numbered slot of `save.Atoms` holds.
+#
+# WRITTEN BY CODE: yes, and it APPENDS ONLY. `naming --write-proposals` adds an
+# entry for a proposal a route worked out; an entry already here is never
+# touched, so a regeneration cannot change a word you type. Only `confirmed`
+# binds; a `proposed` entry reaches the deciphered logic only behind
+# `logic --with-proposals`, marked `?` rather than `=`.
+#
+# What evidence an entry needs, how a slot deeper than one bracket is spelled,
+# and why a container never takes its names from a shipped section of the same
+# name: README.md, beside this file.
+
+[[entry]]
+container = "Atoms"
+index = 0
+name = "Hydrogen - Stamp Decreaser"
+verdict = "proposed"
+source = "paired index"
+confidence = 0.9
+evidence = "the game reads `save.Atoms` and `CustomLists.AtomInfo` at the same index in one expression, 11 times, at `t`, `i+c.asNumber(this._GenINFO[113])` · a real save holds 20 entries in `Atoms`, which is long enough for all 15 rows of the table"
+
+[[entry]]
+container = "Atoms"
+index = 1
+name = "Helium - Talent Power Stacker"
+verdict = "proposed"
+source = "paired index"
+confidence = 0.9
+evidence = "the game reads `save.Atoms` and `CustomLists.AtomInfo` at the same index in one expression, 11 times, at `t`, `i+c.asNumber(this._GenINFO[113])` · a real save holds 20 entries in `Atoms`, which is long enough for all 15 rows of the table"
+
+[[entry]]
+container = "Atoms"
+index = 2
+name = "Lithium - Bubble Insta Expander"
+verdict = "proposed"
+source = "paired index"
+confidence = 0.9
+evidence = "the game reads `save.Atoms` and `CustomLists.AtomInfo` at the same index in one expression, 11 times, at `t`, `i+c.asNumber(this._GenINFO[113])` · a real save holds 20 entries in `Atoms`, which is long enough for all 15 rows of the table"
+
+[[entry]]
+container = "Atoms"
+index = 3
+name = "Beryllium - Post Office Penner"
+verdict = "proposed"
+source = "paired index"
+confidence = 0.9
+evidence = "the game reads `save.Atoms` and `CustomLists.AtomInfo` at the same index in one expression, 11 times, at `t`, `i+c.asNumber(this._GenINFO[113])` · a real save holds 20 entries in `Atoms`, which is long enough for all 15 rows of the table"
+
+[[entry]]
+container = "Atoms"
+index = 4
+name = "Boron - Particle Upgrader"
+verdict = "proposed"
+source = "paired index"
+confidence = 0.9
+evidence = "the game reads `save.Atoms` and `CustomLists.AtomInfo` at the same index in one expression, 11 times, at `t`, `i+c.asNumber(this._GenINFO[113])` · a real save holds 20 entries in `Atoms`, which is long enough for all 15 rows of the table"
+
+[[entry]]
+container = "Atoms"
+index = 5
+name = "Carbon - Wizard Maximizer"
+verdict = "proposed"
+source = "paired index"
+confidence = 0.9
+evidence = "the game reads `save.Atoms` and `CustomLists.AtomInfo` at the same index in one expression, 11 times, at `t`, `i+c.asNumber(this._GenINFO[113])` · a real save holds 20 entries in `Atoms`, which is long enough for all 15 rows of the table"
+
+[[entry]]
+container = "Atoms"
+index = 6
+name = "Nitrogen - Construction Trimmer"
+verdict = "proposed"
+source = "paired index"
+confidence = 0.9
+evidence = "the game reads `save.Atoms` and `CustomLists.AtomInfo` at the same index in one expression, 11 times, at `t`, `i+c.asNumber(this._GenINFO[113])` · a real save holds 20 entries in `Atoms`, which is long enough for all 15 rows of the table"
+
+[[entry]]
+container = "Atoms"
+index = 7
+name = "Oxygen - Library Booker"
+verdict = "proposed"
+source = "paired index"
+confidence = 0.9
+evidence = "the game reads `save.Atoms` and `CustomLists.AtomInfo` at the same index in one expression, 11 times, at `t`, `i+c.asNumber(this._GenINFO[113])` · a real save holds 20 entries in `Atoms`, which is long enough for all 15 rows of the table"
+
+[[entry]]
+container = "Atoms"
+index = 8
+name = "Fluoride - Void Plate Chef"
+verdict = "proposed"
+source = "paired index"
+confidence = 0.9
+evidence = "the game reads `save.Atoms` and `CustomLists.AtomInfo` at the same index in one expression, 11 times, at `t`, `i+c.asNumber(this._GenINFO[113])` · a real save holds 20 entries in `Atoms`, which is long enough for all 15 rows of the table"
+
+[[entry]]
+container = "Atoms"
+index = 9
+name = "Neon - Damage N' Cheapener"
+verdict = "proposed"
+source = "paired index"
+confidence = 0.9
+evidence = "the game reads `save.Atoms` and `CustomLists.AtomInfo` at the same index in one expression, 11 times, at `t`, `i+c.asNumber(this._GenINFO[113])` · a real save holds 20 entries in `Atoms`, which is long enough for all 15 rows of the table"
+
+[[entry]]
+container = "Atoms"
+index = 10
+name = "Sodium - Snail Kryptonite"
+verdict = "proposed"
+source = "paired index"
+confidence = 0.9
+evidence = "the game reads `save.Atoms` and `CustomLists.AtomInfo` at the same index in one expression, 11 times, at `t`, `i+c.asNumber(this._GenINFO[113])` · a real save holds 20 entries in `Atoms`, which is long enough for all 15 rows of the table"
+
+[[entry]]
+container = "Atoms"
+index = 11
+name = "Magnesium - Trap Compounder"
+verdict = "proposed"
+source = "paired index"
+confidence = 0.9
+evidence = "the game reads `save.Atoms` and `CustomLists.AtomInfo` at the same index in one expression, 11 times, at `t`, `i+c.asNumber(this._GenINFO[113])` · a real save holds 20 entries in `Atoms`, which is long enough for all 15 rows of the table"
+
+[[entry]]
+container = "Atoms"
+index = 12
+name = "Aluminium - Stamp Supercharger"
+verdict = "proposed"
+source = "paired index"
+confidence = 0.9
+evidence = "the game reads `save.Atoms` and `CustomLists.AtomInfo` at the same index in one expression, 11 times, at `t`, `i+c.asNumber(this._GenINFO[113])` · a real save holds 20 entries in `Atoms`, which is long enough for all 15 rows of the table"
+
+[[entry]]
+container = "Atoms"
+index = 13
+name = "Silicon - Minehead Currency Printer"
+verdict = "proposed"
+source = "paired index"
+confidence = 0.9
+evidence = "the game reads `save.Atoms` and `CustomLists.AtomInfo` at the same index in one expression, 11 times, at `t`, `i+c.asNumber(this._GenINFO[113])` · a real save holds 20 entries in `Atoms`, which is long enough for all 15 rows of the table"
+
+[[entry]]
+container = "Atoms"
+index = 14
+name = "Phosphorus - Sushi Bucks Generator"
+verdict = "proposed"
+source = "paired index"
+confidence = 0.9
+evidence = "the game reads `save.Atoms` and `CustomLists.AtomInfo` at the same index in one expression, 11 times, at `t`, `i+c.asNumber(this._GenINFO[113])` · a real save holds 20 entries in `Atoms`, which is long enough for all 15 rows of the table"

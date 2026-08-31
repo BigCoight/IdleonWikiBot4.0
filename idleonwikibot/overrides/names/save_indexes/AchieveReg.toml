@@ -1,0 +1,2423 @@
+# What each numbered slot of `save.AchieveReg` holds.
+#
+# WRITTEN BY CODE: yes, and it APPENDS ONLY. `naming --write-proposals` adds an
+# entry for a proposal a route worked out; an entry already here is never
+# touched, so a regeneration cannot change a word you type. Only `confirmed`
+# binds; a `proposed` entry reaches the deciphered logic only behind
+# `logic --with-proposals`, marked `?` rather than `=`.
+#
+# What evidence an entry needs, how a slot deeper than one bracket is spelled,
+# and why a container never takes its names from a shipped section of the same
+# name: README.md, beside this file.
+
+[[entry]]
+container = "AchieveReg"
+index = 0
+name = "Learn 2 Forge"
+verdict = "proposed"
+source = "paired index"
+confidence = 0.9
+evidence = "the game reads `save.AchieveReg` and `CustomLists.RegAchieves` at the same index in one expression, 9 times, at `c.asNumber(this._GenINFO[125])`, `e`, `t` · a real save holds 420 entries in `AchieveReg`, which is long enough for all 420 rows of the table"
+
+[[entry]]
+container = "AchieveReg"
+index = 1
+name = "Another Me!"
+verdict = "proposed"
+source = "paired index"
+confidence = 0.9
+evidence = "the game reads `save.AchieveReg` and `CustomLists.RegAchieves` at the same index in one expression, 9 times, at `c.asNumber(this._GenINFO[125])`, `e`, `t` · a real save holds 420 entries in `AchieveReg`, which is long enough for all 420 rows of the table"
+
+[[entry]]
+container = "AchieveReg"
+index = 2
+name = "Sleepy Gamer"
+verdict = "proposed"
+source = "paired index"
+confidence = 0.9
+evidence = "the game reads `save.AchieveReg` and `CustomLists.RegAchieves` at the same index in one expression, 9 times, at `c.asNumber(this._GenINFO[125])`, `e`, `t` · a real save holds 420 entries in `AchieveReg`, which is long enough for all 420 rows of the table"
+
+[[entry]]
+container = "AchieveReg"
+index = 3
+name = "Classy!"
+verdict = "proposed"
+source = "paired index"
+confidence = 0.9
+evidence = "the game reads `save.AchieveReg` and `CustomLists.RegAchieves` at the same index in one expression, 9 times, at `c.asNumber(this._GenINFO[125])`, `e`, `t` · a real save holds 420 entries in `AchieveReg`, which is long enough for all 420 rows of the table"
+
+[[entry]]
+container = "AchieveReg"
+index = 4
+name = "Hitting the Mark"
+verdict = "proposed"
+source = "paired index"
+confidence = 0.9
+evidence = "the game reads `save.AchieveReg` and `CustomLists.RegAchieves` at the same index in one expression, 9 times, at `c.asNumber(this._GenINFO[125])`, `e`, `t` · a real save holds 420 entries in `AchieveReg`, which is long enough for all 420 rows of the table"
+
+[[entry]]
+container = "AchieveReg"
+index = 5
+name = "Learn 2 Entertain"
+verdict = "proposed"
+source = "paired index"
+confidence = 0.9
+evidence = "the game reads `save.AchieveReg` and `CustomLists.RegAchieves` at the same index in one expression, 9 times, at `c.asNumber(this._GenINFO[125])`, `e`, `t` · a real save holds 420 entries in `AchieveReg`, which is long enough for all 420 rows of the table"
+
+[[entry]]
+container = "AchieveReg"
+index = 6
+name = "5 'hunned Copper"
+verdict = "proposed"
+source = "paired index"
+confidence = 0.9
+evidence = "the game reads `save.AchieveReg` and `CustomLists.RegAchieves` at the same index in one expression, 9 times, at `c.asNumber(this._GenINFO[125])`, `e`, `t` · a real save holds 420 entries in `AchieveReg`, which is long enough for all 420 rows of the table"
+
+[[entry]]
+container = "AchieveReg"
+index = 7
+name = "Rookie Player"
+verdict = "proposed"
+source = "paired index"
+confidence = 0.9
+evidence = "the game reads `save.AchieveReg` and `CustomLists.RegAchieves` at the same index in one expression, 9 times, at `c.asNumber(this._GenINFO[125])`, `e`, `t` · a real save holds 420 entries in `AchieveReg`, which is long enough for all 420 rows of the table"
+
+[[entry]]
+container = "AchieveReg"
+index = 8
+name = "1.5 Ki'log'grams"
+verdict = "proposed"
+source = "paired index"
+confidence = 0.9
+evidence = "the game reads `save.AchieveReg` and `CustomLists.RegAchieves` at the same index in one expression, 9 times, at `c.asNumber(this._GenINFO[125])`, `e`, `t` · a real save holds 420 entries in `AchieveReg`, which is long enough for all 420 rows of the table"
+
+[[entry]]
+container = "AchieveReg"
+index = 9
+name = "Small Savings"
+verdict = "proposed"
+source = "paired index"
+confidence = 0.9
+evidence = "the game reads `save.AchieveReg` and `CustomLists.RegAchieves` at the same index in one expression, 9 times, at `c.asNumber(this._GenINFO[125])`, `e`, `t` · a real save holds 420 entries in `AchieveReg`, which is long enough for all 420 rows of the table"
+
+[[entry]]
+container = "AchieveReg"
+index = 10
+name = "Copper Quipment"
+verdict = "proposed"
+source = "paired index"
+confidence = 0.9
+evidence = "the game reads `save.AchieveReg` and `CustomLists.RegAchieves` at the same index in one expression, 9 times, at `c.asNumber(this._GenINFO[125])`, `e`, `t` · a real save holds 420 entries in `AchieveReg`, which is long enough for all 420 rows of the table"
+
+[[entry]]
+container = "AchieveReg"
+index = 11
+name = "The Sculpture Within"
+verdict = "proposed"
+source = "paired index"
+confidence = 0.9
+evidence = "the game reads `save.AchieveReg` and `CustomLists.RegAchieves` at the same index in one expression, 9 times, at `c.asNumber(this._GenINFO[125])`, `e`, `t` · a real save holds 420 entries in `AchieveReg`, which is long enough for all 420 rows of the table"
+
+[[entry]]
+container = "AchieveReg"
+index = 12
+name = "Card Collector"
+verdict = "proposed"
+source = "paired index"
+confidence = 0.9
+evidence = "the game reads `save.AchieveReg` and `CustomLists.RegAchieves` at the same index in one expression, 9 times, at `c.asNumber(this._GenINFO[125])`, `e`, `t` · a real save holds 420 entries in `AchieveReg`, which is long enough for all 420 rows of the table"
+
+[[entry]]
+container = "AchieveReg"
+index = 13
+name = "Do What You're Told"
+verdict = "proposed"
+source = "paired index"
+confidence = 0.9
+evidence = "the game reads `save.AchieveReg` and `CustomLists.RegAchieves` at the same index in one expression, 9 times, at `c.asNumber(this._GenINFO[125])`, `e`, `t` · a real save holds 420 entries in `AchieveReg`, which is long enough for all 420 rows of the table"
+
+[[entry]]
+container = "AchieveReg"
+index = 14
+name = "Learn 2 Translate"
+verdict = "proposed"
+source = "paired index"
+confidence = 0.9
+evidence = "the game reads `save.AchieveReg` and `CustomLists.RegAchieves` at the same index in one expression, 9 times, at `c.asNumber(this._GenINFO[125])`, `e`, `t` · a real save holds 420 entries in `AchieveReg`, which is long enough for all 420 rows of the table"
+
+[[entry]]
+container = "AchieveReg"
+index = 15
+name = "Wode Together"
+verdict = "proposed"
+source = "paired index"
+confidence = 0.9
+evidence = "the game reads `save.AchieveReg` and `CustomLists.RegAchieves` at the same index in one expression, 9 times, at `c.asNumber(this._GenINFO[125])`, `e`, `t` · a real save holds 420 entries in `AchieveReg`, which is long enough for all 420 rows of the table"
+
+[[entry]]
+container = "AchieveReg"
+index = 16
+name = "2 Tons of Iron"
+verdict = "proposed"
+source = "paired index"
+confidence = 0.9
+evidence = "the game reads `save.AchieveReg` and `CustomLists.RegAchieves` at the same index in one expression, 9 times, at `c.asNumber(this._GenINFO[125])`, `e`, `t` · a real save holds 420 entries in `AchieveReg`, which is long enough for all 420 rows of the table"
+
+[[entry]]
+container = "AchieveReg"
+index = 17
+name = "Giga Decimation"
+verdict = "proposed"
+source = "paired index"
+confidence = 0.9
+evidence = "the game reads `save.AchieveReg` and `CustomLists.RegAchieves` at the same index in one expression, 9 times, at `c.asNumber(this._GenINFO[125])`, `e`, `t` · a real save holds 420 entries in `AchieveReg`, which is long enough for all 420 rows of the table"
+
+[[entry]]
+container = "AchieveReg"
+index = 18
+name = "Shut it Poochy"
+verdict = "proposed"
+source = "paired index"
+confidence = 0.9
+evidence = "the game reads `save.AchieveReg` and `CustomLists.RegAchieves` at the same index in one expression, 9 times, at `c.asNumber(this._GenINFO[125])`, `e`, `t` · a real save holds 420 entries in `AchieveReg`, which is long enough for all 420 rows of the table"
+
+[[entry]]
+container = "AchieveReg"
+index = 19
+name = "Average Player"
+verdict = "proposed"
+source = "paired index"
+confidence = 0.9
+evidence = "the game reads `save.AchieveReg` and `CustomLists.RegAchieves` at the same index in one expression, 9 times, at `c.asNumber(this._GenINFO[125])`, `e`, `t` · a real save holds 420 entries in `AchieveReg`, which is long enough for all 420 rows of the table"
+
+[[entry]]
+container = "AchieveReg"
+index = 20
+name = "Slimeicidal Endeavor"
+verdict = "proposed"
+source = "paired index"
+confidence = 0.9
+evidence = "the game reads `save.AchieveReg` and `CustomLists.RegAchieves` at the same index in one expression, 9 times, at `c.asNumber(this._GenINFO[125])`, `e`, `t` · a real save holds 420 entries in `AchieveReg`, which is long enough for all 420 rows of the table"
+
+[[entry]]
+container = "AchieveReg"
+index = 21
+name = "Right to Bear Iron"
+verdict = "proposed"
+source = "paired index"
+confidence = 0.9
+evidence = "the game reads `save.AchieveReg` and `CustomLists.RegAchieves` at the same index in one expression, 9 times, at `c.asNumber(this._GenINFO[125])`, `e`, `t` · a real save holds 420 entries in `AchieveReg`, which is long enough for all 420 rows of the table"
+
+[[entry]]
+container = "AchieveReg"
+index = 22
+name = "5-6 Pick up Sticks"
+verdict = "proposed"
+source = "paired index"
+confidence = 0.9
+evidence = "the game reads `save.AchieveReg` and `CustomLists.RegAchieves` at the same index in one expression, 9 times, at `c.asNumber(this._GenINFO[125])`, `e`, `t` · a real save holds 420 entries in `AchieveReg`, which is long enough for all 420 rows of the table"
+
+[[entry]]
+container = "AchieveReg"
+index = 23
+name = "20 Bundles of Jungle"
+verdict = "proposed"
+source = "paired index"
+confidence = 0.9
+evidence = "the game reads `save.AchieveReg` and `CustomLists.RegAchieves` at the same index in one expression, 9 times, at `c.asNumber(this._GenINFO[125])`, `e`, `t` · a real save holds 420 entries in `AchieveReg`, which is long enough for all 420 rows of the table"
+
+[[entry]]
+container = "AchieveReg"
+index = 24
+name = "Colosseum Contender"
+verdict = "proposed"
+source = "paired index"
+confidence = 0.9
+evidence = "the game reads `save.AchieveReg` and `CustomLists.RegAchieves` at the same index in one expression, 9 times, at `c.asNumber(this._GenINFO[125])`, `e`, `t` · a real save holds 420 entries in `AchieveReg`, which is long enough for all 420 rows of the table"
+
+[[entry]]
+container = "AchieveReg"
+index = 25
+name = "Crystal Beatdown"
+verdict = "proposed"
+source = "paired index"
+confidence = 0.9
+evidence = "the game reads `save.AchieveReg` and `CustomLists.RegAchieves` at the same index in one expression, 9 times, at `c.asNumber(this._GenINFO[125])`, `e`, `t` · a real save holds 420 entries in `AchieveReg`, which is long enough for all 420 rows of the table"
+
+[[entry]]
+container = "AchieveReg"
+index = 26
+name = "Ten Trips of Gold"
+verdict = "proposed"
+source = "paired index"
+confidence = 0.9
+evidence = "the game reads `save.AchieveReg` and `CustomLists.RegAchieves` at the same index in one expression, 9 times, at `c.asNumber(this._GenINFO[125])`, `e`, `t` · a real save holds 420 entries in `AchieveReg`, which is long enough for all 420 rows of the table"
+
+[[entry]]
+container = "AchieveReg"
+index = 27
+name = "Minecart Maniac"
+verdict = "proposed"
+source = "paired index"
+confidence = 0.9
+evidence = "the game reads `save.AchieveReg` and `CustomLists.RegAchieves` at the same index in one expression, 9 times, at `c.asNumber(this._GenINFO[125])`, `e`, `t` · a real save holds 420 entries in `AchieveReg`, which is long enough for all 420 rows of the table"
+
+[[entry]]
+container = "AchieveReg"
+index = 28
+name = "Spike Minigame Master"
+verdict = "proposed"
+source = "paired index"
+confidence = 0.9
+evidence = "the game reads `save.AchieveReg` and `CustomLists.RegAchieves` at the same index in one expression, 9 times, at `c.asNumber(this._GenINFO[125])`, `e`, `t` · a real save holds 420 entries in `AchieveReg`, which is long enough for all 420 rows of the table"
+
+[[entry]]
+container = "AchieveReg"
+index = 29
+name = "Anvil Expansion"
+verdict = "proposed"
+source = "paired index"
+confidence = 0.9
+evidence = "the game reads `save.AchieveReg` and `CustomLists.RegAchieves` at the same index in one expression, 9 times, at `c.asNumber(this._GenINFO[125])`, `e`, `t` · a real save holds 420 entries in `AchieveReg`, which is long enough for all 420 rows of the table"
+
+[[entry]]
+container = "AchieveReg"
+index = 30
+name = "Steppin' on the Rats"
+verdict = "proposed"
+source = "paired index"
+confidence = 0.9
+evidence = "the game reads `save.AchieveReg` and `CustomLists.RegAchieves` at the same index in one expression, 9 times, at `c.asNumber(this._GenINFO[125])`, `e`, `t` · a real save holds 420 entries in `AchieveReg`, which is long enough for all 420 rows of the table"
+
+[[entry]]
+container = "AchieveReg"
+index = 31
+name = "Tree Top Dropout"
+verdict = "proposed"
+source = "paired index"
+confidence = 0.9
+evidence = "the game reads `save.AchieveReg` and `CustomLists.RegAchieves` at the same index in one expression, 9 times, at `c.asNumber(this._GenINFO[125])`, `e`, `t` · a real save holds 420 entries in `AchieveReg`, which is long enough for all 420 rows of the table"
+
+[[entry]]
+container = "AchieveReg"
+index = 32
+name = "Naked and Unafraid"
+verdict = "proposed"
+source = "paired index"
+confidence = 0.9
+evidence = "the game reads `save.AchieveReg` and `CustomLists.RegAchieves` at the same index in one expression, 9 times, at `c.asNumber(this._GenINFO[125])`, `e`, `t` · a real save holds 420 entries in `AchieveReg`, which is long enough for all 420 rows of the table"
+
+[[entry]]
+container = "AchieveReg"
+index = 33
+name = "House Flipper"
+verdict = "proposed"
+source = "paired index"
+confidence = 0.9
+evidence = "the game reads `save.AchieveReg` and `CustomLists.RegAchieves` at the same index in one expression, 9 times, at `c.asNumber(this._GenINFO[125])`, `e`, `t` · a real save holds 420 entries in `AchieveReg`, which is long enough for all 420 rows of the table"
+
+[[entry]]
+container = "AchieveReg"
+index = 34
+name = "Platinum 200G"
+verdict = "proposed"
+source = "paired index"
+confidence = 0.9
+evidence = "the game reads `save.AchieveReg` and `CustomLists.RegAchieves` at the same index in one expression, 9 times, at `c.asNumber(this._GenINFO[125])`, `e`, `t` · a real save holds 420 entries in `AchieveReg`, which is long enough for all 420 rows of the table"
+
+[[entry]]
+container = "AchieveReg"
+index = 35
+name = "Guild Member"
+verdict = "proposed"
+source = "paired index"
+confidence = 0.9
+evidence = "the game reads `save.AchieveReg` and `CustomLists.RegAchieves` at the same index in one expression, 9 times, at `c.asNumber(this._GenINFO[125])`, `e`, `t` · a real save holds 420 entries in `AchieveReg`, which is long enough for all 420 rows of the table"
+
+[[entry]]
+container = "AchieveReg"
+index = 36
+name = "Boss Buster"
+verdict = "proposed"
+source = "paired index"
+confidence = 0.9
+evidence = "the game reads `save.AchieveReg` and `CustomLists.RegAchieves` at the same index in one expression, 9 times, at `c.asNumber(this._GenINFO[125])`, `e`, `t` · a real save holds 420 entries in `AchieveReg`, which is long enough for all 420 rows of the table"
+
+[[entry]]
+container = "AchieveReg"
+index = 37
+name = "Nutty Crafter"
+verdict = "proposed"
+source = "paired index"
+confidence = 0.9
+evidence = "the game reads `save.AchieveReg` and `CustomLists.RegAchieves` at the same index in one expression, 9 times, at `c.asNumber(this._GenINFO[125])`, `e`, `t` · a real save holds 420 entries in `AchieveReg`, which is long enough for all 420 rows of the table"
+
+[[entry]]
+container = "AchieveReg"
+index = 38
+name = "Minecart Master"
+verdict = "proposed"
+source = "paired index"
+confidence = 0.9
+evidence = "the game reads `save.AchieveReg` and `CustomLists.RegAchieves` at the same index in one expression, 9 times, at `c.asNumber(this._GenINFO[125])`, `e`, `t` · a real save holds 420 entries in `AchieveReg`, which is long enough for all 420 rows of the table"
+
+[[entry]]
+container = "AchieveReg"
+index = 39
+name = "Choppin' to the Beat"
+verdict = "proposed"
+source = "paired index"
+confidence = 0.9
+evidence = "the game reads `save.AchieveReg` and `CustomLists.RegAchieves` at the same index in one expression, 9 times, at `c.asNumber(this._GenINFO[125])`, `e`, `t` · a real save holds 420 entries in `AchieveReg`, which is long enough for all 420 rows of the table"
+
+[[entry]]
+container = "AchieveReg"
+index = 40
+name = "Decked Out in Gold"
+verdict = "proposed"
+source = "paired index"
+confidence = 0.9
+evidence = "the game reads `save.AchieveReg` and `CustomLists.RegAchieves` at the same index in one expression, 9 times, at `c.asNumber(this._GenINFO[125])`, `e`, `t` · a real save holds 420 entries in `AchieveReg`, which is long enough for all 420 rows of the table"
+
+[[entry]]
+container = "AchieveReg"
+index = 41
+name = "Nice Fur Suit"
+verdict = "proposed"
+source = "paired index"
+confidence = 0.9
+evidence = "the game reads `save.AchieveReg` and `CustomLists.RegAchieves` at the same index in one expression, 9 times, at `c.asNumber(this._GenINFO[125])`, `e`, `t` · a real save holds 420 entries in `AchieveReg`, which is long enough for all 420 rows of the table"
+
+[[entry]]
+container = "AchieveReg"
+index = 42
+name = "Half a Mill-log"
+verdict = "proposed"
+source = "paired index"
+confidence = 0.9
+evidence = "the game reads `save.AchieveReg` and `CustomLists.RegAchieves` at the same index in one expression, 9 times, at `c.asNumber(this._GenINFO[125])`, `e`, `t` · a real save holds 420 entries in `AchieveReg`, which is long enough for all 420 rows of the table"
+
+[[entry]]
+container = "AchieveReg"
+index = 43
+name = "Bad Doggy!"
+verdict = "proposed"
+source = "paired index"
+confidence = 0.9
+evidence = "the game reads `save.AchieveReg` and `CustomLists.RegAchieves` at the same index in one expression, 9 times, at `c.asNumber(this._GenINFO[125])`, `e`, `t` · a real save holds 420 entries in `AchieveReg`, which is long enough for all 420 rows of the table"
+
+[[entry]]
+container = "AchieveReg"
+index = 44
+name = "Two-Time Savior"
+verdict = "proposed"
+source = "paired index"
+confidence = 0.9
+evidence = "the game reads `save.AchieveReg` and `CustomLists.RegAchieves` at the same index in one expression, 9 times, at `c.asNumber(this._GenINFO[125])`, `e`, `t` · a real save holds 420 entries in `AchieveReg`, which is long enough for all 420 rows of the table"
+
+[[entry]]
+container = "AchieveReg"
+index = 45
+name = "Million Null 'n Void"
+verdict = "proposed"
+source = "paired index"
+confidence = 0.9
+evidence = "the game reads `save.AchieveReg` and `CustomLists.RegAchieves` at the same index in one expression, 9 times, at `c.asNumber(this._GenINFO[125])`, `e`, `t` · a real save holds 420 entries in `AchieveReg`, which is long enough for all 420 rows of the table"
+
+[[entry]]
+container = "AchieveReg"
+index = 46
+name = "Lucky 7s"
+verdict = "proposed"
+source = "paired index"
+confidence = 0.9
+evidence = "the game reads `save.AchieveReg` and `CustomLists.RegAchieves` at the same index in one expression, 9 times, at `c.asNumber(this._GenINFO[125])`, `e`, `t` · a real save holds 420 entries in `AchieveReg`, which is long enough for all 420 rows of the table"
+
+[[entry]]
+container = "AchieveReg"
+index = 47
+name = "What a View!"
+verdict = "proposed"
+source = "paired index"
+confidence = 0.9
+evidence = "the game reads `save.AchieveReg` and `CustomLists.RegAchieves` at the same index in one expression, 9 times, at `c.asNumber(this._GenINFO[125])`, `e`, `t` · a real save holds 420 entries in `AchieveReg`, which is long enough for all 420 rows of the table"
+
+[[entry]]
+container = "AchieveReg"
+index = 48
+name = "Cavernous Nook"
+verdict = "proposed"
+source = "paired index"
+confidence = 0.9
+evidence = "the game reads `save.AchieveReg` and `CustomLists.RegAchieves` at the same index in one expression, 9 times, at `c.asNumber(this._GenINFO[125])`, `e`, `t` · a real save holds 420 entries in `AchieveReg`, which is long enough for all 420 rows of the table"
+
+[[entry]]
+container = "AchieveReg"
+index = 49
+name = "Seriousleaf-ast!"
+verdict = "proposed"
+source = "paired index"
+confidence = 0.9
+evidence = "the game reads `save.AchieveReg` and `CustomLists.RegAchieves` at the same index in one expression, 9 times, at `c.asNumber(this._GenINFO[125])`, `e`, `t` · a real save holds 420 entries in `AchieveReg`, which is long enough for all 420 rows of the table"
+
+[[entry]]
+container = "AchieveReg"
+index = 50
+name = "Peanut Pioneer"
+verdict = "proposed"
+source = "paired index"
+confidence = 0.9
+evidence = "the game reads `save.AchieveReg` and `CustomLists.RegAchieves` at the same index in one expression, 9 times, at `c.asNumber(this._GenINFO[125])`, `e`, `t` · a real save holds 420 entries in `AchieveReg`, which is long enough for all 420 rows of the table"
+
+[[entry]]
+container = "AchieveReg"
+index = 51
+name = "Meel Time!"
+verdict = "proposed"
+source = "paired index"
+confidence = 0.9
+evidence = "the game reads `save.AchieveReg` and `CustomLists.RegAchieves` at the same index in one expression, 9 times, at `c.asNumber(this._GenINFO[125])`, `e`, `t` · a real save holds 420 entries in `AchieveReg`, which is long enough for all 420 rows of the table"
+
+[[entry]]
+container = "AchieveReg"
+index = 52
+name = "Pro Gamer Move"
+verdict = "proposed"
+source = "paired index"
+confidence = 0.9
+evidence = "the game reads `save.AchieveReg` and `CustomLists.RegAchieves` at the same index in one expression, 9 times, at `c.asNumber(this._GenINFO[125])`, `e`, `t` · a real save holds 420 entries in `AchieveReg`, which is long enough for all 420 rows of the table"
+
+[[entry]]
+container = "AchieveReg"
+index = 53
+name = "Meet the Dev"
+verdict = "proposed"
+source = "paired index"
+confidence = 0.9
+evidence = "the game reads `save.AchieveReg` and `CustomLists.RegAchieves` at the same index in one expression, 9 times, at `c.asNumber(this._GenINFO[125])`, `e`, `t` · a real save holds 420 entries in `AchieveReg`, which is long enough for all 420 rows of the table"
+
+[[entry]]
+container = "AchieveReg"
+index = 54
+name = "Heyo!"
+verdict = "proposed"
+source = "paired index"
+confidence = 0.9
+evidence = "the game reads `save.AchieveReg` and `CustomLists.RegAchieves` at the same index in one expression, 9 times, at `c.asNumber(this._GenINFO[125])`, `e`, `t` · a real save holds 420 entries in `AchieveReg`, which is long enough for all 420 rows of the table"
+
+[[entry]]
+container = "AchieveReg"
+index = 55
+name = "Anothervil Expansion"
+verdict = "proposed"
+source = "paired index"
+confidence = 0.9
+evidence = "the game reads `save.AchieveReg` and `CustomLists.RegAchieves` at the same index in one expression, 9 times, at `c.asNumber(this._GenINFO[125])`, `e`, `t` · a real save holds 420 entries in `AchieveReg`, which is long enough for all 420 rows of the table"
+
+[[entry]]
+container = "AchieveReg"
+index = 56
+name = "Based Roots"
+verdict = "proposed"
+source = "paired index"
+confidence = 0.9
+evidence = "the game reads `save.AchieveReg` and `CustomLists.RegAchieves` at the same index in one expression, 9 times, at `c.asNumber(this._GenINFO[125])`, `e`, `t` · a real save holds 420 entries in `AchieveReg`, which is long enough for all 420 rows of the table"
+
+[[entry]]
+container = "AchieveReg"
+index = 57
+name = "Dungeon Pinch"
+verdict = "proposed"
+source = "paired index"
+confidence = 0.9
+evidence = "the game reads `save.AchieveReg` and `CustomLists.RegAchieves` at the same index in one expression, 9 times, at `c.asNumber(this._GenINFO[125])`, `e`, `t` · a real save holds 420 entries in `AchieveReg`, which is long enough for all 420 rows of the table"
+
+[[entry]]
+container = "AchieveReg"
+index = 58
+name = "Big Frog Angry"
+verdict = "proposed"
+source = "paired index"
+confidence = 0.9
+evidence = "the game reads `save.AchieveReg` and `CustomLists.RegAchieves` at the same index in one expression, 9 times, at `c.asNumber(this._GenINFO[125])`, `e`, `t` · a real save holds 420 entries in `AchieveReg`, which is long enough for all 420 rows of the table"
+
+[[entry]]
+container = "AchieveReg"
+index = 59
+name = "Big Frog Furious"
+verdict = "proposed"
+source = "paired index"
+confidence = 0.9
+evidence = "the game reads `save.AchieveReg` and `CustomLists.RegAchieves` at the same index in one expression, 9 times, at `c.asNumber(this._GenINFO[125])`, `e`, `t` · a real save holds 420 entries in `AchieveReg`, which is long enough for all 420 rows of the table"
+
+[[entry]]
+container = "AchieveReg"
+index = 60
+name = "Big Frog Big Sad"
+verdict = "proposed"
+source = "paired index"
+confidence = 0.9
+evidence = "the game reads `save.AchieveReg` and `CustomLists.RegAchieves` at the same index in one expression, 9 times, at `c.asNumber(this._GenINFO[125])`, `e`, `t` · a real save holds 420 entries in `AchieveReg`, which is long enough for all 420 rows of the table"
+
+[[entry]]
+container = "AchieveReg"
+index = 61
+name = "2 minute meal"
+verdict = "proposed"
+source = "paired index"
+confidence = 0.9
+evidence = "the game reads `save.AchieveReg` and `CustomLists.RegAchieves` at the same index in one expression, 9 times, at `c.asNumber(this._GenINFO[125])`, `e`, `t` · a real save holds 420 entries in `AchieveReg`, which is long enough for all 420 rows of the table"
+
+[[entry]]
+container = "AchieveReg"
+index = 62
+name = "Big Frog Big Mad"
+verdict = "proposed"
+source = "paired index"
+confidence = 0.9
+evidence = "the game reads `save.AchieveReg` and `CustomLists.RegAchieves` at the same index in one expression, 9 times, at `c.asNumber(this._GenINFO[125])`, `e`, `t` · a real save holds 420 entries in `AchieveReg`, which is long enough for all 420 rows of the table"
+
+[[entry]]
+container = "AchieveReg"
+index = 70
+name = "Down by the Desert"
+verdict = "proposed"
+source = "paired index"
+confidence = 0.9
+evidence = "the game reads `save.AchieveReg` and `CustomLists.RegAchieves` at the same index in one expression, 9 times, at `c.asNumber(this._GenINFO[125])`, `e`, `t` · a real save holds 420 entries in `AchieveReg`, which is long enough for all 420 rows of the table"
+
+[[entry]]
+container = "AchieveReg"
+index = 71
+name = "Elite Player"
+verdict = "proposed"
+source = "paired index"
+confidence = 0.9
+evidence = "the game reads `save.AchieveReg` and `CustomLists.RegAchieves` at the same index in one expression, 9 times, at `c.asNumber(this._GenINFO[125])`, `e`, `t` · a real save holds 420 entries in `AchieveReg`, which is long enough for all 420 rows of the table"
+
+[[entry]]
+container = "AchieveReg"
+index = 72
+name = "Retirement Fund"
+verdict = "proposed"
+source = "paired index"
+confidence = 0.9
+evidence = "the game reads `save.AchieveReg` and `CustomLists.RegAchieves` at the same index in one expression, 9 times, at `c.asNumber(this._GenINFO[125])`, `e`, `t` · a real save holds 420 entries in `AchieveReg`, which is long enough for all 420 rows of the table"
+
+[[entry]]
+container = "AchieveReg"
+index = 73
+name = "More and More Me!"
+verdict = "proposed"
+source = "paired index"
+confidence = 0.9
+evidence = "the game reads `save.AchieveReg` and `CustomLists.RegAchieves` at the same index in one expression, 9 times, at `c.asNumber(this._GenINFO[125])`, `e`, `t` · a real save holds 420 entries in `AchieveReg`, which is long enough for all 420 rows of the table"
+
+[[entry]]
+container = "AchieveReg"
+index = 74
+name = "Golden Fly"
+verdict = "proposed"
+source = "paired index"
+confidence = 0.9
+evidence = "the game reads `save.AchieveReg` and `CustomLists.RegAchieves` at the same index in one expression, 9 times, at `c.asNumber(this._GenINFO[125])`, `e`, `t` · a real save holds 420 entries in `AchieveReg`, which is long enough for all 420 rows of the table"
+
+[[entry]]
+container = "AchieveReg"
+index = 75
+name = "Hammer Bub"
+verdict = "proposed"
+source = "paired index"
+confidence = 0.9
+evidence = "the game reads `save.AchieveReg` and `CustomLists.RegAchieves` at the same index in one expression, 9 times, at `c.asNumber(this._GenINFO[125])`, `e`, `t` · a real save holds 420 entries in `AchieveReg`, which is long enough for all 420 rows of the table"
+
+[[entry]]
+container = "AchieveReg"
+index = 76
+name = "Wassup Yo!"
+verdict = "proposed"
+source = "paired index"
+confidence = 0.9
+evidence = "the game reads `save.AchieveReg` and `CustomLists.RegAchieves` at the same index in one expression, 9 times, at `c.asNumber(this._GenINFO[125])`, `e`, `t` · a real save holds 420 entries in `AchieveReg`, which is long enough for all 420 rows of the table"
+
+[[entry]]
+container = "AchieveReg"
+index = 77
+name = "Gold School"
+verdict = "proposed"
+source = "paired index"
+confidence = 0.9
+evidence = "the game reads `save.AchieveReg` and `CustomLists.RegAchieves` at the same index in one expression, 9 times, at `c.asNumber(this._GenINFO[125])`, `e`, `t` · a real save holds 420 entries in `AchieveReg`, which is long enough for all 420 rows of the table"
+
+[[entry]]
+container = "AchieveReg"
+index = 78
+name = "Buzz Buzz"
+verdict = "proposed"
+source = "paired index"
+confidence = 0.9
+evidence = "the game reads `save.AchieveReg` and `CustomLists.RegAchieves` at the same index in one expression, 9 times, at `c.asNumber(this._GenINFO[125])`, `e`, `t` · a real save holds 420 entries in `AchieveReg`, which is long enough for all 420 rows of the table"
+
+[[entry]]
+container = "AchieveReg"
+index = 79
+name = "Careful, it's Sharp!"
+verdict = "proposed"
+source = "paired index"
+confidence = 0.9
+evidence = "the game reads `save.AchieveReg` and `CustomLists.RegAchieves` at the same index in one expression, 9 times, at `c.asNumber(this._GenINFO[125])`, `e`, `t` · a real save holds 420 entries in `AchieveReg`, which is long enough for all 420 rows of the table"
+
+[[entry]]
+container = "AchieveReg"
+index = 80
+name = "Hybernation"
+verdict = "proposed"
+source = "paired index"
+confidence = 0.9
+evidence = "the game reads `save.AchieveReg` and `CustomLists.RegAchieves` at the same index in one expression, 9 times, at `c.asNumber(this._GenINFO[125])`, `e`, `t` · a real save holds 420 entries in `AchieveReg`, which is long enough for all 420 rows of the table"
+
+[[entry]]
+container = "AchieveReg"
+index = 81
+name = "Vial Noob"
+verdict = "proposed"
+source = "paired index"
+confidence = 0.9
+evidence = "the game reads `save.AchieveReg` and `CustomLists.RegAchieves` at the same index in one expression, 9 times, at `c.asNumber(this._GenINFO[125])`, `e`, `t` · a real save holds 420 entries in `AchieveReg`, which is long enough for all 420 rows of the table"
+
+[[entry]]
+container = "AchieveReg"
+index = 82
+name = "Specializational!"
+verdict = "proposed"
+source = "paired index"
+confidence = 0.9
+evidence = "the game reads `save.AchieveReg` and `CustomLists.RegAchieves` at the same index in one expression, 9 times, at `c.asNumber(this._GenINFO[125])`, `e`, `t` · a real save holds 420 entries in `AchieveReg`, which is long enough for all 420 rows of the table"
+
+[[entry]]
+container = "AchieveReg"
+index = 83
+name = "Obols Oh Boy!"
+verdict = "proposed"
+source = "paired index"
+confidence = 0.9
+evidence = "the game reads `save.AchieveReg` and `CustomLists.RegAchieves` at the same index in one expression, 9 times, at `c.asNumber(this._GenINFO[125])`, `e`, `t` · a real save holds 420 entries in `AchieveReg`, which is long enough for all 420 rows of the table"
+
+[[entry]]
+container = "AchieveReg"
+index = 84
+name = "Well Learned"
+verdict = "proposed"
+source = "paired index"
+confidence = 0.9
+evidence = "the game reads `save.AchieveReg` and `CustomLists.RegAchieves` at the same index in one expression, 9 times, at `c.asNumber(this._GenINFO[125])`, `e`, `t` · a real save holds 420 entries in `AchieveReg`, which is long enough for all 420 rows of the table"
+
+[[entry]]
+container = "AchieveReg"
+index = 85
+name = "B-o-B to Help"
+verdict = "proposed"
+source = "paired index"
+confidence = 0.9
+evidence = "the game reads `save.AchieveReg` and `CustomLists.RegAchieves` at the same index in one expression, 9 times, at `c.asNumber(this._GenINFO[125])`, `e`, `t` · a real save holds 420 entries in `AchieveReg`, which is long enough for all 420 rows of the table"
+
+[[entry]]
+container = "AchieveReg"
+index = 86
+name = "Card Enthusiast"
+verdict = "proposed"
+source = "paired index"
+confidence = 0.9
+evidence = "the game reads `save.AchieveReg` and `CustomLists.RegAchieves` at the same index in one expression, 9 times, at `c.asNumber(this._GenINFO[125])`, `e`, `t` · a real save holds 420 entries in `AchieveReg`, which is long enough for all 420 rows of the table"
+
+[[entry]]
+container = "AchieveReg"
+index = 87
+name = "Efaunt Trumped"
+verdict = "proposed"
+source = "paired index"
+confidence = 0.9
+evidence = "the game reads `save.AchieveReg` and `CustomLists.RegAchieves` at the same index in one expression, 9 times, at `c.asNumber(this._GenINFO[125])`, `e`, `t` · a real save holds 420 entries in `AchieveReg`, which is long enough for all 420 rows of the table"
+
+[[entry]]
+container = "AchieveReg"
+index = 88
+name = "Fishing Finesse"
+verdict = "proposed"
+source = "paired index"
+confidence = 0.9
+evidence = "the game reads `save.AchieveReg` and `CustomLists.RegAchieves` at the same index in one expression, 9 times, at `c.asNumber(this._GenINFO[125])`, `e`, `t` · a real save holds 420 entries in `AchieveReg`, which is long enough for all 420 rows of the table"
+
+[[entry]]
+container = "AchieveReg"
+index = 89
+name = "Catching Coronation"
+verdict = "proposed"
+source = "paired index"
+confidence = 0.9
+evidence = "the game reads `save.AchieveReg` and `CustomLists.RegAchieves` at the same index in one expression, 9 times, at `c.asNumber(this._GenINFO[125])`, `e`, `t` · a real save holds 420 entries in `AchieveReg`, which is long enough for all 420 rows of the table"
+
+[[entry]]
+container = "AchieveReg"
+index = 90
+name = "Crystal Superslam"
+verdict = "proposed"
+source = "paired index"
+confidence = 0.9
+evidence = "the game reads `save.AchieveReg` and `CustomLists.RegAchieves` at the same index in one expression, 9 times, at `c.asNumber(this._GenINFO[125])`, `e`, `t` · a real save holds 420 entries in `AchieveReg`, which is long enough for all 420 rows of the table"
+
+[[entry]]
+container = "AchieveReg"
+index = 91
+name = "Slumbering Gamer"
+verdict = "proposed"
+source = "paired index"
+confidence = 0.9
+evidence = "the game reads `save.AchieveReg` and `CustomLists.RegAchieves` at the same index in one expression, 9 times, at `c.asNumber(this._GenINFO[125])`, `e`, `t` · a real save holds 420 entries in `AchieveReg`, which is long enough for all 420 rows of the table"
+
+[[entry]]
+container = "AchieveReg"
+index = 92
+name = "My First Trophy!"
+verdict = "proposed"
+source = "paired index"
+confidence = 0.9
+evidence = "the game reads `save.AchieveReg` and `CustomLists.RegAchieves` at the same index in one expression, 9 times, at `c.asNumber(this._GenINFO[125])`, `e`, `t` · a real save holds 420 entries in `AchieveReg`, which is long enough for all 420 rows of the table"
+
+[[entry]]
+container = "AchieveReg"
+index = 93
+name = "A Fish Too Far"
+verdict = "proposed"
+source = "paired index"
+confidence = 0.9
+evidence = "the game reads `save.AchieveReg` and `CustomLists.RegAchieves` at the same index in one expression, 9 times, at `c.asNumber(this._GenINFO[125])`, `e`, `t` · a real save holds 420 entries in `AchieveReg`, which is long enough for all 420 rows of the table"
+
+[[entry]]
+container = "AchieveReg"
+index = 94
+name = "Rat-a-tat-tat"
+verdict = "proposed"
+source = "paired index"
+confidence = 0.9
+evidence = "the game reads `save.AchieveReg` and `CustomLists.RegAchieves` at the same index in one expression, 9 times, at `c.asNumber(this._GenINFO[125])`, `e`, `t` · a real save holds 420 entries in `AchieveReg`, which is long enough for all 420 rows of the table"
+
+[[entry]]
+container = "AchieveReg"
+index = 95
+name = "Pillars of Sand"
+verdict = "proposed"
+source = "paired index"
+confidence = 0.9
+evidence = "the game reads `save.AchieveReg` and `CustomLists.RegAchieves` at the same index in one expression, 9 times, at `c.asNumber(this._GenINFO[125])`, `e`, `t` · a real save holds 420 entries in `AchieveReg`, which is long enough for all 420 rows of the table"
+
+[[entry]]
+container = "AchieveReg"
+index = 96
+name = "Vial Connoisseur"
+verdict = "proposed"
+source = "paired index"
+confidence = 0.9
+evidence = "the game reads `save.AchieveReg` and `CustomLists.RegAchieves` at the same index in one expression, 9 times, at `c.asNumber(this._GenINFO[125])`, `e`, `t` · a real save holds 420 entries in `AchieveReg`, which is long enough for all 420 rows of the table"
+
+[[entry]]
+container = "AchieveReg"
+index = 97
+name = "Coarse Cards"
+verdict = "proposed"
+source = "paired index"
+confidence = 0.9
+evidence = "the game reads `save.AchieveReg` and `CustomLists.RegAchieves` at the same index in one expression, 9 times, at `c.asNumber(this._GenINFO[125])`, `e`, `t` · a real save holds 420 entries in `AchieveReg`, which is long enough for all 420 rows of the table"
+
+[[entry]]
+container = "AchieveReg"
+index = 98
+name = "Trial by Time"
+verdict = "proposed"
+source = "paired index"
+confidence = 0.9
+evidence = "the game reads `save.AchieveReg` and `CustomLists.RegAchieves` at the same index in one expression, 9 times, at `c.asNumber(this._GenINFO[125])`, `e`, `t` · a real save holds 420 entries in `AchieveReg`, which is long enough for all 420 rows of the table"
+
+[[entry]]
+container = "AchieveReg"
+index = 99
+name = "Golden Obolden!"
+verdict = "proposed"
+source = "paired index"
+confidence = 0.9
+evidence = "the game reads `save.AchieveReg` and `CustomLists.RegAchieves` at the same index in one expression, 9 times, at `c.asNumber(this._GenINFO[125])`, `e`, `t` · a real save holds 420 entries in `AchieveReg`, which is long enough for all 420 rows of the table"
+
+[[entry]]
+container = "AchieveReg"
+index = 100
+name = "Monocle No More"
+verdict = "proposed"
+source = "paired index"
+confidence = 0.9
+evidence = "the game reads `save.AchieveReg` and `CustomLists.RegAchieves` at the same index in one expression, 9 times, at `c.asNumber(this._GenINFO[125])`, `e`, `t` · a real save holds 420 entries in `AchieveReg`, which is long enough for all 420 rows of the table"
+
+[[entry]]
+container = "AchieveReg"
+index = 101
+name = "Jellyfish Jelly"
+verdict = "proposed"
+source = "paired index"
+confidence = 0.9
+evidence = "the game reads `save.AchieveReg` and `CustomLists.RegAchieves` at the same index in one expression, 9 times, at `c.asNumber(this._GenINFO[125])`, `e`, `t` · a real save holds 420 entries in `AchieveReg`, which is long enough for all 420 rows of the table"
+
+[[entry]]
+container = "AchieveReg"
+index = 102
+name = "Super Cereal"
+verdict = "proposed"
+source = "paired index"
+confidence = 0.9
+evidence = "the game reads `save.AchieveReg` and `CustomLists.RegAchieves` at the same index in one expression, 9 times, at `c.asNumber(this._GenINFO[125])`, `e`, `t` · a real save holds 420 entries in `AchieveReg`, which is long enough for all 420 rows of the table"
+
+[[entry]]
+container = "AchieveReg"
+index = 103
+name = "Sweet Victory"
+verdict = "proposed"
+source = "paired index"
+confidence = 0.9
+evidence = "the game reads `save.AchieveReg` and `CustomLists.RegAchieves` at the same index in one expression, 9 times, at `c.asNumber(this._GenINFO[125])`, `e`, `t` · a real save holds 420 entries in `AchieveReg`, which is long enough for all 420 rows of the table"
+
+[[entry]]
+container = "AchieveReg"
+index = 104
+name = "Ink Blot"
+verdict = "proposed"
+source = "paired index"
+confidence = 0.9
+evidence = "the game reads `save.AchieveReg` and `CustomLists.RegAchieves` at the same index in one expression, 9 times, at `c.asNumber(this._GenINFO[125])`, `e`, `t` · a real save holds 420 entries in `AchieveReg`, which is long enough for all 420 rows of the table"
+
+[[entry]]
+container = "AchieveReg"
+index = 105
+name = "Demon Demolisher"
+verdict = "proposed"
+source = "paired index"
+confidence = 0.9
+evidence = "the game reads `save.AchieveReg` and `CustomLists.RegAchieves` at the same index in one expression, 9 times, at `c.asNumber(this._GenINFO[125])`, `e`, `t` · a real save holds 420 entries in `AchieveReg`, which is long enough for all 420 rows of the table"
+
+[[entry]]
+container = "AchieveReg"
+index = 106
+name = "Dumbo Destroyer"
+verdict = "proposed"
+source = "paired index"
+confidence = 0.9
+evidence = "the game reads `save.AchieveReg` and `CustomLists.RegAchieves` at the same index in one expression, 9 times, at `c.asNumber(this._GenINFO[125])`, `e`, `t` · a real save holds 420 entries in `AchieveReg`, which is long enough for all 420 rows of the table"
+
+[[entry]]
+container = "AchieveReg"
+index = 107
+name = "Threadin' the Needle"
+verdict = "proposed"
+source = "paired index"
+confidence = 0.9
+evidence = "the game reads `save.AchieveReg` and `CustomLists.RegAchieves` at the same index in one expression, 9 times, at `c.asNumber(this._GenINFO[125])`, `e`, `t` · a real save holds 420 entries in `AchieveReg`, which is long enough for all 420 rows of the table"
+
+[[entry]]
+container = "AchieveReg"
+index = 108
+name = "S-M-R-T"
+verdict = "proposed"
+source = "paired index"
+confidence = 0.9
+evidence = "the game reads `save.AchieveReg` and `CustomLists.RegAchieves` at the same index in one expression, 9 times, at `c.asNumber(this._GenINFO[125])`, `e`, `t` · a real save holds 420 entries in `AchieveReg`, which is long enough for all 420 rows of the table"
+
+[[entry]]
+container = "AchieveReg"
+index = 109
+name = "Two Desserts!"
+verdict = "proposed"
+source = "paired index"
+confidence = 0.9
+evidence = "the game reads `save.AchieveReg` and `CustomLists.RegAchieves` at the same index in one expression, 9 times, at `c.asNumber(this._GenINFO[125])`, `e`, `t` · a real save holds 420 entries in `AchieveReg`, which is long enough for all 420 rows of the table"
+
+[[entry]]
+container = "AchieveReg"
+index = 110
+name = "Nuget Nightmare"
+verdict = "proposed"
+source = "paired index"
+confidence = 0.9
+evidence = "the game reads `save.AchieveReg` and `CustomLists.RegAchieves` at the same index in one expression, 9 times, at `c.asNumber(this._GenINFO[125])`, `e`, `t` · a real save holds 420 entries in `AchieveReg`, which is long enough for all 420 rows of the table"
+
+[[entry]]
+container = "AchieveReg"
+index = 111
+name = "Bigtime Bloacher"
+verdict = "proposed"
+source = "paired index"
+confidence = 0.9
+evidence = "the game reads `save.AchieveReg` and `CustomLists.RegAchieves` at the same index in one expression, 9 times, at `c.asNumber(this._GenINFO[125])`, `e`, `t` · a real save holds 420 entries in `AchieveReg`, which is long enough for all 420 rows of the table"
+
+[[entry]]
+container = "AchieveReg"
+index = 112
+name = "Vial Junkee"
+verdict = "proposed"
+source = "paired index"
+confidence = 0.9
+evidence = "the game reads `save.AchieveReg` and `CustomLists.RegAchieves` at the same index in one expression, 9 times, at `c.asNumber(this._GenINFO[125])`, `e`, `t` · a real save holds 420 entries in `AchieveReg`, which is long enough for all 420 rows of the table"
+
+[[entry]]
+container = "AchieveReg"
+index = 113
+name = "Fruit Salad"
+verdict = "proposed"
+source = "paired index"
+confidence = 0.9
+evidence = "the game reads `save.AchieveReg` and `CustomLists.RegAchieves` at the same index in one expression, 9 times, at `c.asNumber(this._GenINFO[125])`, `e`, `t` · a real save holds 420 entries in `AchieveReg`, which is long enough for all 420 rows of the table"
+
+[[entry]]
+container = "AchieveReg"
+index = 114
+name = "Your Skin, My Skin"
+verdict = "proposed"
+source = "paired index"
+confidence = 0.9
+evidence = "the game reads `save.AchieveReg` and `CustomLists.RegAchieves` at the same index in one expression, 9 times, at `c.asNumber(this._GenINFO[125])`, `e`, `t` · a real save holds 420 entries in `AchieveReg`, which is long enough for all 420 rows of the table"
+
+[[entry]]
+container = "AchieveReg"
+index = 115
+name = "WAAAAAAAHH!"
+verdict = "proposed"
+source = "paired index"
+confidence = 0.9
+evidence = "the game reads `save.AchieveReg` and `CustomLists.RegAchieves` at the same index in one expression, 9 times, at `c.asNumber(this._GenINFO[125])`, `e`, `t` · a real save holds 420 entries in `AchieveReg`, which is long enough for all 420 rows of the table"
+
+[[entry]]
+container = "AchieveReg"
+index = 116
+name = "Bobjoepicklejar"
+verdict = "proposed"
+source = "paired index"
+confidence = 0.9
+evidence = "the game reads `save.AchieveReg` and `CustomLists.RegAchieves` at the same index in one expression, 9 times, at `c.asNumber(this._GenINFO[125])`, `e`, `t` · a real save holds 420 entries in `AchieveReg`, which is long enough for all 420 rows of the table"
+
+[[entry]]
+container = "AchieveReg"
+index = 117
+name = "Fish Aint Biting"
+verdict = "proposed"
+source = "paired index"
+confidence = 0.9
+evidence = "the game reads `save.AchieveReg` and `CustomLists.RegAchieves` at the same index in one expression, 9 times, at `c.asNumber(this._GenINFO[125])`, `e`, `t` · a real save holds 420 entries in `AchieveReg`, which is long enough for all 420 rows of the table"
+
+[[entry]]
+container = "AchieveReg"
+index = 118
+name = "Skill Master"
+verdict = "proposed"
+source = "paired index"
+confidence = 0.9
+evidence = "the game reads `save.AchieveReg` and `CustomLists.RegAchieves` at the same index in one expression, 9 times, at `c.asNumber(this._GenINFO[125])`, `e`, `t` · a real save holds 420 entries in `AchieveReg`, which is long enough for all 420 rows of the table"
+
+[[entry]]
+container = "AchieveReg"
+index = 119
+name = "Tomb Raider"
+verdict = "proposed"
+source = "paired index"
+confidence = 0.9
+evidence = "the game reads `save.AchieveReg` and `CustomLists.RegAchieves` at the same index in one expression, 9 times, at `c.asNumber(this._GenINFO[125])`, `e`, `t` · a real save holds 420 entries in `AchieveReg`, which is long enough for all 420 rows of the table"
+
+[[entry]]
+container = "AchieveReg"
+index = 120
+name = "Tomb Defiler"
+verdict = "proposed"
+source = "paired index"
+confidence = 0.9
+evidence = "the game reads `save.AchieveReg` and `CustomLists.RegAchieves` at the same index in one expression, 9 times, at `c.asNumber(this._GenINFO[125])`, `e`, `t` · a real save holds 420 entries in `AchieveReg`, which is long enough for all 420 rows of the table"
+
+[[entry]]
+container = "AchieveReg"
+index = 121
+name = "Tomb Completionist"
+verdict = "proposed"
+source = "paired index"
+confidence = 0.9
+evidence = "the game reads `save.AchieveReg` and `CustomLists.RegAchieves` at the same index in one expression, 9 times, at `c.asNumber(this._GenINFO[125])`, `e`, `t` · a real save holds 420 entries in `AchieveReg`, which is long enough for all 420 rows of the table"
+
+[[entry]]
+container = "AchieveReg"
+index = 122
+name = "Wazzzzam!"
+verdict = "proposed"
+source = "paired index"
+confidence = 0.9
+evidence = "the game reads `save.AchieveReg` and `CustomLists.RegAchieves` at the same index in one expression, 9 times, at `c.asNumber(this._GenINFO[125])`, `e`, `t` · a real save holds 420 entries in `AchieveReg`, which is long enough for all 420 rows of the table"
+
+[[entry]]
+container = "AchieveReg"
+index = 123
+name = "Just Passing By"
+verdict = "proposed"
+source = "paired index"
+confidence = 0.9
+evidence = "the game reads `save.AchieveReg` and `CustomLists.RegAchieves` at the same index in one expression, 9 times, at `c.asNumber(this._GenINFO[125])`, `e`, `t` · a real save holds 420 entries in `AchieveReg`, which is long enough for all 420 rows of the table"
+
+[[entry]]
+container = "AchieveReg"
+index = 124
+name = "Dungeon Slap"
+verdict = "proposed"
+source = "paired index"
+confidence = 0.9
+evidence = "the game reads `save.AchieveReg` and `CustomLists.RegAchieves` at the same index in one expression, 9 times, at `c.asNumber(this._GenINFO[125])`, `e`, `t` · a real save holds 420 entries in `AchieveReg`, which is long enough for all 420 rows of the table"
+
+[[entry]]
+container = "AchieveReg"
+index = 140
+name = "Snowy Wonderland"
+verdict = "proposed"
+source = "paired index"
+confidence = 0.9
+evidence = "the game reads `save.AchieveReg` and `CustomLists.RegAchieves` at the same index in one expression, 9 times, at `c.asNumber(this._GenINFO[125])`, `e`, `t` · a real save holds 420 entries in `AchieveReg`, which is long enough for all 420 rows of the table"
+
+[[entry]]
+container = "AchieveReg"
+index = 141
+name = "Veteran Gamer"
+verdict = "proposed"
+source = "paired index"
+confidence = 0.9
+evidence = "the game reads `save.AchieveReg` and `CustomLists.RegAchieves` at the same index in one expression, 9 times, at `c.asNumber(this._GenINFO[125])`, `e`, `t` · a real save holds 420 entries in `AchieveReg`, which is long enough for all 420 rows of the table"
+
+[[entry]]
+container = "AchieveReg"
+index = 142
+name = "A Family of Me!"
+verdict = "proposed"
+source = "paired index"
+confidence = 0.9
+evidence = "the game reads `save.AchieveReg` and `CustomLists.RegAchieves` at the same index in one expression, 9 times, at `c.asNumber(this._GenINFO[125])`, `e`, `t` · a real save holds 420 entries in `AchieveReg`, which is long enough for all 420 rows of the table"
+
+[[entry]]
+container = "AchieveReg"
+index = 143
+name = "Croakin' Froge"
+verdict = "proposed"
+source = "paired index"
+confidence = 0.9
+evidence = "the game reads `save.AchieveReg` and `CustomLists.RegAchieves` at the same index in one expression, 9 times, at `c.asNumber(this._GenINFO[125])`, `e`, `t` · a real save holds 420 entries in `AchieveReg`, which is long enough for all 420 rows of the table"
+
+[[entry]]
+container = "AchieveReg"
+index = 144
+name = "Sad Souls"
+verdict = "proposed"
+source = "paired index"
+confidence = 0.9
+evidence = "the game reads `save.AchieveReg` and `CustomLists.RegAchieves` at the same index in one expression, 9 times, at `c.asNumber(this._GenINFO[125])`, `e`, `t` · a real save holds 420 entries in `AchieveReg`, which is long enough for all 420 rows of the table"
+
+[[entry]]
+container = "AchieveReg"
+index = 145
+name = "Checkout Takeout"
+verdict = "proposed"
+source = "paired index"
+confidence = 0.9
+evidence = "the game reads `save.AchieveReg` and `CustomLists.RegAchieves` at the same index in one expression, 9 times, at `c.asNumber(this._GenINFO[125])`, `e`, `t` · a real save holds 420 entries in `AchieveReg`, which is long enough for all 420 rows of the table"
+
+[[entry]]
+container = "AchieveReg"
+index = 146
+name = "Yawning Cogs"
+verdict = "proposed"
+source = "paired index"
+confidence = 0.9
+evidence = "the game reads `save.AchieveReg` and `CustomLists.RegAchieves` at the same index in one expression, 9 times, at `c.asNumber(this._GenINFO[125])`, `e`, `t` · a real save holds 420 entries in `AchieveReg`, which is long enough for all 420 rows of the table"
+
+[[entry]]
+container = "AchieveReg"
+index = 147
+name = "Blunder Skull"
+verdict = "proposed"
+source = "paired index"
+confidence = 0.9
+evidence = "the game reads `save.AchieveReg` and `CustomLists.RegAchieves` at the same index in one expression, 9 times, at `c.asNumber(this._GenINFO[125])`, `e`, `t` · a real save holds 420 entries in `AchieveReg`, which is long enough for all 420 rows of the table"
+
+[[entry]]
+container = "AchieveReg"
+index = 148
+name = "Too Cute To Live"
+verdict = "proposed"
+source = "paired index"
+confidence = 0.9
+evidence = "the game reads `save.AchieveReg` and `CustomLists.RegAchieves` at the same index in one expression, 9 times, at `c.asNumber(this._GenINFO[125])`, `e`, `t` · a real save holds 420 entries in `AchieveReg`, which is long enough for all 420 rows of the table"
+
+[[entry]]
+container = "AchieveReg"
+index = 149
+name = "Big Mobs Eek"
+verdict = "proposed"
+source = "paired index"
+confidence = 0.9
+evidence = "the game reads `save.AchieveReg` and `CustomLists.RegAchieves` at the same index in one expression, 9 times, at `c.asNumber(this._GenINFO[125])`, `e`, `t` · a real save holds 420 entries in `AchieveReg`, which is long enough for all 420 rows of the table"
+
+[[entry]]
+container = "AchieveReg"
+index = 150
+name = "Powdered Neutronium"
+verdict = "proposed"
+source = "paired index"
+confidence = 0.9
+evidence = "the game reads `save.AchieveReg` and `CustomLists.RegAchieves` at the same index in one expression, 9 times, at `c.asNumber(this._GenINFO[125])`, `e`, `t` · a real save holds 420 entries in `AchieveReg`, which is long enough for all 420 rows of the table"
+
+[[entry]]
+container = "AchieveReg"
+index = 151
+name = "Soulslike"
+verdict = "proposed"
+source = "paired index"
+confidence = 0.9
+evidence = "the game reads `save.AchieveReg` and `CustomLists.RegAchieves` at the same index in one expression, 9 times, at `c.asNumber(this._GenINFO[125])`, `e`, `t` · a real save holds 420 entries in `AchieveReg`, which is long enough for all 420 rows of the table"
+
+[[entry]]
+container = "AchieveReg"
+index = 152
+name = "Good Times Roll"
+verdict = "proposed"
+source = "paired index"
+confidence = 0.9
+evidence = "the game reads `save.AchieveReg` and `CustomLists.RegAchieves` at the same index in one expression, 9 times, at `c.asNumber(this._GenINFO[125])`, `e`, `t` · a real save holds 420 entries in `AchieveReg`, which is long enough for all 420 rows of the table"
+
+[[entry]]
+container = "AchieveReg"
+index = 153
+name = "Cog in the System"
+verdict = "proposed"
+source = "paired index"
+confidence = 0.9
+evidence = "the game reads `save.AchieveReg` and `CustomLists.RegAchieves` at the same index in one expression, 9 times, at `c.asNumber(this._GenINFO[125])`, `e`, `t` · a real save holds 420 entries in `AchieveReg`, which is long enough for all 420 rows of the table"
+
+[[entry]]
+container = "AchieveReg"
+index = 154
+name = "I Create..."
+verdict = "proposed"
+source = "paired index"
+confidence = 0.9
+evidence = "the game reads `save.AchieveReg` and `CustomLists.RegAchieves` at the same index in one expression, 9 times, at `c.asNumber(this._GenINFO[125])`, `e`, `t` · a real save holds 420 entries in `AchieveReg`, which is long enough for all 420 rows of the table"
+
+[[entry]]
+container = "AchieveReg"
+index = 155
+name = "I Sawed..."
+verdict = "proposed"
+source = "paired index"
+confidence = 0.9
+evidence = "the game reads `save.AchieveReg` and `CustomLists.RegAchieves` at the same index in one expression, 9 times, at `c.asNumber(this._GenINFO[125])`, `e`, `t` · a real save holds 420 entries in `AchieveReg`, which is long enough for all 420 rows of the table"
+
+[[entry]]
+container = "AchieveReg"
+index = 156
+name = "Hairy Ice Comb"
+verdict = "proposed"
+source = "paired index"
+confidence = 0.9
+evidence = "the game reads `save.AchieveReg` and `CustomLists.RegAchieves` at the same index in one expression, 9 times, at `c.asNumber(this._GenINFO[125])`, `e`, `t` · a real save holds 420 entries in `AchieveReg`, which is long enough for all 420 rows of the table"
+
+[[entry]]
+container = "AchieveReg"
+index = 157
+name = "Giant Slayer"
+verdict = "proposed"
+source = "paired index"
+confidence = 0.9
+evidence = "the game reads `save.AchieveReg` and `CustomLists.RegAchieves` at the same index in one expression, 9 times, at `c.asNumber(this._GenINFO[125])`, `e`, `t` · a real save holds 420 entries in `AchieveReg`, which is long enough for all 420 rows of the table"
+
+[[entry]]
+container = "AchieveReg"
+index = 158
+name = "Saharan Skull"
+verdict = "proposed"
+source = "paired index"
+confidence = 0.9
+evidence = "the game reads `save.AchieveReg` and `CustomLists.RegAchieves` at the same index in one expression, 9 times, at `c.asNumber(this._GenINFO[125])`, `e`, `t` · a real save holds 420 entries in `AchieveReg`, which is long enough for all 420 rows of the table"
+
+[[entry]]
+container = "AchieveReg"
+index = 159
+name = "Fat Souls"
+verdict = "proposed"
+source = "paired index"
+confidence = 0.9
+evidence = "the game reads `save.AchieveReg` and `CustomLists.RegAchieves` at the same index in one expression, 9 times, at `c.asNumber(this._GenINFO[125])`, `e`, `t` · a real save holds 420 entries in `AchieveReg`, which is long enough for all 420 rows of the table"
+
+[[entry]]
+container = "AchieveReg"
+index = 160
+name = "Borrowed Pens"
+verdict = "proposed"
+source = "paired index"
+confidence = 0.9
+evidence = "the game reads `save.AchieveReg` and `CustomLists.RegAchieves` at the same index in one expression, 9 times, at `c.asNumber(this._GenINFO[125])`, `e`, `t` · a real save holds 420 entries in `AchieveReg`, which is long enough for all 420 rows of the table"
+
+[[entry]]
+container = "AchieveReg"
+index = 161
+name = "Large Fortune"
+verdict = "proposed"
+source = "paired index"
+confidence = 0.9
+evidence = "the game reads `save.AchieveReg` and `CustomLists.RegAchieves` at the same index in one expression, 9 times, at `c.asNumber(this._GenINFO[125])`, `e`, `t` · a real save holds 420 entries in `AchieveReg`, which is long enough for all 420 rows of the table"
+
+[[entry]]
+container = "AchieveReg"
+index = 162
+name = "Sqeakin' Mousey"
+verdict = "proposed"
+source = "paired index"
+confidence = 0.9
+evidence = "the game reads `save.AchieveReg` and `CustomLists.RegAchieves` at the same index in one expression, 9 times, at `c.asNumber(this._GenINFO[125])`, `e`, `t` · a real save holds 420 entries in `AchieveReg`, which is long enough for all 420 rows of the table"
+
+[[entry]]
+container = "AchieveReg"
+index = 163
+name = "Geared for Success"
+verdict = "proposed"
+source = "paired index"
+confidence = 0.9
+evidence = "the game reads `save.AchieveReg` and `CustomLists.RegAchieves` at the same index in one expression, 9 times, at `c.asNumber(this._GenINFO[125])`, `e`, `t` · a real save holds 420 entries in `AchieveReg`, which is long enough for all 420 rows of the table"
+
+[[entry]]
+container = "AchieveReg"
+index = 164
+name = "Guild Higher-Up"
+verdict = "proposed"
+source = "paired index"
+confidence = 0.9
+evidence = "the game reads `save.AchieveReg` and `CustomLists.RegAchieves` at the same index in one expression, 9 times, at `c.asNumber(this._GenINFO[125])`, `e`, `t` · a real save holds 420 entries in `AchieveReg`, which is long enough for all 420 rows of the table"
+
+[[entry]]
+container = "AchieveReg"
+index = 165
+name = "Legendary Gamer"
+verdict = "proposed"
+source = "paired index"
+confidence = 0.9
+evidence = "the game reads `save.AchieveReg` and `CustomLists.RegAchieves` at the same index in one expression, 9 times, at `c.asNumber(this._GenINFO[125])`, `e`, `t` · a real save holds 420 entries in `AchieveReg`, which is long enough for all 420 rows of the table"
+
+[[entry]]
+container = "AchieveReg"
+index = 166
+name = "Entangled Compounds"
+verdict = "proposed"
+source = "paired index"
+confidence = 0.9
+evidence = "the game reads `save.AchieveReg` and `CustomLists.RegAchieves` at the same index in one expression, 9 times, at `c.asNumber(this._GenINFO[125])`, `e`, `t` · a real save holds 420 entries in `AchieveReg`, which is long enough for all 420 rows of the table"
+
+[[entry]]
+container = "AchieveReg"
+index = 167
+name = "There Can Be Only 1"
+verdict = "proposed"
+source = "paired index"
+confidence = 0.9
+evidence = "the game reads `save.AchieveReg` and `CustomLists.RegAchieves` at the same index in one expression, 9 times, at `c.asNumber(this._GenINFO[125])`, `e`, `t` · a real save holds 420 entries in `AchieveReg`, which is long enough for all 420 rows of the table"
+
+[[entry]]
+container = "AchieveReg"
+index = 168
+name = "Blurple Skull"
+verdict = "proposed"
+source = "paired index"
+confidence = 0.9
+evidence = "the game reads `save.AchieveReg` and `CustomLists.RegAchieves` at the same index in one expression, 9 times, at `c.asNumber(this._GenINFO[125])`, `e`, `t` · a real save holds 420 entries in `AchieveReg`, which is long enough for all 420 rows of the table"
+
+[[entry]]
+container = "AchieveReg"
+index = 169
+name = "Souped Up Salts"
+verdict = "proposed"
+source = "paired index"
+confidence = 0.9
+evidence = "the game reads `save.AchieveReg` and `CustomLists.RegAchieves` at the same index in one expression, 9 times, at `c.asNumber(this._GenINFO[125])`, `e`, `t` · a real save holds 420 entries in `AchieveReg`, which is long enough for all 420 rows of the table"
+
+[[entry]]
+container = "AchieveReg"
+index = 170
+name = "I Constructed!"
+verdict = "proposed"
+source = "paired index"
+confidence = 0.9
+evidence = "the game reads `save.AchieveReg` and `CustomLists.RegAchieves` at the same index in one expression, 9 times, at `c.asNumber(this._GenINFO[125])`, `e`, `t` · a real save holds 420 entries in `AchieveReg`, which is long enough for all 420 rows of the table"
+
+[[entry]]
+container = "AchieveReg"
+index = 171
+name = "Cogs Be Waitin'"
+verdict = "proposed"
+source = "paired index"
+confidence = 0.9
+evidence = "the game reads `save.AchieveReg` and `CustomLists.RegAchieves` at the same index in one expression, 9 times, at `c.asNumber(this._GenINFO[125])`, `e`, `t` · a real save holds 420 entries in `AchieveReg`, which is long enough for all 420 rows of the table"
+
+[[entry]]
+container = "AchieveReg"
+index = 172
+name = "Simpin' for NPC's"
+verdict = "proposed"
+source = "paired index"
+confidence = 0.9
+evidence = "the game reads `save.AchieveReg` and `CustomLists.RegAchieves` at the same index in one expression, 9 times, at `c.asNumber(this._GenINFO[125])`, `e`, `t` · a real save holds 420 entries in `AchieveReg`, which is long enough for all 420 rows of the table"
+
+[[entry]]
+container = "AchieveReg"
+index = 173
+name = "Top Cogs"
+verdict = "proposed"
+source = "paired index"
+confidence = 0.9
+evidence = "the game reads `save.AchieveReg` and `CustomLists.RegAchieves` at the same index in one expression, 9 times, at `c.asNumber(this._GenINFO[125])`, `e`, `t` · a real save holds 420 entries in `AchieveReg`, which is long enough for all 420 rows of the table"
+
+[[entry]]
+container = "AchieveReg"
+index = 174
+name = "Card Dude"
+verdict = "proposed"
+source = "paired index"
+confidence = 0.9
+evidence = "the game reads `save.AchieveReg` and `CustomLists.RegAchieves` at the same index in one expression, 9 times, at `c.asNumber(this._GenINFO[125])`, `e`, `t` · a real save holds 420 entries in `AchieveReg`, which is long enough for all 420 rows of the table"
+
+[[entry]]
+container = "AchieveReg"
+index = 175
+name = "Crystal Champ"
+verdict = "proposed"
+source = "paired index"
+confidence = 0.9
+evidence = "the game reads `save.AchieveReg` and `CustomLists.RegAchieves` at the same index in one expression, 9 times, at `c.asNumber(this._GenINFO[125])`, `e`, `t` · a real save holds 420 entries in `AchieveReg`, which is long enough for all 420 rows of the table"
+
+[[entry]]
+container = "AchieveReg"
+index = 176
+name = "Smirky Souls"
+verdict = "proposed"
+source = "paired index"
+confidence = 0.9
+evidence = "the game reads `save.AchieveReg` and `CustomLists.RegAchieves` at the same index in one expression, 9 times, at `c.asNumber(this._GenINFO[125])`, `e`, `t` · a real save holds 420 entries in `AchieveReg`, which is long enough for all 420 rows of the table"
+
+[[entry]]
+container = "AchieveReg"
+index = 177
+name = "Comatosed Gamer"
+verdict = "proposed"
+source = "paired index"
+confidence = 0.9
+evidence = "the game reads `save.AchieveReg` and `CustomLists.RegAchieves` at the same index in one expression, 9 times, at `c.asNumber(this._GenINFO[125])`, `e`, `t` · a real save holds 420 entries in `AchieveReg`, which is long enough for all 420 rows of the table"
+
+[[entry]]
+container = "AchieveReg"
+index = 178
+name = "Knock on Wood"
+verdict = "proposed"
+source = "paired index"
+confidence = 0.9
+evidence = "the game reads `save.AchieveReg` and `CustomLists.RegAchieves` at the same index in one expression, 9 times, at `c.asNumber(this._GenINFO[125])`, `e`, `t` · a real save holds 420 entries in `AchieveReg`, which is long enough for all 420 rows of the table"
+
+[[entry]]
+container = "AchieveReg"
+index = 179
+name = "The Goose is Loose"
+verdict = "proposed"
+source = "paired index"
+confidence = 0.9
+evidence = "the game reads `save.AchieveReg` and `CustomLists.RegAchieves` at the same index in one expression, 9 times, at `c.asNumber(this._GenINFO[125])`, `e`, `t` · a real save holds 420 entries in `AchieveReg`, which is long enough for all 420 rows of the table"
+
+[[entry]]
+container = "AchieveReg"
+index = 180
+name = "Sepia Vision"
+verdict = "proposed"
+source = "paired index"
+confidence = 0.9
+evidence = "the game reads `save.AchieveReg` and `CustomLists.RegAchieves` at the same index in one expression, 9 times, at `c.asNumber(this._GenINFO[125])`, `e`, `t` · a real save holds 420 entries in `AchieveReg`, which is long enough for all 420 rows of the table"
+
+[[entry]]
+container = "AchieveReg"
+index = 181
+name = "Rattle them Bones"
+verdict = "proposed"
+source = "paired index"
+confidence = 0.9
+evidence = "the game reads `save.AchieveReg` and `CustomLists.RegAchieves` at the same index in one expression, 9 times, at `c.asNumber(this._GenINFO[125])`, `e`, `t` · a real save holds 420 entries in `AchieveReg`, which is long enough for all 420 rows of the table"
+
+[[entry]]
+container = "AchieveReg"
+index = 182
+name = "A Most Nice Sale"
+verdict = "proposed"
+source = "paired index"
+confidence = 0.9
+evidence = "the game reads `save.AchieveReg` and `CustomLists.RegAchieves` at the same index in one expression, 9 times, at `c.asNumber(this._GenINFO[125])`, `e`, `t` · a real save holds 420 entries in `AchieveReg`, which is long enough for all 420 rows of the table"
+
+[[entry]]
+container = "AchieveReg"
+index = 183
+name = "Cool Score!"
+verdict = "proposed"
+source = "paired index"
+confidence = 0.9
+evidence = "the game reads `save.AchieveReg` and `CustomLists.RegAchieves` at the same index in one expression, 9 times, at `c.asNumber(this._GenINFO[125])`, `e`, `t` · a real save holds 420 entries in `AchieveReg`, which is long enough for all 420 rows of the table"
+
+[[entry]]
+container = "AchieveReg"
+index = 184
+name = "Dungeon Wallop"
+verdict = "proposed"
+source = "paired index"
+confidence = 0.9
+evidence = "the game reads `save.AchieveReg` and `CustomLists.RegAchieves` at the same index in one expression, 9 times, at `c.asNumber(this._GenINFO[125])`, `e`, `t` · a real save holds 420 entries in `AchieveReg`, which is long enough for all 420 rows of the table"
+
+[[entry]]
+container = "AchieveReg"
+index = 185
+name = "Boss Defeated"
+verdict = "proposed"
+source = "paired index"
+confidence = 0.9
+evidence = "the game reads `save.AchieveReg` and `CustomLists.RegAchieves` at the same index in one expression, 9 times, at `c.asNumber(this._GenINFO[125])`, `e`, `t` · a real save holds 420 entries in `AchieveReg`, which is long enough for all 420 rows of the table"
+
+[[entry]]
+container = "AchieveReg"
+index = 186
+name = "Manager Defeated"
+verdict = "proposed"
+source = "paired index"
+confidence = 0.9
+evidence = "the game reads `save.AchieveReg` and `CustomLists.RegAchieves` at the same index in one expression, 9 times, at `c.asNumber(this._GenINFO[125])`, `e`, `t` · a real save holds 420 entries in `AchieveReg`, which is long enough for all 420 rows of the table"
+
+[[entry]]
+container = "AchieveReg"
+index = 187
+name = "Kingpin Defeated"
+verdict = "proposed"
+source = "paired index"
+confidence = 0.9
+evidence = "the game reads `save.AchieveReg` and `CustomLists.RegAchieves` at the same index in one expression, 9 times, at `c.asNumber(this._GenINFO[125])`, `e`, `t` · a real save holds 420 entries in `AchieveReg`, which is long enough for all 420 rows of the table"
+
+[[entry]]
+container = "AchieveReg"
+index = 188
+name = "Capitalist Win"
+verdict = "proposed"
+source = "paired index"
+confidence = 0.9
+evidence = "the game reads `save.AchieveReg` and `CustomLists.RegAchieves` at the same index in one expression, 9 times, at `c.asNumber(this._GenINFO[125])`, `e`, `t` · a real save holds 420 entries in `AchieveReg`, which is long enough for all 420 rows of the table"
+
+[[entry]]
+container = "AchieveReg"
+index = 189
+name = "Equinox Visitor"
+verdict = "proposed"
+source = "paired index"
+confidence = 0.9
+evidence = "the game reads `save.AchieveReg` and `CustomLists.RegAchieves` at the same index in one expression, 9 times, at `c.asNumber(this._GenINFO[125])`, `e`, `t` · a real save holds 420 entries in `AchieveReg`, which is long enough for all 420 rows of the table"
+
+[[entry]]
+container = "AchieveReg"
+index = 210
+name = "Milky Wayfarer"
+verdict = "proposed"
+source = "paired index"
+confidence = 0.9
+evidence = "the game reads `save.AchieveReg` and `CustomLists.RegAchieves` at the same index in one expression, 9 times, at `c.asNumber(this._GenINFO[125])`, `e`, `t` · a real save holds 420 entries in `AchieveReg`, which is long enough for all 420 rows of the table"
+
+[[entry]]
+container = "AchieveReg"
+index = 211
+name = "Channel Surfing"
+verdict = "proposed"
+source = "paired index"
+confidence = 0.9
+evidence = "the game reads `save.AchieveReg` and `CustomLists.RegAchieves` at the same index in one expression, 9 times, at `c.asNumber(this._GenINFO[125])`, `e`, `t` · a real save holds 420 entries in `AchieveReg`, which is long enough for all 420 rows of the table"
+
+[[entry]]
+container = "AchieveReg"
+index = 212
+name = "Bottle Capital"
+verdict = "proposed"
+source = "paired index"
+confidence = 0.9
+evidence = "the game reads `save.AchieveReg` and `CustomLists.RegAchieves` at the same index in one expression, 9 times, at `c.asNumber(this._GenINFO[125])`, `e`, `t` · a real save holds 420 entries in `AchieveReg`, which is long enough for all 420 rows of the table"
+
+[[entry]]
+container = "AchieveReg"
+index = 213
+name = "Too Many Tentacles"
+verdict = "proposed"
+source = "paired index"
+confidence = 0.9
+evidence = "the game reads `save.AchieveReg` and `CustomLists.RegAchieves` at the same index in one expression, 9 times, at `c.asNumber(this._GenINFO[125])`, `e`, `t` · a real save holds 420 entries in `AchieveReg`, which is long enough for all 420 rows of the table"
+
+[[entry]]
+container = "AchieveReg"
+index = 214
+name = "Mythical Gamer"
+verdict = "proposed"
+source = "paired index"
+confidence = 0.9
+evidence = "the game reads `save.AchieveReg` and `CustomLists.RegAchieves` at the same index in one expression, 9 times, at `c.asNumber(this._GenINFO[125])`, `e`, `t` · a real save holds 420 entries in `AchieveReg`, which is long enough for all 420 rows of the table"
+
+[[entry]]
+container = "AchieveReg"
+index = 215
+name = "Matrix Wickermen"
+verdict = "proposed"
+source = "paired index"
+confidence = 0.9
+evidence = "the game reads `save.AchieveReg` and `CustomLists.RegAchieves` at the same index in one expression, 9 times, at `c.asNumber(this._GenINFO[125])`, `e`, `t` · a real save holds 420 entries in `AchieveReg`, which is long enough for all 420 rows of the table"
+
+[[entry]]
+container = "AchieveReg"
+index = 216
+name = "Bland Dish"
+verdict = "proposed"
+source = "paired index"
+confidence = 0.9
+evidence = "the game reads `save.AchieveReg` and `CustomLists.RegAchieves` at the same index in one expression, 9 times, at `c.asNumber(this._GenINFO[125])`, `e`, `t` · a real save holds 420 entries in `AchieveReg`, which is long enough for all 420 rows of the table"
+
+[[entry]]
+container = "AchieveReg"
+index = 217
+name = "Lv. 5 Nothing"
+verdict = "proposed"
+source = "paired index"
+confidence = 0.9
+evidence = "the game reads `save.AchieveReg` and `CustomLists.RegAchieves` at the same index in one expression, 9 times, at `c.asNumber(this._GenINFO[125])`, `e`, `t` · a real save holds 420 entries in `AchieveReg`, which is long enough for all 420 rows of the table"
+
+[[entry]]
+container = "AchieveReg"
+index = 218
+name = "I Like This Mob"
+verdict = "proposed"
+source = "paired index"
+confidence = 0.9
+evidence = "the game reads `save.AchieveReg` and `CustomLists.RegAchieves` at the same index in one expression, 9 times, at `c.asNumber(this._GenINFO[125])`, `e`, `t` · a real save holds 420 entries in `AchieveReg`, which is long enough for all 420 rows of the table"
+
+[[entry]]
+container = "AchieveReg"
+index = 219
+name = "I LOVE These Mobs"
+verdict = "proposed"
+source = "paired index"
+confidence = 0.9
+evidence = "the game reads `save.AchieveReg` and `CustomLists.RegAchieves` at the same index in one expression, 9 times, at `c.asNumber(this._GenINFO[125])`, `e`, `t` · a real save holds 420 entries in `AchieveReg`, which is long enough for all 420 rows of the table"
+
+[[entry]]
+container = "AchieveReg"
+index = 220
+name = "Shiny Shells"
+verdict = "proposed"
+source = "paired index"
+confidence = 0.9
+evidence = "the game reads `save.AchieveReg` and `CustomLists.RegAchieves` at the same index in one expression, 9 times, at `c.asNumber(this._GenINFO[125])`, `e`, `t` · a real save holds 420 entries in `AchieveReg`, which is long enough for all 420 rows of the table"
+
+[[entry]]
+container = "AchieveReg"
+index = 221
+name = "Gilded Shells"
+verdict = "proposed"
+source = "paired index"
+confidence = 0.9
+evidence = "the game reads `save.AchieveReg` and `CustomLists.RegAchieves` at the same index in one expression, 9 times, at `c.asNumber(this._GenINFO[125])`, `e`, `t` · a real save holds 420 entries in `AchieveReg`, which is long enough for all 420 rows of the table"
+
+[[entry]]
+container = "AchieveReg"
+index = 222
+name = "Barley Lost"
+verdict = "proposed"
+source = "paired index"
+confidence = 0.9
+evidence = "the game reads `save.AchieveReg` and `CustomLists.RegAchieves` at the same index in one expression, 9 times, at `c.asNumber(this._GenINFO[125])`, `e`, `t` · a real save holds 420 entries in `AchieveReg`, which is long enough for all 420 rows of the table"
+
+[[entry]]
+container = "AchieveReg"
+index = 223
+name = "Mobless"
+verdict = "proposed"
+source = "paired index"
+confidence = 0.9
+evidence = "the game reads `save.AchieveReg` and `CustomLists.RegAchieves` at the same index in one expression, 9 times, at `c.asNumber(this._GenINFO[125])`, `e`, `t` · a real save holds 420 entries in `AchieveReg`, which is long enough for all 420 rows of the table"
+
+[[entry]]
+container = "AchieveReg"
+index = 224
+name = "Cabbage Patch"
+verdict = "proposed"
+source = "paired index"
+confidence = 0.9
+evidence = "the game reads `save.AchieveReg` and `CustomLists.RegAchieves` at the same index in one expression, 9 times, at `c.asNumber(this._GenINFO[125])`, `e`, `t` · a real save holds 420 entries in `AchieveReg`, which is long enough for all 420 rows of the table"
+
+[[entry]]
+container = "AchieveReg"
+index = 225
+name = "Le Pretzel Bleu"
+verdict = "proposed"
+source = "paired index"
+confidence = 0.9
+evidence = "the game reads `save.AchieveReg` and `CustomLists.RegAchieves` at the same index in one expression, 9 times, at `c.asNumber(this._GenINFO[125])`, `e`, `t` · a real save holds 420 entries in `AchieveReg`, which is long enough for all 420 rows of the table"
+
+[[entry]]
+container = "AchieveReg"
+index = 226
+name = "Michelin Ranked"
+verdict = "proposed"
+source = "paired index"
+confidence = 0.9
+evidence = "the game reads `save.AchieveReg` and `CustomLists.RegAchieves` at the same index in one expression, 9 times, at `c.asNumber(this._GenINFO[125])`, `e`, `t` · a real save holds 420 entries in `AchieveReg`, which is long enough for all 420 rows of the table"
+
+[[entry]]
+container = "AchieveReg"
+index = 227
+name = "WOAH That's Fast"
+verdict = "proposed"
+source = "paired index"
+confidence = 0.9
+evidence = "the game reads `save.AchieveReg` and `CustomLists.RegAchieves` at the same index in one expression, 9 times, at `c.asNumber(this._GenINFO[125])`, `e`, `t` · a real save holds 420 entries in `AchieveReg`, which is long enough for all 420 rows of the table"
+
+[[entry]]
+container = "AchieveReg"
+index = 228
+name = "Stars Among Stars"
+verdict = "proposed"
+source = "paired index"
+confidence = 0.9
+evidence = "the game reads `save.AchieveReg` and `CustomLists.RegAchieves` at the same index in one expression, 9 times, at `c.asNumber(this._GenINFO[125])`, `e`, `t` · a real save holds 420 entries in `AchieveReg`, which is long enough for all 420 rows of the table"
+
+[[entry]]
+container = "AchieveReg"
+index = 229
+name = "Chippin' Away"
+verdict = "proposed"
+source = "paired index"
+confidence = 0.9
+evidence = "the game reads `save.AchieveReg` and `CustomLists.RegAchieves` at the same index in one expression, 9 times, at `c.asNumber(this._GenINFO[125])`, `e`, `t` · a real save holds 420 entries in `AchieveReg`, which is long enough for all 420 rows of the table"
+
+[[entry]]
+container = "AchieveReg"
+index = 230
+name = "Hunned Times a Day"
+verdict = "proposed"
+source = "paired index"
+confidence = 0.9
+evidence = "the game reads `save.AchieveReg` and `CustomLists.RegAchieves` at the same index in one expression, 9 times, at `c.asNumber(this._GenINFO[125])`, `e`, `t` · a real save holds 420 entries in `AchieveReg`, which is long enough for all 420 rows of the table"
+
+[[entry]]
+container = "AchieveReg"
+index = 231
+name = "Good Plate"
+verdict = "proposed"
+source = "paired index"
+confidence = 0.9
+evidence = "the game reads `save.AchieveReg` and `CustomLists.RegAchieves` at the same index in one expression, 9 times, at `c.asNumber(this._GenINFO[125])`, `e`, `t` · a real save holds 420 entries in `AchieveReg`, which is long enough for all 420 rows of the table"
+
+[[entry]]
+container = "AchieveReg"
+index = 232
+name = "Great Plate"
+verdict = "proposed"
+source = "paired index"
+confidence = 0.9
+evidence = "the game reads `save.AchieveReg` and `CustomLists.RegAchieves` at the same index in one expression, 9 times, at `c.asNumber(this._GenINFO[125])`, `e`, `t` · a real save holds 420 entries in `AchieveReg`, which is long enough for all 420 rows of the table"
+
+[[entry]]
+container = "AchieveReg"
+index = 233
+name = "Best Plate"
+verdict = "proposed"
+source = "paired index"
+confidence = 0.9
+evidence = "the game reads `save.AchieveReg` and `CustomLists.RegAchieves` at the same index in one expression, 9 times, at `c.asNumber(this._GenINFO[125])`, `e`, `t` · a real save holds 420 entries in `AchieveReg`, which is long enough for all 420 rows of the table"
+
+[[entry]]
+container = "AchieveReg"
+index = 234
+name = "Space Party!!!"
+verdict = "proposed"
+source = "paired index"
+confidence = 0.9
+evidence = "the game reads `save.AchieveReg` and `CustomLists.RegAchieves` at the same index in one expression, 9 times, at `c.asNumber(this._GenINFO[125])`, `e`, `t` · a real save holds 420 entries in `AchieveReg`, which is long enough for all 420 rows of the table"
+
+[[entry]]
+container = "AchieveReg"
+index = 235
+name = "Zero G Scorin'"
+verdict = "proposed"
+source = "paired index"
+confidence = 0.9
+evidence = "the game reads `save.AchieveReg` and `CustomLists.RegAchieves` at the same index in one expression, 9 times, at `c.asNumber(this._GenINFO[125])`, `e`, `t` · a real save holds 420 entries in `AchieveReg`, which is long enough for all 420 rows of the table"
+
+[[entry]]
+container = "AchieveReg"
+index = 236
+name = "Hibernating Gamer"
+verdict = "proposed"
+source = "paired index"
+confidence = 0.9
+evidence = "the game reads `save.AchieveReg` and `CustomLists.RegAchieves` at the same index in one expression, 9 times, at `c.asNumber(this._GenINFO[125])`, `e`, `t` · a real save holds 420 entries in `AchieveReg`, which is long enough for all 420 rows of the table"
+
+[[entry]]
+container = "AchieveReg"
+index = 237
+name = "Mutant Massacrer"
+verdict = "proposed"
+source = "paired index"
+confidence = 0.9
+evidence = "the game reads `save.AchieveReg` and `CustomLists.RegAchieves` at the same index in one expression, 9 times, at `c.asNumber(this._GenINFO[125])`, `e`, `t` · a real save holds 420 entries in `AchieveReg`, which is long enough for all 420 rows of the table"
+
+[[entry]]
+container = "AchieveReg"
+index = 238
+name = "Soda Poisoning"
+verdict = "proposed"
+source = "paired index"
+confidence = 0.9
+evidence = "the game reads `save.AchieveReg` and `CustomLists.RegAchieves` at the same index in one expression, 9 times, at `c.asNumber(this._GenINFO[125])`, `e`, `t` · a real save holds 420 entries in `AchieveReg`, which is long enough for all 420 rows of the table"
+
+[[entry]]
+container = "AchieveReg"
+index = 239
+name = "The True King"
+verdict = "proposed"
+source = "paired index"
+confidence = 0.9
+evidence = "the game reads `save.AchieveReg` and `CustomLists.RegAchieves` at the same index in one expression, 9 times, at `c.asNumber(this._GenINFO[125])`, `e`, `t` · a real save holds 420 entries in `AchieveReg`, which is long enough for all 420 rows of the table"
+
+[[entry]]
+container = "AchieveReg"
+index = 240
+name = "The True Pirate"
+verdict = "proposed"
+source = "paired index"
+confidence = 0.9
+evidence = "the game reads `save.AchieveReg` and `CustomLists.RegAchieves` at the same index in one expression, 9 times, at `c.asNumber(this._GenINFO[125])`, `e`, `t` · a real save holds 420 entries in `AchieveReg`, which is long enough for all 420 rows of the table"
+
+[[entry]]
+container = "AchieveReg"
+index = 241
+name = "The True Emperor"
+verdict = "proposed"
+source = "paired index"
+confidence = 0.9
+evidence = "the game reads `save.AchieveReg` and `CustomLists.RegAchieves` at the same index in one expression, 9 times, at `c.asNumber(this._GenINFO[125])`, `e`, `t` · a real save holds 420 entries in `AchieveReg`, which is long enough for all 420 rows of the table"
+
+[[entry]]
+container = "AchieveReg"
+index = 242
+name = "Veritable Master"
+verdict = "proposed"
+source = "paired index"
+confidence = 0.9
+evidence = "the game reads `save.AchieveReg` and `CustomLists.RegAchieves` at the same index in one expression, 9 times, at `c.asNumber(this._GenINFO[125])`, `e`, `t` · a real save holds 420 entries in `AchieveReg`, which is long enough for all 420 rows of the table"
+
+[[entry]]
+container = "AchieveReg"
+index = 280
+name = "Maple Logger"
+verdict = "proposed"
+source = "paired index"
+confidence = 0.9
+evidence = "the game reads `save.AchieveReg` and `CustomLists.RegAchieves` at the same index in one expression, 9 times, at `c.asNumber(this._GenINFO[125])`, `e`, `t` · a real save holds 420 entries in `AchieveReg`, which is long enough for all 420 rows of the table"
+
+[[entry]]
+container = "AchieveReg"
+index = 281
+name = "Vitamin D-licious"
+verdict = "proposed"
+source = "paired index"
+confidence = 0.9
+evidence = "the game reads `save.AchieveReg` and `CustomLists.RegAchieves` at the same index in one expression, 9 times, at `c.asNumber(this._GenINFO[125])`, `e`, `t` · a real save holds 420 entries in `AchieveReg`, which is long enough for all 420 rows of the table"
+
+[[entry]]
+container = "AchieveReg"
+index = 282
+name = "Wurm Wumbo"
+verdict = "proposed"
+source = "paired index"
+confidence = 0.9
+evidence = "the game reads `save.AchieveReg` and `CustomLists.RegAchieves` at the same index in one expression, 9 times, at `c.asNumber(this._GenINFO[125])`, `e`, `t` · a real save holds 420 entries in `AchieveReg`, which is long enough for all 420 rows of the table"
+
+[[entry]]
+container = "AchieveReg"
+index = 283
+name = "Supernatural Gamer"
+verdict = "proposed"
+source = "paired index"
+confidence = 0.9
+evidence = "the game reads `save.AchieveReg` and `CustomLists.RegAchieves` at the same index in one expression, 9 times, at `c.asNumber(this._GenINFO[125])`, `e`, `t` · a real save holds 420 entries in `AchieveReg`, which is long enough for all 420 rows of the table"
+
+[[entry]]
+container = "AchieveReg"
+index = 284
+name = "Smokin' Stars"
+verdict = "proposed"
+source = "paired index"
+confidence = 0.9
+evidence = "the game reads `save.AchieveReg` and `CustomLists.RegAchieves` at the same index in one expression, 9 times, at `c.asNumber(this._GenINFO[125])`, `e`, `t` · a real save holds 420 entries in `AchieveReg`, which is long enough for all 420 rows of the table"
+
+[[entry]]
+container = "AchieveReg"
+index = 285
+name = "The Plateauourist"
+verdict = "proposed"
+source = "paired index"
+confidence = 0.9
+evidence = "the game reads `save.AchieveReg` and `CustomLists.RegAchieves` at the same index in one expression, 9 times, at `c.asNumber(this._GenINFO[125])`, `e`, `t` · a real save holds 420 entries in `AchieveReg`, which is long enough for all 420 rows of the table"
+
+[[entry]]
+container = "AchieveReg"
+index = 286
+name = "No Krakens? ):"
+verdict = "proposed"
+source = "paired index"
+confidence = 0.9
+evidence = "the game reads `save.AchieveReg` and `CustomLists.RegAchieves` at the same index in one expression, 9 times, at `c.asNumber(this._GenINFO[125])`, `e`, `t` · a real save holds 420 entries in `AchieveReg`, which is long enough for all 420 rows of the table"
+
+[[entry]]
+container = "AchieveReg"
+index = 287
+name = "Artifact Finder"
+verdict = "proposed"
+source = "paired index"
+confidence = 0.9
+evidence = "the game reads `save.AchieveReg` and `CustomLists.RegAchieves` at the same index in one expression, 9 times, at `c.asNumber(this._GenINFO[125])`, `e`, `t` · a real save holds 420 entries in `AchieveReg`, which is long enough for all 420 rows of the table"
+
+[[entry]]
+container = "AchieveReg"
+index = 288
+name = "Artifact Enjoyer"
+verdict = "proposed"
+source = "paired index"
+confidence = 0.9
+evidence = "the game reads `save.AchieveReg` and `CustomLists.RegAchieves` at the same index in one expression, 9 times, at `c.asNumber(this._GenINFO[125])`, `e`, `t` · a real save holds 420 entries in `AchieveReg`, which is long enough for all 420 rows of the table"
+
+[[entry]]
+container = "AchieveReg"
+index = 289
+name = "Artifact Jones"
+verdict = "proposed"
+source = "paired index"
+confidence = 0.9
+evidence = "the game reads `save.AchieveReg` and `CustomLists.RegAchieves` at the same index in one expression, 9 times, at `c.asNumber(this._GenINFO[125])`, `e`, `t` · a real save holds 420 entries in `AchieveReg`, which is long enough for all 420 rows of the table"
+
+[[entry]]
+container = "AchieveReg"
+index = 290
+name = "Gilded Vessel"
+verdict = "proposed"
+source = "paired index"
+confidence = 0.9
+evidence = "the game reads `save.AchieveReg` and `CustomLists.RegAchieves` at the same index in one expression, 9 times, at `c.asNumber(this._GenINFO[125])`, `e`, `t` · a real save holds 420 entries in `AchieveReg`, which is long enough for all 420 rows of the table"
+
+[[entry]]
+container = "AchieveReg"
+index = 291
+name = "Maroon Warship"
+verdict = "proposed"
+source = "paired index"
+confidence = 0.9
+evidence = "the game reads `save.AchieveReg` and `CustomLists.RegAchieves` at the same index in one expression, 9 times, at `c.asNumber(this._GenINFO[125])`, `e`, `t` · a real save holds 420 entries in `AchieveReg`, which is long enough for all 420 rows of the table"
+
+[[entry]]
+container = "AchieveReg"
+index = 292
+name = "Glory To Nobisect"
+verdict = "proposed"
+source = "paired index"
+confidence = 0.9
+evidence = "the game reads `save.AchieveReg` and `CustomLists.RegAchieves` at the same index in one expression, 9 times, at `c.asNumber(this._GenINFO[125])`, `e`, `t` · a real save holds 420 entries in `AchieveReg`, which is long enough for all 420 rows of the table"
+
+[[entry]]
+container = "AchieveReg"
+index = 293
+name = "All Hail Purrmep"
+verdict = "proposed"
+source = "paired index"
+confidence = 0.9
+evidence = "the game reads `save.AchieveReg` and `CustomLists.RegAchieves` at the same index in one expression, 9 times, at `c.asNumber(this._GenINFO[125])`, `e`, `t` · a real save holds 420 entries in `AchieveReg`, which is long enough for all 420 rows of the table"
+
+[[entry]]
+container = "AchieveReg"
+index = 294
+name = "Long Live Bagur"
+verdict = "proposed"
+source = "paired index"
+confidence = 0.9
+evidence = "the game reads `save.AchieveReg` and `CustomLists.RegAchieves` at the same index in one expression, 9 times, at `c.asNumber(this._GenINFO[125])`, `e`, `t` · a real save holds 420 entries in `AchieveReg`, which is long enough for all 420 rows of the table"
+
+[[entry]]
+container = "AchieveReg"
+index = 295
+name = "POiNG Champion"
+verdict = "proposed"
+source = "paired index"
+confidence = 0.9
+evidence = "the game reads `save.AchieveReg` and `CustomLists.RegAchieves` at the same index in one expression, 9 times, at `c.asNumber(this._GenINFO[125])`, `e`, `t` · a real save holds 420 entries in `AchieveReg`, which is long enough for all 420 rows of the table"
+
+[[entry]]
+container = "AchieveReg"
+index = 296
+name = "Lucky Harvest"
+verdict = "proposed"
+source = "paired index"
+confidence = 0.9
+evidence = "the game reads `save.AchieveReg` and `CustomLists.RegAchieves` at the same index in one expression, 9 times, at `c.asNumber(this._GenINFO[125])`, `e`, `t` · a real save holds 420 entries in `AchieveReg`, which is long enough for all 420 rows of the table"
+
+[[entry]]
+container = "AchieveReg"
+index = 297
+name = "Chemical Collector"
+verdict = "proposed"
+source = "paired index"
+confidence = 0.9
+evidence = "the game reads `save.AchieveReg` and `CustomLists.RegAchieves` at the same index in one expression, 9 times, at `c.asNumber(this._GenINFO[125])`, `e`, `t` · a real save holds 420 entries in `AchieveReg`, which is long enough for all 420 rows of the table"
+
+[[entry]]
+container = "AchieveReg"
+index = 298
+name = "Voraci Vantasia"
+verdict = "proposed"
+source = "paired index"
+confidence = 0.9
+evidence = "the game reads `save.AchieveReg` and `CustomLists.RegAchieves` at the same index in one expression, 9 times, at `c.asNumber(this._GenINFO[125])`, `e`, `t` · a real save holds 420 entries in `AchieveReg`, which is long enough for all 420 rows of the table"
+
+[[entry]]
+container = "AchieveReg"
+index = 299
+name = "Bonsai Bonanza"
+verdict = "proposed"
+source = "paired index"
+confidence = 0.9
+evidence = "the game reads `save.AchieveReg` and `CustomLists.RegAchieves` at the same index in one expression, 9 times, at `c.asNumber(this._GenINFO[125])`, `e`, `t` · a real save holds 420 entries in `AchieveReg`, which is long enough for all 420 rows of the table"
+
+[[entry]]
+container = "AchieveReg"
+index = 300
+name = "Perfect Trade Deal"
+verdict = "proposed"
+source = "paired index"
+confidence = 0.9
+evidence = "the game reads `save.AchieveReg` and `CustomLists.RegAchieves` at the same index in one expression, 9 times, at `c.asNumber(this._GenINFO[125])`, `e`, `t` · a real save holds 420 entries in `AchieveReg`, which is long enough for all 420 rows of the table"
+
+[[entry]]
+container = "AchieveReg"
+index = 301
+name = "True Naval Captain"
+verdict = "proposed"
+source = "paired index"
+confidence = 0.9
+evidence = "the game reads `save.AchieveReg` and `CustomLists.RegAchieves` at the same index in one expression, 9 times, at `c.asNumber(this._GenINFO[125])`, `e`, `t` · a real save holds 420 entries in `AchieveReg`, which is long enough for all 420 rows of the table"
+
+[[entry]]
+container = "AchieveReg"
+index = 302
+name = "Legendary Orb"
+verdict = "proposed"
+source = "paired index"
+confidence = 0.9
+evidence = "the game reads `save.AchieveReg` and `CustomLists.RegAchieves` at the same index in one expression, 9 times, at `c.asNumber(this._GenINFO[125])`, `e`, `t` · a real save holds 420 entries in `AchieveReg`, which is long enough for all 420 rows of the table"
+
+[[entry]]
+container = "AchieveReg"
+index = 303
+name = "Legendary Flag"
+verdict = "proposed"
+source = "paired index"
+confidence = 0.9
+evidence = "the game reads `save.AchieveReg` and `CustomLists.RegAchieves` at the same index in one expression, 9 times, at `c.asNumber(this._GenINFO[125])`, `e`, `t` · a real save holds 420 entries in `AchieveReg`, which is long enough for all 420 rows of the table"
+
+[[entry]]
+container = "AchieveReg"
+index = 304
+name = "Legendary Wormhole"
+verdict = "proposed"
+source = "paired index"
+confidence = 0.9
+evidence = "the game reads `save.AchieveReg` and `CustomLists.RegAchieves` at the same index in one expression, 9 times, at `c.asNumber(this._GenINFO[125])`, `e`, `t` · a real save holds 420 entries in `AchieveReg`, which is long enough for all 420 rows of the table"
+
+[[entry]]
+container = "AchieveReg"
+index = 305
+name = "Utter DISRESPECT"
+verdict = "proposed"
+source = "paired index"
+confidence = 0.9
+evidence = "the game reads `save.AchieveReg` and `CustomLists.RegAchieves` at the same index in one expression, 9 times, at `c.asNumber(this._GenINFO[125])`, `e`, `t` · a real save holds 420 entries in `AchieveReg`, which is long enough for all 420 rows of the table"
+
+[[entry]]
+container = "AchieveReg"
+index = 306
+name = "Sneaky Stealing"
+verdict = "proposed"
+source = "paired index"
+confidence = 0.9
+evidence = "the game reads `save.AchieveReg` and `CustomLists.RegAchieves` at the same index in one expression, 9 times, at `c.asNumber(this._GenINFO[125])`, `e`, `t` · a real save holds 420 entries in `AchieveReg`, which is long enough for all 420 rows of the table"
+
+[[entry]]
+container = "AchieveReg"
+index = 307
+name = "Broken Controller"
+verdict = "proposed"
+source = "paired index"
+confidence = 0.9
+evidence = "the game reads `save.AchieveReg` and `CustomLists.RegAchieves` at the same index in one expression, 9 times, at `c.asNumber(this._GenINFO[125])`, `e`, `t` · a real save holds 420 entries in `AchieveReg`, which is long enough for all 420 rows of the table"
+
+[[entry]]
+container = "AchieveReg"
+index = 308
+name = "Lavathian Skulls"
+verdict = "proposed"
+source = "paired index"
+confidence = 0.9
+evidence = "the game reads `save.AchieveReg` and `CustomLists.RegAchieves` at the same index in one expression, 9 times, at `c.asNumber(this._GenINFO[125])`, `e`, `t` · a real save holds 420 entries in `AchieveReg`, which is long enough for all 420 rows of the table"
+
+[[entry]]
+container = "AchieveReg"
+index = 309
+name = "Seaworthy Captain"
+verdict = "proposed"
+source = "paired index"
+confidence = 0.9
+evidence = "the game reads `save.AchieveReg` and `CustomLists.RegAchieves` at the same index in one expression, 9 times, at `c.asNumber(this._GenINFO[125])`, `e`, `t` · a real save holds 420 entries in `AchieveReg`, which is long enough for all 420 rows of the table"
+
+[[entry]]
+container = "AchieveReg"
+index = 310
+name = "Grand Captain"
+verdict = "proposed"
+source = "paired index"
+confidence = 0.9
+evidence = "the game reads `save.AchieveReg` and `CustomLists.RegAchieves` at the same index in one expression, 9 times, at `c.asNumber(this._GenINFO[125])`, `e`, `t` · a real save holds 420 entries in `AchieveReg`, which is long enough for all 420 rows of the table"
+
+[[entry]]
+container = "AchieveReg"
+index = 311
+name = "Hug from Timmy"
+verdict = "proposed"
+source = "paired index"
+confidence = 0.9
+evidence = "the game reads `save.AchieveReg` and `CustomLists.RegAchieves` at the same index in one expression, 9 times, at `c.asNumber(this._GenINFO[125])`, `e`, `t` · a real save holds 420 entries in `AchieveReg`, which is long enough for all 420 rows of the table"
+
+[[entry]]
+container = "AchieveReg"
+index = 350
+name = "Valley Visitor"
+verdict = "proposed"
+source = "paired index"
+confidence = 0.9
+evidence = "the game reads `save.AchieveReg` and `CustomLists.RegAchieves` at the same index in one expression, 9 times, at `c.asNumber(this._GenINFO[125])`, `e`, `t` · a real save holds 420 entries in `AchieveReg`, which is long enough for all 420 rows of the table"
+
+[[entry]]
+container = "AchieveReg"
+index = 351
+name = "Scorin' the Ladies"
+verdict = "proposed"
+source = "paired index"
+confidence = 0.9
+evidence = "the game reads `save.AchieveReg` and `CustomLists.RegAchieves` at the same index in one expression, 9 times, at `c.asNumber(this._GenINFO[125])`, `e`, `t` · a real save holds 420 entries in `AchieveReg`, which is long enough for all 420 rows of the table"
+
+[[entry]]
+container = "AchieveReg"
+index = 352
+name = "Effervess Enthusiess"
+verdict = "proposed"
+source = "paired index"
+confidence = 0.9
+evidence = "the game reads `save.AchieveReg` and `CustomLists.RegAchieves` at the same index in one expression, 9 times, at `c.asNumber(this._GenINFO[125])`, `e`, `t` · a real save holds 420 entries in `AchieveReg`, which is long enough for all 420 rows of the table"
+
+[[entry]]
+container = "AchieveReg"
+index = 353
+name = "That's MY Crown"
+verdict = "proposed"
+source = "paired index"
+confidence = 0.9
+evidence = "the game reads `save.AchieveReg` and `CustomLists.RegAchieves` at the same index in one expression, 9 times, at `c.asNumber(this._GenINFO[125])`, `e`, `t` · a real save holds 420 entries in `AchieveReg`, which is long enough for all 420 rows of the table"
+
+[[entry]]
+container = "AchieveReg"
+index = 354
+name = "Leet Lanterns"
+verdict = "proposed"
+source = "paired index"
+confidence = 0.9
+evidence = "the game reads `save.AchieveReg` and `CustomLists.RegAchieves` at the same index in one expression, 9 times, at `c.asNumber(this._GenINFO[125])`, `e`, `t` · a real save holds 420 entries in `AchieveReg`, which is long enough for all 420 rows of the table"
+
+[[entry]]
+container = "AchieveReg"
+index = 355
+name = "Lil' Overgrowth"
+verdict = "proposed"
+source = "paired index"
+confidence = 0.9
+evidence = "the game reads `save.AchieveReg` and `CustomLists.RegAchieves` at the same index in one expression, 9 times, at `c.asNumber(this._GenINFO[125])`, `e`, `t` · a real save holds 420 entries in `AchieveReg`, which is long enough for all 420 rows of the table"
+
+[[entry]]
+container = "AchieveReg"
+index = 356
+name = "Major Overgrowth"
+verdict = "proposed"
+source = "paired index"
+confidence = 0.9
+evidence = "the game reads `save.AchieveReg` and `CustomLists.RegAchieves` at the same index in one expression, 9 times, at `c.asNumber(this._GenINFO[125])`, `e`, `t` · a real save holds 420 entries in `AchieveReg`, which is long enough for all 420 rows of the table"
+
+[[entry]]
+container = "AchieveReg"
+index = 357
+name = "Unreal Overgrowth"
+verdict = "proposed"
+source = "paired index"
+confidence = 0.9
+evidence = "the game reads `save.AchieveReg` and `CustomLists.RegAchieves` at the same index in one expression, 9 times, at `c.asNumber(this._GenINFO[125])`, `e`, `t` · a real save holds 420 entries in `AchieveReg`, which is long enough for all 420 rows of the table"
+
+[[entry]]
+container = "AchieveReg"
+index = 358
+name = "Doctor Repellant"
+verdict = "proposed"
+source = "paired index"
+confidence = 0.9
+evidence = "the game reads `save.AchieveReg` and `CustomLists.RegAchieves` at the same index in one expression, 9 times, at `c.asNumber(this._GenINFO[125])`, `e`, `t` · a real save holds 420 entries in `AchieveReg`, which is long enough for all 420 rows of the table"
+
+[[entry]]
+container = "AchieveReg"
+index = 359
+name = "Cob Enjoyer"
+verdict = "proposed"
+source = "paired index"
+confidence = 0.9
+evidence = "the game reads `save.AchieveReg` and `CustomLists.RegAchieves` at the same index in one expression, 9 times, at `c.asNumber(this._GenINFO[125])`, `e`, `t` · a real save holds 420 entries in `AchieveReg`, which is long enough for all 420 rows of the table"
+
+[[entry]]
+container = "AchieveReg"
+index = 360
+name = "Science Undergrad"
+verdict = "proposed"
+source = "paired index"
+confidence = 0.9
+evidence = "the game reads `save.AchieveReg` and `CustomLists.RegAchieves` at the same index in one expression, 9 times, at `c.asNumber(this._GenINFO[125])`, `e`, `t` · a real save holds 420 entries in `AchieveReg`, which is long enough for all 420 rows of the table"
+
+[[entry]]
+container = "AchieveReg"
+index = 361
+name = "Science Graduate"
+verdict = "proposed"
+source = "paired index"
+confidence = 0.9
+evidence = "the game reads `save.AchieveReg` and `CustomLists.RegAchieves` at the same index in one expression, 9 times, at `c.asNumber(this._GenINFO[125])`, `e`, `t` · a real save holds 420 entries in `AchieveReg`, which is long enough for all 420 rows of the table"
+
+[[entry]]
+container = "AchieveReg"
+index = 362
+name = "Science Post Doc"
+verdict = "proposed"
+source = "paired index"
+confidence = 0.9
+evidence = "the game reads `save.AchieveReg` and `CustomLists.RegAchieves` at the same index in one expression, 9 times, at `c.asNumber(this._GenINFO[125])`, `e`, `t` · a real save holds 420 entries in `AchieveReg`, which is long enough for all 420 rows of the table"
+
+[[entry]]
+container = "AchieveReg"
+index = 363
+name = "Crop Flooding"
+verdict = "proposed"
+source = "paired index"
+confidence = 0.9
+evidence = "the game reads `save.AchieveReg` and `CustomLists.RegAchieves` at the same index in one expression, 9 times, at `c.asNumber(this._GenINFO[125])`, `e`, `t` · a real save holds 420 entries in `AchieveReg`, which is long enough for all 420 rows of the table"
+
+[[entry]]
+container = "AchieveReg"
+index = 364
+name = "Legumulucky"
+verdict = "proposed"
+source = "paired index"
+confidence = 0.9
+evidence = "the game reads `save.AchieveReg` and `CustomLists.RegAchieves` at the same index in one expression, 9 times, at `c.asNumber(this._GenINFO[125])`, `e`, `t` · a real save holds 420 entries in `AchieveReg`, which is long enough for all 420 rows of the table"
+
+[[entry]]
+container = "AchieveReg"
+index = 365
+name = "Big Time Land Owner"
+verdict = "proposed"
+source = "paired index"
+confidence = 0.9
+evidence = "the game reads `save.AchieveReg` and `CustomLists.RegAchieves` at the same index in one expression, 9 times, at `c.asNumber(this._GenINFO[125])`, `e`, `t` · a real save holds 420 entries in `AchieveReg`, which is long enough for all 420 rows of the table"
+
+[[entry]]
+container = "AchieveReg"
+index = 366
+name = "Ceramic Sneaking"
+verdict = "proposed"
+source = "paired index"
+confidence = 0.9
+evidence = "the game reads `save.AchieveReg` and `CustomLists.RegAchieves` at the same index in one expression, 9 times, at `c.asNumber(this._GenINFO[125])`, `e`, `t` · a real save holds 420 entries in `AchieveReg`, which is long enough for all 420 rows of the table"
+
+[[entry]]
+container = "AchieveReg"
+index = 367
+name = "Top Floor Sneaking"
+verdict = "proposed"
+source = "paired index"
+confidence = 0.9
+evidence = "the game reads `save.AchieveReg` and `CustomLists.RegAchieves` at the same index in one expression, 9 times, at `c.asNumber(this._GenINFO[125])`, `e`, `t` · a real save holds 420 entries in `AchieveReg`, which is long enough for all 420 rows of the table"
+
+[[entry]]
+container = "AchieveReg"
+index = 368
+name = "Untying Extraordinaire"
+verdict = "proposed"
+source = "paired index"
+confidence = 0.9
+evidence = "the game reads `save.AchieveReg` and `CustomLists.RegAchieves` at the same index in one expression, 9 times, at `c.asNumber(this._GenINFO[125])`, `e`, `t` · a real save holds 420 entries in `AchieveReg`, which is long enough for all 420 rows of the table"
+
+[[entry]]
+container = "AchieveReg"
+index = 369
+name = "Lucky Stealy"
+verdict = "proposed"
+source = "paired index"
+confidence = 0.9
+evidence = "the game reads `save.AchieveReg` and `CustomLists.RegAchieves` at the same index in one expression, 9 times, at `c.asNumber(this._GenINFO[125])`, `e`, `t` · a real save holds 420 entries in `AchieveReg`, which is long enough for all 420 rows of the table"
+
+[[entry]]
+container = "AchieveReg"
+index = 370
+name = "Yellow Belt"
+verdict = "proposed"
+source = "paired index"
+confidence = 0.9
+evidence = "the game reads `save.AchieveReg` and `CustomLists.RegAchieves` at the same index in one expression, 9 times, at `c.asNumber(this._GenINFO[125])`, `e`, `t` · a real save holds 420 entries in `AchieveReg`, which is long enough for all 420 rows of the table"
+
+[[entry]]
+container = "AchieveReg"
+index = 371
+name = "Straw Hat Stacking"
+verdict = "proposed"
+source = "paired index"
+confidence = 0.9
+evidence = "the game reads `save.AchieveReg` and `CustomLists.RegAchieves` at the same index in one expression, 9 times, at `c.asNumber(this._GenINFO[125])`, `e`, `t` · a real save holds 420 entries in `AchieveReg`, which is long enough for all 420 rows of the table"
+
+[[entry]]
+container = "AchieveReg"
+index = 372
+name = "Best Bloomie"
+verdict = "proposed"
+source = "paired index"
+confidence = 0.9
+evidence = "the game reads `save.AchieveReg` and `CustomLists.RegAchieves` at the same index in one expression, 9 times, at `c.asNumber(this._GenINFO[125])`, `e`, `t` · a real save holds 420 entries in `AchieveReg`, which is long enough for all 420 rows of the table"
+
+[[entry]]
+container = "AchieveReg"
+index = 373
+name = "Regalis My Beloved"
+verdict = "proposed"
+source = "paired index"
+confidence = 0.9
+evidence = "the game reads `save.AchieveReg` and `CustomLists.RegAchieves` at the same index in one expression, 9 times, at `c.asNumber(this._GenINFO[125])`, `e`, `t` · a real save holds 420 entries in `AchieveReg`, which is long enough for all 420 rows of the table"
+
+[[entry]]
+container = "AchieveReg"
+index = 374
+name = "This, is, Summoning!"
+verdict = "proposed"
+source = "paired index"
+confidence = 0.9
+evidence = "the game reads `save.AchieveReg` and `CustomLists.RegAchieves` at the same index in one expression, 9 times, at `c.asNumber(this._GenINFO[125])`, `e`, `t` · a real save holds 420 entries in `AchieveReg`, which is long enough for all 420 rows of the table"
+
+[[entry]]
+container = "AchieveReg"
+index = 375
+name = "Summoning CM"
+verdict = "proposed"
+source = "paired index"
+confidence = 0.9
+evidence = "the game reads `save.AchieveReg` and `CustomLists.RegAchieves` at the same index in one expression, 9 times, at `c.asNumber(this._GenINFO[125])`, `e`, `t` · a real save holds 420 entries in `AchieveReg`, which is long enough for all 420 rows of the table"
+
+[[entry]]
+container = "AchieveReg"
+index = 376
+name = "Summoning IM"
+verdict = "proposed"
+source = "paired index"
+confidence = 0.9
+evidence = "the game reads `save.AchieveReg` and `CustomLists.RegAchieves` at the same index in one expression, 9 times, at `c.asNumber(this._GenINFO[125])`, `e`, `t` · a real save holds 420 entries in `AchieveReg`, which is long enough for all 420 rows of the table"
+
+[[entry]]
+container = "AchieveReg"
+index = 377
+name = "Summoning GM"
+verdict = "proposed"
+source = "paired index"
+confidence = 0.9
+evidence = "the game reads `save.AchieveReg` and `CustomLists.RegAchieves` at the same index in one expression, 9 times, at `c.asNumber(this._GenINFO[125])`, `e`, `t` · a real save holds 420 entries in `AchieveReg`, which is long enough for all 420 rows of the table"
+
+[[entry]]
+container = "AchieveReg"
+index = 378
+name = "Penta Defence"
+verdict = "proposed"
+source = "paired index"
+confidence = 0.9
+evidence = "the game reads `save.AchieveReg` and `CustomLists.RegAchieves` at the same index in one expression, 9 times, at `c.asNumber(this._GenINFO[125])`, `e`, `t` · a real save holds 420 entries in `AchieveReg`, which is long enough for all 420 rows of the table"
+
+[[entry]]
+container = "AchieveReg"
+index = 379
+name = "Spectre Stars"
+verdict = "proposed"
+source = "paired index"
+confidence = 0.9
+evidence = "the game reads `save.AchieveReg` and `CustomLists.RegAchieves` at the same index in one expression, 9 times, at `c.asNumber(this._GenINFO[125])`, `e`, `t` · a real save holds 420 entries in `AchieveReg`, which is long enough for all 420 rows of the table"
+
+[[entry]]
+container = "AchieveReg"
+index = 380
+name = "Beanstacker Trainee"
+verdict = "proposed"
+source = "paired index"
+confidence = 0.9
+evidence = "the game reads `save.AchieveReg` and `CustomLists.RegAchieves` at the same index in one expression, 9 times, at `c.asNumber(this._GenINFO[125])`, `e`, `t` · a real save holds 420 entries in `AchieveReg`, which is long enough for all 420 rows of the table"
+
+[[entry]]
+container = "AchieveReg"
+index = 381
+name = "Big Big Hampter"
+verdict = "proposed"
+source = "paired index"
+confidence = 0.9
+evidence = "the game reads `save.AchieveReg` and `CustomLists.RegAchieves` at the same index in one expression, 9 times, at `c.asNumber(this._GenINFO[125])`, `e`, `t` · a real save holds 420 entries in `AchieveReg`, which is long enough for all 420 rows of the table"
+
+[[entry]]
+container = "AchieveReg"
+index = 382
+name = "Ghost Buster"
+verdict = "proposed"
+source = "paired index"
+confidence = 0.9
+evidence = "the game reads `save.AchieveReg` and `CustomLists.RegAchieves` at the same index in one expression, 9 times, at `c.asNumber(this._GenINFO[125])`, `e`, `t` · a real save holds 420 entries in `AchieveReg`, which is long enough for all 420 rows of the table"
+
+[[entry]]
+container = "AchieveReg"
+index = 383
+name = "Beanstacker Prodigy"
+verdict = "proposed"
+source = "paired index"
+confidence = 0.9
+evidence = "the game reads `save.AchieveReg` and `CustomLists.RegAchieves` at the same index in one expression, 9 times, at `c.asNumber(this._GenINFO[125])`, `e`, `t` · a real save holds 420 entries in `AchieveReg`, which is long enough for all 420 rows of the table"
+
+[[entry]]
+container = "AchieveReg"
+index = 384
+name = "W6 is Donezo"
+verdict = "proposed"
+source = "paired index"
+confidence = 0.9
+evidence = "the game reads `save.AchieveReg` and `CustomLists.RegAchieves` at the same index in one expression, 9 times, at `c.asNumber(this._GenINFO[125])`, `e`, `t` · a real save holds 420 entries in `AchieveReg`, which is long enough for all 420 rows of the table"

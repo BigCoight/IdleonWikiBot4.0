@@ -152,9 +152,23 @@ def _append(target: Target, row: Row) -> None:
         lines.append(f"source = {quote(row.source)}")
     if "confidence" in target.records:
         lines.append(f"confidence = {row.confidence:g}")
-    lines.append(f"evidence = {quote(row.evidence or _NO_EVIDENCE)}")
+    lines.append(f"evidence = {quote(_why(row) or _NO_EVIDENCE)}")
     addition = "\n".join(lines) + "\n"
     text = target.path.read_text(encoding="utf-8") if target.path.is_file() else ""
+    if not text.strip():
+        text = target.header
     joined = text.rstrip("\n") + "\n\n" + addition if text.strip() else addition
     target.path.parent.mkdir(parents=True, exist_ok=True)
     target.path.write_text(joined, encoding="utf-8")
+
+
+def _why(row: Row) -> str:
+    """What the routes saw, with the one the name came from first.
+
+    `Row.evidence` joins them in the order the subject ran them, which puts "the
+    write puts in a literal, which names nothing" ahead of the pairing the name
+    came from. In a report that is a list; in a file a person reads to decide,
+    the first clause is the one they weigh.
+    """
+    ordered = sorted(row.routes, key=lambda route: route.origin != row.source)
+    return " · ".join(route.evidence for route in ordered if route.evidence)

@@ -146,8 +146,22 @@ INDEPENDENT_PAIRS: frozenset[frozenset[str]] = frozenset(
         frozenset({"write", "idleon-efficiency"}),
         frozenset({"rule", "content"}),
         frozenset({"filename", "rule"}),
+        frozenset({"paired index", "saves"}),
     }
 )
+
+#: Routes deliberately **not** declared independent, and why, so the next reader
+#: does not have to work out whether it was an oversight.
+#:
+#: ``paired index`` against ``write`` reads the same bundle, and the two claims
+#: are not the same claim: the write says something goes into the slot, and the
+#: pairing says which table's rows the container is indexed by. A write reaching
+#: a slot corroborates that the slot is written and says nothing at all about the
+#: alignment, so pairing them would lift most aligned slots to 0.9 on evidence
+#: that does not bear on the question. A real save is a different matter: it was
+#: written by the server, this project did not produce it, and its length either
+#: fits the table or refutes it.
+NOT_INDEPENDENT = frozenset({frozenset({"paired index", "write"})})
 
 
 #: Words, splitting camel case as well as punctuation. ``MoneyBANK`` has to come

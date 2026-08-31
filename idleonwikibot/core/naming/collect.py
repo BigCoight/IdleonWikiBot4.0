@@ -34,6 +34,8 @@ from idleonwikibot.core.naming.subjects import (
     unread_tables,
 )
 from idleonwikibot.core.naming.verdicts import Row, Tally, tally
+from idleonwikibot.core.save.evidence import Corpus, load_corpus
+from idleonwikibot.paths import SAVES_ROOT
 from idleonwikibot.repos.version import Version
 
 
@@ -67,6 +69,20 @@ class Table:
         """
         proposals = [row for row in self.rows if row.verdict.value == "proposed"]
         return sorted(proposals, key=lambda row: (-row.score, row.subject, row.key))
+
+
+def _saves(known: Version) -> Corpus | None:
+    """The real saves, where this checkout has them.
+
+    Optional on purpose. They are evidence this project did not produce and
+    cannot produce again, so a checkout without them still runs every route --
+    it only loses the corroboration a save's length gives an alignment, and says
+    so by scoring those proposals lower rather than by failing.
+    """
+    try:
+        return load_corpus(SAVES_ROOT, known)
+    except (FileNotFoundError, OSError):
+        return None
 
 
 def build(
@@ -110,7 +126,7 @@ def build(
         sections = {path.stem for path in known.sections_root.joinpath(version).glob("*.json")}
 
     table = Table(version=version)
-    table.rows += save_slots.collect(source, formulas)
+    table.rows += save_slots.collect(source, formulas, known, _saves(known))
 
     entries = index_atlas.build(source, sections)
     table.rows += section_indexes.collect(entries, formulas)

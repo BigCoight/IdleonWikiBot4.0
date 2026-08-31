@@ -207,7 +207,7 @@ What this method reaches and what it cannot, in numbers that add up.
 | --- | --- |
 | Containers with a numbered slot | 122 |
 | **Written somewhere in the bundle** | **1421** |
-| -- of those, proposed here | 871 |
+| -- of those, proposed here | 1524 |
 | -- of those, written only with constants and unnameable this way | 623 |
 | ---- of those, only ever 0 or 1, so flags | 492 |
 | -- written but never read back | 382 |
@@ -264,6 +264,55 @@ a silence.
 holds no slots: every one of its sites assigns the *whole* container --
 it is `setGameAttribute` with the call inlined -- and not one is
 subscripted.
+
+## Which shipped table indexes each container
+
+The game reads a save slot and a shipped row **at the same index, in
+one expression**. That says the container is indexed by that table's
+rows, and where the table's first column names its rows, each slot
+takes the name of the row it lines up with.
+
+| Container | Shipped table | Sites | Index expressions |
+| --- | --- | --- | --- |
+| `save.TowerInfo` | `TowerInfo` | 90 | `9+t`, `c.asNumber(this._GenINFO[17])` |
+| `save.BossInfo` | `BossDetails` | 37 | `c.asNumber(this._GeneralInfo[4][6])` |
+| `save.AnvilPA` | `AnvilProductionInfo` | 29 | `c.asNumber(a.engine.getGameAttribute("AnvilPAselect")[s])`, `s+c.asNumber(this._GenINFO[2])` |
+| `save.RoyalMaps` | `MapDetails` | 29 | `c.asNumber(this._GenINFO[20])`, `this._DummyRepeatIndex` |
+| `save.PrayersUnlocked` | `PrayerInfo` | 25 | `t`, `c.asNumber(this._GenINFO[43])` |
+| `save.StarSignProg` | `StarQuests` | 23 | `Math.floor(e.actor.getCurrentFrame()/2)`, `e` |
+| `save.KillsLeft2Advance` | `MapDetails` | 21 | `a.engine.getGameAttribute("DummyNumber3")`, `r` |
+| `save.SaltLick` | `SaltLicks` | 17 | `_+5*c.asNumber(this._GenINFO[42])`, `_` |
+| `save.Arcane` | `ArcaneUpg` | 16 | `Math.round(i+c.asNumber(this._GenINFO[28]))`, `t` |
+| `save.CauldronInfo` | `AlchemyDescription` | 16 | `t` |
+| `save.Atoms` | `AtomInfo` | 11 | `t`, `i+c.asNumber(this._GenINFO[113])` |
+| `save.Grimoire` | `GrimoireUpg` | 11 | `Math.round(n+c.asNumber(this._GenINFO[150]))`, `Math.round(s+c.asNumber(this._GenINFO[150]))` |
+| `save.MapBon` | `MapAFKtarget` | 10 | `a.engine.getGameAttribute("DummyNumber2")`, `a.engine.getGameAttribute("CurrentMap")` |
+| `save.AchieveReg` | `RegAchieves` | 9 | `c.asNumber(this._GenINFO[125])`, `e` |
+| `save.SteamAchieve` | `AchSteam2Reg` | 7 | `_`, `e` |
+| `save.SteamAchieve` | `SteamAchieves` | 7 | `t`, `e` |
+| `save.CauldronInfo` | `AlchemyCoords` | 6 | `Math.floor(t/5)`, `i` |
+| `save.ShrineInfo` | `ShrineInfo` | 5 | `t`, `c.asNumber(this._GenINFO[30])` |
+| `save.ShopStock` | `ShopQTY` | 4 | `a.engine.getGameAttribute("DummyNumber")` |
+| `save.UpgVault` | `UpgradeVault` | 4 | `Math.round(n+c.asNumber(this._GenINFO[160]))`, `Math.round(s+c.asNumber(this._GenINFO[160]))` |
+| `save.HintStatus` | `Hints` | 3 | `a.engine.getGameAttribute("DummyNumber4")` |
+| `save.ObolEquippedOrder` | `ObolXYcoords` | 2 | `a.engine.getGameAttribute("MenuType2TabSelected")` |
+| `save.StatueLevels` | `StatueInfo` | 2 | `Math.round(c.asNumber(e.substring(16,e.length)))`, `t+c.asNumber(this._ScrollCircleINFO[1])` |
+| `save.Territory` | `TerritoryInfo` | 2 | `p._customBlock_Breeding("TerritoryID","0",i,42)` |
+| `save.BribeStatus` | `BribeDescriptions` | 1 | `Math.round(c.asNumber(e))` |
+| `save.Exp0` | `ExpBarHues` | 1 | `a.engine.getGameAttribute("MenuType2TabSelected")-1` |
+| `save.RoyalMaps` | `MapDispName` | 1 | `c.asNumber(this._GenINFO[20])` |
+| `save.StampLevelMAX` | `StampDescriptions` | 1 | `c.asNumber(this._GeneralINFO[36])` |
+
+The index may not be a literal and the two reads must share an
+expression rather than a statement. Loosened to "nearby, any index"
+this finds `save.Research[1]` against `Research[1]` -- the shipped
+namesake naming the player's slots, which is the failure that closed
+this subject once already. Two arrays read at `[0]` near each other are
+near each other.
+
+A container appearing twice is a finding rather than a tie: both tables
+are indexed the same way, and which of them *names* the rows is a
+question for a person.
 
 ## What the real saves reach
 
@@ -330,9 +379,9 @@ many does the write-inference reach on its own?
 
 |  | Slots |
 | --- | --- |
-| Transcribed by hand from that project | 227 |
+| Transcribed by hand from that project | 880 |
 | -- also reached by a write here | 144 |
-| -- no write reaches them, so transcription is the only evidence | 83 |
+| -- no write reaches them, so transcription is the only evidence | 736 |
 | -- naming nothing the other names | 13 |
 | Confirmed by a person so far | 0 |
 
@@ -370,7 +419,7 @@ strongest evidence.
 | [Counters](#counters) | 419 |
 | [From the enclosing function](#from-the-enclosing-function) | 148 |
 | [From their neighbours](#from-their-neighbours) | 27 |
-| [Reached only by transcription](#reached-only-by-transcription) | 83 |
+| [Reached only by transcription](#reached-only-by-transcription) | 736 |
 
 ### From what is written
 
@@ -1197,15 +1246,22 @@ No literal write touches these, so `idleon-efficiency` is the whole of the evide
 | `save.OptionsListAccount[279]` | Poppy megafish owned | 31 |
 | `save.Spelunk[6]` | Discoveries made | 19 |
 | `save.Summon[0]` | Summoning upgrade levels | 18 |
+| `save.TowerInfo[0]` | 3D Printer | 16 |
 | `save.OptionsListAccount[262]` | Orion megafeathers owned | 14 |
 | `save.Sailing[3]` | Artifact status | 11 |
+| `save.TowerInfo[7]` | Automation Arm | 11 |
 | `save.Meals[0]` | Meal levels | 9 |
+| `save.TowerInfo[3]` | Salt Lick | 9 |
+| `save.UpgVault[60]` | Cooking Knowledge | 9 |
 | `save.Ninja[105]` | Miniboss kills | 7 |
 | `save.Spelunk[13][2]` | Tome epilogue bonuses unlocked | 7 |
+| `save.AchieveReg[156]` | Hairy Ice Comb | 6 |
 | `save.Breeding[0]` | Eggs | 5 |
 | `save.Ninja[104]` | Beanstalking bonuses | 5 |
 | `save.OptionsListAccount[437]` | Vault cost reduction from darts | 5 |
 | `save.Spelunk[1]` | Best depth per tunnel | 5 |
+| `save.TowerInfo[2]` | Death Note | 5 |
+| `save.Atoms[4]` | Boron - Particle Upgrader | 4 |
 | `save.Holes[11][29]` | Pocket upgrade linked god 1 | 4 |
 | `save.Holes[11][30]` | Pocket upgrade linked god 2 | 4 |
 | `save.Ninja[103]` | Sneaking upgrade levels | 4 |
@@ -1213,12 +1269,27 @@ No literal write touches these, so `idleon-efficiency` is the whole of the evide
 | `save.Sailing[1]` | Sailing loot | 4 |
 | `save.Spelunk[2]` | Biggest haul per tunnel | 4 |
 | `save.Summon[1]` | Summoning battles won | 4 |
+| `save.TowerInfo[1]` | Talent Book Library | 4 |
+| `save.TowerInfo[5]` | Cost Cruncher | 4 |
+| `save.TowerInfo[6]` | Trapper Drone | 4 |
+| `save.TowerInfo[8]` | Atom Collider | 4 |
+| `save.AchieveReg[157]` | Giant Slayer | 3 |
 | `save.DungUpg[2]` | Dungeon traits active | 3 |
 | `save.Meals[2]` | Meals owned | 3 |
 | `save.Ninja[107]` | Pristine charm unlocks | 3 |
 | `save.OptionsListAccount[353]` | Best Dawg Den round | 3 |
 | `save.Sailing[0]` | Island discovery progress | 3 |
 | `save.TotemInfo[0]` | Best wave per totem | 3 |
+| `save.TowerInfo[4]` | Chest Space | 3 |
+| `save.AchieveReg[34]` | Platinum 200G | 2 |
+| `save.AchieveReg[42]` | Half a Mill-log | 2 |
+| `save.AchieveReg[102]` | Super Cereal | 2 |
+| `save.AchieveReg[118]` | Skill Master | 2 |
+| `save.AchieveReg[173]` | Top Cogs | 2 |
+| `save.AchieveReg[183]` | Cool Score! | 2 |
+| `save.AchieveReg[358]` | Doctor Repellant | 2 |
+| `save.Atoms[0]` | Hydrogen - Stamp Decreaser | 2 |
+| `save.Atoms[7]` | Oxygen - Library Booker | 2 |
 | `save.CookMaster[0]` | Cook-master levels per meal | 2 |
 | `save.Holes[1]` | Villager levels | 2 |
 | `save.Holes[26]` | Study levels | 2 |
@@ -1228,9 +1299,43 @@ No literal write touches these, so `idleon-efficiency` is the whole of the evide
 | `save.OptionsListAccount[382]` | Maximum emperor attempts | 2 |
 | `save.Spelunk[3]` | Spelunking stamina | 2 |
 | `save.Spelunk[12]` | Coral Reef upgrade unlocks | 2 |
+| `save.UpgVault[0]` | Bigger Damage | 2 |
+| `save.UpgVault[61]` | Vault Mastery II | 2 |
+| `save.AchieveReg[97]` | Coarse Cards | 1 |
+| `save.AchieveReg[149]` | Big Mobs Eek | 1 |
+| `save.AchieveReg[150]` | Powdered Neutronium | 1 |
+| `save.AchieveReg[167]` | There Can Be Only 1 | 1 |
+| `save.AchieveReg[168]` | Blurple Skull | 1 |
+| `save.AchieveReg[182]` | A Most Nice Sale | 1 |
+| `save.AchieveReg[231]` | Good Plate | 1 |
+| `save.AchieveReg[299]` | Bonsai Bonanza | 1 |
+| `save.AchieveReg[355]` | Lil' Overgrowth | 1 |
+| `save.AchieveReg[356]` | Major Overgrowth | 1 |
+| `save.AchieveReg[357]` | Unreal Overgrowth | 1 |
+| `save.AchieveReg[359]` | Cob Enjoyer | 1 |
+| `save.AchieveReg[360]` | Science Undergrad | 1 |
+| `save.AchieveReg[361]` | Science Graduate | 1 |
+| `save.AchieveReg[362]` | Science Post Doc | 1 |
+| `save.AchieveReg[365]` | Big Time Land Owner | 1 |
+| `save.AchieveReg[366]` | Ceramic Sneaking | 1 |
+| `save.AchieveReg[367]` | Top Floor Sneaking | 1 |
+| `save.AchieveReg[368]` | Untying Extraordinaire | 1 |
+| `save.AchieveReg[372]` | Best Bloomie | 1 |
+| `save.AchieveReg[373]` | Regalis My Beloved | 1 |
+| `save.AchieveReg[375]` | Summoning CM | 1 |
+| `save.AchieveReg[376]` | Summoning IM | 1 |
+| `save.AchieveReg[377]` | Summoning GM | 1 |
+| `save.Arcane[39]` | Fractal Tesseract | 1 |
+| `save.Arcane[40]` | Astrology Cultism | 1 |
+| `save.Atoms[2]` | Lithium - Bubble Insta Expander | 1 |
+| `save.Atoms[3]` | Beryllium - Post Office Penner | 1 |
+| `save.Atoms[5]` | Carbon - Wizard Maximizer | 1 |
+| `save.Atoms[6]` | Nitrogen - Construction Trimmer | 1 |
+| `save.Atoms[11]` | Magnesium - Trap Compounder | 1 |
 | `save.Breeding[2]` | Breeding upgrade levels | 1 |
 | `save.CauldronP2W[4]` | Sigil progress and boost levels | 1 |
 | `save.FarmRank[0]` | Land rank level per plot | 1 |
+| `save.Grimoire[36]` | Writhing Grimoire | 1 |
 | `save.Holes[9]` | Well sediment (slots 0-9) | 1 |
 | `save.Holes[13]` | Schematics unlocked | 1 |
 | `save.Holes[16]` | Bell improvement methods | 1 |
@@ -1241,8 +1346,367 @@ No literal write touches these, so `idleon-efficiency` is the whole of the evide
 | `save.Spelunk[9]` | Palette levels | 1 |
 | `save.Summon[2]` | Summoning essences | 1 |
 | `save.Summon[4]` | Summoning familiar | 1 |
+| `save.TowerInfo[9]` | Pulse Mage | 1 |
+| `save.UpgVault[6]` | Evolving Talent 製 | 1 |
+| `save.UpgVault[32]` | Vault Mastery | 1 |
+| `save.UpgVault[62]` | Speedy Sailing | 1 |
+| `save.UpgVault[89]` | Vault Mastery III | 1 |
+| `save.AchieveReg[0]` | Learn 2 Forge | 0 |
+| `save.AchieveReg[1]` | Another Me! | 0 |
+| `save.AchieveReg[2]` | Sleepy Gamer | 0 |
+| `save.AchieveReg[3]` | Classy! | 0 |
+| `save.AchieveReg[4]` | Hitting the Mark | 0 |
+| `save.AchieveReg[5]` | Learn 2 Entertain | 0 |
+| `save.AchieveReg[6]` | 5 'hunned Copper | 0 |
+| `save.AchieveReg[7]` | Rookie Player | 0 |
+| `save.AchieveReg[8]` | 1.5 Ki'log'grams | 0 |
+| `save.AchieveReg[9]` | Small Savings | 0 |
+| `save.AchieveReg[10]` | Copper Quipment | 0 |
+| `save.AchieveReg[11]` | The Sculpture Within | 0 |
+| `save.AchieveReg[12]` | Card Collector | 0 |
+| `save.AchieveReg[13]` | Do What You're Told | 0 |
+| `save.AchieveReg[14]` | Learn 2 Translate | 0 |
+| `save.AchieveReg[15]` | Wode Together | 0 |
+| `save.AchieveReg[16]` | 2 Tons of Iron | 0 |
+| `save.AchieveReg[17]` | Giga Decimation | 0 |
+| `save.AchieveReg[18]` | Shut it Poochy | 0 |
+| `save.AchieveReg[19]` | Average Player | 0 |
+| `save.AchieveReg[20]` | Slimeicidal Endeavor | 0 |
+| `save.AchieveReg[21]` | Right to Bear Iron | 0 |
+| `save.AchieveReg[22]` | 5-6 Pick up Sticks | 0 |
+| `save.AchieveReg[23]` | 20 Bundles of Jungle | 0 |
+| `save.AchieveReg[24]` | Colosseum Contender | 0 |
+| `save.AchieveReg[25]` | Crystal Beatdown | 0 |
+| `save.AchieveReg[26]` | Ten Trips of Gold | 0 |
+| `save.AchieveReg[27]` | Minecart Maniac | 0 |
+| `save.AchieveReg[28]` | Spike Minigame Master | 0 |
+| `save.AchieveReg[29]` | Anvil Expansion | 0 |
+| `save.AchieveReg[30]` | Steppin' on the Rats | 0 |
+| `save.AchieveReg[31]` | Tree Top Dropout | 0 |
+| `save.AchieveReg[32]` | Naked and Unafraid | 0 |
+| `save.AchieveReg[33]` | House Flipper | 0 |
+| `save.AchieveReg[35]` | Guild Member | 0 |
+| `save.AchieveReg[36]` | Boss Buster | 0 |
+| `save.AchieveReg[37]` | Nutty Crafter | 0 |
+| `save.AchieveReg[38]` | Minecart Master | 0 |
+| `save.AchieveReg[39]` | Choppin' to the Beat | 0 |
+| `save.AchieveReg[40]` | Decked Out in Gold | 0 |
+| `save.AchieveReg[41]` | Nice Fur Suit | 0 |
+| `save.AchieveReg[43]` | Bad Doggy! | 0 |
+| `save.AchieveReg[44]` | Two-Time Savior | 0 |
+| `save.AchieveReg[45]` | Million Null 'n Void | 0 |
+| `save.AchieveReg[46]` | Lucky 7s | 0 |
+| `save.AchieveReg[47]` | What a View! | 0 |
+| `save.AchieveReg[48]` | Cavernous Nook | 0 |
+| `save.AchieveReg[49]` | Seriousleaf-ast! | 0 |
+| `save.AchieveReg[50]` | Peanut Pioneer | 0 |
+| `save.AchieveReg[51]` | Meel Time! | 0 |
+| `save.AchieveReg[52]` | Pro Gamer Move | 0 |
+| `save.AchieveReg[53]` | Meet the Dev | 0 |
+| `save.AchieveReg[54]` | Heyo! | 0 |
+| `save.AchieveReg[55]` | Anothervil Expansion | 0 |
+| `save.AchieveReg[56]` | Based Roots | 0 |
+| `save.AchieveReg[57]` | Dungeon Pinch | 0 |
+| `save.AchieveReg[58]` | Big Frog Angry | 0 |
+| `save.AchieveReg[59]` | Big Frog Furious | 0 |
+| `save.AchieveReg[60]` | Big Frog Big Sad | 0 |
+| `save.AchieveReg[61]` | 2 minute meal | 0 |
+| `save.AchieveReg[62]` | Big Frog Big Mad | 0 |
+| `save.AchieveReg[70]` | Down by the Desert | 0 |
+| `save.AchieveReg[71]` | Elite Player | 0 |
+| `save.AchieveReg[72]` | Retirement Fund | 0 |
+| `save.AchieveReg[73]` | More and More Me! | 0 |
+| `save.AchieveReg[74]` | Golden Fly | 0 |
+| `save.AchieveReg[75]` | Hammer Bub | 0 |
+| `save.AchieveReg[76]` | Wassup Yo! | 0 |
+| `save.AchieveReg[77]` | Gold School | 0 |
+| `save.AchieveReg[78]` | Buzz Buzz | 0 |
+| `save.AchieveReg[79]` | Careful, it's Sharp! | 0 |
+| `save.AchieveReg[80]` | Hybernation | 0 |
+| `save.AchieveReg[81]` | Vial Noob | 0 |
+| `save.AchieveReg[82]` | Specializational! | 0 |
+| `save.AchieveReg[83]` | Obols Oh Boy! | 0 |
+| `save.AchieveReg[84]` | Well Learned | 0 |
+| `save.AchieveReg[85]` | B-o-B to Help | 0 |
+| `save.AchieveReg[86]` | Card Enthusiast | 0 |
+| `save.AchieveReg[87]` | Efaunt Trumped | 0 |
+| `save.AchieveReg[88]` | Fishing Finesse | 0 |
+| `save.AchieveReg[89]` | Catching Coronation | 0 |
+| `save.AchieveReg[90]` | Crystal Superslam | 0 |
+| `save.AchieveReg[91]` | Slumbering Gamer | 0 |
+| `save.AchieveReg[92]` | My First Trophy! | 0 |
+| `save.AchieveReg[93]` | A Fish Too Far | 0 |
+| `save.AchieveReg[94]` | Rat-a-tat-tat | 0 |
+| `save.AchieveReg[95]` | Pillars of Sand | 0 |
+| `save.AchieveReg[96]` | Vial Connoisseur | 0 |
+| `save.AchieveReg[98]` | Trial by Time | 0 |
+| `save.AchieveReg[99]` | Golden Obolden! | 0 |
+| `save.AchieveReg[100]` | Monocle No More | 0 |
+| `save.AchieveReg[101]` | Jellyfish Jelly | 0 |
+| `save.AchieveReg[103]` | Sweet Victory | 0 |
+| `save.AchieveReg[104]` | Ink Blot | 0 |
+| `save.AchieveReg[105]` | Demon Demolisher | 0 |
+| `save.AchieveReg[106]` | Dumbo Destroyer | 0 |
+| `save.AchieveReg[107]` | Threadin' the Needle | 0 |
+| `save.AchieveReg[108]` | S-M-R-T | 0 |
+| `save.AchieveReg[109]` | Two Desserts! | 0 |
+| `save.AchieveReg[110]` | Nuget Nightmare | 0 |
+| `save.AchieveReg[111]` | Bigtime Bloacher | 0 |
+| `save.AchieveReg[112]` | Vial Junkee | 0 |
+| `save.AchieveReg[113]` | Fruit Salad | 0 |
+| `save.AchieveReg[114]` | Your Skin, My Skin | 0 |
+| `save.AchieveReg[115]` | WAAAAAAAHH! | 0 |
+| `save.AchieveReg[116]` | Bobjoepicklejar | 0 |
+| `save.AchieveReg[117]` | Fish Aint Biting | 0 |
+| `save.AchieveReg[119]` | Tomb Raider | 0 |
+| `save.AchieveReg[120]` | Tomb Defiler | 0 |
+| `save.AchieveReg[121]` | Tomb Completionist | 0 |
+| `save.AchieveReg[122]` | Wazzzzam! | 0 |
+| `save.AchieveReg[123]` | Just Passing By | 0 |
+| `save.AchieveReg[124]` | Dungeon Slap | 0 |
+| `save.AchieveReg[140]` | Snowy Wonderland | 0 |
+| `save.AchieveReg[141]` | Veteran Gamer | 0 |
+| `save.AchieveReg[142]` | A Family of Me! | 0 |
+| `save.AchieveReg[143]` | Croakin' Froge | 0 |
+| `save.AchieveReg[144]` | Sad Souls | 0 |
+| `save.AchieveReg[145]` | Checkout Takeout | 0 |
+| `save.AchieveReg[146]` | Yawning Cogs | 0 |
+| `save.AchieveReg[147]` | Blunder Skull | 0 |
+| `save.AchieveReg[148]` | Too Cute To Live | 0 |
+| `save.AchieveReg[151]` | Soulslike | 0 |
+| `save.AchieveReg[152]` | Good Times Roll | 0 |
+| `save.AchieveReg[153]` | Cog in the System | 0 |
+| `save.AchieveReg[154]` | I Create... | 0 |
+| `save.AchieveReg[155]` | I Sawed... | 0 |
+| `save.AchieveReg[158]` | Saharan Skull | 0 |
+| `save.AchieveReg[159]` | Fat Souls | 0 |
+| `save.AchieveReg[160]` | Borrowed Pens | 0 |
+| `save.AchieveReg[161]` | Large Fortune | 0 |
+| `save.AchieveReg[162]` | Sqeakin' Mousey | 0 |
+| `save.AchieveReg[163]` | Geared for Success | 0 |
+| `save.AchieveReg[164]` | Guild Higher-Up | 0 |
+| `save.AchieveReg[165]` | Legendary Gamer | 0 |
+| `save.AchieveReg[166]` | Entangled Compounds | 0 |
+| `save.AchieveReg[169]` | Souped Up Salts | 0 |
+| `save.AchieveReg[170]` | I Constructed! | 0 |
+| `save.AchieveReg[171]` | Cogs Be Waitin' | 0 |
+| `save.AchieveReg[172]` | Simpin' for NPC's | 0 |
+| `save.AchieveReg[174]` | Card Dude | 0 |
+| `save.AchieveReg[175]` | Crystal Champ | 0 |
+| `save.AchieveReg[176]` | Smirky Souls | 0 |
+| `save.AchieveReg[177]` | Comatosed Gamer | 0 |
+| `save.AchieveReg[178]` | Knock on Wood | 0 |
+| `save.AchieveReg[179]` | The Goose is Loose | 0 |
+| `save.AchieveReg[180]` | Sepia Vision | 0 |
+| `save.AchieveReg[181]` | Rattle them Bones | 0 |
+| `save.AchieveReg[184]` | Dungeon Wallop | 0 |
+| `save.AchieveReg[185]` | Boss Defeated | 0 |
+| `save.AchieveReg[186]` | Manager Defeated | 0 |
+| `save.AchieveReg[187]` | Kingpin Defeated | 0 |
+| `save.AchieveReg[188]` | Capitalist Win | 0 |
+| `save.AchieveReg[189]` | Equinox Visitor | 0 |
+| `save.AchieveReg[210]` | Milky Wayfarer | 0 |
+| `save.AchieveReg[211]` | Channel Surfing | 0 |
+| `save.AchieveReg[212]` | Bottle Capital | 0 |
+| `save.AchieveReg[213]` | Too Many Tentacles | 0 |
+| `save.AchieveReg[214]` | Mythical Gamer | 0 |
+| `save.AchieveReg[215]` | Matrix Wickermen | 0 |
+| `save.AchieveReg[216]` | Bland Dish | 0 |
+| `save.AchieveReg[217]` | Lv. 5 Nothing | 0 |
+| `save.AchieveReg[218]` | I Like This Mob | 0 |
+| `save.AchieveReg[219]` | I LOVE These Mobs | 0 |
+| `save.AchieveReg[220]` | Shiny Shells | 0 |
+| `save.AchieveReg[221]` | Gilded Shells | 0 |
+| `save.AchieveReg[222]` | Barley Lost | 0 |
+| `save.AchieveReg[223]` | Mobless | 0 |
+| `save.AchieveReg[224]` | Cabbage Patch | 0 |
+| `save.AchieveReg[225]` | Le Pretzel Bleu | 0 |
+| `save.AchieveReg[226]` | Michelin Ranked | 0 |
+| `save.AchieveReg[227]` | WOAH That's Fast | 0 |
+| `save.AchieveReg[228]` | Stars Among Stars | 0 |
+| `save.AchieveReg[229]` | Chippin' Away | 0 |
+| `save.AchieveReg[230]` | Hunned Times a Day | 0 |
+| `save.AchieveReg[232]` | Great Plate | 0 |
+| `save.AchieveReg[233]` | Best Plate | 0 |
+| `save.AchieveReg[234]` | Space Party!!! | 0 |
+| `save.AchieveReg[235]` | Zero G Scorin' | 0 |
+| `save.AchieveReg[236]` | Hibernating Gamer | 0 |
+| `save.AchieveReg[237]` | Mutant Massacrer | 0 |
+| `save.AchieveReg[238]` | Soda Poisoning | 0 |
+| `save.AchieveReg[239]` | The True King | 0 |
+| `save.AchieveReg[240]` | The True Pirate | 0 |
+| `save.AchieveReg[241]` | The True Emperor | 0 |
+| `save.AchieveReg[242]` | Veritable Master | 0 |
+| `save.AchieveReg[280]` | Maple Logger | 0 |
+| `save.AchieveReg[281]` | Vitamin D-licious | 0 |
+| `save.AchieveReg[282]` | Wurm Wumbo | 0 |
+| `save.AchieveReg[283]` | Supernatural Gamer | 0 |
+| `save.AchieveReg[284]` | Smokin' Stars | 0 |
+| `save.AchieveReg[285]` | The Plateauourist | 0 |
+| `save.AchieveReg[286]` | No Krakens? ): | 0 |
+| `save.AchieveReg[287]` | Artifact Finder | 0 |
+| `save.AchieveReg[288]` | Artifact Enjoyer | 0 |
+| `save.AchieveReg[289]` | Artifact Jones | 0 |
+| `save.AchieveReg[290]` | Gilded Vessel | 0 |
+| `save.AchieveReg[291]` | Maroon Warship | 0 |
+| `save.AchieveReg[292]` | Glory To Nobisect | 0 |
+| `save.AchieveReg[293]` | All Hail Purrmep | 0 |
+| `save.AchieveReg[294]` | Long Live Bagur | 0 |
+| `save.AchieveReg[295]` | POiNG Champion | 0 |
+| `save.AchieveReg[296]` | Lucky Harvest | 0 |
+| `save.AchieveReg[297]` | Chemical Collector | 0 |
+| `save.AchieveReg[298]` | Voraci Vantasia | 0 |
+| `save.AchieveReg[300]` | Perfect Trade Deal | 0 |
+| `save.AchieveReg[301]` | True Naval Captain | 0 |
+| `save.AchieveReg[302]` | Legendary Orb | 0 |
+| `save.AchieveReg[303]` | Legendary Flag | 0 |
+| `save.AchieveReg[304]` | Legendary Wormhole | 0 |
+| `save.AchieveReg[305]` | Utter DISRESPECT | 0 |
+| `save.AchieveReg[306]` | Sneaky Stealing | 0 |
+| `save.AchieveReg[307]` | Broken Controller | 0 |
+| `save.AchieveReg[308]` | Lavathian Skulls | 0 |
+| `save.AchieveReg[309]` | Seaworthy Captain | 0 |
+| `save.AchieveReg[310]` | Grand Captain | 0 |
+| `save.AchieveReg[311]` | Hug from Timmy | 0 |
+| `save.AchieveReg[350]` | Valley Visitor | 0 |
+| `save.AchieveReg[351]` | Scorin' the Ladies | 0 |
+| `save.AchieveReg[352]` | Effervess Enthusiess | 0 |
+| `save.AchieveReg[353]` | That's MY Crown | 0 |
+| `save.AchieveReg[354]` | Leet Lanterns | 0 |
+| `save.AchieveReg[363]` | Crop Flooding | 0 |
+| `save.AchieveReg[364]` | Legumulucky | 0 |
+| `save.AchieveReg[369]` | Lucky Stealy | 0 |
+| `save.AchieveReg[370]` | Yellow Belt | 0 |
+| `save.AchieveReg[371]` | Straw Hat Stacking | 0 |
+| `save.AchieveReg[374]` | This, is, Summoning! | 0 |
+| `save.AchieveReg[378]` | Penta Defence | 0 |
+| `save.AchieveReg[379]` | Spectre Stars | 0 |
+| `save.AchieveReg[380]` | Beanstacker Trainee | 0 |
+| `save.AchieveReg[381]` | Big Big Hampter | 0 |
+| `save.AchieveReg[382]` | Ghost Buster | 0 |
+| `save.AchieveReg[383]` | Beanstacker Prodigy | 0 |
+| `save.AchieveReg[384]` | W6 is Donezo | 0 |
+| `save.AnvilPA[0]` | CraftMat1 | 0 |
+| `save.AnvilPA[1]` | CraftMat5 | 0 |
+| `save.AnvilPA[2]` | CraftMat6 | 0 |
+| `save.AnvilPA[3]` | CraftMat7 | 0 |
+| `save.AnvilPA[4]` | CraftMat9 | 0 |
+| `save.AnvilPA[5]` | CraftMat8 | 0 |
+| `save.AnvilPA[6]` | CraftMat10 | 0 |
+| `save.AnvilPA[7]` | CraftMat11 | 0 |
+| `save.AnvilPA[8]` | CraftMat12 | 0 |
+| `save.AnvilPA[9]` | CraftMat13 | 0 |
+| `save.AnvilPA[10]` | CraftMat14 | 0 |
+| `save.AnvilPA[11]` | CraftMat15 | 0 |
+| `save.AnvilPA[12]` | CraftMat16 | 0 |
+| `save.AnvilPA[13]` | CraftMat17 | 0 |
+| `save.Arcane[0]` | Arcanist Damage 製 (Tap for more info) | 0 |
+| `save.Arcane[1]` | Arcanist Accuracy | 0 |
+| `save.Arcane[2]` | Arcanist Defence | 0 |
+| `save.Arcane[3]` | The Prisma Bubble is Real 製 | 0 |
+| `save.Arcane[4]` | Arcanist Cataclysm | 0 |
+| `save.Arcane[5]` | Wand Drops 製 | 0 |
+| `save.Arcane[6]` | Arcanist Damage II | 0 |
+| `save.Arcane[7]` | Tenteyecle Nostalgia | 0 |
+| `save.Arcane[8]` | Arcanist Crits | 0 |
+| `save.Arcane[9]` | Arcanist Accuracy II | 0 |
+| `save.Arcane[10]` | World Ender | 0 |
+| `save.Arcane[11]` | Arcanist Defence II | 0 |
+| `save.Arcane[12]` | Singulon Hoarding | 0 |
+| `save.Arcane[13]` | Arcane Charging | 0 |
+| `save.Arcane[14]` | Arcanist Supercharge | 0 |
+| `save.Arcane[15]` | Arcanist Damage III | 0 |
+| `save.Arcane[16]` | Spheres of Gold | 0 |
+| `save.Arcane[17]` | Ripple in Spacetime | 0 |
+| `save.Arcane[18]` | Parallel Statues 製 | 0 |
+| `save.Arcane[19]` | Arcanist Accuracy III | 0 |
+| `save.Arcane[20]` | Arcane Basics | 0 |
+| `save.Arcane[21]` | Fastcasting | 0 |
+| `save.Arcane[22]` | Arcanist of All Trades | 0 |
+| `save.Arcane[23]` | Ring Drops 製 | 0 |
+| `save.Arcane[24]` | Arcanist Cataclysm II | 0 |
+| `save.Arcane[25]` | Ethereal Opals | 0 |
+| `save.Arcane[26]` | Inviting a Plus One | 0 |
+| `save.Arcane[27]` | Doubulon Hoarding | 0 |
+| `save.Arcane[28]` | Jewel of Deadly Wrath | 0 |
+| `save.Arcane[29]` | Arcanist Defence III | 0 |
+| `save.Arcane[30]` | Parallel Golden Food 製 | 0 |
+| `save.Arcane[31]` | Arcanist Cataclysm III | 0 |
+| `save.Arcane[32]` | Villager Indoctrination | 0 |
+| `save.Arcane[33]` | My Talents, and Mine Alone | 0 |
+| `save.Arcane[34]` | Verdon Hoarding | 0 |
+| `save.Arcane[35]` | Jewel of the North Winds | 0 |
+| `save.Arcane[36]` | Arcanist Damage IV | 0 |
+| `save.Arcane[37]` | Eternal Stream | 0 |
+| `save.Arcane[38]` | Arcanist Accuracy IV | 0 |
+| `save.Arcane[41]` | Bludon Hoarding | 0 |
+| `save.Arcane[42]` | Arcanist Cataclysm IV | 0 |
+| `save.Arcane[43]` | Jewel of Eternal Energy | 0 |
+| `save.Arcane[44]` | Arcanist of All Trades II | 0 |
+| `save.Arcane[45]` | Pinnacle of Prisma | 0 |
+| `save.Arcane[46]` | Arcanist Defence IV | 0 |
+| `save.Arcane[47]` | Gambit Grandmaster | 0 |
+| `save.Arcane[48]` | Vicar of the Emperor | 0 |
+| `save.Arcane[49]` | Massivon Hoarding 製 | 0 |
+| `save.Arcane[50]` | Arcanist Damage V | 0 |
+| `save.Arcane[51]` | Drop Rate Crossfire 製 | 0 |
+| `save.Arcane[52]` | Arcanist Accuracy V | 0 |
+| `save.Arcane[53]` | Arcanist Cataclysm V | 0 |
+| `save.Arcane[54]` | Endless Reductions 製 | 0 |
+| `save.Arcane[55]` | Arcanist of All Trades III | 0 |
+| `save.Arcane[56]` | Aurion Hoarding | 0 |
+| `save.Arcane[57]` | Universe Talent | 0 |
+| `save.Arcane[58]` | Beyond All Limits 製 | 0 |
+| `save.Atoms[1]` | Helium - Talent Power Stacker | 0 |
+| `save.Atoms[8]` | Fluoride - Void Plate Chef | 0 |
+| `save.Atoms[9]` | Neon - Damage N' Cheapener | 0 |
+| `save.Atoms[10]` | Sodium - Snail Kryptonite | 0 |
+| `save.Atoms[12]` | Aluminium - Stamp Supercharger | 0 |
+| `save.Atoms[13]` | Silicon - Minehead Currency Printer | 0 |
+| `save.Atoms[14]` | Phosphorus - Sushi Bucks Generator | 0 |
 | `save.Breeding[1]` | Pet species unlocks | 0 |
 | `save.Breeding[3]` | World genes | 0 |
+| `save.BribeStatus[0]` | Insider Trading | 0 |
+| `save.BribeStatus[1]` | Tracking Chips | 0 |
+| `save.BribeStatus[2]` | Mandatory Fire Sale | 0 |
+| `save.BribeStatus[3]` | Sleeping on the Job | 0 |
+| `save.BribeStatus[4]` | Artificial Demand | 0 |
+| `save.BribeStatus[5]` | The Art of the Deal | 0 |
+| `save.BribeStatus[6]` | Overstock Regulations | 0 |
+| `save.BribeStatus[7]` | Double Exp Scheme | 0 |
+| `save.BribeStatus[8]` | Tagged Indicators | 0 |
+| `save.BribeStatus[9]` | Fossil Fuel Legislation | 0 |
+| `save.BribeStatus[10]` | Five Aces in the Deck | 0 |
+| `save.BribeStatus[11]` | Fake Teleport Tickets | 0 |
+| `save.BribeStatus[12]` | The Art of the Steal | 0 |
+| `save.BribeStatus[13]` | Counterfeit Telepassports | 0 |
+| `save.BribeStatus[14]` | Weighted Marbles | 0 |
+| `save.BribeStatus[15]` | Changing the Code | 0 |
+| `save.BribeStatus[16]` | Taxidermied Cog Pouches | 0 |
+| `save.BribeStatus[17]` | Guild VIP Fraud | 0 |
+| `save.BribeStatus[18]` | Library Double Agent | 0 |
+| `save.BribeStatus[19]` | The Art of the Fail | 0 |
+| `save.BribeStatus[20]` | Photoshopped Dmg Range | 0 |
+| `save.BribeStatus[21]` | Glitched Acc Formula | 0 |
+| `save.BribeStatus[22]` | Firewalled Defence | 0 |
+| `save.BribeStatus[23]` | Bottomless Bags | 0 |
+| `save.BribeStatus[24]` | AFKeylogging | 0 |
+| `save.BribeStatus[25]` | Guild GP Hack | 0 |
+| `save.BribeStatus[26]` | The Art of the Bail | 0 |
+| `save.BribeStatus[27]` | Random Garbage | 0 |
+| `save.BribeStatus[28]` | Godlier Creation | 0 |
+| `save.BribeStatus[29]` | Fishermaster | 0 |
+| `save.BribeStatus[30]` | Muscles on Muscles | 0 |
+| `save.BribeStatus[31]` | Bottle Service | 0 |
+| `save.BribeStatus[32]` | Star Scraper | 0 |
+| `save.BribeStatus[33]` | The Art of the Grail | 0 |
+| `save.BribeStatus[34]` | Artifact Pilfering | 0 |
+| `save.BribeStatus[35]` | Forge Cap Smuggling | 0 |
+| `save.BribeStatus[36]` | Gold from Lead | 0 |
+| `save.BribeStatus[37]` | Nugget Fabrication | 0 |
+| `save.BribeStatus[38]` | Divine PTS Miscounting | 0 |
+| `save.BribeStatus[39]` | Loot Table Tampering | 0 |
+| `save.BribeStatus[40]` | The Art of the Flail | 0 |
 | `save.Bubba[1]` | Bubba upgrade levels, first track | 0 |
 | `save.Bubba[2]` | Bubba upgrade levels, second track | 0 |
 | `save.Bubba[3]` | Charisma bonus levels | 0 |
@@ -1256,6 +1720,57 @@ No literal write touches these, so `idleon-efficiency` is the whole of the evide
 | `save.DungUpg[5]` | Flurbo passive levels | 0 |
 | `save.FarmRank[1]` | Land rank experience per plot | 0 |
 | `save.FarmRank[2]` | Land rank upgrade levels | 0 |
+| `save.Grimoire[0]` | Wraith Damage 製 (Tap for more info) | 0 |
+| `save.Grimoire[1]` | Wraith Accuracy | 0 |
+| `save.Grimoire[2]` | Wraith Defence | 0 |
+| `save.Grimoire[3]` | Wraith Health | 0 |
+| `save.Grimoire[4]` | Ribbon Shelf | 0 |
+| `save.Grimoire[5]` | Ribbon Winning 製 | 0 |
+| `save.Grimoire[6]` | Wraith Damage II | 0 |
+| `save.Grimoire[7]` | Wraith of all Trades | 0 |
+| `save.Grimoire[8]` | Wraith Destruction | 0 |
+| `save.Grimoire[9]` | Land Rank Database Maxim | 0 |
+| `save.Grimoire[10]` | Wraith Crits | 0 |
+| `save.Grimoire[11]` | Pure Opals | 0 |
+| `save.Grimoire[12]` | Wraith Accuracy II | 0 |
+| `save.Grimoire[13]` | Knockout! (#) 製 | 0 |
+| `save.Grimoire[14]` | Sacrifice of Harvest | 0 |
+| `save.Grimoire[15]` | Wraith Defence II | 0 |
+| `save.Grimoire[16]` | Wraith Damage III | 0 |
+| `save.Grimoire[17]` | Grey Tome Book | 0 |
+| `save.Grimoire[18]` | Femur Hoarding | 0 |
+| `save.Grimoire[19]` | Wraith Health II | 0 |
+| `save.Grimoire[20]` | Wraith Strikeforce | 0 |
+| `save.Grimoire[21]` | Elimination! (#) 製 | 0 |
+| `save.Grimoire[22]` | Superior Crop Research | 0 |
+| `save.Grimoire[23]` | Bones o' Plenty | 0 |
+| `save.Grimoire[24]` | Skull of Major Experience 製 | 0 |
+| `save.Grimoire[25]` | Wraith Accuracy III | 0 |
+| `save.Grimoire[26]` | Supreme Head Chef Status | 0 |
+| `save.Grimoire[27]` | Ribcage Hoarding | 0 |
+| `save.Grimoire[28]` | Wraith Destruction II | 0 |
+| `save.Grimoire[29]` | Villager Extraciricular | 0 |
+| `save.Grimoire[30]` | Wraith Defence III | 0 |
+| `save.Grimoire[31]` | Annihilation! (#) 製 | 0 |
+| `save.Grimoire[32]` | Talents for Me, not for Thee | 0 |
+| `save.Grimoire[33]` | Wraith Damage IV | 0 |
+| `save.Grimoire[34]` | Wraith Health III | 0 |
+| `save.Grimoire[35]` | Skull of Major Damage 製 | 0 |
+| `save.Grimoire[37]` | Wraith Accuracy IV | 0 |
+| `save.Grimoire[38]` | Wraith of all Trades II | 0 |
+| `save.Grimoire[39]` | Skull of Major Talent 製 | 0 |
+| `save.Grimoire[40]` | Wraith Defence IV | 0 |
+| `save.Grimoire[41]` | Cranium Hoarding | 0 |
+| `save.Grimoire[42]` | Wraith Health IV | 0 |
+| `save.Grimoire[43]` | Wraith Destruction III | 0 |
+| `save.Grimoire[44]` | Skull of Major Droprate 製 | 0 |
+| `save.Grimoire[45]` | Ok fine, Talents for Thee too | 0 |
+| `save.Grimoire[46]` | Wraith Damage V | 0 |
+| `save.Grimoire[47]` | Wraith Accuracy V | 0 |
+| `save.Grimoire[48]` | Bovinae Hoarding | 0 |
+| `save.Grimoire[49]` | Wraith Defence V | 0 |
+| `save.Grimoire[50]` | Wraith Destruction IV | 0 |
+| `save.Grimoire[51]` | Death of the Atom Price | 0 |
 | `save.Holes[0]` | Player location data | 0 |
 | `save.Holes[2]` | Villager experience | 0 |
 | `save.Holes[3]` | Villager opals | 0 |
@@ -1266,17 +1781,204 @@ No literal write touches these, so `idleon-efficiency` is the whole of the evide
 | `save.Holes[21]` | Wish counts | 0 |
 | `save.Holes[23]` | Villager gem-shop upgrades | 0 |
 | `save.Lab[0]` | Player coordinates in the lab | 0 |
+| `save.PrayersUnlocked[0]` | Big Brain Time | 0 |
+| `save.PrayersUnlocked[1]` | Skilled Dimwit | 0 |
+| `save.PrayersUnlocked[2]` | Unending Energy | 0 |
+| `save.PrayersUnlocked[3]` | Shiny Snitch | 0 |
+| `save.PrayersUnlocked[4]` | Zerg Rushogen | 0 |
+| `save.PrayersUnlocked[5]` | Tachion of the Titans | 0 |
+| `save.PrayersUnlocked[6]` | Balance of Precision | 0 |
+| `save.PrayersUnlocked[7]` | Midas Minded | 0 |
+| `save.PrayersUnlocked[8]` | Jawbreaker | 0 |
+| `save.PrayersUnlocked[9]` | The Royal Sampler | 0 |
+| `save.PrayersUnlocked[10]` | Antifun Spirit | 0 |
+| `save.PrayersUnlocked[11]` | Circular Criticals | 0 |
+| `save.PrayersUnlocked[12]` | Ruck Sack | 0 |
+| `save.PrayersUnlocked[13]` | Fibers of Absence | 0 |
+| `save.PrayersUnlocked[14]` | Vacuous Tissue | 0 |
+| `save.PrayersUnlocked[15]` | Beefy For Real | 0 |
+| `save.PrayersUnlocked[16]` | Balance of Pain | 0 |
+| `save.PrayersUnlocked[17]` | Balance of Proficiency | 0 |
+| `save.PrayersUnlocked[18]` | Glitterbug | 0 |
 | `save.Refinery[0][1]` | Combustion cycle time elapsed | 0 |
 | `save.Refinery[0][2]` | Synthesis cycle time elapsed | 0 |
 | `save.Refinery[0][3]` | Polymerization cycle time elapsed | 0 |
 | `save.Refinery[2]` | Stored salt quantities | 0 |
+| `save.SaltLick[10]` | Refinery6 | 0 |
+| `save.ShrineInfo[0]` | Woodular Shrine | 0 |
+| `save.ShrineInfo[1]` | Isaccian Shrine | 0 |
+| `save.ShrineInfo[2]` | Crystal Shrine | 0 |
+| `save.ShrineInfo[3]` | Pantheon Shrine | 0 |
+| `save.ShrineInfo[4]` | Clover Shrine | 0 |
+| `save.ShrineInfo[5]` | Summereading Shrine | 0 |
+| `save.ShrineInfo[6]` | Crescent Shrine | 0 |
+| `save.ShrineInfo[7]` | Undead Shrine | 0 |
+| `save.ShrineInfo[8]` | Primordial Shrine | 0 |
 | `save.Spelunk[0]` | Spelunking tunnel unlocks | 0 |
 | `save.Spelunk[4]` | Spelunking currencies | 0 |
 | `save.Spelunk[11]` | Big fish levels | 0 |
 | `save.Spelunk[13]` | Coral Reef upgrade levels | 0 |
 | `save.Spelunk[18]` | Legend talent levels | 0 |
 | `save.Spelunk[45]` | Zenith Market bonus levels | 0 |
+| `save.StampLevelMAX[0]` | +{ Base Damage | 0 |
+| `save.StampLevelMAX[1]` | +{ Base Mining Efficiency | 0 |
+| `save.StampLevelMAX[2]` | +{% Quest Exp | 0 |
+| `save.StatueLevels[0]` | POWER | 0 |
+| `save.StatueLevels[1]` | SPEED | 0 |
+| `save.StatueLevels[2]` | MINING | 0 |
+| `save.StatueLevels[3]` | FEASTY | 0 |
+| `save.StatueLevels[4]` | HEALTH | 0 |
+| `save.StatueLevels[5]` | KACHOW | 0 |
+| `save.StatueLevels[6]` | LUMBERBOB | 0 |
+| `save.StatueLevels[7]` | THICC SKIN | 0 |
+| `save.StatueLevels[8]` | OCEANMAN | 0 |
+| `save.StatueLevels[9]` | OL RELIABLE | 0 |
+| `save.StatueLevels[10]` | EXP | 0 |
+| `save.StatueLevels[11]` | ANVIL | 0 |
+| `save.StatueLevels[12]` | CAULDRON | 0 |
+| `save.StatueLevels[13]` | BEHOLDER | 0 |
+| `save.StatueLevels[14]` | BULLSEYE | 0 |
+| `save.StatueLevels[15]` | BOX | 0 |
+| `save.StatueLevels[16]` | TWOSOUL | 0 |
+| `save.StatueLevels[17]` | EHEXPEE | 0 |
+| `save.StatueLevels[18]` | SEESAW | 0 |
+| `save.StatueLevels[19]` | PECUNIA | 0 |
+| `save.StatueLevels[20]` | MUTTON | 0 |
+| `save.StatueLevels[21]` | EGG | 0 |
+| `save.StatueLevels[22]` | BATTLEAXE | 0 |
+| `save.StatueLevels[23]` | SPIRAL | 0 |
+| `save.StatueLevels[24]` | BOAT | 0 |
+| `save.StatueLevels[25]` | COMPOST | 0 |
+| `save.StatueLevels[26]` | STEALTH | 0 |
+| `save.StatueLevels[27]` | ESSENCE | 0 |
+| `save.StatueLevels[28]` | VILLAGER | 0 |
+| `save.StatueLevels[29]` | DRAGON | 0 |
+| `save.StatueLevels[30]` | SPELUNKY | 0 |
+| `save.StatueLevels[31]` | CORAL | 0 |
 | `save.Sushi[5]` | Sushi unlocks | 0 |
+| `save.Territory[0]` | PetFightBG0.png | 0 |
+| `save.Territory[1]` | 5bg.png | 0 |
+| `save.Territory[2]` | 10bg.png | 0 |
+| `save.Territory[3]` | 4bg.png | 0 |
+| `save.Territory[4]` | 1bg.png | 0 |
+| `save.Territory[5]` | 9bg.png | 0 |
+| `save.Territory[6]` | PetFightBG4.png | 0 |
+| `save.Territory[7]` | 14bg.png | 0 |
+| `save.Territory[8]` | PetFightBG1.png | 0 |
+| `save.Territory[9]` | 20bg.png | 0 |
+| `save.Territory[10]` | PetFightBG2.png | 0 |
+| `save.Territory[11]` | PetFightBG3.png | 0 |
+| `save.Territory[12]` | 18bg.png | 0 |
+| `save.Territory[13]` | 17bg.png | 0 |
+| `save.Territory[14]` | PetFightBGz.png | 0 |
+| `save.Territory[15]` | 8bg.png | 0 |
+| `save.Territory[16]` | 21bg.png | 0 |
+| `save.Territory[17]` | 22bg.png | 0 |
+| `save.Territory[18]` | 24bg.png | 0 |
+| `save.Territory[19]` | 25bg.png | 0 |
+| `save.Territory[21]` | 27bg.png | 0 |
+| `save.Territory[22]` | 28bg.png | 0 |
+| `save.Territory[25]` | 32bg.png | 0 |
+| `save.TowerInfo[10]` | Fireball Lobber | 0 |
+| `save.TowerInfo[11]` | Boulder Roller | 0 |
+| `save.TowerInfo[12]` | Frozone Malone | 0 |
+| `save.TowerInfo[13]` | Stormcaller | 0 |
+| `save.TowerInfo[14]` | Party Starter | 0 |
+| `save.TowerInfo[15]` | Kraken Cosplayer | 0 |
+| `save.TowerInfo[16]` | Poisonic Elder | 0 |
+| `save.TowerInfo[17]` | Voidinator | 0 |
+| `save.TowerInfo[18]` | Woodular Shrine | 0 |
+| `save.TowerInfo[19]` | Isaccian Shrine | 0 |
+| `save.TowerInfo[20]` | Crystal Shrine | 0 |
+| `save.TowerInfo[21]` | Pantheon Shrine | 0 |
+| `save.TowerInfo[22]` | Clover Shrine | 0 |
+| `save.TowerInfo[23]` | Summereading Shrine | 0 |
+| `save.TowerInfo[24]` | Crescent Shrine | 0 |
+| `save.TowerInfo[25]` | Undead Shrine | 0 |
+| `save.TowerInfo[26]` | Primordial Shrine | 0 |
+| `save.UpgVault[1]` | Natural Talent 製 (Tap for Info) | 0 |
+| `save.UpgVault[2]` | Monster Tax | 0 |
+| `save.UpgVault[3]` | Wicked Smart | 0 |
+| `save.UpgVault[4]` | Bullseye 製 | 0 |
+| `save.UpgVault[5]` | Steel Guard | 0 |
+| `save.UpgVault[7]` | Massive Whirl | 0 |
+| `save.UpgVault[8]` | Rapid Arrows | 0 |
+| `save.UpgVault[9]` | Dual Fireballs | 0 |
+| `save.UpgVault[10]` | Weapon Craft 製 | 0 |
+| `save.UpgVault[11]` | Carry Capacity 製 | 0 |
+| `save.UpgVault[12]` | Baby on Board 製 | 0 |
+| `save.UpgVault[13]` | Major Discount | 0 |
+| `save.UpgVault[14]` | Bored to Death 製 | 0 |
+| `save.UpgVault[15]` | Knockout! 製 | 0 |
+| `save.UpgVault[16]` | Stamp Bonanza | 0 |
+| `save.UpgVault[17]` | Mining Payday$ 製 | 0 |
+| `save.UpgVault[18]` | Drops for Days | 0 |
+| `save.UpgVault[19]` | Happy Doggy 製 | 0 |
+| `save.UpgVault[20]` | Slice N Dice 製 | 0 |
+| `save.UpgVault[21]` | Go Go Secret Owl 製 | 0 |
+| `save.UpgVault[22]` | Boss Decimation | 0 |
+| `save.UpgVault[23]` | Sleepy Time | 0 |
+| `save.UpgVault[24]` | Production Revolution 製 | 0 |
+| `save.UpgVault[25]` | Statue Bonanza | 0 |
+| `save.UpgVault[26]` | Beeg Forge | 0 |
+| `save.UpgVault[27]` | Stick Snapping 製 | 0 |
+| `save.UpgVault[28]` | Liquid Knowledge | 0 |
+| `save.UpgVault[29]` | Bug Knowledge | 0 |
+| `save.UpgVault[30]` | Fish Knowledge | 0 |
+| `save.UpgVault[31]` | Dirty Money 製 | 0 |
+| `save.UpgVault[33]` | Storage Slots | 0 |
+| `save.UpgVault[34]` | Recipe for Profit 製 | 0 |
+| `save.UpgVault[35]` | Schoolin' the Fish$ 製 | 0 |
+| `save.UpgVault[36]` | Straight to Storage | 0 |
+| `save.UpgVault[37]` | Bubble Money 製 | 0 |
+| `save.UpgVault[38]` | Drip Drip Drip | 0 |
+| `save.UpgVault[39]` | Active Learning | 0 |
+| `save.UpgVault[40]` | Stunning Talent | 0 |
+| `save.UpgVault[41]` | Bug Power En Masse$ | 0 |
+| `save.UpgVault[42]` | Vial Overtune 製 | 0 |
+| `save.UpgVault[43]` | Active Murdering | 0 |
+| `save.UpgVault[44]` | Card Retirement 製 | 0 |
+| `save.UpgVault[45]` | Go Go Secret Kangaroo Mouse 製 | 0 |
+| `save.UpgVault[46]` | All Armoured Up | 0 |
+| `save.UpgVault[47]` | Daily Mailbox | 0 |
+| `save.UpgVault[48]` | Buildie Sheepie 製 | 0 |
+| `save.UpgVault[49]` | Quest KAPOW! 製 | 0 |
+| `save.UpgVault[50]` | Critters 'n Souls 製 | 0 |
+| `save.UpgVault[51]` | Slight Do-Over | 0 |
+| `save.UpgVault[52]` | Duplicate Entries | 0 |
+| `save.UpgVault[53]` | Special Talent | 0 |
+| `save.UpgVault[54]` | Kitchen Dream-mare | 0 |
+| `save.UpgVault[55]` | Lab Knowledge | 0 |
+| `save.UpgVault[56]` | Foraging Forever | 0 |
+| `save.UpgVault[57]` | Teh TOM | 0 |
+| `save.UpgVault[58]` | Pet Punchies | 0 |
+| `save.UpgVault[59]` | Breeding Knowledge | 0 |
+| `save.UpgVault[63]` | Artifact Find Chance | 0 |
+| `save.UpgVault[64]` | Skulltrick | 0 |
+| `save.UpgVault[65]` | Go Go Bubba the Seal | 0 |
+| `save.UpgVault[66]` | Ocean Knowledge | 0 |
+| `save.UpgVault[67]` | Sailing Loot | 0 |
+| `save.UpgVault[68]` | Mega Bits | 0 |
+| `save.UpgVault[69]` | Gamer Knowledge | 0 |
+| `save.UpgVault[70]` | Collection Cashout | 0 |
+| `save.UpgVault[71]` | Divinity Points | 0 |
+| `save.UpgVault[72]` | Divine Knowledge | 0 |
+| `save.UpgVault[73]` | Smarter Villagers | 0 |
+| `save.UpgVault[74]` | Super Slab | 0 |
+| `save.UpgVault[75]` | Better Captains 製 | 0 |
+| `save.UpgVault[76]` | Big Blessings 製 | 0 |
+| `save.UpgVault[77]` | Farming Knowledge | 0 |
+| `save.UpgVault[78]` | Croppius Evolvius 製 | 0 |
+| `save.UpgVault[79]` | Properly Funded Research 製 | 0 |
+| `save.UpgVault[80]` | Raw Damage | 0 |
+| `save.UpgVault[81]` | Finders Keepers | 0 |
+| `save.UpgVault[82]` | Sneaking Knowledge | 0 |
+| `save.UpgVault[83]` | White Essentials 製 | 0 |
+| `save.UpgVault[84]` | Summoning Knowledge | 0 |
+| `save.UpgVault[85]` | Bigger Better Beans 製 | 0 |
+| `save.UpgVault[86]` | 24 Karat Foods | 0 |
+| `save.UpgVault[87]` | Rest of the Essentials | 0 |
+| `save.UpgVault[88]` | Topheavy Charms | 0 |
 
 ## Written only with constants
 
