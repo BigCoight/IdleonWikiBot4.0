@@ -45,7 +45,11 @@ renderer: false
   turns it into `Plat13.png`. **156 of the 161 maps name exactly one**, and it
   lands in `_maps.json` under `platformFromCode`.
 - `reports/maps.md` draws **the seven towns**, one per world, on their own ground,
-  each with a count of how many of its actors its own code named.
+  each with a count of how many of its actors its own code named. An actor is
+  placed at its animation's declared **origin**, which is half the width and the
+  full height for most things that stand on the ground -- the engine sets the
+  physics body's origin to the negative of it. Drawing the frame's corner there
+  instead lifts every actor by a different amount per sprite.
 - **`_gameattributes`**: the game's 254 declared attributes with what each starts
   as. The field is `startingLength` and not `length` because the game grows them.
 - Question 8 of the developer list asks the one thing none of this reaches: which

@@ -1305,6 +1305,15 @@ branches append here; the numbers are the architect's to assign at merge.
 - **The picture carries its own caption, burned in.** An image gets separated
   from the page beside it, and this one reads as a screenshot of the game if
   nothing on it says otherwise.
+- **An actor's stated position is its origin, not its corner.** Each animation
+  declares an ``originX``/``originY`` -- half the width and the full height for
+  most things that stand on the ground, the centre for most things that do not --
+  and the engine sets the actor's physics body origin to the negative of it, so
+  the graphic's corner is at ``position - origin``. Drawing the corner at the
+  position instead puts every actor up and to the left of where it belongs **by a
+  different amount per sprite**, so nothing looks uniformly wrong and the map
+  reads as a rendering fault rather than a placement one. It was one, and it was
+  ours.
 **The ground is named by the same code, by number.**
 - A map is one painted image -- the earth, the platforms, the trees -- and
   **nothing in the map file mentions it**. The scene states it as a number and

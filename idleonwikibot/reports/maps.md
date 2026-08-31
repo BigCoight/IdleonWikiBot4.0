@@ -1,6 +1,6 @@
 # Maps, drawn from their own files
 
-**1.20d**, written by `core.tools.scenes.map_picture`; do not hand-edit. Each picture below is built from the map file alone, except for which animation each thing is drawn as -- that comes from the map's own compiled behaviour, and every section counts how many of its actors it reached.
+**1.20d**, written by `core.tools.scenes.map_picture`; do not hand-edit. Each picture is built from the map file, except for two things it does not state: the ground, and which animation each thing is drawn as. Both come from the map's own compiled behaviour, and every section says how far that reached.
 
 | Map | Ground | Actors | Named by its code | On a default | Regions |
 | --- | --- | ---: | ---: | ---: | ---: |

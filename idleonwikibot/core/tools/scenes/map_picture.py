@@ -8,6 +8,14 @@ background each layer draws and in what order; every actor's position, scale,
 angle, layer and order within that layer; every region's outline. All of it is
 read at the address the engine's own type declarations put it at.
 
+**An actor's position is its origin, not its corner.** Each animation declares an
+``originX``/``originY``, and it is where the actor's stated position sits *inside*
+the frame -- half the width and the full height for most things that stand on the
+ground. Pasting the frame's corner there instead puts every actor up and to the
+left of where it belongs, by a different amount per sprite, and the result is a
+map whose furniture floats: it looks like a rendering problem and it is a
+placement one.
+
 **From the game's code: the ground.** A map is one painted image -- the earth,
 the platforms, the trees -- and the map file does not mention it. The scene names
 it by number and the ``Backgrounds`` actor turns that into ``Plat13.png``. It is
@@ -205,6 +213,10 @@ def _paste_terrain(
     picture = _picture(identifier, read)
     if picture is None:
         return False
+    # At the actor's stated position and not offset by its origin: the game
+    # adds this as an image instance rather than drawing it as the actor's own
+    # frame, so the origin of the two-pixel sprite it hangs off says nothing
+    # about where the picture goes.
     canvas.alpha_composite(picture, (actor.x, actor.y))
     drawn.terrain = PurePosixPath(identifier).name
     drawn.actors += 1
@@ -246,6 +258,7 @@ def _paste_actor(
         drawn.missing[actor.name] = f"{stem} is not packed"
         return
     frame = sheet.crop(Grid(animation.across, animation.down).boxes(sheet.size, 1)[0])
+    origin = (animation.origin_x, animation.origin_y)
     if actor.scale_x != 1.0 or actor.scale_y != 1.0:
         frame = frame.resize(
             (
@@ -253,9 +266,14 @@ def _paste_actor(
                 max(1, round(frame.height * actor.scale_y)),
             )
         )
+        # The origin is a point inside the frame, so it scales with it.
+        origin = (
+            round(origin[0] * actor.scale_x),
+            round(origin[1] * actor.scale_y),
+        )
     if actor.angle:
         frame = frame.rotate(-actor.angle, expand=True)
-    canvas.alpha_composite(frame, (actor.x, actor.y))
+    canvas.alpha_composite(frame, (actor.x - origin[0], actor.y - origin[1]))
     drawn.actors += 1
     drawn.drawn_as[actor.name] = animation.name
 
