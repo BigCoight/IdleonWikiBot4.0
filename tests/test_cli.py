@@ -204,9 +204,6 @@ class TestWithProposalsAndMarkdown:
         from conftest import fake_overrides
 
         from idleonwikibot.core.cli.logic import run
-        from idleonwikibot.repos.overrides import load
-        from idleonwikibot.repos.overrides import logic_inputs as logic_inputs_table
-        from idleonwikibot.repos.overrides import save_indexes as save_indexes_table
 
         # `logic_inputs` is the second kind of name `--with-proposals` shows,
         # so a decipher reads it too.
@@ -247,9 +244,19 @@ class TestWithProposalsAndMarkdown:
         try:
             assert run(args) == 0
         finally:
-            load.cache_clear()
-            save_indexes_table.cache_clear()
-            logic_inputs_table.cache_clear()
+            # Two things have to happen in this order, and naming three caches
+            # by hand did neither. Put the real overrides back *first*: clearing
+            # while the fake is still patched in leaves the next read to refill
+            # from it. Then clear *every* cached reader, not the three this test
+            # happens to know about -- `forget_everything_read` exists because
+            # the list only grows, and the readers left holding the fake are the
+            # ones nobody thought of. Leaking either way gives every later test
+            # in the process an override tree with one invented
+            # `OptionsListAccount` row and none of the real ones, which surfaces
+            # as `test_save_slots.py` failing on a `Holes` entry that is on disk
+            # -- and only when the two files land in the same worker.
+            monkeypatch.undo()
+            overrides.forget_everything_read()
 
         out = capsys.readouterr().out
         assert "WARNING" in out
