@@ -371,19 +371,82 @@ def test_a_scene_is_named_rather_than_shown(tmp_path: Path) -> None:
     assert preview.kind == "BINARY"
     assert not preview.is_image
     assert not preview.shows_companion
-    assert preview.note.startswith("xSpaceaaTown changed")
+    # The number, then the name -- `scene-78.mbs` and `scenes.mbs` differ by
+    # three characters and are a single scene and the table of all of them.
+    # Opening the entry with "Scene 78" is what tells the reader which is which.
+    assert preview.note.startswith("Scene 78, xSpaceaaTown.")
     assert "1,253 bytes before and 1,271 after" in preview.note
 
 
-def test_a_table_points_at_the_report_that_would_show_what_moved(tmp_path: Path) -> None:
-    # A change in `resources.mbs` is how a monster's sheet mapping moves.
-    old = [_asset("assets/data/resources.mbs", "BINARY", "r1")]
-    new = [_asset("assets/data/resources.mbs", "BINARY", "r2")]
+def test_an_unchanged_byte_count_is_not_printed_twice(tmp_path: Path) -> None:
+    # `scene-3.mbs` read "1,324 bytes before and 1,324 after" under a sentence
+    # saying it changed, and a reader who sees one number twice concludes the
+    # page is broken. Equal counts are a fact -- the file was rewritten at the
+    # same length -- and saying that is what the number is for.
+    old = [_asset("assets/data/scene-3.mbs", "BINARY", "s1", size=1324)]
+    new = [_asset("assets/data/scene-3.mbs", "BINARY", "s2", size=1324)]
     seed(tmp_path, "1.18", manifest=MANIFEST, assets=old)
     archive = seed(tmp_path, "1.19", manifest=MANIFEST, assets=new)
     context = views.changelog_context(archive, "1.18", "1.19")
 
-    assert context.asset_previews[0].report == ("the sprite report", "/sprites")
+    note = context.asset_previews[0].note
+    assert "Still 1,324 bytes, so the size did not move" in note
+    assert "1,324 bytes before" not in note
+
+
+def test_a_table_names_the_section_it_decodes_into(tmp_path: Path) -> None:
+    # `resources.mbs` and `scenes.mbs` both have a parser, so a note saying
+    # they have none is false -- and the reports it used to link to are naming
+    # worklists written from one capture that cannot say what moved between
+    # two. What can say is the section the table decodes into, compared by
+    # this same page's section 1.
+    manifest = {
+        "version": "1.19",
+        "sections": [
+            {"name": "_resources", "status": "extracted", "entries": 691},
+            {"name": "_scenes", "status": "extracted", "entries": 160},
+        ],
+    }
+    grown = {
+        "version": "1.19",
+        "sections": [
+            {"name": "_resources", "status": "extracted", "entries": 691},
+            {"name": "_scenes", "status": "extracted", "entries": 161},
+        ],
+    }
+    old = [
+        _asset("assets/data/resources.mbs", "BINARY", "r1"),
+        _asset("assets/data/scenes.mbs", "BINARY", "c1"),
+        _asset("assets/data/behaviors.mbs", "BINARY", "b1"),
+    ]
+    new = [
+        _asset("assets/data/resources.mbs", "BINARY", "r2"),
+        _asset("assets/data/scenes.mbs", "BINARY", "c2"),
+        _asset("assets/data/behaviors.mbs", "BINARY", "b2"),
+    ]
+    seed(tmp_path, "1.18", manifest=manifest, assets=old)
+    archive = seed(tmp_path, "1.19", manifest=grown, assets=new)
+    context = views.changelog_context(archive, "1.18", "1.19")
+    notes = {
+        Path(one.change.id).stem: one.note for one in context.asset_previews
+    }
+
+    # A section whose size moved quotes the counts the sections comparison
+    # itself reports, rather than counting them a second time.
+    assert "`_scenes` section" in notes["scenes"]
+    assert "160 entries before and 161 after" in notes["scenes"]
+    # One whose size did not still has its change reported there, inside a
+    # record -- which is a different sentence and not "no parser".
+    assert "`_resources` section" in notes["resources"]
+    assert "inside a record" in notes["resources"]
+    # And the one nothing decodes says so instead of pointing anywhere.
+    assert "Nothing here decodes it" in notes["behaviors"]
+    # And none of the three sends the reader anywhere. `/assets` and `/sprites`
+    # were not routes, so both anchors answered 404.
+    assert all(
+        one.note and "/assets" not in one.note and "/sprites" not in one.note
+        for one in context.asset_previews
+    )
 
 
 def test_a_picture_that_cannot_be_unpacked_names_the_remedy(tmp_path: Path) -> None:

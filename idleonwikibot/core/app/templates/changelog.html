@@ -97,7 +97,6 @@ comparisons could not be made -- see below for what each needs.</p>
     <p class="mono">{{ preview.change.describe() }}</p>
     {% if not preview.is_image %}<p class="tag">{{ preview.kind }}</p>{% endif %}
     {% if preview.note %}<p class="{{ 'warn' if preview.is_image else 'dim' }}">{{ preview.note }}</p>{% endif %}
-    {% if preview.report %}<p><a href="{{ preview.report[1] }}">{{ preview.report[0] }}</a></p>{% endif %}
   </figure>
 </div>
 {% endfor %}
