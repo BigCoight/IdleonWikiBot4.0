@@ -50,7 +50,7 @@ the three.
 from __future__ import annotations
 
 import json
-from dataclasses import dataclass, field
+from dataclasses import dataclass, field, replace
 from difflib import SequenceMatcher
 from typing import Any
 
@@ -78,6 +78,24 @@ ELEMENT_LIMIT = 4
 #: Characters of run-up kept before the first difference when a long value is
 #: windowed. Enough for a word or two of context to place the change.
 AROUND = 12
+
+#: How many containers deep a value is opened before what is left is printed
+#: as it stands. Four path segments: the field, a key inside its value, an
+#: element of a list, and that element's own field --
+#: `Drops -> Drops [3] -> Item`.
+#:
+#: **Measured before it was chosen**, over every changed field of four
+#: adjacent capture pairs -- 6,570 of them: **6,532 are scalars**, 5 are one
+#: container deep, 31 are two, and **2 reach three and nothing goes further**.
+#: Both of the two are `EnemyRepo.drops`, a monster's drop table: an object
+#: holding a list of drops, each of them an object.
+#:
+#: So this opens everything the archive holds and refuses the level below it.
+#: A container still unopened at the cap keeps its own line and is printed as
+#: the value it is. **The alternative is a wall**: arbitrary structure expanded
+#: to its leaves turns one changed row into a page, and a changelog nobody
+#: finishes reports nothing.
+VALUE_DEPTH = 3
 
 #: What separates a field from a field inside it. `Card data -> Display name`.
 PATH = " → "
@@ -110,6 +128,12 @@ class FieldLine:
     before: str
     after: str
     note: bool = False
+    #: The element's own fields, where this line covers a container that one
+    #: side has and the other has not. A drop a patch added is a whole object
+    #: on one side and nothing on the other, and cut to :data:`VALUE_LIMIT` it
+    #: comes out severed mid-key. Its fields are what a reader came for, so
+    #: they travel with the line and a renderer draws what it has room for.
+    inside: tuple[FieldLine, ...] = ()
 
 
 @dataclass(frozen=True, slots=True)
@@ -137,6 +161,32 @@ class RowLine:
         if self.title and self.title != self.key:
             return f"{self.title}  ({self.key})"
         return self.key
+
+    @property
+    def groups(self) -> tuple[tuple[str, tuple[FieldLine, ...]], ...]:
+        """This row's fields under the first segment of their own paths.
+
+        `Ancientfish` changed in `Details`, `Drops` and `Map data`, and its
+        twelve field lines all begin with one of those three words. Reading
+        the same word twelve times is reading the label instead of the value,
+        so the word goes up once and the lines under it keep the rest.
+
+        A field with no path keeps its whole label and groups under `""`,
+        which a renderer draws with no heading: it is a field of the row
+        itself rather than a field inside one of the row's values.
+
+        The grouping is the path, so it is content and not layout -- what a
+        field is called and what it sits inside are the same fact. Order is
+        the order the fields came in, which is the model's declaration order.
+        """
+        found: dict[str, list[FieldLine]] = {}
+        for one in self.fields:
+            head, sep, rest = one.label.partition(PATH)
+            where = head if sep else ""
+            found.setdefault(where, []).append(
+                replace(one, label=rest) if sep else one
+            )
+        return tuple((where, tuple(lines)) for where, lines in found.items())
 
 
 @dataclass(frozen=True, slots=True)
@@ -304,6 +354,24 @@ class PatchPages:
             (one for one in self.pages if one.kind == kind and one.slug == slug), None
         )
 
+    @property
+    def by_category(self) -> tuple[tuple[str, tuple[Page, ...]], ...]:
+        """The data pages under the category each repository declares.
+
+        `RepoDiff.category` is the world tree the repositories are registered
+        in -- `Enemies`, `Item`, `Worlds/6` -- and the comparison already comes
+        out in it, so this groups rather than sorts and a category keeps the
+        place the registry gives it.
+
+        Sixteen repositories changed on 1.20b -> 1.20d across seven categories;
+        all 165 changing is what the grouping is for. Logic pages have no
+        category: a rule function is not registered in the world tree.
+        """
+        found: dict[str, list[Page]] = {}
+        for one in self.data:
+            found.setdefault(one.category, []).append(one)
+        return tuple((where, tuple(pages)) for where, pages in found.items())
+
 
 # ----------------------------------------------------------------------
 # the data side
@@ -353,7 +421,9 @@ def _cut(text: str, start: int) -> str:
     return f"{head}{body[: VALUE_LIMIT - len(head) - len(tail)]}{tail}"
 
 
-def _value_lines(label: str, before: Any, after: Any) -> list[FieldLine]:
+def _value_lines(
+    label: str, before: Any, after: Any, depth: int = 0
+) -> list[FieldLine]:
     """One changed field, as the lines it takes to say what changed inside it.
 
     A field whose value is a container announced its own change without
@@ -361,27 +431,79 @@ def _value_lines(label: str, before: Any, after: Any) -> list[FieldLine]:
     list both printed the same prefix on both sides. So the difference is
     looked for *inside* the value -- the field path for an object, the index
     for a list -- and only the leaf that moved is printed.
+
+    Args:
+        depth: How many containers have been opened above this one. At
+            :data:`VALUE_DEPTH` the value is printed as it stands rather than
+            opened further -- see what was measured there.
     """
-    if isinstance(before, dict) and isinstance(after, dict):
-        return _inside(label, before, after)
-    if isinstance(before, list) and isinstance(after, list):
-        return _elements(label, before, after)
+    if depth < VALUE_DEPTH:
+        if isinstance(before, dict) and isinstance(after, dict):
+            return _inside(label, before, after, depth)
+        if isinstance(before, list) and isinstance(after, list):
+            return _elements(label, before, after, depth)
     was, now = _windowed(before, after)
-    return [FieldLine(label=label, before=was, after=now)]
+    return [
+        FieldLine(
+            label=label,
+            before=was,
+            after=now,
+            inside=_one_sided(label, before, after),
+        )
+    ]
 
 
-def _inside(label: str, before: dict[str, Any], after: dict[str, Any]) -> list[FieldLine]:
+def _one_sided(label: str, before: Any, after: Any) -> tuple[FieldLine, ...]:
+    """An object one side has and the other has not, as its own fields.
+
+    A list element a patch added or removed has nothing to compare against, so
+    the recursion above stops at it and prints the whole element -- and cut to
+    :data:`VALUE_LIMIT` that comes out severed mid-key. What it *is* is the
+    only thing there is to say about it, which is decision 165's argument about
+    a new row, one level down.
+
+    **One level and no further.** These fields are the deepest thing the
+    archive holds (see :data:`VALUE_DEPTH`), and a container among them keeps
+    its own value rather than being opened again.
+
+    Each carries its bare field name, not the path: it is *inside* the line
+    above it, which already spells the path out, and a renderer that draws
+    both would print `Sources [1]` twice on one line.
+
+    Fields it has no value for are left out, for the reason a new row's are:
+    a drop nobody linked to a quest carrying a null `questLink` is not news.
+    """
+    body = before if isinstance(before, dict) else after
+    if not isinstance(body, dict) or isinstance(before, dict) == isinstance(after, dict):
+        return ()
+    gone = isinstance(before, dict)
+    return tuple(
+        FieldLine(
+            label=words(key),
+            before=_short(body[key]) if gone else ABSENT,
+            after=ABSENT if gone else _short(body[key]),
+        )
+        for key in body
+        if body[key] not in (None, "", [], {})
+    )
+
+
+def _inside(
+    label: str, before: dict[str, Any], after: dict[str, Any], depth: int = 0
+) -> list[FieldLine]:
     """A nested object, as the paths of the fields that moved inside it."""
     found: list[FieldLine] = []
     for key in sorted(set(before) | set(after)):
         was, now = before.get(key, MISSING), after.get(key, MISSING)
         if was == now and was is not MISSING and now is not MISSING:
             continue
-        found.extend(_value_lines(f"{label}{PATH}{words(key)}", was, now))
+        found.extend(_value_lines(f"{label}{PATH}{words(key)}", was, now, depth + 1))
     return found
 
 
-def _elements(label: str, before: list[Any], after: list[Any]) -> list[FieldLine]:
+def _elements(
+    label: str, before: list[Any], after: list[Any], depth: int = 0
+) -> list[FieldLine]:
     """A list, as the indices that moved.
 
     Matched with :class:`SequenceMatcher` rather than position for position.
@@ -405,7 +527,7 @@ def _elements(label: str, before: list[Any], after: list[Any]) -> list[FieldLine
     found = [
         line
         for index, old, new in moved[:ELEMENT_LIMIT]
-        for line in _value_lines(f"{label} [{index}]", old, new)
+        for line in _value_lines(f"{label} [{index}]", old, new, depth + 1)
     ]
     if len(moved) > ELEMENT_LIMIT:
         rest = len(moved) - ELEMENT_LIMIT

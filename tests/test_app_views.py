@@ -2,14 +2,18 @@
 
 from __future__ import annotations
 
+import ast
 import gzip
+import io
 import json
 from pathlib import Path
 from typing import Any
+from unittest import mock
 
 import pytest
 
 from idleonwikibot.core.app import views
+from idleonwikibot.core.diff.presentation import words
 from idleonwikibot.core.store.archive import Archive, MissingArtefact
 from idleonwikibot.core.store.blobs import ImageCache
 from idleonwikibot.core.store.entry import Artefact, VersionEntry
@@ -303,6 +307,29 @@ class TestTheBrowsersDefaultToTheNewestBuild:
         assert [c.label for c in choices] == ["1.20b", "1.20", "1.19"]
         assert choices[0].newest
 
+    def test_every_picker_lists_the_newest_build_first(self, tmp_path: Path) -> None:
+        # All four of them, off the one function they now share. The default
+        # version was fixed to build order when it was found; the four pickers
+        # beside it were missed and stayed in capture order for four releases.
+        archive = self._archive(tmp_path)
+        for one in ("1.19", "1.20", "1.20b"):
+            directory = archive.directory(
+                next(e for e in archive.entries() if e.label == one)
+            )
+            (directory / Artefact.DATA.filename).write_text("{}", encoding="utf-8")
+            (directory / Artefact.ASSETS.filename).write_text("[]", encoding="utf-8")
+            (directory / Artefact.MANIFEST.filename).write_text(
+                json.dumps(MANIFEST), encoding="utf-8"
+            )
+        expected = ["1.20b", "1.20", "1.19"]
+        assert [v.label for v in views.picker_versions(archive)] == expected
+        changelog = views.changelog_context(archive, "1.19", "1.20b")
+        assert [v.label for v in changelog.versions] == expected
+        rules = views.rule_browser_context(archive, "1.20b")
+        assert [v.label for v in rules.versions] == expected
+        data = views.data_browser_context(archive, "1.20b", None)
+        assert [v.label for v in data.versions] == expected
+
     def test_releases_group_by_the_base_the_bundles_state(
         self, tmp_path: Path
     ) -> None:
@@ -311,6 +338,263 @@ class TestTheBrowsersDefaultToTheNewestBuild:
         found = views.releases(self._archive(tmp_path))
         assert [(r.base, r.count) for r in found] == [("1.20", 2), ("1.19", 1)]
         assert found[0].newest.label == "1.20b"
+
+
+# ----------------------------------------------------------------------
+# the third pane
+
+
+def _real_png(size: tuple[int, int], colour: tuple[int, int, int, int]) -> bytes:
+    """A picture Pillow can actually open, unlike `PNG_BYTES`.
+
+    `PNG_BYTES` is a header and an IHDR -- enough for `png_dimensions`, which
+    is all `_viewable` needs, and not enough to decode.
+    """
+    from PIL import Image
+
+    out = io.BytesIO()
+    Image.new("RGBA", size, colour).save(out, format="PNG")
+    return out.getvalue()
+
+
+def _redrawn(
+    tmp_path: Path,
+    monkeypatch: pytest.MonkeyPatch,
+    was: bytes,
+    now: bytes,
+) -> views.AssetPreview:
+    """One redrawn picture, previewed off a temporary archive."""
+    monkeypatch.setattr(views, "image_cache", lambda: ImageCache(tmp_path / "cache"))
+    old = [_asset("assets/data/Thing.png", "IMAGE", "ee11")]
+    new = [_asset("assets/data/Thing.png", "IMAGE", "ff22")]
+    seed(tmp_path, "1.18", manifest=MANIFEST, assets=old)
+    archive = seed(tmp_path, "1.19", manifest=MANIFEST, assets=new)
+    archive.blobs.add("ee11", ".png", gzip.compress(was))
+    archive.blobs.add("ff22", ".png", gzip.compress(now))
+    return views.changelog_context(archive, "1.18", "1.19").asset_previews[0]
+
+
+def test_a_same_size_pair_gets_a_third_pane_and_a_count(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    # The two panes above say a picture was redrawn and nothing about what the
+    # artist did to it. On `sprite-32-0.png` that is 134 changed pixels in a
+    # 390x650 sheet, which nobody finds by looking at two copies of the sheet.
+    preview = _redrawn(
+        tmp_path,
+        monkeypatch,
+        _real_png((4, 4), (0, 0, 0, 255)),
+        _real_png((4, 4), (255, 255, 255, 255)),
+    )
+    assert preview.aligned
+    assert preview.diff_src == "/diff/ee11/ff22.png"
+    assert "16 of 16 pixels differ" in preview.pixels
+
+
+def test_a_resized_pair_says_it_cannot_be_aligned_and_shows_nothing(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    """The picture does not lie.
+
+    Stretching one side to match draws a difference across the whole picture,
+    and a diff that is wrong everywhere is worse than none because it looks
+    like an answer. One redrawn pair in nineteen on 1.20b -> 1.20d is resized
+    and it must not be the one that lies.
+    """
+    preview = _redrawn(
+        tmp_path,
+        monkeypatch,
+        _real_png((4, 4), (0, 0, 0, 255)),
+        _real_png((6, 6), (0, 0, 0, 255)),
+    )
+    assert not preview.aligned
+    assert preview.diff_src is None
+    assert "4x4" in preview.pixels and "6x6" in preview.pixels
+
+
+def test_a_pair_with_only_one_side_here_gets_no_pane_and_no_claim(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    # `aligned` stays True: nothing was found to be unalignable, there is
+    # simply nothing to compare. Saying "cannot be aligned" here would be a
+    # different and wrong reason.
+    monkeypatch.setattr(views, "image_cache", lambda: ImageCache(tmp_path / "cache"))
+    old = [_asset("assets/data/Thing.png", "IMAGE", "ee11")]
+    new = [_asset("assets/data/Thing.png", "IMAGE", "ff22")]
+    seed(tmp_path, "1.18", manifest=MANIFEST, assets=old)
+    archive = seed(tmp_path, "1.19", manifest=MANIFEST, assets=new)
+    archive.blobs.add("ff22", ".png", gzip.compress(_real_png((4, 4), (0, 0, 0, 255))))
+    preview = views.changelog_context(archive, "1.18", "1.19").asset_previews[0]
+    assert preview.diff_src is None
+    assert preview.pixels == ""
+    assert preview.aligned
+
+
+def test_a_files_name_heads_its_entry_and_cannot_wrap_below_its_pictures(
+    tmp_path: Path,
+) -> None:
+    """The name was a third column beside the two pictures.
+
+    `.side-by-side` wraps, so below about 754px the name dropped underneath
+    them -- where it reads as belonging to the entry above it. A title in the
+    markup above the pictures cannot land below them at any width, which is
+    why this is checked on the order of the document rather than on a
+    stylesheet: a rule can be overridden and a parent cannot follow its child.
+    """
+    from idleonwikibot.core.app.server import _env
+
+    old = [_asset("assets/data/Thing.png", "IMAGE", "p1")]
+    new = [_asset("assets/data/Thing.png", "IMAGE", "p2")]
+    seed(tmp_path, "1.18", manifest=MANIFEST, assets=old)
+    archive = seed(tmp_path, "1.19", manifest=MANIFEST, assets=new)
+    context = views.changelog_context(archive, "1.18", "1.19")
+    html = str(_env.get_template("changelog.html").render(context=context))
+
+    entry = html[html.index('<figure class="redrawn">') :]
+    name = entry.index("assets/data/Thing.png")
+    pictures = entry.index('<div class="side-by-side">')
+    assert name < pictures
+
+
+# ----------------------------------------------------------------------
+# a rule, drawn in its kinds
+
+
+def test_the_key_has_a_row_for_every_kind() -> None:
+    """Add a member to `Kind` and the key gains it, or this fails.
+
+    `Kind` has seventeen members and the page had no key at all, so three
+    colour systems shared it and nothing said which was which. A key that
+    lists sixteen of seventeen is worse than none: the reader concludes the
+    seventeenth colour means nothing.
+    """
+    from idleonwikibot.core.logic.highlight import Kind
+
+    key = views.colour_key()
+    assert len(key) == len(Kind)
+    assert [one.name for one in key] == [words(kind.value) for kind in Kind]
+    assert all(one.what for one in key)
+
+
+def test_a_kind_with_nothing_written_about_it_raises() -> None:
+    # Fail loudly. A kind the classifier draws and the key does not describe
+    # is a colour on the page that nothing explains, and the enum is the one
+    # place that can notice.
+    from idleonwikibot.core.logic.highlight import Kind
+
+    with mock.patch.dict(views.KIND_WORDS, clear=True):
+        views.KIND_WORDS[Kind.KEYWORD] = ("only this one", "if")
+        with pytest.raises(KeyError):
+            views.colour_key()
+
+
+def test_every_sample_in_the_key_really_is_its_own_kind() -> None:
+    # The swatch is drawn by the same classifier the rule above it went
+    # through, never by a colour typed in a second time. A sample that
+    # stopped classifying as its kind would show the reader a colour and
+    # label it with a different one.
+    from idleonwikibot.core.logic.highlight import Kind, classify
+
+    for kind in Kind:
+        sample = views.KIND_WORDS[kind][1]
+        assert any(piece.kind is kind for piece in classify(sample)), (
+            f"{kind.value}'s sample {sample!r} does not classify as {kind.value}"
+        )
+
+
+def test_a_marked_rule_is_highlighted_by_the_same_classifier() -> None:
+    """The changelog's extract was plain text, and it is where a rule is read.
+
+    The diff stripe carried the only colour on it. This is `classify` and
+    `to_app` -- the rule browser's own two functions -- so there is no second
+    answer to what a token is.
+    """
+    from idleonwikibot.core.diff.whole import MarkedRow, MarkedSpan
+
+    rows = (
+        MarkedRow(spans=(MarkedSpan("same", "return save.Meals * 2"),)),
+        MarkedRow(spans=(MarkedSpan("added", "  + cache.DNSM"),)),
+    )
+    html = views.marked_rule_html(rows, None)
+    assert '<span class="tok-save">save.Meals</span>' in html
+    assert '<span class="tok-cache">cache.DNSM</span>' in html
+    # The mark wraps the kinds rather than replacing them: the run is still
+    # made of tokens and they are still what they are.
+    assert '<span class="added"><span class="tok-plain"' not in html
+    assert '<span class="added">' in html
+    assert '<span class="line line-added">' in html
+    assert '<span class="line line-same">' in html
+
+
+def test_what_moved_and_what_a_token_is_are_said_differently() -> None:
+    """A green token must not read as an added line.
+
+    Three colour systems share this page -- the diff, the kinds, and a
+    changed pixel beside a redrawn picture. The marks own weight, slant,
+    strikethrough, a wash and a gutter; the kinds own the colour of the text.
+    `.added` used to carry `color: var(--safe)`, which is a green a token can
+    also be.
+    """
+    css = (
+        Path(views.__file__).parent / "templates" / "base.html"
+    ).read_text(encoding="utf-8")
+    # The three marks themselves. `.elided` is deliberately outside this: it
+    # is the "N unchanged lines" placeholder, not a run of the rule.
+    marks = css[css.index(".marked-rule .added") : css.index(".marked-rule .elided")]
+    assert "color:" not in marks, "a mark took a text colour, which a kind owns"
+    # What they take instead: a wash, weight, slant, strikethrough.
+    assert "background: var(--safe-bg)" in marks
+    assert "font-weight" in marks and "font-style" in marks
+    assert "text-decoration: line-through" in marks
+    # And a gutter down the line, which is how a change is found in a 76-line
+    # rule without reading a character of it.
+    assert "border-left-color: var(--safe)" in css
+    assert "border-left-color: var(--danger)" in css
+
+
+def test_a_table_read_in_the_changelog_reaches_the_same_place(
+    tmp_path: Path,
+) -> None:
+    # The same destination the rule browser links to, from the same call.
+    # Two surfaces drawing one rule that reach different places is two
+    # answers to where a section lives.
+    from idleonwikibot.core.diff.whole import MarkedRow, MarkedSpan
+
+    archive = seed(tmp_path, "1.19", manifest=MANIFEST)
+    where = views._section_destination(archive.by_label("1.19"))
+    rows = (MarkedRow(spans=(MarkedSpan("same", "CustomLists.TalentIconNames"),)),)
+    html = views.marked_rule_html(rows, where)
+    assert 'href="/data?version=1.19&amp;section=TalentIconNames"' in html
+
+
+def test_no_page_in_the_app_asks_the_archive_in_capture_order() -> None:
+    """The fifth picker is caught before anybody opens it.
+
+    Four call sites were on `archive.entries()` -- capture order -- while
+    `_default_version` beside them had been moved to build order, so every
+    picker in the app listed the two newest builds at the bottom under `1.00`.
+    Nothing failed, because capture order is a real order and a list in it
+    looks like a list.
+
+    So `views.picker_versions` is the app's one answer to *what order are the
+    captures in*, and this refuses a second. Matched on the call in the syntax
+    tree rather than on the text, so the sentence in `_default_version`'s
+    docstring recording the defect stays readable.
+    """
+    app = Path(views.__file__).parent
+    offending = [
+        f"{path.name}:{node.lineno}"
+        for path in sorted(app.rglob("*.py"))
+        for node in ast.walk(ast.parse(path.read_text(encoding="utf-8")))
+        if isinstance(node, ast.Call)
+        and isinstance(node.func, ast.Attribute)
+        and node.func.attr == "entries"
+    ]
+    assert offending == [], (
+        f"{offending} calls Archive.entries(). Every list of captures the app "
+        f"shows a person goes through views.picker_versions, which is build "
+        f"order; a count taken off that list is the same count."
+    )
 
 
 def _asset(path: str, kind: str, digest: str, size: int = 100) -> dict[str, Any]:
@@ -371,19 +655,82 @@ def test_a_scene_is_named_rather_than_shown(tmp_path: Path) -> None:
     assert preview.kind == "BINARY"
     assert not preview.is_image
     assert not preview.shows_companion
-    assert preview.note.startswith("xSpaceaaTown changed")
+    # The number, then the name -- `scene-78.mbs` and `scenes.mbs` differ by
+    # three characters and are a single scene and the table of all of them.
+    # Opening the entry with "Scene 78" is what tells the reader which is which.
+    assert preview.note.startswith("Scene 78, xSpaceaaTown.")
     assert "1,253 bytes before and 1,271 after" in preview.note
 
 
-def test_a_table_points_at_the_report_that_would_show_what_moved(tmp_path: Path) -> None:
-    # A change in `resources.mbs` is how a monster's sheet mapping moves.
-    old = [_asset("assets/data/resources.mbs", "BINARY", "r1")]
-    new = [_asset("assets/data/resources.mbs", "BINARY", "r2")]
+def test_an_unchanged_byte_count_is_not_printed_twice(tmp_path: Path) -> None:
+    # `scene-3.mbs` read "1,324 bytes before and 1,324 after" under a sentence
+    # saying it changed, and a reader who sees one number twice concludes the
+    # page is broken. Equal counts are a fact -- the file was rewritten at the
+    # same length -- and saying that is what the number is for.
+    old = [_asset("assets/data/scene-3.mbs", "BINARY", "s1", size=1324)]
+    new = [_asset("assets/data/scene-3.mbs", "BINARY", "s2", size=1324)]
     seed(tmp_path, "1.18", manifest=MANIFEST, assets=old)
     archive = seed(tmp_path, "1.19", manifest=MANIFEST, assets=new)
     context = views.changelog_context(archive, "1.18", "1.19")
 
-    assert context.asset_previews[0].report == ("the sprite report", "/sprites")
+    note = context.asset_previews[0].note
+    assert "Still 1,324 bytes, so the size did not move" in note
+    assert "1,324 bytes before" not in note
+
+
+def test_a_table_names_the_section_it_decodes_into(tmp_path: Path) -> None:
+    # `resources.mbs` and `scenes.mbs` both have a parser, so a note saying
+    # they have none is false -- and the reports it used to link to are naming
+    # worklists written from one capture that cannot say what moved between
+    # two. What can say is the section the table decodes into, compared by
+    # this same page's section 1.
+    manifest = {
+        "version": "1.19",
+        "sections": [
+            {"name": "_resources", "status": "extracted", "entries": 691},
+            {"name": "_scenes", "status": "extracted", "entries": 160},
+        ],
+    }
+    grown = {
+        "version": "1.19",
+        "sections": [
+            {"name": "_resources", "status": "extracted", "entries": 691},
+            {"name": "_scenes", "status": "extracted", "entries": 161},
+        ],
+    }
+    old = [
+        _asset("assets/data/resources.mbs", "BINARY", "r1"),
+        _asset("assets/data/scenes.mbs", "BINARY", "c1"),
+        _asset("assets/data/behaviors.mbs", "BINARY", "b1"),
+    ]
+    new = [
+        _asset("assets/data/resources.mbs", "BINARY", "r2"),
+        _asset("assets/data/scenes.mbs", "BINARY", "c2"),
+        _asset("assets/data/behaviors.mbs", "BINARY", "b2"),
+    ]
+    seed(tmp_path, "1.18", manifest=manifest, assets=old)
+    archive = seed(tmp_path, "1.19", manifest=grown, assets=new)
+    context = views.changelog_context(archive, "1.18", "1.19")
+    notes = {
+        Path(one.change.id).stem: one.note for one in context.asset_previews
+    }
+
+    # A section whose size moved quotes the counts the sections comparison
+    # itself reports, rather than counting them a second time.
+    assert "`_scenes` section" in notes["scenes"]
+    assert "160 entries before and 161 after" in notes["scenes"]
+    # One whose size did not still has its change reported there, inside a
+    # record -- which is a different sentence and not "no parser".
+    assert "`_resources` section" in notes["resources"]
+    assert "inside a record" in notes["resources"]
+    # And the one nothing decodes says so instead of pointing anywhere.
+    assert "Nothing here decodes it" in notes["behaviors"]
+    # And none of the three sends the reader anywhere. `/assets` and `/sprites`
+    # were not routes, so both anchors answered 404.
+    assert all(
+        one.note and "/assets" not in one.note and "/sprites" not in one.note
+        for one in context.asset_previews
+    )
 
 
 def test_a_picture_that_cannot_be_unpacked_names_the_remedy(tmp_path: Path) -> None:

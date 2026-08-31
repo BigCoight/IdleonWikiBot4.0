@@ -280,6 +280,8 @@ Bare `pytest` runs everything. Two markers subtract and only when asked:
 - **[docs/commands.md](docs/commands.md)** — every command and every argument,
   25 of them. Generated from the parser by `commands --write`, so it is the one
   page that cannot go stale.
+- [docs/app.md](docs/app.md) — the local app: how to start it, what each page
+  shows, every route it answers, and which two of them write.
 - [docs/architecture.md](docs/architecture.md) — how the pieces fit together, and
   why.
 - [docs/adding-a-data-type.md](docs/adding-a-data-type.md) — the workflow for

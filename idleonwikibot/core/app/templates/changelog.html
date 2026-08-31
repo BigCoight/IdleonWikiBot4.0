@@ -1,6 +1,19 @@
 {% extends "base.html" %}
 {% block title %}Changelog {{ context.changelog.heading() }}{% endblock %}
 {% block content %}
+{#
+  The index of one patch. Every section here is drawn from the comparison's
+  own `result` -- `SectionDiff`, `ExportDiff` through `PatchPages`, `LogicDiff`
+  and `AssetDiff`. `Comparison.body` is the same four comparisons already
+  flattened to text for a terminal, and it is left to the CLI: the changelog
+  has to stay renderable without a server, so the structure is what the three
+  renderers share and the string is one of the three.
+
+  The art section and the redrawn side-by-sides are one section and not two.
+  They used to list the same thirty files twice -- once in the flattened body
+  and once as pictures -- which is a restatement a reader has to check against
+  itself.
+#}
 <h1>{{ context.changelog.heading() }}</h1>
 
 <form method="get" action="/changelog">
@@ -24,21 +37,86 @@ comparisons could not be made -- see below for what each needs.</p>
 
 {% set pair = "old=" ~ context.changelog.old.label ~ "&new=" ~ context.changelog.new.label %}
 
+{% macro folded(title, rows) %}
+{# A list that can be four entries or seventy-nine. Folded, with its count in
+   the summary, so the page has one shape whatever the patch brought. An empty
+   one is drawn anyway and says "none": a comparison that found nothing and a
+   comparison that could not be made are different answers, and leaving the
+   empty one out would make them look alike. #}
+<details class="listing">
+  <summary>{{ title }} <span class="tally">{{ rows|length }}</span></summary>
+  {% if rows %}<ul class="mono">{% for row in rows %}<li>{{ row }}</li>{% endfor %}</ul>
+  {% else %}<p class="dim">none</p>{% endif %}
+</details>
+{% endmacro %}
+
 {% for comparison in context.changelog.comparisons %}
-{% if comparison.made and comparison.artefact.value == "data" %}
-  <h2>Data</h2>
-  <p><strong>{{ context.pages.data|length }}</strong> of {{ context.pages.repositories }} repositories changed.</p>
+{% if not comparison.made %}
+  <h2>{{ comparison.title }}</h2>
+  <p class="warn">{{ comparison.body }}</p>
+
+{% elif comparison.artefact.value == "manifest" %}
+  {% set sections = comparison.result %}
+  <h2 id="sections">Sections</h2>
+  <p>What the bundle gained or lost. <strong>{{ sections.added|length }}</strong> new,
+    <strong>{{ sections.removed|length }}</strong> gone,
+    <strong>{{ sections.newly_failing|length }}</strong> newly failing,
+    <strong>{{ sections.resized|length }}</strong> changed size.</p>
+  {% if sections.same_build %}
+  <p class="warn">Both manifests carry sha256 {{ sections.same_build[:12] }}, so this compares one build against itself.</p>
+  {% endif %}
+  {% if sections.provenance %}
+  <p class="dim">The manifests were extracted as {{ sections.provenance[0] }} and {{ sections.provenance[1] }}.</p>
+  {% endif %}
+  {{ folded("New sections", sections.added) }}
+  {{ folded("Sections gone", sections.removed) }}
+  {{ folded("Newly failing", sections.newly_failing|map("join", " -- ")|list) }}
+  {{ folded("Now working", sections.newly_working) }}
+  {% if sections.resized %}
+  <div class="scrolls">
   <table>
-    <tr><th>Repository</th><th>Where</th><th>What changed</th></tr>
-    {% for page in context.pages.data %}
-    <tr>
-      <td><a href="/changelog/{{ page.kind }}/{{ page.slug }}?{{ pair }}">{{ page.title }}</a></td>
-      <td class="dim">{{ page.category }}</td>
-      <td>{{ page.summary }}</td>
-    </tr>
+    <tr><th>Section</th><th>Was</th><th>Is now</th><th></th></tr>
+    {% for name, was, now in sections.resized %}
+    <tr><td class="mono">{{ name }}</td><td class="mono">{{ "{:,}".format(was) }}</td>
+      <td class="mono">{{ "{:,}".format(now) }}</td>
+      <td class="mono dim">{{ "%+d"|format(now - was) }}</td></tr>
     {% endfor %}
   </table>
-{% elif comparison.made and comparison.artefact.value == "rules" %}
+  </div>
+  {% endif %}
+
+{% elif comparison.artefact.value == "data" %}
+  <h2>Data</h2>
+  <p><strong>{{ context.pages.data|length }}</strong> of {{ context.pages.repositories }} repositories changed.</p>
+  {% if context.pages.data %}
+  {#
+    One tab per category, which is the world tree the repositories are
+    registered in. Radio inputs and labels, no script: the labels are pulled
+    to the top by `order`, so any number of categories forms the bar and no
+    rule in the stylesheet has to know a category's name. The input keeps its
+    place in the tab order, so the arrow keys move between tabs the way they
+    do in every other radio group.
+  #}
+  <div class="tabs">
+    {% for where, pages in context.pages.by_category %}
+    <input type="radio" name="category" id="cat-{{ loop.index }}"{% if loop.first %} checked{% endif %}>
+    <label for="cat-{{ loop.index }}">{{ where or "Uncategorised" }} <span class="tally">{{ pages|length }}</span></label>
+    <section>
+      <table>
+        <tr><th>Repository</th><th>What changed</th></tr>
+        {% for page in pages %}
+        <tr>
+          <td><a href="/changelog/{{ page.kind }}/{{ page.slug }}?{{ pair }}">{{ page.title }}</a></td>
+          <td>{{ page.summary }}</td>
+        </tr>
+        {% endfor %}
+      </table>
+    </section>
+    {% endfor %}
+  </div>
+  {% endif %}
+
+{% elif comparison.artefact.value == "rules" %}
   <h2>Logic</h2>
   <p><strong>{{ context.pages.logic|length }}</strong> functions changed, {{ context.pages.unchanged_rules }} rules unchanged.
   {{ context.pages.read }} of {{ context.pages.read + context.pages.raw + context.pages.whole }} changes read as prose{% if context.pages.whole %}, {{ context.pages.whole }} in rules shown whole{% endif %}.</p>
@@ -51,87 +129,143 @@ comparisons could not be made -- see below for what each needs.</p>
     </tr>
     {% endfor %}
   </table>
+
+{% elif comparison.artefact.value == "assets" %}
+  {% set art = comparison.result %}
+  <h2>Art</h2>
+  {% if not art.hashed %}
+  <p class="warn">No content hashes on one side, so redrawn art cannot be detected -- only files that appeared, vanished or resized.</p>
+  {% elif not art.image_hashed %}
+  <p class="warn">No picture hashes on one side, so a file the game merely recompressed cannot be told from one an artist redrew. Both are reported as redrawn.</p>
+  {% endif %}
+  <p><strong>{{ art.added|length }}</strong> new,
+    <strong>{{ art.removed|length }}</strong> gone,
+    <strong>{{ art.redrawn|length }}</strong> redrawn,
+    {{ "{:,}".format(art.unchanged) }} unchanged.</p>
+  {{ folded("New art", art.added|map(attribute="id")|list) }}
+  {{ folded("Art gone", art.removed|map(attribute="id")|list) }}
+  {% if art.image_hashed %}
+  {{ folded("Repacked -- same picture, different bytes", art.repacked|map(attribute="id")|list) }}
+  {% endif %}
+  {{ folded("Resized -- no hash to confirm", art.resized|map(attribute="id")|list) }}
+  {% set families = art.by_family() | selectattr("1", "gt", 1) | list %}
+  {% if families %}
+  <table>
+    <tr><th>Family</th><th>Files changed</th></tr>
+    {% for name, count in families %}
+    <tr><td class="mono">{{ name }}</td><td class="mono">{{ count }}</td></tr>
+    {% endfor %}
+  </table>
+  {% endif %}
+
+  <h3>Redrawn, side by side</h3>
+  {% if not context.asset_previews %}
+  <p class="dim">Nothing redrawn between these two captures.</p>
+  {% else %}
+  {% set pictures = context.asset_previews|selectattr("is_image")|list %}
+  <p>{{ context.asset_previews|length }} redrawn file(s), of which
+    {{ pictures|length }} {{ "is a picture" if pictures|length == 1 else "are pictures" }}.
+    A file that is not a picture says what changed instead of showing a slot that cannot fill.</p>
+  {% for preview in context.asset_previews %}
+  {#
+    The file's name is the entry's title and sits above its own pictures. It
+    was a third column beside them, and below about 754px the row wrapped and
+    dropped the name under the pictures -- where it reads as belonging to the
+    entry above it. A title above cannot wrap below the thing it titles.
+  #}
+  <figure class="redrawn">
+    <figcaption>
+      <span class="redrawn-name mono">{{ preview.change.describe() }}</span>
+      {% if not preview.is_image %}<span class="tag">{{ preview.kind }}</span>{% endif %}
+    </figcaption>
+    {% if preview.is_image or preview.shows_companion %}
+    <div class="side-by-side">
+      <figure>
+        {% if preview.old_viewable %}
+        <button type="button" class="zoom" data-src="{{ preview.old_src }}"
+                data-label="{{ preview.change.id }} -- {{ context.changelog.old.label }}">
+          <img src="{{ preview.old_src }}" alt="{{ preview.change.id }} ({{ context.changelog.old.label }})">
+        </button>
+        {% else %}<p class="dim mono">no copy of the older one here</p>{% endif %}
+        <figcaption>{{ context.changelog.old.label }}</figcaption>
+      </figure>
+      <figure>
+        {% if preview.new_viewable %}
+        <button type="button" class="zoom" data-src="{{ preview.new_src }}"
+                data-label="{{ preview.change.id }} -- {{ context.changelog.new.label }}">
+          <img src="{{ preview.new_src }}" alt="{{ preview.change.id }} ({{ context.changelog.new.label }})">
+        </button>
+        {% else %}<p class="dim mono">no copy of the newer one here</p>{% endif %}
+        <figcaption>{{ context.changelog.new.label }}</figcaption>
+      </figure>
+      {#
+        The third pane. The two above say a picture was redrawn and nothing
+        about what the artist did to it -- 134 changed pixels in a 390x650
+        sheet is not something anybody finds by looking at two copies of the
+        sheet. A pair that is not the same size gets no pane and says so:
+        stretching one side to match would draw a difference across the whole
+        picture, which is a wrong answer that looks like an answer.
+      #}
+      {% if preview.diff_src %}
+      <figure>
+        <button type="button" class="zoom" data-src="{{ preview.diff_src }}"
+                data-label="{{ preview.change.id }} -- what changed">
+          <img src="{{ preview.diff_src }}" alt="Changed pixels of {{ preview.change.id }}">
+        </button>
+        <figcaption>what changed</figcaption>
+      </figure>
+      {% elif not preview.aligned %}
+      <figure class="cannot-align">
+        <p class="warn">Cannot be aligned.</p>
+        <p class="dim">{{ preview.pixels }}</p>
+        <figcaption>what changed</figcaption>
+      </figure>
+      {% endif %}
+    </div>
+    {% if preview.pixels and preview.aligned %}
+    <p class="dim mono">{{ preview.pixels }}</p>
+    {% endif %}
+    {% endif %}
+    {% if preview.note %}<p class="{{ 'warn' if preview.is_image else 'dim' }}">{{ preview.note }}</p>{% endif %}
+  </figure>
+  {% endfor %}
+
+  <dialog id="zoom">
+    <form method="dialog"><button type="submit" autofocus>Close</button></form>
+    <img id="zoom-img" alt="">
+    <p class="mono dim" id="zoom-label"></p>
+  </dialog>
+  <script>
+  // The side-by-side is small by design -- the art is often a few dozen pixels --
+  // so either half opens large. `<dialog>` is the browser's own: it traps focus,
+  // closes on Escape and needs nothing loaded.
+  const zoom = document.getElementById("zoom");
+  for (const button of document.querySelectorAll("button.zoom")) {
+    button.addEventListener("click", () => {
+      document.getElementById("zoom-img").src = button.dataset.src;
+      document.getElementById("zoom-img").alt = button.dataset.label;
+      document.getElementById("zoom-label").textContent = button.dataset.label;
+      zoom.showModal();
+    });
+  }
+  // Clicking the backdrop is the dialog element itself; anything inside it is a
+  // child, so this closes on the backdrop and not on the picture.
+  zoom.addEventListener("click", (event) => {
+    if (event.target === zoom) zoom.close();
+  });
+  // Escape as well as the browser's own. A modal dialog closes on Escape by
+  // itself, but that is the user agent acting rather than the page, so nothing
+  // driving the page can see it happen -- and a close nobody can test is one
+  // nobody can keep working.
+  zoom.addEventListener("keydown", (event) => {
+    if (event.key === "Escape") zoom.close();
+  });
+  </script>
+  {% endif %}
+
 {% else %}
   <h2>{{ comparison.title }}</h2>
-  {% if not comparison.made %}
-  <p class="warn">{{ comparison.body }}</p>
-  {% else %}
   <pre>{{ comparison.body }}</pre>
-  {% endif %}
 {% endif %}
 {% endfor %}
-
-<h2>Redrawn art</h2>
-{% if context.asset_diff is none %}
-<p class="dim">Not comparable -- see the asset section above.</p>
-{% elif not context.asset_previews %}
-<p class="dim">Nothing redrawn between these two captures.</p>
-{% else %}
-{% set pictures = context.asset_previews|selectattr("is_image")|list %}
-<p>{{ context.asset_previews|length }} redrawn file(s), of which
-  {{ pictures|length }} {{ "is a picture" if pictures|length == 1 else "are pictures" }}.
-  A file that is not a picture says what changed instead of showing a slot that cannot fill.</p>
-{% for preview in context.asset_previews %}
-<div class="side-by-side">
-  {% if preview.is_image or preview.shows_companion %}
-  <figure>
-    {% if preview.old_viewable %}
-    <button type="button" class="zoom" data-src="{{ preview.old_src }}"
-            data-label="{{ preview.change.id }} -- {{ context.changelog.old.label }}">
-      <img src="{{ preview.old_src }}" alt="{{ preview.change.id }} ({{ context.changelog.old.label }})">
-    </button>
-    {% else %}<p class="dim mono">no copy of the older one here</p>{% endif %}
-    <figcaption>{{ context.changelog.old.label }}</figcaption>
-  </figure>
-  <figure>
-    {% if preview.new_viewable %}
-    <button type="button" class="zoom" data-src="{{ preview.new_src }}"
-            data-label="{{ preview.change.id }} -- {{ context.changelog.new.label }}">
-      <img src="{{ preview.new_src }}" alt="{{ preview.change.id }} ({{ context.changelog.new.label }})">
-    </button>
-    {% else %}<p class="dim mono">no copy of the newer one here</p>{% endif %}
-    <figcaption>{{ context.changelog.new.label }}</figcaption>
-  </figure>
-  {% endif %}
-  <figure>
-    <p class="mono">{{ preview.change.describe() }}</p>
-    {% if not preview.is_image %}<p class="tag">{{ preview.kind }}</p>{% endif %}
-    {% if preview.note %}<p class="{{ 'warn' if preview.is_image else 'dim' }}">{{ preview.note }}</p>{% endif %}
-    {% if preview.report %}<p><a href="{{ preview.report[1] }}">{{ preview.report[0] }}</a></p>{% endif %}
-  </figure>
-</div>
-{% endfor %}
-
-<dialog id="zoom">
-  <form method="dialog"><button type="submit" autofocus>Close</button></form>
-  <img id="zoom-img" alt="">
-  <p class="mono dim" id="zoom-label"></p>
-</dialog>
-<script>
-// The side-by-side is small by design -- the art is often a few dozen pixels --
-// so either half opens large. `<dialog>` is the browser's own: it traps focus,
-// closes on Escape and needs nothing loaded.
-const zoom = document.getElementById("zoom");
-for (const button of document.querySelectorAll("button.zoom")) {
-  button.addEventListener("click", () => {
-    document.getElementById("zoom-img").src = button.dataset.src;
-    document.getElementById("zoom-img").alt = button.dataset.label;
-    document.getElementById("zoom-label").textContent = button.dataset.label;
-    zoom.showModal();
-  });
-}
-// Clicking the backdrop is the dialog element itself; anything inside it is a
-// child, so this closes on the backdrop and not on the picture.
-zoom.addEventListener("click", (event) => {
-  if (event.target === zoom) zoom.close();
-});
-// Escape as well as the browser's own. A modal dialog closes on Escape by
-// itself, but that is the user agent acting rather than the page, so nothing
-// driving the page can see it happen -- and a close nobody can test is one
-// nobody can keep working.
-zoom.addEventListener("keydown", (event) => {
-  if (event.key === "Escape") zoom.close();
-});
-</script>
-{% endif %}
 {% endblock %}

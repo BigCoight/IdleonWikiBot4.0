@@ -1,0 +1,261 @@
+# The local app
+
+A local web app over the archive. It shows what a patch changed, lets you read
+the deciphered rules -- 1,069 of them on 1.20d -- and the exported rows, decide
+the names nobody has confirmed, and run the project's own commands with a form
+per command.
+
+It is a *view*: every page calls the same functions the CLI calls, and nothing
+in it recomputes game data. Two pages write, and both are named below.
+
+## Starting it
+
+```bash
+python -m idleonwikibot app
+```
+
+That serves `./archive` on <http://127.0.0.1:8000/> and opens a browser tab. It
+prints the archive it is serving and the URL, then waits for Ctrl+C.
+
+Three flags, and no more:
+
+```bash
+python -m idleonwikibot app --help
+```
+
+```
+usage: idleonwikibot app [-h] [--port PORT] [--no-browser]
+                         [--archive-root ARCHIVE_ROOT]
+
+options:
+  -h, --help            show this help message and exit
+  --port PORT           Where to listen.
+  --no-browser          Do not open a browser tab automatically.
+  --archive-root ARCHIVE_ROOT
+                        The version archive. Holds one directory per capture,
+                        plus the content-addressed image store.
+```
+
+It listens on **localhost only**. There is no authentication and none is
+wanted: `/commands` can start a subprocess, and the reason that is safe is that
+nothing off this machine can reach it.
+
+## With an empty archive
+
+Every page is a view over captures, so most of them have nothing to say until
+there is one. None of them pretends otherwise, and each names the command that
+would produce what it needs. Driven against an archive directory with nothing
+in it:
+
+| Page | | What it says |
+| --- | --- | --- |
+| `/` | 200 | *"Nothing is captured yet."* — and why the first capture matters: Steam overwrites the bundle in place, so the archive is the only copy there will ever be of an old build. |
+| `/commands` | 200 | The whole command surface. It reads the argument parser, not the archive, so it works before anything exists. |
+| `/api/running` | 200 | `{}` |
+| `/changelog` | 404 | *"The archive holds 0 capture(s) and a changelog needs two."* |
+| `/rules` | 404 | *"No capture in the archive holds rules.json. It is written by: `python -m idleonwikibot logic --version --markdown`"* |
+| `/data` | 404 | *"No capture in the archive holds data.json. It is written by: `python -m idleonwikibot export --version`"* |
+| `/review` | 404 | *"No capture in the archive holds rules.json."* |
+
+A 404 here means *there is nothing to show you and here is what would make
+one*, not *this address is wrong*. The distinction is deliberate: a comparison
+that could not be made and one that found nothing are different answers, and
+only one of them is good news.
+
+**`/review` needs more than a capture.** It reads the archived bundle *and* the
+extracted sections for that build, so a capture whose `generated/sections/<label>/`
+has been cleared raises rather than answering — the error names `extract` and
+the label to run it under. It is the one page whose inputs are not all inside
+`archive/`.
+
+## The pages
+
+### The front page — `/`
+
+Whether the build Steam has installed is already captured, and every capture
+grouped by release. The grouping is the game's own: each hotfix's bundle states
+its base version, so `1.20`, `1.20a` and `1.20b` really are three builds of one
+release rather than three rows that look alike.
+
+### The changelog — `/changelog`
+
+What one patch did, as four comparisons: the sections the bundle gained or
+lost, the rows and fields that moved, the rules that changed, and the art.
+Pick two captures with the two pickers at the top; they are in **build order,
+newest first**, which is not the order the archive captured them in.
+
+The data comparison splits into a page per repository and the logic comparison
+into a page per function, at `/changelog/<kind>/<slug>` — one subject per page,
+the shape the wiki's own patch pages take. A page exists exactly when something
+changed, so asking for one that does not answers 404.
+
+On a repository's page: two columns, because a row a patch added and a row it
+changed are different news. Each entity folds, titled by the name the game
+gives it with the internal id beside it. A field whose value is a container is
+opened — a monster's drop table shows the one drop that moved, not all nine.
+
+On a function's page: what each changed rule now says, and the whole rule
+printed underneath with the changed parts marked where they sit. A bullet
+cannot say *where* without inventing a place, so printing the rule means none
+has to. The rule is drawn in its kinds by the same classifier the rule browser
+uses, and there is a folded key at the bottom of the page saying what every
+colour means.
+
+Under the art comparison, each redrawn file is titled by its name with its two
+pictures underneath and a third pane showing which pixels changed. **A pair
+that is not the same size gets no third pane and says so** — stretching one
+side to match would draw a difference across the whole picture, which is a
+wrong answer that looks like an answer.
+
+### The rule browser — `/rules`
+
+Every deciphered rule of one capture, searchable by name, formula, what it
+calls and what it reads. Search and filtering happen in the browser: the page
+is handed its own data once, so typing does not go to the server.
+
+A table read the rules make — `CustomLists.Research` — is a link to the
+repositories built from that section. It links to the *section* and never to
+one of its repositories, because a section is not always one repository and
+picking one would be a confident wrong answer in the one form a reader goes and
+checks.
+
+### The data browser — `/data`
+
+One capture's exported rows, a repository at a time, up to 500 at once with
+sticky headers. Beside each repository, the rules that read a section it is
+built from.
+
+### The review queue — `/review`
+
+**The only page that writes.** Every name nobody has confirmed, worst first,
+with the evidence that produced it beside the score rather than behind a click:
+the decision is made on what the routes actually saw, and a number on its own
+is not that.
+
+Confirming or rejecting a row writes one line into a hand-maintained TOML under
+`overrides/`, and says which file. Nothing else on this page changes anything.
+
+Above the queue is the split per subject, which is the honest shape of the gap.
+On 1.20d:
+
+| Subject | Rows | Confirmed | Proposed | Nothing reaches |
+| --- | ---: | ---: | ---: | ---: |
+| save slot | 2,862 | 0 | 1,952 | 910 |
+| section index | 500 | 84 | 347 | 69 |
+| slot span | 207 | 3 | 10 | 194 |
+| rule input | 600 | 0 | 433 | 167 |
+| asset family | 354 | 36 | 28 | 290 |
+| dispatch function | 236 | 56 | 0 | 180 |
+| unread table | 136 | 0 | 4 | 132 |
+
+**1,942 of 4,895 rows are reached by no route at all.** That column is the
+ceiling rather than a silence: it counts the things nothing this project does
+can name, and it is printed so nobody mistakes a gap for an answer.
+
+Building the table parses the whole bundle and walks the corpus, which is most
+of a minute, so the first request for a label is slow and every later one is
+not. A bundle for a label cannot change, so keeping the built table is keeping
+a fact rather than caching a guess.
+
+### Commands — `/commands`
+
+Every command the CLI has, with a form per command generated from the argument
+parser itself. A command added to `cli/` gets a form the day it lands, carrying
+the help text `--help` prints — there is no second list to keep in step.
+
+**This page can run `update`.** The output streams into the page as it arrives,
+and above it is the exact `argv` the run uses, so what the app runs is provably
+what you would have typed. One run at a time, across every tab and the terminal
+alike; anything that reaches `archive/` asks you to type the capture's own label
+back, because typing `1.21` is an act about that capture where clicking OK is an
+act about nothing.
+
+**Three commands are withheld and the page says why rather than hiding them:**
+`archive forget` (the archive is the only directory with no second copy),
+`release` (it commits to git on `main`), and `app` (it is this server). The
+terminal still runs all three.
+
+The rest are tiered by worst-case cost — `reads`, `writes-generated`,
+`writes-archive` — in three colours, because the difference between a command
+that prints and one that touches `archive/` is the one distinction on that page
+that matters.
+
+## Every route it answers
+
+Nine names, and everything under them.
+
+| Route | Method | What it is |
+| --- | --- | --- |
+| `/` | GET | The front page. |
+| `/changelog` | GET | One patch, as four comparisons. `?old=` and `?new=`. |
+| `/changelog/<kind>/<slug>` | GET | One repository's or one function's page of that patch. |
+| `/rules` | GET | The rule browser. `?version=` |
+| `/data` | GET | The data browser. `?version=`, `?repo=`, `?section=` |
+| `/review` | GET | The review queue. `?version=` |
+| `/commands` | GET | Every command. |
+| `/commands/<name>...` | GET | One command's form. |
+| `/api/rules/<label>` | GET | That capture's rules, as JSON, for the rule browser's own search. |
+| `/api/data/<label>` | GET | That capture's exported rows, as JSON. |
+| `/api/data/<label>/links` | GET | Which rules read each repository's sections, all at once. |
+| `/api/running` | GET | What is running, or `{}`. Every page asks every two seconds. |
+| `/blob/<digest>.png` | GET | One archived picture, unpacked. |
+| `/diff/<old>/<new>.png` | GET | The third pane: the newer picture with every changed pixel painted. 409 for a pair that cannot be aligned. |
+| `/run` | POST | Start a command. |
+| `/review/decide` | POST | Confirm or reject one name. |
+
+`GET` is everything except those two, because everything else reads.
+
+## Filling in what the game does not say
+
+The game ships numbers. It does not ship what most of them mean, and the gap is
+where nearly all of this project's hand work goes.
+
+Everything a person works out by hand lives in `idleonwikibot/overrides/*.toml`,
+never in Python. Read
+[`overrides/README.md`](../idleonwikibot/overrides/README.md) before adding to
+it: **which folder a file sits in says what kind of claim it makes**, and an
+entry in `names/` has to be evidenced where an entry in `layout/` cannot have
+any evidence at all.
+
+**`confirmed` binds and `proposed` does not.** A tool never writes a binding. It
+writes a proposal with its evidence beside it, and a person reading that
+evidence decides. A confirmed name is used everywhere; a proposed one is shown,
+marked as proposed, and reaches the deciphered rules only behind
+`logic --with-proposals`, drawn with a `?` rather than an `=`. The review queue
+is that decision made one row at a time.
+
+The reason is not caution. **A plausible answer in the wrong place is worse than
+a blank, because it looks like somebody decided**: 3.0 forced a crafting level
+through an integer type that returned `-1`, and 82 items silently recorded a
+crafting level of -1 for as long as anybody was looking.
+
+**Whether a file may be hand-edited is written in that file's own header, and
+the answer differs inside one directory.** Look for `WRITTEN BY CODE:` at the
+top before you type into one — all 93 files carry the line, and 69 say yes.
+
+```bash
+grep -m1 "WRITTEN BY CODE" idleonwikibot/overrides/sprites/sprite_grids.toml
+```
+
+```
+# WRITTEN BY CODE: yes, by `sprites --check-grids`, and only where you say
+```
+
+`sprites/` is three files and only that one is written; `sprite_groups.toml`
+and `sprite_sheets.toml` are hand-written only. So there is no rule about the
+folder, and reading the folder's name instead of the file's header would be
+wrong about two files in three.
+
+## Where everything lives
+
+| | What it is | If you delete it |
+| --- | --- | --- |
+| `archive/` | One directory per capture, plus the content-addressed picture store. | **Gone for good.** Steam overwrites the bundle in place, so there is no second copy of an old build anywhere. |
+| `generated/` | Extracted sections, exports, the changelog, unpacked pictures, re-derived captures. | Rebuilt. `extract` and `export` are the two commands that do it. |
+| `idleonwikibot/overrides/` | Everything a person worked out by hand. | Hand work lost. See its README. |
+| `idleonwikibot/reports/` | Proposals with their evidence, for a person to read. | Rebuilt by the tool named against each file in its README. |
+
+[`docs/architecture.md`](architecture.md) is how the pieces fit together and
+why. [`docs/commands.md`](commands.md) is every command and every argument — it
+is generated from the argument parser by `commands --write`, which is the one
+page here that cannot go stale.
