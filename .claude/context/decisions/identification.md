@@ -1264,3 +1264,48 @@ branches append here; the numbers are the architect's to assign at merge.
   113. Only 18 of the 192 declared lists have any contents at all. Anything
   reading one as a container's size would cut 456 slots off `MonsterRespawnTime`,
   which is why this is written down rather than left to be rediscovered.
+
+**Which picture a thing on a map shows is in the game's code, not in the map file.**
+- The two halves of this were reported apart and the second was nearly missed.
+  A map file states no picture per instance -- 688 of 688 carry no per-instance
+  setting -- and **the map's own compiled behaviour states it by instance**:
+  ``c.getActor(7).setAnimation("Furnace")``. ``getActor(7)`` is the ``aid`` the
+  map file gives that instance and the number in its name, so the two join on a
+  number both sides state and nothing is inferred from order or position.
+- **This is a second source and is kept visibly apart from the first.** It
+  arrives on ``_maps.json`` under ``animationFromCode``, named for where it came
+  from, because every other field on that row is what the map file states and a
+  key called ``animation`` would read as the file having said so.
+- **330 of 688 instances are named**, 15 of them twice because the call is
+  conditional and both candidates are kept -- choosing one would be making a
+  choice the game makes while it runs. A further **310 are ``StaticBG`` and
+  ``Backgrounds``, whose sprites have one animation each**, so there is nothing
+  to choose. That leaves **48 ``Scenery`` instances with nothing**.
+- **Attribution is by containment, not by proximity.** A call belongs to the
+  scene whose ``prototype`` assignment it sits inside. ``scripts.ActorEvents_*``
+  calls ``getActor`` too and its call is about whichever map is loaded, so
+  attributing to the nearest scene -- which is how this was first measured --
+  puts one map's furniture on another's.
+- **Seven of the 337 names do not fit the actor they arrive on**, and both
+  shapes are understood: a scene can call ``getActor(n)`` on an actor it makes
+  while it runs rather than one the file placed (five ``Backgrounds 1`` named
+  ``"7"``, which is an animation of ``Bullet`` and ``Player``), and one call
+  names ``DesFurn``, which no sprite in the game has. None is drawn. The test
+  pins the *size* of that rather than demanding zero, because a join that drifts
+  puts a real name on the wrong picture and the size is what shows it.
+- What would refute the route: an instance whose ``snippets`` list is not empty,
+  or a map whose behaviour values differ from another's. Neither exists on 1.20d.
+
+**A map can be drawn, and what is not drawn is counted.**
+- ``reports/maps.md`` renders the seven towns, one per world. Positions, scales,
+  angles, layers and regions are the map file's; the picture is the code's. Each
+  section counts the three ways a picture is decided -- named outright, named
+  twice, or nothing names one and the sprite's default is drawn instead -- and
+  every actor is labelled with its own name.
+- **The picture carries its own caption, burned in.** An image gets separated
+  from the page beside it, and this one reads as a screenshot of the game if
+  nothing on it says otherwise.
+- **What is still missing from a rendered map is the ground.** ``StaticBG`` and
+  ``Backgrounds`` draw the map's backdrop from their own behaviours rather than
+  from an animation, so a town comes out with its furniture and its people on an
+  empty background. That is a third source and is not opened here.

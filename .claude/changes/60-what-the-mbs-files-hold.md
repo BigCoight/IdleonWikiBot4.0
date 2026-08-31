@@ -34,10 +34,21 @@ renderer: false
   game indexes are among them** -- the container universe confirmed outside the
   JavaScript. Its lengths are starting values and not extents:
   `MonsterRespawnTime` is declared 12 long and the game indexes slot 468 of it.
-- A map can be drawn from its own file, and `reports/maps.md` draws one. What the
-  file does not state is which picture each thing on the map shows, and question
-  8 of the developer list now asks it: 372 things, five kinds, 121 pictures to
-  choose between for the NPCs.
+- **Which picture each thing on a map shows comes from the map's own code**, not
+  from the map file: `c.getActor(7).setAnimation("Furnace")`, joined to the
+  instance number the file states. **330 of 688 instances are named**, 15 of them
+  twice because the call is conditional; another 310 have one animation to choose
+  from; 48 have nothing. It lands in `_maps.json` under `animationFromCode`,
+  named for its source.
+- `reports/maps.md` draws **the seven towns**, one per world, each with a count
+  of how many of its actors its own code named. What a rendered map still lacks
+  is the ground: `StaticBG` and `Backgrounds` paint the backdrop from their own
+  behaviours rather than from an animation, and that is a third source nothing
+  here opens.
+- **`_gameattributes`**: the game's 254 declared attributes with what each starts
+  as. The field is `startingLength` and not `length` because the game grows them.
+- Question 8 of the developer list asks the one thing none of this reaches: which
+  picture the 48 remaining things on a map are meant to show.
 
 **Found while verifying, and fixed.** One test in `test_cli.py` pointed
 `OVERRIDES_DIR` at a temporary tree and then emptied three named caches while it

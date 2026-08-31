@@ -550,6 +550,18 @@ and the manifest id makes the depot re-fetchable. Peak disk stays near one build
 - The extraction gains about four seconds: three and a half to read the
   declarations, half to decode 165 files.
 
+**A third section: what the game declares its attributes start as.**
+- ``_gameattributes.json`` holds all 254, with the value each starts as and, for
+  a list, its ``startingLength``.
+- **The field is called ``startingLength`` and not ``length`` for one reason.**
+  The game grows these while it runs: ``MonsterRespawnTime`` starts 12 long and
+  the bundle indexes slot 468 of it, ``NodeLength`` starts 31 and reaches 113.
+  Only 18 of the 192 declared lists have any contents at all. A reader taking one
+  for a container's extent would cut the rest off, and the two look identical.
+- What it is worth is the universe, not the contents: **all 122 of the 122
+  containers the bundle indexes are declared here**, which is that universe
+  confirmed outside the JavaScript. It names nothing inside any of them.
+
 **Two readers of `resources.mbs` are kept, and they disagree by a measured amount.**
 - `extract/resources.py` is what names the numbered assets in every export and
   in every archived capture. `extract/mbs_resources.py` reads the same file
