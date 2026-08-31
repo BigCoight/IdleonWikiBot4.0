@@ -1,9 +1,12 @@
-"""Which picture a map's own code puts on each thing standing on it."""
+"""What a map's own code says about how it looks: its ground, and its actors."""
 
 from __future__ import annotations
 
 from idleonwikibot.core.extract.locate import parse
-from idleonwikibot.core.extract.scene_animations import find_scene_animations
+from idleonwikibot.core.extract.scene_code import (
+    find_scene_animations,
+    find_scene_platforms,
+)
 
 
 def bundle(*bodies: str) -> bytes:
@@ -99,3 +102,58 @@ def test_an_instance_worked_out_while_the_game_runs_is_not_named() -> None:
 
 def test_a_bundle_with_no_scene_behaviours_names_nothing() -> None:
     assert found(b'var a=1;c.getActor(7).setAnimation("Furnace");') == {}
+
+
+def test_a_map_names_the_ground_it_is_drawn_on() -> None:
+    # `Plat13.png`. The map file says nothing at all about the ground, so
+    # without this a decoded map is its furniture and its people on nothing.
+    source = bundle(
+        scene("Hs", 3, 'a.engine.getGameAttribute("Platforms")[1]=13')
+    )
+    assert find_scene_platforms(parse(source)) == {3: 13}
+
+
+def test_the_slot_beside_it_is_not_the_ground() -> None:
+    # Every scene sets `[0]` too and it is not what names a picture. Reading
+    # the wrong slot gives a small number that is still a real filename.
+    source = bundle(
+        scene(
+            "Hs",
+            3,
+            'a.engine.getGameAttribute("Platforms")[0]=1,'
+            'a.engine.getGameAttribute("Platforms")[1]=13',
+        )
+    )
+    assert find_scene_platforms(parse(source)) == {3: 13}
+
+
+def test_a_map_that_names_two_grounds_names_none() -> None:
+    # A second write is a map that changes its own ground while it runs.
+    # Choosing either would be this deciding which, and both are wrong half
+    # the time.
+    source = bundle(
+        scene(
+            "Hs",
+            3,
+            'a.engine.getGameAttribute("Platforms")[1]=13,'
+            'x?a.engine.getGameAttribute("Platforms")[1]=14:0',
+        )
+    )
+    assert find_scene_platforms(parse(source)) == {}
+
+
+def test_a_ground_worked_out_while_the_game_runs_is_not_named() -> None:
+    source = bundle(
+        scene("Hs", 3, 'a.engine.getGameAttribute("Platforms")[1]=this._n')
+    )
+    assert find_scene_platforms(parse(source)) == {}
+
+
+def test_a_comparison_is_not_an_assignment() -> None:
+    # `13 == Platforms[1]` is how the drawing code asks which map it is on, and
+    # it sits beside the writes. Reading one as the other names every map after
+    # whichever comparison came last.
+    source = bundle(
+        scene("Hs", 3, 'if(13==a.engine.getGameAttribute("Platforms")[1]){}')
+    )
+    assert find_scene_platforms(parse(source)) == {}

@@ -40,11 +40,12 @@ renderer: false
   twice because the call is conditional; another 310 have one animation to choose
   from; 48 have nothing. It lands in `_maps.json` under `animationFromCode`,
   named for its source.
-- `reports/maps.md` draws **the seven towns**, one per world, each with a count
-  of how many of its actors its own code named. What a rendered map still lacks
-  is the ground: `StaticBG` and `Backgrounds` paint the backdrop from their own
-  behaviours rather than from an animation, and that is a third source nothing
-  here opens.
+- **The ground is named the same way.** A map is one painted image and the map
+  file does not mention it; the scene states a number and the `Backgrounds` actor
+  turns it into `Plat13.png`. **156 of the 161 maps name exactly one**, and it
+  lands in `_maps.json` under `platformFromCode`.
+- `reports/maps.md` draws **the seven towns**, one per world, on their own ground,
+  each with a count of how many of its actors its own code named.
 - **`_gameattributes`**: the game's 254 declared attributes with what each starts
   as. The field is `startingLength` and not `length` because the game grows them.
 - Question 8 of the developer list asks the one thing none of this reaches: which

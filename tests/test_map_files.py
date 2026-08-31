@@ -22,7 +22,10 @@ from idleonwikibot.core.extract.maps import Map, read_map
 from idleonwikibot.core.extract.mbs_resources import Catalogue, read_catalogue
 from idleonwikibot.core.extract.mbs_types import Typedefs, read_typedefs
 from idleonwikibot.core.extract.pak import Pak
-from idleonwikibot.core.extract.scene_animations import find_scene_animations
+from idleonwikibot.core.extract.scene_code import (
+    find_scene_animations,
+    find_scene_platforms,
+)
 from idleonwikibot.core.extract.scenes import read_scenes
 from idleonwikibot.core.store.archive import Archive
 
@@ -63,13 +66,14 @@ def capture() -> Capture:
         catalogue = read_catalogue(_read(assets, pak, "resources.mbs"), typedefs)
         art = catalogue.art()
         shown = find_scene_animations(tree)
+        platforms = find_scene_platforms(tree)
         return Capture(
             label=entry.label,
             assets=assets,
             typedefs=typedefs,
             catalogue=catalogue,
             maps=[
-                read_map(pak.read(one), typedefs, art, shown)
+                read_map(pak.read(one), typedefs, art, shown, platforms)
                 for one in _map_files(assets)
             ],
             behaviours=read_behaviours(
@@ -224,6 +228,14 @@ def test_most_things_on_a_map_are_given_a_picture_by_its_own_code(
     settled = sum(one.settled for one in capture.maps)
     total = sum(len(one.actors) for one in capture.maps)
     assert settled > total // 3
+
+
+def test_nearly_every_map_names_the_ground_it_is_drawn_on(capture: Capture) -> None:
+    # The map file says nothing about the ground, so without this every map is
+    # its furniture and its people on an empty background. A few name none and
+    # are drawn without one; what this pins is that it is a few.
+    named = [one for one in capture.maps if one.platform is not None]
+    assert len(named) > len(capture.maps) * 9 // 10
 
 
 def test_a_behaviour_numbers_its_attributes_within_itself(capture: Capture) -> None:

@@ -1,10 +1,14 @@
-"""Which picture each thing on a map shows, which the map file does not say.
+"""What a map's own code says about how it looks, which its file does not.
 
 A ``scene-<id>.mbs`` places an actor and states its position, scale, layer and
 order, and nothing about its appearance beyond which actor type it is -- see
-:mod:`extract.maps`. The actor type names one sprite and the sprite has up to 121
-animations, so the map alone cannot say whether a piece of ``Scenery`` is a shop
-or an anvil.
+:mod:`extract.maps`. It says nothing at all about the ground those actors stand
+on. Both answers are in the map's own compiled behaviour,
+``scripts.SceneEvents_<id>``, and this reads the two of them.
+
+**Which picture each thing shows.** The actor type names one sprite and the
+sprite has up to 121 animations, so the map alone cannot say whether a piece of
+``Scenery`` is a shop or an anvil.
 
 **The scene's own compiled behaviour says it, by instance.** Each map has a
 ``scripts.SceneEvents_<id>`` in the bundle, and inside it::
@@ -27,6 +31,15 @@ it falls short, both counted rather than smoothed over:
 * **Not every instance is named.** The ones that are not are left with nothing,
   which is the honest answer for an instance whose picture this cannot reach.
 
+**Which terrain it is drawn on.** A map is one painted image -- the earth, the
+platforms, the trees -- and the scene names it by number::
+
+    a.engine.getGameAttribute("Platforms")[1] = 10
+
+which the ``Backgrounds`` actor turns into ``Plat10.png``. The game ships 217 of
+those. Nothing in the map file mentions any of it, and without it a decoded map
+comes out as its furniture and its people floating on an empty background.
+
 Calls are attributed to a scene by **which scene's prototype they sit inside**,
 not by which one is nearest. ``scripts.ActorEvents_*`` also calls ``getActor``,
 and an actor behaviour's call is about whichever scene is loaded -- so
@@ -42,11 +55,22 @@ from idleonwikibot.core.extract.locate import find_module_aliases
 #: How the bundle names a map's own behaviour.
 SCENE_PREFIX = "scripts.SceneEvents_"
 
-#: The two calls this looks for, compared as bytes because the walk visits every
+#: The calls this looks for, compared as bytes because the walk visits every
 #: node of a 25 MB bundle.
 GET_ACTOR = b"getActor"
 SET_ANIMATION = b"setAnimation"
+GET_ATTRIBUTE = b"getGameAttribute"
 PROTOTYPE = b"prototype"
+
+#: The attribute holding the map's terrain, and the slot of it the drawing
+#: reads. Slot 0 is written beside it and is not what names a picture.
+PLATFORMS = '"Platforms"'
+PLATFORM_SLOT = 1
+
+#: What the ``Backgrounds`` actor makes of that number. The game also has a
+#: ``PlatE<n>`` for an event and a ``Plat144_<x>`` for one map with a variant,
+#: and neither is what a map is normally drawn on.
+PLATFORM_IMAGE = "Plat{number}.png"
 
 
 def find_scene_animations(tree: Tree) -> dict[int, dict[int, tuple[str, ...]]]:
@@ -76,6 +100,30 @@ def find_scene_animations(tree: Tree) -> dict[int, dict[int, tuple[str, ...]]]:
         for scene, inner in found.items()
         if inner
     }
+
+
+def find_scene_platforms(tree: Tree) -> dict[int, int]:
+    """``scene id -> the number of the terrain picture it is drawn on``.
+
+    Args:
+        tree: The parsed bundle.
+
+    Returns:
+        Only the maps that name one, and only where they name exactly one. A
+        scene that sets the number twice is left out rather than resolved: the
+        second write is a map that changes its own ground while it runs, and
+        picking either would be this deciding which.
+    """
+    found: dict[int, list[int]] = {}
+    scenes = _scene_bodies(tree)
+    for at, number in sorted(_platforms(tree)):
+        for scene_id, start, end in scenes:
+            if start <= at < end:
+                held = found.setdefault(scene_id, [])
+                if number not in held:
+                    held.append(number)
+                break
+    return {scene: held[0] for scene, held in found.items() if len(held) == 1}
 
 
 def _scene_bodies(tree: Tree) -> list[tuple[int, int, int]]:
@@ -123,6 +171,57 @@ def _calls(tree: Tree) -> list[tuple[int, int, str]]:
                 found.append(one)
         stack.extend(node.children)
     return found
+
+
+def _platforms(tree: Tree) -> list[tuple[int, int]]:
+    """Every ``getGameAttribute("Platforms")[1] = <n>``, with where it was."""
+    found: list[tuple[int, int]] = []
+    stack: list[Node] = [tree.root_node]
+    while stack:
+        node = stack.pop()
+        if node.type == "assignment_expression":
+            one = _one_platform(node)
+            if one is not None:
+                found.append(one)
+        stack.extend(node.children)
+    return found
+
+
+def _one_platform(node: Node) -> tuple[int, int] | None:
+    """The number one assignment sets the terrain to, or ``None``.
+
+    Only a literal on both sides. A number worked out while the game runs names
+    a picture this cannot know, and writing down the expression instead would
+    put something that is not a number where the filename wants one.
+    """
+    left = node.child_by_field_name("left")
+    right = node.child_by_field_name("right")
+    if left is None or right is None or right.type != "number":
+        return None
+    if left.type != "subscript_expression":
+        return None
+    index = left.child_by_field_name("index")
+    if index is None or index.type != "number" or _text(index) != str(PLATFORM_SLOT):
+        return None
+    subject = left.child_by_field_name("object")
+    if subject is None or subject.type != "call_expression":
+        return None
+    if _attribute_named(subject) != PLATFORMS:
+        return None
+    text = _text(right)
+    return (node.start_byte, int(text)) if text.isdigit() else None
+
+
+def _attribute_named(node: Node) -> str | None:
+    """The quoted argument of a ``getGameAttribute(...)`` call."""
+    function = node.child_by_field_name("function")
+    if function is None or function.type != "member_expression":
+        return None
+    name = function.child_by_field_name("property")
+    if name is None or name.text != GET_ATTRIBUTE:
+        return None
+    argument = _only_argument(node)
+    return None if argument is None or argument.type != "string" else _text(argument)
 
 
 def _one_call(node: Node) -> tuple[int, int, str] | None:

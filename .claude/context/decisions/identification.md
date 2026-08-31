@@ -1305,7 +1305,26 @@ branches append here; the numbers are the architect's to assign at merge.
 - **The picture carries its own caption, burned in.** An image gets separated
   from the page beside it, and this one reads as a screenshot of the game if
   nothing on it says otherwise.
-- **What is still missing from a rendered map is the ground.** ``StaticBG`` and
-  ``Backgrounds`` draw the map's backdrop from their own behaviours rather than
-  from an animation, so a town comes out with its furniture and its people on an
-  empty background. That is a third source and is not opened here.
+**The ground is named by the same code, by number.**
+- A map is one painted image -- the earth, the platforms, the trees -- and
+  **nothing in the map file mentions it**. The scene states it as a number and
+  the ``Backgrounds`` actor turns that into a filename::
+
+      a.engine.getGameAttribute("Platforms")[1] = 13   ->   Plat13.png
+
+  The game ships **217** of those pictures, and **156 of the 161 maps name
+  exactly one**. The five that do not -- ``PlayerSwap``, ``TutorialD``,
+  ``GemShop``, ``Dungeon2``, ``zFishingD`` -- are drawn without one rather than
+  with a guessed one.
+- **A scene that names two is treated as naming none.** The second write is a map
+  that changes its own ground while it runs, and choosing either would be this
+  deciding which.
+- **Slot 1, not slot 0.** Every scene sets ``Platforms[0]`` beside it and that is
+  not what names a picture; reading the wrong one gives a small number that is
+  still a real filename. The comparison ``13 == Platforms[1]``, which is how the
+  drawing code asks which map it is on, sits in the same statements and is not an
+  assignment.
+- **It is drawn where the ``Backgrounds`` actor stands, in that actor's place in
+  the draw order**, which is what puts it in front of the parallax sky and behind
+  everything else. Every map places one, and until this it was the one actor that
+  came out blank.

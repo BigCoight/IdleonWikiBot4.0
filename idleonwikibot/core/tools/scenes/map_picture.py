@@ -8,11 +8,19 @@ background each layer draws and in what order; every actor's position, scale,
 angle, layer and order within that layer; every region's outline. All of it is
 read at the address the engine's own type declarations put it at.
 
+**From the game's code: the ground.** A map is one painted image -- the earth,
+the platforms, the trees -- and the map file does not mention it. The scene names
+it by number and the ``Backgrounds`` actor turns that into ``Plat13.png``. It is
+drawn **where that actor stands, in that actor's place in the draw order**, which
+is what puts it in front of the parallax sky and behind everything else. Every
+map places a ``Backgrounds``, and until this it was the one actor that came out
+blank.
+
 **From the game's code, not the file, and counted separately.** *Which picture
 an actor shows.* An actor instance names an actor type and nothing else, so the
 picture comes from the map's own compiled behaviour --
 ``c.getActor(7).setAnimation("Furnace")`` -- read by
-:mod:`extract.scene_animations`. Three things can happen, and the page says how
+:mod:`extract.scene_code`. Three things can happen, and the page says how
 many of each:
 
 * the code names one animation, and that is what is drawn;
@@ -31,7 +39,7 @@ from __future__ import annotations
 import argparse
 import io
 from dataclasses import dataclass, field
-from pathlib import Path
+from pathlib import Path, PurePosixPath
 
 from PIL import Image, ImageDraw
 from tree_sitter import Tree
@@ -49,7 +57,10 @@ from idleonwikibot.core.extract.mbs_resources import (
 )
 from idleonwikibot.core.extract.mbs_types import Typedefs, read_typedefs
 from idleonwikibot.core.extract.pak import Pak
-from idleonwikibot.core.extract.scene_animations import find_scene_animations
+from idleonwikibot.core.extract.scene_code import (
+    find_scene_animations,
+    find_scene_platforms,
+)
 from idleonwikibot.core.sprites.grid import Grid
 from idleonwikibot.core.store.archive import Archive
 from idleonwikibot.core.store.entry import VersionEntry
@@ -83,10 +94,16 @@ LABEL_COLOUR = (16, 16, 16, 255)
 LABEL_BACKING = (255, 255, 255, 190)
 BANNER_HEIGHT = 22
 BANNER = (
-    "Positions, scales, layers and regions are the map file's. Pictures are what "
-    "the map's own code puts on each actor; where it names none, the sprite's "
-    "default is drawn instead."
+    "Positions, scales, layers and regions are the map file's. The ground, and "
+    "the picture on each actor, are what the map's own code names; where it "
+    "names no picture, the sprite's default is drawn instead."
 )
+
+#: What the game makes of the terrain number the scene states, and the actor
+#: type that makes it. ``scripts.ActorEvents_67`` is the ``Backgrounds``
+#: behaviour and it is the one place the number becomes a filename.
+TERRAIN = "assets/data/Plat{number}.png"
+TERRAIN_ACTOR = "Backgrounds"
 
 
 @dataclass
@@ -112,6 +129,8 @@ class Drawn:
     drawn_as: dict[str, str] = field(default_factory=dict)
     backgrounds: int = 0
     regions: int = 0
+    #: The terrain picture drawn behind everything, where the map named one.
+    terrain: str = ""
 
     @property
     def settled(self) -> int:
@@ -140,7 +159,7 @@ def render(found: Map, catalogue: Catalogue, read: Source) -> Drawn:
         ):
             drawn.backgrounds += 1
         for actor in _on_layer(found, layer.id):
-            _paste_actor(canvas, actor, catalogue, read, drawn)
+            _paste_actor(canvas, actor, catalogue, read, drawn, found.platform)
     _outline_regions(canvas, found, drawn)
     _label_actors(canvas, found)
     drawn.picture = _bannered(canvas)
@@ -172,6 +191,27 @@ def _on_layer(found: Map, layer_id: int) -> list[Actor]:
     )
 
 
+def _paste_terrain(
+    canvas: Image.Image, actor: Actor, platform: int | None, read: Source, drawn: Drawn
+) -> bool:
+    """Paint the ground, where this is the actor that draws it.
+
+    A map whose code names no terrain gets none, and the page says so: inventing
+    one would be drawing a place the game does not have.
+    """
+    if actor.type_name != TERRAIN_ACTOR or platform is None:
+        return False
+    identifier = TERRAIN.format(number=platform)
+    picture = _picture(identifier, read)
+    if picture is None:
+        return False
+    canvas.alpha_composite(picture, (actor.x, actor.y))
+    drawn.terrain = PurePosixPath(identifier).name
+    drawn.actors += 1
+    drawn.drawn_as[actor.name] = drawn.terrain
+    return True
+
+
 def _paste_background(canvas: Image.Image, resource: int, read: Source) -> bool:
     """Draw one image-background layer at the map's origin."""
     picture = _picture(f"assets/graphics/1x/background-{resource}-0.png", read)
@@ -187,8 +227,11 @@ def _paste_actor(
     catalogue: Catalogue,
     read: Source,
     drawn: Drawn,
+    platform: int | None,
 ) -> None:
-    """Draw one actor, as its code names it or as its sprite's default."""
+    """Draw one actor: the ground, what its code names, or its sprite's default."""
+    if _paste_terrain(canvas, actor, platform, read, drawn):
+        return
     sprite = catalogue.sprites.get(actor.sprite_id or -1)
     if sprite is None:
         drawn.missing[actor.name] = "the resource table has no sprite for this type"
@@ -290,18 +333,18 @@ def page(drawings: list[tuple[Map, Drawn, Path]], version: str) -> str:
         "# Maps, drawn from their own files",
         "",
         f"**{version}**, written by `core.tools.scenes.map_picture`; do not "
-        "hand-edit. Each picture below is built from the map file alone, except "
-        "for which animation each thing is drawn as -- that comes from the "
-        "map's own compiled behaviour, and every section counts how many of its "
-        "actors it reached.",
+        "hand-edit. Each picture is built from the map file, except for two "
+        "things it does not state: the ground, and which animation each thing "
+        "is drawn as. Both come from the map's own compiled behaviour, and "
+        "every section says how far that reached.",
         "",
-        "| Map | Actors | Named by its code | On a default | Regions |",
-        "| --- | ---: | ---: | ---: | ---: |",
+        "| Map | Ground | Actors | Named by its code | On a default | Regions |",
+        "| --- | --- | ---: | ---: | ---: | ---: |",
     ]
     for found, drawn, _picture in drawings:
         lines.append(
-            f"| `{found.name}` | {len(found.actors)} | {drawn.settled} | "
-            f"{drawn.from_default} | {drawn.regions} |"
+            f"| `{found.name}` | `{drawn.terrain or '--'}` | {len(found.actors)} | "
+            f"{drawn.settled} | {drawn.from_default} | {drawn.regions} |"
         )
     lines.append("")
     for found, drawn, picture in drawings:
@@ -329,6 +372,16 @@ def note(found: Map, drawn: Drawn, picture: Path) -> list[str]:
         f"- **{drawn.regions} of {len(found.regions)} regions**, outlined where "
         "their points put them.",
         "- the colour behind everything, from the map's own backdrop.",
+        "",
+        "### From the game's code: the ground",
+        "",
+        (
+            f"`{drawn.terrain}`, which is what the map's own behaviour names it. "
+            "The map file says nothing about the ground at all."
+            if drawn.terrain
+            else "**Nothing.** This map's code names no terrain picture, so it "
+            "is drawn without one rather than with a guessed one."
+        ),
         "",
         "### Not from the file: which picture each actor shows",
         "",
@@ -465,6 +518,7 @@ def _maps_named(
     """
     art = catalogue.art()
     shown = find_scene_animations(tree)
+    platforms = find_scene_platforms(tree)
     found: dict[str, Map] = {}
     for asset in assets:
         name = asset.name
@@ -472,7 +526,7 @@ def _maps_named(
             continue
         if not name.removeprefix("scene-").isdigit():
             continue
-        one = read_map(pak.read(asset), typedefs, art, shown)
+        one = read_map(pak.read(asset), typedefs, art, shown, platforms)
         found[one.name] = one
     missing = [one for one in wanted if one not in found]
     if missing:

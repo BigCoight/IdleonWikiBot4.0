@@ -2,15 +2,15 @@
 
 **1.20d**, written by `core.tools.scenes.map_picture`; do not hand-edit. Each picture below is built from the map file alone, except for which animation each thing is drawn as -- that comes from the map's own compiled behaviour, and every section counts how many of its actors it reached.
 
-| Map | Actors | Named by its code | On a default | Regions |
-| --- | ---: | ---: | ---: | ---: |
-| `GrasslandaTown` | 17 | 13 | 3 | 13 |
-| `zDesertaTown` | 19 | 15 | 4 | 16 |
-| `ySnowaTown` | 21 | 19 | 2 | 20 |
-| `xSpaceaaTown` | 21 | 9 | 2 | 11 |
-| `wLavaaTown` | 25 | 23 | 2 | 15 |
-| `vSpiritaTown` | 20 | 18 | 2 | 18 |
-| `uAquaaTown` | 17 | 15 | 2 | 18 |
+| Map | Ground | Actors | Named by its code | On a default | Regions |
+| --- | --- | ---: | ---: | ---: | ---: |
+| `GrasslandaTown` | `Plat13.png` | 17 | 13 | 2 | 13 |
+| `zDesertaTown` | `Plat27.png` | 19 | 15 | 3 | 16 |
+| `ySnowaTown` | `Plat55.png` | 21 | 19 | 1 | 20 |
+| `xSpaceaaTown` | `Plat106.png` | 21 | 9 | 1 | 11 |
+| `wLavaaTown` | `Plat126.png` | 25 | 23 | 1 | 15 |
+| `vSpiritaTown` | `Plat153.png` | 20 | 18 | 1 | 18 |
+| `uAquaaTown` | `Plat179.png` | 17 | 15 | 1 | 18 |
 
 ---
 
@@ -27,6 +27,10 @@
 - **13 of 13 regions**, outlined where their points put them.
 - the colour behind everything, from the map's own backdrop.
 
+### From the game's code: the ground
+
+`Plat13.png`, which is what the map's own behaviour names it. The map file says nothing about the ground at all.
+
 ### Not from the file: which picture each actor shows
 
 An actor instance names an actor type and nothing else. The picture comes from the map's own compiled behaviour -- `c.getActor(7).setAnimation("Furnace")` -- which is a different source and is counted as one.
@@ -35,7 +39,7 @@ An actor instance names an actor type and nothing else. The picture comes from t
 | --- | ---: |
 | named outright by the map's code | 13 |
 | named twice, because the call is conditional | 1 |
-| nothing names one, so the sprite's default is drawn | 3 |
+| nothing names one, so the sprite's default is drawn | 2 |
 | named something this actor's sprite has not got | 0 |
 
 The conditional ones are drawn as the first candidate and the other is listed. Which it is depends on the state of the game:
@@ -45,7 +49,7 @@ The conditional ones are drawn as the first candidate and the other is listed. W
 | Actor | Drawn as |
 | --- | --- |
 | `StaticBG 13` | `6` |
-| `Backgrounds 14` | `Animation 0` |
+| `Backgrounds 14` | `Plat13.png` |
 | `NPCs 8` | `Town_Marble` |
 | `NPCs 18` | `Bort` |
 | `Scenery 1` | `Sewer` |
@@ -81,6 +85,10 @@ Nothing. Every actor the file lists is in the picture.
 - **16 of 16 regions**, outlined where their points put them.
 - the colour behind everything, from the map's own backdrop.
 
+### From the game's code: the ground
+
+`Plat27.png`, which is what the map's own behaviour names it. The map file says nothing about the ground at all.
+
 ### Not from the file: which picture each actor shows
 
 An actor instance names an actor type and nothing else. The picture comes from the map's own compiled behaviour -- `c.getActor(7).setAnimation("Furnace")` -- which is a different source and is counted as one.
@@ -89,7 +97,7 @@ An actor instance names an actor type and nothing else. The picture comes from t
 | --- | ---: |
 | named outright by the map's code | 15 |
 | named twice, because the call is conditional | 0 |
-| nothing names one, so the sprite's default is drawn | 3 |
+| nothing names one, so the sprite's default is drawn | 2 |
 | named something this actor's sprite has not got | 1 |
 
 A scene can call `getActor(n)` on an actor it makes while it runs rather than one the map file placed, so a name can arrive for something else. These are drawn as their default instead:
@@ -99,7 +107,7 @@ A scene can call `getActor(n)` on an actor it makes while it runs rather than on
 | Actor | Drawn as |
 | --- | --- |
 | `StaticBG 13` | `6` |
-| `Backgrounds 14` | `Animation 0` |
+| `Backgrounds 14` | `Plat27.png` |
 | `NPCs 10` | `Obol_Altar` |
 | `Scenery 1` | `Sewer` |
 | `Scenery 2` | `Sewer` |
@@ -137,6 +145,10 @@ Nothing. Every actor the file lists is in the picture.
 - **20 of 20 regions**, outlined where their points put them.
 - the colour behind everything, from the map's own backdrop.
 
+### From the game's code: the ground
+
+`Plat55.png`, which is what the map's own behaviour names it. The map file says nothing about the ground at all.
+
 ### Not from the file: which picture each actor shows
 
 An actor instance names an actor type and nothing else. The picture comes from the map's own compiled behaviour -- `c.getActor(7).setAnimation("Furnace")` -- which is a different source and is counted as one.
@@ -145,12 +157,12 @@ An actor instance names an actor type and nothing else. The picture comes from t
 | --- | ---: |
 | named outright by the map's code | 19 |
 | named twice, because the call is conditional | 0 |
-| nothing names one, so the sprite's default is drawn | 2 |
+| nothing names one, so the sprite's default is drawn | 1 |
 | named something this actor's sprite has not got | 0 |
 
 | Actor | Drawn as |
 | --- | --- |
-| `Backgrounds 1` | `Animation 0` |
+| `Backgrounds 1` | `Plat55.png` |
 | `StaticBG 2` | `6` |
 | `NPCs 3` | `Hoggindaz` |
 | `Scenery 4` | `Chest` |
@@ -191,6 +203,10 @@ Nothing. Every actor the file lists is in the picture.
 - **11 of 11 regions**, outlined where their points put them.
 - the colour behind everything, from the map's own backdrop.
 
+### From the game's code: the ground
+
+`Plat106.png`, which is what the map's own behaviour names it. The map file says nothing about the ground at all.
+
 ### Not from the file: which picture each actor shows
 
 An actor instance names an actor type and nothing else. The picture comes from the map's own compiled behaviour -- `c.getActor(7).setAnimation("Furnace")` -- which is a different source and is counted as one.
@@ -199,7 +215,7 @@ An actor instance names an actor type and nothing else. The picture comes from t
 | --- | ---: |
 | named outright by the map's code | 9 |
 | named twice, because the call is conditional | 10 |
-| nothing names one, so the sprite's default is drawn | 2 |
+| nothing names one, so the sprite's default is drawn | 1 |
 | named something this actor's sprite has not got | 0 |
 
 The conditional ones are drawn as the first candidate and the other is listed. Which it is depends on the state of the game:
@@ -217,7 +233,7 @@ The conditional ones are drawn as the first candidate and the other is listed. W
 
 | Actor | Drawn as |
 | --- | --- |
-| `Backgrounds 1` | `Animation 0` |
+| `Backgrounds 1` | `Plat106.png` |
 | `StaticBG 2` | `6` |
 | `Scenery 3` | `Kitchen` |
 | `Scenery 4` | `Kitchen` |
@@ -258,6 +274,10 @@ Nothing. Every actor the file lists is in the picture.
 - **15 of 15 regions**, outlined where their points put them.
 - the colour behind everything, from the map's own backdrop.
 
+### From the game's code: the ground
+
+`Plat126.png`, which is what the map's own behaviour names it. The map file says nothing about the ground at all.
+
 ### Not from the file: which picture each actor shows
 
 An actor instance names an actor type and nothing else. The picture comes from the map's own compiled behaviour -- `c.getActor(7).setAnimation("Furnace")` -- which is a different source and is counted as one.
@@ -266,12 +286,12 @@ An actor instance names an actor type and nothing else. The picture comes from t
 | --- | ---: |
 | named outright by the map's code | 23 |
 | named twice, because the call is conditional | 0 |
-| nothing names one, so the sprite's default is drawn | 2 |
+| nothing names one, so the sprite's default is drawn | 1 |
 | named something this actor's sprite has not got | 0 |
 
 | Actor | Drawn as |
 | --- | --- |
-| `Backgrounds 1` | `Animation 0` |
+| `Backgrounds 1` | `Plat126.png` |
 | `StaticBG 2` | `6` |
 | `Scenery 3` | `Waterline` |
 | `Scenery2 4` | `Map` |
@@ -316,6 +336,10 @@ Nothing. Every actor the file lists is in the picture.
 - **18 of 18 regions**, outlined where their points put them.
 - the colour behind everything, from the map's own backdrop.
 
+### From the game's code: the ground
+
+`Plat153.png`, which is what the map's own behaviour names it. The map file says nothing about the ground at all.
+
 ### Not from the file: which picture each actor shows
 
 An actor instance names an actor type and nothing else. The picture comes from the map's own compiled behaviour -- `c.getActor(7).setAnimation("Furnace")` -- which is a different source and is counted as one.
@@ -324,12 +348,12 @@ An actor instance names an actor type and nothing else. The picture comes from t
 | --- | ---: |
 | named outright by the map's code | 18 |
 | named twice, because the call is conditional | 0 |
-| nothing names one, so the sprite's default is drawn | 2 |
+| nothing names one, so the sprite's default is drawn | 1 |
 | named something this actor's sprite has not got | 0 |
 
 | Actor | Drawn as |
 | --- | --- |
-| `Backgrounds 1` | `Animation 0` |
+| `Backgrounds 1` | `Plat153.png` |
 | `StaticBG 2` | `6` |
 | `Scenery 5` | `Chest` |
 | `Scenery2 9` | `Compost` |
@@ -369,6 +393,10 @@ Nothing. Every actor the file lists is in the picture.
 - **18 of 18 regions**, outlined where their points put them.
 - the colour behind everything, from the map's own backdrop.
 
+### From the game's code: the ground
+
+`Plat179.png`, which is what the map's own behaviour names it. The map file says nothing about the ground at all.
+
 ### Not from the file: which picture each actor shows
 
 An actor instance names an actor type and nothing else. The picture comes from the map's own compiled behaviour -- `c.getActor(7).setAnimation("Furnace")` -- which is a different source and is counted as one.
@@ -377,12 +405,12 @@ An actor instance names an actor type and nothing else. The picture comes from t
 | --- | ---: |
 | named outright by the map's code | 15 |
 | named twice, because the call is conditional | 0 |
-| nothing names one, so the sprite's default is drawn | 2 |
+| nothing names one, so the sprite's default is drawn | 1 |
 | named something this actor's sprite has not got | 0 |
 
 | Actor | Drawn as |
 | --- | --- |
-| `Backgrounds 1` | `Animation 0` |
+| `Backgrounds 1` | `Plat179.png` |
 | `StaticBG 2` | `6` |
 | `Scenery3 3` | `Shoppy7` |
 | `Scenery 4` | `Chest` |

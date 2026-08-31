@@ -6,9 +6,10 @@ the format's own type declarations, read out of the bundle by
 tree apiece. Each section still reports separately, so a failure in one is not a
 silence in the others.
 
-The maps take one more walk of that tree, for the animation each actor instance
-is put on (:mod:`extract.scene_animations`). No map file states that, so it is
-written under a key naming where it came from.
+The maps take one more walk of that tree, for the two things a map file does not
+state: the animation each actor instance is put on, and the terrain picture the
+map is drawn on (:mod:`extract.scene_code`). Both are written under keys naming
+where they came from.
 
 Failed rather than raised for the same reasons as the resource and scene tables:
 a bundle handed over without its ``default.pak`` should cost the maps and the
@@ -34,7 +35,10 @@ from idleonwikibot.core.extract.mbs_resources import read_catalogue
 from idleonwikibot.core.extract.mbs_types import Typedefs, read_typedefs
 from idleonwikibot.core.extract.pak import Pak
 from idleonwikibot.core.extract.report import SectionResult
-from idleonwikibot.core.extract.scene_animations import find_scene_animations
+from idleonwikibot.core.extract.scene_code import (
+    find_scene_animations,
+    find_scene_platforms,
+)
 from idleonwikibot.core.extract.scenes import read_scenes
 
 #: Every map the game ships, decoded from its own file.
@@ -66,6 +70,8 @@ class _Sources:
     typedefs: Typedefs
     #: ``scene id -> instance id -> animation names``, from the maps' own code.
     shown: dict[int, dict[int, tuple[str, ...]]]
+    #: ``scene id -> terrain picture number``, from the same place.
+    platforms: dict[int, int]
 
 
 def mbs_pass(
@@ -122,6 +128,7 @@ def _sources(source: bytes, tree: Tree, pak: Pak | None) -> _Sources:
         assets=assets,
         typedefs=read_typedefs(tree),
         shown=find_scene_animations(tree),
+        platforms=find_scene_platforms(tree),
     )
 
 
@@ -160,7 +167,11 @@ def _maps(gathered: _Sources, pak: Pak | None) -> tuple[dict[str, Any], int]:
     for asset in sorted(_map_files(gathered.assets), key=lambda one: one.id):
         try:
             found = read_map(
-                pak.read(asset), gathered.typedefs, art, gathered.shown
+                pak.read(asset),
+                gathered.typedefs,
+                art,
+                gathered.shown,
+                gathered.platforms,
             )
         except BROKEN as error:
             problems[asset.id] = f"{type(error).__name__}: {error}"
@@ -207,6 +218,10 @@ def _map_payload(found: Map, table_name: str) -> dict[str, Any]:
         "gravityY": found.gravity_y,
         "type": found.type,
         "format": found.format,
+        # Named for its source, like `animationFromCode` below: the map file
+        # says nothing about the ground, and a key called `platform` would read
+        # as though it had.
+        "platformFromCode": found.platform,
         "backdrop": (
             None
             if found.backdrop is None

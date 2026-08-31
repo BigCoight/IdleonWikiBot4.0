@@ -12,11 +12,12 @@ in the instance's name -- ``Scenery 7`` is instance 7 of type 53. Reading them
 the other way round produces a scene full of actor types that do not exist and
 positions that all look plausible.
 
-**The file does not say which animation an instance shows.** An actor instance
-carries a position, a scale, an angle, a layer and an order within that layer,
-and nothing about its appearance beyond which actor type it is. The map's own
-compiled behaviour does say it -- :mod:`extract.scene_animations` reads it -- and
-that is a **different source**, so it arrives on :attr:`Actor.animations` and
+**The file does not say how the map looks.** An actor instance carries a
+position, a scale, an angle, a layer and an order within that layer, and nothing
+about its appearance beyond which actor type it is; and nothing anywhere in the
+file names the ground it all stands on. The map's own compiled behaviour says
+both -- :mod:`extract.scene_code` reads it -- and that is a **different
+source**, so it arrives on :attr:`Actor.animations` and :attr:`Map.platform` and
 never on a field that reads as something the map file states.
 
 The engine allows joints, terrain and terrain regions in a scene and this build
@@ -186,6 +187,10 @@ class Map:
     type: str
     format: str
     backdrop: Backdrop | None
+    #: The number of the terrain picture the map's own **code** draws it on --
+    #: ``13`` is ``Plat13.png``. Not something the map file states, and ``None``
+    #: where the code names none or names two.
+    platform: int | None
     layers: tuple[Layer, ...]
     actors: tuple[Actor, ...]
     regions: tuple[Region, ...]
@@ -210,6 +215,7 @@ def read_map(
     typedefs: Typedefs,
     art: dict[int, Art],
     shown: dict[int, dict[int, tuple[str, ...]]] | None = None,
+    platforms: dict[int, int] | None = None,
 ) -> Map:
     """Decode one ``scene-<id>.mbs``.
 
@@ -220,11 +226,13 @@ def read_map(
             :meth:`extract.mbs_resources.Catalogue.art`. An actor type absent
             from it gives an actor with no sprite, said rather than guessed.
         shown: ``scene id -> instance id -> animation names``, from the maps'
-            own compiled behaviour (:mod:`extract.scene_animations`). Keyed by
+            own compiled behaviour (:mod:`extract.scene_code`). Keyed by
             scene rather than handed this map's share, because which scene this
             is only becomes known once the file has been read. Omit it and every
             actor comes back with no animation, which is what the file alone
             says.
+        platforms: ``scene id -> terrain picture number``, from the same place
+            and keyed the same way.
 
     Raises:
         MbsError: If the file is not a scene, or cannot be read.
@@ -248,6 +256,7 @@ def read_map(
         type=root["type"],
         format=root["format"],
         backdrop=_backdrop(root["layers"] or []),
+        platform=(platforms or {}).get(root["id"]),
         layers=tuple(_layer(one) for one in root["layers"] or [] if _is_layer(one)),
         actors=tuple(
             _actor(one, art, (shown or {}).get(root["id"], {}))
