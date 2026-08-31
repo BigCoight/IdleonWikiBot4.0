@@ -21,12 +21,18 @@ Two things this deliberately does not do:
   holds nothing that can be regenerated.
 
 Re-deriving is not cheap -- it is the whole pipeline over 23.5 MB of JavaScript --
-so the result is cached under its bundle hash and the second run is a directory
-listing.
+so the result is cached under its bundle hash. **The hash is not the whole key.**
+The bundle decides what went into the pipeline and the code decides what came
+out, so an entry is served only while the format and renderer versions recorded
+beside it are the ones this code writes. An entry recording neither is not this
+code's until something says it is: serving it puts an older renderer's text back
+into the one comparison that exists to keep it out, and says ``already
+re-derived`` while doing it.
 """
 
 from __future__ import annotations
 
+import json
 from collections.abc import Callable
 from dataclasses import dataclass
 from datetime import date
@@ -47,6 +53,10 @@ from idleonwikibot.repos.version import Version
 
 #: Where re-derived artefacts live. Outside ``archive/`` on purpose.
 REDERIVED = CACHE_ROOT / "rederived"
+
+#: Written beside a cached re-derivation, recording the entry the run stamped.
+#: Named so that no artefact can ever take the name.
+STAMP = "rederived-by.json"
 
 #: Called with one line of progress. Re-deriving takes minutes.
 Progress = Callable[[str], None]
@@ -139,11 +149,74 @@ def rederive(
         },
     )
     if all((work / one.filename).is_file() for one in Artefact):
-        progress(f"{entry.label}: already re-derived, reading the cache")
-        return Rederived(ArchivedVersion(rebuilt, work, archive), rebuilt=False)
+        if (stale := _stale(work, rebuilt)) is None:
+            progress(
+                f"{entry.label}: already re-derived by format "
+                f"{rebuilt.format_version}, renderer {rebuilt.renderer_version}, "
+                f"reading the cache"
+            )
+            return Rederived(ArchivedVersion(rebuilt, work, archive), rebuilt=False)
+        progress(f"{entry.label}: {stale} -- rebuilding")
 
     _run_pipeline(archive, entry, work, progress)
+    _stamp(work, rebuilt)
     return Rederived(ArchivedVersion(rebuilt, work, archive), rebuilt=True)
+
+
+def _stale(work: Path, wanted: VersionEntry) -> str | None:
+    """Why the cached re-derivation cannot be served, or ``None`` when it can.
+
+    The four files are what *some* run of this pipeline produced, and which run
+    is the whole question. A renderer bump changes how every rule is written, so
+    serving the older text reports our own rewriting as the game's -- the
+    distortion re-derivation exists to remove, reintroduced inside it.
+
+    **An entry that records nothing is stale**, and that is the tempting wrong
+    answer: assuming an entry already on disk was made by this code costs a
+    reader a wrong number, where assuming it was not costs one rebuild.
+
+    Args:
+        work: The cache directory holding the four artefacts.
+        wanted: The entry this run would stamp, carrying the two counters that
+            have to match.
+
+    Returns:
+        A sentence naming what made it and what this is, or ``None`` when both
+        counters agree.
+    """
+    stamp = work / STAMP
+    if not stamp.is_file():
+        return (
+            "the cached re-derivation does not record what made it, so nothing "
+            "here can say it was this code"
+        )
+    was = VersionEntry.from_json(json.loads(stamp.read_text(encoding="utf-8")))
+    moved = [
+        (name, before, now)
+        for name, before, now in (
+            ("format", was.format_version, wanted.format_version),
+            ("renderer", was.renderer_version, wanted.renderer_version),
+        )
+        if before != now
+    ]
+    if not moved:
+        return None
+    made = " and ".join(f"{name} {before}" for name, before, _ in moved)
+    current = " and ".join(f"{name} {now}" for name, _, now in moved)
+    return f"the cached re-derivation was made by {made}, and this is {current}"
+
+
+def _stamp(work: Path, entry: VersionEntry) -> None:
+    """Record beside the artefacts which code produced them.
+
+    Written after the pipeline rather than before, so a run that dies part way
+    through leaves the half-built directory unstamped and the next run rebuilds
+    it rather than serving it.
+    """
+    (work / STAMP).write_text(
+        json.dumps(entry.to_json(), indent=2, ensure_ascii=False) + "\n",
+        encoding="utf-8",
+    )
 
 
 def _run_pipeline(
