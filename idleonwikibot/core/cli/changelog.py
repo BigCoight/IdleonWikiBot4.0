@@ -20,8 +20,18 @@ page it should write.
 ``--rederive`` is the switch between the two honest answers. Without it the report
 says what changed *between these builds as we saw them at the time*; with it both
 sides are rebuilt from their archived bundles with today's code, so it says what
-changed *in the game*. It is never automatic -- a report that silently changes
-what it means is how a patch came to look like it changed 272 cards.
+changed *in the game*.
+
+**One case re-derives without being asked: a pair rendered by different code.**
+The archive stores the deciphered logic as *text*, so a rewrite rule of ours
+makes every stored rule read as changed -- 1.20b -> 1.20c reported 247 changed
+rules against a true 20 for that reason alone. Where the two captures'
+``renderer_version`` differ there is no at-the-time answer worth printing: the
+older text was written by code that no longer exists, and a count taken from it
+measures our own reformatting. So both sides are rebuilt and the report says, in
+its own heading and above every page it writes, that it did. Everything else
+stays explicit -- a shape change still asks, because an old export is still a
+real record of what we exported.
 """
 
 from __future__ import annotations
@@ -37,6 +47,7 @@ from idleonwikibot.core.store.report import (
     AT_THE_TIME,
     REDERIVED,
     build_changelog,
+    renderer_moved,
     write_markdown,
 )
 
@@ -101,14 +112,30 @@ def run(args: argparse.Namespace) -> int:
         return fail(error)
 
     mode = AT_THE_TIME
-    if args.rederive:
+    moved = renderer_moved(old, new)
+    if args.rederive or moved is not None:
+        if moved is not None and not args.rederive:
+            print(f"  {moved}")
         try:
             old, new = rederive_pair(
                 archive, (old, new), progress=lambda step: print(f"  {step} ...")
             )
+            mode = REDERIVED
         except CannotRederive as error:
-            return fail(error)
-        mode = REDERIVED
+            # Asked for explicitly, it is an error: the reader wanted the
+            # re-derived answer and cannot have it. Reached on our own because
+            # the renderer moved, it is not -- the sections, data and asset
+            # comparisons are all still worth having, and refusing them would
+            # cost a reader four answers to protect them from one. The rule
+            # count is the part that cannot be trusted, and it says so itself.
+            if args.rederive:
+                return fail(error)
+            print(f"  {error}")
+            print(
+                "  the three comparisons a rendering cannot distort are still "
+                "made; the count of changed rules below is not the game's and "
+                "must not be read as it"
+            )
 
     changelog = build_changelog(old, new, limit=args.limit, mode=mode)
     print(changelog.render())

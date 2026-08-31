@@ -42,7 +42,7 @@ from idleonwikibot.core.store.archive import Archive, ArchivedVersion, MissingAr
 from idleonwikibot.core.store.blobs import CACHE_ROOT
 from idleonwikibot.core.store.capture import collect
 from idleonwikibot.core.store.entry import Artefact, VersionEntry
-from idleonwikibot.core.store.release import format_version
+from idleonwikibot.core.store.release import format_version, renderer_version
 from idleonwikibot.repos.version import Version
 
 #: Where re-derived artefacts live. Outside ``archive/`` on purpose.
@@ -126,6 +126,7 @@ def rederive(
         label=entry.label,
         steam_build=entry.steam_build,
         format_version=format_version(),
+        renderer_version=renderer_version(),
         sections=entry.sections,
         repositories=entry.repositories,
         assets=entry.assets,

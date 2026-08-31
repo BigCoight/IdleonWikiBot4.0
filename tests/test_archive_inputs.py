@@ -61,7 +61,7 @@ def extract(sections_root: Path, version: str, sha256: str) -> None:
     (directory / "_manifest.json").write_text(
         json.dumps(
             {
-                "version": version,
+                "extracted_as": version,
                 "source": f"{version}.js",
                 "sha256": sha256,
                 "extracted": 2,
@@ -546,22 +546,35 @@ def test_provenance_survives_the_register(tmp_path: Path) -> None:
 # ----------------------------------------------------------------------
 
 
-def fragment(changes: Path, name: str, bump: str, format_changed: bool = False) -> Path:
+def fragment(
+    changes: Path,
+    name: str,
+    bump: str,
+    format_changed: bool = False,
+    renderer_changed: bool = False,
+) -> Path:
     changes.mkdir(parents=True, exist_ok=True)
     path = changes / f"{name}.md"
     path.write_text(
         f"---\ntask: {name}\nbump: {bump}\nformat: "
-        f"{'true' if format_changed else 'false'}\n---\n- did a thing.\n",
+        f"{'true' if format_changed else 'false'}\nrenderer: "
+        f"{'true' if renderer_changed else 'false'}\n---\n- did a thing.\n",
         encoding="utf-8",
     )
     return path
 
 
-def project(tmp_path: Path, version: str = "4.0.0", format_version: int = 0) -> Path:
+def project(
+    tmp_path: Path,
+    version: str = "4.0.0",
+    format_version: int = 0,
+    renderer_version: int = 0,
+) -> Path:
     path = tmp_path / "pyproject.toml"
     path.write_text(
         f'[tool.idleonwikibot]\nversion = "{version}"\n'
-        f"# a comment the writer must not eat\nformat_version = {format_version}\n",
+        f"# a comment the writer must not eat\nformat_version = {format_version}\n"
+        f"renderer_version = {renderer_version}\n",
         encoding="utf-8",
     )
     return path
@@ -599,8 +612,13 @@ def test_the_format_counter_moves_only_when_a_fragment_says_so(tmp_path: Path) -
         commit=False,
     )
     assert (result.version, result.format_version) == ("4.0.1", 1)
-    assert read_versions(pyproject) == ("4.0.1", 1)
-    # The two counters are independent: a patch release can bump the format.
+    assert read_versions(pyproject) == ("4.0.1", 1, 0)
+    # A fragment declaring only `format` leaves the renderer counter alone. The
+    # two describe different things -- the shape of the exported data against
+    # the spelling of the deciphered logic -- and a task routinely moves one
+    # without the other.
+    assert result.renderer_version == 0
+    # The counters are independent: a patch release can bump the format.
     assert "a comment the writer must not eat" in pyproject.read_text(encoding="utf-8")
 
 
@@ -966,3 +984,45 @@ def test_an_item_picture_is_filed_under_the_items_own_type(tmp_path: Path) -> No
     # An item the table has no type for keeps `Item/` itself. Inventing a folder
     # would be a claim the data does not make.
     assert categories["assets/data/Nameless.png"] == Category("Item", "")
+
+
+def test_the_renderer_counter_moves_only_when_a_fragment_says_so(
+    tmp_path: Path,
+) -> None:
+    # The hole this counter fills: Tasks 33 and 37 changed how every rule is
+    # written and changed no exported key, so both shipped `format: false` and
+    # the shape warning never fired. The next changelog reported 247 changed
+    # rules against a true 20 and a reader carried the 247 forward as the
+    # game's. A renderer change has to be declarable on its own.
+    changes = tmp_path / "changes"
+    fragment(changes, "16-a", "patch", renderer_changed=True)
+    pyproject = project(tmp_path)
+    result = release(
+        root=tmp_path,
+        changes=changes,
+        releases=releases(tmp_path),
+        pyproject=pyproject,
+        commit=False,
+    )
+
+    assert (result.renderer_version, result.previous_renderer) == (1, 0)
+    assert result.renderer_bumped
+    # ... and it did not drag the shape counter along with it.
+    assert result.format_version == 0
+    assert read_versions(pyproject) == ("4.0.1", 0, 1)
+
+
+def test_a_fragment_declaring_neither_moves_neither_counter(tmp_path: Path) -> None:
+    changes = tmp_path / "changes"
+    fragment(changes, "16-a", "patch")
+    pyproject = project(tmp_path, format_version=6, renderer_version=3)
+    result = release(
+        root=tmp_path,
+        changes=changes,
+        releases=releases(tmp_path),
+        pyproject=pyproject,
+        commit=False,
+    )
+
+    assert (result.format_version, result.renderer_version) == (6, 3)
+    assert read_versions(pyproject) == ("4.0.1", 6, 3)
