@@ -52,8 +52,9 @@ def test_the_offset_is_part_of_the_key() -> None:
 def test_an_index_built_out_of_the_argument_by_anything_else_is_refused() -> None:
     # `save.StampLevel[e / 1000]` beside `StampDetails(e)`: the call is indexed
     # by `e` and the slot is indexed by what was done to `e` afterwards. This is
-    # the test that carries the route -- on 1.20d it rejects 19 of 139 route
-    # pairs, and every one of the nineteen reads this way.
+    # the test that carries the route -- on 1.20d it rejects 113 of the 869
+    # sites reaching it, and every one of the 19 route pairs it rejects
+    # outright reads this way.
     source = (
         b'u.addSaveEntryList("SL",a.engine.getGameAttribute("StampLevel"));'
         b'x=c.asNumber(a.engine.getGameAttribute("StampLevel")[e/1e3])'
@@ -101,9 +102,10 @@ def test_a_literal_shared_side_is_not_evidence_of_anything() -> None:
 
 
 def test_a_call_the_game_did_not_name_is_not_the_other_side() -> None:
-    # Without the `_customBlock_` test the route keeps 396 further route pairs
-    # of engine plumbing -- `asNumber`, `round`, `getGameAttribute` -- read at
-    # the index because everything near an index is.
+    # Without the `_customBlock_` test the route reports 535 route pairs rather
+    # than 117, the difference being engine plumbing -- `asNumber`, `round`,
+    # `getGameAttribute` -- read at the index because everything near an index
+    # is.
     source = b'x=a.engine.getGameAttribute("TowerInfo")[66+i]+c.asNumber(i)'
     assert routes(source) == []
 

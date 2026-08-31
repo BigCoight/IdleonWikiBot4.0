@@ -1035,3 +1035,128 @@ holds it.
 - **Question 1 still lists `TowerInfo` slots 2, 6 and 62**, and should: a
   proposal is not an answer, and the question list is where what cannot be
   settled is asked. Decision 22 is why that is right rather than an oversight.
+
+## What a run of slots is for (Task 56)
+
+**238. A save slot the game measures against a block it named, at the same index in one expression, is measured against that quantity.** *New evidence class.*
+- **What it claims:** the slot at `offset + i` is on the same scale as
+  `F(key, i)` -- `save.TowerInfo[66 + i]` against
+  `_customBlock_WorkbenchStuff("TowerBuildReq", i, 0)`. It claims nothing about
+  what the slot *is*: progress towards a requirement and the requirement itself
+  are both measured against `TowerBuildReq`. `names_alone = False`, the write
+  inference's shape exactly.
+- **What it rests on:** **117 comparisons over 739 sites across 35 containers**
+  on 1.20d. `save.FarmPlot` against `FarmingStuffs("GrowthReq")` 101 times,
+  `save.Ninja` against `Ninja("KOtime")` 19, `save.Boats` against
+  `Sailing("BoatSpeed")` 8.
+- **What would refute one:** the index and the call's argument turning out to be
+  indexed by different things. That is exactly the route's own test, so a
+  refuted one never arrives -- see 239 for what it costs to leave the test out.
+- Declared **not** independent of `paired index`, `walked` or `block`. A run is
+  walked by the loop whose body holds the comparison, and the shipped table a
+  container is aligned to is usually the one the block indexes; three routes
+  agreeing there is one fact counted three times.
+
+**239. The index has to be the call's own argument plus or minus a whole number, and that test is measured rather than asserted.**
+- Loose and tight, on 1.20d. Every site where a save read and a call share a
+  sub-expression within 300 bytes: **35,843 sites, 2,667 route pairs, 148
+  containers.** The ladder down: a container the serialiser saves
+  (17,413 / 1,689), a shared side that is not a literal (11,309 / 596), both
+  reads in one expression (9,918 / 535), a call the game's author named
+  (866 / 139), the index being the argument plus or minus a whole number
+  (751 / 120).
+- **The last rung is the false-positive test and it is worth 13.0%.** 869 sites
+  reach it; it keeps 739 over 114 route pairs, sets 17 aside as strides, and
+  rejects **113 sites across 20 route pairs, 19 of which it rejects everywhere**.
+  A form of the route without it would report 133 pairs of which 19 are wrong --
+  14.3% of the pairs, 13.0% of the sites -- and all nineteen were read: every one
+  is indexed by something else. `save.StampLevel[e / 1000]` beside
+  `StampDetails(e)`; `save.PetsStored[GenINFO[22][s]]` beside
+  `PetStuff("TotalDMG", s)`; `save.OptionsListAccount[388 + ArcaneUpg[row][3]]`
+  beside `ArcaneType("ArcaneUpgCost", row)`. In each the call is indexed by the
+  shared name and the slot is indexed by what was done to it afterwards.
+- The rate is **counted on every run** rather than recorded here and trusted:
+  `Comparisons.false_positive_rate`, printed in `reports/save-spans.md`. A reach
+  printed without its refusals is a number nobody can weigh.
+- **`Math.round` comes off both sides**, for the reason decision 227 gives about
+  `| 0`. Left on, 146 of the 163 index expressions that look unrelated to the
+  call beside them stay unrelated, and all 146 are pairings worth keeping.
+- **A stride is a different claim and is counted apart.**
+  `save.ForgeItemOrder[3 * t]` against `ForgeInterval(t)` is true and describes
+  every third slot rather than a block: 6 route pairs over 17 sites, all of them
+  the forge, reported and never folded in.
+
+**240. A block is a stretch of slots the same runs walk, and a gap is a result with a reason beside it.**
+- The boundaries are the run edges. A container whose runs are disjoint has its
+  runs as its blocks -- `TowerInfo`'s five -- and one whose runs nest has as many
+  blocks as there are distinct ends: `MonsterAlive` is walked from slot 1 to each
+  of 31 stopping points, which is one region read to varying depths and not 31
+  features.
+- Measured on 1.20d over the **53** containers with runs: **38 tile** from slot 0
+  with no hole, and **14 of those end exactly where the newest real save's list
+  ends** -- AchieveReg 420, PrayersUnlocked 25, TowerInfo 93, ForgeItemOrder and
+  ForgeItemQuantity 48, Lv0 25, Ribbon 102, ItemQuantity and InventoryOrder 112.
+  That is corroboration from outside the bundle and the only kind here that is.
+  Of the other 24 that tile, 9 have a save longer than the runs reach, 1 shorter,
+  and 14 are containers no save reaches at all.
+- **A gap carries how many of its slots the bundle names at a literal index.**
+  The 15 containers with a gap have 28 holes between them and they are two
+  different things: `Divinity[0..11]` has all twelve spelled elsewhere, so
+  nothing is missing and the loops simply do not walk it, and
+  `OptionsListAccount`'s opening hole has 132 of 140; `CogOrder[109..227]`,
+  `Printer[0..4]`, `MonsterAlive[0]` and `Number2Letter[25]` are reached by
+  nothing at all. The gap carries the count rather than a judgement.
+- **The gap is counted from slot 0, never from the first run.** `FarmUpg` walks
+  20..79 of a hundred, and calling that "no gap" because the runs are contiguous
+  among themselves reports a container as tiled when four fifths of it is walked.
+
+**241. The stripe is real and it is a population of one, and that is the finding.**
+- A block **exactly as wide as a table the container is read beside, where at
+  least one other block of the container is too**, is that table's rows held a
+  second time: slot `start + i` belongs to row `i`. One block of the table's
+  width is a size coincidence -- 127 asset families matched a row count exactly
+  and nearly all of it meant nothing -- and two is the container holding those
+  rows twice.
+- **Measured on 1.20d it fires for `TowerInfo` and nothing else.** Of the 25
+  aligned containers only 7 have runs at all, and of those `AchieveReg` (420 of
+  420) and `PrayersUnlocked` (25 of 25) are 1:1 rather than striped. The test is
+  written to generalise; the measurement is that it does not, and the brief's
+  "prove the block partition generalises past `TowerInfo`" is answered **no**.
+- `save.TowerInfo`'s five blocks: `[0..26] [27..53] [54..61] [62..65] [66..92]`,
+  three of them 27 wide against a 27-row table, 93 in total against a save
+  holding 93.
+
+**242. A striped block does not give its members the row's name, and the block's own role goes to the developer.**
+- `save.TowerInfo[27]` is not "3D Printer". It is something *about* the 3D
+  Printer, and which thing is the unknown. Naming it after the row is decision
+  22's failure by the wrong-depth route, which this project has already made once
+  with `Holes[11]`.
+- So the block is asked about instead: **question 7 of the developer list** --
+  "what does each of these stretches hold, one per row?" -- carrying the
+  attribute, the slots, the table and its row count. Three entries on 1.20d, all
+  `TowerInfo`. `[27..53]` is measured against `WorkbenchStuff("ExtraMaxLvAtom")`
+  **once**, and one call is not enough to separate a remaining cost from a stage
+  counter, so it is a question rather than a name.
+
+**243. Nothing this task adds can name a run, and the ceiling is stated as two numbers rather than one.**
+- All three routes that reach a run -- `walked`, `compared`, `block` -- carry
+  `names_alone = False` and no name. A run reached by all three and written down
+  by nobody is still `unreachable`, with three routes' evidence on the row. That
+  is decision 22 holding rather than a shortfall.
+- **Of the 204 runs on 1.20d: 3 carry a name and a person typed every one, 124
+  have evidence and nothing to call it, and 77 have no evidence of any kind.**
+  The comparison route moved the last number by one, from 78. Splitting the
+  ceiling in two is decision 230's own move applied to spans: "nothing reaches
+  this" and "three routes reach this and none can name it" were one number and
+  are not one answer.
+- **The save-slot ceiling did not move at all: 910 of 2,862 rows before and 910
+  after.** The comparison route reaches no individually spelled slot by
+  construction -- where the index is a literal the shared side is a literal too,
+  and a literal shared side is refused. What it reaches is runs.
+
+**244. A slot span is storable and no code writes one.**
+- `naming --write-proposals` appends only proposals that carry a name, and no
+  span proposal does. Adding `slot span` to `STORABLE` gives a person the accept
+  button in the review view and the key `span = [66, 92]` to write it under; it
+  adds no route and writes nothing. Opening a channel and driving nothing down it
+  is the shape decision 22 asks for here.

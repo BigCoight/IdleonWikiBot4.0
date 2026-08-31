@@ -6,7 +6,7 @@ affect. Computed from the same pass over the deciphered logic, so the two
 documents cannot drift apart. Not for the developer -- this names this
 project's own repositories.
 
-Build `1.20c`. **2** save containers already answered (DNSM=cache, DummyNumbersStatManager=cache).
+Build `1.20d`. **2** save containers already answered (DNSM=cache, DummyNumbersStatManager=cache).
 
 ## Save containers still open
 

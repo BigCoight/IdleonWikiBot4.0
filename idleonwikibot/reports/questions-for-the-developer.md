@@ -5,7 +5,7 @@ the data suggests an answer it is offered as a guess -- confirming or
 correcting one is quicker than explaining from scratch.
 
 Section and index names are the game's own. All measurements are from build
-`1.20c`.
+`1.20d`.
 
 ---
 
@@ -276,3 +276,15 @@ A few words on what each run is would settle them:
 
 - `CogOrder` -- slots 228 to 251 (24 of them, read by 1 formula)
 - `Ninja` -- slots 60 to 99 (40 of them, read by 1 formula)
+
+---
+
+## 7. What does each of these stretches hold, one per row?
+
+**3** stretches of a save attribute are exactly as long as a table the game reads at the same position, and the attribute holds that table's rows more than once over. So each stretch is one quantity per row -- a level, a cost, a count -- and which quantity is what nothing in the code says.
+
+One word each would settle them:
+
+- `TowerInfo` -- slots 0 to 26, one per row of `TowerInfo` (27 rows); 27 of them already answered
+- `TowerInfo` -- slots 27 to 53, one per row of `TowerInfo` (27 rows)
+- `TowerInfo` -- slots 66 to 92, one per row of `TowerInfo` (27 rows)

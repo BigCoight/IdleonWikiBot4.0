@@ -575,10 +575,11 @@ def render_public(
     version: str,
     unwritten: list[tuple[str, str]] | None = None,
     spans: list[tuple[str, int, int, int]] | None = None,
+    blocks: list[StripedBlock] | None = None,
 ) -> str:
     """The document sent to the game's developer.
 
-    Six questions, and one rule that outranks all of them: it must be readable
+    Seven questions, and one rule that outranks all of them: it must be readable
     by someone who has never seen this project. `check_vocabulary` refuses the
     document rather than shipping one full of words only we use, which is why
     this raises rather than warns.
@@ -596,6 +597,7 @@ def render_public(
         *_unnamed_row_question(rows),
         *_unwritten_key_question(unwritten or []),
         *_span_question(spans or []),
+        *_striped_block_question(blocks or []),
     ]
     text = "\n".join(lines)
     bad = check_vocabulary(text)
@@ -792,6 +794,92 @@ def port_sections(path: Path) -> dict[str, list[str]]:
     return dict(found)
 
 
+def striped_blocks(version: str, archive_root: Path | None = None) -> list[StripedBlock]:
+    """Every stretch of a save attribute that holds a shipped table's rows again.
+
+    Reads the build's own bundle, which nothing else in this generator does and
+    which is why it is the one question here that can come back empty for a
+    reason other than being answered: a checkout with no capture of ``version``
+    gets no question 7 rather than a failure, and the other six are unaffected.
+
+    A block qualifies where its container is read at the same index as a shipped
+    table, the block is exactly that table's row count wide, and at least one
+    other block of the container is too. One block the width of the table is a
+    size coincidence; two is the container holding those rows twice.
+
+    Returns:
+        The blocks nobody has written a name for, first slot first. Measured on
+        1.20d this is three, all of them ``TowerInfo``.
+    """
+    from idleonwikibot.core.store.archive import Archive, MissingArtefact
+    from idleonwikibot.core.tools.saves.save_spans import survey
+
+    archive = Archive(archive_root) if archive_root else Archive()
+    try:
+        entry = next(one for one in archive.entries() if one.label == version)
+        source = archive.read_bundle(entry.sha256)
+    except (StopIteration, MissingArtefact, OSError):
+        return []
+    found = survey(source, Version(version, strict=False))
+    return [
+        StripedBlock(
+            attribute=one.container,
+            first=one.first,
+            last=one.last,
+            table=one.tables[0][0],
+            answered=one.named_members,
+        )
+        for one in found.dossiers
+        if one.striped and one.recorded is None and one.tables
+    ]
+
+
+@dataclass(frozen=True, slots=True)
+class StripedBlock:
+    """A stretch of a save attribute holding one table's rows a second time.
+
+    ``TowerInfo`` holds 93 numbers per account and the game's own loops walk it
+    in five stretches, three of them exactly 27 long. The shipped `TowerInfo`
+    table has 27 rows and the game reads the two at the same position. So the
+    27 numbers starting at 27 are one number per tower -- and which number is
+    the question, because nothing in the code says.
+    """
+
+    attribute: str
+    first: int
+    last: int
+    table: str
+    #: How many of the block's slots already have an answer recorded.
+    answered: int
+
+
+def _striped_block_question(blocks: list[StripedBlock]) -> list[str]:
+    """The stretches known to be one table's rows, with the quantity unknown."""
+    if not blocks:
+        return []
+    return [
+        "---",
+        "",
+        "## 7. What does each of these stretches hold, one per row?",
+        "",
+        f"**{len(blocks)}** stretches of a save attribute are exactly as long as "
+        "a table the game reads at the same position, and the attribute holds "
+        "that table's rows more than once over. So each stretch is one quantity "
+        "per row -- a level, a cost, a count -- and which quantity is what "
+        "nothing in the code says.",
+        "",
+        "One word each would settle them:",
+        "",
+        *[
+            f"- `{one.attribute}` -- slots {one.first} to {one.last}, one per row "
+            f"of `{one.table}` ({one.last - one.first + 1} rows)"
+            + (f"; {one.answered} of them already answered" if one.answered else "")
+            for one in blocks
+        ],
+        "",
+    ]
+
+
 def render_internal(
     containers: dict[str, SaveContainer],
     ragged: list[RaggedIndex],
@@ -915,9 +1003,10 @@ def main() -> None:
     unwritten = unwritten_keys(args.version, args.saves)
 
     spans = unnamed_spans(rules)
+    blocks = striped_blocks(args.version)
 
     public = render_public(
-        containers, ragged, columns, rows, args.version, unwritten, spans
+        containers, ragged, columns, rows, args.version, unwritten, spans, blocks
     )
     internal = render_internal(containers, ragged, columns, args.version)
 
@@ -934,6 +1023,7 @@ def main() -> None:
     print(f"  answered                            : {len(verdicts)}")
     print(f"ragged indices still unidentified     : {len(ragged)}")
     print(f"save keys the game never writes       : {len(unwritten)}")
+    print(f"stretches holding a table's rows again : {len(blocks)}")
     fields = sum(len(c.sites) for s in columns for c in s.columns)
     print(
         f"unnamed columns                       : "

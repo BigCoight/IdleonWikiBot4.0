@@ -24,30 +24,43 @@ it is worth is reaching the slot, and reaching it in a way nothing else does.
 
 **The index has to be the call's own argument, plus or minus a whole number.**
 That is the test that does the work, and it is arithmetic rather than judgement.
-Measured on 1.20d over the 866 sites where a save read and a named call share a
-sub-expression inside one expression, it rejects **115 of them, 19 of the 139
-route pairs -- 13.7%** -- and every one of the nineteen is indexed by something
+Measured on 1.20d, **869 sites** reach it -- a save read and a call the game
+named, sharing a sub-expression inside one expression. It keeps 739 of them over
+114 route pairs, sets 17 aside as strides, and **rejects 113 sites across 20
+route pairs, 19 of which it rejects everywhere**. So a form of this route without
+the test would report 133 route pairs of which 19 are wrong: **14.3% of the
+pairs, 13.0% of the sites.** Every one of the nineteen is indexed by something
 else on reading: ``save.StampLevel[e / 1000]`` beside ``StampDetails(e)``,
 ``save.PetsStored[GenINFO[22][s]]`` beside ``PetStuff("TotalDMG", s)``,
 ``save.OptionsListAccount[388 + ArcaneUpg[row][3]]`` beside
 ``ArcaneType("ArcaneUpgCost", row)``. In each the call is indexed by the shared
-name and the slot is indexed by what was done to it afterwards.
+name and the slot is indexed by what was done to it afterwards. The count is
+carried on :attr:`Comparisons.refused` and recomputed every run rather than
+recorded here and trusted: a reach printed without its refusals is a number
+nobody can weigh.
 
 **The call has to be one the game's author wrote.** ``_customBlock_`` survives
-minification and marks it. Without that test the route keeps 396 further route
-pairs of engine plumbing -- ``asNumber``, ``round``, ``getGameAttribute`` -- read
-at the index because everything near an index is.
+minification and marks it. Without that test the route keeps **535 route pairs
+rather than 117**, the difference being engine plumbing -- ``asNumber``,
+``round``, ``getGameAttribute`` -- read at the index because everything near an
+index is.
 
 **Both reads have to be in one expression**, on :func:`paired.one_expression`'s
 test, and **the shared side must not be a literal**. Those two are decision
 234's, restated: two things read at ``[0]`` near each other are near each other.
-Dropped, the route goes from 139 route pairs to 535 and 1,628.
+Dropped in turn, the ladder runs 117 route pairs, 535, 596 and 1,689; without
+the save-key guard as well it is 2,667 pairs over 35,843 sites.
 
 **A multiplied index is not this route.** ``save.ForgeItemOrder[3 * t]`` beside
 ``ForgeInterval(t)`` is a true correspondence and a different claim -- every
 third slot, not the slot at an offset -- so it is refused here and counted, in
 :attr:`Comparisons.strided`. Six route pairs over 17 sites on 1.20d, all of them
 the forge.
+
+**117 comparisons over 739 sites across 35 containers** come out of all that:
+``save.FarmPlot`` against ``FarmingStuffs("GrowthReq")`` 101 times,
+``save.Ninja`` against ``Ninja("KOtime")`` 19, ``save.Boats`` against
+``Sailing("BoatSpeed")`` 8.
 
 ## What would refute one
 
@@ -147,6 +160,28 @@ class Comparisons:
     found: list[Comparison] = field(default_factory=list)
     #: ``(container, call, key, stride)`` and how many sites, for the report.
     strided: dict[tuple[str, str, str | None, int], int] = field(default_factory=dict)
+    #: Sites where a saved container's read and a block the game named shared a
+    #: sub-expression inside one expression, and the index was **not** that
+    #: sub-expression plus or minus a whole number. The false-positive count,
+    #: counted every run rather than asserted once: it is the difference between
+    #: this route and the loose form of it, and a route whose reach is printed
+    #: without it is a reach nobody can weigh.
+    refused: int = 0
+
+    @property
+    def sites(self) -> int:
+        return sum(len(one.sites) for one in self.found)
+
+    @property
+    def false_positive_rate(self) -> float:
+        """What share of the candidates the arithmetic test threw out.
+
+        The denominator is everything that got as far as the test -- kept,
+        strided and refused -- because that is the population the loose form of
+        this route would have reported.
+        """
+        seen = self.sites + sum(self.strided.values()) + self.refused
+        return self.refused / seen if seen else 0.0
 
 
 def find_comparisons(tree: Tree) -> Comparisons:
@@ -163,6 +198,7 @@ def find_comparisons(tree: Tree) -> Comparisons:
     offsets = [where for where, _, _, _ in calls]
     found: dict[tuple[str, str, str | None, int], Comparison] = {}
     strided: dict[tuple[str, str, str | None, int], int] = {}
+    refused = 0
     for node, container, index in reads:
         parts = _sub_expressions(index)
         first = bisect_left(offsets, node.start_byte - WINDOW)
@@ -174,6 +210,7 @@ def find_comparisons(tree: Tree) -> Comparisons:
             spelled, argument = matched
             step = _against(index, spelled)
             if step is None:
+                refused += 1
                 continue
             offset, stride = step
             key = _leading_key(given)
@@ -196,7 +233,7 @@ def find_comparisons(tree: Tree) -> Comparisons:
     ordered = sorted(
         found.values(), key=lambda one: (-len(one.sites), one.container, one.offset)
     )
-    return Comparisons(found=ordered, strided=strided)
+    return Comparisons(found=ordered, strided=strided, refused=refused)
 
 
 def _both_sides(

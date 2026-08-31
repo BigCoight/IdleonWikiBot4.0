@@ -20,6 +20,7 @@ are still guesses. A reader who wants to *use* the tool never needs one.
 | `questions-for-the-developer.md` | `core.tools.reports.questions` |
 | `questions-internal.md` | `core.tools.reports.questions` |
 | `save-slots.md` | `core.tools.saves.save_slots` |
+| `save-spans.md` | `core.tools.saves.save_spans` |
 | `shipped-names.md` | `core.tools.reports.shipped_names` |
 | `sprite-grids.md` | `sprites --report` |
 | `still-to-port.md` | `core.tools.port.port_coverage` |
