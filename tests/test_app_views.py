@@ -7,10 +7,12 @@ import gzip
 import json
 from pathlib import Path
 from typing import Any
+from unittest import mock
 
 import pytest
 
 from idleonwikibot.core.app import views
+from idleonwikibot.core.diff.presentation import words
 from idleonwikibot.core.store.archive import Archive, MissingArtefact
 from idleonwikibot.core.store.blobs import ImageCache
 from idleonwikibot.core.store.entry import Artefact, VersionEntry
@@ -361,6 +363,117 @@ def test_a_files_name_heads_its_entry_and_cannot_wrap_below_its_pictures(
     name = entry.index("assets/data/Thing.png")
     pictures = entry.index('<div class="side-by-side">')
     assert name < pictures
+
+
+# ----------------------------------------------------------------------
+# a rule, drawn in its kinds
+
+
+def test_the_key_has_a_row_for_every_kind() -> None:
+    """Add a member to `Kind` and the key gains it, or this fails.
+
+    `Kind` has seventeen members and the page had no key at all, so three
+    colour systems shared it and nothing said which was which. A key that
+    lists sixteen of seventeen is worse than none: the reader concludes the
+    seventeenth colour means nothing.
+    """
+    from idleonwikibot.core.logic.highlight import Kind
+
+    key = views.colour_key()
+    assert len(key) == len(Kind)
+    assert [one.name for one in key] == [words(kind.value) for kind in Kind]
+    assert all(one.what for one in key)
+
+
+def test_a_kind_with_nothing_written_about_it_raises() -> None:
+    # Fail loudly. A kind the classifier draws and the key does not describe
+    # is a colour on the page that nothing explains, and the enum is the one
+    # place that can notice.
+    from idleonwikibot.core.logic.highlight import Kind
+
+    with mock.patch.dict(views.KIND_WORDS, clear=True):
+        views.KIND_WORDS[Kind.KEYWORD] = ("only this one", "if")
+        with pytest.raises(KeyError):
+            views.colour_key()
+
+
+def test_every_sample_in_the_key_really_is_its_own_kind() -> None:
+    # The swatch is drawn by the same classifier the rule above it went
+    # through, never by a colour typed in a second time. A sample that
+    # stopped classifying as its kind would show the reader a colour and
+    # label it with a different one.
+    from idleonwikibot.core.logic.highlight import Kind, classify
+
+    for kind in Kind:
+        sample = views.KIND_WORDS[kind][1]
+        assert any(piece.kind is kind for piece in classify(sample)), (
+            f"{kind.value}'s sample {sample!r} does not classify as {kind.value}"
+        )
+
+
+def test_a_marked_rule_is_highlighted_by_the_same_classifier() -> None:
+    """The changelog's extract was plain text, and it is where a rule is read.
+
+    The diff stripe carried the only colour on it. This is `classify` and
+    `to_app` -- the rule browser's own two functions -- so there is no second
+    answer to what a token is.
+    """
+    from idleonwikibot.core.diff.whole import MarkedRow, MarkedSpan
+
+    rows = (
+        MarkedRow(spans=(MarkedSpan("same", "return save.Meals * 2"),)),
+        MarkedRow(spans=(MarkedSpan("added", "  + cache.DNSM"),)),
+    )
+    html = views.marked_rule_html(rows, None)
+    assert '<span class="tok-save">save.Meals</span>' in html
+    assert '<span class="tok-cache">cache.DNSM</span>' in html
+    # The mark wraps the kinds rather than replacing them: the run is still
+    # made of tokens and they are still what they are.
+    assert '<span class="added"><span class="tok-plain"' not in html
+    assert '<span class="added">' in html
+    assert '<span class="line line-added">' in html
+    assert '<span class="line line-same">' in html
+
+
+def test_what_moved_and_what_a_token_is_are_said_differently() -> None:
+    """A green token must not read as an added line.
+
+    Three colour systems share this page -- the diff, the kinds, and a
+    changed pixel beside a redrawn picture. The marks own weight, slant,
+    strikethrough, a wash and a gutter; the kinds own the colour of the text.
+    `.added` used to carry `color: var(--safe)`, which is a green a token can
+    also be.
+    """
+    css = (
+        Path(views.__file__).parent / "templates" / "base.html"
+    ).read_text(encoding="utf-8")
+    # The three marks themselves. `.elided` is deliberately outside this: it
+    # is the "N unchanged lines" placeholder, not a run of the rule.
+    marks = css[css.index(".marked-rule .added") : css.index(".marked-rule .elided")]
+    assert "color:" not in marks, "a mark took a text colour, which a kind owns"
+    # What they take instead: a wash, weight, slant, strikethrough.
+    assert "background: var(--safe-bg)" in marks
+    assert "font-weight" in marks and "font-style" in marks
+    assert "text-decoration: line-through" in marks
+    # And a gutter down the line, which is how a change is found in a 76-line
+    # rule without reading a character of it.
+    assert "border-left-color: var(--safe)" in css
+    assert "border-left-color: var(--danger)" in css
+
+
+def test_a_table_read_in_the_changelog_reaches_the_same_place(
+    tmp_path: Path,
+) -> None:
+    # The same destination the rule browser links to, from the same call.
+    # Two surfaces drawing one rule that reach different places is two
+    # answers to where a section lives.
+    from idleonwikibot.core.diff.whole import MarkedRow, MarkedSpan
+
+    archive = seed(tmp_path, "1.19", manifest=MANIFEST)
+    where = views._section_destination(archive.by_label("1.19"))
+    rows = (MarkedRow(spans=(MarkedSpan("same", "CustomLists.TalentIconNames"),)),)
+    html = views.marked_rule_html(rows, where)
+    assert 'href="/data?version=1.19&amp;section=TalentIconNames"' in html
 
 
 def test_no_page_in_the_app_asks_the_archive_in_capture_order() -> None:

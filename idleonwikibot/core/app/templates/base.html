@@ -747,23 +747,48 @@
      GitHub stripping `style` -- so the colour here is the same extra it is
      there, drawn from the tokens the app already has rather than from the
      hexes the markdown renderer spells out. */
-  .marked-rule { margin: 0; overflow-x: auto; }
+  /* Three colour systems share this page: what moved, what a token is, and
+     -- beside a redrawn picture -- which pixels changed. They are drawn in
+     three different LANGUAGES rather than three sets of hues.
+
+     A mark is weight, slant, strikethrough, a wash behind the run and a
+     gutter down the line. It carries NO TEXT COLOUR, which is what stops a
+     green `cache.` read being taken for an added line: "added" is never a
+     colour that a token could also be. The kinds own the text colour, and
+     the changed pixel is on the picture. */
+  .marked-rule { margin: 0; overflow-x: auto; white-space: pre; }
   .marked-rule .added {
-    font-weight: 600;
-    color: var(--safe);
+    font-weight: 700;
     background: var(--safe-bg);
     border-radius: var(--radius-sm);
   }
   .marked-rule .changed {
     font-style: italic;
-    color: var(--danger);
     background: var(--danger-bg);
     border-radius: var(--radius-sm);
   }
-  /* No colour. Strikethrough says "removed" on its own in every renderer,
-     and that is what frees the other two. */
+  /* Strikethrough says "removed" on its own in every renderer, colour or
+     none, and that is what frees the other two. */
   .marked-rule .removed { text-decoration: line-through; opacity: 0.8; }
   .marked-rule .elided { color: var(--dim); font-style: italic; }
+
+  /* The gutter, so a change is findable down a 76-line rule without reading
+     a character of it. `inline-block` and not `block`: inside a `<pre>` a
+     block-level line takes its break from the box AND from the newline after
+     it, and the rule comes out double-spaced. */
+  .marked-rule .line {
+    display: inline-block;
+    border-left: 3px solid transparent;
+    padding-left: 6px;
+  }
+  .marked-rule .line-added { border-left-color: var(--safe); }
+  .marked-rule .line-changed { border-left-color: var(--danger); }
+  .marked-rule .line-removed { border-left-color: var(--dim); }
+
+  /* --- The key to all of it -------------------------------------------- */
+  .colour-key td:first-child { white-space: nowrap; }
+  .colour-key pre.marked-rule { background: none; border: 0; padding: 0; }
+  .colour-key code.rule { white-space: pre; }
 </style>
 {% block head %}{% endblock %}
 </head>

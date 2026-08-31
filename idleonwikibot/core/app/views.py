@@ -24,9 +24,17 @@ from idleonwikibot.core.app.crossref import (
 )
 from idleonwikibot.core.diff.assets import AssetChange, AssetDiff, diff_assets
 from idleonwikibot.core.diff.changelog import Page, PatchPages
+from idleonwikibot.core.diff.presentation import words
 from idleonwikibot.core.diff.sections import SectionDiff
+from idleonwikibot.core.diff.whole import MarkedRow
 from idleonwikibot.core.extract.images import NotAnImage, png_dimensions
-from idleonwikibot.core.logic.highlight import Destination, classify, to_app
+from idleonwikibot.core.logic.highlight import (
+    Destination,
+    Kind,
+    classify,
+    cut,
+    to_app,
+)
 from idleonwikibot.core.logic.layout import wrap as lay_out
 from idleonwikibot.core.logic.markdown import WRAP
 from idleonwikibot.core.logic.residue import residue
@@ -252,6 +260,11 @@ class PageContext:
     pages: PatchPages
     old_label: str
     new_label: str
+    #: Rule name -> that rule, marked *and* drawn in its kinds. Built on the
+    #: server, because a second classifier in the page's script would disagree
+    #: with this one about what a token is and nothing would fail when it did.
+    #: Empty for a repository page, which has no rules on it.
+    marked: dict[str, str] = field(default_factory=dict)
     #: See :data:`OPEN_UNDER`. On the context rather than in the template so a
     #: test can state the rule instead of reading it out of markup.
     open_under: int = OPEN_UNDER
@@ -568,9 +581,162 @@ def changelog_page_context(
     page = pages.find(kind, slug)
     if page is None:
         raise KeyError(f"{new.label} has no {kind} page for {slug!r}")
+    # The same destination the rule browser links table reads to, so the two
+    # surfaces that draw a rule draw the same rule -- highlighted the same way
+    # and reaching the same places. None where this capture kept no manifest,
+    # and then a table read is drawn like any other and links nowhere.
+    where = _section_destination(new) if new.holds(Artefact.MANIFEST) else None
     return PageContext(
-        page=page, pages=pages, old_label=old.label, new_label=new.label
+        page=page,
+        pages=pages,
+        old_label=old.label,
+        new_label=new.label,
+        marked={
+            rule.name: marked_rule_html(rule.rule, where)
+            for rule in page.rules
+            if rule.rule
+        },
     )
+
+
+# ----------------------------------------------------------------------
+# a rule, drawn in its kinds
+# ----------------------------------------------------------------------
+
+
+#: What each :class:`Kind` is, and a token that really is one.
+#:
+#: **The key is generated from the enum**, so a kind added to
+#: :mod:`logic.highlight` and not described here raises rather than quietly
+#: going unlisted -- see :func:`colour_key`. A key that silently omits a colour
+#: the page draws is worse than no key: the reader concludes the colour means
+#: nothing.
+#:
+#: Each sample is put through the same :func:`classify` the page uses, so the
+#: swatch beside a name is drawn by the classifier rather than by a colour
+#: typed in twice. A sample that stopped being its own kind is a test failure.
+KIND_WORDS: dict[Kind, tuple[str, str]] = {
+    Kind.KEYWORD: ("The language the rules are written in.", "if"),
+    Kind.OURS: (
+        "This project's own words, and nobody else's -- `then`, and "
+        "`is set` / `is not set` as one phrase.",
+        "then",
+    ),
+    Kind.INVENTED: (
+        "A name this project made up: a loop counter, the compiler's scratch "
+        "register, a hoisted read. The game's own `t` and `i` are not these.",
+        "index",
+    ),
+    Kind.SAVE: ("A read of the player's save.", "save.Meals"),
+    Kind.CACHE: ("A read of the game's own working cache.", "cache.DNSM"),
+    Kind.TABLE: (
+        "A read of a table the game ships. On this page it is a link to the "
+        "repositories built from that section.",
+        "CustomLists.Research",
+    ),
+    Kind.CALL: ("A function the rule calls.", "floor(1)"),
+    Kind.NUMBER: ("A number the build ships.", "42"),
+    Kind.STRING: ("A string the build ships, quotes included.", '"GODSHARD_SET"'),
+    Kind.ANNOTATION: (
+        "The name behind a slot the atlas has **confirmed**. Drawn to be read: "
+        "it is what the naming work paid for.",
+        "save.PlayerStuff[71 = Dungeon XP]",
+    ),
+    Kind.PROPOSAL: (
+        "A name **nobody has confirmed**. Drawn like a note in the margin, "
+        "because that is what it is.",
+        "save.Meals[0 ?Meal levels]",
+    ),
+    Kind.MARKER: (
+        "The `=` or `?` of an annotation, and the difference between a slot "
+        "the atlas agreed to and a name nobody has.",
+        "save.PlayerStuff[71 = Dungeon XP]",
+    ),
+    Kind.SPAN: ("A resolved run of slots.", "save.TowerInfo[9..17]"),
+    Kind.COMMENT: ("A note the renderer added.", "# a note"),
+    Kind.OPERATOR: ("Arithmetic and comparison.", "a + b"),
+    Kind.PUNCTUATION: ("Brackets and commas.", "(a)"),
+    Kind.PLAIN: (
+        "Named by nothing above, and drawn as nothing -- the game's own "
+        "parameter letters and engine residue. A kind the classifier cannot "
+        "name renders plain rather than guessing.",
+        "t",
+    ),
+}
+
+
+@dataclass(frozen=True, slots=True)
+class KindSwatch:
+    """One row of the colour key: what a kind is, drawn as itself."""
+
+    name: str
+    what: str
+    #: The sample through the same classifier and the same renderer the rule
+    #: above it went through. Not a colour named twice.
+    sample_html: str
+
+
+def colour_key() -> list[KindSwatch]:
+    """Every kind a rule is drawn in, in the enum's own order.
+
+    There are seventeen and the page had no key at all, so three colour
+    systems shared it and nothing said which was which.
+
+    Raises:
+        KeyError: If :class:`Kind` has gained a member :data:`KIND_WORDS` does
+            not describe. Loud rather than silent: a key that lists sixteen of
+            seventeen colours teaches a reader that the seventeenth means
+            nothing.
+    """
+    return [
+        KindSwatch(
+            name=words(kind.value),
+            what=KIND_WORDS[kind][0],
+            sample_html=to_app(classify(KIND_WORDS[kind][1])),
+        )
+        for kind in Kind
+    ]
+
+
+def marked_rule_html(rows: tuple[MarkedRow, ...], where: Destination | None) -> str:
+    """One changed rule, marked *and* drawn in its kinds, as a `<pre>` body.
+
+    The changelog is where a rule is read most and it was the one surface
+    drawing them as plain text, so the diff stripe carried the only colour on
+    the page.
+
+    **The line is classified whole and then cut at the marks**, never the other
+    way round: a mark covers a slice and does not respect a token -- half of
+    `cache.DNSM.SailzCR` can sit inside a changed run -- so a run classified on
+    its own would see `cache.DNSM.Sai` and call it nothing.
+
+    **What moved and what a token is are said in different languages**, which
+    is what stops a green `cache.` read being taken for an added line. A mark
+    is weight, slant, strikethrough, a wash behind the run and a gutter down
+    the line; a kind is the colour of the text. Neither borrows the other's
+    device, so the three systems on this page -- and phase 5's changed pixel --
+    stay three.
+
+    Built here and not in the page's script, for the reason `formula_html` is:
+    a second classifier written in JavaScript would disagree with this one
+    about what a token is, and nothing would fail when it did.
+    """
+    return "\n".join(_marked_line_html(row, where) for row in rows)
+
+
+def _marked_line_html(row: MarkedRow, where: Destination | None) -> str:
+    """One line of a marked rule: its runs, and the gutter its state earns."""
+    if row.elided:
+        return f'<span class="elided">… {row.elided} unchanged lines</span>'
+    runs = cut(classify(row.text), [len(span.text) for span in row.spans])
+    body = "".join(
+        f'<span class="{span.state}">{to_app(run, where)}</span>'
+        if span.changed
+        else to_app(run, where)
+        for span, run in zip(row.spans, runs, strict=True)
+    )
+    marked = [span.state for span in row.spans if span.changed]
+    return f'<span class="line line-{marked[0] if marked else "same"}">{body}</span>'
 
 
 # ----------------------------------------------------------------------

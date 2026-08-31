@@ -126,13 +126,19 @@
 </ul>
 {% endif %}
 {% if rule.why %}<p class="dim">{{ rule.why }}.</p>{% endif %}
-{% if rule.rule %}
+{% if rule.name in context.marked %}
 {# Open, not folded. The written page folds because it is read in a viewer
-   with no room to spare; here the rule is the thing you came to look at. #}
-<pre class="mono marked-rule">{% for row in rule.rule %}{% if row.elided %}<span class="elided">… {{ row.elided }} unchanged lines</span>{% else %}{% for span in row.spans %}{% if span.changed %}<span class="{{ span.state }}">{{ span.text }}</span>{% else %}{{ span.text }}{% endif %}{% endfor %}{% endif %}
-{% endfor %}</pre>
+   with no room to spare; here the rule is the thing you came to look at.
+
+   Marked *and* drawn in its kinds, built by `views.marked_rule_html` on the
+   server. The changelog is where a rule is read most and it was the one
+   surface drawing them as plain text, so the diff stripe carried the only
+   colour on it. #}
+<pre class="mono marked-rule rule">{{ context.marked[rule.name]|safe }}</pre>
 {% endif %}
 {% endfor %}
+
+{% if context.marked %}{% include "_colour_key.html" %}{% endif %}
 
 {% if context.page.more %}
 <p class="dim">&hellip;and {{ context.page.more }} more, not listed.</p>

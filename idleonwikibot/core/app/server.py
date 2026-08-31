@@ -197,7 +197,12 @@ class Handler(BaseHTTPRequestHandler):
         does not is asking about something this patch did not touch.
         """
         context = views.changelog_page_context(archive, old, new, kind, slug)
-        body = _html("changelog_page.html", context=context)
+        body = _html(
+            "changelog_page.html",
+            context=context,
+            key=views.colour_key(),
+            marks=True,
+        )
         self._send(HTTPStatus.OK, "text/html; charset=utf-8", body)
 
     def _review_page(self, archive: Archive, version: str | None) -> None:
@@ -215,7 +220,11 @@ class Handler(BaseHTTPRequestHandler):
     def _rules_page(self, archive: Archive, version: str | None) -> None:
         label = views.resolve_label(archive, version, Artefact.RULES)
         body = _html(
-            "rules.html", label=label, versions=views.picker_versions(archive)
+            "rules.html",
+            label=label,
+            versions=views.picker_versions(archive),
+            key=views.colour_key(),
+            marks=False,
         )
         self._send(HTTPStatus.OK, "text/html; charset=utf-8", body)
 

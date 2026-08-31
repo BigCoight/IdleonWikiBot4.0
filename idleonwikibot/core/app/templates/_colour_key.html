@@ -1,0 +1,52 @@
+{#
+  The key to the colours a rule is drawn in, on every page that draws one.
+
+  Three systems share a page that shows a changed rule -- diff colour says
+  what moved, syntax colour says what a token is, and a redrawn picture's
+  third pane says which pixels changed -- and nothing said which was which.
+  So they are drawn in different languages rather than different hues: a mark
+  is weight, slant, strikethrough, a wash and a gutter; a kind is the colour
+  of the text; a changed pixel is on the picture. A green `cache.` read
+  cannot be taken for an added line, because "added" is never a text colour.
+
+  Every row is generated from `logic.highlight.Kind`, and each sample is put
+  through the same classifier the rule above it went through -- so the swatch
+  is drawn rather than described, and a kind added to the enum arrives here
+  or `views.colour_key` raises.
+
+  Folded: it is a reference, not the page.
+#}
+<details class="listing colour-key">
+  <summary>What the colours mean <span class="tally">{{ key|length }} kinds</span></summary>
+  <p class="dim">Nothing here depends on the hue. Every kind is redundant with
+    the text it covers -- <code>save.</code> and <code>cache.</code> are spelled
+    out on every read, a string carries its quotes, <code>then</code> is the
+    word <em>then</em>.</p>
+  {% if marks %}
+  <div class="scrolls">
+  <table>
+    <tr><th>Mark</th><th>What it says</th></tr>
+    <tr><td><pre class="mono marked-rule"><span class="line line-added"><span class="added">a run the patch added</span></span></pre></td>
+      <td>Bold, a wash behind it, and a gutter down the line. <strong>Never a
+        text colour</strong>, so it cannot be read as a kind.</td></tr>
+    <tr><td><pre class="mono marked-rule"><span class="line line-removed"><span class="removed">a run the patch removed</span></span></pre></td>
+      <td>Struck through, which says it on its own in a renderer with no
+        colour at all.</td></tr>
+    <tr><td><pre class="mono marked-rule"><span class="line line-changed"><span class="changed">a run the patch rewrote</span></span></pre></td>
+      <td>Italic, with its own wash and gutter.</td></tr>
+  </table>
+  </div>
+  {% endif %}
+  <div class="scrolls">
+  <table>
+    <tr><th>Kind</th><th>Drawn as</th><th>What it is</th></tr>
+    {% for one in key %}
+    <tr>
+      <td>{{ one.name }}</td>
+      <td><code class="rule">{{ one.sample_html|safe }}</code></td>
+      <td>{{ one.what }}</td>
+    </tr>
+    {% endfor %}
+  </table>
+  </div>
+</details>
