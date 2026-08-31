@@ -69,6 +69,30 @@ def _default_version(archive: Archive, artefact: Artefact) -> ArchivedVersion:
     )
 
 
+def picker_versions(archive: Archive) -> list[VersionEntry]:
+    """Every capture, newest **build** first, for a version picker.
+
+    **Capture order is not build order**, and every picker in this app was
+    showing capture order: 48 builds were recovered from Steam and re-captured
+    in one afternoon, so the register runs ``1.20b, 1.20, 1.20a ... 1.00`` and
+    the two newest builds appended after the sweep sit at the *bottom* of the
+    list, under ``1.00``.
+
+    One function rather than four call sites, because four answers to *what
+    order are the versions in* is how the app came to disagree with itself: the
+    default version was fixed to build order and the picker beside it was not.
+    Every list of captures the app shows a person comes through here, and
+    nothing under ``core/app/`` calls :meth:`Archive.entries` -- a count taken
+    off this list is the same count.
+
+    **Never a sort on the label.** The developer renumbered, so ``1.19`` is
+    newer than ``2.35``; :meth:`Archive.in_build_order` reads the order
+    ``overrides/archive/versions.toml`` records for exactly that reason. A
+    label sort looks right only because no ``2.x`` capture exists today.
+    """
+    return list(reversed(archive.in_build_order()))
+
+
 def resolve_label(archive: Archive, label: str | None, artefact: Artefact) -> str:
     """Which capture a rule- or data-browser request means, without loading it.
 
@@ -511,7 +535,7 @@ def changelog_context(
         changelog=changelog,
         asset_diff=asset_diff,
         asset_previews=previews,
-        versions=archive.entries(),
+        versions=picker_versions(archive),
         pages=changelog.pages(),
     )
 
@@ -668,7 +692,10 @@ def rule_browser_context(archive: Archive, label: str | None) -> RuleBrowserCont
             )
         )
     return RuleBrowserContext(
-        label=version.label, versions=archive.entries(), rules=rules, detailed=detailed
+        label=version.label,
+        versions=picker_versions(archive),
+        rules=rules,
+        detailed=detailed,
     )
 
 
@@ -757,7 +784,7 @@ def data_browser_context(
     selected = repo if repo in data else None
     return DataBrowserContext(
         label=version.label,
-        versions=archive.entries(),
+        versions=picker_versions(archive),
         repos=repos,
         selected=selected,
         rows=data.get(selected) if selected else None,
@@ -806,11 +833,10 @@ def _base_of(label: str) -> str:
 def releases(archive: Archive) -> list[Release]:
     """Every capture, grouped by release, newest release first.
 
-    Build order throughout (`in_build_order`), never capture order: 48 builds
-    were recovered and re-captured in one afternoon, so capture order runs
-    newest-first and reading it as build order puts 1.00 at the top.
+    Build order throughout, never capture order -- see `picker_versions`,
+    which is the app's one answer to what order a list of captures is in.
     """
-    ordered = list(reversed(archive.in_build_order()))
+    ordered = picker_versions(archive)
     grouped: dict[str, list[VersionEntry]] = {}
     for entry in ordered:
         grouped.setdefault(_base_of(entry.label), []).append(entry)
@@ -849,7 +875,7 @@ def version_choices(archive: Archive) -> list[VersionChoice]:
     bare command means -- so the list and the default have to agree, or the form
     says one thing and the command it builds does another.
     """
-    ordered = list(reversed(archive.in_build_order()))
+    ordered = picker_versions(archive)
     out: list[VersionChoice] = []
     for index, entry in enumerate(ordered):
         version = archive.open(entry)
@@ -999,7 +1025,7 @@ def review_context(archive: Archive, label: str | None) -> ReviewContext:
     table = review_table(archive, label)
     return ReviewContext(
         label=table.version,
-        versions=archive.entries(),
+        versions=picker_versions(archive),
         tallies=[
             SubjectTally(
                 subject=one.subject,

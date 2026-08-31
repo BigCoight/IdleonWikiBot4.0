@@ -176,7 +176,7 @@ class Handler(BaseHTTPRequestHandler):
             "index.html",
             status=status,
             releases=views.releases(archive),
-            total=len(archive.entries()),
+            total=len(views.picker_versions(archive)),
         )
         self._send(HTTPStatus.OK, "text/html; charset=utf-8", body)
 
@@ -214,7 +214,9 @@ class Handler(BaseHTTPRequestHandler):
 
     def _rules_page(self, archive: Archive, version: str | None) -> None:
         label = views.resolve_label(archive, version, Artefact.RULES)
-        body = _html("rules.html", label=label, versions=archive.entries())
+        body = _html(
+            "rules.html", label=label, versions=views.picker_versions(archive)
+        )
         self._send(HTTPStatus.OK, "text/html; charset=utf-8", body)
 
     def _data_page(
@@ -238,7 +240,7 @@ class Handler(BaseHTTPRequestHandler):
             repo=repo,
             section=section,
             reading_section=views.repositories_for_section(archive, label, section),
-            versions=archive.entries(),
+            versions=views.picker_versions(archive),
         )
         self._send(HTTPStatus.OK, "text/html; charset=utf-8", body)
 

@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import ast
 import gzip
 import json
 from pathlib import Path
@@ -303,6 +304,29 @@ class TestTheBrowsersDefaultToTheNewestBuild:
         assert [c.label for c in choices] == ["1.20b", "1.20", "1.19"]
         assert choices[0].newest
 
+    def test_every_picker_lists_the_newest_build_first(self, tmp_path: Path) -> None:
+        # All four of them, off the one function they now share. The default
+        # version was fixed to build order when it was found; the four pickers
+        # beside it were missed and stayed in capture order for four releases.
+        archive = self._archive(tmp_path)
+        for one in ("1.19", "1.20", "1.20b"):
+            directory = archive.directory(
+                next(e for e in archive.entries() if e.label == one)
+            )
+            (directory / Artefact.DATA.filename).write_text("{}", encoding="utf-8")
+            (directory / Artefact.ASSETS.filename).write_text("[]", encoding="utf-8")
+            (directory / Artefact.MANIFEST.filename).write_text(
+                json.dumps(MANIFEST), encoding="utf-8"
+            )
+        expected = ["1.20b", "1.20", "1.19"]
+        assert [v.label for v in views.picker_versions(archive)] == expected
+        changelog = views.changelog_context(archive, "1.19", "1.20b")
+        assert [v.label for v in changelog.versions] == expected
+        rules = views.rule_browser_context(archive, "1.20b")
+        assert [v.label for v in rules.versions] == expected
+        data = views.data_browser_context(archive, "1.20b", None)
+        assert [v.label for v in data.versions] == expected
+
     def test_releases_group_by_the_base_the_bundles_state(
         self, tmp_path: Path
     ) -> None:
@@ -311,6 +335,36 @@ class TestTheBrowsersDefaultToTheNewestBuild:
         found = views.releases(self._archive(tmp_path))
         assert [(r.base, r.count) for r in found] == [("1.20", 2), ("1.19", 1)]
         assert found[0].newest.label == "1.20b"
+
+
+def test_no_page_in_the_app_asks_the_archive_in_capture_order() -> None:
+    """The fifth picker is caught before anybody opens it.
+
+    Four call sites were on `archive.entries()` -- capture order -- while
+    `_default_version` beside them had been moved to build order, so every
+    picker in the app listed the two newest builds at the bottom under `1.00`.
+    Nothing failed, because capture order is a real order and a list in it
+    looks like a list.
+
+    So `views.picker_versions` is the app's one answer to *what order are the
+    captures in*, and this refuses a second. Matched on the call in the syntax
+    tree rather than on the text, so the sentence in `_default_version`'s
+    docstring recording the defect stays readable.
+    """
+    app = Path(views.__file__).parent
+    offending = [
+        f"{path.name}:{node.lineno}"
+        for path in sorted(app.rglob("*.py"))
+        for node in ast.walk(ast.parse(path.read_text(encoding="utf-8")))
+        if isinstance(node, ast.Call)
+        and isinstance(node.func, ast.Attribute)
+        and node.func.attr == "entries"
+    ]
+    assert offending == [], (
+        f"{offending} calls Archive.entries(). Every list of captures the app "
+        f"shows a person goes through views.picker_versions, which is build "
+        f"order; a count taken off that list is the same count."
+    )
 
 
 def _asset(path: str, kind: str, digest: str, size: int = 100) -> dict[str, Any]:
