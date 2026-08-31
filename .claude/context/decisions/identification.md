@@ -1160,3 +1160,107 @@ holds it.
   button in the review view and the key `span = [66, 92]` to write it under; it
   adds no route and writes nothing. Opening a channel and driving nothing down it
   is the shape decision 22 asks for here.
+
+---
+
+## What the `.mbs` files hold (Task 60)
+
+**These six are unnumbered on purpose.** Task 57 was running alongside and both
+branches append here; the numbers are the architect's to assign at merge.
+
+**The format describes itself, and the description is read rather than written down.**
+- Stencyl's `.mbs` container is not a private format. The engine that reads it is
+  compiled into the bundle beside the files and declares every type it can read,
+  field by field, in one `initializeType` function per type. A field's address is
+  the running total of the sizes before it and an inheriting type starts at its
+  parent's size, which is the whole layout rule.
+- So `extract/mbs_types.py` reads the declarations with tree-sitter and computes
+  the addresses the way the engine computes them. **Nothing in the reader is an
+  offset anybody measured.** A hand-copied table would be right until the game
+  adds a field, and then wrong in the quietest way there is: every field after
+  the new one reads its neighbour's bytes and a scene still decodes into
+  plausible numbers.
+- **Two hand-found constants are now derived, and both agree.** The declared
+  `MbsActorInstance` is 49 bytes -- the stride the scoping pass found by scanning
+  for `0x3F800000` -- and `MbsActorType.sprite` is declared at address 61, which
+  is `resources.py`'s `SPRITE_ID_AT`, found by hand and checked against every
+  actor. The unaccounted byte of the 49 is `customized`, a one-byte boolean.
+- The `0xAF9290C0` that `scenes.py` calls a magic number is the hash of the type
+  set, and the bundle states it: `Typedefs.getHash` returns `-1349349184`. A file
+  whose header disagrees is refused rather than read at this build's addresses.
+- **165 of 165 packed `.mbs` files decode** on 1.20d, across five kinds --
+  `resources`, `scenes`, `game`, `behaviors` and 161 `scene-<id>`.
+
+**A map states where an actor stands and never which picture it shows.**
+- An actor instance carries a position, a scale, an angle, a layer and an order
+  within it. It carries no animation, and **688 of 688 instances across all 161
+  maps carry no per-instance settings and none is marked customised**, so there
+  is nothing else in the file to look in. The actor type names one sprite; the
+  sprite names up to 121 animations; the choice between them is made by code at
+  run time.
+- What would refute it: an actor instance whose `snippets` list is not empty, or
+  a scene behaviour whose values differ per map. Neither exists on 1.20d -- the
+  only behaviour any map attaches is `EveryScene`, and every value on it is the
+  default.
+- **So a rendered map is a layout, not a picture of the map.** `reports/maps.md`
+  draws each actor as its sprite's declared default animation, labels every one
+  with its own name, and carries a line of text burned into the image saying so.
+  Seven `NPCs` on `GrasslandaTown` are seven copies of `TP_Pete`, and the page
+  prints that count rather than letting the picture imply otherwise.
+
+**The number in a sheet's filename is the animation's id, not its position.**
+- `sprite-84-37.png` is animation 37. On 1.20d the declared animation ids are
+  **exactly the shipped file numbers for 61 of 63 sprites**; the two that differ
+  ship *more* files than they have animations -- sprite 2 has 238 files to 233
+  animations, sprite 673 has 57 to 56 -- which is spare art, not a mismatch.
+- The NPC sheet makes the difference visible: **seven ids are absent (14, 24, 31,
+  37, 38, 72, 125) and the shipped files skip exactly the same seven**, because
+  an animation deleted in the editor leaves its id out of use while the files
+  keep theirs. Numbering by position puts every NPC after the first gap on the
+  picture of the one before it.
+- `AssetRepo._sheet_animations` numbers by ordinal position among the files that
+  exist, and stops where the older parse loses count. That is a workaround for a
+  reader that cannot see the ids, and it agrees with the id everywhere the two
+  can both be computed. **Not changed here** -- see the reader decision below.
+
+**The NPC claim is the resource table's own word, and the count is not part of it.**
+- The table calls actor type 83 `NPCs`, that type's sprite `NPCs`, and each of
+  that sprite's animations by the NPC it draws. **120 of the 121 names are
+  exactly an `NpcRepo` internal name**; the one that is not, `questDisp`, is not
+  an NPC, and the two rows with no picture, `Fillerz` and `Game_Message`, are not
+  either.
+- 121 pictures against 122 rows is corroboration and is deliberately not the
+  claim. Decision 24 refuses a size match, and this needs nothing from it: the
+  export looks the actor type up **by name**, so a build that renames it stops
+  rather than exporting whatever sprite 84 has become.
+
+**A behaviour's setting name is not a name for a save slot.**
+- `behaviors.mbs` is the behaviour catalogue: **248 scripts, 5,029 settings, 766
+  distinct setting names, 2,740 events, 268 blocks**. Its attribute ids are per
+  script and start again at 1 for the next one.
+- **Of those 766 names, 20 are game attributes and 6 are containers the bundle
+  indexes** -- `Divinity`, `DummyList`, `DummyList2`, `DummyList3`,
+  `MonsterAlive`, `SkillLevelsMAX`. Each is a setting *inside* the script beside
+  it. The file states which behaviour has a setting of that name and never which
+  slot of the container anything is, so **nothing from it enters the naming
+  pipeline**, not even as a proposal.
+- The brief's "45 of the 250 save containers are also named in it" is not
+  reproduced. That figure counts the word appearing in the file's strings, which
+  is the thing the dispatch itself ruled out as evidence.
+- What would refute it: an attribute definition carrying an index, or a scene's
+  configured value that is a slot number against a container name. Neither shape
+  exists in the file.
+- What it *is* good for: a map lists the values its behaviours' settings were
+  given, keyed by those per-script ids, so the catalogue is the only thing that
+  can name them. `reports/behaviours.md` writes the whole of this up.
+
+**`game.mbs` corroborates the container universe and its lengths are starting values.**
+- The game's own attribute list declares 254 attributes, and **all 122 of the 122
+  containers the bundle indexes are among them**. That is the universe confirmed
+  from outside the JavaScript, independent of every route Tasks 50, 55 and 56
+  built -- and it names nothing inside any container.
+- **A declared length is not an extent.** `MonsterRespawnTime` is declared 12 long
+  and the bundle indexes slot 468 of it; `NodeLength` is declared 31 and reaches
+  113. Only 18 of the 192 declared lists have any contents at all. Anything
+  reading one as a container's size would cut 456 slots off `MonsterRespawnTime`,
+  which is why this is written down rather than left to be rediscovered.

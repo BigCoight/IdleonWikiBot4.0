@@ -51,7 +51,7 @@ import json
 import re
 from collections import Counter, defaultdict
 from dataclasses import dataclass, field
-from pathlib import Path
+from pathlib import Path, PurePosixPath
 from typing import Any
 
 from idleonwikibot import paths
@@ -567,6 +567,120 @@ def _span_question(spans: list[tuple[str, int, int, int]]) -> list[str]:
     ]
 
 
+@dataclass(frozen=True, slots=True)
+class ActorPicture:
+    """One kind of thing placed on the maps, and how many pictures it has.
+
+    A map file says a thing of this kind stands at a position and never which of
+    its pictures it shows, so every instance of a kind is drawn the same. Which
+    picture each one is meant to be is the question.
+    """
+
+    kind: str
+    #: How many of them are placed across every map.
+    instances: int
+    #: How many maps place at least one.
+    maps: int
+    #: How many pictures the kind has to choose between.
+    pictures: int
+
+
+def actor_pictures(version: str, archive_root: Path | None = None) -> list[ActorPicture]:
+    """Every kind of thing the maps place, with how many pictures it has.
+
+    Reads the build's own packed files, so like :func:`striped_blocks` it comes
+    back empty rather than failing when the checkout has no capture of
+    ``version`` -- the other questions are unaffected.
+
+    Returns:
+        The kinds with more than one picture to choose between, most placed
+        first. A kind with exactly one picture is not a question.
+    """
+    from idleonwikibot.core.extract.locate import parse as parse_bundle
+    from idleonwikibot.core.extract.manifest import read_manifest
+    from idleonwikibot.core.extract.maps import read_map
+    from idleonwikibot.core.extract.mbs_resources import read_catalogue
+    from idleonwikibot.core.extract.mbs_types import read_typedefs
+    from idleonwikibot.core.extract.pak import Pak
+    from idleonwikibot.core.store.archive import Archive, MissingArtefact
+
+    archive = Archive(archive_root) if archive_root else Archive()
+    try:
+        entry = next(one for one in archive.entries() if one.label == version)
+        source = archive.read_bundle(entry.sha256)
+        pak = Pak(data=archive.pak_path(entry.sha256).read_bytes(), origin=version)
+    except (StopIteration, MissingArtefact, OSError):
+        return []
+    assets = read_manifest(source)
+    if not pak.matches(assets):
+        return []
+    typedefs = read_typedefs(parse_bundle(source))
+    packed = {one.id: one for one in assets}
+    table = packed.get("assets/data/resources.mbs")
+    if table is None:
+        return []
+    catalogue = read_catalogue(pak.read(table), typedefs)
+    art = catalogue.art()
+    placed: Counter[str] = Counter()
+    on_maps: dict[str, set[int]] = {}
+    for asset in assets:
+        stem = PurePosixPath(asset.id).stem
+        if not (asset.id.endswith(".mbs") and stem.startswith("scene-")):
+            continue
+        if not stem.removeprefix("scene-").isdigit():
+            continue
+        found = read_map(pak.read(asset), typedefs, art)
+        for actor in found.actors:
+            placed[actor.type_name] += 1
+            on_maps.setdefault(actor.type_name, set()).add(found.id)
+    pictures = {
+        one.name: len(catalogue.sprites[one.sprite_id].animations)
+        for one in art.values()
+        if one.sprite_id in catalogue.sprites
+    }
+    return sorted(
+        (
+            ActorPicture(
+                kind=kind,
+                instances=count,
+                maps=len(on_maps.get(kind, set())),
+                pictures=pictures.get(kind, 0),
+            )
+            for kind, count in placed.items()
+            if pictures.get(kind, 0) > 1
+        ),
+        key=lambda one: -one.instances,
+    )
+
+
+def _actor_picture_question(kinds: list[ActorPicture]) -> list[str]:
+    """Which of a kind's pictures each thing placed on a map is meant to show."""
+    if not kinds:
+        return []
+    return [
+        "---",
+        "",
+        "## 8. Which picture is each thing on a map meant to show?",
+        "",
+        "A map file lists everything standing on it: what kind of thing it is, "
+        "where it stands, how big it is and which layer it is on. It does not "
+        "say which of that kind's pictures the thing shows, and neither does "
+        "anything else in the packaged files -- so every one of the "
+        f"{sum(one.instances for one in kinds)} things placed across the maps "
+        "can only be drawn as its kind's first picture.",
+        "",
+        "A sentence on where that choice is made would settle every map at once:",
+        "",
+        *[
+            f"- `{one.kind}` -- {one.instances} placed across {one.maps} "
+            f"{'map' if one.maps == 1 else 'maps'}, with {one.pictures} "
+            "pictures to choose between"
+            for one in kinds
+        ],
+        "",
+    ]
+
+
 def render_public(
     containers: dict[str, SaveContainer],
     ragged: list[RaggedIndex],
@@ -576,10 +690,11 @@ def render_public(
     unwritten: list[tuple[str, str]] | None = None,
     spans: list[tuple[str, int, int, int]] | None = None,
     blocks: list[StripedBlock] | None = None,
+    kinds: list[ActorPicture] | None = None,
 ) -> str:
     """The document sent to the game's developer.
 
-    Seven questions, and one rule that outranks all of them: it must be readable
+    Eight questions, and one rule that outranks all of them: it must be readable
     by someone who has never seen this project. `check_vocabulary` refuses the
     document rather than shipping one full of words only we use, which is why
     this raises rather than warns.
@@ -598,6 +713,7 @@ def render_public(
         *_unwritten_key_question(unwritten or []),
         *_span_question(spans or []),
         *_striped_block_question(blocks or []),
+        *_actor_picture_question(kinds or []),
     ]
     text = "\n".join(lines)
     bad = check_vocabulary(text)
@@ -1004,9 +1120,10 @@ def main() -> None:
 
     spans = unnamed_spans(rules)
     blocks = striped_blocks(args.version)
+    kinds = actor_pictures(args.version)
 
     public = render_public(
-        containers, ragged, columns, rows, args.version, unwritten, spans, blocks
+        containers, ragged, columns, rows, args.version, unwritten, spans, blocks, kinds
     )
     internal = render_internal(containers, ragged, columns, args.version)
 
@@ -1024,6 +1141,7 @@ def main() -> None:
     print(f"ragged indices still unidentified     : {len(ragged)}")
     print(f"save keys the game never writes       : {len(unwritten)}")
     print(f"stretches holding a table's rows again : {len(blocks)}")
+    print(f"kinds of thing on a map with no picture named : {len(kinds)}")
     fields = sum(len(c.sites) for s in columns for c in s.columns)
     print(
         f"unnamed columns                       : "

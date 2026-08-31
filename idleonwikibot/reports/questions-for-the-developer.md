@@ -288,3 +288,17 @@ One word each would settle them:
 - `TowerInfo` -- slots 0 to 26, one per row of `TowerInfo` (27 rows); 27 of them already answered
 - `TowerInfo` -- slots 27 to 53, one per row of `TowerInfo` (27 rows)
 - `TowerInfo` -- slots 66 to 92, one per row of `TowerInfo` (27 rows)
+
+---
+
+## 8. Which picture is each thing on a map meant to show?
+
+A map file lists everything standing on it: what kind of thing it is, where it stands, how big it is and which layer it is on. It does not say which of that kind's pictures the thing shows, and neither does anything else in the packaged files -- so every one of the 372 things placed across the maps can only be drawn as its kind's first picture.
+
+A sentence on where that choice is made would settle every map at once:
+
+- `Scenery` -- 176 placed across 47 maps, with 56 pictures to choose between
+- `NPCs` -- 102 placed across 75 maps, with 121 pictures to choose between
+- `Scenery2` -- 53 placed across 12 maps, with 93 pictures to choose between
+- `Scenery3` -- 39 placed across 23 maps, with 56 pictures to choose between
+- `Portal` -- 2 placed across 1 map, with 9 pictures to choose between
