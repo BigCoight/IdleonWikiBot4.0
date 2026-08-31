@@ -1160,3 +1160,195 @@ holds it.
   button in the review view and the key `span = [66, 92]` to write it under; it
   adds no route and writes nothing. Opening a channel and driving nothing down it
   is the shape decision 22 asks for here.
+
+---
+
+## What the `.mbs` files hold (Task 60)
+
+**These six are unnumbered on purpose.** Task 57 was running alongside and both
+branches append here; the numbers are the architect's to assign at merge.
+
+**The format describes itself, and the description is read rather than written down.**
+- Stencyl's `.mbs` container is not a private format. The engine that reads it is
+  compiled into the bundle beside the files and declares every type it can read,
+  field by field, in one `initializeType` function per type. A field's address is
+  the running total of the sizes before it and an inheriting type starts at its
+  parent's size, which is the whole layout rule.
+- So `extract/mbs_types.py` reads the declarations with tree-sitter and computes
+  the addresses the way the engine computes them. **Nothing in the reader is an
+  offset anybody measured.** A hand-copied table would be right until the game
+  adds a field, and then wrong in the quietest way there is: every field after
+  the new one reads its neighbour's bytes and a scene still decodes into
+  plausible numbers.
+- **Two hand-found constants are now derived, and both agree.** The declared
+  `MbsActorInstance` is 49 bytes -- the stride the scoping pass found by scanning
+  for `0x3F800000` -- and `MbsActorType.sprite` is declared at address 61, which
+  is `resources.py`'s `SPRITE_ID_AT`, found by hand and checked against every
+  actor. The unaccounted byte of the 49 is `customized`, a one-byte boolean.
+- The `0xAF9290C0` that `scenes.py` calls a magic number is the hash of the type
+  set, and the bundle states it: `Typedefs.getHash` returns `-1349349184`. A file
+  whose header disagrees is refused rather than read at this build's addresses.
+- **165 of 165 packed `.mbs` files decode** on 1.20d, across five kinds --
+  `resources`, `scenes`, `game`, `behaviors` and 161 `scene-<id>`.
+
+**A map states where an actor stands and never which picture it shows.**
+- An actor instance carries a position, a scale, an angle, a layer and an order
+  within it. It carries no animation, and **688 of 688 instances across all 161
+  maps carry no per-instance settings and none is marked customised**, so there
+  is nothing else in the file to look in. The actor type names one sprite; the
+  sprite names up to 121 animations; the choice between them is made by code at
+  run time.
+- What would refute it: an actor instance whose `snippets` list is not empty, or
+  a scene behaviour whose values differ per map. Neither exists on 1.20d -- the
+  only behaviour any map attaches is `EveryScene`, and every value on it is the
+  default.
+- **So a rendered map is a layout, not a picture of the map.** `reports/maps.md`
+  draws each actor as its sprite's declared default animation, labels every one
+  with its own name, and carries a line of text burned into the image saying so.
+  Seven `NPCs` on `GrasslandaTown` are seven copies of `TP_Pete`, and the page
+  prints that count rather than letting the picture imply otherwise.
+
+**The number in a sheet's filename is the animation's id, not its position.**
+- `sprite-84-37.png` is animation 37. On 1.20d the declared animation ids are
+  **exactly the shipped file numbers for 61 of 63 sprites**; the two that differ
+  ship *more* files than they have animations -- sprite 2 has 238 files to 233
+  animations, sprite 673 has 57 to 56 -- which is spare art, not a mismatch.
+- The NPC sheet makes the difference visible: **seven ids are absent (14, 24, 31,
+  37, 38, 72, 125) and the shipped files skip exactly the same seven**, because
+  an animation deleted in the editor leaves its id out of use while the files
+  keep theirs. Numbering by position puts every NPC after the first gap on the
+  picture of the one before it.
+- `AssetRepo._sheet_animations` numbers by ordinal position among the files that
+  exist, and stops where the older parse loses count. That is a workaround for a
+  reader that cannot see the ids, and it agrees with the id everywhere the two
+  can both be computed. **Not changed here** -- see the reader decision below.
+
+**The NPC claim is the resource table's own word, and the count is not part of it.**
+- The table calls actor type 83 `NPCs`, that type's sprite `NPCs`, and each of
+  that sprite's animations by the NPC it draws. **120 of the 121 names are
+  exactly an `NpcRepo` internal name**; the one that is not, `questDisp`, is not
+  an NPC, and the two rows with no picture, `Fillerz` and `Game_Message`, are not
+  either.
+- 121 pictures against 122 rows is corroboration and is deliberately not the
+  claim. Decision 24 refuses a size match, and this needs nothing from it: the
+  export looks the actor type up **by name**, so a build that renames it stops
+  rather than exporting whatever sprite 84 has become.
+
+**A behaviour's setting name is not a name for a save slot.**
+- `behaviors.mbs` is the behaviour catalogue: **248 scripts, 5,029 settings, 766
+  distinct setting names, 2,740 events, 268 blocks**. Its attribute ids are per
+  script and start again at 1 for the next one.
+- **Of those 766 names, 20 are game attributes and 6 are containers the bundle
+  indexes** -- `Divinity`, `DummyList`, `DummyList2`, `DummyList3`,
+  `MonsterAlive`, `SkillLevelsMAX`. Each is a setting *inside* the script beside
+  it. The file states which behaviour has a setting of that name and never which
+  slot of the container anything is, so **nothing from it enters the naming
+  pipeline**, not even as a proposal.
+- The brief's "45 of the 250 save containers are also named in it" is not
+  reproduced. That figure counts the word appearing in the file's strings, which
+  is the thing the dispatch itself ruled out as evidence.
+- What would refute it: an attribute definition carrying an index, or a scene's
+  configured value that is a slot number against a container name. Neither shape
+  exists in the file.
+- What it *is* good for: a map lists the values its behaviours' settings were
+  given, keyed by those per-script ids, so the catalogue is the only thing that
+  can name them. `reports/behaviours.md` writes the whole of this up.
+
+**`game.mbs` corroborates the container universe and its lengths are starting values.**
+- The game's own attribute list declares 254 attributes, and **all 122 of the 122
+  containers the bundle indexes are among them**. That is the universe confirmed
+  from outside the JavaScript, independent of every route Tasks 50, 55 and 56
+  built -- and it names nothing inside any container.
+- **A declared length is not an extent.** `MonsterRespawnTime` is declared 12 long
+  and the bundle indexes slot 468 of it; `NodeLength` is declared 31 and reaches
+  113. Only 18 of the 192 declared lists have any contents at all. Anything
+  reading one as a container's size would cut 456 slots off `MonsterRespawnTime`,
+  which is why this is written down rather than left to be rediscovered.
+
+**Which picture a thing on a map shows is in the game's code, not in the map file.**
+- The two halves of this were reported apart and the second was nearly missed.
+  A map file states no picture per instance -- 688 of 688 carry no per-instance
+  setting -- and **the map's own compiled behaviour states it by instance**:
+  ``c.getActor(7).setAnimation("Furnace")``. ``getActor(7)`` is the ``aid`` the
+  map file gives that instance and the number in its name, so the two join on a
+  number both sides state and nothing is inferred from order or position.
+- **This is a second source and is kept visibly apart from the first.** It
+  arrives on ``_maps.json`` under ``animationFromCode``, named for where it came
+  from, because every other field on that row is what the map file states and a
+  key called ``animation`` would read as the file having said so.
+- **330 of 688 instances are named**, 15 of them twice because the call is
+  conditional and both candidates are kept -- choosing one would be making a
+  choice the game makes while it runs. A further **310 are ``StaticBG`` and
+  ``Backgrounds``, whose sprites have one animation each**, so there is nothing
+  to choose. That leaves **48 ``Scenery`` instances with nothing**.
+- **Attribution is by containment, not by proximity.** A call belongs to the
+  scene whose ``prototype`` assignment it sits inside. ``scripts.ActorEvents_*``
+  calls ``getActor`` too and its call is about whichever map is loaded, so
+  attributing to the nearest scene -- which is how this was first measured --
+  puts one map's furniture on another's.
+- **Seven of the 337 names do not fit the actor they arrive on**, and both
+  shapes are understood: a scene can call ``getActor(n)`` on an actor it makes
+  while it runs rather than one the file placed (five ``Backgrounds 1`` named
+  ``"7"``, which is an animation of ``Bullet`` and ``Player``), and one call
+  names ``DesFurn``, which no sprite in the game has. None is drawn. The test
+  pins the *size* of that rather than demanding zero, because a join that drifts
+  puts a real name on the wrong picture and the size is what shows it.
+- What would refute the route: an instance whose ``snippets`` list is not empty,
+  or a map whose behaviour values differ from another's. Neither exists on 1.20d.
+
+**A map can be drawn, and what is not drawn is counted.**
+- ``reports/maps.md`` renders the seven towns, one per world. Positions, scales,
+  angles, layers and regions are the map file's; the picture is the code's. Each
+  section counts the three ways a picture is decided -- named outright, named
+  twice, or nothing names one and the sprite's default is drawn instead -- and
+  every actor is labelled with its own name.
+- **The picture carries its own caption, burned in.** An image gets separated
+  from the page beside it, and this one reads as a screenshot of the game if
+  nothing on it says otherwise.
+- **An actor's stated position is its origin, not its corner.** Each animation
+  declares an ``originX``/``originY`` -- half the width and the full height for
+  most things that stand on the ground, the centre for most things that do not --
+  and the engine sets the actor's physics body origin to the negative of it, so
+  the graphic's corner is at ``position - origin``. Drawing the corner at the
+  position instead puts every actor up and to the left of where it belongs **by a
+  different amount per sprite**, so nothing looks uniformly wrong and the map
+  reads as a rendering fault rather than a placement one. It was one, and it was
+  ours.
+**The ground is named by the same code, by number.**
+- A map is one painted image -- the earth, the platforms, the trees -- and
+  **nothing in the map file mentions it**. The scene states it as a number and
+  the ``Backgrounds`` actor turns that into a filename::
+
+      a.engine.getGameAttribute("Platforms")[1] = 13   ->   Plat13.png
+
+  The game ships **217** of those pictures, and **156 of the 161 maps name
+  exactly one**. The five that do not -- ``PlayerSwap``, ``TutorialD``,
+  ``GemShop``, ``Dungeon2``, ``zFishingD`` -- are drawn without one rather than
+  with a guessed one.
+- **A scene that names two is treated as naming none.** The second write is a map
+  that changes its own ground while it runs, and choosing either would be this
+  deciding which.
+- **Slot 1, not slot 0.** Every scene sets ``Platforms[0]`` beside it and that is
+  not what names a picture; reading the wrong one gives a small number that is
+  still a real filename. The comparison ``13 == Platforms[1]``, which is how the
+  drawing code asks which map it is on, sits in the same statements and is not an
+  assignment.
+- **It is drawn where the ``Backgrounds`` actor stands, in that actor's place in
+  the draw order**, which is what puts it in front of the parallax sky and behind
+  everything else. Every map places one, and until this it was the one actor that
+  came out blank.
+- **A drawn map is the map as it loads, and not as a given player sees it.** The
+  terrain art carries each exit's level requirement painted into it, and the
+  maintainer reports that a player past that level does not see the sign.
+  Whatever hides one is **not** in the behaviour that draws the terrain -- that
+  chooses between the plain and the event picture and then only tints it -- and
+  it has not been found. Recorded rather than guessed at: a render that quietly
+  removed them would be showing one account's view of the map and calling it the
+  map.
+
+**Every animation the game puts on an actor is named by a literal.**
+- All **351** ``getActor(...).setAnimation`` calls in the bundle take a string
+  literal; none is handed a variable. So the route reaches every call of that
+  shape, and an instance it leaves with nothing has nothing to find rather than
+  something this cannot read. That is what makes the 48 unreached ``Scenery``
+  instances a question for the developer rather than a gap in the reader.

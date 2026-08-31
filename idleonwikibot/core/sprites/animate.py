@@ -163,7 +163,7 @@ def write(
     destination.mkdir(parents=True, exist_ok=True)
     written: list[Path] = []
     for name, part in parts.items():
-        images = _framed(part)
+        images = framed(part)
         if name == DEATH:
             images = images + _fade(images[-1])
         target = destination / f"{monster} {name}.gif"
@@ -180,7 +180,7 @@ def write(
     )
 
 
-def _framed(part: list[Image.Image]) -> list[Image.Image]:
+def framed(part: list[Image.Image]) -> list[Image.Image]:
     """Crop every frame of one animation to the same box.
 
     The union of the frames' own bounding boxes, widened by a pixel so an

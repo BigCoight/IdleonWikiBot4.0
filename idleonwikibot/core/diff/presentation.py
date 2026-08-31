@@ -119,7 +119,14 @@ def words(name: str) -> str:
     camelCase one "Display Name" and the snake_case one "Display name", which
     would put the same field under two labels depending on how the model
     happened to spell it.
+
+    **A name that already contains a space is left alone.** No field is spelled
+    that way, so such a name is a key out of the data -- an actor called
+    ``NPCs 18``, a region called ``Region 0`` -- and splitting it on its case
+    boundaries as though it were a field turns ``NPCs 18`` into ``NP cs 18``.
     """
+    if " " in name:
+        return name
     parts = split(name)
     if not parts:
         return name

@@ -13,7 +13,7 @@ tool that quietly promoted one of those to a fact would be worse than no tool.
 They are commands, not libraries:
 ``python -m idleonwikibot.core.tools.<group>.<name>``.
 
-## The five groups, and how they were drawn
+## The six groups, and how they were drawn
 
 Grouped by **what each module imports and reads**, not by what its filename
 suggests, because two of the obvious readings turned out wrong:
@@ -27,6 +27,7 @@ suggests, because two of the obvious readings turned out wrong:
 | `checks/` | the bundle's own parse tree, beside our rendered pages |
 | `assets/` | the asset catalogue and the sprite sheets |
 | `saves/` | a real save and the writes the bundle makes to it |
+| `scenes/` | one decoded map file, and the sheets its actors are drawn from |
 | `port/` | the 3.0 fork's source, beside ours |
 | `reports/` | the corpus, to ask a question a person can answer |
 

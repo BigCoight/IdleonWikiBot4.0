@@ -529,6 +529,88 @@ and the manifest id makes the depot re-fetchable. Peak disk stays near one build
 
 ---
 
+## What else is decoded out of a capture (Task 60)
+
+**Unnumbered: Task 57 was running alongside and both branches append here.**
+
+**Two sections are added, and one pass writes both.**
+- `_maps.json` holds every one of the 161 map files -- the map's size, its
+  layers, its regions, the behaviours attached to it, and every actor with the
+  sprite its type draws itself with. `_behaviours.json` holds the 248 behaviour
+  scripts with their settings, events and blocks.
+- One pass, `extract/mbs_pass.py`, because both need the format's type
+  declarations and reading them costs a walk of the 25 MB tree. Each section
+  still reports its own status, so a failure in one is not a silence in the
+  other. Without a matching `default.pak` both are `failed` with the reason, the
+  way the resource and scene tables already are.
+- **A map that will not decode is named in the artefact, not left out.**
+  `_maps.json` is `{"maps": [...], "problems": {...}}`: a map absent from the
+  list with nothing beside it reads as a map the game does not ship. 161 of 161
+  decode on 1.20d and `problems` is empty.
+- The extraction gains about four seconds: three and a half to read the
+  declarations, half to decode 165 files.
+
+**A third section: what the game declares its attributes start as.**
+- ``_gameattributes.json`` holds all 254, with the value each starts as and, for
+  a list, its ``startingLength``.
+- **The field is called ``startingLength`` and not ``length`` for one reason.**
+  The game grows these while it runs: ``MonsterRespawnTime`` starts 12 long and
+  the bundle indexes slot 468 of it, ``NodeLength`` starts 31 and reaches 113.
+  Only 18 of the 192 declared lists have any contents at all. A reader taking one
+  for a container's extent would cut the rest off, and the two look identical.
+- What it is worth is the universe, not the contents: **all 122 of the 122
+  containers the bundle indexes are declared here**, which is that universe
+  confirmed outside the JavaScript. It names nothing inside any of them.
+
+**What a map holds is keyed by its own name, and a comparison labels it by that.**
+- A comparison labels a **keyed** entry by its key and a **listed** one by its
+  position, so a moved actor read as ``Actors [14] -> X: 273 -> 254`` -- which
+  says the fifteenth one moved and not which one. Keyed, the same change reads
+  ``Actors -> NPCs 18 -> X: 273 -> 254``.
+- So a map's layers, actors and regions are mappings rather than lists. All
+  three are **unique within every map the game ships**, measured before the
+  change; a repeat is reported and the first kept, because losing an actor
+  silently means a thing standing on the map the export never mentions.
+- **The draw order is not lost with the list**: each actor states its layer and
+  its place within it, which is what the order was carrying.
+- A behaviour's settings are keyed the same way and its **events are not**: four
+  handlers called ``Created`` on one script is ordinary, and keying them would
+  drop three of them.
+- The alternative was to label a listed entry by a field the model nominates,
+  which is the better fix and belongs in the comparison rather than in these
+  models. It is not made here: `core/diff/changelog.py` is being rewritten on
+  another branch, and this needs nothing from it.
+
+**`words()` leaves a name that already has a space in it alone.**
+- It is written for field names -- ``displayName`` and ``display_name`` have to
+  come out as one label -- and it splits on case boundaries to do that. Applied
+  to a key out of the data it turned ``NPCs 18`` into ``NP cs 18``. No field is
+  spelled with a space, so a name that has one is not a field name.
+
+**Two readers of `resources.mbs` are kept, and they disagree by a measured amount.**
+- `extract/resources.py` is what names the numbered assets in every export and
+  in every archived capture. `extract/mbs_resources.py` reads the same file
+  through the declared types. **Both stay** -- the older reader's names are what
+  the archive already holds, so changing them is a change to shipped data rather
+  than a bug fix, and it is the maintainer's call and not a worker's.
+- The disagreement, measured on 1.20d: **names agree on 551 of 691 records and
+  differ on all 63 sprites** -- the older reader finds a record's name by
+  scanning for its first plain-text run, which for a sprite is its first
+  animation's name, so sprite 2 comes back as `mushG` rather than `Monster` and
+  sprite 54 as `h@`. It finds **675 animations where the declarations hold 855**,
+  and vouches for the position of 534. The actor-to-sprite id agrees **63 of 63**.
+- Where each is used: `_resources.json` and everything downstream of it is the
+  older reader, unchanged. The new sections and the NPC export use the declared
+  one, because only it carries an animation's id and grid -- and a `spriteName`
+  of `h@` in `_maps.json` would be a new artefact shipping a name known to be
+  wrong.
+- **Retiring the older reader's sprite half is a real piece of work and is not
+  this task's.** It would recover the 180 animations the scan does not find and
+  the 130 whose positions it cannot vouch for, and it would change sprite sheet
+  names in the export.
+
+---
+
 ## Closed, do not reopen
 
 **37 / 71. The 93 historical bundles in the 3.0 tree are not back-filled.**

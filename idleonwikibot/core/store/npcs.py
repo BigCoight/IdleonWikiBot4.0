@@ -1,0 +1,218 @@
+"""Giving the NPCs their art, which nothing in this project had done.
+
+The game ships 121 pictures of NPCs and the export had no folder for them: the
+image tree has ``Cards``, ``Enemies``, ``Item`` and five others, and
+:mod:`sprites` cuts monsters and nothing else. They were not missing because
+they were hard. They were missing because the sheets are numbered --
+``sprite-84-37.png`` -- and nothing joined the number to a name.
+
+**The resource table joins it, and says so in words.** It calls actor type 83
+``NPCs``, that type's sprite ``NPCs``, and each of that sprite's animations by
+the NPC it is: ``TP_Pete``, ``Secretkeeper``, ``Town_Marble``. 120 of the 121
+are exactly an ``NpcRepo`` internal name. The count matching the row count is a
+coincidence worth nothing on its own -- the claim is the table's own word, which
+owes nothing to how many there are.
+
+**The number in the filename is the animation's id, not its position.** Seven
+ids are missing -- 14, 24, 31, 37, 38, 72 and 125 -- and the shipped files are
+missing exactly the same seven, because an animation deleted in the editor takes
+its id out of use and the files keep theirs. Numbering by position would name
+every NPC after the first gap as the one before it.
+
+Nothing here searches for a grid. An animation states its own ``across`` and
+``down``, so the cut is the file's rather than the best fit found in the pixels,
+and neither :mod:`sprites.audit` nor an override has anything to add.
+"""
+
+from __future__ import annotations
+
+import io
+from dataclasses import dataclass, field
+from pathlib import Path
+
+from PIL import Image
+
+from idleonwikibot.core.export.images import IMAGES_DIR, Progress, Source
+from idleonwikibot.core.extract.images import NotAnImage
+from idleonwikibot.core.extract.locate import parse
+from idleonwikibot.core.extract.manifest import read_manifest
+from idleonwikibot.core.extract.mbs_resources import Animation, Sprite, read_catalogue
+from idleonwikibot.core.extract.mbs_types import read_typedefs
+from idleonwikibot.core.extract.pak import Pak
+from idleonwikibot.core.sprites.animate import framed
+from idleonwikibot.core.sprites.grid import Grid
+from idleonwikibot.core.sprites.transparent_gif import save_transparent_gif
+from idleonwikibot.core.store.archive import SPRITES, ArchivedVersion
+from idleonwikibot.core.store.entry import Artefact
+from idleonwikibot.core.store.images import Pictures, picture_source
+
+#: What the resource table calls the actor type every NPC is drawn as. Looked up
+#: by name rather than by its id: the name is the game's own word for what these
+#: are, and an id is a number that a rebuild can move.
+NPC_ACTOR = "NPCs"
+
+#: The folder NPC animations go in, matching ``NpcRepo``'s own category and the
+#: ``<category>/Sprites/`` shape the monster sheets already use.
+NPC_CATEGORY = "Npc"
+
+#: How long a frame lasts where the animation states nothing. Only reached by an
+#: animation whose duration list is short, which none on 1.20d is.
+DEFAULT_DURATION = 100
+
+
+class NoNpcs(Exception):
+    """The resource table does not name an actor type for the NPCs."""
+
+
+@dataclass
+class NpcExport:
+    """What one run wrote, and what it could not."""
+
+    root: Path
+    written: int = 0
+    #: How many of the written animations are one picture rather than several.
+    single: int = 0
+    #: ``animation name -> why nothing was written``. Never silent: an NPC
+    #: absent from the output with no reason beside it reads as one the game
+    #: ships no art for.
+    unresolved: dict[str, str] = field(default_factory=dict)
+    #: Animation ids the sprite does not have, below the highest it does. These
+    #: are the editor's deletions, and they are what say the filename carries an
+    #: id and not a position.
+    absent: tuple[int, ...] = ()
+    #: The sprite the pictures came from, for the report.
+    sprite: str = ""
+
+    def render(self) -> str:
+        gaps = ", ".join(str(one) for one in self.absent) or "none"
+        return (
+            f"{self.written} NPC animations written to {self.root}, "
+            f"{self.single} of them a single picture; "
+            f"{len(self.unresolved)} could not be cut. "
+            f"Ids the sprite does not have: {gaps}."
+        )
+
+
+def npc_sprite(source: bytes, pak: Pak) -> Sprite:
+    """The sprite the resource table says the NPCs are drawn with.
+
+    Args:
+        source: The bundle, for the format's type declarations.
+        pak: The packed blob holding ``resources.mbs``.
+
+    Raises:
+        NoNpcs: If no actor type is called :data:`NPC_ACTOR`, or its sprite is
+            not in the table. Raised rather than falling back to a sprite id:
+            the name is the whole claim, and a build that renamed the actor type
+            should stop this rather than have it export whatever sprite 84 has
+            become.
+    """
+    assets = read_manifest(source)
+    for asset in assets:
+        if asset.id != "assets/data/resources.mbs":
+            continue
+        catalogue = read_catalogue(pak.read(asset), read_typedefs(parse(source)))
+        for one in catalogue.actor_types.values():
+            if one.name == NPC_ACTOR:
+                sprite = catalogue.sprites.get(one.sprite_id)
+                if sprite is None:
+                    raise NoNpcs(
+                        f"Actor type {one.id} is called {NPC_ACTOR} and names "
+                        f"sprite {one.sprite_id}, which the table does not hold."
+                    )
+                return sprite
+        raise NoNpcs(f"No actor type in the resource table is called {NPC_ACTOR}.")
+    raise NoNpcs("The asset manifest does not list the resource table.")
+
+
+def export_version_npcs(
+    pictures: Pictures,
+    version: ArchivedVersion,
+    destination: Path,
+    progress: Progress | None = None,
+) -> NpcExport:
+    """Write every NPC's animation as a GIF.
+
+    Args:
+        pictures: Where art can be found on this machine.
+        version: The capture to cut.
+        destination: The version's ``exported/<v>/`` root.
+        progress: Called with ``(done, total, name)`` per NPC.
+
+    Raises:
+        NoNpcs: If the resource table does not name the NPC actor type.
+        NoPictures: If nothing on this machine holds this version's art.
+    """
+    entry = version.entry
+    archive = pictures.archive
+    source = archive.read_bundle(entry.sha256)
+    pak = pictures.pak or Pak(
+        data=archive.pak_path(entry.sha256).read_bytes(), origin=entry.label
+    )
+    sprite = npc_sprite(source, pak)
+    read = picture_source(pictures, entry, version.read(Artefact.ASSETS)).read
+    root = destination / IMAGES_DIR / NPC_CATEGORY / SPRITES
+    result = NpcExport(root=root, sprite=sprite.name, absent=_absent(sprite))
+    root.mkdir(parents=True, exist_ok=True)
+
+    total = len(sprite.animations)
+    for index, animation in enumerate(sprite.animations, start=1):
+        if progress is not None:
+            progress(index, total, animation.name)
+        _write_one(sprite, animation, read, result)
+    return result
+
+
+def _write_one(
+    sprite: Sprite, animation: Animation, read: Source, result: NpcExport
+) -> None:
+    """Cut one animation off its sheet and write it, or say why not."""
+    identifier = f"assets/graphics/1x/sprite-{sprite.id}-{animation.id}.png"
+    try:
+        sheet = Image.open(io.BytesIO(read(identifier))).convert("RGBA")
+    except (OSError, KeyError, FileNotFoundError, NotAnImage) as error:
+        result.unresolved[animation.name] = f"{type(error).__name__}: {error}"
+        return
+    if animation.across < 1 or animation.down < 1 or animation.frames < 1:
+        result.unresolved[animation.name] = (
+            f"the record states {animation.across} by {animation.down} and "
+            f"{animation.frames} frames, which is not a sheet"
+        )
+        return
+    grid = Grid(animation.across, animation.down)
+    frames = framed([sheet.crop(box) for box in grid.boxes(sheet.size, animation.frames)])
+    save_transparent_gif(frames, _durations(animation), result.root / f"{_name(animation)}.gif")
+    result.written += 1
+    result.single += 1 if animation.single else 0
+
+
+def _name(animation: Animation) -> str:
+    """The filename an NPC's animation is written under.
+
+    The animation's own name with its underscores opened out, which is the form
+    ``NpcRepo`` keys its rows by -- ``TP_Pete`` is the row ``TP Pete``. Written
+    that way so the picture and the row it belongs to can be joined by a reader
+    rather than only by this code.
+    """
+    return animation.name.replace("_", " ")
+
+
+def _durations(animation: Animation) -> list[int]:
+    """One duration per frame, filled out where the record is short."""
+    stated = list(animation.durations)
+    if len(stated) >= animation.frames:
+        return stated[: animation.frames]
+    return stated + [DEFAULT_DURATION] * (animation.frames - len(stated))
+
+
+def _absent(sprite: Sprite) -> tuple[int, ...]:
+    """The animation ids missing below the highest the sprite has.
+
+    Not a fault and not a gap in the export: an animation deleted in the editor
+    leaves its id unused, and the shipped files skip exactly the same numbers.
+    Recorded because it is the evidence that the filename carries an id.
+    """
+    ids = {one.id for one in sprite.animations}
+    if not ids:
+        return ()
+    return tuple(sorted(set(range(min(ids), max(ids) + 1)) - ids))
