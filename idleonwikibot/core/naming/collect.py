@@ -93,6 +93,8 @@ def build(
         Every subject's rows in one table. Nothing is sorted: the review view
         orders, and a caller wanting a report orders differently.
     """
+    from idleonwikibot.core.extract.indexes import find_indirect_slots
+    from idleonwikibot.core.extract.locate import parse
     from idleonwikibot.core.extract.manifest import read_manifest
     from idleonwikibot.core.tools.assets.asset_families import (
         already_named,
@@ -113,7 +115,7 @@ def build(
     entries = index_atlas.build(source, sections)
     table.rows += section_indexes.collect(entries, formulas)
 
-    table.rows += spans.collect(formulas)
+    table.rows += spans.collect(formulas, find_indirect_slots(parse(source)).spans)
 
     table.rows += logic_inputs.collect(rules)
 

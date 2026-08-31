@@ -35,8 +35,9 @@ What is left over is worth as much as what is placed. On the newest save, 775 of
 attribute behind it, so the extractor recorded no entry for it. The other 11 --
 ``servervars``, ``playerNames``, ``companions``, ``CSver``, ``ServerGems`` and
 six ``bun_*`` -- appear nowhere in the bundle at all. Those eleven are written by
-the server, which is the file-level form of the same fact that makes 848 slots
-unnameable from code.
+the server, which is the file-level form of the same fact that makes 199 slots
+unnameable from code -- the ones whose container the bundle never writes at any
+index.
 """
 
 from __future__ import annotations

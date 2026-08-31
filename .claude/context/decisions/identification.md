@@ -899,3 +899,69 @@ holds it.
   `save_indexes/README.md`. This is the third time a header in `overrides/` has
   outlived its claim, and the correction says what a person needs before typing:
   code appends, code never edits, what you wrote stands.
+
+## Every way the game reaches a slot (Task 55)
+
+**227. A slot number a loop fixes is arithmetic, and it is followed; anything else is declined with its reason and its count.**
+- Measured on 1.20d: **38,961 of 49,536 subscripts on a save container are a
+  literal (78.7%)**, which was the whole of what `extract.writes` reached.
+  Following loops and locals takes it to **40,100 -- 81.0%**.
+- The rule: an enclosing `for` whose start and bound are both literals, an index
+  every bracket of which folds to a whole number for every value the loop takes,
+  and `evaluate` returning `None` the moment it meets anything else. **Refusing
+  is the common case** -- 4,934 computed subscripts sit inside a loop and 584
+  resolve -- and the refusals are counted by reason, because a slot number a
+  pass guessed is indistinguishable in the atlas from one it worked out.
+- The declines, with numbers: 8,998 not inside a loop that fixes anything, 1,943
+  where the index names nothing the loop fixes, 1,090 grid walks, 828 where the
+  index reads something no loop fixes.
+- **Haxe's `| 0` comes off first.** The compiler writes `9 + t | 0` almost
+  everywhere; left on, every one of these loops is declined for arithmetic it
+  does not do.
+
+**228. Two brackets moving at once is a grid, and a grid has no slots.**
+- `save.Research[i][j]` inside nested loops resolves to **880 cells**, and no
+  cell of a grid is a subject: what has a meaning is the row or the column, and
+  the pass cannot tell which. Recording all 880 would bury the 227 slots the
+  atlas can name. One bracket moving over a literal row -- `Holes[11][36 + s]` --
+  is a slot and is kept.
+
+**229. A run of slots a loop walks is a span, and the universe of *slots* does not grow.**
+- The universe is the slots a reader **meets**. A reader meets `save.TowerInfo[9
+  + t]` under a header saying it walks `[9..17]`; the rendered rule never says
+  `save.TowerInfo[13]`. So loop resolution adds **204 runs to the `slot span`
+  subject (7 before)** and not one row to the save-slot subject, where it would
+  have added 1,683.
+- This closes the blind spot `subjects/spans` names in its own docstring: every
+  other route keys on a slot being read individually, and a span is by definition
+  read only in bulk. The bundle's loops are the one place a range is stated
+  without a person stating it.
+- A derived run carries **no name**. It says which slots move together and not
+  what they are, which is the write inference's shape exactly.
+- Independent corroboration, and it was not looked for: the loops partition
+  `save.TowerInfo` into **[0..26], [27..53], [54..61], [62..65], [66..92]**, and
+  `CustomLists.TowerInfo` ships **27** rows. Three blocks of 27 in a container
+  the real saves hold 93 slots of.
+
+**230. "Read and never written" was three answers under one number, and only one of them was a ceiling.**
+- 849 on 1.20d. **119 are written after all** -- inside a loop or through a local
+  -- **539 are in a container the game writes at some other index**, and **191
+  are in a container the bundle never writes at any index at all.**
+- Only the 191 are what four real saves exist for. The docstrings in
+  `core/save/`, which called all 848 "the ceiling no code moves", now say so.
+
+**231. `engine.gameAttributes.h.X` reaches no slot, and that is a measurement rather than an omission.**
+- **All 14,206 sites on 1.20d assign the whole container** -- it is
+  `setGameAttribute` with the call inlined -- and not one is subscripted. The
+  brief expected 240 containers of slot accesses down this path; there are none.
+  Recorded because it is the path the next reader will think of.
+- The aliased path is real and small: **9,268 bindings, 196 subscripted uses that
+  resolve.** The size of the binding count says nothing about the size of the
+  prize, and the two were being read as one number.
+
+**232. A local is followed to its nearest preceding binding, and never across a rebinding.**
+- The minifier reuses one temporary for several containers inside one function --
+  **622 of 2,555 (scope, name) pairs on 1.20d**. Taking any binding of the name
+  would put a write on whichever container was bound first, which is a wrong
+  container on a real slot number. A use *before* every binding is attributed to
+  nothing.
