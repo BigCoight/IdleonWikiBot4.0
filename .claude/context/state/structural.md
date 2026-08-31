@@ -202,17 +202,29 @@ feeding a `Counter`, and `most_common` breaks ties on insertion order — so
 over the same bundle.** Two runs produced different documents, which is
 indistinguishable from the game having changed. Now sorted and verified stable.
 
-**The sprite GIFs are not reproducible either, and it is a different cause.**
-Measured 2026-08-31 on 1.20c: two runs of unmodified code produce **590 GIFs of
-which 0 are byte-identical**, same sizes, first differing byte inside the global
-colour table. **`PYTHONHASHSEED=0` does not fix it** -- this is not the string-hash
-class above. `sprites/transparent_gif.py:98` invents the transparency colour with
-**unseeded `randrange`**, and `_adjust_palette` fills every unused slot of the
-256-entry table with it. Confirmed by measurement, not inference: seeding makes
-the same frames encode identically twice; unseeded they do not. **It is the only
-unseeded RNG in the codebase** -- every other use is `random.Random(20260829)` or
-seeded by name. Task 53 owns the fix; the two bugs share a symptom and nothing
-else, which is why the first one's fix did not catch it.
+**The sprite GIFs were not reproducible either, and it was a different cause.**
+Measured 2026-08-31 on 1.20c: two runs of unmodified code produced **590 GIFs of
+which 0 were byte-identical**, same sizes, first differing byte inside the global
+colour table. **`PYTHONHASHSEED=0` did not fix it** -- not the string-hash class
+above. `sprites/transparent_gif.py` invented the transparency colour with
+**unseeded `randrange`**, and `_adjust_palette` filled every unused slot of the
+256-entry table with it. The only unseeded RNG in the package.
+
+**Fixed by Task 52, and the interesting part is the constraint nobody had
+named.** A deterministic colour derived from the palette is byte-stable and
+*wrong*: Pillow's writer drops a frame whose bytes match its predecessor and does
+**not** give its duration to the frame it kept, so two identical frames become
+one and the animation gets shorter. Measured, that collapsed **16 of 590**
+animations, one from 24 frames to 17 -- all of them animations whose every frame
+is the same picture, so nothing visible moved, but the loop did. The unseeded
+draw had been keeping identical frames apart by accident.
+
+So the colour is searched for on a fixed RGB lattice **from a point decided by
+the frame's ordinal**. After: **590 of 590 byte-identical** across two full
+exports into two roots, and over 6,768 frames every visible pixel and every alpha
+value identical to the pre-change output with no frame count altered. Decision
+221. The two bugs share a symptom and nothing else, which is why the first one's
+fix did not catch it.
 
 **A narrowed `except` is the point of an `except`.** `Annotate._section` caught
 `Exception`: a resolver naming a section this build does not ship is not fatal

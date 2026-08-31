@@ -19,6 +19,7 @@ from idleonwikibot.core.logic.dispatch import branches_of, find_branch, logic_fu
 from idleonwikibot.core.logic.report import Decipherer
 from idleonwikibot.core.logic.rewrite import Rewriter
 from idleonwikibot.core.logic.rewrite_base import plain_number
+from idleonwikibot.repos import overrides
 from idleonwikibot.repos.version import Version
 
 BUNDLE = b"""
@@ -392,7 +393,6 @@ class TestSectionIndexAnnotation:
     ) -> Iterator[Annotator]:
         from conftest import fake_overrides
 
-        from idleonwikibot.repos.overrides import load, placeholder_names
 
         # Every override file `annotate()` reads, not only the two the save-index
         # path reads: a fake directory missing one makes this class pass only
@@ -406,14 +406,12 @@ class TestSectionIndexAnnotation:
             },
         )
         monkeypatch.setattr("idleonwikibot.repos.overrides.OVERRIDES_DIR", fake)
-        load.cache_clear()
-        placeholder_names.cache_clear()
+        overrides.forget_everything_read()
 
         directory = tmp_path / "sections" / "1.19"
         directory.mkdir(parents=True)
         yield Annotator(Version("1.19", tmp_path / "sections"))
-        load.cache_clear()
-        placeholder_names.cache_clear()
+        overrides.forget_everything_read()
 
     def test_a_known_entry_is_named(self, annotator: Annotator) -> None:
         assert annotator.annotate_indexes("HolesInfo[42]") == "HolesInfo[42 = BellCosts]"
@@ -437,8 +435,6 @@ class TestSaveIndexAnnotation:
     ) -> Iterator[Any]:
         from conftest import fake_overrides
 
-        from idleonwikibot.repos.overrides import load, placeholder_names
-        from idleonwikibot.repos.overrides import save_indexes as save_indexes_table
 
         # Every override file `annotate()` reads, not only the two the save-index
         # path reads: a fake directory missing one makes this class pass only
@@ -465,9 +461,7 @@ class TestSaveIndexAnnotation:
             },
         )
         monkeypatch.setattr("idleonwikibot.repos.overrides.OVERRIDES_DIR", fake)
-        load.cache_clear()
-        placeholder_names.cache_clear()
-        save_indexes_table.cache_clear()
+        overrides.forget_everything_read()
 
         (tmp_path / "sections" / "1.19").mkdir(parents=True)
 
@@ -477,9 +471,7 @@ class TestSaveIndexAnnotation:
             )
 
         yield make
-        load.cache_clear()
-        placeholder_names.cache_clear()
-        save_indexes_table.cache_clear()
+        overrides.forget_everything_read()
 
     def test_default_output_hides_a_proposal(self, annotator_for: Any) -> None:
         annotator = annotator_for()

@@ -13,6 +13,7 @@ the merge conflict this directory exists to prevent.
 task: 11
 bump: minor        # minor = new capability, patch = fix or refactor
 format: false      # true if the shape of the exported data changed
+renderer: false    # true if the deciphered logic's TEXT changed
 ---
 - Nine expression patterns simplified; residue 264 -> 88 rules.
 - New functions now report their rule count, so 63 + 10 = 73 is visible.
@@ -28,3 +29,20 @@ reviews the branch.
 
 `format` is measured, not judged: export the same capture with the old code and
 the new, and compare the keys. If they differ, it is `true`.
+
+`renderer` is measured the same way, on the other artefact: decipher the same
+capture with the old code and the new, and compare `_rules.json` as **text**. If
+any rule's characters differ, it is `true` -- including a change that only moves
+a bracket or a line break.
+
+**The two are independent, and assuming otherwise is what this field exists to
+stop.** A rewrite rule changes every rule's text and no exported key, so it is
+`format: false` and `renderer: true`. Tasks 33 and 37 were exactly that, both
+declared `format: false`, and the next changelog reported **247 changed rules
+against a true 20** -- our own reformatting, read and carried forward as the
+game's. The archive stores rendered text, so nothing else can see it.
+
+A changelog spanning a `renderer` bump re-derives both sides by itself rather
+than reporting the distortion; a `format` bump still only warns, because an old
+export remains a real record of what we exported while an old *rendering* is a
+record of nothing anybody can reproduce.

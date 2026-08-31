@@ -45,6 +45,51 @@ and giving both in one entry is an error rather than a precedence rule.
 Measured on 1.20a: of 1,051 two-dimensional reads across 486 distinct paths,
 1,009 are two brackets deep, 35 are three and 7 are four.
 
+## A run of slots is one entry, spelled `span`
+
+A loop that walks `save.FarmUpg[20]` through `[99]` gets that written onto its
+header by the renderer, and the run of eighty is a subject in its own right.
+
+```toml
+[[entry]]
+container = "FarmUpg"
+span = [20, 99]
+name = "Exotic Market levels"
+verdict = "confirmed"
+source = "idleon-efficiency"
+evidence = "`farming.exoticMarketLevels = upgradesData.slice(20, 100)`, ..."
+```
+
+**A span's name and its members' names are different claims, and neither
+implies the other.** "Exotic Market levels" says what the group is; it says
+nothing about what slot 44 holds, and an entry for slot 44 would say nothing
+about the group. So the two are kept apart all the way down: a span never
+appears in the slot atlas and a slot never appears in the span atlas, and a
+span cannot collide with the slot at its first index.
+
+`span` is refused alongside `index` or `path` — an entry saying two things about
+which slots it names is a mistake to show, not a precedence rule to invent — and
+a span that ends at or before it starts is refused too, because it would record
+a name against no slots at all while looking answered in the file.
+
+**Why nothing derives these.** Every naming route in the package keys on a slot
+being read *individually* somewhere the game attaches a word to it, and a span
+is by definition read only in bulk inside a loop. Measured: in every container
+that has a span, the named indices sit *outside* it — Divinity names 24, 25, 26,
+27 and 39 against a span of 12..23; FarmUpg names 1 and 19 against a span
+starting at 20. It is a structural blind spot, so a span is written down here or
+it is `unreachable`.
+
+**`data/domain/data/*Repo.ts` is not evidence for a span or anything else.**
+Those files are generated from this bot's own output, so a name taken from one
+is our data handed back to us wearing a different hat. Only
+`data/domain/world-*/**.tsx`, where idleon-efficiency reads the save itself,
+counts — and commented-out lines there do not, because several of those files
+carry pasted game source behind `//`. This has already caught one reader:
+`TowerInfo[9..17]` was "confirmed" out of `BuildingRepo.ts` and had to be
+withdrawn. It is `unreachable` and it stays that way until somebody reads a real
+save.
+
 Every depth is looked up independently, so a row name and a slot name can both
 appear on one read: `save.Holes[1 ?Villager levels][3]`.
 

@@ -34,7 +34,7 @@ def extract(
     (directory / "_manifest.json").write_text(
         json.dumps(
             {
-                "version": version,
+                "extracted_as": version,
                 "source": f"{version}.js",
                 "sha256": sha256,
                 "build_id": build_id,

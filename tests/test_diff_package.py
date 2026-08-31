@@ -9,9 +9,12 @@ from idleonwikibot.core.diff.logic import diff_rules
 from idleonwikibot.core.diff.sections import diff_manifests
 
 
-def _manifest(version: str, names: list[str]) -> dict[str, object]:
+def _manifest(
+    extracted_as: str, names: list[str], sha256: str = ""
+) -> dict[str, object]:
     return {
-        "version": version,
+        "extracted_as": extracted_as,
+        "sha256": sha256,
         "sections": [
             {"name": name, "status": "extracted", "entries": 1} for name in names
         ],
@@ -61,10 +64,10 @@ def test_sections_diff_names_the_pair_it_was_asked_about() -> None:
     assert "Sections: 1.20b -> 1.20c" in result.render()
 
 
-def test_a_manifest_recording_another_version_is_said_out_loud() -> None:
-    # Not dropped. A manifest whose recorded version is not the label it lives
-    # under means that directory was extracted under another name, and nothing
-    # else in the report would say so.
+def test_a_manifest_extracted_under_another_name_is_said_out_loud() -> None:
+    # Not dropped. `capture`, `sweep` and re-derivation all extract under the
+    # build's short hash, so the directory a manifest names is often not the
+    # label it lives under, and nothing else in the report would say so.
     text = diff_manifests(
         _manifest("25daf0ee63c5", ["A"]),
         _manifest("1.20a", ["A"]),
@@ -72,7 +75,7 @@ def test_a_manifest_recording_another_version_is_said_out_loud() -> None:
         new_version="1.20b",
     ).render()
 
-    assert "record themselves as 25daf0ee63c5 and 1.20a" in text
+    assert "extracted as 25daf0ee63c5 and 1.20a" in text
 
 
 def test_a_manifest_agreeing_with_its_label_says_nothing() -> None:
@@ -83,4 +86,43 @@ def test_a_manifest_agreeing_with_its_label_says_nothing() -> None:
         new_version="1.20c",
     ).render()
 
-    assert "record themselves" not in text
+    assert "extracted as" not in text
+
+
+def test_a_hash_is_never_reported_as_a_version() -> None:
+    # The defect this pair of fields was separated to end: 46 of 51 archived
+    # manifests held the directory's short hash under a key called `version`,
+    # so anything reading a build's version out of a manifest got a hash back
+    # and had no way to tell. The label lives in `overrides/archive/versions.toml`
+    # keyed by sha256 and nowhere else; the manifest says only which directory
+    # the extraction was written into.
+    manifest = _manifest("25daf0ee63c5", ["A"])
+
+    assert "version" not in manifest
+    assert manifest["extracted_as"] == "25daf0ee63c5"
+
+
+def test_one_build_compared_against_itself_is_reported() -> None:
+    # `sections/1.20a` once held the build the sweep renamed to `1.20b`, so a
+    # pair spelled by directory name compared a build against itself and
+    # reported no changes -- correctly, and uselessly. The sha256 both
+    # manifests carry is the only thing that can say so.
+    text = diff_manifests(
+        _manifest("1.20b", ["A"], sha256="ab" * 32),
+        _manifest("1.20c", ["A"], sha256="ab" * 32),
+        old_version="1.20b",
+        new_version="1.20c",
+    ).render()
+
+    assert "compares one build against itself" in text
+
+
+def test_two_different_builds_are_not_called_the_same_one() -> None:
+    text = diff_manifests(
+        _manifest("1.20b", ["A"], sha256="ab" * 32),
+        _manifest("1.20c", ["A"], sha256="cd" * 32),
+        old_version="1.20b",
+        new_version="1.20c",
+    ).render()
+
+    assert "against itself" not in text

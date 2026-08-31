@@ -36,7 +36,13 @@ class SectionResult:
 class ExtractionReport:
     """Summary of one extraction run."""
 
-    version: str
+    #: The directory this extraction was written into -- a label when `update`
+    #: named it, a short hash when `capture`, `sweep` or a re-derivation did.
+    #: **Not the build's version.** A capture's human label lives in
+    #: `overrides/archive/versions.toml`, keyed by `sha256`, and is the only
+    #: place it lives; this says which directory produced the artefact, which is
+    #: what a comparison needs in order to say it read the file it meant to.
+    extracted_as: str
     source: str
     total_definitions: int
     candidates: int

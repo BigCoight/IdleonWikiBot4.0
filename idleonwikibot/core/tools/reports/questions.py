@@ -63,7 +63,12 @@ from idleonwikibot.core.tools.reports.unnamed_columns import (
     nested_placeholders,
     unnamed_columns,
 )
-from idleonwikibot.repos.overrides import load, placeholder_names, save_verdicts
+from idleonwikibot.repos.overrides import (
+    load,
+    placeholder_names,
+    save_spans,
+    save_verdicts,
+)
 from idleonwikibot.repos.version import Version
 
 #: The checkout, for the documents this tool reads and the two it writes.
@@ -94,6 +99,12 @@ UNKNOWN_ROW = re.compile(r"^\| `(\w+)` \| (\d+) \| ([^|]+?) \| (\d+) \|")
 #: A row of `reports/still-to-port.md`'s tables: repository, area, section, and
 #: whatever detail column that bucket carries.
 PORT_ROW = re.compile(r"^\| `([^`]+)` \| ([^|]+) \| `([^`]+)` \|")
+
+#: A run of save slots as the deciphered logic notes it on a loop header:
+#: ``# walks save.TowerInfo[9..17]``, with or without a name already
+#: annotated into it -- a named span reads `[20..99 = Exotic Market levels]`,
+#: and a pattern ending at the digits would miss every answered one.
+_SPAN_NOTE = re.compile(r"\bsave\.(\w+)\[(\d+)\.\.(\d+)(?:[ =?][^\]]*)?\]")
 
 #: How many values of a ragged row to preview. Enough to read as a table, not
 #: so many the bullet stops being a bullet.
@@ -486,6 +497,67 @@ def _unwritten_key_question(keys: list[tuple[str, str]]) -> list[str]:
     ]
 
 
+def unnamed_spans(rules: dict[str, Any]) -> list[tuple[str, int, int, int]]:
+    """Every run of save slots a loop walks that nobody has been able to name.
+
+    A span is a group of slots read only in bulk. That is why none of the other
+    routes reaches one: they all key on a slot being read *individually*
+    somewhere the game attaches a word to it, and these never are. So a span is
+    either written down by a person or it is open, and the open ones are worth
+    asking about precisely because no amount of further reading will close them.
+
+    Returns:
+        ``(container, first, last, how many rules read it)``, first slot first.
+    """
+    recorded = save_spans()
+    open_spans = []
+    for (container, low, high), reads in sorted(_rendered_spans(rules).items()):
+        if (container, low, high) in recorded:
+            continue
+        open_spans.append((container, low, high, reads))
+    return open_spans
+
+
+def _rendered_spans(rules: dict[str, Any]) -> dict[tuple[str, int, int], int]:
+    """Every span the deciphered rules note, and how many rules note each."""
+    seen: dict[tuple[str, int, int], int] = {}
+    for text in rules.values():
+        formula = text if isinstance(text, str) else str(text)
+        for span in {
+            (m.group(1), int(m.group(2)), int(m.group(3)))
+            for m in _SPAN_NOTE.finditer(formula)
+        }:
+            seen[span] = seen.get(span, 0) + 1
+    return seen
+
+
+def _span_question(spans: list[tuple[str, int, int, int]]) -> list[str]:
+    """The runs of save slots that are read only as a group and have no name."""
+    if not spans:
+        return []
+    return [
+        "---",
+        "",
+        "## 6. What is each of these runs of save slots?",
+        "",
+        f"**{len(spans)}** attributes have a run of consecutive slots that the "
+        "game's own code only ever reads inside a loop, all together, never one "
+        "at a time. Because no single slot is ever read on its own, nothing in "
+        "the game attaches a word to any of them, and the run's meaning cannot "
+        "be worked out from the code at all.",
+        "",
+        "A few words on what each run is would settle them:",
+        "",
+        *[
+            f"- `{container}` -- slots {low} to {high} "
+            f"({high - low + 1} of them, read by {reads} "
+            f"{'formula' if reads == 1 else 'formulas'})"
+            for container, low, high, reads in spans
+        ],
+        "",
+    ]
+
+
 def render_public(
     containers: dict[str, SaveContainer],
     ragged: list[RaggedIndex],
@@ -493,10 +565,11 @@ def render_public(
     rows: list[UnnamedRow],
     version: str,
     unwritten: list[tuple[str, str]] | None = None,
+    spans: list[tuple[str, int, int, int]] | None = None,
 ) -> str:
     """The document sent to the game's developer.
 
-    Four questions, and one rule that outranks all of them: it must be readable
+    Six questions, and one rule that outranks all of them: it must be readable
     by someone who has never seen this project. `check_vocabulary` refuses the
     document rather than shipping one full of words only we use, which is why
     this raises rather than warns.
@@ -513,6 +586,7 @@ def render_public(
         *_unnamed_column_question(columns),
         *_unnamed_row_question(rows),
         *_unwritten_key_question(unwritten or []),
+        *_span_question(spans or []),
     ]
     text = "\n".join(lines)
     bad = check_vocabulary(text)
@@ -831,8 +905,10 @@ def main() -> None:
     rows = unnamed_rows(args.version)
     unwritten = unwritten_keys(args.version, args.saves)
 
+    spans = unnamed_spans(rules)
+
     public = render_public(
-        containers, ragged, columns, rows, args.version, unwritten
+        containers, ragged, columns, rows, args.version, unwritten, spans
     )
     internal = render_internal(containers, ragged, columns, args.version)
 

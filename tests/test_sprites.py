@@ -15,7 +15,7 @@ import pytest
 from PIL import Image
 
 from idleonwikibot.core.export.images import Category
-from idleonwikibot.core.sprites import animate
+from idleonwikibot.core.sprites import animate, transparent_gif
 from idleonwikibot.core.sprites.audit import Verdict, audit, choose
 from idleonwikibot.core.sprites.grid import Grid, candidates
 from idleonwikibot.core.sprites.grouping import sprite_folder
@@ -81,9 +81,7 @@ class TestTheOverrideFile:
     @staticmethod
     def _with(body: str, tmp_path: Path) -> Any:
         """Read `sprite_grids.toml` from a file written here instead."""
-        overrides.sprite_grids.cache_clear()
-        overrides.unfilled_grids.cache_clear()
-        overrides.load.cache_clear()
+        overrides.forget_everything_read()
         folder = tmp_path / overrides.FOLDER_OF["sprite_grids"]
         folder.mkdir(parents=True, exist_ok=True)
         (folder / "sprite_grids.toml").write_text(body, encoding="utf-8")
@@ -94,9 +92,7 @@ class TestTheOverrideFile:
     @staticmethod
     def _restore(original: Any) -> None:
         overrides.OVERRIDES_DIR = original
-        overrides.sprite_grids.cache_clear()
-        overrides.unfilled_grids.cache_clear()
-        overrides.load.cache_clear()
+        overrides.forget_everything_read()
 
     def test_the_shipped_file_parses(self) -> None:
         # A file that fails to parse would only be noticed by whoever next
@@ -319,6 +315,40 @@ class TestWritingTheGifs:
         written = animate.write(parts, tmp_path, "Test")
         with Image.open(written.written[0]) as opened:
             assert opened.info.get("transparency") == 0
+
+    def test_the_same_frames_encode_to_the_same_bytes_twice(
+        self, tmp_path: Path
+    ) -> None:
+        # The defect this pins: the transparency colour was invented with an
+        # unseeded `randrange`, and `_adjust_palette` fills every unused slot of
+        # the 256-entry table with it. Two runs of identical code over identical
+        # frames gave 590 GIFs of which 0 matched -- so an export could not be
+        # compared with itself, let alone across builds, and our own noise was
+        # indistinguishable from the game redrawing a monster.
+        image = sheet(2, 2, 4)
+        parts = animate.split(animate.cut(image, Grid(2, 2), 4), 0, 2)
+        first = animate.write(parts, tmp_path / "one", "Test")
+        second = animate.write(parts, tmp_path / "two", "Test")
+
+        assert [p.name for p in first.written] == [p.name for p in second.written]
+        for one, two in zip(first.written, second.written, strict=True):
+            assert one.read_bytes() == two.read_bytes(), one.name
+
+    def test_two_identical_frames_are_both_written(self, tmp_path: Path) -> None:
+        # Pillow drops a frame whose bytes match its predecessor and does not
+        # give its duration to the frame it kept, so an animation of repeated
+        # stills gets shorter rather than staying still. A transparency colour
+        # that depends only on the palette makes two identical frames identical
+        # and triggers exactly that -- measured at 16 of 590 animations, one
+        # falling from 24 frames to 17. The colour therefore varies with the
+        # frame's ordinal, and this is what would notice if it stopped.
+        one_cell = sheet(1, 1, 1)
+        frames = [one_cell.copy(), one_cell.copy(), one_cell.copy()]
+        target = tmp_path / "Still.gif"
+        transparent_gif.save_transparent_gif(frames, 120, target)
+
+        with Image.open(target) as opened:
+            assert opened.n_frames == 3  # type: ignore[attr-defined]
 
     def test_the_death_animation_fades_out(self, tmp_path: Path) -> None:
         # Without the fade a death GIF ends on the corpse and loops straight

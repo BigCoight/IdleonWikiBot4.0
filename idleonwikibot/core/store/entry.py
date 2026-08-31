@@ -113,6 +113,13 @@ class VersionEntry:
     steam_build: str | None = None
     #: Which shape of exported data the code that captured this was writing.
     format_version: int = UNSTAMPED
+    #: Which spelling of the deciphered logic that code was writing. Separate
+    #: from :attr:`format_version` because a rewrite rule changes every stored
+    #: rule's text while changing no exported key, so the two move
+    #: independently. `UNSTAMPED` means the capture predates the counter and
+    #: nobody knows what rendered it -- which is a reason to re-derive, not a
+    #: reason to assume it matches.
+    renderer_version: int = UNSTAMPED
     #: Sections in the manifest, or ``None`` if no manifest was captured.
     sections: int | None = None
     #: Repositories in `data.json`, or ``None`` if no export was captured.
@@ -158,6 +165,7 @@ class VersionEntry:
             "steamBuild": self.steam_build,
             "captured": self.captured,
             "formatVersion": self.format_version,
+            "rendererVersion": self.renderer_version,
             "sections": self.sections,
             "repositories": self.repositories,
             "assets": self.assets,
@@ -203,6 +211,7 @@ class VersionEntry:
             stated=payload.get("stated"),
             steam_build=payload.get("steamBuild"),
             format_version=int(payload.get("formatVersion", UNSTAMPED)),
+            renderer_version=int(payload.get("rendererVersion", UNSTAMPED)),
             sections=payload.get("sections"),
             repositories=payload.get("repositories"),
             assets=payload.get("assets"),

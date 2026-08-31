@@ -18,6 +18,7 @@ from idleonwikibot.repos.overrides import (
     SaveIndex,
     load,
     save_indexes,
+    save_spans,
     section_index_names,
     shared_index_names,
 )
@@ -32,6 +33,11 @@ NAME_LIMIT = 42
 #: ``save.Holes[11][floor(t)]`` still has its row named and its computed slot
 #: left alone.
 _SAVE_READ = re.compile(r"\bsave\.(\w+)((?:\[\d+\])+)")
+
+#: A span, as `logic.spans` writes it onto a loop header:
+#: ``# walks save.TowerInfo[9..17]``. Separate from :data:`_SAVE_READ`, which
+#: matches whole brackets of digits and cannot see a range.
+_SAVE_SPAN = re.compile(r"\bsave\.(\w+)\[(\d+)\.\.(\d+)\]")
 
 _INDEX = re.compile(r"\[(\d+)\]")
 
@@ -117,11 +123,17 @@ class Annotator:
         self._cache: dict[str, Any] = {}
         self._indexes: dict[tuple[str, int], str] | None = None
         self._save_indexes: dict[tuple[str, tuple[int, ...]], SaveIndex] | None = None
+        self._save_spans: dict[tuple[str, int, int], SaveIndex] | None = None
         self.unresolved: set[str] = set()
         #: How many save-slot names this instance has printed, by verdict.
         #: `annotate_save_indexes` is the only writer.
         self.confirmed_save_names = 0
         self.proposed_save_names = 0
+        #: The same, for names given to a whole span rather than one slot.
+        #: Counted apart because they are a different claim and a different
+        #: worklist -- 7 spans against 2,270 slots.
+        self.confirmed_span_names = 0
+        self.proposed_span_names = 0
 
     def _section(self, name: str) -> Any:
         if name not in self._cache:
@@ -300,6 +312,50 @@ class Annotator:
         self.proposed_save_names += 1
         return f"[{index} ?{entry.name}]"
 
+    def save_spans(self) -> dict[tuple[str, int, int], SaveIndex]:
+        """What each named run of save slots is, confirmed and proposed alike.
+
+        Kept apart from :meth:`save_indexes` because the two answer different
+        questions. A span's name belongs to the group; a slot's belongs to the
+        slot. Merging them would print "Exotic Market levels" on
+        ``save.FarmUpg[20]``.
+        """
+        if self._save_spans is None:
+            try:
+                self._save_spans = save_spans()
+            except FileNotFoundError:
+                self._save_spans = {}
+        return self._save_spans
+
+    def annotate_save_spans(self, text: str) -> str:
+        """Rewrite the span the rewriter noted on a loop header.
+
+        ``# walks save.FarmUpg[20..99]`` becomes
+        ``# walks save.FarmUpg[20..99 = Exotic Market levels]``, the same shape
+        a named slot takes, so a reader learns one spelling rather than two. A
+        proposed name is marked ``?`` and appears only behind
+        ``--with-proposals``, exactly as a proposed slot name does.
+        """
+        known = self.save_spans()
+        if not known:
+            return text
+
+        def replace(match: re.Match[str]) -> str:
+            container, first, last = match.group(1), match.group(2), match.group(3)
+            entry = known.get((container, int(first), int(last)))
+            bare = f"save.{container}[{first}..{last}]"
+            if entry is None:
+                return bare
+            if entry.is_confirmed:
+                self.confirmed_span_names += 1
+                return f"save.{container}[{first}..{last} = {entry.name}]"
+            if entry.verdict != PROPOSED or not self.with_proposals:
+                return bare
+            self.proposed_span_names += 1
+            return f"save.{container}[{first}..{last} ?{entry.name}]"
+
+        return _SAVE_SPAN.sub(replace, text)
+
     def annotate(self, text: str) -> str:
         """Rewrite ``Talent(1, 26)`` as ``Talent(1, 26 = Cmon Out Crystals)``."""
         pattern = re.compile(r"\b([A-Za-z_][\w]*)\(([^()]*)\)")
@@ -323,4 +379,6 @@ class Annotator:
         while previous != text:
             previous = text
             text = pattern.sub(replace, text)
-        return self.annotate_save_indexes(self.annotate_indexes(text))
+        return self.annotate_save_spans(
+            self.annotate_save_indexes(self.annotate_indexes(text))
+        )

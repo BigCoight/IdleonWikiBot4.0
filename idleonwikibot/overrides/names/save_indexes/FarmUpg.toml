@@ -24,3 +24,15 @@ name = "Insta-grow tools left"
 verdict = "proposed"
 source = "idleon-efficiency"
 evidence = "`farming.instaGrowToolLeft = upgradesData[19]`, data/domain/world-6/farming.tsx:574."
+
+# A SPAN, not a slot. `span = [20, 99]` names the run of eighty as one subject:
+# what the group is, not what any one of its slots holds. See README.md.
+[[entry]]
+container = "FarmUpg"
+span = [20, 99]
+name = "Exotic Market levels"
+verdict = "confirmed"
+source = "idleon-efficiency"
+evidence = "`farming.exoticMarketLevels = upgradesData.slice(20, 100)`, data/domain/world-6/farming.tsx:571 -- the same offset and the same extent as the span the renderer derives."
+corroborated_by = "write"
+write_evidence = "`FarmingStuffs.ExoticBonusQTY` walks the span and steps `CustomLists.MarketExoticInfo[index][3]` in lockstep with `save.FarmUpg[20 + index]`, so slot 20+index is the level of the index-th row of the game's own Exotic Market table. The game's own word, reached without idleon-efficiency."

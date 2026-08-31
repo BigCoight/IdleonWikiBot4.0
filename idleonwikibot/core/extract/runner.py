@@ -69,7 +69,10 @@ def extract_bundle(
         bundle: The game's ``N.js`` as a path, or a :class:`BundleSource` read
             from the Steam install. Formatting is irrelevant -- the shipped bundle
             is fully minified and parses just as well as a prettified copy.
-        version: Game version, used as the output directory name.
+        version: The name of the output directory. A label where the caller
+            has one, a short hash where it does not -- ``capture``, ``sweep``
+            and re-derivation all extract under the hash. It is recorded in the
+            manifest as ``extracted_as`` and is not the build's version.
         output_root: Directory that holds one subdirectory per version.
         indent: JSON indentation for the written sections.
         pak: The packed asset blob beside the bundle. Without it the numbered
@@ -94,7 +97,7 @@ def extract_bundle(
     results += save_key_pass(extractor.tree, destination, indent)
 
     report = ExtractionReport(
-        version=version,
+        extracted_as=version,
         source=bundle.origin,
         sha256=bundle.sha256 or None,
         build_id=bundle.build_id,

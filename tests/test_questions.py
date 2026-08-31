@@ -17,7 +17,8 @@ from idleonwikibot.core.tools.reports.unnamed_columns import (
     nested_placeholders,
     unnamed_columns,
 )
-from idleonwikibot.repos.overrides import load, save_verdicts
+from idleonwikibot.repos import overrides
+from idleonwikibot.repos.overrides import save_verdicts
 
 
 @pytest.fixture
@@ -33,13 +34,13 @@ def project(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> Iterator[Path]:
     monkeypatch.setattr(questions, "REPORTS", tmp_path / "reports")
     monkeypatch.setattr(questions, "SECTIONS", tmp_path / "sections")
     monkeypatch.setattr(questions, "EXPORTED", tmp_path / "exported")
-    load.cache_clear()
+    overrides.forget_everything_read()
     save_verdicts.cache_clear()
     (tmp_path / "docs").mkdir()
     (tmp_path / "reports").mkdir()
     (tmp_path / "sections/1.19").mkdir(parents=True)
     yield tmp_path
-    load.cache_clear()
+    overrides.forget_everything_read()
     save_verdicts.cache_clear()
 
 
@@ -115,7 +116,7 @@ def test_an_answered_container_is_dropped_from_the_public_document(
         '[[container]]\nname = "DNSM"\nverdict = "cache"\n'
         'evidence = "developer: a scratch cache"\n',
     )
-    load.cache_clear()
+    overrides.forget_everything_read()
     save_verdicts.cache_clear()
     from collections import Counter
 
@@ -165,7 +166,7 @@ def test_an_index_already_bound_is_dropped_even_if_the_report_is_stale(
         '[[entry]]\nsection = "HolesInfo"\nindex = 54\nname = "JarBonuses"\n'
         'evidence = "wiki"\n',
     )
-    load.cache_clear()
+    overrides.forget_everything_read()
     (project / "reports/unknown-indexes.md").write_text(
         "| `HolesInfo` | 54 | read, but by nothing that carries a name | 2 |\n",
         encoding="utf-8",
@@ -184,7 +185,7 @@ def test_a_same_width_named_neighbour_is_proposed(project: Path) -> None:
         '[[entry]]\nsection = "Spelunky"\nindex = 0\nname = "PlayerSelectSlots"\n'
         'evidence = "rule"\n',
     )
-    load.cache_clear()
+    overrides.forget_everything_read()
     (project / "reports/unknown-indexes.md").write_text(
         "| `Spelunky` | 1 | read, but by nothing that carries a name | 1 |\n",
         encoding="utf-8",

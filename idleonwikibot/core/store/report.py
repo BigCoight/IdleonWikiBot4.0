@@ -31,7 +31,7 @@ from idleonwikibot.core.diff.logic import LogicDiff, diff_rules
 from idleonwikibot.core.diff.sections import SectionDiff, diff_manifests
 from idleonwikibot.core.logic.rules import RuleRecord
 from idleonwikibot.core.store.archive import ArchivedVersion, MissingArtefact
-from idleonwikibot.core.store.entry import Artefact
+from idleonwikibot.core.store.entry import UNSTAMPED, Artefact
 from idleonwikibot.core.store.rederive import read_or_rederive
 
 #: What produced the artefacts a report compared. Printed in every header,
@@ -41,6 +41,57 @@ from idleonwikibot.core.store.rederive import read_or_rederive
 #: changes as the game's.
 AT_THE_TIME = "at-the-time artefacts, as each capture recorded them"
 REDERIVED = "re-derived from the archived bundles with today's code"
+
+def renderer_moved(
+    old: ArchivedVersion, new: ArchivedVersion
+) -> str | None:
+    """Why this pair has to be re-derived, or ``None`` when it does not.
+
+    The archive stores the deciphered logic as **text**, so a change to how a
+    rule is written makes every stored rule read as changed. There is no
+    at-the-time answer worth printing across such a pair: the older side's text
+    was produced by code that no longer exists, and counting differences against
+    it measures our own reformatting rather than the game.
+
+    This is deliberately narrower than the shape check. An old *export* is still
+    a real record of what we exported, so a shape change is reported and left to
+    the reader; an old *rendering* is a record of nothing anybody can still
+    reproduce, which is why this one acts.
+
+    Returns:
+        A sentence naming both counters, or None when the two agree. An
+        unstamped capture -- one written before the counter existed -- never
+        agrees, because nobody knows what rendered it and assuming it matches is
+        the guess this exists to refuse.
+    """
+    was, now = old.entry.renderer_version, new.entry.renderer_version
+    if was == now and was != UNSTAMPED:
+        return None
+    if UNSTAMPED in (was, now):
+        why = (
+            f"{_unstamped(old, new)} what rendered it, so nothing here can say "
+            f"the two were written by the same code"
+        )
+    else:
+        why = f"these captures were rendered by different code ({was} against {now})"
+    return (
+        f"{why}, and the archive stores the rendered text -- so both sides are "
+        f"being rebuilt from their archived bundles to compare the game rather "
+        f"than our own rewriting"
+    )
+
+
+def _unstamped(old: ArchivedVersion, new: ArchivedVersion) -> str:
+    """Which side of the pair predates the renderer counter, named."""
+    missing = [
+        version.label
+        for version in (old, new)
+        if version.entry.renderer_version == UNSTAMPED
+    ]
+    if len(missing) == 2:
+        return "neither capture records"
+    return f"{missing[0]} does not record"
+
 
 #: Per-comparison list limits, matching the individual commands' defaults. They
 #: differ on purpose: 994 rules and 17,936 assets do not want the same cut-off.

@@ -43,7 +43,7 @@ from idleonwikibot.core.logic.rules import RULES_FILE
 from idleonwikibot.core.store.archive import Archive
 from idleonwikibot.core.store.blobs import digest_of
 from idleonwikibot.core.store.entry import Artefact, VersionEntry
-from idleonwikibot.core.store.release import format_version
+from idleonwikibot.core.store.release import format_version, renderer_version
 from idleonwikibot.core.store.stated_version import SECTION, agrees_with, stated_version
 
 #: Where each artefact comes from in the live tree. ``sections`` and ``exported``
@@ -335,6 +335,7 @@ def _entry(
         manifest=manifest_id,
         stated=stated,
         format_version=format_version(),
+        renderer_version=renderer_version(),
         sections=manifest.get("extracted"),
         repositories=None if data is None else len(data),
         assets=None if assets is None else len(assets),

@@ -1,0 +1,23 @@
+# What each numbered slot of `save.Number2Letter` holds.
+#
+# WRITTEN BY CODE: no. Nothing in this project writes this file, so a
+# regeneration cannot touch what you type here. Only `confirmed` binds; a
+# `proposed` entry reaches the deciphered logic only behind
+# `logic --with-proposals`, marked `?` rather than `=`.
+#
+# What evidence an entry needs, how a slot deeper than one bracket is spelled,
+# and why a container never takes its names from a shipped section of the same
+# name: README.md, beside this file.
+
+# A SPAN, not a slot, and the one span here whose evidence is the container's
+# own name rather than a read of a real save. That is weaker than the other
+# three and it stays `proposed` for exactly that reason: nothing seen so far
+# establishes that the slots are the digits' letters *in order* rather than ten
+# letters in some other order.
+[[entry]]
+container = "Number2Letter"
+span = [0, 9]
+name = "The ten digits as letters"
+verdict = "proposed"
+source = "write"
+evidence = "`Holes2.Fount_GenerateCoin` loops r over 10 and tests `str(save.Number2Letter[r]) in str(save.Holes[11][83])`, so the ten slots hold strings matched against a stored value, and the container's own engine name says what the mapping is. idleon-efficiency never reads this container out of a save -- its `number2letterArray` in data/utility.tsx is that project's own helper, not a reading of save data, so it is not evidence here."

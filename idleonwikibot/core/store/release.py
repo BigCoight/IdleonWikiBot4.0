@@ -52,6 +52,7 @@ LEVELS = ("patch", "minor")
 
 _VERSION_LINE = re.compile(r'^(version\s*=\s*)"(\d+)\.(\d+)\.(\d+)"\s*$')
 _FORMAT_LINE = re.compile(r"^(format_version\s*=\s*)(\d+)\s*$")
+_RENDERER_LINE = re.compile(r"^(renderer_version\s*=\s*)(\d+)\s*$")
 
 #: The first release heading in ``RELEASES.md``. A new entry goes above it.
 _FIRST_ENTRY = re.compile(r"^## \d", re.MULTILINE)
@@ -69,6 +70,12 @@ class Fragment:
     task: str
     bump: str
     format_changed: bool
+    #: True when this task changed how a deciphered rule is *written* -- a
+    #: rewrite rule, a layout change, a new annotation. Separate from
+    #: :attr:`format_changed` because the two are genuinely independent: a
+    #: rewrite rule alters no exported key, so a task that changes every rule's
+    #: text ships `format: false` and nothing downstream would notice.
+    renderer_changed: bool
     bullets: list[str]
 
     @property
@@ -88,6 +95,11 @@ class ReleaseResult:
     #: one is re-derived.
     format_version: int
     previous_format: int
+    #: The renderer counter, bumped only when the deciphered logic's text
+    #: changes for reasons that are ours. Two captures with different values
+    #: cannot have their rules compared until the older one is re-derived.
+    renderer_version: int
+    previous_renderer: int
     #: The fragments folded into this release, in the order they are written out.
     fragments: list[Fragment] = field(default_factory=list)
     #: The commit this made, or ``None`` when ``--no-commit`` was passed.
@@ -97,6 +109,10 @@ class ReleaseResult:
     def format_bumped(self) -> bool:
         return self.format_version != self.previous_format
 
+    @property
+    def renderer_bumped(self) -> bool:
+        return self.renderer_version != self.previous_renderer
+
     def render(self) -> str:
         lines = [f"released {self.previous} -> {self.version}"]
         if self.format_bumped:
@@ -104,6 +120,13 @@ class ReleaseResult:
                 f"  format version {self.previous_format} -> {self.format_version}"
                 f"  -- captures either side of this cannot be compared without "
                 f"re-deriving"
+            )
+        if self.renderer_bumped:
+            lines.append(
+                f"  renderer version {self.previous_renderer} -> "
+                f"{self.renderer_version}"
+                f"  -- a changelog spanning this re-derives both sides rather "
+                f"than reporting our own rewriting as the game's"
             )
         for fragment in self.fragments:
             lines.append(f"  consumed {fragment.name}  ({fragment.bump})")
@@ -113,36 +136,58 @@ class ReleaseResult:
         return "\n".join(lines)
 
 
-def read_versions(pyproject: Path = PYPROJECT) -> tuple[str, int]:
-    """The release version and the format version, as ``pyproject.toml`` holds them.
+def read_versions(pyproject: Path = PYPROJECT) -> tuple[str, int, int]:
+    """The release, format and renderer versions ``pyproject.toml`` holds.
 
-    Read line by line rather than through ``tomllib`` because the same two lines
-    are rewritten in place a moment later, and a parse-then-serialise round trip
-    would discard the comments that explain what the second counter is for.
+    Read line by line rather than through ``tomllib`` because the same lines are
+    rewritten in place a moment later, and a parse-then-serialise round trip
+    would discard the comments that explain what the counters are for.
+
+    The two counters answer different questions and neither substitutes for the
+    other. ``format_version`` is the shape of the exported data -- which keys a
+    row has. ``renderer_version`` is the spelling of the deciphered logic --
+    which characters a rule is written with. A rewrite rule changes the second
+    and not the first, so a capture can be rendered by different code while its
+    exported shape is identical.
 
     Raises:
-        ReleaseError: If either line is absent. Inventing a starting version is
-            worse than stopping -- it would silently restart the history.
+        ReleaseError: If any of the three is absent. Inventing a starting value
+            is worse than stopping -- it would silently restart the history, or
+            claim two captures were rendered alike when nobody knows.
     """
     version: str | None = None
     format_version: int | None = None
+    renderer: int | None = None
     for line in pyproject.read_text(encoding="utf-8").splitlines():
         stripped = line.strip()
         if (match := _VERSION_LINE.match(stripped)) is not None:
             version = f"{match.group(2)}.{match.group(3)}.{match.group(4)}"
         elif (formatted := _FORMAT_LINE.match(stripped)) is not None:
             format_version = int(formatted.group(2))
-    if version is None or format_version is None:
+        elif (rendered := _RENDERER_LINE.match(stripped)) is not None:
+            renderer = int(rendered.group(2))
+    if version is None or format_version is None or renderer is None:
         raise ReleaseError(
-            f"{pyproject} does not hold both a version and a format_version "
-            f"under [tool.idleonwikibot]."
+            f"{pyproject} does not hold a version, a format_version and a "
+            f"renderer_version under [tool.idleonwikibot]."
         )
-    return version, format_version
+    return version, format_version, renderer
 
 
 def format_version(pyproject: Path = PYPROJECT) -> int:
     """Which shape of exported data this code writes. Stamped into every capture."""
     return read_versions(pyproject)[1]
+
+
+def renderer_version(pyproject: Path = PYPROJECT) -> int:
+    """Which spelling of the deciphered logic this code writes.
+
+    Stamped into every capture, and the thing a changelog checks before it
+    reports a count of changed rules. A capture rendered by different code has
+    to be re-derived before its rules can be compared, because the archive
+    stores the rendered text rather than a shape.
+    """
+    return read_versions(pyproject)[2]
 
 
 def read_fragment(path: Path) -> Fragment:
@@ -188,6 +233,7 @@ def read_fragment(path: Path) -> Fragment:
         task=meta.get("task", path.stem),
         bump=bump,
         format_changed=meta.get("format", "false").lower() == "true",
+        renderer_changed=meta.get("renderer", "false").lower() == "true",
         bullets=bullets,
     )
 
@@ -299,14 +345,17 @@ def release(
             f"writes one as part of its own commit -- see {changes.name}/README.md."
         )
 
-    current, current_format = read_versions(pyproject)
+    current, current_format, current_renderer = read_versions(pyproject)
     level = max((f.bump for f in found), key=LEVELS.index)
     version = next_version(current, level)
     new_format = current_format + 1 if any(f.format_changed for f in found) else (
         current_format
     )
+    new_renderer = current_renderer + 1 if any(
+        f.renderer_changed for f in found
+    ) else current_renderer
 
-    _write_versions(pyproject, version, new_format)
+    _write_versions(pyproject, version, new_format, new_renderer)
     _prepend(releases, version, new_format, current_format, found, today or date.today())
     for fragment in found:
         fragment.path.unlink()
@@ -316,6 +365,8 @@ def release(
         previous=current,
         format_version=new_format,
         previous_format=current_format,
+        renderer_version=new_renderer,
+        previous_renderer=current_renderer,
         fragments=found,
     )
     if commit:
@@ -323,8 +374,10 @@ def release(
     return result
 
 
-def _write_versions(pyproject: Path, version: str, format_version: int) -> None:
-    """Rewrite the two counter lines and nothing else."""
+def _write_versions(
+    pyproject: Path, version: str, format_version: int, renderer_version: int
+) -> None:
+    """Rewrite the three counter lines and nothing else."""
     lines = pyproject.read_text(encoding="utf-8").splitlines(keepends=True)
     for index, line in enumerate(lines):
         ending = "\n" if line.endswith("\n") else ""
@@ -332,6 +385,8 @@ def _write_versions(pyproject: Path, version: str, format_version: int) -> None:
             lines[index] = f'{match.group(1)}"{version}"{ending}'
         elif _FORMAT_LINE.match(line.strip()) is not None:
             lines[index] = f"format_version = {format_version}{ending}"
+        elif _RENDERER_LINE.match(line.strip()) is not None:
+            lines[index] = f"renderer_version = {renderer_version}{ending}"
     pyproject.write_text("".join(lines), encoding="utf-8")
 
 

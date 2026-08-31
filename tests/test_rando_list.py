@@ -14,8 +14,9 @@ from pathlib import Path
 import pytest
 from conftest import fake_overrides as build_overrides
 
+from idleonwikibot.repos import overrides
 from idleonwikibot.repos.misc.rando_list_repo import RandoListRepo
-from idleonwikibot.repos.overrides import load, path_of, placeholder_names
+from idleonwikibot.repos.overrides import load, path_of
 from idleonwikibot.repos.version import Version
 
 ROWS = [
@@ -56,11 +57,9 @@ def fake_overrides(
         tmp_path, copy=("placeholders",), write={"randolist": NAMES}
     )
     monkeypatch.setattr("idleonwikibot.repos.overrides.OVERRIDES_DIR", fake)
-    load.cache_clear()
-    placeholder_names.cache_clear()
+    overrides.forget_everything_read()
     yield fake
-    load.cache_clear()
-    placeholder_names.cache_clear()
+    overrides.forget_everything_read()
 
 
 def make_version(tmp_path: Path, rows: list[list[str]]) -> Version:
