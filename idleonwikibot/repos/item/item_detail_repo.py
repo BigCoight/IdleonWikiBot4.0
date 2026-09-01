@@ -19,6 +19,21 @@ class ItemDetailRepo(Repository[ItemDetail]):
 
     The keyed case: several sections, each a dictionary of item name to nested
     definition blocks.
+
+    **One of three repositories over the same 2,461 items, and the narrowest.**
+    `SpecificItemRepo` reads the whole definition and builds one of twenty models
+    from it; `ItemRepo` joins each item to its recipe, its sources, its set and
+    its slab position. All three key by the internal name, so a reader after
+    everything known about one item opens all three.
+
+    **Where this and `SpecificItemRepo` disagree, the specific one is the better
+    answer, and the difference is not a fault to reconcile here.** They differ on
+    ``display_name`` in 280 rows and on ``Type`` in 128. Every one of the 280 is a
+    card: this repository publishes what the common block holds, which for a card
+    is the game's own ``DONTFILL`` marker, and the specific one resolves the real
+    card name through the repository that owns that rule. The 128 are narrower
+    types -- ``Combat Stamp`` where this says ``Stamp``. This is the item
+    *table*, published as the game ships it.
     """
 
     section_prefix = ITEM_SECTION_PREFIX

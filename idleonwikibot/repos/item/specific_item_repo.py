@@ -107,6 +107,17 @@ class SpecificItemRepo(Repository[BaseItem]):
     An item whose ``typeGen`` no model claims is exported as a plain `BaseItem`
     and the type is recorded as a problem. Collecting them in a local set and
     printing it loses 41 items on 1.19 without a trace.
+
+    **One of three repositories over the same 2,461 items**, with `ItemRepo`
+    holding the joins -- recipe, sources, set, slab position -- and
+    `ItemDetailRepo` the common block on its own. All three key by the internal
+    name.
+
+    **Where a field here and the same field in `ItemDetailRepo` disagree, this
+    one is the answer to take**: 280 rows differ on ``display_name``, every one a
+    card resolved to its real name rather than the game's ``DONTFILL`` marker,
+    and 128 differ on ``Type``, which is narrower here -- ``Combat Stamp`` rather
+    than ``Stamp``.
     """
 
     section_prefix = ITEM_SECTION_PREFIX
