@@ -42,6 +42,28 @@ release that made the move says so in its own entry.
 
 ---
 
+## 4.54.0 — 2026-09-01
+
+**Format version 7 → 8.** The shape of the exported data changed, so a comparison spanning this release reports our own models as the game's until the older capture is re-derived.
+
+- Every NPC now derives where it stands. `Npc.derivedMaps` lists each map the
+  game's own data places it in, with the map's internal name, its display name
+  and which source vouches for the placement. **112 of 121 NPCs placed, 9 in
+  more than one map, 9 placed nowhere.**
+- Two sources are joined and neither is blended into the other: an NPC actor
+  standing on a map, named by the map's own compiled behaviour, and the shipped
+  `MapMainNPC` table. Every placement records which -- **64 both, 40 an actor
+  only, 19 the table only** -- because a table naming a map's headline NPC is a
+  weaker claim than a figure standing on it, and a fifth of that table's values
+  are monster ids.
+- **The wiki's declared location is left exactly as it was**, byte-identical for
+  all 121 rows. Where it disagrees with the map the NPC stands in, the
+  disagreement is recorded and never resolved: `Trappers Folly` against
+  `Trappers Folley` is the developer's own, and nothing says which was meant.
+- `reports/npc-placement.md` is new: every NPC, both answers side by side, the
+  **5 disagreements** with both spellings printed, and the 9 nowhere with what is
+  known about each instead of a guess.
+
 ## 4.53.0 — 2026-09-01
 
 **Format version 6 → 7.** The shape of the exported data changed, so a comparison spanning this release reports our own models as the game's until the older capture is re-derived.
