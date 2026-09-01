@@ -26,6 +26,10 @@ COMMANDS = (
     "extract",
     "export",
     "validate",
+    "wiki",
+    "wiki-changes",
+    "wiki-diff",
+    "wiki-upload",
     "logic",
     "sections",
     "new-repo",
@@ -54,6 +58,13 @@ COMMANDS = (
 READS_THE_EXPORT = (
     "export",
     "validate",
+    # All four wiki commands live under `exported/<version>/wikitext/`: one
+    # writes it, one writes the changelog beside it, one scores it against a
+    # reference, and one reads it back to decide what to send.
+    "wiki",
+    "wiki-changes",
+    "wiki-diff",
+    "wiki-upload",
     # `logic --markdown` writes into `exported/<version>/logic/` and had no
     # `--exported-root` to say so -- a root it wrote under but could not be
     # pointed at. Rule 5: roots follow use.
@@ -87,8 +98,16 @@ def test_help_lists_the_seventeen_commands_in_order(
     # silently reshuffles the help of the one document a new reader starts from.
     _help()
     text = capsys.readouterr().out
-    positions = [text.index(name) for name in COMMANDS]
+    # Whole words, not substrings: the program's own name holds `wiki`, and a
+    # plain search finds that first and calls every command out of order.
+    positions = [_where(text, name) for name in COMMANDS]
     assert positions == sorted(positions), "commands are out of their stated order"
+
+
+def _where(text: str, name: str) -> int:
+    found = re.search(rf"(?<![\w-]){re.escape(name)}(?![\w-])", text)
+    assert found is not None, f"{name} is not in the help at all"
+    return found.start()
 
 
 def test_the_stated_commands_are_all_of_them() -> None:
