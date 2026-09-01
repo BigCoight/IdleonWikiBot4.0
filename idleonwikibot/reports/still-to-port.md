@@ -1,8 +1,8 @@
 # Port coverage from 3.0
 
-Measured against game **1.19**, comparing with `IdleonWikiBot3.0-master`.
+Measured against game **1.20d**, comparing with `IdleonWikiBot3.0-master`.
 
-**130 of 159 ported — 82%.** 29 outstanding.
+**133 of 159 ported — 84%.** 26 outstanding.
 
 The source tree holds 165 repositories. 6 are deliberately
 dropped and so are left out of the denominator; every one of the
@@ -20,15 +20,15 @@ checked to read, and the report raises rather than renders if it does not.
 Regenerate with:
 
 ```bash
-python -m idleonwikibot.core.tools.port.port_coverage --source C:/Users/AJZul/Desktop/IdleonWork/IdleonWikiBot3.0-master --version 1.19
+python -m idleonwikibot.core.tools.port.port_coverage --source ../IdleonWikiBot3.0-master --version 1.20d
 ```
 
 | Bucket | Count |
 | --- | ---: |
-| [Ported](#ported) | 119 |
+| [Ported](#ported) | 122 |
 | [Renamed](#renamed) | 11 |
 | [Dropped](#dropped) | 6 |
-| [Outstanding](#outstanding) | 29 |
+| [Outstanding](#outstanding) | 26 |
 | **Total** | **165** |
 
 ## Outstanding
@@ -37,9 +37,8 @@ What is left, hardest last.
 
 | Group | Count |
 | --- | ---: |
-| [Depends on other repositories](#depends-on-other-repositories) | 2 |
-| [Indexed into a ragged section](#indexed-into-a-ragged-section) | 23 |
-| [Reads more than one section](#reads-more-than-one-section) | 1 |
+| [Depends on other repositories](#depends-on-other-repositories) | 1 |
+| [Indexed into a ragged section](#indexed-into-a-ragged-section) | 22 |
 | [Section is not available](#section-is-not-available) | 1 |
 | [Not a parsed section](#not-a-parsed-section) | 2 |
 
@@ -49,7 +48,6 @@ Joins tables the loader must build first. Port the dependencies, then these fall
 
 | Repository | Area | Section | Reason |
 | --- | --- | --- | --- |
-| `NinjaItemRepo` | world6 | `NjEQ` | depends on 1 repository: SummonEnemyBonusRepo |
 | `SummonEnemyRepo` | world6 | `SummonEnemies` | depends on 1 repository: SummonEnemyBonusRepo |
 
 ### Indexed into a ragged section
@@ -58,37 +56,28 @@ The section holds rows of differing width and the repository picks particular on
 
 | Repository | Area | Section | Reason |
 | --- | --- | --- | --- |
-| `EmperorBonusRepo` | misc | `EmperorBon` | ragged widths [12, 48]; `[0]` **unverified**; `[1]` = EmperorBon; `[2]` = EmperorBon |
-| `AmplifierStoneRepo` | world5/hole | `HolesInfo` | ragged widths [1, 2, 4, 5, 6, 7]; `[0]` **unverified**; `[1]` **unverified** |
+| `AmplifierStoneRepo` | world5/hole | `HolesInfo` | ragged widths [1, 2, 4, 5, 6, 7] |
 | `BellImprovementRepo` | world5/hole | `HolesInfo` | ragged widths [1, 2, 4, 5, 6, 7] |
-| `CourtCaseRepo` | world5/hole | `HolesInfo` | ragged widths [1, 2, 4, 5, 6, 7]; `[0]` **unverified**; `[1]` **unverified**; `[2]` **unverified**; `[3]` **unverified**; `[4]` **unverified**; `[5]` **unverified** |
-| `GambitBonusRepo` | world5/hole | `HolesInfo` | ragged widths [1, 2, 4, 5, 6, 7]; `[0]` **unverified**; `[1]` **unverified**; `[2]` **unverified**; `[3]` **unverified** |
+| `CourtCaseRepo` | world5/hole | `HolesInfo` | ragged widths [1, 2, 4, 5, 6, 7] |
+| `GambitBonusRepo` | world5/hole | `HolesInfo` | ragged widths [1, 2, 4, 5, 6, 7] |
 | `HarpStringsRepo` | world5/hole | `HolesInfo` | ragged widths [1, 2, 4, 5, 6, 7] |
-| `HoleJarBonusRepo` | world5/hole | `HolesInfo` | ragged widths [1, 2, 4, 5, 6, 7]; `[54]` **unverified** |
-| `HoleJarRepo` | world5/hole | `HolesInfo` | ragged widths [1, 2, 4, 5, 6, 7]; `[52]` **unverified** |
+| `HoleJarBonusRepo` | world5/hole | `HolesInfo` | ragged widths [1, 2, 4, 5, 6, 7] |
+| `HoleJarRepo` | world5/hole | `HolesInfo` | ragged widths [1, 2, 4, 5, 6, 7] |
 | `MeasurementRepo` | world5/hole | `HolesInfo` | ragged widths [1, 2, 4, 5, 6, 7] |
 | `MonumentRepo` | world5/hole | `HolesInfo` | ragged widths [1, 2, 4, 5, 6, 7] |
-| `SedimentRepo` | world5/hole | `HolesInfo` | ragged widths [1, 2, 4, 5, 6, 7]; `[21]` **unverified** |
+| `SedimentRepo` | world5/hole | `HolesInfo` | ragged widths [1, 2, 4, 5, 6, 7] |
 | `StudyRepo` | world5/hole | `HolesInfo` | ragged widths [1, 2, 4, 5, 6, 7] |
-| `SummonEnemyBonusRepo` | world6 | `SummonEnemies` | ragged widths [9, 11, 32, 40, 133, 134]; `[6]` **unverified** |
-| `BubbaCharismaBonusRepo` | world7 | `Spelunky` | ragged widths [5, 6, 7, 8, 9, 10]; `[34]` **unverified**; `[35]` **unverified**; `[36]` **unverified** |
-| `BubbaGiftRepo` | world7 | `Spelunky` | ragged widths [5, 6, 7, 8, 9, 10]; `[38]` **unverified**; `[39]` **unverified**; `[40]` **unverified** |
-| `BubbaMegafleshRepo` | world7 | `Spelunky` | ragged widths [5, 6, 7, 8, 9, 10]; `[37]` **unverified**; `[41]` **unverified** |
-| `ClamworksBonusRepo` | world7 | `Spelunky` | ragged widths [5, 6, 7, 8, 9, 10]; `[27]` **unverified**; `[28]` **unverified**; `[29]` **unverified** |
-| `DancingCoralBonusRepo` | world7 | `Spelunky` | ragged widths [5, 6, 7, 8, 9, 10]; `[22]` **unverified**; `[23]` **unverified**; `[24]` **unverified** |
-| `EventShopBonusRepo` | world7 | `NinjaInfo` | ragged widths [4, 6, 8, 9, 10, 12]; `[0]` **unverified**; `[1]` **unverified**; `[37]` **unverified** |
-| `MeritocratyBonusRepo` | world7 | `NinjaInfo` | ragged widths [4, 6, 8, 9, 10, 12]; `[39]` **unverified** |
-| `TomeEpilogueBonusRepo` | world7 | `Spelunky` | ragged widths [5, 6, 7, 8, 9, 10]; `[0]` **unverified**; `[1]` **unverified**; `[20]` **unverified**; `[21]` **unverified** |
-| `VoteBonusRepo` | world7 | `NinjaInfo` | ragged widths [4, 6, 8, 9, 10, 12]; `[36]` **unverified** |
-| `ElixirRepo` | world7/spelunking | `Spelunky` | ragged widths [5, 6, 7, 8, 9, 10]; `[16]` **unverified** |
-
-### Reads more than one section
-
-Two or more tables read side by side. Straightforward by hand; the generator only ever handled one.
-
-| Repository | Area | Section | Reason |
-| --- | --- | --- | --- |
-| `CosmoUpgradeRepo` | world5/hole | `CosmoUpgrades` | reads 2 sections: CosmoUpgrades, HolesInfo |
+| `SummonEnemyBonusRepo` | world6 | `SummonEnemies` | ragged widths [9, 11, 32, 40, 133, 135] |
+| `BubbaCharismaBonusRepo` | world7 | `Spelunky` | ragged widths [5, 6, 7, 8, 9, 10] |
+| `BubbaGiftRepo` | world7 | `Spelunky` | ragged widths [5, 6, 7, 8, 9, 10] |
+| `BubbaMegafleshRepo` | world7 | `Spelunky` | ragged widths [5, 6, 7, 8, 9, 10] |
+| `ClamworksBonusRepo` | world7 | `Spelunky` | ragged widths [5, 6, 7, 8, 9, 10] |
+| `DancingCoralBonusRepo` | world7 | `Spelunky` | ragged widths [5, 6, 7, 8, 9, 10] |
+| `EventShopBonusRepo` | world7 | `NinjaInfo` | ragged widths [4, 6, 8, 10, 12, 20] |
+| `MeritocratyBonusRepo` | world7 | `NinjaInfo` | ragged widths [4, 6, 8, 10, 12, 20] |
+| `TomeEpilogueBonusRepo` | world7 | `Spelunky` | ragged widths [5, 6, 7, 8, 9, 10] |
+| `VoteBonusRepo` | world7 | `NinjaInfo` | ragged widths [4, 6, 8, 10, 12, 20] |
+| `ElixirRepo` | world7/spelunking | `Spelunky` | ragged widths [5, 6, 7, 8, 9, 10] |
 
 ### Section is not available
 
@@ -110,7 +99,7 @@ Hand-authored constants dressed as a repository. These belong in `overrides/` ra
 ## Renamed
 
 Present in 4.0 under another name. The evidence is a shared section and
-a field comparison, checked on every run — see `overrides/port_map.toml`.
+a field comparison, checked on every run — see `overrides/names/port_map.toml`.
 
 | Repository | Area | Section | 4.0 name and evidence |
 | --- | --- | --- | --- |
@@ -182,6 +171,7 @@ Already in 4.0 under the same name.
 | `ColosseumRepo` | misc | `ColosseumInfo` |
 | `CompanionRepo` | misc | `CompanionDB` |
 | `CompassUpgradeRepo` | misc | `CompassUpg` |
+| `EmperorBonusRepo` | misc | `EmperorBon` |
 | `GemShopRepo` | misc | `MTXinfo` |
 | `GrimoireUpgradeRepo` | misc | `GrimoireUpg` |
 | `GuildBonusRepo` | misc | `GuildBonuses` |
@@ -240,11 +230,13 @@ Already in 4.0 under the same name.
 | `SlabItemSortRepo` | world5 | `SlabItemSort` |
 | `BellActionRepo` | world5/hole | `HolesInfo` |
 | `BellBonusRepo` | world5/hole | `HolesInfo` |
+| `CosmoUpgradeRepo` | world5/hole | `CosmoUpgrades` |
 | `HarpNotesRepo` | world5/hole | `HolesInfo` |
 | `HoleBuildingRepo` | world5/hole | `HolesBuildings` |
 | `LampWishRepo` | world5/hole | `LampWishes` |
 | `JadeUpgradeRepo` | world6 | `JadeUpg` |
 | `MarketInfoRepo` | world6 | `MarketInfo` |
+| `NinjaItemRepo` | world6 | `NjEQ` |
 | `NinjaUpgradeRepo` | world6 | `NinjaUpg` |
 | `SeedInfoRepo` | world6 | `SeedInfo` |
 | `SummonUnitRepo` | world6 | `SummonUnits` |
@@ -273,21 +265,36 @@ port and are not counted above.
 | Repository |
 | --- |
 | `AccountWideQuestRepo` |
+| `ArcadeRewardRepo` |
 | `ArmoryUpgradeRepo` |
 | `AssetRepo` |
+| `BehaviourRepo` |
+| `CarryCapacityRepo` |
+| `DeathNoteRepo` |
 | `ExoticMarketRepo` |
+| `FountainUpgradeRepo` |
+| `GameAttributeRepo` |
 | `GameClassRepo` |
 | `GuildIconRepo` |
 | `GuildTaskRepo` |
+| `ItemEquipNoteRepo` |
 | `MainQuestRepo` |
+| `MapLayoutRepo` |
 | `MapSceneRepo` |
 | `MineheadUpgradeRepo` |
+| `ObolRarityRepo` |
+| `ObolShapeRepo` |
 | `OccurrenceRepo` |
 | `OrbletMarketRepo` |
+| `RiftBonusRepo` |
+| `RiftMonsterRepo` |
+| `RiftTaskRepo` |
 | `RoyalResourceRepo` |
 | `SkillRepo` |
+| `StampBonusIndexRepo` |
 | `SteamAchieveRepo` |
 | `SteamAchievementRepo` |
+| `TalentEnhancementRepo` |
 | `TitanRepo` |
 | `TowerTraitRepo` |
 | `VialRepo` |

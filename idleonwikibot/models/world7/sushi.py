@@ -40,13 +40,38 @@ class Sushi(Model):
 
 
 class SushiStationUpgrade(Model):
-    """One upgrade to the station itself."""
+    """One upgrade to the station itself.
+
+    **Every column here is named by a rule the game runs, and none of them by
+    what the numbers look like.** The first column of a cost table is almost
+    always a base cost, and reading this one that way puts a max level of 1 on
+    33 of the 45 upgrades and leaves the cost multiplier unnamed. The four rules
+    that settle it, quoted because they are the evidence::
+
+        UpgradeAvailable  save.Sushi[2][e] < SushiUPG[e][1]
+                          or SushiUPG[e][1] > 998
+        UpgCost           pow(SushiUPG[e][2], save.Sushi[2][e])
+        UpgradeQTY        SushiUPG[floor(t)][3] * save.Sushi[2][floor(t)]
+        UpgCost           if SushiUPG[e][4] != 0: multiplier = SushiUPG[e][4]
+
+    ``save.Sushi[2][e]`` is the upgrade's own level, so column 1 is what the
+    level is allowed to reach -- and the `> 998` arm is the game's own way of
+    saying a 9999 means no limit at all.
+
+    **`MineheadUPG` shares this model and its own rules say the same three
+    things**, against `save.Research[8]` rather than `save.Sushi[2]`. Sharing a
+    model means sharing a claim about what the columns mean, so the second
+    table is evidenced rather than assumed to match.
+    """
 
     name: DisplayText = at(0)
-    base_cost: Numeric = at(1)
-    cost_scaling: Numeric = at(2)
-    max_level: Count = at(3)
-    x1: Numeric = at(4)
+    max_level: Count = at(1)
+    #: Raised to the power of the current level to price the next one.
+    cost_exponent: Numeric = at(2)
+    bonus_per_level: Numeric = at(3)
+    #: Scales the whole cost. **A zero here means one**, not free: the game
+    #: tests for it and falls back to 1.
+    cost_multiplier: Numeric = at(4)
     description: DisplayText = at(5)
 
     #: Where the interface lists it, from `Research[32]`.

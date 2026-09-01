@@ -19,10 +19,17 @@ import types
 import typing
 from enum import Enum
 from pathlib import Path
-from typing import Any
+from typing import Annotated, Any
+
+from pydantic.fields import FieldInfo
 
 from idleonwikibot.models.base import Model
+from idleonwikibot.models.types import GameText, TwoForms, writes_as_integer
 from idleonwikibot.repos.base import Repository
+
+#: The class the export ships so a consumer gets both forms of the game's text
+#: and the rule that turns one into the other.
+TEXT_CLASS = "GameText"
 
 SCALARS: dict[Any, str] = {
     str: "string",
@@ -30,6 +37,46 @@ SCALARS: dict[Any, str] = {
     float: "number",
     bool: "boolean",
 }
+
+
+#: The `GameText` class, shipped with every export. It carries the rule that
+#: turns the game's text into readable text, so a consumer derives the readable
+#: form the same way we do rather than being handed two strings that can drift.
+#:
+#: It extends `String`, so `${text}`, `text.split(...)` and `text.length` all
+#: work on the readable form. **`text === "..."` does not**, because the value
+#: is an object; `text == "..."`, `text.text` and `String(text)` do.
+TEXT_SOURCE = """
+export class GameText extends String {
+    /** The text as the game ships it, underscores and all. */
+    readonly raw: string;
+
+    constructor(raw: string) {
+        super(GameText.shown(raw));
+        this.raw = raw;
+    }
+
+    /** The readable form: underscores become spaces, and so does a `|` that
+     *  is not the first character, which some descriptions use as a line
+     *  break. */
+    static shown(raw: string): string {
+        let result = raw.split("_").join(" ");
+        if (result.slice(0, 1) !== "|") {
+            result = result.split("|").join(" ");
+        }
+        return result.trim();
+    }
+
+    /** The readable form, for a caller who would rather ask than coerce. */
+    get text(): string {
+        return this.valueOf();
+    }
+
+    toJSON(): string {
+        return this.valueOf();
+    }
+}
+"""
 
 
 class UnsupportedType(TypeError):
@@ -97,6 +144,13 @@ def ts_type(annotation: Any, imports: set[str], model: str, field: str) -> str:
             ``any``: a generated ``any`` compiles, looks like an answer, and is
             not one -- so an unmapped field stops the export instead.
     """
+    # Asked of the annotation as written, because the marker is metadata that
+    # stripping is about to throw away -- and what it marks is a `str`, so the
+    # scalar table would answer `string` and quietly publish half the value.
+    if _two_formed(annotation):
+        imports.add(f"model/{TEXT_CLASS}")
+        return TEXT_CLASS
+
     annotation = _strip_annotated(annotation)
     inner, _ = _split_optional(annotation)
     annotation = inner
@@ -130,6 +184,24 @@ def ts_type(annotation: Any, imports: set[str], model: str, field: str) -> str:
     raise UnsupportedType(model, field, annotation)
 
 
+def _with_metadata(field: FieldInfo) -> Any:
+    """A field's annotation with its markers put back on.
+
+    pydantic keeps the two apart, so a renderer asking only the annotation sees
+    a bare `str` where the field is marked as something more particular.
+    """
+    if not field.metadata:
+        return field.annotation
+    return Annotated[(field.annotation, *field.metadata)]
+
+
+def _two_formed(annotation: Any) -> bool:
+    """Whether this annotation is text the export carries in both forms."""
+    return typing.get_origin(annotation) is typing.Annotated and any(
+        isinstance(one, TwoForms) for one in typing.get_args(annotation)[1:]
+    )
+
+
 def _render_imports(imports: set[str], from_dir: str) -> str:
     if not imports:
         return ""
@@ -147,7 +219,13 @@ def _interface_body(model: type[Model], imports: set[str]) -> str:
     for name, field in model.model_fields.items():
         alias = field.alias or name
         _, optional = _split_optional(field.annotation)
-        rendered = ts_type(field.annotation, imports, model.__name__, name)
+        # pydantic keeps a field's annotation and its metadata apart, so the
+        # markers that say how to render a type have to be put back before the
+        # renderer is asked. Nested annotations -- `list[DisplayText]` -- arrive
+        # with theirs intact and go through the same rule.
+        rendered = ts_type(
+            _with_metadata(field), imports, model.__name__, name
+        )
         marker = "?" if optional or not field.is_required() else ""
         lines.append(f"    {alias}{marker}: {rendered}")
     return (
@@ -209,6 +287,13 @@ def _literal(value: Any, indent: int, imports: set[str] | None = None) -> str:
         if imports is not None:
             imports.add(f"enum/{type(value).__name__}Enum")
         return f"{type(value).__name__}Enum.{value.name}"
+    # Before the string branch below, and before `dict`/`list`, because the raw
+    # form is the argument: writing the readable form would hand the consumer a
+    # class that derives it a second time from text it has already lost.
+    if isinstance(value, GameText):
+        if imports is not None:
+            imports.add(f"model/{TEXT_CLASS}")
+        return f"new {TEXT_CLASS}({_literal(value.raw, indent)})"
     if isinstance(value, dict):
         if not value:
             return "{}"
@@ -228,7 +313,7 @@ def _literal(value: Any, indent: int, imports: set[str] | None = None) -> str:
         return "true"
     if value is False:
         return "false"
-    if isinstance(value, float) and value.is_integer():
+    if writes_as_integer(value):
         return str(int(value))
     if isinstance(value, (int, float)):
         return str(value)
@@ -326,6 +411,9 @@ def export_typescript(repos: list[Repository[Any]], root: Path) -> list[Path]:
         if len(members) > 1:
             unions[repo.model_class().__name__] = members
 
+    written.append(
+        _write(root / "ts/model" / f"{lower_camel(TEXT_CLASS)}.ts", TEXT_SOURCE)
+    )
     for name, model in sorted(models.items()):
         written.append(
             _write(

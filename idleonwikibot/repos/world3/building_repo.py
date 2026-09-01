@@ -12,7 +12,12 @@ QUANTITY_OFFSET = 2
 EMPTY = "Blank"
 
 #: The game packs description and bonus into one column, separated by this.
-BONUS_MARKER = "@ Current Bonuses: @"
+#: **Written with the game's underscores**, because that is how the column
+#: arrives: the spaced form of this marker matches nothing and leaves `bonus`
+#: empty on every row, which is what it did. Splitting the column as it arrives
+#: rather than a despaced copy also keeps both halves' original text, which the
+#: display type carries alongside the readable form.
+BONUS_MARKER = "@_Current_Bonuses:_@"
 
 
 class BuildingRepo(Repository[Building]):

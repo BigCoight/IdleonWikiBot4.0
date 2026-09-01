@@ -14,7 +14,7 @@ from __future__ import annotations
 import string
 from typing import Annotated, Any
 
-from pydantic import BeforeValidator, PlainSerializer
+from pydantic import AfterValidator, BeforeValidator, PlainSerializer
 
 
 def despace(text: str) -> str:
@@ -120,11 +120,36 @@ def _maybe_numeric(value: Any) -> Any:
     return _numeric(value)
 
 
+#: The largest magnitude a float carries every integer up to. Past it the
+#: nearest float to a round number is not that number, so writing it out as an
+#: integer prints the gap as digits.
+EXACT_TO = 2.0**53
+
+
+def writes_as_integer(value: object) -> bool:
+    """Whether this number should be *written out* as an integer.
+
+    About writing, not about validating: a `Count` above :data:`EXACT_TO` is
+    still an integer and Python holds it exactly. Applying this rule when
+    reading a row instead refuses four bribes whose cost is 7.1e19, because
+    pydantic will not build an `int` field from a float that large.
+
+    **Only where the integer is the number.** A cooking requirement of
+    ``2.5e43`` is a float whose nearest neighbour is 27 digits away, so
+    ``int()`` of it writes ``25000000000000002205340351326605660175466496`` --
+    a value that looks exact, is not, and cannot be typed back in. Above
+    :data:`EXACT_TO` the float stays a float and prints as ``2.5e+43``, which is
+    what the game ships.
+
+    The one rule, in one place: the JSON writer asks the same question, and two
+    copies of it drift apart the first time one is fixed.
+    """
+    return isinstance(value, float) and value.is_integer() and abs(value) < EXACT_TO
+
+
 def _plain_number(value: float) -> float | int:
     """Serialise 1000.0 as 1000 so versions do not diff over formatting."""
-    if isinstance(value, float) and value.is_integer():
-        return int(value)
-    return value
+    return int(value) if writes_as_integer(value) else value
 
 
 def titlecase(text: str) -> str:
@@ -150,8 +175,56 @@ def _titlecase(value: Any) -> Any:
     return titlecase(value)
 
 
-#: Underscore-separated game text, rendered readable.
-DisplayText = Annotated[str, BeforeValidator(_despace)]
+class GameText(str):
+    """The game's text, in both the form it ships and the form it reads in.
+
+    **A string, first.** Everything that worked on a plain string works on this
+    -- comparison, slicing, formatting, `in` -- because the value *is* the
+    readable form. What it adds is :attr:`raw`, the text as it arrived, which
+    the readable form throws away: `+{_Base_HP` becomes `+{ Base HP` and there
+    is then no way back to the underscores a consumer might want to split on.
+
+    Both forms cross into TypeScript. The exported data carries the raw text and
+    a `GameText` class that derives the readable form by these same rules, so a
+    consumer reading a field without asking for a form gets what we get, and can
+    still reach `.raw`. **The class is what crosses, not two strings**: two
+    strings would let the pair drift the first time either side reformatted one.
+
+    :attr:`raw` is the text as it reached the field, which for a column read
+    straight from a section is the game's own bytes and for a description this
+    project assembles from eight wrapped lines is the assembly. It is not a
+    promise about the bundle; it is a promise about what was thrown away here.
+    """
+
+    __slots__ = ("raw",)
+
+    #: The text as it arrived, underscores and all.
+    raw: str
+
+    def __new__(cls, value: str) -> GameText:
+        text = super().__new__(cls, despace(value))
+        object.__setattr__(text, "raw", str(value))
+        return text
+
+
+class TwoForms:
+    """Marks a field as carrying both forms of the game's text.
+
+    The annotation stays ``str`` so that every repository can go on handing a
+    field the column it read, and so that nothing type-checks against a form of
+    the value it has no business knowing about. What the marker buys is the one
+    reader that does need to know: the TypeScript emitter, which declares the
+    field as `GameText` rather than `string`. Without it the emitter sees a
+    plain ``str`` and quietly publishes half the value.
+    """
+
+
+#: Underscore-separated game text, rendered readable, with the original kept.
+#:
+#: Annotated as ``str`` and validated into a :class:`GameText`, so a caller
+#: assigns and compares it as the string it is while the raw form stays
+#: reachable to whatever needs it.
+DisplayText = Annotated[str, AfterValidator(GameText), TwoForms()]
 
 #: A short category label, title-cased. For labels, never for prose.
 TitleText = Annotated[str, BeforeValidator(_titlecase)]
@@ -181,6 +254,18 @@ Count = Annotated[int, BeforeValidator(_numeric)]
 #: A boolean the game wrote as "0" or "1".
 Flag = Annotated[bool, BeforeValidator(_flag)]
 
+#: A chance the game writes in percentage points, published as a fraction.
+#:
+#: The game ships `5` for a rate of five percent. Publishing the 5 hands a
+#: consumer a number that multiplies correctly into nothing: every arithmetic
+#: use of it is a hundred times out, and neither the type nor the field name
+#: says which of the two it is. The fraction is the form that composes.
+Fraction = Annotated[
+    float,
+    BeforeValidator(lambda one: _numeric(one) / 100),
+    PlainSerializer(_plain_number, return_type=float),
+]
+
 #: A numeric column that is a word like "filler" on the game's template rows.
 MaybeNumeric = Annotated[
     float | None,
@@ -193,9 +278,13 @@ __all__ = [
     "Count",
     "DisplayText",
     "Flag",
+    "Fraction",
+    "GameText",
+    "TwoForms",
     "MaybeNumeric",
     "Numeric",
     "TitleText",
     "despace",
+    "writes_as_integer",
     "titlecase",
 ]

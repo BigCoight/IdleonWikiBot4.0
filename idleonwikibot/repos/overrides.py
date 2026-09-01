@@ -47,6 +47,7 @@ OVERRIDES_DIR = paths.OVERRIDES_DIR
 FOLDER_OF: dict[str, str] = {
     # names/ -- this thing is identified as X, and the identification needs evidence.
     "asset_families": "names",
+    "export_differences": "names",
     "logic_ids": "names",
     "logic_inputs": "names",
     "logic_names": "names",

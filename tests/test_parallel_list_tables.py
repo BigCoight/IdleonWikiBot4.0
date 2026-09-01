@@ -15,6 +15,7 @@ from pathlib import Path
 
 import pytest
 
+from idleonwikibot.models.world6.ninja_item import NinjaHat
 from idleonwikibot.repos.arcade.arcade_reward_repo import ArcadeRewardRepo
 from idleonwikibot.repos.item.item_equip_note_repo import ItemEquipNoteRepo
 from idleonwikibot.repos.item.stamp_bonus_index_repo import StampBonusIndexRepo
@@ -153,11 +154,13 @@ def test_an_emperor_bonus_carries_the_positions_that_grant_it(
     assert [one.awarded_at for one in bonuses.as_list] == [[0, 2], [1]]
 
 
-def test_a_five_wide_ninja_row_reads_its_missing_column_as_nothing(
+def test_a_five_wide_ninja_row_is_read_rather_than_refused(
     build: BuildVersion,
 ) -> None:
     # 28 of the 87 rows are five wide. Refusing them would drop a third of the
-    # table; padding with an empty string would publish one.
+    # table. The narrow kinds no longer declare a sixth column at all, so the
+    # missing value is expressed by the model rather than by a `None` a reader
+    # has to know to expect.
     items = NinjaItemRepo.load(
         build(
             NjEQ={
@@ -167,8 +170,44 @@ def test_a_five_wide_ninja_row_reads_its_missing_column_as_nothing(
         )
     )
 
-    assert items.require("NjItem0").x4 is None
-    assert items.require("NjTr0").x4 == "13"
+    assert isinstance(items.require("NjItem0"), NinjaHat)
+    assert items.require("NjItem0").description == "A basic hat"
+    assert items.require("NjTr0").growth == 13
+
+
+def test_each_ninja_kind_reads_its_own_columns(build: BuildVersion) -> None:
+    # Column 3 is a hat's description and every other kind's bonus value. One
+    # model reading both would be a model half of whose fields are wrong on any
+    # given row, which is why the game branches on column 0 before reading it.
+    items = NinjaItemRepo.load(
+        build(
+            NjEQ={
+                "NjItem0": ["0", "0", "Straw_Hat", "A_basic_hat", "filler"],
+                "NjGl0": ["1", "0", "Leather_Gloves", "5", "0"],
+                "NjWep0": ["1", "1", "Wood_Nunchaku", "10", "0"],
+                "NjGem0": ["4", "130", "Aquamarine", "40", "Hold_down", "10000"],
+            }
+        )
+    )
+
+    assert items.require("NjItem0").description == "A basic hat"
+    assert items.require("NjGl0").hand_kind == 0
+    assert items.require("NjWep0").hand_kind == 1
+    assert items.require("NjWep0").base_value == 10
+    assert items.require("NjGem0").scale == 10000
+
+
+def test_a_ninja_kind_the_game_adds_is_a_problem_not_a_base_row(
+    build: BuildVersion,
+) -> None:
+    # Reading an unknown kind as the shared base would produce a row that
+    # validates and is wrong, because the columns it did not read still mean
+    # something.
+    version = build(NjEQ={"NjNew0": ["6", "0", "Something", "1", "2", "3"]})
+    items = NinjaItemRepo.load(version)
+
+    assert not items.as_list
+    assert any("not one of the 6 kinds" in one for one in version.warnings)
 
 
 def test_the_blank_ninja_row_stays_in_the_ordered_view_only(

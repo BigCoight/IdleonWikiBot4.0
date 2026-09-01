@@ -127,7 +127,7 @@ Build `1.20d`. **2** save containers already answered (DNSM=cache, DummyNumbersS
 
 ## Unnamed columns still open
 
-**193** placeholder fields across **55** repositories, on **187** distinct columns of **53** sections. Asked per column, because a column two models both read is one question and not two.
+**208** placeholder fields across **53** repositories, on **187** distinct columns of **51** sections. Asked per column, because a column two models both read is one question and not two.
 
 The sampled values live here rather than in the public document. The person that one is written for wrote the tables, so naming a table and pointing at a position is the whole question; the person reading this one is trying to work out what the column is, and needs to see it.
 
@@ -152,20 +152,20 @@ The sampled values live here rather than in the public document. The person that
 
 ### `ArcaneUpg`
 
-- `ArcaneUpg` column 3 -- TieredUpgrade.x1 (TesseractUpgradeRepo)
+- `ArcaneUpg` column 3 -- TieredUpgrade.x1 (TesseractUpgradeRepo), VaultUpgrade.x1 (TesseractUpgradeRepo)
   - `0`, `0`, `0`, `0`, `0`, `0`
-- `ArcaneUpg` column 7 -- TieredUpgrade.x2 (TesseractUpgradeRepo)
+- `ArcaneUpg` column 7 -- TieredUpgrade.x2 (TesseractUpgradeRepo), VaultUpgrade.x2 (TesseractUpgradeRepo)
   - `0`, `0`, `0`, `0`, `0`, `0`
-- `ArcaneUpg` column 8 -- TieredUpgrade.x3 (TesseractUpgradeRepo)
+- `ArcaneUpg` column 8 -- TieredUpgrade.x3 (TesseractUpgradeRepo), VaultUpgrade.x3 (TesseractUpgradeRepo)
   - `0`, `0`, `0`, `0`, `0`, `0`
 
 ### `ArmoryUpg`
 
-- `ArmoryUpg` column 3 -- TieredUpgrade.x1 (ArmoryUpgradeRepo)
+- `ArmoryUpg` column 3 -- TieredUpgrade.x1 (ArmoryUpgradeRepo), VaultUpgrade.x1 (ArmoryUpgradeRepo)
   - `0`, `0`, `0`, `0`, `0`, `0`
-- `ArmoryUpg` column 7 -- TieredUpgrade.x2 (ArmoryUpgradeRepo)
+- `ArmoryUpg` column 7 -- TieredUpgrade.x2 (ArmoryUpgradeRepo), VaultUpgrade.x2 (ArmoryUpgradeRepo)
   - `0`, `0`, `0`, `0`, `0`, `0`
-- `ArmoryUpg` column 8 -- TieredUpgrade.x3 (ArmoryUpgradeRepo)
+- `ArmoryUpg` column 8 -- TieredUpgrade.x3 (ArmoryUpgradeRepo), VaultUpgrade.x3 (ArmoryUpgradeRepo)
   - `0`, `0`, `0`, `0`, `0`, `0`
 
 ### `BubbaUpg`
@@ -241,6 +241,10 @@ The sampled values live here rather than in the public document. The person that
   - `2000`, `450`, `150`, `150`, `10`, `10`
 - `CompanionDB` column 7 -- Companion.x5 (CompanionRepo)
   - `165`, `125`, `120`, `110`, `80`, `70`
+- `CompanionDB` column 8 -- Companion.x6 (CompanionRepo)
+  - `3000`, `2500`, `2100`, `1750`, `1500`, `1400`
+- `CompanionDB` column 9 -- Companion.x7 (CompanionRepo)
+  - `240`, `180`, `170`, `150`, `130`, `100`
 
 ### `CompassUpg`
 
@@ -314,11 +318,11 @@ The sampled values live here rather than in the public document. The person that
 
 ### `GrimoireUpg`
 
-- `GrimoireUpg` column 3 -- TieredUpgrade.x1 (GrimoireUpgradeRepo)
+- `GrimoireUpg` column 3 -- TieredUpgrade.x1 (GrimoireUpgradeRepo), VaultUpgrade.x1 (GrimoireUpgradeRepo)
   - `0`, `0`, `0`, `0`, `0`, `0`
-- `GrimoireUpg` column 7 -- TieredUpgrade.x2 (GrimoireUpgradeRepo)
+- `GrimoireUpg` column 7 -- TieredUpgrade.x2 (GrimoireUpgradeRepo), VaultUpgrade.x2 (GrimoireUpgradeRepo)
   - `0`, `0`, `0`, `0`, `0`, `0`
-- `GrimoireUpg` column 8 -- TieredUpgrade.x3 (GrimoireUpgradeRepo)
+- `GrimoireUpg` column 8 -- TieredUpgrade.x3 (GrimoireUpgradeRepo), VaultUpgrade.x3 (GrimoireUpgradeRepo)
   - `0`, `0`, `0`, `0`, `0`, `0`
 
 ### `GuildBonuses`
@@ -383,17 +387,12 @@ The sampled values live here rather than in the public document. The person that
 - `MarketExoticInfo` column 5 -- ExoticMarketUpgrade.x4 (ExoticMarketRepo)
   - `2`, `2`, `2`, `2`, `2`, `2`
 
-### `MineheadUPG`
-
-- `MineheadUPG` column 4 -- SushiStationUpgrade.x1 (MineheadUpgradeRepo)
-  - `0`, `0`, `0`, `0`, `0`, `0`
-
 ### `NjEQ`
 
-- `NjEQ` column 1 -- NinjaItem.x1 (NinjaItemRepo)
-- `NjEQ` column 3 -- NinjaItem.x2 (NinjaItemRepo)
-- `NjEQ` column 4 -- NinjaItem.x3 (NinjaItemRepo)
-- `NjEQ` column 5 -- NinjaItem.x4 (NinjaItemRepo)
+- `NjEQ` column 1 -- NinjaCharm.x1 (NinjaItemRepo), NinjaPristineCharm.x1 (NinjaItemRepo), NinjaGemstone.x1 (NinjaItemRepo), NinjaSymbol.x1 (NinjaItemRepo)
+- `NjEQ` column 3 -- NinjaSymbol.x2 (NinjaItemRepo)
+- `NjEQ` column 4 -- NinjaHandItem.x1 (NinjaItemRepo)
+- `NjEQ` column 5 -- NinjaSymbol.x3 (NinjaItemRepo)
 
 ### `Occurrences`
 
@@ -543,11 +542,6 @@ The sampled values live here rather than in the public document. The person that
 - `SteamAchieves` column 3 -- SteamAchieveRow.x4 (SteamAchieveRepo)
   - `0`, `0`, `0`, `0`, `0`, `0`
 
-### `SushiUPG`
-
-- `SushiUPG` column 4 -- SushiStationUpgrade.x1 (SushiStationUpgradeRepo)
-  - `0`, `0`, `0`, `0`, `0`, `0`
-
 ### `TDtraits`
 
 - `TDtraits` column 1 -- TowerTrait.x1 (TowerTraitRepo)
@@ -619,11 +613,11 @@ The sampled values live here rather than in the public document. The person that
 
 ### `UpgradeVault`
 
-- `UpgradeVault` column 3 -- TieredUpgrade.x1 (UpgradeVaultRepo)
+- `UpgradeVault` column 3 -- TieredUpgrade.x1 (UpgradeVaultRepo), VaultUpgrade.x1 (UpgradeVaultRepo)
   - `0`, `0`, `0`, `0`, `0`, `0`
-- `UpgradeVault` column 7 -- TieredUpgrade.x2 (UpgradeVaultRepo)
+- `UpgradeVault` column 7 -- TieredUpgrade.x2 (UpgradeVaultRepo), VaultUpgrade.x2 (UpgradeVaultRepo)
   - `0`, `0`, `0`, `0`, `0`, `0`
-- `UpgradeVault` column 8 -- TieredUpgrade.x3 (UpgradeVaultRepo)
+- `UpgradeVault` column 8 -- TieredUpgrade.x3 (UpgradeVaultRepo), VaultUpgrade.x3 (UpgradeVaultRepo)
   - `0`, `0`, `0`, `0`, `0`, `0`
 
 ### `WeeklySHOP`
@@ -657,11 +651,10 @@ The sampled values live here rather than in the public document. The person that
 
 ### Not asked about
 
-**22** more placeholder fields sit on **6** model(s) no repository declares as its own, and none of them is one column of a section's rows -- `StampData` unpacks a comma-packed description line, and `PostOfficeUpgrade` is one slot of a group that repeats three times along its row. Counted here rather than made into a question that would have to invent an address:
+**19** more placeholder fields sit on **5** model(s) no repository declares as its own, and none of them is one column of a section's rows -- `StampData` unpacks a comma-packed description line, and `PostOfficeUpgrade` is one slot of a group that repeats three times along its row. Counted here rather than made into a question that would have to invent an address:
 
 - `ChapterBonus`: x1, x2, x3, x4, x5, x6
 - `DungeonPassive`: x1, x2
 - `PostOfficeExtra`: x1, x2, x3, x4, x5
 - `PostOfficeUpgrade`: x1, x2
 - `StampData`: x1, x2, i10, i12
-- `VaultUpgrade`: x1, x2, x3

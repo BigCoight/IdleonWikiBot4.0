@@ -163,13 +163,23 @@ def _every_model() -> list[type[Model]]:
 def nested_placeholders() -> dict[str, list[str]]:
     """Placeholder fields on models no repository declares as its own.
 
-    A repository declares one model, but some of them hold others -- a stamp
-    carries a ``StampData``, and a repository that yields a family of item types
-    declares only their common base. Those inner models have no section column
-    to be addressed by, so they are reported as a count in the internal notes
-    rather than made into a question that would have to invent one.
+    A repository declares one model, but some of them *hold* others -- a stamp
+    carries a ``StampData``, and a post office slot carries its own row. Those
+    inner models have no section column to be addressed by, so they are
+    reported as a count in the internal notes rather than made into a question
+    that would have to invent one.
+
+    **A subtype is not one of these.** A repository that builds one row class
+    per kind puts its columns on the subtypes, which are addressed by exactly
+    the same section positions as the base, so they are asked about rather than
+    counted -- and the two sets stay disjoint, which is what stops a column
+    being both.
     """
-    declared = {repo.model_class() for repo in all_repositories()}
+    declared = {
+        one
+        for repo in all_repositories()
+        for one in _row_models(repo.model_class())
+    }
     found: dict[str, list[str]] = {}
     for model in _every_model():
         if model in declared:
@@ -190,24 +200,40 @@ def field_sites() -> list[FieldSite]:
     """
     sites: list[FieldSite] = []
     for repo in all_repositories():
-        model = repo.model_class()
-        names = _model_placeholders(model)
-        if not names:
-            continue
-        for name in names:
-            if name not in model.columns:
-                raise UnaddressableColumn(model.__name__, name)
-            sites.append(
-                FieldSite(
-                    repo=repo.__name__,
-                    model=model.__name__,
-                    name=name,
-                    section=_section_of(repo),
-                    column=model.columns[name],
-                    row_path=repo.row_path,
+        for model in _row_models(repo.model_class()):
+            names = _model_placeholders(model)
+            for name in names:
+                if name not in model.columns:
+                    raise UnaddressableColumn(model.__name__, name)
+                sites.append(
+                    FieldSite(
+                        repo=repo.__name__,
+                        model=model.__name__,
+                        name=name,
+                        section=_section_of(repo),
+                        column=model.columns[name],
+                        row_path=repo.row_path,
+                    )
                 )
-            )
     return sites
+
+
+def _row_models(declared: type[Model]) -> list[type[Model]]:
+    """The model a repository declares, and every subtype of it.
+
+    A repository that builds one row class per kind -- `NinjaItemRepo`'s six,
+    `SpecificItemRepo`'s twenty -- puts its unnamed columns on the subtypes,
+    and asking only the declared base loses every one of them. A column nobody
+    asks about is a column nobody names.
+    """
+    found = [declared]
+    stack = [declared]
+    while stack:
+        for one in stack.pop().__subclasses__():
+            if one not in found:
+                found.append(one)
+                stack.append(one)
+    return found
 
 
 def _section_of(repo: type[Repository[Any]]) -> str:

@@ -4,7 +4,7 @@ from __future__ import annotations
 
 from idleonwikibot.models.base import Model
 from idleonwikibot.models.base import column as at
-from idleonwikibot.models.types import Count, Numeric, ShippedName
+from idleonwikibot.models.types import Count, Fraction, Numeric, ShippedName
 
 
 class Critter(Model):
@@ -27,8 +27,10 @@ class Critter(Model):
     #: Trapping efficiency needed for the bonus.
     efficiency_for_bonus: Count = at(4)
     base_exp: Count = at(5)
-    #: As the game writes it -- a percentage point, not a fraction.
-    base_shiny_rate: Numeric = at(6)
+    #: A fraction, not the percentage point the game writes. `0.05`, not `5`:
+    #: the column is only ever used in arithmetic, and a consumer multiplying by
+    #: the game's own number is a hundred times out with nothing to say so.
+    base_shiny_rate: Fraction = at(6)
 
     #: The critter's shipped name -- `Critter1` is `Fly`.
     display_name: ShippedName = None
