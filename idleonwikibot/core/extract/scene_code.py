@@ -767,17 +767,25 @@ class Event:
     is the same question as whether its deadline has passed -- and the archive
     records when each capture was taken.
 
-    So a picture of a map during an event does not need a server or a save: the
-    build states the event and the capture states the date.
+    So a picture of a map during an event needs neither a server nor a save:
+    **a build that names an event is a build made for it.** Whether the server
+    had that event switched on at any given moment is not in the bundle and
+    cannot be recovered from it -- and the archive's own date is no help, since
+    it records when a build was *captured* rather than when it was live: 1.20a
+    and 1.20d were both taken on the same afternoon, minutes apart, and 1.20a
+    names an event whose deadline was two months earlier.
+
+    So the event a build names is treated as the event that build shows, which
+    is a stated assumption rather than a measurement, and the page says which
+    event it was.
     """
 
     name: str
     #: When it stops, in milliseconds since the epoch, as the bundle writes it.
+    #: Recorded because the build states it, and **not used to decide whether
+    #: the event is on**: a build ships before its event ends, so a deadline
+    #: says when it would stop and not whether it had started.
     until: float
-
-    def running(self, captured: float) -> bool:
-        """Whether the event was on when this build was captured."""
-        return captured < self.until
 
 
 def find_event(tree: Tree) -> Event | None:

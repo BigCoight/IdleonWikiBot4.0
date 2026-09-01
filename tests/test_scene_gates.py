@@ -127,8 +127,10 @@ def test_a_removal_outside_init_is_recorded_and_not_applied() -> None:
 
 
 def test_a_build_names_its_own_event_and_when_it_stops() -> None:
-    # Both are literals compiled into the build, so a capture carries the
-    # answer and nothing has to be asked of a server.
+    # Both are literals compiled into the build. The deadline is recorded
+    # and not used to decide whether the event is on: a build ships before
+    # its event ends, and the archive's date says when a build was captured
+    # rather than when it was live.
     source = (
         b'p._customBlock_eventStatus=function(){return"CropFun"=='
         b'u.getServerVarLoadString("EventActive")&&(1789974e6>c.asNumber('
@@ -138,8 +140,6 @@ def test_a_build_names_its_own_event_and_when_it_stops() -> None:
     assert found is not None
     assert found.name == "CropFun"
     assert found.until == 1789974e6
-    assert found.running(1789974e6 - 1) is True
-    assert found.running(1789974e6 + 1) is False
 
 
 def test_a_build_with_no_event_says_so() -> None:

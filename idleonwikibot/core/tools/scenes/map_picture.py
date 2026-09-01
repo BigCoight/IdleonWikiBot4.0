@@ -100,7 +100,6 @@ import argparse
 import io
 from collections.abc import Callable
 from dataclasses import dataclass, field
-from datetime import UTC, datetime
 from pathlib import Path, PurePosixPath
 from typing import Any
 
@@ -1098,7 +1097,7 @@ def draw_maps(
     catalogue = read_catalogue(_packed(assets, pak, "resources.mbs"), typedefs)
     growth = find_actor_growth(tree)
     portals = find_portal_pictures(tree)
-    player, _ = _reader(save, entry.label, find_event(tree), entry.captured)
+    player, _ = _reader(save, entry.label, find_event(tree))
     maps = _maps_named(assets, pak, typedefs, catalogue, tree, wanted, entry.label)
     read = from_pak(pak, assets)
     return [
@@ -1126,7 +1125,7 @@ def _entry(archive: Archive, label: str) -> VersionEntry:
 
 
 def _reader(
-    save: Path | None, version: str, event: Event | None, captured: str
+    save: Path | None, version: str, event: Event | None
 ) -> tuple[Reader, str]:
     """A way to answer what a map asks, and what to call it on the page.
 
@@ -1138,16 +1137,10 @@ def _reader(
     taken, and it is answered whether or not a save was given.
     """
     state = load_save(save, Version(version)) if save is not None else None
-    running: float | None = None
-    if event is not None:
-        try:
-            taken = datetime.fromisoformat(captured)
-        except ValueError:
-            taken = None
-        if taken is not None:
-            if taken.tzinfo is None:
-                taken = taken.replace(tzinfo=UTC)
-            running = 1.0 if event.running(taken.timestamp() * 1000) else 0.0
+    # A build that names an event is a build made for it. The archive's date is
+    # no help here: it records when a build was captured rather than when it was
+    # live, and 1.20a and 1.20d were both taken on one afternoon.
+    running: float | None = None if event is None else 1.0
 
     def read(container: str, path: tuple[int | str, ...]) -> Any:
         if container == EVENT:
