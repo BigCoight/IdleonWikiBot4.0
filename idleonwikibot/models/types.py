@@ -14,7 +14,7 @@ from __future__ import annotations
 import string
 from typing import Annotated, Any
 
-from pydantic import BeforeValidator, PlainSerializer
+from pydantic import AfterValidator, BeforeValidator, PlainSerializer
 
 
 def despace(text: str) -> str:
@@ -170,8 +170,56 @@ def _titlecase(value: Any) -> Any:
     return titlecase(value)
 
 
-#: Underscore-separated game text, rendered readable.
-DisplayText = Annotated[str, BeforeValidator(_despace)]
+class GameText(str):
+    """The game's text, in both the form it ships and the form it reads in.
+
+    **A string, first.** Everything that worked on a plain string works on this
+    -- comparison, slicing, formatting, `in` -- because the value *is* the
+    readable form. What it adds is :attr:`raw`, the text as it arrived, which
+    the readable form throws away: `+{_Base_HP` becomes `+{ Base HP` and there
+    is then no way back to the underscores a consumer might want to split on.
+
+    Both forms cross into TypeScript. The exported data carries the raw text and
+    a `GameText` class that derives the readable form by these same rules, so a
+    consumer reading a field without asking for a form gets what we get, and can
+    still reach `.raw`. **The class is what crosses, not two strings**: two
+    strings would let the pair drift the first time either side reformatted one.
+
+    :attr:`raw` is the text as it reached the field, which for a column read
+    straight from a section is the game's own bytes and for a description this
+    project assembles from eight wrapped lines is the assembly. It is not a
+    promise about the bundle; it is a promise about what was thrown away here.
+    """
+
+    __slots__ = ("raw",)
+
+    #: The text as it arrived, underscores and all.
+    raw: str
+
+    def __new__(cls, value: str) -> GameText:
+        text = super().__new__(cls, despace(value))
+        object.__setattr__(text, "raw", str(value))
+        return text
+
+
+class TwoForms:
+    """Marks a field as carrying both forms of the game's text.
+
+    The annotation stays ``str`` so that every repository can go on handing a
+    field the column it read, and so that nothing type-checks against a form of
+    the value it has no business knowing about. What the marker buys is the one
+    reader that does need to know: the TypeScript emitter, which declares the
+    field as `GameText` rather than `string`. Without it the emitter sees a
+    plain ``str`` and quietly publishes half the value.
+    """
+
+
+#: Underscore-separated game text, rendered readable, with the original kept.
+#:
+#: Annotated as ``str`` and validated into a :class:`GameText`, so a caller
+#: assigns and compares it as the string it is while the raw form stays
+#: reachable to whatever needs it.
+DisplayText = Annotated[str, AfterValidator(GameText), TwoForms()]
 
 #: A short category label, title-cased. For labels, never for prose.
 TitleText = Annotated[str, BeforeValidator(_titlecase)]
@@ -226,6 +274,8 @@ __all__ = [
     "DisplayText",
     "Flag",
     "Fraction",
+    "GameText",
+    "TwoForms",
     "MaybeNumeric",
     "Numeric",
     "TitleText",

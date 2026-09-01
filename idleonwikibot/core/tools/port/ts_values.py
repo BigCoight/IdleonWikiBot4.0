@@ -57,6 +57,12 @@ MEMBER = re.compile(r"\b\w+Enum\.(\w+)")
 #: ``new BaseItemBase("Copper", <OreItemModel>``.
 TRAILING_CAST = re.compile(r"<\s*\w+\s*>\s*$")
 
+#: ``new GameText("Quick_Ref_Access")``. Our export wraps every text field this
+#: way so a consumer gets both forms; the fork writes a bare string. The wrapper
+#: is unwrapped to the text it holds, which is the game's own -- underscores and
+#: all -- so the two sides are compared on the same footing.
+WRAPPED = re.compile(r'new\s+GameText\(\s*("(?:[^"\\]|\\.)*")\s*\)')
+
 #: How many distinct values a column needs before two of them matching is taken
 #: as evidence that one was renamed to the other. Three or fewer is a
 #: coincidence waiting to be published as a finding.
@@ -107,6 +113,10 @@ class Verdict:
     kept: list[str] = field(default_factory=list)
     #: Same name, different values. The dangerous bucket.
     changed: list[str] = field(default_factory=list)
+    #: Same name, and the same text once the game's underscores are read as
+    #: spaces. Not a change: our export carries both forms and the fork carried
+    #: whichever one it happened to store, so a consumer can reach either.
+    reformatted: list[str] = field(default_factory=list)
     #: ``(theirs, ours)`` -- the same column under a new name.
     renamed: list[tuple[str, str]] = field(default_factory=list)
     #: ``(theirs, ours)`` -- the same column under a new name and with a
@@ -165,6 +175,7 @@ def _plain(body: str) -> str:
     """A TypeScript object literal as the JSON it otherwise already is."""
     body = CAST.sub("", body)
     body = MEMBER.sub(lambda one: json.dumps(one.group(1)), body)
+    body = WRAPPED.sub(lambda one: one.group(1), body)
     return re.sub(r"\bundefined\b", "null", body)
 
 
@@ -211,14 +222,43 @@ def _flat(value: object) -> str:
     return json.dumps(value, sort_keys=True, default=str)
 
 
+def _shown(value: object) -> object:
+    """A value with the game's underscores read as spaces, and nothing else.
+
+    Narrower than :func:`_levelled` on purpose. It settles whether two sides
+    hold the same text in different forms; it must not also level away case,
+    which is a real difference -- the fork title-cases three tables for the
+    wiki's benefit and that is a decision, not a formatting artefact.
+    """
+    if isinstance(value, str):
+        return value.replace("_", " ").replace("|", " ").strip()
+    if isinstance(value, list):
+        return [_shown(one) for one in value]
+    if isinstance(value, dict):
+        return {key: _shown(one) for key, one in value.items()}
+    return value
+
+
+def _same_text(mine: list[object], yours: list[object]) -> bool:
+    """Whether two columns hold the same text in different forms."""
+    return any(isinstance(one, str) for one in mine + yours) and [
+        _shown(one) for one in mine
+    ] == [_shown(one) for one in yours]
+
+
 def _levelled(value: object) -> str:
     """A value with the differences this project made on purpose taken out.
 
-    A number the game wrote as a string, a sentinel standing in for a blank, and
-    the game's underscores are all changes made deliberately. Two columns that
+    A number the game wrote as a string, a sentinel standing in for a blank,
+    the game's underscores, and the `{`/`}` the fork strips out of display text
+    are all differences one side or the other made on purpose. Two columns that
     agree only once those are levelled away are one column renamed -- reported
     as such rather than as a column lost and another gained, which is what the
     strict comparison alone would say.
+
+    Deliberately wider than :func:`_shown`, and used only to match a rename.
+    What it levels away still shows up in the report, because a field the two
+    sides both name is compared with the narrower rule.
     """
     if isinstance(value, bool):
         return repr(value)
@@ -229,7 +269,9 @@ def _levelled(value: object) -> str:
         try:
             return _levelled(float(text))
         except ValueError:
-            return text.replace("_", " ").casefold()
+            for one in ("_", "|", "{", "}"):
+                text = text.replace(one, " " if one in "_|" else "")
+            return " ".join(text.split()).casefold()
     if isinstance(value, (int, float)):
         return "<blank>" if value in (0, -1) else repr(float(value))
     if value is None:
@@ -336,14 +378,30 @@ def compare(how: str, pairs: list[tuple[Fields, Fields]]) -> Verdict:
         if mine[name] == yours[name]:
             verdict.kept.append(name)
             continue
+        if _same_text(mine[name], yours[name]):
+            verdict.reformatted.append(name)
+            continue
         verdict.changed.append(name)
-        apart = [
+        # Counted and sampled after the two forms of the game's text are
+        # levelled, because a text field differs on nearly every row for that
+        # reason alone: `displayName` reads as 2,036 rows changed and is 2.
+        # Where nothing survives that levelling the difference is not textual --
+        # a number written as a string, a key that only reorders -- and the
+        # strict rows are what there is to show.
+        strictly = [
             (_flat(theirs), _flat(ours))
             for ours, theirs in zip(mine[name], yours[name], strict=True)
             if _flat(ours) != _flat(theirs)
         ]
+        beyond = [
+            (_flat(theirs), _flat(ours))
+            for ours, theirs in zip(mine[name], yours[name], strict=True)
+            if _shown(ours) != _shown(theirs)
+        ]
+        apart = beyond or strictly
         verdict.differing[name] = len(apart)
-        verdict.samples[name] = apart[0]
+        if apart:
+            verdict.samples[name] = apart[0]
     their_only = [one for one in sorted(yours) if one not in mine]
     our_only = [one for one in sorted(mine) if one not in yours]
     taken = _match(verdict, their_only, our_only, mine, yours, _flat)

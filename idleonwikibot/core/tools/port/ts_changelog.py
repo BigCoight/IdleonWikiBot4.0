@@ -129,6 +129,7 @@ def _preamble(
         "| | |",
         "| --- | ---: |",
         f"| same name, same values | {totals['kept']} |",
+        f"| same name, same text in the other form | {totals['reformatted']} |",
         f"| **same name, different values** | **{totals['changed']}** |",
         f"| renamed, values intact | {totals['renamed']} |",
         f"| renamed, and a difference we made on purpose | {totals['loose']} |",
@@ -141,7 +142,16 @@ def _preamble(
 
 def _totals(verdicts: dict[str, Verdict]) -> dict[str, int]:
     """One count per bucket, across every paired repository."""
-    names = ("kept", "changed", "renamed", "loose", "rejected", "gone", "only_ours")
+    names = (
+        "kept",
+        "changed",
+        "reformatted",
+        "renamed",
+        "loose",
+        "rejected",
+        "gone",
+        "only_ours",
+    )
     return {
         name: sum(len(getattr(one, name)) for one in verdicts.values()) for name in names
     }

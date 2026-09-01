@@ -117,7 +117,7 @@ class TestInterface:
 
     def test_scalars(self) -> None:
         source, _ = interface(Gadget)
-        assert "name: string" in source
+        assert "name: GameText" in source
         assert "cost: number" in source
 
     def test_enums_become_a_named_enum_with_an_import(self) -> None:
@@ -253,3 +253,40 @@ class TestMixedRows:
         assert (root / "ts/model/fancyGadgetModel.ts").is_file()
         base = (root / "ts/model/gadgetModel.ts").read_text(encoding="utf-8")
         assert union_name(Gadget) in base
+
+
+class TestGameText:
+    """Text reaches the consumer in both forms, with the rule that relates them."""
+
+    def test_a_two_form_field_is_declared_as_the_class_not_as_a_string(self) -> None:
+        # `GameText` is a `str` subclass and pydantic keeps a field's marker in
+        # its metadata rather than its annotation, so a renderer asking only the
+        # annotation sees `str`, answers `string`, and publishes half the value.
+        source, _ = interface(Gadget)
+        assert "name: GameText" in source
+        assert "import { GameText } from './gameText';" in source
+
+    def test_the_raw_form_is_what_the_data_carries(self, version: Version) -> None:
+        # The class derives the readable form from the raw one. Writing the
+        # readable form would hand it text whose underscores are already gone,
+        # and `.raw` would then be a lie.
+        source = data_source(GadgetRepo.load(version))
+        assert 'new GameText("Widget_One")' in source
+        assert '"name": "Widget One"' not in source
+
+    def test_the_class_ships_with_every_export(
+        self, version: Version, tmp_path: Path
+    ) -> None:
+        root = tmp_path / "out"
+        export_typescript([GadgetRepo.load(version)], root)
+        text = (root / "ts/model/gameText.ts").read_text(encoding="utf-8")
+        assert "export class GameText extends String" in text
+        assert "readonly raw: string" in text
+
+    def test_the_json_export_still_holds_the_readable_form(
+        self, version: Version
+    ) -> None:
+        # The keyed and ordered exports were plain strings before this type and
+        # stay plain strings after it: a JSON consumer sees no change at all.
+        row = GadgetRepo.load(version).as_list[0]
+        assert row.model_dump(mode="json")["name"] == "Widget One"

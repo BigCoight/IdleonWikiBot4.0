@@ -122,7 +122,7 @@ class TestOptIn:
         version = build(
             scripts__MonsterDefinitions=MONSTERS,
             scripts__ItemDefinitions=ITEMS,
-            CompanionDB=[["babaMummy", "d", "1", "0", "0", "0", "1", "2"]],
+            CompanionDB=[["babaMummy", "d", "1", "0", "0", "0", "1", "2", "3", "4", "e", "5"]],
         )
         assert CompanionRepo.load(version).require("babaMummy").display_name == (
             "King Doot"
@@ -135,7 +135,7 @@ class TestOptIn:
         version = build(
             scripts__MonsterDefinitions={"fm_frog": monster("Abacus_Frog")},
             scripts__ItemDefinitions={},
-            CompanionDB=[["fm_frog", "d", "1", "0", "0", "0", "1", "2"]],
+            CompanionDB=[["fm_frog", "d", "1", "0", "0", "0", "1", "2", "3", "4", "e", "5"]],
         )
         row = CompanionRepo.load(version).require("fm_frog")
         assert row.id == "fm_frog"

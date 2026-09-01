@@ -10,22 +10,23 @@ There are three 3.0-side trees on disk and they are eighteen months apart, so th
 | | ours | theirs |
 | --- | ---: | ---: |
 | repositories | 168 | 161 |
-| interfaces | 215 | 257 |
-| enums | 13 | 18 |
+| interfaces | 221 | 257 |
+| enums | 14 | 18 |
 | interfaces that inherit | 0 | 51 |
-| rows across every repository | 43,236 | 23,411 |
+| rows across every repository | 43,228 | 23,411 |
 
 Of the fields their rows carry, in the repositories both sides emit:
 
 | | |
 | --- | ---: |
-| same name, same values | 435 |
-| **same name, different values** | **88** |
-| renamed, values intact | 120 |
-| renamed, and a difference we made on purpose | 11 |
+| same name, same values | 339 |
+| same name, same text in the other form | 101 |
+| **same name, different values** | **94** |
+| renamed, values intact | 103 |
+| renamed, and a difference we made on purpose | 25 |
 | value matches too repetitive to trust | 19 |
-| **no counterpart in our rows** | **99** |
-| only ours | 120 |
+| **no counterpart in our rows** | **91** |
+| only ours | 123 |
 
 ## Fields that kept their name and changed their values
 
@@ -37,29 +38,28 @@ The case no compiler catches on either side. Each is declared in `overrides/name
 | `ActiveTalentRepo` | `name` | 93/93 |
 | `BellBonusRepo` | `value` | 7/7 |
 | `BossDetailRepo` | `attacks` | 18/18 |
-| `BribeRepo` | `amount` | 41/41 |
-| `BribeRepo` | `cost` | 16/41 |
-| `BuildingRepo` | `bonus` | 27/27 |
-| `BuildingRepo` | `description` | 27/27 |
-| `CardBonusRepo` | `bonus` | 95/96 |
+| `BribeRepo` | `amount` | 30/30 |
+| `BribeRepo` | `cost` | 1/30 |
+| `ButtonTaskRepo` | `description` | 18/57 |
 | `CardDropChanceRepo` | `dropChance` | 28/228 |
 | `CardRepo` | `category` | 1/274 |
 | `CardRepo` | `effect` | 2/274 |
 | `CardRepo` | `order` | 1/274 |
-| `CardSetBonusRepo` | `bonus` | 13/13 |
 | `ChipRepo` | `requirements` | 22/22 |
 | `ColosseumRepo` | `waves` | 6/6 |
 | `CompanionRepo` | `bonus` | 1/171 |
+| `CompanionRepo` | `bonus2` | 1/171 |
 | `CompanionRepo` | `desc` | 1/171 |
+| `CompanionRepo` | `desc2` | 1/171 |
 | `CompanionRepo` | `x1` | 1/171 |
 | `CompanionRepo` | `x3` | 1/171 |
 | `CompanionRepo` | `x5` | 1/171 |
+| `CompanionRepo` | `x6` | 1/171 |
+| `CompanionRepo` | `x7` | 1/171 |
 | `CompassUpgradeRepo` | `x2` | 173/173 |
 | `CompassUpgradeRepo` | `x3` | 173/173 |
 | `CompassUpgradeRepo` | `x4` | 173/173 |
 | `CompassUpgradeRepo` | `x5` | 139/173 |
-| `CosmoUpgradeRepo` | `name` | 31/33 |
-| `CritterRepo` | `baseShinyRate` | 11/11 |
 | `DetDropsRepo` | `sources` | 123/823 |
 | `DreamUpgradeRepo` | `upgrade` | 10/14 |
 | `DreamUpgradeRepo` | `x2` | 1/14 |
@@ -71,7 +71,10 @@ The case no compiler catches on either side. Each is declared in `overrides/name
 | `EnemyRepo` | `navigation` | 146/403 |
 | `EnemyTableRepo` | `drops` | 365/365 |
 | `FeatherRepo` | `x3` | 29/29 |
-| `GamingSuperbitsRepo` | `description` | 5/68 |
+| `FlurboShopRepo` | `description` | 1/14 |
+| `FlurboShopRepo` | `displayName` | 1/14 |
+| `FlurboShopRepo` | `intId` | 1/14 |
+| `GamingSuperbitsRepo` | `description` | 5/72 |
 | `GemShopRepo` | `cost` | 30/144 |
 | `GemShopRepo` | `section` | 32/144 |
 | `InfiniteTerritoryRepo` | `enemies` | 50/50 |
@@ -82,20 +85,25 @@ The case no compiler catches on either side. Each is declared in `overrides/name
 | `JewelRepo` | `requirements` | 24/24 |
 | `LabBonusRepo` | `bonusOff` | 18/18 |
 | `LabBonusRepo` | `bonusOn` | 18/18 |
-| `LampWishRepo` | `desc` | 4/11 |
+| `LampWishRepo` | `desc` | 5/12 |
+| `LampWishRepo` | `name` | 1/12 |
+| `LampWishRepo` | `x1` | 1/12 |
+| `LampWishRepo` | `x2` | 1/12 |
 | `MapDataRepo` | `map` | 327/327 |
 | `MapNameRepo` | `name` | 1/165 |
-| `NinjaItemRepo` | `x1` | 87/87 |
-| `NinjaItemRepo` | `x2` | 87/87 |
-| `NinjaItemRepo` | `x3` | 87/87 |
+| `NinjaItemRepo` | `bonus` | 11/83 |
+| `NinjaItemRepo` | `x1` | 67/83 |
+| `NinjaItemRepo` | `x2` | 11/83 |
+| `NinjaItemRepo` | `x3` | 36/83 |
 | `NpcRepo` | `dialogue` | 120/120 |
 | `NpcRepo` | `head` | 120/120 |
 | `NpcRepo` | `quests` | 120/120 |
 | `PetRepo` | `shinyBonus` | 69/69 |
 | `PetStatRepo` | `x1` | 12/69 |
 | `PetUpgradeRepo` | `cost` | 1/13 |
+| `PostOfficeUpgradesRepo` | `bonuses` | 24/24 |
 | `PostOfficeUpgradesRepo` | `maxLevel` | 1/24 |
-| `QuestNameRepo` | `difficulty` | 3/347 |
+| `QuestNameRepo` | `difficulty` | 3/348 |
 | `RandoListRepo` | `elements` | 3/115 |
 | `RecipeRepo` | `detailedRecipe` | 410/410 |
 | `RecipeRepo` | `levelReqToCraft` | 2/410 |
@@ -104,6 +112,7 @@ The case no compiler catches on either side. Each is declared in `overrides/name
 | `RefineryCostRepo` | `cost` | 9/9 |
 | `ShrineRepo` | `desc` | 9/9 |
 | `SigilRepo` | `name` | 24/24 |
+| `SkullShopRepo` | `description` | 7/20 |
 | `SourceRepo` | `sources` | 1640/1640 |
 | `SpecificItemRepo` | `Type` | 1/2419 |
 | `SpecificItemRepo` | `cardData` | 273/2419 |
@@ -112,20 +121,18 @@ The case no compiler catches on either side. Each is declared in `overrides/name
 | `SpecificItemRepo` | `dropChance` | 80/2419 |
 | `SpecificItemRepo` | `fishingToolkit` | 28/2419 |
 | `SpecificItemRepo` | `stampData` | 128/2419 |
+| `StampDescriptionRepo` | `descriptions` | 3/3 |
 | `SubTableRepo` | `sources` | 6/44 |
-| `SushiStationUpgradeRepo` | `maxLevel` | 33/45 |
-| `TaskDescriptionRepo` | `description` | 1/114 |
-| `TerritoryFightRepo` | `enemies` | 25/28 |
-| `UpgradeVaultRepo` | `name` | 30/88 |
-| `UpgradeVaultRepo` | `x2` | 88/88 |
+| `TerritoryFightRepo` | `enemies` | 19/26 |
+| `UpgradeVaultRepo` | `name` | 30/90 |
+| `UpgradeVaultRepo` | `x2` | 90/90 |
 | `UsesRepo` | `uses` | 554/554 |
-| `WeeklyShopRepo` | `name` | 19/20 |
 | `WeeklyTaskRepo` | `requirement` | 18/25 |
 
 ### `AchievementRepo.rewards`
 
 - theirs: `"*2% Arcade balls/hr"`
-- ours: `"*{2% Arcade balls/hr"`
+- ours: `"*{2%_Arcade_balls/hr"`
 
 ### `ActiveTalentRepo.name`
 
@@ -134,8 +141,8 @@ The case no compiler catches on either side. Each is declared in `overrides/name
 
 ### `BellBonusRepo.value`
 
-- theirs: `"0.5"`
-- ours: `0.5`
+- theirs: `"10"`
+- ours: `10`
 
 ### `BossDetailRepo.attacks`
 
@@ -144,28 +151,18 @@ The case no compiler catches on either side. Each is declared in `overrides/name
 
 ### `BribeRepo.amount`
 
-- theirs: `2`
-- ours: `"2"`
+- theirs: `2.2`
+- ours: `"2.2"`
 
 ### `BribeRepo.cost`
 
-- theirs: `20000000000.0`
-- ours: `20000000000`
+- theirs: `12121200000000.0`
+- ours: `12121212121212`
 
-### `BuildingRepo.bonus`
+### `ButtonTaskRepo.description`
 
-- theirs: `" $ Player Slots Unlocked"`
-- ours: `""`
-
-### `BuildingRepo.description`
-
-- theirs: `"Using the new Star Talent (on the 2nd tab of Star Talents), you can collect samples ...`
-- ours: `"Using the new Star Talent (on the 2nd tab of Star Talents), you can collect samples ...`
-
-### `CardBonusRepo.bonus`
-
-- theirs: `"+{_Base_HP"`
-- ours: `"+{ Base HP"`
+- theirs: `"Level up your LUMBERBOB Statue to at least LV"`
+- ours: `"Level_up_your_LUMBERBOB_Statue_to_at_least_LV_{"`
 
 ### `CardDropChanceRepo.dropChance`
 
@@ -187,15 +184,10 @@ The case no compiler catches on either side. Each is declared in `overrides/name
 - theirs: `32`
 - ours: `15`
 
-### `CardSetBonusRepo.bonus`
-
-- theirs: `"{%_EXP_if_below_Lv_50"`
-- ours: `"{% EXP if below Lv 50"`
-
 ### `ChipRepo.requirements`
 
-- theirs: `[{"item": "GalaxyB2", "quantity": 100000}, {"mealNo": "31", "quantity": 100}, {"quant...`
-- ours: `[{"item": "GalaxyB2", "kind": "Item", "quantity": 100000}, {"item": "31", "kind": "Me...`
+- theirs: `[{"item": "Fish1", "quantity": 20000}, {"mealNo": "3", "quantity": 100}, {"quantity":...`
+- ours: `[{"item": "Fish1", "kind": "Item", "quantity": 20000}, {"item": "3", "kind": "Meal", ...`
 
 ### `ColosseumRepo.waves`
 
@@ -207,10 +199,20 @@ The case no compiler catches on either side. Each is declared in `overrides/name
 - theirs: `1`
 - ours: `3`
 
+### `CompanionRepo.bonus2`
+
+- theirs: `1`
+- ours: `6`
+
 ### `CompanionRepo.desc`
 
 - theirs: `"Not officially in the game and may never be"`
-- ours: `"4x Summoning EXP gain"`
+- ours: `"4x_Summoning_EXP_gain"`
+
+### `CompanionRepo.desc2`
+
+- theirs: `"Not officially in the game and may never be"`
+- ours: `"7x_Summoning_EXP_gain"`
 
 ### `CompanionRepo.x1`
 
@@ -227,35 +229,35 @@ The case no compiler catches on either side. Each is declared in `overrides/name
 - theirs: `100`
 - ours: `160`
 
+### `CompanionRepo.x6`
+
+- theirs: `9999`
+- ours: `2700`
+
+### `CompanionRepo.x7`
+
+- theirs: `99`
+- ours: `225`
+
 ### `CompassUpgradeRepo.x2`
 
 - theirs: `0`
-- ours: `562`
+- ours: `693`
 
 ### `CompassUpgradeRepo.x3`
 
-- theirs: `562`
-- ours: `822`
+- theirs: `693`
+- ours: `540`
 
 ### `CompassUpgradeRepo.x4`
 
-- theirs: `822`
+- theirs: `540`
 - ours: `0`
 
 ### `CompassUpgradeRepo.x5`
 
 - theirs: `0`
-- ours: `2`
-
-### `CosmoUpgradeRepo.name`
-
-- theirs: `"Monumental_Vibes"`
-- ours: `"Monumental Vibes"`
-
-### `CritterRepo.baseShinyRate`
-
-- theirs: `0.05`
-- ours: `5`
+- ours: `4`
 
 ### `DetDropsRepo.sources`
 
@@ -265,7 +267,7 @@ The case no compiler catches on either side. Each is declared in `overrides/name
 ### `DreamUpgradeRepo.upgrade`
 
 - theirs: `"1 all talent LVs, as long as they have a single point invested @   @ Total Bonus:  A...`
-- ours: `"{1 all talent LVs, as long as they have a single point invested @   @ Total Bonus: {...`
+- ours: `"{1_all_talent_LVs,_as_long_as_they_have_a_single_point_invested_@___@_Total_Bonus:_{...`
 
 ### `DreamUpgradeRepo.x2`
 
@@ -290,7 +292,7 @@ The case no compiler catches on either side. Each is declared in `overrides/name
 ### `EnemyRepo.drops`
 
 - theirs: `{"drops": [{"chance": 0, "item": "COIN", "quantity": 0, "questLink": "N/A"}, {"chance...`
-- ours: `{"displayName": "Alien Tree", "drops": [{"chance": 0, "item": "COIN", "kind": "Coin",...`
+- ours: `{"displayName": "Alien_Tree", "drops": [{"chance": 0, "item": "COIN", "kind": "Coin",...`
 
 ### `EnemyRepo.mapData`
 
@@ -300,7 +302,7 @@ The case no compiler catches on either side. Each is declared in `overrides/name
 ### `EnemyRepo.navigation`
 
 - theirs: `{"crystalName": "Crystal1", "hasCard": true, "hasCrystal": true, "next": "Blank", "pr...`
-- ours: `{"crystalName": "Crystal1", "displayName": "Bandit Bob", "hasCard": true, "hasCrystal...`
+- ours: `{"crystalName": "Crystal1", "displayName": "Bandit_Bob", "hasCard": true, "hasCrystal...`
 
 ### `EnemyTableRepo.drops`
 
@@ -309,13 +311,28 @@ The case no compiler catches on either side. Each is declared in `overrides/name
 
 ### `FeatherRepo.x3`
 
-- theirs: `-1`
-- ours: `"Nah"`
+- theirs: `100`
+- ours: `"100"`
+
+### `FlurboShopRepo.description`
+
+- theirs: `"This ring requires Class Lv. 40 to equip, and boosts skill efficiency."`
+- ours: `"Gives_you_this_star_talent_book_with_random_Max_Lv_between_1_and_100."`
+
+### `FlurboShopRepo.displayName`
+
+- theirs: `"Rex Ring"`
+- ours: `"Milkyway_Candies|Talent"`
+
+### `FlurboShopRepo.intId`
+
+- theirs: `"EquipmentRings20"`
+- ours: `"TalentBook1"`
 
 ### `GamingSuperbitsRepo.description`
 
-- theirs: `"1.02x Artifact chance per Spelunk Discovery.          Total Bonus: x"`
-- ours: `"1.02x Artifact chance per Spelunk Discovery.          Total Bonus: {x"`
+- theirs: `"x1.03\u20a3 per Achievement you've unlocked ().   Total bonus: x\u20a3"`
+- ours: `"x1.03\u20a3_per_Achievement_you've_unlocked_(}).___Total_bonus:_x{\u20a3"`
 
 ### `GemShopRepo.cost`
 
@@ -340,7 +357,7 @@ The case no compiler catches on either side. Each is declared in `overrides/name
 ### `ItemDetailRepo.displayName`
 
 - theirs: `"Bronze Div Ring"`
-- ours: `"Silver Div Ring"`
+- ours: `"Silver_Div_Ring"`
 
 ### `ItemRepo.recipe`
 
@@ -354,8 +371,8 @@ The case no compiler catches on either side. Each is declared in `overrides/name
 
 ### `JewelRepo.requirements`
 
-- theirs: `[{"item": "Quest35", "quantity": 5}, {"mealNo": "3", "quantity": 2000}, {"quantity": ...`
-- ours: `[{"item": "Quest35", "kind": "Item", "quantity": 5}, {"item": "3", "kind": "Meal", "q...`
+- theirs: `[{"item": "Quest66", "quantity": 5}, {"mealNo": "1", "quantity": 2000}, {"quantity": ...`
+- ours: `[{"item": "Quest66", "kind": "Item", "quantity": 5}, {"item": "1", "kind": "Meal", "q...`
 
 ### `LabBonusRepo.bonusOff`
 
@@ -369,33 +386,53 @@ The case no compiler catches on either side. Each is declared in `overrides/name
 
 ### `LampWishRepo.desc`
 
-- theirs: `"Infinite isn't a number, it's more of a concept... and conceptually my existence is ...`
-- ours: `"Infinite is more of a concept... instead, I'll grant a #x bonus to Well and Harp res...`
+- theirs: `"Bah, you should start with wishing for World 7 in the first place! We both know it d...`
+- ours: `"Hmm..._I_suspect_you're_wanting_things_like_+{%_total_Spelunking_Amber,_and_maybe_a_...`
+
+### `LampWishRepo.name`
+
+- theirs: `"World 7 Stuff"`
+- ours: `"World_7_Watsinames"`
+
+### `LampWishRepo.x1`
+
+- theirs: `999`
+- ours: `3`
+
+### `LampWishRepo.x2`
+
+- theirs: `999`
+- ours: `0.5`
 
 ### `MapDataRepo.map`
 
 - theirs: `{"id": 0, "intName": "GrasslandaTown", "name": "Blunder Hills"}`
-- ours: `{"id": 0, "internalName": "GrasslandaTown", "name": "Blunder Hills"}`
+- ours: `{"id": 0, "internalName": "GrasslandaTown", "name": "Blunder_Hills"}`
 
 ### `MapNameRepo.name`
 
 - theirs: `"fillername"`
-- ours: `"Ancient Fissure"`
+- ours: `"Ancient_Fissure"`
+
+### `NinjaItemRepo.bonus`
+
+- theirs: `"Hold down to add this Gemstone to your collection. View collection and bonuses in Ni...`
+- ours: `null`
 
 ### `NinjaItemRepo.x1`
 
-- theirs: `null`
-- ours: `"0"`
+- theirs: `40`
+- ours: `"130"`
 
 ### `NinjaItemRepo.x2`
 
-- theirs: `null`
-- ours: `"0"`
+- theirs: `0`
+- ours: `null`
 
 ### `NinjaItemRepo.x3`
 
-- theirs: `null`
-- ours: `"0"`
+- theirs: `10000`
+- ours: `null`
 
 ### `NpcRepo.dialogue`
 
@@ -415,7 +452,7 @@ The case no compiler catches on either side. Each is declared in `overrides/name
 ### `PetRepo.shinyBonus`
 
 - theirs: `{"bonusPerLvl": 3, "shinyBonusDesc": "+{% Faster Shiny Pet Lv Up Rate", "shinyIndex":...`
-- ours: `{"description": "+{% Faster Shiny Mob Lv Up Rate", "index": 16, "perLevel": 3}`
+- ours: `{"description": "+{%_Faster_Shiny_Mob_Lv_Up_Rate", "index": 16, "perLevel": 3}`
 
 ### `PetStatRepo.x1`
 
@@ -426,6 +463,11 @@ The case no compiler catches on either side. Each is declared in `overrides/name
 
 - theirs: `-1`
 - ours: `null`
+
+### `PostOfficeUpgradesRepo.bonuses`
+
+- theirs: `[{"bonus": "Base Damage", "bonusKey": "basedmg", "func": "add", "investmentReq": 0, "...`
+- ours: `[{"bonus": "_Base_Damage", "bonusKey": "basedmg", "func": "add", "investmentReq": 0, ...`
 
 ### `PostOfficeUpgradesRepo.maxLevel`
 
@@ -469,13 +511,18 @@ The case no compiler catches on either side. Each is declared in `overrides/name
 
 ### `ShrineRepo.desc`
 
-- theirs: `"Boosts Drop Rate of players on this map by +%. @ AFK Time to next Lv: @"`
-- ours: `"Boosts Drop Rate of players on this map by +{%. @ AFK Time to next Lv: @ }"`
+- theirs: `"Boosts Total Damage of players on this map by +%. @ AFK Time to next Lv: @"`
+- ours: `"Boosts_Total_Damage_of_players_on_this_map_by_+{%._@_AFK_Time_to_next_Lv:_@_}"`
 
 ### `SigilRepo.name`
 
-- theirs: `"Loot Pile"`
-- ours: `"LOOT PILE"`
+- theirs: `"Big Muscle"`
+- ours: `"BIG_MUSCLE"`
+
+### `SkullShopRepo.description`
+
+- theirs: `"Permanently boosts Artifact Find Chance! Current bonus is x"`
+- ours: `"Permanently_boosts_Artifact_Find|Chance!_Current_bonus_is_{x"`
 
 ### `SourceRepo.sources`
 
@@ -490,7 +537,7 @@ The case no compiler catches on either side. Each is declared in `overrides/name
 ### `SpecificItemRepo.cardData`
 
 - theirs: `{"bonus": 12, "cardID": "A0", "category": "Blunder Hills", "effect": "+{ Base HP", "o...`
-- ours: `{"category": "Blunder Hills", "displayName": "Green Mushroom Card", "effect": "+{ Bas...`
+- ours: `{"category": "Blunder Hills", "displayName": "Green Mushroom Card", "effect": "+{_Bas...`
 
 ### `SpecificItemRepo.description`
 
@@ -510,37 +557,32 @@ The case no compiler catches on either side. Each is declared in `overrides/name
 ### `SpecificItemRepo.fishingToolkit`
 
 - theirs: `{"depth1": 0, "depth2": 3, "depth3": 5, "depth4": 0, "fishingExp": 0, "fishingPower":...`
-- ours: `{"depth1": 0, "depth2": 3, "depth3": 5, "depth4": 0, "displayName": "Copper Twine", "...`
+- ours: `{"depth1": 0, "depth2": 3, "depth3": 5, "depth4": 0, "displayName": "Copper_Twine", "...`
 
 ### `SpecificItemRepo.stampData`
 
 - theirs: `{"cCostExp": 1.2, "effect": "BaseDmg", "function": "add", "i10": 0, "i12": 3, "mCostE...`
 - ours: `{"coinCostExponent": 1.2, "effect": "BaseDmg", "function": "add", "i10": 0, "i12": 3,...`
 
+### `StampDescriptionRepo.descriptions`
+
+- theirs: `["+{ Base Damage", "+{ Base HP", "+{ Base MP", "+{% Total Damage", "+{ Base Accuracy"...`
+- ours: `["+{_Base_Damage", "+{_Base_HP", "+{_Base_MP", "+{%_Total_Damage", "+{_Base_Accuracy"...`
+
 ### `SubTableRepo.sources`
 
 - theirs: `[{"chance": 0.0024, "name": "Crystal0", "quantity": 1}, {"chance": 1.2e-05, "name": "...`
 - ours: `[{"chance": 0.0024, "name": "Crystal0", "quantity": 1}, {"chance": 1.2e-05, "name": "...`
 
-### `SushiStationUpgradeRepo.maxLevel`
-
-- theirs: `9999`
-- ours: `1`
-
-### `TaskDescriptionRepo.description`
-
-- theirs: `"Collect a total of { Traps. +2% shiny chance each time you complete this! "`
-- ours: `"Collect a total of { Traps. +2% shiny chance each time you complete this!"`
-
 ### `TerritoryFightRepo.enemies`
 
-- theirs: `[{"colour": 0, "health": 50, "id": "shovelR", "size": 200}, {"colour": 0, "health": 5...`
-- ours: `[{"colour": 0, "health": 50, "id": "shovelR", "size": 200}, {"colour": 0, "health": 5...`
+- theirs: `[{"colour": 0, "health": 200, "id": "goblinG", "size": 200}, {"colour": 0, "health": ...`
+- ours: `[{"colour": 0, "health": 200, "id": "goblinG", "size": 200}, {"colour": 0, "health": ...`
 
 ### `UpgradeVaultRepo.name`
 
-- theirs: `"Bullseye \u88fd"`
-- ours: `"Bullseye"`
+- theirs: `"Natural Talent \u88fd (Tap for Info)"`
+- ours: `"Natural_Talent"`
 
 ### `UpgradeVaultRepo.x2`
 
@@ -552,32 +594,22 @@ The case no compiler catches on either side. Each is declared in `overrides/name
 - theirs: `[{"amount": 90000, "key": "EquipmentSword4", "name": "Slimsharp Fin Recipe", "repoSou...`
 - ours: `[{"key": "EquipmentSword4", "quantity": 90000, "repository": "RecipeRepo"}, {"key": "...`
 
-### `WeeklyShopRepo.name`
-
-- theirs: `"Pink_Headband"`
-- ours: `"Pink Headband"`
-
 ### `WeeklyTaskRepo.requirement`
 
-- theirs: `"Max HP of"`
-- ours: `"Max HP of {"`
+- theirs: `"Mining LV of"`
+- ours: `"Mining_LV_of_{"`
 
 ## Fields of theirs with no counterpart in our rows
 
-99 of them. A field here is either a rename the value match could not see, a column that moved to another repository, or a real loss -- and which it is is declared, not guessed.
+91 of them. A field here is either a rename the value match could not see, a column that moved to another repository, or a real loss -- and which it is is declared, not guessed.
 
 - `AchievementRepo.desc`
 - `ArcadeBonusRepo.barType`
 - `BigFishBonusRepo.filler`
 - `BuildingRepo.lvlUpReq`
-- `CompanionRepo.bonus2`
-- `CompanionRepo.desc2`
-- `CompanionRepo.x6`
-- `CompanionRepo.x7`
 - `CompassUpgradeRepo.upgradeType`
 - `CompassUpgradeRepo.x6`
 - `CosmoUpgradeRepo.cosmoType`
-- `CosmoUpgradeRepo.desc`
 - `CosmoUpgradeRepo.maxEnhance`
 - `CosmoUpgradeRepo.zero`
 - `CritterRepo.location`
@@ -627,11 +659,11 @@ The case no compiler catches on either side. Each is declared in `overrides/name
 - `ItemSetRepo.set`
 - `JadeUpgradeRepo.filler1`
 - `JadeUpgradeRepo.filler2`
-- `NinjaItemRepo.bonus`
 - `NinjaItemRepo.desc`
 - `NinjaItemRepo.filler`
 - `NinjaItemRepo.itemId`
 - `NinjaItemRepo.itemType`
+- `NinjaItemRepo.itemTypeId`
 - `NinjaUpgradeRepo.bonusPerLvl`
 - `PetRepo.gene`
 - `PetRepo.stats`
@@ -646,10 +678,7 @@ The case no compiler catches on either side. Each is declared in `overrides/name
 - `SpecificItemRepo.miscUp1`
 - `SpecificItemRepo.trapBoxData`
 - `SummonUpgradeRepo.filler`
-- `SushiStationUpgradeRepo.bonusPerLevel`
 - `SushiStationUpgradeRepo.index`
-- `TaskDescriptionRepo.descLine2`
-- `TaskDescriptionRepo.extraStr`
 - `TaskShopDescRepo.meritCost`
 - `TaskShopDescRepo.text1`
 - `TaskShopDescRepo.text2`
@@ -668,7 +697,7 @@ The case no compiler catches on either side. Each is declared in `overrides/name
 
 ## Fields renamed, values intact
 
-131 of them, found by the values rather than by the names, so a consumer codemods an identifier and nothing else. `levelled` means the column also carries a difference this project made on purpose -- a number the game wrote as a string, or a sentinel standing in for a blank -- and is listed here rather than as a change because the column is the same column.
+128 of them, found by the values rather than by the names, so a consumer codemods an identifier and nothing else. `levelled` means the column also carries a difference this project made on purpose -- a number the game wrote as a string, or a sentinel standing in for a blank -- and is listed here rather than as a change because the column is the same column.
 
 | Repository | Theirs | Ours | Match |
 | --- | --- | --- | --- |
@@ -682,7 +711,7 @@ The case no compiler catches on either side. Each is declared in `overrides/name
 | `AnvilRepo` | `no` | `slot` | same values |
 | `ArenaBonusRepo` | `desc` | `description` | levelled |
 | `BellActionRepo` | `actionType` | `name` | same values |
-| `BigFishBonusRepo` | `desc` | `description` | same values |
+| `BigFishBonusRepo` | `desc` | `description` | levelled |
 | `BuildingRepo` | `bonusInc` | `bonusIncrement` | same values |
 | `BuildingRepo` | `costInc` | `costIncrement` | same values |
 | `BuildingRepo` | `maxLvl` | `maxLevel` | same values |
@@ -693,27 +722,25 @@ The case no compiler catches on either side. Each is declared in `overrides/name
 | `CardRepo` | `cardID` | `id` | same values |
 | `CardRepo` | `perTier` | `x1` | levelled |
 | `ChipRepo` | `baseVal` | `baseValue` | same values |
-| `ColosseumRepo` | `bronzeScore` | `reward1` | same values |
 | `ColosseumRepo` | `bronzeX` | `x10` | same values |
 | `ColosseumRepo` | `colMap` | `x3` | same values |
 | `ColosseumRepo` | `goldNode` | `x9` | same values |
-| `ColosseumRepo` | `goldScore` | `reward3` | same values |
 | `ColosseumRepo` | `goldX` | `x12` | same values |
 | `ColosseumRepo` | `infoX` | `x5` | same values |
 | `ColosseumRepo` | `infoY` | `x6` | same values |
 | `ColosseumRepo` | `keyCost` | `x4` | same values |
 | `ColosseumRepo` | `map` | `x1` | same values |
 | `ColosseumRepo` | `node` | `x2` | same values |
-| `ColosseumRepo` | `silverScore` | `reward2` | same values |
 | `ColosseumRepo` | `silverX` | `x11` | same values |
 | `CompassUpgradeRepo` | `costMult` | `costScaling` | same values |
 | `CosmoUpgradeRepo` | `perLvl` | `bonusPerLevel` | same values |
+| `CosmoUpgradeRepo` | `desc` | `description` | levelled |
 | `CritterRepo` | `effForBonus` | `efficiencyForBonus` | same values |
 | `DropTableRepo` | `subTable` | `name` | same values |
 | `EmperorBonusRepo` | `bonusId` | `id` | same values |
-| `EmperorBonusRepo` | `bonusName` | `bonus` | same values |
 | `EmperorBonusRepo` | `bonusValue` | `value` | same values |
 | `EmperorBonusRepo` | `levelMappings` | `awardedAt` | same values |
+| `EmperorBonusRepo` | `bonusName` | `bonus` | levelled |
 | `FishPoolRepo` | `damageDelt` | `damageDealt` | same values |
 | `FishPoolRepo` | `efficiency` | `efficiencyRequired` | same values |
 | `FountainUpgradeRepo` | `costCurrencyIndex` | `currency` | same values |
@@ -728,10 +755,10 @@ The case no compiler catches on either side. Each is declared in `overrides/name
 | `GrimoireUpgradeRepo` | `unlock_req` | `unlockRequirement` | same values |
 | `HarpNotesRepo` | `noteId` | `index` | same values |
 | `HarpNotesRepo` | `noteName` | `name` | same values |
-| `HoleBuildingRepo` | `desc` | `description` | same values |
 | `HoleBuildingRepo` | `order` | `displayOrder` | same values |
 | `HoleBuildingRepo` | `squareImageType` | `x1` | same values |
 | `HoleBuildingRepo` | `baseCost` | `maxLevel` | levelled |
+| `HoleBuildingRepo` | `desc` | `description` | levelled |
 | `IslandInfoRepo` | `artifactsPerIsland` | `artifacts` | same values |
 | `IslandInfoRepo` | `unlockQty` | `unlockQuantity` | same values |
 | `IslandInfoRepo` | `xYPointer` | `position` | same values |
@@ -742,15 +769,14 @@ The case no compiler catches on either side. Each is declared in `overrides/name
 | `MarketInfoRepo` | `bonusPerLvl` | `bonusPerLevel` | same values |
 | `MarketInfoRepo` | `maxLvl` | `maxLevel` | same values |
 | `NinjaItemRepo` | `internalId` | `internalName` | same values |
-| `NinjaItemRepo` | `itemTypeId` | `kind` | same values |
-| `OrionUpgradeRepo` | `desc` | `description` | same values |
-| `PoppyUpgradeRepo` | `desc` | `description` | same values |
+| `OrionUpgradeRepo` | `desc` | `description` | levelled |
+| `PoppyUpgradeRepo` | `desc` | `description` | levelled |
 | `RecipeRepo` | `intID` | `internalName` | same values |
 | `RecipeRepo` | `no` | `craftNumber` | same values |
 | `ResearchGridBonusRepo` | `bonusPerLevel` | `x2` | same values |
-| `ResearchGridBonusRepo` | `description` | `bonus` | same values |
 | `ResearchGridBonusRepo` | `index` | `square` | same values |
 | `ResearchGridBonusRepo` | `maxLevel` | `x1` | same values |
+| `ResearchGridBonusRepo` | `description` | `bonus` | levelled |
 | `SeedInfoRepo` | `lvlReq` | `levelReq` | same values |
 | `SpecificItemRepo` | `AGI` | `agility` | same values |
 | `SpecificItemRepo` | `Class` | `itemClass` | same values |
@@ -773,16 +799,16 @@ The case no compiler catches on either side. Each is declared in `overrides/name
 | `SummonUpgradeRepo` | `maxLvl` | `maxLevel` | same values |
 | `SushiRepo` | `knowledgeBonusBase` | `knowledgeBase` | levelled |
 | `SushiRepo` | `knowledgeBonusCategory` | `knowledgeLabel` | levelled |
-| `SushiStationUpgradeRepo` | `costExponent` | `costScaling` | same values |
-| `SushiStationUpgradeRepo` | `costMultiplier` | `x1` | same values |
 | `TaskDescriptionRepo` | `number1` | `x2` | same values |
+| `TaskDescriptionRepo` | `descLine2` | `secondLine` | levelled |
+| `TaskDescriptionRepo` | `extraStr` | `x1` | levelled |
 | `TaskDescriptionRepo` | `numbers` | `thresholds` | levelled |
 | `TaskShopDescRepo` | `bonusPerLevel` | `x7` | same values |
-| `TaskShopDescRepo` | `descLine1` | `description1` | same values |
-| `TaskShopDescRepo` | `descLine2` | `description2` | same values |
-| `TaskShopDescRepo` | `extraStr` | `x6` | same values |
 | `TaskShopDescRepo` | `icon` | `reward` | same values |
 | `TaskShopDescRepo` | `totalLevels` | `x4` | same values |
+| `TaskShopDescRepo` | `descLine1` | `description1` | levelled |
+| `TaskShopDescRepo` | `descLine2` | `description2` | levelled |
+| `TaskShopDescRepo` | `extraStr` | `x6` | levelled |
 | `TerritoryFightRepo` | `img` | `image` | same values |
 | `TesseractUpgradeRepo` | `base_cost` | `baseCost` | same values |
 | `TesseractUpgradeRepo` | `max_level` | `maxLevel` | same values |
@@ -792,17 +818,17 @@ The case no compiler catches on either side. Each is declared in `overrides/name
 | `TomeRepo` | `scalingType` | `scaling` | same values |
 | `TomeRepo` | `totalVal` | `totalValue` | same values |
 | `TomeRepo` | `uiPositionIndex` | `uiPosition` | same values |
-| `UpgradeVaultRepo` | `description_line1` | `description` | same values |
-| `UpgradeVaultRepo` | `description_line2` | `description2` | same values |
 | `UpgradeVaultRepo` | `max_level` | `maxLevel` | same values |
 | `UpgradeVaultRepo` | `scaling_factor` | `costScaling` | same values |
 | `UpgradeVaultRepo` | `unlock_req` | `unlockRequirement` | same values |
 | `UpgradeVaultRepo` | `base_cost` | `baseCost` | levelled |
-| `WeeklyActionRepo` | `desc` | `description` | same values |
+| `UpgradeVaultRepo` | `description_line1` | `description` | levelled |
+| `UpgradeVaultRepo` | `description_line2` | `description2` | levelled |
+| `WeeklyActionRepo` | `desc` | `description` | levelled |
 | `WeeklyBossRepo` | `healthMult` | `healthMultiplier` | same values |
 | `WeeklyBossRepo` | `xOff` | `xOffset` | same values |
+| `WeeklyShopRepo` | `desc` | `description` | same values |
 | `WeeklyShopRepo` | `intName` | `internalName` | same values |
-| `WeeklyShopRepo` | `desc` | `description` | levelled |
 
 ## Value matches too repetitive to trust
 
@@ -837,6 +863,8 @@ By the key each side declares its rows with, never by position. Where that is un
 | Repository | Pairing | Rows |
 | --- | --- | ---: |
 | `BubbleRepo` | none | 0 |
+| `PostOfficeUpgradesRepo` | position | 24 |
+| `QuestNameRepo` | position | 348 |
 | `TalentTreeRepo` | none | 0 |
 | `VendorRepo` | position | 9 |
 
@@ -853,7 +881,6 @@ The same type, in the same interface. Two unrelated changes look identical, so t
 | `MapNameModel` | `intName` | `internalName` | `string` |
 | `SeedInfoModel` | `lvlReq` | `levelReq` | `number` |
 | `StampItemModel` | `ID` | `itemId` | `number` |
-| `WeeklyActionModel` | `desc` | `description` | `string` |
 
 ## Repositories
 
@@ -869,23 +896,23 @@ The same type, in the same interface. Two unrelated changes look identical, so t
 
 ## Interfaces
 
-147 in both.
+149 in both.
 
-**Only ours (68)**
+**Only ours (72)**
 
-`AccountWideQuestModel`, `ArcadeRewardModel`, `AssetModel`, `AttributeEntryModel`, `BehaviourBlockModel`, `BehaviourEventModel`, `BehaviourModel`, `BehaviourSettingModel`, `CardModel`, `CarryCapacityBagModel`, `ColosseumEnemyModel`, `CustomRequirementModel`, `DeathNoteMobModel`, `DetailedComponentModel`, `DungeonEnemyModel`, `DungeonEnhancementModel`, `DungeonItemModel`, `DungeonPassiveModel`, `DungeonPassiveSetModel`, `DungeonTraitSetModel`, `EquipmentSetModel`, `ExoticMarketUpgradeModel`, `FishPoolEntryModel`, `FishingToolkitItemModel`, `FoodItemModel`, `GameAttributeModel`, `GameClassModel`, `GuildIconModel`, `GuildTaskModel`, `ItemDetailModel`, `ItemEquipNoteModel`, `ItemSourcesModel`, `ItemUsesModel`, `MainQuestLineModel`, `MapLayerModel`, `MapLayoutModel`, `MapRegionModel`, `MapSceneModel`, `MapTransitionModel`, `MonsterModel`, `NamedIndexModel`, `NpcPlaceModel`, `OccurrenceModel`, `OrbletMarketUpgradeModel`, `OwlUpgradeModel`, `PlacedActorModel`, `PostOfficeBoxModel`, `PostOfficeExtraModel`, `PostOfficePartModel`, `RiftBonusModel`, `RiftMonsterModel`, `RiftTaskModel`, `RoyalResourceModel`, `SkillModel`, `SlabItemModel`, `StampBonusIndexModel`, `SteamAchieveRowModel`, `SteamAchievementModel`, `SubTableSourceModel`, `TalentEnhancementModel`, `TaskShopEntryModel`, `TieredUpgradeModel`, `TitanModel`, `TowerTraitModel`, `VaultUpgradeModel`, `VendorStockModel`, `VialModel`, `WorshipTotemModel`
+`AccountWideQuestModel`, `ArcadeRewardModel`, `AssetModel`, `AttributeEntryModel`, `BehaviourBlockModel`, `BehaviourEventModel`, `BehaviourModel`, `BehaviourSettingModel`, `CardModel`, `CarryCapacityBagModel`, `ColosseumEnemyModel`, `CustomRequirementModel`, `DeathNoteMobModel`, `DetailedComponentModel`, `DungeonEnemyModel`, `DungeonEnhancementModel`, `DungeonItemModel`, `DungeonPassiveModel`, `DungeonPassiveSetModel`, `DungeonTraitSetModel`, `EquipmentSetModel`, `ExoticMarketUpgradeModel`, `FishPoolEntryModel`, `FishingToolkitItemModel`, `FoodItemModel`, `GameAttributeModel`, `GameClassModel`, `GuildIconModel`, `GuildTaskModel`, `ItemDetailModel`, `ItemEquipNoteModel`, `ItemSourcesModel`, `ItemUsesModel`, `MainQuestLineModel`, `MapLayerModel`, `MapLayoutModel`, `MapRegionModel`, `MapSceneModel`, `MapTransitionModel`, `MonsterModel`, `NamedIndexModel`, `NinjaCharmModel`, `NinjaGemstoneModel`, `NinjaHandItemModel`, `NinjaHatModel`, `NpcPlaceModel`, `OccurrenceModel`, `OrbletMarketUpgradeModel`, `OwlUpgradeModel`, `PlacedActorModel`, `PostOfficeBoxModel`, `PostOfficeExtraModel`, `PostOfficePartModel`, `RiftBonusModel`, `RiftMonsterModel`, `RiftTaskModel`, `RoyalResourceModel`, `SkillModel`, `SlabItemModel`, `StampBonusIndexModel`, `SteamAchieveRowModel`, `SteamAchievementModel`, `SubTableSourceModel`, `TalentEnhancementModel`, `TaskShopEntryModel`, `TieredUpgradeModel`, `TitanModel`, `TowerTraitModel`, `VaultUpgradeModel`, `VendorStockModel`, `VialModel`, `WorshipTotemModel`
 
-**Only theirs (110)**
+**Only theirs (108)**
 
-`ACItemModel`, `AmplifierStoneModel`, `BaseNinjaItemModel`, `BellImprovementModel`, `BonusItemModel`, `BubbaCharismaBonusModel`, `BubbaGiftModel`, `BubbaMegafleshModel`, `BuildModel`, `BuildTabModel`, `BuildTalentModel`, `ButtonBonusModel`, `CardDataModel`, `CardDropModel`, `CaseOutcomeModel`, `CauldronModel`, `ClamworksBonusModel`, `ClickerMegarewardModel`, `ClickerUpgradeModel`, `CoinDropModel`, `CoinRewardModel`, `ColEnemyModel`, `ColWaveModel`, `CollectionModelModel`, `CommonItemModel`, `ComponentBaseModel`, `ConsumableItemModel`, `CourtCaseModel`, `CropComponentModel`, `CustomQuestModel`, `CustomReqModel`, `DancingCoralBonusModel`, `DetRecipeComponentModel`, `DungEnemyModel`, `DungEnhanceModel`, `DungItemModel`, `DungPassiveModel`, `DungPassivesModel`, `DungSetModel`, `DungTraitModel`, `EctBonusModel`, `EnemyDetailsModel`, `EquipItemModel`, `EquipmentSetsModel`, `EventShopBonusModel`, `ExpRewardModel`, `FishPoolModel`, `FishingTKItemModel`, `FountainCurrencyModel`, `GambitBonusModel`, `GrimoireUpgradeModel`, `HarpStringModel`, `HoleJarBonusModel`, `HoleJarModel`, `ItemDropModel`, `ItemQuestModel`, `ItemRequirementModel`, `ItemVendorsModel`, `JadeComponentModel`, `LiquidComponentModel`, `MealComponentModel`, `MeasurementModel`, `MeasurementTypeModel`, `MeritocratyBonusModel`, `MiscUpgradeModel`, `MonumentBonusModel`, `MonumentModel`, `MonumentUnlockModel`, `NinjaPristineCharmModel`, `NinjaSymbolModel`, `NinjaTrinketModel`, `NinjaWeaponModel`, `NoteModel`, `NpcNoteModel`, `OrionMegafeatherModel`, `OrionUpgradeModel`, `PartModel`, `PoppyMegafishModel`, `PoppyUpgradeModel`, `PostOfficeUpgradesModel`, `QtylessComponentModel`, `QuestItemModel`, `RecipeDropModel`, `RecipeRewardModel`, `SailTreasureComponentModel`, `SedimentModel`, `SlabItemSortModel`, `SoulComponentModel`, `SourcesModel`, `SpelunkingElixirModel`, `SpiceComponentModel`, `StatItemModel`, `StorageOrdersModel`, `StudyModel`, `SubTableDropModel`, `SubTablesModel`, `SummonComponentModel`, `SummonEnemyBonusModel`, `SummonEnemyModel`, `TalentDropModel`, `TalentNameModel`, `TalentRewardModel`, `TaskShopDescModel`, `TesseractUpgradeModel`, `TomeEpilogueBonusModel`, `UpgradeVaultItemModel`, `UpgradeVaultModel`, `UsesModel`, `VendorsModel`, `VoteBonusModel`
+`ACItemModel`, `AmplifierStoneModel`, `BaseNinjaItemModel`, `BellImprovementModel`, `BonusItemModel`, `BubbaCharismaBonusModel`, `BubbaGiftModel`, `BubbaMegafleshModel`, `BuildModel`, `BuildTabModel`, `BuildTalentModel`, `ButtonBonusModel`, `CardDataModel`, `CardDropModel`, `CaseOutcomeModel`, `CauldronModel`, `ClamworksBonusModel`, `ClickerMegarewardModel`, `ClickerUpgradeModel`, `CoinDropModel`, `CoinRewardModel`, `ColEnemyModel`, `ColWaveModel`, `CollectionModelModel`, `CommonItemModel`, `ComponentBaseModel`, `ConsumableItemModel`, `CourtCaseModel`, `CropComponentModel`, `CustomQuestModel`, `CustomReqModel`, `DancingCoralBonusModel`, `DetRecipeComponentModel`, `DungEnemyModel`, `DungEnhanceModel`, `DungItemModel`, `DungPassiveModel`, `DungPassivesModel`, `DungSetModel`, `DungTraitModel`, `EctBonusModel`, `EnemyDetailsModel`, `EquipItemModel`, `EquipmentSetsModel`, `EventShopBonusModel`, `ExpRewardModel`, `FishPoolModel`, `FishingTKItemModel`, `FountainCurrencyModel`, `GambitBonusModel`, `GrimoireUpgradeModel`, `HarpStringModel`, `HoleJarBonusModel`, `HoleJarModel`, `ItemDropModel`, `ItemQuestModel`, `ItemRequirementModel`, `ItemVendorsModel`, `JadeComponentModel`, `LiquidComponentModel`, `MealComponentModel`, `MeasurementModel`, `MeasurementTypeModel`, `MeritocratyBonusModel`, `MiscUpgradeModel`, `MonumentBonusModel`, `MonumentModel`, `MonumentUnlockModel`, `NinjaTrinketModel`, `NinjaWeaponModel`, `NoteModel`, `NpcNoteModel`, `OrionMegafeatherModel`, `OrionUpgradeModel`, `PartModel`, `PoppyMegafishModel`, `PoppyUpgradeModel`, `PostOfficeUpgradesModel`, `QtylessComponentModel`, `QuestItemModel`, `RecipeDropModel`, `RecipeRewardModel`, `SailTreasureComponentModel`, `SedimentModel`, `SlabItemSortModel`, `SoulComponentModel`, `SourcesModel`, `SpelunkingElixirModel`, `SpiceComponentModel`, `StatItemModel`, `StorageOrdersModel`, `StudyModel`, `SubTableDropModel`, `SubTablesModel`, `SummonComponentModel`, `SummonEnemyBonusModel`, `SummonEnemyModel`, `TalentDropModel`, `TalentNameModel`, `TalentRewardModel`, `TaskShopDescModel`, `TesseractUpgradeModel`, `TomeEpilogueBonusModel`, `UpgradeVaultItemModel`, `UpgradeVaultModel`, `UsesModel`, `VendorsModel`, `VoteBonusModel`
 
 ## Enums
 
 7 in both.
 
-**Only ours (6)**
+**Only ours (7)**
 
-`AssetKindEnum`, `ComponentKindEnum`, `DropKindEnum`, `NamedByEnum`, `PlacementEvidenceEnum`, `SourceKindEnum`
+`AssetKindEnum`, `ComponentKindEnum`, `DropKindEnum`, `NamedByEnum`, `NinjaItemKindEnum`, `PlacementEvidenceEnum`, `SourceKindEnum`
 
 **Only theirs (11)**
 
@@ -893,17 +920,20 @@ The same type, in the same interface. Two unrelated changes look identical, so t
 
 ## Interfaces whose fields moved
 
-100 of them.
+142 of them.
 
 ### `AchievementModel`
 
 - only ours: `quantity`, `description`
 - only theirs: `qty`, `desc`
+- `name`: `string` -> `GameText`
+- `rewards`: `string` -> `GameText`
 
 ### `ActiveTalentModel`
 
 - only ours: `k`, `d`, `afkRange`, `afkType`, `afkActivity`
 - only theirs: `K`, `D`, `AFKrange`, `AFKtype`, `AFKactivity`
+- `name`: `string` -> `GameText`
 
 ### `AnvilProduceModel`
 
@@ -913,6 +943,10 @@ The same type, in the same interface. Two unrelated changes look identical, so t
 ### `ArcadeBonusModel`
 
 - only theirs: `barType`
+- `effect`: `string` -> `GameText`
+- `func`: `string` -> `GameText`
+- `type`: `string` -> `GameText`
+- `lvlUpText`: `string` -> `GameText`
 
 ### `ArenaBonusModel`
 
@@ -923,6 +957,22 @@ The same type, in the same interface. Two unrelated changes look identical, so t
 
 - only ours: `levelReqToCraft`, `levelReqToEquip`, `itemClass`, `weaponPower`, `strength`, `agility`, `wisdom`, `luck`, `defence`, `misc1`, `misc2`, `upgradeSlotsLeft`, `skill`, `skillPower`
 - only theirs: `Skill`, `Skill_Power`, `lvReqToCraft`, `lvReqToEquip`, `Class`, `Weapon_Power`, `STR`, `AGI`, `WIS`, `LUK`, `Defence`, `miscUp1`, `miscUp2`, `Upgrade_Slots_Left`
+- `displayName`: `string` -> `GameText`
+
+### `ArtifactModel`
+
+- `name`: `string` -> `GameText`
+- `bonus`: `string` -> `GameText`
+- `ancientBonus`: `string` -> `GameText`
+
+### `AtomColliderModel`
+
+- `name`: `string` -> `GameText`
+- `desc`: `string` -> `GameText`
+
+### `BaseItemModel`
+
+- `displayName`: `string` -> `GameText`
 
 ### `BellActionModel`
 
@@ -931,12 +981,18 @@ The same type, in the same interface. Two unrelated changes look identical, so t
 
 ### `BellBonusModel`
 
+- `description`: `string` -> `GameText`
 - `value`: `string` -> `number`
 
 ### `BigFishBonusModel`
 
 - only ours: `description`
 - only theirs: `desc`, `filler`
+- `name`: `string` -> `GameText`
+
+### `BonusMapModel`
+
+- `bonus`: `string` -> `GameText`
 
 ### `BossAttackModel`
 
@@ -948,23 +1004,42 @@ The same type, in the same interface. Two unrelated changes look identical, so t
 
 ### `BribeModel`
 
-- `amount`: `number` -> `string`
+- `name`: `string` -> `GameText`
+- `desc`: `string` -> `GameText`
+- `type`: `string` -> `GameText`
+- `intName`: `string` -> `GameText`
+- `amount`: `number` -> `GameText`
+
+### `BubbaUpgradeModel`
+
+- `name`: `string` -> `GameText`
+- `description`: `string` -> `GameText`
 
 ### `BubbleModel`
 
 - only ours: `index`, `scaling`
 - only theirs: `func`
+- `name`: `string` -> `GameText`
+- `description`: `string` -> `GameText`
 - `requirements`: `ComponentBaseModel[]` -> `ComponentModel[]`
 
 ### `BuildingModel`
 
 - only ours: `levelUpReq`, `maxLevel`, `costIncrement`, `bonusIncrement`
 - only theirs: `lvlUpReq`, `maxLvl`, `costInc`, `bonusInc`
+- `name`: `string` -> `GameText`
+- `description`: `string` -> `GameText`
+- `bonus`: `string` -> `GameText`
 
 ### `ButtonTaskModel`
 
 - only ours: `target`, `scaling`, `scalingRate`, `x1`, `cycles`
 - only theirs: `baseRequirement`, `scalingType`, `scalingValue`, `x4`, `cycleIndexes`
+- `description`: `string` -> `GameText`
+
+### `CaptainBonusModel`
+
+- `bonus`: `string` -> `GameText`
 
 ### `CardDropChanceModel`
 
@@ -972,38 +1047,55 @@ The same type, in the same interface. Two unrelated changes look identical, so t
 
 ### `CardItemModel`
 
+- `displayName`: `string` -> `GameText`
 - `cardData`: `CardDataModel` -> `CardModel`
 
 ### `CardSetModel`
 
 - only ours: `name`
+- `bonus`: `string` -> `GameText`
+
+### `CarryBagItemModel`
+
+- `displayName`: `string` -> `GameText`
 
 ### `ChapterBonusModel`
 
 - only ours: `name`, `scaling`, `x6`
 - only theirs: `bonus`, `func`, `requiredPages`
 
+### `ChestItemModel`
+
+- `displayName`: `string` -> `GameText`
+
 ### `ChipModel`
 
 - only ours: `baseValue`
 - only theirs: `baseVal`
+- `name`: `string` -> `GameText`
+- `bonus`: `string` -> `GameText`
+- `description`: `string` -> `GameText`
 - `requirements`: `ComponentBaseModel[]` -> `ComponentModel[]`
+- `stat`: `string` -> `GameText`
 
 ### `ColosseumModel`
 
-- only ours: `x1`, `x2`, `x3`, `x4`, `x5`, `x6`, `reward1`, `reward2`, `reward3`, `x7`, `x8`, `x9`, `x10`, `x11`, `x12`
-- only theirs: `map`, `node`, `colMap`, `keyCost`, `infoX`, `infoY`, `bronzeScore`, `silverScore`, `goldScore`, `bronzeNode`, `silverNode`, `goldNode`, `bronzeX`, `silverX`, `goldX`
+- only ours: `x1`, `x2`, `x3`, `x4`, `x5`, `x6`, `x7`, `x8`, `x9`, `x10`, `x11`, `x12`
+- only theirs: `map`, `node`, `colMap`, `keyCost`, `infoX`, `infoY`, `bronzeNode`, `silverNode`, `goldNode`, `bronzeX`, `silverX`, `goldX`
 - `waves`: `ColWaveModel[]` -> `ColosseumEnemyModel[][]`
 
 ### `CompanionModel`
 
 - only ours: `displayName`
-- only theirs: `x6`, `x7`, `desc2`, `bonus2`
+- `desc`: `string` -> `GameText`
+- `desc2`: `string` -> `GameText`
 
 ### `CompassUpgradeModel`
 
 - only ours: `costScaling`, `x1`, `group`
 - only theirs: `costMult`, `x6`, `upgradeType`
+- `name`: `string` -> `GameText`
+- `description`: `string` -> `GameText`
 
 ### `ComponentModel`
 
@@ -1013,16 +1105,26 @@ The same type, in the same interface. Two unrelated changes look identical, so t
 
 - only ours: `mapIndex`, `x1`, `x2`, `x3`, `kind`
 - only theirs: `area`, `num1`, `num2`, `num3`, `type`
+- `requirement`: `string` -> `GameText`
+
+### `CoralReefUpgradeModel`
+
+- `desc`: `string` -> `GameText`
 
 ### `CosmoUpgradeModel`
 
 - only ours: `group`, `index`, `bonusPerLevel`, `description`
 - only theirs: `perLvl`, `zero`, `desc`, `cosmoType`, `maxEnhance`
+- `name`: `string` -> `GameText`
 
 ### `CritterModel`
 
 - only ours: `mapIndex`, `x1`, `internalName`, `x2`, `efficiencyForBonus`, `displayName`
 - only theirs: `location`, `shiny`, `effForBonus`
+
+### `DescItemModel`
+
+- `displayName`: `string` -> `GameText`
 
 ### `DetDropsModel`
 
@@ -1037,6 +1139,22 @@ The same type, in the same interface. Two unrelated changes look identical, so t
 
 - only ours: `index`, `kind`, `text`, `nextIndex`, `levelRequirement`, `levelType`, `questIndex`, `name`
 - only theirs: `Type`, `DialogueText`, `NextIndex`, `Name`
+
+### `DivinityStyleModel`
+
+- `name`: `string` -> `GameText`
+- `desc`: `string` -> `GameText`
+
+### `DreamChallengeModel`
+
+- `challenge`: `string` -> `GameText`
+- `reward`: `string` -> `GameText`
+- `filler`: `string` -> `GameText`
+
+### `DreamUpgradeModel`
+
+- `name`: `string` -> `GameText`
+- `upgrade`: `string` -> `GameText`
 
 ### `DropModel`
 
@@ -1068,21 +1186,71 @@ The same type, in the same interface. Two unrelated changes look identical, so t
 
 ### `FeatherModel`
 
-- `x3`: `number` -> `string`
+- `name`: `string` -> `GameText`
+- `x3`: `number` -> `GameText`
+- `bonus1`: `string` -> `GameText`
+- `bonus2`: `string` -> `GameText`
 
 ### `FishingToolkitModel`
 
 - only ours: `displayName`
+- `name`: `string` -> `GameText`
+
+### `FlurboShopModel`
+
+- `intId`: `string` -> `GameText`
+- `displayName`: `string` -> `GameText`
+- `description`: `string` -> `GameText`
 
 ### `FountainUpgradeModel`
 
 - only ours: `group`, `unlockedBy`, `x1`, `currency`
 - only theirs: `waterIndex`, `prerequisiteIndex`, `uiPosition`, `costCurrencyIndex`, `marbleizeEligible`
+- `name`: `string` -> `GameText`
+- `description`: `string` -> `GameText`
+
+### `GamingBoxModel`
+
+- `name`: `string` -> `GameText`
+- `desc`: `string` -> `GameText`
+
+### `GamingPaletteModel`
+
+- `name`: `string` -> `GameText`
+- `bonus`: `string` -> `GameText`
+
+### `GamingSuperbitModel`
+
+- `description`: `string` -> `GameText`
+- `name`: `string` -> `GameText`
+
+### `GamingUpgradeModel`
+
+- `name`: `string` -> `GameText`
+- `desc`: `string` -> `GameText`
 
 ### `GemShopItemModel`
 
 - only ours: `item`, `shopName`, `description`, `x1`, `quantity`
 - only theirs: `name`, `mtxName`, `itemDisplayName`, `desc`, `no`, `qty`
+
+### `GodInfoModel`
+
+- `name`: `string` -> `GameText`
+- `majorBonus`: `string` -> `GameText`
+- `passiveBonus`: `string` -> `GameText`
+- `blessingBonus`: `string` -> `GameText`
+- `preUnlockMessage`: `string` -> `GameText`
+
+### `GoldenFoodItemModel`
+
+- `displayName`: `string` -> `GameText`
+
+### `GuildBonusModel`
+
+- `name`: `string` -> `GameText`
+- `bonus`: `string` -> `GameText`
+- `func`: `string` -> `GameText`
 
 ### `HarpNoteModel`
 
@@ -1093,6 +1261,11 @@ The same type, in the same interface. Two unrelated changes look identical, so t
 
 - only ours: `x1`, `x2`, `maxLevel`, `x3`, `description`, `displayOrder`
 - only theirs: `squareImageType`, `costType`, `baseCost`, `costCalcType`, `desc`, `order`
+- `name`: `string` -> `GameText`
+
+### `InvBagItemModel`
+
+- `displayName`: `string` -> `GameText`
 
 ### `IslandInfoModel`
 
@@ -1114,11 +1287,16 @@ The same type, in the same interface. Two unrelated changes look identical, so t
 
 - only ours: `cost`, `costMultiplier`
 - only theirs: `costA`, `costB`, `filler1`, `filler2`
+- `name`: `string` -> `GameText`
+- `bonus`: `string` -> `GameText`
 
 ### `JewelModel`
 
 - only ours: `reach`
 - only theirs: `range`
+- `name`: `string` -> `GameText`
+- `effect`: `string` -> `GameText`
+- `description`: `string` -> `GameText`
 - `requirements`: `ComponentBaseModel[]` -> `ComponentModel[]`
 
 ### `KeychainBonusesModel`
@@ -1129,11 +1307,26 @@ The same type, in the same interface. Two unrelated changes look identical, so t
 
 - only ours: `levelReqToCraft`, `levelReqToEquip`, `itemClass`, `weaponPower`, `strength`, `agility`, `wisdom`, `luck`, `defence`, `misc1`, `misc2`, `upgradeSlotsLeft`
 - only theirs: `lvReqToCraft`, `lvReqToEquip`, `Class`, `Weapon_Power`, `STR`, `AGI`, `WIS`, `LUK`, `Defence`, `miscUp1`, `miscUp2`, `Upgrade_Slots_Left`
+- `displayName`: `string` -> `GameText`
 
 ### `LabBonusModel`
 
 - only ours: `number`, `reach`
 - only theirs: `no`, `range`
+- `name`: `string` -> `GameText`
+- `description`: `string` -> `GameText`
+
+### `LampWishModel`
+
+- `name`: `string` -> `GameText`
+- `desc`: `string` -> `GameText`
+
+### `LegendTalentModel`
+
+- `name`: `string` -> `GameText`
+- `x3`: `string` -> `GameText`
+- `bonus`: `string` -> `GameText`
+- `description`: `string` -> `GameText`
 
 ### `MapDataModel`
 
@@ -1143,21 +1336,49 @@ The same type, in the same interface. Two unrelated changes look identical, so t
 
 - only ours: `internalName`
 - only theirs: `intName`
+- `name`: `string` -> `GameText`
 
 ### `MarketInfoModel`
 
 - only ours: `maxLevel`, `bonusPerLevel`
 - only theirs: `maxLvl`, `bonusPerLvl`
+- `name`: `string` -> `GameText`
+- `bonus`: `string` -> `GameText`
+
+### `MealModel`
+
+- `name`: `string` -> `GameText`
+- `bonusText`: `string` -> `GameText`
+- `description`: `string` -> `GameText`
+- `bonusKey`: `string` -> `GameText`
 
 ### `NinjaItemModel`
 
-- only ours: `internalName`, `kind`, `x1`, `x2`, `x3`, `x4`
+- only ours: `internalName`, `kind`
 - only theirs: `desc`, `filler`, `internalId`, `itemTypeId`, `itemType`, `itemId`
+- `name`: `string` -> `GameText`
+
+### `NinjaPristineCharmModel`
+
+- only ours: `internalName`, `kind`, `bonusValue`, `description`
+- only theirs: `desc`, `internalId`, `itemTypeId`, `itemType`, `itemId`
+- `name`: `string` -> `GameText`
+- `x1`: `number` -> `string`
+- `bonus`: `string` -> `GameText`
+
+### `NinjaSymbolModel`
+
+- only ours: `internalName`, `kind`, `x2`, `description`, `x3`
+- only theirs: `desc`, `bonus`, `internalId`, `itemTypeId`, `itemType`, `itemId`
+- `name`: `string` -> `GameText`
+- `x1`: `number` -> `string`
 
 ### `NinjaUpgradeModel`
 
 - only ours: `bonusPerLevel`
 - only theirs: `bonusPerLvl`
+- `name`: `string` -> `GameText`
+- `bonus`: `string` -> `GameText`
 
 ### `NpcHeadModel`
 
@@ -1173,6 +1394,17 @@ The same type, in the same interface. Two unrelated changes look identical, so t
 
 - only ours: `levelReqToCraft`, `levelReqToEquip`, `itemClass`, `weaponPower`, `strength`, `agility`, `wisdom`, `luck`, `defence`, `misc1`, `misc2`, `upgradeSlotsLeft`, `skill`, `skillPower`
 - only theirs: `Skill`, `Skill_Power`, `lvReqToCraft`, `lvReqToEquip`, `Class`, `Weapon_Power`, `STR`, `AGI`, `WIS`, `LUK`, `Defence`, `miscUp1`, `miscUp2`, `Upgrade_Slots_Left`
+- `displayName`: `string` -> `GameText`
+
+### `OreItemModel`
+
+- `displayName`: `string` -> `GameText`
+
+### `PetGeneModel`
+
+- `name`: `string` -> `GameText`
+- `description`: `string` -> `GameText`
+- `combatDescription`: `string` -> `GameText`
 
 ### `PetModel`
 
@@ -1183,12 +1415,30 @@ The same type, in the same interface. Two unrelated changes look identical, so t
 
 - only ours: `displayName`
 
+### `PetUpgradeModel`
+
+- `upgradeName`: `string` -> `GameText`
+- `filler`: `string` -> `GameText`
+- `material`: `string` -> `GameText`
+- `description`: `string` -> `GameText`
+- `boostEffect`: `string` -> `GameText`
+
 ### `PostOfficeModel`
 
 - only ours: `index`, `name`, `extra`
 - only theirs: `coinRewards`
 - `orders`: `PartModel[]` -> `PostOfficePartModel[]`
 - `rewards`: `PartModel[]` -> `PostOfficePartModel[]`
+
+### `PostOfficeUpgradeModel`
+
+- `bonus`: `string` -> `GameText`
+
+### `PrayerModel`
+
+- `name`: `string` -> `GameText`
+- `bonus`: `string` -> `GameText`
+- `curse`: `string` -> `GameText`
 
 ### `QuestModel`
 
@@ -1198,6 +1448,7 @@ The same type, in the same interface. Two unrelated changes look identical, so t
 ### `QuestNameModel`
 
 - only ours: `npc`, `dialogueIndex`, `internalName`, `reclaimable`
+- `name`: `string` -> `GameText`
 
 ### `RandoListModel`
 
@@ -1217,25 +1468,46 @@ The same type, in the same interface. Two unrelated changes look identical, so t
 
 - only ours: `square`, `x1`, `x2`, `bonus`
 - only theirs: `index`, `maxLevel`, `bonusPerLevel`, `description`
+- `name`: `string` -> `GameText`
 
 ### `SaltLickModel`
 
 - only ours: `displayName`
+- `item`: `string` -> `GameText`
+- `desc`: `string` -> `GameText`
 
 ### `SeedInfoModel`
 
 - only ours: `levelReq`
 - only theirs: `lvlReq`
+- `name`: `string` -> `GameText`
 
 ### `ShinyBonusModel`
 
 - only ours: `index`, `description`, `perLevel`
 - only theirs: `shinyIndex`, `shinyBonusDesc`, `bonusPerLvl`
 
+### `ShrineModel`
+
+- `name`: `string` -> `GameText`
+- `desc`: `string` -> `GameText`
+
+### `SigilModel`
+
+- `name`: `string` -> `GameText`
+- `filler`: `string` -> `GameText`
+- `desc`: `string` -> `GameText`
+
 ### `SkullItemModel`
 
 - only ours: `levelReqToCraft`, `levelReqToEquip`, `itemClass`, `weaponPower`, `strength`, `agility`, `wisdom`, `luck`, `defence`, `misc1`, `misc2`, `upgradeSlotsLeft`, `skill`, `skillPower`, `speed`
 - only theirs: `Skill`, `Skill_Power`, `Speed`, `lvReqToCraft`, `lvReqToEquip`, `Class`, `Weapon_Power`, `STR`, `AGI`, `WIS`, `LUK`, `Defence`, `miscUp1`, `miscUp2`, `Upgrade_Slots_Left`
+- `displayName`: `string` -> `GameText`
+
+### `SkullShopModel`
+
+- `description`: `string` -> `GameText`
+- `rewardId`: `string` -> `GameText`
 
 ### `SourceModel`
 
@@ -1250,10 +1522,21 @@ The same type, in the same interface. Two unrelated changes look identical, so t
 
 - only ours: `tunnel`, `chance`, `value`
 - only theirs: `tunnelIndex`, `x6`, `x7`
+- `name`: `string` -> `GameText`
 
 ### `SpelunkingTunnelModel`
 
+- `name`: `string` -> `GameText`
+- `loreBonus`: `string` -> `GameText`
 - `discoveries`: `SpelunkingDiscoveryModel[]` -> `string[]`
+
+### `SpelunkingUpgradeModel`
+
+- `name`: `string` -> `GameText`
+- `dash1`: `string` -> `GameText`
+- `dash2`: `string` -> `GameText`
+- `description`: `string` -> `GameText`
+- `dash3`: `string` -> `GameText`
 
 ### `StampDataModel`
 
@@ -1261,15 +1544,29 @@ The same type, in the same interface. Two unrelated changes look identical, so t
 - only theirs: `startV`, `mCostExp`, `cCostExp`
 - `material`: `QtylessComponentModel` -> `ComponentModel`
 
+### `StampDescriptionModel`
+
+- `descriptions`: `string[]` -> `GameText[]`
+
 ### `StampItemModel`
 
 - only ours: `itemId`
 - only theirs: `ID`
+- `displayName`: `string` -> `GameText`
 
 ### `StarSignModel`
 
 - only ours: `index`, `bonuses`, `previousRequired`
 - only theirs: `text`, `prevReq`
+- `name`: `string` -> `GameText`
+
+### `StatueItemModel`
+
+- `displayName`: `string` -> `GameText`
+
+### `StoneItemModel`
+
+- `displayName`: `string` -> `GameText`
 
 ### `StorageOrderModel`
 
@@ -1289,21 +1586,27 @@ The same type, in the same interface. Two unrelated changes look identical, so t
 
 - only ours: `bonusQuantity`, `summonLevelReq`, `maxLevel`
 - only theirs: `bonusQty`, `summonLvlReq`, `maxLvl`, `filler`
+- `name`: `string` -> `GameText`
+- `bonus`: `string` -> `GameText`
 
 ### `SushiModel`
 
 - only ours: `knowledgeCategory`, `knowledgeLabel`, `knowledgeBase`
 - only theirs: `knowledgeBonusCategory`, `knowledgeBonusBase`
+- `name`: `string` -> `GameText`
+- `unlockDescription`: `string` -> `GameText`
 
 ### `SushiStationUpgradeModel`
 
-- only ours: `baseCost`, `costScaling`, `x1`
-- only theirs: `index`, `costExponent`, `bonusPerLevel`, `costMultiplier`
+- only theirs: `index`
+- `name`: `string` -> `GameText`
+- `description`: `string` -> `GameText`
 
 ### `TalentModel`
 
 - only ours: `id`, `bonus`
 - only theirs: `x1`, `x2`, `funcX`, `y1`, `y2`, `funcY`, `lvlUpText`, `skillIndex`, `activeData`
+- `description`: `string` -> `GameText`
 
 ### `TalentTreeModel`
 
@@ -1314,6 +1617,8 @@ The same type, in the same interface. Two unrelated changes look identical, so t
 
 - only ours: `x1`, `x2`, `secondLine`, `thresholds`, `group`
 - only theirs: `extraStr`, `number1`, `descLine2`, `numbers`
+- `name`: `string` -> `GameText`
+- `description`: `string` -> `GameText`
 
 ### `TaskUnlockModel`
 
@@ -1325,25 +1630,33 @@ The same type, in the same interface. Two unrelated changes look identical, so t
 - only ours: `world`, `tiers`
 - only theirs: `unlocks`
 
+### `TerritoryEnemyModel`
+
+- `id`: `string` -> `GameText`
+
 ### `TerritoryFightModel`
 
 - only ours: `image`
 - only theirs: `img`, `filler1`, `filler2`, `filler3`
+- `battleName`: `string` -> `GameText`
 
 ### `TomeModel`
 
 - only ours: `keyQuantity`, `scaling`, `totalValue`, `description`, `uiPosition`
 - only theirs: `keyQty`, `scalingType`, `totalVal`, `desc`, `uiPositionIndex`
+- `name`: `string` -> `GameText`
 
 ### `ToolItemModel`
 
 - only ours: `levelReqToCraft`, `levelReqToEquip`, `itemClass`, `weaponPower`, `strength`, `agility`, `wisdom`, `luck`, `defence`, `misc1`, `misc2`, `upgradeSlotsLeft`, `skill`, `skillPower`, `speed`
 - only theirs: `Skill`, `Skill_Power`, `Speed`, `lvReqToCraft`, `lvReqToEquip`, `Class`, `Weapon_Power`, `STR`, `AGI`, `WIS`, `LUK`, `Defence`, `miscUp1`, `miscUp2`, `Upgrade_Slots_Left`
+- `displayName`: `string` -> `GameText`
 
 ### `TrapBoxItemModel`
 
 - only ours: `levelReqToCraft`, `levelReqToEquip`, `itemClass`, `weaponPower`, `strength`, `agility`, `wisdom`, `luck`, `defence`, `misc1`, `misc2`, `upgradeSlotsLeft`, `skill`, `skillPower`, `speed`, `trapBox`
 - only theirs: `trapBoxData`, `Skill`, `Skill_Power`, `Speed`, `lvReqToCraft`, `lvReqToEquip`, `Class`, `Weapon_Power`, `STR`, `AGI`, `WIS`, `LUK`, `Defence`, `miscUp1`, `miscUp2`, `Upgrade_Slots_Left`
+- `displayName`: `string` -> `GameText`
 
 ### `TrapBoxModel`
 
@@ -1363,6 +1676,7 @@ The same type, in the same interface. Two unrelated changes look identical, so t
 
 - only ours: `levelReqToCraft`, `levelReqToEquip`, `itemClass`, `weaponPower`, `strength`, `agility`, `wisdom`, `luck`, `defence`, `misc1`, `misc2`, `upgradeSlotsLeft`, `speed`, `reach`
 - only theirs: `Speed`, `Reach`, `lvReqToCraft`, `lvReqToEquip`, `Class`, `Weapon_Power`, `STR`, `AGI`, `WIS`, `LUK`, `Defence`, `miscUp1`, `miscUp2`, `Upgrade_Slots_Left`
+- `displayName`: `string` -> `GameText`
 
 ### `WeeklyActionModel`
 
@@ -1373,11 +1687,24 @@ The same type, in the same interface. Two unrelated changes look identical, so t
 
 - only ours: `taskIndices`, `healthMultiplier`, `xOffset`
 - only theirs: `possibleTasks`, `healthMult`, `xOff`
+- `name`: `string` -> `GameText`
 
 ### `WeeklyShopModel`
 
 - only ours: `internalName`, `description`, `x1`
 - only theirs: `intName`, `desc`, `itemType`
+- `name`: `string` -> `GameText`
+
+### `WeeklyTaskModel`
+
+- `desc`: `string` -> `GameText`
+- `requirement`: `string` -> `GameText`
+- `icon`: `string` -> `GameText`
+
+### `ZenithMarketModel`
+
+- `name`: `string` -> `GameText`
+- `description`: `string` -> `GameText`
 
 ## Enums whose members moved
 

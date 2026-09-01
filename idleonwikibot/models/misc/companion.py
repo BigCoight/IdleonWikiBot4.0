@@ -13,6 +13,13 @@ class Companion(Model):
     Typing it as display text despaces it, so ``fm_frog`` is stored and keyed as
     ``fm frog`` and matches nothing in the monster table -- which reports
     `Abacus Frog` and `Bin Goosey` as having no shipped name.
+
+    **The row is twelve columns wide and this once declared eight**, so the
+    second bonus went unread on all 175 companions. Nothing in the deciphered
+    logic reads `CompanionDB` at all, so :attr:`desc2` and :attr:`bonus2` are
+    named from what they hold: a second sentence beside the first, and a second
+    number beside the first number. The two between them are the unnamed pair
+    that parallels ``x4`` and ``x5``, and they keep neutral names.
     """
 
     id: str = column(0)
@@ -23,6 +30,12 @@ class Companion(Model):
     x3: Count = column(5)
     x4: Count = column(6)
     x5: Count = column(7)
+    x6: Count = column(8)
+    x7: Count = column(9)
+    #: The companion's second bonus, and what it is worth. Every row carries
+    #: both.
+    desc2: DisplayText = column(10)
+    bonus2: Numeric = column(11)
 
     #: The companion's shipped name. Companions are monsters, so this comes
     #: from the monster table: `slimeB` is `Glunko The Massive`. Six of them
@@ -31,7 +44,7 @@ class Companion(Model):
     display_name: ShippedName = None
 
     class Meta:
-        width = 8
+        width = 12
         match_on = "id"
 
     def render(self) -> str:

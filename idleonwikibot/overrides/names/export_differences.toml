@@ -36,3 +36,637 @@
 #
 # WRITTEN BY CODE: no. Nothing in this project writes this file; a regeneration
 # cannot touch what you type here.
+
+# ======================================================================
+# The fork strips the game's `{` and `}` out of display text; we keep them.
+#
+# `{` marks where the game splices a computed number into a sentence, and `}`
+# marks a second one. Removing them leaves `+% Total Damage` -- a sentence a
+# consumer cannot render, because nothing in it says where the number goes.
+# This is one difference, and it accounts for most of the entries below that
+# say so.
+# ======================================================================
+
+[changed.AchievementRepo.rewards]
+reason = "The fork strips the game's `{` placeholder. Ours keeps it: `*{2% Arcade balls/hr` says where the number goes and `*2% Arcade balls/hr` does not. 118 of 420."
+
+[changed.ButtonTaskRepo.description]
+reason = "The fork strips the game's `{` placeholder. 18 of 57."
+
+[changed.CardRepo.effect]
+reason = "Two rows, and neither is a difference in the data. One is the `{` placeholder the fork strips; the other is our padding row `Blank`, which the game ships with card id `A0` -- the same id a real card carries, so the join pairs our filler against their Green Mushroom."
+
+[changed.DreamUpgradeRepo.upgrade]
+reason = "The fork strips the game's `{` and `}` placeholders. 10 of 14."
+
+[changed.GamingSuperbitsRepo.description]
+reason = "The fork strips the game's `{` and `}` placeholders. 5 of 72."
+
+[changed.ShrineRepo.desc]
+reason = "The fork strips the game's `{` and `}` placeholders. All 9."
+
+[changed.SkullShopRepo.description]
+reason = "The fork strips the game's `{` placeholder. 7 of 20."
+
+[changed.StampDescriptionRepo.descriptions]
+reason = "The fork strips the game's `{` placeholder from every line of all three lists."
+
+[changed.WeeklyTaskRepo.requirement]
+reason = "The fork strips the game's `{` placeholder. 18 of 25."
+
+# ======================================================================
+# The fork transformed text for the wiki's benefit. We publish what the game
+# ships and leave presentation to whatever presents it.
+# ======================================================================
+
+[changed.ActiveTalentRepo.name]
+reason = "The game ships `BLAH`; the fork title-cases it for the wiki, as it does for `SigilRepo`. Casing is presentation and belongs to whatever renders it. All 93."
+
+[changed.SigilRepo.name]
+reason = "`SigilRepo.generateRepo` calls `string.capwords` on the name. The game ships `LOOT PILE` and the wiki wanted `Loot Pile`; the export is not the wiki. All 24."
+
+[changed.UpgradeVaultRepo.name]
+reason = "The fork keeps the `製` the game writes into the name column, and then tests `\"製\" in name` to set `has_tooltip`. It is a marker, not part of the name: we strip it from the name and publish the same fact as `hasTooltip`. 30 of 90."
+
+# ======================================================================
+# A blank the fork writes as a sentinel and we write as nothing.
+#
+# `-1`, `"Blank"` and `"N/A"` are the game's padding, not costs, names or
+# links. A consumer that reads one arithmetically gets a wrong answer with
+# nothing to say so; `null` and `""` cannot be read arithmetically at all.
+# ======================================================================
+
+[changed.DreamUpgradeRepo.x2]
+reason = "The fork writes `-1` where the column is empty. One row of 14."
+
+[changed.EnemyNavRepo.next]
+reason = "The fork writes `\"Blank\"` for the last enemy in a chain; there is no next enemy and `null` says so. 6 of 146."
+
+[changed.GemShopRepo.cost]
+reason = "The fork writes `-1` where the game has not priced a row -- the ones whose name reads `NAME OF ITEM`. A price of minus one is not a price. 30 of 144."
+
+[changed.GemShopRepo.section]
+reason = "The fork writes the game's own `\"Blank\"` padding through to the export. 32 of 144."
+
+[changed.PetStatRepo.x1]
+reason = "The fork writes `-1` for an unfilled column. 12 of 69."
+
+[changed.PetUpgradeRepo.cost]
+reason = "The fork writes `-1` for the upgrade the game has not priced. One row of 13."
+
+# ======================================================================
+# A number the fork wrote as text, or text it forced into a number.
+#
+# Our scalar types stay. Where the fork coerced a column that is not always
+# numeric, the coercion lost data and is named as such.
+# ======================================================================
+
+[changed.BellBonusRepo.value]
+reason = "The fork publishes the column as a string. It is a number in every row and every use of it is arithmetic."
+
+[changed.BribeRepo.amount]
+reason = "**The fork's number is the loss here, not ours.** Six of the 41 rows hold `6&7`, `13&7`, `20&7`, `27&7` or `34&7` -- two indices in one cell -- and the fork's `Integer` type turns each into `-1`. A column that is mostly numeric and sometimes not is a string."
+
+[changed.FeatherRepo.x3]
+reason = "Same shape as `BribeRepo.amount`: the column holds `Nah` on some rows and a number on others, and the fork's coercion publishes `-1` for the word. A string keeps both."
+
+[changed.NinjaItemRepo.x1]
+reason = "Two different columns wearing one name. Ours is `NjEQ` column 1, which is the hat's picture number and the glove-or-weapon flag; theirs is column 3, which the `ItemStat` rule uses as the bonus's base value. We now name column 3 per kind -- `base_value`, `bonus_value` -- so the collision is only in the neutral name."
+
+[changed.NinjaItemRepo.x2]
+reason = "As `x1`: our column 3 against their column 4, and only on the kinds where both sides emit an `x2` at all. Ours is `null` on the kinds whose model does not declare one, which is the point of splitting the table into six."
+
+[changed.NinjaItemRepo.x3]
+reason = "As `x1`: our column 4 against their column 5."
+
+[changed.NinjaItemRepo.bonus]
+reason = "The fork puts the gemstone's `Hold down to add this Gemstone...` sentence in a field called `bonus`; it is a description and we publish it as one. Our `bonus` is the charm and pristine-charm bonus text, which is a different column."
+
+[changed.UpgradeVaultRepo.x2]
+reason = "The fork publishes column 8 as a string. It is a number in all 90 rows."
+
+[changed.RecipeRepo.sellPrice]
+reason = "One row of 410, and the difference is how large a float is written: `6e+34`. Ours now writes it the same way -- above 2^53 an integer rendering prints binary noise as digits -- so this entry stands only for the fork's own `6e+34` against our `6.0000000000000002e+34`, which are the same float."
+
+[changed.BribeRepo.cost]
+reason = "One row of 30. The game ships 12,121,212,121,212 and the fork publishes 12,121,200,000,000: its own float formatting rounded seven digits off. Ours is the shipped value."
+
+[changed.PostOfficeUpgradesRepo.maxLevel]
+reason = "One row of 24. The game ships `100000.1` for Myriad Crate and we publish it; the fork's build shipped `100000`."
+
+# ======================================================================
+# A structure we deliberately shaped differently.
+#
+# These are the entries a consumer has real work to do about, and each one
+# says what the work is.
+# ======================================================================
+
+[changed.BossDetailRepo.attacks]
+reason = "Every attack carries its `index`. The fork keyed attacks by name, and its 20 `filler` names collided: 19 of the game's 122 damage values were discarded and 21 more published under invented names. An ordered list with the index on the row keeps all 122."
+
+[changed.ColosseumRepo.waves]
+reason = "Ours is `wave[][]` where theirs is `[{enemies: []}]`, and the enemy's fields are `monster`/`quantity` where theirs are `enemy`/`qty`. A wave has no property but its enemies, so the wrapper object carried nothing. A consumer's `waves[i].enemies` becomes `waves[i]`."
+
+[changed.ChipRepo.requirements]
+reason = "Components carry a `kind` rather than being seven interfaces over an empty base. The fork's `{mealNo: \"3\"}` is ours `{item: \"3\", kind: \"Meal\"}`: the same two facts, discriminated by an enum a consumer can switch on rather than by which optional property happens to be present."
+
+[changed.JewelRepo.requirements]
+reason = "As `ChipRepo.requirements`."
+
+[changed.RefineryCostRepo.cost]
+reason = "As `ChipRepo.requirements`."
+
+[changed.DropTableRepo.drops]
+reason = "A drop carries `kind`, and `questLink` is `null` rather than the fork's `\"N/A\"`."
+
+[changed.EnemyTableRepo.drops]
+reason = "As `DropTableRepo.drops`."
+
+[changed.ItemRepo.recipe]
+reason = "The recipe is the recipe. The fork wrapped it in `{detailedRecipe: {detRecipe: [...]}}` -- two objects whose only property is the next one -- and ours is `{components: [...], steps: [...]}` at one level."
+
+[changed.RecipeRepo.detailedRecipe]
+reason = "`detRecipe` is `steps`, for the same reason: a field named after its own container says nothing."
+
+[changed.ItemRepo.sources]
+reason = "**The largest single difference in the export.** The fork's `sources` is `{questAss, recipeFrom, sources}` where each source carries a rendered `txtName` and `wikiName` -- a display name stored beside every reference, and again in every other use of it. Ours is one list of references, each naming the repository and the row; the reader already has the repositories and what it cannot compute is the join. A consumer that showed `txtName` now looks the name up once."
+
+[changed.SourceRepo.sources]
+reason = "As `ItemRepo.sources`."
+
+[changed.SubTableRepo.sources]
+reason = "As `ItemRepo.sources`, on the 6 sub-tables whose sources differ; the other 38 agree."
+
+[changed.DetDropsRepo.sources]
+reason = "As `ItemRepo.sources`. 123 of 823."
+
+[changed.UsesRepo.uses]
+reason = "A use says which repository and which row: `{key, quantity, repository}`. The fork stored a rendered `name` and a `repoSource` string beside each. Two copies of a name drift, and the second is the one nobody updates."
+
+[changed.NpcRepo.dialogue]
+reason = "Every field is camelCase where the fork's are PascalCase -- `DialogueText` is `text`, `NextIndex` is `nextIndex` -- and a line carries its own `index` and a `kind` enum rather than a `Type` string. The dialogue is otherwise line for line the same."
+
+[changed.NpcRepo.quests]
+reason = "An ordered list, where the fork keys quests by their display name. The order is the order the NPC offers them in and the name is on the row, so a consumer's `quests[name]` becomes a `find`; keying by a display name also makes two quests of the same name collide."
+
+[changed.NpcRepo.head]
+reason = "The head carries the rolled values the fork generated once with an unseeded `random.choice` -- maiden name, star sign, birth weight -- which are kept as overrides so the wiki's published numbers do not change, plus `derivedMaps`, which the fork had no equivalent of."
+
+[changed.EnemyRepo.details]
+reason = "`EnemyDetails` is `MonsterRepo`, snake-cased into camelCase one field for one: `AFKtype` is `afkType`, `DeathFrame` is `deathFrame`. `DefFor0` is not carried, because the fork computed it by Newton iteration over `Damages[0]` rather than reading it."
+
+[changed.EnemyRepo.drops]
+reason = "The nested drop table carries the enemy's `displayName` and each drop a `kind`; otherwise as `DropTableRepo.drops`. 346 of 403."
+
+[changed.EnemyRepo.mapData]
+reason = "The nested map carries `internalName` where the fork writes `intName`, and the row its `displayName`. 116 of 403."
+
+[changed.EnemyRepo.navigation]
+reason = "Carries the enemy's `displayName`, and `null` rather than `\"Blank\"` for the end of a chain. 146 of 403."
+
+[changed.MapDataRepo.map]
+reason = "`intName` is `internalName`, spelled out, inside the nested map."
+
+[changed.PetRepo.shinyBonus]
+reason = "`shinyBonusDesc` is `description`, `shinyIndex` is `index`, `bonusPerLvl` is `perLevel`: a nested object does not need its own name repeated in each of its fields."
+
+[changed.PostOfficeUpgradesRepo.bonuses]
+reason = "The bonus rows carry the same four facts under the same names; what differs is that ours keeps the game's text as it ships it, with the leading separator, and the fork trimmed it."
+
+[changed.SpecificItemRepo.cardData]
+reason = "The card carries `displayName` and `monster`, which the fork's `cardData` did not, and `bonus`/`cardID` are `x2`/`id`."
+
+[changed.SpecificItemRepo.stampData]
+reason = "`cCostExp` is `coinCostExponent` and `mCostExp` is `materialCostExponent`: an abbreviation that has to be decoded is not a saving."
+
+[changed.SpecificItemRepo.fishingToolkit]
+reason = "The toolkit carries the item's `displayName`, which the fork's did not."
+
+[changed.InfiniteTerritoryRepo.enemies]
+reason = "The fork pads every list to four with `{health: -1, colour: -1, size: -1}` rows. A row that is not an enemy is not carried; a consumer indexing `enemies[3]` now checks the length."
+
+[changed.TerritoryFightRepo.enemies]
+reason = "As `InfiniteTerritoryRepo.enemies`. 19 of 26."
+
+[changed.RandoListRepo.elements]
+reason = "The game separates a `RANDOlist` entry's parts with `;` and we split on it; the fork published the joined string. Splitting is not reversible for a consumer that wants the parts, and joining is."
+
+# ======================================================================
+# Where the two builds of the game disagree, rather than the two bots.
+#
+# The fork's export was produced from an older build. These entries name the
+# value the game ships now, so that a later reader can tell a patch from a
+# defect without running the comparison again.
+# ======================================================================
+
+[changed.CardRepo.category]
+reason = "One row of 274. The game moved a card out of the Event set into Yum Yum Desert."
+
+[changed.CardRepo.order]
+reason = "One row of 274, the same card as `category`: its position within its set."
+
+[changed.CompanionRepo.bonus]
+reason = "One row of 171. `Ricecake` was `Not officially in the game and may never be` in the fork's build and is a real companion now."
+
+[changed.CompanionRepo.desc]
+reason = "The same row as `CompanionRepo.bonus`."
+
+[changed.CompanionRepo.x1]
+reason = "The same row as `CompanionRepo.bonus`."
+
+[changed.CompanionRepo.x3]
+reason = "The same row as `CompanionRepo.bonus`."
+
+[changed.CompanionRepo.x5]
+reason = "The same row as `CompanionRepo.bonus`."
+
+[changed.CompanionRepo.x6]
+reason = "The same row as `CompanionRepo.bonus`. This column and the three after it were read for the first time here: `CompanionDB` rows are twelve wide and the model declared eight, so the second bonus went unread on all 175 companions."
+
+[changed.CompanionRepo.x7]
+reason = "The same row as `CompanionRepo.bonus`, and see `CompanionRepo.x6`."
+
+[changed.CompanionRepo.desc2]
+reason = "The same row as `CompanionRepo.bonus`, and see `CompanionRepo.x6`. The fork's build had `Ricecake` as an unreleased placeholder."
+
+[changed.CompanionRepo.bonus2]
+reason = "The same row as `CompanionRepo.bonus`, and see `CompanionRepo.x6`."
+
+[changed.LampWishRepo.name]
+reason = "One row of 12. `World 7 Stuff` is now `World_7_Watsinames`."
+
+[changed.LampWishRepo.desc]
+reason = "5 of 12. The lamp's wishes were rewritten after the fork's build; World 7 shipped in between."
+
+[changed.LampWishRepo.x1]
+reason = "One row of 12, the row `LampWishRepo.name` names."
+
+[changed.LampWishRepo.x2]
+reason = "One row of 12, the row `LampWishRepo.name` names."
+
+[changed.MapNameRepo.name]
+reason = "One row of 165. Map 176 was `fillername` in the fork's build and is `Ancient Fissure` now."
+
+[changed.ItemDetailRepo.Type]
+reason = "One row of 2,458. `Quest119` was an `Amazing Item` and is a `Pet Token` now."
+
+[changed.ItemDetailRepo.displayName]
+reason = "Two rows of 2,458. `EquipmentRingsChat14` and `15` were both `Bronze Div Ring` in the fork's build -- three rings sharing one name -- and are `Silver` and `Gold` now."
+
+[changed.SpecificItemRepo.Type]
+reason = "The same row as `ItemDetailRepo.Type`."
+
+[changed.SpecificItemRepo.displayName]
+reason = "5 rows of 2,419: the two Div Rings above, and three cards the game renamed."
+
+[changed.SpecificItemRepo.description]
+reason = "Two rows of 2,419. The birthday candle's description names a different anniversary each year."
+
+[changed.QuestNameRepo.difficulty]
+reason = "3 rows of 348. The game reset three quests' difficulty from 10 to 1 after the fork's build."
+
+[changed.RecipeRepo.levelReqToCraft]
+reason = "Two rows of 410. `EquipmentPendant35` and `EquipmentRings36` were re-costed."
+
+[changed.RecipeRepo.tab]
+reason = "The same two rows as `RecipeRepo.levelReqToCraft`; both moved from anvil tab 7 to tab 6."
+
+[changed.FlurboShopRepo.displayName]
+reason = "One row of 14. The Flurbo shop's stock changed: a Rex Ring where a talent book now is."
+
+[changed.FlurboShopRepo.description]
+reason = "The same row as `FlurboShopRepo.displayName`."
+
+[changed.FlurboShopRepo.intId]
+reason = "The same row as `FlurboShopRepo.displayName`."
+
+# ======================================================================
+# A number the fork got wrong, and one it read from a column we do not.
+# ======================================================================
+
+[changed.LabBonusRepo.bonusOn]
+reason = "**The fork has these two the wrong way round.** Its model declares `bonusOn` at column 4 and `bonusOff` at column 5, and the game's own rows say otherwise: Animal Farm is `0, 1` for a `+1%` bonus, Wired In is `1, 2` for `2x`, Gilded Cyclical Tubing is `1, 3` for `3x`. Column 5 is the value when the bonus is on. All 18."
+
+[changed.LabBonusRepo.bonusOff]
+reason = "The other half of `LabBonusRepo.bonusOn`."
+
+[changed.CardDropChanceRepo.dropChance]
+reason = "Three tables list card drops and they disagree on 38 cards. The fork kept whichever it read last -- the dungeon pass -- publishing 20 cards at a chance of 0 while the monster they come from drops them normally. Ours takes the highest any source gives, which is what a player wants to know and is independent of read order. 28 of 228."
+
+[changed.SpecificItemRepo.dropChance]
+reason = "The same rule as `CardDropChanceRepo.dropChance`, seen from the item side. 80 of 2,419."
+
+[changed.CompassUpgradeRepo.x2]
+reason = "A collision between two numbering schemes, not a difference in the data. Both sides read `CompassUpg` columns 6 to 10 and neither has a name for any of them; the fork numbers them `x2`-`x6` and we number them `x1`-`x5`, so their `x2` is our `x1`. Every value is the same and shifted one name along. The columns are in `reports/questions-for-the-developer.md`."
+
+[changed.CompassUpgradeRepo.x3]
+reason = "As `CompassUpgradeRepo.x2`."
+
+[changed.CompassUpgradeRepo.x4]
+reason = "As `CompassUpgradeRepo.x2`."
+
+[changed.CompassUpgradeRepo.x5]
+reason = "As `CompassUpgradeRepo.x2`."
+
+# ======================================================================
+# `gone` -- a field of theirs our rows carry under no name at all.
+#
+# Most of these are renames the value match could not confirm, because the
+# column was renamed *and* changed. Each says where the value went.
+# ======================================================================
+
+# --- Renamed, and the values moved too, so the match could not see it. ---
+
+[gone.AchievementRepo.desc]
+reason = "Renamed to `description`. The values also differ, because the fork strips the game's `{` placeholder, so the value match could not pair them."
+
+[gone.GemShopRepo.desc]
+reason = "Renamed to `description`; the values also differ over the `{` placeholder."
+
+[gone.TomeRepo.desc]
+reason = "Renamed to `description`; the values also differ over the `{` placeholder."
+
+[gone.BuildingRepo.lvlUpReq]
+reason = "Renamed to `levelUpReq`. The values also differ: components carry a `kind`, and the fork pads the list to two with a `Blank` entry of quantity zero."
+
+[gone.NinjaUpgradeRepo.bonusPerLvl]
+reason = "Renamed to `bonusPerLevel`; `Lvl` spelled out, as everywhere else in this export."
+
+[gone.SpecificItemRepo.lvReqToCraft]
+reason = "Renamed to `levelReqToCraft`."
+
+[gone.SpecificItemRepo.lvReqToEquip]
+reason = "Renamed to `levelReqToEquip`."
+
+[gone.SpecificItemRepo.miscUp1]
+reason = "Renamed to `misc1`. The values also differ: the fork's `getMisc2` has its `not` on the wrong operand, so the guard fires for items that have a second bonus and misses those that do not -- 744 rows of its published export carry a `miscUp2` of `00`."
+
+[gone.SpecificItemRepo.trapBoxData]
+reason = "Renamed to `trapBox`: a field named after its own type."
+
+[gone.JadeUpgradeRepo.filler1]
+reason = "Renamed to `cost`. The fork calls the two cost columns `costA` and `costB` on some rows and `filler1` and `filler2` on others; ours are `cost` and `costMultiplier` throughout."
+
+[gone.JadeUpgradeRepo.filler2]
+reason = "Renamed to `costMultiplier`, as `JadeUpgradeRepo.filler1`."
+
+[gone.GemShopRepo.itemDisplayName]
+reason = "The fork resolves the purchased item's display name and stores it on the shop row. The item is named by `intId` and `ItemDetailRepo` resolves it; a name stored twice drifts, and the second copy is the one nobody updates."
+
+# --- A constant column, or the game's own padding, not carried. ---
+
+[gone.BigFishBonusRepo.filler]
+reason = "The literal `filler` on every row. A column holding one constant is not data, and repeating it would look like some."
+
+[gone.SummonUpgradeRepo.filler]
+reason = "As `BigFishBonusRepo.filler`."
+
+[gone.NinjaItemRepo.filler]
+reason = "The literal `filler` in column 4 of all 15 hats, and nothing at all on the other five kinds."
+
+[gone.CosmoUpgradeRepo.zero]
+reason = "The literal `0` on all 33 rows, which the fork's own field name says outright."
+
+[gone.TerritoryFightRepo.filler1]
+reason = "One of three columns the game leaves empty on every fight."
+
+[gone.TerritoryFightRepo.filler2]
+reason = "As `TerritoryFightRepo.filler1`."
+
+[gone.TerritoryFightRepo.filler3]
+reason = "As `TerritoryFightRepo.filler1`."
+
+# --- Hand-written in the fork's Python, not read from the game. ---
+
+[gone.UpgradeVaultRepo.tooltip_text]
+reason = "35 sentences typed into the fork's `TOOLTIP_TEXTS` by hand, from the game's UI code rather than from any section. We publish `hasTooltip`, which is derived from the marker the game writes into the name column and is the part the game states. The sentences would belong in `overrides/tables/`, and nobody has transcribed them."
+
+[gone.GrimoireUpgradeRepo.tooltip_text]
+reason = "As `UpgradeVaultRepo.tooltip_text`."
+
+[gone.TesseractUpgradeRepo.tooltip_text]
+reason = "As `UpgradeVaultRepo.tooltip_text`."
+
+# --- The value is ours too, in another repository or another shape. ---
+
+[gone.ItemRepo.item]
+reason = "The fork's row embeds the whole `ItemDetail` under `item`; ours carries `internalName` and `displayName` and leaves the rest to `ItemDetailRepo`, which the consumer already has. An aggregator carries references, not copies."
+
+[gone.ItemRepo.itemSet]
+reason = "The set is `setName` on our row and the whole set in `ItemSetRepo`. The fork embedded the set object in every member of it."
+
+[gone.ItemRepo.detDrops]
+reason = "In `sources`, as a reference to `DetDropsRepo`. The fork embedded the drop table."
+
+[gone.ItemRepo.anvilProduction]
+reason = "In `sources`, as a reference to `AnvilProduceRepo`."
+
+[gone.ItemRepo.vendors]
+reason = "In `sources`, as a reference to `VendorRepo`."
+
+[gone.ItemRepo.slabSort]
+reason = "Our row carries `slabOrder`, the number, rather than the whole `SlabItemSort` row the fork embedded."
+
+[gone.ItemRepo.notes]
+reason = "The fork's hand-written wiki notes, from `ItemNoteRepo` -- one of six repositories that read the wiki. The wiki is downstream of this export, and a repository that reads it makes the two circular."
+
+[gone.ItemSetRepo.set]
+reason = "The fork's row is an object whose only property is the next object. Ours is the set's fields at one level, as `setName` and `members`."
+
+[gone.RecipeRepo.recipe]
+reason = "Renamed to `components` and flattened: the fork's `recipe` held the same list under a field named after its own container."
+
+[gone.RecipeRepo.recipeFrom]
+reason = "Where a recipe comes from is a source, and lives in `SourceRepo` with every other kind."
+
+[gone.SourceRepo.questAss]
+reason = "A quest that gives an item is a source with a `kind` of `Quest`, in the one list. The fork kept three parallel lists and a consumer had to read all three to answer one question."
+
+[gone.SourceRepo.recipeFrom]
+reason = "As `SourceRepo.questAss`, with a `kind` of `Recipe`."
+
+[gone.UsesRepo.type]
+reason = "A use names its repository rather than a `type` string the consumer has to map back to one."
+
+[gone.UsesRepo.typeGen]
+reason = "The item's `typeGen` is on the item, in `ItemDetailRepo` and `SpecificItemRepo`. Repeating it on every use of the item is the second copy that drifts."
+
+[gone.PetRepo.gene]
+reason = "Our row carries `geneIndex`; the gene itself is `PetGeneRepo`'s row, which the consumer already has."
+
+[gone.PetRepo.stats]
+reason = "The pet's stats are `PetStatRepo`, keyed by the same id. The fork embedded a copy in every pet."
+
+[gone.CritterRepo.location]
+reason = "Our row carries `mapIndex`, the position of the critter's map in the game's map list. The fork resolved it to a display name inside the repository; `MapNameRepo` is what resolves it, and the consumer has it."
+
+[gone.CritterRepo.shiny]
+reason = "The shiny variant's internal name is the critter's with an `A` on the end -- the game's own convention -- and the model exposes it as a property rather than storing a second copy of a derivable string."
+
+[gone.EnemyRepo.bossData]
+reason = "Our row carries `boss`, the same object under a name that does not repeat its own type."
+
+[gone.SlabItemSortRepo.item]
+reason = "Split into `internalName` and `displayName`, where the fork carried only the internal name."
+
+[gone.VendorRepo.area]
+reason = "Our row carries `mapIndex`; the area's display name is `MapNameRepo`'s. The fork stored the resolved name on every vendor and again on every item in it."
+
+[gone.VendorRepo.items]
+reason = "Renamed to `stock`. **The values differ in a way worth naming**: the fork's item rows carry `vendor`, `no` and `purchasePrice`, and ours carry `item`, `quantity` and `displayName`. The purchase price is the one of those we do not publish and is not derivable from what we do."
+
+[gone.PostOfficeRepo.coinRewards]
+reason = "Our row carries `extra`, the same list under a name that does not promise the entries are only coins."
+
+[gone.WeeklyBossRepo.possibleTasks]
+reason = "Renamed to `taskIndices`, and carries the indices rather than the resolved task rows: the tasks are `WeeklyTaskRepo`'s, and the consumer has it."
+
+[gone.TaskUnlocksRepo.unlocks]
+reason = "Our row carries `tiers`, which is the same list read as the tiered structure it is rather than one flat list per world."
+
+[gone.NinjaItemRepo.itemTypeId]
+reason = "The number in `NjEQ` column 0. We publish it as `kind`, a string enum, because the number is only ever a discriminator and a consumer switching on `gemstone` reads better than one switching on `4`."
+
+[gone.NinjaItemRepo.itemType]
+reason = "The fork's own enum over the same column. Its member for kind 1 is `Weapon`, which is wrong for a kind that holds both gloves and weapons; the game tells those apart by column 1 and we publish that as `isWeapon`."
+
+[gone.NinjaItemRepo.itemId]
+reason = "Column 1, which means a different thing per kind: a hat's picture number, and the glove-or-weapon flag. One name over both is what splitting the table into six models exists to avoid; ours are `picture` and `isWeapon`."
+
+[gone.NinjaItemRepo.desc]
+reason = "Renamed to `description`, and only on the kinds that have one. The fork put it on every kind, including the four where column 3 is a number the `ItemStat` rule reads as a bonus value."
+
+[gone.SushiStationUpgradeRepo.index]
+reason = "The row's own position, which the ordered export already carries as its index and the keyed export does not need."
+
+# --- Emitted, in another repository. ---
+#
+# The fork's `ItemDetailRepo` is a discriminated union whose equip subtype
+# carries the stats. Ours is the thin identity table -- internal name, display
+# name, sell price, type -- and the 20 subtypes with the stats on them are
+# `SpecificItemRepo`, which the consumer already reads. Every field below is
+# emitted there under a spelled-out name, and the whole cluster is one
+# difference rather than 27.
+
+[gone.ItemDetailRepo.STR]
+reason = "`SpecificItemRepo`, as `strength` on the equip subtypes."
+
+[gone.ItemDetailRepo.AGI]
+reason = "`SpecificItemRepo`, as `agility`."
+
+[gone.ItemDetailRepo.WIS]
+reason = "`SpecificItemRepo`, as `wisdom`."
+
+[gone.ItemDetailRepo.LUK]
+reason = "`SpecificItemRepo`, as `luck`."
+
+[gone.ItemDetailRepo.Defence]
+reason = "`SpecificItemRepo`, as `defence`."
+
+[gone.ItemDetailRepo.Reach]
+reason = "`SpecificItemRepo`, as `reach`."
+
+[gone.ItemDetailRepo.Speed]
+reason = "`SpecificItemRepo`, as `speed`."
+
+[gone.ItemDetailRepo.Weapon_Power]
+reason = "`SpecificItemRepo`, as `weaponPower`."
+
+[gone.ItemDetailRepo.Class]
+reason = "`SpecificItemRepo`, as `itemClass`. `class` is a reserved word in the languages that read this."
+
+[gone.ItemDetailRepo.Upgrade_Slots_Left]
+reason = "`SpecificItemRepo`, as `upgradeSlotsLeft`."
+
+[gone.ItemDetailRepo.lvReqToEquip]
+reason = "`SpecificItemRepo`, as `levelReqToEquip`."
+
+[gone.ItemDetailRepo.Amount]
+reason = "`SpecificItemRepo`, as `amount`, on the subtypes that have one."
+
+[gone.ItemDetailRepo.Cooldown]
+reason = "`SpecificItemRepo`, as `cooldown`."
+
+[gone.ItemDetailRepo.Effect]
+reason = "`SpecificItemRepo`, as `effect`."
+
+[gone.ItemDetailRepo.UQ1txt]
+reason = "`SpecificItemRepo`, as `misc1`, which holds the text and the value the fork split across `UQ1txt` and `UQ1val`."
+
+[gone.ItemDetailRepo.UQ1val]
+reason = "The other half of `ItemDetailRepo.UQ1txt`, in `SpecificItemRepo.misc1`."
+
+[gone.ItemDetailRepo.UQ2txt]
+reason = "`SpecificItemRepo`, as `misc2`. The fork publishes `00` for 744 of these, because `getMisc2` has its `not` on the wrong operand: the guard fires for items that have a second bonus and misses those that do not."
+
+[gone.ItemDetailRepo.UQ2val]
+reason = "The other half of `ItemDetailRepo.UQ2txt`, in `SpecificItemRepo.misc2`."
+
+[gone.ItemDetailRepo.desc_line1]
+reason = "The game wraps an item's description across eight columns and the fork publishes the eight. Ours joins them into one `description`, which is the paragraph the game shows; a consumer that wants the lines back has the wrap points at the same places."
+
+[gone.ItemDetailRepo.desc_line2]
+reason = "As `ItemDetailRepo.desc_line1`."
+
+[gone.ItemDetailRepo.desc_line3]
+reason = "As `ItemDetailRepo.desc_line1`."
+
+[gone.ItemDetailRepo.desc_line4]
+reason = "As `ItemDetailRepo.desc_line1`."
+
+[gone.ItemDetailRepo.desc_line5]
+reason = "As `ItemDetailRepo.desc_line1`."
+
+[gone.ItemDetailRepo.desc_line6]
+reason = "As `ItemDetailRepo.desc_line1`."
+
+[gone.ItemDetailRepo.desc_line7]
+reason = "As `ItemDetailRepo.desc_line1`."
+
+[gone.ItemDetailRepo.desc_line8]
+reason = "As `ItemDetailRepo.desc_line1`."
+
+[gone.ItemDetailRepo.Trigger]
+reason = "**Not emitted anywhere.** The one field of the fork's item hierarchy this export has no counterpart for, on any repository. It is named in `reports/typescript-against-3.0.md` as the single unexplained loss rather than covered over."
+
+# --- A neutral name of ours against a name of theirs, on the same column. ---
+#
+# Neither side's name is the game's: no rule in the deciphered logic reads any
+# of these sections. Where the fork's reading is a guess, ours stays neutral
+# and the column is asked about in `reports/questions-for-the-developer.md`.
+
+[gone.CompassUpgradeRepo.upgradeType]
+reason = "Our `group`, derived the same way -- from the five `RANDOlist` entries that hold each group's upgrade indices. The fork writes `Unknown` for the 8 upgrades in no group; ours writes an empty string."
+
+[gone.CompassUpgradeRepo.x6]
+reason = "Our `x5`. The fork numbers `CompassUpg` columns 6 to 10 as `x2`-`x6` and we number them `x1`-`x5`, so the last of theirs falls off the end of ours by name while holding the same values."
+
+[gone.CosmoUpgradeRepo.cosmoType]
+reason = "Our `group`, the same column read the same way. The fork resolves it to a word -- `Hole` -- from a hand-written table; ours keeps the index the game writes, and the words are the consumer's to choose."
+
+[gone.CosmoUpgradeRepo.maxEnhance]
+reason = "**Not read.** `CosmoUpgrades` is three parallel lists of differing width and we read the three the game's rules reach; the fork reads a fourth. It is named in the report as a column to look at, not covered over."
+
+[gone.ArcadeBonusRepo.barType]
+reason = "**Not read.** The fork publishes `-1` on every row of it, which is its own sentinel for a column it could not fill, so there is nothing here to carry."
+
+[gone.HoleBuildingRepo.costType]
+reason = "Our `x2`. The fork resolves the number to a sediment name from a hand-written table; the number is what the game writes and `SedimentRepo` is what names it."
+
+[gone.HoleBuildingRepo.costCalcType]
+reason = "Our `x3`. The fork publishes it as a boolean; the game writes a number and nothing in the deciphered logic reads the column, so calling it a flag is a reading rather than a fact."
+
+[gone.IslandInfoRepo.cloudsUnlocked]
+reason = "Our `x1`. Nothing in the deciphered logic reads `IslandInfo` column 6, so `cloudsUnlocked` is the fork's reading of a value that is `1.2` on the first island -- and a count of clouds is not fractional."
+
+[gone.FountainUpgradeRepo.marbleizeEligible]
+reason = "**Not read.** `HoleFountUPG` is one list per water and we read the six the fountain rules name; the fork reads a seventh as a flag. Named in the report."
+
+[gone.TaskShopDescRepo.meritCost]
+reason = "Our `x5`. The column holds the word `cost` on the five rows the game has not written yet, so it is a string here rather than a number the fork turns into `-1`; and nothing in the deciphered logic names it, so the neutral name stands."
+
+[gone.TaskShopDescRepo.text1]
+reason = "The literal `bonusGiven` on every row. A column holding one constant is not data."
+
+[gone.TaskShopDescRepo.text2]
+reason = "The literal `BonusPerLv` on every row, as `TaskShopDescRepo.text1`."
