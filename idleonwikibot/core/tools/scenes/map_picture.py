@@ -107,6 +107,7 @@ from idleonwikibot.core.extract.pak import Pak
 from idleonwikibot.core.extract.runner import load_section
 from idleonwikibot.core.extract.scene_code import (
     Creation,
+    find_actor_animation_growth,
     find_actor_growth,
     find_map_backgrounds,
     find_scene_animations,
@@ -931,6 +932,7 @@ def _maps_named(
     platforms = find_scene_platforms(tree)
     arranged = find_scene_arrangement(tree)
     growth = find_actor_growth(tree)
+    animation_growth = find_actor_animation_growth(tree)
     creations = find_scene_creations(tree)
     backgrounds = _by_name(find_map_backgrounds(tree), version)
     found: dict[str, Map] = {}
@@ -948,6 +950,7 @@ def _maps_named(
             platforms,
             arranged,
             growth,
+            animation_growth,
             creations,
             backgrounds,
         )

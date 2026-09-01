@@ -6,6 +6,7 @@ from idleonwikibot.core.extract.locate import parse
 from idleonwikibot.core.extract.scene_code import (
     Arrangement,
     Creation,
+    find_actor_animation_growth,
     find_actor_growth,
     find_map_backgrounds,
     find_scene_animations,
@@ -290,3 +291,46 @@ def test_a_created_actor_whose_place_is_worked_out_is_refused() -> None:
         scene("Hs", 3, "c.createRecycledActor(c.getActorType(47),this._X,316,0)")
     )
     assert find_scene_creations(parse(source)) == {}
+
+
+def test_a_type_that_resizes_only_certain_pictures_is_read_by_name() -> None:
+    # `Scenery3` doubles a `Event_cardo` and leaves a `filler` alone, and says
+    # which by writing the names out.
+    source = bundle(
+        actor_behaviour(
+            "Ye",
+            672,
+            'D.contains("Wheelz Event_cardo Chesto".split(" "),""+this.actor.getAnimation())'
+            "&&this.actor.growTo(2,2,.01,t.linear)",
+        )
+    )
+    assert find_actor_animation_growth(parse(source)) == {
+        672: {
+            "Wheelz": (2.0, 2.0),
+            "Event_cardo": (2.0, 2.0),
+            "Chesto": (2.0, 2.0),
+        }
+    }
+
+
+def test_one_named_picture_is_read_the_same_way() -> None:
+    source = bundle(
+        actor_behaviour(
+            "Ye", 672, '"fillerzzz"==this.actor.getAnimation()&&this.actor.growTo(2,2,.1)'
+        )
+    )
+    assert find_actor_animation_growth(parse(source)) == {672: {"fillerzzz": (2.0, 2.0)}}
+
+
+def test_a_list_that_is_not_asked_about_the_animation_is_not_a_size() -> None:
+    # A list of strings the guard never compares to `getAnimation()` is some
+    # other list, and reading it would attach a size to names picked at random.
+    source = bundle(
+        actor_behaviour(
+            "Ye",
+            672,
+            'D.contains("Wheelz Chesto".split(" "),""+this._Type)'
+            "&&this.actor.growTo(2,2,.01)",
+        )
+    )
+    assert find_actor_animation_growth(parse(source)) == {}

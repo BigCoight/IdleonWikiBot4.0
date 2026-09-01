@@ -120,20 +120,34 @@ class Actor:
         return float(self.y)
 
     @property
-    def grown_x(self) -> float:
-        """The file's own scale and whatever ``growTo`` does to it, together.
+    def grown(self) -> tuple[float, float]:
+        """The size the actor ends up, from whichever source last set it.
+
+        **``growTo`` sets a scale, it does not multiply one**, so these are not
+        combined: the last call wins. An actor's own type resizes it as it is
+        created and the map's ``init`` runs afterwards, so where both speak --
+        two actors in the game -- the map is what a player sees. Multiplying
+        them would draw those two at four times their size.
 
         A negative result is a flip rather than a negative size; whoever draws
         it has to mirror the frame and use the size.
         """
-        grow = 1.0 if self.arrangement is None else self.arrangement.grow_x
-        return self.scale_x * grow * self.type_growth[0]
+        one = self.arrangement
+        if one is not None and (one.grow_x, one.grow_y) != (1.0, 1.0):
+            return one.grow_x, one.grow_y
+        if self.type_growth != (1.0, 1.0):
+            return self.type_growth
+        return self.scale_x, self.scale_y
+
+    @property
+    def grown_x(self) -> float:
+        """The width factor of :attr:`grown`."""
+        return self.grown[0]
 
     @property
     def grown_y(self) -> float:
-        """As :attr:`grown_x`."""
-        grow = 1.0 if self.arrangement is None else self.arrangement.grow_y
-        return self.scale_y * grow * self.type_growth[1]
+        """The height factor of :attr:`grown`."""
+        return self.grown[1]
 
     @property
     def visible(self) -> bool:
@@ -284,6 +298,7 @@ def read_map(
     platforms: dict[int, int] | None = None,
     arranged: dict[int, dict[int, Arrangement]] | None = None,
     growth: dict[int, tuple[float, float]] | None = None,
+    animation_growth: dict[int, dict[str, tuple[float, float]]] | None = None,
     creations: dict[int, tuple[Creation, ...]] | None = None,
     backgrounds: dict[str, int] | None = None,
 ) -> Map:
@@ -340,6 +355,7 @@ def read_map(
                 (shown or {}).get(root["id"], {}),
                 (arranged or {}).get(root["id"], {}),
                 growth or {},
+                animation_growth or {},
             )
             for one in root["actorInstances"] or []
         ),
@@ -385,6 +401,7 @@ def _actor(
     shown: dict[int, tuple[str, ...]],
     arranged: dict[int, Arrangement],
     growth: dict[int, tuple[float, float]],
+    animation_growth: dict[int, dict[str, tuple[float, float]]],
 ) -> Actor:
     drawn = art.get(one["id"])
     return Actor(
@@ -405,8 +422,29 @@ def _actor(
         sprite_name="" if drawn is None else drawn.sprite_name,
         animations=shown.get(one["aid"], ()),
         arrangement=arranged.get(one["aid"]),
-        type_growth=growth.get(one["id"], (1.0, 1.0)),
+        type_growth=_type_growth(one, shown, growth, animation_growth),
     )
+
+
+def _type_growth(
+    one: dict[str, Any],
+    shown: dict[int, tuple[str, ...]],
+    growth: dict[int, tuple[float, float]],
+    animation_growth: dict[int, dict[str, tuple[float, float]]],
+) -> tuple[float, float]:
+    """What this actor's own type does to its size.
+
+    Some types resize every instance of themselves and some only the instances
+    showing a named picture -- `Scenery3` doubles a `Event_cardo` and leaves a
+    `filler` alone -- so the animation the map's code names for this instance
+    decides it. The per-animation answer wins where there is one, being the more
+    specific of the two.
+    """
+    per = animation_growth.get(one["id"], {})
+    for name in shown.get(one["aid"], ()):
+        if name in per:
+            return per[name]
+    return growth.get(one["id"], (1.0, 1.0))
 
 
 def _region(one: dict[str, Any]) -> Region:

@@ -117,6 +117,8 @@ SET_ANIMATION = b"setAnimation"
 CREATE_ACTOR = b"createRecycledActor"
 GET_ACTOR_TYPE = b"getActorType"
 GROW_TO = b"growTo"
+GET_ANIMATION = b"getAnimation"
+SPLIT = b"split"
 PUSH = b"push"
 GET_ATTRIBUTE = b"getGameAttribute"
 PROTOTYPE = b"prototype"
@@ -462,6 +464,157 @@ def find_actor_growth(tree: Tree) -> dict[int, tuple[float, float]]:
                 per.setdefault(type_id, []).append(factors)
                 break
     return {one: got[0] for one, got in per.items() if len(got) == 1}
+
+
+def find_actor_animation_growth(
+    tree: Tree,
+) -> dict[int, dict[str, tuple[float, float]]]:
+    """``actor type id -> animation name -> the size it gives itself``.
+
+    Some types resize themselves only for certain pictures, and say which by
+    name::
+
+        D.contains("Wheelz Ticketz Event_cardo Chesto ...".split(" "),
+                   "" + this.actor.getAnimation()) && this.actor.growTo(2, 2, .01)
+
+    That is `Scenery3`, and it is the reason a card on `GrasslandaTown` came out
+    at half the size of everything around it: the type is one of the sixteen
+    whose behaviour grows itself several ways, so :func:`find_actor_growth`
+    refuses it -- rightly, because there is no single answer -- and the answer is
+    per animation rather than per type.
+
+    **The map's own code already told us which animation each actor shows**, so
+    the guard is one this can evaluate rather than state the game holds. Only
+    two shapes are read, and between them they cover every case in the bundle: a
+    membership test against a list written out as a literal, and an equality
+    against one name. A guard that tests anything else -- a prefix, a saved
+    value -- is not read, and the actor keeps the size its type and its map give
+    it.
+    """
+    found: dict[int, dict[str, tuple[float, float]]] = {}
+    bodies = _actor_bodies(tree)
+    for at, names, factors in sorted(_named_growth(tree)):
+        for type_id, start, end in bodies:
+            if start <= at < end:
+                for one in names:
+                    found.setdefault(type_id, {})[one] = factors
+                break
+    return found
+
+
+def _named_growth(tree: Tree) -> list[tuple[int, tuple[str, ...], tuple[float, float]]]:
+    """Every self-growth guarded by which animation the actor is showing."""
+    found: list[tuple[int, tuple[str, ...], tuple[float, float]]] = []
+    for at, factors, node in _self_growth_nodes(tree):
+        if _handler(node) != INIT:
+            continue
+        names = _guarding_animations(node)
+        if names:
+            found.append((at, names, factors))
+    return found
+
+
+def _guarding_animations(node: Node) -> tuple[str, ...]:
+    """The animation names whose presence lets this call run.
+
+    Read off the left of the ``&&`` the call hangs from, which is where the
+    minifier puts a guard. Nothing is inferred from position: a name is either
+    written into the list the guard tests or compared to ``getAnimation()``
+    outright.
+    """
+    up: Node | None = node
+    while up is not None and up.type != "pair":
+        parent = up.parent
+        if parent is not None and parent.type == "binary_expression":
+            operator = parent.child_by_field_name("operator")
+            left = parent.child_by_field_name("left")
+            right = parent.child_by_field_name("right")
+            if (
+                operator is not None
+                and _text(operator) == "&&"
+                and left is not None
+                and right is not None
+                and right.start_byte <= node.start_byte < right.end_byte
+            ):
+                names = _animation_names(left)
+                if names:
+                    return names
+        up = parent
+    return ()
+
+
+def _animation_names(node: Node) -> tuple[str, ...]:
+    """Animation names a guard mentions, from either shape it is written in.
+
+    **The guard must actually ask what the animation is.** A list of strings
+    that is never compared against ``getAnimation()`` is some other list, and
+    reading it would attach a size to names picked at random.
+    """
+    if GET_ANIMATION not in (node.text or b""):
+        return ()
+    found: list[str] = []
+    stack: list[Node] = [node]
+    while stack:
+        one = stack.pop()
+        # `"a b c".split(" ")` -- the list the guard tests membership of.
+        if one.type == "call_expression":
+            function = one.child_by_field_name("function")
+            if function is not None and function.type == "member_expression":
+                name = function.child_by_field_name("property")
+                subject = function.child_by_field_name("object")
+                if (
+                    name is not None
+                    and name.text == SPLIT
+                    and subject is not None
+                    and subject.type == "string"
+                ):
+                    found += _text(subject)[1:-1].split(" ")
+        # `"fillerzzz" == this.actor.getAnimation()` -- one name on its own.
+        if one.type == "binary_expression":
+            operator = one.child_by_field_name("operator")
+            left = one.child_by_field_name("left")
+            right = one.child_by_field_name("right")
+            if (
+                operator is not None
+                and _text(operator) == "=="
+                and left is not None
+                and right is not None
+                and GET_ANIMATION in (one.text or b"")
+            ):
+                for side in (left, right):
+                    if side.type == "string":
+                        found.append(_text(side)[1:-1])
+        stack.extend(one.children)
+    return tuple(one for one in found if one)
+
+
+def _self_growth_nodes(
+    tree: Tree,
+) -> list[tuple[int, tuple[float, float], Node]]:
+    """As :func:`_self_growth`, keeping the node so a guard can be read."""
+    found: list[tuple[int, tuple[float, float], Node]] = []
+    stack: list[Node] = [tree.root_node]
+    while stack:
+        node = stack.pop()
+        if node.type == "call_expression":
+            function = node.child_by_field_name("function")
+            if function is not None and function.type == "member_expression":
+                name = function.child_by_field_name("property")
+                subject = function.child_by_field_name("object")
+                if (
+                    name is not None
+                    and name.text == GROW_TO
+                    and subject is not None
+                    and _text(subject).endswith(".actor")
+                ):
+                    arguments = _arguments(node)
+                    if len(arguments) >= 2:
+                        across = _number(arguments[0])
+                        down = _number(arguments[1])
+                        if across is not None and down is not None:
+                            found.append((node.start_byte, (across, down), node))
+        stack.extend(node.children)
+    return found
 
 
 def _self_growth(tree: Tree) -> list[tuple[int, tuple[float, float]]]:
