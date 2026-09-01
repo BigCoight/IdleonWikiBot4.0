@@ -5,7 +5,12 @@ from __future__ import annotations
 from typing import Any
 
 from idleonwikibot.core.extract.locate import parse
-from idleonwikibot.core.extract.scene_code import Question, find_scene_arrangement
+from idleonwikibot.core.extract.scene_code import (
+    EVENT,
+    Question,
+    find_event,
+    find_scene_arrangement,
+)
 
 
 def bundle(statements: str, identifier: int = 3) -> bytes:
@@ -119,3 +124,37 @@ def test_a_removal_outside_init_is_recorded_and_not_applied() -> None:
     assert one.drawn is True
     assert one.removed_maybe == ""
     assert one.removed_running == (("_event_Updating", "1==this._HideMarble"),)
+
+
+def test_a_build_names_its_own_event_and_when_it_stops() -> None:
+    # Both are literals compiled into the build. The deadline is recorded
+    # and not used to decide whether the event is on: a build ships before
+    # its event ends, and the archive's date says when a build was captured
+    # rather than when it was live.
+    source = (
+        b'p._customBlock_eventStatus=function(){return"CropFun"=='
+        b'u.getServerVarLoadString("EventActive")&&(1789974e6>c.asNumber('
+        b'a.engine.getGameAttribute("NONdummies")[10]))?"On":"NahOff"};'
+    )
+    found = find_event(parse(source))
+    assert found is not None
+    assert found.name == "CropFun"
+    assert found.until == 1789974e6
+
+
+def test_a_build_with_no_event_says_so() -> None:
+    assert find_event(parse(b"p._customBlock_other=function(){return 1};")) is None
+
+
+def test_the_event_is_asked_about_as_the_calendar_not_the_account() -> None:
+    # No save carries it, so it is given its own name and answered from the
+    # build and the date its capture was taken.
+    source = bundle(
+        '"On"!=""+p._customBlock_eventStatus()&&c.getActor(8).recycleActor()'
+    )
+    one = gates(source)[0]
+    assert one.readable
+    assert one.tests[0].container == EVENT
+    assert one.tests[0].render() == "the event is not running"
+    assert one.holds(reading(**{EVENT: 0})) is True
+    assert one.holds(reading(**{EVENT: 1})) is False

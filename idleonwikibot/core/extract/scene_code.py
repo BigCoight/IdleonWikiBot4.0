@@ -139,6 +139,25 @@ PICTURE = b"DummyText3"
 PORTAL_TYPE = 47
 CURRENT_MAP = b"CurrentMap"
 PORTAL_ID = b"_PortalID"
+
+#: The block that says whether the game's seasonal event is running, and
+#: the server variable it asks about. **The build names its own event**:
+#: which one it is and when it ends are literals compiled into it, so a
+#: capture carries the answer and nothing has to be asked of a server.
+EVENT_STATUS = "_customBlock_eventStatus"
+EVENT_VARIABLE = '"EventActive"'
+
+#: How a gate spells the question "is the event running". Not a container
+#: any save holds -- the event is the calendar rather than the account -- so
+#: it is named apart and answered from the build and its capture date.
+EVENT = "<the event>"
+
+#: What the block returns while the event runs.
+EVENT_ON = "On"
+
+#: The slot the deadline is compared against -- a timestamp the save may or
+#: may not carry, and which is absent from every save read so far.
+EVENT_TIMER = b"NONdummies"
 PUSH = b"push"
 GET_ATTRIBUTE = b"getGameAttribute"
 PROTOTYPE = b"prototype"
@@ -266,6 +285,12 @@ class Question:
         return None
 
     def render(self) -> str:
+        if self.container == EVENT:
+            return (
+                "the event is running"
+                if self.operator in ("==", "===")
+                else "the event is not running"
+            )
         into = "".join(
             f"[{one}]" if isinstance(one, int) else f".{one}" for one in self.path
         )
@@ -725,6 +750,90 @@ def _tests_own_value(node: Node) -> bool:
                 return True
         stack.extend(one.children)
     return False
+
+
+@dataclass(frozen=True)
+class Event:
+    """The seasonal event a build ships, named and dated by the build itself.
+
+    ``_customBlock_eventStatus`` is::
+
+        "CropFun" == getServerVarLoadString("EventActive")
+            && (1789974e6 > NONdummies[10] || ...) ? "On" : "NahOff"
+
+    Both halves that matter are literals in the bundle: **which** event this
+    build is for and **when** it stops. The server variable only says whether
+    that event is the one currently running, which for the build that ships it
+    is the same question as whether its deadline has passed -- and the archive
+    records when each capture was taken.
+
+    So a picture of a map during an event needs neither a server nor a save:
+    **a build that names an event is a build made for it.** Whether the server
+    had that event switched on at any given moment is not in the bundle and
+    cannot be recovered from it -- and the archive's own date is no help, since
+    it records when a build was *captured* rather than when it was live: 1.20a
+    and 1.20d were both taken on the same afternoon, minutes apart, and 1.20a
+    names an event whose deadline was two months earlier.
+
+    So the event a build names is treated as the event that build shows, which
+    is a stated assumption rather than a measurement, and the page says which
+    event it was.
+    """
+
+    name: str
+    #: When it stops, in milliseconds since the epoch, as the bundle writes it.
+    #: Recorded because the build states it, and **not used to decide whether
+    #: the event is on**: a build ships before its event ends, so a deadline
+    #: says when it would stop and not whether it had started.
+    until: float
+
+
+def find_event(tree: Tree) -> Event | None:
+    """The event this build ships, or ``None`` where it ships none.
+
+    Returns:
+        ``None`` when the block is missing or does not name both an event and a
+        deadline -- a build with no event, said as one rather than as an event
+        that has already ended.
+    """
+    node = _event_block(tree)
+    if node is None:
+        return None
+    name, until = "", 0.0
+    stack: list[Node] = [node]
+    while stack:
+        one = stack.pop()
+        if one.type == "binary_expression":
+            left = one.child_by_field_name("left")
+            right = one.child_by_field_name("right")
+            operator = one.child_by_field_name("operator")
+            if left is not None and right is not None and operator is not None:
+                spelt = _text(operator)
+                if (
+                    spelt in ("==", "===")
+                    and left.type == "string"
+                    and EVENT_VARIABLE in _text(right)
+                ):
+                    name = _text(left)[1:-1]
+                if spelt == ">" and not until:
+                    number = _number(left)
+                    if number is not None and EVENT_TIMER in (right.text or b""):
+                        until = number
+        stack.extend(one.children)
+    return Event(name=name, until=until) if name and until else None
+
+
+def _event_block(tree: Tree) -> Node | None:
+    """The body of ``_customBlock_eventStatus``."""
+    stack: list[Node] = [tree.root_node]
+    while stack:
+        node = stack.pop()
+        if node.type == "assignment_expression":
+            left = node.child_by_field_name("left")
+            if left is not None and _text(left).endswith(EVENT_STATUS):
+                return node.child_by_field_name("right")
+        stack.extend(node.children)
+    return None
 
 
 def find_portal_pictures(tree: Tree, maps: int = 400) -> dict[tuple[int, int], str]:
@@ -1257,6 +1366,9 @@ def _question_from(node: Node) -> Question | None:
     spelt = _text(operator)
     if spelt not in ("==", "===", "!=", "!==", ">", "<", ">=", "<="):
         return None
+    asked = _event_question(left, right, spelt)
+    if asked is not None:
+        return asked
     number = _number(left)
     reads = _save_read(right)
     if number is None or reads is None:
@@ -1267,6 +1379,25 @@ def _question_from(node: Node) -> Question | None:
         return None
     container, path = reads
     return Question(container=container, path=path, number=number, operator=spelt)
+
+
+def _event_question(left: Node, right: Node, spelt: str) -> Question | None:
+    """``"On" == eventStatus()``, as a question about the calendar.
+
+    Not a save read: **the event is the calendar rather than the account**, and
+    no save carries it. It is answered from the build, which names its own
+    event and its deadline, and from the date the build was captured -- so it is
+    given its own container name and left for whoever has both to settle.
+    """
+    for one, other in ((left, right), (right, left)):
+        if one.type != "string" or _text(one)[1:-1] != EVENT_ON:
+            continue
+        if EVENT_STATUS.encode() not in (other.text or b""):
+            continue
+        if spelt not in ("==", "===", "!=", "!=="):
+            return None
+        return Question(container=EVENT, path=(), number=1.0, operator=spelt)
+    return None
 
 
 def _save_read(node: Node) -> tuple[str, tuple[int | str, ...]] | None:

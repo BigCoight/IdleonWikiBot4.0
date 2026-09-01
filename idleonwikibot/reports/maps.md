@@ -4,7 +4,7 @@
 
 | Map | Ground | Actors | Named by its code | On a default | Regions |
 | --- | --- | ---: | ---: | ---: | ---: |
-| `GrasslandaTown` | `Plat13.png` | 17 | 13 | 1 | 13 |
+| `GrasslandaTown` | `PlatE13.png` | 17 | 13 | 1 | 13 |
 | `zDesertaTown` | `Plat27.png` | 19 | 15 | 0 | 16 |
 | `ySnowaTown` | `Plat55.png` | 21 | 19 | 0 | 20 |
 | `xSpaceaaTown` | `Plat106.png` | 21 | 9 | 0 | 11 |
@@ -29,7 +29,7 @@
 
 ### From the game's code: the ground
 
-`Plat13.png`, which is what the map's own behaviour names it. The map file says nothing about the ground at all.
+`PlatE13.png`, which is what the map's own behaviour names it. The map file says nothing about the ground at all.
 
 ### Not from the file: how the map arranges itself
 
@@ -58,11 +58,11 @@ Answered from `latest.json`.
 
 | Actor | What is asked, and the answer |
 | --- | --- |
-| `NPCs 8` | drawn; 3 > NPCdialogue.Town_Marble does not hold for this save; removed later by `_event_Updating` when 3<=c.asNumber(a.engine.getGameAttribute("NPCdialogue").h.Town_Marble)&&1==this._HideMarble |
-| `Scenery 11` | drawn; 0 == OptionsListAccount[247] does not hold for this save |
-| `Scenery 2` | drawn; 0 == OptionsListAccount[249] does not hold for this save |
-| `Scenery 7` | drawn; 3 > NPCdialogue.Town_Marble does not hold for this save |
-| `Scenery3 20` | drawn; this save cannot answer "On"!=""+p._customBlock_eventStatus() |
+| `NPCs 8` | drawn; the map would remove it when 3 > NPCdialogue.Town_Marble; removed later by `_event_Updating` when 3<=c.asNumber(a.engine.getGameAttribute("NPCdialogue").h.Town_Marble)&&1==this._HideMarble |
+| `Scenery 11` | drawn; the map would remove it when 0 == OptionsListAccount[247] |
+| `Scenery 2` | drawn; the map would remove it when 0 == OptionsListAccount[249] |
+| `Scenery 7` | drawn; the map would remove it when 3 > NPCdialogue.Town_Marble |
+| `Scenery3 20` | drawn; the map would remove it when the event is not running |
 
 ### Taken out by the map's own code
 
@@ -86,7 +86,7 @@ The conditional ones are drawn as the first candidate and the other is listed. W
 | Actor | Drawn as |
 | --- | --- |
 | `StaticBG 13` | `6bg.png` |
-| `Backgrounds 14` | `Plat13.png` |
+| `Backgrounds 14` | `PlatE13.png` |
 | `NPCs 8` | `Town_Marble` |
 | `NPCs 18` | `Bort` |
 | `Scenery 1` | `Sewer` |
@@ -153,7 +153,7 @@ Answered from `latest.json`.
 
 | Actor | What is asked, and the answer |
 | --- | --- |
-| `NPCs 10` | drawn; 2 > NPCdialogue.Obol_Altar; 2 > NPCdialogue.Obol_Altar does not hold for this save; removed later by `_event_Updating` when 2<=c.asNumber(a.engine.getGameAttribute("NPCdialogue").h.Obol_Altar)&&1==this._HideAltar |
+| `NPCs 10` | drawn; the map would remove it when 2 > NPCdialogue.Obol_Altar; 2 > NPCdialogue.Obol_Altar; removed later by `_event_Updating` when 2<=c.asNumber(a.engine.getGameAttribute("NPCdialogue").h.Obol_Altar)&&1==this._HideAltar |
 | `Scenery 9` | drawn; this save cannot answer 30>m._customBlock_Summoning("HighestLvPlayer",0,0) |
 
 ### Taken out by the map's own code
@@ -254,15 +254,15 @@ Answered from `latest.json`.
 
 | Actor | What is asked, and the answer |
 | --- | --- |
-| `Scenery 11` | drawn; 1 > TowerInfo[0] does not hold for this save |
-| `Scenery 12` | drawn; 1 > TowerInfo[1] does not hold for this save |
-| `Scenery 13` | drawn; 1 > TowerInfo[3] does not hold for this save |
-| `Scenery 14` | drawn; 1 > TowerInfo[2] does not hold for this save |
-| `Scenery 16` | drawn; 1 > TowerInfo[7] does not hold for this save |
+| `Scenery 11` | drawn; the map would remove it when 1 > TowerInfo[0] |
+| `Scenery 12` | drawn; the map would remove it when 1 > TowerInfo[1] |
+| `Scenery 13` | drawn; the map would remove it when 1 > TowerInfo[3] |
+| `Scenery 14` | drawn; the map would remove it when 1 > TowerInfo[2] |
+| `Scenery 16` | drawn; the map would remove it when 1 > TowerInfo[7] |
 | `Scenery 18` | drawn; this save cannot answer 1>p._customBlock_Labb("VIPmembership","0",0,0) |
-| `Scenery2 15` | drawn; 1 > TowerInfo[6] does not hold for this save |
-| `Scenery2 17` | drawn; 3 > TowerInfo[7] does not hold for this save |
-| `Scenery2 19` | drawn; 1 > TowerInfo[8] does not hold for this save |
+| `Scenery2 15` | drawn; the map would remove it when 1 > TowerInfo[6] |
+| `Scenery2 17` | drawn; the map would remove it when 3 > TowerInfo[7] |
+| `Scenery2 19` | drawn; the map would remove it when 1 > TowerInfo[8] |
 
 ### Taken out by the map's own code
 
@@ -459,9 +459,9 @@ Answered from `latest.json`.
 
 | Actor | What is asked, and the answer |
 | --- | --- |
-| `Scenery2 20` | drawn; 0 == Sailing[3][7] does not hold for this save |
-| `Scenery3 24` | not drawn; 0 == OptionsListAccount[433] holds for this save |
-| `Scenery3 25` | not drawn; 0 == OptionsListAccount[433] holds for this save |
+| `Scenery2 20` | drawn; the map would remove it when 0 == Sailing[3][7] |
+| `Scenery3 24` | not drawn; the map removes it when 0 == OptionsListAccount[433] |
+| `Scenery3 25` | not drawn; the map removes it when 0 == OptionsListAccount[433] |
 
 ### Taken out by the map's own code
 
@@ -565,7 +565,7 @@ Answered from `latest.json`.
 | `Scenery2 13` | drawn; this save cannot answer 0==m._customBlock_Ninja("EmporiumBonus",1,0) |
 | `Scenery2 14` | drawn; this save cannot answer 0==m._customBlock_Ninja("EmporiumBonus",22,0) |
 | `Scenery2 24` | drawn; this save cannot answer 0==m._customBlock_Spelunk("DoWeHaveLoreN1",4,0) |
-| `Scenery3 25` | drawn; 0 == OptionsListAccount[475] does not hold for this save |
+| `Scenery3 25` | drawn; the map would remove it when 0 == OptionsListAccount[475] |
 
 ### Taken out by the map's own code
 
