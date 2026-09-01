@@ -4,7 +4,8 @@ from __future__ import annotations
 
 from pathlib import Path
 
-from idleonwikibot.core.tools.port.ts_changelog import inherited, read, render
+from idleonwikibot.core.tools.port.ts_changelog import Source, measure, render
+from idleonwikibot.core.tools.port.ts_declarations import inherited, read
 
 OURS = {
     "model/cardModel.ts": (
@@ -79,20 +80,12 @@ def test_a_field_that_left_and_one_that_arrived_is_offered_as_a_rename(
     # `baseVal` to `baseValue`, same type, same interface. Offered rather than
     # asserted: two unrelated changes in one interface look identical, so it is
     # also listed as an addition and a removal.
-    page = render(
-        read(tree(tmp_path / "ours", OURS), "4.0"),
-        read(tree(tmp_path / "theirs", THEIRS), "3.0"),
-        "1.20d",
-    )
+    page = page_for(tmp_path)
     assert "| `CardModel` | `baseVal` | `baseValue` | `number` |" in page
 
 
 def test_what_only_one_side_has_is_named_on_both_sides(tmp_path: Path) -> None:
-    page = render(
-        read(tree(tmp_path / "ours", OURS), "4.0"),
-        read(tree(tmp_path / "theirs", THEIRS), "3.0"),
-        "1.20d",
-    )
+    page = page_for(tmp_path)
     assert "`AFKTypeEnum`" in page
     assert "`StatItemModel`" in page
 
@@ -107,3 +100,15 @@ def test_a_directory_that_is_not_an_export_says_so(tmp_path: Path) -> None:
         assert "not a TypeScript export" in str(error)
     else:
         raise AssertionError("a directory with no export should be refused")
+
+
+def page_for(tmp_path: Path) -> str:
+    """The whole report over the two fixture trees."""
+    ours, theirs = tree(tmp_path / "ours", OURS), tree(tmp_path / "theirs", THEIRS)
+    return render(
+        read(ours, "4.0"),
+        read(theirs, "3.0"),
+        measure(ours, theirs),
+        "1.20d",
+        Source(root=theirs, label="3.0"),
+    )

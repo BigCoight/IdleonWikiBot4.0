@@ -1,0 +1,38 @@
+# Every way our TypeScript export differs from the 3.0 fork's, and why.
+#
+# The export has one reader outside this project. It vendors the fork's
+# generated `model/`, `enum/` and `data/` verbatim, so every difference below is
+# work for somebody else.
+#
+# **Renames are not here.** A rename is mechanical and a consumer codemods it
+# once; `core/tools/port/ts_values.py` finds them from the values themselves and
+# needs no help. What is here is the case nothing can find on its own:
+#
+#   changed   Both sides emit the field under one name and disagree about what
+#             it holds. No compiler and no test on either side catches one.
+#             `BuildingRepo.bonus` was an empty string in all 27 rows for as
+#             long as nobody looked.
+#   gone      They emit the field and our rows carry it under no name at all.
+#
+# `test_export_differences` fails on a measured difference with no entry here,
+# **and on an entry here that nothing measures**. A stale reason reads exactly
+# like a live one, so a difference that was fixed takes its entry with it.
+#
+# ## Adding an entry
+#
+#   [changed.<Repository>.<field>]
+#   reason = """..."""
+#
+# `reason` is prose, written for the next person, and it has to answer one
+# question: **what differs, and why is ours the answer we mean?** Three kinds of
+# answer are legitimate and a fourth is not.
+#
+#   - Ours is right and theirs was wrong. Say what theirs got wrong.
+#   - Ours is deliberately different. Say what the difference is for.
+#   - The game changed between their build and ours, so neither is wrong. Say
+#     which value the game ships now.
+#   - "Not sure" is not an entry. A value that changed for a reason nobody can
+#     state is a value to put back.
+#
+# WRITTEN BY CODE: no. Nothing in this project writes this file; a regeneration
+# cannot touch what you type here.
