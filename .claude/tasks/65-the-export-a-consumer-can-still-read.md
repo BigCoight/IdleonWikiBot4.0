@@ -7,12 +7,12 @@ record which checkout it read**, so nothing in it says it is wrong. Every
 difference it lists is part 3.0 getting newer and part a real divergence, mixed,
 with no way to tell them apart.
 
-**Its work is kept, not redone.** At dispatch it sits **uncommitted** in
-`../wt-64`: `core/tools/port/ts_changelog.py`, `tests/test_ts_changelog.py`, a
-row added to `reports/README.md`, and the report itself. The tool is the right
-tool; it is pointed at the wrong tree and does not stamp its source.
-**Commit that work on its branch before anything sweeps the worktree**, then
-carry it forward: re-point it at `../IdleonWikiBot3.0-master`, make it record
+**Its work is kept, not redone.** It is **committed on
+`task-64-typescript-against-3-0` as `d4836dd`** — `core/tools/port/ts_changelog.py`,
+`tests/test_ts_changelog.py`, a row in `reports/README.md`, and the report
+itself. Six tests pass; ruff and mypy are clean. It is **not merged to main**, so
+start from that branch. The tool is the right tool; it is pointed at the wrong
+tree and does not stamp its source. Carry it forward: re-point it at `../IdleonWikiBot3.0-master`, make it record
 which checkout and which date it read, and regenerate.
 
 The TypeScript export has one real reader outside this project.
