@@ -4,7 +4,14 @@ from __future__ import annotations
 
 from idleonwikibot.core.extract.locate import parse
 from idleonwikibot.core.extract.scene_code import (
+    Arrangement,
+    Creation,
+    find_actor_animation_growth,
+    find_actor_growth,
+    find_map_backgrounds,
     find_scene_animations,
+    find_scene_arrangement,
+    find_scene_creations,
     find_scene_platforms,
 )
 
@@ -157,3 +164,253 @@ def test_a_comparison_is_not_an_assignment() -> None:
         scene("Hs", 3, 'if(13==a.engine.getGameAttribute("Platforms")[1]){}')
     )
     assert find_scene_platforms(parse(source)) == {}
+
+
+def arranged(source: bytes) -> dict[int, dict[int, Arrangement]]:
+    return find_scene_arrangement(parse(source))
+
+
+def elsewhere(alias: str, identifier: int, statements: str) -> str:
+    """A scene whose statements sit in a handler that is not ``init``."""
+    return (
+        f'{alias}.__name__="scripts.SceneEvents_{identifier}",'
+        f"{alias}.prototype=E(ea.prototype,"
+        f"{{_event_Drawing:function(){{{statements}}}}});"
+    )
+
+
+def test_the_code_moves_an_actor_the_file_placed() -> None:
+    source = bundle(scene("Hs", 3, "c.getActor(14).setX(212),c.getActor(14).setY(374)"))
+    one = arranged(source)[3][14]
+    assert (one.x, one.y) == (212.0, 374.0)
+
+
+def test_a_growTo_reads_its_factors_and_not_its_duration() -> None:
+    # `growTo(2, 2, .3, t.linear)` -- how long the change takes and how it eases
+    # follow the two factors, and neither is a size.
+    source = bundle(scene("Hs", 3, "c.getActor(9).growTo(2,2,.3,t.linear)"))
+    one = arranged(source)[3][9]
+    assert (one.grow_x, one.grow_y) == (2.0, 2.0)
+
+
+def test_a_negative_factor_is_kept_because_it_is_a_flip() -> None:
+    source = bundle(scene("Hs", 3, "c.getActor(9).growTo(-2,2,0)"))
+    assert arranged(source)[3][9].grow_x == -2.0
+
+
+def test_an_actor_is_read_where_it_is_the_argument_rather_than_the_subject() -> None:
+    # `c.recycleActor(c.getActor(31))`, which is how the game writes this one.
+    source = bundle(scene("Hs", 3, "c.recycleActor(c.getActor(31))"))
+    one = arranged(source)[3][31]
+    assert one.drawn is False
+    assert one.removed == "recycleActor"
+
+
+def test_a_removal_inside_a_branch_is_a_candidate_and_not_a_fact() -> None:
+    # 51 of the 55 actors an init hides are hidden conditionally, so applying
+    # them all empties maps of furniture a player can see.
+    source = bundle(
+        scene("Hs", 3, "a.engine.getGameAttribute('X')&&c.getActor(11).disableActorDrawing()")
+    )
+    one = arranged(source)[3][11]
+    assert one.drawn is True
+    assert one.removed_maybe == "disableActorDrawing"
+
+
+def test_a_call_outside_init_is_animation_and_not_layout() -> None:
+    source = bundle(elsewhere("Hs", 3, "c.getActor(14).setY(374)"))
+    assert arranged(source) == {}
+
+
+def test_where_a_reordering_was_said_is_kept_so_the_order_survives() -> None:
+    # Each sendToBack puts that actor behind everything at the moment it runs,
+    # so of two the later call ends up further back.
+    source = bundle(scene("Hs", 3, "c.getActor(4).sendToBack(),c.getActor(9).sendToBack()"))
+    found_ = arranged(source)[3]
+    assert found_[4].to_back and found_[9].to_back
+    assert found_[9].ordered_at > found_[4].ordered_at
+
+
+def test_a_value_the_game_works_out_while_it_runs_is_refused() -> None:
+    # `setZIndex(getGameAttribute("OriginPixelActor")[0].getZIndex())` -- all 13
+    # of the bundle's setZIndex calls take a value this cannot know.
+    source = bundle(
+        scene("Hs", 3, 'c.getActor(2).setZIndex(a.engine.getGameAttribute("O")[0].getZIndex())')
+    )
+    assert arranged(source) == {}
+
+
+def actor_behaviour(alias: str, type_id: int, statements: str) -> str:
+    """One actor type's own behaviour. The number is the actor **type's** id."""
+    return (
+        f'{alias}.__name__="scripts.ActorEvents_{type_id}",'
+        f"{alias}.prototype=E(ua.prototype,{{init:function(){{{statements}}}}});"
+    )
+
+
+def test_an_actor_type_that_resizes_itself_is_read() -> None:
+    # The NPCs double themselves in their own behaviour, which is why they come
+    # out half size in a picture built from the map file and the scene alone.
+    source = bundle(actor_behaviour("Vl", 83, "this.actor.growTo(2,2,.01,t.linear)"))
+    assert find_actor_growth(parse(source)) == {83: (2.0, 2.0)}
+
+
+def test_a_type_that_resizes_itself_several_ways_is_refused() -> None:
+    # Sixteen of the nineteen do this and which one runs depends on state that
+    # cannot be seen here. A plausible size is worse than none.
+    source = bundle(
+        actor_behaviour("Vl", 358, "this.actor.growTo(2,2,0),this.actor.growTo(3,3,0)")
+    )
+    assert find_actor_growth(parse(source)) == {}
+
+
+def test_a_map_takes_its_parallax_picture_from_its_group() -> None:
+    # `_AllMapsForAnimationX[i]` holding the map means `<i>bg.png` is its sky,
+    # so the group's position is the number in the filename.
+    source = bundle(
+        actor_behaviour(
+            "Bi",
+            81,
+            "this._DummyList=[],this._DummyList.push(6),this._DummyList.push(7),"
+            "this._AllMapsForAnimationX.push(this._DummyList),"
+            "this._DummyList=[],this._DummyList.push(50),"
+            "this._AllMapsForAnimationX.push(this._DummyList)",
+        )
+    )
+    assert find_map_backgrounds(parse(source)) == {6: 0, 7: 0, 50: 1}
+
+
+def test_a_created_actor_is_read_where_it_states_its_place() -> None:
+    # 2 portals are placed across every map file and 303 are made this way.
+    source = bundle(scene("Hs", 3, "c.createRecycledActor(c.getActorType(47),288,316,0)"))
+    assert find_scene_creations(parse(source)) == {3: (Creation(type_id=47, x=288.0, y=316.0),)}
+
+
+def test_a_created_actor_whose_place_is_worked_out_is_refused() -> None:
+    source = bundle(
+        scene("Hs", 3, "c.createRecycledActor(c.getActorType(47),this._X,316,0)")
+    )
+    assert find_scene_creations(parse(source)) == {}
+
+
+def test_a_type_that_resizes_only_certain_pictures_is_read_by_name() -> None:
+    # `Scenery3` doubles a `Event_cardo` and leaves a `filler` alone, and says
+    # which by writing the names out.
+    source = bundle(
+        actor_behaviour(
+            "Ye",
+            672,
+            'D.contains("Wheelz Event_cardo Chesto".split(" "),""+this.actor.getAnimation())'
+            "&&this.actor.growTo(2,2,.01,t.linear)",
+        )
+    )
+    assert find_actor_animation_growth(parse(source)) == {
+        672: {
+            "Wheelz": (2.0, 2.0),
+            "Event_cardo": (2.0, 2.0),
+            "Chesto": (2.0, 2.0),
+        }
+    }
+
+
+def test_one_named_picture_is_read_the_same_way() -> None:
+    source = bundle(
+        actor_behaviour(
+            "Ye", 672, '"fillerzzz"==this.actor.getAnimation()&&this.actor.growTo(2,2,.1)'
+        )
+    )
+    assert find_actor_animation_growth(parse(source)) == {672: {"fillerzzz": (2.0, 2.0)}}
+
+
+def test_a_list_that_is_not_asked_about_the_animation_is_not_a_size() -> None:
+    # A list of strings the guard never compares to `getAnimation()` is some
+    # other list, and reading it would attach a size to names picked at random.
+    source = bundle(
+        actor_behaviour(
+            "Ye",
+            672,
+            'D.contains("Wheelz Chesto".split(" "),""+this._Type)'
+            "&&this.actor.growTo(2,2,.01)",
+        )
+    )
+    assert find_actor_animation_growth(parse(source)) == {}
+
+
+def test_a_call_in_a_test_runs_and_is_read() -> None:
+    # The minifier packs whole runs of statements into an `if` condition --
+    # `GrasslandaTown` creates its three portals inside one 387 expressions
+    # long. A condition is always evaluated, so those calls always run.
+    source = bundle(
+        scene(
+            "Hs",
+            3,
+            "if(c.createRecycledActor(c.getActorType(47),3,234,2),"
+            '"On"==p._customBlock_eventStatus()){c.getActor(1).setX(9)}',
+        )
+    )
+    assert find_scene_creations(parse(source)) == {
+        3: (Creation(type_id=47, x=3.0, y=234.0),)
+    }
+
+
+def test_a_call_in_a_branch_is_refused() -> None:
+    source = bundle(
+        scene(
+            "Hs",
+            3,
+            'if("On"==p._customBlock_eventStatus())'
+            "{c.createRecycledActor(c.getActorType(47),3,234,2)}",
+        )
+    )
+    assert find_scene_creations(parse(source)) == {}
+
+
+def test_the_left_of_an_and_runs_and_the_right_does_not() -> None:
+    left = bundle(scene("Hs", 3, "c.getActor(11).disableActorDrawing()&&x"))
+    right = bundle(scene("Hs", 4, "x&&c.getActor(11).disableActorDrawing()"))
+    assert arranged(left)[3][11].drawn is False
+    assert arranged(right)[4][11].drawn is True
+
+
+def test_a_created_actor_carries_the_settings_pushed_for_it() -> None:
+    # A portal reads `[portalID, flip, killsLeft]` out of the list, and the
+    # list is emptied between one actor and the next.
+    source = bundle(
+        scene(
+            "Hs",
+            3,
+            "a.engine.gameAttributes.h.dummyActor=i,"
+            'c.getGameAttribute("dummyActor").push(-1),'
+            'c.getGameAttribute("dummyActor").push(0),'
+            "c.createRecycledActor(c.getActorType(47),3,234,2),"
+            "a.engine.gameAttributes.h.dummyActor=i,"
+            'c.getGameAttribute("dummyActor").push(0),'
+            'c.getGameAttribute("dummyActor").push(1),'
+            "c.createRecycledActor(c.getActorType(47),800,131,1)",
+        )
+    )
+    assert find_scene_creations(parse(source)) == {
+        3: (
+            Creation(type_id=47, x=3.0, y=234.0, parameters=(-1.0, 0.0)),
+            Creation(type_id=47, x=800.0, y=131.0, parameters=(0.0, 1.0)),
+        )
+    }
+
+
+def test_a_size_guarded_by_the_instance_is_not_the_type_s() -> None:
+    # `1 == this._FlipPortal` holds only for the portals a map asks to flip, so
+    # reading it as the type's own turned every portal in the game back to front.
+    source = bundle(
+        actor_behaviour("Qa", 47, "1==this._FlipPortal&&this.actor.growTo(-1,1,.01)")
+    )
+    assert find_actor_growth(parse(source)) == {}
+
+
+def test_a_size_guarded_against_one_name_is_the_type_s() -> None:
+    # `"Secretkeeper" != this._NPCname` holds for every NPC but one.
+    source = bundle(
+        actor_behaviour(
+            "Vl", 83, '"Secretkeeper"!=this._NPCname&&this.actor.growTo(2,2,.01)'
+        )
+    )
+    assert find_actor_growth(parse(source)) == {83: (2.0, 2.0)}

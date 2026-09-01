@@ -33,6 +33,7 @@ from typing import Any
 from idleonwikibot.core.extract.mbs import TYPE_KEY, MbsError, read_mbs
 from idleonwikibot.core.extract.mbs_resources import Art
 from idleonwikibot.core.extract.mbs_types import Typedefs
+from idleonwikibot.core.extract.scene_code import Arrangement, Creation
 
 #: The root type of a ``scene-<id>.mbs``.
 SCENE = "MbsScene"
@@ -79,6 +80,17 @@ class Actor:
     #: one; more than one where the call that names it is conditional, and both
     #: are kept because the game chooses between them while it runs.
     animations: tuple[str, ...] = ()
+    #: What the map's own ``init`` does to this instance as the map loads: moves
+    #: it, resizes it, stops it on a frame, takes it out of the picture, changes
+    #: where it sits in the draw order. ``None`` where nothing reaches it. The
+    #: same **different source** as :attr:`animations`, kept apart from the
+    #: file's own fields for the same reason -- the file's ``x`` stays what the
+    #: file says even where the code moves the actor somewhere else.
+    arrangement: Arrangement | None = None
+    #: What every actor of this **type** does to its own size, from the type's
+    #: own behaviour rather than from this map. The NPCs double themselves, so
+    #: a picture that leaves this out draws all 121 of them at half size.
+    type_growth: tuple[float, float] = (1.0, 1.0)
 
     @property
     def resolved(self) -> bool:
@@ -88,6 +100,63 @@ class Actor:
     def settled(self) -> bool:
         """Whether exactly one animation is named for this instance."""
         return len(self.animations) == 1
+
+    @property
+    def placed_x(self) -> float:
+        """Where the actor is once its map's ``init`` has run.
+
+        The file's position is a starting value, and 173 actors have it
+        overwritten before a player ever sees the map.
+        """
+        if self.arrangement is not None and self.arrangement.x is not None:
+            return self.arrangement.x
+        return float(self.x)
+
+    @property
+    def placed_y(self) -> float:
+        """As :attr:`placed_x`, for the 256 the code moves vertically."""
+        if self.arrangement is not None and self.arrangement.y is not None:
+            return self.arrangement.y
+        return float(self.y)
+
+    @property
+    def grown(self) -> tuple[float, float]:
+        """The size the actor ends up, from whichever source last set it.
+
+        **``growTo`` sets a scale, it does not multiply one**, so these are not
+        combined: the last call wins. An actor's own type resizes it as it is
+        created and the map's ``init`` runs afterwards, so where both speak --
+        two actors in the game -- the map is what a player sees. Multiplying
+        them would draw those two at four times their size.
+
+        A negative result is a flip rather than a negative size; whoever draws
+        it has to mirror the frame and use the size.
+        """
+        one = self.arrangement
+        if one is not None and (one.grow_x, one.grow_y) != (1.0, 1.0):
+            return one.grow_x, one.grow_y
+        if self.type_growth != (1.0, 1.0):
+            return self.type_growth
+        return self.scale_x, self.scale_y
+
+    @property
+    def grown_x(self) -> float:
+        """The width factor of :attr:`grown`."""
+        return self.grown[0]
+
+    @property
+    def grown_y(self) -> float:
+        """The height factor of :attr:`grown`."""
+        return self.grown[1]
+
+    @property
+    def visible(self) -> bool:
+        """Whether a player arriving on this map sees this actor at all.
+
+        55 actors are hidden or recycled by their map's ``init``. Drawing them
+        puts furniture in a picture that the game does not show.
+        """
+        return self.arrangement is None or self.arrangement.drawn
 
 
 @dataclass(frozen=True, slots=True)
@@ -198,6 +267,17 @@ class Map:
     #: ``joints`` and the other lists this does not model, with how many the
     #: file held. Every one is empty on the builds measured.
     unmodelled: tuple[tuple[str, int], ...]
+    #: Actors the map's own ``init`` makes that its file never placed, at the
+    #: position it states for each. Portals are almost all of these -- 2 are
+    #: placed across every map file and 303 are created -- so without them a
+    #: picture of a map has no way out of it. A **different source** again, and
+    #: kept in its own field for the same reason as the rest.
+    #: The number of the parallax picture the map's own **code** hangs on
+    #: its `StaticBG` -- ``9`` is ``9bg.png``. The sky, the far mountains and
+    #: the trees behind the ground are all in it, and nothing in the map file
+    #: mentions any of it. ``None`` where no group names this map.
+    background: int | None = None
+    created: tuple[Creation, ...] = ()
 
     @property
     def resolved(self) -> int:
@@ -216,6 +296,11 @@ def read_map(
     art: dict[int, Art],
     shown: dict[int, dict[int, tuple[str, ...]]] | None = None,
     platforms: dict[int, int] | None = None,
+    arranged: dict[int, dict[int, Arrangement]] | None = None,
+    growth: dict[int, tuple[float, float]] | None = None,
+    animation_growth: dict[int, dict[str, tuple[float, float]]] | None = None,
+    creations: dict[int, tuple[Creation, ...]] | None = None,
+    backgrounds: dict[str, int] | None = None,
 ) -> Map:
     """Decode one ``scene-<id>.mbs``.
 
@@ -233,6 +318,10 @@ def read_map(
             says.
         platforms: ``scene id -> terrain picture number``, from the same place
             and keyed the same way.
+        arranged: ``scene id -> instance id -> what that map's ``init`` does to
+            it``, from the same place and keyed the same way. Omit it and every
+            actor comes back where the file puts it, at the file's size, drawn
+            -- which is what the file alone says and is not what a player sees.
 
     Raises:
         MbsError: If the file is not a scene, or cannot be read.
@@ -257,11 +346,20 @@ def read_map(
         format=root["format"],
         backdrop=_backdrop(root["layers"] or []),
         platform=(platforms or {}).get(root["id"]),
+        background=(backgrounds or {}).get(root["name"]),
         layers=tuple(_layer(one) for one in root["layers"] or [] if _is_layer(one)),
         actors=tuple(
-            _actor(one, art, (shown or {}).get(root["id"], {}))
+            _actor(
+                one,
+                art,
+                (shown or {}).get(root["id"], {}),
+                (arranged or {}).get(root["id"], {}),
+                growth or {},
+                animation_growth or {},
+            )
             for one in root["actorInstances"] or []
         ),
+        created=(creations or {}).get(root["id"], ()),
         regions=tuple(_region(one) for one in root["regions"] or []),
         behaviours=tuple(_behaviour(one) for one in root["snippets"] or []),
         unmodelled=tuple((name, len(root[name] or [])) for name in UNMODELLED),
@@ -298,7 +396,12 @@ def _layer(one: dict[str, Any]) -> Layer:
 
 
 def _actor(
-    one: dict[str, Any], art: dict[int, Art], shown: dict[int, tuple[str, ...]]
+    one: dict[str, Any],
+    art: dict[int, Art],
+    shown: dict[int, tuple[str, ...]],
+    arranged: dict[int, Arrangement],
+    growth: dict[int, tuple[float, float]],
+    animation_growth: dict[int, dict[str, tuple[float, float]]],
 ) -> Actor:
     drawn = art.get(one["id"])
     return Actor(
@@ -318,7 +421,30 @@ def _actor(
         sprite_id=None if drawn is None else drawn.sprite_id,
         sprite_name="" if drawn is None else drawn.sprite_name,
         animations=shown.get(one["aid"], ()),
+        arrangement=arranged.get(one["aid"]),
+        type_growth=_type_growth(one, shown, growth, animation_growth),
     )
+
+
+def _type_growth(
+    one: dict[str, Any],
+    shown: dict[int, tuple[str, ...]],
+    growth: dict[int, tuple[float, float]],
+    animation_growth: dict[int, dict[str, tuple[float, float]]],
+) -> tuple[float, float]:
+    """What this actor's own type does to its size.
+
+    Some types resize every instance of themselves and some only the instances
+    showing a named picture -- `Scenery3` doubles a `Event_cardo` and leaves a
+    `filler` alone -- so the animation the map's code names for this instance
+    decides it. The per-animation answer wins where there is one, being the more
+    specific of the two.
+    """
+    per = animation_growth.get(one["id"], {})
+    for name in shown.get(one["aid"], ()):
+        if name in per:
+            return per[name]
+    return growth.get(one["id"], (1.0, 1.0))
 
 
 def _region(one: dict[str, Any]) -> Region:

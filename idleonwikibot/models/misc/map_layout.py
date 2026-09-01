@@ -40,10 +40,52 @@ class PlacedActor(Model):
     angle: float = 0.0
     scale_x: float = 1.0
     scale_y: float = 1.0
+    #: Where the map's `init` moves it to, for the 265 actors it moves. The
+    #: `x` and `y` above stay what the **file** says even for those: a designer
+    #: moving something in the editor and the code moving it are different
+    #: events, and a reader has to be able to tell which one happened.
+    moved_to_from_code: list[float] = []
+    #: What its size ends up, where anything changes it -- the map's own
+    #: `growTo`, or its type's, which doubles every NPC.
+    grown_from_code: list[float] = []
+    #: Which frame the code stops it on, where it does.
+    frame_from_code: Count | None = None
+    #: Where the code puts it in the draw order: ``back`` or ``front``.
+    order_from_code: str = ""
+    #: Which call takes it out of the picture as the map loads. A player never
+    #: sees these.
+    removed_from_code: str = ""
+    #: Which call *might* take it out. 51 of the 55 removals sit inside a
+    #: branch, so the game decides from state this cannot see, and the actor is
+    #: drawn rather than guessed away.
+    maybe_removed_from_code: str = ""
 
     def render(self) -> str:
         drawn = self.animations[0] if self.animations else "no picture named"
-        return f"{self.name} at {self.x},{self.y} ({drawn})"
+        where = self.moved_to_from_code or [self.x, self.y]
+        size = f", {self.grown_from_code[0]:g}x" if self.grown_from_code else ""
+        gone = f" [{self.removed_from_code}]" if self.removed_from_code else ""
+        return f"{self.name} at {where[0]:g},{where[1]:g} ({drawn}{size}){gone}"
+
+
+class CreatedActor(Model):
+    """One actor a map makes as it loads that its file never placed.
+
+    Portals are almost all of them -- 2 are placed across every map file and
+    hundreds are made this way -- so a map without these has no way out of it.
+    ``settings`` is what the scene pushed for it just before making it, which is
+    how one instance differs from another of the same type: a portal reads
+    ``[portalID, flip, killsLeft]`` out of it.
+    """
+
+    type_id: Count
+    type_name: str = ""
+    x: float = 0.0
+    y: float = 0.0
+    settings: list[float] = []
+
+    def render(self) -> str:
+        return f"{self.type_name or self.type_id} at {self.x:g},{self.y:g}"
 
 
 class MapLayer(Model):
@@ -126,6 +168,13 @@ class MapLayout(Model):
     actors: dict[str, PlacedActor] = {}
     #: Keyed by name -- ``Region 0``.
     regions: dict[str, MapRegion] = {}
+    #: The parallax picture the map's **code** hangs behind everything --
+    #: ``9bg.png``, the sky and the far hills and the trees. From the same
+    #: source as the ground and named the same way.
+    backdrop_from_code: str = ""
+    #: What the map's **code** makes that its file never placed, keyed by what
+    #: it is and where. Nothing in the file mentions any of it.
+    created_from_code: dict[str, CreatedActor] = {}
 
     class Meta:
         match_on = "id"

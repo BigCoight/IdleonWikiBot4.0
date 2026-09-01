@@ -19,6 +19,7 @@ are still guesses. A reader who wants to *use* the tool never needs one.
 | `behaviours.md` | `core.tools.reports.behaviours` |
 | `logic-inputs.md` | `core.tools.reports.logic_inputs` |
 | `maps.md`, `maps/` | `core.tools.scenes.map_picture` |
+| `maps-changed.md`, `maps/changed/` | `core.tools.scenes.map_diff` |
 | `npc-placement.md` | `core.tools.reports.npc_places` |
 | `questions-for-the-developer.md` | `core.tools.reports.questions` |
 | `questions-internal.md` | `core.tools.reports.questions` |
