@@ -339,3 +339,64 @@ and it holds no file at all for `MonsterRepo`, `MapSceneRepo` or
 **`EnemyRepo` already contains `MonsterRepo` whole**, as its `details` field, so
 `MonsterRepo.json` is 199 KB of duplicate. **`core/wiki/item.py` already joins
 `ItemRepo` to `SpecificItemRepo` by hand** to write item pages.
+
+### The key sweep was incomplete, and the maintainer caught it
+
+**Everything above this line was measured by comparing key sets, and a key
+comparison cannot see a family keyed two ways.** The talent finding above -- five
+repositories sharing eleven rows -- is what that method produces, and it is
+wrong about the subject even though every number in it is right.
+
+**Re-measured on identities**, meaning each row's key plus its `internal_name`,
+`display_name`, `name` or `pet_id`, with numeric values refused for the same
+reason keys are:
+
+- **`ActiveTalentRepo` and `TalentRepo` share 92 of 93 subjects and not one
+  key.** The talent list keys by position, the attack moves by the move's name.
+  Every one of the 92 matches exactly one talent; the 93rd, `FROM_DOWNTOWN`,
+  matches none and is why `ActiveTalentRepo` still writes a file.
+- **`FeatherRepo` = `OrionUpgradeRepo` + `PoppyUpgradeRepo`**, exactly and in
+  order: Feather rows 0-8 are Orion's nine and 9-28 are Poppy's twenty, values
+  identical, column names differing. All three read `Owlz`. The key sweep filed
+  this as *shared input, different subject*.
+- **`VialRepo`'s 86 vials are already `BubbleRepo` rows**, under the cauldron
+  `Vials`, and `VialRepo.item` equals the bubble's first requirement in 86 of 86.
+  Also filed as shared input.
+- `TalentTreeRepo` lands **428 references** in `TalentRepo` and is per class, not
+  per talent. `LegendTalentRepo` shares **0 of 40** names with the talent table.
+
+**The lesson is the one this file already records twice, in a new place: the
+measurement decides the answer, so measure the thing you mean.** "Do these two
+share keys" and "are these two about the same things" are different questions,
+and the first was asked because it was the cheap one.
+
+**The name sweep has its own failure mode and it is loud rather than quiet.**
+`AssetRepo` shares a name with 28 other repositories, because a picture is named
+after the thing it depicts. A shared name is a weaker claim than a shared key --
+a repository can name a thing it merely refers to -- so the report keeps the two
+sweeps in separate sections rather than adding their counts.
+
+**Numbers must be refused in the name sweep too.** The first attempt included
+`id` fields and produced 74 findings, most of them positions wearing a new
+costume -- `ArenaBonusRepo` "matching" `MapNameRepo` because both have an `id` 0
+through 15. Refusing numeric values takes it to 33.
+
+### After the merges (1.20d, 2026-09-01)
+
+**167 repositories**, from 168: `MapRepo` added, `FeatherRepo` and `VialRepo`
+removed. **Seven exported files gone** and every one declared under a new
+`[retired]` table in `export_differences.toml` with its replacement:
+`FeatherRepo`, `MapNameRepo`, `MapPortalsRepo`, `MapSceneRepo`, `MonsterRepo`,
+`TalentEnhancementRepo`, `VialRepo`.
+
+**Five surviving files changed and every change is a gained field**, with no
+value moved on any field that already existed: `TalentRepo` (`active`,
+`enhancement`), `BubbleRepo` (`chance`), `PetRepo` (`displayName`, `world`),
+`OrionUpgradeRepo` and `PoppyUpgradeRepo` (`bonus`).
+
+**A repository can now be built and not written.** `Repository.exported` is the
+switch, and a repository that sets it must have a `[retired]` entry saying where
+its rows went -- checked both ways, because a stale entry reads exactly like a
+live one. This needed a check of its own: the fork comparison cannot see a file
+we drop that the fork never had, so `MonsterRepo`'s removal would have gone
+unremarked in the one place a consumer would look.

@@ -1,11 +1,21 @@
-"""Where 168 repositories describe the same thing twice.
+"""Where the repositories describe the same thing twice.
 
-168 repositories do not describe 168 things. Three of them hold the same 2,461
-items under three names and two hold the same 409 enemies, and a reader looking
-one up has to know which file to open and join the rest by hand. This sweeps
-every pair of repositories, says what their keys have in common, and sorts each
+They do not describe as many things as there are of them. Three hold the same
+2,461 items under three names and two hold the same 409 enemies, and a reader
+looking one up has to know which file to open and join the rest by hand. This
+sweeps every pair of repositories, says what they have in common, and sorts each
 pair into one of four kinds so that the handful worth merging can be told from
 the hundreds that are not.
+
+**The sweep runs twice, and the second pass is the one that matters.** The first
+compares *keys*, and a key comparison cannot see two repositories that describe
+the same things and key them differently: the talent list keys by position and
+the attack moves key by the move's name, 92 of the 93 moves are a talent, and
+the two share not one key. On keys alone that family reads as unrelated -- and it
+was, in the first version of this report. The second pass compares every name a
+row goes by, and its findings are kept in a section of their own because a
+shared name is a weaker claim than a shared key: a repository can name a thing it
+merely refers to, which is what the art catalogue does to most of the game.
 
 **The sort turns on one distinction, and getting it wrong is the failure this
 report exists to prevent.** A key that is a *name the game gives the thing* --
@@ -130,6 +140,12 @@ def positional(keys: Iterable[str]) -> bool:
     return bool(listed) and all(key.lstrip("-").isdigit() for key in listed)
 
 
+#: Fields whose value names the row's subject rather than describing it. A
+#: repository keyed by position may still say what each row *is* in one of
+#: these, and that is the only way a pair keyed differently can be seen at all.
+ID_FIELDS = ("internal_name", "display_name", "name", "pet_id")
+
+
 def keys_by_repository(version: Version) -> dict[str, set[str]]:
     """The keyed view of every repository this version can build.
 
@@ -144,6 +160,50 @@ def keys_by_repository(version: Version) -> dict[str, set[str]]:
             continue
         repo: Repository[Any] = loader.get(repo_cls)
         found[repo_cls.__name__] = set(repo.by_key)
+    return found
+
+
+def named(value: object) -> str:
+    """One identifying value, normalised, or empty where it identifies nothing.
+
+    Case and underscores are levelled because the game spells one name three
+    ways across its tables -- ``FIST_OF_RAGE`` in the talent list and
+    ``FIST OF RAGE`` where the moves are keyed. **A number is refused**, which is
+    the same rule the key comparison follows and for the same reason: a
+    positional value shared by two repositories says nothing at all.
+    """
+    text = str(value).strip()
+    if not text or text.lstrip("-").replace(".", "", 1).isdigit():
+        return ""
+    return text.upper().replace("_", " ")
+
+
+def identities_by_repository(version: Version) -> dict[str, set[str]]:
+    """Every name each repository's rows go by, key or field.
+
+    **This is what a key comparison cannot see.** Two repositories about the same
+    subjects keyed differently -- one by a talent's position, the other by the
+    talent's name -- share not one key while sharing every subject, and a sweep
+    that compares keys alone reports them as unrelated. Adding the fields that
+    *name* a row finds those pairs.
+
+    A name is a weaker claim than a key: a repository can name a thing it merely
+    refers to, which is why the report separates a pair found this way from one
+    found on keys rather than merging the two counts.
+    """
+    loader = Loader.for_version(version)
+    found: dict[str, set[str]] = {}
+    for repo_cls in all_repositories():
+        if not repo_cls(version).sections_present():
+            continue
+        repo: Repository[Any] = loader.get(repo_cls)
+        got = {one for one in (named(key) for key in repo.by_key) if one}
+        for row in repo.as_list:
+            for field in ID_FIELDS:
+                one = named(getattr(row, field, "") or "")
+                if one:
+                    got.add(one)
+        found[repo_cls.__name__] = got
     return found
 
 
@@ -184,16 +244,18 @@ def classify(
 
 def gather(
     version: Version,
-) -> tuple[list[Overlap], list[SharedSection], dict[str, set[str]]]:
+) -> tuple[list[Overlap], list[Overlap], list[SharedSection], dict[str, set[str]]]:
     """Every overlapping pair, every shared section, and every repository's keys.
 
     Returns:
-        The pairs at or above :data:`THRESHOLD` sorted by kind then size, the
-        sections more than one repository reads, and the keyed view of every
-        repository compared -- which the report needs in full, so that a
-        repository overlapping nothing can be told from one never reached.
+        The pairs at or above :data:`THRESHOLD` sorted by kind then size; the
+        pairs that share their subjects by name and not by key; the sections
+        more than one repository reads; and the keyed view of every repository
+        compared -- which the report needs in full, so that a repository
+        overlapping nothing can be told from one never reached.
     """
     keys = keys_by_repository(version)
+    identities = identities_by_repository(version)
     sections = sections_by_repository()
     found: list[Overlap] = []
     for one, two in itertools.combinations(sorted(keys), 2):
@@ -217,7 +279,48 @@ def gather(
         )
     order = list(Kind)
     found.sort(key=lambda one: (order.index(one.kind), -one.shared, one.smaller))
-    return found, shared_sections(keys, sections), keys
+    return (
+        found,
+        by_name_only(keys, identities),
+        shared_sections(keys, sections),
+        keys,
+    )
+
+
+def by_name_only(
+    keys: dict[str, set[str]], identities: dict[str, set[str]]
+) -> list[Overlap]:
+    """Pairs that share their subjects by name and do not share keys.
+
+    The pairs a key comparison is blind to, and where every family this report
+    was written to find actually turned out to be. Sorted largest first.
+
+    A pair already visible on keys is left out: it is in one of the four kinds
+    above, and repeating it here would make the same finding look like two.
+    """
+    found: list[Overlap] = []
+    for one, two in itertools.combinations(sorted(identities), 2):
+        shared = identities[one] & identities[two]
+        if not shared:
+            continue
+        small, large = sorted((one, two), key=lambda name: len(identities[name]))
+        if len(shared) / len(identities[small]) < THRESHOLD:
+            continue
+        by_key = keys[one] & keys[two]
+        seen = len(by_key) / min(len(keys[one]), len(keys[two]) or 1)
+        if keys[one] and keys[two] and seen >= THRESHOLD:
+            continue
+        found.append(
+            Overlap(
+                smaller=small,
+                larger=large,
+                smaller_rows=len(identities[small]),
+                larger_rows=len(identities[large]),
+                shared=len(shared),
+                kind=Kind.IDENTITY,
+            )
+        )
+    return sorted(found, key=lambda one: -one.shared)
 
 
 def shared_sections(
@@ -247,6 +350,7 @@ def shared_sections(
 def render(
     version: str,
     found: list[Overlap],
+    by_name: list[Overlap],
     shared: list[SharedSection],
     keys: dict[str, set[str]],
 ) -> str:
@@ -258,6 +362,7 @@ def render(
             *_of_kind(found, Kind.SUBSET),
             *_of_kind(found, Kind.SHARED_INPUT),
             *_of_kind(found, Kind.COINCIDENCE),
+            *_by_name(by_name),
             *_shared_input(shared),
             *_families(keys),
             *_roster(found, keys),
@@ -402,6 +507,47 @@ def _why(kind: Kind) -> list[str]:
     }[kind]
 
 
+def _by_name(pairs: list[Overlap]) -> list[str]:
+    """Pairs the key comparison is blind to, which is where the families were.
+
+    Kept as its own section rather than folded into the four kinds above,
+    because it is a weaker claim resting on a different measurement: two
+    repositories sharing a *name* may be one subject or may be one naming the
+    other, and only reading them says which.
+    """
+    art = [one for one in pairs if "AssetRepo" in (one.smaller, one.larger)]
+    return [
+        f"## Shared by name and not by key -- {len(pairs)} pair(s)",
+        "",
+        "**Everything above compares keys, and a key comparison cannot see two"
+        " repositories that describe the same things and key them differently.**"
+        " The talent tables are the case that matters: the talent list keys by"
+        " position, the attack moves key by the move's name, and 92 of the 93"
+        " moves are a talent -- while the two share not one key. On keys alone"
+        " that family reads as unrelated.",
+        "",
+        "So the same sweep runs again over every name a row goes by -- its key"
+        " and its `internalName`, `displayName`, `name` or `petId` -- with"
+        " numbers refused for the same reason as before. Listed here are the"
+        " pairs that reach the threshold on names and do not reach it on keys.",
+        "",
+        f"**{len(art)} of the {len(pairs)} are `AssetRepo`**, and those are a"
+        " reference rather than a shared subject: a picture is named after the"
+        " thing it depicts, so the art catalogue names most of the game without"
+        " being about any of it. They are listed rather than filtered, because"
+        " the rule that would drop them is the kind of special case that later"
+        " drops something real.",
+        "",
+        *_table(pairs[:LISTED]),
+        *(
+            [f"| _and {len(pairs) - LISTED} more_ | | | | |"]
+            if len(pairs) > LISTED
+            else []
+        ),
+        "",
+    ]
+
+
 def _shared_input(shared: list[SharedSection]) -> list[str]:
     """Sections more than one repository reads, and how little that implies."""
     quiet = sum(1 for one in shared if one.shared_keys == 0)
@@ -527,13 +673,16 @@ def main(argv: list[str] | None = None) -> int:
     args = parser.parse_args(argv)
 
     version = Version(args.version, args.sections_root)
-    found, shared, keys = gather(version)
+    found, by_name, shared, keys = gather(version)
     args.out.parent.mkdir(parents=True, exist_ok=True)
-    args.out.write_text(render(args.version, found, shared, keys), encoding="utf-8")
+    args.out.write_text(
+        render(args.version, found, by_name, shared, keys), encoding="utf-8"
+    )
 
     for kind in Kind:
         print(f"{kind.value:34} {sum(1 for one in found if one.kind is kind):>4}")
     print(f"{'pairs above the threshold':34} {len(found):>4}")
+    print(f"{'shared by name and not by key':34} {len(by_name):>4}")
     print(f"{'repositories compared':34} {len(keys):>4}")
     print(f"written to {args.out}")
     return 0

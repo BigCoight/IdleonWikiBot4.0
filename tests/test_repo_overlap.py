@@ -137,3 +137,34 @@ def test_the_report_names_the_module_that_writes_it() -> None:
     index = (repo_overlap.REPORT.parent / "README.md").read_text(encoding="utf-8")
     assert f"`{repo_overlap.REPORT.name}`" in index
     assert "`core.tools.reports.repo_overlap`" in index
+
+
+def test_a_name_that_is_a_number_identifies_nothing() -> None:
+    # The second sweep has to refuse numbers for the same reason the first
+    # does. Without it, `id` fields make every short repository a subset of
+    # every long one and the report fills with positions again.
+    assert repo_overlap.named(3) == ""
+    assert repo_overlap.named("12") == ""
+    assert repo_overlap.named("-1.5") == ""
+
+
+def test_a_name_is_levelled_across_the_spellings_the_game_uses() -> None:
+    # One talent is `FIST_OF_RAGE` in the talent list and `FIST OF RAGE` where
+    # the moves are keyed. Comparing raw, 13 of the game's 93 moves match a
+    # talent instead of 92 -- which reads as a correct join over a smaller game.
+    assert repo_overlap.named("FIST_OF_RAGE") == repo_overlap.named("fist of rage")
+
+
+def test_a_pair_already_visible_on_keys_is_not_reported_twice() -> None:
+    # Otherwise one finding reads as two, and the counts stop adding up.
+    keys = {"A": {"COPPER"}, "B": {"COPPER"}}
+    identities = {"A": {"COPPER"}, "B": {"COPPER"}}
+    assert repo_overlap.by_name_only(keys, identities) == []
+
+
+def test_a_pair_keyed_differently_is_reported() -> None:
+    # The talent case in miniature: no key in common, every subject in common.
+    keys = {"A": {"0"}, "B": {"FIST OF RAGE"}}
+    identities = {"A": {"FIST OF RAGE"}, "B": {"FIST OF RAGE"}}
+    (found,) = repo_overlap.by_name_only(keys, identities)
+    assert {found.smaller, found.larger} == {"A", "B"}
