@@ -110,6 +110,7 @@ from idleonwikibot.core.extract.scene_code import (
     find_actor_animation_growth,
     find_actor_growth,
     find_map_backgrounds,
+    find_portal_pictures,
     find_scene_animations,
     find_scene_arrangement,
     find_scene_creations,
@@ -218,6 +219,11 @@ class Drawn:
     #: ``actor type name -> how many of it the map's `init` created``.
     #: Portals are almost all of these, and none of them is in the map file.
     made: dict[str, int] = field(default_factory=dict)
+    #: How many of those the scene named no picture for, so the sprite's
+    #: default was drawn. Counted apart, as it is for the actors the file
+    #: places: a default is what the engine starts an actor on and not
+    #: something anybody said about this one.
+    made_on_default: int = 0
 
     @property
     def settled(self) -> int:
@@ -230,6 +236,7 @@ def render(
     catalogue: Catalogue,
     read: Source,
     growth: dict[int, tuple[float, float]] | None = None,
+    portals: dict[tuple[int, int], str] | None = None,
 ) -> Drawn:
     """Draw one map.
 
@@ -255,7 +262,7 @@ def render(
                 canvas, actor, catalogue, read, drawn, found.platform, found.background
             )
     for one in found.created:
-        _paste_created(canvas, one, catalogue, read, drawn, growth)
+        _paste_created(canvas, one, catalogue, read, drawn, growth, found, portals)
     _outline_regions(canvas, found, drawn)
     _label_actors(canvas, found)
     drawn.picture = _bannered(canvas)
@@ -488,6 +495,23 @@ def _anchor(sprite: Sprite, read: Source) -> tuple[float, float]:
     return ((right - left) / 2, (bottom - top) / 2)
 
 
+def _portal_picture(
+    one: Creation, found: Map, portals: dict[tuple[int, int], str] | None
+) -> str:
+    """What colour a portal is, which is neither the map's word nor its type's.
+
+    Its behaviour picks from the two things known about every portal: which map
+    it stands on and which of that map's portals it is. `GrasslandaTown` is map
+    0, and its portal 0 is orange where its others are green -- so drawing them
+    all as the sprite's default paints one of them the wrong colour.
+    """
+    if one.type_id != PORTAL or not portals or found.number is None:
+        return ""
+    if not one.parameters:
+        return ""
+    return portals.get((found.number, int(one.parameters[0])), "")
+
+
 def _corner(
     actor: Actor,
     animation: Animation,
@@ -553,6 +577,8 @@ def _paste_created(
     read: Source,
     drawn: Drawn,
     growth: dict[int, tuple[float, float]] | None,
+    found: Map,
+    portals: dict[tuple[int, int], str] | None,
 ) -> None:
     """Draw one actor the map's ``init`` made rather than its file placed.
 
@@ -570,7 +596,17 @@ def _paste_created(
     sprite = catalogue.sprites.get(art.sprite_id or -1) if art else None
     if art is None or sprite is None:
         return
-    animation = sprite.animation(sprite.default_animation)
+    # What the scene named for it, and its sprite's default only where the
+    # scene named nothing. `GrasslandaTown` writes "Smile" into the attribute
+    # and then makes a `Scenery3`; drawing that one as its default put a
+    # campfire on a map that has none.
+    animation = None
+    named = one.animation or _portal_picture(one, found, portals)
+    if named:
+        animation = next((x for x in sprite.animations if x.name == named), None)
+    if animation is None:
+        animation = sprite.animation(sprite.default_animation)
+        drawn.made_on_default += 1
     if animation is None:
         return
     sheet = _picture(f"assets/graphics/1x/sprite-{sprite.id}-{animation.id}.png", read)
@@ -886,9 +922,12 @@ def draw_maps(
     typedefs = read_typedefs(tree)
     catalogue = read_catalogue(_packed(assets, pak, "resources.mbs"), typedefs)
     growth = find_actor_growth(tree)
+    portals = find_portal_pictures(tree)
     maps = _maps_named(assets, pak, typedefs, catalogue, tree, wanted, entry.label)
     read = from_pak(pak, assets)
-    return [(found, render(found, catalogue, read, growth)) for found in maps]
+    return [
+        (found, render(found, catalogue, read, growth, portals)) for found in maps
+    ]
 
 
 def _entry(archive: Archive, label: str) -> VersionEntry:
@@ -907,6 +946,25 @@ def _entry(archive: Archive, label: str) -> VersionEntry:
     if not entries:
         raise SystemExit("No archived capture has a pak, so no map can be drawn.")
     return entries[-1]
+
+
+def _numbers(version: str) -> dict[str, int]:
+    """``map name -> the number the game's own code calls it by``.
+
+    `MapName` is that numbering, one name per position. It is **not** the scene
+    id: `GrasslandaTown` is scene 3 and map 0, and the behaviours that pick a
+    sky or a portal's colour test the second one.
+
+    Returns:
+        Empty where `MapName` has not been extracted for this build.
+    """
+    try:
+        names = load_section("MapName", version, paths.SECTIONS_ROOT)
+    except SectionNotFound:
+        return {}
+    if not isinstance(names, list):
+        return {}
+    return {str(one): index for index, one in enumerate(names)}
 
 
 def _by_name(backgrounds: dict[int, int], version: str) -> dict[str, int]:
@@ -960,6 +1018,7 @@ def _maps_named(
     growth = find_actor_growth(tree)
     animation_growth = find_actor_animation_growth(tree)
     creations = find_scene_creations(tree)
+    numbers = _numbers(version)
     backgrounds = _by_name(find_map_backgrounds(tree), version)
     found: dict[str, Map] = {}
     for asset in assets:
@@ -979,6 +1038,7 @@ def _maps_named(
             animation_growth,
             creations,
             backgrounds,
+            numbers,
         )
         found[one.name] = one
     missing = [one for one in wanted if one not in found]
