@@ -705,3 +705,20 @@ The TypeScript interface stays: `EnemyRepo`'s rows reference the monster model,
 so `monsterModel.ts` is still emitted and a consumer's types still resolve. It
 is the data file that goes.
 """
+
+[retired.FeatherRepo]
+replaced_by = "OrionUpgradeRepo (rows 0-8) and PoppyUpgradeRepo (rows 9-28), together"
+reason = """
+Three repositories read the whole of `Owlz` and published the same 29 rows.
+`FeatherRepo` held all 29 under `Worlds/1`; `OrionUpgradeRepo` holds rows 0-8
+and `PoppyUpgradeRepo` rows 9-28, under `Worlds/7`, which is where the owl
+content is. Row for row the values were the same and only the column names
+differed -- and the pair name them better: `unlock` and `description` where
+`FeatherRepo` had `x3` and `bonus2`.
+
+The one thing `FeatherRepo` had and the pair did not was column 4, the short
+bonus text. `OwlUpgrade` now reads it as `bonus`, so nothing is lost by the
+removal; that field is new in the pair's rows.
+
+`FeatherRepo` was vendored by the fork and never imported by it.
+"""

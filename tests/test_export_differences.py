@@ -107,21 +107,28 @@ def test_our_export_differs_from_the_fork_only_where_it_is_declared() -> None:
 
 def test_a_repository_that_stops_being_exported_says_where_its_rows_went() -> None:
     # An exported file that disappears with nothing put in its place is the
-    # failure the `retired` table exists to prevent. Both directions, because a
-    # stale entry reads exactly like a live one.
+    # failure the `retired` table exists to prevent.
     from idleonwikibot.repos.registry import all_repositories
 
-    unwritten = {
-        repo.__name__ for repo in all_repositories() if not repo.exported
-    }
-    declared = set(declared_differences.retired())
-    assert unwritten - declared == set(), (
+    unwritten = {repo.__name__ for repo in all_repositories() if not repo.exported}
+    assert unwritten - set(declared_differences.retired()) == set(), (
         "no longer exported and not declared in export_differences.toml: "
-        + ", ".join(sorted(unwritten - declared))
+        + ", ".join(sorted(unwritten - set(declared_differences.retired())))
     )
-    assert declared - unwritten == set(), (
+
+
+def test_a_retired_repository_that_still_exports_is_a_stale_entry() -> None:
+    # The other direction, and the one that rots quietly: a repository put back
+    # into the export leaves its reason behind, and a stale reason reads exactly
+    # like a live one. An entry naming no repository at all is allowed -- that
+    # is a repository removed outright, and the entry is the record of it.
+    from idleonwikibot.repos.registry import all_repositories
+
+    still_exported = {repo.__name__ for repo in all_repositories() if repo.exported}
+    stale = still_exported & set(declared_differences.retired())
+    assert stale == set(), (
         "declared retired and still exported; delete the entry: "
-        + ", ".join(sorted(declared - unwritten))
+        + ", ".join(sorted(stale))
     )
 
 
