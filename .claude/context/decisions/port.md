@@ -302,3 +302,148 @@ lookups read by one repository.
   parallel-list model cannot carry one: the honest option is to leave that list
   unread and say so. `RiftStuff`'s seventh list -- 14 hues indexed by
   `floor(Rift[0] / 5)` -- is left for that reason.
+
+---
+
+## The export a consumer can still read
+
+*Unnumbered: Task 63 is running in a worktree of its own and may record
+decisions of its own. The numbers are the architect's to assign at the sweep.*
+
+**The baseline is the consumer's own vendored copy, and the report stamps which tree it read.**
+- **Three 3.0-side trees are on disk and they are eighteen months apart.**
+  `../IdleonWikiBot3.0` is 202 models and 114 repositories, newest file
+  2025-04-02. `../IdleonWikiBot3.0-master` is 255 and 159, newest 2026-08-23.
+  **`../idleon-efficiency-main/data/domain` is 257 and 161, newest 2026-08-27**,
+  and is a strict superset of the fork: exactly `FountainCurrencyRepo` and
+  `FountainUpgradeRepo` more, nothing missing.
+- The consumer's copy is the baseline because it is what the consumer reads.
+  Measured against it the counts are **117 shared, 51 only ours, 44 only
+  theirs**; against the fork they are 116 / 52 / 43, and the difference is those
+  two repositories.
+- **A report that does not say which tree it read cannot be checked.** The first
+  attempt at this comparison was generated against the April 2025 tree and says
+  202 where the answer is 257, and nothing in it says so. The source path and
+  the date of its newest file are now the second and third lines of the page.
+
+**Rows are joined by the key each side declares them with, and a name beats a number.**
+- Pairing the *n*th row of one export against the *n*th of the other reports
+  every field of every row as changed. **We key `ItemRepo` by row number and the
+  fork keys it by item name**, and 15 repositories differ that way, so the join
+  has to try every name each side gives its rows and take the pairing that
+  reaches most of them.
+- A column of unique integers matches another column of unique integers by
+  arithmetic. A text key is preferred outright and a numeric one used only when
+  neither side has one; four repositories reach neither and are reported as
+  unpaired rather than pretended to match -- which is itself the finding,
+  because the fork nests its bubbles under six cauldrons where we emit 244 flat
+  rows.
+
+**A value match on fewer than four distinct values is counted, not published.**
+- `bronzeNode` against `x7`, and `x1` against `x3`, match on columns holding
+  nothing but zeroes and ones. **19 such matches**, every one of which looks
+  right and none of which is evidenced. They are listed as the edge of the
+  measurement.
+- A second pass matches columns after the differences this project made on
+  purpose are levelled away -- a number the game wrote as a string, a sentinel
+  standing in for a blank, the fork's stripping of the game's placeholder.
+  **25 renames are found only that way**, and reporting them as a field lost and
+  another gained would hide the one fact a consumer needs.
+
+**Every difference that is not a rename is declared with a reason, and a stale declaration fails too.**
+- Renames need no help: they are found from the values. **A field that keeps its
+  name and changes what it holds is the dangerous case** -- no compiler and no
+  test on either side catches one, and `BuildingRepo.bonus` was an empty string
+  in 27 of 27 rows for as long as nobody looked.
+- `overrides/names/export_differences.toml` holds **94 changed and 91 with no
+  counterpart**, each with prose saying what differs and why ours is the answer
+  we mean. Three kinds of answer are legitimate -- theirs was wrong, ours is
+  deliberate, the game changed -- and **"not sure" is not one**.
+- The check runs both ways. A declaration nothing measures is as much a failure
+  as a difference nobody declared: a difference that was fixed leaves its reason
+  behind, and a stale reason reads exactly like a live one.
+
+**Display text carries both forms, and the rule that relates them crosses into TypeScript.**
+- The game ships underscore-separated text. The fork publishes the underscores
+  on some tables and spaces on others; we published spaces and threw the
+  original away, so a consumer wanting to split on the game's own separator
+  could not.
+- `DisplayText` is now a `GameText`: **a `str` subclass, so everything that
+  worked on a string still works**, carrying `raw` beside it. The exported data
+  holds the raw text and a `GameText` class derives the readable form by the
+  same rule. **The class is what crosses rather than two strings** -- two
+  strings drift the first time either side reformats one.
+- **The JSON exports are unchanged, byte for byte.** They held the readable form
+  before and hold it now; the second form is a TypeScript concern.
+- Measured: this settles **101 of the differences** outright. The cost is a
+  strict equality against a text field, which compares object identity; loose
+  equality, template interpolation, `replace` and `String(...)` all work.
+  **17 strict comparisons against a text field exist in the consumer's own
+  code.**
+
+**A table whose columns mean different things per row is split per kind, not named per column.**
+- `NjEQ` column 3 is a sentence on a hat and the bonus's base value on every
+  other kind, and the game branches on column 0 before reading anything else.
+  One model with a field for each reading is a model where half the fields are
+  wrong on any given row.
+- **This is decision 199 kept, not overturned.** That decision refused to name a
+  column whose meaning changes between rows; splitting the rows first means the
+  columns no longer do. Six models, and the `ItemStat` and gemstone rules name
+  four columns the fork left as `xN` -- `base_value`, `growth`, `scale`,
+  `bonus_value`.
+- **The fork's own split is not the model to copy.** Its `NinjaGemstone.bonus`
+  holds the "Hold down to add this Gemstone" sentence, which is a description;
+  its gemstone branch constructs a `NinjaTrinket`; and its `itemType` calls kind
+  1 `Weapon` when it holds both gloves and weapons.
+- Fell out of it: **a repository's unnamed columns live on its row subtypes**,
+  and the sweep asked only the declared model, so `SpecificItemRepo`'s twenty
+  had never been asked about. 208 placeholder fields where there were 189.
+
+**A float is written as an integer only where the integer is the number.**
+- `int(2.5e43)` is `25000000000000002205340351326605660175466496`: a value that
+  looks exact, is not, and cannot be typed back in. Above 2^53 the nearest float
+  to a round number is not that number, so the digits are the gap.
+- **The rule is asked when writing and never when reading.** A `Count` above
+  2^53 is still an exact integer and Python holds it; applying the writing rule
+  to validation refused four bribes whose cost is 7.1e19.
+
+**Where the fork's name is a guess, ours stays neutral.**
+- The brief said to adopt the fork's names for the 15 `xN` columns. **No rule in
+  the deciphered logic reads `ColosseumInfo` at all**, so `colMap`, `infoX`,
+  `bronzeNode` and the rest are its reading of the numbers. `bronzeX` is 665 on
+  Dewdrop, which is also that colosseum's first wave's base score.
+- Three are adopted: three ascending coin rewards on a three-medal event are
+  `bronze_score`, `silver_score` and `gold_score`. **Named from their contents,
+  which is the weaker evidence and is said on the field.** The other twelve keep
+  `xN` and are asked about.
+- The same answer covers `CompassUpg` -- where the fork numbers the same five
+  columns `x2`-`x6` and we number them `x1`-`x5`, so a name collides while every
+  value agrees -- and `HoleBuildingRepo`, `IslandInfoRepo` and
+  `CosmoUpgradeRepo`, where the fork resolves a number to a word from a
+  hand-written table.
+
+**Three more places the fork is wrong, found by the comparison.**
+- **`LabBonusRepo` has `bonusOn` and `bonusOff` the wrong way round.** Its model
+  declares `bonusOn` at column 4; the game's rows say otherwise -- Animal Farm is
+  `0, 1` for a one percent bonus, Wired In `1, 2` for `2x`, Gilded Cyclical
+  Tubing `1, 3` for `3x`. All 18 rows.
+- **`BribeRepo.amount` loses six rows' values.** Six of the 41 hold two indices
+  in one cell -- `6&7`, `13&7`, `20&7`, `27&7`, `34&7` -- and the fork's
+  `Integer` type publishes `-1` for each.
+- **`BribeRepo.cost` rounds.** The game ships 12,121,212,121,212 and the fork
+  publishes 12,121,200,000,000.
+
+**Two of our own tables were read at the wrong columns, and the game's rules said so.**
+- **`SushiUPG` column 1 is the max level, not a base cost.** `save.Sushi[2][e]`
+  is the upgrade's level and the availability rule compares it to column 1, with
+  a `> 998` arm that is the game's own way of saying a 9999 means no limit --
+  which is why reading it as a base cost published a max level of 1 on 33 of the
+  45 upgrades. Column 2 is the cost exponent, column 3 the bonus per level, and
+  column 4 a cost multiplier the export did not carry at all.
+- **`MineheadUPG` shares that model and its own rules say the same three
+  things**, against `save.Research[8]`. Sharing a model is sharing a claim about
+  what the columns mean, so the second table is evidenced rather than assumed.
+- **`CompanionDB` rows are twelve columns wide and the model declared eight**,
+  so every companion's second bonus went unread. Nothing in the deciphered logic
+  reads the section, so the two new names come from what the columns hold: a
+  second sentence beside the first, and a second number beside the first.
