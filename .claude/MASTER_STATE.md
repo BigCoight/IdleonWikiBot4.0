@@ -1152,6 +1152,16 @@ anything the maintainer should know.
 - Size coincidence is not evidence. This has produced wrong answers twice.
 - When a comparison reports implausibly much changing, the comparison is wrong
   before the game is. 510 of 994 rules "changed" turned out to be 13.
+- **Merge, then release, then re-derive. In that order, and it is the architect's
+  to get right.** `release` moves `format_version`, so a capture written before it
+  carries the old number and is stale the moment the release lands. Done backwards
+  on 2026-09-01 after merging 63, 65 and 66: five captures rebuilt at format 8,
+  then the release bumped to 9, and the whole rebuild had to be repeated. The
+  earlier version of this mistake was subtler and worse -- the re-derivation cache
+  is keyed on the counters, so before Task 54 it served entries written under a
+  different renderer while printing that it had re-derived.
+  - **A capture's `formatVersion` should equal `pyproject.toml`'s.** One command
+    checks it, and it is the last thing to run before pushing.
 - **Every task declares a bump level; the number is assigned at merge.** Decision
   95. Write `.claude/changes/<NN>-<slug>.md`, never `RELEASES.md`. This is collision-proof
   because merging into `main` is a queue of one — the same reasoning that governs
