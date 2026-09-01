@@ -63,6 +63,45 @@ def _rows(value: Any) -> list[dict[str, Any]]:
     return list(value) if value else []
 
 
+@cache
+def _item_table() -> dict[str, str]:
+    return {
+        str(entry["name"]): str(entry.get("notes") or "")
+        for entry in load("wiki_pages").get("item", [])
+    }
+
+
+def for_item(internal: str) -> str:
+    """The paragraph the wiki shows under this item's infobox.
+
+    Keyed by the game's own name rather than the display name, because two
+    items have shared a display name.
+
+    Returns:
+        Empty where the wiki has never had a paragraph for it -- and the page
+        then carries no ``notes`` parameter at all, which is a different claim
+        from carrying an empty one.
+    """
+    return _item_table().get(internal, "")
+
+
+@cache
+def _set_table() -> dict[str, str]:
+    return {
+        str(entry["name"]): str(entry.get("set") or "")
+        for entry in load("wiki_pages").get("set", [])
+    }
+
+
+def set_of(internal: str) -> str:
+    """Which equipment set this item's page shows it in, if any.
+
+    The game does not group equipment into sets. The wiki does, by eye, and an
+    item outside every set shows none rather than an empty one.
+    """
+    return _set_table().get(internal, "")
+
+
 def for_npc(name: str) -> Prose:
     """What the wiki says about this NPC, keyed as ``NpcRepo`` keys it.
 

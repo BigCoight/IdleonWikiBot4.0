@@ -16,6 +16,7 @@ from dataclasses import dataclass, field
 from typing import Any
 
 from idleonwikibot.repos.base import Loader, Repository
+from idleonwikibot.repos.card.card_repo import CardRepo
 from idleonwikibot.repos.enemy.enemy_repo import EnemyRepo
 from idleonwikibot.repos.item.item_repo import ItemRepo
 from idleonwikibot.repos.item.recipe_repo import RecipeRepo
@@ -37,6 +38,7 @@ class Source:
     loader: Loader
     _recipes: dict[int, list[str]] = field(default_factory=dict)
     _quests: dict[str, tuple[str, str]] | None = None
+    _card_sources: frozenset[str] | None = None
 
     @classmethod
     def for_version(cls, version: Version) -> Source:
@@ -77,6 +79,18 @@ class Source:
         if found is None:
             return internal
         return str(found.display_name or found.internal_name)
+
+    def has_card(self, internal: str) -> bool:
+        """Whether anything drops a card for this monster or resource.
+
+        Cards are keyed by the card's own id and carry what they are a card
+        *of*, so the question is asked of that field rather than of the key.
+        """
+        if self._card_sources is None:
+            self._card_sources = frozenset(
+                str(card.monster) for _key, card in self.repo(CardRepo).items()
+            )
+        return internal in self._card_sources
 
     def quest(self, internal: str) -> tuple[str, str] | None:
         """Who offers the quest with this internal name, and what it is called.

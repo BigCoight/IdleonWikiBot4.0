@@ -18,7 +18,7 @@ from collections.abc import Callable, Iterable
 from dataclasses import dataclass, field
 from pathlib import Path
 
-from idleonwikibot.core.wiki import drop_tables, enemy, npc
+from idleonwikibot.core.wiki import drop_tables, enemy, item, npc
 from idleonwikibot.core.wiki.source import Source
 from idleonwikibot.repos.version import Version
 
@@ -34,6 +34,7 @@ Writer = Callable[[Source], list[Page]]
 WRITERS: dict[str, Writer] = {
     "DropTableRepo": drop_tables.pages,
     "EnemyRepo": enemy.pages,
+    "ItemRepo": item.pages,
     "NpcRepo": npc.pages,
 }
 
