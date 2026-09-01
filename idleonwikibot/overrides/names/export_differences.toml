@@ -758,3 +758,45 @@ section, so it was filed as shared input -- which was exactly wrong here.
 
 The fork ships no `VialRepo.ts`.
 """
+
+[retired.MapNameRepo]
+replaced_by = "MapRepo.<internal name>, fields `internalName`, `name` and `id`"
+reason = """
+One of three repositories that each published a third of a map and all keyed by
+the map's position, so a reader wanting one map opened three files and joined
+them on an index none of the files explained. `MapRepo` is that join.
+
+Every field is carried across under the same name. The keyed view is the same
+165 real maps -- the 161 slots the game pads with `Z` are placeholders in both.
+
+The fork vendors this and never imports it.
+"""
+
+[retired.MapPortalsRepo]
+replaced_by = "MapRepo.<internal name>, fields `portalRequirements` and `maxOnScreen`"
+reason = """
+Published the portal costs and crowd limit of a map under the map's index and
+nothing else, so it could only be read beside another table that turned the
+index back into a map.
+
+That the index *is* the map is established rather than assumed, and the evidence
+is in `overrides/names/repo_identity.toml`: the game's own code reads
+`MapAFKtarget.indexOf(<monster>)` straight into `MapDetails[that]`.
+
+`MapDataRepo` still copies `portalRequirements` onto its own rows and is
+unaffected. The fork vendors this and never imports it.
+"""
+
+[retired.MapSceneRepo]
+replaced_by = "MapRepo.<internal name>, fields `mainNpc`, `afkTargetSide`, `transitions` and `npcNodes`"
+reason = """
+Four map tables joined by position and keyed by the index, for the same reason
+and with the same cost as `MapPortalsRepo`. All four fields are on `MapRepo`
+under the same names.
+
+Still built: `NpcRepo` reads it to place an NPC on a map, which is where the
+evidence for the shared index came from -- 64 of its rows name an NPC whose
+actor is compiled into the map file `MapName` gives at the same index.
+
+The fork ships no `MapSceneRepo.ts`.
+"""

@@ -17,11 +17,16 @@ class MapNameRepo(Repository[MapName]):
     Two sections joined by position, so a length mismatch is reported and the
     shorter one wins -- reading past the end of either would pair a name with
     the wrong map, which is worse than stopping short and saying so.
+
+    **Built for other repositories and written to no file.** `MapRepo` publishes
+    every field of this one beside the rest of what a map is, and a name table
+    on its own only made a reader join by an index nothing explained.
     """
 
     sections = ("MapName", "MapDispName")
     category = "Misc"
     ts_keyed = True
+    exported = False
 
     def is_placeholder(self, key: str, value: MapName) -> bool:
         """161 of the 327 slots are padding, all named ``Z``.

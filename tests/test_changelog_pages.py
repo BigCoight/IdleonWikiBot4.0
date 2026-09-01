@@ -503,9 +503,14 @@ def test_only_the_models_that_need_it_declare_a_title() -> None:
     declared = sorted(
         name for name, style in styles().items() if style.title_field != "displayName"
     )
+    # `MapRepo` is here because it stores the shown name in `name`, matching the
+    # map tables it is joined from, rather than in `display_name`. Without the
+    # declaration a changed map is headed `GrasslandsA` instead of
+    # `Spore Meadows`.
     assert declared == [
         "DreamUpgradeRepo",
         "HarpNotesRepo",
+        "MapRepo",
         "OrionUpgradeRepo",
         "PoppyUpgradeRepo",
         "ResearchGridBonusRepo",
