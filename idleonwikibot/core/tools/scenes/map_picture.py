@@ -851,21 +851,10 @@ def main(argv: list[str] | None = None) -> int:
 
     archive = Archive()
     entry = _entry(archive, arguments.version)
-    source = archive.read_bundle(entry.sha256)
-    assets = read_manifest(source)
-    pak = Pak(data=archive.pak_path(entry.sha256).read_bytes(), origin=entry.label)
-    tree = parse(source)
-    typedefs = read_typedefs(tree)
-    catalogue = read_catalogue(_packed(assets, pak, "resources.mbs"), typedefs)
-    growth = find_actor_growth(tree)
     wanted = [one.strip() for one in arguments.map.split(",") if one.strip()]
-    maps = _maps_named(assets, pak, typedefs, catalogue, tree, wanted, entry.label)
-
-    read = from_pak(pak, assets)
-    arguments.pictures.mkdir(parents=True, exist_ok=True)
     drawings = []
-    for found in maps:
-        drawn = render(found, catalogue, read, growth)
+    arguments.pictures.mkdir(parents=True, exist_ok=True)
+    for found, drawn in draw_maps(archive, entry, wanted):
         picture = arguments.pictures / f"{found.name}.png"
         drawn.picture.save(picture)
         drawings.append((found, drawn, picture))
@@ -878,6 +867,28 @@ def main(argv: list[str] | None = None) -> int:
     arguments.out.write_text(page(drawings, entry.label), encoding="utf-8")
     print(f"-> {arguments.out}")
     return 0
+
+
+def draw_maps(
+    archive: Archive, entry: VersionEntry, wanted: list[str]
+) -> list[tuple[Map, Drawn]]:
+    """Draw named maps out of one archived capture.
+
+    Kept apart from :func:`main` so a second reader can draw the same map from a
+    second capture and hold the two beside each other -- which is what a
+    changelog does. Everything a picture needs comes from the capture, so two
+    builds never share a resource table or a bundle between them.
+    """
+    source = archive.read_bundle(entry.sha256)
+    assets = read_manifest(source)
+    pak = Pak(data=archive.pak_path(entry.sha256).read_bytes(), origin=entry.label)
+    tree = parse(source)
+    typedefs = read_typedefs(tree)
+    catalogue = read_catalogue(_packed(assets, pak, "resources.mbs"), typedefs)
+    growth = find_actor_growth(tree)
+    maps = _maps_named(assets, pak, typedefs, catalogue, tree, wanted, entry.label)
+    read = from_pak(pak, assets)
+    return [(found, render(found, catalogue, read, growth)) for found in maps]
 
 
 def _entry(archive: Archive, label: str) -> VersionEntry:

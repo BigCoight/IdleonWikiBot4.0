@@ -6,6 +6,7 @@ from collections.abc import Callable
 from typing import Any, TypeVar
 
 from idleonwikibot.models.misc.map_layout import (
+    CreatedActor,
     MapLayer,
     MapLayout,
     MapRegion,
@@ -13,8 +14,10 @@ from idleonwikibot.models.misc.map_layout import (
 )
 from idleonwikibot.repos.base import Repository
 
-#: What the map's own behaviour turns a terrain number into.
+#: What the map's own behaviour turns a terrain number into, and what the
+#: `StaticBG` turns the parallax number into.
 TERRAIN = "Plat{number}.png"
+BACKDROP = "{number}bg.png"
 
 #: Anything a map holds that is keyed by its own name.
 Named = TypeVar("Named")
@@ -51,6 +54,7 @@ class MapLayoutRepo(Repository[MapLayout]):
 
     def _map(self, row: dict[str, Any]) -> MapLayout:
         ground = row.get("platformFromCode")
+        backdrop = row.get("backgroundFromCode")
         return MapLayout(
             id=row["id"],
             name=row["name"],
@@ -62,6 +66,10 @@ class MapLayoutRepo(Repository[MapLayout]):
             layers=self._keyed(row, "layers", _layer),
             actors=self._keyed(row, "actors", _actor),
             regions=self._keyed(row, "regions", _region),
+            backdrop_from_code=(
+                "" if backdrop is None else BACKDROP.format(number=backdrop)
+            ),
+            created_from_code=_created(row),
         )
 
     def _keyed(
@@ -118,7 +126,34 @@ def _actor(row: dict[str, Any]) -> PlacedActor:
         angle=row.get("angle", 0.0),
         scale_x=row.get("scaleX", 1.0),
         scale_y=row.get("scaleY", 1.0),
+        moved_to_from_code=list(row.get("movedToFromCode") or []),
+        grown_from_code=list(row.get("grownFromCode") or []),
+        frame_from_code=row.get("frameFromCode"),
+        order_from_code=row.get("orderFromCode", ""),
+        removed_from_code=row.get("removedFromCode", ""),
+        maybe_removed_from_code=row.get("maybeRemovedFromCode", ""),
     )
+
+
+def _created(row: dict[str, Any]) -> dict[str, CreatedActor]:
+    """What a map makes as it loads, keyed by what it is and where.
+
+    Keyed rather than listed, and keyed on the place as well as the type,
+    because a map makes several of one kind -- `GrasslandaTown` makes three
+    portals -- and a key of the type alone would keep one of them. The place is
+    what tells them apart and is also what a reader wants to see move.
+    """
+    found: dict[str, CreatedActor] = {}
+    for one in row.get("createdFromCode") or []:
+        made = CreatedActor(
+            type_id=one["typeId"],
+            type_name=one.get("typeName", ""),
+            x=one.get("x", 0.0),
+            y=one.get("y", 0.0),
+            settings=list(one.get("settings") or []),
+        )
+        found[f"{made.type_name or made.type_id} at {made.x:g},{made.y:g}"] = made
+    return found
 
 
 def _region(row: dict[str, Any]) -> MapRegion:

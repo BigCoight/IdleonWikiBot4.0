@@ -36,7 +36,12 @@ from idleonwikibot.core.extract.mbs_types import Typedefs, read_typedefs
 from idleonwikibot.core.extract.pak import Pak
 from idleonwikibot.core.extract.report import SectionResult
 from idleonwikibot.core.extract.scene_code import (
+    find_actor_animation_growth,
+    find_actor_growth,
+    find_map_backgrounds,
     find_scene_animations,
+    find_scene_arrangement,
+    find_scene_creations,
     find_scene_platforms,
 )
 from idleonwikibot.core.extract.scenes import read_scenes
@@ -72,6 +77,17 @@ class _Sources:
     shown: dict[int, dict[int, tuple[str, ...]]]
     #: ``scene id -> terrain picture number``, from the same place.
     platforms: dict[int, int]
+    #: What each map's ``init`` does to the actors its file placed.
+    arranged: dict[int, dict[int, Any]]
+    #: What an actor type does to the size of every instance of itself,
+    #: and what it does only to instances showing a named picture.
+    growth: dict[int, tuple[float, float]]
+    animation_growth: dict[int, dict[str, tuple[float, float]]]
+    #: Actors a map makes that its file never placed.
+    creations: dict[int, Any]
+    #: ``map number -> parallax picture number``, keyed by the numbering
+    #: the game calls ``CurrentMap`` rather than by the scene's own id.
+    backgrounds: dict[int, int]
 
 
 def mbs_pass(
@@ -103,7 +119,7 @@ def mbs_pass(
             result.status = "failed"
             result.error = f"{type(error).__name__}: {str(error).splitlines()[0]}"
         return results
-    _write(results[0], destination, indent, lambda: _maps(gathered, pak))
+    _write(results[0], destination, indent, lambda: _maps(gathered, pak, destination))
     _write(results[1], destination, indent, lambda: _behaviours(gathered, pak))
     _write(results[2], destination, indent, lambda: _attributes(gathered, pak))
     return results
@@ -129,6 +145,11 @@ def _sources(source: bytes, tree: Tree, pak: Pak | None) -> _Sources:
         typedefs=read_typedefs(tree),
         shown=find_scene_animations(tree),
         platforms=find_scene_platforms(tree),
+        arranged=find_scene_arrangement(tree),
+        growth=find_actor_growth(tree),
+        animation_growth=find_actor_animation_growth(tree),
+        creations=find_scene_creations(tree),
+        backgrounds=find_map_backgrounds(tree),
     )
 
 
@@ -151,7 +172,9 @@ def _write(
     result.entries = entries
 
 
-def _maps(gathered: _Sources, pak: Pak | None) -> tuple[dict[str, Any], int]:
+def _maps(
+    gathered: _Sources, pak: Pak | None, destination: Path
+) -> tuple[dict[str, Any], int]:
     """Every ``scene-<id>.mbs``, with its actors resolved to a sprite.
 
     A file that will not decode is named in ``problems`` with what stopped it
@@ -162,6 +185,7 @@ def _maps(gathered: _Sources, pak: Pak | None) -> tuple[dict[str, Any], int]:
     art = read_catalogue(_read(gathered, pak, RESOURCES_FILE), gathered.typedefs).art()
     table = read_scenes(_read(gathered, pak, SCENE_TABLE))
     names = {one.id: one.name for one in table}
+    backgrounds = _backgrounds_by_name(gathered.backgrounds, destination)
     decoded: list[dict[str, Any]] = []
     problems: dict[str, str] = {}
     for asset in sorted(_map_files(gathered.assets), key=lambda one: one.id):
@@ -172,13 +196,46 @@ def _maps(gathered: _Sources, pak: Pak | None) -> tuple[dict[str, Any], int]:
                 art,
                 gathered.shown,
                 gathered.platforms,
+                gathered.arranged,
+                gathered.growth,
+                gathered.animation_growth,
+                gathered.creations,
+                backgrounds,
             )
         except BROKEN as error:
             problems[asset.id] = f"{type(error).__name__}: {error}"
             continue
-        decoded.append(_map_payload(found, names.get(found.id, "")))
+        decoded.append(_map_payload(found, names.get(found.id, ""), art))
     decoded.sort(key=lambda one: int(one["id"]))
     return {"maps": decoded, "problems": problems}, len(decoded)
+
+
+def _backgrounds_by_name(backgrounds: dict[int, int], destination: Path) -> dict[str, int]:
+    """Re-key the parallax pictures from the game's map number to the map's name.
+
+    The behaviour that hangs them tests ``CurrentMap``, which is a **different
+    numbering from the scene id**: `GrasslandaTown` is scene 3 and map 0.
+    `MapName` is that numbering, one name per position, and the section pass has
+    already written it by the time this runs.
+
+    Returns:
+        Empty where `MapName` is not there. The picture is then left off the row
+        rather than a wrong one written onto it.
+    """
+    path = destination / "MapName.json"
+    if not path.is_file():
+        return {}
+    try:
+        names = json.loads(path.read_text(encoding="utf-8"))
+    except (OSError, json.JSONDecodeError):
+        return {}
+    if not isinstance(names, list):
+        return {}
+    return {
+        str(one): backgrounds[index]
+        for index, one in enumerate(names)
+        if index in backgrounds
+    }
 
 
 def _map_files(assets: list[Asset]) -> list[Asset]:
@@ -195,7 +252,9 @@ def _map_files(assets: list[Asset]) -> list[Asset]:
     return found
 
 
-def _map_payload(found: Map, table_name: str) -> dict[str, Any]:
+def _map_payload(
+    found: Map, table_name: str, art: dict[int, Any]
+) -> dict[str, Any]:
     """One map as JSON.
 
     ``tableName`` is what ``scenes.mbs`` calls this id. It is written beside the
@@ -222,6 +281,9 @@ def _map_payload(found: Map, table_name: str) -> dict[str, Any]:
         # says nothing about the ground, and a key called `platform` would read
         # as though it had.
         "platformFromCode": found.platform,
+        # The parallax picture the map hangs on its `StaticBG`, from the
+        # same source as the ground and named the same way.
+        "backgroundFromCode": found.background,
         "backdrop": (
             None
             if found.backdrop is None
@@ -231,6 +293,10 @@ def _map_payload(found: Map, table_name: str) -> dict[str, Any]:
         "actors": [_actor_payload(one) for one in found.actors],
         "regions": [_region_payload(one) for one in found.regions],
         "behaviours": [_behaviour_payload(one) for one in found.behaviours],
+        # Actors the map makes as it loads that its file never placed --
+        # portals, almost all of them. Absent from `actors` on purpose:
+        # nothing in the file states any of it.
+        "createdFromCode": [_created_payload(one, art) for one in found.created],
         "unmodelled": dict(found.unmodelled),
     }
 
@@ -271,6 +337,52 @@ def _actor_payload(one: Any) -> dict[str, Any]:
         # file states; this one is what the map's compiled behaviour does, and a
         # key called `animation` would read as the file having said so.
         "animationFromCode": list(one.animations),
+        # What the map's `init` does to it, each named for that source. The
+        # file's `x` and `y` above stay what the file says even where the code
+        # moves the actor somewhere else: a designer moving something in the
+        # editor and the code moving it are different events, and a reader has
+        # to be able to tell which happened.
+        **_arranged_payload(one),
+    }
+
+
+def _arranged_payload(one: Any) -> dict[str, Any]:
+    """What a map's `init` does to one actor, where it does anything.
+
+    Every key is left out rather than written as null where the code says
+    nothing, so an actor nothing touches carries no more than the file states
+    and a diff of two versions does not report a row of absences as a change.
+    """
+    arrangement = getattr(one, "arrangement", None)
+    payload: dict[str, Any] = {}
+    if arrangement is not None:
+        if arrangement.x is not None or arrangement.y is not None:
+            payload["movedToFromCode"] = [one.placed_x, one.placed_y]
+        if arrangement.frame is not None:
+            payload["frameFromCode"] = arrangement.frame
+        if arrangement.removed:
+            payload["removedFromCode"] = arrangement.removed
+        if arrangement.removed_maybe:
+            payload["maybeRemovedFromCode"] = arrangement.removed_maybe
+        if arrangement.to_back:
+            payload["orderFromCode"] = "back"
+        elif arrangement.to_front:
+            payload["orderFromCode"] = "front"
+    grown = one.grown
+    if grown != (one.scale_x, one.scale_y):
+        payload["grownFromCode"] = list(grown)
+    return payload
+
+
+def _created_payload(one: Any, art: dict[int, Any]) -> dict[str, Any]:
+    """One actor a map makes, named by its type where the table has one."""
+    drawn = art.get(one.type_id)
+    return {
+        "typeId": one.type_id,
+        "typeName": "" if drawn is None else drawn.name,
+        "x": one.x,
+        "y": one.y,
+        "settings": list(one.parameters),
     }
 
 
