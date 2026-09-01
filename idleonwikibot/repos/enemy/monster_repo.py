@@ -36,19 +36,13 @@ FIELDS = {
 class MonsterRepo(Repository[Monster]):
     """Every monster the game defines, keyed by its registration name.
 
-    **Built for other repositories and written to no file.** `EnemyRepo` embeds
-    this whole row as its ``details`` field -- identically, in all 409 rows -- so
-    a second file of the same bytes only made a reader choose between two names
-    for one thing. `EnemyRepo.<name>.details` is where these rows are published.
-
-    Five repositories read this one in Python, which is why it is still built.
-    The TypeScript interface is still emitted too: `EnemyRepo`'s rows reference
-    the monster model, so a consumer's types resolve exactly as before.
+    `EnemyRepo` carries this whole row as its ``details`` field, so a reader
+    with an enemy in hand needs no second lookup. This stays the place to come
+    with a registration key and nothing else.
     """
 
     sections = ("scripts.MonsterDefinitions",)
     category = "Enemies"
-    exported = False
 
     def build(self) -> None:
         for key, entry in self.section().items():

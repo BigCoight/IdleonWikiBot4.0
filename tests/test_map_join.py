@@ -123,16 +123,14 @@ def test_the_padding_slots_keep_their_place_and_stay_out_of_the_keyed_view(
     assert repo.require("GrasslandsA").id == 2
 
 
-def test_the_three_joined_tables_are_no_longer_written_out() -> None:
-    from idleonwikibot.repos.enemy.map_data_repo import MapDataRepo
+def test_the_tables_it_joins_are_still_published_themselves() -> None:
+    # The parent is added, never substituted. A reader holding a map's internal
+    # name and wanting only its portal costs should not have to read a row
+    # carrying nine other fields, and a consumer importing one of these by name
+    # keeps working.
     from idleonwikibot.repos.enemy.map_scene_repo import MapSceneRepo
     from idleonwikibot.repos.misc.map_name_repo import MapNameRepo
     from idleonwikibot.repos.misc.map_portals_repo import MapPortalsRepo
 
-    assert not MapNameRepo.exported
-    assert not MapPortalsRepo.exported
-    assert not MapSceneRepo.exported
-    # `MapDataRepo` keys by monster and answers a different question, and both
-    # the fork and this project's own archive tooling read it by name.
-    assert MapDataRepo.exported
-    assert MapRepo.exported
+    joined = MapRepo.dependencies().values()
+    assert {MapNameRepo, MapPortalsRepo, MapSceneRepo} <= set(joined)

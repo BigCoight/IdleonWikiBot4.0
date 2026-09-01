@@ -16,14 +16,12 @@ class MapPortalsRepo(Repository[MapInfo]):
     The key is the index as a string, because these are joined to the other map
     tables by position and the section carries no name of its own.
 
-    **Built for other repositories and written to no file.** `MapRepo` publishes
-    both of these fields under the map's own name, which is what the index meant
-    all along.
+    `MapRepo` carries both of these fields under the map's own name, which is
+    what the index meant all along.
     """
 
     sections = ("MapDetails",)
     category = "Misc"
-    exported = False
 
     def build(self) -> None:
         for index, row in enumerate(self.section()):

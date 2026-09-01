@@ -26,8 +26,7 @@ class MapSceneRepo(Repository[MapScene]):
     leaving the empty ones out would put every later map one place off for
     anyone reading the ordered export.
 
-    **Built for `NpcRepo` and `MapRepo`, and written to no file.** `MapRepo`
-    publishes all four of these fields under the map's own name.
+    `MapRepo` carries all four of these fields under the map's own name.
     """
 
     sections = (
@@ -38,7 +37,6 @@ class MapSceneRepo(Repository[MapScene]):
     )
     columns_from = "MapMainNPC"
     category = "Misc"
-    exported = False
 
     def build(self) -> None:
         npcs = self.section("MapMainNPC")

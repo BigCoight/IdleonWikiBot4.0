@@ -68,10 +68,13 @@ def test_a_move_is_joined_to_its_talent_by_name(build: BuildVersion) -> None:
 def test_the_join_survives_the_underscores_both_tables_write(
     build: BuildVersion,
 ) -> None:
-    # `TalentIconNames` says `FIST_OF_RAGE` and the move table says the same,
-    # and the move is keyed with spaces. Joining on the raw name matches 13 of
-    # the game's 93 moves instead of 92, which reads as a correct join.
+    # Two spellings break this join and both are silent. `TalentIconNames` says
+    # `FIST_OF_RAGE`, the move table says the same, and the move is keyed with
+    # spaces -- joining on the raw name matches 13 of the game's 93 instead of
+    # 92. And a talent's name reaches the join title-cased for display, so case
+    # has to level too.
     assert move_key("FIST_OF_RAGE") == "FIST OF RAGE"
+    assert move_key("Fist Of Rage") == "FIST OF RAGE"
     repo = talents(build, **{"scripts.CustomMaps": {"FIST_OF_RAGE": MOVE}})
     assert repo.require("0").active is not None
 
@@ -106,12 +109,15 @@ def test_an_enhancement_is_joined_to_its_talent_by_id(build: BuildVersion) -> No
     assert repo.require("0").enhancement == ""
 
 
-def test_the_enhancement_table_is_no_longer_written_out() -> None:
-    # Its eleven rows all land on talents. `ActiveTalentRepo` is the opposite
-    # case and keeps its file, and the two must not drift into agreeing.
+def test_the_three_tables_it_joins_are_still_published_themselves() -> None:
+    # The parent is added, never substituted. Each of the three answers a
+    # question of its own -- the attack moves keyed by move name are what a
+    # reader with a move in hand has -- and a consumer importing one by name
+    # keeps working.
+    from idleonwikibot.repos.talent.talent_detail_repo import TalentDetailRepo
     from idleonwikibot.repos.talent.talent_enhancement_repo import (
         TalentEnhancementRepo,
     )
 
-    assert not TalentEnhancementRepo.exported
-    assert ActiveTalentRepo.exported
+    joined = set(TalentRepo.dependencies().values())
+    assert {TalentDetailRepo, ActiveTalentRepo, TalentEnhancementRepo} <= joined

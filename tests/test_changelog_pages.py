@@ -507,6 +507,9 @@ def test_only_the_models_that_need_it_declare_a_title() -> None:
     # map tables it is joined from, rather than in `display_name`. Without the
     # declaration a changed map is headed `GrasslandsA` instead of
     # `Spore Meadows`.
+    #
+    # `TalentRepo` and `TalentDetailRepo` are both here and both need it: they
+    # are keyed by the same bare number and each carries its own `name`.
     assert declared == [
         "DreamUpgradeRepo",
         "HarpNotesRepo",
@@ -515,6 +518,7 @@ def test_only_the_models_that_need_it_declare_a_title() -> None:
         "PoppyUpgradeRepo",
         "ResearchGridBonusRepo",
         "StatueRepo",
+        "TalentDetailRepo",
         "TalentRepo",
     ]
     assert all(style.title_field == "name" for name, style in styles().items()

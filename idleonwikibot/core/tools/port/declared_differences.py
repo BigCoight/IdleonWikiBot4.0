@@ -37,13 +37,6 @@ DECLARED = paths.OVERRIDES_DIR / "names" / "export_differences.toml"
 #: ``gone`` is a field of theirs our rows do not carry under any name.
 TABLES = ("changed", "gone")
 
-#: The table declaring repositories this project builds and no longer writes
-#: out. Kept apart from :data:`TABLES` because it is keyed by repository rather
-#: than by field, and because what checks it is not the fork comparison: a file
-#: we stop emitting that the fork never had is invisible to that comparison, and
-#: would have gone unremarked in the one place a consumer would look.
-RETIRED = "retired"
-
 
 @dataclass(frozen=True)
 class Difference:
@@ -88,45 +81,6 @@ def load(path: Path | None = None) -> dict[tuple[str, str, str], Difference]:
                 found[kind, repository, name] = Difference(
                     repository=repository, field=name, kind=kind, reason=reason
                 )
-    return found
-
-
-@dataclass(frozen=True)
-class Retired:
-    """One repository that is built and no longer written out."""
-
-    repository: str
-    #: Where its rows are published now, precisely enough to follow.
-    replaced_by: str
-    #: Prose, written by a person: why the file went and what a reader who was
-    #: opening it should open instead.
-    reason: str
-
-
-def retired(path: Path | None = None) -> dict[str, Retired]:
-    """Every repository declared as no longer exported, by name.
-
-    Raises:
-        FileNotFoundError: If the file is missing, as :func:`load`.
-        ValueError: If an entry states no replacement or no reason. An exported
-            file that disappears with nothing put in its place is the failure
-            this table exists to prevent, and an entry that does not say where
-            the rows went has not prevented it.
-    """
-    source = path or DECLARED
-    if not source.is_file():
-        raise FileNotFoundError(f"No declared differences at {source}.")
-    with source.open("rb") as handle:
-        data: dict[str, Any] = tomllib.load(handle)
-    found: dict[str, Retired] = {}
-    for repository, entry in (data.get(RETIRED) or {}).items():
-        replaced_by = str((entry or {}).get("replaced_by", "")).strip()
-        reason = str((entry or {}).get("reason", "")).strip()
-        if not replaced_by or not reason:
-            raise ValueError(
-                f"{RETIRED}.{repository} states no replacement or no reason."
-            )
-        found[repository] = Retired(repository, replaced_by, reason)
     return found
 
 
