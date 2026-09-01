@@ -16,8 +16,10 @@ from dataclasses import dataclass, field
 from typing import Any
 
 from idleonwikibot.repos.base import Loader, Repository
+from idleonwikibot.repos.enemy.enemy_repo import EnemyRepo
 from idleonwikibot.repos.item.item_repo import ItemRepo
 from idleonwikibot.repos.item.recipe_repo import RecipeRepo
+from idleonwikibot.repos.npc.npc_repo import NpcRepo
 from idleonwikibot.repos.talent.talent_repo import TalentRepo
 from idleonwikibot.repos.version import Version
 
@@ -34,6 +36,7 @@ class Source:
     version: Version
     loader: Loader
     _recipes: dict[int, list[str]] = field(default_factory=dict)
+    _quests: dict[str, tuple[str, str]] | None = None
 
     @classmethod
     def for_version(cls, version: Version) -> Source:
@@ -61,6 +64,40 @@ class Source:
         if found is None:
             return internal
         return str(found.display_name or found.internal_name)
+
+    def enemy_name(self, internal: str) -> str:
+        """The name a reader knows a monster by, from the game's own id.
+
+        Returns:
+            The id unchanged where no monster has it, for the same reason
+            :meth:`item_name` does: a reference that can be looked up beats a
+            name that cannot be wrong because nobody wrote it down.
+        """
+        found = self.repo(EnemyRepo).get(internal)
+        if found is None:
+            return internal
+        return str(found.display_name or found.internal_name)
+
+    def quest(self, internal: str) -> tuple[str, str] | None:
+        """Who offers the quest with this internal name, and what it is called.
+
+        The game gates some drops on a quest and names it the way its own code
+        does -- ``Mutton4``. A page wants the NPC and the quest's title so it can
+        link to the section that offers it.
+
+        Returns:
+            The NPC's name and the quest's title, or ``None`` where no NPC
+            offers a quest by that name. A drop gated on something that is not a
+            quest reaches this too, which is why it answers rather than raises.
+        """
+        if self._quests is None:
+            self._quests = {
+                str(quest.internal_name): (str(npc.name), str(quest.name))
+                for _key, npc in self.repo(NpcRepo).items()
+                for quest in npc.quests
+                if quest.name
+            }
+        return self._quests.get(internal)
 
     def recipe_at(self, tab: int, position: int) -> str:
         """The item a quest gives the recipe for, by where it sits on the anvil.
