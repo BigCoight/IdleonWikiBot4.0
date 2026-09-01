@@ -1352,3 +1352,79 @@ branches append here; the numbers are the architect's to assign at merge.
   shape, and an instance it leaves with nothing has nothing to find rather than
   something this cannot read. That is what makes the 48 unreached ``Scenery``
   instances a question for the developer rather than a gap in the reader.
+
+---
+
+## An NPC knows where it stands
+
+**The declared `location` is the wiki's word, not the game's, and nothing writes to it.**
+- Both the brief and the dispatch called it the game's declaration. It is not.
+  It lives on `NpcHead`, out of `overrides/tables/npc_heads.toml`, whose own
+  header opens *"What the wiki knows about an NPC that the game does not say"*.
+- That makes it *more* untouchable rather than less: it is the only surviving
+  record of a scrape decision 3 dropped the repository for, and nothing in this
+  project can regenerate it. **All 121 rows are byte-identical after the join.**
+- 91 of the 121 carry one. The other 30 are not a gap to fill.
+
+**The derived answer is a list, because the data is.**
+- 8 NPCs stand in more than one map by the map files alone -- `Clown` in three --
+  and `Obol Altar` is the declared field failing in the open: two locations
+  comma-joined into one string because the shape cannot hold what is true.
+- A field that silently picks one is worse than one that admits all three, and
+  it fails invisibly.
+
+**The field is `Npc.derived_maps`, not `NpcHead.derived_maps`.**
+- Settled by measurement, not taste: **21 NPCs have no `head` at all**, and three
+  of them -- `Bort`, `Coralcave Prince`, `Humble Hugh` -- are placed. Beside
+  `location` those three placements would be dropped with nothing said.
+
+**Two sources place an NPC, and they are unioned but never blended.**
+- **The map files**: an NPC actor stands on a map, and the map's own compiled
+  behaviour names which NPC it is. 95 NPCs, 102 actor instances, **no orphans in
+  either direction** -- every name is an `NpcRepo` internal name and every placed
+  NPC has a row.
+- **`MapMainNPC`**: a shipped table naming each map's headline NPC, joined by
+  position. **It is not a census of NPCs.** 270 rows carry a value; 159 of those
+  are the game's own padding `Z` at a padded map slot, and of the 99 distinct
+  values **20 are monster ids or `Nothing`**.
+- The maintainer's call is one field carrying both. Decision 76c's rule then
+  binds: provenance is per value and never blended, so **every placement records
+  which source vouches for it** -- `actor`, `main`, or `both`. Presenting a
+  decompiled `setAnimation` call and a positional table lookup under one word
+  would make the weaker claim read as the stronger.
+- Measured on 1.20d: **64 placements both, 40 an actor only, 19 the table only**.
+
+**Folding the table in moves the unplaced count from 26 to 9, and the two contradictions are carried.**
+- 17 NPCs the map files place nowhere are named as some map's main NPC -- every
+  Soul, and the World 7 aQua NPCs.
+- `Tiki Chief` and `Toadstall` are named by the table for a map they do not stand
+  in. **Both maps are listed.** Nothing here knows which the game meant.
+- The 9 left are **6 typed `Event`** -- seasonal, and all six declare
+  `Blunder Hills` while appearing in no map -- and `Game Message`, `Luckulyte`,
+  `Unmade Character`, which nothing anywhere describes. An empty list is the
+  answer; a nearest guess is the failure.
+
+**A map with no display name keeps its placement, and the name stays empty.**
+- Four map files ship with no row in `MapNameRepo`: `GemShop`, `Junglej`,
+  `PlayerSwap`, `xSpaceE1`. `Capital P` stands in `xSpaceE1`.
+- So the entry carries **both** names. Display-only renders that placement as an
+  empty string and loses it; internal-only makes every row a lookup. Filling the
+  display name in from the internal one would publish `xSpaceE1` as a place.
+
+**`NpcRepo` reads `_maps` itself rather than depending on `MapLayoutRepo`.**
+- The loader builds dependencies eagerly, and `_maps` exists for **1 of the 51
+  captures**. A dependency would make an NPC's dialogue stop arriving for the
+  other 50 because a section a later patch added is missing.
+- The guard is `AssetRepo`'s: `has_section` first, and the absence costs the
+  actor half of the answer and reports nothing. `MapNameRepo` and `MapSceneRepo`
+  *are* declared dependencies -- their sections are in all 51.
+
+**The disagreements are recorded and never resolved.**
+- 80 of the 85 placed-and-declaring NPCs agree with a map they stand in; **5 do
+  not**, and all five are the developer's own inconsistency. `Trappers Folly`
+  against `Trappers Folley` and `Where The Branches End` against
+  `Where the Branches End` are spelling and case; `Secret` names a kind of place;
+  `Tutorial` names a map the game has not given a display name either.
+- `reports/npc-placement.md` prints both sides of every one. **A page that
+  printed only the map's name would resolve the disagreement by omission**, which
+  is the same wrong answer as correcting the field.
