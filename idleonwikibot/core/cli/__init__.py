@@ -76,6 +76,7 @@ from idleonwikibot.core.cli import (
     sweep,
     update,
     wiki,
+    wiki_prose,
 )
 from idleonwikibot.paths import EXPORTED_ROOT, SECTIONS_ROOT
 
@@ -87,6 +88,7 @@ COMMAND_MODULES = (
     extract,
     export,
     wiki,
+    wiki_prose,
     logic,
     sections,
     new_repo,

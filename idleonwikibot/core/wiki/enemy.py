@@ -3,11 +3,16 @@
 The infobox is three of our models read in a fixed order -- the monster's own
 numbers, the map it is on, and the two neighbours a reader walks the world by --
 and the order is what the wiki's template expects rather than anything derived.
+
+The paragraph under it comes from none of them. The game does not say how a boss
+is summoned or that a monster only spawns thirty times a day; a person wrote
+that on the wiki, and `prose.py` is where it is read from.
 """
 
 from __future__ import annotations
 
 from idleonwikibot.core.wiki import drops, template
+from idleonwikibot.core.wiki.prose import for_enemy
 from idleonwikibot.core.wiki.source import Source
 from idleonwikibot.models.enemy.enemy import Enemy
 from idleonwikibot.repos.enemy.enemy_repo import EnemyRepo
@@ -69,6 +74,7 @@ def infobox(enemy: Enemy, source: Source) -> str:
             ("hascard", _yes_no(walk.has_card) if walk else ""),
             ("nextenemy", _named(walk.next, source) if walk else ""),
             ("prevenemy", _named(walk.prev, source) if walk else ""),
+            ("notes", for_enemy(enemy.internal_name)),
         ],
         # A monster that deals no damage and one whose damage nobody recorded
         # are different claims, and the template shows the first as a zero.

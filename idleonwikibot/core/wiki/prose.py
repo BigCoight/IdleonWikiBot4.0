@@ -2,7 +2,17 @@
 
 A wiki page is mostly what the game says and partly what a person wrote about it
 -- where an NPC stands, which quest a drop is attached to. The game ships none of
-that, and this reads the file that holds it.
+that, and this reads the files that hold it.
+
+**Two files hold it and the live one wins.** `wiki_prose.toml` is what the pages
+said when they were last read; `wiki_pages.toml` is a cache scraped once into
+3.0 and hand-maintained since. A thing the live read reached takes its prose
+from there and none from the older file -- **the whole entry, not a field at a
+time**, because blending two vintages of one paragraph produces a paragraph that
+was never on any page. A thing the live read did not reach, because its page
+does not exist yet or because nobody has run the read, keeps what the older file
+holds. Titles come from `wiki_pages.toml` either way: a title is the name of the
+page this project asks for, not something read off it.
 
 **Absent and empty are different answers here**, and the page renders them
 differently, so both are kept: a quest nobody has written a note for gets a
@@ -51,24 +61,59 @@ def _npc_table() -> dict[str, Prose]:
         rows[name] = Prose(
             title=str(entry.get("title") or name),
             notes=str(entry.get("notes") or ""),
-            quests={
-                str(one["name"]): str(one.get("notes") or "")
-                for one in _rows(entry.get("quests"))
-            },
+            quests=_quests(entry),
+        )
+    for entry in load("wiki_prose").get("npc", []):
+        name = str(entry["name"])
+        held = rows.get(name)
+        rows[name] = Prose(
+            title=held.title if held else name,
+            notes=str(entry.get("notes") or ""),
+            quests=_quests(entry),
         )
     return rows
+
+
+def _quests(entry: dict[str, Any]) -> dict[str, str]:
+    return {
+        str(one["name"]): str(one.get("notes") or "")
+        for one in _rows(entry.get("quests"))
+    }
 
 
 def _rows(value: Any) -> list[dict[str, Any]]:
     return list(value) if value else []
 
 
-@cache
-def _item_table() -> dict[str, str]:
+def _notes_by_name(stem: str, section: str) -> dict[str, str]:
     return {
         str(entry["name"]): str(entry.get("notes") or "")
-        for entry in load("wiki_pages").get("item", [])
+        for entry in load(stem).get(section, [])
     }
+
+
+@cache
+def _item_table() -> dict[str, str]:
+    return _notes_by_name("wiki_pages", "item") | _notes_by_name("wiki_prose", "item")
+
+
+@cache
+def _enemy_table() -> dict[str, str]:
+    return _notes_by_name("wiki_prose", "enemy")
+
+
+def for_enemy(internal: str) -> str:
+    """The paragraph the wiki shows under this monster's infobox.
+
+    Keyed by the game's own name for the same reason an item's is: two monsters
+    can reach the wiki under one display name, and the id is what tells them
+    apart.
+
+    Returns:
+        Empty where the wiki has no paragraph for it, and the page then carries
+        no ``notes`` parameter at all.
+    """
+    return _enemy_table().get(internal, "")
 
 
 def for_item(internal: str) -> str:

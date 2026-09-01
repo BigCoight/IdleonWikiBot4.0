@@ -30,6 +30,7 @@ COMMANDS = (
     "wiki-changes",
     "wiki-diff",
     "wiki-upload",
+    "wiki-prose",
     "logic",
     "sections",
     "new-repo",

@@ -1,0 +1,64 @@
+---
+task: 70
+bump: minor
+format: false
+renderer: false
+---
+- **The prose this project held was 55% wrong.** Of the **261** values where
+  either the wiki or our copy carries a paragraph, **143 differ**. Uploading what
+  we had would have replaced what people wrote since with what they wrote before,
+  on more than half of everything anybody has written.
+- `wiki-prose` reads the live wiki and keeps what it says now. **2,991 pages this
+  project writes carry prose, 2,438 distinct titles, read in 49 requests** of
+  fifty at a time, one request at a time, a second apart, every page cached on
+  arrival. **2,005 read, 674 do not exist on the wiki yet, 23 redirect, 289 exist
+  and carry no infobox of their kind.**
+- **Nothing edits the wiki and nothing logs in.** The client can do both and this
+  reaches neither, proved two ways: a test that walks the syntax tree of every
+  module in the read path for a call to `edit`, `log_in` or `credentials`, and a
+  test whose wiki refuses any request carrying a body.
+- **Every difference is printed rather than quietly taken**, and the kinds are
+  counted apart because they are not equally worth a reader's time: **859**
+  blank against blank, **22** a template the wiki renamed across hundreds of
+  pages, **59** somebody rewrote, **57** the wiki has and we did not, and **5**
+  we had and the wiki no longer does. The last deletes a sentence somebody wrote
+  and is printed in full.
+- **Enemy prose reaches the export for the first time.** 138 rows, **16 with a
+  paragraph**. 3.0's `EnemyNoteRepo` holds 37 rows but only 21 paragraphs, and
+  against the live wiki those are **6 unchanged, 6 rewritten, 1 removed, 1 a
+  monster the game no longer ships, and 23 on pages that carry no
+  `{{InfoEnemy}}`** -- so 37 was never 37 monsters' worth of prose.
+- The read goes in a file of its own, `overrides/tables/wiki_prose.toml`, and
+  `wiki_pages.toml` keeps the 3.0 cache, the page titles and the equipment sets.
+  **Reporting drift needs both sides to still exist**: a scrape that overwrote
+  the older copy could say what changed once and never again. `prose.py` prefers
+  the live file **a whole entry at a time** -- blending two vintages of one
+  paragraph produces a paragraph that was never on any page.
+- **A page that does not exist on the wiki gets no entry**, and neither does a
+  redirect or a page with no infobox. An empty entry would claim somebody had
+  looked and found nothing to say, which is the one thing the absent/empty
+  distinction exists to stop.
+- **41 of `wiki_pages.toml`'s quest names had lost their first letter** to
+  `str.strip("$$NEWLINE$$")`, and the file's header said none of them had -- it
+  had been checked against the paragraphs and never against the `name` keys.
+  `Eyexperience` was stored as `yexperience`, matched no quest the game ships,
+  and rendered as the unwritten space, so **11 notes reached no page at all**.
+  Repaired by reading the live pages, which is the repair route the header itself
+  names. Five rows name a quest neither the game nor the wiki still has and are
+  left alone.
+- **No value lost a character**, and the check is not an assertion about the
+  code. Every value is rendered, parsed back with the reader that will read it in
+  earnest, and compared before the file is kept; the run stops and writes nothing
+  if one does not match. **290 of 290 values were then found again in the cached
+  page they came off, byte for byte** -- 4 beginning with `N`, 9 with `L`, 5 with
+  `W`, 1 each with `E` and `I`, and 34 with a space.
+- The other infoboxes were **measured rather than assumed**. Of the 289 pages
+  with no infobox of their kind, `{{Boss}}` (6), `{{InfoDungeonEnemy}}` (23) and
+  `{{SkillNode}}` (33) have **no `notes` parameter at all**, and every one of the
+  128 `{{InfoStamp}}` and 28 `{{Fishingaccessory}}` pages has one and it is
+  blank. Reading them would gain **nothing**, so nothing reads them.
+
+`format` is measured: the exported *shape* does not move -- **2,892 files before
+and after, none added, none removed** -- and the *content* of **834** of them
+does, 716 item pages, 102 NPC pages and 16 monsters, with **2,058 byte-identical**.
+Nothing in the JSON or TypeScript export changes, so the format version stands.
