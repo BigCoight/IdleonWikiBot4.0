@@ -71,7 +71,9 @@ attributing by proximity would put one map's furniture on another's.
 
 from __future__ import annotations
 
+from collections.abc import Callable
 from dataclasses import dataclass
+from typing import Any
 
 from tree_sitter import Node, Tree
 
@@ -215,6 +217,97 @@ def find_scene_platforms(tree: Tree) -> dict[int, int]:
     return {scene: held[0] for scene, held in found.items() if len(held) == 1}
 
 
+@dataclass(frozen=True)
+class Question:
+    """One thing a map's ``init`` asks of the player's own save.
+
+    ``3 > asNumber(getGameAttribute("NPCdialogue").h.Town_Marble)`` is a test
+    that the player has not yet talked past the third line of that NPC's
+    dialogue. Both sides are kept as they are written -- the container and the
+    path into it on one side, a number and how it is compared on the other --
+    so evaluating it is reading one value out of a save and comparing it, and
+    nothing here has to know what any of the containers mean.
+    """
+
+    container: str
+    #: Into the container: ``(249,)`` for a list, ``("Town_Marble",)`` for a
+    #: map, ``(0, 0)`` for a list of lists.
+    path: tuple[int | str, ...]
+    #: How the **number** compares to the value: ``3 > value`` is stored as
+    #: ``(3, ">")``, the way the bundle writes it.
+    number: float
+    operator: str
+
+    def holds(self, value: Any) -> bool | None:
+        """Whether this test passes for one save's value, or ``None``.
+
+        ``None`` where the save does not carry the value or carries something
+        that will not compare -- a missing answer, said as one, rather than a
+        default that decides a picture.
+        """
+        if value is None:
+            return None
+        try:
+            against = float(value)
+        except (TypeError, ValueError):
+            return None
+        if self.operator in ("==", "==="):
+            return self.number == against
+        if self.operator in ("!=", "!=="):
+            return self.number != against
+        if self.operator == ">":
+            return self.number > against
+        if self.operator == "<":
+            return self.number < against
+        if self.operator == ">=":
+            return self.number >= against
+        if self.operator == "<=":
+            return self.number <= against
+        return None
+
+    def render(self) -> str:
+        into = "".join(
+            f"[{one}]" if isinstance(one, int) else f".{one}" for one in self.path
+        )
+        return f"{self.number:g} {self.operator} {self.container}{into}"
+
+
+@dataclass(frozen=True)
+class Gate:
+    """What a map's ``init`` asks before it does something to an actor.
+
+    Kept as the tests it makes **and** as the text it was written in, because
+    the two answer different questions: the tests decide what a picture shows
+    for a given player, and the text is what a reader compares against their own
+    game when the picture surprises them.
+    """
+
+    #: As the bundle writes it, for a page to quote.
+    text: str
+    tests: tuple[Question, ...] = ()
+    #: ``and`` where every test must pass, ``or`` where any may.
+    joiner: str = "and"
+
+    @property
+    def readable(self) -> bool:
+        """Whether this can be settled from a save at all.
+
+        False for a guard that calls one of the game's own blocks --
+        ``0 == _customBlock_Windwalker("CompassTempest", 0, 0)`` -- which is
+        one of the 32 distinct guards and cannot be answered by reading values.
+        """
+        return bool(self.tests)
+
+    def holds(self, reader: Callable[[str, tuple[int | str, ...]], Any]) -> bool | None:
+        """Whether the whole guard passes, or ``None`` if any part is unknown."""
+        if not self.tests:
+            return None
+        answers = [one.holds(reader(one.container, one.path)) for one in self.tests]
+        if any(one is None for one in answers):
+            return None
+        return all(answers) if self.joiner == "and" else any(answers)
+
+
 @dataclass
 class Arrangement:
     """What a map's ``init`` does to one actor its file placed.
@@ -247,6 +340,21 @@ class Arrangement:
     #: that a conditional ``disableActorDrawing`` names. Kept as a candidate,
     #: the way a conditional ``setAnimation`` keeps both of its names.
     removed_maybe: str = ""
+    #: What the map asks before removing it -- **every** such question, not
+    #: the last one. A map can ask more than one and remove the actor if any
+    #: holds: `Town_Marble` on `GrasslandaTown` is taken out both before its
+    #: NPC's dialogue reaches three and afterwards when the actor's own
+    #: `_HideMarble` is set, and keeping only one of those answers the wrong
+    #: question.
+    removed_when: tuple[Gate, ...] = ()
+    #: Handlers other than ``init`` that remove it, with what they ask. The
+    #: picture follows ``init`` only -- everything else is a moment rather
+    #: than the map -- but a removal a frame later is why a picture can show
+    #: something a player never sees, and that is worth saying rather than
+    #: leaving a reader to find it against their own game. `Town_Marble` on
+    #: `GrasslandaTown` is exactly this: `init` keeps it and
+    #: ``_event_Updating`` takes it away.
+    removed_running: tuple[tuple[str, str], ...] = ()
     #: What the code does to its place in the draw order, and **where in the
     #: handler it said so**. Each ``sendToBack`` puts that actor behind
     #: everything at the moment it runs, so of two actors sent back the later
@@ -289,11 +397,19 @@ def find_scene_arrangement(tree: Tree) -> dict[int, dict[int, Arrangement]]:
     scenes = _scene_bodies(tree)
     # Sorted, because two calls can set the same thing and the later one is what
     # the actor ends up with, exactly as it would be when the handler runs.
-    for at, instance, method, values, sure in sorted(_edits(tree)):
+    for at, instance, method, values, sure, gate, handler in sorted(
+        _edits(tree), key=lambda one: one[0]
+    ):
         for scene_id, start, end in scenes:
             if start <= at < end:
                 one = found.setdefault(scene_id, {}).setdefault(instance, Arrangement())
-                _arrange(one, method, values, at, sure)
+                if handler == INIT:
+                    _arrange(one, method, values, at, sure, gate)
+                else:
+                    one.removed_running = (
+                        *one.removed_running,
+                        (handler, gate.text if gate else "always"),
+                    )
                 break
     return found
 
@@ -953,7 +1069,12 @@ def _self_growth(tree: Tree) -> list[tuple[int, tuple[float, float]]]:
 
 
 def _arrange(
-    one: Arrangement, method: str, values: tuple[float, ...], at: int, sure: bool
+    one: Arrangement,
+    method: str,
+    values: tuple[float, ...],
+    at: int,
+    sure: bool,
+    gate: Gate | None = None,
 ) -> None:
     """Record one call against an actor's arrangement.
 
@@ -978,15 +1099,19 @@ def _arrange(
             one.removed = method
         else:
             one.removed_maybe = method
+            if gate is not None:
+                one.removed_when = (*one.removed_when, gate)
     elif method in ("sendToBack", "moveToBottom"):
         one.to_back, one.to_front, one.ordered_at = True, False, at
     elif method in ("bringToFront", "moveToTop"):
         one.to_front, one.to_back, one.ordered_at = True, False, at
 
 
-def _edits(tree: Tree) -> list[tuple[int, int, str, tuple[float, ...], bool]]:
+def _edits(
+    tree: Tree,
+) -> list[tuple[int, int, str, tuple[float, ...], bool, Gate | None, str]]:
     """Every arranging call in a scene's ``init``, with where it was."""
-    found: list[tuple[int, int, str, tuple[float, ...], bool]] = []
+    found: list[tuple[int, int, str, tuple[float, ...], bool, Gate | None, str]] = []
     stack: list[Node] = [tree.root_node]
     while stack:
         node = stack.pop()
@@ -998,7 +1123,9 @@ def _edits(tree: Tree) -> list[tuple[int, int, str, tuple[float, ...], bool]]:
     return found
 
 
-def _one_edit(node: Node) -> tuple[int, int, str, tuple[float, ...], bool] | None:
+def _one_edit(
+    node: Node,
+) -> tuple[int, int, str, tuple[float, ...], bool, Gate | None, str] | None:
     """One arranging call on a named actor inside ``init``, or ``None``.
 
     Two shapes, because the game writes both. Most are
@@ -1036,9 +1163,166 @@ def _one_edit(node: Node) -> tuple[int, int, str, tuple[float, ...], bool] | Non
         if any(one is None for one in read):
             return None
         values = tuple(one for one in read if one is not None)
-    if _handler(node) != INIT:
+    handler = _handler(node)
+    # A removal outside `init` is not applied and is still worth recording;
+    # anything else outside `init` is animation and is dropped here.
+    if handler != INIT and method not in ("disableActorDrawing", "recycleActor"):
         return None
-    return node.start_byte, instance, method, values, _unconditional(node)
+    sure = _unconditional(node)
+    return (
+        node.start_byte,
+        instance,
+        method,
+        values,
+        sure,
+        None if sure else _guard_of(node),
+        handler,
+    )
+
+
+def _guard_of(node: Node) -> Gate | None:
+    """The test this call hangs off, where it hangs off one.
+
+    The nearest branch on the way out to the handler, which is where the
+    minifier puts a guard. A condition it packed a run of statements into is
+    read as its **last** expression: the rest are side effects that always
+    happen, and the last one is the question.
+    """
+    up: Node | None = node
+    while up is not None and up.type != "pair":
+        parent = up.parent
+        if parent is None:
+            break
+        if parent.type in ("if_statement", "ternary_expression"):
+            condition = parent.child_by_field_name("condition")
+            if condition is not None and condition.id != up.id:
+                return _gate_from(_last_of(condition))
+        if parent.type == "binary_expression":
+            operator = parent.child_by_field_name("operator")
+            left = parent.child_by_field_name("left")
+            if (
+                operator is not None
+                and _text(operator) in ("&&", "||")
+                and left is not None
+                and left.id != up.id
+            ):
+                return _gate_from(left)
+        up = parent
+    return None
+
+
+def _last_of(node: Node) -> Node:
+    """Past brackets, and to the last expression of a sequence."""
+    node = _unwrapped(node)
+    if node.type == "sequence_expression":
+        children = list(node.named_children)
+        if children:
+            return _last_of(children[-1])
+    return node
+
+
+def _gate_from(node: Node) -> Gate:
+    """One guard, as the tests it makes on the player's own save."""
+    text = _text(node)
+    joiner = "and"
+    parts = [node]
+    if node.type == "binary_expression":
+        operator = node.child_by_field_name("operator")
+        spelt = _text(operator) if operator is not None else ""
+        if spelt in ("&&", "||"):
+            joiner = "and" if spelt == "&&" else "or"
+            left = node.child_by_field_name("left")
+            right = node.child_by_field_name("right")
+            parts = [one for one in (left, right) if one is not None]
+    tests = []
+    for one in parts:
+        made = _question_from(_unwrapped(one))
+        if made is None:
+            # One part nobody can read makes the whole guard unreadable: a
+            # picture must not be decided by half a question.
+            return Gate(text=text)
+        tests.append(made)
+    return Gate(text=text, tests=tuple(tests), joiner=joiner)
+
+
+def _question_from(node: Node) -> Question | None:
+    """``<number> <op> getGameAttribute("X")[i]``, or ``None``."""
+    if node.type != "binary_expression":
+        return None
+    operator = node.child_by_field_name("operator")
+    left = node.child_by_field_name("left")
+    right = node.child_by_field_name("right")
+    if operator is None or left is None or right is None:
+        return None
+    spelt = _text(operator)
+    if spelt not in ("==", "===", "!=", "!==", ">", "<", ">=", "<="):
+        return None
+    number = _number(left)
+    reads = _save_read(right)
+    if number is None or reads is None:
+        # The other way round, and the comparison turns with it.
+        number, reads = _number(right), _save_read(left)
+        spelt = {">": "<", "<": ">", ">=": "<=", "<=": ">="}.get(spelt, spelt)
+    if number is None or reads is None:
+        return None
+    container, path = reads
+    return Question(container=container, path=path, number=number, operator=spelt)
+
+
+def _save_read(node: Node) -> tuple[str, tuple[int | str, ...]] | None:
+    """What one side reads out of the save, as a container and a path into it.
+
+    ``asNumber(getGameAttribute("TowerInfo")[7])`` is `TowerInfo` at 7;
+    ``getGameAttribute("NPCdialogue").h.Town_Marble`` is `NPCdialogue` at
+    ``Town_Marble``. The ``h`` is the compiled map's own storage and is not part
+    of the path.
+    """
+    path: list[int | str] = []
+    while True:
+        node = _unwrapped(node)
+        if node.type == "subscript_expression":
+            index = node.child_by_field_name("index")
+            subject = node.child_by_field_name("object")
+            if index is None or subject is None:
+                return None
+            text = _text(index)
+            if index.type == "number" and text.lstrip("-").isdigit():
+                path.append(int(text))
+            elif index.type == "string":
+                path.append(text[1:-1])
+            else:
+                return None
+            node = subject
+            continue
+        if node.type == "member_expression":
+            name = node.child_by_field_name("property")
+            subject = node.child_by_field_name("object")
+            if name is None or subject is None:
+                return None
+            spelt = _text(name)
+            if spelt != "h":
+                path.append(spelt)
+            node = subject
+            continue
+        if node.type == "call_expression":
+            function = node.child_by_field_name("function")
+            named = (
+                function.child_by_field_name("property")
+                if function is not None and function.type == "member_expression"
+                else None
+            )
+            if named is not None and named.text == GET_ATTRIBUTE:
+                argument = _only_argument(node)
+                if argument is None or argument.type != "string":
+                    return None
+                return _text(argument)[1:-1], tuple(reversed(path))
+            # `asNumber(...)` and its like wrap the read and change nothing.
+            arguments = _arguments(node)
+            if len(arguments) != 1:
+                return None
+            node = arguments[0]
+            continue
+        return None
 
 
 def _unconditional(node: Node) -> bool:
