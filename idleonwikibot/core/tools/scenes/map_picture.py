@@ -100,6 +100,7 @@ import argparse
 import io
 from collections.abc import Callable
 from dataclasses import dataclass, field
+from datetime import UTC, datetime
 from pathlib import Path, PurePosixPath
 from typing import Any
 
@@ -122,10 +123,13 @@ from idleonwikibot.core.extract.mbs_types import Typedefs, read_typedefs
 from idleonwikibot.core.extract.pak import Pak
 from idleonwikibot.core.extract.runner import load_section
 from idleonwikibot.core.extract.scene_code import (
+    EVENT,
     Creation,
+    Event,
     Gate,
     find_actor_animation_growth,
     find_actor_growth,
+    find_event,
     find_map_backgrounds,
     find_portal_pictures,
     find_scene_animations,
@@ -177,6 +181,12 @@ BANNER = (
 #: type that makes it. ``scripts.ActorEvents_67`` is the ``Backgrounds``
 #: behaviour and it is the one place the number becomes a filename.
 TERRAIN = "assets/data/Plat{number}.png"
+
+#: What the same actor draws instead while the event runs. The bundle names
+#: two maps that have one -- ``13 == Platforms[1] || 10 == Platforms[1]`` --
+#: and exactly two ship, `PlatE10.png` and `PlatE13.png`, so the rule and
+#: the art agree and a missing variant means the map has none.
+EVENT_TERRAIN = "assets/data/PlatE{number}.png"
 TERRAIN_ACTOR = "Backgrounds"
 
 #: How a map asks the player a question: one value out of a save, by the
@@ -354,7 +364,12 @@ def _on_layer(found: Map, layer_id: int) -> list[Actor]:
 
 
 def _paste_terrain(
-    canvas: Image.Image, actor: Actor, platform: int | None, read: Source, drawn: Drawn
+    canvas: Image.Image,
+    actor: Actor,
+    platform: int | None,
+    read: Source,
+    drawn: Drawn,
+    player: Reader | None = None,
 ) -> bool:
     """Paint the ground, where this is the actor that draws it.
 
@@ -364,6 +379,13 @@ def _paste_terrain(
     if actor.type_name != TERRAIN_ACTOR or platform is None:
         return False
     identifier = TERRAIN.format(number=platform)
+    if player is not None and player(EVENT, ()) == 1:
+        # The ground is repainted for the event on the two maps that have a
+        # variant, which is what makes `GrasslandaTown` autumn rather than green
+        # in a screenshot taken while one is running.
+        during = EVENT_TERRAIN.format(number=platform)
+        if _picture(during, read) is not None:
+            identifier = during
     picture = _picture(identifier, read)
     if picture is None:
         return False
@@ -452,7 +474,7 @@ def _paste_actor(
     player: Reader | None = None,
 ) -> None:
     """Draw one actor: the sky, the ground, what its code names, or a default."""
-    if _paste_terrain(canvas, actor, platform, read, drawn):
+    if _paste_terrain(canvas, actor, platform, read, drawn, player):
         return
     if _paste_sky(canvas, actor, background, read, drawn):
         return
@@ -723,14 +745,14 @@ def _answer(one: Any, player: Reader | None, said: list[str]) -> bool:
         return False
     if player is None:
         asked = "; ".join(_asked(gate) for gate in gates)
-        said.append(f"drawn; no save was read -- {asked}")
+        said.append(f"drawn; nothing was read to answer {asked}")
         return False
     # **Any** of them removes it: a map can ask more than one question and take
     # the actor out if either is answered yes.
     answers = [(gate, gate.holds(player) if gate.readable else None) for gate in gates]
     for gate, held in answers:
         if held:
-            said.append(f"not drawn; {_asked(gate)} holds for this save")
+            said.append(f"not drawn; the map removes it when {_asked(gate)}")
             return True
     unknown = [gate for gate, held in answers if held is None]
     if unknown:
@@ -740,9 +762,8 @@ def _answer(one: Any, player: Reader | None, said: list[str]) -> bool:
         )
         return False
     said.append(
-        "drawn; "
+        "drawn; the map would remove it when "
         + "; ".join(_asked(gate) for gate in gates)
-        + " does not hold for this save"
     )
     return False
 
@@ -1040,9 +1061,8 @@ def main(argv: list[str] | None = None) -> int:
     wanted = [one.strip() for one in arguments.map.split(",") if one.strip()]
     drawings = []
     arguments.pictures.mkdir(parents=True, exist_ok=True)
-    player, whose = _player(arguments.save, entry.label)
-    for found, drawn in draw_maps(archive, entry, wanted, player):
-        drawn.player = whose
+    for found, drawn in draw_maps(archive, entry, wanted, arguments.save):
+        drawn.player = _whose(arguments.save)
         picture = arguments.pictures / f"{found.name}.png"
         drawn.picture.save(picture)
         drawings.append((found, drawn, picture))
@@ -1061,7 +1081,7 @@ def draw_maps(
     archive: Archive,
     entry: VersionEntry,
     wanted: list[str],
-    player: Reader | None = None,
+    save: Path | None = None,
 ) -> list[tuple[Map, Drawn]]:
     """Draw named maps out of one archived capture.
 
@@ -1078,6 +1098,7 @@ def draw_maps(
     catalogue = read_catalogue(_packed(assets, pak, "resources.mbs"), typedefs)
     growth = find_actor_growth(tree)
     portals = find_portal_pictures(tree)
+    player, _ = _reader(save, entry.label, find_event(tree), entry.captured)
     maps = _maps_named(assets, pak, typedefs, catalogue, tree, wanted, entry.label)
     read = from_pak(pak, assets)
     return [
@@ -1104,21 +1125,44 @@ def _entry(archive: Archive, label: str) -> VersionEntry:
     return entries[-1]
 
 
-def _player(save: Path | None, version: str) -> tuple[Reader | None, str]:
-    """A way to read one player's save, and what to call it on the page.
+def _reader(
+    save: Path | None, version: str, event: Event | None, captured: str
+) -> tuple[Reader, str]:
+    """A way to answer what a map asks, and what to call it on the page.
 
-    Returns ``None`` where no save was asked for, which is not a failure: a
-    picture without one is a picture of what a map holds rather than of what
-    somebody sees, and the page says which it is.
+    Two sources, because a map asks two kinds of question. **What this account
+    has done** comes from a save. **Whether the event is running** does not: the
+    event is the calendar rather than the account, no save carries it, and the
+    build states it -- which event it is and when it stops are literals compiled
+    in. So that half is answered from the build and the date its capture was
+    taken, and it is answered whether or not a save was given.
     """
-    if save is None:
-        return None, ""
-    state = load_save(save, Version(version))
+    state = load_save(save, Version(version)) if save is not None else None
+    running: float | None = None
+    if event is not None:
+        try:
+            taken = datetime.fromisoformat(captured)
+        except ValueError:
+            taken = None
+        if taken is not None:
+            if taken.tzinfo is None:
+                taken = taken.replace(tzinfo=UTC)
+            running = 1.0 if event.running(taken.timestamp() * 1000) else 0.0
 
     def read(container: str, path: tuple[int | str, ...]) -> Any:
+        if container == EVENT:
+            return running
+        if state is None:
+            return None
         return state.read(container, path)  # type: ignore[arg-type]
 
-    return read, save.name
+    whose = save.name if save is not None else ""
+    return read, whose
+
+
+def _whose(save: Path | None) -> str:
+    """What to call the account a picture was drawn for."""
+    return save.name if save is not None else ""
 
 
 def _numbers(version: str) -> dict[str, int]:

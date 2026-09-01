@@ -13,8 +13,17 @@ renderer: false
 - Every one of them is named on the page with the question and the answer --
   `Scenery 2: drawn; 0 == OptionsListAccount[249] does not hold for this save` --
   so a reader whose own game differs can see what was asked rather than guess.
+- **The event comes from the build, not from a save.** A build names its own
+  event and when it stops -- `CropFun`, ending 2026-09-21 -- as literals
+  compiled in, and the archive records when the capture was taken, so
+  whether the event was running is answered without a server or an account.
+- With the event running, a map draws **the event's own ground**:
+  `GrasslandaTown` is autumn with its event signs rather than green with its
+  level signs. The bundle names two maps that have a variant and exactly two
+  ship, so the rule and the art agree.
 - Without a save nothing changes: every conditional removal is drawn, as before,
-  and the page says no save was read.
+  and the page says nothing was read to answer it. The event is still answered,
+  because it never depended on the account.
 
 The questions are read as **values and comparisons, not as text**. A guard is
 `3 > asNumber(getGameAttribute("NPCdialogue").h.Town_Marble)`, and it is kept as
