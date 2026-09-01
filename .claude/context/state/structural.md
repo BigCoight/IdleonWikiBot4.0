@@ -244,3 +244,98 @@ reason for:
 - **`extract/resources.py:names_by_asset`** — superseded by
   `AssetRepo._resource_names`, which reads the same table **and additionally
   explains the actor/sprite distinction.**
+
+## What 168 repositories actually describe (Task 68, 1.20d, 2026-09-01)
+
+**Every figure re-measured from a fresh export off the 1.20d capture.** The
+committed `generated/exported/latest` was stale at the time -- 165 repositories,
+missing `BehaviourRepo`, `GameAttributeRepo` and `MapLayoutRepo` -- so anything
+measured off it undercounts by three.
+
+`reports/repo-overlap.md` and `core.tools.reports.repo_overlap` hold the sweep.
+**168 repositories, 795 pairs sharing at least one key, 584 at 90% containment
+or better**, sorted:
+
+| Kind | Pairs |
+| --- | ---: |
+| same identity | 6 |
+| subset | 112 |
+| shared input, different subject | 0 |
+| coincidence | 466 |
+
+**466 of the 584 are positions inside positions**, and that is the headline.
+34 of the 168 repositories key by number, and any two of those share every key
+of the shorter one. The overlap corpus is 80% noise by construction.
+
+**The 6 identities are three families and one resolved pair:** the item trio
+(`ItemRepo`/`ItemDetailRepo`/`SpecificItemRepo`, 2,461 rows, three pairs),
+`EnemyRepo`/`MonsterRepo` (409), `PetRepo`/`PetStatRepo` (68), and
+`MapPortalsRepo`/`MapSceneRepo` (327).
+
+**`MapPortalsRepo`/`MapSceneRepo` is real identity wearing a numeric key**, and
+the chain is three links, each with an offset sweep or the game's own code:
+
+- `RiftStuff.eclipseSkulls` and `WorkbenchStuff.OverkillQTY` both evaluate
+  `MapAFKtarget.indexOf(<monster>)` and feed the answer straight into
+  `MapDetails[that][0][0]`. The game states the shared index.
+- The 7 maps `MapName` calls a Town are exactly the 7 whose `MapAFKtarget` is
+  `Nothing` -- 7/7 at offset 0, 0 or 1 at every offset in -3..+3.
+- 64 rows of `MapMainNPC` name an NPC whose actor is compiled into the map file
+  called `MapName[i]`, against 3, 2, 0 and 1 at the neighbouring offsets.
+
+**The other four equal-length pairs are coincidence** -- `ArenaBonus`/`RiftTask`
+(16), `CarryCapacity`/`OrionUpgrade` (9), `SummonUnit`/`Worship` (8),
+`BellBonus`/`TaskUnlocks` (7). None shares a section; no rule in the corpus
+reads a section of both; nothing outside their own length joins them.
+
+**Screening for a same-length table that names the slots is worse than useless
+here**, and this is decision 24 measured inside one report: the screen offers
+`AdvancedOptions` (the options menu) for the arena's 16 and `PowerSuffixes` (the
+`K`/`M`/`B` number suffixes) for the bell's 7, and offers *nothing* for the one
+pair that is real, because `MapName`'s 327 slots hold only 167 names and 160
+copies of the padding `z`.
+
+**Shared input is measured and is nearly worthless.** 12 of the 172 sections
+declared by name are read by more than one repository; **11 of the 12 are read
+by repositories with not one key in common.** The exception is `ClassNames`,
+where `GameClassRepo` and `TalentTreeRepo` share 28 keys -- a subset, not a
+merge.
+
+**The talent family is five repositories reading four different sections**, and
+`category = "Talents"` is an output folder rather than a source: four are
+written there and `LegendTalentRepo` is written under `Worlds/7`.
+
+| repo | rows | reads |
+| --- | ---: | --- |
+| `TalentRepo` | 680 | `TalentIconNames`, `TalentDescriptions` |
+| `ActiveTalentRepo` | 93 | `scripts.CustomMaps` |
+| `LegendTalentRepo` | 40 | `LegendTalents` |
+| `TalentTreeRepo` | 33 | `ClassNames`, `TalentOrder` |
+| `TalentEnhancementRepo` | 11 | `TalentEnhDisp` |
+
+The only pair sharing any key is `TalentEnhancementRepo` inside `TalentRepo`, at
+**11 rows** -- and those are real, because `TalentEnhDisp` is shipped as a
+mapping keyed by the talent's own id rather than as a list to be numbered. A
+subject in common, not an array. `ActiveTalentRepo` reads
+**`scripts.CustomMaps`**, not `AFKactivity`/`AFKrange`/`AFKtype`: those three are
+field names inside it.
+
+**The item trio disagrees with itself, which no join can paper over.**
+`ItemDetailRepo` and `SpecificItemRepo` differ on `displayName` in **280 rows**
+and on `Type` in **128**, and in both the specific side is the better answer:
+all 280 are cards, where the common block publishes the game's `DONTFILL` and
+the specific one resolves the real card name; the 128 are narrower types
+(`Combat Stamp` against `Stamp`). So merging the trio is not a mechanical join
+-- it has to state which side wins per field.
+
+**Who consumes what, measured against `../idleon-efficiency-main/data/domain`:**
+161 vendored `data/*.ts` files, 117 sharing a name with one of our repositories,
+**64 of those imported by the fork's own code.** Of the merge candidates the
+fork imports `ItemRepo`, `ItemDetailRepo`, `EnemyRepo` and `PetStatRepo`;
+it vendors but never imports `SpecificItemRepo`, `PetRepo` and `MapPortalsRepo`;
+and it holds no file at all for `MonsterRepo`, `MapSceneRepo` or
+`TalentEnhancementRepo`.
+
+**`EnemyRepo` already contains `MonsterRepo` whole**, as its `details` field, so
+`MonsterRepo.json` is 199 KB of duplicate. **`core/wiki/item.py` already joins
+`ItemRepo` to `SpecificItemRepo` by hand** to write item pages.
