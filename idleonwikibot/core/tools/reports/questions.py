@@ -125,7 +125,7 @@ PREVIEW_LIMIT = 6
 #: named there is named, and a question list built from the section-index files
 #: alone asks about 31 `RANDOlist` entries that already have an answer. Any
 #: finder deciding whether a ragged entry is nameless has to read both.
-SECOND_NAME_STORES = {"RANDOlist": "randolist"}
+SECOND_NAME_STORES = {"RANDOlist": "randolist", "RandoListo2": "randolisto2"}
 
 #: How many values of an unreached row to show. The question is what the row
 #: holds, so the values are the question rather than an illustration of it, and

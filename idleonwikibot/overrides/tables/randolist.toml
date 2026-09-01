@@ -490,3 +490,33 @@ sample = ["Gemstone_Ninja_Knowledge_{_+30%_DROP_RATE", "New_Gold_Charms_added_{_
 index = 102
 name = "ninja_upgrade_bonus_desc"
 sample = ["{}%_Stealth_@_for_all_Ninjas", "{}%_Jade_@_Gain", "{}%_Damage_@_to_Doors"]
+
+[[entry]]
+index = 81
+name = "signature_item_bosses"
+sample = ["Meteor", "rocky", "iceknight"]
+
+[[entry]]
+index = 82
+name = "signature_items_meteor"
+sample = ["EquipmentHats78", "EquipmentRingsChat10"]
+
+[[entry]]
+index = 83
+name = "signature_items_grumblo"
+sample = ["EquipmentToolsHatchet11"]
+
+[[entry]]
+index = 84
+name = "signature_items_ice_guard"
+sample = ["EquipmentHats79", "ObolKnight"]
+
+[[entry]]
+index = 85
+name = "signature_items_snakenhotep"
+sample = ["EquipmentTools13"]
+
+[[entry]]
+index = 86
+name = "signature_items_grandfrogger"
+sample = ["ObolFrog"]

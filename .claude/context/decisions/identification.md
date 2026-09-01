@@ -1487,3 +1487,41 @@ the name.** *The trap this cost a naming pass to find.*
   an address and a width on purpose, because the game reads those entries and
   the person being asked wrote the table. Nothing reads these, so the numbers
   are the whole question.
+
+**The game ships two of these sections and both are named the same way.**
+- `RANDOlist` (115 rows) and `RandoListo2` (15) are the same problem twice. One
+  override file per section under `overrides/tables/`, one repository each --
+  `RandoListo2Repo` is `RandoListRepo` with a different section and a different
+  file -- so the sample verification that catches a moved row protects both.
+- **One file per section, not one file for both.** Each indexes from 0 and
+  neither index means anything to the other; a shared file would put
+  `RANDOlist[1]`'s name, `monsters_in_desert`, on a list of garden imports.
+- Only **one** `RandoListo2` entry is read by a named rule (row 8, by
+  `BonusAmountcook`). The other fourteen have no reader, so their contents are
+  the only evidence there is.
+
+**A section's naming can be a front-to-back sweep that stopped, and the shape is
+worth measuring before calling the remainder hard.**
+- Measured on `RANDOlist`: rows 0-80 were named **81 of 81**; rows 81-114 were
+  named **10 of 34**, and every one of those ten is read by name from a
+  repository. Nothing else in the tail had been attempted.
+- The tail is not new. All of its unnamed rows are **byte-identical between 1.19
+  and 1.20d**, and only 2 rows of the 115 changed at all between those builds,
+  so "the developer appended rows nobody revisited" is refuted rather than
+  assumed.
+- What this predicts, and it held: re-deriving names in the swept region
+  reproduces what is already there (**26 of 28 attempts duplicated an existing
+  name**) and finds nothing, while the unswept region yields.
+
+**An item's display name is corroboration that a monster list cannot give.**
+- `RANDOlist[81]` is five bosses and `[82..86]` are five item lists. The
+  alignment is confirmed by the game's own display names at every position:
+  Meteor to **Meteorhead** and **Meteorite Ring**, rocky to **Grumbie** the
+  Hatchet Hammer, iceknight to **Ice Guard Helmet**, frogGR to the Grumpy Obol
+  of the **Grandfrogger**.
+- This is the evidence a membership check cannot supply. Five of five names
+  match, and a wrong alignment would have to be wrong the same way five times.
+- The same route refused rows 104 and 112: every value is a monster in a shipped
+  table, but 104 is **78 of the death note's 99** and 112 **132 of the enemy
+  table's 409**, so membership says only which universe they are drawn from.
+  Both stay unnamed.

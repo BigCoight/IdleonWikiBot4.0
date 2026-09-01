@@ -1,0 +1,77 @@
+# Names for the entries of the RandoListo2 section.
+#
+# RandoListo2 is a bare array of arrays, the same shape as RANDOlist and with
+# the same problem: the game indexes into it by position and nothing in the
+# bundle says what any entry means.
+#
+# `sample` is the first few elements as they stood when the name was assigned. On
+# load, each named entry is checked against its sample; if the game inserts a list
+# and shifts everything down, the check fails and reports where the entry moved to,
+# instead of silently mislabelling every later list. Contents change between
+# patches, so matching is on overlap rather than equality -- see repos/misc/
+# rando_list_repo.py.
+#
+# Set `volatile = true` on an entry whose contents are replaced wholesale each
+# patch. Its name is still applied, but it is not verified, because there is
+# nothing stable to verify against.
+#
+# NOTHING IN THE GAME'S LOGIC READS THIS SECTION BY INDEX, so unlike RANDOlist
+# there is no reader whose name could stand in for an entry's. Every name below
+# was reached from the entry's own contents. Two families do most of the work:
+# rows 1, 2, 4 and 5 are 10 wide and line up name / flavour / effect / bonus, and
+# rows 11, 12, 13 and 14 are 24 wide and do the same for one cavern's upgrades.
+#
+# Assigned against game 1.20d, which has 15 entries.
+#
+# WRITTEN BY CODE: no. Nothing in this project writes this file; a
+# regeneration cannot touch what you type here.
+
+[[entry]]
+index = 0
+name = "gaming_plant_desc"
+sample = ["Gives_3x_more_₣_when_picked,_but_gives_no_gaming_exp.|Usually,_gaming_exp_is_based_on_₣_gained", "Gives_4x_₣_per_evolution_instead_of_the_normal_|3x_₣_per_evolution_that_other_plants_get"]
+
+[[entry]]
+index = 1
+name = "gaming_import_names"
+sample = ["Little_Sprinkler", "Dirty_Shovel", "Autumn_Squirrel"]
+
+[[entry]]
+index = 2
+name = "gaming_import_flavour"
+sample = ["A_small_metal_sprinkler,_and_a_trusty_ally_to_have_in_the_garden._It's_heart_is_in_the_right_place,_but_it_won't_do_much_if_your_garden_has_no_space."]
+
+[[entry]]
+index = 4
+name = "gaming_import_effect"
+sample = ["Instantly_grows_sprouts_when_activated.|Recharges_over_time.", "Digs_up_gold_nuggets_when_activated.|Only_the_biggest_nugget_found_affects_₣_multi"]
+
+[[entry]]
+index = 5
+name = "gaming_import_bonus_desc"
+sample = ["Recharges_+{%_faster", "+{%_big_nugget_luck", "+{%_acorns_found"]
+
+[[entry]]
+index = 9
+name = "flavour_names"
+sample = ["SALTY", "SPICY", "SWEET"]
+
+[[entry]]
+index = 11
+name = "cove_upgrade_names"
+sample = ["Opal_Find", "Slop_Drop", "Reslime"]
+
+[[entry]]
+index = 12
+name = "cove_upgrade_desc"
+sample = ["Get_+1_opal_to_invest_into_Villagers!", "Boost_Drop_Rate_here_in_The_Cove_by_{%"]
+
+[[entry]]
+index = 13
+name = "cove_upgrade_x1"
+sample = ["1", "15", "2", "8"]
+
+[[entry]]
+index = 14
+name = "cove_upgrade_x2"
+sample = ["7.5", "1.35", "2.50"]

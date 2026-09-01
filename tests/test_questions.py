@@ -460,15 +460,18 @@ def test_one_table_asks_on_one_line(project: Path) -> None:
 
 
 def randolist_stores(project: Path, *, tables: str = "", indexes: str = "") -> None:
-    """Both stores that can name a `RANDOlist` entry, as a test wants them.
+    """Every store that can name a `RANDOlist` entry, as a test wants them.
 
-    Both are always written, and the section-index one is written even to clear
+    All are always written, and the section-index one is written even to clear
     it: the fixture copies the real overrides, which already name several
     `RANDOlist` entries, so a test that does not say otherwise is checking those
     rather than its own rows. And an absent file is not the empty case -- `load`
-    treats a missing override as a broken checkout and raises, deliberately.
+    treats a missing override as a broken checkout and raises, deliberately,
+    which is why the second section's file is written here even though no test
+    below has an opinion about it.
     """
     write_toml(project / "overrides/tables/randolist.toml", tables)
+    write_toml(project / "overrides/tables/randolisto2.toml", "")
     write_toml(project / "overrides/names/section_indexes/RANDOlist.toml", indexes)
     overrides.forget_everything_read()
 

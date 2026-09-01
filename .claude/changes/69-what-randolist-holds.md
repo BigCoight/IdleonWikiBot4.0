@@ -8,9 +8,17 @@ renderer: false
   `overrides/tables/randolist.toml`, which already named 91 of the 115 rows and
   now names 94; the section-index files keep saying only what *reads* a row,
   which is a different question and worth keeping.
-- Three rows named that nothing had named: `killroy_rooms_w6` (14 map ids, all
-  14 of Spirited Valley's maps), `ninja_knowledge_desc` and
-  `ninja_upgrade_bonus_desc`. Their keys reach the export.
+- Nine `RANDOlist` rows named that nothing had named: `killroy_rooms_w6` (14 map
+  ids, all 14 of Spirited Valley's maps), `ninja_knowledge_desc`,
+  `ninja_upgrade_bonus_desc`, and a family of six -- `signature_item_bosses` and
+  the five item lists that line up with it, one per boss. Their keys reach the
+  export.
+- **`RandoListo2` is named for the first time.** The game ships two of these
+  sections and only one had ever been swept; the second had three names, all of
+  them a reader's rather than a row's. It now has its own store, its own
+  repository and **10 of its 15 rows named**, including both of its families:
+  the ten garden imports (name, flavour, effect, bonus) and the twenty-four
+  upgrades of one cavern (name, description, and two numbers per upgrade).
 - A new question in the developer list, for entries no route reaches -- nothing
   reads them, nothing names them, and every value is a number, so they cannot
   name themselves either. **68 entries across 8 ragged sections**, and it is the
@@ -52,7 +60,20 @@ names, `FILLER`, then 18 skill names; the game ships 29 classes, and the row is
 `class_not_out`. Corroborating a name against another table checks the
 membership and never the claim.
 
-Twenty-one of the 115 rows end unnamed and that is the honest figure: 20 that
-neither store names, and row 98, which carries only a reader's name. Six of them
-reach the developer list; the rest hold words and are this project's own
-unfinished work rather than a question for anyone else.
+Fifteen of `RANDOlist`'s 115 rows end unnamed, and five of `RandoListo2`'s 15.
+Six and three of those reach the developer list; the rest hold words or glyphs
+and are this project's own unfinished work rather than a question for anyone
+else.
+
+The naming was never a sweep, which is why a sweep was worth doing. Rows 0-80 of
+`RANDOlist` were named **81 of 81**, and past 80 the only rows with a name were
+the ten some repository reads by name. Nothing had been appended -- all the
+unnamed rows are byte-identical between 1.19 and 1.20d -- so the region was not
+hard, it was untouched. Working it produced nine names where the swept region
+had produced none that were not already there.
+
+`overrides/README.md`'s aggregate counts do not reproduce and were already stale
+before this branch: it says 93 override files and `tables/` 15, against 95 and
+16 measured on `main`. They are left alone rather than half-corrected, because
+the entry totals (`tables/` 624 against 2,118 counted here) are on a definition
+this branch could not reconstruct.

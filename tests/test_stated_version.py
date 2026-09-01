@@ -237,6 +237,7 @@ class TestNothingReadsTheSectionByRowNumber:
             and isinstance(node.slice, ast.Constant)
             and isinstance(node.slice.value, int)
             and not isinstance(node.slice.value, bool)
+            and not _is_own_sections(node.value)
         ]
         assert not literal_indexes, (
             f"{module} indexes something by the literal row number(s) "
@@ -276,6 +277,17 @@ class TestAcrossEveryArchivedCapture:
         # export key would produce: the archive would look clean because nothing
         # in it was opened.
         assert len(_archived_rando_lists()) > 40
+
+
+def _is_own_sections(value: ast.expr) -> bool:
+    """Whether a subscript is on the repository's own `sections` tuple.
+
+    `self.sections[0]` picks a section name out of a class attribute and is not
+    a row index. Excluded by name rather than by loosening the check, so the one
+    thing this test exists to catch -- a row reached by its position -- is still
+    caught everywhere else in the module.
+    """
+    return isinstance(value, ast.Attribute) and value.attr == "sections"
 
 
 def _archived_rando_lists() -> list[tuple[str, list[list[str]]]]:

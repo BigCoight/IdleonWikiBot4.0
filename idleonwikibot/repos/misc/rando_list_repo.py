@@ -1,14 +1,15 @@
-"""The RANDOlist section, with its names checked rather than assumed.
+"""The two RANDOlist sections, with their names checked rather than assumed.
 
-``RANDOlist`` is 115 unlabelled arrays whose meaning is purely positional.
-**Names carried as a positional list in code fail silently**: the game inserts a
-list, every later name points one entry to the left, and the wrong data is
-published under the right label.
+``RANDOlist`` is 115 unlabelled arrays and ``RandoListo2`` a further 15, both
+whose meaning is purely positional. **Names carried as a positional list in code
+fail silently**: the game inserts a list, every later name points one entry to
+the left, and the wrong data is published under the right label.
 
-Here the names live in ``overrides/tables/randolist.toml`` alongside a sample of the
-contents they were assigned to, and every name is verified on load. When an entry
-no longer matches its sample the repository searches for where that content went
-and says so, which turns a silent mislabelling into a fixable message.
+Here the names live in ``overrides/tables/`` -- one file per section, named by
+the repository names -- alongside a sample of the contents they were
+assigned to, and every name is verified on load. When an entry no longer matches
+its sample the repository searches for where that content went and says so,
+which turns a silent mislabelling into a fixable message.
 
 Matching is on overlap, not equality: between 2.35 and 1.19 sixteen lists had
 their contents edited in place while staying put, so an exact check would cry wolf
@@ -17,6 +18,7 @@ on every patch.
 
 from __future__ import annotations
 
+import typing
 from typing import Any
 
 from idleonwikibot.models.misc.rando_list import RandoList
@@ -30,10 +32,19 @@ MATCH_THRESHOLD = 0.5
 
 
 class RandoListRepo(Repository[RandoList]):
-    """Named access to the game's positional list-of-lists."""
+    """Named access to the game's positional list-of-lists.
+
+    The game ships two of these and they are the same problem twice, so the
+    section and the file naming it are class attributes rather than literals: a
+    second section needs a subclass and its own override file, and nothing else.
+    """
 
     sections = ("RANDOlist",)
     category = "Misc"
+
+    #: Override stem holding this section's names. One file per section, because
+    #: the names are unrelated and a single file would make an index ambiguous.
+    names_override: typing.ClassVar[str] = "randolist"
 
     def build(self) -> None:
         rows: list[list[str]] = self.section()
@@ -53,8 +64,13 @@ class RandoListRepo(Repository[RandoList]):
 
         self._verify(rows, names)
 
+    @property
+    def section_name(self) -> str:
+        """The section this repository names, for the messages a person reads."""
+        return next(iter(self.sections))
+
     def _names(self) -> dict[int, dict[str, Any]]:
-        entries = load("randolist").get("entry", [])
+        entries = load(self.names_override).get("entry", [])
         return {int(entry["index"]): entry for entry in entries}
 
     def _verify(self, rows: list[list[str]], names: dict[int, dict[str, Any]]) -> None:
@@ -72,15 +88,16 @@ class RandoListRepo(Repository[RandoList]):
             moved_to = _find(sample, rows)
             if moved_to is None:
                 self.version.problem(
-                    f"RANDOlist entry {name!r} (index {index}) no longer matches its "
-                    f"recorded sample {sample} and was not found elsewhere. It may "
-                    f"have been removed; check overrides/tables/randolist.toml."
+                    f"{self.section_name} entry {name!r} (index {index}) no longer "
+                    f"matches its recorded sample {sample} and was not found "
+                    f"elsewhere. It may have been removed; check "
+                    f"overrides/tables/{self.names_override}.toml."
                 )
             else:
                 self.version.problem(
-                    f"RANDOlist entry {name!r} moved from index {index} to "
+                    f"{self.section_name} entry {name!r} moved from index {index} to "
                     f"{moved_to}. Every name at or after {index} is now wrong. "
-                    f"Update overrides/tables/randolist.toml."
+                    f"Update overrides/tables/{self.names_override}.toml."
                 )
 
     # ------------------------------------------------------------------
