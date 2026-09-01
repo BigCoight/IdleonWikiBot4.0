@@ -1,19 +1,29 @@
-"""One NPC: what it is, what it says, and what it asks."""
+"""One NPC: what it is, what it says, what it asks, and where it stands."""
 
 from __future__ import annotations
 
 from idleonwikibot.models.base import Model
 from idleonwikibot.models.npc.dialogue import DialogueLine, Quest
 from idleonwikibot.models.npc.npc_head import NpcHead
+from idleonwikibot.models.npc.npc_place import NpcPlace
 
 
 class Npc(Model):
-    """An NPC, its whole script, and the quests inside it.
+    """An NPC, its whole script, the quests inside it, and the maps it is on.
 
     ``dialogue`` is every line in order and ``quests`` the ordered subset that
     are quests, joined to the script by `Quest.index`. Both views are kept
     because the wiki shows both: the script as a conversation, the quests as a
     table.
+
+    **There are two answers to where an NPC is and they are not interchangeable.**
+    ``head.location`` is what the wiki says, held by hand in
+    `overrides/tables/npc_heads.toml` and nowhere in the game's data; it is a
+    single string, it is missing for 30 of the 121 NPCs, and where it is present
+    it is the only record of a scrape nothing can regenerate. ``derived_maps``
+    is worked out here from the game's own data, one entry per map, empty where
+    nothing places the NPC. Neither corrects the other and neither is written
+    from the other: where they disagree the disagreement is the finding.
     """
 
     internal_name: str
@@ -21,6 +31,10 @@ class Npc(Model):
     head: NpcHead | None = None
     dialogue: list[DialogueLine] = []
     quests: list[Quest] = []
+    #: Every map the game's own data places this NPC in, each saying which
+    #: source placed it. Empty for an NPC nothing places, which is the right
+    #: answer for 9 of them and never a nearest guess.
+    derived_maps: list[NpcPlace] = []
 
     class Meta:
         match_on = "name"

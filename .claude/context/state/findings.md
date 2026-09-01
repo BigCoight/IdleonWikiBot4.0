@@ -403,3 +403,43 @@ lives in the historical record: `.claude/tasks/done/38-our-own-oracle.md` names
 line classifier had its newline escapes mangled, so the whole script failed to parse
 and the form silently fell back to a GET. `pytest`, `ruff` and `mypy` were all
 green over it. Nothing in this project tests a template's JavaScript.
+
+---
+
+## The game disagrees with itself about where five NPCs are (2026-09-01)
+
+**All five are the developer's own inconsistency and none is ours.** Found by
+joining `NpcRepo`'s declared location to the maps the game's own data places the
+NPC in. Printed in full by `reports/npc-placement.md`; here so nobody spends an
+afternoon "fixing" one.
+
+| NPC | Declared | The map it stands in |
+| --- | --- | --- |
+| Lord of the Hunt | `Trappers Folly` | `Trappers Folley` |
+| Telescope | `Where The Branches End` | `Where the Branches End` |
+| Secretkeeper | `Tutorial` | `TutorialA` |
+| Meel | `Secret` | `Meel's Crypt` |
+| Obol Altar | `Encroaching Forest Villas, YumYum Grotto` | `YumYum Grotto` |
+
+Two are spelling and case, one names a place loosely, one records a *kind* of
+place. The fifth is a field failing in the open: `Obol Altar` holds two
+locations comma-joined into one string, because a single string cannot hold what
+is true. **Nothing in the data says which spelling was meant**, so this project
+prints both and corrects neither -- pattern 4 applies with unusual force here,
+because either correction looks obviously right.
+
+**The brief called the declared field the game's word. It is the wiki's.** It
+lives in `overrides/tables/npc_heads.toml`, the surviving part of a scrape whose
+repository decision 3 dropped, and nothing can regenerate it. Pattern 3.
+
+**`MapSceneRepo.mainNpc` is not a census of NPCs**, though it reads like one.
+270 of its 327 rows carry a value; **159 are the game's padding `Z`**, and of the
+99 distinct values **20 are monster ids or `Nothing`** -- `steak`, `snailZ`,
+`w5a1`. It is the map's headline subject, and it places nothing. It does name 17
+NPCs no map file places, and it contradicts the map files for two more.
+
+**`MapSceneRepo` publishes `mainNpc: "Z"` for those 159 padded slots.** Its
+`_one` reads the game's `_` as blank and lets `Z` through, while `MapNameRepo`
+recognises `Z` as padding and drops the row. Not touched here -- it is another
+task's file and the rows are honestly padding either way -- but a reader joining
+the two will meet it.
