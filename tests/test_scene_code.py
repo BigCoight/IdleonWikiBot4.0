@@ -334,3 +334,39 @@ def test_a_list_that_is_not_asked_about_the_animation_is_not_a_size() -> None:
         )
     )
     assert find_actor_animation_growth(parse(source)) == {}
+
+
+def test_a_call_in_a_test_runs_and_is_read() -> None:
+    # The minifier packs whole runs of statements into an `if` condition --
+    # `GrasslandaTown` creates its three portals inside one 387 expressions
+    # long. A condition is always evaluated, so those calls always run.
+    source = bundle(
+        scene(
+            "Hs",
+            3,
+            "if(c.createRecycledActor(c.getActorType(47),3,234,2),"
+            '"On"==p._customBlock_eventStatus()){c.getActor(1).setX(9)}',
+        )
+    )
+    assert find_scene_creations(parse(source)) == {
+        3: (Creation(type_id=47, x=3.0, y=234.0),)
+    }
+
+
+def test_a_call_in_a_branch_is_refused() -> None:
+    source = bundle(
+        scene(
+            "Hs",
+            3,
+            'if("On"==p._customBlock_eventStatus())'
+            "{c.createRecycledActor(c.getActorType(47),3,234,2)}",
+        )
+    )
+    assert find_scene_creations(parse(source)) == {}
+
+
+def test_the_left_of_an_and_runs_and_the_right_does_not() -> None:
+    left = bundle(scene("Hs", 3, "c.getActor(11).disableActorDrawing()&&x"))
+    right = bundle(scene("Hs", 4, "x&&c.getActor(11).disableActorDrawing()"))
+    assert arranged(left)[3][11].drawn is False
+    assert arranged(right)[4][11].drawn is True

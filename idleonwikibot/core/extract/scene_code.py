@@ -736,29 +736,42 @@ def _one_edit(node: Node) -> tuple[int, int, str, tuple[float, ...], bool] | Non
 def _unconditional(node: Node) -> bool:
     """Whether this call runs every time its handler does.
 
-    A call inside an ``if`` or a ternary runs only in the state the game was in.
-    The minified bundle writes both as ``a && b()`` and ``a ? b() : c()`` as
-    often as it writes a statement, so the test is on the shape rather than on
-    the keyword.
+    **Which side of the branch matters, and it is easy to get wrong.** A test is
+    always evaluated; only what hangs off it is conditional. The minifier leans
+    on that hard: `GrasslandaTown` creates its three portals inside an ``if``
+    whose condition is a sequence of **387 expressions**, the last of which is
+    the actual test::
+
+        if (..., createRecycledActor(getActorType(47), 3, 234, 2), ...,
+            "On" == eventStatus() && 0 == CurrentMap) { ... }
+
+    Those portals run every time. Treating the whole ``if`` as a guard, which is
+    what this did first, refused them and left every map without a way out of
+    it.
+
+    So the walk asks which child it came up through: the condition of an ``if``
+    or a ternary, or the left of an ``&&``, is on the always-run side; the body,
+    either arm, or the right of an ``&&`` is not. A loop is refused outright --
+    its body may run no times at all.
     """
     up: Node | None = node
     while up is not None:
-        if up.type == "pair":
-            return True  # Reached the handler without passing a branch.
-        if up.type in (
-            "if_statement",
-            "ternary_expression",
-            "switch_statement",
-            "for_statement",
-            "while_statement",
-        ):
-            return False
-        if up.type == "binary_expression":
-            operator = up.child_by_field_name("operator")
-            # `a && b()` is an if, spelled short.
-            if operator is not None and _text(operator) in ("&&", "||"):
+        parent = up.parent
+        if parent is None or parent.type == "pair":
+            return True  # Reached the handler without hanging off a test.
+        if parent.type in ("if_statement", "ternary_expression"):
+            condition = parent.child_by_field_name("condition")
+            if condition is None or condition.id != up.id:
                 return False
-        up = up.parent
+        elif parent.type in ("for_statement", "while_statement", "switch_statement"):
+            return False
+        elif parent.type == "binary_expression":
+            operator = parent.child_by_field_name("operator")
+            if operator is not None and _text(operator) in ("&&", "||"):
+                left = parent.child_by_field_name("left")
+                if left is None or left.id != up.id:
+                    return False
+        up = parent
     return True
 
 
