@@ -186,6 +186,7 @@ def _maps(
     table = read_scenes(_read(gathered, pak, SCENE_TABLE))
     names = {one.id: one.name for one in table}
     backgrounds = _backgrounds_by_name(gathered.backgrounds, destination)
+    numbers = _map_numbers(destination)
     decoded: list[dict[str, Any]] = []
     problems: dict[str, str] = {}
     for asset in sorted(_map_files(gathered.assets), key=lambda one: one.id):
@@ -201,6 +202,7 @@ def _maps(
                 gathered.animation_growth,
                 gathered.creations,
                 backgrounds,
+                numbers,
             )
         except BROKEN as error:
             problems[asset.id] = f"{type(error).__name__}: {error}"
@@ -236,6 +238,24 @@ def _backgrounds_by_name(backgrounds: dict[int, int], destination: Path) -> dict
         for index, one in enumerate(names)
         if index in backgrounds
     }
+
+
+def _map_numbers(destination: Path) -> dict[str, int]:
+    """``map name -> the number the game's own code calls it by``.
+
+    `MapName` is that numbering, one name per position, and the section pass has
+    written it by the time this runs.
+    """
+    path = destination / "MapName.json"
+    if not path.is_file():
+        return {}
+    try:
+        names = json.loads(path.read_text(encoding="utf-8"))
+    except (OSError, json.JSONDecodeError):
+        return {}
+    if not isinstance(names, list):
+        return {}
+    return {str(one): index for index, one in enumerate(names)}
 
 
 def _map_files(assets: list[Asset]) -> list[Asset]:
@@ -284,6 +304,9 @@ def _map_payload(
         # The parallax picture the map hangs on its `StaticBG`, from the
         # same source as the ground and named the same way.
         "backgroundFromCode": found.background,
+        # The number the game's own code calls this map by, which is not
+        # its scene id: `GrasslandaTown` is scene 3 and map 0.
+        "number": found.number,
         "backdrop": (
             None
             if found.backdrop is None
@@ -383,6 +406,9 @@ def _created_payload(one: Any, art: dict[int, Any]) -> dict[str, Any]:
         "x": one.x,
         "y": one.y,
         "settings": list(one.parameters),
+        # Named for its source, as the placed actors' animation is: the
+        # scene writes the picture into an attribute just before making it.
+        "animationFromCode": one.animation,
     }
 
 

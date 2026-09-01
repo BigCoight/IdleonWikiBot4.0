@@ -278,6 +278,11 @@ class Map:
     #: mentions any of it. ``None`` where no group names this map.
     background: int | None = None
     created: tuple[Creation, ...] = ()
+    #: The number the game's own code calls this map by, which is **not**
+    #: :attr:`id`: `GrasslandaTown` is scene 3 and map 0. `MapName` is that
+    #: numbering, and the behaviours that decide a sky or a portal's colour
+    #: test it rather than the scene id.
+    number: int | None = None
 
     @property
     def resolved(self) -> int:
@@ -301,6 +306,7 @@ def read_map(
     animation_growth: dict[int, dict[str, tuple[float, float]]] | None = None,
     creations: dict[int, tuple[Creation, ...]] | None = None,
     backgrounds: dict[str, int] | None = None,
+    numbers: dict[str, int] | None = None,
 ) -> Map:
     """Decode one ``scene-<id>.mbs``.
 
@@ -347,6 +353,7 @@ def read_map(
         backdrop=_backdrop(root["layers"] or []),
         platform=(platforms or {}).get(root["id"]),
         background=(backgrounds or {}).get(root["name"]),
+        number=(numbers or {}).get(root["name"]),
         layers=tuple(_layer(one) for one in root["layers"] or [] if _is_layer(one)),
         actors=tuple(
             _actor(

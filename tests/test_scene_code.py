@@ -9,6 +9,7 @@ from idleonwikibot.core.extract.scene_code import (
     find_actor_animation_growth,
     find_actor_growth,
     find_map_backgrounds,
+    find_portal_pictures,
     find_scene_animations,
     find_scene_arrangement,
     find_scene_creations,
@@ -414,3 +415,57 @@ def test_a_size_guarded_against_one_name_is_the_type_s() -> None:
         )
     )
     assert find_actor_growth(parse(source)) == {83: (2.0, 2.0)}
+
+
+def test_a_created_actor_shows_the_picture_the_scene_names() -> None:
+    # `GrasslandaTown` writes "Smile" into the attribute and then makes a
+    # `Scenery3`; drawing that one as its sprite's default put a campfire on a
+    # map that has none.
+    source = bundle(
+        scene(
+            "Hs",
+            3,
+            'a.engine.gameAttributes.h.DummyText3="Smile",'
+            "c.createRecycledActor(c.getActorType(672),188,71,1)",
+        )
+    )
+    assert find_scene_creations(parse(source))[3][0].animation == "Smile"
+
+
+def test_the_picture_names_one_actor_and_not_the_next() -> None:
+    # The attribute is not cleared by the game -- the new actor reads it as it
+    # starts -- so a type that does not read it would inherit whatever the last
+    # one was told.
+    source = bundle(
+        scene(
+            "Hs",
+            3,
+            'a.engine.gameAttributes.h.DummyText3="Smile",'
+            "c.createRecycledActor(c.getActorType(672),188,71,1),"
+            "c.createRecycledActor(c.getActorType(47),3,234,2)",
+        )
+    )
+    made = find_scene_creations(parse(source))[3]
+    assert [one.animation for one in made] == ["Smile", ""]
+
+
+def test_a_portal_takes_its_colour_from_its_map_and_its_own_id() -> None:
+    # `GrasslandaTown` is map 0 and its portal 0 is orange where its others are
+    # green, so drawing them all as the sprite's default paints one wrongly.
+    source = bundle(
+        actor_behaviour(
+            "Qa",
+            47,
+            "50>a.engine.getGameAttribute('CurrentMap')?"
+            "0==a.engine.getGameAttribute('CurrentMap')&&0==this._PortalID?"
+            'this.actor.setAnimation("orange"):this.actor.setAnimation("green"):'
+            "100>a.engine.getGameAttribute('CurrentMap')?"
+            'this.actor.setAnimation("blue"):this.actor.setAnimation("red")',
+        )
+    )
+    found = find_portal_pictures(parse(source), maps=120)
+    assert found[(0, 0)] == "orange"
+    assert found[(0, 1)] == "green"
+    assert found[(20, 0)] == "green"
+    assert found[(60, 0)] == "blue"
+    assert found[(110, 0)] == "red"
