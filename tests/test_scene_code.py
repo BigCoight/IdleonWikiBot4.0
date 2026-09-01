@@ -4,7 +4,9 @@ from __future__ import annotations
 
 from idleonwikibot.core.extract.locate import parse
 from idleonwikibot.core.extract.scene_code import (
+    Arrangement,
     find_scene_animations,
+    find_scene_arrangement,
     find_scene_platforms,
 )
 
@@ -157,3 +159,77 @@ def test_a_comparison_is_not_an_assignment() -> None:
         scene("Hs", 3, 'if(13==a.engine.getGameAttribute("Platforms")[1]){}')
     )
     assert find_scene_platforms(parse(source)) == {}
+
+
+def arranged(source: bytes) -> dict[int, dict[int, Arrangement]]:
+    return find_scene_arrangement(parse(source))
+
+
+def elsewhere(alias: str, identifier: int, statements: str) -> str:
+    """A scene whose statements sit in a handler that is not ``init``."""
+    return (
+        f'{alias}.__name__="scripts.SceneEvents_{identifier}",'
+        f"{alias}.prototype=E(ea.prototype,"
+        f"{{_event_Drawing:function(){{{statements}}}}});"
+    )
+
+
+def test_the_code_moves_an_actor_the_file_placed() -> None:
+    source = bundle(scene("Hs", 3, "c.getActor(14).setX(212),c.getActor(14).setY(374)"))
+    one = arranged(source)[3][14]
+    assert (one.x, one.y) == (212.0, 374.0)
+
+
+def test_a_growTo_reads_its_factors_and_not_its_duration() -> None:
+    # `growTo(2, 2, .3, t.linear)` -- how long the change takes and how it eases
+    # follow the two factors, and neither is a size.
+    source = bundle(scene("Hs", 3, "c.getActor(9).growTo(2,2,.3,t.linear)"))
+    one = arranged(source)[3][9]
+    assert (one.grow_x, one.grow_y) == (2.0, 2.0)
+
+
+def test_a_negative_factor_is_kept_because_it_is_a_flip() -> None:
+    source = bundle(scene("Hs", 3, "c.getActor(9).growTo(-2,2,0)"))
+    assert arranged(source)[3][9].grow_x == -2.0
+
+
+def test_an_actor_is_read_where_it_is_the_argument_rather_than_the_subject() -> None:
+    # `c.recycleActor(c.getActor(31))`, which is how the game writes this one.
+    source = bundle(scene("Hs", 3, "c.recycleActor(c.getActor(31))"))
+    one = arranged(source)[3][31]
+    assert one.drawn is False
+    assert one.removed == "recycleActor"
+
+
+def test_a_removal_inside_a_branch_is_a_candidate_and_not_a_fact() -> None:
+    # 51 of the 55 actors an init hides are hidden conditionally, so applying
+    # them all empties maps of furniture a player can see.
+    source = bundle(
+        scene("Hs", 3, "a.engine.getGameAttribute('X')&&c.getActor(11).disableActorDrawing()")
+    )
+    one = arranged(source)[3][11]
+    assert one.drawn is True
+    assert one.removed_maybe == "disableActorDrawing"
+
+
+def test_a_call_outside_init_is_animation_and_not_layout() -> None:
+    source = bundle(elsewhere("Hs", 3, "c.getActor(14).setY(374)"))
+    assert arranged(source) == {}
+
+
+def test_where_a_reordering_was_said_is_kept_so_the_order_survives() -> None:
+    # Each sendToBack puts that actor behind everything at the moment it runs,
+    # so of two the later call ends up further back.
+    source = bundle(scene("Hs", 3, "c.getActor(4).sendToBack(),c.getActor(9).sendToBack()"))
+    found_ = arranged(source)[3]
+    assert found_[4].to_back and found_[9].to_back
+    assert found_[9].ordered_at > found_[4].ordered_at
+
+
+def test_a_value_the_game_works_out_while_it_runs_is_refused() -> None:
+    # `setZIndex(getGameAttribute("OriginPixelActor")[0].getZIndex())` -- all 13
+    # of the bundle's setZIndex calls take a value this cannot know.
+    source = bundle(
+        scene("Hs", 3, 'c.getActor(2).setZIndex(a.engine.getGameAttribute("O")[0].getZIndex())')
+    )
+    assert arranged(source) == {}

@@ -5,7 +5,7 @@
 | Map | Ground | Actors | Named by its code | On a default | Regions |
 | --- | --- | ---: | ---: | ---: | ---: |
 | `GrasslandaTown` | `Plat13.png` | 17 | 13 | 2 | 13 |
-| `zDesertaTown` | `Plat27.png` | 19 | 15 | 3 | 16 |
+| `zDesertaTown` | `Plat27.png` | 19 | 15 | 1 | 16 |
 | `ySnowaTown` | `Plat55.png` | 21 | 19 | 1 | 20 |
 | `xSpaceaaTown` | `Plat106.png` | 21 | 9 | 1 | 11 |
 | `wLavaaTown` | `Plat126.png` | 25 | 23 | 1 | 15 |
@@ -30,6 +30,30 @@
 ### From the game's code: the ground
 
 `Plat13.png`, which is what the map's own behaviour names it. The map file says nothing about the ground at all.
+
+### Not from the file: how the map arranges itself
+
+`setAnimation` is one of ten calls a map's `init` makes on an actor its file placed. The others move it, resize it, stop it on a frame, take it out of the picture, or change where it sits in the draw order -- and a picture built from the file alone gets every one of them wrong. Only `init` is followed: the same calls elsewhere run while the game is played and are animation rather than layout.
+
+| | |
+| --- | ---: |
+| actors the map's `init` rearranges | 7 |
+| actors it takes out of the picture | 0 |
+| actors it stops on a chosen frame | 0 |
+
+| Actor | What its `init` does |
+| --- | --- |
+| `Scenery 11` | grown by (2, 2) |
+| `Scenery 2` | grown by (2, 2) |
+| `Scenery 3` | moved to (131, 325), grown by (2, 2) |
+| `Scenery 4` | grown by (2, 2) |
+| `Scenery 5` | grown by (2, 2) |
+| `Scenery 7` | grown by (2, 2) |
+| `StaticBG 13` | moved to (0, -150), sent to the back |
+
+### Taken out by the map's own code
+
+Nothing. Every actor the file lists survives its `init`.
 
 ### Not from the file: which picture each actor shows
 
@@ -80,7 +104,7 @@ Nothing. Every actor the file lists is in the picture.
 
 ### Placed from the file
 
-- **19 of 19 actors**, each at the `x` and `y` its record states, at its own scale and angle.
+- **17 of 19 actors**, each at the `x` and `y` its record states, at its own scale and angle.
 - **3 layers**, drawn back to front by the `order` each one states; 0 of them draw a background picture.
 - **16 of 16 regions**, outlined where their points put them.
 - the colour behind everything, from the map's own backdrop.
@@ -88,6 +112,35 @@ Nothing. Every actor the file lists is in the picture.
 ### From the game's code: the ground
 
 `Plat27.png`, which is what the map's own behaviour names it. The map file says nothing about the ground at all.
+
+### Not from the file: how the map arranges itself
+
+`setAnimation` is one of ten calls a map's `init` makes on an actor its file placed. The others move it, resize it, stop it on a frame, take it out of the picture, or change where it sits in the draw order -- and a picture built from the file alone gets every one of them wrong. Only `init` is followed: the same calls elsewhere run while the game is played and are animation rather than layout.
+
+| | |
+| --- | ---: |
+| actors the map's `init` rearranges | 7 |
+| actors it takes out of the picture | 2 |
+| actors it stops on a chosen frame | 2 |
+
+| Actor | What its `init` does |
+| --- | --- |
+| `Scenery 11` | grown by (2, 2) |
+| `Scenery 3` | grown by (2, 2) |
+| `Scenery 5` | grown by (2, 2) |
+| `Scenery 9` | grown by (2, 2) |
+| `Scenery2 21` | stopped on frame 0 |
+| `Scenery2 22` | stopped on frame 0 |
+| `StaticBG 13` | moved to (263, -240), sent to the back |
+
+### Taken out by the map's own code
+
+These are in the map file and a player never sees them: the map hides or recycles them as it loads. They are absent from the picture **on purpose**, which is a different thing from an actor this could not draw.
+
+| Actor | Which call |
+| --- | --- |
+| `Scenery 1` | `disableActorDrawing` |
+| `Scenery 2` | `disableActorDrawing` |
 
 ### Not from the file: which picture each actor shows
 
@@ -97,20 +150,14 @@ An actor instance names an actor type and nothing else. The picture comes from t
 | --- | ---: |
 | named outright by the map's code | 15 |
 | named twice, because the call is conditional | 0 |
-| nothing names one, so the sprite's default is drawn | 2 |
-| named something this actor's sprite has not got | 1 |
-
-A scene can call `getActor(n)` on an actor it makes while it runs rather than one the map file placed, so a name can arrive for something else. These are drawn as their default instead:
-
-- `Scenery 2` -- named `DesFurn`, which its sprite has not got
+| nothing names one, so the sprite's default is drawn | 1 |
+| named something this actor's sprite has not got | 0 |
 
 | Actor | Drawn as |
 | --- | --- |
 | `StaticBG 13` | `6` |
 | `Backgrounds 14` | `Plat27.png` |
 | `NPCs 10` | `Obol_Altar` |
-| `Scenery 1` | `Sewer` |
-| `Scenery 2` | `Sewer` |
 | `Scenery 3` | `DesAnv` |
 | `Scenery 5` | `DesShop` |
 | `Scenery 9` | `Obols` |
@@ -149,6 +196,38 @@ Nothing. Every actor the file lists is in the picture.
 
 `Plat55.png`, which is what the map's own behaviour names it. The map file says nothing about the ground at all.
 
+### Not from the file: how the map arranges itself
+
+`setAnimation` is one of ten calls a map's `init` makes on an actor its file placed. The others move it, resize it, stop it on a frame, take it out of the picture, or change where it sits in the draw order -- and a picture built from the file alone gets every one of them wrong. Only `init` is followed: the same calls elsewhere run while the game is played and are animation rather than layout.
+
+| | |
+| --- | ---: |
+| actors the map's `init` rearranges | 15 |
+| actors it takes out of the picture | 0 |
+| actors it stops on a chosen frame | 1 |
+
+| Actor | What its `init` does |
+| --- | --- |
+| `Scenery 10` | grown by (2, 2) |
+| `Scenery 11` | grown by (2, 2) |
+| `Scenery 12` | grown by (2, 2) |
+| `Scenery 13` | grown by (2, 2) |
+| `Scenery 14` | grown by (2, 2) |
+| `Scenery 16` | grown by (2, 2) |
+| `Scenery 18` | grown by (2, 2), stopped on frame 1 |
+| `Scenery 4` | grown by (2, 2) |
+| `Scenery 5` | grown by (2, 2) |
+| `Scenery 8` | grown by (2, 2) |
+| `Scenery 9` | grown by (2, 2) |
+| `Scenery2 15` | grown by (2, 2) |
+| `Scenery2 17` | grown by (2, 2) |
+| `Scenery2 19` | grown by (2, 2) |
+| `StaticBG 2` | sent to the back |
+
+### Taken out by the map's own code
+
+Nothing. Every actor the file lists survives its `init`.
+
 ### Not from the file: which picture each actor shows
 
 An actor instance names an actor type and nothing else. The picture comes from the map's own compiled behaviour -- `c.getActor(7).setAnimation("Furnace")` -- which is a different source and is counted as one.
@@ -162,8 +241,8 @@ An actor instance names an actor type and nothing else. The picture comes from t
 
 | Actor | Drawn as |
 | --- | --- |
-| `Backgrounds 1` | `Plat55.png` |
 | `StaticBG 2` | `6` |
+| `Backgrounds 1` | `Plat55.png` |
 | `NPCs 3` | `Hoggindaz` |
 | `Scenery 4` | `Chest` |
 | `Scenery 5` | `Shop` |
@@ -207,6 +286,39 @@ Nothing. Every actor the file lists is in the picture.
 
 `Plat106.png`, which is what the map's own behaviour names it. The map file says nothing about the ground at all.
 
+### Not from the file: how the map arranges itself
+
+`setAnimation` is one of ten calls a map's `init` makes on an actor its file placed. The others move it, resize it, stop it on a frame, take it out of the picture, or change where it sits in the draw order -- and a picture built from the file alone gets every one of them wrong. Only `init` is followed: the same calls elsewhere run while the game is played and are animation rather than layout.
+
+| | |
+| --- | ---: |
+| actors the map's `init` rearranges | 16 |
+| actors it takes out of the picture | 0 |
+| actors it stops on a chosen frame | 0 |
+
+| Actor | What its `init` does |
+| --- | --- |
+| `Scenery 10` | grown by (2, 2) |
+| `Scenery 11` | grown by (2, 2) |
+| `Scenery 12` | grown by (2, 2) |
+| `Scenery 13` | grown by (2, 2) |
+| `Scenery 14` | grown by (2, 2), sent to the back |
+| `Scenery 15` | grown by (2, 2) |
+| `Scenery 16` | grown by (2, 2) |
+| `Scenery 17` | grown by (2, 2) |
+| `Scenery 3` | grown by (2, 2) |
+| `Scenery 4` | grown by (2, 2) |
+| `Scenery 5` | grown by (2, 2) |
+| `Scenery 6` | grown by (2, 2) |
+| `Scenery 7` | grown by (2, 2) |
+| `Scenery 8` | grown by (2, 2) |
+| `Scenery 9` | grown by (2, 2) |
+| `StaticBG 2` | sent to the back |
+
+### Taken out by the map's own code
+
+Nothing. Every actor the file lists survives its `init`.
+
 ### Not from the file: which picture each actor shows
 
 An actor instance names an actor type and nothing else. The picture comes from the map's own compiled behaviour -- `c.getActor(7).setAnimation("Furnace")` -- which is a different source and is counted as one.
@@ -233,8 +345,9 @@ The conditional ones are drawn as the first candidate and the other is listed. W
 
 | Actor | Drawn as |
 | --- | --- |
-| `Backgrounds 1` | `Plat106.png` |
 | `StaticBG 2` | `6` |
+| `Backgrounds 1` | `Plat106.png` |
+| `Scenery 14` | `PetNest` |
 | `Scenery 3` | `Kitchen` |
 | `Scenery 4` | `Kitchen` |
 | `Scenery 5` | `Kitchen` |
@@ -246,7 +359,6 @@ The conditional ones are drawn as the first candidate and the other is listed. W
 | `Scenery 11` | `Kitchen` |
 | `Scenery 12` | `Kitchen` |
 | `Scenery 13` | `Menu` |
-| `Scenery 14` | `PetNest` |
 | `Scenery 15` | `Lab` |
 | `Scenery 16` | `Shop4` |
 | `Scenery 17` | `Chest` |
@@ -278,6 +390,27 @@ Nothing. Every actor the file lists is in the picture.
 
 `Plat126.png`, which is what the map's own behaviour names it. The map file says nothing about the ground at all.
 
+### Not from the file: how the map arranges itself
+
+`setAnimation` is one of ten calls a map's `init` makes on an actor its file placed. The others move it, resize it, stop it on a frame, take it out of the picture, or change where it sits in the draw order -- and a picture built from the file alone gets every one of them wrong. Only `init` is followed: the same calls elsewhere run while the game is played and are animation rather than layout.
+
+| | |
+| --- | ---: |
+| actors the map's `init` rearranges | 4 |
+| actors it takes out of the picture | 0 |
+| actors it stops on a chosen frame | 1 |
+
+| Actor | What its `init` does |
+| --- | --- |
+| `Scenery 3` | grown by (15.75, 1), stopped on frame 1 |
+| `Scenery 5` | grown by (2, 2) |
+| `Scenery2 14` | sent to the back |
+| `StaticBG 2` | sent to the back |
+
+### Taken out by the map's own code
+
+Nothing. Every actor the file lists survives its `init`.
+
 ### Not from the file: which picture each actor shows
 
 An actor instance names an actor type and nothing else. The picture comes from the map's own compiled behaviour -- `c.getActor(7).setAnimation("Furnace")` -- which is a different source and is counted as one.
@@ -291,8 +424,9 @@ An actor instance names an actor type and nothing else. The picture comes from t
 
 | Actor | Drawn as |
 | --- | --- |
-| `Backgrounds 1` | `Plat126.png` |
 | `StaticBG 2` | `6` |
+| `Backgrounds 1` | `Plat126.png` |
+| `Scenery2 14` | `Volcane` |
 | `Scenery 3` | `Waterline` |
 | `Scenery2 4` | `Map` |
 | `Scenery 5` | `Chest` |
@@ -304,7 +438,6 @@ An actor instance names an actor type and nothing else. The picture comes from t
 | `Scenery2 11` | `Volcane` |
 | `Scenery2 12` | `Volcane` |
 | `Scenery2 13` | `Volcane` |
-| `Scenery2 14` | `Volcane` |
 | `Scenery2 15` | `Volcane` |
 | `Scenery2 16` | `Volcane` |
 | `Scenery2 17` | `Volcane` |
@@ -340,6 +473,33 @@ Nothing. Every actor the file lists is in the picture.
 
 `Plat153.png`, which is what the map's own behaviour names it. The map file says nothing about the ground at all.
 
+### Not from the file: how the map arranges itself
+
+`setAnimation` is one of ten calls a map's `init` makes on an actor its file placed. The others move it, resize it, stop it on a frame, take it out of the picture, or change where it sits in the draw order -- and a picture built from the file alone gets every one of them wrong. Only `init` is followed: the same calls elsewhere run while the game is played and are animation rather than layout.
+
+| | |
+| --- | ---: |
+| actors the map's `init` rearranges | 10 |
+| actors it takes out of the picture | 0 |
+| actors it stops on a chosen frame | 0 |
+
+| Actor | What its `init` does |
+| --- | --- |
+| `Scenery 5` | grown by (2, 2) |
+| `Scenery2 15` | moved to (161, 770) |
+| `Scenery2 16` | moved to (208, 769) |
+| `Scenery2 17` | moved to (243, 769) |
+| `Scenery2 18` | moved to (279, 769) |
+| `Scenery2 19` | moved to (316, 769) |
+| `Scenery2 20` | moved to (350, 769) |
+| `Scenery2 21` | moved to (390, 769) |
+| `Scenery2 24` | moved to (428, 769) |
+| `StaticBG 2` | moved to (0, 47), sent to the back |
+
+### Taken out by the map's own code
+
+Nothing. Every actor the file lists survives its `init`.
+
 ### Not from the file: which picture each actor shows
 
 An actor instance names an actor type and nothing else. The picture comes from the map's own compiled behaviour -- `c.getActor(7).setAnimation("Furnace")` -- which is a different source and is counted as one.
@@ -353,8 +513,8 @@ An actor instance names an actor type and nothing else. The picture comes from t
 
 | Actor | Drawn as |
 | --- | --- |
-| `Backgrounds 1` | `Plat153.png` |
 | `StaticBG 2` | `6` |
+| `Backgrounds 1` | `Plat153.png` |
 | `Scenery 5` | `Chest` |
 | `Scenery2 9` | `Compost` |
 | `Scenery2 10` | `Stall` |
@@ -397,6 +557,26 @@ Nothing. Every actor the file lists is in the picture.
 
 `Plat179.png`, which is what the map's own behaviour names it. The map file says nothing about the ground at all.
 
+### Not from the file: how the map arranges itself
+
+`setAnimation` is one of ten calls a map's `init` makes on an actor its file placed. The others move it, resize it, stop it on a frame, take it out of the picture, or change where it sits in the draw order -- and a picture built from the file alone gets every one of them wrong. Only `init` is followed: the same calls elsewhere run while the game is played and are animation rather than layout.
+
+| | |
+| --- | ---: |
+| actors the map's `init` rearranges | 3 |
+| actors it takes out of the picture | 0 |
+| actors it stops on a chosen frame | 0 |
+
+| Actor | What its `init` does |
+| --- | --- |
+| `Scenery 4` | grown by (2, 2) |
+| `Scenery3 3` | grown by (2, 2) |
+| `StaticBG 2` | moved to (0, -15), sent to the back |
+
+### Taken out by the map's own code
+
+Nothing. Every actor the file lists survives its `init`.
+
 ### Not from the file: which picture each actor shows
 
 An actor instance names an actor type and nothing else. The picture comes from the map's own compiled behaviour -- `c.getActor(7).setAnimation("Furnace")` -- which is a different source and is counted as one.
@@ -410,8 +590,8 @@ An actor instance names an actor type and nothing else. The picture comes from t
 
 | Actor | Drawn as |
 | --- | --- |
-| `Backgrounds 1` | `Plat179.png` |
 | `StaticBG 2` | `6` |
+| `Backgrounds 1` | `Plat179.png` |
 | `Scenery3 3` | `Shoppy7` |
 | `Scenery 4` | `Chest` |
 | `NPCs 5` | `Humble_Hugh` |

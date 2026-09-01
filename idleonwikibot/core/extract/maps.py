@@ -33,6 +33,7 @@ from typing import Any
 from idleonwikibot.core.extract.mbs import TYPE_KEY, MbsError, read_mbs
 from idleonwikibot.core.extract.mbs_resources import Art
 from idleonwikibot.core.extract.mbs_types import Typedefs
+from idleonwikibot.core.extract.scene_code import Arrangement
 
 #: The root type of a ``scene-<id>.mbs``.
 SCENE = "MbsScene"
@@ -79,6 +80,13 @@ class Actor:
     #: one; more than one where the call that names it is conditional, and both
     #: are kept because the game chooses between them while it runs.
     animations: tuple[str, ...] = ()
+    #: What the map's own ``init`` does to this instance as the map loads: moves
+    #: it, resizes it, stops it on a frame, takes it out of the picture, changes
+    #: where it sits in the draw order. ``None`` where nothing reaches it. The
+    #: same **different source** as :attr:`animations`, kept apart from the
+    #: file's own fields for the same reason -- the file's ``x`` stays what the
+    #: file says even where the code moves the actor somewhere else.
+    arrangement: Arrangement | None = None
 
     @property
     def resolved(self) -> bool:
@@ -88,6 +96,49 @@ class Actor:
     def settled(self) -> bool:
         """Whether exactly one animation is named for this instance."""
         return len(self.animations) == 1
+
+    @property
+    def placed_x(self) -> float:
+        """Where the actor is once its map's ``init`` has run.
+
+        The file's position is a starting value, and 173 actors have it
+        overwritten before a player ever sees the map.
+        """
+        if self.arrangement is not None and self.arrangement.x is not None:
+            return self.arrangement.x
+        return float(self.x)
+
+    @property
+    def placed_y(self) -> float:
+        """As :attr:`placed_x`, for the 256 the code moves vertically."""
+        if self.arrangement is not None and self.arrangement.y is not None:
+            return self.arrangement.y
+        return float(self.y)
+
+    @property
+    def grown_x(self) -> float:
+        """The file's own scale and whatever ``growTo`` does to it, together.
+
+        A negative result is a flip rather than a negative size; whoever draws
+        it has to mirror the frame and use the size.
+        """
+        grow = 1.0 if self.arrangement is None else self.arrangement.grow_x
+        return self.scale_x * grow
+
+    @property
+    def grown_y(self) -> float:
+        """As :attr:`grown_x`."""
+        grow = 1.0 if self.arrangement is None else self.arrangement.grow_y
+        return self.scale_y * grow
+
+    @property
+    def visible(self) -> bool:
+        """Whether a player arriving on this map sees this actor at all.
+
+        55 actors are hidden or recycled by their map's ``init``. Drawing them
+        puts furniture in a picture that the game does not show.
+        """
+        return self.arrangement is None or self.arrangement.drawn
 
 
 @dataclass(frozen=True, slots=True)
@@ -216,6 +267,7 @@ def read_map(
     art: dict[int, Art],
     shown: dict[int, dict[int, tuple[str, ...]]] | None = None,
     platforms: dict[int, int] | None = None,
+    arranged: dict[int, dict[int, Arrangement]] | None = None,
 ) -> Map:
     """Decode one ``scene-<id>.mbs``.
 
@@ -233,6 +285,10 @@ def read_map(
             says.
         platforms: ``scene id -> terrain picture number``, from the same place
             and keyed the same way.
+        arranged: ``scene id -> instance id -> what that map's ``init`` does to
+            it``, from the same place and keyed the same way. Omit it and every
+            actor comes back where the file puts it, at the file's size, drawn
+            -- which is what the file alone says and is not what a player sees.
 
     Raises:
         MbsError: If the file is not a scene, or cannot be read.
@@ -259,7 +315,12 @@ def read_map(
         platform=(platforms or {}).get(root["id"]),
         layers=tuple(_layer(one) for one in root["layers"] or [] if _is_layer(one)),
         actors=tuple(
-            _actor(one, art, (shown or {}).get(root["id"], {}))
+            _actor(
+                one,
+                art,
+                (shown or {}).get(root["id"], {}),
+                (arranged or {}).get(root["id"], {}),
+            )
             for one in root["actorInstances"] or []
         ),
         regions=tuple(_region(one) for one in root["regions"] or []),
@@ -298,7 +359,10 @@ def _layer(one: dict[str, Any]) -> Layer:
 
 
 def _actor(
-    one: dict[str, Any], art: dict[int, Art], shown: dict[int, tuple[str, ...]]
+    one: dict[str, Any],
+    art: dict[int, Art],
+    shown: dict[int, tuple[str, ...]],
+    arranged: dict[int, Arrangement],
 ) -> Actor:
     drawn = art.get(one["id"])
     return Actor(
@@ -318,6 +382,7 @@ def _actor(
         sprite_id=None if drawn is None else drawn.sprite_id,
         sprite_name="" if drawn is None else drawn.sprite_name,
         animations=shown.get(one["aid"], ()),
+        arrangement=arranged.get(one["aid"]),
     )
 
 

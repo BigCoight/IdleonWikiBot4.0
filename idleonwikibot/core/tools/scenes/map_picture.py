@@ -8,13 +8,29 @@ background each layer draws and in what order; every actor's position, scale,
 angle, layer and order within that layer; every region's outline. All of it is
 read at the address the engine's own type declarations put it at.
 
-**An actor's position is its origin, not its corner.** Each animation declares an
-``originX``/``originY``, and it is where the actor's stated position sits *inside*
-the frame -- half the width and the full height for most things that stand on the
-ground. Pasting the frame's corner there instead puts every actor up and to the
-left of where it belongs, by a different amount per sprite, and the result is a
-map whose furniture floats: it looks like a rendering problem and it is a
-placement one.
+**Where an actor stands** is three things together, and getting two of them
+right still puts the furniture in the wrong place::
+
+    left = x + origin0X - originX - (grow - 1) * width / 2
+
+The actor's own point is its stated position plus the origin of its sprite's
+**default** animation; whatever animation is shown hangs from that point by its
+own origin; and growth happens about the shown frame's centre. Measured against
+five screenshots of three towns it is 0.5 pixels out in x and 1.0 in y, worst
+case 3.5.
+
+The middle term is the one that hides. An actor is built from its type's sprite
+and takes the default animation's origin, and the ``setAnimation`` in the map's
+``init`` changes the picture afterwards **without moving the actor** -- so
+leaving it out costs nothing whenever the default is what gets drawn, and is
+wrong by a whole sprite whenever it is not. It showed up as a residual that was
+constant per sprite once everything else was right: every actor of sprite 54 was
+out by (+26.5, +60), which is where ``Sewer``'s origin is, and every actor of
+sprite 359 by (+35.8, +25.2), which is ``BoxTrap``'s.
+
+The growth term is not fitted either: the engine's own ``createActor`` moves a
+scaled actor by ``(origin - centre) * (scale - 1)``, and its ``setOriginPoint``
+defines that offset as ``origin - centre``.
 
 **From the game's code: the ground.** A map is one painted image -- the earth,
 the platforms, the trees -- and the map file does not mention it. The scene names
@@ -41,12 +57,27 @@ many of each:
 Nothing is invented to fill a hole. An actor whose sprite ships no sheet is left
 out and counted, which is the one thing a picture cannot say for itself.
 
+**How the map arranges itself, which the file does not say either.**
+``setAnimation`` is one of ten calls a map's ``init`` makes on an actor its file
+placed -- 265 are moved, 63 grown, 46 stopped on a chosen frame, 351 sent to the
+back of their layer. All of them are read (:mod:`extract.scene_code`) and all of
+them are counted on the page, because each is a statement the map file does not
+make.
+
+Only ``init`` is followed. The same calls appear in the handlers that run while
+the game is played, where they are animation rather than layout: of 309 ``setY``
+calls, 277 are in ``init`` and the rest move something mid-play. And a call
+inside a branch is kept as a candidate rather than applied -- **51 of the 55
+actors some ``init`` hides or recycles are hidden conditionally**, so obeying
+them all empties maps of furniture a player can plainly see.
+
 **A drawn map is the map as it loads, not as a given player sees it.** The
 terrain picture carries the level requirement of each way out of the map --
 ``Lv 22``, ``Lv 7`` -- painted into it, and a player past those levels does not
-see them. Whatever hides them is not in the behaviour that draws the terrain,
-which chooses between the plain and the event picture and then only tints it,
-and it has not been found. So a rendered map shows every sign the artwork has.
+see them. Nothing switches them off: **an actor is drawn over them**, which is
+why the draw order below follows the order the ``init`` makes its calls in
+rather than the file's alone. A rendered map shows the signs wherever the actor
+that covers them is one the map only sometimes places.
 """
 
 from __future__ import annotations
@@ -74,6 +105,7 @@ from idleonwikibot.core.extract.mbs_types import Typedefs, read_typedefs
 from idleonwikibot.core.extract.pak import Pak
 from idleonwikibot.core.extract.scene_code import (
     find_scene_animations,
+    find_scene_arrangement,
     find_scene_platforms,
 )
 from idleonwikibot.core.sprites.grid import Grid
@@ -142,6 +174,14 @@ class Drawn:
     conditional: dict[str, tuple[str, ...]] = field(default_factory=dict)
     #: ``actor name -> the animation it was drawn as``, for the page.
     drawn_as: dict[str, str] = field(default_factory=dict)
+    #: ``actor name -> which call took it out``. The map's own `init` hides or
+    #: recycles these as it loads, so a player never sees them. Left out on
+    #: purpose, and named so that on purpose is what the page says.
+    removed: dict[str, str] = field(default_factory=dict)
+    #: ``actor name -> what its map's `init` did to it``, for the page.
+    arranged: dict[str, str] = field(default_factory=dict)
+    #: ``actor name -> the frame `setCurrentFrame` stopped it on``.
+    on_frame: dict[str, int] = field(default_factory=dict)
     backgrounds: int = 0
     regions: int = 0
     #: The terrain picture drawn behind everything, where the map named one.
@@ -200,10 +240,32 @@ def _colour(found: Map) -> tuple[int, int, int, int]:
 
 
 def _on_layer(found: Map, layer_id: int) -> list[Actor]:
-    return sorted(
-        (one for one in found.actors if one.layer_id == layer_id),
-        key=lambda one: one.order_in_layer,
-    )
+    """The actors of one layer, in the order they are drawn.
+
+    The file's own ``orderInLayer``, then whatever the map's ``init`` says about
+    it: 351 actors are sent to the back as the map loads and two are brought to
+    the front, and an actor that draws over the terrain's painted level signs is
+    the reason the signs are not visible in the game.
+
+    **Each call is applied in the order the handler makes it.** ``sendToBack``
+    puts that actor behind everything at the moment it runs, so of two actors
+    sent back the *later* call ends up further back -- hence the reversal below.
+    That is not a detail worth skipping: no map sends exactly one actor back,
+    and 148 of the 157 that send any send two, so the order of the calls decides
+    every map that does it at all.
+    """
+
+    def order(one: Actor) -> tuple[int, int, int]:
+        rank, at = 0, 0
+        if one.arrangement is not None:
+            if one.arrangement.to_back:
+                # Later call, further back.
+                rank, at = -1, -one.arrangement.ordered_at
+            elif one.arrangement.to_front:
+                rank, at = 1, one.arrangement.ordered_at
+        return rank, at, one.order_in_layer
+
+    return sorted((one for one in found.actors if one.layer_id == layer_id), key=order)
 
 
 def _paste_terrain(
@@ -224,7 +286,7 @@ def _paste_terrain(
     # adds this as an image instance rather than drawing it as the actor's own
     # frame, so the origin of the two-pixel sprite it hangs off says nothing
     # about where the picture goes.
-    canvas.alpha_composite(picture, (actor.x, actor.y))
+    canvas.alpha_composite(picture, (round(actor.placed_x), round(actor.placed_y)))
     drawn.terrain = PurePosixPath(identifier).name
     drawn.actors += 1
     drawn.drawn_as[actor.name] = drawn.terrain
@@ -251,6 +313,13 @@ def _paste_actor(
     """Draw one actor: the ground, what its code names, or its sprite's default."""
     if _paste_terrain(canvas, actor, platform, read, drawn):
         return
+    if not actor.visible:
+        # Hidden or recycled as the map loads. Named rather than dropped: an
+        # actor missing from a picture and missing from the page beside it reads
+        # as something this could not draw.
+        removed = actor.arrangement.removed if actor.arrangement else "removed"
+        drawn.removed[actor.name] = removed
+        return
     sprite = catalogue.sprites.get(actor.sprite_id or -1)
     if sprite is None:
         drawn.missing[actor.name] = "the resource table has no sprite for this type"
@@ -264,25 +333,99 @@ def _paste_actor(
     if sheet is None:
         drawn.missing[actor.name] = f"{stem} is not packed"
         return
-    frame = sheet.crop(Grid(animation.across, animation.down).boxes(sheet.size, 1)[0])
-    origin = (animation.origin_x, animation.origin_y)
-    if actor.scale_x != 1.0 or actor.scale_y != 1.0:
+    boxes = Grid(animation.across, animation.down).boxes(sheet.size, animation.frames)
+    if not boxes:
+        drawn.missing[actor.name] = f"{stem} holds no frame"
+        return
+    index = 0
+    if actor.arrangement is not None and actor.arrangement.frame is not None:
+        index = actor.arrangement.frame % len(boxes)
+        drawn.on_frame[actor.name] = index
+    frame = sheet.crop(boxes[index])
+
+    # The size before growth, which is what the growth is measured about.
+    width, height = frame.width, frame.height
+    grow_x, grow_y = actor.grown_x, actor.grown_y
+    if abs(grow_x) != 1.0 or abs(grow_y) != 1.0:
         frame = frame.resize(
             (
-                max(1, round(frame.width * actor.scale_x)),
-                max(1, round(frame.height * actor.scale_y)),
+                max(1, round(width * abs(grow_x))),
+                max(1, round(height * abs(grow_y))),
             )
         )
-        # The origin is a point inside the frame, so it scales with it.
-        origin = (
-            round(origin[0] * actor.scale_x),
-            round(origin[1] * actor.scale_y),
-        )
+    # A negative factor is a flip. Three actors in the game are grown by one.
+    if grow_x < 0:
+        frame = frame.transpose(Image.Transpose.FLIP_LEFT_RIGHT)
+    if grow_y < 0:
+        frame = frame.transpose(Image.Transpose.FLIP_TOP_BOTTOM)
     if actor.angle:
         frame = frame.rotate(-actor.angle, expand=True)
-    canvas.alpha_composite(frame, (actor.x - origin[0], actor.y - origin[1]))
+    canvas.alpha_composite(
+        frame,
+        _corner(
+            actor, animation, sprite.animation(sprite.default_animation), width, height
+        ),
+    )
     drawn.actors += 1
     drawn.drawn_as[actor.name] = animation.name
+    if actor.arrangement is not None and actor.arrangement.touched:
+        drawn.arranged[actor.name] = _describe(actor)
+
+
+def _corner(
+    actor: Actor,
+    animation: Animation,
+    default: Animation | None,
+    width: int,
+    height: int,
+) -> tuple[int, int]:
+    """Where the frame's top-left goes.
+
+    **An actor's origin point sits at its stated position plus its sprite's
+    default animation's origin, and whatever animation is shown hangs from that
+    point by its own origin, grown about its own centre.**
+
+    Each part was measured, and the last part was the one that took the longest.
+    The engine's own ``createActor`` shifts a scaled actor by
+    ``(origin - centre) * (scale - 1)`` and its ``setOriginPoint`` defines
+    ``currOffset`` as ``origin - centre``, which together give the growth term
+    below without any fitting. Applying only that left a residual that was
+    **constant per sprite** -- (+26.5, +60) for every actor of sprite 54 across
+    four different camera positions, (+35.8, +25.2) for sprite 359 -- and those
+    are the origins of those two sprites' *default* animations, ``Sewer`` at
+    (26, 58) and ``BoxTrap`` at (35, 25).
+
+    That is the engine keeping the actor where its type put it: an actor is
+    built from its sprite's default animation and takes that animation's origin,
+    and the ``setAnimation`` in the map's ``init`` changes the picture
+    afterwards without moving the actor. Leaving it out is wrong by a whole
+    sprite for anything whose default animation is large, and it is invisible on
+    anything whose default is the animation being drawn.
+    """
+    grow_x, grow_y = abs(actor.grown_x), abs(actor.grown_y)
+    origin_x = 0 if default is None else default.origin_x
+    origin_y = 0 if default is None else default.origin_y
+    left = actor.placed_x + origin_x - animation.origin_x - (grow_x - 1) * width / 2
+    top = actor.placed_y + origin_y - animation.origin_y - (grow_y - 1) * height / 2
+    return round(left), round(top)
+
+
+def _describe(actor: Actor) -> str:
+    """What the map's code did to one actor, for the page."""
+    one = actor.arrangement
+    assert one is not None
+    said = []
+    if one.x is not None or one.y is not None:
+        said.append(f"moved to ({actor.placed_x:g}, {actor.placed_y:g})")
+    if one.grow_x != 1.0 or one.grow_y != 1.0:
+        said.append(f"grown by ({one.grow_x:g}, {one.grow_y:g})")
+    if one.frame is not None:
+        said.append(f"stopped on frame {one.frame}")
+    if one.to_back:
+        said.append("sent to the back")
+    if one.to_front:
+        said.append("brought to the front")
+    return ", ".join(said)
 
 
 def _chosen(sprite: Sprite, actor: Actor, drawn: Drawn) -> Animation | None:
@@ -324,9 +467,14 @@ def _label_actors(canvas: Image.Image, found: Map) -> None:
     """
     pen = ImageDraw.Draw(canvas)
     for actor in found.actors:
-        box = pen.textbbox((actor.x, actor.y), actor.name)
+        if not actor.visible:
+            continue
+        # Where it ends up, not where the file put it: a label left at the
+        # file's position for an actor the code moves points at empty ground.
+        at = (actor.placed_x, actor.placed_y)
+        box = pen.textbbox(at, actor.name)
         pen.rectangle(box, fill=LABEL_BACKING)
-        pen.text((actor.x, actor.y), actor.name, fill=LABEL_COLOUR)
+        pen.text(at, actor.name, fill=LABEL_COLOUR)
 
 
 def _bannered(canvas: Image.Image) -> Image.Image:
@@ -407,6 +555,54 @@ def note(found: Map, drawn: Drawn, picture: Path) -> list[str]:
             else "**Nothing.** This map's code names no terrain picture, so it "
             "is drawn without one rather than with a guessed one."
         ),
+        "",
+        "### Not from the file: how the map arranges itself",
+        "",
+        "`setAnimation` is one of ten calls a map's `init` makes on an actor its "
+        "file placed. The others move it, resize it, stop it on a frame, take it "
+        "out of the picture, or change where it sits in the draw order -- and a "
+        "picture built from the file alone gets every one of them wrong. Only "
+        "`init` is followed: the same calls elsewhere run while the game is "
+        "played and are animation rather than layout.",
+        "",
+        "| | |",
+        "| --- | ---: |",
+        f"| actors the map's `init` rearranges | {len(drawn.arranged)} |",
+        f"| actors it takes out of the picture | {len(drawn.removed)} |",
+        f"| actors it stops on a chosen frame | {len(drawn.on_frame)} |",
+        "",
+    ]
+    if drawn.arranged:
+        lines += [
+            "| Actor | What its `init` does |",
+            "| --- | --- |",
+            *[
+                f"| `{name}` | {what} |"
+                for name, what in sorted(drawn.arranged.items())
+            ],
+            "",
+        ]
+    lines += [
+        "### Taken out by the map's own code",
+        "",
+    ]
+    if not drawn.removed:
+        lines.append("Nothing. Every actor the file lists survives its `init`.")
+    else:
+        lines += [
+            "These are in the map file and a player never sees them: the map "
+            "hides or recycles them as it loads. They are absent from the "
+            "picture **on purpose**, which is a different thing from an actor "
+            "this could not draw.",
+            "",
+            "| Actor | Which call |",
+            "| --- | --- |",
+            *[
+                f"| `{name}` | `{why}` |"
+                for name, why in sorted(drawn.removed.items())
+            ],
+        ]
+    lines += [
         "",
         "### Not from the file: which picture each actor shows",
         "",
@@ -544,6 +740,7 @@ def _maps_named(
     art = catalogue.art()
     shown = find_scene_animations(tree)
     platforms = find_scene_platforms(tree)
+    arranged = find_scene_arrangement(tree)
     found: dict[str, Map] = {}
     for asset in assets:
         name = asset.name
@@ -551,7 +748,7 @@ def _maps_named(
             continue
         if not name.removeprefix("scene-").isdigit():
             continue
-        one = read_map(pak.read(asset), typedefs, art, shown, platforms)
+        one = read_map(pak.read(asset), typedefs, art, shown, platforms, arranged)
         found[one.name] = one
     missing = [one for one in wanted if one not in found]
     if missing:
