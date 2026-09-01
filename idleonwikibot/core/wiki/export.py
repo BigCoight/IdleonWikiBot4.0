@@ -1,0 +1,110 @@
+"""Write one version's wiki pages out, one file per page.
+
+The layout mirrors the JSON export -- a directory per repository, a file per
+entity -- so a page can be diffed against the one 3.0 wrote for the same thing
+without anything having to be moved first::
+
+    exported/<version>/wikitext/<RepoName>/<Page title>.txt
+
+**A page title is a filename here and a wiki page name there**, and the two are
+the same string on purpose: a page written to a file nobody can map back to a
+wiki page cannot be uploaded, and nothing in this project should be guessing the
+mapping later.
+"""
+
+from __future__ import annotations
+
+from collections.abc import Callable, Iterable
+from dataclasses import dataclass, field
+from pathlib import Path
+
+from idleonwikibot.core.wiki import npc
+from idleonwikibot.core.wiki.source import Source
+from idleonwikibot.repos.version import Version
+
+#: One page: the title it is filed under, and its wikitext.
+Page = tuple[str, str]
+
+#: Builds every page one repository is responsible for.
+Writer = Callable[[Source], list[Page]]
+
+#: Which repository each writer speaks for. The key is the repository's class
+#: name, which is also the directory the pages go in, so a reader comparing a
+#: directory against 3.0's finds it under the same name.
+WRITERS: dict[str, Writer] = {
+    "NpcRepo": npc.pages,
+}
+
+#: Characters a filename cannot hold on Windows. A page title containing one is
+#: a real wiki title and is not renamed here -- it is reported, because silently
+#: writing it under a different name produces a file that uploads to the wrong
+#: page.
+UNSAFE = set('<>:"/\\|?*')
+
+
+@dataclass
+class WikiExport:
+    """What one wikitext export produced."""
+
+    root: Path
+    written: list[Path] = field(default_factory=list)
+    #: Repositories with a writer whose sections this version does not have.
+    absent: list[str] = field(default_factory=list)
+    #: Titles that cannot be a filename, with the repository they came from.
+    unfilable: list[tuple[str, str]] = field(default_factory=list)
+
+    @property
+    def pages(self) -> int:
+        return len(self.written)
+
+
+def export_wikitext(
+    version: Version, root: Path, only: str | None = None
+) -> WikiExport:
+    """Write every wiki page this version has the data for.
+
+    Args:
+        version: The version to build from.
+        root: The version's export root; pages go under its ``wikitext/``.
+        only: Write just one repository's pages, by class name.
+
+    Returns:
+        What was written, and what could not be.
+
+    Raises:
+        KeyError: If ``only`` names a repository nothing writes pages for. A
+            silent empty run would read as "this version has no such data".
+    """
+    names = [only] if only else list(WRITERS)
+    if only is not None and only not in WRITERS:
+        raise KeyError(f"No wiki pages are written for {only}")
+
+    source = Source.for_version(version)
+    export = WikiExport(root=root / "wikitext")
+
+    for name in names:
+        repo_class = _repository(name)
+        if not repo_class(version).sections_present():
+            export.absent.append(name)
+            continue
+        _write(export, name, WRITERS[name](source))
+    return export
+
+
+def _repository(name: str) -> type:
+    from idleonwikibot.repos.registry import by_name
+
+    found: type = by_name(name)
+    return found
+
+
+def _write(export: WikiExport, repository: str, pages: Iterable[Page]) -> None:
+    folder = export.root / repository
+    folder.mkdir(parents=True, exist_ok=True)
+    for title, text in pages:
+        if UNSAFE & set(title):
+            export.unfilable.append((repository, title))
+            continue
+        path = folder / f"{title}.txt"
+        path.write_text(text, encoding="utf-8", newline="\n")
+        export.written.append(path)

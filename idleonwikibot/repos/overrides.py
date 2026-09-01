@@ -69,6 +69,7 @@ FOLDER_OF: dict[str, str] = {
     "randolist": "tables",
     "sailing_islands": "tables",
     "spelunking_chapters": "tables",
+    "wiki_pages": "tables",
     "worlds": "tables",
     # sprites/ -- which sheet is which monster, and how it is cut.
     "sprite_grids": "sprites",

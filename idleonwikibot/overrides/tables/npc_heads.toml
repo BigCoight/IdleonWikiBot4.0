@@ -367,11 +367,12 @@ star_sign = "Capricorn"
 mothers_maiden_name = "Perez"
 
 [[npc]]
-name = "Dog Bone (NPC)"
+name = "Dog Bone"
 location = "Encroaching Forest Villas"
 birth_weight = 4.83
 star_sign = "Cancer"
 mothers_maiden_name = "Hernandez"
+note = "keyed by the wiki's page title, which no NPC is called, so none of it reached the NPC"
 
 [[npc]]
 name = "Egggulyte"

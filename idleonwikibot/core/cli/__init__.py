@@ -30,6 +30,7 @@ Examples::
     python -m idleonwikibot extract --version 1.19        # the archived 1.19 bundle
     python -m idleonwikibot extract --bundle N.js         # or an explicit file
     python -m idleonwikibot export                        # newest capture -> exported/
+    python -m idleonwikibot wiki                          # its pages, as wikitext
     python -m idleonwikibot sections --version 1.19 --failed
     python -m idleonwikibot new-repo JadeUpgrade --section JadeUpg
 
@@ -74,6 +75,7 @@ from idleonwikibot.core.cli import (
     sprites,
     sweep,
     update,
+    wiki,
 )
 from idleonwikibot.paths import EXPORTED_ROOT, SECTIONS_ROOT
 
@@ -84,6 +86,7 @@ from idleonwikibot.paths import EXPORTED_ROOT, SECTIONS_ROOT
 COMMAND_MODULES = (
     extract,
     export,
+    wiki,
     logic,
     sections,
     new_repo,

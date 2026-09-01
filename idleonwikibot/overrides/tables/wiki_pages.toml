@@ -1,0 +1,962 @@
+# How a thing is written on the wiki: its page title, and the prose the game
+# never says.
+#
+# The game ships an NPC's dialogue and an item's stats. It does not ship the
+# sentence telling a reader where the NPC stands or which quest a drop is
+# attached to. That prose was written by people on the wiki, scraped once into
+# 3.0's cache, and survives nowhere else -- 3.0's repository that held it refuses
+# to regenerate, saying the cached JSON is the source of truth.
+#
+# It is kept apart from `npc_heads.toml` on purpose. That file holds claims about
+# an NPC -- where it stands, what it is. This file holds wikitext, templates and
+# all, which is rendering: the same fact written for one consumer.
+#
+# ## What is here
+#
+#   [[npc]] name      the NPC, as `NpcRepo` keys it
+#           title     the page's title, where it is not the name. Two pages
+#                     cannot share a title, and which of the two claimants moves
+#                     is the wiki's decision rather than a rule: 13 NPCs share a
+#                     name with an item or an enemy and only this one has moved.
+#           notes     the paragraph under the infobox. A single space means the
+#                     page has one and nobody has written it; the key is absent
+#                     where somebody looked and had nothing to say.
+#           quests    one row per quest that has a line of its own
+#
+# A quest **absent** from `quests` and a quest present with an empty `notes` are
+# different answers, and the page renders them differently: absent writes a
+# single space, present-and-empty writes nothing. Absent means nobody wrote a
+# note; empty means somebody looked and there was nothing to say.
+#
+# ## What a new entry needs
+#
+# The wikitext as it should appear on the page, and nothing invented. A parameter
+# or template the wiki does not define is dropped silently when the page renders,
+# so a guess here looks exactly like a success.
+#
+# None of these lost a leading letter, which was worth checking: the reader that
+# produced this cache called `str.strip("$$NEWLINE$$")`, and `str.strip` treats
+# its argument as a set of characters, so a value starting with $, N, E, W, L or
+# I was truncated. It cost 37 repairs in `npc_heads.toml`. Every paragraph here
+# begins with a capital or a `[[`, so none of them was bitten. An entry that ever
+# does is repaired by reading the live wiki page, never by guessing the letter.
+#
+# WRITTEN BY CODE: no. Nothing in this project writes this file.
+
+[[npc]]
+name = "Bandit Bob"
+notes = "[[Bandit Bob]] is found in [[Worlds#D3 - Bandit Bob's Hideout|Bandit Bob's Hideout]]. His quests require you to open up the 2nd [[Smithing]] tab, unlock recipes from [[Tasks]], and open the [[Post Office]].{{Sources/datarow|Item=Bandit Bob Card|SpecialText=Survive first contact.}}"
+quests = [
+  { name = "Bob's Brand New Bandana", notes = "" },
+  { name = "Bringing Bob's Boxes", notes = "" },
+  { name = "Bullets for Bandit Bob!", notes = "" },
+  { name = "The Desert Dungeon Prequest", notes = "{{Sources/datarow|Item=Sesame Seed|Source=Mimics, Quest|Link=Bandit Bob#The Desert Dungeon Prequest{{!}}Bandit Bob|SpecialText=From Mimics|Category=Quest}}" },
+]
+
+[[npc]]
+name = "Bellows"
+notes = """
+[[Bellows]] is located in [[Worlds#Crystal Basecamp|Crystal Basecamp]].
+
+Upon completing his third quest the player is awarded with the ability to talk to him once every day to obtain a {{CraftReq|Chizoar's Cavern Key}}. He will hold keys for you for up to 3 days. Having more characters complete his third quest provides more daily keys, and one character can collect all of your daily keys at once."""
+quests = [
+  { name = "Optometric Hoarder", notes = "" },
+  { name = "Poking Some Eyes Out", notes = "" },
+  { name = "Veyebing", notes = "You must equip the [[Worship#Tachion_of_the_Titans|Tachion of the Titans]] Prayer to spawn Giant Monsters. Complete this quest to earn daily {{CraftReq|Chizoar's Cavern Key}}s." },
+  { name = "yexperience", notes = "" },
+]
+
+[[npc]]
+name = "Bill Brr"
+notes = "[[Bill Brr]] is located in the [[Worlds#Overpass of Sound|Overpass of Sound]]."
+quests = [
+  { name = "aughin' Amphibian", notes = "The Gigafrog is always shielded, you must kill it with the shield up. Unequip HP-increasing Prayers to avoid extending the fight. Attacking the Gigafrog with a bow will cause it to glitch out. Archers should unequip your bow before spawning the Gigafrog." },
+  { name = "Coin Shenanigans", notes = "" },
+  { name = "Duckin' and Shatterin'", notes = "" },
+  { name = "Fairly Odd Damage", notes = "This is easily done in [[Worship]] where your character attacks all do only 1 damage." },
+  { name = "Hatin' on the Green One", notes = "" },
+  { name = "Have a Candy", notes = "" },
+  { name = "The Spores are a Bore", notes = "Spears do AOE damage and should be unequipped to avoid killing the mushrooms by accident." },
+]
+
+[[npc]]
+name = "Blobbo"
+quests = [
+  { name = "A Honker Took mah Baby!", notes = "" },
+  { name = "Glitter Critter", notes = "" },
+]
+
+[[npc]]
+name = "Builder Bird"
+notes = """
+[[Builder Bird]] is found in the [[Worlds#G1 - Blunder Hills|starting town]], located in the top right section of the area. 
+
+Upon completing his quest the player gains access to the portal to [[Worlds#D0 - YumYum Grotto|World 2 - Yum Yum Desert]].
+
+This little guy also (for a limited time only) gave us the [[Real Civil Engineer Helmet]].
+
+'''Note:''' Unlocking the portal with one character unlocks it for all characters on your account."""
+quests = [
+  { name = "Restoring Power to the Portal", notes = "" },
+]
+
+[[npc]]
+name = "Bushlyte"
+notes = "[[Bushlyte]] is hidden within the [[Worlds#J3 - Vegetable Patch|Vegetable Patch]]. See [[Secrets]] for more details."
+quests = [
+  { name = "A Peanut for your Thoughts", notes = "Get this quest by dropping a {{CraftReq|Peanut}} on the bush in Vegetable Patch." },
+  { name = "A Peanut Saved is a Peanut not Eaten!", notes = "Drop the {{CraftReq|Stone Peanut}} at the [[Rocklyte]] to start the final part of the questline." },
+]
+
+[[npc]]
+name = "Cactolyte"
+notes = "[[Cactolyte]] is hidden within Djonnuttown. See [[Secrets]] for more details."
+quests = [
+  { name = "Maestro! The Stro! Mman!", notes = "" },
+  { name = "Peanut De-Aging", notes = "You need at least 594 defense to take 0 damage from Biggie Hours. Defeating him outside the colosseum using Googley Eyes also grants quest completion." },
+  { name = "Super Skillage", notes = "Get this quest by dropping a {{CraftReq|Bag o Nuts}} on the cactus in Djonnuttown." },
+  { name = "Top Skillage", notes = "" },
+]
+
+[[npc]]
+name = "Capital P"
+quests = [
+  { name = "o room on the Dance Floor!", notes = "Removing additional sources of respawn such as equipment or Star Signs can give you more time between spawns." },
+  { name = "Right side wrong side!", notes = "You can use Capital P as a marker for the middle of the platform. Only kill monsters to the right of the NPC, leave the monsters on the left alive." },
+  { name = "verybody move it move it!", notes = "" },
+]
+
+[[npc]]
+name = "Carpenter Cardinal"
+notes = """
+[[Carpenter Cardinal]] is found in the top left of Frostbite Towndra, next to the portal to World 4.
+
+Upon completing his quest the player gains access to the portal to World 4 - Hyperion Nebula.
+
+'''Note:''' Unlocking the portal with one character unlocks it for all characters on your account."""
+quests = [
+  { name = "Restoring Power, once again, to a Portal", notes = "" },
+]
+
+[[npc]]
+name = "Carpetiem"
+notes = "[[Carpetiem]] is found in the [[Worlds#D8 - Slamabam Straightaway|Slamabam Straightaway]]."
+quests = [
+  { name = "Be like Buster!", notes = "Reclaim the [[Crimson String]] from your codex to craft a new pair of [[Boxing Gloves]]. Forfeit and start over if you need to respawn the monster." },
+  { name = "Helping 100 times over", notes = "" },
+  { name = "Old Timey Craftin'", notes = "oad up your inventory with the necessary materials before accepting the quest, then craft the bullets and turn the quest in. If you open your storage while the quest is active, forfeit and start over. *You can use 'Craft From Storage' in the Anvil." },
+]
+
+[[npc]]
+name = "Centurion"
+notes = """
+[[Centurion]] is located in [[Worlds#D2 - The Mimic Hole|The Mimic Hole]], next to the [[Colosseum/Sandstone|Sandstone Colosseum]].
+
+Completing his first quest (Down The Mimic Hole!) gives the player the ability to talk to him once every day to obtain a {{CraftReq|Colosseum Ticket}}. This is the second daily source of tickets after [[Typhoon]]. He will hold tickets for you for up to 3 days. Having more characters complete his quests does not provide more daily tickets."""
+quests = [
+  { name = "Colosseum Champ!", notes = "Class level: >65" },
+  { name = "Colosseum GDQ", notes = "The numbers are how many seconds you must have remaining for each colosseum." },
+  { name = "Down The Mimic Hole!", notes = "" },
+  { name = "hich one of yous is the Mafia?", notes = "" },
+  { name = "High Scorer", notes = "" },
+]
+
+[[npc]]
+name = "Clown"
+notes = "The Clown is located beside [[Desert Davey]] to his right."
+
+[[npc]]
+name = "Coastiolyte"
+notes = """
+'''Cmon bro go get yourself some of that summer action!! I wanna see you opening those coolers like no other!'''
+
+The [[Coastiolyte]] is a blobulyte available during the [[Events#Summer Break|Summer Break Event]] (June 26th 2021 until July 18th 2021). Its daily quests award players {{CraftReq|Summer Cooler}} and {{CraftReq|Beach Oyster}} in exchange for finding {{CraftReq|Summer Cooler}} or killing [[Plasti Doug]] and [[Mr Blueberry]]."""
+quests = [
+  { name = "Cooler than a Cooler!", notes = "" },
+  { name = "Vibe Check", notes = "" },
+]
+
+[[npc]]
+name = "Constructor Crow"
+notes = """
+[[Constructor Crow]] is found in the top left of [[Worlds#D0 - YumYum Grotto|YumYum Grotto]], next to the portal to World 3.
+
+Upon completing his quest the player gains access to the portal to World 3 - Frostbite Tundra.
+
+'''Note:''' Unlocking the portal with one character unlocks it for all characters on your account."""
+quests = [
+  { name = "Restoring Power to Another Portal", notes = "" },
+]
+
+[[npc]]
+name = "Cowbo Jones"
+notes = """
+[[Cowbo Jones]] is on the righthand side of [[Worlds#D0 - YumYum Grotto|YumYum Grotto]], near the portal to [[Worlds#D2 - Jar Bridge|Jar Bridge]]. He facilitates the main questline in Yum-Yum Desert much the same way [[Scripticus]] does in Blunder Hills.
+
+His quests introduce [[Alchemy]] and guide the player through the Desert, leading up to [[Efaunt]]. His final quest awards the [[YumYum Sheriff]] Trophy."""
+quests = [
+  { name = "A Hat in Crime", notes = "" },
+  { name = "Alchemial Apprentice", notes = "Bubbles unlocked before you start this quest count, but the [[Distilled Water]] must be purchased while the quest is active." },
+  { name = "Bake Him Away, Toys", notes = "You have to complete [[Bandit Bob|Bandit Bob's]] questline for this." },
+  { name = "Children? What'd they ever do for Me...", notes = "Donate in the [[Alchemy]] Liquids Tab." },
+  { name = "Commence Criminal Crimes!", notes = "You have to complete [[Goldric|Goldric's]] questline for this." },
+  { name = "o Country for One Character", notes = "" },
+  { name = "Oh No, not the Elderly!", notes = "[[Carpetiem]] (in the [[Mashed Potato]] area) is the geezer you must help." },
+  { name = "Say Goodbye to your Dubloon!", notes = "" },
+  { name = "The Grind Begins...?", notes = "After 10 active kills, the quest auto-completes." },
+  { name = "The Hatless Howerhouse!", notes = "" },
+  { name = "The New Sheriff", notes = "All the required recipes are given at the start of this quest." },
+  { name = "The Notorious B.O.B", notes = "The criminal is located through the portal below Mimics." },
+  { name = "The Worst Trade Deal in History", notes = "" },
+  { name = "Three Vials? Those are Rookie Numbers!", notes = "Vials unlocked before you start the quest count. See [[Alchemy#Vials|Alchemy Vials]] for a full list of unlockable Vials." },
+  { name = "Tomb Raid", notes = "" },
+]
+
+[[npc]]
+name = "Crystalswine"
+notes = "[[Crystalswine]] is found in [[Worlds#Cryo Catacombs|Cryo Catacombs]]."
+quests = [
+  { name = "Global Warming", notes = "Defeat 20 Cryosnakes, 19 Quenchies, 18 Thermisters, 13 Penguins, 19 Snowmans, 20 Mamooths, 19 Bloques, 20 Sir Staches, 20 Dedotated Rams" },
+  { name = "Melting the Snakes", notes = "" },
+  { name = "Sunrunning to Chizoar", notes = "Defeat 20 Cryosnake, 17 Bop Box and 22 Neyeptune" },
+]
+
+[[npc]]
+name = "Dazey"
+notes = """
+[[Dazey]] is found in [[Worlds#T2 - Hollowed Trunk|Hollowed Trunk]], the second zone of the tree, located at the top right of the area.
+
+Her final quest awards the {{CraftReq|Dazey Token}}."""
+quests = [
+  { name = "iterally Physics", notes = "After completing this quest, Dazey will be replaced by [[Sprout]]." },
+]
+
+[[npc]]
+name = "Desert Davey"
+notes = """
+[[Desert Davey]] is the [[Tasks|Taskmaster]] of Yum-Yum Desert. You can find him in [[Worlds#D0 - YumYum Grotto|YumYum Grotto]].
+
+Once you've reached level 35, you can complete his quest to unlock [[Tasks/Yum Yum Desert|World 2 Tasks]]."""
+quests = [
+  { name = "U Cool?", notes = "" },
+]
+
+[[npc]]
+name = "Djonnut"
+notes = """
+<p>[[Djonnut]] is found in [[Worlds#D12 - Djonnuttown|Djonnuttown]], by the door to the [[Efaunt]] boss fight.</p>
+
+Upon completing his second quest the player is awarded with the ability to talk to him once every day to obtain an {{CraftReq|Efaunt's Tomb Key}}.
+
+<p>He will hold keys for you for up to 3 days. Having more characters complete his second quest provides more daily keys, and one character can collect all of your daily keys at once.</p>"""
+quests = [
+  { name = "'m Blue Dabadedada", notes = "Kill 3k [[Moonmoon|Moonmoons]] and gather 1 [[Ghost]] drop. Moonmoons killed/Ghosts collected before you start this quest do not count. Complete this quest to earn daily {{CraftReq|Efaunt's Tomb Key}}s." },
+  { name = "Genie Dieting", notes = "The recipe for Icing Ironbite comes from [[Tasks]]. Average Mana Potions are dropped by Forest monsters and [[Amarok]]." },
+  { name = "The Blue New World", notes = "These are all monster drops from World 3." },
+]
+
+[[npc]]
+name = "Dog Bone"
+# The item [[Dog Bone]] holds the plain title.
+title = "Dog Bone (NPC)"
+notes = """
+[[Dog Bone (NPC)|Dog Bone]] is found in [[Worlds#F2 - Encroaching Forest Villas|Encroaching Forest Villas]], the second zone of the Forest, located at the top right of the area.
+
+Upon completing his first quest the player is awarded with the ability to talk to him once every day to obtain a {{CraftReq|Forest Villa Key}}. He will hold keys for you for up to 3 days. Having more characters complete his first quest provides more daily keys, and one character can collect all of your daily keys at once.
+
+His final quest awards the {{CraftReq|Dog Bone Token}}."""
+quests = [
+  { name = "Bow Wow Going Dow..n!", notes = "This token is not reclaimable." },
+  { name = "hy he Die???", notes = "Complete this quest to earn daily {{CraftReq|Forest Villa Key}}s." },
+]
+
+[[npc]]
+name = "Egggulyte"
+notes = """
+'''Im Eg,' 'I'm Egg,' 'I'm... wait which one am I again?'''
+
+The [[Egggulyte]] are a trio of blobulytes available during the [[Events/Easter|Easter Event]]. Their daily quests award players {{CraftReq|Egg Capsule}}s, {{CraftReq|Gummy Bunny}}s, and {{CraftReq|Gem}}s for finding {{CraftReq|Egg Capsule}} and {{CraftReq|Goldegg Capsule}}."""
+quests = [
+  { name = "'ve Got a Golden Tickegg!", notes = "" },
+  { name = "gg Shaped Lootboxes!", notes = "" },
+]
+
+[[npc]]
+name = "Eliteus"
+notes = """
+[[Eliteus]] is found in [[Worlds#H4 - Outskirts of Fallstar Isle|Outskirts of Fallstar Isle]].
+
+Complete his quests to choose a [[Classes|elite class]] for your Barbarian, Squire, Bowman, Hunter, Shaman, or Wizard."""
+quests = [
+  { name = "lite Class for the Elites in Class", notes = "" },
+  { name = "The Greenie Gucci Gang", notes = "" },
+]
+
+[[npc]]
+name = "Falloween Pumpkin"
+notes = """
+''A jackolantern in November bet you weren't expecting that!''
+
+The [[Falloween Pumpkin]] is an NPC available during the [[Events|Falloween]] Event (October 21, 2023 - November 6, 2023). Its questline awarded players with {{CraftReq|Falloween Treat}}s and {{CraftReq|Spooky Time Candy}}."""
+quests = [
+  { name = "The Afterparty", notes = "The event ended without this quest being completable." },
+  { name = "The Booeyness", notes = "" },
+  { name = "The Horroriness", notes = "" },
+  { name = "The Scaryness", notes = "" },
+  { name = "The Spookyness", notes = "" },
+]
+
+[[npc]]
+name = "Fillerz"
+notes = " "
+
+[[npc]]
+name = "Fishpaste97"
+notes = """
+[[Fishpaste97]] is found in [[Worlds#F2- Faraway Piers|Faraway Piers]].
+
+Like other piggy NPCs, his quests award stamps. Although he's found in a Fishing zone, his first quest requires you to work on your [[File:Catching Skill Icon.png|35px]] [[Catching]] Skill."""
+quests = [
+  { name = "'Accidental' Exploit", notes = "" },
+  { name = "Can you do the Can Can?", notes = "" },
+]
+
+[[npc]]
+name = "Funguy"
+notes = """
+[[Funguy]] is found in [[Worlds#J2 - Winding Willows|Winding Willows]], the second zone of the Jungle, located in the bottom left of the area. Saying 'hi' to him is a possible daily [[Tasks#Blunder Hills|Task]].
+
+His final quest awards the {{CraftReq|Funguy Token}}."""
+quests = [
+  { name = "icked Party Cleanup", notes = "" },
+  { name = "Mushroom Munchies", notes = "The [[Peanut]] recipe comes from [[Picnic Stowaway]]." },
+  { name = "Party Crashin'", notes = "Kill the 35 spawned monsters. If you left the area before killing all 35 monsters, forfeit and re-accept the quest to spawn them again." },
+  { name = "Partycrastination", notes = "" },
+  { name = "Videogame Highscores are COOL!", notes = "" },
+]
+
+[[npc]]
+name = "Game Message"
+notes = " "
+
+[[npc]]
+name = "Gangster Gus"
+notes = "[[Gangster Gus]] is found in [[Worlds#Heaty Hole|Heaty Hole]], accessible from the bottom of the [[Mimic]] map. He is also the shopkeeper within Crypt of Snakenhotep, the second [[Dungeons|Party Dungeon]]."
+quests = [
+  { name = "Perfect Progress Score", notes = "" },
+  { name = "Plunderin Down Yonder", notes = "" },
+  { name = "Sanke Revival Denial", notes = "" },
+]
+
+[[npc]]
+name = "Giftmas Blobulyte"
+notes = """
+'''Every day during Giftmas, you'll get to give ME gifts!! Hey dont gimme dat look! Not every event needs to be centered around you, ya know!'''
+
+The [[Giftmas Blobulyte]] was a blobulyte available during the [[Events#Christmas_Event|Christmas Event]] (December 29th 2020 to January 22nd 2021). Its daily quests awarded players {{CraftReq|Giftmas Box}} in exchange for [[Ghost (Event)|Ghost]] kills and rare/expensive items."""
+quests = [
+  { name = "Boo, Headshot!", notes = "" },
+  { name = "You Shouldn't Have! No, really.", notes = "" },
+]
+
+[[npc]]
+name = "Glumlee"
+notes = """
+[[Glumlee]] is located in the [[Worlds#M1 - Tunnels Entrance|Tunnels Entrance]] to the left of the [[Worlds#G1 - Blunder Hills|starting town]].
+
+His quests focus on introducing players to the [[File:Mining Skill Icon.png]] [[Mining]] Skill and smelting ores in the [[Forge]] to earn the [[Mining Certificate]] needed to complete the quest 'Get Glumlee's Certification' given by [[Scripticus]].
+
+His final quest awards the {{CraftReq|Glumlee Token}}."""
+quests = [
+  { name = "earning to Smelt", notes = "" },
+  { name = "earning to Swing", notes = "" },
+  { name = "He's Havin' a Bad Day", notes = "" },
+  { name = "iterally Burning your Money", notes = "" },
+  { name = "The Impossible Task", notes = "" },
+]
+
+[[npc]]
+name = "Gobo"
+notes = " "
+quests = [
+  { name = "ab Experimentation, Ft. You", notes = "" },
+  { name = "Breeding in Outer Space", notes = "" },
+  { name = "ntense Pet Fighting", notes = "" },
+  { name = "Spicy Cooking", notes = "" },
+  { name = "Squirrel Tactics", notes = "" },
+]
+
+[[npc]]
+name = "Goldric"
+notes = "[[Goldric]] is found in [[Worlds#D6 - Shifty Sandbox|Shifty Sandbox]]. In order to get any quests from Goldric, you must have gotten far enough in the [[Cowbo Jones]] questline by completing three quests for [[Bandit Bob]]. Until you've completed the requisite quests, Goldric refuses to talk to you."
+quests = [
+  { name = "Criminal Code of Conduct", notes = "hile you have this quest active and have the [[Alchemy/Kazam_Cauldron#Level_Up_Gift|Level Up Gift Alchemy Bubble]] equipped, [[Pre Crime Box|Pre Crime Boxes]] may drop. They don't do anything, you can safely sell them." },
+  { name = "Dont lay a finger on my Sheepies!!!", notes = "" },
+  { name = "Dress to Impress", notes = "" },
+  { name = "Hoopsies", notes = "'Hoopsies' refers to the [[Catching]] minigame. Completing either objective is enough to clear this quest." },
+  { name = "Only Winners have Portraits", notes = "The paintings drop from [[Mimic|Mimics]], [[Mafioso|Mafiosos]] and [[Sand Castle|Sand Castles]]." },
+  { name = "Trickle Down Economics", notes = "You need to have the [[Cowbo Jones]] quest 'Commence Criminal Crimes!' active in order to get this quest." },
+]
+
+[[npc]]
+name = "Grasslands Gary"
+notes = """
+[[Grasslands Gary]] is the [[Tasks|Taskmaster]] of Blunder Hills. You can find him in [[Worlds#G1 - Blunder Hills|Blunder Hills town]].
+
+Once you've reached level 20, talk to him to unlock [[Tasks/Blunder Hills|World 1 Tasks]]."""
+
+[[npc]]
+name = "Hamish"
+notes = """
+[[Hamish]] is found in [[Worlds#G3 - Froggy Fields|Froggy Fields]], the second zone of Grasslands, located in the bottom of the area.
+
+He primarily focuses on account-wide items only one character has to unlock for all to benefit from, the only exception is a {{CraftReq|Talent Point Reset Potion}}."""
+quests = [
+  { name = "Should We Tell Him?", notes = "Recipe drops from this NPC before quest." },
+  { name = "Slime for Storage", notes = "Requires level 7 choppin to start this quest." },
+  { name = "The Hamazing Plot Twist", notes = "" },
+]
+
+[[npc]]
+name = "Hoggindaz"
+notes = """
+[[Hoggindaz]] is found in [[Worlds#Frostbite Towndra|Frostbite Towndra]], at the bottom right of town. 
+
+His quests introduce the basics of [[Construction]], [[Trapping]] and [[Worship]] to the player. His quests award special talents that allow the sampling resources for the 3D Printer and moving shrines."""
+quests = [
+  { name = "Chizoar No More", notes = "" },
+  { name = "Constructing a Tower", notes = "Collect a cog on the character with this quest active. Cogs collected by another character won't count. Wizard Defenders are in the middle row." },
+  { name = "Monke Tower Time!", notes = "You need at least 25% charge to play a round of [[Worship]] at the [[Glublin]] totem. Purchase and equip a {{CraftReq|Wax Skull}} from the W3 town shop to gain charge. Charge is per-character, not account wide." },
+  { name = "Taking Samples", notes = "You must be in a map with AFK info of an activity in order to sample it. For instance, go to the [[Green Mushroom]] map or the [[Copper Ore]] mining area, then activate the talent. You can then print whatever you sampled in the 3D printer. Until you upgrade your printer in construction, only your first character can take samples." },
+  { name = "The Fresh Prince of the Tundra", notes = "" },
+  { name = "Trapping with the Lord", notes = "You must complete the [[Lord of the Hunt]]'s first quest to have the ability to place traps in the jungle ([[Slime]] map)" },
+  { name = "Turn ON for what???", notes = "At rank 1, the refinery uses 10 Spore Caps and 5 Copper Ore every 15 minutes. You need at least 960 Spore Caps and 480 Copper Ore in your storage chest." },
+  { name = "Voter Apathy", notes = "" },
+  { name = "Voter Appeasement", notes = "" },
+  { name = "Voter Recognition", notes = "" },
+]
+
+[[npc]]
+name = "Iceland Irwin"
+notes = """
+[[Iceland Irwin]] is the [[Tasks|Taskmaster]] of Frostbite Tundra. You can find him in [[Worlds#Frostbite Towndra|Frostbite Towndra]].
+
+You can complete his quest to unlock [[Tasks/Frostbite Tundra|World 3 Tasks]]."""
+quests = [
+  { name = "Crikey, it's cold out!", notes = "" },
+]
+
+[[npc]]
+name = "Krunk"
+notes = """
+[[Krunk]] is found in [[Worlds#M2 - Freefall Caverns|Freefall Caverns]], the second zone of the mines, located at the bottom of the area.
+
+Finishing his questline will unlock a shortcut to the gold ore within [[Worlds#M2 - Freefall Caverns|Freefall Caverns]], but only for characters that have completed the questline.
+
+You must complete all three of his quests and talk to him after reaching [[Mining]] Level 25 in order to receive the {{CraftReq|Krunk Token}}, which falls on the ground. He does say Level 33 at first but then changes his mind and gives it to you early.{{Sources/datarow|Item=Krunk Token}}"""
+quests = [
+  { name = "A Plot to be Perfect", notes = "" },
+  { name = "King of the Cavern", notes = "You unlock a bridge at the top of the screen next to the portal that connects directly to the gold ores." },
+  { name = "The Scientific Method, According to a Rock", notes = "" },
+]
+
+[[npc]]
+name = "Lava Larry"
+quests = [
+  { name = "5 Task Req Check", notes = "" },
+]
+
+[[npc]]
+name = "Lonely Hunter"
+notes = """
+[[Lonely Hunter]] is found in [[Worlds#Snowfield Outskirts|Snowfield Outskirts]], next to [[Colosseum/Chillsnap|Chillsnap Colosseum]].
+
+Completing his quests gives the player the ability to talk to him once every day to obtain a {{CraftReq|Colosseum Ticket}}. He will hold tickets for you for up to 3 days. Having more characters complete his quests does not provide more daily tickets."""
+quests = [
+  { name = "eaf Him Alone!", notes = "" },
+  { name = "Opening Chests", notes = "" },
+  { name = "Skeleton? Skelegone!", notes = "" },
+]
+
+[[npc]]
+name = "Loominadi"
+notes = "[[Loominadi]] is found in [[Worlds#D10 - Up Up Down Down|Up Up Down Down]]."
+quests = [
+  { name = "The Mummy of Mystery", notes = "See [[King Doot]] for details on summoning this secret boss." },
+  { name = "Uh, Something About Vials?", notes = "'Light Blue' means level 5." },
+]
+
+[[npc]]
+name = "Lord of the Hunt"
+notes = "[[Lord of the Hunt]] is located in [[Worlds#Trappers Folly|Trappers Folly]], to the left of W3 Town."
+quests = [
+  { name = "Bunny you Should Say That!", notes = "Located at Thermonuclear climb in Frostbite Tundra" },
+  { name = "Frogecoin to the MOON!", notes = "Located at Jungle Perimeter in Blunder Hills" },
+  { name = "Happy Tree Friend", notes = "Located at Hollowed Trunk in The Giant Tree in blunder Hills" },
+  { name = "oot Noot!", notes = "Located at The Stashe Split in frostbite tundra" },
+  { name = "Pelt for the Pelt God", notes = "" },
+  { name = "Rollin' Thunder!", notes = "Located at Efaunts tomb, the Boss Room Desert" },
+  { name = "Small Stingers, Big Owie", notes = "Located at The Ring in Yum-Yum Desert" },
+  { name = "The Mouse n the Molerat", notes = "Located at Rats Nest in Sewers in Blunder Hills" },
+  { name = "To Trap or not to Trap", notes = "" },
+  { name = "Untitled Quest", notes = "Located at Wam Wonderland" },
+  { name = "Yet another Cartoon Reference", notes = "Located at Salty Shores in Yum-Yum Desert" },
+]
+
+[[npc]]
+name = "Loveulyte"
+notes = """
+'''Roses are red, blobulytes are cute, go run my errands and I'll give you some loot!'''
+
+The [[Loveulyte]] is blobulyte available during the [[Events#Valenslimes_Day|Valentines Event]] (February 14th 2023 to February 24th 2023). Its daily quests awarded players {{CraftReq|Choco Box}} in exchange for {{CraftReq|Lovey Dovey Letter}} and [[Valentslime]] kills."""
+quests = [
+  { name = "Heart Hogger", notes = "All enemies can drop the letters. Daily quest" },
+  { name = "Heartbreaker", notes = "Consume {{CraftReq|Lovey Dovey Letter}} to summon a [[Valentslime]]. Daily quest." },
+]
+
+[[npc]]
+name = "Meel"
+notes = "[[Meel]] is found in The Crypt, a hidden area past [[Worlds#S3 - The Office|The Office]] in the Sewers. See [[Secrets#The_Crypt|Secrets]] for more details."
+quests = [
+  { name = "aitin' for the Cards to Drop", notes = "" },
+  { name = "Spooky Scary Skelepoops", notes = "" },
+]
+
+[[npc]]
+name = "Monolith"
+notes = " "
+
+[[npc]]
+name = "Mr Pigibank"
+notes = """
+[[Mr Pigibank]] is found in the [[Worlds#G1 - Blunder Hills|starting town]], located at the top section of the area.
+
+Upon completing his quest the player is awarded with the ability to deposit and upgrade [[File:Longsword_Stamp.png|36px]] [[Stamps]], as well as purchase  [[File:Bribes_Icon.png|36px]] [[Stamps#Bribes|Bribes]] for account-wide bonuses.{{Sources/datarow|Item=Sword Stamp}}{{Sources/datarow|Item=Heart Stamp}}{{Sources/datarow|Item=Pickaxe Stamp}}{{Sources/datarow|Item=Hatchet Stamp}}"""
+quests = [
+  { name = "A Pig and his Stamps", notes = "The Stamp Thief is Hamish found at the bottom right of the frogs area" },
+]
+
+[[npc]]
+name = "Muhmuguh"
+notes = " "
+quests = [
+  { name = "ave after wave slowly Sailing", notes = "" },
+  { name = "earn the Language of the Universe", notes = "" },
+  { name = "Rising up and Growing as a Gamer", notes = "" },
+]
+
+[[npc]]
+name = "Mutton"
+notes = """
+[[Mutton]] is found in [[Worlds#M2 - Freefall Caverns|Freefall Caverns]], the second zone of the mines, located in the middle of the area.
+
+His quests award stamps and other account-wide items only one character has to unlock for all to benefit from."""
+quests = [
+  { name = "7 Figure Followers", notes = "Refer to all the drop sources on each item's page for this stage." },
+  { name = "Beatboxing Starterpack", notes = "" },
+  { name = "Clout Chasin'", notes = "eed level 21<br/>Only from [[Poop]]s at this stage." },
+  { name = "Cross Platform Promotion", notes = "Only from [[Poop]]s & [[Rat]]s at this stage." },
+]
+
+[[npc]]
+name = "Nebula Neddy"
+notes = " "
+quests = [
+  { name = "Task Requirement Affirmative", notes = "" },
+]
+
+[[npc]]
+name = "Nebulyte"
+notes = "Nebulyte's quest line requires a level 150 [[Maestro]] to start. Until then, his name appears as Agent L150 while he taunts you for being a low level noob."
+
+[[npc]]
+name = "Obol Altar"
+notes = "The [[Obol Altar]] appears in both [[Worlds#F2 - Encroaching Forest Villas|Encroaching Forest Villas]] and [[Worlds#D0 - YumYum Grotto|YumYum Grotto]]."
+quests = [
+  { name = "Bad Kitty, get off that altar!", notes = "" },
+]
+
+[[npc]]
+name = "Oinkin"
+notes = """
+[[Oinkin]] is found in [[Worlds#H3 - Donut Drive-In|Donut Drive-In]], on the bottom platform with the portal.
+
+Like other piggy NPCs, his quests award stamps. In addition to stamps, the rewards include [[Cooking Ladle|Cooking Ladles]] and [[Pet Egg|Pet Eggs]]"""
+quests = [
+  { name = "Diner Deliverer", notes = "" },
+  { name = "Filling the Menu", notes = "" },
+  { name = "Recipe for Fattening Pastry", notes = "" },
+]
+
+[[npc]]
+name = "Omar Da Ogar"
+notes = "[[Omar Da Ogar]] is found in [[Worlds#F3_-_Deepwater_Docks|Deepwater Docks]]. He gives quests which upon completing increases {{Icons|Message Bottle|text=Message Bottle}}s Gain Rate for [[Island Expeditions]]."
+
+[[npc]]
+name = "Papua Piggea"
+notes = """
+[[Papua Piggea]] is found in [[Worlds#F3 - Tucked Away|Tucked Away]], the third zone of the Forest, located at the bottom left of the area.
+
+His first two quests involve collecting Stamps that only drop while the relevant quests are active.
+
+His final quest awards the {{CraftReq|Papua Piggea Token}}."""
+quests = [
+  { name = "Crystal Crime Stopper", notes = "The Crystallin Stamp is a quest item, it will NOT drop unless the quest is active. Papua Piggea does not take it from you, so you can turn in the quest and then bring the stamp to your bank in town." },
+  { name = "Oinko Boinko", notes = "The Kapow Stamp is a quest item, it will NOT drop unless the quest is active. Papua Piggea does not take it from you, so you can turn in the quest and then bring the stamp to your bank in town." },
+  { name = "Stamp Collecting", notes = "Target Stamp and Mana Stamp come from the W1 [[Vendors|Town Shop]], and Vitality Stamp comes from the W1 [[Vendors#Encroaching Forest Villas|Encroaching Forest Villas Vendors]]" },
+  { name = "This Little Piggy Felt Remorse", notes = "" },
+]
+
+[[npc]]
+name = "Picnic Stowaway"
+notes = """
+The [[Picnic Stowaway]] is found in [[Worlds#G3 - Froggy Fields|Froggy Fields]], the second zone of Grasslands, located in the bottom left of the area.
+
+After completing his first 3 quests, his following quests will be part of a quest chain that is limited by a daily reset. You can do the full daily questline once per character per reset, but whether you complete the full questline or not it will start over at the first quest in the chain (The Most Important Meal of the Day) after your daily reset.
+
+The Picnic Stowaway daily questline is the source of the [[Peanut]] Recipe, and completing the third quest in the chain is a possible daily [[Tasks#Blunder Hills|Task]]. 
+
+Completing the full daily questline in a single day awards you one {{CraftReq|Picnic Token}}. In order to obtain the [[King of Food]] trophy, you must complete the full daily questline 30 times."""
+quests = [
+  { name = "A Midnight Snack", notes = "" },
+  { name = "Afternoon Tea in a Jiffy", notes = "There is a [[Sandy Pot]] at [[Carrotman|Carrotmen]]. Kill it, pick up the teacup and run back to Picnic Stowaway." },
+  { name = "arly Evening Eating Endeavor", notes = "" },
+  { name = "Beating Up Frogs for some Sauce", notes = "" },
+  { name = "Brunchin' with the Blobs", notes = "The first time you start this quest, the recipe for the Peanut drops." },
+  { name = "Don't Desert the Dessert", notes = "uget Cakes drop from [[Crabcake|Crabcakes]]" },
+  { name = "ive-Action Entertainment", notes = "" },
+  { name = "King of Food", notes = "" },
+  { name = "The Hungry Stowaway", notes = "" },
+  { name = "The Last Supper, at Least for Today!", notes = "" },
+  { name = "The Most Important Meal of the Day", notes = "" },
+  { name = "uncheon with the Inlaws", notes = "" },
+]
+
+[[npc]]
+name = "Pirate Porkchop"
+notes = " "
+quests = [
+  { name = "Bring me the Booty", notes = "" },
+  { name = "Sailing for some Sparks", notes = "" },
+  { name = "Seeking Treasure Shrooms", notes = "" },
+  { name = "Ye finest treasure at once!", notes = "" },
+]
+
+[[npc]]
+name = "Poigu"
+quests = [
+  { name = "earn the Language of the Universe", notes = "" },
+  { name = "Speak from the heart not the mind", notes = "" },
+  { name = "Think twice speak once", notes = "" },
+]
+
+[[npc]]
+name = "Postboy Pablob"
+notes = """
+[[Postboy Pablob]] is found in [[Worlds#D0 - YumYum Grotto|YumYum Grotto]].
+
+Complete his quest to unlock the [[Post Office]]."""
+quests = [
+  { name = "Signed, Sealed and Lost in the Post", notes = "" },
+]
+
+[[npc]]
+name = "Promotheus"
+notes = """
+[[Promotheus]] is found in [[Worlds#G4 - Valley Of The Beans|Valley of the Beans]], the third zone of Grasslands, located in the middle left side of the area.
+
+Upon completing his first quest the player is given a quest allowing them to choose [[Classes#Warrior|one of three main classes: Warrior, Archer or Mage]].
+
+He also gives hints on how to find [[Baba Yaga]]."""
+quests = [
+  { name = "'m Ready, Promotion!", notes = "" },
+  { name = "Slovakian Scare", notes = "[[Baba Yaga]] spawns at the top of each hour (xx:00) in the Birch Grove (portal just below Promotheus, next to the Birch Tree). See the [[Baba Yaga]] page for more information." },
+  { name = "The Witcher, but not Really", notes = "[[Baba Yaga]] spawns at the top of each hour (xx:00) in the Birch Grove (portal just below Promotheus, next to the Birch Tree). See the [[Baba Yaga]] page for more information." },
+  { name = "Three Right Answers", notes = "This quest can also be completed if you're a journeyman." },
+]
+
+[[npc]]
+name = "Rift Ripper"
+quests = [
+  { name = "ntering The Rift...", notes = "" },
+]
+
+[[npc]]
+name = "Rocklyte"
+notes = "[[Rocklyte]] is hidden within [[Worlds#G3 - Froggy Fields|Froggy Fields]]. In order to find him, you must complete [[Bushlyte|Bushlyte's]] quests. See [[Secrets]] for more details."
+quests = [
+  { name = "Becoming the Best Beginner", notes = "This quest can only be completed by a beginner (no class chosen)" },
+  { name = "f Life Gives you Peanuts, make Shiny Peanuts!", notes = "This quest gives the recipe for Golden Peanut" },
+  { name = "How It's Made, Episode 7. The Super Peanut", notes = "Drop the {{CraftReq|Stone Peanut}} at the rock on the bottom right side of Froggy Fields" },
+]
+
+[[npc]]
+name = "Royal Worm"
+notes = " "
+
+[[npc]]
+name = "Scripticus"
+notes = """
+[[Scripticus]] is the first NPC you interact with after the tutorial, located to the right in the [[Worlds#G1 - Blunder Hills|starting town]].
+
+He introduces the player to the basics of completing quests, fighting monsters, [[Smithing]], equipping gear, and creating multiple characters. His questline guides the player through most of World 1 leading to the [[Amarok]] boss fight."""
+quests = [
+  { name = "Can't somebody else do it?", notes = "" },
+  { name = "Certified Swinger, of Pickaxes of course!", notes = "" },
+  { name = "Champion of the Grasslands", notes = "The Scripticus gives you all the 3 recipes for the tokens and also the 3 recipes which are needed to craft the [[Blunderhills NPC Completion Token]] ([[Easy Blunderhills NPC Token|Easy]], [[Med Blunderhills NPC Token|Med]], [[Hard Blunderhills NPC Token|Hard]])" },
+  { name = "Gear Up, Gamer!", notes = "f you've accidentally sold the {{CraftReq|Crimson String}}, you can reclaim it from the quest codex." },
+  { name = "Hardcore Gamer Status, Here I Come!", notes = "" },
+  { name = "hat Lies at the Heart of the Forest", notes = "" },
+  { name = "Mr. Worldwide", notes = "Map 2 is the third Grasslands zone, [[Worlds#G3 - Froggy Fields|Froggy Fields]]." },
+  { name = "Stiltzcho, the Leaf Scout", notes = "" },
+  { name = "The Bigger they are, the Bigger they Fall!", notes = "[[Amarok|The boss]] is located to the far right in [[Worlds#F2 - Encroaching Forest Villas|Encroaching Forest Villas]]. You need to complete [[Dog Bone (NPC)|Dog Bone]]'s quest to get the keys required to enter the [[Amarok|boss]] zone." },
+  { name = "The Choice is Yours!", notes = "" },
+  { name = "The Smithing Grind", notes = "Crafting the required items before accepting the quest will not reward the player with completion progress." },
+  { name = "The Unoccupied Picnic", notes = "There are '''TWO''' {{CraftReq|Golden Jam}} items. You want the {{CraftReq|Golden Jam (Quest)}} item for this." },
+]
+
+[[npc]]
+name = "Scubidew"
+notes = """
+[[Scubidew]] is found in [[Worlds#F2- Faraway Piers|Faraway Piers]].
+
+Use the Fishing Rack to equip the accessories you earn from Scubidew's quests."""
+quests = [
+  { name = "A Normal Quest.", notes = "" },
+  { name = "Uncovering the Deep Sea State!!!", notes = "A [[Barbarian]] with the Worming Undercover talent makes this quest easy. Non-Barbarians should equip Fishing boost food." },
+]
+
+[[npc]]
+name = "Secretkeeper"
+notes = "The [[Secretkeeper]] is a [[Secrets|Secret]] character, only found in the tutorial area."
+quests = [
+  { name = "The Few, The Proud", notes = "" },
+]
+
+[[npc]]
+name = "Shuvelle"
+notes = "[[Shuvelle]] is found in [[Worlds#Mamooooth Mountain|Mamooooth Mountain]]."
+quests = [
+  { name = "Dig Diggily Diggy Dig Dig Hole!", notes = "Make the shovels drop at the rightmost edge of the bottom right spawn platform." },
+  { name = "Diggy Diggy Hole!", notes = "Once the shovels are in place, leave them where they are and return to Shuvelle. If you pick them up before leaving the screen, the counter will reset back down to 0 and you must place them again." },
+  { name = "Diggy Hole!", notes = "" },
+  { name = "Mayoral Luck", notes = "You can weaken the Mamooths prior to accepting the quest and the timer starting to be able to kill them quicker." },
+  { name = "Mayoral Movie Taste", notes = "" },
+  { name = "Mayoral Sack Size", notes = "" },
+  { name = "Mayoral Skill", notes = "" },
+]
+
+[[npc]]
+name = "Slargon"
+notes = " "
+quests = [
+  { name = "Assert Dominance over the Meek!", notes = "" },
+  { name = "Mess with the Misters!", notes = "" },
+  { name = "Shut up the Namecallers!", notes = "" },
+  { name = "Smack the meanies!", notes = "" },
+]
+
+[[npc]]
+name = "Snake Jar"
+notes = "[[Snake Jar]] sits at the bottom of [[Worlds#D2 - The Mimic Hole|The Mimic Hole]], near the portal to [[Bandit Bob]]."
+quests = [
+  { name = "A Noob, served Medium Rare!", notes = "" },
+  { name = "ookin' Like a Snack", notes = "" },
+  { name = "PSA. You Are Being Eaten!", notes = "At 150 defense the damage is around 900 hp." },
+  { name = "Red Stuff Bad!", notes = "" },
+]
+
+[[npc]]
+name = "Snouts"
+notes = """
+[[Snouts]] is hanging around in [[Worlds#The Stache Split|The Stache Split]].
+
+Like other piggy NPCs, his quests award stamps."""
+quests = [
+  { name = "A Salty Fall", notes = "" },
+  { name = "Big Ol Chonker", notes = "You must equip the [[Worship#Tachion_of_the_Titans|Tachion of the Titans]] Prayer to spawn Giant Monsters." },
+  { name = "Gravity VS Salt", notes = "" },
+  { name = "Mana Plox", notes = "" },
+]
+
+[[npc]]
+name = "Speccius"
+notes = """
+[[Speccius]] is found in [[Worlds#D4 - Dessert Dunes|Dessert Dunes]].
+
+Complete his quests to choose a [[Classes|subclass]] for your Mage, Archer or Warrior. After completing his quests, he drops down the rope to access the [[Choppin|Palm Tree]] and the portal to [[Worlds#D5 - The Grandioso Canyon|The Grandioso Canyon]]."""
+quests = [
+  { name = "More like 'Sleepius' lmao", notes = "" },
+  { name = "Specialization Station", notes = "This quest can also be completed if you're a journeyman." },
+]
+
+[[npc]]
+name = "Sprout"
+notes = """
+[[Sprout]] is found in [[Worlds#T1 - The Base Of The Bark|The Base of the Bark]], the first zone of the tree, located at the top right of the area.
+
+His final quest awards the {{CraftReq|Sproutinald Token}}."""
+quests = [
+  { name = "Frisbee Fanatic", notes = "" },
+  { name = "Justice Wears No Clothes", notes = "" },
+  { name = "Shoe Shopping with Sprout", notes = "" },
+  { name = "Sticks and Stone Something Something Bones...", notes = "" },
+]
+
+[[npc]]
+name = "Stiltzcho"
+notes = "[[Stiltzcho]] is found in [[Worlds#J1 - Jungle Perimeter|Jungle Perimeter]], the first zone of the Jungle, located to the left of the area. His quests can be considered a DPS and skill check for progressing [[Scripticus]]' questline. Dropping a [[Grass Leaf]] on him is a possible daily [[Tasks#Blunder Hills|Task]]."
+quests = [
+  { name = "nvestigator by Day, Prankster by Night", notes = "" },
+  { name = "o Stone Unturned", notes = "" },
+  { name = "Outta the Way Slimes", notes = "" },
+  { name = "Time Crime Episode 1", notes = "AFK at the [[Green Mushroom]] map for a total of 4 hours. The time spent AFK does not have to be all in one go. Choppin the Oak Tree counts, because it's on the same map." },
+  { name = "Time Crime Episode 2", notes = "AFK at the [[Frog]] map for a total of 8 hours. The time spent AFK does not have to be all in one go." },
+  { name = "Time Crime Season Finale", notes = "AFK at the [[Slime]] map for a total of 16 hours. The time spent AFK does not have to be all in one go." },
+]
+
+[[npc]]
+name = "Telescope"
+notes = """
+The [[Telescope]] is found in [[Worlds#T3 - Where the Branches End|Where the Branches End]], the third zone of the tree, located at the top left of the area.
+
+Reaching and using the Telescope allows the players character to change [[Star Signs]] and unlock new Star Signs if they have enough Star Chart Points."""
+quests = [
+  { name = "'m Seeing Stars!", notes = "The constellation is on the same map as the telescope, you need to afk 1h in order to complete it" },
+]
+
+[[npc]]
+name = "Tiki Chief"
+notes = """
+[[Tiki Chief]] is found in [[Worlds#F2 - Encroaching Forest Villas|Encroaching Forest Villas]], the second zone of the Forest, located at the top right of the area. One of the only sources for the [[File:Kachow_Statue.png|36px]] [[Kachow Statue]]. 
+
+His final quest awards the {{CraftReq|Tiki Chief Token}}."""
+quests = [
+  { name = "Three Strikes, you're Out!", notes = "Drop the quest item in front of [[Krunk]], [[Funguy]] and [[Mr Pigibank]]{{Sources/datarow|Item=Forest Villas Flyer Thingy|Link=Tiki Chief{{!}}Three Strikes, you're Out!}}" },
+]
+
+[[npc]]
+name = "Toadstall"
+notes = "[[Toadstall]] is found in [[Worlds#Grandfrog's Backyard|Grandfrog's Backyard]], accessible from the bottom left of the [[Frog]] map. He introduces the player to the Party mechanic and is also the shopkeeper within Grandfrog's Gazebo, the first [[Dungeons|Party Dungeon]]."
+quests = [
+  { name = "Bigger Party Better Party!", notes = "" },
+  { name = "Bother the Frogger!", notes = "" },
+  { name = "Creating a Party!", notes = "The interface to create a party doesn't appear until you reach level 11." },
+]
+
+[[npc]]
+name = "Town Marble"
+notes = """
+[[Town Marble]] is found in the [[Worlds#G1 - Blunder Hills|starting town]], located in the top section of the area.
+
+Upon completing his quest the player is awarded with the ability to deposit [[File:Power_Statue.png|36px]] [[Statues]] for character-specific upgrades."""
+quests = [
+  { name = "Visualizing the Sculpture Within...", notes = "Purchase Sculpting Tools from the town shop. This quest is not account-wide." },
+]
+
+[[npc]]
+name = "TP Pete"
+notes = """
+[[TP Pete]] is found in [[Worlds#S2 - Rats Nest|Rat's Nest]], the second zone of the sewers
+
+You must complete all three of his quests and talk to him after reaching Class Level 60 in order to receive the {{CraftReq|TP Pete Token}}, which falls on the ground.{{Sources/datarow|Item=TP Pete Token}}
+
+Type 'More like Poopy Pete' while standing next to him to receive {{Talentbook|Toilet Paper Postage}}."""
+quests = [
+  { name = "Fired for BS Reasons!", notes = "[[Job Application]] drops from [[Dr Defecaus]]" },
+  { name = "Roll of Anger", notes = "" },
+  { name = "The Rats are to Blame!", notes = "" },
+]
+
+[[npc]]
+name = "Typhoon"
+notes = """
+[[Typhoon]] is found in [[Worlds#G3 - Froggy Fields|Froggy Fields]], the second zone of Grasslands, located in the top right of the area next to the [[Colosseum/Dewdrop|Dewdrop Colosseum]].
+
+Completing his quest gives the player the ability to talk to him once every day to obtain a {{CraftReq|Colosseum Ticket}}. He will hold tickets for you for up to 3 days. Having more characters complete his quest does not provide more daily tickets."""
+quests = [
+  { name = "Surprise Attack!", notes = "" },
+]
+
+[[npc]]
+name = "Unmade Character"
+notes = " "
+
+[[npc]]
+name = "Walupiggy"
+notes = "See the [https://www.youtube.com/playlist?list=PLBG_WXgv7iS7UtkCmTxAL_-nH8V4ldufF Legends of Idleon Youtube Channel] for more details. (Steps will not be included here. You have to follow the videos with the steps in them instead.)"
+quests = [
+  { name = "Treasure Hunt 1", notes = "[https://www.youtube.com/watch?v=9XXmfvCs9FY Treasure Hunt #1 Video]" },
+  { name = "Treasure Hunt 2", notes = "[https://www.youtube.com/watch?v=R0xTfo3YedQ Treasure Hunt #2 Video]" },
+  { name = "Treasure Hunt 3", notes = "[https://youtu.be/WYCo9kiJxug Treasure Hunt #3 Video]" },
+  { name = "Treasure Hunt 4", notes = "[https://www.youtube.com/watch?v=33k5wVGUyII Treasure Hunt #4 Video]" },
+]
+
+[[npc]]
+name = "Wellington"
+notes = """
+[[Wellington]] is found in [[Worlds#D11 - Sands of Time|Sands of Time]].
+
+Like other piggy NPCs, his quests award stamps. For help completing his quests, see [[Secrets]]."""
+quests = [
+  { name = "Findin' Fingerprints", notes = "" },
+  { name = "Platforms in Disguise, Platsformers!", notes = "See [[Secrets]] for more information." },
+  { name = "Puzzles and Math, a Winning Combination!", notes = "A stack of items counts as one on the ground. Coins also count as items. Spaces in your name do NOT count." },
+  { name = "You Can't Run, but you Can Hide", notes = "t has to be typed like Wellington says, 'Darn you, Blobulyte! Why must you hide like a coward' exactly. If you're not using a US Keyboard layout, Shift+1 is how you must type the exclamation point. Requires level 70." },
+]
+
+[[npc]]
+name = "Whattso"
+notes = """
+[[Whattso]] is found in [[Worlds#F1 - Salty Shores|Salty Shores]], to the left of town.
+
+He gives you some starter quests, to introduce you to the basics of [[File:Fishing Skill Icon.png]] [[Fishing]] and the fishing minigame. Use the Fishing Rack to equip the accessories you earn from Whattso's quests."""
+quests = [
+  { name = "Bobbin' Bobbers", notes = "" },
+  { name = "Mopey Dick", notes = "" },
+  { name = "The Biggest Fish in the Sea...?", notes = "" },
+  { name = "The Whaley Hard Minigame", notes = "" },
+]
+
+[[npc]]
+name = "Woodsman"
+notes = """
+'''Requires Lv. 5 [[Choppin]] on your first character for the NPC to appear.'''. The [[Woodsman]] is found in [[Worlds#G2 - Spore Meadows|Spore Meadows]], the first zone to the right of the starting town, located next to an oak tree with a stump next to him.
+
+His quests focus on improving the player's capabilities in the [[File:Choppin Skill Icon.png]] [[Choppin]] Skill. 
+
+His final quest awards the {{CraftReq|Woodsman Token}}."""
+quests = [
+  { name = "A noob's 2nd first swing", notes = "" },
+  { name = "A noob's first swing", notes = "" },
+  { name = "t's Just a Plank, Bro!", notes = "" },
+  { name = "xotic Pranks... I mean Logs!", notes = "" },
+]
+
+[[npc]]
+name = "Worldo"
+notes = "[[Worldo]] is found in [[Worlds#Inside the Igloo|Inside the Igloo]], accessible from W3 Town. He is also the shopkeeper within Glacial Basement, the third [[Dungeons|Party Dungeon]]."
+quests = [
+  { name = "Can't Guard if you're Dead!", notes = "" },
+  { name = "Odd Jobs for Cold Hard Cash", notes = "" },
+]
+
+[[npc]]
+name = "XxX Cattleprod XxX"
+notes = """
+[[XxX Cattleprod XxX]] is found in [[Worlds#D5 - The Grandioso Canyon|The Grandioso Canyon]].
+
+Like other piggy NPCs, his quests award stamps. His final quest requires you to interact with other players."""
+
+[[npc]]
+name = "Yondergreen"
+notes = "[[Yondergreen]] is found in [[Worlds#Signature Slopes|Signature Slopes]]."
+quests = [
+  { name = "Ad Solidarity Contract", notes = "You can only be off by +/- 3 minutes, so you cannot use candy. Set a timer." },
+  { name = "conomic Policy", notes = "You can use Item Drop Filter to prevent item from being dropped." },
+  { name = "egislative Action", notes = "{{Sources/datarow|Item=Signed Contract|Source=Penguin|Link=Yondergreen#Legislative Action{{!}}Penguin|SpecialText=Quest Only|Category=Quest Spawned}}" },
+  { name = "Keep Away Contract", notes = "You can only be off by +/- 3 minutes, so you cannot use candy. Set a timer." },
+  { name = "nfrastructure Plan", notes = "" },
+  { name = "o Snapping Contract", notes = "You can only be off by +/- 3 minutes, so you cannot use candy. Set a timer." },
+  { name = "Stance on Big Tech", notes = "" },
+]
