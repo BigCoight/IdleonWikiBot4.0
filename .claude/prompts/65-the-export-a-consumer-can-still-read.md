@@ -56,7 +56,12 @@ our changes from the game's afterwards.
    around a difference it does not explain.
 6. **Fix the class, not the instance.** `baseShinyRate` is a fraction that became
    a percentage. It was found by eye. Go looking for the others.
-7. Task 64 is unmerged in `../wt-64` and is not yours. Do not touch that tree.
+7. **Task 64 is absorbed by this task and its work is yours to carry forward.**
+   It is committed on `task-64-typescript-against-3-0` as `d4836dd` and is **not
+   on main**: `core/tools/port/ts_changelog.py`, `tests/test_ts_changelog.py`, a
+   `reports/README.md` row and the report. Six tests pass. Start from that
+   branch. The tool is right and is pointed at the wrong tree -- and it does not
+   stamp which checkout it read, which is why a wrong report read as a right one.
 
 Everything above is dispatch metadata and is not part of the prompt. Paste the
 block below verbatim.
@@ -117,7 +122,11 @@ Our only outside consumer reads 3.0's shape. Renames are fine and stay. The
          git worktree add -b task-65-<short-slug> ../wt-65 HEAD
    - **Never link anything into or out of it.** **Never remove it**, and never
      use `--force` on one. You commit and stop; the architect sweeps it.
-   - `../wt-63` and `../wt-64` are other people's trees. Leave them alone.
+   - Branch from Task 64's work rather than from `main`, since this absorbs it:
+         git worktree add -b task-65-<short-slug> ../wt-65 task-64-typescript-against-3-0
+     If you branch from HEAD instead, say so and cherry-pick `d4836dd`.
+   - `../wt-63` is someone else's tree. Leave it alone. `../wt-64` is finished
+     and its branch is yours; do not work inside that worktree either.
 
 6. EXECUTE, to the standards you read in step 1.
    - **Every one of the 78 accounted for individually**: repository, field,
