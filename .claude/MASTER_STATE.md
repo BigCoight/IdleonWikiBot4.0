@@ -856,6 +856,20 @@ worker reads both. That is the same mistake as the dispatch prompt restating
 A brief that has been compressed until a worker has to guess has not been
 compressed, it has been damaged.
 
+### A worker may write one, unnumbered
+
+The template's step 7 lets a task write a brief for residue it found and cannot
+do. It carries the same four parts and the same bar as any other, plus two rules
+the architect enforces on merge:
+
+- **No number.** The file is `<slug>.md` and the architect numbers and renames
+  it. Decision 95's hazard is the reason -- a live worker cannot know what is
+  free, and 46 was claimed twice. **Task 60 numbered its own 61 and got away with
+  it**, which is the near-miss rather than the precedent.
+- **A measurement, not a hunch.** 60's residue brief carried 551 of 691 and
+  63 of 63; that is why it was worth keeping. The architect declines one that
+  cannot show its numbers, and the finding goes in `context/state/` instead.
+
 ### Done briefs move to `.claude/tasks/done/`
 
 Measured 2026-08-26: **88,066 of 140,116 characters** of brief -- 63% -- belong
@@ -1076,6 +1090,19 @@ BRIEF: .claude/tasks/<NN>-<slug>.md
 
 7. UPDATE `.claude/MASTER_STATE.md` -- your task's row, any new questions.
    - Measurements go to `.claude/context/state/<subject>.md`.
+   - **Found something real and out of scope? Write it a brief.** Not a note in
+     your report -- a brief, to the standard in "How a brief is written", in
+     `.claude/tasks/<slug>.md` with **no number**. The architect numbers it on
+     merge, because another worker may be live and 46 was claimed twice.
+     - **The bar is a measurement in hand.** Task 60 found that the two readers
+       of `resources.mbs` disagree -- 551 of 691 names agreeing, **63 of 63
+       sprites differing** -- and wrote that up rather than dropping it. Those
+       numbers cost a whole task to re-take, and the brief is why they were not
+       lost. Without numbers you have a wish, and a wish goes in the report.
+     - **Residue is what you found, not what you did not finish.** Work your
+       brief asked for is yours: do it, or say plainly that you did not and why.
+       A brief is not a way to hand back scope.
+     - Say in your report which briefs you wrote and why each is not yours.
 
 8. COMMIT, MERGE, RELEASE. Only if step 6 passed.
    - **`git branch --show-current` must not say `main`.** If it does, stop and run
