@@ -1,15 +1,15 @@
 # Where repositories overlap, 1.20d
 
-Every pair of the **167 repositories** this build can produce, compared on the keys of the keyed export. **586 pairs** have at least 90% of the smaller one's keys inside the larger's.
+Every pair of the **170 repositories** this build can produce, compared on the keys of the keyed export. **620 pairs** have at least 90% of the smaller one's keys inside the larger's.
 
-**A shared key is only evidence when the key is a name.** Where a repository is keyed by position, any two of them share every key of the shorter one, and nothing follows from it. That is what most of this report is: **466 of the 586 pairs** are positions inside positions.
+**A shared key is only evidence when the key is a name.** Where a repository is keyed by position, any two of them share every key of the shorter one, and nothing follows from it. That is what most of this report is: **500 of the 620 pairs** are positions inside positions.
 
 | Kind | Pairs | What to do with it |
 | --- | ---: | --- |
 | **same identity** | 7 | one subject, two files -- the merge candidates |
 | **subset** | 113 | a view of the larger; cross-reference, do not merge |
 | **shared input, different subject** | 0 | leave alone |
-| **coincidence** | 466 | positions of equal length; leave alone |
+| **coincidence** | 500 | positions of equal length; leave alone |
 
 ## same identity -- 7 pair(s)
 
@@ -110,7 +110,7 @@ shared input says nothing about a shared subject.
 None. Every pair that reaches the threshold does so on its keys, and
 the pairs that share a section share no keys -- see the last section.
 
-## coincidence -- 466 pair(s)
+## coincidence -- 500 pair(s)
 
 Both are keyed by position and neither has anything else in common.
 Two lists of the same length share every key; two lists of different
@@ -121,12 +121,13 @@ morning.
 
 ### Identical key sets
 
-**4 pairs hold exactly the same keys**, which is where a reader stops. Each one is two tables of equal length and nothing more. Screening them for a same-length table that might name the slots turns up the game's options menu for the arena and its `K`/`M`/`B` number suffixes for the bell -- so that screen is wrong more often than it is right, and only a content test settles one.
+**5 pairs hold exactly the same keys**, which is where a reader stops. Each one is two tables of equal length and nothing more. Screening them for a same-length table that might name the slots turns up the game's options menu for the arena and its `K`/`M`/`B` number suffixes for the bell -- so that screen is wrong more often than it is right, and only a content test settles one.
 
 A further 1 pair(s) of equal length **did** survive a content test and are under *same identity* above, with the evidence in `overrides/names/repo_identity.toml`.
 
 | Smaller | Larger | Shared | Of the smaller | Note |
 | --- | --- | ---: | ---: | --- |
+| `TalentDetailRepo` (680) | `TalentRepo` (680) | 680 | 100% | identical keys |
 | `ArenaBonusRepo` (16) | `RiftTaskRepo` (16) | 16 | 100% | identical keys |
 | `CarryCapacityRepo` (9) | `OrionUpgradeRepo` (9) | 9 | 100% | identical keys |
 | `SummonUnitRepo` (8) | `WorshipRepo` (8) | 8 | 100% | identical keys |
@@ -136,25 +137,32 @@ A further 1 pair(s) of equal length **did** survive a content test and are under
 
 | Smaller | Larger | Shared | Of the smaller | Note |
 | --- | --- | ---: | ---: | --- |
+| `TalentDetailRepo` (680) | `TalentRepo` (680) | 680 | 100% | identical keys |
+| `MapPortalsRepo` (327) | `TalentDetailRepo` (680) | 327 | 100% |  |
 | `MapPortalsRepo` (327) | `TalentRepo` (680) | 327 | 100% |  |
+| `MapSceneRepo` (327) | `TalentDetailRepo` (680) | 327 | 100% |  |
 | `MapSceneRepo` (327) | `TalentRepo` (680) | 327 | 100% |  |
 | `ResearchGridBonusRepo` (240) | `MapPortalsRepo` (327) | 240 | 100% |  |
 | `ResearchGridBonusRepo` (240) | `MapSceneRepo` (327) | 240 | 100% |  |
+| `ResearchGridBonusRepo` (240) | `TalentDetailRepo` (680) | 240 | 100% |  |
 | `ResearchGridBonusRepo` (240) | `TalentRepo` (680) | 240 | 100% |  |
 | `SteamAchievementRepo` (130) | `MapPortalsRepo` (327) | 130 | 100% |  |
 | `SteamAchievementRepo` (130) | `MapSceneRepo` (327) | 130 | 100% |  |
 | `SteamAchievementRepo` (130) | `ResearchGridBonusRepo` (240) | 130 | 100% |  |
+| `SteamAchievementRepo` (130) | `TalentDetailRepo` (680) | 130 | 100% |  |
 | `SteamAchievementRepo` (130) | `TalentRepo` (680) | 130 | 100% |  |
 | `GuildIconRepo` (123) | `MapPortalsRepo` (327) | 123 | 100% |  |
 | `GuildIconRepo` (123) | `MapSceneRepo` (327) | 123 | 100% |  |
 | `GuildIconRepo` (123) | `ResearchGridBonusRepo` (240) | 123 | 100% |  |
 | `GuildIconRepo` (123) | `SteamAchievementRepo` (130) | 123 | 100% |  |
+| `GuildIconRepo` (123) | `TalentDetailRepo` (680) | 123 | 100% |  |
 | `GuildIconRepo` (123) | `TalentRepo` (680) | 123 | 100% |  |
 | `EtcBonusRepo` (107) | `GuildIconRepo` (123) | 107 | 100% |  |
 | `EtcBonusRepo` (107) | `MapPortalsRepo` (327) | 107 | 100% |  |
 | `EtcBonusRepo` (107) | `MapSceneRepo` (327) | 107 | 100% |  |
 | `EtcBonusRepo` (107) | `ResearchGridBonusRepo` (240) | 107 | 100% |  |
 | `EtcBonusRepo` (107) | `SteamAchievementRepo` (130) | 107 | 100% |  |
+| `EtcBonusRepo` (107) | `TalentDetailRepo` (680) | 107 | 100% |  |
 | `EtcBonusRepo` (107) | `TalentRepo` (680) | 107 | 100% |  |
 | `CardBonusRepo` (101) | `EtcBonusRepo` (107) | 101 | 100% |  |
 | `CardBonusRepo` (101) | `GuildIconRepo` (123) | 101 | 100% |  |
@@ -162,12 +170,14 @@ A further 1 pair(s) of equal length **did** survive a content test and are under
 | `CardBonusRepo` (101) | `MapSceneRepo` (327) | 101 | 100% |  |
 | `CardBonusRepo` (101) | `ResearchGridBonusRepo` (240) | 101 | 100% |  |
 | `CardBonusRepo` (101) | `SteamAchievementRepo` (130) | 101 | 100% |  |
+| `CardBonusRepo` (101) | `TalentDetailRepo` (680) | 101 | 100% |  |
 | `CardBonusRepo` (101) | `TalentRepo` (680) | 101 | 100% |  |
 | `RoyalResourceRepo` (80) | `GuildIconRepo` (123) | 80 | 100% |  |
 | `RoyalResourceRepo` (80) | `MapPortalsRepo` (327) | 80 | 100% |  |
 | `RoyalResourceRepo` (80) | `MapSceneRepo` (327) | 80 | 100% |  |
 | `RoyalResourceRepo` (80) | `ResearchGridBonusRepo` (240) | 80 | 100% |  |
 | `RoyalResourceRepo` (80) | `SteamAchievementRepo` (130) | 80 | 100% |  |
+| `RoyalResourceRepo` (80) | `TalentDetailRepo` (680) | 80 | 100% |  |
 | `RoyalResourceRepo` (80) | `TalentRepo` (680) | 80 | 100% |  |
 | `RoyalResourceRepo` (80) | `CardBonusRepo` (101) | 79 | 99% |  |
 | `RoyalResourceRepo` (80) | `EtcBonusRepo` (107) | 79 | 99% |  |
@@ -177,6 +187,7 @@ A further 1 pair(s) of equal length **did** survive a content test and are under
 | `DreamChallengeRepo` (77) | `ResearchGridBonusRepo` (240) | 77 | 100% |  |
 | `DreamChallengeRepo` (77) | `RoyalResourceRepo` (80) | 77 | 100% |  |
 | `DreamChallengeRepo` (77) | `SteamAchievementRepo` (130) | 77 | 100% |  |
+| `DreamChallengeRepo` (77) | `TalentDetailRepo` (680) | 77 | 100% |  |
 | `DreamChallengeRepo` (77) | `TalentRepo` (680) | 77 | 100% |  |
 | `DreamChallengeRepo` (77) | `CardBonusRepo` (101) | 76 | 99% |  |
 | `DreamChallengeRepo` (77) | `EtcBonusRepo` (107) | 76 | 99% |  |
@@ -186,25 +197,15 @@ A further 1 pair(s) of equal length **did** survive a content test and are under
 | `SteamAchieveRepo` (61) | `MapSceneRepo` (327) | 61 | 100% |  |
 | `SteamAchieveRepo` (61) | `ResearchGridBonusRepo` (240) | 61 | 100% |  |
 | `SteamAchieveRepo` (61) | `RoyalResourceRepo` (80) | 61 | 100% |  |
-| `SteamAchieveRepo` (61) | `SteamAchievementRepo` (130) | 61 | 100% |  |
-| `SteamAchieveRepo` (61) | `TalentRepo` (680) | 61 | 100% |  |
-| `SteamAchieveRepo` (61) | `CardBonusRepo` (101) | 60 | 98% |  |
-| `SteamAchieveRepo` (61) | `EtcBonusRepo` (107) | 60 | 98% |  |
-| `ButtonTaskRepo` (57) | `DreamChallengeRepo` (77) | 57 | 100% |  |
-| `ButtonTaskRepo` (57) | `GuildIconRepo` (123) | 57 | 100% |  |
-| `ButtonTaskRepo` (57) | `MapPortalsRepo` (327) | 57 | 100% |  |
-| `ButtonTaskRepo` (57) | `MapSceneRepo` (327) | 57 | 100% |  |
-| `ButtonTaskRepo` (57) | `ResearchGridBonusRepo` (240) | 57 | 100% |  |
-| `ButtonTaskRepo` (57) | `RoyalResourceRepo` (80) | 57 | 100% |  |
-| _and 406 more of this kind_ | | | | |
+| _and 440 more of this kind_ | | | | |
 
-## Shared by name and not by key -- 31 pair(s)
+## Shared by name and not by key -- 36 pair(s)
 
 **Everything above compares keys, and a key comparison cannot see two repositories that describe the same things and key them differently.** The talent tables are the case that matters: the talent list keys by position, the attack moves key by the move's name, and 92 of the 93 moves are a talent -- while the two share not one key. On keys alone that family reads as unrelated.
 
 So the same sweep runs again over every name a row goes by -- its key and its `internalName`, `displayName`, `name` or `petId` -- with numbers refused for the same reason as before. Listed here are the pairs that reach the threshold on names and do not reach it on keys.
 
-**28 of the 31 are `AssetRepo`**, and those are a reference rather than a shared subject: a picture is named after the thing it depicts, so the art catalogue names most of the game without being about any of it. They are listed rather than filtered, because the rule that would drop them is the kind of special case that later drops something real.
+**29 of the 36 are `AssetRepo`**, and those are a reference rather than a shared subject: a picture is named after the thing it depicts, so the art catalogue names most of the game without being about any of it. They are listed rather than filtered, because the rule that would drop them is the kind of special case that later drops something real.
 
 | Smaller | Larger | Shared | Of the smaller | Note |
 | --- | --- | ---: | ---: | --- |
@@ -217,6 +218,7 @@ So the same sweep runs again over every name a row goes by -- its key and its `i
 | `UsesRepo` (1207) | `AssetRepo` (39950) | 1203 | 100% |  |
 | `RecipeRepo` (818) | `AssetRepo` (39950) | 818 | 100% |  |
 | `ItemSetRepo` (420) | `AssetRepo` (39950) | 419 | 100% |  |
+| `TalentDetailRepo` (389) | `AssetRepo` (39950) | 388 | 100% |  |
 | `TalentRepo` (389) | `AssetRepo` (39950) | 388 | 100% |  |
 | `CardDropChanceRepo` (229) | `AssetRepo` (39950) | 228 | 100% |  |
 | `StorageOrderRepo` (171) | `AssetRepo` (39950) | 162 | 95% |  |
@@ -224,7 +226,9 @@ So the same sweep runs again over every name a row goes by -- its key and its `i
 | `GuildIconRepo` (123) | `AssetRepo` (39950) | 123 | 100% |  |
 | `AccountWideQuestRepo` (95) | `QuestNameRepo` (952) | 95 | 100% |  |
 | `ActiveTalentRepo` (93) | `AssetRepo` (39950) | 92 | 99% |  |
+| `ActiveTalentRepo` (93) | `TalentDetailRepo` (389) | 92 | 99% |  |
 | `ActiveTalentRepo` (93) | `TalentRepo` (389) | 92 | 99% |  |
+| `VialRepo` (86) | `BubbleRepo` (463) | 86 | 100% |  |
 | `SteamAchievementRepo` (60) | `AchievementRepo` (269) | 60 | 100% |  |
 | `KeychainBonusRepo` (50) | `AssetRepo` (39950) | 50 | 100% |  |
 | `DungeonItemRepo` (48) | `AssetRepo` (39950) | 48 | 100% |  |
@@ -234,20 +238,26 @@ So the same sweep runs again over every name a row goes by -- its key and its `i
 | `BuildingRepo` (27) | `AssetRepo` (39950) | 27 | 100% |  |
 | `AnvilRepo` (26) | `AssetRepo` (39950) | 25 | 96% |  |
 | `CritterRepo` (22) | `AssetRepo` (39950) | 22 | 100% |  |
+| `PoppyUpgradeRepo` (20) | `FeatherRepo` (29) | 20 | 100% |  |
 | `RefineryCostRepo` (18) | `AssetRepo` (39950) | 18 | 100% |  |
 | `ItemEquipNoteRepo` (14) | `AssetRepo` (39950) | 14 | 100% |  |
 | `TrapBoxRepo` (14) | `AssetRepo` (39950) | 14 | 100% |  |
 | `SaltLickRepo` (12) | `AssetRepo` (39950) | 12 | 100% |  |
 | `ShrineRepo` (9) | `AssetRepo` (39950) | 9 | 100% |  |
+| `OrionUpgradeRepo` (9) | `FeatherRepo` (29) | 9 | 100% |  |
 
-## Sections more than one repository reads -- 12
+## Sections more than one repository reads -- 15
 
-Shared input is the weakest signal here, and this is the measurement of how weak. **10 of the 12 sections below are read by repositories that do not have one key in common**: they take different rows, or different columns of the same rows, and mean different things by them.
+Shared input is the weakest signal here, and this is the measurement of how weak. **13 of the 15 sections below are read by repositories that do not have one key in common**: they take different rows, or different columns of the same rows, and mean different things by them.
 
 | Section | Read by | Keys they all hold |
 | --- | --- | ---: |
+| `Owlz` | `FeatherRepo`, `OrionUpgradeRepo`, `PoppyUpgradeRepo` | 0 |
 | `Research` | `ButtonTaskRepo`, `SushiRepo`, `SushiStationUpgradeRepo` | 0 |
 | `RiftStuff` | `RiftBonusRepo`, `RiftMonsterRepo`, `RiftTaskRepo` | 0 |
+| `AlchemyDescription` | `BubbleRepo`, `VialRepo` | 0 |
+| `AlchemyVialItemsPCT` | `BubbleRepo`, `VialRepo` | 0 |
+| `AlchemyVialQTYreq` | `BubbleRepo`, `VialRepo` | 0 |
 | `ClassNames` | `GameClassRepo`, `TalentTreeRepo` | 28 |
 | `DungMobs` | `CardDropChanceRepo`, `DungeonEnemyRepo` | 0 |
 | `FishPools` | `CardDropChanceRepo`, `FishPoolRepo` | 0 |
@@ -255,13 +265,12 @@ Shared input is the weakest signal here, and this is the measurement of how weak
 | `MapAFKtarget` | `MapDataRepo`, `MapRepo` | 1 |
 | `MonsterDrops` | `CardDropChanceRepo`, `EnemyTableRepo` | 0 |
 | `NinjaInfo` | `LabBonusRepo`, `TomeRepo` | 0 |
-| `Owlz` | `OrionUpgradeRepo`, `PoppyUpgradeRepo` | 0 |
 | `RANDOlist` | `NpcHeadRepo`, `RandoListRepo` | 0 |
 | `Spelunky` | `BigFishBonusRepo`, `TunnelRepo` | 0 |
 
-## Export folders holding more than one repository -- 18
+## Export folders holding more than one repository -- 19
 
-`category` says which folder a repository's JSON is written to. It is an output folder and not a statement that the files in it are about one thing, and that is the easiest confusion to fall into here: **6 of the 18 folders below hold repositories that do not share a single key.**
+`category` says which folder a repository's JSON is written to. It is an output folder and not a statement that the files in it are about one thing, and that is the easiest confusion to fall into here: **7 of the 19 folders below hold repositories that do not share a single key.**
 
 `Talents` is the one to know. Four repositories are written there and a fifth, `LegendTalentRepo`, is written under `Worlds/7`. The five read four different sections, and the only pair with any subject in common is `TalentEnhancementRepo` inside `TalentRepo` -- eleven rows, keyed by the talent id the game itself puts on them. They share a subject and not an array, so somebody after everything known about one talent still opens five files, and the fix for that is a cross-reference rather than a merge.
 
@@ -277,8 +286,9 @@ Shared input is the weakest signal here, and this is the measurement of how weak
 | `Misc/Equinox` | 2 | 1 | 14 |
 | `Misc/WeeklyBoss` | 3 | 0 | 0 |
 | `Npc` | 5 | 4 | 100 |
-| `Talents` | 4 | 1 | 11 |
-| `Worlds/2` | 5 | 0 | 0 |
+| `Talents` | 5 | 3 | 680 |
+| `Worlds/1` | 2 | 0 | 0 |
+| `Worlds/2` | 6 | 0 | 0 |
 | `Worlds/3` | 8 | 2 | 9 |
 | `Worlds/4` | 14 | 6 | 68 |
 | `Worlds/5` | 11 | 0 | 0 |
@@ -286,9 +296,9 @@ Shared input is the weakest signal here, and this is the measurement of how weak
 | `Worlds/6` | 10 | 3 | 12 |
 | `Worlds/7` | 19 | 9 | 57 |
 
-## Every repository compared -- 167
+## Every repository compared -- 170
 
-**82 appear in a pair above and 85 do not.** A repository that overlaps nothing is the ordinary case and the one this table exists to show: without it, a repository the sweep never reached would read exactly like one that reached it and found nothing.
+**83 appear in a pair above and 87 do not.** A repository that overlaps nothing is the ordinary case and the one this table exists to show: without it, a repository the sweep never reached would read exactly like one that reached it and found nothing.
 
 | Repository | Rows | Key | In pairs |
 | --- | ---: | --- | ---: |
@@ -298,56 +308,57 @@ Shared input is the weakest signal here, and this is the measurement of how weak
 | `AnvilRepo` | 14 | name | 4 |
 | `ArcadeBonusRepo` | 72 | name | 0 |
 | `ArcadeRewardRepo` | 44 | name | 0 |
-| `ArenaBonusRepo` | 16 | position | 30 |
+| `ArenaBonusRepo` | 16 | position | 31 |
 | `ArmoryUpgradeRepo` | 83 | name | 0 |
 | `ArtifactRepo` | 41 | name | 0 |
 | `AssetRepo` | 18390 | name | 0 |
 | `AtomColliderRepo` | 15 | name | 0 |
 | `BehaviourRepo` | 248 | name | 0 |
 | `BellActionRepo` | 4 | name | 0 |
-| `BellBonusRepo` | 7 | position | 28 |
+| `BellBonusRepo` | 7 | position | 29 |
 | `BigFishBonusRepo` | 7 | name | 0 |
 | `BossDetailRepo` | 18 | name | 4 |
 | `BribeRepo` | 41 | name | 0 |
 | `BubbaUpgradeRepo` | 28 | name | 0 |
 | `BubbleRepo` | 232 | name | 0 |
 | `BuildingRepo` | 27 | name | 1 |
-| `ButtonTaskRepo` | 57 | position | 31 |
-| `CaptainBonusRepo` | 5 | position | 28 |
-| `CardBonusRepo` | 101 | position | 23 |
+| `ButtonTaskRepo` | 57 | position | 32 |
+| `CaptainBonusRepo` | 5 | position | 29 |
+| `CardBonusRepo` | 101 | position | 24 |
 | `CardDropChanceRepo` | 228 | name | 4 |
 | `CardRepo` | 273 | name | 1 |
-| `CardSetBonusRepo` | 13 | position | 30 |
+| `CardSetBonusRepo` | 13 | position | 31 |
 | `CardSetRepo` | 13 | name | 0 |
-| `CarryCapacityRepo` | 9 | position | 28 |
+| `CarryCapacityRepo` | 9 | position | 29 |
 | `ChapterRepo` | 6 | name | 0 |
 | `ChipRepo` | 22 | name | 0 |
 | `ColosseumRepo` | 6 | name | 0 |
 | `CompanionRepo` | 174 | name | 4 |
 | `CompassUpgradeRepo` | 173 | name | 0 |
 | `ConstellationRepo` | 49 | name | 1 |
-| `CoralReefUpgradeRepo` | 6 | position | 28 |
+| `CoralReefUpgradeRepo` | 6 | position | 29 |
 | `CosmoUpgradeRepo` | 33 | name | 1 |
 | `CritterRepo` | 11 | name | 6 |
 | `DeathNoteRepo` | 99 | name | 6 |
 | `DetDropsRepo` | 826 | name | 4 |
 | `DiscoveryRepo` | 115 | name | 0 |
 | `DivinityStyleRepo` | 8 | name | 0 |
-| `DreamChallengeRepo` | 77 | position | 31 |
-| `DreamUpgradeRepo` | 14 | position | 30 |
+| `DreamChallengeRepo` | 77 | position | 32 |
+| `DreamUpgradeRepo` | 14 | position | 31 |
 | `DropTableRepo` | 49 | name | 1 |
 | `DungeonEnemyRepo` | 49 | name | 3 |
 | `DungeonEnhancementRepo` | 14 | name | 0 |
 | `DungeonItemRepo` | 48 | name | 0 |
 | `DungeonPassiveRepo` | 2 | name | 0 |
 | `DungeonTraitRepo` | 9 | name | 0 |
-| `EmperorBonusRepo` | 12 | position | 30 |
+| `EmperorBonusRepo` | 12 | position | 31 |
 | `EnemyNavRepo` | 146 | name | 6 |
 | `EnemyRepo` | 409 | name | 11 |
 | `EnemyTableRepo` | 365 | name | 8 |
 | `EquipmentSetRepo` | 19 | name | 0 |
-| `EtcBonusRepo` | 107 | position | 23 |
+| `EtcBonusRepo` | 107 | position | 24 |
 | `ExoticMarketRepo` | 60 | name | 0 |
+| `FeatherRepo` | 29 | name | 0 |
 | `FishPoolRepo` | 20 | name | 0 |
 | `FishingToolkitRepo` | 30 | name | 4 |
 | `FlurboShopRepo` | 15 | name | 5 |
@@ -362,11 +373,11 @@ Shared input is the weakest signal here, and this is the measurement of how weak
 | `GodInfoRepo` | 10 | name | 0 |
 | `GrimoireUpgradeRepo` | 53 | name | 0 |
 | `GuildBonusRepo` | 18 | name | 0 |
-| `GuildIconRepo` | 123 | position | 31 |
+| `GuildIconRepo` | 123 | position | 32 |
 | `GuildTaskRepo` | 20 | name | 0 |
-| `HarpNotesRepo` | 10 | position | 30 |
+| `HarpNotesRepo` | 10 | position | 31 |
 | `HoleBuildingRepo` | 107 | name | 0 |
-| `InfiniteTerritoryRepo` | 50 | position | 31 |
+| `InfiniteTerritoryRepo` | 50 | position | 32 |
 | `IslandInfoRepo` | 17 | name | 0 |
 | `ItemDetailRepo` | 2461 | name | 19 |
 | `ItemEquipNoteRepo` | 7 | name | 4 |
@@ -382,9 +393,9 @@ Shared input is the weakest signal here, and this is the measurement of how weak
 | `MapDataRepo` | 116 | name | 5 |
 | `MapLayoutRepo` | 161 | name | 2 |
 | `MapNameRepo` | 165 | name | 2 |
-| `MapPortalsRepo` | 327 | position | 32 |
+| `MapPortalsRepo` | 327 | position | 33 |
 | `MapRepo` | 165 | name | 2 |
-| `MapSceneRepo` | 327 | position | 32 |
+| `MapSceneRepo` | 327 | position | 33 |
 | `MarketInfoRepo` | 16 | name | 0 |
 | `MealRepo` | 74 | name | 0 |
 | `MineheadUpgradeRepo` | 30 | name | 0 |
@@ -397,12 +408,12 @@ Shared input is the weakest signal here, and this is the measurement of how weak
 | `ObolShapeRepo` | 4 | name | 0 |
 | `OccurrenceRepo` | 43 | name | 0 |
 | `OrbletMarketRepo` | 10 | name | 0 |
-| `OrionUpgradeRepo` | 9 | position | 28 |
+| `OrionUpgradeRepo` | 9 | position | 29 |
 | `PetGeneRepo` | 34 | name | 0 |
 | `PetRepo` | 68 | name | 3 |
 | `PetStatRepo` | 68 | name | 3 |
 | `PetUpgradeRepo` | 13 | name | 0 |
-| `PoppyUpgradeRepo` | 20 | position | 14 |
+| `PoppyUpgradeRepo` | 20 | position | 15 |
 | `PostOfficeRepo` | 6 | name | 0 |
 | `PostOfficeUpgradesRepo` | 24 | name | 0 |
 | `PrayerRepo` | 19 | name | 0 |
@@ -410,38 +421,39 @@ Shared input is the weakest signal here, and this is the measurement of how weak
 | `RandoListRepo` | 91 | name | 0 |
 | `RecipeRepo` | 410 | name | 5 |
 | `RefineryCostRepo` | 9 | name | 5 |
-| `ResearchGridBonusRepo` | 240 | position | 31 |
+| `ResearchGridBonusRepo` | 240 | position | 32 |
 | `RiftBonusRepo` | 13 | name | 0 |
 | `RiftMonsterRepo` | 60 | name | 4 |
-| `RiftTaskRepo` | 16 | position | 30 |
-| `RoyalResourceRepo` | 80 | position | 31 |
+| `RiftTaskRepo` | 16 | position | 31 |
+| `RoyalResourceRepo` | 80 | position | 32 |
 | `SaltLickRepo` | 6 | name | 6 |
 | `SeedInfoRepo` | 7 | name | 0 |
 | `ShrineRepo` | 9 | name | 1 |
 | `SigilRepo` | 24 | name | 0 |
 | `SkillRepo` | 20 | name | 0 |
-| `SkullShopRepo` | 20 | position | 30 |
+| `SkullShopRepo` | 20 | position | 31 |
 | `SlabItemSortRepo` | 1927 | name | 14 |
 | `SourceRepo` | 1684 | name | 9 |
 | `SpecificItemRepo` | 2461 | name | 19 |
 | `StampBonusIndexRepo` | 105 | name | 0 |
 | `StampDescriptionRepo` | 3 | name | 0 |
 | `StarSignRepo` | 94 | name | 0 |
-| `StatueRepo` | 32 | position | 31 |
-| `SteamAchieveRepo` | 61 | position | 31 |
-| `SteamAchievementRepo` | 130 | position | 31 |
+| `StatueRepo` | 32 | position | 32 |
+| `SteamAchieveRepo` | 61 | position | 32 |
+| `SteamAchievementRepo` | 130 | position | 32 |
 | `StorageOrderRepo` | 90 | name | 3 |
 | `SubTableRepo` | 44 | name | 2 |
-| `SummonUnitRepo` | 8 | position | 28 |
+| `SummonUnitRepo` | 8 | position | 29 |
 | `SummonUpgradeRepo` | 81 | name | 0 |
 | `SushiRepo` | 63 | name | 0 |
 | `SushiStationUpgradeRepo` | 45 | name | 0 |
-| `TalentEnhancementRepo` | 11 | position | 1 |
-| `TalentRepo` | 680 | position | 33 |
+| `TalentDetailRepo` | 680 | position | 34 |
+| `TalentEnhancementRepo` | 11 | position | 2 |
+| `TalentRepo` | 680 | position | 34 |
 | `TalentTreeRepo` | 33 | name | 1 |
 | `TaskDescriptionRepo` | 113 | name | 0 |
 | `TaskShopDescRepo` | 43 | name | 0 |
-| `TaskUnlocksRepo` | 7 | position | 28 |
+| `TaskUnlocksRepo` | 7 | position | 29 |
 | `TerritoryFightRepo` | 27 | name | 0 |
 | `TesseractUpgradeRepo` | 60 | name | 0 |
 | `TitanRepo` | 35 | name | 0 |
@@ -452,11 +464,12 @@ Shared input is the weakest signal here, and this is the measurement of how weak
 | `UpgradeRepo` | 68 | name | 0 |
 | `UpgradeVaultRepo` | 90 | name | 0 |
 | `UsesRepo` | 608 | name | 6 |
-| `VendorRepo` | 9 | position | 3 |
-| `WeeklyActionRepo` | 22 | position | 30 |
+| `VendorRepo` | 9 | position | 4 |
+| `VialRepo` | 86 | name | 0 |
+| `WeeklyActionRepo` | 22 | position | 31 |
 | `WeeklyBossRepo` | 9 | name | 0 |
 | `WeeklyShopRepo` | 21 | name | 0 |
-| `WeeklyTaskRepo` | 25 | position | 30 |
-| `WorshipRepo` | 8 | position | 28 |
+| `WeeklyTaskRepo` | 25 | position | 31 |
+| `WorshipRepo` | 8 | position | 29 |
 | `ZenithMarketRepo` | 11 | name | 0 |
 

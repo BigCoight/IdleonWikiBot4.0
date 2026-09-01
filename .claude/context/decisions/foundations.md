@@ -628,19 +628,41 @@ section.** A repository can name a thing it merely refers to: `AssetRepo` shares
 a name with 28 others, because a picture is named after what it depicts. The two
 sweeps' counts are never added together.
 
-**A merge that loses a row is not a merge.** `TalentEnhancementRepo` retires
-because all eleven of its rows land on a talent; `ActiveTalentRepo` does not,
-because `FROM_DOWNTOWN` matches no talent and would simply vanish. The unmatched
-ones are reported rather than counted, so a patch cannot quietly detach a dozen
-moves and still look joined.
+**A parent repository is added; nothing is ever removed to make room for it.**
+The maintainer's rule. Every table a parent joins stays published exactly as it
+was: a reader holding one key wants that table, and a consumer importing it by
+name has to keep working. This task's first pass retired seven exported files and
+all seven are back. `Repository.exported` and a `[retired]` accounting were built
+to manage those removals and were removed with them -- under this rule the switch
+can never have a user.
 
-**A merge that costs a consumer a rewrite for no gain is not an improvement.**
-The item trio is three repositories over one identity and was *not* merged: they
-hold three different sets of fields, the fork imports two of the three by name,
-`ItemRepo` is the source of 2,103 wiki pages, and `ItemDetailRepo` and
-`SpecificItemRepo` **disagree in 408 places** -- 280 card display names and 128
-types -- so a merge would overrule all 408 silently. They are cross-referenced
-instead, each saying what the others hold and which wins.
+**Where the parent should have the plain name, the narrower table is renamed
+rather than the parent given a worse one.** The old `TalentRepo` is
+`TalentDetailRepo`, byte-identical in what it exports, and `TalentRepo` is now
+the join. `ItemRepo` needed no rename: it already held the plain name and was a
+sibling wearing it, carrying only the joins and nothing about what an item is.
+
+**A join that loses a row is not a join.** `TalentRepo` reports every attack move
+no talent is named after -- one on 1.20d -- rather than counting them, so a patch
+cannot quietly detach a dozen and leave the export still looking joined. Because
+nothing is retired, the move is still published by `ActiveTalentRepo` either way.
+
+**The item trio keeps three files and gets no parent.** The maintainer's call,
+with the parent built and the diff on screen. The three hold three different sets
+of fields about the same 2,461 items, and `ItemDetailRepo` and `SpecificItemRepo`
+**disagree in 408 places** -- 280 card display names, where the common block holds
+the game's `DONTFILL` and the specific block resolves the real name, and 128
+narrower types. Each of the three says what the others hold and which wins.
+
+**A subclass embedded as a field needs `SerializeAsAny`, and the union is worse.**
+Measured while the item parent existed, and it binds wherever a polymorphic row
+is carried as a field. Pydantic serialises a field to its declared type, so a
+stamp embedded as a `BaseItem` publishes five fields and drops its bonus, its id
+and its stamp block -- silently, row count intact. Annotating the union of all
+twenty instead validated **151 of 2,461 rows as the wrong member**, stamps
+arriving as descriptions. The TypeScript type follows neither way: the interface
+says `BaseItemModel`, so the repository publishing the rows in their own right
+stays what a typed consumer imports.
 
 **An unnamed column is addressed by the table and position it comes from, so it
 may not be copied onto a repository that reads no table.** `PetRepo` was given

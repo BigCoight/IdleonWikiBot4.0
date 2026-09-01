@@ -381,22 +381,52 @@ sweeps in separate sections rather than adding their counts.
 costume -- `ArenaBonusRepo` "matching" `MapNameRepo` because both have an `id` 0
 through 15. Refusing numeric values takes it to 33.
 
-### After the merges (1.20d, 2026-09-01)
+### The rule the merges follow (1.20d, 2026-09-02)
 
-**167 repositories**, from 168: `MapRepo` added, `FeatherRepo` and `VialRepo`
-removed. **Seven exported files gone** and every one declared under a new
-`[retired]` table in `export_differences.toml` with its replacement:
-`FeatherRepo`, `MapNameRepo`, `MapPortalsRepo`, `MapSceneRepo`, `MonsterRepo`,
-`TalentEnhancementRepo`, `VialRepo`.
+**A parent is added and nothing is ever taken away.** The maintainer's call,
+after this task had spent five commits retiring files: every table a parent joins
+stays published exactly as it was, because a reader holding one key wants that
+table and a consumer importing it by name has to keep working. Task 68's first
+pass removed seven exported files; all seven are back.
 
-**Five surviving files changed and every change is a gained field**, with no
-value moved on any field that already existed: `TalentRepo` (`active`,
-`enhancement`), `BubbleRepo` (`chance`), `PetRepo` (`displayName`, `world`),
-`OrionUpgradeRepo` and `PoppyUpgradeRepo` (`bonus`).
+**170 repositories**, from 168. Two parents added -- `MapRepo`, joining the four
+map tables under the map's own name, and `TalentDetailRepo`, which is the old
+`TalentRepo` renamed so the parent could take the good name. **No exported file
+was removed.**
 
-**A repository can now be built and not written.** `Repository.exported` is the
-switch, and a repository that sets it must have a `[retired]` entry saying where
-its rows went -- checked both ways, because a stale entry reads exactly like a
-live one. This needed a check of its own: the fork comparison cannot see a file
-we drop that the fork never had, so `MonsterRepo`'s removal would have gone
-unremarked in the one place a consumer would look.
+**Five surviving files changed.** Four gained fields only: `BubbleRepo`
+(`chance`), `PetRepo` (`displayName`, `world`), `OrionUpgradeRepo` and
+`PoppyUpgradeRepo` (`bonus`). The fifth is `TalentRepo`,
+whose `description` and `bonus` moved inside its new `detail` block --
+byte-identical to the old file, still published under `TalentDetailRepo`.
+
+**`Repository.exported` and the `[retired]` table were built and then removed.**
+Under this rule no exported file ever disappears, so the switch can never have a
+user and its test would assert an empty set for ever. Worth recording because
+the machinery was sound and the need for it was invented.
+
+**The item trio stays three files, on the maintainer's call.** A parent was
+built and withdrawn. What the exercise measured is worth keeping, because it is
+the cost of embedding a polymorphic row anywhere:
+
+- **Pydantic serialises a field to its declared type.** A stamp embedded as a
+  `BaseItem` publishes five fields and drops its bonus, its id and its whole
+  stamp block -- silently, with the row count still right. `SerializeAsAny`
+  fixes it, 2,461 of 2,461 exact.
+- **Annotating the union of all twenty instead is worse**, and this was measured
+  rather than reasoned: smart matching validated **151 of 2,461 rows as the
+  wrong member**, stamps arriving as descriptions, which loses the same fields
+  *and* mislabels the row.
+- **The TypeScript type follows neither way.** The interface says
+  `BaseItemModel`, so a consumer typed against it cannot reach `stampData` even
+  when the JSON has it. Making a *field* carry the union means teaching
+  `ts_export` what `row_models` already does per repository.
+
+**Eleven repositories are already embedded whole in a field of another** --
+`RecipeRepo` in `ItemRepo.recipe`, `CardRepo` in `SpecificItemRepo.cardData`,
+`EnemyTableRepo`, `EnemyNavRepo`, `MapDataRepo` and `BossDetailRepo` in
+`EnemyRepo`, `NpcHeadRepo` in `NpcRepo`, `StatueRepo` and `FishingToolkitRepo`
+and `TrapBoxRepo` in `SpecificItemRepo`, `ActiveTalentRepo` in `TalentRepo`.
+**The four kinds the overlap report sorts into cannot express that shape** and
+call it a `subset`, which reads as *cross-reference, do not join*. It is the
+opposite: the parent already exists.
