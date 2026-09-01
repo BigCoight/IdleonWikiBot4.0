@@ -722,3 +722,18 @@ removal; that field is new in the pair's rows.
 
 `FeatherRepo` was vendored by the fork and never imported by it.
 """
+
+[retired.TalentEnhancementRepo]
+replaced_by = "TalentRepo.<talent id>.enhancement"
+reason = """
+`TalentEnhDisp` is shipped keyed by the talent's own id, and all eleven of those
+ids are talents, so every row lands on a talent row as its `enhancement` and
+nothing is lost by not writing the file.
+
+The pair shared eleven keys and the key-only overlap sweep saw it as a subset
+rather than a merge, which was right about the shape and wrong about the cost:
+eleven rows on a 680-row table is not a column of 669 blanks, it is a field most
+talents do not have, and talents already have several of those.
+
+The fork ships no `TalentEnhancementRepo.ts` and never imported one.
+"""

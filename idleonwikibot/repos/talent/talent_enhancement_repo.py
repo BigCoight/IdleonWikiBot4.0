@@ -18,10 +18,15 @@ class TalentEnhancementRepo(Repository[TalentEnhancement]):
 
     Sorted numerically. The section is a JSON object, and ``"318"`` sorts before
     ``"36"`` as text.
+
+    **Built for `TalentRepo` and written to no file.** All eleven ids are
+    talents, so every row lands on a talent as its ``enhancement`` and a file of
+    its own only made a reader look a talent up twice.
     """
 
     sections = ("TalentEnhDisp",)
     category = "Talents"
+    exported = False
 
     def build(self) -> None:
         rows: Any = self.section()

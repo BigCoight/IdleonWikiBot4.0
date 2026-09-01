@@ -55,4 +55,17 @@ class ActiveTalentRepo(Repository[ActiveTalent]):
                 self.version.problem(
                     f"Attack move {name!r} has no {', '.join(missing)}"
                 )
-            self.add(str(name).replace("_", " ").strip(), ActiveTalent(name=name, **fields))
+            self.add(move_key(name), ActiveTalent(name=name, **fields))
+
+
+def move_key(name: str) -> str:
+    """The key a move is filed under, from the name either table spells it with.
+
+    Both this section and ``TalentIconNames`` write a move's name with
+    underscores for spaces, and `TalentRepo` joins the two by that name -- 92 of
+    the 93 moves are a talent. Written once and used by both, because the join
+    is exact: with the underscores left in, 13 of the 93 match instead of 92,
+    and a join that quietly finds a seventh of what is there looks like a
+    correct join over a game that ships less than it does.
+    """
+    return str(name).replace("_", " ").strip()
