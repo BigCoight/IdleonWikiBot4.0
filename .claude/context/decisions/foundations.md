@@ -582,3 +582,77 @@ call. Nothing measurable settles it -- 3.0's writer for that line is deleted and
 the values in its `_changes` files match no build the archive holds -- and the
 page renders either way, so a swap would be invisible until somebody disbelieved
 a patch note.
+
+---
+
+## Consolidating repositories -- decisions awaiting numbers
+
+Task 68. **Unnumbered because another task branch was open when these were
+written**, and two workers numbering at once is how the collision this directory
+avoids gets back in.
+
+**A shared key is evidence only when the key is a name.** Two repositories keyed
+`0..N` share every key of the shorter one, so a positional overlap says nothing
+whatever. Measured on 1.20d: of **584 pairs** at 90% key containment, **466 are
+positions inside positions**, and four more have *identical* positional keys and
+are unrelated -- the arena's wave bonuses and the rift's tasks are 16 rows each
+and share a subject in no sense at all. This is decision 24 in a new place.
+
+**A positional pair that really is one subject is written down by hand, with its
+evidence, in `overrides/names/repo_identity.toml`.** Nothing derives it: the
+evidence is a rule in the game's code or an offset sweep, and neither is a
+property of a key set. `MapPortalsRepo`/`MapSceneRepo` is the one entry --
+`MapAFKtarget.indexOf(<monster>)` read straight into `MapDetails[that]` by the
+game itself, 7 of 7 towns aligning at offset zero and nowhere else, and 64 rows
+of `MapMainNPC` naming an NPC whose actor is compiled into the map file at the
+same index against 3, 2, 0 and 1 at the neighbouring offsets.
+
+**Screening for a same-length table that names the slots is worse than useless,
+and it is worth knowing by how much.** It offers `AdvancedOptions` -- the game's
+options menu -- for the arena's 16 rows and `PowerSuffixes`, the `K`/`M`/`B`
+number suffixes, for the bell's 7, and offers *nothing* for the one pair that is
+real. Wrong twice, right never.
+
+**Comparing keys is not the same question as comparing subjects, and the cheap
+question was asked first.** A key sweep cannot see two repositories that describe
+the same things and key them differently, and **that is where every family worth
+merging turned out to be**: 92 of the 93 attack moves are a talent while sharing
+not one key with the talent table; `FeatherRepo` is `OrionUpgradeRepo` plus
+`PoppyUpgradeRepo` row for row; all 86 vials are already `BubbleRepo` rows. The
+first version of the report called all three unrelated. **The maintainer said the
+talents shared data, the measurement said otherwise, and the measurement was
+asking the wrong question.**
+
+**A shared name is a weaker claim than a shared key and is kept in its own
+section.** A repository can name a thing it merely refers to: `AssetRepo` shares
+a name with 28 others, because a picture is named after what it depicts. The two
+sweeps' counts are never added together.
+
+**A merge that loses a row is not a merge.** `TalentEnhancementRepo` retires
+because all eleven of its rows land on a talent; `ActiveTalentRepo` does not,
+because `FROM_DOWNTOWN` matches no talent and would simply vanish. The unmatched
+ones are reported rather than counted, so a patch cannot quietly detach a dozen
+moves and still look joined.
+
+**A merge that costs a consumer a rewrite for no gain is not an improvement.**
+The item trio is three repositories over one identity and was *not* merged: they
+hold three different sets of fields, the fork imports two of the three by name,
+`ItemRepo` is the source of 2,103 wiki pages, and `ItemDetailRepo` and
+`SpecificItemRepo` **disagree in 408 places** -- 280 card display names and 128
+types -- so a merge would overrule all 408 silently. They are cross-referenced
+instead, each saying what the others hold and which wins.
+
+**An unnamed column is addressed by the table and position it comes from, so it
+may not be copied onto a repository that reads no table.** `PetRepo` was given
+the breeding table's four `xN` columns and the unnamed-column guard refused
+them: the developer question would have had no address to quote. They stayed on
+`PetStatRepo` and only the named fields came across.
+
+**A repository may be built and not written, and the retirement is declared and
+checked.** `Repository.exported` is the switch. A repository that sets it needs a
+`[retired]` entry in `export_differences.toml` naming where its rows went, and
+the check runs both ways because a stale entry reads exactly like a live one.
+**This needed a check of its own**: the fork comparison cannot see a file we drop
+that the fork never had, so `MonsterRepo` -- 199 KB identical to `EnemyRepo`'s
+`details` in 409 of 409 rows -- would have disappeared unremarked from the one
+place a consumer looks.
