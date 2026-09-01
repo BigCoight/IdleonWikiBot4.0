@@ -512,3 +512,73 @@ change what `-m` chooses, which is an opt-in filter, not the default run.
 
 **`pytest-xdist` is in, at `--dist load`** — decision 194, which supersedes the
 refusal recorded here.
+
+---
+
+## The wiki's pages -- decisions awaiting numbers
+
+Three task branches were unmerged while this was written, so these carry no
+numbers. The architect assigns them at the merge.
+
+**The wiki is one more serialiser over the models, and it lives in one place.**
+`core/wiki/` writes MediaWiki template calls from the repositories this project
+already builds, the way `core/export/` writes JSON and TypeScript. **Nothing
+above that package knows what MediaWiki is**, and nothing inside it reaches for
+a repository it has not been handed -- a `Source` is built once per version and
+passed to each writer, so a page's dependencies are what it asks for.
+- The maintainer's own framing is that this is the interim path and the pure
+  JSON uploader is the destination, so it is built to be lifted out whole.
+
+**The reference export is not one snapshot, and dating it is the first
+measurement.** 3.0's `exported/repo/` JSON is exactly **1.19** -- every one of
+its 2,400 items is in our 1.19 and none is missing, where 1.18c is missing five.
+Its `wikitext/` is older and not one age: **NpcRepo's pages match our 1.04 or
+earlier**, and EnemyRepo's stats fit a pre-1.00 capture better than any numbered
+build. Its NPC head cache states its own vintage -- Steam build **208**.
+- So *"as identical to 3.0 as possible"* cannot mean one number. Every
+  difference is our rendering, 3.0's own damage, or the game moving, and the
+  first two are mechanical enough to name.
+
+**Byte-identity is measured and is not the acceptance.** 3.0's reader split the
+game's rows on commas, quotes and semicolons and lost all three from every line
+of dialogue it stored; **1,192 differing lines across 92 of 95 NPC pages are
+exactly that**, and reproducing it would put known-wrong text on a public wiki.
+The comparison therefore reports two numbers: identical byte for byte, and
+identical once the reference's own damage is set aside.
+- Four reasons belong to the reference and are named: punctuation it lost,
+  values its `str.strip("$$NEWLINE$$")` truncated, prose a person typed onto the
+  wiki, and the word `Unknown` it wrote where it had no value at all.
+- What is left is a value that is simply different, and **nothing in the two
+  files can say whether the game moved or we render it differently.** That is
+  left to a person rather than guessed by the tool.
+
+**The wiki's own prose is lifted, because it survives nowhere else.** Three
+caches from 3.0's published export go into `overrides/tables/wiki_pages.toml`:
+the paragraph under an NPC's infobox and its quests' notes, the paragraph under
+an item's, and which equipment set a page groups an item in. The game says none
+of it. It is the same argument the joke fields were lifted under.
+- **Absent and empty are different answers** and the page writes them
+  differently: a quest nobody has written a note for gets a single space, one
+  somebody looked at gets nothing.
+- `recipefrom` is **not** lifted. 35 of its 84 values are the word `Start` and
+  the rest are links into pages this project does not model, so the anvil's
+  pages carry what the game says and not that.
+
+**Whether a page may be edited is decided on the page.** Three things say a page
+is ours -- a marker comment, a category, and a manifest beside the export -- and
+only the first decides. A person who takes a page over by deleting the marker
+has taken it over, and the bot stops touching it. **The manifest is a record,
+never permission**: a page somebody has since rewritten is still listed in it.
+
+**The upload is never the default.** The plan is computed and printed every run
+and only carried out when the command says `--upload`. Reading needs no account,
+so the ordinary run never authenticates and there is nothing to leak. The
+username comes from the command line or the environment and the password from
+the environment at the moment of use, following `recover`; neither is written
+down, logged or echoed.
+
+**`{{patchnote}}` takes the old value and then the new one.** The maintainer's
+call. Nothing measurable settles it -- 3.0's writer for that line is deleted and
+the values in its `_changes` files match no build the archive holds -- and the
+page renders either way, so a swap would be invisible until somebody disbelieved
+a patch note.

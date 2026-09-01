@@ -1,0 +1,327 @@
+"""One item's page: its infobox, where it comes from, and how it is made.
+
+**The infobox is chosen by what kind of item it is**, and so are its parameters:
+a card and a stamp are not items with extra fields, they are their own templates.
+Twenty-odd kinds, each adding to what the kinds above it already say, which is
+the shape our models already have -- so the parameters are read off the model a
+kind actually is rather than looked up in a table of names.
+
+Below the box come the two answers to *where do I get one*: the monsters that
+drop it, and the recipe that crafts it. Both are written by the wiki's own
+templates, and a page can carry either, both, or neither.
+"""
+
+from __future__ import annotations
+
+from idleonwikibot.core.wiki import template
+from idleonwikibot.core.wiki.prose import for_item, set_of
+from idleonwikibot.core.wiki.source import Source
+from idleonwikibot.core.wiki.template import Parameter
+from idleonwikibot.core.wiki.values import number
+from idleonwikibot.models.item.item import Item
+from idleonwikibot.models.item.specific.base_item import BaseItem
+from idleonwikibot.models.item.specific.bonus_item import BonusItem
+from idleonwikibot.models.item.specific.card_item import CardItem
+from idleonwikibot.models.item.specific.carry_bag_item import CarryBagItem
+from idleonwikibot.models.item.specific.chest_item import ChestItem
+from idleonwikibot.models.item.specific.desc_item import DescItem
+from idleonwikibot.models.item.specific.fishing_toolkit_item import FishingToolkitItem
+from idleonwikibot.models.item.specific.inv_bag_item import InvBagItem
+from idleonwikibot.models.item.specific.obol_item import ObolItem
+from idleonwikibot.models.item.specific.skull_item import SkullItem
+from idleonwikibot.models.item.specific.stamp_item import StampItem
+from idleonwikibot.models.item.specific.stat_item import StatItem
+from idleonwikibot.models.item.specific.stone_item import StoneItem
+from idleonwikibot.models.item.specific.tool_item import ToolItem
+from idleonwikibot.models.item.specific.weapon_item import WeaponItem
+from idleonwikibot.repos.enemy.enemy_repo import EnemyRepo
+from idleonwikibot.repos.item.anvil_repo import AnvilRepo
+from idleonwikibot.repos.item.det_drops_repo import DetDropsRepo
+from idleonwikibot.repos.item.item_repo import ItemRepo
+from idleonwikibot.repos.item.specific_item_repo import SpecificItemRepo
+
+#: Which template opens the page, for the kinds that are not an item box.
+HEADS: dict[str, str] = {
+    "dCard": "InfoCard",
+    "aStamp": "InfoStamp",
+    "dFishToolkit": "Fishingaccessory",
+}
+
+#: How a skill's drop is written, by the kind of thing it is gathered from. A
+#: monster is a page; an ore is a line on the skill's page, so the link carries
+#: the skill and the thing both.
+GATHERED: dict[str, str] = {
+    "Ore": "Mining",
+    "Tree": "Choppin",
+    "Fish": "Fishing",
+    "Bug": "Catching",
+}
+
+#: Indentation the recipe template wants for a nested ingredient. The top level
+#: is 3 rather than 0, which is the template's own margin and not a step count.
+TOP_INDENT = 3
+STEP_INDENT = 40
+
+
+def _placeholders(text: str) -> str:
+    """Text with the game's fill-in markers taken out.
+
+    The game writes a bonus as ``+{ Base HP`` and substitutes the number where
+    the brace is. The wiki's template does its own substitution, so the marker
+    is removed rather than filled in here.
+    """
+    return text.replace("{", "").replace("}", "")
+
+
+def head(item: BaseItem) -> str:
+    """Which template opens this item's page."""
+    return HEADS.get(str(item.type_gen), "InfoItem")
+
+
+def _stat_rows(item: StatItem) -> list[Parameter]:
+    return [
+        ("class", item.item_class),
+        ("level", item.level_req_to_equip),
+        ("weaponpower", item.weapon_power),
+        ("str", item.strength),
+        ("agi", item.agility),
+        ("wis", item.wisdom),
+        ("luck", item.luck),
+        ("misc", item.misc_1),
+        ("misc2", item.misc_2),
+        ("upgrade", item.upgrade_slots_left),
+        ("defence", item.defence),
+    ]
+
+
+def _kind_rows(item: BaseItem, source: Source) -> list[Parameter]:
+    """The parameters this kind of item adds, in the order the page shows them.
+
+    The chain runs from the most specific kind outwards, so a weapon's ``speed``
+    lands after the statistics every equippable shares.
+    """
+    if isinstance(item, CardItem):
+        return _card_rows(item)
+    if isinstance(item, StampItem):
+        return [
+            ("bonus", _placeholders(item.bonus)),
+            ("number", item.item_id),
+            ("material", source.item_name(item.stamp_data.material.item)),
+        ]
+    if isinstance(item, FishingToolkitItem):
+        return _toolkit_rows(item)
+
+    rows: list[Parameter] = []
+    if isinstance(item, StatItem):
+        rows += _stat_rows(item)
+    if isinstance(item, WeaponItem):
+        rows += [("speed", item.speed), ("reach", item.reach)]
+    if isinstance(item, ToolItem):
+        rows += [
+            ("skill", item.skill),
+            ("skillpower", item.skill_power),
+            ("speed", item.speed),
+        ]
+    if isinstance(item, ObolItem):
+        rows += [
+            ("skill", item.skill),
+            ("skillpower", item.skill_power),
+            ("family", item.family),
+            ("rarity", item.rarity),
+        ]
+    if isinstance(item, SkullItem):
+        rows += [("charge", item.max_charge)]
+    if isinstance(item, StoneItem):
+        rows += [("tier", item.tier)]
+    if isinstance(item, (ChestItem, InvBagItem)):
+        rows += [("internalid", item.order), ("level", item.level)]
+    elif isinstance(item, CarryBagItem):
+        rows += [("level", item.level)]
+    if isinstance(item, DescItem):
+        rows = [("description", item.description), *rows]
+    if isinstance(item, BonusItem):
+        rows += [("bonus", item.bonus)]
+    return rows
+
+
+def _card_rows(item: CardItem) -> list[Parameter]:
+    data = item.card_data
+    if data is None:
+        return [("title", item.display_name), ("dropchance", item.drop_chance)]
+    return [
+        ("title", item.display_name),
+        ("dropchance", item.drop_chance),
+        ("order", data.order),
+        ("category", data.category),
+        ("effect", _placeholders(str(data.effect))),
+        ("bonus", data.x2),
+        ("reqtier", data.x1),
+    ]
+
+
+def _toolkit_rows(item: FishingToolkitItem) -> list[Parameter]:
+    kit = item.fishing_toolkit
+    return [
+        ("description", item.description),
+        ("depth1", kit.depth1),
+        ("depth2", kit.depth2),
+        ("depth3", kit.depth3),
+        ("depth4", kit.depth4),
+        ("fishingexp", kit.fishing_exp),
+        ("fishingspeed", kit.fishing_speed),
+        ("fishingpower", kit.fishing_power),
+    ]
+
+
+def infobox(item: Item, specific: BaseItem, has_card: bool, source: Source) -> str:
+    """The block at the top of the page.
+
+    ``sellprice`` comes from the recipe where the item has one: an item's own
+    row and its recipe's row disagree for the craftables, and the recipe's is
+    what the anvil pays.
+    """
+    price = item.recipe.sell_price if item.recipe else specific.sell_price
+    rows: list[Parameter] = []
+    if not isinstance(specific, CardItem):
+        rows += [
+            ("type", specific.type),
+            ("hascard", "yes" if has_card else ""),
+        ]
+    body = template.parameters([*rows, *_kind_rows(specific, source)])
+    # The three that are not the kind's own, in the order the page shows them:
+    # the price, the set the display name puts it in, and the wiki's paragraph.
+    body += f"|sellprice={price}\n"
+    grouped = item.set_name or set_of(item.internal_name)
+    if grouped:
+        body += f"|setname = {grouped}\n"
+    notes = for_item(item.internal_name)
+    if notes:
+        body += f"|notes={notes}\n"
+    return "{{" + head(specific) + "\n" + body + "}}\n"
+
+
+def sources(item: Item, source: Source) -> str:
+    """Every monster that drops this item, as the wiki's own table."""
+    found = source.repo(DetDropsRepo).get(item.internal_name)
+    if found is None or not found.sources:
+        return ""
+    rows = [
+        template.inline(
+            "detdrops",
+            f"[[{_dropped_by(one.source, source)}]]",
+            number(one.chance),
+            number(one.quantity),
+        )
+        + "\n"
+        for one in found.sources
+    ]
+    return template.table("{{detdrops/head}}\n", rows)
+
+
+def _dropped_by(internal: str, source: Source) -> str:
+    """How the thing that drops this item is written as a link.
+
+    A monster has a page of its own. Ore, wood, fish and bugs do not: they are
+    gathered, and the wiki lists them on the skill's page, so the link names the
+    skill and the resource both.
+    """
+    monster = source.repo(EnemyRepo).get(internal)
+    if monster is None or monster.details is None:
+        return source.enemy_name(internal)
+    name = str(monster.display_name or monster.internal_name)
+    skill = GATHERED.get(str(monster.details.type))
+    return f"{skill}#Drops|{skill} {name}" if skill else name
+
+
+def production(item: Item, source: Source) -> str:
+    """The production line's slot, for the fourteen items it makes."""
+    found = source.repo(AnvilRepo).get(item.internal_name)
+    if found is None:
+        return ""
+    return template.block(
+        "ProductionSlot",
+        [
+            ("lvlreq", found.level_requirement),
+            ("num", found.slot),
+            ("expcraft", found.exp),
+            ("time", found.time),
+        ],
+    )
+
+
+def recipe(item: Item, source: Source) -> str:
+    """The full recipe, ingredients of ingredients included."""
+    if item.recipe is None or item.recipe.detailed_recipe is None:
+        return ""
+    detailed = item.recipe.detailed_recipe
+    out = "{{detrecipe/tab\n|reci=\n"
+    for step in detailed.steps:
+        indent = TOP_INDENT if step.indent == 0 else step.indent * STEP_INDENT
+        out += template.inline(
+            "detrecipe", indent, source.item_name(step.item), step.quantity
+        )
+        out += "\n"
+    out += "|tot=\n"
+    for total in detailed.totals:
+        out += template.inline(
+            "detrecipe/totals", source.item_name(total.item), total.quantity
+        )
+        out += "\n"
+    return out + "}}\n"
+
+
+def stamp_data(specific: BaseItem, source: Source) -> str:
+    """The stamp's own upgrade curve, which its page carries below everything.
+
+    Written for the wiki's calculator rather than for a reader, which is why it
+    is one long call with the game's own field names on it: `i6` through `i12`
+    are the game's columns and nobody has worked out what four of them mean, so
+    they keep the names the columns have rather than being given invented ones.
+    """
+    if not isinstance(specific, StampItem):
+        return ""
+    data = specific.stamp_data
+    return template.inline(
+        "stampdata",
+        f"stype={data.effect}",
+        f"ftype={data.function}",
+        f"x1={number(data.x1)}",
+        f"x2={number(data.x2)}",
+        f"i4={number(data.upgrade_interval)}",
+        f"material={source.item_name(data.material.item)}",
+        f"i6={number(data.start_value)}",
+        f"i7={number(data.material_cost_exponent)}",
+        f"i8={number(data.starting_cost)}",
+        f"i9={number(data.coin_cost_exponent)}",
+        f"i10={number(data.i10)}",
+        f"i11={data.upgrade_text}",
+        f"i12={number(data.i12)}",
+    ) + "\n"
+
+
+def page(item: Item, specific: BaseItem, source: Source) -> str:
+    """The whole page for one item."""
+    out = infobox(item, specific, source.has_card(item.internal_name), source)
+    out += sources(item, source)
+    out += production(item, source)
+    out += recipe(item, source)
+    out += stamp_data(specific, source)
+    # Kept, unlike the NPC and monster pages, because that is how the wiki's own
+    # export ends an item page and the difference is not ours to normalise.
+    return out
+
+
+def pages(source: Source) -> list[tuple[str, str]]:
+    """Every item's page, by the name the wiki files it under."""
+    specifics = source.repo(SpecificItemRepo)
+    written: list[tuple[str, str]] = []
+    for _key, item in source.repo(ItemRepo).items():
+        specific = specifics.get(item.internal_name)
+        if specific is None:
+            continue
+        # The specific item's name, not the aggregate's: a card's row in the
+        # game carries no display name at all, and the name a reader knows it
+        # by -- `Green Mushroom Card` -- is built when the card is read.
+        title = str(specific.display_name or item.display_name or item.internal_name)
+        written.append((title, page(item, specific, source)))
+    return written

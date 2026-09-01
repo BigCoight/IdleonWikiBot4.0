@@ -1,0 +1,146 @@
+"""What a page writer is allowed to read.
+
+A page is a join: an NPC's quest names an item by the game's internal name and
+the page has to print the name a reader knows. Rather than every writer loading
+its own repositories, one of these is built for a version and handed to each of
+them, so the repositories are built once and a writer's dependencies are visible
+in what it asks for.
+
+**Nothing above this package knows what MediaWiki is**, and nothing inside it
+reaches for a repository it has not been given.
+"""
+
+from __future__ import annotations
+
+from dataclasses import dataclass, field
+from typing import Any
+
+from idleonwikibot.repos.base import Loader, Repository
+from idleonwikibot.repos.card.card_repo import CardRepo
+from idleonwikibot.repos.enemy.enemy_repo import EnemyRepo
+from idleonwikibot.repos.item.item_repo import ItemRepo
+from idleonwikibot.repos.item.recipe_repo import RecipeRepo
+from idleonwikibot.repos.npc.npc_repo import NpcRepo
+from idleonwikibot.repos.talent.talent_repo import TalentRepo
+from idleonwikibot.repos.version import Version
+
+#: What a name resolves to when nothing holds it. The internal name, which is at
+#: least a real thing that can be looked up, rather than a plausible-looking
+#: guess or an empty parameter.
+UNRESOLVED = ""
+
+
+@dataclass
+class Source:
+    """One version's repositories, and the joins a page needs across them."""
+
+    version: Version
+    loader: Loader
+    _recipes: dict[int, list[str]] = field(default_factory=dict)
+    _quests: dict[str, tuple[str, str]] | None = None
+    _card_sources: frozenset[str] | None = None
+
+    @classmethod
+    def for_version(cls, version: Version) -> Source:
+        return cls(version=version, loader=Loader.for_version(version))
+
+    def repo[T: Repository[Any]](self, repo_class: type[T]) -> T:
+        """One built repository.
+
+        Raises:
+            DependencyCycle: If the repositories cannot be ordered, which the
+                loader decides.
+        """
+        built: T = self.loader.get(repo_class)
+        return built
+
+    def item_name(self, internal: str) -> str:
+        """The name a reader knows an item by, from the name the game uses.
+
+        Returns:
+            The internal name unchanged where no item has it. That is a real
+            reference a person can look up, and it is visible as wrong on the
+            page, which an invented display name would not be.
+        """
+        found = self.repo(ItemRepo).get(internal)
+        if found is None:
+            return internal
+        return str(found.display_name or found.internal_name)
+
+    def enemy_name(self, internal: str) -> str:
+        """The name a reader knows a monster by, from the game's own id.
+
+        Returns:
+            The id unchanged where no monster has it, for the same reason
+            :meth:`item_name` does: a reference that can be looked up beats a
+            name that cannot be wrong because nobody wrote it down.
+        """
+        found = self.repo(EnemyRepo).get(internal)
+        if found is None:
+            return internal
+        return str(found.display_name or found.internal_name)
+
+    def has_card(self, internal: str) -> bool:
+        """Whether anything drops a card for this monster or resource.
+
+        Cards are keyed by the card's own id and carry what they are a card
+        *of*, so the question is asked of that field rather than of the key.
+        """
+        if self._card_sources is None:
+            self._card_sources = frozenset(
+                str(card.monster) for _key, card in self.repo(CardRepo).items()
+            )
+        return internal in self._card_sources
+
+    def quest(self, internal: str) -> tuple[str, str] | None:
+        """Who offers the quest with this internal name, and what it is called.
+
+        The game gates some drops on a quest and names it the way its own code
+        does -- ``Mutton4``. A page wants the NPC and the quest's title so it can
+        link to the section that offers it.
+
+        Returns:
+            The NPC's name and the quest's title, or ``None`` where no NPC
+            offers a quest by that name. A drop gated on something that is not a
+            quest reaches this too, which is why it answers rather than raises.
+        """
+        if self._quests is None:
+            self._quests = {
+                str(quest.internal_name): (str(npc.name), str(quest.name))
+                for _key, npc in self.repo(NpcRepo).items()
+                for quest in npc.quests
+                if quest.name
+            }
+        return self._quests.get(internal)
+
+    def recipe_at(self, tab: int, position: int) -> str:
+        """The item a quest gives the recipe for, by where it sits on the anvil.
+
+        The game names such a reward ``SmithingRecipes<tab>`` and puts the
+        position in the quantity, so the reward says *which slot* rather than
+        which item. The slot is resolved against the anvil's own order.
+
+        Returns:
+            The item's display name, or empty where the tab has no such slot.
+                A build whose anvil is shorter than a quest expects is a real
+                condition and not one to invent a name for.
+        """
+        if tab not in self._recipes:
+            recipes = self.repo(RecipeRepo)
+            self._recipes[tab] = [
+                str(one.display_name or one.internal_name)
+                for one in recipes.as_list
+                if one.tab == tab
+            ]
+        slots = self._recipes[tab]
+        return slots[position] if 0 <= position < len(slots) else UNRESOLVED
+
+    def talent_at(self, index: int) -> str:
+        """The talent a talent book grants, by the game's own talent number.
+
+        Returns:
+            The talent's name, or empty where no talent has that number.
+        """
+        talents = self.repo(TalentRepo)
+        found = talents.get(str(index))
+        return str(found.name) if found is not None else UNRESOLVED
