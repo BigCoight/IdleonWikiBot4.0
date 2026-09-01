@@ -165,6 +165,15 @@ TERRAIN_ACTOR = "Backgrounds"
 SKY = "assets/data/{number}bg.png"
 SKY_ACTOR = "StaticBG"
 
+#: A portal faces whichever way the map that made it asked for. Its
+#: behaviour reads its own settings out of the list the scene pushes --
+#: ``_FlipPortal = dummyActor[1]`` -- and then
+#: ``1 == this._FlipPortal && this.actor.growTo(-1, 1, .01)``. **22 of the
+#: 40 portals a map states outright are flipped**, so drawing them all one
+#: way faces half of them into the wall.
+PORTAL = 47
+FLIP_SLOT = 1
+
 #: The view the game shows at once, and the width past which `StaticBG`
 #: starts scrolling itself against it. Both are its behaviour's own numbers.
 VIEW_WIDTH = 960
@@ -573,6 +582,12 @@ def _paste_created(
     frame = sheet.crop(boxes[0])
     width, height = frame.width, frame.height
     grow_x, grow_y = (growth or {}).get(one.type_id, (1.0, 1.0))
+    if (
+        one.type_id == PORTAL
+        and len(one.parameters) > FLIP_SLOT
+        and one.parameters[FLIP_SLOT] == 1
+    ):
+        grow_x = -grow_x
     if abs(grow_x) != 1.0 or abs(grow_y) != 1.0:
         frame = frame.resize(
             (max(1, round(width * abs(grow_x))), max(1, round(height * abs(grow_y))))

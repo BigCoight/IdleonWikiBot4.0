@@ -119,6 +119,12 @@ GET_ACTOR_TYPE = b"getActorType"
 GROW_TO = b"growTo"
 GET_ANIMATION = b"getAnimation"
 SPLIT = b"split"
+
+#: How a behaviour spells one of its own per-instance values.
+OWN_VALUE = b"this._"
+
+#: The list a scene fills with a new actor's settings just before making it.
+SETTINGS = b"dummyActor"
 PUSH = b"push"
 GET_ATTRIBUTE = b"getGameAttribute"
 PROTOTYPE = b"prototype"
@@ -358,6 +364,11 @@ class Creation:
     type_id: int
     x: float
     y: float
+    #: What the scene pushed onto ``dummyActor`` just before making it, in
+    #: order. The new actor's behaviour reads its own settings straight out of
+    #: that list -- a portal takes ``[portalID, flip, killsLeft]`` -- so this is
+    #: how one instance differs from another of the same type.
+    parameters: tuple[float, ...] = ()
 
 
 def find_scene_creations(tree: Tree) -> dict[int, tuple[Creation, ...]]:
@@ -390,19 +401,65 @@ def find_scene_creations(tree: Tree) -> dict[int, tuple[Creation, ...]]:
 
 
 def _creations(tree: Tree) -> list[tuple[int, Creation]]:
-    """Every literal ``createRecycledActor`` in a scene's ``init``."""
+    """Every literal ``createRecycledActor`` in a scene's ``init``.
+
+    The settings each new actor is given are pushed onto ``dummyActor``
+    immediately before it is made, and the list is emptied between one actor and
+    the next::
+
+        dummyActor = [], dummyActor.push(-1), dummyActor.push(0),
+        dummyActor.push(0), createRecycledActor(getActorType(47), 3, 234, 2)
+
+    So the three calls are replayed in the order the bundle writes them --
+    emptied, pushed, made -- and whatever is in the list when an actor is made
+    is what that actor gets.
+    """
     found: list[tuple[int, Creation]] = []
+    holding: list[float] = []
+    for at, kind, value, node in sorted(_creation_events(tree)):
+        if kind == "reset":
+            holding = []
+        elif kind == "push" and value is not None:
+            holding.append(value)
+        elif kind == "make" and node is not None:
+            one = _one_creation(node)
+            if one is not None:
+                found.append(
+                    (at, Creation(one.type_id, one.x, one.y, tuple(holding)))
+                )
+    return found
+
+
+def _creation_events(
+    tree: Tree,
+) -> list[tuple[int, str, float | None, Node | None]]:
+    """Emptying, pushing and making, in the order the bundle writes them."""
+    found: list[tuple[int, str, float | None, Node | None]] = []
     stack: list[Node] = [tree.root_node]
     while stack:
         node = stack.pop()
+        if node.type == "assignment_expression":
+            left = node.child_by_field_name("left")
+            if left is not None and left.type == "member_expression":
+                name = left.child_by_field_name("property")
+                if name is not None and name.text == SETTINGS:
+                    found.append((node.start_byte, "reset", None, None))
         if node.type == "call_expression":
             function = node.child_by_field_name("function")
             if function is not None and function.type == "member_expression":
                 name = function.child_by_field_name("property")
+                subject = function.child_by_field_name("object")
                 if name is not None and name.text == CREATE_ACTOR:
-                    one = _one_creation(node)
-                    if one is not None:
-                        found.append((node.start_byte, one))
+                    found.append((node.start_byte, "make", None, node))
+                elif (
+                    name is not None
+                    and name.text == PUSH
+                    and subject is not None
+                    and SETTINGS in (subject.text or b"")
+                ):
+                    arguments = _arguments(node)
+                    value = _number(arguments[0]) if len(arguments) == 1 else None
+                    found.append((node.start_byte, "push", value, None))
         stack.extend(node.children)
     return found
 
@@ -458,12 +515,64 @@ def find_actor_growth(tree: Tree) -> dict[int, tuple[float, float]]:
     """
     per: dict[int, list[tuple[float, float]]] = {}
     bodies = _actor_bodies(tree)
-    for at, factors in sorted(_self_growth(tree)):
+    for at, factors, node in sorted(_self_growth_nodes(tree), key=lambda one: one[0]):
+        if not _holds_by_default(node):
+            continue
         for type_id, start, end in bodies:
             if start <= at < end:
                 per.setdefault(type_id, []).append(factors)
                 break
     return {one: got[0] for one, got in per.items() if len(got) == 1}
+
+
+def _holds_by_default(node: Node) -> bool:
+    """Whether a guarded call runs for an instance nothing has said otherwise of.
+
+    Two guards on self-growth and they are opposites, so which one it is decides
+    whether the size belongs to the type at all::
+
+        "Secretkeeper" != this._NPCname && this.actor.growTo(2, 2, ...)
+        1 == this._FlipPortal          && this.actor.growTo(-1, 1, ...)
+
+    The first holds for every NPC but one and is a property of the type. The
+    second holds only for the portals a map asks to be flipped, and reading it
+    as the type's own turned **every** portal in the game back to front.
+
+    So a guard that tests an instance's own value for **equality** is refused --
+    it is per-instance state, and :func:`find_scene_creations` carries the value
+    that settles it. An inequality, or no guard at all, is the type speaking.
+    """
+    up: Node | None = node
+    while up is not None and up.type != "pair":
+        parent = up.parent
+        if parent is not None and parent.type == "binary_expression":
+            operator = parent.child_by_field_name("operator")
+            left = parent.child_by_field_name("left")
+            if (
+                operator is not None
+                and _text(operator) in ("&&", "||")
+                and left is not None
+                and left.id != up.id
+                and _tests_own_value(left)
+            ):
+                return False
+        up = parent
+    return True
+
+
+def _tests_own_value(node: Node) -> bool:
+    """Whether a guard asks an instance's own attribute to equal something."""
+    stack: list[Node] = [node]
+    while stack:
+        one = stack.pop()
+        if one.type == "binary_expression":
+            operator = one.child_by_field_name("operator")
+            if operator is not None and _text(operator) in ("==", "===") and (
+                OWN_VALUE in (one.text or b"")
+            ):
+                return True
+        stack.extend(one.children)
+    return False
 
 
 def find_actor_animation_growth(

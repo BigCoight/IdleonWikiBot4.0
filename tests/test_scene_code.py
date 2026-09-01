@@ -370,3 +370,47 @@ def test_the_left_of_an_and_runs_and_the_right_does_not() -> None:
     right = bundle(scene("Hs", 4, "x&&c.getActor(11).disableActorDrawing()"))
     assert arranged(left)[3][11].drawn is False
     assert arranged(right)[4][11].drawn is True
+
+
+def test_a_created_actor_carries_the_settings_pushed_for_it() -> None:
+    # A portal reads `[portalID, flip, killsLeft]` out of the list, and the
+    # list is emptied between one actor and the next.
+    source = bundle(
+        scene(
+            "Hs",
+            3,
+            "a.engine.gameAttributes.h.dummyActor=i,"
+            'c.getGameAttribute("dummyActor").push(-1),'
+            'c.getGameAttribute("dummyActor").push(0),'
+            "c.createRecycledActor(c.getActorType(47),3,234,2),"
+            "a.engine.gameAttributes.h.dummyActor=i,"
+            'c.getGameAttribute("dummyActor").push(0),'
+            'c.getGameAttribute("dummyActor").push(1),'
+            "c.createRecycledActor(c.getActorType(47),800,131,1)",
+        )
+    )
+    assert find_scene_creations(parse(source)) == {
+        3: (
+            Creation(type_id=47, x=3.0, y=234.0, parameters=(-1.0, 0.0)),
+            Creation(type_id=47, x=800.0, y=131.0, parameters=(0.0, 1.0)),
+        )
+    }
+
+
+def test_a_size_guarded_by_the_instance_is_not_the_type_s() -> None:
+    # `1 == this._FlipPortal` holds only for the portals a map asks to flip, so
+    # reading it as the type's own turned every portal in the game back to front.
+    source = bundle(
+        actor_behaviour("Qa", 47, "1==this._FlipPortal&&this.actor.growTo(-1,1,.01)")
+    )
+    assert find_actor_growth(parse(source)) == {}
+
+
+def test_a_size_guarded_against_one_name_is_the_type_s() -> None:
+    # `"Secretkeeper" != this._NPCname` holds for every NPC but one.
+    source = bundle(
+        actor_behaviour(
+            "Vl", 83, '"Secretkeeper"!=this._NPCname&&this.actor.growTo(2,2,.01)'
+        )
+    )
+    assert find_actor_growth(parse(source)) == {83: (2.0, 2.0)}
