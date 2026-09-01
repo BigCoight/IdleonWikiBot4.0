@@ -111,9 +111,9 @@ the number of values in that entry.
 
 ## 3. What do these columns hold?
 
-**187** columns across **53** tables are read without anything naming them, so whatever reads them has to call them by their position. Every other column of these tables is understood; these are the leftovers. Positions count from 0.
+**187** columns across **51** tables are read without anything naming them, so whatever reads them has to call them by their position. Every other column of these tables is understood; these are the leftovers. Positions count from 0.
 
-(193 readers, 187 distinct columns -- some of these tables are read in more than one place, and the same column is not a different question for each.)
+(208 readers, 187 distinct columns -- some of these tables are read in more than one place, and the same column is not a different question for each.)
 
 - `AccountWideQuests` -- columns 1, 2
 - `AlchemyDescription` -- columns 1, 2
@@ -125,7 +125,7 @@ the number of values in that entry.
 - `CardStuff` -- columns 2, 4
 - `ClassFamilyBonuses` -- columns 1, 2, 4, 5, 6
 - `ColosseumInfo` -- columns 0, 1, 2, 3, 4, 5, 9, 10, 11, 12, 13, 14
-- `CompanionDB` -- columns 3, 4, 5, 6, 7
+- `CompanionDB` -- columns 3, 4, 5, 6, 7, 8, 9
 - `CompassUpg` -- columns 6, 7, 8, 9, 10
 - `CoralReef` -- columns 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12
 - `DreamUpg` -- columns 2, 3
@@ -142,7 +142,6 @@ the number of values in that entry.
 - `MTXinfo` -- column 4
 - `MainQuests` -- columns 0, 1, 2
 - `MarketExoticInfo` -- columns 2, 3, 4, 5
-- `MineheadUPG` -- column 4
 - `NjEQ` -- columns 1, 3, 4, 5
 - `Occurrences` -- columns 1, 2, 3, 4, 5, 6
 - `OrbletMarket` -- columns 1, 2, 3, 4, 5
@@ -158,7 +157,6 @@ the number of values in that entry.
 - `Spelunky[18]`, comma-separated -- values 2, 3
 - `StarQuests` -- columns 1, 4, 5
 - `SteamAchieves` -- columns 0, 1, 2, 3
-- `SushiUPG` -- column 4
 - `TDtraits` -- columns 1, 2, 4, 5
 - `TaskDescriptions` -- columns 2, 3
 - `TaskShopDesc` -- columns 2, 3, 4, 5, 6, 9, 11

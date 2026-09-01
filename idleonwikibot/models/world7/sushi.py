@@ -57,6 +57,11 @@ class SushiStationUpgrade(Model):
     ``save.Sushi[2][e]`` is the upgrade's own level, so column 1 is what the
     level is allowed to reach -- and the `> 998` arm is the game's own way of
     saying a 9999 means no limit at all.
+
+    **`MineheadUPG` shares this model and its own rules say the same three
+    things**, against `save.Research[8]` rather than `save.Sushi[2]`. Sharing a
+    model means sharing a claim about what the columns mean, so the second
+    table is evidenced rather than assumed to match.
     """
 
     name: DisplayText = at(0)

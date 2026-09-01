@@ -13,7 +13,7 @@ There are three 3.0-side trees on disk and they are eighteen months apart, so th
 | interfaces | 221 | 257 |
 | enums | 14 | 18 |
 | interfaces that inherit | 0 | 51 |
-| rows across every repository | 43,228 | 23,411 |
+| rows across every repository | 43,236 | 23,411 |
 
 Of the fields their rows carry, in the repositories both sides emit:
 
@@ -38,8 +38,8 @@ The case no compiler catches on either side. Each is declared in `overrides/name
 | `ActiveTalentRepo` | `name` | 93/93 |
 | `BellBonusRepo` | `value` | 7/7 |
 | `BossDetailRepo` | `attacks` | 18/18 |
-| `BribeRepo` | `amount` | 30/30 |
-| `BribeRepo` | `cost` | 1/30 |
+| `BribeRepo` | `amount` | 34/34 |
+| `BribeRepo` | `cost` | 1/34 |
 | `ButtonTaskRepo` | `description` | 18/57 |
 | `CardDropChanceRepo` | `dropChance` | 28/228 |
 | `CardRepo` | `category` | 1/274 |
@@ -91,10 +91,10 @@ The case no compiler catches on either side. Each is declared in `overrides/name
 | `LampWishRepo` | `x2` | 1/12 |
 | `MapDataRepo` | `map` | 327/327 |
 | `MapNameRepo` | `name` | 1/165 |
-| `NinjaItemRepo` | `bonus` | 11/83 |
-| `NinjaItemRepo` | `x1` | 67/83 |
-| `NinjaItemRepo` | `x2` | 11/83 |
-| `NinjaItemRepo` | `x3` | 36/83 |
+| `NinjaItemRepo` | `bonus` | 11/87 |
+| `NinjaItemRepo` | `x1` | 71/87 |
+| `NinjaItemRepo` | `x2` | 15/87 |
+| `NinjaItemRepo` | `x3` | 36/87 |
 | `NpcRepo` | `dialogue` | 120/120 |
 | `NpcRepo` | `head` | 120/120 |
 | `NpcRepo` | `quests` | 120/120 |
@@ -867,6 +867,59 @@ By the key each side declares its rows with, never by position. Where that is un
 | `QuestNameRepo` | position | 348 |
 | `TalentTreeRepo` | none | 0 |
 | `VendorRepo` | position | 9 |
+
+## Repositories only they emit
+
+44 of them: **11 we emit under another name**, 1 deliberately dropped, and 32 not matched here. The first two come from `overrides/names/port_map.toml`, where a rename has to name a 4.0 repository that exists and reads a section the source read -- name similarity is not evidence and is refused on its own.
+
+**The last count is by exported file and `still-to-port.md`'s is by source file, so the two differ and both are right.** The fork's exported file is named after its repository *class* and its source file after a different stem: `DiscoveryRepo.py` holds `SpelunkingDiscoveryRepo`. Six rows below are that mismatch and are already emitted -- the four Spelunking tables, the Spelunking upgrades, and the legend talents -- and one, `FountainCurrencyRepo`, is not in the fork's tree at all: the consumer's vendored copy is two repositories newer than `IdleonWikiBot3.0-master`.
+
+| Repository | | |
+| --- | --- | --- |
+| `AmplifierStoneRepo` | outstanding | not ported; see `still-to-port.md` |
+| `BellImprovementRepo` | outstanding | not ported; see `still-to-port.md` |
+| `BubbaCharismaBonusRepo` | outstanding | not ported; see `still-to-port.md` |
+| `BubbaGiftRepo` | outstanding | not ported; see `still-to-port.md` |
+| `BubbaMegafleshRepo` | outstanding | not ported; see `still-to-port.md` |
+| `ButtonBonusRepo` | outstanding | not ported; see `still-to-port.md` |
+| `ClamworksBonusRepo` | outstanding | not ported; see `still-to-port.md` |
+| `ConstellationsRepo` | renamed | emitted as `ConstellationRepo` |
+| `CourtCaseRepo` | outstanding | not ported; see `still-to-port.md` |
+| `CustomSourceRepo` | dropped | decision 3 -- hand-written data, not a parsed section |
+| `DancingCoralBonusRepo` | outstanding | not ported; see `still-to-port.md` |
+| `DungEnemyRepo` | renamed | emitted as `DungeonEnemyRepo` |
+| `DungEnhanceRepo` | renamed | emitted as `DungeonEnhancementRepo` |
+| `DungItemRepo` | renamed | emitted as `DungeonItemRepo` |
+| `DungPassivesRepo` | renamed | emitted as `DungeonPassiveRepo` |
+| `DungTraitRepo` | renamed | emitted as `DungeonTraitRepo` |
+| `EctBonusRepo` | renamed | emitted as `EtcBonusRepo` |
+| `EnemyDetailsRepo` | renamed | emitted as `MonsterRepo` |
+| `EquipmentSetsRepo` | renamed | emitted as `EquipmentSetRepo` |
+| `EventShopBonusRepo` | outstanding | not ported; see `still-to-port.md` |
+| `FountainCurrencyRepo` | outstanding | not ported; see `still-to-port.md` |
+| `GambitBonusRepo` | outstanding | not ported; see `still-to-port.md` |
+| `HarpStringsRepo` | outstanding | not ported; see `still-to-port.md` |
+| `HoleJarBonusRepo` | outstanding | not ported; see `still-to-port.md` |
+| `HoleJarRepo` | outstanding | not ported; see `still-to-port.md` |
+| `LegendTalentsRepo` | outstanding | not ported; see `still-to-port.md` |
+| `MeasurementRepo` | outstanding | not ported; see `still-to-port.md` |
+| `MeritocratyBonusRepo` | outstanding | not ported; see `still-to-port.md` |
+| `MonumentRepo` | outstanding | not ported; see `still-to-port.md` |
+| `OrionMegafeatherRepo` | outstanding | not ported; see `still-to-port.md` |
+| `PoppyMegafishRepo` | outstanding | not ported; see `still-to-port.md` |
+| `SedimentRepo` | outstanding | not ported; see `still-to-port.md` |
+| `SpelunkingChapterRepo` | outstanding | not ported; see `still-to-port.md` |
+| `SpelunkingDiscoveryRepo` | outstanding | not ported; see `still-to-port.md` |
+| `SpelunkingElixirRepo` | outstanding | not ported; see `still-to-port.md` |
+| `SpelunkingTunnelRepo` | outstanding | not ported; see `still-to-port.md` |
+| `SpelunkingUpgradeRepo` | outstanding | not ported; see `still-to-port.md` |
+| `StarSignsRepo` | renamed | emitted as `StarSignRepo` |
+| `StudyRepo` | outstanding | not ported; see `still-to-port.md` |
+| `SummonEnemyBonusRepo` | outstanding | not ported; see `still-to-port.md` |
+| `SummonEnemyRepo` | outstanding | not ported; see `still-to-port.md` |
+| `TalentNameRepo` | renamed | emitted as `TalentRepo` |
+| `TomeEpilogueBonusRepo` | outstanding | not ported; see `still-to-port.md` |
+| `VoteBonusRepo` | outstanding | not ported; see `still-to-port.md` |
 
 ## Interfaces where one field left and one arrived
 

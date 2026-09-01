@@ -59,7 +59,7 @@ def _numeric(value: Any) -> Any:
             number = float(value)
         except ValueError:
             return value
-        return int(number) if writes_as_integer(number) else number
+        return int(number) if number.is_integer() else number
     return value
 
 
@@ -127,7 +127,12 @@ EXACT_TO = 2.0**53
 
 
 def writes_as_integer(value: object) -> bool:
-    """Whether this number should be written out as an integer.
+    """Whether this number should be *written out* as an integer.
+
+    About writing, not about validating: a `Count` above :data:`EXACT_TO` is
+    still an integer and Python holds it exactly. Applying this rule when
+    reading a row instead refuses four bribes whose cost is 7.1e19, because
+    pydantic will not build an `int` field from a float that large.
 
     **Only where the integer is the number.** A cooking requirement of
     ``2.5e43`` is a float whose nearest neighbour is 27 digits away, so

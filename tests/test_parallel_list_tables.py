@@ -191,8 +191,8 @@ def test_each_ninja_kind_reads_its_own_columns(build: BuildVersion) -> None:
     )
 
     assert items.require("NjItem0").description == "A basic hat"
-    assert items.require("NjGl0").is_weapon is False
-    assert items.require("NjWep0").is_weapon is True
+    assert items.require("NjGl0").hand_kind == 0
+    assert items.require("NjWep0").hand_kind == 1
     assert items.require("NjWep0").base_value == 10
     assert items.require("NjGem0").scale == 10000
 

@@ -528,10 +528,10 @@ reason = "Our row carries `tiers`, which is the same list read as the tiered str
 reason = "The number in `NjEQ` column 0. We publish it as `kind`, a string enum, because the number is only ever a discriminator and a consumer switching on `gemstone` reads better than one switching on `4`."
 
 [gone.NinjaItemRepo.itemType]
-reason = "The fork's own enum over the same column. Its member for kind 1 is `Weapon`, which is wrong for a kind that holds both gloves and weapons; the game tells those apart by column 1 and we publish that as `isWeapon`."
+reason = "The fork's own enum over the same column. Its member for kind 1 is `Weapon`, which is wrong for a kind that holds both gloves and weapons; the game tells those apart by column 1, which we publish as `handKind`."
 
 [gone.NinjaItemRepo.itemId]
-reason = "Column 1, which means a different thing per kind: a hat's picture number, and the glove-or-weapon flag. One name over both is what splitting the table into six models exists to avoid; ours are `picture` and `isWeapon`."
+reason = "Column 1, which means a different thing per kind: a hat's picture number, and the glove-or-weapon flag. One name over both is what splitting the table into six models exists to avoid; ours are `picture` and `handKind`."
 
 [gone.NinjaItemRepo.desc]
 reason = "Renamed to `description`, and only on the kinds that have one. The fork put it on every kind, including the four where column 3 is a number the `ItemStat` rule reads as a bonus value."

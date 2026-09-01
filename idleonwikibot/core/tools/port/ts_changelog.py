@@ -32,12 +32,13 @@ from __future__ import annotations
 
 import argparse
 import datetime as dt
+from collections import Counter
 from dataclasses import dataclass
 from pathlib import Path
 
 from idleonwikibot import paths
 from idleonwikibot.core.tools.port import declared_differences as declarations
-from idleonwikibot.core.tools.port import ts_declarations, ts_values
+from idleonwikibot.core.tools.port import port_coverage, ts_declarations, ts_values
 from idleonwikibot.core.tools.port.ts_declarations import Side, read
 from idleonwikibot.core.tools.port.ts_values import Verdict
 
@@ -85,8 +86,61 @@ def render(
     lines += _values_renamed(verdicts)
     lines += _values_rejected(verdicts)
     lines += _pairings(verdicts)
+    lines += _only_theirs(ours, theirs)
     lines += ts_declarations.sections(ours, theirs)
     return "\n".join(lines) + "\n"
+
+
+def _only_theirs(ours: Side, theirs: Side) -> list[str]:
+    """Every repository they emit and we do not, and what became of it.
+
+    Read out of `overrides/names/port_map.toml`, which is the same triage
+    `still-to-port.md` renders and is verified on every run of it: a rename
+    there has to name a 4.0 repository that exists and reads a section the
+    source repository read. A repository absent from both tables is one nobody
+    has looked at, and saying so is the point of the section.
+    """
+    triage = port_coverage.load_map()
+    renamed = {f"{one}Repo" if not one.endswith("Repo") else one: value["to"]
+               for one, value in (triage.get("renamed") or {}).items()}
+    dropped = {f"{one}Repo" if not one.endswith("Repo") else one: value["reason"]
+               for one, value in (triage.get("dropped") or {}).items()}
+    missing = sorted(set(theirs.repos) - set(ours.repos))
+    rows = []
+    for name in missing:
+        if name in renamed:
+            rows.append((name, "renamed", f"emitted as `{renamed[name]}`"))
+        elif name in dropped:
+            rows.append((name, "dropped", dropped[name]))
+        else:
+            rows.append((name, "outstanding", "not ported; see `still-to-port.md`"))
+    counts = Counter(one[1] for one in rows)
+    lines = [
+        "## Repositories only they emit",
+        "",
+        f"{len(rows)} of them: **{counts['renamed']} we emit under another "
+        f"name**, {counts['dropped']} deliberately dropped, and "
+        f"{counts['outstanding']} not matched here. The first two come from "
+        "`overrides/names/port_map.toml`, where a rename has to name a 4.0 "
+        "repository that exists and reads a section the source read -- name "
+        "similarity is not evidence and is refused on its own.",
+        "",
+        "**The last count is by exported file and `still-to-port.md`'s is by "
+        "source file, so the two differ and both are right.** The fork's "
+        "exported file is named after its repository *class* and its source "
+        "file after a different stem: `DiscoveryRepo.py` holds "
+        "`SpelunkingDiscoveryRepo`. Six rows below are that mismatch and are "
+        "already emitted -- the four Spelunking tables, the Spelunking "
+        "upgrades, and the legend talents -- and one, `FountainCurrencyRepo`, "
+        "is not in the fork's tree at all: the consumer's vendored copy is two "
+        "repositories newer than `IdleonWikiBot3.0-master`.",
+        "",
+        "| Repository | | |",
+        "| --- | --- | --- |",
+    ]
+    lines += [f"| `{name}` | {what} | {why} |" for name, what, why in rows]
+    lines.append("")
+    return lines
 
 
 def _preamble(

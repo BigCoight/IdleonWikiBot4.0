@@ -75,15 +75,21 @@ class NinjaHat(NinjaItem):
 
 
 class NinjaHandItem(NinjaItem):
-    """A glove or a weapon, told apart by column 1 as the game tells them apart.
+    """A glove or a weapon, priced by different arms of one rule.
 
-    Both are :attr:`NinjaItemKind.Hand`, and the stat rule branches on
-    :attr:`is_weapon` to price them differently: a glove scales with the level
-    directly and a weapon through a chain of powers.
+    Both are :attr:`NinjaItemKind.Hand`. The stat rule branches on ``[1] == 0``
+    to price a glove -- which scales with the level directly -- from everything
+    else, which scales through a chain of powers.
+
+    **:attr:`hand_kind` is a number and not a flag.** The rule only ever tests
+    it against zero, so `0` is the glove; but four of the nine weapons carry a
+    `2` rather than a `1`, and nothing in the deciphered logic distinguishes
+    those two. Publishing it as a boolean loses that and refuses the four rows.
     """
 
-    #: ``0`` for a glove, ``1`` for a weapon -- the game's own test.
-    is_weapon: bool = column(1)
+    #: ``0`` on a glove. The game tests only ``== 0``; the weapons carry `1` or
+    #: `2` and no rule says what separates them.
+    hand_kind: Count = column(1)
     #: What the stat is worth before levelling.
     base_value: Numeric = column(3)
     #: Read by nothing in the deciphered logic. ``0`` or ``1``.
