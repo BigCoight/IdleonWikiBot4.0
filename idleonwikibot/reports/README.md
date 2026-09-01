@@ -23,6 +23,7 @@ are still guesses. A reader who wants to *use* the tool never needs one.
 | `npc-placement.md` | `core.tools.reports.npc_places` |
 | `questions-for-the-developer.md` | `core.tools.reports.questions` |
 | `questions-internal.md` | `core.tools.reports.questions` |
+| `repo-overlap.md` | `core.tools.reports.repo_overlap` |
 | `save-slots.md` | `core.tools.saves.save_slots` |
 | `save-spans.md` | `core.tools.saves.save_spans` |
 | `shipped-names.md` | `core.tools.reports.shipped_names` |
