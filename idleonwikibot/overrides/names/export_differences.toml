@@ -670,3 +670,38 @@ reason = "The literal `bonusGiven` on every row. A column holding one constant i
 
 [gone.TaskShopDescRepo.text2]
 reason = "The literal `BonusPerLv` on every row, as `TaskShopDescRepo.text1`."
+
+# ======================================================================
+# Repositories this project builds and no longer writes out.
+#
+# A repository other repositories read but nobody reads a *file* of sets
+# `exported = False` on its class. That removes a file a consumer may be
+# importing, so it is not done quietly: an entry here names where those rows
+# are published now, field for field.
+#
+# `test_export_differences` fails on a repository that stops being exported
+# without an entry, and on an entry for a repository that is still exported --
+# the same two failures the tables above defend against.
+#
+#   [retired.<Repository>]
+#   replaced_by = "where the rows are now, precisely enough to follow"
+#   reason = """..."""
+# ======================================================================
+
+[retired.MonsterRepo]
+replaced_by = "EnemyRepo.<internal name>.details"
+reason = """
+`EnemyRepo` already embeds the whole monster row as its `details` field, and on
+1.20d the two are identical in 409 of 409 rows -- not equivalent, identical. So
+`MonsterRepo.json` was 199 KB of the same bytes under a second name, and a
+reader had to know which of the two to open.
+
+Nothing outside this project loses anything. The fork ships no `MonsterRepo.ts`
+and never imported one, and the wiki writes its enemy pages from `EnemyRepo`.
+Five repositories still read `MonsterRepo` in Python, which is why it is still
+built rather than deleted.
+
+The TypeScript interface stays: `EnemyRepo`'s rows reference the monster model,
+so `monsterModel.ts` is still emitted and a consumer's types still resolve. It
+is the data file that goes.
+"""

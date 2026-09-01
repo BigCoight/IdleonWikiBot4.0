@@ -71,6 +71,18 @@ class Repository[T: Model](ABC):
     #: filled its list as well as its dictionary.
     ts_keyed: typing.ClassVar[bool] = False
 
+    #: Whether this repository's rows are written out. A repository other
+    #: repositories read but nobody reads a file of sets this ``False``: it is
+    #: still built, still depended on, and simply produces no JSON and no
+    #: TypeScript data.
+    #:
+    #: **Turning it off removes a file a consumer may be importing**, so a
+    #: repository that sets it must have an entry under ``[retired]`` in
+    #: ``overrides/names/export_differences.toml`` saying where its rows now
+    #: live. `tests/test_export_differences.py` fails on one that does not, and
+    #: on an entry for a repository that is still exported.
+    exported: typing.ClassVar[bool] = True
+
     #: Which of the game's two id namespaces this repository's keys live in, for
     #: repositories whose key is an internal id the game elsewhere gives a display
     #: name to. Setting it fills in the model's ``display_name``

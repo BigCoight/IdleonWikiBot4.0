@@ -46,6 +46,11 @@ class ExportSummary:
     #: Repositories whose sections this version does not contain. Not a failure:
     #: an older build simply has no world 7.
     absent: list[str] = field(default_factory=list)
+    #: Repositories built for other repositories to read and deliberately not
+    #: written out. Counted apart from `absent`, because a repository this
+    #: version has no data for and one whose rows are published under another
+    #: name are different facts about the export.
+    unwritten: list[str] = field(default_factory=list)
     files: int = 0
 
     @property
@@ -82,13 +87,23 @@ def export_all(
             summary.absent.append(repo_class.__name__)
             continue
         repo = repo_class.load(version)
+        if not repo_class.exported:
+            # Built, so anything depending on it still gets it, and written
+            # nowhere. The repository's own `exported` doc says where its rows
+            # are published instead.
+            summary.unwritten.append(repo_class.__name__)
+            continue
         built.append(repo)
         summary.files += len(export_repository(repo, root))
         summary.built.append(
             RepoExport(repo_class.__name__, len(repo), len(repo.by_key))
         )
         if progress is not None:
-            progress(len(summary.built) + len(summary.absent), total, repo_class.__name__)
+            progress(
+                len(summary.built) + len(summary.absent) + len(summary.unwritten),
+                total,
+                repo_class.__name__,
+            )
 
     if typescript:
         summary.files += len(export_typescript(built, root))
