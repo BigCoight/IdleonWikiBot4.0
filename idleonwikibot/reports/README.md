@@ -27,6 +27,7 @@ are still guesses. A reader who wants to *use* the tool never needs one.
 | `shipped-names.md` | `core.tools.reports.shipped_names` |
 | `sprite-grids.md` | `sprites --report` |
 | `still-to-port.md` | `core.tools.port.port_coverage` |
+| `typescript-against-3.0.md` | `core.tools.port.ts_changelog` |
 | `unknown-indexes.md` | `core.tools.reports.index_atlas` |
 | `unnamed-images.md` | `core.tools.assets.unnamed_images` |
 | `unread-sections.md` | `core.tools.reports.unread_sections` |
