@@ -71,6 +71,20 @@ inside a branch is kept as a candidate rather than applied -- **51 of the 55
 actors some ``init`` hides or recycles are hidden conditionally**, so obeying
 them all empties maps of furniture a player can plainly see.
 
+**Whose map it is.** Most of what a map hides, it hides for some players and not
+others: of the 55 actors a map takes out, **51 it takes out conditionally**, on
+a quest, an account option or whether an event is running. Given a save
+(``--save``) those questions are put and answered, and the picture is that
+player's -- 20 of the 51 removed, 18 kept, 12 the save cannot answer. Without
+one every conditional removal is drawn and the page says no save was read, which
+is a picture of what the map holds rather than of what anybody sees.
+
+Each of them is named on the page with the question and the answer, in the
+values it reads -- ``0 == OptionsListAccount[249]`` -- because a reader whose own
+game differs needs to see what was asked. A save that does not carry the value
+answers **nothing rather than no**: "this account has not got that far" and "the
+question does not hold" are different facts and only one may hide an actor.
+
 **A drawn map is the map as it loads, not as a given player sees it.** The
 terrain picture carries the level requirement of each way out of the map --
 ``Lv 22``, ``Lv 7`` -- painted into it, and a player past those levels does not
@@ -84,8 +98,10 @@ from __future__ import annotations
 
 import argparse
 import io
+from collections.abc import Callable
 from dataclasses import dataclass, field
 from pathlib import Path, PurePosixPath
+from typing import Any
 
 from PIL import Image, ImageDraw
 from tree_sitter import Tree
@@ -107,6 +123,7 @@ from idleonwikibot.core.extract.pak import Pak
 from idleonwikibot.core.extract.runner import load_section
 from idleonwikibot.core.extract.scene_code import (
     Creation,
+    Gate,
     find_actor_animation_growth,
     find_actor_growth,
     find_map_backgrounds,
@@ -116,9 +133,11 @@ from idleonwikibot.core.extract.scene_code import (
     find_scene_creations,
     find_scene_platforms,
 )
+from idleonwikibot.core.save.state import load_save
 from idleonwikibot.core.sprites.grid import Grid
 from idleonwikibot.core.store.archive import Archive
 from idleonwikibot.core.store.entry import VersionEntry
+from idleonwikibot.repos.version import Version
 
 #: Where the picture and the note beside it go.
 REPORT = paths.REPORTS_ROOT / "maps.md"
@@ -159,6 +178,10 @@ BANNER = (
 #: behaviour and it is the one place the number becomes a filename.
 TERRAIN = "assets/data/Plat{number}.png"
 TERRAIN_ACTOR = "Backgrounds"
+
+#: How a map asks the player a question: one value out of a save, by the
+#: container the game keeps it in and the path into it.
+Reader = Callable[[str, tuple[int | str, ...]], Any]
 
 #: The other hanger, and what it hangs. `StaticBG`'s own sprite is two
 #: pixels square; the sky, the far hills and the trees behind the ground are
@@ -216,6 +239,12 @@ class Drawn:
     terrain: str = ""
     #: The parallax picture hung on the map's `StaticBG`, where it has one.
     sky: str = ""
+    #: ``actor name -> what the map asks about the player before drawing
+    #: it, and what this save answered``. Named rather than counted: a
+    #: reader whose own game differs has to be able to see the question.
+    gated: dict[str, str] = field(default_factory=dict)
+    #: Which save the answers came from, empty where none was given.
+    player: str = ""
     #: ``actor type name -> how many of it the map's `init` created``.
     #: Portals are almost all of these, and none of them is in the map file.
     made: dict[str, int] = field(default_factory=dict)
@@ -237,6 +266,7 @@ def render(
     read: Source,
     growth: dict[int, tuple[float, float]] | None = None,
     portals: dict[tuple[int, int], str] | None = None,
+    player: Reader | None = None,
 ) -> Drawn:
     """Draw one map.
 
@@ -259,7 +289,14 @@ def render(
             drawn.backgrounds += 1
         for actor in _on_layer(found, layer.id):
             _paste_actor(
-                canvas, actor, catalogue, read, drawn, found.platform, found.background
+                canvas,
+                actor,
+                catalogue,
+                read,
+                drawn,
+                found.platform,
+                found.background,
+                player,
             )
     for one in found.created:
         _paste_created(canvas, one, catalogue, read, drawn, growth, found, portals)
@@ -412,6 +449,7 @@ def _paste_actor(
     drawn: Drawn,
     platform: int | None,
     background: int | None = None,
+    player: Reader | None = None,
 ) -> None:
     """Draw one actor: the sky, the ground, what its code names, or a default."""
     if _paste_terrain(canvas, actor, platform, read, drawn):
@@ -424,6 +462,8 @@ def _paste_actor(
         # as something this could not draw.
         removed = actor.arrangement.removed if actor.arrangement else "removed"
         drawn.removed[actor.name] = removed
+        return
+    if _gated_away(actor, drawn, player):
         return
     sprite = catalogue.sprites.get(actor.sprite_id or -1)
     if sprite is None:
@@ -640,6 +680,79 @@ def _paste_created(
     drawn.made[art.name] = drawn.made.get(art.name, 0) + 1
 
 
+def _gated_away(actor: Actor, drawn: Drawn, player: Reader | None) -> bool:
+    """Whether this player's own save says the map takes this actor out.
+
+    **51 of the 55 actors a map hides, it hides conditionally**, and until a
+    save is read there is no answer -- so the picture draws them and says it is
+    showing what a map holds rather than what anybody sees. With a save the
+    question can be put: `Town_Marble` is gone until that NPC's dialogue passes
+    three, and `Scenery 2` until an account option is set.
+
+    Every one is named on the page either way, with the question and this save's
+    answer. **Three answers, not two** -- removed, kept, and could not be told:
+    12 of the 51 hang on a call into the game's own blocks rather than on a
+    value, and treating those as kept would claim an answer nobody has.
+
+    A removal in another handler is reported and **not** applied. The picture is
+    the map as it loads; `GrasslandaTown` keeps its marble through `init` and
+    ``_event_Updating`` takes it away a frame later, which is why a picture can
+    hold something a player never sees.
+    """
+    one = actor.arrangement
+    if one is None:
+        return False
+    said: list[str] = []
+    gone = False
+    if one.removed_maybe:
+        gone = _answer(one, player, said)
+    for handler, asked in one.removed_running:
+        said.append(f"removed later by `{handler}` when {asked}")
+    if said:
+        drawn.gated[actor.name] = "; ".join(said)
+    if gone:
+        drawn.removed[actor.name] = one.removed_maybe
+    return gone
+
+
+def _answer(one: Any, player: Reader | None, said: list[str]) -> bool:
+    """Put each question `init` asks about the player, and record the answers."""
+    gates = one.removed_when
+    if not gates:
+        said.append("drawn; the question it hangs on cannot be read")
+        return False
+    if player is None:
+        asked = "; ".join(_asked(gate) for gate in gates)
+        said.append(f"drawn; no save was read -- {asked}")
+        return False
+    # **Any** of them removes it: a map can ask more than one question and take
+    # the actor out if either is answered yes.
+    answers = [(gate, gate.holds(player) if gate.readable else None) for gate in gates]
+    for gate, held in answers:
+        if held:
+            said.append(f"not drawn; {_asked(gate)} holds for this save")
+            return True
+    unknown = [gate for gate, held in answers if held is None]
+    if unknown:
+        said.append(
+            "drawn; this save cannot answer "
+            + "; ".join(_asked(gate) for gate in unknown)
+        )
+        return False
+    said.append(
+        "drawn; "
+        + "; ".join(_asked(gate) for gate in gates)
+        + " does not hold for this save"
+    )
+    return False
+
+
+def _asked(gate: Gate) -> str:
+    """The question a gate puts, in the words of the values it reads."""
+    joined = f" {gate.joiner} ".join(one.render() for one in gate.tests)
+    return joined or gate.text
+
+
 def _chosen(sprite: Sprite, actor: Actor, drawn: Drawn) -> Animation | None:
     """The animation to draw, and which of the two ways it was decided.
 
@@ -795,6 +908,35 @@ def note(found: Map, drawn: Drawn, picture: Path) -> list[str]:
             "",
         ]
     lines += [
+        "### What this map asks about the player",
+        "",
+        (
+            "Every actor below is one the map takes out for some players and "
+            "not others. **51 of the 55 actors a map hides, it hides "
+            "conditionally**, so a picture drawn without answering these shows "
+            "what a map holds rather than what anybody sees."
+        ),
+        "",
+    ]
+    if not drawn.gated:
+        lines += ["Nothing on this map depends on the player.", ""]
+    else:
+        lines.append(
+            f"Answered from `{drawn.player}`."
+            if drawn.player
+            else "**No save was read**, so every one of these is drawn."
+        )
+        lines += [
+            "",
+            "| Actor | What is asked, and the answer |",
+            "| --- | --- |",
+            *[
+                f"| `{name}` | {said} |"
+                for name, said in sorted(drawn.gated.items())
+            ],
+            "",
+        ]
+    lines += [
         "### Taken out by the map's own code",
         "",
     ]
@@ -883,6 +1025,14 @@ def main(argv: list[str] | None = None) -> int:
     )
     parser.add_argument("--out", type=Path, default=REPORT)
     parser.add_argument("--pictures", type=Path, default=PICTURES)
+    parser.add_argument(
+        "--save",
+        type=Path,
+        default=None,
+        help=(
+            "A save to settle what this player sees. Without one every actor a map hides conditionally is drawn, and the page says so."
+        ),
+    )
     arguments = parser.parse_args(argv)
 
     archive = Archive()
@@ -890,7 +1040,9 @@ def main(argv: list[str] | None = None) -> int:
     wanted = [one.strip() for one in arguments.map.split(",") if one.strip()]
     drawings = []
     arguments.pictures.mkdir(parents=True, exist_ok=True)
-    for found, drawn in draw_maps(archive, entry, wanted):
+    player, whose = _player(arguments.save, entry.label)
+    for found, drawn in draw_maps(archive, entry, wanted, player):
+        drawn.player = whose
         picture = arguments.pictures / f"{found.name}.png"
         drawn.picture.save(picture)
         drawings.append((found, drawn, picture))
@@ -906,7 +1058,10 @@ def main(argv: list[str] | None = None) -> int:
 
 
 def draw_maps(
-    archive: Archive, entry: VersionEntry, wanted: list[str]
+    archive: Archive,
+    entry: VersionEntry,
+    wanted: list[str],
+    player: Reader | None = None,
 ) -> list[tuple[Map, Drawn]]:
     """Draw named maps out of one archived capture.
 
@@ -926,7 +1081,8 @@ def draw_maps(
     maps = _maps_named(assets, pak, typedefs, catalogue, tree, wanted, entry.label)
     read = from_pak(pak, assets)
     return [
-        (found, render(found, catalogue, read, growth, portals)) for found in maps
+        (found, render(found, catalogue, read, growth, portals, player))
+        for found in maps
     ]
 
 
@@ -946,6 +1102,23 @@ def _entry(archive: Archive, label: str) -> VersionEntry:
     if not entries:
         raise SystemExit("No archived capture has a pak, so no map can be drawn.")
     return entries[-1]
+
+
+def _player(save: Path | None, version: str) -> tuple[Reader | None, str]:
+    """A way to read one player's save, and what to call it on the page.
+
+    Returns ``None`` where no save was asked for, which is not a failure: a
+    picture without one is a picture of what a map holds rather than of what
+    somebody sees, and the page says which it is.
+    """
+    if save is None:
+        return None, ""
+    state = load_save(save, Version(version))
+
+    def read(container: str, path: tuple[int | str, ...]) -> Any:
+        return state.read(container, path)  # type: ignore[arg-type]
+
+    return read, save.name
 
 
 def _numbers(version: str) -> dict[str, int]:

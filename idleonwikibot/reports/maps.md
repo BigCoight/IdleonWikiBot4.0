@@ -8,7 +8,7 @@
 | `zDesertaTown` | `Plat27.png` | 19 | 15 | 0 | 16 |
 | `ySnowaTown` | `Plat55.png` | 21 | 19 | 0 | 20 |
 | `xSpaceaaTown` | `Plat106.png` | 21 | 9 | 0 | 11 |
-| `wLavaaTown` | `Plat126.png` | 25 | 23 | 0 | 15 |
+| `wLavaaTown` | `Plat126.png` | 25 | 21 | 0 | 15 |
 | `vSpiritaTown` | `Plat153.png` | 20 | 18 | 0 | 18 |
 | `uAquaaTown` | `Plat179.png` | 17 | 15 | 0 | 18 |
 
@@ -49,6 +49,20 @@
 | `Scenery 4` | grown by (2, 2) |
 | `Scenery 5` | grown by (2, 2) |
 | `Scenery 7` | grown by (2, 2) |
+
+### What this map asks about the player
+
+Every actor below is one the map takes out for some players and not others. **51 of the 55 actors a map hides, it hides conditionally**, so a picture drawn without answering these shows what a map holds rather than what anybody sees.
+
+Answered from `latest.json`.
+
+| Actor | What is asked, and the answer |
+| --- | --- |
+| `NPCs 8` | drawn; 3 > NPCdialogue.Town_Marble does not hold for this save; removed later by `_event_Updating` when 3<=c.asNumber(a.engine.getGameAttribute("NPCdialogue").h.Town_Marble)&&1==this._HideMarble |
+| `Scenery 11` | drawn; 0 == OptionsListAccount[247] does not hold for this save |
+| `Scenery 2` | drawn; 0 == OptionsListAccount[249] does not hold for this save |
+| `Scenery 7` | drawn; 3 > NPCdialogue.Town_Marble does not hold for this save |
+| `Scenery3 20` | drawn; this save cannot answer "On"!=""+p._customBlock_eventStatus() |
 
 ### Taken out by the map's own code
 
@@ -130,6 +144,17 @@ Nothing. Every actor the file lists is in the picture.
 | `Scenery 9` | grown by (2, 2) |
 | `Scenery2 21` | stopped on frame 0 |
 | `Scenery2 22` | stopped on frame 0 |
+
+### What this map asks about the player
+
+Every actor below is one the map takes out for some players and not others. **51 of the 55 actors a map hides, it hides conditionally**, so a picture drawn without answering these shows what a map holds rather than what anybody sees.
+
+Answered from `latest.json`.
+
+| Actor | What is asked, and the answer |
+| --- | --- |
+| `NPCs 10` | drawn; 2 > NPCdialogue.Obol_Altar; 2 > NPCdialogue.Obol_Altar does not hold for this save; removed later by `_event_Updating` when 2<=c.asNumber(a.engine.getGameAttribute("NPCdialogue").h.Obol_Altar)&&1==this._HideAltar |
+| `Scenery 9` | drawn; this save cannot answer 30>m._customBlock_Summoning("HighestLvPlayer",0,0) |
 
 ### Taken out by the map's own code
 
@@ -221,6 +246,24 @@ Nothing. Every actor the file lists is in the picture.
 | `Scenery2 17` | grown by (2, 2) |
 | `Scenery2 19` | grown by (2, 2) |
 
+### What this map asks about the player
+
+Every actor below is one the map takes out for some players and not others. **51 of the 55 actors a map hides, it hides conditionally**, so a picture drawn without answering these shows what a map holds rather than what anybody sees.
+
+Answered from `latest.json`.
+
+| Actor | What is asked, and the answer |
+| --- | --- |
+| `Scenery 11` | drawn; 1 > TowerInfo[0] does not hold for this save |
+| `Scenery 12` | drawn; 1 > TowerInfo[1] does not hold for this save |
+| `Scenery 13` | drawn; 1 > TowerInfo[3] does not hold for this save |
+| `Scenery 14` | drawn; 1 > TowerInfo[2] does not hold for this save |
+| `Scenery 16` | drawn; 1 > TowerInfo[7] does not hold for this save |
+| `Scenery 18` | drawn; this save cannot answer 1>p._customBlock_Labb("VIPmembership","0",0,0) |
+| `Scenery2 15` | drawn; 1 > TowerInfo[6] does not hold for this save |
+| `Scenery2 17` | drawn; 3 > TowerInfo[7] does not hold for this save |
+| `Scenery2 19` | drawn; 1 > TowerInfo[8] does not hold for this save |
+
 ### Taken out by the map's own code
 
 Nothing. Every actor the file lists survives its `init`.
@@ -311,6 +354,12 @@ Nothing. Every actor the file lists is in the picture.
 | `Scenery 8` | grown by (2, 2) |
 | `Scenery 9` | grown by (2, 2) |
 
+### What this map asks about the player
+
+Every actor below is one the map takes out for some players and not others. **51 of the 55 actors a map hides, it hides conditionally**, so a picture drawn without answering these shows what a map holds rather than what anybody sees.
+
+Nothing on this map depends on the player.
+
 ### Taken out by the map's own code
 
 Nothing. Every actor the file lists survives its `init`.
@@ -377,7 +426,7 @@ Nothing. Every actor the file lists is in the picture.
 
 ### Placed from the file
 
-- **25 of 25 actors**, each at the `x` and `y` its record states, at its own scale and angle.
+- **23 of 25 actors**, each at the `x` and `y` its record states, at its own scale and angle.
 - **3 layers**, drawn back to front by the `order` each one states; 0 of them draw a background picture.
 - **15 of 15 regions**, outlined where their points put them.
 - the colour behind everything, from the map's own backdrop.
@@ -393,7 +442,7 @@ Nothing. Every actor the file lists is in the picture.
 | | |
 | --- | ---: |
 | actors the map's `init` rearranges | 3 |
-| actors it takes out of the picture | 0 |
+| actors it takes out of the picture | 2 |
 | actors it stops on a chosen frame | 1 |
 
 | Actor | What its `init` does |
@@ -402,9 +451,26 @@ Nothing. Every actor the file lists is in the picture.
 | `Scenery 5` | grown by (2, 2) |
 | `Scenery2 14` | sent to the back |
 
+### What this map asks about the player
+
+Every actor below is one the map takes out for some players and not others. **51 of the 55 actors a map hides, it hides conditionally**, so a picture drawn without answering these shows what a map holds rather than what anybody sees.
+
+Answered from `latest.json`.
+
+| Actor | What is asked, and the answer |
+| --- | --- |
+| `Scenery2 20` | drawn; 0 == Sailing[3][7] does not hold for this save |
+| `Scenery3 24` | not drawn; 0 == OptionsListAccount[433] holds for this save |
+| `Scenery3 25` | not drawn; 0 == OptionsListAccount[433] holds for this save |
+
 ### Taken out by the map's own code
 
-Nothing. Every actor the file lists survives its `init`.
+These are in the map file and a player never sees them: the map hides or recycles them as it loads. They are absent from the picture **on purpose**, which is a different thing from an actor this could not draw.
+
+| Actor | Which call |
+| --- | --- |
+| `Scenery3 24` | `recycleActor` |
+| `Scenery3 25` | `recycleActor` |
 
 ### Not from the file: which picture each actor shows
 
@@ -412,7 +478,7 @@ An actor instance names an actor type and nothing else. The picture comes from t
 
 | | |
 | --- | ---: |
-| named outright by the map's code | 23 |
+| named outright by the map's code | 21 |
 | named twice, because the call is conditional | 0 |
 | nothing names one, so the sprite's default is drawn | 0 |
 | named something this actor's sprite has not got | 0 |
@@ -442,8 +508,6 @@ An actor instance names an actor type and nothing else. The picture comes from t
 | `Scenery2 21` | `Moleoo` |
 | `NPCs 22` | `Muhmuguh` |
 | `NPCs 23` | `Lava_Larry` |
-| `Scenery3 24` | `CoralBoi` |
-| `Scenery3 25` | `CoralBowl` |
 
 ### Left out
 
@@ -489,6 +553,19 @@ Nothing. Every actor the file lists is in the picture.
 | `Scenery2 20` | moved to (350, 769) |
 | `Scenery2 21` | moved to (390, 769) |
 | `Scenery2 24` | moved to (428, 769) |
+
+### What this map asks about the player
+
+Every actor below is one the map takes out for some players and not others. **51 of the 55 actors a map hides, it hides conditionally**, so a picture drawn without answering these shows what a map holds rather than what anybody sees.
+
+Answered from `latest.json`.
+
+| Actor | What is asked, and the answer |
+| --- | --- |
+| `Scenery2 13` | drawn; this save cannot answer 0==m._customBlock_Ninja("EmporiumBonus",1,0) |
+| `Scenery2 14` | drawn; this save cannot answer 0==m._customBlock_Ninja("EmporiumBonus",22,0) |
+| `Scenery2 24` | drawn; this save cannot answer 0==m._customBlock_Spelunk("DoWeHaveLoreN1",4,0) |
+| `Scenery3 25` | drawn; 0 == OptionsListAccount[475] does not hold for this save |
 
 ### Taken out by the map's own code
 
@@ -565,6 +642,12 @@ Nothing. Every actor the file lists is in the picture.
 | --- | --- |
 | `Scenery 4` | grown by (2, 2) |
 | `Scenery3 3` | grown by (2, 2) |
+
+### What this map asks about the player
+
+Every actor below is one the map takes out for some players and not others. **51 of the 55 actors a map hides, it hides conditionally**, so a picture drawn without answering these shows what a map holds rather than what anybody sees.
+
+Nothing on this map depends on the player.
 
 ### Taken out by the map's own code
 
