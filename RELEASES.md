@@ -42,6 +42,165 @@ release that made the move says so in its own entry.
 
 ---
 
+## 4.55.0 — 2026-09-01
+
+**Format version 8 → 9.** The shape of the exported data changed, so a comparison spanning this release reports our own models as the game's until the older capture is re-derived.
+
+- Map pictures place actors correctly. An actor's point is **the centre of its
+  sprite's default frame**, whatever animation is shown hangs from that point by
+  its own origin, and growth is about the shown frame's centre:
+  `x + w0/2 - originX - (grow - 1) * width / 2`. Measured against five
+  screenshots of three towns it is 0.5 pixels out in x and 1.0 in y, worst case
+  3.5, over thirteen actors.
+- A map's `init` is read for ten calls instead of one: 265 actors are moved, 63
+  grown, 46 stopped on a chosen frame, 351 sent to the back of their layer, 4
+  taken out of the picture. Draw order follows the order the calls are made in.
+- An **actor type resizes its own instances**, which no map mentions. Every NPC
+  doubles itself, so all 121 of them were drawn at half size; `Scenery3` doubles
+  only the pictures it names, `Event_cardo` among them.
+- A map **creates actors its file never placed** -- 2 portals are placed across
+  all 161 map files and hundreds are made as the map loads. 376 that state a
+  literal position are drawn, and each carries the settings pushed for it, so a
+  portal faces the way the map that made it asked: **22 of 40 are flipped**.
+- A map's **sky is hung on its `StaticBG`** exactly as the ground is hung on
+  `Backgrounds` -- both sprites are two pixels square. 157 of 161 maps get one.
+  Backgrounds are tiles and are repeated: `ySnowaTown` is 1312 by 896 and its
+  declared background is 600 by 540.
+- `_maps.json` and `MapLayoutRepo` carry all of it, each field named for its
+  source, so a patch that moves furniture in `init` reaches the changelog. The
+  file's own `x` and `y` are kept as the file's beside them.
+- New `core.tools.scenes.map_diff` draws every map whose row changed, once out
+  of each build's own capture, with a third pane marking every pixel that moved.
+  1.20a against 1.20d: **2 of 161 maps changed**, `GrasslandaTown` by 11,652
+  pixels.
+**Two guards on a self-growth are opposites and telling them apart is what makes
+either usable.** `"Secretkeeper" != this._NPCname` holds for every NPC but one
+and is the type speaking; `1 == this._FlipPortal` holds only where a map says
+so. Reading the second as the type's own turned every portal in the game back to
+front. A guard that asks an instance's own value to *equal* something is refused
+now, and the value that settles it rides along with the creation instead.
+**A test always runs, so a call inside one is not conditional.** The minifier
+packs whole runs of statements into an `if` condition -- `GrasslandaTown` makes
+its three portals inside one 387 expressions long -- and treating the whole `if`
+as a guard left every map without a way out of it. Which child the walk came up
+through decides it: the condition of an `if` or a ternary and the left of an
+`&&` always run.
+- The TypeScript export is compared against the 3.0 bot's **by value, not by
+  name**: rows joined by the key each side declares them with, columns matched
+  by what they hold. That finds the case a count of repositories cannot -- a
+  field that keeps its name and changes its meaning, which no compiler and no
+  test on either side catches.
+- The report now **stamps which 3.0-side tree it read and when that tree was
+  written**. There are three of them on disk, eighteen months apart, and a
+  report generated against the stale one looks exactly like a right one.
+- **`BuildingRepo.bonus` was an empty string in 27 of 27 rows** and is now the
+  bonus text. The split marker was written with spaces and the column arrives
+  with the game's underscores in it, so it never matched.
+- **`SushiUPG` and `MineheadUPG` were read at the wrong columns.** Column 1 is
+  the max level, not a base cost -- 33 of 45 sushi upgrades published a max
+  level of 1 -- column 3 is the bonus per level, and column 4 a cost multiplier
+  the export did not carry at all. Both tables' own rules say so.
+- **`CompanionDB` rows are twelve columns wide and eight were read**, so every
+  companion's second bonus and its two numbers went unpublished.
+- **`NjEQ` is six models rather than one**, discriminated on the kind the game
+  itself branches on. Column 3 is a hat's description and every other kind's
+  bonus value, and the game's `ItemStat` rule names four columns the fork left
+  unnamed.
+- **`CritterRepo.baseShinyRate` publishes a fraction**, `0.05` rather than `5`.
+  It is only ever used in arithmetic and a consumer multiplying by the game's
+  own number was a hundred times out.
+- **A float is written as an integer only below 2^53.** Above it the nearest
+  float to a round number is not that number, so a cooking requirement of
+  `2.5e43` was published as 44 digits, 27 of them binary noise.
+- **Display text carries both forms.** The value is still the readable string;
+  the text as the game shipped it is reachable beside it, and both cross into
+  TypeScript as a `GameText` class that derives one from the other by the same
+  rule we use. That settles 101 differences outright.
+- Three `ColosseumInfo` columns take the fork's names, which their contents
+  support. **The other twelve keep `xN`**: no rule in the deciphered logic reads
+  that table at all, and they are asked about in
+  `reports/questions-for-the-developer.md`.
+- **Every difference from the fork is declared with a reason**, in
+  `overrides/names/export_differences.toml` -- 94 fields that keep their name
+  and differ, and 91 our rows carry under no name. `test_export_differences`
+  fails on a difference nobody declared **and** on a declaration nothing
+  measures.
+- The unnamed-column sweep walks a repository's row subtypes, so a repository
+  that builds one model per kind no longer takes its columns off the
+  developer's list: **208 placeholder fields where there were 189**.
+**312 of the 336 keyed and ordered files are byte-identical and 24 differ; no
+file's row count moved.** Keys move in six repositories -- `ColosseumRepo`,
+`CompanionRepo`, `NinjaItemRepo`, `SushiStationUpgradeRepo`,
+`MineheadUpgradeRepo` and the ninja subtypes -- and the other 18 differ only in
+values. The TypeScript side gains 8 files and loses none: `gameText.ts`, the
+six ninja models and their kind enum.
+- The wiki gets its pages back. A new `core/wiki/` package writes MediaWiki
+  template calls from the models this project already builds, and four commands
+  drive it: `wiki` writes one build's pages, `wiki-changes` writes the
+  two-column changelog for a pair, `wiki-diff` scores the result against 3.0's
+  own export, and `wiki-upload` prints what it would put on the wiki and stops.
+- **Nine of 3.0's eleven repositories emit, 3,032 pages, and 1,391 of the 2,481
+  pages both sides have are identical byte for byte** -- 1,184 of 2,043 items,
+  176 of 286 monsters, 27 of 41 drop tables, 3 of 7 trap boxes, and the weekly
+  bosses.
+- **The reference export is a museum, not a snapshot, and dating it was the
+  first measurement.** 3.0's `exported/repo/` JSON is 1.19 exactly; its
+  `wikitext/` is older and not one age -- NpcRepo's pages match our 1.04 or
+  earlier, EnemyRepo's stats fit a pre-1.00 capture. The exporter that wrote
+  them is gone from 3.0 and the `writeWiki` methods that survive do not
+  reproduce its own pages, so the files are the specification.
+- **Byte-identity is reported and is not the acceptance.** 3.0's reader split
+  the game's rows on commas, quotes and semicolons and lost all three from every
+  line of dialogue it stored -- 1,192 lines across 92 of 95 NPC pages -- so
+  NpcRepo can never match byte for byte without publishing text known to be
+  wrong. 61 of 95 agree once the reference's own damage is set aside, and the
+  comparison names four classes of damage rather than leaving them to be sorted
+  by eye.
+- **Every remaining difference examined was the game moving**, not our
+  rendering: Djonnut's quest rewritten, Desert Davey's gate from Lv. 35 to
+  Lv. 50, Green Mushroom 15 HP to 32, `Pet Egg` renamed `Mob Egg`, and 3.0's
+  `noquest` a scraped count that was wrong for 23 of 94 NPCs.
+- **The wiki's own prose is lifted into `overrides/tables/wiki_pages.toml`** --
+  an NPC's paragraph and its quests' notes, an item's paragraph, and which
+  equipment set a page groups an item in. The game says none of it and it
+  survives only in 3.0's published cache. A quest absent from that file and one
+  present with an empty note are different answers, and the page writes them
+  differently.
+- **Two repositories are not written and both are missing data rather than
+  code.** `VendorRepo` needs the price a shop charges; `TalentTreeRepo` needs a
+  talent's form, cooldown, action time, mana cost and its two table values,
+  which are two of the four parallel lists `TalentDescriptions` ships and are
+  not read. Neither is faked.
+- **The uploader does not upload.** The plan is computed and printed every run
+  and writing needs `--upload`. A page says it is ours three ways -- a marker
+  comment, a category, and a manifest beside the export -- and only the comment
+  on the page decides whether it may be edited, so a person who takes a page
+  over by deleting the line has taken it over. The manifest is a record and
+  never permission. No credential is in the repository and none is printed;
+  reading needs no account, so the ordinary run never authenticates.
+- **Fixed in passing**: one row of `overrides/tables/npc_heads.toml` was keyed
+  by the wiki's page title rather than by the NPC's name, so a hand-written
+  location, star sign and maiden name never reached that NPC and its joke fields
+  were re-rolled on every run.
+**How `format` was measured.** Exporting 1.20d with the old code and the new,
+`NpcRepo`'s keys and every field path are identical and one row's *values*
+differ -- Dog Bone gains the location, star sign and maiden name somebody wrote
+down, and its `rolled` flag goes true to false. `NpcHeadRepo` goes **101 keys to
+100**: the phantom row keyed by the page title is gone. A key that disappears is
+a shape change, so this is `true` on the measurement rather than on the fact that
+the export tree also gains `wikitext/`.
+**How `renderer` was measured.** Nothing under `core/logic/` is touched --
+`git diff --name-only main...HEAD` reaches `core/cli/`, `core/wiki/`,
+`overrides/tables/`, `repos/`, `docs/` and `tests/` and nothing else -- so
+`_rules.json` cannot differ by a character.
+**Not done, and why.** `recipefrom` is a fourth scraped cache and is not lifted:
+35 of its 84 values are the word `Start` and the rest link into pages this
+project does not model. The changelog's values reach a page as a 70-character
+window because `PatchPages` cuts them for reading; fixing that means threading
+`VALUE_LIMIT` through `changelog.build`, which is shared display code changed for
+one consumer's benefit. **Nothing has been uploaded to any wiki**, and the
+command has never been run against one.
+
 ## 4.54.0 — 2026-09-01
 
 **Format version 7 → 8.** The shape of the exported data changed, so a comparison spanning this release reports our own models as the game's until the older capture is re-derived.
