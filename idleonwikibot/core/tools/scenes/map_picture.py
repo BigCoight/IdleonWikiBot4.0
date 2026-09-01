@@ -450,9 +450,7 @@ def _paste_actor(
         frame = frame.rotate(-actor.angle, expand=True)
     canvas.alpha_composite(
         frame,
-        _corner(
-            actor, animation, sprite.animation(sprite.default_animation), width, height
-        ),
+        _corner(actor, animation, _anchor(sprite, read), width, height),
     )
     drawn.actors += 1
     drawn.drawn_as[actor.name] = animation.name
@@ -460,41 +458,63 @@ def _paste_actor(
         drawn.arranged[actor.name] = _describe(actor)
 
 
+def _anchor(sprite: Sprite, read: Source) -> tuple[float, float]:
+    """The centre of a sprite's default frame, which is where its actors stand.
+
+    Measured off the shipped sheet rather than taken from the animation's own
+    ``width``/``height``, because those are the whole sheet's: ``Sewer`` states
+    106 by 232 and is a two-by-two grid of 53 by 116 frames.
+    """
+    default = sprite.animation(sprite.default_animation)
+    if default is None:
+        return (0.0, 0.0)
+    sheet = _picture(f"assets/graphics/1x/sprite-{sprite.id}-{default.id}.png", read)
+    if sheet is None:
+        return (float(default.origin_x), float(default.origin_y))
+    boxes = Grid(default.across, default.down).boxes(sheet.size, default.frames)
+    if not boxes:
+        return (float(default.origin_x), float(default.origin_y))
+    left, top, right, bottom = boxes[0]
+    return ((right - left) / 2, (bottom - top) / 2)
+
+
 def _corner(
     actor: Actor,
     animation: Animation,
-    default: Animation | None,
+    anchor: tuple[float, float],
     width: int,
     height: int,
 ) -> tuple[int, int]:
     """Where the frame's top-left goes.
 
-    **An actor's origin point sits at its stated position plus its sprite's
-    default animation's origin, and whatever animation is shown hangs from that
-    point by its own origin, grown about its own centre.**
+    **An actor's point is the centre of its sprite's default frame, and whatever
+    animation is shown hangs from that point by its own origin, grown about its
+    own centre.**
 
-    Each part was measured, and the last part was the one that took the longest.
-    The engine's own ``createActor`` shifts a scaled actor by
-    ``(origin - centre) * (scale - 1)`` and its ``setOriginPoint`` defines
-    ``currOffset`` as ``origin - centre``, which together give the growth term
-    below without any fitting. Applying only that left a residual that was
+    Each part was measured. The engine's own ``createActor`` shifts a scaled
+    actor by ``(origin - centre) * (scale - 1)`` and its ``setOriginPoint``
+    defines ``currOffset`` as ``origin - centre``, which together give the growth
+    term without any fitting. Applying only that left a residual that was
     **constant per sprite** -- (+26.5, +60) for every actor of sprite 54 across
-    four different camera positions, (+35.8, +25.2) for sprite 359 -- and those
-    are the origins of those two sprites' *default* animations, ``Sewer`` at
-    (26, 58) and ``BoxTrap`` at (35, 25).
+    four different camera positions, (+35.8, +25.2) for sprite 359 -- and that
+    is the centre of each sprite's *default* frame: ``Sewer`` is 53 by 116 and
+    ``BoxTrap`` 70 by 50.
 
-    That is the engine keeping the actor where its type put it: an actor is
-    built from its sprite's default animation and takes that animation's origin,
-    and the ``setAnimation`` in the map's ``init`` changes the picture
-    afterwards without moving the actor. Leaving it out is wrong by a whole
-    sprite for anything whose default animation is large, and it is invisible on
-    anything whose default is the animation being drawn.
+    That is the engine keeping the actor where its type put it. An actor is
+    built from its sprite's default animation, and the ``setAnimation`` in the
+    map's ``init`` changes the picture afterwards **without moving the actor**.
+
+    **It is the centre and not the origin, which those two sprites could not
+    tell apart** -- both have their default animation's origin exactly at its
+    centre, so either reading fitted them and the wrong one was chosen. The NPCs
+    settled it: sprite 84's default is ``TP_Pete``, 41 by 33, with its origin at
+    (20, 33) -- the foot, 16.5 below the centre -- and every NPC was drawn 16 to
+    17 pixels into the ground until this used the centre. That 16.5 was also the
+    half-pixel of x error the earlier measurement reported and shrugged at.
     """
     grow_x, grow_y = abs(actor.grown_x), abs(actor.grown_y)
-    origin_x = 0 if default is None else default.origin_x
-    origin_y = 0 if default is None else default.origin_y
-    left = actor.placed_x + origin_x - animation.origin_x - (grow_x - 1) * width / 2
-    top = actor.placed_y + origin_y - animation.origin_y - (grow_y - 1) * height / 2
+    left = actor.placed_x + anchor[0] - animation.origin_x - (grow_x - 1) * width / 2
+    top = actor.placed_y + anchor[1] - animation.origin_y - (grow_y - 1) * height / 2
     return round(left), round(top)
 
 
