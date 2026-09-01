@@ -2,16 +2,17 @@
 
 Every pair of the **170 repositories** this build can produce, compared on the keys of the keyed export. **620 pairs** have at least 90% of the smaller one's keys inside the larger's.
 
-**A shared key is only evidence when the key is a name.** Where a repository is keyed by position, any two of them share every key of the shorter one, and nothing follows from it. That is what most of this report is: **500 of the 620 pairs** are positions inside positions.
+**A shared key is only evidence when the key is a name.** Where a repository is keyed by position, any two of them share every key of the shorter one, and nothing follows from it. That is what most of this report is: **499 of the 620 pairs** are positions inside positions.
 
 | Kind | Pairs | What to do with it |
 | --- | ---: | --- |
-| **same identity** | 7 | one subject, two files -- the merge candidates |
-| **subset** | 113 | a view of the larger; cross-reference, do not merge |
+| **same identity** | 6 | one subject, two files -- the merge candidates |
+| **already embedded** | 10 | the larger already carries the smaller's rows whole; nothing to build |
+| **subset** | 105 | a view of the larger; cross-reference, do not merge |
 | **shared input, different subject** | 0 | leave alone |
-| **coincidence** | 500 | positions of equal length; leave alone |
+| **coincidence** | 499 | positions of equal length; leave alone |
 
-## same identity -- 7 pair(s)
+## same identity -- 6 pair(s)
 
 Both repositories key by a name the game gives the thing, and hold
 the same set of them. These are the only pairs a merge should be
@@ -26,12 +27,60 @@ index is a subject is written out in full.
 | `ItemDetailRepo` (2461) | `ItemRepo` (2461) | 2461 | 100% | identical keys |
 | `ItemDetailRepo` (2461) | `SpecificItemRepo` (2461) | 2461 | 100% | identical keys |
 | `ItemRepo` (2461) | `SpecificItemRepo` (2461) | 2461 | 100% | identical keys |
-| `EnemyRepo` (409) | `MonsterRepo` (409) | 409 | 100% | identical keys |
 | `MapPortalsRepo` (327) | `MapSceneRepo` (327) | 327 | 100% | the key is the map |
 | `MapNameRepo` (165) | `MapRepo` (165) | 165 | 100% | identical keys |
 | `PetRepo` (68) | `PetStatRepo` (68) | 68 | 100% | identical keys |
 
-## subset -- 113 pair(s)
+## already embedded -- 10 pair(s)
+
+The larger repository already carries the smaller's rows whole, as
+a field. The parent exists and there is nothing to build -- which
+is the opposite of what these pairs read as on keys alone, where
+they are subsets and a subset says leave it be.
+
+Whether the smaller may stop being published is a different
+question, answered by how many of its rows the larger does *not*
+reach. The section below gives that count per pair.
+
+| Smaller | Larger | Shared | Of the smaller | Note |
+| --- | --- | ---: | ---: | --- |
+| `TalentDetailRepo` (680) | `TalentRepo` (680) | 680 | 100% | identical keys |
+| `RecipeRepo` (410) | `ItemRepo` (2461) | 410 | 100% |  |
+| `EnemyRepo` (409) | `MonsterRepo` (409) | 409 | 100% | identical keys |
+| `EnemyTableRepo` (365) | `EnemyRepo` (409) | 353 | 97% |  |
+| `EnemyNavRepo` (146) | `EnemyRepo` (409) | 146 | 100% |  |
+| `MapDataRepo` (116) | `EnemyRepo` (409) | 115 | 99% |  |
+| `NpcHeadRepo` (100) | `NpcRepo` (121) | 100 | 100% |  |
+| `FishingToolkitRepo` (30) | `SpecificItemRepo` (2461) | 28 | 93% |  |
+| `BossDetailRepo` (18) | `EnemyRepo` (409) | 18 | 100% |  |
+| `TrapBoxRepo` (7) | `SpecificItemRepo` (2461) | 7 | 100% |  |
+
+### Which field carries which -- 14
+
+Measured on the built rows rather than on their keys: a field holding a **whole** row of another repository, in at least 95% of the rows that have the field at all. A field carrying most of another row is a much weaker claim and is not counted.
+
+**`Reader loses` is the column that decides a pair.** 7 of the 14 are complete -- everything the carried repository holds is reachable from the one carrying it. The rest are not, and the number is how many rows somebody going only to the carrier would never see; that is why `ActiveTalentRepo` is published in its own right while `TalentRepo` carries 92 of its 93.
+
+**Counted over the ordered view, not the keyed one**, so these totals differ from the pair tables above -- `MapDataRepo` is 327 rows here and 116 there. The ordered view is what a repository publishes in full: placeholders and the repeats a keyed view drops are rows a reader can still read, so they are rows a reader can still lose.
+
+| Carried by | In field | Repository carried | Its rows | Reader loses |
+| --- | --- | --- | ---: | ---: |
+| `TalentRepo` | `detail` | `TalentDetailRepo` | 680 | -- |
+| `EnemyRepo` | `details` | `MonsterRepo` | 410 | -- |
+| `ItemRepo` | `recipe` | `RecipeRepo` | 412 | 2 |
+| `EnemyRepo` | `drops` | `EnemyTableRepo` | 365 | 12 |
+| `MapDataRepo` | `map` | `MapNameRepo` | 327 | -- |
+| `SpecificItemRepo` | `cardData` | `CardRepo` | 312 | 39 |
+| `EnemyRepo` | `navigation` | `EnemyNavRepo` | 146 | -- |
+| `EnemyRepo` | `mapData` | `MapDataRepo` | 327 | 212 |
+| `NpcRepo` | `head` | `NpcHeadRepo` | 101 | 1 |
+| `TalentRepo` | `active` | `ActiveTalentRepo` | 93 | 1 |
+| `SpecificItemRepo` | `statueData` | `StatueRepo` | 32 | -- |
+| `SpecificItemRepo` | `fishingToolkit` | `FishingToolkitRepo` | 30 | 2 |
+| `EnemyRepo` | `boss` | `BossDetailRepo` | 18 | -- |
+| `SpecificItemRepo` | `trapBox` | `TrapBoxRepo` | 7 | -- |
+
+## subset -- 105 pair(s)
 
 The smaller repository's subjects are a selection of the larger's.
 It is a view, and merging it would give every row the larger holds
@@ -57,12 +106,10 @@ that the question does not apply. A cross-reference is the fix.
 | `ItemSetRepo` (420) | `ItemRepo` (2461) | 420 | 100% |  |
 | `ItemSetRepo` (420) | `SpecificItemRepo` (2461) | 420 | 100% |  |
 | `RecipeRepo` (410) | `ItemDetailRepo` (2461) | 410 | 100% |  |
-| `RecipeRepo` (410) | `ItemRepo` (2461) | 410 | 100% |  |
 | `RecipeRepo` (410) | `SlabItemSortRepo` (1927) | 410 | 100% |  |
 | `RecipeRepo` (410) | `SourceRepo` (1684) | 410 | 100% |  |
 | `RecipeRepo` (410) | `SpecificItemRepo` (2461) | 410 | 100% |  |
 | `ItemSetRepo` (420) | `SlabItemSortRepo` (1927) | 386 | 92% |  |
-| `EnemyTableRepo` (365) | `EnemyRepo` (409) | 353 | 97% |  |
 | `EnemyTableRepo` (365) | `MonsterRepo` (409) | 353 | 97% |  |
 | `CardDropChanceRepo` (228) | `ItemDetailRepo` (2461) | 228 | 100% |  |
 | `CardDropChanceRepo` (228) | `ItemRepo` (2461) | 228 | 100% |  |
@@ -72,14 +119,11 @@ that the question does not apply. A cross-reference is the fix.
 | `CompanionRepo` (174) | `MonsterRepo` (409) | 170 | 98% |  |
 | `MapLayoutRepo` (161) | `MapNameRepo` (165) | 157 | 98% |  |
 | `MapLayoutRepo` (161) | `MapRepo` (165) | 157 | 98% |  |
-| `EnemyNavRepo` (146) | `EnemyRepo` (409) | 146 | 100% |  |
 | `EnemyNavRepo` (146) | `EnemyTableRepo` (365) | 146 | 100% |  |
 | `EnemyNavRepo` (146) | `MonsterRepo` (409) | 146 | 100% |  |
-| `MapDataRepo` (116) | `EnemyRepo` (409) | 115 | 99% |  |
 | `MapDataRepo` (116) | `EnemyTableRepo` (365) | 115 | 99% |  |
 | `MapDataRepo` (116) | `MonsterRepo` (409) | 115 | 99% |  |
 | `MapDataRepo` (116) | `EnemyNavRepo` (146) | 105 | 91% |  |
-| `NpcHeadRepo` (100) | `NpcRepo` (121) | 100 | 100% |  |
 | `DeathNoteRepo` (99) | `EnemyNavRepo` (146) | 99 | 100% |  |
 | `DeathNoteRepo` (99) | `EnemyRepo` (409) | 99 | 100% |  |
 | `DeathNoteRepo` (99) | `EnemyTableRepo` (365) | 99 | 100% |  |
@@ -100,7 +144,12 @@ that the question does not apply. A cross-reference is the fix.
 | `RiftMonsterRepo` (60) | `CompanionRepo` (174) | 56 | 93% |  |
 | `ConstellationRepo` (49) | `CardRepo` (273) | 48 | 98% |  |
 | `DungeonEnemyRepo` (49) | `EnemyRepo` (409) | 48 | 98% |  |
-| _and 53 more of this kind_ | | | | |
+| `DungeonEnemyRepo` (49) | `MonsterRepo` (409) | 48 | 98% |  |
+| `DungeonEnemyRepo` (49) | `EnemyTableRepo` (365) | 45 | 92% |  |
+| `SubTableRepo` (44) | `DetDropsRepo` (826) | 44 | 100% |  |
+| `SubTableRepo` (44) | `DropTableRepo` (49) | 44 | 100% |  |
+| `CosmoUpgradeRepo` (33) | `FountainUpgradeRepo` (60) | 33 | 100% |  |
+| _and 45 more of this kind_ | | | | |
 
 ## shared input, different subject -- 0 pair(s)
 
@@ -110,7 +159,7 @@ shared input says nothing about a shared subject.
 None. Every pair that reaches the threshold does so on its keys, and
 the pairs that share a section share no keys -- see the last section.
 
-## coincidence -- 500 pair(s)
+## coincidence -- 499 pair(s)
 
 Both are keyed by position and neither has anything else in common.
 Two lists of the same length share every key; two lists of different
@@ -121,13 +170,12 @@ morning.
 
 ### Identical key sets
 
-**5 pairs hold exactly the same keys**, which is where a reader stops. Each one is two tables of equal length and nothing more. Screening them for a same-length table that might name the slots turns up the game's options menu for the arena and its `K`/`M`/`B` number suffixes for the bell -- so that screen is wrong more often than it is right, and only a content test settles one.
+**4 pairs hold exactly the same keys**, which is where a reader stops. Each one is two tables of equal length and nothing more. Screening them for a same-length table that might name the slots turns up the game's options menu for the arena and its `K`/`M`/`B` number suffixes for the bell -- so that screen is wrong more often than it is right, and only a content test settles one.
 
 A further 1 pair(s) of equal length **did** survive a content test and are under *same identity* above, with the evidence in `overrides/names/repo_identity.toml`.
 
 | Smaller | Larger | Shared | Of the smaller | Note |
 | --- | --- | ---: | ---: | --- |
-| `TalentDetailRepo` (680) | `TalentRepo` (680) | 680 | 100% | identical keys |
 | `ArenaBonusRepo` (16) | `RiftTaskRepo` (16) | 16 | 100% | identical keys |
 | `CarryCapacityRepo` (9) | `OrionUpgradeRepo` (9) | 9 | 100% | identical keys |
 | `SummonUnitRepo` (8) | `WorshipRepo` (8) | 8 | 100% | identical keys |
@@ -137,7 +185,6 @@ A further 1 pair(s) of equal length **did** survive a content test and are under
 
 | Smaller | Larger | Shared | Of the smaller | Note |
 | --- | --- | ---: | ---: | --- |
-| `TalentDetailRepo` (680) | `TalentRepo` (680) | 680 | 100% | identical keys |
 | `MapPortalsRepo` (327) | `TalentDetailRepo` (680) | 327 | 100% |  |
 | `MapPortalsRepo` (327) | `TalentRepo` (680) | 327 | 100% |  |
 | `MapSceneRepo` (327) | `TalentDetailRepo` (680) | 327 | 100% |  |
@@ -197,7 +244,8 @@ A further 1 pair(s) of equal length **did** survive a content test and are under
 | `SteamAchieveRepo` (61) | `MapSceneRepo` (327) | 61 | 100% |  |
 | `SteamAchieveRepo` (61) | `ResearchGridBonusRepo` (240) | 61 | 100% |  |
 | `SteamAchieveRepo` (61) | `RoyalResourceRepo` (80) | 61 | 100% |  |
-| _and 440 more of this kind_ | | | | |
+| `SteamAchieveRepo` (61) | `SteamAchievementRepo` (130) | 61 | 100% |  |
+| _and 439 more of this kind_ | | | | |
 
 ## Shared by name and not by key -- 36 pair(s)
 

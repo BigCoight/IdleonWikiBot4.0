@@ -5,10 +5,20 @@ format: true
 renderer: false
 ---
 - **`reports/repo-overlap.md`** sweeps every pair of repositories and sorts each
-  overlap into four kinds, so the handful worth joining can be told from the
+  overlap into five kinds, so the handful worth joining can be told from the
   hundreds that are not. On 1.20d: **620 pairs at 90% key containment or better
-  -- 7 same identity, 113 subset, 0 shared input, 500 coincidence.** Written by
-  `core.tools.reports.repo_overlap`.
+  -- 6 same identity, 10 already embedded, 105 subset, 0 shared input, 499
+  coincidence.** Written by `core.tools.reports.repo_overlap`.
+- **`already embedded` is the kind that took two attempts to see.** A third pass
+  reads the built rows and finds **14 repositories whose rows are already a
+  *field* of another's** -- `RecipeRepo` is `ItemRepo.recipe`, `CardRepo` is
+  `SpecificItemRepo.cardData`, four more sit inside `EnemyRepo`. On keys those
+  read as subsets, and a subset says *cross-reference, do not join*, which is
+  exactly backwards: the join is done and the parent is already there. The
+  report records how many rows the carrier does **not** reach, which is what
+  decides whether the carried repository still needs publishing -- 6 of the 14
+  are complete, and `TalentRepo` carrying 92 of `ActiveTalentRepo`'s 93 is why
+  that file stays.
 - **500 of the 620 are positions inside positions, and that is the main result.**
   A repository keyed by a bare number shares every key of any shorter one, so
   most of the overlap corpus means nothing by construction. The four pairs with
@@ -69,8 +79,7 @@ picture is named after what it depicts, which is a reference.
 `SteamAchievementRepo` inside `AchievementRepo` and `AccountWideQuestRepo` inside
 `QuestNameRepo` are subsets, so they are cross-references. 11 of the 12 sections
 read by more than one repository are read by repositories with **not one key in
-common**, which is the measurement of how weak shared input is as a signal. And
-**eleven repositories are already embedded whole in a field of another** --
-`RecipeRepo` in `ItemRepo.recipe`, `CardRepo` in `SpecificItemRepo.cardData`,
-`EnemyNavRepo`, `BossDetailRepo`, `NpcHeadRepo`, `StatueRepo` and five more --
-which is a parent already existing rather than a job outstanding.
+common**, which is the measurement of how weak shared input is as a signal. And the
+14 embedded relationships are a parent already existing rather than a job
+outstanding -- they are named in the report so the next reader does not build
+one that is there.

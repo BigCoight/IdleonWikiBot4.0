@@ -628,6 +628,21 @@ section.** A repository can name a thing it merely refers to: `AssetRepo` shares
 a name with 28 others, because a picture is named after what it depicts. The two
 sweeps' counts are never added together.
 
+**The commonest relationship between two repositories is that one is already a
+field of the other, and neither a key nor a name comparison can see it.**
+`RecipeRepo`'s rows are `ItemRepo.recipe`; `CardRepo`'s are
+`SpecificItemRepo.cardData`; four more sit inside `EnemyRepo`. **14 on 1.20d.**
+Both sweeps call these a *subset*, which reads as *cross-reference, do not join*
+-- exactly backwards, because the join is done. The overlap report has a fifth
+kind, `already embedded`, found by reading the built rows rather than their keys,
+and it moved 10 pairs out of three other kinds.
+
+**What an embedded pair still owes a reader is the count of rows the carrier
+does not reach.** Six of the 14 are complete. Where it is not, that number is
+what says the carried repository must still be published on its own:
+`TalentRepo` carries 92 of `ActiveTalentRepo`'s 93, and the 93rd is the whole
+reason that file exists.
+
 **A parent repository is added; nothing is ever removed to make room for it.**
 The maintainer's rule. Every table a parent joins stays published exactly as it
 was: a reader holding one key wants that table, and a consumer importing it by

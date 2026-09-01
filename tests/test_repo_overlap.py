@@ -168,3 +168,42 @@ def test_a_pair_keyed_differently_is_reported() -> None:
     identities = {"A": {"FIST OF RAGE"}, "B": {"FIST OF RAGE"}}
     (found,) = repo_overlap.by_name_only(keys, identities)
     assert {found.smaller, found.larger} == {"A", "B"}
+
+
+def test_an_embedded_pair_is_not_filed_as_a_subset() -> None:
+    # The label matters more than the count here. On keys alone `RecipeRepo`
+    # inside `ItemRepo` is a subset, and a subset says cross-reference and do
+    # not join -- when the join is already done and the parent is there.
+    keys = {"RecipeRepo": {"Copper"}, "ItemRepo": {"Copper", "Iron"}}
+    sections = {"RecipeRepo": set[str](), "ItemRepo": set[str]()}
+    plain, _ = classify("RecipeRepo", "ItemRepo", keys, sections)
+    assert plain is Kind.SUBSET
+    inside = frozenset({frozenset({"RecipeRepo", "ItemRepo"})})
+    kind, _ = classify("RecipeRepo", "ItemRepo", keys, sections, inside)
+    assert kind is Kind.EMBEDDED
+
+
+def test_being_embedded_outranks_every_other_reading_of_a_pair() -> None:
+    # Including identical keys. `TalentDetailRepo` and `TalentRepo` hold the
+    # same 680 keys and one carries the other, and the second fact is the
+    # useful one.
+    keys = {"A": {"Copper"}, "B": {"Copper"}}
+    inside = frozenset({frozenset({"A", "B"})})
+    kind, _ = classify("A", "B", keys, {"A": set(), "B": set()}, inside)
+    assert kind is Kind.EMBEDDED
+
+
+def test_what_a_reader_loses_is_counted_from_the_rows_not_reached() -> None:
+    # The number that decides whether the carried repository still needs
+    # publishing. `TalentRepo` carries 92 of `ActiveTalentRepo`'s 93, and the
+    # 93rd is why that file stays.
+    from idleonwikibot.core.tools.reports.repo_overlap import Embedded
+
+    whole = Embedded("EnemyRepo", "navigation", "EnemyNavRepo", carried=146, rows=146)
+    assert whole.unreached == 0
+    partial = Embedded("TalentRepo", "active", "ActiveTalentRepo", carried=92, rows=93)
+    assert partial.unreached == 1
+    # Never negative: several item rows can carry one trap box, so a field can
+    # hold more values than the repository has rows.
+    many = Embedded("SpecificItemRepo", "trapBox", "TrapBoxRepo", carried=11, rows=7)
+    assert many.unreached == 0

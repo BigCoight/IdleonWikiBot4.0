@@ -422,11 +422,19 @@ the cost of embedding a polymorphic row anywhere:
   when the JSON has it. Making a *field* carry the union means teaching
   `ts_export` what `row_models` already does per repository.
 
-**Eleven repositories are already embedded whole in a field of another** --
-`RecipeRepo` in `ItemRepo.recipe`, `CardRepo` in `SpecificItemRepo.cardData`,
-`EnemyTableRepo`, `EnemyNavRepo`, `MapDataRepo` and `BossDetailRepo` in
-`EnemyRepo`, `NpcHeadRepo` in `NpcRepo`, `StatueRepo` and `FishingToolkitRepo`
-and `TrapBoxRepo` in `SpecificItemRepo`, `ActiveTalentRepo` in `TalentRepo`.
-**The four kinds the overlap report sorts into cannot express that shape** and
-call it a `subset`, which reads as *cross-reference, do not join*. It is the
-opposite: the parent already exists.
+**Fourteen repositories are already embedded whole in a field of another**, and
+the report now has a kind for it. `RecipeRepo` is `ItemRepo.recipe`, `CardRepo`
+is `SpecificItemRepo.cardData`, four sit inside `EnemyRepo`, and so on. Neither
+a key nor a name comparison can see this shape; both call it a `subset`, which
+reads as *cross-reference, do not join* when the truth is the opposite -- the
+join is done and the parent is already there. Naming it moved **10 pairs** out
+of `subset`, `same identity` and `coincidence`.
+
+**What still matters about an embedded pair is what the carrier does not
+reach.** 6 of the 14 are complete. The rest are not, and the count is what says
+whether the carried repository still has to be published on its own:
+`TalentRepo` carries 92 of `ActiveTalentRepo`'s 93, and the 93rd is the whole
+reason that file exists. Counted over the **ordered** view, which is what a
+repository publishes in full -- so these totals differ from the keyed counts
+elsewhere in the report, and the report says so rather than leaving a reader to
+find `MapDataRepo` at 327 in one table and 116 in another.

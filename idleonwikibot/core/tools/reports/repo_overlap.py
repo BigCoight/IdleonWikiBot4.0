@@ -25,11 +25,22 @@ under that key hold a row about one subject. A key that is a *position* --
 share every key without sharing a subject, which is why most of the pairs above
 the threshold mean nothing: they are one range of positions inside a longer one.
 
-The four kinds:
+**A third pass reads the rows themselves**, because the commonest relationship
+of all is invisible to both of the others: one repository's rows are already a
+*field* of another's. `RecipeRepo`'s 410 rows are `ItemRepo.recipe`; `CardRepo`'s
+273 are `SpecificItemRepo.cardData`. On keys those pairs read as subsets, and a
+subset says *cross-reference, do not join* -- exactly backwards, because the join
+is done and the parent is already there.
+
+The five kinds:
 
 ``same identity``
     The two hold rows about one set of subjects. A merge candidate, and the only
     kind that is one.
+``already embedded``
+    The larger already carries the smaller's rows whole. Nothing to build. What
+    is still worth knowing is how many of the smaller's rows the larger does not
+    reach, because that is what a reader going only to the larger would lose.
 ``subset``
     The smaller's subjects are a selection of the larger's, so it is a view of
     it. Worth a cross-reference and not a merge: `RecipeRepo` holds the items
@@ -54,6 +65,7 @@ from __future__ import annotations
 
 import argparse
 import itertools
+import json
 from collections.abc import Iterable
 from dataclasses import dataclass
 from enum import StrEnum
@@ -84,6 +96,9 @@ class Kind(StrEnum):
 
     #: One set of subjects under two names. The merge candidates.
     IDENTITY = "same identity"
+    #: The smaller's rows are already a field of the larger's. The parent
+    #: exists; there is nothing to build.
+    EMBEDDED = "already embedded"
     #: The smaller is a selection of the larger's subjects.
     SUBSET = "subset"
     #: A section in common, and no subject in common.
@@ -116,6 +131,32 @@ class Overlap:
     def identical(self) -> bool:
         """Whether the two hold exactly the same keys."""
         return self.shared == self.smaller_rows == self.larger_rows
+
+
+@dataclass(frozen=True, slots=True)
+class Embedded:
+    """One repository whose rows are already a field of another's."""
+
+    #: The repository carrying the rows.
+    host: str
+    #: The field they are carried in.
+    field: str
+    #: The repository whose rows they are.
+    guest: str
+    #: How many of the host's values are a whole row of the guest.
+    carried: int
+    #: The guest's own row count.
+    rows: int
+
+    @property
+    def unreached(self) -> int:
+        """Guest rows no host row carries.
+
+        The number that decides what may be done with the pair. Zero means the
+        host holds the whole of the guest; anything else means a reader who went
+        only to the host would lose exactly that many rows.
+        """
+        return max(self.rows - self.carried, 0)
 
 
 @dataclass(frozen=True, slots=True)
@@ -207,6 +248,68 @@ def identities_by_repository(version: Version) -> dict[str, set[str]]:
     return found
 
 
+#: How much of a field's values must be whole rows of another repository before
+#: the pair is called embedded. Not 100%: `EnemyRepo.mapData` carries a map on
+#: 115 rows and `None` on the rest, and a field that is absent where it does not
+#: apply is the ordinary case rather than a partial embedding.
+EMBEDDED_THRESHOLD = 0.95
+
+
+def embedded_repositories(version: Version) -> list[Embedded]:
+    """Repositories whose rows are already carried whole by another's field.
+
+    **A shape neither key nor name comparison can see, and the one most easily
+    mislabelled.** `RecipeRepo`'s 410 rows are `ItemRepo.recipe`; `CardRepo`'s
+    273 are `SpecificItemRepo.cardData`. On keys the pair reads as a subset,
+    which says *cross-reference, do not join* -- when in fact the join is done
+    and the parent already exists.
+
+    Compared as whole serialised rows rather than field by field. A field
+    carrying most of another row is a different and much weaker claim than one
+    carrying all of it, and only the second means the parent is really there.
+
+    :attr:`Embedded.unreached` is what decides the pair. Zero means a reader can
+    go to the host alone; anything else means going there loses exactly that
+    many rows, which is why `ActiveTalentRepo` is published in its own right
+    even though `TalentRepo` carries 92 of its 93.
+    """
+    loader = Loader.for_version(version)
+    rows: dict[str, list[dict[str, Any]]] = {}
+    for repo_cls in all_repositories():
+        if not repo_cls(version).sections_present():
+            continue
+        repo: Repository[Any] = loader.get(repo_cls)
+        rows[repo_cls.__name__] = [
+            one.model_dump(by_alias=True, mode="json") for one in repo.as_list
+        ]
+
+    whole = {
+        name: {_blob(one) for one in these} for name, these in rows.items()
+    }
+    found: list[Embedded] = []
+    for host, these in sorted(rows.items()):
+        carried: dict[str, list[str]] = {}
+        for row in these:
+            for field, value in row.items():
+                if isinstance(value, dict):
+                    carried.setdefault(field, []).append(_blob(value))
+        for field, values in sorted(carried.items()):
+            for guest, theirs in whole.items():
+                if guest == host or not values:
+                    continue
+                hits = sum(1 for one in values if one in theirs)
+                if hits / len(values) >= EMBEDDED_THRESHOLD:
+                    found.append(
+                        Embedded(host, field, guest, len(set(values) & theirs), len(theirs))
+                    )
+    return sorted(found, key=lambda one: (-one.carried, one.host, one.field))
+
+
+def _blob(row: dict[str, Any]) -> str:
+    """One row as a comparable string, key order levelled."""
+    return json.dumps(row, sort_keys=True)
+
+
 def sections_by_repository() -> dict[str, set[str]]:
     """The sections each repository declares by name.
 
@@ -219,7 +322,11 @@ def sections_by_repository() -> dict[str, set[str]]:
 
 
 def classify(
-    small: str, large: str, keys: dict[str, set[str]], sections: dict[str, set[str]]
+    small: str,
+    large: str,
+    keys: dict[str, set[str]],
+    sections: dict[str, set[str]],
+    embedded: frozenset[frozenset[str]] = frozenset(),
 ) -> tuple[Kind, str]:
     """Which of the four kinds a pair is, and what its shared key stands for.
 
@@ -228,7 +335,16 @@ def classify(
     are a coincidence unless somebody has written down why they are not.
     Everything else with named keys is a subset; everything else is judged on
     whether the two read a section in common.
+
+    ``embedded`` comes from a different measurement altogether -- reading the
+    built rows rather than their keys -- and is tested first, because a pair it
+    names would otherwise be filed as a subset and read as *do not join*.
     """
+    if frozenset({small, large}) in embedded:
+        # Tested before anything else. On keys alone this reads as a subset,
+        # which says cross-reference and do not join -- the opposite of the
+        # truth, which is that one file is already inside the other.
+        return Kind.EMBEDDED, ""
     named = not positional(keys[small]) and not positional(keys[large])
     if keys[small] == keys[large] and named:
         return Kind.IDENTITY, ""
@@ -244,7 +360,9 @@ def classify(
 
 def gather(
     version: Version,
-) -> tuple[list[Overlap], list[Overlap], list[SharedSection], dict[str, set[str]]]:
+) -> tuple[
+    list[Overlap], list[Overlap], list[Embedded], list[SharedSection], dict[str, set[str]]
+]:
     """Every overlapping pair, every shared section, and every repository's keys.
 
     Returns:
@@ -256,6 +374,8 @@ def gather(
     """
     keys = keys_by_repository(version)
     identities = identities_by_repository(version)
+    carried = embedded_repositories(version)
+    inside = frozenset(frozenset({one.host, one.guest}) for one in carried)
     sections = sections_by_repository()
     found: list[Overlap] = []
     for one, two in itertools.combinations(sorted(keys), 2):
@@ -265,7 +385,7 @@ def gather(
         small, large = sorted((one, two), key=lambda name: len(keys[name]))
         if len(shared) / len(keys[small]) < THRESHOLD:
             continue
-        kind, subject = classify(small, large, keys, sections)
+        kind, subject = classify(small, large, keys, sections, inside)
         found.append(
             Overlap(
                 smaller=small,
@@ -282,6 +402,7 @@ def gather(
     return (
         found,
         by_name_only(keys, identities),
+        carried,
         shared_sections(keys, sections),
         keys,
     )
@@ -351,6 +472,7 @@ def render(
     version: str,
     found: list[Overlap],
     by_name: list[Overlap],
+    carried: list[Embedded],
     shared: list[SharedSection],
     keys: dict[str, set[str]],
 ) -> str:
@@ -359,6 +481,8 @@ def render(
         [
             *_preamble(version, found, keys),
             *_of_kind(found, Kind.IDENTITY),
+            *_of_kind(found, Kind.EMBEDDED),
+            *_embedded(carried),
             *_of_kind(found, Kind.SUBSET),
             *_of_kind(found, Kind.SHARED_INPUT),
             *_of_kind(found, Kind.COINCIDENCE),
@@ -394,6 +518,8 @@ def _preamble(
         "| --- | ---: | --- |",
         f"| **same identity** | {tally[Kind.IDENTITY]} | one subject, two files -- "
         f"the merge candidates |",
+        f"| **already embedded** | {tally[Kind.EMBEDDED]} | the larger already "
+        f"carries the smaller's rows whole; nothing to build |",
         f"| **subset** | {tally[Kind.SUBSET]} | a view of the larger; "
         f"cross-reference, do not merge |",
         f"| **shared input, different subject** | {tally[Kind.SHARED_INPUT]} | "
@@ -486,6 +612,16 @@ def _why(kind: Kind) -> list[str]:
             "`overrides/names/repo_identity.toml`, where the evidence that its",
             "index is a subject is written out in full.",
         ],
+        Kind.EMBEDDED: [
+            "The larger repository already carries the smaller's rows whole, as",
+            "a field. The parent exists and there is nothing to build -- which",
+            "is the opposite of what these pairs read as on keys alone, where",
+            "they are subsets and a subset says leave it be.",
+            "",
+            "Whether the smaller may stop being published is a different",
+            "question, answered by how many of its rows the larger does *not*",
+            "reach. The section below gives that count per pair.",
+        ],
         Kind.SUBSET: [
             "The smaller repository's subjects are a selection of the larger's.",
             "It is a view, and merging it would give every row the larger holds",
@@ -543,6 +679,42 @@ def _by_name(pairs: list[Overlap]) -> list[str]:
             [f"| _and {len(pairs) - LISTED} more_ | | | | |"]
             if len(pairs) > LISTED
             else []
+        ),
+        "",
+    ]
+
+
+def _embedded(carried: list[Embedded]) -> list[str]:
+    """Every repository already carried whole by another, and what it costs."""
+    complete = [one for one in carried if not one.unreached]
+    return [
+        f"### Which field carries which -- {len(carried)}",
+        "",
+        "Measured on the built rows rather than on their keys: a field holding a"
+        " **whole** row of another repository, in at least"
+        f" {EMBEDDED_THRESHOLD:.0%} of the rows that have the field at all. A"
+        " field carrying most of another row is a much weaker claim and is not"
+        " counted.",
+        "",
+        f"**`Reader loses` is the column that decides a pair.** {len(complete)} of"
+        f" the {len(carried)} are complete -- everything the carried repository"
+        " holds is reachable from the one carrying it. The rest are not, and the"
+        " number is how many rows somebody going only to the carrier would never"
+        " see; that is why `ActiveTalentRepo` is published in its own right while"
+        " `TalentRepo` carries 92 of its 93.",
+        "",
+        "**Counted over the ordered view, not the keyed one**, so these totals"
+        " differ from the pair tables above -- `MapDataRepo` is 327 rows here and"
+        " 116 there. The ordered view is what a repository publishes in full:"
+        " placeholders and the repeats a keyed view drops are rows a reader can"
+        " still read, so they are rows a reader can still lose.",
+        "",
+        "| Carried by | In field | Repository carried | Its rows | Reader loses |",
+        "| --- | --- | --- | ---: | ---: |",
+        *(
+            f"| `{one.host}` | `{one.field}` | `{one.guest}` | {one.rows} | "
+            f"{one.unreached or '--'} |"
+            for one in carried
         ),
         "",
     ]
@@ -673,16 +845,18 @@ def main(argv: list[str] | None = None) -> int:
     args = parser.parse_args(argv)
 
     version = Version(args.version, args.sections_root)
-    found, by_name, shared, keys = gather(version)
+    found, by_name, carried, shared, keys = gather(version)
     args.out.parent.mkdir(parents=True, exist_ok=True)
     args.out.write_text(
-        render(args.version, found, by_name, shared, keys), encoding="utf-8"
+        render(args.version, found, by_name, carried, shared, keys),
+        encoding="utf-8",
     )
 
     for kind in Kind:
         print(f"{kind.value:34} {sum(1 for one in found if one.kind is kind):>4}")
     print(f"{'pairs above the threshold':34} {len(found):>4}")
     print(f"{'shared by name and not by key':34} {len(by_name):>4}")
+    print(f"{'already embedded in another':34} {len(carried):>4}")
     print(f"{'repositories compared':34} {len(keys):>4}")
     print(f"written to {args.out}")
     return 0
