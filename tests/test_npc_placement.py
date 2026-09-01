@@ -239,7 +239,11 @@ class TestTheDeclarationIsLeftAlone:
             for one in npcs
             if one.derived_maps and not (one.head.location if one.head else "")
         ]
-        assert len(placed_but_undeclared) == 27
+        # 26 and not 27: one row of `npc_heads.toml` was keyed by the wiki's
+        # page title rather than the NPC's name, so its declared location never
+        # reached the NPC and was re-rolled every run. Repairing the key gave
+        # Dog Bone the location somebody wrote down for it.
+        assert len(placed_but_undeclared) == 26
         assert all(one.derived_maps for one in placed_but_undeclared)
 
 

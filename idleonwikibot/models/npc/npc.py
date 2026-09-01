@@ -19,7 +19,7 @@ class Npc(Model):
     **There are two answers to where an NPC is and they are not interchangeable.**
     ``head.location`` is what the wiki says, held by hand in
     `overrides/tables/npc_heads.toml` and nowhere in the game's data; it is a
-    single string, it is missing for 30 of the 121 NPCs, and where it is present
+    single string, it is missing for 29 of the 121 NPCs, and where it is present
     it is the only record of a scrape nothing can regenerate. ``derived_maps``
     is worked out here from the game's own data, one entry per map, empty where
     nothing places the NPC. Neither corrects the other and neither is written
