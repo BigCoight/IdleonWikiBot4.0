@@ -737,3 +737,24 @@ talents do not have, and talents already have several of those.
 
 The fork ships no `TalentEnhancementRepo.ts` and never imported one.
 """
+
+[retired.VialRepo]
+replaced_by = "BubbleRepo, the 86 rows whose cauldron is `Vials`"
+reason = """
+The vials were published twice. `BubbleRepo` reads `AlchemyDescription`, whose
+fifth group *is* the vials, so all 86 were already rows there with their name,
+text, scaling and ingredients -- and `VialRepo` read the same group again for
+the names.
+
+Of what `VialRepo` added, the ingredient was not an addition at all: its `item`
+equals the first requirement of the matching bubble row in 86 of 86. Only the
+brew chance was its own, and `BubbleRepo` now reads `AlchemyVialItemsPCT` for it
+as `chance`, `None` on the cauldron bubbles that have no such thing.
+`VialRepo.thresholds` moves across unchanged as `BubbleRepo.vial_thresholds`.
+
+The key-only sweep could not see this pair: one keys by the vial's name and the
+other by cauldron and name, so they shared not one key. They read the same
+section, so it was filed as shared input -- which was exactly wrong here.
+
+The fork ships no `VialRepo.ts`.
+"""
