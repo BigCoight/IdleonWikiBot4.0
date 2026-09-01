@@ -18,7 +18,16 @@ from collections.abc import Callable, Iterable
 from dataclasses import dataclass, field
 from pathlib import Path
 
-from idleonwikibot.core.wiki import drop_tables, enemy, item, npc
+from idleonwikibot.core.wiki import (
+    drop_tables,
+    enemy,
+    item,
+    npc,
+    recipes,
+    shops,
+    traps,
+    weekly_boss,
+)
 from idleonwikibot.core.wiki.source import Source
 from idleonwikibot.repos.version import Version
 
@@ -35,7 +44,12 @@ WRITERS: dict[str, Writer] = {
     "DropTableRepo": drop_tables.pages,
     "EnemyRepo": enemy.pages,
     "ItemRepo": item.pages,
+    "GemShopRepo": shops.gem_shop,
     "NpcRepo": npc.pages,
+    "RecipeRepo": recipes.pages,
+    "SlabItemSortRepo": shops.slab,
+    "TrapBoxRepo": traps.pages,
+    "WeeklyBossRepo": weekly_boss.pages,
 }
 
 #: Characters a filename cannot hold on Windows. A page title containing one is
