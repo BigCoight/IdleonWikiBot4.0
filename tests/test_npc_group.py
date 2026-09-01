@@ -22,13 +22,26 @@ from idleonwikibot.repos.version import Version
 
 BuildVersion = Callable[..., Version]
 
+#: The map tables `NpcRepo` joins to for a placement. Empty unless a test says
+#: otherwise: an NPC placed nowhere still has its dialogue, and a fixture that
+#: left these out would fail every test here on the join rather than on the
+#: thing it is checking.
+MAP_SECTIONS: dict[str, object] = {
+    "MapName": [],
+    "MapDispName": [],
+    "MapMainNPC": [],
+    "MapAFKtargetSide": [],
+    "SceneTransitions": [],
+    "SceneNPCnodes": [],
+}
+
 
 @pytest.fixture
 def build(tmp_path: Path) -> BuildVersion:
     def make(**sections: object) -> Version:
         directory = tmp_path / "1.00"
         directory.mkdir(parents=True, exist_ok=True)
-        for name, payload in sections.items():
+        for name, payload in {**MAP_SECTIONS, **sections}.items():
             directory.joinpath(f"{name.replace('__', '.')}.json").write_text(
                 json.dumps(payload), encoding="utf-8"
             )

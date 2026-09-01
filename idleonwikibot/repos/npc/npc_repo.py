@@ -1,10 +1,15 @@
-"""Every NPC, its dialogue and its quests.
+"""Every NPC, its dialogue, its quests, and the maps that place it.
 
 Reached without a single regular expression. A reader that hands sections over
 as strings needs three -- one to split the script on `addDialogueFor`, one to
 split a script on `addLine_`, one to pick the key-value pairs out of each line's
 braces. The extractor evaluates the same calls instead, so every line arrives as
 a named mapping.
+
+The placement is a join, not a reading. Two of the game's own sources say where
+an NPC is and this module is where they meet; neither is allowed to correct the
+wiki's declared location, and neither is allowed to be quietly merged into the
+other -- see `PlacementEvidence`.
 """
 
 from __future__ import annotations
@@ -14,7 +19,10 @@ from typing import Any
 from idleonwikibot.models.common.component import Component, reward_kind
 from idleonwikibot.models.npc.dialogue import CustomRequirement, DialogueLine, Quest
 from idleonwikibot.models.npc.npc import Npc
+from idleonwikibot.models.npc.npc_place import NpcPlace, PlacementEvidence
 from idleonwikibot.repos.base import Repository
+from idleonwikibot.repos.enemy.map_scene_repo import MapSceneRepo
+from idleonwikibot.repos.misc.map_name_repo import MapNameRepo
 from idleonwikibot.repos.npc.npc_head_repo import NpcHeadRepo
 from idleonwikibot.repos.npc.quest_name_repo import QuestNameRepo
 
@@ -25,6 +33,17 @@ QUEST_KINDS = frozenset({"addLine_Custom", "addLine_ItemsAndSpaceRequired"})
 #: A custom requirement is four values: what it says, the target, how it
 #: compares, and where it starts.
 REQUIREMENT_WIDTH = 4
+
+#: The decoded map files, one entry per map the game ships. Read by name rather
+#: than through `MapLayoutRepo`, which cannot be built for a capture extracted
+#: before the map reader existed: an NPC's dialogue must not stop arriving
+#: because a section a later patch added is missing.
+MAPS_SECTION = "_maps"
+
+#: What the resource table calls the actor type every NPC is drawn as. The
+#: type's own name is the whole claim -- an id is a number a rebuild can move,
+#: and no other actor type in any map carries an NPC's name.
+NPC_ACTOR = "NPCs"
 
 
 class NpcRepo(Repository[Npc]):
@@ -40,14 +59,117 @@ class NpcRepo(Repository[Npc]):
 
     heads: NpcHeadRepo
     quest_names: QuestNameRepo
+    map_names: MapNameRepo
+    scenes: MapSceneRepo
 
     def build(self) -> None:
+        placed = self._placements()
         for section in self.sections:
             for raw_name, lines in self.section(section).items():
                 name = str(raw_name).replace("_", " ")
-                self.add(name, self._npc(name, str(raw_name), lines))
+                internal_name = str(raw_name)
+                self.add(
+                    name,
+                    self._npc(name, internal_name, lines, placed.get(internal_name, [])),
+                )
 
-    def _npc(self, name: str, internal_name: str, lines: Any) -> Npc:
+    # ------------------------------------------------------------------
+    # Where an NPC stands. Two sources, kept apart to the last line.
+    # ------------------------------------------------------------------
+
+    def _placements(self) -> dict[str, list[NpcPlace]]:
+        """Every map each name is placed in, keyed by internal NPC name.
+
+        Built once for the whole repository rather than per NPC: both sources
+        are indexed the wrong way round for a single lookup, and asking either
+        of them 121 times reads every map file 121 times.
+
+        The two are unioned and never reconciled. Where they name different
+        maps for one NPC -- which happens twice -- both maps are listed, because
+        nothing here knows which the game meant and a field that silently picks
+        one is worse than one that admits both.
+        """
+        by_actor = self._standing_on_a_map()
+        by_table = self._named_as_a_map_s_own()
+        found: dict[str, list[NpcPlace]] = {}
+        for who in sorted(set(by_actor) | set(by_table)):
+            standing, named = by_actor.get(who, []), by_table.get(who, [])
+            found[who] = [
+                NpcPlace(
+                    internal_name=where,
+                    name=self._shown_as(where),
+                    evidence=_evidence(where in standing, where in named),
+                )
+                # Actors first, in map order, then the maps only the table
+                # names. Two orders concatenated is still one stable order,
+                # and it puts the stronger evidence at the front of the row.
+                for where in [*standing, *(one for one in named if one not in standing)]
+            ]
+        return found
+
+    def _standing_on_a_map(self) -> dict[str, list[str]]:
+        """Maps holding an NPC actor the map's own behaviour names, by NPC.
+
+        The map file says an NPC actor stands at a position and says nothing
+        about which NPC; the map's compiled behaviour names it. Absent
+        altogether from a capture taken before the map files were decoded, which
+        costs this half of the answer and reports nothing: a section a later
+        patch added is not a fault in an earlier build.
+        """
+        if not self.version.has_section(MAPS_SECTION):
+            return {}
+        payload = self.version.section(MAPS_SECTION)
+        if not isinstance(payload, dict):
+            self.version.problem(
+                f"{MAPS_SECTION} is not the object this expects, so no NPC "
+                f"could be placed by a map's own actors"
+            )
+            return {}
+        found: dict[str, list[str]] = {}
+        for row in payload.get("maps") or []:
+            where = str(row["name"])
+            for actor in row.get("actors") or []:
+                if actor.get("typeName") != NPC_ACTOR:
+                    continue
+                for who in actor.get("animationFromCode") or []:
+                    standing = found.setdefault(str(who), [])
+                    if where not in standing:
+                        standing.append(where)
+        return found
+
+    def _named_as_a_map_s_own(self) -> dict[str, list[str]]:
+        """Maps whose main-NPC row names an NPC, by NPC.
+
+        The table is joined to the maps by position, and the padded slots name
+        the game's own padding, so they resolve to no map and drop out here
+        rather than being filtered by their value. Values that are not NPCs at
+        all -- monster ids, `Nothing` -- key nothing in this repository and
+        never reach a row.
+        """
+        maps = {one.id: one.internal_name for one in self.map_names.by_key.values()}
+        found: dict[str, list[str]] = {}
+        for scene in self.scenes.as_list:
+            where = maps.get(scene.map_index)
+            if where is None or not scene.main_npc:
+                continue
+            named = found.setdefault(scene.main_npc, [])
+            if where not in named:
+                named.append(where)
+        return found
+
+    def _shown_as(self, internal_name: str) -> str:
+        """What the game displays a map as, or nothing where it names it none.
+
+        Four of the map files the game ships have no row in the name table.
+        Empty is the honest answer for those and the model says so; inventing
+        one from the internal name would publish `xSpaceE1` as a place.
+        """
+        found = self.map_names.get(internal_name)
+        return found.name if found else ""
+
+    def _npc(
+        self, name: str, internal_name: str, lines: Any, places: list[NpcPlace]
+    ) -> Npc:
         dialogue: list[DialogueLine] = []
         quests: list[Quest] = []
         for index, line in enumerate(lines):
@@ -74,6 +196,7 @@ class NpcRepo(Repository[Npc]):
             head=self.heads.get(name),
             dialogue=dialogue,
             quests=quests,
+            derived_maps=places,
         )
 
     def _quest(self, index: int, args: Any, titled: Any) -> Quest:
@@ -150,3 +273,15 @@ class NpcRepo(Repository[Npc]):
             )
             for at in range(0, len(raw) - 1, 2)
         ]
+
+
+def _evidence(standing: bool, named: bool) -> PlacementEvidence:
+    """Which sources put an NPC on one map.
+
+    Called only for a map at least one of them names, so the both-false case
+    cannot arise; asserting it here rather than returning a fourth "neither"
+    member keeps a placement nothing vouches for from being representable.
+    """
+    if standing and named:
+        return PlacementEvidence.Both
+    return PlacementEvidence.Actor if standing else PlacementEvidence.Main
