@@ -56,6 +56,31 @@ PICTURES = paths.REPORTS_ROOT / "maps" / "changed"
 #: on -- so a map is pictured here exactly when the changelog mentions it.
 SECTION = "_maps.json"
 
+#: How many changed actors a map lists before it stops naming them. A map
+#: where a designer nudged forty things should say forty and show the first
+#: few; the changelog beside this has every one of them.
+SHOWN = 8
+
+#: What each field is called in a sentence. A reader should not have to know
+#: that `movedToFromCode` is where the map's own code puts the actor.
+PLAINLY = {
+    "x": "x",
+    "y": "y",
+    "layerId": "layer",
+    "orderInLayer": "order in layer",
+    "angle": "angle",
+    "scaleX": "scale x",
+    "scaleY": "scale y",
+    "movedToFromCode": "the code moves it to",
+    "grownFromCode": "the code sizes it",
+    "frameFromCode": "the code stops it on frame",
+    "orderFromCode": "the code puts it",
+    "removedFromCode": "the code removes it with",
+    "maybeRemovedFromCode": "the code may remove it with",
+    "spriteName": "sprite",
+    "typeName": "type",
+}
+
 
 @dataclass
 class Change:
@@ -111,9 +136,12 @@ def differences(old: dict[str, Any], new: dict[str, Any]) -> list[str]:
         said.append(f"{len(added)} actor(s) added: {', '.join(added[:4])}")
     if gone:
         said.append(f"{len(gone)} actor(s) gone: {', '.join(gone[:4])}")
-    moved = [one for one in set(was) & set(now) if was[one] != now[one]]
+    moved = sorted(one for one in set(was) & set(now) if was[one] != now[one])
     if moved:
-        said.append(f"{len(moved)} actor(s) changed: {', '.join(sorted(moved)[:4])}")
+        said.append(f"{len(moved)} actor(s) changed:")
+        said += [f"  {_actor_line(one, was[one], now[one])}" for one in moved[:SHOWN]]
+        if len(moved) > SHOWN:
+            said.append(f"  and {len(moved) - SHOWN} more")
     made_was = len(old.get("createdFromCode") or [])
     made_now = len(new.get("createdFromCode") or [])
     if made_was != made_now:
@@ -134,6 +162,48 @@ def differences(old: dict[str, Any], new: dict[str, Any]) -> list[str]:
         if rest:
             said.append(f"nothing that is drawn: {', '.join(rest)} differ")
     return said
+
+
+def _picture(one: dict[str, Any]) -> str:
+    """What an actor is drawn as -- the thing a reader recognises it by.
+
+    ``NPCs 18`` says which instance and nothing about what it is. The map's own
+    code names the picture, and between two builds that name is often what
+    changed: on `GrasslandaTown` between 1.20a and 1.20d the chest became an
+    event card and one NPC became another. A line that says only "NPCs 18
+    changed" hides the most interesting thing about it.
+    """
+    named = one.get("animationFromCode") or []
+    return str(named[0]) if named else ""
+
+
+def _value(what: str, one: Any) -> str:
+    """One field's value, short enough to sit in a line."""
+    if isinstance(one, list):
+        return ", ".join(f"{x:g}" if isinstance(x, float) else str(x) for x in one) or "-"
+    if isinstance(one, float):
+        return f"{one:g}"
+    return "-" if one in (None, "") else str(one)
+
+
+def _actor_line(name: str, was: dict[str, Any], now: dict[str, Any]) -> str:
+    """One changed actor: what it is, and what moved about it."""
+    before, after = _picture(was), _picture(now)
+    if before and after and before != after:
+        what = f"{name} ({before} -> {after})"
+    elif after:
+        what = f"{name} ({after})"
+    else:
+        what = name
+    parts = []
+    for key in sorted(set(was) | set(now)):
+        if key in ("name", "animationFromCode") or was.get(key) == now.get(key):
+            continue
+        parts.append(
+            f"{PLAINLY.get(key, key)} "
+            f"{_value(key, was.get(key))} -> {_value(key, now.get(key))}"
+        )
+    return f"{what}: {'; '.join(parts)}" if parts else what
 
 
 def changed(old: str, new: str) -> dict[str, list[str]]:
@@ -202,7 +272,12 @@ def page(old: str, new: str, changes: list[Change]) -> str:
         return "\n".join([*lines[:-2], "**No map changed between these two builds.**", ""])
     for one in changes:
         lines += [f"## {one.name}", ""]
-        lines += [f"- {said}" for said in one.summary]
+        # A line the summary indented is a detail of the line above it, so
+        # it stays indented here rather than flattening into the list.
+        lines += [
+            f"  - {said.strip()}" if said.startswith("  ") else f"- {said}"
+            for said in one.summary
+        ]
         lines.append("")
         if one.moved is not None:
             lines.append(f"{one.moved:,} pixels differ.")
@@ -271,10 +346,10 @@ def main(argv: list[str] | None = None) -> int:
             into = arguments.pictures / f"{name}.moved.png"
             one.difference, one.moved, one.refused = compare(one.before, one.after, into)
         changes.append(one)
-        print(
-            f"  {name}: {'; '.join(one.summary)}"
-            + (f" -- {one.moved:,} pixels" if one.moved is not None else "")
-        )
+        pixels = f" -- {one.moved:,} pixels" if one.moved is not None else ""
+        print(f"  {name}:{pixels}")
+        for said in one.summary:
+            print(f"    {said.strip()}")
     arguments.out.parent.mkdir(parents=True, exist_ok=True)
     arguments.out.write_text(
         page(arguments.old, arguments.new, changes), encoding="utf-8"

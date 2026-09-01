@@ -8,7 +8,9 @@ A map is here when its row in the section `MapLayoutRepo` is built from changed,
 
 ## GrasslandaTown
 
-- 2 actor(s) changed: NPCs 18, Scenery3 20
+- 2 actor(s) changed:
+  - NPCs 18 (Coastiolyte -> Bort): x 273 -> 254; y 261 -> 273
+  - Scenery3 20 (Chesto -> Event_cardo): y 205 -> 191
 
 11,652 pixels differ.
 
