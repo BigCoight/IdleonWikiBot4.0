@@ -3,7 +3,7 @@
   "source": "the archived bundle for 1.20a",
   "total_definitions": 2754,
   "candidates": 710,
-  "extracted": 314,
+  "extracted": 317,
   "empty": 47,
   "failed": 353,
   "sha256": "25daf0ee63c5671616098975381af8a453f7eb664a3e78d2f676bdf7602d0932",
@@ -2584,6 +2584,15 @@
       "error": null
     },
     {
+      "name": "_behaviours",
+      "owner": "StencylBehaviours",
+      "module": null,
+      "offset": 0,
+      "status": "extracted",
+      "entries": 247,
+      "error": null
+    },
+    {
       "name": "_customBlock_1second",
       "owner": "q",
       "module": "scripts.ActorEvents_189",
@@ -2870,6 +2879,24 @@
       "status": "failed",
       "entries": 0,
       "error": "UnsupportedConstruct: Unsupported JavaScript construct <if_statement> (section 'scripts.ActorEvents_266', byte 6222598):"
+    },
+    {
+      "name": "_gameattributes",
+      "owner": "StencylGame",
+      "module": null,
+      "offset": 0,
+      "status": "extracted",
+      "entries": 254,
+      "error": null
+    },
+    {
+      "name": "_maps",
+      "owner": "StencylMaps",
+      "module": null,
+      "offset": 0,
+      "status": "extracted",
+      "entries": 160,
+      "error": null
     },
     {
       "name": "_resources",

@@ -1,9 +1,9 @@
 {
   "extracted_as": "1.20d",
-  "source": "D:\\SteamLibrary\\steamapps\\common\\Legends of Idleon\\resources\\app.asar!/distBuild/static/game/N.js",
+  "source": "the archived bundle for 1.20d",
   "total_definitions": 2754,
   "candidates": 710,
-  "extracted": 314,
+  "extracted": 317,
   "empty": 47,
   "failed": 353,
   "sha256": "84cff975ded2a53343a48f0565bfc8468275b288af74ebca3fad5b9e0918c3ea",
@@ -2584,6 +2584,15 @@
       "error": null
     },
     {
+      "name": "_behaviours",
+      "owner": "StencylBehaviours",
+      "module": null,
+      "offset": 0,
+      "status": "extracted",
+      "entries": 248,
+      "error": null
+    },
+    {
       "name": "_customBlock_1second",
       "owner": "q",
       "module": "scripts.ActorEvents_189",
@@ -2870,6 +2879,24 @@
       "status": "failed",
       "entries": 0,
       "error": "UnsupportedConstruct: Unsupported JavaScript construct <if_statement> (section 'scripts.ActorEvents_266', byte 6229711):"
+    },
+    {
+      "name": "_gameattributes",
+      "owner": "StencylGame",
+      "module": null,
+      "offset": 0,
+      "status": "extracted",
+      "entries": 254,
+      "error": null
+    },
+    {
+      "name": "_maps",
+      "owner": "StencylMaps",
+      "module": null,
+      "offset": 0,
+      "status": "extracted",
+      "entries": 161,
+      "error": null
     },
     {
       "name": "_resources",
