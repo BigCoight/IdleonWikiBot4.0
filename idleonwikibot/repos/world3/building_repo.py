@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 from idleonwikibot.models.common.component import component_for
+from idleonwikibot.models.types import despace
 from idleonwikibot.models.world3.building import Building
 from idleonwikibot.repos.base import Repository
 
@@ -11,7 +12,10 @@ COST_COLUMNS = (4, 5)
 QUANTITY_OFFSET = 2
 EMPTY = "Blank"
 
-#: The game packs description and bonus into one column, separated by this.
+#: The game packs description and bonus into one column, separated by this. The
+#: column arrives with the game's underscores still in it, so the split is made
+#: on the spaced text: matching this marker against the raw column finds nothing
+#: and leaves `bonus` empty on every row, which is what it did.
 BONUS_MARKER = "@ Current Bonuses: @"
 
 
@@ -24,7 +28,7 @@ class BuildingRepo(Repository[Building]):
             if len(row) < 11:
                 self.version.problem(f"TowerInfo row {index}: only {len(row)} columns")
                 continue
-            parts = row[1].split(BONUS_MARKER)
+            parts = despace(row[1]).split(BONUS_MARKER)
             try:
                 building = Building(
                     name=row[0],

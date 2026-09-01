@@ -59,7 +59,7 @@ def _numeric(value: Any) -> Any:
             number = float(value)
         except ValueError:
             return value
-        return int(number) if number.is_integer() else number
+        return int(number) if writes_as_integer(number) else number
     return value
 
 
@@ -120,11 +120,31 @@ def _maybe_numeric(value: Any) -> Any:
     return _numeric(value)
 
 
+#: The largest magnitude a float carries every integer up to. Past it the
+#: nearest float to a round number is not that number, so writing it out as an
+#: integer prints the gap as digits.
+EXACT_TO = 2.0**53
+
+
+def writes_as_integer(value: object) -> bool:
+    """Whether this number should be written out as an integer.
+
+    **Only where the integer is the number.** A cooking requirement of
+    ``2.5e43`` is a float whose nearest neighbour is 27 digits away, so
+    ``int()`` of it writes ``25000000000000002205340351326605660175466496`` --
+    a value that looks exact, is not, and cannot be typed back in. Above
+    :data:`EXACT_TO` the float stays a float and prints as ``2.5e+43``, which is
+    what the game ships.
+
+    The one rule, in one place: the JSON writer asks the same question, and two
+    copies of it drift apart the first time one is fixed.
+    """
+    return isinstance(value, float) and value.is_integer() and abs(value) < EXACT_TO
+
+
 def _plain_number(value: float) -> float | int:
     """Serialise 1000.0 as 1000 so versions do not diff over formatting."""
-    if isinstance(value, float) and value.is_integer():
-        return int(value)
-    return value
+    return int(value) if writes_as_integer(value) else value
 
 
 def titlecase(text: str) -> str:
@@ -181,6 +201,18 @@ Count = Annotated[int, BeforeValidator(_numeric)]
 #: A boolean the game wrote as "0" or "1".
 Flag = Annotated[bool, BeforeValidator(_flag)]
 
+#: A chance the game writes in percentage points, published as a fraction.
+#:
+#: The game ships `5` for a rate of five percent. Publishing the 5 hands a
+#: consumer a number that multiplies correctly into nothing: every arithmetic
+#: use of it is a hundred times out, and neither the type nor the field name
+#: says which of the two it is. The fraction is the form that composes.
+Fraction = Annotated[
+    float,
+    BeforeValidator(lambda one: _numeric(one) / 100),
+    PlainSerializer(_plain_number, return_type=float),
+]
+
 #: A numeric column that is a word like "filler" on the game's template rows.
 MaybeNumeric = Annotated[
     float | None,
@@ -193,9 +225,11 @@ __all__ = [
     "Count",
     "DisplayText",
     "Flag",
+    "Fraction",
     "MaybeNumeric",
     "Numeric",
     "TitleText",
     "despace",
+    "writes_as_integer",
     "titlecase",
 ]

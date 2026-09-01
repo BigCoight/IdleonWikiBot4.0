@@ -22,6 +22,7 @@ from pathlib import Path
 from typing import Any
 
 from idleonwikibot.models.base import Model
+from idleonwikibot.models.types import writes_as_integer
 from idleonwikibot.repos.base import Repository
 
 SCALARS: dict[Any, str] = {
@@ -228,7 +229,7 @@ def _literal(value: Any, indent: int, imports: set[str] | None = None) -> str:
         return "true"
     if value is False:
         return "false"
-    if isinstance(value, float) and value.is_integer():
+    if writes_as_integer(value):
         return str(int(value))
     if isinstance(value, (int, float)):
         return str(value)

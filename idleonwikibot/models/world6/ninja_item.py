@@ -1,9 +1,10 @@
-"""One piece of ninja equipment."""
+"""Ninja gear: one model per kind, because the columns mean different things."""
 
 from __future__ import annotations
 
 from idleonwikibot.models.base import Model, column
-from idleonwikibot.models.types import Count, DisplayText
+from idleonwikibot.models.enums.ninja_item_kind import NinjaItemKind
+from idleonwikibot.models.types import Count, DisplayText, Numeric
 
 #: How wide a row is when the game omits its last column. Hats and the two
 #: hand-slot kinds ship five columns; charms, gemstones and symbols ship six.
@@ -18,44 +19,141 @@ class NinjaItem(Model):
     picture for a row needs no binding and no family: the game has already said
     which image belongs to which row.
 
-    **Four of the six columns are not named, and are not guessed at.** The
-    columns do not mean the same thing from one kind to the next: column 3 is a
-    sentence on a hat and a number on a charm, and column 5 is a number on a
-    gemstone and the bonus text on a pristine charm. What the bundle actually
-    does with each is recorded on the field. Column 4 is the game's own
-    ``filler`` on every hat.
+    **This class is the shared half of six.** Column 0 says which kind a row is,
+    and the game branches on it before reading anything else, so the remaining
+    columns do not mean the same thing from one row to the next: column 3 is a
+    sentence on a hat and the bonus's base value everywhere else. One model with
+    a field for each reading would be a model where half the fields are wrong on
+    any given row.
+
+    The rules that name the columns, quoted because they are the evidence::
+
+        ItemStat     NjEQ_entry  = NjEQ[id][3]
+                     NjEQ_entry2 = NjEQ[id][5]
+                     if NjEQ[id][0] == 1:
+                         if NjEQ[id][1] == 0: return 10 * NjEQ_entry * ...
+                         else:                return NjEQ_entry * pow(1.23,...)
+                     elif NjEQ[id][0] == 2:
+                         o = NjEQ_entry + NjEQ_entry2 * (level ...)
+        GemstoneBon  NjEQ["NjGem" + t][3] + NjEQ["NjGem" + t][5] * (o / (1000 + o))
+        PristineBon  if save.Ninja[107][t] == 1 then NjEQ["NjTrP" + t][3] else 0
+        HatPicture   "NjHat" + NjEQ[id][1]
+
+    ``save.Ninja[slot][1]`` is the item's level, so column 3 is what the bonus
+    is worth before levelling and column 5 is what levelling adds. **A column no
+    rule reads keeps its `xN`**: the symbols are read by nothing, and naming
+    theirs from the shape of the charms' would be a guess wearing a fact's
+    clothes.
     """
 
     #: The key, which is also the stem of this row's picture.
     internal_name: str
-
-    #: The item's kind. The game tests this directly -- ``1 == NjEQ[key][0]``
-    #: selects the hand-slot kinds -- and it partitions the table exactly along
-    #: the six filename prefixes.
-    kind: Count = column(0)
-
-    #: Read two ways in the bundle: as the hat's picture number, in
-    #: ``"NjHat" + NjEQ[key][1]``, and as a test that separates a glove from a
-    #: weapon, in ``0 == NjEQ[key][1]``. One name cannot be true of both.
-    x1: str = column(1)
-
+    #: Which of the six kinds this row is. Column 0, resolved from the number
+    #: the game writes there by the repository, which is the one place that
+    #: knows the numbering.
+    kind: NinjaItemKind
     name: DisplayText = column(2)
-
-    #: A sentence on a hat; a number on everything else. Part of the gemstone
-    #: bonus, which the game computes as ``NjEQ[key][3] + NjEQ[key][5] * ...``.
-    x2: str = column(3)
-
-    #: ``filler`` on every hat; a number on a glove or weapon; a sentence on a
-    #: charm, gemstone or symbol.
-    x3: str = column(4)
-
-    #: Absent on the five-wide rows, where it reads ``None`` rather than the row
-    #: being refused -- refusing would drop 28 of the 87. The other half of the
-    #: gemstone bonus above, and the bonus text on a pristine charm.
-    x4: str | None = column(5)
 
     class Meta:
         match_on = "internal_name"
 
     def render(self) -> str:
-        return f"{self.internal_name}: {self.name}"
+        return f"{self.name} ({self.kind.value})"
+
+
+class NinjaHat(NinjaItem):
+    """A hat. The only kind whose column 3 is prose.
+
+    Column 4 is the literal ``filler`` on all 15 hats and is not carried: a
+    column holding one constant on every row it appears on is not data, and
+    repeating it would look like some.
+    """
+
+    #: Which hat picture to draw, as ``"NjHat" + this``.
+    picture: Count = column(1)
+    description: DisplayText = column(3)
+
+
+class NinjaHandItem(NinjaItem):
+    """A glove or a weapon, told apart by column 1 as the game tells them apart.
+
+    Both are :attr:`NinjaItemKind.Hand`, and the stat rule branches on
+    :attr:`is_weapon` to price them differently: a glove scales with the level
+    directly and a weapon through a chain of powers.
+    """
+
+    #: ``0`` for a glove, ``1`` for a weapon -- the game's own test.
+    is_weapon: bool = column(1)
+    #: What the stat is worth before levelling.
+    base_value: Numeric = column(3)
+    #: Read by nothing in the deciphered logic. ``0`` or ``1``.
+    x1: str = column(4)
+
+
+class NinjaCharm(NinjaItem):
+    """A charm: a base value, and a per-level term the stat rule adds to it."""
+
+    #: Read by nothing in the deciphered logic.
+    x1: str = column(1)
+    base_value: Numeric = column(3)
+    #: The bonus, as the game words it.
+    bonus: DisplayText = column(4)
+    #: Multiplied by the charm's level and added to :attr:`base_value`.
+    growth: Numeric = column(5)
+
+
+class NinjaPristineCharm(NinjaItem):
+    """A pristine charm, whose bonus is granted whole once it is collected.
+
+    Its rule has no level term at all -- ``if save.Ninja[107][t] == 1 then
+    NjEQ["NjTrP" + t][3] else 0`` -- so :attr:`bonus_value` is the entire bonus
+    and there is nothing for a growth column to hold.
+    """
+
+    #: Read by nothing in the deciphered logic.
+    x1: str = column(1)
+    bonus_value: Numeric = column(3)
+    #: The same sentence on every pristine charm: how to collect it.
+    description: DisplayText = column(4)
+    #: The bonus, as the game words it -- ``}x Total DMG``.
+    bonus: DisplayText = column(5)
+
+
+class NinjaGemstone(NinjaItem):
+    """A gemstone, whose bonus rises towards a ceiling with the count owned."""
+
+    #: Read by nothing in the deciphered logic.
+    x1: str = column(1)
+    base_value: Numeric = column(3)
+    description: DisplayText = column(4)
+    #: The most levelling can add, approached as ``value * n / (1000 + n)``.
+    scale: Numeric = column(5)
+
+
+class NinjaSymbol(NinjaItem):
+    """A symbol, which upgrades the charm slot it sits in.
+
+    **Nothing in the deciphered logic reads its columns**, so both numbers keep
+    their neutral names. The charms' shape would fit them, and fitting is not
+    evidence.
+    """
+
+    #: Read by nothing in the deciphered logic.
+    x1: str = column(1)
+    x2: str = column(3)
+    description: DisplayText = column(4)
+    x3: str = column(5)
+
+
+#: Which model each kind builds. A kind with no entry is a kind the game has
+#: added since this was written, and the repository says so rather than falling
+#: back to the base -- a row read as the wrong kind is read at the wrong
+#: columns.
+FOR_KIND: dict[NinjaItemKind, type[NinjaItem]] = {
+    NinjaItemKind.Hat: NinjaHat,
+    NinjaItemKind.Hand: NinjaHandItem,
+    NinjaItemKind.Charm: NinjaCharm,
+    NinjaItemKind.PristineCharm: NinjaPristineCharm,
+    NinjaItemKind.Gemstone: NinjaGemstone,
+    NinjaItemKind.Symbol: NinjaSymbol,
+}

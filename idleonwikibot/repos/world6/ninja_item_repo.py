@@ -4,7 +4,8 @@ from __future__ import annotations
 
 from typing import Any
 
-from idleonwikibot.models.world6.ninja_item import SHORT_ROW, NinjaItem
+from idleonwikibot.models.enums.ninja_item_kind import NinjaItemKind
+from idleonwikibot.models.world6.ninja_item import FOR_KIND, SHORT_ROW, NinjaItem
 from idleonwikibot.repos.base import Repository
 
 
@@ -16,9 +17,14 @@ class NinjaItemRepo(Repository[NinjaItem]):
     counted.
 
     **Rows come five or six columns wide.** A five-wide row is padded to six so
-    that its last column reads ``None``; anything shorter is refused by the
-    model, because a row narrower than five has lost a column the game used to
-    ship rather than one it never had.
+    that a model reading column 5 finds nothing there rather than the row being
+    refused; anything shorter has lost a column the game used to ship rather
+    than one it never had.
+
+    **The row's kind decides which model reads it**, because the columns do not
+    mean the same thing across kinds. A kind the game adds later has no model
+    and is recorded as a problem rather than read as the base: reading a row at
+    another kind's columns produces a row that validates and is wrong.
     """
 
     sections = ("NjEQ",)
@@ -36,9 +42,37 @@ class NinjaItemRepo(Repository[NinjaItem]):
             row = list(raw)
             if len(row) == SHORT_ROW:
                 row.append(None)
+            kind = self._kind_of(str(key), row)
+            if kind is None:
+                continue
             try:
-                item = NinjaItem.from_row(row, internal_name=str(key))
+                item = FOR_KIND[kind].from_row(row, internal_name=str(key), kind=kind)
             except ValueError as error:
                 self.version.problem(f"NjEQ[{key}]: {error}")
                 continue
             self.add(str(key), item)
+
+    def _kind_of(self, key: str, row: list[Any]) -> NinjaItemKind | None:
+        """The row's kind, or nothing with a problem recorded."""
+        try:
+            return KINDS[int(str(row[0]))]
+        except (IndexError, KeyError, ValueError):
+            self.version.problem(
+                f"NjEQ[{key}]: first column is {row[0]!r}, which is not one of "
+                f"the {len(KINDS)} kinds this table has"
+            )
+            return None
+
+
+#: The kinds in the order the game numbers them. Positional because the column
+#: is a number and nothing in the data spells the kind out -- so a kind added in
+#: the middle would renumber the rest, which is why an unknown number is a
+#: problem rather than a fall-through.
+KINDS: dict[int, NinjaItemKind] = {
+    0: NinjaItemKind.Hat,
+    1: NinjaItemKind.Hand,
+    2: NinjaItemKind.Charm,
+    3: NinjaItemKind.PristineCharm,
+    4: NinjaItemKind.Gemstone,
+    5: NinjaItemKind.Symbol,
+}

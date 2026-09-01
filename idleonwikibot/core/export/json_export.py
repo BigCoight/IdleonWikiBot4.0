@@ -21,6 +21,7 @@ from pathlib import Path
 from typing import Any
 
 from idleonwikibot.models.base import Model
+from idleonwikibot.models.types import writes_as_integer
 from idleonwikibot.repos.base import Repository
 
 #: Containers at or under this length, holding only scalars, go on one line.
@@ -52,7 +53,7 @@ def compact(value: Any, indent: int = 2, _level: int = 0) -> str:
             return "[" + ", ".join(parts) + "]"
         return "[\n" + ",\n".join(inner_pad + p for p in parts) + "\n" + pad + "]"
 
-    if isinstance(value, float) and value.is_integer():
+    if writes_as_integer(value):
         return str(int(value))
     return json.dumps(value, ensure_ascii=False)
 
