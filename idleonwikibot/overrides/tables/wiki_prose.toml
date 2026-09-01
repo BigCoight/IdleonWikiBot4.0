@@ -5,11 +5,12 @@
 # written by people on the wiki, and this file is what those pages said when it
 # was last read.
 #
-# It is kept apart from `wiki_pages.toml` on purpose. That file is hand-
-# maintained and holds a cache scraped once into 3.0, years old and older every
-# day. This one is the live wiki, and both are kept so that a run can still say
-# what changed. Where the two disagree **this file wins**: ours is older by
-# construction, and a copy of a page never beats the page.
+# **This file is the only source of a note.** `wiki_pages.toml` still holds the
+# cache 3.0 scraped years ago, and nothing reads its notes: the only prose an
+# older copy can supply is prose the wiki no longer has, which is somebody's
+# deletion and not a gap to fill in. It is kept for what it is still the source
+# of -- the page titles and the equipment sets -- and so that a run can still
+# say what changed since.
 #
 # ## What is here
 #

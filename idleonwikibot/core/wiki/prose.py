@@ -4,15 +4,15 @@ A wiki page is mostly what the game says and partly what a person wrote about it
 -- where an NPC stands, which quest a drop is attached to. The game ships none of
 that, and this reads the files that hold it.
 
-**Two files hold it and the live one wins.** `wiki_prose.toml` is what the pages
-said when they were last read; `wiki_pages.toml` is a cache scraped once into
-3.0 and hand-maintained since. A thing the live read reached takes its prose
-from there and none from the older file -- **the whole entry, not a field at a
-time**, because blending two vintages of one paragraph produces a paragraph that
-was never on any page. A thing the live read did not reach, because its page
-does not exist yet or because nobody has run the read, keeps what the older file
-holds. Titles come from `wiki_pages.toml` either way: a title is the name of the
-page this project asks for, not something read off it.
+**Every note comes from the wiki itself.** `wiki_prose.toml` is what the pages
+said when they were last read, and it is the only source of a paragraph or a
+quest's note. Nothing falls back to an older copy: the only prose an older copy
+can supply is prose the wiki no longer has, which is somebody's deletion and not
+a gap to fill in. A thing whose page was not read has no note, and says so.
+
+Titles are not prose and come from `wiki_pages.toml`: a title is the name of the
+page this project asks the wiki for, so it has to be known before anything is
+read rather than found by reading.
 
 **Absent and empty are different answers here**, and the page renders them
 differently, so both are kept: a quest nobody has written a note for gets a
@@ -54,24 +54,28 @@ EMPTY = Prose(title="", notes="", quests={})
 
 
 @cache
+def _titles() -> dict[str, str]:
+    """The page title each NPC is filed under, where it is not the name.
+
+    Kept apart from the prose because it is not prose: it is what this project
+    asks the wiki for, so it has to be known before a page can be read.
+    """
+    return {
+        str(entry["name"]): str(entry.get("title") or entry["name"])
+        for entry in load("wiki_pages").get("npc", [])
+    }
+
+
+@cache
 def _npc_table() -> dict[str, Prose]:
-    rows: dict[str, Prose] = {}
-    for entry in load("wiki_pages").get("npc", []):
-        name = str(entry["name"])
-        rows[name] = Prose(
-            title=str(entry.get("title") or name),
+    return {
+        str(entry["name"]): Prose(
+            title=_titles().get(str(entry["name"]), str(entry["name"])),
             notes=str(entry.get("notes") or ""),
             quests=_quests(entry),
         )
-    for entry in load("wiki_prose").get("npc", []):
-        name = str(entry["name"])
-        held = rows.get(name)
-        rows[name] = Prose(
-            title=held.title if held else name,
-            notes=str(entry.get("notes") or ""),
-            quests=_quests(entry),
-        )
-    return rows
+        for entry in load("wiki_prose").get("npc", [])
+    }
 
 
 def _quests(entry: dict[str, Any]) -> dict[str, str]:
@@ -85,21 +89,22 @@ def _rows(value: Any) -> list[dict[str, Any]]:
     return list(value) if value else []
 
 
-def _notes_by_name(stem: str, section: str) -> dict[str, str]:
+def _notes_by_name(section: str) -> dict[str, str]:
+    """One section of the live read, by the key that section is keyed by."""
     return {
         str(entry["name"]): str(entry.get("notes") or "")
-        for entry in load(stem).get(section, [])
+        for entry in load("wiki_prose").get(section, [])
     }
 
 
 @cache
 def _item_table() -> dict[str, str]:
-    return _notes_by_name("wiki_pages", "item") | _notes_by_name("wiki_prose", "item")
+    return _notes_by_name("item")
 
 
 @cache
 def _enemy_table() -> dict[str, str]:
-    return _notes_by_name("wiki_prose", "enemy")
+    return _notes_by_name("enemy")
 
 
 def for_enemy(internal: str) -> str:
@@ -151,8 +156,12 @@ def for_npc(name: str) -> Prose:
     """What the wiki says about this NPC, keyed as ``NpcRepo`` keys it.
 
     Returns:
-        An entry with the name as its title and nothing else, for an NPC nobody
-        has written about. Every NPC gets a page; not every NPC gets a paragraph.
+        An entry with the NPC's title and nothing else, for an NPC whose page
+        has not been read or has nothing written on it. **The title survives
+        where the prose does not**: it is how the page is found, so an NPC with
+        no prose is still filed where the wiki files it.
     """
     found = _npc_table().get(name)
-    return found if found is not None else Prose(title=name, notes="", quests={})
+    if found is not None:
+        return found
+    return Prose(title=_titles().get(name, name), notes="", quests={})

@@ -31,9 +31,12 @@ renderer: false
 - The read goes in a file of its own, `overrides/tables/wiki_prose.toml`, and
   `wiki_pages.toml` keeps the 3.0 cache, the page titles and the equipment sets.
   **Reporting drift needs both sides to still exist**: a scrape that overwrote
-  the older copy could say what changed once and never again. `prose.py` prefers
-  the live file **a whole entry at a time** -- blending two vintages of one
-  paragraph produces a paragraph that was never on any page.
+  the older copy could say what changed once and never again. **Every note comes
+  from the wiki itself and nothing falls back** -- the only prose the older cache
+  can still supply is 16 notes, every one on a page that was read successfully
+  and no longer carries it, so a fallback resurrects somebody's deletion rather
+  than filling a gap. `wiki_pages.toml` keeps the titles and the sets, which are
+  not prose.
 - **A page that does not exist on the wiki gets no entry**, and neither does a
   redirect or a page with no infobox. An empty entry would claim somebody had
   looked and found nothing to say, which is the one thing the absent/empty
@@ -59,6 +62,6 @@ renderer: false
   blank. Reading them would gain **nothing**, so nothing reads them.
 
 `format` is measured: the exported *shape* does not move -- **2,892 files before
-and after, none added, none removed** -- and the *content* of **834** of them
-does, 716 item pages, 102 NPC pages and 16 monsters, with **2,058 byte-identical**.
+and after, none added, none removed** -- and the *content* of **836** of them
+does, 716 item pages, 104 NPC pages and 16 monsters, with **2,056 byte-identical**.
 Nothing in the JSON or TypeScript export changes, so the format version stands.

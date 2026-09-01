@@ -607,9 +607,14 @@ sets. Two arguments, and the second is the one that decided it:
   the older copy could say what changed once and never again, and the next run
   would have nothing to compare against but itself.
 
-`prose.py` prefers the live file **a whole entry at a time**, never a field at a
-time: blending two vintages of one paragraph produces a paragraph that was never
-on any page. A thing the read did not reach keeps what the older file holds.
+**Every note comes from the wiki itself and nothing falls back.** `prose.py`
+reads a paragraph or a quest's note only from the live file. The older cache is
+kept for the page titles, the equipment sets and the comparison, and its notes
+are read by nothing: measured, the only prose it can still supply is **16 notes,
+every one on a page that was read successfully and no longer carries it** -- so
+a fallback does not fill a gap, it resurrects somebody's deletion. Dropping it
+changes **2 exported pages**, `Game Message` and `Unmade Character`, neither of
+which exists on the wiki, and both only lose a placeholder `|notes= `.
 
 **A page that does not exist on the wiki gets no entry at all.** It is counted
 apart -- 674 of 2,991 -- and writing an empty entry for it would claim somebody

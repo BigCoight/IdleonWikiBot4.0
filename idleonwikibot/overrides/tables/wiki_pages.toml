@@ -48,10 +48,15 @@
 # Picnic` and Secretkeeper's `The Few, The Proud` -- and they are left as they
 # are, because there is nothing to check a repair against.
 #
-# **This file is not the live wiki.** `wiki_prose.toml` is what the pages say
-# now, and where both hold a thing that one wins: this cache is older by
-# construction. What is only here -- the page titles, the equipment sets, and
-# every thing whose page does not exist on the wiki yet -- is read from here.
+# **The notes here are read by nothing.** `wiki_prose.toml` is what the pages say
+# now and it is the only source of a paragraph or a quest's note; the only prose
+# this cache can still supply is prose the wiki no longer has, which is
+# somebody's deletion and not a gap to fill in. What is read from here is the
+# page titles and the equipment sets, which are not prose: a title is what this
+# project asks the wiki for, so it has to be known before anything is read.
+#
+# The notes are kept as the record of what 3.0 held, and as the older side of
+# the comparison a run reports against. Nothing else uses them.
 #
 # WRITTEN BY CODE: no. Nothing in this project writes this file.
 

@@ -175,6 +175,17 @@ Reading them would gain nothing, so nothing reads them. **48 of the 125 enemy
 pages with no infobox are item pages** -- a monster and an item sharing a display
 name -- which is the uploader's problem and not the prose's.
 
+## The old cache is not a fallback
+
+Measured after the read: the only prose `wiki_pages.toml` can still supply that
+the live file does not is **16 notes, every one on a page that was read
+successfully and no longer carries it** -- 14 the wiki deleted, 2 whose quest row
+the page no longer has. A fallback therefore never fills a gap; it resurrects
+somebody's deletion, so there is none. Dropping it changes **2 exported pages**,
+`Game Message` and `Unmade Character`, neither of which exists on the wiki, and
+both only lose a placeholder `|notes= `. The old file is still read for the page
+titles and the equipment sets, which are not prose.
+
 ## Repaired on the way past
 
 **41 of `wiki_pages.toml`'s 265 quest names had lost their first letter** to
