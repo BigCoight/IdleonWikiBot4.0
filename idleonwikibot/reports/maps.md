@@ -4,13 +4,13 @@
 
 | Map | Ground | Actors | Named by its code | On a default | Regions |
 | --- | --- | ---: | ---: | ---: | ---: |
-| `GrasslandaTown` | `Plat13.png` | 17 | 13 | 2 | 13 |
-| `zDesertaTown` | `Plat27.png` | 19 | 15 | 1 | 16 |
-| `ySnowaTown` | `Plat55.png` | 21 | 19 | 1 | 20 |
-| `xSpaceaaTown` | `Plat106.png` | 21 | 9 | 1 | 11 |
-| `wLavaaTown` | `Plat126.png` | 25 | 23 | 1 | 15 |
-| `vSpiritaTown` | `Plat153.png` | 20 | 18 | 1 | 18 |
-| `uAquaaTown` | `Plat179.png` | 17 | 15 | 1 | 18 |
+| `GrasslandaTown` | `Plat13.png` | 17 | 13 | 1 | 13 |
+| `zDesertaTown` | `Plat27.png` | 19 | 15 | 0 | 16 |
+| `ySnowaTown` | `Plat55.png` | 21 | 19 | 0 | 20 |
+| `xSpaceaaTown` | `Plat106.png` | 21 | 9 | 0 | 11 |
+| `wLavaaTown` | `Plat126.png` | 25 | 23 | 0 | 15 |
+| `vSpiritaTown` | `Plat153.png` | 20 | 18 | 0 | 18 |
+| `uAquaaTown` | `Plat179.png` | 17 | 15 | 0 | 18 |
 
 ---
 
@@ -37,7 +37,7 @@
 
 | | |
 | --- | ---: |
-| actors the map's `init` rearranges | 7 |
+| actors the map's `init` rearranges | 6 |
 | actors it takes out of the picture | 0 |
 | actors it stops on a chosen frame | 0 |
 
@@ -49,7 +49,6 @@
 | `Scenery 4` | grown by (2, 2) |
 | `Scenery 5` | grown by (2, 2) |
 | `Scenery 7` | grown by (2, 2) |
-| `StaticBG 13` | moved to (0, -150), sent to the back |
 
 ### Taken out by the map's own code
 
@@ -63,7 +62,7 @@ An actor instance names an actor type and nothing else. The picture comes from t
 | --- | ---: |
 | named outright by the map's code | 13 |
 | named twice, because the call is conditional | 1 |
-| nothing names one, so the sprite's default is drawn | 2 |
+| nothing names one, so the sprite's default is drawn | 1 |
 | named something this actor's sprite has not got | 0 |
 
 The conditional ones are drawn as the first candidate and the other is listed. Which it is depends on the state of the game:
@@ -72,7 +71,7 @@ The conditional ones are drawn as the first candidate and the other is listed. W
 
 | Actor | Drawn as |
 | --- | --- |
-| `StaticBG 13` | `6` |
+| `StaticBG 13` | `6bg.png` |
 | `Backgrounds 14` | `Plat13.png` |
 | `NPCs 8` | `Town_Marble` |
 | `NPCs 18` | `Bort` |
@@ -119,7 +118,7 @@ Nothing. Every actor the file lists is in the picture.
 
 | | |
 | --- | ---: |
-| actors the map's `init` rearranges | 7 |
+| actors the map's `init` rearranges | 6 |
 | actors it takes out of the picture | 2 |
 | actors it stops on a chosen frame | 2 |
 
@@ -131,7 +130,6 @@ Nothing. Every actor the file lists is in the picture.
 | `Scenery 9` | grown by (2, 2) |
 | `Scenery2 21` | stopped on frame 0 |
 | `Scenery2 22` | stopped on frame 0 |
-| `StaticBG 13` | moved to (263, -240), sent to the back |
 
 ### Taken out by the map's own code
 
@@ -150,12 +148,12 @@ An actor instance names an actor type and nothing else. The picture comes from t
 | --- | ---: |
 | named outright by the map's code | 15 |
 | named twice, because the call is conditional | 0 |
-| nothing names one, so the sprite's default is drawn | 1 |
+| nothing names one, so the sprite's default is drawn | 0 |
 | named something this actor's sprite has not got | 0 |
 
 | Actor | Drawn as |
 | --- | --- |
-| `StaticBG 13` | `6` |
+| `StaticBG 13` | `9bg.png` |
 | `Backgrounds 14` | `Plat27.png` |
 | `NPCs 10` | `Obol_Altar` |
 | `Scenery 3` | `DesAnv` |
@@ -202,7 +200,7 @@ Nothing. Every actor the file lists is in the picture.
 
 | | |
 | --- | ---: |
-| actors the map's `init` rearranges | 15 |
+| actors the map's `init` rearranges | 14 |
 | actors it takes out of the picture | 0 |
 | actors it stops on a chosen frame | 1 |
 
@@ -222,7 +220,6 @@ Nothing. Every actor the file lists is in the picture.
 | `Scenery2 15` | grown by (2, 2) |
 | `Scenery2 17` | grown by (2, 2) |
 | `Scenery2 19` | grown by (2, 2) |
-| `StaticBG 2` | sent to the back |
 
 ### Taken out by the map's own code
 
@@ -236,12 +233,12 @@ An actor instance names an actor type and nothing else. The picture comes from t
 | --- | ---: |
 | named outright by the map's code | 19 |
 | named twice, because the call is conditional | 0 |
-| nothing names one, so the sprite's default is drawn | 1 |
+| nothing names one, so the sprite's default is drawn | 0 |
 | named something this actor's sprite has not got | 0 |
 
 | Actor | Drawn as |
 | --- | --- |
-| `StaticBG 2` | `6` |
+| `StaticBG 2` | `16bg.png` |
 | `Backgrounds 1` | `Plat55.png` |
 | `NPCs 3` | `Hoggindaz` |
 | `Scenery 4` | `Chest` |
@@ -292,7 +289,7 @@ Nothing. Every actor the file lists is in the picture.
 
 | | |
 | --- | ---: |
-| actors the map's `init` rearranges | 16 |
+| actors the map's `init` rearranges | 15 |
 | actors it takes out of the picture | 0 |
 | actors it stops on a chosen frame | 0 |
 
@@ -313,7 +310,6 @@ Nothing. Every actor the file lists is in the picture.
 | `Scenery 7` | grown by (2, 2) |
 | `Scenery 8` | grown by (2, 2) |
 | `Scenery 9` | grown by (2, 2) |
-| `StaticBG 2` | sent to the back |
 
 ### Taken out by the map's own code
 
@@ -327,7 +323,7 @@ An actor instance names an actor type and nothing else. The picture comes from t
 | --- | ---: |
 | named outright by the map's code | 9 |
 | named twice, because the call is conditional | 10 |
-| nothing names one, so the sprite's default is drawn | 1 |
+| nothing names one, so the sprite's default is drawn | 0 |
 | named something this actor's sprite has not got | 0 |
 
 The conditional ones are drawn as the first candidate and the other is listed. Which it is depends on the state of the game:
@@ -345,7 +341,7 @@ The conditional ones are drawn as the first candidate and the other is listed. W
 
 | Actor | Drawn as |
 | --- | --- |
-| `StaticBG 2` | `6` |
+| `StaticBG 2` | `8bg.png` |
 | `Backgrounds 1` | `Plat106.png` |
 | `Scenery 14` | `PetNest` |
 | `Scenery 3` | `Kitchen` |
@@ -396,7 +392,7 @@ Nothing. Every actor the file lists is in the picture.
 
 | | |
 | --- | ---: |
-| actors the map's `init` rearranges | 4 |
+| actors the map's `init` rearranges | 3 |
 | actors it takes out of the picture | 0 |
 | actors it stops on a chosen frame | 1 |
 
@@ -405,7 +401,6 @@ Nothing. Every actor the file lists is in the picture.
 | `Scenery 3` | grown by (15.75, 1), stopped on frame 1 |
 | `Scenery 5` | grown by (2, 2) |
 | `Scenery2 14` | sent to the back |
-| `StaticBG 2` | sent to the back |
 
 ### Taken out by the map's own code
 
@@ -419,12 +414,12 @@ An actor instance names an actor type and nothing else. The picture comes from t
 | --- | ---: |
 | named outright by the map's code | 23 |
 | named twice, because the call is conditional | 0 |
-| nothing names one, so the sprite's default is drawn | 1 |
+| nothing names one, so the sprite's default is drawn | 0 |
 | named something this actor's sprite has not got | 0 |
 
 | Actor | Drawn as |
 | --- | --- |
-| `StaticBG 2` | `6` |
+| `StaticBG 2` | `24bg.png` |
 | `Backgrounds 1` | `Plat126.png` |
 | `Scenery2 14` | `Volcane` |
 | `Scenery 3` | `Waterline` |
@@ -479,7 +474,7 @@ Nothing. Every actor the file lists is in the picture.
 
 | | |
 | --- | ---: |
-| actors the map's `init` rearranges | 10 |
+| actors the map's `init` rearranges | 9 |
 | actors it takes out of the picture | 0 |
 | actors it stops on a chosen frame | 0 |
 
@@ -494,7 +489,6 @@ Nothing. Every actor the file lists is in the picture.
 | `Scenery2 20` | moved to (350, 769) |
 | `Scenery2 21` | moved to (390, 769) |
 | `Scenery2 24` | moved to (428, 769) |
-| `StaticBG 2` | moved to (0, 47), sent to the back |
 
 ### Taken out by the map's own code
 
@@ -508,12 +502,12 @@ An actor instance names an actor type and nothing else. The picture comes from t
 | --- | ---: |
 | named outright by the map's code | 18 |
 | named twice, because the call is conditional | 0 |
-| nothing names one, so the sprite's default is drawn | 1 |
+| nothing names one, so the sprite's default is drawn | 0 |
 | named something this actor's sprite has not got | 0 |
 
 | Actor | Drawn as |
 | --- | --- |
-| `StaticBG 2` | `6` |
+| `StaticBG 2` | `27bg.png` |
 | `Backgrounds 1` | `Plat153.png` |
 | `Scenery 5` | `Chest` |
 | `Scenery2 9` | `Compost` |
@@ -563,7 +557,7 @@ Nothing. Every actor the file lists is in the picture.
 
 | | |
 | --- | ---: |
-| actors the map's `init` rearranges | 3 |
+| actors the map's `init` rearranges | 2 |
 | actors it takes out of the picture | 0 |
 | actors it stops on a chosen frame | 0 |
 
@@ -571,7 +565,6 @@ Nothing. Every actor the file lists is in the picture.
 | --- | --- |
 | `Scenery 4` | grown by (2, 2) |
 | `Scenery3 3` | grown by (2, 2) |
-| `StaticBG 2` | moved to (0, -15), sent to the back |
 
 ### Taken out by the map's own code
 
@@ -585,12 +578,12 @@ An actor instance names an actor type and nothing else. The picture comes from t
 | --- | ---: |
 | named outright by the map's code | 15 |
 | named twice, because the call is conditional | 0 |
-| nothing names one, so the sprite's default is drawn | 1 |
+| nothing names one, so the sprite's default is drawn | 0 |
 | named something this actor's sprite has not got | 0 |
 
 | Actor | Drawn as |
 | --- | --- |
-| `StaticBG 2` | `6` |
+| `StaticBG 2` | `32bg.png` |
 | `Backgrounds 1` | `Plat179.png` |
 | `Scenery3 3` | `Shoppy7` |
 | `Scenery 4` | `Chest` |

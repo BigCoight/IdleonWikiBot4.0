@@ -92,6 +92,7 @@ from tree_sitter import Tree
 
 from idleonwikibot import paths
 from idleonwikibot.core.export.images import Source, from_pak
+from idleonwikibot.core.extract.errors import SectionNotFound
 from idleonwikibot.core.extract.locate import parse
 from idleonwikibot.core.extract.manifest import Asset, read_manifest
 from idleonwikibot.core.extract.maps import Actor, Map, read_map
@@ -103,9 +104,14 @@ from idleonwikibot.core.extract.mbs_resources import (
 )
 from idleonwikibot.core.extract.mbs_types import Typedefs, read_typedefs
 from idleonwikibot.core.extract.pak import Pak
+from idleonwikibot.core.extract.runner import load_section
 from idleonwikibot.core.extract.scene_code import (
+    Creation,
+    find_actor_growth,
+    find_map_backgrounds,
     find_scene_animations,
     find_scene_arrangement,
+    find_scene_creations,
     find_scene_platforms,
 )
 from idleonwikibot.core.sprites.grid import Grid
@@ -152,6 +158,17 @@ BANNER = (
 TERRAIN = "assets/data/Plat{number}.png"
 TERRAIN_ACTOR = "Backgrounds"
 
+#: The other hanger, and what it hangs. `StaticBG`'s own sprite is two
+#: pixels square; the sky, the far hills and the trees behind the ground are
+#: all in this one picture, and the map file mentions none of it.
+SKY = "assets/data/{number}bg.png"
+SKY_ACTOR = "StaticBG"
+
+#: The view the game shows at once, and the width past which `StaticBG`
+#: starts scrolling itself against it. Both are its behaviour's own numbers.
+VIEW_WIDTH = 960
+SCROLLS_PAST = 970
+
 
 @dataclass
 class Drawn:
@@ -186,6 +203,11 @@ class Drawn:
     regions: int = 0
     #: The terrain picture drawn behind everything, where the map named one.
     terrain: str = ""
+    #: The parallax picture hung on the map's `StaticBG`, where it has one.
+    sky: str = ""
+    #: ``actor type name -> how many of it the map's `init` created``.
+    #: Portals are almost all of these, and none of them is in the map file.
+    made: dict[str, int] = field(default_factory=dict)
 
     @property
     def settled(self) -> int:
@@ -193,7 +215,12 @@ class Drawn:
         return self.from_code - len(self.conditional)
 
 
-def render(found: Map, catalogue: Catalogue, read: Source) -> Drawn:
+def render(
+    found: Map,
+    catalogue: Catalogue,
+    read: Source,
+    growth: dict[int, tuple[float, float]] | None = None,
+) -> Drawn:
     """Draw one map.
 
     Args:
@@ -214,7 +241,11 @@ def render(found: Map, catalogue: Catalogue, read: Source) -> Drawn:
         ):
             drawn.backgrounds += 1
         for actor in _on_layer(found, layer.id):
-            _paste_actor(canvas, actor, catalogue, read, drawn, found.platform)
+            _paste_actor(
+                canvas, actor, catalogue, read, drawn, found.platform, found.background
+            )
+    for one in found.created:
+        _paste_created(canvas, one, catalogue, read, drawn, growth)
     _outline_regions(canvas, found, drawn)
     _label_actors(canvas, found)
     drawn.picture = _bannered(canvas)
@@ -293,12 +324,66 @@ def _paste_terrain(
     return True
 
 
+def _paste_sky(
+    canvas: Image.Image,
+    actor: Actor,
+    background: int | None,
+    read: Source,
+    drawn: Drawn,
+) -> bool:
+    """Hang a map's parallax picture where its ``StaticBG`` stands.
+
+    The same trick as the ground: the actor's own sprite is two pixels square
+    and the picture is attached to it as the map loads. Without it `zDesertaTown`
+    has a white sky -- it declares no background layer at all -- and
+    `ySnowaTown` has clouds and no mountains or conifers, both of which live in
+    `9bg.png` rather than in the layer the file does declare.
+    """
+    if actor.type_name != SKY_ACTOR or background is None:
+        return False
+    identifier = SKY.format(number=background)
+    picture = _picture(identifier, read)
+    if picture is None:
+        return False
+    # Where the actor puts itself once the camera is at the origin. Its
+    # `_event_Updating` sets `x = screenX - screenX / (sceneWidth - 960) * 240`,
+    # which is 0 at the left edge -- so a wide map's sky does not sit at the
+    # position the file gives it, and drawing it there leaves a bare strip down
+    # the left of `zDesertaTown`.
+    left = 0 if canvas.width > SCROLLS_PAST else round(actor.placed_x)
+    top = round(actor.placed_y)
+    # **The picture is 1200 wide against a map that can be 1600, and that is not
+    # a mistake in it.** It is a parallax layer sized for the 960-wide view and
+    # it slides as the player walks, so it covers every part of a wide map at
+    # some moment and no part of one at all moments. A picture of the whole map
+    # has to choose; repeating it shows what is behind each place, which is what
+    # somebody comparing this against the game is looking for.
+    for at in range(left, canvas.width, max(1, picture.width)):
+        canvas.alpha_composite(picture, (at, top))
+    drawn.sky = PurePosixPath(identifier).name
+    drawn.actors += 1
+    drawn.drawn_as[actor.name] = drawn.sky
+    return True
+
+
 def _paste_background(canvas: Image.Image, resource: int, read: Source) -> bool:
-    """Draw one image-background layer at the map's origin."""
+    """Draw one image-background layer, repeated across the map.
+
+    **A background is a tile, not a picture the size of the map.**
+    `ySnowaTown` is 1312 by 896 and its background is 600 by 540, so pasting it
+    once covers under half the width and leaves the rest empty -- which reads as
+    a map whose sky failed to load rather than as one drawn wrong. The game
+    repeats it, and so does this.
+
+    Where the tile is as large as the map, which is the common case, the loop
+    runs once and this is what it always was.
+    """
     picture = _picture(f"assets/graphics/1x/background-{resource}-0.png", read)
     if picture is None:
         return False
-    canvas.alpha_composite(picture, (0, 0))
+    for top in range(0, canvas.height, max(1, picture.height)):
+        for left in range(0, canvas.width, max(1, picture.width)):
+            canvas.alpha_composite(picture, (left, top))
     return True
 
 
@@ -309,9 +394,12 @@ def _paste_actor(
     read: Source,
     drawn: Drawn,
     platform: int | None,
+    background: int | None = None,
 ) -> None:
-    """Draw one actor: the ground, what its code names, or its sprite's default."""
+    """Draw one actor: the sky, the ground, what its code names, or a default."""
     if _paste_terrain(canvas, actor, platform, read, drawn):
+        return
+    if _paste_sky(canvas, actor, background, read, drawn):
         return
     if not actor.visible:
         # Hidden or recycled as the map loads. Named rather than dropped: an
@@ -426,6 +514,58 @@ def _describe(actor: Actor) -> str:
     if one.to_front:
         said.append("brought to the front")
     return ", ".join(said)
+
+
+def _paste_created(
+    canvas: Image.Image,
+    one: Creation,
+    catalogue: Catalogue,
+    read: Source,
+    drawn: Drawn,
+    growth: dict[int, tuple[float, float]] | None,
+) -> None:
+    """Draw one actor the map's ``init`` made rather than its file placed.
+
+    Nothing names an animation for these -- the call states a type and a place
+    and no more -- so each is drawn as its sprite's declared default, which is
+    what the engine starts it on. Their type's own growth still applies: a
+    `Portal` gives itself ``growTo(-1, 1)``, which is a flip.
+
+    Drawn after everything the file places, because the map makes them while it
+    loads and this cannot know which layer they land on. That is a choice and it
+    is the one that shows them; a portal behind the ground would be a picture
+    that says the map has no way out of it.
+    """
+    art = catalogue.art().get(one.type_id)
+    sprite = catalogue.sprites.get(art.sprite_id or -1) if art else None
+    if art is None or sprite is None:
+        return
+    animation = sprite.animation(sprite.default_animation)
+    if animation is None:
+        return
+    sheet = _picture(f"assets/graphics/1x/sprite-{sprite.id}-{animation.id}.png", read)
+    if sheet is None:
+        return
+    boxes = Grid(animation.across, animation.down).boxes(sheet.size, animation.frames)
+    if not boxes:
+        return
+    frame = sheet.crop(boxes[0])
+    width, height = frame.width, frame.height
+    grow_x, grow_y = (growth or {}).get(one.type_id, (1.0, 1.0))
+    if abs(grow_x) != 1.0 or abs(grow_y) != 1.0:
+        frame = frame.resize(
+            (max(1, round(width * abs(grow_x))), max(1, round(height * abs(grow_y))))
+        )
+    if grow_x < 0:
+        frame = frame.transpose(Image.Transpose.FLIP_LEFT_RIGHT)
+    if grow_y < 0:
+        frame = frame.transpose(Image.Transpose.FLIP_TOP_BOTTOM)
+    # The animation shown is the default, so its origin is the default's and the
+    # two origin terms of the placement rule cancel.
+    left = one.x - (abs(grow_x) - 1) * width / 2
+    top = one.y - (abs(grow_y) - 1) * height / 2
+    canvas.alpha_composite(frame, (round(left), round(top)))
+    drawn.made[art.name] = drawn.made.get(art.name, 0) + 1
 
 
 def _chosen(sprite: Sprite, actor: Actor, drawn: Drawn) -> Animation | None:
@@ -681,14 +821,15 @@ def main(argv: list[str] | None = None) -> int:
     tree = parse(source)
     typedefs = read_typedefs(tree)
     catalogue = read_catalogue(_packed(assets, pak, "resources.mbs"), typedefs)
+    growth = find_actor_growth(tree)
     wanted = [one.strip() for one in arguments.map.split(",") if one.strip()]
-    maps = _maps_named(assets, pak, typedefs, catalogue, tree, wanted)
+    maps = _maps_named(assets, pak, typedefs, catalogue, tree, wanted, entry.label)
 
     read = from_pak(pak, assets)
     arguments.pictures.mkdir(parents=True, exist_ok=True)
     drawings = []
     for found in maps:
-        drawn = render(found, catalogue, read)
+        drawn = render(found, catalogue, read, growth)
         picture = arguments.pictures / f"{found.name}.png"
         drawn.picture.save(picture)
         drawings.append((found, drawn, picture))
@@ -721,6 +862,33 @@ def _entry(archive: Archive, label: str) -> VersionEntry:
     return entries[-1]
 
 
+def _by_name(backgrounds: dict[int, int], version: str) -> dict[str, int]:
+    """Re-key the parallax pictures from the game's map number to the map's name.
+
+    The behaviour tests ``CurrentMap``, which is a **different numbering from
+    the scene id**: `GrasslandaTown` is scene 3 and map 0, `ySnowaTown` is scene
+    53 and map 100. `MapName` is that numbering, one name per position, so the
+    translation is a lookup rather than a guess -- and keying by the scene id
+    instead silently draws the desert sky over the snow, which is what it did
+    before this said so.
+
+    Returns:
+        Empty where `MapName` has not been extracted for this build. The sky is
+        then left out and the page says so, rather than a wrong one drawn.
+    """
+    try:
+        names = load_section("MapName", version, paths.SECTIONS_ROOT)
+    except SectionNotFound:
+        return {}
+    if not isinstance(names, list):
+        return {}
+    return {
+        str(one): backgrounds[index]
+        for index, one in enumerate(names)
+        if index in backgrounds
+    }
+
+
 def _maps_named(
     assets: list[Asset],
     pak: Pak,
@@ -728,6 +896,7 @@ def _maps_named(
     catalogue: Catalogue,
     tree: Tree,
     wanted: list[str],
+    version: str,
 ) -> list[Map]:
     """The maps with these names, in the order they were asked for.
 
@@ -741,6 +910,9 @@ def _maps_named(
     shown = find_scene_animations(tree)
     platforms = find_scene_platforms(tree)
     arranged = find_scene_arrangement(tree)
+    growth = find_actor_growth(tree)
+    creations = find_scene_creations(tree)
+    backgrounds = _by_name(find_map_backgrounds(tree), version)
     found: dict[str, Map] = {}
     for asset in assets:
         name = asset.name
@@ -748,7 +920,17 @@ def _maps_named(
             continue
         if not name.removeprefix("scene-").isdigit():
             continue
-        one = read_map(pak.read(asset), typedefs, art, shown, platforms, arranged)
+        one = read_map(
+            pak.read(asset),
+            typedefs,
+            art,
+            shown,
+            platforms,
+            arranged,
+            growth,
+            creations,
+            backgrounds,
+        )
         found[one.name] = one
     missing = [one for one in wanted if one not in found]
     if missing:

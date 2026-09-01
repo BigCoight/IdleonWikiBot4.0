@@ -5,8 +5,12 @@ from __future__ import annotations
 from idleonwikibot.core.extract.locate import parse
 from idleonwikibot.core.extract.scene_code import (
     Arrangement,
+    Creation,
+    find_actor_growth,
+    find_map_backgrounds,
     find_scene_animations,
     find_scene_arrangement,
+    find_scene_creations,
     find_scene_platforms,
 )
 
@@ -233,3 +237,56 @@ def test_a_value_the_game_works_out_while_it_runs_is_refused() -> None:
         scene("Hs", 3, 'c.getActor(2).setZIndex(a.engine.getGameAttribute("O")[0].getZIndex())')
     )
     assert arranged(source) == {}
+
+
+def actor_behaviour(alias: str, type_id: int, statements: str) -> str:
+    """One actor type's own behaviour. The number is the actor **type's** id."""
+    return (
+        f'{alias}.__name__="scripts.ActorEvents_{type_id}",'
+        f"{alias}.prototype=E(ua.prototype,{{init:function(){{{statements}}}}});"
+    )
+
+
+def test_an_actor_type_that_resizes_itself_is_read() -> None:
+    # The NPCs double themselves in their own behaviour, which is why they come
+    # out half size in a picture built from the map file and the scene alone.
+    source = bundle(actor_behaviour("Vl", 83, "this.actor.growTo(2,2,.01,t.linear)"))
+    assert find_actor_growth(parse(source)) == {83: (2.0, 2.0)}
+
+
+def test_a_type_that_resizes_itself_several_ways_is_refused() -> None:
+    # Sixteen of the nineteen do this and which one runs depends on state that
+    # cannot be seen here. A plausible size is worse than none.
+    source = bundle(
+        actor_behaviour("Vl", 358, "this.actor.growTo(2,2,0),this.actor.growTo(3,3,0)")
+    )
+    assert find_actor_growth(parse(source)) == {}
+
+
+def test_a_map_takes_its_parallax_picture_from_its_group() -> None:
+    # `_AllMapsForAnimationX[i]` holding the map means `<i>bg.png` is its sky,
+    # so the group's position is the number in the filename.
+    source = bundle(
+        actor_behaviour(
+            "Bi",
+            81,
+            "this._DummyList=[],this._DummyList.push(6),this._DummyList.push(7),"
+            "this._AllMapsForAnimationX.push(this._DummyList),"
+            "this._DummyList=[],this._DummyList.push(50),"
+            "this._AllMapsForAnimationX.push(this._DummyList)",
+        )
+    )
+    assert find_map_backgrounds(parse(source)) == {6: 0, 7: 0, 50: 1}
+
+
+def test_a_created_actor_is_read_where_it_states_its_place() -> None:
+    # 2 portals are placed across every map file and 303 are made this way.
+    source = bundle(scene("Hs", 3, "c.createRecycledActor(c.getActorType(47),288,316,0)"))
+    assert find_scene_creations(parse(source)) == {3: (Creation(type_id=47, x=288.0, y=316.0),)}
+
+
+def test_a_created_actor_whose_place_is_worked_out_is_refused() -> None:
+    source = bundle(
+        scene("Hs", 3, "c.createRecycledActor(c.getActorType(47),this._X,316,0)")
+    )
+    assert find_scene_creations(parse(source)) == {}

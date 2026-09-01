@@ -80,6 +80,11 @@ from idleonwikibot.core.extract.locate import find_module_aliases
 #: How the bundle names a map's own behaviour.
 SCENE_PREFIX = "scripts.SceneEvents_"
 
+#: How it names an actor type's own behaviour. The number is the **actor type's
+#: id**, so `scripts.ActorEvents_83` belongs to the type `resources.mbs` calls
+#: `NPCs`.
+ACTOR_PREFIX = "scripts.ActorEvents_"
+
 #: The handler that runs once as the map loads. Everything else is animation.
 INIT = "init"
 
@@ -109,6 +114,10 @@ ARRANGING: dict[str, int] = {
 #: node of a 25 MB bundle.
 GET_ACTOR = b"getActor"
 SET_ANIMATION = b"setAnimation"
+CREATE_ACTOR = b"createRecycledActor"
+GET_ACTOR_TYPE = b"getActorType"
+GROW_TO = b"growTo"
+PUSH = b"push"
 GET_ATTRIBUTE = b"getGameAttribute"
 PROTOTYPE = b"prototype"
 
@@ -121,6 +130,16 @@ PLATFORM_SLOT = 1
 #: ``PlatE<n>`` for an event and a ``Plat144_<x>`` for one map with a variant,
 #: and neither is what a map is normally drawn on.
 PLATFORM_IMAGE = "Plat{number}.png"
+
+#: The actor type whose behaviour hangs a map's parallax picture, and the
+#: two lists it builds the map groups in. Its own sprite is two pixels
+#: square: like `Backgrounds`, it is something to hang a picture on.
+STATIC_BACKGROUND = 81
+HOLDER = "_DummyList"
+GROUPS = "_AllMapsForAnimationX"
+
+#: What that behaviour makes of the group's position.
+BACKGROUND_IMAGE = "{number}bg.png"
 
 
 def find_scene_animations(tree: Tree) -> dict[int, dict[int, tuple[str, ...]]]:
@@ -256,6 +275,219 @@ def find_scene_arrangement(tree: Tree) -> dict[int, dict[int, Arrangement]]:
                 one = found.setdefault(scene_id, {}).setdefault(instance, Arrangement())
                 _arrange(one, method, values, at, sure)
                 break
+    return found
+
+
+def find_map_backgrounds(tree: Tree) -> dict[int, int]:
+    """``map id -> the number of the parallax picture drawn behind it``.
+
+    A map's sky is a third source again, and it is not in the map file, not in a
+    background layer, and not in any sprite. ``StaticBG``'s own sprite is two
+    pixels square -- it is a hanger, exactly as ``Backgrounds`` is for the
+    ground -- and its behaviour attaches the real picture::
+
+        this._ImgInst = addImgInst(i + "bg.png")
+
+    where ``i`` is which group of maps this one falls in. The behaviour builds
+    those groups a push at a time as it starts::
+
+        _DummyList.push(6), _DummyList.push(7), _DummyList.push(10),
+        _AllMapsForAnimationX.push(_DummyList)
+
+    so the group's **position** is the number in the filename: maps 6, 7 and 10
+    are drawn on ``0bg.png``. The game ships 46 of them.
+
+    Without this a map has clouds and nothing else -- `ySnowaTown`'s declared
+    background is sky alone, and its mountains and conifers are all in `35bg.png`
+    -- and `zDesertaTown` declares no background layer at all, so it comes out
+    with a white sky.
+
+    Returns:
+        Only maps named in a group written out as literals. One group is pushed
+        at a computed index and the map in it is left out rather than guessed.
+    """
+    found: dict[int, int] = {}
+    bodies = [one for one in _actor_bodies(tree) if one[0] == STATIC_BACKGROUND]
+    if not bodies:
+        return found
+    _, start, end = bodies[0]
+    holding: list[int] = []
+    groups = 0
+    for at, owner, value in sorted(_pushes(tree)):
+        if not start <= at < end:
+            continue
+        if owner.endswith(GROUPS):
+            for one in holding:
+                found.setdefault(one, groups)
+            holding = []
+            groups += 1
+        elif owner.endswith(HOLDER) and value is not None:
+            holding.append(value)
+    return found
+
+
+def _pushes(tree: Tree) -> list[tuple[int, str, int | None]]:
+    """Every ``<something>.push(<x>)``, with where it was and its number."""
+    found: list[tuple[int, str, int | None]] = []
+    stack: list[Node] = [tree.root_node]
+    while stack:
+        node = stack.pop()
+        if node.type == "call_expression":
+            function = node.child_by_field_name("function")
+            if function is not None and function.type == "member_expression":
+                name = function.child_by_field_name("property")
+                subject = function.child_by_field_name("object")
+                if name is not None and name.text == PUSH and subject is not None:
+                    arguments = _arguments(node)
+                    value = None
+                    if len(arguments) == 1 and arguments[0].type == "number":
+                        text = _text(arguments[0])
+                        value = int(text) if text.isdigit() else None
+                    found.append((node.start_byte, _text(subject), value))
+        stack.extend(node.children)
+    return found
+
+
+@dataclass(frozen=True)
+class Creation:
+    """One actor a map's ``init`` makes that its file never placed."""
+
+    #: The actor type, as ``resources.mbs`` numbers it.
+    type_id: int
+    x: float
+    y: float
+
+
+def find_scene_creations(tree: Tree) -> dict[int, tuple[Creation, ...]]:
+    """``scene id -> the actors its ``init`` creates at a stated place``.
+
+    A map file lists what the editor put on the map, and the game adds to it as
+    the map loads::
+
+        c.createRecycledActor(c.getActorType(47), 288, 316, 0)
+
+    Type 47 is `Portal`, and **2 portals are placed across all 161 map files
+    while 303 are created this way across 153 maps** -- so a picture built from
+    the file alone has no way out of the map in it. There are 1,719 such calls
+    in all, 1,608 of them in ``init``.
+
+    Only calls that state their position as a literal are read: the rest put the
+    actor where the game works out at run time, and a plausible position is
+    worse than an absent one. Only ``init``, for the same reason the arranging
+    calls are, and only unconditional ones -- an event portal that appears in
+    one state should not be drawn as though it were always there.
+    """
+    found: dict[int, list[Creation]] = {}
+    scenes = _scene_bodies(tree)
+    for at, one in sorted(_creations(tree)):
+        for scene_id, start, end in scenes:
+            if start <= at < end:
+                found.setdefault(scene_id, []).append(one)
+                break
+    return {scene: tuple(made) for scene, made in found.items() if made}
+
+
+def _creations(tree: Tree) -> list[tuple[int, Creation]]:
+    """Every literal ``createRecycledActor`` in a scene's ``init``."""
+    found: list[tuple[int, Creation]] = []
+    stack: list[Node] = [tree.root_node]
+    while stack:
+        node = stack.pop()
+        if node.type == "call_expression":
+            function = node.child_by_field_name("function")
+            if function is not None and function.type == "member_expression":
+                name = function.child_by_field_name("property")
+                if name is not None and name.text == CREATE_ACTOR:
+                    one = _one_creation(node)
+                    if one is not None:
+                        found.append((node.start_byte, one))
+        stack.extend(node.children)
+    return found
+
+
+def _one_creation(node: Node) -> Creation | None:
+    """``createRecycledActor(getActorType(<n>), <x>, <y>, ...)``, or ``None``."""
+    arguments = _arguments(node)
+    if len(arguments) < 3:
+        return None
+    which = arguments[0]
+    if which.type != "call_expression":
+        return None
+    inner = which.child_by_field_name("function")
+    if inner is None or inner.type != "member_expression":
+        return None
+    named = inner.child_by_field_name("property")
+    if named is None or named.text != GET_ACTOR_TYPE:
+        return None
+    got = _arguments(which)
+    if len(got) != 1 or got[0].type != "number":
+        return None
+    x, y = _number(arguments[1]), _number(arguments[2])
+    if x is None or y is None:
+        return None
+    if _handler(node) != INIT or not _unconditional(node):
+        return None
+    return Creation(type_id=int(_text(got[0])), x=x, y=y)
+
+
+def find_actor_growth(tree: Tree) -> dict[int, tuple[float, float]]:
+    """``actor type id -> the size every actor of that type gives itself``.
+
+    A map's ``init`` is not the only thing that resizes an actor. An actor type's
+    own behaviour does it too, to every instance of itself in every map::
+
+        "Secretkeeper" != this._NPCname && this.actor.growTo(2, 2, .01, t.linear)
+
+    That is the NPCs, and it is why they come out half size in a picture built
+    from the map file and the scene code alone. It was found by measurement
+    before it was found in the bundle: of thirteen actors located in five
+    screenshots not one was an NPC, and searching again at twice the size put
+    `Grasslands_Gary` at 5.4 error against 50.1.
+
+    **Only a behaviour that resizes itself exactly once is read.** Sixteen of the
+    nineteen that grow themselves do it several times over -- `Scenery2` has
+    twenty-nine such calls with seven distinct factors -- and which one runs
+    depends on state this cannot see. Three are unambiguous, and a guess at the
+    other sixteen would be a plausible size, which is worse than none.
+
+    Returns:
+        Only those three. A type absent from the mapping is one whose own
+        behaviour says nothing this can act on.
+    """
+    per: dict[int, list[tuple[float, float]]] = {}
+    bodies = _actor_bodies(tree)
+    for at, factors in sorted(_self_growth(tree)):
+        for type_id, start, end in bodies:
+            if start <= at < end:
+                per.setdefault(type_id, []).append(factors)
+                break
+    return {one: got[0] for one, got in per.items() if len(got) == 1}
+
+
+def _self_growth(tree: Tree) -> list[tuple[int, tuple[float, float]]]:
+    """Every ``this.actor.growTo(<number>, <number>, ...)``, with where it was."""
+    found: list[tuple[int, tuple[float, float]]] = []
+    stack: list[Node] = [tree.root_node]
+    while stack:
+        node = stack.pop()
+        if node.type == "call_expression":
+            function = node.child_by_field_name("function")
+            if function is not None and function.type == "member_expression":
+                name = function.child_by_field_name("property")
+                subject = function.child_by_field_name("object")
+                if (
+                    name is not None
+                    and name.text == GROW_TO
+                    and subject is not None
+                    and _text(subject).endswith(".actor")
+                ):
+                    arguments = _arguments(node)
+                    if len(arguments) >= 2:
+                        across = _number(arguments[0])
+                        down = _number(arguments[1])
+                        if across is not None and down is not None:
+                            found.append((node.start_byte, (across, down)))
+        stack.extend(node.children)
     return found
 
 
@@ -428,10 +660,26 @@ def _scene_bodies(tree: Tree) -> list[tuple[int, int, int]]:
     scene's event handlers live. Taken as a byte span rather than as a node so a
     call can be placed by a comparison rather than by walking upwards.
     """
+    return _bodies(tree, SCENE_PREFIX)
+
+
+def _actor_bodies(tree: Tree) -> list[tuple[int, int, int]]:
+    """``(actor type id, first byte, last byte)`` for every actor behaviour.
+
+    The number in ``scripts.ActorEvents_83`` is the **actor type's** id, the one
+    ``resources.mbs`` gives a name and a sprite to -- not the ``eventSnippetID``
+    the type also carries, which for the NPCs is 27 and names nothing in the
+    bundle.
+    """
+    return _bodies(tree, ACTOR_PREFIX)
+
+
+def _bodies(tree: Tree, prefix: str) -> list[tuple[int, int, int]]:
+    """``(id, first byte, last byte)`` for every behaviour of one kind."""
     aliases = {
-        alias: int(name.removeprefix(SCENE_PREFIX))
+        alias: int(name.removeprefix(prefix))
         for alias, name in find_module_aliases(tree).items()
-        if name.startswith(SCENE_PREFIX) and name.removeprefix(SCENE_PREFIX).isdigit()
+        if name.startswith(prefix) and name.removeprefix(prefix).isdigit()
     }
     found: list[tuple[int, int, int]] = []
     stack: list[Node] = [tree.root_node]
