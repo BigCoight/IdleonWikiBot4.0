@@ -475,3 +475,18 @@ sample = ["60", "61", "62"]
 index = 113
 name = "equipment_sets_display_order"
 sample = ["COPPER_SET", "IRON_SET", "AMAROK_SET"]
+
+[[entry]]
+index = 99
+name = "killroy_rooms_w6"
+sample = ["vSpiritA1", "vSpiritA2", "vSpiritA3"]
+
+[[entry]]
+index = 101
+name = "ninja_knowledge_desc"
+sample = ["Gemstone_Ninja_Knowledge_{_+30%_DROP_RATE", "New_Gold_Charms_added_{_+10%_ALL_STAT", "Bargain_Ninja_Knowledge_{_+5_All_Talent_LV"]
+
+[[entry]]
+index = 102
+name = "ninja_upgrade_bonus_desc"
+sample = ["{}%_Stealth_@_for_all_Ninjas", "{}%_Jade_@_Gain", "{}%_Damage_@_to_Doors"]

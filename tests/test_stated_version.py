@@ -8,6 +8,7 @@ filename and a store page and nothing else.
 
 from __future__ import annotations
 
+import ast
 import json
 from pathlib import Path
 
@@ -201,3 +202,104 @@ class TestACaptureWithNoName:
             json.dumps([["Summer_Event_v1.19"]]), encoding="utf-8"
         )
         assert check_stated_version("recovered", tmp_path / "sections", None) == "1.19"
+
+
+class TestNothingReadsTheSectionByRowNumber:
+    """The invariant behind "found by shape, never by position".
+
+    The banner sits at row 61 of 115 today and moves whenever the developer adds
+    a row above it. A name for a row is not a licence to index by position: the
+    two modules that hold the whole section and pick something out of it must
+    reach it by pattern or by key, never by a row number written into the code.
+    """
+
+    #: The modules that hold the whole of `RANDOlist` and choose from it. A
+    #: repository reading fixed *columns* of one row is a different thing and is
+    #: not listed -- `EquipmentSetRepo`'s `meta[0]` is a column of a row it was
+    #: handed, not a row of the section.
+    HOLDERS = (
+        "idleonwikibot/core/store/stated_version.py",
+        "idleonwikibot/repos/misc/rando_list_repo.py",
+    )
+
+    @pytest.mark.parametrize("module", HOLDERS)
+    def test_it_subscripts_no_row_by_a_literal_number(self, module: str) -> None:
+        # A row number written into either of these is the failure the whole
+        # module docstring exists to prevent: it keeps working until the day the
+        # developer inserts a row, and then reports the wrong build's version
+        # under the right label. Checked on the syntax tree rather than by
+        # reading the text, so a number split across lines cannot hide.
+        source = Path(module).read_text(encoding="utf-8")
+        literal_indexes = [
+            node.slice.value
+            for node in ast.walk(ast.parse(source))
+            if isinstance(node, ast.Subscript)
+            and isinstance(node.slice, ast.Constant)
+            and isinstance(node.slice.value, int)
+            and not isinstance(node.slice.value, bool)
+        ]
+        assert not literal_indexes, (
+            f"{module} indexes something by the literal row number(s) "
+            f"{literal_indexes}. This section is read by pattern or by key."
+        )
+
+
+@pytest.mark.archive
+class TestAcrossEveryArchivedCapture:
+    def test_the_banner_is_found_in_every_capture_that_carries_one(self) -> None:
+        # The route's whole worth is on builds recovered from Steam, where the
+        # only other evidence is a filename. A regression here would show up as
+        # a `None` that reads as "this build states nothing", which is a real
+        # answer and so would not look like a fault.
+        captures = _archived_rando_lists()
+        if not captures:
+            pytest.skip("no capture on this machine holds the list this reads")
+        silent = [label for label, rows in captures if not stated_versions(rows)]
+        assert not silent, f"{len(silent)} captures state no version: {silent}"
+
+    def test_every_capture_states_exactly_one_version(self) -> None:
+        # Two matches would mean the pattern has caught something that is not a
+        # release banner, and `stated_version` returns the first -- a coin toss
+        # that would look like a confident answer.
+        captures = _archived_rando_lists()
+        if not captures:
+            pytest.skip("no capture on this machine holds the list this reads")
+        many = {
+            label: found
+            for label, rows in captures
+            if len(found := stated_versions(rows)) != 1
+        }
+        assert not many, f"captures stating other than one version: {many}"
+
+    def test_the_captures_are_actually_being_read(self) -> None:
+        # Both checks above pass on an empty list, which is what a changed
+        # export key would produce: the archive would look clean because nothing
+        # in it was opened.
+        assert len(_archived_rando_lists()) > 40
+
+
+def _archived_rando_lists() -> list[tuple[str, list[list[str]]]]:
+    """Every archived capture's copy of the list the banner lives in.
+
+    Read out of each capture's exported repositories rather than a section file:
+    the archive keeps what was published for a build, and that is what is still
+    there years after the bundle it came from stopped being downloadable.
+    """
+    found: list[tuple[str, list[list[str]]]] = []
+    for data_file in sorted(Path("archive").glob("*/data.json")):
+        data = json.loads(data_file.read_text(encoding="utf-8"))
+        key = next((k for k in data if k.endswith("RandoListRepo")), None)
+        if key is None:
+            continue
+        entries = data[key]
+        rows = entries.values() if isinstance(entries, dict) else entries
+        manifest = json.loads(
+            (data_file.parent / "manifest.json").read_text(encoding="utf-8")
+        )
+        found.append(
+            (
+                str(manifest.get("extracted_as", data_file.parent.name)),
+                [list(entry.get("elements", [])) for entry in rows],
+            )
+        )
+    return found

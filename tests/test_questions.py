@@ -453,3 +453,96 @@ def test_one_table_asks_on_one_line(project: Path) -> None:
     mine = next(line for line in bullets if line.startswith(f"- {many.table}"))
     for column in many.columns:
         assert str(column.column) in mine
+
+
+# ----------------------------------------------------------------------
+# entries no route reaches
+
+
+def randolist_stores(project: Path, *, tables: str = "", indexes: str = "") -> None:
+    """Both stores that can name a `RANDOlist` entry, as a test wants them.
+
+    Both are always written, and the section-index one is written even to clear
+    it: the fixture copies the real overrides, which already name several
+    `RANDOlist` entries, so a test that does not say otherwise is checking those
+    rather than its own rows. And an absent file is not the empty case -- `load`
+    treats a missing override as a broken checkout and raises, deliberately.
+    """
+    write_toml(project / "overrides/tables/randolist.toml", tables)
+    write_toml(project / "overrides/names/section_indexes/RANDOlist.toml", indexes)
+    overrides.forget_everything_read()
+
+
+def test_an_entry_of_numbers_nothing_reads_is_asked_about_with_its_values(
+    project: Path,
+) -> None:
+    write_section(project, "RANDOlist", [["a", "b"], [3600, 7200, 14400]])
+    randolist_stores(project)
+    (project / "reports/unknown-indexes.md").write_text("", encoding="utf-8")
+    found = questions.unreached_rows("1.19", {"RANDOlist"})
+    assert [(e.section, e.index, e.width) for e in found] == [("RANDOlist", 1, 3)]
+    rendered = "\n".join(questions._unreached_row_question(found))
+    # The values are the question here, unlike question 2 where the address is.
+    # An entry nothing reads cannot be answered from its address alone.
+    assert "3600, 7200, 14400" in rendered
+
+
+def test_an_entry_of_words_is_not_asked_about_because_it_says_what_it_is(
+    project: Path,
+) -> None:
+    # Bounding the question to entries of numbers is what keeps it answerable:
+    # unread, unnamed ragged entries number 1,482 and the ones that cannot name
+    # themselves 68. An entry full of words is unfinished work here, not a
+    # question for the person who wrote the game.
+    write_section(project, "RANDOlist", [["Pebble_Cove", "Sedimeadow"]])
+    randolist_stores(project)
+    (project / "reports/unknown-indexes.md").write_text("", encoding="utf-8")
+    assert questions.unreached_rows("1.19", {"RANDOlist"}) == []
+
+
+def test_an_entry_named_in_the_second_store_is_not_asked_about(project: Path) -> None:
+    # `RANDOlist` entry names live in `overrides/tables/randolist.toml`, not in
+    # the section-index files. A finder reading only the section-index files
+    # asks about 31 entries of this one section that already have an answer,
+    # and every one of those wastes the reader's attention on settled ground.
+    write_section(project, "RANDOlist", [[1, 2, 3]])
+    randolist_stores(
+        project,
+        tables='[[entry]]\nindex = 0\nname = "cog_lv_req"\nsample = ["1", "2"]\n',
+    )
+    (project / "reports/unknown-indexes.md").write_text("", encoding="utf-8")
+    assert questions.unreached_rows("1.19", {"RANDOlist"}) == []
+
+
+def test_an_entry_something_reads_is_left_to_the_address_question(
+    project: Path,
+) -> None:
+    # Two questions, not one. An entry the game reads is asked by address and
+    # width; this asks only about entries nothing reads, so the same entry must
+    # never appear in both.
+    write_section(project, "RANDOlist", [[1, 2, 3]])
+    randolist_stores(project)
+    (project / "reports/unknown-indexes.md").write_text(
+        "| `RANDOlist` | 0 | read, but by nothing that carries a name | 4 |\n",
+        encoding="utf-8",
+    )
+    assert questions.unreached_rows("1.19", {"RANDOlist"}) == []
+
+
+def test_a_number_the_game_spelled_as_text_still_counts_as_a_number(
+    project: Path,
+) -> None:
+    # The extractor yields `.20` and `-1` as strings. Treating those as words
+    # would call a ladder of rates self-describing and drop it from the
+    # question, which is the one place it could have been answered.
+    write_section(project, "RANDOlist", [["1", ".20", "-1"]])
+    randolist_stores(project)
+    (project / "reports/unknown-indexes.md").write_text("", encoding="utf-8")
+    assert [e.index for e in questions.unreached_rows("1.19", {"RANDOlist"})] == [0]
+
+
+def test_the_unreached_question_uses_no_vocabulary_of_this_project() -> None:
+    rows = [questions.UnreachedRow("RANDOlist", 88, [6, 7, 5])]
+    assert not questions.check_vocabulary(
+        "\n".join(questions._unreached_row_question(rows))
+    )
