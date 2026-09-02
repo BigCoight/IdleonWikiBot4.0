@@ -1,17 +1,17 @@
 # Where a thing comes from -- 1.20d
 
-**49 repositories name an item id, and 25 of them are not saying where it comes from.** That is what the tables below are for: a repository listed as a mention is one somebody has opened and decided about, which is the only thing that stops the next reader mining the art catalogue for drop chances.
+**50 repositories name an item id, and 25 of them are not saying where it comes from.** That is what the tables below are for: a repository listed as a mention is one somebody has opened and decided about, which is the only thing that stops the next reader mining the art catalogue for drop chances.
 
 ## Coverage
 
 | | |
 | --- | ---: |
 | items | 2461 |
-| with a source | 1729 |
-| **with no source** | **732** |
-| of those, placeholders | 62 |
-| **genuinely unaccounted** | **670** |
-| **with no recorded use** | **1853** |
+| with a source | 1887 |
+| **with no source** | **574** |
+| of those, placeholders | 47 |
+| **genuinely unaccounted** | **527** |
+| **with no recorded use** | **1848** |
 
 ## Sources
 
@@ -19,6 +19,7 @@
 | --- | ---: | --- | --- |
 | `EnemyRepo` | 693 | `drops.drops[].item` | the same drops, joined onto the enemy |
 | `EnemyTableRepo` | 693 | `drops[].item` | a monster's own drop list -- already SourceRepo's Drop route |
+| `CodeGrantRepo` | 294 | `<key>` | the row is an item the bundle's own code hands over, with the call that hands it |
 | `DropTableRepo` | 161 | `drops[].item` | a shared drop table -- reaches DetDrops, NOT SourceRepo |
 | `TaskUnlocksRepo` | 161 | `tiers[][].item` | a world's task tiers hand the item over |
 | `VendorRepo` | 136 | `stock[].item` | the shop sells it |
@@ -84,21 +85,15 @@
 
 ## The residue
 
-**670 items have no source and are not placeholders.** They are published rather than filled: a source nobody can trace to a route is worse than none. The first 25, alphabetically:
+**527 items have no source and are not placeholders.** They are published rather than filled: a source nobody can trace to a route is worse than none. The first 25, alphabetically:
 
 - `AlienTreetutorial`
 - `Bits`
-- `Bone0`
-- `Bone1`
-- `Bone2`
-- `Bone3`
 - `Bug11`
 - `Bug14`
 - `Bug15`
 - `Bug2`
-- `Cash`
 - `CatchingNet1`
-- `CaveGoldPiece`
 - `ClamPearl1`
 - `ClassSwapB`
 - `Coral6`
@@ -111,4 +106,10 @@
 - `Critter3A`
 - `Critter4A`
 - `Critter5A`
+- `Critter6A`
+- `Critter7A`
+- `Critter8A`
+- `Critter9A`
+- `Crystal3`
+- `Crystal4`
 
