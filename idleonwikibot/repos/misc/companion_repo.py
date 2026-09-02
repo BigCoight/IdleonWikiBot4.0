@@ -2,10 +2,16 @@
 
 from __future__ import annotations
 
+import math
+
 from idleonwikibot.models.misc.companion import Companion
 from idleonwikibot.models.misc.companion_pool import CompanionPool
 from idleonwikibot.repos.base import Repository
 from idleonwikibot.repos.misc.companion_bundle_repo import CompanionBundleRepo
+from idleonwikibot.repos.misc.companion_legacy_odds_repo import (
+    ONLY,
+    CompanionLegacyOddsRepo,
+)
 from idleonwikibot.repos.misc.companion_odds_repo import CompanionOddsRepo
 from idleonwikibot.repos.misc.companion_pool_repo import CompanionPoolRepo
 from idleonwikibot.repos.names import NameSource
@@ -37,6 +43,7 @@ class CompanionRepo(Repository[Companion]):
     pools: CompanionPoolRepo
     bundles: CompanionBundleRepo
     odds: CompanionOddsRepo
+    legacy_odds: CompanionLegacyOddsRepo
 
     def build(self) -> None:
         for index, raw in enumerate(self.section()):
@@ -68,20 +75,46 @@ class CompanionRepo(Repository[Companion]):
     def _chances(self, pool: CompanionPool | None, member: int) -> list[float]:
         """This companion's pull chance per food tier, as a percentage.
 
-        A band's share is split evenly between the companions in it, so the
-        answer needs the band and how many share it.
+        **The game runs two pricing systems and the pool says which.** Legacy
+        gives every companion its own weight and scales it over five food
+        tiers; the others split a band's share between the companions in it
+        over four. Reading one with the other's numbers is wrong without
+        looking wrong, which is what happened here once.
 
         Returns:
             Empty where the game says nothing -- a companion outside a pulled
-            pool, or a pool with no odds extracted. **Not a zero**: nought is a
-            companion that cannot be pulled, and this is one nobody has asked
+            pool, or a pool whose odds were not read. **Not a zero**: nought is
+            a companion that cannot be pulled, and this is one nobody has asked
             about.
         """
         if pool is None or not pool.is_pulled:
             return []
+        if pool.weighted:
+            return self._weighted(pool, member)
         band = pool.band_of(member)
         size = pool.band_size(band) if band is not None else 0
         if band is None or size <= 0:
             return []
         tiers = sorted(self.odds.items(), key=lambda pair: int(pair[0]))
-        return [round(one.share(band) / size * 100, 2) for _key, one in tiers]
+        return [_shown(one.share(band) / size * 100) for _key, one in tiers]
+
+    def _weighted(self, pool: CompanionPool, member: int) -> list[float]:
+        """A weighted banner's chances, which are per companion rather than per band."""
+        odds = self.legacy_odds.get(ONLY)
+        if odds is None or member not in pool.members:
+            return []
+        table = odds.table(pool.bands_of())
+        if not table:
+            return []
+        return [_shown(one) for one in table[member - pool.members[0]]]
+
+
+def _shown(percent: float) -> float:
+    """A chance the way the game prints it.
+
+    **The game floors rather than rounds**: its screen computes
+    ``Math.floor(x * 1e4) / 100``, which is why King Doot reads 0.28% and not
+    the 0.29% that rounding 0.2857 gives. Rounding here left every third value
+    a hundredth above the wiki and the game alike.
+    """
+    return math.floor(percent * 100) / 100

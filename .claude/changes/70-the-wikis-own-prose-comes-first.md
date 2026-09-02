@@ -136,22 +136,40 @@ would have uploaded the changelog under its slugs.
   other's marker. Companion text substitutes it; **`core/wiki/item.py` still
   strips it and drops the plus with it**, which is recorded rather than fixed
   here -- it was measured on companions only.
-- **The game offers two of the five groups, and one odds table serves them
-  all.** `_customBlock_PetSetInfo(999, n)` is "the banner that is up", and it
-  reads **pool 2 when `OptionsListAccount[351]` is 0 and pool 0 otherwise** --
-  Shallow Waters or Legacy, **never pool 1**, which is why Fallen Spirits shows
-  in the Pet Park and cannot be bought. All 78 calls pass 999; nothing selects a
-  pool any other way. So every pulled companion's chances are derived from the
-  same four food tiers, Legacy's included.
-- **The wiki's Legacy odds are an older game, not a table we failed to find.**
-  They are five tiers priced as multipliers (x1, x1.25, x1.6, x2, x3) and
-  `WhatPetComingFromBoxVisual` in 1.20d holds **four** cumulative bands and no
-  multiplier anywhere. A screenshot of the in-game odds dated **2025-07-08**
-  matches the wiki exactly -- 0.85 / 3.00 / 7.50 / 27.04 and 0.00 for the
-  commons -- and summing it gives **99.97**, a pool that fills itself with the
-  commons at nought, which the four-tier shape never does. **This was got wrong
-  once in this branch**: Legacy was read as unpriceable and its chances were
-  blanked, on a search for band edges that were never going to be there.
+- **The game runs two companion banners on two different pricing systems, and
+  only one of them had been read.** Legacy gives **each companion its own
+  weight** and scales it over **five** food tiers; Fallen Spirits and Shallow
+  Waters split a band's share between its members over **four**. The two share
+  no numbers at all. `core/extract/companion_legacy_odds.py` reads the second
+  system off the syntax tree: the weights the companion screen pushes onto its
+  own `_GenINFO[137]`, and the multipliers in the `COMP_foodtypeOdds` branch.
+- **The weights are reciprocals, which is why three searches missed them.**
+  The game stores `350` and the screen divides -- `100 / 350` is King Doot's
+  0.28%. **None of the percentages the wiki prints is in the bundle in any
+  spelling**, so a sweep for 0.28, 11.11, 15.1 and every band edge returned
+  nothing and meant nothing. The number to have looked for was `6.62`. This was
+  got wrong twice in this branch before the maintainer's screenshot settled it:
+  first Legacy's chances were blanked as underivable, then restored as though
+  the four-tier table priced them.
+- **All three banners now reproduce the wiki**: Legacy **11 of 11** over five
+  tiers, Fallen Spirits **12 of 12**, Shallow Waters **12 of 12** -- **31 of 35
+  to the digit** and the other four a hundredth apart, all of them the commons
+  at the first tier alone. **The game floors where this rounded**: its screen
+  computes `Math.floor(x * 1e4) / 100`, and matching it turned agreement-within-
+  tolerance into agreement outright on 31.
+- **A band is clipped, not scaled past the end**, which is where the two odd
+  bands come from: the greens rise with the tier but take only what is left, so
+  they reach 27.04 rather than the 33.33 the multiplier alone gives, and the
+  commons are the remainder and fall to nought. **"Tier 5 removes Legacy Common
+  Companions" is that arithmetic** rather than a rule of its own.
+- **Which banner is up is a saved option.** `PetSetInfo(999, n)` reads pool 2
+  when `OptionsListAccount[351]` is nought and pool 0 otherwise -- Shallow
+  Waters or Legacy, **never pool 1**, which is why Fallen Spirits shows in the
+  Pet Park and cannot be bought. All 78 calls pass 999.
+- **A fact may now read the whole file.** `Fact.block` takes None for a value
+  the game keeps on an actor rather than in a `_customBlock_`; the weights are
+  in no dispatch function, and refusing to look outside them would have made
+  them unreadable.
 - **The extracted odds reproduce the wiki exactly where they apply**: Fallen
   Spirits **12 of 12** and Shallow Waters **12 of 12**, within the wiki's own
   rounding. The only disagreements left are Legacy's, which is the finding

@@ -50,7 +50,11 @@ class Fact:
     #: What the record is filed under, and what a repository asks for.
     name: str
     #: The function it lives in, without the ``_customBlock_`` prefix.
-    block: str
+    #: **None reads the whole file.** Most facts are a constant inside one
+    #: dispatch function and naming it keeps the search small, but a value the
+    #: game keeps on an actor rather than in its logic is in no such function,
+    #: and refusing to look outside them would make it unreadable.
+    block: str | None
     #: What it is, in one line, for the extraction report.
     about: str
     read: Reader
@@ -82,10 +86,14 @@ def read_facts(
     records: dict[str, Record] = {}
     refused: dict[str, str] = {}
     for fact in facts:
-        body = block_body(tree, source, fact.block)
-        if body is None:
-            refused[fact.name] = f"_customBlock_{fact.block} is not in this build"
-            continue
+        if fact.block is None:
+            body = tree.root_node
+        else:
+            found = block_body(tree, source, fact.block)
+            if found is None:
+                refused[fact.name] = f"_customBlock_{fact.block} is not in this build"
+                continue
+            body = found
         try:
             records[fact.name] = fact.read(body, source)
         except FactNotFound as error:

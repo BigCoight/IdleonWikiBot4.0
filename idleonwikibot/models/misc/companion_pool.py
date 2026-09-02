@@ -39,6 +39,11 @@ class CompanionPool(Model):
     #: pulled pool -- the wiki's names for those are its editors' and are not
     #: the game's.
     name: str = ""
+    #: Whether this banner is priced by per-companion weights rather than by
+    #: the shared threshold table. **True only for Legacy**, which the game
+    #: runs on five food tiers of multipliers where the others run on four
+    #: cumulative bands; the two share no numbers.
+    weighted: bool = False
     #: The rows of `CompanionDB` this group holds, by index.
     members: list[int] = []
     #: The last index of each rarity band, for a pulled pool. Empty for a
@@ -66,6 +71,23 @@ class CompanionPool(Model):
             if member <= edge:
                 return at
         return None
+
+    def bands_of(self) -> list[list[int]]:
+        """Each band's members as positions in this banner, rarest first.
+
+        The weighted pricing needs the whole grouping at once rather than one
+        companion's band, because a band is clipped as a band: its members
+        share what is left of the pool between them.
+        """
+        if not self.is_pulled or not self.members:
+            return []
+        first = self.members[0]
+        out: list[list[int]] = []
+        low = first
+        for edge in self.bands:
+            out.append([one - first for one in range(low, edge + 1)])
+            low = edge + 1
+        return out
 
     def band_size(self, band: int) -> int:
         """How many companions share one band, which is what splits its share."""

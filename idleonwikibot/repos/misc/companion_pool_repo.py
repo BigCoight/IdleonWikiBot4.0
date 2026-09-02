@@ -37,10 +37,11 @@ class CompanionPoolRepo(Repository[CompanionPool]):
     category = "Misc"
 
     def build(self) -> None:
-        named = {
-            int(one["order"]): str(one["name"])
-            for one in load("companion_groups").get("group", [])
-        }
+        declared = load("companion_groups").get("group", [])
+        named = {int(one["order"]): str(one["name"]) for one in declared}
+        # Absent means the shared threshold table prices it, which is every
+        # banner but Legacy.
+        weighted = {int(one["order"]) for one in declared if one.get("weighted", False)}
         # A build from before this screen existed ships neither section, and a
         # companion with no way to be come by is the truthful answer for it.
         if not self.sections_present():
@@ -65,7 +66,11 @@ class CompanionPoolRepo(Repository[CompanionPool]):
             self.add(
                 str(order),
                 CompanionPool(
-                    order=order, name=named.get(order, ""), members=members, bands=bands
+                    order=order,
+                    name=named.get(order, ""),
+                    weighted=order in weighted,
+                    members=members,
+                    bands=bands,
                 ),
             )
             order += 1

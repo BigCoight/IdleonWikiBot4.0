@@ -44,12 +44,15 @@
 # Fallen Spirits can be seen in the Pet Park and not bought. Nothing calls
 # `PetSetInfo` with another first argument: 78 calls, all 999.
 #
-# **All three pulled pools run through one odds table**, the four food tiers
-# `core/extract/companion_odds.py` reads, so every pulled companion's chances
-# are derived the same way. The wiki's Legacy tab disagrees because it records
-# a **five**-tier build from July 2025 that priced tiers as multipliers; that
-# shape is gone from 1.20d, and its numbers are a record of an older game
-# rather than a second table this project has failed to find.
+# **Legacy is priced differently and `weighted = true` says so.** The other
+# banners walk the four cumulative food tiers `companion_odds.py` reads. Legacy
+# runs on **five** tiers of multipliers over a per-companion weight, and
+# `companion_legacy_odds.py` reads both. The two systems share no numbers.
+#
+# The weights hide because **the game stores reciprocals**: `350` is King
+# Doot's, and the screen divides -- `100 / 350` is his 0.28%. None of the
+# percentages the wiki prints is in the bundle in any spelling, so searching
+# for them proves nothing. The number to look for is `6.62`.
 #
 # WRITTEN BY CODE: no. Nothing in this project writes this file.
 
@@ -69,6 +72,7 @@ font = 472
 order = 0
 name = "Legacy"
 seen = "the banner heading in the Pet Park"
+weighted = true
 
 [[group]]
 order = 1

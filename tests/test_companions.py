@@ -10,6 +10,7 @@ from __future__ import annotations
 
 import pytest
 
+from idleonwikibot.models.misc.companion_legacy_odds import CompanionLegacyOdds
 from idleonwikibot.models.misc.companion_odds import CompanionOdds
 from idleonwikibot.models.misc.companion_pool import CompanionPool
 
@@ -156,3 +157,45 @@ class TestThePagesThisProjectOwns:
         assert UNSAFE & set(page.title)
         assert not UNSAFE & set(page.filename)
         assert page.as_manifest()["title"] == page.title
+
+
+class TestAWeightedBanner:
+    """Legacy, which the game prices per companion rather than per band."""
+
+    # The game's own numbers, read off the syntax tree by
+    # `core.extract.companion_legacy_odds`. The weights are reciprocals: 350 is
+    # "one in 350", and the screen divides.
+    WEIGHTS = [350, 100, 40, 40, 9, 9, 9, 6.62, 6.62, 6.62, 6.62]
+    MULTIPLIERS = [1, 1.25, 1.6, 2, 3]
+    BANDS = [[0], [1], [2, 3], [4, 5, 6], [7, 8, 9, 10]]
+
+    def odds(self) -> CompanionLegacyOdds:
+        return CompanionLegacyOdds(
+            weights=list(self.WEIGHTS), multipliers=list(self.MULTIPLIERS)
+        )
+
+    def test_a_weight_is_a_reciprocal(self) -> None:
+        # 100/350 is King Doot's 0.28%. The percentage itself is in no file,
+        # which is why searching the bundle for it finds nothing.
+        table = self.odds().table(self.BANDS)
+        assert table[0][0] == pytest.approx(100 / 350)
+
+    def test_the_commons_reach_nought_at_the_last_tier(self) -> None:
+        # Nothing says they do. The earlier bands fill the pool and the commons
+        # are what is left, so "Tier 5 removes Legacy Commons" is arithmetic.
+        table = self.odds().table(self.BANDS)
+        assert table[7][4] == 0.0
+        assert table[7][0] > 15
+
+    def test_a_band_is_clipped_as_a_band_and_split_evenly(self) -> None:
+        # Three companions share band 3. At the last tier their scaled share
+        # overruns what is left, and they take the remainder between them --
+        # 27.05 each rather than the 33.33 the multiplier alone would give.
+        table = self.odds().table(self.BANDS)
+        assert table[4][4] == pytest.approx(table[5][4]) == pytest.approx(table[6][4])
+        assert table[4][4] < 100 / 9 * 3
+
+    def test_a_pool_that_does_not_match_the_weights_is_priced_at_all(self) -> None:
+        # A banner that changed size is a build to look at, not a pool to price
+        # with numbers meant for a different one.
+        assert self.odds().table([[0], [1]]) == []

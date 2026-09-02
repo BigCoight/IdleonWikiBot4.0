@@ -13,6 +13,7 @@ from pathlib import Path
 
 from tree_sitter import Tree
 
+from idleonwikibot.core.extract.companion_legacy_odds import COMPANION_LEGACY_ODDS
 from idleonwikibot.core.extract.companion_odds import COMPANION_ODDS
 from idleonwikibot.core.extract.facts import Fact, read_facts
 from idleonwikibot.core.extract.report import SectionResult
@@ -21,7 +22,7 @@ from idleonwikibot.core.extract.report import SectionResult
 FACTS_SECTION = "_customblocks"
 
 #: Every fact read out of a `_customBlock_`. One entry per named record.
-FACTS: tuple[Fact, ...] = (COMPANION_ODDS,)
+FACTS: tuple[Fact, ...] = (COMPANION_ODDS, COMPANION_LEGACY_ODDS)
 
 
 def facts_pass(
