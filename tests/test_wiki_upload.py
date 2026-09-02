@@ -9,12 +9,13 @@ from __future__ import annotations
 
 import json
 from pathlib import Path
+from typing import Any
 
 import pytest
 
 from idleonwikibot.core.cli import main
 from idleonwikibot.core.diff.changelog import FieldLine, Page, PatchPages, RowLine
-from idleonwikibot.core.wiki import changes, upload
+from idleonwikibot.core.wiki import changes, omit, upload
 
 VERSION = "1.20d"
 
@@ -225,3 +226,103 @@ def test_no_credential_is_held_in_this_repository() -> None:
     assert "IDLEON_WIKI_PASSWORD" in source
     username, password = upload.credentials()
     assert (username, password) == (None, None) or isinstance(username, str)
+
+
+class TestWhatIsNotForTheWiki:
+    """`omit.py`: which of the pages we write should never be sent."""
+
+    def test_a_thing_that_stands_nowhere_is_not_a_monster_to_fight(self) -> None:
+        # This one clause carries the companions, the forges, the runes, the
+        # nests, the spelunking cards and the event monsters -- none of them
+        # named, because none of them stands on a map or sits in the walk order.
+        nowhere = _monster(map_data=None, navigation=None)
+        assert omit.for_enemy("Pet5", nowhere) == "stands on no map and in no walk order"
+        assert omit.for_enemy("poopD", _monster()) is None
+
+    def test_a_boss_is_left_alone_because_a_person_maintains_its_page(self) -> None:
+        # Not because it is not a monster. That is the wiki's arrangement, and
+        # it is the one rule here that would be wrong to derive from the data.
+        assert omit.for_enemy("Amarok", _monster(boss=object())) == (
+            "a boss, whose page is maintained by hand"
+        )
+
+    def test_a_resource_is_gathered_rather_than_fought(self) -> None:
+        ore = _monster(type="Ore")
+        assert omit.for_enemy("Copper", ore) == "a Ore, gathered rather than fought"
+
+    def test_a_dungeon_copy_is_never_a_page(self) -> None:
+        assert omit.for_item("DungWeaponBowB1", None) == "a dungeon's own copy"
+        assert omit.for_enemy("DungEnemy1", None) == "a dungeon's own copy"
+
+    def test_a_real_item_is_kept(self) -> None:
+        assert omit.for_item("EquipmentBows3", _item()) is None
+        assert omit.for_item("GemP16", _item()) == "a gem"
+
+
+class TestOnlySendingWhatChanged:
+    def test_a_page_that_is_not_for_the_wiki_is_stopped_before_anything_else(
+        self,
+    ) -> None:
+        # Ahead of the marker and ahead of the record: a page nobody should send
+        # is not a page to ask the wiki about.
+        plan = upload.plan_page("Chippy", "text", None, VERSION, omitted="a companion")
+        assert plan.action is upload.Action.OMIT
+        assert plan.reason == "a companion"
+
+    def test_a_page_whose_text_has_not_moved_is_skipped_without_asking(self) -> None:
+        # The whole point of keeping a record: `current` is None here because
+        # the wiki was never asked, and the answer is still "nothing to do".
+        wanted = upload.wrap("text", VERSION)
+        plan = upload.plan_page("Amarok", "text", None, VERSION, sent=wanted)
+        assert plan.action is upload.Action.SKIP
+        assert plan.reason == "unchanged since it was last sent"
+
+    def test_a_page_whose_text_has_moved_is_still_planned(self) -> None:
+        plan = upload.plan_page("Amarok", "new", None, VERSION, sent="old")
+        assert plan.action is upload.Action.CREATE
+
+    def test_the_record_round_trips(self, tmp_path: Path) -> None:
+        root = tmp_path / "wikitext"
+        root.mkdir()
+        assert upload.last_sent(root, "Amarok") is None
+        upload.record_sent(root, "Amarok", "what was sent")
+        assert upload.last_sent(root, "Amarok") == "what was sent"
+
+    def test_a_page_somebody_else_maintains_is_still_refused(self, tmp_path: Path) -> None:
+        # The record answers "have we sent this", never "may we edit this".
+        plan = upload.plan_page("Amarok", "ours", "somebody's page", VERSION, sent="old")
+        assert plan.action is upload.Action.REFUSE
+
+
+def _monster(**changed: object) -> Any:
+    """A monster with only what `omit.for_enemy` reads off it."""
+    fields = {
+        "boss": None,
+        "map_data": object(),
+        "navigation": object(),
+        "type": "Monster",
+        "afk_type": "FIGHTING",
+        "name": "Boop",
+    }
+    fields.update(changed)
+
+    class Details:
+        name = fields["name"]
+        type = fields["type"]
+        afk_type = fields["afk_type"]
+
+    class Enemy:
+        details = Details()
+        boss = fields["boss"]
+        map_data = fields["map_data"]
+        navigation = fields["navigation"]
+
+    return Enemy()
+
+
+def _item() -> Any:
+    class Item:
+        display_name = "Birch Longbow"
+        type = "Bow"
+
+    return Item()

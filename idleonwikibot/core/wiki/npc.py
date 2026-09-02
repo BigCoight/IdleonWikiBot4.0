@@ -9,6 +9,14 @@ summary from the line that introduces it with ``@``, which the wiki writes as a
 line break; and a line's quest title is what joins the script to the table, so a
 row carrying one is a row the quest table also holds.
 
+**Spoken text keeps its punctuation.** 3.0 wrote these lines with every comma,
+double quote and semicolon removed, and the pages on the wiki still show it --
+15 of 1,525 dialogue rows carry a comma. That was its *reader* splitting the
+game's rows on those characters, not anything the wiki needs: `Template:Quest`
+declares ``Quest_Text`` as ``Wikitext`` and only ``Rewards`` as
+``List (,) of Wikitext``, and `Template:Dialogue/row` stores nothing at all. A
+comma in a line breaks nothing, and taking it out loses what the game wrote.
+
 **The page ends without a trailing newline**, which is what the wiki's own export
 does and what MediaWiki stores.
 """
@@ -30,7 +38,6 @@ BREAK = "@"
 
 #: What separates an NPC's spoken line from the quest summary inside it.
 QUEST_MARKER = "QUEST:"
-
 
 def _said(text: str) -> str:
     return text.replace(BREAK, "<br>")
@@ -140,8 +147,11 @@ def infobox(npc: Npc, prose: Prose) -> str:
             ("birthweight", _number(head.birth_weight) if head else ""),
             ("starsign", head.star_sign if head else ""),
             ("mmm", head.mothers_maiden_name if head else ""),
-            ("notes", prose.notes),
+            ("notes", prose.notes or ""),
         ],
+        # Written where the page carries the parameter even when it is blank,
+        # and left out where the page has no such parameter at all.
+        always=("notes",) if prose.notes is not None else (),
     )
 
 

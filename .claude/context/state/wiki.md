@@ -201,3 +201,45 @@ the code: every value the file holds was searched for in the cached page it came
 off, and **290 of 290 are there byte for byte**, first character included -- 4
 beginning with `N`, 9 with `L`, 5 with `W`, 1 each with `E` and `I`, and 34 with
 a space.
+
+---
+
+# What we write, against the live wiki
+
+**Measured 2026-09-02 over the 1,901 pages that exist on both sides.**
+
+| | before | after |
+| --- | ---: | ---: |
+| Byte-identical | 48 | **1,143** |
+| ItemRepo | 39 | 1,080 |
+| EnemyRepo | 0 | 63 |
+| NpcRepo | 9 | 0 |
+
+The NPC pages cannot match and should not: **1,187 of their differing lines are
+punctuation 3.0 stripped and uploaded**, and ours is the correct text.
+
+Of the 758 pages still differing when this was taken, by who is right:
+
+| lines | | which side |
+| ---: | --- | --- |
+| 1,187 | punctuation 3.0 stripped, then uploaded | ours |
+| 783 | article content no generated page produces | neither |
+| 474 | `setname`, disagreeing in both directions -- 287 we write and the wiki does not, 187 it writes and we cannot | unsettled |
+| 196 | dialogue the game has changed since somebody edited the page | the game |
+| 156 | values 3.0 truncated, and `noquest` counts it scraped wrong | ours |
+| 110 | `level` we write and the wiki does not | ours |
+
+## What an upload would do
+
+| | |
+| ---: | --- |
+| 2,554 | refuse -- no page carries the marker, because this bot has never written one |
+| 489 | omit |
+| 35 | create |
+
+**833 of the edits would destroy something** -- 5,126 lines, of which 4,087 are
+not parameters at all but hand-written article content. `The Button` is 1,031
+lines on the wiki and 7 lines here; `Sushi Station` 357 against 7; `Lucky Lad`
+loses 249 `{{detdrops}}` rows recorded by hand. **The marker would not stop any
+of them**, because a page adopted once is a page the bot then flattens. That is
+the argument for the data-table route rather than page ownership.

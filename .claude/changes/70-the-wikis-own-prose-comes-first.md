@@ -65,3 +65,55 @@ renderer: false
 and after, none added, none removed** -- and the *content* of **836** of them
 does, 716 item pages, 104 NPC pages and 16 monsters, with **2,056 byte-identical**.
 Nothing in the JSON or TypeScript export changes, so the format version stands.
+
+## What we write now matches the wiki
+
+Measured against the 1,901 live pages the read cached: **1,143 are byte-identical,
+from 48.** Four things did it, and each was measured rather than guessed.
+
+- **`notes` has three answers, not two.** A page with no `notes` parameter, one
+  carrying an empty parameter, and one carrying a paragraph are different, and
+  the wiki's own pages are overwhelmingly the middle -- **1,674 of the 1,755 item
+  pages read**. `prose.py` returns `str | None` and the writers emit the line
+  wherever the page has it. That alone is **819 pages**.
+- **Chest naming.** The game calls them `Bronze Chest(W1)` and the wiki calls
+  them `Dewdrop Bronze Chest`, after the colosseum that drops them --
+  `colosseums.toml` already held the six names. Applied in `Source.enemy_name`
+  and in `item.py:_dropped_by`, because the wrong name was a red link in drop
+  tables on pages with nothing else to do with chests.
+- **`|setname=`, not `|setname = `.** The live wiki writes no space before `=`
+  on any parameter; the spaced form came from 3.0's museum copy.
+- **Equipment sets come from the game.** The wiki grouped equipment by eye
+  before the game shipped sets, so `set_of` and its table are gone.
+
+**Spoken text keeps its commas.** 3.0 stripped `,` `"` `;` from every line and
+the wiki still shows it, but `Template:Quest` declares `Quest_Text` as
+`Wikitext` and only `Rewards` as `List (,)`, and `Template:Dialogue/row` stores
+nothing at all -- so a comma breaks nothing. Checked where it would: **0 of 721
+reward components carry a comma of their own**.
+
+## What reaches the wiki is decided at upload
+
+3.0's `Repository.upload` filters with `_ignore` at *upload*, not at export --
+which is why its `Chippy.txt` exists and the wiki has no Chippy page. Ported the
+same way: the export writes everything and records **481 titles** it should not
+send, in `_omitted.json` beside the pages.
+
+| | |
+| ---: | --- |
+| 222 | stands on no map and in no walk order |
+| 161 | a dungeon's own copy |
+| 48 | `Dungeon Evaporate` |
+| 18 | a boss, whose page is maintained by hand |
+| 18 | not a thing a page is about |
+| 14 | gems, padding, `Sail Treasure`, `Spice` |
+
+`mapData is None or navigation is None` is 3.0's own clause and it carries the
+companions, forges, runes, nests, spelunking cards and event monsters together,
+none of them named. Creates fall from **307 to 35**.
+
+**A record of what was last sent** lives at `exported/<version>/uploaded/`, so
+"has this changed" is a local question rather than a wiki read -- 3.0's
+`_isOld`, which is a better mechanism than reading the wiki to find out we have
+nothing to say. `_written_pages` also stopped collecting `_changes/`, which
+would have uploaded the changelog under its slugs.

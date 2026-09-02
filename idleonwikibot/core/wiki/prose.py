@@ -12,7 +12,10 @@ a gap to fill in. A thing whose page was not read has no note, and says so.
 
 Titles are not prose and come from `wiki_pages.toml`: a title is the name of the
 page this project asks the wiki for, so it has to be known before anything is
-read rather than found by reading.
+read rather than found by reading. **That file's equipment sets are read by
+nothing**: the wiki grouped equipment by eye before the game shipped sets of its
+own, and `ItemRepo` now carries the game's, which is the one that can be checked
+against a build.
 
 **Absent and empty are different answers here**, and the page renders them
 differently, so both are kept: a quest nobody has written a note for gets a
@@ -40,8 +43,13 @@ class Prose:
 
     #: The page's title. The thing's own name unless a title was written down.
     title: str
-    #: The paragraph under the infobox. Empty where none was written.
-    notes: str
+    #: The paragraph under the infobox, and **three answers rather than two**:
+    #: a paragraph somebody wrote, ``""`` where the infobox carries the
+    #: parameter and nobody has filled it in, and None where the infobox has no
+    #: such parameter at all. The wiki's own pages are overwhelmingly the middle
+    #: one, so a reader that cannot say it writes no line where the page has an
+    #: empty one -- which is a difference on every page it touches.
+    notes: str | None
     #: Quest title to its note, holding only the quests somebody wrote about.
     quests: dict[str, str]
 
@@ -50,7 +58,7 @@ class Prose:
         return self.quests.get(name, UNWRITTEN)
 
 
-EMPTY = Prose(title="", notes="", quests={})
+EMPTY = Prose(title="", notes=None, quests={})
 
 
 @cache
@@ -71,11 +79,21 @@ def _npc_table() -> dict[str, Prose]:
     return {
         str(entry["name"]): Prose(
             title=_titles().get(str(entry["name"]), str(entry["name"])),
-            notes=str(entry.get("notes") or ""),
+            notes=_written(entry),
             quests=_quests(entry),
         )
         for entry in load("wiki_prose").get("npc", [])
     }
+
+
+def _written(entry: dict[str, Any]) -> str | None:
+    """One entry's paragraph, keeping the difference between blank and absent.
+
+    The key is absent only where the page's infobox has no ``notes`` parameter
+    at all; a parameter the page carries and nobody has filled in is stored as
+    an empty string, and the two render differently.
+    """
+    return str(entry["notes"]) if "notes" in entry else None
 
 
 def _quests(entry: dict[str, Any]) -> dict[str, str]:
@@ -89,25 +107,25 @@ def _rows(value: Any) -> list[dict[str, Any]]:
     return list(value) if value else []
 
 
-def _notes_by_name(section: str) -> dict[str, str]:
+def _notes_by_name(section: str) -> dict[str, str | None]:
     """One section of the live read, by the key that section is keyed by."""
     return {
-        str(entry["name"]): str(entry.get("notes") or "")
+        str(entry["name"]): _written(entry)
         for entry in load("wiki_prose").get(section, [])
     }
 
 
 @cache
-def _item_table() -> dict[str, str]:
+def _item_table() -> dict[str, str | None]:
     return _notes_by_name("item")
 
 
 @cache
-def _enemy_table() -> dict[str, str]:
+def _enemy_table() -> dict[str, str | None]:
     return _notes_by_name("enemy")
 
 
-def for_enemy(internal: str) -> str:
+def for_enemy(internal: str) -> str | None:
     """The paragraph the wiki shows under this monster's infobox.
 
     Keyed by the game's own name for the same reason an item's is: two monsters
@@ -115,41 +133,28 @@ def for_enemy(internal: str) -> str:
     apart.
 
     Returns:
-        Empty where the wiki has no paragraph for it, and the page then carries
-        no ``notes`` parameter at all.
+        The paragraph; ``""`` where the page carries the parameter and nobody
+        has written in it; None where the page has no such parameter, and where
+        the page has not been read at all. The last two are one answer here
+        because they are one answer on the page: no line.
     """
-    return _enemy_table().get(internal, "")
+    return _enemy_table().get(internal)
 
 
-def for_item(internal: str) -> str:
+def for_item(internal: str) -> str | None:
     """The paragraph the wiki shows under this item's infobox.
 
     Keyed by the game's own name rather than the display name, because two
     items have shared a display name.
 
     Returns:
-        Empty where the wiki has never had a paragraph for it -- and the page
-        then carries no ``notes`` parameter at all, which is a different claim
-        from carrying an empty one.
+        The paragraph; ``""`` where the page carries the parameter and nobody
+        has written in it; None where the page has no such parameter, and where
+        the page has not been read at all. **The middle one is most of them** --
+        1,674 of the 1,755 item pages read carry an empty ``notes`` -- and a
+        reader that cannot say it writes no line where the page has one.
     """
-    return _item_table().get(internal, "")
-
-
-@cache
-def _set_table() -> dict[str, str]:
-    return {
-        str(entry["name"]): str(entry.get("set") or "")
-        for entry in load("wiki_pages").get("set", [])
-    }
-
-
-def set_of(internal: str) -> str:
-    """Which equipment set this item's page shows it in, if any.
-
-    The game does not group equipment into sets. The wiki does, by eye, and an
-    item outside every set shows none rather than an empty one.
-    """
-    return _set_table().get(internal, "")
+    return _item_table().get(internal)
 
 
 def for_npc(name: str) -> Prose:
@@ -164,4 +169,4 @@ def for_npc(name: str) -> Prose:
     found = _npc_table().get(name)
     if found is not None:
         return found
-    return Prose(title=_titles().get(name, name), notes="", quests={})
+    return Prose(title=_titles().get(name, name), notes=None, quests={})

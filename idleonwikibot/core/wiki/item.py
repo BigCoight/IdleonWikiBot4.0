@@ -14,7 +14,7 @@ templates, and a page can carry either, both, or neither.
 from __future__ import annotations
 
 from idleonwikibot.core.wiki import template
-from idleonwikibot.core.wiki.prose import for_item, set_of
+from idleonwikibot.core.wiki.prose import for_item
 from idleonwikibot.core.wiki.source import Source
 from idleonwikibot.core.wiki.template import Parameter
 from idleonwikibot.core.wiki.values import number
@@ -191,11 +191,17 @@ def infobox(item: Item, specific: BaseItem, has_card: bool, source: Source) -> s
     # The three that are not the kind's own, in the order the page shows them:
     # the price, the set the display name puts it in, and the wiki's paragraph.
     body += f"|sellprice={price}\n"
-    grouped = item.set_name or set_of(item.internal_name)
+    # **The game's own sets and nothing else.** The wiki grouped equipment by
+    # eye before the game had sets at all, and those groupings reach 518 pages
+    # the wiki itself does not put in a set.
+    grouped = item.set_name
     if grouped:
-        body += f"|setname = {grouped}\n"
+        body += f"|setname={grouped}\n"
     notes = for_item(item.internal_name)
-    if notes:
+    # Written whenever the page carries the parameter, **including when it is
+    # blank**: the wiki's own pages hold an empty `notes` on 1,674 of the 1,755
+    # items read, and leaving the line out differs from every one of them.
+    if notes is not None:
         body += f"|notes={notes}\n"
     return "{{" + head(specific) + "\n" + body + "}}\n"
 
@@ -228,7 +234,11 @@ def _dropped_by(internal: str, source: Source) -> str:
     monster = source.repo(EnemyRepo).get(internal)
     if monster is None or monster.details is None:
         return source.enemy_name(internal)
-    name = str(monster.display_name or monster.internal_name)
+    # Through `enemy_name` rather than off the model, so a colosseum chest is
+    # linked by the name the wiki files it under. These links sit on pages that
+    # have nothing else to do with chests, so the wrong name is a red link in
+    # the middle of an otherwise correct table.
+    name = source.enemy_name(internal)
     skill = GATHERED.get(str(monster.details.type))
     return f"{skill}#Drops|{skill} {name}" if skill else name
 

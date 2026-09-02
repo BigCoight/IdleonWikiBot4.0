@@ -159,11 +159,18 @@ def _quests_of(source: Source) -> dict[str, list[str]]:
 
 
 def _ours_notes(target: Target) -> str:
+    """The paragraph we hold, as the comparison reads it.
+
+    A page with no ``notes`` parameter and one carrying an empty parameter are
+    the same to a reader comparing paragraphs -- neither says anything -- so
+    both arrive here as nothing. The difference between them is the page's
+    shape, and it is settled where the page is written.
+    """
     if target.section == "npc":
-        return prose.for_npc(target.key).notes
+        return prose.for_npc(target.key).notes or ""
     if target.section == "item":
-        return prose.for_item(target.key)
-    return prose.for_enemy(target.key)
+        return prose.for_item(target.key) or ""
+    return prose.for_enemy(target.key) or ""
 
 
 def _ours_quests(read: Read, quests: dict[str, list[str]]) -> dict[str, str]:

@@ -14,6 +14,7 @@ mapping later.
 
 from __future__ import annotations
 
+import json
 from collections.abc import Callable, Iterable
 from dataclasses import dataclass, field
 from pathlib import Path
@@ -23,6 +24,7 @@ from idleonwikibot.core.wiki import (
     enemy,
     item,
     npc,
+    omit,
     recipes,
     shops,
     traps,
@@ -52,6 +54,11 @@ WRITERS: dict[str, Writer] = {
     "WeeklyBossRepo": weekly_boss.pages,
 }
 
+#: Where the export records which of its pages are not for the wiki. Beside the
+#: pages and named with a leading underscore, which is how the tree marks a file
+#: that is not itself a page.
+OMITTED = "_omitted.json"
+
 #: Characters a filename cannot hold on Windows. A page title containing one is
 #: a real wiki title and is not renamed here -- it is reported, because silently
 #: writing it under a different name produces a file that uploads to the wrong
@@ -69,6 +76,10 @@ class WikiExport:
     absent: list[str] = field(default_factory=list)
     #: Titles that cannot be a filename, with the repository they came from.
     unfilable: list[tuple[str, str]] = field(default_factory=list)
+    #: Page titles that are written here and are not for the wiki, and why.
+    #: Recorded rather than skipped: the export is what a person diffs, and a
+    #: page nobody uploads is still a page somebody may want to read.
+    omitted: dict[str, str] = field(default_factory=dict)
 
     @property
     def pages(self) -> int:
@@ -105,7 +116,23 @@ def export_wikitext(
             export.absent.append(name)
             continue
         _write(export, name, WRITERS[name](source))
+    export.omitted = omit.reasons(source)
+    _record_omitted(export)
     return export
+
+
+def _record_omitted(export: WikiExport) -> None:
+    """Write the reasons beside the pages, for the uploader to read back.
+
+    The uploader has only what the export left on disk -- it never rebuilds a
+    model -- so the judgement has to travel with the pages rather than be made
+    again from data it does not have.
+    """
+    export.root.mkdir(parents=True, exist_ok=True)
+    (export.root / OMITTED).write_text(
+        json.dumps(export.omitted, indent=2, sort_keys=True) + "\n",
+        encoding="utf-8",
+    )
 
 
 def _repository(name: str) -> type:
