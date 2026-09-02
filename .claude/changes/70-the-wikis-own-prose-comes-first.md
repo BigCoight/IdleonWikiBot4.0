@@ -247,3 +247,23 @@ would have uploaded the changelog under its slugs.
   on` is an inner join, so joining the notes into the tab query would silently
   drop the **389 of 485 slots** that have none; the row template looks each one
   up instead.
+- **The talents and their arrangement are two data pages, not one.**
+  `Module:Talent/data.json` is 680 talents and `Module:TalentTab/data.json` is
+  485 slots, on the maintainer's call and for the reason the tables are two: a
+  build that only moves a talent between tabs leaves the talents untouched.
+- **Whether one page could hold them was measured rather than guessed.** The
+  wiki's own limit report for `Data:Companions` -- 93 stores in one parse --
+  reads **6,273 of a million visited nodes, 12,646 of 2 MB of template
+  arguments, and expensive-function count 1 of 100**. `#cargo_store` is not an
+  expensive parser function, which is what would otherwise have capped a page at
+  a hundred rows. At 1,165 stores the worst ratio is about **7.5%**, so one page
+  would have worked and two is a choice about what changes together.
+- **96 notes, 46 caps and 43 sources were lifted off the live pages** into
+  `{{TalentNote}}` calls rather than retyped -- 133 calls over 132 talents.
+  **`source` is not unused after all**: no class talent has one and **all 43
+  special talents do**, which a sweep of the class pages alone had missed.
+- **One talent needs two notes and the table says so.** `Happy Dude` is
+  explained one way on `Beginner` and another on `Journeyman`, so `TalentNotes`
+  carries an optional `Page`: a row naming a page wins there and the general row
+  is used everywhere else. The maintainer's own field list had `Page` in it and
+  this branch had dropped it.

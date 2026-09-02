@@ -234,25 +234,48 @@ def talent_tab_rows(source: Source) -> list[dict[str, Any]]:
 
 
 def talent_data(source: Source, version: str) -> DataPage:
-    """The talent data page: the talents, and the tabs that arrange them."""
-    talents = talent_rows(source)
-    tabs = talent_tab_rows(source)
+    """The talents themselves, one row each.
+
+    **The arrangement is a separate page.** A talent and the tabs that show it
+    are two tables and two things a reader asks about; keeping them apart means
+    a build that only moves a talent between tabs leaves this page untouched.
+    """
+    rows = talent_rows(source)
     payload = {
         "_generated": {
             "by": "IdleonWikiBot",
             "from": version,
             "notice": NOTICE,
-            "talents": len(talents),
-            "tabSlots": len(tabs),
+            "talents": len(rows),
         },
-        "talents": talents,
-        "tabs": tabs,
+        "talents": rows,
     }
     return DataPage(
         title="Module:Talent/data.json",
         text=json.dumps(payload, ensure_ascii=False, indent=1) + "\n",
         content_model=JSON_MODEL,
         filename="Talent-data.json",
+    )
+
+
+def talent_tab_data(source: Source, version: str) -> DataPage:
+    """Which talents each tab shows, and where."""
+    rows = talent_tab_rows(source)
+    payload = {
+        "_generated": {
+            "by": "IdleonWikiBot",
+            "from": version,
+            "notice": NOTICE,
+            "tabSlots": len(rows),
+            "tabs": len({one["tab"] for one in rows}),
+        },
+        "tabs": rows,
+    }
+    return DataPage(
+        title="Module:TalentTab/data.json",
+        text=json.dumps(payload, ensure_ascii=False, indent=1) + "\n",
+        content_model=JSON_MODEL,
+        filename="TalentTab-data.json",
     )
 
 
@@ -264,4 +287,8 @@ def pages(source: Source, version: str) -> list[DataPage]:
     build, so they are not rewritten every run -- a page nothing has to say
     anything new about should not appear in a diff.
     """
-    return [companion_data(source, version), talent_data(source, version)]
+    return [
+        companion_data(source, version),
+        talent_data(source, version),
+        talent_tab_data(source, version),
+    ]
