@@ -176,3 +176,21 @@ would have uploaded the changelog under its slugs.
   above, and Exclusive's, where the wiki writes an explicit `0` for a companion
   that cannot be pulled and this writes nothing -- the same claim, differently
   spelled.
+- **A talent said what it did and never by how much.** `TalentDescriptions`
+  gives each of 680 talents four parallel lists and `TalentRepo` read two of
+  them; the second is ``[x1, x2, form1, y1, y2, form2]``, the two scalings a
+  description means by *(Table 1)* and *(Table 2)*. They are now read, as a
+  nested `Scaling` -- a function name and its two coefficients, which belong
+  together and are meaningless apart, since `x2` is a rate under ``add`` and an
+  interval under ``intervalAdd``.
+- **Checked against the wiki's own hand-written parameters: 63 of 63.** Every
+  parameter of all fifteen Barbarian talents, through the repository rather
+  than off the raw table. The functions are the game's own and
+  `models/formula.py` already evaluates every one, so nothing new was needed to
+  turn them into numbers.
+- **The question guard caught the first shape and was right to.** Loose `x1`
+  and `x2` fields on `Talent` are placeholder names the unnamed-column report
+  must be able to address, and they are not columns of its row. Grouping them
+  under the model that owns them is both what the guard wanted and the better
+  shape: a scaling is three things, not three fields that happen to sit
+  together.
