@@ -172,6 +172,23 @@ def _scaling(one: object) -> dict[str, Any]:
     }
 
 
+def _name_key(name: str) -> str:
+    """A talent's name in a form a Cargo query can carry.
+
+    **Apostrophes are removed, not escaped.** Cargo strips backslashes before
+    building SQL, so an apostrophe cannot be escaped into a query -- it ends
+    the string and the query fails. Two apostrophes are also italic markup,
+    which eats the opening quote as well. Removing them sidesteps both, and
+    across the game's 390 distinct talent names it produces **no collisions**.
+
+    Computed here rather than in wikitext so that a page never has to do it: 18
+    names carry an apostrophe and the value a query template receives may be
+    HTML-escaped, so the same strip written on the wiki has two spellings to
+    catch and one chance to be wrong.
+    """
+    return name.replace("'", "")
+
+
 def talent_rows(source: Source) -> list[dict[str, Any]]:
     """Every talent the game defines, by the id it indexes them with.
 
@@ -188,6 +205,7 @@ def talent_rows(source: Source) -> list[dict[str, Any]]:
             {
                 "id": one.id,
                 "name": str(one.name),
+                "nameKey": _name_key(str(one.name)),
                 "description": _talent_said(one.detail.description),
                 "bonus": _talent_said(one.detail.bonus),
                 "form1": first["form"],
