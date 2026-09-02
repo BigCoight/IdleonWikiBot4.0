@@ -1,8 +1,10 @@
 # Task 74 — The branches nobody extracted
 
-The logic corpus holds 1,069 rules and the game calls **512 branches it does not
-have**, across **47 of the 55 dispatching functions** we already decipher. This
-is not a naming gap or a rendering gap. The branches were never extracted.
+The logic corpus holds 1,069 rules and the bundle tests **313 branch names it
+does not have**. **215 of those are missed by a single structural cause**: the
+extractor walks only the direct children of a function body, so a chained
+`else if` — nested inside the `if` before it — is invisible to it. This is not a
+naming gap or a rendering gap. The branches were never extracted.
 
 **Everything below was measured on 1.20d, 2026-09-03, from
 `archive/bundles/84cff975ded2.js.gz` against `archive/84cff975ded2/rules.json`.
@@ -28,58 +30,63 @@ and `KillArcaneMobs` are the three master classes' abilities; `MakeOutpost_RG` i
 the fourth master class's. **None of them is in the corpus**, so none is
 rendered, checked, diffed or named.
 
-## The measurement, and the noise around it
+## The measurement, corrected twice
 
-A raw count of every `_customBlock_X("name")` gives **3,849** branches "missing"
-and is mostly rubbish: `addImgInst` alone accounts for 2,312 and its first
-argument is an image name, `DropSomething`'s is an item id, `PlaySound`'s is a
-sound. **A function whose first argument is a literal is not thereby a
-dispatcher.**
+**The first two numbers I produced were both wrong, in the same way.** A raw
+count of every `_customBlock_X("name")` gives **3,849** missing branches, of
+which `addImgInst` alone is 2,312 — its argument is an image name. Restricting to
+functions the corpus already holds branches for gives **512**, which is still
+wrong: **a literal passed to a dispatcher is not thereby a branch key.** Sampled,
+**332 of 400** of those 512 never appear as `"name" == param` anywhere.
 
-Restricting to functions the corpus **already** holds branches for — which proves
-they dispatch — gives the real figure:
+The honest measure counts only names that **are** a string-equality branch test,
+in either order, anywhere in the bundle:
 
 | | |
 | --- | ---: |
-| dispatchers we decipher and that are called with a literal | **55** |
-| **branches called but never deciphered** | **512** |
-| functions missing at least one | **47** |
+| distinct names used as a branch test | **1,373** |
+| in the corpus | 1,060 |
+| **not in the corpus** | **313** |
 
-| miss | called | have | function |
-| ---: | ---: | ---: | --- |
-| 79 | 88 | 9 | `Dreamstuff` |
-| 51 | 56 | 5 | `SkillStats` |
-| **46** | **70** | **24** | **`ArbitraryCode`** |
-| 33 | 134 | 102 | `Holes` |
-| 31 | 34 | 3 | `ArcaneType` |
-| 24 | 41 | 41 | `Holes2` |
-| 21 | 22 | 1 | `ActionBlock` |
-| 20 | 36 | 16 | `RiftStuff` |
-| 19 | 39 | 20 | `WorkbenchStuff` |
-| 18 | 86 | 68 | `Summoning` |
+## And one cause explains 215 of the 313
 
-**`ArbitraryCode` missing 46 of 70** is the one that should worry a reader: it is
-the dispatcher this project has deciphered since the beginning.
+`dispatch.py:44 branches_of` walks `definition.body.named_children` — **the
+direct children of the function body only.** A chained `else if` is not a direct
+child: it is the *alternative* of the `if` before it, nested one level deeper for
+every link in the chain.
 
-**`Holes2` is a different shape and worth its own answer.** 41 deciphered, 41
-called, and **24 of the called ones are not among the 41** — so it has branches
-we hold that nothing calls with a literal, *and* branches called that we do not
-hold. Two gaps in one function, and only one of them is this task's.
+**Every branch written as `else if` is missed. All 215 of them.**
+
+| | |
+| --- | ---: |
+| missing, written as `else if` at least once | **215** |
+| missing, plain `if` only — a second cause | **98** |
+
+Sampled the other way: **400 of 400 branches the corpus *does* hold are plain
+`if`.** The extractor has never once seen a chained branch.
+
+That is why `ActionBlock` has exactly one. `InitItemDefinitions` is the first
+`if` in its chain and the other 21 hang off it — including
+`else if("KillReindeer"==e)` and `else if("KillWormholeMobs"==e)`, which is
+visible in the bundle.
+
+**The remaining 98 are plain `if` and need their own explanation** — `Bonus`,
+`Cards`, `Experience`, `FIGHTING`, `ChoppinSpeed`, `Event_EndedSentence` among
+them. Do not assume one cause covers both groups.
 
 ## What to build
 
-**Phase 1 — why they were missed.** `logic/dispatch.py:44 branches_of` finds a
-function's branches. Something about these 512 defeats it. **Find the cause
-before writing a fix**: one reason that explains 400 of them is worth more than
-47 special cases, and a fix aimed at the symptom will quietly miss the next
-build's.
+**Phase 1 — confirm the cause, and find the second one.** The `else if` account
+above is the architect's and covers 215 of 313. **Confirm it against the parse
+tree rather than against this brief**, then explain the other 98 — they are plain
+`if` and something else defeats them.
 
 **Phase 2 — extract them**, into the same corpus, rendered by the same renderer,
 reachable by the same browser. A branch that arrives is a branch the existing
 checks can then find fault with.
 
-**Phase 3 — say what changed.** 512 new rules is a large movement in a corpus of
-1,069. `distortion`, `against_bare_values` and `rules_against_the_game` all run
+**Phase 3 — say what changed.** Up to 313 new rules in a corpus of 1,069 is a
+large movement. `distortion`, `against_bare_values` and `rules_against_the_game` all run
 over it, and **Task 51 measured that 98 of 1,069 rules were checked by nothing.**
 Re-take that number afterwards; it will move, and in which direction is a
 finding.
@@ -93,8 +100,18 @@ two million characters, and the largest are procedures no repository wants. Fact
 stay narrow. This task is about branches the corpus should already have had.
 
 Where a newly-extracted branch turns out to hold a constant a repository wants,
-**that is a `Fact`, and Task 70 built the way to take it.** Task 70 is unmerged
-at the time of writing; check before depending on it.
+**that is a `Fact`, and Task 70 built the way to take it** —
+`Fact(name, block, about, read)`, with `block_body` finding a `_customBlock_`
+definition and `read_facts` keeping what failed apart from what did not. **Task
+70 is still in flight at the time of writing** and its branch also touches
+`repos/talent/` and `models/talent/`; check whether it has landed, and do not
+work in `../wt-70`.
+
+**One thing to take from `facts.py` regardless.** `block_body` picks a
+definition by *"the longest wins"*, because a function's name appears at every
+call site as well as at its definition. If `branches_of` is ever handed the
+wrong definition, it finds no branches and reports none — worth ruling out while
+you are in there.
 
 ## Already decided
 
@@ -105,9 +122,12 @@ reason, not approximated.
 
 ## Acceptance
 
-- **The cause is stated before the fix**, and the fix is aimed at it. Say how
-  many of the 512 each cause accounts for.
-- **512 re-measured after extraction**, with what remains and why.
+- **The `else if` cause is confirmed or refuted by measurement**, not by reading
+  the code and agreeing with this brief. Say how many of the 313 it accounts for.
+- **The 98 plain-`if` misses have their own stated cause**, or are listed with
+  what defeated them.
+- **313 re-measured after extraction**, split into the 215 chained and the 98
+  plain, with what remains and why.
 - **`ActionBlock`'s 22 are in the corpus**, including the four `Kill*` and
   `MakeOutpost_RG`, and render.
 - **`ArbitraryCode` reaches 70 of 70**, or the shortfall is named.
