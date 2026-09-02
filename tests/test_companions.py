@@ -34,3 +34,29 @@ class TestAPoolKnowsItsBands:
     def test_a_member_of_another_pool_gets_no_band(self) -> None:
         pool = CompanionPool(order=0, members=[0, 1], bands=[0, 1, 1, 1, 1])
         assert pool.band_of(99) is None
+
+
+def test_the_game_names_two_groups_and_draws_the_names_as_pictures() -> None:
+    # The heading over each listed group is one character of font 472, so the
+    # name cannot be read at run time and is written down. A name for a pulled
+    # pool would be invented: the game draws those no heading at all.
+    from idleonwikibot.repos.overrides import load
+
+    named = {one["order"]: one["name"] for one in load("companion_odds")["group"]}
+    assert named == {3: "Exclusive Pets", 4: "Spectacular Pets"}
+
+
+def test_the_pull_thresholds_are_cumulative_and_rise() -> None:
+    # A pull walks these and stops at the first it is under, so a set that did
+    # not rise would make a band unreachable and no test of the odds would say
+    # so -- the wrong companion would simply never appear.
+    from idleonwikibot.repos.overrides import load
+
+    tiers = load("companion_odds")["thresholds"]
+    assert len(tiers) == 4
+    for one in tiers:
+        assert one == sorted(one), one
+        assert 0 < one[0] and one[-1] < 1
+    # Better food raises the chance of stopping early, which is what it is for.
+    for at in range(len(tiers) - 1):
+        assert tiers[at][0] < tiers[at + 1][0]

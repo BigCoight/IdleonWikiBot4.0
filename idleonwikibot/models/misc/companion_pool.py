@@ -19,15 +19,24 @@ class CompanionPool(Model):
     ids written out, with no cut points, and the game draws it as a section of
     its own beneath the pulled pools.
 
-    **The game does not name any of them in text.** Its headings are drawn as
-    single glyphs of font 472 -- the same trick every icon on that screen uses
-    -- so a name here would be invented. The wiki's own names for the pulled
-    pools (Legacy, Fallen Spirits, Shallow Waters) are its editors' and are not
-    stored on the row.
+    **The game names two of the five and draws the names as pictures.** The
+    heading over each listed group is one character of font 472, and cropping
+    the glyph out of the font reads it: `U+63E1` is *Exclusive Pets* and
+    `U+8A89` is *Spectacular Pets*. They are written down in
+    `overrides/tables/companion_odds.toml` because a glyph is not text and
+    nothing can read it again at run time.
+
+    The three pulled pools get no heading and so have no name from the game.
+    The wiki's Legacy, Fallen Spirits and Shallow Waters are its editors' words.
     """
 
     #: Where the game lists it, and the only stable way to refer to one.
     order: Count
+    #: What the game calls it, where it calls it anything. Two of the five
+    #: groups get a drawn heading and three do not, so this is empty for a
+    #: pulled pool -- the wiki's names for those are its editors' and are not
+    #: the game's.
+    name: str = ""
     #: The rows of `CompanionDB` this group holds, by index.
     members: list[int] = []
     #: The last index of each rarity band, for a pulled pool. Empty for a

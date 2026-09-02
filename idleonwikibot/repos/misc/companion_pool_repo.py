@@ -4,6 +4,7 @@ from __future__ import annotations
 
 from idleonwikibot.models.misc.companion_pool import BANDS, CompanionPool
 from idleonwikibot.repos.base import Repository
+from idleonwikibot.repos.overrides import load
 
 #: What separates one pulled pool from the next inside the single string the
 #: game writes them all into.
@@ -36,6 +37,10 @@ class CompanionPoolRepo(Repository[CompanionPool]):
     category = "Misc"
 
     def build(self) -> None:
+        named = {
+            int(one["order"]): str(one["name"])
+            for one in load("companion_odds").get("group", [])
+        }
         # A build from before this screen existed ships neither section, and a
         # companion with no way to be come by is the truthful answer for it.
         if not self.sections_present():
@@ -59,13 +64,18 @@ class CompanionPoolRepo(Repository[CompanionPool]):
                 )
             self.add(
                 str(order),
-                CompanionPool(order=order, members=members, bands=bands),
+                CompanionPool(
+                    order=order, name=named.get(order, ""), members=members, bands=bands
+                ),
             )
             order += 1
 
         for run in groups[1] if len(groups) > 1 else []:
             members = [int(one) for one in str(run).split(",") if one != ""]
-            self.add(str(order), CompanionPool(order=order, members=members))
+            self.add(
+                str(order),
+                CompanionPool(order=order, name=named.get(order, ""), members=members),
+            )
             order += 1
 
     def of(self, member: int) -> CompanionPool | None:

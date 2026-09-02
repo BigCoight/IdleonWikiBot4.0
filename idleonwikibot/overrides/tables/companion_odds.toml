@@ -1,0 +1,75 @@
+# The companion pull's odds, and the names the game gives its groups.
+#
+# Neither is in a shipped table. The odds are constants compiled into the pull
+# itself, and the group names are drawn as single glyphs of a bitmap font, so
+# both are read out of the build by hand and written here.
+#
+# ## The group names
+#
+# `CompanionSetsInfo` holds five groups and names none of them. The screen draws
+# a heading over the last two, as characters of font 472 -- "Guilds Copy" -- and
+# the glyphs read as words when the font is cropped:
+#
+#   U+63E1 in font 472  ->  "Exclusive Pets"     the 47-id list
+#   U+8A89 in font 472  ->  "Spectacular Pets"   the 13-id list
+#
+# The three pulled pools get no heading and so have no name from the game. The
+# wiki calls them Legacy, Fallen Spirits and Shallow Waters; those are its
+# editors' words and are not repeated here.
+#
+# **"Spectacular Pets" is a name nothing else has.** The wiki has no such tab:
+# it files the one released member, Glunko Supreme, under Exclusive and does not
+# mention the category.
+#
+# ## The odds
+#
+# A pull rolls a float and walks these cumulative thresholds; the band it stops
+# in is picked uniformly, so a companion's chance is its band's share divided by
+# how many companions share the band. One row per food tier, best food last.
+#
+# **Checked against the wiki's own table: 78 of 140 values agree**, 39 in each
+# of the two live pools. Where they disagree, **which side is right is not
+# settled by the comparison**: the wiki is a page people edit by hand and it is
+# old in places -- the prose on it was measured 55% out of date against what the
+# game ships -- so a difference is as likely to be a stale page as a wrong
+# threshold. Two groups of disagreement, and they read differently:
+#
+#   * **Legacy, 0 of 44.** The pull reads run 0 or run 2 of the pool string
+#     depending on `OptionsListAccount[351]`, so which pool is live is a save
+#     setting and Legacy is not it. Its odds are what somebody recorded while it
+#     was, and nothing here should reproduce them.
+#   * **The last band, 9 of 48 in each live pool** -- three companions across
+#     three food tiers. Taking the last band as one minus the final threshold
+#     disagrees with the page. **Nothing derives a chance from these yet**, and
+#     that is deliberate: a number that is right four times in five is the kind
+#     nobody checks again.
+#
+# ## What a new entry needs
+#
+# The threshold read out of the build, and the wiki value it reproduces. A
+# number nobody has checked against a rendered page does not belong here: these
+# are constants nothing else can confirm.
+#
+# WRITTEN BY CODE: no. Nothing in this project writes this file.
+
+# One row per food tier, worst first. Four thresholds; the fifth band is what
+# is left over, and is the part that does not yet reproduce.
+thresholds = [
+  [0.002, 0.010, 0.050, 0.200],
+  [0.006, 0.020, 0.100, 0.350],
+  [0.014, 0.039, 0.219, 0.620],
+  [0.030, 0.075, 0.400, 0.900],
+]
+
+# The groups the game gives a heading, by their order in `CompanionSetsInfo`.
+# The three pulled pools are absent because the game draws them no heading.
+
+[[group]]
+order = 3
+name = "Exclusive Pets"
+glyph = "U+63E1"
+
+[[group]]
+order = 4
+name = "Spectacular Pets"
+glyph = "U+8A89"
