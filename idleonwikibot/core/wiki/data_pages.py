@@ -35,6 +35,8 @@ from typing import Any
 from idleonwikibot.core.wiki.source import Source
 from idleonwikibot.repos.misc.companion_pool_repo import CompanionPoolRepo
 from idleonwikibot.repos.misc.companion_repo import CompanionRepo
+from idleonwikibot.repos.talent.talent_repo import TalentRepo
+from idleonwikibot.repos.talent.talent_tree_repo import TalentTreeRepo
 
 #: What the game writes as a companion's bonus for a row it has not released.
 #: The developer's own sentence, and a better answer than anything derived.
@@ -146,6 +148,114 @@ def companion_data(source: Source, version: str) -> DataPage:
     )
 
 
+def _talent_said(text: object) -> str:
+    """One of the game's talent strings as a template call can carry it.
+
+    Three substitutions, and each is forced rather than chosen. The underscore
+    is the game's space. **The pipe is the game's line break and cannot survive
+    a template call**, where it would start a new parameter and silently take
+    the rest of the sentence with it. And ``{`` and ``}`` are left exactly
+    alone: here they are the two value slots, which is the opposite of what
+    they mean in a companion's text, where the number is already written and
+    the brace stands for a plus.
+    """
+    return str(text).replace("_", " ").replace("|", "<br/>")
+
+
+def _scaling(one: object) -> dict[str, Any]:
+    """One scaling as three fields, or three blanks where there is none."""
+    func = getattr(one, "func", "") if one is not None else ""
+    return {
+        "form": str(func),
+        "x1": getattr(one, "x1", None) if one is not None else None,
+        "x2": getattr(one, "x2", None) if one is not None else None,
+    }
+
+
+def talent_rows(source: Source) -> list[dict[str, Any]]:
+    """Every talent the game defines, by the id it indexes them with.
+
+    **Keyed by id and not by name.** 680 rows carry 390 distinct names, and the
+    same talent appears on as many as four class tabs; a table keyed by name
+    would lose rows and join the wrong ones together.
+    """
+    rows: list[dict[str, Any]] = []
+    for _key, one in source.repo(TalentRepo).items():
+        first = _scaling(one.detail.first)
+        second = _scaling(one.detail.second)
+        active = one.active
+        rows.append(
+            {
+                "id": one.id,
+                "name": str(one.name),
+                "description": _talent_said(one.detail.description),
+                "bonus": _talent_said(one.detail.bonus),
+                "form1": first["form"],
+                "x1": first["x1"],
+                "x2": first["x2"],
+                "form2": second["form"],
+                "y1": second["x1"],
+                "y2": second["x2"],
+                "cooldown": active.cooldown if active else None,
+                "actionTime": active.cast_time if active else None,
+                "manaCost": active.mana_cost if active else None,
+                "enhancement": _talent_said(one.enhancement),
+            }
+        )
+    rows.sort(key=lambda row: row["id"])
+    return rows
+
+
+def talent_tab_rows(source: Source) -> list[dict[str, Any]]:
+    """Which talents each tab shows, and where.
+
+    **The arrangement is its own table.** A talent sits on up to four tabs and
+    the tabs are what a class page asks about, so joining the two in one table
+    would repeat every talent's description once per tab it appears on.
+    """
+    rows: list[dict[str, Any]] = []
+    talents = {one.id: one for _key, one in source.repo(TalentRepo).items()}
+    for name, tree in source.repo(TalentTreeRepo).items():
+        for at, which in enumerate(tree.talents):
+            one = talents.get(int(which))
+            if one is None:
+                continue
+            rows.append(
+                {
+                    "tab": name,
+                    "tabName": str(name).title(),
+                    "special": tree.special,
+                    "position": at + 1,
+                    "talentId": one.id,
+                    "talentName": str(one.name),
+                }
+            )
+    return rows
+
+
+def talent_data(source: Source, version: str) -> DataPage:
+    """The talent data page: the talents, and the tabs that arrange them."""
+    talents = talent_rows(source)
+    tabs = talent_tab_rows(source)
+    payload = {
+        "_generated": {
+            "by": "IdleonWikiBot",
+            "from": version,
+            "notice": NOTICE,
+            "talents": len(talents),
+            "tabSlots": len(tabs),
+        },
+        "talents": talents,
+        "tabs": tabs,
+    }
+    return DataPage(
+        title="Module:Talent/data.json",
+        text=json.dumps(payload, ensure_ascii=False, indent=1) + "\n",
+        content_model=JSON_MODEL,
+        filename="Talent-data.json",
+    )
+
+
 def pages(source: Source, version: str) -> list[DataPage]:
     """Every page this project owns, for one build.
 
@@ -154,4 +264,4 @@ def pages(source: Source, version: str) -> list[DataPage]:
     build, so they are not rewritten every run -- a page nothing has to say
     anything new about should not appear in a diff.
     """
-    return [companion_data(source, version)]
+    return [companion_data(source, version), talent_data(source, version)]

@@ -194,3 +194,31 @@ would have uploaded the changelog under its slugs.
   under the model that owns them is both what the guard wanted and the better
   shape: a scaling is three things, not three fields that happen to sit
   together.
+- **The talents go to Cargo in two tables, because a talent and its
+  arrangement are two things.** `Talents` is one row per talent, **keyed by id
+  and not by name** -- 680 rows carry 390 distinct names and one talent appears
+  on as many as four tabs, so a name key would lose rows and join the wrong
+  ones. `TalentTabs` is the arrangement: **485 slots**, 28 class tabs of 15 and
+  5 special tabs of 13, holding 379 distinct talents.
+- **Every number on every class page was checked against the data first:
+  1,569 agree and 3 differ**, across the nine parameters the wiki types by
+  hand. All three are the wiki being stale rather than the data being wrong --
+  `Gilded Sword` has three rows and only one is on a tab, and `Charge Syphon`
+  has no twin at all, so the page's `100 / 10` is the game's `4000 / 1000` from
+  an older build.
+- **`{` is *(Table 1)* and `}` is *(Table 2)*.** Across every class page the
+  brace a description carries and the marker the wiki writes agree **342 of
+  347**, and the five are one talent name reused by rows on no tab. **This is
+  the opposite of what a brace means in a companion's text**, where the number
+  is already written and the brace stands for a plus, so the two are converted
+  by different code and neither guesses.
+- **The pipe is the game's line break and cannot survive a template call**,
+  where it would start a new parameter and take the rest of the sentence with
+  it. It becomes `<br/>` in the data page, which is the same place the game's
+  underscores are taken out.
+- **A whole tab could be one query, and that was tried and dropped.** **90 of
+  the 347 talent calls carry a note** and five carry a `max` -- a quarter of
+  them -- and a one-query tab has nowhere to put any of it. `TalentFromStore`
+  is one call per talent instead: every number comes from the store and
+  everything hand-written is passed through, so a migration cannot silently
+  delete a quarter of what people wrote.
