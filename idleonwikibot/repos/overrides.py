@@ -27,6 +27,7 @@ from __future__ import annotations
 
 import tomllib
 from dataclasses import dataclass
+from enum import StrEnum
 from functools import cache, lru_cache
 from pathlib import Path
 from typing import Any
@@ -48,6 +49,7 @@ FOLDER_OF: dict[str, str] = {
     # names/ -- this thing is identified as X, and the identification needs evidence.
     "asset_families": "names",
     "export_differences": "names",
+    "item_routes": "names",
     "logic_ids": "names",
     "logic_inputs": "names",
     "logic_names": "names",
@@ -637,6 +639,89 @@ def sprite_sheets() -> dict[str, str]:
         sheets[monster] = sheet
         claimed[sheet] = monster
     return sheets
+
+
+class RouteVerdict(StrEnum):
+    """What a repository's item ids are saying about the item."""
+
+    #: The row hands the item to a player.
+    Source = "Source"
+    #: The row spends the item.
+    Use = "Use"
+    #: Both, in different fields -- a recipe makes one item and eats five.
+    SourceAndUse = "SourceAndUse"
+    #: The row refers to the item for some other reason: it has a picture, a
+    #: slab position, a set, or a name that happens to spell an item id.
+    Mention = "Mention"
+
+    @property
+    def sources(self) -> bool:
+        """Whether a repository with this verdict may contribute a source."""
+        return self in (RouteVerdict.Source, RouteVerdict.SourceAndUse)
+
+    @property
+    def uses(self) -> bool:
+        """Whether a repository with this verdict may contribute a use."""
+        return self in (RouteVerdict.Use, RouteVerdict.SourceAndUse)
+
+
+@dataclass(frozen=True, slots=True)
+class ItemRoute:
+    """What one repository's item ids mean, and which field carries them."""
+
+    repository: str
+    verdict: RouteVerdict
+    #: The field or fields the item id is read from, so a reason can be checked
+    #: against a row rather than argued about.
+    fields: str
+    #: Items the sweep counted when the entry was written.
+    sample: int
+    reason: str
+
+
+@lru_cache(maxsize=1)
+def item_routes() -> dict[str, ItemRoute]:
+    """What each repository's item ids mean, keyed by repository class name.
+
+    `SourceRepo` may only take a route from a repository whose verdict
+    ``sources``, and `UsesRepo` only from one whose verdict ``uses``. A
+    repository that references an item and is absent from this map is
+    unclassified, and the report refuses it rather than treating it as harmless
+    -- **a reference is not a source**, and the commonest way to get that wrong
+    is to sweep every repository for item ids and believe the total.
+
+    Raises:
+        ValueError: If an entry is missing a field, or names a verdict that is
+            not one of the four. A half-written entry would let a repository
+            through the guard without anyone having decided about it.
+    """
+    routes: dict[str, ItemRoute] = {}
+    for entry in load("item_routes").get("route", []):
+        try:
+            verdict = RouteVerdict(str(entry["verdict"]))
+        except KeyError:
+            raise ValueError(f"An item-route entry has no verdict: {entry}") from None
+        except ValueError:
+            raise ValueError(
+                f"{entry.get('repository')!r} has verdict {entry['verdict']!r}, "
+                f"which is not one of {', '.join(one.value for one in RouteVerdict)}"
+            ) from None
+        try:
+            route = ItemRoute(
+                repository=str(entry["repository"]),
+                verdict=verdict,
+                fields=str(entry["fields"]),
+                sample=int(entry["sample"]),
+                reason=str(entry["reason"]),
+            )
+        except KeyError as missing:
+            raise ValueError(
+                f"An item-route entry has no {missing} field: {entry}"
+            ) from None
+        if not route.reason.strip():
+            raise ValueError(f"{route.repository!r} states no reason for its verdict")
+        routes[route.repository] = route
+    return routes
 
 
 @dataclass(frozen=True, slots=True)

@@ -1,0 +1,394 @@
+# What each repository's item ids mean: a source, a use, or neither.
+#
+# Forty-nine of the exported repositories name an item somewhere, and most of
+# them are not saying where the item comes from. `AssetRepo` names 2,415 because
+# each has a picture; `SlabItemSortRepo` names 1,927 because each has a place in
+# the slab. Mining either for sources would tell a reader that a card drops from
+# its own artwork, and it would look comprehensive while doing it.
+#
+# So every repository that references an item is written down here with a
+# verdict, and `SourceRepo` may only take a route from one marked `Source` or
+# `SourceAndUse`. A repository that references an item and has no entry is
+# refused loudly rather than assumed harmless: an unclassified repository is one
+# nobody has looked at, which is exactly the state this file exists to end.
+#
+# ## The verdicts
+#
+#   Source        the row says the item is handed to a player
+#   Use           the row says the item is spent
+#   SourceAndUse  both, in different fields -- a recipe makes one and eats five
+#   Mention       the row refers to the item for some other reason
+#
+# ## What an entry needs
+#
+#   [[route]]
+#   repository = "FishPoolRepo"
+#   verdict    = "Source"
+#   fields     = "fish, cardDrop"      # which field carries the item id
+#   sample     = 26                    # items referenced, on 1.20d
+#   reason     = "..."                 # one line, about the field and not the repository
+#
+# **The reason has to be about the field.** "It is a fishing table" says nothing;
+# "fishing a pool yields the fish and, at cardChance, the card" is checkable
+# against the row in front of you.
+#
+# ## The trap this file is mostly made of
+#
+# Twenty-four of the forty-nine are mentions, and four of those are one word that
+# happens to be an item id -- `GuildIconRepo.colour = "Gold"`,
+# `MealRepo.bonusKey = "Cash"`, `DungeonPassiveRepo.levelUpText = "EXP"`, and
+# `ObolRarityRepo`'s keys `Gold` and `Void`. A larger family of the same thing is
+# the resource nodes: `Copper`, `OakTree`, `Fish1` and `Bug1` are monster ids in
+# `MonsterRepo` and `CardRepo` *and* item ids, and the two are different things.
+# **A shared spelling is not a relationship.** Before adding a `Source` entry,
+# open the field and read a row.
+#
+# `sample` is what the sweep counted when the entry was written. It is not
+# checked -- the game adds items -- but a figure that has moved a long way is a
+# sign the field means something else now.
+#
+# WRITTEN BY CODE: no. The report reads this and never writes it.
+
+[[route]]
+repository = "AssetRepo"
+verdict = "Mention"
+fields = "name"
+sample = 2415
+reason = "the item has a picture; artwork is not a route"
+
+[[route]]
+repository = "SlabItemSortRepo"
+verdict = "Mention"
+fields = "<key>"
+sample = 1928
+reason = "the item has a place in the slab; existing is not being obtainable"
+
+[[route]]
+repository = "ItemSetRepo"
+verdict = "Mention"
+fields = "<key>"
+sample = 429
+reason = "the item belongs to a set; a set is a property, not a route"
+
+[[route]]
+repository = "RandoListRepo"
+verdict = "Mention"
+fields = "elements[]"
+sample = 268
+reason = "exactly one granting call reads a rando list, and it picks its row at run time"
+
+[[route]]
+repository = "CardDropChanceRepo"
+verdict = "Mention"
+fields = "<key>"
+sample = 228
+reason = "the card's drop rate; the rate is not where the card comes from"
+
+[[route]]
+repository = "EquipmentSetRepo"
+verdict = "Mention"
+fields = "armour[]/tools[]/weapons[]"
+sample = 189
+reason = "which slot a piece fits"
+
+[[route]]
+repository = "StorageOrderRepo"
+verdict = "Mention"
+fields = "<key>"
+sample = 81
+reason = "the bag's place in the storage order"
+
+[[route]]
+repository = "MonsterRepo"
+verdict = "Mention"
+fields = "<key>"
+sample = 74
+reason = "a resource node whose id collides with an item id (Copper, OakTree)"
+
+[[route]]
+repository = "CardRepo"
+verdict = "Mention"
+fields = "monster"
+sample = 58
+reason = "what the card is of, not where the card comes from"
+
+[[route]]
+repository = "MapRepo"
+verdict = "Mention"
+fields = "afkTargetSide / enemy"
+sample = 46
+reason = "the map's AFK target, a monster id colliding with an item id"
+
+[[route]]
+repository = "MapSceneRepo"
+verdict = "Mention"
+fields = "afkTargetSide"
+sample = 39
+reason = "as MapRepo"
+
+[[route]]
+repository = "FishingToolkitRepo"
+verdict = "Mention"
+fields = "<key>"
+sample = 28
+reason = "which line/lure the item is"
+
+[[route]]
+repository = "KeychainBonusRepo"
+verdict = "Mention"
+fields = "<key>"
+sample = 25
+reason = "the keychain's bonuses; nothing here says where a keychain comes from"
+
+[[route]]
+repository = "CritterRepo"
+verdict = "Mention"
+fields = "<key>"
+sample = 11
+reason = "which critter the item is"
+
+[[route]]
+repository = "MapDataRepo"
+verdict = "Mention"
+fields = "enemy"
+sample = 7
+reason = "as MapRepo"
+
+[[route]]
+repository = "TrapBoxRepo"
+verdict = "Mention"
+fields = "<key>"
+sample = 7
+reason = "which trap box the item is"
+
+[[route]]
+repository = "ItemEquipNoteRepo"
+verdict = "Mention"
+fields = "<key>"
+sample = 7
+reason = "a note shown on the item"
+
+[[route]]
+repository = "DungeonEnemyRepo"
+verdict = "Mention"
+fields = "<key>"
+sample = 7
+reason = "a dungeon resource node colliding with an item id"
+
+[[route]]
+repository = "EnemyNavRepo"
+verdict = "Mention"
+fields = "crystalName/next/prev"
+sample = 6
+reason = "crystal monster ids colliding with item ids"
+
+[[route]]
+repository = "CompanionRepo"
+verdict = "Mention"
+fields = "id"
+sample = 6
+reason = "companion ids colliding with item ids"
+
+[[route]]
+repository = "ObolRarityRepo"
+verdict = "Mention"
+fields = "<key>"
+sample = 2
+reason = "the rarity words Gold and Void collide with item ids"
+
+[[route]]
+repository = "MealRepo"
+verdict = "Mention"
+fields = "bonusKey"
+sample = 1
+reason = "the bonus key `Cash` collides with an item id"
+
+[[route]]
+repository = "InfiniteTerritoryRepo"
+verdict = "Mention"
+fields = "enemies[].id"
+sample = 1
+reason = "a monster id colliding with an item id"
+
+[[route]]
+repository = "GuildIconRepo"
+verdict = "Mention"
+fields = "colour"
+sample = 1
+reason = "the colour word `Gold` collides with an item id"
+
+[[route]]
+repository = "DungeonPassiveRepo"
+verdict = "Mention"
+fields = "passives[].levelUpText"
+sample = 1
+reason = "the stat key `EXP` collides with an item id"
+
+[[route]]
+repository = "EnemyTableRepo"
+verdict = "Source"
+fields = "drops[].item"
+sample = 693
+reason = "a monster's own drop list -- already SourceRepo's Drop route"
+
+[[route]]
+repository = "EnemyRepo"
+verdict = "Source"
+fields = "drops.drops[].item"
+sample = 693
+reason = "the same drops, joined onto the enemy"
+
+[[route]]
+repository = "TaskUnlocksRepo"
+verdict = "Source"
+fields = "tiers[][].item"
+sample = 161
+reason = "a world's task tiers hand the item over"
+
+[[route]]
+repository = "DropTableRepo"
+verdict = "Source"
+fields = "drops[].item"
+sample = 161
+reason = "a shared drop table -- reaches DetDrops, NOT SourceRepo"
+
+[[route]]
+repository = "VendorRepo"
+verdict = "Source"
+fields = "stock[].item"
+sample = 136
+reason = "the shop sells it"
+
+[[route]]
+repository = "GemShopRepo"
+verdict = "Source"
+fields = "item"
+sample = 74
+reason = "the gem shop sells it"
+
+[[route]]
+repository = "SubTableRepo"
+verdict = "Source"
+fields = "sources[].name"
+sample = 71
+reason = "which monsters reach a shared table -- DetDrops' second route"
+
+[[route]]
+repository = "FishPoolRepo"
+verdict = "Source"
+fields = "fish / cardDrop"
+sample = 26
+reason = "fishing a pool yields the fish and, at cardChance, the card"
+
+[[route]]
+repository = "FlurboShopRepo"
+verdict = "Source"
+fields = "intId"
+sample = 14
+reason = "the Flurbo shop sells it"
+
+[[route]]
+repository = "AnvilRepo"
+verdict = "Source"
+fields = "item"
+sample = 14
+reason = "the anvil produces it"
+
+[[route]]
+repository = "TaskShopDescRepo"
+verdict = "Source"
+fields = "reward"
+sample = 9
+reason = "the task shop hands it over"
+
+[[route]]
+repository = "WeeklyShopRepo"
+verdict = "Source"
+fields = "internalName"
+sample = 6
+reason = "the weekly-boss shop sells it (Items section only)"
+
+[[route]]
+repository = "SkullShopRepo"
+verdict = "Source"
+fields = "rewardId"
+sample = 6
+reason = "the skull shop sells it"
+
+[[route]]
+repository = "RecipeRepo"
+verdict = "SourceAndUse"
+fields = "<key> / components[].item"
+sample = 701
+reason = "the key is crafted; the components are spent"
+
+[[route]]
+repository = "NpcRepo"
+verdict = "SourceAndUse"
+fields = "quests[].rewards[].item / itemRequirements[].item"
+sample = 406
+reason = "quest pay and quest cost"
+
+[[route]]
+repository = "PostOfficeRepo"
+verdict = "SourceAndUse"
+fields = "rewards[].item / orders[].item"
+sample = 162
+reason = "box pay and box cost"
+
+[[route]]
+repository = "RefineryCostRepo"
+verdict = "SourceAndUse"
+fields = "<key> / cost[].item"
+sample = 38
+reason = "the salt is produced; the costs are spent"
+
+[[route]]
+repository = "BubbleRepo"
+verdict = "Use"
+fields = "requirements[].item"
+sample = 146
+reason = "brewing cost"
+
+[[route]]
+repository = "VialRepo"
+verdict = "Use"
+fields = "item"
+sample = 86
+reason = "the item the vial is brewed from"
+
+[[route]]
+repository = "JewelRepo"
+verdict = "Use"
+fields = "requirements[].item"
+sample = 21
+reason = "jewel cost"
+
+[[route]]
+repository = "ChipRepo"
+verdict = "Use"
+fields = "requirements[].item"
+sample = 21
+reason = "chip cost"
+
+[[route]]
+repository = "SaltLickRepo"
+verdict = "Use"
+fields = "item"
+sample = 6
+reason = "salt lick cost"
+
+[[route]]
+repository = "BuildingRepo"
+verdict = "Use"
+fields = "levelUpReq[].item"
+sample = 6
+reason = "building level-up cost"
+
+[[route]]
+repository = "PrayerRepo"
+verdict = "Use"
+fields = "soul"
+sample = 5
+reason = "the soul a prayer costs"
+
