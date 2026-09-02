@@ -131,17 +131,17 @@ class TestThePagesThisProjectOwns:
         assert page.as_manifest()["contentModel"] == "json"
 
     def test_a_title_that_cannot_be_a_filename_travels_in_the_manifest(self) -> None:
-        # `Module:IdleonWikiBot/Companions.json` holds a colon and a slash, so
+        # `Module:Companion/data.json` holds a colon and a slash, so
         # unlike every other page this project writes it cannot be named by its
         # file. The manifest is what carries the title instead.
         from idleonwikibot.core.wiki.data_pages import DataPage
         from idleonwikibot.core.wiki.export import UNSAFE
 
         page = DataPage(
-            title="Module:IdleonWikiBot/Companions.json",
+            title="Module:Companion/data.json",
             text="{}",
             content_model="json",
-            filename="Companions.json",
+            filename="Companion-data.json",
         )
         assert UNSAFE & set(page.title)
         assert not UNSAFE & set(page.filename)

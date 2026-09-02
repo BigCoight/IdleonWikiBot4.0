@@ -13,9 +13,13 @@ out of the text. It is a rendering, and it lives beside the wikitext for the
 same reason.
 
 **A page title is not a filename here**, which is the one way this differs from
-`export.py`. ``Module:IdleonWikiBot/Companions.json`` holds a colon and a slash
-and cannot be a file on Windows, so the titles travel in a manifest beside the
-files rather than as their names.
+`export.py`. ``Module:Companion/data.json`` holds a colon and a slash and cannot
+be a file on Windows, so the titles travel in a manifest beside the files rather
+than as their names.
+
+**The title follows the wiki's own convention**, not one invented here:
+`Module:Bribes/data.json` and `Module:Gemshop/data.json` are both a Lua module
+with its data on a ``/data.json`` subpage, and this is the third.
 
 **The data page is JSON and the wiki knows it.** A ``Module:*.json`` page has
 the ``json`` content model, which the wiki validates on save -- so a data page
@@ -124,10 +128,10 @@ def companion_data(source: Source, version: str) -> DataPage:
         "companions": rows,
     }
     return DataPage(
-        title="Module:IdleonWikiBot/Companions.json",
+        title="Module:Companion/data.json",
         text=json.dumps(payload, ensure_ascii=False, indent=1) + "\n",
         content_model=JSON_MODEL,
-        filename="Companions.json",
+        filename="Companion-data.json",
     )
 
 
