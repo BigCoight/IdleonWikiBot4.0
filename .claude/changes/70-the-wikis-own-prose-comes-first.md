@@ -267,3 +267,25 @@ would have uploaded the changelog under its slugs.
   carries an optional `Page`: a row naming a page wins there and the general row
   is used everywhere else. The maintainer's own field list had `Page` in it and
   this branch had dropped it.
+- **Both tables carry a `NameKey`, written here rather than derived on the
+  wiki.** An apostrophe cannot reach a Cargo `WHERE`: backslash escapes are
+  stripped before the SQL is built, and two apostrophes are italic markup,
+  which eats the opening quote as well. Deriving it in wikitext was tried and
+  is fragile -- a value reaching a template may arrive as the character or as
+  `&#39;`, so the same strip has two spellings to catch. **18 talent names
+  carry an apostrophe and no companion name does**, but the two lists are the
+  same author writing about the same game, so companions get the key too rather
+  than wait to discover the first one as a broken page. 390 talent names and 93
+  companion names, no collisions either side.
+- **The notes tables display what they hold.** `Data:Talent notes` and
+  `Data:Companion notes` render a sortable table as well as storing, so an
+  editor can see the 133 entries that already exist instead of reading template
+  calls. Checked before publishing: **no value would break a table cell** --
+  six notes span several lines and one embeds a table of its own, and none
+  begins a line with a pipe.
+- **Two presentation choices moved out of the row template and into the
+  editors' table.** The World 7 embargo image on nine companions and the colour
+  on the exclusives were the wiki's decisions, not the game's -- the game gives
+  those companions no rarity band at all -- and they were hard-coded against a
+  group name. They are `CompanionNotes` rows now, so lifting the embargo is an
+  edit to a data page rather than to a template.

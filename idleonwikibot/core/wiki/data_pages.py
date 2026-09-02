@@ -90,6 +90,7 @@ def companion_rows(source: Source) -> list[dict[str, Any]]:
         rows.append(
             {
                 "name": str(one.display_name or key),
+                "nameKey": _name_key(str(one.display_name or key)),
                 "internalName": key,
                 "order": one.order,
                 "effect": _said(one.desc),
@@ -174,6 +175,11 @@ def _scaling(one: object) -> dict[str, Any]:
 
 def _name_key(name: str) -> str:
     """A talent's name in a form a Cargo query can carry.
+
+    Used for companions as well as talents. **No companion name carries an
+    apostrophe today** -- 93 of 93 are clean -- but 18 talent names do, and the
+    two lists are written by the same person about the same game; waiting for
+    the first one to arrive would mean discovering it as a broken page.
 
     **Apostrophes are removed, not escaped.** Cargo strips backslashes before
     building SQL, so an apostrophe cannot be escaped into a query -- it ends
