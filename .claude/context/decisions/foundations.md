@@ -693,3 +693,77 @@ the check runs both ways because a stale entry reads exactly like a live one.
 that the fork never had, so `MonsterRepo` -- 199 KB identical to `EnemyRepo`'s
 `details` in 409 of 409 rows -- would have disappeared unremarked from the one
 place a consumer looks.
+
+## The wiki's own prose is read back -- decisions awaiting numbers
+
+Three task branches were unmerged while this was written, so these carry no
+numbers either. The architect assigns them at the merge.
+
+**The prose we hold is 55% wrong, and that is the measurement the rest follows
+from.** Of 261 values where either the wiki or our copy carries a paragraph,
+**143 differ**; of 2,005 pages read, 843 differ in something. Uploading what we
+held would have replaced what people wrote since with what they wrote before, on
+more than half of everything anybody has written. The maintainer's worry was
+real and one step further along than the question implied.
+
+**The live read goes in its own file, and the old cache stays.**
+`overrides/tables/wiki_prose.toml` is what the pages said when they were last
+read; `wiki_pages.toml` keeps the 3.0 cache, the page titles and the equipment
+sets. Two arguments, and the second is the one that decided it:
+- `wiki_pages.toml`'s own header says nothing in this project writes it, and a
+  scrape writing it makes that false for a file a person edits by hand;
+- **reporting drift needs both sides to still exist.** A scrape that overwrote
+  the older copy could say what changed once and never again, and the next run
+  would have nothing to compare against but itself.
+
+**Every note comes from the wiki itself and nothing falls back.** `prose.py`
+reads a paragraph or a quest's note only from the live file. The older cache is
+kept for the page titles, the equipment sets and the comparison, and its notes
+are read by nothing: measured, the only prose it can still supply is **16 notes,
+every one on a page that was read successfully and no longer carries it** -- so
+a fallback does not fill a gap, it resurrects somebody's deletion. Dropping it
+changes **2 exported pages**, `Game Message` and `Unmade Character`, neither of
+which exists on the wiki, and both only lose a placeholder `|notes= `.
+
+**A page that does not exist on the wiki gets no entry at all.** It is counted
+apart -- 674 of 2,991 -- and writing an empty entry for it would claim somebody
+had looked and found nothing to say, which is the one thing the absent/empty
+distinction exists to stop. Same for the 23 redirects and the 289 pages that
+carry no infobox of the kind they are about.
+
+**Fifty pages per request, not one.** MediaWiki's own limit for an account with
+no special rights. Reading every page this project writes is **49 requests**
+instead of 2,438, on a wiki somebody else pays for, and the pause between them
+is a second. Every page is cached on arrival, so a second run costs nothing and
+a run that dies part way keeps what it read.
+
+**Every value written is read back before the file is kept.** The renderer
+produces the TOML, `tomllib` parses it, and every value has to come back
+identical or the run stops and the file is not written. This is the
+`str.strip("$$NEWLINE$$")` failure made impossible rather than watched for:
+**290 of 290 values were then found again in the page they came off, byte for
+byte**, including the 4 beginning with `N`, the 9 with `L` and the 34 with a
+space.
+
+**The wiki wins, and a removal is still shown.** Where the two differ the wiki's
+version is kept -- ours is older by construction. The kinds are counted apart
+because they are not equally worth a reader's time: 859 blank-against-blank, 22
+template renames the wiki did across hundreds of pages, and then the 121 that
+are somebody's writing -- 59 rewritten, 57 added, **5 removed**. The last is the
+one that deletes a sentence somebody wrote, and it is printed in full.
+
+**The other infoboxes carry no prose, measured rather than assumed.** 289 pages
+exist and carry no `{{npc}}`, `{{InfoItem}}` or `{{InfoEnemy}}`. Of those,
+`{{Boss}}` (6), `{{InfoDungeonEnemy}}` (23) and `{{SkillNode}}` (33) have **no
+`notes` parameter at all**, and every one of the 128 `{{InfoStamp}}` and 28
+`{{Fishingaccessory}}` pages has one and it is blank. Reading them would gain
+**nothing**, so they are not read.
+
+**41 quest names in `wiki_pages.toml` had lost their first letter, and nobody
+knew.** The file's header claimed none of them was bitten; it had been checked
+against the paragraphs and never against the `name` keys. `Eyexperience` was
+stored as `yexperience` and matched no quest the game ships, so **11 notes
+reached no page at all**. Repaired from the live pages, which is the repair route
+the header itself names. Five rows name a quest neither the game nor the wiki has
+any more and are left alone: there is nothing to check a repair against, and
+guessing the letter is what the header forbids.

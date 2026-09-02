@@ -21,7 +21,14 @@ from idleonwikibot.models.npc.dialogue import DialogueLine, Quest
 from idleonwikibot.models.npc.npc import Npc
 from idleonwikibot.models.npc.npc_head import NpcHead
 
-EMPTY = Prose(title="Someone", notes="", quests={})
+#: An NPC whose page has not been read, so nothing is known about its prose --
+#: `notes=None` rather than `""`, which would say the page carries the parameter
+#: and nobody has filled it in. The two render differently and both occur.
+EMPTY = Prose(title="Someone", notes=None, quests={})
+
+#: An NPC whose page carries an empty `notes`, which is what most of the wiki's
+#: own pages do.
+BLANK_NOTES = Prose(title="Someone", notes="", quests={})
 
 
 def test_a_parameter_with_no_value_is_left_out_entirely() -> None:

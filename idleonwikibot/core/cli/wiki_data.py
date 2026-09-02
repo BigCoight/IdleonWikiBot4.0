@@ -1,0 +1,112 @@
+"""``wiki-data`` -- write the pages this project owns, and put them on the wiki.
+
+Every other wiki command renders a page the wiki already has. This one writes
+the handful **the bot owns outright**: created by it, replaced by it, and
+carrying a notice saying so. Today that is the companion data module, which the
+wiki has no equivalent of at all.
+
+**The upload is never the default**, as `wiki-upload`'s is not. The pages are
+written to ``exported/<version>/wiki/`` with a manifest giving each one its
+title, and nothing is sent unless the run says ``--upload``.
+
+**A page title is not a filename**, which is why the manifest exists:
+``Module:IdleonWikiBot/Companions.json`` cannot be a file on Windows.
+"""
+
+from __future__ import annotations
+
+import argparse
+import json
+
+from idleonwikibot.core.cli.common import add_archive_root, add_common, fail
+from idleonwikibot.core.cli.resolve import NotExtracted, sections_for
+from idleonwikibot.core.store.archive import Archive, MissingArtefact
+from idleonwikibot.core.wiki import data_pages
+from idleonwikibot.core.wiki.client import Wiki, WikiError
+from idleonwikibot.core.wiki.source import Source
+from idleonwikibot.repos.version import Version
+
+#: Where the owned pages are written, beside the rendered ones.
+FOLDER = "wiki"
+
+#: The manifest naming each file's page, since a title cannot be a filename.
+MANIFEST = "_pages.json"
+
+
+def add_parser(subcommands: argparse._SubParsersAction[argparse.ArgumentParser]) -> None:
+    write = subcommands.add_parser(
+        "wiki-data",
+        help="Write the data pages this project owns on the wiki, and with "
+        "--upload put them there. Prints what it would do and stops otherwise.",
+    )
+    write.add_argument(
+        "--version", help="Which build. Omit to use the newest capture."
+    )
+    write.add_argument(
+        "--api", help="The wiki's api.php. Needed only with --upload."
+    )
+    write.add_argument(
+        "--username",
+        help="The wiki account. The password is read from the environment and "
+        "is never printed or stored.",
+    )
+    write.add_argument(
+        "--upload",
+        action="store_true",
+        help="Actually put the pages on the wiki. Without this nothing is sent.",
+    )
+    add_common(write)
+    add_archive_root(write)
+    write.set_defaults(handler=run_wiki_data)
+
+
+def run_wiki_data(args: argparse.Namespace) -> int:
+    try:
+        _directory, resolved = sections_for(
+            Archive(args.archive_root), args.version, args.sections_root
+        )
+        source = Source.for_version(Version(resolved.label, args.sections_root))
+        owned = data_pages.pages(source, resolved.label)
+    except (MissingArtefact, NotExtracted, FileNotFoundError, KeyError) as error:
+        return fail(error)
+
+    root = args.sections_root.parent / "exported" / resolved.label / FOLDER
+    root.mkdir(parents=True, exist_ok=True)
+    for page in owned:
+        (root / page.filename).write_text(page.text, encoding="utf-8", newline="\n")
+        print(f"  {len(page.text):8,} bytes  {page.title}")
+    (root / MANIFEST).write_text(
+        json.dumps([one.as_manifest() for one in owned], indent=2) + "\n",
+        encoding="utf-8",
+    )
+    print(f"{len(owned)} pages -> {root}")
+
+    if not args.upload:
+        print()
+        print("nothing was sent. Pass --upload with --api to put these on the wiki.")
+        return 0
+    if not args.api:
+        return fail("--upload needs --api")
+
+    from idleonwikibot.core.wiki import upload
+
+    username, password = upload.credentials(args.username)
+    if not username:
+        return fail(f"no wiki account: pass --username or set ${upload.USER_VAR}")
+    if not password:
+        return fail(f"no wiki password: set ${upload.PASSWORD_VAR}")
+
+    wiki = Wiki(args.api)
+    try:
+        wiki.log_in(username, password)
+        for page in owned:
+            wiki.edit(
+                page.title,
+                page.text,
+                f"Generated from {resolved.label}",
+                content_model=page.content_model,
+            )
+            print(f"  wrote {page.title}")
+    except WikiError as error:
+        return fail(error)
+    return 0

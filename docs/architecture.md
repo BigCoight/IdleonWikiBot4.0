@@ -205,7 +205,13 @@ survey of the 115 sections 3.0 registered settled it:
 The subset is small and stable enough that a Python evaluator covers it, which keeps
 the project to one language, one toolchain, and `mypy --strict` end to end.
 Extraction sits behind a narrow interface, so a JS backend can be swapped in later
-if the 215 `_customBlock_*` engine functions ever become interesting.
+if the `_customBlock_*` engine functions ever need running rather than reading.
+
+Some of them are already read. A handful of constants the game ships in no table
+at all live as literals inside one of these functions, and the **facts pass**
+reads them off the syntax tree into a `_customblocks` section that repositories
+consume like any other. See
+[adding-a-data-type.md](adding-a-data-type.md#5-a-constant-the-game-ships-in-no-table).
 
 ### Bonus formulas
 

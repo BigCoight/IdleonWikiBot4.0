@@ -59,6 +59,7 @@ FOLDER_OF: dict[str, str] = {
     # tables/ -- the game ships no data for this, so a person wrote it down.
     "cauldrons": "tables",
     "colosseums": "tables",
+    "companion_groups": "tables",
     "custom_sources": "tables",
     "drop_inserts": "tables",
     "dungeon_traits": "tables",
@@ -73,6 +74,7 @@ FOLDER_OF: dict[str, str] = {
     "sailing_islands": "tables",
     "spelunking_chapters": "tables",
     "wiki_pages": "tables",
+    "wiki_prose": "tables",
     "worlds": "tables",
     # sprites/ -- which sheet is which monster, and how it is cut.
     "sprite_grids": "sprites",

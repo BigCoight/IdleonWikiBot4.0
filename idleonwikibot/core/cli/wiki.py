@@ -243,6 +243,11 @@ def _written_pages(root: Path, only: str | None) -> list[tuple[str, str]]:
     """Every page on disk, by the title it goes to the wiki under."""
     found: list[tuple[str, str]] = []
     for folder in sorted(root.iterdir()):
+        # A leading underscore marks a directory that is not pages -- the
+        # changelog's own tree lives under `_changes/`, and uploading those
+        # under their slugs would create pages nobody asked for.
+        if folder.name.startswith("_"):
+            continue
         if not folder.is_dir() or (only and folder.name != only):
             continue
         for path in sorted(folder.rglob("*.txt")):
@@ -268,10 +273,23 @@ def run_wiki_upload(args: argparse.Namespace) -> int:
 
     wiki = Wiki(args.api)
     run = upload.Run()
+    omitted = upload.omitted_pages(root)
     try:
         for title, text in pages:
+            why = omitted.get(title, "")
+            sent = upload.last_sent(root, title)
+            # The wiki is asked about a page only when the answer could change
+            # what happens to it. A page that is not for the wiki, and one whose
+            # text has not moved since it was last sent, are both settled here.
+            current = (
+                None
+                if why or (sent is not None and sent == upload.wrap(text, resolved.label))
+                else wiki.read(title)
+            )
             run.plans.append(
-                upload.plan_page(title, text, wiki.read(title), resolved.label)
+                upload.plan_page(
+                    title, text, current, resolved.label, sent=sent, omitted=why
+                )
             )
     except WikiError as error:
         return fail(error)
@@ -295,6 +313,7 @@ def run_wiki_upload(args: argparse.Namespace) -> int:
             if plan.action not in (upload.Action.CREATE, upload.Action.EDIT):
                 continue
             wiki.edit(plan.title, plan.text, f"Generated from {resolved.label}")
+            upload.record_sent(root, plan.title, plan.text)
             print(f"  {plan.action} {plan.title}")
     except WikiError as error:
         # A failure stops the run rather than carrying on: the next page is not
@@ -311,7 +330,7 @@ def run_wiki_upload(args: argparse.Namespace) -> int:
 def _print_plan(run: upload.Run, show_diff: bool) -> None:
     counted = run.counted()
     for plan in run.plans:
-        if plan.action is upload.Action.SKIP:
+        if plan.action in (upload.Action.SKIP, upload.Action.OMIT):
             continue
         sign = "+" if plan.delta >= 0 else ""
         size = "" if plan.action is upload.Action.REFUSE else f"  {sign}{plan.delta}"

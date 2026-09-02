@@ -36,8 +36,8 @@ is that a regeneration touching `HolesInfo` cannot rewrite the file holding
 
 ## Every file says whether code writes it
 
-Look for `WRITTEN BY CODE:` in the header before you type in one. **All 93 files
-carry the line and 69 of them say yes**, so the header is the answer and this
+Look for `WRITTEN BY CODE:` in the header before you type in one. **All 96 files
+carry the line and 70 of them say yes**, so the header is the answer and this
 table is a summary of it -- read the file.
 
 | | Written by | What it does to a hand edit |
@@ -48,6 +48,7 @@ table is a summary of it -- read the file.
 | `names/save_indexes/*.toml` (37) | `naming --write-proposals` | appends only; an entry already here is never touched |
 | `names/section_indexes/*.toml` (28) | `core.tools.reports.index_atlas` | merges: keeps every entry, drops comments between them |
 | `sprites/sprite_grids.toml` | `sprites --check-grids` | fills in the `0 x 0` stub you answered, in place |
+| `tables/wiki_prose.toml` | `wiki-prose` | rewrites the whole file from the live wiki; nothing typed in survives, and nothing typed in belongs there |
 
 Everything else is hand-written only, and no code path leads to it.
 

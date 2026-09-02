@@ -28,7 +28,11 @@ class Companion(Model):
     x1: Count = column(3)
     x2: Count = column(4)
     x3: Count = column(5)
-    x4: Count = column(6)
+    #: What recycling a spare copy returns, in Pet Crystals. Confirmed against
+    #: the wiki's own table -- 2000 for King Doot, 450 for Rift Slug, 150 for
+    #: Dedotated Ram and Crystal Custard -- and it falls with the rarity band,
+    #: which is what the wiki colours its rows by.
+    recycle_crystals: Count = column(6)
     x5: Count = column(7)
     x6: Count = column(8)
     x7: Count = column(9)
@@ -36,6 +40,25 @@ class Companion(Model):
     #: both.
     desc2: DisplayText = column(10)
     bonus2: Numeric = column(11)
+
+    #: Where the row sits in `CompanionDB`. **The game's own key**: the pools,
+    #: the bundle map and the save's own level map all address a companion by
+    #: this and never by name, and one name is used twice.
+    order: Count | None = None
+    #: Which pool or list the game comes by this one from, by that group's
+    #: order in `CompanionSetsInfo`. None for a companion in no group, which is
+    #: an ordinary answer: the game defines rows it gives no way to obtain.
+    pool: Count | None = None
+    #: Which rarity band inside a pulled pool, counting from the rarest, or
+    #: None where the group has no bands. The wiki's row colour is this.
+    band: Count | None = None
+    #: The Gem Shop bundle that sells it, where one does.
+    bundle: str = ""
+    #: The chance of pulling this one, as a percentage, one per food tier and
+    #: worst food first. **Empty where the game does not say**: a companion in
+    #: no pulled pool is not pulled at all, and the pool the game is not
+    #: running has no odds it computes. A number here would claim otherwise.
+    chances: list[float] = []
 
     #: The companion's shipped name. Companions are monsters, so this comes
     #: from the monster table: `slimeB` is `Glunko The Massive`. Six of them

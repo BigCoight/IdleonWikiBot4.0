@@ -99,3 +99,147 @@ code for one consumer's benefit.
 matched it, so that NPC's hand-written location, star sign and maiden name never
 reached it and the joke fields were re-rolled every run. Repaired; the count of
 NPCs placed by the game but undeclared by hand goes **27 to 26**.
+
+---
+
+# How stale the prose we hold turned out to be
+
+**Measured 2026-09-01 against the live wiki at `idleon.wiki`, off 1.20d's
+pages.** 49 requests, 50 titles each, one at a time. Nothing was written to the
+wiki and nothing logged in.
+
+## What was read
+
+| | |
+| --- | ---: |
+| Pages this project writes that carry prose | **2,991** |
+| Distinct titles among them | **2,438** |
+| **Read** | **2,005** |
+| **Do not exist on the wiki yet** | **674** |
+| Redirect somewhere else | 23 |
+| Exist and carry no infobox of their kind | 289 |
+
+By kind: npc **112 read, 3 missing, 6 no infobox**; item **1,755 read, 546
+missing, 158 no infobox, 2 redirects**; enemy **138 read, 125 missing, 125 no
+infobox, 21 redirects**.
+
+## How far our copy had drifted
+
+**Of 261 values where either side carries a paragraph, 143 differ -- 55%.**
+1,002 differences in all, on 843 pages.
+
+| kind | count | which side is right |
+| --- | ---: | --- |
+| Blank against blank: 3.0's cache stored a single space where the page has an empty parameter (706 item, 120 npc), and 33 npc quests the other way | **859** | the wiki |
+| Somebody rewrote it (46 npc, 13 item) | **59** | the wiki |
+| The wiki has prose and we have none (26 npc, 16 enemy, 15 item) | **57** | the wiki |
+| The wiki renamed a template -- `{{CraftReq}}` is `{{ItemDisplay}}` now | **22** | the wiki |
+| **We have prose and the wiki no longer does** (3 npc, 2 item) | **5** | the wiki, and it deletes a sentence somebody wrote |
+| The page has no row for a quest the game ships | 1 | neither |
+
+Named examples, checked by hand: Bandit Bob's paragraph was reworded; Builder
+Bird's *"(for a limited time only) gave us"* is now *"gives the … Type 'give me
+hat' while standing under the bird"*; Baba Yaga's hourly-spawn paragraph became a
+24-hour one; Bill Brr's *Coin Shenanigans* and *Duckin' and Shatterin'* gained
+notes and his *Laughin' Amphibian* lost one; Boop's daily-spawn note is gone from
+the wiki entirely.
+
+## What is now carried that was not
+
+| | rows | of which a paragraph |
+| --- | ---: | ---: |
+| `npc` | 112 | 72, plus 118 quest notes over 345 quest rows |
+| `item` | 1,755 | 51 |
+| **`enemy`** | **138** | **16** |
+
+**Enemy prose reached our export from nothing at all before this.** 3.0's
+`EnemyNoteRepo` holds **37 rows, 21 of them a paragraph**; taking those 37 to the
+live wiki gives **6 unchanged, 6 rewritten, 1 removed, 1 monster the game no
+longer ships, and 23 whose page carries no `{{InfoEnemy}}`** -- the Soul and
+Critter cards, which are item pages. So 3.0's 37 was never 37 monsters' worth of
+prose, and the live wiki's 16 is the real figure.
+
+## The other infoboxes were checked and carry nothing
+
+Of the 289 pages that exist and carry no infobox of their kind:
+
+| template | pages | what its `notes` parameter holds |
+| --- | ---: | --- |
+| `{{InfoStamp}}` | 128 | present, blank on every one |
+| `{{Fishingaccessory}}` | 28 | present, blank on every one |
+| `{{SkillNode}}` | 33 | **no such parameter** |
+| `{{InfoDungeonEnemy}}` | 23 | **no such parameter** |
+| `{{Boss}}` | 6 | **no such parameter** |
+
+Reading them would gain nothing, so nothing reads them. **48 of the 125 enemy
+pages with no infobox are item pages** -- a monster and an item sharing a display
+name -- which is the uploader's problem and not the prose's.
+
+## The old cache is not a fallback
+
+Measured after the read: the only prose `wiki_pages.toml` can still supply that
+the live file does not is **16 notes, every one on a page that was read
+successfully and no longer carries it** -- 14 the wiki deleted, 2 whose quest row
+the page no longer has. A fallback therefore never fills a gap; it resurrects
+somebody's deletion, so there is none. Dropping it changes **2 exported pages**,
+`Game Message` and `Unmade Character`, neither of which exists on the wiki, and
+both only lose a placeholder `|notes= `. The old file is still read for the page
+titles and the equipment sets, which are not prose.
+
+## Repaired on the way past
+
+**41 of `wiki_pages.toml`'s 265 quest names had lost their first letter** to
+`str.strip("$$NEWLINE$$")`, and the file's header said none had. It had been
+checked against the paragraphs, never against the `name` keys. Every one of the
+41 matched no quest the game ships, so its note rendered as the unwritten space:
+**11 of them carried real prose that reached no page at all.** Repaired from the
+live pages. Five rows name a quest neither the game nor the wiki has any more and
+are left as they are.
+
+**No value lost a character this time**, and the check is not an assertion about
+the code: every value the file holds was searched for in the cached page it came
+off, and **290 of 290 are there byte for byte**, first character included -- 4
+beginning with `N`, 9 with `L`, 5 with `W`, 1 each with `E` and `I`, and 34 with
+a space.
+
+---
+
+# What we write, against the live wiki
+
+**Measured 2026-09-02 over the 1,901 pages that exist on both sides.**
+
+| | before | after |
+| --- | ---: | ---: |
+| Byte-identical | 48 | **1,143** |
+| ItemRepo | 39 | 1,080 |
+| EnemyRepo | 0 | 63 |
+| NpcRepo | 9 | 0 |
+
+The NPC pages cannot match and should not: **1,187 of their differing lines are
+punctuation 3.0 stripped and uploaded**, and ours is the correct text.
+
+Of the 758 pages still differing when this was taken, by who is right:
+
+| lines | | which side |
+| ---: | --- | --- |
+| 1,187 | punctuation 3.0 stripped, then uploaded | ours |
+| 783 | article content no generated page produces | neither |
+| 474 | `setname`, disagreeing in both directions -- 287 we write and the wiki does not, 187 it writes and we cannot | unsettled |
+| 196 | dialogue the game has changed since somebody edited the page | the game |
+| 156 | values 3.0 truncated, and `noquest` counts it scraped wrong | ours |
+| 110 | `level` we write and the wiki does not | ours |
+
+## What an upload would do
+
+| | |
+| ---: | --- |
+| 2,554 | refuse -- no page carries the marker, because this bot has never written one |
+| 489 | omit |
+| 35 | create |
+
+**833 of the edits would destroy something** -- 5,126 lines, of which 4,087 are
+not parameters at all but hand-written article content. `The Button` is 1,031
+lines on the wiki and 7 lines here; `Sushi Station` 357 against 7; `Lucky Lad`
+loses 249 `{{detdrops}}` rows recorded by hand. **The marker would not stop any
+of them**, because a page adopted once is a page the bot then flattens. That is
+the argument for the data-table route rather than page ownership.
