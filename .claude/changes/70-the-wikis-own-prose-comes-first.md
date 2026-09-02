@@ -117,3 +117,38 @@ none of them named. Creates fall from **307 to 35**.
 `_isOld`, which is a better mechanism than reading the wiki to find out we have
 nothing to say. `_written_pages` also stopped collecting `_changes/`, which
 would have uploaded the changelog under its slugs.
+- **Every companion group is named, and the three that looked nameless were the
+  game's all along.** The buy screen draws no heading over the three pulled
+  pools, which is why they were recorded as having no name; the Pet Park draws
+  their banner headings, and the maintainer read **Legacy**, **Fallen Spirits**
+  and **Shallow Waters** off them. Each name is **confirmed against the wiki by
+  membership rather than by order** -- all 11 of Legacy's, all 12 of Fallen
+  Spirits' and all 12 of Shallow Waters' companions are in the pool named,
+  **35 of 35**. Each entry now says where its name was read: `glyph` and `font`
+  for one drawn as a bitmap character, `seen` for one read off a running screen,
+  and a test holds that every entry carries exactly one of the two.
+- **`{` is the game's plus, not a slot to fill.** It writes `{5% All Skill
+  Efficiency` where the wiki writes `+5%`, and the number is already in the
+  string: on every row that opens with one, **23 of 26 equal the row's own
+  `bonus` field**. **71 braces across 30 of the 93 companions** reached the data
+  page as literal `{`. No companion string contains a `}`, and `+` already
+  appears 35 times, so the two characters are distinct rather than one being the
+  other's marker. Companion text substitutes it; **`core/wiki/item.py` still
+  strips it and drops the plus with it**, which is recorded rather than fixed
+  here -- it was measured on companions only.
+- **Legacy publishes no pull chances, because the odds we extract do not
+  describe it.** The current banners price **four** food tiers as cumulative
+  band thresholds; Legacy prices **five** as multipliers (x1, x1.25, x1.6, x2,
+  x3), and its per-companion chances are its base chance times each -- Rift
+  Slug's `1 / 1.25 / 1.6 / 2 / 3` *are* the multipliers. **None of Legacy's own
+  band edges is in the 1.20d bundle in any spelling**: 41.64, 53.31, 66.66,
+  81.12, 50.44, 36.6, 20.76 and 6.24 return nothing as percentages and nothing
+  as fractions. Applying the extracted table to it produced numbers matching no
+  banner that has ever existed. `CompanionPool.current_odds` marks it, declared
+  in the override rather than tested for in code.
+- **The extracted odds reproduce the wiki exactly where they apply**: Fallen
+  Spirits **12 of 12** and Shallow Waters **12 of 12**, within the wiki's own
+  rounding. The only disagreements left are Legacy's, which is the finding
+  above, and Exclusive's, where the wiki writes an explicit `0` for a companion
+  that cannot be pulled and this writes nothing -- the same claim, differently
+  spelled.

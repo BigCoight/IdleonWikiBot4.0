@@ -26,8 +26,10 @@ class CompanionPool(Model):
     `overrides/tables/companion_odds.toml` because a glyph is not text and
     nothing can read it again at run time.
 
-    The three pulled pools get no heading and so have no name from the game.
-    The wiki's Legacy, Fallen Spirits and Shallow Waters are its editors' words.
+    The three pulled pools get no heading **here**, but the game names them on
+    its other screens: Legacy, Fallen Spirits and Shallow Waters are the banner
+    headings in the Pet Park. Those are read off a screen by a person rather
+    than extracted, so they live in the same override file as the two glyphs.
     """
 
     #: Where the game lists it, and the only stable way to refer to one.
@@ -37,6 +39,12 @@ class CompanionPool(Model):
     #: pulled pool -- the wiki's names for those are its editors' and are not
     #: the game's.
     name: str = ""
+    #: Whether the odds table this project extracts describes this pool.
+    #: **False for Legacy**, which prices five food tiers as multipliers where
+    #: the extracted table holds four cumulative bands, and whose own band
+    #: edges are in no build we hold. A pool this is false for publishes no
+    #: chances rather than chances computed from the wrong table.
+    current_odds: bool = True
     #: The rows of `CompanionDB` this group holds, by index.
     members: list[int] = []
     #: The last index of each rarity band, for a pulled pool. Empty for a

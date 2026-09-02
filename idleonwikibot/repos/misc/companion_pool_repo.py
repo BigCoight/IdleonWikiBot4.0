@@ -37,9 +37,13 @@ class CompanionPoolRepo(Repository[CompanionPool]):
     category = "Misc"
 
     def build(self) -> None:
-        named = {
-            int(one["order"]): str(one["name"])
-            for one in load("companion_groups").get("group", [])
+        groups_declared = load("companion_groups").get("group", [])
+        named = {int(one["order"]): str(one["name"]) for one in groups_declared}
+        # Absent means the extracted odds describe the pool, which is true of
+        # every pool but Legacy; only a pool that says otherwise is excluded.
+        current = {
+            int(one["order"]): bool(one.get("current_odds", True))
+            for one in groups_declared
         }
         # A build from before this screen existed ships neither section, and a
         # companion with no way to be come by is the truthful answer for it.
@@ -65,7 +69,11 @@ class CompanionPoolRepo(Repository[CompanionPool]):
             self.add(
                 str(order),
                 CompanionPool(
-                    order=order, name=named.get(order, ""), members=members, bands=bands
+                    order=order,
+                    name=named.get(order, ""),
+                    current_odds=current.get(order, True),
+                    members=members,
+                    bands=bands,
                 ),
             )
             order += 1

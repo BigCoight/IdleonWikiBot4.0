@@ -7,10 +7,17 @@
 # came from. Nothing can read them again at run time, which is why they are
 # written here and not extracted.
 #
-# The three pulled pools get no heading, so the game gives them no name. The
-# wiki's Legacy, Fallen Spirits and Shallow Waters are its editors' words and
-# are deliberately not repeated here: they would look like game data a build
-# could refresh, and no build ever will.
+# The three pulled pools get no heading **on the buy screen**, which is why
+# they were once recorded as nameless. They are named elsewhere in the game:
+# the maintainer read Legacy, Fallen Spirits and Shallow Waters off the banner
+# headings in the Pet Park, and the View Bonuses screen shows the same
+# sections. So these are the game's words after all, not the wiki's -- but they
+# are **read by a person off a screen**, not extracted, and no build will ever
+# refresh them.
+#
+# Each pulled pool's name was confirmed against the wiki by membership rather
+# than by order: every one of Legacy's 11, Fallen Spirits' 12 and Shallow
+# Waters' 12 companions is in the pool named here, 35 of 35.
 #
 # **"Spectacular Pets" is a name nothing else has.** The wiki has no such tab --
 # it files that group's one released member, Glunko Supreme, under Exclusive.
@@ -24,9 +31,19 @@
 #
 # ## What a new entry needs
 #
-# The codepoint the heading is drawn with, and the font it is drawn in. A name
-# read off a rendered glyph and nothing else: a group the game draws no heading
-# for has no name to record.
+# Where the name was read, and how. `glyph` and `font` for a heading drawn as
+# one character of a bitmap font; `seen` for a name read off a screen in the
+# running game, naming the screen. A group whose name nothing in the game shows
+# has no name to record and gets no entry.
+#
+# `current_odds = false` marks a pool the extracted odds table does not
+# describe. Legacy is the only one: it prices five food tiers as multipliers
+# (x1, x1.25, x1.6, x2, x3) against the four cumulative bands
+# `core/extract/companion_odds.py` reads, and **none of its band edges is in
+# the 1.20d bundle in any spelling** -- 41.64, 53.31, 66.66, 81.12, 50.44,
+# 36.6, 20.76 and 6.24 all return nothing, as percentages and as fractions.
+# Applying the current table to it produced numbers matching no banner that has
+# ever existed, so it publishes no chances at all.
 #
 # WRITTEN BY CODE: no. Nothing in this project writes this file.
 
@@ -41,3 +58,19 @@ order = 4
 name = "Spectacular Pets"
 glyph = "U+8A89"
 font = 472
+
+[[group]]
+order = 0
+name = "Legacy"
+seen = "the banner heading in the Pet Park"
+current_odds = false
+
+[[group]]
+order = 1
+name = "Fallen Spirits"
+seen = "the banner heading in the Pet Park"
+
+[[group]]
+order = 2
+name = "Shallow Waters"
+seen = "the banner heading in the Pet Park"

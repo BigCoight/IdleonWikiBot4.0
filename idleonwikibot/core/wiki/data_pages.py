@@ -107,8 +107,19 @@ def companion_rows(source: Source) -> list[dict[str, Any]]:
 
 
 def _said(text: object) -> str:
-    """One of the game's strings as a reader sees it."""
-    return str(text).replace("_", " ")
+    """One of the game's strings as a reader sees it.
+
+    Two substitutions, both of them the game's own spelling rather than ours.
+    The underscore is the game's space. **The brace is the game's plus**: it
+    writes ``{5% All Skill Efficiency`` where the wiki writes ``+5%``, and the
+    number is already in the string -- checked against the ``bonus`` field on
+    every row that starts with one, where **23 of 26 agree**. So it is not a
+    slot to fill, which is what the brace means in a talent's description; here
+    filling it would write the number twice.
+
+    Nothing here touches ``}``: **no companion string contains one.**
+    """
+    return str(text).replace("_", " ").replace("{", "+")
 
 
 def companion_data(source: Source, version: str) -> DataPage:
