@@ -25,6 +25,8 @@ class MapSceneRepo(Repository[MapScene]):
     still given a row. The position is what every other map table indexes by, so
     leaving the empty ones out would put every later map one place off for
     anyone reading the ordered export.
+
+    `MapRepo` carries all four of these fields under the map's own name.
     """
 
     sections = (

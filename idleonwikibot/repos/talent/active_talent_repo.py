@@ -55,4 +55,24 @@ class ActiveTalentRepo(Repository[ActiveTalent]):
                 self.version.problem(
                     f"Attack move {name!r} has no {', '.join(missing)}"
                 )
-            self.add(str(name).replace("_", " ").strip(), ActiveTalent(name=name, **fields))
+            self.add(move_key(name), ActiveTalent(name=name, **fields))
+
+
+def move_key(name: str) -> str:
+    """The key a move is filed under, from the name either table spells it with.
+
+    Both this section and ``TalentIconNames`` write a move's name with
+    underscores for spaces, and `TalentRepo` joins the two by that name -- 92 of
+    the 93 moves are a talent. Written once and used by both, because the join
+    is exact and two ways of spelling a name break it:
+
+    - **Underscores.** With them left in, 13 of the 93 match instead of 92, and
+      a join that quietly finds a seventh of what is there looks like a correct
+      join over a game that ships less than it does.
+    - **Case.** The game writes every one of these names in capitals, but a
+      talent's name reaches the join through `TalentDetail.name`, which is
+      title-cased for display -- so ``FIST_OF_RAGE`` arrives as ``Fist Of
+      Rage``. Upper-casing here costs nothing: all 93 of the game's own move
+      names are already capitals, so no key this repository files under moves.
+    """
+    return str(name).replace("_", " ").strip().upper()

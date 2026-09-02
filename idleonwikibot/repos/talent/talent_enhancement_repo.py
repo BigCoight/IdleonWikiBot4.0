@@ -18,6 +18,9 @@ class TalentEnhancementRepo(Repository[TalentEnhancement]):
 
     Sorted numerically. The section is a JSON object, and ``"318"`` sorts before
     ``"36"`` as text.
+
+    All eleven ids are talents, so `TalentRepo` carries every one of these rows
+    on the talent it belongs to.
     """
 
     sections = ("TalentEnhDisp",)

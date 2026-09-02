@@ -26,6 +26,14 @@ class ItemRepo(Repository[Item]):
     No `notes` and no wiki `itemSet`: both come from repositories this project
     does not port, and the absence is recorded on the row rather than filled
     with a blank.
+
+    **One of three repositories over the same 2,461 items, and the joins are all
+    it holds.** What an item *is* lives in the other two: `ItemDetailRepo` has the
+    common block the game ships -- price, type, craft level -- and
+    `SpecificItemRepo` has the block that depends on what kind of thing it is,
+    an armour piece's stats or a stamp's bonus. All three key by the internal
+    name. The wiki's item page joins this repository to `SpecificItemRepo` for
+    exactly that reason.
     """
 
     sections = ()

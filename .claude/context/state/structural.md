@@ -244,3 +244,197 @@ reason for:
 - **`extract/resources.py:names_by_asset`** — superseded by
   `AssetRepo._resource_names`, which reads the same table **and additionally
   explains the actor/sprite distinction.**
+
+## What 168 repositories actually describe (Task 68, 1.20d, 2026-09-01)
+
+**Every figure re-measured from a fresh export off the 1.20d capture.** The
+committed `generated/exported/latest` was stale at the time -- 165 repositories,
+missing `BehaviourRepo`, `GameAttributeRepo` and `MapLayoutRepo` -- so anything
+measured off it undercounts by three.
+
+`reports/repo-overlap.md` and `core.tools.reports.repo_overlap` hold the sweep.
+**168 repositories, 795 pairs sharing at least one key, 584 at 90% containment
+or better**, sorted:
+
+| Kind | Pairs |
+| --- | ---: |
+| same identity | 6 |
+| subset | 112 |
+| shared input, different subject | 0 |
+| coincidence | 466 |
+
+**466 of the 584 are positions inside positions**, and that is the headline.
+34 of the 168 repositories key by number, and any two of those share every key
+of the shorter one. The overlap corpus is 80% noise by construction.
+
+**The 6 identities are three families and one resolved pair:** the item trio
+(`ItemRepo`/`ItemDetailRepo`/`SpecificItemRepo`, 2,461 rows, three pairs),
+`EnemyRepo`/`MonsterRepo` (409), `PetRepo`/`PetStatRepo` (68), and
+`MapPortalsRepo`/`MapSceneRepo` (327).
+
+**`MapPortalsRepo`/`MapSceneRepo` is real identity wearing a numeric key**, and
+the chain is three links, each with an offset sweep or the game's own code:
+
+- `RiftStuff.eclipseSkulls` and `WorkbenchStuff.OverkillQTY` both evaluate
+  `MapAFKtarget.indexOf(<monster>)` and feed the answer straight into
+  `MapDetails[that][0][0]`. The game states the shared index.
+- The 7 maps `MapName` calls a Town are exactly the 7 whose `MapAFKtarget` is
+  `Nothing` -- 7/7 at offset 0, 0 or 1 at every offset in -3..+3.
+- 64 rows of `MapMainNPC` name an NPC whose actor is compiled into the map file
+  called `MapName[i]`, against 3, 2, 0 and 1 at the neighbouring offsets.
+
+**The other four equal-length pairs are coincidence** -- `ArenaBonus`/`RiftTask`
+(16), `CarryCapacity`/`OrionUpgrade` (9), `SummonUnit`/`Worship` (8),
+`BellBonus`/`TaskUnlocks` (7). None shares a section; no rule in the corpus
+reads a section of both; nothing outside their own length joins them.
+
+**Screening for a same-length table that names the slots is worse than useless
+here**, and this is decision 24 measured inside one report: the screen offers
+`AdvancedOptions` (the options menu) for the arena's 16 and `PowerSuffixes` (the
+`K`/`M`/`B` number suffixes) for the bell's 7, and offers *nothing* for the one
+pair that is real, because `MapName`'s 327 slots hold only 167 names and 160
+copies of the padding `z`.
+
+**Shared input is measured and is nearly worthless.** 12 of the 172 sections
+declared by name are read by more than one repository; **11 of the 12 are read
+by repositories with not one key in common.** The exception is `ClassNames`,
+where `GameClassRepo` and `TalentTreeRepo` share 28 keys -- a subset, not a
+merge.
+
+**The talent family is five repositories reading four different sections**, and
+`category = "Talents"` is an output folder rather than a source: four are
+written there and `LegendTalentRepo` is written under `Worlds/7`.
+
+| repo | rows | reads |
+| --- | ---: | --- |
+| `TalentRepo` | 680 | `TalentIconNames`, `TalentDescriptions` |
+| `ActiveTalentRepo` | 93 | `scripts.CustomMaps` |
+| `LegendTalentRepo` | 40 | `LegendTalents` |
+| `TalentTreeRepo` | 33 | `ClassNames`, `TalentOrder` |
+| `TalentEnhancementRepo` | 11 | `TalentEnhDisp` |
+
+The only pair sharing any key is `TalentEnhancementRepo` inside `TalentRepo`, at
+**11 rows** -- and those are real, because `TalentEnhDisp` is shipped as a
+mapping keyed by the talent's own id rather than as a list to be numbered. A
+subject in common, not an array. `ActiveTalentRepo` reads
+**`scripts.CustomMaps`**, not `AFKactivity`/`AFKrange`/`AFKtype`: those three are
+field names inside it.
+
+**The item trio disagrees with itself, which no join can paper over.**
+`ItemDetailRepo` and `SpecificItemRepo` differ on `displayName` in **280 rows**
+and on `Type` in **128**, and in both the specific side is the better answer:
+all 280 are cards, where the common block publishes the game's `DONTFILL` and
+the specific one resolves the real card name; the 128 are narrower types
+(`Combat Stamp` against `Stamp`). So merging the trio is not a mechanical join
+-- it has to state which side wins per field.
+
+**Who consumes what, measured against `../idleon-efficiency-main/data/domain`:**
+161 vendored `data/*.ts` files, 117 sharing a name with one of our repositories,
+**64 of those imported by the fork's own code.** Of the merge candidates the
+fork imports `ItemRepo`, `ItemDetailRepo`, `EnemyRepo` and `PetStatRepo`;
+it vendors but never imports `SpecificItemRepo`, `PetRepo` and `MapPortalsRepo`;
+and it holds no file at all for `MonsterRepo`, `MapSceneRepo` or
+`TalentEnhancementRepo`.
+
+**`EnemyRepo` already contains `MonsterRepo` whole**, as its `details` field, so
+`MonsterRepo.json` is 199 KB of duplicate. **`core/wiki/item.py` already joins
+`ItemRepo` to `SpecificItemRepo` by hand** to write item pages.
+
+### The key sweep was incomplete, and the maintainer caught it
+
+**Everything above this line was measured by comparing key sets, and a key
+comparison cannot see a family keyed two ways.** The talent finding above -- five
+repositories sharing eleven rows -- is what that method produces, and it is
+wrong about the subject even though every number in it is right.
+
+**Re-measured on identities**, meaning each row's key plus its `internal_name`,
+`display_name`, `name` or `pet_id`, with numeric values refused for the same
+reason keys are:
+
+- **`ActiveTalentRepo` and `TalentRepo` share 92 of 93 subjects and not one
+  key.** The talent list keys by position, the attack moves by the move's name.
+  Every one of the 92 matches exactly one talent; the 93rd, `FROM_DOWNTOWN`,
+  matches none and is why `ActiveTalentRepo` still writes a file.
+- **`FeatherRepo` = `OrionUpgradeRepo` + `PoppyUpgradeRepo`**, exactly and in
+  order: Feather rows 0-8 are Orion's nine and 9-28 are Poppy's twenty, values
+  identical, column names differing. All three read `Owlz`. The key sweep filed
+  this as *shared input, different subject*.
+- **`VialRepo`'s 86 vials are already `BubbleRepo` rows**, under the cauldron
+  `Vials`, and `VialRepo.item` equals the bubble's first requirement in 86 of 86.
+  Also filed as shared input.
+- `TalentTreeRepo` lands **428 references** in `TalentRepo` and is per class, not
+  per talent. `LegendTalentRepo` shares **0 of 40** names with the talent table.
+
+**The lesson is the one this file already records twice, in a new place: the
+measurement decides the answer, so measure the thing you mean.** "Do these two
+share keys" and "are these two about the same things" are different questions,
+and the first was asked because it was the cheap one.
+
+**The name sweep has its own failure mode and it is loud rather than quiet.**
+`AssetRepo` shares a name with 28 other repositories, because a picture is named
+after the thing it depicts. A shared name is a weaker claim than a shared key --
+a repository can name a thing it merely refers to -- so the report keeps the two
+sweeps in separate sections rather than adding their counts.
+
+**Numbers must be refused in the name sweep too.** The first attempt included
+`id` fields and produced 74 findings, most of them positions wearing a new
+costume -- `ArenaBonusRepo` "matching" `MapNameRepo` because both have an `id` 0
+through 15. Refusing numeric values takes it to 33.
+
+### The rule the merges follow (1.20d, 2026-09-02)
+
+**A parent is added and nothing is ever taken away.** The maintainer's call,
+after this task had spent five commits retiring files: every table a parent joins
+stays published exactly as it was, because a reader holding one key wants that
+table and a consumer importing it by name has to keep working. Task 68's first
+pass removed seven exported files; all seven are back.
+
+**170 repositories**, from 168. Two parents added -- `MapRepo`, joining the four
+map tables under the map's own name, and `TalentDetailRepo`, which is the old
+`TalentRepo` renamed so the parent could take the good name. **No exported file
+was removed.**
+
+**Five surviving files changed.** Four gained fields only: `BubbleRepo`
+(`chance`), `PetRepo` (`displayName`, `world`), `OrionUpgradeRepo` and
+`PoppyUpgradeRepo` (`bonus`). The fifth is `TalentRepo`,
+whose `description` and `bonus` moved inside its new `detail` block --
+byte-identical to the old file, still published under `TalentDetailRepo`.
+
+**`Repository.exported` and the `[retired]` table were built and then removed.**
+Under this rule no exported file ever disappears, so the switch can never have a
+user and its test would assert an empty set for ever. Worth recording because
+the machinery was sound and the need for it was invented.
+
+**The item trio stays three files, on the maintainer's call.** A parent was
+built and withdrawn. What the exercise measured is worth keeping, because it is
+the cost of embedding a polymorphic row anywhere:
+
+- **Pydantic serialises a field to its declared type.** A stamp embedded as a
+  `BaseItem` publishes five fields and drops its bonus, its id and its whole
+  stamp block -- silently, with the row count still right. `SerializeAsAny`
+  fixes it, 2,461 of 2,461 exact.
+- **Annotating the union of all twenty instead is worse**, and this was measured
+  rather than reasoned: smart matching validated **151 of 2,461 rows as the
+  wrong member**, stamps arriving as descriptions, which loses the same fields
+  *and* mislabels the row.
+- **The TypeScript type follows neither way.** The interface says
+  `BaseItemModel`, so a consumer typed against it cannot reach `stampData` even
+  when the JSON has it. Making a *field* carry the union means teaching
+  `ts_export` what `row_models` already does per repository.
+
+**Fourteen repositories are already embedded whole in a field of another**, and
+the report now has a kind for it. `RecipeRepo` is `ItemRepo.recipe`, `CardRepo`
+is `SpecificItemRepo.cardData`, four sit inside `EnemyRepo`, and so on. Neither
+a key nor a name comparison can see this shape; both call it a `subset`, which
+reads as *cross-reference, do not join* when the truth is the opposite -- the
+join is done and the parent is already there. Naming it moved **10 pairs** out
+of `subset`, `same identity` and `coincidence`.
+
+**What still matters about an embedded pair is what the carrier does not
+reach.** 6 of the 14 are complete. The rest are not, and the count is what says
+whether the carried repository still has to be published on its own:
+`TalentRepo` carries 92 of `ActiveTalentRepo`'s 93, and the 93rd is the whole
+reason that file exists. Counted over the **ordered** view, which is what a
+repository publishes in full -- so these totals differ from the keyed counts
+elsewhere in the report, and the report says so rather than leaving a reader to
+find `MapDataRepo` at 327 in one table and 116 in another.

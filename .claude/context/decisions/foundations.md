@@ -582,3 +582,114 @@ call. Nothing measurable settles it -- 3.0's writer for that line is deleted and
 the values in its `_changes` files match no build the archive holds -- and the
 page renders either way, so a swap would be invisible until somebody disbelieved
 a patch note.
+
+---
+
+## Consolidating repositories -- decisions awaiting numbers
+
+Task 68. **Unnumbered because another task branch was open when these were
+written**, and two workers numbering at once is how the collision this directory
+avoids gets back in.
+
+**A shared key is evidence only when the key is a name.** Two repositories keyed
+`0..N` share every key of the shorter one, so a positional overlap says nothing
+whatever. Measured on 1.20d: of **584 pairs** at 90% key containment, **466 are
+positions inside positions**, and four more have *identical* positional keys and
+are unrelated -- the arena's wave bonuses and the rift's tasks are 16 rows each
+and share a subject in no sense at all. This is decision 24 in a new place.
+
+**A positional pair that really is one subject is written down by hand, with its
+evidence, in `overrides/names/repo_identity.toml`.** Nothing derives it: the
+evidence is a rule in the game's code or an offset sweep, and neither is a
+property of a key set. `MapPortalsRepo`/`MapSceneRepo` is the one entry --
+`MapAFKtarget.indexOf(<monster>)` read straight into `MapDetails[that]` by the
+game itself, 7 of 7 towns aligning at offset zero and nowhere else, and 64 rows
+of `MapMainNPC` naming an NPC whose actor is compiled into the map file at the
+same index against 3, 2, 0 and 1 at the neighbouring offsets.
+
+**Screening for a same-length table that names the slots is worse than useless,
+and it is worth knowing by how much.** It offers `AdvancedOptions` -- the game's
+options menu -- for the arena's 16 rows and `PowerSuffixes`, the `K`/`M`/`B`
+number suffixes, for the bell's 7, and offers *nothing* for the one pair that is
+real. Wrong twice, right never.
+
+**Comparing keys is not the same question as comparing subjects, and the cheap
+question was asked first.** A key sweep cannot see two repositories that describe
+the same things and key them differently, and **that is where every family worth
+merging turned out to be**: 92 of the 93 attack moves are a talent while sharing
+not one key with the talent table; `FeatherRepo` is `OrionUpgradeRepo` plus
+`PoppyUpgradeRepo` row for row; all 86 vials are already `BubbleRepo` rows. The
+first version of the report called all three unrelated. **The maintainer said the
+talents shared data, the measurement said otherwise, and the measurement was
+asking the wrong question.**
+
+**A shared name is a weaker claim than a shared key and is kept in its own
+section.** A repository can name a thing it merely refers to: `AssetRepo` shares
+a name with 28 others, because a picture is named after what it depicts. The two
+sweeps' counts are never added together.
+
+**The commonest relationship between two repositories is that one is already a
+field of the other, and neither a key nor a name comparison can see it.**
+`RecipeRepo`'s rows are `ItemRepo.recipe`; `CardRepo`'s are
+`SpecificItemRepo.cardData`; four more sit inside `EnemyRepo`. **14 on 1.20d.**
+Both sweeps call these a *subset*, which reads as *cross-reference, do not join*
+-- exactly backwards, because the join is done. The overlap report has a fifth
+kind, `already embedded`, found by reading the built rows rather than their keys,
+and it moved 10 pairs out of three other kinds.
+
+**What an embedded pair still owes a reader is the count of rows the carrier
+does not reach.** Six of the 14 are complete. Where it is not, that number is
+what says the carried repository must still be published on its own:
+`TalentRepo` carries 92 of `ActiveTalentRepo`'s 93, and the 93rd is the whole
+reason that file exists.
+
+**A parent repository is added; nothing is ever removed to make room for it.**
+The maintainer's rule. Every table a parent joins stays published exactly as it
+was: a reader holding one key wants that table, and a consumer importing it by
+name has to keep working. This task's first pass retired seven exported files and
+all seven are back. `Repository.exported` and a `[retired]` accounting were built
+to manage those removals and were removed with them -- under this rule the switch
+can never have a user.
+
+**Where the parent should have the plain name, the narrower table is renamed
+rather than the parent given a worse one.** The old `TalentRepo` is
+`TalentDetailRepo`, byte-identical in what it exports, and `TalentRepo` is now
+the join. `ItemRepo` needed no rename: it already held the plain name and was a
+sibling wearing it, carrying only the joins and nothing about what an item is.
+
+**A join that loses a row is not a join.** `TalentRepo` reports every attack move
+no talent is named after -- one on 1.20d -- rather than counting them, so a patch
+cannot quietly detach a dozen and leave the export still looking joined. Because
+nothing is retired, the move is still published by `ActiveTalentRepo` either way.
+
+**The item trio keeps three files and gets no parent.** The maintainer's call,
+with the parent built and the diff on screen. The three hold three different sets
+of fields about the same 2,461 items, and `ItemDetailRepo` and `SpecificItemRepo`
+**disagree in 408 places** -- 280 card display names, where the common block holds
+the game's `DONTFILL` and the specific block resolves the real name, and 128
+narrower types. Each of the three says what the others hold and which wins.
+
+**A subclass embedded as a field needs `SerializeAsAny`, and the union is worse.**
+Measured while the item parent existed, and it binds wherever a polymorphic row
+is carried as a field. Pydantic serialises a field to its declared type, so a
+stamp embedded as a `BaseItem` publishes five fields and drops its bonus, its id
+and its stamp block -- silently, row count intact. Annotating the union of all
+twenty instead validated **151 of 2,461 rows as the wrong member**, stamps
+arriving as descriptions. The TypeScript type follows neither way: the interface
+says `BaseItemModel`, so the repository publishing the rows in their own right
+stays what a typed consumer imports.
+
+**An unnamed column is addressed by the table and position it comes from, so it
+may not be copied onto a repository that reads no table.** `PetRepo` was given
+the breeding table's four `xN` columns and the unnamed-column guard refused
+them: the developer question would have had no address to quote. They stayed on
+`PetStatRepo` and only the named fields came across.
+
+**A repository may be built and not written, and the retirement is declared and
+checked.** `Repository.exported` is the switch. A repository that sets it needs a
+`[retired]` entry in `export_differences.toml` naming where its rows went, and
+the check runs both ways because a stale entry reads exactly like a live one.
+**This needed a check of its own**: the fork comparison cannot see a file we drop
+that the fork never had, so `MonsterRepo` -- 199 KB identical to `EnemyRepo`'s
+`details` in 409 of 409 rows -- would have disappeared unremarked from the one
+place a consumer looks.

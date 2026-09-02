@@ -34,6 +34,13 @@ FIELDS = {
 
 
 class MonsterRepo(Repository[Monster]):
+    """Every monster the game defines, keyed by its registration name.
+
+    `EnemyRepo` carries this whole row as its ``details`` field, so a reader
+    with an enemy in hand needs no second lookup. This stays the place to come
+    with a registration key and nothing else.
+    """
+
     sections = ("scripts.MonsterDefinitions",)
     category = "Enemies"
 

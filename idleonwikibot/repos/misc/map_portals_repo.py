@@ -15,6 +15,9 @@ class MapPortalsRepo(Repository[MapInfo]):
 
     The key is the index as a string, because these are joined to the other map
     tables by position and the section carries no name of its own.
+
+    `MapRepo` carries both of these fields under the map's own name, which is
+    what the index meant all along.
     """
 
     sections = ("MapDetails",)

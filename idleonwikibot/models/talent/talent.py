@@ -1,24 +1,41 @@
-"""Talents."""
+"""One talent, and everything the game's three talent tables say about it."""
 
 from __future__ import annotations
 
 from idleonwikibot.models.base import Model
+from idleonwikibot.models.talent.active_talent import ActiveTalent
+from idleonwikibot.models.talent.talent_detail import TalentDetail
 from idleonwikibot.models.types import DisplayText, TitleText
 
 
 class Talent(Model):
-    """One talent, keyed by the id the game indexes it with.
+    """A talent: its own row, its attack move, and its enhancement.
 
-    The name comes from ``TalentIconNames`` rather than ``TalentNamesLANG``: the
-    latter is the translation table, whose first entry is French. Both are 680
-    long and in the same order, which is the order the icons are numbered in.
+    **Three tables describe a talent and they key it three different ways** --
+    by position in the talent table, by the move's name in the attack-move
+    table, by the talent's id in the enhancement table -- so a reader used to
+    look one talent up three times, in three files, under three kinds of key.
+
+    Each of the three is still published on its own. This carries them together
+    for a reader who wants the whole of a talent, and each part is embedded
+    whole rather than flattened, so a field never has to be traced back to which
+    table it came from.
     """
 
     #: The number the game uses everywhere, and the number in `UISkillIcon<n>.png`.
     id: int
     name: TitleText
-    description: DisplayText = ""
-    bonus: DisplayText = ""
+
+    #: The talent table's own row: description and bonus line.
+    detail: TalentDetail
+
+    #: The attack move, where this talent is one. Present on 92 of the 680, and
+    #: `None` is the ordinary case rather than a failure to join: most talents
+    #: are passive and the game defines no move for them.
+    active: ActiveTalent | None = None
+
+    #: What the talent's enhancement does, on the eleven the game ships one for.
+    enhancement: DisplayText = ""
 
     class Meta:
         match_on = "name"
