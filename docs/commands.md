@@ -368,6 +368,24 @@ python -m idleonwikibot wiki-changes
 | `--sections-root` | no | Directory holding one subdirectory of extracted JSON per version. Default `./generated/sections`. |
 | `--archive-root` | no | The version archive. Holds one directory per capture, plus the content-addressed image store. Default `./archive`. |
 
+### `wiki-diff`
+
+*reaches `archive/`, which has no second copy.*
+
+```bash
+python -m idleonwikibot wiki-diff --reference <reference>
+```
+
+| Argument | Required | What it is |
+| --- | --- | --- |
+| `--version` | no | Which build, by the name the archive gives it, e.g. 1.19. Omit to use the newest capture. A name the archive does not hold warns and falls back to the installed build. |
+| `--reference` | **yes** | A 3.0 `exported/wikitext/` directory. |
+| `--only` | no | Compare just this repository's pages. |
+| `--show` | no | Print this many unexplained differences per repository. Default `0`. |
+| `--exported-root` | no | Directory holding one subdirectory of exported JSON per version. Default `./generated/exported`. |
+| `--sections-root` | no | Directory holding one subdirectory of extracted JSON per version. Default `./generated/sections`. |
+| `--archive-root` | no | The version archive. Holds one directory per capture, plus the content-addressed image store. Default `./archive`. |
+
 ### `wiki-upload`
 
 *reaches `archive/`, which has no second copy.*
@@ -385,24 +403,6 @@ python -m idleonwikibot wiki-upload --api <api>
 | `--upload` | no | Actually write the pages. Without this nothing is sent. |
 | `--diff` | no | Print the full wikitext difference for every page that changes. |
 | `--limit` | no | Stop after this many pages. 0 means all of them. Default `0`. |
-| `--exported-root` | no | Directory holding one subdirectory of exported JSON per version. Default `./generated/exported`. |
-| `--sections-root` | no | Directory holding one subdirectory of extracted JSON per version. Default `./generated/sections`. |
-| `--archive-root` | no | The version archive. Holds one directory per capture, plus the content-addressed image store. Default `./archive`. |
-
-### `wiki-diff`
-
-*reaches `archive/`, which has no second copy.*
-
-```bash
-python -m idleonwikibot wiki-diff --reference <reference>
-```
-
-| Argument | Required | What it is |
-| --- | --- | --- |
-| `--version` | no | Which build, by the name the archive gives it, e.g. 1.19. Omit to use the newest capture. A name the archive does not hold warns and falls back to the installed build. |
-| `--reference` | **yes** | A 3.0 `exported/wikitext/` directory. |
-| `--only` | no | Compare just this repository's pages. |
-| `--show` | no | Print this many unexplained differences per repository. Default `0`. |
 | `--exported-root` | no | Directory holding one subdirectory of exported JSON per version. Default `./generated/exported`. |
 | `--sections-root` | no | Directory holding one subdirectory of extracted JSON per version. Default `./generated/sections`. |
 | `--archive-root` | no | The version archive. Holds one directory per capture, plus the content-addressed image store. Default `./archive`. |
