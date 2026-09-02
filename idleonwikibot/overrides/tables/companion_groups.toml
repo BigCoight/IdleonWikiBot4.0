@@ -1,0 +1,43 @@
+# What the companion screen calls its groups.
+#
+# `CompanionSetsInfo` holds five groups and names none of them. The screen draws
+# a heading over the last two, and the heading is **one character of a bitmap
+# font** -- font 472, "Guilds Copy" -- so the name is a picture rather than
+# text. Cropping the glyph out of the font reads it, and that is where these
+# came from. Nothing can read them again at run time, which is why they are
+# written here and not extracted.
+#
+# The three pulled pools get no heading, so the game gives them no name. The
+# wiki's Legacy, Fallen Spirits and Shallow Waters are its editors' words and
+# are deliberately not repeated here: they would look like game data a build
+# could refresh, and no build ever will.
+#
+# **"Spectacular Pets" is a name nothing else has.** The wiki has no such tab --
+# it files that group's one released member, Glunko Supreme, under Exclusive.
+#
+# The pull's odds are **not** here. They are number literals inside
+# `_customBlock_RunCodeOfTypeXforThingY` and `core/extract/companion_odds.py`
+# reads them off the syntax tree into the `_companionodds` section every
+# extraction. They were typed into this file once, by eye, and two of the
+# sixteen were wrong -- which reproduced the wiki's table for three bands out of
+# five and read as a modelling problem rather than a transcription error.
+#
+# ## What a new entry needs
+#
+# The codepoint the heading is drawn with, and the font it is drawn in. A name
+# read off a rendered glyph and nothing else: a group the game draws no heading
+# for has no name to record.
+#
+# WRITTEN BY CODE: no. Nothing in this project writes this file.
+
+[[group]]
+order = 3
+name = "Exclusive Pets"
+glyph = "U+63E1"
+font = 472
+
+[[group]]
+order = 4
+name = "Spectacular Pets"
+glyph = "U+8A89"
+font = 472

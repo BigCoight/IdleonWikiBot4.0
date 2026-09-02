@@ -8,6 +8,9 @@ one name is used twice -- which is the whole reason these tests exist.
 
 from __future__ import annotations
 
+import pytest
+
+from idleonwikibot.models.misc.companion_odds import CompanionOdds
 from idleonwikibot.models.misc.companion_pool import CompanionPool
 
 
@@ -42,21 +45,32 @@ def test_the_game_names_two_groups_and_draws_the_names_as_pictures() -> None:
     # pool would be invented: the game draws those no heading at all.
     from idleonwikibot.repos.overrides import load
 
-    named = {one["order"]: one["name"] for one in load("companion_odds")["group"]}
+    named = {one["order"]: one["name"] for one in load("companion_groups")["group"]}
     assert named == {3: "Exclusive Pets", 4: "Spectacular Pets"}
 
 
-def test_the_pull_thresholds_are_cumulative_and_rise() -> None:
-    # A pull walks these and stops at the first it is under, so a set that did
-    # not rise would make a band unreachable and no test of the odds would say
-    # so -- the wrong companion would simply never appear.
-    from idleonwikibot.repos.overrides import load
+def test_a_band_share_is_split_between_the_companions_in_it() -> None:
+    # A pull picks a band and then a member of it uniformly, so the band's share
+    # is divided. Reading a threshold as one companion's chance is the tempting
+    # mistake, and it overstates a shared band by exactly its size.
+    odds = CompanionOdds(tier=0, thresholds=[0.002, 0.01, 0.05, 0.2])
+    assert odds.share(0) == pytest.approx(0.002)
+    assert odds.share(1) == pytest.approx(0.008)
+    assert odds.share(4) == pytest.approx(0.8)
 
-    tiers = load("companion_odds")["thresholds"]
-    assert len(tiers) == 4
-    for one in tiers:
-        assert one == sorted(one), one
-        assert 0 < one[0] and one[-1] < 1
-    # Better food raises the chance of stopping early, which is what it is for.
-    for at in range(len(tiers) - 1):
-        assert tiers[at][0] < tiers[at + 1][0]
+
+def test_the_last_band_carries_no_threshold_of_its_own() -> None:
+    # It is whatever is left. Writing 1.0 for it would state a number the game
+    # does not, and a build that added a fifth threshold would then be
+    # indistinguishable from one that did not.
+    odds = CompanionOdds(tier=0, thresholds=[0.002, 0.01, 0.05, 0.2])
+    assert len(odds.thresholds) == 4
+    assert sum(odds.share(band) for band in range(5)) == pytest.approx(1.0)
+
+
+def test_a_companion_outside_a_pulled_pool_has_no_chance_rather_than_nought() -> None:
+    # Nought is a companion that cannot be pulled. An empty list is one the
+    # question was never asked about -- it is given out, not pulled.
+    pool = CompanionPool(order=3, members=[24, 25])
+    assert not pool.is_pulled
+    assert pool.band_of(24) is None

@@ -54,6 +54,11 @@ class Companion(Model):
     band: Count | None = None
     #: The Gem Shop bundle that sells it, where one does.
     bundle: str = ""
+    #: The chance of pulling this one, as a percentage, one per food tier and
+    #: worst food first. **Empty where the game does not say**: a companion in
+    #: no pulled pool is not pulled at all, and the pool the game is not
+    #: running has no odds it computes. A number here would claim otherwise.
+    chances: list[float] = []
 
     #: The companion's shipped name. Companions are monsters, so this comes
     #: from the monster table: `slimeB` is `Glunko The Massive`. Six of them

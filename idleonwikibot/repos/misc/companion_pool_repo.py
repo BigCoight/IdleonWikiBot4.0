@@ -39,7 +39,7 @@ class CompanionPoolRepo(Repository[CompanionPool]):
     def build(self) -> None:
         named = {
             int(one["order"]): str(one["name"])
-            for one in load("companion_odds").get("group", [])
+            for one in load("companion_groups").get("group", [])
         }
         # A build from before this screen existed ships neither section, and a
         # companion with no way to be come by is the truthful answer for it.

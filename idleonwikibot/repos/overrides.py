@@ -58,7 +58,7 @@ FOLDER_OF: dict[str, str] = {
     # tables/ -- the game ships no data for this, so a person wrote it down.
     "cauldrons": "tables",
     "colosseums": "tables",
-    "companion_odds": "tables",
+    "companion_groups": "tables",
     "custom_sources": "tables",
     "drop_inserts": "tables",
     "dungeon_traits": "tables",

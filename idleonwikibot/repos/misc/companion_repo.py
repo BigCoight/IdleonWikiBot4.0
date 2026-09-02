@@ -3,8 +3,10 @@
 from __future__ import annotations
 
 from idleonwikibot.models.misc.companion import Companion
+from idleonwikibot.models.misc.companion_pool import CompanionPool
 from idleonwikibot.repos.base import Repository
 from idleonwikibot.repos.misc.companion_bundle_repo import CompanionBundleRepo
+from idleonwikibot.repos.misc.companion_odds_repo import CompanionOddsRepo
 from idleonwikibot.repos.misc.companion_pool_repo import CompanionPoolRepo
 from idleonwikibot.repos.names import NameSource
 
@@ -34,6 +36,7 @@ class CompanionRepo(Repository[Companion]):
 
     pools: CompanionPoolRepo
     bundles: CompanionBundleRepo
+    odds: CompanionOddsRepo
 
     def build(self) -> None:
         for index, raw in enumerate(self.section()):
@@ -54,9 +57,31 @@ class CompanionRepo(Repository[Companion]):
                 row.model_copy(
                     update={
                         "order": index,
+                        "chances": self._chances(pool, index),
                         "pool": pool.order if pool else None,
                         "band": pool.band_of(index) if pool else None,
                         "bundle": sold.bundle if sold else "",
                     }
                 ),
             )
+
+    def _chances(self, pool: CompanionPool | None, member: int) -> list[float]:
+        """This companion's pull chance per food tier, as a percentage.
+
+        A band's share is split evenly between the companions in it, so the
+        answer needs the band and how many share it.
+
+        Returns:
+            Empty where the game says nothing -- a companion outside a pulled
+            pool, or a pool with no odds extracted. **Not a zero**: nought is a
+            companion that cannot be pulled, and this is one nobody has asked
+            about.
+        """
+        if pool is None or not pool.is_pulled:
+            return []
+        band = pool.band_of(member)
+        size = pool.band_size(band) if band is not None else 0
+        if band is None or size <= 0:
+            return []
+        tiers = sorted(self.odds.items(), key=lambda pair: int(pair[0]))
+        return [round(one.share(band) / size * 100, 2) for _key, one in tiers]

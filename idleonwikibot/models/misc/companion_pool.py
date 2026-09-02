@@ -65,5 +65,10 @@ class CompanionPool(Model):
                 return at
         return None
 
+    def band_size(self, band: int) -> int:
+        """How many companions share one band, which is what splits its share."""
+        edges = [self.members[0] - 1, *self.bands] if self.members else []
+        return edges[band + 1] - edges[band] if len(edges) > band + 1 else 0
+
     def render(self) -> str:
         return str(self.order)
