@@ -3,6 +3,13 @@
 Control hub. Read this, then `standards/`, then `context/`, before dispatching
 anything.
 
+**A worker touching game data reads [`context/game/systems.md`](context/game/systems.md)
+first.** It says what each of the game's systems is, **what it is not**, and
+which repositories hold it. It exists because two systems sharing a word is the
+one mistake nothing here catches: an agent asked to merge repositories proposed
+joining companions and breeding, which are different systems in different worlds
+that the wiki itself carries a hatnote to separate.
+
 ## Executive summary
 
 IdleonWikiBot 4.0 extracts Legends of Idleon's game data from the shipped
