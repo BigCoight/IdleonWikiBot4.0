@@ -42,6 +42,159 @@ release that made the move says so in its own entry.
 
 ---
 
+## 4.56.0 — 2026-09-02
+
+**Format version 9 → 10.** The shape of the exported data changed, so a comparison spanning this release reports our own models as the game's until the older capture is re-derived.
+
+- A map picture draws a created actor as **the picture its scene names for it**,
+  not as its sprite's default. A scene writes the name into an attribute just
+  before making the actor, so `GrasslandaTown` had a campfire at (188, 71) where
+  the game has a small creature. 33 of the 376 created actors are named this
+  way; the rest still fall back to the default and are counted apart.
+- A portal is drawn **the colour its own behaviour gives it**, which depends on
+  which map it stands on and which of that map's portals it is. `GrasslandaTown`
+  is map 0, so its portal 0 is orange and its other two are green.
+- A map carries `number`, the number the game's own code calls it by. It is
+  **not** the scene id -- `GrasslandaTown` is scene 3 and map 0 -- and the
+  behaviours that pick a sky or a portal's colour test the second one.
+- **`reports/repo-overlap.md`** sweeps every pair of repositories and sorts each
+  overlap into five kinds, so the handful worth joining can be told from the
+  hundreds that are not. On 1.20d: **620 pairs at 90% key containment or better
+  -- 6 same identity, 10 already embedded, 105 subset, 0 shared input, 499
+  coincidence.** Written by `core.tools.reports.repo_overlap`.
+- **`already embedded` is the kind that took two attempts to see.** A third pass
+  reads the built rows and finds **14 repositories whose rows are already a
+  *field* of another's** -- `RecipeRepo` is `ItemRepo.recipe`, `CardRepo` is
+  `SpecificItemRepo.cardData`, four more sit inside `EnemyRepo`. On keys those
+  read as subsets, and a subset says *cross-reference, do not join*, which is
+  exactly backwards: the join is done and the parent is already there. The
+  report records how many rows the carrier does **not** reach, which is what
+  decides whether the carried repository still needs publishing -- 6 of the 14
+  are complete, and `TalentRepo` carrying 92 of `ActiveTalentRepo`'s 93 is why
+  that file stays.
+- **500 of the 620 are positions inside positions, and that is the main result.**
+  A repository keyed by a bare number shares every key of any shorter one, so
+  most of the overlap corpus means nothing by construction. The four pairs with
+  *identical* numeric keys -- `ArenaBonus`/`RiftTask`, `CarryCapacity`/
+  `OrionUpgrade`, `SummonUnit`/`Worship`, `BellBonus`/`TaskUnlocks` -- are named
+  as coincidences so nobody stops on them again.
+- **The sweep runs a second time on names, and that pass found what mattered.** A
+  key comparison cannot see two repositories that describe the same things and
+  key them differently: the talent table keys by position and the attack moves by
+  the move's name, **92 of the 93 moves are a talent**, and the two share not one
+  key. The first version of this report called that family unrelated.
+- **Two new parent repositories, and nothing is removed to make room for them.**
+  Every table a parent joins is still published exactly as it was, because a
+  reader holding one key wants that table and a consumer importing it by name
+  must keep working.
+- **`MapRepo`** joins the four tables that describe a map -- names, portal costs,
+  the scene tables, the monster -- and keys them by the map's own internal name
+  instead of by an index none of the files explained. 165 keyed rows, 327
+  ordered. `MapNameRepo`, `MapPortalsRepo`, `MapSceneRepo` and `MapDataRepo` all
+  stay.
+- **That the map tables share an index is established, not assumed.** The game's
+  own code reads `MapAFKtarget.indexOf(<monster>)` straight into
+  `MapDetails[that]`; the 7 maps `MapName` calls a Town are exactly the 7 with no
+  AFK monster; and **64 rows** of `MapMainNPC` name an NPC whose actor is
+  compiled into the map file `MapName` gives. Each holds at offset zero and at no
+  neighbouring offset. The evidence is in
+  `overrides/names/repo_identity.toml`.
+- **`TalentRepo` is now the parent, and the old one is `TalentDetailRepo`** --
+  whose exported rows are byte-identical to what `TalentRepo` published before.
+  The parent carries the talent table, the attack move and the enhancement as
+  `detail`, `active` and `enhancement`, each whole. All three sources stay.
+- **The item trio is cross-referenced and deliberately left as three files.**
+  `ItemRepo`, `ItemDetailRepo` and `SpecificItemRepo` hold three different sets
+  of fields about the same 2,461 items, and the last two **disagree in 408
+  places** -- `displayName` on 280 rows, every one a card, and `Type` on 128.
+  Each now says what the other two hold and which is the answer where they
+  differ. The maintainer's call, with a parent built and withdrawn.
+- **`OwlUpgrade` gains `bonus`**, the short bonus text `FeatherRepo` alone read
+  -- so the two owl repositories no longer drop a column their own section
+  carries. **`Bubble` gains `chance`**, the vials' brew chance, which was
+  reachable only from `VialRepo`. **`Pet` gains `world` and `displayName`.**
+**How `format` was measured.** The same capture exported with the old code and
+the new. **No file removed.** Two added: `MapRepo` and `TalentDetailRepo`. Five
+surviving files changed: `BubbleRepo` (+`chance`), `PetRepo` (+`displayName`,
++`world`), `OrionUpgradeRepo` and `PoppyUpgradeRepo` (+`bonus`), and
+`TalentRepo`, whose `description` and `bonus` now sit inside its `detail` block
+-- reachable unchanged from `TalentDetailRepo`, which is byte-identical to the
+old file. **That last one is the only breaking change in the set**, and it is a
+rename with the old shape still published beside it. No value moved on any field
+that already existed.
+**`renderer` is false**: nothing here touches the logic renderer.
+**What was measured and left alone.** 620 pairs examined, two parents built.
+`AssetRepo` shares a name with 28 other repositories and none is a join: a
+picture is named after what it depicts, which is a reference.
+`SteamAchievementRepo` inside `AchievementRepo` and `AccountWideQuestRepo` inside
+`QuestNameRepo` are subsets, so they are cross-references. 11 of the 12 sections
+read by more than one repository are read by repositories with **not one key in
+common**, which is the measurement of how weak shared input is as a signal. And the
+14 embedded relationships are a parent already existing rather than a job
+outstanding -- they are named in the report so the next reader does not build
+one that is there.
+- `RANDOlist` entry names are worked out and recorded in one place. The store is
+  `overrides/tables/randolist.toml`, which already named 91 of the 115 rows and
+  now names 94; the section-index files keep saying only what *reads* a row,
+  which is a different question and worth keeping.
+- Nine `RANDOlist` rows named that nothing had named: `killroy_rooms_w6` (14 map
+  ids, all 14 of Spirited Valley's maps), `ninja_knowledge_desc`,
+  `ninja_upgrade_bonus_desc`, and a family of six -- `signature_item_bosses` and
+  the five item lists that line up with it, one per boss. Their keys reach the
+  export.
+- **`RandoListo2` is named for the first time.** The game ships two of these
+  sections and only one had ever been swept; the second had three names, all of
+  them a reader's rather than a row's. It now has its own store, its own
+  repository and **10 of its 15 rows named**, including both of its families:
+  the ten garden imports (name, flavour, effect, bonus) and the twenty-four
+  upgrades of one cavern (name, description, and two numbers per upgrade).
+- A new question in the developer list, for entries no route reaches -- nothing
+  reads them, nothing names them, and every value is a number, so they cannot
+  name themselves either. **68 entries across 8 ragged sections**, and it is the
+  one question that prints its entries' values, because the numbers are the
+  whole of it.
+- Anything asking whether a ragged entry is nameless now reads both name stores.
+  Reading only the section-index files calls **31 already-answered `RANDOlist`
+  entries nameless**.
+- Pinned: the two modules that hold the whole of `RANDOlist` and pick something
+  out of it subscript no row by a literal number, checked on the syntax tree.
+  The release banner is found by its shape, and it is found in **51 of 51**
+  archived captures that carry the list, exactly one version each.
+- A map picture can be drawn **for a named player**, from their own save.
+  `map_picture --save outside_data/saves/latest.json` answers the questions a
+  map's `init` asks before it takes an actor out, so the picture shows what that
+  player sees rather than everything the map holds. Of the **51 actors a map
+  hides conditionally: 20 are removed for this save, 18 kept, 12 the save cannot
+  answer, and 1 asks a question nothing here can read.**
+- Every one of them is named on the page with the question and the answer --
+  `Scenery 2: drawn; the map would remove it when 0 == OptionsListAccount[249]` --
+  so a reader whose own game differs can see what was asked rather than guess.
+- **The event comes from the build, not from a save.** A build names its own
+  event and when it stops -- 1.20d ships `CropFun`, ending 2026-09-21 -- as
+  literals compiled in, and **a build that names an event is a build made
+  for it**, so the question is answered without a server or an account.
+- With the event running, a map draws **the event's own ground**:
+  `GrasslandaTown` is autumn with its event signs rather than green with its
+  level signs. The bundle names two maps that have a variant and exactly two
+  ship, so the rule and the art agree.
+- Without a save nothing changes: every conditional removal is drawn, as before,
+  and the page says nothing was read to answer it. The event is still answered,
+  because it never depended on the account.
+**Three answers, not two.** Removed, kept, and could not be told. A save that
+does not carry a value answers *nothing* rather than *no*: "this account has not
+got that far" and "the question does not hold" are different facts and only one
+of them may hide an actor. Twelve of the 51 land there, mostly on whether an
+event is running.
+**A map can ask more than one question about the same actor**, and the actor
+goes if any of them holds. Keeping only the last one -- which is what this did
+first -- answers the wrong question.
+**A removal outside `init` is reported and not applied.** The picture is the map
+as it loads, and `GrasslandaTown` keeps its marble block through `init` while
+`_event_Updating` takes it away a frame later once `_HideMarble` is set. That is
+why a picture can hold something a player never sees, and the page now says so
+against the six actors it happens to rather than leaving a reader to work it out
+against their own screen.
+
 ## 4.55.0 — 2026-09-01
 
 **Format version 8 → 9.** The shape of the exported data changed, so a comparison spanning this release reports our own models as the game's until the older capture is re-derived.
