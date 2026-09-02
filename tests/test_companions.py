@@ -74,3 +74,36 @@ def test_a_companion_outside_a_pulled_pool_has_no_chance_rather_than_nought() ->
     pool = CompanionPool(order=3, members=[24, 25])
     assert not pool.is_pulled
     assert pool.band_of(24) is None
+
+
+class TestFactsHeldInLogic:
+    """`facts.py`: named records read out of a `_customBlock_` function."""
+
+    def test_a_fact_that_cannot_be_read_is_absent_rather_than_empty(self) -> None:
+        # A repository reading an empty record would hold a convincing nothing.
+        # Absent means the run knows it failed and says which fact failed.
+        from idleonwikibot.core.extract.facts import Fact, FactNotFound, read_facts
+
+        def refuses(body: object, source: bytes) -> dict[str, object]:
+            raise FactNotFound("the constants moved")
+
+        fact = Fact(name="made_up", block="NoSuchBlock", about="-", read=refuses)
+        records, refused = read_facts(_tree(), b"", (fact,))
+        assert records == {}
+        assert "made_up" in refused
+
+    def test_the_odds_are_a_named_record_not_a_bare_list(self) -> None:
+        # Reading element two of an unlabelled list is how a build that changes
+        # shape shifts an index instead of failing.
+        from idleonwikibot.repos.overrides import load  # noqa: F401
+
+        from idleonwikibot.core.extract.companion_odds import COMPANION_ODDS
+
+        assert COMPANION_ODDS.name == "companion_odds"
+        assert COMPANION_ODDS.block == "RunCodeOfTypeXforThingY"
+
+
+def _tree() -> object:
+    from idleonwikibot.core.extract.locate import parse
+
+    return parse(b"var a = 1;")

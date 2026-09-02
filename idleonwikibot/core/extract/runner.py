@@ -29,10 +29,8 @@ from idleonwikibot.core.extract.assets_pass import (
     DIGEST_LENGTH,
     asset_pass,
 )
-from idleonwikibot.core.extract.companion_odds_pass import (
-    companion_odds_pass,
-)
 from idleonwikibot.core.extract.errors import SectionNotFound
+from idleonwikibot.core.extract.facts_pass import facts_pass
 from idleonwikibot.core.extract.locate import parse
 from idleonwikibot.core.extract.mbs_pass import (
     BEHAVIOURS_SECTION,
@@ -107,9 +105,7 @@ def extract_bundle(
     results += scene_pass(bundle.data, destination, indent, pak)
     results += mbs_pass(bundle.data, extractor.tree, destination, indent, pak)
     results += save_key_pass(extractor.tree, destination, indent)
-    results += companion_odds_pass(
-        extractor.tree, bundle.data, destination, indent
-    )
+    results += facts_pass(extractor.tree, bundle.data, destination, indent)
 
     report = ExtractionReport(
         extracted_as=version,

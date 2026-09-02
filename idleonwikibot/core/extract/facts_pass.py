@@ -1,0 +1,63 @@
+"""The facts held in logic rather than in a table, written beside the sections.
+
+A section rather than a tool's output for the reason the save-key table is one:
+these are facts about a particular build that a patch can change, and a change
+should reach the patch report with everything else. Deriving them on demand
+from the installed game would answer for whatever Steam last overwrote.
+"""
+
+from __future__ import annotations
+
+import json
+from pathlib import Path
+
+from tree_sitter import Tree
+
+from idleonwikibot.core.extract.companion_odds import COMPANION_ODDS
+from idleonwikibot.core.extract.facts import Fact, read_facts
+from idleonwikibot.core.extract.report import SectionResult
+
+#: Where the records go, beside the game's own sections.
+FACTS_SECTION = "_customblocks"
+
+#: Every fact read out of a `_customBlock_`. One entry per named record.
+FACTS: tuple[Fact, ...] = (COMPANION_ODDS,)
+
+
+def facts_pass(
+    tree: Tree, source: bytes, destination: Path, indent: int
+) -> list[SectionResult]:
+    """Write the logic-held facts for one bundle.
+
+    A fact that cannot be read is recorded as failed **by name** and the others
+    are still written: one relocated constant should cost that constant, not
+    the rest.
+    """
+    records, refused = read_facts(tree, source, FACTS)
+    results = [
+        SectionResult(
+            name=f"{FACTS_SECTION}.{name}",
+            owner="CustomBlocks",
+            module=None,
+            offset=0,
+            status="failed",
+            error=why,
+        )
+        for name, why in sorted(refused.items())
+    ]
+    result = SectionResult(
+        name=FACTS_SECTION,
+        owner="CustomBlocks",
+        module=None,
+        offset=0,
+        status="extracted" if records else "failed",
+    )
+    if not records:
+        result.error = "no fact could be read from any customBlock"
+        return [result, *results]
+
+    (destination / f"{FACTS_SECTION}.json").write_text(
+        json.dumps(records, indent=indent, ensure_ascii=False), encoding="utf-8"
+    )
+    result.entries = len(records)
+    return [result, *results]

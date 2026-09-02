@@ -1,0 +1,104 @@
+"""Facts the game keeps inside its logic rather than in a table.
+
+Most of what the game knows is a data section, and the section pass evaluates
+those. Some of it is not: a handful of numbers sit as literals inside a
+``_customBlock_`` function and appear in no table at all, in any spelling. The
+companion pull's odds are the case that forced this -- **checked as fractions
+and as the percentages the wiki prints, and absent both ways.**
+
+**Each fact is a named record, not a loose value.** A reader returns a mapping
+with field names on it, so a repository reads ``thresholds`` rather than
+element two of an unlabelled list, and a build that changes the shape fails
+where the name is missing instead of silently shifting an index.
+
+**A fact says what it refuses.** Every reader raises rather than guessing when
+the code has moved, and the pass records that against the fact by name, so a
+patch that relocates something is a line in the report rather than a repository
+that quietly holds nothing.
+
+This is not a way to read the whole of the game's logic. 236 ``_customBlock_``
+functions hold two million characters and the largest are procedures --
+``initialize3``, ``OnPlayStart4``, ``MonsterKill`` -- which no repository wants.
+It is for the narrow case: **a constant the game ships nowhere else.**
+"""
+
+from __future__ import annotations
+
+from collections.abc import Callable, Mapping
+from dataclasses import dataclass
+from typing import Any
+
+from tree_sitter import Node, Tree
+
+from idleonwikibot.core.extract.locate import find_definitions
+
+#: One fact's record: named fields, ready to be written as JSON.
+Record = Mapping[str, Any]
+
+#: Reads one fact out of the block it lives in.
+Reader = Callable[[Node, bytes], Record]
+
+
+class FactNotFound(ValueError):
+    """A fact is not where it has always been."""
+
+
+@dataclass(frozen=True, slots=True)
+class Fact:
+    """One named record read out of one ``_customBlock_`` function."""
+
+    #: What the record is filed under, and what a repository asks for.
+    name: str
+    #: The function it lives in, without the ``_customBlock_`` prefix.
+    block: str
+    #: What it is, in one line, for the extraction report.
+    about: str
+    read: Reader
+
+
+def block_body(tree: Tree, source: bytes, block: str) -> Node | None:
+    """The definition of one ``_customBlock_`` function.
+
+    The name appears at every call site as well, and those are a few dozen
+    bytes each; the definition is the large one, so the longest wins.
+    """
+    wanted = f"_customBlock_{block}"
+    found = [one for one in find_definitions(tree) if one.name.endswith(wanted)]
+    if not found:
+        return None
+    return max(found, key=lambda one: one.body.end_byte - one.body.start_byte).body
+
+
+def read_facts(
+    tree: Tree, source: bytes, facts: tuple[Fact, ...]
+) -> tuple[dict[str, Record], dict[str, str]]:
+    """Read every fact, keeping what failed apart from what did not.
+
+    Returns:
+        The records by name, and the refusals by name. **A fact that could not
+        be read is absent from the first rather than present and empty**, so a
+        repository reading it finds nothing rather than a convincing nothing.
+    """
+    records: dict[str, Record] = {}
+    refused: dict[str, str] = {}
+    for fact in facts:
+        body = block_body(tree, source, fact.block)
+        if body is None:
+            refused[fact.name] = f"_customBlock_{fact.block} is not in this build"
+            continue
+        try:
+            records[fact.name] = fact.read(body, source)
+        except FactNotFound as error:
+            refused[fact.name] = str(error)
+    return records, refused
+
+
+def walk(node: Node) -> list[Node]:
+    """Every node under this one, the node itself included."""
+    found: list[Node] = []
+    stack = [node]
+    while stack:
+        one = stack.pop()
+        found.append(one)
+        stack.extend(one.children)
+    return found
