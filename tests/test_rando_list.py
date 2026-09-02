@@ -244,15 +244,22 @@ class TestTheSecondSection:
             "randolisto2.toml" in w and "RandoListo2" in w for w in version.warnings
         ), version.warnings
 
-    def test_only_one_entry_of_it_is_read_by_the_games_own_logic(self) -> None:
-        # Row 8 and nothing else, which is why the other fourteen are named from
-        # their contents: no reader exists to name them after. The pattern has to
-        # allow the annotated form -- a read already carrying a name renders as
+    def test_three_entries_of_it_are_read_by_the_games_own_logic(self) -> None:
+        # Rows 8, 13 and 14, which is why the other twelve are named from their
+        # contents: no reader exists to name them after. The pattern has to allow
+        # the annotated form -- a read already carrying a name renders as
         # `RandoListo2[8 = BonusAmountcook]`, and a pattern ending at the digits
         # reports the section as read by nothing at all.
+        #
+        # Row 8 alone was the whole list while the extractor read only the direct
+        # children of a dispatch function's body. 13 and 14 are read by
+        # `Holes2.Cglunko_upgBon` and `Holes2.Cglunko_upgCost`, two branches of a
+        # minified ternary chain -- so **a row having no reader is a claim about
+        # the extractor as much as about the game**, and is only worth acting on
+        # while this passes.
         rules = Path("generated/exported/1.20d/logic/_rules.json")
         if not rules.is_file():
             pytest.skip("this version's deciphered logic is not extracted here")
         text = rules.read_text(encoding="utf-8")
         read = re.findall(r"RandoListo2\[(\d+)(?:[ =?][^\]]*)?\]", text)
-        assert sorted({int(i) for i in read}) == [8]
+        assert sorted({int(i) for i in read}) == [8, 13, 14]

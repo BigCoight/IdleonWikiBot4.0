@@ -150,9 +150,35 @@ def run(args: argparse.Namespace) -> int:
     else:
         result = _print_branches(args, decipherer)
 
+    _report_refusals(decipherer, naming_each=hasattr(args, "markdown"))
     if args.with_proposals:
         _report_proposals(decipherer)
     return result
+
+
+def _report_refusals(decipherer: Decipherer, naming_each: bool) -> None:
+    """Say how many branches the bundle holds that the corpus does not.
+
+    Counted on every run rather than behind a flag: these are branches of the
+    game's own dispatch functions, and the only thing between them and the
+    corpus is a guard the dispatch key does not settle.
+
+    Args:
+        decipherer: The run to report on.
+        naming_each: Name every refusal with its guard. True for the run that
+            writes the corpus, where the list is what a reader would act on;
+            false for a single rule, where seventy-odd lines about other rules
+            would bury the one that was asked for.
+    """
+    if not decipherer.refused_branches:
+        return
+    print(
+        f"branches the guard keeps out: {len(decipherer.refused_branches)} "
+        "(the bundle holds them; the dispatch key alone does not reach them)"
+    )
+    if naming_each:
+        for refused in decipherer.refused_branches:
+            print(f"  {refused}")
 
 
 def _report_proposals(decipherer: Decipherer) -> None:

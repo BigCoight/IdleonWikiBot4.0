@@ -7,19 +7,23 @@ at five dates, three "the export is untouched" sections, and four one-term-bar
 tables. Only the latest of each stands. Where a number moved, the **reason** it
 moved is kept.
 
-**Current: 1,070 rules on 1.20b.**
+**Current: 1,497 rules on 1.20d.** It was 1,069 until the extractor started
+reading chained and minified dispatch; see *Which branches the bundle holds*.
 
 ---
 
 ## What checks the corpus, and how strongly
 
+**The counts live in *What checks the corpus, re-measured on 1.20d* below.** What
+each check is worth is here, because that does not move when the corpus does.
+
 | Check | Result |
 | --- | --- |
-| page against bundle (`against_bare_values`) | **973 of 1,070 run, 0 disagreements** |
-| our rules against the game's own functions (`rules_against_the_game`) | **1,530 agree, 14 differ across 5 rules**, 337 rules compared |
-| nothing dropped (`against_bare`) | **0 missing** of each kind, all 1,070 rules |
 | recorded live answers (`oracle`) | 87 agree, 2 disagree — both resting on save state 16 hours older |
 | absurdity sweep | 1,661 judged, 2 flagged |
+
+Both of those were last read on 1.20b over 1,070 rules and are **not** re-taken
+against the larger corpus.
 
 **`against_bare` is the one that proves nothing is lost.** It takes every
 `_customBlock_` call, every `getGameAttribute` read and every string literal off
@@ -32,20 +36,31 @@ other.
 
 ---
 
-## The ceiling: 97 rules the value check cannot run
+## The ceiling: 524 rules the value check cannot run (1.20d, 1,497 rules)
 
 | Why | Rules |
 | --- | ---: |
-| **a read is spelled differently on each side** | **32** |
-| the bundle builds an object and pushes onto it | 20 |
-| an assignment or a comma effect inside a condition | 21 |
-| the page builds an object — `new StringMap()` | 12 |
-| the rule never returns — it only has effects | 5 |
-| the runner spends its statement budget | 4 |
-| a string where a number was wanted, and a real division by zero | 3 |
+| **the rule runs off the end without returning — it only has effects** | **324** |
+| the page does not parse as a statement — `)`, `=`, `,`, `else`, `+`, `$` | 121 |
+| **a read is spelled differently on each side** | **45** |
+| the bundle assigns inside an expression | 20 |
+| the page builds an object — `StringMap`, `CSBShader` | 16 |
+| the runner spends its statement budget, or a value is not a number | 3 |
 
-**The 32 are the interesting ones**, because a read spelled differently is where
-a real disagreement would be hiding. They are four different problems:
+**The 324 are what the newly extracted branches mostly are**, and they are the
+reason this ceiling went from 97 to 524 while the corpus went from 1,069 to
+1,497. A branch that only writes save state has no value for either side to
+compare, so the value check is the wrong instrument for it rather than a failing
+one. **`against_bare` and `distortion` do reach all 1,497.**
+
+**The 121 that do not parse are a rendering problem and are the tractable half.**
+They are pages the statement grammar cannot read back, not rules that disagree.
+
+**The 45 are the interesting ones**, because a read spelled differently is where
+a real disagreement would be hiding. **The breakdown below was taken on the 32 of
+them the corpus held on 1.20c and is not re-taken**; the other 13 arrived with
+the chained and minified branches and nobody has read them by hand yet. The 32
+are four different problems:
 
 - **The two sides genuinely read different slots** — 17 rules including
   `Holes.CosmoPtsLeft`, `Breeding.TotalBreedChance`, `WeeklyBoss.TaskQTY`,
@@ -517,56 +532,103 @@ when written and was fixed by the 1.20 family's re-derivation.
 
 ---
 
-## How many rules are checked by nothing (Task 51, 2026-08-31, on 1.20c)
+## How many rules are checked by nothing (re-taken 2026-09-03, on 1.20d)
 
-**98 of 1,069.** Every figure below is 1.20c, read off the installed bundle;
-the 1.20b numbers above it are the ones this file already carried.
+**521 of 1,497.** Every figure below is 1.20d (`84cff975ded2`). It replaces the
+98 of 1,069 measured on 1.20c: the corpus has grown by 428 rules and **419 of
+the movement is those new rules**.
 
-| | rules |
-| --- | ---: |
-| corpus | 1,069 |
-| `against_bare_values` runs | 967 |
-| `against_bare_values` **cannot** run | **102** |
-| `rules_against_the_game` compared | 334 |
-| of those, the value check already runs | 330 |
-| of those, it cannot | 4 |
-| **in neither -- no check of any kind** | **98** |
-| the same, counting a recorded oracle answer as a check | 83 |
+| | rules | was, on 1.20c |
+| --- | ---: | ---: |
+| corpus | **1,497** | 1,069 |
+| `against_bare_values` runs | 973 | 967 |
+| `against_bare_values` **cannot** run | **524** | 102 |
+| `rules_against_the_game` compared | 334 | 334 |
+| of those, the value check already runs | 331 | 330 |
+| of those, it cannot | 3 | 4 |
+| **in neither -- no check of any kind** | **521** | 98 |
 
-`against_bare` reaches all 1,069 and is a **drop** check: it cannot see a
+**The number rose because of what the new rules are, not because anything
+stopped being checked.** No rule the value check used to run has fallen out of
+it: the count run went *up*, 967 to 973. Of the 428 newly extracted rules only
+**9** can be run, and **419** are checked by nothing. They are overwhelmingly
+branches that run statements for their effect and never return a value -- 324 of
+the value check's refusals are now "ran off the end without returning" -- which
+is the one shape neither half of it can take.
+
+**As a share this is worse, and saying so is the point**: 9.2% of the corpus was
+unchecked and 34.8% is now. The rules were always in the game; they were not in
+the corpus, so they were not in the denominator either.
+
+`against_bare` reaches all 1,497 and is a **drop** check: it cannot see a
 rendering that keeps every token. The absurdity sweep judges values these rules
-do not produce. **"0 missing of each kind across all 1,070 rules" is silent
-about these by construction.**
-
-**After the task: 103.** The named-value pass costs four rules of coverage --
-measured with it off (99) and on (103) -- because naming a value changes which
-reads each side draws. Five rules that nothing checked are now checked
-(`Labb.Dist`, `Ninja.door`, `PostOfficeINFO.SpecificBonus`,
-`Sailing.ArtifactChance`, `SushiStuff.CanWeBuyUpg`).
+do not produce. **"0 missing of each kind" is silent about these by
+construction.**
 
 **The statement half wobbles by four rules on its seed alone**, so every figure
-from it is plus or minus four. Changing only the seed moved 967 to 963, and two
-rules changed status in a run where their text did not change at all.
+from it is plus or minus four.
 
-**The checks read the installed bundle while defaulting to `--version 1.20b`.**
-The installed build is 1.20c (`9772dd7f002f`), so `--version` selects the
-section names and the bundle comes from Steam regardless. Anything comparing a
-figure here with an older one has to check which bundle produced it.
+**The checks read the installed bundle while `against_bare` hardcodes
+`Decipherer("1.20b", ...)`.** `--version` selects the section names and the
+bundle comes from Steam regardless. Anything comparing a figure here with an
+older one has to check which bundle produced it.
 
-## What checks the corpus, re-measured on 1.20c
+## What checks the corpus, re-measured on 1.20d over 1,497 rules
 
 | Check | Result |
 | --- | --- |
-| page against bundle (`against_bare_values`) | **963 of 1,069 run, 1 disagreement** |
-| our rules against the game's own functions (`rules_against_the_game`) | **1,519 agree, 14 differ**, 334 rules compared |
-| nothing dropped (`against_bare`) | **0 missing** of each kind, all 1,069 rules |
-| a rendering that keeps every token and moves (`distortion`) | **0** of each kind, all 1,069 rules |
+| page against bundle (`against_bare_values`) | **973 of 1,497 run, 0 disagreements** |
+| our rules against the game's own functions (`rules_against_the_game`) | **1,514 agree, 19 differ**, 334 rules compared |
+| nothing dropped (`against_bare`) | **1 missing** string, all 1,497 rules |
+| a rendering that keeps every token and moves (`distortion`) | **3** names assigned to themselves, all 1,497 rules |
 
-**The one disagreement is `Refinery.FuelCalc`, and it is new only in the sense
-that the rule can now be run at all** -- it was among the 98. Its formula divides
-by `max(0, ...)`, so on most draws both sides raise and the run is abandoned;
-where the draws dodge the zero the two answers differ (-10.17 against 0.0).
-Unresolved, and worth a rule of its own to read.
+**The four findings are all on rules the corpus did not hold before**, so nothing
+that was clean has broken: `Holes2.CanWeBUY_Marbleize` drops a `'_'`, and
+`killmonsterQuest.caveB` and `Stuff2.GemRewardfromPetMart` (twice) write a name
+its own value. Each is a rule to read, and each exists to be read only because
+the branch now arrives at all.
+
+**`rules_against_the_game` compares the same 334 rules as before and every one of
+the 19 differences is on a rule the corpus already held.** Nothing newly
+extracted disagrees with the game's own function. The move from 14 to 19 is not
+attributed here: the build and the save both changed with it.
+
+## Which branches the bundle holds, and which the corpus does (1.20d)
+
+**1,575 branches, 1,497 taken, 78 refused.** A branch is an `if` or a ternary
+whose condition is exactly `"Name" == <the function's first parameter>`.
+
+| Shape | Branches | In the corpus before |
+| --- | ---: | ---: |
+| `if`, a direct child of the function body | 1,069 | **all 1,069** |
+| a nested conditional, `"A" == e ? ... : "B" == e ? ...` | 429 | 0 |
+| a chained `else if` | 60 | 0 |
+| an `if` under an enclosing guard | 17 | 0 |
+
+**The old corpus was exactly the direct children and nothing else** -- 1,069
+against 1,069, which is what says the miss was structural rather than a naming or
+rendering gap.
+
+**Three functions, before and after:**
+
+| | corpus was | corpus is | called with |
+| --- | ---: | ---: | ---: |
+| `ActionBlock` | 1 | **22** | 22 |
+| `ArbitraryCode` | 24 | **31** | 68 |
+| `Holes2` | 41 | **68** | 41 |
+
+**`ArbitraryCode` has 31 branches, not 70.** The 68 distinct literals it is
+*called* with are not its branch keys: **37 of them it never tests**, and 35 do
+not occur in its body at all. A literal passed to a dispatcher is not thereby a
+branch key, and a count of call sites is not a count of branches.
+
+**`Holes2`'s two gaps are not one number.** Called-but-not-held is now **0**,
+down from 24 -- all 24 were a ternary chain. Held-but-not-called is **27**, which
+was never 17: 17 is the size of the *overlap* between the 41 held and the 41
+called, not of either gap.
+
+**72 keys are written only as `"key" == e && doThing()`** and are not branches to
+the extractor. They carry an effect and no value; the boundary is deliberate.
 
 ## What this task changed in the corpus
 

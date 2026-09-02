@@ -8,7 +8,7 @@ from pathlib import Path
 from idleonwikibot.core.extract.locate import parse
 from idleonwikibot.core.extract.source import load_bundle
 from idleonwikibot.core.logic.annotate import Annotator
-from idleonwikibot.core.logic.dispatch import Branch, logic_functions
+from idleonwikibot.core.logic.dispatch import Branch, dispatch_by_function
 from idleonwikibot.core.logic.engine_names import engine_classes
 from idleonwikibot.core.logic.inputs import names_for, shown_inputs
 from idleonwikibot.core.logic.rewrite import Rewriter
@@ -137,7 +137,16 @@ class Decipherer:
         """
         self.source = bundle if bundle is not None else load_bundle().data
         self.tree = parse(self.source)
-        self.functions = logic_functions(self.tree, self.source)
+        dispatch = dispatch_by_function(self.tree, self.source)
+        self.functions = {
+            name: found.taken for name, found in dispatch.items() if found.taken
+        }
+        #: Branches the bundle holds that a guard keeps out of the corpus. Named
+        #: rather than counted: each is a rule the game runs conditionally, and
+        #: the guard is the only thing that could ever change that.
+        self.refused_branches = [
+            item for found in dispatch.values() for item in found.refused
+        ]
         self.rewriter = Rewriter(
             self.source,
             rename=RENAME,
@@ -204,7 +213,16 @@ class Decipherer:
                 f"{name} ({param})" for param in inputs.shadowed
             )
             rewritten = self.rewriter.rewrite(branch.body, inputs.shown)
-            simplified, spans = simplify_counted(rewritten.text)
+            # A ternary arm is an expression, and it is the function's value for
+            # this key. Saying `return` puts it in the same shape as every rule
+            # the game wrote as `if (...) return ...`, which is what keeps the
+            # value check able to run it.
+            text = (
+                f"return {rewritten.text}"
+                if branch.returns_expression
+                else rewritten.text
+            )
+            simplified, spans = simplify_counted(text)
             shown = shown_inputs(branch.params, branch.body, simplified)
             for counter in fields(Spans):
                 setattr(
