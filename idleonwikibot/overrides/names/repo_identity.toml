@@ -1,0 +1,58 @@
+# Pairs of repositories whose shared *positional* key is a real identity.
+#
+# Two repositories keyed `0..N` share every key as soon as they are the same
+# length, and that says nothing at all: `BellBonusRepo` and `TaskUnlocksRepo`
+# both hold seven rows and have nothing whatever to do with each other. So the
+# overlap report calls every positionally-keyed pair a coincidence, and this
+# file is where a pair that has been shown to be more than that is written down.
+#
+# **A named key needs no entry here.** Where both repositories key by a name the
+# game gives the thing -- `Copper_Ore`, `Bandit_Bob` -- the shared key is the
+# identity and the report works that out for itself.
+#
+# ## What an entry needs
+#
+# The index has to be shown to mean the same subject in both, and a matching
+# length is not that. One of these, and the entry says which:
+#
+#   - **The game's own code indexes both by one value.** A rule that reads
+#     `A.indexOf(x)` into `B[that]` settles it outright.
+#   - **A third table names the slot, and a content test at offset zero
+#     survives where every neighbouring offset does not.** The offset sweep is
+#     the part that matters: two tables about the same 327 things agree at
+#     offset 0 and nowhere else, and two unrelated ones agree everywhere or
+#     nowhere.
+#
+# A same-length table full of names is a *hint* and never an entry. Screening
+# the five positional pairs for one found `AdvancedOptions` for the arena and
+# `PowerSuffixes` for the bell -- the game's options menu and its `K/M/B/T`
+# number suffixes -- so the screen is wrong twice as often as it is right.
+#
+# ## Adding an entry
+#
+#   [[identity]]
+#   repositories = ["ARepo", "BRepo"]
+#   subject = "what one key is"
+#   evidence = """..."""
+#
+# WRITTEN BY CODE: no. The report reads this and never writes it.
+
+[[identity]]
+repositories = ["MapPortalsRepo", "MapSceneRepo"]
+subject = "the map"
+evidence = """
+Three links, each measured on 1.20d, and the first is the game's own code.
+
+`RiftStuff.eclipseSkulls` and `WorkbenchStuff.OverkillQTY` both do
+`CustomLists.MapAFKtarget.indexOf(<monster>)` and put the answer straight into
+`CustomLists.MapDetails[that][0][0]`. `MapDetails` is what `MapPortalsRepo`
+reads, so its index and `MapAFKtarget`'s are one index, stated by the game.
+
+`MapAFKtarget` is the map's, not something else 327 long: the 7 maps `MapName`
+calls a Town are exactly the 7 whose `MapAFKtarget` is `Nothing`, at offset 0
+and at no other offset in -3..+3 (7/7 against 0 or 1).
+
+`MapMainNPC`, which `MapSceneRepo` reads, is the same map again: 64 of its rows
+name an NPC whose actor is compiled into the map file called `MapName[i]`,
+against 3, 2, 0 and 1 at the four neighbouring offsets.
+"""

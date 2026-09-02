@@ -17,6 +17,9 @@ class MapNameRepo(Repository[MapName]):
     Two sections joined by position, so a length mismatch is reported and the
     shorter one wins -- reading past the end of either would pair a name with
     the wrong map, which is worse than stopping short and saying so.
+
+    `MapRepo` carries every field of this one beside the rest of what a map is.
+    This stays the place to come with a map's internal name and nothing else.
     """
 
     sections = ("MapName", "MapDispName")

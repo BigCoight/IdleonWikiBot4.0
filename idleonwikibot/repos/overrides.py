@@ -52,6 +52,7 @@ FOLDER_OF: dict[str, str] = {
     "logic_inputs": "names",
     "logic_names": "names",
     "port_map": "names",
+    "repo_identity": "names",
     "save_containers": "names",
     "save_indexes": "names",
     "section_indexes": "names",
@@ -69,6 +70,7 @@ FOLDER_OF: dict[str, str] = {
     "npc_heads": "tables",
     "post_offices": "tables",
     "randolist": "tables",
+    "randolisto2": "tables",
     "sailing_islands": "tables",
     "spelunking_chapters": "tables",
     "wiki_pages": "tables",
@@ -231,6 +233,38 @@ def shared_index_names() -> frozenset[tuple[str, str]]:
         key = (entry.section, entry.name)
         claimed[key] = claimed.get(key, 0) + 1
     return frozenset(key for key, count in claimed.items() if count > 1)
+
+
+@lru_cache(maxsize=1)
+def shared_identities() -> dict[frozenset[str], tuple[str, str]]:
+    """Repository pairs whose shared positional key is one subject, by pair.
+
+    Two repositories keyed ``0..N`` share every key the moment they are the same
+    length, so the overlap report treats a positional key as evidence of nothing.
+    This is the short list of pairs somebody has shown to be more than that,
+    each with the subject the index stands for and the evidence for it.
+
+    Keyed by an unordered pair, because which of the two is written first says
+    nothing and a caller should not have to guess the order.
+
+    Raises:
+        ValueError: If an entry does not name exactly two repositories, or
+            states no subject or no evidence. An entry that claims an identity
+            without saying what identity is the confident wrong answer this file
+            exists to keep out.
+    """
+    found: dict[frozenset[str], tuple[str, str]] = {}
+    for entry in load("repo_identity").get("identity", []):
+        names = [str(one) for one in entry.get("repositories", [])]
+        subject = str(entry.get("subject", "")).strip()
+        evidence = str(entry.get("evidence", "")).strip()
+        if len(names) != 2 or not subject or not evidence:
+            raise ValueError(
+                f"repo_identity: {names or '<no repositories>'} needs exactly two "
+                f"repositories, a subject and its evidence"
+            )
+        found[frozenset(names)] = (subject, evidence)
+    return found
 
 
 @dataclass(frozen=True, slots=True)

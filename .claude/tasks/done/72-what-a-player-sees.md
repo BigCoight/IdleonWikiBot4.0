@@ -1,4 +1,9 @@
-# Task 66 — What a player sees
+# Task 72 — What a player sees
+
+**Renumbered from 66 on 2026-09-02.** It was written and run as 66, which Task
+66 — *The wiki gets its pages back* — already held and had released. Two tasks
+under one number is decision 95's hazard, and the rename happened at merge, which
+is where a number is supposed to be assigned.
 
 Task 63 taught the renderer everything a map's own code does to its furniture,
 and left one thing unanswered: **most of what a map hides, it hides for some

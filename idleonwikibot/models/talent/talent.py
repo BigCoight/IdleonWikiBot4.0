@@ -1,68 +1,41 @@
-"""Talents."""
+"""One talent, and everything the game's three talent tables say about it."""
 
 from __future__ import annotations
 
 from idleonwikibot.models.base import Model
-from idleonwikibot.models.types import DisplayText, MaybeNumeric, TitleText
-
-#: What the game writes in the second scaling's slot when there is no second
-#: scaling. Not a function: the wiki omits `form2` on exactly these.
-NO_FORMULA = "txt"
-
-
-class Scaling(Model):
-    """One of the two ways a talent's numbers grow with its level.
-
-    A talent's description refers to these as *(Table 1)* and *(Table 2)*, and
-    the game holds them as a function name and two coefficients. The functions
-    are its own -- ``add``, ``decay``, ``intervalAdd``, ``bigBase`` -- and
-    `models.formula` evaluates every one of them and can put one into English.
-
-    **The coefficients have no name and are not meant to.** They are the two
-    arguments of the function beside them, and what they mean depends on which
-    function that is: `x2` is a rate under ``add`` and an interval under
-    ``intervalAdd``. Naming them apart from their function would be inventing a
-    meaning the game does not give them.
-    """
-
-    #: The game's own function name.
-    func: str = ""
-    x1: MaybeNumeric = None
-    x2: MaybeNumeric = None
-
-    def render(self) -> str:
-        return f"{self.func}({self.x1}, {self.x2})"
+from idleonwikibot.models.talent.active_talent import ActiveTalent
+from idleonwikibot.models.talent.talent_detail import TalentDetail
+from idleonwikibot.models.types import DisplayText, TitleText
 
 
 class Talent(Model):
-    """One talent, keyed by the id the game indexes it with.
+    """A talent: its own row, its attack move, and its enhancement.
 
-    The name comes from ``TalentIconNames`` rather than ``TalentNamesLANG``: the
-    latter is the translation table, whose first entry is French. Both are 680
-    long and in the same order, which is the order the icons are numbered in.
+    **Three tables describe a talent and they key it three different ways** --
+    by position in the talent table, by the move's name in the attack-move
+    table, by the talent's id in the enhancement table -- so a reader used to
+    look one talent up three times, in three files, under three kinds of key.
 
-    **A talent has two scalings and only its description was ever read.**
-    ``TalentDescriptions`` gives each one four parallel lists, and the second is
-    ``[x1, x2, form1, y1, y2, form2]`` -- what the description means by *(Table
-    1)* and *(Table 2)*. Checked against the wiki's own hand-written parameters
-    for a whole class, **63 of 63 agree**: every parameter of all fifteen
-    Barbarian talents. Without them a talent said what it did and never by how
-    much.
+    Each of the three is still published on its own. This carries them together
+    for a reader who wants the whole of a talent, and each part is embedded
+    whole rather than flattened, so a field never has to be traced back to which
+    table it came from.
     """
 
     #: The number the game uses everywhere, and the number in `UISkillIcon<n>.png`.
     id: int
     name: TitleText
-    description: DisplayText = ""
-    bonus: DisplayText = ""
 
-    #: How the description's *(Table 1)* grows.
-    first: Scaling | None = None
-    #: *(Table 2)*, where there is one. **None rather than a scaling by
-    #: nothing**: the game writes `_` for the numbers and `txt` for the
-    #: function, and a nought here would read as a talent that scales and does
-    #: not move.
-    second: Scaling | None = None
+    #: The talent table's own row: description and bonus line.
+    detail: TalentDetail
+
+    #: The attack move, where this talent is one. Present on 92 of the 680, and
+    #: `None` is the ordinary case rather than a failure to join: most talents
+    #: are passive and the game defines no move for them.
+    active: ActiveTalent | None = None
+
+    #: What the talent's enhancement does, on the eleven the game ships one for.
+    enhancement: DisplayText = ""
 
     class Meta:
         match_on = "name"

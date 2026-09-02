@@ -9,10 +9,17 @@ from idleonwikibot.repos.world4.pet_stat_repo import PetStatRepo
 
 
 class PetRepo(Repository[Pet]):
-    """Pets, keyed by the monster they are bred from.
+    """Pets, keyed by the monster they are bred from -- the whole of a pet.
 
     No section of its own: this joins `PetStatRepo` to three `RANDOlist` entries
     that hold the shiny bonuses, and to the gene order.
+
+    **The pet's world and shipped name are carried here too**, so a reader
+    after a pet gets one row rather than two. The four columns nobody has named
+    are not: they are addressed by the table and column they come from, and this
+    repository has no table to address, so they stay on `PetStatRepo` -- which
+    still publishes the breeding table on its own. Copied rather than read
+    again, so the two cannot disagree.
 
     **Every hop is checked.** Indexing all four lists by a pet's unlock order --
     and the gene list by `unlockOrder - 1` -- with no bounds test means a pet
@@ -42,6 +49,11 @@ class PetRepo(Repository[Pet]):
                     shiny_bonus=self._shiny(
                         pet.pet_id, order, bonus_ids, descriptions, per_level
                     ),
+                    # Copied across rather than resolved a second time: the
+                    # breeding table is where these are read from and one
+                    # reading of a value cannot disagree with itself.
+                    world=pet.world,
+                    display_name=pet.display_name,
                 ),
             )
 

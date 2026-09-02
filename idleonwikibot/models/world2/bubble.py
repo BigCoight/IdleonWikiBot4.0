@@ -35,6 +35,12 @@ class Bubble(Model):
 
     requirements: list[Component] = []
 
+    #: Per cent chance the brew works, on the vials only. `None` everywhere else
+    #: and that is the honest answer rather than a gap: a cauldron bubble is
+    #: bought, not rolled, so there is no chance to state. The game keeps this in
+    #: a table of its own, in step with the vial rows of this one.
+    chance: Numeric | None = None
+
     class Meta:
         match_on = "name"
 

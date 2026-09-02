@@ -70,14 +70,18 @@ section = "DungMobs"
 evidence = """Same section, same eight positional columns, same keying by the monster's internal name. Renamed only to spell `Dungeon` out, matching `DungeonItemRepo` and `DungeonEnhancementRepo`, which were renamed the same way for the same reason. 4.0 drops the fork's `getWikiName`, which reached into the monster table from inside the repository; resolving a display name is the consumer's job and it already has `MonsterRepo`."""
 
 [renamed.TalentNameRepo]
-to = "TalentRepo"
+to = "TalentDetailRepo"
 section = "TalentIconNames"
 evidence = """The fork calls the section `TalentNames`; its CodeReader maps that \
 alias to `TalentIconNames`. `TalentName` is `name` and `id`, both of which \
-`Talent` carries with the same meaning and the same index-as-id keying. 4.0 also \
-reads `TalentDescriptions` for two further fields, so it is a superset. \
+`TalentDetail` carries with the same meaning and the same index-as-id keying. \
+4.0 also reads `TalentDescriptions` for two further fields, so it is a superset. \
 `TalentTreeRepo` and `ActiveTalentRepo` are *not* covered by this and remain \
-outstanding -- `TalentOrder` and `atkMoveMap` are different tables."""
+outstanding -- `TalentOrder` and `atkMoveMap` are different tables.
+
+`TalentRepo` is **not** the counterpart, despite holding the name the fork's \
+table maps to. It reads no section of its own: it joins the talent table to the \
+attack moves and the enhancements, and the fork has nothing of that shape."""
 
 [renamed.DungTraitRepo]
 to = "DungeonTraitRepo"
