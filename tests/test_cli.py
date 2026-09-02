@@ -31,6 +31,7 @@ COMMANDS = (
     "wiki-diff",
     "wiki-upload",
     "wiki-prose",
+    "wiki-data",
     "logic",
     "sections",
     "new-repo",

@@ -182,8 +182,20 @@ class Wiki:
             "tokens"
         ]["csrftoken"]
 
-    def edit(self, title: str, text: str, summary: str) -> None:
+    def edit(
+        self, title: str, text: str, summary: str, content_model: str = ""
+    ) -> None:
         """Write one page.
+
+        Args:
+            title: The page's name, namespace included.
+            text: What to put there.
+            summary: The edit summary.
+            content_model: The model to create the page under, where it is not
+                wikitext -- ``json`` for a ``Module:*.json`` data page. **The
+                wiki validates against it**, so a malformed data page is
+                refused by the wiki rather than published broken. Left empty
+                the wiki chooses, which is right for every ordinary page.
 
         Raises:
             WikiError: If the wiki refuses, or if nobody has logged in. A run
@@ -192,17 +204,17 @@ class Wiki:
         """
         if self._token is None:
             raise WikiError("not logged in")
-        answer = self._call(
-            {
-                "action": "edit",
-                "title": title,
-                "text": text,
-                "summary": summary,
-                "bot": "1",
-                "token": self._token,
-            },
-            post=True,
-        )
+        payload = {
+            "action": "edit",
+            "title": title,
+            "text": text,
+            "summary": summary,
+            "bot": "1",
+            "token": self._token,
+        }
+        if content_model:
+            payload["contentmodel"] = content_model
+        answer = self._call(payload, post=True)
         if answer.get("edit", {}).get("result") != "Success":
             raise WikiError(f"edit refused for {title}: {answer.get('edit')}")
 

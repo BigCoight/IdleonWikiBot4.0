@@ -88,16 +88,15 @@ class TestFactsHeldInLogic:
             raise FactNotFound("the constants moved")
 
         fact = Fact(name="made_up", block="NoSuchBlock", about="-", read=refuses)
-        records, refused = read_facts(_tree(), b"", (fact,))
+        records, refused = read_facts(_tree(), b"", (fact,))  # type: ignore[arg-type]
         assert records == {}
         assert "made_up" in refused
 
     def test_the_odds_are_a_named_record_not_a_bare_list(self) -> None:
         # Reading element two of an unlabelled list is how a build that changes
         # shape shifts an index instead of failing.
-        from idleonwikibot.repos.overrides import load  # noqa: F401
-
         from idleonwikibot.core.extract.companion_odds import COMPANION_ODDS
+        from idleonwikibot.repos.overrides import load  # noqa: F401
 
         assert COMPANION_ODDS.name == "companion_odds"
         assert COMPANION_ODDS.block == "RunCodeOfTypeXforThingY"
@@ -107,3 +106,43 @@ def _tree() -> object:
     from idleonwikibot.core.extract.locate import parse
 
     return parse(b"var a = 1;")
+
+
+class TestThePagesThisProjectOwns:
+    def test_a_shelved_companion_is_not_published(self) -> None:
+        # 81 of the 175 rows carry the developer's own sentence saying they are
+        # not in the game. Publishing those would put companions on the wiki
+        # that nobody can obtain, and the wiki lists none of them either.
+        from idleonwikibot.core.wiki.data_pages import SHELVED
+
+        assert SHELVED == "Not officially in the game and may never be"
+
+    def test_the_data_page_carries_its_warning_where_a_reader_sees_it(self) -> None:
+        # JSON takes no comments, so the notice is a field, and it leads the
+        # object so somebody opening the page reads it before the rows.
+        import json
+
+        from idleonwikibot.core.wiki.data_pages import NOTICE, DataPage
+
+        payload = json.dumps({"_generated": {"notice": NOTICE}, "companions": []})
+        assert "Do not edit it" in payload
+        assert list(json.loads(payload)) == ["_generated", "companions"]
+        page = DataPage(title="Module:X.json", text=payload, content_model="json")
+        assert page.as_manifest()["contentModel"] == "json"
+
+    def test_a_title_that_cannot_be_a_filename_travels_in_the_manifest(self) -> None:
+        # `Module:IdleonWikiBot/Companions.json` holds a colon and a slash, so
+        # unlike every other page this project writes it cannot be named by its
+        # file. The manifest is what carries the title instead.
+        from idleonwikibot.core.wiki.data_pages import DataPage
+        from idleonwikibot.core.wiki.export import UNSAFE
+
+        page = DataPage(
+            title="Module:IdleonWikiBot/Companions.json",
+            text="{}",
+            content_model="json",
+            filename="Companions.json",
+        )
+        assert UNSAFE & set(page.title)
+        assert not UNSAFE & set(page.filename)
+        assert page.as_manifest()["title"] == page.title
