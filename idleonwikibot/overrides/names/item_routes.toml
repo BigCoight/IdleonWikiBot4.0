@@ -71,6 +71,13 @@ sample = 429
 reason = "the item belongs to a set; a set is a property, not a route"
 
 [[route]]
+repository = "CodeGrantRepo"
+verdict = "Source"
+fields = "<key>"
+sample = 292
+reason = "the row is an item the bundle's own code hands over, with the call that hands it"
+
+[[route]]
 repository = "RandoListRepo"
 verdict = "Mention"
 fields = "elements[]"

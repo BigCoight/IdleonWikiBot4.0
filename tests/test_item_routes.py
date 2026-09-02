@@ -8,8 +8,12 @@ comprehensive and says a card drops from its own artwork.
 
 from __future__ import annotations
 
+import ast
+import pathlib
+
 import pytest
 
+import idleonwikibot
 from idleonwikibot.core.tools.reports.item_routes import (
     ITEM_CORE,
     Coverage,
@@ -110,3 +114,57 @@ def test_a_placeholder_is_not_counted_as_unaccounted() -> None:
 def test_every_verdict_answers_both_questions(verdict: RouteVerdict) -> None:
     assert isinstance(verdict.sources, bool)
     assert isinstance(verdict.uses, bool)
+
+
+def _origins(module: str, keyword: str) -> set[str]:
+    """Every literal passed as ``keyword=`` in one module of the package.
+
+    Two shapes count: the keyword itself, and a string sitting in a tuple, which
+    is how the two token shops name theirs while sharing one loop. A docstring is
+    a constant too and is deliberately not collected -- these modules name
+    `ItemRepo` and `AssetRepo` in prose, and reading prose as a route would fail
+    the guard for saying the right thing.
+
+    Read out of the syntax tree rather than by building the repository, so the
+    guard below runs against a checkout with no extracted sections in it -- which
+    is when a wrong route is cheapest to catch.
+    """
+    root = pathlib.Path(idleonwikibot.__file__).parent
+    tree = ast.parse((root / module).read_text(encoding="utf-8"))
+    found: set[str] = set()
+    for node in ast.walk(tree):
+        if isinstance(node, ast.Call):
+            for argument in node.keywords:
+                if argument.arg == keyword and isinstance(argument.value, ast.Constant):
+                    found.add(str(argument.value.value))
+        elif isinstance(node, ast.Tuple):
+            found |= {
+                str(one.value)
+                for one in node.elts
+                if isinstance(one, ast.Constant) and str(one.value).endswith("Repo")
+            }
+    return found
+
+
+def test_no_source_is_mined_from_a_repository_that_only_mentions_an_item() -> None:
+    # The whole task in one assertion. `AssetRepo` names 2,415 items because
+    # each has a picture and `SlabItemSortRepo` 1,927 because each has a slab
+    # position; a route added from either would multiply the coverage figure and
+    # tell a reader a card drops from its own artwork.
+    routes = item_routes()
+    for origin in _origins("repos/item/source_repo.py", "origin"):
+        if origin.startswith("overrides/"):
+            continue
+        assert origin in routes, f"{origin} is a source route with no verdict"
+        assert routes[origin].verdict.sources, (
+            f"{origin} is classified {routes[origin].verdict} and may not be a source"
+        )
+
+
+def test_no_use_is_mined_from_a_repository_that_only_mentions_an_item() -> None:
+    routes = item_routes()
+    for origin in _origins("repos/item/uses_repo.py", "repository"):
+        assert origin in routes, f"{origin} is a use route with no verdict"
+        assert routes[origin].verdict.uses, (
+            f"{origin} is classified {routes[origin].verdict} and may not be a use"
+        )

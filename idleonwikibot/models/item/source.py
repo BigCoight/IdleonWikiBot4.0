@@ -33,6 +33,16 @@ class Source(Model):
     quantity: Numeric | None = None
     chance: Numeric | None = None
 
+    #: The repository this was read out of. **Every source names one**, so a
+    #: wrong source is traced back to the route that produced it rather than
+    #: argued about, and a route that starts producing nonsense can be found by
+    #: the rows it wrote.
+    origin: str = ""
+    #: True where the game picks this item from a family when it runs, so the
+    #: route is certain and the item is one of several it could give. A reader
+    #: showing this to a player says so rather than presenting it as a promise.
+    runtime: bool = False
+
     class Meta:
         leaf = True
         match_on = "reference"
