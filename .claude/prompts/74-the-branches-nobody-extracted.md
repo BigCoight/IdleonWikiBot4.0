@@ -23,17 +23,16 @@ Everything that reads the corpus -- the renderer, the rule browser, the
 changelog, the three checks -- has been working on a corpus missing a third of
 the branches the game actually calls.
 
-**Sequencing.** Task 70 is unmerged and has 13 commits and uncommitted work in
-`../wt-70`. It adds `core/extract/facts.py`, which this task's brief references
-but does not depend on. **Check whether 70 has landed before reading it, and do
-not work in its tree.**
+**Sequencing.** Task 70's work merged to main on 2026-09-03, so
+`core/extract/facts.py` and `facts_pass.py` are there to read. **70 is still
+running in `../wt-70`** on further work; leave that tree alone.
 
 **The traps worth naming at dispatch.**
 
-1. **A literal first argument does not make a dispatcher.** A raw count says
-   3,849 branches are missing; `addImgInst` is 2,312 of them and its argument is
-   an image name. The 512 figure comes from restricting to functions the corpus
-   already holds branches for. **Do not chase the 3,849.**
+1. **A literal argument is not a branch key.** The architect measured this twice
+   and was wrong twice -- 3,849, then 512 -- because `addImgInst` takes image
+   names and `DropSomething` takes item ids. The figure that survived counting
+   only genuine `"name" == param` tests is **313**. Do not chase the others.
 2. **Diagnose before fixing.** 47 special cases is the failure mode, and it looks
    like success until the next patch.
 3. **Facts are not this.** `facts.py` says outright it **is not a way to read the
@@ -70,12 +69,14 @@ Three phases. Phase 1 is a diagnosis and nothing is fixed until it is written.
 
 2. MEASURE FIRST. Every number in the brief is the architect's; re-take them.
    - Decompress an archived bundle to a scratch path outside the repository.
-   - Confirm: 55 dispatchers we decipher that are called with a literal; 512
-     branches called and never deciphered; 47 of 55 missing at least one.
-   - Confirm the head of the table -- Dreamstuff 79/88, SkillStats 51/56,
-     ArbitraryCode 46/70, ActionBlock 21/22.
-   - **Read five missing branches in the bundle before theorising.** Pick them
-     from different functions. What they have in common is the diagnosis.
+   - Confirm: 1,373 names used as a string-equality branch test, 1,060 in the
+     corpus, **313 missing**. Then split them: 215 written as `else if` at
+     least once, 98 plain `if` only.
+   - **Confirm the else-if account against the parse tree, not against the
+     brief.** The architect's figure has been wrong twice on this measurement --
+     3,849 then 512, both by counting literals that are not branch keys.
+   - Sample the other way too: the brief claims 400 of 400 branches the corpus
+     *does* hold are plain `if`. If that is not so, the diagnosis is wrong.
    - **Holes2 is the odd one**: 41 held, 41 called, 24 of the called not among
      them. Establish what the other 17 held-but-not-called are before assuming
      the two sets should be equal.
@@ -101,7 +102,7 @@ Three phases. Phase 1 is a diagnosis and nothing is fixed until it is written.
          cd ../wt-74
    - **Never link anything into or out of it.** **Never remove it**, and never
      use `--force` on one. You commit and stop; the architect sweeps it.
-   - `../wt-70` is someone else's tree and is mid-work. Leave it alone.
+   - `../wt-70` and `../wt-71` are other people's trees. Leave them alone.
 
 6. EXECUTE, to the standards you read in step 1.
    - **Fix the cause, not the instances.** If you find yourself writing the
@@ -116,7 +117,7 @@ Three phases. Phase 1 is a diagnosis and nothing is fixed until it is written.
          .venv/Scripts/python.exe -m ruff check .
          .venv/Scripts/python.exe -m mypy
    - **The cause, and how many of the 512 it accounts for.**
-   - **512 re-measured**, with what remains and why.
+   - **313 re-measured**, split into chained and plain, with what remains.
    - **ActionBlock's 22 in the corpus and rendering**, including the four Kill*
      and MakeOutpost_RG. Paste one.
    - **ArbitraryCode at 70 of 70**, or the shortfall named.
