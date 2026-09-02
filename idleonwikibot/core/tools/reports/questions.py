@@ -1,6 +1,6 @@
 """Generate the list of questions about Legends of Idleon's own data.
 
-Three kinds of question, all about things nothing in the shipped data can name:
+Four kinds of question, all about things nothing in the shipped data can name:
 
 * **Numbered save slots** -- the deciphered logic reads ``save.<Container>[<N>]``
   for 55 containers, and 52 of those are not any table the game ships, so nothing
@@ -10,6 +10,12 @@ Three kinds of question, all about things nothing in the shipped data can name:
   ``overrides/names/section_indexes/`` and ``reports/unknown-indexes.md`` already do
   the finding; this shows the actual row at each one, with its width and its
   already-named neighbours, so the question is answerable at a glance.
+* **Unreached ragged entries** -- an entry of a ragged section that nothing
+  reads, that nothing has named, and that holds only numbers, so it cannot name
+  itself either. None of the three naming routes applies, which is why these are
+  the one place the entry's own values are printed: the numbers are the whole
+  question. Entries full of words are excluded on purpose -- those say what they
+  are, and an unnamed one is unfinished work here rather than a question.
 * **Unnamed columns** -- a column of a section that is read but that nothing
   names, so the field reading it is called ``x1`` rather than something invented.
   Swept out of the models by :mod:`core.tools.reports.unnamed_columns`, and asked per column
@@ -110,6 +116,22 @@ _SPAN_NOTE = re.compile(r"\bsave\.(\w+)\[(\d+)\.\.(\d+)(?:[ =?][^\]]*)?\]")
 #: How many values of a ragged row to preview. Enough to read as a table, not
 #: so many the bullet stops being a bullet.
 PREVIEW_LIMIT = 6
+
+#: Ragged sections whose entries are named somewhere other than
+#: `overrides/names/section_indexes/`, and the override file that names them.
+#:
+#: **`RANDOlist` entry names live in `overrides/tables/randolist.toml`**, keyed by
+#: index and carrying a sample of the contents they were assigned to. An entry
+#: named there is named, and a question list built from the section-index files
+#: alone asks about 31 `RANDOlist` entries that already have an answer. Any
+#: finder deciding whether a ragged entry is nameless has to read both.
+SECOND_NAME_STORES = {"RANDOlist": "randolist", "RandoListo2": "randolisto2"}
+
+#: How many values of an unreached row to show. The question is what the row
+#: holds, so the values are the question rather than an illustration of it, and
+#: a wider window is worth the line length. Sixteen is enough to see a ladder,
+#: a run of ids or a repeating stride in the widest of them.
+UNREACHED_PREVIEW_LIMIT = 16
 
 #: How long a single previewed value is allowed to run before being cut off.
 #: The game's longer strings are whole sentences, and one of those is enough to
@@ -305,6 +327,118 @@ def ragged_indexes(version: str) -> list[RaggedIndex]:
     return found
 
 
+def named_ragged_entries() -> set[tuple[str, int]]:
+    """Every ragged entry that carries a name, from every store that holds one.
+
+    Two stores name them and they answer different questions. The section-index
+    files say what *reads* an entry; `overrides/tables/randolist.toml` says what
+    the entry *is*, and checks itself against a sample of the contents. An entry
+    named in either is named, and asking about it again would spend the reader's
+    attention on something already answered.
+
+    Returns:
+        ``(section, index)`` for every named entry.
+    """
+    named = {
+        (str(e["section"]), int(e["index"]))
+        for e in load("section_indexes").get("entry", [])
+    }
+    for section, store in SECOND_NAME_STORES.items():
+        for entry in load(store).get("entry", []):
+            if entry.get("name"):
+                named.add((section, int(entry["index"])))
+    return named
+
+
+@dataclass(frozen=True, slots=True)
+class UnreachedRow:
+    """One entry of a ragged section that no route this project has can reach.
+
+    Three routes name a ragged entry: a rule or a function that reads it, and
+    the entry's own contents. This is an entry where none of the three applies
+    -- nothing reads it, nothing has named it, and every value in it is a
+    number, so it cannot name itself either.
+    """
+
+    section: str
+    index: int
+    row: list[Any]
+
+    @property
+    def width(self) -> int:
+        return len(self.row)
+
+
+def _is_all_numeric(row: Any) -> bool:
+    """Whether every value in a row is a number, so the row cannot name itself.
+
+    Decided on the values as the extractor produced them, which is a mixture of
+    numbers and their string spellings -- `.20` and `-1` are both numbers the
+    game wrote as text, and a row of those names itself no better than a row of
+    ints.
+    """
+    if not isinstance(row, list) or not row:
+        return False
+    return all(_is_number(value) for value in row)
+
+
+def _is_number(value: Any) -> bool:
+    """Whether one extracted value is a number, however the game spelled it."""
+    if isinstance(value, bool):
+        return False
+    if isinstance(value, (int, float)):
+        return True
+    if not isinstance(value, str):
+        return False
+    try:
+        float(value.strip())
+    except ValueError:
+        return False
+    return True
+
+
+def unreached_rows(version: str, sections: set[str] | None = None) -> list[UnreachedRow]:
+    """Ragged entries nothing reads, nothing names, and that hold only numbers.
+
+    The bound is what makes this askable rather than a dump. Ragged entries that
+    nothing reads and nothing names number **1,482** on build `1.20d`; the ones
+    that also cannot name themselves number **68**. The difference is entries
+    full of words, and one of those is unfinished work here rather than a
+    question for anyone else -- the values say what the entry is, and nobody had
+    yet written it down.
+
+    Args:
+        version: Extracted build to read the sections of.
+        sections: Which ragged sections to look at. Defaults to every section
+            with an override file, which is every one whose entries have been
+            looked at at all.
+
+    Returns:
+        One entry per unreached row, in section then index order.
+    """
+    known = named_ragged_entries()
+    read = {
+        (section, index)
+        for section, index, _why, _hits in unknown_indexes(REPORTS / "unknown-indexes.md")
+    }
+    wanted = sections if sections is not None else {s for s, _ in known}
+
+    found: list[UnreachedRow] = []
+    for section in sorted(wanted):
+        path = SECTIONS / version / f"{section}.json"
+        if not path.is_file():
+            continue
+        data = json.loads(path.read_text(encoding="utf-8"))
+        if not isinstance(data, list):
+            continue
+        for index, row in enumerate(data):
+            if (section, index) in known or (section, index) in read:
+                continue
+            if _is_all_numeric(row):
+                found.append(UnreachedRow(section, index, row))
+    return found
+
+
 # ----------------------------------------------------------------------
 # The public document
 
@@ -315,11 +449,17 @@ def _shorten(value: str) -> str:
     return value[: VALUE_LIMIT - 1].rstrip() + "…"
 
 
-def _row_preview(row: list[Any]) -> str:
-    """A row as text -- most entries are strings, but some hold nested lists."""
-    shown = row[:PREVIEW_LIMIT]
+def _row_preview(row: list[Any], limit: int = PREVIEW_LIMIT) -> str:
+    """A row as text -- most entries are strings, but some hold nested lists.
+
+    The limit is a parameter because the two callers want different amounts.
+    A bullet naming an address wants a glimpse; a question whose whole subject
+    *is* the values wants enough of them to be recognised without opening
+    anything.
+    """
+    shown = row[:limit]
     text = ", ".join(_shorten(v if isinstance(v, str) else json.dumps(v)) for v in shown)
-    if len(row) > PREVIEW_LIMIT:
+    if len(row) > limit:
         text += ", …"
     return text
 
@@ -691,10 +831,11 @@ def render_public(
     spans: list[tuple[str, int, int, int]] | None = None,
     blocks: list[StripedBlock] | None = None,
     kinds: list[ActorPicture] | None = None,
+    unreached: list[UnreachedRow] | None = None,
 ) -> str:
     """The document sent to the game's developer.
 
-    Eight questions, and one rule that outranks all of them: it must be readable
+    Nine questions, and one rule that outranks all of them: it must be readable
     by someone who has never seen this project. `check_vocabulary` refuses the
     document rather than shipping one full of words only we use, which is why
     this raises rather than warns.
@@ -714,6 +855,7 @@ def render_public(
         *_span_question(spans or []),
         *_striped_block_question(blocks or []),
         *_actor_picture_question(kinds or []),
+        *_unreached_row_question(unreached or []),
     ]
     text = "\n".join(lines)
     bad = check_vocabulary(text)
@@ -824,6 +966,42 @@ def _ragged_bullet(entry: RaggedIndex) -> str:
             "-- the same kind of table?"
         )
     return bullet
+
+
+def _unreached_row_question(rows: list[UnreachedRow]) -> list[str]:
+    """Question 9: entries nothing reads, holding only numbers.
+
+    The values are shown here, and deliberately, where question 2 shows only an
+    address. The two questions are not the same question. Question 2 asks about
+    an entry the game reads, so the address and the width are the whole of it
+    and the person being asked wrote the table. This asks about an entry nothing
+    reads, where the numbers are all there is to go on -- so the numbers have to
+    be on the page, or the question cannot be answered without opening the data.
+    """
+    if not rows:
+        return []
+    by_section: dict[str, list[UnreachedRow]] = defaultdict(list)
+    for entry in rows:
+        by_section[entry.section].append(entry)
+    lines = [
+        "",
+        "## 9. What is in these entries that nothing reads?",
+        "",
+        f"**{len(rows)}** entries across **{len(by_section)}** ragged sections that no",
+        "formula reads and that hold only numbers, so there is nothing to go on but",
+        "the numbers themselves. They are printed below. A ladder of costs, a run of",
+        "levels, a list of ids into another table -- any of those would be an answer.",
+        "",
+    ]
+    for section in sorted(by_section):
+        entries = by_section[section]
+        counted = "1 entry" if len(entries) == 1 else f"{len(entries)} entries"
+        lines += [f"### `{section}` -- {counted}", ""]
+        for entry in sorted(entries, key=lambda e: e.index):
+            preview = _row_preview(entry.row, UNREACHED_PREVIEW_LIMIT)
+            lines.append(f"- `[{entry.index}]` w{entry.width}: {preview}")
+        lines.append("")
+    return lines
 
 
 def _unnamed_column_question(columns: list[SectionColumns]) -> list[str]:
@@ -1121,9 +1299,19 @@ def main() -> None:
     spans = unnamed_spans(rules)
     blocks = striped_blocks(args.version)
     kinds = actor_pictures(args.version)
+    unreached = unreached_rows(args.version)
 
     public = render_public(
-        containers, ragged, columns, rows, args.version, unwritten, spans, blocks, kinds
+        containers,
+        ragged,
+        columns,
+        rows,
+        args.version,
+        unwritten,
+        spans,
+        blocks,
+        kinds,
+        unreached,
     )
     internal = render_internal(containers, ragged, columns, args.version)
 
@@ -1139,6 +1327,7 @@ def main() -> None:
     print(f"  not a shipped section, still open   : {unshipped}")
     print(f"  answered                            : {len(verdicts)}")
     print(f"ragged indices still unidentified     : {len(ragged)}")
+    print(f"ragged entries no route reaches       : {len(unreached)}")
     print(f"save keys the game never writes       : {len(unwritten)}")
     print(f"stretches holding a table's rows again : {len(blocks)}")
     print(f"kinds of thing on a map with no picture named : {len(kinds)}")

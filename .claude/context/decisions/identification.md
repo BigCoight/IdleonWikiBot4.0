@@ -1428,3 +1428,100 @@ branches append here; the numbers are the architect's to assign at merge.
 - `reports/npc-placement.md` prints both sides of every one. **A page that
   printed only the map's name would resolve the disagreement by omission**, which
   is the same wrong answer as correcting the field.
+
+---
+
+## What `RANDOlist` holds, and which store says so
+
+Unnumbered deliberately: another worker's tree was present and un-swept when
+these were written, so the numbers are the architect's to assign on merge.
+
+**`RANDOlist` row identities live in `overrides/tables/randolist.toml`, and the
+section-index files say only what reads a row.** *The rule for both stores.*
+- The two answer different questions and both are worth having. `tables/` says
+  what an entry **is**, keyed by index and carrying a `sample` of the contents
+  the name was assigned to, verified on every load. `names/section_indexes/`
+  says what **reads** it, and a reader's name is not a row's name.
+- **Measured 2026-09-01 on 1.20d: `tables/randolist.toml` already names 91 of
+  the 115 rows.** All 91 still verify -- 90 by sample overlap, 1 marked volatile,
+  0 failing. The genuine gap is **24 rows**, every one of them at index 81 or
+  later.
+- Anything deciding whether a ragged entry is nameless must read **both**. A
+  finder reading only the section-index files calls 31 already-answered
+  `RANDOlist` entries nameless.
+
+**A row that names itself still does not name its purpose, and the purpose is
+the name.** *The trap this cost a naming pass to find.*
+- Rows 68-72 are 15, 11, 13, 13 and 13 map ids, each 100% of one world and
+  contradicted by nothing. "The World 1 map list" is the obvious reading and it
+  is wrong: they are `killroy_rooms_w1..w5`, a **subset** -- 15 of Blunder Hills'
+  23 maps, 11 of Yum-Yum Desert's 14. The world agreement is real and does not
+  reach the purpose.
+- The same trap on row 66: 12 class names, `FILLER`, then 18 skill names. The
+  game ships **29** classes, so a name saying classes fails on the count; the
+  hand-worked name is `class_not_out`, classes not yet released, which no amount
+  of reading the contents produces.
+- **Corroborating a name against another table checks the membership, not the
+  claim.** Both wrong names above would have passed a world check and a count
+  check.
+
+**A name is not a licence to index by position.** *Still binds, now enforced.*
+- The release banner sits at row 61 of 115 and moves whenever a row is added
+  above it. `core/store/stated_version.py` and `repos/misc/rando_list_repo.py`
+  are the two modules that hold the whole section and choose from it, and
+  neither subscripts a row by a literal number. Pinned on the syntax tree, so a
+  number cannot arrive unnoticed.
+- A repository reading fixed **columns** of a row it was handed is a different
+  thing and is not covered: `EquipmentSetRepo`'s `meta[0]` is a column.
+
+**The developer is asked only about what no route could reach.**
+- Three routes name a ragged entry: a rule, a function, and the contents. An
+  entry nothing reads, nothing names, and that holds only numbers has none of
+  them. **68 across 8 ragged sections on 1.20d**, of which `RANDOlist`
+  contributes 6.
+- The bound is what makes it askable. Unread and unnamed ragged entries number
+  **1,482**; the ones that also cannot name themselves number 68. The difference
+  is entries full of words -- **an unnamed self-describing entry is unfinished
+  work here, not a question for the person who wrote the game.**
+- These are the one question that prints its entries' values. Question 2 prints
+  an address and a width on purpose, because the game reads those entries and
+  the person being asked wrote the table. Nothing reads these, so the numbers
+  are the whole question.
+
+**The game ships two of these sections and both are named the same way.**
+- `RANDOlist` (115 rows) and `RandoListo2` (15) are the same problem twice. One
+  override file per section under `overrides/tables/`, one repository each --
+  `RandoListo2Repo` is `RandoListRepo` with a different section and a different
+  file -- so the sample verification that catches a moved row protects both.
+- **One file per section, not one file for both.** Each indexes from 0 and
+  neither index means anything to the other; a shared file would put
+  `RANDOlist[1]`'s name, `monsters_in_desert`, on a list of garden imports.
+- Only **one** `RandoListo2` entry is read by a named rule (row 8, by
+  `BonusAmountcook`). The other fourteen have no reader, so their contents are
+  the only evidence there is.
+
+**A section's naming can be a front-to-back sweep that stopped, and the shape is
+worth measuring before calling the remainder hard.**
+- Measured on `RANDOlist`: rows 0-80 were named **81 of 81**; rows 81-114 were
+  named **10 of 34**, and every one of those ten is read by name from a
+  repository. Nothing else in the tail had been attempted.
+- The tail is not new. All of its unnamed rows are **byte-identical between 1.19
+  and 1.20d**, and only 2 rows of the 115 changed at all between those builds,
+  so "the developer appended rows nobody revisited" is refuted rather than
+  assumed.
+- What this predicts, and it held: re-deriving names in the swept region
+  reproduces what is already there (**26 of 28 attempts duplicated an existing
+  name**) and finds nothing, while the unswept region yields.
+
+**An item's display name is corroboration that a monster list cannot give.**
+- `RANDOlist[81]` is five bosses and `[82..86]` are five item lists. The
+  alignment is confirmed by the game's own display names at every position:
+  Meteor to **Meteorhead** and **Meteorite Ring**, rocky to **Grumbie** the
+  Hatchet Hammer, iceknight to **Ice Guard Helmet**, frogGR to the Grumpy Obol
+  of the **Grandfrogger**.
+- This is the evidence a membership check cannot supply. Five of five names
+  match, and a wrong alignment would have to be wrong the same way five times.
+- The same route refused rows 104 and 112: every value is a monster in a shipped
+  table, but 104 is **78 of the death note's 99** and 112 **132 of the enemy
+  table's 409**, so membership says only which universe they are drawn from.
+  Both stay unnamed.

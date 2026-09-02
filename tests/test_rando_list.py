@@ -8,6 +8,7 @@ right label.
 from __future__ import annotations
 
 import json
+import re
 from collections.abc import Iterator
 from pathlib import Path
 
@@ -16,6 +17,7 @@ from conftest import fake_overrides as build_overrides
 
 from idleonwikibot.repos import overrides
 from idleonwikibot.repos.misc.rando_list_repo import RandoListRepo
+from idleonwikibot.repos.misc.rando_listo2_repo import RandoListo2Repo
 from idleonwikibot.repos.overrides import load, path_of
 from idleonwikibot.repos.version import Version
 
@@ -165,3 +167,92 @@ class TestShippedOverride:
 
     def test_the_file_is_where_the_loader_looks(self) -> None:
         assert path_of("randolist").is_file()
+
+
+# ----------------------------------------------------------------------
+# The second section
+
+
+O2_NAMES = """
+[[entry]]
+index = 1
+name = "gaming_import_names"
+sample = ["Little_Sprinkler", "Dirty_Shovel"]
+"""
+
+O2_ROWS = [
+    ["a", "b"],
+    ["Little_Sprinkler", "Dirty_Shovel", "Autumn_Squirrel"],
+    ["unnamed", "here"],
+]
+
+
+@pytest.fixture
+def two_sections(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> Iterator[Path]:
+    """Both sections' name files, so neither can be read through the other's."""
+    fake = build_overrides(
+        tmp_path,
+        copy=("placeholders",),
+        write={"randolist": NAMES, "randolisto2": O2_NAMES},
+    )
+    monkeypatch.setattr("idleonwikibot.repos.overrides.OVERRIDES_DIR", fake)
+    overrides.forget_everything_read()
+    yield fake
+    overrides.forget_everything_read()
+
+
+def make_both(tmp_path: Path) -> Version:
+    directory = tmp_path / "1.00"
+    directory.mkdir(parents=True, exist_ok=True)
+    (directory / "RANDOlist.json").write_text(json.dumps(ROWS), encoding="utf-8")
+    (directory / "RandoListo2.json").write_text(json.dumps(O2_ROWS), encoding="utf-8")
+    return Version("1.00", tmp_path)
+
+
+class TestTheSecondSection:
+    def test_it_reads_its_own_names_not_the_first_section_s(
+        self, tmp_path: Path, two_sections: Path
+    ) -> None:
+        # Both sections index from 0 and neither index means anything to the
+        # other. One name file each is what stops `RANDOlist[1]`'s name --
+        # `monsters_in_desert` -- landing on `RandoListo2[1]`, which is a list
+        # of garden imports and would be published under a monster's label.
+        repo = RandoListo2Repo.load(make_both(tmp_path / "v"))
+        assert repo.elements("gaming_import_names")[0] == "Little_Sprinkler"
+        assert "monsters_in_desert" not in repo.by_key
+
+    def test_the_first_section_is_unaffected_by_the_second(
+        self, tmp_path: Path, two_sections: Path
+    ) -> None:
+        repo = RandoListRepo.load(make_both(tmp_path / "v"))
+        assert "gaming_import_names" not in repo.by_key
+        assert repo.elements("monsters_in_desert") == ["jarSand", "mimicA", "crabcake"]
+
+    def test_a_moved_entry_is_reported_against_its_own_file(
+        self, tmp_path: Path, two_sections: Path
+    ) -> None:
+        # The whole point of carrying a sample. The message has to name the file
+        # a person would edit, and for this section that is not `randolist`.
+        shifted = [["pushed", "in", "front"], *O2_ROWS]
+        directory = tmp_path / "v/1.00"
+        directory.mkdir(parents=True, exist_ok=True)
+        (directory / "RANDOlist.json").write_text(json.dumps(ROWS), encoding="utf-8")
+        (directory / "RandoListo2.json").write_text(json.dumps(shifted), encoding="utf-8")
+        version = Version("1.00", tmp_path / "v")
+        RandoListo2Repo.load(version)
+        assert any(
+            "randolisto2.toml" in w and "RandoListo2" in w for w in version.warnings
+        ), version.warnings
+
+    def test_only_one_entry_of_it_is_read_by_the_games_own_logic(self) -> None:
+        # Row 8 and nothing else, which is why the other fourteen are named from
+        # their contents: no reader exists to name them after. The pattern has to
+        # allow the annotated form -- a read already carrying a name renders as
+        # `RandoListo2[8 = BonusAmountcook]`, and a pattern ending at the digits
+        # reports the section as read by nothing at all.
+        rules = Path("generated/exported/1.20d/logic/_rules.json")
+        if not rules.is_file():
+            pytest.skip("this version's deciphered logic is not extracted here")
+        text = rules.read_text(encoding="utf-8")
+        read = re.findall(r"RandoListo2\[(\d+)(?:[ =?][^\]]*)?\]", text)
+        assert sorted({int(i) for i in read}) == [8]
