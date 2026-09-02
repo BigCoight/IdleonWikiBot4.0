@@ -16,8 +16,9 @@ source produces a repository that looks comprehensive and tells a reader that a
 card drops from its own artwork. Sorting reference from source is the judgement,
 and it is decision 24 wearing different clothes.
 
-**Why L.** 46 repositories to classify, three repositories to widen, two of them
-untyped, and every addition visible to two consumers.
+**Why L.** 46 repositories to classify, a 25 MB bundle to search, three
+repositories to widen, two of them untyped, and every addition visible to two
+consumers.
 
 **Why now.** 732 items have no source and 1,853 no use, and Task 66 has just
 started writing wiki pages from these repositories -- a page that says nothing
@@ -33,13 +34,17 @@ and say what you checked.**
 1. **A reference is not a source.** This is the whole task. `AssetRepo`'s 634 and
    `SlabItemSortRepo`'s 438 are the two that will inflate a count and mean
    nothing.
-2. **Do not pad the coverage.** 673 items genuinely unaccounted is a publishable
+2. **In the code search, a prefix is not an item and a computed argument is not
+   an answer.** `DropSomething("Bone")` means four items and `Bone` is none of
+   them; 78 of its 328 calls compute what they drop, and the renderer can read
+   an expression without evaluating it.
+3. **Do not pad the coverage.** 673 items genuinely unaccounted is a publishable
    number. Decision 22: an admitted gap beats an invented source, and a source
    nobody can trace is worse than none.
-3. **Hand-written data never goes back into Python.**
+4. **Hand-written data never goes back into Python.**
    `overrides/tables/custom_sources.toml` exists because 3.0 held this as 405
    lines of Python and 43 `addToSource` calls. Do not rebuild that.
-4. **These three repositories are consumed** -- by 66's wiki export and by the
+5. **These three repositories are consumed** -- by 66's wiki export and by the
    fork 65 aligned with. A field added is declared, not slipped in.
 
 Everything above is dispatch metadata and is not part of the prompt. Paste the
@@ -77,6 +82,10 @@ Four phases. Phase 1 is a classification and nothing is mined until it is read.
    - **Open the five largest of those 21 and read them** before deciding
      anything. AssetRepo and SlabItemSortRepo are the two the brief says are
      mentions; confirm that yourself rather than taking it.
+   - **The code search, on the archived bundle, not a live install**:
+     archive/bundles/<hash>.js.gz, decompressed to a scratch path outside the
+     repository. Confirm DropSomething 328/250/113/54, addNewItem 36/36/36/16,
+     givReward 24/23/23/0 -- and then look for shapes those three do not cover.
 
 3. ASK BEFORE MINING.
    - The maintainer guides this and expects a question round first.
@@ -86,6 +95,9 @@ Four phases. Phase 1 is a classification and nothing is mined until it is read.
    - **Bring three proposed new sources in full**, from three different
      repositories, showing the item, the source and the route. One should be a
      case you are unsure of.
+   - **Bring the code search's patterns as a table before mining from it**,
+     including what you tried that found nothing, and how you propose to handle
+     a prefix and a computed argument.
    - Ask whether a kind should be added or an existing one stretched.
    - Say which you would choose and why, then let it be overruled.
 
@@ -117,6 +129,9 @@ Four phases. Phase 1 is a classification and nothing is mined until it is read.
          .venv/Scripts/python.exe -m ruff check .
          .venv/Scripts/python.exe -m mypy
    - **All 46 classified**, with the mentions listed by name.
+   - **The code search as a table**: every pattern, its calls, items added --
+     including the patterns that added none. No item sourced from an unresolved
+     computed argument, and no prefix expanded past the items that exist.
    - **The 732 and the 1,853 re-measured**, with the fall stated and what
      accounts for it.
    - **DetDrops and Uses entries carry a kind**, from SourceRepo's vocabulary.

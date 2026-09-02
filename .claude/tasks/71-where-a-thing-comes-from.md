@@ -65,6 +65,36 @@ A table, with the answer and one line of reason each. **The mentions are as much
 the deliverable as the sources** — they are what stops the next person mining
 `AssetRepo` for drops.
 
+**Phase 1b — search the code, which is where the unconventional ones are.**
+The maintainer, 2026-09-02: *"I want the repo to search through the code for non
+conventional sources or uses."* The exports are tables; the bundle grants items
+in code that no table describes. Measured on 1.20d:
+
+| call | calls | literal | known items | **new to `SourceRepo`** |
+| --- | ---: | ---: | ---: | ---: |
+| `_customBlock_DropSomething` | 328 | 250 | 113 | **54** |
+| `addNewItem` | 36 | 36 | 36 | **16** |
+| `_customBlock_givReward` | 24 | 23 | 23 | **0** |
+
+**Seventy items from two patterns**, and `givReward` yielding nothing is worth
+reporting too — a route that pays nothing is a route nobody need try again.
+
+Three things in that table are traps rather than wins:
+
+- **78 `DropSomething` calls have a computed first argument.** What they drop is
+  decided at runtime. Do not guess: an item sourced from a call whose argument
+  nobody resolved is invented. The logic renderer can read the expression; it
+  cannot evaluate it, and decision 22 settles what to do when it cannot.
+- **Nine literal arguments are prefixes, not items** — `Bone`, `Dust`, `CardsX`,
+  `Soul`, `TalentPoint`, `RGshard`, `DungCredits`, `Tach`. The game appends a
+  tier at runtime, so `Bone` means four items and expanding it blindly invents
+  the ones that do not exist. Establish the suffix range from the item list, not
+  from the call.
+- **These calls are not the only shape.** Search for the shape, not the name:
+  the three above were found by looking for anything that reads like giving,
+  dropping or rewarding. Say what else you searched for and what it found,
+  including the searches that found nothing.
+
 **Phase 2 — mine the ones that are real**, into `SourceRepo`'s existing
 vocabulary, adding a kind only where none fits and saying why.
 
@@ -88,6 +118,10 @@ and is declared where 65 declares them.
 
 ## Acceptance
 
+- **The code search is reported as a table** — every pattern tried, its call
+  count, and how many items it added, **including the patterns that added none**.
+- **No item is sourced from a computed argument nobody resolved**, and no prefix
+  is expanded past the items that exist. State both counts.
 - **All 46 repositories classified** — sources, uses, or mentions — with a line
   of reason each, and the mentions listed by name.
 - **The 732 and the 1,853 re-measured after mining**, with the fall stated. A
