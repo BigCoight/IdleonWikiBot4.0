@@ -33,7 +33,9 @@ from pathlib import Path
 from typing import Any
 
 from idleonwikibot import paths
+from idleonwikibot.core.extract.grants import GRANTS, SEARCHED
 from idleonwikibot.repos.base import Loader, Repository
+from idleonwikibot.repos.item.code_grant_repo import CodeGrantRepo
 from idleonwikibot.repos.item.det_drops_repo import DetDropsRepo
 from idleonwikibot.repos.item.item_repo import ItemRepo
 from idleonwikibot.repos.item.source_repo import SourceRepo
@@ -183,6 +185,39 @@ def coverage(version: Version) -> Coverage:
     )
 
 
+def _code_search(version: Version) -> list[str]:
+    """What the search of the bundle's own code found, and what it did not.
+
+    **The calls that found nothing are the point of the table.** A route that
+    pays nothing is a route nobody need try again, and a search reported only by
+    its wins reads as though nothing else was tried.
+    """
+    grants = Loader.for_version(version).get(CodeGrantRepo)
+    reached: dict[str, set[str]] = {name: set() for name in GRANTS}
+    calls: dict[str, int] = dict.fromkeys(GRANTS, 0)
+    for row in grants.as_list:
+        for grant in row.grants:
+            reached.setdefault(grant.call, set()).add(str(row.item))
+            calls[grant.call] = calls.get(grant.call, 0) + 1
+    return [
+        "## The code search",
+        "",
+        "| Call | Entries | Items |",
+        "| --- | ---: | ---: |",
+        *(
+            f"| `{name}` | {calls.get(name, 0)} | {len(reached.get(name, set()))} |"
+            for name in GRANTS
+        ),
+        "",
+        "**Looked at and rejected.** Each of these reads like giving something"
+        " and does not, and they are listed so the next reader does not repeat"
+        " the search that found them:",
+        "",
+        *(f"- `{name}` -- {why}" for name, why in SEARCHED),
+        "",
+    ]
+
+
 def unclassified(found: list[Reference], routes: dict[str, ItemRoute]) -> list[str]:
     """Repositories that name an item and have no verdict written down."""
     return sorted(one.repository for one in found if one.repository not in routes)
@@ -257,7 +292,11 @@ def _residue_section(reach: Coverage) -> list[str]:
 
 
 def render(
-    label: str, found: list[Reference], routes: dict[str, ItemRoute], reach: Coverage
+    label: str,
+    found: list[Reference],
+    routes: dict[str, ItemRoute],
+    reach: Coverage,
+    search: list[str],
 ) -> str:
     """The whole page, in the order a reader needs it: what is claimed, then why."""
     mentions = sum(
@@ -287,6 +326,7 @@ def render(
         table = _table(found, routes, verdict)
         if table:
             lines += [f"## {heading}", "", *table]
+    lines += search
     lines += _residue_section(reach)
     return "\n".join(lines) + "\n"
 
@@ -305,7 +345,10 @@ def main(argv: list[str] | None = None) -> int:
     reach = coverage(version)
 
     args.out.parent.mkdir(parents=True, exist_ok=True)
-    args.out.write_text(render(args.version, found, routes, reach), encoding="utf-8")
+    args.out.write_text(
+        render(args.version, found, routes, reach, _code_search(version)),
+        encoding="utf-8",
+    )
 
     for verdict in RouteVerdict:
         count = sum(

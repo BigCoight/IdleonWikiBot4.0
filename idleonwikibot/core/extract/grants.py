@@ -43,6 +43,26 @@ from tree_sitter import Node, Tree
 #: absent: it registers an item's existence, not a way of getting one.
 GRANTS = ("_customBlock_GiveItem", "_customBlock_DropSomething")
 
+#: The calls that were looked at and name no item, with what each does instead.
+#: Kept because a route that pays nothing is a route nobody need try again, and
+#: without this the next reader repeats the search that found them.
+#:
+#: The sweep that produced it was over *every* call name in the bundle, shortlisted
+#: on anything reading like giving, dropping, rewarding, granting or unlocking --
+#: not over a guess at three names. Re-run that way when a build renames something.
+SEARCHED: tuple[tuple[str, str], ...] = (
+    ("addNewItem", "registers that an item exists, beside addNewEquip and addNewConsumable"),
+    ("_customBlock_givReward", "gives, but every item it names another route already has"),
+    ("_customBlock_giveEXP", "pays experience; its first argument is a number"),
+    ("_customBlock_GenerateMonsterDrops", "rolls the drop tables, which are exported already"),
+    ("_customBlock_DropOdds", "computes a rate and hands nothing over"),
+    ("_customBlock_UnlockHint", "takes a numbered hint id, not an item"),
+    ("_customBlock_AddChest", "places the chest actor and does not say what is in it"),
+    ("requestLoot", "its only argument is the string `yes`"),
+    ("addNewQuest", "names items as what a quest *asks for*, which is a use"),
+    ("addNewMonster", "names resource nodes whose ids spell item ids -- Copper, OakTree"),
+)
+
 #: Items whose second argument is a packed code rather than a quantity. The game
 #: reads it as which talent book to give, so a number recorded from it would read
 #: as a stack of millions.

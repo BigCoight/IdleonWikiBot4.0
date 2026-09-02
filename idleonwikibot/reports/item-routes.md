@@ -83,6 +83,26 @@
 | `InfiniteTerritoryRepo` | 1 | `enemies[].id` | a monster id colliding with an item id |
 | `MealRepo` | 1 | `bonusKey` | the bonus key `Cash` collides with an item id |
 
+## The code search
+
+| Call | Entries | Items |
+| --- | ---: | ---: |
+| `_customBlock_GiveItem` | 234 | 142 |
+| `_customBlock_DropSomething` | 337 | 172 |
+
+**Looked at and rejected.** Each of these reads like giving something and does not, and they are listed so the next reader does not repeat the search that found them:
+
+- `addNewItem` -- registers that an item exists, beside addNewEquip and addNewConsumable
+- `_customBlock_givReward` -- gives, but every item it names another route already has
+- `_customBlock_giveEXP` -- pays experience; its first argument is a number
+- `_customBlock_GenerateMonsterDrops` -- rolls the drop tables, which are exported already
+- `_customBlock_DropOdds` -- computes a rate and hands nothing over
+- `_customBlock_UnlockHint` -- takes a numbered hint id, not an item
+- `_customBlock_AddChest` -- places the chest actor and does not say what is in it
+- `requestLoot` -- its only argument is the string `yes`
+- `addNewQuest` -- names items as what a quest *asks for*, which is a use
+- `addNewMonster` -- names resource nodes whose ids spell item ids -- Copper, OakTree
+
 ## The residue
 
 **527 items have no source and are not placeholders.** They are published rather than filled: a source nobody can trace to a route is worse than none. The first 25, alphabetically:
