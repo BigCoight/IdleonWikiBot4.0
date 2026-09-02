@@ -9,7 +9,9 @@ from idleonwikibot.models.talent.talent_detail import (
     Scaling,
     TalentDetail,
 )
+from idleonwikibot.models.types import titlecase
 from idleonwikibot.repos.base import Repository
+from idleonwikibot.repos.overrides import load
 
 
 class TalentDetailRepo(Repository[TalentDetail]):
@@ -23,6 +25,12 @@ class TalentDetailRepo(Repository[TalentDetail]):
     the game shows, and it is the list the icon numbering follows. Descriptions
     come from ``TalentDescriptions``, whose entries are four parallel lists.
 
+    **Six names are spelled by hand.** `TitleText` uppercases every word, which
+    is right for 347 of the 353 talents the wiki's class pages name and wrong
+    for six -- a small word, an acronym, a letter after an apostrophe. The
+    template writes `[[File:<name>.png]]`, so a name spelled our way is a
+    talent with no icon; `overrides/tables/talent_names.toml` holds the six.
+
     **The second list is the talent's two scalings and was not read.** It holds
     ``[x1, x2, form1, y1, y2, form2]``, which is what a description means by
     *(Table 1)* and *(Table 2)*; against the wiki's hand-written parameters for
@@ -33,6 +41,10 @@ class TalentDetailRepo(Repository[TalentDetail]):
     category = "Talents"
 
     def build(self) -> None:
+        spelled = {
+            str(one["ours"]): str(one["name"])
+            for one in load("talent_names").get("talent", [])
+        }
         names = self.section()
         details = self.section("TalentDescriptions")
         if len(details) != len(names):
@@ -46,12 +58,23 @@ class TalentDetailRepo(Repository[TalentDetail]):
                 str(index),
                 TalentDetail(
                     id=index,
-                    name=str(name),
+                    name=_spelled(str(name), spelled),
                     description=_line(detail, 0),
                     bonus=_line(detail, 2),
                     **_scalings(detail),
                 ),
             )
+
+
+def _spelled(raw: str, spelled: dict[str, str]) -> str:
+    """A talent's name as the wiki writes it, where the two differ.
+
+    Title-cased first, then corrected. The override is keyed by *our* spelling
+    rather than the game's, so an entry reads as the correction it is and a
+    reader can see what would have been written instead.
+    """
+    derived = titlecase(raw)
+    return spelled.get(derived, derived)
 
 
 def _scalings(detail: Any) -> dict[str, Scaling | None]:

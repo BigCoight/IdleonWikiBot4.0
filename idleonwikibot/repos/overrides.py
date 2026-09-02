@@ -73,6 +73,7 @@ FOLDER_OF: dict[str, str] = {
     "randolisto2": "tables",
     "sailing_islands": "tables",
     "spelunking_chapters": "tables",
+    "talent_names": "tables",
     "wiki_pages": "tables",
     "wiki_prose": "tables",
     "worlds": "tables",
@@ -435,9 +436,7 @@ def asset_groups() -> dict[str, str]:
         try:
             name, families = str(entry["name"]), entry["families"]
         except KeyError as missing:
-            raise ValueError(
-                f"An asset group has no {missing} field: {entry}"
-            ) from None
+            raise ValueError(f"An asset group has no {missing} field: {entry}") from None
         for pattern in families:
             if str(pattern) in groups:
                 raise ValueError(
@@ -499,9 +498,7 @@ def sprite_groups() -> dict[str, str]:
         try:
             name, monsters = str(entry["name"]), entry["monsters"]
         except KeyError as missing:
-            raise ValueError(
-                f"A sprite group has no {missing} field: {entry}"
-            ) from None
+            raise ValueError(f"A sprite group has no {missing} field: {entry}") from None
         for pattern in monsters:
             if str(pattern) in groups:
                 raise ValueError(
@@ -592,7 +589,9 @@ def unfilled_grids() -> tuple[str, ...]:
     number on it rather than as a file that does nothing.
     """
     return tuple(
-        key[1] or key[0] for key, columns, rows in _grid_entries() if (columns, rows) == BLANK
+        key[1] or key[0]
+        for key, columns, rows in _grid_entries()
+        if (columns, rows) == BLANK
     )
 
 
@@ -974,9 +973,7 @@ def logic_inputs() -> dict[tuple[str, str], LogicInput]:
 def confirmed_save_indexes() -> dict[tuple[str, tuple[int, ...]], str]:
     """The save-slot names a person has actually agreed to, and only those."""
     return {
-        key: entry.name
-        for key, entry in save_indexes().items()
-        if entry.is_confirmed
+        key: entry.name for key, entry in save_indexes().items() if entry.is_confirmed
     }
 
 
@@ -1148,9 +1145,7 @@ def drop_inserts() -> tuple[DropInsert, ...]:
                 condition=str(entry.get("condition", "")),
             )
         except KeyError as missing:
-            raise ValueError(
-                f"A drop insert has no {missing} field: {entry}"
-            ) from None
+            raise ValueError(f"A drop insert has no {missing} field: {entry}") from None
         if bool(insert.table) == bool(insert.monster):
             raise ValueError(
                 f"The drop insert for {insert.item!r} must name exactly one of "

@@ -1,0 +1,57 @@
+# Talents whose displayed name is not what title-casing the game's own gives.
+#
+# The game ships `FIST_OF_RAGE`, all capitals and underscored, and every name
+# here is derived by `string.capwords` -- which uppercases every word it finds.
+# That is right for 347 of the 353 talents on the wiki's class pages and wrong
+# for these six, in three ways it cannot know about: a small word that stays
+# lowercase, an acronym, and a letter after an apostrophe.
+#
+# **This is not cosmetic.** `Template:Talent` writes `[[File:{{{name}}}.png]]`,
+# and MediaWiki forces only the *first* letter of a title, so
+# `File:Fist Of Rage.png` and `File:Fist of Rage.png` are two different files.
+# A name spelled our way is a talent with no icon.
+#
+# **The wiki's spelling wins because the game has no opinion.** The game holds
+# one all-capitals string; how it reads in a sentence is a rendering choice, and
+# the wiki has already made it -- consistently, and in the filenames its images
+# are already uploaded under.
+#
+# Every entry was measured against the live class pages rather than typed: the
+# 353 calls there spell 347 the same as we do, and exactly these six otherwise.
+#
+# ## What a new entry needs
+#
+# The name as the wiki writes it, and the reason our derivation misses it, so a
+# later reader can tell a real exception from a typo.
+#
+# WRITTEN BY CODE: no. Nothing in this project writes this file.
+
+[[talent]]
+ours = "Fist Of Rage"
+name = "Fist of Rage"
+why = "'of' is a small word and stays lowercase"
+
+[[talent]]
+ours = "Book Of The Wise"
+name = "Book of the Wise"
+why = "'of' and 'the' are small words and stay lowercase"
+
+[[talent]]
+ours = "Left Hand Of Learning"
+name = "Left Hand of Learning"
+why = "'of' is a small word and stays lowercase"
+
+[[talent]]
+ours = "Right Hand Of Action"
+name = "Right Hand of Action"
+why = "'of' is a small word and stays lowercase"
+
+[[talent]]
+ours = "Str Summore"
+name = "STR Summore"
+why = "STR is the game's abbreviation for Strength, not a word"
+
+[[talent]]
+ours = "Active Afk'er"
+name = "Active Afk'Er"
+why = "the wiki capitalises the letter after the apostrophe; capwords does not"

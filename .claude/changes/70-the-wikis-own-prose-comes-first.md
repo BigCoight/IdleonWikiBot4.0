@@ -222,3 +222,28 @@ would have uploaded the changelog under its slugs.
   is one call per talent instead: every number comes from the store and
   everything hand-written is passed through, so a migration cannot silently
   delete a quarter of what people wrote.
+- **Six talent names were spelled wrong, and a wrong name is a missing
+  picture.** `TitleText` is `string.capwords`, which uppercases every word: the
+  game's `FIST_OF_RAGE` became `Fist Of Rage` where the wiki writes `Fist of
+  Rage`. `Template:Talent` builds `[[File:<name>.png]]` and MediaWiki forces
+  only the *first* letter, so the two are different files. Measured against the
+  live class pages, **347 of 353 were already right and exactly six were not** --
+  four small words, one acronym, one letter after an apostrophe. They are
+  spelled in `overrides/tables/talent_names.toml`, and the field stopped being
+  `TitleText`, which would have re-derived every correction away.
+- **The wiki spells one of them both ways, and only one image exists.**
+  `Barbarian` writes `STR Summore` and `Squire` writes `Str Summore`; only
+  `File:STR Summore.png` is uploaded, so **the Squire page has a broken talent
+  icon today**. Publishing one spelling fixes it rather than choosing between
+  two right answers.
+- **`source` is not unused after all.** Nothing on the class pages sets it, and
+  **all 43 special talents do** -- that page also sets `max` on all 43. Counted
+  over both kinds of page the hand-written matter is `note` on 96, `max` on 46
+  and `source` on 43, which is what `TalentNotes` declares. `parentTab`, on 41,
+  is not stored at all: it names the tab a borrowed talent came from, which the
+  two-call arrangement already says.
+- **`TalentTable` renders a whole tab from one line**, and the notes survive
+  because they are a **second table nothing generated writes**. Cargo's `join
+  on` is an inner join, so joining the notes into the tab query would silently
+  drop the **389 of 485 slots** that have none; the row template looks each one
+  up instead.

@@ -5,7 +5,7 @@ from __future__ import annotations
 from idleonwikibot.models.base import Model
 from idleonwikibot.models.talent.active_talent import ActiveTalent
 from idleonwikibot.models.talent.talent_detail import TalentDetail
-from idleonwikibot.models.types import DisplayText, TitleText
+from idleonwikibot.models.types import DisplayText
 
 
 class Talent(Model):
@@ -24,7 +24,10 @@ class Talent(Model):
 
     #: The number the game uses everywhere, and the number in `UISkillIcon<n>.png`.
     id: int
-    name: TitleText
+    #: Taken from the detail row, which has already spelled it. **Not
+    #: re-derived**: title-casing here would undo the six corrections that row
+    #: carries.
+    name: str
 
     #: The talent table's own row: description and bonus line.
     detail: TalentDetail

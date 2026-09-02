@@ -3,7 +3,7 @@
 from __future__ import annotations
 
 from idleonwikibot.models.base import Model
-from idleonwikibot.models.types import DisplayText, MaybeNumeric, TitleText
+from idleonwikibot.models.types import DisplayText, MaybeNumeric
 
 #: What the game writes in the second scaling's slot when there is no second
 #: scaling. Not a function: the wiki omits `form2` on exactly these.
@@ -56,7 +56,13 @@ class TalentDetail(Model):
 
     #: The number the game uses everywhere, and the number in `UISkillIcon<n>.png`.
     id: int
-    name: TitleText
+    #: **Spelled, not derived.** Title-casing the game's `FIST_OF_RAGE` gives
+    #: `Fist Of Rage` and the wiki writes `Fist of Rage`; the template makes a
+    #: filename out of this, so the two are different images. The repository
+    #: title-cases and then corrects from
+    #: `overrides/tables/talent_names.toml`, and the field must not re-derive
+    #: it -- a validator that title-cased here would undo every correction.
+    name: str
     description: DisplayText = ""
     bonus: DisplayText = ""
 
