@@ -177,7 +177,7 @@ would have uploaded the changelog under its slugs.
   that cannot be pulled and this writes nothing -- the same claim, differently
   spelled.
 - **A talent said what it did and never by how much.** `TalentDescriptions`
-  gives each of 680 talents four parallel lists and `TalentRepo` read two of
+  gives each of 680 talents four parallel lists and `TalentDetailRepo` read two of
   them; the second is ``[x1, x2, form1, y1, y2, form2]``, the two scalings a
   description means by *(Table 1)* and *(Table 2)*. They are now read, as a
   nested `Scaling` -- a function name and its two coefficients, which belong

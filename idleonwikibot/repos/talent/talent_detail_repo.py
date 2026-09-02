@@ -4,7 +4,11 @@ from __future__ import annotations
 
 from typing import Any
 
-from idleonwikibot.models.talent.talent_detail import TalentDetail
+from idleonwikibot.models.talent.talent_detail import (
+    NO_FORMULA,
+    Scaling,
+    TalentDetail,
+)
 from idleonwikibot.repos.base import Repository
 
 
@@ -17,8 +21,12 @@ class TalentDetailRepo(Repository[TalentDetail]):
 
     ``TalentIconNames`` is the English name list -- despite the name, it is what
     the game shows, and it is the list the icon numbering follows. Descriptions
-    come from ``TalentDescriptions``, whose entries are four parallel lists; only
-    the description and the bonus line are of use here.
+    come from ``TalentDescriptions``, whose entries are four parallel lists.
+
+    **The second list is the talent's two scalings and was not read.** It holds
+    ``[x1, x2, form1, y1, y2, form2]``, which is what a description means by
+    *(Table 1)* and *(Table 2)*; against the wiki's hand-written parameters for
+    every Barbarian talent it agrees **63 of 63**.
     """
 
     sections = ("TalentIconNames", "TalentDescriptions")
@@ -41,8 +49,49 @@ class TalentDetailRepo(Repository[TalentDetail]):
                     name=str(name),
                     description=_line(detail, 0),
                     bonus=_line(detail, 2),
+                    **_scalings(detail),
                 ),
             )
+
+
+def _scalings(detail: Any) -> dict[str, Scaling | None]:
+    """A talent's two scalings, read off the second parallel list.
+
+    The list is ``[x1, x2, form1, y1, y2, form2]``. The game writes ``_`` for a
+    number a talent does not have and ``txt`` for the function of a scaling
+    that is not there, and both come back as None -- **a talent with one
+    scaling and a talent whose second does nothing are different things.**
+    """
+    row = detail[1] if isinstance(detail, list) and len(detail) > 1 else []
+    if not isinstance(row, list) or len(row) < 6:
+        return {"first": None, "second": None}
+    return {
+        "first": _one(row[2], row[0], row[1]),
+        "second": _one(row[5], row[3], row[4]),
+    }
+
+
+def _one(func: Any, x1: Any, x2: Any) -> Scaling | None:
+    """One scaling, or None where the game says there is not one."""
+    name = str(func)
+    if not name or name == NO_FORMULA:
+        return None
+    return Scaling(func=name, x1=_number(x1), x2=_number(x2))
+
+
+def _number(value: Any) -> float | None:
+    """A coefficient, or None for the game's own blank.
+
+    The game writes `.15` and `_`; the first is a number and the second is the
+    absence of one, and neither is a nought.
+    """
+    text = str(value)
+    if text == "_":
+        return None
+    try:
+        return float(text)
+    except ValueError:
+        return None
 
 
 def _line(detail: Any, at: int) -> str:
