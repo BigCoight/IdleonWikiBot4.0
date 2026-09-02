@@ -1,0 +1,60 @@
+"""How a companion is come by: the pool it is pulled from, or the list it is on."""
+
+from __future__ import annotations
+
+from idleonwikibot.models.base import Model
+from idleonwikibot.models.types import Count
+
+#: How many rarity bands a pulled pool has. The game writes five cut points per
+#: pool and the wiki colours its table in five, which is the same five.
+BANDS = 5
+
+
+class CompanionPool(Model):
+    """One group of companions, and how a player comes by them.
+
+    `CompanionSetsInfo` holds two shapes and this is both, because to a reader
+    they answer one question. A **pulled** pool is a run of consecutive rows of
+    `CompanionDB` with five rarity cut points; a **listed** group is companion
+    ids written out, with no cut points, and the game draws it as a section of
+    its own beneath the pulled pools.
+
+    **The game does not name any of them in text.** Its headings are drawn as
+    single glyphs of font 472 -- the same trick every icon on that screen uses
+    -- so a name here would be invented. The wiki's own names for the pulled
+    pools (Legacy, Fallen Spirits, Shallow Waters) are its editors' and are not
+    stored on the row.
+    """
+
+    #: Where the game lists it, and the only stable way to refer to one.
+    order: Count
+    #: The rows of `CompanionDB` this group holds, by index.
+    members: list[int] = []
+    #: The last index of each rarity band, for a pulled pool. Empty for a
+    #: listed group, which the game gives no bands and the wiki no colours.
+    bands: list[int] = []
+
+    class Meta:
+        match_on = "order"
+
+    @property
+    def is_pulled(self) -> bool:
+        """Whether a player pulls from this, as against being given it."""
+        return len(self.bands) == BANDS
+
+    def band_of(self, member: int) -> int | None:
+        """Which rarity band a member sits in, counting from the rarest.
+
+        Returns:
+            None for a listed group, which has no bands at all -- rather than a
+            nought, which would read as "the rarest".
+        """
+        if not self.is_pulled or member not in self.members:
+            return None
+        for at, edge in enumerate(self.bands):
+            if member <= edge:
+                return at
+        return None
+
+    def render(self) -> str:
+        return str(self.order)
