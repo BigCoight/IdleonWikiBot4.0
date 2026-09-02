@@ -36,14 +36,20 @@
 # running game, naming the screen. A group whose name nothing in the game shows
 # has no name to record and gets no entry.
 #
-# `current_odds = false` marks a pool the extracted odds table does not
-# describe. Legacy is the only one: it prices five food tiers as multipliers
-# (x1, x1.25, x1.6, x2, x3) against the four cumulative bands
-# `core/extract/companion_odds.py` reads, and **none of its band edges is in
-# the 1.20d bundle in any spelling** -- 41.64, 53.31, 66.66, 81.12, 50.44,
-# 36.6, 20.76 and 6.24 all return nothing, as percentages and as fractions.
-# Applying the current table to it produced numbers matching no banner that has
-# ever existed, so it publishes no chances at all.
+# ## Which of these a player can pull from
+#
+# `_customBlock_PetSetInfo(999, n)` is "the banner that is up", and it reads
+# **pool 2 when `OptionsListAccount[351]` is 0 and pool 0 otherwise**. So the
+# game offers Legacy or Shallow Waters and **never pool 1**, which is why
+# Fallen Spirits can be seen in the Pet Park and not bought. Nothing calls
+# `PetSetInfo` with another first argument: 78 calls, all 999.
+#
+# **All three pulled pools run through one odds table**, the four food tiers
+# `core/extract/companion_odds.py` reads, so every pulled companion's chances
+# are derived the same way. The wiki's Legacy tab disagrees because it records
+# a **five**-tier build from July 2025 that priced tiers as multipliers; that
+# shape is gone from 1.20d, and its numbers are a record of an older game
+# rather than a second table this project has failed to find.
 #
 # WRITTEN BY CODE: no. Nothing in this project writes this file.
 
@@ -63,7 +69,6 @@ font = 472
 order = 0
 name = "Legacy"
 seen = "the banner heading in the Pet Park"
-current_odds = false
 
 [[group]]
 order = 1

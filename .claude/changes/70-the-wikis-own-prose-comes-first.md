@@ -136,16 +136,22 @@ would have uploaded the changelog under its slugs.
   other's marker. Companion text substitutes it; **`core/wiki/item.py` still
   strips it and drops the plus with it**, which is recorded rather than fixed
   here -- it was measured on companions only.
-- **Legacy publishes no pull chances, because the odds we extract do not
-  describe it.** The current banners price **four** food tiers as cumulative
-  band thresholds; Legacy prices **five** as multipliers (x1, x1.25, x1.6, x2,
-  x3), and its per-companion chances are its base chance times each -- Rift
-  Slug's `1 / 1.25 / 1.6 / 2 / 3` *are* the multipliers. **None of Legacy's own
-  band edges is in the 1.20d bundle in any spelling**: 41.64, 53.31, 66.66,
-  81.12, 50.44, 36.6, 20.76 and 6.24 return nothing as percentages and nothing
-  as fractions. Applying the extracted table to it produced numbers matching no
-  banner that has ever existed. `CompanionPool.current_odds` marks it, declared
-  in the override rather than tested for in code.
+- **The game offers two of the five groups, and one odds table serves them
+  all.** `_customBlock_PetSetInfo(999, n)` is "the banner that is up", and it
+  reads **pool 2 when `OptionsListAccount[351]` is 0 and pool 0 otherwise** --
+  Shallow Waters or Legacy, **never pool 1**, which is why Fallen Spirits shows
+  in the Pet Park and cannot be bought. All 78 calls pass 999; nothing selects a
+  pool any other way. So every pulled companion's chances are derived from the
+  same four food tiers, Legacy's included.
+- **The wiki's Legacy odds are an older game, not a table we failed to find.**
+  They are five tiers priced as multipliers (x1, x1.25, x1.6, x2, x3) and
+  `WhatPetComingFromBoxVisual` in 1.20d holds **four** cumulative bands and no
+  multiplier anywhere. A screenshot of the in-game odds dated **2025-07-08**
+  matches the wiki exactly -- 0.85 / 3.00 / 7.50 / 27.04 and 0.00 for the
+  commons -- and summing it gives **99.97**, a pool that fills itself with the
+  commons at nought, which the four-tier shape never does. **This was got wrong
+  once in this branch**: Legacy was read as unpriceable and its chances were
+  blanked, on a search for band edges that were never going to be there.
 - **The extracted odds reproduce the wiki exactly where they apply**: Fallen
   Spirits **12 of 12** and Shallow Waters **12 of 12**, within the wiki's own
   rounding. The only disagreements left are Legacy's, which is the finding

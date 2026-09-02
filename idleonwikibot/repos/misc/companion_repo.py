@@ -73,12 +73,11 @@ class CompanionRepo(Repository[Companion]):
 
         Returns:
             Empty where the game says nothing -- a companion outside a pulled
-            pool, a pool with no odds extracted, or **a pool the extracted odds
-            do not describe**, which is Legacy. **Not a zero**: nought is a
+            pool, or a pool with no odds extracted. **Not a zero**: nought is a
             companion that cannot be pulled, and this is one nobody has asked
             about.
         """
-        if pool is None or not pool.is_pulled or not pool.current_odds:
+        if pool is None or not pool.is_pulled:
             return []
         band = pool.band_of(member)
         size = pool.band_size(band) if band is not None else 0

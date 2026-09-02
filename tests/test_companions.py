@@ -59,30 +59,6 @@ def test_every_group_is_named_and_each_name_says_where_it_was_read() -> None:
         assert ("glyph" in one) != ("seen" in one), one["name"]
 
 
-def test_legacy_is_the_one_pool_the_extracted_odds_do_not_describe() -> None:
-    # It prices five food tiers as multipliers where the extracted table holds
-    # four cumulative bands, and none of its own band edges is in any build we
-    # hold. Publishing the current table's numbers for it would state chances
-    # matching no banner that has ever existed.
-    from idleonwikibot.repos.overrides import load
-
-    excluded = {
-        one["order"]
-        for one in load("companion_groups")["group"]
-        if not one.get("current_odds", True)
-    }
-    assert excluded == {0}
-
-
-def test_a_pool_the_odds_do_not_describe_publishes_none() -> None:
-    pool = CompanionPool(
-        order=0, members=[0, 1], bands=[0, 1, 1, 1, 1], current_odds=False
-    )
-    assert pool.is_pulled
-    assert pool.band_of(0) == 0
-    assert pool.current_odds is False
-
-
 def test_a_band_share_is_split_between_the_companions_in_it() -> None:
     # A pull picks a band and then a member of it uniformly, so the band's share
     # is divided. Reading a threshold as one companion's chance is the tempting
