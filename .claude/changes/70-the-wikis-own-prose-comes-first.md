@@ -383,3 +383,12 @@ would have uploaded the changelog under its slugs.
   special talents, which the first sweep had not covered: `Quest KAPOW!`, whose
   image is uploaded under that spelling and would have been missing under ours.
   **42 of 43 were already right.**
+- **A tab slot whose talent the game never named is left out.** 50 of the 485
+  slots hold an id with no name; without the guard the fourth special page
+  rendered its four talents and nine blank blocks. `Special Talents` is now
+  four calls -- 14,072 bytes to 1,951 -- and its four sections map one to one
+  onto the first four special tabs, 13 + 13 + 13 + 4 = **43**, the count the
+  page already had. The fifth tab holds one placeholder and no page.
+- **The pages this project does not generate are kept in `wiki/`.** Twenty-one
+  templates, modules and data pages, with a README saying which page each file
+  is and who writes it. Nothing else on disk recorded them.
