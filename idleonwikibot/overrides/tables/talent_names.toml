@@ -55,3 +55,8 @@ why = "STR is the game's abbreviation for Strength, not a word"
 ours = "Active Afk'er"
 name = "Active Afk'Er"
 why = "the wiki capitalises the letter after the apostrophe; capwords does not"
+
+[[talent]]
+ours = "Quest Kapow!"
+name = "Quest KAPOW!"
+why = "KAPOW is shouted, not a word; the wiki and its image file both capitalise it"

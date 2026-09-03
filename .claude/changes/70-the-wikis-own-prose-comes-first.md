@@ -370,3 +370,13 @@ would have uploaded the changelog under its slugs.
   upgraded power and a dash for its cost. **The upgraded bonus is also hidden
   when it is word for word the current one**, which is how a companion whose
   upgrade adds only tournament power reads -- 8 of 93 are written that way.
+- **The talent table draws its own icon grid.** `Template:TalentPageTable` takes
+  thirteen positional parameters and a Cargo result cannot be passed as
+  parameters, so `TalentTable/icon` emits the same grid from the stored tab --
+  five to a row, driven by `Position`, so a tab of any length lays out the same
+  way. The hand-written template's thirteen slots fit a special tab and not a
+  class tab's fifteen.
+- **A seventh talent name was spelled wrong**, found by case-checking the
+  special talents, which the first sweep had not covered: `Quest KAPOW!`, whose
+  image is uploaded under that spelling and would have been missing under ours.
+  **42 of 43 were already right.**
