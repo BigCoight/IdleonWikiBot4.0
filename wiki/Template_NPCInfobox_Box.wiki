@@ -1,0 +1,59 @@
+<noinclude>
+The box [[Template:NPCInfobox]] draws, called by its Cargo query.
+Presentation only; safe to edit.
+
+The parameters are named for the '''NPCData''' columns, because
+<code>named args=yes</code> hands them over under those names. Renaming a
+column means renaming a source here.
+
+=== Where each line comes from ===
+* '''World''' — the game's, from the seven <code>RANDOlist</code> groupings.
+* '''Area''' and '''Type''' — the wiki's, published from the bot's override table so every page reads the same answer.
+* '''Total Quests''' and '''Dialogue Lines''' — counted from the game, so they cannot drift from the tables that list them.
+* '''Birth Weight, Starsign, Mother's Maiden Name''' — '''the running joke.''' Nothing in the game holds any of them; the bot rolls all three from the NPC's name so they never move. Not a record of anything.
+The note is '''not''' in the box. [[Template:npc]] did not put it there either
+— it rendered as prose beneath, which is what [[Template:NPCNote]] does.
+
+'''No value here is overridable yet.''' NPCNotes has world, area and type
+columns and this box does not read them: a lookup inside the infobox XML would
+have to survive being a Cargo strip marker inside a
+<code><nowiki>[[...]]</nowiki></code>, which is the one place strip markers
+reliably fail. Worth doing properly rather than half-doing; until then a wrong
+value is fixed in the bot.
+</noinclude><includeonly><infobox theme="npcinfo">
+	<title>
+		<default>{{{Name|{{PAGENAME}}}}}</default>
+	</title>
+	<image>
+		<default>[[File:{{{Name|{{PAGENAME}}}}}.gif]]</default>
+	</image>
+	<header>Information</header>
+	<data source="World">
+		<label>World</label>
+		<format>{{#if:{{{World|}}}|[[Worlds#World {{#switch:{{{World}}}|Blunder Hills=1|Yum-Yum Desert=2|Frostbite Tundra=3|Hyperion Nebula=4|Smolderin' Plateau=5|Spirited Valley=6|Shimmerfin Deep=7|#default=?}} - {{{World}}}{{!}}{{{World}}}]]}}</format>
+	</data>
+	<data source="MapLocation">
+		<label>Area</label>
+		<format>{{#if:{{{MapLocation|}}}|{{Area|{{{MapLocation}}}}}}}</format>
+	</data>
+	<data source="NPCType">
+		<label>Type</label>
+	</data>
+	<data source="QuestCount">
+		<label>Total Quests</label>
+	</data>
+	<data source="DialogueLines">
+		<label>Dialogue Lines</label>
+	</data>
+	<header>Misc</header>
+	<data source="BirthWeight">
+		<label>Birth Weight</label>
+		<format>{{{BirthWeight}}} Kg</format>
+	</data>
+	<data source="Starsign">
+		<label>Starsign</label>
+	</data>
+	<data source="MomsMaidenName">
+		<label>Mother's Maiden Name</label>
+	</data>
+</infobox></includeonly>

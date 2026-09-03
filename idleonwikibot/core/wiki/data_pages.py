@@ -555,6 +555,105 @@ def _yes(flag: bool) -> str:
     return "Yes" if flag else "No"
 
 
+def npc_rows(source: Source) -> list[dict[str, Any]]:
+    """Each NPC's infobox facts.
+
+    **Only the world is the game's.** It comes from the seven `RANDOlist`
+    entries grouping NPCs by world. Location and type are the wiki's, written
+    down in `overrides/tables/npc_heads.toml` because the game says neither.
+
+    The three joke fields are nobody's: no section holds a star sign, a maiden
+    name or a birth weight and no rule makes one, so `NpcHeadRepo` rolls them
+    from the NPC's name. Stable, and not a record of anything.
+
+    **The note is not here.** It is written on the NPC's own article, which is
+    where somebody adding one looks.
+    """
+    rows: list[dict[str, Any]] = []
+    for name, one in source.repo(NpcRepo).items():
+        head = one.head
+        rows.append(
+            {
+                "name": str(name),
+                "nameKey": _name_key(str(name)),
+                "internalName": str(one.internal_name),
+                "world": str(getattr(head, "world", "") or ""),
+                "location": str(getattr(head, "location", "") or ""),
+                "kind": str(getattr(head, "kind", "") or ""),
+                "questCount": len(one.quests),
+                "dialogueLines": len(one.dialogue),
+                "birthWeight": getattr(head, "birth_weight", None) if head else None,
+                "starSign": str(getattr(head, "star_sign", "") or ""),
+                "mothersMaidenName": str(getattr(head, "mothers_maiden_name", "") or ""),
+            }
+        )
+    rows.sort(key=lambda row: row["name"])
+    return rows
+
+
+def npc_data(source: Source, version: str) -> DataPage:
+    """The NPCs themselves, one row each."""
+    rows = npc_rows(source)
+    payload = {
+        "_generated": {
+            "by": "IdleonWikiBot",
+            "from": version,
+            "notice": NOTICE,
+            "npcs": len(rows),
+        },
+        "npcs": rows,
+    }
+    return DataPage(
+        title="Module:NPC/data.json",
+        text=json.dumps(payload, ensure_ascii=False, indent=1) + "\n",
+        content_model=JSON_MODEL,
+        filename="NPC-data.json",
+    )
+
+
+def dialogue_rows(source: Source) -> list[dict[str, Any]]:
+    """Every line an NPC says, in the order it says them.
+
+    1,550 lines across 121 NPCs, 348 of which carry a quest's title. **A title
+    does not make a line a quest**: two lines carry one without being quests,
+    which is why this table and the quest table are separate rather than joined.
+    """
+    rows: list[dict[str, Any]] = []
+    for name, one in source.repo(NpcRepo).items():
+        for position, line in enumerate(one.dialogue, start=1):
+            rows.append(
+                {
+                    "npc": str(name),
+                    "npcKey": _name_key(str(name)),
+                    "position": position,
+                    "text": npc_module._said(str(line.text)),
+                    "quest": str(line.name),
+                }
+            )
+    return rows
+
+
+def dialogue_data(source: Source, version: str) -> DataPage:
+    """What every NPC says, one row per line."""
+    rows = dialogue_rows(source)
+    payload = {
+        "_generated": {
+            "by": "IdleonWikiBot",
+            "from": version,
+            "notice": NOTICE,
+            "lines": len(rows),
+            "npcs": len({one["npc"] for one in rows}),
+        },
+        "lines": rows,
+    }
+    return DataPage(
+        title="Module:NPCDialogue/data.json",
+        text=json.dumps(payload, ensure_ascii=False, indent=1) + "\n",
+        content_model=JSON_MODEL,
+        filename="NPCDialogue-data.json",
+    )
+
+
 def quest_data(source: Source, version: str) -> DataPage:
     """Every NPC's quests, one row each."""
     rows = quest_rows(source)
@@ -656,4 +755,6 @@ def pages(source: Source, version: str) -> list[DataPage]:
         gem_shop_data(source, version),
         tome_data(source, version),
         quest_data(source, version),
+        npc_data(source, version),
+        dialogue_data(source, version),
     ]

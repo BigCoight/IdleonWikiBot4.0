@@ -1,0 +1,18 @@
+<noinclude>
+One row of [[Template:NPCDialogueTable]], called by its Cargo query.
+Presentation only; safe to edit.
+
+Draws what [[Template:dialogue/row]] drew: the line, and the quest title where
+the line offers one.
+
+=== It emits HTML rows ===
+<code>{{tl|dialogue/row}}</code> uses <code>{{!}}-</code>, which works when each
+call sits on its own line of an article. '''It does not work from a Cargo
+query''': <code>format=template</code> joins results with nothing between them,
+so every separator after the first lands mid-line and is read as text, and the
+whole table renders as one row. <code><nowiki><tr></nowiki></code> does not care
+where it sits.
+</noinclude><includeonly><tr>
+<td>{{{Text|}}}</td>
+<td>{{{Quest|}}}</td>
+</tr></includeonly>

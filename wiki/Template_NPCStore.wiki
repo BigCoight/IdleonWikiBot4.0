@@ -1,0 +1,67 @@
+<noinclude>
+{{MessageBox
+| label = BOT
+| class = warn
+| title = This template is part of a generated pipeline.
+| content = Its parameters match the data [[Module:NPC/data.json]] holds, which IdleonWikiBot writes from the game's own files. Changing a parameter here without changing the bot breaks the '''NPCData''' table.
+}}
+
+Declares and fills the '''NPCData''' Cargo table. [[Data:NPCs]] calls it once
+per NPC, reading the bot's data module.
+
+'''Do not call this by hand on an article.''' A row stored from anywhere else is
+a duplicate the queries cannot tell from a real one.
+
+After creating or changing the declaration below, run '''Create data''' for the
+NPCData table — a declaration alone does not build the table. That wiki's
+[[Special:CargoTables]] currently errors, so use
+[[Special:RecreateCargoData/NPCStore]] directly.
+
+=== What each column is worth ===
+'''Only <code>World</code> comes from the game''', out of the seven
+<code>RANDOlist</code> entries that group NPCs by world.
+
+<code>MapLocation</code> and <code>NPCType</code> are '''the wiki's''', written
+down in the bot's <code>npc_heads.toml</code> because the game says neither.
+They are published from there so every page reads the same answer, not because
+the game agrees.
+
+<code>BirthWeight</code>, <code>Starsign</code> and <code>MomsMaidenName</code>
+are '''nobody's'''. Nothing in the game holds a star sign, a maiden name or a
+birth weight and no code makes one — they are the wiki's running joke, assigned
+at random. The bot rolls all three from the NPC's name, so they never move
+between runs. They are not a record of anything and should not be read as one.
+
+<code>QuestCount</code> and <code>DialogueLines</code> are counted from the
+game, so they cannot drift from the tables that list them.
+
+=== The note is not here ===
+It is written on the NPC's own article with [[Template:NPCNote]], which is
+where somebody adding one would look.
+
+### Cargo Declare ###
+{{#cargo_declare:_table=NPCData
+ |Name=String
+ |NameKey=String
+ |InternalName=String
+ |World=String
+ |MapLocation=String
+ |NPCType=String
+ |QuestCount=Integer
+ |DialogueLines=Integer
+ |BirthWeight=Float
+ |Starsign=String
+ |MomsMaidenName=String
+}}</noinclude><includeonly>{{#cargo_store:_table=NPCData
+ |Name={{{name|}}}
+ |NameKey={{{nameKey|}}}
+ |InternalName={{{internal|}}}
+ |World={{{world|}}}
+ |MapLocation={{{location|}}}
+ |NPCType={{{kind|}}}
+ |QuestCount={{{questCount|}}}
+ |DialogueLines={{{dialogueLines|}}}
+ |BirthWeight={{{birthWeight|}}}
+ |Starsign={{{starSign|}}}
+ |MomsMaidenName={{{mothersMaidenName|}}}
+}}</includeonly>

@@ -1,0 +1,53 @@
+<noinclude>
+{{MessageBox
+| label = BOT
+| class = warn
+| title = This template reads bot-written data.
+| content = The values come from the '''NPCData''' Cargo table, which [[Data:NPCs]] fills from [[Module:NPC/data.json]]. '''This template is presentation and is safe to edit''' — the bot never writes it. The box itself is [[Template:NPCInfobox/Box]].
+}}
+
+The block at the top of an NPC's page. Replaces <code>{{tl|npc}}</code>, and
+'''takes no parameters''' — everything is looked up by the page's name.
+
+=== Usage ===
+On the NPC's own page:
+<pre>{{NPCInfobox}}</pre>
+
+The note goes in its own call, so it can sit wherever reads best:
+<pre>{{NPCNote|note=Scripticus is the first NPC after the tutorial.}}</pre>
+
+Elsewhere, or where the page title is not the NPC's name:
+<pre>{{NPCInfobox|npc=Dog Bone}}</pre>
+
+=== Parameters ===
+{| class="wikitable"
+! Parameter !! Notes
+|-
+| <code>npc</code> || Which NPC. Defaults to <code>{{PAGENAME}}</code>.
+|}
+
+<code>{{tl|npc}}</code>'s <code>gender</code> and <code>customarea</code> are
+not carried over. Neither is in the game, and neither was filled on more than a
+handful of pages; say so if they are wanted and they can be added to
+[[Template:NPCNote]] where the rest of the hand-written answers live.
+
+=== Why there are two templates ===
+'''A Cargo query's result is a strip marker, not text.''' It cannot be put
+inside <code><nowiki>[[...]]</nowiki></code>, compared, or read by a portable
+infobox's <code>source=</code>. <code>format=template</code> hands the fields
+over as ordinary named parameters instead, which the box can use — so this
+template is the query and [[Template:NPCInfobox/Box]] is the box.
+
+=== What happens to an NPC with no row ===
+<code>default=</code> draws the box from the page name alone, so a page for an
+NPC the bot does not know still gets a title and a picture rather than nothing.
+</noinclude><includeonly>{{#cargo_query:tables=NPCData
+|fields=Name,World,MapLocation,NPCType,QuestCount,DialogueLines,BirthWeight,Starsign,MomsMaidenName
+|where=NameKey='{{#replace:{{#replace:{{#if:{{{npc|}}}|{{{npc}}}|{{PAGENAME}}}}|&#39;|}}|'|}}'
+|limit=1
+|format=template
+|template=NPCInfobox/Box
+|named args=yes
+|more results text=
+|default={{NPCInfobox/Box|Name={{#if:{{{npc|}}}|{{{npc}}}|{{PAGENAME}}}}}}
+}}</includeonly>

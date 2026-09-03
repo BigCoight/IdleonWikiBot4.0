@@ -130,6 +130,27 @@ parameters, so moving a page across is a change of name and nothing else.
 `quest/row` is on 107 pages, which is why the new row template reproduces what
 it draws rather than replacing it.
 
+## NPC infobox and dialogue
+
+| File | Page | Written by |
+|---|---|---|
+| `Template_NPCStore.wiki` | `Template:NPCStore` | a person |
+| `Module_NPC.lua` | `Module:NPC` | a person |
+| `Data_NPCs.wiki` | `Data:NPCs` | a person |
+| `Template_NPCNote.wiki` | `Template:NPCNote` | a person, called on articles |
+| `Template_NPCInfobox.wiki` | `Template:NPCInfobox` | a person |
+| `Template_NPCInfobox_Box.wiki` | `Template:NPCInfobox/Box` | a person |
+| `Template_DialogueStore.wiki` | `Template:DialogueStore` | a person |
+| `Module_NPCDialogue.lua` | `Module:NPCDialogue` | a person |
+| `Data_NPCDialogue.wiki` | `Data:NPCDialogue` | a person |
+| `Template_NPCDialogueTable.wiki` | `Template:NPCDialogueTable` | a person |
+| `Template_NPCDialogueTable_Row.wiki` | `Template:NPCDialogueTable/Row` | a person |
+
+**The infobox is the one piece not rendered before shipping.** A portable
+infobox reads its values from the template's own parameters, and a Cargo query
+supplies those only when the template actually exists, which cannot be arranged
+from outside the wiki.
+
 ### Deferred: a used-in table of our own
 
 `Template:Usedin` has a quests section, and it is **commented out**. It matched

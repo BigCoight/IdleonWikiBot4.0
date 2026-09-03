@@ -1,0 +1,48 @@
+<noinclude>
+{{MessageBox
+| label = BOT
+| class = warn
+| title = This template reads bot-written data.
+| content = The rows come from the '''NPCDialogue''' Cargo table, which [[Data:NPCDialogue]] fills from [[Module:NPCDialogue/data.json]]. '''This template itself is presentation and is safe to edit''' — the bot never writes it. To change what a line '''says''', change the bot; to change how it '''looks''', change this template and [[Template:NPCDialogueTable/Row]].
+}}
+
+Draws everything an NPC says. Replaces a <code>{{tl|dialogue/head}}</code> and
+a run of <code>{{tl|dialogue/row}}</code> calls with one line.
+
+=== Usage ===
+On the NPC's own page:
+<pre>{{NPCDialogueTable}}</pre>
+
+Elsewhere, or where the page title is not the NPC's name:
+<pre>{{NPCDialogueTable|npc=Dog Bone}}
+{{NPCDialogueTable|npc=Scripticus|description=What Scripticus says}}</pre>
+
+=== Parameters ===
+{| class="wikitable"
+! Parameter !! Notes
+|-
+| <code>npc</code> || Whose dialogue to show. Defaults to <code>{{PAGENAME}}</code>.
+|-
+| <code>description</code> || The caption. Defaults to <code>Dialogue Table for</code> the NPC.
+|-
+| <code>expanded</code> || Any value starts the table open. It is collapsed by default, as [[Template:dialogue/head]] was.
+|}
+
+=== Line order is the game's ===
+<code>Position</code> is where the line sits in the NPC's script, so the table
+reads in the order the game holds them rather than the order somebody typed
+them.
+</noinclude><includeonly>{|class="wikitable sortable mw-collapsible {{#if:{{{expanded|}}}||mw-collapsed}}" style="margin:1em auto;"
+|+class="nowrap" | {{#if:{{{description|}}}|{{{description}}}|Dialogue Table for {{#if:{{{npc|}}}|{{{npc}}}|{{PAGENAME}}}}}}
+! Dialogue Text
+! Quest
+{{#cargo_query:tables=NPCDialogue
+|fields=Text,Quest
+|where=NpcKey='{{#replace:{{#replace:{{#if:{{{npc|}}}|{{{npc}}}|{{PAGENAME}}}}|&#39;|}}|'|}}' AND Text LIKE '_%'
+|order by=Position
+|limit=500
+|format=template
+|template=NPCDialogueTable/Row
+|named args=yes
+}}
+|}</includeonly>

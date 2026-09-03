@@ -1,0 +1,11 @@
+{{MessageBox
+| label = BOT
+| class = warn
+| title = This page is generated and should not be edited.
+| content = The call below stores one row of the '''NPCData''' Cargo table per NPC, from the data [[Module:NPC/data.json]] holds. IdleonWikiBot writes that data from the game's own files.<br/>To change what a row '''says''', change the bot. To change how a row '''looks''', edit [[Template:NPCInfobox]].<br/>Blanking this page empties the NPCData table, and every page querying it goes blank with it.
+}}
+
+Notes are '''not''' here. An NPC's note is written on its own page with
+[[Template:NPCNote]]; [[Data:NPCNotes]] lists them all.
+
+{{#invoke:NPC|store}}

@@ -1,0 +1,11 @@
+{{MessageBox
+| label = BOT
+| class = warn
+| title = This page is generated and should not be edited.
+| content = The call below stores one row of the '''NPCDialogue''' Cargo table per line of dialogue, from the data [[Module:NPCDialogue/data.json]] holds. IdleonWikiBot writes that data from the game's own files.<br/>To change what a row '''says''', change the bot. To change how a row '''looks''', edit [[Template:NPCDialogueTable]] or its row template.<br/>Blanking this page empties the NPCDialogue table, and every page querying it goes blank with it.
+}}
+
+1,550 lines across 121 NPCs. '''This is a large page''' — if a run of it hits
+the wiki's template limits, the module is where to split it.
+
+{{#invoke:NPCDialogue|store}}

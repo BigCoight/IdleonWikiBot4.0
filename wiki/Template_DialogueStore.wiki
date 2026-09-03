@@ -1,0 +1,40 @@
+<noinclude>
+{{MessageBox
+| label = BOT
+| class = warn
+| title = This template is part of a generated pipeline.
+| content = Its parameters match the data [[Module:NPCDialogue/data.json]] holds, which IdleonWikiBot writes from the game's own files. Changing a parameter here without changing the bot breaks the '''NPCDialogue''' table.
+}}
+
+Declares and fills the '''NPCDialogue''' Cargo table. [[Data:NPCDialogue]]
+calls it once per line, reading the bot's data module.
+
+'''Do not call this by hand on an article.''' A row stored from anywhere else is
+a duplicate the queries cannot tell from a real one.
+
+After creating or changing the declaration below, run '''Create data''' for the
+NPCDialogue table — a declaration alone does not build the table. That wiki's
+[[Special:CargoTables]] currently errors, so use
+[[Special:RecreateCargoData/DialogueStore]] directly.
+
+=== Quest is a title, not a link to a quest ===
+348 of the 1,550 lines carry a quest's title, because that is the line offering
+it. '''A title does not make a line a quest''': two lines carry one without
+being quests at all — Scripticus's <code>Git Gud</code> and Desert Davey's
+task-board introduction. That is why this table is not joined to the quest
+table and the title is stored as text.
+
+### Cargo Declare ###
+{{#cargo_declare:_table=NPCDialogue
+ |Npc=String
+ |NpcKey=String
+ |Position=Integer
+ |Text=Wikitext
+ |Quest=String
+}}</noinclude><includeonly>{{#cargo_store:_table=NPCDialogue
+ |Npc={{{npc|}}}
+ |NpcKey={{{npcKey|}}}
+ |Position={{{position|}}}
+ |Text={{{text|}}}
+ |Quest={{{quest|}}}
+}}</includeonly>

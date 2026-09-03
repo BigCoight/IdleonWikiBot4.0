@@ -1,0 +1,66 @@
+<noinclude>
+{{MessageBox
+| label = PEOPLE
+| class = info
+| title = Editor-maintained. IdleonWikiBot never writes these.
+| content = The bot supplies an NPC's world, location, counts and the joke fields. This supplies the prose, and anything the bot has wrong or does not know.
+}}
+
+Stores one note about an NPC, into the '''NPCNotes''' Cargo table.
+
+'''This goes on the NPC's own page.''' It is not collected on a data page;
+[[Data:NPCNotes]] lists them all for review by querying them back.
+
+=== Usage ===
+On the NPC's article:
+<pre>{{NPCNote|note=Scripticus is the first NPC after the tutorial, located to the right in the [[Worlds#G1 - Blunder Hills|starting town]].}}
+{{NPCNote|note=Only appears during the event.|location=Blunder Hills}}</pre>
+
+=== Parameters ===
+{| class="wikitable"
+! Parameter !! Required !! Notes
+|-
+| <code>note</code> || no || Free text, shown in the infobox. Wikitext, so links work.
+|-
+| <code>world</code> || no || Overrides the world the bot publishes.
+|-
+| <code>location</code> || no || Overrides the map location.
+|-
+| <code>type</code> || no || Overrides the NPC type — <code>Secret</code>, <code>Event</code>, <code>PC</code>.
+|-
+| <code>npc</code> || no || The NPC, if the note is not on that NPC's own page. Defaults to <code>{{PAGENAME}}</code>.
+|}
+
+=== It renders the note and stores it ===
+The note appears where the call sits, as [[Template:npc]]'s
+<code>notes=</code> did — under the box, as prose. It is stored as well, so
+[[Data:NPCNotes]] can list every note on the wiki in one table.
+
+=== The override columns are declared but not yet read ===
+'''<code>world</code>, <code>location</code> and <code>type</code> are stored
+and nothing shows them yet.''' [[Template:NPCInfobox]] draws the bot's values
+only. The columns are here so the correction has somewhere to live the day the
+box reads them, and so a wrong value can be recorded now.
+
+Until then, a wrong world or area is fixed in the bot — which fixes every page
+at once, and is the better repair anyway.
+
+The joke fields take no override on purpose. Nothing in the game holds a star
+sign, a maiden name or a birth weight, and the bot rolls all three from the
+NPC's name; a hand-set one would be a second invention competing with the
+first.
+
+### Cargo Declare ###
+{{#cargo_declare:_table=NPCNotes
+ |Npc=String
+ |Note=Wikitext (size=3000)
+ |World=String
+ |MapLocation=String
+ |NPCType=String
+}}</noinclude><includeonly>{{#cargo_store:_table=NPCNotes
+ |Npc={{{npc|{{PAGENAME}}}}}
+ |Note={{{note|}}}
+ |World={{{world|}}}
+ |MapLocation={{{location|}}}
+ |NPCType={{{type|}}}
+}}{{{note|}}}</includeonly>
