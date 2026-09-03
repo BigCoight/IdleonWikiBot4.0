@@ -416,5 +416,10 @@ Two facts use this today, both in `core/extract/`: `companion_odds.py` and
 If the value is in no section at all, see
 [5. A constant the game ships in no table](#5-a-constant-the-game-ships-in-no-table).
 
+To publish a data type to the wiki rather than only export it, see
+[publishing-to-the-wiki.md](publishing-to-the-wiki.md) -- the six pages every
+subject gets, and the wiki constraints that are not documented anywhere you
+would look for them.
+
 Every command is listed in [commands.md](commands.md), which is generated from
 the parser itself by `python -m idleonwikibot commands --write`.

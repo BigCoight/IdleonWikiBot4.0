@@ -213,6 +213,13 @@ reads them off the syntax tree into a `_customblocks` section that repositories
 consume like any other. See
 [adding-a-data-type.md](adding-a-data-type.md#5-a-constant-the-game-ships-in-no-table).
 
+### Publishing to the wiki
+
+The wiki reads bot data out of Cargo tables rather than from rendered wikitext.
+Every subject gets the same six pages -- a data page the bot writes, a module
+and a store template that put it into Cargo, and a notes table only editors
+write. See [publishing-to-the-wiki.md](publishing-to-the-wiki.md).
+
 ### Bonus formulas
 
 The data carries `func`, `x1` and `x2` rather than values, and `effect` strings

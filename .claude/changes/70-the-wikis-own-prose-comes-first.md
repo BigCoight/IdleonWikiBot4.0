@@ -289,3 +289,14 @@ would have uploaded the changelog under its slugs.
   those companions no rarity band at all -- and they were hard-coded against a
   group name. They are `CompanionNotes` rows now, so lifting the embargo is an
   edit to a data page rather than to a template.
+- **`docs/publishing-to-the-wiki.md` records the shape and the traps.** Six
+  pages per subject -- a data page the bot writes, a module and a store template
+  that put it into Cargo, a data page that fires them, and a notes table only
+  editors write -- and the wiki constraints that are documented nowhere a reader
+  would look: that an apostrophe cannot reach a Cargo query by any escape, that
+  `LENGTH()` is refused, that `join on` is an inner join, that a parser function
+  strips the whitespace a heading needs, that a declaration does not build a
+  table, and that `#cargo_store` is not an expensive parser function so size is
+  not the limit anybody expects it to be. **Each cost a round of debugging**,
+  and `action=parse` -- which renders without saving -- is written down as the
+  way to find the next one before a page does.
