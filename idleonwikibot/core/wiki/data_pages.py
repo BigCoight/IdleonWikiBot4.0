@@ -36,12 +36,15 @@ from collections.abc import Sequence
 from dataclasses import dataclass
 from typing import Any
 
+from idleonwikibot.core.wiki import npc as npc_module
 from idleonwikibot.core.wiki.source import Source
 from idleonwikibot.repos.item.item_repo import ItemRepo
 from idleonwikibot.repos.misc.companion_pool_repo import CompanionPoolRepo
 from idleonwikibot.repos.misc.companion_repo import CompanionRepo
 from idleonwikibot.repos.misc.gem_shop_repo import GemShopRepo
 from idleonwikibot.repos.misc.tome_repo import TomeRepo
+from idleonwikibot.repos.npc.account_wide_quest_repo import AccountWideQuestRepo
+from idleonwikibot.repos.npc.npc_repo import NpcRepo
 from idleonwikibot.repos.talent.talent_repo import TalentRepo
 from idleonwikibot.repos.talent.talent_tree_repo import TalentTreeRepo
 
@@ -504,6 +507,74 @@ def gem_shop_data(source: Source, version: str) -> DataPage:
     )
 
 
+def quest_rows(source: Source) -> list[dict[str, Any]]:
+    """Every quest an NPC offers, rendered as the page's columns.
+
+    **The rendering is `core.wiki.npc`'s, not a second copy.** That module
+    already turns a quest into the six parameters `Template:Quest` takes, and
+    it is what `wiki-upload` sends; a reward written one way here and another
+    way there would be two answers to the same question.
+
+    `AccountWide` and `Reclaimable` are the game's: 95 quests are named in
+    `AccountWideQuests` and 40 in `QuestsToRECLAIM`. `Daily` and `Notes` are
+    not in the game at all and stay the wiki's.
+    """
+    account_wide = {
+        str(one.quest) for _key, one in source.repo(AccountWideQuestRepo).items()
+    }
+    reclaimable = {str(one) for one in source.repo(NpcRepo).section("QuestsToRECLAIM")}
+
+    rows: list[dict[str, Any]] = []
+    for npc_name, one in source.repo(NpcRepo).items():
+        for order, quest in enumerate(one.quests, start=1):
+            name = str(quest.name)
+            rows.append(
+                {
+                    "npc": str(npc_name),
+                    "name": name,
+                    "nameKey": _name_key(name),
+                    "internalName": str(quest.internal_name),
+                    "order": order,
+                    "text": npc_module._summary(str(quest.text)),
+                    "difficulty": quest.difficulty,
+                    "requirements": npc_module._requirements(quest, source),
+                    "consumed": "Yes" if quest.consume_items else "No",
+                    "rewards": ", ".join(
+                        npc_module.component(part, source) for part in quest.rewards
+                    ),
+                    "accountWide": _yes(str(quest.internal_name) in account_wide),
+                    "reclaimable": _yes(str(quest.internal_name) in reclaimable),
+                }
+            )
+    return rows
+
+
+def _yes(flag: bool) -> str:
+    """A flag as the wiki's quest table writes one."""
+    return "Yes" if flag else "No"
+
+
+def quest_data(source: Source, version: str) -> DataPage:
+    """Every NPC's quests, one row each."""
+    rows = quest_rows(source)
+    payload = {
+        "_generated": {
+            "by": "IdleonWikiBot",
+            "from": version,
+            "notice": NOTICE,
+            "quests": len(rows),
+            "npcs": len({one["npc"] for one in rows}),
+        },
+        "quests": rows,
+    }
+    return DataPage(
+        title="Module:Quest/data.json",
+        text=json.dumps(payload, ensure_ascii=False, indent=1) + "\n",
+        content_model=JSON_MODEL,
+        filename="Quest-data.json",
+    )
+
+
 def tome_level(position: int) -> int:
     """The account level a tome line unlocks at, by its place in the list.
 
@@ -583,4 +654,5 @@ def pages(source: Source, version: str) -> list[DataPage]:
         talent_tab_data(source, version),
         gem_shop_data(source, version),
         tome_data(source, version),
+        quest_data(source, version),
     ]
