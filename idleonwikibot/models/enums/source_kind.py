@@ -28,6 +28,10 @@ class SourceKind(StrEnum):
     FlurboShop = "FlurboShop"
     #: Bought with skulls.
     SkullShop = "SkullShop"
+    #: Bought from the weekly boss's shop.
+    WeeklyShop = "WeeklyShop"
+    #: Part of a purchasable bundle, delivered by the server once.
+    Bundle = "Bundle"
     #: Refined from other materials.
     Refinery = "Refinery"
     #: Given for finishing a quest.
@@ -38,5 +42,9 @@ class SourceKind(StrEnum):
     TaskUnlock = "TaskUnlock"
     #: A keychain bonus.
     Keychain = "Keychain"
+    #: Handed over by the game's own code, where no table describes the route.
+    #: The reference names the script and handler, so the claim can be followed
+    #: back to the call rather than argued about.
+    Code = "Code"
     #: Written down by hand, because nothing in the game says.
     Custom = "Custom"

@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+from idleonwikibot.models.enums.drop_route import DropRoute
 from idleonwikibot.models.item.det_drops import DetDrop, DetDrops
 from idleonwikibot.repos.base import Repository
 from idleonwikibot.repos.enemy.drop_table_repo import DropTableRepo
@@ -61,6 +62,7 @@ class DetDropsRepo(Repository[DetDrops]):
                         gathered,
                         drop.item,
                         source.name,
+                        DropRoute.SharedTable,
                         float(source.chance) * float(drop.chance),
                         float(source.quantity) * float(drop.quantity),
                     )
@@ -74,6 +76,7 @@ class DetDropsRepo(Repository[DetDrops]):
                     gathered,
                     drop.item,
                     monster,
+                    DropRoute.Direct,
                     float(drop.chance),
                     float(drop.quantity),
                 )
@@ -83,6 +86,7 @@ class DetDropsRepo(Repository[DetDrops]):
         gathered: dict[str, DetDrops],
         item: str,
         source: str,
+        route: DropRoute,
         chance: float,
         quantity: float,
     ) -> None:
@@ -90,4 +94,6 @@ class DetDropsRepo(Repository[DetDrops]):
         if entry is None:
             entry = DetDrops(item=item, sources=[])
             gathered[item] = entry
-        entry.sources.append(DetDrop(source=source, chance=chance, quantity=quantity))
+        entry.sources.append(
+            DetDrop(source=source, route=route, chance=chance, quantity=quantity)
+        )

@@ -438,3 +438,65 @@ reason that file exists. Counted over the **ordered** view, which is what a
 repository publishes in full -- so these totals differ from the keyed counts
 elsewhere in the report, and the report says so rather than leaving a reader to
 find `MapDataRepo` at 327 in one table and 116 in another.
+
+## Where every item comes from (Task 71, 1.20d, 2026-09-02)
+
+**Fifty repositories name an item id and half of them are not saying where it
+comes from.** The verdicts live in `overrides/names/item_routes.toml`; the live
+figures are regenerated into `reports/item-routes.md`.
+
+| Verdict | Repositories | The biggest |
+| --- | ---: | --- |
+| `Source` | 14 | `EnemyTableRepo` 693, `CodeGrantRepo` 294 |
+| `SourceAndUse` | 4 | `RecipeRepo` 701, `NpcRepo` 406 |
+| `Use` | 7 | `BubbleRepo` 146, `VialRepo` 86 |
+| `Mention` | 25 | `AssetRepo` 2,415, `SlabItemSortRepo` 1,927 |
+
+**Coverage, before and after the mining:**
+
+| | before | after |
+| --- | ---: | ---: |
+| `SourceRepo` rows / entries | 1,684 / 2,771 | **1,971 / 6,781** |
+| `UsesRepo` rows / entries | 608 / 1,625 | **613 / 1,810** |
+| `DetDropsRepo` rows / entries | 826 / 5,835 | 826 / 5,835 |
+| items with no source | 732 | **574** |
+| items genuinely unaccounted | 673 | **527** |
+| items with no recorded use | 1,853 | **1,848** |
+| `SourceKind` values emitted | 10 of 13 | **15 of 16** |
+
+**The 158 that gained a source, by the route that found them:** `CodeGrantRepo`
+123, `FishPoolRepo` 22, `RefineryCostRepo` 9, `WeeklyShopRepo` 5,
+`TaskShopDescRepo` 2. Twenty-eight of the 158 are sourced *only* by a run-time
+family choice and carry `runtime`. **Nothing lost a source.**
+
+**The `Drop` route was reading half the drops.** `SourceRepo` read a monster's
+own list and never the shared tables, which reached `DetDropsRepo` alone -- 98
+items the project already knew a monster drops carried no `Drop` source, and
+that difference is the whole of the 828-versus-732 gap between the two ways of
+counting an item as sourced. `Drop` entries 1,043 -> 4,416.
+
+**The code search, on the 1.20d bundle.** Every call name in the bundle -- 3,592
+distinct, 403,347 calls -- shortlisted on anything reading like giving,
+dropping, rewarding or unlocking:
+
+| Call | Calls | Literal first argument | Items | New sources |
+| --- | ---: | ---: | ---: | ---: |
+| `_customBlock_DropSomething` | 328 | 227 | 113 | 50 |
+| `_customBlock_GiveItem` | 195 | 171 | 87 | 45 |
+| `addNewItem` | 36 | 36 | 36 | **0 -- a registry** |
+| `_customBlock_givReward` | 24 | 23 | 23 | 0 |
+| `_customBlock_UnlockHint` | 61 | 0 | 0 | 0 |
+| `_customBlock_giveEXP` | 41 | 0 | 0 | 0 |
+| `_customBlock_GenerateMonsterDrops` | 33 | 0 | 0 | 0 |
+| `_customBlock_DropOdds` | 9 | 0 | 0 | 0 |
+| `_customBlock_AddChest` | 3 | 0 | 0 | 0 |
+| `requestLoot` | 2 | 2 | 0 | 0 |
+| `addNewQuest` | 1,017 | -- | 226 unaccounted named | 0 -- they are quest *costs* |
+| `addNewMonster` | 411 | -- | 31 | 0 -- resource-node ids |
+
+Two shapes found and not mined: `InventoryOrder[i] = "<item>"` (9) and
+`EquipmentOrder[i][j] = "<item>"` (3), which put an item straight into a slot.
+
+**Computed arguments refused: 101 of 328 `DropSomething` and 24 of 195
+`GiveItem`.** Thirteen families were recovered from a literal head and one --
+`EquipmentNametag` -- refused, because its numbering skips 6, 38, 39 and 40.

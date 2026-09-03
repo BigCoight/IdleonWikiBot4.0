@@ -1525,3 +1525,98 @@ worth measuring before calling the remainder hard.**
   table, but 104 is **78 of the death note's 99** and 112 **132 of the enemy
   table's 409**, so membership says only which universe they are drawn from.
   Both stay unnamed.
+
+---
+
+## Where an item comes from
+
+**Unnumbered on purpose. Task 70 is in flight and may be taking numbers in this
+directory; the architect assigns these on merge.** Nothing below depends on a
+number, and each is written to stand where it is put.
+
+**A reference to an item is not a source of it, and which is which is written
+down rather than inferred.** *Binds.*
+- Fifty repositories name an item id. Twenty-five are saying something else
+  entirely: `AssetRepo`'s 2,415 have a picture, `SlabItemSortRepo`'s 1,927 have a
+  slab position, `ItemSetRepo`'s 420 belong to a set, `CardDropChanceRepo`'s 228
+  have a drop rate. **A sweep that counts those produces a table that looks
+  comprehensive and says a card drops from its own artwork.**
+- `overrides/names/item_routes.toml` carries a verdict, the field the id sits in,
+  and one line of reason for each. `SourceRepo` may only take a route from a
+  repository whose verdict sources; a test reads the routes out of the syntax
+  tree and refuses one whose origin is a mention.
+- A repository that names an item and has no verdict makes the report exit
+  non-zero. **An absent verdict is not "not a source"** -- it is a repository
+  nobody has looked at, and treating it as harmless is how a real route goes
+  quiet.
+- **Four of the mentions are one word colliding with an item id**:
+  `GuildIconRepo.colour` = `Gold`, `MealRepo.bonusKey` = `Cash`,
+  `DungeonPassiveRepo.levelUpText` = `EXP`, and `ObolRarityRepo`'s two keys
+  `Gold` and `Void`. A larger family of the same thing is the resource nodes --
+  `Copper`, `OakTree`, `Fish1` and `Bug1` are monster ids in `MonsterRepo` and
+  `CardRepo` *and* item ids, and they are different things.
+- **Every source names the repository it came out of.** A wrong source is then
+  traced to its route rather than argued about, and a route that starts producing
+  nonsense is found by the rows it wrote.
+
+**A registration is not a grant.** *Binds.*
+- `addNewItem` looks like the third giving call and is not. Its 36 calls sit in
+  `scripts.ItemDefinitions.make` beside `addNewEquip` (1,190) and
+  `addNewConsumable` (222) -- 1,448 registrations that declare which items exist.
+- Reading it as a grant sources an item from its own definition, which is the
+  artwork mistake wearing a call name. It would have added **11** invented
+  sources.
+
+**A computed argument names no item. A family with a literal head is the one
+exception, and only where the item list makes the family whole.** *Binds.*
+- 101 of 328 `DropSomething` and 24 of 195 `GiveItem` first arguments are
+  computed. **No literal argument is a prefix**: all nine prefix families appear
+  as concatenations (`"Bone" + <tier>`), so the prefix problem is a subset of the
+  computed-argument problem and not a second one beside it.
+- Where the expression states its own bounds, its word beats the item list's:
+  `Math.min(4, ...)` after `"TalentPoint"` means four of the six that exist, and
+  `"EquipmentNametag" + Math.round(22 + x)` starts at 22 rather than 1.
+- **A family whose numbering has a hole is refused whole.** `EquipmentNametag`
+  skips 6, 38, 39 and 40, and the sixth exists only as `EquipmentNametag6b`, so
+  the numbered items are not the index the code is counting through.
+- An expanded member carries `runtime`, because the route is certain and the
+  member is not. **173 entries** are marked so.
+
+**A search is reported by what it did not find as much as by what it did.**
+*Binds.*
+- The three calls a brief names are not the shape. Sweeping every call name in
+  the bundle -- 3,592 distinct over 403,347 calls -- and shortlisting on giving,
+  dropping, rewarding, granting or unlocking found `_customBlock_GiveItem`, which
+  no brief had: **195 calls, 87 items, 45 of them new**, and it is where the
+  purchasable bundles live.
+- Ten calls were looked at and give nothing. They are kept in `grants.SEARCHED`
+  with the reason, because a route that pays nothing is a route nobody need try
+  again.
+
+**`SourceRepo`'s `Drop` route was reading half the drops.** *Fixed.*
+- It read a monster's own list and never the shared tables, which reached
+  `DetDropsRepo` alone. **98 items the project already knew a monster drops
+  carried no `Drop` source**, and that difference is the whole of the
+  828-versus-732 gap between the two ways of counting an item as sourced.
+
+**A dependency nothing reads is a route that has gone quiet.** *Binds.*
+- `SourceRepo` declared `KeychainBonusRepo` and never read it, and `SourceKind`
+  declared `Refinery`, `TaskUnlock` and `Keychain` and emitted none of the three.
+  The first two now have routes; the third still has none, and
+  `KeychainBonusRepo` is a mention -- it holds a keychain's bonuses and says
+  nothing about where a keychain comes from.
+
+**`UseKind` is not `SourceKind` read backwards.** *Binds.*
+- `Recipe` as a source is what the anvil makes and as a use is what the anvil
+  eats. One word for both would make those the same claim. Several members have
+  no counterpart in either direction: nothing is sourced from a salt lick and
+  nothing is spent on a drop.
+
+**`RandoListRepo` contributes no sources, by the rule and not by assertion.**
+*Binds until a build changes it.*
+- The rule chosen was "only rows the code draws from". Applied to 1.20d,
+  **exactly one** granting call in the bundle reads a rando list, and it picks its
+  row at run time: `DropSomething(RANDOlist[Math.round(82 + <boss>)][l])`.
+- 268 items are named across its rows and none is sourced from them. Recorded so
+  the next reader does not re-run the search: the rule was applied and the answer
+  was nothing.
