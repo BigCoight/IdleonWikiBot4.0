@@ -500,3 +500,103 @@ Two shapes found and not mined: `InventoryOrder[i] = "<item>"` (9) and
 **Computed arguments refused: 101 of 328 `DropSomething` and 24 of 195
 `GiveItem`.** Thirteen families were recovered from a literal head and one --
 `EquipmentNametag` -- refused, because its numbering skips 6, 38, 39 and 40.
+
+## What improves a stat (Task 73, 1.20d, 2026-09-03)
+
+**Re-measured, and four of the brief's figures did not hold.**
+
+| | brief | measured |
+| --- | ---: | ---: |
+| repositories carrying a bonus or description field | 88 of 168 | **103 of 176** |
+| non-empty strings in them | 6,519 | **14,488** |
+| strings carrying a substitution marker | ~2,600 | **5,341** |
+| field names those live in | 8 | **42** |
+| distinct `bonusKey` values | 260 | **260** |
+| repositories carrying `bonusKey` | 2 | **3** |
+| description-only repositories | 38 | **52** |
+
+The gap is one measuring error and one real find. Counting `{` alone finds 4,710
+strings and misses `PetUpgradeRepo.boostEffect` entirely -- twelve bonuses
+written with `}`. The game's marker alphabet is `{ } $ ^ ~ [ ]`, with `@` a line
+break and `&` one in `AchievementRepo`.
+
+### The unit is the field, not the repository
+
+**155 (repository, field) pairs across 103 repositories**, in
+`overrides/names/bonus_fields.toml`: 107 `Effect`, 16 `Flavour`, 12 `Label`,
+8 `Mixed`, 7 `Requirement`, 4 `Reward`, 1 `Continuation`. Shapes: 134 prose,
+8 stat, 7 none, 6 key.
+
+`SpecificItemRepo` is why the pair is the unit. It writes `effect` at four
+paths: `cardData.effect` is a sentence, `stampData.effect` is a machine key,
+`statueData.effect` is a statistic's name, and `goldenFoodData.effect` is a
+sentence marked with `[`.
+
+**The guard earns its place immediately.** The first sweep reported **16 fields
+nobody had classified**, including `StarSignRepo.bonuses[]` (136 statements,
+where the wiki's own *Pet Damage* star sign lives), `ArtifactRepo`'s five tier
+bonuses (205), and `SpecificItemRepo.misc1`/`misc2` (804) -- the equipment's own
+extra stat lines. A census over the exported JSON by field name had missed every
+one.
+
+### The game's vocabulary is five vocabularies
+
+| Field | Distinct keys |
+| --- | ---: |
+| `BubbleRepo.bonusKey` | 214 |
+| `StampBonusIndexRepo.bonus` | 105 |
+| `PostOfficeUpgradesRepo.bonuses[].bonusKey` | 72 |
+| `MealRepo.bonusKey` | 48 |
+| `DungeonItemRepo.bonus` | 45 |
+| **union** | **472** |
+
+**Eleven of the 472 appear in more than one of the five.** They are five local
+vocabularies, so a key is strong evidence about the rows of its own field and
+says nothing about anybody else's.
+
+Two traps in them. **A key is not always a name**: 60 of the 72 post-office keys
+are slot ids (`12a`, `13b`), and `BubbleRepo` writes `0` and `1` on its two empty
+rows. **One bonus has several keys**: the meals write `Mcook` and `zMealFarm` for
+the same "Meal Cooking Spd", and `zCropEvo` and `zCropEvoSumm` for one "Crop Evo
+Chance".
+
+### Coverage, on 1.20d
+
+**10,151 statements of an effect**; 33 bonuses; **1,793 rows placed** (108 by the
+game's own key, 1,685 by a hand-written phrase); **150 proposed and not exported**;
+**4,787 statements no bonus reaches**. 73 of the 103 repositories contribute at
+least one row.
+
+Largest: AFK Gains 224, Drop Rate 211, Total Damage 174, Class EXP 122, Defence
+117, Accuracy 99. Residue is concentrated in `SpecificItemRepo` (741),
+`BubbleRepo` (312), `TalentRepo` (282) and `CompanionRepo` (270) -- systems whose
+bonuses are mostly one-of-a-kind sentences rather than a stat with a number.
+
+**232 rows appear twice** because the export publishes them twice: `CardRepo` and
+`SpecificItemRepo.cardData` share 122, `TalentRepo` and `TalentDetailRepo` 109,
+`FeatherRepo` and `PoppyUpgradeRepo` 1. Counted rather than resolved.
+
+### The wiki, both directions
+
+`Template:Skillingbonus/Breeding`, read 2026-09-03, transcribed into
+`overrides/tables/wiki_bonus_tabs.toml`.
+
+**Pet Damage: the tab lists 5; we reach 4 and hold 5 it does not.** Electrolyte,
+Croissant and Wedding Cake come off `bonusKey = PetDmg`; Power Bowower off the
+phrase `Mob DMG`. **Curviture of the Paw is missed and the reason is exact**: its
+own text is `{x Higher Mob Power`, and the wiki reached it through an inference
+about the game's arithmetic -- Mob Power raises Pet Damage -- that no reading of
+the text supports. The five it does not list are Arena Spirit (talent 370),
+Pet Punchies, Blooming Axe, Lilac Purple and Arcade Bonus 30, all of which say
+Mob Damage in so many words.
+
+**Shiny Chance/Speed: the tab lists 13; we reach 12 and hold 3 it does not.** The
+missing one is its Summoning row, `x Shiny EXP`, which appears in **no exported
+repository at all**. Two of the twelve are proposals rather than rows -- the lamp
+and the gem shop write their bonuses inside a field that also holds other things.
+
+**`Shiny` is two different things and a text search cannot tell them apart.**
+Trapping has **Shiny Critters** and Breeding has **Shiny Mobs**; matching on the
+bare word puts twenty-odd Trapping rows on a Breeding page and the page looks
+more complete for it. The phrases are `shiny mob`, `shiny pet` and `shiny breed`,
+and Shiny Critter Chance is a bonus of its own.

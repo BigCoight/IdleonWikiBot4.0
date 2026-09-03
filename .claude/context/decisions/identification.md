@@ -1620,3 +1620,103 @@ exception, and only where the item list makes the family whole.** *Binds.*
 - 268 items are named across its rows and none is sourced from them. Recorded so
   the next reader does not re-run the search: the rule was applied and the answer
   was nothing.
+
+---
+
+## What improves a stat
+
+**Unnumbered on purpose: another worktree was open while these were written, so
+the architect assigns the numbers at merge.**
+
+**A bonus is a player's grouping, and it is written by hand.** *Binds.*
+- The game groups nothing. It writes `+{% Mob Fighting Damage` on a meal, keys
+  that meal `PetDmg`, and writes `+30% Mob DMG` on a star sign; nothing in the
+  data says those are one bonus. `overrides/names/bonus_topics.toml` is where
+  somebody says so, with the keys and phrases that evidence it.
+- Chosen over one bonus per `bonusKey`. 214 of the 260 keys are bubbles' and no
+  other repository shares them, so a page per key is mostly a page with one row
+  on it -- and it would still not answer *what improves pet damage*, because the
+  star sign carries no key at all.
+
+**Which field of a repository states an effect is read by a person and written
+down, and an unclassified field is refused.** *Binds.*
+- `overrides/names/bonus_fields.toml`, 155 (repository, field) pairs. A sweep
+  that read every `description` in the export would publish "Do I smell
+  gratitude?" as a damage upgrade and look thorough doing it; 52 repositories
+  have a description and no bonus field beside it, and only reading them says
+  which kind each is.
+- **The unit is the pair, never the repository.** `SpecificItemRepo` writes
+  `effect` at four paths and it means three different things across them.
+- The guard paid for itself on its first run: **16 fields nobody had classified**,
+  including `StarSignRepo.bonuses[]`, which is where the wiki's own *Pet Damage*
+  star sign lives.
+
+**A `Mixed` field is read and what it yields is weak.** *Binds.*
+- A mixed field states an effect on some rows or in half of each string -- the
+  lamp writes its wishes after a paragraph of the genie declining them. Refusing
+  it outright loses real bonuses; reading it as certain claims the phrase was in
+  the half that grants something. It is read, and the pairing scores `WEAK`.
+
+**What binds is the confidence, not the route.** *Binds.*
+- One rule about one number rather than two rules about two things. A word match
+  and a phrase inside a mixed field are equally unevidenced, and both stay out of
+  the export while being printed in `reports/bonuses.md`. Decision 22 unchanged:
+  the export is a binding.
+
+**`bonus key` and `topic phrase` are declared *not* independent.** *Binds.*
+- The phrases were written by somebody reading the rows the keys already
+  reached, so a row found by both is one fact counted twice. Recorded in
+  `core/naming/verdicts.py`'s `NOT_INDEPENDENT` beside the other refusals, which
+  means **nothing in this subject reaches the 0.9 band** -- and that is the
+  honest answer rather than a missing route.
+
+**The confidence bands are `core/naming/verdicts.py`'s and no second scorer was
+written.** *Binds.*
+- The subject is **not** wired into `core/naming/collect.py`, and that is
+  deliberate. Every subject there is measured on the bundle and takes its bytes;
+  this one is measured on the built repositories, and adding it would make
+  `naming` build 177 repositories to print one more table. What is reused is the
+  vocabulary that matters -- `Route`, `Strength`, `judge`, the bands -- rather
+  than the command.
+
+**A phrase is written narrowly, and `shiny` is the reason the rule exists.**
+*Binds.*
+- Trapping has **Shiny Critters** and Breeding has **Shiny Mobs**. The bare word
+  puts twenty-odd Trapping rows on the Breeding page, and the page reads as more
+  complete for it. The phrases are `shiny mob`, `shiny pet`, `shiny breed`, and
+  Shiny Critter Chance is a bonus of its own directly beside it.
+
+**The record keeps the game's wording; the topic is a layer over it.** *Binds.*
+- Every grant carries the row's text verbatim, markers included. A reader
+  checking `+{% Mob Fighting Damage` against `MealINFO` has to find the string
+  the game holds, and a tidied one is not that string. **No marker is ever filled
+  in**: the number depends on the row's columns and the player's level, and a
+  substituted one would be a plausible value in place of a real one.
+- The one place prose is preferred over the game's own words is which of a row's
+  *own* statements to print: a vial found by `bonusKey = PetDmg` shows its
+  description, because printing `PetDmg` at a reader tells them nothing.
+
+**`BonusRepo` declares no dependencies and sweeps the loader.** *Binds, and it
+is the only repository that does.*
+- 103 repositories state an effect and an old capture has no section for half of
+  them. A declared dependency is built unconditionally and would raise on the
+  first archive capture; the sweep asks `sections_present` and skips, which is
+  what every whole-export reader in this project already does.
+- It is skipped by name in `core/bonuses/statements.py`'s `DERIVED`, because it
+  is built out of the sweep: reaching it is a dependency cycle on one hand, and
+  the index reporting itself as unclassified text on the other.
+
+**Found while measuring, and not fixed here.**
+- **`bonusKey` is on three repositories, not two.** `PostOfficeUpgradesRepo`
+  carries 72 more, nested under `bonuses[]`, and **60 of them are slot ids**
+  (`12a`, `13b`) rather than names of effects.
+- **Two more key vocabularies exist under other names**:
+  `StampBonusIndexRepo.bonus` (105) and `DungeonItemRepo.bonus` (45). Of 472
+  distinct keys across all five fields, **11 appear in more than one**.
+- **232 rows land on a bonus twice** because the export publishes them twice --
+  `CardRepo` against `SpecificItemRepo.cardData` (122), `TalentRepo` against
+  `TalentDetailRepo` (109), `FeatherRepo` against `PoppyUpgradeRepo` (1).
+  Counted in the report; picking a winner is `repo_overlap`'s question.
+- **The wiki lists a bonus the export does not have.** Its *Shiny Chance/Speed*
+  tab has a Summoning row saying `x Shiny EXP`, and no exported repository holds
+  those words in any field.
