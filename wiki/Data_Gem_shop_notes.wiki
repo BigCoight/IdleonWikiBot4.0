@@ -10,9 +10,10 @@ no row. See [[Template:GemShopNote]] for the parameters.
 
 == Missing pictures ==
 
-The eight below have no file on this wiki under the name the table looks for.
-An <code>image</code> entry points at a file that does exist; remove the entry
-once a picture is uploaded under the expected name.
+Eight purchases have no file under the name the table looks for. Four are on
+the wiki under another name and are pointed at it here. The other four have no
+picture at all and say so; replace the note with an <code>image</code> entry
+once one is uploaded, or upload it under the expected name and delete the row.
 
 == The Limited Specials rotation ==
 
@@ -23,12 +24,12 @@ stopped offering leaves the data entirely, so it cannot be given a note — see
 
 {| class="wikitable sortable"
 ! Purchase !! Page !! Note !! Source !! Image !! Hidden
-{{GemShopNote|Cosmic Candy|note=Looks for File:Cosmic Candy.png, which does not exist.}}
-{{GemShopNote|Deathblossom Pendant|note=Looks for File:Deathblossom Pendant.png, which does not exist.}}
-{{GemShopNote|Exalted Stamps|note=Looks for File:Exalted Stamps.png, which does not exist.}}
-{{GemShopNote|Legion Commander Hat|note=Looks for File:Legion Commander Bicorne.png, which does not exist.}}
-{{GemShopNote|Mob Storage|note=Looks for File:Mob Storage.png, which does not exist.}}
-{{GemShopNote|Professional Papers|note=Looks for File:Professional Papers.png, which does not exist.}}
-{{GemShopNote|Snehebatu Link|note=Looks for File:Snehebatu Link.png, which does not exist.}}
-{{GemShopNote|World 6 Kills Ring|note=Looks for File:Spirit Killer Ring.png, which does not exist.}}
+{{GemShopNote|Cosmic Candy|image=Cosmic Time Candy.png}}
+{{GemShopNote|Exalted Stamps|image=Exalted Stamp.png}}
+{{GemShopNote|Legion Commander Hat|image=Legion Commander Hat.png}}
+{{GemShopNote|World 6 Kills Ring|image=World 6 Kills Ring.png}}
+{{GemShopNote|Deathblossom Pendant|note=No picture on this wiki. The table looks for File:Deathblossom Pendant.png.}}
+{{GemShopNote|Mob Storage|note=No picture on this wiki. The table looks for File:Mob Storage.png.}}
+{{GemShopNote|Professional Papers|note=No picture on this wiki. The table looks for File:Professional Papers.png.}}
+{{GemShopNote|Snehebatu Link|note=No picture on this wiki. The table looks for File:Snehebatu Link.png.}}
 |}
