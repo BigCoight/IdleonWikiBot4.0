@@ -3,18 +3,26 @@
 from __future__ import annotations
 
 from idleonwikibot.models.base import Model
+from idleonwikibot.models.enums.use_kind import UseKind
 from idleonwikibot.models.types import Numeric, ShippedName
 
 
 class Use(Model):
     """One place an item is spent.
 
-    ``repository`` names which table wants it and ``key`` which row of that
-    table, so a consumer can look the row up rather than being handed a copy of
-    it. **No rendered display name is stored here** -- `"Boxing Gloves Recipe"`
+    ``kind`` says what sort of asking it is, from a vocabulary of its own rather
+    than `SourceKind` read backwards -- `Recipe` as a source is what the anvil
+    makes and as a use is what the anvil eats, and one word for both would make
+    those the same claim. ``repository`` names which table wants it and ``key``
+    which row of that table, so a consumer can look the row up rather than being
+    handed a copy of it. **No rendered display name is stored here** -- `"Boxing Gloves Recipe"`
     would be a second copy of a name that can drift from the first.
     """
 
+    kind: UseKind
+    #: Which table wants it, so a wrong use is traced back to the route that
+    #: produced it. ``kind`` says what sort of asking it is; this says where to
+    #: go and look.
     repository: str
     key: str
     quantity: Numeric | None = None
@@ -24,7 +32,7 @@ class Use(Model):
         match_on = "key"
 
     def render(self) -> str:
-        return f"{self.repository}: {self.key}"
+        return f"{self.kind}: {self.key}"
 
 
 class ItemUses(Model):

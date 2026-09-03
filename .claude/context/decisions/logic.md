@@ -744,3 +744,93 @@ off: the blind spot is 99 without it and 103 with it. Naming a value changes
 which reads each side draws, and the statement runner compares those. The
 maintainer asked for the pass knowing the page is the deliverable; the number is
 here so the trade can be taken back.
+
+---
+
+## The shapes a dispatch chain reaches the bundle in (Task 74, 2026-09-03)
+
+**Unnumbered: task 71 was in flight when these were taken. Number them on merge.**
+
+### A branch is looked for at any depth, in an `if` or a ternary
+
+`branches_of` walked `definition.body.named_children` -- the direct children of
+the function body -- and matched only `if_statement`. Measured on 1.20d
+(`84cff975ded2`), that finds **1,069 of the 1,575** branches the bundle holds,
+and the 1,069 it finds are **exactly** the corpus: every direct `if` was already
+extracted and nothing else ever was.
+
+The other 506 are the same construct in two other spellings:
+
+| Shape | Branches |
+| --- | ---: |
+| `if`, a direct child of the body | 1,069 |
+| **a nested conditional -- `"A" == e ? ... : "B" == e ? ...`** | **429** |
+| a chained `else if` | 60 |
+| an `if` under an enclosing guard | 17 |
+
+**The nested conditional is the larger cause by seven to one, and is what the
+minifier makes of a chain whose arms are all values.** The chained `else if` is
+real and is the smaller half.
+
+**There is no second cause among the plain `if`s.** Direct `if` branches are
+extracted at 1,069 of 1,069, which is the same fact as the corpus matching the
+direct children exactly.
+
+### A branch is taken only where the dispatch key alone decides it runs
+
+Between a branch and its function body stand some number of conditions, and each
+is settled against the key. A condition built only from tests on the key --
+`"X" == e`, `0 == e.indexOf("X")`, `-1 != e.indexOf("X")`, and any `!`, `&&` or
+`||` over those -- has a definite answer for a given key with nothing left to the
+runtime, so it is discharged. **Chain position is the ordinary case**: a later
+link is reached exactly where the earlier keys did not match.
+
+**Deciding this by evaluating the condition against the key, rather than by
+listing the guard shapes that are safe, is what keeps it one rule.** The first
+version discharged a prefix test only, and refused 25 branches under
+`-1 != e.indexOf("Prowess")` and `"FISTICUFF" == e || "SPEAR" == e` -- guards the
+key settles just as completely. Each would have been a case of its own.
+
+### A guard the key does not settle refuses the branch, with its reason
+
+**A sequence expression is refused even where its last element tests the key.**
+`if (DNSM.SkillStatsDN = 0, DNSM.SkillageDN = 0, 0 == e.indexOf("Mining"))` zeroes
+two attributes before it tests anything, and a branch lifted out of it would lose
+them -- so the rule would be quietly wrong rather than absent. Six `SkillStats`
+Mining branches and seven `skillstats2` Trapping branches sit behind exactly this.
+
+**51 branches are refused for a guard, 27 for sitting inside a condition**, and
+each is named with the guard in the bundle's own words rather than counted.
+
+### A ternary arm renders with an explicit `return`
+
+The arm is an expression where every other rule's body is a statement, and it
+**is** the function's value for that key. Rendering it bare would leave those
+rules unable to be run by the value check's statement half, so the corpus would
+grow while the share of it anything checks fell further than it had to.
+
+### A branch is an `if` or a ternary, and the short-circuit spelling is not one
+
+The game also writes `"key" == e && doThing()`, which is `if ("key" == e)
+doThing()` to a reader. **72 keys appear only that way and do not reach the
+corpus.** They carry an effect and no value, so there is no formula for a page to
+show and no value check could ever run one. The count is recorded here because
+the next reader is entitled to know the boundary is deliberate; where it moves,
+the shape belongs in the same walk as the other two.
+
+### A row with no reader was a claim about the extractor
+
+`RandoListo2` was recorded during the naming work as having **one** entry read by
+a named rule -- row 8, by `Summoning2.BonusAmountcook` -- and the other fourteen
+were therefore named from their contents, there being no reader to name them
+after. Against the larger corpus it is **three**: rows 13 and 14 are read by
+`Holes2.Cglunko_upgBon` and `Holes2.Cglunko_upgCost`, two branches of a minified
+ternary chain that nothing extracted.
+
+**"Nothing reads this" is a statement about how far the extractor sees**, and it
+was worth acting on only while the extractor saw everything. Any naming route
+that turns on a row having no reader wants re-running now.
+
+`.claude/context/decisions/identification.md` still carries the figure of one.
+**It is not corrected here**: task 71 has that file open, and a stale number is
+cheaper than a merge conflict in somebody else's tree.

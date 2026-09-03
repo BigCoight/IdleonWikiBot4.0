@@ -6,42 +6,43 @@
 | **Brief** | [`.claude/tasks/74-the-branches-nobody-extracted.md`](../tasks/74-the-branches-nobody-extracted.md) |
 | **Model** | **Opus** |
 | **Effort** | **L** (S under an hour, M a session, L more than one session) |
-| **Status** | **Ready.** Take a worktree. **Sequence after 70**, which is unmerged -- see below. |
+| **Status** | **Ready.** Take a worktree. Facts landed on main; `../wt-70` is still live -- see below. |
 
-**Why this model.** The temptation is 47 special cases, one per function, each of
-which works and none of which explains anything. The task is to find the reason
-`branches_of` misses 512 branches, and a reason that covers 400 of them is worth
-more than a patch that covers all 512 by enumeration -- because the next build
-adds branches nobody has enumerated. That is a diagnosis, not a fix.
+**Why this model.** The cause of 215 of the 313 is handed over and the worker's
+first job is to disbelieve it. The architect measured this gap twice and was
+wrong twice, so the brief's account of `else if` is a lead to confirm against the
+parse tree, not a finding to implement. The remaining 98 have no explanation at
+all, and the temptation there is a special case per function -- each of which
+works, none of which explains anything, and which look like success until the
+next patch adds a branch nobody enumerated.
 
-**Why L.** 512 branches, a corpus that grows by half, and every check in
-`core/tools/checks/` running over the larger result.
+**Why L.** Up to 313 branches, a corpus that grows by a quarter, and every check
+in `core/tools/checks/` running over the larger result.
 
 **Why now.** The maintainer asked where three class-unlock tasks live; the answer
 was `ActionBlock`, which is called with 22 names and appears in the corpus once.
 Everything that reads the corpus -- the renderer, the rule browser, the
-changelog, the three checks -- has been working on a corpus missing a third of
-the branches the game actually calls.
+changelog, the three checks -- has been working on a corpus missing 313 of the
+1,373 branch names the game actually tests.
 
-**Sequencing.** Task 70 is unmerged and has 13 commits and uncommitted work in
-`../wt-70`. It adds `core/extract/facts.py`, which this task's brief references
-but does not depend on. **Check whether 70 has landed before reading it, and do
-not work in its tree.**
+**Sequencing.** Task 70's work merged to main on 2026-09-03, so
+`core/extract/facts.py` and `facts_pass.py` are there to read. **70 is still
+running in `../wt-70`** on further work; leave that tree alone.
 
 **The traps worth naming at dispatch.**
 
-1. **A literal first argument does not make a dispatcher.** A raw count says
-   3,849 branches are missing; `addImgInst` is 2,312 of them and its argument is
-   an image name. The 512 figure comes from restricting to functions the corpus
-   already holds branches for. **Do not chase the 3,849.**
+1. **A literal argument is not a branch key.** The architect measured this twice
+   and was wrong twice -- 3,849, then 512 -- because `addImgInst` takes image
+   names and `DropSomething` takes item ids. The figure that survived counting
+   only genuine `"name" == param` tests is **313**. Do not chase the others.
 2. **Diagnose before fixing.** 47 special cases is the failure mode, and it looks
    like success until the next patch.
 3. **Facts are not this.** `facts.py` says outright it **is not a way to read the
    whole of the game's logic**. Do not widen it into one.
-4. **The corpus growing by half is a comparison-visible event.** Every archived
-   capture holds the smaller corpus, so a changelog spanning this reads 512 new
-   rules as the game adding them. Measure `format` and `renderer` rather than
-   declaring either.
+4. **The corpus growing is a comparison-visible event.** Every archived capture
+   holds the smaller corpus, so a changelog spanning this reads the new rules as
+   the game adding them. Measure `format` and `renderer` rather than declaring
+   either.
 
 Everything above is dispatch metadata and is not part of the prompt. Paste the
 block below verbatim.
@@ -70,24 +71,25 @@ Three phases. Phase 1 is a diagnosis and nothing is fixed until it is written.
 
 2. MEASURE FIRST. Every number in the brief is the architect's; re-take them.
    - Decompress an archived bundle to a scratch path outside the repository.
-   - Confirm: 55 dispatchers we decipher that are called with a literal; 512
-     branches called and never deciphered; 47 of 55 missing at least one.
-   - Confirm the head of the table -- Dreamstuff 79/88, SkillStats 51/56,
-     ArbitraryCode 46/70, ActionBlock 21/22.
-   - **Read five missing branches in the bundle before theorising.** Pick them
-     from different functions. What they have in common is the diagnosis.
+   - Confirm: 1,373 names used as a string-equality branch test, 1,060 in the
+     corpus, **313 missing**. Then split them: 215 written as `else if` at
+     least once, 98 plain `if` only.
+   - **Confirm the else-if account against the parse tree, not against the
+     brief.** The architect's figure has been wrong twice on this measurement --
+     3,849 then 512, both by counting literals that are not branch keys.
+   - Sample the other way too: the brief claims 400 of 400 branches the corpus
+     *does* hold are plain `if`. If that is not so, the diagnosis is wrong.
    - **Holes2 is the odd one**: 41 held, 41 called, 24 of the called not among
      them. Establish what the other 17 held-but-not-called are before assuming
      the two sets should be equal.
 
 3. ASK BEFORE WRITING CODE.
    - The maintainer guides this and expects a question round first.
-   - **Bring the cause, with how many of the 512 it accounts for.** If there are
-     several, bring the split. A cause that explains under half the corpus gap
-     is a partial answer and should be said to be one.
+   - **Bring the cause, with how many of the 313 it accounts for**, and whether
+     the else-if account survived your own measurement. Bring the second cause
+     for the 98, or say plainly that you have not found one.
    - Bring one branch shown as `branches_of` sees it and as it actually is.
-   - Say what the corpus growing by half does to the three checks, before it
-     happens.
+   - Say what the larger corpus does to the three checks, before it happens.
    - Say which you would choose and why, then let it be overruled.
 
 4. RECORD THE ANSWERS.
@@ -101,7 +103,7 @@ Three phases. Phase 1 is a diagnosis and nothing is fixed until it is written.
          cd ../wt-74
    - **Never link anything into or out of it.** **Never remove it**, and never
      use `--force` on one. You commit and stop; the architect sweeps it.
-   - `../wt-70` is someone else's tree and is mid-work. Leave it alone.
+   - `../wt-70` and `../wt-71` are other people's trees. Leave them alone.
 
 6. EXECUTE, to the standards you read in step 1.
    - **Fix the cause, not the instances.** If you find yourself writing the
@@ -115,8 +117,8 @@ Three phases. Phase 1 is a diagnosis and nothing is fixed until it is written.
          .venv/Scripts/python.exe -m pytest -q
          .venv/Scripts/python.exe -m ruff check .
          .venv/Scripts/python.exe -m mypy
-   - **The cause, and how many of the 512 it accounts for.**
-   - **512 re-measured**, with what remains and why.
+   - **The cause, and how many of the 313 it accounts for**, and the 98's own.
+   - **313 re-measured**, split into chained and plain, with what remains.
    - **ActionBlock's 22 in the corpus and rendering**, including the four Kill*
      and MakeOutpost_RG. Paste one.
    - **ArbitraryCode at 70 of 70**, or the shortfall named.

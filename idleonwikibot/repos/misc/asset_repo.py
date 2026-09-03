@@ -55,8 +55,14 @@ SHEET_NAMED = re.compile(r"sprite-(\d+)-(\d+)")
 #: pattern rather than another alternative in the one above.
 SCENE_NAMED = re.compile(r"scene-(\d+)")
 
-#: Stencyl's resource kinds, from :mod:`extract.resources`.
-BACKGROUND, SOUND, ACTOR_TYPE = 11, 15, 16
+#: The record types this names things from, as ``resources.mbs`` declares them.
+BACKGROUND, SOUND, ACTOR_TYPE = "MbsBackground", "MbsMusic", "MbsActorType"
+
+#: The typecode each of those three had on every build captured so far, for a
+#: ``_resources`` section written before the type name was carried. **A typecode
+#: is a position in the build's own type list**, so this is a reading of what
+#: older sections happen to hold and not a rule about the format.
+TYPECODES = {11: BACKGROUND, 15: SOUND, 16: ACTOR_TYPE}
 
 #: Where the resource and scene tables are written by the extractor.
 RESOURCES_SECTION = "_resources"
@@ -69,11 +75,15 @@ class _Naming:
 
     The order is not arbitrary and each step of it was earned. An item's own
     internal name and Stencyl's resource table are the game saying what a file
-    is, so they come first. The scene table comes before the family bindings
-    deliberately: `scene-15` also splits into the family `scene-` at index 15, so
-    a binding on that prefix would otherwise shadow the game's own answer. The
-    family route is last because it is the only one that rests on a human's
-    confirmed judgement rather than on something the game itself says.
+    is, so they come first. **The more specific answer wins**: a sprite sheet's
+    animation says which picture that one file is, and the actor type's name
+    says what the whole sprite is, so the sheet is asked first -- otherwise
+    `Monster` answers for all 238 of sprite 2's files and no monster sheet is
+    ever reached. The scene table comes before the family bindings deliberately:
+    `scene-15` also splits into the family `scene-` at index 15, so a binding on
+    that prefix would otherwise shadow the game's own answer. The family route
+    is last because it is the only one that rests on a human's confirmed
+    judgement rather than on something the game itself says.
 
     Anything none of the four names is left `Unnamed`, never guessed at. A
     minified name is worse than admitting the file is unidentified, because it
@@ -120,17 +130,17 @@ class _Naming:
         monster = self.monsters.get(name)
         if monster is not None and _is_a_name(monster, name):
             return monster, NamedBy.Monster
-        resource = self.resources.get(_resource_key(name))
-        if resource:
-            return resource, NamedBy.Resource
-        # After the resource route, not before it: where the resource table
-        # names the actor, that name is the game speaking directly, and this is
-        # the same table read one level deeper. It only ever answers where the
-        # first left off, because a sprite whose actor has a name has 63 files
-        # that would otherwise all be called the same thing.
+        # Before the resource route, not after it. Both are the game's own table;
+        # this is it read one level deeper, and it is about the single picture
+        # rather than about the sprite the picture belongs to. A sprite's actor
+        # type has one name for all of its files -- `Monster` covers 238 of them
+        # -- so asking it first buries every sheet name underneath it.
         sheet = self.monsters.get(self.sheets.get(name, ""))
         if sheet and _is_a_name(sheet, name):
             return sheet, NamedBy.Sprite
+        resource = self.resources.get(_resource_key(name))
+        if resource:
+            return resource, NamedBy.Resource
         scene = self.scenes.get(_scene_id(name))
         if scene:
             return scene, NamedBy.Scene
@@ -228,15 +238,16 @@ class AssetRepo(Repository[Asset]):
             name = str(record.get("name") or "")
             if not name:
                 continue
-            kind = int(record["kind"])
+            kind = _record_type(record)
             if kind == SOUND:
                 names[f"sound-{record['id']}"] = name
             elif kind == BACKGROUND:
                 names[f"background-{record['id']}"] = name
             elif kind == ACTOR_TYPE and record.get("spriteId") is not None:
-                # An actor's sprite is what the file is named after, but the
-                # sprite's own record holds animation names -- the actor is the
-                # thing with a name worth having.
+                # The actor type's name, which is what the sprite as a whole is:
+                # `NPCs`, `Scenery2`, `Monster`. It answers for every one of that
+                # sprite's files, so it is asked after the sheet route, which
+                # knows which picture a single file is.
                 names[f"sprite-{record['spriteId']}"] = name
         return names
 
@@ -245,59 +256,63 @@ class AssetRepo(Repository[Asset]):
 
         ``sprite-2-158`` -> ``w6a1``, and ``sprite-2-158`` -> 26.
 
-        **The correspondence is ordinal, not positional.** The game does not
-        number its sheets by animation id -- 11 of sprite 2's 249 slots ship no
-        picture at all, and the filenames close over the gaps -- so the *k*th
-        animation the record lists belongs to the *k*th sheet that **exists**.
-        That is why this is worked out here, where the whole manifest is in
-        hand, rather than in the extractor.
+        **An animation states its own id and the id is the number in the
+        filename.** ``sprite-84-37.png`` is animation 37, not the thirty-eighth
+        animation, and a file whose number no animation claims is left unnamed.
+        Six of the game's 861 sprite files are that: spare art a sprite ships
+        with nothing behind it.
 
-        Verified before it was built, against a tool that had hardcoded 135 of
-        these by hand: 135 of 135, no mismatches (`context/state/assets.md`).
-        That check covered the head of the list, which is where all 135 of them
-        were, and it is where this is right.
+        **Counting instead is the tempting wrong answer.** Matching the *k*th
+        animation to the *k*th file that ships looks equivalent and is not: a
+        record may list its animations out of id order, and a sprite may ship a
+        file no animation claims, either of which slides every later name along
+        by one. That is a real monster's name on another monster's picture -- a
+        wrong answer with a plausible one in front of it. Measured against the
+        size each animation records for its own sheet, counting had 75 of 534
+        sheets under the wrong name.
 
-        **The tail is where an ordinal goes wrong, and it did.** The parse used
-        to walk past an animation whose record it could not read and carry on
-        counting, which moved every sheet after it along by one: 58 of 1.20a's
-        219 named sheets carried another monster's name, and `sprite-2-239` --
-        the Gold Champion Troll -- was filed and animated as Armadillo.
-        `extract.resources._animations` now stops where it loses count, so the
-        list is short rather than shifted, and a sheet past the stop keeps its
-        internal name. Short is recoverable by reading the record properly.
-        Shifted is a real name on the wrong picture: a wrong answer with a
-        plausible one in front of it.
+        A ``_resources`` section written before the id was carried names no
+        sheet at all, and says so rather than falling back to the count.
         """
         if not self.version.has_section(RESOURCES_SECTION):
             return {}, {}
-        existing: dict[int, list[int]] = {}
-        for record in self.section():
-            match = SHEET_NAMED.fullmatch(_stem(str(record["id"])))
-            if match is not None:
-                existing.setdefault(int(match.group(1)), []).append(int(match.group(2)))
+        shipped = {
+            stem
+            for record in self.section()
+            if SHEET_NAMED.fullmatch(stem := _stem(str(record["id"])))
+        }
 
         sheets: dict[str, str] = {}
         counts: dict[str, int] = {}
         frames: dict[str, int] = {}
+        unplaced = 0
         for record in self.version.section(RESOURCES_SECTION):
             animations = record.get("animations")
             if not isinstance(animations, list):
                 continue
-            aligned = int(record.get("aligned", len(animations)))
-            indexes = sorted(existing.get(int(record["id"]), []))
-            for position, animation in enumerate(animations):
+            for animation in animations:
                 name = str(animation.get("name") or "")
                 durations = animation.get("durations")
                 count = len(durations) if isinstance(durations, list) else 0
                 if name and count:
                     frames[name] = count
-                if position >= aligned or position >= len(indexes):
+                identifier = animation.get("id")
+                if identifier is None:
+                    unplaced += 1
                     continue
-                stem = f"sprite-{record['id']}-{indexes[position]}"
+                stem = f"sprite-{record['id']}-{identifier}"
+                if stem not in shipped:
+                    continue
                 if name:
                     sheets[stem] = name
                 if count:
                     counts[stem] = count
+        if unplaced:
+            self.version.problem(
+                f"{unplaced} animations in {RESOURCES_SECTION} carry no id, so no "
+                "sprite sheet can be named. The section was written by an "
+                "extraction older than the id, and wants re-extracting."
+            )
         _bind_by_hand(sheets, counts, frames)
         return sheets, counts
 
@@ -344,17 +359,19 @@ def _bind_by_hand(
 ) -> None:
     """Apply ``overrides/sprites/sprite_sheets.toml``, in place.
 
-    **An entry always wins**, the rule `sprite_grids.toml` already uses: the
-    bindings worth writing down are the ones the derived answer gets wrong, and
-    a file that could only fill gaps could never correct the 58 sheets a slipped
-    list misnames. So a monster named here gives up whichever sheet the ordinal
-    handed it, and a sheet claimed here gives up whichever monster it had.
+    **An entry always wins**, the rule `sprite_grids.toml` already uses: an
+    entry is only worth writing where the derived answer is wrong, and a file
+    that could only fill gaps could not correct one. So a monster named there
+    gives up whichever sheet was derived for it, and a sheet claimed there gives
+    up whichever monster it had.
+
+    The file is empty. The game states which picture each animation is drawn on,
+    so there is nothing here for a person to work out; the route stays because
+    a build that broke that rule would need somewhere to say so.
 
     The frame count comes from the animation's **own record entry**, looked up
-    by name rather than by position. That is the part that was never in doubt --
-    what the scan lost was which file an entry belongs to, not what the entry
-    says -- and sprite 2 has no two animations sharing a name, so the lookup is
-    unambiguous.
+    by name rather than by position, and sprite 2 has no two animations sharing
+    a name, so the lookup is unambiguous.
     """
     bindings = sprite_sheets()
     if not bindings:
@@ -370,6 +387,18 @@ def _bind_by_hand(
             counts[stem] = count
         else:
             counts.pop(stem, None)
+
+
+def _record_type(record: dict[str, Any]) -> str:
+    """What kind of thing one resource-table row describes.
+
+    The row states its declared type -- ``MbsMusic``, ``MbsActorType`` -- and
+    that is what to match on. ``kind`` is the typecode the table names the type
+    by, which is a position in the build's own type list rather than a fixed
+    number, and it is all a section written before the name was carried has.
+    """
+    stated = str(record.get("type") or "")
+    return stated or TYPECODES.get(int(record.get("kind", -1)), "")
 
 
 def _stem(identifier: str) -> str:

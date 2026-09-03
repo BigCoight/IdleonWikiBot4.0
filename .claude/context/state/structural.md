@@ -438,3 +438,165 @@ reason that file exists. Counted over the **ordered** view, which is what a
 repository publishes in full -- so these totals differ from the keyed counts
 elsewhere in the report, and the report says so rather than leaving a reader to
 find `MapDataRepo` at 327 in one table and 116 in another.
+
+## Where every item comes from (Task 71, 1.20d, 2026-09-02)
+
+**Fifty repositories name an item id and half of them are not saying where it
+comes from.** The verdicts live in `overrides/names/item_routes.toml`; the live
+figures are regenerated into `reports/item-routes.md`.
+
+| Verdict | Repositories | The biggest |
+| --- | ---: | --- |
+| `Source` | 14 | `EnemyTableRepo` 693, `CodeGrantRepo` 294 |
+| `SourceAndUse` | 4 | `RecipeRepo` 701, `NpcRepo` 406 |
+| `Use` | 7 | `BubbleRepo` 146, `VialRepo` 86 |
+| `Mention` | 25 | `AssetRepo` 2,415, `SlabItemSortRepo` 1,927 |
+
+**Coverage, before and after the mining:**
+
+| | before | after |
+| --- | ---: | ---: |
+| `SourceRepo` rows / entries | 1,684 / 2,771 | **1,971 / 6,781** |
+| `UsesRepo` rows / entries | 608 / 1,625 | **613 / 1,810** |
+| `DetDropsRepo` rows / entries | 826 / 5,835 | 826 / 5,835 |
+| items with no source | 732 | **574** |
+| items genuinely unaccounted | 673 | **527** |
+| items with no recorded use | 1,853 | **1,848** |
+| `SourceKind` values emitted | 10 of 13 | **15 of 16** |
+
+**The 158 that gained a source, by the route that found them:** `CodeGrantRepo`
+123, `FishPoolRepo` 22, `RefineryCostRepo` 9, `WeeklyShopRepo` 5,
+`TaskShopDescRepo` 2. Twenty-eight of the 158 are sourced *only* by a run-time
+family choice and carry `runtime`. **Nothing lost a source.**
+
+**The `Drop` route was reading half the drops.** `SourceRepo` read a monster's
+own list and never the shared tables, which reached `DetDropsRepo` alone -- 98
+items the project already knew a monster drops carried no `Drop` source, and
+that difference is the whole of the 828-versus-732 gap between the two ways of
+counting an item as sourced. `Drop` entries 1,043 -> 4,416.
+
+**The code search, on the 1.20d bundle.** Every call name in the bundle -- 3,592
+distinct, 403,347 calls -- shortlisted on anything reading like giving,
+dropping, rewarding or unlocking:
+
+| Call | Calls | Literal first argument | Items | New sources |
+| --- | ---: | ---: | ---: | ---: |
+| `_customBlock_DropSomething` | 328 | 227 | 113 | 50 |
+| `_customBlock_GiveItem` | 195 | 171 | 87 | 45 |
+| `addNewItem` | 36 | 36 | 36 | **0 -- a registry** |
+| `_customBlock_givReward` | 24 | 23 | 23 | 0 |
+| `_customBlock_UnlockHint` | 61 | 0 | 0 | 0 |
+| `_customBlock_giveEXP` | 41 | 0 | 0 | 0 |
+| `_customBlock_GenerateMonsterDrops` | 33 | 0 | 0 | 0 |
+| `_customBlock_DropOdds` | 9 | 0 | 0 | 0 |
+| `_customBlock_AddChest` | 3 | 0 | 0 | 0 |
+| `requestLoot` | 2 | 2 | 0 | 0 |
+| `addNewQuest` | 1,017 | -- | 226 unaccounted named | 0 -- they are quest *costs* |
+| `addNewMonster` | 411 | -- | 31 | 0 -- resource-node ids |
+
+Two shapes found and not mined: `InventoryOrder[i] = "<item>"` (9) and
+`EquipmentOrder[i][j] = "<item>"` (3), which put an item straight into a slot.
+
+**Computed arguments refused: 101 of 328 `DropSomething` and 24 of 195
+`GiveItem`.** Thirteen families were recovered from a literal head and one --
+`EquipmentNametag` -- refused, because its numbering skips 6, 38, 39 and 40.
+
+## What improves a stat (Task 73, 1.20d, 2026-09-03)
+
+**Re-measured, and four of the brief's figures did not hold.**
+
+| | brief | measured |
+| --- | ---: | ---: |
+| repositories carrying a bonus or description field | 88 of 168 | **103 of 176** |
+| non-empty strings in them | 6,519 | **14,488** |
+| strings carrying a substitution marker | ~2,600 | **5,341** |
+| field names those live in | 8 | **42** |
+| distinct `bonusKey` values | 260 | **260** |
+| repositories carrying `bonusKey` | 2 | **3** |
+| description-only repositories | 38 | **52** |
+
+The gap is one measuring error and one real find. Counting `{` alone finds 4,710
+strings and misses `PetUpgradeRepo.boostEffect` entirely -- twelve bonuses
+written with `}`. The game's marker alphabet is `{ } $ ^ ~ [ ]`, with `@` a line
+break and `&` one in `AchievementRepo`.
+
+### The unit is the field, not the repository
+
+**155 (repository, field) pairs across 103 repositories**, in
+`overrides/names/bonus_fields.toml`: 107 `Effect`, 16 `Flavour`, 12 `Label`,
+8 `Mixed`, 7 `Requirement`, 4 `Reward`, 1 `Continuation`. Shapes: 134 prose,
+8 stat, 7 none, 6 key.
+
+`SpecificItemRepo` is why the pair is the unit. It writes `effect` at four
+paths: `cardData.effect` is a sentence, `stampData.effect` is a machine key,
+`statueData.effect` is a statistic's name, and `goldenFoodData.effect` is a
+sentence marked with `[`.
+
+**The guard earns its place immediately.** The first sweep reported **16 fields
+nobody had classified**, including `StarSignRepo.bonuses[]` (136 statements,
+where the wiki's own *Pet Damage* star sign lives), `ArtifactRepo`'s five tier
+bonuses (205), and `SpecificItemRepo.misc1`/`misc2` (804) -- the equipment's own
+extra stat lines. A census over the exported JSON by field name had missed every
+one.
+
+### The game's vocabulary is five vocabularies
+
+| Field | Distinct keys |
+| --- | ---: |
+| `BubbleRepo.bonusKey` | 214 |
+| `StampBonusIndexRepo.bonus` | 105 |
+| `PostOfficeUpgradesRepo.bonuses[].bonusKey` | 72 |
+| `MealRepo.bonusKey` | 48 |
+| `DungeonItemRepo.bonus` | 45 |
+| **union** | **472** |
+
+**Eleven of the 472 appear in more than one of the five.** They are five local
+vocabularies, so a key is strong evidence about the rows of its own field and
+says nothing about anybody else's.
+
+Two traps in them. **A key is not always a name**: 60 of the 72 post-office keys
+are slot ids (`12a`, `13b`), and `BubbleRepo` writes `0` and `1` on its two empty
+rows. **One bonus has several keys**: the meals write `Mcook` and `zMealFarm` for
+the same "Meal Cooking Spd", and `zCropEvo` and `zCropEvoSumm` for one "Crop Evo
+Chance".
+
+### Coverage, on 1.20d
+
+**10,151 statements of an effect**; 33 bonuses; **1,793 rows placed** (108 by the
+game's own key, 1,685 by a hand-written phrase); **150 proposed and not exported**;
+**4,787 statements no bonus reaches**. 73 of the 103 repositories contribute at
+least one row.
+
+Largest: AFK Gains 224, Drop Rate 211, Total Damage 174, Class EXP 122, Defence
+117, Accuracy 99. Residue is concentrated in `SpecificItemRepo` (741),
+`BubbleRepo` (312), `TalentRepo` (282) and `CompanionRepo` (270) -- systems whose
+bonuses are mostly one-of-a-kind sentences rather than a stat with a number.
+
+**232 rows appear twice** because the export publishes them twice: `CardRepo` and
+`SpecificItemRepo.cardData` share 122, `TalentRepo` and `TalentDetailRepo` 109,
+`FeatherRepo` and `PoppyUpgradeRepo` 1. Counted rather than resolved.
+
+### The wiki, both directions
+
+`Template:Skillingbonus/Breeding`, read 2026-09-03, transcribed into
+`overrides/tables/wiki_bonus_tabs.toml`.
+
+**Pet Damage: the tab lists 5; we reach 4 and hold 5 it does not.** Electrolyte,
+Croissant and Wedding Cake come off `bonusKey = PetDmg`; Power Bowower off the
+phrase `Mob DMG`. **Curviture of the Paw is missed and the reason is exact**: its
+own text is `{x Higher Mob Power`, and the wiki reached it through an inference
+about the game's arithmetic -- Mob Power raises Pet Damage -- that no reading of
+the text supports. The five it does not list are Arena Spirit (talent 370),
+Pet Punchies, Blooming Axe, Lilac Purple and Arcade Bonus 30, all of which say
+Mob Damage in so many words.
+
+**Shiny Chance/Speed: the tab lists 13; we reach 12 and hold 3 it does not.** The
+missing one is its Summoning row, `x Shiny EXP`, which appears in **no exported
+repository at all**. Two of the twelve are proposals rather than rows -- the lamp
+and the gem shop write their bonuses inside a field that also holds other things.
+
+**`Shiny` is two different things and a text search cannot tell them apart.**
+Trapping has **Shiny Critters** and Breeding has **Shiny Mobs**; matching on the
+bare word puts twenty-odd Trapping rows on a Breeding page and the page looks
+more complete for it. The phrases are `shiny mob`, `shiny pet` and `shiny breed`,
+and Shiny Critter Chance is a bonus of its own.

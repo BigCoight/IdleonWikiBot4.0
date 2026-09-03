@@ -168,8 +168,13 @@ INDEPENDENT_PAIRS: frozenset[frozenset[str]] = frozenset(
 #: is one fact counted three times. None of the three names anything either, so
 #: nothing turns on it -- it is written down because the next reader will look
 #: for the pair and has to find out it was refused rather than forgotten.
+#: ``bonus key`` against ``topic phrase`` is the same refusal in a newer
+#: subject. The phrases in ``overrides/names/bonus_topics.toml`` were written
+#: by a person reading the rows the keys already reached, so a row found by both
+#: is one fact counted twice and must not score as agreement.
 NOT_INDEPENDENT = frozenset(
     {
+        frozenset({"bonus key", "topic phrase"}),
         frozenset({"paired index", "write"}),
         frozenset({"compared", "paired index"}),
         frozenset({"compared", "walked"}),

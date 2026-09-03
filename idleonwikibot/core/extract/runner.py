@@ -7,11 +7,11 @@ against a fixture instead of against a 36 MB bundle.
 
 Six passes run in turn -- the game's own data functions
 (:mod:`extract.sections`), the packaged-asset manifest
-(:mod:`extract.assets_pass`), Stencyl's resource table
-(:mod:`extract.resource_pass`), Stencyl's scene table
-(:mod:`extract.scene_pass`), the map files and behaviour catalogue
-(:mod:`extract.mbs_pass`), and the cloud save's key table
-(:mod:`extract.save_key_pass`) -- and this module only runs them and assembles
+(:mod:`extract.assets_pass`), Stencyl's scene table
+(:mod:`extract.scene_pass`), Stencyl's resource table, the map files and the
+behaviour catalogue (:mod:`extract.mbs_pass`), the cloud save's key table
+(:mod:`extract.save_key_pass`), and the items the code hands out
+(:mod:`extract.grant_pass`) -- and this module only runs them and assembles
 what they report into ``_manifest.json``, an inventory of *every* candidate
 found, including the ones that could not be evaluated and why. That inventory is
 what powers the patch-day report: comparing two manifests shows which sections
@@ -31,15 +31,16 @@ from idleonwikibot.core.extract.assets_pass import (
 )
 from idleonwikibot.core.extract.errors import SectionNotFound
 from idleonwikibot.core.extract.facts_pass import facts_pass
+from idleonwikibot.core.extract.grant_pass import GRANTS_SECTION, grant_pass
 from idleonwikibot.core.extract.locate import parse
 from idleonwikibot.core.extract.mbs_pass import (
     BEHAVIOURS_SECTION,
     MAPS_SECTION,
+    RESOURCES_SECTION,
     mbs_pass,
 )
 from idleonwikibot.core.extract.pak import Pak
 from idleonwikibot.core.extract.report import ExtractionReport, SectionResult
-from idleonwikibot.core.extract.resource_pass import RESOURCES_SECTION, resource_pass
 from idleonwikibot.core.extract.save_key_pass import SAVE_KEYS_SECTION, save_key_pass
 from idleonwikibot.core.extract.scene_pass import SCENES_SECTION, scene_pass
 from idleonwikibot.core.extract.sections import Extractor, safe_filename, section_pass
@@ -54,6 +55,7 @@ __all__ = [
     "BEHAVIOURS_SECTION",
     "DIGEST_LENGTH",
     "Extractor",
+    "GRANTS_SECTION",
     "ExtractionReport",
     "MAPS_SECTION",
     "RESOURCES_SECTION",
@@ -101,11 +103,11 @@ def extract_bundle(
 
     results = section_pass(extractor, destination, indent)
     results += asset_pass(bundle.data, destination, indent, pak)
-    results += resource_pass(bundle.data, destination, indent, pak)
     results += scene_pass(bundle.data, destination, indent, pak)
     results += mbs_pass(bundle.data, extractor.tree, destination, indent, pak)
     results += save_key_pass(extractor.tree, destination, indent)
     results += facts_pass(extractor.tree, bundle.data, destination, indent)
+    results += grant_pass(extractor.tree, destination, indent)
 
     report = ExtractionReport(
         extracted_as=version,

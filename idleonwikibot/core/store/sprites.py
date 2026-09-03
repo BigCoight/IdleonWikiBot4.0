@@ -635,17 +635,12 @@ def _sheets_not_here(result: SpriteExport) -> list[str]:
         "missing is the monster, not the grid, so no entry in "
         "`overrides/sprites/sprite_grids.toml` will help.",
         "",
-        "A monster is tied to its sheet by *position* -- the kth animation "
-        "in the game's resource table belongs to the kth sheet that ships. "
-        "`extract.resources` reads every animation but stops vouching for "
-        "the positions at the first record whose shape it cannot hold, "
-        "because from there it cannot say which sheet it is against. "
-        "Past that point a sheet is named only where "
-        "somebody has written the pairing into "
-        "`overrides/sprites/sprite_sheets.toml`, and these are the ones nobody "
-        "has. Some never will be: a few are plain copies of the sheet "
-        "next door, and that file's header names the ones already "
-        "identified.",
+        "A monster is tied to its sheet by the animation's **own id**, which "
+        "is the number in the filename, so a sheet here is not one the "
+        "reader lost -- it is one the game's resource table ties to no "
+        "monster this export holds. Six of them have no animation at all "
+        "and are spare art; the rest carry an animation name that is not a "
+        "monster's registration key.",
         "",
     ]
 

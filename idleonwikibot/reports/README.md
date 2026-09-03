@@ -17,6 +17,7 @@ are still guesses. A reader who wants to *use* the tool never needs one.
 | --- | --- |
 | `asset-families.md` | `core.tools.assets.asset_families` |
 | `behaviours.md` | `core.tools.reports.behaviours` |
+| `bonuses.md` | `core.tools.reports.bonuses` |
 | `logic-inputs.md` | `core.tools.reports.logic_inputs` |
 | `maps.md`, `maps/` | `core.tools.scenes.map_picture` |
 | `maps-changed.md`, `maps/changed/` | `core.tools.scenes.map_diff` |

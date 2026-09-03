@@ -6,7 +6,7 @@ import pytest
 
 from idleonwikibot.models.enums.asset_kind import NamedBy
 from idleonwikibot.models.misc.asset import Asset
-from idleonwikibot.repos.misc.asset_repo import AssetRepo
+from idleonwikibot.repos.misc.asset_repo import AssetRepo, _record_type
 from idleonwikibot.repos.overrides import FamilyBinding
 from idleonwikibot.repos.version import Version
 
@@ -23,6 +23,116 @@ def by_name(repo: AssetRepo, name: str) -> Asset:
         if asset.name == name:
             return asset
     raise AssertionError(f"No asset named {name}")
+
+
+class TestWhichPictureASpriteFileIs:
+    """The sheet route, which is the one that can be wrong without looking it.
+
+    Every failure here produces a real monster's name on another monster's
+    picture: nothing raises, no count moves, and only the picture says so.
+    """
+
+    def test_a_sheet_is_named_before_the_sprite_it_belongs_to(
+        self, assets: AssetRepo
+    ) -> None:
+        # The actor type has one name for all 238 of sprite 2's files. Asking it
+        # first buries every monster underneath `Monster` and the sprite export,
+        # which cuts what `namedBy: Sprite` marks, then finds nothing to cut.
+        sheets = [
+            asset
+            for asset in assets.as_list
+            if asset.name.startswith("sprite-2-") and asset.named_by is NamedBy.Sprite
+        ]
+        assert len(sheets) > 200
+        assert all(asset.display_name != "Monster" for asset in sheets)
+
+    def test_a_sheet_takes_the_animation_whose_id_it_carries(
+        self, assets: AssetRepo
+    ) -> None:
+        # These two are the pair that proves counting from the record's order is
+        # not the same rule: `w7b2` is listed before `w7b12` and is drawn on the
+        # later file. 214 is a pirate captain in a skull hat and 215 is a spiky
+        # mine, so an ordinal has each under the other's name.
+        assert by_name(assets, "sprite-2-214").display_name == "Dreadnaught Captain"
+        assert by_name(assets, "sprite-2-215").display_name == "Boomy Mine"
+
+    def test_armadillo_is_on_its_own_sheet(self, assets: AssetRepo) -> None:
+        # The pair that first showed a counted list slipping: `sprite-2-239` is
+        # the Gold Champion Troll and was filed, animated and shipped as
+        # Armadillo, whose own sheet is seven along. Both were pinned by hand
+        # for two years; the id puts them there on its own.
+        assert by_name(assets, "sprite-2-239").display_name == "Gold Champion Troll"
+        assert by_name(assets, "sprite-2-246").display_name == "Armadillo"
+
+    def test_a_file_no_animation_claims_is_not_named_after_its_neighbour(
+        self, assets: AssetRepo
+    ) -> None:
+        # Spare art: sprite 2 ships 238 files and declares 233 animations. An
+        # ordinal closes over the gap and moves every later name along by one.
+        for stem in ("sprite-2-180", "sprite-2-188", "sprite-2-208"):
+            assert by_name(assets, stem).named_by is not NamedBy.Sprite
+
+    def test_the_sprites_own_name_answers_where_no_sheet_can(
+        self, assets: AssetRepo
+    ) -> None:
+        # The actor type is still the answer for a file whose animation is not a
+        # monster -- it is the game's own word for what the sprite is, and it is
+        # asked second rather than not at all.
+        asset = by_name(assets, "sprite-359-0")
+        assert asset.named_by is NamedBy.Resource
+        assert asset.display_name == "Scenery2"
+
+
+class TestWhatTheSectionHasToCarry:
+    """The two fields the sheet route depends on, and the older shape beside them.
+
+    Fifty capture directories were written before either field existed, so both
+    the reading and the fallback are live and neither can be assumed.
+    """
+
+    def test_a_row_says_what_kind_of_thing_it_is(
+        self, newest_capture_label: str
+    ) -> None:
+        section = Version(newest_capture_label, strict=False).section("_resources")
+        assert all(row.get("type") for row in section)
+        assert {row["type"] for row in section} > {"MbsSprite", "MbsMusic"}
+
+    def test_every_animation_carries_the_id_that_is_its_filename(
+        self, newest_capture_label: str
+    ) -> None:
+        # Without it no sheet is named at all, so a section that lost the field
+        # would empty the sixth naming route while everything still passed.
+        section = Version(newest_capture_label, strict=False).section("_resources")
+        animations = [
+            one for row in section for one in (row.get("animations") or [])
+        ]
+        assert len(animations) > 800
+        assert all(one.get("id") is not None for one in animations)
+
+    def test_a_row_written_before_the_type_name_is_read_by_its_typecode(self) -> None:
+        # An archived section holds only the typecode. Reading it is what keeps
+        # `export --version <an old label>` naming anything at all without a
+        # re-extraction first.
+        assert _record_type({"kind": 15}) == "MbsMusic"
+        assert _record_type({"kind": 16, "type": "MbsActorType"}) == "MbsActorType"
+        assert _record_type({"kind": 12}) == ""
+
+
+def test_a_sound_takes_the_name_the_table_declares(assets: AssetRepo) -> None:
+    # The old reader answered `k` here, which is the record's own id read back
+    # as a name: printable, plausible, and not a name.
+    asset = by_name(assets, "sound-363")
+    assert asset.named_by is NamedBy.Resource
+    assert asset.display_name == "GrassMaps"
+
+
+def test_the_actor_type_names_its_sprites_files(assets: AssetRepo) -> None:
+    # Actor type 1 is `Monster` and its name was blank under the old reader, so
+    # nothing named the sprite as a whole and the five files with no animation
+    # were unnamed rather than honestly generic.
+    asset = by_name(assets, "sprite-2-180")
+    assert asset.named_by is NamedBy.Resource
+    assert asset.display_name == "Monster"
 
 
 def test_every_manifest_entry_is_listed(assets: AssetRepo) -> None:

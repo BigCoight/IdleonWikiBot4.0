@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 from idleonwikibot.models.base import Model
+from idleonwikibot.models.enums.drop_route import DropRoute
 from idleonwikibot.models.types import Numeric, ShippedName
 
 
@@ -16,6 +17,11 @@ class DetDrop(Model):
     """
 
     source: str
+    #: Whether the monster's own list names the item or a shared table does. The
+    #: chance on a `SharedTable` drop is two rolls multiplied, so a reader
+    #: checking it against the game will find that number nowhere and both halves
+    #: in `SubTableRepo` and `DropTableRepo`.
+    route: DropRoute
     chance: Numeric
     quantity: Numeric
 

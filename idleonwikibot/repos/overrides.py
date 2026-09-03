@@ -27,6 +27,7 @@ from __future__ import annotations
 
 import tomllib
 from dataclasses import dataclass
+from enum import StrEnum
 from functools import cache, lru_cache
 from pathlib import Path
 from typing import Any
@@ -47,7 +48,10 @@ OVERRIDES_DIR = paths.OVERRIDES_DIR
 FOLDER_OF: dict[str, str] = {
     # names/ -- this thing is identified as X, and the identification needs evidence.
     "asset_families": "names",
+    "bonus_fields": "names",
+    "bonus_topics": "names",
     "export_differences": "names",
+    "item_routes": "names",
     "logic_ids": "names",
     "logic_inputs": "names",
     "logic_names": "names",
@@ -72,6 +76,7 @@ FOLDER_OF: dict[str, str] = {
     "randolist": "tables",
     "randolisto2": "tables",
     "sailing_islands": "tables",
+    "wiki_bonus_tabs": "tables",
     "spelunking_chapters": "tables",
     "talent_names": "tables",
     "wiki_pages": "tables",
@@ -599,18 +604,15 @@ def unfilled_grids() -> tuple[str, ...]:
 def sprite_sheets() -> dict[str, str]:
     """Monster registration key -> the sheet it is drawn on, ``sprite-2-246``.
 
-    The game does not say this anywhere. It ships a list of animations and a
-    pile of numbered pictures, and the only thing joining them is **position**
-    -- so the derived answer is only as good as the reader's ability to walk the
-    animation list without missing an entry. **A list that slips by one puts 58
-    sheets under other monsters' names**, so `extract.resources` stops where it
-    loses count rather than guessing on, and this file is how the ones past that
-    stop get their names back.
+    **The game says it, so the file is empty.** Every animation in
+    ``resources.mbs`` carries its own id and the id is the number in the shipped
+    filename, which `extract.mbs_resources` reads. Nothing is counted, so
+    nothing can lose count, and there is no pairing left for a person to work
+    out. The route survives for a build that broke that rule.
 
     **An entry always wins**, the same rule as `sprite_grids` beside it. The
     entries worth writing are the ones the derived answer gets wrong, and a file
-    that could only fill gaps could never correct anything -- which is precisely
-    the failure that happened.
+    that could only fill gaps could never correct anything.
 
     Raises:
         ValueError: If an entry is missing a field, names a monster twice, or
@@ -638,6 +640,89 @@ def sprite_sheets() -> dict[str, str]:
         sheets[monster] = sheet
         claimed[sheet] = monster
     return sheets
+
+
+class RouteVerdict(StrEnum):
+    """What a repository's item ids are saying about the item."""
+
+    #: The row hands the item to a player.
+    Source = "Source"
+    #: The row spends the item.
+    Use = "Use"
+    #: Both, in different fields -- a recipe makes one item and eats five.
+    SourceAndUse = "SourceAndUse"
+    #: The row refers to the item for some other reason: it has a picture, a
+    #: slab position, a set, or a name that happens to spell an item id.
+    Mention = "Mention"
+
+    @property
+    def sources(self) -> bool:
+        """Whether a repository with this verdict may contribute a source."""
+        return self in (RouteVerdict.Source, RouteVerdict.SourceAndUse)
+
+    @property
+    def uses(self) -> bool:
+        """Whether a repository with this verdict may contribute a use."""
+        return self in (RouteVerdict.Use, RouteVerdict.SourceAndUse)
+
+
+@dataclass(frozen=True, slots=True)
+class ItemRoute:
+    """What one repository's item ids mean, and which field carries them."""
+
+    repository: str
+    verdict: RouteVerdict
+    #: The field or fields the item id is read from, so a reason can be checked
+    #: against a row rather than argued about.
+    fields: str
+    #: Items the sweep counted when the entry was written.
+    sample: int
+    reason: str
+
+
+@lru_cache(maxsize=1)
+def item_routes() -> dict[str, ItemRoute]:
+    """What each repository's item ids mean, keyed by repository class name.
+
+    `SourceRepo` may only take a route from a repository whose verdict
+    ``sources``, and `UsesRepo` only from one whose verdict ``uses``. A
+    repository that references an item and is absent from this map is
+    unclassified, and the report refuses it rather than treating it as harmless
+    -- **a reference is not a source**, and the commonest way to get that wrong
+    is to sweep every repository for item ids and believe the total.
+
+    Raises:
+        ValueError: If an entry is missing a field, or names a verdict that is
+            not one of the four. A half-written entry would let a repository
+            through the guard without anyone having decided about it.
+    """
+    routes: dict[str, ItemRoute] = {}
+    for entry in load("item_routes").get("route", []):
+        try:
+            verdict = RouteVerdict(str(entry["verdict"]))
+        except KeyError:
+            raise ValueError(f"An item-route entry has no verdict: {entry}") from None
+        except ValueError:
+            raise ValueError(
+                f"{entry.get('repository')!r} has verdict {entry['verdict']!r}, "
+                f"which is not one of {', '.join(one.value for one in RouteVerdict)}"
+            ) from None
+        try:
+            route = ItemRoute(
+                repository=str(entry["repository"]),
+                verdict=verdict,
+                fields=str(entry["fields"]),
+                sample=int(entry["sample"]),
+                reason=str(entry["reason"]),
+            )
+        except KeyError as missing:
+            raise ValueError(
+                f"An item-route entry has no {missing} field: {entry}"
+            ) from None
+        if not route.reason.strip():
+            raise ValueError(f"{route.repository!r} states no reason for its verdict")
+        routes[route.repository] = route
+    return routes
 
 
 @dataclass(frozen=True, slots=True)
@@ -1153,6 +1238,226 @@ def drop_inserts() -> tuple[DropInsert, ...]:
             )
         inserts.append(insert)
     return tuple(inserts)
+
+
+class BonusVerdict(StrEnum):
+    """What one text field of a repository is saying."""
+
+    #: The field states what the row grants.
+    Effect = "Effect"
+    #: The same effect in a shorter wording, for a cramped place on screen.
+    Label = "Label"
+    #: What the row asks of the player, rather than what it gives.
+    Requirement = "Requirement"
+    #: An item or a currency handed over, and not a standing bonus.
+    Reward = "Reward"
+    #: No effect is stated here. A joke, a location hint, engine metadata.
+    Flavour = "Flavour"
+    #: More than one kind of thing in one field.
+    Mixed = "Mixed"
+    #: The rest of another field's sentence.
+    Continuation = "Continuation"
+
+
+class BonusShape(StrEnum):
+    """What form a field states its effect in."""
+
+    #: A sentence for a player -- ``+{% Total Damage``.
+    Prose = "prose"
+    #: The statistic's name and nothing else -- ``Base Damage``. The number is
+    #: in the row's own columns, so a reader needs both.
+    Stat = "stat"
+    #: The game's own machine name -- ``PetDmg``. Never shown to a player, and
+    #: the only evidence in this project that two differently worded bonuses
+    #: are the same bonus.
+    Key = "key"
+    #: Not a statement of an effect in any of the three forms above -- an item
+    #: id, a letter, the game's own filler.
+    NoText = "none"
+
+
+@dataclass(frozen=True, slots=True)
+class BonusField:
+    """One repository field, and what it is saying about the row."""
+
+    repository: str
+    #: The field path within one row, ``[]`` marking a list. The unit is the
+    #: pair and never the repository: `SpecificItemRepo` has ``effect`` at four
+    #: paths and it means three different things across them.
+    path: str
+    verdict: BonusVerdict
+    shape: BonusShape
+    #: Non-empty strings at that path when the entry was written.
+    rows: int
+    #: Of those, how many carried a substitution marker.
+    marked: int
+    reason: str
+
+    @property
+    def states_effect(self) -> bool:
+        """Whether the whole field is a statement of what the row grants."""
+        return self.verdict is BonusVerdict.Effect
+
+    @property
+    def readable(self) -> bool:
+        """Whether a bonus index may read this field at all.
+
+        ``Mixed`` is included and ``Effect`` is not the same as it: a mixed
+        field does state effects, on some of its rows or in half of each string,
+        so refusing it outright loses real bonuses -- the lamp's wishes and the
+        big fish's are both written after a line of flavour and an ``@``. What
+        it costs is certainty, and the matcher pays that by treating anything
+        found in one as weak.
+        """
+        return self.verdict in (BonusVerdict.Effect, BonusVerdict.Mixed)
+
+
+@lru_cache(maxsize=1)
+def bonus_fields() -> dict[tuple[str, str], BonusField]:
+    """Which field of each repository holds the effect, keyed by repository and path.
+
+    A field that carries text and has no entry is unclassified, and the bonus
+    report refuses it rather than reading it: **the obvious field is often
+    flavour** -- a meal's ``description`` is a joke about the food and its
+    effect is in ``bonusText`` -- and the commonest way to publish nonsense here
+    is to sweep every ``description`` in the export and believe the total.
+
+    Raises:
+        ValueError: If an entry is missing a field, or names a verdict or a
+            shape that is not one of the declared ones. A half-written entry
+            would let a field through the guard without anyone having read it.
+    """
+    found: dict[tuple[str, str], BonusField] = {}
+    for entry in load("bonus_fields").get("field", []):
+        field = _bonus_field(entry)
+        found[field.repository, field.path] = field
+    return found
+
+
+def _bonus_field(entry: dict[str, Any]) -> BonusField:
+    """One entry of ``bonus_fields.toml``, checked."""
+    try:
+        verdict = BonusVerdict(str(entry["verdict"]))
+        shape = BonusShape(str(entry["shape"]))
+    except KeyError as missing:
+        raise ValueError(f"A bonus-field entry has no {missing} field: {entry}") from None
+    except ValueError:
+        raise ValueError(
+            f"{entry.get('repository')}.{entry.get('path')} has verdict "
+            f"{entry.get('verdict')!r} and shape {entry.get('shape')!r}; the "
+            f"verdicts are {', '.join(one.value for one in BonusVerdict)} and the "
+            f"shapes are {', '.join(one.value for one in BonusShape)}"
+        ) from None
+    try:
+        field = BonusField(
+            repository=str(entry["repository"]),
+            path=str(entry["path"]),
+            verdict=verdict,
+            shape=shape,
+            rows=int(entry["rows"]),
+            marked=int(entry["marked"]),
+            reason=str(entry["reason"]),
+        )
+    except KeyError as missing:
+        raise ValueError(f"A bonus-field entry has no {missing} field: {entry}") from None
+    if not field.reason.strip():
+        raise ValueError(f"{field.repository}.{field.path} states no reason")
+    return field
+
+
+@dataclass(frozen=True, slots=True)
+class BonusTopic:
+    """One bonus as a player names it, and the words the game uses for it."""
+
+    id: str
+    name: str
+    #: Which of the game's systems the topic belongs to, for ordering a report.
+    group: str
+    #: The game's own machine names for this effect, lower-cased on load so a
+    #: field writing ``basedmg`` and one writing ``BaseDmg`` reach the same
+    #: topic.
+    keys: tuple[str, ...]
+    #: Lower-case substrings, matched against the text with its substitution
+    #: markers removed. Written narrowly: ``shiny`` would put Trapping's Shiny
+    #: Critters on Breeding's Shiny Mob page.
+    phrases: tuple[str, ...]
+    reason: str
+
+
+@lru_cache(maxsize=1)
+def bonus_topics() -> tuple[BonusTopic, ...]:
+    """Every bonus a person has grouped, in the order the file writes them.
+
+    Raises:
+        ValueError: If an entry is missing a field, repeats an id, or carries
+            neither a key nor a phrase. A topic nothing can reach is a page with
+            no rows on it, which reads as a finding about the game and is a
+            finding about this file.
+    """
+    topics: list[BonusTopic] = []
+    seen: set[str] = set()
+    for entry in load("bonus_topics").get("topic", []):
+        try:
+            topic = BonusTopic(
+                id=str(entry["id"]),
+                name=str(entry["name"]),
+                group=str(entry["group"]),
+                keys=tuple(str(key).lower() for key in entry["keys"]),
+                phrases=tuple(str(phrase).lower() for phrase in entry["phrases"]),
+                reason=str(entry["reason"]),
+            )
+        except KeyError as missing:
+            raise ValueError(f"A bonus topic has no {missing} field: {entry}") from None
+        if not topic.keys and not topic.phrases:
+            raise ValueError(f"The topic {topic.id!r} has neither a key nor a phrase")
+        if topic.id in seen:
+            raise ValueError(f"Two topics are called {topic.id!r}")
+        seen.add(topic.id)
+        topics.append(topic)
+    return tuple(topics)
+
+
+@dataclass(frozen=True, slots=True)
+class WikiBonusTab:
+    """One tab of the wiki's own bonus tables, as somebody transcribed it."""
+
+    topic: str
+    page: str
+    tab: str
+    #: When the page was read. The wiki moves and this does not, so a comparison
+    #: is against a stated reading rather than against "the wiki".
+    read: str
+    #: The tab's *Name* column, in the wiki's own wording. Punctuation and the
+    #: word *Shiny* in front of a pet's name are the wiki's, and are left alone;
+    #: the comparison normalises rather than the transcription tidying.
+    entries: tuple[str, ...]
+
+
+@lru_cache(maxsize=1)
+def wiki_bonus_tabs() -> tuple[WikiBonusTab, ...]:
+    """The wiki's bonus tabs, for checking our own index against.
+
+    Raises:
+        ValueError: If an entry is missing a field or lists nothing. An empty
+            tab would read as the wiki having nothing to say, when what it means
+            is that nobody transcribed it.
+    """
+    tabs: list[WikiBonusTab] = []
+    for entry in load("wiki_bonus_tabs").get("tab", []):
+        try:
+            tab = WikiBonusTab(
+                topic=str(entry["topic"]),
+                page=str(entry["page"]),
+                tab=str(entry["tab"]),
+                read=str(entry["read"]),
+                entries=tuple(str(one) for one in entry["entries"]),
+            )
+        except KeyError as missing:
+            raise ValueError(f"A wiki tab has no {missing} field: {entry}") from None
+        if not tab.entries:
+            raise ValueError(f"The wiki tab {tab.tab!r} lists nothing")
+        tabs.append(tab)
+    return tuple(tabs)
 
 
 def forget_everything_read() -> None:
