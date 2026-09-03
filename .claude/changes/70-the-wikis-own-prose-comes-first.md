@@ -374,7 +374,10 @@ would have uploaded the changelog under its slugs.
   thirteen positional parameters and a Cargo result cannot be passed as
   parameters, so `TalentTable/icon` emits the same grid from the stored tab --
   five to a row, driven by `Position`, so a tab of any length lays out the same
-  way. The hand-written template's thirteen slots fit a special tab and not a
+  way. It sits **above** the two-column container rather than inside it, so the
+  talents below still flow in two columns; a `bare=y` call draws none, because
+  its output goes inside the page's own container, and such a page adds one with
+  `iconsonly=y`. The hand-written template's thirteen slots fit a special tab and not a
   class tab's fifteen.
 - **A seventh talent name was spelled wrong**, found by case-checking the
   special talents, which the first sweep had not covered: `Quest KAPOW!`, whose
