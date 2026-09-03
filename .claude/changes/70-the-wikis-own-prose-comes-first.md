@@ -300,3 +300,12 @@ would have uploaded the changelog under its slugs.
   not the limit anybody expects it to be. **Each cost a round of debugging**,
   and `action=parse` -- which renders without saving -- is written down as the
   way to find the next one before a page does.
+- **The upload path is narrowed to the data pages, and the narrowing is
+  enforced rather than remembered.** The bot will eventually send
+  `Module:X/data.json` and nothing else: the module, the store template, the
+  display templates and the notes page are written once by a person and then
+  belong to whoever maintains the wiki. `data_pages.only_data` **refuses** a
+  page that is not a `Module:*/data.json` under the `json` model, stopping the
+  run rather than skipping it -- a page reaching that list is a change somebody
+  made on purpose, and dropping it quietly would hide the decision. Today's
+  three pages already satisfy it; the guard is for the fourth.

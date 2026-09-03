@@ -29,6 +29,7 @@ that is not valid JSON is refused there rather than published broken here.
 from __future__ import annotations
 
 import json
+from collections.abc import Sequence
 from dataclasses import dataclass
 from typing import Any
 
@@ -44,6 +45,10 @@ SHELVED = "Not officially in the game and may never be"
 
 #: The content model a data page is created under.
 JSON_MODEL = "json"
+
+#: What a page this project may send has to be called. The wiki's own
+#: convention for a Lua module's data, and the check below leans on it.
+DATA_SUFFIX = "/data.json"
 
 #: The warning every one of these pages carries. On the page, because a page
 #: that says it elsewhere says it to nobody.
@@ -72,6 +77,34 @@ class DataPage:
             "file": self.filename,
             "contentModel": self.content_model,
         }
+
+
+class NotOurs(ValueError):
+    """A page the bot may not send."""
+
+
+def only_data(pages: Sequence[DataPage]) -> list[DataPage]:
+    """The pages, having checked every one is data rather than presentation.
+
+    **The bot sends JSON and nothing else.** A module, a store template, a
+    display template and a notes page are all written once by a person and then
+    belong to whoever maintains the wiki; a run that overwrote one would undo
+    an editor's work with no record that it had. The data pages are the only
+    ones this project can regenerate, so they are the only ones it may send.
+
+    Raises:
+        NotOurs: If any page is not a ``Module:*/data.json`` under the JSON
+            content model. **Refused rather than skipped**: a page reaching
+            this list is a change somebody made deliberately, and silently
+            dropping it would hide the decision rather than settle it.
+    """
+    for page in pages:
+        if not page.title.endswith(DATA_SUFFIX) or page.content_model != JSON_MODEL:
+            raise NotOurs(
+                f"{page.title!r} is not a {DATA_SUFFIX} page under the "
+                f"{JSON_MODEL!r} model; the bot sends data, not presentation"
+            )
+    return list(pages)
 
 
 def companion_rows(source: Source) -> list[dict[str, Any]]:

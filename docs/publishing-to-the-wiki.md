@@ -168,8 +168,26 @@ urllib.parse.urlencode({
 Check the column count after every Create data. A stale declaration is the
 single most common cause of a page that looks broken.
 
-## What the bot never does
+## What the bot may send
 
-It does not upload. `wiki-data` prints its pages and stops; writing needs
-`--upload` with `--api`, and reading needs no account at all. Every page on the
-wiki today was pasted by a person.
+**The JSON data pages, and nothing else.**
+
+| Page | Bot may send |
+|---|---|
+| `Module:X/data.json` | **yes** — it is regenerated every build |
+| `Module:X`, `Data:X`, `Template:XStore` | no |
+| `Template:XNote`, `Data:X notes` | no — these are editors' |
+| display templates | no |
+
+The data pages are the only ones this project can regenerate. Everything else is
+written once by a person and then belongs to whoever maintains the wiki; a run
+that overwrote one would undo an editor's work with no record that it had.
+
+`data_pages.only_data` enforces this: a page that is not a `Module:*/data.json`
+under the `json` content model **stops the run** rather than being skipped, so a
+page added to the owned list by mistake is a failure and not a silent
+overwrite.
+
+Uploading is still not the default. `wiki-data` prints its pages and stops;
+sending needs `--upload` with `--api`, and reading needs no account at all.
+Every page on the wiki today was pasted by a person.

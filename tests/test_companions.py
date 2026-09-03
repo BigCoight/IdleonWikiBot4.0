@@ -199,3 +199,47 @@ class TestAWeightedBanner:
         # A banner that changed size is a build to look at, not a pool to price
         # with numbers meant for a different one.
         assert self.odds().table([[0], [1]]) == []
+
+
+class TestOnlyDataIsSent:
+    """The bot may send its own JSON and nothing else."""
+
+    def page(self, title: str, model: str = "json"):
+        from idleonwikibot.core.wiki.data_pages import DataPage
+
+        return DataPage(title=title, text="{}", content_model=model)
+
+    def test_a_data_page_is_sent(self) -> None:
+        from idleonwikibot.core.wiki.data_pages import only_data
+
+        assert len(only_data([self.page("Module:Talent/data.json")])) == 1
+
+    @pytest.mark.parametrize(
+        "title,model",
+        [
+            # Presentation, all of it written once by a person and then theirs.
+            ("Template:TalentStore", ""),
+            ("Template:TalentTable/row", ""),
+            ("Module:Talent", ""),
+            ("Data:Talents", ""),
+            ("Data:Talent notes", ""),
+            # The right name under the wrong model is still not a data page.
+            ("Module:Talent/data.json", ""),
+        ],
+    )
+    def test_everything_else_is_refused(self, title: str, model: str) -> None:
+        # Refused rather than skipped: a page reaching this list is a change
+        # somebody made on purpose, and dropping it quietly would hide the
+        # decision instead of settling it.
+        from idleonwikibot.core.wiki.data_pages import NotOurs, only_data
+
+        with pytest.raises(NotOurs):
+            only_data([self.page(title, model)])
+
+    def test_one_bad_page_stops_the_whole_run(self) -> None:
+        from idleonwikibot.core.wiki.data_pages import NotOurs, only_data
+
+        with pytest.raises(NotOurs):
+            only_data(
+                [self.page("Module:Talent/data.json"), self.page("Module:Talent", "")]
+            )

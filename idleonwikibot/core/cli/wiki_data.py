@@ -5,6 +5,12 @@ the handful **the bot owns outright**: created by it, replaced by it, and
 carrying a notice saying so. Today that is the companion data module, which the
 wiki has no equivalent of at all.
 
+**Only the data pages are ever sent.** The module, the store template, the
+display templates and the notes page are written once by a person and then
+belong to whoever maintains the wiki; `data_pages.only_data` refuses anything
+that is not a ``Module:*/data.json``, so a page added to the owned list by
+mistake stops the run rather than overwriting an editor's work.
+
 **The upload is never the default**, as `wiki-upload`'s is not. The pages are
 written to ``exported/<version>/wiki/`` with a manifest giving each one its
 title, and nothing is sent unless the run says ``--upload``.
@@ -39,12 +45,8 @@ def add_parser(subcommands: argparse._SubParsersAction[argparse.ArgumentParser])
         help="Write the data pages this project owns on the wiki, and with "
         "--upload put them there. Prints what it would do and stops otherwise.",
     )
-    write.add_argument(
-        "--version", help="Which build. Omit to use the newest capture."
-    )
-    write.add_argument(
-        "--api", help="The wiki's api.php. Needed only with --upload."
-    )
+    write.add_argument("--version", help="Which build. Omit to use the newest capture.")
+    write.add_argument("--api", help="The wiki's api.php. Needed only with --upload.")
     write.add_argument(
         "--username",
         help="The wiki account. The password is read from the environment and "
@@ -96,10 +98,15 @@ def run_wiki_data(args: argparse.Namespace) -> int:
     if not password:
         return fail(f"no wiki password: set ${upload.PASSWORD_VAR}")
 
+    try:
+        sending = data_pages.only_data(owned)
+    except data_pages.NotOurs as error:
+        return fail(error)
+
     wiki = Wiki(args.api)
     try:
         wiki.log_in(username, password)
-        for page in owned:
+        for page in sending:
             wiki.edit(
                 page.title,
                 page.text,
