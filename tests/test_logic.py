@@ -15,7 +15,13 @@ import pytest
 
 from idleonwikibot.core.extract.locate import find_definitions, parse
 from idleonwikibot.core.logic.annotate import Annotator
-from idleonwikibot.core.logic.dispatch import branches_of, find_branch, logic_functions
+from idleonwikibot.core.logic.dispatch import (
+    Dispatch,
+    branches_of,
+    find_branch,
+    logic_functions,
+    scan,
+)
 from idleonwikibot.core.logic.report import Decipherer
 from idleonwikibot.core.logic.rewrite import Rewriter
 from idleonwikibot.core.logic.rewrite_base import plain_number
@@ -155,6 +161,161 @@ class TestDispatch:
         branch = find_branch(parse(source), source, "F", "A")
         assert branch is not None
         assert branch.params == ("t", "i")
+
+
+def scan_source(js: bytes) -> Dispatch:
+    """Scan one ``_customBlock_D(e)`` body written out in full."""
+    source = b"r._customBlock_D = function (e) {" + js + b"};"
+    definition = next(
+        d for d in find_definitions(parse(source)) if d.name == "_customBlock_D"
+    )
+    return scan(definition, source)
+
+
+class TestTheChainIsFoundInEveryShapeTheBundleWritesIt:
+    """The game's dispatch survives minification in more than one shape.
+
+    Walking only the direct children of the function body finds the first of
+    these and none of the rest, which is how a corpus ends up holding one branch
+    of a function that has twenty-two.
+    """
+
+    def test_a_flat_run_of_ifs_is_every_branch(self) -> None:
+        found = scan_source(b'if ("A" == e) return 1; if ("B" == e) return 2;')
+        assert [b.key for b in found.taken] == ["A", "B"]
+
+    def test_a_chained_else_if_is_a_branch_like_any_other(self) -> None:
+        # Each link of the chain is nested inside the link before it, so none
+        # after the first is a child of the function body at all.
+        found = scan_source(
+            b'if ("A" == e) return 1; else if ("B" == e) return 2; '
+            b'else if ("C" == e) return 3;'
+        )
+        assert [b.key for b in found.taken] == ["A", "B", "C"]
+
+    def test_a_minified_ternary_chain_is_a_branch_like_any_other(self) -> None:
+        # What the minifier makes of a chain whose arms are all values. Nothing
+        # here is an `if` statement, so a walk looking only for those finds none
+        # of it.
+        found = scan_source(b'return "A" == e ? 1 : "B" == e ? 2 : "C" == e ? 3 : 0;')
+        assert [b.key for b in found.taken] == ["A", "B", "C"]
+
+    def test_the_branches_come_back_in_source_order(self) -> None:
+        found = scan_source(
+            b'if ("A" == e) return 1; if ("B" == e) { return "C" == e ? 2 : 3; } '
+            b'else if ("D" == e) return 4;'
+        )
+        assert [b.key for b in found.taken] == ["A", "B", "D"]
+
+    def test_a_key_spelled_twice_keeps_only_its_first_spelling(self) -> None:
+        # The second can never be reached: the first has already returned. A
+        # corpus holding it would carry a rule the game never runs.
+        found = scan_source(b'if ("A" == e) return 1; if ("A" == e) return 2;')
+        assert [b.key for b in found.taken] == ["A"]
+
+    def test_a_nested_functions_parameter_is_not_the_dispatch_key(self) -> None:
+        # The inner function spells its own first parameter `e` too. Its body is
+        # not part of this chain, and reading it as one would invent a branch.
+        found = scan_source(b'x = function (e) { if ("Inner" == e) return 1; };')
+        assert found.taken == []
+
+
+class TestAGuardIsSettledAgainstTheKey:
+    """A branch is taken only where the dispatch key alone decides it runs.
+
+    Anything else is reported with its reason. Recording a guarded branch
+    without its guard would state a conditional rule as an unconditional one,
+    which no later check over the corpus could see.
+    """
+
+    def test_a_prefix_test_on_the_key_is_discharged(self) -> None:
+        found = scan_source(
+            b'if (0 == e.indexOf("Fish")) { if ("FishSpeed" == e) return 1; }'
+        )
+        assert [b.key for b in found.taken] == ["FishSpeed"]
+        assert found.refused == []
+
+    def test_a_substring_test_on_the_key_is_discharged(self) -> None:
+        found = scan_source(
+            b'if (-1 != e.indexOf("Prow")) { if ("ChopProw" == e) return 1; }'
+        )
+        assert [b.key for b in found.taken] == ["ChopProw"]
+
+    def test_a_disjunction_of_key_tests_is_discharged(self) -> None:
+        found = scan_source(
+            b'if ("A" == e || "B" == e) { if ("A" == e) return 1; }'
+        )
+        assert [b.key for b in found.taken] == ["A"]
+
+    def test_the_else_of_a_key_test_is_discharged(self) -> None:
+        # Reaching the `else` means the key was neither of those two, which the
+        # key settles as surely as the `if` side does.
+        found = scan_source(
+            b'if ("A" == e || "B" == e) { return 0; } else { if ("C" == e) return 1; }'
+        )
+        assert [b.key for b in found.taken] == ["C"]
+
+    def test_a_guard_the_key_cannot_settle_refuses_the_branch(self) -> None:
+        found = scan_source(b'if (save.On == 1) { if ("A" == e) return 1; }')
+        assert found.taken == []
+        assert [(r.key, r.reason) for r in found.refused] == [
+            ("A", "guarded by save.On == 1")
+        ]
+
+    def test_a_guard_that_assigns_before_it_tests_refuses_the_branch(self) -> None:
+        # The assignment runs before the branch does. Taking the branch out of
+        # the guard would drop it, and the rule would be quietly wrong rather
+        # than absent.
+        found = scan_source(b'if ((save.N = 0), 0 == e.indexOf("M")) { if ("Mx" == e) return 1; }')
+        assert found.taken == []
+        assert [r.key for r in found.refused] == ["Mx"]
+
+    def test_a_branch_inside_a_loop_refuses(self) -> None:
+        found = scan_source(b'for (i = 0; i < 3; i++) { if ("A" == e) return 1; }')
+        assert found.taken == []
+        assert [r.reason for r in found.refused] == [
+            "inside a loop, which may not reach it"
+        ]
+
+    def test_a_branch_inside_a_condition_is_reported_rather_than_lost(self) -> None:
+        # The game writes chains inside the condition of another `if`, where
+        # they run for their effect. They cannot be taken, and the point of
+        # reaching them at all is that they are named instead of missed.
+        found = scan_source(b'if (("A" == e ? f() : 0), save.On) { return 1; }')
+        assert found.taken == []
+        assert [(r.key, r.reason) for r in found.refused] == [
+            ("A", "inside a condition, evaluated for its effect")
+        ]
+
+    def test_a_refusal_names_the_rule_and_the_reason(self) -> None:
+        found = scan_source(b'if (save.On == 1) { if ("A" == e) return 1; }')
+        assert str(found.refused[0]) == "D.A: guarded by save.On == 1"
+
+
+class TestATernaryArmIsRenderedAsTheReturnItIs:
+    """A ternary arm is an expression; every other rule's body is a statement.
+
+    The arm is the function's value for its key, so it renders with an explicit
+    `return`. Without one these rules reach the page as a bare expression, which
+    the value check's statement half cannot run -- so the corpus would grow while
+    the share of it that anything checks fell.
+    """
+
+    def test_an_arm_is_marked_as_an_expression_and_an_if_body_is_not(self) -> None:
+        found = scan_source(b'if ("A" == e) return 1; return "B" == e ? 2 : 0;')
+        marked = {b.key: b.returns_expression for b in found.taken}
+        assert marked == {"A": False, "B": True}
+
+    def test_an_arm_reaches_the_page_with_its_return(self, tmp_path: Path) -> None:
+        sections = tmp_path / "sections"
+        (sections / "1.0").mkdir(parents=True)
+        source = (
+            b"r._customBlock_Chain = function (e) {"
+            b'return "Plain" == e ? 1 + 2 : "Other" == e ? 4 : 0; };'
+        )
+        decipherer = Decipherer("1.0", bundle=source, sections_root=sections)
+        assert decipherer.decipher("Chain", "Plain").formula == "return 1 + 2"
+        assert decipherer.decipher("Chain", "Other").formula == "return 4"
 
 
 class TestRewrite:
