@@ -1,4 +1,12 @@
-# The changelog nobody counted
+# Task 76 — The changelog nobody counted
+
+**Numbered at merge, 2026-09-03.** Written unnumbered as residue by Task 66, which
+is the rule: a worker finds something real and out of scope, writes it a brief,
+and the architect gives it a number. This is the first one to arrive that way.
+
+The maintainer, 2026-09-03, asking for exactly this: *"a task to reproduce the
+changelog pages that 3.0 had, since those need updating."* That is what section 1
+measures and what the acceptance counts.
 
 Task 66 rendered the wiki's two-column changelog and **compared it against
 nothing**, because nothing asked it to. 3.0 shipped **72 changelog files** and
