@@ -79,13 +79,21 @@ the character or as `&#39;`.
 `{{#if:}}` can test whether a `#cargo_query` returned anything. Nothing else
 works:
 
-- `{{#ifeq:}}` against the value it holds returns false.
+- `{{#ifeq:}}` and `{{#switch:}}` against the value it holds both fail.
 - Inside `[[File:...]]` or `[[Page]]` the link never forms; the markup renders
   as literal text.
 - `{{#vardefine:}}` and `{{#var:}}` do not help.
 
-To use a value, pass it to a template with `format=template`. Cargo hands a
-template its fields as ordinary parameters.
+It does work inside an HTML attribute: `<tr style='background-color:QUERY'>`
+renders correctly.
+
+Two ways to use a value:
+
+- Pass it to a template with `format=template`. Cargo hands a template its
+  fields as ordinary parameters.
+- Store the finished form. `CompanionNotes.ColourValue` holds a CSS value
+  because the colour name cannot be switched on; the row template uses it as it
+  stands.
 
 ### Cargo appends "More..." to a query result
 

@@ -335,3 +335,10 @@ would have uploaded the changelog under its slugs.
 - **Documentation carries the rule, not the story of finding it.** `docs/` and
   the wiki pages' own documentation are rewritten to state constraints and
   instructions, with measurements kept and the process around them dropped.
+- **`{{#switch:}}` fails against a query result too**, which is why a colour
+  override did nothing: the row switched on the stored colour name and always
+  fell to its default. A query result does work inside an HTML attribute, so
+  `CompanionNotes` stores `ColourValue`, a CSS value worked out by the note
+  template from a plain parameter, and the row uses it as it stands. Same
+  shape as `NameKey`: compute the awkward form where it is easy, use it
+  verbatim where it is not.
