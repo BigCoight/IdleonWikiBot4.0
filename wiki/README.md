@@ -113,6 +113,34 @@ position. `Data:NPCNotes` queries them back for review and stores nothing.
 breaks while both exist. `Quests` can be dropped once `Template:Quest` and
 `Template:Quest/head` are retired.
 
+**`Template:QuestTable` already existed** and is transcluded on eight pages.
+The file here replaces it and keeps its interface — `npc=` and an unnamed
+second parameter reading `collapsed` — so those pages keep working untouched.
+
+### Before retiring anything, count the transclusions
+
+| Template | Transcluded on |
+|---|---|
+| `Template:Quest` | 95 pages |
+| `Template:Quest/head` | 137 pages |
+| `Template:quest/row` | 107 pages |
+| `Template:Usedin` | 500+ pages |
+
+`quest/row` is on 107 pages, which is why the new row template reproduces what
+it draws rather than replacing it.
+
+### Deferred: a used-in table of our own
+
+`Template:Usedin` has a quests section, and it is **commented out**. It matched
+an item by looking for `>ItemName<` inside the rendered Requirements cell —
+a substring search against expanded HTML, which breaks on any item whose name
+sits inside another's.
+
+The decision (2026-09-03) is to build a used-in table the way these others are
+built rather than restore that. Nothing here blocks it: the quest rows already
+carry requirements and rewards, and a later run can add the item lists a real
+join needs.
+
 ## Keeping these in step
 
 A copy here is not the wiki. An editor changing a page on the wiki does not

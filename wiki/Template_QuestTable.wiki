@@ -9,12 +9,25 @@
 Draws every quest an NPC offers. Replaces a <code>{{tl|Quest/head}}</code> and
 a run of <code>{{tl|Quest}}</code> calls with one line.
 
+=== This replaces a template of the same name ===
+'''There was already a <code>QuestTable</code>''', querying the old
+<code>Quests</code> table and rendering through
+<code>{{tl|Quest/row}}</code>. It is transcluded on '''eight pages''' — Secrets,
+Post Office, Events/Valenslimes Day, Events/Easter among them — and '''its
+interface is kept exactly''': <code>npc=</code> names the NPC and an unnamed
+second parameter reading <code>collapsed</code> starts the table collapsed. A
+page calling the old one keeps working without being touched.
+
+What changes is where the rows come from: <code>QuestData</code>, filled by the
+bot, rather than <code>Quests</code>, filled by typed calls on NPC pages.
+
 === Usage ===
 On the NPC's own page:
 <pre>{{QuestTable}}</pre>
 
 Somewhere else, or for a page whose title is not the NPC's name:
 <pre>{{QuestTable|npc=Dog Bone}}
+{{QuestTable|npc=Scripticus|collapsed}}
 {{QuestTable|npc=Scripticus|caption=Scripticus's quests|collapsed=y}}</pre>
 
 === Parameters ===
@@ -25,7 +38,7 @@ Somewhere else, or for a page whose title is not the NPC's name:
 |-
 | <code>caption</code> || The table's caption. Defaults to <code>Quest Information for</code> the NPC.
 |-
-| <code>collapsed</code> || Any value starts the table collapsed.
+| <code>collapsed</code>, or an unnamed second parameter reading <code>collapsed</code> || Starts the table collapsed. The unnamed form is the old template's and is kept for the pages that use it.
 |}
 
 === Where each column comes from ===
@@ -37,7 +50,7 @@ quest's number.
 === Dog Bone ===
 The page is <code>Dog Bone (NPC)</code> and the NPC is <code>Dog Bone</code>, so
 that page passes <code>npc=</code>. It is the only one.
-</noinclude><includeonly>{|class="wikitable sortable mw-collapsible {{#if:{{{collapsed|}}}|mw-collapsed}}" style="margin:1em auto;"
+</noinclude><includeonly>{|class="wikitable sortable mw-collapsible {{#if:{{{collapsed|}}}{{#ifeq:{{{2|}}}|collapsed|y}}|mw-collapsed}}" style="margin:1em auto;"
 |+class="nowrap" | {{#if:{{{caption|}}}|{{{caption}}}|Quest Information for {{#if:{{{npc|}}}|{{{npc}}}|{{PAGENAME}}}}}}
 ! Quest Name
 ! Quest Text
