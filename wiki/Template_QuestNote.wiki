@@ -1,0 +1,57 @@
+<noinclude>
+{{MessageBox
+| label = PEOPLE
+| class = info
+| title = Editor-maintained. IdleonWikiBot never writes these.
+| content = The bot supplies a quest's text, requirements and rewards. This supplies what the game does not state.
+}}
+
+Stores one note about one quest, into the '''QuestNotes''' Cargo table.
+
+'''This goes on the NPC's own page''', beside that NPC's quests — which is
+where somebody wanting to add a note would look for one. It is not collected on
+a data page; [[Data:NPCNotes]] lists them all for review by querying them back.
+
+=== Usage ===
+On the NPC's article:
+<pre>{{QuestNote|3|note=Doing the same quest on multiple players doesn't count for this.}}
+{{QuestNote|7|note=Reclaimable from the quest codex if you sold the string.}}</pre>
+
+=== Parameters ===
+{| class="wikitable"
+! Parameter !! Required !! Notes
+|-
+| <code>1</code> or <code>number</code> || yes || '''The quest's number on this page''', counting from one, the same number the table shows.
+|-
+| <code>note</code> || no || Free text, shown in the quest's Notes column.
+|-
+| <code>daily</code> || no || Any value marks the quest daily. The game does not say which are.
+|-
+| <code>npc</code> || no || The NPC, if the note is not on that NPC's own page. Defaults to <code>{{PAGENAME}}</code>.
+|}
+
+=== It renders nothing ===
+A call produces no output. It exists to attach a note to a quest, and the quest
+table draws it — so notes can sit anywhere on the page without disturbing it.
+
+=== Keyed on the number, which is worth knowing ===
+The key is the NPC and the quest's position, because that is what an editor can
+see and type. '''It is a position, not an identity''': if the game ever inserts
+a quest into the middle of an NPC's list rather than appending to it, every note
+after the insertion attaches to the wrong quest.
+
+The game has appended so far — the old wiki's quest counts were low for 23 NPCs
+and never high. Worth checking after a patch that adds quests, all the same.
+
+### Cargo Declare ###
+{{#cargo_declare:_table=QuestNotes
+ |Npc=String
+ |QuestNumber=Integer
+ |Note=Wikitext
+ |Daily=String
+}}</noinclude><includeonly>{{#cargo_store:_table=QuestNotes
+ |Npc={{{npc|{{PAGENAME}}}}}
+ |QuestNumber={{{1|{{{number|}}}}}}
+ |Note={{{note|}}}
+ |Daily={{{daily|}}}
+}}</includeonly>

@@ -531,6 +531,7 @@ def quest_rows(source: Source) -> list[dict[str, Any]]:
             rows.append(
                 {
                     "npc": str(npc_name),
+                    "npcKey": _name_key(str(npc_name)),
                     "name": name,
                     "nameKey": _name_key(name),
                     "internalName": str(quest.internal_name),

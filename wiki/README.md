@@ -88,6 +88,31 @@ alone leaves the page blank. `Template:Gemshop/head` is retired by
 The notes page was built from the table already on `The Tome`, so every link
 and note on it is an editor's, carried across rather than retyped.
 
+## NPC quests
+
+New pages are named in Title Case; the sentence-case ones above predate that
+convention and are expected to move.
+
+| File | Page | Written by |
+|---|---|---|
+| `Template_QuestStore.wiki` | `Template:QuestStore` | a person |
+| `Template_QuestNote.wiki` | `Template:QuestNote` | a person |
+| `Module_Quest.lua` | `Module:Quest` | a person |
+| `Data_Quests.wiki` | `Data:Quests` | a person |
+| `Template_QuestTable.wiki` | `Template:QuestTable` | a person |
+| `Template_QuestTable_Row.wiki` | `Template:QuestTable/Row` | a person |
+| `Data_NPCNotes.wiki` | `Data:NPCNotes` | a person, a view only |
+| `Template_NPCNotes_Row.wiki` | `Template:NPCNotes/Row` | a person |
+
+**Notes are not on a data page.** A quest's note is written on its NPC's own
+article with `{{QuestNote|<number>|note=...}}`, keyed on the NPC and the quest's
+position. `Data:NPCNotes` queries them back for review and stores nothing.
+
+**A new table rather than a replacement.** `QuestData` sits beside the old
+`Quests`, which `Template:Quest` still fills from typed calls, so nothing
+breaks while both exist. `Quests` can be dropped once `Template:Quest` and
+`Template:Quest/head` are retired.
+
 ## Keeping these in step
 
 A copy here is not the wiki. An editor changing a page on the wiki does not

@@ -1,0 +1,45 @@
+{{MessageBox
+| label = PEOPLE
+| class = info
+| title = A view, not a source. Nothing is written here.
+| content = Every note an editor has written about an NPC or one of its quests, gathered from the NPC pages themselves. '''Add a note on the NPC's own page''', not here — see [[Template:QuestNote]].
+}}
+
+Notes live beside the thing they describe, on the NPC's article, because that
+is where somebody wanting to add one looks. That costs the one thing a single
+notes page gave: a way to see them all at once. This page is that view, built
+by querying the notes back out.
+
+Nothing on this page is stored. Editing it changes no note.
+
+== Quest notes ==
+
+{| class="wikitable sortable"
+! NPC !! Quest !! Note !! Daily
+{{#cargo_query:tables=QuestNotes,QuestData
+|join on=QuestNotes.Npc=QuestData.Npc AND QuestNotes.QuestNumber=QuestData.QuestNumber
+|fields=QuestNotes.Npc=Npc,QuestData.Name=Quest,QuestNotes.Note=Note,QuestNotes.Daily=Daily
+|order by=QuestNotes.Npc,QuestNotes.QuestNumber
+|limit=500
+|format=template
+|template=NPCNotes/Row
+|named args=yes
+}}
+|}
+
+== Every note, joined or not ==
+
+'''Cargo's <code>join on</code> is an inner join''', so a note whose number
+names no quest on that NPC is missing from the table above and missing
+silently. That happens if the number is wrong, or if the game changed what an
+NPC offers and the note slipped.
+
+This second table asks the notes table alone, so every note is in it. A note
+here that is not above is one to look at.
+
+{{#cargo_query:tables=QuestNotes
+|fields=Npc,QuestNumber=Number,Note,Daily
+|order by=Npc,QuestNumber
+|limit=500
+|format=table
+}}

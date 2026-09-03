@@ -1,0 +1,66 @@
+<noinclude>
+{{MessageBox
+| label = BOT
+| class = warn
+| title = This template is part of a generated pipeline.
+| content = Its parameters match the data [[Module:Quest/data.json]] holds, which IdleonWikiBot writes from the game's own files. Changing a parameter here without changing the bot breaks the '''QuestData''' table.
+}}
+
+Declares and fills the '''QuestData''' Cargo table. [[Data:Quests]] calls it
+once per quest, reading the bot's data module.
+
+'''Do not call this by hand on an article.''' A row stored from anywhere else is
+a duplicate the queries cannot tell from a real one.
+
+After creating or changing the declaration below, run '''Create data''' for the
+QuestData table — a declaration alone does not build the table. That wiki's
+[[Special:CargoTables]] currently errors, so use
+[[Special:RecreateCargoData/QuestStore]] directly.
+
+=== Why this is not the Quests table ===
+The old <code>Quests</code> table is declared and filled by
+[[Template:Quest]], one row per typed call on an NPC's page. This is a second
+table rather than a replacement so that '''nothing breaks while both exist''':
+every page still querying <code>Quests</code> keeps working, and that table can
+be dropped once [[Template:Quest]] is retired.
+
+=== What the bot supplies and what it does not ===
+346 quests across 94 NPCs, and against the old table the requirements and the
+consumed flag agree on every one of them. <code>AccountWide</code> and
+<code>Reclaimable</code> are the game's too — 95 quests are named in
+<code>AccountWideQuests</code> and 40 in <code>QuestsToRECLAIM</code>.
+
+'''Notes and the daily flag are not here.''' Neither is in the game. Notes are
+written on the NPC's own page through [[Template:QuestNote]], which is where
+somebody wanting to add one would look.
+
+### Cargo Declare ###
+{{#cargo_declare:_table=QuestData
+ |Npc=String
+ |NpcKey=String
+ |Name=String
+ |NameKey=String
+ |InternalName=String
+ |QuestNumber=Integer
+ |Text=Wikitext
+ |Difficulty=Integer
+ |Requirements=Wikitext
+ |Consumed=String
+ |Rewards=Wikitext
+ |AccountWide=String
+ |Reclaimable=String
+}}</noinclude><includeonly>{{#cargo_store:_table=QuestData
+ |Npc={{{npc|}}}
+ |NpcKey={{{npcKey|}}}
+ |Name={{{name|}}}
+ |NameKey={{{nameKey|}}}
+ |InternalName={{{internal|}}}
+ |QuestNumber={{{number|}}}
+ |Text={{{text|}}}
+ |Difficulty={{{difficulty|}}}
+ |Requirements={{{requirements|}}}
+ |Consumed={{{consumed|}}}
+ |Rewards={{{rewards|}}}
+ |AccountWide={{{accountWide|}}}
+ |Reclaimable={{{reclaimable|}}}
+}}</includeonly>

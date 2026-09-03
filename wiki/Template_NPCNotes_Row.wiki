@@ -1,0 +1,13 @@
+<noinclude>
+One row of the review table on [[Data:NPCNotes]], called by its Cargo query.
+Presentation only; safe to edit.
+
+Emits <code><nowiki><tr></nowiki></code> rather than <code>{{!}}-</code>:
+Cargo joins <code>format=template</code> results without putting each on its own
+line, and a row separator only counts at the start of one.
+</noinclude><includeonly><tr>
+<td>[[{{{Npc|}}}]]</td>
+<td>{{{Quest|}}}</td>
+<td>{{{Note|}}}</td>
+<td>{{#if:{{{Daily|}}}|[[File:Daily icon.png|link=]]}}</td>
+</tr></includeonly>
