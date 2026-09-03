@@ -309,3 +309,11 @@ would have uploaded the changelog under its slugs.
   run rather than skipping it -- a page reaching that list is a change somebody
   made on purpose, and dropping it quietly would hide the decision. Today's
   three pages already satisfy it; the guard is for the fourth.
+- **A Cargo query's result is a strip marker rather than text**, which is two
+  more traps written down. `{{#if:}}` can test it; `{{#ifeq:}}` against the
+  value it plainly holds returns false, and inside `[[File:...]]` the link
+  never forms and the markup renders as literal text. A value has to be handed
+  to a template with `format=template`, which delivers it as an ordinary
+  parameter. And every single-value query needs `more results text=`, or the
+  value arrives with a **More...** link stuck to it -- which is what put
+  `[[File:World 7 Embargo.gif` on the page as text.

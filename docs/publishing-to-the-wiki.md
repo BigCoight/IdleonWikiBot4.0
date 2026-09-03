@@ -80,6 +80,27 @@ fragile: a value reaching a template may arrive as the character **or** as
 `Error: The SQL function "LENGTH()" is not allowed.` Test for a sentinel value
 (`Page='*'`) rather than for an empty string.
 
+### A query result is a strip marker, not text
+
+`{{#if:}}` can test whether a `#cargo_query` returned anything. Nothing else
+about the value works:
+
+- `{{#ifeq:}}` against the value it plainly contains returns false.
+- Placed inside `[[File:...]]` or `[[Page]]`, **the link never forms** and the
+  markup renders as literal text.
+- Storing it with `{{#vardefine:}}` and reading it back does not help.
+
+To use a value, pass it to a template with `format=template`. Cargo hands a
+template its fields as ordinary parameters, which behave normally —
+`Template:Talent` builds `[[File:{{{name}}}.png]]` from one and the icons
+render.
+
+### Cargo appends "More..." to a query result
+
+Every `#cargo_query` used for a single value needs `more results text=`.
+Without it the value arrives with a **More...** link stuck to the end, which
+inside link syntax splits the link.
+
 ### `join on` is an inner join
 
 Joining an optional table drops every row without a match — **389 of 485** tab
