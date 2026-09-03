@@ -1,0 +1,1483 @@
+# Which field of a repository holds the effect, and which holds a joke.
+#
+# A hundred and three of the exported repositories carry a text field that could
+# be describing what a row grants, spread over 155 (repository, field) pairs.
+# Reading the obvious one is wrong often enough to matter:
+# a meal's `description` is "Do I smell gratitude?" and its effect is in
+# `bonusText`, while a bubble has no flavour field at all and its `description`
+# *is* the effect. Fifty-two repositories have a description and no bonus or
+# effect field beside it, and only reading them says which kind they are.
+#
+# So every candidate field is written down here with a verdict, and anything
+# building a bonus index may only read a field marked `Effect`. A field nothing
+# has classified is refused rather than assumed harmless -- an unclassified
+# field is one nobody has read, which is exactly the state this file exists to
+# end.
+#
+# ## The verdicts
+#
+#   Effect        the field states what the row grants
+#   Label         the same effect in a shorter wording, for a cramped place
+#   Requirement   what the row asks of the player, not what it gives
+#   Reward        an item or currency handed over, not a standing bonus
+#   Flavour       no effect is stated here; the reason says what is
+#   Mixed         more than one kind of thing in one field; the reason says which
+#   Continuation  the rest of another field's sentence; the reason names it
+#
+# ## The shapes
+#
+#   prose   a sentence for a player -- "+{% Total Damage"
+#   stat    the statistic's name and nothing else -- "Base Damage", "% DROP RATE"
+#   key     the game's own machine name -- "PetDmg", "BaseDmg"
+#   none    not a statement of an effect -- an identifier, a letter, a filler
+#
+# **`shape` is not a second guess at `verdict`.** A `stat` field states the
+# effect as surely as a `prose` one does; what differs is that its number lives
+# in the row's own columns. A `key` field is the game handing over its own
+# vocabulary, and is the only evidence in this project that two differently
+# worded bonuses are the same bonus.
+#
+# ## What an entry needs
+#
+#   [[field]]
+#   repository = "MealRepo"
+#   path       = "bonusText"     # the field path within one row, `[]` for a list
+#   verdict    = "Effect"
+#   shape      = "prose"
+#   rows       = 74              # non-empty strings at that path, on 1.20d
+#   marked     = 74              # of those, carrying a substitution marker
+#   reason     = "..."           # one line, about the field and not the repository
+#
+# **The reason has to be about the field.** "It is a food table" says nothing;
+# "a joke about the food; the effect is in `bonusText` beside it" can be checked
+# against the row in front of you.
+#
+# ## The markers, which are wider than they look
+#
+# The game substitutes a computed number at `{`, and at `}`, `$`, `^`, `~`, `[`
+# and `]` for the second and later ones. `@` is a line break and `&` is one in
+# `AchievementRepo`; neither is a value. Counting `{` alone finds 4,710 strings
+# and misses `PetUpgradeRepo.boostEffect` entirely, which is twelve bonuses
+# written with `}`.
+#
+# ## The traps this file is mostly made of
+#
+# **An unmarked field can still be the effect.** `BribeRepo.desc` writes its
+# numbers out -- "All stamps cost 5% less coins to upgrade" -- and `ArenaBonusRepo`
+# shouts them in capitals. Sorting by whether a marker is present classifies both
+# as flavour.
+#
+# **One field name means four things inside one repository.** `SpecificItemRepo`
+# has `effect` at four paths: `cardData.effect` is a sentence, `stampData.effect`
+# is a machine key, `statueData.effect` is a statistic's name, and
+# `goldenFoodData.effect` is a sentence marked with `[`. That is why the unit
+# here is the pair and never the repository.
+#
+# **Two repositories publish the same text twice.** `TalentRepo.detail.*` repeats
+# `TalentDetailRepo`, and `FeatherRepo.bonus1`/`bonus2` repeats
+# `OrionUpgradeRepo.bonus`/`description`. Both are recorded, so a count of rows
+# across this file is not a count of bonuses in the game.
+#
+# **The game ships its own filler and it reads like data.** `WeeklyShopRepo`
+# says `filler` in all 21 rows and `ResearchGridBonusRepo` says `desc` in 183 of
+# 240. These are marked `Effect` where the rest of the field is one; the empty
+# rows are the reader's problem to drop, not evidence that the field is flavour.
+#
+# WRITTEN BY CODE: no. The sweep reads this and never writes it. What a
+# regeneration would have to do instead is refuse to read a field nobody has
+# classified, which is what it does.
+
+[[field]]
+repository = "ArcadeBonusRepo"
+path = "effect"
+verdict = "Effect"
+shape = "prose"
+rows = 72
+marked = 72
+reason = "what the ball upgrade grants"
+
+[[field]]
+repository = "ArcadeBonusRepo"
+path = "lvlUpText"
+verdict = "Label"
+shape = "prose"
+rows = 72
+marked = 71
+reason = "the same bonus abbreviated for the level-up popup -- `+{ Dmg` against `+{ Base Damage`"
+
+[[field]]
+repository = "CardRepo"
+path = "effect"
+verdict = "Effect"
+shape = "prose"
+rows = 273
+marked = 273
+reason = "the card's bonus, one line, at the card's own star level"
+
+[[field]]
+repository = "CardSetRepo"
+path = "bonus"
+verdict = "Effect"
+shape = "prose"
+rows = 13
+marked = 13
+reason = "the bonus for holding the whole set"
+
+[[field]]
+repository = "DungeonEnhancementRepo"
+path = "effect"
+verdict = "Effect"
+shape = "stat"
+rows = 14
+marked = 0
+reason = "names the statistic and its unit; the number is the row's own columns"
+
+[[field]]
+repository = "DungeonItemRepo"
+path = "bonus"
+verdict = "Effect"
+shape = "key"
+rows = 48
+marked = 0
+reason = "the game's machine name for the item's bonus -- `maxHp`, `baseDmg2`"
+
+[[field]]
+repository = "DungeonItemRepo"
+path = "description"
+verdict = "Effect"
+shape = "prose"
+rows = 48
+marked = 42
+reason = "the same bonus written out for the player"
+
+[[field]]
+repository = "DungeonItemRepo"
+path = "levelText"
+verdict = "Label"
+shape = "prose"
+rows = 48
+marked = 48
+reason = "what the next level adds, shown while upgrading"
+
+[[field]]
+repository = "DungeonPassiveRepo"
+path = "passives[].effect"
+verdict = "Effect"
+shape = "stat"
+rows = 16
+marked = 0
+reason = "names the statistic; the number is the passive's own columns"
+
+[[field]]
+repository = "DungeonTraitRepo"
+path = "traits[]"
+verdict = "Effect"
+shape = "prose"
+rows = 28
+marked = 2
+reason = "one line per trait the rank grants"
+
+[[field]]
+repository = "FlurboShopRepo"
+path = "description"
+verdict = "Reward"
+shape = "prose"
+rows = 15
+marked = 0
+reason = "what the purchase hands over, which is an item and not a standing bonus"
+
+[[field]]
+repository = "KeychainBonusRepo"
+path = "bonuses[].bonus"
+verdict = "Effect"
+shape = "stat"
+rows = 29
+marked = 0
+reason = "names the statistic; the roll supplies the number"
+
+[[field]]
+repository = "SpecificItemRepo"
+path = "bonus"
+verdict = "Effect"
+shape = "prose"
+rows = 160
+marked = 128
+reason = "the item's own bonus line, stamps and obols alike"
+
+[[field]]
+repository = "SpecificItemRepo"
+path = "cardData.effect"
+verdict = "Effect"
+shape = "prose"
+rows = 273
+marked = 273
+reason = "the card's bonus, the same text `CardRepo` carries"
+
+[[field]]
+repository = "SpecificItemRepo"
+path = "description"
+verdict = "Flavour"
+shape = "prose"
+rows = 1010
+marked = 6
+reason = "the item's shop and inventory text; six of 1,010 carry a marker and five of those are golden foods, whose effect is in `goldenFoodData.effect` beside it"
+
+[[field]]
+repository = "SpecificItemRepo"
+path = "goldenFoodData.effect"
+verdict = "Effect"
+shape = "prose"
+rows = 17
+marked = 17
+reason = "what the golden food grants, with `[` as its marker"
+
+[[field]]
+repository = "SpecificItemRepo"
+path = "stampData.effect"
+verdict = "Effect"
+shape = "key"
+rows = 128
+marked = 0
+reason = "the game's machine name for the stamp's bonus -- `BaseDmg`, `PctDmg`"
+
+[[field]]
+repository = "SpecificItemRepo"
+path = "stampData.upgradeText"
+verdict = "Effect"
+shape = "prose"
+rows = 128
+marked = 128
+reason = "the stamp's bonus written out, `{}` where the two numbers go"
+
+[[field]]
+repository = "SpecificItemRepo"
+path = "statueData.effect"
+verdict = "Effect"
+shape = "stat"
+rows = 32
+marked = 0
+reason = "names the statistic, `%@` marking a percentage"
+
+[[field]]
+repository = "StampBonusIndexRepo"
+path = "bonus"
+verdict = "Effect"
+shape = "key"
+rows = 105
+marked = 0
+reason = "the stamp bonus vocabulary, one key per numbered bonus"
+
+[[field]]
+repository = "StampDescriptionRepo"
+path = "descriptions[]"
+verdict = "Effect"
+shape = "prose"
+rows = 128
+marked = 128
+reason = "the stamp bonus written out, in step with `StampBonusIndexRepo`"
+
+[[field]]
+repository = "StatueRepo"
+path = "effect"
+verdict = "Effect"
+shape = "stat"
+rows = 32
+marked = 0
+reason = "names the statistic, `%@` marking a percentage"
+
+[[field]]
+repository = "AchievementRepo"
+path = "description"
+verdict = "Requirement"
+shape = "prose"
+rows = 268
+marked = 1
+reason = "what you must do to earn it, not what it gives"
+
+[[field]]
+repository = "AchievementRepo"
+path = "rewards"
+verdict = "Mixed"
+shape = "prose"
+rows = 268
+marked = 117
+reason = "gems and candy on most rows; 117 state a standing bonus, `&` separating the lines"
+
+[[field]]
+repository = "BehaviourRepo"
+path = "description"
+verdict = "Flavour"
+shape = "none"
+rows = 224
+marked = 0
+reason = "Stencyl's own event-group labels -- `Scene Specific Events` -- and nothing about the game"
+
+[[field]]
+repository = "CardBonusRepo"
+path = "bonus"
+verdict = "Effect"
+shape = "prose"
+rows = 101
+marked = 100
+reason = "the numbered card bonus this id stands for"
+
+[[field]]
+repository = "CardSetBonusRepo"
+path = "bonus"
+verdict = "Effect"
+shape = "prose"
+rows = 13
+marked = 13
+reason = "the numbered card-set bonus this id stands for"
+
+[[field]]
+repository = "EtcBonusRepo"
+path = "bonus"
+verdict = "Effect"
+shape = "stat"
+rows = 107
+marked = 0
+reason = "names the statistic in capitals; the number is the row's own columns"
+
+[[field]]
+repository = "CompanionRepo"
+path = "desc"
+verdict = "Effect"
+shape = "prose"
+rows = 174
+marked = 30
+reason = "what the companion grants"
+
+[[field]]
+repository = "CompanionRepo"
+path = "desc2"
+verdict = "Effect"
+shape = "prose"
+rows = 174
+marked = 30
+reason = "the same companion's bonus at its higher tier, not a second field about the first"
+
+[[field]]
+repository = "CompassUpgradeRepo"
+path = "description"
+verdict = "Effect"
+shape = "prose"
+rows = 173
+marked = 152
+reason = "what the upgrade grants or unlocks"
+
+[[field]]
+repository = "ConstellationRepo"
+path = "requirement"
+verdict = "Requirement"
+shape = "prose"
+rows = 49
+marked = 49
+reason = "what unlocks the star, with its own progress counter"
+
+[[field]]
+repository = "DreamUpgradeRepo"
+path = "upgrade"
+verdict = "Effect"
+shape = "prose"
+rows = 14
+marked = 10
+reason = "what completing the dream grants"
+
+[[field]]
+repository = "EquipmentSetRepo"
+path = "description"
+verdict = "Effect"
+shape = "prose"
+rows = 19
+marked = 19
+reason = "the bonus for wearing the whole set"
+
+[[field]]
+repository = "EquipmentSetRepo"
+path = "descriptionWide"
+verdict = "Label"
+shape = "prose"
+rows = 19
+marked = 19
+reason = "the same line laid out for a wider box; identical to `description` in all 19 rows"
+
+[[field]]
+repository = "GameClassRepo"
+path = "familyBonus"
+verdict = "Effect"
+shape = "prose"
+rows = 29
+marked = 14
+reason = "the class's family bonus, `NO FAMILY BONUS` where it has none"
+
+[[field]]
+repository = "GemShopRepo"
+path = "description"
+verdict = "Mixed"
+shape = "prose"
+rows = 104
+marked = 0
+reason = "what the purchase does: an item on some rows, a standing bonus on others, and prose in both"
+
+[[field]]
+repository = "GrimoireUpgradeRepo"
+path = "description"
+verdict = "Effect"
+shape = "prose"
+rows = 53
+marked = 51
+reason = "what the grimoire upgrade grants"
+
+[[field]]
+repository = "GuildBonusRepo"
+path = "bonus"
+verdict = "Effect"
+shape = "prose"
+rows = 18
+marked = 18
+reason = "the guild bonus at its current level"
+
+[[field]]
+repository = "RandoListo2Repo"
+path = "elements[]"
+verdict = "Mixed"
+shape = "prose"
+rows = 150
+marked = 29
+reason = "one row per unrelated list; the gaming plants state their effect, the rest are names and numbers"
+
+[[field]]
+repository = "RandoListRepo"
+path = "elements[]"
+verdict = "Mixed"
+shape = "prose"
+rows = 2309
+marked = 40
+reason = "a hundred unrelated lists; 39 of the 40 marked strings are the row `shiny_bonus`, which is the shiny pet bonus text with underscores for spaces"
+
+[[field]]
+repository = "SkullShopRepo"
+path = "description"
+verdict = "Reward"
+shape = "prose"
+rows = 20
+marked = 7
+reason = "what the purchase drops on the floor for you"
+
+[[field]]
+repository = "TaskDescriptionRepo"
+path = "description"
+verdict = "Requirement"
+shape = "prose"
+rows = 113
+marked = 89
+reason = "what the task asks for, counted against `{`"
+
+[[field]]
+repository = "TaskDescriptionRepo"
+path = "secondLine"
+verdict = "Flavour"
+shape = "prose"
+rows = 113
+marked = 1
+reason = "two numbers and then a joke, shown when the task completes"
+
+[[field]]
+repository = "TaskShopDescRepo"
+path = "description1"
+verdict = "Effect"
+shape = "prose"
+rows = 43
+marked = 37
+reason = "what the purchase grants, in the first of two lines"
+
+[[field]]
+repository = "TaskShopDescRepo"
+path = "description2"
+verdict = "Continuation"
+shape = "prose"
+rows = 42
+marked = 0
+reason = "the rest of `description1`'s sentence; the game breaks the line, the sentence is one"
+
+[[field]]
+repository = "TesseractUpgradeRepo"
+path = "description"
+verdict = "Effect"
+shape = "prose"
+rows = 60
+marked = 54
+reason = "what the tesseract upgrade grants"
+
+[[field]]
+repository = "TomeRepo"
+path = "description"
+verdict = "Flavour"
+shape = "prose"
+rows = 121
+marked = 1
+reason = "explains how the tome scores; `filler` on most rows"
+
+[[field]]
+repository = "UpgradeVaultRepo"
+path = "description"
+verdict = "Effect"
+shape = "prose"
+rows = 90
+marked = 85
+reason = "what the vault upgrade grants"
+
+[[field]]
+repository = "UpgradeVaultRepo"
+path = "description2"
+verdict = "Label"
+shape = "prose"
+rows = 57
+marked = 12
+reason = "the caption for the running total the game prints; empty on 33 of the 90"
+
+[[field]]
+repository = "WeeklyActionRepo"
+path = "description"
+verdict = "Effect"
+shape = "prose"
+rows = 22
+marked = 17
+reason = "what the action does in the boss fight"
+
+[[field]]
+repository = "WeeklyShopRepo"
+path = "description"
+verdict = "Flavour"
+shape = "none"
+rows = 21
+marked = 0
+reason = "`filler` in all 21 rows; the game ships no text for this shop"
+
+[[field]]
+repository = "WeeklyTaskRepo"
+path = "desc"
+verdict = "Flavour"
+shape = "prose"
+rows = 25
+marked = 0
+reason = "the scene-setting line above the requirement"
+
+[[field]]
+repository = "WeeklyTaskRepo"
+path = "requirement"
+verdict = "Requirement"
+shape = "prose"
+rows = 25
+marked = 25
+reason = "the skill level the task asks for"
+
+[[field]]
+repository = "NpcRepo"
+path = "dialogue[].text"
+verdict = "Flavour"
+shape = "prose"
+rows = 1543
+marked = 2
+reason = "what the NPC says"
+
+[[field]]
+repository = "NpcRepo"
+path = "quests[].customRequirements[].description"
+verdict = "Requirement"
+shape = "prose"
+rows = 302
+marked = 0
+reason = "the label on a quest's counter -- `Poops Defeated:`"
+
+[[field]]
+repository = "NpcRepo"
+path = "quests[].text"
+verdict = "Flavour"
+shape = "prose"
+rows = 339
+marked = 0
+reason = "the quest's dialogue"
+
+[[field]]
+repository = "TalentDetailRepo"
+path = "bonus"
+verdict = "Label"
+shape = "prose"
+rows = 383
+marked = 364
+reason = "the talent's bonus in the short form the tree shows -- `+{ HP`"
+
+[[field]]
+repository = "TalentDetailRepo"
+path = "description"
+verdict = "Effect"
+shape = "prose"
+rows = 383
+marked = 380
+reason = "the talent's bonus written out"
+
+[[field]]
+repository = "TalentEnhancementRepo"
+path = "description"
+verdict = "Effect"
+shape = "prose"
+rows = 11
+marked = 2
+reason = "what the enhancement adds to the talent it names"
+
+[[field]]
+repository = "TalentRepo"
+path = "detail.bonus"
+verdict = "Label"
+shape = "prose"
+rows = 383
+marked = 364
+reason = "the same short form `TalentDetailRepo` carries, nested under the talent"
+
+[[field]]
+repository = "TalentRepo"
+path = "detail.description"
+verdict = "Effect"
+shape = "prose"
+rows = 383
+marked = 380
+reason = "the same written-out bonus `TalentDetailRepo` carries, nested under the talent"
+
+[[field]]
+repository = "TalentRepo"
+path = "enhancement"
+verdict = "Effect"
+shape = "prose"
+rows = 11
+marked = 2
+reason = "the same text `TalentEnhancementRepo` carries, on the eleven talents that have one"
+
+[[field]]
+repository = "BribeRepo"
+path = "desc"
+verdict = "Effect"
+shape = "prose"
+rows = 41
+marked = 0
+reason = "what the bribe grants, with its numbers written out rather than marked"
+
+[[field]]
+repository = "FeatherRepo"
+path = "bonus1"
+verdict = "Label"
+shape = "prose"
+rows = 29
+marked = 20
+reason = "the upgrade's effect in the short form the button shows -- `{/sec`"
+
+[[field]]
+repository = "FeatherRepo"
+path = "bonus2"
+verdict = "Effect"
+shape = "prose"
+rows = 29
+marked = 20
+reason = "the upgrade's effect written out"
+
+[[field]]
+repository = "BubbleRepo"
+path = "bonusKey"
+verdict = "Effect"
+shape = "key"
+rows = 232
+marked = 0
+reason = "the game's machine name for the bubble's bonus; `0` and `1` on the two rows that have none"
+
+[[field]]
+repository = "BubbleRepo"
+path = "description"
+verdict = "Effect"
+shape = "prose"
+rows = 232
+marked = 219
+reason = "the bubble's bonus; this repository has no flavour field at all"
+
+[[field]]
+repository = "PostOfficeUpgradesRepo"
+path = "bonuses[].bonus"
+verdict = "Effect"
+shape = "stat"
+rows = 72
+marked = 0
+reason = "names the statistic; `x1` and `x2` supply the number"
+
+[[field]]
+repository = "PostOfficeUpgradesRepo"
+path = "bonuses[].bonusKey"
+verdict = "Effect"
+shape = "key"
+rows = 72
+marked = 0
+reason = "a machine name on some rows and a slot id -- `12a`, `13b` -- on most; the id says which box, not which bonus"
+
+[[field]]
+repository = "SigilRepo"
+path = "desc"
+verdict = "Effect"
+shape = "prose"
+rows = 24
+marked = 24
+reason = "what the sigil boosts"
+
+[[field]]
+repository = "AtomColliderRepo"
+path = "desc"
+verdict = "Effect"
+shape = "prose"
+rows = 15
+marked = 15
+reason = "what the atom upgrade grants"
+
+[[field]]
+repository = "BuildingRepo"
+path = "bonus"
+verdict = "Effect"
+shape = "prose"
+rows = 27
+marked = 27
+reason = "what the tower grants at its current level"
+
+[[field]]
+repository = "BuildingRepo"
+path = "description"
+verdict = "Flavour"
+shape = "prose"
+rows = 27
+marked = 0
+reason = "what the tower is for, in the game's own voice"
+
+[[field]]
+repository = "PrayerRepo"
+path = "bonus"
+verdict = "Effect"
+shape = "prose"
+rows = 19
+marked = 17
+reason = "the prayer's bonus"
+
+[[field]]
+repository = "PrayerRepo"
+path = "curse"
+verdict = "Effect"
+shape = "prose"
+rows = 19
+marked = 16
+reason = "the prayer's cost, stated the same way as its bonus and just as real"
+
+[[field]]
+repository = "SaltLickRepo"
+path = "desc"
+verdict = "Effect"
+shape = "prose"
+rows = 6
+marked = 6
+reason = "what the salt lick upgrade grants"
+
+[[field]]
+repository = "ShrineRepo"
+path = "desc"
+verdict = "Effect"
+shape = "prose"
+rows = 9
+marked = 9
+reason = "what the shrine boosts, with its AFK line after `@`"
+
+[[field]]
+repository = "ArenaBonusRepo"
+path = "description"
+verdict = "Effect"
+shape = "prose"
+rows = 16
+marked = 0
+reason = "what the arena rank unlocks or multiplies, in capitals and with literal numbers"
+
+[[field]]
+repository = "ChipRepo"
+path = "bonus"
+verdict = "Effect"
+shape = "prose"
+rows = 22
+marked = 16
+reason = "what the chip grants"
+
+[[field]]
+repository = "ChipRepo"
+path = "description"
+verdict = "Label"
+shape = "prose"
+rows = 22
+marked = 0
+reason = "the same bonus named without its number -- `Boosts total defence`"
+
+[[field]]
+repository = "JewelRepo"
+path = "description"
+verdict = "Label"
+shape = "prose"
+rows = 24
+marked = 0
+reason = "the same effect named without its number -- `Boosts Meal Cooking speed`"
+
+[[field]]
+repository = "JewelRepo"
+path = "effect"
+verdict = "Effect"
+shape = "prose"
+rows = 24
+marked = 24
+reason = "what the jewel grants when it is on"
+
+[[field]]
+repository = "LabBonusRepo"
+path = "description"
+verdict = "Effect"
+shape = "prose"
+rows = 18
+marked = 3
+reason = "what the mainframe bonus grants, with its numbers written out"
+
+[[field]]
+repository = "MealRepo"
+path = "bonusKey"
+verdict = "Effect"
+shape = "key"
+rows = 74
+marked = 0
+reason = "the game's machine name for the meal's bonus -- `PetDmg` where the text says Mob"
+
+[[field]]
+repository = "MealRepo"
+path = "bonusText"
+verdict = "Effect"
+shape = "prose"
+rows = 74
+marked = 74
+reason = "the meal's bonus per level"
+
+[[field]]
+repository = "MealRepo"
+path = "description"
+verdict = "Flavour"
+shape = "prose"
+rows = 74
+marked = 0
+reason = "a joke about the food; the effect is in `bonusText` beside it"
+
+[[field]]
+repository = "PetGeneRepo"
+path = "description"
+verdict = "Effect"
+shape = "prose"
+rows = 34
+marked = 0
+reason = "what the genetic ability does in an arena fight"
+
+[[field]]
+repository = "PetGeneRepo"
+path = "upperLetter"
+verdict = "Flavour"
+shape = "none"
+rows = 34
+marked = 2
+reason = "the gene's letter, A to Z; an identifier and not text"
+
+[[field]]
+repository = "PetRepo"
+path = "shinyBonus.description"
+verdict = "Effect"
+shape = "prose"
+rows = 68
+marked = 68
+reason = "what the shiny form of this pet grants per level"
+
+[[field]]
+repository = "PetUpgradeRepo"
+path = "boostEffect"
+verdict = "Effect"
+shape = "prose"
+rows = 12
+marked = 12
+reason = "what gene-boosting this upgrade does"
+
+[[field]]
+repository = "PetUpgradeRepo"
+path = "description"
+verdict = "Effect"
+shape = "prose"
+rows = 13
+marked = 0
+reason = "what the upgrade grants; the first row is a note to the player and states nothing, which is filler and not a second kind of thing"
+
+[[field]]
+repository = "RiftTaskRepo"
+path = "description"
+verdict = "Requirement"
+shape = "prose"
+rows = 16
+marked = 15
+reason = "what the rift asks for, with its progress counter"
+
+[[field]]
+repository = "ArtifactRepo"
+path = "bonus"
+verdict = "Effect"
+shape = "prose"
+rows = 41
+marked = 23
+reason = "what the artifact grants, at whichever tier it is"
+
+[[field]]
+repository = "CaptainBonusRepo"
+path = "bonus"
+verdict = "Effect"
+shape = "prose"
+rows = 5
+marked = 5
+reason = "what the captain's trait grants"
+
+[[field]]
+repository = "DivinityStyleRepo"
+path = "desc"
+verdict = "Mixed"
+shape = "prose"
+rows = 8
+marked = 0
+reason = "a line of flavour, then `@`, then what the style gives per hour"
+
+[[field]]
+repository = "GamingBoxRepo"
+path = "desc"
+verdict = "Flavour"
+shape = "prose"
+rows = 10
+marked = 0
+reason = "a riddle about the item inside; the item itself is never named"
+
+[[field]]
+repository = "GamingPaletteRepo"
+path = "bonus"
+verdict = "Effect"
+shape = "prose"
+rows = 37
+marked = 24
+reason = "what the palette grants; `Nothing yet...` on the rows the game has not filled"
+
+[[field]]
+repository = "GamingSuperbitsRepo"
+path = "description"
+verdict = "Effect"
+shape = "prose"
+rows = 71
+marked = 10
+reason = "what the superbit grants"
+
+[[field]]
+repository = "GamingUpgradeRepo"
+path = "desc"
+verdict = "Effect"
+shape = "prose"
+rows = 3
+marked = 3
+reason = "what the sprout upgrade changes"
+
+[[field]]
+repository = "GodInfoRepo"
+path = "blessingBonus"
+verdict = "Effect"
+shape = "prose"
+rows = 10
+marked = 10
+reason = "what the god grants while blessing"
+
+[[field]]
+repository = "GodInfoRepo"
+path = "majorBonus"
+verdict = "Effect"
+shape = "prose"
+rows = 10
+marked = 1
+reason = "what the god grants to the character linked to it"
+
+[[field]]
+repository = "GodInfoRepo"
+path = "passiveBonus"
+verdict = "Effect"
+shape = "prose"
+rows = 10
+marked = 9
+reason = "what the god grants passively"
+
+[[field]]
+repository = "BellActionRepo"
+path = "description"
+verdict = "Effect"
+shape = "prose"
+rows = 4
+marked = 0
+reason = "what ringing, pinging, cleaning or renewing the bell does"
+
+[[field]]
+repository = "BellBonusRepo"
+path = "description"
+verdict = "Effect"
+shape = "prose"
+rows = 7
+marked = 7
+reason = "what the bell bonus grants, in capitals"
+
+[[field]]
+repository = "CosmoUpgradeRepo"
+path = "description"
+verdict = "Effect"
+shape = "prose"
+rows = 33
+marked = 15
+reason = "what the conjuror upgrade grants"
+
+[[field]]
+repository = "FountainUpgradeRepo"
+path = "description"
+verdict = "Effect"
+shape = "prose"
+rows = 60
+marked = 60
+reason = "what the fountain upgrade grants or unlocks"
+
+[[field]]
+repository = "HoleBuildingRepo"
+path = "description"
+verdict = "Effect"
+shape = "prose"
+rows = 107
+marked = 24
+reason = "what the cavern upgrade grants or unlocks"
+
+[[field]]
+repository = "LampWishRepo"
+path = "desc"
+verdict = "Mixed"
+shape = "prose"
+rows = 12
+marked = 5
+reason = "the genie's speech; five of the twelve state bonuses after an `@`"
+
+[[field]]
+repository = "OccurrenceRepo"
+path = "description"
+verdict = "Flavour"
+shape = "prose"
+rows = 43
+marked = 0
+reason = "where the thing is found -- a hint about a location, not a bonus"
+
+[[field]]
+repository = "EmperorBonusRepo"
+path = "bonus"
+verdict = "Effect"
+shape = "prose"
+rows = 12
+marked = 12
+reason = "what beating the emperor at this depth grants"
+
+[[field]]
+repository = "ExoticMarketRepo"
+path = "bonus"
+verdict = "Effect"
+shape = "prose"
+rows = 60
+marked = 60
+reason = "what the market upgrade grants"
+
+[[field]]
+repository = "JadeUpgradeRepo"
+path = "bonus"
+verdict = "Effect"
+shape = "prose"
+rows = 47
+marked = 0
+reason = "what the jade upgrade grants or unlocks, in prose with literal numbers"
+
+[[field]]
+repository = "MarketInfoRepo"
+path = "bonus"
+verdict = "Effect"
+shape = "prose"
+rows = 16
+marked = 15
+reason = "what the farming upgrade grants"
+
+[[field]]
+repository = "NinjaItemRepo"
+path = "bonus"
+verdict = "Effect"
+shape = "prose"
+rows = 48
+marked = 48
+reason = "what the ninja item grants while equipped"
+
+[[field]]
+repository = "NinjaItemRepo"
+path = "description"
+verdict = "Flavour"
+shape = "prose"
+rows = 49
+marked = 3
+reason = "a joke about the item; the effect is in `bonus` beside it"
+
+[[field]]
+repository = "NinjaUpgradeRepo"
+path = "bonus"
+verdict = "Effect"
+shape = "prose"
+rows = 28
+marked = 28
+reason = "what the ninja knowledge upgrade grants"
+
+[[field]]
+repository = "SummonUpgradeRepo"
+path = "bonus"
+verdict = "Effect"
+shape = "prose"
+rows = 81
+marked = 73
+reason = "what the summoning upgrade grants or unlocks"
+
+[[field]]
+repository = "ArmoryUpgradeRepo"
+path = "description"
+verdict = "Effect"
+shape = "prose"
+rows = 83
+marked = 64
+reason = "what the armory upgrade grants or unlocks"
+
+[[field]]
+repository = "BigFishBonusRepo"
+path = "description"
+verdict = "Mixed"
+shape = "prose"
+rows = 7
+marked = 7
+reason = "a line of flavour, then `@`, then the bonus"
+
+[[field]]
+repository = "BubbaUpgradeRepo"
+path = "description"
+verdict = "Mixed"
+shape = "prose"
+rows = 28
+marked = 25
+reason = "the bonus, then `@`, then instructions on how to buy it"
+
+[[field]]
+repository = "ButtonTaskRepo"
+path = "description"
+verdict = "Requirement"
+shape = "prose"
+rows = 57
+marked = 57
+reason = "what the button asks you to have"
+
+[[field]]
+repository = "CoralReefUpgradeRepo"
+path = "desc"
+verdict = "Effect"
+shape = "prose"
+rows = 6
+marked = 2
+reason = "what the reef upgrade grants"
+
+[[field]]
+repository = "LegendTalentRepo"
+path = "bonus"
+verdict = "Label"
+shape = "prose"
+rows = 40
+marked = 37
+reason = "the legend talent's effect in short form"
+
+[[field]]
+repository = "LegendTalentRepo"
+path = "description"
+verdict = "Effect"
+shape = "prose"
+rows = 40
+marked = 38
+reason = "the legend talent's effect written out"
+
+[[field]]
+repository = "MineheadUpgradeRepo"
+path = "description"
+verdict = "Effect"
+shape = "prose"
+rows = 30
+marked = 28
+reason = "what the minehead upgrade grants"
+
+[[field]]
+repository = "OrbletMarketRepo"
+path = "description"
+verdict = "Effect"
+shape = "prose"
+rows = 10
+marked = 10
+reason = "what the orblet upgrade grants"
+
+[[field]]
+repository = "OrionUpgradeRepo"
+path = "bonus"
+verdict = "Label"
+shape = "prose"
+rows = 8
+marked = 8
+reason = "the upgrade's effect in the short form the button shows"
+
+[[field]]
+repository = "OrionUpgradeRepo"
+path = "description"
+verdict = "Effect"
+shape = "prose"
+rows = 9
+marked = 6
+reason = "the upgrade's effect written out; the same data `FeatherRepo` carries"
+
+[[field]]
+repository = "PoppyUpgradeRepo"
+path = "bonus"
+verdict = "Label"
+shape = "prose"
+rows = 12
+marked = 12
+reason = "the upgrade's effect in the short form the button shows"
+
+[[field]]
+repository = "PoppyUpgradeRepo"
+path = "description"
+verdict = "Effect"
+shape = "prose"
+rows = 20
+marked = 14
+reason = "the upgrade's effect written out"
+
+[[field]]
+repository = "ResearchGridBonusRepo"
+path = "bonus"
+verdict = "Effect"
+shape = "prose"
+rows = 240
+marked = 55
+reason = "what the grid cell grants; 183 of the 240 are the literal word `desc`, which is the game's filler for a cell it has not written"
+
+[[field]]
+repository = "SushiRepo"
+path = "knowledgeLabel"
+verdict = "Effect"
+shape = "prose"
+rows = 58
+marked = 58
+reason = "what the knowledge level grants"
+
+[[field]]
+repository = "SushiRepo"
+path = "unlockDescription"
+verdict = "Effect"
+shape = "prose"
+rows = 63
+marked = 60
+reason = "what unlocking the sushi grants"
+
+[[field]]
+repository = "SushiStationUpgradeRepo"
+path = "description"
+verdict = "Effect"
+shape = "prose"
+rows = 45
+marked = 36
+reason = "what the station upgrade grants"
+
+[[field]]
+repository = "TowerTraitRepo"
+path = "bonus"
+verdict = "Effect"
+shape = "prose"
+rows = 9
+marked = 9
+reason = "what the tower trait grants"
+
+[[field]]
+repository = "TowerTraitRepo"
+path = "upgradedBonus"
+verdict = "Effect"
+shape = "prose"
+rows = 9
+marked = 9
+reason = "what the trait grants once upgraded, which is a different bonus and not a restatement"
+
+[[field]]
+repository = "UpgradeRepo"
+path = "description"
+verdict = "Effect"
+shape = "prose"
+rows = 68
+marked = 59
+reason = "what the spelunking upgrade grants"
+
+[[field]]
+repository = "ZenithMarketRepo"
+path = "description"
+verdict = "Effect"
+shape = "prose"
+rows = 11
+marked = 10
+reason = "what the zenith upgrade grants"
+[[field]]
+repository = "StarSignRepo"
+path = "bonuses[]"
+verdict = "Effect"
+shape = "prose"
+rows = 136
+marked = 0
+reason = "one line per bonus the star sign grants"
+
+[[field]]
+repository = "GameAttributeRepo"
+path = "entries[].value"
+verdict = "Flavour"
+shape = "none"
+rows = 174
+marked = 4
+reason = "the game's own variable declarations; a declared starting value and never a bonus"
+
+[[field]]
+repository = "DreamChallengeRepo"
+path = "reward"
+verdict = "Effect"
+shape = "prose"
+rows = 77
+marked = 0
+reason = "what completing the dream challenge grants"
+
+[[field]]
+repository = "TaskShopDescRepo"
+path = "reward"
+verdict = "Reward"
+shape = "none"
+rows = 43
+marked = 0
+reason = "the item id the purchase hands over"
+
+[[field]]
+repository = "ArtifactRepo"
+path = "ancientBonus"
+verdict = "Effect"
+shape = "prose"
+rows = 41
+marked = 0
+reason = "what the artifact grants at its Ancient tier"
+
+[[field]]
+repository = "ArtifactRepo"
+path = "eldritchBonus"
+verdict = "Effect"
+shape = "prose"
+rows = 41
+marked = 0
+reason = "what the artifact grants at its Eldritch tier"
+
+[[field]]
+repository = "ArtifactRepo"
+path = "sovereignBonus"
+verdict = "Effect"
+shape = "prose"
+rows = 41
+marked = 0
+reason = "what the artifact grants at its Sovereign tier"
+
+[[field]]
+repository = "ArtifactRepo"
+path = "omnipotentBonus"
+verdict = "Effect"
+shape = "prose"
+rows = 41
+marked = 0
+reason = "what the artifact grants at its Omnipotent tier"
+
+[[field]]
+repository = "ArtifactRepo"
+path = "transcendentBonus"
+verdict = "Effect"
+shape = "prose"
+rows = 41
+marked = 0
+reason = "what the artifact grants at its Transcendent tier"
+
+[[field]]
+repository = "PetGeneRepo"
+path = "combatDescription"
+verdict = "Effect"
+shape = "prose"
+rows = 34
+marked = 0
+reason = "what the gene does in a fight, beside `description`'s account of the ability"
+
+[[field]]
+repository = "SpecificItemRepo"
+path = "misc1"
+verdict = "Effect"
+shape = "prose"
+rows = 589
+marked = 25
+reason = "the equipment's first extra stat line -- `25% Money`, `5% Chop Efficiency`"
+
+[[field]]
+repository = "SpecificItemRepo"
+path = "misc2"
+verdict = "Effect"
+shape = "prose"
+rows = 215
+marked = 30
+reason = "the equipment's second extra stat line, on the 215 rows that have one"
+
+[[field]]
+repository = "GameClassRepo"
+path = "accountBonus"
+verdict = "Effect"
+shape = "stat"
+rows = 29
+marked = 0
+reason = "names the statistic the class's account-wide bonus raises; `Z` on the row that has none"
+
+[[field]]
+repository = "SkullShopRepo"
+path = "rewardId"
+verdict = "Reward"
+shape = "none"
+rows = 20
+marked = 0
+reason = "the item id the purchase drops on the floor"
+
+[[field]]
+repository = "TunnelRepo"
+path = "loreBonus"
+verdict = "Effect"
+shape = "prose"
+rows = 15
+marked = 0
+reason = "what reaching this depth unlocks for the whole account"
+
+[[field]]
+repository = "PetUpgradeRepo"
+path = "upgradeName"
+verdict = "Flavour"
+shape = "none"
+rows = 13
+marked = 1
+reason = "the upgrade's own name; one row spells a whole sentence into it"
+
