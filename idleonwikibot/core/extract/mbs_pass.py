@@ -1,6 +1,6 @@
-"""The Stencyl containers nothing read before: maps, behaviours, game attributes.
+"""The Stencyl containers: the resource table, maps, behaviours, game attributes.
 
-One pass rather than three because all of them need the same expensive thing --
+One pass rather than four because all of them need the same expensive thing --
 the format's own type declarations, read out of the bundle by
 :mod:`extract.mbs_types` -- and reading them again would cost a walk of a 25 MB
 tree apiece. Each section still reports separately, so a failure in one is not a
@@ -11,9 +11,9 @@ state: the animation each actor instance is put on, and the terrain picture the
 map is drawn on (:mod:`extract.scene_code`). Both are written under keys naming
 where they came from.
 
-Failed rather than raised for the same reasons as the resource and scene tables:
-a bundle handed over without its ``default.pak`` should cost the maps and the
-behaviour catalogue, not the whole extraction.
+Failed rather than raised for the same reasons as the scene table: a bundle
+handed over without its ``default.pak`` should cost these sections, not the
+whole extraction.
 """
 
 from __future__ import annotations
@@ -31,7 +31,7 @@ from idleonwikibot.core.extract.errors import ExtractionError
 from idleonwikibot.core.extract.manifest import Asset, read_manifest
 from idleonwikibot.core.extract.maps import Map, read_map
 from idleonwikibot.core.extract.mbs import read_mbs
-from idleonwikibot.core.extract.mbs_resources import read_catalogue
+from idleonwikibot.core.extract.mbs_resources import Catalogue, Entry, read_catalogue
 from idleonwikibot.core.extract.mbs_types import Typedefs, read_typedefs
 from idleonwikibot.core.extract.pak import Pak
 from idleonwikibot.core.extract.report import SectionResult
@@ -46,6 +46,9 @@ from idleonwikibot.core.extract.scene_code import (
 )
 from idleonwikibot.core.extract.scenes import read_scenes
 
+#: Stencyl's own table of what the numbered assets are called.
+RESOURCES_SECTION = "_resources"
+
 #: Every map the game ships, decoded from its own file.
 MAPS_SECTION = "_maps"
 
@@ -55,7 +58,7 @@ BEHAVIOURS_SECTION = "_behaviours"
 #: Every attribute the game declares, with what it starts as.
 ATTRIBUTES_SECTION = "_gameattributes"
 
-#: Where the packed containers live, and the two this pass reads.
+#: Where the packed containers live, and the four this pass reads.
 DATA = "assets/data"
 BEHAVIOURS_FILE = f"{DATA}/behaviors.mbs"
 RESOURCES_FILE = f"{DATA}/resources.mbs"
@@ -69,7 +72,7 @@ BROKEN = (ExtractionError, ValueError, KeyError, struct.error)
 
 @dataclass
 class _Sources:
-    """What both sections need, gathered once."""
+    """What every section here needs, gathered once."""
 
     assets: list[Asset]
     typedefs: Typedefs
@@ -93,20 +96,21 @@ class _Sources:
 def mbs_pass(
     source: bytes, tree: Tree, destination: Path, indent: int, pak: Pak | None
 ) -> list[SectionResult]:
-    """Write the map files and the behaviour catalogue.
+    """Write the resource table, the map files and the behaviour catalogue.
 
     Args:
         source: The bundle, for the asset manifest and the type declarations.
         tree: That same bundle, already parsed.
         destination: The version's section directory.
         indent: JSON indentation.
-        pak: The packed asset blob. Without it neither section can be read.
+        pak: The packed asset blob. Without it no section here can be read.
     """
     results = [
         SectionResult(
             name=name, owner=owner, module=None, offset=0, status="extracted"
         )
         for name, owner in (
+            (RESOURCES_SECTION, "StencylResources"),
             (MAPS_SECTION, "StencylMaps"),
             (BEHAVIOURS_SECTION, "StencylBehaviours"),
             (ATTRIBUTES_SECTION, "StencylGame"),
@@ -119,9 +123,10 @@ def mbs_pass(
             result.status = "failed"
             result.error = f"{type(error).__name__}: {str(error).splitlines()[0]}"
         return results
-    _write(results[0], destination, indent, lambda: _maps(gathered, pak, destination))
-    _write(results[1], destination, indent, lambda: _behaviours(gathered, pak))
-    _write(results[2], destination, indent, lambda: _attributes(gathered, pak))
+    _write(results[0], destination, indent, lambda: _resources(gathered, pak))
+    _write(results[1], destination, indent, lambda: _maps(gathered, pak, destination))
+    _write(results[2], destination, indent, lambda: _behaviours(gathered, pak))
+    _write(results[3], destination, indent, lambda: _attributes(gathered, pak))
     return results
 
 
@@ -131,14 +136,14 @@ def _sources(source: bytes, tree: Tree, pak: Pak | None) -> _Sources:
     Raises:
         ExtractionError: If there is no pak, or it does not match the bundle.
             Checked here rather than per section: a mismatched blob would be
-            read at every asset's wrong offset, so both sections are lost the
+            read at every asset's wrong offset, so every section is lost the
             same way and for the same reason.
     """
     assets = read_manifest(source)
     if pak is None or not pak.matches(assets):
         raise ExtractionError(
-            "No packed asset blob matching this bundle, so the map files and "
-            "the behaviour catalogue could not be read."
+            "No packed asset blob matching this bundle, so the resource "
+            "table, the map files and the behaviour catalogue could not be read."
         )
     return _Sources(
         assets=assets,
@@ -170,6 +175,69 @@ def _write(
         json.dumps(payload, indent=indent, ensure_ascii=False), encoding="utf-8"
     )
     result.entries = entries
+
+
+def _resources(gathered: _Sources, pak: Pak | None) -> tuple[list[dict[str, Any]], int]:
+    """Stencyl's table of what the numbered assets are called.
+
+    Every record is listed, whatever kind it is, so a reader can account for the
+    table without knowing its types. ``kind`` is the typecode the table names the
+    record's type by and ``type`` is that type's declared name; **match on
+    ``type``**, because a typecode is a position in the build's own type list and
+    a build that declares a new type ahead of this one renumbers it.
+
+    A sprite's animations carry their **own id**, which is the number in the
+    shipped filename. Written rather than inferred from position: the list is
+    not always in id order, and a sprite may ship spare art with no animation
+    behind it, either of which slides an ordinal onto the wrong picture.
+    """
+    assert pak is not None
+    catalogue = read_catalogue(_read(gathered, pak, RESOURCES_FILE), gathered.typedefs)
+    payload = [
+        {
+            "id": entry.id,
+            "kind": entry.code,
+            "type": entry.type,
+            "name": entry.name,
+            **_sprite_of(entry, catalogue),
+        }
+        for entry in catalogue.entries
+    ]
+    return payload, len(payload)
+
+
+def _sprite_of(entry: Entry, catalogue: Catalogue) -> dict[str, Any]:
+    """What a record holds beyond a name, for the kinds that hold anything.
+
+    An actor type carries the sprite it draws itself with; a sprite carries its
+    animations. Everything else adds nothing, so the great majority of rows stay
+    a plain id and name and a diff of this section still reads as a list of
+    names.
+    """
+    actor = catalogue.actor_types.get(entry.id)
+    if actor is not None:
+        return {"spriteId": actor.sprite_id}
+    sprite = catalogue.sprites.get(entry.id)
+    if sprite is None or not sprite.animations:
+        return {}
+    return {
+        "defaultAnimation": sprite.default_animation,
+        "animations": [
+            {
+                "id": one.id,
+                "name": one.name,
+                "frames": one.frames,
+                "across": one.across,
+                "down": one.down,
+                # The sheet's size, which is the shipped picture's own size and
+                # so is what makes `id` checkable against the file it names.
+                "width": one.width,
+                "height": one.height,
+                "durations": list(one.durations),
+            }
+            for one in sprite.animations
+        ],
+    }
 
 
 def _maps(

@@ -30,15 +30,23 @@ gone with its pak.
 
 ## Naming — six routes
 
-| Route | Named |
-| --- | ---: |
-| Item — the filename *is* an item's internal name | 2,119 |
-| Family — a hand-confirmed binding | 1,432 |
-| Resource — Stencyl's `resources.mbs` | 1,083 |
-| Scene — Stencyl's `scenes.mbs` | 320 |
-| **Sprite** — the sheet's own animation name (decision 135) | 221 |
-| Monster — the filename is a registration key (decision 126) | 77 |
-| **Named** | **~5,250 of 18,311 — 28.7%** |
+Re-measured on 1.20d after the resource table was read through the declarations.
+
+| Route | Named | was |
+| --- | ---: | ---: |
+| Item — the filename *is* an item's internal name | 2,122 | 2,122 |
+| Family — a hand-confirmed binding | 1,432 | 1,432 |
+| Resource — Stencyl's `resources.mbs` | **1,100** | 1,084 |
+| Scene — Stencyl's `scenes.mbs` | 322 | 322 |
+| **Sprite** — the sheet's own animation name (decision 135) | **222** | 221 |
+| Monster — the filename is a registration key (decision 126) | 77 | 77 |
+| **Named** | **5,275 of 18,390 — 28.7%** | 5,258 |
+
+**The percentage is the wrong thing to read here.** 17 files gained a name and
+**159 changed the name they had**: 22 of the 140 records the two readers
+disagreed about reach the export, and the sheet route corrected 4 sheets
+outright. A route that gains nothing and corrects a name is the more valuable
+of the two movements.
 
 **There is no larger seam of this kind left**: measured exhaustively, **78 of the
 13,234 unnamed image stems are an exact key in any repository at all**, and 77 of
@@ -95,12 +103,26 @@ no frames*, and a sheet with no grid is cut into nothing rather than guessed at.
 
 The maintainer worked through all 76 uncertain grids by hand with
 `core/tools/assets/grid_check.py`. **The detector was right about 75 of the 76** — the one it
-had wrong is `Dreadnaught Captain`, 5×6 where the sheet is 7×6.
+had wrong is 7×6 where the detector said 5×6.
 
-### The grid is not in the game
+**That one was also on the wrong monster, and the hand-counted grid is what
+showed it.** The sheet is `sprite-2-215`, which the ordinal called Dreadnaught
+Captain and which the declared ids call `w7b2`, Boomy Mine. 7×6 holds 40 frames,
+which is what `w7b2` declares; the 29 it was credited with are `w7b12`'s, on
+`sprite-2-214`. The entry is now written against `w7b2` — the measurement stood,
+only the name attached to it was wrong.
 
-Searched exhaustively against 20 known grids as `fw`, `fh`, `2fw`, `2fh`, `cols`,
-`rows` — **absent at every offset.**
+### The grid is in the game after all, and nothing reads it
+
+**This corrects "the grid is not in the game".** The exhaustive search for it as
+`fw`, `fh`, `2fw`, `2fh`, `cols`, `rows` at every offset was looking for a number
+in an undecoded record; the record is decoded now, and every animation declares
+`across` and `down`. **They reproduce all 76 grids the maintainer counted by
+hand.**
+
+Reading them would retire the detector, the audit and `sprite_grids.toml`
+together, so it is a task rather than a line and it is not done. What is recorded
+here is that the grid is *derived* today, not that the game withholds it.
 
 Detection uses the frame count the game *does* ship: divides evenly, holds the
 frames with no empty trailing row, **every cell past the last frame transparent**.

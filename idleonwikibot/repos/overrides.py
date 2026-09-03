@@ -602,18 +602,15 @@ def unfilled_grids() -> tuple[str, ...]:
 def sprite_sheets() -> dict[str, str]:
     """Monster registration key -> the sheet it is drawn on, ``sprite-2-246``.
 
-    The game does not say this anywhere. It ships a list of animations and a
-    pile of numbered pictures, and the only thing joining them is **position**
-    -- so the derived answer is only as good as the reader's ability to walk the
-    animation list without missing an entry. **A list that slips by one puts 58
-    sheets under other monsters' names**, so `extract.resources` stops where it
-    loses count rather than guessing on, and this file is how the ones past that
-    stop get their names back.
+    **The game says it, so the file is empty.** Every animation in
+    ``resources.mbs`` carries its own id and the id is the number in the shipped
+    filename, which `extract.mbs_resources` reads. Nothing is counted, so
+    nothing can lose count, and there is no pairing left for a person to work
+    out. The route survives for a build that broke that rule.
 
     **An entry always wins**, the same rule as `sprite_grids` beside it. The
     entries worth writing are the ones the derived answer gets wrong, and a file
-    that could only fill gaps could never correct anything -- which is precisely
-    the failure that happened.
+    that could only fill gaps could never correct anything.
 
     Raises:
         ValueError: If an entry is missing a field, names a monster twice, or

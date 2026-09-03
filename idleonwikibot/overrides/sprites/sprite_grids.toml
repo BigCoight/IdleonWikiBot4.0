@@ -107,16 +107,16 @@ columns = 7
 rows = 6
 note = "counted off the sheet in grid-check; the detector agreed"
 
-# Dreadnaught Captain -- 560x360, 29 frames
-#   the detector chose 5 x 6, the only grid that fits
-#   unsure because: art runs off 1.21 cell edges per frame; a frame is 1.87 times as wide as it is tall
+# Boomy Mine -- 560x360, 40 frames
+#   the detector is unsure: art runs off 1.21 cell edges per frame; a frame is
+#   1.87 times as wide as it is tall
 #   ../../generated/exported/1.20a/images/Enemies/Sprites/Shimmerfin%20Deep/Dreadnaught%20Captain.png
 [[grid]]
-monster = "w7b12"
+monster = "w7b2"
 sheet = "sprite-2-215"
 columns = 7
 rows = 6
-note = "counted off the sheet in grid-check; the detector had it wrong"
+note = "counted off the sheet in grid-check; 7x6 holds the 40 frames this sheet has, where the 29 it was credited with belong to w7b12 on sprite-2-214"
 
 # Motherlode -- 125x104, 1 frames
 #   the detector chose 1 x 1, and 5x1, 25x1 also fit

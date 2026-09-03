@@ -1,27 +1,30 @@
-"""The resource table as the format declares it: sprites, their sheets, their grids.
+"""Stencyl's resource table: the real names behind the numbered assets.
 
-:mod:`extract.resources` reads the same file and is what names the numbered
-assets in every export. This reads it through the type declarations instead, and
-the two are kept apart on purpose rather than one replacing the other -- the
-older reader's names are what the archive already holds, and changing them is a
-change to shipped data rather than a bug fix.
+Most of the game's art is named after the thing it depicts, but a thousand files
+are not: ``sprite-673-54.png``, ``background-104-0.png``, ``sound-363.mp3``. Those
+numbers are Stencyl resource ids, and the table mapping them to names ships with
+the game as ``assets/data/resources.mbs`` -- packed into ``lib/default.pak``
+rather than into ``app.asar``, at the offset the asset manifest records. See
+:mod:`extract.pak`.
 
-**Where they disagree, this one is what the file says.** The older reader finds a
-record's name by scanning for the first plain-text run in it, which is right for
-a sound and wrong for a sprite: a sprite record's first text is its first
-animation's name, so sprite 2 comes back as ``mushG`` instead of ``Monster`` and
-sprite 54 as ``h@``. It finds animations by scanning for a signature, which
-stops where two names sit together. Measured on 1.20d: **names agree on 551 of
-691 records and differ on all 63 sprites**, and the scan finds 675 animations
-where the declarations hold 855.
+The file is an ordinary ``.mbs`` container (:mod:`extract.mbs`) whose root is a
+list of records, so nothing here is an offset anybody measured: the layout comes
+from the type declarations the bundle carries beside the data
+(:mod:`extract.mbs_types`).
 
-What only this reader can give is the part that matters to anything drawing a
-sheet: **an animation states its own id, its frame count and its grid.** The id
-is what the shipped filename carries -- ``sprite-84-37.png`` is animation 37, not
-the 37th animation -- which is the difference between a name on the right picture
-and a name on the next one along. On 1.20d the declared ids are exactly the
-shipped file numbers for **61 of 63 sprites**; the other two ship more files than
-they have animations, which is spare art rather than a mismatch.
+**An animation states its own id, and the id is the number in the filename.**
+``sprite-84-37.png`` is animation 37, not the thirty-eighth animation. The rule
+is provable off the data rather than inferred, because a record also states the
+size of the picture it is drawn on: on 1.20d the declared size is the shipped
+PNG's size for **855 of 855** animations. Matching the *k*th animation to the
+*k*th file that ships is the tempting wrong answer and it is wrong today -- the
+list is not always in id order and a sprite can ship spare art with no animation
+behind it, so an ordinal drifts and puts a real monster's name on another
+monster's picture.
+
+Two of the 63 sprites ship more files than they have animations -- sprite 2 has
+238 files to 233 animations, sprite 673 has 57 to 56. Those six files have no
+animation and are named by nothing rather than by their neighbour.
 """
 
 from __future__ import annotations
@@ -52,7 +55,9 @@ class Animation:
     frames: int
     across: int
     down: int
-    #: One frame's size, not the sheet's.
+    #: The **sheet's** size in pixels, not one frame's -- one frame is
+    #: ``width // across`` by ``height // down``. It is the shipped picture's own
+    #: size, which is what makes :attr:`id` checkable against the file it names.
     width: int
     height: int
     #: Milliseconds per frame, one per frame.
@@ -106,6 +111,28 @@ class Art:
 
 
 @dataclass(frozen=True, slots=True)
+class Entry:
+    """One row of the table, whatever kind of thing it describes.
+
+    Every record has an id and a name; the rest of what it holds depends on its
+    type and is reached through the shaped views beside this. This is what the
+    extracted section is written from, so a font and a custom block are listed
+    as plainly as a sprite.
+    """
+
+    id: int
+    #: The typecode the table names this record's type by -- 17 for a sprite on
+    #: every build captured so far. **It is a position in the build's own type
+    #: list, not a fixed number**: a build that adds a type before this one
+    #: renumbers it, which is why :attr:`type` is carried beside it and is what
+    #: a reader should match on.
+    code: int
+    #: The declared type -- ``MbsSprite``, ``MbsMusic``, ``MbsActorType``.
+    type: str
+    name: str
+
+
+@dataclass(frozen=True, slots=True)
 class Catalogue:
     """The parts of the resource table anything drawing a picture needs."""
 
@@ -113,6 +140,10 @@ class Catalogue:
     actor_types: dict[int, ActorType]
     #: ``id -> name`` for the backgrounds a scene's image layers name.
     backgrounds: dict[int, str]
+    #: Every record, in the order the table lists them. The three mappings above
+    #: are the kinds with something worth reaching past a name; this is all of
+    #: them, so a reader can account for the table without knowing its types.
+    entries: tuple[Entry, ...] = ()
 
     def art(self) -> dict[int, Art]:
         """``actor type id -> the sprite it draws itself with``.
@@ -145,13 +176,23 @@ def read_catalogue(blob: bytes, typedefs: Typedefs) -> Catalogue:
     root = read_mbs(blob, typedefs).root
     if not isinstance(root, list):
         raise MbsError("The resource table's root is not a list.")
+    codes = {one.name: code for code, one in enumerate(typedefs.types)}
     sprites: dict[int, Sprite] = {}
     actor_types: dict[int, ActorType] = {}
     backgrounds: dict[int, str] = {}
+    entries: list[Entry] = []
     for one in root:
         if not isinstance(one, dict):
             raise MbsError(f"The resource table holds a {type(one).__name__}.")
-        kind = one.get(TYPE_KEY)
+        kind = str(one.get(TYPE_KEY) or "")
+        if kind not in codes:
+            raise MbsError(
+                f"Record {one.get('id')} says it is a {kind!r}, which this build "
+                "does not declare."
+            )
+        entries.append(
+            Entry(id=one["id"], code=codes[kind], type=kind, name=one["name"])
+        )
         if kind == SPRITE:
             sprites[one["id"]] = _sprite(one)
         elif kind == ACTOR_TYPE:
@@ -161,7 +202,10 @@ def read_catalogue(blob: bytes, typedefs: Typedefs) -> Catalogue:
         elif kind == BACKGROUND:
             backgrounds[one["id"]] = one["name"]
     return Catalogue(
-        sprites=sprites, actor_types=actor_types, backgrounds=backgrounds
+        sprites=sprites,
+        actor_types=actor_types,
+        backgrounds=backgrounds,
+        entries=tuple(entries),
     )
 
 
