@@ -1,0 +1,81 @@
+<noinclude>
+{{MessageBox
+| label = PEOPLE
+| class = info
+| title = Editor-maintained. IdleonWikiBot never writes this table.
+| content = The bot supplies a purchase's numbers. This supplies what the game does not state, and the presentation choices that are yours rather than the game's.
+}}
+
+Declares and fills the '''GemShopNotes''' Cargo table, and renders one row of
+the table shown on [[Data:Gem shop notes]]. Entries belong on that page.
+
+=== Usage ===
+<pre>{{GemShopNote|Cosmic Candy|image=Cosmic Time Candy.png}}
+{{GemShopNote|Bling Bags|note=Rotates out of Limited Specials.}}
+{{GemShopNote|Exalted Stamps|source=Limited Specials, since July 2025.}}</pre>
+
+=== Parameters ===
+{| class="wikitable"
+! Parameter !! Required !! Notes
+|-
+| <code>1</code> or <code>name</code> || yes || The purchase's name, as the shop names it.
+|-
+| <code>note</code> || no || Free text, shown under the description.
+|-
+| <code>source</code> || no || Where the purchase comes from, or when it was offered.
+|-
+| <code>image</code> || no || A different file to show. Give the full filename.
+|-
+| <code>hide</code> || no || Any value keeps the purchase out of the table.
+|-
+| <code>page</code> || no || Restricts the entry to one page. Omitted, it is stored against <code>*</code> and used everywhere.
+|}
+
+A purchase needing none of these has no entry.
+
+=== It emits table syntax ===
+Each call renders a row, so it '''must sit inside a wikitable''' —
+[[Data:Gem shop notes]] opens one.
+
+=== Why image lives here ===
+The table draws the item's own picture where the game names an item, and the
+purchase's own name where it does not — 44 of the 111 purchases are things the
+game holds elsewhere and the rest are the shop's own services. '''103 of the
+111 find a file'''; the eight that do not are listed on
+[[Data:Gem shop notes]]. Naming a file here fixes one without touching the bot
+or a template, and the entry can be removed once a picture is uploaded under
+the expected name.
+
+=== What this cannot do ===
+'''It cannot add a row.''' The table shows what the shop sells today, and a
+purchase the game has stopped offering is not in the data at all. Six are on
+this wiki and not in the current build, all of them former Limited Specials:
+Arcanist Crown, Deathblossom Pendant, Demon Horns, Storage Chest, Summer
+Cooler and Summer Shovel Nametag. A record of those is a hand-written list on
+the article, not an entry here.
+
+### Cargo Declare ###
+{{#cargo_declare:_table=GemShopNotes
+ |PurchaseName=String
+ |NameKey=String
+ |Page=String
+ |Note=Wikitext
+ |Source=Wikitext
+ |Image=String
+ |Hide=String
+}}</noinclude><includeonly>{{#cargo_store:_table=GemShopNotes
+ |PurchaseName={{{1|{{{name|}}}}}}
+ |NameKey={{#replace:{{#replace:{{{1|{{{name|}}}}}}|&#39;|}}|'|}}
+ |Page={{{page|*}}}
+ |Note={{{note|}}}
+ |Source={{{source|}}}
+ |Image={{{image|}}}
+ |Hide={{{hide|}}}
+}}
+|-
+| '''{{{1|{{{name|}}}}}}'''
+| {{#if:{{{page|}}}|{{{page}}}|<span style="opacity:0.5">all</span>}}
+| {{{note|}}}
+| {{{source|}}}
+| {{{image|}}}
+| {{{hide|}}}</includeonly>

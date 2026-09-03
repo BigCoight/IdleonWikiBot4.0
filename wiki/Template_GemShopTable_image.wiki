@@ -1,0 +1,15 @@
+<noinclude>
+The picture [[Template:GemShopTable/row]] draws for one purchase, called by a
+Cargo query. Presentation only; safe to edit.
+
+'''This exists because a Cargo query's result cannot be put inside
+<code>[[File:...]]</code>.''' The result is a strip marker, not text: it cannot
+be compared with <code>{{#ifeq:}}</code>, cannot be switched on, and a file
+link built around one renders as the marker. <code>format=template</code>
+delivers the value as an ordinary template parameter, which can.
+
+Called only where [[Data:Gem shop notes]] names an <code>image</code> for the
+purchase. Everything else draws its file directly in the row.
+
+Give <code>Image</code> the full filename, extension included.
+</noinclude><includeonly>[[File:{{{Image|}}}|50px|link=]]</includeonly>

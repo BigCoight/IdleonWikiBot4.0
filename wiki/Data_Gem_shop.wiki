@@ -1,0 +1,8 @@
+{{MessageBox
+| label = BOT
+| class = warn
+| title = This page is generated and should not be edited.
+| content = The call below stores one row of the '''GemShop''' Cargo table per purchase, from the data [[Module:Gemshop/data.json]] holds. IdleonWikiBot writes that data from the game's own files.<br/>To change what a row '''says''', change the bot. To change how a row '''looks''', edit [[Template:GemShopTable]] or its row template.<br/>Blanking this page empties the GemShop table, and every page querying it goes blank with it.
+}}
+
+{{#invoke:Gemshop|store}}

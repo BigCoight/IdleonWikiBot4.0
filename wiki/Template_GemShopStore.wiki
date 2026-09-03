@@ -1,0 +1,74 @@
+<noinclude>
+{{MessageBox
+| label = BOT
+| class = warn
+| title = This template is part of a generated pipeline.
+| content = Its parameters match the data [[Module:Gemshop/data.json]] holds, which IdleonWikiBot writes from the game's own files. Changing a parameter here without changing the bot breaks the '''GemShop''' table.
+}}
+
+Declares and fills the '''GemShop''' Cargo table. [[Data:Gem shop]] calls it
+once per purchase, reading the bot's data module.
+
+'''Do not call this by hand on an article.''' A row stored from anywhere else is
+a duplicate the queries cannot tell from a real one.
+
+After creating or changing the declaration below, run '''Create data''' for the
+GemShop table — a declaration alone does not build the table. That wiki's
+[[Special:CargoTables]] currently errors, so use
+[[Special:RecreateCargoData/GemShopStore]] directly.
+
+=== Empty rows are already gone ===
+The shop is a grid of eighteen lists of eight slots, 144 in all, and '''33 of
+those slots are shipped empty''' — filled in with a placeholder name and no
+price. The bot drops them, so nothing here has to.
+
+=== Tab and Section ===
+The shop has three tabs — '''Oddities''', '''Usables''' and '''Bonuses''' — and
+each draws six sections in a three-by-two grid. Neither name is in the game
+data: a section is its position in the grid and nothing else, so the names are
+kept in the bot at <code>overrides/tables/gem_shop.toml</code> and a name typed
+in the wrong place there relabels every section after it.
+
+=== Slot ===
+<code>Slot</code> is the purchase's place in its list, one to eight. It is kept
+even though the empty slots are not: Time Candy sells four and then nothing
+until the eighth, and a slot the game fills in a later build should appear
+where the game puts it rather than at the end.
+
+=== MaxPurchases is empty for an unlimited purchase ===
+The game writes 100000 where a purchase has no limit and the bot publishes
+nothing instead. 31 rows are unlimited — the card packs, the arcade balls, the
+obol stacks, Cosmic Candy.
+
+### Cargo Declare ###
+{{#cargo_declare:_table=GemShop
+ |Name=String
+ |NameKey=String
+ |InternalName=String
+ |ItemName=String
+ |Tab=String
+ |Section=String
+ |Slot=Integer
+ |RowOrder=Integer
+ |Description=Wikitext
+ |Cost=Integer
+ |MaxPurchases=Integer
+ |Quantity=Integer
+ |CostIncrement=Integer
+ |PurchaseNo=Integer
+}}</noinclude><includeonly>{{#cargo_store:_table=GemShop
+ |Name={{{name|}}}
+ |NameKey={{{nameKey|}}}
+ |InternalName={{{internal|}}}
+ |ItemName={{{item|}}}
+ |Tab={{{tab|}}}
+ |Section={{{section|}}}
+ |Slot={{{slot|}}}
+ |RowOrder={{{order|-1}}}
+ |Description={{{desc|}}}
+ |Cost={{{cost|}}}
+ |MaxPurchases={{{max|}}}
+ |Quantity={{{qty|}}}
+ |CostIncrement={{{increment|}}}
+ |PurchaseNo={{{no|}}}
+}}</includeonly>

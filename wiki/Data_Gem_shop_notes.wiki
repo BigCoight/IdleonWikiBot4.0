@@ -1,0 +1,34 @@
+{{MessageBox
+| label = PEOPLE
+| class = info
+| title = Editor-maintained. IdleonWikiBot never writes this page.
+| content = Anything a gem shop purchase needs that the game does not state, and the presentation choices that are the wiki's rather than the game's.<br/>Each row both '''stores''' its entry in the '''GemShopNotes''' Cargo table and '''displays''' it below, so what is here is what the gem shop tables show.
+}}
+
+Add an entry by copying a line and editing it. A purchase needing nothing has
+no row. See [[Template:GemShopNote]] for the parameters.
+
+== Missing pictures ==
+
+The eight below have no file on this wiki under the name the table looks for.
+An <code>image</code> entry points at a file that does exist; remove the entry
+once a picture is uploaded under the expected name.
+
+== The Limited Specials rotation ==
+
+The bot publishes '''what the shop sells today'''. A purchase the game has
+stopped offering leaves the data entirely, so it cannot be given a note — see
+[[Template:GemShopNote]]. Past rotations belong in a hand-written section on
+[[Gem Shop]].
+
+{| class="wikitable sortable"
+! Purchase !! Page !! Note !! Source !! Image !! Hidden
+{{GemShopNote|Cosmic Candy|note=Looks for File:Cosmic Candy.png, which does not exist.}}
+{{GemShopNote|Deathblossom Pendant|note=Looks for File:Deathblossom Pendant.png, which does not exist.}}
+{{GemShopNote|Exalted Stamps|note=Looks for File:Exalted Stamps.png, which does not exist.}}
+{{GemShopNote|Legion Commander Hat|note=Looks for File:Legion Commander Bicorne.png, which does not exist.}}
+{{GemShopNote|Mob Storage|note=Looks for File:Mob Storage.png, which does not exist.}}
+{{GemShopNote|Professional Papers|note=Looks for File:Professional Papers.png, which does not exist.}}
+{{GemShopNote|Snehebatu Link|note=Looks for File:Snehebatu Link.png, which does not exist.}}
+{{GemShopNote|World 6 Kills Ring|note=Looks for File:Spirit Killer Ring.png, which does not exist.}}
+|}

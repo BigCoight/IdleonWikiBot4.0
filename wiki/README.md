@@ -54,6 +54,25 @@ colon and a slash. Each file is named for its page with `:` and `/` replaced by
 | `Template_TalentFromStore.wiki` | `Template:TalentFromStore` | a person, optional |
 | `Template_TalentFromStore_row.wiki` | `Template:TalentFromStore/row` | a person, optional |
 
+## Gem shop
+
+| File | Page | Written by |
+|---|---|---|
+| `Template_GemShopStore.wiki` | `Template:GemShopStore` | a person |
+| `Template_GemShopNote.wiki` | `Template:GemShopNote` | a person |
+| `Module_Gemshop.lua` | `Module:Gemshop` | a person |
+| `Data_Gem_shop.wiki` | `Data:Gem shop` | a person |
+| `Data_Gem_shop_notes.wiki` | `Data:Gem shop notes` | **editors** |
+| `Template_GemShopTable.wiki` | `Template:GemShopTable` | a person |
+| `Template_GemShopTable_row.wiki` | `Template:GemShopTable/row` | a person |
+| `Template_GemShopTable_image.wiki` | `Template:GemShopTable/image` | a person |
+
+`Module:Gemshop` and its data page already existed and are replaced rather than
+added. The module used to format the tables itself and the data was shaped for
+that, so **the module and the data page must be pasted together** — either one
+alone leaves the page blank. `Template:Gemshop/head` is retired by
+`Template:GemShopTable`, which opens its own table.
+
 ## Keeping these in step
 
 A copy here is not the wiki. An editor changing a page on the wiki does not

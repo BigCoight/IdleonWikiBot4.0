@@ -1,10 +1,10 @@
 """The pages this project owns outright, as against the pages it renders.
 
-Every other page here is one the wiki already has and people write on. These
-five are different: **nothing but this bot writes them**, they are created by
-it, and a person editing one is editing something the next run replaces. They
-carry that warning on their face, because a warning anywhere else is a warning
-nobody reads.
+Every other page here is one the wiki already has and people write on. The
+data pages are different: **nothing but this bot writes them**, they are
+created by it, and a person editing one is editing something the next run
+replaces. They carry that warning on their face, because a warning anywhere
+else is a warning nobody reads.
 
 **The data page is not the JSON export.** The export is keyed by internal name
 and carries every field a model has; this is ordered the way the game orders
@@ -18,8 +18,10 @@ be a file on Windows, so the titles travel in a manifest beside the files rather
 than as their names.
 
 **The title follows the wiki's own convention**, not one invented here:
-`Module:Bribes/data.json` and `Module:Gemshop/data.json` are both a Lua module
-with its data on a ``/data.json`` subpage, and this is the third.
+`Module:Bribes/data.json` is a Lua module with its data on a ``/data.json``
+subpage, and every page below is named the same way. `Module:Gemshop/data.json`
+already existed under that convention and is written here rather than
+duplicated under a new title.
 
 **The data page is JSON and the wiki knows it.** A ``Module:*.json`` page has
 the ``json`` content model, which the wiki validates on save -- so a data page
@@ -29,13 +31,16 @@ that is not valid JSON is refused there rather than published broken here.
 from __future__ import annotations
 
 import json
+import string
 from collections.abc import Sequence
 from dataclasses import dataclass
 from typing import Any
 
 from idleonwikibot.core.wiki.source import Source
+from idleonwikibot.repos.item.item_repo import ItemRepo
 from idleonwikibot.repos.misc.companion_pool_repo import CompanionPoolRepo
 from idleonwikibot.repos.misc.companion_repo import CompanionRepo
+from idleonwikibot.repos.misc.gem_shop_repo import GemShopRepo
 from idleonwikibot.repos.talent.talent_repo import TalentRepo
 from idleonwikibot.repos.talent.talent_tree_repo import TalentTreeRepo
 
@@ -47,6 +52,19 @@ SHELVED = "Not officially in the game and may never be"
 #: the seven rows carrying it are Glunko Supreme and the six Champion tiers,
 #: none of which the shop offers.
 NOT_FOR_SALE = 9999
+
+#: Item id prefixes the gem shop uses for its own services rather than for
+#: things the game holds elsewhere. They resolve in the item data and the name
+#: they resolve to is a placeholder shared across the block.
+PLACEHOLDER_IDS = ("GemP", "GemQ", "Pdaily")
+
+#: The game's word for an item row nobody has written yet. 278 carry it.
+UNWRITTEN = "DONTFILL"
+
+#: What the gem shop writes where a purchase has no limit. Not a count: the
+#: 31 rows carrying it are the card packs, the arcade balls, the obol stacks
+#: and Cosmic Candy, none of which stops after a hundred thousand.
+UNLIMITED = 100000
 
 #: The content model a data page is created under.
 JSON_MODEL = "json"
@@ -353,6 +371,132 @@ def talent_tab_data(source: Source, version: str) -> DataPage:
     )
 
 
+def gem_shop_rows(source: Source) -> list[dict[str, Any]]:
+    """Everything the gem shop sells, in the order the shop draws it.
+
+    **The empty slots are already gone**, dropped by `GemShopRepo` rather than
+    here: 33 of the shop's 144 slots are shipped filled in with `NAME_OF_ITEM`
+    and no price, and a page rendering those shows rows reading "Name Of Item"
+    against a cost of -1.
+
+    `slot` is kept even though the empties are not, so a slot the game fills in
+    a later build is drawn where the game draws it. The shop's lists are eight
+    long and mostly not full -- Time Candy sells four, then nothing until the
+    eighth.
+
+    **`itemDisplayName` is empty for 37 of the 111.** The shop sells services
+    as well as items -- gem bundles, daily resets, chat rings -- and those rows
+    name no item the game holds elsewhere. A page wanting a picture falls back
+    to the purchase's own name.
+    """
+    items = source.repo(ItemRepo)
+    named = {key: str(item.display_name) for key, item in items.items()}
+    rows: list[dict[str, Any]] = []
+    for order, (key, one) in enumerate(source.repo(GemShopRepo).items()):
+        name = _shop_name(key)
+        rows.append(
+            {
+                "name": name,
+                "nameKey": _name_key(name),
+                "internalName": str(one.item),
+                "itemDisplayName": _item_named(named, str(one.item)),
+                "tab": one.tab,
+                "section": one.section,
+                "slot": one.slot,
+                "order": order,
+                "description": str(one.description),
+                "cost": _whole(one.cost),
+                "maxPurchases": _limit(one.max_purchases),
+                "quantity": one.quantity,
+                "costIncrement": _whole(one.cost_increment),
+                "no": _whole(one.x1),
+            }
+        )
+    return rows
+
+
+def _item_named(named: dict[str, str], item: str) -> str:
+    """The item's own name, where the game actually holds one.
+
+    **The shop's own ids carry a placeholder rather than a name.** Every
+    ``GemP``/``GemQ`` id resolves in the item data, and the name it resolves to
+    is shared: `Infinite Forge` sits on 23 of them and `Strung Jewels` on 23
+    more, so Royal Egg Cap, Richelin Kitchen and Console Chip all read as
+    `Infinite Forge`. `Pdaily` ids are the same. Those rows are the shop's own
+    services rather than items it hands over, and their name is the purchase's.
+
+    `DONTFILL` is the game's word for a row it has not written; 278 items carry
+    it.
+
+    Returns empty where there is no name, which is a page's cue to fall back to
+    the purchase's own.
+    """
+    if item.startswith(PLACEHOLDER_IDS):
+        return ""
+    name = named.get(item, "")
+    return "" if name == UNWRITTEN else name
+
+
+def _whole(number: object) -> object:
+    """A price as a number rather than as a float.
+
+    Every cost, increment and index the shop holds is a whole number, and the
+    game stores them as floats. Lua writes a float back out with its point on,
+    so a price left alone reaches the page as ``160.0``.
+    """
+    if number is None:
+        return None
+    value = float(number)  # type: ignore[arg-type]
+    return int(value) if value.is_integer() else value
+
+
+def _limit(most: int | None) -> int | None:
+    """How many times a purchase can be made, or None where there is no limit.
+
+    **A sentinel is not a count.** 31 rows carry 100000 -- the card packs, the
+    arcade balls, the obol stacks, Cosmic Candy -- and none of them is a shop
+    that stops after a hundred thousand. The wiki already draws these as an
+    infinity, and a limit of None is what says so.
+    """
+    return None if most == UNLIMITED else most
+
+
+def _shop_name(name: str) -> str:
+    """A purchase named as a reader sees it rather than as the game shouts it.
+
+    The shop writes `JUST_ONE,_PLEASE`; the underscores are already spaces by
+    the time a `DisplayText` field holds it, and the capitals are the game's
+    house style rather than the name. Lowercased before capitalising so the
+    shouting does not survive.
+    """
+    return string.capwords(str(name).lower())
+
+
+def gem_shop_data(source: Source, version: str) -> DataPage:
+    """What the gem shop sells, one row each.
+
+    Written to the title the wiki already uses for this data, so the module and
+    the page reading it keep the names they have.
+    """
+    rows = gem_shop_rows(source)
+    payload = {
+        "_generated": {
+            "by": "IdleonWikiBot",
+            "from": version,
+            "notice": NOTICE,
+            "purchasables": len(rows),
+            "sections": len({one["section"] for one in rows}),
+        },
+        "purchasables": rows,
+    }
+    return DataPage(
+        title="Module:Gemshop/data.json",
+        text=json.dumps(payload, ensure_ascii=False, indent=1) + "\n",
+        content_model=JSON_MODEL,
+        filename="Gemshop-data.json",
+    )
+
+
 def pages(source: Source, version: str) -> list[DataPage]:
     """Every page this project owns, for one build.
 
@@ -365,4 +509,5 @@ def pages(source: Source, version: str) -> list[DataPage]:
         companion_data(source, version),
         talent_data(source, version),
         talent_tab_data(source, version),
+        gem_shop_data(source, version),
     ]

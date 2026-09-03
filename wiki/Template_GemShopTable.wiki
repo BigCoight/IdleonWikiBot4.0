@@ -1,0 +1,78 @@
+<noinclude>
+{{MessageBox
+| label = BOT
+| class = warn
+| title = This template reads bot-written data.
+| content = The rows come from the '''GemShop''' Cargo table, which [[Data:Gem shop]] fills from [[Module:Gemshop/data.json]]. '''This template itself is presentation and is safe to edit''' — the bot never writes it. To change what a row '''says''', change the bot; to change how it '''looks''', change this template and [[Template:GemShopTable/row]].
+}}
+
+Renders one section of the gem shop in the same layout the hand-written tables
+used, so the page looks unchanged.
+
+=== Usage ===
+<pre>{{GemShopTable|section=Time Candy}}
+{{GemShopTable|section=World 1&2}}
+{{GemShopTable|section=Cards|noheading=y}}</pre>
+
+=== Section names ===
+'''Oddities''': <code>Caverns</code>, <code>Time Skips</code>,
+<code>Premium Stones</code>, <code>Chat Rings</code>.
+
+'''Usables''': <code>Time Candy</code>, <code>Inventory & Storage</code>,
+<code>Dailies N' Resets</code>, <code>Cards</code>,
+<code>Goods & Services</code>, <code>Limited Specials</code>.
+
+'''Bonuses''': <code>World 1&2</code>, <code>World 3</code>,
+<code>World 4</code>, <code>World 5</code>, <code>World 6</code>,
+<code>World 7</code>.
+
+A whole tab at once takes <code>tab=</code> instead:
+<pre>{{GemShopTable|tab=Bonuses}}</pre>
+
+=== Parameters ===
+{| class="wikitable"
+! Parameter !! Notes
+|-
+| <code>section</code> || The section to show.
+|-
+| <code>tab</code> || A whole tab instead of one section. Ignored when <code>section</code> is given.
+|-
+| <code>caption</code> || The table's caption. Defaults to the section name.
+|-
+| <code>noheading</code> || Any value drops the heading above the table.
+|}
+
+=== It opens its own table ===
+This replaced [[Template:Gemshop/head]], which opened the table and left the
+page to close it. The classes, the caption and the column widths below are that
+template's, unchanged, so the tables look as they did — sortable, collapsible
+and centred.
+
+=== The empty slots are gone ===
+The shop draws each section as eight slots and mostly does not fill them. Time
+Candy sells four and then nothing until the eighth. '''33 of the shop's 144
+slots are empty''' and the bot drops them, so no row here reads "Name Of Item"
+against a cost of -1.
+
+=== What the cost column shows ===
+'''Base''' is the first purchase. A section whose price climbs also shows
+'''Increment''', the step, and '''Final''', what the last one costs.
+'''Total''' is what buying every one costs, which is the sum of the run rather
+than the base times the count.
+
+An unlimited purchase shows ∞ and no total. 31 rows are unlimited — the card
+packs, the arcade balls, the obol stacks, Cosmic Candy — where the game writes
+100000 and means no limit.
+</noinclude><includeonly>{{#if:{{{noheading|}}}||<h2>{{{section|{{{tab|}}}}}}</h2>}}{|class="wikitable sortable mw-collapsible " style="text-align:center"
+|+class="nowrap" | {{{caption|{{{section|{{{tab|}}}}}}}}}
+!Image!!style="width:15%;" |Name!!Desc!!Purchases!!style="width:12%;" |Gem Costs
+{{#cargo_query:tables=GemShop
+|fields=Name,NameKey,ItemName,Description,Cost,MaxPurchases,CostIncrement,Quantity,Section
+|where={{#if:{{{section|}}}|Section='{{{section}}}'|Tab='{{{tab|}}}'}} AND Name LIKE '_%'
+|order by=RowOrder
+|limit=500
+|format=template
+|template=GemShopTable/row
+|named args=yes
+}}
+|}</includeonly>

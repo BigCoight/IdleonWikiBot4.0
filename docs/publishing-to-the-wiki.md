@@ -1,7 +1,7 @@
 # Publishing a data type to the wiki
 
 The wiki reads bot data out of Cargo tables. Every subject is published the same
-way. Companions and talents use this today.
+way. Companions, talents and the gem shop use this today.
 
 The pages themselves are kept in [`wiki/`](../wiki/README.md), so one lost on
 the wiki can be restored.
@@ -23,6 +23,20 @@ tables and call whatever template already renders that subject.
 A subject with more than one shape gets more than one of the first four.
 Talents have `Talents` and `TalentTabs`: a talent appears on up to four tabs,
 and one table would repeat every description per tab.
+
+### Replacing a pipeline that already exists
+
+The gem shop had a module and a data page before this arrangement, and the
+module formatted the tables itself. Replacing one:
+
+- **Keep the titles the wiki already uses.** `Module:Gemshop/data.json` stays
+  where it is rather than gaining a second home.
+- **The module and its data page change together.** The data shape moves with
+  the module, so either pasted alone leaves the page blank.
+- **A template that opened a table on the page's behalf is retired**, not kept.
+  `Template:Gemshop/head` opened each table and the page closed it;
+  `Template:GemShopTable` does both, so the page holds one call rather than
+  three lines.
 
 ## The notes table
 
@@ -176,6 +190,27 @@ the parts change independently, not for size.
 | `{` in a companion | `+` | the number is already written; the brace is a plus |
 
 The last two are the same character with different meanings in different tables.
+
+## Sentinels the bot drops
+
+A number standing for "none of this applies" is not a value, and publishing one
+puts it on the page as a fact.
+
+| Where | The game writes | Published as |
+|---|---|---|
+| Companion upgrade cost | `9999` | nothing; Pet Mart+ does not sell it |
+| Gem shop purchase limit | `100000` | nothing; the purchase is unlimited |
+| Gem shop empty slot | `NAME_OF_ITEM` | the row is dropped |
+| Item name | `DONTFILL` | nothing; the row is unwritten |
+
+**Read the field that means it, not one that correlates.** The gem shop's empty
+slots carry two different item ids and one of them, `Blank`, is also the id on
+a purchase the shop sells; dropping rows by item id would delete it. The shop's
+own name is the field that says a slot is empty.
+
+A placeholder can also be a real-looking value. Every `GemP`/`GemQ`/`Pdaily` id
+resolves in the item data, and the name it resolves to is shared across the
+block — `Infinite Forge` sits on 23 of them.
 
 ## Verifying before publishing
 
