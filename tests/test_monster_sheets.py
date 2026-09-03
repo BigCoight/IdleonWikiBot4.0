@@ -1,23 +1,23 @@
 """Which sheet each monster is drawn on, held to two things that can disprove it.
 
-The sixth naming route reads the pairing out of the game's own resource table by
-**position** -- the kth animation belongs to the kth sheet that ships -- so it is
-only ever as good as the reader's ability to walk the animation list without
-missing an entry. A list that slides by one renames 58 sheets after other
-monsters and **nothing about the output looks different**: every name is a real
-monster's, every sheet has one, and the totals do not move. No count can see it
-and neither can the reconcile.
+The sixth naming route reads the pairing out of the game's own resource table:
+an animation states its own id, and the id is the number in the filename. A
+pairing that is wrong **looks exactly like one that is right** -- every name is a
+real monster's, every sheet has one, and the totals do not move. No count can see
+it and neither can the reconcile.
 
-So the checks here are both against something outside the route:
+So the checks here are both against something outside the route, and they run
+over every archived capture, which is what makes them able to catch a rule that
+holds today and stops holding:
 
 * **the hand-worked map** -- 135 pairings a person wrote down one at a time. Its
-  highest sheet is `sprite-2-172`, so it pins the head of the list, which is the
-  half the route derives; everything past that is pinned by
-  `overrides/sprites/sprite_sheets.toml` instead. A slide beginning past 180 is invisible
-  to this half.
+  highest sheet is `sprite-2-172`, so it pins the head of the list; the tail is
+  pinned by the check below and by the size each animation records for its own
+  sheet (`tests/test_resources.py`).
 * **the pictures** -- every named sheet's frame count has to divide its own
-  picture into a grid. This is the half that catches a slide: 21 sheets that
-  could not be cut at all, every one of them past 180.
+  picture into a grid. This is the half that catches a name landing on another
+  monster's sheet, because a frame count belonging to a different picture
+  usually cannot be laid out on this one at all.
 
 Both need a capture whose `default.pak` matched its bundle, because the resource
 table is packed inside it. Where the machine has none, they skip -- the archive

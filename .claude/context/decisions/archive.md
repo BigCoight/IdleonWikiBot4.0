@@ -587,27 +587,86 @@ and the manifest id makes the depot re-fetchable. Peak disk stays near one build
   to a key out of the data it turned ``NPCs 18`` into ``NP cs 18``. No field is
   spelled with a space, so a name that has one is not a field name.
 
-**Two readers of `resources.mbs` are kept, and they disagree by a measured amount.**
-- `extract/resources.py` is what names the numbered assets in every export and
-  in every archived capture. `extract/mbs_resources.py` reads the same file
-  through the declared types. **Both stay** -- the older reader's names are what
-  the archive already holds, so changing them is a change to shipped data rather
-  than a bug fix, and it is the maintainer's call and not a worker's.
-- The disagreement, measured on 1.20d: **names agree on 551 of 691 records and
-  differ on all 63 sprites** -- the older reader finds a record's name by
-  scanning for its first plain-text run, which for a sprite is its first
-  animation's name, so sprite 2 comes back as `mushG` rather than `Monster` and
-  sprite 54 as `h@`. It finds **675 animations where the declarations hold 855**,
-  and vouches for the position of 534. The actor-to-sprite id agrees **63 of 63**.
-- Where each is used: `_resources.json` and everything downstream of it is the
-  older reader, unchanged. The new sections and the NPC export use the declared
-  one, because only it carries an animation's id and grid -- and a `spriteName`
-  of `h@` in `_maps.json` would be a new artefact shipping a name known to be
-  wrong.
-- **Retiring the older reader's sprite half is a real piece of work and is not
-  this task's.** It would recover the 180 animations the scan does not find and
-  the 130 whose positions it cannot vouch for, and it would change sprite sheet
-  names in the export.
+---
+
+## The resource table, read through the declarations (Task 61)
+
+**Unnumbered: another branch is open on this file's neighbours.**
+
+**One reader of `resources.mbs`, and it is the declared one.**
+*(Supersedes "two readers are kept". That was the maintainer's call, made
+deliberately and revisited deliberately: the older reader's names are what the
+archive already holds, so changing them is a change to shipped data. This is
+that change, made on purpose.)*
+
+- `extract/resources.py` and `extract/resource_pass.py` are gone.
+  `extract/mbs_resources.py` reads the table through the type declarations and
+  `mbs_pass` writes `_resources.json` beside the maps, because that pass already
+  holds the declarations and reading them again costs a walk of a 25 MB tree.
+  **Every one of the 51 archived captures decodes through them**, with record
+  counts agreeing with the old reader on all 51, so nothing in the archive loses
+  its resource table by the move.
+- **The older reader was mostly reading each record's own id back as its name.**
+  Of the 140 disagreements, the great majority are an empty string or one
+  punctuation character that increments with the id -- `' '`, `'!'`, `'$'` --
+  because the id's big-endian bytes read as a length-prefixed string. The rest
+  are a sub-record's first text: a sprite comes back as its first animation
+  (`mushG` for `Monster`, `TP_Pete` for `NPCs`).
+- The 140 split 63 sprites, 40 custom blocks, 14 fonts, 14 music, 8 actor types
+  and 1 background. **22 of them reach the export**: 14 sounds, 8 actor types
+  (which name a sprite's files), and the background has no file.
+
+**An animation's id is the number in its filename, and the picture proves it.**
+
+- Each animation records the size of the sheet it is drawn on. On 1.20d that
+  size is the shipped PNG's own size for **855 of 855**. The same check against
+  the ordinal's 534 vouched-for sheets: **459 agree and 75 are contradicted by
+  the picture**.
+- So the ordinal was wrong in the export, not merely fragile. `sprite-2-214` is
+  a pirate captain in a skull hat shipped as *Boomy Mine*; `sprite-2-215` is a
+  spiky mine shipped as *Dreadnaught Captain*. `sprite-54-43` is a smelter
+  shipped as `BossDoor3`.
+- **Two things break an ordinal and only one was known.** A file with no
+  animation behind it was known (six of them). The other is that a record may
+  list its animations **out of id order**, which no amount of careful counting
+  can see.
+- `Resource.aligned` is gone and **nothing replaces it**: nothing counts, so
+  nothing can lose count. The size check is a test instead, which is the
+  stronger guard -- it fails loudly on a build that changes the rule, where
+  `aligned` could only ever say how far a scan had got.
+
+**`overrides/sprites/sprite_sheets.toml` is empty, and that is the answer.**
+
+- The declared ids reproduce **57 of its 60** hand-worked bindings and **all 35**
+  hand-measured frame counts. The 3 they contradict are exactly the entries
+  whose own note says the picture could not be measured, so all three were
+  positions inferred from neighbours rather than seen.
+- The entries had to go rather than stay: an entry always wins, so keeping the
+  3 would put the swap back on top of the right answer.
+- The loader and its two refusals stay. A build that broke the id rule would
+  need somewhere to say so.
+
+**The sheet route is asked before the resource route.**
+
+- Both are the game's own table. The sheet route says which single picture a
+  file is; the actor type's name says what the whole sprite is, and it answers
+  for every file of it. Asking the actor first names all 238 of sprite 2's
+  files `Monster` and **the sprite export, which cuts what `namedBy: Sprite`
+  marks, then finds nothing to cut**.
+- Measured on 1.20d: with the order corrected, **159 rows change**; without it,
+  376 change and 221 monster sheets lose their names.
+- It only bites for sprite 2, because the route is guarded -- it answers only
+  where the animation name is a monster's registration key.
+
+**The grid is in the game, and this deliberately did not read it.**
+
+- Every animation declares `across` and `down`, and they reproduce **all 76**
+  grids the maintainer counted off the pictures by hand. The claim in
+  `sprites/grid.py` that the grid is "absent at every offset" was a search of an
+  undecoded record.
+- Reading it would retire the detector, the audit and `sprite_grids.toml`
+  together. That is a task, and the docstrings that asserted the opposite are
+  corrected rather than left standing.
 
 ---
 

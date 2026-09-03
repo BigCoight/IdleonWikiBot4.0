@@ -586,15 +586,20 @@ class TestTheSheetsThatAreNotNamed:
         )
         assert "**237 of 238.**" in page
 
-    def test_the_section_sends_the_reader_to_the_right_file(self, tmp_path: Path) -> None:
+    def test_the_section_says_a_grid_is_not_what_is_missing(
+        self, tmp_path: Path
+    ) -> None:
         # Counting a grid for one of these is wasted work: what is missing is
-        # the monster. The pairing goes in `sprite_sheets.toml`, not
-        # `sprite_grids.toml`, and the section has to say which.
+        # the monster, and the section has to say so or the reader spends an
+        # evening on the wrong worklist. It used to send them to
+        # `sprite_sheets.toml` because the pairing was somebody's to work out;
+        # the game states it, so there is no worklist to send them to and the
+        # section says what these sheets are instead.
         page = write_report("1.20a", self._result(238), tmp_path / "grids.md").read_text(
             encoding="utf-8"
         )
         assert "no entry in `overrides/sprites/sprite_grids.toml` will help" in page
-        assert "`overrides/sprites/sprite_sheets.toml`" in page
+        assert "ties to no monster this export holds" in page
 
     def test_nothing_is_said_when_every_sheet_is_named(self, tmp_path: Path) -> None:
         # The section is not a permanent fixture: once the records are read
@@ -609,24 +614,20 @@ class TestTheSheetsThatAreNotNamed:
 class TestTheSheetsBoundByHand:
     """`overrides/sprites/sprite_sheets.toml`: which picture a monster is drawn on.
 
-    The game says this only by position, and the reader that counts those
-    positions has already lost its place once. This file is where
-    the answers worked out by hand live.
+    The game states it -- an animation carries the id that is the number in its
+    filename -- so the file is empty and the route survives only for a build
+    that broke that rule. Its two refusals are what make it worth keeping: one
+    picture under two names is the shape of the bug it was written to undo.
     """
 
-    def test_the_shipped_file_parses_and_binds(self) -> None:
+    def test_the_shipped_file_holds_nothing_to_work_out_by_hand(self) -> None:
+        # It held 60 entries while the pairing was derived by counting. The
+        # declared ids reproduce 57 of them and contradict 3, all three being
+        # entries whose own note says the picture could not be measured -- so
+        # keeping any of them would put a wrong answer back on top of a right
+        # one, because an entry always wins.
         overrides.sprite_sheets.cache_clear()
-        bound = overrides.sprite_sheets()
-        assert bound
-        assert all(monster and sheet for monster, sheet in bound.items())
-
-    def test_it_puts_armadillo_back_on_its_own_sheet(self) -> None:
-        # `sprite-2-239` is the Gold Champion
-        # Troll and shipped as Armadillo, whose own sheet is seven along.
-        overrides.sprite_sheets.cache_clear()
-        bound = overrides.sprite_sheets()
-        assert bound["r0b"] == "sprite-2-246"
-        assert bound["T2c"] == "sprite-2-239"
+        assert overrides.sprite_sheets() == {}
 
     def test_two_monsters_may_not_claim_one_sheet(
         self, monkeypatch: pytest.MonkeyPatch

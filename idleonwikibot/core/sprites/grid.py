@@ -1,14 +1,18 @@
 """Which divisions of a sprite sheet are *possible*.
 
-This is the one thing phase 4 could not read out of the game. The frame count is
-in ``resources.mbs`` and the sheet's size is in the picture, but the number of
-rows and columns is in neither: searched for exhaustively against twenty known
-grids -- as ``fw``, ``fh``, ``2fw``, ``2fh``, ``cols``, ``rows`` -- and it does
-not appear in the record at any offset. ``HeightOfMonster`` looked like the
-answer and is not; it gives the right frame height for 140 of 223 sheets and
-fails quietly on the rest.
+The frame count is in ``resources.mbs`` and the sheet's size is in the picture,
+and this module works the rows and columns out from the two. ``HeightOfMonster``
+looked like the answer and is not; it gives the right frame height for 140 of
+223 sheets and fails quietly on the rest.
 
-So it is worked out from the picture. This module does the half that is
+**The record declares the grid and nothing reads it yet.** Each animation
+carries ``across`` and ``down`` (:mod:`extract.mbs_resources`), and they
+reproduce all 76 grids a person had counted off the pictures by hand. Taking
+them would retire this module, :mod:`sprites.audit` and the override file
+together, so what stands is that the grid is derived here today -- not that the
+game withholds it.
+
+Derived from the picture, then. This module does the half that is
 structural -- what the sheet *could* be divided into -- and
 :mod:`sprites.audit` does the half that is judgement, because the two are
 different kinds of claim and keeping them apart is what stops the second one

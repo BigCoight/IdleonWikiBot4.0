@@ -2,9 +2,11 @@
 
 Not a data function either, so it does not appear among the section pass's
 candidates -- but decoding it needs the same asset manifest and packed blob
-that :mod:`extract.assets_pass` and :mod:`extract.resource_pass` read. This pass
-re-reads the manifest itself for the same reason :mod:`extract.resource_pass`
-does: see that module's docstring.
+that :mod:`extract.assets_pass` reads. It re-reads the manifest itself rather
+than being handed the other pass's parsed result: a few thousand cheap dict
+lookups against an extraction that also parses a 36 MB bundle costs nothing
+measurable, and each pass can report its own failure instead of one hiding
+behind the other.
 """
 
 from __future__ import annotations

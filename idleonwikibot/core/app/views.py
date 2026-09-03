@@ -156,7 +156,7 @@ FONT_METRICS = ".fnt"
 #:
 #: **The section is where its change is reported**, and the sections comparison
 #: at the top of the same page is the one that reports it. Two of the three do
-#: have a parser -- `extract.resources` and `extract.scenes` -- so a note
+#: have a parser -- `extract.mbs_resources` and `extract.scenes` -- so a note
 #: saying they have none is false, and the four documents under `reports/` are
 #: naming worklists written from a single capture and cannot say what moved
 #: between two whatever they are linked from.
