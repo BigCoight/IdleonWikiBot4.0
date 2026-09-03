@@ -37,7 +37,12 @@ class Companion(Model):
     #: `_customBlock_Stuff2("PetTournyPOW", row, upgraded)` reads this column
     #: when its second argument is anything but 1.
     tournament_power: Count = column(7)
-    x6: Count = column(8)
+    #: What upgrading this companion to its `+` copy costs, in green gems, at
+    #: Pet Mart+. Nothing in the bundle reads this column by index, so it is
+    #: named from the game itself: five prices read off the shop agree exactly
+    #: -- Pufferblob 3500, Dedotated Ram 2100, Molti 1400, Bloque 700, Santa
+    #: Snake 450.
+    upgrade_gems: Count = column(8)
     #: The same, for the upgraded copy. The call above reads this column when
     #: its second argument is 1, and that argument comes from a field of the
     #: owned pet's own record rather than from the table.

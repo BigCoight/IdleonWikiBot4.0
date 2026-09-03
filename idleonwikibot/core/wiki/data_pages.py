@@ -43,6 +43,11 @@ from idleonwikibot.repos.talent.talent_tree_repo import TalentTreeRepo
 #: The developer's own sentence, and a better answer than anything derived.
 SHELVED = "Not officially in the game and may never be"
 
+#: What the game writes for a companion Pet Mart+ does not sell. Not a price:
+#: the seven rows carrying it are Glunko Supreme and the six Champion tiers,
+#: none of which the shop offers.
+NOT_FOR_SALE = 9999
+
 #: The content model a data page is created under.
 JSON_MODEL = "json"
 
@@ -133,6 +138,7 @@ def companion_rows(source: Source) -> list[dict[str, Any]]:
                 "recycleCrystals": one.recycle_crystals,
                 "tournamentPower": one.tournament_power,
                 "tournamentPowerPlus": one.tournament_power_plus,
+                "upgradeGems": _gems(one.upgrade_gems),
                 "group": pool.name if pool else "",
                 "groupOrder": one.pool,
                 "band": one.band,
@@ -182,6 +188,15 @@ def companion_data(source: Source, version: str) -> DataPage:
         content_model=JSON_MODEL,
         filename="Companion-data.json",
     )
+
+
+def _gems(cost: int | None) -> int | None:
+    """What upgrading a companion costs, or None where it cannot be bought.
+
+    **A sentinel is not a price.** Seven rows carry 9999, and publishing it
+    would put a cost on the page for companions Pet Mart+ does not sell.
+    """
+    return None if cost == NOT_FOR_SALE else cost
 
 
 def _talent_said(text: object) -> str:

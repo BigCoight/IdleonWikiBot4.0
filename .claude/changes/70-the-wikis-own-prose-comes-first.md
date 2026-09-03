@@ -350,3 +350,10 @@ would have uploaded the changelog under its slugs.
   upgraded power**, and power falls with the rarity band: King Doot 165, Rift
   Slug 125, Dedotated Ram 120, Slime 50. Both are published and the table shows
   them. **Column 8 remains unnamed** and stays on the developer question list.
+- **Column 8 is the Pet Mart+ upgrade price, named from the game rather than
+  the code.** Nothing in the bundle reads it by index, so it stayed a question
+  until the maintainer read five prices off the shop: Pufferblob 3500,
+  Dedotated Ram 2100, Molti 1400, Bloque 700, Santa Snake 450 -- **5 of 5
+  match exactly**. **A sentinel is not a price**: seven rows carry 9999 and are
+  Glunko Supreme and the six Champion tiers, none of which the shop sells, so
+  they publish no cost. 86 of 93 have one, 450 to 7,200 gems.
