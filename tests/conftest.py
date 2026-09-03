@@ -11,73 +11,116 @@ bundle. One session-scoped fixture makes it once.
 from __future__ import annotations
 
 import shutil
-from collections.abc import Iterable, Mapping
+from collections.abc import Callable, Iterable, Mapping
 from pathlib import Path
 
 import pytest
 
 from idleonwikibot.core.extract.source import GameNotFound
 from idleonwikibot.core.logic.report import Decipherer
-from idleonwikibot.core.store.archive import Archive
-from idleonwikibot.core.store.entry import VersionEntry
-from idleonwikibot.paths import SECTIONS_ROOT
+from idleonwikibot.paths import EXPORTED_ROOT, SECTIONS_ROOT
+from idleonwikibot.repos.version import Version
+
+#: What a skip says when the build a test names is not extracted here, and the
+#: string :func:`pytest_terminal_summary` finds it again by. The message and its
+#: reader sit one constant apart deliberately: the summary runs in the
+#: controlling process and ``-n auto`` puts every test in a worker, so a counter
+#: filled by the helpers below would be filled in the wrong process and the
+#: summary would always print nothing. Reports come back from a worker; module
+#: globals do not.
+NOT_EXTRACTED = "{label} is not extracted in this checkout"
+
+#: The same, for what `export` writes rather than what `extract` writes.
+NOT_EXPORTED = "{label} has not been exported in this checkout"
 
 
 @pytest.fixture(scope="session")
-def newest_capture_label() -> str:
-    """The label of the archive's most recent capture -- not a pinned string.
+def extracted() -> Callable[[str], Version]:
+    """Look up one **named** build's sections, skipping where they are not here.
 
-    **No test names a capture.** A label written into a test file over a dozen
-    times means a lost capture and a lost *label* are the same event, and every
-    one of those tests breaks at once. Asking the archive instead means the suite always exercises
-    whatever is actually there, and a future loss or relabel costs one
-    capture's worth of test data, not thirty tests.
+    **A test names the build it is about.** Asking the archive for whatever is
+    newest instead makes every assertion a statement about an unknown corpus:
+    the same line means one thing today and another after the next capture, and
+    the failure that follows reads as a bug in the reader rather than as the
+    build having moved. Moving a file forward is a deliberate edit of that file,
+    with its assertions re-checked against the build it now names.
 
-    Session-scoped: ``Archive().entries()`` reads and parses
-    ``archive/index.json`` plus ``overrides/archive/versions.toml`` fresh each call,
-    and nothing a test does to the returned label should change what a later
-    test sees.
+    **Skip, never fail.** That is what makes naming a build safe. `generated/`
+    is regenerable and routinely incomplete -- a fresh worktree holds none of
+    it, and a capture is brought current one command at a time -- so a checkout
+    that has not extracted a build has nothing to say about it, which is not the
+    same as the code being wrong. Thirteen tests failing for it instead is what
+    made two readings of this suite misleading.
 
-    A capture's label and the directory it was extracted under are not always
-    the same string. `update` extracts under the label; the depot sweep extracts
-    under the short hash, because a swept build has no name until the run ends.
-    So the newest capture is asked for the name that `sections/` actually holds,
-    and a capture whose sections have been cleaned away is passed over rather
-    than skipping the whole suite -- otherwise recovering one old build turns
-    thirty tests red.
+    Session-scoped so a module-scoped fixture can take it.
+
+    Returns:
+        ``extracted(label, strict=False) -> Version``.
     """
-    for entry in _newest_first(Archive().entries()):
-        for name in (entry.label, entry.directory):
-            if (SECTIONS_ROOT / name).is_dir():
-                return name
-    pytest.skip("no capture in the archive with extracted sections")
 
+    def look_up(label: str, strict: bool = False) -> Version:
+        if not (SECTIONS_ROOT / label).is_dir():
+            pytest.skip(NOT_EXTRACTED.format(label=label))
+        return Version(label, strict=strict)
 
-def _newest_first(entries: list[VersionEntry]) -> list[VersionEntry]:
-    """The archive's captures, newest build first.
-
-    Not capture order, which is what `entries()` gives and what this used to
-    take the last of. Those agreed only while the archive grew forwards. The
-    depot sweep on 2026-08-28 back-filled it with builds from 1.05 onwards, so
-    the last capture became the *oldest* build and this fixture handed thirty
-    tests a five-year-old corpus that does not have the rows they check.
-
-    Build order is the archive's own answer, and every caller takes it from
-    there. Dating the captures here from the transcribed manifest list instead
-    put everything the list cannot date behind everything it can -- and the five
-    newest record no manifest at all, so `1.20d` sorted below `1.19b` and the
-    newest capture this returned was five builds old.
-    """
-    ordered = {one.label: one for one in entries}
-    named = [
-        ordered.pop(one.label) for one in Archive().in_build_order()
-        if one.label in ordered
-    ]
-    return list(reversed(named)) + [one for one in entries if one.label in ordered]
+    return look_up
 
 
 @pytest.fixture(scope="session")
-def real_decipherer(newest_capture_label: str) -> Decipherer:
+def exported() -> Callable[[str], Path]:
+    """One named build's exported output, or a skip where it was never written.
+
+    The same rule as :func:`extracted`, for the half of `generated/` that
+    `export` writes.
+    """
+
+    def look_up(label: str) -> Path:
+        directory = EXPORTED_ROOT / label
+        if not directory.is_dir():
+            pytest.skip(NOT_EXPORTED.format(label=label))
+        return directory
+
+    return look_up
+
+
+def pytest_terminal_summary(terminalreporter: pytest.TerminalReporter) -> None:
+    """Name every build a test asked for and this checkout does not hold.
+
+    A skip count says how many checks did not happen; it does not say what would
+    make them happen, and a bare run does not print the reasons at all. Without
+    this, a checkout missing one capture quietly stops checking twenty-odd
+    things and still reports success.
+
+    Read off the skip reports rather than off a counter, because those are what
+    ``-n auto`` brings back from the workers.
+    """
+    missing: dict[str, int] = {}
+    for report in terminalreporter.stats.get("skipped", []):
+        longrepr = getattr(report, "longrepr", None)
+        if not isinstance(longrepr, tuple) or len(longrepr) != 3:
+            continue
+        reason = str(longrepr[2])
+        for wording in (NOT_EXTRACTED, NOT_EXPORTED):
+            tail = wording.partition("{label}")[2]
+            if tail in reason:
+                label = reason.split(tail)[0].removeprefix("Skipped: ").strip()
+                missing[label] = missing.get(label, 0) + 1
+    if not missing:
+        return
+    write = terminalreporter.write_line
+    write("")
+    write("builds a test names and this checkout does not hold:")
+    for label, count in sorted(missing.items()):
+        write(f"  {label:<8} {count} test(s) skipped")
+    write("  bring one in with:")
+    write(
+        "    python -m idleonwikibot extract --version <label> "
+        "--pak <that build's default.pak>"
+    )
+
+
+@pytest.fixture(scope="session")
+def real_decipherer() -> Decipherer:
     """The installed build, deciphered once and annotated against its own sections.
 
     The bundle is always ``load_bundle()``, whatever Steam has on disk, so every
@@ -94,8 +137,8 @@ def real_decipherer(newest_capture_label: str) -> Decipherer:
 
     Measured before repointing it: all 17 pass against ``1.20a`` and not one
     asserts a 1.19 value, which is what it means to say the argument never chose
-    the corpus. Every other test that needs a real build asks
-    :func:`newest_capture_label` for the same reason.
+    the corpus. It names its build outright now, as every other test that needs
+    a real one does.
 
     Shared read-only -- nothing a test does to the returned ``Decipherer`` should
     carry meaning between tests, since every other test in the session sees the
@@ -107,7 +150,7 @@ def real_decipherer(newest_capture_label: str) -> Decipherer:
     this fixture, silently, for the whole session.
     """
     try:
-        return Decipherer(newest_capture_label)
+        return Decipherer("1.20d")
     except (GameNotFound, FileNotFoundError, OSError):  # pragma: no cover
         pytest.skip("game bundle not available")
 

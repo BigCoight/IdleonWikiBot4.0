@@ -245,7 +245,9 @@ class TestNpcHeads:
         assert not carried, f"the table still carries joke fields for {carried}"
 
 
-def test_the_quest_order_names_the_same_quests_the_dialogue_does() -> None:
+def test_the_quest_order_names_the_same_quests_the_dialogue_does(
+    extracted: Callable[..., Version],
+) -> None:
     # `SceneNPCquestOrder` is 349 long, the same as the quest-info table, and its
     # nth entry is the internal name of the quest the nth row describes. That is
     # the string `NpcRepo` already carries, so the join is exact rather than
@@ -254,9 +256,7 @@ def test_the_quest_order_names_the_same_quests_the_dialogue_does() -> None:
     # The two extras are the two dialogue lines that carry a quest title without
     # being quests: Scripticus's `Git Gud` and Desert Davey's task-board
     # introduction. A title does not make a line a quest.
-    from idleonwikibot.repos.version import Version
-
-    built = Version("1.20a")
+    built = extracted("1.20a")
     titled = {q.internal_name for q in QuestNameRepo.load(built).as_list}
     asked = {q.internal_name for n in NpcRepo.load(built).as_list for q in n.quests}
 

@@ -7,6 +7,7 @@ match them.
 
 from __future__ import annotations
 
+from collections.abc import Callable
 from typing import Any
 
 import pytest
@@ -22,8 +23,8 @@ from idleonwikibot.repos.world6.summon_upgrade_repo import SummonUpgradeRepo
 
 
 @pytest.fixture
-def version(newest_capture_label: str) -> Version:
-    return Version(newest_capture_label)
+def version(extracted: Callable[..., Version]) -> Version:
+    return extracted("1.20d")
 
 
 class TestRowCounts:

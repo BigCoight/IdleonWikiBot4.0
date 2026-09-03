@@ -215,12 +215,14 @@ class TestTheTwoSourcesStayApart:
 
 
 class TestTheDeclarationIsLeftAlone:
-    def test_a_disagreement_is_kept_rather_than_resolved(self) -> None:
+    def test_a_disagreement_is_kept_rather_than_resolved(
+        self, extracted: Callable[..., Version]
+    ) -> None:
         # `Trappers Folly` against `Trappers Folley` is the developer's own
         # inconsistency and nothing in the data says which was meant. Correcting
         # either direction publishes a confident answer that half the time is
         # the wrong one; five NPCs are in this position on 1.20d.
-        found = npc_places.gather(Version("1.20d"))
+        found = npc_places.gather(extracted("1.20d"))
         by_name = {one.npc.name: one for one in found.disagreements}
         hunt = by_name["Lord of the Hunt"]
         assert hunt.declared == "Trappers Folly"
@@ -228,12 +230,14 @@ class TestTheDeclarationIsLeftAlone:
         assert hunt.npc.head is not None
         assert hunt.npc.head.location == "Trappers Folly"
 
-    def test_the_placement_never_writes_the_declared_location(self) -> None:
+    def test_the_placement_never_writes_the_declared_location(
+        self, extracted: Callable[..., Version]
+    ) -> None:
         # The declared field is the only surviving record of a wiki scrape
         # nothing can regenerate, and 30 NPCs have none. A join that filled the
         # blanks in would destroy the distinction between what is known and what
         # was worked out.
-        npcs = NpcRepo.load(Version("1.20d")).by_key.values()
+        npcs = NpcRepo.load(extracted("1.20d")).by_key.values()
         placed_but_undeclared = [
             one
             for one in npcs
@@ -248,8 +252,10 @@ class TestTheDeclarationIsLeftAlone:
 
 
 class TestTheReport:
-    def test_the_five_disagreements_are_on_the_page(self) -> None:
-        page = npc_places.render(npc_places.gather(Version("1.20d")))
+    def test_the_five_disagreements_are_on_the_page(
+        self, extracted: Callable[..., Version]
+    ) -> None:
+        page = npc_places.render(npc_places.gather(extracted("1.20d")))
         assert "## The 5 disagreements" in page
         for name in (
             "Lord of the Hunt",
@@ -260,10 +266,12 @@ class TestTheReport:
         ):
             assert f"| {name} |" in page
 
-    def test_both_spellings_survive_side_by_side(self) -> None:
+    def test_both_spellings_survive_side_by_side(
+        self, extracted: Callable[..., Version]
+    ) -> None:
         # A page that printed only the map's name would resolve the
         # disagreement by omission, which is the same wrong answer as
         # correcting the field.
-        page = npc_places.render(npc_places.gather(Version("1.20d")))
+        page = npc_places.render(npc_places.gather(extracted("1.20d")))
         assert "`Trappers Folly`" in page
         assert "`Trappers Folley`" in page

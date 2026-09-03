@@ -77,7 +77,6 @@ def test_a_short_duration_list_is_filled_rather_than_leaving_frames_untimed() ->
 
 
 def test_the_npc_pictures_are_named_after_rows_the_game_has(
-    newest_capture_label: str,
 ) -> None:
     # The claim this whole export rests on. The resource table calls the actor
     # type `NPCs` and names each animation after the NPC it draws; here those
@@ -86,11 +85,11 @@ def test_the_npc_pictures_are_named_after_rows_the_game_has(
     # matches on the names.
     rows: set[str] = set()
     for section in DIALOGUE:
-        path = SECTIONS_ROOT / newest_capture_label / f"{section}.json"
+        path = SECTIONS_ROOT / "1.20d" / f"{section}.json"
         if path.is_file():
             rows |= set(json.loads(path.read_text(encoding="utf-8")))
     if not rows:
-        pytest.skip(f"{newest_capture_label} has no dialogue sections extracted")
+        pytest.skip("1.20d has no dialogue sections extracted")
     names = [one.name for one in _npc_sprite().animations]
     unmatched = [one for one in names if one not in rows]
     # `questDisp` is the one animation on the sheet that is not an NPC.

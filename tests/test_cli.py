@@ -10,6 +10,7 @@ from __future__ import annotations
 
 import argparse
 import re
+from collections.abc import Callable
 from pathlib import Path
 from typing import Any
 
@@ -18,6 +19,7 @@ import pytest
 from idleonwikibot.core.cli import COMMAND_MODULES, build_parser
 from idleonwikibot.paths import ARCHIVE_ROOT, EXPORTED_ROOT, SECTIONS_ROOT
 from idleonwikibot.repos import overrides
+from idleonwikibot.repos.version import Version
 
 #: Every command, in the order `--help` lists them. The order is a decision --
 #: pipeline, then comparisons, then patch day -- not an alphabetisation, so it is
@@ -220,7 +222,7 @@ class TestWithProposalsAndMarkdown:
         tmp_path: Path,
         monkeypatch: pytest.MonkeyPatch,
         capsys: pytest.CaptureFixture[str],
-        newest_capture_label: str,
+        extracted: Callable[..., Version],
     ) -> None:
         from conftest import fake_overrides
 
@@ -253,7 +255,7 @@ class TestWithProposalsAndMarkdown:
         destination = tmp_path / "out"
         args = argparse.Namespace(
             bundle=bundle,
-            version=newest_capture_label,
+            version=extracted("1.20d").version,
             with_proposals=True,
             colour=False,
             markdown=destination,

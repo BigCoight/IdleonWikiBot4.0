@@ -526,6 +526,49 @@ and the manifest id makes the depot re-fetchable. Peak disk stays near one build
 - Decision 140's loss cost the suite thirty single-capture tests and **zero real
   comparisons**: everything else naming `"1.19"` was argument parsing or synthetic
   fixtures under `tmp_path`.
+- **Superseded by the rule below.** The harm 168 named is real and its remedy was
+  the wrong half: a lost capture and a lost label were the same event because the
+  tests *failed*, not because they named a build.
+
+**A test names the build it is about, and skips when that build is not here.**
+2026-09-04, maintainer: *"tests are fine if they pin a specific version, but any
+version is a no. these tests should skip if that version isn't on disk."*
+
+- **Asking for whatever is newest makes every assertion a claim about an unknown
+  corpus.** `newest_capture_label` served 170 tests across 8 files. The same line
+  meant one build today and another after the next capture, and when a build
+  moved, the failure read as a bug in the reader rather than as the game having
+  changed. It also concealed its own faults: it sorted `1.20d` *below* `1.19b`
+  for want of a manifest, so for an unknown period every one of those 170 tests
+  was checking a build five older than the one it claimed.
+- **Skipping is what makes naming a build safe**, and it answers 168 in full.
+  `generated/` is regenerable and routinely incomplete -- a fresh worktree holds
+  none of it, and a capture is brought current one command at a time -- so a
+  checkout that has not extracted a build has nothing to say about it, which is
+  not the same as the code being wrong.
+- `conftest.extracted(label)` and `conftest.exported(label)` are session fixtures
+  returning a lookup. Named `extracted` rather than `capture` because
+  `store.capture` is a different thing that five test files already call.
+- **A skip that nobody sees is worse than a failure.** `pytest_terminal_summary`
+  names every build a test asked for and the checkout does not hold, with the
+  count and the command. It reads the skip *reports* rather than a counter,
+  because `-n auto` runs every test in a worker and a module global would be
+  filled in the wrong process.
+- **Measured 2026-09-04 against `main`'s 51 captures.** With every build present:
+  3,026 passed, 2 skipped -- unchanged. With `1.20a` withheld: **0 failed**, 10
+  skipped, both named. With `generated/` removed entirely, which is a fresh
+  worktree: **0 failed**, 2,898 passed, 80 skipped, `1.20a` and `1.20d` named.
+  Before this, that last case was 13 failures and no explanation.
+
+**A report's own hardcoded build was a bug, not just a smell.**
+`tools/reports/unread_sections.sections_read()` expanded a repository's declared
+*prefix* against `1.20a` no matter which build the caller asked about, so a
+report on any other build compared one build's prefix expansion with another
+build's tables and called the difference unread. `version` is a required
+argument of both functions now. `extracted_sections` also returned an **empty
+set** for a build that was not extracted -- read straight into *tables read of
+total*, which made a missing capture look like an extractor that wrote nothing --
+and it raises instead.
 
 ---
 
