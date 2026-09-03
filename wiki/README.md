@@ -99,8 +99,8 @@ convention and are expected to move.
 | `Template_QuestNote.wiki` | `Template:QuestNote` | a person |
 | `Module_Quest.lua` | `Module:Quest` | a person |
 | `Data_Quests.wiki` | `Data:Quests` | a person |
-| `Template_NPCQuests.wiki` | `Template:NPCQuests` | a person |
-| `Template_NPCQuests_Row.wiki` | `Template:NPCQuests/Row` | a person |
+| `Template_NPCQuestTable.wiki` | `Template:NPCQuestTable` | a person |
+| `Template_NPCQuestTable_Row.wiki` | `Template:NPCQuestTable/Row` | a person |
 | `Data_NPCNotes.wiki` | `Data:NPCNotes` | a person, a view only |
 | `Template_NPCNotes_Row.wiki` | `Template:NPCNotes/Row` | a person |
 
@@ -115,7 +115,7 @@ breaks while both exist. `Quests` can be dropped once `Template:Quest` and
 
 **`Template:QuestTable` is somebody else's** — it already exists, queries the
 old `Quests` table and is transcluded on eight pages. It is left alone, which
-is why the display template here is called `NPCQuests`. It takes the same
+is why the display template here is called `NPCQuestTable`. It takes the same
 parameters, so moving a page across is a change of name and nothing else.
 
 ### Before retiring anything, count the transclusions

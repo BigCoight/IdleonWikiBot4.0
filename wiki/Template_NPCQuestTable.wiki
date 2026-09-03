@@ -3,7 +3,7 @@
 | label = BOT
 | class = warn
 | title = This template reads bot-written data.
-| content = The rows come from the '''QuestData''' Cargo table, which [[Data:Quests]] fills from [[Module:Quest/data.json]]. '''This template itself is presentation and is safe to edit''' — the bot never writes it. To change what a row '''says''', change the bot; to change how it '''looks''', change this template and [[Template:NPCQuests/Row]].
+| content = The rows come from the '''QuestData''' Cargo table, which [[Data:Quests]] fills from [[Module:Quest/data.json]]. '''This template itself is presentation and is safe to edit''' — the bot never writes it. To change what a row '''says''', change the bot; to change how it '''looks''', change this template and [[Template:NPCQuestTable/Row]].
 }}
 
 Draws every quest an NPC offers. Replaces a <code>{{tl|Quest/head}}</code> and
@@ -27,12 +27,12 @@ on NPC pages.
 
 === Usage ===
 On the NPC's own page:
-<pre>{{NPCQuests}}</pre>
+<pre>{{NPCQuestTable}}</pre>
 
 Somewhere else, or for a page whose title is not the NPC's name:
-<pre>{{NPCQuests|npc=Dog Bone}}
-{{NPCQuests|npc=Scripticus|collapsed}}
-{{NPCQuests|npc=Scripticus|caption=Scripticus's quests|collapsed=y}}</pre>
+<pre>{{NPCQuestTable|npc=Dog Bone}}
+{{NPCQuestTable|npc=Scripticus|collapsed}}
+{{NPCQuestTable|npc=Scripticus|caption=Scripticus's quests|collapsed=y}}</pre>
 
 === Parameters ===
 {| class="wikitable"
@@ -69,7 +69,7 @@ that page passes <code>npc=</code>. It is the only one.
 |order by=QuestNumber
 |limit=100
 |format=template
-|template=NPCQuests/Row
+|template=NPCQuestTable/Row
 |named args=yes
 }}
 |}</includeonly>

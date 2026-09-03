@@ -2,7 +2,7 @@
 | label = BOT
 | class = warn
 | title = This page is generated and should not be edited.
-| content = The call below stores one row of the '''QuestData''' Cargo table per quest, from the data [[Module:Quest/data.json]] holds. IdleonWikiBot writes that data from the game's own files.<br/>To change what a row '''says''', change the bot. To change how a row '''looks''', edit [[Template:NPCQuests]] or its row template.<br/>Blanking this page empties the QuestData table, and every page querying it goes blank with it.
+| content = The call below stores one row of the '''QuestData''' Cargo table per quest, from the data [[Module:Quest/data.json]] holds. IdleonWikiBot writes that data from the game's own files.<br/>To change what a row '''says''', change the bot. To change how a row '''looks''', edit [[Template:NPCQuestTable]] or its row template.<br/>Blanking this page empties the QuestData table, and every page querying it goes blank with it.
 }}
 
 Notes are '''not''' here. A quest's note is written on its NPC's own page with
