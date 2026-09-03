@@ -18,6 +18,7 @@ from idleonwikibot.models.enums.component_kind import ComponentKind
 from idleonwikibot.repos.npc.npc_head_repo import NpcHeadRepo
 from idleonwikibot.repos.npc.npc_repo import NpcRepo
 from idleonwikibot.repos.npc.quest_name_repo import QuestNameRepo
+from idleonwikibot.repos.overrides import load
 from idleonwikibot.repos.version import Version
 
 BuildVersion = Callable[..., Version]
@@ -58,9 +59,7 @@ def line(kind: str, **args: object) -> dict[str, object]:
 
 
 class TestQuestNames:
-    def test_a_two_digit_difficulty_is_not_truncated(
-        self, build: BuildVersion
-    ) -> None:
+    def test_a_two_digit_difficulty_is_not_truncated(self, build: BuildVersion) -> None:
         # Reading `diff[0]` -- the first *character* -- publishes the three
         # quests at difficulty 10 as difficulty 1.
         version = build(
@@ -162,9 +161,7 @@ class TestNpcs:
         assert (len(npc.dialogue), len(npc.quests)) == (2, 0)
         assert npc.dialogue[1].next_index == 2
 
-    def test_a_title_does_not_make_a_line_a_quest(
-        self, build: BuildVersion
-    ) -> None:
+    def test_a_title_does_not_make_a_line_a_quest(self, build: BuildVersion) -> None:
         # Two lines that are not quests carry a title in SceneNPCquestInfo --
         # Scripticus's `Git Gud` and Desert Davey's task-board introduction.
         version = build(
@@ -223,13 +220,29 @@ class TestNpcHeads:
         for name in list(names)[:20]:
             assert first.require(name).star_sign == second.require(name).star_sign
 
-    def test_a_lifted_value_is_not_marked_rolled(self, build: BuildVersion) -> None:
-        # The difference matters: a value the wiki already shows must never be
-        # mistaken for one this project invented.
+    def test_every_joke_field_is_rolled_and_none_is_carried(
+        self, build: BuildVersion
+    ) -> None:
+        # Nothing in the game holds a star sign, a maiden name or a birth
+        # weight, and no code makes one -- they are assigned at random. So
+        # there is no value to be faithful to, and the table carries none:
+        # every NPC's three are rolled from its name.
         version = build(RANDOlist=[])
         heads = NpcHeadRepo.load(version)
-        assert not heads.require("Woodsman").rolled
-        assert heads.require("Woodsman").star_sign == "Leo"
+        assert heads.as_list
+        for head in heads.as_list:
+            assert head.star_sign
+            assert head.mothers_maiden_name
+            assert head.birth_weight
+
+        entries = load("npc_heads").get("npc", [])
+        assert entries, "the table should still name locations and types"
+        carried = [
+            one["name"]
+            for one in entries
+            if {"birth_weight", "star_sign", "mothers_maiden_name"} & set(one)
+        ]
+        assert not carried, f"the table still carries joke fields for {carried}"
 
 
 def test_the_quest_order_names_the_same_quests_the_dialogue_does() -> None:

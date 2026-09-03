@@ -53,7 +53,7 @@ class NpcHeadRepo(Repository[NpcHead]):
                     world=by_world.get(name, ""),
                     location=str(entry.get("location", "")),
                     kind=str(entry.get("type", "")),
-                    **self._joke(name, entry),
+                    **self._joke(name),
                 ),
             )
 
@@ -80,26 +80,32 @@ class NpcHeadRepo(Repository[NpcHead]):
                 found.setdefault(str(member).replace("_", " "), names[index])
         return found
 
-    def _joke(self, name: str, entry: dict[str, Any]) -> dict[str, Any]:
-        """The three joke fields, lifted where the table has them and rolled where not.
+    def _joke(self, name: str) -> dict[str, Any]:
+        """The three joke fields, rolled from the NPC's own name.
 
-        Rolling is seeded on the NPC's own name, so the same NPC gets the same
-        answer on every run and on every machine. An unseeded generator gives
-        values that survive only in whatever was published from them.
+        **Nothing in the game says any of this.** There is no star sign, no
+        maiden name and no birth weight in the bundle, and no code that makes
+        one: it is the wiki's running joke, assigned at random. So there is
+        nothing to be faithful to, and the only property worth having is that
+        the answer never moves.
+
+        Seeding on the name gives that. `random.Random` hashes a string seed
+        with SHA-512 rather than `hash()`, so the same NPC gets the same answer
+        on every run, every machine and every Python.
+
+        **These were held in a table until they were rolled here**, lifted from
+        3.0's published export because that export was the only record of an
+        unseeded roll nobody could reproduce. Keeping them meant carrying that
+        table's own damage -- 3.0 read the values through
+        ``str.strip("$$NEWLINE$$")``, which strips a *set* of characters, so 41
+        values beginning `$ N E W L I` had lost their first letter and had to be
+        repaired by hand. Rolling every NPC ends both the table and the repairs.
         """
-        if "star_sign" in entry and "mothers_maiden_name" in entry:
-            return {
-                "birth_weight": entry.get("birth_weight", 0),
-                "star_sign": str(entry["star_sign"]),
-                "mothers_maiden_name": str(entry["mothers_maiden_name"]),
-                "rolled": False,
-            }
         table = load("npc_heads")
         roll = random.Random(name)
         low, high = int(table["birth_weight_min"]), int(table["birth_weight_max"])
         return {
-            "birth_weight": entry.get("birth_weight", roll.randint(low, high) / 100),
-            "star_sign": entry.get("star_sign", roll.choice(table["star_signs"])),
+            "birth_weight": roll.randint(low, high) / 100,
+            "star_sign": roll.choice(table["star_signs"]),
             "mothers_maiden_name": roll.choice(table["maiden_names"]),
-            "rolled": True,
         }

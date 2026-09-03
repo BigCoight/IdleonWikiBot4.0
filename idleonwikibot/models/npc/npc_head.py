@@ -10,13 +10,15 @@ class NpcHead(Model):
     """An NPC's world, where it stands, and the running joke.
 
     Only ``world`` is in the game's data, worked out from the seven `RANDOlist`
-    entries that group NPCs by world. Everything else comes from
-    `overrides/tables/npc_heads.toml`: `location` and `kind` from the wiki, and the
-    three joke fields from a published table, which is the only record of them:
-    they were rolled once with an unseeded generator and cannot be reproduced.
+    entries that group NPCs by world. ``location`` and ``kind`` come from
+    `overrides/tables/npc_heads.toml` and are the wiki's, because the game says
+    neither.
 
-    An NPC with no entry gets the three joke fields rolled from the same lists,
-    seeded on its own name so the answer is stable.
+    **The three joke fields are not the game's and are not the wiki's either.**
+    Nothing in the bundle holds a star sign, a maiden name or a birth weight,
+    and no code makes one; they are assigned at random. `NpcHeadRepo` rolls all
+    three from the NPC's own name, so they are stable without being a record of
+    anything.
     """
 
     #: The world the NPC belongs to, or empty where no list names it.
@@ -26,14 +28,10 @@ class NpcHead(Model):
     #: `Secret`, `Event`, `PC`. Empty for an ordinary NPC.
     kind: str = ""
 
+    #: The running joke, rolled from the NPC's name. Not a fact about anything.
     birth_weight: Numeric = 0
     star_sign: str = ""
     mothers_maiden_name: str = ""
-
-    #: Whether the three joke fields were rolled here rather than lifted from
-    #: the published table. Recorded so a value the wiki already shows is never
-    #: mistaken for one this project invented.
-    rolled: bool = False
 
     class Meta:
         match_on = "world"
