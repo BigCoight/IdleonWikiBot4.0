@@ -33,6 +33,7 @@ function p.store(frame)
             '|item=', value(one.itemDisplayName),
             '|tab=', value(one.tab),
             '|section=', value(one.section),
+            '|sectionKey=', value(one.sectionKey),
             '|slot=', value(one.slot),
             '|order=', value(one.order),
             '|desc=', value(one.description),

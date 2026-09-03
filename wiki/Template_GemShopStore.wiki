@@ -29,6 +29,11 @@ data: a section is its position in the grid and nothing else, so the names are
 kept in the bot at <code>overrides/tables/gem_shop.toml</code> and a name typed
 in the wrong place there relabels every section after it.
 
+'''<code>SectionKey</code> is what a query matches on.''' <code>Dailies N'
+Resets</code> carries an apostrophe, and a section name put into a Cargo query
+ends the SQL string early. <code>Section</code> is the name as a reader sees
+it; <code>SectionKey</code> is the same without apostrophes.
+
 === Slot ===
 <code>Slot</code> is the purchase's place in its list, one to eight. It is kept
 even though the empty slots are not: Time Candy sells four and then nothing
@@ -48,6 +53,7 @@ obol stacks, Cosmic Candy.
  |ItemName=String
  |Tab=String
  |Section=String
+ |SectionKey=String
  |Slot=Integer
  |RowOrder=Integer
  |Description=Wikitext
@@ -63,6 +69,7 @@ obol stacks, Cosmic Candy.
  |ItemName={{{item|}}}
  |Tab={{{tab|}}}
  |Section={{{section|}}}
+ |SectionKey={{{sectionKey|}}}
  |Slot={{{slot|}}}
  |RowOrder={{{order|-1}}}
  |Description={{{desc|}}}

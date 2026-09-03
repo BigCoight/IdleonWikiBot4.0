@@ -388,6 +388,11 @@ def gem_shop_rows(source: Source) -> list[dict[str, Any]]:
     as well as items -- gem bundles, daily resets, chat rings -- and those rows
     name no item the game holds elsewhere. A page wanting a picture falls back
     to the purchase's own name.
+
+    **A section is queried by `sectionKey`, not by its name.** `Dailies N'
+    Resets` carries an apostrophe, and a section name reaching a Cargo query
+    ends the SQL string early: `Section='Dailies N' Resets'`. The same reason
+    `nameKey` exists, and the same fix.
     """
     items = source.repo(ItemRepo)
     named = {key: str(item.display_name) for key, item in items.items()}
@@ -402,6 +407,7 @@ def gem_shop_rows(source: Source) -> list[dict[str, Any]]:
                 "itemDisplayName": _item_named(named, str(one.item)),
                 "tab": one.tab,
                 "section": one.section,
+                "sectionKey": _name_key(one.section),
                 "slot": one.slot,
                 "order": order,
                 "description": str(one.description),

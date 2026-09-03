@@ -42,6 +42,16 @@ A whole tab at once takes <code>tab=</code> instead:
 | <code>noheading</code> || Any value drops the heading above the table.
 |}
 
+=== Apostrophes ===
+Pass <code>section</code> the name as it reads — <code>Dailies N' Resets</code>.
+The query matches on <code>SectionKey</code> and strips the apostrophe from
+what is passed, because a section name reaching a Cargo query ends the SQL
+string early and the table renders as
+<code>Error: unclosed string literal</code>.
+
+Both spellings are stripped: the value may arrive as a character or as
+<code>&amp;#39;</code>, and only one of the two is what a given caller sends.
+
 === It opens its own table ===
 This replaced [[Template:Gemshop/head]], which opened the table and left the
 page to close it. The classes, the caption and the column widths below are that
@@ -68,7 +78,7 @@ packs, the arcade balls, the obol stacks, Cosmic Candy — where the game writes
 !Image!!style="width:15%;" |Name!!Desc!!Purchases!!style="width:12%;" |Gem Costs
 {{#cargo_query:tables=GemShop
 |fields=Name,NameKey,ItemName,Description,Cost,MaxPurchases,CostIncrement,Quantity,Section
-|where={{#if:{{{section|}}}|Section='{{{section}}}'|Tab='{{{tab|}}}'}} AND Name LIKE '_%'
+|where={{#if:{{{section|}}}|SectionKey='{{#replace:{{#replace:{{{section}}}|&#39;|}}|'|}}'|Tab='{{{tab|}}}'}} AND Name LIKE '_%'
 |order by=RowOrder
 |limit=500
 |format=template
