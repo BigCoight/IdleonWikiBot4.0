@@ -2,20 +2,54 @@
 
 from __future__ import annotations
 
+import json
+from pathlib import Path
+from typing import Any
+
 import pytest
 
+from idleonwikibot.core.extract.errors import StaleSection
 from idleonwikibot.models.enums.asset_kind import NamedBy
 from idleonwikibot.models.misc.asset import Asset
-from idleonwikibot.repos.misc.asset_repo import AssetRepo, _record_type
+from idleonwikibot.repos.misc.asset_repo import AssetRepo, resource_records
 from idleonwikibot.repos.overrides import FamilyBinding
 from idleonwikibot.repos.version import Version
 
 
 @pytest.fixture(scope="module")
 def assets(newest_capture_label: str) -> AssetRepo:
-    repo = AssetRepo.load(Version(newest_capture_label, strict=False))
+    """The newest capture's assets, or a skip where its table predates the shape.
+
+    Skipped rather than failed. A capture is brought current one command at a
+    time and on demand, so an archive whose newest capture is older than the
+    reader is a state to pass through, not a fault in the code under test -- and
+    a failure here would say the naming is broken when it is the corpus that is
+    old.
+    """
+    try:
+        repo = AssetRepo.load(Version(newest_capture_label, strict=False))
+    except StaleSection as stale:
+        pytest.skip(str(stale))
     assert isinstance(repo, AssetRepo)
     return repo
+
+
+@pytest.fixture(scope="module")
+def resources(assets: AssetRepo, newest_capture_label: str) -> list[dict[str, Any]]:
+    """The same capture's resource table, once `assets` has shown it can answer."""
+    section: list[dict[str, Any]] = Version(
+        newest_capture_label, strict=False
+    ).section("_resources")
+    return section
+
+
+def _capture_holding(root: Path, records: list[dict[str, Any]]) -> Version:
+    """A capture whose resource table is exactly these records."""
+    (root / "older").mkdir()
+    (root / "older" / "_resources.json").write_text(
+        json.dumps(records), encoding="utf-8"
+    )
+    return Version("older", sections_root=root, strict=False)
 
 
 def by_name(repo: AssetRepo, name: str) -> Asset:
@@ -91,31 +125,70 @@ class TestWhatTheSectionHasToCarry:
     """
 
     def test_a_row_says_what_kind_of_thing_it_is(
-        self, newest_capture_label: str
+        self, resources: list[dict[str, Any]]
     ) -> None:
-        section = Version(newest_capture_label, strict=False).section("_resources")
-        assert all(row.get("type") for row in section)
-        assert {row["type"] for row in section} > {"MbsSprite", "MbsMusic"}
+        assert all(row.get("type") for row in resources)
+        assert {row["type"] for row in resources} > {"MbsSprite", "MbsMusic"}
 
     def test_every_animation_carries_the_id_that_is_its_filename(
-        self, newest_capture_label: str
+        self, resources: list[dict[str, Any]]
     ) -> None:
         # Without it no sheet is named at all, so a section that lost the field
         # would empty the sixth naming route while everything still passed.
-        section = Version(newest_capture_label, strict=False).section("_resources")
         animations = [
-            one for row in section for one in (row.get("animations") or [])
+            one for row in resources for one in (row.get("animations") or [])
         ]
         assert len(animations) > 800
         assert all(one.get("id") is not None for one in animations)
 
-    def test_a_row_written_before_the_type_name_is_read_by_its_typecode(self) -> None:
-        # An archived section holds only the typecode. Reading it is what keeps
-        # `export --version <an old label>` naming anything at all without a
-        # re-extraction first.
-        assert _record_type({"kind": 15}) == "MbsMusic"
-        assert _record_type({"kind": 16, "type": "MbsActorType"}) == "MbsActorType"
-        assert _record_type({"kind": 12}) == ""
+    def test_a_section_written_before_the_type_refuses_rather_than_answering(
+        self, tmp_path: Path
+    ) -> None:
+        # The typecode beside a row is a position in that build's own type list,
+        # so reading the older shape by it puts a record's id back as its name --
+        # `f` where the answer is `Scenery2`, on a row that looks ordinary. What
+        # makes it worth refusing is that nothing else says so: no count moves.
+        version = _capture_holding(
+            tmp_path, [{"id": 359, "kind": 16, "name": "Scenery2"}]
+        )
+        with pytest.raises(StaleSection) as raised:
+            resource_records(version)
+        assert "a record stated its type" in str(raised.value)
+        assert "extract --version older" in str(raised.value)
+
+    def test_a_section_written_before_the_animation_id_refuses_too(
+        self, tmp_path: Path
+    ) -> None:
+        # Counting the animations instead is the same wrong answer reached
+        # politely: it had 75 of 534 sheets under another monster's name.
+        version = _capture_holding(
+            tmp_path,
+            [
+                {
+                    "id": 2,
+                    "type": "MbsSprite",
+                    "name": "monsters",
+                    "animations": [{"name": "w7b2", "durations": [1, 1]}],
+                }
+            ],
+        )
+        with pytest.raises(StaleSection) as raised:
+            resource_records(version)
+        assert "an animation stated its id" in str(raised.value)
+
+    def test_a_current_section_is_handed_back_whole(self, tmp_path: Path) -> None:
+        # The gate reads the two fields and nothing else: a table carrying them
+        # is passed through untouched, so no row is dropped on the way in.
+        records = [
+            {"id": 363, "type": "MbsMusic", "name": "GrassMaps"},
+            {
+                "id": 2,
+                "type": "MbsSprite",
+                "name": "monsters",
+                "animations": [{"id": 215, "name": "w7b2", "durations": [1, 1]}],
+            },
+        ]
+        assert resource_records(_capture_holding(tmp_path, records)) == records
 
 
 def test_a_sound_takes_the_name_the_table_declares(assets: AssetRepo) -> None:

@@ -20,7 +20,6 @@ from idleonwikibot.core.extract.source import GameNotFound
 from idleonwikibot.core.logic.report import Decipherer
 from idleonwikibot.core.store.archive import Archive
 from idleonwikibot.core.store.entry import VersionEntry
-from idleonwikibot.core.store.sweep import parse_list
 from idleonwikibot.paths import SECTIONS_ROOT
 
 
@@ -63,19 +62,18 @@ def _newest_first(entries: list[VersionEntry]) -> list[VersionEntry]:
     the last capture became the *oldest* build and this fixture handed thirty
     tests a five-year-old corpus that does not have the rows they check.
 
-    Publication order comes from the manifest list, the same source the sweep's
-    naming pass uses. A capture whose manifest the list does not mention keeps
-    its capture-order position, behind everything the list can date.
+    Build order is the archive's own answer, and every caller takes it from
+    there. Dating the captures here from the transcribed manifest list instead
+    put everything the list cannot date behind everything it can -- and the five
+    newest record no manifest at all, so `1.20d` sorted below `1.19b` and the
+    newest capture this returned was five builds old.
     """
-    listing = Path("docs/steam-manifests.md")
-    when = (
-        {one.gid: one.when for one in parse_list(listing.read_text(encoding="utf-8"))}
-        if listing.is_file()
-        else {}
-    )
-    dated = [one for one in entries if one.manifest in when]
-    dated.sort(key=lambda one: when[str(one.manifest)], reverse=True)
-    return dated + [one for one in reversed(entries) if one.manifest not in when]
+    ordered = {one.label: one for one in entries}
+    named = [
+        ordered.pop(one.label) for one in Archive().in_build_order()
+        if one.label in ordered
+    ]
+    return list(reversed(named)) + [one for one in entries if one.label in ordered]
 
 
 @pytest.fixture(scope="session")

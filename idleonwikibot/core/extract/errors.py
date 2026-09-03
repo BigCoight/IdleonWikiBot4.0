@@ -61,3 +61,35 @@ class SectionNotFound(ExtractionError):
             f"Section {name!r} was not found in version {version}. "
             f"It may have been renamed or removed in this patch."
         )
+
+
+class StaleSection(ExtractionError):
+    """A section is present, but an older extractor wrote it and left out a field.
+
+    The section reads perfectly well and answers wrongly. ``_resources`` before a
+    record stated its type is the case this exists for: the reader falls back to
+    the typecode, the typecode is a position in that build's own type list, and
+    the names that come out are the record ids read back as text -- ``'f'`` where
+    the answer is ``Scenery2``. Nothing raises and no count moves.
+
+    **A number cannot be compared here.** ``formatVersion`` is stamped at capture
+    time and says nothing about which extractor wrote a section afterwards, so a
+    capture stamped current can hold an older shape. The field the reader needs
+    is the thing to ask for, and its absence is the whole answer: **the capture is
+    not wrong, it is old**, and the command below is what brings it current.
+
+    The tempting wrong answer is to read the old shape anyway. Two readers of one
+    section means every later change to it has to keep both working, for captures
+    that are re-derived on demand and cost one command each.
+    """
+
+    def __init__(self, name: str, version: str, missing: str, describes: str) -> None:
+        self.name = name
+        self.version = version
+        self.missing = missing
+        super().__init__(
+            f"{version}'s {name} section was written before {missing}, so "
+            f"{describes} cannot be read.\nIt is written by:\n    "
+            f"python -m idleonwikibot extract --version {version} "
+            f"--pak <that build's default.pak>"
+        )

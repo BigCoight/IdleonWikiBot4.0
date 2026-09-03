@@ -27,6 +27,7 @@ import re
 from dataclasses import dataclass, field
 from typing import Any
 
+from idleonwikibot.core.extract.errors import StaleSection
 from idleonwikibot.models.enums.asset_kind import AssetKind, NamedBy
 from idleonwikibot.models.item.item_detail import ItemDetail
 from idleonwikibot.models.misc.asset import Asset, split_family
@@ -40,6 +41,7 @@ from idleonwikibot.repos.overrides import (
     sprite_sheets,
 )
 from idleonwikibot.repos.registry import by_name
+from idleonwikibot.repos.version import Version
 
 #: ``sprite-204-7``, ``background-228-0``, ``sound-717``. The trailing number is
 #: a frame or animation index and varies; the resource id is the first one.
@@ -55,14 +57,11 @@ SHEET_NAMED = re.compile(r"sprite-(\d+)-(\d+)")
 #: pattern rather than another alternative in the one above.
 SCENE_NAMED = re.compile(r"scene-(\d+)")
 
-#: The record types this names things from, as ``resources.mbs`` declares them.
+#: The record types this names things from, **as the row itself declares them**.
+#: The ``kind`` beside a row is a typecode, which is a position in that build's
+#: own type list rather than a fixed number, so matching on it reads one build's
+#: table with another's key.
 BACKGROUND, SOUND, ACTOR_TYPE = "MbsBackground", "MbsMusic", "MbsActorType"
-
-#: The typecode each of those three had on every build captured so far, for a
-#: ``_resources`` section written before the type name was carried. **A typecode
-#: is a position in the build's own type list**, so this is a reading of what
-#: older sections happen to hold and not a rule about the format.
-TYPECODES = {11: BACKGROUND, 15: SOUND, 16: ACTOR_TYPE}
 
 #: Where the resource and scene tables are written by the extractor.
 RESOURCES_SECTION = "_resources"
@@ -230,15 +229,21 @@ class AssetRepo(Repository[Asset]):
         Absent when the extraction had no packed asset blob to read the table
         out of. That costs the numbered names and nothing else, so it is not an
         error -- a bundle handed over on its own has no blob beside it.
+
+        Raises:
+            StaleSection: If the section is present but older than the fields
+                this reads. Absent and stale are different answers: one is a
+                capture that never had the table, the other is one whose table
+                is a command away.
         """
         if not self.version.has_section(RESOURCES_SECTION):
             return {}
         names: dict[str, str] = {}
-        for record in self.version.section(RESOURCES_SECTION):
+        for record in resource_records(self.version):
             name = str(record.get("name") or "")
             if not name:
                 continue
-            kind = _record_type(record)
+            kind = str(record["type"])
             if kind == SOUND:
                 names[f"sound-{record['id']}"] = name
             elif kind == BACKGROUND:
@@ -271,8 +276,11 @@ class AssetRepo(Repository[Asset]):
         size each animation records for its own sheet, counting had 75 of 534
         sheets under the wrong name.
 
-        A ``_resources`` section written before the id was carried names no
-        sheet at all, and says so rather than falling back to the count.
+        Raises:
+            StaleSection: If the section predates the id. Falling back to the
+                count for those captures is the same wrong answer arrived at
+                more politely, and it would have to be kept working for every
+                later change to the table.
         """
         if not self.version.has_section(RESOURCES_SECTION):
             return {}, {}
@@ -285,8 +293,7 @@ class AssetRepo(Repository[Asset]):
         sheets: dict[str, str] = {}
         counts: dict[str, int] = {}
         frames: dict[str, int] = {}
-        unplaced = 0
-        for record in self.version.section(RESOURCES_SECTION):
+        for record in resource_records(self.version):
             animations = record.get("animations")
             if not isinstance(animations, list):
                 continue
@@ -296,23 +303,13 @@ class AssetRepo(Repository[Asset]):
                 count = len(durations) if isinstance(durations, list) else 0
                 if name and count:
                     frames[name] = count
-                identifier = animation.get("id")
-                if identifier is None:
-                    unplaced += 1
-                    continue
-                stem = f"sprite-{record['id']}-{identifier}"
+                stem = f"sprite-{record['id']}-{animation['id']}"
                 if stem not in shipped:
                     continue
                 if name:
                     sheets[stem] = name
                 if count:
                     counts[stem] = count
-        if unplaced:
-            self.version.problem(
-                f"{unplaced} animations in {RESOURCES_SECTION} carry no id, so no "
-                "sprite sheet can be named. The section was written by an "
-                "extraction older than the id, and wants re-extracting."
-            )
         _bind_by_hand(sheets, counts, frames)
         return sheets, counts
 
@@ -389,16 +386,45 @@ def _bind_by_hand(
             counts.pop(stem, None)
 
 
-def _record_type(record: dict[str, Any]) -> str:
-    """What kind of thing one resource-table row describes.
+def resource_records(version: Version) -> list[dict[str, Any]]:
+    """One capture's resource table, or a refusal if an older extractor wrote it.
 
-    The row states its declared type -- ``MbsMusic``, ``MbsActorType`` -- and
-    that is what to match on. ``kind`` is the typecode the table names the type
-    by, which is a position in the build's own type list rather than a fixed
-    number, and it is all a section written before the name was carried has.
+    Two fields carry the whole of what this module asks the table for: a
+    record's **type**, which says whether a row names a sound, a background or a
+    sprite, and an animation's **id**, which is the number in the sheet's
+    filename. A section written before either was carried still parses, and
+    answers wrongly rather than emptily.
+
+    Raises:
+        StaleSection: If either field is missing anywhere in the section.
+            **Not a fallback and not a warning.** The typecode beside a row
+            looks like a way to read the older shape and is not one: it is a
+            position in that build's own type list, so reading it as though it
+            were fixed puts a record's own id back as its name -- ``'f'`` where
+            the answer is ``Scenery2``, on a row that looks perfectly ordinary.
+            A capture is brought current by re-extracting that one, which is
+            what the message says.
     """
-    stated = str(record.get("type") or "")
-    return stated or TYPECODES.get(int(record.get("kind", -1)), "")
+    section: list[dict[str, Any]] = version.section(RESOURCES_SECTION)
+    if any(not record.get("type") for record in section):
+        raise StaleSection(
+            RESOURCES_SECTION,
+            version.version,
+            "a record stated its type",
+            "the names it holds for the numbered assets",
+        )
+    if any(
+        animation.get("id") is None
+        for record in section
+        for animation in record.get("animations") or ()
+    ):
+        raise StaleSection(
+            RESOURCES_SECTION,
+            version.version,
+            "an animation stated its id",
+            "which picture each sprite sheet is of",
+        )
+    return section
 
 
 def _stem(identifier: str) -> str:

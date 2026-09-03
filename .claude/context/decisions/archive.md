@@ -668,6 +668,78 @@ that change, made on purpose.)*
   together. That is a task, and the docstrings that asserted the opposite are
   corrected rather than left standing.
 
+## A capture older than its reader says so (Task 75)
+
+**A section written by an older extractor is refused, named and left alone.**
+`_resources` before Task 61 carries no `type` on a row and no `id` on an
+animation. It parses perfectly, and answers wrongly: `AssetRepo` fell back to
+the typecode beside the row, the typecode is a position in that build's own type
+list, and what came back out was each record's own id read as text -- `'f'` where
+the answer is `Scenery2`, `'k'` for `GrassMaps`. Nothing raised and no count
+moved.
+
+Reading it now raises `StaleSection`, naming the capture, the section and the one
+command that brings that capture current:
+
+```
+1.19b's _resources section was written before a record stated its type, so the
+names it holds for the numbered assets cannot be read.
+It is written by:
+    python -m idleonwikibot extract --version 1.19b --pak <that build's default.pak>
+```
+
+**Why there is no compatibility reader.** The typecode fallback was one, written
+in Task 61 to keep old captures naming something, and it is what produced the
+wrong names above. Two readers of one section is a standing cost: every later
+change to the table has to keep both working, for captures that are brought
+current one command at a time, on demand. The maintainer's policy is that a
+capture is re-derived when it is needed -- so the answer to an old shape is
+*re-derive that one*, not *interpret it forever*. Bulk re-deriving the 46 is
+refused for the same reason from the other side: all of them keep their bundle
+and pak, so any one of them is a command away whenever it is actually wanted.
+
+**A number cannot make this judgement, and the obvious one is worse than
+nothing.** `formatVersion` is stamped when a capture is *taken*, and says
+nothing about which extractor wrote a section afterwards. Measured 2026-09-04:
+all five captures stamped `11` -- the current number -- held the older
+`_resources`, because they were taken hours before the extractor changed. The
+46 stamped `3` and the 5 stamped `11` were in exactly the same state, and a
+comparison would have called five of them current. The field the reader needs is
+what to ask for; its absence is the whole answer.
+
+**A refusal is the loudest form of saying why**, so the export sweep treats it as
+one and moves to the next repository rather than skipping the capture. Skipping
+the capture would take the other 176 repositories out of the run with it, on 46
+of the 51.
+
+**Measured 2026-09-04, on `main`'s captures rather than a worktree's.** On a
+capture that can be read at all the export is byte-for-byte what it was: 17,908
+`AssetRepo` rows, **0 added, 0 removed, 0 changed**. Re-extracting one capture
+with this branch's code reproduces 319 of its 320 section files byte-identically,
+including `_manifest.json`; the one that differs is `_resources.json`, which is
+Task 61's change and already declared.
+
+## A repository's own problem is read off the problem, never off a count
+
+**`test_every_registered_repository_builds` counted how far the warning list
+moved across a `load`, and the count stopped measuring anything.** A repository
+is built once per version and cached, and `BonusRepo` -- new in Task 73 -- sweeps
+the loader and builds every other repository before the sweep reaches any of
+them. By then the work is done and the count stands still.
+
+What it reported next was `CompanionRepo built empty on 1.00b and recorded no
+problem saying why`, of a repository that had recorded 49 problems, at warning
+index 36, saying exactly why: on builds before 1.20 a `CompanionDB` row has 7
+columns where `Companion` needs 12. **A property of the game's rows was deciding
+whether the suite was green** -- 46 of 51 captures red, every one of them for a
+table that is legitimately shorter than a later build's.
+
+The test now asks whether any recorded problem names one of that repository's own
+declared sections. Measured across the archive: every repository that builds
+empty -- `CompanionRepo`, `SigilRepo`, `RiftMonsterRepo`, `ArtifactRepo`,
+`SushiRepo` -- records at least one problem naming its own section, so the
+guarantee is unchanged and only the attribution is.
+
 ---
 
 ## Closed, do not reopen

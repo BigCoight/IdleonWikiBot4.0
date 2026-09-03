@@ -10,6 +10,7 @@ from __future__ import annotations
 
 import pytest
 
+from idleonwikibot.core.wiki.data_pages import DataPage
 from idleonwikibot.models.misc.companion_legacy_odds import CompanionLegacyOdds
 from idleonwikibot.models.misc.companion_odds import CompanionOdds
 from idleonwikibot.models.misc.companion_pool import CompanionPool
@@ -204,9 +205,7 @@ class TestAWeightedBanner:
 class TestOnlyDataIsSent:
     """The bot may send its own JSON and nothing else."""
 
-    def page(self, title: str, model: str = "json"):
-        from idleonwikibot.core.wiki.data_pages import DataPage
-
+    def page(self, title: str, model: str = "json") -> DataPage:
         return DataPage(title=title, text="{}", content_model=model)
 
     def test_a_data_page_is_sent(self) -> None:
