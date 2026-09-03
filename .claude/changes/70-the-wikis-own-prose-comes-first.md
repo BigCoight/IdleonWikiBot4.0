@@ -359,9 +359,14 @@ would have uploaded the changelog under its slugs.
   either way. **A sentinel is not a price**: seven rows carry 9999 and are
   Glunko Supreme and the six Champion tiers, none of which the shop sells, so
   they publish no cost. 86 of 93 have one, 450 to 7,200 gems.
-- **An unreleased `+` is suppressed in the row template, not the notes table.**
-  The game holds an upgraded copy for every companion including ones it has not
-  released. A `#switch` on the companion's name at the top of
-  `Template:CompanionTable/row` hides its upgraded bonus, upgraded power and
-  cost. On the maintainer's call it lives there rather than in `CompanionNotes`:
-  editing a template needs no Cargo change and no Create data run.
+- **Nothing in the game says which `+` versions are released.** The game holds
+  an upgraded copy, an upgraded power and a price for **all 93**, and no shipped
+  list separates the released from the rest: the two sets' costs overlap
+  exactly -- 1000, 1200, 1400, 1750, 2100, 2700, 3000, 3500 and 4500 each
+  appear in both -- and a sweep of every extracted section found none that
+  selects them. `PetUpg` is Breeding's, not companions'.
+- **So the released set is `hasUpgrade` in `CompanionNotes`**, 19 rows the
+  maintainer supplied. A companion without one shows no upgraded bonus, no
+  upgraded power and a dash for its cost. **The upgraded bonus is also hidden
+  when it is word for word the current one**, which is how a companion whose
+  upgrade adds only tournament power reads -- 8 of 93 are written that way.
