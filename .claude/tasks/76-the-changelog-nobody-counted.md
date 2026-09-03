@@ -43,6 +43,45 @@ Two things are known to stop a changelog page matching, and both are measured:
   `Type`, which the repository holds and the changelog row does not.
 - The values, below.
 
+## 1b. The page name is not the folder, and the mechanism is in the *older* 3.0
+
+**Corrected by the maintainer, 2026-09-03: this machinery is in
+`../IdleonWikiBot3.0`, not `-master`.** Task 65 established `-master` as the
+baseline for the *export*; for the changelog it is the wrong tree, and its
+`SpecificItemRepo` carries the only trace.
+
+`repositories/master/Repository.py:219` is the whole rule:
+
+```python
+def _getChangelogPath(cls) -> str:
+    repoName = cls.__name__.removesuffix("Repo")
+    changeLogName = re.sub(r'([a-z](?=[A-Z])|[A-Z](?=[A-Z][a-z]))', r' ', repoName)
+    return f"Changelog/{version}/{changeLogName}"
+```
+
+So **`_changes/<Category>/<Repo>.txt` is a filing convention, not the published
+name.** A page is `Changelog/<version>/<Name>`, where `<Name>` is the repository
+minus `Repo`, split on camel case: `SlabItemSortRepo` → **`Slab Item Sort`**,
+`EventShopRepo` → **`Event Shop`**. That is exactly what the tabs on
+`Changelog/1.19` are.
+
+**`SpecificItemRepo` overrides it to `Items`** — the only override in the tree,
+and the reason `Changelog/1.19/Items` exists rather than `Specific Item`.
+
+**A repository uploads only if it changed**: `if len(new) == 0 and
+len(changes) == 0: return`. So the pages that exist for a version are exactly the
+repositories that moved in it, which is why 72 files and not 176.
+
+Applying the same rule to our 172 repositories yields **176 page names** —
+`Account Wide Quest`, `Arcade Bonus`, `Armory Upgrade`. **Establish which of
+those the wiki already has under another name before publishing any**, because a
+page created under a second name for a thing that already has one is the kind of
+mess a person has to undo by hand.
+
+**Nothing in either tree writes the hub page.** `Changelog/1.19` itself — the
+page that links to the rest — is not generated, and whether it should be is a
+question for the maintainer rather than an assumption.
+
 ## 2. `PatchPages` cuts values for reading, and the cut reaches the page
 
 `VALUE_LIMIT = 70` in `core/diff/changelog.py`, applied by `_cut` and
@@ -83,6 +122,11 @@ reader has most reason to distrust.
 
 - **A number for the changelog**: of 3.0's 72 files, how many we reproduce and
   every class of difference named with which side is right.
+- **Every page's published name is derived by 3.0's own rule**, not by the
+  folder it is filed under, with `SpecificItemRepo -> Items` kept as the override
+  it is. Paste the mapping for the repositories that changed.
+- **Only repositories that changed get a page**, as 3.0 did.
+- **Whether the hub page is generated is answered**, not assumed.
 - **No elision reaches a page**, and the app's own changelog is byte-identical —
   measured, not asserted.
 - **The 1,610 counted rather than read**, against our own archive, with the
@@ -91,6 +135,9 @@ reader has most reason to distrust.
 
 ## If you need more
 
+**`../IdleonWikiBot3.0` is the reference for this task, not `-master`** --
+`repositories/master/Repository.py:219` for the page rule and
+`item/SpecificItemRepo.py:136` for the one override.
 `.claude/context/state/wiki.md` holds every measurement Task 66 took, including
 how the reference export was dated — its `wikitext/` is **not one age**, so a
 changelog file's own vintage is worth establishing before its differences are
