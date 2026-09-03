@@ -1,0 +1,61 @@
+<noinclude>
+{{MessageBox
+| label = BOT
+| class = warn
+| title = This template is part of a generated pipeline.
+| content = Its parameters match the data [[Module:Tome/data.json]] holds, which IdleonWikiBot writes from the game's own files. Changing a parameter here without changing the bot breaks the '''Tome''' table.
+}}
+
+Declares and fills the '''Tome''' Cargo table. [[Data:Tome]] calls it once per
+line, reading the bot's data module.
+
+'''Do not call this by hand on an article.''' A row stored from anywhere else is
+a duplicate the queries cannot tell from a real one.
+
+After creating or changing the declaration below, run '''Create data''' for the
+Tome table — a declaration alone does not build the table. That wiki's
+[[Special:CargoTables]] currently errors, so use
+[[Special:RecreateCargoData/TomeStore]] directly.
+
+=== Position and UnlockLevel ===
+<code>Position</code> is where the interface lists the line, from
+<code>NinjaInfo[32]</code>. <code>UnlockLevel</code> is the account level it
+unlocks at, from the game's own <code>Summoning.TomeLvReq</code>:
+
+ 40t + 5max(0, t-35) + 10max(0, t-60) + 10max(0, t-80) + 15max(0, t-100) + 350
+
+It reproduces all 118 levels this page used to list by hand. '''A line added in
+the middle moves every level after it''', which is why this is published rather
+than typed.
+
+=== Scaling ===
+<code>Scaling</code> names the shape the game's number selects and
+<code>ScalingId</code> is that number. Five shapes are known —
+<code>decay</code>, <code>decayLog</code>, <code>linearToMax</code>,
+<code>inverseDecay</code>, <code>boundedDecay</code> — and they match the
+branches of the game's own <code>Summoning.TomePCT</code>.
+
+'''A line whose number names none of them still gets a row''', with
+<code>Scaling</code> empty and <code>ScalingId</code> kept. A new metric should
+appear on the page with its numbers rather than vanish because its shape is new.
+
+### Cargo Declare ###
+{{#cargo_declare:_table=Tome
+ |Name=String
+ |NameKey=String
+ |Position=Integer
+ |UnlockLevel=Integer
+ |KeyQuantity=Float
+ |TotalValue=Integer
+ |Scaling=String
+ |ScalingId=Integer
+}}</noinclude><includeonly>{{#cargo_store:_table=Tome
+ |Name={{{name|}}}
+ |NameKey={{{nameKey|}}}
+ |Position={{{position|}}}
+ |UnlockLevel={{{level|}}}
+ |KeyQuantity={{{quantity|}}}
+ |TotalValue={{{total|}}}
+ |Scaling={{{scaling|}}}
+ |ScalingId={{{scalingId|}}}
+}}</includeonly>

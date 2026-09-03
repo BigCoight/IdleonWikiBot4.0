@@ -17,7 +17,13 @@ class Tome(Model):
 
     name: DisplayText
     key_quantity: Count
-    scaling: DisplayText
+    #: The shape's name, or empty where the game's number names none this
+    #: knows. **A line is published either way**: the name, the quantity and
+    #: the total are still the game's, and dropping the line would take a new
+    #: metric off the page entirely rather than showing it without its shape.
+    scaling: DisplayText = ""
+    #: The game's own number for the shape, kept whether or not it is named.
+    scaling_id: Count = 0
     total_value: Count
     #: `filler` on most rows, a number on the rest.
     decimal_display: MaybeNumeric = None

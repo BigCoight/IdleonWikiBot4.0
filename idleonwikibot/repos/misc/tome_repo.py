@@ -13,6 +13,21 @@ NAME, KEY_QUANTITY, SCALING, TOTAL_VALUE, DECIMAL_DISPLAY, DESCRIPTION = range(6
 #: The game's own logic annotates it `isTomeUnlocked`.
 UI_ORDER = 32
 
+#: The interface's "tap for more info" mark, on 46 of the 121 names. It is an
+#: icon the game draws, not a word, so it is taken out rather than spelled.
+TOOLTIP_MARK = "膛"
+
+
+def _said(name: object) -> str:
+    """A tome line's name as a reader sees it.
+
+    The underscore is the game's space, and the tooltip mark is dropped. 45 of
+    the 46 names carrying it end with it; the one that does not is followed by
+    its own ``(Tap for more info)``, which is left alone.
+    """
+    text = str(name).replace(TOOLTIP_MARK, " ").replace("_", " ")
+    return " ".join(text.split())
+
 
 class TomeRepo(Repository[Tome]):
     """`Tome` and `NinjaInfo`, keyed by the line's name.
@@ -30,15 +45,15 @@ class TomeRepo(Repository[Tome]):
         order = self._ui_order()
         rows = self.section("Tome")
         for index, row in enumerate(rows):
-            scaling = self._scaling(index, row[SCALING])
-            if scaling is None:
-                continue
+            scaling, which = self._scaling(index, row[SCALING])
+            name = _said(row[NAME])
             self.add(
-                str(row[NAME]).replace("_", " ").strip(),
+                name,
                 Tome(
-                    name=row[NAME],
+                    name=name,
                     key_quantity=row[KEY_QUANTITY],
                     scaling=scaling,
+                    scaling_id=which,
                     total_value=row[TOTAL_VALUE],
                     decimal_display=row[DECIMAL_DISPLAY],
                     description=row[DESCRIPTION],
@@ -60,20 +75,24 @@ class TomeRepo(Repository[Tome]):
                 )
         return order
 
-    def _scaling(self, index: int, raw: object) -> str | None:
-        """The scaling name for the game's number.
+    def _scaling(self, index: int, raw: object) -> tuple[str, int]:
+        """The scaling name for the game's number, and the number itself.
 
-        Returns ``None`` when the number names no shape this knows, so the row is
-        reported rather than published under a shape it may not have.
+        **A number naming no shape this knows is reported, not dropped.** The
+        line is still a metric the tome scores, and its name, quantity and
+        total are still the game's; refusing to name a shape is not a reason to
+        take the whole line off the page. The name comes back empty and the
+        number is kept, so a page can show the line and say nothing about how
+        it scales.
         """
         try:
             which = int(str(raw))
         except ValueError:
             which = -1
         if 0 <= which < len(BY_INDEX):
-            return str(BY_INDEX[which])
+            return str(BY_INDEX[which]), which
         self.version.problem(
             f"Tome[{index}] has scaling type {raw!r}; this repository knows "
             f"{len(BY_INDEX)} ({', '.join(str(s) for s in BY_INDEX)})"
         )
-        return None
+        return "", which

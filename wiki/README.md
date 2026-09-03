@@ -73,6 +73,21 @@ that, so **the module and the data page must be pasted together** — either one
 alone leaves the page blank. `Template:Gemshop/head` is retired by
 `Template:GemShopTable`, which opens its own table.
 
+## Tome
+
+| File | Page | Written by |
+|---|---|---|
+| `Template_TomeStore.wiki` | `Template:TomeStore` | a person |
+| `Template_TomeNote.wiki` | `Template:TomeNote` | a person |
+| `Module_Tome.lua` | `Module:Tome` | a person |
+| `Data_Tome.wiki` | `Data:Tome` | a person |
+| `Data_Tome_notes.wiki` | `Data:Tome notes` | **editors** |
+| `Template_TomeTable.wiki` | `Template:TomeTable` | a person |
+| `Template_TomeTable_row.wiki` | `Template:TomeTable/row` | a person |
+
+The notes page was built from the table already on `The Tome`, so every link
+and note on it is an editor's, carried across rather than retyped.
+
 ## Keeping these in step
 
 A copy here is not the wiki. An editor changing a page on the wiki does not

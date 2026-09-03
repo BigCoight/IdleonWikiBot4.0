@@ -1,0 +1,75 @@
+<noinclude>
+{{MessageBox
+| label = PEOPLE
+| class = info
+| title = Editor-maintained. IdleonWikiBot never writes this table.
+| content = The bot supplies a tome line's numbers. This supplies what the game does not state, and the presentation choices that are yours rather than the game's.
+}}
+
+Declares and fills the '''TomeNotes''' Cargo table, and renders one row of the
+table shown on [[Data:Tome notes]]. Entries belong on that page.
+
+=== Usage ===
+<pre>{{TomeNote|Items Found|display=[[The Slab|Items Found]]}}
+{{TomeNote|Unique Quests Completed|note=Doing the same quest on multiple players doesn't count.}}
+{{TomeNote|Total Shiny Mob LV|display=Total Shiny Pet LV}}</pre>
+
+=== Parameters ===
+{| class="wikitable"
+! Parameter !! Required !! Notes
+|-
+| <code>1</code> or <code>name</code> || yes || The line's name '''as the game writes it'''. This is the join key, not what is shown.
+|-
+| <code>display</code> || no || What the Metric column shows instead. Full wikitext, so this is where links go.
+|-
+| <code>note</code> || no || Free text, shown in the Notes column.
+|-
+| <code>source</code> || no || Where the metric comes from, shown under the note.
+|-
+| <code>hide</code> || no || Any value keeps the line out of the table.
+|-
+| <code>page</code> || no || Restricts the entry to one page. Omitted, it is stored against <code>*</code> and used everywhere.
+|}
+
+A line needing none of these has no entry.
+
+=== Why display exists ===
+'''The bot publishes the game's name and this is where the wiki's goes.'''
+Three kinds of difference, and all of them are the wiki's to decide:
+
+* '''Links.''' The game writes <code>Items Found</code>; the page shows [[The Slab|Items Found]]. 91 of the lines carry a link or an item template.
+* '''Wording.''' The game says <code>Mob</code> where this wiki says '''Pet''' — <code>Total Shiny Mob LV</code>, <code>Total Mob Breedability LV</code>, <code>Highest Power Mob</code> — and there are singular/plural splits like <code>Oak Log</code> against <code>Oak Logs</code>.
+* '''Leftovers.''' <code>Total Talent Max LV (Tap for more info)</code> keeps a parenthetical the interface draws as an icon.
+
+Holding these here means the join stays on the game's name, so '''a line whose
+wiki wording changes does not stop matching its data'''.
+
+=== It emits table syntax ===
+Each call renders a row, so it '''must sit inside a wikitable''' —
+[[Data:Tome notes]] opens one.
+
+### Cargo Declare ###
+{{#cargo_declare:_table=TomeNotes
+ |MetricName=String
+ |NameKey=String
+ |Page=String
+ |Display=Wikitext
+ |Note=Wikitext
+ |Source=Wikitext
+ |Hide=String
+}}</noinclude><includeonly>{{#cargo_store:_table=TomeNotes
+ |MetricName={{{1|{{{name|}}}}}}
+ |NameKey={{#replace:{{#replace:{{{1|{{{name|}}}}}}|&#39;|}}|'|}}
+ |Page={{{page|*}}}
+ |Display={{{display|}}}
+ |Note={{{note|}}}
+ |Source={{{source|}}}
+ |Hide={{{hide|}}}
+}}
+|-
+| <code>{{{1|{{{name|}}}}}}</code>
+| {{#if:{{{page|}}}|{{{page}}}|<span style="opacity:0.5">all</span>}}
+| {{{display|}}}
+| {{{note|}}}
+| {{{source|}}}
+| {{{hide|}}}</includeonly>

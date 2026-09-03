@@ -159,15 +159,31 @@ class TestTome:
         )
         assert TomeRepo.load(version).require("Only").ui_position == 0
 
-    def test_a_scaling_number_nobody_knows_is_refused(
+    def test_a_scaling_number_nobody_knows_is_reported_but_kept(
         self, build: BuildVersion
     ) -> None:
-        # Publishing the row under a shape it may not have is worse than an
-        # admitted gap: the shape decides how the score is computed.
+        # The shape is not named, because naming one this does not know would
+        # say how the score is computed on no evidence. The line itself stays:
+        # its name, quantity and total are the game's either way, and dropping
+        # it takes a metric off the page altogether -- which is the one thing
+        # a reader would not notice.
         version = build(
             Tome=[["Odd", "10", "9", "1000", "filler", "desc"]],
             NinjaInfo=[[]] * 32 + [[]],
         )
         tome = TomeRepo.load(version)
-        assert not tome.as_list
+        line = tome.require("Odd")
+        assert str(line.scaling) == ""
+        assert line.scaling_id == 9
+        assert line.key_quantity == 10
         assert any("scaling type" in problem for problem in version.warnings)
+
+    def test_the_tooltip_glyph_is_taken_out_of_a_name(
+        self, build: BuildVersion
+    ) -> None:
+        # An icon the interface draws, not a word anybody reads.
+        version = build(
+            Tome=[["Button_Presses_膛", "10", "0", "1000", "filler", "d"]],
+            NinjaInfo=[[]] * 32 + [[]],
+        )
+        assert TomeRepo.load(version).require("Button Presses").name == "Button Presses"

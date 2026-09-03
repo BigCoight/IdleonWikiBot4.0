@@ -1,0 +1,8 @@
+{{MessageBox
+| label = BOT
+| class = warn
+| title = This page is generated and should not be edited.
+| content = The call below stores one row of the '''Tome''' Cargo table per line, from the data [[Module:Tome/data.json]] holds. IdleonWikiBot writes that data from the game's own files.<br/>To change what a row '''says''', change the bot. To change how a row '''looks''', edit [[Template:TomeTable]] or its row template.<br/>Blanking this page empties the Tome table, and every page querying it goes blank with it.
+}}
+
+{{#invoke:Tome|store}}
