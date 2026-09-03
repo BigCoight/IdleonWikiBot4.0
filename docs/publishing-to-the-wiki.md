@@ -55,6 +55,29 @@ puts a row naming the current page above the `*` row, so the specific one wins.
 Only one entry needs this today (`Happy Dude`, on `Journeyman`), and it was
 found by measurement rather than foreseen.
 
+## Extractable is not publishable
+
+**The bot can read the whole game. The wiki chooses what it shows.** Those are
+different questions, and only the second is the maintainer's to answer.
+
+Unreleased content reaches the game files before it reaches players. A sprite
+this project can cut, a companion in `CompanionDB`, an item with a name --
+none of that means the wiki may show it. **19 of 93 companions are held behind
+an embargo image today** while their pictures sit in the build, perfectly
+cuttable.
+
+So:
+
+- Never publish something because it could be generated. Ask.
+- The withholding lives in the **notes table**, not in code: an `image` row
+  points a companion at the embargo picture, and lifting the embargo is
+  deleting that row.
+- A generated image is not a deliverable until somebody has said which ones may
+  go up. Hand over the named set, not everything that came out of the run.
+
+This is the one mistake in this pipeline that cannot be undone by a null edit:
+an image, once uploaded, needs a sysop to remove.
+
 ## What the wiki will not let you do
 
 Every item below cost a round of debugging. None is documented where you would

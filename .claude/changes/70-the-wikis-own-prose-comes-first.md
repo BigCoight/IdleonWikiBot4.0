@@ -317,3 +317,12 @@ would have uploaded the changelog under its slugs.
   parameter. And every single-value query needs `more results text=`, or the
   value arrives with a **More...** link stuck to it -- which is what put
   `[[File:World 7 Embargo.gif` on the page as text.
+- **Extractable is not publishable, and the difference is the maintainer's to
+  draw.** Asked for twelve companion pictures, this branch cut those and then
+  offered eighteen more it had found -- which are **withheld from the wiki
+  while sitting in the game files**, perfectly cuttable. The embargo is the
+  wiki's, not the game's. **19 of 93 companions** are held behind the embargo
+  image, each an `image` row in `CompanionNotes` so lifting one is deleting a
+  line rather than editing a template. Written into
+  `docs/publishing-to-the-wiki.md` because it is the one mistake here a null
+  edit cannot undo: an uploaded image needs a sysop to remove.
