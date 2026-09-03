@@ -1,5 +1,5 @@
 <noinclude>
-One row of [[Template:QuestTable]], called by its Cargo query.
+One row of [[Template:NPCQuests]], called by its Cargo query.
 Presentation only; safe to edit.
 
 Draws what [[Template:quest/row]] drew, from stored data rather than from typed

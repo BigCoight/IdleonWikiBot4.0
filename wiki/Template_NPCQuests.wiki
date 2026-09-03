@@ -3,32 +3,36 @@
 | label = BOT
 | class = warn
 | title = This template reads bot-written data.
-| content = The rows come from the '''QuestData''' Cargo table, which [[Data:Quests]] fills from [[Module:Quest/data.json]]. '''This template itself is presentation and is safe to edit''' — the bot never writes it. To change what a row '''says''', change the bot; to change how it '''looks''', change this template and [[Template:QuestTable/Row]].
+| content = The rows come from the '''QuestData''' Cargo table, which [[Data:Quests]] fills from [[Module:Quest/data.json]]. '''This template itself is presentation and is safe to edit''' — the bot never writes it. To change what a row '''says''', change the bot; to change how it '''looks''', change this template and [[Template:NPCQuests/Row]].
 }}
 
 Draws every quest an NPC offers. Replaces a <code>{{tl|Quest/head}}</code> and
 a run of <code>{{tl|Quest}}</code> calls with one line.
 
-=== This replaces a template of the same name ===
-'''There was already a <code>QuestTable</code>''', querying the old
-<code>Quests</code> table and rendering through
-<code>{{tl|Quest/row}}</code>. It is transcluded on '''eight pages''' — Secrets,
-Post Office, Events/Valenslimes Day, Events/Easter among them — and '''its
-interface is kept exactly''': <code>npc=</code> names the NPC and an unnamed
-second parameter reading <code>collapsed</code> starts the table collapsed. A
-page calling the old one keeps working without being touched.
+=== Why not QuestTable ===
+'''<code>{{tl|QuestTable}}</code> is a different template that already
+exists''', transcluded on eight pages — Secrets, Post Office,
+Events/Valenslimes Day and Events/Easter among them. It queries the old
+<code>Quests</code> table and renders through <code>{{tl|Quest/row}}</code>, and
+it is left alone.
 
-What changes is where the rows come from: <code>QuestData</code>, filled by the
-bot, rather than <code>Quests</code>, filled by typed calls on NPC pages.
+This one takes the same parameters on purpose, so a page can be moved from one
+to the other by changing the name and nothing else: <code>npc=</code> names the
+NPC, and an unnamed second parameter reading <code>collapsed</code> starts the
+table collapsed.
+
+What differs is where the rows come from — <code>QuestData</code>, filled by
+the bot from the game, rather than <code>Quests</code>, filled by typed calls
+on NPC pages.
 
 === Usage ===
 On the NPC's own page:
-<pre>{{QuestTable}}</pre>
+<pre>{{NPCQuests}}</pre>
 
 Somewhere else, or for a page whose title is not the NPC's name:
-<pre>{{QuestTable|npc=Dog Bone}}
-{{QuestTable|npc=Scripticus|collapsed}}
-{{QuestTable|npc=Scripticus|caption=Scripticus's quests|collapsed=y}}</pre>
+<pre>{{NPCQuests|npc=Dog Bone}}
+{{NPCQuests|npc=Scripticus|collapsed}}
+{{NPCQuests|npc=Scripticus|caption=Scripticus's quests|collapsed=y}}</pre>
 
 === Parameters ===
 {| class="wikitable"
@@ -65,7 +69,7 @@ that page passes <code>npc=</code>. It is the only one.
 |order by=QuestNumber
 |limit=100
 |format=template
-|template=QuestTable/Row
+|template=NPCQuests/Row
 |named args=yes
 }}
 |}</includeonly>
