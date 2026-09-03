@@ -342,3 +342,11 @@ would have uploaded the changelog under its slugs.
   template from a plain parameter, and the row uses it as it stands. Same
   shape as `NameKey`: compute the awkward form where it is easy, use it
   verbatim where it is not.
+- **A companion's tournament power is two of the columns nothing read.**
+  `_customBlock_Stuff2("PetTournyPOW", row, upgraded)` reads `CompanionDB`
+  column **7** for a companion and column **9** when its second argument is 1 --
+  and that argument comes from a field of the owned pet's own record, which is
+  the upgraded copy sold in Pet Mart+. **93 of 93 companions have a higher
+  upgraded power**, and power falls with the rarity band: King Doot 165, Rift
+  Slug 125, Dedotated Ram 120, Slime 50. Both are published and the table shows
+  them. **Column 8 remains unnamed** and stays on the developer question list.

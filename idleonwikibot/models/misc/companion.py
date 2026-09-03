@@ -33,9 +33,15 @@ class Companion(Model):
     #: Dedotated Ram and Crystal Custard -- and it falls with the rarity band,
     #: which is what the wiki colours its rows by.
     recycle_crystals: Count = column(6)
-    x5: Count = column(7)
+    #: What the companion is worth in a pet tournament. The game's own name:
+    #: `_customBlock_Stuff2("PetTournyPOW", row, upgraded)` reads this column
+    #: when its second argument is anything but 1.
+    tournament_power: Count = column(7)
     x6: Count = column(8)
-    x7: Count = column(9)
+    #: The same, for the upgraded copy. The call above reads this column when
+    #: its second argument is 1, and that argument comes from a field of the
+    #: owned pet's own record rather than from the table.
+    tournament_power_plus: Count = column(9)
     #: The companion's second bonus, and what it is worth. Every row carries
     #: both.
     desc2: DisplayText = column(10)

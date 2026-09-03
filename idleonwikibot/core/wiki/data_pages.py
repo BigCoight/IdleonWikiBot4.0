@@ -131,6 +131,8 @@ def companion_rows(source: Source) -> list[dict[str, Any]]:
                 "effectUpgraded": _said(one.desc2),
                 "bonusUpgraded": one.bonus2,
                 "recycleCrystals": one.recycle_crystals,
+                "tournamentPower": one.tournament_power,
+                "tournamentPowerPlus": one.tournament_power_plus,
                 "group": pool.name if pool else "",
                 "groupOrder": one.pool,
                 "band": one.band,
