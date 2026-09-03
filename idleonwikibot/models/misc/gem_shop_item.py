@@ -9,6 +9,10 @@ from idleonwikibot.models.types import Count, DisplayText, MaybeNumeric
 #: The shop's own name on a slot it draws nothing in.
 EMPTY_SLOT = "NAME_OF_ITEM"
 
+#: What the shop writes where a slot names no item. On the 33 unfilled slots,
+#: and on two that carry a name and a price but nothing to hand over.
+NO_ITEM = "Blank"
+
 
 class GemShopItem(Model):
     """A purchasable, and which section of the shop sells it.
@@ -49,16 +53,20 @@ class GemShopItem(Model):
     def sold(self) -> bool:
         """Whether the game actually sells this slot.
 
-        The shop's lists are a fixed eight slots and the unused ones are
-        shipped filled in: `NAME_OF_ITEM` for a name, `DESCRIPTION OF ITEM`
-        for a description. 33 of the 144 slots are these.
+        Two ways a slot is not a purchase, and a slot has to clear both.
 
-        **Read the shop's name, not the item id.** The empty slots hold two
-        different item ids, `Blank` and `EquipmentHats1`, and `Blank` is also
-        the id on a real purchasable -- the Deathblossom Pendant -- so an item
-        id of `Blank` would drop something the shop sells.
+        **An unfilled slot.** The shop's lists are a fixed eight slots and the
+        unused ones are shipped filled in: `NAME_OF_ITEM` for a name,
+        `DESCRIPTION OF ITEM` for a description. 33 of the 144 slots are these.
+
+        **A named slot holding no item.** Two slots carry a name, a price and
+        `Blank` where the item goes: Cosmic Candy in Time Candy and the
+        Deathblossom Pendant in Limited Specials. Neither is on offer -- the
+        Time Candy panel draws four candies and four empty slots, and the
+        wiki's own hand-written Limited Specials lists seven without the
+        pendant. A row with no item is a slot being held, not a purchase.
         """
-        return str(self.shop_name) != EMPTY_SLOT
+        return str(self.shop_name) != EMPTY_SLOT and str(self.item) != NO_ITEM
 
     def render(self) -> str:
         return f"{self.shop_name} ({self.cost})"

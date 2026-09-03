@@ -3,15 +3,26 @@ One row of [[Template:GemShopTable]], called by its Cargo query.
 Presentation only; safe to edit.
 
 === The picture ===
-The game names an item for 44 of the 111 purchases; the rest are the shop's own
+The game names an item for 44 of the purchases; the rest are the shop's own
 services — gem bundles, daily resets, chat rings — and are drawn under the
-purchase's own name. '''103 of the 111 find a file.'''
+purchase's own name.
+
+'''The shop and the game often name the same thing differently.''' The shop
+sells a <code>Legion Commander Hat</code> and the game calls the item a
+<code>Legion Commander Bicorne</code>; <code>World 6 Kills Ring</code> is a
+<code>Spirit Killer Ring</code>. 31 purchases are like this, and which of the
+two names a picture is filed under is whichever the person uploading it chose.
+
+So the item's name is preferred and the purchase's name is the fallback, with
+<code>{{#ifexist:}}</code> deciding. That is an '''expensive parser
+function''', limited to 100 a page, so it is spent only where the two names
+actually differ — 31 of them, against a page budget of 100.
 
 The shop's own ids resolve in the game's item data and the name they resolve to
 is a placeholder shared across a whole block: `Infinite Forge` sits on 23 of
 them, so Royal Egg Cap, Richelin Kitchen and Console Chip would all draw the
 same picture. The bot leaves those blank rather than passing the placeholder
-on, which is why the fallback below is the purchase's name and not a repair.
+on, which is why the fallback is the purchase's name and not a repair.
 
 A [[Template:GemShopNote|GemShopNotes]] row naming an <code>image</code>
 overrides both. It is fetched through [[Template:GemShopTable/image]]: a Cargo
@@ -35,7 +46,7 @@ purchase has no limit and the bot publishes nothing, so an empty
 * <code>AND <Field> LIKE '_%'</code> — a row that exists with an empty field is not the same as no row. Without this the field's label renders with nothing after it.
 * Joins on <code>NameKey</code>, which the bot writes. An apostrophe cannot be carried into a Cargo query.
 </noinclude><includeonly>{{#if:{{#cargo_query:tables=GemShopNotes|fields=Hide|where=NameKey='{{{NameKey|}}}' AND (Page='*' OR Page='{{PAGENAME}}') AND Hide LIKE '_%'|order by=Page DESC|limit=1|format=list|more results text=|default=}}||<tr>
-<td>{{#cargo_query:tables=GemShopNotes|fields=Image,PurchaseName=Name|where=NameKey='{{{NameKey|}}}' AND (Page='*' OR Page='{{PAGENAME}}') AND Image LIKE '_%'|order by=Page DESC|limit=1|format=template|template=GemShopTable/image|named args=yes|more results text=|default=[[File:{{#if:{{{ItemName|}}}|{{{ItemName}}}|{{{Name|}}}}}.png{{!}}50px{{!}}link=]]}}</td>
+<td>{{#cargo_query:tables=GemShopNotes|fields=Image,PurchaseName=Name|where=NameKey='{{{NameKey|}}}' AND (Page='*' OR Page='{{PAGENAME}}') AND Image LIKE '_%'|order by=Page DESC|limit=1|format=template|template=GemShopTable/image|named args=yes|more results text=|default=[[File:{{#if:{{{ItemName|}}}|{{#ifeq:{{{ItemName}}}|{{{Name|}}}|{{{Name|}}}|{{#ifexist:File:{{{ItemName}}}.png|{{{ItemName}}}|{{{Name|}}}}}}}|{{{Name|}}}}}.png{{!}}50px{{!}}link=]]}}</td>
 <td>{{{Name|}}}</td>
 <td>{{{Description|}}}{{#if:{{#cargo_query:tables=GemShopNotes|fields=Note|where=NameKey='{{{NameKey|}}}' AND (Page='*' OR Page='{{PAGENAME}}') AND Note LIKE '_%'|order by=Page DESC|limit=1|format=list|more results text=|default=}}|<br/><small>{{#cargo_query:tables=GemShopNotes|fields=Note|where=NameKey='{{{NameKey|}}}' AND (Page='*' OR Page='{{PAGENAME}}') AND Note LIKE '_%'|order by=Page DESC|limit=1|format=list|more results text=|default=}}</small>}}{{#if:{{#cargo_query:tables=GemShopNotes|fields=Source|where=NameKey='{{{NameKey|}}}' AND (Page='*' OR Page='{{PAGENAME}}') AND Source LIKE '_%'|order by=Page DESC|limit=1|format=list|more results text=|default=}}|<br/><small>'''Source''': {{#cargo_query:tables=GemShopNotes|fields=Source|where=NameKey='{{{NameKey|}}}' AND (Page='*' OR Page='{{PAGENAME}}') AND Source LIKE '_%'|order by=Page DESC|limit=1|format=list|more results text=|default=}}</small>}}</td>
 <td style="text-align:center;">{{#if:{{{MaxPurchases|}}}|{{{MaxPurchases}}}|&infin;}}</td>

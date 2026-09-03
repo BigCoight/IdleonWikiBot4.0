@@ -10,10 +10,14 @@ no row. See [[Template:GemShopNote]] for the parameters.
 
 == Missing pictures ==
 
-Eight purchases have no file under the name the table looks for. Four are on
-the wiki under another name and are pointed at it here. The other four have no
-picture at all and say so; replace the note with an <code>image</code> entry
-once one is uploaded, or upload it under the expected name and delete the row.
+'''105 of the 109 purchases draw one.''' Where the shop and the game name a
+thing differently the table tries both, so a picture filed under either name is
+found without an entry here.
+
+Four are left. One is on the wiki under a name neither of those — the stamp is
+singular — and is pointed at it. Three have no picture at all and say so;
+replace the note with an <code>image</code> entry once one is uploaded, or
+upload it under the expected name and delete the row.
 
 == The Limited Specials rotation ==
 
@@ -24,11 +28,7 @@ stopped offering leaves the data entirely, so it cannot be given a note — see
 
 {| class="wikitable sortable"
 ! Purchase !! Page !! Note !! Source !! Image !! Hidden
-{{GemShopNote|Cosmic Candy|image=Cosmic Time Candy.png}}
 {{GemShopNote|Exalted Stamps|image=Exalted Stamp.png}}
-{{GemShopNote|Legion Commander Hat|image=Legion Commander Hat.png}}
-{{GemShopNote|World 6 Kills Ring|image=World 6 Kills Ring.png}}
-{{GemShopNote|Deathblossom Pendant|note=No picture on this wiki. The table looks for File:Deathblossom Pendant.png.}}
 {{GemShopNote|Mob Storage|note=No picture on this wiki. The table looks for File:Mob Storage.png.}}
 {{GemShopNote|Professional Papers|note=No picture on this wiki. The table looks for File:Professional Papers.png.}}
 {{GemShopNote|Snehebatu Link|note=No picture on this wiki. The table looks for File:Snehebatu Link.png.}}

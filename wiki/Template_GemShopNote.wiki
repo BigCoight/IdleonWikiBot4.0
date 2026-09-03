@@ -39,14 +39,14 @@ Each call renders a row, so it '''must sit inside a wikitable''' —
 
 === Why image lives here ===
 The table draws the item's own picture where the game names an item, and the
-purchase's own name where it does not — 44 of the 111 purchases are things the
-game holds elsewhere and the rest are the shop's own services. '''103 of the
-111 find a file.''' Of the eight that do not, four are on this wiki under
-another name and have an <code>image</code> entry on [[Data:Gem shop notes]]
-pointing at it; four have no picture at all.
+purchase's own name where it does not. The two names often differ — the shop's
+<code>Legion Commander Hat</code> is the game's <code>Legion Commander
+Bicorne</code> — so the table tries both, and a picture filed under either is
+found without an entry here. '''105 of the 109 find a file.'''
 
-Naming a file here fixes one without touching the bot or a template, and the
-entry can be removed once a picture is uploaded under the expected name.
+Naming a file here fixes one of the rest without touching the bot or a
+template, and the entry can be removed once a picture is uploaded under either
+name.
 
 === What this cannot do ===
 '''It cannot add a row.''' The table shows what the shop sells today, and a
