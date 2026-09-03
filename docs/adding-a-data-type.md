@@ -341,11 +341,10 @@ Then run the gate:
 
 ## 5. A constant the game ships in no table
 
-Most of what the game knows is a section and the steps above cover it. Some of it
-is not: a few numbers sit as literals inside a `_customBlock_` function, or on a
-screen's own actor, and appear in no table in any spelling. **Check first** --
-this is the narrow case, not the usual one, and a value that *is* in a table
-should be read from the table.
+Most of what the game knows is a section and the steps above cover it. A few
+numbers sit as literals inside a `_customBlock_` function, or on a screen's own
+actor, and appear in no table in any spelling. **Check first**: a value that is
+in a table is read from the table.
 
 Declare a `Fact` in `core/extract/`, add it to `FACTS` in `facts_pass.py`, and
 the extract stage writes it into the `_customblocks` section:
@@ -382,20 +381,18 @@ class MyFactRepo(Repository[MyFact]):
             return
 ```
 
-Four things this pass insists on, each of them paid for:
+Rules for this pass:
 
-- **A named record, not a loose list.** A repository reads `thresholds`, not
-  element two, so a build that changes the shape fails at a missing name
-  instead of shifting an index silently.
-- **`block=None` reads the whole file.** Use it for a value the game keeps on an
-  actor rather than in its logic -- the companion weights are pushed onto a
-  screen's own `_GenINFO`, and no dispatch function holds them.
-- **Refuse rather than guess.** A reader that raises `FactNotFound` is recorded
-  against the fact by name and the other facts still write, so a patch that
-  moves something costs that one constant and not the rest.
+- **Return a named record, not a loose list.** A repository reads `thresholds`,
+  not element two, so a changed shape fails at a missing name rather than
+  shifting an index.
+- **`block=None` reads the whole file.** Use it for a value the game keeps on
+  an actor rather than in a dispatch function.
+- **Refuse rather than guess.** Raise `FactNotFound`. The pass records it
+  against the fact by name and writes the other facts.
 - **Search for what the game stores, not what it displays.** The companion
-  weights are reciprocals -- `350` is a 0.28% chance -- so three sweeps for the
-  percentage found nothing and meant nothing.
+  weights are reciprocals: `350` is a 0.28% chance, and the percentage appears
+  in no file.
 
 Two facts use this today, both in `core/extract/`: `companion_odds.py` and
 `companion_legacy_odds.py`.

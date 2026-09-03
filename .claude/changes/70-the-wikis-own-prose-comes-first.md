@@ -326,3 +326,12 @@ would have uploaded the changelog under its slugs.
   line rather than editing a template. Written into
   `docs/publishing-to-the-wiki.md` because it is the one mistake here a null
   edit cannot undo: an uploaded image needs a sysop to remove.
+- **A row that exists with an empty field is not the same as no row.** A
+  single-value lookup that matches such a row returns something `{{#if:}}`
+  treats as present, so the label renders with nothing after it -- the
+  companions holding an `image` row and no source printed a bare **Source :**.
+  Every lookup now carries `AND <Field> LIKE '_%'`, which is true only for a
+  non-empty value; `<Field>!=''` is italic markup and `LENGTH()` is refused.
+- **Documentation carries the rule, not the story of finding it.** `docs/` and
+  the wiki pages' own documentation are rewritten to state constraints and
+  instructions, with measurements kept and the process around them dropped.

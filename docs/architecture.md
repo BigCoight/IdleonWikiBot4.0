@@ -207,18 +207,17 @@ the project to one language, one toolchain, and `mypy --strict` end to end.
 Extraction sits behind a narrow interface, so a JS backend can be swapped in later
 if the `_customBlock_*` engine functions ever need running rather than reading.
 
-Some of them are already read. A handful of constants the game ships in no table
-at all live as literals inside one of these functions, and the **facts pass**
-reads them off the syntax tree into a `_customblocks` section that repositories
-consume like any other. See
+Some are already read. Constants the game ships in no table live as literals
+inside these functions; the **facts pass** reads them off the syntax tree into a
+`_customblocks` section that repositories consume like any other. See
 [adding-a-data-type.md](adding-a-data-type.md#5-a-constant-the-game-ships-in-no-table).
 
 ### Publishing to the wiki
 
 The wiki reads bot data out of Cargo tables rather than from rendered wikitext.
-Every subject gets the same six pages -- a data page the bot writes, a module
-and a store template that put it into Cargo, and a notes table only editors
-write. See [publishing-to-the-wiki.md](publishing-to-the-wiki.md).
+Every subject gets six pages: a data page the bot writes, a module and a store
+template that put it into Cargo, and a notes table only editors write. See
+[publishing-to-the-wiki.md](publishing-to-the-wiki.md).
 
 ### Bonus formulas
 
