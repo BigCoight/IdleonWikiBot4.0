@@ -82,6 +82,40 @@ mess a person has to undo by hand.
 page that links to the rest — is not generated, and whether it should be is a
 question for the maintainer rather than an assumption.
 
+## 1c. Which repositories get a page at all
+
+**3.0 published 72 pages from about 120 repositories. We have 172.** A large
+patch would publish a hundred, most of them noise.
+
+The maintainer, 2026-09-03, on `AccountWideQuestRepo`: *"should be contained in
+an NPC repo, or a quest repo — those small repos shouldn't need a changelog."*
+
+**Task 68 already measured this and its report names the case.** Under *shared by
+name and not by key*:
+
+```
+| AccountWideQuestRepo (95) | QuestNameRepo (952) | 95 | 100% |
+```
+
+Every one of its 95 rows is already in `QuestNameRepo`. 68 also found **14
+repositories whose rows are already a *field* of another's** — `RecipeRepo` is
+`ItemRepo.recipe` — and it deliberately removed none of them, because a consumer
+imports files by name and deleting one breaks it.
+
+**That decision stands. This is a different question**: not whether a repository
+should exist, but whether it should have a page of its own. A table that is a
+view of another is covered by its parent's page, and publishing both says a thing
+changed twice.
+
+- **`reports/repo-overlap.md` is the input**, not a fresh sweep. It already
+  sorts every pair into five kinds and lists the 14 embedded ones.
+- **Propose the rule and the list; do not apply it unasked.** Which repositories
+  publish is the maintainer's call, and a page created and later withdrawn is a
+  mess a person undoes by hand.
+- **3.0's own 72 are the check.** If the rule would have published a page 3.0
+  did not, or withheld one it did, say which and why — that disagreement is
+  worth more than the rule.
+
 ## 2. `PatchPages` cuts values for reading, and the cut reaches the page
 
 `VALUE_LIMIT = 70` in `core/diff/changelog.py`, applied by `_cut` and
@@ -126,6 +160,9 @@ reader has most reason to distrust.
   folder it is filed under, with `SpecificItemRepo -> Items` kept as the override
   it is. Paste the mapping for the repositories that changed.
 - **Only repositories that changed get a page**, as 3.0 did.
+- **A rule for which repositories publish at all**, proposed with its list and
+  checked against 3.0's 72 — every disagreement named. Not applied without the
+  maintainer's word.
 - **Whether the hub page is generated is answered**, not assumed.
 - **No elision reaches a page**, and the app's own changelog is byte-identical —
   measured, not asserted.
