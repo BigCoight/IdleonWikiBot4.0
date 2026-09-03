@@ -3,7 +3,7 @@
   "source": "the archived bundle for 1.20",
   "total_definitions": 2754,
   "candidates": 710,
-  "extracted": 317,
+  "extracted": 319,
   "empty": 47,
   "failed": 353,
   "sha256": "399de2ced67d88edcbbacce07f1aecd00fed5943595e0941c5eea42c968aebce",
@@ -2881,12 +2881,30 @@
       "error": "UnsupportedConstruct: Unsupported JavaScript construct <if_statement> (section 'scripts.ActorEvents_266', byte 6222598):"
     },
     {
+      "name": "_customblocks",
+      "owner": "CustomBlocks",
+      "module": null,
+      "offset": 0,
+      "status": "extracted",
+      "entries": 2,
+      "error": null
+    },
+    {
       "name": "_gameattributes",
       "owner": "StencylGame",
       "module": null,
       "offset": 0,
       "status": "extracted",
       "entries": 254,
+      "error": null
+    },
+    {
+      "name": "_grants",
+      "owner": "CodeGrants",
+      "module": null,
+      "offset": 0,
+      "status": "extracted",
+      "entries": 409,
       "error": null
     },
     {
