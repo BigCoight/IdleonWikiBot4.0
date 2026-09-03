@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import json
+from collections.abc import Callable
 from pathlib import Path
 
 import pytest
@@ -380,15 +381,14 @@ def test_two_character_operators_are_one_token() -> None:
 
 
 def test_a_save_slot_is_not_named_from_a_table_that_shares_its_name(
-    newest_capture_label: str,
+    extracted: Callable[..., Version],
 ) -> None:
     # `save.Research[12]` is the player's research levels. Entry 12 of the
     # `Research` table is something else entirely, and labelling one with the
     # other would be confidently wrong.
     from idleonwikibot.core.logic.annotate import Annotator
-    from idleonwikibot.repos.version import Version
 
-    annotator = Annotator(Version(newest_capture_label, strict=False))
+    annotator = Annotator(extracted("1.20d"))
     annotator._indexes = {("Research", 12): "SomeTableEntry"}
     assert annotator.annotate_indexes("save.Research[12]") == "save.Research[12]"
     assert (
@@ -675,20 +675,22 @@ class TestALabelThatNamesSeveralSlots:
     which is where a slot nothing names belongs.
     """
 
-    def test_a_label_claiming_one_slot_is_printed(self, newest_capture_label: str) -> None:
-        annotator = Annotator(Version(newest_capture_label, strict=False))
+    def test_a_label_claiming_one_slot_is_printed(
+        self, extracted: Callable[..., Version]
+    ) -> None:
+        annotator = Annotator(extracted("1.20d"))
         annotator._indexes = {("Tbl", 3): "OnlyRule"}
         assert (
             annotator.annotate_indexes("CustomLists.Tbl[3]")
             == "CustomLists.Tbl[3 = OnlyRule]"
         )
 
-    def test_a_label_claiming_several_slots_is_not(self, monkeypatch, newest_capture_label: str) -> None:  # type: ignore[no-untyped-def]
+    def test_a_label_claiming_several_slots_is_not(self, monkeypatch, extracted) -> None:  # type: ignore[no-untyped-def]
         monkeypatch.setattr(
             "idleonwikibot.core.logic.annotate.shared_index_names",
             lambda: frozenset({("Tbl", "BusyRule")}),
         )
-        annotator = Annotator(Version(newest_capture_label, strict=False))
+        annotator = Annotator(extracted("1.20d"))
         annotator._indexes = {("Tbl", 3): "BusyRule", ("Tbl", 9): "BusyRule"}
         assert annotator.annotate_indexes("CustomLists.Tbl[3]") == "CustomLists.Tbl[3]"
         assert annotator.annotate_indexes("CustomLists.Tbl[9]") == "CustomLists.Tbl[9]"

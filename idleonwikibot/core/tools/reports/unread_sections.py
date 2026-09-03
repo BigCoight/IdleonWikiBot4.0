@@ -28,6 +28,7 @@ from pathlib import Path
 from typing import Any
 
 from idleonwikibot import paths
+from idleonwikibot.repos.version import Version
 
 #: How many of a row's values to show. Enough to tell a description table from a
 #: table of coordinates, few enough to stay on one line.
@@ -62,8 +63,16 @@ class Unread:
         return next(iter(self.widths)) if len(self.widths) == 1 else None
 
 
-def sections_read() -> set[str]:
-    """Every section some repository declares, prefixes expanded."""
+def sections_read(version: str) -> set[str]:
+    """Every section some repository declares, prefixes expanded.
+
+    Args:
+        version: The build whose section list a declared **prefix** is expanded
+            against. It is the build being reported on, and it used to be
+            whichever one this module named for itself -- so a report on any
+            other build expanded `ItemDetailRepo`'s prefix against a different
+            build's tables and called the difference unread.
+    """
     from idleonwikibot.repos.registry import all_repositories
 
     found: set[str] = set()
@@ -74,15 +83,24 @@ def sections_read() -> set[str]:
         if prefix:
             prefixes.append(str(prefix))
     if prefixes:
-        for name in extracted_sections():
+        for name in extracted_sections(version):
             if any(name.startswith(prefix) for prefix in prefixes):
                 found.add(name)
     return found
 
 
-def extracted_sections(version: str = "1.20a") -> set[str]:
-    """Every section the extractor wrote, leaving out its own bookkeeping files."""
-    directory = paths.SECTIONS_ROOT / version
+def extracted_sections(version: str) -> set[str]:
+    """Every section the extractor wrote, leaving out its own bookkeeping files.
+
+    Raises:
+        FileNotFoundError: If that build has not been extracted here, naming the
+            command that writes it. **An empty set is never the answer.** It
+            reads as "the extractor wrote nothing", which is a different claim
+            and a false one, and it makes every proportion computed from it --
+            *read of total* -- come out as nought over nought rather than as a
+            question nobody can answer yet.
+    """
+    directory = Version(version).directory
     return {
         path.stem for path in directory.glob("*.json") if not path.stem.startswith("_")
     }
@@ -111,7 +129,7 @@ def gather(version: str, fork: Path | None) -> list[Unread]:
         nameable = set(porter.section_map().values())
 
     by_width = widths_by_model()
-    read = sections_read()
+    read = sections_read(version)
     found = []
     for name in sorted(extracted_sections(version) - read):
         data = json.loads(
@@ -153,7 +171,7 @@ def _sample(row: Any) -> list[str]:
 
 def render(found: list[Unread], version: str) -> str:
     """The document."""
-    read = len(sections_read() & extracted_sections(version))
+    read = len(sections_read(version) & extracted_sections(version))
     total = len(extracted_sections(version))
     fresh = [one for one in found if not one.known_to_the_fork]
     lines = [
@@ -215,7 +233,7 @@ def main() -> None:
     out = paths.REPORTS_ROOT / "unread-sections.md"
     out.write_text(render(found, args.version), encoding="utf-8")
 
-    read = len(sections_read() & extracted_sections(args.version))
+    read = len(sections_read(args.version) & extracted_sections(args.version))
     fresh = sum(1 for one in found if not one.known_to_the_fork)
     print(f"tables read by a repository : {read}")
     print(f"tables nothing reads        : {len(found)}")

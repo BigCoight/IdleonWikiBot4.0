@@ -157,20 +157,41 @@ class TestRegistry:
         That is the right behaviour and not a broken export. So an empty build
         is allowed only when the repository said why: empty and silent is still
         a failure, which is the guarantee this test exists for.
+
+        **Which problem is whose is read off the problem, never off a count.**
+        A repository is built once per version and cached, and one of them --
+        `BonusRepo` -- sweeps the loader and builds every other before this loop
+        reaches any of them. Counting how far the warning list moved across a
+        `load` therefore measures nothing: by then the work is done and the count
+        stands still. What the test reports next is a repository that explained
+        itself in full, called silent on whichever capture happens to hold a
+        table too short for it -- a property of the game's rows deciding whether
+        the suite is green.
         """
+        from idleonwikibot.core.extract.errors import StaleSection
         from idleonwikibot.repos.registry import all_repositories
 
         version = Version(label)
         for repo_class in all_repositories():
             if not repo_class(version).sections_present():
                 continue
-            said = len(version.warnings)
-            repo = repo_class.load(version)
+            try:
+                repo = repo_class.load(version)
+            except StaleSection:
+                # The loudest form of saying why: the section is an older shape
+                # than the reader, and the refusal names the command that brings
+                # that one capture current. Skipping the whole capture instead
+                # would take the other 176 repositories out of the run with it.
+                continue
             if len(repo) > 0:
                 continue
-            assert len(version.warnings) > said, (
+            sections = tuple(getattr(repo_class, "sections", ()) or ())
+            assert any(
+                any(section in problem for section in sections)
+                for problem in version.warnings
+            ), (
                 f"{repo_class.__name__} built empty on {label} and recorded no "
-                f"problem saying why"
+                f"problem naming any of {sections or '(nothing declared)'}"
             )
 
     def test_lookup_by_name_is_case_insensitive(self) -> None:

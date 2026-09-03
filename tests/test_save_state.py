@@ -11,6 +11,7 @@ from __future__ import annotations
 
 import datetime as dt
 import json
+from collections.abc import Callable
 from pathlib import Path
 from typing import Any
 
@@ -178,12 +179,14 @@ def test_the_installed_build_states_which_versions_it_will_run_against() -> None
 
 
 def test_the_newest_save_is_read_almost_whole_by_the_games_own_key_table(
-    newest_capture_label: str,
+    extracted: Callable[..., Version],
 ) -> None:
     # 775 of 797. The 22 left over are the `CharSAVED_n` marker, which the game
     # writes as a bare 5 with no attribute behind it, and eleven keys the server
     # writes and the bundle never mentions.
-    state = load_save(Path(paths.SAVES_ROOT / "latest.json"), Version(newest_capture_label))
+    state = load_save(
+        Path(paths.SAVES_ROOT / "latest.json"), extracted("1.20d")
+    )
     assert len(state.raw) - len(state.unplaced) >= 770
     assert state.character_count == 11
     assert "servervars" in state.unplaced

@@ -272,6 +272,23 @@ in both halves.)*
   is the wanted behaviour. `--force` is the flag that made the incident
   destructive and it is the one a worker reaches for when the refusal is
   inconvenient.
+**A worktree carries no `generated/`, so a green suite in one proves less.**
+`archive/` is committed and materialises with the checkout; `generated/sections/`
+is not, and every test that parametrises over the captures therefore has nothing
+to parametrise over. **This has now misled two readings of the suite.** Task 61's
+was green in its worktree at 36 tests in 9 seconds, and the same files on `main`
+were 64 tests in 32 seconds and red. Task 75's own fix, verified in a worktree
+alone, would have reported the 46 failures it exists to remove as already gone.
+
+- **A count is the check.** A worktree run that collects fewer tests than `main`
+  is not a faster run, it is a smaller one, and the difference is the archive.
+- **Copy, never link.** `robocopy <main>\generated\sections <worktree>\generated\sections /E`
+  is 481 MB and under two minutes, and it is what makes a worktree's answer
+  count. A junction is what destroyed the archive once already, which is the
+  whole of this decision.
+- **Say which you ran.** A task that verifies against captures states whether the
+  numbers came from the worktree or from `main`'s data.
+
 - **The worker never removes its own worktree, and never links out of it.** It
   commits and stops; the architect sweeps from `main`. That takes the dangerous
   command out of the worker's hands rather than trusting it not to escalate.

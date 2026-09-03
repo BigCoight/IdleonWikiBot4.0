@@ -8,12 +8,13 @@ characters of unwrapped line to find the 80 that moved.
 from __future__ import annotations
 
 import json
+from collections.abc import Callable
+from pathlib import Path
 
 from idleonwikibot.core.diff import reading
 from idleonwikibot.core.diff.whole import SAME, marked
 from idleonwikibot.core.logic.layout import reads_the_game, wrap
 from idleonwikibot.core.logic.tokens import _tokens
-from idleonwikibot.paths import EXPORTED_ROOT
 
 
 class TestWhatCountsAsOneThing:
@@ -88,11 +89,11 @@ class TestWhatIsLeftAlone:
         assert wrap(line) == line
 
 
-def test_wrapping_a_line_rebuilds_it_word_for_word() -> None:
+def test_wrapping_a_line_rebuilds_it_word_for_word(exported: Callable[..., Path]) -> None:
     # The property that makes this a rewrapping rather than an edit, asserted
     # over every rule of the installed build rather than over an example.
     rules = json.loads(
-        (EXPORTED_ROOT / "1.20a" / "logic" / "_rules.json").read_text(encoding="utf-8")
+        (exported("1.20a") / "logic" / "_rules.json").read_text(encoding="utf-8")
     )
     split = 0
     for rule in rules.values():
@@ -103,12 +104,12 @@ def test_wrapping_a_line_rebuilds_it_word_for_word() -> None:
     assert split > 300, "the wrapping should be reaching a few hundred lines"
 
 
-def test_the_stored_rules_are_not_reformatted() -> None:
+def test_the_stored_rules_are_not_reformatted(exported: Callable[..., Path]) -> None:
     # `_rules.json` is what the logic diff compares and it is
     # archived: reformatting it would make every capture taken before differ
     # from every one after, on every rule it touched, and a capture whose
     # bundle Steam has overwritten cannot be re-derived to undo it.
-    path = EXPORTED_ROOT / "1.20a" / "logic" / "_rules.json"
+    path = exported("1.20a") / "logic" / "_rules.json"
     before = path.read_bytes()
     rules = json.loads(before.decode("utf-8"))
     for rule in rules.values():
@@ -249,13 +250,15 @@ class TestGoingDeeper:
             ")",
         ]
 
-    def test_going_deeper_keeps_every_token_the_build_wrote_in_order(self) -> None:
+    def test_going_deeper_keeps_every_token_the_build_wrote_in_order(
+        self, exported: Callable[..., Path]
+    ) -> None:
         # The deep pass drops the compiler's associativity brackets and nothing
         # else, so the word-for-word rebuild the shallow pass promises becomes
         # this: the tokens are the build's own, in order, and only a `(` or `)`
         # can go. Asserted over every rule of the installed build.
         rules = json.loads(
-            (EXPORTED_ROOT / "1.20a" / "logic" / "_rules.json").read_text(encoding="utf-8")
+            (exported("1.20a") / "logic" / "_rules.json").read_text(encoding="utf-8")
         )
         for rule in rules.values():
             for line in rule["formula"].splitlines():
@@ -289,14 +292,14 @@ def _reads_of(text: str) -> int:
     )
 
 
-def test_a_laid_out_rule_is_the_same_expression_the_build_wrote() -> None:
+def test_a_laid_out_rule_is_the_same_expression_the_build_wrote(exported: Callable[..., Path]) -> None:
     # The property that matters more than any shape: the layout may move a rule
     # onto forty lines and drop the compiler's associativity, and it may not
     # change what the rule says. Compared as values -- sums flattened carrying
     # the signs their addends actually have -- so a bracket that mattered, such
     # as the one a divisor divides, shows up as a difference.
     rules = json.loads(
-        (EXPORTED_ROOT / "1.20a" / "logic" / "_rules.json").read_text(encoding="utf-8")
+        (exported("1.20a") / "logic" / "_rules.json").read_text(encoding="utf-8")
     )
     compared = 0
     for rule in rules.values():

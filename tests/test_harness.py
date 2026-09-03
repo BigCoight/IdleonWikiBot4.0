@@ -8,6 +8,8 @@ not installed, which is allowed because nothing else in this project needs it.
 
 from __future__ import annotations
 
+from collections.abc import Callable
+
 import pytest
 
 from idleonwikibot.core.extract.locate import parse
@@ -16,6 +18,7 @@ from idleonwikibot.core.harness.environment import _assemble
 from idleonwikibot.core.harness.inject import NoScope, receivers, scope_offset
 from idleonwikibot.core.save.state import Fragment
 from idleonwikibot.core.tools.checks.oracle import unwrap
+from idleonwikibot.repos.version import Version
 
 #: A bundle the shape the real one is: an outer function that declares nothing,
 #: an inner one that declares the receiver, and a rule hung on it.
@@ -79,13 +82,14 @@ def test_a_recorded_answer_too_big_for_json_is_still_a_number() -> None:
 
 
 @pytest.mark.slow
-def test_the_installed_game_runs_outside_the_game(newest_capture_label: str) -> None:
+def test_the_installed_game_runs_outside_the_game(
+    extracted: Callable[..., Version],
+) -> None:
     """The whole point, end to end: the game's own arithmetic, offline."""
     from idleonwikibot import paths
     from idleonwikibot.core.extract.source import GameNotFound, load_bundle
     from idleonwikibot.core.harness import environment
     from idleonwikibot.core.save.evidence import newest_save
-    from idleonwikibot.repos.version import Version
 
     try:
         run.node()
@@ -95,7 +99,7 @@ def test_the_installed_game_runs_outside_the_game(newest_capture_label: str) -> 
         source = load_bundle().data
     except (GameNotFound, OSError):  # pragma: no cover
         pytest.skip("game bundle not available")
-    version = Version(newest_capture_label)
+    version = extracted("1.20d")
     save = newest_save(paths.SAVES_ROOT, version)
     if save is None:  # pragma: no cover
         pytest.skip("no saves committed")
