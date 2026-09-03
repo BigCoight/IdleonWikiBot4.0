@@ -138,7 +138,7 @@ def companion_rows(source: Source) -> list[dict[str, Any]]:
                 "recycleCrystals": one.recycle_crystals,
                 "tournamentPower": one.tournament_power,
                 "tournamentPowerPlus": one.tournament_power_plus,
-                "upgradeGems": _gems(one.upgrade_gems),
+                "upgradeCost": _cost(one.upgrade_cost),
                 "group": pool.name if pool else "",
                 "groupOrder": one.pool,
                 "band": one.band,
@@ -190,7 +190,7 @@ def companion_data(source: Source, version: str) -> DataPage:
     )
 
 
-def _gems(cost: int | None) -> int | None:
+def _cost(cost: int | None) -> int | None:
     """What upgrading a companion costs, or None where it cannot be bought.
 
     **A sentinel is not a price.** Seven rows carry 9999, and publishing it

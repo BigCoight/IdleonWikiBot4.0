@@ -354,6 +354,14 @@ would have uploaded the changelog under its slugs.
   the code.** Nothing in the bundle reads it by index, so it stayed a question
   until the maintainer read five prices off the shop: Pufferblob 3500,
   Dedotated Ram 2100, Molti 1400, Bloque 700, Santa Snake 450 -- **5 of 5
-  match exactly**. **A sentinel is not a price**: seven rows carry 9999 and are
+  match exactly**. The field is `upgrade_cost` rather than a currency name: it
+  was reported as both green gems and Pet Crystals, and the number is the same
+  either way. **A sentinel is not a price**: seven rows carry 9999 and are
   Glunko Supreme and the six Champion tiers, none of which the shop sells, so
   they publish no cost. 86 of 93 have one, 450 to 7,200 gems.
+- **An unreleased `+` is suppressed in the row template, not the notes table.**
+  The game holds an upgraded copy for every companion including ones it has not
+  released. A `#switch` on the companion's name at the top of
+  `Template:CompanionTable/row` hides its upgraded bonus, upgraded power and
+  cost. On the maintainer's call it lives there rather than in `CompanionNotes`:
+  editing a template needs no Cargo change and no Create data run.
