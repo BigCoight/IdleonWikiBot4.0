@@ -42,6 +42,262 @@ release that made the move says so in its own entry.
 
 ---
 
+## 4.57.0 — 2026-09-03
+
+**Format version 10 → 11.** The shape of the exported data changed, so a comparison spanning this release reports our own models as the game's until the older capture is re-derived.
+
+- **The prose this project held was 55% wrong.** Of the **261** values where
+  either the wiki or our copy carries a paragraph, **143 differ**. Uploading what
+  we had would have replaced what people wrote since with what they wrote before,
+  on more than half of everything anybody has written.
+- `wiki-prose` reads the live wiki and keeps what it says now. **2,991 pages this
+  project writes carry prose, 2,438 distinct titles, read in 49 requests** of
+  fifty at a time, one request at a time, a second apart, every page cached on
+  arrival. **2,005 read, 674 do not exist on the wiki yet, 23 redirect, 289 exist
+  and carry no infobox of their kind.**
+- **Nothing edits the wiki and nothing logs in.** The client can do both and this
+  reaches neither, proved two ways: a test that walks the syntax tree of every
+  module in the read path for a call to `edit`, `log_in` or `credentials`, and a
+  test whose wiki refuses any request carrying a body.
+- **Every difference is printed rather than quietly taken**, and the kinds are
+  counted apart because they are not equally worth a reader's time: **859**
+  blank against blank, **22** a template the wiki renamed across hundreds of
+  pages, **59** somebody rewrote, **57** the wiki has and we did not, and **5**
+  we had and the wiki no longer does. The last deletes a sentence somebody wrote
+  and is printed in full.
+- **Enemy prose reaches the export for the first time.** 138 rows, **16 with a
+  paragraph**. 3.0's `EnemyNoteRepo` holds 37 rows but only 21 paragraphs, and
+  against the live wiki those are **6 unchanged, 6 rewritten, 1 removed, 1 a
+  monster the game no longer ships, and 23 on pages that carry no
+  `{{InfoEnemy}}`** -- so 37 was never 37 monsters' worth of prose.
+- The read goes in a file of its own, `overrides/tables/wiki_prose.toml`, and
+  `wiki_pages.toml` keeps the 3.0 cache, the page titles and the equipment sets.
+  **Reporting drift needs both sides to still exist**: a scrape that overwrote
+  the older copy could say what changed once and never again. **Every note comes
+  from the wiki itself and nothing falls back** -- the only prose the older cache
+  can still supply is 16 notes, every one on a page that was read successfully
+  and no longer carries it, so a fallback resurrects somebody's deletion rather
+  than filling a gap. `wiki_pages.toml` keeps the titles and the sets, which are
+  not prose.
+- **A page that does not exist on the wiki gets no entry**, and neither does a
+  redirect or a page with no infobox. An empty entry would claim somebody had
+  looked and found nothing to say, which is the one thing the absent/empty
+  distinction exists to stop.
+- **41 of `wiki_pages.toml`'s quest names had lost their first letter** to
+  `str.strip("$$NEWLINE$$")`, and the file's header said none of them had -- it
+  had been checked against the paragraphs and never against the `name` keys.
+  `Eyexperience` was stored as `yexperience`, matched no quest the game ships,
+  and rendered as the unwritten space, so **11 notes reached no page at all**.
+  Repaired by reading the live pages, which is the repair route the header itself
+  names. Five rows name a quest neither the game nor the wiki still has and are
+  left alone.
+- **No value lost a character**, and the check is not an assertion about the
+  code. Every value is rendered, parsed back with the reader that will read it in
+  earnest, and compared before the file is kept; the run stops and writes nothing
+  if one does not match. **290 of 290 values were then found again in the cached
+  page they came off, byte for byte** -- 4 beginning with `N`, 9 with `L`, 5 with
+  `W`, 1 each with `E` and `I`, and 34 with a space.
+- The other infoboxes were **measured rather than assumed**. Of the 289 pages
+  with no infobox of their kind, `{{Boss}}` (6), `{{InfoDungeonEnemy}}` (23) and
+  `{{SkillNode}}` (33) have **no `notes` parameter at all**, and every one of the
+  128 `{{InfoStamp}}` and 28 `{{Fishingaccessory}}` pages has one and it is
+  blank. Reading them would gain **nothing**, so nothing reads them.
+- **`notes` has three answers, not two.** A page with no `notes` parameter, one
+  carrying an empty parameter, and one carrying a paragraph are different, and
+  the wiki's own pages are overwhelmingly the middle -- **1,674 of the 1,755 item
+  pages read**. `prose.py` returns `str | None` and the writers emit the line
+  wherever the page has it. That alone is **819 pages**.
+- **Chest naming.** The game calls them `Bronze Chest(W1)` and the wiki calls
+  them `Dewdrop Bronze Chest`, after the colosseum that drops them --
+  `colosseums.toml` already held the six names. Applied in `Source.enemy_name`
+  and in `item.py:_dropped_by`, because the wrong name was a red link in drop
+  tables on pages with nothing else to do with chests.
+- **`|setname=`, not `|setname = `.** The live wiki writes no space before `=`
+  on any parameter; the spaced form came from 3.0's museum copy.
+- **Equipment sets come from the game.** The wiki grouped equipment by eye
+  before the game shipped sets, so `set_of` and its table are gone.
+**Spoken text keeps its commas.** 3.0 stripped `,` `"` `;` from every line and
+the wiki still shows it, but `Template:Quest` declares `Quest_Text` as
+`Wikitext` and only `Rewards` as `List (,)`, and `Template:Dialogue/row` stores
+nothing at all -- so a comma breaks nothing. Checked where it would: **0 of 721
+reward components carry a comma of their own**.
+**A record of what was last sent** lives at `exported/<version>/uploaded/`, so
+"has this changed" is a local question rather than a wiki read -- 3.0's
+`_isOld`, which is a better mechanism than reading the wiki to find out we have
+nothing to say. `_written_pages` also stopped collecting `_changes/`, which
+would have uploaded the changelog under its slugs.
+- **Every companion group is named, and the three that looked nameless were the
+  game's all along.** The buy screen draws no heading over the three pulled
+  pools, which is why they were recorded as having no name; the Pet Park draws
+  their banner headings, and the maintainer read **Legacy**, **Fallen Spirits**
+  and **Shallow Waters** off them. Each name is **confirmed against the wiki by
+  membership rather than by order** -- all 11 of Legacy's, all 12 of Fallen
+  Spirits' and all 12 of Shallow Waters' companions are in the pool named,
+  **35 of 35**. Each entry now says where its name was read: `glyph` and `font`
+  for one drawn as a bitmap character, `seen` for one read off a running screen,
+  and a test holds that every entry carries exactly one of the two.
+- **`{` is the game's plus, not a slot to fill.** It writes `{5% All Skill
+  Efficiency` where the wiki writes `+5%`, and the number is already in the
+  string: on every row that opens with one, **23 of 26 equal the row's own
+  `bonus` field**. **71 braces across 30 of the 93 companions** reached the data
+  page as literal `{`. No companion string contains a `}`, and `+` already
+  appears 35 times, so the two characters are distinct rather than one being the
+  other's marker. Companion text substitutes it; **`core/wiki/item.py` still
+  strips it and drops the plus with it**, which is recorded rather than fixed
+  here -- it was measured on companions only.
+- **The game runs two companion banners on two different pricing systems, and
+  only one of them had been read.** Legacy gives **each companion its own
+  weight** and scales it over **five** food tiers; Fallen Spirits and Shallow
+  Waters split a band's share between its members over **four**. The two share
+  no numbers at all. `core/extract/companion_legacy_odds.py` reads the second
+  system off the syntax tree: the weights the companion screen pushes onto its
+  own `_GenINFO[137]`, and the multipliers in the `COMP_foodtypeOdds` branch.
+- **The weights are reciprocals, which is why three searches missed them.**
+  The game stores `350` and the screen divides -- `100 / 350` is King Doot's
+  0.28%. **None of the percentages the wiki prints is in the bundle in any
+  spelling**, so a sweep for 0.28, 11.11, 15.1 and every band edge returned
+  nothing and meant nothing. The number to have looked for was `6.62`. This was
+  got wrong twice in this branch before the maintainer's screenshot settled it:
+  first Legacy's chances were blanked as underivable, then restored as though
+  the four-tier table priced them.
+- **All three banners now reproduce the wiki**: Legacy **11 of 11** over five
+  tiers, Fallen Spirits **12 of 12**, Shallow Waters **12 of 12** -- **31 of 35
+  to the digit** and the other four a hundredth apart, all of them the commons
+  at the first tier alone. **The game floors where this rounded**: its screen
+  computes `Math.floor(x * 1e4) / 100`, and matching it turned agreement-within-
+  tolerance into agreement outright on 31.
+- **A band is clipped, not scaled past the end**, which is where the two odd
+  bands come from: the greens rise with the tier but take only what is left, so
+  they reach 27.04 rather than the 33.33 the multiplier alone gives, and the
+  commons are the remainder and fall to nought. **"Tier 5 removes Legacy Common
+  Companions" is that arithmetic** rather than a rule of its own.
+- **Which banner is up is a saved option.** `PetSetInfo(999, n)` reads pool 2
+  when `OptionsListAccount[351]` is nought and pool 0 otherwise -- Shallow
+  Waters or Legacy, **never pool 1**, which is why Fallen Spirits shows in the
+  Pet Park and cannot be bought. All 78 calls pass 999.
+- **A fact may now read the whole file.** `Fact.block` takes None for a value
+  the game keeps on an actor rather than in a `_customBlock_`; the weights are
+  in no dispatch function, and refusing to look outside them would have made
+  them unreadable.
+- **The extracted odds reproduce the wiki exactly where they apply**: Fallen
+  Spirits **12 of 12** and Shallow Waters **12 of 12**, within the wiki's own
+  rounding. The only disagreements left are Legacy's, which is the finding
+  above, and Exclusive's, where the wiki writes an explicit `0` for a companion
+  that cannot be pulled and this writes nothing -- the same claim, differently
+  spelled.
+- **A talent said what it did and never by how much.** `TalentDescriptions`
+  gives each of 680 talents four parallel lists and `TalentDetailRepo` read two of
+  them; the second is ``[x1, x2, form1, y1, y2, form2]``, the two scalings a
+  description means by *(Table 1)* and *(Table 2)*. They are now read, as a
+  nested `Scaling` -- a function name and its two coefficients, which belong
+  together and are meaningless apart, since `x2` is a rate under ``add`` and an
+  interval under ``intervalAdd``.
+- **Checked against the wiki's own hand-written parameters: 63 of 63.** Every
+  parameter of all fifteen Barbarian talents, through the repository rather
+  than off the raw table. The functions are the game's own and
+  `models/formula.py` already evaluates every one, so nothing new was needed to
+  turn them into numbers.
+- **The question guard caught the first shape and was right to.** Loose `x1`
+  and `x2` fields on `Talent` are placeholder names the unnamed-column report
+  must be able to address, and they are not columns of its row. Grouping them
+  under the model that owns them is both what the guard wanted and the better
+  shape: a scaling is three things, not three fields that happen to sit
+  together.
+- Every item's sources are gathered from six more routes, and each source now
+  names the repository it was read out of. Items with no source at all:
+  **732 -> 574**; genuinely unaccounted, placeholders set aside: **673 -> 527**.
+  `SourceRepo` goes from 1,684 rows and 2,771 entries to **1,971 and 6,781**.
+- A seventh extraction pass reads the two calls the game hands items over with,
+  and a new `CodeGrantRepo` joins them to the item list. It is where the
+  purchasable bundles come from -- 24 of them, naming their own contents -- along
+  with the pachinko machine, the event boxes and the dungeon's own drops.
+  **123 of the 158 items that gained a source came this way.**
+- `SourceRepo`'s drop route was reading only a monster's own list, so **98 items
+  the project already knew a monster drops carried no drop source**. The shared
+  tables are now read as well, with both chances multiplied through.
+- Three `SourceKind` values that were declared and never emitted now are:
+  `Refinery` for the nine salts, `TaskUnlock` for the task shops. Three are new:
+  `Bundle`, `WeeklyShop` and `Code`.
+- Every use carries a `UseKind` and every determined drop a `DropRoute` saying
+  whether the monster's own list named the item or a shared table did. `UsesRepo`
+  gains the five routes it never read -- the refinery, the salt lick, the town
+  buildings, the lab chips and the vials.
+- Which repositories may be mined at all is written down in
+  `overrides/names/item_routes.toml`: **50 name an item id and 25 of them are not
+  saying where it comes from**. A repository with no verdict fails the report
+  rather than being swept up, and a test refuses a source whose origin is a
+  mention.
+**How `format` was measured.** The same capture exported with the old code and
+the new: **5 of 172 repositories differ** -- `CodeGrantRepo` is new,
+`SourceRepo` gains 287 rows and two fields, `UsesRepo` gains 5 rows and a kind,
+`DetDropsRepo` gains a route on every entry, and `ItemRepo` changes because it
+embeds sources. On the TypeScript side: two new enums (`useKindEnum`,
+`dropRouteEnum`), two new models, one new data file, four changed.
+**How `renderer` was measured.** Nothing under `core/logic/` is touched, and
+re-extracting 1.20d with the new code leaves **every section byte-identical
+except the new `_grants.json`** and the manifest that records it. The rules are
+derived from those sections, so their text cannot differ.
+**Nothing lost a source.** Checked directly against the previous export: of the
+items sourced before, none is unsourced now.
+- **The logic corpus goes from 1,069 rules to 1,497.** The extractor walked only
+  the direct children of a dispatch function's body and matched only
+  `if_statement`, so it found **1,069 of the 1,575** branches the bundle holds --
+  and the 1,069 it found were *exactly* the direct children, which is what says
+  the miss was structural rather than a naming or a rendering gap.
+- **The larger cause is a minified ternary chain**, `"A" == e ? ... : "B" == e ?
+  ... : ...`, which is what the compiler makes of a dispatch whose arms are all
+  values. It accounts for **429** of the 506 missing branches. A chained
+  `else if` accounts for **60**, and an `if` under an enclosing guard for **17**.
+- **A branch is now taken wherever the dispatch key alone decides that it runs.**
+  Every condition between a branch and its function body is settled against the
+  key: `"X" == e`, `0 == e.indexOf("X")`, `-1 != e.indexOf("X")` and any `!`,
+  `&&` or `||` over them have a definite answer for a given key with nothing left
+  to the runtime. Deciding it by evaluating the guard, rather than by listing
+  guard shapes known to be safe, is what keeps it one rule instead of five.
+- **78 branches are refused, each named with the guard that refuses it**, and
+  none is approximated. 51 sit behind a condition the key cannot settle -- most
+  of them a sequence expression such as `if (DNSM.SkillStatsDN = 0,
+  DNSM.SkillageDN = 0, 0 == e.indexOf("Mining"))`, which zeroes two attributes
+  before it tests anything, so a branch lifted out of it would silently lose
+  them. 27 sit inside another condition, where they run for their effect.
+- **`ActionBlock` goes from 1 branch to 22**, including the four master-class
+  abilities `KillGraveyardMobs`, `KillReindeer`, `KillArcaneMobs` and
+  `KillWormholeMobs`, and `MakeOutpost_RG`. Its 21 missing branches were one
+  `else if` chain hanging off the single branch we had.
+- **`ArbitraryCode` holds 31 branches, not 70.** It is *called* with 68 distinct
+  literals, but **37 of those it never tests** and 35 do not occur in its body at
+  all. A literal handed to a dispatcher is not thereby a branch key, and a count
+  of call sites is not a count of branches.
+- **`Holes2`'s two gaps are separate numbers**: called-but-not-held is now **0**,
+  down from 24, since all 24 were one ternary chain; held-but-not-called is
+  **27**. They were never 24 and 17 -- 17 is the size of the overlap between the
+  41 held and the 41 called, not of either gap.
+- **A ternary arm renders with an explicit `return`.** The arm is an expression
+  where every other rule's body is a statement, and it is the function's value
+  for that key; rendering it bare would leave those rules unrunnable by the value
+  check's statement half.
+- **All 1,069 rules the corpus already held are byte-identical** -- formula,
+  calls, reads and inputs -- 428 rules are added and none is lost.
+- **How many rules are checked by nothing: 98 of 1,069 becomes 521 of 1,497.**
+  **419 of that movement is the newly extracted rules** and nothing that was
+  being checked stopped being: the number the value check runs went *up*, 967 to
+  973. Only 9 of the 428 new rules can be run, because they are overwhelmingly
+  branches that run statements for their effect and never return a value.
+- **`against_bare` reports 1 dropped string and `distortion` 3 names assigned to
+  themselves, over all 1,497 rules.** All four are on rules the corpus did not
+  hold before, so nothing that was clean has broken -- and each exists to be read
+  only because the branch now arrives at all.
+- Branches written only as `"key" == e && doThing()` -- **72 of them** -- are
+  deliberately not branches to the extractor. They carry an effect and no value,
+  so there is no formula to show and no value check could run one.
+- **Found in passing: "nothing reads this row" was a claim about the extractor.**
+  `RandoListo2` was recorded as having one entry read by a named rule, and its
+  other fourteen rows were named from their contents because no reader existed to
+  name them after. It is **three**: rows 13 and 14 are read by
+  `Holes2.Cglunko_upgBon` and `Holes2.Cglunko_upgCost`, both branches of a
+  minified ternary chain. Any naming route that turns on a row having no reader
+  wants re-running.
+
 ## 4.56.0 — 2026-09-02
 
 **Format version 9 → 10.** The shape of the exported data changed, so a comparison spanning this release reports our own models as the game's until the older capture is re-derived.
