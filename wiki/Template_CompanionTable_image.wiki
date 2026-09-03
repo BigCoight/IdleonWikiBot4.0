@@ -1,0 +1,15 @@
+<noinclude>
+Renders one companion's picture, called by [[Template:CompanionTable/row]]
+through a Cargo query. Presentation only; safe to edit.
+
+'''Why this template exists.''' A Cargo query's result is a strip marker, not
+text: it can be tested with <code>{{#if:}}</code> but it cannot be compared with
+<code>{{#ifeq:}}</code> and it cannot be placed inside <code>[[File:...]]</code>
+— the link never forms and the markup renders as literal text. Passing the value
+to a template with <code>format=template</code> hands it over as an ordinary
+parameter, which does work.
+
+Falls back to <code><Name> Idle.gif</code> when the
+[[Template:CompanionNote|CompanionNotes]] row names no image, which is the
+ordinary case.
+</noinclude><includeonly>[[File:{{#if:{{{Image|}}}|{{{Image}}}|{{{Name|}}} Idle.gif}}|90px|link=]]</includeonly>

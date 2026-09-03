@@ -1,0 +1,56 @@
+<noinclude>
+{{MessageBox
+| label = BOT
+| class = warn
+| title = Generated. Do not edit.
+| content = Written by IdleonWikiBot from the game's files. Errors here are corrected in the bot.
+}}
+
+Declares and fills the '''Talents''' Cargo table. One row per talent, 680 rows.
+Called by [[Data:Talents]]; do not call it on an article.
+
+Keyed by <code>TalentId</code>: 680 talents carry 390 distinct names, so a name
+key would collide.
+
+<code>NameKey</code> is the name with apostrophes removed, written by the bot.
+Queries join on it because an apostrophe cannot be carried into a Cargo query:
+backslashes are stripped before the SQL is built, and two apostrophes are
+italic markup. Across the 390 names, removing them causes no collisions.
+
+After changing the declaration, run '''Create data''' at
+[[Special:RecreateCargoData/TalentStore]].
+
+### Cargo Declare ###
+{{#cargo_declare:_table=Talents
+ |TalentId=Integer
+ |Name=String
+ |NameKey=String
+ |Description=Wikitext
+ |Bonus=Wikitext
+ |Form1=String
+ |X1=Float
+ |X2=Float
+ |Form2=String
+ |Y1=Float
+ |Y2=Float
+ |Cooldown=Float
+ |ActionTime=Float
+ |ManaCost=Integer
+ |Enhancement=Wikitext
+}}</noinclude><includeonly>{{#cargo_store:_table=Talents
+ |TalentId={{{id|}}}
+ |Name={{{name|}}}
+ |NameKey={{{nameKey|}}}
+ |Description={{{description|}}}
+ |Bonus={{{bonus|}}}
+ |Form1={{{form1|}}}
+ |X1={{{x1|}}}
+ |X2={{{x2|}}}
+ |Form2={{{form2|}}}
+ |Y1={{{y1|}}}
+ |Y2={{{y2|}}}
+ |Cooldown={{{cooldown|}}}
+ |ActionTime={{{actionTime|}}}
+ |ManaCost={{{manaCost|}}}
+ |Enhancement={{{enhancement|}}}
+}}</includeonly>

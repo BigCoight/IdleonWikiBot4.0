@@ -1,0 +1,54 @@
+{{MessageBox
+| label = PEOPLE
+| class = info
+| title = Editor-maintained. IdleonWikiBot never writes this page.
+| content = Anything a companion needs that the game does not state, and the presentation choices that are the wiki's rather than the game's.<br/>Each row both '''stores''' its entry in the '''CompanionNotes''' Cargo table and '''displays''' it below, so what is here is what the companion tables show.
+}}
+
+Add an entry by copying a line and editing it. A companion needing nothing has
+no row. See [[Template:CompanionNote]] for the parameters.
+
+== The embargo ==
+
+An <code>image</code> row holds a companion behind the embargo picture. The
+embargo covers companions whose internal name begins <code>w7b</code>. Remove a
+row when the companion is cleared.
+
+== Released + versions ==
+
+The game holds an upgraded copy for every companion and marks none of them as
+released. <code>hasUpgrade</code> is that list: without it a companion shows no
+upgraded bonus, no upgraded power and no upgrade cost.
+
+{| class="wikitable sortable"
+! Companion !! Page !! Note !! Source !! Image !! Colour !! + released
+{{CompanionNote|Boomy Mine|note=Embargoed (w7b). No sprite in the 1.20d build either.|image=World 7 Embargo.gif}}
+{{CompanionNote|Dreadnaught Captain|note=Embargoed (w7b).|image=World 7 Embargo.gif}}
+{{CompanionNote|Eggroll|note=Embargoed (w7b).|image=World 7 Embargo.gif}}
+{{CompanionNote|Glimbo|note=Embargoed (w7b). A picture is already on the wiki; this row hides it.|image=World 7 Embargo.gif}}
+{{CompanionNote|Jellofish|note=Embargoed (w7b).|image=World 7 Embargo.gif}}
+{{CompanionNote|Koi Fish|note=Embargoed (w7b). A picture is already on the wiki; this row hides it.|image=World 7 Embargo.gif}}
+{{CompanionNote|Mantaray|note=Embargoed (w7b).|image=World 7 Embargo.gif}}
+{{CompanionNote|Neonscale|note=Embargoed (w7b). A picture is already on the wiki; this row hides it.|image=World 7 Embargo.gif}}
+{{CompanionNote|Pirate Deckhand|note=Embargoed (w7b).|image=World 7 Embargo.gif}}
+{{CompanionNote|Abacus Frog|hasUpgrade=y}}
+{{CompanionNote|Bloque|hasUpgrade=y}}
+{{CompanionNote|Bored Bean|hasUpgrade=y}}
+{{CompanionNote|Bubba the Seal|hasUpgrade=y}}
+{{CompanionNote|Clammie|hasUpgrade=y}}
+{{CompanionNote|Crystal Custard|hasUpgrade=y}}
+{{CompanionNote|Crystal Glunko|hasUpgrade=y}}
+{{CompanionNote|Dedotated Ram|hasUpgrade=y}}
+{{CompanionNote|Frog|hasUpgrade=y}}
+{{CompanionNote|Glunko Supreme|colour=Blue}}
+{{CompanionNote|King Doot|hasUpgrade=y}}
+{{CompanionNote|Molti|hasUpgrade=y}}
+{{CompanionNote|Mr Pig|hasUpgrade=y}}
+{{CompanionNote|Pufferblob|hasUpgrade=y}}
+{{CompanionNote|Purp Mushroom|hasUpgrade=y}}
+{{CompanionNote|Rift Hivemind|hasUpgrade=y}}
+{{CompanionNote|Sandy Pot|hasUpgrade=y}}
+{{CompanionNote|Santa Snake|hasUpgrade=y}}
+{{CompanionNote|Smoke Devil|hasUpgrade=y}}
+{{CompanionNote|Squirrel|hasUpgrade=y}}
+|}

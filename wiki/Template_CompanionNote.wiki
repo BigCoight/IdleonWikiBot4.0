@@ -1,0 +1,78 @@
+<noinclude>
+{{MessageBox
+| label = PEOPLE
+| class = info
+| title = Editor-maintained. IdleonWikiBot never writes this table.
+| content = The bot supplies a companion's numbers. This supplies what the game does not state, and the presentation choices that are yours rather than the game's.
+}}
+
+Declares and fills the '''CompanionNotes''' Cargo table, and renders one row of
+the table shown on [[Data:Companion notes]]. Entries belong on that page.
+
+=== Usage ===
+<pre>{{CompanionNote|Whallamus|image=World 7 Embargo.gif}}
+{{CompanionNote|Glunko Supreme|colour=Blue|note=Only 100 exist.}}
+{{CompanionNote|King Doot|source=Guaranteed after 200 treats.}}</pre>
+
+=== Parameters ===
+{| class="wikitable"
+! Parameter !! Required !! Notes
+|-
+| <code>1</code> or <code>name</code> || yes || Companion name, as the companion is named.
+|-
+| <code>note</code> || no || Free text, shown under the effect.
+|-
+| <code>source</code> || no || Where the companion is obtained.
+|-
+| <code>image</code> || no || A different file to show. Used for the World 7 embargo.
+|-
+| <code>colour</code> || no || Overrides the row colour: <code>Blue</code>, <code>Yellow</code>, <code>Purple</code>, <code>Green</code>, or any CSS colour. Only for companions the game gives no rarity band.
+|-
+| <code>hasUpgrade</code> || no || Any value shows this companion's upgraded bonus, upgraded power and upgrade cost. Nothing in the game marks which <code>+</code> versions are released, so this list is kept by hand.
+|-
+| <code>page</code> || no || Restricts the entry to one page. Omitted, it is stored against <code>*</code> and used everywhere.
+|}
+
+A companion needing none of these has no entry.
+
+=== It emits table syntax ===
+Each call renders a row, so it '''must sit inside a wikitable''' —
+[[Data:Companion notes]] opens one.
+
+=== Why image and colour live here ===
+Both were decisions the wiki made rather than facts the game states. The
+embargo hides nine World 7 companions behind one picture, and the exclusives
+are coloured by convention because '''the game gives them no rarity band at
+all'''. Holding them here means an editor changes them without editing a
+template, and the bot never overwrites them.
+
+### Cargo Declare ###
+{{#cargo_declare:_table=CompanionNotes
+ |CompanionName=String
+ |NameKey=String
+ |Page=String
+ |Note=Wikitext
+ |Source=Wikitext
+ |Image=String
+ |Colour=String
+ |ColourValue=String
+ |HasUpgrade=String
+}}</noinclude><includeonly>{{#cargo_store:_table=CompanionNotes
+ |CompanionName={{{1|{{{name|}}}}}}
+ |NameKey={{#replace:{{#replace:{{{1|{{{name|}}}}}}|&#39;|}}|'|}}
+ |Page={{{page|*}}}
+ |Note={{{note|}}}
+ |Source={{{source|}}}
+ |Image={{{image|}}}
+ |Colour={{{colour|{{{color|}}}}}}
+ |HasUpgrade={{{hasUpgrade|}}}
+ |ColourValue={{#switch:{{{colour|{{{color|}}}}}}|Blue=rgba(108, 200, 254, 0.5)|Yellow=rgba(254, 222, 113, 0.5)|Purple=rgba(248, 192, 254, 0.5)|Green=rgba(100, 242, 94, 0.5)|#default={{{colour|{{{color|}}}}}}}}
+}}
+|-
+| '''{{{1|{{{name|}}}}}}'''
+| {{#if:{{{page|}}}|{{{page}}}|<span style="opacity:0.5">all</span>}}
+| {{{note|}}}
+| {{{source|}}}
+| {{{image|}}}
+| {{{colour|{{{color|}}}}}}
+| {{{hasUpgrade|}}}</includeonly>

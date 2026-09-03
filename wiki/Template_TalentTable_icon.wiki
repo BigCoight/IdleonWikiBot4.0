@@ -1,0 +1,12 @@
+<noinclude>
+One cell of the icon grid [[Template:TalentTable]] draws above its talents,
+called by a Cargo query. Presentation only; safe to edit.
+
+Does what [[Template:TalentPageTable]] does, built from the stored tab instead
+of a typed list. That template takes thirteen positional parameters, and a Cargo
+query's result cannot be passed as parameters at all, so the grid is emitted
+here rather than handed over.
+
+Five icons a row, in the tab's own order. The row break is driven by
+<code>Position</code>, so a tab of any length lays out the same way.
+</noinclude><includeonly>{{#ifexpr:{{{Position|1}}} mod 5 = 1 and {{{Position|1}}} > 1|</tr><tr>}}<td>{{TalentIcon|{{{Name|}}}}}</td></includeonly>

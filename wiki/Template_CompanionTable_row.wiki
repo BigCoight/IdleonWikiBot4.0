@@ -1,0 +1,88 @@
+<noinclude>
+One row of [[Template:CompanionTable]], called by its Cargo query.
+Presentation only; safe to edit.
+
+Tournament power comes from the game: <code>PetTournyPOW</code> reads one
+column for a companion and another for its upgraded copy. Every companion's
+upgraded power is higher, 93 of 93.
+
+The upgrade price is what Pet Mart+ charges. Seven companions the shop does not
+sell carry a sentinel in that column and publish no price.
+
+The upgraded bonus sits under the current bonus. Tournament power has its own
+column with the upgraded power beneath it, and the upgrade price its own column
+again.
+
+=== Which companions show a + ===
+The game holds an upgraded copy, an upgraded power and a price for '''every'''
+companion, released or not, and '''nothing in the game marks which are
+released''' — the costs of released and unreleased ones overlap exactly, and no
+shipped list separates them. A companion shows its upgrade only when a
+[[Template:CompanionNote|CompanionNotes]] row sets <code>hasUpgrade</code>.
+
+Without one it shows no upgraded bonus, no upgraded power, and a dash for its
+cost.
+
+The upgraded bonus is also hidden when it is word for word the current bonus,
+which is how a companion whose upgrade adds only tournament power reads.
+
+The row colour is the game's rarity band, not a choice made here: band 0 is the
+rarest, band 4 — the commons — is uncoloured. A companion the game gives no
+band is uncoloured unless [[Template:CompanionNote|CompanionNotes]] names a
+colour for it.
+
+Each lookup carries three guards:
+
+* <code>more results text=</code> — otherwise Cargo appends a '''More...''' link to the value.
+* <code>AND <Field> LIKE '_%'</code> — a row that exists with an empty field is not the same as no row. Without this the field's label renders with nothing after it.
+* Joins on <code>NameKey</code>, which the bot writes. An apostrophe cannot be carried into a Cargo query.
+
+The colour reads <code>ColourValue</code>, a CSS value, rather than the colour
+name. <code>{{#switch:}}</code> and <code>{{#ifeq:}}</code> both fail against a
+query result; a query result placed directly in an HTML attribute works.
+
+The picture is fetched through [[Template:CompanionTable/image]]. A Cargo
+query's result is a strip marker: it cannot be compared with
+<code>{{#ifeq:}}</code> and cannot be placed inside <code>[[File:...]]</code>.
+<code>format=template</code> delivers it as an ordinary parameter. The pipes in
+<code>default=</code> are <code>{{!}}</code>.
+
+{| class="wikitable"
+! Band !! Colour !! Was written by hand as
+|-
+| 0 || Blue || <code>color=Blue</code>
+|-
+| 1 || Yellow || <code>color=Yellow</code>
+|-
+| 2 || Purple || <code>color=Purple</code>
+|-
+| 3 || Green || <code>color=Green</code>
+|-
+| 4 || none || (no colour)
+|}
+</noinclude><includeonly><tr style='background-color:{{#switch:{{{Band|}}}
+|0=rgba(108, 200, 254, 0.5)
+|1=rgba(254, 222, 113, 0.5)
+|2=rgba(248, 192, 254, 0.5)
+|3=rgba(100, 242, 94, 0.5)
+|#default={{#if:{{#cargo_query:tables=CompanionNotes|fields=ColourValue|where=NameKey='{{{NameKey|}}}' AND (Page='*' OR Page='{{PAGENAME}}') AND ColourValue LIKE '_%'|order by=Page DESC|limit=1|format=list|more results text=|default=}}|{{#cargo_query:tables=CompanionNotes|fields=ColourValue|where=NameKey='{{{NameKey|}}}' AND (Page='*' OR Page='{{PAGENAME}}') AND ColourValue LIKE '_%'|order by=Page DESC|limit=1|format=list|more results text=|default=}}|{{#switch:{{{CompanionGroup|}}}|Exclusive Pets|Spectacular Pets=rgba(254, 222, 113, 0.5)|#default=none}}}}
+}};'>
+<td>{{#cargo_query:tables=CompanionNotes|fields=Image,CompanionName=Name|where=NameKey='{{{NameKey|}}}' AND (Page='*' OR Page='{{PAGENAME}}') AND Image LIKE '_%'|order by=Page DESC|limit=1|format=template|template=CompanionTable/image|named args=yes|more results text=|default=[[File:{{{Name|}}} Idle.gif{{!}}90px{{!}}link=]]}} {{{Name|}}}</td><td>
+{{#if:{{{Chance1|}}}|<table><tr>
+  <td>{{Icons|Pet_Food_0}} {{{Chance1}}}%</td>
+  <td>{{Icons|Pet_Food_1}} {{{Chance2}}}%</td>
+ </tr><tr>
+  <td>{{Icons|Pet_Food_2}} {{{Chance3}}}%</td>
+  <td>{{Icons|Pet_Food_3}} {{{Chance4}}}%</td>
+ </tr>{{#if:{{{Chance5|}}}|<tr>
+  <td>{{Icons|Pet_Food_4}} {{{Chance5}}}%</td>
+ </tr>}}</table>|&mdash;}}
+</td>
+<td>{{{Effect|}}}{{#if:{{#cargo_query:tables=CompanionNotes|fields=HasUpgrade|where=NameKey='{{{NameKey|}}}' AND (Page='*' OR Page='{{PAGENAME}}') AND HasUpgrade LIKE '_%'|order by=Page DESC|limit=1|format=list|more results text=|default=}}|{{#ifeq:{{{Effect|}}}|{{{EffectUpgraded|}}}||{{#if:{{{EffectUpgraded|}}}|<br/>'''Upgraded:''' {{{EffectUpgraded}}}}}}}}}{{#if:{{#cargo_query:tables=CompanionNotes|fields=Note|where=NameKey='{{{NameKey|}}}' AND (Page='*' OR Page='{{PAGENAME}}') AND Note LIKE '_%'|order by=Page DESC|limit=1|format=list|more results text=|default=}}|<br/><small>{{#cargo_query:tables=CompanionNotes|fields=Note|where=NameKey='{{{NameKey|}}}' AND (Page='*' OR Page='{{PAGENAME}}') AND Note LIKE '_%'|order by=Page DESC|limit=1|format=list|more results text=|default=}}</small>}}{{#if:{{#cargo_query:tables=CompanionNotes|fields=Source|where=NameKey='{{{NameKey|}}}' AND (Page='*' OR Page='{{PAGENAME}}') AND Source LIKE '_%'|order by=Page DESC|limit=1|format=list|more results text=|default=}}|<br/><small>'''Source''': {{#cargo_query:tables=CompanionNotes|fields=Source|where=NameKey='{{{NameKey|}}}' AND (Page='*' OR Page='{{PAGENAME}}') AND Source LIKE '_%'|order by=Page DESC|limit=1|format=list|more results text=|default=}}</small>}}
+</td><td>
+{{#if:{{{TournamentPower|}}}|{{{TournamentPower}}}{{#if:{{#cargo_query:tables=CompanionNotes|fields=HasUpgrade|where=NameKey='{{{NameKey|}}}' AND (Page='*' OR Page='{{PAGENAME}}') AND HasUpgrade LIKE '_%'|order by=Page DESC|limit=1|format=list|more results text=|default=}}|{{#if:{{{TournamentPowerPlus|}}}|<br/>'''Upgraded:''' {{{TournamentPowerPlus}}}}}}}|&mdash;}}
+</td><td>
+{{#if:{{#cargo_query:tables=CompanionNotes|fields=HasUpgrade|where=NameKey='{{{NameKey|}}}' AND (Page='*' OR Page='{{PAGENAME}}') AND HasUpgrade LIKE '_%'|order by=Page DESC|limit=1|format=list|more results text=|default=}}|{{#if:{{{UpgradeCost|}}}|{{{UpgradeCost}}} {{ItemDisplay|Pet Crystal}}s|&mdash;}}|&mdash;}}
+</td><td>
+{{#if:{{{RecycleCrystals|}}}|{{{RecycleCrystals}}} {{ItemDisplay|Pet Crystal}}s|&mdash;}}
+</td></tr></includeonly>

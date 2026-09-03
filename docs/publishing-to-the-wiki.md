@@ -3,6 +3,9 @@
 The wiki reads bot data out of Cargo tables. Every subject is published the same
 way. Companions and talents use this today.
 
+The pages themselves are kept in [`wiki/`](../wiki/README.md), so one lost on
+the wiki can be restored.
+
 ## The six pages
 
 | Page | Written by | Purpose |

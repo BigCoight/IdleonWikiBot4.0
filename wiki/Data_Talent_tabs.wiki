@@ -1,0 +1,8 @@
+{{MessageBox
+| label = BOT
+| class = warn
+| title = Generated. Do not edit.
+| content = Stores one '''TalentTabs''' row per tab slot, 485 in all, from [[Module:TalentTab/data.json]]. The talents themselves are [[Data:Talents]]. Blanking this page empties the table.
+}}
+
+{{#invoke:TalentTab|store}}

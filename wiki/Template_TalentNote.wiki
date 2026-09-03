@@ -1,0 +1,68 @@
+<noinclude>
+{{MessageBox
+| label = PEOPLE
+| class = info
+| title = Editor-maintained. IdleonWikiBot never writes this table.
+| content = The bot supplies a talent's numbers. This supplies what the game does not state.
+}}
+
+Declares and fills the '''TalentNotes''' Cargo table, and renders one row of the
+table shown on [[Data:Talent notes]]. Entries belong on that page.
+
+=== Usage ===
+<pre>{{TalentNote|Monster Decimator|note=Decimator kills give no extra exp or drops.}}
+{{TalentNote|Cash Money|max=100|source=Dropped by [[Green Mushroom]]}}
+{{TalentNote|Happy Dude|page=Journeyman|note=Replaced on class promotion.}}</pre>
+
+=== Parameters ===
+{| class="wikitable"
+! Parameter !! Required !! Notes
+|-
+| <code>1</code> or <code>name</code> || yes || Talent name, spelled as the talent is spelled. Apostrophes are fine.
+|-
+| <code>note</code> || no || Free text.
+|-
+| <code>max</code> || no || Level cap the talent's own data does not carry.
+|-
+| <code>source</code> || no || Where the talent is obtained.
+|-
+| <code>page</code> || no || Restricts the entry to one page. Omitted, it is stored against <code>*</code> and used everywhere; a row naming a page wins on that page.
+|}
+
+A talent needing none of these has no entry.
+
+=== It emits table syntax ===
+Each call renders a row, so it '''must sit inside a wikitable''' —
+[[Data:Talent notes]] opens one. Called anywhere else it produces stray pipes.
+
+=== NameKey ===
+The name with apostrophes removed, which is what queries join on: an apostrophe
+cannot be carried into a Cargo query. Set by this template, which removes both
+spellings — the character and <code>&amp;#39;</code> — because a value reaching
+a template may arrive either way. Do not write it by hand.
+
+'''Changing the declaration requires''' '''Create data''' at
+[[Special:RecreateCargoData/TalentNote]].
+
+### Cargo Declare ###
+{{#cargo_declare:_table=TalentNotes
+ |TalentName=String
+ |NameKey=String
+ |Page=String
+ |Note=Wikitext
+ |Max=Integer
+ |Source=Wikitext
+}}</noinclude><includeonly>{{#cargo_store:_table=TalentNotes
+ |TalentName={{{1|{{{name|}}}}}}
+ |NameKey={{#replace:{{#replace:{{{1|{{{name|}}}}}}|&#39;|}}|'|}}
+ |Page={{{page|*}}}
+ |Note={{{note|}}}
+ |Max={{{max|}}}
+ |Source={{{source|}}}
+}}
+|-
+| '''{{{1|{{{name|}}}}}}'''
+| {{#if:{{{page|}}}|{{{page}}}|<span style="opacity:0.5">all</span>}}
+| {{{note|}}}
+| {{{max|}}}
+| {{{source|}}}</includeonly>

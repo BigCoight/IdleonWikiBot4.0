@@ -1,0 +1,22 @@
+<noinclude>
+Renders a single talent from Cargo, calling [[Template:Talent]]. Use
+[[Template:TalentTable]] for a whole tab.
+
+=== Usage ===
+<pre>{{TalentFromStore|Bear Swipe}}
+{{TalentFromStore|Monster Decimator|notes=...|max=100|source=...}}</pre>
+
+Numbers come from the store. Notes, caps and sources given here are used as
+passed and are not stored.
+
+A name with no stored row renders nothing and is listed at
+[[:Category:Talents with no stored row]].
+</noinclude><includeonly>{{#vardefine:tfs_notes|{{{notes|}}}}}{{#vardefine:tfs_max|{{{max|}}}}}{{#vardefine:tfs_source|{{{source|}}}}}{{#vardefine:tfs_parentTab|{{{parentTab|}}}}}{{#cargo_query:tables=Talents
+|fields=Name,Description,Form1,X1,X2,Form2,Y1,Y2,Cooldown,ActionTime,ManaCost
+|where=Talents.Name='{{{1|{{{name|}}}}}}'
+|limit=1
+|format=template
+|template=TalentFromStore/row
+|named args=yes
+|default={{#if:{{{nocat|}}}||[[Category:Talents with no stored row]]}}
+}}</includeonly>

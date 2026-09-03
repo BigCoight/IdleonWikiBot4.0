@@ -1,0 +1,8 @@
+{{MessageBox
+| label = BOT
+| class = warn
+| title = This page is generated and should not be edited.
+| content = The call below stores one row of the '''Companions''' Cargo table per companion, from the data [[Module:Companion/data.json]] holds. IdleonWikiBot writes that data from the game's own files.<br/>To change what a row '''says''', change the bot. To change how a row '''looks''', edit [[Template:CompanionTable]] or its row template.<br/>Blanking this page empties the Companions table, and every page querying it goes blank with it.
+}}
+
+{{#invoke:Companion|store}}

@@ -1,0 +1,57 @@
+<noinclude>
+{{MessageBox
+| label = BOT
+| class = warn
+| title = This template reads bot-written data.
+| content = The rows come from the '''Companions''' Cargo table, which [[Data:Companions]] fills from [[Module:Companion/data.json]]. '''This template itself is presentation and is safe to edit''' — the bot never writes it. To change what a row '''says''', change the bot; to change how it '''looks''', change this template and [[Template:CompanionTable/row]].
+}}
+
+Renders one banner of companions in the same layout the hand-written tables
+used, so the page looks unchanged.
+
+=== Usage ===
+One banner:
+<pre>{{CompanionTable|group=Legacy}}
+{{CompanionTable|group=Fallen Spirits}}
+{{CompanionTable|group=Shallow Waters}}</pre>
+
+The Exclusive tab is '''two groups''' in the game — Glunko Supreme sits in
+Spectacular Pets, which the wiki files under Exclusive — so it takes both:
+<pre>{{CompanionTable|group=Exclusive Pets|also=Spectacular Pets}}</pre>
+
+=== Group names ===
+<code>Legacy</code>, <code>Fallen Spirits</code>, <code>Shallow Waters</code>,
+<code>Exclusive Pets</code>, <code>Spectacular Pets</code>. These are the
+game's own banner headings and match this wiki's tabs one for one: every
+companion in each tab is in the group named, 35 of 35 across the three pulled
+banners.
+
+=== Chances ===
+All three pulled banners carry them, and against this wiki's own figures they
+reproduce '''Legacy 11 of 11, Fallen Spirits 12 of 12 and Shallow Waters 12 of
+12'''.
+
+'''Legacy has five food tiers, the others four''', because the game prices it
+differently: a weight per companion scaled by the tier, against a shared table
+of cumulative bands. The fifth column shows only on Legacy's rows.
+
+Exclusive and Spectacular companions are given out rather than pulled, so the
+game computes no odds for them and their cells show a dash.
+
+=== Which banners a player can actually buy from ===
+The game offers '''Legacy or Shallow Waters''' — it never puts Fallen Spirits
+up, which is why those companions can be seen in the Pet Park and not bought.
+That does not change what this table shows: a banner's odds are what they would
+be when it is up.
+</noinclude><includeonly>{| class='wikitable'
+!Companions||Chances!!Effect!!Tournament Power!!Upgrade Cost!!Crystals For Recycle
+{{#cargo_query:tables=Companions
+|fields=Name,NameKey,Effect,EffectUpgraded,TournamentPower,TournamentPowerPlus,UpgradeCost,RecycleCrystals,Chance1,Chance2,Chance3,Chance4,Chance5,Band,CompanionGroup
+|where=CompanionGroup='{{{group|}}}'{{#if:{{{also|}}}| OR CompanionGroup='{{{also}}}'}}
+|order by=RowOrder
+|limit=500
+|format=template
+|template=CompanionTable/row
+|named args=yes
+}}
+|}</includeonly>

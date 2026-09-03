@@ -1,0 +1,67 @@
+<noinclude>
+Renders one talent tab from Cargo, calling [[Template:Talent]] per row.
+
+Output carries a heading and the <code>TalentFlex GenericFlex</code>
+two-column container the hand-written tabs used.
+
+=== Usage ===
+<pre>{{TalentTable|class={{PAGENAME}}}}</pre>
+
+A base class also shows the last five of its path tab:
+<pre>{{TalentTable|class=Warrior}}
+{{TalentTable|class=Rage Basics|from=11|noheading=y}}</pre>
+
+To run two calls into one grid, pass <code>bare=y</code> and wrap them:
+<pre><div class="TalentFlex GenericFlex">
+{{TalentTable|class=Warrior|bare=y}}{{TalentTable|class=Rage Basics|from=11|bare=y}}
+</div></pre>
+
+=== Parameters ===
+{| class="wikitable"
+! Parameter !! Default !! Notes
+|-
+| <code>class</code> || page name || Tab name. Matched case-insensitively.
+|-
+| <code>from</code>, <code>to</code> || whole tab || Restrict to a range of tab positions.
+|-
+| <code>title</code> || <code>class</code> || Heading text, before the word "Talents".
+|-
+| <code>noheading</code> || no || Keep the container, drop the heading.
+|-
+| <code>noicons</code> || no || Drop the icon grid drawn above the talents.
+|-
+| <code>iconsonly</code> || no || Emit only the icon grid. For a page whose talents come from two calls sharing one container.
+|-
+| <code>bare</code> || no || Drop both, for wrapping several calls together.
+|}
+
+The icon grid sits '''above''' the two-column container, not inside it, so the
+talents below still flow in two columns. A <code>bare=y</code> call draws no
+grid, because its output goes inside the page's own container; such a page adds
+one with <code>iconsonly=y</code> above the container.
+
+An icon grid is drawn above the talents, five to a row, doing what
+[[Template:TalentPageTable]] does from the stored tab rather than a typed list.
+That template takes thirteen positional parameters and a Cargo result cannot be
+passed as parameters, so [[Template:TalentTable/icon]] emits the grid instead.
+
+The heading is an HTML <code>&lt;h2&gt;</code> rather than <code>== … ==</code>:
+a parser function strips whitespace from its arguments, so wikitext heading
+markup emitted from inside <code>{{#if:}}</code> does not reliably start a line
+and renders as literal text.
+
+Each talent is its own heading, so a class page wants <code>__NOTOC__</code> to
+suppress the contents box, as the hand-written pages did.
+
+Notes, level caps and sources come from [[Template:TalentNote]] and are not
+written by the bot.
+</noinclude><includeonly>{{#if:{{{iconsonly|}}}|<table class="wikitable" style="text-align:center;vertical-align:top;"><tr>{{#cargo_query:tables=TalentTabs,Talents|join on=TalentTabs.TalentId=Talents.TalentId|fields=Talents.Name=Name,TalentTabs.Position=Position|where=UPPER(TalentTabs.Tab)=UPPER('{{{class|{{PAGENAME}}}}}'){{#if:{{{from|}}}| AND TalentTabs.Position>={{{from}}}}}{{#if:{{{to|}}}| AND TalentTabs.Position<={{{to}}}}}|order by=TalentTabs.Position|limit=50|format=template|template=TalentTable/icon|named args=yes|more results text=}}</tr></table>|{{#if:{{{bare|}}}||{{#if:{{{noheading|}}}||<h2>{{{title|{{{class|{{PAGENAME}}}}}}}} Talents</h2>}}{{#if:{{{noicons|}}}||<table class="wikitable" style="text-align:center;vertical-align:top;"><tr>{{#cargo_query:tables=TalentTabs,Talents|join on=TalentTabs.TalentId=Talents.TalentId|fields=Talents.Name=Name,TalentTabs.Position=Position|where=UPPER(TalentTabs.Tab)=UPPER('{{{class|{{PAGENAME}}}}}'){{#if:{{{from|}}}| AND TalentTabs.Position>={{{from}}}}}{{#if:{{{to|}}}| AND TalentTabs.Position<={{{to}}}}}|order by=TalentTabs.Position|limit=50|format=template|template=TalentTable/icon|named args=yes|more results text=}}</tr></table>}}<div class="TalentFlex GenericFlex">}}{{#cargo_query:tables=TalentTabs,Talents
+|join on=TalentTabs.TalentId=Talents.TalentId
+|fields=Talents.Name=Name,Talents.NameKey=NameKey,Talents.Description=Description,Talents.Form1=Form1,Talents.X1=X1,Talents.X2=X2,Talents.Form2=Form2,Talents.Y1=Y1,Talents.Y2=Y2,Talents.Cooldown=Cooldown,Talents.ActionTime=ActionTime,Talents.ManaCost=ManaCost
+|where=UPPER(TalentTabs.Tab)=UPPER('{{{class|{{PAGENAME}}}}}'){{#if:{{{from|}}}| AND TalentTabs.Position>={{{from}}}}}{{#if:{{{to|}}}| AND TalentTabs.Position<={{{to}}}}}
+|order by=TalentTabs.Position
+|limit=50
+|format=template
+|template=TalentTable/row
+|named args=yes
+}}{{#if:{{{bare|}}}||</div>}}}}</includeonly>

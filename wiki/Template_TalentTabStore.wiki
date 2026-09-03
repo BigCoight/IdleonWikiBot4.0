@@ -1,0 +1,34 @@
+<noinclude>
+{{MessageBox
+| label = BOT
+| class = warn
+| title = Generated. Do not edit.
+| content = Written by IdleonWikiBot from the game's files. Errors here are corrected in the bot.
+}}
+
+Declares and fills the '''TalentTabs''' Cargo table: which talents a tab shows,
+and in what order. 485 rows, across 28 class tabs of 15 and 5 special tabs of 13.
+Called by [[Data:Talent tabs]]; do not call it on an article.
+
+Separate from '''Talents''' because a talent appears on up to four tabs.
+
+A base class page shows its own tab plus positions 11-15 of its path tab:
+Warrior with Rage Basics, Archer with Calm Basics, Mage with Savvy Basics,
+Journeyman with Beginner.
+
+### Cargo Declare ###
+{{#cargo_declare:_table=TalentTabs
+ |Tab=String
+ |TabName=String
+ |Special=Boolean
+ |Position=Integer
+ |TalentId=Integer
+ |TalentName=String
+}}</noinclude><includeonly>{{#cargo_store:_table=TalentTabs
+ |Tab={{{tab|}}}
+ |TabName={{{tabName|}}}
+ |Special={{{special|}}}
+ |Position={{{position|}}}
+ |TalentId={{{talentId|}}}
+ |TalentName={{{talentName|}}}
+}}</includeonly>

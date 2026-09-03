@@ -1,0 +1,67 @@
+<noinclude>
+{{MessageBox
+| label = BOT
+| class = warn
+| title = This template is part of a generated pipeline.
+| content = Its parameters match the data [[Module:Companion/data.json]] holds, which IdleonWikiBot writes from the game's own files. Changing a parameter here without changing the bot breaks the '''Companions''' table.
+}}
+
+Declares and fills the '''Companions''' Cargo table. [[Data:Companions]] calls it
+once per companion, reading the bot's data module.
+
+'''Do not call this by hand on an article.''' A row stored from anywhere else is
+a duplicate the queries cannot tell from a real one.
+
+After creating or changing the declaration below, run '''Create data''' for the
+Companions table — a declaration alone does not build the table. That wiki's
+[[Special:CargoTables]] currently errors, so use
+[[Special:RecreateCargoData/CompanionStore]] directly.
+
+'''Legacy has five food tiers and the other banners four''', which is why
+<code>Chance5</code> exists and is empty on most rows. It is the game's own
+difference, not a spare column.
+
+### Cargo Declare ###
+{{#cargo_declare:_table=Companions
+ |Name=String
+ |NameKey=String
+ |InternalName=String
+ |RowOrder=Integer
+ |Effect=Wikitext
+ |Bonus=Float
+ |EffectUpgraded=Wikitext
+ |BonusUpgraded=Float
+ |RecycleCrystals=Integer
+ |TournamentPower=Integer
+ |TournamentPowerPlus=Integer
+ |UpgradeCost=Integer
+ |CompanionGroup=String
+ |Band=Integer
+ |Chance1=Float
+ |Chance2=Float
+ |Chance3=Float
+ |Chance4=Float
+ |Chance5=Float
+ |Bundle=String
+}}</noinclude><includeonly>{{#cargo_store:_table=Companions
+ |Name={{{name|}}}
+ |NameKey={{{nameKey|}}}
+ |InternalName={{{internal|}}}
+ |RowOrder={{{order|-1}}}
+ |Effect={{{effect|}}}
+ |Bonus={{{bonus|}}}
+ |EffectUpgraded={{{effectUpgraded|}}}
+ |BonusUpgraded={{{bonusUpgraded|}}}
+ |RecycleCrystals={{{recycle|}}}
+ |TournamentPower={{{power|}}}
+ |TournamentPowerPlus={{{powerPlus|}}}
+ |UpgradeCost={{{upgradeCost|}}}
+ |CompanionGroup={{{group|}}}
+ |Band={{{band|}}}
+ |Chance1={{{chance1|}}}
+ |Chance2={{{chance2|}}}
+ |Chance3={{{chance3|}}}
+ |Chance4={{{chance4|}}}
+ |Chance5={{{chance5|}}}
+ |Bundle={{{bundle|}}}
+}}</includeonly>

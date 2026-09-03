@@ -1,0 +1,22 @@
+<noinclude>
+One row of [[Template:TalentFromStore]]. Presentation only; safe to edit.
+
+The caller's hand-written parameters travel in variables: a Cargo query cannot
+pass its own arguments to a row template.
+</noinclude><includeonly>{{Talent
+|name={{{Name|}}}
+|textArr={{{Description|}}}
+|form1={{{Form1|}}}
+|x1={{{X1|}}}
+|x2={{{X2|}}}
+|form2={{{Form2|}}}
+|y1={{{Y1|}}}
+|y2={{{Y2|}}}
+|cooldown={{{Cooldown|}}}
+|actiontime={{{ActionTime|}}}
+|manacost={{{ManaCost|}}}
+|notes={{#var:tfs_notes}}
+|max={{#var:tfs_max}}
+|source={{#var:tfs_source}}
+|parentTab={{#var:tfs_parentTab}}
+}}</includeonly>
