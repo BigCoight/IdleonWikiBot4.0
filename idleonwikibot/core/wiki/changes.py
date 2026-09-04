@@ -67,9 +67,9 @@ def page_name(repository: str) -> str:
     """One repository's page, as the wiki addresses it.
 
     The published name is **not** the folder the file is filed under.
-    ``_changes/<Category>/<Repo>.txt`` is a filing convention this project
-    keeps because the reference export has it and `wiki-diff` compares against
-    it; the page is ``Changelog/<version>/<Name>``, where the name is the class
+    ``changes/<Category>/<Repo>.txt`` is a filing convention this project keeps
+    because the reference export has it and `wiki-diff` compares against it;
+    the page is ``Changelog/<version>/<Name>``, where the name is the class
     minus ``Repo``, split on its capitals.
 
     Args:

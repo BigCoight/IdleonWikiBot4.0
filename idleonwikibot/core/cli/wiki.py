@@ -38,6 +38,7 @@ from idleonwikibot.core.wiki import changes, settle, upload
 from idleonwikibot.core.wiki.client import Wiki, WikiError
 from idleonwikibot.core.wiki.compare import Difference, Kind, Report, compare_tree
 from idleonwikibot.core.wiki.export import WRITERS, export_wikitext
+from idleonwikibot.core.wiki.trees import Tree, folder_of, root_of, title_of
 from idleonwikibot.repos.version import Version
 
 #: Differences that belong to the reference rather than to what we render: text
@@ -171,7 +172,7 @@ def run_wiki(args: argparse.Namespace) -> int:
     except (NotExtracted, MissingArtefact, FileNotFoundError, KeyError) as error:
         return fail(error)
 
-    print(f"{export.pages} pages -> {export.root}")
+    print(f"{export.pages} pages -> {export.pages_root}")
     if export.absent:
         print(f"not in {resolved.label}: {', '.join(sorted(export.absent))}")
     for repository, title in export.unfilable:
@@ -209,7 +210,7 @@ def run_wiki_changes(args: argparse.Namespace) -> int:
             return fail(error)
 
     report = build_changelog(old, new, mode=mode)
-    root = args.exported_root / new.label / "wikitext" / "_changes"
+    root = folder_of(args.exported_root / new.label, Tree.CHANGES)
     written = []
     for where, text in changes.pages(report.pages(value_limit=None)):
         path = root / f"{where}.txt"
@@ -233,7 +234,7 @@ def run_wiki_diff(args: argparse.Namespace) -> int:
     except (MissingArtefact, NotExtracted) as error:
         return fail(error)
 
-    ours_root = args.exported_root / resolved.label / "wikitext"
+    ours_root = folder_of(args.exported_root / resolved.label, Tree.REPO)
     if not ours_root.is_dir():
         return fail(f"nothing written at {ours_root}; run `wiki` first")
 
@@ -314,19 +315,26 @@ def _print_repository(name: str, report: Report, show: int) -> None:
         print(f"{'':20}ours     : {one.ours[:150]}")
 
 
-def _written_pages(root: Path, only: str | None) -> list[tuple[str, str]]:
-    """Every page on disk, by the title it goes to the wiki under."""
+def _written_pages(
+    root: Path, tree: Tree, version: str, only: str | None
+) -> list[tuple[str, str]]:
+    """Every page in one tree, by the title it goes to the wiki under.
+
+    Args:
+        root: ``wikitext/``, which holds the trees and the records beside them.
+        tree: Which tree to walk. **The naming scheme is the tree's**, so a
+            caller that did not say which one it wanted could only guess what
+            to call what it found.
+        version: The build the pages were written from.
+        only: Walk just this repository's directory, by name.
+    """
     found: list[tuple[str, str]] = []
-    for folder in sorted(root.iterdir()):
-        # A leading underscore marks a directory that is not pages -- the
-        # changelog's own tree lives under `_changes/`, and uploading those
-        # under their slugs would create pages nobody asked for.
-        if folder.name.startswith("_"):
-            continue
+    for folder in sorted((root / tree.value).iterdir()):
         if not folder.is_dir() or (only and folder.name != only):
             continue
         for path in sorted(folder.rglob("*.txt")):
-            found.append((path.stem, path.read_text(encoding="utf-8")))
+            text = path.read_text(encoding="utf-8")
+            found.append((title_of(tree, path, version), text))
     return found
 
 
@@ -338,11 +346,11 @@ def run_wiki_upload(args: argparse.Namespace) -> int:
     except (MissingArtefact, NotExtracted) as error:
         return fail(error)
 
-    root = args.exported_root / resolved.label / "wikitext"
-    if not root.is_dir():
-        return fail(f"nothing written at {root}; run `wiki` first")
+    root = root_of(args.exported_root / resolved.label)
+    if not (root / Tree.REPO.value).is_dir():
+        return fail(f"nothing written at {root / Tree.REPO.value}; run `wiki` first")
 
-    pages = _written_pages(root, args.only)
+    pages = _written_pages(root, Tree.REPO, resolved.label, args.only)
     if args.limit:
         pages = pages[: args.limit]
 
