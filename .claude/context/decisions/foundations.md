@@ -1328,3 +1328,28 @@ row's `--` rendered as a crossed-out `--`, which reads as `==`, on every line of
 every new row. The maintainer's own answer: `{{patchnote|Sell Price| |1|0}}`.
 Only the wikitext renderer does this -- the terminal, markdown and app show two
 columns and `--` is the right thing in a column.
+
+## The count of what was left out is for us, not for a wiki reader
+
+`Meta.hide` counts what it leaves out so that a field cannot vanish from a
+report silently, and that guarantee stands -- in the terminal, in the markdown
+and in the app, which says outright that the model left it out. **The wiki page
+does not print it.** A reader of a published patch note told "3 more field(s)
+this changelog does not show" has been handed a fact about this project's
+bookkeeping and can do nothing with it; the party who needs to know a field was
+dropped is the party who dropped it.
+
+The same distinction `_row` already draws about the internal name: the app shows
+`Lucky Candle  (Quest111)` because a reader there is checking our own data, and
+a wiki reader is not.
+
+## A number is written positionally, everywhere
+
+`1e-07` is the drop chance of a thing that falls once in ten million, and a
+reader shown it is being shown the notation Python happened to print.
+`core.wiki.values.number` was already the project's answer and its docstring
+gives the changelog's own reason as the second of its two: *a reader comparing a
+page against the last should see a number that changed rather than a notation
+that did.* So the differ reaches across to `core/wiki` for it rather than
+carrying a second copy -- one rule written twice is two rules, and the module is
+a leaf that imports nothing but `decimal`.

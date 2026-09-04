@@ -51,9 +51,20 @@ renderer: false
   `sources` of an item alike -- `ItemSources` does not and must not restate it.
   `RowStyle` carries the style of whatever each field holds, built from the
   model's annotations.
-- **A field left off a page is still counted, at every depth.** "2 more field(s)
-  this changelog does not show" is the standing guarantee, and it now covers a
-  field hidden three levels inside a row rather than only a top-level one.
+- **A field left off a page is still counted -- for the readers the count was
+  written for.** The terminal, the markdown and the app all print it, and the
+  app says outright that the model left it out; the guarantee that a field
+  cannot be left out *silently* holds there, and now covers a field hidden
+  three levels inside a row rather than only a top-level one. **The wiki page
+  does not print it**: a reader of a published patch note told "3 more
+  field(s)" learns that three things exist which they are not being shown, and
+  can do nothing with it.
+- **Every number is written positionally.** `1e-07` is the drop chance of a
+  thing that falls once in ten million, and a reader shown that is being shown
+  the notation Python happened to print. `core.wiki.values.number` already
+  existed for the wiki's own drop tables and gives the changelog's reason as its
+  second: a reader comparing a page against the last should see a number that
+  changed rather than a notation that did. Reused rather than written twice.
 - **`AssetRepo` gets no wiki page.** A catalogue of the engine's packed files --
   paths, byte lengths, a preload flag -- is a true record of something a wiki
   reader did not come for, and what a patch does to the *art* is already
