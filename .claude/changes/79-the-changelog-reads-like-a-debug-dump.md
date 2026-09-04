@@ -7,7 +7,7 @@ renderer: false
 - A changelog page stops printing fields written for us. `Meta.hide` was
   declared, wired into all four renderers and empty; `Source` and `Asset` now
   declare theirs, each entry with its reason. On 1.19b -> 1.20 a patch's field
-  lines fall from **9,268 to 4,731** and its pages from 10,932 lines to 6,092.
+  lines fall from **9,268 to 4,883** and its pages from 10,932 lines to 6,233.
 - **A row that arrived or vanished whole no longer repeats its own headings.**
   Three fields name a row rather than describe it and each is written above it:
   the one it is titled by, the one it is keyed by, and the one it is grouped by
@@ -59,6 +59,11 @@ renderer: false
   does not print it**: a reader of a published patch note told "3 more
   field(s)" learns that three things exist which they are not being shown, and
   can do nothing with it.
+- **No page carries JSON at any depth.** The fields of a row that arrived whole
+  were opened once and no further, so a container inside one of them was written
+  as `{"id": 0, "name": "Drawing", "order": 2, ...}` -- 33 lines across three
+  pages, and where the last unformatted `1e-07` was hiding. A container is
+  opened wherever it is found now.
 - **Every number is written positionally.** `1e-07` is the drop chance of a
   thing that falls once in ten million, and a reader shown that is being shown
   the notation Python happened to print. `core.wiki.values.number` already

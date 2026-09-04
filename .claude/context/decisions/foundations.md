@@ -1353,3 +1353,18 @@ page against the last should see a number that changed rather than a notation
 that did.* So the differ reaches across to `core/wiki` for it rather than
 carrying a second copy -- one rule written twice is two rules, and the module is
 a leaf that imports nothing but `decimal`.
+
+## A container is opened wherever it is found
+
+The fields of a row that arrived or vanished whole were opened once and no
+further, on the ground that those fields are the deepest thing the archive
+holds. They are not: a map's `layers` is a dict of dicts, and an enemy's `drops`
+a list of objects. Those reached a page as `{"id": 0, "name": "Drawing", ...}`
+-- 33 lines across three pages, and where the last unformatted `1e-07` was
+hiding, because nothing formats a number inside a JSON dump.
+
+Opened at any depth now. **A value a reader cannot use is not a shorter way of
+saying it**, which is the whole of what the maintainer called disgusting about
+these pages. A list of scalars is the one thing not opened: it is already
+written on the line itself, numbered, and opening it as well would print it
+twice -- the container-line fault this task began with.
