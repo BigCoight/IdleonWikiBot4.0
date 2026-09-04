@@ -1248,3 +1248,23 @@ a string is a value somebody wrote, `"0"` included.
 **A field that really moved to zero still prints.** `50 -> 0` is the whole news
 of a nerf, and it is a comparison rather than a one-sided row, so it never
 reaches this rule.
+
+## A changelog does not cap a list
+
+`ELEMENT_LIMIT = 4` wrote four elements of a list and a sentence counting the
+rest. Removed outright on the maintainer's call: *"everything should be shown in
+the patch notes/changelog, nothing should be hidden like this"*.
+
+The measurement that made it indefensible: **a remainder of one costs the line
+it saves**, and the element withheld is the *last* one. Eleven of the twelve
+notes on 1.19 -> 1.20 were a companion's `chances`, five long, and the number
+being withheld was the five-star chance -- the one a reader is there for. The
+constant's own reasoning was about bulk appends, and it was sound about those;
+it was applied to every list regardless.
+
+**This does not contradict `Meta.hide`, and the difference is the whole point.**
+A field left off a page is declared on the model that owns it, with the reason
+written beside it and the count said on the page. A cap is declared nowhere,
+reasoned about nowhere, and takes the last of everything. The page grew by 454
+lines across the patch and nothing on it is now a sentence standing in for a
+value.
