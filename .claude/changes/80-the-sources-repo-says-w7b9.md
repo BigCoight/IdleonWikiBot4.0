@@ -5,21 +5,24 @@ format: true
 renderer: false
 ---
 - Every source now says how it was named. `SourceNamedBy` is recorded on all
-  6,233 of them, so an empty `name` can be read: 734 are sources that never
-  needed one -- the anvil is the anvil -- and 153 are gaps nothing in the game
-  fills. Sources with no name at all: 5,749 -> 887.
+  6,276 of them, so an empty `name` can be read: 458 are sources that never
+  needed one -- the anvil is the anvil -- and 238 are gaps nothing in the game
+  fills. Sources with no name at all: 5,749 -> 696.
 - A drop names the monster it comes from. `Drop: w7b9` is now
   `Drop: Ancientfish`, from the game's own `MonsterDefinitions`, on 4,050 of the
   4,125 drop rows. The 75 that remain are five drop *tables* the game defines no
   monster for, kept and admitted rather than filled in.
-- No exported source quotes the engine. The 467 `Code` sources that carried
-  `scripts.ActorEvents_1._event_KILL` carry nothing; `CodeGrantRepo` still
-  records the handler against the same item, so the claim is followed back in
-  one hop.
+- No exported source quotes the engine, and 234 of the 319 that used to say
+  `Code: scripts.ActorEvents_1._event_KILL` now say what the handler is:
+  `Code: Killing a monster`, `Code: Dungeons`, `Code: Trapping`. Eighteen
+  handlers are classified by hand in `overrides/names/code_grants.toml` and
+  sixteen more rows are derived, because a handler compiled into a *map's*
+  behaviour is a map the game already names. **82 of the 104 items whose only
+  source is code now have an answer instead of a category.**
 - A vendor names the map it stands on and a task shop names its world, both from
   tables the game ships. 149 and 42 rows that read as bare indices before.
-- 542 sources removed as repeats, none as a judgement. 481 were byte-identical
-  copies produced by the game's own tables listing a row twice; the other 61 were
+- 499 sources removed as repeats, none as a judgement. 481 were byte-identical
+  copies produced by the game's own tables listing a row twice; the rest were
   references that said the item's own name back to a reader standing on its page.
   Every row that differed in chance or quantity was kept.
 
@@ -45,3 +48,13 @@ the rest are hand-written rows and shop tiers. They stay.
 farms; this repository answers where an item comes from, and Grandfrogger,
 Snakenhotep, the Summer Spirit and Bandit Bob are answers to the second question
 whatever the first says. All 129 are named from `MonsterRepo`.
+
+The handler names are keyed by the number in the handler and carry the name
+Stencyl's own table gave that number as evidence, checked on every build. That is
+safe because the number is the identity: across 1.10 to 1.20d, 543 of the 683
+resource ids present in both keep their name and **not one is renamed** -- the
+140 that change go from blank or a compiler stub to a real name, which is the
+developer naming something that had never been named. 34 of the 65 handlers are named -- 18 by hand and
+16 derived from the scene tables -- and the other 31 are left alone on purpose,
+`PixelHelperz10.init` and the auto-loot menu's dungeon keys among them, because
+nobody has established what they are.

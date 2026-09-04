@@ -1054,9 +1054,40 @@ marked `Unnamed`, because a boss really does drop those items.
 The 467 `Code` sources quoted `scripts.ActorEvents_1._event_KILL` and its like,
 65 distinct handlers over two mechanisms. `CodeGrantRepo` records the handler
 against the same item and is exported, so the trace survives one hop away in the
-repository that is *about* code grants, while the source says `Code` and admits
-the gap. A bundle id is not the same thing: `bun_r` is the game's own name for
-something it sells, so it is kept and marked `Unnamed`.
+repository that is *about* code grants, while the source shows what somebody
+worked the handler out to be. A bundle id is not the same thing: `bun_r` is the
+game's own name for something it sells, so it is kept and marked `Unnamed`.
+
+## Resolving the actor id is not naming the handler
+
+`scripts.ActorEvents_124` numbers a Stencyl resource and the game's own table
+gives that number a name, so 87 of the 89 handlers resolve mechanically -- to
+`StatManager2` 91 rows, `PixelHelperz14` 57, `PixelHelper8` 49, `PixelHelperz10`
+38. **Printing those is the original fault one layer along**, and worse than a
+blank, because a reader takes `Code: PixelHelperz14` for an answer. The resolved
+name is *evidence*, and what is shown is a person's reading of the handler.
+
+Two things do resolve outright and are derived rather than written. A
+`scripts.SceneEvents_<n>` handler numbers a **map**, which the scene and map
+tables name between them -- 16 handlers, no judgement needed. And the id itself
+is a safe key: across 1.10 to 1.20d, 543 of the 683 resource ids in both keep
+their name and not one is renamed, the 140 that move going from blank or a
+compiler stub to a real name. So `code_grants.toml` keys on the number and
+carries the name as evidence to check on every build, the way `randolist.toml`
+carries a sample -- and a mismatch is reported and the entry dropped, never
+carried into a page.
+
+## Two agreeing signals name a handler; one does not
+
+The evidence for what a handler is comes in three kinds: the event's own name,
+the items it grants, and the body read out of the bundle. Two agreeing is the
+bar, which names 34 of the 65 and leaves 31 alone. `_customEvent_TrapStuff`
+grants eight Souls and nothing else does, so it is Trapping. `ActorEvents_623.
+_event_2` grants 49 statues and its body calls `_customEvent_weeklyStuffs` on
+`_UIinventory14`, so it is the weekly boss's shop -- and those 49 statues are
+the `Statues` family row `WeeklyShopRepo` cannot expand. `_customEvent_OwlStuffz`
+has only its event name and is left unnamed, because a plausible reading of a
+symbol is still a reading of a symbol.
 
 ## `page` is written by hand and never derived
 
