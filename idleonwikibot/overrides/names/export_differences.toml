@@ -700,4 +700,4 @@ The same bubbles either way. A consumer wanting the fork's shape groups ours by 
 [unpaired.TalentTreeRepo]
 reason = """Ours is 46 rows, one per tree, carrying `name`, `special` and `talents`. Theirs is 35 rows keyed by class name, each holding a `talents` list.
 
-Ours has the eleven more because a tree is now per kind of page rather than per class (Task 78), and because `special` marks the ones that are not a class at all. As with `BubbleRepo`, the rows cannot pair, so nothing in this repository is checked against the fork."""
+Ours carries the five special tabs alongside the class ones -- `special` marks a tab that is not a class at all -- and splits where theirs groups, which is where the eleven come from. As with `BubbleRepo`, the rows cannot pair, so nothing in this repository is checked against the fork."""
