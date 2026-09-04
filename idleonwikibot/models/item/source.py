@@ -4,6 +4,7 @@ from __future__ import annotations
 
 from idleonwikibot.models.base import Model
 from idleonwikibot.models.enums.source_kind import SourceKind
+from idleonwikibot.models.enums.source_named_by import SourceNamedBy
 from idleonwikibot.models.types import Numeric, ShippedName
 
 
@@ -15,16 +16,33 @@ class Source(Model):
     each renders. Identical fields do not earn separate classes.
 
     ``reference`` is whatever identifies the source within its kind: a monster's
-    name for a drop, a shop's map index for a purchase, an NPC's name for a
-    quest reward. What it means depends on ``kind``, which is why it is not
-    called something more specific.
+    registration key for a drop, a shop's map index for a purchase, an NPC's
+    name for a quest reward. What it means depends on ``kind``, which is why it
+    is not called something more specific.
+
+    **A reference is an identifier and is not shown to a reader.** ``name`` is,
+    and ``named_by`` says which table produced it. Where a source has no name,
+    ``named_by`` says whether it never needed one or whether nothing spells it
+    out -- `SourceNamedBy.Kind` against `SourceNamedBy.Unnamed`. Those are
+    different answers and a bare count of empty names confuses them.
+
+    **An empty reference is deliberate, not missing.** A recipe's source is the
+    anvil and a code grant's is the game's own code; repeating the item's own
+    internal name back at a reader standing on the item's page identifies
+    nothing, so those routes leave it empty and the kind is the whole answer.
     """
 
     kind: SourceKind
     reference: str = ""
-    #: The plain-text name of the source, where one is worth showing.
+    #: The plain-text name of the source. Filled wherever any route can name it,
+    #: whatever the route; ``named_by`` says which. Empty exactly where
+    #: ``named_by`` is `SourceNamedBy.Kind` or `SourceNamedBy.Unnamed`.
     name: str = ""
-    #: The wiki page the source links to, where the whole source is one link.
+    #: The wiki page the source links to. **Written by hand and never derived.**
+    #: Only `overrides/tables/custom_sources.toml` fills it, because only a
+    #: person can say that a source is one page. A monster's display name is not
+    #: reliably its page title -- the wiki writes a skilling node as a section
+    #: link -- so deriving this would publish broken links that read as answers.
     page: str = ""
 
     #: How many the source gives, and how often it gives them. Both are absent
@@ -38,6 +56,8 @@ class Source(Model):
     #: argued about, and a route that starts producing nonsense can be found by
     #: the rows it wrote.
     origin: str = ""
+    #: Which table gave this source its name, or why it has none.
+    named_by: SourceNamedBy = SourceNamedBy.Unnamed
     #: True where the game picks this item from a family when it runs, so the
     #: route is certain and the item is one of several it could give. A reader
     #: showing this to a player says so rather than presenting it as a promise.
@@ -48,8 +68,8 @@ class Source(Model):
         match_on = "reference"
 
     def render(self) -> str:
-        label = self.name or self.reference or str(self.kind)
-        return f"{self.kind}: {label}" if self.name or self.reference else str(self.kind)
+        label = self.name or self.reference
+        return f"{self.kind}: {label}" if label else str(self.kind)
 
 
 class ItemSources(Model):
