@@ -105,6 +105,13 @@ PATH = " → "
 #: What a value that is not there on one side is shown as.
 ABSENT = "--"
 
+#: The field every model gives the game's own id for a thing. **Never written on
+#: a page.** It is an address rather than a fact: where it is the row's key the
+#: heading already carries it, and where it is not, the same object carries the
+#: name a reader knows. `GrasslandaTown` under a heading that says Blunder Hills
+#: tells a reader nothing they can act on.
+INTERNAL_NAME = "internalName"
+
 #: And what a *field* one capture does not have at all is shown as. Not the
 #: same thing as an empty value, and the difference is the point: one is the
 #: game, the other is this project's models moving between two captures.
@@ -509,12 +516,24 @@ class _Within:
     #: What turns an id into the name a reader knows. Shared the same way, and
     #: :data:`UNRESOLVED` where the build being compared has nothing to ask.
     names: Names = UNRESOLVED
+    #: What the row's heading already says -- its name and its key. A field
+    #: repeating either of them says nothing, however deep it is: a monster's
+    #: `Details` carried its own `Internal name` and `Name` under a heading that
+    #: was both.
+    heading: frozenset[str] = frozenset()
 
     def held(self, key: str) -> _Within:
-        """The same tally and the same names, for whatever one field holds."""
+        """The same tally, names and heading, for whatever one field holds."""
         return _Within(
-            self.style.within(key) if self.style else None, self.tally, self.names
+            self.style.within(key) if self.style else None,
+            self.tally,
+            self.names,
+            self.heading,
         )
+
+    def repeats_heading(self, value: Any) -> bool:
+        """Whether a value says exactly what the row is already headed with."""
+        return isinstance(value, str) and value in self.heading
 
     def skip(self, key: str) -> bool:
         """Whether the model owning this field asks a changelog to leave it out.
@@ -689,11 +708,27 @@ def _fields_of(
     """
     here = within or _Within()
     found = (
-        _one_value(words(key), body[key], gone, limit, here.held(key))
+        _one_value(words(key), _first_only(key, body[key], here), gone, limit, here.held(key))
         for key in body
-        if _worth_printing(body[key]) and not here.skip(key)
+        if key != INTERNAL_NAME
+        and _worth_printing(body[key])
+        and not here.skip(key)
+        and not here.repeats_heading(body[key])
     )
     return tuple(one for one in found if one is not None)
+
+
+def _first_only(key: str, value: Any, within: _Within) -> Any:
+    """A list the model says is one value, as that value.
+
+    The game writes a monster's attack as a list of two and only the first is
+    the attack. Cut here rather than in the model, because the export carries
+    what the game shipped and this is a decision about what a reader is shown.
+    """
+    style = within.style
+    if style is None or key not in style.first_only or not isinstance(value, list):
+        return value
+    return value[0] if value else value
 
 
 def _one_value(
@@ -851,6 +886,19 @@ def _elements(
     ]
 
 
+def _heading_words(body: Any, style: RowStyle) -> frozenset[str]:
+    """What the row's heading already says: the name it is titled by and its key.
+
+    Both, because the heading falls back from one to the other and the wiki's
+    heading carries only the first. A field repeating either of them says
+    nothing a reader has not just read, however deep in the row it sits.
+    """
+    if not isinstance(body, dict):
+        return frozenset()
+    said = {body.get(style.title_field), body.get(style.key_field)}
+    return frozenset(one for one in said if isinstance(one, str) and one)
+
+
 def _new_fields(
     body: Any,
     style: RowStyle,
@@ -886,7 +934,7 @@ def _new_fields(
     """
     if not isinstance(body, dict):
         return [], 0
-    here = _Within(style, names=names)
+    here = _Within(style, names=names, heading=_heading_words(body, style))
     heading = {style.title_field, style.key_field, style.kind_field} - {""}
     shown = [
         key
@@ -952,7 +1000,9 @@ def _row_lines(
             # the report alphabetically by an English word, which is nobody's
             # layout.
             shown.sort(key=lambda change: style.rank(change.field))
-            here = _Within(style, names=names)
+            here = _Within(
+                style, names=names, heading=_heading_words(body, style)
+            )
             lines = [
                 line
                 for change in shown

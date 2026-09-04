@@ -423,3 +423,60 @@ def test_a_container_whose_fields_are_all_hidden_is_dropped_not_dumped() -> None
     )
     assert lines == []
     assert hidden == 2
+
+
+# ----------------------------------------------------------------------
+# nothing repeats the heading, and an internal name is never written
+
+
+class _Held(Model):
+    name: str = ""
+    other: str = ""
+
+
+class _Headed(Model):
+    name: str = ""
+    held: _Held | None = None
+
+    class Meta:
+        match_on = "name"
+
+
+def test_a_nested_field_that_repeats_the_heading_is_not_written() -> None:
+    # A monster's `Details` carried its own `Name` under a heading that was
+    # already that name. Dropped by value rather than by field, because at that
+    # depth nothing declares which field the heading came from -- and a value
+    # equal to the heading says what the reader has just read whatever it is
+    # called.
+    style = style_of_model(_Headed, "Headed")
+    lines, _ = changelog._new_fields(
+        {"name": "Verminous", "held": {"name": "Verminous", "other": "kept"}},
+        style,
+        limit=None,
+    )
+    (held,) = lines
+    assert [one.label for one in held.inside] == ["Other"]
+
+
+def test_an_internal_name_is_never_written() -> None:
+    # An address rather than a fact. Where it is the row's key the heading
+    # carries it; where it is nested, the same object carries the name a reader
+    # knows -- `GrasslandaTown` under a heading that says Blunder Hills tells
+    # them nothing they can act on.
+    lines = changelog._fields_of(
+        {"internalName": "GrasslandaTown", "name": "Blunder Hills"},
+        gone=False,
+        limit=None,
+    )
+    assert [one.label for one in lines] == ["Name"]
+
+
+def test_a_list_the_model_says_is_one_value_writes_one_value() -> None:
+    # A monster's attack is written as a list of two: every one of the 409 has
+    # exactly two and the second is 1 on 398 of them. Printing both puts a
+    # number on the page that means nothing.
+    from idleonwikibot.models.enemy.monster import Monster
+
+    assert Monster.meta("first_only") == ("damages",)
+    style = style_of_model(Monster, "Monster")
+    assert "damages" in style.first_only

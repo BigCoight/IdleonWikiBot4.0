@@ -29,6 +29,14 @@ only where the derivation reads badly:
     another by an oversight. :attr:`RowStyle.nested` is how the changelog gets
     from a field to the style of what is inside it.
 
+``Meta.first_only``
+    Fields the game writes as a list of which only the **first** element is a
+    value. A monster's ``damages`` is the case: every one of the 409 has exactly
+    two, the second is ``1`` on 398 of them, and the wiki's own enemy infobox
+    has always read ``damages[0]`` as the attack and ignored the rest. Printing
+    both puts a number on the page that means nothing and moves for reasons
+    nobody can explain.
+
 ``Meta.title``
     Which field names a row, where that is not ``display_name``. Seven models
     declare it, all of them keyed by a bare number.
@@ -98,6 +106,9 @@ class RowStyle:
     #: ``Meta.kind``. Empty where the model declares none, which is most of
     #: them: a repository whose rows are all one sort has nothing to group by.
     kind_field: str = ""
+    #: Exported field keys whose value is a list of which only the first
+    #: element means anything.
+    first_only: frozenset[str] = frozenset()
     #: The model this style describes. What lets a changed value be recognised
     #: as the *kind of thing* it is -- a drop, a source -- rather than as a dict
     #: with these keys in it.
@@ -278,6 +289,9 @@ def style_of_model(model: type[Model], title: str, category: str = "") -> RowSty
         kind_field=keys.get(str(sort), "") if sort else "",
         key_field=keys.get(str(model.match_on()), ""),
         model=model,
+        first_only=frozenset(
+            keys[name] for name in (model.meta("first_only", ()) or ()) if name in keys
+        ),
     )
 
 

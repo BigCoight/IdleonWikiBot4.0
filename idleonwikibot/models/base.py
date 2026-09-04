@@ -65,7 +65,17 @@ COLUMN_KEY = "column"
 #:               changelog counts those rows and names where they are reported
 #:               rather than listing them, which is not the same as hiding one.
 META_KEYS = frozenset(
-    {"leaf", "match_on", "width", "labels", "hide", "title", "kind", "reported_by"}
+    {
+        "leaf",
+        "match_on",
+        "width",
+        "labels",
+        "hide",
+        "title",
+        "kind",
+        "reported_by",
+        "first_only",
+    }
 )
 
 

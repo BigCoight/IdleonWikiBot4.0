@@ -44,6 +44,11 @@ class Monster(Model):
 
     class Meta:
         match_on = "internal_name"
+        #: The monster's attack, written as a list of two. Every one of the 409
+        #: has exactly two and the second is ``1`` on 398 of them; the wiki's
+        #: own enemy infobox has always read the first as the attack and
+        #: ignored the rest.
+        first_only = ("damages",)
         #: How the sprite is drawn, and nothing a player can act on: which face
         #: the sheet uses, how far it is nudged, how tall it is, which frame it
         #: walks and dies on. A patch note saying a rat's death frame moved from

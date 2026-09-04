@@ -72,6 +72,20 @@ renderer: false
   field inside one left the line falling back to its own value, which for a
   container is a line of JSON -- putting back the thing the opening exists to
   remove. Found by re-rendering after the sweep rather than reasoned about.
+- **An internal name is never written.** It is an address rather than a fact:
+  where it is the row's key the heading carries it, and where it is nested the
+  same object carries the name a reader knows. `GrasslandaTown` under a heading
+  that says Blunder Hills tells them nothing they can act on.
+- **Nothing repeats the heading, at any depth.** A monster's `Details` carried
+  its own `Name` under a heading that was already that name. Dropped by *value*
+  rather than by field, because at that depth nothing declares which field the
+  heading came from -- and a value equal to the heading says what the reader
+  has just read whatever it is called.
+- **`Meta.first_only`, and a monster's `damages` declares it.** The game writes
+  the attack as a list of two: all 409 monsters have exactly two and the second
+  is `1` on 398 of them. The wiki's own enemy infobox has always read the first
+  as the attack and ignored the rest, so `Damages | 1) 2 · 2) 1` becomes
+  `Damages | 2`. Cut in the presentation, never in the export.
 - **`Meta.hide` is declared by the model that owns the field, and reaches
   wherever that model is held.** `Source` says which of its fields a changelog
   leaves out, and that answer binds on `SourceRepo`'s own rows and on the
