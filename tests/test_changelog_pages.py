@@ -15,6 +15,7 @@ from idleonwikibot.core.diff.presentation import (
     title_of,
     words,
 )
+from idleonwikibot.core.wiki import changes
 from idleonwikibot.models.base import Model, column
 from idleonwikibot.models.types import DisplayText, Numeric
 
@@ -144,8 +145,22 @@ def test_a_model_that_hides_a_field_hides_it_and_says_so() -> None:
 
 
 def test_nothing_is_hidden_unless_a_model_says_so() -> None:
+    # Hiding is exceptional and stays exceptional. Two models declare it --
+    # `Asset`, which is a row model, and `Source`, which is held by two
+    # repositories and by neither of their row models -- both for fields
+    # addressed to us rather than to a reader. Every other repository shows
+    # every field it has, and a third arriving without a reason written beside
+    # it is what this refuses.
     assert style_for("CardRepo").hidden == frozenset()
-    assert all(not style.hidden for style in styles().values())
+    declaring = {name for name, style in styles().items() if style.hidden}
+    assert declaring == {"AssetRepo"}
+    nested = {
+        name
+        for name, style in styles().items()
+        for held in style.nested.values()
+        if held.hidden
+    }
+    assert nested == {"ItemRepo", "SourceRepo"}
 
 
 # ----------------------------------------------------------------------
@@ -703,3 +718,63 @@ class _Sized(Model):
 
     class Meta:
         reported_by = {"size": "somewhere better"}
+
+
+# ----------------------------------------------------------------------
+# a row that names an item is drawn as one
+
+
+def test_an_item_row_is_drawn_with_the_wikis_own_item_template() -> None:
+    # `{{ItemDisplay}}` draws the picture the wiki files under the item's name
+    # and links it, which is what turns a column of names into something a
+    # reader scans rather than reads.
+    row = changelog.RowLine(kind="added", title="Lucky Candle", key="Quest111")
+    assert "{{ItemDisplay|Lucky Candle}}" in changes._row(row, items=True)
+
+
+def test_a_row_that_is_not_an_item_is_left_as_its_name() -> None:
+    # The wiki has no template for a monster, and 52 ids are in both of the
+    # game's namespaces -- so this is read off the repository's own
+    # `names_from` and never guessed. Asking for an item's template on a
+    # monster's row would draw a red link on every row of ten repositories.
+    row = changelog.RowLine(kind="added", title="Green Mushroom", key="mushG")
+    drawn = changes._row(row, items=False)
+    assert "ItemDisplay" not in drawn
+    assert "Green Mushroom" in drawn
+
+
+def test_a_row_the_game_names_nothing_keeps_its_key_undecorated() -> None:
+    # The heading falls back to the internal name, and the wiki files no
+    # picture under `EquipmentHats141`. A template call there is a red link
+    # with nothing behind it.
+    row = changelog.RowLine(kind="added", title="", key="EquipmentHats141")
+    drawn = changes._row(row, items=True)
+    assert "ItemDisplay" not in drawn
+    assert "EquipmentHats141" in drawn
+
+
+def test_which_repositories_draw_their_rows_as_items_is_declared() -> None:
+    assert style_for("SourceRepo").names_items
+    assert style_for("RecipeRepo").names_items
+    # `SpecificItemRepo` holds items and declares no `names_from`, so it is not
+    # drawn as one. That is the derivation refusing to guess rather than a bug
+    # here: the day it declares one, its page gains pictures and nothing else.
+    assert not style_for("SpecificItemRepo").names_items
+    assert not style_for("EnemyRepo").names_items
+    assert not style_for("MapRepo").names_items
+
+
+def test_a_collapse_line_is_never_drawn_as_an_item() -> None:
+    # It is a sentence about a thousand rows, not the name of one, and putting
+    # it through an item's template asks the wiki for a picture of a sentence.
+    page = changelog.Page(
+        kind="data",
+        slug="SourceRepo",
+        title="Source",
+        category="Item/Sources",
+        rows=[],
+        notes=(changelog.PageNote(text="**1528 rows changed only in Order.**", rows=1528),),
+    )
+    drawn = changes.page_text(page)
+    assert "ItemDisplay" not in drawn
+    assert "1528 rows changed only in Order." in drawn

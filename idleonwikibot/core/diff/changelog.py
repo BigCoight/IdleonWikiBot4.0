@@ -50,6 +50,7 @@ the three.
 from __future__ import annotations
 
 import json
+from collections import Counter
 from dataclasses import dataclass, field, replace
 from difflib import SequenceMatcher
 from typing import Any
@@ -429,12 +430,69 @@ def _cut(text: str, start: int, limit: int | None = VALUE_LIMIT) -> str:
     return f"{head}{body[: limit - len(head) - len(tail)]}{tail}"
 
 
+@dataclass(frozen=True, slots=True)
+class _Within:
+    """Which model a value belongs to, and a tally of what went unshown.
+
+    One object rather than two parameters, because every builder below wants
+    both and because the count has to be the one the lines were built from.
+    Counting again afterwards means writing the rule for what prints twice, and
+    two copies of that rule is how a count starts disagreeing with its page.
+
+    ``style`` is None wherever nothing declares what a value is -- an archived
+    export naming a model this build no longer has, or a field holding a bare
+    container. Nothing is hidden there, which is the safe direction.
+    """
+
+    style: RowStyle | None = None
+    #: Shared by every ``_Within`` derived from one row, so a field hidden three
+    #: levels down still reaches the row's own count.
+    tally: Counter[str] = field(default_factory=Counter)
+
+    def held(self, key: str) -> _Within:
+        """The same tally, for whatever one field holds."""
+        return _Within(self.style.within(key) if self.style else None, self.tally)
+
+    def skip(self, key: str) -> bool:
+        """Whether the model owning this field asks a changelog to leave it out.
+
+        Counts as it refuses, so ``Meta.hide``'s guarantee holds at every depth:
+        a field can be left off a page, and cannot be left off silently.
+        """
+        if self.style is None or key not in self.style.hidden:
+            return False
+        self.tally["hidden"] += 1
+        return True
+
+    @property
+    def hidden(self) -> int:
+        return self.tally["hidden"]
+
+
+def _worth_printing(value: Any) -> bool:
+    """Whether printing a value on a one-sided row says anything.
+
+    A row that arrived or vanished whole has no comparison to make, so what is
+    written is what the row *is*. A null, an empty string and an empty container
+    are not part of what it is -- and neither is a **false boolean**, which on
+    such a row is the absence of a property rather than a fact about it.
+    ``Runtime: false`` on a source nobody chose at run time is a line that
+    reports nothing. A ``true`` still prints, because that is a fact, and a
+    genuine true-to-false change is a comparison and goes down another path
+    entirely.
+    """
+    if value is None or value is False:
+        return False
+    return value not in ("", [], {})
+
+
 def _value_lines(
     label: str,
     before: Any,
     after: Any,
     depth: int = 0,
     limit: int | None = VALUE_LIMIT,
+    within: _Within | None = None,
 ) -> list[FieldLine]:
     """One changed field, as the lines it takes to say what changed inside it.
 
@@ -452,25 +510,33 @@ def _value_lines(
             renderer whose output a person reads on a screen wants a limit; one
             writing a page wants the value, because an elision on a page is a
             value that looks like a value and is not one.
+        within: The style of the model this value belongs to, so that model's
+            own ``Meta.hide`` reaches the fields inside it. Absent where nothing
+            declares what the value is, and then nothing is hidden.
     """
+    here = within or _Within()
     if depth < VALUE_DEPTH:
         if isinstance(before, dict) and isinstance(after, dict):
-            return _inside(label, before, after, depth, limit)
+            return _inside(label, before, after, depth, limit, here)
         if isinstance(before, list) and isinstance(after, list):
-            return _elements(label, before, after, depth, limit)
+            return _elements(label, before, after, depth, limit, here)
     was, now = _windowed(before, after, limit)
     return [
         FieldLine(
             label=label,
             before=was,
             after=now,
-            inside=_one_sided(label, before, after, limit),
+            inside=_one_sided(label, before, after, limit, here),
         )
     ]
 
 
 def _one_sided(
-    label: str, before: Any, after: Any, limit: int | None = VALUE_LIMIT
+    label: str,
+    before: Any,
+    after: Any,
+    limit: int | None = VALUE_LIMIT,
+    within: _Within | None = None,
 ) -> tuple[FieldLine, ...]:
     """A container one side has and the other has not, as what is in it.
 
@@ -497,19 +563,29 @@ def _one_sided(
     Fields it has no value for are left out, for the reason a new row's are:
     a drop nobody linked to a quest carrying a null `questLink` is not news.
     """
+    here = within or _Within()
     if isinstance(before, list) != isinstance(after, list):
         whole = before if isinstance(before, list) else after
-        return _one_sided_list(whole, isinstance(before, list), limit)
+        return _one_sided_list(whole, isinstance(before, list), limit, here)
     body = before if isinstance(before, dict) else after
     if not isinstance(body, dict) or isinstance(before, dict) == isinstance(after, dict):
         return ()
-    return _fields_of(body, isinstance(before, dict), limit)
+    return _fields_of(body, isinstance(before, dict), limit, here)
 
 
 def _fields_of(
-    body: dict[str, Any], gone: bool, limit: int | None
+    body: dict[str, Any],
+    gone: bool,
+    limit: int | None,
+    within: _Within | None = None,
 ) -> tuple[FieldLine, ...]:
-    """One object's fields, written on whichever side has it."""
+    """One object's fields, written on whichever side has it.
+
+    The object is an instance of whatever model ``within`` describes, so it is
+    that model's ``Meta.hide`` that decides what a changelog leaves out here --
+    not the row's. An item's sources are `Source` rows wherever they are held.
+    """
+    here = within or _Within()
     return tuple(
         FieldLine(
             label=words(key),
@@ -517,12 +593,15 @@ def _fields_of(
             after=ABSENT if gone else _short(body[key], limit),
         )
         for key in body
-        if body[key] not in (None, "", [], {})
+        if _worth_printing(body[key]) and not here.skip(key)
     )
 
 
 def _one_sided_list(
-    elements: list[Any], gone: bool, limit: int | None
+    elements: list[Any],
+    gone: bool,
+    limit: int | None,
+    within: _Within | None = None,
 ) -> tuple[FieldLine, ...]:
     """A whole list one side has, as one line per element.
 
@@ -530,13 +609,14 @@ def _one_sided_list(
     and for the same reason: a bulk append is worth counting rather than
     listing. **The cap is said out loud**, never quietly applied.
     """
+    here = within or _Within()
     shown = elements[:ELEMENT_LIMIT]
     lines = [
         FieldLine(
             label=f"[{index}]",
             before=_short(one, limit) if gone else ABSENT,
             after=ABSENT if gone else _short(one, limit),
-            inside=_fields_of(one, gone, limit) if isinstance(one, dict) else (),
+            inside=_fields_of(one, gone, limit, here) if isinstance(one, dict) else (),
         )
         for index, one in enumerate(shown)
     ]
@@ -559,15 +639,26 @@ def _inside(
     after: dict[str, Any],
     depth: int = 0,
     limit: int | None = VALUE_LIMIT,
+    within: _Within | None = None,
 ) -> list[FieldLine]:
-    """A nested object, as the paths of the fields that moved inside it."""
+    """A nested object, as the paths of the fields that moved inside it.
+
+    A field the object's own model hides is skipped and counted here rather
+    than further down: the recursion below would otherwise open it and report
+    what moved inside a field nobody is being shown.
+    """
+    here = within or _Within()
     found: list[FieldLine] = []
     for key in sorted(set(before) | set(after)):
         was, now = before.get(key, MISSING), after.get(key, MISSING)
         if was == now and was is not MISSING and now is not MISSING:
             continue
+        if here.skip(key):
+            continue
         found.extend(
-            _value_lines(f"{label}{PATH}{words(key)}", was, now, depth + 1, limit)
+            _value_lines(
+                f"{label}{PATH}{words(key)}", was, now, depth + 1, limit, here.held(key)
+            )
         )
     return found
 
@@ -578,6 +669,7 @@ def _elements(
     after: list[Any],
     depth: int = 0,
     limit: int | None = VALUE_LIMIT,
+    within: _Within | None = None,
 ) -> list[FieldLine]:
     """A list, as the indices that moved.
 
@@ -599,10 +691,11 @@ def _elements(
                 before[i1 + step] if i1 + step < i2 else None,
                 after[j1 + step] if j1 + step < j2 else None,
             ))
+    holds = within or _Within()
     found = [
         line
         for index, old, new in moved[:ELEMENT_LIMIT]
-        for line in _value_lines(f"{label} [{index}]", old, new, depth + 1, limit)
+        for line in _value_lines(f"{label} [{index}]", old, new, depth + 1, limit, holds)
     ]
     if len(moved) > ELEMENT_LIMIT:
         rest = len(moved) - ELEMENT_LIMIT
@@ -640,13 +733,14 @@ def _new_fields(
     """
     if not isinstance(body, dict):
         return [], 0
+    here = _Within(style)
     shown = [
         key
         for key in sorted(body, key=style.rank)
-        if key not in style.hidden and body[key] not in (None, "", [], {})
+        if key not in style.hidden and _worth_printing(body[key])
     ]
     left_out = sum(1 for key in body if key in style.hidden)
-    return [
+    lines = [
         FieldLine(
             label=style.label(key),
             before=_short(body[key], limit) if gone else ABSENT,
@@ -656,10 +750,12 @@ def _new_fields(
                 body[key] if gone else None,
                 None if gone else body[key],
                 limit,
+                here.held(key),
             ),
         )
         for key in shown
-    ], left_out
+    ]
+    return lines, left_out + here.hidden
 
 
 def _row_lines(
@@ -705,6 +801,7 @@ def _row_lines(
             # the report alphabetically by an English word, which is nobody's
             # layout.
             shown.sort(key=lambda change: style.rank(change.field))
+            here = _Within(style)
             lines = [
                 line
                 for change in shown
@@ -713,8 +810,10 @@ def _row_lines(
                     change.before,
                     change.after,
                     limit=limit,
+                    within=here.held(change.field),
                 )
             ]
+            hidden += here.hidden
             shape_only = bool(shown) and all(change.shape_only for change in shown)
         name = style.name_of(body)
         found.append(

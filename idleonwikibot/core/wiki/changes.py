@@ -32,6 +32,7 @@ from __future__ import annotations
 import re
 
 from idleonwikibot.core.diff.changelog import FieldLine, Page, PatchPages, RowLine
+from idleonwikibot.core.diff.presentation import style_for
 from idleonwikibot.core.wiki import template
 from idleonwikibot.repos import overrides
 from idleonwikibot.repos.registry import all_repositories
@@ -119,14 +120,39 @@ def _field(line: FieldLine, depth: int) -> str:
     return template.inline("patchnote", line.label, line.before, line.after, depth) + "\n"
 
 
-def _row(row: RowLine, depth: int = ROW) -> str:
+def _display(row: RowLine, items: bool) -> str:
+    """A row's name, drawn as the item it names where it names one.
+
+    `{{ItemDisplay}}` draws the picture the wiki files under the item's name and
+    links it, which is what turns a column of names into something a reader
+    scans. Three things keep it from drawing a picture that is not there:
+
+    * only where the repository's own ``names_from`` says its rows are items.
+      The wiki has no template for a monster, and 52 ids are in both of the
+      game's namespaces, so this is read from the declaration and never guessed.
+    * only the row's **display name**. Where the game ships none the heading
+      falls back to the internal key, and the wiki files nothing under
+      `EquipmentHats141`.
+    * **a new item whose picture the wiki has not drawn is left to render as a
+      red link.** Seven of eleven item rows had one on 1.20b -> 1.20c, and the
+      four that did not were the new items -- which is to say the page
+      announcing an item nobody has drawn is exactly where an editor should be
+      told so. Hiding that behind a plain name would make the page prettier and
+      the wiki no more complete.
+    """
+    if items and row.title:
+        return template.inline("ItemDisplay", row.title)
+    return row.title or row.key
+
+
+def _row(row: RowLine, depth: int = ROW, items: bool = False) -> str:
     """One row: its name, then its fields under the values they sit inside.
 
     Named the way a reader knows it and not the way the export is keyed. The
     app's changelog shows both -- `Lucky Candle  (Quest111)` -- because a
     reader there is checking our own data; a wiki reader is not.
     """
-    out = _bold(row.title or row.key, depth)
+    out = _bold(_display(row, items), depth)
     for where, lines in row.groups:
         if where:
             out += _bold(where, depth + 1)
@@ -140,16 +166,16 @@ def _row(row: RowLine, depth: int = ROW) -> str:
     return out
 
 
-def _table(heading: str, rows: list[RowLine]) -> str:
+def _table(heading: str, rows: list[RowLine], items: bool = False) -> str:
     """One table: a heading, its rows, and the marker that closes it."""
     if not rows:
         return ""
     out = template.inline("patchnote/head", f"changed={heading}") + "\n"
-    out += "".join(_row(one) for one in rows)
+    out += "".join(_row(one, items=items) for one in rows)
     return out + "|}\n\n"
 
 
-def _sections(title: str, rows: list[RowLine]) -> str:
+def _sections(title: str, rows: list[RowLine], items: bool = False) -> str:
     """One column's rows, in a table per sort of thing they are.
 
     The reference groups a page's changed rows by the kind of thing each one
@@ -163,11 +189,11 @@ def _sections(title: str, rows: list[RowLine]) -> str:
     heading keeps the place the game gives the first row under it.
     """
     if not any(row.group for row in rows):
-        return _table(title, rows)
+        return _table(title, rows, items)
     grouped: dict[str, list[RowLine]] = {}
     for row in rows:
         grouped.setdefault(row.group or title, []).append(row)
-    return "".join(_table(heading, found) for heading, found in grouped.items())
+    return "".join(_table(heading, found, items) for heading, found in grouped.items())
 
 
 def page_text(page: Page) -> str:
@@ -176,9 +202,10 @@ def page_text(page: Page) -> str:
     removed = [one for one in page.rows if one.kind == "removed"]
     added = [one for one in page.rows if one.kind == "added"]
 
-    left = _sections(page.title, changed)
-    left += _table(f"{page.title} -- removed", removed)
-    right = _sections(page.title, added)
+    items = style_for(page.slug).names_items
+    left = _sections(page.title, changed, items)
+    left += _table(f"{page.title} -- removed", removed, items)
+    right = _sections(page.title, added, items)
 
     for note in page.notes:
         left += _bold(note.text, ROW)

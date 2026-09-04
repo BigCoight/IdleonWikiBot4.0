@@ -43,8 +43,11 @@ def test_a_changelog_page_is_two_columns_of_literal_markup() -> None:
     assert text.endswith("</div></div>")
     assert "==Changes==" in text
     assert "==New==" in text
-    assert "{{patchnote/bold|Wooden Bow|0}}" in text
-    assert "{{patchnote/bold|Iron Bow|0}}" in text
+    # `ItemRepo` declares `names_from = NameSource.ITEM`, so its rows are drawn
+    # as the items they are: the heading carries the wiki's own item template
+    # rather than a bare name.
+    assert "{{patchnote/bold|{{ItemDisplay|Wooden Bow}}|0}}" in text
+    assert "{{patchnote/bold|{{ItemDisplay|Iron Bow}}|0}}" in text
 
 
 def test_a_changed_value_is_written_old_then_new() -> None:
@@ -78,7 +81,7 @@ def test_a_row_that_went_away_keeps_a_heading_of_its_own() -> None:
     )
     text = changes.page_text(page)
     assert "{{patchnote/head|changed=Item -- removed}}" in text
-    assert "{{patchnote/bold|Old Bow|0}}" in text
+    assert "{{patchnote/bold|{{ItemDisplay|Old Bow}}|0}}" in text
 
 
 def test_a_repository_that_did_not_change_gets_no_page() -> None:

@@ -5,11 +5,19 @@
 # is a decision about what to publish rather than a fact about the game -- no
 # measurement settles it and no code should try to.
 #
-# WHAT AN ENTRY NEEDS. A repository belongs here only when a reader loses
-# nothing by its page not existing: everything it holds is already on another
-# page. Write that reason next to it, with the number. "It is small", "it is
-# noisy" and "nobody reads it" are not reasons -- a repository nobody reads
-# still tells you when the game changed it.
+# WHAT AN ENTRY NEEDS. One of two reasons, written next to it with the number.
+#
+# A reader loses nothing by the page not existing, because everything it holds
+# is already on another page. That is what most of the list below is.
+#
+# Or the page is not about the game. These pages are published on a wiki about
+# what a player does, and a repository cataloguing the engine's own packaging is
+# a true record of something that reader did not come for. This is a narrow
+# reason and it is not a synonym for the next paragraph: it is about who the
+# page is for, not about how long it is.
+#
+# "It is small", "it is noisy" and "nobody reads it" are still not reasons -- a
+# repository nobody reads still tells you when the game changed it.
 #
 # WHAT THIS IS NOT. It is not a claim that the repository should not exist.
 # Task 68 settled that separately and removed nothing: a consumer imports the
@@ -30,6 +38,18 @@
 # cannot touch what you type here.
 
 excluded = [
+  # Not about the game. A catalogue of the files the engine packs -- paths,
+  # byte lengths and a preload flag -- and a wiki reader arrived to read about
+  # a game. What a patch does to the *art* is section four's subject and it
+  # answers better, matching on content rather than on byte length, so nothing
+  # about a redrawn picture is lost by this page not existing. The repository
+  # is exported as before and still has its page in the app, where the reader
+  # is checking our own data.
+  #
+  # Measured on 1.19b -> 1.20: 3,014 of the patch's 9,268 field lines, every
+  # one of them on a row that arrived or vanished whole.
+  "AssetRepo",
+
   # An aggregator with no content of its own. Its six fields are five other
   # repositories' rows -- `sources`, `recipe`, `setName`, `slabOrder` and the
   # two name fields -- and it declares `sections = ()`, so it reads nothing the

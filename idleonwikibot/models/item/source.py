@@ -66,6 +66,19 @@ class Source(Model):
     class Meta:
         leaf = True
         match_on = "reference"
+        #: Provenance, and a changelog reader is not who it was written for.
+        #: ``origin`` names the repository a source was read out of so a wrong
+        #: one can be traced to the route that wrote it; ``named_by`` says which
+        #: table produced the name. Both stay on every source and in every
+        #: export -- what they do not do is take two lines of a public patch
+        #: note each to say `CodeGrantRepo` and `Monster`.
+        #:
+        #: ``runtime`` is the one a reader could want, and it goes for a
+        #: different reason: it is false on all but a handful, and a false on a
+        #: row that arrived whole reports nothing. Where it matters, what a
+        #: reader needs is the item's page saying the game chooses -- not a
+        #: patch note saying the flag turned on.
+        hide = ("origin", "named_by", "runtime")
 
     def render(self) -> str:
         label = self.name or self.reference

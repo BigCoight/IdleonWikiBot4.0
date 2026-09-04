@@ -16,10 +16,18 @@ only where the derivation reads badly:
     this says nothing.
 
 ``Meta.hide``
-    Fields a changelog leaves out. Ships empty, and a hidden field is *counted*
-    in the report rather than vanishing from it -- ``intToWiki`` filtered, which
-    meant a field nobody had thought to list changing was invisible, and a
-    changelog that can hide a change is not a changelog.
+    Fields a changelog leaves out, and a hidden field is *counted* in the report
+    rather than vanishing from it -- ``intToWiki`` filtered, which meant a field
+    nobody had thought to list changing was invisible, and a changelog that can
+    hide a change is not a changelog.
+
+    **Declared by the model that owns the field, and only by it.** A repository
+    whose row holds another model does not list that model's fields: the held
+    model declares its own, and its declaration binds everywhere it is held. So
+    ``Source.Meta.hide`` reaches ``SourceRepo``'s own rows and the ``sources``
+    on an item alike, and a field cannot be hidden in one place and shown in
+    another by an oversight. :attr:`RowStyle.nested` is how the changelog gets
+    from a field to the style of what is inside it.
 
 ``Meta.title``
     Which field names a row, where that is not ``display_name``. Seven models
@@ -33,14 +41,15 @@ which is the whole reason ``writeWiki`` did not come across with the rest.
 from __future__ import annotations
 
 import re
-from dataclasses import dataclass, field
+from dataclasses import dataclass, field, replace
 from functools import cache
-from typing import Any
+from typing import Any, get_args
 
 from pydantic.alias_generators import to_camel
 
 from idleonwikibot.models.base import Model
 from idleonwikibot.repos.base import Repository
+from idleonwikibot.repos.names import NameSource
 from idleonwikibot.repos.registry import all_repositories
 
 #: A field whose name says only where it sits in the game's row. Left exactly as
@@ -74,6 +83,11 @@ class RowStyle:
     order: tuple[str, ...]
     #: Exported field keys the model asks a changelog to leave out.
     hidden: frozenset[str]
+    #: Exported field key -> the style of the model that field holds. Empty for
+    #: every field holding a scalar, which is most of them. Built from the
+    #: model's own annotations, so a model held in a list, in an optional or
+    #: directly all reach the same place.
+    nested: dict[str, RowStyle] = field(default_factory=dict)
     #: Exported field key -> where that field's changes are reported instead.
     #: Not hiding: a row whose every change is one of these is *counted* on the
     #: page and the reader is sent to the comparison that says it better.
@@ -84,6 +98,11 @@ class RowStyle:
     #: ``Meta.kind``. Empty where the model declares none, which is most of
     #: them: a repository whose rows are all one sort has nothing to group by.
     kind_field: str = ""
+    #: Whether the repository's rows are items, from its own ``names_from``.
+    #: Written down there rather than guessed from the category, because 52 ids
+    #: are in both of the game's namespaces -- and a renderer that reaches for
+    #: an item's template on a monster's row draws a picture that is not there.
+    names_items: bool = False
 
     def name_of(self, row: Any) -> str:
         """The name the game gives one row, or empty when it gives none.
@@ -116,6 +135,15 @@ class RowStyle:
 
     def label(self, key: str) -> str:
         return self.labels.get(key, key)
+
+    def within(self, key: str) -> RowStyle | None:
+        """The style of the model one field holds, or None where it holds none.
+
+        What makes ``Meta.hide`` reach a field the row's own model never
+        declares: an item's ``sources`` are `Source` rows, and it is `Source`
+        that says which of its fields a changelog leaves out.
+        """
+        return self.nested.get(key)
 
     def rank(self, key: str) -> int:
         """Where a field sorts. Fields the model no longer declares go last."""
@@ -214,6 +242,10 @@ def style_of_model(model: type[Model], title: str, category: str = "") -> RowSty
         },
         order=tuple(keys.values()),
         hidden=frozenset(keys[name] for name in hidden if name in keys),
+        nested={
+            keys[name]: style_of_model(held, title_of(held.__name__, held.__name__))
+            for name, held in _held_models(model).items()
+        },
         reported_by={
             keys[name]: where for name, where in deferred.items() if name in keys
         },
@@ -222,11 +254,41 @@ def style_of_model(model: type[Model], title: str, category: str = "") -> RowSty
     )
 
 
+def _held_models(model: type[Model]) -> dict[str, type[Model]]:
+    """Each field of one model that holds another model, and which model.
+
+    Reads the annotation rather than a row, so a field that happens to be empty
+    on the build in front of us still knows what it holds. A model in a list, in
+    an optional, or declared directly all answer the same -- those are the three
+    shapes the models here use, and a field holding two different models is not
+    one of them and is left out rather than guessed at.
+    """
+    found: dict[str, type[Model]] = {}
+    for name, declared in model.model_fields.items():
+        held = _model_in(declared.annotation)
+        if held is not None and held is not model:
+            found[name] = held
+    return found
+
+
+def _model_in(annotation: Any) -> type[Model] | None:
+    """The `Model` a type holds, one container or union deep."""
+    if isinstance(annotation, type) and issubclass(annotation, Model):
+        return annotation
+    inside = [
+        found
+        for argument in get_args(annotation)
+        if (found := _model_in(argument)) is not None
+    ]
+    return inside[0] if len(inside) == 1 else None
+
+
 def style_of(repo: type[Repository[Any]]) -> RowStyle:
     """One repository's presentation, derived from its model and its overrides."""
     model = repo.model_class()
-    return style_of_model(
-        model, title_of(repo.__name__, model.__name__), repo.category
+    return replace(
+        style_of_model(model, title_of(repo.__name__, model.__name__), repo.category),
+        names_items=repo.names_from is NameSource.ITEM,
     )
 
 

@@ -1,0 +1,236 @@
+"""What a changelog leaves out, and what it must never leave out of the export.
+
+`Meta.hide` is a *presentation* decision. The two things it has to be true of
+are asserted here rather than left to hold by accident: a hidden field is still
+exported, and it is still counted on the page it does not appear on.
+"""
+
+from __future__ import annotations
+
+import ast
+import json
+from typing import Any
+
+import pytest
+
+from idleonwikibot import paths
+from idleonwikibot.core.diff import changelog
+from idleonwikibot.core.diff.presentation import RowStyle, _held_models, style_of_model
+from idleonwikibot.core.wiki import changes
+from idleonwikibot.models.base import Model
+from idleonwikibot.models.item.source import ItemSources, Source
+from idleonwikibot.repos.registry import all_repositories
+
+
+def _hiding_models() -> list[type[Model]]:
+    """Every model any repository reaches that declares ``Meta.hide``.
+
+    Swept rather than listed, so a model that starts hiding a field is covered
+    by the export test below without anybody remembering to add it here.
+    """
+    seen: set[type[Model]] = set()
+    queue = [repo.model_class() for repo in all_repositories()]
+    while queue:
+        model = queue.pop()
+        if model in seen:
+            continue
+        seen.add(model)
+        queue.extend(_held_models(model).values())
+    return sorted((one for one in seen if one.meta("hide", ())), key=lambda one: one.__name__)
+
+
+def _source(**fields: Any) -> Source:
+    return Source(**{
+        "kind": "Drop",
+        "reference": "mushG",
+        "origin": "EnemyTableRepo",
+        **fields,
+    })
+
+
+# ----------------------------------------------------------------------
+# hiding cannot reach the export
+# ----------------------------------------------------------------------
+
+
+def test_the_export_never_imports_the_comparison() -> None:
+    # The structural half of the maintainer's constraint. `Meta.hide` is read in
+    # `core/diff/presentation.py` and nowhere else, so an exporter that cannot
+    # import `core.diff` cannot consult it however the models are declared. A
+    # future import here is the one edit that would make hiding reachable from
+    # the export, and this is what refuses it.
+    offenders: list[str] = []
+    for path in sorted((paths.PACKAGE_ROOT / "core" / "export").rglob("*.py")):
+        tree = ast.parse(path.read_text(encoding="utf8"))
+        for node in ast.walk(tree):
+            if isinstance(node, ast.ImportFrom) and (node.module or "").startswith(
+                "idleonwikibot.core.diff"
+            ):
+                offenders.append(f"{path.name}: from {node.module}")
+            if isinstance(node, ast.Import):
+                offenders += [
+                    f"{path.name}: import {alias.name}"
+                    for alias in node.names
+                    if alias.name.startswith("idleonwikibot.core.diff")
+                ]
+    assert offenders == []
+
+
+@pytest.mark.parametrize(
+    "model", _hiding_models(), ids=lambda one: one.__name__
+)
+def test_a_hidden_field_is_still_exported(model: type[Model]) -> None:
+    # The behavioural half. The maintainer's words were "i want it to be ignored
+    # in the changelog but not the exports"; a field dropped from `model_dump`
+    # would break every consumer reading the JSON, silently and one release
+    # later.
+    hidden = tuple(model.meta("hide", ()) or ())
+    assert hidden, f"{model.__name__} hides nothing, so this asserts nothing"
+    # Read off the schema rather than a dump, because the models differ in what
+    # they need to be built at all and the claim is about every one of them:
+    # the field is still declared, still aliased, still written.
+    exported = model.model_json_schema(by_alias=True)["properties"]
+    for name in hidden:
+        key = model.model_fields[name].alias or name
+        assert key in exported, f"{model.__name__}.{name} is hidden and unexported"
+
+
+def test_an_items_sources_carry_their_hidden_fields_into_the_json() -> None:
+    # The same claim on a real row rather than an empty one, because
+    # `model_construct` skips validation and an alias could still go astray.
+    row = ItemSources(item="Copper", sources=[_source(runtime=True)])
+    dumped = json.loads(row.model_dump_json(by_alias=True))
+    assert dumped["sources"][0]["origin"] == "EnemyTableRepo"
+    assert dumped["sources"][0]["namedBy"] == "Unnamed"
+    assert dumped["sources"][0]["runtime"] is True
+
+
+# ----------------------------------------------------------------------
+# hiding reaches a field the row's own model never declares
+# ----------------------------------------------------------------------
+
+
+def test_a_held_models_own_declaration_is_what_binds() -> None:
+    # `ItemSources` does not and must not list `Source`'s fields. The model that
+    # owns a field is the one that says whether a changelog shows it, so the
+    # answer is the same wherever that model is held.
+    style = style_of_model(ItemSources, "Source")
+    assert "origin" not in style.hidden
+    within = style.within("sources")
+    assert within is not None
+    assert {"origin", "namedBy", "runtime"} <= set(within.hidden)
+
+
+def test_a_field_holding_no_model_has_no_style_inside_it() -> None:
+    style = style_of_model(ItemSources, "Source")
+    assert style.within("item") is None
+
+
+def _lines(style: RowStyle, body: dict[str, Any]) -> tuple[list[Any], int]:
+    return changelog._new_fields(body, style, limit=None)
+
+
+def test_a_new_row_leaves_out_the_held_models_hidden_fields() -> None:
+    # The page the maintainer called disgusting, in one assertion: `Origin` and
+    # `Runtime` were on every source row, addressed to us.
+    style = style_of_model(ItemSources, "Source")
+    body = json.loads(
+        ItemSources(item="Copper", sources=[_source(quantity=1)]).model_dump_json(
+            by_alias=True
+        )
+    )
+    lines, hidden = _lines(style, body)
+    inside = [one.label for line in lines for one in line.inside for one in one.inside]
+    assert "Origin" not in inside
+    assert "Named by" not in inside
+    assert "Kind" in inside
+    assert hidden >= 2
+
+
+def test_what_is_left_out_is_counted() -> None:
+    # `Meta.hide`'s standing guarantee, at a depth it did not previously reach.
+    # A field can be left off a page; it cannot be left off silently.
+    style = style_of_model(ItemSources, "Source")
+    body = json.loads(
+        ItemSources(item="Copper", sources=[_source(quantity=1)]).model_dump_json(
+            by_alias=True
+        )
+    )
+    _, hidden = _lines(style, body)
+    assert hidden == 2  # origin and namedBy; runtime is false and says nothing
+
+
+def test_the_count_reaches_the_wikitext_page() -> None:
+    row = changelog.RowLine(kind="added", title="Copper", key="Copper", hidden=3)
+    assert "3 more field(s) this changelog does not show" in changes._row(row)
+
+
+# ----------------------------------------------------------------------
+# a false boolean on a one-sided row
+# ----------------------------------------------------------------------
+
+
+@pytest.mark.parametrize(
+    ("value", "printed"),
+    [
+        (True, True),
+        (False, False),
+        (0, True),
+        ("", False),
+        ([], False),
+        ({}, False),
+        (None, False),
+        ("Drop", True),
+    ],
+)
+def test_what_a_one_sided_row_bothers_to_say(value: Any, printed: bool) -> None:
+    # A row that arrived whole has no comparison to make, so it says what it is.
+    # `false` is not part of what it is -- but `0` is a number somebody chose,
+    # and dropping it because Python calls it falsy would lose a real value.
+    assert changelog._worth_printing(value) is printed
+
+
+def test_a_false_flag_does_not_take_a_line_on_a_new_row() -> None:
+    style = style_of_model(ItemSources, "Source")
+    body = json.loads(
+        ItemSources(item="Copper", sources=[_source(runtime=False)]).model_dump_json(
+            by_alias=True
+        )
+    )
+    lines, _ = _lines(style, body)
+    inside = [one.label for line in lines for one in line.inside for one in one.inside]
+    assert "Runtime" not in inside
+
+
+# ----------------------------------------------------------------------
+# what task 76 guaranteed, still true
+# ----------------------------------------------------------------------
+
+
+def test_a_container_line_does_not_print_what_its_own_children_repeat() -> None:
+    # The fault the maintainer's page showed: `Sources [0]` printed the whole
+    # object as JSON and then every field of it printed again underneath.
+    line = changelog.FieldLine(
+        label="Sources [0]",
+        before="--",
+        after='{"kind": "Drop"}',
+        inside=(changelog.FieldLine(label="Kind", before="--", after="Drop"),),
+    )
+    drawn = changes._field(line, 1)
+    assert '{"kind": "Drop"}' not in drawn
+    assert "Kind" in drawn
+
+
+def test_no_page_carries_an_ellipsis_when_nothing_limits_a_value() -> None:
+    # Task 76's guarantee. An elision on a page is a value that looks like a
+    # value and is not one, and no amount of hiding is allowed to bring one back.
+    style = style_of_model(ItemSources, "Source")
+    body = json.loads(
+        ItemSources(
+            item="Copper",
+            sources=[_source(reference="x" * 400)],
+        ).model_dump_json(by_alias=True)
+    )
+    lines, _ = _lines(style, body)
+    drawn = "".join(changes._field(one, 1) for one in lines)
+    assert "…" not in drawn
