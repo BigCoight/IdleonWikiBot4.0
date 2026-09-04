@@ -7,13 +7,17 @@ one, and the only defence is that somebody had to state a reason for it. This
 module is that statement, and :func:`complaints` is what makes leaving one out
 fail rather than pass quietly.
 
-Two failures, and both matter equally:
+Three failures, and all matter equally:
 
 - a measured difference nobody declared -- somebody changed a value and did not
   say why, which is exactly the case `BuildingRepo.bonus` sat in;
 - a declaration nothing measures -- the difference was fixed or the field was
   renamed, and the entry now describes a state of affairs that no longer
-  exists. A stale reason reads as a live one.
+  exists. A stale reason reads as a live one;
+- **a repository whose rows do not pair at all.** Its fields never reach either
+  of the first two, because there is nothing to compare them across, so it
+  contributes no differences and passes in silence. `BubbleRepo` is 244 rows
+  against the fork's 6 and said nothing for as long as nobody counted.
 
 The file is `overrides/names/export_differences.toml` and is written for a
 person editing it by hand. Nothing in this project writes it.
@@ -36,6 +40,15 @@ DECLARED = paths.OVERRIDES_DIR / "names" / "export_differences.toml"
 #: ``changed`` is a field both sides emit under one name and disagree about;
 #: ``gone`` is a field of theirs our rows do not carry under any name.
 TABLES = ("changed", "gone")
+
+#: The table a whole repository is declared under, keyed by repository alone
+#: because there is no field to name: the rows never paired, so no field of it
+#: was compared.
+UNPAIRED = "unpaired"
+
+#: What stands in for the field name of an ``unpaired`` entry, so one key shape
+#: carries all three kinds.
+WHOLE = ""
 
 
 @dataclass(frozen=True)
@@ -81,6 +94,13 @@ def load(path: Path | None = None) -> dict[tuple[str, str, str], Difference]:
                 found[kind, repository, name] = Difference(
                     repository=repository, field=name, kind=kind, reason=reason
                 )
+    for repository, entry in (data.get(UNPAIRED) or {}).items():
+        reason = str((entry or {}).get("reason", "")).strip()
+        if not reason:
+            raise ValueError(f"{UNPAIRED}.{repository} states no reason.")
+        found[UNPAIRED, repository, WHOLE] = Difference(
+            repository=repository, field=WHOLE, kind=UNPAIRED, reason=reason
+        )
     return found
 
 
@@ -88,6 +108,9 @@ def measured(verdicts: dict[str, Verdict]) -> set[tuple[str, str, str]]:
     """Every difference the comparison actually found, in the same key shape."""
     found: set[tuple[str, str, str]] = set()
     for repository, verdict in verdicts.items():
+        if not verdict.rows:
+            found.add((UNPAIRED, repository, WHOLE))
+            continue
         found.update(("changed", repository, one) for one in verdict.changed)
         found.update(("gone", repository, one) for one in verdict.gone)
     return found
@@ -106,13 +129,34 @@ def complaints(
     """
     found = measured(verdicts)
     lines = [
-        f"{kind} `{repository}.{name}` differs from the fork and is not declared "
-        f"in {DECLARED.name}."
+        _undeclared(kind, repository, name, verdicts.get(repository))
         for kind, repository, name in sorted(found - set(declared))
     ]
     lines += [
-        f"{kind} `{repository}.{name}` is declared in {DECLARED.name} and no "
-        "longer differs; delete the entry."
+        f"{kind} `{repository}{'.' + name if name else ''}` is declared in "
+        f"{DECLARED.name} and no longer differs; delete the entry."
         for kind, repository, name in sorted(set(declared) - found)
     ]
     return lines
+
+
+def _undeclared(kind: str, repository: str, name: str, verdict: Verdict | None) -> str:
+    """One undeclared difference, said the way its kind reads.
+
+    An unpaired repository names both row counts rather than a field, because
+    the counts are the finding: there is no field to point at, and "the rows do
+    not pair" without them says nothing a reader can act on.
+    """
+    if kind != UNPAIRED:
+        return (
+            f"{kind} `{repository}.{name}` differs from the fork and is not "
+            f"declared in {DECLARED.name}."
+        )
+    counts = ""
+    if verdict is not None:
+        counts = f" -- ours has {verdict.ours_rows} rows, theirs {verdict.theirs_rows}"
+    return (
+        f"unpaired `{repository}` has no row the fork's rows pair with{counts}, "
+        f"so none of its fields was compared. Declare it in {DECLARED.name} or "
+        f"give the two sides a key in common."
+    )

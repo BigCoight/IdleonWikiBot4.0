@@ -58,6 +58,79 @@ def test_a_declared_difference_that_is_measured_is_quiet(tmp_path: Path) -> None
     assert declared_differences.complaints(verdicts, entries) == []  # type: ignore[arg-type]
 
 
+#: An unpaired repository, as the fork and this project actually hold bubbles:
+#: 244 rows of ours, one per bubble, against 6 of theirs, one per cauldron.
+UNPAIRED_VERDICT = Verdict(how="none", rows=0, ours_rows=244, theirs_rows=6)
+
+#: What declaring one looks like.
+UNPAIRED_ENTRY = '[unpaired.BubbleRepo]\nreason = "ours is one row per bubble"\n'
+
+
+class TestAnUnpairedRepository:
+    """A repository whose rows do not pair contributes nothing, and used to.
+
+    Its fields never reach `changed` or `gone` -- there is nothing to compare
+    them across -- so before `unpaired` existed the accounting stayed quiet
+    about it, and a repository nobody could compare passed by producing no
+    findings.
+    """
+
+    def test_it_is_a_complaint_rather_than_silence(self) -> None:
+        found = declared_differences.complaints({"BubbleRepo": UNPAIRED_VERDICT}, {})
+        assert len(found) == 1
+        assert "unpaired `BubbleRepo`" in found[0]
+
+    def test_the_complaint_names_both_row_counts(self) -> None:
+        # "The rows do not pair" without them says nothing anybody can act on.
+        found = declared_differences.complaints({"BubbleRepo": UNPAIRED_VERDICT}, {})
+        assert "244" in found[0]
+        assert "6" in found[0]
+
+    def test_declaring_it_quiets_it(self, tmp_path: Path) -> None:
+        entries = declared(UNPAIRED_ENTRY, tmp_path)
+        verdicts = {"BubbleRepo": UNPAIRED_VERDICT}
+        assert declared_differences.complaints(verdicts, entries) == []  # type: ignore[arg-type]
+
+    def test_a_declaration_for_a_repository_that_pairs_again_is_a_complaint(
+        self, tmp_path: Path
+    ) -> None:
+        # The same rule as any other stale entry: it reads as a live one.
+        entries = declared(UNPAIRED_ENTRY, tmp_path)
+        paired = Verdict(how="key=key", rows=244, ours_rows=244, theirs_rows=244)
+        found = declared_differences.complaints({"BubbleRepo": paired}, entries)  # type: ignore[arg-type]
+        assert len(found) == 1
+        assert "no longer differs" in found[0]
+
+    def test_an_unpaired_entry_states_a_reason_like_any_other(
+        self, tmp_path: Path
+    ) -> None:
+        with pytest.raises(ValueError, match="states no reason"):
+            declared('[unpaired.BubbleRepo]\nreason = " "\n', tmp_path)
+
+
+class TestTheGuardIsIntact:
+    """The two cases the file exists for, held against the changes above."""
+
+    def test_a_field_that_keeps_its_name_and_changes_its_values_still_fails(
+        self,
+    ) -> None:
+        # `BuildingRepo.bonus` was an empty string in all 27 rows for exactly as
+        # long as nobody looked. No compiler on either side catches this one.
+        verdicts = {"BuildingRepo": Verdict(how="key=key", rows=27, changed=["bonus"])}
+        found = declared_differences.complaints(verdicts, {})
+        assert len(found) == 1
+        assert "BuildingRepo.bonus" in found[0]
+        assert "not declared" in found[0]
+
+    def test_a_renamed_field_whose_values_survive_needs_no_declaration(self) -> None:
+        # A rename is mechanical and `ts_values` pairs it by value, so it lands
+        # in `renamed` and never reaches the accounting. This is the case that
+        # must not start costing an entry: naming an unnamed column is what this
+        # project does.
+        verdict = Verdict(how="key=key", rows=27, renamed=[("costInc", "costIncrement")])
+        assert declared_differences.complaints({"BuildingRepo": verdict}, {}) == []
+
+
 def test_an_entry_that_states_no_reason_is_refused(tmp_path: Path) -> None:
     # An entry with no reason is a difference nobody explained wearing the
     # clothes of one somebody did.
@@ -79,7 +152,12 @@ def test_the_shipped_accounting_is_readable_and_every_entry_states_a_reason() ->
     # all is most of what this checks.
     entries = declared_differences.load()
     assert all(one.reason for one in entries.values())
-    assert {one.kind for one in entries.values()} <= set(declared_differences.TABLES)
+    kinds = set(declared_differences.TABLES) | {declared_differences.UNPAIRED}
+    assert {one.kind for one in entries.values()} <= kinds
+    # An `unpaired` entry names a repository and no field; the other two name
+    # both. A field slipping into the first would key against nothing.
+    for one in entries.values():
+        assert bool(one.field) is (one.kind != declared_differences.UNPAIRED)
 
 
 def test_our_export_differs_from_the_fork_only_where_it_is_declared() -> None:

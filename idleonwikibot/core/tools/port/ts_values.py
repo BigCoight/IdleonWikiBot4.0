@@ -109,6 +109,13 @@ class Verdict:
     how: str
     #: Rows the join actually paired.
     rows: int = 0
+    #: How many rows each side brought, before pairing. **A field verdict is
+    #: only worth as much as the pairing under it**: where the two sides hold
+    #: the same thing in different shapes nothing pairs, every field falls out
+    #: of the accounting, and the repository goes unchecked without saying so.
+    #: These two are what let a caller notice.
+    ours_rows: int = 0
+    theirs_rows: int = 0
     #: Same name, same values.
     kept: list[str] = field(default_factory=list)
     #: Same name, different values. The dangerous bucket.
@@ -365,9 +372,27 @@ def _closest(
     return f"{mine_name}={their_name}", [(mine[one], yours[one]) for one in shared]
 
 
-def compare(how: str, pairs: list[tuple[Fields, Fields]]) -> Verdict:
-    """Sort every field of a paired repository into what became of it."""
-    verdict = Verdict(how=how, rows=len(pairs))
+def compare(
+    how: str,
+    pairs: list[tuple[Fields, Fields]],
+    ours_rows: int = 0,
+    theirs_rows: int = 0,
+) -> Verdict:
+    """Sort every field of a paired repository into what became of it.
+
+    Args:
+        how: How the rows were paired, from :func:`join`.
+        pairs: The paired rows.
+        ours_rows: How many rows our side brought, before pairing.
+        theirs_rows: The same for theirs. Both default to the number paired,
+            which is what a caller not asking about alignment means.
+    """
+    verdict = Verdict(
+        how=how,
+        rows=len(pairs),
+        ours_rows=ours_rows or len(pairs),
+        theirs_rows=theirs_rows or len(pairs),
+    )
     if not pairs:
         return verdict
     mine = _columns(pairs, 0)

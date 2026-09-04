@@ -382,7 +382,9 @@ def measure(ours_root: Path, theirs_root: Path) -> dict[str, Verdict]:
     found: dict[str, Verdict] = {}
     for name in sorted(set(mine) & set(yours)):
         how, pairs = ts_values.join(mine[name], yours[name])
-        found[name] = ts_values.compare(how, pairs)
+        found[name] = ts_values.compare(
+            how, pairs, ours_rows=len(mine[name]), theirs_rows=len(yours[name])
+        )
     return found
 
 

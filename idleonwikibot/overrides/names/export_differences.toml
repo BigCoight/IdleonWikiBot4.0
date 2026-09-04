@@ -13,6 +13,11 @@
 #             `BuildingRepo.bonus` was an empty string in all 27 rows for as
 #             long as nobody looked.
 #   gone      They emit the field and our rows carry it under no name at all.
+#   unpaired  Neither side has a row the other pairs with, so no field of the
+#             repository was compared at all. Keyed by repository, because
+#             there is no field to name. **This is the quiet one**: an unpaired
+#             repository contributes no `changed` and no `gone`, so before it
+#             had a table of its own it passed by producing nothing.
 #
 # `test_export_differences` fails on a measured difference with no entry here,
 # **and on an entry here that nothing measures**. A stale reason reads exactly
@@ -678,3 +683,21 @@ reason = "The literal `bonusGiven` on every row. A column holding one constant i
 
 [gone.TaskShopDescRepo.text2]
 reason = "The literal `BonusPerLv` on every row, as `TaskShopDescRepo.text1`."
+
+
+# --- Neither side pairs a single row, so nothing in them was compared. ---
+#
+# Both are the same data in a different shape. Ours is one row per thing and
+# theirs is one row per group holding a list, so no key either side declares
+# appears on the other. Nothing is wrong with either export; what would be
+# wrong is the comparison saying so by saying nothing.
+
+[unpaired.BubbleRepo]
+reason = """Ours is 244 rows, one per bubble, each naming the `cauldron` it belongs to. Theirs is 6 rows -- Power, Quicc, High-IQ and Kazam Cauldron, Vials, Liquid Shop -- each holding a `bubbles` list.
+
+The same bubbles either way. A consumer wanting the fork's shape groups ours by `cauldron`; a consumer wanting ours flattens theirs. Neither side can be joined to the other row for row, so no field of this repository is compared and none of its differences would be found."""
+
+[unpaired.TalentTreeRepo]
+reason = """Ours is 46 rows, one per tree, carrying `name`, `special` and `talents`. Theirs is 35 rows keyed by class name, each holding a `talents` list.
+
+Ours has the eleven more because a tree is now per kind of page rather than per class (Task 78), and because `special` marks the ones that are not a class at all. As with `BubbleRepo`, the rows cannot pair, so nothing in this repository is checked against the fork."""
