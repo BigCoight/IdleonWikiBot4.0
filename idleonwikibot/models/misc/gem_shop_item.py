@@ -48,6 +48,7 @@ class GemShopItem(Model):
     class Meta:
         width = 8
         match_on = "shop_name"
+        kind = "section"
 
     @property
     def sold(self) -> bool:

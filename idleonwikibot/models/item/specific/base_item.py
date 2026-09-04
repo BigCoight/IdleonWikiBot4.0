@@ -37,6 +37,7 @@ class BaseItem(Model):
 
     class Meta:
         match_on = "internal_name"
+        kind = "type"
 
     @classmethod
     def from_definition(cls, definition: ItemDefinition) -> Self:

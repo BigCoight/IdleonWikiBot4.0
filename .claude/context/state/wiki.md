@@ -243,3 +243,172 @@ lines on the wiki and 7 lines here; `Sushi Station` 357 against 7; `Lucky Lad`
 loses 249 `{{detdrops}}` rows recorded by hand. **The marker would not stop any
 of them**, because a page adopted once is a page the bot then flattens. That is
 the argument for the data-table route rather than page ownership.
+
+---
+
+# The changelog reference, counted
+
+**Measured 2026-09-04.** The `_changes/` reference is read from
+`../IdleonWikiBot3.0`; the entity pages are still compared against
+`-master`, which is what Task 65 established for the export.
+
+## The two 3.0 trees hold the same reference
+
+`_changes/` is **72 files in both**, and after normalising line endings **all 72
+are byte-identical** -- `IdleonWikiBot3.0` is CRLF and `-master` is LF, and
+nothing else differs. The trees disagree about the *code*: `-master`'s
+`repositories/master/Repository.py` has **no `_getChangelogPath` at all**, so
+the page-name rule exists only in `IdleonWikiBot3.0`.
+
+Per category, counted by file rather than by directory entry -- `Worlds` and
+`Misc` are nested, which is what makes the brief's `Worlds 39` and `Misc 17`
+read as flat:
+
+| | files |
+| --- | ---: |
+| `Misc` (12 + `WeeklyTask` 3 + `Equinox` 2) | 17 |
+| `Worlds` (`1` 2, `2` 5, `3` 4, `4` 10, `5` 10 + `Hole` 1, `6` 8) | 40 |
+| `Item` | 6 |
+| `Enemy` | 4 |
+| `Dungeon`, `Talents` | 2 each |
+| `Arcade`, `Npc` | 1 each |
+
+## 58 of the 72 are empty
+
+121 bytes: the `div` scaffolding, `==Changes==`, `==New==`, nothing else. The
+`changes/*.json` beside them agree on all 72 with no disagreements, and 3.0's
+upload gate sits after the write, so **it wrote 72 and would have uploaded 14**.
+
+The fourteen with content, largest first: `SlabItemSortRepo` 99,266 bytes,
+`UpgradeVaultRepo` 16,028, `EnemyTableRepo` 12,677, `SpecificItemRepo` 10,999,
+`RecipeRepo` 7,976, `EnemyRepo` 7,856, `BubbleRepo` 4,009, `GemShopRepo` 3,244,
+`TalentTreeRepo` 1,993, `RandoListRepo` 1,522, `ActiveTalentRepo` 1,111,
+`FeatherRepo` 1,083, `TomeRepo` 402, `BossDetailRepo` 231.
+
+## Its vintage: older than the archive, on both sides
+
+Dated by searching every capture's raw sections for each page's `before` and
+`after` strings. Only pages with a string that tells the two sides apart can be
+dated:
+
+| page | discriminating strings | `before` found in | `after` found in |
+| --- | --- | ---: | ---: |
+| `Worlds/1/FeatherRepo` | 6 / 6 | **0 of 51** | all 51 |
+| `Misc/UpgradeVaultRepo` | 2 / 3 | **0 of 51** | all 51 |
+| `Worlds/2/BubbleRepo` | 4 / 4 | **0 of 51** | all 51 |
+| `Talents/TalentTreeRepo` | 3 / 10 | **0 of 51** | all 51 |
+| `Enemy/BossDetailRepo` | `wolfA` health 20000 to 30000 | **nowhere** | the unlabelled pre-1.00 capture only |
+
+`wolfA` is 60000 in every numbered build and 30000 only in `1a45d0b87905`, which
+is the capture that has no entry in `archive/index.json`. **The left-hand build
+of the comparison is in no capture we hold**, so of the 72 we reproduce **0 by
+content** -- a property of the archive, not of the renderer.
+
+## The form, both sides, counted
+
+| | reference, 72 pages | ours, 1.19b to 1.20 |
+| --- | --- | --- |
+| templates | `patchnote` 2,360, `/bold` 1,646, `/head` 186, **`ItemDisplay` 132**, `CraftReq` 106, **`patchnote/item` 59** | `patchnote`, `/bold`, `/head` only |
+| an absent value | a single space, 719 times | `--` |
+| an ungrouped page | `head` is **the row's name**, one per row | `head` is the repository |
+| grouped pages | 4 of 14 | every repository whose model declares `Meta.kind` |
+
+`CraftReq` is a template the wiki has since renamed to `ItemDisplay`.
+
+## What the pages carried before this, and after
+
+| on the 1.19b to 1.20 pages | before | after |
+| --- | ---: | ---: |
+| pages written | 77 | **43** |
+| ellipses | 57 on 11 pages | **0** |
+| values that are a JSON object or array | present on 7 pages | **0** |
+| markdown in a page note | 3 pages | **0** |
+| `(no such field)` lines | 9,243 | **0** |
+
+43 rather than 48 because five of the repositories that changed are on the
+maintainer's exclusion list.
+
+## The page names, for the repositories that changed
+
+3.0's rule applied to our registry gives **177 page names from 177
+repositories, with no clashes**. `SpecificItemRepo` keeps its override.
+Four of the reference's 72 have no repository of that name here, and three of
+those are renames that would publish under a **second** name:
+
+| reference's page | ours | note |
+| --- | --- | --- |
+| `Changelog/<v>/Constellations` | `Constellation` | `ConstellationsRepo` is `ConstellationRepo` |
+| `Changelog/<v>/Dung Enemy` | `Dungeon Enemy` | |
+| `Changelog/<v>/Dung Item` | `Dungeon Item` | |
+| `Changelog/<v>/Summon Enemy` | -- | no repository of ours holds it |
+
+**Nothing is published**, so nothing has been created under a second name; the
+four are recorded here so a person decides before anything is uploaded.
+`Worlds/7/UpgradeRepo` publishing as `Changelog/<v>/Upgrade` is the same kind of
+risk from the other direction -- eleven repositories end in `Upgrade`.
+
+## Which repositories publish
+
+**11 of 177 excluded**, in `overrides/layout/changelog_pages.toml`.
+`ItemRepo`; the seven carried whole with nothing lost (`BossDetail`, `EnemyNav`,
+`MapName`, `Monster`, `Statue`, `TalentDetail`, `TrapBox`); and the three whose
+every name a larger publishing repository has (`AccountWideQuest` 95 of 95 in
+`QuestNameRepo`, `SteamAchievement` 60 of 60, `Vial` 86 of 86).
+
+**Two disagreements with the reference's 72**: it published `BossDetailRepo` and
+`TrapBoxRepo`, and this withholds both, because `EnemyRepo.boss` carries all 18
+and `SpecificItemRepo.trapBox` carries all 7.
+
+`reports/repo-overlap.md` is the input and is **stale by exactly seven
+repositories** -- `Bonus`, `CodeGrant`, `CompanionBundle`, `CompanionLegacyOdds`,
+`CompanionOdds`, `CompanionPool` and `RandoListo2` are in the registry and not in
+the report. None of the seven is excluded; none was judged.
+
+## Pages a patch writes, by size of patch
+
+| pair | pages |
+| --- | ---: |
+| 1.19b to 1.20, a world release | 43 |
+| 1.20b to 1.20d | 22 |
+| 1.17b to 1.18 | 19 |
+| 1.18c to 1.19 | 17 |
+| 1.12 to 1.13 | 15 |
+| 1.20c to 1.20d | 1 |
+
+---
+
+# The entity pages have drifted since Task 66 measured them
+
+**Measured 2026-09-04 at 1.20d against `-master`, and reproduced identically on
+`main` and in this worktree**, so it is not this task's doing.
+
+| | 2026-09-01 | 2026-09-04 |
+| --- | ---: | ---: |
+| shared | 2,612 | 2,505 |
+| **byte-identical** | **1,391** | **407** |
+| agree once the reference's own damage is set aside | 107 | 816 |
+| unclassified `value` lines | 1,610 | 2,583 |
+
+Nothing in Task 76 touches what an entity page renders, and running the same
+command on both trees gives the same numbers to the line. **What moved is
+between 2026-09-01 and now**, across Tasks 61, 70, 73, 74, 75 and 77 and the
+format-12 re-derive, and it is not diagnosed here.
+
+## The unclassified class, settled against the archive
+
+`wiki-diff --settle`, over all 51 builds. Of the 2,583 unclassified lines, 1,606
+sit on a parameter line and can be asked about:
+
+| repository | lines asked | the game moved it | never moved |
+| --- | ---: | ---: | ---: |
+| `ItemRepo` | 898 | 144 | 754 |
+| `NpcRepo` | 306 | 14 | 292 |
+| `GemShopRepo` | 243 | **235** | 8 |
+| `EnemyRepo` | 134 | 47 | 87 |
+| `RecipeRepo` | 25 | 0 | 25 |
+| **all** | **1,606** | **440** | **1,166** |
+
+**"Never moved" is not "ours".** The reference predates our oldest capture, so a
+value the game changed before 1.00 cannot be told from one we render
+differently. 977 further lines are not parameter lines at all -- table rows and
+template openings -- and this instrument says nothing about them.

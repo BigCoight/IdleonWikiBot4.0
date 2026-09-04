@@ -80,6 +80,10 @@ class RowStyle:
     reported_by: dict[str, str] = field(default_factory=dict)
     #: The exported key of the field a row is named by.
     title_field: str = DISPLAY_NAME
+    #: The exported key of the field saying what sort of thing a row is, from
+    #: ``Meta.kind``. Empty where the model declares none, which is most of
+    #: them: a repository whose rows are all one sort has nothing to group by.
+    kind_field: str = ""
 
     def name_of(self, row: Any) -> str:
         """The name the game gives one row, or empty when it gives none.
@@ -90,6 +94,19 @@ class RowStyle:
         if not isinstance(row, dict):
             return ""
         found = row.get(self.title_field)
+        return found if isinstance(found, str) else ""
+
+    def kind_of(self, row: Any) -> str:
+        """What sort of thing one row is, or empty where nothing says.
+
+        Read off the row rather than worked out, so a sort the game adds
+        appears without anything here being edited. **Empty is not a sort**:
+        a row whose kind field is blank groups with the rest under the
+        repository's own heading rather than under a heading called nothing.
+        """
+        if not self.kind_field or not isinstance(row, dict):
+            return ""
+        found = row.get(self.kind_field)
         return found if isinstance(found, str) else ""
 
     @property
@@ -187,6 +204,7 @@ def style_of_model(model: type[Model], title: str, category: str = "") -> RowSty
         name: _exported_key(model, name) for name in model.model_fields
     }
     declared = model.meta("title", None)
+    sort = model.meta("kind", None)
     return RowStyle(
         title=title,
         category=category,
@@ -200,6 +218,7 @@ def style_of_model(model: type[Model], title: str, category: str = "") -> RowSty
             keys[name]: where for name, where in deferred.items() if name in keys
         },
         title_field=keys.get(str(declared), DISPLAY_NAME),
+        kind_field=keys.get(str(sort), "") if sort else "",
     )
 
 

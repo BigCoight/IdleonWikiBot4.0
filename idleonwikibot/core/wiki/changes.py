@@ -11,12 +11,30 @@ column under a heading that says what they are.
 
 One page per repository, under the category the repository declares, which is
 where the wiki already keeps them.
+
+**A page is not a screen, and the difference is what this module exists for.**
+Three things a reader tolerates in a terminal are wrong on a page somebody
+else reads:
+
+* **No value is ever cut.** An elision published to a wiki is a value that
+  looks like a value and is not one, which is this project's first principle
+  broken in public. The page asks :func:`diff.changelog.build` for whole
+  values; the app and the terminal keep their limit.
+* **No value is ever JSON.** A field holding a structure is written as the
+  lines of the things inside it, which is what a reader came for; the JSON is
+  the shape our export happens to have.
+* **Nothing is written in markdown.** A page note is prose on a wiki page, and
+  `**bold**` there is four visible asterisks.
 """
 
 from __future__ import annotations
 
+import re
+
 from idleonwikibot.core.diff.changelog import FieldLine, Page, PatchPages, RowLine
 from idleonwikibot.core.wiki import template
+from idleonwikibot.repos import overrides
+from idleonwikibot.repos.registry import all_repositories
 
 #: The markup that opens the pair of columns, and what closes them.
 OPEN = '<div class="GenericFlex"><div class="GenericChild">\n'
@@ -27,9 +45,57 @@ CLOSE = "</div></div>"
 #: and a field inside one of the row's values one further.
 ROW, FIELD, INSIDE = 0, 1, 2
 
+#: Where a capital starts a new word in a repository's class name, as the
+#: reference's own rule spells it: before a capital following a lower-case
+#: letter, and before the last capital of a run that begins a word.
+#: ``SlabItemSortRepo`` is `Slab Item Sort`, ``NPCRepo`` would be `NPC`.
+_CAMEL = re.compile(r"([a-z](?=[A-Z])|[A-Z](?=[A-Z][a-z]))")
+
+#: Repositories whose published page is not the name the rule derives. The one
+#: the reference carries: `Specific Item` is what the rule gives and `Items` is
+#: what the wiki has, so writing the derived name would create a second page
+#: for a thing that already has one.
+TITLE_OVERRIDES = {"SpecificItemRepo": "Items"}
+
+#: Markdown a page note is written in for the terminal and the app, and which
+#: means nothing on a wiki page. Emphasis is dropped rather than translated:
+#: the sentence says what it says, and `''bold''` in a table cell is noise.
+_MARKDOWN = re.compile(r"\*\*|`")
+
+
+def page_name(repository: str) -> str:
+    """One repository's page, as the wiki addresses it.
+
+    The published name is **not** the folder the file is filed under.
+    ``_changes/<Category>/<Repo>.txt`` is a filing convention this project
+    keeps because the reference export has it and `wiki-diff` compares against
+    it; the page is ``Changelog/<version>/<Name>``, where the name is the class
+    minus ``Repo``, split on its capitals.
+
+    Args:
+        repository: The repository's class name, `SlabItemSortRepo`.
+
+    Returns:
+        The page's name within a version -- `Slab Item Sort` -- without the
+        ``Changelog/<version>/`` that addresses it on the wiki.
+    """
+    if repository in TITLE_OVERRIDES:
+        return TITLE_OVERRIDES[repository]
+    return _CAMEL.sub(r"\1 ", repository.removesuffix("Repo"))
+
+
+def page_title(version: str, repository: str) -> str:
+    """The whole page name, as it is addressed on the wiki."""
+    return f"Changelog/{version}/{page_name(repository)}"
+
 
 def _bold(text: str, depth: int) -> str:
-    return template.inline("patchnote/bold", text, depth) + "\n"
+    return template.inline("patchnote/bold", _plain(text), depth) + "\n"
+
+
+def _plain(text: str) -> str:
+    """A sentence written for a terminal, as a wiki page can carry it."""
+    return _MARKDOWN.sub("", text)
 
 
 def _field(line: FieldLine, depth: int) -> str:
@@ -39,36 +105,42 @@ def _field(line: FieldLine, depth: int) -> str:
     more elements changed than are listed -- so it is written as a label and
     not pushed through the two value columns, where it would read as a change
     from nothing to nothing.
+
+    **A field holding a structure is written as the structure, never as the
+    structure's JSON.** Where the comparison has opened the value, the line's
+    own value is that JSON and the lines under it are the same fact said
+    usefully, so only the lines under it are written.
     """
     if line.note:
         return _bold(line.label, depth)
-    out = template.inline("patchnote", line.label, line.before, line.after, depth)
-    out += "\n"
-    for nested in line.inside:
-        out += _field(nested, depth + 1)
-    return out
+    if line.inside:
+        out = _bold(line.label, depth)
+        return out + "".join(_field(nested, depth + 1) for nested in line.inside)
+    return template.inline("patchnote", line.label, line.before, line.after, depth) + "\n"
 
 
-def _row(row: RowLine) -> str:
+def _row(row: RowLine, depth: int = ROW) -> str:
     """One row: its name, then its fields under the values they sit inside.
 
     Named the way a reader knows it and not the way the export is keyed. The
     app's changelog shows both -- `Lucky Candle  (Quest111)` -- because a
     reader there is checking our own data; a wiki reader is not.
     """
-    out = _bold(row.title or row.key, ROW)
+    out = _bold(row.title or row.key, depth)
     for where, lines in row.groups:
         if where:
-            out += _bold(where, FIELD)
-            out += "".join(_field(one, INSIDE) for one in lines)
+            out += _bold(where, depth + 1)
+            out += "".join(_field(one, depth + 2) for one in lines)
             continue
-        out += "".join(_field(one, FIELD) for one in lines)
+        out += "".join(_field(one, depth + 1) for one in lines)
     if row.hidden:
-        out += _bold(f"{row.hidden} more field(s) this changelog does not show", FIELD)
+        out += _bold(
+            f"{row.hidden} more field(s) this changelog does not show", depth + 1
+        )
     return out
 
 
-def _section(heading: str, rows: list[RowLine]) -> str:
+def _table(heading: str, rows: list[RowLine]) -> str:
     """One table: a heading, its rows, and the marker that closes it."""
     if not rows:
         return ""
@@ -77,20 +149,36 @@ def _section(heading: str, rows: list[RowLine]) -> str:
     return out + "|}\n\n"
 
 
-def page_text(page: Page) -> str:
-    """One repository's changes, as the two-column page.
+def _sections(title: str, rows: list[RowLine]) -> str:
+    """One column's rows, in a table per sort of thing they are.
 
-    The heading on each table is the repository's own title. The reference
-    export grouped its rows by the *kind* of thing each one is -- ``Bow``,
-    ``Pickaxe`` -- which is a fact about an item that a changelog row does not
-    carry, so it is not invented here.
+    The reference groups a page's changed rows by the kind of thing each one
+    is -- `Pendant`, `Card`, `Ore` -- rather than putting fifty unlike rows
+    under one heading. That kind is a fact about the row which the model
+    declares through ``Meta.kind``; a repository whose model declares none has
+    rows that are all one sort, and they keep a single table under the
+    repository's own title.
+
+    Groups come out in the order the rows do, which is the game's order, so a
+    heading keeps the place the game gives the first row under it.
     """
+    if not any(row.group for row in rows):
+        return _table(title, rows)
+    grouped: dict[str, list[RowLine]] = {}
+    for row in rows:
+        grouped.setdefault(row.group or title, []).append(row)
+    return "".join(_table(heading, found) for heading, found in grouped.items())
+
+
+def page_text(page: Page) -> str:
+    """One repository's changes, as the two-column page."""
     changed = [one for one in page.rows if one.kind == "changed"]
     removed = [one for one in page.rows if one.kind == "removed"]
     added = [one for one in page.rows if one.kind == "added"]
 
-    left = _section(page.title, changed) + _section(f"{page.title} -- removed", removed)
-    right = _section(page.title, added)
+    left = _sections(page.title, changed)
+    left += _table(f"{page.title} -- removed", removed)
+    right = _sections(page.title, added)
 
     for note in page.notes:
         left += _bold(note.text, ROW)
@@ -98,16 +186,41 @@ def page_text(page: Page) -> str:
     return OPEN + "==Changes==\n" + left + BETWEEN + "==New==\n" + right + CLOSE
 
 
+def unpublished() -> frozenset[str]:
+    """Repositories the maintainer has decided get no page.
+
+    Read here rather than at the override loader so it can be checked against
+    the registry: a repository renamed and not renamed in the file would
+    otherwise start publishing again in silence, which is the failure this
+    project's first principle is about.
+
+    Raises:
+        KeyError: If the file names a repository that does not exist.
+    """
+    excluded = overrides.unpublished_repositories()
+    known = {repo.__name__ for repo in all_repositories()}
+    unknown = excluded - known
+    if unknown:
+        raise KeyError(
+            f"overrides/layout/changelog_pages.toml excludes "
+            f"{sorted(unknown)}, which no repository is called. A repository "
+            f"renamed here and not there publishes again without saying so."
+        )
+    return excluded
+
+
 def pages(patch: PatchPages) -> list[tuple[str, str]]:
-    """Every repository that changed, by the path its page is filed under.
+    """Every repository that changed and publishes, by its filed path.
 
     Returns:
         ``(<category>/<RepoName>, text)`` pairs. A repository that did not
         change gets no page at all: a page existing is what says something
-        happened.
+        happened. One the maintainer has excluded gets none either -- see
+        :func:`unpublished`.
     """
+    excluded = unpublished()
     return [
         (f"{one.category}/{one.slug}" if one.category else one.slug, page_text(one))
         for one in patch.data
-        if one.rows or one.notes
+        if (one.rows or one.notes) and one.slug not in excluded
     ]
