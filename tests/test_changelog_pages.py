@@ -437,7 +437,9 @@ def test_an_element_one_side_only_has_shows_its_own_fields() -> None:
     assert one.label == "Elements [0]"
     assert [(x.label, x.before, x.after) for x in one.inside] == [
         ("Item", "--", "Coral5"),
-        ("Chance", "--", "2e-09"),
+        # Positionally, never `2e-09`: a reader comparing this page against the
+        # last should see a number that changed rather than a notation that did.
+        ("Chance", "--", "0.000000002"),
         ("Quantity", "--", "1"),
         ("Kind", "--", "Item"),
     ]
@@ -452,7 +454,7 @@ def test_a_removed_element_shows_what_it_was() -> None:
     (one,) = row.fields
     assert [(x.label, x.before, x.after) for x in one.inside] == [
         ("Item", "Coral5", "--"),
-        ("Chance", "2e-09", "--"),
+        ("Chance", "0.000000002", "--"),
     ]
 
 

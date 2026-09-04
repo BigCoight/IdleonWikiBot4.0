@@ -65,6 +65,12 @@ from idleonwikibot.core.diff.logic import (
 from idleonwikibot.core.diff.presentation import RowStyle, style_for, words
 from idleonwikibot.core.diff.whole import MarkedRow, flatten
 
+# Reached across for deliberately. `values.number` is a leaf that writes a
+# number positionally, and its second stated reason is this one: a reader
+# comparing a page against the last should see a number that changed rather
+# than a notation that did. One rule written twice is two rules.
+from idleonwikibot.core.wiki.values import number
+
 #: How much of one value is shown before it is cut. A description field runs to
 #: a paragraph, and a changelog that wraps is a changelog nobody finishes.
 VALUE_LIMIT = 70
@@ -419,6 +425,11 @@ def _text(value: Any) -> str:
         return ABSENT
     if _scalars(value):
         return _numbered(value)
+    if isinstance(value, float):
+        # `1e-07` is the drop chance of a thing that falls once in ten million,
+        # and a reader shown that is being shown the notation Python happened to
+        # print. Written out positionally, as the wiki's own drop tables are.
+        return number(value)
     text = value if isinstance(value, str) else json.dumps(value, ensure_ascii=False)
     return " ".join(text.split())
 

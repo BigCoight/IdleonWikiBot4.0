@@ -14,7 +14,7 @@ from typing import Any
 import pytest
 
 from idleonwikibot import paths
-from idleonwikibot.core.diff import changelog
+from idleonwikibot.core.diff import changelog, changelog_render
 from idleonwikibot.core.diff.presentation import RowStyle, _held_models, style_of_model
 from idleonwikibot.core.wiki import changes
 from idleonwikibot.models.base import Model
@@ -160,9 +160,33 @@ def test_what_is_left_out_is_counted() -> None:
     assert hidden == 2  # origin and namedBy; runtime is false and says nothing
 
 
-def test_the_count_reaches_the_wikitext_page() -> None:
+def test_the_wiki_page_does_not_count_what_it_leaves_out() -> None:
+    # The count is bookkeeping, and the party it is for is us. A reader of a
+    # published patch note told "3 more field(s)" learns that three things
+    # exist which they are not being shown, and can do nothing with it.
     row = changelog.RowLine(kind="added", title="Copper", key="Copper", hidden=3)
-    assert "3 more field(s) this changelog does not show" in changes._row(row)
+    assert "more field(s)" not in changes._row(row)
+
+
+def test_the_count_still_reaches_the_readers_it_was_written_for() -> None:
+    # The guarantee that a field cannot be left out *silently* holds where it
+    # does any good: the terminal, the markdown and the app all print it, and
+    # the app says outright that the model left it out. Losing all three would
+    # be losing the guarantee.
+    page = changelog.Page(
+        kind="data",
+        slug="SourceRepo",
+        title="Source",
+        rows=[changelog.RowLine(kind="added", title="Copper", key="Copper", hidden=3)],
+    )
+    assert "3 more field(s), not shown here" in changelog_render.render_page(page)
+    assert any(
+        "3 more, not shown" in one for one in changelog_render._row_table(page)
+    )
+    template = (
+        paths.PACKAGE_ROOT / "core/app/templates/changelog_page.html"
+    ).read_text(encoding="utf8")
+    assert "row.hidden" in template
 
 
 # ----------------------------------------------------------------------

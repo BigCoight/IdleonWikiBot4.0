@@ -174,6 +174,14 @@ def _row(row: RowLine, depth: int = ROW, items: bool = False) -> str:
     Named the way a reader knows it and not the way the export is keyed. The
     app's changelog shows both -- `Lucky Candle  (Quest111)` -- because a
     reader there is checking our own data; a wiki reader is not.
+
+    **`RowLine.hidden` is not written here**, and that is the same distinction.
+    The count exists so that a field left out cannot be left out silently, and
+    the party who needs to know is us: the terminal, the markdown and the app
+    all print it, and the app says outright that the model left it out. On a
+    published patch note it is a sentence about this project's own
+    bookkeeping -- a reader is told a number of fields exist that they are not
+    being shown, which they can do nothing with.
     """
     out = _bold(_display(row, items), depth)
     for where, lines in row.groups:
@@ -182,10 +190,6 @@ def _row(row: RowLine, depth: int = ROW, items: bool = False) -> str:
             out += "".join(_field(one, depth + 2) for one in lines)
             continue
         out += "".join(_field(one, depth + 1) for one in lines)
-    if row.hidden:
-        out += _bold(
-            f"{row.hidden} more field(s) this changelog does not show", depth + 1
-        )
     return out
 
 
