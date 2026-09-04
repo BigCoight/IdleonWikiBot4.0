@@ -4,6 +4,7 @@ from __future__ import annotations
 
 from typing import Any, Self
 
+from idleonwikibot.core.wiki.values import number
 from idleonwikibot.models.base import Model
 from idleonwikibot.models.enums.drop_kind import DropKind
 from idleonwikibot.models.types import Numeric
@@ -70,5 +71,11 @@ class Drop(Model):
         )
 
     def render(self) -> str:
-        quantity = f"{self.quantity:g}x " if self.quantity != 1 else ""
-        return f"{quantity}{self.item} ({self.chance:g})"
+        """One drop as a sentence: how many of what, and how often.
+
+        Both numbers positionally, never as an exponent -- ``3e-07`` is the
+        chance of a card that falls once in three million, and a reader shown
+        that is being shown the notation Python prints rather than the number.
+        """
+        quantity = f"{number(self.quantity)}x " if self.quantity != 1 else ""
+        return f"{quantity}{self.item} ({number(self.chance)})"

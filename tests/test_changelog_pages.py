@@ -149,22 +149,22 @@ def test_a_model_that_hides_a_field_hides_it_and_says_so() -> None:
 
 
 def test_nothing_is_hidden_unless_a_model_says_so() -> None:
-    # Hiding is exceptional and stays exceptional. Three models declare it --
-    # `Asset` and `BaseItem`, which are row models, and `Source`, which is held
-    # by two repositories and by neither of their row models -- each for fields
-    # addressed to us rather than to a reader. Every other repository shows
-    # every field it has, and a fourth arriving without a reason written beside
-    # it is what this refuses.
+    # Hiding is exceptional and stays exceptional. Five models declare it, each
+    # for fields addressed to us rather than to a reader: `Asset`, `BaseItem`,
+    # `Enemy` and `Monster` are row models or held by one, and `Source` is held
+    # by two repositories and by neither of their row models. Every other
+    # repository shows every field it has, and a sixth arriving without a reason
+    # written beside it is what this refuses.
     assert style_for("CardRepo").hidden == frozenset()
     declaring = {name for name, style in styles().items() if style.hidden}
-    assert declaring == {"AssetRepo", "SpecificItemRepo"}
+    assert declaring == {"AssetRepo", "SpecificItemRepo", "EnemyRepo", "MonsterRepo"}
     nested = {
         name
         for name, style in styles().items()
         for held in style.nested.values()
         if held.hidden
     }
-    assert nested == {"ItemRepo", "SourceRepo"}
+    assert nested == {"EnemyRepo", "ItemRepo", "SourceRepo"}
 
 
 # ----------------------------------------------------------------------

@@ -17,6 +17,14 @@ renderer: false
 - **A new row's empty side is blank, not struck through.** The wiki's template
   crosses out whatever second parameter it is given, so `--` came out as `==` on
   every line of every new row. Given nothing to strike, it writes nothing.
+- **A monster's sprite geometry and an enemy's navigation are hidden.** Which
+  face the sheet uses, how far it is nudged, how tall it is, which frame it
+  walks and dies on -- a patch note saying a rat's death frame moved from 21 to
+  22 is this project reading an animation table out loud. `navigation` is a
+  property of the page order rather than of the monster, and moves whenever
+  anything is inserted near it.
+- **A drop renders without an exponent.** `Drop.render` used `:g`, which prints
+  `3e-07` for a card that falls once in three million.
 - **`typeGen` is hidden.** `aHelmetMTX` is the token that picks which of the
   twenty item models gets built -- written for us, and it says nothing to a
   reader that `Type` has not said in their own words.
