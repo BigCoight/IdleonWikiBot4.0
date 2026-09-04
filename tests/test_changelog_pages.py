@@ -392,14 +392,18 @@ def test_a_list_that_grew_in_the_middle_does_not_report_the_rest_as_changed() ->
     ]
 
 
-def test_many_changed_elements_are_counted_rather_than_all_printed() -> None:
+def test_every_changed_element_is_printed_however_many_there_are() -> None:
+    # A bulk append is long, and long is what it was. Replacing its tail with a
+    # count told a reader that something arrived and not what -- and the cap
+    # that did it withheld the *last* element, which on a companion's five-tier
+    # `chances` is the five-star number and the one worth reading.
     before = [str(n) for n in range(40)]
     row = _listed(before, before + [f"extra{n}" for n in range(11)])
-    assert len(row.fields) == changelog.ELEMENT_LIMIT + 1
-    note = row.fields[-1]
-    assert note.note and note.label == "7 more of 51 elements changed"
-    # A note is a sentence, not a value pushed through the two columns.
-    assert (note.before, note.after) == ("", "")
+    assert [one.label for one in row.fields] == [
+        f"Elements [{n}]" for n in range(40, 51)
+    ]
+    assert [one.after for one in row.fields] == [f"extra{n}" for n in range(11)]
+    assert not any(one.note for one in row.fields)
 
 
 def test_a_nested_object_names_the_field_that_moved() -> None:

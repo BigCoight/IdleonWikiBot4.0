@@ -69,13 +69,6 @@ from idleonwikibot.core.diff.whole import MarkedRow, flatten
 #: a paragraph, and a changelog that wraps is a changelog nobody finishes.
 VALUE_LIMIT = 70
 
-#: Changed elements of one list shown before the rest become a count. Measured
-#: over every list change in the archive: they are either an edit of one or two
-#: elements or a bulk append -- 11 elements onto `dcredits_to_rank` -- and this
-#: is the line between the two. A handful of edits is worth listing; an append
-#: is worth counting.
-ELEMENT_LIMIT = 4
-
 #: Characters of run-up kept before the first difference when a long value is
 #: windowed. Enough for a word or two of context to place the change.
 AROUND = 12
@@ -605,32 +598,25 @@ def _one_sided_list(
 ) -> tuple[FieldLine, ...]:
     """A whole list one side has, as one line per element.
 
-    Capped at :data:`ELEMENT_LIMIT`, as a list that changed on both sides is
-    and for the same reason: a bulk append is worth counting rather than
-    listing. **The cap is said out loud**, never quietly applied.
+    **Every element.** A count in place of the tail withholds the values a
+    reader came for and does not even buy a shorter page: a remainder of one
+    costs the line it saves, and it was the *last* element it withheld -- a
+    companion's five-star chance on every one of the eleven that have five.
+
+    A field a changelog leaves out is declared on the model, with the reason
+    written beside it and the count said on the page. A blanket cap is neither,
+    and this is the difference.
     """
     here = within or _Within()
-    shown = elements[:ELEMENT_LIMIT]
-    lines = [
+    return tuple(
         FieldLine(
             label=f"[{index}]",
             before=_short(one, limit) if gone else ABSENT,
             after=ABSENT if gone else _short(one, limit),
             inside=_fields_of(one, gone, limit, here) if isinstance(one, dict) else (),
         )
-        for index, one in enumerate(shown)
-    ]
-    if len(elements) > len(shown):
-        rest = len(elements) - len(shown)
-        lines.append(
-            FieldLine(
-                label=f"{rest} more of {len(elements)} elements",
-                before="",
-                after="",
-                note=True,
-            )
-        )
-    return tuple(lines)
+        for index, one in enumerate(elements)
+    )
 
 
 def _inside(
@@ -677,6 +663,10 @@ def _elements(
     "The game inserts rows mid-array" is this project's oldest comparison
     lesson and it holds one level down: a value inserted at the front would
     otherwise report every element after it as changed.
+
+    **Every index that moved is written.** A bulk append is long, and long is
+    what it was; replacing its tail with a count leaves a reader knowing that
+    something arrived and not what.
     """
     was = [json.dumps(one, ensure_ascii=False, sort_keys=True) for one in before]
     now = [json.dumps(one, ensure_ascii=False, sort_keys=True) for one in after]
@@ -692,22 +682,11 @@ def _elements(
                 after[j1 + step] if j1 + step < j2 else None,
             ))
     holds = within or _Within()
-    found = [
+    return [
         line
-        for index, old, new in moved[:ELEMENT_LIMIT]
+        for index, old, new in moved
         for line in _value_lines(f"{label} [{index}]", old, new, depth + 1, limit, holds)
     ]
-    if len(moved) > ELEMENT_LIMIT:
-        rest = len(moved) - ELEMENT_LIMIT
-        found.append(
-            FieldLine(
-                label=f"{rest} more of {len(after)} elements changed",
-                before="",
-                after="",
-                note=True,
-            )
-        )
-    return found
 
 
 def _new_fields(
