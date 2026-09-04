@@ -378,10 +378,12 @@ def talent_tab_data(source: Source, version: str) -> DataPage:
 def gem_shop_rows(source: Source) -> list[dict[str, Any]]:
     """Everything the gem shop sells, in the order the shop draws it.
 
-    **The empty slots are already gone**, dropped by `GemShopRepo` rather than
-    here: 33 of the shop's 144 slots are shipped filled in with `NAME_OF_ITEM`
-    and no price, and a page rendering those shows rows reading "Name Of Item"
-    against a cost of -1.
+    **The slots the shop does not sell are dropped here**, and not by
+    `GemShopRepo`, which keeps the grid whole for consumers that index it by
+    position. 35 of the shop's 144 are not purchases: 33 shipped filled in with
+    `NAME_OF_ITEM` and no price, which a page renders as rows reading "Name Of
+    Item" against a cost of -1, and two more carrying a name and a price but no
+    item at all.
 
     `slot` is kept even though the empties are not, so a slot the game fills in
     a later build is drawn where the game draws it. The shop's lists are eight
@@ -401,8 +403,12 @@ def gem_shop_rows(source: Source) -> list[dict[str, Any]]:
     items = source.repo(ItemRepo)
     named = {key: str(item.display_name) for key, item in items.items()}
     rows: list[dict[str, Any]] = []
-    for order, (key, one) in enumerate(source.repo(GemShopRepo).items()):
+    order = 0
+    for key, one in source.repo(GemShopRepo).items():
+        if not one.sold:
+            continue
         name = _shop_name(key)
+        order += 1
         rows.append(
             {
                 "name": name,

@@ -277,15 +277,6 @@ reason = "The same row as `CompanionRepo.bonus`."
 [changed.CompanionRepo.x3]
 reason = "The same row as `CompanionRepo.bonus`."
 
-[changed.CompanionRepo.x5]
-reason = "The same row as `CompanionRepo.bonus`."
-
-[changed.CompanionRepo.x6]
-reason = "The same row as `CompanionRepo.bonus`. This column and the three after it were read for the first time here: `CompanionDB` rows are twelve wide and the model declared eight, so the second bonus went unread on all 175 companions."
-
-[changed.CompanionRepo.x7]
-reason = "The same row as `CompanionRepo.bonus`, and see `CompanionRepo.x6`."
-
 [changed.CompanionRepo.desc2]
 reason = "The same row as `CompanionRepo.bonus`, and see `CompanionRepo.x6`. The fork's build had `Ricecake` as an unreleased placeholder."
 
@@ -409,6 +400,23 @@ reason = "Renamed to `cost`. The fork calls the two cost columns `costA` and `co
 
 [gone.JadeUpgradeRepo.filler2]
 reason = "Renamed to `costMultiplier`, as `JadeUpgradeRepo.filler1`."
+
+[gone.CompanionRepo.x5]
+reason = """Renamed to `tournamentPower`. `_customBlock_Stuff2("PetTournyPOW", row, upgraded)` reads this column when its second argument is anything but 1, which is the game naming it.
+
+The rename matcher pairs columns whose values are identical and these agree on 170 of the 171 joined rows -- the odd one is `Ricecake`, an unreleased placeholder in the fork's build and a real companion in ours, which is the row every other `CompanionRepo` entry here cites. One cell is enough to hide a rename, so it is written down instead."""
+
+[gone.CompanionRepo.x6]
+reason = """Renamed to `upgradeCost`: what Pet Mart+ charges to upgrade the companion to its `+` copy. Nothing in the bundle reads this column by index, so it is named from the shop itself -- five prices read off it agree exactly, Pufferblob 3500, Dedotated Ram 2100, Molti 1400, Bloque 700, Santa Snake 450.
+
+Hidden from the matcher by the same single row as `CompanionRepo.x5`.
+
+This column and the two after it were read for the first time in this project: `CompanionDB` rows are twelve wide and the fork's model declared eight, so the second bonus went unread on all 175 companions."""
+
+[gone.CompanionRepo.x7]
+reason = """Renamed to `tournamentPowerPlus`, the tournament power of the upgraded copy. The same call as `CompanionRepo.x5` reads this column when its second argument is 1, and that argument comes from a field of the owned pet's own record rather than from the table.
+
+Hidden from the matcher by the same single row as `CompanionRepo.x5`, and see `CompanionRepo.x6`."""
 
 [gone.GemShopRepo.itemDisplayName]
 reason = "The fork resolves the purchased item's display name and stores it on the shop row. The item is named by `intId` and `ItemDetailRepo` resolves it; a name stored twice drifts, and the second copy is the one nobody updates."

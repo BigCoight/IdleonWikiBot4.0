@@ -15,9 +15,12 @@ class GemShopRepo(Repository[GemShopItem]):
     and live in `overrides/tables/gem_shop.toml`; a list the file does not name
     leaves the section empty.
 
-    **The empty slots are dropped.** 33 of the 144 are shipped filled in with
-    `NAME_OF_ITEM` and no price, and publishing them puts a row reading
-    "Name Of Item" on the page. `GemShopItem.sold` says which.
+    **Every slot is kept, sold or not.** 35 of the 144 are not purchases -- 33
+    shipped filled in with `NAME_OF_ITEM`, and two more carrying a name and a
+    price but no item -- and `GemShopItem.sold` says which. They are still
+    rows: a consumer that indexes the shop by position needs the grid whole,
+    and the TypeScript export is one. What drops them is whatever is publishing
+    a page for a reader; `core/wiki/data_pages.gem_shop_rows` does.
 
     Built in the grid's own order, so what this holds is the order the shop
     draws.
@@ -47,9 +50,7 @@ class GemShopRepo(Repository[GemShopItem]):
                             f"MTXinfo[{group}][{position}] row {index}: {error}"
                         )
                         continue
-                    if not item.sold:
-                        continue
-                    if not label:
+                    if not label and item.sold:
                         self.version.problem(
                             f"MTXinfo[{group}][{position}] sells "
                             f"{item.shop_name!r} and gem_shop.toml names no "
