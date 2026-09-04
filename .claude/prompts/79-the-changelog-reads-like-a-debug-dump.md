@@ -27,9 +27,11 @@ The page is the specification.
 2. **Hiding must not reach the export.** The maintainer said so directly. It is
    already true structurally -- `core/export/` imports nothing from `core.diff`
    -- so your job is to prove it with a test, not to arrange it.
-3. **Do not hide `reference`.** `scripts.ActorEvents_1._event_KILL` on a page is
-   ugly *because it is wrong*, and it is Task 80's to fix at the source. Hiding
-   it buries a real gap -- decision 22.
+3. **Task 80 has landed since the brief was written.** No source quotes the
+   engine any more and `Drop: w7b9` reads `Drop: Ancientfish`. The sample page in
+   the brief is pre-80: **re-render before believing it.** `reference` is still
+   not yours to hide -- the 696 sources that stay nameless are admitted gaps, and
+   hiding one is decision 22 undone quietly.
 4. **"It changed a lot" is not a reason to hide.** 1,528 rows of `Slab order`
    already collapse into one sentence that says what it collapsed. That is the
    good behaviour, not the bad one.
@@ -91,7 +93,8 @@ BRIEF: .claude/tasks/79-the-changelog-reads-like-a-debug-dump.md
 
 6. EXECUTE, to the standards you read in step 1.
    - **Hiding is a changelog concern and must never touch the export.**
-   - **Do not hide `reference`.** It is wrong at the source and that is Task 80.
+   - **Do not hide `reference`.** Task 80 fixed it at the source; what remains
+     nameless is admitted, and hiding an admission is worse than showing it.
    - **No limit comes back.** No page carries an ellipsis.
    - **A hidden field stays counted** in all four renderers.
    - Files in the tree that are not yours: leave them exactly alone.

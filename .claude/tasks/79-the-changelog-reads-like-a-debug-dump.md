@@ -12,7 +12,8 @@ The evidence is a page the maintainer pasted at `User:BigCoight/sandbox` — one
 `action=query&prop=revisions&rvslots=main` with the client's own user agent
 returns it; a plain `action=raw` is refused with a 403.
 
-**Everything below was measured 2026-09-04. Re-take it.**
+**Everything below was measured 2026-09-04, before Task 80 landed. Re-take it,
+and re-render the page: 80 changed what `Sources` rows say.**
 
 ## The mechanism already exists and is empty
 
@@ -64,9 +65,16 @@ parent's value is the fix the elision fix was standing in for.**
 field, on a public patch note, saying `CodeGrantRepo` to a reader who has never
 heard of one. These are the first two candidates for `Meta.hide`.
 
-**3. `Reference` is an engine symbol.** `scripts.ActorEvents_670._customEvent_OwlStuffz`
-on a wiki page is decision 22's case exactly. **Do not fix that here** — it is
-Task 80's, at the source. Hiding it would bury a real gap.
+**3. `Reference` is an engine symbol — and Task 80 has since fixed this.**
+`scripts.ActorEvents_670._customEvent_OwlStuffz` no longer reaches the export: no
+source quotes the engine, `Drop: w7b9` is now `Drop: Ancientfish`, and sources
+carrying no name at all fell from 5,749 to 696. **Re-render the page before
+believing the sample above** — it was captured before 80 landed, and part of what
+made it unreadable is already gone.
+
+What has not changed is the rule: **`reference` is still not yours to hide.** It
+is an identifier, the model now says so outright, and the 696 that stay nameless
+are admitted gaps. Hiding an admitted gap is decision 22 undone quietly.
 
 ## What is already good, and stays
 
