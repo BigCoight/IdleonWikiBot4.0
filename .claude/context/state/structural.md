@@ -600,3 +600,66 @@ Trapping has **Shiny Critters** and Breeding has **Shiny Mobs**; matching on the
 bare word puts twenty-odd Trapping rows on a Breeding page and the page looks
 more complete for it. The phrases are `shiny mob`, `shiny pet` and `shiny breed`,
 and Shiny Critter Chance is a bonus of its own.
+
+## Where an item comes from (Task 80, 1.20d, 2026-09-04)
+
+Measured against the main checkout's `generated/sections`, since a worktree holds
+almost none of it. Every figure the brief carried held exactly: 1,971 items,
+6,775 sources, 5,749 empty names, 6,500 empty pages, 481 identical duplicates,
+467 `scripts.` references.
+
+**The "further 963" was not further.** 963 is the total of extras over
+`(kind, reference)` groups and 481 of them are the identical ones. The
+genuinely-differing remainder is 482.
+
+### Before and after, by origin
+
+| origin | before | after | nameless before | nameless after | how the rest are named |
+| --- | ---: | ---: | ---: | ---: | --- |
+| `DropTableRepo` | 3,333 | 3,113 | 3,333 | 62 | Monster 3,051 |
+| `EnemyTableRepo` | 1,043 | 1,012 | 1,043 | 13 | Monster 999 |
+| `NpcRepo` | 596 | 593 | 0 | 0 | Row 593 |
+| `CodeGrantRepo` | 571 | 326 | 571 | 326 | Kind 276, Unnamed 50 |
+| `RecipeRepo` | 412 | 410 | 412 | 410 | Kind 410 |
+| `custom_sources.toml` | 305 | 305 | 0 | 0 | Written 305 |
+| `VendorRepo` | 149 | 149 | 149 | 0 | Map 149 |
+| `GemShopRepo` | 125 | 110 | 0 | 0 | Row 110 |
+| `PostOfficeRepo` | 88 | 88 | 88 | 0 | Row 88 |
+| `TaskShopDescRepo` | 42 | 42 | 42 | 0 | World 42 |
+| `FishPoolRepo` | 40 | 28 | 40 | 28 | -- |
+| `SkullShopRepo` | 20 | 10 | 20 | 10 | Kind 10 |
+| `FlurboShopRepo` | 19 | 15 | 19 | 15 | Kind 15 |
+| `AnvilRepo` | 14 | 14 | 14 | 14 | Kind 14 |
+| `WeeklyShopRepo` | 9 | 9 | 9 | 0 | Row 9 |
+| `RefineryCostRepo` | 9 | 9 | 9 | 9 | Kind 9 |
+
+6,775 -> 6,233 sources. Named 4,050 Monster, 800 Row, 305 Written, 149 Map, 42
+World. Nameless 5,749 -> 887, of which **734 never needed a name** (`Kind`) and
+**153 are gaps** (`Unnamed`).
+
+### What is still unnamed, and what each is waiting on
+
+- **75 rows, 5 ids -- drop tables with no monster.** `GrasslandsBoss` 46,
+  `Boss6` 19, `GiantMobzz69` 8, `BirchTree2` 1, `BirchTree3` 1. Waiting on
+  something in the shipped data that names a table rather than a monster; there
+  is nothing today.
+- **50 rows, 24 ids -- purchasable bundles**, `bun_a` to `bun_z`. Waiting on a
+  table of bundle names. `AssetRepo` holds `bun_r.png` and calls it `Unnamed`
+  too, and `CompanionBundleRepo` is a different namespace (`bon_s`).
+- **28 rows, 5 ids -- fishing pools.** `FishSmall`, `FishMed`, `FishBig`,
+  `FishEquinox`, `MotherlodeFISH`. Waiting on anything that names a pool.
+
+### The five machine vocabularies this touched
+
+`MonsterRepo` names 4,050 of the 4,125 drop references. `w7b9` is **Ancientfish**
+and `cropfallEvent1` is **Bort The Cornhusk**; a monster registration key is not
+a mystery, it was simply never looked up.
+
+### `SourceRepo` against `DetDropsRepo`
+
+Every drop row `SourceRepo` holds that survives `DetDropsRepo`'s filter is
+already in `DetDropsRepo`, which holds 1,663 more because it does not restrict
+itself to item drops. The overlap is deliberate: `DetDropsRepo` is what the
+wiki's `detdrops` table renders and carries `DropRoute`; `SourceRepo` is the
+whole answer to *where does this come from* across thirteen routes. The 129 rows
+they disagree about are `ignored_enemies`, applied there and not here.
