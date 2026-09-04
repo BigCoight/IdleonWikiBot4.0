@@ -1204,3 +1204,22 @@ and the four that did not were the new items -- so the page announcing an item
 nobody has drawn is exactly where an editor should be told. Asking the wiki at
 render time which files exist was rejected: it puts a network call in the path
 that writes pages, on a wiki this application has twice taken down.
+
+## A one-sided row does not write the name its heading already carries
+
+Every renderer names the row above its fields, so a `Display name` line beneath
+says the same words twice -- the same fault as a container line printing the
+JSON its own children then repeat, one level up. The field the row is named by
+is left out of a row that arrived or vanished whole, and **not counted**: it is
+not hidden, it is shown, immediately above.
+
+**The key is written and stays written.** The wiki's heading carries the name
+alone, and two rows in one patch can share one: `Singed Nametag` arrived twice
+on 1.20b -> 1.20c, as `EquipmentNametag42` and `EquipmentNametagReplica42`, and
+without the key that page prints two identical headings with nothing to tell
+them apart. The other three renderers put both in the heading and would not have
+needed it, which is exactly the kind of difference that makes this a rule about
+the field list rather than about one renderer.
+
+**Only a one-sided row.** When the game renames something, that is the news and
+both sides are worth reading, so it goes down the comparison path untouched.

@@ -7,7 +7,15 @@ renderer: false
 - A changelog page stops printing fields written for us. `Meta.hide` was
   declared, wired into all four renderers and empty; `Source` and `Asset` now
   declare theirs, each entry with its reason. On 1.19b -> 1.20 a patch's field
-  lines fall from **9,268 to 6,020** and its pages from 10,932 lines to 7,312.
+  lines fall from **9,268 to 5,753** and its pages from 10,932 lines to 7,045.
+- **A row that arrived or vanished whole no longer repeats its own heading.**
+  Every renderer already names it -- the wiki as the row's own line, the other
+  three as `Aegean Coral  (Coral5)` -- so the `Display name` line under it said
+  the same words a second time. That is the container-line fault one level up,
+  and it is *shown* rather than hidden, so nothing is owed a count. The row's
+  **key** still prints: the wiki's heading carries only the name, and `Singed
+  Nametag` arrived twice on one page as `EquipmentNametag42` and
+  `EquipmentNametagReplica42`.
 - **`Meta.hide` is declared by the model that owns the field, and reaches
   wherever that model is held.** `Source` says which of its fields a changelog
   leaves out, and that answer binds on `SourceRepo`'s own rows and on the
