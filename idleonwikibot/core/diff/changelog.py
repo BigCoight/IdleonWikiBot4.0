@@ -473,17 +473,17 @@ def _worth_printing(value: Any) -> bool:
     """Whether printing a value on a one-sided row says anything.
 
     A row that arrived or vanished whole has no comparison to make, so what is
-    written is what the row *is*. A null, an empty string and an empty container
-    are not part of what it is -- and neither is a **false boolean**, which on
-    such a row is the absence of a property rather than a fact about it.
-    ``Runtime: false`` on a source nobody chose at run time is a line that
-    reports nothing. A ``true`` still prints, because that is a fact, and a
-    genuine true-to-false change is a comparison and goes down another path
-    entirely.
+    written is what the row *is* -- and a value the game left at nothing is not
+    part of what it is. A null, an empty string, an empty container, a false
+    flag and a **zero** all say the same thing: the row has no such property.
+    A new nametag was eight lines of ``strength: 0``, ``agility: 0``,
+    ``wisdom: 0`` before its two real bonuses.
+
+    **Only on a one-sided row.** A field that really moved to zero is a
+    comparison -- ``50 -> 0`` is the whole news of a nerf -- and it goes down
+    another path, where both sides are written whatever they are.
     """
-    if value is None or value is False:
-        return False
-    return value not in ("", [], {})
+    return bool(value)
 
 
 def _value_lines(

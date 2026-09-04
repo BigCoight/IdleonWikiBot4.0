@@ -175,19 +175,33 @@ def test_the_count_reaches_the_wikitext_page() -> None:
     [
         (True, True),
         (False, False),
-        (0, True),
+        (0, False),
+        (0.0, False),
+        (1, True),
         ("", False),
         ([], False),
         ({}, False),
         (None, False),
         ("Drop", True),
+        ("0", True),
     ],
 )
 def test_what_a_one_sided_row_bothers_to_say(value: Any, printed: bool) -> None:
-    # A row that arrived whole has no comparison to make, so it says what it is.
-    # `false` is not part of what it is -- but `0` is a number somebody chose,
-    # and dropping it because Python calls it falsy would lose a real value.
+    # A row that arrived whole has no comparison to make, so it says what it
+    # *is*, and a value the game left at nothing is not part of what it is. A
+    # new nametag was eight lines of `strength: 0` before its two real bonuses.
+    # A string is a value somebody wrote, `"0"` included.
     assert changelog._worth_printing(value) is printed
+
+
+def test_a_field_that_really_moved_to_zero_is_still_a_change() -> None:
+    # The other half, and the one that would be a silent loss: a stat nerfed to
+    # nothing is the whole news of the patch it happens in. Only a row with no
+    # other side reaches `_worth_printing` at all.
+    style = style_of_model(ItemSources, "Source")
+    del style
+    lines = changelog._value_lines("Weapon power", 50, 0, limit=None)
+    assert [(one.before, one.after) for one in lines] == [("50", "0")]
 
 
 def test_a_false_flag_does_not_take_a_line_on_a_new_row() -> None:

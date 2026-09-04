@@ -288,7 +288,7 @@ def style_of(repo: type[Repository[Any]]) -> RowStyle:
     model = repo.model_class()
     return replace(
         style_of_model(model, title_of(repo.__name__, model.__name__), repo.category),
-        names_items=repo.names_from is NameSource.ITEM,
+        names_items=repo.key_namespace() is NameSource.ITEM,
     )
 
 

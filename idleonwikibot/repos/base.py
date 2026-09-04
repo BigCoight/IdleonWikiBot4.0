@@ -82,6 +82,18 @@ class Repository[T: Model](ABC):
     #: resolve their own names.
     names_from: typing.ClassVar[NameSource | None] = None
 
+    #: Which namespace this repository's keys are in, where that is *not* the
+    #: same question as where its display names come from.
+    #:
+    #: `names_from` answers both at once and overwrites ``display_name`` from
+    #: the shipped table, which is wrong for a repository that resolves its own:
+    #: `SpecificItemRepo` is the answer to take where it and `ItemDetailRepo`
+    #: disagree, on 280 rows, and setting `names_from` there would replace all
+    #: 280 with the other repository's. So the fact a renderer wants -- *these
+    #: keys are item ids* -- is declared on its own, and :meth:`key_namespace`
+    #: is what to ask. Leave unset where `names_from` already says it.
+    keys_are: typing.ClassVar[NameSource | None] = None
+
     #: Where this repository's rows sit inside its section, when they are not the
     #: section's own entries. ``(18, ",")`` reads as *element 18, split on
     #: commas*, which is where ``BigFishBonusRepo`` finds its rows inside the
@@ -233,6 +245,16 @@ class Repository[T: Model](ABC):
         value.display_name = ShippedNames.for_version(self.version).get(  # type: ignore[attr-defined]
             self.names_from, key
         )
+
+    @classmethod
+    def key_namespace(cls) -> NameSource | None:
+        """Which of the game's namespaces this repository's keys live in.
+
+        However it was declared. A repository that resolves its own names says
+        so with :attr:`keys_are`; one that takes them from the shipped table has
+        already said it with :attr:`names_from`.
+        """
+        return cls.keys_are or cls.names_from
 
     def is_placeholder(self, key: str, value: T) -> bool:
         """Whether this entry is padding rather than content.

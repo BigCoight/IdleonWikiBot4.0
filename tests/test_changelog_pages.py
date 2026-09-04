@@ -18,6 +18,7 @@ from idleonwikibot.core.diff.presentation import (
 from idleonwikibot.core.wiki import changes
 from idleonwikibot.models.base import Model, column
 from idleonwikibot.models.types import DisplayText, Numeric
+from idleonwikibot.repos.names import NameSource
 
 CARDS = "Cards/CardRepo"
 
@@ -793,12 +794,24 @@ def test_a_row_the_game_names_nothing_keeps_its_key_undecorated() -> None:
 def test_which_repositories_draw_their_rows_as_items_is_declared() -> None:
     assert style_for("SourceRepo").names_items
     assert style_for("RecipeRepo").names_items
-    # `SpecificItemRepo` holds items and declares no `names_from`, so it is not
-    # drawn as one. That is the derivation refusing to guess rather than a bug
-    # here: the day it declares one, its page gains pictures and nothing else.
-    assert not style_for("SpecificItemRepo").names_items
+    # Keyed by item names while resolving its own: `names_from` there would
+    # overwrite the 280 display names it is the answer for, so it declares
+    # `keys_are` instead and the renderer asks `key_namespace()`.
+    assert style_for("SpecificItemRepo").names_items
+    assert style_for("ItemDetailRepo").names_items
     assert not style_for("EnemyRepo").names_items
     assert not style_for("MapRepo").names_items
+
+
+def test_saying_the_keys_are_items_does_not_resolve_any_name() -> None:
+    # The two questions are separate on purpose. `SpecificItemRepo` is the
+    # answer to take where it and `ItemDetailRepo` disagree on a display name,
+    # and asking it to resolve names would replace all 280 of those with the
+    # other repository's.
+    from idleonwikibot.repos.item.specific_item_repo import SpecificItemRepo
+
+    assert SpecificItemRepo.names_from is None
+    assert SpecificItemRepo.key_namespace() is NameSource.ITEM
 
 
 def test_a_collapse_line_is_never_drawn_as_an_item() -> None:
