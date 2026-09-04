@@ -51,7 +51,12 @@ from idleonwikibot.repos.misc.skull_shop_repo import SkullShopRepo
 from idleonwikibot.repos.misc.task_shop_desc_repo import TaskShopDescRepo
 from idleonwikibot.repos.names import NameSource
 from idleonwikibot.repos.npc.npc_repo import NpcRepo
-from idleonwikibot.repos.overrides import load, placeholder_names, worlds
+from idleonwikibot.repos.overrides import (
+    code_grant_names,
+    load,
+    placeholder_names,
+    worlds,
+)
 from idleonwikibot.repos.weeklyboss.weekly_shop_repo import WeeklyShopRepo
 from idleonwikibot.repos.world2.fish_pool_repo import FishPoolRepo
 from idleonwikibot.repos.world2.post_office_repo import PostOfficeRepo
@@ -73,6 +78,19 @@ CUSTOM_ORIGIN = "overrides/tables/custom_sources.toml"
 #: rather than one item, which the item join drops for the same reason a computed
 #: drop argument is refused.
 WEEKLY_ITEMS = "Items"
+
+#: How the bundle names an actor type's own behaviour and a map's own behaviour.
+#: The number in each is an id one of the game's own tables gives a name to -- a
+#: resource id in the first, a scene id in the second -- which is what makes a
+#: handler nameable at all.
+ACTOR_PREFIX = "scripts.ActorEvents_"
+SCENE_PREFIX = "scripts.SceneEvents_"
+
+#: Stencyl's own numbered tables, packed beside the bundle. Absent where a
+#: capture had no asset blob to read them out of, which costs the handler names
+#: and nothing else.
+RESOURCES_SECTION = "_resources"
+SCENES_SECTION = "_scenes"
 
 
 class SourceRepo(Repository[ItemSources]):
@@ -183,6 +201,69 @@ class SourceRepo(Repository[ItemSources]):
         if 0 <= shop < len(names):
             return names[shop], SourceNamedBy.World
         return "", SourceNamedBy.Unnamed
+
+    def _table(self, section: str) -> dict[int, str]:
+        """One of Stencyl's numbered tables, as id to name.
+
+        Empty where the capture had no packed asset blob to read it out of. That
+        costs the handler names and nothing else, so it is not an error -- a
+        bundle handed over on its own has no blob beside it.
+        """
+        if not self.version.has_section(section):
+            return {}
+        return {
+            int(row["id"]): str(row.get("name") or "")
+            for row in self.version.section(section)
+            if row.get("id") is not None
+        }
+
+    def _handler_names(self) -> dict[str, tuple[str, SourceNamedBy]]:
+        """Every handler this build can name, and how each name was arrived at.
+
+        Two routes, and neither shows the handler itself. A person's entry in
+        `overrides/names/code_grants.toml` says what a handler is; a scene
+        handler numbers a map, and the game's own scene and map tables spell that
+        out without anybody's help.
+
+        **A written entry carries the name Stencyl's table gave its number, and
+        that is checked here.** The number is the identity and the name is the
+        evidence, so an entry whose evidence no longer matches is describing
+        something else: it is dropped with a problem recorded, never carried.
+        Where the table is absent there is nothing to check against and the entry
+        stands, for the reason :meth:`_table` gives.
+        """
+        actors = self._table(RESOURCES_SECTION)
+        scenes = self._table(SCENES_SECTION)
+        resolved: dict[str, tuple[str, SourceNamedBy]] = {}
+        for one in code_grant_names().values():
+            table = scenes if one.handler.startswith(SCENE_PREFIX) else actors
+            number = _numbered(one.handler)
+            shipped = table.get(number) if number is not None else None
+            if shipped is not None and shipped != one.actor:
+                self.version.problem(
+                    f"overrides/names/code_grants.toml calls {one.handler} "
+                    f"{one.actor!r}; the game's table now names that number "
+                    f"{shipped!r}, so the entry describes something else"
+                )
+                continue
+            resolved[one.handler] = (one.name, SourceNamedBy.Handler)
+        for reference in self._references():
+            if reference in resolved or not reference.startswith(SCENE_PREFIX):
+                continue
+            number = _numbered(reference)
+            internal = scenes.get(number, "") if number is not None else ""
+            row = self.maps.get(internal) if internal else None
+            if row is not None:
+                resolved[reference] = (str(row.name), SourceNamedBy.Scene)
+        return resolved
+
+    def _references(self) -> set[str]:
+        """Every handler `CodeGrantRepo` records, once each."""
+        return {
+            str(grant.reference)
+            for entry in self.code.as_list
+            for grant in entry.grants
+        }
 
     # ------------------------------------------------------------------
     # Routes
@@ -345,26 +426,31 @@ class SourceRepo(Repository[ItemSources]):
         of a purchasable bundle and takes the bundle's id as its reference;
         everything else is `Code`.
 
-        **A `Code` source carries no reference.** The handler it was compiled
-        into -- ``scripts.ActorEvents_1._event_KILL`` -- is a symbol, and a
-        reader told that is where a Femur comes from has been given a worse
-        answer than "the game's code". `CodeGrantRepo` records the handler
-        against the same item, so the claim is still followed back in one hop,
-        and ``origin`` says which repository to open.
+        **A `Code` source never carries the handler.** The symbol it was compiled
+        into -- ``scripts.ActorEvents_1._event_KILL`` -- tells a reader nothing
+        they can act on, so what is shown is what somebody worked the handler out
+        to be: "Dungeons", "Trapping", "Killing a monster". `CodeGrantRepo` keeps
+        the symbol against the same item, so the claim is still followed back in
+        one hop, and ``origin`` says which repository to open.
 
-        A bundle's id is the game's own and is kept, unnamed: nothing in the
-        shipped data says what `bun_r` is, its own artwork included.
+        A handler nobody has established stays nameless and is counted. A
+        bundle's id is not the same thing as a handler: ``bun_r`` is the game's
+        own name for something it sells, so it is kept, unnamed, because nothing
+        in the shipped data says what it holds -- its own artwork included.
         """
+        names = self._handler_names()
         for entry in self.code.as_list:
             for grant in entry.grants:
                 bundle = str(grant.bundle) if grant.bundle else ""
+                name, named_by = names.get(
+                    str(grant.reference), ("", SourceNamedBy.Unnamed)
+                )
                 found[str(entry.item)].append(
                     Source(
                         kind=SourceKind.Bundle if bundle else SourceKind.Code,
                         reference=bundle,
-                        named_by=(
-                            SourceNamedBy.Unnamed if bundle else SourceNamedBy.Kind
-                        ),
+                        name="" if bundle else name,
+                        named_by=SourceNamedBy.Unnamed if bundle else named_by,
                         origin="CodeGrantRepo",
                         quantity=grant.quantity,
                         runtime=grant.runtime,
@@ -509,6 +595,20 @@ class SourceRepo(Repository[ItemSources]):
                         page=str(entry.get("page", "")),
                     )
                 )
+
+
+def _numbered(handler: str) -> int | None:
+    """The id in ``scripts.ActorEvents_124._customBlock_dungeonKill``, or None.
+
+    Split on the two separators rather than matched with an expression. The shape
+    is a known prefix, digits and a dot, and a pattern written against the game's
+    own symbols is what the tree-sitter rule exists to keep out of this codebase.
+    """
+    for prefix in (ACTOR_PREFIX, SCENE_PREFIX):
+        if handler.startswith(prefix):
+            number = handler[len(prefix) :].split(".", 1)[0]
+            return int(number) if number.isdigit() else None
+    return None
 
 
 def _unique(sources: list[Source]) -> list[Source]:

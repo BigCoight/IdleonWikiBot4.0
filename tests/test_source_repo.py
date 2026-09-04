@@ -18,10 +18,34 @@ from idleonwikibot.models.enums.component_kind import ComponentKind
 from idleonwikibot.models.enums.source_kind import SourceKind
 from idleonwikibot.models.enums.source_named_by import SourceNamedBy
 from idleonwikibot.models.item.source import Source
-from idleonwikibot.repos.item.source_repo import SourceRepo, _unique
+from idleonwikibot.repos.base import Loader
+from idleonwikibot.repos.item.code_grant_repo import CodeGrantRepo
+from idleonwikibot.repos.item.source_repo import SourceRepo, _numbered, _unique
 from idleonwikibot.repos.misc.task_shop_desc_repo import TaskShopDescRepo
-from idleonwikibot.repos.overrides import worlds
+from idleonwikibot.repos.overrides import code_grant_names, worlds
 from idleonwikibot.repos.version import Version
+
+
+class _Version:
+    """A build, as much of one as the naming routes here ever touch.
+
+    ``sections`` holds the numbered tables the handler route checks its evidence
+    against. Leaving it empty is the case of a capture with no packed asset blob,
+    where there is nothing to check and a written entry stands.
+    """
+
+    def __init__(self, sections: dict[str, list[dict[str, Any]]] | None = None) -> None:
+        self.sections = sections or {}
+        self.problems: list[str] = []
+
+    def has_section(self, name: str) -> bool:
+        return name in self.sections
+
+    def section(self, name: str) -> list[dict[str, Any]]:
+        return self.sections[name]
+
+    def problem(self, message: str) -> None:
+        self.problems.append(message)
 
 
 class _Rows:
@@ -52,6 +76,7 @@ def _repo() -> SourceRepo:
     and a route that stops running produces none.
     """
     repo = SourceRepo.__new__(SourceRepo)
+    repo.version = _Version()  # type: ignore[assignment]
     repo.enemies = _Rows(  # type: ignore[assignment]
         {"mushG": SimpleNamespace(monster="mushG", drops=[_drop("Copper")])}
     )
@@ -256,8 +281,145 @@ def test_a_code_source_carries_no_engine_symbol() -> None:
     written = _run("_code")
     assert written[0].reference == ""
     assert written[0].kind is SourceKind.Code
-    assert written[0].named_by is SourceNamedBy.Kind
-    assert written[0].render() == "Code"
+
+
+def test_a_handler_somebody_has_read_is_named_in_a_players_words() -> None:
+    # The point of the override. `scripts.ActorEvents_1._event_KILL` sits on the
+    # actor type the game calls `Monster` and fires on `KILL`, so a person wrote
+    # down what it is. The symbol still never reaches the source.
+    written = _run("_code")[0]
+    assert written.name == "Killing a monster"
+    assert written.named_by is SourceNamedBy.Handler
+    assert written.render() == "Code: Killing a monster"
+    assert "scripts." not in written.reference
+
+
+def test_a_handler_nobody_has_read_is_an_admitted_gap() -> None:
+    # Not `Kind`. A recipe never needed a name; an unread handler is a name
+    # nobody has worked out yet, and a count that merges the two says nothing.
+    repo = _repo()
+    repo.code = _Rows(  # type: ignore[assignment]
+        {
+            "Cash": SimpleNamespace(
+                item="Cash",
+                grants=[
+                    SimpleNamespace(
+                        reference="scripts.ActorEvents_498.init",
+                        bundle="",
+                        quantity=1,
+                        runtime=False,
+                    )
+                ],
+            )
+        }
+    )
+    found = _DefaultDict()
+    repo._code(found)
+    written = found["Cash"][0]
+    assert written.name == ""
+    assert written.named_by is SourceNamedBy.Unnamed
+    assert written.render() == "Code"
+
+
+def test_an_entry_whose_evidence_moved_is_dropped_and_reported() -> None:
+    # The number in the handler is the identity and the actor name is the
+    # evidence. If the game renumbers, an entry written against the old numbering
+    # names something else -- so it is refused and said out loud, rather than
+    # quietly putting "Killing a monster" on whatever now sits at that id.
+    repo = _repo()
+    version = _Version({"_resources": [{"id": 1, "name": "SomethingElse"}]})
+    repo.version = version  # type: ignore[assignment]
+    found = _DefaultDict()
+    repo._code(found)
+    written = found["Bone0"][0]
+    assert written.name == ""
+    assert written.named_by is SourceNamedBy.Unnamed
+    assert any("ActorEvents_1._event_KILL" in one for one in version.problems)
+
+
+def test_a_scene_handler_is_named_by_the_map_it_runs_in() -> None:
+    # `scripts.SceneEvents_<n>` numbers a map, and the game's own scene and map
+    # tables spell that out. No entry in the override is needed or wanted.
+    repo = _repo()
+    repo.version = _Version(  # type: ignore[assignment]
+        {"_scenes": [{"id": 27, "name": "ForestB"}]}
+    )
+    repo.maps = _Rows(  # type: ignore[assignment]
+        {"ForestB": SimpleNamespace(id=27, name="Shifty Sandbox")}
+    )
+    repo.code = _Rows(  # type: ignore[assignment]
+        {
+            "Key1": SimpleNamespace(
+                item="Key1",
+                grants=[
+                    SimpleNamespace(
+                        reference="scripts.SceneEvents_27._event_KeyDrop",
+                        bundle="",
+                        quantity=1,
+                        runtime=False,
+                    )
+                ],
+            )
+        }
+    )
+    found = _DefaultDict()
+    repo._code(found)
+    written = found["Key1"][0]
+    assert written.name == "Shifty Sandbox"
+    assert written.named_by is SourceNamedBy.Scene
+
+
+@pytest.mark.parametrize(
+    ("handler", "expected"),
+    [
+        ("scripts.ActorEvents_124._customBlock_dungeonKill", 124),
+        ("scripts.SceneEvents_27._event_KeyDrop", 27),
+        ("scripts.Design_23_23_EveryScene.init", None),
+        ("scripts.ActorEvents_x._event_1", None),
+    ],
+)
+def test_the_number_in_a_handler_is_read_off_its_prefix(
+    handler: str, expected: int | None
+) -> None:
+    assert _numbered(handler) == expected
+
+
+def test_every_named_handler_still_says_what_the_game_says_it_is(
+    extracted: Callable[[str], Version]
+) -> None:
+    # The evidence check, run against a real build rather than a stub. An entry
+    # here names a number, and the name beside it is what Stencyl's table called
+    # that number when a person wrote the entry down. If the game ever renumbers,
+    # this is what says so before a wrong name reaches a page.
+    version = extracted("1.20d")
+    actors = {
+        int(row["id"]): str(row.get("name") or "")
+        for row in version.section("_resources")
+    }
+    scenes = {
+        int(row["id"]): str(row.get("name") or "")
+        for row in version.section("_scenes")
+    }
+    for one in code_grant_names().values():
+        table = scenes if one.handler.startswith("scripts.SceneEvents_") else actors
+        number = _numbered(one.handler)
+        assert number is not None, one.handler
+        assert table.get(number) == one.actor, one.handler
+
+
+def test_every_named_handler_is_one_the_game_still_compiles(
+    extracted: Callable[[str], Version]
+) -> None:
+    # An entry for a handler nothing grants from is dead weight that reads as
+    # coverage. The file is a classification of what `CodeGrantRepo` found, so
+    # every entry has to still be found.
+    version = extracted("1.20d")
+    grants = Loader.for_version(version).get(CodeGrantRepo)
+    seen = {
+        str(grant.reference) for entry in grants.as_list for grant in entry.grants
+    }
+    for handler in code_grant_names():
+        assert handler in seen, handler
 
 
 def test_a_bundle_keeps_the_id_the_game_gave_it() -> None:

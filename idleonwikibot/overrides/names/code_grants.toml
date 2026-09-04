@@ -1,0 +1,153 @@
+# What a handler in the game's code actually is, in words a player uses.
+#
+# `CodeGrantRepo` finds items handed out by the game's own code, where no table
+# describes the route, and records the Stencyl handler each call is compiled
+# into -- `scripts.ActorEvents_124._customBlock_dungeonKill`. That is a symbol
+# and not a name: told it, a reader learns nothing they could act on, and
+# `SourceRepo` therefore refuses to export it. This file is where a person says
+# what the handler is, so the source can say something instead of nothing.
+#
+# ## What an entry needs
+#
+#   handler   the full reference, exactly as `CodeGrantRepo` records it.
+#   actor     the name Stencyl's own resource table gives the number in that
+#             reference, at the build the entry was written on. **Checked on
+#             every load.** The number is the identity and the name is the
+#             evidence: measured across 1.10 to 1.20d, 543 of the 683 resource
+#             ids present in both keep their name and not one is renamed -- the
+#             140 that change go from blank or a compiler stub (`T`, `Y`, `2a`)
+#             to a real name, which is the developer naming something that was
+#             never named. A mismatch here means that stopped being true, and it
+#             is reported rather than silently carried.
+#   name      what to show. A player's words, not the engine's.
+#   reason    the evidence. Three kinds are accepted and the entry says which:
+#             the event's own name, the items the handler grants, and the body
+#             of the handler read out of the bundle. **Two agreeing is the bar.**
+#
+# ## What is deliberately not here
+#
+# Handlers whose subject nobody has established. `PixelHelperz10.init` grants
+# Cash and a Common RNG Item; `ActorEvents_510._event_EZAccessClick` grants three
+# dungeon keys and a colosseum ticket from inside the auto-loot menu; twelve
+# cosmetics arrive from `Design_23_23_EveryScene._event_MultiplayerCheck` and
+# nothing says what buys them. Those keep an empty name and are counted as gaps.
+# **An admitted gap beats an invented name**, and a handler this file names
+# wrongly is worse than one it leaves alone, because the wrong name reaches a
+# page and reads as an answer.
+#
+# A scene handler needs no entry. `scripts.SceneEvents_<n>` numbers a map, and
+# the game's own scene and map tables spell that out without anybody's help.
+#
+# Evidence read on the installed bundle `84cff975ded2`, 2026-09-04, and on the
+# 1.20d export.
+#
+# WRITTEN BY CODE: no. Nothing in this project writes this file; a
+# regeneration cannot touch what you type here.
+
+[[handler]]
+handler = "scripts.ActorEvents_124._customBlock_dungeonKill"
+actor = "StatManager2"
+name = "Dungeons"
+reason = "the event names the dungeon, and the 42 items it reaches are the dungeon's own -- Dungeon Credits, Dungeon Credits Flurbo Edition, Loot Dice, Buried Treasure, Eldritch Ripcage"
+
+[[handler]]
+handler = "scripts.ActorEvents_623._event_2"
+actor = "PixelHelperz14"
+name = "The weekly boss's shop"
+reason = "the handler's body calls `_customEvent_weeklyStuffs` and moves `_UIinventory14`, so the actor is the weekly panel; the 49 items are the statue family, which is the row `WeeklyShopRepo` records as `Statues` and cannot expand into members"
+
+[[handler]]
+handler = "scripts.ActorEvents_623._event_Released"
+actor = "PixelHelperz14"
+name = "The weekly boss's shop"
+reason = "the same actor and the same panel as the entry above; the eight items are stamps and a nametag, which is the other half of what that shop sells"
+
+[[handler]]
+handler = "scripts.ActorEvents_1._event_KILL"
+actor = "Monster"
+name = "Killing a monster"
+reason = "the actor type is `Monster` and the event is `KILL`; nothing narrower is claimed, because the handler is on the monster type itself rather than on any one monster"
+
+[[handler]]
+handler = "scripts.ActorEvents_124._customBlock_MonsterKill"
+actor = "StatManager2"
+name = "Killing a monster"
+reason = "the event names it, and the items are the ones that fall from any kill rather than from a named table -- the marbles, a Rift Tear, a Signed Contract"
+
+[[handler]]
+handler = "scripts.ActorEvents_340._customEvent_TrapStuff"
+actor = "PixelHelper8"
+name = "Trapping"
+reason = "the event names it, and all eight items are Souls, which is what trapping gives and nothing else does"
+
+[[handler]]
+handler = "scripts.ActorEvents_340._event_4"
+actor = "PixelHelper8"
+name = "Trapping"
+reason = "the same actor as the entry above, reaching the same eight Souls"
+
+[[handler]]
+handler = "scripts.ActorEvents_93._customEvent_ChatSend"
+actor = "ChatBubble"
+name = "A chat command"
+reason = "the actor is the chat bubble and the event is sending a message; the items are the time candies and gems the commands hand over"
+
+[[handler]]
+handler = "scripts.ActorEvents_91._event_Updating2"
+actor = "Nametag"
+name = "A chat command"
+reason = "the handler's body reads `_ChatBubbleText` and acts when it changes, so it is the chat route despite sitting on the nametag actor; it reaches the same gems and time candies"
+
+[[handler]]
+handler = "scripts.ActorEvents_189._customBlock_QuestStarted"
+actor = "StatManager3"
+name = "Starting a quest"
+reason = "the event names it, and the items are what an NPC hands over as a quest opens -- the three recipe tiers, a Broken Mic, a Forest Villas Flyer Thingy"
+
+[[handler]]
+handler = "scripts.ActorEvents_232._customEvent_AlchShopPurchase"
+actor = "PixelHelper6"
+name = "The alchemy shop"
+reason = "the event names the purchase, and the items are alchemy's own -- Dense Water, Distilled Water, a Small Experience Balloon"
+
+[[handler]]
+handler = "scripts.ActorEvents_498._customEvent_Dungeon2Event"
+actor = "PixelHelperz10"
+name = "Dungeons"
+reason = "the event names the dungeon"
+
+[[handler]]
+handler = "scripts.ActorEvents_498._customEvent_Dungeon3EventsA"
+actor = "PixelHelperz10"
+name = "Dungeons"
+reason = "the event names the dungeon, and the item is the Ice Dollar"
+
+[[handler]]
+handler = "scripts.ActorEvents_498._customEvent_DungeonStuffs2"
+actor = "PixelHelperz10"
+name = "Dungeons"
+reason = "the event names the dungeon, and the three items are the weapon, armor and jewelry enhancers a dungeon run pays out"
+
+[[handler]]
+handler = "scripts.ActorEvents_345._customBlock_DungAction"
+actor = "StatManager5"
+name = "Dungeons"
+reason = "the event names the dungeon, and the three items are the logs and ore a dungeon's own resource nodes give"
+
+[[handler]]
+handler = "scripts.ActorEvents_713._customEvent_SpelunkStuff"
+actor = "PixelHelperz16"
+name = "Spelunking"
+reason = "the event names it, and the three items are a Blinding Lantern, a Spirit Offering and a Strange Gold Piece"
+
+[[handler]]
+handler = "scripts.ActorEvents_670._customEvent_CavernStuffz3"
+actor = "PixelHelperz15"
+name = "The caverns"
+reason = "the event names the cavern, and the one item is the Blinding Lantern the caverns are entered with"
+
+[[handler]]
+handler = "scripts.SceneEvents_46._event_Updating"
+actor = "GemShop"
+name = "The gem shop"
+reason = "a scene handler whose scene the game names `GemShop`, which `MapNameRepo` has no row for because it is a menu rather than a map; the twelve items are gem shop cosmetics"

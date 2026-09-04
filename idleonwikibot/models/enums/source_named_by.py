@@ -26,6 +26,14 @@ class SourceNamedBy(StrEnum):
     #: The reference is a task shop's position and the shop's own lines name the
     #: world it belongs to, in the order the world list holds.
     World = "World"
+    #: The grant is compiled into a *map's* own behaviour, and the game's scene
+    #: and map tables spell that map out. Derived, like :attr:`Map`, from a
+    #: number the game itself gives a name to.
+    Scene = "Scene"
+    #: A person read the handler the grant is compiled into and said what it is.
+    #: The handler's own text is never shown: it is a symbol, and this is the
+    #: only route by which one becomes something a reader can act on.
+    Handler = "Handler"
     #: The row the source was read from spells the name out itself -- a quest's
     #: title, a gem shop entry's heading, a post office box's own name.
     Row = "Row"
