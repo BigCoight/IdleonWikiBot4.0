@@ -272,3 +272,47 @@ def test_no_page_carries_an_ellipsis_when_nothing_limits_a_value() -> None:
     lines, _ = _lines(style, body)
     drawn = "".join(changes._field(one, 1) for one in lines)
     assert "…" not in drawn
+
+
+# ----------------------------------------------------------------------
+# no page carries JSON, at any depth
+
+
+def test_a_container_inside_a_field_is_opened_too() -> None:
+    # `{"id": 0, "name": "Drawing", "order": 2, ...}` reached a page: a map
+    # layer written as JSON because the fields of a row that arrived whole were
+    # opened once and no further. A value a reader cannot use is not a shorter
+    # way of saying it.
+    style = style_of_model(ItemSources, "Source")
+    del style
+    lines = changelog._fields_of(
+        {"layers": {"Drawing": {"id": 3, "kind": "MbsInteractiveLayer"}}},
+        gone=False,
+        limit=None,
+    )
+    (layers,) = lines
+    (drawing,) = layers.inside
+    assert drawing.label == "Drawing"
+    assert [one.label for one in drawing.inside] == ["Id", "Kind"]
+
+
+def test_a_list_of_objects_inside_a_field_opens_into_its_elements() -> None:
+    lines = changelog._fields_of(
+        {"drops": [{"item": "COIN", "chance": 1e-07}]}, gone=False, limit=None
+    )
+    (drops,) = lines
+    (first,) = drops.inside
+    assert first.label == "[0]"
+    # And the number inside it is written positionally, like every other.
+    assert [(one.label, one.after) for one in first.inside] == [
+        ("Item", "COIN"),
+        ("Chance", "0.0000001"),
+    ]
+
+
+def test_a_list_of_scalars_inside_a_field_is_not_opened_twice() -> None:
+    # `_numbered` has already written it on the line itself.
+    lines = changelog._fields_of({"chances": [1, 2]}, gone=False, limit=None)
+    (chances,) = lines
+    assert chances.after == "1) 1 \u00b7 2) 2"
+    assert chances.inside == ()

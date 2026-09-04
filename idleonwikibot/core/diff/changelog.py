@@ -594,9 +594,11 @@ def _one_sided(
     list both captures have, and the whole `Sources` list arriving at once --
     and the second is the one that reaches a page as JSON when nothing opens it.
 
-    **No further than that.** Those fields are the deepest thing the archive
-    holds (see :data:`VALUE_DEPTH`), and a container among them keeps its own
-    value rather than being opened again.
+    **A container among those fields is opened too**, to whatever depth it goes.
+    Stopping wrote a map layer as `{"id": 0, "name": "Drawing", "order": 2, ...}`
+    and an enemy's drops as a line of JSON with a `1e-07` inside it that nothing
+    formatted -- 33 lines across three pages, and the only JSON left anywhere.
+    A value a reader cannot use is not a shorter way of saying it.
 
     Each carries its bare field name, not the path: it is *inside* the line
     above it, which already spells the path out, and a renderer that draws
@@ -638,10 +640,25 @@ def _fields_of(
             label=words(key),
             before=_short(body[key], limit) if gone else ABSENT,
             after=ABSENT if gone else _short(body[key], limit),
+            inside=_opened(body[key], gone, limit, here.held(key)),
         )
         for key in body
         if _worth_printing(body[key]) and not here.skip(key)
     )
+
+
+def _opened(value: Any, gone: bool, limit: int | None, within: _Within) -> tuple[FieldLine, ...]:
+    """One field's value as the things inside it, or nothing where it is one value.
+
+    A dict opens into its fields and a list of objects into its elements. A list
+    of scalars opens into nothing, because :func:`_numbered` has already written
+    it on the line itself, and opening it as well would print it twice.
+    """
+    if isinstance(value, dict):
+        return _fields_of(value, gone, limit, within)
+    if isinstance(value, list) and not _scalars(value):
+        return _one_sided_list(value, gone, limit, within)
+    return ()
 
 
 def _one_sided_list(
@@ -670,7 +687,7 @@ def _one_sided_list(
             label=f"[{index}]",
             before=_short(one, limit) if gone else ABSENT,
             after=ABSENT if gone else _short(one, limit),
-            inside=_fields_of(one, gone, limit, here) if isinstance(one, dict) else (),
+            inside=_opened(one, gone, limit, here),
         )
         for index, one in enumerate(elements)
     )
