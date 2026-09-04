@@ -1013,3 +1013,115 @@ copy of the export taken before the move.
   three in tests. The other sixteen mentions are prose in docstrings and one
   import name. It is one constant now regardless, because the three tree names
   arrived with it.
+
+# Where an item comes from -- decisions awaiting numbers
+
+Another worktree was open while these were taken, so they are recorded without
+numbers; the architect assigns them at the merge.
+
+## A source records how it was named, not only what it is called
+
+`SourceNamedBy` sits on every source, in the register `AssetKind.NamedBy` set.
+An empty `name` is otherwise unreadable: 734 of the 887 that remain are sources
+that never needed a name -- the anvil is the anvil, and "Recipe: Copper Bar" on
+the Copper Bar page says the item back at a reader who is already there -- and
+153 are gaps nothing in the game fills. A count that does not separate those two
+says nothing at all, and the split was the substance of this task rather than a
+by-product of it.
+
+## `ignored_enemies` answers a different question and is not applied here
+
+That list exists so `DetDropsRepo` does not credit a dungeon copy's drops to the
+overworld monster: it answers *which monsters does a player farm*. `SourceRepo`
+answers *where does this item come from*, and Grandfrogger, Snakenhotep, the
+Summer Spirit, Bandit Bob and the two forges are answers to the second question
+whatever the first says. All 129 rows are kept and all 129 are named from
+`MonsterRepo`. The two repositories disagree on purpose, and neither is wrong.
+
+## Five drop tables have no monster and keep their rows anyway
+
+`GrasslandsBoss`, `Boss6`, `GiantMobzz69`, `BirchTree2` and `BirchTree3` appear
+in `EnemyTableRepo` and in the sub-tables, and `scripts.MonsterDefinitions`
+defines none of them. `GrasslandsBoss` is a near-copy of `wolfA` and `Boss6` of
+`Boss6A` -- the same items at *different chances*, `CardsZ2` at 0.045 against
+0.04 and `CardsZ22` at 0.0005 against 0.001 -- so naming them after the boss they
+resemble asserts an identity the data denies. Nothing else names them: no map's
+`enemy` field, no `BossDetailRepo` row, no `EnemyNavRepo` entry. The 75 rows stay,
+marked `Unnamed`, because a boss really does drop those items.
+
+## A handler is not a source, and blanking it loses nothing
+
+The 467 `Code` sources quoted `scripts.ActorEvents_1._event_KILL` and its like,
+65 distinct handlers over two mechanisms. `CodeGrantRepo` records the handler
+against the same item and is exported, so the trace survives one hop away in the
+repository that is *about* code grants, while the source shows what somebody
+worked the handler out to be. A bundle id is not the same thing: `bun_r` is the
+game's own name for something it sells, so it is kept and marked `Unnamed`.
+
+## Resolving the actor id is not naming the handler
+
+`scripts.ActorEvents_124` numbers a Stencyl resource and the game's own table
+gives that number a name, so 87 of the 89 handlers resolve mechanically -- to
+`StatManager2` 91 rows, `PixelHelperz14` 57, `PixelHelper8` 49, `PixelHelperz10`
+38. **Printing those is the original fault one layer along**, and worse than a
+blank, because a reader takes `Code: PixelHelperz14` for an answer. The resolved
+name is *evidence*, and what is shown is a person's reading of the handler.
+
+Two things do resolve outright and are derived rather than written. A
+`scripts.SceneEvents_<n>` handler numbers a **map**, which the scene and map
+tables name between them -- 16 handlers, no judgement needed. And the id itself
+is a safe key: across 1.10 to 1.20d, 543 of the 683 resource ids in both keep
+their name and not one is renamed, the 140 that move going from blank or a
+compiler stub to a real name. So `code_grants.toml` keys on the number and
+carries the name as evidence to check on every build, the way `randolist.toml`
+carries a sample -- and a mismatch is reported and the entry dropped, never
+carried into a page.
+
+## Two agreeing signals name a handler; one does not
+
+The evidence for what a handler is comes in three kinds: the event's own name,
+the items it grants, and the body read out of the bundle. Two agreeing is the
+bar, which names 34 of the 65 and leaves 31 alone. `_customEvent_TrapStuff`
+grants eight Souls and nothing else does, so it is Trapping. `ActorEvents_623.
+_event_2` grants 49 statues and its body calls `_customEvent_weeklyStuffs` on
+`_UIinventory14`, so it is the weekly boss's shop -- and those 49 statues are
+the `Statues` family row `WeeklyShopRepo` cannot expand. `_customEvent_OwlStuffz`
+has only its event name and is left unnamed, because a plausible reading of a
+symbol is still a reading of a symbol.
+
+## `page` is written by hand and never derived
+
+Only `overrides/tables/custom_sources.toml` fills it, 275 rows of 6,233. The wiki
+writes an ordinary monster as `[[Crystal Carrot]]` and a skilling node as
+`[[Mining#Drops|Mining Copper]]`, so deriving a page from a monster's display
+name is right most of the time and publishes red links the rest, invisibly. Only
+a person can say that a source is one page. 95% empty is the correct answer here
+and not a gap.
+
+## Identical sources collapse at the join, never upstream
+
+The game's own tables repeat rows: `SubTableRepo` names a monster twice under one
+table 30 times, `EnemyTableRepo` lists an identical drop 28 times, `CodeGrantRepo`
+holds 174 identical grants. Each of those repositories is faithfully reporting a
+table that really does repeat itself, so the fix belongs to the join that
+multiplies them out and not to the reader that found them. 481 copies went; a
+`SubTableRepo` repeat costs one source per item in the table it reaches, which is
+why 30 upstream repeats produced 220.
+
+## A repeated `(kind, reference)` pair is two claims until measured otherwise
+
+All 482 pairs that survive the identical-copy collapse were classified before
+anything was deleted, and **none is one fact counted twice**. 242 are one monster
+reaching one item through two shared tables at two rates -- `Crystal2` reaches
+`DropTable14` at 0.6 and `DropTable15` at 0.5, and both hold the statue. 158 are
+two quests from one NPC. 16 are a monster's own drop list and a shared table it
+also rolls onto, where the direct chance is two orders larger. The wiki's own
+`detdrops` table lists the same monster repeatedly for the same reason.
+
+## The task shops are read as worlds because the game says so
+
+`TaskShopDesc` has six groups and the shop index is taken as a world index. The
+evidence is the game's own text: one line of every shop reads "All <world> Mobs
+respawn", and all six match `worlds` in order. A shop inserted mid-section would
+rename every later one silently, so the alignment is a test against the build
+rather than an assumption in a comment.

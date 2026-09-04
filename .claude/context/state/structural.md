@@ -600,3 +600,114 @@ Trapping has **Shiny Critters** and Breeding has **Shiny Mobs**; matching on the
 bare word puts twenty-odd Trapping rows on a Breeding page and the page looks
 more complete for it. The phrases are `shiny mob`, `shiny pet` and `shiny breed`,
 and Shiny Critter Chance is a bonus of its own.
+
+## Where an item comes from (Task 80, 1.20d, 2026-09-04)
+
+Measured against the main checkout's `generated/sections`, since a worktree holds
+almost none of it. Every figure the brief carried held exactly: 1,971 items,
+6,775 sources, 5,749 empty names, 6,500 empty pages, 481 identical duplicates,
+467 `scripts.` references.
+
+**The "further 963" was not further.** 963 is the total of extras over
+`(kind, reference)` groups and 481 of them are the identical ones. The
+genuinely-differing remainder is 482.
+
+### Before and after, by origin
+
+| origin | before | after | nameless before | nameless after | how the rest are named |
+| --- | ---: | ---: | ---: | ---: | --- |
+| `DropTableRepo` | 3,333 | 3,113 | 3,333 | 62 | Monster 3,051 |
+| `EnemyTableRepo` | 1,043 | 1,012 | 1,043 | 13 | Monster 999 |
+| `NpcRepo` | 596 | 593 | 0 | 0 | Row 593 |
+| `CodeGrantRepo` | 571 | 369 | 571 | 135 | Handler 218, Scene 16, Unnamed 135 |
+| `RecipeRepo` | 412 | 410 | 412 | 410 | Kind 410 |
+| `custom_sources.toml` | 305 | 305 | 0 | 0 | Written 305 |
+| `VendorRepo` | 149 | 149 | 149 | 0 | Map 149 |
+| `GemShopRepo` | 125 | 110 | 0 | 0 | Row 110 |
+| `PostOfficeRepo` | 88 | 88 | 88 | 0 | Row 88 |
+| `TaskShopDescRepo` | 42 | 42 | 42 | 0 | World 42 |
+| `FishPoolRepo` | 40 | 28 | 40 | 28 | -- |
+| `SkullShopRepo` | 20 | 10 | 20 | 10 | Kind 10 |
+| `FlurboShopRepo` | 19 | 15 | 19 | 15 | Kind 15 |
+| `AnvilRepo` | 14 | 14 | 14 | 14 | Kind 14 |
+| `WeeklyShopRepo` | 9 | 9 | 9 | 0 | Row 9 |
+| `RefineryCostRepo` | 9 | 9 | 9 | 9 | Kind 9 |
+
+6,775 -> 6,276 sources. Named 4,050 Monster, 800 Row, 305 Written, 218 Handler,
+149 Map, 42 World, 16 Scene. Nameless 5,749 -> 696, of which **458 never needed a
+name** (`Kind`) and **238 are gaps** (`Unnamed`).
+
+Naming a handler *raises* the source count by 43 against the un-named build:
+several `Code` rows on one item collapsed into each other while they all said
+nothing, and say different things once read.
+
+### The handlers, and what a `Code` source says now
+
+`CodeGrantRepo` records 65 distinct handlers over 467 grant rows. **34 are
+named** -- 18 written by hand in `overrides/names/code_grants.toml`, 16 derived,
+because `scripts.SceneEvents_<n>` numbers a map and the scene and map tables
+spell that out. The 319 `Code` sources read:
+
+| rows | what it says |
+| ---: | --- |
+| 85 | *nothing -- an unnamed handler* |
+| 54 | Killing a monster |
+| 53 | The weekly boss's shop |
+| 51 | Dungeons |
+| 21 | A chat command |
+| 16 | one of 16 named maps, from the scene tables |
+| 12 | The gem shop |
+| 8 | The alchemy shop |
+| 8 | Trapping |
+| 7 | Starting a quest |
+| 3 | Spelunking |
+| 1 | The caverns |
+
+**82 of the 104 items whose only source is code now carry a name.** That was the
+measure of the harm: for the other 153 items with a code source, the row sits
+beside a drop or a quest and a reader was never stuck.
+
+**The resource id is the identity and the name is the evidence.** Across 1.10 to
+1.20d, 543 of the 683 resource ids in both keep their name and **not one is
+renamed**: the 140 that move go from blank or a compiler stub (`T`, `Y`, `2a`) to
+a real name, which is the developer naming something that was never named. So the
+override keys on the number and carries the name to check against, the way
+`randolist.toml` carries a sample.
+
+`ActorEvents_623._event_2` was the largest single unknown at 49 rows of statues.
+Its body calls `_customEvent_weeklyStuffs` and moves `_UIinventory14`, so it is
+the weekly boss's panel -- and the 49 statues are the `Statues` family row that
+`WeeklyShopRepo` records and cannot expand into members. Read on the installed
+bundle `84cff975ded2`.
+
+### What is still unnamed, and what each is waiting on
+
+- **85 rows, 31 handlers -- code nobody has read.** `PixelHelperz10.init` gives
+  Cash and a Common RNG Item; `ActorEvents_510._event_EZAccessClick` gives three
+  dungeon keys and a colosseum ticket from inside the auto-loot menu; twelve
+  cosmetics arrive from `Design_23_23_EveryScene._event_MultiplayerCheck` and
+  nothing says what buys them. Waiting on somebody reading the handler.
+- **75 rows, 5 ids -- drop tables with no monster.** `GrasslandsBoss` 46,
+  `Boss6` 19, `GiantMobzz69` 8, `BirchTree2` 1, `BirchTree3` 1. Waiting on
+  something in the shipped data that names a table rather than a monster; there
+  is nothing today.
+- **50 rows, 24 ids -- purchasable bundles**, `bun_a` to `bun_z`. Waiting on a
+  table of bundle names. `AssetRepo` holds `bun_r.png` and calls it `Unnamed`
+  too, and `CompanionBundleRepo` is a different namespace (`bon_s`).
+- **28 rows, 5 ids -- fishing pools.** `FishSmall`, `FishMed`, `FishBig`,
+  `FishEquinox`, `MotherlodeFISH`. Waiting on anything that names a pool.
+
+### The five machine vocabularies this touched
+
+`MonsterRepo` names 4,050 of the 4,125 drop references. `w7b9` is **Ancientfish**
+and `cropfallEvent1` is **Bort The Cornhusk**; a monster registration key is not
+a mystery, it was simply never looked up.
+
+### `SourceRepo` against `DetDropsRepo`
+
+Every drop row `SourceRepo` holds that survives `DetDropsRepo`'s filter is
+already in `DetDropsRepo`, which holds 1,663 more because it does not restrict
+itself to item drops. The overlap is deliberate: `DetDropsRepo` is what the
+wiki's `detdrops` table renders and carries `DropRoute`; `SourceRepo` is the
+whole answer to *where does this come from* across thirteen routes. The 129 rows
+they disagree about are `ignored_enemies`, applied there and not here.

@@ -50,6 +50,7 @@ FOLDER_OF: dict[str, str] = {
     "asset_families": "names",
     "bonus_fields": "names",
     "bonus_topics": "names",
+    "code_grants": "names",
     "export_differences": "names",
     "item_routes": "names",
     "logic_ids": "names",
@@ -1378,6 +1379,52 @@ def _bonus_field(entry: dict[str, Any]) -> BonusField:
         raise ValueError(f"{field.repository}.{field.path} states no reason")
     return field
 
+
+
+@dataclass(frozen=True, slots=True)
+class CodeGrantName:
+    """What one handler in the game's code is, in words a player uses."""
+
+    #: The reference exactly as ``CodeGrantRepo`` records it.
+    handler: str
+    #: The name Stencyl's own table gives the number in the handler, at the
+    #: build the entry was written on. The number is the identity and this is
+    #: the evidence: a mismatch means the numbering moved and the entry can no
+    #: longer be trusted, which is reported rather than carried.
+    actor: str
+    #: What to show. Empty is not allowed -- a handler nobody has established
+    #: is left out of the file rather than given a blank name in it.
+    name: str
+    reason: str
+
+
+@lru_cache(maxsize=1)
+def code_grant_names() -> dict[str, CodeGrantName]:
+    """Every handler a person has named, keyed by the handler reference.
+
+    Raises:
+        ValueError: If an entry is missing a field, names a handler twice, or
+            carries an empty name. A blank name here is indistinguishable from
+            a handler nobody has looked at, and the difference is the point of
+            the file.
+    """
+    named: dict[str, CodeGrantName] = {}
+    for entry in load("code_grants").get("handler", []):
+        try:
+            one = CodeGrantName(
+                handler=str(entry["handler"]),
+                actor=str(entry["actor"]),
+                name=str(entry["name"]),
+                reason=str(entry["reason"]),
+            )
+        except KeyError as missing:
+            raise ValueError(f"A code grant entry has no {missing} field: {entry}") from None
+        if not one.name.strip():
+            raise ValueError(f"{one.handler} is named with an empty string")
+        if one.handler in named:
+            raise ValueError(f"{one.handler} is named twice")
+        named[one.handler] = one
+    return named
 
 @dataclass(frozen=True, slots=True)
 class BonusTopic:
