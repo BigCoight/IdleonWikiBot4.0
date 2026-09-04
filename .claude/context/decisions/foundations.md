@@ -1268,3 +1268,22 @@ written beside it and the count said on the page. A cap is declared nowhere,
 reasoned about nowhere, and takes the last of everything. The page grew by 454
 lines across the patch and nothing on it is now a sentence standing in for a
 value.
+
+## A list a row *has* is one value; a list that *changed* is an index at a time
+
+The two are different questions and were being answered the same way. When a row
+arrives carrying `chances`, nothing happened at index 3 -- the whole list is the
+value, and writing it as six table rows labelled `[0]` to `[4]` labels five
+numbers by their position in an array. It is now one line,
+`1) 0.28 · 2) 0.35 · 3) 0.45 · 4) 0.57 · 5) 0.85`.
+
+**Numbered rather than joined**, because the position is often what an element
+means: those five are a companion's star tiers, and five bare numbers in a row
+say nothing about which is which. **From one, not zero** -- `[0]` is an array
+index and a reader counting through a list starts at the first. Separated by a
+middle dot rather than a comma, because the values are decimals and `0.28, 0.35`
+reads for a moment as one number cut in half.
+
+When a list **changed**, the index is the news -- which element moved is the
+whole of what happened -- so that path is untouched. A list of **objects** is a
+table rather than a sentence and still opens into an entry per element.

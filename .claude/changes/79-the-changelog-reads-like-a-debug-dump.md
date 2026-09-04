@@ -7,7 +7,7 @@ renderer: false
 - A changelog page stops printing fields written for us. `Meta.hide` was
   declared, wired into all four renderers and empty; `Source` and `Asset` now
   declare theirs, each entry with its reason. On 1.19b -> 1.20 a patch's field
-  lines fall from **9,268 to 5,424** and its pages from 10,932 lines to 6,803.
+  lines fall from **9,268 to 5,293** and its pages from 10,932 lines to 6,635.
 - **A row that arrived or vanished whole no longer repeats its own heading.**
   Every renderer already names it -- the wiki as the row's own line, the other
   three as `Aegean Coral  (Coral5)` -- so the `Display name` line under it said
@@ -24,6 +24,14 @@ renderer: false
   twelve notes on 1.19 -> 1.20 were exactly that. **A field a changelog leaves
   out is declared on the model, with its reason beside it and its count on the
   page; a blanket cap is neither.**
+- **A whole list of scalars is one numbered value.** `Chances` took six table
+  rows labelled `[0]` to `[4]`; it takes one, reading
+  `1) 0.28 · 2) 0.35 · 3) 0.45 · 4) 0.57 · 5) 0.85`. The position is kept
+  because it is often what an element *means* -- those are a companion's five
+  star tiers -- and numbered from one, because `[0]` is an array index and a
+  reader counting a list starts at the first. A list that **changed** still
+  goes an index at a time, since there the index is the news, and a list of
+  **objects** still opens into an entry per element with its fields beneath.
 - **`Meta.hide` is declared by the model that owns the field, and reaches
   wherever that model is held.** `Source` says which of its fields a changelog
   leaves out, and that answer binds on `SourceRepo`'s own rows and on the
