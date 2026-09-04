@@ -1125,3 +1125,82 @@ evidence is the game's own text: one line of every shop reads "All <world> Mobs
 respawn", and all six match `worlds` in order. A shop inserted mid-section would
 rename every later one silently, so the alignment is a test against the build
 rather than an assumption in a comment.
+
+# What a changelog leaves out -- decisions awaiting numbers
+
+Another worktree was open while these were taken, so they are recorded without
+numbers; the architect assigns them at the merge.
+
+## `Meta.hide` is declared by the model that owns the field
+
+A repository whose row holds another model does not list that model's fields.
+The held model declares its own, and the declaration binds everywhere it is
+held: `Source.Meta.hide` reaches `SourceRepo`'s rows and an item's `sources`
+alike, and a field cannot be shown in one place and hidden in another by an
+oversight. The alternative -- each row model restating what it holds -- is the
+same list in two places, and the day they disagree nothing says which is right.
+`RowStyle.nested` is the plumbing: a field's held model is read off the
+annotation, so a model in a list, in an optional or declared directly all reach
+the same style.
+
+## A hidden field is counted at whatever depth it was hidden
+
+The guarantee `Meta.hide` shipped with is that a changelog cannot hide a change
+silently. Extending hiding into nested models would have broken it, because the
+row's count was over top-level fields only. The count now accumulates as the
+lines are built, through a tally shared by every level of one row. Counting
+again afterwards was rejected: it means writing the rule for what prints twice,
+and two copies of that rule is how a count starts disagreeing with its page.
+
+## A field is hidden for who it was written for, never for how often it changes
+
+Provenance qualifies -- `Source.origin` exists so a wrong source can be traced
+to the route that wrote it, and `Asset.named_by` says how we arrived at a
+display name. Engine bookkeeping qualifies: `Asset.preload` is a flag in the
+packer's manifest and moves when the packing changes. A derivation of another
+field qualifies: `Asset.family` and `Asset.index` are the filename cut in two by
+our own rule.
+
+**"It changed a lot" does not.** 1,528 rows moving one field collapse into a
+sentence that says what they moved and by how much, and that is the good
+behaviour rather than the bad one. Hiding is what happens to a field a reader
+has no use for; collapsing is what happens to a field that changed everywhere.
+
+## A false boolean says nothing on a row that arrived whole
+
+Such a row has no comparison to make, so what is written is what the row *is*.
+A null, an empty string and an empty container were already left out on that
+ground; a false is the same claim -- the absence of a property rather than a
+fact about one. `Runtime: false` on a source nobody chose at run time reports
+nothing. A `true` still prints, `0` still prints because it is a number somebody
+chose, and a genuine true-to-false change is a comparison and goes down another
+path entirely.
+
+## A page may be excluded for who it is for, not only for what carries it
+
+`changelog_pages.toml` took one reason: everything the repository holds is
+already on another page. `AssetRepo` fails that test -- nothing else catalogues
+the packed files -- and is excluded anyway, on a second reason now written into
+the file's header: the page is not about the game. These pages are published on
+a wiki about what a player does. The reason is narrow and is not a synonym for
+"it is noisy", which the file still refuses: it is about who the page is for.
+What a patch does to the art is section four's subject and it answers better,
+matching on content rather than on byte length.
+
+## An item's row is drawn with the wiki's own item template
+
+`{{ItemDisplay|<name>}}` draws the picture the wiki files under the item's name
+and links it. Three things keep it from asking for a picture that is not there:
+only where the repository's own `names_from` says its rows are items, because
+the wiki has no template for a monster and 52 ids are in both namespaces; only
+where the game ships a display name, because nothing is filed under
+`EquipmentHats141`; and only on the row heading, because a field's value is a
+string and nothing declares whether it holds an item id, a monster key or a
+sentence.
+
+**A new item whose picture the wiki has not drawn renders as a red link, and
+that is left alone.** Seven of eleven item rows had a picture on 1.20b -> 1.20c
+and the four that did not were the new items -- so the page announcing an item
+nobody has drawn is exactly where an editor should be told. Asking the wiki at
+render time which files exist was rejected: it puts a network call in the path
+that writes pages, on a wiki this application has twice taken down.
