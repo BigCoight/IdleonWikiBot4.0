@@ -42,6 +42,32 @@ release that made the move says so in its own entry.
 
 ---
 
+## 4.60.0 — 2026-09-04
+
+**Format version 12 → 13.** The shape of the exported data changed, so a comparison spanning this release reports our own models as the game's until the older capture is re-derived.
+
+- Every source now says how it was named. `SourceNamedBy` is recorded on all
+  6,276 of them, so an empty `name` can be read: 458 are sources that never
+  needed one -- the anvil is the anvil -- and 238 are gaps nothing in the game
+  fills. Sources with no name at all: 5,749 -> 696.
+- A drop names the monster it comes from. `Drop: w7b9` is now
+  `Drop: Ancientfish`, from the game's own `MonsterDefinitions`, on 4,050 of the
+  4,125 drop rows. The 75 that remain are five drop *tables* the game defines no
+  monster for, kept and admitted rather than filled in.
+- No exported source quotes the engine, and 234 of the 319 that used to say
+  `Code: scripts.ActorEvents_1._event_KILL` now say what the handler is:
+  `Code: Killing a monster`, `Code: Dungeons`, `Code: Trapping`. Eighteen
+  handlers are classified by hand in `overrides/names/code_grants.toml` and
+  sixteen more rows are derived, because a handler compiled into a *map's*
+  behaviour is a map the game already names. **82 of the 104 items whose only
+  source is code now have an answer instead of a category.**
+- A vendor names the map it stands on and a task shop names its world, both from
+  tables the game ships. 149 and 42 rows that read as bare indices before.
+- 499 sources removed as repeats, none as a judgement. 481 were byte-identical
+  copies produced by the game's own tables listing a row twice; the rest were
+  references that said the item's own name back to a reader standing on its page.
+  Every row that differed in chance or quantity was kept.
+
 ## 4.59.0 — 2026-09-04
 
 - **A changelog page compares like for like.** 46 of the 51 captures were
