@@ -7,15 +7,19 @@ renderer: false
 - A changelog page stops printing fields written for us. `Meta.hide` was
   declared, wired into all four renderers and empty; `Source` and `Asset` now
   declare theirs, each entry with its reason. On 1.19b -> 1.20 a patch's field
-  lines fall from **9,268 to 5,293** and its pages from 10,932 lines to 6,635.
-- **A row that arrived or vanished whole no longer repeats its own heading.**
-  Every renderer already names it -- the wiki as the row's own line, the other
-  three as `Aegean Coral  (Coral5)` -- so the `Display name` line under it said
-  the same words a second time. That is the container-line fault one level up,
-  and it is *shown* rather than hidden, so nothing is owed a count. The row's
-  **key** still prints: the wiki's heading carries only the name, and `Singed
-  Nametag` arrived twice on one page as `EquipmentNametag42` and
-  `EquipmentNametagReplica42`.
+  lines fall from **9,268 to 4,731** and its pages from 10,932 lines to 6,092.
+- **A row that arrived or vanished whole no longer repeats its own headings.**
+  Three fields name a row rather than describe it and each is written above it:
+  the one it is titled by, the one it is keyed by, and the one it is grouped by
+  -- `Fudd Hat`, `EquipmentHats141`, and the `Premium Helmet` its table is
+  headed with. All three are *shown* rather than hidden, so none is owed a
+  count.
+- **A new row's empty side is blank, not struck through.** The wiki's template
+  crosses out whatever second parameter it is given, so `--` came out as `==` on
+  every line of every new row. Given nothing to strike, it writes nothing.
+- **`typeGen` is hidden.** `aHelmetMTX` is the token that picks which of the
+  twenty item models gets built -- written for us, and it says nothing to a
+  reader that `Type` has not said in their own words.
 - **Nothing is capped any more.** A list wrote four elements and a sentence
   counting the rest; `ELEMENT_LIMIT` is gone and every element is written. It
   was not even buying a shorter page in the common case -- a remainder of one

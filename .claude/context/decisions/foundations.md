@@ -1304,3 +1304,27 @@ for one field, which is the reason `words` gives for being sentence case in the
 first place. `PLACEHOLDER` keys are still shown raw, because `x1` admits that
 nobody knows what the column holds and "X 1" makes the admission look like a
 name.
+
+## A one-sided row writes nothing its headings already carry
+
+Three fields name a row rather than describe it, and every one of them is
+already written above it: the field it is **titled** by, the field it is
+**keyed** by, and the field it is **grouped** by. On an item that is `Fudd Hat`,
+`EquipmentHats141` and the `Premium Helmet` its table is headed with -- three of
+the twelve lines the row had, all of them saying again what the reader has just
+read. None is *hidden*: each is shown, immediately above, so none is counted.
+
+**The cost is measured and it is small.** Dropping the key can leave two rows
+looking alike, and on 1.19 -> 1.20 it does: 3 of 601 rows, all three a chat ring
+the game shipped as `Bronze Div Ring` at 1.20 and renamed to Silver and Gold by
+1.20d. Their `misc1` is empty, so the internal name really was the only thing
+separating them -- which is the game's doing rather than the page's, and it is
+three rows.
+
+## A side that does not exist is written as nothing
+
+`{{patchnote}}` strikes through whatever second parameter it is given, so a new
+row's `--` rendered as a crossed-out `--`, which reads as `==`, on every line of
+every new row. The maintainer's own answer: `{{patchnote|Sell Price| |1|0}}`.
+Only the wikitext renderer does this -- the terminal, markdown and app show two
+columns and `--` is the right thing in a column.
