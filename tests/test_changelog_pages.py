@@ -149,22 +149,43 @@ def test_a_model_that_hides_a_field_hides_it_and_says_so() -> None:
 
 
 def test_nothing_is_hidden_unless_a_model_says_so() -> None:
-    # Hiding is exceptional and stays exceptional. Five models declare it, each
-    # for fields addressed to us rather than to a reader: `Asset`, `BaseItem`,
-    # `Enemy` and `Monster` are row models or held by one, and `Source` is held
-    # by two repositories and by neither of their row models. Every other
-    # repository shows every field it has, and a sixth arriving without a reason
-    # written beside it is what this refuses.
+    # Hiding is exceptional and every entry carries its reason. Three kinds are
+    # allowed and nothing else is: what the *engine* needs (a sprite's geometry,
+    # an attribute's container kind, a compiled handler), what *we* wrote (which
+    # repository a bonus was matched in, and how far it is trusted), and where a
+    # thing sits in a menu. "It changed a lot" is still not a reason -- 1,528
+    # rows moving one field collapse into a sentence instead.
     assert style_for("CardRepo").hidden == frozenset()
     declaring = {name for name, style in styles().items() if style.hidden}
-    assert declaring == {"AssetRepo", "SpecificItemRepo", "EnemyRepo", "MonsterRepo"}
+    assert declaring == {
+        "AssetRepo",
+        "CompanionRepo",
+        "EnemyRepo",
+        "GameAttributeRepo",
+        "ItemDetailRepo",
+        "MonsterRepo",
+        "SpecificItemRepo",
+        "SushiRepo",
+        "TomeRepo",
+        "UpgradeRepo",
+    }
     nested = {
         name
         for name, style in styles().items()
         for held in style.nested.values()
         if held.hidden
     }
-    assert nested == {"EnemyRepo", "ItemRepo", "SourceRepo"}
+    assert nested == {
+        "BonusRepo",
+        "CodeGrantRepo",
+        "DetDropsRepo",
+        "EnemyRepo",
+        "ItemRepo",
+        "MapRepo",
+        "MapSceneRepo",
+        "SourceRepo",
+        "UsesRepo",
+    }
 
 
 # ----------------------------------------------------------------------

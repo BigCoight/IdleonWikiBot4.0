@@ -7,7 +7,7 @@ renderer: false
 - A changelog page stops printing fields written for us. `Meta.hide` was
   declared, wired into all four renderers and empty; `Source` and `Asset` now
   declare theirs, each entry with its reason. On 1.19b -> 1.20 a patch's field
-  lines fall from **9,268 to 4,883** and its pages from 10,932 lines to 6,233.
+  lines fall from **9,268 to 3,777** and its pages from 10,932 lines to 4,927.
 - **A row that arrived or vanished whole no longer repeats its own headings.**
   Three fields name a row rather than describe it and each is written above it:
   the one it is titled by, the one it is keyed by, and the one it is grouped by
@@ -53,6 +53,25 @@ renderer: false
   helmet has. `x1` and `i2` still stand exactly as they are: they admit that
   nobody knows what the column holds, and "X 1" would make the admission look
   like a name.
+- **Every page swept, not just the ones complained about.** All 42 pages of a
+  patch, censused field by field with a sample of what each says: **4,826 field
+  lines over 290 (page, field) pairs**. Three kinds are now left off a page,
+  each entry with its reason -- what the *engine* needs, what *we* wrote, and
+  where a thing sits in a menu.
+
+  Two more pages are not published at all, on the same second reason
+  `AssetRepo` was: **`BehaviourRepo`**, which is Stencyl's own behaviour table
+  (`SceneEvents_160`, whether a block repeats), and **`MapLayoutRepo`**, which
+  is how a map is *drawn* -- layer opacity, blend mode, sprite ids, scale.
+
+  **The unnamed columns stay.** `x1`-`x5`, `D`, `K`, `S` are 760 lines and the
+  single biggest group, and hiding them would bury real game data nobody has
+  named yet. They keep their raw names for the same reason they are in
+  `reports/questions-for-the-developer.md`.
+- **A container that opens into nothing is dropped, not dumped.** Hiding every
+  field inside one left the line falling back to its own value, which for a
+  container is a line of JSON -- putting back the thing the opening exists to
+  remove. Found by re-rendering after the sweep rather than reasoned about.
 - **`Meta.hide` is declared by the model that owns the field, and reaches
   wherever that model is held.** `Source` says which of its fields a changelog
   leaves out, and that answer binds on `SourceRepo`'s own rows and on the

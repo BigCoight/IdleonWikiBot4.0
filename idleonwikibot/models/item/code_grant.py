@@ -36,6 +36,11 @@ class CodeGrant(Model):
     class Meta:
         leaf = True
         match_on = "reference"
+        #: The Stencyl handler this grant is compiled into, and the block that does
+        #: the giving. A symbol is not a name: a reader told
+        #: `scripts.ActorEvents_1._event_KILL` has been handed the compiler's output.
+        #: Both stay in the export, which is the record a claim is checked against.
+        hide = ("reference", "call")
 
     def render(self) -> str:
         return f"{self.reference} ({self.call})"

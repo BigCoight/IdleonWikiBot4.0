@@ -688,36 +688,55 @@ def _fields_of(
     not the row's. An item's sources are `Source` rows wherever they are held.
     """
     here = within or _Within()
-    return tuple(
+    found = (
         _one_value(words(key), body[key], gone, limit, here.held(key))
         for key in body
         if _worth_printing(body[key]) and not here.skip(key)
     )
+    return tuple(one for one in found if one is not None)
 
 
 def _one_value(
     label: str, value: Any, gone: bool, limit: int | None, within: _Within
-) -> FieldLine:
+) -> FieldLine | None:
     """One value, as its own sentence where its model has one and as its parts
-    otherwise.
+    otherwise, or nothing where it has neither.
 
     A model that says itself in one sentence is written as that sentence and is
     not opened: a drop taken apart is four lines -- item, chance, quantity,
     kind -- and every one of them is a fragment of the same sentence. What the
     sentence is *about* travels with the line, so a renderer that can draw the
     subject does, and one that cannot writes the sentence and loses nothing.
+
+    **A container that opens into nothing is dropped rather than printed.** Its
+    own value is a line of JSON -- that is what a container's value *is* -- and
+    it opens into nothing exactly when every field inside it was hidden, which
+    the row's count already reports. Writing the JSON instead would put back the
+    thing the opening exists to remove.
     """
     said = said_of(within.style.model if within.style else None, value, within.names)
+    inside = () if said is not None else _opened(value, gone, limit, within)
+    if said is None and not inside and _container(value):
+        return None
     shown = said.said if said is not None else _short(value, limit)
     name = said.name if said is not None else ""
     return FieldLine(
         label=label,
         before=shown if gone else ABSENT,
         after=ABSENT if gone else shown,
-        inside=() if said is not None else _opened(value, gone, limit, within),
+        inside=inside,
         subject=(name, "") if gone else ("", name),
         subject_names=said.names if said is not None else None,
     )
+
+
+def _container(value: Any) -> bool:
+    """Whether a value has things inside it rather than being one thing.
+
+    A list of scalars is not one: :func:`_numbered` writes it on the line
+    itself, so the line has a value of its own and is worth keeping.
+    """
+    return isinstance(value, dict) or (isinstance(value, list) and not _scalars(value))
 
 
 def _opened(value: Any, gone: bool, limit: int | None, within: _Within) -> tuple[FieldLine, ...]:
@@ -755,10 +774,11 @@ def _one_sided_list(
     and this is the difference.
     """
     here = within or _Within()
-    return tuple(
+    found = (
         _one_value(f"[{index}]", one, gone, limit, here)
         for index, one in enumerate(elements)
     )
+    return tuple(one for one in found if one is not None)
 
 
 def _inside(
@@ -876,21 +896,11 @@ def _new_fields(
         and _worth_printing(body[key])
     ]
     left_out = sum(1 for key in body if key in style.hidden)
-    lines = [
-        FieldLine(
-            label=style.label(key),
-            before=_short(body[key], limit) if gone else ABSENT,
-            after=ABSENT if gone else _short(body[key], limit),
-            inside=_one_sided(
-                style.label(key),
-                body[key] if gone else None,
-                None if gone else body[key],
-                limit,
-                here.held(key),
-            ),
-        )
+    written = (
+        _one_value(style.label(key), body[key], gone, limit, here.held(key))
         for key in shown
-    ]
+    )
+    lines = [one for one in written if one is not None]
     return lines, left_out + here.hidden
 
 

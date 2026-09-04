@@ -1368,3 +1368,40 @@ saying it**, which is the whole of what the maintainer called disgusting about
 these pages. A list of scalars is the one thing not opened: it is already
 written on the line itself, numbered, and opening it as well would print it
 twice -- the container-line fault this task began with.
+
+## Three kinds of field are left off a page, and no fourth
+
+Swept over all 42 pages of one patch rather than judged from the pages somebody
+complained about: **4,826 field lines over 290 (page, field) pairs**, each with a
+sample of what it actually says, because a field's name does not say whether a
+reader can use it -- `Ui position` and `Defence` are both plausible names.
+
+What goes:
+
+* **what the engine needs.** A sprite's geometry, an attribute's container kind,
+  a compiled handler and the block that calls it, a scene id, the token that
+  picks which model to build.
+* **what we wrote.** Which repository a bonus was matched in, which field it was
+  read out of, whether a key or a phrase reached it and how far that is trusted.
+  Claims about our own matching rather than about the game.
+* **where a thing sits in a menu.** A companion's order, an upgrade's column, a
+  tome's interface position. They move when anything is inserted near them.
+
+What stays, and this is the harder half: **the unnamed columns**. `x1`-`x5`,
+`D`, `K`, `S` are 760 lines, the single biggest group on any page, and every one
+of them is real game data nobody has named yet. They keep their raw names
+because a prettified "X 1" makes an admission look like a name, and they are
+already the subject of `reports/questions-for-the-developer.md`. Hiding them
+would bury the thing that report exists to chase.
+
+## A container that opens into nothing is dropped, not dumped
+
+Hiding every field inside a container left the line falling back to its own
+value, and a container's own value is a line of JSON -- which is the thing the
+opening exists to remove, put back by the mechanism meant to tidy it. It opens
+into nothing exactly when everything inside was hidden, and the row's count
+already reports those, so the line has nothing left to say and goes.
+
+Found by re-rendering after the sweep and grepping for `{"` rather than by
+reasoning about it, which is the only way it would have been found: the two
+pages it appeared on were pages nobody had looked at.

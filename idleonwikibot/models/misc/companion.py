@@ -82,6 +82,10 @@ class Companion(Model):
     class Meta:
         width = 12
         match_on = "id"
+        #: Where the companion sits in the list the game draws. It moves whenever
+        #: one is inserted anywhere before it, which is a change to the menu rather
+        #: than to any companion.
+        hide = ("order",)
 
     def render(self) -> str:
         return str(self.id)

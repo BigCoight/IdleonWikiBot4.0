@@ -34,6 +34,8 @@ class Sushi(Model):
 
     class Meta:
         match_on = "name"
+        #: The row's position in the game's own table.
+        hide = ("index",)
 
     def render(self) -> str:
         return str(self.name)

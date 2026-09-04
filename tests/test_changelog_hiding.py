@@ -390,3 +390,36 @@ def test_a_model_with_no_sentence_is_still_written_as_its_fields() -> None:
     from idleonwikibot.models.item.source import Source as SourceModel
 
     assert SourceModel not in SAID
+
+
+class _Hidden(Model):
+    secret: str = ""
+    other: str = ""
+
+    class Meta:
+        leaf = True
+        match_on = "secret"
+        hide = ("secret", "other")
+
+
+class _AllHidden(Model):
+    name: str = ""
+    held: list[_Hidden] = []
+
+    class Meta:
+        match_on = "name"
+
+
+def test_a_container_whose_fields_are_all_hidden_is_dropped_not_dumped() -> None:
+    # It opens into nothing exactly when everything inside it was hidden, and a
+    # container's own value is a line of JSON -- so falling back to it would put
+    # back the thing the opening exists to remove. The row's count still reports
+    # the fields.
+    style = style_of_model(_AllHidden, "All hidden")
+    lines, hidden = changelog._new_fields(
+        {"name": "A row", "held": [{"secret": "engine", "other": "noise"}]},
+        style,
+        limit=None,
+    )
+    assert lines == []
+    assert hidden == 2

@@ -28,6 +28,10 @@ class DetDrop(Model):
     class Meta:
         leaf = True
         match_on = "source"
+        #: Whether the monster drops this itself or through a shared table. The
+        #: distinction is why the chance is what it is and it belongs in the export;
+        #: on a patch note it is a fact about how we multiplied two numbers.
+        hide = ("route",)
 
     def render(self) -> str:
         return f"{self.source} ({self.chance:g})"

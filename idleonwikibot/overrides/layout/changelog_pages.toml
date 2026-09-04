@@ -38,6 +38,19 @@
 # cannot touch what you type here.
 
 excluded = [
+  # Not about the game. Stencyl's own behaviour table -- an id, a class name
+  # like `SceneEvents_160`, whether a block repeats, whether it is enabled.
+  # It is the engine's wiring, and the game a reader came for is what the
+  # wiring produces. 471 field lines on 1.19 -> 1.20 between this and the one
+  # below.
+  "BehaviourRepo",
+
+  # Not about the game either: how a map is *drawn*. Layer opacity, blend
+  # mode, sprite ids, scale, which backdrop the code swaps in. A patch that
+  # repaints a background changes every one of these and changes nothing a
+  # player does.
+  "MapLayoutRepo",
+
   # Not about the game. A catalogue of the files the engine packs -- paths,
   # byte lengths and a preload flag -- and a wiki reader arrived to read about
   # a game. What a patch does to the *art* is section four's subject and it

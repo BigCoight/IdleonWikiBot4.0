@@ -38,6 +38,12 @@ class BonusGrant(Model):
     class Meta:
         leaf = True
         match_on = "key"
+        #: How this project decided a row states this bonus: which repository and
+        #: which field it was read out of, the game's own key for it, whether a
+        #: machine key or a written phrase reached it, and how far that is trusted.
+        #: Every one of them is a claim about our matching rather than about the
+        #: game, and `name` and `text` are what a reader came for.
+        hide = ("repository", "key", "path", "route", "confidence")
 
     def render(self) -> str:
         return f"{self.name} ({self.repository}): {self.text}"
