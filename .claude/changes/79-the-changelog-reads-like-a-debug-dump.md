@@ -7,7 +7,7 @@ renderer: false
 - A changelog page stops printing fields written for us. `Meta.hide` was
   declared, wired into all four renderers and empty; `Source` and `Asset` now
   declare theirs, each entry with its reason. On 1.19b -> 1.20 a patch's field
-  lines fall from **9,268 to 5,753** and its pages from 10,932 lines to 7,045.
+  lines fall from **9,268 to 5,057** and its pages from 10,932 lines to 6,349.
 - **A row that arrived or vanished whole no longer repeats its own heading.**
   Every renderer already names it -- the wiki as the row's own line, the other
   three as `Aegean Coral  (Coral5)` -- so the `Display name` line under it said
@@ -35,10 +35,20 @@ renderer: false
   on the heading, on the seventeen repositories whose own `names_from` says
   their rows are items. Nothing is guessed: the wiki has no template for a
   monster, and 52 ids are in both of the game's namespaces.
-- **A false boolean no longer takes a line on a row that arrived whole.** Such a
-  row has no comparison to make, so it says what it is -- and `Runtime: false`
-  is the absence of a property rather than a fact about one, which is the
-  argument that already drops a null and an empty list. A `true` still prints.
+- **Nothing the game left at nothing takes a line on a row that arrived or
+  vanished whole.** Such a row has no comparison to make, so it says what it
+  *is*: a null, an empty string, an empty container, a false flag and a **zero**
+  all report the absence of a property rather than a fact about one. A new
+  nametag was eight lines of `strength: 0`, `agility: 0`, `wisdom: 0` before its
+  two real bonuses. A field that really moved to zero is a comparison -- `50 ->
+  0` is the whole news of a nerf -- and goes down another path untouched.
+- **The three item repositories that resolve their own names now draw their
+  items too.** `names_from` answers two questions at once and overwrites
+  `display_name` from the shipped table, which is wrong for `SpecificItemRepo`
+  -- it is the answer to take where it and `ItemDetailRepo` disagree, on 280
+  rows. So the fact a renderer wants is declared on its own as `keys_are`, and
+  `Repository.key_namespace()` is what the style asks. `SpecificItemRepo`,
+  `ItemDetailRepo` and `ItemSetRepo` say it; nothing they export moves.
 
 `format: false` measured, not assumed: 1.20d exported by this branch and by
 `main` into separate trees and compared file by file. **783 files, every one

@@ -1223,3 +1223,28 @@ the field list rather than about one renderer.
 
 **Only a one-sided row.** When the game renames something, that is the news and
 both sides are worth reading, so it goes down the comparison path untouched.
+
+## Where the keys are and where the names come from are two questions
+
+`names_from` answers both at once: it says the keys are item ids *and* resolves
+`display_name` from the shipped table. That is wrong for a repository which
+resolves its own -- `SpecificItemRepo` is the answer to take where it and
+`ItemDetailRepo` disagree on a name, 280 rows, and setting `names_from` there
+would replace all 280 with the other repository's. So the narrower fact is
+declared on its own, `keys_are`, and `Repository.key_namespace()` answers
+however it was said. `SpecificItemRepo`, `ItemDetailRepo` and `ItemSetRepo`
+declare it -- measured: all three are 100% keyed by item internal names, and
+they were the only published pages that were and did not say so.
+
+## A zero on a one-sided row is an absence, not a value
+
+Extended from the false boolean on the maintainer's call, and it is the same
+argument: a row that arrived or vanished whole has no comparison to make, so it
+says what it *is*, and a stat the game left at zero is not part of what it is.
+A new nametag was eight lines of `strength: 0` before its two real bonuses.
+Everything falsy goes -- null, empty string, empty container, false, zero -- and
+a string is a value somebody wrote, `"0"` included.
+
+**A field that really moved to zero still prints.** `50 -> 0` is the whole news
+of a nerf, and it is a comparison rather than a one-sided row, so it never
+reaches this rule.
