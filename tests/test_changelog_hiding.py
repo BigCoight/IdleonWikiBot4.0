@@ -19,6 +19,7 @@ from idleonwikibot.core.diff.presentation import RowStyle, _held_models, style_o
 from idleonwikibot.core.wiki import changes
 from idleonwikibot.models.base import Model
 from idleonwikibot.models.item.source import ItemSources, Source
+from idleonwikibot.repos.names import NameSource
 from idleonwikibot.repos.registry import all_repositories
 
 
@@ -316,3 +317,76 @@ def test_a_list_of_scalars_inside_a_field_is_not_opened_twice() -> None:
     (chances,) = lines
     assert chances.after == "1) 1 \u00b7 2) 2"
     assert chances.inside == ()
+
+
+# ----------------------------------------------------------------------
+# a value that says itself in one sentence
+
+
+def test_a_drop_is_one_sentence_and_not_four_fragments() -> None:
+    # Taken apart a drop is item, chance, quantity and kind, and every one of
+    # them is a fragment of the same sentence.
+    from idleonwikibot.core.diff.subjects import UNRESOLVED, drop_said
+    from idleonwikibot.models.enemy.drop import Drop
+    from idleonwikibot.models.enums.drop_kind import DropKind
+
+    coin = Drop(item="COIN", chance=0.5, quantity=1100000, kind=DropKind.Coin)
+    assert drop_said(coin, UNRESOLVED).said == "1100000x Coins (0.5)"
+
+
+def test_a_drops_columns_are_read_by_its_own_kind() -> None:
+    # The reading is not the shape: all six kinds are the same four columns. A
+    # recipe's quantity is an index into an anvil tab and a talent book's packs
+    # the talent's number, so reading either as a count gives a plausible wrong
+    # number.
+    from idleonwikibot.core.diff.subjects import UNRESOLVED, drop_said
+    from idleonwikibot.models.enemy.drop import Drop
+    from idleonwikibot.models.enums.drop_kind import DropKind
+
+    recipe = Drop(item="SmithingRecipes1", chance=0.008, quantity=27, kind=DropKind.Recipe)
+    assert "27x" not in drop_said(recipe, UNRESOLVED).said
+    table = Drop(item="DropTable14", chance=0.6, quantity=1, kind=DropKind.SubTable)
+    assert drop_said(table, UNRESOLVED).said == "DropTable14 (0.6)"
+
+
+def test_a_sentence_says_what_it_is_about_so_a_page_can_draw_it() -> None:
+    # The name travels beside the sentence rather than inside it, so the wiki
+    # can put its own template where the name sits without parsing the sentence
+    # back apart -- and the terminal, which has no templates, loses nothing.
+    from idleonwikibot.core.diff.subjects import UNRESOLVED, drop_said
+    from idleonwikibot.models.enemy.drop import Drop
+    from idleonwikibot.models.enums.drop_kind import DropKind
+
+    said = drop_said(Drop(item="Coral5", chance=0.001, quantity=1, kind=DropKind.Item), UNRESOLVED)
+    assert said.name == "Coral5"
+    assert said.names is NameSource.ITEM
+    line = changelog.FieldLine(
+        label="Drops [0]", before="--", after=said.said, subject=("", said.name),
+        subject_names=said.names,
+    )
+    assert "{{ItemDisplay|Coral5}}" in changes._field(line, 1)
+
+
+def test_each_side_is_drawn_from_its_own_subject() -> None:
+    # A drop whose item moved names a different thing either side of the arrow,
+    # and drawing one of them twice would report a change that did not happen.
+    line = changelog.FieldLine(
+        label="Drops [4]",
+        before="Carrotman Mask (0.001)",
+        after="Fudd Hat (0.001)",
+        subject=("Carrotman Mask", "Fudd Hat"),
+        subject_names=NameSource.ITEM,
+    )
+    drawn = changes._field(line, 1)
+    assert "{{ItemDisplay|Carrotman Mask}}" in drawn
+    assert "{{ItemDisplay|Fudd Hat}}" in drawn
+
+
+def test_a_model_with_no_sentence_is_still_written_as_its_fields() -> None:
+    # `Source.render` is a one-line summary that drops the chance and the
+    # quantity, so a source is not in the table: using it would hide two fields
+    # with no declaration and no count.
+    from idleonwikibot.core.diff.subjects import SAID
+    from idleonwikibot.models.item.source import Source as SourceModel
+
+    assert SourceModel not in SAID

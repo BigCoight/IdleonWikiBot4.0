@@ -63,6 +63,7 @@ from idleonwikibot.core.diff.logic import (
     said,
 )
 from idleonwikibot.core.diff.presentation import RowStyle, style_for, words
+from idleonwikibot.core.diff.subjects import UNRESOLVED, Names, said_of
 from idleonwikibot.core.diff.whole import MarkedRow, flatten
 
 # Reached across for deliberately. `values.number` is a leaf that writes a
@@ -70,6 +71,7 @@ from idleonwikibot.core.diff.whole import MarkedRow, flatten
 # comparing a page against the last should see a number that changed rather
 # than a notation that did. One rule written twice is two rules.
 from idleonwikibot.core.wiki.values import number
+from idleonwikibot.repos.names import NameSource
 
 #: How much of one value is shown before it is cut. A description field runs to
 #: a paragraph, and a changelog that wraps is a changelog nobody finishes.
@@ -134,6 +136,20 @@ class FieldLine:
     #: comes out severed mid-key. Its fields are what a reader came for, so
     #: they travel with the line and a renderer draws what it has room for.
     inside: tuple[FieldLine, ...] = ()
+    #: What each side's sentence is *about*, where the value said itself in one
+    #: sentence and that sentence names something. Carried apart from the
+    #: sentence so a renderer that can draw the subject -- a wiki page, with the
+    #: template for its namespace -- puts the drawing where the name sits,
+    #: without parsing the sentence back apart.
+    #:
+    #: **One per side, because a change can be a change of subject**: a drop
+    #: whose item moved from a hat to a nametag names a different thing either
+    #: side of the arrow, and drawing one of them twice would report a change
+    #: that did not happen.
+    subject: tuple[str, str] = ("", "")
+    #: Which of the game's namespaces the subjects are in. One for both: a value
+    #: does not change which namespace it is about.
+    subject_names: NameSource | None = None
 
 
 @dataclass(frozen=True, slots=True)
@@ -490,10 +506,15 @@ class _Within:
     #: Shared by every ``_Within`` derived from one row, so a field hidden three
     #: levels down still reaches the row's own count.
     tally: Counter[str] = field(default_factory=Counter)
+    #: What turns an id into the name a reader knows. Shared the same way, and
+    #: :data:`UNRESOLVED` where the build being compared has nothing to ask.
+    names: Names = UNRESOLVED
 
     def held(self, key: str) -> _Within:
-        """The same tally, for whatever one field holds."""
-        return _Within(self.style.within(key) if self.style else None, self.tally)
+        """The same tally and the same names, for whatever one field holds."""
+        return _Within(
+            self.style.within(key) if self.style else None, self.tally, self.names
+        )
 
     def skip(self, key: str) -> bool:
         """Whether the model owning this field asks a changelog to leave it out.
@@ -557,6 +578,9 @@ def _value_lines(
             declares what the value is, and then nothing is hidden.
     """
     here = within or _Within()
+    said = _said_pair(label, before, after, here)
+    if said is not None:
+        return [said]
     if depth < VALUE_DEPTH:
         if isinstance(before, dict) and isinstance(after, dict):
             return _inside(label, before, after, depth, limit, here)
@@ -571,6 +595,35 @@ def _value_lines(
             inside=_one_sided(label, before, after, limit, here),
         )
     ]
+
+
+def _said_pair(
+    label: str, before: Any, after: Any, within: _Within
+) -> FieldLine | None:
+    """A value that says itself in one sentence, as that sentence on both sides.
+
+    Where a model has a sentence, comparing two of them is comparing the two
+    sentences: ``1100000x Coins (0.5)`` against ``2500000000x Coins (0.5)`` is
+    the whole change. Taken apart instead it is four lines each and a report of
+    the two that moved, which says the same thing at four times the length and
+    without the other two for context.
+
+    Returns None where neither side has a sentence, which is every value whose
+    model has not got one.
+    """
+    model = within.style.model if within.style else None
+    was = said_of(model, before, within.names)
+    now = said_of(model, after, within.names)
+    known = was or now
+    if known is None:
+        return None
+    return FieldLine(
+        label=label,
+        before=was.said if was else ABSENT,
+        after=now.said if now else ABSENT,
+        subject=(was.name if was else "", now.name if now else ""),
+        subject_names=known.names,
+    )
 
 
 def _one_sided(
@@ -636,14 +689,34 @@ def _fields_of(
     """
     here = within or _Within()
     return tuple(
-        FieldLine(
-            label=words(key),
-            before=_short(body[key], limit) if gone else ABSENT,
-            after=ABSENT if gone else _short(body[key], limit),
-            inside=_opened(body[key], gone, limit, here.held(key)),
-        )
+        _one_value(words(key), body[key], gone, limit, here.held(key))
         for key in body
         if _worth_printing(body[key]) and not here.skip(key)
+    )
+
+
+def _one_value(
+    label: str, value: Any, gone: bool, limit: int | None, within: _Within
+) -> FieldLine:
+    """One value, as its own sentence where its model has one and as its parts
+    otherwise.
+
+    A model that says itself in one sentence is written as that sentence and is
+    not opened: a drop taken apart is four lines -- item, chance, quantity,
+    kind -- and every one of them is a fragment of the same sentence. What the
+    sentence is *about* travels with the line, so a renderer that can draw the
+    subject does, and one that cannot writes the sentence and loses nothing.
+    """
+    said = said_of(within.style.model if within.style else None, value, within.names)
+    shown = said.said if said is not None else _short(value, limit)
+    name = said.name if said is not None else ""
+    return FieldLine(
+        label=label,
+        before=shown if gone else ABSENT,
+        after=ABSENT if gone else shown,
+        inside=() if said is not None else _opened(value, gone, limit, within),
+        subject=(name, "") if gone else ("", name),
+        subject_names=said.names if said is not None else None,
     )
 
 
@@ -683,12 +756,7 @@ def _one_sided_list(
     """
     here = within or _Within()
     return tuple(
-        FieldLine(
-            label=f"[{index}]",
-            before=_short(one, limit) if gone else ABSENT,
-            after=ABSENT if gone else _short(one, limit),
-            inside=_opened(one, gone, limit, here),
-        )
+        _one_value(f"[{index}]", one, gone, limit, here)
         for index, one in enumerate(elements)
     )
 
@@ -764,7 +832,11 @@ def _elements(
 
 
 def _new_fields(
-    body: Any, style: RowStyle, limit: int | None = VALUE_LIMIT, gone: bool = False
+    body: Any,
+    style: RowStyle,
+    limit: int | None = VALUE_LIMIT,
+    gone: bool = False,
+    names: Names = UNRESOLVED,
 ) -> tuple[list[FieldLine], int]:
     """What a row a patch added or removed actually is, and what was left out.
 
@@ -794,7 +866,7 @@ def _new_fields(
     """
     if not isinstance(body, dict):
         return [], 0
-    here = _Within(style)
+    here = _Within(style, names=names)
     heading = {style.title_field, style.key_field, style.kind_field} - {""}
     shown = [
         key
@@ -823,7 +895,10 @@ def _new_fields(
 
 
 def _row_lines(
-    repo: RepoDiff, style: RowStyle, limit: int | None = VALUE_LIMIT
+    repo: RepoDiff,
+    style: RowStyle,
+    limit: int | None = VALUE_LIMIT,
+    names: Names = UNRESOLVED,
 ) -> list[RowLine]:
     """One repository's rows, in the game's order.
 
@@ -853,7 +928,9 @@ def _row_lines(
             # A row that arrived or vanished whole. It has no before-and-after,
             # so what it *is* is the only thing there is to say -- and saying
             # nothing was 387 empty rows across one patch.
-            lines, hidden = _new_fields(body, style, limit, gone=kind == "removed")
+            lines, hidden = _new_fields(
+                body, style, limit, gone=kind == "removed", names=names
+            )
             shape_only = False
         else:
             shown = [
@@ -865,7 +942,7 @@ def _row_lines(
             # the report alphabetically by an English word, which is nobody's
             # layout.
             shown.sort(key=lambda change: style.rank(change.field))
-            here = _Within(style)
+            here = _Within(style, names=names)
             lines = [
                 line
                 for change in shown
@@ -988,6 +1065,7 @@ def data_pages(
     diff: ExportDiff,
     limit: int = PAGE_LIMIT,
     value_limit: int | None = VALUE_LIMIT,
+    names: Names = UNRESOLVED,
 ) -> list[Page]:
     """A page per repository that a patch touched.
 
@@ -998,7 +1076,7 @@ def data_pages(
     found = []
     for repo in diff.touched:
         style = style_for(repo.name, repo.category)
-        rows = _row_lines(repo, style, value_limit)
+        rows = _row_lines(repo, style, value_limit, names)
         notes: list[PageNote] = []
         covered: set[str] = set()
         for collapse in (_reported_elsewhere(rows, style), _shifted(rows)):
@@ -1145,6 +1223,7 @@ def build(
     new_version: str,
     limit: int = PAGE_LIMIT,
     value_limit: int | None = VALUE_LIMIT,
+    names: Names = UNRESOLVED,
 ) -> PatchPages:
     """Every page of one patch.
 
@@ -1160,7 +1239,7 @@ def build(
     """
     pages = PatchPages(old_version=old_version, new_version=new_version)
     if data is not None:
-        pages.data = data_pages(data, limit, value_limit)
+        pages.data = data_pages(data, limit, value_limit, names)
         pages.repositories = len(data.repos)
     if logic is not None:
         pages.logic = logic_pages(logic, limit)

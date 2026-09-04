@@ -98,6 +98,10 @@ class RowStyle:
     #: ``Meta.kind``. Empty where the model declares none, which is most of
     #: them: a repository whose rows are all one sort has nothing to group by.
     kind_field: str = ""
+    #: The model this style describes. What lets a changed value be recognised
+    #: as the *kind of thing* it is -- a drop, a source -- rather than as a dict
+    #: with these keys in it.
+    model: type[Model] | None = None
     #: The exported key of the field a row is keyed by, from ``Meta.match_on``.
     #: Written in the heading like the title is, so a row that arrived whole does
     #: not carry it twice.
@@ -273,6 +277,7 @@ def style_of_model(model: type[Model], title: str, category: str = "") -> RowSty
         title_field=keys.get(str(declared), DISPLAY_NAME),
         kind_field=keys.get(str(sort), "") if sort else "",
         key_field=keys.get(str(model.match_on()), ""),
+        model=model,
     )
 
 

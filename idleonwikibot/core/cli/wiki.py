@@ -31,6 +31,7 @@ from idleonwikibot.core.cli.common import (
     fail,
 )
 from idleonwikibot.core.cli.resolve import NotExtracted, add_version, sections_for
+from idleonwikibot.core.diff.subjects import UNRESOLVED, Names
 from idleonwikibot.core.store.archive import Archive, MissingArtefact
 from idleonwikibot.core.store.rederive import CannotRederive, rederive_pair
 from idleonwikibot.core.store.report import AT_THE_TIME, REDERIVED, build_changelog
@@ -38,6 +39,7 @@ from idleonwikibot.core.wiki import changes, settle, upload
 from idleonwikibot.core.wiki.client import Wiki, WikiError
 from idleonwikibot.core.wiki.compare import Difference, Kind, Report, compare_tree
 from idleonwikibot.core.wiki.export import WRITERS, export_wikitext
+from idleonwikibot.core.wiki.source import Source
 from idleonwikibot.core.wiki.trees import Tree, folder_of, root_of, title_of
 from idleonwikibot.repos.version import Version
 
@@ -183,6 +185,25 @@ def run_wiki(args: argparse.Namespace) -> int:
     return 0
 
 
+def _names_for(label: str) -> Names:
+    """The repositories a changelog resolves its ids against, if this build has them.
+
+    A drop's ``CardsZ27`` is `Glowfish Card` to a reader, and only a built
+    `ItemRepo` knows that. The build has to have been extracted for one to
+    exist, and an archived capture need not have been -- so a build with no
+    sections falls back to writing the ids, which is a plainer page rather than
+    no page at all.
+    """
+    try:
+        return Source.for_version(Version(label))
+    except FileNotFoundError:
+        print(
+            f"  {label} has no extracted sections, so a drop names the item's id "
+            f"rather than the item; extract it to resolve them"
+        )
+        return UNRESOLVED
+
+
 def run_wiki_changes(args: argparse.Namespace) -> int:
     archive = Archive(args.archive_root)
     try:
@@ -211,8 +232,9 @@ def run_wiki_changes(args: argparse.Namespace) -> int:
 
     report = build_changelog(old, new, mode=mode)
     root = folder_of(args.exported_root / new.label, Tree.CHANGES)
+    names = _names_for(new.label)
     written = []
-    for where, text in changes.pages(report.pages(value_limit=None)):
+    for where, text in changes.pages(report.pages(value_limit=None, names=names)):
         path = root / f"{where}.txt"
         path.parent.mkdir(parents=True, exist_ok=True)
         path.write_text(text, encoding="utf-8", newline="\n")

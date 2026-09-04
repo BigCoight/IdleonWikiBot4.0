@@ -126,10 +126,34 @@ def _field(line: FieldLine, depth: int) -> str:
         return out + "".join(_field(nested, depth + 1) for nested in line.inside)
     return (
         template.inline(
-            "patchnote", line.label, _side(line.before), _side(line.after), depth
+            "patchnote",
+            line.label,
+            _drawn(_side(line.before), line.subject[0], line.subject_names),
+            _drawn(_side(line.after), line.subject[1], line.subject_names),
+            depth,
         )
         + "\n"
     )
+
+
+def _drawn(said: str, subject: str, names: NameSource | None) -> str:
+    """One side of a sentence, with the thing it is about drawn as itself.
+
+    The differ writes ``1100000x Glowfish Tail (0.001)`` for every renderer and
+    says separately that the sentence is about `Glowfish Tail`, an item. Here
+    that name becomes the wiki's own template for its namespace, in the place it
+    already sits, so the line reads as a picture and a link rather than as a
+    name a reader has to go and look up.
+
+    **Each side is drawn from its own subject**: a drop whose item moved names a
+    different thing either side of the arrow. And the name is replaced **once,
+    where it appears** -- substituting a name that is also an ordinary word, and
+    some are, would rewrite the sentence around it.
+    """
+    drawn = DISPLAY.get(names) if names else None
+    if not drawn or not subject or subject not in said:
+        return said
+    return said.replace(subject, template.inline(drawn, subject), 1)
 
 
 def _side(value: str) -> str:
