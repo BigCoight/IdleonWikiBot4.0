@@ -375,12 +375,50 @@ class PatchPages:
 # the data side
 
 
+#: Between one numbered element and the next. A middle dot rather than a comma,
+#: because the values are often decimals and ``0.28, 0.35`` reads for a moment
+#: as one number cut in half.
+BETWEEN_ELEMENTS = " \u00b7 "
+
+
+def _scalars(value: Any) -> bool:
+    """Whether a value is a list of things that are each one value.
+
+    A list of objects is a table and is written as one, an entry per element
+    with its fields beneath. A list of numbers or names is a sentence.
+    """
+    return (
+        isinstance(value, list)
+        and bool(value)
+        and not any(isinstance(one, dict | list) for one in value)
+    )
+
+
+def _numbered(elements: list[Any]) -> str:
+    """A whole list as one value, its elements numbered from one.
+
+    The position is kept because it is often what an element *means* -- a
+    companion's ``chances`` are its five star tiers -- and five bare numbers in
+    a row say nothing about which is which. **Numbered from one**: ``[0]`` is an
+    array index, and a reader counting through a list starts at the first.
+
+    This is the shape a list takes when a row *has* it. A list that **changed**
+    is written an index at a time, because there the index is the news: which
+    element moved is the whole of what happened.
+    """
+    return BETWEEN_ELEMENTS.join(
+        f"{at}) {_text(one)}" for at, one in enumerate(elements, start=1)
+    )
+
+
 def _text(value: Any) -> str:
     """One value as a line of text, at whatever length it turns out to be."""
     if value is MISSING:
         return NO_FIELD
     if value is None:
         return ABSENT
+    if _scalars(value):
+        return _numbered(value)
     text = value if isinstance(value, str) else json.dumps(value, ensure_ascii=False)
     return " ".join(text.split())
 
@@ -559,6 +597,11 @@ def _one_sided(
     here = within or _Within()
     if isinstance(before, list) != isinstance(after, list):
         whole = before if isinstance(before, list) else after
+        if _scalars(whole):
+            # Written as the line's own value by :func:`_numbered`. Opening it
+            # here as well would print the same list twice, which is the fault
+            # a container line printing its children's JSON already was.
+            return ()
         return _one_sided_list(whole, isinstance(before, list), limit, here)
     body = before if isinstance(before, dict) else after
     if not isinstance(body, dict) or isinstance(before, dict) == isinstance(after, dict):
@@ -596,12 +639,15 @@ def _one_sided_list(
     limit: int | None,
     within: _Within | None = None,
 ) -> tuple[FieldLine, ...]:
-    """A whole list one side has, as one line per element.
+    """A whole list of **objects** one side has, as one entry per element.
+
+    A list of scalars never reaches here: it is one value, numbered, on the
+    line the field already has -- see :func:`_numbered`. What is left is a list
+    whose elements have fields of their own, and that is a table.
 
     **Every element.** A count in place of the tail withholds the values a
     reader came for and does not even buy a shorter page: a remainder of one
-    costs the line it saves, and it was the *last* element it withheld -- a
-    companion's five-star chance on every one of the eleven that have five.
+    costs the line it saves, and it was the *last* element it withheld.
 
     A field a changelog leaves out is declared on the model, with the reason
     written beside it and the count said on the page. A blanket cap is neither,
