@@ -299,10 +299,10 @@ def test_a_new_row_says_what_it_is() -> None:
     (row,) = changelog.data_pages(diff)[0].rows
     assert row.kind == "added"
     assert row.heading == "Verminous  (Z27)"
-    # In the model's own declaration order, the same as a changed row.
+    # In the model's own declaration order, the same as a changed row -- and
+    # without the field the heading is already showing.
     assert [(one.label, one.after) for one in row.fields] == [
         ("Monster", "fm_rat"),
-        ("Display name", "Verminous"),
         ("Order", "29"),
     ]
 
@@ -312,17 +312,54 @@ def test_a_new_rows_empty_slots_are_left_out() -> None:
     # slots are what made showing anything at all look unaffordable: AssetRepo
     # brings 319 new rows of eleven fields to one page.
     diff = diff_keyed(
-        cards({}), cards({"Z27": {"displayName": "Verminous", "effect": "", "x2": None}})
+        cards({}),
+        cards({
+            "Z27": {
+                "displayName": "Verminous",
+                "monster": "fm_rat",
+                "effect": "",
+                "x2": None,
+            }
+        }),
     )
     (row,) = changelog.data_pages(diff)[0].rows
-    assert [one.label for one in row.fields] == ["Display name"]
+    assert [one.label for one in row.fields] == ["Monster"]
 
 
 def test_a_removed_row_says_what_it_was() -> None:
-    diff = diff_keyed(cards({"Z27": {"displayName": "Verminous"}}), cards({}))
+    diff = diff_keyed(
+        cards({"Z27": {"displayName": "Verminous", "monster": "fm_rat"}}), cards({})
+    )
     (row,) = changelog.data_pages(diff)[0].rows
     assert row.kind == "removed"
-    assert [(one.before, one.after) for one in row.fields] == [("Verminous", "--")]
+    assert [(one.before, one.after) for one in row.fields] == [("fm_rat", "--")]
+
+
+def test_a_new_row_does_not_repeat_the_name_in_its_own_heading() -> None:
+    # Every renderer puts the name in the heading -- the wiki as the row's own
+    # line, the other three as `Verminous  (Z27)` -- so a `Display name` line
+    # under it says the same words twice. The same fault as a container line
+    # printing the JSON its children then repeat, one level up.
+    diff = diff_keyed(cards({}), cards({"Z27": {"displayName": "Verminous"}}))
+    (row,) = changelog.data_pages(diff)[0].rows
+    assert row.heading == "Verminous  (Z27)"
+    assert [one.label for one in row.fields] == []
+    # Shown, not hidden: it is one line above, so nothing is owed a count.
+    assert row.hidden == 0
+
+
+def test_a_changed_name_is_still_a_change() -> None:
+    # Only a row that arrived or vanished whole has its name in the heading and
+    # nowhere else. When the game renames something, that *is* the news, and it
+    # goes down the comparison path where both sides are worth reading.
+    diff = diff_keyed(
+        cards({"Z27": {"displayName": "Verminous"}}),
+        cards({"Z27": {"displayName": "Vermin"}}),
+    )
+    (row,) = changelog.data_pages(diff)[0].rows
+    assert [(one.label, one.before, one.after) for one in row.fields] == [
+        ("Display name", "Verminous", "Vermin")
+    ]
 
 
 def _listed(before: list[str], after: list[str]) -> changelog.RowLine:

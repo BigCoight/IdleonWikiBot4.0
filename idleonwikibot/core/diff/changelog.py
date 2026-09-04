@@ -715,6 +715,18 @@ def _new_fields(
 ) -> tuple[list[FieldLine], int]:
     """What a row a patch added or removed actually is, and what was left out.
 
+    **The field the row is named by is not written again.** Every renderer puts
+    it in the heading -- the wiki as the row's own line, the other three as
+    ``Aegean Coral  (Coral5)`` -- so a `Display name` line under it says the
+    same words a second time. That is the parent-row fault one level up, and it
+    is not *hidden*: it is shown, immediately above, so it is not counted either.
+
+    The row's **key** is written, and deliberately. The wiki's heading carries
+    only the name, and two rows in one patch can share one -- `Singed Nametag`
+    arrived twice on 1.20b -> 1.20c, as `EquipmentNametag42` and
+    `EquipmentNametagReplica42` -- so dropping it would print two identical
+    headings with no way to tell which is which.
+
     Only the fields it has a value for. A new card's monster, effect, category
     and order are what a reader came for; its empty slots are the noise that
     made showing them at all look unaffordable -- `AssetRepo` alone brings 319
@@ -737,7 +749,9 @@ def _new_fields(
     shown = [
         key
         for key in sorted(body, key=style.rank)
-        if key not in style.hidden and _worth_printing(body[key])
+        if key not in style.hidden
+        and key != style.title_field
+        and _worth_printing(body[key])
     ]
     left_out = sum(1 for key in body if key in style.hidden)
     lines = [
