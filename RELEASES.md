@@ -42,6 +42,83 @@ release that made the move says so in its own entry.
 
 ---
 
+## 4.59.0 — 2026-09-04
+
+- **A changelog page compares like for like.** 46 of the 51 captures were
+  written at format 3 and 5 at format 12, and `wiki-changes` compared them as
+  recorded -- so a field one of our own models gained reached a published page
+  looking exactly like the game changing it. On 1.19b to 1.20 that was **9,243
+  of 29,895 field lines** and **29 whole pages of repositories that never
+  changed**. It re-derives both captures whenever the format versions differ,
+  and says so; `--at-the-time` opts out.
+- **No value on a page is cut.** `VALUE_LIMIT` is threaded through the eight
+  helpers as a parameter instead of read from the module, and `wiki-changes`
+  asks for whole values. **57 ellipses on 11 pages** are gone. The app and the
+  terminal keep the limit, and their changelog is byte-identical -- measured
+  over 76 files and 5,190 lines of report, where only the timestamp differs.
+- **No value on a page is JSON.** A container one side has and the other has not
+  now opens into its fields, and a whole list into its elements, so a new
+  monster's drops read as drops rather than as
+  `{"item": "Coral5", "chance": 2e-09, "quantity": 1, "kind": "Item", "q…`.
+- **Nothing on a page is markdown.** A page note is prose on a wiki, and the
+  emphasis a terminal wants is four visible asterisks there.
+- **Changed rows are grouped by the kind of thing they are**, which the model
+  declares as `Meta.kind` -- one field name, the way `Meta.title` already
+  declares which field names a row. Declared on three models; every other
+  repository holds one sort of thing and keeps its single heading. All nine of
+  the reference's `SpecificItemRepo` headings come back from our `type` field.
+- **A page's published name is derived rather than filed.**
+  `_changes/<Category>/<Repo>.txt` is where the file goes; `Changelog/<version>/<Name>`
+  is what the wiki calls it, split on the class name's capitals, with
+  `SpecificItemRepo -> Items` kept as the one override the reference carries.
+- **Which repositories publish is a list a person keeps**, in
+  `overrides/layout/changelog_pages.toml`, with the evidence per entry. Eleven
+  of 177 are excluded: `ItemRepo`, whose six fields are four joins and two
+  names and which reads no section of its own; seven carried whole by another
+  repository's row with nothing left over; and three whose every name a larger
+  publishing repository has. A name in the file that no repository has is
+  refused, so a rename cannot start a page publishing again in silence.
+- **`wiki.settle` counts the class `wiki-diff` refuses to classify.** A value
+  that differs between two builds we hold was moved by the game; one that is the
+  same in all 51 has no evidence either way, and is reported as that rather than
+  as ours. Of 1,606 unclassified parameter lines, **440 are proven the game's
+  and 1,166 never moved** -- against a previous reading of "the game, in every
+  case looked at".
+**782 files identical on both sides**, because `Meta.kind` is class
+configuration rather than a field. `renderer` false: nothing under `core/logic/`
+is touched.
+- **One tree per kind of page.** The wikitext export is
+  `wikitext/repo/` and `wikitext/changes/` rather than nine repository
+  directories beside `_changes/`. `_omitted.json` and `_uploaded.json` are
+  records about the export rather than pages, and stay at the top of
+  `wikitext/`.
+- **The uploader is told which tree it walks.** `wiki.trees` holds the
+  `wikitext` name, the `Tree` enum and `title_of`, and the tree decides the
+  title -- an entity page is its own title, a changelog page is
+  `Changelog/<version>/<Name>`. **The underscore rule is deleted**, not kept as
+  a second guard: it could only say what a directory was not, and a repository
+  whose name began with an underscore would have stopped publishing with
+  nothing reporting it.
+- **`logic/` is not created.** Nothing writes it, and a directory that always
+  exists and is always empty claims something does. `Tree` has no `LOGIC`
+  member for the same reason.
+- **A repository whose rows never pair no longer passes by saying nothing.**
+  When no row pairs, no field is compared, so nothing reaches `changed` and
+  nothing reaches `gone` -- and a repository nobody can compare looked exactly
+  like a repository with nothing wrong. `BubbleRepo` (244 rows against the
+  fork's 6) and `TalentTreeRepo` (46 against 35) were both in that state.
+- **`unpaired` is a third kind of declared difference**, keyed by repository
+  because there is no field to name, declared and going stale like the other
+  two. The complaint carries both row counts: "the rows do not pair" without
+  them says nothing anybody can act on.
+- **`Verdict` carries `ours_rows` and `theirs_rows`**, both defaulting to the
+  number paired, so every existing caller means what it meant.
+- **The guard is not weaker.** A field that keeps its name and changes what it
+  holds still fails undeclared -- the `BuildingRepo.bonus` case -- and a field
+  renamed with its values intact still needs no entry, which is the case that
+  had to stay free because naming an unnamed column is what this project does.
+  Both are now held by a test rather than by inspection.
+
 ## 4.58.0 — 2026-09-04
 
 **Format version 11 → 12.** The shape of the exported data changed, so a comparison spanning this release reports our own models as the game's until the older capture is re-derived.
