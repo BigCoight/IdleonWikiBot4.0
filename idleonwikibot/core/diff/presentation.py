@@ -102,11 +102,12 @@ class RowStyle:
     #: Written in the heading like the title is, so a row that arrived whole does
     #: not carry it twice.
     key_field: str = ""
-    #: Whether the repository's rows are items, from its own ``names_from``.
-    #: Written down there rather than guessed from the category, because 52 ids
-    #: are in both of the game's namespaces -- and a renderer that reaches for
-    #: an item's template on a monster's row draws a picture that is not there.
-    names_items: bool = False
+    #: Which of the game's two namespaces this repository's rows are named in,
+    #: from its own declaration. Written down there rather than guessed from the
+    #: category, because 52 ids are in both -- and a renderer that reaches for an
+    #: item's template on a monster's row draws a picture that is not there.
+    #: None where a repository's keys are neither, which is most of them.
+    names: NameSource | None = None
 
     def name_of(self, row: Any) -> str:
         """The name the game gives one row, or empty when it gives none.
@@ -309,7 +310,7 @@ def style_of(repo: type[Repository[Any]]) -> RowStyle:
     model = repo.model_class()
     return replace(
         style_of_model(model, title_of(repo.__name__, model.__name__), repo.category),
-        names_items=repo.key_namespace() is NameSource.ITEM,
+        names=repo.key_namespace(),
     )
 
 

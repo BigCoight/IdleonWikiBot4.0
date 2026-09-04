@@ -84,10 +84,18 @@ renderer: false
   reported by the assets comparison, matched on content rather than on length.
   3,014 of that patch's 9,268 field lines. It is exported as before and keeps
   its page in the app.
-- **A row that names an item is drawn as one.** `{{ItemDisplay|Lucky Candle}}`
-  on the heading, on the seventeen repositories whose own `names_from` says
-  their rows are items. Nothing is guessed: the wiki has no template for a
-  monster, and 52 ids are in both of the game's namespaces.
+- **A row is drawn as the thing it names.** `{{ItemDisplay|Lucky Candle}}` and
+  `{{MonsterDisplay|Ancientfish}}` on the heading, chosen by the namespace the
+  repository declares its keys are in. Nothing is guessed -- 52 ids are in both
+  of the game's namespaces and mean different things in each.
+
+  **`Template:MonsterDisplay` has to exist on the wiki for the second of those
+  to render**, and it did not when this was written; the maintainer is adding
+  it. Measured first: of the 384 monsters the game defines, 185 have an
+  `Idle.gif`, 123 a `Walking.gif` and 275 a page of their own -- so no image
+  convention reaches half, and a raw `[[File:...]]` written from here would
+  red-link two rows in three while inventing a presentation the wiki does not
+  own.
 - **Nothing the game left at nothing takes a line on a row that arrived or
   vanished whole.** Such a row has no comparison to make, so it says what it
   *is*: a null, an empty string, an empty container, a false flag and a **zero**

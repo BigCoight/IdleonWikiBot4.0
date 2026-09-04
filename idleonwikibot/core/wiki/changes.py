@@ -41,6 +41,7 @@ from idleonwikibot.core.diff.changelog import (
 from idleonwikibot.core.diff.presentation import style_for
 from idleonwikibot.core.wiki import template
 from idleonwikibot.repos import overrides
+from idleonwikibot.repos.names import NameSource
 from idleonwikibot.repos.registry import all_repositories
 
 #: The markup that opens the pair of columns, and what closes them.
@@ -143,32 +144,44 @@ def _side(value: str) -> str:
     return " " if value == ABSENT else value
 
 
-def _display(row: RowLine, items: bool) -> str:
-    """A row's name, drawn as the item it names where it names one.
+#: The wiki's own template for drawing a thing, by the namespace its name is
+#: in. Each takes a display name, draws the file the wiki holds for it and links
+#: the page. There is one per namespace and no more: 52 ids are in both, so
+#: which to reach for is read from a repository's own declaration and never
+#: guessed from a name.
+DISPLAY = {
+    NameSource.ITEM: "ItemDisplay",
+    NameSource.MONSTER: "MonsterDisplay",
+}
 
-    `{{ItemDisplay}}` draws the picture the wiki files under the item's name and
-    links it, which is what turns a column of names into something a reader
-    scans. Three things keep it from drawing a picture that is not there:
 
-    * only where the repository's own ``names_from`` says its rows are items.
-      The wiki has no template for a monster, and 52 ids are in both of the
-      game's namespaces, so this is read from the declaration and never guessed.
+def _display(row: RowLine, names: NameSource | None) -> str:
+    """A row's name, drawn as the thing it names.
+
+    A template call is what turns a column of names into something a reader
+    scans rather than reads. Two things keep it from asking for a picture that
+    cannot exist:
+
+    * only where the repository's own declaration says which namespace its keys
+      are in. A repository keyed by neither gets its name as it stands.
     * only the row's **display name**. Where the game ships none the heading
       falls back to the internal key, and the wiki files nothing under
       `EquipmentHats141`.
-    * **a new item whose picture the wiki has not drawn is left to render as a
-      red link.** Seven of eleven item rows had one on 1.20b -> 1.20c, and the
-      four that did not were the new items -- which is to say the page
-      announcing an item nobody has drawn is exactly where an editor should be
-      told so. Hiding that behind a plain name would make the page prettier and
-      the wiki no more complete.
+
+    **A subject whose picture the wiki has not drawn is left to render as a red
+    link.** Seven of eleven item rows had one on 1.20b -> 1.20c and the four
+    that did not were the new items -- so the page announcing a thing nobody has
+    drawn is exactly where an editor should be told. Monsters are further
+    behind: of the 384 the game defines, 185 have an `Idle.gif` and 275 have a
+    page at all.
     """
-    if items and row.title:
-        return template.inline("ItemDisplay", row.title)
+    drawn = DISPLAY.get(names) if names else None
+    if drawn and row.title:
+        return template.inline(drawn, row.title)
     return row.title or row.key
 
 
-def _row(row: RowLine, depth: int = ROW, items: bool = False) -> str:
+def _row(row: RowLine, depth: int = ROW, names: NameSource | None = None) -> str:
     """One row: its name, then its fields under the values they sit inside.
 
     Named the way a reader knows it and not the way the export is keyed. The
@@ -183,7 +196,7 @@ def _row(row: RowLine, depth: int = ROW, items: bool = False) -> str:
     bookkeeping -- a reader is told a number of fields exist that they are not
     being shown, which they can do nothing with.
     """
-    out = _bold(_display(row, items), depth)
+    out = _bold(_display(row, names), depth)
     for where, lines in row.groups:
         if where:
             out += _bold(where, depth + 1)
@@ -193,16 +206,20 @@ def _row(row: RowLine, depth: int = ROW, items: bool = False) -> str:
     return out
 
 
-def _table(heading: str, rows: list[RowLine], items: bool = False) -> str:
+def _table(
+    heading: str, rows: list[RowLine], names: NameSource | None = None
+) -> str:
     """One table: a heading, its rows, and the marker that closes it."""
     if not rows:
         return ""
     out = template.inline("patchnote/head", f"changed={heading}") + "\n"
-    out += "".join(_row(one, items=items) for one in rows)
+    out += "".join(_row(one, names=names) for one in rows)
     return out + "|}\n\n"
 
 
-def _sections(title: str, rows: list[RowLine], items: bool = False) -> str:
+def _sections(
+    title: str, rows: list[RowLine], names: NameSource | None = None
+) -> str:
     """One column's rows, in a table per sort of thing they are.
 
     The reference groups a page's changed rows by the kind of thing each one
@@ -216,11 +233,11 @@ def _sections(title: str, rows: list[RowLine], items: bool = False) -> str:
     heading keeps the place the game gives the first row under it.
     """
     if not any(row.group for row in rows):
-        return _table(title, rows, items)
+        return _table(title, rows, names)
     grouped: dict[str, list[RowLine]] = {}
     for row in rows:
         grouped.setdefault(row.group or title, []).append(row)
-    return "".join(_table(heading, found, items) for heading, found in grouped.items())
+    return "".join(_table(heading, found, names) for heading, found in grouped.items())
 
 
 def page_text(page: Page) -> str:
@@ -229,10 +246,10 @@ def page_text(page: Page) -> str:
     removed = [one for one in page.rows if one.kind == "removed"]
     added = [one for one in page.rows if one.kind == "added"]
 
-    items = style_for(page.slug).names_items
-    left = _sections(page.title, changed, items)
-    left += _table(f"{page.title} -- removed", removed, items)
-    right = _sections(page.title, added, items)
+    names = style_for(page.slug).names
+    left = _sections(page.title, changed, names)
+    left += _table(f"{page.title} -- removed", removed, names)
+    right = _sections(page.title, added, names)
 
     for note in page.notes:
         left += _bold(note.text, ROW)

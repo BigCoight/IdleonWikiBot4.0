@@ -771,23 +771,24 @@ class _Sized(Model):
 # a row that names an item is drawn as one
 
 
-def test_an_item_row_is_drawn_with_the_wikis_own_item_template() -> None:
-    # `{{ItemDisplay}}` draws the picture the wiki files under the item's name
-    # and links it, which is what turns a column of names into something a
-    # reader scans rather than reads.
-    row = changelog.RowLine(kind="added", title="Lucky Candle", key="Quest111")
-    assert "{{ItemDisplay|Lucky Candle}}" in changes._row(row, items=True)
+def test_a_row_is_drawn_with_the_template_for_its_own_namespace() -> None:
+    # A template call is what turns a column of names into something a reader
+    # scans rather than reads. Which template is read off the repository's own
+    # declaration and never guessed from a name: 52 ids are in both of the
+    # game's namespaces and mean different things in each.
+    item = changelog.RowLine(kind="added", title="Lucky Candle", key="Quest111")
+    assert "{{ItemDisplay|Lucky Candle}}" in changes._row(item, names=NameSource.ITEM)
+    monster = changelog.RowLine(kind="added", title="Ancientfish", key="w7b9")
+    assert "{{MonsterDisplay|Ancientfish}}" in changes._row(
+        monster, names=NameSource.MONSTER
+    )
 
 
-def test_a_row_that_is_not_an_item_is_left_as_its_name() -> None:
-    # The wiki has no template for a monster, and 52 ids are in both of the
-    # game's namespaces -- so this is read off the repository's own
-    # `names_from` and never guessed. Asking for an item's template on a
-    # monster's row would draw a red link on every row of ten repositories.
-    row = changelog.RowLine(kind="added", title="Green Mushroom", key="mushG")
-    drawn = changes._row(row, items=False)
-    assert "ItemDisplay" not in drawn
-    assert "Green Mushroom" in drawn
+def test_a_row_in_neither_namespace_is_left_as_its_name() -> None:
+    row = changelog.RowLine(kind="added", title="Blunder Hills", key="GrasslandaTown")
+    drawn = changes._row(row, names=None)
+    assert "Display" not in drawn
+    assert "Blunder Hills" in drawn
 
 
 def test_a_row_the_game_names_nothing_keeps_its_key_undecorated() -> None:
@@ -795,21 +796,21 @@ def test_a_row_the_game_names_nothing_keeps_its_key_undecorated() -> None:
     # picture under `EquipmentHats141`. A template call there is a red link
     # with nothing behind it.
     row = changelog.RowLine(kind="added", title="", key="EquipmentHats141")
-    drawn = changes._row(row, items=True)
+    drawn = changes._row(row, names=NameSource.ITEM)
     assert "ItemDisplay" not in drawn
     assert "EquipmentHats141" in drawn
 
 
-def test_which_repositories_draw_their_rows_as_items_is_declared() -> None:
-    assert style_for("SourceRepo").names_items
-    assert style_for("RecipeRepo").names_items
+def test_which_namespace_a_repositorys_rows_are_named_in_is_declared() -> None:
+    assert style_for("SourceRepo").names is NameSource.ITEM
+    assert style_for("RecipeRepo").names is NameSource.ITEM
+    assert style_for("EnemyRepo").names is NameSource.MONSTER
     # Keyed by item names while resolving its own: `names_from` there would
     # overwrite the 280 display names it is the answer for, so it declares
     # `keys_are` instead and the renderer asks `key_namespace()`.
-    assert style_for("SpecificItemRepo").names_items
-    assert style_for("ItemDetailRepo").names_items
-    assert not style_for("EnemyRepo").names_items
-    assert not style_for("MapRepo").names_items
+    assert style_for("SpecificItemRepo").names is NameSource.ITEM
+    assert style_for("ItemDetailRepo").names is NameSource.ITEM
+    assert style_for("MapRepo").names is None
 
 
 def test_saying_the_keys_are_items_does_not_resolve_any_name() -> None:
