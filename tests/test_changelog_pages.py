@@ -89,7 +89,10 @@ def test_a_repository_this_build_no_longer_has_is_still_readable() -> None:
     # rather than raising.
     style = style_for("SomethingGoneRepo", "Misc")
     assert style.title == "Something Gone"
-    assert style.label("someField") == "someField"
+    # Named, even though nothing declares it. A key reaches a page from an
+    # archived export or from a repository whose rows are several models, and
+    # neither is a reason to show a reader camelCase.
+    assert style.label("someField") == "Some field"
 
 
 # ----------------------------------------------------------------------
@@ -416,7 +419,7 @@ def test_a_nested_object_names_the_field_that_moved() -> None:
     )
     (row,) = changelog.data_pages(diff)[0].rows
     assert [(one.label, one.before, one.after) for one in row.fields] == [
-        ("cardData → Display name", "Green Mushroom", "Green Mushroom Card")
+        ("Card data → Display name", "Green Mushroom", "Green Mushroom Card")
     ]
 
 
@@ -467,7 +470,7 @@ def test_a_value_is_not_opened_past_the_depth_limit() -> None:
     (one,) = row.fields
     # cardData -> A -> [0] -> B is the fourth segment, and its value is
     # printed as it stands rather than opened a fifth time.
-    assert one.label == "cardData → A [0] → B"
+    assert one.label == "Card data → A [0] → B"
     assert one.before == '{"c": "was"}'
     assert one.after == '{"c": "now"}'
 
@@ -484,7 +487,7 @@ def test_fields_group_under_the_first_segment_of_their_path() -> None:
         # A field of the row itself, not of one of its values: no heading. It
         # keeps the place the model's declaration order gives it.
         ("", ["Effect"]),
-        ("cardData", ["Display name", "X1"]),
+        ("Card data", ["Display name", "X1"]),
     ]
 
 
@@ -691,7 +694,7 @@ def test_rows_that_all_shift_one_field_are_said_once() -> None:
     (page,) = changelog.data_pages(ExportDiff("1.19", "1.20", repos=[repo]))
     (note,) = page.notes
     assert note.rows == 12
-    assert "12 rows changed only in `order`" in note.text
+    assert "12 rows changed only in `Order`" in note.text
     assert "rose by 1" in note.text
     assert page.rows == []
     # The count on the summary line still covers them, so the arithmetic closes.

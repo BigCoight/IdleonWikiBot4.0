@@ -134,7 +134,23 @@ class RowStyle:
         return frozenset(self.label(key) for key in self.reported_by)
 
     def label(self, key: str) -> str:
-        return self.labels.get(key, key)
+        """What a reader calls one field.
+
+        A key the model does not declare is still given its words. Two things
+        put a key here and neither is a reason to show a reader camelCase: an
+        archived export holding a field the model has since dropped, and a
+        repository whose rows are **several models** -- `SpecificItemRepo`
+        builds one of twenty by ``typeGen``, and its style is derived from the
+        base, which declares five fields of the eighteen a helmet has.
+
+        `PLACEHOLDER` keys are the exception and stay exactly as they are:
+        ``x1`` admits that nobody knows what the column holds, and "X 1" would
+        only make the admission look like a name.
+        """
+        found = self.labels.get(key)
+        if found is not None:
+            return found
+        return key if PLACEHOLDER.fullmatch(key) else words(key)
 
     def within(self, key: str) -> RowStyle | None:
         """The style of the model one field holds, or None where it holds none.
