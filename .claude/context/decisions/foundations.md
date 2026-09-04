@@ -936,3 +936,80 @@ the game changed before we were watching looks exactly like one we render
 differently. The verdict is `unmoved in the archive`, which says only what it
 knows. So "the game, in every case looked at" was a reading, and **27% is the
 measurement**.
+
+---
+
+# One tree per kind of page, and the tree is told rather than guessed
+
+**The maintainer, 2026-09-03:** *"Wikitext should be `wikitext/repo`,
+`wikitext/changes`, `wikitext/logic` (when we get to that eventually)."*
+
+The export wrote entity pages and changelog pages into the same directory and
+told them apart by a leading underscore on `_changes/`. **That rule was
+load-bearing and it was a naming convention.** A repository whose class name
+began with an underscore would have stopped publishing with nothing reporting
+it, and the uploader could only ever say what a directory was *not*.
+
+```
+exported/<version>/wikitext/
+    repo/         one directory per repository, one file per entity
+    changes/      <Category>/<Repo>.txt, the reference export's own shape
+    _omitted.json, _uploaded.json    records about the export, not pages
+```
+
+## The tree is a value, not a path a caller inspects
+
+`wiki.trees` holds the `wikitext` name, the `Tree` enum and `title_of`. The
+uploader is handed `Tree.REPO` and asks the tree what to call what it finds.
+**Which tree a file came out of is exactly what decides its title** -- an entity
+page is its own title and a changelog page is `Changelog/<version>/<Name>` --
+so a caller that did not say which tree it wanted could only guess. The
+underscore rule is deleted rather than kept as a second guard.
+
+## `logic/` is not created
+
+Nothing writes it yet. `repo/` and `changes/` exist because a writer made them,
+and **a directory that always exists and is always empty is a claim that
+something writes it** -- the same failure as a plausible-looking value standing
+in for a real one. `Tree` has no `LOGIC` member for the same reason: the name is
+reserved by the decision, not by code that does nothing. When the logic writer
+arrives it makes its own directory, as the other two do.
+
+## The records stay at the top of `wikitext/`
+
+`_omitted.json` and `_uploaded.json` are records *about* the export rather than
+pages, and they do not move into a tree. This is not only tidiness:
+`upload.sent_root` is `root.parent / "uploaded"`, so an uploader whose root
+became `wikitext/repo/` would have relocated the sent-text cache from
+`exported/<version>/uploaded/` to `exported/<version>/wikitext/uploaded/`, and
+every page would have read as never-sent for one run. The uploader keeps
+`wikitext/` as its root and walks `root / tree`.
+
+## Measured 2026-09-04 at 1.20d, against the main checkout's data
+
+The worktree holds almost no `generated/`, so the export was run with
+`--sections-root` pointed at the main checkout's sections and compared against a
+copy of the export taken before the move.
+
+- **Paths moved and nothing else.** Compared by *(repository, published title,
+  text)* rather than by counting: **2,898 entity pages**, none added, none
+  missing, none whose text changed. Compared by *(filed path under the tree,
+  published title, text)*: **19 changelog pages**, likewise -- so the shape
+  below `changes/` is what was below `_changes/`, file for file.
+- **The comparison against the reference export is unchanged to the line**:
+  2,505 shared, 407 identical, 816 agreeing once the reference's own damage is
+  set aside, 393 new, 107 missing, and every difference class the same.
+- **The JSON export is untouched**: 782 files identical either side. `wikitext/`
+  is not an archived artefact -- nothing under `core/store/` reads or writes it
+  -- so `formatVersion` does not describe it, and this move does not bump it.
+  A consumer reading the wikitext tree by path does see the change.
+
+## Counts the brief carried that did not survive re-measurement
+
+- **Nine repository directories, not ten.** `WRITERS` has nine entries; the
+  tenth entry in the old listing was `_omitted.json`, which is a file.
+- **`"wikitext"` was a path literal in four files and seven places**, not
+  thirteen modules -- three in `core/cli/wiki.py`, one in `core/wiki/export.py`,
+  three in tests. The other sixteen mentions are prose in docstrings and one
+  import name. It is one constant now regardless, because the three tree names
+  arrived with it.

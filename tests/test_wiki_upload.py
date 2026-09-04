@@ -17,7 +17,7 @@ from idleonwikibot.core.cli import main
 from idleonwikibot.core.diff import changelog, presentation
 from idleonwikibot.core.diff.changelog import FieldLine, Page, PatchPages, RowLine
 from idleonwikibot.core.diff.data import ExportDiff, FieldChange, RepoDiff, RowChange
-from idleonwikibot.core.wiki import changes, omit, upload
+from idleonwikibot.core.wiki import changes, omit, trees, upload
 
 VERSION = "1.20d"
 
@@ -153,7 +153,7 @@ class _NeverAsked:
 
 @pytest.fixture
 def written(tmp_path: Path) -> Path:
-    root = tmp_path / VERSION / "wikitext" / "NpcRepo"
+    root = trees.folder_of(tmp_path / VERSION, trees.Tree.REPO) / "NpcRepo"
     root.mkdir(parents=True)
     (root / "Amarok.txt").write_text("{{npc\n}}", encoding="utf-8")
     return tmp_path
@@ -206,7 +206,9 @@ def test_a_dry_run_records_what_it_would_have_written(
         ]
     )
     manifest = json.loads(
-        (written / VERSION / "wikitext" / upload.MANIFEST).read_text(encoding="utf-8")
+        (trees.root_of(written / VERSION) / upload.MANIFEST).read_text(
+            encoding="utf-8"
+        )
     )
     assert manifest["uploaded"] is False
     assert manifest["pages"] == {"Amarok": "create"}

@@ -4,7 +4,11 @@ The layout mirrors the JSON export -- a directory per repository, a file per
 entity -- so a page can be diffed against the one 3.0 wrote for the same thing
 without anything having to be moved first::
 
-    exported/<version>/wikitext/<RepoName>/<Page title>.txt
+    exported/<version>/wikitext/repo/<RepoName>/<Page title>.txt
+
+One tree per kind of page, so nothing has to read a directory's name to find
+out what is in it -- see :mod:`wiki.trees`. The records beside the pages, which
+are not pages, stay at the top of ``wikitext/``.
 
 **A page title is a filename here and a wiki page name there**, and the two are
 the same string on purpose: a page written to a file nobody can map back to a
@@ -31,6 +35,7 @@ from idleonwikibot.core.wiki import (
     weekly_boss,
 )
 from idleonwikibot.core.wiki.source import Source
+from idleonwikibot.core.wiki.trees import Tree, root_of
 from idleonwikibot.repos.version import Version
 
 #: One page: the title it is filed under, and its wikitext.
@@ -54,9 +59,9 @@ WRITERS: dict[str, Writer] = {
     "WeeklyBossRepo": weekly_boss.pages,
 }
 
-#: Where the export records which of its pages are not for the wiki. Beside the
-#: pages and named with a leading underscore, which is how the tree marks a file
-#: that is not itself a page.
+#: Where the export records which of its pages are not for the wiki. At the top
+#: of ``wikitext/`` rather than inside a tree: it is a record about the export,
+#: and the trees below it hold pages and nothing else.
 OMITTED = "_omitted.json"
 
 #: Characters a filename cannot hold on Windows. A page title containing one is
@@ -70,6 +75,7 @@ UNSAFE = set('<>:"/\\|?*')
 class WikiExport:
     """What one wikitext export produced."""
 
+    #: ``wikitext/`` itself, which holds the trees and the records beside them.
     root: Path
     written: list[Path] = field(default_factory=list)
     #: Repositories with a writer whose sections this version does not have.
@@ -84,6 +90,11 @@ class WikiExport:
     @property
     def pages(self) -> int:
         return len(self.written)
+
+    @property
+    def pages_root(self) -> Path:
+        """The tree the entity pages go in, which is not where the records go."""
+        return self.root / Tree.REPO.value
 
 
 def export_wikitext(
@@ -108,7 +119,7 @@ def export_wikitext(
         raise KeyError(f"No wiki pages are written for {only}")
 
     source = Source.for_version(version)
-    export = WikiExport(root=root / "wikitext")
+    export = WikiExport(root=root_of(root))
 
     for name in names:
         repo_class = _repository(name)
@@ -143,7 +154,7 @@ def _repository(name: str) -> type:
 
 
 def _write(export: WikiExport, repository: str, pages: Iterable[Page]) -> None:
-    folder = export.root / repository
+    folder = export.pages_root / repository
     folder.mkdir(parents=True, exist_ok=True)
     for title, text in pages:
         if UNSAFE & set(title):
