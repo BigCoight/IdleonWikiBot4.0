@@ -32,6 +32,15 @@ renderer: false
   reader counting a list starts at the first. A list that **changed** still
   goes an index at a time, since there the index is the news, and a list of
   **objects** still opens into an entry per element with its fields beneath.
+- **A field nothing declares is still given its words.** `levelReqToCraft`
+  reads `Level req to craft`. Two things put an undeclared key on a page and
+  neither is a reason to show a reader camelCase: an archived export holding a
+  field the model has dropped, and a repository whose rows are **several
+  models** -- `SpecificItemRepo` builds one of twenty by `typeGen`, and its
+  style comes from the base, which declares five fields of the eighteen a
+  helmet has. `x1` and `i2` still stand exactly as they are: they admit that
+  nobody knows what the column holds, and "X 1" would make the admission look
+  like a name.
 - **`Meta.hide` is declared by the model that owns the field, and reaches
   wherever that model is held.** `Source` says which of its fields a changelog
   leaves out, and that answer binds on `SourceRepo`'s own rows and on the

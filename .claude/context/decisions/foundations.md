@@ -1287,3 +1287,20 @@ reads for a moment as one number cut in half.
 When a list **changed**, the index is the news -- which element moved is the
 whole of what happened -- so that path is untouched. A list of **objects** is a
 table rather than a sentence and still opens into an entry per element.
+
+## A field nothing declares is still given its words
+
+`RowStyle.label` returned the raw key for anything the model did not declare, so
+a page showed `levelReqToCraft` beside `Sell price`. Two things put a key there:
+an archived export holding a field the model has since dropped, and -- the one
+nobody had noticed -- **a repository whose rows are several models**.
+`SpecificItemRepo` builds one of twenty by `typeGen`, `model_class()` is the
+base, and the base declares five fields of the eighteen a helmet has. Most of an
+item's row was never going to be labelled.
+
+The derivation stays **sentence case**, matching every declared label beside it:
+title case would put `displayName` and `display_name` under two different labels
+for one field, which is the reason `words` gives for being sentence case in the
+first place. `PLACEHOLDER` keys are still shown raw, because `x1` admits that
+nobody knows what the column holds and "X 1" makes the admission look like a
+name.
