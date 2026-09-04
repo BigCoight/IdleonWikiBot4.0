@@ -31,7 +31,13 @@ from __future__ import annotations
 
 import re
 
-from idleonwikibot.core.diff.changelog import FieldLine, Page, PatchPages, RowLine
+from idleonwikibot.core.diff.changelog import (
+    ABSENT,
+    FieldLine,
+    Page,
+    PatchPages,
+    RowLine,
+)
 from idleonwikibot.core.diff.presentation import style_for
 from idleonwikibot.core.wiki import template
 from idleonwikibot.repos import overrides
@@ -117,7 +123,24 @@ def _field(line: FieldLine, depth: int) -> str:
     if line.inside:
         out = _bold(line.label, depth)
         return out + "".join(_field(nested, depth + 1) for nested in line.inside)
-    return template.inline("patchnote", line.label, line.before, line.after, depth) + "\n"
+    return (
+        template.inline(
+            "patchnote", line.label, _side(line.before), _side(line.after), depth
+        )
+        + "\n"
+    )
+
+
+def _side(value: str) -> str:
+    """One side of a change, as the wiki's own template wants it.
+
+    A row that arrived or vanished whole has nothing on one side, and the
+    template strikes through whatever it is given: `--` comes out as a crossed
+    out `--`, which reads as `==` and appears on every line of every new row.
+    Given nothing to strike through it writes nothing, which is what a side
+    that does not exist should look like.
+    """
+    return " " if value == ABSENT else value
 
 
 def _display(row: RowLine, items: bool) -> str:

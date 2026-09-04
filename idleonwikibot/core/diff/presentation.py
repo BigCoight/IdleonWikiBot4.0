@@ -98,6 +98,10 @@ class RowStyle:
     #: ``Meta.kind``. Empty where the model declares none, which is most of
     #: them: a repository whose rows are all one sort has nothing to group by.
     kind_field: str = ""
+    #: The exported key of the field a row is keyed by, from ``Meta.match_on``.
+    #: Written in the heading like the title is, so a row that arrived whole does
+    #: not carry it twice.
+    key_field: str = ""
     #: Whether the repository's rows are items, from its own ``names_from``.
     #: Written down there rather than guessed from the category, because 52 ids
     #: are in both of the game's namespaces -- and a renderer that reaches for
@@ -267,6 +271,7 @@ def style_of_model(model: type[Model], title: str, category: str = "") -> RowSty
         },
         title_field=keys.get(str(declared), DISPLAY_NAME),
         kind_field=keys.get(str(sort), "") if sort else "",
+        key_field=keys.get(str(model.match_on()), ""),
     )
 
 

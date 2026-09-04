@@ -38,6 +38,11 @@ class BaseItem(Model):
     class Meta:
         match_on = "internal_name"
         kind = "type"
+        #: The token that decides which of the twenty item models gets built.
+        #: Written for us: it is how this repository dispatches, and a reader
+        #: told `aHelmetMTX` learns nothing that `Type` has not already said in
+        #: their own words.
+        hide = ("type_gen",)
 
     @classmethod
     def from_definition(cls, definition: ItemDefinition) -> Self:

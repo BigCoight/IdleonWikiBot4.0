@@ -740,17 +740,13 @@ def _new_fields(
 ) -> tuple[list[FieldLine], int]:
     """What a row a patch added or removed actually is, and what was left out.
 
-    **The field the row is named by is not written again.** Every renderer puts
-    it in the heading -- the wiki as the row's own line, the other three as
-    ``Aegean Coral  (Coral5)`` -- so a `Display name` line under it says the
-    same words a second time. That is the parent-row fault one level up, and it
-    is not *hidden*: it is shown, immediately above, so it is not counted either.
-
-    The row's **key** is written, and deliberately. The wiki's heading carries
-    only the name, and two rows in one patch can share one -- `Singed Nametag`
-    arrived twice on 1.20b -> 1.20c, as `EquipmentNametag42` and
-    `EquipmentNametagReplica42` -- so dropping it would print two identical
-    headings with no way to tell which is which.
+    **Nothing the headings already say is written again.** Three fields name a
+    row rather than describe it, and each is written above it: the one it is
+    titled by, the one it is keyed by, and the one it is grouped by --
+    `Fudd Hat`, `EquipmentHats141` and the `Premium Helmet` the table is headed
+    with. Repeating them underneath is the parent-row fault one level up, and
+    none of the three is *hidden*: each is shown, immediately above, so none is
+    counted either.
 
     Only the fields it has a value for. A new card's monster, effect, category
     and order are what a reader came for; its empty slots are the noise that
@@ -771,11 +767,12 @@ def _new_fields(
     if not isinstance(body, dict):
         return [], 0
     here = _Within(style)
+    heading = {style.title_field, style.key_field, style.kind_field} - {""}
     shown = [
         key
         for key in sorted(body, key=style.rank)
         if key not in style.hidden
-        and key != style.title_field
+        and key not in heading
         and _worth_printing(body[key])
     ]
     left_out = sum(1 for key in body if key in style.hidden)

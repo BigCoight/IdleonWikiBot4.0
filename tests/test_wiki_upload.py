@@ -365,8 +365,11 @@ class TestAPageIsNotAScreen:
             changelog.build(diff, None, "1.19", "1.20", value_limit=None).data[0]
         )
         assert '{"item"' not in text
-        assert "{{patchnote|Item|--|Coral5|" in text
-        assert "{{patchnote|Kind|--|Item|" in text
+        # The side a new value has nothing on is left blank rather than struck
+        # through: the template crosses out whatever it is given, and `--` came
+        # out as `==` on every line of every new row.
+        assert "{{patchnote|Item| |Coral5|" in text
+        assert "{{patchnote|Kind| |Item|" in text
 
     def test_a_page_note_carries_no_markdown(self) -> None:
         # `**1533 rows changed only in `Order`.**` renders as four asterisks and
