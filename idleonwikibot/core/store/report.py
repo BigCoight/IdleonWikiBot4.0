@@ -210,12 +210,20 @@ class Changelog:
             )
         return "\n".join(lines)
 
-    def pages(self) -> changelog.PatchPages:
+    def pages(
+        self, value_limit: int | None = changelog.VALUE_LIMIT
+    ) -> changelog.PatchPages:
         """This patch split into a page per repository and per logic function.
 
         Built from the comparisons that were actually made, so a capture that
         could not answer for its data contributes no data pages rather than an
         empty index -- a page that exists says something changed.
+
+        Args:
+            value_limit: How much of one value the pages carry, or ``None`` for
+                all of it. The default is what a person reads on a screen; a
+                caller writing a page somebody else publishes passes ``None``,
+                because a value cut on a page is not the value.
         """
         data = self.result(Artefact.DATA)
         logic = self.result(Artefact.RULES)
@@ -224,6 +232,7 @@ class Changelog:
             logic if isinstance(logic, LogicDiff) else None,
             self.old.label,
             self.new.label,
+            value_limit=value_limit,
         )
 
     def result(

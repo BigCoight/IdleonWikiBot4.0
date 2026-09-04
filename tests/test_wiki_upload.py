@@ -14,7 +14,9 @@ from typing import Any
 import pytest
 
 from idleonwikibot.core.cli import main
+from idleonwikibot.core.diff import changelog, presentation
 from idleonwikibot.core.diff.changelog import FieldLine, Page, PatchPages, RowLine
+from idleonwikibot.core.diff.data import ExportDiff, FieldChange, RepoDiff, RowChange
 from idleonwikibot.core.wiki import changes, omit, upload
 
 VERSION = "1.20d"
@@ -326,3 +328,156 @@ def _item() -> Any:
         type = "Bow"
 
     return Item()
+
+
+class TestAPageIsNotAScreen:
+    """What a changelog page must not carry, because somebody publishes it.
+
+    Each of these was on a page this project wrote before it was fixed, so
+    each is a live constraint rather than a precaution.
+    """
+
+    def test_no_value_on_a_page_is_ever_cut(self) -> None:
+        # An elision published to a public wiki is a value that looks like a
+        # value and is not one. The app cuts at 70 characters and is right to;
+        # a page asks for the whole value instead.
+        long = "A description the game ships that runs well past seventy characters "
+        long += "and then keeps going for a while yet."
+        diff = _one_field_changed("description", "short", long)
+        whole = changelog.build(diff, None, "1.19", "1.20", value_limit=None)
+        cut = changelog.build(diff, None, "1.19", "1.20")
+        assert "…" not in changes.page_text(whole.data[0])
+        assert long in changes.page_text(whole.data[0])
+        assert "…" in changes.page_text(cut.data[0])
+
+    def test_a_container_is_written_as_its_fields_and_never_as_json(self) -> None:
+        # `{"item": "Coral5", "chance": 2e-09, "quantity": 1, "kind": "Item", "q…`
+        # reached a page. A reader cannot use it and it is not even well formed.
+        diff = _one_field_changed(
+            "sources", None, [{"item": "Coral5", "chance": 2, "kind": "Item"}]
+        )
+        text = changes.page_text(
+            changelog.build(diff, None, "1.19", "1.20", value_limit=None).data[0]
+        )
+        assert '{"item"' not in text
+        assert "{{patchnote|Item|--|Coral5|" in text
+        assert "{{patchnote|Kind|--|Item|" in text
+
+    def test_a_page_note_carries_no_markdown(self) -> None:
+        # `**1533 rows changed only in `Order`.**` renders as four asterisks and
+        # two backticks on a wiki. The sentence is the content; the emphasis is
+        # this project's terminal talking.
+        page = Page(
+            kind="data",
+            slug="SlabItemSortRepo",
+            title="Slab Item Sort",
+            rows=[RowLine(kind="added", title="Fudd Hat", key="EquipmentHats141")],
+            notes=(changelog.PageNote(text="**303 rows** changed only in `Order`.", rows=303),),
+        )
+        text = changes.page_text(page)
+        assert "**" not in text
+        assert "`" not in text
+        assert "303 rows changed only in Order." in text
+
+
+class TestWhichRowsShareAHeading:
+    """The reference groups changed rows by the kind of thing each one is."""
+
+    def test_rows_are_grouped_by_the_kind_their_model_declares(self) -> None:
+        # 3.0 put `Pendant`, `Card` and `Ore` over its item changelog rather
+        # than one heading saying `Item` fifty times. The kind is a field of
+        # the row, declared by the model as `Meta.kind`.
+        page = Page(
+            kind="data",
+            slug="SpecificItemRepo",
+            title="Specific Item",
+            rows=[
+                RowLine(kind="changed", title="Amarok Pendant", key="P1", group="Pendant"),
+                RowLine(kind="changed", title="Green Mushroom Card", key="C1", group="Card"),
+                RowLine(kind="changed", title="Chaotic Pendant", key="P2", group="Pendant"),
+            ],
+        )
+        text = changes.page_text(page)
+        assert "{{patchnote/head|changed=Pendant}}" in text
+        assert "{{patchnote/head|changed=Card}}" in text
+        assert "{{patchnote/head|changed=Specific Item}}" not in text
+        # Both pendants under the one heading, rather than a heading each.
+        assert text.count("{{patchnote/head|changed=Pendant}}") == 1
+
+    def test_a_repository_whose_model_declares_no_kind_keeps_one_heading(self) -> None:
+        # Most repositories hold one sort of thing, and a heading per row is no
+        # grouping at all -- it is the row's name said twice.
+        page = Page(
+            kind="data",
+            slug="BubbleRepo",
+            title="Bubble",
+            rows=[RowLine(kind="changed", title="Swift Steppin", key="B1")],
+        )
+        text = changes.page_text(page)
+        assert "{{patchnote/head|changed=Bubble}}" in text
+
+    def test_the_item_model_declares_its_type_as_the_kind(self) -> None:
+        # The declaration is the whole mechanism, and a model losing it would
+        # only show up as a page quietly ungrouping.
+        style = presentation.style_for("SpecificItemRepo")
+        assert style.kind_field == "Type"
+        assert style.kind_of({"Type": "Pendant"}) == "Pendant"
+        assert style.kind_of({"Type": None}) == ""
+
+
+class TestWhichRepositoriesPublish:
+    def test_a_repository_the_maintainer_excluded_gets_no_page(self) -> None:
+        # `ItemRepo` holds no content of its own -- every field is another
+        # repository's rows -- so its page says the same change happened twice.
+        patch = PatchPages(old_version="1.19b", new_version="1.20")
+        for slug in ("ItemRepo", "BubbleRepo"):
+            patch.data.append(
+                Page(
+                    kind="data",
+                    slug=slug,
+                    title=slug.removesuffix("Repo"),
+                    category="Item",
+                    rows=[RowLine(kind="added", title="A thing", key="K1")],
+                )
+            )
+        written = [where for where, _ in changes.pages(patch)]
+        assert written == ["Item/BubbleRepo"]
+
+    def test_every_excluded_name_is_a_repository_that_exists(self) -> None:
+        # A repository renamed in the tree and not in the file would start
+        # publishing again in silence, which is the one way this list can rot.
+        assert "ItemRepo" in changes.unpublished()
+
+
+class TestWhatAPageIsCalled:
+    """The published name is not the folder the file is filed under."""
+
+    def test_a_page_name_splits_the_repository_on_its_capitals(self) -> None:
+        assert changes.page_name("SlabItemSortRepo") == "Slab Item Sort"
+        assert changes.page_name("EventShopRepo") == "Event Shop"
+        assert changes.page_name("NpcRepo") == "Npc"
+
+    def test_the_one_repository_the_wiki_calls_something_else_keeps_it(self) -> None:
+        # `Changelog/1.19/Items` exists. Writing the derived `Specific Item`
+        # would create a second page for a thing that already has one, and a
+        # person undoes that by hand.
+        assert changes.page_name("SpecificItemRepo") == "Items"
+
+    def test_a_page_is_addressed_under_its_version(self) -> None:
+        assert changes.page_title("1.20", "AnvilRepo") == "Changelog/1.20/Anvil"
+
+
+def _one_field_changed(field: str, before: object, after: object) -> Any:
+    """One repository, one row, one field that moved. Enough to render a page."""
+    diff = ExportDiff(old_version="1.19", new_version="1.20")
+    repo = RepoDiff(name="ItemRepo", category="Item")
+    repo.order = ["K1"]
+    repo.rows = {"K1": {"displayName": "A thing", field: after}}
+    repo.changed = [
+        RowChange(
+            key="K1",
+            fields=(FieldChange(field=field, before=before, after=after),),
+        )
+    ]
+    diff.repos.append(repo)
+    return diff

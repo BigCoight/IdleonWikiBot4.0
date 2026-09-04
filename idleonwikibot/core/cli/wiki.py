@@ -20,6 +20,7 @@ what is left over for a person to judge.
 from __future__ import annotations
 
 import argparse
+from collections import Counter
 from difflib import unified_diff
 from pathlib import Path
 
@@ -31,10 +32,11 @@ from idleonwikibot.core.cli.common import (
 )
 from idleonwikibot.core.cli.resolve import NotExtracted, add_version, sections_for
 from idleonwikibot.core.store.archive import Archive, MissingArtefact
-from idleonwikibot.core.store.report import build_changelog
-from idleonwikibot.core.wiki import changes, upload
+from idleonwikibot.core.store.rederive import CannotRederive, rederive_pair
+from idleonwikibot.core.store.report import AT_THE_TIME, REDERIVED, build_changelog
+from idleonwikibot.core.wiki import changes, settle, upload
 from idleonwikibot.core.wiki.client import Wiki, WikiError
-from idleonwikibot.core.wiki.compare import Kind, Report, compare_tree
+from idleonwikibot.core.wiki.compare import Difference, Kind, Report, compare_tree
 from idleonwikibot.core.wiki.export import WRITERS, export_wikitext
 from idleonwikibot.repos.version import Version
 
@@ -68,6 +70,15 @@ def add_parser(subcommands: argparse._SubParsersAction[argparse.ArgumentParser])
     )
     patch.add_argument("old", nargs="?", help="The earlier build. Default: the pair.")
     patch.add_argument("new", nargs="?", help="The later build.")
+    patch.add_argument(
+        "--at-the-time",
+        action="store_true",
+        help=(
+            "Compare the artefacts as each capture recorded them, rather than "
+            "re-deriving both with today's code. Faster, and the pages then "
+            "report fields our own models gained as though the game changed them."
+        ),
+    )
     add_exported_root(patch)
     add_common(patch)
     add_archive_root(patch)
@@ -90,6 +101,16 @@ def add_parser(subcommands: argparse._SubParsersAction[argparse.ArgumentParser])
         type=int,
         default=0,
         help="Print this many unexplained differences per repository.",
+    )
+    diff.add_argument(
+        "--settle",
+        action="store_true",
+        help=(
+            "For every line the comparison leaves unclassified, ask the archive "
+            "which side is right: a value that moved between two builds we hold "
+            "is the game's, one that never moved is left for a person. Reads "
+            "every capture, so it takes minutes."
+        ),
     )
     add_exported_root(diff)
     add_common(diff)
@@ -168,15 +189,37 @@ def run_wiki_changes(args: argparse.Namespace) -> int:
     except (KeyError, ValueError) as error:
         return fail(error)
 
-    report = build_changelog(old, new)
+    mode = AT_THE_TIME
+    if old.entry.format_version != new.entry.format_version and not args.at_the_time:
+        # A changelog page is published, so an unlike-for-unlike comparison is
+        # worse here than in the terminal: a reader has no way to tell our own
+        # models moving from the game moving, and the page does not say. On
+        # 1.19b -> 1.20 that was 9,243 of 29,895 field lines and 29 whole pages.
+        print(
+            f"  {old.label} was written at format {old.entry.format_version} and "
+            f"{new.label} at {new.entry.format_version}; re-deriving both so the "
+            f"pages are about the game"
+        )
+        try:
+            old, new = rederive_pair(
+                archive, (old, new), progress=lambda step: print(f"  {step} ...")
+            )
+            mode = REDERIVED
+        except CannotRederive as error:
+            return fail(error)
+
+    report = build_changelog(old, new, mode=mode)
     root = args.exported_root / new.label / "wikitext" / "_changes"
-    written = 0
-    for where, text in changes.pages(report.pages()):
+    written = []
+    for where, text in changes.pages(report.pages(value_limit=None)):
         path = root / f"{where}.txt"
         path.parent.mkdir(parents=True, exist_ok=True)
         path.write_text(text, encoding="utf-8", newline="\n")
-        written += 1
-    print(f"{old.label} -> {new.label}: {written} pages -> {root}")
+        written.append(where)
+    print(f"{old.label} -> {new.label}: {len(written)} pages -> {root}")
+    print(f"  compared using {mode}")
+    for where in written:
+        print(f"  {where}.txt -> {changes.page_title(new.label, where.rpartition('/')[2])}")
     return 0
 
 
@@ -196,6 +239,7 @@ def run_wiki_diff(args: argparse.Namespace) -> int:
 
     names = [args.only] if args.only else sorted(WRITERS)
     total = Report()
+    reports: dict[str, list[Difference]] = {}
     for name in names:
         theirs = args.reference / name
         if not theirs.is_dir():
@@ -203,12 +247,43 @@ def run_wiki_diff(args: argparse.Namespace) -> int:
             continue
         report = compare_tree(theirs, ours_root / name)
         _print_repository(name, report, args.show)
+        reports[name] = report.differences
         _absorb(total, report)
 
     if len(names) > 1:
         print()
         _print_repository("all", total, 0)
+    if args.settle:
+        _print_settled(reports, Archive(args.archive_root))
     return 0
+
+
+def _print_settled(
+    reports: dict[str, list[Difference]], archive: Archive
+) -> None:
+    """Ask the archive which side is right, for every unclassified line.
+
+    Oldest build first, which is what makes the run of values a history.
+    """
+    builds = [one.stated for one in archive.in_build_order() if one.stated]
+    print()
+    print(f"settling against {len(builds)} build(s) in the archive")
+    found = settle.settle(
+        reports, builds, progress=lambda label: print(f"  {label} ...", flush=True)
+    )
+    print()
+    total: Counter[str] = Counter()
+    for name in sorted(found):
+        one = found[name]
+        if not one.verdicts:
+            continue
+        print(one.render())
+        total.update(one.by_verdict())
+    print()
+    print(f"all{'':14}{sum(total.values()):6} unclassified line(s)")
+    for verdict in (settle.MOVED, settle.UNMOVED, settle.UNREACHED):
+        if total[verdict]:
+            print(f"{'':17}{total[verdict]:6}  {verdict}")
 
 
 def _absorb(total: Report, one: Report) -> None:

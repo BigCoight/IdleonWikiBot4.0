@@ -154,6 +154,10 @@ class RowLine:
     #: True when every difference on this row is a field one capture has and
     #: the other has not -- this project's models moving, not the game.
     shape_only: bool = False
+    #: What sort of thing this row is -- `Pendant`, `Card` -- from the model's
+    #: ``Meta.kind``. Empty where the model declares none, and a renderer that
+    #: groups by it puts those rows under the repository's own heading.
+    group: str = ""
 
     @property
     def heading(self) -> str:
@@ -387,12 +391,14 @@ def _text(value: Any) -> str:
     return " ".join(text.split())
 
 
-def _short(value: Any) -> str:
+def _short(value: Any, limit: int | None = VALUE_LIMIT) -> str:
     text = _text(value)
-    return text if len(text) <= VALUE_LIMIT else text[: VALUE_LIMIT - 1] + "…"
+    if limit is None or len(text) <= limit:
+        return text
+    return text[: limit - 1] + "…"
 
 
-def _windowed(before: Any, after: Any) -> tuple[str, str]:
+def _windowed(before: Any, after: Any, limit: int | None = VALUE_LIMIT) -> tuple[str, str]:
     """Two long values, cut around where they differ rather than from the start.
 
     Cutting from the start is what produced two identical 70-character prefixes
@@ -402,27 +408,33 @@ def _windowed(before: Any, after: Any) -> tuple[str, str]:
     the difference is on screen by construction.
     """
     was, now = _text(before), _text(after)
-    if len(was) <= VALUE_LIMIT and len(now) <= VALUE_LIMIT:
+    if limit is None or (len(was) <= limit and len(now) <= limit):
         return was, now
     common = 0
     while common < min(len(was), len(now)) and was[common] == now[common]:
         common += 1
     start = max(0, common - AROUND)
-    return _cut(was, start), _cut(now, start)
+    return _cut(was, start, limit), _cut(now, start, limit)
 
 
-def _cut(text: str, start: int) -> str:
+def _cut(text: str, start: int, limit: int | None = VALUE_LIMIT) -> str:
     """One value from ``start``, marked at whichever end was cut off."""
-    if len(text) <= VALUE_LIMIT and not start:
+    if limit is None:
+        return text
+    if len(text) <= limit and not start:
         return text
     head = "…" if start else ""
-    body = text[start : start + VALUE_LIMIT - len(head)]
+    body = text[start : start + limit - len(head)]
     tail = "…" if start + len(body) < len(text) else ""
-    return f"{head}{body[: VALUE_LIMIT - len(head) - len(tail)]}{tail}"
+    return f"{head}{body[: limit - len(head) - len(tail)]}{tail}"
 
 
 def _value_lines(
-    label: str, before: Any, after: Any, depth: int = 0
+    label: str,
+    before: Any,
+    after: Any,
+    depth: int = 0,
+    limit: int | None = VALUE_LIMIT,
 ) -> list[FieldLine]:
     """One changed field, as the lines it takes to say what changed inside it.
 
@@ -436,35 +448,47 @@ def _value_lines(
         depth: How many containers have been opened above this one. At
             :data:`VALUE_DEPTH` the value is printed as it stands rather than
             opened further -- see what was measured there.
+        limit: How much of one value is shown, or ``None`` for all of it. A
+            renderer whose output a person reads on a screen wants a limit; one
+            writing a page wants the value, because an elision on a page is a
+            value that looks like a value and is not one.
     """
     if depth < VALUE_DEPTH:
         if isinstance(before, dict) and isinstance(after, dict):
-            return _inside(label, before, after, depth)
+            return _inside(label, before, after, depth, limit)
         if isinstance(before, list) and isinstance(after, list):
-            return _elements(label, before, after, depth)
-    was, now = _windowed(before, after)
+            return _elements(label, before, after, depth, limit)
+    was, now = _windowed(before, after, limit)
     return [
         FieldLine(
             label=label,
             before=was,
             after=now,
-            inside=_one_sided(label, before, after),
+            inside=_one_sided(label, before, after, limit),
         )
     ]
 
 
-def _one_sided(label: str, before: Any, after: Any) -> tuple[FieldLine, ...]:
-    """An object one side has and the other has not, as its own fields.
+def _one_sided(
+    label: str, before: Any, after: Any, limit: int | None = VALUE_LIMIT
+) -> tuple[FieldLine, ...]:
+    """A container one side has and the other has not, as what is in it.
 
-    A list element a patch added or removed has nothing to compare against, so
-    the recursion above stops at it and prints the whole element -- and cut to
-    :data:`VALUE_LIMIT` that comes out severed mid-key. What it *is* is the
-    only thing there is to say about it, which is decision 165's argument about
-    a new row, one level down.
+    A value a patch added or removed has nothing to compare against, so the
+    recursion above stops at it and prints the whole thing -- which as a single
+    string is a line of JSON, and cut to a limit is a line of JSON severed
+    mid-key. What it *is* is the only thing there is to say about it, which is
+    decision 165's argument about a new row, one level down.
 
-    **One level and no further.** These fields are the deepest thing the
-    archive holds (see :data:`VALUE_DEPTH`), and a container among them keeps
-    its own value rather than being opened again.
+    An **object** opens into its fields; a **list** opens into its elements,
+    and an element that is an object into that element's fields. Those are the
+    two shapes a one-sided value has -- one `Sources` element arriving inside a
+    list both captures have, and the whole `Sources` list arriving at once --
+    and the second is the one that reaches a page as JSON when nothing opens it.
+
+    **No further than that.** Those fields are the deepest thing the archive
+    holds (see :data:`VALUE_DEPTH`), and a container among them keeps its own
+    value rather than being opened again.
 
     Each carries its bare field name, not the path: it is *inside* the line
     above it, which already spells the path out, and a renderer that draws
@@ -473,23 +497,68 @@ def _one_sided(label: str, before: Any, after: Any) -> tuple[FieldLine, ...]:
     Fields it has no value for are left out, for the reason a new row's are:
     a drop nobody linked to a quest carrying a null `questLink` is not news.
     """
+    if isinstance(before, list) != isinstance(after, list):
+        whole = before if isinstance(before, list) else after
+        return _one_sided_list(whole, isinstance(before, list), limit)
     body = before if isinstance(before, dict) else after
     if not isinstance(body, dict) or isinstance(before, dict) == isinstance(after, dict):
         return ()
-    gone = isinstance(before, dict)
+    return _fields_of(body, isinstance(before, dict), limit)
+
+
+def _fields_of(
+    body: dict[str, Any], gone: bool, limit: int | None
+) -> tuple[FieldLine, ...]:
+    """One object's fields, written on whichever side has it."""
     return tuple(
         FieldLine(
             label=words(key),
-            before=_short(body[key]) if gone else ABSENT,
-            after=ABSENT if gone else _short(body[key]),
+            before=_short(body[key], limit) if gone else ABSENT,
+            after=ABSENT if gone else _short(body[key], limit),
         )
         for key in body
         if body[key] not in (None, "", [], {})
     )
 
 
+def _one_sided_list(
+    elements: list[Any], gone: bool, limit: int | None
+) -> tuple[FieldLine, ...]:
+    """A whole list one side has, as one line per element.
+
+    Capped at :data:`ELEMENT_LIMIT`, as a list that changed on both sides is
+    and for the same reason: a bulk append is worth counting rather than
+    listing. **The cap is said out loud**, never quietly applied.
+    """
+    shown = elements[:ELEMENT_LIMIT]
+    lines = [
+        FieldLine(
+            label=f"[{index}]",
+            before=_short(one, limit) if gone else ABSENT,
+            after=ABSENT if gone else _short(one, limit),
+            inside=_fields_of(one, gone, limit) if isinstance(one, dict) else (),
+        )
+        for index, one in enumerate(shown)
+    ]
+    if len(elements) > len(shown):
+        rest = len(elements) - len(shown)
+        lines.append(
+            FieldLine(
+                label=f"{rest} more of {len(elements)} elements",
+                before="",
+                after="",
+                note=True,
+            )
+        )
+    return tuple(lines)
+
+
 def _inside(
-    label: str, before: dict[str, Any], after: dict[str, Any], depth: int = 0
+    label: str,
+    before: dict[str, Any],
+    after: dict[str, Any],
+    depth: int = 0,
+    limit: int | None = VALUE_LIMIT,
 ) -> list[FieldLine]:
     """A nested object, as the paths of the fields that moved inside it."""
     found: list[FieldLine] = []
@@ -497,12 +566,18 @@ def _inside(
         was, now = before.get(key, MISSING), after.get(key, MISSING)
         if was == now and was is not MISSING and now is not MISSING:
             continue
-        found.extend(_value_lines(f"{label}{PATH}{words(key)}", was, now, depth + 1))
+        found.extend(
+            _value_lines(f"{label}{PATH}{words(key)}", was, now, depth + 1, limit)
+        )
     return found
 
 
 def _elements(
-    label: str, before: list[Any], after: list[Any], depth: int = 0
+    label: str,
+    before: list[Any],
+    after: list[Any],
+    depth: int = 0,
+    limit: int | None = VALUE_LIMIT,
 ) -> list[FieldLine]:
     """A list, as the indices that moved.
 
@@ -527,7 +602,7 @@ def _elements(
     found = [
         line
         for index, old, new in moved[:ELEMENT_LIMIT]
-        for line in _value_lines(f"{label} [{index}]", old, new, depth + 1)
+        for line in _value_lines(f"{label} [{index}]", old, new, depth + 1, limit)
     ]
     if len(moved) > ELEMENT_LIMIT:
         rest = len(moved) - ELEMENT_LIMIT
@@ -542,13 +617,26 @@ def _elements(
     return found
 
 
-def _new_fields(body: Any, style: RowStyle) -> tuple[list[FieldLine], int]:
+def _new_fields(
+    body: Any, style: RowStyle, limit: int | None = VALUE_LIMIT, gone: bool = False
+) -> tuple[list[FieldLine], int]:
     """What a row a patch added or removed actually is, and what was left out.
 
     Only the fields it has a value for. A new card's monster, effect, category
     and order are what a reader came for; its empty slots are the noise that
     made showing them at all look unaffordable -- `AssetRepo` alone brings 319
     new rows of eleven fields to one page.
+
+    A field holding a container carries what is inside it, for the reason
+    :func:`_one_sided` gives: a whole row is one side and nothing is the other,
+    so there is no comparison to drive the recursion and the value would
+    otherwise be a line of JSON.
+
+    Args:
+        gone: Whether the row left rather than arrived, which decides the side
+            its values are written on. Passed in rather than the caller
+            flipping the lines afterwards, because a flip that reads only the
+            top line loses everything nested under it.
     """
     if not isinstance(body, dict):
         return [], 0
@@ -559,12 +647,24 @@ def _new_fields(body: Any, style: RowStyle) -> tuple[list[FieldLine], int]:
     ]
     left_out = sum(1 for key in body if key in style.hidden)
     return [
-        FieldLine(label=style.label(key), before=ABSENT, after=_short(body[key]))
+        FieldLine(
+            label=style.label(key),
+            before=_short(body[key], limit) if gone else ABSENT,
+            after=ABSENT if gone else _short(body[key], limit),
+            inside=_one_sided(
+                style.label(key),
+                body[key] if gone else None,
+                None if gone else body[key],
+                limit,
+            ),
+        )
         for key in shown
     ], left_out
 
 
-def _row_lines(repo: RepoDiff, style: RowStyle) -> list[RowLine]:
+def _row_lines(
+    repo: RepoDiff, style: RowStyle, limit: int | None = VALUE_LIMIT
+) -> list[RowLine]:
     """One repository's rows, in the game's order.
 
     All of them. Trimming to a page limit is the caller's, so that a count taken
@@ -593,12 +693,7 @@ def _row_lines(repo: RepoDiff, style: RowStyle) -> list[RowLine]:
             # A row that arrived or vanished whole. It has no before-and-after,
             # so what it *is* is the only thing there is to say -- and saying
             # nothing was 387 empty rows across one patch.
-            lines, hidden = _new_fields(body, style)
-            if kind == "removed":
-                lines = [
-                    FieldLine(label=one.label, before=one.after, after=ABSENT)
-                    for one in lines
-                ]
+            lines, hidden = _new_fields(body, style, limit, gone=kind == "removed")
             shape_only = False
         else:
             shown = [
@@ -614,7 +709,10 @@ def _row_lines(repo: RepoDiff, style: RowStyle) -> list[RowLine]:
                 line
                 for change in shown
                 for line in _value_lines(
-                    style.label(change.field), change.before, change.after
+                    style.label(change.field),
+                    change.before,
+                    change.after,
+                    limit=limit,
                 )
             ]
             shape_only = bool(shown) and all(change.shape_only for change in shown)
@@ -627,6 +725,7 @@ def _row_lines(repo: RepoDiff, style: RowStyle) -> list[RowLine]:
                 fields=tuple(lines),
                 hidden=hidden,
                 shape_only=shape_only,
+                group=style.kind_of(body),
             )
         )
     return found
@@ -722,12 +821,21 @@ def _shifted(rows: list[RowLine]) -> tuple[PageNote, set[str]] | None:
     ), covered
 
 
-def data_pages(diff: ExportDiff, limit: int = PAGE_LIMIT) -> list[Page]:
-    """A page per repository that a patch touched."""
+def data_pages(
+    diff: ExportDiff,
+    limit: int = PAGE_LIMIT,
+    value_limit: int | None = VALUE_LIMIT,
+) -> list[Page]:
+    """A page per repository that a patch touched.
+
+    Args:
+        limit: Rows listed on one page before the rest become a count.
+        value_limit: How much of one value is shown, or ``None`` for all of it.
+    """
     found = []
     for repo in diff.touched:
         style = style_for(repo.name, repo.category)
-        rows = _row_lines(repo, style)
+        rows = _row_lines(repo, style, value_limit)
         notes: list[PageNote] = []
         covered: set[str] = set()
         for collapse in (_reported_elsewhere(rows, style), _shifted(rows)):
@@ -873,16 +981,23 @@ def build(
     old_version: str,
     new_version: str,
     limit: int = PAGE_LIMIT,
+    value_limit: int | None = VALUE_LIMIT,
 ) -> PatchPages:
     """Every page of one patch.
 
     Either comparison may be missing -- a capture that never held the artefact
     cannot answer -- and a missing one contributes no pages rather than an empty
     one. A page that exists says something changed.
+
+    Args:
+        limit: Entries listed on one page before the rest become a count.
+        value_limit: How much of one value is shown, or ``None`` for all of it.
+            The app and the terminal want the default; a page a person publishes
+            wants ``None``, because a value cut on a page is not the value.
     """
     pages = PatchPages(old_version=old_version, new_version=new_version)
     if data is not None:
-        pages.data = data_pages(data, limit)
+        pages.data = data_pages(data, limit, value_limit)
         pages.repositories = len(data.repos)
     if logic is not None:
         pages.logic = logic_pages(logic, limit)

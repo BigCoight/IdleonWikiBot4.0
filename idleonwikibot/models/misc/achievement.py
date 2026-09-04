@@ -21,6 +21,7 @@ class Achievement(Model):
 
     class Meta:
         match_on = "name"
+        kind = "world"
 
     def render(self) -> str:
         return self.name

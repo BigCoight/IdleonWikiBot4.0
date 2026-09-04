@@ -88,6 +88,7 @@ FOLDER_OF: dict[str, str] = {
     "sprite_sheets": "sprites",
     # layout/ -- you would rather look for these in one place. No evidence needed.
     "asset_groups": "layout",
+    "changelog_pages": "layout",
     "placeholders": "layout",
     "scale_families": "layout",
     # archive/ -- what a build is called.
@@ -218,6 +219,19 @@ def placeholder_names() -> frozenset[str]:
     """Names marking a row as padding rather than content."""
     names = load("placeholders").get("names", [])
     return frozenset(str(name).strip().lower() for name in names)
+
+
+@lru_cache(maxsize=1)
+def unpublished_repositories() -> frozenset[str]:
+    """Repositories that get no changelog page, by class name.
+
+    Not a claim that the repository is redundant -- it is exported like any
+    other. It says only that everything it holds already reaches a reader
+    through another repository's page, so a second page would say the same
+    change happened twice.
+    """
+    excluded = load("changelog_pages").get("excluded", [])
+    return frozenset(str(name) for name in excluded)
 
 
 @lru_cache(maxsize=1)

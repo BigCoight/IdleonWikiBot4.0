@@ -57,11 +57,15 @@ COLUMN_KEY = "column"
 #: ``labels``    ``{field: "Name a reader knows it by"}``, for the changelog
 #: ``hide``      fields a changelog leaves out, and says it has left out
 #: ``title``     which field names a row, where that is not ``display_name``
+#: ``kind``      which field says what *sort* of thing a row is, so a changelog
+#:               can group the rows that changed under a heading per sort. Left
+#:               undeclared where a repository's rows are all one sort, which is
+#:               the ordinary case: a heading per row is no grouping at all.
 #: ``reported_by`` ``{field: "the comparison that answers it better"}``. The
 #:               changelog counts those rows and names where they are reported
 #:               rather than listing them, which is not the same as hiding one.
 META_KEYS = frozenset(
-    {"leaf", "match_on", "width", "labels", "hide", "title", "reported_by"}
+    {"leaf", "match_on", "width", "labels", "hide", "title", "kind", "reported_by"}
 )
 
 

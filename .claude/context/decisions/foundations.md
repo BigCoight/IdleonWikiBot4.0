@@ -784,3 +784,155 @@ reached no page at all**. Repaired from the live pages, which is the repair rout
 the header itself names. Five rows name a quest neither the game nor the wiki has
 any more and are left alone: there is nothing to check a repair against, and
 guessing the letter is what the header forbids.
+
+---
+
+# The changelog pages, and what 3.0's reference actually is
+
+**Measured 2026-09-04 against `../IdleonWikiBot3.0`, which is the tree the page
+rule lives in.** `-master` has no `_getChangelogPath` at all, and its
+`_changes/` tree is byte-identical to this one apart from line endings, so the
+two trees disagree about the *code* and not about the reference.
+
+**58 of the reference's 72 pages are empty shells.** 121 bytes of `div`
+scaffolding and two headings, no rows. 3.0's upload gate --
+`if len(new) == 0 and len(changes) == 0: return` -- sits *after* the file is
+written, so it wrote 72 files and would have uploaded **14**. The
+`exported/changes/*.json` beside them agree on all 72, with no disagreements.
+
+**The reference cannot be reproduced, and that is a fact about the archive
+rather than about the renderer.** Dating each page by searching every capture's
+raw sections for its `before` and `after` strings: the `after` state is present
+in **all 51 builds** uniformly, and the `before` state in **none of them**.
+`BossDetailRepo` pins it exactly -- `wolfA` health goes 20000 to 30000, and
+30000 is held only by the unlabelled pre-1.00 capture while every numbered build
+has 60000. **We do not hold the left-hand build of any of the 14.** So the
+honest count of reproduced pages is **0**, and what is comparable is the form.
+
+**Matching the form is not the goal either.** The maintainer, 2026-09-04: *"It
+does not have to be exact wiki text matching, we can make it better. We can add
+more wiki templates if needed."* Three things the reference does that we do not
+are recorded rather than copied: `{{ItemDisplay}}` (132 uses),
+`{{patchnote/item}}` (59), and a bare space where we write `--` (719).
+
+**The grouping cannot be ported, because the code that did it is gone.** Only
+four models in the surviving 3.0 tree override `sortKey`, and `SpecificItem` --
+the page with the twelve headings -- is not one of them. The same hole as
+`exportWikiMult`. The three that survive are a field of the row
+(`GemShopItem.section`), a field of *another* repository's row (`Recipe`, which
+reads `ItemDetailRepo.Type`) and a constant string (`SlabItemSort`, `"Order"`).
+
+## A row's kind is a field the model declares
+
+`Meta.kind` names the field, exactly as `Meta.title` names the field a row is
+called by. Declared on three models and undeclared everywhere else, where a
+repository's rows are all one sort and a heading per row is no grouping at all.
+
+- **All nine of 3.0's `SpecificItemRepo` headings are values of our `type`
+  field** -- Card 280, Quest Item 113, Premium Helmet 93, Storage 50, Shoes 46,
+  Pendant 41, Nametag 39, Ore 13, Event Item 1 -- so the reference's grouping
+  comes back without anything being invented.
+- The cross-repository lookup and the constant are **not** built. They are two
+  mechanisms serving one model each, and the instruction was to see whether the
+  field alone was enough first.
+
+## A page is not a screen
+
+Three things a reader tolerates in a terminal are wrong on a page somebody
+publishes, and all three were on pages this project wrote.
+
+- **No value on a page is cut.** `VALUE_LIMIT = 70` is right for the app and is
+  a parameter rather than a module constant now, threaded through the eight
+  helpers; `wiki-changes` asks for whole values. **The app's changelog is
+  byte-identical**, measured over 76 files and 5,190 lines of report across a
+  point patch and a world release -- only the timestamp differs.
+- **No value on a page is JSON.** A container one side has and the other has not
+  opens into its fields, and a whole list into its elements. On 1.19b to 1.20
+  that removed **57 ellipses and every JSON blob** from the pages.
+- **Nothing on a page is markdown.** A page note written for a terminal reaches
+  a wiki as four visible asterisks and two backticks.
+
+## Like for like, or the changelog is about us
+
+**The maintainer, 2026-09-04:** *"We need to be comparing like for like.
+Regenerate old models to be exactly the same so that comparisons are exact.
+Comparisons should be the same between versions."*
+
+**46 of the 51 captures are at format 3 and 5 at format 12**, so most pairs
+cross that line, and `wiki-changes` was comparing them as recorded. Measured on
+1.19b to 1.20:
+
+| | at the time | re-derived |
+| --- | ---: | ---: |
+| pages written | 77 | **48** |
+| field lines | 29,895 | **9,253** |
+| lines that are `(no such field)` | **9,243 (30%)** | **11 (0.1%)** |
+
+`ItemRepo` went from 1,740 lines to 151 and `TalentRepo` from 4,098 to 174, and
+**29 whole pages disappeared** -- repositories that never changed and only
+looked as though they had. So `wiki-changes` **re-derives whenever the two
+format versions differ**, and says so; `--at-the-time` opts out. The terminal
+`changelog` keeps `--rederive` as an explicit choice, because a report that
+silently changes what it means is decision 165's lesson. A published page is the
+case where the silent wrong answer costs more than the surprise does.
+
+## Which repositories get a page is the maintainer's list
+
+`overrides/layout/changelog_pages.toml`, hand-maintained, with the evidence per
+entry. It is a decision about what to publish rather than a fact about the game,
+and no measurement settles it.
+
+**The maintainer, 2026-09-04:** *"We need to have a list somewhere of what repos
+we want to compare, its most, but some should be excluded. ItemRepo perhaps
+should not be directly compared and each sub repo should be."*
+
+`ItemRepo` is the strongest case in the tree and was measured before it was
+decided: `Item` has six fields of which four are joins, the repository declares
+`sections = ()` so it reads nothing the game ships, and **1,726 of its 1,740
+field lines on 1.19b to 1.20 belong to a repository that publishes its own page
+on the same patch**. It does not generalise -- `TalentRepo` is 80% carried but
+its `bonus` and `description` are 800 lines that live nowhere else, and
+`EnemyRepo` is only 44%.
+
+- **The rule for the rest is that a reader loses nothing.** Seven repositories
+  are carried whole as a field of another's row with `Reader loses` of `--`, and
+  three have every name that a larger publishing repository also has. Eleven in
+  all, of 177.
+- **Sharing keys is not sharing content**, which is why the 11 whole-key subsets
+  are *not* excluded: `SlabItemSortRepo`'s keys are all item names and its
+  `order` field is on no other row, and the reference published that page.
+- `ActiveTalentRepo` stays, on the rule Task 68 kept it by: `TalentRepo` carries
+  92 of its 93.
+- **A name in the file that no repository has is refused**, because a repository
+  renamed in the tree and not in the file starts publishing again in silence.
+
+## The hub page is generated by nobody
+
+`Changelog/1.19` -- the page that links to the rest -- is written by neither
+tree. The only two strings in 3.0 that build a `Changelog/...` title are the two
+`_getChangelogPath` methods, and both append a repository name. Whether it
+should be generated is a question rather than an assumption, and it is not
+answered here.
+
+## The largest class is counted, and most of it cannot be attributed
+
+`wiki-diff` named four mechanical reasons a reference line differs and refused
+to classify the rest; Task 66 called those "the game moved" **by reading a
+sample**. `wiki.settle` asks the archive instead: a value that differs between
+two builds we hold was moved by the game, and one that is the same in all of
+them has no evidence either way.
+
+Of **2,583 unclassified lines at 1.20d**, 1,606 sit on a parameter line and can
+be asked about. Over all 51 builds:
+
+| | lines |
+| --- | ---: |
+| the game moved it, proven | **440** |
+| never moved in any build we hold | **1,166** |
+
+**The second is not "ours" and is not recorded as it.** 3.0's entity pages
+predate our oldest capture -- its `EnemyRepo` wikitext is pre-1.00 -- so a value
+the game changed before we were watching looks exactly like one we render
+differently. The verdict is `unmoved in the archive`, which says only what it
+knows. So "the game, in every case looked at" was a reading, and **27% is the
+measurement**.
