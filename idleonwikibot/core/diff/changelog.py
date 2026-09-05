@@ -1272,10 +1272,10 @@ def data_pages(
     found = []
     for repo in diff.touched:
         style = style_for(repo.name, repo.category)
-        rows = _row_lines(repo, style, value_limit, names)
+        every = _row_lines(repo, style, value_limit, names)
         notes: list[PageNote] = []
         covered: set[str] = set()
-        for collapse in (_reported_elsewhere(rows, style), _shifted(rows)):
+        for collapse in (_reported_elsewhere(every, style), _shifted(every)):
             if collapse is not None:
                 note, keys = collapse
                 notes.append(note)
@@ -1283,7 +1283,18 @@ def data_pages(
         # The note stands in for the rows, so they leave the table. It carries
         # its own count, which is what keeps the summary line's arithmetic
         # closing over a page that no longer lists them.
-        rows = [row for row in rows if row.key not in covered]
+        rows = [row for row in every if row.key not in covered]
+        # **A row this page reports by nothing is counted by nothing.** A
+        # changed row whose every difference was in a field the model hides is
+        # not listed and has no note standing in for it, so counting it says a
+        # number a reader cannot reconcile with what is in front of them:
+        # `ItemRepo` said 1,520 changed over a page listing four, the other
+        # 1,516 being the slab position it hides.
+        changed = sum(
+            1
+            for row in every
+            if row.kind == "changed" and (row.fields or row.key in covered)
+        )
         state = "changed"
         if repo.only_in:
             state = "added" if repo.only_in == diff.new_version else "removed"
@@ -1296,7 +1307,7 @@ def data_pages(
                 state=state,
                 added=len(repo.added),
                 removed=len(repo.removed),
-                changed=len(repo.changed),
+                changed=changed,
                 rows=rows[:limit],
                 more=max(0, len(rows) - limit),
                 shape_only=sum(1 for row in rows if row.shape_only),
