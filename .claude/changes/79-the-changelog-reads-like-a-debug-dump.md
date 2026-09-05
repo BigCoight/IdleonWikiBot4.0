@@ -610,6 +610,32 @@ renderer: false
   the 3,196 rows that carry arguments with no curve beside them and so are not
   candidates. **It is a note and not a task**, at the maintainer's word.
 
+- **A growth curve is one sentence.** A talent's and a bubble's `Scaling` read
+  as three lines that say nothing apart -- `Func decay`, `X1 60`, `X2 100` --
+  and the three are one fact. `Scaling` joins `Drop` and `Component` in `SAID`,
+  and `models.formula` supplies the reading it already had: *approaches 60,
+  half of it at level 100 (decay)*, *5, plus 1 every 20 levels (intervalAdd)*,
+  *multiplier approaching 7x, half of it at level 300 (decayMulti)*.
+
+  **The function stays beside the reading**, so the line is still traceable to
+  the row the game shipped. A curve `formula` has no branch for -- 24 of the
+  232 bubbles -- is written as `addDECAY(1, 0)` instead: a name and its two
+  arguments is a reference a reader can look up, and a sentence invented for a
+  function nobody has read would not be. Written through `values.number`, not
+  `Scaling.render`, which writes `1.0` where the game wrote `1`.
+
+- **A lifted block is written at the row's own level.** `_inside` raised one
+  one level down and the row path emptied the label instead, so an item whose
+  set changed was headed by a blank `{{patchnote/bold||1}}` with its fields a
+  level too deep.
+
+- **An item does not say its own name twice.** `display_name` and
+  `internal_name` are the only two of `BaseItem`'s seven fields that `Item`
+  also has, and `Item` lifts the specific block onto the row -- so a renamed
+  ring said `Display name | Bronze Div Ring | Silver Div Ring` and then said it
+  again, under a heading that was already the name. Hidden on `BaseItem`,
+  because the model that owns a field is the one that declares.
+
 `docs/commands.md` is regenerated, which also picks up drift that predates this
 task: `--at-the-time`, `--settle`, `wiki-prose` and `wiki-data` are all on
 `main` and none of them was in the committed page.

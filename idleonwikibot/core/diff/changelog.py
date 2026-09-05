@@ -1208,17 +1208,25 @@ def _row_lines(
             here = _Within(
                 style, names=names, heading=_heading_words(body, style)
             )
-            lines = [
-                line
-                for change in shown
-                for line in _value_lines(
-                    "" if here.lifts(change.field) else style.label(change.field),
+            lines = []
+            for change in shown:
+                made = _value_lines(
+                    style.label(change.field),
                     change.before,
                     change.after,
                     limit=limit,
                     within=here.held(change.field),
                 )
-            ]
+                if here.lifts(change.field):
+                    # The block is the row, so what is inside it belongs at the
+                    # row's own level -- the same raising :func:`_inside` does
+                    # one level down. Emptying the label instead left the
+                    # wrapper standing with nothing in it, and an item whose set
+                    # changed was headed by a blank line.
+                    for line in made:
+                        lines.extend(line.inside or (line,))
+                    continue
+                lines.extend(made)
             hidden += here.hidden
             shape_only = bool(shown) and all(change.shape_only for change in shown)
         name = style.name_of(body) or _named_card(key, names)

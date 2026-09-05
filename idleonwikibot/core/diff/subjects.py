@@ -33,9 +33,11 @@ from pydantic import ValidationError
 
 from idleonwikibot.core.wiki.values import number
 from idleonwikibot.models.common.component import Component
+from idleonwikibot.models.common.scaling import Scaling
 from idleonwikibot.models.enemy.drop import Drop
 from idleonwikibot.models.enums.component_kind import ComponentKind
 from idleonwikibot.models.enums.drop_kind import DropKind
+from idleonwikibot.models.formula import describe, is_known
 
 #: What the game calls money in a drop table, and what a reader calls it.
 COINS = "Coins"
@@ -220,6 +222,31 @@ def component_said(part: Component, names: Names) -> Subject:
     )
 
 
+def scaling_said(curve: Scaling, names: Names) -> Subject:
+    """One growth curve as the sentence the game's own function means.
+
+    Taken apart it is three lines that say nothing on their own -- `Func decay`,
+    `X1 60`, `X2 100` -- and the three are one fact: *approaches 60, half of it
+    at level 100*. `models.formula` already reads the curve into English for
+    every function it knows, and this is the same reading the wiki's own bubble
+    and talent pages carry.
+
+    **A curve the module does not know is written as the game writes it.**
+    `addDECAY(1, 0)` is what the row says, and a name plus its two arguments is
+    a real reference a reader can look up; a sentence invented for a function
+    nobody has read would not be. 24 of the 232 bubble curves are such a
+    function.
+
+    Written through :func:`number` rather than through `Scaling.render`, which
+    writes the coefficients as the floats they are parsed into: the game wrote
+    `1` and `0`, and `1.0` is a decimal point this project added.
+    """
+    x1, x2 = float(curve.x1 or 0), float(curve.x2 or 0)
+    if is_known(curve.func):
+        return Subject(said=f"{describe(curve.func, x1, x2)} ({curve.func})")
+    return Subject(said=f"{curve.func}({number(x1)}, {number(x2)})")
+
+
 #: Which models say themselves in one sentence, and how. A model is here only
 #: where the sentence carries **everything the fields carry** -- `Source.render`
 #: is a one-line summary that drops the chance and the quantity, and a changelog
@@ -227,6 +254,7 @@ def component_said(part: Component, names: Names) -> Subject:
 SAID: dict[type[Any], Callable[[Any, Names], Subject]] = {
     Drop: drop_said,
     Component: component_said,
+    Scaling: scaling_said,
 }
 
 

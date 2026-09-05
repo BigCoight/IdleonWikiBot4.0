@@ -57,11 +57,20 @@ class BaseItem(Model):
     class Meta:
         match_on = "internal_name"
         kind = "type"
-        #: The token that decides which of the twenty item models gets built.
-        #: Written for us: it is how this repository dispatches, and a reader
-        #: told `aHelmetMTX` learns nothing that `Type` has not already said in
-        #: their own words.
-        hide = ("type_gen",)
+        #: `type_gen` is the token that decides which of the twenty item models
+        #: gets built. Written for us: it is how this repository dispatches, and
+        #: a reader told `aHelmetMTX` learns nothing that `Type` has not already
+        #: said in their own words.
+        #:
+        #: `display_name` and `internal_name` are the item's identity, and they
+        #: are the **only** two of this model's seven fields that `Item` also
+        #: has. `Item` lifts the specific block onto the row, so both were
+        #: written twice under a heading that was already the name: a ring
+        #: renamed said `Display name | Bronze Div Ring | Silver Div Ring`, and
+        #: then said it again. Hidden here rather than on `Item`, because the
+        #: model that owns the field is the one that declares -- and the
+        #: repository whose rows this *is* has no changelog page of its own.
+        hide = ("type_gen", "display_name", "internal_name")
 
     @classmethod
     def from_definition(cls, definition: ItemDefinition) -> Self:

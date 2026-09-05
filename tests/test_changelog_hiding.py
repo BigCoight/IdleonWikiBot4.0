@@ -714,3 +714,30 @@ def test_the_pages_a_capture_wrote_are_reported_by_name() -> None:
     from idleonwikibot.core.cli import update as command
 
     assert "wiki_pages" in command.run.__code__.co_names
+
+
+def test_a_curve_is_one_sentence_and_not_three_columns() -> None:
+    # `Func decay`, `X1 60`, `X2 100` say nothing apart, and the coefficients
+    # mean different things under different functions -- `x2` is a rate under
+    # `add` and an interval under `intervalAdd`. `models.formula` already reads
+    # every function it knows into English, so the three are that one reading.
+    from idleonwikibot.core.diff.subjects import UNRESOLVED, scaling_said
+    from idleonwikibot.models.common.scaling import Scaling
+
+    said = scaling_said(Scaling(func="decay", x1=60, x2=100), UNRESOLVED).said
+    assert said == "approaches 60, half of it at level 100 (decay)"
+    # The function is kept beside the reading, so the line is still traceable
+    # to the row the game shipped.
+    interval = scaling_said(Scaling(func="intervalAdd", x1=5, x2=20), UNRESOLVED)
+    assert interval.said == "5, plus 1 every 20 levels (intervalAdd)"
+
+
+def test_a_curve_nobody_has_read_is_written_as_the_game_writes_it() -> None:
+    # 24 of the 232 bubble curves are functions `formula` has no branch for. A
+    # sentence invented for one would be this project putting words in the
+    # game's mouth; `addDECAY(1, 0)` is a reference a reader can look up.
+    from idleonwikibot.core.diff.subjects import UNRESOLVED, scaling_said
+    from idleonwikibot.models.common.scaling import Scaling
+
+    said = scaling_said(Scaling(func="addDECAY", x1=1, x2=0), UNRESOLVED).said
+    assert said == "addDECAY(1, 0)"
