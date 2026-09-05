@@ -35,6 +35,18 @@ TIMEOUT = 30
 #: complain, and an unidentified bot is one that gets blocked.
 AGENT = "IdleonWikiBot/4.0 (generated page maintenance)"
 
+#: The wiki this project is about. There is one, every command that talks to a
+#: wiki talks to it, and typing the same URL at every invocation is a chance to
+#: mistype it into a request that goes somewhere else.
+DEFAULT_API = "https://idleon.wiki/api.php"
+
+#: The environment variable naming a different one -- a test wiki, a mirror, a
+#: local MediaWiki. Not a secret and not in the credentials file: which wiki a
+#: run talks to is a thing worth printing, and the credentials file is refused
+#: outright when it is kept somewhere unsafe, which is no way to answer a
+#: question a read-only command has to ask.
+API_VAR = "IDLEON_WIKI_API"
+
 #: How many pages one read may ask for. MediaWiki's own limit for an account
 #: without the ``apihighlimits`` right, and asking for more is refused outright
 #: rather than truncated. Reading every page this project writes is three

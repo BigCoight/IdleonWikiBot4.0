@@ -220,6 +220,15 @@ renderer: false
   including a parse failure: an error naming the line it choked on would put a
   password in a traceback. There is still no argument that carries one.
 
+- **`--api` is not typed at every invocation.** There is one wiki, all three
+  commands that talk to one talk to it, and repeating the URL by hand is a
+  chance to mistype it into a request that goes somewhere else. It is named once
+  in `core/wiki/client.py`, beside the user agent that already says who we are;
+  `$IDLEON_WIKI_API` and `--api` are how a run says otherwise. Deliberately
+  **not** in the credentials file: which wiki a run talks to is worth printing,
+  and that file is refused outright when it is kept somewhere unsafe -- which is
+  no way to answer a question a read-only command has to ask.
+
 `docs/commands.md` is regenerated, which also picks up drift that predates this
 task: `--at-the-time`, `--settle`, `wiki-prose` and `wiki-data` are all on
 `main` and none of them was in the committed page.

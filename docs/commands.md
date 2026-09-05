@@ -393,13 +393,13 @@ python -m idleonwikibot wiki-diff --reference <reference>
 *reaches `archive/`, which has no second copy.*
 
 ```bash
-python -m idleonwikibot wiki-upload --api <api>
+python -m idleonwikibot wiki-upload
 ```
 
 | Argument | Required | What it is |
 | --- | --- | --- |
 | `--version` | no | Which build, by the name the archive gives it, e.g. 1.19. Omit to use the newest capture. A name the archive does not hold warns and falls back to the installed build. |
-| `--api` | **yes** | The wiki's api.php, e.g. https://idleon.wiki/api.php. |
+| `--api` | no | The wiki's api.php. Defaults to $IDLEON_WIKI_API, then to https://idleon.wiki/api.php. |
 | `--tree` | no | Which written pages to send: `repo` for the entity pages that `wiki` writes, `changes` for the changelog that `wiki-changes` writes. Default `repo`. |
 | `--only` | no | Narrow the run to one name: a directory, a written file, or a page. Under `--tree changes` those are the category (`Item`), the repository (`SpecificItemRepo`) and the page (`Items`), and any of the three is accepted. |
 | `--username` | no | The wiki account. Defaults to $IDLEON_WIKI_USER, then to the credentials file. There is no argument that carries a password. |
@@ -418,12 +418,12 @@ python -m idleonwikibot wiki-upload --api <api>
 *reaches `archive/`, which has no second copy.*
 
 ```bash
-python -m idleonwikibot wiki-prose --api <api>
+python -m idleonwikibot wiki-prose
 ```
 
 | Argument | Required | What it is |
 | --- | --- | --- |
-| `--api` | **yes** | The wiki's api.php, e.g. https://idleon.wiki/api.php. |
+| `--api` | no | The wiki's api.php. Defaults to $IDLEON_WIKI_API, then to https://idleon.wiki/api.php. |
 | `--version` | no | Which build's pages to read, by the name the archive gives it. Omit to use the newest capture. |
 | `--only` | no | Read just one kind of page: enemy, item, npc. |
 | `--limit` | no | Stop after this many pages. 0 means all of them. Default `0`. |
@@ -444,7 +444,7 @@ python -m idleonwikibot wiki-data
 | Argument | Required | What it is |
 | --- | --- | --- |
 | `--version` | no | Which build. Omit to use the newest capture. |
-| `--api` | no | The wiki's api.php. Needed only with --upload. |
+| `--api` | no | The wiki's api.php. Defaults to $IDLEON_WIKI_API, then to https://idleon.wiki/api.php. |
 | `--username` | no | The wiki account. The password is read from the environment and is never printed or stored. |
 | `--upload` | no | Actually put the pages on the wiki. Without this nothing is sent. |
 | `--sections-root` | no | Directory holding one subdirectory of extracted JSON per version. Default `./generated/sections`. |

@@ -14,10 +14,11 @@ from typing import Any
 import pytest
 
 from idleonwikibot.core.cli import main
+from idleonwikibot.core.cli.common import api_for
 from idleonwikibot.core.diff import changelog, presentation
 from idleonwikibot.core.diff.changelog import FieldLine, Page, PatchPages, RowLine
 from idleonwikibot.core.diff.data import ExportDiff, FieldChange, RepoDiff, RowChange
-from idleonwikibot.core.wiki import changes, omit, trees, upload
+from idleonwikibot.core.wiki import changes, client, omit, trees, upload
 
 VERSION = "1.20d"
 
@@ -423,6 +424,42 @@ class TestTheConfirmation:
         assert code == 0
         assert wrote.logged_in == "Bot@upload"
         assert wrote.edits == ["Amarok"]
+
+
+class TestWhichWikiARunTalksTo:
+    """There is one, and no command needs to be told which."""
+
+    def test_it_is_named_once_rather_than_at_every_invocation(
+        self, monkeypatch: pytest.MonkeyPatch
+    ) -> None:
+        monkeypatch.delenv(client.API_VAR, raising=False)
+        assert api_for(None) == client.DEFAULT_API
+        assert client.DEFAULT_API.endswith("/api.php")
+
+    def test_a_run_can_still_say_otherwise(
+        self, monkeypatch: pytest.MonkeyPatch
+    ) -> None:
+        # A test wiki, a mirror, a local MediaWiki.
+        monkeypatch.setenv(client.API_VAR, "https://env.invalid/api.php")
+        assert api_for(None) == "https://env.invalid/api.php"
+        assert api_for("https://said.invalid/api.php") == "https://said.invalid/api.php"
+
+    def test_an_upload_needs_no_api_argument(
+        self, written: Path, monkeypatch: pytest.MonkeyPatch
+    ) -> None:
+        asked: list[str] = []
+        monkeypatch.delenv(client.API_VAR, raising=False)
+        monkeypatch.setattr(
+            "idleonwikibot.core.cli.wiki.Wiki",
+            lambda api: asked.append(api) or _NeverAsked(),
+        )
+        monkeypatch.setattr(
+            "idleonwikibot.core.cli.wiki.sections_for",
+            lambda archive, version, root: (written, _Resolved()),
+        )
+        code = main(["wiki-upload", "--exported-root", str(written)])
+        assert code == 0
+        assert asked == [client.DEFAULT_API]
 
 
 class TestTheHubPage:

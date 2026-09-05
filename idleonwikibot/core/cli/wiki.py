@@ -27,9 +27,11 @@ from difflib import unified_diff
 from pathlib import Path
 
 from idleonwikibot.core.cli.common import (
+    add_api,
     add_archive_root,
     add_common,
     add_exported_root,
+    api_for,
     fail,
 )
 from idleonwikibot.core.cli.resolve import (
@@ -134,11 +136,7 @@ def add_parser(subcommands: argparse._SubParsersAction[argparse.ArgumentParser])
         "unless --upload is given.",
     )
     add_version(send)
-    send.add_argument(
-        "--api",
-        required=True,
-        help="The wiki's api.php, e.g. https://idleon.wiki/api.php.",
-    )
+    add_api(send)
     send.add_argument(
         "--tree",
         choices=[Tree.REPO.value, Tree.CHANGES.value],
@@ -528,7 +526,7 @@ def run_wiki_upload(args: argparse.Namespace) -> int:
         narrowed = f" matching {args.only!r}" if args.only else ""
         return fail(f"no pages under {tree_root}{narrowed}")
 
-    wiki = Wiki(args.api)
+    wiki = Wiki(api_for(args.api))
     run = upload.Run()
     omitted = upload.omitted_pages(root)
     try:
