@@ -131,4 +131,11 @@ def run(args: argparse.Namespace) -> int:
         return 0
     print(result.changelog.render())
     print(f"written to {result.page}")
+    if result.wiki_pages:
+        # Named rather than counted: these are what gets published, and a person
+        # deciding whether to upload wants to see which pages a patch produced.
+        where = result.wiki_pages[0].parent
+        print(f"{len(result.wiki_pages)} wiki changelog page(s) -> {where}")
+        for path in result.wiki_pages:
+            print(f"  {path.relative_to(where).as_posix()}")
     return 1 if args.strict and result.changelog.needs_attention else 0

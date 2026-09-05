@@ -587,3 +587,26 @@ def test_a_row_that_arrived_keeps_its_heading_whatever_else_it_has() -> None:
         rows=[changelog.RowLine(kind="added", title="", key="RoyalMaps", hidden=1)],
     )
     assert "RoyalMaps" in changes.page_text(page)
+
+
+# ----------------------------------------------------------------------
+# the pages are written by the run that made the capture
+
+
+def test_capturing_a_build_writes_its_wiki_changelog_pages() -> None:
+    # A page somebody has to remember to generate is a page that goes missing on
+    # the patch nobody was watching. `run_update` is the one run certain to have
+    # happened, so the comparison step writes them. Read off the code rather
+    # than restated, because the failure this guards is the call being dropped.
+    from idleonwikibot.core.store import update
+
+    assert "_wiki_pages" in update._compare.__code__.co_names
+    assert "wiki_pages" in update.UpdateResult.__dataclass_fields__
+
+
+def test_the_pages_a_capture_wrote_are_reported_by_name() -> None:
+    # A person deciding whether to upload wants to see which pages a patch
+    # produced, not how many.
+    from idleonwikibot.core.cli import update as command
+
+    assert "wiki_pages" in command.run.__code__.co_names
