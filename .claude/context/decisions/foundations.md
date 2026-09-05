@@ -1480,3 +1480,52 @@ The same rule reaches `RowStyle.name_of`, which already refused a name that was
 the key spelled back. A placeholder is the same fault twice over -- it identifies
 278 things at once, and it looks like a name while doing it, where the id at
 least identifies one.
+
+## A commit message is handed to git on stdin, never in an argument
+
+Windows refuses to start a process whose command line runs past 32,767
+characters. Measured against `git commit`, a single `-m` argument gives out at
+**32,743** once the rest of the line is counted, and a release entry passes that
+on its own: an entry built from a 733-line fragment is **42,774 characters** in
+`RELEASES.md` and **83,468 bytes** as a commit message.
+
+`git commit -F -` records the same bytes as `-m subject -m body` -- subject,
+blank line, body, trailing newline -- because both run under git's default
+`whitespace` cleanup. Checked by comparing the two commits byte for byte, and
+the check stays.
+
+The message is encoded UTF-8 here rather than handed over as text, which would
+use whatever the machine's locale encoding is. Release bullets carry arrows and
+em dashes, and `cp1252` has no character for an arrow; git reads a message as
+UTF-8.
+
+## A release applies all of itself or none of it
+
+`release` writes three things -- the number in `pyproject.toml`, the entry in
+`RELEASES.md`, and the removal of the fragments it consumed -- and then commits
+them as one act. Every file is read before the first one is written, and any
+failure between there and the commit puts all of them back byte for byte and
+clears the index. What a failed release leaves behind is a tree the same command
+can simply be run on again.
+
+Bytes rather than text, for the restore: a read-then-write through text mode
+rewrites the line endings on the way, and a file put back has to be put back
+exactly.
+
+**Undoing is safe because git moves the ref last.** Measured over every way the
+commit can be refused -- a message too long for a command line, no committer
+identity, a `pre-commit` hook that says no, a held `index.lock`, signing with no
+key -- HEAD moves in none of them, so a refusal means nothing was recorded. The
+one case outside that table is a run killed after the ref moves, and the
+rollback covers it by comparing HEAD with what it was and reporting rather than
+restoring.
+
+A restore that cannot finish says which half happened. A held `index.lock` stops
+`git reset` while the files themselves go back fine, and a tree half returned is
+the state this exists to prevent.
+
+The alternative -- leave the three files written and report what was written --
+is refused. The tree it leaves still carries a number nobody has agreed to, and
+the only thing that catches it is the dirty-tree check on the *next* release,
+whose advice is "Commit or stash first": stashing there throws the release away
+silently.

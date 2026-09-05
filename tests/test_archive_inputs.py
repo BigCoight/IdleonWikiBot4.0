@@ -9,6 +9,7 @@ from __future__ import annotations
 
 import gzip
 import json
+import subprocess
 from dataclasses import replace
 from pathlib import Path
 
@@ -40,6 +41,8 @@ from idleonwikibot.core.store.rederive import (
 )
 from idleonwikibot.core.store.release import (
     ReleaseError,
+    _Applied,
+    _Restore,
     format_version,
     next_version,
     read_fragment,
@@ -731,6 +734,209 @@ def test_major_never_moves() -> None:
     # format change would throw away the identity the project is named for.
     assert next_version("4.9.3", "minor") == "4.10.0"
     assert next_version("4.9.3", "patch") == "4.9.4"
+
+# ----------------------------------------------------------------------
+# the release commit
+#
+# These drive a real git repository rather than a patched `subprocess`. The
+# fault they cover is that the real process-creation call refuses the
+# arguments, and a test that patches the call away tests the patch.
+# ----------------------------------------------------------------------
+
+#: What Windows will accept on a command line, in characters. A release entry
+#: passes it on its own, which is why the message is handed over on stdin.
+ARGUMENT_LIMIT = 32_767
+
+
+def git(root: Path, *args: str) -> str:
+    done = subprocess.run(
+        ["git", *args], cwd=root, capture_output=True, text=True, check=True
+    )
+    return done.stdout
+
+
+def repository(tmp_path: Path, bullets: int = 1) -> tuple[Path, Path]:
+    """A git repository holding a project, a history and one fragment, committed.
+
+    The identity and the signing setting are local rather than inherited: a
+    maintainer with `commit.gpgsign` on would otherwise have every check in here
+    fail on their machine and nowhere else.
+    """
+    root = tmp_path / "repo"
+    root.mkdir(parents=True, exist_ok=True)
+    project(root, version="4.61.0")
+    (root / "RELEASES.md").write_text(
+        "# Releases\n\n---\n\n## 4.61.0 — 2026-09-05\n\n- the one before.\n",
+        encoding="utf-8",
+    )
+    changes = root / "changes"
+    changes.mkdir()
+    body = "\n".join(
+        f"- bullet {n}, of the length these run to in practice, naming what was "
+        f"measured and what it came out at."
+        for n in range(bullets)
+    )
+    (changes / "79-a-long-note.md").write_text(
+        f"---\ntask: 79\nbump: patch\nformat: false\nrenderer: false\n---\n{body}\n",
+        encoding="utf-8",
+    )
+    for args in (
+        ("init", "-q"),
+        ("config", "user.email", "t@example.com"),
+        ("config", "user.name", "A Tester"),
+        ("config", "commit.gpgsign", "false"),
+        ("add", "-A"),
+        ("commit", "-qm", "before the release"),
+    ):
+        git(root, *args)
+    return root, changes
+
+
+def recorded_message(root: Path) -> bytes:
+    """The message of the commit at HEAD, exactly as git stored it."""
+    done = subprocess.run(
+        ["git", "cat-file", "commit", "HEAD"], cwd=root, capture_output=True, check=True
+    )
+    return done.stdout.split(b"\n\n", 1)[1]
+
+
+def refuse_to_commit(root: Path) -> Path:
+    """A `pre-commit` hook that says no -- a real git refusal, not a patched call."""
+    hook = root / ".git" / "hooks" / "pre-commit"
+    hook.parent.mkdir(parents=True, exist_ok=True)
+    hook.write_text("#!/bin/sh\necho 'the hook says no' >&2\nexit 1\n", encoding="utf-8")
+    return hook
+
+
+def test_a_release_note_too_long_for_a_command_line_still_commits(
+    tmp_path: Path,
+) -> None:
+    # A message on argv stops the process from starting at all, and the release
+    # has written every one of its files by then. Notes only get longer.
+    root, changes = repository(tmp_path, bullets=733)
+    result = release(
+        root=root,
+        changes=changes,
+        releases=root / "RELEASES.md",
+        pyproject=root / "pyproject.toml",
+        commit=True,
+    )
+    message = recorded_message(root)
+    assert len(message) > ARGUMENT_LIMIT
+    assert result.committed == git(root, "rev-parse", "--short", "HEAD").strip()
+    assert message.startswith(b"Release 4.61.1\n\n- bullet 0,")
+    assert not git(root, "status", "--porcelain").strip()
+
+
+def test_the_commit_reads_as_a_subject_a_blank_line_and_the_body(
+    tmp_path: Path,
+) -> None:
+    # Handing the message over on stdin has to record the same bytes as two -m
+    # arguments did, which is what `git commit -m subject -m body` writes here.
+    root, changes = repository(tmp_path, bullets=2)
+    release(
+        root=root,
+        changes=changes,
+        releases=root / "RELEASES.md",
+        pyproject=root / "pyproject.toml",
+        commit=True,
+    )
+    ours = recorded_message(root)
+
+    old = tmp_path / "old"
+    old.mkdir()
+    (old / "a.txt").write_text("x\n", encoding="utf-8")
+    for args in (
+        ("init", "-q"),
+        ("config", "user.email", "t@example.com"),
+        ("config", "user.name", "A Tester"),
+        ("config", "commit.gpgsign", "false"),
+        ("add", "-A"),
+    ):
+        git(old, *args)
+    subject, separator, body = ours.decode("utf-8").partition("\n\n")
+    assert separator, "the recorded message has no blank line between the two"
+    git(old, "commit", "-m", subject, "-m", body.rstrip("\n"))
+    assert ours == recorded_message(old)
+
+
+def test_a_commit_git_refuses_leaves_nothing_half_applied(tmp_path: Path) -> None:
+    # The half-done state is the fault, not the exception: three files written,
+    # none committed, and a traceback about a filename saying none of it.
+    root, changes = repository(tmp_path, bullets=733)
+    was = {
+        path: path.read_bytes()
+        for path in (
+            root / "pyproject.toml",
+            root / "RELEASES.md",
+            changes / "79-a-long-note.md",
+        )
+    }
+    head = git(root, "rev-parse", "HEAD").strip()
+    refuse_to_commit(root)
+
+    with pytest.raises(ReleaseError, match="Nothing was left applied"):
+        release(
+            root=root,
+            changes=changes,
+            releases=root / "RELEASES.md",
+            pyproject=root / "pyproject.toml",
+            commit=True,
+        )
+    assert {path: path.read_bytes() for path in was} == was
+    assert git(root, "rev-parse", "HEAD").strip() == head
+    assert not git(root, "status", "--porcelain").strip()
+
+
+def test_a_release_that_could_not_commit_can_simply_be_run_again(
+    tmp_path: Path,
+) -> None:
+    # The point of putting the files back. A run that stopped part-way would
+    # leave the next one starting from a tree already carrying the new numbers,
+    # and the dirty-tree check would then advise stashing the release away.
+    root, changes = repository(tmp_path, bullets=733)
+    hook = refuse_to_commit(root)
+    with pytest.raises(ReleaseError):
+        release(
+            root=root,
+            changes=changes,
+            releases=root / "RELEASES.md",
+            pyproject=root / "pyproject.toml",
+            commit=True,
+        )
+    hook.unlink()
+    result = release(
+        root=root,
+        changes=changes,
+        releases=root / "RELEASES.md",
+        pyproject=root / "pyproject.toml",
+        commit=True,
+    )
+    assert result.version == "4.61.1"
+    assert read_versions(root / "pyproject.toml")[0] == "4.61.1"
+    assert not (changes / "79-a-long-note.md").exists()
+
+
+def test_a_release_already_committed_is_reported_rather_than_undone(
+    tmp_path: Path,
+) -> None:
+    # Undoing is only safe because git moves the ref last, so every refusal
+    # leaves HEAD where it was. Something that fails *after* the commit -- a
+    # run killed part-way -- must not have its files restored over the top of a
+    # commit that holds them.
+    root, changes = repository(tmp_path, bullets=2)
+    applied = _Applied(
+        written=(_Restore(root / "RELEASES.md", b"what it held before"),),
+        head=git(root, "rev-parse", "HEAD").strip(),
+        committing=True,
+    )
+    (root / "RELEASES.md").write_text("the released text\n", encoding="utf-8")
+    git(root, "add", "-A")
+    git(root, "commit", "-qm", "Release 4.61.1")
+
+    said = applied.undo(root)
+    assert "nothing was undone" in said
+    assert (root / "RELEASES.md").read_text(encoding="utf-8") == "the released text\n"
 
 
 def test_a_capture_is_stamped_with_the_format_version(tmp_path: Path) -> None:
