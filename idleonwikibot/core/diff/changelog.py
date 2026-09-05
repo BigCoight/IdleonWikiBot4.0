@@ -63,7 +63,7 @@ from idleonwikibot.core.diff.logic import (
     said,
 )
 from idleonwikibot.core.diff.presentation import RowStyle, style_for, words
-from idleonwikibot.core.diff.subjects import UNRESOLVED, Names, said_of
+from idleonwikibot.core.diff.subjects import UNRESOLVED, Names, Subject, said_of
 from idleonwikibot.core.diff.whole import MarkedRow, flatten
 
 # Reached across for deliberately. `values.number` is a leaf that writes a
@@ -71,7 +71,6 @@ from idleonwikibot.core.diff.whole import MarkedRow, flatten
 # comparing a page against the last should see a number that changed rather
 # than a notation that did. One rule written twice is two rules.
 from idleonwikibot.core.wiki.values import number
-from idleonwikibot.repos.names import NameSource
 
 #: How much of one value is shown before it is cut. A description field runs to
 #: a paragraph, and a changelog that wraps is a changelog nobody finishes.
@@ -144,19 +143,15 @@ class FieldLine:
     #: they travel with the line and a renderer draws what it has room for.
     inside: tuple[FieldLine, ...] = ()
     #: What each side's sentence is *about*, where the value said itself in one
-    #: sentence and that sentence names something. Carried apart from the
-    #: sentence so a renderer that can draw the subject -- a wiki page, with the
-    #: template for its namespace -- puts the drawing where the name sits,
-    #: without parsing the sentence back apart.
+    #: sentence. Carried whole and apart from the sentence, so a renderer that
+    #: can draw a subject -- a wiki page, with the template for its kind -- puts
+    #: the drawing where it belongs without parsing the sentence back apart.
     #:
     #: **One per side, because a change can be a change of subject**: a drop
     #: whose item moved from a hat to a nametag names a different thing either
     #: side of the arrow, and drawing one of them twice would report a change
     #: that did not happen.
-    subject: tuple[str, str] = ("", "")
-    #: Which of the game's namespaces the subjects are in. One for both: a value
-    #: does not change which namespace it is about.
-    subject_names: NameSource | None = None
+    subject: tuple[Subject | None, Subject | None] = (None, None)
 
 
 @dataclass(frozen=True, slots=True)
@@ -633,15 +628,13 @@ def _said_pair(
     model = within.style.model if within.style else None
     was = said_of(model, before, within.names)
     now = said_of(model, after, within.names)
-    known = was or now
-    if known is None:
+    if was is None and now is None:
         return None
     return FieldLine(
         label=label,
         before=was.said if was else ABSENT,
         after=now.said if now else ABSENT,
-        subject=(was.name if was else "", now.name if now else ""),
-        subject_names=known.names,
+        subject=(was, now),
     )
 
 
@@ -754,14 +747,12 @@ def _one_value(
     if said is None and not inside and _container(value):
         return None
     shown = said.said if said is not None else _short(value, limit)
-    name = said.name if said is not None else ""
     return FieldLine(
         label=label,
         before=shown if gone else ABSENT,
         after=ABSENT if gone else shown,
         inside=inside,
-        subject=(name, "") if gone else ("", name),
-        subject_names=said.names if said is not None else None,
+        subject=(said, None) if gone else (None, said),
     )
 
 

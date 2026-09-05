@@ -16,10 +16,10 @@ import pytest
 from idleonwikibot import paths
 from idleonwikibot.core.diff import changelog, changelog_render
 from idleonwikibot.core.diff.presentation import RowStyle, _held_models, style_of_model
+from idleonwikibot.core.diff.subjects import Subject, SubjectKind
 from idleonwikibot.core.wiki import changes
 from idleonwikibot.models.base import Model
 from idleonwikibot.models.item.source import ItemSources, Source
-from idleonwikibot.repos.names import NameSource
 from idleonwikibot.repos.registry import all_repositories
 
 
@@ -357,12 +357,13 @@ def test_a_sentence_says_what_it_is_about_so_a_page_can_draw_it() -> None:
     from idleonwikibot.models.enemy.drop import Drop
     from idleonwikibot.models.enums.drop_kind import DropKind
 
-    said = drop_said(Drop(item="Coral5", chance=0.001, quantity=1, kind=DropKind.Item), UNRESOLVED)
-    assert said.name == "Coral5"
-    assert said.names is NameSource.ITEM
+    said = drop_said(
+        Drop(item="Coral5", chance=0.001, quantity=1, kind=DropKind.Item), UNRESOLVED
+    )
+    assert said.shown == "Coral5"
+    assert said.kind is SubjectKind.Item
     line = changelog.FieldLine(
-        label="Drops [0]", before="--", after=said.said, subject=("", said.name),
-        subject_names=said.names,
+        label="Drops [0]", before="--", after=said.said, subject=(None, said)
     )
     assert "{{ItemDisplay|Coral5}}" in changes._field(line, 1)
 
@@ -374,8 +375,10 @@ def test_each_side_is_drawn_from_its_own_subject() -> None:
         label="Drops [4]",
         before="Carrotman Mask (0.001)",
         after="Fudd Hat (0.001)",
-        subject=("Carrotman Mask", "Fudd Hat"),
-        subject_names=NameSource.ITEM,
+        subject=(
+            Subject(said="Carrotman Mask (0.001)", shown="Carrotman Mask", kind=SubjectKind.Item),
+            Subject(said="Fudd Hat (0.001)", shown="Fudd Hat", kind=SubjectKind.Item),
+        ),
     )
     drawn = changes._field(line, 1)
     assert "{{ItemDisplay|Carrotman Mask}}" in drawn
@@ -480,3 +483,32 @@ def test_a_list_the_model_says_is_one_value_writes_one_value() -> None:
     assert Monster.meta("first_only") == ("damages",)
     style = style_of_model(Monster, "Monster")
     assert "damages" in style.first_only
+
+
+def test_money_is_drawn_by_its_amount_and_not_by_a_name() -> None:
+    # A coin drop names nothing at all, and the wiki's own coin template takes
+    # the amount and draws the denominations it comes to. So what a renderer
+    # replaces (`69x Coins`) and what it hands the template (`69`) are not the
+    # same text -- which is the whole reason a subject carries both.
+    from idleonwikibot.core.diff.subjects import UNRESOLVED, drop_said
+    from idleonwikibot.models.enemy.drop import Drop
+    from idleonwikibot.models.enums.drop_kind import DropKind
+
+    said = drop_said(
+        Drop(item="COIN", chance=0.5, quantity=69, kind=DropKind.Coin), UNRESOLVED
+    )
+    assert said.said == "69x Coins (0.5)"
+    assert said.shown == "69x Coins"
+    assert said.argument == "69"
+    assert said.kind is SubjectKind.Coins
+
+    line = changelog.FieldLine(
+        label="Drops [0]", before="--", after=said.said, subject=(None, said)
+    )
+    assert "{{Coindisplay|69}} (0.5)" in changes._field(line, 1)
+
+
+def test_a_subject_that_is_its_own_argument_says_so_once() -> None:
+    # An item's name is both the text replaced and the template's argument, and
+    # writing it twice at every call site is how the two drift apart.
+    assert Subject(said="Fudd Hat (0.001)", shown="Fudd Hat").argument == "Fudd Hat"

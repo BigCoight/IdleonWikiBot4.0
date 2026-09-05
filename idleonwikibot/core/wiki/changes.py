@@ -39,6 +39,7 @@ from idleonwikibot.core.diff.changelog import (
     RowLine,
 )
 from idleonwikibot.core.diff.presentation import style_for
+from idleonwikibot.core.diff.subjects import Subject, SubjectKind
 from idleonwikibot.core.wiki import template
 from idleonwikibot.repos import overrides
 from idleonwikibot.repos.names import NameSource
@@ -128,32 +129,40 @@ def _field(line: FieldLine, depth: int) -> str:
         template.inline(
             "patchnote",
             line.label,
-            _drawn(_side(line.before), line.subject[0], line.subject_names),
-            _drawn(_side(line.after), line.subject[1], line.subject_names),
+            _drawn(_side(line.before), line.subject[0]),
+            _drawn(_side(line.after), line.subject[1]),
             depth,
         )
         + "\n"
     )
 
 
-def _drawn(said: str, subject: str, names: NameSource | None) -> str:
+def _drawn(said: str, subject: Subject | None) -> str:
     """One side of a sentence, with the thing it is about drawn as itself.
 
     The differ writes ``1100000x Glowfish Tail (0.001)`` for every renderer and
-    says separately that the sentence is about `Glowfish Tail`, an item. Here
-    that name becomes the wiki's own template for its namespace, in the place it
-    already sits, so the line reads as a picture and a link rather than as a
-    name a reader has to go and look up.
+    says separately which run of that sentence is drawable and what sort of
+    thing it is. Here that run becomes the wiki's own template for its kind, in
+    the place it already sits, so the line reads as a picture and a link rather
+    than as a name a reader has to go and look up.
 
-    **Each side is drawn from its own subject**: a drop whose item moved names a
-    different thing either side of the arrow. And the name is replaced **once,
-    where it appears** -- substituting a name that is also an ordinary word, and
-    some are, would rewrite the sentence around it.
+    **The drawing takes the subject's own argument**, which is not always the
+    text it replaces: `69x Coins` is drawn by handing `Coindisplay` the number
+    69, because that template says "coins" itself.
+
+    **Each side is drawn from its own subject**, since a drop whose item moved
+    names a different thing either side of the arrow. And the run is replaced
+    **once, where it appears** -- substituting a name that is also an ordinary
+    word, and some are, would rewrite the sentence around it.
     """
-    drawn = DISPLAY.get(names) if names else None
-    if not drawn or not subject or subject not in said:
+    if subject is None or not subject.shown or subject.kind is None:
         return said
-    return said.replace(subject, template.inline(drawn, subject), 1)
+    drawn = DRAWN.get(subject.kind)
+    if not drawn or subject.shown not in said:
+        return said
+    return said.replace(
+        subject.shown, template.inline(drawn, subject.argument), 1
+    )
 
 
 def _side(value: str) -> str:
@@ -168,14 +177,24 @@ def _side(value: str) -> str:
     return " " if value == ABSENT else value
 
 
-#: The wiki's own template for drawing a thing, by the namespace its name is
-#: in. Each takes a display name, draws the file the wiki holds for it and links
-#: the page. There is one per namespace and no more: 52 ids are in both, so
-#: which to reach for is read from a repository's own declaration and never
-#: guessed from a name.
+#: The wiki's own template for drawing a row's heading, by the namespace its
+#: name is in. Each takes a display name, draws the file the wiki holds for it
+#: and links the page. There is one per namespace and no more: 52 ids are in
+#: both, so which to reach for is read from a repository's own declaration and
+#: never guessed from a name.
 DISPLAY = {
     NameSource.ITEM: "ItemDisplay",
     NameSource.MONSTER: "MonsterDisplay",
+}
+
+#: The wiki's own template for drawing what a *sentence* is about. Money is why
+#: this is not the same map as :data:`DISPLAY`: a coin drop names nothing, and
+#: `Coindisplay` takes the amount and draws the denominations it comes to --
+#: which is what the quest pages have always written for a coin reward.
+DRAWN = {
+    SubjectKind.Item: "ItemDisplay",
+    SubjectKind.Monster: "MonsterDisplay",
+    SubjectKind.Coins: "Coindisplay",
 }
 
 

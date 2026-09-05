@@ -18,15 +18,15 @@ id itself is written, because that is a real reference a reader can look up and
 it is visibly unresolved, which an invented name would not be.
 
 Nothing here writes wikitext. A sentence is the same sentence in the terminal,
-the markdown, the app and on a page; what differs is that a page draws the
-subject with the wiki's own template, and :attr:`Subject.name` is what it needs
-to do that.
+the markdown, the app and on a page; what differs is that a page can *draw* part
+of it, and :class:`Subject` says which part and what sort of thing it is.
 """
 
 from __future__ import annotations
 
 from collections.abc import Callable
 from dataclasses import dataclass
+from enum import StrEnum
 from typing import Any, Protocol
 
 from pydantic import ValidationError
@@ -34,10 +34,23 @@ from pydantic import ValidationError
 from idleonwikibot.core.wiki.values import number
 from idleonwikibot.models.enemy.drop import Drop
 from idleonwikibot.models.enums.drop_kind import DropKind
-from idleonwikibot.repos.names import NameSource
 
 #: What the game calls money in a drop table, and what a reader calls it.
 COINS = "Coins"
+
+
+class SubjectKind(StrEnum):
+    """What sort of thing a sentence is about, for a renderer that can draw it.
+
+    **Not the same question as which id namespace a name is in.** Money proves
+    it: a coin drop names nothing at all, and what a page draws for it is the
+    amount. A renderer maps these to whatever it has -- the wiki to its own
+    templates, the terminal to nothing.
+    """
+
+    Item = "Item"
+    Monster = "Monster"
+    Coins = "Coins"
 
 
 class Names(Protocol):
@@ -77,21 +90,30 @@ UNRESOLVED: Names = _Unresolved()
 
 @dataclass(frozen=True, slots=True)
 class Subject:
-    """One line's sentence, and the thing the sentence is about.
+    """One side's sentence, and the part of it a renderer may draw.
 
-    ``name`` is carried apart from ``said`` so a renderer that can draw the
-    subject -- a wiki page, with `{{ItemDisplay}}` -- can put the drawing where
-    the name sits without parsing the sentence back apart. A renderer that
-    cannot writes ``said`` and loses nothing.
+    Three fields rather than one because the three questions are separate, and
+    money is what separates them: what the sentence *says*, which run of
+    characters inside it may be replaced by a drawing, and what to hand that
+    drawing. For an item all three agree -- the name is the text and the
+    argument. For a coin drop the text is ``69x Coins`` and the argument is
+    ``69``, because the wiki's own template says "coins" itself.
     """
 
     said: str
-    #: The subject's display name, exactly as it appears inside ``said``. Empty
-    #: where the sentence is about nothing that has a page -- a coin, a talent
-    #: book slot nobody has named.
-    name: str = ""
-    #: Which of the game's namespaces :attr:`name` is in, where it is in one.
-    names: NameSource | None = None
+    #: The run of characters inside :attr:`said` a renderer may replace. Empty
+    #: where nothing in the sentence is drawable.
+    shown: str = ""
+    #: What to hand the drawing. The same as :attr:`shown` unless a kind says
+    #: otherwise.
+    argument: str = ""
+    #: What sort of thing :attr:`shown` is, or None where it is nothing a
+    #: renderer has a way to draw.
+    kind: SubjectKind | None = None
+
+    def __post_init__(self) -> None:
+        if self.shown and not self.argument:
+            object.__setattr__(self, "argument", self.shown)
 
 
 def _talent_index(quantity: int) -> int:
@@ -114,7 +136,15 @@ def drop_said(drop: Drop, names: Names) -> Subject:
     """One drop as a sentence, by what its columns mean for its own kind."""
     chance = f" ({number(drop.chance)})"
     if drop.kind is DropKind.Coin:
-        return Subject(said=f"{_quantity(drop)}{COINS}{chance}")
+        # The amount is the subject, not any name: the wiki's own coin template
+        # takes a number and draws the denominations it comes to.
+        said = f"{_quantity(drop)}{COINS}"
+        return Subject(
+            said=f"{said}{chance}",
+            shown=said,
+            argument=number(drop.quantity),
+            kind=SubjectKind.Coins,
+        )
     if drop.kind is DropKind.SubTable:
         return Subject(said=f"{drop.item}{chance}")
     if drop.kind is DropKind.Talent:
@@ -124,13 +154,13 @@ def drop_said(drop: Drop, names: Names) -> Subject:
         tab = int(drop.item.removeprefix("SmithingRecipes") or 0)
         made = names.recipe_at(tab, int(drop.quantity))
         return Subject(
-            said=f"{made} Recipe{chance}", name=made, names=NameSource.ITEM
+            said=f"{made} Recipe{chance}", shown=made, kind=SubjectKind.Item
         )
     shown = names.item_name(drop.item)
     return Subject(
         said=f"{_quantity(drop)}{shown}{chance}",
-        name=shown,
-        names=NameSource.ITEM,
+        shown=shown,
+        kind=SubjectKind.Item,
     )
 
 
@@ -144,10 +174,10 @@ SAID: dict[type[Any], Callable[[Any, Names], Subject]] = {Drop: drop_said}
 def said_of(model: type[Any] | None, value: Any, names: Names) -> Subject | None:
     """One value's sentence, or None where its model has not got one.
 
-    Built without validation refusing the value outright: the dict came from an
-    archived export whose model may since have gained a field or changed a type,
-    and a value that cannot be rebuilt is written the ordinary way -- as its
-    fields, which is longer rather than wrong.
+    A value that cannot be rebuilt is refused rather than guessed at: the dict
+    came from an archived export whose model may since have gained a field or
+    changed a type, and it is then written the ordinary way -- as its fields,
+    which is longer rather than wrong.
     """
     if model is None or not isinstance(value, dict):
         return None

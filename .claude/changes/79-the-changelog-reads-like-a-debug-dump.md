@@ -72,6 +72,16 @@ renderer: false
   field inside one left the line falling back to its own value, which for a
   container is a line of JSON -- putting back the thing the opening exists to
   remove. Found by re-rendering after the sweep rather than reasoned about.
+- **Money is drawn as money.** `{{Coindisplay|69}} (0)` where `69x Coins (0)`
+  stood -- the wiki's own coin template, which the quest pages have always used
+  for a coin reward. `{{DropTable/coin}}` is not it: that expands to a whole
+  drop-table row and cannot sit inside a `{{patchnote}}` cell.
+
+  It also found a flaw in what a line was carrying. A subject was *a name and a
+  namespace*, and money has neither -- the template takes the **amount**. A
+  subject now says three things: what the sentence says, which run of it a
+  renderer may replace, and what to hand the drawing. For an item all three
+  agree; for a coin drop the run is `69x Coins` and the argument is `69`.
 - **An internal name is never written.** It is an address rather than a fact:
   where it is the row's key the heading carries it, and where it is nested the
   same object carries the name a reader knows. `GrasslandaTown` under a heading
