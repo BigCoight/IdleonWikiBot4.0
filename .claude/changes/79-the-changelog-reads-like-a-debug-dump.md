@@ -481,6 +481,21 @@ renderer: false
   becomes the line they sit under, which also gives the collapse and the lift
   one shape to work on instead of two.
 
+- **A card is compared as a card**, and `CardItem.cardData` is hidden so the
+  same row is not reported twice -- once under the card's own name and once
+  under the item that is a card of it.
+
+  Declaring that hide found a blind spot worth more than the hide.
+  **A repository's declared model is not always the model of its rows**:
+  `SpecificItemRepo` says `Repository[BaseItem]` and builds one of twenty
+  subclasses per row, so a style read off the root knew five fields of a
+  helmet's eighteen -- and silently dropped whatever those twenty declared.
+  `CardItem.Meta.hide` naming `card_data` would have done nothing at all,
+  because the root has no such field for the name to match. A style is now
+  built over the root **and everything that inherits it**, which is the same
+  fault the TypeScript union had one layer down, and it gives a helmet's stats
+  their labels as well.
+
 `docs/commands.md` is regenerated, which also picks up drift that predates this
 task: `--at-the-time`, `--settle`, `wiki-prose` and `wiki-data` are all on
 `main` and none of them was in the committed page.

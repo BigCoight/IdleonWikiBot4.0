@@ -71,11 +71,6 @@ excluded = [
   # therefore reached nobody.
   "SourceRepo",
 
-  # Carried whole by `SpecificItemRepo.cardData`, which publishes as `Items`.
-  # All 273, measured on the built rows: every card is an item and every card
-  # item carries its whole card row.
-  "CardRepo",
-
   # Carried whole by `SpecificItemRepo.dropChance`, which publishes as `Items`.
   # All 228, and its own `displayName` is `DONTFILL` on every one of them --
   # the page could not name a single row it held.
@@ -206,6 +201,10 @@ excluded = [
 #   TalentTreeRepo      The tabs, and with them every talent the game places,
 #                       each talent's own row, its attack move and its
 #                       enhancement.
+#   CardRepo            A card is compared as a card. `CardItem.cardData` held
+#                       the same row and is hidden, so one change is not
+#                       reported twice -- once under the card's own name and
+#                       once under the item that is a card of it.
 #   RecipeRepo          ItemRepo.recipe carries 410 of its 412. The two it does
 #                       not are the whole reason: an item nobody can reach is
 #                       what a page is for.
