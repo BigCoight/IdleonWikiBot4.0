@@ -302,6 +302,81 @@ def dirty(root: Path = ROOT) -> list[str]:
     return [line for line in result.stdout.splitlines() if line.strip()]
 
 
+@dataclass(frozen=True, slots=True)
+class _Restore:
+    """One file a release changed, and the bytes it held before.
+
+    Bytes rather than text: putting a file back has to put it back exactly, and
+    a read-then-write through text mode rewrites the line endings on the way.
+    """
+
+    path: Path
+    before: bytes
+
+    def undo(self) -> None:
+        self.path.write_bytes(self.before)
+
+
+@dataclass(frozen=True, slots=True)
+class _Applied:
+    """What a release has changed so far, and what it takes to unchange it.
+
+    Holds enough to put the tree back exactly as it was, and enough to know when
+    it must not: :attr:`head` is the commit the repository stood on before
+    anything was written.
+    """
+
+    #: Every file the release writes, read before the first one is written.
+    written: tuple[_Restore, ...]
+    #: The commit ``root`` stood on, or empty when git cannot say.
+    head: str
+    #: Whether a commit is being attempted. With no commit there is no index to
+    #: clear, and ``root`` need not be a repository at all.
+    committing: bool
+
+    def names(self) -> str:
+        """The files this would put back, in the order they are written."""
+        return ", ".join(one.path.name for one in self.written)
+
+    def undo(self, root: Path) -> str:
+        """Put every file back, clear the index, and say what that came to.
+
+        **Refuses to undo anything once the commit has been made.** Every way
+        git can refuse a commit leaves HEAD where it was, because it writes the
+        object and moves the ref last -- so a moved HEAD means the release is
+        recorded, and restoring the files would throw it away.
+
+        A restore that cannot finish says so rather than reporting a clean undo.
+        A held ``index.lock`` stops the reset while the files go back fine, and a
+        tree half returned is the state this exists to prevent.
+        """
+        if self.committing and (now := _head(root)) != self.head:
+            return (
+                f"The commit was made before the failure, so nothing was undone: "
+                f"{now[:7]} stands and holds {self.names()}. Check that it reads "
+                f"as a release commit should."
+            )
+        stopped: list[str] = []
+        for one in self.written:
+            try:
+                one.undo()
+            except OSError as error:
+                stopped.append(f"{one.path.name} could not be put back: {error}")
+        if self.committing:
+            reset = subprocess.run(["git", "reset", "-q"], cwd=root, capture_output=True)
+            if reset.returncode:
+                stopped.append(
+                    "the index could not be reset: "
+                    + reset.stderr.decode("utf-8", "replace").strip()
+                )
+        if stopped:
+            return (
+                f"Part of it is still applied and has to be sorted out by hand "
+                f"before releasing again: {'; '.join(stopped)}."
+            )
+        return f"Nothing was left applied: {self.names()} are as they were."
+
+
 def release(
     root: Path = ROOT,
     changes: Path = CHANGES,
@@ -314,9 +389,16 @@ def release(
 
     Long because a release is a sequence that must not be half-done, and the
     order is the specification: read the fragments, decide the level, bump,
-    write the history, then delete what was consumed. A reader checking whether
-    a failure could leave a number assigned but unrecorded is reading for the
-    order, and it has to be in one place.
+    write the history, delete what was consumed, commit. A reader checking
+    whether a failure could leave a number assigned but unrecorded is reading
+    for the order, and it has to be in one place.
+
+    **All of it applies or none of it does.** Every file is read before the
+    first one is written, and anything that fails between there and the commit
+    puts all of them back and clears the index -- so what a failed release
+    leaves behind is a tree the same command can simply be run on again. The
+    exception is a commit that was made before the failure, which is reported
+    and left alone.
 
     Args:
         root: The repository, for the cleanliness check and the commit.
@@ -327,10 +409,13 @@ def release(
         today: The date to stamp. Defaults to today's.
 
     Raises:
-        ReleaseError: If the tree is dirty or there are no fragments. Both mean
-            something went wrong upstream, and inventing a release is worse than
-            stopping: a dirty tree means work that is not in the release is about
-            to be described by it, and no fragments means nothing merged.
+        ReleaseError: If the tree is dirty, if there are no fragments, or if any
+            of the writes or the commit fails. The first two mean something went
+            wrong upstream, and inventing a release is worse than stopping: a
+            dirty tree means work that is not in the release is about to be
+            described by it, and no fragments means nothing merged. The third
+            says what it rolled back, so that what a failure leaves is a state
+            rather than a puzzle.
     """
     if commit and (unclean := dirty(root)):
         raise ReleaseError(
@@ -355,22 +440,38 @@ def release(
         f.renderer_changed for f in found
     ) else current_renderer
 
-    _write_versions(pyproject, version, new_format, new_renderer)
-    _prepend(releases, version, new_format, current_format, found, today or date.today())
-    for fragment in found:
-        fragment.path.unlink()
-
-    result = ReleaseResult(
-        version=version,
-        previous=current,
-        format_version=new_format,
-        previous_format=current_format,
-        renderer_version=new_renderer,
-        previous_renderer=current_renderer,
-        fragments=found,
+    applied = _Applied(
+        written=tuple(
+            _Restore(path, path.read_bytes())
+            for path in (pyproject, releases, *(one.path for one in found))
+        ),
+        head=_head(root) if commit else "",
+        committing=commit,
     )
-    if commit:
-        result.committed = _commit(root, result)
+    try:
+        _write_versions(pyproject, version, new_format, new_renderer)
+        _prepend(
+            releases, version, new_format, current_format, found, today or date.today()
+        )
+        for fragment in found:
+            fragment.path.unlink()
+
+        result = ReleaseResult(
+            version=version,
+            previous=current,
+            format_version=new_format,
+            previous_format=current_format,
+            renderer_version=new_renderer,
+            previous_renderer=current_renderer,
+            fragments=found,
+        )
+        if commit:
+            result.committed = _commit(root, result)
+    except (OSError, ReleaseError) as error:
+        raise ReleaseError(
+            f"The release {current} -> {version} did not go through. {error}\n"
+            f"{applied.undo(root)}"
+        ) from error
     return result
 
 
@@ -418,8 +519,59 @@ def _prepend(
     releases.write_text(text[:at] + "\n".join(entry) + text[at:], encoding="utf-8")
 
 
+def _head(root: Path) -> str:
+    """The commit ``root`` is on, or an empty string when git cannot say.
+
+    Empty covers a repository with no commits and a git that will not run. Both
+    mean the same thing to a rollback -- nothing has been recorded, so putting
+    the files back cannot throw anything away.
+    """
+    try:
+        found = subprocess.run(
+            ["git", "rev-parse", "HEAD"], cwd=root, capture_output=True, text=True
+        )
+    except OSError:
+        return ""
+    return found.stdout.strip() if found.returncode == 0 else ""
+
+
+def _git(root: Path, *args: str, stdin: bytes | None = None) -> str:
+    """Run one git command, or raise with what git said about refusing it.
+
+    Raises:
+        ReleaseError: On any non-zero exit, and on a process that will not
+            start. Both are the same thing to a caller -- the command did not
+            happen -- and only the message differs.
+    """
+    try:
+        done = subprocess.run(["git", *args], cwd=root, input=stdin, capture_output=True)
+    except OSError as error:
+        raise ReleaseError(f"git {' '.join(args)} would not run: {error}") from error
+    if done.returncode:
+        said = done.stderr.decode("utf-8", "replace").strip() or "nothing"
+        raise ReleaseError(f"git {' '.join(args)} failed, saying: {said}")
+    return done.stdout.decode("utf-8", "replace")
+
+
 def _commit(root: Path, result: ReleaseResult) -> str:
-    """Commit the release as its own commit, and return its short hash."""
+    """Commit the release as its own commit, and return its short hash.
+
+    **The message goes in on stdin, never in an argument.** Windows refuses to
+    start a process whose command line runs past 32,767 characters, and a
+    release entry passes that on its own -- one built from 733 fragment lines
+    came to 42,774 -- so a release would write all three of its files and then
+    fail to record any of them. Handed over this way the message has no length
+    limit at all.
+
+    Encoded UTF-8 here rather than passed as text, which would be encoded with
+    whatever the machine's locale happens to be. Bullets carry arrows and em
+    dashes, ``cp1252`` has no character for an arrow, and git reads a message as
+    UTF-8.
+
+    Raises:
+        ReleaseError: If git refuses any of the three steps, quoting what it
+            said.
+    """
     subject = f"Release {result.version}"
     body = "\n".join(
         f"- {bullet.lstrip('-* ').rstrip()}"
@@ -430,15 +582,6 @@ def _commit(root: Path, result: ReleaseResult) -> str:
         body += (
             f"\n\nFormat version {result.previous_format} -> {result.format_version}."
         )
-    subprocess.run(["git", "add", "-A"], cwd=root, check=True)
-    subprocess.run(
-        ["git", "commit", "-m", subject, "-m", body], cwd=root, check=True
-    )
-    result_hash = subprocess.run(
-        ["git", "rev-parse", "--short", "HEAD"],
-        cwd=root,
-        capture_output=True,
-        text=True,
-        check=True,
-    )
-    return result_hash.stdout.strip()
+    _git(root, "add", "-A")
+    _git(root, "commit", "-F", "-", stdin=f"{subject}\n\n{body}".encode())
+    return _git(root, "rev-parse", "--short", "HEAD").strip()
