@@ -38,6 +38,11 @@ class BonusGrant(Model):
     class Meta:
         leaf = True
         match_on = "key"
+        #: Keyed by the row's key within its own repository, which is what makes
+        #: a grant addressable, and named by what a player calls the row. A
+        #: changelog headed `Grants [33]` put `Chippy` underneath it as a field;
+        #: headed `Chippy` it says what the grant is before anything else.
+        title = "name"
         #: How this project decided a row states this bonus: which repository and
         #: which field it was read out of, the game's own key for it, whether a
         #: machine key or a written phrase reached it, and how far that is trusted.

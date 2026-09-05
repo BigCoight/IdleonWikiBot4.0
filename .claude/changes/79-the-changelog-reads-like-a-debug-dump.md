@@ -365,6 +365,14 @@ renderer: false
   `TalentDetailRepo` (109) over the same talents: a count of grants there has
   never been a count of bonuses in the game.
 
+- **A bonus grant is headed by what grants it.** `BonusGrant` is keyed by the
+  row's key within its own repository, which is what makes a grant addressable
+  and is not what a reader knows it by, so the page read `Grants [33]` and put
+  `Chippy` underneath as a field. It declares `Meta.title = "name"` now and the
+  element-naming rule reaches it: `Chippy -> Text | 2x Total Damage, and 2x
+  Class EXP gain`, one line per grant. The bonus page falls from **216 lines to
+  102** and the patch from 4,206 to **4,093**.
+
 `docs/commands.md` is regenerated, which also picks up drift that predates this
 task: `--at-the-time`, `--settle`, `wiki-prose` and `wiki-data` are all on
 `main` and none of them was in the committed page.
