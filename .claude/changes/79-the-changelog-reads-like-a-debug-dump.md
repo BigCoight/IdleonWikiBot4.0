@@ -518,6 +518,16 @@ renderer: false
     asks for one page and a write hands one over, and `Changelog/1.20/Companion`
     is 78,511 characters, which is exactly where it stopped.
 
+- **`wiki-changes --rebuild`, and the reason it had to exist.** A re-derivation
+  is cached against the format and renderer versions, and **both are assigned at
+  merge** -- so every re-derivation taken on a branch that has changed a model
+  is served from a cache built before that change, silently, with a line saying
+  it read the cache. That is how 25 pages of `Changelog/1.20` went onto the wiki
+  carrying the data this task had already fixed, the companion page among them
+  reporting the 173 arrivals it had shown were 4. The flag ignores the cache on
+  **both** sides, because one side rebuilt against one served is the
+  unlike-for-unlike comparison re-derivation exists to end.
+
 `docs/commands.md` is regenerated, which also picks up drift that predates this
 task: `--at-the-time`, `--settle`, `wiki-prose` and `wiki-data` are all on
 `main` and none of them was in the committed page.

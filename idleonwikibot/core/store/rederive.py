@@ -109,6 +109,7 @@ def rederive(
     entry: VersionEntry,
     root: Path = REDERIVED,
     progress: Progress = _quiet,
+    rebuild: bool = False,
 ) -> Rederived:
     """Rebuild one capture's four artefacts from its archived inputs.
 
@@ -117,6 +118,15 @@ def rederive(
         entry: Which capture.
         root: Where the rebuilt artefacts are cached.
         progress: Called with each step as it starts.
+        rebuild: Ignore whatever is cached and run the pipeline.
+
+            **The version numbers cannot see a model that changed today.**
+            :func:`_stale` compares the format and renderer versions, and both
+            are assigned at merge -- so every re-derivation taken on a branch
+            that has changed a model is served from a cache built before that
+            change, silently and with a line saying it read the cache. That put
+            25 pages of `Changelog/1.20` on the wiki carrying the data this task
+            had already fixed, including the 173 companions it had shown were 4.
 
     Raises:
         CannotRederive: If no bundle was archived for this build.
@@ -148,7 +158,9 @@ def rederive(
             for one in Artefact
         },
     )
-    if all((work / one.filename).is_file() for one in Artefact):
+    if rebuild:
+        progress(f"{entry.label}: rebuilding, as the run asked")
+    elif all((work / one.filename).is_file() for one in Artefact):
         if (stale := _stale(work, rebuilt)) is None:
             progress(
                 f"{entry.label}: already re-derived by format "
@@ -278,8 +290,14 @@ def rederive_pair(
     versions: tuple[ArchivedVersion, ArchivedVersion],
     root: Path = REDERIVED,
     progress: Progress = _quiet,
+    rebuild: bool = False,
 ) -> tuple[ArchivedVersion, ArchivedVersion]:
     """Rebuild both sides of a comparison, or neither.
+
+    Args:
+        rebuild: Ignore the cache on **both** sides. Both or neither here too:
+            one side rebuilt and one served from a cache built by older models
+            is the unlike-for-unlike comparison re-derivation exists to end.
 
     Raises:
         CannotRederive: If either side has no archived bundle. Both or neither:
@@ -288,8 +306,8 @@ def rederive_pair(
     if (reason := why_not(archive, list(versions))) is not None:
         raise CannotRederive(reason)
     return (
-        rederive(archive, versions[0].entry, root, progress).version,
-        rederive(archive, versions[1].entry, root, progress).version,
+        rederive(archive, versions[0].entry, root, progress, rebuild).version,
+        rederive(archive, versions[1].entry, root, progress, rebuild).version,
     )
 
 

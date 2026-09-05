@@ -92,6 +92,17 @@ def add_parser(subcommands: argparse._SubParsersAction[argparse.ArgumentParser])
             "report fields our own models gained as though the game changed them."
         ),
     )
+    patch.add_argument(
+        "--rebuild",
+        action="store_true",
+        help=(
+            "Re-derive both builds even if a cached re-derivation is there. "
+            "The cache is keyed on the format and renderer versions, which are "
+            "assigned at merge -- so a branch that has changed a model is "
+            "served pages built before that change, with a line saying it read "
+            "the cache."
+        ),
+    )
     add_exported_root(patch)
     add_common(patch)
     add_archive_root(patch)
@@ -255,7 +266,9 @@ def run_wiki_changes(args: argparse.Namespace) -> int:
         return fail(error)
 
     mode = AT_THE_TIME
-    if old.entry.format_version != new.entry.format_version and not args.at_the_time:
+    if args.rebuild or (
+        old.entry.format_version != new.entry.format_version and not args.at_the_time
+    ):
         # A changelog page is published, so an unlike-for-unlike comparison is
         # worse here than in the terminal: a reader has no way to tell our own
         # models moving from the game moving, and the page does not say. On
@@ -267,7 +280,10 @@ def run_wiki_changes(args: argparse.Namespace) -> int:
         )
         try:
             old, new = rederive_pair(
-                archive, (old, new), progress=lambda step: print(f"  {step} ...")
+                archive,
+                (old, new),
+                progress=lambda step: print(f"  {step} ..."),
+                rebuild=args.rebuild,
             )
             mode = REDERIVED
         except CannotRederive as error:
