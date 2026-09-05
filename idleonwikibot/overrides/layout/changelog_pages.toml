@@ -109,6 +109,18 @@ excluded = [
   # it is one item's set and there is no set it holds that the item does not.
   "ItemSetRepo",
 
+  # `ItemRepo` is the item, and this was the second page about the same 2,461
+  # of them -- `Item` and `Items`, one letter apart in the wiki's index.
+  #
+  # **What it held is not carried anywhere and this is the cost.** It builds one
+  # of twenty models from `typeGen`, so a helmet's stats, a card's card data and
+  # a stamp's bonus were here and are now on no changelog page. `ItemRepo` cannot
+  # absorb it: a field annotated with the union's root drops every subclass
+  # field, measured -- a helmet embedded that way keeps seven keys and loses all
+  # eleven stats. The repository is still exported in full; it is the page that
+  # goes.
+  "SpecificItemRepo",
+
   # The same drops read from the item's side. `ItemRepo.sources` carries a Drop
   # source for 773 of its 826 rows, and the monster's own page carries the
   # table it came from -- `Coins <- fm_rat 69` is on `Enemy`, on `Item`, and

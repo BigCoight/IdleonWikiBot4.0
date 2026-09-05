@@ -328,8 +328,17 @@ renderer: false
   so whether a patch put another one there. It carries the `ItemSet` row and
   lifts it, so the item reads `Set name` and `Members` directly.
 
-  1.19 -> 1.20a is now **25 pages and 4,283 lines**, from the 40 and 4,894 this
-  task started the round with.
+- **`SpecificItemRepo` stops publishing, and this one costs something.** It was
+  the second page about the same 2,461 items -- `Item` and `Items`, one letter
+  apart in the wiki's index -- but what it held is carried nowhere else: a
+  helmet's stats, a card's card data, a stamp's bonus. `ItemRepo` cannot absorb
+  it, because it is a union of twenty models rather than one: a field annotated
+  with the union's root drops every subclass field, measured -- a helmet
+  embedded that way keeps seven keys and loses all eleven stats. The repository
+  is exported in full as before; it is the page that goes.
+
+  1.19 -> 1.20a is now **24 pages and 4,172 lines**, from the 40 and 4,894 this
+  task started the round with. **48 repositories changed and 24 publish.**
 
   The bonus index gains 104 grants from `TalentTreeRepo`, which is the
   duplication `bonus_fields.toml` already records for `TalentRepo` (111) and
