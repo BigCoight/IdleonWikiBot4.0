@@ -301,13 +301,17 @@ def test_a_column_reached_through_a_row_path_is_not_called_a_column() -> None:
 def test_a_grouping_level_is_unwrapped_before_a_column_is_sampled(
     project: Path,
 ) -> None:
-    # `CardStuff` is a list of card *sets*, each a list of cards. Sampling the
-    # outer level would show a whole set where a value belongs.
-    write_section(project, "CardStuff", [[["mushG", "A0", "5", "hp", "12"]]])
+    # `SpelunkRocks` is a list of tunnels, each a list of rocks. Sampling the
+    # outer level would show a whole tunnel where a value belongs.
+    #
+    # `CardStuff` was this test's subject until the wiki's own `InfoCard`
+    # settled what a card's two numbers are, which took the section out of the
+    # report entirely -- which is what the report is for.
+    write_section(project, "SpelunkRocks", [[["0", "1", "2", "3", "4", "5", "6"]]])
     columns = unnamed_columns("1.19", project / "sections")
-    cards = next(one for one in columns if one.section == "CardStuff")
-    assert cards.width == 5
-    assert cards.columns[0].sample == ["5"]
+    rocks = next(one for one in columns if one.section == "SpelunkRocks")
+    assert rocks.width == 7
+    assert rocks.columns[0].sample == ["2"]
 
 
 def test_a_section_that_cannot_be_read_says_so_rather_than_sampling_nothing(
@@ -416,7 +420,7 @@ def test_the_public_column_bullet_is_an_address_and_the_samples_are_internal(
     # reading the internal one is trying to work out what a column *is*, and
     # cannot do that without seeing values, so the samples go there instead of
     # nowhere.
-    write_section(project, "CardStuff", [[["mushG", "A0", "5", "hp", "12"]]])
+    write_section(project, "SpelunkRocks", [[["0", "1", "2", "3", "4", "5", "6"]]])
     columns = unnamed_columns("1.19", project / "sections")
     sampled = [
         value

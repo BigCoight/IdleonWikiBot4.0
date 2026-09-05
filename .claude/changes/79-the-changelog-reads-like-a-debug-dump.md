@@ -551,6 +551,27 @@ renderer: false
   is a table about the *sources*: one item's line moves whenever any monster,
   shop or handler that gives it moves.
 
+- **A card's two unnamed columns are named, by the wiki's own answer.** They
+  were `x1` and `x2` because nothing in the bundle reads them by a name, and the
+  model's docstring said so and invited a rename. `Template:InfoCard` takes
+  exactly two numbers per card, `reqtier` and `bonus`, and derives everything
+  else from them -- and `Green Mushroom Card` publishes `bonus=12`,
+  `reqtier=5.0` against that row's `12` and `5`. So `x2` is `bonus` and `x1` is
+  `tier_requirement`.
+
+  `core/wiki/item.py` had already been writing `("bonus", data.x2)` and
+  `("reqtier", data.x1)` when it wrote a card's own page -- the answer was in
+  the project all along and had never reached the model.
+
+  **The seven tiers are `bonus` times one to seven**, which the wiki's template
+  hardcodes beside the bare value, so a card's whole bonus table is that one
+  number and a patch note printing all seven would report one change seven
+  times.
+
+  Naming them took `CardStuff` out of `reports/questions-for-the-developer.md`
+  entirely, which is what that report is for; two tests that used it as their
+  example of a grouped section moved to `SpelunkRocks`.
+
 `docs/commands.md` is regenerated, which also picks up drift that predates this
 task: `--at-the-time`, `--settle`, `wiki-prose` and `wiki-data` are all on
 `main` and none of them was in the committed page.

@@ -154,8 +154,8 @@ def _card_rows(item: CardItem) -> list[Parameter]:
         ("order", data.order),
         ("category", data.category),
         ("effect", _placeholders(str(data.effect))),
-        ("bonus", data.x2),
-        ("reqtier", data.x1),
+        ("bonus", data.bonus),
+        ("reqtier", data.tier_requirement),
     ]
 
 

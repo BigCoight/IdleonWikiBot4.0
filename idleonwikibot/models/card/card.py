@@ -17,16 +17,26 @@ class Card(Model):
     card comes from, and column 1 is the card's id, which is what its artwork is
     named after -- ``addImgInst("2Cards" + CardStuff[g][c][1] + ".png")``.
 
-    Columns 2 and 4 are numbers nothing in the bundle reads by a name, so they are
-    left as ``x1`` and ``x2`` rather than guessed at. If you know what they are,
-    rename them here.
+    Columns 2 and 4 were ``x1`` and ``x2`` because nothing in the bundle reads
+    them by a name. **The wiki does**: `Template:InfoCard` takes exactly two
+    numbers per card, `reqtier` and `bonus`, and derives everything else from
+    them -- and `Green Mushroom Card` publishes `bonus=12`, `reqtier=5.0`
+    against this row's `12` and `5`. So they are named after what the wiki calls
+    them rather than after a guess.
     """
 
     monster: str = column(0)
     id: str = column(1)
-    x1: Numeric = column(2)
+    #: How many copies the first star tier asks for. The wiki's `reqtier`, which
+    #: `Template:InfoCard/TierReqForm` turns into the whole ladder.
+    tier_requirement: Numeric = column(2)
     effect: DisplayText = column(3)
-    x2: Numeric = column(4)
+    #: What one star tier gives. **The seven tiers are this number times one to
+    #: seven** -- the wiki's own template hardcodes `bonus*2` through `bonus*7`
+    #: beside the bare value -- so a card's whole bonus table is this one
+    #: number, and a patch note that printed all seven would report one change
+    #: seven times.
+    bonus: Numeric = column(4)
 
     #: What the card is called: the thing it is a card *of*, plus " Card" --
     #: `Green Mushroom Card`. Worked out by `CardRepo`, which is the one place
