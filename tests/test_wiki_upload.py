@@ -449,10 +449,12 @@ class TestWhichWikiARunTalksTo:
     ) -> None:
         asked: list[str] = []
         monkeypatch.delenv(client.API_VAR, raising=False)
-        monkeypatch.setattr(
-            "idleonwikibot.core.cli.wiki.Wiki",
-            lambda api: asked.append(api) or _NeverAsked(),
-        )
+
+        def remember(api: str) -> _NeverAsked:
+            asked.append(api)
+            return _NeverAsked()
+
+        monkeypatch.setattr("idleonwikibot.core.cli.wiki.Wiki", remember)
         monkeypatch.setattr(
             "idleonwikibot.core.cli.wiki.sections_for",
             lambda archive, version, root: (written, _Resolved()),

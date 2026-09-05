@@ -1,7 +1,7 @@
 ---
 task: 79
 bump: minor
-format: false
+format: true
 renderer: false
 ---
 - A changelog page stops printing fields written for us. `Meta.hide` was
@@ -229,19 +229,70 @@ renderer: false
   and that file is refused outright when it is kept somewhere unsafe -- which is
   no way to answer a question a read-only command has to ask.
 
+- **The item page is the item page.** `ItemRepo` was excluded as an aggregator
+  with no content of its own, which left `SourceRepo` as the only published copy
+  of where an item comes from -- the carrier unpublished and the carried the
+  page. `ItemRepo.sources` reaches all 1,971 of them, so it publishes and six
+  stop: `SourceRepo`; `CardRepo` (`Items.cardData`, all 273 measured on the
+  built rows, not the 273-of-312 the ordered view suggests); `CardDropChanceRepo`
+  (`Items.dropChance`, all 228, and its own `displayName` is `DONTFILL` on every
+  row); `EnemyTableRepo` (`EnemyRepo.drops`, 353 of 365, the twelve missing all
+  having no display name -- seven `frogFiller` variants, two birch trees, a
+  giant, and `GrasslandsBoss` and `Boss6` with 9 and 10 drops); `SlabItemSortRepo`;
+  and `UsesRepo`, whose 1,810 entries are rows of ten repositories nine of which
+  publish. The named tables a drop points at were never `EnemyTableRepo`'s: all
+  37 of `DropTable1` .. `DropTable39` are `DropTableRepo`'s, which publishes.
+- **`Item.slabOrder` is hidden**, on the third allowed reason. Inserting one item
+  renumbers every item after it -- 1,514 of a patch's changed rows -- and without
+  this the renumbering would move off the page that no longer exists onto the one
+  every reader opens.
+- **Two facts moved onto the item and two were measured not to be facts.**
+  `kind` (Equip 1,188, Quest 1,015, Consumable 222, Item 36) and `craftCategory`
+  (82 rows, ten labels) are true of an item and were published nowhere, so
+  `BaseItem` carries them and `ItemDetailRepo` stops. The other two stay off:
+  `ID` was already declared hidden -- how a row is addressed, not what an item is
+  -- and `levelReqToCraft` is an overloaded column that is a craft level only on
+  equipment, where `Items` already carries all 967. Elsewhere it is a constant
+  per family: **2 on all 280 cards, 3 on all 54 stones, 5 on all 32 statues, 1
+  on all 102 carry bags**, and the models that read it publish what it actually
+  means -- a chest's slots, a skull's charge, a bag's level.
+- **A talent tab carries its talents.** It carried their ids, so its page read
+  `1) 0 · 2) 1 · 3) 8`. A tab is also the only place a talent is reachable
+  from: the 33 tabs lay out 428 of `TalentRepo`'s 680, and of the 252 they leave
+  out **221 have no name at all**; the 21 named ones are unplaced duplicates --
+  `Spare Change` and `Beginners Luck` at three ids each, `Kapow!` at four -- whose
+  names the placed ids carry. So `TalentRepo` stops publishing. The cost is the
+  one the model's own docstring recorded when it held ids: 33 tabs lay out 495
+  slots over 428 talents, so **67 slots repeat**, and a change to a talent on two
+  tabs is now reported on both. The three text fields the tab newly exposes are
+  classified in `bonus_fields.toml` rather than left for the sweep to refuse.
+
 `docs/commands.md` is regenerated, which also picks up drift that predates this
 task: `--at-the-time`, `--settle`, `wiki-prose` and `wiki-data` are all on
 `main` and none of them was in the committed page.
 
-`format: false` measured, not assumed: 1.20d exported by this branch and by
-`main` into separate trees and compared file by file. **783 files, every one
-byte-identical.** That is the maintainer's constraint -- "ignored in the
-changelog but not the exports" -- and two tests now hold it: `core/export/`
-imports nothing from `core.diff`, checked by walking the syntax tree of every
-module under it, and every field any model hides is still in that model's
-exported schema.
+`format: true`, and **the hiding is still not what moved it.** 1.20d exported
+by this branch and by `main` into separate trees and compared file by file:
+**756 of 783 files byte-identical**, and the 27 that differ are exactly the two
+models this task was asked to change and the TypeScript they generate --
+`SpecificItemRepo` and `TalentTreeRepo`'s data, plus `talentTreeModel.ts` and
+the twenty item models that inherit `BaseItem`. Nothing else in the export
+moved.
+
+The maintainer's original constraint -- "ignored in the changelog but not the
+exports" -- is unchanged and two tests still hold it: `core/export/` imports
+nothing from `core.diff`, checked by walking the syntax tree of every module
+under it, and every field any model hides is still in that model's exported
+schema. `Meta.hide` has never removed a field from an export and does not now.
 
 `renderer: false`: nothing here reads or writes the deciphered logic.
+
+**The changelog cannot show the two model changes until the format number is
+assigned.** A changelog compares archived artefacts, and a re-derivation is
+cached against the format version it was written at; both captures' caches say
+13, which is what this checkout still reports. The pages read talent ids and an
+item's old field list until the merge assigns 14 and the pair re-derives. The
+export comparison above is the measurement that does not depend on it.
 
 **Two of the brief's three faults were already gone.** The parent row that
 printed its own children's JSON was fixed by commit `6ade7db`; re-rendered

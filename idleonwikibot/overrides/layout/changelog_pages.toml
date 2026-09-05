@@ -113,8 +113,24 @@ excluded = [
   "MapNameRepo",          # MapDataRepo.map, all 327
   "MonsterRepo",          # EnemyRepo.details, all 410
   "StatueRepo",           # SpecificItemRepo.statueData, all 32
-  "TalentDetailRepo",     # TalentRepo.detail, all 680
+  "TalentDetailRepo",     # TalentRepo.detail, all 680, and TalentTreeRepo
+                          # carries TalentRepo
   "TrapBoxRepo",          # SpecificItemRepo.trapBox, all 7
+
+  # Carried whole by `TalentTreeRepo.talents`, which publishes. The 33 tabs lay
+  # out 428 of its 680; the 252 they do not are not reachable in the game
+  # either, and 221 of those have no name at all. The 21 named ones the tabs
+  # leave out are unplaced duplicates -- `Spare Change` and `Beginners Luck`
+  # appear at three ids each, `Kapow!` at four -- and the ids that are placed
+  # carry those names.
+  "TalentRepo",
+
+  # Carried by `SpecificItemRepo`, which publishes as `Items`, once `kind` and
+  # `craftCategory` moved onto the item. Of its other two fields, `ID` was
+  # already declared hidden here -- it is how a row is addressed, not what an
+  # item is -- and `levelReqToCraft` is an overloaded column that is a craft
+  # level only on equipment, where `Items` carries all 967 of them.
+  "ItemDetailRepo",
 
   # Every name they go by is a name a larger repository also goes by, and that
   # larger one publishes. Not the same test as the one above -- these are not
@@ -126,9 +142,10 @@ excluded = [
 
 # Kept deliberately, and why -- so the argument is not had twice.
 #
-#   ActiveTalentRepo    TalentRepo.active carries 92 of its 93. The 93rd is a
-#                       move no talent has, and one row nobody can reach is
-#                       exactly what a page is for.
+#   ActiveTalentRepo    TalentRepo.active carries 92 of its 93, and TalentRepo
+#                       is now carried by the tabs. The 93rd is a move no talent
+#                       has, and one row nobody can reach is what a page is for.
+#   TalentTreeRepo      The tabs, and with them every talent the game places.
 #   RecipeRepo          ItemRepo.recipe carries 410 of its 412. The two it does
 #                       not are the whole reason: an item nobody can reach is
 #                       what a page is for.

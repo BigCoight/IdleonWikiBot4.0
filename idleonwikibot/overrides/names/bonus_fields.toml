@@ -73,10 +73,13 @@
 # `goldenFoodData.effect` is a sentence marked with `[`. That is why the unit
 # here is the pair and never the repository.
 #
-# **Two repositories publish the same text twice.** `TalentRepo.detail.*` repeats
-# `TalentDetailRepo`, and `FeatherRepo.bonus1`/`bonus2` repeats
-# `OrionUpgradeRepo.bonus`/`description`. Both are recorded, so a count of rows
-# across this file is not a count of bonuses in the game.
+# **The same text is published more than once.** `TalentRepo.detail.*` repeats
+# `TalentDetailRepo`, `TalentTreeRepo.talents[].*` repeats `TalentRepo` -- and
+# repeats *itself*, because a talent on two tabs is laid out twice, which is why
+# its 433 rows are more than `TalentRepo`'s 383 over the same talents -- and
+# `FeatherRepo.bonus1`/`bonus2` repeats `OrionUpgradeRepo.bonus`/`description`.
+# All are recorded, so a count of rows across this file is not a count of
+# bonuses in the game.
 #
 # **The game ships its own filler and it reads like data.** `WeeklyShopRepo`
 # says `filler` in all 21 rows and `ResearchGridBonusRepo` says `desc` in 183 of
@@ -653,6 +656,33 @@ shape = "prose"
 rows = 11
 marked = 2
 reason = "the same text `TalentEnhancementRepo` carries, on the eleven talents that have one"
+
+[[field]]
+repository = "TalentTreeRepo"
+path = "talents[].detail.bonus"
+verdict = "Label"
+shape = "prose"
+rows = 433
+marked = 405
+reason = "`TalentRepo.detail.bonus`, nested under the tab that lays the talent out"
+
+[[field]]
+repository = "TalentTreeRepo"
+path = "talents[].detail.description"
+verdict = "Effect"
+shape = "prose"
+rows = 433
+marked = 430
+reason = "`TalentRepo.detail.description`, nested under the tab that lays the talent out"
+
+[[field]]
+repository = "TalentTreeRepo"
+path = "talents[].enhancement"
+verdict = "Effect"
+shape = "prose"
+rows = 11
+marked = 2
+reason = "`TalentRepo.enhancement`, nested under the tab that lays the talent out"
 
 [[field]]
 repository = "BribeRepo"

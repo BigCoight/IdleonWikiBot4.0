@@ -310,12 +310,11 @@ def talent_tab_rows(source: Source) -> list[dict[str, Any]]:
     would repeat every talent's description once per tab it appears on.
     """
     rows: list[dict[str, Any]] = []
-    talents = {one.id: one for _key, one in source.repo(TalentRepo).items()}
     for name, tree in source.repo(TalentTreeRepo).items():
-        for at, which in enumerate(tree.talents):
-            one = talents.get(int(which))
-            if one is None:
-                continue
+        # The tab holds the talents themselves; this table keeps only the id
+        # and the name, because the description belongs on the talent's own row
+        # and a tab that repeats it would store it once per tab it appears on.
+        for at, one in enumerate(tree.talents):
             rows.append(
                 {
                     "tab": name,

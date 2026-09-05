@@ -13,7 +13,7 @@ from idleonwikibot.models.types import Count, DisplayText, TitleText
 
 
 class BaseItem(Model):
-    """The five things true of every item, and the root of the item union.
+    """What is true of every item, and the root of the item union.
 
     Items that are only ever a name and a price -- bars, logs, leaves -- are
     exported as this and nothing more. Everything else is a subclass adding what
@@ -34,6 +34,25 @@ class BaseItem(Model):
     # the capital because it parses the game's own key; this one carries it so
     # the two item exports do not disagree about what the field is called.
     type: TitleText = Field(alias="Type")
+
+    #: Which engine method registered this item: Equip, Consumable, Quest or
+    #: Item. Quests and consumables are structurally identical, so this is the
+    #: only thing telling them apart, and it is true of all 2,461 -- 1,188
+    #: Equip, 1,015 Quest, 222 Consumable, 36 Item.
+    kind: str = ""
+
+    #: Where a non-craftable item comes from instead: `DUNGEON`, `NPC`,
+    #: `TalentPoints`, `Gems`, `KeysAll`, `ObolFragments`, `AFKdoubles`,
+    #: `ColosseumTickets`, `DeliveryBoxMisc`, `SilverPens` -- 82 items.
+    #:
+    #: **The craft-level column is not here and this is why.** The game
+    #: overloads one field for both, and outside equipment its number is not a
+    #: level at all: 2 on all 280 cards, 3 on all 54 stones, 5 on all 32
+    #: statues, 1 on all 102 carry bags. Where it *is* a craft level, the item
+    #: is a `StatItem` and carries it already; where it is not, the models that
+    #: read it publish what it actually means -- a chest's slots, a skull's
+    #: charge, a bag's level. Only this half of the overload had nowhere to go.
+    craft_category: str | None = None
 
     class Meta:
         match_on = "internal_name"
@@ -58,6 +77,8 @@ class BaseItem(Model):
                 "sell_price": detail.sell_price,
                 "type_gen": detail.type_gen,
                 "type": detail.type,
+                "kind": detail.kind,
+                "craft_category": detail.craft_category,
             }
         )
 

@@ -26,9 +26,11 @@ class TalentTreeRepo(Repository[TalentTree]):
     section's length. **The 615 is derived, never written down**, so a class
     added to the game moves the special tabs by itself.
 
-    **A tab carries talent *ids*.** Embedding a full copy of each talent -- name,
-    description, both formulas, and its attack move -- in every tab that shows it
-    makes a talent on two tabs two copies to keep in step.
+    **A tab carries the talents themselves**, not their ids. An id is what a
+    reader cannot use, and a tab is the only place a talent is reachable from:
+    the 33 tabs lay out 428 of `TalentRepo`'s 680, and 221 of the 252 they leave
+    out have no name at all. The 67 slots that repeat a talent already shown on
+    another tab are the price, and they are the reason this held ids before.
     """
 
     sections = ("TalentOrder", "ClassNames")
@@ -79,8 +81,8 @@ class TalentTreeRepo(Repository[TalentTree]):
         """One tab, with the ids no talent answers to left out."""
         kept = []
         for raw in ids:
-            which = int(raw)
-            if self.talents.get(str(which)) is None:
+            found = self.talents.get(str(int(raw)))
+            if found is None:
                 continue
-            kept.append(which)
+            kept.append(found)
         self.add(name, TalentTree(name=name, special=special, talents=kept))
