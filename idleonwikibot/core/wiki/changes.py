@@ -340,10 +340,7 @@ def _table(
 
 
 def _sections(
-    title: str,
-    rows: list[RowLine],
-    names: NameSource | None = None,
-    suffix: str = "",
+    title: str, rows: list[RowLine], names: NameSource | None = None
 ) -> str:
     """One column's rows, in a table per sort of thing they are.
 
@@ -357,22 +354,20 @@ def _sections(
     Groups come out in the order the rows do, which is the game's order, so a
     heading keeps the place the game gives the first row under it.
 
-    Args:
-        suffix: What this column is, where a heading would otherwise be the
-            same on both sides of the page. A banner with a changed companion
-            and a new one heads a table in each column, and a reader scanning
-            headings met `Exclusive Pets` twice with nothing saying which was
-            which. Spelled the way the removed table already spells itself.
+    **A heading says nothing about which column it is in**, because the column
+    has already said it: the two ``div``s carry `==Changes==` and `==New==`
+    above them. `Exclusive Pets` heading a table on each side is one banner with
+    both a changed companion and a new one, which is what a reader is looking
+    at. The removed table is the one exception and it earns it -- Changes and
+    Removed share the left ``div``, so only there do two tables need telling
+    apart.
     """
     if not any(row.group for row in rows):
-        return _table(f"{title}{suffix}", rows, names)
+        return _table(title, rows, names)
     grouped: dict[str, list[RowLine]] = {}
     for row in rows:
         grouped.setdefault(row.group or title, []).append(row)
-    return "".join(
-        _table(f"{heading}{suffix}", found, names)
-        for heading, found in grouped.items()
-    )
+    return "".join(_table(heading, found, names) for heading, found in grouped.items())
 
 
 def page_text(page: Page) -> str:
@@ -396,7 +391,7 @@ def page_text(page: Page) -> str:
     names = style_for(page.slug).names
     left = _sections(page.title, changed, names)
     left += _table(f"{page.title} -- removed", removed, names)
-    right = _sections(page.title, added, names, suffix=" -- new")
+    right = _sections(page.title, added, names)
 
     for note in page.notes:
         left += _bold(note.text, ROW)

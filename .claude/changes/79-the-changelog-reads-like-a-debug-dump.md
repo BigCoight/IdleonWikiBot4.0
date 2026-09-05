@@ -459,12 +459,6 @@ renderer: false
   them. It counts a changed row where the page either lists it or has a collapse
   note standing in for it, which is what the note's own count was already for.
   `Item` reads **28**; the patch's changed total falls from 3,400 to **1,894**.
-- **A banner is not written twice.** A group with a changed row and a new one
-  headed a table in each column, and a reader scanning headings met
-  `Exclusive Pets` twice with nothing saying which was which. The new column's
-  headings say so -- `Exclusive Pets -- new` -- spelled the way the removed
-  table already spells itself.
-
 `docs/commands.md` is regenerated, which also picks up drift that predates this
 task: `--at-the-time`, `--settle`, `wiki-prose` and `wiki-data` are all on
 `main` and none of them was in the committed page.
