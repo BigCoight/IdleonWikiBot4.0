@@ -286,6 +286,28 @@ renderer: false
   Together these take the tab's page from 209 lines to 158, and every entry on
   it now says which talent it is about.
 
+- **A wrapper holding one thing is written as the thing.** `Enemy.drops` holds
+  a whole drop table whose own field is also `drops`, so a page said `Drops`,
+  and then `Drops` again underneath with nothing in between. 3.0 unwrapped that
+  case by hand -- `# Remove the Drop: Drop: [] iteration`, on a model with a
+  single field holding a list. Stated here over the **lines** rather than the
+  models, because by then the wrapper's other fields may have gone for reasons
+  the model cannot see: `EnemyTable` has three and two of them name the row it
+  is already filed under. The labels are joined, and one that repeats its
+  parent is written once.
+- **`Meta.lift`: a block that *is* the row is written on the row.** A monster's
+  `details` and a talent's `detail` are those rows' own columns, carried in from
+  the repository that holds them, and `Details` was a word this project put
+  between the reader and every field under it. Declared per model rather than
+  applied to every wrapper, because a wrapper's name is sometimes the news --
+  `Grants` says which of an item's sources these are.
+
+  Asked as the label is made rather than as a pass over the finished lines, so
+  it binds wherever the model is held, exactly as `Meta.hide` does: a talent
+  lifts its `detail` on its own page and inside the tab that lays it out. Both
+  shapes are covered, since a row that arrived carries its fields nested and a
+  row that changed carries them as the path `Details -> Afk type`.
+
 `docs/commands.md` is regenerated, which also picks up drift that predates this
 task: `--at-the-time`, `--settle`, `wiki-prose` and `wiki-data` are all on
 `main` and none of them was in the committed page.

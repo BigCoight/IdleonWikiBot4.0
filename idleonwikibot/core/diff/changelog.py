@@ -51,6 +51,7 @@ from __future__ import annotations
 
 import json
 from collections import Counter
+from collections.abc import Sequence
 from dataclasses import dataclass, field, replace
 from difflib import SequenceMatcher
 from typing import Any
@@ -542,6 +543,14 @@ class _Within:
         """Whether a value says exactly what the row is already headed with."""
         return isinstance(value, str) and value in self.heading
 
+    def lifts(self, key: str) -> bool:
+        """Whether the model holding this field wants it written on the row.
+
+        Not a refusal and never counted: every field still reaches the page,
+        one heading nearer the top.
+        """
+        return self.style is not None and key in self.style.lifted
+
     def skip(self, key: str) -> bool:
         """Whether the model owning this field asks a changelog to leave it out.
 
@@ -712,15 +721,28 @@ def _fields_of(
     not the row's. An item's sources are `Source` rows wherever they are held.
     """
     here = within or _Within()
-    found = (
-        _one_value(words(key), _first_only(key, body[key], here), gone, limit, here.held(key))
-        for key in body
-        if key != INTERNAL_NAME
-        and _worth_printing(body[key])
-        and not here.skip(key)
-        and not here.repeats_heading(body[key])
-    )
-    return tuple(one for one in found if one is not None)
+    found: list[FieldLine] = []
+    for key in body:
+        value = body[key]
+        if (
+            key == INTERNAL_NAME
+            or not _worth_printing(value)
+            or here.skip(key)
+            or here.repeats_heading(value)
+        ):
+            continue
+        if here.lifts(key) and isinstance(value, dict):
+            # The block is the row, so its fields are the row's fields. Only a
+            # dict: a lifted field holding one value has nothing to lift and
+            # dropping its label would lose the field.
+            found.extend(_fields_of(value, gone, limit, here.held(key)))
+            continue
+        one = _one_value(
+            words(key), _first_only(key, value, here), gone, limit, here.held(key)
+        )
+        if one is not None:
+            found.append(one)
+    return tuple(found)
 
 
 def _first_only(key: str, value: Any, within: _Within) -> Any:
@@ -863,12 +885,16 @@ def _inside(
             # moved from one name to another is a rename, which is news, and
             # the heading carries only the second half of it.
             continue
-        found.extend(
-            _value_lines(
-                f"{label}{PATH}{words(key)}", was, now, depth + 1, limit, here.held(key)
-            )
-        )
+        # A lifted field adds no segment: what is under it belongs to whatever
+        # this label already names.
+        where = label if here.lifts(key) else _under(label, words(key))
+        found.extend(_value_lines(where, was, now, depth + 1, limit, here.held(key)))
     return found
+
+
+def _under(label: str, name: str) -> str:
+    """One field's label inside another's, where there is another."""
+    return f"{label}{PATH}{name}" if label else name
 
 
 def _elements(
@@ -991,12 +1017,59 @@ def _new_fields(
         and _worth_printing(body[key])
     ]
     left_out = sum(1 for key in body if key in style.hidden)
-    written = (
-        _one_value(style.label(key), body[key], gone, limit, here.held(key))
-        for key in shown
-    )
-    lines = [one for one in written if one is not None]
+    lines: list[FieldLine] = []
+    for key in shown:
+        if here.lifts(key) and isinstance(body[key], dict):
+            # The block is the row. Only a dict has anything to lift, and
+            # dropping the label of a field holding one value would lose it.
+            lines.extend(_fields_of(body[key], gone, limit, here.held(key)))
+            continue
+        one = _one_value(style.label(key), body[key], gone, limit, here.held(key))
+        if one is not None:
+            lines.append(one)
     return lines, left_out + here.hidden
+
+
+def _joined(parent: str, child: str) -> str:
+    """Two labels of a collapsed wrapper, as one.
+
+    A label that repeats its parent is written once -- that is the whole of
+    `Drops` -> `Drops`. An index keeps the spacing a list already uses, so a
+    collapsed element reads `Grants [0]` and not `Grants -> [0]`.
+    """
+    if child == parent:
+        return parent
+    if child.startswith("["):
+        return f"{parent} {child}"
+    return f"{parent}{PATH}{child}"
+
+
+def _collapsed(lines: Sequence[FieldLine]) -> tuple[FieldLine, ...]:
+    """A container holding exactly one thing, written as the thing.
+
+    `Enemy.drops` holds a whole drop table whose own field is also `drops`, so
+    a page said `Drops`, and then `Drops` again underneath it with nothing in
+    between. 3.0 unwrapped that case by hand -- ``# Remove the Drop: Drop: []
+    iteration``, on a model with a single field holding a list.
+
+    Stated here over the **lines** rather than over the models, because by this
+    point the wrapper's other fields may have gone for reasons the model cannot
+    see: `EnemyTable` has three, and two of them name the row it is already
+    filed under. A wrapper is a wrapper once there is one thing left in it.
+
+    The container's own value is the JSON of what is inside it, which is what
+    every renderer already refuses to print when there are lines beneath; the
+    collapse keeps the child's value and joins the two labels.
+    """
+    found = []
+    for line in lines:
+        inside = _collapsed(line.inside)
+        if len(inside) == 1:
+            only = inside[0]
+            found.append(replace(only, label=_joined(line.label, only.label)))
+            continue
+        found.append(replace(line, inside=inside))
+    return tuple(found)
 
 
 def _row_lines(
@@ -1054,7 +1127,7 @@ def _row_lines(
                 line
                 for change in shown
                 for line in _value_lines(
-                    style.label(change.field),
+                    "" if here.lifts(change.field) else style.label(change.field),
                     change.before,
                     change.after,
                     limit=limit,
@@ -1069,7 +1142,7 @@ def _row_lines(
                 kind=kind,
                 title=name if name != key else "",
                 key=key,
-                fields=tuple(lines),
+                fields=_collapsed(lines),
                 hidden=hidden,
                 shape_only=shape_only,
                 group=style.kind_of(body),

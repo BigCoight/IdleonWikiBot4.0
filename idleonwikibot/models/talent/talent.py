@@ -45,6 +45,10 @@ class Talent(Model):
         # Keyed by the talent's number, and the game gives it a name. 680 rows
         # were headed `225` over a row reading `Castle Convene`.
         title = "name"
+        #: The talent table's own columns, carried in from `TalentDetailRepo`.
+        #: They are the talent -- its description, its bonus, its two scalings
+        #: -- so they are written on the talent rather than under `Detail`.
+        lift = ("detail",)
 
     def render(self) -> str:
         return self.name

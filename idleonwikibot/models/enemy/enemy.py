@@ -36,6 +36,10 @@ class Enemy(Model):
         #: anything is inserted anywhere near it, and a reader is already
         #: looking at whatever it would send them to.
         hide = ("navigation",)
+        #: A monster's own columns, carried in from `MonsterRepo`. They are what
+        #: this row is, so `Details` is a heading between the reader and every
+        #: one of them.
+        lift = ("details",)
 
     def render(self) -> str:
         return str(self.display_name or self.internal_name)

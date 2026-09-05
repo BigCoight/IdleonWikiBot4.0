@@ -429,6 +429,93 @@ def test_a_container_whose_fields_are_all_hidden_is_dropped_not_dumped() -> None
 
 
 # ----------------------------------------------------------------------
+# a block that is the row is written on the row
+
+
+class _Block(Model):
+    speed: int = 0
+    defence: int = 0
+
+
+class _Rowed(Model):
+    name: str = ""
+    details: _Block | None = None
+    other: str = ""
+
+    class Meta:
+        match_on = "name"
+        lift = ("details",)
+
+
+def test_a_lifted_block_is_written_on_the_row() -> None:
+    # `Details` is a heading this project put between the reader and every
+    # field under it. The block is what the row is.
+    style = style_of_model(_Rowed, "Rowed")
+    lines, _ = changelog._new_fields(
+        {"name": "Verminous", "details": {"speed": 4, "defence": 1}, "other": "kept"},
+        style,
+        limit=None,
+    )
+    assert [one.label for one in lines] == ["Speed", "Defence", "Other"]
+
+
+def test_a_lifted_block_that_moved_loses_the_segment_too() -> None:
+    # A row that changed writes a nested field as a path, so the lift has to be
+    # asked as the label is made rather than afterwards.
+    style = style_of_model(_Rowed, "Rowed")
+    lines = changelog._value_lines(
+        "",
+        {"speed": 3, "defence": 1},
+        {"speed": 4, "defence": 1},
+        within=changelog._Within(style.within("details")),
+    )
+    assert [one.label for one in lines] == ["Speed"]
+
+
+# a wrapper holding one thing is written as the thing
+
+
+class _Wrapped(Model):
+    drops: list[str] = []
+
+
+class _Wrapper(Model):
+    name: str = ""
+    drops: _Wrapped | None = None
+
+    class Meta:
+        match_on = "name"
+
+
+def test_a_wrapper_holding_one_thing_is_written_as_the_thing() -> None:
+    # `Enemy.drops` holds a drop table whose own field is also `drops`, so the
+    # page said `Drops` and then `Drops` again with nothing in between. 3.0
+    # unwrapped exactly this by hand -- "Remove the Drop: Drop: [] iteration".
+    style = style_of_model(_Wrapper, "Wrapper")
+    (line,) = changelog._collapsed(
+        changelog._new_fields(
+            {"name": "Verminous", "drops": {"drops": ["a", "b"]}}, style, limit=None
+        )[0]
+    )
+    # One line, headed once. A list of scalars is a value rather than a block,
+    # so what the collapse leaves is the numbered list on the line itself.
+    assert line.label == "Drops"
+    assert line.after == "1) a · 2) b"
+
+
+def test_a_wrapper_whose_child_is_named_keeps_both_names() -> None:
+    (line,) = changelog._collapsed(
+        (changelog.FieldLine(
+            label="Grants",
+            before=changelog.ABSENT,
+            after=changelog.ABSENT,
+            inside=(changelog.FieldLine(label="[0]", before="", after="one"),),
+        ),)
+    )
+    assert line.label == "Grants [0]"
+    assert line.after == "one"
+
+
 # nothing repeats the heading, and an internal name is never written
 
 

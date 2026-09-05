@@ -75,6 +75,7 @@ META_KEYS = frozenset(
         "kind",
         "reported_by",
         "first_only",
+        "lift",
     }
 )
 

@@ -110,6 +110,15 @@ class RowStyle:
     #: Exported field keys whose value is a list of which only the first
     #: element means anything.
     first_only: frozenset[str] = frozenset()
+    #: Fields whose contents are written on the row itself rather than under a
+    #: heading of their own. A block carried in from another repository is the
+    #: row -- a monster's `details`, a talent's `detail` -- and a heading saying
+    #: so is a word standing between the reader and every field under it.
+    #:
+    #: Asked as the label is made rather than afterwards, so it binds wherever
+    #: the model is held, exactly as `hidden` does: a talent lifts its `detail`
+    #: on the talent's own page and inside the tab that lays it out.
+    lifted: frozenset[str] = frozenset()
     #: The model this style describes. What lets a changed value be recognised
     #: as the *kind of thing* it is -- a drop, a source -- rather than as a dict
     #: with these keys in it.
@@ -301,6 +310,9 @@ def style_of_model(model: type[Model], title: str, category: str = "") -> RowSty
         model=model,
         first_only=frozenset(
             keys[name] for name in (model.meta("first_only", ()) or ()) if name in keys
+        ),
+        lifted=frozenset(
+            keys[name] for name in (model.meta("lift", ()) or ()) if name in keys
         ),
     )
 
