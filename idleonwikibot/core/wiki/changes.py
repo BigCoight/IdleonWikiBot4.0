@@ -290,12 +290,22 @@ def _display(row: RowLine, names: NameSource | None) -> str:
     return row.title or row.key
 
 
-def _row(row: RowLine, depth: int = ROW, names: NameSource | None = None) -> str:
+def _row(
+    row: RowLine,
+    depth: int = ROW,
+    names: NameSource | None = None,
+    heading: str = "",
+) -> str:
     """One row: its name, then its fields under the values they sit inside.
 
     Named the way a reader knows it and not the way the export is keyed. The
     app's changelog shows both -- `Lucky Candle  (Quest111)` -- because a
     reader there is checking our own data; a wiki reader is not.
+
+    **A row the section already names is not named twice.** Where a model says
+    its rows are their own sections -- `Meta.kind` naming the same field as
+    `Meta.title` -- the heading has said it, and the fields move up into the
+    space the second copy was taking.
 
     **`RowLine.hidden` is not written here**, and that is the same distinction.
     The count exists so that a field left out cannot be left out silently, and
@@ -305,13 +315,16 @@ def _row(row: RowLine, depth: int = ROW, names: NameSource | None = None) -> str
     bookkeeping -- a reader is told a number of fields exist that they are not
     being shown, which they can do nothing with.
     """
-    out = _bold(_display(row, names), depth)
+    shown = _display(row, names)
+    named = bool(heading) and shown == heading
+    out = "" if named else _bold(shown, depth)
+    at = depth if named else depth + 1
     for where, lines in row.groups:
         if where:
-            out += _bold(where, depth + 1)
-            out += "".join(_field(one, depth + 2) for one in lines)
+            out += _bold(where, at)
+            out += "".join(_field(one, at + 1) for one in lines)
             continue
-        out += "".join(_field(one, depth + 1) for one in lines)
+        out += "".join(_field(one, at) for one in lines)
     return out
 
 
@@ -322,7 +335,7 @@ def _table(
     if not rows:
         return ""
     out = template.inline("patchnote/head", f"changed={heading}") + "\n"
-    out += "".join(_row(one, names=names) for one in rows)
+    out += "".join(_row(one, names=names, heading=heading) for one in rows)
     return out + "|}\n\n"
 
 

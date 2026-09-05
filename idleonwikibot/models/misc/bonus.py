@@ -76,6 +76,17 @@ class Bonus(Model):
 
     class Meta:
         match_on = "id"
+        #: Keyed by the stable id a page is addressed under and named by what a
+        #: player calls it: `total-damage` is the address, `Total Damage` is the
+        #: bonus.
+        title = "name"
+        #: **The bonus is the section.** A row here is one bonus and everything
+        #: that grants it, so a page listing `Total Damage` and `Base Damage`
+        #: under one heading saying `Bonus` has grouped nothing. Grouping by
+        #: `group` -- Combat, Alchemy -- was the other candidate and says less: a
+        #: reader looking at a patch note wants the bonus that moved, not the
+        #: system it belongs to.
+        kind = "name"
 
     def render(self) -> str:
         return f"{self.name}: {len(self.grants)} grants"

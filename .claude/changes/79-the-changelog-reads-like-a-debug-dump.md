@@ -370,8 +370,21 @@ renderer: false
   and is not what a reader knows it by, so the page read `Grants [33]` and put
   `Chippy` underneath as a field. It declares `Meta.title = "name"` now and the
   element-naming rule reaches it: `Chippy -> Text | 2x Total Damage, and 2x
-  Class EXP gain`, one line per grant. The bonus page falls from **216 lines to
-  102** and the patch from 4,206 to **4,093**.
+  Class EXP gain`, one line per grant.
+- **A bonus is the section it heads.** The row was `total-damage` -- the stable
+  id its page is addressed under, not what a player calls it -- and every bonus
+  sat under one heading saying `Bonus`, which is a grouping of nothing.
+  `Meta.title` names it `Total Damage` and `Meta.kind` makes it the section, so
+  a patch note reads as fifteen headings a reader can scan. Grouping by `group`
+  -- Combat, Alchemy -- was the other candidate and says less: a reader wants
+  the bonus that moved, not the system it belongs to.
+
+  **A row the section already names is not named twice.** Where a model's
+  `Meta.kind` names the same field as its `Meta.title`, the heading has said it
+  and the fields move up into the space the second copy was taking.
+
+  The bonus page goes from **216 lines to 129** -- fifteen sections rather than
+  one -- and the patch from 4,206 to **4,120**.
 
 `docs/commands.md` is regenerated, which also picks up drift that predates this
 task: `--at-the-time`, `--settle`, `wiki-prose` and `wiki-data` are all on
