@@ -4,9 +4,9 @@ from __future__ import annotations
 
 from typing import Any
 
+from idleonwikibot.models.common.scaling import Scaling
 from idleonwikibot.models.talent.talent_detail import (
     NO_FORMULA,
-    Scaling,
     TalentDetail,
 )
 from idleonwikibot.models.types import titlecase

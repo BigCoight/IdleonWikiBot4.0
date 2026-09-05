@@ -582,6 +582,34 @@ renderer: false
   after it -- and which banner a companion is pulled from is on the companion
   now, in a word, with its odds beside it.
 
+- **A bubble's curve is one field, not three.** `x1`, `x2` and a `scaling`
+  naming the game's own function are one fact, and `Scaling` -- the model the
+  talents already held -- moves out of `talent_detail.py` into
+  `models/common/scaling.py` so anything can hold it. `BubbleRepo` assembles it,
+  because three columns are not a field.
+
+  **The coefficients are not named, and are not meant to be.** `x1=2, x2=50,
+  decayMulti` is *a multiplier approaching 3x, half of it at level 50* while
+  `x1=23.5, x2=1.5, bigBase` is *23.5 base, plus 1.5 per level* -- `x2` is a
+  rate under one function and an interval under another. `Alchemy/Power_Cauldron`
+  calls `{{Bubble}}` with `|x1=1 |x2=0 |func=addDECAY` for *Roid Ragin*, so the
+  wiki keeps them together and unnamed too, and `formula.describe` already reads
+  208 of the 232 curves into English. This is the opposite answer to the card's
+  two columns above, on the same test: the wiki names those and does not name
+  these.
+
+  **Bubbles are filed under their cauldron.** `Meta.kind = "cauldron"`, so the
+  page reads as the alchemy screen does and the field stops being written on
+  every row.
+
+  Six more repositories hold the same shape -- 326 rows whose curve
+  `formula` already reads -- and a sweep of all 165 is written up for the
+  architect in
+  [`.claude/notes/curves-across-the-models.md`](../notes/curves-across-the-models.md),
+  with the counts, the two that speak a vocabulary `formula` does not read, and
+  the 3,196 rows that carry arguments with no curve beside them and so are not
+  candidates. **It is a note and not a task**, at the maintainer's word.
+
 `docs/commands.md` is regenerated, which also picks up drift that predates this
 task: `--at-the-time`, `--settle`, `wiki-prose` and `wiki-data` are all on
 `main` and none of them was in the committed page.
