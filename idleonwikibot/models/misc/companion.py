@@ -20,6 +20,12 @@ class Companion(Model):
     named from what they hold: a second sentence beside the first, and a second
     number beside the first number. The two between them are the unnamed pair
     that parallels ``x4`` and ``x5``, and they keep neutral names.
+
+    **Four of the twelve arrived with 1.20.** `CompanionDB` is eight columns in
+    1.19 and twelve in 1.20 -- the upgraded copy, what it costs, and what it
+    does. Requiring all twelve read *nothing at all* from 1.19: 170 rows
+    refused, no file exported, and a comparison that then reported all 174 as
+    new. Four companions were added; the other 170 gained an upgrade.
     """
 
     id: str = column(0)
@@ -44,15 +50,15 @@ class Companion(Model):
     #: 450. **The currency is not named here**, having been reported as both
     #: green gems and Pet Crystals; the number is the same either way and the
     #: page says which.
-    upgrade_cost: Count = column(8)
+    upgrade_cost: Count | None = column(8, late=True)
     #: The same, for the upgraded copy. The call above reads this column when
     #: its second argument is 1, and that argument comes from a field of the
     #: owned pet's own record rather than from the table.
-    tournament_power_plus: Count = column(9)
+    tournament_power_plus: Count | None = column(9, late=True)
     #: The companion's second bonus, and what it is worth. Every row carries
     #: both.
-    desc2: DisplayText = column(10)
-    bonus2: Numeric = column(11)
+    desc2: DisplayText | None = column(10, late=True)
+    bonus2: Numeric | None = column(11, late=True)
 
     #: Where the row sits in `CompanionDB`. **The game's own key**: the pools,
     #: the bundle map and the save's own level map all address a companion by
@@ -80,7 +86,11 @@ class Companion(Model):
     display_name: ShippedName = None
 
     class Meta:
-        width = 12
+        #: Not declared: the width is the eight columns every build has, which
+        #: `expected_width` reads off the columns that are not `late`. A number
+        #: here would have to be edited every time the game widens the row, and
+        #: the last time it was, it was edited to the wider row and stopped
+        #: reading the older builds.
         match_on = "id"
         #: Where the companion sits in the list the game draws. It moves whenever
         #: one is inserted anywhere before it, which is a change to the menu rather

@@ -527,17 +527,23 @@ class _Within:
             self.heading,
         )
 
-    def named(self, name: str) -> _Within:
-        """The same, for the contents of an element that heading now names.
+    def headed(self, value: Any) -> _Within:
+        """The same, for the contents of an element its own heading now names.
 
         A list element headed `Castle Convene` is a heading like any other, so
-        the field that supplied it must not then be written underneath saying
-        the same thing. The row's own headings are kept as well: an element
-        sits inside a row, and both name it.
+        the fields that supplied it must not then be written underneath saying
+        the same thing. The row's own headings are kept as well: an element sits
+        inside a row, and both name it.
+
+        The **values** are added rather than the heading as written, because a
+        heading is not always one value: `Green Mushroom (Companion)` is a name
+        and the thing that says which one, and the fields under it hold each
+        half on its own.
         """
-        if not name:
+        said = _heading_words(value, self.style) if self.style else frozenset()
+        if not said:
             return self
-        return _Within(self.style, self.tally, self.names, self.heading | {name})
+        return _Within(self.style, self.tally, self.names, self.heading | said)
 
     def repeats_heading(self, value: Any) -> bool:
         """Whether a value says exactly what the row is already headed with."""
@@ -851,7 +857,7 @@ def _one_sided_list(
     here = within or _Within()
     named = [(_element_named(one, here), one) for one in elements]
     found = (
-        _one_value(name or f"[{index}]", one, gone, limit, here.named(name))
+        _one_value(name or f"[{index}]", one, gone, limit, here.headed(one))
         for index, (name, one) in enumerate(named)
     )
     return tuple(one for one in found if one is not None)
@@ -935,10 +941,11 @@ def _elements(
         # The side that has the element names it: a removal has only the old
         # one. An element nothing names keeps its index, which is then the whole
         # of what is known about where it sat.
-        name = _element_named(new if new is not None else old, holds)
+        one = new if new is not None else old
+        name = _element_named(one, holds)
         where = f"{label}{PATH}{name}" if name else f"{label} [{index}]"
         found.extend(
-            _value_lines(where, old, new, depth + 1, limit, holds.named(name))
+            _value_lines(where, old, new, depth + 1, limit, holds.headed(one))
         )
     return found
 
@@ -968,7 +975,11 @@ def _heading_words(body: Any, style: RowStyle) -> frozenset[str]:
     """
     if not isinstance(body, dict):
         return frozenset()
-    said = (body.get(style.title_field), body.get(style.key_field))
+    said = (
+        body.get(style.title_field),
+        body.get(style.key_field),
+        body.get(style.qualify_field),
+    )
     return frozenset(one for one in said if isinstance(one, str) and one)
 
 
@@ -1008,7 +1019,12 @@ def _new_fields(
     if not isinstance(body, dict):
         return [], 0
     here = _Within(style, names=names, heading=_heading_words(body, style))
-    heading = {style.title_field, style.key_field, style.kind_field} - {""}
+    heading = {
+        style.title_field,
+        style.key_field,
+        style.kind_field,
+        style.qualify_field,
+    } - {""}
     shown = [
         key
         for key in sorted(body, key=style.rank)

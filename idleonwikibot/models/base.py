@@ -49,6 +49,14 @@ from pydantic.alias_generators import to_camel
 
 COLUMN_KEY = "column"
 
+#: Marks a column a later build added. The archive holds 49 captures and the
+#: game widens its rows: `CompanionDB` was eight columns in 1.19 and twelve in
+#: 1.20. A model that requires the wider row reads **nothing** from the older
+#: build, and a comparison across the two then reports every row as new -- 170
+#: refusals on one side and 174 arrivals on the other, which is this project's
+#: model reported as the game's news.
+LATE_KEY = "late"
+
 #: Everything a model's optional ``Meta`` block may declare.
 #:
 #: ``leaf``      never decompose me; render as one value in diffs and JSON
@@ -76,11 +84,12 @@ META_KEYS = frozenset(
         "reported_by",
         "first_only",
         "lift",
+        "qualify",
     }
 )
 
 
-def column(index: int, **kwargs: Any) -> Any:
+def column(index: int, late: bool = False, **kwargs: Any) -> Any:
     """Bind a field to a position in a space-separated game row.
 
     The game stores most of its data as ``"Quick_Ref_Access 500 1 0 ...".split(" ")``.
@@ -90,6 +99,12 @@ def column(index: int, **kwargs: Any) -> Any:
 
     Args:
         index: Zero-based position in the row.
+        late: True where a later build added this column and older ones do not
+            have it. Such a column is **absent** rather than an error in a row
+            that stops short of it, and the field takes its default. Declared
+            per column rather than by loosening the width, because a row that
+            lost a column is still the fault :class:`RowWidthError` exists to
+            catch, and a blanket minimum could not tell the two apart.
         **kwargs: Passed through to ``pydantic.Field``.
 
     Raises:
@@ -100,6 +115,11 @@ def column(index: int, **kwargs: Any) -> Any:
         raise ValueError(f"Column index must not be negative, got {index}")
     extra = dict(kwargs.pop("json_schema_extra", {}) or {})
     extra[COLUMN_KEY] = index
+    if late:
+        extra[LATE_KEY] = True
+        # A column that may be absent is a field that may be absent, so the two
+        # are declared together rather than left to agree by hand.
+        kwargs.setdefault("default", None)
     return Field(json_schema_extra=extra, **kwargs)
 
 
@@ -139,6 +159,9 @@ class Model(BaseModel):
 
     #: field name -> row index, harvested from ``column()`` at class creation.
     columns: ClassVar[dict[str, int]] = {}
+    #: Which of those columns a later build added. A row that stops short of
+    #: one is an older build, not a broken row.
+    late_columns: ClassVar[frozenset[str]] = frozenset()
 
     @classmethod
     def __pydantic_init_subclass__(cls, **kwargs: Any) -> None:
@@ -156,13 +179,17 @@ class Model(BaseModel):
         # parent's fields no longer carry their column and a subclass would come
         # out knowing only the columns it declared itself.
         harvested: dict[str, int] = dict(cls.columns)
+        late: set[str] = set(cls.late_columns)
         for name, field in cls.model_fields.items():
             extra = field.json_schema_extra
             if isinstance(extra, dict) and COLUMN_KEY in extra:
                 harvested[name] = int(extra.pop(COLUMN_KEY))  # type: ignore[arg-type]
+                if extra.pop(LATE_KEY, None):
+                    late.add(name)
                 if not extra:
                     field.json_schema_extra = None
         cls.columns = harvested
+        cls.late_columns = frozenset(late)
 
     # ------------------------------------------------------------------
     # Meta access, tolerant of a subclass declaring only part of a Meta
@@ -208,13 +235,22 @@ class Model(BaseModel):
 
     @classmethod
     def expected_width(cls) -> int:
-        """How many columns a row must have for this model to read it."""
+        """How many columns a row must have for this model to read it.
+
+        The columns every build has. A column declared ``late`` is one a patch
+        added, so requiring it would refuse every row of every build before that
+        patch -- and refusing them all is indistinguishable, on a comparison,
+        from the game having invented the whole table.
+        """
         declared = cls.meta("width", None)
         if declared is not None:
             return int(declared)
-        if not cls.columns:
-            return 0
-        return max(cls.columns.values()) + 1
+        required = [
+            index
+            for name, index in cls.columns.items()
+            if name not in cls.late_columns
+        ]
+        return max(required) + 1 if required else 0
 
     @classmethod
     def from_row(cls, row: list[Any], **extra: Any) -> Self:
@@ -241,8 +277,15 @@ class Model(BaseModel):
         if len(row) < expected:
             raise RowWidthError(cls.__name__, expected, len(row), row)
 
+        # A column a later build added is left out where the row stops short of
+        # it, and the field takes its default -- left out rather than set to
+        # None, so a field whose default is something else keeps it. Only a late
+        # column can be past the end: `expected_width` has already refused a row
+        # that does not reach every required one.
         values: dict[str, Any] = {
-            name: row[index] for name, index in cls.columns.items()
+            name: row[index]
+            for name, index in cls.columns.items()
+            if index < len(row)
         }
         values.update(extra)
         return cls.model_validate(values)

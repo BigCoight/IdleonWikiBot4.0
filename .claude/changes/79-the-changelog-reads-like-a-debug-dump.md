@@ -386,6 +386,50 @@ renderer: false
   The bonus page goes from **216 lines to 129** -- fifteen sections rather than
   one -- and the patch from 4,206 to **4,120**.
 
+- **A grant says which `Green Mushroom` it is.** `+15% Accuracy` from
+  `Green Mushroom` does not say whether that is the monster, the card, or a
+  companion named after one, and the name alone is the same name in all three.
+  `Meta.qualify` names the field that answers -- here the repository the row
+  lives in -- and it is written beside the name rather than as a line of its
+  own: `Chippy (Companion)`, `Fire Hardhat (Upgrade)`,
+  `Anti-Rodent Power Move II (Armory Upgrade)`. The qualifier is a name, so it
+  keeps its capitals and drops the `Repo` suffix that only our own class names
+  carry, and it joins the heading, so neither half is written again underneath.
+- **`column(late=True)`: a column a later build added is absent, not an error.**
+  This is the one that mattered. `CompanionDB` is **eight columns in 1.19 and
+  twelve in 1.20** -- the game added an upgraded copy, its cost and what it does
+  -- and `Companion` declared `Meta.width = 12`. So 1.19 raised **170
+  `RowWidthError`s, built nothing, and exported no file**, and the comparison
+  read all 174 of 1.20's rows as arrivals: `173 added`, 1,916 lines, nearly half
+  the patch, published as the game's news when it was this project's model
+  failing to read the older build.
+
+  It was invisible to the format version, which exists for exactly this: both
+  sides were re-derived with *today's* code, and today's code cannot read 1.19.
+
+  `expected_width` now counts only the columns that are not `late`, so a short
+  row is read as far as it goes and the late fields take their default --
+  declared per column rather than by loosening the width, because a row that
+  *lost* a column is still the fault `RowWidthError` exists to catch. `late`
+  also defaults the field, so "may be absent from the row" and "may be absent
+  from the model" are said once. `Companion` declares no `width` at all now: a
+  hard number has to be edited every time the game widens the row, and the last
+  time it was widened it was edited to the wider row and stopped reading every
+  older build.
+
+  Measured on a from-scratch re-derivation of both, 1.19 -> 1.20:
+
+  * `CompanionRepo` is **4 added and 169 changed**, not 173 added. Four
+    companions arrived; the other 169 gained the upgrade tier, and King Doot's
+    `x1` moved from -53 to -66.
+  * its page falls from **1,916 lines to 913**;
+  * `BonusRepo` falls from 15 changed to **6**, and its page from 129 lines to
+    51 -- the phantom grants were downstream of the same bug. `Total Damage`
+    gained three things, not seven: Chippy, Ancient Golem, Frog and Valenslime
+    were all in 1.19;
+  * the patch as a whole is **24 pages and 3,036 lines**, and its arrivals fall
+    from 924 to **755**.
+
 `docs/commands.md` is regenerated, which also picks up drift that predates this
 task: `--at-the-time`, `--settle`, `wiki-prose` and `wiki-data` are all on
 `main` and none of them was in the committed page.

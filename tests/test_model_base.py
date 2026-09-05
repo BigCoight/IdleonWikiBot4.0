@@ -72,6 +72,31 @@ class TestWidth:
 
         assert Narrow.expected_width() == 3
 
+    def test_a_column_a_later_build_added_may_be_absent(self) -> None:
+        # `CompanionDB` is eight columns in 1.19 and twelve in 1.20. Requiring
+        # the wider row read nothing at all from 1.19 -- 170 rows refused, no
+        # file exported -- and the comparison then reported all 174 as new,
+        # which is this project's model published as the game's news.
+        class Widened(Model):
+            a: str = column(0)
+            b: str | None = column(1, late=True)
+
+        assert Widened.expected_width() == 1
+        assert Widened.late_columns == frozenset({"b"})
+        assert Widened.from_row(["only"]).b is None
+        assert Widened.from_row(["only", "and"]).b == "and"
+
+    def test_a_row_short_of_a_column_that_is_not_late_still_raises(self) -> None:
+        # A row that *lost* a column is the fault the width check exists for,
+        # and marking one column late must not turn the check off.
+        class Widened(Model):
+            a: str = column(0)
+            b: str = column(1)
+            c: str | None = column(2, late=True)
+
+        with pytest.raises(RowWidthError, match="at least 2"):
+            Widened.from_row(["only"])
+
     def test_from_row_on_a_keyed_model_is_a_type_error(self) -> None:
         class Keyed(Model):
             name: str

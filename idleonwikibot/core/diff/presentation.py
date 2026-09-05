@@ -61,6 +61,17 @@ from idleonwikibot.repos.names import NameSource
 from idleonwikibot.repos.overrides import placeholder_names
 from idleonwikibot.repos.registry import all_repositories
 
+#: What every repository class in this project is called at the end of its name.
+#: Dropped from a qualifier, because the answer a reader wants is `Companion`
+#: and `CompanionRepo` is a class we wrote.
+REPOSITORY_SUFFIX = "Repo"
+
+#: Where a capital starts a new word in a class name, as the wiki's own page
+#: names split them. Unlike :func:`words` this only inserts a space: a qualifier
+#: is a name, and `Armory upgrade` is a sentence fragment where
+#: `Armory Upgrade` is what the page is called.
+_QUALIFIER = re.compile(r"([a-z](?=[A-Z])|[A-Z](?=[A-Z][a-z]))")
+
 #: A field whose name says only where it sits in the game's row. Left exactly as
 #: it is: `x1` admits that nobody knows what the column holds, and a prettified
 #: "X 1" would only make the admission look like a name.
@@ -119,6 +130,11 @@ class RowStyle:
     #: the model is held, exactly as `hidden` does: a talent lifts its `detail`
     #: on the talent's own page and inside the tab that lays it out.
     lifted: frozenset[str] = frozenset()
+    #: The field that says *which* one this is, written after the name. A bonus
+    #: granted by `Green Mushroom` does not say whether that is the monster, the
+    #: card or a companion named after one, and the name alone is the same name
+    #: in all three.
+    qualify_field: str = ""
     #: The model this style describes. What lets a changed value be recognised
     #: as the *kind of thing* it is -- a drop, a source -- rather than as a dict
     #: with these keys in it.
@@ -133,6 +149,21 @@ class RowStyle:
     #: item's template on a monster's row draws a picture that is not there.
     #: None where a repository's keys are neither, which is most of them.
     names: NameSource | None = None
+
+    def qualifier_of(self, row: Any) -> str:
+        """Which one this is, where the model says a name is not enough.
+
+        Written as a name rather than as the value: what carries the answer is
+        the repository the row lives in, and `CompanionRepo` is a class this
+        project wrote, not a word a reader has. Split on its capitals and with
+        the suffix every one of them carries dropped, it is `Companion`.
+        """
+        if not self.qualify_field or not isinstance(row, dict):
+            return ""
+        found = row.get(self.qualify_field)
+        if not isinstance(found, str) or not found:
+            return ""
+        return _QUALIFIER.sub(r"\1 ", found.removesuffix(REPOSITORY_SUFFIX)) or found
 
     def name_of(self, row: Any) -> str:
         """The name the game gives one row, or empty when it gives none.
@@ -152,7 +183,8 @@ class RowStyle:
         found = row.get(self.title_field)
         if not isinstance(found, str) or found.strip().lower() in placeholder_names():
             return ""
-        return found
+        qualifier = self.qualifier_of(row)
+        return f"{found} ({qualifier})" if qualifier else found
 
     def kind_of(self, row: Any) -> str:
         """What sort of thing one row is, or empty where nothing says.
@@ -314,6 +346,7 @@ def style_of_model(model: type[Model], title: str, category: str = "") -> RowSty
         lifted=frozenset(
             keys[name] for name in (model.meta("lift", ()) or ()) if name in keys
         ),
+        qualify_field=keys.get(str(model.meta("qualify", "") or ""), ""),
     )
 
 
