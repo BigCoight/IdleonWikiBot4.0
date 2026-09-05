@@ -21,6 +21,7 @@ from enum import Enum
 from pathlib import Path
 from typing import Annotated, Any
 
+from pydantic import SerializeAsAny
 from pydantic.fields import FieldInfo
 
 from idleonwikibot.models.base import Model
@@ -151,6 +152,14 @@ def ts_type(annotation: Any, imports: set[str], model: str, field: str) -> str:
         imports.add(f"model/{TEXT_CLASS}")
         return TEXT_CLASS
 
+    # Asked before stripping, for the same reason: the marker is metadata and
+    # what it marks is the union's *root*, so the table below would answer with
+    # the base and quietly publish a type narrower than the data.
+    held = _any_shaped(annotation)
+    if held is not None:
+        imports.add(f"model/{held.__name__}Model|{union_name(held)}")
+        return union_name(held)
+
     annotation = _strip_annotated(annotation)
     inner, _ = _split_optional(annotation)
     annotation = inner
@@ -195,6 +204,53 @@ def _with_metadata(field: FieldInfo) -> Any:
     return Annotated[(field.annotation, *field.metadata)]
 
 
+#: What pydantic puts in a field's metadata for ``SerializeAsAny``. Taken from
+#: the marker rather than named, because the public name is a parameterised
+#: alias and an instance check cannot be written against one.
+_ANY_MARKER = type(typing.get_args(SerializeAsAny[Model])[1])
+
+
+def _descendants(model: type[Model]) -> list[type[Model]]:
+    """Every model that inherits from this one, in name order.
+
+    The fallback for a union's arms where the repository that builds them is
+    not in the run -- ``export --only ItemRepo`` writes an item whose `specific`
+    may be any of the twenty, and none of the twenty is in that export.
+    """
+    found: dict[str, type[Model]] = {}
+    stack = list(model.__subclasses__())
+    while stack:
+        one = stack.pop()
+        if one.__name__ in found:
+            continue
+        found[one.__name__] = one
+        stack.extend(one.__subclasses__())
+    return [found[name] for name in sorted(found)]
+
+
+def _any_shaped(annotation: Any) -> type[Model] | None:
+    """The model of a field the serialiser writes as whatever it actually holds.
+
+    ``SerializeAsAny`` says the value may be any subclass of what is annotated,
+    and the JSON then carries that subclass's fields. TypeScript has to say the
+    same or it understates what it ships, so the field is typed as the union the
+    base already declares -- `AnyBaseItemModel` rather than `BaseItemModel`.
+
+    Looked for inside an optional as well as at the top, because the marker
+    sits on the arm rather than on the union.
+    """
+    inside = typing.get_args(annotation) or ()
+    for one in (annotation, *inside):
+        if typing.get_origin(one) is not typing.Annotated:
+            continue
+        args = typing.get_args(one)
+        if not any(isinstance(x, _ANY_MARKER) for x in args[1:]):
+            continue
+        if isinstance(args[0], type) and issubclass(args[0], Model):
+            return args[0]
+    return None
+
+
 def _two_formed(annotation: Any) -> bool:
     """Whether this annotation is text the export carries in both forms."""
     return typing.get_origin(annotation) is typing.Annotated and any(
@@ -203,13 +259,26 @@ def _two_formed(annotation: Any) -> bool:
 
 
 def _render_imports(imports: set[str], from_dir: str) -> str:
+    """The import block, one line per file.
+
+    A spec is ``kind/File`` where the symbol is the file's own name, or
+    ``kind/File|Symbol`` where it is not -- which is how a union declared beside
+    a base interface is asked for, since `AnyBaseItemModel` lives in
+    ``baseItemModel.ts``. Grouped by file, so asking for both the interface and
+    its union is one import line rather than two from the same module.
+    """
     if not imports:
         return ""
+    wanted: dict[tuple[str, str], set[str]] = {}
+    for spec in imports:
+        kind, _, rest = spec.partition("/")
+        file, _, symbol = rest.partition("|")
+        wanted.setdefault((kind, file), set()).add(symbol or file)
     lines = []
-    for spec in sorted(imports):
-        kind, name = spec.split("/")
+    for (kind, file), symbols in sorted(wanted.items()):
         prefix = "." if kind == from_dir else f"../{kind}"
-        lines.append(f"import {{ {name} }} from '{prefix}/{lower_camel(name)}';")
+        names = ", ".join(sorted(symbols))
+        lines.append(f"import {{ {names} }} from '{prefix}/{lower_camel(file)}';")
     return "\n".join(lines) + "\n\n"
 
 
@@ -410,6 +479,23 @@ def export_typescript(repos: list[Repository[Any]], root: Path) -> list[Path]:
             collect(member)
         if len(members) > 1:
             unions[repo.model_class().__name__] = members
+
+    # A field the serialiser writes as whatever it holds may hold any subclass,
+    # so the base's union has to exist wherever that field is written -- and in
+    # a run narrowed to one repository, the repository that builds the
+    # subclasses is not there to say what they are. What a repository actually
+    # built is the better answer and keeps the entry it already made; the class
+    # tree is the fallback, and its members are collected so their interfaces
+    # are written beside the union that names them.
+    for model in list(models.values()):
+        for field in model.model_fields.values():
+            held = _any_shaped(_with_metadata(field))
+            if held is None or held.__name__ in unions:
+                continue
+            members = [held, *_descendants(held)]
+            for member in members:
+                collect(member)
+            unions[held.__name__] = members
 
     written.append(
         _write(root / "ts/model" / f"{lower_camel(TEXT_CLASS)}.ts", TEXT_SOURCE)

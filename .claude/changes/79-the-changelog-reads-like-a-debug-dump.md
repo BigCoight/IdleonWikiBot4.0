@@ -328,14 +328,34 @@ renderer: false
   so whether a patch put another one there. It carries the `ItemSet` row and
   lifts it, so the item reads `Set name` and `Members` directly.
 
-- **`SpecificItemRepo` stops publishing, and this one costs something.** It was
-  the second page about the same 2,461 items -- `Item` and `Items`, one letter
-  apart in the wiki's index -- but what it held is carried nowhere else: a
-  helmet's stats, a card's card data, a stamp's bonus. `ItemRepo` cannot absorb
-  it, because it is a union of twenty models rather than one: a field annotated
-  with the union's root drops every subclass field, measured -- a helmet
-  embedded that way keeps seven keys and loses all eleven stats. The repository
-  is exported in full as before; it is the page that goes.
+- **`ItemRepo` carries the specific item, so `SpecificItemRepo` stops
+  publishing.** It was the second page about the same 2,461 items -- `Item` and
+  `Items`, one letter apart in the wiki's index -- and what it held is on the
+  item now: `Fudd Hat` reads its price, type, craft level, class, stats and
+  upgrade slots *and* its sources, on one row, with the block lifted so no
+  `Specific` heading stands in the way.
+
+  **The annotation cannot name what the field holds, and that took three
+  changes to say honestly.** It is one of twenty models chosen by `typeGen`, so
+  the annotation can only be their root -- and pydantic then serialises by the
+  declared type and drops every subclass field. Measured: a helmet embedded that
+  way keeps seven keys of twenty-one. `SerializeAsAny` fixes the JSON, and the
+  TypeScript then has to say the same thing or it ships a type narrower than the
+  data:
+
+  * an import can name a **symbol distinct from its file**, which is what
+    `AnyBaseItemModel` out of `baseItemModel.ts` needs and what the machinery
+    could not express -- it emitted `import { baseItemModel }`, the file's name
+    as a symbol;
+  * a `SerializeAsAny` field **declares** that union, so it exists wherever the
+    field is written;
+  * and the base's subclasses are collected for it, so `export --only ItemRepo`
+    writes all twenty-two arms rather than referring to a type built by a
+    repository that is not in the run.
+
+  What a repository actually built still wins where it is known: a full export
+  keeps the twenty models `SpecificItemRepo` produces, and the class tree is the
+  fallback.
 
   1.19 -> 1.20a is now **24 pages and 4,172 lines**, from the 40 and 4,894 this
   task started the round with. **48 repositories changed and 24 publish.**
