@@ -46,6 +46,14 @@ class Card(Model):
     class Meta:
         width = 5
         match_on = "id"
+        #: The set the card belongs to. **The game does not write it on the
+        #: card** -- only the card's position in `CardStuff`'s outer array says
+        #: which set it is in, and the thirteen names are a person's, written in
+        #: `overrides/tables/item_tables.toml`. A page listing `Verminous Card`
+        #: and `Green Mushroom Card` under one heading saying `Card` has grouped
+        #: nothing; under `Bosses` and `Blunder Hills` it reads as the card
+        #: album does.
+        kind = "category"
 
     def render(self) -> str:
         return self.display_name or self.id

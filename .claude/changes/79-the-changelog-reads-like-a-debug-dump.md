@@ -481,9 +481,15 @@ renderer: false
   becomes the line they sit under, which also gives the collapse and the lift
   one shape to work on instead of two.
 
-- **A card is compared as a card**, and `CardItem.cardData` is hidden so the
-  same row is not reported twice -- once under the card's own name and once
-  under the item that is a card of it.
+- **A card is compared as a card, under the set it belongs to.**
+  `CardItem.cardData` is hidden so the same row is not reported twice -- once
+  under the card's own name and once under the item that is a card of it -- and
+  `Card` declares `Meta.kind = "category"`, so the page reads `Bosses` rather
+  than `Card`. **The game does not write the set on the card**: only the card's
+  position in `CardStuff`'s outer array says which set it is in, and the
+  thirteen names are a person's, already written in
+  `overrides/tables/item_tables.toml`, where the category also feeds the
+  card's own `category` field.
 
   Declaring that hide found a blind spot worth more than the hide.
   **A repository's declared model is not always the model of its rows**:
