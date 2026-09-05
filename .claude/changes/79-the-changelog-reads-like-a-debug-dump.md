@@ -72,6 +72,21 @@ renderer: false
   field inside one left the line falling back to its own value, which for a
   container is a line of JSON -- putting back the thing the opening exists to
   remove. Found by re-rendering after the sweep rather than reasoned about.
+- **Odds that say nothing are not written.** A coin's chance is `0` because
+  coins are not rolled at all, and `(0)` beside them reads as *never drops* --
+  the opposite of true. A `1` is the other end: a drop already listed is assumed
+  to fall, and the number only adds a decimal point. `{{Coindisplay|69}}` and
+  `{{ItemDisplay|Rats Tail}}` where `69x Coins (0)` and `Rats Tail (1)` stood.
+- **A card is named by the card.** All 278 of them are `DONTFILL` in the item
+  table -- the developer's placeholder -- and `{{ItemDisplay|DONTFILL}}` was
+  reaching pages. The name is on the card's own row, keyed by the id with
+  `Cards` taken off: `CardsZ27` is `Z27` is `Verminous Card`. 271 of the 273
+  have a wiki page and 252 an image, so they draw.
+- **A placeholder is not a name, in a heading either.** `RowStyle.name_of`
+  already refused a name that was the key spelled back; it now refuses the
+  project's own `placeholder_names()` for the same reason. Four rows were headed
+  `DONTFILL`, which identifies 278 things while looking like a name -- worse
+  than the id, which identifies one.
 - **Money is drawn as money.** `{{Coindisplay|69}} (0)` where `69x Coins (0)`
   stood -- the wiki's own coin template, which the quest pages have always used
   for a coin reward. `{{DropTable/coin}}` is not it: that expands to a whole

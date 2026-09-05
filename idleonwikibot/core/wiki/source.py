@@ -16,6 +16,7 @@ import re
 from dataclasses import dataclass, field
 from typing import Any
 
+from idleonwikibot.models.enums.drop_kind import CARD_PREFIX
 from idleonwikibot.repos.base import Loader, Repository
 from idleonwikibot.repos.card.card_repo import CardRepo
 from idleonwikibot.repos.enemy.enemy_repo import EnemyRepo
@@ -100,6 +101,24 @@ class Source:
         if found is None:
             return internal
         return str(found.display_name or found.internal_name)
+
+    def card_name(self, internal: str) -> str:
+        """The name a reader knows a card by, from the item id the game drops.
+
+        **The item table does not hold it.** Every one of the 278 cards is
+        called `DONTFILL` there, which is the developer's placeholder, and the
+        name is on the card's own row -- keyed by the id with `Cards` taken off,
+        so `CardsZ27` is `Z27` is `Verminous Card`.
+
+        Returns:
+            The id unchanged where no card has it, for the reason
+            :meth:`item_name` gives: a reference that can be looked up beats a
+            name nobody wrote down.
+        """
+        found = self.repo(CardRepo).get(internal.removeprefix(CARD_PREFIX))
+        if found is None:
+            return internal
+        return str(found.display_name or internal)
 
     def enemy_name(self, internal: str) -> str:
         """The name a reader knows a monster by, from the game's own id.

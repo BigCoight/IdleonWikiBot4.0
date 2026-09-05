@@ -877,6 +877,17 @@ def _elements(
     ]
 
 
+def _named_card(key: str, names: Names) -> str:
+    """A card's own name, for a row the item table only calls `DONTFILL`.
+
+    Asked only where nothing else named the row, and self-limiting: the resolver
+    hands back the id unchanged for anything that is not a card, so a row that
+    is not one keeps its key and nothing has been guessed at.
+    """
+    found = names.card_name(key)
+    return "" if found == key else found
+
+
 def _heading_words(body: Any, style: RowStyle) -> frozenset[str]:
     """What the row's heading already says: the name it is titled by and its key.
 
@@ -1007,7 +1018,7 @@ def _row_lines(
             ]
             hidden += here.hidden
             shape_only = bool(shown) and all(change.shape_only for change in shown)
-        name = style.name_of(body)
+        name = style.name_of(body) or _named_card(key, names)
         found.append(
             RowLine(
                 kind=kind,

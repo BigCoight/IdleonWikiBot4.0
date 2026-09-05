@@ -64,6 +64,8 @@ class Names(Protocol):
 
     def item_name(self, internal: str) -> str: ...
 
+    def card_name(self, internal: str) -> str: ...
+
     def recipe_at(self, tab: int, position: int) -> str: ...
 
     def talent_at(self, index: int) -> str: ...
@@ -73,6 +75,9 @@ class _Unresolved:
     """Every name as the id it came in as, for a build with nothing to ask."""
 
     def item_name(self, internal: str) -> str:
+        return internal
+
+    def card_name(self, internal: str) -> str:
         return internal
 
     def recipe_at(self, tab: int, position: int) -> str:
@@ -132,9 +137,28 @@ def _quantity(drop: Drop) -> str:
     return f"{number(drop.quantity)}x " if float(drop.quantity) != 1 else ""
 
 
+def _chance(drop: Drop) -> str:
+    """`` (0.001)`` where the odds say something, and nothing where they do not.
+
+    **Zero and one are not odds.** A coin's chance is ``0`` because coins are
+    not rolled at all, and writing ``(0)`` beside them reads as *never drops*,
+    which is the opposite of true. A one is the other end: a drop that always
+    falls is what a reader assumes of a drop already listed, and the number adds
+    a decimal point to say so.
+    """
+    odds = float(drop.chance)
+    return "" if odds in (0.0, 1.0) else f" ({number(drop.chance)})"
+
+
 def drop_said(drop: Drop, names: Names) -> Subject:
     """One drop as a sentence, by what its columns mean for its own kind."""
-    chance = f" ({number(drop.chance)})"
+    chance = _chance(drop)
+    if drop.kind is DropKind.Card:
+        # Every card in the item table is called `DONTFILL` -- all 278 of them,
+        # the developer's placeholder -- and the name a reader knows is on the
+        # card itself. A card always falls one at a time, so no quantity.
+        card = names.card_name(drop.item)
+        return Subject(said=f"{card}{chance}", shown=card, kind=SubjectKind.Item)
     if drop.kind is DropKind.Coin:
         # The amount is the subject, not any name: the wiki's own coin template
         # takes a number and draws the denominations it comes to.

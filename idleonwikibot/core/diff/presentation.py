@@ -58,6 +58,7 @@ from pydantic.alias_generators import to_camel
 from idleonwikibot.models.base import Model
 from idleonwikibot.repos.base import Repository
 from idleonwikibot.repos.names import NameSource
+from idleonwikibot.repos.overrides import placeholder_names
 from idleonwikibot.repos.registry import all_repositories
 
 #: A field whose name says only where it sits in the game's row. Left exactly as
@@ -129,11 +130,20 @@ class RowStyle:
 
         **A name that is the key spelled back is not a name.** A heading that
         repeats the id says nothing, and hides that nothing is known.
+
+        **Neither is a placeholder.** Every one of the 278 cards is called
+        `DONTFILL` in the item table, and a heading saying so is worse than one
+        saying `CardsZ27`: the id at least identifies the row, where the
+        placeholder identifies 278 of them and looks like a name while doing it.
+        The list is the project's own, so a word the developer starts using is
+        refused everywhere at once.
         """
         if not isinstance(row, dict):
             return ""
         found = row.get(self.title_field)
-        return found if isinstance(found, str) else ""
+        if not isinstance(found, str) or found.strip().lower() in placeholder_names():
+            return ""
+        return found
 
     def kind_of(self, row: Any) -> str:
         """What sort of thing one row is, or empty where nothing says.

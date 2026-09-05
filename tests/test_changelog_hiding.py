@@ -512,3 +512,47 @@ def test_a_subject_that_is_its_own_argument_says_so_once() -> None:
     # An item's name is both the text replaced and the template's argument, and
     # writing it twice at every call site is how the two drift apart.
     assert Subject(said="Fudd Hat (0.001)", shown="Fudd Hat").argument == "Fudd Hat"
+
+
+def test_a_card_is_named_by_the_card_and_not_by_the_item_table() -> None:
+    # Every one of the 278 cards is called `DONTFILL` in the item table -- the
+    # developer's placeholder -- and the name a reader knows is on the card's
+    # own row. `{{ItemDisplay|DONTFILL}}` reached a page before this.
+    from idleonwikibot.core.diff.subjects import drop_said
+    from idleonwikibot.models.enemy.drop import Drop
+    from idleonwikibot.models.enums.drop_kind import DropKind
+
+    class _Cards:
+        def item_name(self, internal: str) -> str:
+            return "DONTFILL"
+
+        def card_name(self, internal: str) -> str:
+            return "Verminous Card"
+
+        def recipe_at(self, tab: int, position: int) -> str:
+            return ""
+
+        def talent_at(self, index: int) -> str:
+            return ""
+
+    said = drop_said(
+        Drop(item="CardsZ27", chance=1e-07, quantity=1, kind=DropKind.Card), _Cards()
+    )
+    assert said.said == "Verminous Card (0.0000001)"
+    assert said.shown == "Verminous Card"
+
+
+@pytest.mark.parametrize(
+    ("chance", "written"),
+    [(0, ""), (1, ""), (0.5, " (0.5)"), (1e-07, " (0.0000001)"), (2, " (2)")],
+)
+def test_odds_that_say_nothing_are_not_written(chance: float, written: str) -> None:
+    # Zero and one are not odds. A coin's chance is 0 because coins are not
+    # rolled at all, and `(0)` beside them reads as *never drops* -- the
+    # opposite of true. A one is the other end: a drop already listed is assumed
+    # to fall, and the number only adds a decimal point.
+    from idleonwikibot.core.diff.subjects import _chance
+    from idleonwikibot.models.enemy.drop import Drop
+    from idleonwikibot.models.enums.drop_kind import DropKind
+
+    assert _chance(Drop(item="x", chance=chance, quantity=1, kind=DropKind.Item)) == written
