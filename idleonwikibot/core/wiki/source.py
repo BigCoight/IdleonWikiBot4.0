@@ -16,13 +16,14 @@ import re
 from dataclasses import dataclass, field
 from typing import Any
 
+from idleonwikibot.models.enums.drop_kind import CARD_PREFIX
 from idleonwikibot.repos.base import Loader, Repository
 from idleonwikibot.repos.card.card_repo import CardRepo
 from idleonwikibot.repos.enemy.enemy_repo import EnemyRepo
 from idleonwikibot.repos.item.item_repo import ItemRepo
 from idleonwikibot.repos.item.recipe_repo import RecipeRepo
 from idleonwikibot.repos.npc.npc_repo import NpcRepo
-from idleonwikibot.repos.overrides import load
+from idleonwikibot.repos.overrides import load, placeholder_names
 from idleonwikibot.repos.talent.talent_repo import TalentRepo
 from idleonwikibot.repos.version import Version
 
@@ -99,7 +100,31 @@ class Source:
         found = self.repo(ItemRepo).get(internal)
         if found is None:
             return internal
-        return str(found.display_name or found.internal_name)
+        shown = str(found.display_name or found.internal_name)
+        if shown.strip().lower() in placeholder_names():
+            # Every one of the 278 cards is `DONTFILL` here. The card's own row
+            # holds the name, and :meth:`card_name` hands back the id for
+            # anything that is not a card -- so this costs nothing to ask.
+            return self.card_name(internal)
+        return shown
+
+    def card_name(self, internal: str) -> str:
+        """The name a reader knows a card by, from the item id the game drops.
+
+        **The item table does not hold it.** Every one of the 278 cards is
+        called `DONTFILL` there, which is the developer's placeholder, and the
+        name is on the card's own row -- keyed by the id with `Cards` taken off,
+        so `CardsZ27` is `Z27` is `Verminous Card`.
+
+        Returns:
+            The id unchanged where no card has it, for the reason
+            :meth:`item_name` gives: a reference that can be looked up beats a
+            name nobody wrote down.
+        """
+        found = self.repo(CardRepo).get(internal.removeprefix(CARD_PREFIX))
+        if found is None:
+            return internal
+        return str(found.display_name or internal)
 
     def enemy_name(self, internal: str) -> str:
         """The name a reader knows a monster by, from the game's own id.

@@ -28,6 +28,9 @@ class SpelunkingUpgrade(Model):
     class Meta:
         width = 14
         match_on = "name"
+        #: Which column of the upgrade grid this sits in. Where it is drawn, not
+        #: what it does.
+        hide = ("column",)
 
     def render(self) -> str:
         return str(self.name)

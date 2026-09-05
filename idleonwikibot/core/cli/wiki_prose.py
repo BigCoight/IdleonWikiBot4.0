@@ -26,7 +26,13 @@ from __future__ import annotations
 import argparse
 from collections import defaultdict
 
-from idleonwikibot.core.cli.common import add_archive_root, add_common, fail
+from idleonwikibot.core.cli.common import (
+    add_api,
+    add_archive_root,
+    add_common,
+    api_for,
+    fail,
+)
 from idleonwikibot.core.cli.resolve import NotExtracted, sections_for
 from idleonwikibot.core.store.archive import Archive, MissingArtefact
 from idleonwikibot.core.wiki import prose, prose_file
@@ -66,11 +72,7 @@ def add_parser(subcommands: argparse._SubParsersAction[argparse.ArgumentParser])
         help="Read the wiki's own prose for the pages this project writes, "
         "and keep the current version. Never edits the wiki.",
     )
-    read.add_argument(
-        "--api",
-        required=True,
-        help="The wiki's api.php, e.g. https://idleon.wiki/api.php.",
-    )
+    add_api(read)
     read.add_argument(
         "--version",
         help="Which build's pages to read, by the name the archive gives it. "
@@ -123,7 +125,7 @@ def run_wiki_prose(args: argparse.Namespace) -> int:
     print(f"{len(targets)} pages to read at {resolved.label}")
 
     try:
-        reads = read_pages(Wiki(args.api), targets, Cache(args.cache), say=print)
+        reads = read_pages(Wiki(api_for(args.api)), targets, Cache(args.cache), say=print)
     except WikiError as error:
         return fail(error)
 

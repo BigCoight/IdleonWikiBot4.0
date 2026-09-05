@@ -30,6 +30,10 @@ class Use(Model):
     class Meta:
         leaf = True
         match_on = "key"
+        #: Which repository and row this use was read out of. Provenance, kept so a
+        #: wrong use is traced to what wrote it; `kind` and `quantity` say what a
+        #: reader wants, which is what the item is *for*.
+        hide = ("repository", "key")
 
     def render(self) -> str:
         return f"{self.kind}: {self.key}"

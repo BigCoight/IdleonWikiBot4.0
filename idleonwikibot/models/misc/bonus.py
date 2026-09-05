@@ -38,6 +38,21 @@ class BonusGrant(Model):
     class Meta:
         leaf = True
         match_on = "key"
+        #: Keyed by the row's key within its own repository, which is what makes
+        #: a grant addressable, and named by what a player calls the row. A
+        #: changelog headed `Grants [33]` put `Chippy` underneath it as a field;
+        #: headed `Chippy` it says what the grant is before anything else.
+        title = "name"
+        #: How this project decided a row states this bonus: which field it
+        #: was read out of, the game's own key for it, whether a machine key or
+        #: a written phrase reached it, and how far that is trusted. Every one
+        #: of them is a claim about our matching rather than about the game.
+        hide = ("repository", "key", "path", "route", "confidence")
+        #: **A name alone does not say which `Green Mushroom` this is** -- the
+        #: monster, the card, or a companion named after one. Where the row
+        #: lives is the answer, so it is written beside the name rather than as
+        #: a line of its own: `Chippy (Companion)`, `Fire Hardhat (Upgrade)`.
+        qualify = "repository"
 
     def render(self) -> str:
         return f"{self.name} ({self.repository}): {self.text}"
@@ -65,6 +80,17 @@ class Bonus(Model):
 
     class Meta:
         match_on = "id"
+        #: Keyed by the stable id a page is addressed under and named by what a
+        #: player calls it: `total-damage` is the address, `Total Damage` is the
+        #: bonus.
+        title = "name"
+        #: **The bonus is the section.** A row here is one bonus and everything
+        #: that grants it, so a page listing `Total Damage` and `Base Damage`
+        #: under one heading saying `Bonus` has grouped nothing. Grouping by
+        #: `group` -- Combat, Alchemy -- was the other candidate and says less: a
+        #: reader looking at a patch note wants the bonus that moved, not the
+        #: system it belongs to.
+        kind = "name"
 
     def render(self) -> str:
         return f"{self.name}: {len(self.grants)} grants"

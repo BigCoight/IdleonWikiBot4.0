@@ -29,6 +29,7 @@ from idleonwikibot.core.diff.assets import AssetDiff, diff_assets
 from idleonwikibot.core.diff.data import ExportDiff, diff_keyed
 from idleonwikibot.core.diff.logic import LogicDiff, diff_rules
 from idleonwikibot.core.diff.sections import SectionDiff, diff_manifests
+from idleonwikibot.core.diff.subjects import UNRESOLVED, Names
 from idleonwikibot.core.logic.rules import RuleRecord
 from idleonwikibot.core.store.archive import ArchivedVersion, MissingArtefact
 from idleonwikibot.core.store.entry import UNSTAMPED, Artefact
@@ -211,7 +212,9 @@ class Changelog:
         return "\n".join(lines)
 
     def pages(
-        self, value_limit: int | None = changelog.VALUE_LIMIT
+        self,
+        value_limit: int | None = changelog.VALUE_LIMIT,
+        names: Names = UNRESOLVED,
     ) -> changelog.PatchPages:
         """This patch split into a page per repository and per logic function.
 
@@ -233,6 +236,7 @@ class Changelog:
             self.old.label,
             self.new.label,
             value_limit=value_limit,
+            names=names,
         )
 
     def result(

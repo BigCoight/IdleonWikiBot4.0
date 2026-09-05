@@ -15,8 +15,10 @@ from idleonwikibot.core.diff.presentation import (
     title_of,
     words,
 )
+from idleonwikibot.core.wiki import changes
 from idleonwikibot.models.base import Model, column
 from idleonwikibot.models.types import DisplayText, Numeric
+from idleonwikibot.repos.names import NameSource
 
 CARDS = "Cards/CardRepo"
 
@@ -67,8 +69,9 @@ def test_a_field_is_labelled_the_way_the_model_names_it() -> None:
 
 def test_a_placeholder_field_keeps_its_own_name() -> None:
     # `x1` says nobody knows what the column holds. "X 1" would make that
-    # admission look like a name.
-    assert style_for("CardRepo").label("x1") == "x1"
+    # admission look like a name. `DiscoveryRepo` still has five of them; the
+    # card's two were named once the wiki's own template said what they are.
+    assert style_for("DiscoveryRepo").label("x1") == "x1"
 
 
 def test_a_repository_is_titled_from_the_model_when_its_own_name_says_less() -> None:
@@ -87,7 +90,10 @@ def test_a_repository_this_build_no_longer_has_is_still_readable() -> None:
     # rather than raising.
     style = style_for("SomethingGoneRepo", "Misc")
     assert style.title == "Something Gone"
-    assert style.label("someField") == "someField"
+    # Named, even though nothing declares it. A key reaches a page from an
+    # archived export or from a repository whose rows are several models, and
+    # neither is a reason to show a reader camelCase.
+    assert style.label("someField") == "Some field"
 
 
 # ----------------------------------------------------------------------
@@ -144,8 +150,60 @@ def test_a_model_that_hides_a_field_hides_it_and_says_so() -> None:
 
 
 def test_nothing_is_hidden_unless_a_model_says_so() -> None:
-    assert style_for("CardRepo").hidden == frozenset()
-    assert all(not style.hidden for style in styles().values())
+    # Hiding is exceptional and every entry carries its reason. Four kinds are
+    # allowed and nothing else is: what the *engine* needs (a sprite's geometry,
+    # an attribute's container kind, a compiled handler), what *we* wrote (which
+    # repository a bonus was matched in, and how far it is trusted), where a
+    # thing sits in a menu, and a fact the row already carries one level up
+    # (`TalentDetail` repeats the talent's own id and name). "It changed a lot"
+    # is still not a reason -- 1,528 rows moving one field collapse into a
+    # sentence instead.
+    #
+    # `NpcRepo` is the second kind: `derived_maps` is worked out here from the
+    # game's data and carries the evidence it was worked out from, so a note
+    # saying an NPC gained a map reports our inference as the game's news.
+    #
+    # A style is built over a model *and its subclasses*, so `SpecificItemRepo`
+    # appears on both lists: `CardItem.cardData` is hidden and the root model
+    # `BaseItem` never declared it.
+    declaring = {name for name, style in styles().items() if style.hidden}
+    assert declaring == {
+        "ActiveTalentRepo",
+        "AssetRepo",
+        "CardRepo",
+        "CompanionRepo",
+        "EnemyRepo",
+        "GameAttributeRepo",
+        "ItemDetailRepo",
+        "ItemRepo",
+        "ItemSetRepo",
+        "MonsterRepo",
+        "NpcRepo",
+        "SpecificItemRepo",
+        "SushiRepo",
+        "TalentDetailRepo",
+        "TomeRepo",
+        "UpgradeRepo",
+    }
+    nested = {
+        name
+        for name, style in styles().items()
+        for held in style.nested.values()
+        if held.hidden
+    }
+    assert nested == {
+        "BonusRepo",
+        "CodeGrantRepo",
+        "DetDropsRepo",
+        "EnemyRepo",
+        "ItemRepo",
+        "MapRepo",
+        "MapSceneRepo",
+        "SourceRepo",
+        "SpecificItemRepo",
+        "TalentRepo",
+        "UsesRepo",
+    }
 
 
 # ----------------------------------------------------------------------
@@ -284,12 +342,11 @@ def test_a_new_row_says_what_it_is() -> None:
     (row,) = changelog.data_pages(diff)[0].rows
     assert row.kind == "added"
     assert row.heading == "Verminous  (Z27)"
-    # In the model's own declaration order, the same as a changed row.
-    assert [(one.label, one.after) for one in row.fields] == [
-        ("Monster", "fm_rat"),
-        ("Display name", "Verminous"),
-        ("Order", "29"),
-    ]
+    # In the model's own declaration order, the same as a changed row -- and
+    # without the field the heading is already showing.
+    # `monster` is not among them: a card's own name is that monster's name
+    # with " Card" after it, so the heading has already said it.
+    assert [(one.label, one.after) for one in row.fields] == [("Order", "29")]
 
 
 def test_a_new_rows_empty_slots_are_left_out() -> None:
@@ -297,17 +354,54 @@ def test_a_new_rows_empty_slots_are_left_out() -> None:
     # slots are what made showing anything at all look unaffordable: AssetRepo
     # brings 319 new rows of eleven fields to one page.
     diff = diff_keyed(
-        cards({}), cards({"Z27": {"displayName": "Verminous", "effect": "", "x2": None}})
+        cards({}),
+        cards({
+            "Z27": {
+                "displayName": "Verminous",
+                "effect": "+{ Base HP",
+                "x1": 0,
+                "x2": None,
+            }
+        }),
     )
     (row,) = changelog.data_pages(diff)[0].rows
-    assert [one.label for one in row.fields] == ["Display name"]
+    assert [one.label for one in row.fields] == ["Effect"]
 
 
 def test_a_removed_row_says_what_it_was() -> None:
-    diff = diff_keyed(cards({"Z27": {"displayName": "Verminous"}}), cards({}))
+    diff = diff_keyed(
+        cards({"Z27": {"displayName": "Verminous", "effect": "+{ Base HP"}}), cards({})
+    )
     (row,) = changelog.data_pages(diff)[0].rows
     assert row.kind == "removed"
-    assert [(one.before, one.after) for one in row.fields] == [("Verminous", "--")]
+    assert [(one.before, one.after) for one in row.fields] == [("+{ Base HP", "--")]
+
+
+def test_a_new_row_does_not_repeat_the_name_in_its_own_heading() -> None:
+    # Every renderer puts the name in the heading -- the wiki as the row's own
+    # line, the other three as `Verminous  (Z27)` -- so a `Display name` line
+    # under it says the same words twice. The same fault as a container line
+    # printing the JSON its children then repeat, one level up.
+    diff = diff_keyed(cards({}), cards({"Z27": {"displayName": "Verminous"}}))
+    (row,) = changelog.data_pages(diff)[0].rows
+    assert row.heading == "Verminous  (Z27)"
+    assert [one.label for one in row.fields] == []
+    # Shown, not hidden: it is one line above, so nothing is owed a count.
+    assert row.hidden == 0
+
+
+def test_a_changed_name_is_still_a_change() -> None:
+    # Only a row that arrived or vanished whole has its name in the heading and
+    # nowhere else. When the game renames something, that *is* the news, and it
+    # goes down the comparison path where both sides are worth reading.
+    diff = diff_keyed(
+        cards({"Z27": {"displayName": "Verminous"}}),
+        cards({"Z27": {"displayName": "Vermin"}}),
+    )
+    (row,) = changelog.data_pages(diff)[0].rows
+    assert [(one.label, one.before, one.after) for one in row.fields] == [
+        ("Display name", "Verminous", "Vermin")
+    ]
 
 
 def _listed(before: list[str], after: list[str]) -> changelog.RowLine:
@@ -325,7 +419,7 @@ def test_a_list_says_which_element_changed() -> None:
     before = [str(n) for n in range(40)]
     row = _listed(before, [*before[:12], "changed", *before[13:]])
     assert [(one.label, one.before, one.after) for one in row.fields] == [
-        ("Elements [12]", "12", "changed")
+        ("Elements 13", "12", "changed")
     ]
 
 
@@ -335,18 +429,26 @@ def test_a_list_that_grew_in_the_middle_does_not_report_the_rest_as_changed() ->
     before = [str(n) for n in range(20)]
     row = _listed(before, [*before[:3], "new", *before[3:]])
     assert [(one.label, one.before, one.after) for one in row.fields] == [
-        ("Elements [3]", "--", "new")
+        ("Elements 4", "--", "new")
     ]
 
 
-def test_many_changed_elements_are_counted_rather_than_all_printed() -> None:
+def test_every_changed_element_is_printed_however_many_there_are() -> None:
+    # A bulk append is long, and long is what it was. Replacing its tail with a
+    # count told a reader that something arrived and not what -- and the cap
+    # that did it withheld the *last* element, which on a companion's five-tier
+    # `chances` is the five-star number and the one worth reading.
     before = [str(n) for n in range(40)]
     row = _listed(before, before + [f"extra{n}" for n in range(11)])
-    assert len(row.fields) == changelog.ELEMENT_LIMIT + 1
-    note = row.fields[-1]
-    assert note.note and note.label == "7 more of 51 elements changed"
-    # A note is a sentence, not a value pushed through the two columns.
-    assert (note.before, note.after) == ("", "")
+    # The list is one heading and the elements sit under it, the way a row that
+    # arrived already wrote them.
+    (elements,) = row.fields
+    assert elements.label == "Elements"
+    assert [one.label for one in elements.inside] == [
+        str(n) for n in range(41, 52)
+    ]
+    assert [one.after for one in elements.inside] == [f"extra{n}" for n in range(11)]
+    assert not any(one.note for one in elements.inside)
 
 
 def test_a_nested_object_names_the_field_that_moved() -> None:
@@ -359,7 +461,7 @@ def test_a_nested_object_names_the_field_that_moved() -> None:
     )
     (row,) = changelog.data_pages(diff)[0].rows
     assert [(one.label, one.before, one.after) for one in row.fields] == [
-        ("cardData → Display name", "Green Mushroom", "Green Mushroom Card")
+        ("Card data → Display name", "Green Mushroom", "Green Mushroom Card")
     ]
 
 
@@ -374,10 +476,12 @@ def test_an_element_one_side_only_has_shows_its_own_fields() -> None:
             "questLink": None}
     row = _listed([], [drop])  # type: ignore[list-item]
     (one,) = row.fields
-    assert one.label == "Elements [0]"
+    assert one.label == "Elements 1"
     assert [(x.label, x.before, x.after) for x in one.inside] == [
         ("Item", "--", "Coral5"),
-        ("Chance", "--", "2e-09"),
+        # Positionally, never `2e-09`: a reader comparing this page against the
+        # last should see a number that changed rather than a notation that did.
+        ("Chance", "--", "2x10^-9"),
         ("Quantity", "--", "1"),
         ("Kind", "--", "Item"),
     ]
@@ -392,7 +496,7 @@ def test_a_removed_element_shows_what_it_was() -> None:
     (one,) = row.fields
     assert [(x.label, x.before, x.after) for x in one.inside] == [
         ("Item", "Coral5", "--"),
-        ("Chance", "2e-09", "--"),
+        ("Chance", "2x10^-9", "--"),
     ]
 
 
@@ -410,25 +514,27 @@ def test_a_value_is_not_opened_past_the_depth_limit() -> None:
     (one,) = row.fields
     # cardData -> A -> [0] -> B is the fourth segment, and its value is
     # printed as it stands rather than opened a fifth time.
-    assert one.label == "cardData → A [0] → B"
+    assert one.label == "Card data → A 1 → B"
     assert one.before == '{"c": "was"}'
     assert one.after == '{"c": "now"}'
 
 
-def test_fields_group_under_the_first_segment_of_their_path() -> None:
+def test_a_field_inside_a_value_sits_under_the_value() -> None:
     # One monster changed in `Details`, `Drops` and `Map data`, and its field
-    # lines all began with one of those three words. The word goes up once.
+    # lines all began with one of those three words. The word goes up once --
+    # as a line the others sit under, which is what a row that arrived has
+    # always done and what a row that changed used to say as a path.
     diff = diff_keyed(
         cards({"A0": {"cardData": {"x1": 1, "displayName": "was"}, "effect": "a"}}),
         cards({"A0": {"cardData": {"x1": 2, "displayName": "now"}, "effect": "b"}}),
     )
     (row,) = changelog.data_pages(diff)[0].rows
-    assert [(where, [one.label for one in lines]) for where, lines in row.groups] == [
-        # A field of the row itself, not of one of its values: no heading. It
-        # keeps the place the model's declaration order gives it.
-        ("", ["Effect"]),
-        ("cardData", ["Display name", "X1"]),
-    ]
+    effect, card = row.fields
+    # A field of the row itself, not of one of its values. It keeps the place
+    # the model's declaration order gives it.
+    assert (effect.label, effect.inside) == ("Effect", ())
+    assert card.label == "Card data"
+    assert [one.label for one in card.inside] == ["Display name", "X1"]
 
 
 def test_pages_group_under_the_category_the_repository_declares() -> None:
@@ -452,7 +558,7 @@ def test_the_terminal_rendering_does_not_print_what_is_inside_an_element() -> No
     row = _listed([], [drop])  # type: ignore[list-item]
     page = changelog.Page(kind="data", slug="X", title="X", rows=[row], changed=1)
     text = changelog_render.render_page(page)
-    assert "Elements [0]" in text
+    assert "Elements 1" in text
     assert "Coral5" in text  # inside the cut value, not as its own line
     assert not any(
         line.strip().startswith("Item:") for line in text.splitlines()
@@ -510,7 +616,19 @@ def test_only_the_models_that_need_it_declare_a_title() -> None:
     #
     # `TalentRepo` and `TalentDetailRepo` are both here and both need it: they
     # are keyed by the same bare number and each carries its own `name`.
+    #
+    # `BonusRepo` is keyed by the stable id its page is addressed under --
+    # `total-damage` -- and named by what a player calls it.
+    #
+    # `BubbleRepo` is keyed by its cauldron and its name together, because a
+    # name is not unique across cauldrons: `ESSENCE BOOST` is four bubbles, one
+    # each in Power, Quicc, High-IQ and Kazam, out of 229 distinct names over
+    # 232 rows. So the key is `Power Cauldron: ROYAL RICHES`, and a page that
+    # groups by cauldron has already said the first half in its section
+    # heading.
     assert declared == [
+        "BonusRepo",
+        "BubbleRepo",
         "DreamUpgradeRepo",
         "HarpNotesRepo",
         "MapRepo",
@@ -552,12 +670,12 @@ def _rendered(page: changelog.Page) -> str:
 def test_the_app_renders_a_new_row_and_a_note() -> None:
     # A note is a sentence about the field, not a value: pushed through the two
     # value columns it printed `7 more elements changed:  -> `.
-    before = {"A0": {"displayName": "Green Mushroom Card", "monster": "mushG"}}
+    before = {"A0": {"displayName": "Green Mushroom Card", "effect": "+{ Base HP"}}
     after = {
         **before,
-        "Z27": {"displayName": "Verminous", "monster": "fm_rat"},
+        "Z27": {"displayName": "Verminous", "effect": "+{% Masterclass Drops"},
     }
-    after["A0"] = {**before["A0"], "monster": "mushR"}
+    after["A0"] = {**before["A0"], "effect": "+{ More Base HP"}
     page = changelog.data_pages(diff_keyed(cards(before), cards(after)))[0]
     html = _rendered(page)
     # New and changed are different news, so they are two columns: a row the
@@ -565,7 +683,7 @@ def test_the_app_renders_a_new_row_and_a_note() -> None:
     changed, _, new = html.partition("<h2>New")
     assert "Green Mushroom Card" in changed and "Verminous" not in changed
     assert "Verminous" in new
-    assert "fm_rat" in new
+    assert "Masterclass" in new
 
 
 def test_the_app_gives_a_note_the_whole_row() -> None:
@@ -634,7 +752,7 @@ def test_rows_that_all_shift_one_field_are_said_once() -> None:
     (page,) = changelog.data_pages(ExportDiff("1.19", "1.20", repos=[repo]))
     (note,) = page.notes
     assert note.rows == 12
-    assert "12 rows changed only in `order`" in note.text
+    assert "12 rows changed only in `Order`" in note.text
     assert "rose by 1" in note.text
     assert page.rows == []
     # The count on the summary line still covers them, so the arithmetic closes.
@@ -703,3 +821,97 @@ class _Sized(Model):
 
     class Meta:
         reported_by = {"size": "somewhere better"}
+
+
+# ----------------------------------------------------------------------
+# a row that names an item is drawn as one
+
+
+def test_a_row_is_drawn_with_the_template_for_its_own_namespace() -> None:
+    # A template call is what turns a column of names into something a reader
+    # scans rather than reads. Which template is read off the repository's own
+    # declaration and never guessed from a name: 52 ids are in both of the
+    # game's namespaces and mean different things in each.
+    item = changelog.RowLine(kind="added", title="Lucky Candle", key="Quest111")
+    assert "{{ItemDisplay|Lucky Candle}}" in changes._row(item, names=NameSource.ITEM)
+    monster = changelog.RowLine(kind="added", title="Ancientfish", key="w7b9")
+    assert "{{MonsterDisplay|Ancientfish}}" in changes._row(
+        monster, names=NameSource.MONSTER
+    )
+
+
+def test_a_row_in_neither_namespace_is_left_as_its_name() -> None:
+    row = changelog.RowLine(kind="added", title="Blunder Hills", key="GrasslandaTown")
+    drawn = changes._row(row, names=None)
+    assert "Display" not in drawn
+    assert "Blunder Hills" in drawn
+
+
+def test_a_row_the_game_names_nothing_keeps_its_key_undecorated() -> None:
+    # The heading falls back to the internal name, and the wiki files no
+    # picture under `EquipmentHats141`. A template call there is a red link
+    # with nothing behind it.
+    row = changelog.RowLine(kind="added", title="", key="EquipmentHats141")
+    drawn = changes._row(row, names=NameSource.ITEM)
+    assert "ItemDisplay" not in drawn
+    assert "EquipmentHats141" in drawn
+
+
+def test_which_namespace_a_repositorys_rows_are_named_in_is_declared() -> None:
+    assert style_for("SourceRepo").names is NameSource.ITEM
+    assert style_for("RecipeRepo").names is NameSource.ITEM
+    assert style_for("EnemyRepo").names is NameSource.MONSTER
+    # Keyed by item names while resolving its own: `names_from` there would
+    # overwrite the 280 display names it is the answer for, so it declares
+    # `keys_are` instead and the renderer asks `key_namespace()`.
+    assert style_for("SpecificItemRepo").names is NameSource.ITEM
+    assert style_for("ItemDetailRepo").names is NameSource.ITEM
+    assert style_for("MapRepo").names is None
+
+
+def test_saying_the_keys_are_items_does_not_resolve_any_name() -> None:
+    # The two questions are separate on purpose. `SpecificItemRepo` is the
+    # answer to take where it and `ItemDetailRepo` disagree on a display name,
+    # and asking it to resolve names would replace all 280 of those with the
+    # other repository's.
+    from idleonwikibot.repos.item.specific_item_repo import SpecificItemRepo
+
+    assert SpecificItemRepo.names_from is None
+    assert SpecificItemRepo.key_namespace() is NameSource.ITEM
+
+
+def test_a_collapse_note_is_not_written_on_a_page() -> None:
+    # A page that will not show a thing does not comment on it. The note is a
+    # sentence about rows this page does not list -- the same rule the hidden
+    # count already goes by -- and it reaches the terminal, the markdown and
+    # the app, where those rows are shown.
+    page = changelog.Page(
+        kind="data",
+        slug="SourceRepo",
+        title="Source",
+        category="Item/Sources",
+        rows=[],
+        notes=(changelog.PageNote(text="**1528 rows changed only in Order.**", rows=1528),),
+    )
+    drawn = changes.page_text(page)
+    assert "1528" not in drawn
+    assert "changed only in Order" not in drawn
+
+
+def test_a_repository_whose_every_change_is_hidden_gets_no_page() -> None:
+    # `NpcRepo` between 1.20 and 1.20d is two NPCs whose derived placement
+    # moved -- ours rather than the game's, and hidden for that reason. What
+    # was left was a heading over two empty columns, published.
+    diff = diff_keyed(
+        {"Npc/NpcRepo": {"Bort": {"name": "Bort", "derivedMaps": []}}},
+        {"Npc/NpcRepo": {"Bort": {"name": "Bort", "derivedMaps": [{"name": "x"}]}}},
+    )
+    assert changelog.data_pages(diff) == []
+
+
+def test_a_repository_that_arrived_whole_keeps_its_page() -> None:
+    # That it exists at all is the news, and a heading carries that on its own
+    # even where every field it holds is one the model hides.
+    diff = diff_keyed({}, cards({"A0": {"displayName": "Green Mushroom Card"}}))
+    (page,) = changelog.data_pages(diff)
+    assert page.state == "added"

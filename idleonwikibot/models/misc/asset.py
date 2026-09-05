@@ -65,6 +65,16 @@ class Asset(Model):
 
     class Meta:
         match_on = "path"
+        #: What a reader of a patch note is not reading about. ``path`` is
+        #: :attr:`name` with a directory in front and is the row's key rather
+        #: than news about it; ``family`` and ``index`` are :func:`split_family`
+        #: cutting that same name in two, which is this project's derivation and
+        #: not the game's data; ``preload`` is a flag in the packer's manifest,
+        #: and it moves when the packing changes rather than when the game does;
+        #: ``named_by`` is how *we* arrived at a display name.
+        #:
+        #: The name and the kind stay, so a new asset still says what it is.
+        hide = ("path", "preload", "named_by", "family", "index")
         #: A picture's byte length changing is the *assets* comparison's
         #: subject, and it answers better: it matches on the content hash, so
         #: it catches art repainted at the same size. Measured on 1.19 -> 1.20,

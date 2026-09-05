@@ -21,7 +21,7 @@ override for when the inference is wrong.
 from __future__ import annotations
 
 from collections.abc import Callable
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 from pathlib import Path
 
 from idleonwikibot.core.export.run import ExportSummary, export_all
@@ -38,6 +38,9 @@ from idleonwikibot.core.store.naming import Name, derive
 from idleonwikibot.core.store.new import write_new
 from idleonwikibot.core.store.report import Changelog, build_changelog, write_markdown
 from idleonwikibot.core.store.stated_version import stated_version_of
+from idleonwikibot.core.wiki import changes
+from idleonwikibot.core.wiki.source import Source
+from idleonwikibot.core.wiki.trees import Tree, folder_of
 from idleonwikibot.repos.version import Version
 
 #: Called with one line of progress. The pipeline takes minutes and silence for
@@ -62,6 +65,11 @@ class UpdateResult:
     captured: CaptureResult | None = None
     changelog: Changelog | None = None
     page: Path | None = None
+    #: The wiki's two-column changelog pages, one per repository that changed.
+    #: Written by the same run that made the capture, because a page somebody
+    #: has to remember to generate is a page that goes missing on the patch
+    #: nobody was watching.
+    wiki_pages: list[Path] = field(default_factory=list)
     #: Why no changelog was produced, when there is none.
     no_changelog: str | None = None
     #: Files mirrored onto the committed ``exported/latest/``.
@@ -148,7 +156,7 @@ def run_update(
         inputs=GameInputs(bundle=source.data, pak=pak),
     )
 
-    _compare(archive, label, exported_root, result, progress)
+    _compare(archive, label, sections_root, exported_root, result, progress)
 
     # After the comparison, so the committed folder carries this build's own
     # changelog beside its data and one `git diff` is the whole patch.
@@ -186,6 +194,7 @@ def _load_pak(pak_path: Path | None, progress: Progress) -> Pak | None:
 def _compare(
     archive: Archive,
     label: str,
+    sections_root: Path,
     exported_root: Path,
     result: UpdateResult,
     progress: Progress,
@@ -212,3 +221,35 @@ def _compare(
     result.changelog = build_changelog(previous, archive.by_label(label))
     result.page = write_markdown(result.changelog, exported_root)
     write_new(result.changelog, exported_root)
+
+    progress("writing the wiki's changelog pages")
+    result.wiki_pages = _wiki_pages(
+        result.changelog, label, sections_root, exported_root
+    )
+
+
+def _wiki_pages(
+    report: Changelog, label: str, sections_root: Path, exported_root: Path
+) -> list[Path]:
+    """The two-column page per repository, written beside the rest of the build.
+
+    Written here rather than left to `wiki-changes`, so a patch's pages exist as
+    soon as the patch is captured. A page somebody has to remember to generate
+    is a page that goes missing on the patch nobody was watching, and the run
+    that made the capture is the one run that is certain to have happened.
+
+    Full values, never cut: an elision on a page a person publishes is a value
+    that looks like a value and is not one. Names come from this build's own
+    repositories, which `run_update` has just extracted, so a drop says
+    `Verminous Card` rather than `CardsZ27`.
+    """
+    names = Source.for_version(Version(label, sections_root))
+    root = folder_of(exported_root / label, Tree.CHANGES)
+    changes.write_pair(root, report.old.label, report.new.label, report.mode)
+    written: list[Path] = []
+    for where, text in changes.pages(report.pages(value_limit=None, names=names)):
+        path = root / f"{where}.txt"
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_text(text, encoding="utf-8", newline="\n")
+        written.append(path)
+    return written

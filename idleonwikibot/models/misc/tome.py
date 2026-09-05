@@ -32,6 +32,8 @@ class Tome(Model):
 
     class Meta:
         match_on = "name"
+        #: Where the line sits in the tome's own interface.
+        hide = ("ui_position",)
 
     def render(self) -> str:
         return str(self.name)

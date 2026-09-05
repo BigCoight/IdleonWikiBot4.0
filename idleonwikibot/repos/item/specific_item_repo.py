@@ -36,6 +36,7 @@ from idleonwikibot.repos.item.stamp_description_repo import StampDescriptionRepo
 from idleonwikibot.repos.item.statue_repo import StatueRepo
 from idleonwikibot.repos.item.storage_order_repo import StorageOrderRepo
 from idleonwikibot.repos.item.trap_box_repo import TrapBoxRepo
+from idleonwikibot.repos.names import NameSource
 
 #: What the game calls a food that is golden. The two are the same ``typeGen``
 #: and differ only by this label.
@@ -122,6 +123,11 @@ class SpecificItemRepo(Repository[BaseItem]):
 
     section_prefix = ITEM_SECTION_PREFIX
     category = "Item"
+    #: Keyed by item internal names. `names_from` is deliberately unset -- it would
+    #: overwrite the 280 display names this repository is the answer for -- so the
+    #: namespace is declared on its own, for the renderers that draw a row as the
+    #: thing it names.
+    keys_are = NameSource.ITEM
     ts_keyed = True
 
     details: ItemDetailRepo

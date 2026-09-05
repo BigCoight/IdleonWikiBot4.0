@@ -14,11 +14,15 @@ the game.
 
 Two things this deliberately does not do:
 
-* **It never fires by itself.** A report that silently changes what it means is
-  how the defect above went unnoticed for a whole patch cycle. Re-derivation is
-  asked for, and the report says it happened.
 * **It never writes into ``archive/``.** The one directory with no second copy
   holds nothing that can be regenerated.
+* **It never happens silently.** It used to never happen unasked either, on the
+  reasoning that a report which quietly changes what it means is how the defect
+  above went unnoticed for a whole patch cycle. The half of that which was right
+  is the *quietly*: `wiki-changes` now re-derives every run, and says so, every
+  run. The half that was wrong made an unasked-for comparison the default one,
+  and two captures inside a single release -- 1.20 and 1.20d, both at format
+  12 -- were compared as each recorded itself, by code months apart.
 
 Re-deriving is not cheap -- it is the whole pipeline over 23.5 MB of JavaScript --
 so the result is cached under its bundle hash. **The hash is not the whole key.**
@@ -109,6 +113,7 @@ def rederive(
     entry: VersionEntry,
     root: Path = REDERIVED,
     progress: Progress = _quiet,
+    rebuild: bool = False,
 ) -> Rederived:
     """Rebuild one capture's four artefacts from its archived inputs.
 
@@ -117,6 +122,15 @@ def rederive(
         entry: Which capture.
         root: Where the rebuilt artefacts are cached.
         progress: Called with each step as it starts.
+        rebuild: Ignore whatever is cached and run the pipeline.
+
+            **The version numbers cannot see a model that changed today.**
+            :func:`_stale` compares the format and renderer versions, and both
+            are assigned at merge -- so every re-derivation taken on a branch
+            that has changed a model is served from a cache built before that
+            change, silently and with a line saying it read the cache. That put
+            25 pages of `Changelog/1.20` on the wiki carrying the data this task
+            had already fixed, including the 173 companions it had shown were 4.
 
     Raises:
         CannotRederive: If no bundle was archived for this build.
@@ -148,7 +162,9 @@ def rederive(
             for one in Artefact
         },
     )
-    if all((work / one.filename).is_file() for one in Artefact):
+    if rebuild:
+        progress(f"{entry.label}: rebuilding, as the run asked")
+    elif all((work / one.filename).is_file() for one in Artefact):
         if (stale := _stale(work, rebuilt)) is None:
             progress(
                 f"{entry.label}: already re-derived by format "
@@ -190,7 +206,8 @@ def _stale(work: Path, wanted: VersionEntry) -> str | None:
             "the cached re-derivation does not record what made it, so nothing "
             "here can say it was this code"
         )
-    was = VersionEntry.from_json(json.loads(stamp.read_text(encoding="utf-8")))
+    found = json.loads(stamp.read_text(encoding="utf-8"))
+    was = VersionEntry.from_json(found)
     moved = [
         (name, before, now)
         for name, before, now in (
@@ -278,8 +295,14 @@ def rederive_pair(
     versions: tuple[ArchivedVersion, ArchivedVersion],
     root: Path = REDERIVED,
     progress: Progress = _quiet,
+    rebuild: bool = False,
 ) -> tuple[ArchivedVersion, ArchivedVersion]:
     """Rebuild both sides of a comparison, or neither.
+
+    Args:
+        rebuild: Ignore the cache on **both** sides. Both or neither here too:
+            one side rebuilt and one served from a cache built by older models
+            is the unlike-for-unlike comparison re-derivation exists to end.
 
     Raises:
         CannotRederive: If either side has no archived bundle. Both or neither:
@@ -288,8 +311,8 @@ def rederive_pair(
     if (reason := why_not(archive, list(versions))) is not None:
         raise CannotRederive(reason)
     return (
-        rederive(archive, versions[0].entry, root, progress).version,
-        rederive(archive, versions[1].entry, root, progress).version,
+        rederive(archive, versions[0].entry, root, progress, rebuild).version,
+        rederive(archive, versions[1].entry, root, progress, rebuild).version,
     )
 
 

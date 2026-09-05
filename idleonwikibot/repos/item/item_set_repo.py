@@ -7,6 +7,7 @@ from collections import Counter
 from idleonwikibot.models.item.item_set import ItemSet
 from idleonwikibot.repos.base import Repository
 from idleonwikibot.repos.item.specific_item_repo import SpecificItemRepo
+from idleonwikibot.repos.names import NameSource
 
 #: How many items must share a first word before it is a set rather than a
 #: coincidence. At three, ordinary adjectives start winning.
@@ -34,6 +35,9 @@ class ItemSetRepo(Repository[ItemSet]):
 
     sections = ()
     category = "Item"
+    #: Keyed by item internal names, all 420 of them, and it carries no
+    #: `display_name` for `names_from` to fill in.
+    keys_are = NameSource.ITEM
 
     specific: SpecificItemRepo
 

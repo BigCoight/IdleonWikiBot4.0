@@ -24,7 +24,13 @@ from __future__ import annotations
 import argparse
 import json
 
-from idleonwikibot.core.cli.common import add_archive_root, add_common, fail
+from idleonwikibot.core.cli.common import (
+    add_api,
+    add_archive_root,
+    add_common,
+    api_for,
+    fail,
+)
 from idleonwikibot.core.cli.resolve import NotExtracted, sections_for
 from idleonwikibot.core.store.archive import Archive, MissingArtefact
 from idleonwikibot.core.wiki import data_pages
@@ -46,7 +52,7 @@ def add_parser(subcommands: argparse._SubParsersAction[argparse.ArgumentParser])
         "--upload put them there. Prints what it would do and stops otherwise.",
     )
     write.add_argument("--version", help="Which build. Omit to use the newest capture.")
-    write.add_argument("--api", help="The wiki's api.php. Needed only with --upload.")
+    add_api(write)
     write.add_argument(
         "--username",
         help="The wiki account. The password is read from the environment and "
@@ -85,10 +91,8 @@ def run_wiki_data(args: argparse.Namespace) -> int:
 
     if not args.upload:
         print()
-        print("nothing was sent. Pass --upload with --api to put these on the wiki.")
+        print("nothing was sent. Pass --upload to put these on the wiki.")
         return 0
-    if not args.api:
-        return fail("--upload needs --api")
 
     from idleonwikibot.core.wiki import upload
 
@@ -103,7 +107,7 @@ def run_wiki_data(args: argparse.Namespace) -> int:
     except data_pages.NotOurs as error:
         return fail(error)
 
-    wiki = Wiki(args.api)
+    wiki = Wiki(api_for(args.api))
     try:
         wiki.log_in(username, password)
         for page in sending:

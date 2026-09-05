@@ -5,6 +5,7 @@ from __future__ import annotations
 from typing import Any
 
 from idleonwikibot.models.common.component import Component, component_for
+from idleonwikibot.models.common.scaling import Scaling
 from idleonwikibot.models.world2.bubble import Bubble
 from idleonwikibot.repos.base import Repository
 from idleonwikibot.repos.overrides import load, placeholder_names
@@ -80,9 +81,7 @@ class BubbleRepo(Repository[Bubble]):
                         cauldron=cauldron,
                         index=index,
                         name=row[NAME],
-                        x1=row[X1],
-                        x2=row[X2],
-                        scaling=row[SCALING],
+                        scaling=Scaling(func=str(row[SCALING]), x1=row[X1], x2=row[X2]),
                         description=row[DESCRIPTION] if len(row) > DESCRIPTION else "",
                         bonus_key=str(row[-1]),
                         requirements=self._ingredients(cauldron, index, row),

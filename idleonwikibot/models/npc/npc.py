@@ -38,6 +38,18 @@ class Npc(Model):
 
     class Meta:
         match_on = "name"
+        #: **`derived_maps` is ours, not the game's.** It is worked out here
+        #: from the game's data, and `NpcPlace.evidence` records what the
+        #: working rested on -- an actor on the map, a row in the main-NPC
+        #: table, or both. A patch note saying `Bort` gained `Blunder Hills`
+        #: with `Evidence: actor` reports this project's inference as though
+        #: the game had announced it, and the reader cannot tell which they are
+        #: being told.
+        #:
+        #: The field is still exported, and the disagreement between it and
+        #: `head.location` is still the finding it was written to be. It is the
+        #: *patch note* that has no business carrying it.
+        hide = ("derived_maps",)
 
     def render(self) -> str:
         return f"{self.name}: {len(self.quests)} quests, {len(self.dialogue)} lines"

@@ -5,6 +5,7 @@ from __future__ import annotations
 from idleonwikibot.core.extract.shims import REGISTERED_BY
 from idleonwikibot.models.item.item_detail import ItemDetail
 from idleonwikibot.repos.base import Repository
+from idleonwikibot.repos.names import NameSource
 
 #: Item definitions are split across numbered modules, and the game keeps adding
 #: them: there is no `ItemDefinitions1`, and 1.19 introduced a sixth. A
@@ -38,6 +39,10 @@ class ItemDetailRepo(Repository[ItemDetail]):
 
     section_prefix = ITEM_SECTION_PREFIX
     category = "Item"
+    #: Keyed by item internal names, and `names_from` is unset because this is the
+    #: table those names are resolved *from*: asking it to resolve its own would be
+    #: circular.
+    keys_are = NameSource.ITEM
     # Items are looked up by internal name, not position.
     ts_keyed = True
 

@@ -62,6 +62,11 @@ class ItemDetail(Model):
 
     class Meta:
         match_on = "internal_name"
+        #: `typeGen` is the token that picks which of the twenty item models gets
+        #: built and `ID` is the row's own number in the game's table. Both are how
+        #: the data is addressed rather than anything about the item; `Type` says the
+        #: same thing to a reader in their own words.
+        hide = ("type_gen", "item_id")
 
     @model_validator(mode="before")
     @classmethod

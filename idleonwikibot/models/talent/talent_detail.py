@@ -3,35 +3,12 @@
 from __future__ import annotations
 
 from idleonwikibot.models.base import Model
-from idleonwikibot.models.types import DisplayText, MaybeNumeric
+from idleonwikibot.models.common.scaling import Scaling
+from idleonwikibot.models.types import DisplayText
 
 #: What the game writes in the second scaling's slot when there is no second
 #: scaling. Not a function: the wiki omits `form2` on exactly these.
 NO_FORMULA = "txt"
-
-
-class Scaling(Model):
-    """One of the two ways a talent's numbers grow with its level.
-
-    A talent's description refers to these as *(Table 1)* and *(Table 2)*, and
-    the game holds each as a function name and two coefficients. The functions
-    are its own -- ``add``, ``decay``, ``intervalAdd``, ``bigBase`` -- and
-    `models.formula` evaluates every one of them and can put one into English.
-
-    **The coefficients have no name and are not meant to.** They are the two
-    arguments of the function beside them, and what they mean depends on which
-    function that is: `x2` is a rate under ``add`` and an interval under
-    ``intervalAdd``. Naming them apart from their function would invent a
-    meaning the game does not give them.
-    """
-
-    #: The game's own function name.
-    func: str = ""
-    x1: MaybeNumeric = None
-    x2: MaybeNumeric = None
-
-    def render(self) -> str:
-        return f"{self.func}({self.x1}, {self.x2})"
 
 
 class TalentDetail(Model):
@@ -76,6 +53,12 @@ class TalentDetail(Model):
 
     class Meta:
         match_on = "name"
+        #: The talent's own row already says both, one level up, and `Talent`
+        #: takes its `name` from here rather than re-deriving it. Written twice
+        #: a changelog reads `Detail -> Name | Castle Convene` under a heading
+        #: that says `Castle Convene`, and `Detail -> Id | 228 | 229` beside
+        #: `Id | 228 | 229`. The id is how the row is addressed either way.
+        hide = ("id", "name")
         # Keyed by the talent's number, and the game gives it a name. 680 rows
         # were headed `225` over a row reading `Castle Convene`.
         title = "name"

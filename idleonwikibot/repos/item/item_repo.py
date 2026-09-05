@@ -8,6 +8,7 @@ from idleonwikibot.repos.item.item_detail_repo import ItemDetailRepo
 from idleonwikibot.repos.item.item_set_repo import ItemSetRepo
 from idleonwikibot.repos.item.recipe_repo import RecipeRepo
 from idleonwikibot.repos.item.source_repo import SourceRepo
+from idleonwikibot.repos.item.specific_item_repo import SpecificItemRepo
 from idleonwikibot.repos.names import NameSource
 from idleonwikibot.repos.world5.slab_item_sort_repo import SlabItemSortRepo
 
@@ -41,6 +42,7 @@ class ItemRepo(Repository[Item]):
     names_from = NameSource.ITEM
 
     details: ItemDetailRepo
+    specific: SpecificItemRepo
     recipes: RecipeRepo
     sources: SourceRepo
     sets: ItemSetRepo
@@ -55,9 +57,10 @@ class ItemRepo(Repository[Item]):
                 name,
                 Item(
                     internal_name=name,
+                    specific=self.specific.get(name),
                     recipe=self.recipes.get(name),
                     sources=found.sources if found else [],
-                    set_name=in_set.set_name if in_set else "",
+                    item_set=in_set,
                     slab_order=place.order if place else None,
                 ),
             )

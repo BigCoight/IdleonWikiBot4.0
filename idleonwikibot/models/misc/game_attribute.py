@@ -48,6 +48,9 @@ class GameAttribute(Model):
 
     class Meta:
         match_on = "key"
+        #: Whether the engine stores this attribute as a number, a string or a
+        #: list. A fact about the container rather than about what is in it.
+        hide = ("kind",)
 
     def render(self) -> str:
         if self.kind == "number":

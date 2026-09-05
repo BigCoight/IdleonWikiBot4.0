@@ -5,11 +5,19 @@
 # is a decision about what to publish rather than a fact about the game -- no
 # measurement settles it and no code should try to.
 #
-# WHAT AN ENTRY NEEDS. A repository belongs here only when a reader loses
-# nothing by its page not existing: everything it holds is already on another
-# page. Write that reason next to it, with the number. "It is small", "it is
-# noisy" and "nobody reads it" are not reasons -- a repository nobody reads
-# still tells you when the game changed it.
+# WHAT AN ENTRY NEEDS. One of two reasons, written next to it with the number.
+#
+# A reader loses nothing by the page not existing, because everything it holds
+# is already on another page. That is what most of the list below is.
+#
+# Or the page is not about the game. These pages are published on a wiki about
+# what a player does, and a repository cataloguing the engine's own packaging is
+# a true record of something that reader did not come for. This is a narrow
+# reason and it is not a synonym for the next paragraph: it is about who the
+# page is for, not about how long it is.
+#
+# "It is small", "it is noisy" and "nobody reads it" are still not reasons -- a
+# repository nobody reads still tells you when the game changed it.
 #
 # WHAT THIS IS NOT. It is not a claim that the repository should not exist.
 # Task 68 settled that separately and removed nothing: a consumer imports the
@@ -30,12 +38,141 @@
 # cannot touch what you type here.
 
 excluded = [
-  # An aggregator with no content of its own. Its six fields are five other
-  # repositories' rows -- `sources`, `recipe`, `setName`, `slabOrder` and the
-  # two name fields -- and it declares `sections = ()`, so it reads nothing the
-  # game ships. Measured on 1.19b -> 1.20: 1,726 of its 1,740 field lines
-  # belong to a repository that publishes its own page on the same patch.
-  "ItemRepo",
+  # Not about the game. Stencyl's own behaviour table -- an id, a class name
+  # like `SceneEvents_160`, whether a block repeats, whether it is enabled.
+  # It is the engine's wiring, and the game a reader came for is what the
+  # wiring produces. 471 field lines on 1.19 -> 1.20 between this and the one
+  # below.
+  "BehaviourRepo",
+
+  # Not about the game either: how a map is *drawn*. Layer opacity, blend
+  # mode, sprite ids, scale, which backdrop the code swaps in. A patch that
+  # repaints a background changes every one of these and changes nothing a
+  # player does.
+  "MapLayoutRepo",
+
+  # Not about the game. A catalogue of the files the engine packs -- paths,
+  # byte lengths and a preload flag -- and a wiki reader arrived to read about
+  # a game. What a patch does to the *art* is section four's subject and it
+  # answers better, matching on content rather than on byte length, so nothing
+  # about a redrawn picture is lost by this page not existing. The repository
+  # is exported as before and still has its page in the app, where the reader
+  # is checking our own data.
+  #
+  # Measured on 1.19b -> 1.20: 3,014 of the patch's 9,268 field lines, every
+  # one of them on a row that arrived or vanished whole.
+  "AssetRepo",
+
+  # Carried whole by `ItemRepo.sources`, which publishes. All 1,971 rows: the
+  # join is built from this repository, so there is no item with a source that
+  # `Item` does not reach. It is the only per-item answer to "where does this
+  # come from", which is why `ItemRepo` is the page and this is not -- the two
+  # were the wrong way round while `ItemRepo` was excluded and its sources
+  # therefore reached nobody.
+  "SourceRepo",
+
+  # Carried whole by `SpecificItemRepo.dropChance`, which publishes as `Items`.
+  # All 228, and its own `displayName` is `DONTFILL` on every one of them --
+  # the page could not name a single row it held.
+  "CardDropChanceRepo",
+
+  # Carried by `EnemyRepo.drops`: 353 of 365. The twelve it does not reach have
+  # no display name at all -- `frogFiller1`, `frogFiller1b`, `frogFiller1d`,
+  # `frogFiller3de`, `frogFiller3fd`, `frogFiller3drt`, `frogFiller3ed`,
+  # `BirchTree2`, `BirchTree3`, `GiantMobzz69`, and `GrasslandsBoss` and
+  # `Boss6`, which carry 9 and 10 drops between them. The named tables a drop
+  # points at are not here: all 37 of `DropTable1` .. `DropTable39` are
+  # `DropTableRepo`'s, which publishes its own page.
+  "EnemyTableRepo",
+
+  # Where a thing sits in a menu, and nothing else. Its three fields are an
+  # order and two names, and inserting one item renumbers everything after it:
+  # 1,514 of a patch's changed rows on 1.19 -> 1.20a were that renumbering.
+  # `Item.slabOrder` is hidden for the same reason, so the number does not
+  # simply move onto the page every reader does open.
+  "SlabItemSortRepo",
+
+  # Every one of its 1,810 entries is a row of another repository, read from
+  # the item's side instead of that repository's: 1,067 recipes, 213 quests,
+  # 203 bubbles, 118 post office, 86 vials, 39 refinery, 27 buildings, 24
+  # jewels, 22 chips, 11 salt lick. Nine of the ten publish their own page;
+  # `VialRepo` does not, and its every name is `BubbleRepo`'s.
+  "UsesRepo",
+
+  # Carried whole by `ItemRepo.itemSet`, which publishes and lifts it onto the
+  # item. All 420 rows: this repository is keyed by the item, so every row of
+  # it is one item's set and there is no set it holds that the item does not.
+  "ItemSetRepo",
+
+  # `ItemRepo` is the item, and this was the second page about the same 2,461
+  # of them -- `Item` and `Items`, one letter apart in the wiki's index.
+  #
+  # **What it held is not carried anywhere and this is the cost.** It builds one
+  # of twenty models from `typeGen`, so a helmet's stats, a card's card data and
+  # a stamp's bonus were here and are now on no changelog page. `ItemRepo` cannot
+  # absorb it: a field annotated with the union's root drops every subclass
+  # field, measured -- a helmet embedded that way keeps seven keys and loses all
+  # eleven stats. The repository is still exported in full; it is the page that
+  # goes.
+  "SpecificItemRepo",
+
+  # The same drops read from the item's side. `ItemRepo.sources` carries a Drop
+  # source for 773 of its 826 rows, and the monster's own page carries the
+  # table it came from -- `Coins <- fm_rat 69` is on `Enemy`, on `Item`, and
+  # was on this page a third time.
+  "DetDropsRepo",
+
+  # Carried by `ItemRepo.sources` as a Code source, 257 of 294 -- and carried
+  # *better*: the handler is named there. `Killing a monster` against this
+  # page's `scripts.ActorEvents_1._event_KILL`, which is hidden here for that
+  # reason, leaving a page whose every line reads `Quantity: 1`.
+  "CodeGrantRepo",
+
+  # Not about the game. The engine's own save and state variables -- `RoyalG`,
+  # `dummyMonsterID` -- and their container kind, which is hidden as engine
+  # data. What is left prints nothing: of 254 rows, 18 have a starting length,
+  # 10 a starting number, 8 a text, 6 entries and 5 values, so a patch adding
+  # one writes a heading with no line under it.
+  "GameAttributeRepo",
+
+  # A map's own fields, keyed by the map's *index*. `MapRepo` carries every one
+  # of them -- main npc, afk side, transitions, npc nodes -- under the map's
+  # name, which is the difference between `43` and `The Royal Castle`. It names
+  # 165 of the 327 indices; the rest are scenes the game defines and never
+  # names, and they go with this page.
+  "MapSceneRepo",
+
+  # A numbered lookup of bonus wordings -- `1` is `% MOVEMENT SPEED` -- that
+  # other repositories point into by number. A row of it is a string and its
+  # position, and the bonus it words is published wherever it is granted.
+  "EtcBonusRepo",
+
+  # Every field is an address rather than a fact. `The Royal Castle` arriving
+  # says `Id 43`, `Portal requirements 1) 0`, `Max on screen 15` and a
+  # transition `To map 2` -- the map's index, the numbers the game checks before
+  # it opens a portal, and where a door goes by *number*. That a map exists is
+  # news; none of what this holds is what a reader would do with it, and the
+  # map's own page is where that lives.
+  "MapRepo",
+
+  # The same two fields again, keyed by the map's index instead of its name:
+  # `MapRepo` carries `portalRequirements` and `maxOnScreen` already, and its
+  # one change here reads `43 | Max on screen | 0 -> 15`.
+  "MapPortalsRepo",
+
+  # Positions in `CompanionDB`, and nothing else. A pool's members are the
+  # indices of the companions in it, so inserting one companion rewrites every
+  # pool after it -- the change here is a pool gaining `141`, `170`, `171`,
+  # `172`. Which banner a companion is pulled from is on the companion now, in
+  # a word, and its odds with it.
+  "CompanionPoolRepo",
+
+  # The game's own bag of positional lists, named one at a time by hand in
+  # `overrides/names/randolist.toml`. What it publishes on a changelog is
+  # dominated by `patch_notes`, which is the developer's announcement for the
+  # launcher held as one underscore-joined string: a diff of it is the whole
+  # announcement twice.
+  "RandoListRepo",
 
   # Carried whole, as a field of another repository's row, with nothing left
   # over. The column that decides these is `Reader loses` in the overlap
@@ -46,8 +183,30 @@ excluded = [
   "MapNameRepo",          # MapDataRepo.map, all 327
   "MonsterRepo",          # EnemyRepo.details, all 410
   "StatueRepo",           # SpecificItemRepo.statueData, all 32
-  "TalentDetailRepo",     # TalentRepo.detail, all 680
+  "TalentDetailRepo",     # TalentRepo.detail, all 680, and TalentTreeRepo
+                          # carries TalentRepo
   "TrapBoxRepo",          # SpecificItemRepo.trapBox, all 7
+
+  # Carried whole by `TalentTreeRepo.talents`, which publishes. The 33 tabs lay
+  # out 428 of its 680; the 252 they do not are not reachable in the game
+  # either, and 221 of those have no name at all. The 21 named ones the tabs
+  # leave out are unplaced duplicates -- `Spare Change` and `Beginners Luck`
+  # appear at three ids each, `Kapow!` at four -- and the ids that are placed
+  # carry those names.
+  "TalentRepo",
+
+  # Carried whole by `Talent.active`, and `Talent` is carried by the tab, so an
+  # attack move is read where the talent that casts it is. 92 of its 93 rows;
+  # the 93rd is a move no talent has, which is the game's own leftover rather
+  # than a talent a reader can reach.
+  "ActiveTalentRepo",
+
+  # Carried by `SpecificItemRepo`, which publishes as `Items`, once `kind` and
+  # `craftCategory` moved onto the item. Of its other two fields, `ID` was
+  # already declared hidden here -- it is how a row is addressed, not what an
+  # item is -- and `levelReqToCraft` is an overloaded column that is a craft
+  # level only on equipment, where `Items` carries all 967 of them.
+  "ItemDetailRepo",
 
   # Every name they go by is a name a larger repository also goes by, and that
   # larger one publishes. Not the same test as the one above -- these are not
@@ -59,19 +218,25 @@ excluded = [
 
 # Kept deliberately, and why -- so the argument is not had twice.
 #
-#   ActiveTalentRepo    TalentRepo.active carries 92 of its 93. The 93rd is a
-#                       move no talent has, and one row nobody can reach is
-#                       exactly what a page is for.
-#   EnemyTableRepo      EnemyRepo.drops carries 353 of its 365.
-#   RecipeRepo          ItemRepo.recipe carries 410 of its 412 -- and ItemRepo
-#                       is excluded above, so nothing else carries it at all.
-#   CardRepo            SpecificItemRepo.cardData carries 273 of its 312.
+#   TalentTreeRepo      The tabs, and with them every talent the game places,
+#                       each talent's own row, its attack move and its
+#                       enhancement.
+#   CardRepo            A card is compared as a card. `CardItem.cardData` held
+#                       the same row and is hidden, so one change is not
+#                       reported twice -- once under the card's own name and
+#                       once under the item that is a card of it.
+#   RecipeRepo          ItemRepo.recipe carries 410 of its 412. The two it does
+#                       not are the whole reason: an item nobody can reach is
+#                       what a page is for.
+#   ItemRepo            The item page. Its `sources` and `recipe` are the only
+#                       published copy of `SourceRepo` and most of `RecipeRepo`,
+#                       and it is where a reader looks an item up.
+#   DropTableRepo       The 49 named tables -- `DropTable1` .. `DropTable39` --
+#                       that a monster's drop points at. Nothing else holds them.
+#   SubTableRepo        The other direction: which monsters reach each table.
 #   MapDataRepo         EnemyRepo.mapData carries 115 of its 327.
 #   NpcHeadRepo         NpcRepo.head carries 100 of its 101.
-#   SlabItemSortRepo    Its keys are all item names, but its `order` field is on
-#                       no other repository's row. Shared keys are not shared
-#                       content, and the reference published this page.
-#   PetStatRepo         The same: shared keys with EnemyRepo, its own stats.
+#   PetStatRepo         Shared keys with EnemyRepo, its own stats.
 #   TalentRepo          80% of its page is carried, but `bonus` and `description`
 #                       are its own and are 800 field lines of one patch.
 #   EnemyRepo           Only 44% carried; it holds the monster's own names.

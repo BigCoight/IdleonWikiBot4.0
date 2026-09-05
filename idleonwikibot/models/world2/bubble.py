@@ -5,6 +5,7 @@ from __future__ import annotations
 from idleonwikibot.models.base import Model
 from idleonwikibot.models.base import column as at
 from idleonwikibot.models.common.component import Component
+from idleonwikibot.models.common.scaling import Scaling
 from idleonwikibot.models.types import Count, DisplayText, Numeric
 
 
@@ -24,10 +25,21 @@ class Bubble(Model):
     index: Count
 
     name: DisplayText = at(0)
-    x1: Numeric = at(1)
-    x2: Numeric = at(2)
-    #: `addDECAY`, `decayMulti` and friends -- the game's word for the curve.
-    scaling: DisplayText = at(3)
+    #: How the bonus grows with the bubble's level: the game's own function and
+    #: the two arguments it takes.
+    #:
+    #: **The three were `x1`, `x2` and `scaling` and are one thing.** The
+    #: coefficients mean different things under different curves -- `x1=2,
+    #: x2=50, decayMulti` is *a multiplier approaching 3x, half of it at level
+    #: 50* while `x1=23.5, x2=1.5, bigBase` is *23.5 base, plus 1.5 per level*
+    #: -- so naming them apart from the function would invent a meaning the game
+    #: does not give them. The wiki's own `{{Bubble}}` keeps them together and
+    #: unnamed for the same reason, and `models.formula` already reads 208 of
+    #: the 232 curves into English.
+    #:
+    #: Assembled by the repository rather than read from three columns: a
+    #: nested model is not a column, and columns 1, 2 and 3 are its parts.
+    scaling: Scaling | None = None
     description: DisplayText = at(9)
     #: What the bonus is called where the game names it. The last column, whose
     #: position moves with the row's width.
@@ -43,6 +55,17 @@ class Bubble(Model):
 
     class Meta:
         match_on = "name"
+        #: Which cauldron brews it. A page listing every bubble under one
+        #: heading saying `Bubble` has grouped nothing; under `Power Cauldron`
+        #: and `Quicc Cauldron` it reads as the alchemy screen does -- and the
+        #: field stops being written on every row, because the heading has said
+        #: it.
+        kind = "cauldron"
+        #: The game names the bubble and the repository keys it by cauldron and
+        #: name together, so a heading falling back to the key read
+        #: `Power Cauldron: ROYAL RICHES` under a section already headed
+        #: `Power Cauldron`.
+        title = "name"
 
     def render(self) -> str:
         return str(self.name)

@@ -44,6 +44,24 @@ class Monster(Model):
 
     class Meta:
         match_on = "internal_name"
+        #: The monster's attack, written as a list of two. Every one of the 409
+        #: has exactly two and the second is ``1`` on 398 of them; the wiki's
+        #: own enemy infobox has always read the first as the attack and
+        #: ignored the rest.
+        first_only = ("damages",)
+        #: How the sprite is drawn, and nothing a player can act on: which face
+        #: the sheet uses, how far it is nudged, how tall it is, which frame it
+        #: walks and dies on. A patch note saying a rat's death frame moved from
+        #: 21 to 22 is this project reading an animation table out loud.
+        hide = (
+            "monster_face",
+            "monster_offset_x",
+            "monster_offset_y",
+            "height_of_monster",
+            "monster_moving",
+            "moving_frame",
+            "death_frame",
+        )
 
     def render(self) -> str:
         return self.name

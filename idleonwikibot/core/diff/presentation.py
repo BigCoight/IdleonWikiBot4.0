@@ -16,10 +16,26 @@ only where the derivation reads badly:
     this says nothing.
 
 ``Meta.hide``
-    Fields a changelog leaves out. Ships empty, and a hidden field is *counted*
-    in the report rather than vanishing from it -- ``intToWiki`` filtered, which
-    meant a field nobody had thought to list changing was invisible, and a
-    changelog that can hide a change is not a changelog.
+    Fields a changelog leaves out, and a hidden field is *counted* in the report
+    rather than vanishing from it -- ``intToWiki`` filtered, which meant a field
+    nobody had thought to list changing was invisible, and a changelog that can
+    hide a change is not a changelog.
+
+    **Declared by the model that owns the field, and only by it.** A repository
+    whose row holds another model does not list that model's fields: the held
+    model declares its own, and its declaration binds everywhere it is held. So
+    ``Source.Meta.hide`` reaches ``SourceRepo``'s own rows and the ``sources``
+    on an item alike, and a field cannot be hidden in one place and shown in
+    another by an oversight. :attr:`RowStyle.nested` is how the changelog gets
+    from a field to the style of what is inside it.
+
+``Meta.first_only``
+    Fields the game writes as a list of which only the **first** element is a
+    value. A monster's ``damages`` is the case: every one of the 409 has exactly
+    two, the second is ``1`` on 398 of them, and the wiki's own enemy infobox
+    has always read ``damages[0]`` as the attack and ignored the rest. Printing
+    both puts a number on the page that means nothing and moves for reasons
+    nobody can explain.
 
 ``Meta.title``
     Which field names a row, where that is not ``display_name``. Seven models
@@ -33,15 +49,29 @@ which is the whole reason ``writeWiki`` did not come across with the rest.
 from __future__ import annotations
 
 import re
-from dataclasses import dataclass, field
+from dataclasses import dataclass, field, replace
 from functools import cache
-from typing import Any
+from typing import Any, get_args
 
 from pydantic.alias_generators import to_camel
 
+from idleonwikibot.core.diff.subjects import SubjectKind
 from idleonwikibot.models.base import Model
 from idleonwikibot.repos.base import Repository
+from idleonwikibot.repos.names import NameSource
+from idleonwikibot.repos.overrides import placeholder_names
 from idleonwikibot.repos.registry import all_repositories
+
+#: What every repository class in this project is called at the end of its name.
+#: Dropped from a qualifier, because the answer a reader wants is `Companion`
+#: and `CompanionRepo` is a class we wrote.
+REPOSITORY_SUFFIX = "Repo"
+
+#: Where a capital starts a new word in a class name, as the wiki's own page
+#: names split them. Unlike :func:`words` this only inserts a space: a qualifier
+#: is a name, and `Armory upgrade` is a sentence fragment where
+#: `Armory Upgrade` is what the page is called.
+_QUALIFIER = re.compile(r"([a-z](?=[A-Z])|[A-Z](?=[A-Z][a-z]))")
 
 #: A field whose name says only where it sits in the game's row. Left exactly as
 #: it is: `x1` admits that nobody knows what the column holds, and a prettified
@@ -74,6 +104,11 @@ class RowStyle:
     order: tuple[str, ...]
     #: Exported field keys the model asks a changelog to leave out.
     hidden: frozenset[str]
+    #: Exported field key -> the style of the model that field holds. Empty for
+    #: every field holding a scalar, which is most of them. Built from the
+    #: model's own annotations, so a model held in a list, in an optional or
+    #: directly all reach the same place.
+    nested: dict[str, RowStyle] = field(default_factory=dict)
     #: Exported field key -> where that field's changes are reported instead.
     #: Not hiding: a row whose every change is one of these is *counted* on the
     #: page and the reader is sent to the comparison that says it better.
@@ -84,17 +119,81 @@ class RowStyle:
     #: ``Meta.kind``. Empty where the model declares none, which is most of
     #: them: a repository whose rows are all one sort has nothing to group by.
     kind_field: str = ""
+    #: Exported field keys whose value is a list of which only the first
+    #: element means anything.
+    first_only: frozenset[str] = frozenset()
+    #: Fields whose contents are written on the row itself rather than under a
+    #: heading of their own. A block carried in from another repository is the
+    #: row -- a monster's `details`, a talent's `detail` -- and a heading saying
+    #: so is a word standing between the reader and every field under it.
+    #:
+    #: Asked as the label is made rather than afterwards, so it binds wherever
+    #: the model is held, exactly as `hidden` does: a talent lifts its `detail`
+    #: on the talent's own page and inside the tab that lays it out.
+    lifted: frozenset[str] = frozenset()
+    #: The field that says *which* one this is, written after the name. A bonus
+    #: granted by `Green Mushroom` does not say whether that is the monster, the
+    #: card or a companion named after one, and the name alone is the same name
+    #: in all three.
+    qualify_field: str = ""
+    #: The model this style describes. What lets a changed value be recognised
+    #: as the *kind of thing* it is -- a drop, a source -- rather than as a dict
+    #: with these keys in it.
+    model: type[Model] | None = None
+    #: The exported key of the field a row is keyed by, from ``Meta.match_on``.
+    #: Written in the heading like the title is, so a row that arrived whole does
+    #: not carry it twice.
+    key_field: str = ""
+    #: Which of the game's two namespaces this repository's rows are named in,
+    #: from its own declaration. Written down there rather than guessed from the
+    #: category, because 52 ids are in both -- and a renderer that reaches for an
+    #: item's template on a monster's row draws a picture that is not there.
+    #: None where a repository's keys are neither, which is most of them.
+    names: NameSource | None = None
+    #: What sort of thing this model is, where a renderer has a way to draw one.
+    #: Read from the model's own `Meta.drawn`, so it holds wherever the model is
+    #: held rather than only in the repository it is the row of.
+    #:
+    #: **Not the same question as :attr:`names`.** That says which namespace a
+    #: repository's *keys* are in, and answers it for the row's heading; this
+    #: says what the model is, and answers it for every place the model appears.
+    drawn: SubjectKind | None = None
+
+    def qualifier_of(self, row: Any) -> str:
+        """Which one this is, where the model says a name is not enough.
+
+        Written as a name rather than as the value: what carries the answer is
+        the repository the row lives in, and `CompanionRepo` is a class this
+        project wrote, not a word a reader has. Split on its capitals and with
+        the suffix every one of them carries dropped, it is `Companion`.
+        """
+        if not self.qualify_field or not isinstance(row, dict):
+            return ""
+        found = row.get(self.qualify_field)
+        if not isinstance(found, str) or not found:
+            return ""
+        return _QUALIFIER.sub(r"\1 ", found.removesuffix(REPOSITORY_SUFFIX)) or found
 
     def name_of(self, row: Any) -> str:
         """The name the game gives one row, or empty when it gives none.
 
         **A name that is the key spelled back is not a name.** A heading that
         repeats the id says nothing, and hides that nothing is known.
+
+        **Neither is a placeholder.** Every one of the 278 cards is called
+        `DONTFILL` in the item table, and a heading saying so is worse than one
+        saying `CardsZ27`: the id at least identifies the row, where the
+        placeholder identifies 278 of them and looks like a name while doing it.
+        The list is the project's own, so a word the developer starts using is
+        refused everywhere at once.
         """
         if not isinstance(row, dict):
             return ""
         found = row.get(self.title_field)
-        return found if isinstance(found, str) else ""
+        if not isinstance(found, str) or found.strip().lower() in placeholder_names():
+            return ""
+        qualifier = self.qualifier_of(row)
+        return f"{found} ({qualifier})" if qualifier else found
 
     def kind_of(self, row: Any) -> str:
         """What sort of thing one row is, or empty where nothing says.
@@ -115,7 +214,32 @@ class RowStyle:
         return frozenset(self.label(key) for key in self.reported_by)
 
     def label(self, key: str) -> str:
-        return self.labels.get(key, key)
+        """What a reader calls one field.
+
+        A key the model does not declare is still given its words. Two things
+        put a key here and neither is a reason to show a reader camelCase: an
+        archived export holding a field the model has since dropped, and a
+        repository whose rows are **several models** -- `SpecificItemRepo`
+        builds one of twenty by ``typeGen``, and its style is derived from the
+        base, which declares five fields of the eighteen a helmet has.
+
+        `PLACEHOLDER` keys are the exception and stay exactly as they are:
+        ``x1`` admits that nobody knows what the column holds, and "X 1" would
+        only make the admission look like a name.
+        """
+        found = self.labels.get(key)
+        if found is not None:
+            return found
+        return key if PLACEHOLDER.fullmatch(key) else words(key)
+
+    def within(self, key: str) -> RowStyle | None:
+        """The style of the model one field holds, or None where it holds none.
+
+        What makes ``Meta.hide`` reach a field the row's own model never
+        declares: an item's ``sources`` are `Source` rows, and it is `Source`
+        that says which of its fields a changelog leaves out.
+        """
+        return self.nested.get(key)
 
     def rank(self, key: str) -> int:
         """Where a field sorts. Fields the model no longer declares go last."""
@@ -197,14 +321,21 @@ def style_of_model(model: type[Model], title: str, category: str = "") -> RowSty
     repository around it -- the thing being declared is the model's, and a test
     that has to invent a repository to reach it is testing the wrong seam.
     """
-    labels = _declared(model, "labels")
-    hidden = set(model.meta("hide", ()) or ())
-    deferred = dict(model.meta("reported_by", {}) or {})
-    keys: dict[str, str] = {
-        name: _exported_key(model, name) for name in model.model_fields
-    }
+    kin = [model, *_descendants(model)]
+    labels: dict[str, str] = {}
+    hidden: set[str] = set()
+    deferred: dict[str, Any] = {}
+    keys: dict[str, str] = {}
+    for one in kin:
+        labels.update(_declared(one, "labels"))
+        hidden |= set(one.meta("hide", ()) or ())
+        deferred.update(one.meta("reported_by", {}) or {})
+        keys.update(
+            {name: _exported_key(one, name) for name in one.model_fields}
+        )
     declared = model.meta("title", None)
     sort = model.meta("kind", None)
+    shape = model.meta("drawn", None)
     return RowStyle(
         title=title,
         category=category,
@@ -214,19 +345,91 @@ def style_of_model(model: type[Model], title: str, category: str = "") -> RowSty
         },
         order=tuple(keys.values()),
         hidden=frozenset(keys[name] for name in hidden if name in keys),
+        nested={
+            keys[name]: style_of_model(held, title_of(held.__name__, held.__name__))
+            for one in kin
+            for name, held in _held_models(one).items()
+        },
         reported_by={
             keys[name]: where for name, where in deferred.items() if name in keys
         },
         title_field=keys.get(str(declared), DISPLAY_NAME),
         kind_field=keys.get(str(sort), "") if sort else "",
+        key_field=keys.get(str(model.match_on()), ""),
+        model=model,
+        first_only=frozenset(
+            keys[name] for name in (model.meta("first_only", ()) or ()) if name in keys
+        ),
+        lifted=frozenset(
+            keys[name] for name in (model.meta("lift", ()) or ()) if name in keys
+        ),
+        qualify_field=keys.get(str(model.meta("qualify", "") or ""), ""),
+        drawn=SubjectKind(shape) if shape else None,
     )
+
+
+def _descendants(model: type[Model]) -> list[type[Model]]:
+    """Every model that inherits from this one, in name order.
+
+    **A repository's declared model is not always the model of its rows.**
+    `SpecificItemRepo` says `Repository[BaseItem]` and builds one of twenty
+    subclasses per row, so a style read off the root alone knows five fields of
+    a helmet's eighteen -- and, worse, silently drops what those twenty declare.
+    `CardItem.Meta.hide` naming `card_data` did nothing at all, because the root
+    has no such field for the name to match.
+
+    So a style is built over the root **and everything that inherits it**: the
+    rows a repository actually produces are what its presentation is about.
+    Where two subclasses declare the same field name they agree about it -- they
+    inherit the alias rule -- and the last one seen wins, which is the same
+    answer either way.
+    """
+    found: dict[str, type[Model]] = {}
+    stack = list(model.__subclasses__())
+    while stack:
+        one = stack.pop()
+        if one.__name__ in found:
+            continue
+        found[one.__name__] = one
+        stack.extend(one.__subclasses__())
+    return [found[name] for name in sorted(found)]
+
+
+def _held_models(model: type[Model]) -> dict[str, type[Model]]:
+    """Each field of one model that holds another model, and which model.
+
+    Reads the annotation rather than a row, so a field that happens to be empty
+    on the build in front of us still knows what it holds. A model in a list, in
+    an optional, or declared directly all answer the same -- those are the three
+    shapes the models here use, and a field holding two different models is not
+    one of them and is left out rather than guessed at.
+    """
+    found: dict[str, type[Model]] = {}
+    for name, declared in model.model_fields.items():
+        held = _model_in(declared.annotation)
+        if held is not None and held is not model:
+            found[name] = held
+    return found
+
+
+def _model_in(annotation: Any) -> type[Model] | None:
+    """The `Model` a type holds, one container or union deep."""
+    if isinstance(annotation, type) and issubclass(annotation, Model):
+        return annotation
+    inside = [
+        found
+        for argument in get_args(annotation)
+        if (found := _model_in(argument)) is not None
+    ]
+    return inside[0] if len(inside) == 1 else None
 
 
 def style_of(repo: type[Repository[Any]]) -> RowStyle:
     """One repository's presentation, derived from its model and its overrides."""
     model = repo.model_class()
-    return style_of_model(
-        model, title_of(repo.__name__, model.__name__), repo.category
+    return replace(
+        style_of_model(model, title_of(repo.__name__, model.__name__), repo.category),
+        names=repo.key_namespace(),
     )
 
 

@@ -45,6 +45,7 @@ from idleonwikibot.core.extract.save_key_pass import SAVE_KEYS_SECTION, save_key
 from idleonwikibot.core.extract.scene_pass import SCENES_SECTION, scene_pass
 from idleonwikibot.core.extract.sections import Extractor, safe_filename, section_pass
 from idleonwikibot.core.extract.source import BundleSource
+from idleonwikibot.core.store.release import format_version
 
 #: Re-exported so callers reach the six passes' section names and the digest
 #: length through the one module they already import -- `store/capture.py` names
@@ -65,6 +66,12 @@ __all__ = [
     "extract_bundle",
     "load_section",
 ]
+
+
+#: The inventory every extraction writes beside its output, naming every
+#: candidate section and what became of it -- and, since a reader has to be
+#: able to tell one extraction from another, what extracted it.
+MANIFEST = "_manifest.json"
 
 
 def extract_bundle(
@@ -114,6 +121,7 @@ def extract_bundle(
         source=bundle.origin,
         sha256=bundle.sha256 or None,
         build_id=bundle.build_id,
+        format_version=format_version(),
         total_definitions=len(extractor.definitions),
         candidates=len(extractor.candidates()),
         extracted=sum(1 for r in results if r.status == "extracted"),
@@ -121,7 +129,7 @@ def extract_bundle(
         failed=sum(1 for r in results if r.status == "failed"),
         sections=results,
     )
-    (destination / "_manifest.json").write_text(
+    (destination / MANIFEST).write_text(
         json.dumps(report.to_json(), indent=2, ensure_ascii=False), encoding="utf-8"
     )
     return report

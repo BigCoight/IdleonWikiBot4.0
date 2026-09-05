@@ -34,6 +34,11 @@ class ActiveTalent(Model):
 
     class Meta:
         match_on = "name"
+        #: The talent that casts the move already says it, one level up, and it
+        #: is the same string: measured on 1.20d, all 92 moves are their
+        #: talent's name and only the game's capitals differ -- `CASTLE CONVENE`
+        #: under a heading reading `Castle Convene`.
+        hide = ("name",)
 
     def render(self) -> str:
         return str(self.name)
