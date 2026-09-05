@@ -125,6 +125,12 @@ excluded = [
   # carry those names.
   "TalentRepo",
 
+  # Carried whole by `Talent.active`, and `Talent` is carried by the tab, so an
+  # attack move is read where the talent that casts it is. 92 of its 93 rows;
+  # the 93rd is a move no talent has, which is the game's own leftover rather
+  # than a talent a reader can reach.
+  "ActiveTalentRepo",
+
   # Carried by `SpecificItemRepo`, which publishes as `Items`, once `kind` and
   # `craftCategory` moved onto the item. Of its other two fields, `ID` was
   # already declared hidden here -- it is how a row is addressed, not what an
@@ -142,10 +148,9 @@ excluded = [
 
 # Kept deliberately, and why -- so the argument is not had twice.
 #
-#   ActiveTalentRepo    TalentRepo.active carries 92 of its 93, and TalentRepo
-#                       is now carried by the tabs. The 93rd is a move no talent
-#                       has, and one row nobody can reach is what a page is for.
-#   TalentTreeRepo      The tabs, and with them every talent the game places.
+#   TalentTreeRepo      The tabs, and with them every talent the game places,
+#                       each talent's own row, its attack move and its
+#                       enhancement.
 #   RecipeRepo          ItemRepo.recipe carries 410 of its 412. The two it does
 #                       not are the whole reason: an item nobody can reach is
 #                       what a page is for.

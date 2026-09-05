@@ -76,6 +76,12 @@ class TalentDetail(Model):
 
     class Meta:
         match_on = "name"
+        #: The talent's own row already says both, one level up, and `Talent`
+        #: takes its `name` from here rather than re-deriving it. Written twice
+        #: a changelog reads `Detail -> Name | Castle Convene` under a heading
+        #: that says `Castle Convene`, and `Detail -> Id | 228 | 229` beside
+        #: `Id | 228 | 229`. The id is how the row is addressed either way.
+        hide = ("id", "name")
         # Keyed by the talent's number, and the game gives it a name. 680 rows
         # were headed `225` over a row reading `Castle Convene`.
         title = "name"

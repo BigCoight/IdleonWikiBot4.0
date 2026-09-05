@@ -267,6 +267,25 @@ renderer: false
   tabs is now reported on both. The three text fields the tab newly exposes are
   classified in `bonus_fields.toml` rather than left for the sweep to refuse.
 
+- **A list element is named by what it is, not by where it sits.** `Talents [0]`
+  said nothing and buried `Castle Convene` at the bottom of its own entry; the
+  element now takes its name from the held model's `Meta.title`, so it reads
+  `Castle Convene → Detail → Bonus`. An element nothing names keeps its index,
+  which is then the only handle it has. **The name is a heading**, so the field
+  that supplied it is not written again underneath -- unless something was there
+  before, because a value moving from one name to another is a rename and the
+  heading carries only its second half.
+- **Three fields the game says twice are hidden**, on a fourth reason: a fact
+  the row already carries one level up. `TalentDetail.id` and `.name` are the
+  talent's own -- `Detail → Name | Castle Convene` under a heading reading
+  `Castle Convene` -- and an attack move's `name` is its talent's name shouted:
+  measured on 1.20d, **all 92 differ only in the game's capitals**.
+- **`ActiveTalentRepo` stops publishing**, carried by `Talent.active` and so by
+  the tab. 92 of its 93; the 93rd is a move no talent has.
+
+  Together these take the tab's page from 209 lines to 158, and every entry on
+  it now says which talent it is about.
+
 `docs/commands.md` is regenerated, which also picks up drift that predates this
 task: `--at-the-time`, `--settle`, `wiki-prose` and `wiki-data` are all on
 `main` and none of them was in the committed page.

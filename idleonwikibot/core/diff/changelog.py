@@ -526,6 +526,18 @@ class _Within:
             self.heading,
         )
 
+    def named(self, name: str) -> _Within:
+        """The same, for the contents of an element that heading now names.
+
+        A list element headed `Castle Convene` is a heading like any other, so
+        the field that supplied it must not then be written underneath saying
+        the same thing. The row's own headings are kept as well: an element
+        sits inside a row, and both name it.
+        """
+        if not name:
+            return self
+        return _Within(self.style, self.tally, self.names, self.heading | {name})
+
     def repeats_heading(self, value: Any) -> bool:
         """Whether a value says exactly what the row is already headed with."""
         return isinstance(value, str) and value in self.heading
@@ -779,6 +791,21 @@ def _opened(value: Any, gone: bool, limit: int | None, within: _Within) -> tuple
     return ()
 
 
+def _element_named(value: Any, within: _Within) -> str:
+    """What one element of a list is called, or empty where nothing names it.
+
+    **A list of models is a table whose rows have names.** `[0]` is a row
+    number, and a reader shown `Talents [0]` has to read to the bottom of the
+    entry to find out that it is `Castle Convene`.
+
+    Only where the held model declares which field names it -- `Meta.title`,
+    falling back to `Meta.match_on`. A list of things the game names nothing
+    keeps its index, which is then the only handle it has, and a placeholder is
+    refused the same way a row heading refuses one.
+    """
+    return within.style.name_of(value) if within.style else ""
+
+
 def _one_sided_list(
     elements: list[Any],
     gone: bool,
@@ -800,9 +827,10 @@ def _one_sided_list(
     and this is the difference.
     """
     here = within or _Within()
+    named = [(_element_named(one, here), one) for one in elements]
     found = (
-        _one_value(f"[{index}]", one, gone, limit, here)
-        for index, one in enumerate(elements)
+        _one_value(name or f"[{index}]", one, gone, limit, here.named(name))
+        for index, (name, one) in enumerate(named)
     )
     return tuple(one for one in found if one is not None)
 
@@ -828,6 +856,12 @@ def _inside(
         if was == now and was is not MISSING and now is not MISSING:
             continue
         if here.skip(key):
+            continue
+        if here.repeats_heading(now) and not _worth_printing(was):
+            # The field that named the heading, arriving. A reader has just
+            # read it. **Only where nothing was there before**: a value that
+            # moved from one name to another is a rename, which is news, and
+            # the heading carries only the second half of it.
             continue
         found.extend(
             _value_lines(
@@ -870,11 +904,17 @@ def _elements(
                 after[j1 + step] if j1 + step < j2 else None,
             ))
     holds = within or _Within()
-    return [
-        line
-        for index, old, new in moved
-        for line in _value_lines(f"{label} [{index}]", old, new, depth + 1, limit, holds)
-    ]
+    found: list[FieldLine] = []
+    for index, old, new in moved:
+        # The side that has the element names it: a removal has only the old
+        # one. An element nothing names keeps its index, which is then the whole
+        # of what is known about where it sat.
+        name = _element_named(new if new is not None else old, holds)
+        where = f"{label}{PATH}{name}" if name else f"{label} [{index}]"
+        found.extend(
+            _value_lines(where, old, new, depth + 1, limit, holds.named(name))
+        )
+    return found
 
 
 def _named_card(key: str, names: Names) -> str:
