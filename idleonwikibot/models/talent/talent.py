@@ -49,6 +49,11 @@ class Talent(Model):
         #: They are the talent -- its description, its bonus, its two scalings
         #: -- so they are written on the talent rather than under `Detail`.
         lift = ("detail",)
+        #: A page heading a block `Detonation` can draw the talent's icon beside
+        #: it and link its page. Declared here, on the talent itself, so it
+        #: holds wherever a talent is held -- inside a tree's tab as much as in
+        #: `TalentRepo`'s own rows.
+        drawn = "Talent"
 
     def render(self) -> str:
         return self.name

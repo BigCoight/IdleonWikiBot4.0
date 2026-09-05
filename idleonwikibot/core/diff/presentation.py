@@ -55,6 +55,7 @@ from typing import Any, get_args
 
 from pydantic.alias_generators import to_camel
 
+from idleonwikibot.core.diff.subjects import SubjectKind
 from idleonwikibot.models.base import Model
 from idleonwikibot.repos.base import Repository
 from idleonwikibot.repos.names import NameSource
@@ -149,6 +150,14 @@ class RowStyle:
     #: item's template on a monster's row draws a picture that is not there.
     #: None where a repository's keys are neither, which is most of them.
     names: NameSource | None = None
+    #: What sort of thing this model is, where a renderer has a way to draw one.
+    #: Read from the model's own `Meta.drawn`, so it holds wherever the model is
+    #: held rather than only in the repository it is the row of.
+    #:
+    #: **Not the same question as :attr:`names`.** That says which namespace a
+    #: repository's *keys* are in, and answers it for the row's heading; this
+    #: says what the model is, and answers it for every place the model appears.
+    drawn: SubjectKind | None = None
 
     def qualifier_of(self, row: Any) -> str:
         """Which one this is, where the model says a name is not enough.
@@ -326,6 +335,7 @@ def style_of_model(model: type[Model], title: str, category: str = "") -> RowSty
         )
     declared = model.meta("title", None)
     sort = model.meta("kind", None)
+    shape = model.meta("drawn", None)
     return RowStyle(
         title=title,
         category=category,
@@ -354,6 +364,7 @@ def style_of_model(model: type[Model], title: str, category: str = "") -> RowSty
             keys[name] for name in (model.meta("lift", ()) or ()) if name in keys
         ),
         qualify_field=keys.get(str(model.meta("qualify", "") or ""), ""),
+        drawn=SubjectKind(shape) if shape else None,
     )
 
 

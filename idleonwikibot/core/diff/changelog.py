@@ -64,7 +64,13 @@ from idleonwikibot.core.diff.logic import (
     said,
 )
 from idleonwikibot.core.diff.presentation import RowStyle, style_for, words
-from idleonwikibot.core.diff.subjects import UNRESOLVED, Names, Subject, said_of
+from idleonwikibot.core.diff.subjects import (
+    UNRESOLVED,
+    Names,
+    Subject,
+    SubjectKind,
+    said_of,
+)
 from idleonwikibot.core.diff.whole import MarkedRow, flatten
 
 # Reached across for deliberately. `values.number` is a leaf that writes a
@@ -153,6 +159,11 @@ class FieldLine:
     #: a line keeps its own line whatever is under it: it is a heading a reader
     #: navigates by, and a renderer that can draw the thing draws it there.
     named: bool = False
+    #: What sort of thing :attr:`label` names, where the held model says. Set
+    #: only alongside :attr:`named`, because it is the *name* this describes and
+    #: a field's own label names nothing. A wiki page turns it into the template
+    #: for that kind; a terminal has no way to draw one and writes the name.
+    drawn: SubjectKind | None = None
     #: What each side's sentence is *about*, where the value said itself in one
     #: sentence. Carried whole and apart from the sentence, so a renderer that
     #: can draw a subject -- a wiki page, with the template for its kind -- puts
@@ -850,6 +861,18 @@ def _element_named(value: Any, within: _Within) -> str:
     return within.style.name_of(value) if within.style else ""
 
 
+def _drawn_as(name: str, within: _Within) -> SubjectKind | None:
+    """What sort of thing a named element is, where its model says.
+
+    **Only where the element is named.** An element keeping its index is headed
+    `3`, and the wiki has no page filed under that; asking for a picture of it
+    would put a red link on every unnamed row of every list.
+    """
+    if not name or within.style is None:
+        return None
+    return within.style.drawn
+
+
 def _one_sided_list(
     elements: list[Any],
     gone: bool,
@@ -878,7 +901,9 @@ def _one_sided_list(
             name or str(index + 1), one, gone, limit, here.headed(one)
         )
         if line is not None:
-            found.append(replace(line, named=bool(name)))
+            found.append(
+                replace(line, named=bool(name), drawn=_drawn_as(name, here))
+            )
     return tuple(found)
 
 
@@ -981,7 +1006,10 @@ def _elements(
         lines = _value_lines(
             name or str(index + 1), old, new, depth + 1, limit, holds.headed(one)
         )
-        found.extend(replace(line, named=bool(name)) for line in lines)
+        drawn = _drawn_as(name, holds)
+        found.extend(
+            replace(line, named=bool(name), drawn=drawn) for line in lines
+        )
     return found
 
 

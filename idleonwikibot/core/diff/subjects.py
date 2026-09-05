@@ -53,6 +53,7 @@ class SubjectKind(StrEnum):
     Item = "Item"
     Monster = "Monster"
     Coins = "Coins"
+    Talent = "Talent"
 
 
 class Names(Protocol):

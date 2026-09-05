@@ -61,6 +61,11 @@ class Bubble(Model):
         #: field stops being written on every row, because the heading has said
         #: it.
         kind = "cauldron"
+        #: The game names the bubble and the repository keys it by cauldron and
+        #: name together, so a heading falling back to the key read
+        #: `Power Cauldron: ROYAL RICHES` under a section already headed
+        #: `Power Cauldron`.
+        title = "name"
 
     def render(self) -> str:
         return str(self.name)

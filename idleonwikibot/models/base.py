@@ -72,6 +72,12 @@ LATE_KEY = "late"
 #: ``reported_by`` ``{field: "the comparison that answers it better"}``. The
 #:               changelog counts those rows and names where they are reported
 #:               rather than listing them, which is not the same as hiding one.
+#: ``drawn``    what sort of thing this model *is*, for a renderer with a way to
+#:               draw one. A page heading a block `Detonation` can put the
+#:               talent's icon beside it and link the talent's page; a terminal
+#:               has no way to and writes the name. The value is a
+#:               :class:`SubjectKind`, which is the same vocabulary a sentence
+#:               uses to say what it is about.
 META_KEYS = frozenset(
     {
         "leaf",
@@ -85,6 +91,7 @@ META_KEYS = frozenset(
         "first_only",
         "lift",
         "qualify",
+        "drawn",
     }
 )
 

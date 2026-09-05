@@ -164,8 +164,22 @@ def read_pair(root: Path) -> tuple[str, str] | None:
     return (old, new) if old and new else None
 
 
-def _bold(text: str, depth: int) -> str:
-    return template.inline("patchnote/bold", _plain(text), depth) + "\n"
+def _bold(text: str, depth: int, drawn: SubjectKind | None = None) -> str:
+    """A heading, with the thing it names drawn beside it where one can be.
+
+    `Detonation` is a talent, and a page that can put its icon there and link
+    its page is doing for a heading what :func:`_drawn` does for a sentence.
+
+    The heading stays the name in words -- the template draws the file and links
+    the page under that same name -- so a talent the wiki holds no picture for
+    reads as a red link rather than as nothing, which is exactly the page an
+    editor should be told about.
+    """
+    said = _plain(text)
+    drawing = DRAWN.get(drawn) if drawn else None
+    if drawing:
+        said = template.inline(drawing, said)
+    return template.inline("patchnote/bold", said, depth) + "\n"
 
 
 def _plain(text: str) -> str:
@@ -189,7 +203,7 @@ def _field(line: FieldLine, depth: int) -> str:
     if line.note:
         return _bold(line.label, depth)
     if line.inside:
-        out = _bold(line.label, depth)
+        out = _bold(line.label, depth, line.drawn)
         return out + "".join(_field(nested, depth + 1) for nested in line.inside)
     return (
         template.inline(
@@ -266,6 +280,7 @@ DRAWN = {
     SubjectKind.Item: "ItemDisplay",
     SubjectKind.Monster: "MonsterDisplay",
     SubjectKind.Coins: "Coindisplay",
+    SubjectKind.Talent: "TalentDisplay",
 }
 
 

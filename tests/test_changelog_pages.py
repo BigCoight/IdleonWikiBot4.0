@@ -614,8 +614,16 @@ def test_only_the_models_that_need_it_declare_a_title() -> None:
     #
     # `BonusRepo` is keyed by the stable id its page is addressed under --
     # `total-damage` -- and named by what a player calls it.
+    #
+    # `BubbleRepo` is keyed by its cauldron and its name together, because a
+    # name is not unique across cauldrons: `ESSENCE BOOST` is four bubbles, one
+    # each in Power, Quicc, High-IQ and Kazam, out of 229 distinct names over
+    # 232 rows. So the key is `Power Cauldron: ROYAL RICHES`, and a page that
+    # groups by cauldron has already said the first half in its section
+    # heading.
     assert declared == [
         "BonusRepo",
+        "BubbleRepo",
         "DreamUpgradeRepo",
         "HarpNotesRepo",
         "MapRepo",
