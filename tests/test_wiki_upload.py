@@ -827,10 +827,12 @@ class TestWhichRowsShareAHeading:
 
 class TestWhichRepositoriesPublish:
     def test_a_repository_the_maintainer_excluded_gets_no_page(self) -> None:
-        # `ItemRepo` holds no content of its own -- every field is another
-        # repository's rows -- so its page says the same change happened twice.
+        # `SourceRepo` is carried whole by `ItemRepo.sources`, which publishes,
+        # so its page says the same change twice. It was the other way round
+        # until `ItemRepo` became the item page: an aggregator that publishes
+        # is the carrier, and one that does not is a place rows go to die.
         patch = PatchPages(old_version="1.19b", new_version="1.20")
-        for slug in ("ItemRepo", "BubbleRepo"):
+        for slug in ("SourceRepo", "BubbleRepo"):
             patch.data.append(
                 Page(
                     kind="data",
@@ -846,7 +848,7 @@ class TestWhichRepositoriesPublish:
     def test_every_excluded_name_is_a_repository_that_exists(self) -> None:
         # A repository renamed in the tree and not in the file would start
         # publishing again in silence, which is the one way this list can rot.
-        assert "ItemRepo" in changes.unpublished()
+        assert "AssetRepo" in changes.unpublished()
 
 
 class TestWhatAPageIsCalled:

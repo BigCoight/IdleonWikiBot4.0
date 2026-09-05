@@ -63,12 +63,46 @@ excluded = [
   # one of them on a row that arrived or vanished whole.
   "AssetRepo",
 
-  # An aggregator with no content of its own. Its six fields are five other
-  # repositories' rows -- `sources`, `recipe`, `setName`, `slabOrder` and the
-  # two name fields -- and it declares `sections = ()`, so it reads nothing the
-  # game ships. Measured on 1.19b -> 1.20: 1,726 of its 1,740 field lines
-  # belong to a repository that publishes its own page on the same patch.
-  "ItemRepo",
+  # Carried whole by `ItemRepo.sources`, which publishes. All 1,971 rows: the
+  # join is built from this repository, so there is no item with a source that
+  # `Item` does not reach. It is the only per-item answer to "where does this
+  # come from", which is why `ItemRepo` is the page and this is not -- the two
+  # were the wrong way round while `ItemRepo` was excluded and its sources
+  # therefore reached nobody.
+  "SourceRepo",
+
+  # Carried whole by `SpecificItemRepo.cardData`, which publishes as `Items`.
+  # All 273, measured on the built rows: every card is an item and every card
+  # item carries its whole card row.
+  "CardRepo",
+
+  # Carried whole by `SpecificItemRepo.dropChance`, which publishes as `Items`.
+  # All 228, and its own `displayName` is `DONTFILL` on every one of them --
+  # the page could not name a single row it held.
+  "CardDropChanceRepo",
+
+  # Carried by `EnemyRepo.drops`: 353 of 365. The twelve it does not reach have
+  # no display name at all -- `frogFiller1`, `frogFiller1b`, `frogFiller1d`,
+  # `frogFiller3de`, `frogFiller3fd`, `frogFiller3drt`, `frogFiller3ed`,
+  # `BirchTree2`, `BirchTree3`, `GiantMobzz69`, and `GrasslandsBoss` and
+  # `Boss6`, which carry 9 and 10 drops between them. The named tables a drop
+  # points at are not here: all 37 of `DropTable1` .. `DropTable39` are
+  # `DropTableRepo`'s, which publishes its own page.
+  "EnemyTableRepo",
+
+  # Where a thing sits in a menu, and nothing else. Its three fields are an
+  # order and two names, and inserting one item renumbers everything after it:
+  # 1,514 of a patch's changed rows on 1.19 -> 1.20a were that renumbering.
+  # `Item.slabOrder` is hidden for the same reason, so the number does not
+  # simply move onto the page every reader does open.
+  "SlabItemSortRepo",
+
+  # Every one of its 1,810 entries is a row of another repository, read from
+  # the item's side instead of that repository's: 1,067 recipes, 213 quests,
+  # 203 bubbles, 118 post office, 86 vials, 39 refinery, 27 buildings, 24
+  # jewels, 22 chips, 11 salt lick. Nine of the ten publish their own page;
+  # `VialRepo` does not, and its every name is `BubbleRepo`'s.
+  "UsesRepo",
 
   # Carried whole, as a field of another repository's row, with nothing left
   # over. The column that decides these is `Reader loses` in the overlap
@@ -95,16 +129,18 @@ excluded = [
 #   ActiveTalentRepo    TalentRepo.active carries 92 of its 93. The 93rd is a
 #                       move no talent has, and one row nobody can reach is
 #                       exactly what a page is for.
-#   EnemyTableRepo      EnemyRepo.drops carries 353 of its 365.
-#   RecipeRepo          ItemRepo.recipe carries 410 of its 412 -- and ItemRepo
-#                       is excluded above, so nothing else carries it at all.
-#   CardRepo            SpecificItemRepo.cardData carries 273 of its 312.
+#   RecipeRepo          ItemRepo.recipe carries 410 of its 412. The two it does
+#                       not are the whole reason: an item nobody can reach is
+#                       what a page is for.
+#   ItemRepo            The item page. Its `sources` and `recipe` are the only
+#                       published copy of `SourceRepo` and most of `RecipeRepo`,
+#                       and it is where a reader looks an item up.
+#   DropTableRepo       The 49 named tables -- `DropTable1` .. `DropTable39` --
+#                       that a monster's drop points at. Nothing else holds them.
+#   SubTableRepo        The other direction: which monsters reach each table.
 #   MapDataRepo         EnemyRepo.mapData carries 115 of its 327.
 #   NpcHeadRepo         NpcRepo.head carries 100 of its 101.
-#   SlabItemSortRepo    Its keys are all item names, but its `order` field is on
-#                       no other repository's row. Shared keys are not shared
-#                       content, and the reference published this page.
-#   PetStatRepo         The same: shared keys with EnemyRepo, its own stats.
+#   PetStatRepo         Shared keys with EnemyRepo, its own stats.
 #   TalentRepo          80% of its page is carried, but `bonus` and `description`
 #                       are its own and are 800 field lines of one patch.
 #   EnemyRepo           Only 44% carried; it holds the monster's own names.

@@ -163,6 +163,7 @@ def test_nothing_is_hidden_unless_a_model_says_so() -> None:
         "EnemyRepo",
         "GameAttributeRepo",
         "ItemDetailRepo",
+        "ItemRepo",
         "MonsterRepo",
         "SpecificItemRepo",
         "SushiRepo",

@@ -34,6 +34,12 @@ class Item(Model):
 
     class Meta:
         match_on = "internal_name"
+        #: Where the Picture Book lists it -- a position in a menu, and the one
+        #: field of this row that no patch note is about. Inserting a single
+        #: item renumbers every item after it: 1,514 of 1.19 -> 1.20a's changed
+        #: rows were that and nothing else. `SlabItemSortRepo`, which is that
+        #: number and two names, has no page for the same reason.
+        hide = ("slab_order",)
 
     def render(self) -> str:
         return str(self.display_name or self.internal_name)
