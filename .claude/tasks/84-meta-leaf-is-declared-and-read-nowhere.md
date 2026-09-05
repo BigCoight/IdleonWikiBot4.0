@@ -1,6 +1,7 @@
-# Residue — `Meta.leaf` is declared 27 times and read nowhere
+# Task 84 — `Meta.leaf` is declared 27 times and read nowhere
 
-**No number. Task 83 found this and did not fix it**; the architect numbers it.
+**Task 83 found this and did not fix it.** Numbered 84 by the architect at 83's merge,
+2026-09-06. Its measurements are 83's; re-take them.
 
 `Model.is_leaf()` exists, `META_KEYS` accepts `leaf`, and **27 declarations of
 `leaf = True` sit across 26 model files** -- `Component`, `Drop`, `Source`,

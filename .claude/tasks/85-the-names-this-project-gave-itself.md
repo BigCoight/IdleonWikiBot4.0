@@ -1,6 +1,7 @@
-# Residue — the names this project gave itself, and the stamp's nine
+# Task 85 — the names this project gave itself, and the stamp's nine
 
-**No number. Task 83 found this and did not fix it**; the architect numbers it.
+**Task 83 found this and did not fix it.** Numbered 85 by the architect at 83's merge,
+2026-09-06. Its measurements are 83's; re-take them.
 
 Task 83's rule was *a name comes from the game or the wiki, never from what
 sounds right*. Applying it turned up fields already carrying names that came
