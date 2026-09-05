@@ -29,7 +29,9 @@ else reads:
 
 from __future__ import annotations
 
+import json
 import re
+from pathlib import Path
 
 from idleonwikibot.core.diff.changelog import (
     ABSENT,
@@ -66,6 +68,15 @@ _CAMEL = re.compile(r"([a-z](?=[A-Z])|[A-Z](?=[A-Z][a-z]))")
 #: for a thing that already has one.
 TITLE_OVERRIDES = {"SpecificItemRepo": "Items"}
 
+#: The wiki's own index of one version's changelog pages. It takes the version
+#: and finds the subpages itself, so this project never enumerates them.
+HUB = "Patchnote/display"
+
+#: Where a written changelog tree records which pair of builds it is of. Named
+#: with a leading underscore like the export's other records, so it sorts above
+#: the category directories and is visibly not a page.
+PAIR = "_pair.json"
+
 #: Markdown a page note is written in for the terminal and the app, and which
 #: means nothing on a wiki page. Emphasis is dropped rather than translated:
 #: the sentence says what it says, and `''bold''` in a table cell is noise.
@@ -96,6 +107,61 @@ def page_name(repository: str) -> str:
 def page_title(version: str, repository: str) -> str:
     """The whole page name, as it is addressed on the wiki."""
     return f"Changelog/{version}/{page_name(repository)}"
+
+
+def hub_title(version: str) -> str:
+    """The page one version's changelog pages hang under."""
+    return f"Changelog/{version}"
+
+
+def hub_text(version: str) -> str:
+    """That page, whole.
+
+    It is one template call, and the live `Changelog/1.19` is exactly this.
+    Nothing here lists the pages: `Template:Patchnote/display` asks
+    ``Special:PrefixIndex`` for the version's own subpages, so a page written
+    later appears in the index without this one being edited -- which is why
+    the hub can be written once and left alone.
+    """
+    return template.inline(HUB, version) + "\n"
+
+
+def write_pair(root: Path, old: str, new: str, mode: str) -> Path:
+    """Record which two builds the tree at `root` is the difference between.
+
+    A changelog page is titled with the **newer** build alone, so nothing in
+    the tree can say what it was compared against. An upload that cannot say
+    what it is about to publish is one nobody can meaningfully confirm, and the
+    confirmation is the point.
+
+    Args:
+        root: The changes tree's own directory -- ``wikitext/changes/``.
+        old: The earlier build.
+        new: The later one, which is the version the pages are titled under.
+        mode: How the two were compared, from `store.report`.
+    """
+    root.mkdir(parents=True, exist_ok=True)
+    path = root / PAIR
+    path.write_text(
+        json.dumps({"old": old, "new": new, "compared": mode}, indent=2) + "\n",
+        encoding="utf-8",
+    )
+    return path
+
+
+def read_pair(root: Path) -> tuple[str, str] | None:
+    """The pair a written tree is of, or None where nothing recorded one.
+
+    None rather than a guess: a tree written before this record existed is a
+    real case, and a confirmation that names the wrong build is worse than one
+    that names only the version it is writing to.
+    """
+    path = root / PAIR
+    if not path.is_file():
+        return None
+    found = json.loads(path.read_text(encoding="utf-8"))
+    old, new = found.get("old"), found.get("new")
+    return (old, new) if old and new else None
 
 
 def _bold(text: str, depth: int) -> str:

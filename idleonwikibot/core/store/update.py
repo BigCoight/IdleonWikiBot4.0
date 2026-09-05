@@ -245,6 +245,7 @@ def _wiki_pages(
     """
     names = Source.for_version(Version(label, sections_root))
     root = folder_of(exported_root / label, Tree.CHANGES)
+    changes.write_pair(root, report.old.label, report.new.label, report.mode)
     written: list[Path] = []
     for where, text in changes.pages(report.pages(value_limit=None, names=names)):
         path = root / f"{where}.txt"

@@ -18,16 +18,24 @@ ours and they do different jobs:
   rather than permission. It is never enough on its own: a page a person has
   since rewritten is still in it, and trusting it would overwrite their work.
 
-**No credential is stored here and none is printed.** The username comes from
-the command line or the environment, following `recover`; the password comes
-from the environment at the moment of use, is never written down and never
-echoed. Nothing in this repository holds either.
+**No credential is stored here and none is printed.** Three sources, and the
+password is read at the moment of use from whichever one answers: the command
+line for the username, the environment, and a TOML file the user keeps. Nothing
+in this repository holds either, and no message ever quotes a value -- a
+failure names the source that was empty, never what was in it.
+
+**A credentials file is refused rather than trusted.** It may not live inside a
+git working tree, where a password is one ``git add`` away from being public,
+and on a platform that has file permissions it may not be readable by anybody
+but its owner. Both refusals are about how a secret escapes, which is the only
+thing this module can do anything about.
 """
 
 from __future__ import annotations
 
 import json
 import os
+import tomllib
 from dataclasses import dataclass, field
 from datetime import UTC, datetime
 from enum import StrEnum
@@ -43,6 +51,14 @@ USER_VAR = "IDLEON_WIKI_USER"
 #: moment of use and never stored, logged or echoed. A bot password from the
 #: wiki's own Special:BotPasswords belongs here rather than a real one.
 PASSWORD_VAR = "IDLEON_WIKI_PASSWORD"
+
+#: The environment variable naming a credentials file, for a run that keeps one
+#: somewhere other than the default. Read for its *path*; the file's contents
+#: never reach the environment.
+CREDENTIALS_VAR = "IDLEON_WIKI_CREDENTIALS"
+
+#: What a credentials file is called wherever it lives.
+CREDENTIALS = "credentials.toml"
 
 #: The line that says a page is written by this project. First line of every
 #: page the bot writes, and the thing a refusal is decided on. It is an HTML
@@ -79,6 +95,17 @@ class Action(StrEnum):
     OMIT = "omit"
 
 
+class CredentialsProblem(Exception):
+    """A credentials file cannot be used, said without saying what is in it.
+
+    One exception for two refusals -- kept somewhere unsafe, and not readable as
+    TOML -- because the rule they share is the one that matters: **the message
+    names the file and never its contents.** A parse error quoting the offending
+    line would put a password in a traceback, which is the failure this whole
+    module is arranged to avoid.
+    """
+
+
 @dataclass(frozen=True, slots=True)
 class Plan:
     """What would happen to one page, and why."""
@@ -93,6 +120,11 @@ class Plan:
     current: str = ""
     #: Why, for the actions that have a reason of their own.
     reason: str = ""
+    #: True where this edit is only happening because the run said ``--adopt``:
+    #: the page is there, it does not carry the marker, and without that flag it
+    #: would have been refused. Counted separately in the plan, because taking
+    #: over somebody's page is a different act from editing our own.
+    adopted: bool = False
 
 
 @dataclass
@@ -140,6 +172,8 @@ def plan_page(
     *,
     sent: str | None = None,
     omitted: str = "",
+    adopt: bool = False,
+    create_only: bool = False,
 ) -> Plan:
     """What a run would do to one page.
 
@@ -152,6 +186,12 @@ def plan_page(
             is a record of one.
         omitted: Why this page is not for the wiki, from `omit.py`. Anything
             non-empty stops the page here.
+        adopt: Edit a page that exists without the marker, taking it over. The
+            run has to ask for this by name, and the plan records that it did.
+        create_only: Write the page if it is not there and never touch it
+            again. For a page whose content does not depend on the build --
+            a version's changelog hub is one template call -- where an edit
+            could only ever undo somebody's improvement to it.
 
     Returns:
         The plan. A page that already says exactly what we would write is
@@ -173,7 +213,14 @@ def plan_page(
         )
     if current is None:
         return Plan(title, Action.CREATE, delta=len(wanted), text=wanted)
-    if not is_ours(current):
+    if create_only:
+        return Plan(
+            title,
+            Action.SKIP,
+            current=current,
+            reason="already there, and this page is only ever created",
+        )
+    if not is_ours(current) and not adopt:
         return Plan(title, Action.REFUSE, current=current)
     if current.strip() == wanted.strip():
         return Plan(title, Action.SKIP, current=current, text=wanted)
@@ -183,21 +230,137 @@ def plan_page(
         delta=len(wanted) - len(current),
         text=wanted,
         current=current,
+        adopted=not is_ours(current),
     )
 
 
-def credentials(username: str | None = None) -> tuple[str | None, str | None]:
-    """The account to edit as, from the command line or the environment.
+def credentials_home() -> Path:
+    """Where a credentials file is looked for when nobody names one.
+
+    Under the user's own data directory, never under the project. A secret
+    inside a working tree is a secret one ``git add -A`` from being published,
+    and a published password cannot be unpublished -- the wiki keeps history and
+    so does every clone.
+    """
+    if os.name == "nt":
+        base = os.environ.get("LOCALAPPDATA") or str(Path.home() / "AppData/Local")
+        return Path(base) / "IdleonWikiBot" / CREDENTIALS
+    base = os.environ.get("XDG_CONFIG_HOME") or str(Path.home() / ".config")
+    return Path(base) / "idleonwikibot" / CREDENTIALS
+
+
+def check_safe(path: Path) -> None:
+    """Refuse a credentials file kept somewhere a secret escapes from.
+
+    Two refusals:
+
+    - **inside a git working tree.** The file itself may be listed in
+      `.gitignore` today; the rule a person keeps is not the rule the next
+      ``git add -A`` follows, and this project's own history holds 49 builds to
+      show that a file committed once stays. A ``.git`` that is a *file* counts,
+      so a worktree is caught as well as a clone.
+    - **readable by more than its owner**, where the platform says so in the
+      mode bits. Windows does not use them -- `stat` reports 666 for every
+      writable file there -- so the check is skipped rather than faked, and the
+      first refusal still applies.
+
+    Raises:
+        CredentialsProblem: Naming the file and the rule, never its contents.
+    """
+    resolved = path.resolve()
+    for folder in resolved.parents:
+        if (folder / ".git").exists():
+            raise CredentialsProblem(
+                f"{path} is inside the git working tree at {folder}, where a "
+                f"password is one `git add` from being published.\n"
+                f"Keep it at {credentials_home()} instead."
+            )
+    if os.name == "nt":
+        return
+    mode = resolved.stat().st_mode & 0o777
+    if mode & 0o077:
+        raise CredentialsProblem(
+            f"{path} is readable by more than its owner ({mode:03o}).\n"
+            f"    chmod 600 {path}"
+        )
+
+
+def read_credentials(path: Path) -> tuple[str | None, str | None]:
+    """The account one file holds, checked before it is opened.
+
+    The file is TOML, and either shape reads::
+
+        username = "TheBot@upload"
+        password = "..."
+
+    or the same two keys under a ``[wiki]`` table, so a file that also holds
+    something else has somewhere to put it.
+
+    A **bot password** from the wiki's own ``Special:BotPasswords`` belongs
+    here rather than an account's real one: it is scoped to editing, it is
+    revocable on its own, and losing it does not lose the account.
+
+    Raises:
+        CredentialsProblem: If the file is missing, kept somewhere unsafe, or
+            not readable as TOML. Nothing it holds reaches the message.
+    """
+    if not path.is_file():
+        raise CredentialsProblem(f"no credentials file at {path}")
+    check_safe(path)
+    try:
+        found = tomllib.loads(path.read_text(encoding="utf-8"))
+    except tomllib.TOMLDecodeError as error:
+        raise CredentialsProblem(
+            f"{path} is not readable as TOML (at line {getattr(error, 'lineno', '?')})"
+        ) from None
+    wiki = found.get("wiki", found)
+    if not isinstance(wiki, dict):
+        raise CredentialsProblem(f"{path}: `wiki` is not a table")
+    return (
+        str(wiki.get("username") or "") or None,
+        str(wiki.get("password") or "") or None,
+    )
+
+
+def credentials(
+    username: str | None = None, path: Path | None = None
+) -> tuple[str | None, str | None]:
+    """The account to edit as, from the command line, the environment or a file.
+
+    **A file named outright wins.** A run that says which file it means has said
+    which account it means, and quietly preferring a stale environment variable
+    would edit the wiki as somebody else.
+
+    Otherwise the environment answers, per field, and the default file fills
+    whichever half it left empty -- so a machine with `IDLEON_WIKI_PASSWORD`
+    set behaves exactly as it did before this existed, and CI is untouched.
+
+    Args:
+        username: From the command line. Only ever the name; there is no
+            argument that carries a password, and there will not be one --
+            a command line is in the shell's history and in `ps`.
+        path: A credentials file named by the run.
 
     Returns:
-        The username and password, either of which is None when nobody has
-        said. **Neither is ever written down or printed** -- the caller reports
-        which is missing by name, not by value.
+        The username and password, either of which is None when nobody said.
+        **Neither is ever written down or printed** -- a caller reports which
+        one is missing by name, not by value.
+
+    Raises:
+        CredentialsProblem: If a file was named and cannot be used.
     """
-    return (
-        username or os.environ.get(USER_VAR) or None,
-        os.environ.get(PASSWORD_VAR) or None,
-    )
+    if path is not None:
+        file_user, file_password = read_credentials(path)
+        return username or file_user, file_password
+
+    found_user = username or os.environ.get(USER_VAR) or None
+    found_password = os.environ.get(PASSWORD_VAR) or None
+    named = os.environ.get(CREDENTIALS_VAR)
+    default = Path(named) if named else credentials_home()
+    if not default.is_file():
+        return found_user, found_password
+    file_user, file_password = read_credentials(default)
+    return found_user or file_user, found_password or file_password
 
 
 def write_manifest(root: Path, version: str, run: Run) -> Path:
@@ -205,6 +368,12 @@ def write_manifest(root: Path, version: str, run: Run) -> Path:
 
     Read back only to answer *what did we put there*. Nothing decides whether a
     page may be edited from this file: that is the marker's job, on the page.
+
+    Args:
+        root: The tree the run walked, so **one record per tree**. A single
+            manifest at the top would mean an upload of the changelog erased
+            the record of the entity pages, which is a record answering the
+            wrong question rather than a record that is merely stale.
     """
     path = root / MANIFEST
     payload = {
@@ -232,6 +401,10 @@ def last_sent(root: Path, title: str) -> str | None:
     A title is a filename here as it is everywhere else in the export, so a
     title the export refused to file is a title with no record either -- which
     reads as "never sent", and is true.
+
+    **A slash in a title is a directory**, which is what MediaWiki means by one:
+    `Changelog/1.20a/Items` is a subpage of a subpage. The record tree therefore
+    has the shape the wiki has, and one record can never shadow another.
     """
     path = sent_root(root) / f"{title}.txt"
     if not path.is_file():
@@ -241,9 +414,9 @@ def last_sent(root: Path, title: str) -> str | None:
 
 def record_sent(root: Path, title: str, text: str) -> None:
     """Keep what was just sent, so the next run knows it has not moved."""
-    folder = sent_root(root)
-    folder.mkdir(parents=True, exist_ok=True)
-    (folder / f"{title}.txt").write_text(text, encoding="utf-8", newline="\n")
+    path = sent_root(root) / f"{title}.txt"
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(text, encoding="utf-8", newline="\n")
 
 
 def omitted_pages(root: Path) -> dict[str, str]:

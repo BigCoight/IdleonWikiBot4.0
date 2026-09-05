@@ -7,9 +7,11 @@ output beside a 3.0 export of the same pages and says how many are the same and
 why the rest are not; ``wiki-upload`` puts them on the wiki, and does not
 unless it is told to.
 
-**The upload is never the default.** It prints what it would do and stops, and
-the run that actually writes says so on the command line. The wiki is public and
-an edit is not something anybody undoes in bulk.
+**The upload is never the default, and it asks twice.** It prints what it would
+do and stops; the run that actually writes says so on the command line; and then
+it says out loud what it is about to publish and waits for a yes. The wiki is
+public and an edit is not something anybody undoes in bulk, so the second
+question is asked once the count is known rather than before it.
 
 **The count is the point.** A page that is "close" to the reference is a page
 nobody can check, so the comparison reports how many are identical byte for byte,
@@ -30,7 +32,13 @@ from idleonwikibot.core.cli.common import (
     add_exported_root,
     fail,
 )
-from idleonwikibot.core.cli.resolve import NotExtracted, add_version, sections_for
+from idleonwikibot.core.cli.resolve import (
+    NotExtracted,
+    Resolution,
+    add_version,
+    resolve,
+    sections_for,
+)
 from idleonwikibot.core.diff.subjects import UNRESOLVED, Names
 from idleonwikibot.core.store.archive import Archive, MissingArtefact
 from idleonwikibot.core.store.rederive import CannotRederive, rederive_pair
@@ -131,11 +139,48 @@ def add_parser(subcommands: argparse._SubParsersAction[argparse.ArgumentParser])
         required=True,
         help="The wiki's api.php, e.g. https://idleon.wiki/api.php.",
     )
-    send.add_argument("--only", help="Just this repository's pages.")
+    send.add_argument(
+        "--tree",
+        choices=[Tree.REPO.value, Tree.CHANGES.value],
+        default=Tree.REPO.value,
+        help="Which written pages to send: `repo` for the entity pages that "
+        "`wiki` writes, `changes` for the changelog that `wiki-changes` writes.",
+    )
+    send.add_argument(
+        "--only",
+        help="Narrow the run to one name: a directory, a written file, or a "
+        "page. Under `--tree changes` those are the category (`Item`), the "
+        "repository (`SpecificItemRepo`) and the page (`Items`), and any of "
+        "the three is accepted.",
+    )
     send.add_argument(
         "--username",
-        help=f"The wiki account. Defaults to ${upload.USER_VAR}. The password "
-        f"is read from ${upload.PASSWORD_VAR} and is never printed or stored.",
+        help=f"The wiki account. Defaults to ${upload.USER_VAR}, then to the "
+        f"credentials file. There is no argument that carries a password.",
+    )
+    send.add_argument(
+        "--credentials",
+        type=Path,
+        # The resolved default is deliberately not written in: the help text
+        # is what `commands --write` puts in the committed docs, and this one
+        # is a path under whoever's home directory ran it.
+        help=f"A TOML file holding `username` and `password`. Defaults to "
+        f"${upload.CREDENTIALS_VAR}, then to `{upload.CREDENTIALS}` under the "
+        f"user's own config directory. Refused if it sits inside a git working "
+        f"tree. A bot password from the wiki's Special:BotPasswords belongs "
+        f"here, not a real one.",
+    )
+    send.add_argument(
+        "--adopt",
+        action="store_true",
+        help="Overwrite pages that exist without the generated marker, taking "
+        "them over. Off by default: a page this project did not write is "
+        "left alone and reported.",
+    )
+    send.add_argument(
+        "--yes",
+        action="store_true",
+        help="Answer the confirmation. For a run with nobody watching it.",
     )
     send.add_argument(
         "--upload",
@@ -185,7 +230,7 @@ def run_wiki(args: argparse.Namespace) -> int:
     return 0
 
 
-def _names_for(label: str) -> Names:
+def _names_for(label: str, sections_root: Path) -> Names:
     """The repositories a changelog resolves its ids against, if this build has them.
 
     A drop's ``CardsZ27`` is `Glowfish Card` to a reader, and only a built
@@ -195,7 +240,7 @@ def _names_for(label: str) -> Names:
     no page at all.
     """
     try:
-        return Source.for_version(Version(label))
+        return Source.for_version(Version(label, sections_root))
     except FileNotFoundError:
         print(
             f"  {label} has no extracted sections, so a drop names the item's id "
@@ -232,7 +277,8 @@ def run_wiki_changes(args: argparse.Namespace) -> int:
 
     report = build_changelog(old, new, mode=mode)
     root = folder_of(args.exported_root / new.label, Tree.CHANGES)
-    names = _names_for(new.label)
+    changes.write_pair(root, old.label, new.label, mode)
+    names = _names_for(new.label, args.sections_root)
     written = []
     for where, text in changes.pages(report.pages(value_limit=None, names=names)):
         path = root / f"{where}.txt"
@@ -348,33 +394,139 @@ def _written_pages(
             caller that did not say which one it wanted could only guess what
             to call what it found.
         version: The build the pages were written from.
-        only: Walk just this repository's directory, by name.
+        only: One directory, one file, or one page -- **whichever a person
+            would type**. The three disagree: under :attr:`Tree.CHANGES` the
+            directory is a category (`Item`), the file is the repository
+            (`SpecificItemRepo`) and the page is neither (`Items`). Asking for
+            one name and getting nothing back, because the tree files things
+            under a name the wiki never shows, is a refusal about our own
+            filing convention.
     """
     found: list[tuple[str, str]] = []
     for folder in sorted((root / tree.value).iterdir()):
-        if not folder.is_dir() or (only and folder.name != only):
+        if not folder.is_dir():
             continue
         for path in sorted(folder.rglob("*.txt")):
-            text = path.read_text(encoding="utf-8")
-            found.append((title_of(tree, path, version), text))
+            title = title_of(tree, path, version)
+            if only and only not in (
+                folder.name,
+                path.stem,
+                title.rpartition("/")[2],
+            ):
+                continue
+            found.append((title, path.read_text(encoding="utf-8")))
     return found
 
 
-def run_wiki_upload(args: argparse.Namespace) -> int:
+def _upload_label(args: argparse.Namespace, tree: Tree) -> Resolution:
+    """Which build the run is uploading, asked the way this tree allows.
+
+    An entity page is written *from* a build's extracted sections, so
+    :func:`sections_for` is the right question and its refusal is a real one.
+    A changelog page is not: it is written from two archived captures, and a
+    pair re-derived from the archive need never have been extracted at all.
+    Asking for sections there would refuse to upload pages that exist.
+    """
+    archive = Archive(args.archive_root)
+    if tree is Tree.CHANGES:
+        _found, resolved = resolve(archive, args.version)
+        return resolved
+    _directory, resolved = sections_for(archive, args.version, args.sections_root)
+    return resolved
+
+
+def _confirmed(question: str) -> bool:
+    """Say what is about to be published, and take anything but yes for no.
+
+    ``--upload`` says the run is not a dry run. This asks whether the person who
+    typed it still means it **now that the plan is on the screen and the count
+    is known** -- which is the moment the two differ, because a run that was
+    going to write three pages and turns out to be writing forty is a different
+    decision.
+
+    A run with nothing attached to its input -- cron, a pipe, a captured
+    stdin -- cannot answer, and an unanswered question about a public edit is a
+    no. ``--yes`` is how such a run says it meant to be unattended. An
+    interrupt at the prompt is a no for the same reason: somebody watching the
+    plan scroll past and reaching for Ctrl-C has answered.
+    """
+    print()
+    print(question)
     try:
-        _directory, resolved = sections_for(
-            Archive(args.archive_root), args.version, args.sections_root
+        answer = input("Confirm [y/N] ").strip().lower()
+    except (EOFError, OSError, KeyboardInterrupt):
+        print()
+        print("no answer; pass --yes for a run with nobody watching it")
+        return False
+    return answer in ("y", "yes")
+
+
+def _about_to_write(
+    run: upload.Run, tree: Tree, tree_root: Path, label: str
+) -> str:
+    """The one sentence the confirmation is answered against.
+
+    Counts what would actually be **written**, not what was considered: a run
+    over forty pages that finds two of them changed is uploading two, and a
+    question saying forty is a question about the wrong thing.
+    """
+    writing = [
+        one
+        for one in run.plans
+        if one.action in (upload.Action.CREATE, upload.Action.EDIT)
+    ]
+    taken = sum(1 for one in writing if one.adopted)
+    if tree is Tree.CHANGES:
+        pair = changes.read_pair(tree_root)
+        about = (
+            f"the changes between {pair[0]} and {pair[1]}"
+            if pair
+            else f"{label}'s changes"
         )
+        where = f"under Changelog/{label}"
+    else:
+        about = f"{label}'s pages"
+        where = "to the wiki"
+    counted = f"{len(writing)} page" + ("" if len(writing) == 1 else "s")
+    said = f"This will upload {about} as {counted} {where}."
+    if taken:
+        # Its own sentence rather than a second number in the first: somebody
+        # about to take over a page they did not write should read that, not
+        # infer it.
+        carries = "carries" if taken == 1 else "carry"
+        said += (
+            f"\n{taken} of them {carries} no generated marker and would be "
+            f"taken over, because --adopt was given."
+        )
+    return said
+
+
+def run_wiki_upload(args: argparse.Namespace) -> int:
+    tree = Tree(args.tree)
+    try:
+        resolved = _upload_label(args, tree)
     except (MissingArtefact, NotExtracted) as error:
         return fail(error)
 
     root = root_of(args.exported_root / resolved.label)
-    if not (root / Tree.REPO.value).is_dir():
-        return fail(f"nothing written at {root / Tree.REPO.value}; run `wiki` first")
+    tree_root = root / tree.value
+    if not tree_root.is_dir():
+        wrote = "wiki" if tree is Tree.REPO else "wiki-changes"
+        return fail(f"nothing written at {tree_root}; run `{wrote}` first")
 
-    pages = _written_pages(root, Tree.REPO, resolved.label, args.only)
+    pages = _written_pages(root, tree, resolved.label, args.only)
+    hub = changes.hub_title(resolved.label) if tree is Tree.CHANGES else ""
+    if hub:
+        # First, so a `--limit` run still creates the index its pages are
+        # reached through. It is written once and never edited: the page is one
+        # template call taking the version, and the template finds the version's
+        # subpages itself.
+        pages.insert(0, (hub, changes.hub_text(resolved.label)))
     if args.limit:
         pages = pages[: args.limit]
+    if not pages:
+        narrowed = f" matching {args.only!r}" if args.only else ""
+        return fail(f"no pages under {tree_root}{narrowed}")
 
     wiki = Wiki(args.api)
     run = upload.Run()
@@ -393,7 +545,14 @@ def run_wiki_upload(args: argparse.Namespace) -> int:
             )
             run.plans.append(
                 upload.plan_page(
-                    title, text, current, resolved.label, sent=sent, omitted=why
+                    title,
+                    text,
+                    current,
+                    resolved.label,
+                    sent=sent,
+                    omitted=why,
+                    adopt=args.adopt,
+                    create_only=title == hub,
                 )
             )
     except WikiError as error:
@@ -403,14 +562,32 @@ def run_wiki_upload(args: argparse.Namespace) -> int:
     if not args.upload:
         print()
         print("dry run -- nothing was sent. Pass --upload to write these pages.")
-        upload.write_manifest(root, resolved.label, run)
+        upload.write_manifest(tree_root, resolved.label, run)
         return 0
 
-    username, password = upload.credentials(args.username)
+    if not args.yes and not _confirmed(
+        _about_to_write(run, tree, tree_root, resolved.label)
+    ):
+        print("cancelled -- nothing was sent.")
+        # One rather than `fail`'s two: nothing went wrong. A person was asked
+        # and said no, and a script wrapping this can tell that apart from a
+        # wiki that would not answer.
+        return 1
+
+    try:
+        username, password = upload.credentials(args.username, args.credentials)
+    except upload.CredentialsProblem as error:
+        return fail(error)
     if not username:
-        return fail(f"no wiki account: pass --username or set ${upload.USER_VAR}")
+        return fail(
+            f"no wiki account: pass --username, set ${upload.USER_VAR}, or put "
+            f"`username` in {args.credentials or upload.credentials_home()}"
+        )
     if not password:
-        return fail(f"no wiki password: set ${upload.PASSWORD_VAR}")
+        return fail(
+            f"no wiki password: set ${upload.PASSWORD_VAR}, or put `password` "
+            f"in {args.credentials or upload.credentials_home()}"
+        )
 
     try:
         wiki.log_in(username, password)
@@ -424,11 +601,11 @@ def run_wiki_upload(args: argparse.Namespace) -> int:
         # A failure stops the run rather than carrying on: the next page is not
         # more likely to work, and half an upload is the state nobody can reason
         # about afterwards.
-        upload.write_manifest(root, resolved.label, run)
+        upload.write_manifest(tree_root, resolved.label, run)
         return fail(error)
 
     run.uploaded = True
-    print(f"written to {upload.write_manifest(root, resolved.label, run)}")
+    print(f"written to {upload.write_manifest(tree_root, resolved.label, run)}")
     return 0
 
 
@@ -442,6 +619,8 @@ def _print_plan(run: upload.Run, show_diff: bool) -> None:
         print(f"{plan.action:8} {plan.title}{size}")
         if plan.action is upload.Action.REFUSE:
             print("         page exists and is not marked as generated -- left alone")
+        if plan.adopted:
+            print("         page exists without the marker -- taken over by --adopt")
         if show_diff and plan.action is upload.Action.EDIT:
             for line in unified_diff(
                 plan.current.splitlines(),

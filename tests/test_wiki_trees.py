@@ -93,7 +93,10 @@ class TestTheUploaderIsToldWhichTreeItWalks:
             ]
         )
         manifest = json.loads(
-            (trees.root_of(written / VERSION) / upload.MANIFEST).read_text(
+            (
+            trees.folder_of(written / VERSION, trees.Tree.REPO)
+            / upload.MANIFEST
+        ).read_text(
                 encoding="utf-8"
             )
         )

@@ -894,10 +894,15 @@ def _heading_words(body: Any, style: RowStyle) -> frozenset[str]:
     Both, because the heading falls back from one to the other and the wiki's
     heading carries only the first. A field repeating either of them says
     nothing a reader has not just read, however deep in the row it sits.
+
+    Gathered as a tuple and filtered afterwards, never put in a set first: an
+    **archived** row is whatever shape its capture wrote, and a field a model
+    now calls a name was a list of them in some earlier format. Hashing it to
+    find out crashes the changelog over a value it was about to discard.
     """
     if not isinstance(body, dict):
         return frozenset()
-    said = {body.get(style.title_field), body.get(style.key_field)}
+    said = (body.get(style.title_field), body.get(style.key_field))
     return frozenset(one for one in said if isinstance(one, str) and one)
 
 

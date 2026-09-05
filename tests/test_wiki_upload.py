@@ -209,7 +209,10 @@ def test_a_dry_run_records_what_it_would_have_written(
         ]
     )
     manifest = json.loads(
-        (trees.root_of(written / VERSION) / upload.MANIFEST).read_text(
+        (
+            trees.folder_of(written / VERSION, trees.Tree.REPO)
+            / upload.MANIFEST
+        ).read_text(
             encoding="utf-8"
         )
     )
@@ -226,13 +229,339 @@ class _Resolved:
         return None
 
 
-def test_no_credential_is_held_in_this_repository() -> None:
-    # Both are read from the environment at the moment of use. A default here
-    # is a value somebody else picks up by cloning.
+def test_no_credential_is_held_in_this_repository(
+    monkeypatch: pytest.MonkeyPatch, tmp_path: Path
+) -> None:
+    # Read at the moment of use, from somewhere outside the clone. A default
+    # here is a value somebody else picks up by cloning.
     source = Path(upload.__file__).read_text(encoding="utf-8")
     assert "IDLEON_WIKI_PASSWORD" in source
-    username, password = upload.credentials()
-    assert (username, password) == (None, None) or isinstance(username, str)
+    # The developer's own file is not this test's business to open, so the
+    # search is pointed at an empty directory first.
+    monkeypatch.delenv(upload.CREDENTIALS_VAR, raising=False)
+    monkeypatch.delenv(upload.USER_VAR, raising=False)
+    monkeypatch.delenv(upload.PASSWORD_VAR, raising=False)
+    monkeypatch.setattr(upload, "credentials_home", lambda: tmp_path / "nothing.toml")
+    assert upload.credentials() == (None, None)
+
+
+class _Wrote:
+    """Stands in for the wiki, and remembers what was put on it."""
+
+    def __init__(self) -> None:
+        self.logged_in: str = ""
+        self.edits: list[str] = []
+
+    def read(self, title: str) -> str | None:
+        return None
+
+    def log_in(self, username: str, password: str) -> None:
+        self.logged_in = username
+
+    def edit(self, title: str, text: str, summary: str) -> None:
+        self.edits.append(title)
+
+
+@pytest.fixture
+def changelog_written(tmp_path: Path) -> Path:
+    """A written changelog tree, as `wiki-changes` leaves one."""
+    root = trees.folder_of(tmp_path / VERSION, trees.Tree.CHANGES)
+    (root / "Enemies").mkdir(parents=True)
+    (root / "Enemies" / "MonsterRepo.txt").write_text("m", encoding="utf-8")
+    (root / "Item").mkdir(parents=True)
+    (root / "Item" / "SpecificItemRepo.txt").write_text("i", encoding="utf-8")
+    changes.write_pair(root, "1.20b", VERSION, "at the time")
+    return tmp_path
+
+
+def _changes_run(
+    monkeypatch: pytest.MonkeyPatch, wiki: object, root: Path, *rest: str
+) -> int:
+    monkeypatch.setattr("idleonwikibot.core.cli.wiki.Wiki", lambda api: wiki)
+    monkeypatch.setattr(
+        "idleonwikibot.core.cli.wiki.resolve",
+        lambda archive, version: (None, _Resolved()),
+    )
+    return main(
+        [
+            "wiki-upload",
+            "--tree",
+            "changes",
+            "--api",
+            "https://example.invalid/api.php",
+            "--exported-root",
+            str(root),
+            *rest,
+        ]
+    )
+
+
+class TestUploadingTheChangelog:
+    """`--tree changes`: the pages `wiki-changes` writes, and their hub."""
+
+    def test_the_hub_goes_first_so_a_limited_run_still_creates_it(
+        self, changelog_written: Path, monkeypatch: pytest.MonkeyPatch
+    ) -> None:
+        never = _NeverAsked()
+        assert _changes_run(monkeypatch, never, changelog_written) == 0
+        assert never.read_titles == [
+            f"Changelog/{VERSION}",
+            f"Changelog/{VERSION}/Monster",
+            f"Changelog/{VERSION}/Items",
+        ]
+
+    def test_only_takes_the_page_the_wiki_shows(
+        self, changelog_written: Path, monkeypatch: pytest.MonkeyPatch
+    ) -> None:
+        # `Items` is the page. The file is `SpecificItemRepo.txt` and the
+        # directory is `Item`, and neither is what a reader would ask for.
+        never = _NeverAsked()
+        assert _changes_run(monkeypatch, never, changelog_written, "--only", "Items") == 0
+        assert never.read_titles == [
+            f"Changelog/{VERSION}",
+            f"Changelog/{VERSION}/Items",
+        ]
+
+    def test_only_also_takes_the_category(
+        self, changelog_written: Path, monkeypatch: pytest.MonkeyPatch
+    ) -> None:
+        never = _NeverAsked()
+        assert (
+            _changes_run(monkeypatch, never, changelog_written, "--only", "Enemies") == 0
+        )
+        assert never.read_titles == [
+            f"Changelog/{VERSION}",
+            f"Changelog/{VERSION}/Monster",
+        ]
+
+    def test_a_tree_nothing_wrote_says_which_command_writes_it(
+        self, tmp_path: Path, monkeypatch: pytest.MonkeyPatch, capsys: Any
+    ) -> None:
+        assert _changes_run(monkeypatch, _NeverAsked(), tmp_path) == 2
+        assert "wiki-changes" in capsys.readouterr().err
+
+
+class TestTheConfirmation:
+    """`--upload` says it is not a dry run; this asks whether that is still true."""
+
+    def test_an_unanswered_question_is_a_no(
+        self,
+        written: Path,
+        monkeypatch: pytest.MonkeyPatch,
+        capsys: pytest.CaptureFixture[str],
+    ) -> None:
+        # Cron, a pipe, a captured stdin. `_NeverAsked.edit` raises, so a run
+        # that carried on regardless fails here rather than silently.
+        def unanswerable(prompt: str = "") -> str:
+            raise EOFError
+
+        monkeypatch.setattr("builtins.input", unanswerable)
+        monkeypatch.setattr(
+            "idleonwikibot.core.cli.wiki.Wiki", lambda api: _NeverAsked()
+        )
+        monkeypatch.setattr(
+            "idleonwikibot.core.cli.wiki.sections_for",
+            lambda archive, version, root: (written, _Resolved()),
+        )
+        code = main(
+            [
+                "wiki-upload",
+                "--api",
+                "https://example.invalid/api.php",
+                "--exported-root",
+                str(written),
+                "--upload",
+            ]
+        )
+        assert code == 1
+        assert "cancelled" in capsys.readouterr().out
+
+    def test_it_says_which_pair_it_is_about_to_publish(
+        self, changelog_written: Path, monkeypatch: pytest.MonkeyPatch
+    ) -> None:
+        asked: list[str] = []
+
+        def answer_no(prompt: str = "") -> str:
+            asked.append(prompt)
+            return "n"
+
+        monkeypatch.setattr("builtins.input", answer_no)
+        wrote = _Wrote()
+        code = _changes_run(monkeypatch, wrote, changelog_written, "--upload")
+        assert code == 1
+        assert wrote.edits == []
+        assert asked == ["Confirm [y/N] "]
+
+    def test_yes_given_on_the_command_line_is_not_asked_again(
+        self,
+        written: Path,
+        monkeypatch: pytest.MonkeyPatch,
+    ) -> None:
+        def never(prompt: str = "") -> str:
+            raise AssertionError("--yes still asked")
+
+        wrote = _Wrote()
+        monkeypatch.setattr("builtins.input", never)
+        monkeypatch.setattr("idleonwikibot.core.cli.wiki.Wiki", lambda api: wrote)
+        monkeypatch.setattr(
+            "idleonwikibot.core.cli.wiki.sections_for",
+            lambda archive, version, root: (written, _Resolved()),
+        )
+        monkeypatch.setenv(upload.USER_VAR, "Bot@upload")
+        monkeypatch.setenv(upload.PASSWORD_VAR, "not printed")
+        code = main(
+            [
+                "wiki-upload",
+                "--api",
+                "https://example.invalid/api.php",
+                "--exported-root",
+                str(written),
+                "--upload",
+                "--yes",
+            ]
+        )
+        assert code == 0
+        assert wrote.logged_in == "Bot@upload"
+        assert wrote.edits == ["Amarok"]
+
+
+class TestTheHubPage:
+    """`Changelog/<version>` -- the page a version's changelog hangs under."""
+
+    def test_it_is_one_template_call(self) -> None:
+        # The live `Changelog/1.19` is exactly this. The template asks
+        # `Special:PrefixIndex` for the version's subpages itself, so nothing
+        # here enumerates them and a page written later needs no edit.
+        assert changes.hub_text("1.19") == "{{Patchnote/display|1.19}}\n"
+        assert changes.hub_title("1.19") == "Changelog/1.19"
+
+    def test_it_is_written_once_and_never_edited(self) -> None:
+        # A hub that exists says what this one would say. Editing it could only
+        # ever undo an improvement somebody made to it.
+        plan = upload.plan_page(
+            "Changelog/1.19",
+            changes.hub_text("1.19"),
+            "something a person wrote",
+            "1.19",
+            create_only=True,
+        )
+        assert plan.action is upload.Action.SKIP
+
+    def test_a_hub_that_is_not_there_is_still_created(self) -> None:
+        plan = upload.plan_page(
+            "Changelog/1.19", changes.hub_text("1.19"), None, "1.19", create_only=True
+        )
+        assert plan.action is upload.Action.CREATE
+
+
+class TestWhichPairAPageIsOf:
+    """A changelog page is titled with the newer build alone."""
+
+    def test_the_tree_records_what_it_was_compared_against(
+        self, tmp_path: Path
+    ) -> None:
+        changes.write_pair(tmp_path, "1.19", "1.20a", "at the time")
+        assert changes.read_pair(tmp_path) == ("1.19", "1.20a")
+
+    def test_a_tree_with_no_record_says_so_rather_than_guessing(
+        self, tmp_path: Path
+    ) -> None:
+        # A confirmation naming the wrong build is worse than one naming only
+        # the version it writes to.
+        assert changes.read_pair(tmp_path) is None
+
+
+class TestTakingOverAPageWeDidNotWrite:
+    """`--adopt`: the refusal stands unless a run asks for it by name."""
+
+    def test_it_is_refused_by_default(self) -> None:
+        plan = upload.plan_page("Amarok", "new", "theirs", VERSION)
+        assert plan.action is upload.Action.REFUSE
+
+    def test_adopting_edits_it_and_records_that_it_did(self) -> None:
+        plan = upload.plan_page("Amarok", "new", "theirs", VERSION, adopt=True)
+        assert plan.action is upload.Action.EDIT
+        assert plan.adopted is True
+
+    def test_editing_our_own_page_is_not_adopting_it(self) -> None:
+        ours = upload.wrap("old", VERSION)
+        plan = upload.plan_page("Amarok", "new", ours, VERSION, adopt=True)
+        assert plan.action is upload.Action.EDIT
+        assert plan.adopted is False
+
+
+class TestACredentialInAFile:
+    """Read at the moment of use, from a file that is checked before it is opened."""
+
+    def _file(self, tmp_path: Path, body: str) -> Path:
+        path = tmp_path / upload.CREDENTIALS
+        path.write_text(body, encoding="utf-8")
+        path.chmod(0o600)
+        return path
+
+    def test_either_shape_of_the_file_reads(self, tmp_path: Path) -> None:
+        flat = self._file(tmp_path, 'username = "Bot@upload"\npassword = "s"\n')
+        assert upload.read_credentials(flat) == ("Bot@upload", "s")
+        table = self._file(
+            tmp_path, '[wiki]\nusername = "Bot@upload"\npassword = "s"\n'
+        )
+        assert upload.read_credentials(table) == ("Bot@upload", "s")
+
+    def test_a_file_inside_a_git_tree_is_refused(self, tmp_path: Path) -> None:
+        # One `git add -A` from being public, and a published password cannot be
+        # unpublished.
+        (tmp_path / "clone" / ".git").mkdir(parents=True)
+        path = tmp_path / "clone" / upload.CREDENTIALS
+        path.write_text('username = "a"\npassword = "b"\n', encoding="utf-8")
+        with pytest.raises(upload.CredentialsProblem, match="git working tree"):
+            upload.read_credentials(path)
+
+    def test_a_file_that_is_not_there_is_named_rather_than_ignored(
+        self, tmp_path: Path
+    ) -> None:
+        with pytest.raises(upload.CredentialsProblem):
+            upload.read_credentials(tmp_path / "absent.toml")
+
+    def test_nothing_it_holds_reaches_the_message(self, tmp_path: Path) -> None:
+        path = self._file(tmp_path, 'password = "hunter2\n')
+        with pytest.raises(upload.CredentialsProblem) as raised:
+            upload.read_credentials(path)
+        assert "hunter2" not in str(raised.value)
+
+    def test_the_environment_still_wins(
+        self, tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+    ) -> None:
+        # A machine with the variables set behaves as it did before the file
+        # existed, so nothing in CI changes.
+        path = self._file(tmp_path, 'username = "File"\npassword = "file"\n')
+        monkeypatch.setenv(upload.CREDENTIALS_VAR, str(path))
+        monkeypatch.setenv(upload.USER_VAR, "Env")
+        monkeypatch.setenv(upload.PASSWORD_VAR, "env")
+        assert upload.credentials() == ("Env", "env")
+
+    def test_the_file_fills_whichever_half_the_environment_left_empty(
+        self, tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+    ) -> None:
+        path = self._file(tmp_path, 'username = "File"\npassword = "file"\n')
+        monkeypatch.setenv(upload.CREDENTIALS_VAR, str(path))
+        monkeypatch.setenv(upload.USER_VAR, "Env")
+        monkeypatch.delenv(upload.PASSWORD_VAR, raising=False)
+        assert upload.credentials() == ("Env", "file")
+
+    def test_a_file_named_outright_wins(
+        self, tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+    ) -> None:
+        # A run that says which file it means has said which account it means,
+        # and a stale variable would edit the wiki as somebody else.
+        path = self._file(tmp_path, 'username = "File"\npassword = "file"\n')
+        monkeypatch.setenv(upload.USER_VAR, "Env")
+        monkeypatch.setenv(upload.PASSWORD_VAR, "env")
+        assert upload.credentials(path=path) == ("File", "file")
+
+    def test_the_default_lives_outside_the_project(self) -> None:
+        home = upload.credentials_home()
+        assert home.name == upload.CREDENTIALS
+        assert Path(upload.__file__).parents[3] not in home.parents
 
 
 class TestWhatIsNotForTheWiki:
@@ -294,6 +623,15 @@ class TestOnlySendingWhatChanged:
         assert upload.last_sent(root, "Amarok") is None
         upload.record_sent(root, "Amarok", "what was sent")
         assert upload.last_sent(root, "Amarok") == "what was sent"
+
+    def test_a_title_with_slashes_records_as_the_subpage_it_is(
+        self, tmp_path: Path
+    ) -> None:
+        # `Changelog/1.20a/Items` is a subpage of a subpage, and the record
+        # tree takes the shape the wiki has.
+        root = trees.root_of(tmp_path / VERSION)
+        upload.record_sent(root, f"Changelog/{VERSION}/Items", "sent")
+        assert upload.last_sent(root, f"Changelog/{VERSION}/Items") == "sent"
 
     def test_a_page_somebody_else_maintains_is_still_refused(self, tmp_path: Path) -> None:
         # The record answers "have we sent this", never "may we edit this".

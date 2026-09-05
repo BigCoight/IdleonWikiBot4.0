@@ -461,6 +461,22 @@ def test_a_nested_field_that_repeats_the_heading_is_not_written() -> None:
     assert [one.label for one in held.inside] == ["Other"]
 
 
+def test_a_heading_field_holding_a_list_does_not_crash_the_page() -> None:
+    # An archived row is whatever shape its capture wrote, and a field a model
+    # now calls a name was a list of them in an earlier format. `--at-the-time`
+    # over 1.19 -> 1.20a raised `unhashable type: 'list'` on one, killing the
+    # whole run over a value it was about to discard.
+    style = style_of_model(_Headed, "Headed")
+    lines, _ = changelog._new_fields(
+        {"name": ["Verminous", "Verminous Jr"], "held": {"other": "kept"}},
+        style,
+        limit=None,
+    )
+    # `name` is the field the row is headed by, so it is not written again --
+    # which is the point: the run gets that far instead of dying on the way.
+    assert [one.label for one in lines] == ["Held"]
+
+
 def test_an_internal_name_is_never_written() -> None:
     # An address rather than a fact. Where it is the row's key the heading
     # carries it; where it is nested, the same object carries the name a reader
