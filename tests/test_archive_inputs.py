@@ -15,7 +15,6 @@ from pathlib import Path
 import pytest
 
 from idleonwikibot.core.cli.resolve import sections_for
-from idleonwikibot.core.derivation import deriving, extracting
 from idleonwikibot.core.diff.assets import diff_assets
 from idleonwikibot.core.export.images import (
     INDEX,
@@ -34,7 +33,6 @@ from idleonwikibot.core.store.blobs import BlobMismatch, ImageCache, digest_of
 from idleonwikibot.core.store.capture import GameInputs, capture
 from idleonwikibot.core.store.entry import Artefact, VersionEntry
 from idleonwikibot.core.store.rederive import (
-    DERIVATION,
     STAMP,
     CannotRederive,
     rederive,
@@ -42,6 +40,7 @@ from idleonwikibot.core.store.rederive import (
 )
 from idleonwikibot.core.store.release import (
     ReleaseError,
+    format_version,
     next_version,
     read_fragment,
     read_versions,
@@ -770,29 +769,20 @@ def with_archived_bundle(tmp_path: Path) -> tuple[Archive, VersionEntry]:
     )
 
 
-def cached_rederivation(
-    work: Path, made_by: VersionEntry | None, derived_by: str | None = ""
-) -> None:
+def cached_rederivation(work: Path, made_by: VersionEntry | None) -> None:
     """Four artefacts in the cache, stamped by `made_by` or by nothing.
 
     Their contents are empty on purpose. The question the hit test answers is
     which run wrote them, and a check that read them would be answering a
     different one.
-
-    Args:
-        derived_by: What deriving source to claim. ``""`` means this
-            checkout's, which is what a stamp written today holds; a string
-            claims some other; ``None`` records none at all, which is what every
-            stamp written before the fingerprint existed holds.
     """
     work.mkdir(parents=True, exist_ok=True)
     for artefact in Artefact:
         (work / artefact.filename).write_text("{}", encoding="utf-8")
     if made_by is not None:
-        recorded = dict(made_by.to_json())
-        if derived_by is not None:
-            recorded[DERIVATION] = derived_by or deriving()
-        (work / STAMP).write_text(json.dumps(recorded), encoding="utf-8")
+        (work / STAMP).write_text(
+            json.dumps(made_by.to_json()), encoding="utf-8"
+        )
 
 
 def at_counters(monkeypatch: pytest.MonkeyPatch, shape: int, renderer: int) -> None:
@@ -882,51 +872,6 @@ def test_a_cache_entry_this_code_made_is_served_without_rebuilding(
     assert not result.rebuilt
     assert built == []
     assert "already re-derived by format 6, renderer 2" in " ".join(said)
-
-
-def test_a_cache_entry_made_by_other_deriving_code_is_not_served(
-    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
-) -> None:
-    # Both counters are assigned at merge, so on a branch they say what `main`
-    # last said and every entry looks current. That is not a corner case: it
-    # published 25 pages of `Changelog/1.20` carrying data the branch had
-    # already fixed, including the 173 companions it had shown were 4.
-    at_counters(monkeypatch, shape=6, renderer=2)
-    built = without_the_pipeline(monkeypatch)
-    archive, entry = with_archived_bundle(tmp_path)
-    work = tmp_path / "cache" / entry.short_hash
-    cached_rederivation(
-        work,
-        replace(entry, format_version=6, renderer_version=2),
-        derived_by="0123456789ab",
-    )
-    said: list[str] = []
-
-    result = rederive(archive, entry, tmp_path / "cache", said.append)
-
-    assert result.rebuilt
-    assert built == [work]
-    assert "made by deriving code 0123456789ab" in " ".join(said)
-
-
-def test_a_stamp_written_before_the_fingerprint_is_not_served(
-    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
-) -> None:
-    # Unknown rather than current, the same way an unstamped entry is: assuming
-    # otherwise costs a reader a wrong number and assuming this way costs one
-    # rebuild, once.
-    at_counters(monkeypatch, shape=6, renderer=2)
-    built = without_the_pipeline(monkeypatch)
-    archive, entry = with_archived_bundle(tmp_path)
-    work = tmp_path / "cache" / entry.short_hash
-    cached_rederivation(
-        work, replace(entry, format_version=6, renderer_version=2), derived_by=None
-    )
-    said: list[str] = []
-
-    assert rederive(archive, entry, tmp_path / "cache", said.append).rebuilt
-    assert built == [work]
-    assert "(unrecorded)" in " ".join(said)
 
 
 def test_a_legacy_register_row_still_reads(tmp_path: Path) -> None:
@@ -1212,13 +1157,13 @@ def test_a_fragment_declaring_neither_moves_neither_counter(tmp_path: Path) -> N
 # a build is read at the shape today's code gives it
 
 
-def extracted_sections(directory: Path, derived_by: str | None) -> None:
-    """A directory of sections claiming to have been extracted by `derived_by`."""
+def extracted_sections(directory: Path, at_format: int | None) -> None:
+    """A directory of sections claiming to have been extracted at `at_format`."""
     directory.mkdir(parents=True, exist_ok=True)
     (directory / "Cards.json").write_text("{}", encoding="utf-8")
     recorded: dict[str, object] = {"extracted_as": directory.name, "source": "a bundle"}
-    if derived_by is not None:
-        recorded["derived_by"] = derived_by
+    if at_format is not None:
+        recorded["format_version"] = at_format
     (directory / MANIFEST).write_text(json.dumps(recorded), encoding="utf-8")
 
 
@@ -1249,7 +1194,7 @@ def test_sections_this_code_extracted_are_read_as_they_stand(
     registered(archive, entry)
     done = without_extracting(monkeypatch)
     root = tmp_path / "sections"
-    extracted_sections(root / entry.label, extracting())
+    extracted_sections(root / entry.label, format_version())
 
     directory, resolution = sections_for(archive, entry.label, root)
 
@@ -1258,32 +1203,32 @@ def test_sections_this_code_extracted_are_read_as_they_stand(
     assert done == []
 
 
-def test_sections_extracted_by_other_code_are_rebuilt_first(
+def test_sections_extracted_at_an_older_format_are_rebuilt_first(
     tmp_path: Path, monkeypatch: pytest.MonkeyPatch, capsys: pytest.CaptureFixture[str]
 ) -> None:
-    # A command that takes a version reads the build at the shape today's code
-    # gives it, even when that means re-extracting -- and says so before it
-    # starts, in the block a fallback is announced in.
+    # A command that takes a version reads the build at the current format,
+    # even when that means re-extracting -- and says so before it starts, in
+    # the block a fallback is announced in.
     archive, entry = with_archived_bundle(tmp_path)
     registered(archive, entry)
     done = without_extracting(monkeypatch)
     root = tmp_path / "sections"
-    extracted_sections(root / entry.label, "0123456789ab")
+    extracted_sections(root / entry.label, format_version() - 1)
 
     directory, _ = sections_for(archive, entry.label, root)
 
     assert directory == root / entry.label
     assert done == [root / entry.label]
     said = capsys.readouterr().err
-    assert "0123456789ab" in said
+    assert f"was extracted at format {format_version() - 1}" in said
     assert "Re-extracting" in said
 
 
 def test_sections_recording_nothing_are_rebuilt_first(
     tmp_path: Path, monkeypatch: pytest.MonkeyPatch, capsys: pytest.CaptureFixture[str]
 ) -> None:
-    # Every directory extracted before the fingerprint existed records nothing,
-    # and unknown is not current.
+    # Every directory extracted before the version was recorded records
+    # nothing, and unknown is not current.
     archive, entry = with_archived_bundle(tmp_path)
     registered(archive, entry)
     done = without_extracting(monkeypatch)
@@ -1293,7 +1238,7 @@ def test_sections_recording_nothing_are_rebuilt_first(
     sections_for(archive, entry.label, root)
 
     assert done == [root / entry.label]
-    assert "was extracted by (unrecorded)" in capsys.readouterr().err
+    assert "at format (unrecorded)" in capsys.readouterr().err
 
 
 def test_sections_nothing_can_rebuild_are_read_and_labelled(
@@ -1304,7 +1249,7 @@ def test_sections_nothing_can_rebuild_are_read_and_labelled(
     archive = archive_at(tmp_path)
     done = without_extracting(monkeypatch)
     root = tmp_path / "sections"
-    extracted_sections(root / "1.21", "0123456789ab")
+    extracted_sections(root / "1.21", format_version() - 1)
 
     directory, _ = sections_for(archive, "1.21", root)
 

@@ -52,13 +52,13 @@ class ExtractionReport:
     #: Provenance, so two extractions can be shown to come from the same bundle.
     sha256: str | None = None
     build_id: str | None = None
-    #: What extracting code made this, from `core.derivation.extracting`. The
-    #: bundle above says what went in and this says what came out of it: a
-    #: directory that does not record it cannot be told from one written a
-    #: month ago, and every command reading it would be reading the old shape
-    #: while saying nothing. `None` on a directory written before this existed,
-    #: which is treated as unknown rather than as current.
-    derived_by: str | None = None
+    #: The format version this was extracted at. The bundle above says what
+    #: went in and this says what shape came out: a directory that does not
+    #: record it cannot be told from one written before the last bump, and every
+    #: command reading it would read the old shape while saying nothing. `None`
+    #: on a directory written before this was recorded, which is treated as
+    #: unknown rather than as current.
+    format_version: int | None = None
     sections: list[SectionResult] = field(default_factory=list)
 
     def to_json(self) -> dict[str, Any]:

@@ -44,6 +44,7 @@ from idleonwikibot.core.cli.resolve import (
 from idleonwikibot.core.diff.subjects import UNRESOLVED, Names
 from idleonwikibot.core.store.archive import Archive, MissingArtefact
 from idleonwikibot.core.store.rederive import CannotRederive, rederive_pair
+from idleonwikibot.core.store.release import format_version
 from idleonwikibot.core.store.report import AT_THE_TIME, REDERIVED, build_changelog
 from idleonwikibot.core.wiki import changes, settle, upload
 from idleonwikibot.core.wiki.client import Wiki, WikiError
@@ -98,9 +99,9 @@ def add_parser(subcommands: argparse._SubParsersAction[argparse.ArgumentParser])
         help=(
             "Re-derive both builds even if a cached re-derivation is there. "
             "The cache is keyed on the format and renderer versions, which are "
-            "assigned at merge -- so a branch that has changed a model is "
-            "served pages built before that change, with a line saying it read "
-            "the cache."
+            "assigned at merge -- so a branch that has changed a model but not "
+            "yet bumped the format is served pages built before that change, "
+            "with a line saying it read the cache. This is the way past it."
         ),
     )
     add_exported_root(patch)
@@ -266,21 +267,26 @@ def run_wiki_changes(args: argparse.Namespace) -> int:
         return fail(error)
 
     mode = AT_THE_TIME
-    if not args.at_the_time:
+    behind = [
+        one.label
+        for one in (old, new)
+        if one.entry.format_version != format_version()
+    ]
+    if behind and not args.at_the_time:
         # A changelog page is published, so an unlike-for-unlike comparison is
         # worse here than in the terminal: a reader has no way to tell our own
         # models moving from the game moving, and the page does not say. On
         # 1.19b -> 1.20 that was 9,243 of 29,895 field lines and 29 whole pages.
         #
-        # **Always, rather than only when the format numbers differ.** They are
-        # assigned at merge, so two captures inside one release compared equal
-        # and the pages were built from whatever each recorded at the time --
+        # **Asked of the current format rather than of the other side.** Two
+        # captures written at format 12 compare equal to each other and are both
+        # old, so the pages were built from what each recorded at the time --
         # which is how three readings of 1.20 -> 1.20d disagreed with each other
-        # in one afternoon. The re-derivation cache is keyed on the deriving
-        # source, so this costs nothing on a run where nothing moved.
+        # in one afternoon. A pair at the current format is not re-derived at
+        # all, which is what the counter is for.
         print(
-            f"  re-deriving {old.label} and {new.label} with today's code, so "
-            f"the pages are about the game"
+            f"  {' and '.join(behind)} not at format {format_version()}; "
+            f"re-deriving both so the pages are about the game"
         )
         try:
             old, new = rederive_pair(

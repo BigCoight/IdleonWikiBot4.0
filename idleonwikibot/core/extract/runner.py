@@ -24,7 +24,6 @@ import json
 from pathlib import Path
 from typing import Any
 
-from idleonwikibot.core.derivation import extracting
 from idleonwikibot.core.extract.assets_pass import (
     ASSETS_SECTION,
     DIGEST_LENGTH,
@@ -46,6 +45,7 @@ from idleonwikibot.core.extract.save_key_pass import SAVE_KEYS_SECTION, save_key
 from idleonwikibot.core.extract.scene_pass import SCENES_SECTION, scene_pass
 from idleonwikibot.core.extract.sections import Extractor, safe_filename, section_pass
 from idleonwikibot.core.extract.source import BundleSource
+from idleonwikibot.core.store.release import format_version
 
 #: Re-exported so callers reach the six passes' section names and the digest
 #: length through the one module they already import -- `store/capture.py` names
@@ -121,7 +121,7 @@ def extract_bundle(
         source=bundle.origin,
         sha256=bundle.sha256 or None,
         build_id=bundle.build_id,
-        derived_by=extracting(),
+        format_version=format_version(),
         total_definitions=len(extractor.definitions),
         candidates=len(extractor.candidates()),
         extracted=sum(1 for r in results if r.status == "extracted"),

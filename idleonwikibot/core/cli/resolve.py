@@ -51,11 +51,11 @@ import sys
 from dataclasses import dataclass
 from pathlib import Path
 
-from idleonwikibot.core.derivation import extracting
 from idleonwikibot.core.extract.pak import Pak
 from idleonwikibot.core.extract.runner import MANIFEST, extract_bundle
 from idleonwikibot.core.extract.source import BundleSource, load_bundle
 from idleonwikibot.core.store.archive import Archive, ArchivedVersion, MissingArtefact
+from idleonwikibot.core.store.release import format_version
 
 #: How wide the unmissable warning block is drawn. Narrow enough to survive a
 #: small terminal, wide enough that it cannot be mistaken for ordinary output.
@@ -251,24 +251,28 @@ def bundle_for(
 
 
 def _outdated(directory: Path) -> str | None:
-    """How a directory of sections is behind today's code, or None if it is not.
+    """How a directory of sections is behind, or None when it is not.
 
-    Read from the manifest the extraction writes beside its output. A directory
-    with no manifest, or one recording nothing, is treated as **unknown rather
-    than current** -- assuming otherwise is what costs a reader a wrong number,
+    Read from the manifest the extraction writes beside its output, and asked of
+    the **format version** -- the counter this project already keeps for exactly
+    this question, bumped by the worker whose change moves the shape of what the
+    pipeline puts out.
+
+    A directory with no manifest, or one recording no version, is **unknown
+    rather than current**: assuming otherwise costs a reader a wrong number,
     where assuming this way costs one extraction.
     """
     manifest = directory / MANIFEST
     if not manifest.is_file():
-        return "records nothing about what extracted it"
+        return "records no format version, so nothing here can say what shape it is"
     try:
         found = json.loads(manifest.read_text(encoding="utf-8"))
     except (OSError, json.JSONDecodeError):
         return "has a manifest that cannot be read"
-    was, now = found.get("derived_by"), extracting()
+    was, now = found.get("format_version"), format_version()
     if was == now:
         return None
-    return f"was extracted by {was or '(unrecorded)'} and this code is {now}"
+    return f"was extracted at format {was or '(unrecorded)'} and this is format {now}"
 
 
 def _extract_again(archive: Archive, found: ArchivedVersion, directory: Path) -> None:

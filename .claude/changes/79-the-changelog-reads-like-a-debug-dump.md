@@ -659,30 +659,28 @@ renderer: false
   this project's inference as the game's news. Still exported, and its
   disagreement with `head.location` is still the finding it was written to be.
 
-- **A build is always read at the shape today's code gives it.** The two version
-  counters are assigned at merge, so on a branch they never move and every
-  artefact is served from before the branch's own changes -- silently, with a
-  line saying the cache was read. That is what put 25 stale pages of
-  `Changelog/1.20` on the wiki, and it went on to make three readings of
-  1.20 -> 1.20d disagree with each other in one afternoon.
+- **A build is always read at the current format.** The format version already
+  answers exactly this question -- *did the shape of what the pipeline puts out
+  change* -- and a worker bumps it in the fragment for the change that moved it.
+  What was missing was anything asking.
 
-  `core/derivation.py` fingerprints the deriving source, in two scopes: what
-  decides a directory of sections (`core/extract` and `overrides`) and what
-  decides a whole re-derivation (those plus the models, the repositories and the
-  two writers). A model changing must not cost a re-extraction of 51 captures.
-  It reads 819 files in 171 ms.
+  `wiki-changes` asked whether the two captures agreed **with each other**, so
+  1.20 and 1.20d, both written at format 12 and both old, compared equal and
+  were read as each recorded itself. It now asks whether each is at the current
+  format, and re-derives when either is not; a pair already at it is not
+  re-derived at all, which is what the counter is for.
 
-  Three things follow. A re-derivation records it and is rebuilt when it has
-  moved. `sections_for` **re-extracts rather than refusing**, announced in the
-  block a fallback is announced in, before it starts; `NotExtracted` now means
-  only that nothing archived can rebuild them. And `wiki-changes` re-derives
-  **every** run rather than only when the format numbers differ, which is how
-  two captures inside one release were being compared as each recorded itself.
+  An extraction now records the format version it ran at, and `sections_for`
+  **re-extracts rather than refusing** when that is not the current one --
+  announced in the block a fallback is announced in, before it starts.
+  `NotExtracted` now means only that nothing archived can rebuild them. A
+  directory recording no version is unknown rather than current, the same way an
+  unstamped re-derivation is.
 
-  This reverses two decisions recorded in those modules' own docstrings, and
-  both docstrings now say so and why. The half of the old rule that was right --
-  *a run that quietly does a different job first is a progress bar lying by
-  omission* -- is kept in full: nothing here is quiet.
+  This reverses `sections_for`'s recorded rule, and its docstring now says so.
+  The half of it that was right -- *a run that quietly does a different job
+  first is a progress bar lying by omission* -- is kept in full: nothing here is
+  quiet.
 
 `docs/commands.md` is regenerated, which also picks up drift that predates this
 task: `--at-the-time`, `--settle`, `wiki-prose` and `wiki-data` are all on

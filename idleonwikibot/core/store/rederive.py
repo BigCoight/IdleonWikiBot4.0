@@ -27,13 +27,11 @@ Two things this deliberately does not do:
 Re-deriving is not cheap -- it is the whole pipeline over 23.5 MB of JavaScript --
 so the result is cached under its bundle hash. **The hash is not the whole key.**
 The bundle decides what went into the pipeline and the code decides what came
-out, so an entry is served only while what is recorded beside it is what this
-code is: the format and renderer versions, and -- because both of those are
-assigned at merge and cannot see a model that changed today -- a fingerprint of
-the deriving source itself, from `core.derivation`. An entry recording none of
-them is not this code's until something says it is: serving it puts an older
-renderer's text back into the one comparison that exists to keep it out, and
-says ``already re-derived`` while doing it.
+out, so an entry is served only while the format and renderer versions recorded
+beside it are the ones this code writes. An entry recording neither is not this
+code's until something says it is: serving it puts an older renderer's text back
+into the one comparison that exists to keep it out, and says ``already
+re-derived`` while doing it.
 """
 
 from __future__ import annotations
@@ -44,7 +42,6 @@ from dataclasses import dataclass
 from datetime import date
 from pathlib import Path
 
-from idleonwikibot.core.derivation import deriving
 from idleonwikibot.core.export.run import export_all
 from idleonwikibot.core.extract.pak import Pak
 from idleonwikibot.core.extract.runner import extract_bundle
@@ -219,26 +216,12 @@ def _stale(work: Path, wanted: VersionEntry) -> str | None:
         )
         if before != now
     ]
-    if moved:
-        # Asked first, because where a counter has moved it is the more
-        # informative answer: a renderer bump names what changed about the text,
-        # where a fingerprint only says that something did.
-        made = " and ".join(f"{name} {before}" for name, before, _ in moved)
-        current = " and ".join(f"{name} {now}" for name, _, now in moved)
-        return f"the cached re-derivation was made by {made}, and this is {current}"
-    # And the fingerprint second, because it is the one that can answer on a
-    # branch, where both counters are whatever `main` last assigned.
-    now = deriving()
-    if found.get(DERIVATION) != now:
-        return (
-            f"the cached re-derivation was made by deriving code "
-            f"{found.get(DERIVATION) or '(unrecorded)'}, and this is {now}"
-        )
-    return None
+    if not moved:
+        return None
+    made = " and ".join(f"{name} {before}" for name, before, _ in moved)
+    current = " and ".join(f"{name} {now}" for name, _, now in moved)
+    return f"the cached re-derivation was made by {made}, and this is {current}"
 
-
-#: The key in the stamp holding :func:`derivation_fingerprint`.
-DERIVATION = "derivedBy"
 
 def _stamp(work: Path, entry: VersionEntry) -> None:
     """Record beside the artefacts which code produced them.
@@ -247,9 +230,8 @@ def _stamp(work: Path, entry: VersionEntry) -> None:
     through leaves the half-built directory unstamped and the next run rebuilds
     it rather than serving it.
     """
-    recorded = {**entry.to_json(), DERIVATION: deriving()}
     (work / STAMP).write_text(
-        json.dumps(recorded, indent=2, ensure_ascii=False) + "\n",
+        json.dumps(entry.to_json(), indent=2, ensure_ascii=False) + "\n",
         encoding="utf-8",
     )
 
