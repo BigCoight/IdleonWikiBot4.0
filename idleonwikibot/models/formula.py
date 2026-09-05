@@ -13,13 +13,19 @@ JavaScript engine.
 The raw coefficients on their own leave the wiki rendering them as-is. This
 module adds the two things a reader wants: the actual value at a level, and a
 human-readable description of the curve.
+
+**The curve itself is `models.common.scaling.Scaling`**, which holds the three
+values and calls in here for both. This module used to carry a `Bonus` dataclass
+saying it "attaches to any model carrying func/x1/x2" -- which is what `Scaling`
+is, except that a `Model` can be a field, be diffed, be presented and be
+exported, and a dataclass held by nothing can do none of those. Nothing but its
+own tests ever imported it.
 """
 
 from __future__ import annotations
 
 import math
-from collections.abc import Callable, Sequence
-from dataclasses import dataclass
+from collections.abc import Callable
 
 from idleonwikibot.core.extract.errors import ExtractionError
 
@@ -97,7 +103,7 @@ def is_known(func: str) -> bool:
     return func in _BRANCHES
 
 
-def _number(value: float) -> str:
+def number(value: float) -> str:
     """Format a coefficient the way the wiki would want to read it."""
     if value == int(value):
         return str(int(value))
@@ -116,14 +122,14 @@ def describe(func: str, x1: float, x2: float) -> str:
     """
     if not is_known(func):
         raise UnknownFormula(func)
-    a, b = _number(x1), _number(x2)
+    a, b = number(x1), number(x2)
 
     if func == "add":
         if x2 == 0:
             return f"{a} per level"
         # Expands to level*(x1+x2) + x2*level*(level-1)/2: the first level gives
         # x1+x2, and each further level gives x2 more than the one before.
-        return f"{_number(x1 + x2)} for the first level, then {b} more each level"
+        return f"{number(x1 + x2)} for the first level, then {b} more each level"
     if func == "addLower":
         return f"{a} plus {b} per level"
     if func == "decay":
@@ -131,7 +137,7 @@ def describe(func: str, x1: float, x2: float) -> str:
     if func in {"decayLower", "decayMultiLower"}:
         return f"the per-level gain of a curve approaching {a}, half at level {b}"
     if func == "decayMulti":
-        return f"multiplier approaching {_number(1 + x1)}x, half of it at level {b}"
+        return f"multiplier approaching {number(1 + x1)}x, half of it at level {b}"
     if func == "bigBase":
         return f"{a} base, plus {b} per level"
     if func == "bigBaseLower":
@@ -145,43 +151,6 @@ def describe(func: str, x1: float, x2: float) -> str:
     if func == "reduceLower":
         return f"{a}, reduced by {b} per level beyond the first"
     return f"{a} per level, less {b} per level spent"
-
-
-@dataclass(frozen=True)
-class Bonus:
-    """A bonus formula together with its coefficients.
-
-    Attaches to any model carrying ``func``/``x1``/``x2``: arcade bonuses, bubbles,
-    talents, and the upgrade trees.
-    """
-
-    func: str
-    x1: float
-    x2: float
-
-    def at(self, level: float) -> float:
-        return evaluate(self.func, self.x1, self.x2, level)
-
-    @property
-    def description(self) -> str:
-        return describe(self.func, self.x1, self.x2)
-
-    def sample(self, levels: Sequence[int]) -> dict[str, float]:
-        """Values at a few levels, for export.
-
-        Off by default: for talents this would multiply the JSON size, and nothing
-        consumes it yet.
-        """
-        return {str(level): self.at(level) for level in levels}
-
-    def render(self, effect: str, level: float) -> str:
-        """Substitute the value into an effect string.
-
-        The game marks the slot with ``{``, as in ``"+{% Total Accuracy"``.
-        """
-        value = self.at(level)
-        text = _number(value) if value == int(value) else f"{value:.4g}"
-        return effect.replace("{", text, 1)
 
 
 # A small spread, dense at the bottom where most bonuses do their moving.

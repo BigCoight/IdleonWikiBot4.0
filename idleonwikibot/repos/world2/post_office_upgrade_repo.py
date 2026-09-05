@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+from idleonwikibot.models.common.scaling import Scaling
 from idleonwikibot.models.world2.post_office_box import PostOfficeBox
 from idleonwikibot.models.world2.post_office_upgrade import PostOfficeUpgrade
 from idleonwikibot.repos.base import Repository
@@ -30,9 +31,11 @@ class PostOfficeUpgradesRepo(Repository[PostOfficeBox]):
                     bonuses=[
                         PostOfficeUpgrade(
                             bonus=row[slot * 4 + 4],
-                            x1=row[slot * 4 + 1],
-                            x2=row[slot * 4 + 2],
-                            func=row[slot * 4 + 3],
+                            scaling=Scaling(
+                                x1=row[slot * 4 + 1],
+                                x2=row[slot * 4 + 2],
+                                func=str(row[slot * 4 + 3]),
+                            ),
                             bonus_key=row[KEY_OFFSET + slot],
                             # The first upgrade needs no prior investment.
                             investment_req=0

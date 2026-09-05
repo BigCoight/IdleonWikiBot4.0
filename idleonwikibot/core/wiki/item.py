@@ -18,6 +18,7 @@ from idleonwikibot.core.wiki.prose import for_item
 from idleonwikibot.core.wiki.source import Source
 from idleonwikibot.core.wiki.template import Parameter
 from idleonwikibot.core.wiki.values import number
+from idleonwikibot.models.common.scaling import Scaling
 from idleonwikibot.models.item.item import Item
 from idleonwikibot.models.item.specific.base_item import BaseItem
 from idleonwikibot.models.item.specific.bonus_item import BonusItem
@@ -291,12 +292,15 @@ def stamp_data(specific: BaseItem, source: Source) -> str:
     if not isinstance(specific, StampItem):
         return ""
     data = specific.stamp_data
+    # The three the curve holds, written as the template has always taken them:
+    # `ftype`, `x1` and `x2`, unnamed and side by side.
+    curve = data.scaling or Scaling()
     return template.inline(
         "stampdata",
         f"stype={data.effect}",
-        f"ftype={data.function}",
-        f"x1={number(data.x1)}",
-        f"x2={number(data.x2)}",
+        f"ftype={curve.func}",
+        f"x1={number(curve.x1 or 0)}",
+        f"x2={number(curve.x2 or 0)}",
         f"i4={number(data.upgrade_interval)}",
         f"material={source.item_name(data.material.item)}",
         f"i6={number(data.start_value)}",

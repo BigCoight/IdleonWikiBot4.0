@@ -6,6 +6,10 @@ modules and operate *on* models, rather than being five jobs on one class.
 Two behaviours remain on the model because they describe the data itself rather
 than what is done with it:
 
+``held()``
+    A field built from several columns -- a curve and its two arguments --
+    where three separate fields would publish meanings only true together.
+
 ``Meta.leaf``
     Never decompose me. In a diff or in JSON I am one value, rendered through my
     formatter. This is why a recipe change reads ``5x Copper Ore`` on one line
@@ -130,6 +134,42 @@ def column(index: int, late: bool = False, **kwargs: Any) -> Any:
     return Field(json_schema_extra=extra, **kwargs)
 
 
+#: Marks a field built from several columns rather than one: ``{field: index}``
+#: for the held model's own fields. A nested model is not a column, and three
+#: columns that are one thing are not three fields.
+CURVE_KEY = "curve"
+
+
+def held(**columns: int) -> Any:
+    """Bind a nested model to the columns its own fields come from.
+
+    ``column()`` binds one field to one position, which is most of what the
+    game's rows are. This is for the case a row holds a *thing* across several
+    positions -- ``scaling=held(func=3, x1=1, x2=2)`` -- where declaring the
+    three separately would publish three fields whose meanings are only true
+    together.
+
+    The columns need not be adjacent and need not be in the held model's own
+    order: `GuildBonus` writes its function at column 6 and its arguments at 4
+    and 5, and `ArcadeBonus` writes them at 3, 1 and 2.
+
+    Args:
+        **columns: The held model's field name to its zero-based position in
+            the row.
+
+    Raises:
+        ValueError: If a position is negative, or if nothing was named. Python
+            would read -1 as the last column and produce a plausible wrong
+            value; an empty call is a field bound to nothing at all.
+    """
+    if not columns:
+        raise ValueError("held() needs at least one column to bind")
+    wrong = {name: index for name, index in columns.items() if index < 0}
+    if wrong:
+        raise ValueError(f"Column indices must not be negative, got {wrong}")
+    return Field(default=None, json_schema_extra={CURVE_KEY: dict(columns)})
+
+
 class RowWidthError(ValueError):
     """A game row was not the width its model expects.
 
@@ -169,6 +209,9 @@ class Model(BaseModel):
     #: Which of those columns a later build added. A row that stops short of
     #: one is an older build, not a broken row.
     late_columns: ClassVar[frozenset[str]] = frozenset()
+    #: Field name -> the held model's own field names and their positions, for
+    #: a field :func:`held` binds across several columns.
+    held_columns: ClassVar[dict[str, dict[str, int]]] = {}
 
     @classmethod
     def __pydantic_init_subclass__(cls, **kwargs: Any) -> None:
@@ -187,6 +230,7 @@ class Model(BaseModel):
         # out knowing only the columns it declared itself.
         harvested: dict[str, int] = dict(cls.columns)
         late: set[str] = set(cls.late_columns)
+        gathered: dict[str, dict[str, int]] = dict(cls.held_columns)
         for name, field in cls.model_fields.items():
             extra = field.json_schema_extra
             if isinstance(extra, dict) and COLUMN_KEY in extra:
@@ -195,8 +239,13 @@ class Model(BaseModel):
                     late.add(name)
                 if not extra:
                     field.json_schema_extra = None
+            if isinstance(extra, dict) and CURVE_KEY in extra:
+                gathered[name] = dict(extra.pop(CURVE_KEY))  # type: ignore[arg-type]
+                if not extra:
+                    field.json_schema_extra = None
         cls.columns = harvested
         cls.late_columns = frozenset(late)
+        cls.held_columns = gathered
 
     # ------------------------------------------------------------------
     # Meta access, tolerant of a subclass declaring only part of a Meta
@@ -257,6 +306,11 @@ class Model(BaseModel):
             for name, index in cls.columns.items()
             if name not in cls.late_columns
         ]
+        # A column a nested field is built from is as required as any other:
+        # the row is too short for the model either way.
+        required += [
+            index for columns in cls.held_columns.values() for index in columns.values()
+        ]
         return max(required) + 1 if required else 0
 
     @classmethod
@@ -294,6 +348,15 @@ class Model(BaseModel):
             for name, index in cls.columns.items()
             if index < len(row)
         }
+        # A held field is the one place a row's columns are gathered rather than
+        # spread: three positions that are one thing arrive as one value, and
+        # pydantic builds the model from it as it would from any nested dict.
+        values.update(
+            {
+                name: {part: row[index] for part, index in columns.items()}
+                for name, columns in cls.held_columns.items()
+            }
+        )
         values.update(extra)
         return cls.model_validate(values)
 
