@@ -430,6 +430,28 @@ renderer: false
   * the patch as a whole is **24 pages and 3,036 lines**, and its arrivals fall
     from 924 to **755**.
 
+- **9999 is not a price, and a description repeated back is not a second
+  bonus.** The game keeps `CompanionDB` a fixed width by writing an upgrade for
+  every row whether or not it sells one: `upgradeCost` is `9999` on **87 of the
+  169**, and every one of those 87 also carries its own description in the
+  upgrade's description column -- **not one row has the sentinel and a
+  description of its own**, which is what says the two are one sentinel rather
+  than a coincidence. All four upgrade columns go together, because the other
+  two are a tournament power and a bonus for a copy the game does not sell, and
+  keeping them left 87 rows reported as changed for a `+` that does not exist.
+  Read as `None`, so 82 companions changed rather than 169 and the page falls
+  from 913 lines to **491**.
+- **A companion is filed under the banner it is pulled from.** `CompanionPoolRepo`
+  already names them from `overrides/names/companion_groups.toml` -- Legacy,
+  Fallen Spirits, Shallow Waters, Exclusive Pets, Spectacular Pets, which is
+  what `{{CompanionTable|group=...}}` on the wiki is already called by -- and
+  the name was reachable only by joining to that repository, which
+  `data_pages` did by hand. `Companion` carries `group` and declares
+  `Meta.kind`, so the page sections by banner and the hand-join is gone.
+
+  Its **image needed nothing**: `Template:CompanionTable/image` falls back to
+  `<Name> Idle.gif`, which is the file `{{MonsterDisplay}}` already draws.
+
 `docs/commands.md` is regenerated, which also picks up drift that predates this
 task: `--at-the-time`, `--settle`, `wiki-prose` and `wiki-data` are all on
 `main` and none of them was in the committed page.

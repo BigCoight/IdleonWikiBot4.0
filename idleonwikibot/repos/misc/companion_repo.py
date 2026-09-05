@@ -66,6 +66,7 @@ class CompanionRepo(Repository[Companion]):
                         "order": index,
                         "chances": self._chances(pool, index),
                         "pool": pool.order if pool else None,
+                        "group": pool.name if pool else "",
                         "band": pool.band_of(index) if pool else None,
                         "bundle": sold.bundle if sold else "",
                     }
