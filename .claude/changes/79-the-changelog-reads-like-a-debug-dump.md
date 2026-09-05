@@ -72,6 +72,18 @@ renderer: false
   field inside one left the line falling back to its own value, which for a
   container is a line of JSON -- putting back the thing the opening exists to
   remove. Found by re-rendering after the sweep rather than reasoned about.
+- **A changed row with nothing left to show is not listed.** Hiding a field left
+  fourteen rows headed and empty -- a heading saying something happened and
+  refusing to say what, which is the fault `_new_fields` exists to end arriving
+  from the other side. Eleven were tome lines whose interface position moved,
+  one an enemy's navigation, two a portal's scene id from either side. A row
+  that **arrived** keeps its heading whatever else it has: that it exists is the
+  news.
+- **A card is a card everywhere, not only in a drop.** `Source.item_name`
+  refuses a placeholder and asks the card's own row, so this reaches the pages
+  that were already publishing `DONTFILL` -- the NPC quest rewards among them.
+  `card_name` hands the id back for anything that is not a card, so it costs
+  nothing to ask.
 - **Odds that say nothing are not written.** A coin's chance is `0` because
   coins are not rolled at all, and `(0)` beside them reads as *never drops* --
   the opposite of true. A `1` is the other end: a drop already listed is assumed

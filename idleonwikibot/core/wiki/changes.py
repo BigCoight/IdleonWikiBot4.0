@@ -284,8 +284,20 @@ def _sections(
 
 
 def page_text(page: Page) -> str:
-    """One repository's changes, as the two-column page."""
-    changed = [one for one in page.rows if one.kind == "changed"]
+    """One repository's changes, as the two-column page.
+
+    **A changed row with nothing left to show is not listed.** Its every change
+    was in a field this page does not print, so a heading with nothing under it
+    would say that something happened and refuse to say what -- which is the
+    fault `_new_fields` was written to end, arriving from the other direction.
+    On 1.19 -> 1.20 that is four rows: an enemy whose navigation moved, a map,
+    a tome line and a game attribute.
+
+    A row that **arrived or vanished** keeps its heading whatever else it has.
+    That it exists at all is the news, and the count of what was left out
+    reaches the app and the terminal, which is where somebody would go asking.
+    """
+    changed = [one for one in page.rows if one.kind == "changed" and one.fields]
     removed = [one for one in page.rows if one.kind == "removed"]
     added = [one for one in page.rows if one.kind == "added"]
 

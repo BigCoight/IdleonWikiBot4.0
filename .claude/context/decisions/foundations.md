@@ -1405,3 +1405,35 @@ already reports those, so the line has nothing left to say and goes.
 Found by re-rendering after the sweep and grepping for `{"` rather than by
 reasoning about it, which is the only way it would have been found: the two
 pages it appeared on were pages nobody had looked at.
+
+## A row that says it changed still has to say what changed
+
+Hiding a field can empty a row, and a heading with nothing under it says that
+something happened and refuses to say what -- the fault `_new_fields` was
+written to end, arriving from the other direction. A **changed** row with no
+visible line is not listed on a page.
+
+Measured on 1.19 -> 1.20: fourteen rows of 598. Eleven are tome lines whose
+interface position moved, one is Sovereign Emperor's navigation, and two are one
+portal's scene id seen from either side -- every one a change to something
+already agreed as not about the game.
+
+A row that **arrived or vanished** keeps its heading whatever else it has: that
+it exists at all is the news, and `RoyalMaps` arriving as a game attribute with
+every field hidden or empty has said the whole of what happened. The count of
+what was left out still reaches the app and the terminal, which is where
+somebody would go asking.
+
+## A placeholder name is refused wherever a name is resolved
+
+`DONTFILL` is the item table's name for all 278 cards, so `Source.item_name`
+returned it to everything that asked -- the changelog, and the NPC pages that
+publish a quest's rewards. It refuses the project's own `placeholder_names()`
+now and asks the card's own row, which is where a card's name lives:
+`CardsZ27` is `Z27` is `Verminous Card`. Checked before drawing them: 271 of the
+273 have a wiki page and 252 an image.
+
+The same rule reaches `RowStyle.name_of`, which already refused a name that was
+the key spelled back. A placeholder is the same fault twice over -- it identifies
+278 things at once, and it looks like a name while doing it, where the id at
+least identifies one.

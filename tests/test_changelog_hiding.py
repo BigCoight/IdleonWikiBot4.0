@@ -556,3 +556,34 @@ def test_odds_that_say_nothing_are_not_written(chance: float, written: str) -> N
     from idleonwikibot.models.enums.drop_kind import DropKind
 
     assert _chance(Drop(item="x", chance=chance, quantity=1, kind=DropKind.Item)) == written
+
+
+def test_a_changed_row_with_nothing_left_to_show_is_not_listed() -> None:
+    # A heading that says something happened and refuses to say what is the
+    # fault `_new_fields` was written to end, arriving from the other side. On
+    # 1.19 -> 1.20 it was 14 rows: eleven tome lines whose interface position
+    # moved, an enemy's navigation, and a portal's scene id from both sides.
+    page = changelog.Page(
+        kind="data",
+        slug="EnemyRepo",
+        title="Enemy",
+        rows=[
+            changelog.RowLine(
+                kind="changed", title="Sovereign Emperor", key="Boss6C", hidden=1
+            )
+        ],
+    )
+    assert "Sovereign Emperor" not in changes.page_text(page)
+
+
+def test_a_row_that_arrived_keeps_its_heading_whatever_else_it_has() -> None:
+    # That it exists at all is the news. `RoyalMaps` arrived on 1.19 -> 1.20
+    # with every field it has either hidden or empty, and a page saying a game
+    # attribute is new has said the whole of what happened.
+    page = changelog.Page(
+        kind="data",
+        slug="GameAttributeRepo",
+        title="Game Attribute",
+        rows=[changelog.RowLine(kind="added", title="", key="RoyalMaps", hidden=1)],
+    )
+    assert "RoyalMaps" in changes.page_text(page)

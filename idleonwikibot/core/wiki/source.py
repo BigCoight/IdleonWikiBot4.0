@@ -23,7 +23,7 @@ from idleonwikibot.repos.enemy.enemy_repo import EnemyRepo
 from idleonwikibot.repos.item.item_repo import ItemRepo
 from idleonwikibot.repos.item.recipe_repo import RecipeRepo
 from idleonwikibot.repos.npc.npc_repo import NpcRepo
-from idleonwikibot.repos.overrides import load
+from idleonwikibot.repos.overrides import load, placeholder_names
 from idleonwikibot.repos.talent.talent_repo import TalentRepo
 from idleonwikibot.repos.version import Version
 
@@ -100,7 +100,13 @@ class Source:
         found = self.repo(ItemRepo).get(internal)
         if found is None:
             return internal
-        return str(found.display_name or found.internal_name)
+        shown = str(found.display_name or found.internal_name)
+        if shown.strip().lower() in placeholder_names():
+            # Every one of the 278 cards is `DONTFILL` here. The card's own row
+            # holds the name, and :meth:`card_name` hands back the id for
+            # anything that is not a card -- so this costs nothing to ask.
+            return self.card_name(internal)
+        return shown
 
     def card_name(self, internal: str) -> str:
         """The name a reader knows a card by, from the item id the game drops.

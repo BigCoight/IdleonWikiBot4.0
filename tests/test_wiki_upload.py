@@ -388,6 +388,23 @@ class TestAPageIsNotAScreen:
         assert "303 rows changed only in Order." in text
 
 
+def _moved(title: str, key: str, group: str = "") -> RowLine:
+    """A changed row with something to say, which is every real one.
+
+    A changed row whose every field is hidden is not listed at all -- a heading
+    with nothing under it says that something happened and refuses to say what.
+    These fixtures are about which heading a row sits under, so they carry a
+    change.
+    """
+    return RowLine(
+        kind="changed",
+        title=title,
+        key=key,
+        group=group,
+        fields=(FieldLine(label="Sell price", before="50", after="7"),),
+    )
+
+
 class TestWhichRowsShareAHeading:
     """The reference groups changed rows by the kind of thing each one is."""
 
@@ -400,9 +417,9 @@ class TestWhichRowsShareAHeading:
             slug="SpecificItemRepo",
             title="Specific Item",
             rows=[
-                RowLine(kind="changed", title="Amarok Pendant", key="P1", group="Pendant"),
-                RowLine(kind="changed", title="Green Mushroom Card", key="C1", group="Card"),
-                RowLine(kind="changed", title="Chaotic Pendant", key="P2", group="Pendant"),
+                _moved("Amarok Pendant", "P1", "Pendant"),
+                _moved("Green Mushroom Card", "C1", "Card"),
+                _moved("Chaotic Pendant", "P2", "Pendant"),
             ],
         )
         text = changes.page_text(page)
@@ -419,7 +436,7 @@ class TestWhichRowsShareAHeading:
             kind="data",
             slug="BubbleRepo",
             title="Bubble",
-            rows=[RowLine(kind="changed", title="Swift Steppin", key="B1")],
+            rows=[_moved("Swift Steppin", "B1")],
         )
         text = changes.page_text(page)
         assert "{{patchnote/head|changed=Bubble}}" in text
