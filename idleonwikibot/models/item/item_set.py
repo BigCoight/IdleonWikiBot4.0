@@ -24,6 +24,10 @@ class ItemSet(Model):
 
     class Meta:
         match_on = "item"
+        #: Both name the item this sits on, which the row it is written under
+        #: has already said. `item` is how the row is addressed and
+        #: `display_name` is the same name a second time.
+        hide = ("item", "display_name")
 
     def render(self) -> str:
         return f"{self.item}: {self.set_name}"

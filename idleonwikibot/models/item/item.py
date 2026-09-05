@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 from idleonwikibot.models.base import Model
+from idleonwikibot.models.item.item_set import ItemSet
 from idleonwikibot.models.item.recipe import Recipe
 from idleonwikibot.models.item.source import Source
 from idleonwikibot.models.types import Count, ShippedName
@@ -27,8 +28,12 @@ class Item(Model):
     recipe: Recipe | None = None
     #: Everywhere it comes from.
     sources: list[Source] = []
-    #: The set its display name puts it in, from `ItemSetRepo`.
-    set_name: str = ""
+    #: The set its display name puts it in, whole, from `ItemSetRepo` -- which
+    #: is what a set *is*, since that repository is keyed by the item rather
+    #: than by the set. The name alone stood here and lost the one thing the
+    #: name does not say: how many items are in it, and so whether a patch put
+    #: another one there.
+    item_set: ItemSet | None = None
     #: Where the Picture Book lists it.
     slab_order: Count | None = None
 
@@ -40,6 +45,10 @@ class Item(Model):
         #: rows were that and nothing else. `SlabItemSortRepo`, which is that
         #: number and two names, has no page for the same reason.
         hide = ("slab_order",)
+        #: The set is the item's, not a thing of its own: `ItemSetRepo` is keyed
+        #: by the item and every row of it says one item's set. So its two
+        #: fields are written on the item rather than under a heading.
+        lift = ("item_set",)
 
     def render(self) -> str:
         return str(self.display_name or self.internal_name)

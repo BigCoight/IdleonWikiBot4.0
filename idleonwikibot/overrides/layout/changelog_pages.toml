@@ -104,6 +104,49 @@ excluded = [
   # `VialRepo` does not, and its every name is `BubbleRepo`'s.
   "UsesRepo",
 
+  # Carried whole by `ItemRepo.itemSet`, which publishes and lifts it onto the
+  # item. All 420 rows: this repository is keyed by the item, so every row of
+  # it is one item's set and there is no set it holds that the item does not.
+  "ItemSetRepo",
+
+  # The same drops read from the item's side. `ItemRepo.sources` carries a Drop
+  # source for 773 of its 826 rows, and the monster's own page carries the
+  # table it came from -- `Coins <- fm_rat 69` is on `Enemy`, on `Item`, and
+  # was on this page a third time.
+  "DetDropsRepo",
+
+  # Carried by `ItemRepo.sources` as a Code source, 257 of 294 -- and carried
+  # *better*: the handler is named there. `Killing a monster` against this
+  # page's `scripts.ActorEvents_1._event_KILL`, which is hidden here for that
+  # reason, leaving a page whose every line reads `Quantity: 1`.
+  "CodeGrantRepo",
+
+  # Not about the game. The engine's own save and state variables -- `RoyalG`,
+  # `dummyMonsterID` -- and their container kind, which is hidden as engine
+  # data. What is left prints nothing: of 254 rows, 18 have a starting length,
+  # 10 a starting number, 8 a text, 6 entries and 5 values, so a patch adding
+  # one writes a heading with no line under it.
+  "GameAttributeRepo",
+
+  # A map's own fields, keyed by the map's *index*. `MapRepo` carries every one
+  # of them -- main npc, afk side, transitions, npc nodes -- under the map's
+  # name, which is the difference between `43` and `The Royal Castle`. It names
+  # 165 of the 327 indices; the rest are scenes the game defines and never
+  # names, and they go with this page.
+  "MapSceneRepo",
+
+  # A numbered lookup of bonus wordings -- `1` is `% MOVEMENT SPEED` -- that
+  # other repositories point into by number. A row of it is a string and its
+  # position, and the bonus it words is published wherever it is granted.
+  "EtcBonusRepo",
+
+  # The game's own bag of positional lists, named one at a time by hand in
+  # `overrides/names/randolist.toml`. What it publishes on a changelog is
+  # dominated by `patch_notes`, which is the developer's announcement for the
+  # launcher held as one underscore-joined string: a diff of it is the whole
+  # announcement twice.
+  "RandoListRepo",
+
   # Carried whole, as a field of another repository's row, with nothing left
   # over. The column that decides these is `Reader loses` in the overlap
   # report: it is `--` for every one of them, which is what says the parent's

@@ -194,7 +194,7 @@ def infobox(item: Item, specific: BaseItem, has_card: bool, source: Source) -> s
     # **The game's own sets and nothing else.** The wiki grouped equipment by
     # eye before the game had sets at all, and those groupings reach 518 pages
     # the wiki itself does not put in a set.
-    grouped = item.set_name
+    grouped = item.item_set.set_name if item.item_set else ""
     if grouped:
         body += f"|setname={grouped}\n"
     notes = for_item(item.internal_name)

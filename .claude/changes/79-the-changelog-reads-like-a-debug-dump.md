@@ -308,6 +308,34 @@ renderer: false
   shapes are covered, since a row that arrived carries its fields nested and a
   row that changed carries them as the path `Details -> Afk type`.
 
+- **Seven more stop publishing, each measured.** `ItemSetRepo` (carried by
+  `ItemRepo.itemSet`, all 420 -- it is keyed by the item, so every row of it is
+  one item's set); `DetDropsRepo` (`ItemRepo.sources` has a Drop source for 773
+  of its 826, and the monster's page carries the table it came from, so
+  `Coins <- fm_rat 69` was on three pages); `CodeGrantRepo` (`ItemRepo.sources`
+  carries 257 of 294 **and names the handler** -- `Killing a monster` against
+  this page's every line reading `Quantity: 1`, its reference and call being
+  hidden); `GameAttributeRepo` (the engine's save variables, whose rows print
+  nothing -- of 254, 18 have a starting length, 10 a starting number, 8 a text,
+  6 entries, 5 values); `MapSceneRepo` (`MapRepo` carries every field under the
+  map's *name*, which is the difference between `43` and `The Royal Castle`, for
+  165 of the 327 indices); `EtcBonusRepo` (a numbered lookup of bonus wordings
+  other repositories point into); and `RandoListRepo`, whose changelog is
+  dominated by `patch_notes` -- the developer's launcher announcement held as
+  one underscore-joined string, so a diff of it is the whole announcement twice.
+- **An item carries its set, not its set's name.** `Item.setName` was a string
+  and lost the one thing a name does not say: how many items are in the set, and
+  so whether a patch put another one there. It carries the `ItemSet` row and
+  lifts it, so the item reads `Set name` and `Members` directly.
+
+  1.19 -> 1.20a is now **25 pages and 4,283 lines**, from the 40 and 4,894 this
+  task started the round with.
+
+  The bonus index gains 104 grants from `TalentTreeRepo`, which is the
+  duplication `bonus_fields.toml` already records for `TalentRepo` (111) and
+  `TalentDetailRepo` (109) over the same talents: a count of grants there has
+  never been a count of bonuses in the game.
+
 `docs/commands.md` is regenerated, which also picks up drift that predates this
 task: `--at-the-time`, `--settle`, `wiki-prose` and `wiki-data` are all on
 `main` and none of them was in the committed page.

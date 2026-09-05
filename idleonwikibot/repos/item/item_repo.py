@@ -57,7 +57,7 @@ class ItemRepo(Repository[Item]):
                     internal_name=name,
                     recipe=self.recipes.get(name),
                     sources=found.sources if found else [],
-                    set_name=in_set.set_name if in_set else "",
+                    item_set=in_set,
                     slab_order=place.order if place else None,
                 ),
             )
